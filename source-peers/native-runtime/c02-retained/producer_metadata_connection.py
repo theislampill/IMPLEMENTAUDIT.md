@@ -150,7 +150,8 @@ class ProducerMetadataConnection(RetainedConnection):
         self._allocated = req.done = True
         self._first_thread = None
 
-    def _frame(self, frame):
+    @staticmethod
+    def _decode_frame(frame):
         _require(b"\r" not in frame, "expected LF framing")
         obj = json.loads(frame.decode("utf-8"), object_pairs_hook=_unique,
                          parse_float=_number, parse_constant=_number)
@@ -158,9 +159,18 @@ class ProducerMetadataConnection(RetainedConnection):
         _check_scalar_strings(obj)
         if "jsonrpc" in obj:
             _require(obj.pop("jsonrpc") == "2.0", "unsupported RPC version")
+        emitted = None
         if "emittedAtMs" in obj:
-            _require(_fields(obj, "method params emittedAtMs") and _int64(obj.pop("emittedAtMs")),
+            _require(_fields(obj, "method params emittedAtMs") and _int64(obj["emittedAtMs"]),
                      "invalid notification timestamp")
+            emitted = obj.pop("emittedAtMs")
+        return obj, emitted
+
+    def _frame(self, frame):
+        obj, _ = self._decode_frame(frame)
+        self._dispatch_metadata(obj)
+
+    def _dispatch_metadata(self, obj):
         req = self._pending
         if _fields(obj, "method params"):
             if obj["method"] == "thread/started":

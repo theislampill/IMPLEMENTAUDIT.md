@@ -106,6 +106,16 @@ class _Request:
 
 
 @dataclass(frozen=True)
+class FrameReceipt:
+    """Half-open stdout byte span, completion-chunk clocks and serialized epoch."""
+    start: int
+    stop: int
+    wall_ms: int
+    monotonic_ns: int
+    epoch: int
+
+
+@dataclass(frozen=True)
 class Observation:
     """A revocable observation of one read reply. It grants no authority."""
     _connection: object
@@ -314,17 +324,25 @@ class RetainedConnection:
             self._identity = req.answer
             self._allocated = req.done = True
 
+    def _check_chunk_clocks(self, wall_ms, mono_ns):
+        """Profiles using receipt times may check each retained stdout chunk, including partials."""
+
+    def _deliver_frame(self, frame, receipt):
+        self._frame(frame)
+
     def _read(self, name):
         try:
             data = os.read(self._fds[name], 8192)
         except BlockingIOError:
             return
+        wall_ms, mono_ns = time.time_ns() // 1000000, time.monotonic_ns()
         self._epoch += 1
         if not data:
             self._eof[name] = True
             raise ValueError("partial EOF" if name == "stdout" and self._partial else f"{name} EOF")
         _require(self._retain(name, data), "cumulative capture ceiling exceeded")
         _require(name == "stdout", "diagnostic bytes observed")
+        self._check_chunk_clocks(wall_ms, mono_ns)
         start = 0
         while start < len(data):
             self._epoch += 1
@@ -336,7 +354,9 @@ class RetainedConnection:
                 break
             frame = bytes(self._partial)
             self._partial.clear()
-            self._frame(frame)
+            stop_offset = len(self._raw[name]) - len(data) + end + 1
+            receipt = FrameReceipt(stop_offset - len(frame) - 1, stop_offset, wall_ms, mono_ns, self._epoch)
+            self._deliver_frame(frame, receipt)
             start = end + 1
 
     def _write(self):
@@ -400,6 +420,12 @@ class RetainedConnection:
         self._pending = None
         return req.answer
 
+    def _initialize_params(self):
+        return {"clientInfo": {"name": "dg18_retained_observer", "version": "1"}}
+
+    def _start_params(self):
+        return {"cwd": self._workspace, "approvalPolicy": "never", "sandbox": "read-only"}
+
     def _operation(self, allocate):
         with self._condition:
             self._guard()
@@ -410,10 +436,9 @@ class RetainedConnection:
                 self._busy = True
                 self._deadline = min(self._expires, time.monotonic() + self._budget)
                 if allocate:
-                    self._exchange("initialize", {"clientInfo": {"name": "dg18_retained_observer", "version": "1"}})
+                    self._exchange("initialize", self._initialize_params())
                     self._exchange("initialized")
-                    result = self._exchange("thread/start", {"cwd": self._workspace, "approvalPolicy": "never",
-                                                             "sandbox": "read-only"})
+                    result = self._exchange("thread/start", self._start_params())
                 else:
                     result = self._exchange("thread/read", {"threadId": self._identity.thread_id,
                                                             "includeTurns": False})

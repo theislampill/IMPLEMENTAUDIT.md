@@ -5,6 +5,8 @@ It observes a bounded interval on an existing child. The caller owns admission,
 the original launch and its first outcome. The frozen allocation caller remains
 a distinct subject with terminal cleanup semantics.
 
+The [raw-cutoff observer](RAW_CUTOFF.md) is a separate, unselected producer-metadata facade.
+
 ## Interface
 
 | Call | Observed result |
