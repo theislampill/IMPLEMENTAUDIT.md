@@ -366,16 +366,17 @@ class RetainedConnection:
                     self._read("stderr")
                     self._write()
                     self._condition.notify_all()
+                    ready = self._pump_poll.poll(0)
+                    # Yield the lock even with queued input, but service a backlog promptly.
+                    delay = min(self._tick, .001) if ready else self._tick
+                    end = self._deadline if self._deadline is not None else self._expires
+                    delay = min(delay, end - time.monotonic())
+                    if delay > 0:
+                        self._condition.wait(delay)
                 except Exception as exc:
                     # Keep the detecting transition and its failure under one lock.
                     self._fail(exc)
                     return
-            try:
-                self._pump_poll.poll(int(self._tick * 1000))
-            except OSError as exc:
-                with self._condition:
-                    self._fail(exc)
-                return
 
     def _exchange(self, method, params=None):
         number = None
@@ -391,6 +392,7 @@ class RetainedConnection:
         _require(not self._partial, "incomplete inbound frame")
         self._epoch += 1
         req = self._pending = _Request(method, number, raw)
+        self._condition.notify_all()
         while not req.done:
             self._guard()
             self._condition.wait(max(0, self._deadline - time.monotonic()))
@@ -434,8 +436,12 @@ class RetainedConnection:
                 self._guard()
             except ValueError:
                 return False
-            if self._check_poll.poll(0):
-                self._epoch += 1
+            try:
+                if self._check_poll.poll(0):
+                    self._epoch += 1
+            except OSError as exc:
+                self._fail(exc)
+                return False
             return (token is self._latest and token._epoch == self._epoch and not self._partial
                     and not self._busy)
 

@@ -10,7 +10,7 @@ import sys
 import threading
 import time
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 try:
     from retained_connection import RetainedConnection
@@ -481,6 +481,189 @@ class RetainedTests(unittest.TestCase):
         self.assertIn("Expecting value", peer.conn.snapshot()["first_failure"])
         self.assertEqual(colliding_result, [peer.conn.snapshot()["first_failure"]])
 
+    def test_worker_poll_failure_precedes_contending_operation(self):
+        peer = Peer(self)
+        conn = peer.conn
+        pending = peer.call(conn.allocate)
+        sent = bytes.fromhex(peer.command("read"))
+        self.assertEqual(json.loads(sent)["method"], "initialize")
+        marker = "injected worker poll failure"
+        fault, contend, finished = threading.Event(), threading.Event(), threading.Event()
+        enter, leave = threading.Condition.__enter__, threading.Condition.__exit__
+        real_poll = conn._pump_poll.poll
+
+        def poll(timeout):
+            if threading.current_thread() is conn._reader and not fault.is_set():
+                fault.set()
+                raise OSError(marker)
+            return real_poll(timeout)
+
+        def reader_boundary(condition):
+            return (condition is conn._condition and threading.current_thread() is conn._reader
+                    and fault.is_set())
+
+        def at_enter(condition):
+            if reader_boundary(condition):
+                # Old reader must reacquire after detecting the error outside the lock.
+                contend.set()
+                if not finished.wait(2):
+                    raise AssertionError("contending operation missed the entry gate")
+            return enter(condition)
+
+        def at_exit(condition, *args):
+            result = leave(condition, *args)
+            if reader_boundary(condition):
+                # Corrected reader has already committed the error before this unlock.
+                contend.set()
+            return result
+
+        with patch.object(threading.Condition, "__enter__", at_enter), \
+             patch.object(threading.Condition, "__exit__", at_exit), \
+             patch.object(conn, "_pump_poll", Mock(poll=poll)):
+            try:
+                self.assertTrue(contend.wait(2))
+                with self.assertRaises(ValueError) as contender:
+                    conn.read_thread()
+            finally:
+                finished.set()
+                contend.set()
+            with self.assertRaises(ValueError) as waiter:
+                pending.result(2)
+        self.assertEqual((str(contender.exception), str(waiter.exception)), (marker, marker))
+        self.check_failed_release(peer, marker, sent)
+
+    def check_failed_release(self, peer, marker, sent):
+        self.assertEqual(peer.conn.snapshot()["first_failure"], marker)
+        with self.assertRaisesRegex(ValueError, marker):
+            peer.conn.read_thread()
+        record = peer.conn.close()
+        self.assertTrue(record.reaped)
+        self.assertEqual(record, peer.conn.close())
+        state = peer.conn.snapshot()
+        self.assertEqual((state["first_failure"], state["raw"]["stdin"]), (marker, sent))
+
+    def test_current_probe_error_permanently_revokes_observation(self):
+        peer = Peer(self)
+        peer.allocated()
+        token = peer.observe()
+        self.assertTrue(token.current())
+        conn = peer.conn
+        sent = conn.snapshot()["raw"]["stdin"]
+        caller, calls = threading.current_thread(), []
+        marker = "injected public readiness poll failure"
+        real_poll = conn._check_poll.poll
+
+        def poll(timeout):
+            if threading.current_thread() is caller:
+                calls.append(timeout)
+                if len(calls) == 2:
+                    raise OSError(marker)
+            return real_poll(timeout)
+
+        with patch.object(conn, "_check_poll", Mock(poll=poll)):
+            try:
+                first = token.current()
+            except OSError as exc:
+                first = str(exc)
+        self.assertEqual(calls, [0, 0])  # guard delegated, readiness probe faulted
+        self.assertEqual((first, token.current()), (False, False))
+        self.check_failed_release(peer, marker, sent)
+        self.assertFalse(token.current())
+
+    def test_registration_wakes_idle_reader_to_write_exact_request(self):
+        self.check_request_wakes_idle_reader(wait_error=False)
+
+    def test_reader_wait_error_wakes_request_and_survives_cleanup(self):
+        self.check_request_wakes_idle_reader(wait_error=True)
+
+    def check_request_wakes_idle_reader(self, wait_error):
+        peer = Peer(self)
+        peer.allocated()
+        conn = peer.conn
+        condition = conn._condition
+        sent = conn.snapshot()["raw"]["stdin"]
+        real_wait, real_notify = condition.wait, condition.notify_all
+        waiting = threading.Event()
+        delays, notified, woke = [], [], []
+        marker = "injected reader wait failure"
+
+        def wait(timeout):
+            if threading.current_thread() is conn._reader and not waiting.is_set():
+                delays.append(timeout)
+                waiting.set()
+                # Stretch only this wait so a tick cannot masquerade as notification.
+                woke.append(real_wait(2))
+                if wait_error:
+                    raise OSError(marker)
+                return woke[-1]
+            return real_wait(timeout)
+
+        def notify():
+            if (waiting.is_set() and threading.current_thread() is not conn._reader
+                    and conn._pending is not None and conn._pending.written == 0):
+                notified.append(conn._pending.method)
+            real_notify()
+
+        with patch.object(condition, "wait", wait), patch.object(condition, "notify_all", notify):
+            self.assertTrue(waiting.wait(2))
+            request = peer.call(conn.read_thread)
+            if wait_error:
+                with self.assertRaisesRegex(ValueError, marker):
+                    request.result(2)
+            else:
+                expected = wire({"method": "thread/read", "id": 3,
+                                 "params": {"threadId": "thread-A", "includeTurns": False}})
+                self.assertEqual(bytes.fromhex(peer.command("read")), expected)
+                peer.emit(wire({"id": 3, "result": {"thread": thread()}}))
+                self.assertTrue(request.result(2).current())
+        self.assertEqual(notified, ["thread/read"])
+        self.assertEqual(woke, [True])
+        self.assertGreater(delays[0], 0)
+        self.assertLessEqual(delays[0], conn._tick)
+        if wait_error:
+            # A real, unparsed release tail must not displace the active wait failure.
+            peer.emit(b"later diagnostic", "stderr")
+            self.check_failed_release(peer, marker, sent)
+            self.assertIn("unparsed stderr at release", conn.close().uncertainties)
+        else:
+            self.assertTrue(conn.close().reaped)
+
+    def test_backlog_yields_to_close_between_bounded_reads(self):
+        peer = Peer(self)
+        conn = peer.conn
+        real_read, real_wait = os.read, conn._condition.wait
+        payload = b" " * 512
+        waiting = threading.Event()
+        delays, woke = [], []
+
+        def short_read(fd, count):
+            if fd == conn._fds["stdout"] and threading.current_thread() is conn._reader:
+                count = min(count, 32)
+            return real_read(fd, count)
+
+        def wait(timeout):
+            if (threading.current_thread() is conn._reader and not waiting.is_set()
+                    and 0 < conn._seen["stdout"] < len(payload)):
+                delays.append(timeout)
+                waiting.set()
+                woke.append(real_wait(2))  # allow close to acquire deterministically
+                return woke[-1]
+            return real_wait(timeout)
+
+        with patch.object(os, "read", short_read), patch.object(conn._condition, "wait", wait):
+            peer.emit(payload)
+            self.assertTrue(waiting.wait(2))
+            record = conn.close()
+        self.assertTrue(record.reaped)
+        self.assertEqual(woke, [True])
+        self.assertGreater(delays[0], 0)
+        self.assertLessEqual(delays[0], .001)
+        state = conn.snapshot()
+        self.assertEqual(state["partial_bytes"], 32)
+        self.assertEqual(state["cleanup_bytes"]["stdout"], len(payload) - 32)
+        self.assertEqual(state["raw"]["stdout"], payload)
+        self.assertEqual(state["first_failure"], "closed with outstanding work")
+
     def test_release_detects_exit_before_issuing_its_own_signal(self):
         for action in ("exit", "disconnect"):
             with self.subTest(action=action):
@@ -492,11 +675,15 @@ class RetainedTests(unittest.TestCase):
         parked, resume = threading.Event(), threading.Event()
         real_join = peer.conn._reader.join
 
-        class ParkBetweenPumpIterations:
-            def poll(self, milliseconds):
+        enter = threading.Condition.__enter__
+        timed_out = threading.Event()
+
+        def park_before_enter(condition):
+            if condition is peer.conn._condition and threading.current_thread() is peer.conn._reader:
                 parked.set()
-                resume.wait(2)
-                return []
+                if not resume.wait(2):
+                    timed_out.set()
+            return enter(condition)
 
         def resume_for_join(timeout):
             resume.set()
@@ -504,7 +691,7 @@ class RetainedTests(unittest.TestCase):
 
         pidfd = os.pidfd_open(peer.p.pid)
         try:
-            with patch.object(peer.conn, "_pump_poll", ParkBetweenPumpIterations()), \
+            with patch.object(threading.Condition, "__enter__", park_before_enter), \
                  patch.object(peer.conn._reader, "join", resume_for_join):
                 self.assertTrue(parked.wait(1))
                 peer.command(action, 17 if action == "exit" else 0)
@@ -516,6 +703,7 @@ class RetainedTests(unittest.TestCase):
         finally:
             resume.set()
             os.close(pidfd)
+        self.assertFalse(timed_out.is_set())
         if action == "exit":
             self.assertEqual((record.actions, record.returncode), ((), 17))
             self.assertIn("exited", peer.conn.snapshot()["first_failure"] or "")
