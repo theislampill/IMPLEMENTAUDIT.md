@@ -59,7 +59,7 @@ class RecursiveFixture(shared.ProfileFixture):
         super().setUp()
         contract = self.A.contract_for(self.profile)["recursive"]
         for name in contract["roots"]:
-            if self.SOURCE_ADMISSION_ONLY and self.profile == TERMINAL and name == "docs/portal":
+            if self.SOURCE_ADMISSION_ONLY and name == "docs/portal":
                 H.copy_bounded_historical_portal(self.source)
             elif (ROOT/name).exists():
                 shutil.copytree(ROOT/name,self.source/name,dirs_exist_ok=True)
