@@ -27,6 +27,72 @@ spec.loader.exec_module(owner)
 
 
 class PreparationControls(unittest.TestCase):
+    def test_or_stage_a_requires_fixed_grant_before_start(self):
+        driver = _preparation_fixture_load('or_stage_a_startup', OR_SOURCE_TEMPLATE.with_name('owned_stdio_or_start.py'))
+        with mock.patch.object(driver.subprocess, 'Popen') as start:
+            with self.assertRaisesRegex(ValueError, 'OR_STAGE_A_GRANT_UNSELECTED'):
+                with driver.open_owned_or_stage_a_v1(None, None, None, emit=mock.Mock()):
+                    self.fail('an unselected Stage A yielded an interval')
+            start.assert_not_called()
+
+    @unittest.skipUnless(os.name == 'nt', 'Windows startup caller, inert host seam')
+    def test_or_stage_a_holds_one_pipe_pair_and_refuses_replay(self):
+        driver = _preparation_fixture_load('or_stage_a_interval', OR_SOURCE_TEMPLATE.with_name('owned_stdio_or_start.py'))
+        with tempfile.TemporaryDirectory(prefix='or-stage-a-inert-') as scratch:
+            root = Path(scratch).resolve()
+            profile = root / 'profile'
+            profile.mkdir()
+            config = profile / 'config.toml'
+            config.touch()
+            sessions = profile / 'sessions'
+            sessions.mkdir()
+            thread = '11111111-1111-1111-1111-111111111111'
+            rollout = sessions / ('rollout-' + thread + '.jsonl')
+            rollout.touch()
+            source = mock.Mock(__file__=str(OR_SOURCE_TEMPLATE))
+            producer = source.own_live_stdio_process_v1.return_value
+            binary = {'path': str(root / 'inert.exe'), 'bytes': driver.CLI_BYTES, 'sha256': driver.CLI_SHA256}
+            producer.process_identity = {'image': binary['path']}
+            facts = {'source_path': str(rollout), 'thread_id': thread}
+            producer.loop.call.return_value = {'thread': {'id': thread}}
+            producer.loop.live_acquisition_facts_v1.return_value = facts
+            claim = mock.Mock(__file__=str(SCRIPTS / 'claim-run-rotation.py'))
+            predecessor = {'pointer': 'preimage', 'marker': 'marker'}
+            claim.managed.return_value = predecessor
+            grant = {'operation': 'fixture', 'expected_old': predecessor, 'binary': binary,
+                     'profile': str(profile), 'profile_config': {'path': str(config)},
+                     'runner_template': driver._runner_template(Path(driver.__file__).read_bytes()),
+                     'producer_pins': {kind: {'path': str(path)} for kind, path in {
+                         'source_owner': OR_SOURCE_TEMPLATE, 'loop': OR_SOURCE_TEMPLATE.with_name('owned_stdio_loop.py'),
+                         'helper': OR_SOURCE_TEMPLATE.with_name('bounded_source_owner.py'),
+                         'claim': Path(claim.__file__)}.items()},
+                     'initialize': {'clientInfo': {'name': 'inert'}}, 'thread_start': {'cwd': str(root / 'repo')},
+                     'expires_at_ms': time.time_ns() // 1_000_000 + 10000, 'maximum_seconds': 9}
+            claim.decode_json.return_value = grant
+            claim.PinnedFile.return_value.__enter__ = mock.Mock(return_value=mock.Mock())
+            claim.PinnedFile.return_value.__exit__ = mock.Mock(return_value=False)
+            claim.PinnedFile.return_value.__enter__.return_value.read.return_value = Path(driver.__file__).read_bytes()
+            with mock.patch.object(driver, 'OR_STAGE_A_GRANT_PIN', {'fixture': True}), \
+                    mock.patch.object(driver, '_runner_template', return_value=grant['runner_template']), \
+                    mock.patch.object(driver, '_held_pin', return_value=(mock.Mock(), b'inert')), \
+                    mock.patch.object(driver, '_validate_scope'), \
+                    mock.patch.object(driver.subprocess, 'Popen') as start:
+                with driver.open_owned_or_stage_a_v1(claim, source, {'repo': root / 'repo'}, emit=mock.Mock()) as live:
+                    self.assertEqual(live, (producer, facts))
+                    self.assertIs(source.own_live_stdio_process_v1.call_args.args[0], start.return_value)
+                    argv, = start.call_args.args
+                    self.assertEqual(argv, [binary['path'], 'app-server', '--listen', 'stdio://'])
+                    self.assertEqual([call.args[0] for call in producer.loop.call.call_args_list],
+                                     ['initialize', 'thread/start', 'thread/read'])
+                    producer.loop.notify.assert_called_once()
+                    producer.loop.close.assert_not_called()
+                producer.loop.close.assert_called_once()
+                producer.finish.assert_called_once_with()
+                with self.assertRaises(FileExistsError):
+                    with driver.open_owned_or_stage_a_v1(claim, source, {'repo': root / 'repo'}, emit=mock.Mock()):
+                        self.fail('Stage A reused the spent operation marker')
+                start.assert_called_once()
+
     def test_prospective_rotation_source_leaves_c02_materializer_peers_exact(self):
         manifests = json.loads((REPO / 'source-peers/native-runtime/SOURCE_MANIFEST.json').read_bytes())
         for name in ('compaction-source-owner-codex-app.py', 'owned_stdio_loop.py'):
@@ -50,6 +116,71 @@ class PreparationControls(unittest.TestCase):
                 fixture.source.prepare_owned_rotation_observation_v1(
                     fixture.runtime, fixture.producer, fixture.claim, fixture.context)
         fixture.producer.check.assert_called_once_with()
+
+    def test_prospective_factory_preserves_selected_source_identity(self):
+        from native_input_adapter_test import binding
+
+        source = _preparation_fixture_load('rotation_factory_source', OR_SOURCE_TEMPLATE)
+        helper = mock.Mock()
+        helper.load_live_claim_v1.return_value = owner
+        evidence = binding()
+        runtime = ({'root_thread_id': evidence['thread_id']},)
+        pins = dict.fromkeys(('helper', 'runner', 'loop', 'claim'))
+        pins['source_owner'] = {'path': str(OR_SOURCE_TEMPLATE)}
+        process = object()
+        emit = mock.Mock()
+
+        def construct(child, source_owner, claim, retained_pins, **kwargs):
+            self.assertIs(child, process)
+            self.assertIs(claim, owner)
+            self.assertIs(retained_pins, pins)
+            self.assertIs(kwargs['emit'], emit)
+            producer = types.SimpleNamespace(source_owner=source_owner, claim=claim, loop=mock.Mock())
+            producer.loop._live_producer = producer
+            return producer
+
+        helper.OwnedStdioLiveProducerV1.side_effect = construct
+        with mock.patch.object(source, '_np_module', return_value=helper), \
+                mock.patch.object(source, 'OWNED_STDIO_SELECTION_PIN', {'fixture': True}), \
+                mock.patch.object(source, '_np_selection', return_value=runtime[0]), \
+                mock.patch.object(owner, 'native_preparation_for_owned_stdio_v1') as prepare:
+            producer = source.own_live_stdio_process_v1(process, pins, emit=emit)
+            context = object()
+            self.assertIs(source.prepare_owned_rotation_observation_v1(runtime, producer, owner, context),
+                          prepare.return_value)
+            prepare.assert_called_once_with(runtime, producer, context, source.__file__,
+                                            owned_observation=True)
+            preparation = object.__new__(owner.NativeInputPreparationV1)
+            preparation._owned_observation = True
+            preparation._producer = producer
+            preparation.context = context
+            preparation.request = {key: evidence[key] for key in ('subject', 'source_bytes', 'source_tokens')}
+            preparation.accepted_at = 1
+            preparation._check = mock.Mock()
+            with mock.patch.object(owner, '_native_preparation_producer_v1', return_value=preparation):
+                state = source.arm_prepared_rotation_input_v1(runtime, producer, owner, preparation, evidence)
+                producer.loop.arm_rotation_observation_v1.assert_called_once_with(state)
+                nomination = dict(evidence)
+                del nomination['turn_id']
+                params = {'threadId': nomination['thread_id']}
+                source.arm_next_prepared_rotation_input_v1(runtime, producer, owner, preparation, params, nomination)
+                producer.loop.arm_next_rotation_observation_v1.assert_called_once_with(
+                    params, nomination, type(state))
+                with self.assertRaisesRegex(ValueError, 'DIFFERS_FROM_PREPARED_REQUEST'):
+                    source.arm_next_prepared_rotation_input_v1(runtime, producer, owner, preparation, params,
+                                                              dict(nomination, source_bytes=0))
+                producer.loop.arm_next_rotation_observation_v1.assert_called_once()
+                substitute = source.own_live_stdio_process_v1(process, pins, emit=emit)
+                with self.assertRaisesRegex(ValueError, 'ROTATION_REQUIRES_SELECTED_PRODUCER_AND_ACCEPTED_REQUEST'):
+                    source.arm_prepared_rotation_input_v1(runtime, substitute, owner, preparation, evidence)
+                substitute.loop.arm_rotation_observation_v1.assert_not_called()
+                with mock.patch.object(source, 'OWNED_STDIO_SELECTION_PIN', None):
+                    with self.assertRaisesRegex(ValueError, 'ROTATION_REQUIRES_SELECTED_PRODUCER_AND_ACCEPTED_REQUEST'):
+                        source.arm_prepared_rotation_input_v1(runtime, producer, owner, preparation, evidence)
+            producer.source_owner = types.SimpleNamespace(**vars(source))
+            with self.assertRaisesRegex(ValueError, 'ROTATION_REQUIRES_SELECTED_PRODUCER'):
+                source.prepare_owned_rotation_observation_v1(runtime, producer, owner, context)
+            prepare.assert_called_once()
 
     def test_c02_capture_grant_binds_template_without_a_hash_cycle(self):
         path = SOURCE_TEMPLATE.with_name('owned_stdio_capture.py')
@@ -140,6 +271,19 @@ for line in sys.stdin:
             self.assertEqual(owner.git(root, 'for-each-ref'), b'')
 
     def test_armed_owned_transport_retains_exact_rotation_input_until_next_ingress(self):
+        self._check_owned_rotation_transport(early_frames=False)
+
+    def test_owned_transport_binds_fast_turn_before_first_usage_frame(self):
+        for first in ('reply', 'notification'):
+            with self.subTest(first=first):
+                self._check_owned_rotation_transport(early_frames=True, first=first)
+
+    def test_owned_transport_refuses_substituted_nominated_turn_and_request(self):
+        for first in ('foreign', 'wrong-request'):
+            with self.subTest(first=first):
+                self._check_owned_rotation_transport(early_frames=True, first=first)
+
+    def _check_owned_rotation_transport(self, *, early_frames, first='reply'):
         from native_input_adapter_test import THREAD, TURN, binding, exact, reported_window, terminal
 
         source = _preparation_fixture_load('rotation_owned_stdio_source', OR_SOURCE_TEMPLATE)
@@ -150,6 +294,7 @@ import json, sys, time
 from pathlib import Path
 start, advance = map(Path, sys.argv[1:3])
 frames = json.loads(sys.argv[3])
+first = sys.argv[4]
 for line in sys.stdin:
     request = json.loads(line)
     method = request['method']
@@ -160,6 +305,10 @@ for line in sys.stdin:
         result = {'thread': {'id': frames[0]['params']['threadId'], 'path': '/fixture/source.jsonl'}}
     elif method == 'turn/start':
         result = {'turn': {'id': frames[0]['params']['turnId']}}
+        if first in {'notification', 'foreign'}:
+            turn = result['turn']['id'] if first == 'notification' else 'wrong-turn'
+            print(json.dumps({'method': 'turn/started', 'params': {
+                'threadId': frames[0]['params']['threadId'], 'turn': {'id': turn}}}), flush=True)
     print(json.dumps({'id': request['id'], 'result': result}), flush=True)
     if method in {'turn/start', 'thread/read'}:
         trigger = start if method == 'turn/start' else advance
@@ -173,18 +322,39 @@ for line in sys.stdin:
         with tempfile.TemporaryDirectory(prefix='rotation-owned-fence-') as directory:
             start, advance = (Path(directory) / name for name in ('start', 'advance'))
             with subprocess.Popen([sys.executable, '-I', '-B', '-c', child, str(start),
-                                   str(advance), frames], stdin=subprocess.PIPE, stdout=subprocess.PIPE) as process:
+                                   str(advance), frames, first], stdin=subprocess.PIPE, stdout=subprocess.PIPE) as process:
                 loop = transport.OwnedStdioLoop(process, source, emit=lambda event: None, mode='strict')
                 try:
                     deadline = time.monotonic() + 10
                     loop.call('initialize', {}, deadline)
                     loop.notify('initialized', {}, deadline)
                     loop.call('thread/start', {'cwd': directory, 'experimentalRawEvents': True}, deadline)
-                    loop.call('turn/start', {'threadId': THREAD}, deadline)
+                    request = {'threadId': THREAD}
                     native = owner.projection_helper().native_inputs_module_v1()
-                    state = native.NativeInputState(binding())
-                    loop.arm_rotation_observation_v1(state)
-                    start.touch()
+                    if early_frames:
+                        nomination = binding()
+                        del nomination['turn_id']
+                        loop.arm_next_rotation_observation_v1(request, nomination, native.NativeInputState)
+                        start.touch()
+                        if first == 'wrong-request':
+                            with self.assertRaisesRegex(ValueError, 'differs from the nominated observation'):
+                                loop.call('turn/start', dict(request, model='substituted'), deadline)
+                            self.assertIsNone(loop.native_state)
+                            self.assertEqual(loop._ordinal, 2)
+                            return
+                        if first == 'foreign':
+                            with self.assertRaisesRegex(ValueError, 'interval unavailable'):
+                                loop.call('turn/start', request, deadline)
+                            self.assertRegex(str(loop._failure), 'actual turn differs')
+                            self.assertIsNotNone(loop.native_state._problem)
+                            return
+                        loop.call('turn/start', request, deadline)
+                        state = loop.native_state
+                    else:
+                        loop.call('turn/start', request, deadline)
+                        state = native.NativeInputState(binding())
+                        loop.arm_rotation_observation_v1(state)
+                        start.touch()
                     loop.wait_terminal(TURN, deadline)
                     with self.assertRaises(source.QuiescenceRefusal):
                         loop.rotation_observation_fence_v1(state)
@@ -476,7 +646,8 @@ class RendezvousMechanics(unittest.TestCase):
         self.selected = {key: self.context[key] for key in ('controller', 'claim_id', 'run_root_identity')}
         self.selected.update(repo=str(self.root), issuer='CONSTRUCTED_ISSUER_NOT_AUTHORITY',
             source_owner='codex-owned-stdio-canonical-episode-public-source-v1', source_contract_sha256='a'*64,
-            provider_selection_sha256='b'*64, producer_sha256='c'*64,
+            provider_selection_sha256='b'*64,
+            producer_sha256=hashlib.sha256(OR_SOURCE_TEMPLATE.read_bytes()).hexdigest(),
             owner_decision_locator='CONSTRUCTED_NO_OWNER_DECISION')
         self.current_selection = dict(self.selected)
         self.stack.enter_context(mock.patch.object(owner, '_native_selection_v1', side_effect=lambda _: dict(self.current_selection)))
@@ -619,6 +790,51 @@ class RendezvousMechanics(unittest.TestCase):
         self.assertTrue(finished.wait(5))
         self.assertNotIn('error', result)
         self.assertTrue(result['entered'])
+
+    def test_selected_or_reservation_publishes_and_claim_resolver_preserves_cutoff(self):
+        source = _preparation_fixture_load('rotation_reservation_source', OR_SOURCE_TEMPLATE)
+        with mock.patch.object(owner, '_NATIVE_INPUT_RESOLVED_V1', None):
+            self.read.take = mock.Mock(return_value=(self.context, self.predecessor))
+
+            def claim(_capability):
+                resolved = owner._resolve_native_input_state_v1(
+                    self.native, self.context['controller'])
+                return_state.update(snapshot=resolved._snapshot, window=resolved._reported_window,
+                                    received_monotonic=resolved._received_monotonic_ns,
+                                    revision=resolved._revision)
+
+            return_state = {}
+            self.preparation.register()
+            result, finished = self.start_consumer(claim)
+            self.preparation.wait_request()
+            state, grant = self.fresh_source()
+            selected = dict(profile_id=source.OWNED_STDIO_PROFILE,
+                            native_executable={'path': sys.executable})
+            episode = {'host_and_scope': {'host_session_id': state._binding['thread_id']},
+                       'binding_digest': grant['episode_binding_sha256']}
+            with mock.patch.object(source, 'OWNED_STDIO_SELECTION_PIN',
+                                   {'sha256': self.selected['provider_selection_sha256']}), \
+                 mock.patch.object(source, '_np_episode', return_value=episode), \
+                 mock.patch.object(self.host, 'args', [sys.executable, 'app-server', '--listen', 'stdio://']), \
+                 mock.patch.object(owner, 'resolve_predecessor', return_value=self.predecessor):
+                reservation = source.OwnedStdioRotationReservationV1(
+                    (selected,), state, self.host, owner, self.context, grant)
+                try:
+                    reservation.publish_ready()
+                    self.assertEqual(reservation.ready_outcome, 'EXACT_READY_READBACK')
+                    self.assertTrue(finished.wait(5), 'constructed claim resolver did not finish')
+                    self.assertNotIn('error', result)
+                    self.assertEqual(self.head_record()['phase'], 'CLAIMED')
+                    self.assertEqual(return_state, dict(snapshot=state._snapshot,
+                        window=state._reported_window, received_monotonic=state._received_monotonic_ns,
+                        revision=state._revision))
+                    self.verify_canonical()
+                finally:
+                    resolved = owner._NATIVE_INPUT_RESOLVED_V1
+                    if resolved is not None:
+                        resolved[-1].close()
+                    reservation.finish()
+            self.assertEqual(self.head_record()['phase'], 'REVOKED')
 
     def test_inert_record_is_never_native_input(self):
         self.preparation.register()
