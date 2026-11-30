@@ -1488,6 +1488,10 @@ def _native_document(data, path, schema):
     return obj
 _NATIVE_STATIC_OWNER_SHA256 = '28d1b5d0a3dcaa99886ebbe0123481b9c02be5fc5dff9b36527a144fddeb2a62'
 _NATIVE_STATIC_OWNER_BYTES = 441955
+_NATIVE_STATIC_OWNER_PROFILES_V1 = {
+    _NATIVE_STATIC_OWNER_SHA256: _NATIVE_STATIC_OWNER_BYTES,
+    '41c9ada5cc8251c91a662d86aca040fbe062b97c985570455ca91ded254417a6': 441955,
+}
 NATIVE_SOURCE_MAX_ENTRIES = 1024
 NATIVE_SOURCE_MAX_FILES = 256
 NATIVE_SOURCE_MAX_FILE_BYTES = 256 * 1024
@@ -1520,13 +1524,12 @@ def _native_static_owner_module_v1():
             opened = os.fstat(stream.fileno())
             if identity(opened) != identity(before):
                 raise OSError('source owner changed before read')
-            raw = stream.read(_NATIVE_STATIC_OWNER_BYTES + 1)
+            raw = stream.read(max(_NATIVE_STATIC_OWNER_PROFILES_V1.values()) + 1)
             after = os.fstat(stream.fileno())
         final = path.lstat()
         if (identity(before) != identity(opened) or identity(opened) != identity(after)
                 or identity(after) != identity(final)
-                or len(raw) != _NATIVE_STATIC_OWNER_BYTES
-                or hashlib.sha256(raw).hexdigest() != _NATIVE_STATIC_OWNER_SHA256):
+                or len(raw) != _NATIVE_STATIC_OWNER_PROFILES_V1.get(hashlib.sha256(raw).hexdigest())):
             raise OSError('source owner byte identity changed')
         module = types.ModuleType('_implementaudit_r0035_static_owner')
         module.__file__ = str(path)
@@ -2152,7 +2155,7 @@ def _native_continuity(repo_root, run_root, *, _source_reads=None, _current_read
         verified = call(['--verify-resume-receipt', receipt])
         if verified != receipt:
             raise WorkGraphError('native continuity receipt readback mismatch')
-    request = dict(source=base64.b64encode(owner_raw).decode('ascii'), sha256=_NATIVE_STATIC_OWNER_SHA256,
+    request = dict(source=base64.b64encode(owner_raw).decode('ascii'), sha256=hashlib.sha256(owner_raw).hexdigest(),
                    path=str(owner_path), repository=str(repo))
     environment = owner._native_child_environment(host)
     result = subprocess.run([sys.executable, '-I', '-S', '-B', '-c', _NATIVE_FIXED_GIT_READ_BOOTSTRAP],
@@ -2368,6 +2371,7 @@ _NATIVE_ROUTE_PRODUCER_PROFILES_V1 = {
     'f494eec4e5f7e624dca843005afd4b17f3828841874526c2e035fe28c6bf5c4a': 393151,
     '7f2305da1d5059ee9b010a8122a4901b7e0a42e92f8f9b1191d23326d7ab80ad': 393456,
     '59fd223c0a7493d94a3097c0b7d64327ff310b8af703a215a59fab2ac9ce974d': 393766,
+    'e58e0d48e81c195c04baec70ba4ac7ea582e94adc12bcb8052605b9e7a8d38be': 407865,
 }
 
 

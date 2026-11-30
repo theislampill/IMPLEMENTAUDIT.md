@@ -30,8 +30,8 @@ from collections import Counter
 
 # The controller's existing source identity transitively binds this new owner.
 # Rebind both reviewed files together; missing, aliased or changed bytes fail closed.
-_QUERY_POLICY_MODULE_SHA256 = '650e8353dc4b55c45ba3988bfc156be2b7bb9372289ab13c5b92eb5bcf48b8c8'
-_QUERY_POLICY_MODULE_BYTES = 204440
+_QUERY_POLICY_MODULE_SHA256 = '709b8899c0348ac765331f20a56f3e0622d581f5586e3739c5b91cc1a5977ac2'
+_QUERY_POLICY_MODULE_BYTES = 208178
 def _load_query_policy_module():
     import hashlib as _hashlib
     import os as _os
