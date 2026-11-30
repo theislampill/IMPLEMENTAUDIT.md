@@ -325,6 +325,39 @@ RETURN. The
 command independently resolves any execution receipts before storing its exact
 bytes as the canonical `RETURNED` successor. Neither state advances.
 
+### Governed Andon destination
+
+The trusted Linux broker prepares an absolute Unix stream listener in
+root or broker-owned custody and selects the authenticated destination account.
+Only the broker account owns the route checkout, mode-0700 Git common directory,
+policy and route mutations. With the exact current REQUIRED record, invoke
+`provision-andon-receiver` using the normal controller, request and host-binding
+options plus `--expected-record`, `--route-transaction-id`, `--receiver-account`
+and `--receiver-socket`. The issuer resolves the account via the system account
+database and creates the policy once. OPEN binds the endpoint, role and
+transaction and generates a fresh challenge before dispatch. The packet producer
+receives the public child envelope. The broker retains sole route write access.
+
+For RETURN and COMPLETE, the broker passes the accepted Unix stream descriptor
+as `--receiver-peer-fd` to the normal route command. Pass only the accepted
+connection and leave its stream to the product and endpoint process. The
+receiver checks kernel peer UID/GID and the bound listener before reading the
+return. It sends a 32-byte challenge, then accepts exactly 32 response bytes
+and peer write EOF within five seconds. The response is SHA-256 over
+`b"implementaudit.andon-return-response.v1\0"`, the challenge, a zero byte,
+the ASCII route transaction ID, a zero byte, ASCII `return` or `complete`,
+a zero byte and the binary SHA-256 of the exact delivered return. The endpoint
+reads the actual return before answering. The kernel identity remains the
+authorization predicate. The challenge joins that connection to the exact
+transaction, phase and return bytes.
+
+Legacy governed Andon records remain readable. An already-open or returned
+legacy record needs owner reconciliation. A prior terminal record supplies
+historical observation with no fresh authorization. On broker, listener or
+destination loss, preserve the exact record and reconcile any issued attempt
+before requesting fresh authorization. Non-Linux governed Andon requires an
+authenticated transport to be implemented before it can open.
+
 `complete --expected-record <oid> --packet <path> --return <path> --decision
 <path>` rereads controller, ordinary continuity (v3 substitutes exact native
 occurrence and predecessor custody), host binding, predicate, child, packet,

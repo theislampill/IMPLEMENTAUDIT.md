@@ -640,6 +640,31 @@ establish current runtime state, grant authority, or certify a native episode.
 - The prospective validator bytes must join the Stop route, DG18 initializer
   and DG16 readers before a shared freeze. Preserve all historical tuples.
 
+## DG17-M11-RETURN-OWNER
+
+- Scope and authority: the [route transaction owner](source-peers/route-graph/skills/implementaudit/scripts/route-transaction.py)
+  authenticates governed Andon returns. The controller's trusted receiver
+  broker owns route writes and provisions the intended destination before OPEN.
+  The packet producer receives public routing and packet bytes only.
+- The trusted provisioning entry resolves the expected destination account
+  through Linux, validates the listener, and creates an exact transaction policy
+  in owner-only Git custody. OPEN binds controller, transaction, role, UID/GID,
+  socket path and inode and generates a fresh binary challenge. The host broker
+  passes the accepted Unix socket to RETURN and COMPLETE. The actual route
+  receiver checks Linux `SO_PEERCRED` before reading the proposed return. The
+  correct endpoint attests the phase and exact bytes with a bounded challenge
+  reply before CAS. OPEN, RETURNED and SATISFIED retain that exact destination.
+  Packet/return identity, destination authentication, governor disposition and
+  original programme acceptance are separate facts.
+- Missing or mismatched endpoint evidence leaves the current ref unchanged. Legacy
+  OPEN and RETURNED remain inspectable and require owner reconciliation without
+  rebinding or replay. Legacy SATISFIED remains readable and cannot grant fresh
+  advancement or replay authorization. A new attempt requires reconciliation of
+  prior effects plus separately authorised fresh entry and provisioning.
+  Direct cord-pull uses its existing actual-caller transport. Non-Linux
+  governed Andon launch fails closed. Native broker custody and original
+  ownership behaviour require separate observation.
+
 ## DG17-PHASE-OUTPUT-ADMISSION
 
 - Scope: a governing proposed DONE record with an explicit literal-output

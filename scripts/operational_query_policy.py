@@ -1286,7 +1286,7 @@ def _route_lifecycle(record, records, omissions):
     life = record["lifecycle"]
     v4 = record.get("recovery_capsule", {}).get("schema") == "implementaudit.post-compaction-recovery.v4"
     _route_closed(life, "state required_record_oid delivery child_return governor_decision governor_decision_count source_event_status" + (" attempt_evidence" if v4 else ""),
-                  "execution_evidence logical_task", "route lifecycle")
+                  "execution_evidence logical_task return_destination", "route lifecycle")
     abandoned = record["route_state"] == "ABANDONED"
     _route_require(life["state"] in ({"OPEN", "RETURNED"} if abandoned else {record["route_state"]}), "route lifecycle state differs")
     _route_oid(life["required_record_oid"], "required record")
@@ -1294,6 +1294,28 @@ def _route_lifecycle(record, records, omissions):
     _route_require(len(argv) == 2 and argv[0] == "route-trigger" and argv[1] in _route_child_map,
         "full route lifecycle has no exact mapped governed-child action")
     selected_child = _route_child_map[argv[1]]
+    if "return_destination" in life:
+        _route_require(selected_child == "audit-andon" and type(life["return_destination"]) is dict,
+                       "route destination has a foreign child or wrong shape")
+        destination = life["return_destination"]
+        if destination.get("schema") == "implementaudit.andon-return-capability.v1":
+            _route_closed(destination, "schema capability_digest", label="legacy destination binding")
+            _route_sha(destination["capability_digest"], "legacy destination commitment")
+        else:
+            _route_closed(destination, "schema controller_id route_transaction_id role uid gid socket_path challenge socket_device socket_inode",
+                          label="kernel destination binding")
+            _route_constants(destination, {
+                "schema": "implementaudit.andon-receiver-endpoint.v1", "role": "governed-andon-return-owner",
+                "controller_id": record["controller_id"], "route_transaction_id": record["route_transaction_id"],
+            }, "kernel destination binding")
+            _route_require(all(type(destination[k]) is int and 0 < destination[k] < 2**32 - 1
+                               for k in ("uid", "gid"))
+                           and all(type(destination[k]) is int and destination[k] >= 0
+                                   for k in ("socket_device", "socket_inode")),
+                           "kernel destination identities are malformed")
+            _route_match(destination["challenge"], "[a-f0-9]{64}", "kernel destination challenge")
+            _route_require(type(destination["socket_path"]) is str and destination["socket_path"].startswith("/")
+                           and "\0" not in destination["socket_path"], "kernel destination socket differs")
     if "logical_task" in life:
         task = life["logical_task"]
         _route_match(task, "[a-z0-9][a-z0-9_-]{0,127}", "logical task")
@@ -1474,7 +1496,7 @@ def _route_result(value, records, omissions):
         _route_constants(value, {"decision": "REQUIRED", "route_state": "SATISFIED", "advance_allowed": True,
             "enforcement_available": True, "governor_decision_count": 1, "post_return_currentness": "VERIFIED", "history_read_performed": False}, "route completion")
     elif status == "CURRENT":
-        _route_closed(value, core + " classification admission_required obligation_id route_transaction_id selected_child governor_decision_count history_query history_read_performed mirror_claim mirror_status projection_status proof_layers host_activation_proven", "presentation", "current route result")
+        _route_closed(value, core + " classification admission_required obligation_id route_transaction_id selected_child governor_decision_count history_query history_read_performed mirror_claim mirror_status projection_status proof_layers host_activation_proven", "presentation destination_binding", "current route result")
         _route_constants(value, {"enforcement_available": True, "history_read_performed": False, "proof_layers": _route_proof_layers, "host_activation_proven": False}, "current result")
         _route_require(value["decision"] in {"PENDING", "NOT_REQUIRED", "REQUIRED"}, "current result decision differs")
         _route_require(value["projection_status"] in {"CURRENT", "INVALID", "LEGACY_ABSENT", "UNAVAILABLE"} and
@@ -1487,8 +1509,12 @@ def _route_result(value, records, omissions):
             for key in ("obligation_id", "route_transaction_id"): _route_sha(value[key], "current " + key)
         else:
             _route_constants(value, {"route_state": None, "selected_child": None, "obligation_id": None, "route_transaction_id": None}, "non-required current result")
+        destination = value.get("destination_binding")
+        if "destination_binding" in value:
+            expected = ("UNPROVISIONED",) if value["route_state"] == "UNSATISFIED" else ("KERNEL_ENDPOINT_BOUND", "LEGACY_UNBOUND")
+            _route_require(value["selected_child"] == "audit-andon" and destination in expected, "current destination binding differs")
         _route_constants(value, {"governor_decision_count": int(value["route_state"] == "SATISFIED"),
-            "advance_allowed": required and value["route_state"] == "SATISFIED",
+            "advance_allowed": required and value["route_state"] == "SATISFIED" and destination != "LEGACY_UNBOUND",
             "admission_required": value["decision"] == "NOT_REQUIRED"}, "current result")
         _route_require(value["history_query"] is None or type(value["history_query"]) is dict, "history query is not captured object data")
         _route_require(value["mirror_claim"] in {"ABSENT", "PENDING", "SATISFIED"}, "mirror claim is unknown")
@@ -1520,6 +1546,19 @@ def _route_result(value, records, omissions):
             _route_sha(returned["packet_digest"], "returned result packet")
             _route_require(type(returned["payload"]) is dict, "returned result payload is not an object")
             _route_omission(omissions, "Return-result packet predecessor and nested execution evidence need the separately captured route lifecycle", "EVIDENCE")
+    elif status in {"REPLAY_NO_OP", "STANDING_APPLIES", "TERMINAL_NO_OP", "NEW_SOURCE_REVIEW_REQUIRED"}:
+        _route_closed(value, "schema status decision route_state target_state advance_allowed record_oid record_identity source_identity source_event_relation effects history_read_performed",
+                      "destination_binding", "route replay")
+        destination = value.get("destination_binding")
+        _route_require(destination in (None, "KERNEL_ENDPOINT_BOUND", "LEGACY_UNBOUND"), "replay destination binding differs")
+        _route_constants(value, {"decision": "REQUIRED", "route_state": "SATISFIED", "target_state": "SATISFIED",
+            "advance_allowed": status != "NEW_SOURCE_REVIEW_REQUIRED" and destination != "LEGACY_UNBOUND",
+            "history_read_performed": False}, "route replay")
+        _route_match(value["source_identity"], "[A-Za-z0-9][A-Za-z0-9._:-]{0,255}", "replay source identity")
+        relation = {"SAME_SOURCE"} if status in {"REPLAY_NO_OP", "STANDING_APPLIES"} else {"DISTINCT_SOURCE_SAME_BODY", "DISTINCT_SOURCE_DISTINCT_BODY"}
+        _route_require(value["source_event_relation"] in relation, "replay source relation differs")
+        effects = _route_closed(value["effects"], "instruction_rows route_transactions lifecycle_transitions mutation_authorizations task_dispatches external_effects", label="replay effects")
+        _route_require(all(type(count) is int and count == 0 for count in effects.values()), "replay reports nonzero effects")
     elif status in {"RECOVERY_UNSATISFIED", "RECOVERY_OPEN", "RECOVERY_RETURNED", "RECOVERY_SATISFIED"}:
         _route_closed(value, "schema status decision record_oid record_identity route_transaction_id obligation_id route_state advance_allowed continuity_current ordinary_effect_authority subject_cause_attested recovery_cognition_accepted owner_reconciliation_required idempotent", label="recovery result")
         _route_constants(value, {"decision": "REQUIRED", "route_state": status.removeprefix("RECOVERY_"), "advance_allowed": False,
