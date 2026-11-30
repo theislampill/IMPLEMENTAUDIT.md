@@ -86,35 +86,6 @@ def kernel_export_fixture(root, name, raw, ident='1'):
     return entry
 
 
-def apparmor_abi5_compiler():
-    """Host-only check: AppArmor parser exists and emits Ubuntu ABI5 wire bytes."""
-    parser = Path('/usr/sbin/apparmor_parser')
-    if sys.platform != 'linux' or not parser.is_file():
-        return False
-    env = {'PATH': '/usr/bin:/bin', 'LANG': 'C', 'LC_ALL': 'C', 'TZ': 'UTC'}
-    try:
-        version = subprocess.run([str(parser), '--version'], env=env, cwd='/',
-            stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=10, check=False)
-        if version.returncode != 0 or not version.stdout:
-            return False
-        match = re.fullmatch(rb'AppArmor parser version ([0-9]+)(?:\.[0-9]+){1,2}(?:-[A-Za-z0-9.+-]+)?',
-            version.stdout.splitlines()[0])
-        if match is None:
-            return False
-        argv = [str(parser), '--config-file=/dev/null', '--skip-cache',
-            '--skip-read-cache', '--jobs=0', '--skip-kernel-load', '--stdout']
-        if int(match.group(1)) >= 5:
-            argv.append('--zstd-compress-level=0')
-        probe = subprocess.run(argv, input=b'abi <abi/4.0>,\nprofile abi5-probe /nonexistent flags=(unconfined) { userns, }\n',
-            env=env, cwd='/', stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=10, check=False)
-    except (OSError, subprocess.SubprocessError):
-        return False
-    return probe.returncode == 0 and probe.stdout.startswith(b'\x04\x08\x00version\x00\x02\x05\x00\x00\x00')
-
-
-APPARMOR_ABI5_COMPILER = apparmor_abi5_compiler()
-
-
 class CompositeSourceCases(unittest.TestCase):
     def c5_selected_source_fixture(self, mode):
         """Explicit historical/current source data; no host or native receipt."""
@@ -640,6 +611,52 @@ class CompositeSourceCases(unittest.TestCase):
             for raw in (b"", b"x" * 50178, b"x" * 50179):
                 with self.subTest(size=len(raw)), self.assertRaisesRegex(ValueError, "package pin"):
                     decode(raw)
+
+    @unittest.skipUnless(sys.platform == "linux", "fixed Linux hosted launcher prerequisite")
+    def test_c5_hosted_vendored_launcher_decodes_without_network(self):
+        owner = load("c5_vendored_launcher", ROOT / "scripts/qualify-work-graph-c5-setup.py")
+        with mock.patch.object(owner, "hosted_download", side_effect=AssertionError("vendor download attempted")):
+            for offline in (True, False):
+                launcher, package = owner.hosted_launcher_package(offline=offline)
+                self.assertEqual(len(launcher), owner.PIN["bytes"])
+                self.assertEqual(hashlib.sha256(launcher).hexdigest(), owner.PIN["sha256"])
+                self.assertEqual(package, {"path": owner.HOSTED_PACKAGE_MEMBER})
+
+    @unittest.skipUnless(sys.platform == "linux", "fixed Linux hosted launcher prerequisite")
+    def test_c5_hosted_corrupt_or_aliased_vendor_refuses_without_fallback(self):
+        owner = load("c5_invalid_vendor", ROOT / "scripts/qualify-work-graph-c5-setup.py")
+        with tempfile.TemporaryDirectory(prefix="c5-invalid-vendor-") as temporary, \
+                mock.patch.dict(os.environ, {}, clear=True), \
+                mock.patch.object(owner, "hosted_download", side_effect=AssertionError("bad vendor fell back")):
+            vendor = Path(temporary) / "bubblewrap.deb"
+            with mock.patch.object(owner, "HOSTED_PACKAGE_MEMBER", str(vendor)):
+                vendor.write_bytes(b"x" * owner.HOSTED_PACKAGE_PIN["bytes"])
+                with self.assertRaisesRegex(ValueError, "package pin"):
+                    owner.hosted_launcher_package()
+                vendor.unlink()
+                vendor.symlink_to(Path(temporary) / "missing")
+                with self.assertRaisesRegex(ValueError, "vendor.*type"):
+                    owner.hosted_launcher_package()
+
+    @unittest.skipUnless(sys.platform == "linux", "fixed Linux hosted launcher prerequisite")
+    def test_c5_hosted_missing_vendor_falls_back_only_outside_ci(self):
+        owner = load("c5_missing_vendor", ROOT / "scripts/qualify-work-graph-c5-setup.py")
+        package = (ROOT / owner.HOSTED_PACKAGE_MEMBER).read_bytes()
+        with tempfile.TemporaryDirectory(prefix="c5-missing-vendor-") as temporary, \
+                mock.patch.object(owner, "HOSTED_PACKAGE_MEMBER", str(Path(temporary) / "absent.deb")), \
+                mock.patch.object(owner, "hosted_download", return_value=package) as download:
+            for offline, environment in ((True, {}), (False, {"CI": "true"}),
+                                         (False, {"GITHUB_ACTIONS": "true"})):
+                with self.subTest(offline=offline, environment=environment), \
+                        mock.patch.dict(os.environ, environment, clear=True):
+                    with self.assertRaisesRegex(ValueError, "vendor.*required"):
+                        owner.hosted_launcher_package(offline=offline)
+                    download.assert_not_called()
+            with mock.patch.dict(os.environ, {}, clear=True):
+                launcher, source = owner.hosted_launcher_package()
+            download.assert_called_once_with()
+            self.assertEqual(hashlib.sha256(launcher).hexdigest(), owner.PIN["sha256"])
+            self.assertEqual(source, {"url": owner.HOSTED_PACKAGE_URL})
 
     @unittest.skipUnless(sys.platform == "linux", "fixed Linux hosted launcher prerequisite")
     def test_c5_hosted_archive_refuses_ambiguous_or_truncated_members(self):
@@ -1228,7 +1245,7 @@ class CompositeSourceCases(unittest.TestCase):
 
 
 
-    @unittest.skipUnless(APPARMOR_ABI5_COMPILER, 'AppArmor ABI5 no-load compiler')
+    @unittest.skipUnless(sys.platform == 'linux' and Path('/usr/sbin/apparmor_parser').is_file(), 'AppArmor no-load compiler')
     def test_c5_compiled_opaque_attachment_is_bound_and_conservative(self):
         owner = load('c5_opaque_semantics', ROOT / 'scripts/qualify-work-graph-c5-setup.py')
         receive = getattr(owner, '_bwrap_v5_profiles', None)
@@ -1265,7 +1282,7 @@ class CompositeSourceCases(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, 'attachment'):
                     prove(competing, 'ci-selected', dict(row, sha256=bound['sha256']))
 
-    @unittest.skipUnless(APPARMOR_ABI5_COMPILER, 'AppArmor ABI5 no-load compiler')
+    @unittest.skipUnless(sys.platform == 'linux' and Path('/usr/sbin/apparmor_parser').is_file(), 'AppArmor no-load compiler')
     def test_c5_approved_compilation_binds_both_exact_profiles_without_loading(self):
         owner = load('c5_approved_compiled', ROOT / 'scripts/qualify-work-graph-c5-setup.py')
         receive = getattr(owner, '_bwrap_v5_profiles', None)
@@ -1297,7 +1314,7 @@ class CompositeSourceCases(unittest.TestCase):
         with self.assertRaises(ValueError):
             owner.hosted_bwrap_policy_observation(legacy, context, loaded)
 
-    @unittest.skipUnless(APPARMOR_ABI5_COMPILER, 'AppArmor ABI5 no-load compiler')
+    @unittest.skipUnless(sys.platform == 'linux' and Path('/usr/sbin/apparmor_parser').is_file(), 'AppArmor no-load compiler')
     def test_c5_provision_consumes_fresh_proofs_and_retains_pending_on_wrong_loaded_hash(self):
         """Actual installer/receipt flow with constructed kernel observations; no policy load."""
         owner = load('c5_provision_compiled_flow', ROOT / 'scripts/qualify-work-graph-c5-setup.py')

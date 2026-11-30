@@ -22,7 +22,7 @@ jobs:
         timeout-minutes: 1
         run: |
           set +e
-          sudo /usr/bin/python3.12 -I -S -B scripts/qualify-work-graph-c5-setup.py --provision-hosted-launcher
+          sudo /usr/bin/python3.12 -I -S -B scripts/qualify-work-graph-c5-setup.py --provision-hosted-launcher --offline
           provision_status=$?
           printf 'C5 launcher provision exit: %s\n' "$provision_status"
           if [ "$provision_status" -ne 0 ]; then

@@ -30,6 +30,7 @@ OWNED_PIDFD = None
 
 
 HOSTED_PACKAGE_URL = 'https://snapshot.ubuntu.com/ubuntu/20260901T000000Z/pool/main/b/bubblewrap/bubblewrap_0.9.0-1ubuntu0.1_amd64.deb'
+HOSTED_PACKAGE_MEMBER = 'test-support/vendor/bubblewrap/bubblewrap_0.9.0-1ubuntu0.1_amd64.deb'
 HOSTED_PACKAGE_PIN = {'bytes': 50178, 'sha256': '1b506492bd9c7fd0cdb4f02ac822f1d3e336b0aead5113c1239baf8db5db562a'}
 HOSTED_SOURCE_URL = 'https://github.com/theislampill/IMPLEMENTAUDIT.md.git'
 HOSTED_LOADER_PIN = {'bytes': 17279, 'sha256': '4aa8a08b2b54a3cad7c60f58a1de68c5d062205d77adf8deb359867f370fd9d5'}
@@ -1151,6 +1152,31 @@ def hosted_download():
         return response.read(HOSTED_PACKAGE_PIN['bytes'] + 1)
 
 
+def hosted_launcher_package(*, offline=False):
+    from pathlib import Path
+
+    vendor = Path(__file__).resolve().parents[1] / HOSTED_PACKAGE_MEMBER
+    try:
+        before = vendor.lstat()
+    except FileNotFoundError:
+        if offline or 'CI' in os.environ or 'GITHUB_ACTIONS' in os.environ:
+            raise ValueError('vendored hosted launcher package is required offline') from None
+        return decode_hosted_launcher(hosted_download()), {'url': HOSTED_PACKAGE_URL}
+
+    expected_size = HOSTED_PACKAGE_PIN['bytes']
+    if not stat.S_ISREG(before.st_mode) or before.st_nlink != 1 or before.st_size != expected_size:
+        raise ValueError('vendored hosted launcher package type or size differs')
+    expected_identity = identity(before)
+    descriptor = os.open(vendor, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK | os.O_CLOEXEC)
+    with os.fdopen(descriptor, 'rb') as stream:
+        if identity(os.fstat(descriptor)) != expected_identity:
+            raise ValueError('vendored hosted launcher package changed at open')
+        raw = stream.read(expected_size + 1)
+        if identity(os.fstat(descriptor)) != expected_identity or identity(vendor.lstat()) != expected_identity:
+            raise ValueError('vendored hosted launcher package changed during read')
+    return decode_hosted_launcher(raw), {'path': HOSTED_PACKAGE_MEMBER}
+
+
 def hosted_archive_data(raw):
     if len(raw) > HOSTED_PACKAGE_PIN['bytes'] or raw[:8] != b'!<arch>\n':
         raise ValueError('hosted launcher archive header differs')
@@ -1270,7 +1296,7 @@ def write_hosted_launcher(parent, raw):
         os.close(fd)
 
 
-def provision_hosted_launcher():
+def provision_hosted_launcher(*, offline=False):
     if os.geteuid() != 0 or os.getegid() != 0:
         raise ValueError('hosted launcher provision requires explicit root invocation')
     for which, value in [(resource.RLIMIT_AS, 134217728), (resource.RLIMIT_CPU, 5),
@@ -1282,7 +1308,7 @@ def provision_hosted_launcher():
     previous = signal.signal(signal.SIGALRM, deadline)
     signal.setitimer(signal.ITIMER_REAL, 20)
     try:
-        launcher = decode_hosted_launcher(hosted_download())
+        launcher, package = hosted_launcher_package(offline=offline)
         result = write_hosted_launcher(opened[-1][0], launcher)
         for fd, path in opened:
             current = os.fstat(fd)
@@ -1290,7 +1316,7 @@ def provision_hosted_launcher():
                     or current.st_gid != 0 or current.st_mode & 0o022):
                 raise ValueError('hosted launcher parent changed; exclusive target retained')
         print(json.dumps({'scope': 'LINUX_LAUNCHER_PROVISION_ONLY_NO_C5_OR_NATIVE_ACCEPTANCE',
-                          'package': dict(HOSTED_PACKAGE_PIN, url=HOSTED_PACKAGE_URL),
+                          'package': dict(HOSTED_PACKAGE_PIN, **package),
                           'target': '/usr/bin/bwrap', 'launcher': result}, sort_keys=True, separators=(',', ':')))
         return 0
     finally:
@@ -1497,6 +1523,8 @@ if __name__ == '__main__':
             raise SystemExit(finalize_hosted_bwrap_policy())
         if sys.argv[1:] == ['--provision-hosted-launcher']:
             raise SystemExit(provision_hosted_launcher())
+        if sys.argv[1:] == ['--provision-hosted-launcher', '--offline']:
+            raise SystemExit(provision_hosted_launcher(offline=True))
         if len(sys.argv) == 3 and sys.argv[1] == '--receive-hosted-prerequisites':
             raise SystemExit(receive_hosted_prerequisites(sys.argv[2]))
         if sys.argv[1:]:
