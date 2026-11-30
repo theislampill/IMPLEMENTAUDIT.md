@@ -77,11 +77,13 @@ def copy_selected_c5_source(destination, owner, profile, revision):
     exec(compile(path.read_bytes(), str(path), 'exec'), fixture.__dict__)
     physical = {owner.LOADER: owner.LOADER}
     buffers = {owner.LOADER: (ROOT / owner.LOADER).read_bytes()}
+    archived = fixture.pre_f_members(ROOT)
     for name, pin in owner._selection(profile, revision)[0].items():
         member = fixture.physical_member(owner, name, pin, profile, revision)
         if member in buffers:
             raise ValueError('conflicting selected C5 physical member: ' + member)
-        buffers[member] = fixture.read_member(ROOT, fixture.RETAINED.get((name, pin), member), pin)[0]
+        origin = fixture.RETAINED.get((name, pin), member)
+        buffers[member] = fixture.read_retained_member(ROOT, origin, pin, archived)[0]
         physical[name] = member
     # work-graph-completion.py reads the compiler at its logical name against the
     # same pin, so that name stays inside the same frozen tuple (the selected-source
@@ -110,10 +112,20 @@ class C5Canonical02RuntimeSourceCases(unittest.TestCase):
                         'the prospective canonical02 source tuple is not implemented')
         return value
 
+    def retained_engine(self, owner, revision):
+        temporary = tempfile.TemporaryDirectory(prefix='c5-historical-revision-')
+        self.addCleanup(temporary.cleanup)
+        root = Path(temporary.name) / 'source'
+        copy_selected_c5_source(root, owner, owner.R5_HOSTED_PROFILE, revision)
+        path = root / owner.LOADER
+        loaded = types.ModuleType('c5_historical_revision')
+        loaded.__file__ = str(path)
+        exec(compile(path.read_bytes(), str(path), 'exec'), loaded.__dict__)
+        return loaded._Engine(owner.R5_HOSTED_PROFILE, source_revision=revision)
+
     def test_actual_new_source_loads_without_dispatch(self):
         owner = self.owner()
-        engine = owner._Engine(owner.R5_HOSTED_PROFILE,
-            source_revision=owner.R5_CANONICAL02_RUNTIME_SOURCE_REVISION)
+        engine = self.retained_engine(owner, owner.R5_CANONICAL02_RUNTIME_SOURCE_REVISION)
         actual = engine.load()
         self.assertEqual(actual.B.SPEC['runtime_pins']['/lib/x86_64-linux-gnu/libc.so.6']['sha256'],
             '755a371e86cc9f564ab54f66140747700fb0a103f698f659f2060f707897e09a')
@@ -124,10 +136,8 @@ class C5Canonical02RuntimeSourceCases(unittest.TestCase):
 
     def test_retained_stage_b_qualifier_remains_exact_after_current_repair(self):
         owner = self.owner()
-        old = owner._Engine(owner.R5_HOSTED_PROFILE,
-            source_revision=owner.R5_STAGE_B_COMPILER_SOURCE_REVISION).load()
-        current = owner._Engine(owner.R5_HOSTED_PROFILE,
-            source_revision=owner.R5_CANONICAL02_RUNTIME_SOURCE_REVISION).load()
+        old = self.retained_engine(owner, owner.R5_STAGE_B_COMPILER_SOURCE_REVISION).load()
+        current = self.retained_engine(owner, owner.R5_CANONICAL02_RUNTIME_SOURCE_REVISION).load()
         old_pin = '304cd722d27601ae5144605602ea0f9b814420a8fe1e7d8ba4b63bf32d9d4c8e'
         new_pin = 'b5a3fb17b1be72ead4168d965403d93a1127c2367a7c54876cc89bebe6c760e0'
         self.assertEqual(hashlib.sha256(old.SOURCES[owner.QUALIFIER][0]).hexdigest(), old_pin)

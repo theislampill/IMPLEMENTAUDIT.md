@@ -68,6 +68,7 @@ STAGE_B_BASE=('fixtures/work-graph-c5-inputs/execution-r5-hosted-ubuntu24-stage-
  '0c804b674fb19d476f711176d337310d69c5aecc33a9a9b4a1ae97abdf7527cb','0310b26990bf95ee67a143c3378ef315cbef92b1d70ca9d7cb0929d5b03c0854')
 V9_TUPLE='715625ea17e5c3084a24d71a7c3d3f3a7aa9a7e71e99bdea8ac769545faa17e9'  # sha256 of the baseline 8754 V9 _selection literal
 sha=lambda b:hashlib.sha256(b).hexdigest()
+PRE_F_MEMBERS=None
 
 def load(p,name):
  m=types.ModuleType(name);m.__file__=str(p);sys.modules[name]=m
@@ -133,16 +134,17 @@ class SourceReceiving(unittest.TestCase):
   names.add('test-support/r5-shared-successor-prefix-history/v16-source/scripts/qualify-work-graph-prefix.py')
   for attr in F.HISTORIES:names.update(row[0] for row in getattr(L,attr,{}).values())
   for attr in ('R5_RUNTIME_DIRECTORY_REASON_EXECUTOR_MEMBER','R5_RUNTIME_DEFAULT_ACL_EXECUTOR_MEMBER','R5_RUNTIME_DIRECTORY_MODE_EXECUTOR_MEMBER'):names.add(getattr(L,attr))
+  archived=PRE_F_MEMBERS if PRE_F_MEMBERS is not None else F.pre_f_members(CHECKOUT)
   for name in sorted(names):
    p=self.source/name;p.parent.mkdir(parents=True,exist_ok=True)
-   try:
-    shutil.copyfile(ROOT/name,p)
-   except FileNotFoundError:
-    raw,mode=read_omitted_history(ROOT,name)
-    p.write_bytes(raw)
+   if name in archived:
+    raw,mode=archived[name]
    else:
-    mode=(ROOT/name).stat().st_mode&0o777
-   p.chmod(mode)
+    try:
+     raw=(ROOT/name).read_bytes();mode=(ROOT/name).stat().st_mode&0o777
+    except FileNotFoundError:
+     raw,mode=read_omitted_history(ROOT,name)
+   p.write_bytes(raw);p.chmod(mode)
   self.S=load(self.source/'scripts/qualify-work-graph-c5-setup.py','actual_hosted_reader')
 
  def current(self):return self.S.hosted_current_owner(self.source)
@@ -158,6 +160,35 @@ class SourceReceiving(unittest.TestCase):
  def test_source_fixture_preserves_retained_prefix(self):
   path=self.source/V12_PREFIX
   self.assertEqual((sha(path.read_bytes()),path.stat().st_mode&0o777), (V12_PREFIX_SHA256,0o644))
+
+ def test_f_composed_source_loads_separately_from_its_preimages(self):
+  L=load(ROOT/LOADER,'f_composed_source_loader')
+  pins,base,_,_,origins=L._selection(L.R5_HOSTED_PROFILE,L.R5_F_CURRENT_SOURCE_REVISION)
+  prior=L._selection(L.R5_HOSTED_PROFILE,L.R5_IMAGE23_ACL_NAMESPACE_RUNTIME_SOURCE_REVISION)
+  self.assertEqual(set(pins),set(prior[0]))
+  self.assertEqual({name for name in pins if pins[name]!=prior[0][name]}, {L.COMPILER,L.COMPLETION})
+  self.assertEqual((base,origins),(prior[1],prior[4]))
+  with self.assertRaisesRegex(ValueError,'fixed R5 hosted source profile'):
+   L._selection(L.CURRENT_PROFILE,L.R5_F_CURRENT_SOURCE_REVISION)
+  root=self.parent/'composed'
+  setup='scripts/qualify-work-graph-c5-setup.py'
+  selection=json.loads((ROOT/base).read_bytes())
+  members={LOADER,setup,L.R5_HOSTED_ACL_NAMESPACE_EXECUTOR_MEMBER,*pins,*selection['programs'],*selection['payload_sources']}
+  for name in sorted(members):
+   target=root/name;target.parent.mkdir(parents=True,exist_ok=True)
+   shutil.copyfile(ROOT/name,target);target.chmod((ROOT/name).stat().st_mode&0o777)
+  read=load(root/setup,'f_composed_source_observer').hosted_current_owner
+  actual=read(root)
+  self.assertEqual({name:sha(actual.SOURCES[name][0]) for name in pins},dict(pins))
+  self.assertEqual(actual.Q.LOADED_COMPILER,(root/L.COMPILER).read_bytes())
+  actual.B._producer_contract(self.actual_state(actual,root))
+  for name in (L.COMPILER,L.COMPLETION):
+   current=(root/name).read_bytes()
+   (root/name).write_bytes((self.source/name).read_bytes())
+   with self.subTest(name=name),self.assertRaisesRegex(ValueError,'Unsupported fixed C5 execution member: '+name):
+    read(root)
+   (root/name).write_bytes(current)
+  read(root).CHECK()
 
  def test_actual_current_v11_reader_and_compiler_capture(self):
   # Keep the report ID while checking the active and retained selections.
@@ -573,6 +604,8 @@ class SourceReceiving(unittest.TestCase):
    self.assertGreaterEqual(accepted,25)
 
 if __name__=='__main__':
+ fixture=load(ROOT/'tests/c5-selected-source-fixture.py','pre_f_selected_fixture')
+ PRE_F_MEMBERS=fixture.pre_f_members(CHECKOUT)
  prime_omitted_history(ROOT)
  if CHECKOUT != ROOT:
   prime_omitted_history(CHECKOUT)

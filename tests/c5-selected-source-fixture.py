@@ -3,6 +3,7 @@
 These copies exercise declared historical or current source tuples. They never
 change the product source, replace a loader guard, or confer host/native evidence.
 """
+from functools import lru_cache
 import hashlib
 import json
 import os
@@ -10,7 +11,7 @@ from pathlib import Path, PurePosixPath
 import stat
 import types
 
-from retained_history_fixture import read_omitted_history
+from retained_history_fixture import _git, read_omitted_history
 
 LOADER = 'scripts/load-work-graph-c5-executor.py'
 QUALIFIER = 'scripts/qualify-work-graph-verifier.py'
@@ -21,6 +22,14 @@ PREVIOUS_CURRENT_LOADER = (78388, '94fc7da12c3438d6e6ffc12db78ee1a8bc16182746242
 RETAINED_CANONICAL02_LOADER = (81096, '15e8a7b7f9bf26e22c0d9bc8f1ec6313f4eba46e2a94b47326c0dc56f6d376a4')
 RETAINED_HOST02_LOADER = (82932, 'ebd225fcfed711cb0546203000977b13489c10eaa89399e947b83d220281ac65')
 CURRENT_LOADER = (84755, '3d14d02940239c49e590e82cc04c76af14ae958ae3e5ef83b0949b53d7ec7c74')
+# Physical preimages before F's M11 compiler and B03 completion changes.
+PRE_F_COMMIT = 'fc2e416c5da38eb370045561f5281a846785ec3e'
+PRE_F_MEMBERS = {
+    LOADER: (*CURRENT_LOADER, 0o644),
+    COMPILER: (261264, 'e65f13db74a29b4e8773997465361676d75a99de1c9fe0dca889e86353caece2', 0o755),
+    'scripts/work-graph-completion.py': (
+        29565, '70137df6459caa3eecbf847580a34968d13aa1991eae6208e37ea84e60f556eb', 0o644),
+}
 HISTORICAL_LOADER = (
     'test-support/r5-windows-capture-history/d2747b7-source/' + LOADER,
     39282, '042cf21f807ce52ac3522285458f1c0407415c1f0883370f1d73404abd9e97d1')
@@ -112,13 +121,37 @@ def read_member(source, name, expected=None, *, include_omitted=False):
     return raw, stat.S_IMODE(first.st_mode)
 
 
-def owner_buffer(source, mode):
+@lru_cache(maxsize=2)
+def pre_f_members(checkout):
+    # Read fixed old logical paths for separate test scratch trees.
+    rows = {}
+    for name, (size, digest, mode) in PRE_F_MEMBERS.items():
+        row = _git(checkout, 'ls-tree', '--full-tree', '-z', PRE_F_COMMIT, '--', name)
+        metadata, tail = row.split(b'\t', 1)
+        encoded_mode, kind, oid = metadata.split()
+        require(tail == name.encode() + b'\0' and kind == b'blob'
+                and int(encoded_mode, 8) == (0o100000 | mode), 'pre-F member tree entry')
+        raw = _git(checkout, 'cat-file', 'blob', oid.decode('ascii'))
+        require(len(raw) == size and sha(raw) == digest, 'pre-F member digest and size')
+        rows[name] = raw, mode
+    return types.MappingProxyType(rows)
+
+
+def read_retained_member(source, name, expected, archived):
+    if name in archived and name in PRE_F_MEMBERS and PRE_F_MEMBERS[name][1] == expected:
+        raw, mode = archived[name]
+        require((len(raw), sha(raw), mode) == PRE_F_MEMBERS[name], 'retained pre-F member')
+        return raw, mode
+    return read_member(source, name, expected, include_omitted=True)
+
+
+def owner_buffer(source, mode, archived):
     require(mode in MODES, 'unknown selection mode')
     if mode == 'HISTORICAL_HOSTED_READER':
         name, size, digest = HISTORICAL_LOADER
     else:
         name, (size, digest) = LOADER, CURRENT_LOADER
-    raw, permissions = read_member(source, name, digest)
+    raw, permissions = read_retained_member(source, name, digest, archived)
     require(len(raw) == size, 'loader size')
     return raw, permissions
 
@@ -225,7 +258,7 @@ def selected_plan(owner, mode):
     return plan, selected_base
 
 
-def write_plan(source, destination, mode, owner, loader_raw, loader_permissions):
+def write_plan(source, destination, mode, owner, loader_raw, loader_permissions, *, archived=None):
     """Copy only the exact finite plan; also used by source-only inert controls."""
     size, digest = HISTORICAL_LOADER[1:] if mode == 'HISTORICAL_HOSTED_READER' else CURRENT_LOADER
     require(type(loader_raw) is bytes and len(loader_raw) == size and sha(loader_raw) == digest
@@ -233,7 +266,7 @@ def write_plan(source, destination, mode, owner, loader_raw, loader_permissions)
     plan, base = selected_plan(owner, mode)
     buffers = {LOADER: (loader_raw, loader_permissions)}
     for name, row in plan.items():
-        buffers[name] = read_member(source, row['source'], row['sha256'], include_omitted=True)
+        buffers[name] = read_retained_member(source, row['source'], row['sha256'], archived or {})
     if mode in R5_MODES:
         selection = json.loads(buffers[base][0])
         members = set(selection['programs']) | set(selection['payload_sources'])
@@ -268,12 +301,12 @@ def write_plan(source, destination, mode, owner, loader_raw, loader_permissions)
     return dict(mode=mode, members=rows, source_changed=False, authority='NONE')
 
 
-def materialize(source, destination, mode):
+def materialize(source, destination, mode, *, archived=None):
     source, destination = Path(source), Path(destination)
-    raw, permissions = owner_buffer(source, mode)
+    raw, permissions = owner_buffer(source, mode, archived or {})
     owner = types.ModuleType('c5_selected_fixture_declarations')
     owner.__file__ = str(source / LOADER)
     # This is test fixture execution of the exact selected loader buffer, never
     # a product fallback. Its later _Engine still enforces the unmodified pins.
     exec(compile(raw, owner.__file__, 'exec'), owner.__dict__)
-    return write_plan(source, destination, mode, owner, raw, permissions)
+    return write_plan(source, destination, mode, owner, raw, permissions, archived=archived)
