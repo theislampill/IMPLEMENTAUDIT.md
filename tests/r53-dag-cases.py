@@ -477,14 +477,16 @@ class DagCase(unittest.TestCase):
         a = self.fixture.result(view, "A")
         valid = self.fixture.result(view, "B")
         self.assertEqual(self.exact_join(graph, view, [a, valid])["status"], SATISFIED)
-        generic = self.fixture.result(view, "B", "NONVERDICT", output=b"seems good")
-        self.assertEqual(self.exact_join(graph, view, [a])["missing"], ["B"])
+        nonverdict = self.fixture.result(view, "B", "NONVERDICT", output=b"seems good")
+        omitted = self.exact_join(graph, view, [a])
+        self.assertEqual(omitted["status"], "PENDING")
+        self.assertEqual(omitted["missing"], ["B"])
         with self.assertRaisesRegex(self.graph_owner.WorkGraphError, "object"):
             self.exact_join(graph, view, [a, "seems good"])
-        result = self.exact_join(graph, view, [a, generic])
+        result = self.exact_join(graph, view, [a, nonverdict])
         self.assertEqual(result["status"], "NONVERDICT")
         self.assertEqual(result["lifecycle_credit"], "NONE")
-        return "DROPPED_LANE_PENDING GENERIC_BYTES_REFUSED GAP_R0036_NORMALIZATION"
+        return "VALID_PAIR_SATISFIED DROPPED_LANE_PENDING UNTYPED_TEXT_REFUSED GAP_R0036_NORMALIZATION"
 
     def internal_child_prose(self):
         view = self.consumer.frontier()
