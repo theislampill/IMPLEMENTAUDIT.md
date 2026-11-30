@@ -9,7 +9,6 @@ on:
 
 jobs:
   package:
-    if: ${{ github.event_name != 'pull_request' || github.repository != 'theislampill/IMPLEMENTAUDIT.md' || github.event.number != 255 }}
     runs-on: ubuntu-24.04
     steps:
       - name: Check out repository
