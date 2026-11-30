@@ -2382,18 +2382,30 @@ else:
         self.assertEqual(scope["historical_receipt_reuse"], "FORBIDDEN")
         programs = {name: {"sha256": hashlib.sha256((ROOT / name).read_bytes()).hexdigest()}
                     for name in prefix.PROGRAM_PINS}
-        # This closed historical C4 profile still binds its original
-        # package owner. The new builder is deliberately refused.
+        profile = "COMPOSED_COMPOSITE_PREFIX_23_V1"
+        # This closed historical C4 profile binds both original owners.
         with self.assertRaisesRegex(ValueError, "executable"):
-            prefix.validate_programs({"files": programs}, profile="COMPOSED_COMPOSITE_PREFIX_23_V1")
-        retained = ROOT / "fixtures/work-graph-c5-inputs/r4-package-contract-before-build-cache.py"
-        programs["scripts/package-contract.py"]["sha256"] = hashlib.sha256(retained.read_bytes()).hexdigest()
-        prefix.validate_programs({"files": programs}, profile="COMPOSED_COMPOSITE_PREFIX_23_V1")
+            prefix.validate_programs({"files": programs}, profile=profile)
+        retained_package = ROOT / "fixtures/work-graph-c5-inputs/r4-package-contract-before-build-cache.py"
+        # Exact checker bytes from the pre-merge PR #255 head, 51416b2f.
+        retained_checker = (ROOT / "test-support/work-graph-registry/composite-prefix23-before-evolved-docs"
+                            / "check-public-claim-boundaries.sh.gz")
+        retained = {
+            "scripts/package-contract.py": retained_package.read_bytes(),
+            "scripts/check-public-claim-boundaries.sh": gzip.decompress(retained_checker.read_bytes()),
+        }
+        historical_programs = programs | {
+            name: {"sha256": hashlib.sha256(raw).hexdigest()} for name, raw in retained.items()
+        }
+        prefix.validate_programs({"files": historical_programs}, profile=profile)
+        for name in retained:
+            with self.subTest(live_program=name), self.assertRaisesRegex(ValueError, "executable"):
+                prefix.validate_programs({"files": historical_programs | {name: programs[name]}}, profile=profile)
         with self.assertRaisesRegex(ValueError, "executable"):
-            prefix.validate_programs({"files": programs})
-        programs["scripts/package-contract.py"]["sha256"] = "0" * 64
+            prefix.validate_programs({"files": historical_programs})
+        historical_programs["scripts/package-contract.py"]["sha256"] = "0" * 64
         with self.assertRaisesRegex(ValueError, "executable"):
-            prefix.validate_programs({"files": programs}, profile="COMPOSED_COMPOSITE_PREFIX_23_V1")
+            prefix.validate_programs({"files": historical_programs}, profile=profile)
         with self.assertRaisesRegex(ValueError, "registry"):
             prefix.select_prefix(compiler, historical, prefix.ENVIRONMENT,
                                  profile="COMPOSED_COMPOSITE_PREFIX_23_V1")
