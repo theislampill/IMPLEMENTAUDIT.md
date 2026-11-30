@@ -14,6 +14,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 import types
 from unittest import mock
@@ -155,13 +156,17 @@ finally:
         self.event["session_id"] = []
         self.invoke("UNAVAILABLE")
 
-    def test_windows_init_refuses_before_write(self):
+    def test_windows_init_refuses_inherited_store_permissions(self):
         if os.name != "nt":
-            self.skipTest("native Windows custody refusal")
+            self.skipTest("Windows store ACL control")
+        shutil.copyfile(SOURCE / "canonical_custody.py", self.scripts / "canonical_custody.py")
+        self.store.mkdir(parents=True)
         p = self.core("init", "--owner-id", "mechanical-owner")
         self.assertEqual(p.returncode, 2, p.stdout + p.stderr)
-        self.assertEqual(json.loads(p.stdout)["status"], "UNAVAILABLE")
-        self.assertFalse(self.store.exists())
+        result = json.loads(p.stdout)
+        self.assertEqual(result["status"], "UNAVAILABLE")
+        self.assertIn("protected owner-only DACL", result["error"])
+        self.assertEqual(list(self.store.iterdir()), [])
 
     def test_uninspectable_attempt_is_not_absence_at_either_boundary(self):
         import errno
@@ -398,24 +403,43 @@ else:
 
 
 class SelectedStopDiagnosticsTests(unittest.TestCase):
-    def exercise(self, failure, expected_error=None):
+    def exercise(self, failure, expected_error=None, kinds=None, lookup=None, *, typed_lookup=True,
+                 change_expected=None, binding_refusal=None):
         spec = importlib.util.spec_from_file_location('dg17_stop_control', (SOURCE / "host-stop-interlock.py"))
         stop = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(stop)
         with tempfile.TemporaryDirectory(prefix='dg17-diagnostics-') as name:
             root = Path(name)
-            evidence, run, store = root/'evidence', root/'run', root/'store'
-            for p in (evidence, run, store): p.mkdir()
+            evidence, run, store = root/'evidence', root/'.IMPLEMENTAUDIT/runs/selected', root/'store'
+            for p in (evidence, run, store): p.mkdir(parents=True)
             helper, binding = root/'validator.sh', root/'binding.py'
             helper.write_text('# inert validator fixture\n')
             binding.write_text('# inert binding fixture\n')
             event = dict(session_id='selected',turn_id='turn',hook_event_name='Stop',
                          stop_hook_active=False,last_assistant_message='ordinary pause',cwd=str(root))
-            bound = dict(explicit_run_root=str(run), repository_identity=str(root))
+            bound = dict(schema='implementaudit.host-session-binding.v1', host_id='codex',
+                         host_session_id='selected', controller_id='fixture-controller', claim_id='fixture-claim',
+                         explicit_run_root=str(run), repository_identity=str(root),
+                         git_common_directory_identity=str(root), worktree_identity=str(root),
+                         binding_generation='G0001', activation_event_id='fixture-event', activation_receipt='fixture-activation',
+                         applicable_continuity_generation='G0001', applicable_continuity_receipt='fixture-continuity',
+                         status='ACTIVE', predecessor_generation=None, supersession_or_tombstone_reason=None)
             policy = dict(schema='implementaudit.codex-stop-policy.v1',session_id='selected',
                 evidence_directory=str(evidence),cwd=str(root),binding_store=str(store),
-                binding_owner=str(binding),binding_owner_sha256='0'*64,binding=bound,
-                validator=str(helper))
+                binding_owner=str(binding),binding_owner_sha256='0'*64,
+                binding={'explicit_run_root': str(run), 'repository_identity': str(root)},
+                validator=str(helper), timeout_seconds=10)
+            if kinds is not None:
+                policy.update(schema='implementaudit.codex-stop-policy.v3', dispositions=[], binding=dict(bound))
+                for kind in kinds:
+                    row = {'kind': kind}
+                    if kind != 'NONTERMINAL_YIELD':
+                        record = run / (kind + '.md')
+                        record.write_text('owner-bound record')
+                        row.update(record=str(record), sha256=hashlib.sha256(record.read_bytes()).hexdigest())
+                    policy['dispositions'].append(row)
+            if change_expected is not None:
+                change_expected(policy['binding'])
             raw = json.dumps(policy).encode()
             path = root/'policy.json'; path.write_bytes(raw)
             stdin = io.TextIOWrapper(io.BytesIO(json.dumps(event).encode()))
@@ -423,12 +447,29 @@ class SelectedStopDiagnosticsTests(unittest.TestCase):
             # real selected_codex_stop acquisition, capture and receipt code runs.
             os_proxy = types.SimpleNamespace(**{k:getattr(os,k) for k in dir(os) if k!='name'},name='nt')
             result = subprocess.CompletedProcess([],0,json.dumps(dict(status='BOUND',binding=bound))+'\n','')
+            if lookup is not None:
+                result = subprocess.CompletedProcess([], 0, json.dumps(lookup) + '\n', '')
             sys_proxy=types.SimpleNamespace(**{k:getattr(sys,k) for k in dir(sys) if k not in ('flags','stdin')},
                 flags=types.SimpleNamespace(isolated=True,no_site=True,dont_write_bytecode=True),stdin=stdin)
-            verdict=({'side_effect':failure} if isinstance(failure,BaseException) else {'return_value':failure})
-            with mock.patch.object(stop,'sys',sys_proxy), mock.patch.object(stop,'os',os_proxy), mock.patch.object(stop,'load_pinned_owner',return_value=object()), \
-                 mock.patch.object(stop,'run_owner_module',return_value=result), mock.patch.object(stop,'selected_record_verdict',**verdict), contextlib.redirect_stdout(io.StringIO()) as output:
-                stop.selected_codex_stop(path,hashlib.sha256(raw).hexdigest())
+            verdict=({'side_effect': failure} if isinstance(failure, BaseException) or callable(failure) else {'return_value': failure})
+            real_owner = stop.load_binding_core(SOURCE / 'host-session-binding.py')
+            binding_module = types.SimpleNamespace(validate_record=real_owner.validate_record)
+            if typed_lookup:
+                binding_module.ATTEMPT_SCHEMA = real_owner.ATTEMPT_SCHEMA
+            with mock.patch.object(stop,'sys',sys_proxy), mock.patch.object(stop,'os',os_proxy), mock.patch.object(stop,'load_pinned_owner',return_value=binding_module), \
+                 mock.patch.object(stop,'run_owner_module',return_value=result) as invoked, mock.patch.object(stop,'selected_record_verdict',**verdict) as dispatch, contextlib.redirect_stdout(io.StringIO()) as output:
+                if binding_refusal is None:
+                    stop.selected_codex_stop(path,hashlib.sha256(raw).hexdigest())
+                else:
+                    with self.assertRaisesRegex(stop.InterlockUnavailable, binding_refusal):
+                        stop.selected_codex_stop(path,hashlib.sha256(raw).hexdigest())
+                    dispatch.assert_not_called()
+                    self.assertFalse((run/'evidence/native-stop-responses').exists())
+                    return
+            arguments = invoked.call_args.args[2]
+            self.assertEqual("--stop-activation-fallback" in arguments, kinds is not None and typed_lookup)
+            if lookup is not None:
+                return json.loads(output.getvalue())
             receipts = [p for p in evidence.glob('*.json') if not p.name.startswith('input-')]
             self.assertEqual(len(receipts),1,'validator failure lost the structured observation receipt')
             receipt = json.loads(receipts[0].read_text())
@@ -466,6 +507,77 @@ class SelectedStopDiagnosticsTests(unittest.TestCase):
 
     def test_ordinary_positive_preserves_existing_receiving_limit(self):
         self.exercise(subprocess.CompletedProcess([],0,'{"record_disposition":"NONTERMINAL_YIELD"}\n',''))
+
+
+    def test_y_stop_v3_allows_owner_selected_handoff(self):
+        kinds = ["NONTERMINAL_YIELD", "AUDITED_HANDOFF", "TERMINAL_CLOSURE"]
+
+        def owner(policy, root, helper, custody, response, kind, pin):
+            if kind == "AUDITED_HANDOFF":
+                return subprocess.CompletedProcess([], 0, json.dumps({"record_disposition": kind}) + "\n", "")
+            return subprocess.CompletedProcess([], 1, "", "refused " + kind)
+
+        receipt = self.exercise(owner, kinds=kinds)
+        self.assertEqual(receipt["selected_disposition"], "AUDITED_HANDOFF")
+
+    def test_y_stop_v3_attributes_failures_and_shares_timeout(self):
+        kinds = ["NONTERMINAL_YIELD", "AUDITED_HANDOFF"]
+        calls = []
+
+        def owner(policy, root, helper, custody, response, kind, pin):
+            calls.append(policy["timeout_seconds"])
+            time.sleep(0.025)
+            return subprocess.CompletedProcess([], 1, "", "refused " + kind)
+
+        receipt = self.exercise(owner, "InterlockUnavailable", kinds=kinds)
+        self.assertGreater(calls[0], calls[1])
+        self.assertEqual([row["stderr"] for row in receipt["disposition_trials"]],
+                         ["refused " + kind for kind in kinds])
+
+    def test_y_stop_v3_refuses_conflicting_owner_determinations(self):
+        def owner(policy, root, helper, custody, response, kind, pin):
+            return subprocess.CompletedProcess([], 0, json.dumps({"record_disposition": kind}) + "\n", "")
+
+        receipt = self.exercise(owner, "InterlockUnavailable",
+                                kinds=["NONTERMINAL_YIELD", "AUDITED_HANDOFF"])
+        self.assertIsNone(receipt["selected_disposition"])
+
+    def test_y_stop_v3_cannot_treat_unsupported_custody_as_a_refusal(self):
+        def owner(policy, root, helper, custody, response, kind, pin):
+            return subprocess.CompletedProcess([], 3, "", "unsupported disposition")
+
+        self.exercise(owner, "InterlockUnavailable", kinds=["NONTERMINAL_YIELD"])
+
+    def test_y_failed_first_activation_remains_a_truthful_fallback(self):
+        lookup = {"schema": "implementaudit.host-session-binding-result.v1",
+                  "status": "ACTIVATION_FAILED", "enforcement_available": False}
+        output = self.exercise(AssertionError("record owner ran"), kinds=["NONTERMINAL_YIELD"], lookup=lookup)
+        self.assertNotIn("decision", output)
+        self.assertIn("HOST_NATIVE_STOP_ENFORCEMENT=UNAVAILABLE", output["systemMessage"])
+
+    def test_y_v3_legacy_binding_lookup_uses_its_supported_argv(self):
+        result = subprocess.CompletedProcess([], 0, '{"record_disposition":"NONTERMINAL_YIELD"}\n', '')
+        self.exercise(result, kinds=["NONTERMINAL_YIELD"], typed_lookup=False)
+
+    def test_y_v3_requires_complete_current_binding(self):
+        result = subprocess.CompletedProcess([], 0, '{"record_disposition":"NONTERMINAL_YIELD"}\n', '')
+        self.exercise(result, kinds=["NONTERMINAL_YIELD"])
+        for label, transform, reason in (
+            ("missing receipt", lambda row: row.pop("applicable_continuity_receipt"), "invalid expected binding"),
+            ("unknown field", lambda row: row.update(unknown="fixture"), "invalid expected binding"),
+            ("malformed receipt", lambda row: row.update(applicable_continuity_receipt=False), "invalid expected binding"),
+            ("stale receipt", lambda row: row.update(applicable_continuity_receipt="old"), "binding differs"),
+        ):
+            with self.subTest(label=label):
+                self.exercise(result, kinds=["NONTERMINAL_YIELD"], change_expected=transform,
+                              binding_refusal=reason)
+
+    def test_y_v3_legacy_binding_cannot_supply_failed_activation(self):
+        lookup = {"schema": "implementaudit.host-session-binding-result.v1",
+                  "status": "ACTIVATION_FAILED", "enforcement_available": False}
+        with self.assertRaisesRegex(RuntimeError, "no active exact binding"):
+            self.exercise(AssertionError("record owner ran"), kinds=["NONTERMINAL_YIELD"], lookup=lookup,
+                          typed_lookup=False)
 
 
 if __name__ == "__main__":

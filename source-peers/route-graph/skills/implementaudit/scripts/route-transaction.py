@@ -5705,6 +5705,63 @@ _R0039_RETAINED_PREDECESSOR_OWNERS_V1 += ({'claim-run.sh': (32290, '0815c06589f6
 # Exact current owner pair; retained predecessor and native18 guards are unchanged.
 _R0039_RETAINED_PREDECESSOR_OWNERS_V1 += ({'claim-run.sh': (32290, 'd8cff91ec4ba64a6cec43922f359c40c96539d1e1d2544f796814d0441c12b71'), 'claim-run-rotation.py': (291693, '9eebc5d5e57b47b0e4b4a2a846de1c0b55407713e14008a6de4d01e7a8c5e19e')},)
 
+# Exact DG18 A5 owner pair. Retained predecessor checks stay unchanged.
+_R0039_RETAINED_PREDECESSOR_OWNERS_V1 += ({'claim-run.sh': (32290, '8ef82acf854b48bb2491eda99fc7a6015217d1b746f76e10ca45f29885aba7ac'), 'claim-run-rotation.py': (291693, 'f025447ecb28e288b1cb47168154e0c118bfc33feaff9a223372f706614f6138')},)
+
+# Exact prospective claim initializer paired to the N07 run-root validator.
+_R0039_RETAINED_PREDECESSOR_OWNERS_V1 += ({
+    'claim-run.sh': (32290, '084767d3b92877f4975abaae4cdad63c2a4ed78032253f8183910a850b7c87cb'),
+    'claim-run-rotation.py': (291693, '26012fb8274517810092a136532c1662c17e8add74757b65e6266478b0aae0a5'),
+},)
+
+# Exact initializer for the unambiguous Current phase validator.
+_R0039_RETAINED_PREDECESSOR_OWNERS_V1 += ({
+    'claim-run.sh': (32290, 'b3784da915d4b24e8610705a9cf4941a85f10bb32aa1b7e238537619a61a71d6'),
+    'claim-run-rotation.py': (291693, '794917bac03af26275f34733fc3f3ccc9df6771b839df126e5b66c06983586fe'),
+},)
+
+# Exact initializer for the shared successor's unified Andon table check.
+_R0039_RETAINED_PREDECESSOR_OWNERS_V1 += ({
+    'claim-run.sh': (32290, 'bbd654fc3c3bc3e57a3d7f1ed6d82d6d77aa8aa05fe9e5e6bdccc1883c3802e2'),
+    'claim-run-rotation.py': (291693, '00ec0f2e757bdf20cc5ee9f2a4245bf845ab10984285f1ee04c075ee4a52f53d'),
+},)
+
+# Exact initializer for the duplicate Andon header discriminator.
+_R0039_RETAINED_PREDECESSOR_OWNERS_V1 += ({
+    'claim-run.sh': (32290, 'b059b6d903b9852053d7db6d3dbc23992440091dc43b4847468b6acc5208f784'),
+    'claim-run-rotation.py': (291693, 'd89e81193028b310b8a28f0cd2378829f0100a876bf56c75fcd0702aa727907d'),
+},)
+
+# Exact initializer for the prospective OR source selection.
+_R0039_RETAINED_PREDECESSOR_OWNERS_V1 += ({
+    'claim-run.sh': (32290, '0db7bc898cd39d005231655d4d3ca9b07731b4d3f6b9b752e2050d30185aa013'),
+    'claim-run-rotation.py': (292218, '8080adc3a2e4c2a659592844e36646f1f9b190c6b0e0dc7d4568463aaac1d759'),
+},)
+
+# Exact initializer for the T14 validator (e8152a64).
+_R0039_RETAINED_PREDECESSOR_OWNERS_V1 += ({
+    'claim-run.sh': (32290, '81738e54b7475bb68ac6084e4200d194f5e7118e580c1aeab6a26820d29eb237'),
+    'claim-run-rotation.py': (292218, '09882124335860c69fc58d352f9b0cfd67b49b9c2eca9bbaca79a1f6e07d55a9'),
+},)
+
+# Exact initializer for the 5S prejoin validator (e7bf4637).
+_R0039_RETAINED_PREDECESSOR_OWNERS_V1 += ({
+    'claim-run.sh': (32290, 'dfcb8f4aa56552494da8d1c2fc144dadaba6703b4b7d0f211085c6c4ba4b5050'),
+    'claim-run-rotation.py': (292218, 'd3b43697bdae0e55d63e8cd6140212584b27e9f65d09817737ea6e1ee42dfc1b'),
+},)
+
+# Exact prospective OR initializer pair (9b2ec155).
+_R0039_RETAINED_PREDECESSOR_OWNERS_V1 += ({
+    'claim-run.sh': (32290, 'f82b223ec36a038f211c216b95571f4ecb40dfbfb11e10b692c22a3096f877ff'),
+    'claim-run-rotation.py': (292218, '8a7529c06849f3934d2ac2d3685450f33f4b35c404e2ab9506119743c927ae3a'),
+},)
+
+# Exact prospective Stage B initializer pair (8f59b2c8).
+_R0039_RETAINED_PREDECESSOR_OWNERS_V1 += ({
+    'claim-run.sh': (32290, 'c059ad1b409d57cd878c0746820f533c85a22fe41fb218db63aadfff1101c26b'),
+    'claim-run-rotation.py': (292218, '824194feede2aa59ee6246c4845860d99d1382a202709058ec4017e3566baa26'),
+},)
+
 def original14_retained_predecessor_v1(
     repo, token, fields, *, controller, claim, run_identity, generation,
     current_receipt, explicit_run_root,

@@ -10,8 +10,7 @@ err() {
 warn() { printf 'validate-run-root: WARNING: %s\n' "$*" >&2; }
 has_non_whitespace() { LC_ALL=C grep -q '[^[:space:]]' "$1" 2>/dev/null; }
 
-# Portable composition of the existing record owners. This is not a host Stop
-# adapter, an authority resolver, or an alternative lifecycle controller.
+# Portable record-owner composition. No host, authority or lifecycle control.
 if [ "${1:-}" = "--turn-disposition" ]; then
   shift
   if command -v python >/dev/null 2>&1; then disposition_py=(python -B)
@@ -25,8 +24,7 @@ from pathlib import Path
 def refuse(message):
     raise ValueError(message)
 class OwnerTimeout(Exception):
-    # A bounded owner that did not finish says nothing about the record it was
-    # reading. It is neither a record refusal nor an out-of-profile input.
+    # Owner timeout says nothing about the record or its profile.
     pass
 def safe_read(path):
     path=Path(os.path.abspath(path))
@@ -182,21 +180,47 @@ def needed(mapping,key):
     if not concrete(value): refuse('missing concrete '+key)
     return value
 
-def table_rows(text, *, unique_headers=False, decision_columns=()):
+def table_rows(text, *, unique_headers=False, decision_columns=(), cell_padding=' \t`'):
     header=None
     for line in text.splitlines():
         if not line.startswith('|'): header=None;continue
-        cells=[c.strip(' \t`') for c in line.split('|')[1:-1]]
+        cells=[c.strip(cell_padding) for c in line.split('|')[1:-1]]
         if cells and all(re.fullmatch(r':?-+:?',c) for c in cells):continue
         if header is None:
-            # Only decision tables require unique keys; explanatory tables keep
-            # their existing grammar. Never let dictionary projection hide a duty.
+            # Require unique decision keys without changing explanatory tables.
             names=set(cells)
             decision=any(set(columns)<=names for columns in decision_columns)
             if (unique_headers or decision) and len(cells)!=len(names):refuse('duplicate record table header')
             header=cells;continue
         if len(cells)!=len(header):refuse('malformed record table')
         yield dict(zip(header,cells))
+
+
+def current_andon_rows(state):
+    sections=[body for title,_,body in
+              (part.partition('\n') for part in re.split(r'(?m)^## ',state)[1:])
+              if title.strip().lower()=='andon log']
+    if len(sections)!=1:refuse('expected one current Andon log')
+    # Match normal readiness: keep pipe rows across blank and prose lines.
+    table='\n'.join(line.lstrip() for line in sections[0].splitlines() if line.lstrip().startswith('|'))
+    latest={};row_ids=set()
+    for row in table_rows(table, unique_headers=True, cell_padding=None):
+        fields_lower={name.lower():value for name,value in row.items()}
+        if len(fields_lower)!=len(row):refuse('duplicate record table header')
+        if not {'#','phase','class','outcome','rerun evidence'}<=fields_lower.keys():
+            refuse('malformed Andon outcome record')
+        number=fields_lower['#']
+        if not re.fullmatch(r'[1-9][0-9]*',number) or number in row_ids:refuse('ambiguous Andon row identity')
+        row_ids.add(number)
+        outcome=fields_lower['outcome']
+        if outcome not in {'resolved','open (rerun pending)','blocked (handoff condition)'} and not re.fullmatch(r'escalated \(cites #[1-9][0-9]*(?:, #[1-9][0-9]*)*\)',outcome):
+            refuse('unknown or missing Andon outcome')
+        occurrence=fields_lower.get('occ')
+        if occurrence is not None and not occurrence:refuse('missing Andon occurrence identity')
+        key=('occ',occurrence,fields_lower['phase'],fields_lower['class']) if occurrence is not None else ('legacy-row',number)
+        latest[key]=fields_lower
+    return latest.values()
+
 
 try:
     parser=argparse.ArgumentParser(prog='validate-run-root.sh --turn-disposition')
@@ -227,8 +251,7 @@ try:
     if args.disposition=='NONTERMINAL_YIELD' and (closure or packet or args.superseded_plan or args.plan_cycle_record):refuse('yield cannot consume closure/handoff inputs')
     if args.disposition!='TERMINAL_CLOSURE' and (args.superseded_plan or args.plan_cycle_record):refuse('plan inputs apply only to closure')
     plans=[contained(p) for p in args.superseded_plan];cycles=[contained(p) for p in args.plan_cycle_record]
-    # The existing full validator compares siblings only for a claimed root.
-    # Capture that optional family and the templates it actually consumes too.
+    # Capture siblings and their template dependencies only for a claimed root.
     read_root=root.parent if (root/'.claimed').exists() else root
     def source_identity():
         return inventory(owner.parent) # Packaged directory identities, references, templates and executable source.
@@ -239,10 +262,8 @@ try:
         reader=[sys.executable,'-B',str(owner/'read-canonical-pair.py'),'--run-root',str(root),'--output',str(pair),'--native-guards']
         ahead=None
         if args.disposition=='NONTERMINAL_YIELD':
-            # Scheduling only. The yield owner is an independent read-only read
-            # of the same root: it starts beside the selection and is consumed
-            # at its serial place, so every earlier refusal still comes first.
-            # The review owner is captured first so its guard spans the owner.
+            # Read yield beside selection; receive it in serial refusal order.
+            # Bind the review owner first so its guard spans the read.
             review_path=owner.parents[2]/'scripts/check-cold-review-contract.sh' # source repo
             try:review_first=[safe_read(review_path)[1] if os.path.lexists(review_path) else None]
             except (OSError,ValueError):review_first=[]
@@ -261,8 +282,7 @@ try:
         if args.disposition=='NONTERMINAL_YIELD' and (terminal or handoff):refuse('requested yield cannot downgrade actual claims')
         if args.disposition=='TERMINAL_CLOSURE' and (not terminal or handoff):refuse('closure claim mismatch')
         if args.disposition=='AUDITED_HANDOFF' and (not handoff or terminal):refuse('handoff claim mismatch')
-        # Keep optional repo-only and active replay dependencies out of this
-        # bounded source record cell; their native owners retain admission.
+        # Native owners retain optional repo-only and active replay admission.
         record_root=pair/'native-records' if selected.returncode==0 else root
         if selected.returncode==0:
             bound_members={p.relative_to(record_root).as_posix() for p in record_root.rglob('*') if p.is_file()}
@@ -278,8 +298,7 @@ try:
             except (OSError,ValueError) as exc:refuse('unsupported repository review owner: '+str(exc))
             if ahead and review_first!=[review_owner_before]:refuse('unsupported repository review owner changed during disposition validation')
         for phase in (root/'phases').glob('phase-*.md'):
-            # Check the supported dependency profile, leaving DONE applicability
-            # and missing required captures with their existing semantic owner.
+            # Check dependencies here; their owner decides DONE captures.
             contained(phase)
             phase_text=safe_read(phase)[0].decode('utf-8')
             for raw in re.findall(r';\s*capture:\s*([^;]+);',phase_text):
@@ -310,8 +329,7 @@ try:
             if numerator!=fresh or fresh+prior<=0 or abs(Fraction(coverage[0][3])-Fraction(fresh,fresh+prior))>Fraction(1,10000):refuse('coverage arithmetic does not match its nonzero population')
             claim_rows=[line for line in text.splitlines() if line.startswith('claim:')]
             if not claim_rows or any(not re.search(r'\|\s*status:\s*(verified|not-applicable)(?:\s*\||\s*$)',line) for line in claim_rows):refuse('unclosed required closure claim')
-            # Hosted publication may perform live retrieval and dynamically select
-            # dependencies; it needs its own authorized accepting executor.
+            # Dynamic publication retrieval needs its own authorized receiver.
             if re.search(r'(?m)^publication-identity:|^claim:.*\|\s*surface:\s*publication\b',text):refuse('unsupported dynamic publication dependency')
             for rel in re.findall(r'(?:evidence-file|record-file|readback-file):\s*([^|\n]+)',text):contained(rel.strip())
             inventory_sections=re.findall(r'(?ms)^(?:## Final closure checker inputs|Final closure checker inputs:)\s*\n(.*?)(?=^## |\Z)',state)
@@ -344,24 +362,8 @@ try:
                 if verdict.strip()!='PASS':refuse('nonterminal current cold-review disposition')
             for section,allowed in (('AGENTS_UPDATE_DECISION',{'updated','not warranted','OWNER DECISION'}),('CONTINUITY_DECISION',{'none','updated','deferred','OWNER DECISION'})):
                 if re.search(r'(?m)^## '+section+r'\s*$',state) and fields(state,section).get('Status') not in allowed:refuse('nonterminal '+section)
-            # An occurrence can retain earlier probe/escalation history. Only a
-            # later row for that same occurrence, phase and abnormality class
-            # supersedes its outcome; another remedy cannot close this one.
-            andon_blocks=re.findall(r'(?mis)^## Andon log\s*\n(.*?)(?=^## |\Z)',state)
-            if len(andon_blocks)!=1:refuse('expected one current Andon log')
-            latest={};row_ids=set()
-            for row in table_rows(andon_blocks[0], unique_headers=True):
-                if not {'#','Phase','Class','Outcome'}<=row.keys():refuse('malformed Andon outcome record')
-                number=row['#']
-                if not re.fullmatch(r'[1-9][0-9]*',number) or number in row_ids:refuse('ambiguous Andon row identity')
-                row_ids.add(number)
-                outcome=row['Outcome']
-                if outcome not in {'resolved','open (rerun pending)','blocked (handoff condition)'} and not re.fullmatch(r'escalated \(cites #[1-9][0-9]*(?:, #[1-9][0-9]*)*\)',outcome):refuse('unknown or missing Andon outcome')
-                occurrence=row.get('Occ')
-                if occurrence is not None and not occurrence:refuse('missing Andon occurrence identity')
-                key=('occ',occurrence,row['Phase'],row['Class']) if occurrence is not None else ('legacy-row',number)
-                latest[key]=outcome
-            if any(outcome!='resolved' for outcome in latest.values()):refuse('unresolved current Andon outcome prevents terminal closure')
+            if any(row['outcome']!='resolved' for row in current_andon_rows(state)):
+                refuse('unresolved current Andon outcome prevents terminal closure')
             for row in table_rows(state, decision_columns=(('Finding','Status'),('Consequential',),('Disposition',))):
                 if 'Finding' in row and 'Status' in row and row['Status'].lower() not in {'closed','done','verified','resolved','not-applicable','deferred'}:refuse('nonterminal in-scope ledger item')
                 if row.get('Consequential','').lower()=='yes' and row.get('Disposition') in {'pending','unresolved',''}:refuse('unresolved consequential residual')
@@ -401,7 +403,9 @@ try:
                 if any(value.strip() not in {'','none'} for value in re.findall(r'(?m)^Scarce resource budget:(.*)$',safe_read(phase)[0].decode('utf-8'))):refuse('unsupported active rehearsal dependency')
                 run(['bash',str(owner/'validate-phase.sh'),str(phase)])
                 if not re.search(r'IMPLEMENTAUDIT_PHASE_DONE[\s\S]*^Status:\s*blocked\b',safe_read(phase)[0].decode(),re.M):refuse('Andon handoff lacks blocked phase evidence')
-                if not any(row.get('Phase')==data['Phase'] and row.get('Outcome')=='blocked (handoff condition)' and row.get('Rerun evidence')==current['Handoff evidence'] for row in table_rows(state)):refuse('Andon handoff lacks exact blocked log/evidence')
+                if not any(row['phase']==data['Phase'] and row['outcome']=='blocked (handoff condition)'
+                           and row['rerun evidence']==current['Handoff evidence'] for row in current_andon_rows(state)):
+                    refuse('Andon handoff lacks exact blocked log/evidence')
             else:refuse('handoff basis must be owner-request or andon')
             run(['bash',str(owner/'check-handoff-packet.sh'),str(packet),'--repo-root',repo])
         if selected.returncode==0:run(reader+['--verify-current'])
@@ -876,7 +880,7 @@ check_recurrence_decision() {
     /^[ \t]*AUDIT_COMPLETE[ \t]*$/ {
       if (audit_complete_line == 0) audit_complete_line=NR
     }
-    /^## Andon log/ { in_andon=1; new_format=0; next }
+    /^## [Aa][Nn][Dd][Oo][Nn] [Ll][Oo][Gg][[:space:]]*$/ { in_andon=1; new_format=0; next }
     in_andon && /^## / { in_andon=0; new_format=0 }
     in_andon && tolower($0) ~ /\|[ \t]*occ[ \t]*\|[ \t]*phase[ \t]*\|[ \t]*class[ \t]*\|/ {
       new_format=1; next
@@ -1058,7 +1062,9 @@ is_nonterminal_phase_status() {
 }
 
 check_done_phase_captures() {
-  local phase="$1" status phase_n capture target repo_prefix
+  local phase="$1" status phase_n row capture target repo_prefix expected_line snapshot
+  local capture_field=';[[:space:]]*capture:[[:space:]]*([^;]*);'
+  local line_field=';[[:space:]]*expected:[[:space:]]*output[[:space:]]+line([[:space:]]+([^;]*))?(;|$)'
   status="$(awk '
     /^IMPLEMENTAUDIT_PHASE_DONE[[:space:]]*$/ { done=1; next }
     done && /^Status:[[:space:]]*/ {
@@ -1096,7 +1102,19 @@ check_done_phase_captures() {
     */.IMPLEMENTAUDIT/*) repo_prefix="${run_root%%/.IMPLEMENTAUDIT/*}" ;;
     .IMPLEMENTAUDIT/*) repo_prefix="." ;;
   esac
-  while IFS= read -r capture; do
+  while IFS= read -r row; do
+    expected_line=""
+    if [[ "$row" =~ $line_field ]]; then
+      expected_line="${BASH_REMATCH[2]:-}"
+      if [ -z "${expected_line//[[:space:]]/}" ]; then
+        err "DONE phase $(basename "$phase") declares an empty expected output line"; continue
+      fi
+    fi
+    if ! [[ "$row" =~ $capture_field ]]; then
+      [ -z "$expected_line" ] || err "DONE phase $(basename "$phase") expected output requires a declared capture path"
+      continue
+    fi
+    capture="${BASH_REMATCH[1]}"
     capture="${capture#\`}"; capture="${capture%\`}"
     case "$capture" in
       '<run-root>') target="$run_root" ;;
@@ -1109,8 +1127,29 @@ check_done_phase_captures() {
         ;;
       evidence/*) target="$run_root/$capture" ;;
       ./evidence/*) target="$run_root/${capture#./}" ;;
-      *) continue ;;
+      *)
+        [ -z "$expected_line" ] || err "DONE phase $(basename "$phase") expected output requires a declared capture path"
+        continue ;;
     esac
+    if [ -n "$expected_line" ]; then
+      case "$capture" in
+        '<run-root>/evidence/'*|evidence/*) ;;
+        *) err "DONE phase $(basename "$phase") expected output requires a run-local evidence capture"; continue ;;
+      esac
+      case "/$capture/" in
+        */../*|*/./*|*//*) err "DONE phase $(basename "$phase") expected output capture path is not canonical"; continue ;;
+      esac
+      snapshot="$validation_snapshots/phase-output-line"
+      if [ "$nonterminal_yield" = yes ]; then
+        yield_track_dependency --capture "$target" "$snapshot" || { err "yield read-set DONE capture failed: $capture"; continue; }
+      else
+        yield_read_identity --capture "$target" "$snapshot" >/dev/null || { err "DONE phase $(basename "$phase") declared capture unavailable: $capture"; continue; }
+      fi
+      if ! LC_ALL=C grep -Fqx -- "$expected_line" "$snapshot"; then
+        err "DONE phase $(basename "$phase") declared capture lacks its expected output line: $capture"
+      fi
+      continue
+    fi
     if ! yield_track_dependency --capture "$target"; then
       err "yield read-set DONE capture failed: $capture"; continue
     fi
@@ -1119,9 +1158,7 @@ check_done_phase_captures() {
     elif ! has_non_whitespace "$target"; then
       err "DONE phase $(basename "$phase") declared capture is blank: $capture"
     fi
-  done < <(sed -n '/^## Mandatory commands/,/^## / {
-    s/.*;[[:space:]]*capture:[[:space:]]*\([^;]*\);.*/\1/p
-  }' "$phase")
+  done < <(sed -n '/^## Mandatory commands/,/^## /p' "$phase")
 }
 
 mode=full
@@ -1434,11 +1471,8 @@ fi
 
 claim="$run_root/.claimed"
 claim_mode=""
-# Scheduling only. A sibling's chain (claim and controller capture, then its
-# canonical selection, then STATE capture) is independent and read-only, so
-# the chains start here and run beside the remaining root checks, at most
-# four at once. Their output and results are replayed below in the original
-# sibling order, so messages and refusal precedence match the serial run.
+# Read up to four siblings at once: custody, canonical selection, then STATE.
+# Receive results in sibling order to preserve serial refusal precedence.
 sibling_paths=(); sibling_pids=()
 sibling_start() {
   local n=${#sibling_paths[@]}; local work="$validation_snapshots/sibling.$n"
@@ -1532,45 +1566,109 @@ if [ "$mode" = full ] && [ -d "$run_root/phases" ]; then
 fi
 
 if [ -f "$state" ]; then
-  if [ "$mode" = full ]; then
-    status_line="$(grep -E '^\| Status \|' "$state" | head -1 || true)"
-    if [ -z "$status_line" ]; then
-      err "STATE.md has no '| Status |' row in the Current phase table"
-    else
-      status_value="$(printf '%s' "$status_line" | awk -F'|' '{gsub(/^[ \t]+|[ \t]+$/, "", $3); print $3}')"
-      case "$status_value" in
-        open|READY_TO_DISPATCH|IN_PHASE|PAUSED|BLOCKED|INTERRUPTED|DONE) : ;;
-        *) err "STATE.md Status '$status_value' is not a contract token (open / READY_TO_DISPATCH / IN_PHASE / PAUSED / BLOCKED / INTERRUPTED / DONE)" ;;
-      esac
-    fi
-  fi
-
-  if ! grep -qi '^## Andon log' "$state"; then
-    err "STATE.md is missing the '## Andon log' section"
-  elif grep -qi '| Occ | Phase | Class | Abnormality | Countermeasure | Rerun evidence | Outcome |' "$state"; then
-    missing_occ="$(awk -F'|' '
-      /^## Andon log/ { in_andon=1; next }
-      in_andon && /^## / { in_andon=0 }
-      in_andon && /^\|[[:space:]]*[0-9]+[[:space:]]*\|/ {
-        occ=$3; gsub(/^[ \t]+|[ \t]+$/, "", occ)
-        if (occ == "") { n=$2; gsub(/^[ \t]+|[ \t]+$/, "", n); print n }
-      }' "$state")"
-    if [ -n "$missing_occ" ]; then
-      err "STATE.md Andon log new-format rows missing an Occ occurrence id: row(s) $(printf '%s' "$missing_occ" | tr '\n' ' ')"
-    fi
-    multi_class="$(awk -F'|' '
-      /^## Andon log/ { in_andon=1; next }
-      in_andon && /^## / { in_andon=0 }
-      in_andon && /^\|[[:space:]]*[0-9]+[[:space:]]*\|/ {
-        cls=$5; gsub(/^[ \t]+|[ \t]+$/, "", cls)
-        if (cls != "" && cls !~ /^[A-Za-z-]+$/) {
-          n=$2; gsub(/^[ \t]+|[ \t]+$/, "", n); print n }
-      }' "$state")"
-    if [ -n "$multi_class" ]; then
-      err "STATE.md Andon log row(s) with a non-single-token Class (exactly one class per row; plural defects record one row per class sharing an Occ id): row(s) $(printf '%s' "$multi_class" | tr '\n' ' ')"
-    fi
-  elif ! grep -qi '| Class | Abnormality | Countermeasure | Rerun evidence | Outcome |' "$state"; then
-    err "STATE.md Andon log table is missing the contract columns (# | Occ | Phase | Class | Abnormality | Countermeasure | Rerun evidence | Outcome; legacy shape without Occ also accepted)"
+  # Use one selected Andon table for both structural checks and readiness.
+  legacy=0
+  if [ "$selection_rc" -eq 3 ] && [ ! -e "$claim" ] && [ ! -L "$claim" ]; then legacy=1; fi
+  if ! readiness_error="$(awk -F'|' -v legacy="$legacy" -v mode="$mode" '
+    function trim(value) {
+      sub(/^[[:space:]]+/, "", value)
+      sub(/[[:space:]]+$/, "", value)
+      return value
+    }
+    /^## / {
+      section = tolower(trim(substr($0, 4)))
+      if (section == "current phase") sections++
+      if (section == "andon log") andon_sections++
+      next
+    }
+    trim($1) != "" || NF < 2 { next }
+    section == "current phase" || (legacy && section == "") {
+      table = section == "" ? "legacy" : "current"
+      field = $2
+      gsub(/^[[:space:]`]+|[[:space:]`]+$/, "", field)
+      if (field == "Phase" || field == "Status") {
+        seen[table,field]++
+        if (NF != 4 || trim($4) != "") malformed[table] = 1
+        fields[table,field] = trim($3)
+      }
+    }
+    section == "andon log" && trim($2) == "#" {
+      andon_headers++
+      heading = ""
+      for (column = 3; column < NF; column++) {
+        label = tolower(trim($column))
+        if (index(heading "|", "|" label "|")) duplicate_andon_header = label
+        heading = heading "|" label
+      }
+      standard = "|phase|class|abnormality|countermeasure|rerun evidence|outcome"
+      with_occurrence = heading == "|occ" standard
+      if (trim($NF) != "" || (!with_occurrence && heading != standard)) bad_table = 1
+      next
+    }
+    section == "andon log" {
+      row_id = trim($2)
+      if (mode == "full") {
+        separator = NF > 3 && trim($NF) == ""
+        for (column = 2; separator && column < NF; column++)
+          separator = trim($column) ~ /^:?-+:?$/
+        if (separator) next
+        if (row_id !~ /^[1-9][0-9]*$/ || row_ids["row:" row_id]++) {
+          ambiguous_row = 1
+          next
+        }
+      }
+      if (row_id !~ /^[0-9]+$/) next
+      if (andon_headers != 1) bad_table = 1
+      phase = trim($(with_occurrence ? 4 : 3))
+      occurrence = trim($3)
+      class = trim($5)
+      if (with_occurrence && occurrence == "") missing_occ = missing_occ " " row_id
+      if (with_occurrence && class != "" && class !~ /^[A-Za-z-]+$/) bad_class = bad_class " " row_id
+      key = with_occurrence ? "occ" SUBSEP occurrence SUBSEP phase SUBSEP class : "legacy" SUBSEP row_id
+      occurrence_phase[key] = phase
+      unresolved[key] = trim($(with_occurrence ? 9 : 8)) != "resolved" || NF != (with_occurrence ? 10 : 9)
+    }
+    END {
+      if (andon_sections == 1 && andon_headers == 1 && duplicate_andon_header != "") {
+        print "duplicate record table header: " duplicate_andon_header
+        exit
+      }
+      if (andon_sections != 1 || andon_headers != 1 || bad_table) {
+        print "STATE.md requires one Andon log section with one supported table"
+        exit
+      }
+      if (ambiguous_row) {
+        print "STATE.md ambiguous Andon row identity"
+        exit
+      }
+      if (missing_occ != "") print "STATE.md Andon log rows missing an Occ occurrence id:" missing_occ
+      if (bad_class != "") print "STATE.md Andon log rows with a non-single-token Class:" bad_class
+      if (mode != "full" || missing_occ != "" || bad_class != "") exit
+      status = fields["current","Status"]
+      ready_phase = fields["current","Phase"]
+      # Allow structural inspection of the unclaimed legacy state.
+      if (legacy && !sections && seen["legacy","Status"] == 1 && seen["legacy","Phase"] <= 1 &&
+          !malformed["legacy"] && fields["legacy","Status"] != "READY_TO_DISPATCH")
+        status = fields["legacy","Status"]
+      else if (sections != 1 || seen["current","Phase"] != 1 || seen["current","Status"] != 1 || malformed["current"]) {
+        print "STATE.md requires one Current phase record with unique Phase and Status fields"
+        exit
+      }
+      if (status !~ /^(open|READY_TO_DISPATCH|IN_PHASE|PAUSED|BLOCKED|INTERRUPTED|DONE)$/)
+        print "STATE.md Status is not a contract token: " status
+      else if (status == "READY_TO_DISPATCH")
+        for (key in unresolved) {
+          phase = occurrence_phase[key]
+          if (!unresolved[key]) continue
+          if (ready_phase ~ /^[1-9][0-9]*$/ && phase ~ /^[1-9][0-9]*$/ && phase != ready_phase) continue
+          print "current Andon occurrence prevents dispatch from READY_TO_DISPATCH"
+          break
+        }
+    }
+  ' "$state")"; then
+    err "could not read STATE.md Current phase and Andon records"
+  elif [ -n "$readiness_error" ]; then
+    err "$readiness_error"
   fi
   check_recurrence_decision "$state"
 

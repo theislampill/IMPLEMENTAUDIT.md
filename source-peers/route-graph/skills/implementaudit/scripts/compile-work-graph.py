@@ -1412,7 +1412,7 @@ def compile_native_a_g_v1(request_bytes: bytes) -> dict[str, JSONValue]:
             owner = 'CHILD_TASK'
         owner_projection.append({'id': item_id, 'owner': owner, 'authority': 'SOLE_GOVERNOR'})
     return {'schema': 'implementaudit.native-a-g.projection.v1', 'dependency': dependency_projection, 'conflicts': conflict_projection, 'schedule': schedule_projection, 'invalidation': invalidation_projection, 'execution_owner': owner_projection}
-# Earlier caller-fact interfaces gain no native authentication from the explicit interfaces below.
+# Explicit interfaces do not authenticate earlier caller facts.
 NATIVE_FENCE = re.compile('(?m)^```implementaudit-work-graph\\r?\\n(.*?)\\r?\\n```[ \\t]*$', re.S)
 NATIVE_NODE_FIELDS = {'id', 'parent', 'kind', 'state', 'requires', 'optional', 'reads', 'writes', 'acceptance', 'resources', 'authority', 'effect', 'authorization', 'independence', 'resource_demand', 'rank', 'route_scopes', 'logical_delivery', 'future_consumer', 'invalidators', 'independent_results', 'context', 'done_evidence'}
 def _graph_hash(value):
@@ -1451,7 +1451,7 @@ def _check_graph_seal(value, schema):
         if _replay_native_graph_v1(value) != value:
             raise WorkGraphError('native graph differs from source-derived projection')
 def _replay_native_graph_v1(graph, completion=None):
-    # This is captured-data replay only. It cannot issue a native acquisition witness.
+    # Replay cannot issue a native acquisition witness.
     replay = None if 'route_scope' not in graph else _RouteScopeObservation(graph['route_scope'], _CAPTURED_ROUTE_REPLAY_KEY, receiver_binding=graph.get('receiver_binding'))
     return _compile_native_documents_v1({k: v.encode('utf-8') for k, v in graph['source_documents'].items()}, {k: v for k, v in graph['binding'].items() if k != 'source_digest'}, _route_observation=replay, _completion=completion, _canonical_work_graph=None if 'canonical_work_graph' not in graph else graph['canonical_work_graph'].encode('utf-8'))
 def _native_strings(value, label):
@@ -1486,8 +1486,8 @@ def _native_document(data, path, schema):
     if obj.get('schema') != schema:
         raise WorkGraphError(f'{path}: unknown native metadata schema')
     return obj
-_NATIVE_STATIC_OWNER_SHA256 = 'd3f50c82767d063d8214cb96f0c8ab624a3193f01d4b795237412d21f2a6a546'
-_NATIVE_STATIC_OWNER_BYTES = 431568
+_NATIVE_STATIC_OWNER_SHA256 = '28d1b5d0a3dcaa99886ebbe0123481b9c02be5fc5dff9b36527a144fddeb2a62'
+_NATIVE_STATIC_OWNER_BYTES = 441955
 NATIVE_SOURCE_MAX_ENTRIES = 1024
 NATIVE_SOURCE_MAX_FILES = 256
 NATIVE_SOURCE_MAX_FILE_BYTES = 256 * 1024
@@ -1502,8 +1502,7 @@ def _native_static_owner_module_v1():
     import types
     path = pathlib.Path(__file__).absolute().parents[3] / 'scripts' / 'operational-evidence.py'
     try:
-        # This bootstrap admits code only by its fixed physical path AND bytes.
-        # All subsequent native content reads use that owner's handle reader.
+        # Pin physical path and bytes, then use the owner's held reader.
         for parent in (path.parent, *path.parents):
             info = parent.lstat()
             if (not stat.S_ISDIR(info.st_mode) or stat.S_ISLNK(info.st_mode)
@@ -1549,8 +1548,7 @@ def _native_static_file_v1(owner, path, maximum, budget):
                 or getattr(before, 'st_file_attributes', 0) & 0x400
                 or before.st_size > maximum or before.st_size > budget['remaining']):
             raise OSError('native file type, alias or byte bound refused')
-        # Root omitted intentionally: the owner traverses from the filesystem
-        # anchor and opens every parent/leaf without following aliases.
+        # The owner walks all components from the filesystem anchor without aliases.
         raw, kind = owner._read_repository_path(path, maximum=min(maximum, budget['remaining']))
         after = path.lstat()
         identity = lambda s: (s.st_dev, s.st_ino, s.st_mode, s.st_nlink, s.st_size, s.st_mtime_ns, s.st_ctime_ns)
@@ -1867,9 +1865,7 @@ def _native_claim_call_v1(owner, route, repo, arguments, claim_raw, validate_raw
             raise WorkGraphError('native continuity source stream is malformed')
         with contextlib.redirect_stdout(io.StringIO()):
             bash = route.trusted_host_executable(repo, 'bash')
-        # source repo: the fixed primary owns this exact loaded-byte transport.
-        # argv0 and all original readonly owner calls remain unchanged. No
-        # temporary path can replace bytes between their hash and evaluation.
+        # Evaluate verified primary bytes with the original argv0 and read-only calls.
         result = subprocess.run([str(bash), '-c', 'eval "$(cat)"',
             'implementaudit-r0035-current', hashlib.sha256(claim_raw).hexdigest(),
             hashlib.sha256(validate_raw).hexdigest(), *arguments], input=script,
@@ -1909,7 +1905,7 @@ def _native_source_snapshot(run_root, *, nested_only=False):
     owner, owner_path, owner_raw = _native_static_owner_module_v1()
     root = pathlib.Path(run_root).absolute()
     budget = dict(entries=0, maximum_entries=NATIVE_SOURCE_MAX_ENTRIES, remaining=NATIVE_SOURCE_MAX_TOTAL_BYTES)
-    # Inspect the declared root through held handles even when it has no specs.
+    # Inspect the root through held handles even without specs.
     root_rows, _ = _native_static_directory_v1(owner, root, budget)
     root_types = {name: directory for name, directory, mode in root_rows}
     result = {}
@@ -2029,9 +2025,8 @@ def _native_check_canonical_declaration_v1(nodes, raw):
     except WorkGraphError as exc:raise WorkGraphError('canonical WORK_GRAPH refused: '+str(exc)) from exc
 
 
-# This exact R0011 pair shares load_final_v3_receipt only for the LF-exact
-# 18-field domain. Its legacy TSV-pointer branch is not equivalent. Unknown
-# helper or receipt bytes retain separate verification; no saved authority token.
+# R0011 shares verification only for the LF-exact 18-field domain.
+# Legacy TSV and unknown bytes keep separate verification.
 _NATIVE_REQUIRE_VERIFICATION_EQUIVALENCE = (
     '07e09843b2831149dc43e5f0dc458e82ae5cf9614b116393ac774ddea19390c7',
     'fe005aea40d8eb2ea860c62f0caf1fb78ba678381ab6444e4f7b8202e82b77e5')
@@ -2047,8 +2042,8 @@ _NATIVE_COMBINED_CURRENT_PAIR_V1 = (
 _NATIVE_SIX_SOURCE_PAIR_V1 = (
     '50e2417a05007b34f38417fb891c8e6f806c7df25d008659939f2dc08b2a0383',
     'd8b046b5417dce13ed66a5ac5fffaf3d18fae40c97d42aef8b38470500d575a6')
-_NATIVE_CONTINUITY_TRANSPORT_SHA256 = 'ee0d2c2cfdbae3c18ead1b056e1b69f3b426e799e2e4f06bee7aa47e4ffc6182'
-_NATIVE_CONTINUITY_TRANSPORT_BYTES = 102980
+_NATIVE_CONTINUITY_TRANSPORT_SHA256 = '4b7c944ce24309daffae8675397ed2937d1afd91dd44e351b284ae41e9a6e892'
+_NATIVE_CONTINUITY_TRANSPORT_BYTES = 112819
 
 
 def _native_six_source_transport_v1(owner, claim_raw, validate_raw):
@@ -2224,8 +2219,7 @@ def _native_continuity(repo_root, run_root, *, _source_reads=None, _current_read
     if final_path != owner_path or final_raw != owner_raw:
         raise WorkGraphError('native static owner source changed during continuity')
     if _source_reads is not None:
-        # Output only, recorded after actual loaded-byte execution and fences.
-        # No supplied value is consulted as currentness or source authority.
+        # Record after execution and fences. This output supplies no authority.
         _source_reads.append(dict(claim_sha256=helper_pair[0], validate_sha256=helper_pair[1]))
     if _closure_reads is not None:
         _closure_reads.append(closure)
@@ -2365,6 +2359,15 @@ _NATIVE_ROUTE_PRODUCER_PROFILES_V1 = {
     '48cec15ca64568510ebffb206191372d171024f52ca6d033abab25f99b168e8f': 389974,
     '8dcd571ec659467f14c29ba660e629e7ec1897d0f09d57388f58de990bb9576e': 390283,
     '5173e0d1a10c55f49d5e682fb5bd218cc0df7a7761373a0b983cc7eb84bcd29b': 390609,
+    'daf6ad9a748e8025a85ee6f6a2f1b6dce7fc38bc6c4946cc9f26e8b81e5e6f84': 390923,
+    '25da03e816af13add916bb7ae504ebb6cce8d456271dce97d10e96b2270d3641': 391252,
+    '19192374cdce143886aac3460a04afc4519815a7b4ada0b709f341714bd0550e': 391570,
+    '042c34370f307be4279d3facef186e03ef388896f2bbd454860834f9363d4d32': 392216,
+    'bba5494790f8a01738fe3a7c9c0c7e6f9194e8c605dfc87ed1d2099051b7ff53': 392530,
+    '6413d41ab4bf279cb81a80336b0234ce8c5bf28a7ae790974f19a57c7c91a905': 392837,
+    'f494eec4e5f7e624dca843005afd4b17f3828841874526c2e035fe28c6bf5c4a': 393151,
+    '7f2305da1d5059ee9b010a8122a4901b7e0a42e92f8f9b1191d23326d7ab80ad': 393456,
+    '59fd223c0a7493d94a3097c0b7d64327ff310b8af703a215a59fab2ac9ce974d': 393766,
 }
 
 
@@ -2616,9 +2619,7 @@ def _native_route_relation_v1(nodes, context, binding, route_scope, source_diges
         if expanded == affected:
             break
         affected = expanded
-    # Match the existing diff owner's ordering: dependency closure first,
-    # then ancestry. An invalidated ancestor alone does not change a sibling's
-    # input digest or invent an extra dependency edge.
+    # Resolve dependencies before ancestry. Invalidating an ancestor adds no sibling edge.
     for name in tuple(affected):
         cursor = nodes[name]['parent']
         while cursor is not None:
@@ -2699,9 +2700,7 @@ def _native_route_block(fact, acquisition, *, scope=None, route_observation=None
         route_scope = _route_observation_value(route_observation)
         if scope != route_scope['scope']['identity']:
             return 'ROUTE_SCOPE_UNCOVERED'
-        # Source metadata names scopes only. Dynamic transaction/obligation
-        # identities come from the owner AFTER currentness; putting those
-        # receipt-derived IDs into STATE would create a digest cycle.
+        # Derive scope IDs after currentness to avoid a STATE digest cycle.
         _native_validate_route_scope_v1(route_scope, binding)
         route = route_scope['route']
         satisfied = route['decision'] == 'NOT_REQUIRED' or route['route_state'] == 'SATISFIED'
@@ -3079,8 +3078,7 @@ def _observe_native_run_current_sources_v1(run_root, repo_root=None, *, input_ro
     bound = dict(before, read_set=read_set, input_root_identity=hashlib.sha256(os.fsencode(str(input_root.resolve()))).hexdigest())
     route_observation = None
     producer = None
-    # Route absence retains the existing v1 unavailable result. A present
-    # producer must satisfy the fixed source pin; caller facts cannot enable it.
+    # An absent producer is unavailable. A present one requires the source pin.
     route_source = pathlib.Path(__file__).resolve().with_name('route-transaction.py')
     route_available = False
     if repo_root is not None and any(node['route_scopes'] for node in preliminary['nodes']):
@@ -3116,8 +3114,7 @@ def _observe_native_run_current_sources_v1(run_root, repo_root=None, *, input_ro
             if transaction is not None:
                 if not callable(transaction):
                     raise WorkGraphError('native route transaction interface is malformed')
-                # This callable comes only from the fixed, byte-verified sibling
-                # owner. No caller callback/module or serialized witness enters.
+                # Only the byte-verified sibling supplies this callable.
                 corroboration = {} if expected_current is None else {'expected_current': expected_current}
                 observed = owner_read.enter_context(transaction(pathlib.Path(repo_root), before['controller'], **corroboration))
                 acquired_bytes = observed.scope_bytes()
@@ -3148,8 +3145,7 @@ def _observe_native_run_current_sources_v1(run_root, repo_root=None, *, input_ro
         with contextlib.ExitStack() as episode_read:
             episode = None
             if _episode_outputs is not None and receiver_binding is not None and combined_route_read:
-                # Source pins were derived by the live R0033 owner from the
-                # accepted mission. No caller source, module or fact enables it.
+                # The live R0033 owner binds pins to the accepted mission.
                 source_owner = episode_read.enter_context(producer._ordinary_fixed_source_owner_v2(
                     pathlib.Path(repo_root), receiver_binding['source_pins']))
                 policy = source_owner.ordinary_policy_v1()
@@ -3169,8 +3165,7 @@ def _observe_native_run_current_sources_v1(run_root, repo_root=None, *, input_ro
             if episode is not None:
                 if source_owner.ordinary_policy_v1() != policy:
                     raise WorkGraphError('native episode policy changed during observation')
-                # Unavailable branches retain their complete original fresh
-                # acquisition; only a real AVAILABLE episode shares the live read.
+                # Unavailable branches reacquire. Only AVAILABLE shares the read.
                 if episode['status'] != 'AVAILABLE' and source_owner.acquire_selected_ordinary_episode_v1() != episode:
                     raise WorkGraphError('native episode availability changed during observation')
         if route_observation is not None and _route_observation_value(route_observation) != acquired_route:
@@ -3186,8 +3181,7 @@ def _observe_native_run_current_sources_v1(run_root, repo_root=None, *, input_ro
         if producer is not None and not combined_route_read:
             if producer.read_current_route_scope_v1(pathlib.Path(repo_root), before['controller']) != acquired_route:
                 raise WorkGraphError('native route changed during intake')
-        # Every projection remains provisional until the owner context exits;
-        # it freshly checks semantic inputs/receipts/refs and rejects mutation.
+        # The owner rechecks inputs, receipts and refs before admitting projection.
     if producer is not None:
         _, final_path, final_raw = _native_route_scope_module_v1()
         if final_path != producer_path or final_raw != producer_raw:

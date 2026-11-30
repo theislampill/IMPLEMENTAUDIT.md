@@ -87,6 +87,61 @@ def kernel_export_fixture(root, name, raw, ident='1'):
 
 
 class CompositeSourceCases(unittest.TestCase):
+    def test_c02_packaging_materializes_unselected_canonical_producer(self):
+        with tempfile.TemporaryDirectory(prefix="c02-source-") as temporary:
+            subject = Path(temporary) / "subject"
+            git = ["git", "-c", f"core.hooksPath={os.devnull}"]
+            subprocess.run([*git, "clone", "--shared", "--no-checkout", "-q", str(ROOT), str(subject)], check=True)
+            subprocess.run([*git, "-C", str(subject), "sparse-checkout", "set", "skills"], check=True)
+            subprocess.run([*git, "-C", str(subject), "checkout", "--detach", "-q", "HEAD"], check=True)
+            target = subject / "skills/implementaudit/scripts"
+            original_claim = (target / "claim-run-rotation.py").read_bytes()
+            producer = target / "compaction-source-owner-codex-app.py"
+            c02_members = ("owned_stdio_capture.py", "owned_stdio_loop.py")
+            for name in (producer.name, *c02_members):
+                self.assertFalse((target / name).exists())
+            command = [sys.executable, str(ROOT / "scripts/package-contract.py"), "--repo-root", str(ROOT),
+                       "--materialize-c02-source", str(subject)]
+            result = subprocess.run(command, capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            for name in (producer.name, *c02_members):
+                self.assertEqual((target / name).read_bytes(), (PEER / name).read_bytes())
+            self.assertIsNone(load("materialized_c02_capture", target / c02_members[0]).C02_CAPTURE_GRANT_PIN)
+            self.assertEqual((target / "claim-run-rotation.py").read_bytes(), original_claim)
+            self.assertIsNone(load("materialized_c02_source", producer).selected_source_pin_v1())
+            pending = load("materialized_c02_pending", target / "compaction-audit-pending.py")
+            self.assertEqual(pending.read_selected_accepted_episode_v1()["reason_code"], "FIXED_SELECTION_UNBOUND")
+            replay = subprocess.run(command, capture_output=True, text=True)
+            self.assertEqual(replay.returncode, 1, replay.stderr)
+            self.assertIn("C02 source target", replay.stderr)
+            self.assertEqual(producer.read_bytes(), (PEER / producer.name).read_bytes())
+
+    def test_prospective_or_materialization_selects_only_its_unselected_aliases(self):
+        with tempfile.TemporaryDirectory(prefix="or-source-") as temporary:
+            subject = Path(temporary) / "subject"
+            git = ["git", "-c", f"core.hooksPath={os.devnull}"]
+            subprocess.run([*git, "clone", "--shared", "--no-checkout", "-q", str(ROOT), str(subject)], check=True)
+            subprocess.run([*git, "-C", str(subject), "sparse-checkout", "set", "skills"], check=True)
+            subprocess.run([*git, "-C", str(subject), "checkout", "--detach", "-q", "HEAD"], check=True)
+            target = subject / "skills/implementaudit/scripts"
+            claim = (target / "claim-run-rotation.py").read_bytes()
+            producer = target / "compaction-source-owner-codex-app.py"
+            command = [sys.executable, str(ROOT / "scripts/package-contract.py"), "--repo-root", str(ROOT),
+                       "--materialize-or-source", str(subject)]
+            result = subprocess.run(command, capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn("unselected prospective OR source members", result.stdout)
+            aliases = ROOT / "source-peers/native-runtime/prospective-or"
+            for name in (producer.name, "owned_stdio_loop.py"):
+                self.assertEqual((target / name).read_bytes(), (aliases / name).read_bytes())
+                self.assertNotEqual((target / name).read_bytes(), (PEER / name).read_bytes())
+            self.assertEqual((target / "owned_stdio_capture.py").read_bytes(),
+                             (PEER / "owned_stdio_capture.py").read_bytes())
+            self.assertEqual((target / "claim-run-rotation.py").read_bytes(), claim)
+            self.assertIsNone(load("materialized_or_source", producer).selected_source_pin_v1())
+            replay = subprocess.run(command, capture_output=True, text=True)
+            self.assertEqual(replay.returncode, 1, replay.stderr)
+
     def c5_selected_source_fixture(self, mode):
         """Explicit historical/current source data; no host or native receipt."""
         temporary = tempfile.TemporaryDirectory(prefix="c5-selected-source-")
@@ -1569,7 +1624,7 @@ class CompositeSourceCases(unittest.TestCase):
                 current_source, current_output, expected_source={"source_commit": "0" * 40, "source_tree": "1" * 40})
             try:
                 base = type(current).__init__.__globals__["B"]
-                state = {"files": {name: {"sha256": hashlib.sha256((ROOT / name).read_bytes()).hexdigest()}
+                state = {"files": {name: {"sha256": hashlib.sha256((current_source / name).read_bytes()).hexdigest()}
                                    for name in set(base.SPEC["programs"]) | set(base.SPEC["payload_sources"])}}
                 self.assertEqual(state["files"][builder]["sha256"], base.SPEC["programs"][builder])
                 contract = base._producer_contract(state)
@@ -1580,8 +1635,7 @@ class CompositeSourceCases(unittest.TestCase):
                 self.assertFalse(current.attempted)
             finally:
                 current.close()
-            # V10 keeps its exact 8754 compiler through its retained member. The
-            # separately explicit V12 tuple is the one that names the actual compiler.
+            # Both predecessors keep their own compilers through retained members.
             compiler = current_owner.COMPILER
             actual_compiler = hashlib.sha256((ROOT / compiler).read_bytes()).hexdigest()
             self.assertEqual(hashlib.sha256((current_source / compiler).read_bytes()).hexdigest(),
@@ -1590,15 +1644,16 @@ class CompositeSourceCases(unittest.TestCase):
             successor_output = Path(temporary) / "successor-evidence"
             successor_source = self.c5_selected_source_fixture("R5_CURRENT_COMPILER_V12")
             successor_owner = load("current_c5_selected_r5_compiler", successor_source / "scripts/load-work-graph-c5-executor.py")
+            retained_compiler = successor_owner.R5_NATIVE_OWNER_PROFILE_COMPILER_SHA256
             self.assertEqual(dict(successor_owner.R5_NATIVE_OWNER_PROFILE_PINS),
-                             dict(successor_owner.R5_BUDGET5_BUILDER_PINS, **{compiler: actual_compiler}))
-            self.assertEqual(hashlib.sha256((successor_source / compiler).read_bytes()).hexdigest(), actual_compiler)
+                             dict(successor_owner.R5_BUDGET5_BUILDER_PINS, **{compiler: retained_compiler}))
+            self.assertEqual(hashlib.sha256((successor_source / compiler).read_bytes()).hexdigest(), retained_compiler)
             successor = successor_owner._Engine(successor_owner.R5_HOSTED_PROFILE,
                 source_revision=successor_owner.R5_NATIVE_OWNER_PROFILE_SOURCE_REVISION).load().GenuineC5Session(
                 successor_source, successor_output, expected_source={"source_commit": "0" * 40, "source_tree": "1" * 40})
             try:
                 base = type(successor).__init__.__globals__["B"]
-                state = {"files": {name: {"sha256": hashlib.sha256((ROOT / name).read_bytes()).hexdigest()}
+                state = {"files": {name: {"sha256": hashlib.sha256((successor_source / name).read_bytes()).hexdigest()}
                                    for name in set(base.SPEC["programs"]) | set(base.SPEC["payload_sources"])}}
                 self.assertEqual(state["files"][builder]["sha256"], base.SPEC["programs"][builder])
                 contract = base._producer_contract(state)
@@ -1635,6 +1690,8 @@ class CompositeSourceCases(unittest.TestCase):
                     selected = ROOT / "test-support/work-graph-c5-profile-history/pre-current105-qualifier-20261104" / name
                 elif name == owner.COMPILER:
                     selected = ROOT / "test-support/work-graph-c5-profile-history/pre-composed-compiler-20261104" / name
+                elif name == owner.PREFIX:
+                    selected = ROOT / "test-support/r5-verifier-scan-history/v12-source" / name
                 shutil.copyfile(selected, target)
             yield root, Path(temporary) / "evidence"
 
@@ -1649,13 +1706,86 @@ class CompositeSourceCases(unittest.TestCase):
     def test_hosted_current_reader_loads_actual_source_without_dispatch(self):
         """A stale loader pin must fail even if CI receiving continues on error."""
         owner = load("hosted_current_source_reader", ROOT / "scripts/qualify-work-graph-c5-setup.py")
+        loader = load("hosted_scan_source_loader", ROOT / "scripts/load-work-graph-c5-executor.py")
         with mock.patch("subprocess.Popen", side_effect=AssertionError("source loading dispatched a producer")):
             selected = owner.hosted_current_owner(ROOT)
             self.assertTrue(callable(selected.GenuineC5Session))
-            # The held reader selects the tuple that names the actual compiler.
-            compiler = "skills/implementaudit/scripts/compile-work-graph.py"
-            self.assertEqual(hashlib.sha256(selected.SOURCES[compiler][0]).hexdigest(),
-                             hashlib.sha256((ROOT / compiler).read_bytes()).hexdigest())
+            for name in (loader.COMPILER, loader.PREFIX, loader.QUALIFIER, loader.R5_SCAN_REGISTRY, loader.R5_SCAN_FINITE_LEAF,
+                         loader.R5_IMAGE23_RUNTIME_BASE_SELECTION, loader.R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,
+                         loader.R5_IMAGE23_RUNTIME_EXECUTION_SELECTION):
+                self.assertEqual(selected.SOURCES[name][0], (ROOT / name).read_bytes())
+            retained_host02 = loader._Engine(loader.R5_HOSTED_PROFILE,
+                source_revision=loader.R5_HOST02_RUNTIME_SOURCE_REVISION).load()
+            for name in (loader.R5_HOST02_RUNTIME_BASE_SELECTION,
+                         loader.R5_HOST02_RUNTIME_PROVIDER_SELECTION,
+                         loader.R5_HOST02_RUNTIME_EXECUTION_SELECTION):
+                self.assertEqual(retained_host02.SOURCES[name][0], (ROOT / name).read_bytes())
+            retained_canonical02 = loader._Engine(loader.R5_HOSTED_PROFILE,
+                source_revision=loader.R5_CANONICAL02_RUNTIME_SOURCE_REVISION).load()
+            for name in (loader.R5_CANONICAL02_RUNTIME_BASE_SELECTION,
+                         loader.R5_CANONICAL02_RUNTIME_PROVIDER_SELECTION,
+                         loader.R5_CANONICAL02_RUNTIME_EXECUTION_SELECTION):
+                self.assertEqual(retained_canonical02.SOURCES[name][0], (ROOT / name).read_bytes())
+            builder = "scripts/package-contract.py"
+            self.assertEqual(selected.B.SPEC["programs"][builder], hashlib.sha256((ROOT / builder).read_bytes()).hexdigest())
+            predecessor = loader._Engine(loader.R5_HOSTED_PROFILE,
+                source_revision=loader.R5_NATIVE_OWNER_PROFILE_SOURCE_REVISION).load()
+            for name, (path, pin) in loader.R5_SCAN_PHYSICAL_HISTORY.items():
+                raw = predecessor.SOURCES[name][0]
+                self.assertEqual(raw, (ROOT / path).read_bytes())
+                self.assertEqual(hashlib.sha256(raw).hexdigest(), pin)
+                self.assertNotEqual(raw, selected.SOURCES[name][0])
+            retained_scan = loader._Engine(loader.R5_HOSTED_PROFILE,
+                source_revision=loader.R5_SCAN_REPAIRED_SOURCE_REVISION).load()
+            path, pin = loader.R5_N07_PHYSICAL_HISTORY[loader.COMPILER]
+            self.assertEqual(retained_scan.SOURCES[loader.COMPILER][0], (ROOT / path).read_bytes())
+            self.assertEqual(hashlib.sha256(retained_scan.SOURCES[loader.COMPILER][0]).hexdigest(), pin)
+            self.assertNotEqual(retained_scan.SOURCES[loader.COMPILER][0], selected.SOURCES[loader.COMPILER][0])
+            retained_n07 = loader._Engine(loader.R5_HOSTED_PROFILE,
+                source_revision=loader.R5_N07_SOURCE_REVISION).load()
+            path, pin = loader.R5_CURRENT_PHASE_PHYSICAL_HISTORY[loader.COMPILER]
+            self.assertEqual(retained_n07.SOURCES[loader.COMPILER][0], (ROOT / path).read_bytes())
+            self.assertEqual(hashlib.sha256(retained_n07.SOURCES[loader.COMPILER][0]).hexdigest(), pin)
+            self.assertNotEqual(retained_n07.SOURCES[loader.COMPILER][0], selected.SOURCES[loader.COMPILER][0])
+            retained_phase = loader._Engine(loader.R5_HOSTED_PROFILE,
+                source_revision=loader.R5_CURRENT_PHASE_SOURCE_REVISION).load()
+            for member, (phase_path, phase_pin) in loader.R5_SHARED_SUCCESSOR_PHYSICAL_HISTORY.items():
+                self.assertEqual(retained_phase.SOURCES[member][0], (ROOT / phase_path).read_bytes())
+                self.assertEqual(hashlib.sha256(retained_phase.SOURCES[member][0]).hexdigest(), phase_pin)
+                self.assertNotEqual(retained_phase.SOURCES[member][0], selected.SOURCES[member][0])
+            retained_shared = loader._Engine(loader.R5_HOSTED_PROFILE,
+                source_revision=loader.R5_SHARED_SUCCESSOR_SOURCE_REVISION).load()
+            retained_final = loader._Engine(loader.R5_HOSTED_PROFILE,
+                source_revision=loader.R5_FINAL_SUCCESSOR_SOURCE_REVISION).load()
+            retained_t14 = loader._Engine(loader.R5_HOSTED_PROFILE,
+                source_revision=loader.R5_T14_SUCCESSOR_SOURCE_REVISION).load()
+            retained_sealed = loader._Engine(loader.R5_HOSTED_PROFILE,
+                source_revision=loader.R5_SEALED_QUALIFIER_SOURCE_REVISION).load()
+            for member, (sealed_path, sealed_pin) in loader.R5_STAGE_B_COMPILER_PHYSICAL_HISTORY.items():
+                self.assertEqual(retained_sealed.SOURCES[member][0], (ROOT / sealed_path).read_bytes())
+                self.assertEqual(hashlib.sha256(retained_sealed.SOURCES[member][0]).hexdigest(), sealed_pin)
+                self.assertNotEqual(retained_sealed.SOURCES[member][0], selected.SOURCES[member][0])
+            path, pin = loader.R5_5S_SUCCESSOR_PHYSICAL_HISTORY[loader.COMPILER]
+            self.assertEqual(retained_t14.SOURCES[loader.COMPILER][0], (ROOT / path).read_bytes())
+            self.assertEqual(hashlib.sha256(retained_t14.SOURCES[loader.COMPILER][0]).hexdigest(), pin)
+            self.assertNotEqual(retained_t14.SOURCES[loader.COMPILER][0], selected.SOURCES[loader.COMPILER][0])
+            path, pin = loader.R5_T14_SUCCESSOR_PHYSICAL_HISTORY[loader.COMPILER]
+            self.assertEqual(retained_final.SOURCES[loader.COMPILER][0], (ROOT / path).read_bytes())
+            self.assertEqual(hashlib.sha256(retained_final.SOURCES[loader.COMPILER][0]).hexdigest(), pin)
+            self.assertNotEqual(retained_final.SOURCES[loader.COMPILER][0], selected.SOURCES[loader.COMPILER][0])
+            for member, (shared_path, shared_pin) in loader.R5_FINAL_SUCCESSOR_PHYSICAL_HISTORY.items():
+                self.assertEqual(retained_shared.SOURCES[member][0], (ROOT / shared_path).read_bytes())
+                self.assertEqual(hashlib.sha256(retained_shared.SOURCES[member][0]).hexdigest(), shared_pin)
+                self.assertNotEqual(retained_shared.SOURCES[member][0], selected.SOURCES[member][0])
+            original_read = loader._read
+            def mixed(name, profile, source_revision):
+                if name == loader.PREFIX:
+                    source_revision = loader.R5_NATIVE_OWNER_PROFILE_SOURCE_REVISION
+                return original_read(name, profile, source_revision)
+            with mock.patch.object(loader, "_read", side_effect=mixed):
+                with self.assertRaisesRegex(ValueError, "Unsupported fixed C5 execution member:.*prefix"):
+                    loader._Engine(loader.R5_HOSTED_PROFILE,
+                        source_revision=loader.R5_STAGE_B_COMPILER_SOURCE_REVISION)
 
     def test_current_c5_unknown_selection_refuses(self):
         """Break caught: a caller can supply an unreviewed source policy."""
@@ -1827,15 +1957,22 @@ class CompositeSourceCases(unittest.TestCase):
         history = ROOT / "test-support/r5-h0-template-history/eb504b84-source/skills/implementaudit/scripts"
         prior_validator = ROOT / "test-support/dg17-validator-history/pre-composed-owner-20261112/skills/implementaudit/scripts/validate-run-root.sh"
         prior_shared = ROOT / "test-support/native-owner-profile-history/pre-dg18-source/skills/implementaudit/scripts"
+        # Both historical profiles pin the hot projection retained at bb781f62.
+        prior_hot = ROOT / "test-support/native-owner-profile-history/windows-shared-hot-projection.py.fixture"
+        historical = {"validate-run-root.sh": prior_validator, "canonical_hot_projection.py": prior_hot,
+                      **{name: prior_shared / name for name in ("rotate-canonical-state.py", "read-canonical-pair.py")},
+                      # Retained pre-OR body; the OR core changed the live member.
+                      "canonical_rotation_inputs.py": ROOT / "test-support/dg18-or-history/pre-or-source/skills/implementaudit/scripts/canonical_rotation_inputs.py"}
         overrides = {"claim-run.sh", "claim-run-rotation.py"}
         self.assertEqual({path.name for path in history.iterdir()}, overrides)
         for name, size, digest, mode in profile:
-            path = prior_validator if name == "validate-run-root.sh" else (history if name in overrides else prior_shared if name in ("rotate-canonical-state.py", "read-canonical-pair.py") else CORE) / name
+            path = historical.get(name, (history if name in overrides else CORE) / name)
             raw = path.read_bytes()
             self.assertEqual((len(raw), hashlib.sha256(raw).hexdigest()), (size, digest))
         for name in overrides:
             self.assertNotEqual((history / name).read_bytes(), (CORE / name).read_bytes())
         self.assertNotEqual(prior_validator.read_bytes(), (CORE / "validate-run-root.sh").read_bytes())
+        self.assertNotEqual(prior_hot.read_bytes(), (CORE / "canonical_hot_projection.py").read_bytes())
 
     def test_prior_windows_capture_profile_has_exact_physical_members(self):
         """Actual copied file bytes; profile selection only, no native qualification."""
@@ -1853,6 +1990,12 @@ class CompositeSourceCases(unittest.TestCase):
         history = ROOT / "test-support/r5-windows-load-binding-history/35bf982-source/skills/implementaudit/scripts"
         prior_validator = ROOT / "test-support/dg17-validator-history/pre-composed-owner-20261112/skills/implementaudit/scripts/validate-run-root.sh"
         prior_shared = ROOT / "test-support/native-owner-profile-history/pre-dg18-source/skills/implementaudit/scripts"
+        # Both historical profiles pin the hot projection retained at bb781f62.
+        prior_hot = ROOT / "test-support/native-owner-profile-history/windows-shared-hot-projection.py.fixture"
+        historical = {"validate-run-root.sh": prior_validator, "canonical_hot_projection.py": prior_hot,
+                      **{name: prior_shared / name for name in ("rotate-canonical-state.py", "read-canonical-pair.py")},
+                      # Retained pre-OR body; the OR core changed the live member.
+                      "canonical_rotation_inputs.py": ROOT / "test-support/dg18-or-history/pre-or-source/skills/implementaudit/scripts/canonical_rotation_inputs.py"}
         overrides = {"claim-run.sh", "claim-run-rotation.py"}
         self.assertEqual({path.name for path in history.iterdir()}, overrides)
         self.assertEqual(profile[0][1:3],
@@ -1862,7 +2005,7 @@ class CompositeSourceCases(unittest.TestCase):
         with tempfile.TemporaryDirectory(prefix="prior-windows-capture-source-") as temporary:
             destination = Path(temporary)
             for name, size, digest, mode in profile:
-                selected = prior_validator if name == "validate-run-root.sh" else (history if name in overrides else prior_shared if name in ("rotate-canonical-state.py", "read-canonical-pair.py") else CORE) / name
+                selected = historical.get(name, (history if name in overrides else CORE) / name)
                 raw = selected.read_bytes()
                 self.assertEqual((len(raw), hashlib.sha256(raw).hexdigest()), (size, digest))
                 target = destination / name
@@ -1877,6 +2020,26 @@ class CompositeSourceCases(unittest.TestCase):
         for name in overrides:
             self.assertNotEqual((history / name).read_bytes(), (CORE / name).read_bytes())
         self.assertNotEqual(prior_validator.read_bytes(), (CORE / "validate-run-root.sh").read_bytes())
+        self.assertNotEqual(prior_hot.read_bytes(), (CORE / "canonical_hot_projection.py").read_bytes())
+
+    def selected_core_continuity_profile(self, transport):
+        names = (
+            "composite-20261120-native-owner-profile-v1-core",
+            "composite-20261123-dg18-a5-v1-core",
+            "composite-20261123-dg17-n07-v1-core",
+            "composite-20261123-dg17-current-phase-v1-core",
+            "composite-20261123-dg17-shared-successor-v1-core",
+            "composite-20261123-dg18-or-v1-core",
+            "composite-20261124-dg17-t14-v1-core",
+            "composite-20261124-dg17-5s-v1-core",
+            "composite-20261125-dg18-or-rotation-v1-core",
+        )
+        pair = tuple(hashlib.sha256((CORE / name).read_bytes()).hexdigest()
+                     for name in ("claim-run.sh", "validate-run-root.sh"))
+        selected = [name for name in names
+                    if tuple(row[2] for row in transport.SOURCE_PROFILES_V1[name][:2]) == pair]
+        self.assertEqual(len(selected), 1)
+        return selected[0]
 
     def test_retained_native_dependency_and_new_core_profiles_are_distinct(self):
         manifest = json.loads((ROOT / "source-peers/native-runtime/SOURCE_MANIFEST.json").read_bytes())
@@ -1896,10 +2059,13 @@ class CompositeSourceCases(unittest.TestCase):
         previous = transport.SOURCE_PROFILES_V1['composite-20261029-dg18-native-resume-v1-core']
         self.assertEqual(transport.SOURCE_PROFILES_V1['composite-20261029-dg18-native-resume-v1-original14'][2][1:3],
                          (246657, '82ddcbb3cf476098fbcac57c0550d4240457688df2c4504c8ab8caea2c3367b1'))
-        profile = transport.SOURCE_PROFILES_V1['composite-20261120-native-owner-profile-v1-core']
+        prior_core = transport.SOURCE_PROFILES_V1['composite-20261120-native-owner-profile-v1-core']
+        profile = transport.SOURCE_PROFILES_V1['composite-20261123-dg18-a5-v1-core']
         self.assertTrue(transport._windows_core_profile_v1(historical))
         self.assertTrue(transport._windows_core_profile_v1(previous))
+        self.assertTrue(transport._windows_core_profile_v1(prior_core))
         self.assertTrue(transport._windows_core_profile_v1(profile))
+        self.assertNotEqual(prior_core, profile)
         self.assertNotEqual(previous, profile)
         self.assertFalse(transport._windows_core_profile_v1(((*profile[0][:2], '0' * 64, profile[0][3]), *profile[1:])))
         self.assertEqual(transport.SOURCE_PROFILES_V1['composite-20261028-terminal-inventory-v1-core'][1][1:3],
@@ -1916,10 +2082,11 @@ class CompositeSourceCases(unittest.TestCase):
                          ("claim-run-rotation.py", 246657, "4dbbd07b5a792289c13c1225a8099900682b3657396f60f4b74867502cbadf97", None))
         self.assertEqual(transport.SOURCE_PROFILES_V1['composite-20261026-original14-preparation-template-v1'][2][1:3], (246657, '31e30b564e83db80c11c18b3bf83eab9d901bf089af7dd7ebd2e7d823f5105f8'))
         self.assertNotEqual(profile, transport.SOURCE_PROFILES_V1["composite-20261026-core-cas-phases-v1"])
+        current = transport.SOURCE_PROFILES_V1[self.selected_core_continuity_profile(transport)]
         observed = tuple((name, len((CORE / name).read_bytes()),
                           hashlib.sha256((CORE / name).read_bytes()).hexdigest(), mode)
-                         for name, _, _, mode in profile)
-        self.assertEqual(observed, profile)
+                         for name, _, _, mode in current)
+        self.assertEqual(observed, current)
         self.assertNotEqual(profile, transport.SOURCE_PROFILES_V1["composite-20261025-core-posix-reads"])
         self.assertNotEqual(profile, transport.SOURCE_PROFILES_V1["composite-20261025-core-retained-history-v1"])
         self.assertNotEqual(profile, transport.SOURCE_PROFILES_V1["composite-20261026-core-binder-v1"])
@@ -1929,8 +2096,86 @@ class CompositeSourceCases(unittest.TestCase):
         transport = load("engineered_continuity_transport", ROOT / "scripts/work-graph-continuity-transport.py")
         owner = load("engineered_continuity_receiver", ROOT / "scripts/operational-evidence.py")
         prefix = "composite-20261120-native-owner-profile-v1-"
-        previous = {name: rows for name, rows in transport.SOURCE_PROFILES_V1.items()
-                    if not name.startswith(prefix)}
+        prospective = "composite-20261123-dg18-a5-v1-core"
+        n07 = "composite-20261123-dg17-n07-v1-core"
+        current_phase = "composite-20261123-dg17-current-phase-v1-core"
+        shared_successor = "composite-20261123-dg17-shared-successor-v1-core"
+        a5_original14 = "composite-20261123-dg18-a5-v1-original14"
+        or_core = "composite-20261123-dg18-or-v1-core"
+        t14_core = "composite-20261124-dg17-t14-v1-core"
+        s5_core = "composite-20261124-dg17-5s-v1-core"
+        or_rotation_core = "composite-20261125-dg18-or-rotation-v1-core"
+        previous = {name: rows for name, rows in transport.SOURCE_PROFILES_V1.items() if name != or_rotation_core}
+        self.assertEqual(len(transport.SOURCE_PROFILES_V1), 59)
+        self.assertEqual(len(previous), 58)
+        self.assertEqual(hashlib.sha256(json.dumps(previous, sort_keys=True,
+                         separators=(",", ":")).encode()).hexdigest(),
+                         "ec010e0c6348fe83bde3cd29431233015727341348e823e1a068b9b840c1c517")
+        profile = transport.SOURCE_PROFILES_V1[or_rotation_core]
+        self.assertIn(profile, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(profile))
+        previous = {name: rows for name, rows in previous.items() if name != s5_core}
+        self.assertEqual(len(previous), 57)
+        self.assertEqual(len(previous), 57)
+        self.assertEqual(hashlib.sha256(json.dumps(previous, sort_keys=True,
+                         separators=(",", ":")).encode()).hexdigest(),
+                         "c013126dbf4eeab44072c67df93869039fd1dcfbc3bbf89ff52fdf1c006c6f17")
+        profile = transport.SOURCE_PROFILES_V1[s5_core]
+        self.assertIn(profile, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(profile))
+        previous = {name: rows for name, rows in previous.items() if name != t14_core}
+        self.assertEqual(len(previous), 56)
+        self.assertEqual(len(previous), 56)
+        self.assertEqual(hashlib.sha256(json.dumps(previous, sort_keys=True,
+                         separators=(",", ":")).encode()).hexdigest(),
+                         "9b435f01ca4125a67c1b55061e48ebbdd0a9423dbc7b413f13fc4716746d32bb")
+        profile = transport.SOURCE_PROFILES_V1[t14_core]
+        self.assertIn(profile, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(profile))
+        previous = {name: rows for name, rows in previous.items() if name != or_core}
+        self.assertEqual(len(previous), 55)
+        self.assertEqual(hashlib.sha256(json.dumps(previous, sort_keys=True,
+                         separators=(",", ":")).encode()).hexdigest(),
+                         "85f6f7f5fb67043f575ec74e956c74b4b02ae2c011aa25b093c7e4ea0fb2c34f")
+        profile = transport.SOURCE_PROFILES_V1[or_core]
+        self.assertIn(profile, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(profile))
+        previous = {name: rows for name, rows in previous.items() if name != a5_original14}
+        self.assertEqual(len(previous), 54)
+        self.assertEqual(hashlib.sha256(json.dumps(previous, sort_keys=True,
+                         separators=(",", ":")).encode()).hexdigest(),
+                         "ebe0eb122a242ccd0a541fb918dd20af2f8120bab9e9882d3c80825bd5d66a9e")
+        self.assertIn(transport.SOURCE_PROFILES_V1[a5_original14], transport.ORIGINAL14_SOURCE_PROFILES_V1)
+        previous = {name: rows for name, rows in previous.items() if name != shared_successor}
+        self.assertEqual(len(previous), 53)
+        self.assertEqual(hashlib.sha256(json.dumps(previous, sort_keys=True,
+                         separators=(",", ":")).encode()).hexdigest(),
+                         "17c558bee3ab3170bc38d107ead6286a982cd271ad3f7a99454c56d842a6b98f")
+        profile = transport.SOURCE_PROFILES_V1[shared_successor]
+        self.assertIn(profile, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(profile))
+        previous = {name: rows for name, rows in previous.items() if name != current_phase}
+        self.assertEqual(len(previous), 52)
+        self.assertEqual(hashlib.sha256(json.dumps(previous, sort_keys=True,
+                         separators=(",", ":")).encode()).hexdigest(),
+                         "8b3a40dca831007be3254e9803e629dbdda4ccd1c204f2b157ed96c151a468ed")
+        profile = transport.SOURCE_PROFILES_V1[current_phase]
+        self.assertIn(profile, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(profile))
+        previous = {name: rows for name, rows in previous.items() if name != n07}
+        self.assertEqual(len(previous), 51)
+        self.assertEqual(hashlib.sha256(json.dumps(previous, sort_keys=True,
+                         separators=(",", ":")).encode()).hexdigest(),
+                         "9919760315f60cb3c892329958c8a7d9da308511064a19c7234e2231971fd326")
+        self.assertIn(transport.SOURCE_PROFILES_V1[n07], owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(transport.SOURCE_PROFILES_V1[n07]))
+        previous = {name: rows for name, rows in previous.items() if name != prospective}
+        self.assertEqual(len(previous), 50)
+        self.assertIn(transport.SOURCE_PROFILES_V1[prospective], owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertEqual(hashlib.sha256(json.dumps(previous, sort_keys=True,
+                         separators=(",", ":")).encode()).hexdigest(),
+                         "389cb640a34483b2faf0e9f1fab1ddb37c3463d19b837f29cad0600318c0bd24")
+        previous = {name: rows for name, rows in previous.items() if not name.startswith(prefix)}
         self.assertEqual(len(previous), 48)
         self.assertEqual(hashlib.sha256(json.dumps(previous, sort_keys=True,
                          separators=(",", ":")).encode()).hexdigest(),
@@ -2006,10 +2251,9 @@ class CompositeSourceCases(unittest.TestCase):
         self.assertEqual(hashlib.sha256(json.dumps(historical, sort_keys=True,
                          separators=(",", ":")).encode()).hexdigest(),
                          "50c356cb09ebd3bf3b5be64bab44ba966f758e0abe7f24b8d87c17ef2978dda6")
-        self.assertEqual(len(transport.SOURCE_PROFILES_V1), 50)
         for kind, directory in (("core", CORE), ("original14", PEER)):
             with self.subTest(kind=kind):
-                selected_name = prefix + kind
+                selected_name = self.selected_core_continuity_profile(transport) if kind == "core" else prefix + kind
                 profile = transport.SOURCE_PROFILES_V1[selected_name]
                 self.assertIn(profile, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
                 sources = tuple((str(directory / name if (directory / name).is_file() else CORE / name),
@@ -2034,7 +2278,7 @@ class CompositeSourceCases(unittest.TestCase):
         import types
         owner = load("capture_receiver_shapes", ROOT / "scripts/operational-evidence.py")
         transport = load("capture_transport_shapes", ROOT / "scripts/work-graph-continuity-transport.py")
-        profile = transport.SOURCE_PROFILES_V1['composite-20261120-native-owner-profile-v1-core']
+        profile = transport.SOURCE_PROFILES_V1[self.selected_core_continuity_profile(transport)]
         pair = dict(claim_sha256=profile[0][2], validate_sha256=profile[1][2])
         source = ROOT / "scripts/work-graph-continuity-transport.py"
         raw = source.read_bytes()
@@ -2386,8 +2630,13 @@ else:
         self.assertEqual(len(old_graph["nodes"]), 117)
         with self.assertRaisesRegex(ValueError, "registry"):
             prefix.select_prefix(compiler, registry, prefix.ENVIRONMENT)
+        predecessor = (ROOT / "test-support/r5-verifier-scan-history/v12-source/scripts/verify-package.sh").read_bytes()
+        prior_graph, _, _ = prefix.select_prefix(compiler, predecessor, prefix.ENVIRONMENT, profile=prefix.COMPOSITE_PROFILE)
+        for source, profile in ((registry, prefix.COMPOSITE_PROFILE), (predecessor, prefix.SCAN_REPAIRED_COMPOSITE_PROFILE)):
+            with self.assertRaisesRegex(ValueError, "registry"):
+                prefix.select_prefix(compiler, source, prefix.ENVIRONMENT, profile=profile)
         graph, scope, data = prefix.select_prefix(
-            compiler, registry, prefix.ENVIRONMENT, profile="COMPOSED_COMPOSITE_PREFIX_23_V1")
+            compiler, registry, prefix.ENVIRONMENT, profile=prefix.SCAN_REPAIRED_COMPOSITE_PROFILE)
         self.assertEqual(scope["nodes"], [node["id"] for node in graph["nodes"][:23]])
         self.assertEqual(data, b"".join(node["source"].encode() for node in graph["nodes"][:23]))
         self.assertEqual(scope["stop_before"], "COMMAND:scripts/check-added-lines-clean.sh:0")
@@ -2395,10 +2644,27 @@ else:
         self.assertEqual(scope["canonical_node_count"], len(graph["nodes"]))
         self.assertEqual(scope["composition"], "ONE_COMPOSITE_SHELL_GROUP_NO_HISTORICAL_RECEIPT_REUSE")
         self.assertNotEqual(scope["graph_digest"], old_scope["graph_digest"])
+        self.assertNotEqual(scope["graph_digest"], prior_graph["digest"])
         self.assertNotEqual(data, old_data)
         self.assertEqual(scope["historical_receipt_reuse"], "FORBIDDEN")
         programs = {name: {"sha256": hashlib.sha256((ROOT / name).read_bytes()).hexdigest()}
                     for name in prefix.PROGRAM_PINS}
+        claim_checker = "scripts/check-public-claim-boundaries.sh"
+        retained_checker = (ROOT / "test-support/work-graph-registry/composite-prefix23-before-evolved-docs"
+                            / "check-public-claim-boundaries.sh.gz")
+        previous_checker = {"sha256": hashlib.sha256(gzip.decompress(retained_checker.read_bytes())).hexdigest()}
+        stage_b = programs | {claim_checker: previous_checker}
+        prefix.validate_programs({"files": stage_b}, profile=prefix.STAGE_B_COMPOSITE_PROFILE)
+        # The closed shared-successor profile binds the previous repo-only builder.
+        with self.assertRaisesRegex(ValueError, "executable"):
+            prefix.validate_programs({"files": programs}, profile=prefix.SHARED_SUCCESSOR_COMPOSITE_PROFILE)
+        shared = dict(stage_b, **{"scripts/package-contract.py": {"sha256": prefix.SHARED_SUCCESSOR_PROGRAM_PINS["scripts/package-contract.py"]}})
+        prefix.validate_programs({"files": shared}, profile=prefix.SHARED_SUCCESSOR_COMPOSITE_PROFILE)
+        with self.assertRaisesRegex(ValueError, "executable"):
+            prefix.validate_programs({"files": shared}, profile=prefix.STAGE_B_COMPOSITE_PROFILE)
+        # The closed scan-repaired profile binds an earlier repo-only builder.
+        with self.assertRaisesRegex(ValueError, "executable"):
+            prefix.validate_programs({"files": programs}, profile=prefix.SCAN_REPAIRED_COMPOSITE_PROFILE)
         profile = "COMPOSED_COMPOSITE_PREFIX_23_V1"
         # This closed historical C4 profile binds both original owners.
         with self.assertRaisesRegex(ValueError, "executable"):
@@ -2591,6 +2857,14 @@ else:
                     transport=dict(path=str(target / "scripts/work-graph-continuity-transport.py"),
                         bytes=len(transport), sha256=hashlib.sha256(transport).hexdigest(),
                         mode=(target / "scripts/work-graph-continuity-transport.py").stat().st_mode & 0o777))
+                if os.name == "nt":
+                    execution = closure["execution"]
+                    execution["schema"] = "implementaudit.continuity-windows-source-closure.v1"
+                    execution["custody"] = "WINDOWS_HELD_FILES_V1"
+                    del execution["startup"]
+                    for member in execution["members"]:
+                        del member["readonly"], member["seals"]
+                        member["held"] = True
                 pair = dict(claim_sha256=hashlib.sha256(claim).hexdigest(),
                             validate_sha256=hashlib.sha256(validate).hexdigest())
                 owner._native_check_continuity_closure_v1(closure, target,
@@ -2618,7 +2892,7 @@ else:
         stop = load("selected_record_pin_guard", CORE / "host-stop-interlock.py")
         helper = CORE / "validate-run-root.sh"
         raw = helper.read_bytes()
-        expected = "7787569b4bceb541c33ee3287f0a8297882caff5478687e84fc534077e4c28ad"
+        expected = "9ff4ffb1503c4f12642ad5d87be15aefc70b07a09330aff64a93cd27ab1413b8"
         self.assertEqual(hashlib.sha256(raw).hexdigest(), expected)
         policy = {"bash": "INERT_NO_EXECUTION", "validator_sha256": expected,
                   "binding": {"repository_identity": str(ROOT)},
@@ -2647,6 +2921,13 @@ else:
                                  ("9b23638dcc3b9d13c7297068132c68fee8c553b8ab27aab214685f1be29e8ece", raw),
                                  ("06ba1dd6e516348b1248bae502361b1e610c06a19950b9cd03ecdcc25575b562", raw),
                                  ("ee2bb6e5b49d56be8541816d3e906998b0083d8446d56c89667a7213a79acc13", raw),
+                                 ("7787569b4bceb541c33ee3287f0a8297882caff5478687e84fc534077e4c28ad", raw),
+                                 ("94f37bf2b237f75b09d92ae7570ad895500c8f1c82723b076629937e82395a7f", raw),
+                                 ("360dd2014a4d7050ea21b122bb45401a00b657d7db3a2d33117c5f7a9048846d", raw),
+                                 ("baaa6786193cbfe5ad54f932f4893678e8b506bf930c1dd08697ecda1608289a", raw),
+                                 ("d6b3c0b268c4b2c0f40f2b718e23a1abf483d79ae8667eb8723b2e3c4b9b781f", raw),
+                                 ("abfb621b9683d1e361a662ed43a21cf8841fc9e6496029ea10eb5fa1ad8c9489", raw),
+                                 ("e5338b948554aef515f2373950594702cd527c5d9360b0d2589409e7bc9e77e3", raw),
                                  (expected, raw[:-1] + (b"X" if raw[-1:] != b"X" else b"Y"))):
             with self.subTest(digest=digest):
                 held.read.return_value = captured

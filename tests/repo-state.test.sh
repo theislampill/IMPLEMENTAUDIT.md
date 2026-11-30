@@ -23,28 +23,50 @@ git config user.name 'ImplementAudit Test'
 
 printf 'ignored.txt\n' >.gitignore
 printf 'base\n' >tracked.txt
+printf 'committed base\n' >committed-masked.txt
 printf 'remove me\n' >delete-me.txt
 mkdir -p 'space dir'
+printf 'index base\n' >'space dir/staged masked.txt'
 printf 'base space\n' >'space dir/original.txt'
 git add .
 git commit -q -m baseline
 baseline="$(git rev-parse HEAD)"
 
+empty_added="$(bash skills/implementaudit/scripts/repo-state.sh added-lines "$baseline")"
+empty_changed="$(bash skills/implementaudit/scripts/repo-state.sh changed-files "$baseline")"
+if [ -n "$empty_added$empty_changed" ]; then
+  printf 'repo-state.test: clean census was not empty\n' >&2
+  exit 1
+fi
+
 printf 'committed\n' >committed-after.txt
-git add committed-after.txt
+printf 'COMMITTED_MASKED_SENTINEL\n' >committed-masked.txt
+git add committed-after.txt committed-masked.txt
 git commit -q -m 'after baseline'
 
-printf 'modified\n' >>tracked.txt
+# A later layer can restore the baseline text without erasing an earlier
+# index or committed copy from the required 5S review.
+printf 'STAGED_MASKED_SENTINEL\n' >'space dir/staged masked.txt'
+git add -- 'space dir/staged masked.txt'
+git show "$baseline:space dir/staged masked.txt" >'space dir/staged masked.txt'
+git show "$baseline:committed-masked.txt" >committed-masked.txt
+git add -- committed-masked.txt
+
+printf 'modified\n++count;\ncount += 1;\n' >>tracked.txt
 printf 'staged\n' >staged.txt
 git add staged.txt
 rm delete-me.txt
 printf 'untracked\nDEBUG_SENTINEL\n' >untracked.txt
+printf 'first' >a-first.txt
+printf 'second\n' >b-second.txt
 printf 'space file\n' >'space dir/path with spaces.txt'
 printf 'ignored debug\n' >ignored.txt
 
 changed="$(bash skills/implementaudit/scripts/repo-state.sh changed-files "$baseline")"
 for expected in \
   committed-after.txt \
+  committed-masked.txt \
+  'space dir/staged masked.txt' \
   delete-me.txt \
   staged.txt \
   tracked.txt \
@@ -71,7 +93,51 @@ if bash skills/implementaudit/scripts/repo-state.sh deliverable "$baseline" dele
 fi
 
 bash skills/implementaudit/scripts/repo-state.sh deliverable not-a-real-ref tracked.txt | grep -F 'baseline unavailable' >/dev/null
-bash skills/implementaudit/scripts/repo-state.sh added-lines "$baseline" | grep -F 'DEBUG_SENTINEL' >/dev/null
+added="$(bash skills/implementaudit/scripts/repo-state.sh added-lines "$baseline")"
+for line in DEBUG_SENTINEL STAGED_MASKED_SENTINEL COMMITTED_MASKED_SENTINEL \
+  '++count;' 'count += 1;' first second
+do
+  if ! printf '%s\n' "$added" | grep -Fx "$line" >/dev/null; then
+    printf 'repo-state.test: missing added line %s\n' "$line" >&2
+    exit 1
+  fi
+done
+
+if printf '%s\n' "$added" | grep -Fx '++ b/tracked.txt' >/dev/null; then
+  printf 'repo-state.test: file header leaked into added lines\n' >&2
+  exit 1
+fi
+
+
+git config --local color.ui always
+colored="$(bash skills/implementaudit/scripts/repo-state.sh added-lines "$baseline")"
+git config --local --unset color.ui
+if [ "$colored" != "$added" ]; then
+  printf 'repo-state.test: forced diff color changed the added-lines census\n' >&2
+  exit 1
+fi
+
+mkdir "$tmp/git-fault"
+cat >"$tmp/git-fault/git" <<'SH'
+#!/usr/bin/env bash
+if [ "$1" = diff ] && [ "${2:-}" = --cached ]; then
+  printf 'simulated Git index census failure\n' >&2
+  exit 128
+fi
+exec "$REPO_STATE_TEST_REAL_GIT" "$@"
+SH
+chmod +x "$tmp/git-fault/git"
+for census in added-lines changed-files; do
+  fault_code=0
+  REPO_STATE_TEST_REAL_GIT="$(command -v git)" PATH="$tmp/git-fault:$PATH" \
+    bash skills/implementaudit/scripts/repo-state.sh "$census" "$baseline" \
+    >"$tmp/git-fault.stdout" 2>"$tmp/git-fault.stderr" || fault_code=$?
+  if [ "$fault_code" -ne 128 ] || [ -s "$tmp/git-fault.stdout" ] || \
+     ! grep -Fq 'simulated Git index census failure' "$tmp/git-fault.stderr"; then
+    printf 'repo-state.test: %s masked a failed Git acquisition\n' "$census" >&2
+    exit 1
+  fi
+done
 
 mkdir "$tmp/no-git"
 printf 'plain\n' >"$tmp/no-git/file.txt"
@@ -110,6 +176,71 @@ mkdir -p "$tmp/runroot-repo"
   if printf '%s\n' "$added_out" | grep -F 'RUNROOT_SENTINEL' >/dev/null; then
     printf 'repo-state.test: run-root content leaked into added-lines\n' >&2
     exit 1
+  fi
+)
+
+# Git quoting cannot affect run-root membership, and each rename endpoint
+# participates according to its own path.
+mkdir "$tmp/rename-repo"
+(
+  cd "$tmp/rename-repo"
+  git init -q
+  git config --local core.quotepath true
+  mkdir .IMPLEMENTAUDIT
+  printf 'moved inside\n' >outside.txt
+  printf 'moved outside\n' >.IMPLEMENTAUDIT/prior.txt
+  git add .
+  git -c user.email=t@example.invalid -c user.name=t commit -qm init
+  start="$(git rev-parse HEAD)"
+  git mv outside.txt '.IMPLEMENTAUDIT/renamé.txt'
+  git mv .IMPLEMENTAUDIT/prior.txt visible.txt
+  printf 'excluded scratchless note\n' >'.IMPLEMENTAUDIT/nôté.txt'
+  printf 'untracked text\n' >visible-note.txt
+  changed="$(bash "$tmp/repo with spaces/skills/implementaudit/scripts/repo-state.sh" changed-files "$start" 2>"$tmp/rename.stderr")"
+  if ! printf '%s\n' "$changed" | grep -Fxq outside.txt ||
+     ! printf '%s\n' "$changed" | grep -Fxq visible.txt ||
+     printf '%s\n' "$changed" | grep -Fq .IMPLEMENTAUDIT/; then
+    printf 'repo-state.test: incorrect rename endpoint or run-root membership\n' >&2
+    exit 1
+  fi
+  grep -Fq 'excluded 3 run-root path(s)' "$tmp/rename.stderr"
+  mkdir repo-local-tmp
+  local_tmp="$(cd repo-local-tmp && pwd -P)"
+  # Bound the output even if a regressed helper attempts to read its own buffer.
+  added="$(
+    limit=()
+    if ! ulimit -f 1024 2>/dev/null; then
+      limit=(timeout 10s)
+    fi
+    TMPDIR="$local_tmp" "${limit[@]}" bash "$tmp/repo with spaces/skills/implementaudit/scripts/repo-state.sh" added-lines "$start" 2>"$tmp/rename-added.stderr"
+  )"
+  if [ "$added" != "$(printf 'moved outside\nuntracked text\n')" ]; then
+    printf 'repo-state.test: incorrect added-lines membership with a repo-local TMPDIR\n' >&2
+    exit 1
+  fi
+  [ -z "$(find "$local_tmp" -mindepth 1 -print -quit)" ]
+)
+
+# Untracked links are path evidence, not text from their referents.
+mkdir "$tmp/link-repo"
+(
+  cd "$tmp/link-repo"
+  git init -q
+  printf 'UNCHANGED_REFERENT_SENTINEL\n' >unchanged.txt
+  git add unchanged.txt
+  git -c user.email=t@example.invalid -c user.name=t commit -qm init
+  link_base="$(git rev-parse HEAD)"
+  printf 'REGULAR_UNTRACKED_SENTINEL\n' >regular.txt
+  helper="$tmp/repo with spaces/skills/implementaudit/scripts/repo-state.sh"
+  [ "$(bash "$helper" added-lines "$link_base")" = 'REGULAR_UNTRACKED_SENTINEL' ]
+  if (export MSYS=winsymlinks:nativestrict; ln -s unchanged.txt text-link 2>/dev/null) && [ -L text-link ]; then
+    bash "$helper" changed-files "$link_base" | grep -Fxq text-link
+    if [ "$(bash "$helper" added-lines "$link_base")" != 'REGULAR_UNTRACKED_SENTINEL' ]; then
+      printf 'repo-state.test: link referent leaked into added-lines\n' >&2
+      exit 1
+    fi
+  else
+    printf 'repo-state.test: symlink control skipped (fixture link unavailable)\n'
   fi
 )
 
@@ -157,5 +288,22 @@ mkdir -p "$tmp/artifact-repo/dist"
     exit 1
   fi
 )
+
+# #211: L4 remains reachable from every governing loop after a failed check.
+interruption_owner="$repo_root/skills/implementaudit/scripts/repo-state.sh"
+for loop in L1 L2 L3 L5; do
+  test "$(bash "$interruption_owner" interrupt-after-check "$loop" 1)" = L4
+  test "$(bash "$interruption_owner" interrupt-after-check "$loop" 0)" = "$loop"
+done
+for value in unknown -1 256 01; do
+  if bash "$interruption_owner" interrupt-after-check L2 "$value" >/dev/null 2>&1; then
+    printf 'repo-state.test: malformed observed exit accepted: %s\n' "$value" >&2
+    exit 1
+  fi
+done
+if bash "$interruption_owner" interrupt-after-check L4 1 >/dev/null 2>&1; then
+  printf 'repo-state.test: another L4 entry falsely treated as a caller loop\n' >&2
+  exit 1
+fi
 
 printf 'repo-state.test: ok\n'

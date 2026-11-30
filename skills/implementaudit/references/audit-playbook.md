@@ -123,104 +123,53 @@ local, inert, fictional, and task-owned.
 
 ## Performance / Scale
 
-Inspect hot paths, repeated expensive work, unbounded loops, data growth,
-resource leaks, startup/install costs, and CI/test runtime. Use measurements
-when available; otherwise label static evidence and avoid overstating certainty.
-
-- N+1 patterns: per-item query/fetch/render work inside list loops when batching,
-  preloading, memoization, or a keyed lookup is the intended owner/source.
-- Wrong complexity: nested scans over the same collection, repeated expensive
-  calls in render/request paths, and missing pagination on unbounded lists.
-- Payload size: over-fetching, unbounded lists, large JSON to clients, or
-  missing pagination where data growth is expected.
-- Frontend: heavyweight dependencies for trivial use, missing code-splitting,
-  unoptimized images/fonts, render waterfalls, and client fetches for data
-  already available at render time.
-- Backend and Build/CI: synchronous work that belongs in queues, connection
-  churn where pooling exists, missing indexes implied by query patterns, slow CI
-  from missing caching, and redundant pipeline steps.
+Measure hot paths, growth, leaks, startup/install and CI costs. Label static
+evidence. N+1 patterns and nested scans need batching or keyed lookups. Payload size
+needs bounded fetches and pagination. Frontend checks include waterfalls,
+heavy packages, code splitting, images/fonts and redundant fetches. Backend and Build/CI
+checks include blocking work, indexes, connection pooling, caching and duplicate steps.
 
 ## Tests / Validation
 
-Inspect whether behavior is guarded by deterministic tests, fixtures, transcript
-contracts, package checks, CI wiring, or explicit manual-smoke evidence. A claim
-that exists only in prose is `WEAK`; a behavior that exists only in a fixture but
-not in runtime instructions is `FAIL`.
-
-- Test quality: flaky patterns such as real timers, real network, order
-  dependence, assertion-free checks, unreadable snapshots, or mocks that only
-  test themselves.
-- Verification baseline: if no one-command check exists, treat establishing one
-  as a prerequisite before risky implementation phases.
-- Missing layers: unit-only suites with no integration coverage at API
-  boundaries, or slow end-to-end coverage where a focused unit test would catch
-  the defect.
+Require deterministic tests, fixtures, transcript or package checks, CI or
+explicit manual smoke evidence. Prose alone is `WEAK`. Fixture-only behavior
+missing from runtime instructions is `FAIL`. Check flaky patterns such as real timers/network, order dependence, missing
+assertions, opaque snapshots and self-testing mocks. Establish a one-command
+baseline before risky work. Missing layers include untested API boundaries.
+Prefer focused tests that catch the same defect.
 
 ## Architecture / Tech Debt
 
-Inspect owner/source boundaries, coupling, generated-source policy, duplicate
-logic, stale abstractions, and migration hazards. Prefer narrow repairs unless
-the audit object authorizes a larger phase. Record scope-creep candidates as
-deferred or owner-decision items.
-
-- Duplication: the same logic reimplemented in multiple places, especially
-  divergent copies that have drifted. Where duplication is deliberate, the
-  finding is absence of a declared duplication set with machine-checked parity,
-  including the prose that justifies a duplicated value.
-- Layering violations: UI importing data-layer internals, circular
-  dependencies, or utility modules with high fan-in and no clear owner. A
-  circular-dependency or fan-in claim cites the instrument that produced the
-  graph and that instrument's qualification.
-- Dead code and stale flags: unused modules, fully rolled-out feature flags,
-  commented-out code with no rationale, and manifest dependencies no longer
-  imported. An unreferenced claim states its population and enumeration source
-  and uses the two-method reference census before any archival or deletion.
-- God objects/modules and inconsistent patterns: unusually large files,
-  double-digit parameters, deep conditionals, and several competing approaches
-  to the same repo concern.
+Inspect ownership, coupling, generators, duplication and migration risk.
+Prefer narrow repairs. Defer broader scope or request an owner decision.
+Duplication needs a declared duplication set with machine-checked parity and its rationale.
+For Layering violations, a circular-dependency or fan-in claim cites the instrument and its qualification.
+Dead code, stale flags and dependencies need a defined population and a two-method reference census before any archival or deletion.
+God objects/modules and competing abstractions merit review.
 
 ## Dependencies / Migrations
 
-Inspect version skew, package layout, lockfiles, installer behavior, migration
-paths, compatibility notes, and hidden install risk. Do not install, update,
-publish, or migrate dependencies without explicit authorization and evidence.
-
-- Abandoned dependencies on critical paths, duplicate libraries for the same
-  job, manifest/lockfile drift, and deprecated APIs with removal timelines are
-  stronger findings than ordinary minor-version lag.
-- For each migration candidate, estimate blast radius and decide whether it is
-  a phase, spike, defer, or reject rather than treating every update as urgent.
+Check version/lockfile skew, install/layout, deprecated APIs and compatibility.
+Abandoned dependencies on critical paths and duplicated libraries warrant review. Estimate each
+migration's blast radius; classify as phase, spike, defer or reject. Ordinary
+version lag alone is weak. Install, update, publish or migrate only with
+explicit authority and evidence.
 
 ## DX / Tooling
 
-Inspect scripts, developer commands, Windows/Bash portability, error messages,
-validation registry drift, docs portal generation, and package smoke paths.
-Favor deterministic helper/checker behavior over unguarded prose.
-
-External output-schema, event-grammar, or timing-envelope drift is
-`transport-infrastructure`, not a checker defect; record host build and pinned
-schema.
-
-- Setup friction: README setup steps that are wrong/incomplete, missing
-  environment examples, unclear package-manager choice, or tool errors that
-  hide the next action.
-- Slow feedback loops: dev/test startup measured in minutes, missing watch
-  mode, CI without caching, or validation scripts whose failure text does not
-  name the owner/source.
-- Agent guidance: missing or stale `AGENTS.md`/`CLAUDE.md` where agents are
-  expected to execute handoff plans.
+Check commands, Windows/Bash portability, validation registry, portal build
+and package smoke. Prefer deterministic helpers. External output-schema,
+event-grammar or timing-envelope drift is `transport-infrastructure`; record
+host build and pinned schema. Check README setup steps that are wrong/incomplete,
+environment examples and package-manager choice. Slow feedback loops and unclear
+failures hide the next action. Agent guidance checks `AGENTS.md`/`CLAUDE.md`.
 
 ## Docs / Handoff
 
-Inspect README, AGENTS, CONTRIBUTING, CHANGELOG, audit docs, portal sources, run
-roots, and handoff artifacts for claims that outrun evidence. Generated docs
-follow generator-first policy. Handoffs must include exact owner/source,
-commands, STOP conditions, acceptance criteria, rollback, and remaining risk.
-
-- Public API surface without reference docs, setup instructions that no longer
-  work, stale examples that do not compile, and architectural decisions nobody
-  can reconstruct for actively contested areas.
-- Prefer docs findings only when absence or staleness has concrete cost.
+Check repo guidance, changelog, portal, run records and public docs for
+unsupported claims, broken setup and stale examples. Check the Public API surface
+and missing decision docs. Change generators first. Handoffs give owner/source, commands, STOP,
+acceptance, rollback and risk. Cite the concrete cost of stale or absent docs.
 
 ### Public capability projection
 
@@ -254,22 +203,13 @@ never proves tag, Release, asset, hosted CI, Pages or download truth.
 
 ## Direction / Design
 
-Inspect "what next?", features, roadmap, replacement, and greenfield inputs as
-DMADV direction/design work. Ground candidates in repo facts and intent docs,
-separate direction from defects, and classify each candidate as spike, phase,
-defer, or reject with acceptance, risk, verification, and rollback.
-
-- A grounded direction signal can come from documented product intent, unfinished
-  feature surfaces, no-op flags, one-sided import/export or CRUD pairs, repeated
-  user-facing friction in docs/examples, or architecture that makes a specific
-  adjacent capability unusually cheap.
-- Unfinished intent: clustered task markers, feature flags never rolled out,
-  stubbed modules, or abandoned mid-feature history.
-- Stated-but-undelivered: roadmap/README/PRD promises without matching code,
-  no-op CLI flags, or config options whose behavior is absent.
-- Surface asymmetries and the adjacent possible: export without import,
-  create without bulk-create, webhooks out but not in, or a capability one route,
-  adapter, or interface away from the current architecture.
+Use DMADV for roadmap, feature, replacement or greenfield work. Ground
+direction in repo facts and intent, separate defects, and classify each
+candidate as spike, phase, defer or reject with acceptance, risk, verification
+and rollback. A grounded direction signal can be repeated user friction or an adjacent
+capability made cheap by existing architecture. Unfinished intent appears in
+stubs or abandoned work. Stated-but-undelivered promises include no-op flags.
+Surface asymmetries and the adjacent possible include one-sided import/export or CRUD.
 
 ## Transcript-Corpus And Process-History Audits
 

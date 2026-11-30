@@ -15,7 +15,10 @@ QUALIFIER = 'scripts/qualify-work-graph-verifier.py'
 COMPILER = 'skills/implementaudit/scripts/compile-work-graph.py'
 OLD_COMPILER = '3649a8dc856e29ce11b6daa5861351cc1c21bf9c7a9b4f5a2ddde12108d8581f'
 CURRENT_COMPILER = '0aa4572a03c7270c538b954d435569b882be59674c9d8275b002402cf9f8d78d'
-CURRENT_LOADER = (62545, 'd80a77c108323e32907a7699b04761979743a421e18f37a51f12d7a546ded493')
+PREVIOUS_CURRENT_LOADER = (78388, '94fc7da12c3438d6e6ffc12db78ee1a8bc161827462425faf149da3e01918cdf')
+RETAINED_CANONICAL02_LOADER = (81096, '15e8a7b7f9bf26e22c0d9bc8f1ec6313f4eba46e2a94b47326c0dc56f6d376a4')
+RETAINED_HOST02_LOADER = (82932, 'ebd225fcfed711cb0546203000977b13489c10eaa89399e947b83d220281ac65')
+CURRENT_LOADER = (84755, '3d14d02940239c49e590e82cc04c76af14ae958ae3e5ef83b0949b53d7ec7c74')
 HISTORICAL_LOADER = (
     'test-support/r5-windows-capture-history/d2747b7-source/' + LOADER,
     39282, '042cf21f807ce52ac3522285458f1c0407415c1f0883370f1d73404abd9e97d1')
@@ -35,11 +38,18 @@ CURRENT_BUILDER_BASE = '5963c8779ebc1717fd120f44ab21b10386e86e3afe66c644526fe4cc
 HISTORIES = ('R4_BUILD_CACHE_PHYSICAL_HISTORY', 'R4_INITIALIZATION_PHYSICAL_HISTORY',
     'R5_WINDOWS_INITIALIZATION_PHYSICAL_HISTORY', 'R5_WINDOWS_CAPTURE_PHYSICAL_HISTORY',
     'R5_HOSTED_PHYSICAL_HISTORY', 'R5_CONTINUITY_COMPILER_PHYSICAL_HISTORY',
-    'R5_DG17_COMPOSED_COMPILER_PHYSICAL_HISTORY', 'R5_DG17_OWNER_TEMPORARY_COMPILER_PHYSICAL_HISTORY')
+    'R5_DG17_COMPOSED_COMPILER_PHYSICAL_HISTORY', 'R5_DG17_OWNER_TEMPORARY_COMPILER_PHYSICAL_HISTORY',
+    'R5_SCAN_PHYSICAL_HISTORY', 'R5_N07_PHYSICAL_HISTORY', 'R5_CURRENT_PHASE_PHYSICAL_HISTORY',
+    'R5_SHARED_SUCCESSOR_PHYSICAL_HISTORY', 'R5_FINAL_SUCCESSOR_PHYSICAL_HISTORY',
+    'R5_T14_SUCCESSOR_PHYSICAL_HISTORY', 'R5_5S_SUCCESSOR_PHYSICAL_HISTORY',
+    'R5_SEALED_QUALIFIER_PHYSICAL_HISTORY', 'R5_STAGE_B_COMPILER_PHYSICAL_HISTORY',
+    'R5_RUNTIME_QUALIFIER_PHYSICAL_HISTORY')
 # HISTORIES names production-declared physical history; these mappings are shared.
 # RETAINED below adds fixture-only substitutions without changing production pins.
 # Neither path searches the repository for a convenient matching hash.
 RETAINED = {
+    ("scripts/qualify-work-graph-prefix.py", "ff5dbdce5b4419268b0fc11c4659763ad68d40e32f18f721b6093a7dd269b7ab"):
+        "test-support/r5-verifier-scan-history/v12-source/scripts/qualify-work-graph-prefix.py",
     (QUALIFIER, RETAINED_V3_QUALIFIER):
         'test-support/r5-c5-source-history/source5c7e/' + QUALIFIER,
     (COMPILER, OLD_COMPILER):
@@ -113,9 +123,11 @@ def physical_member(owner, name, pin, profile, revision):
     if (name == owner.EXECUTOR and revision is not None
             and revision in (getattr(owner, 'R5_BUDGET5_BUILDER_SOURCE_REVISION', None),
                              getattr(owner, 'R5_DG17_OWNER_TEMPORARY_SOURCE_REVISION', None),
-                             getattr(owner, 'R5_NATIVE_OWNER_PROFILE_SOURCE_REVISION', None))
+                             getattr(owner, 'R5_NATIVE_OWNER_PROFILE_SOURCE_REVISION', None),
+                             getattr(owner, 'R5_STAGE_B_COMPILER_SOURCE_REVISION', None),
+                             getattr(owner, 'R5_CANONICAL02_RUNTIME_SOURCE_REVISION', None))
             and pin == owner.R5_RUNTIME_DIRECTORY_MODE_EXECUTOR_SHA256):
-        # Mirrors the loader's explicit V8-V12 executor member; no search.
+        # Mirrors the named selections' exact retained executor member; no search.
         physical = owner.R5_RUNTIME_DIRECTORY_MODE_EXECUTOR_MEMBER
     for attribute in HISTORIES:
         history = getattr(owner, attribute, {})
@@ -226,6 +238,10 @@ def write_plan(source, destination, mode, owner, loader_raw, loader_permissions)
                     # in the same frozen tuple as its retained owner.
                     selected = next(row for row in plan.values() if row['logical'] == COMPILER)
                     buffers[name] = buffers[selected['physical']]
+                elif (name == 'scripts/package-contract.py'
+                      and selection['programs'][name] == '506d52a9e12261c295a1bf0fe16e4cf4c382ec06335feeb8806f404396568c1f'):
+                    historical_builder = 'test-support/r5-verifier-scan-history/v12-source/' + name
+                    buffers[name] = read_member(source, historical_builder, selection['programs'][name])
                 else:
                     buffers[relative(name)] = read_member(source, name)
     require(0 < len(buffers) <= 128 and sum(len(raw) for raw, _ in buffers.values()) <= 8 * 1024**2,

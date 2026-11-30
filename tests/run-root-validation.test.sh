@@ -42,6 +42,141 @@ grep -oE '^\| *[0-9]+ *\|' "$tmp/good/ROADMAP.md" | grep -oE '[0-9]+' | sort -un
 done
 bash "$helper" "$tmp/good"
 
+# N07. A visible unresolved occurrence on the current phase blocks readiness.
+case_root="$tmp/n07-ready-andon"
+cp -R fixtures/run-root-example "$case_root"
+sed -i 's/^| # | Phase | Class |/| # | Occ | Phase | Class |/' "$case_root/STATE.md"
+sed -i '/^## Ledger/i | 1 | o1 | 1 | defect | Smoke B failed | restore output | captured failure | open (rerun pending) |\n' "$case_root/STATE.md"
+if output="$(bash "$helper" "$case_root" 2>&1)" ||
+   ! grep -Fq 'current Andon occurrence prevents dispatch' <<<"$output"; then
+  printf 'run-root-validation.test: N07 ready phase must refuse its unresolved Andon\n%s\n' "$output" >&2
+  exit 1
+fi
+
+# The structural check and dispatch check must select the same Andon table.
+for variant in closing-hashes duplicate-section header-outside; do
+  shaped_root="$tmp/n07-andon-$variant"
+  cp -R "$case_root" "$shaped_root"
+  case "$variant" in
+    closing-hashes) sed -i 's/^## Andon log$/## Andon log ##/' "$shaped_root/STATE.md" ;;
+    duplicate-section) printf '\n## Andon log\n' >> "$shaped_root/STATE.md" ;;
+    header-outside) sed -i '/^## Andon log$/a ## Unrelated log' "$shaped_root/STATE.md" ;;
+  esac
+  if output="$(bash "$helper" "$shaped_root" 2>&1)" ||
+     ! grep -Fq 'requires one Andon log section with one supported table' <<<"$output"; then
+    printf 'run-root-validation.test: N07 %s must refuse an unbound Andon table\n%s\n' "$variant" "$output" >&2
+    exit 1
+  fi
+done
+
+# N07 readiness uses one unambiguous Current phase record.
+for duplicate in phase status section; do
+  ambiguous_root="$tmp/n07-duplicate-$duplicate"
+  cp -R "$case_root" "$ambiguous_root"
+  case "$duplicate" in
+    phase) sed -i '/^| Phase | 1 |/a | Phase | 2 |' "$ambiguous_root/STATE.md" ;;
+    status) sed -i '/^| Status | READY_TO_DISPATCH |/i | Status | BLOCKED |' "$ambiguous_root/STATE.md" ;;
+    section) printf '\n## Current phase\n\n| Phase | 2 |\n| Status | BLOCKED |\n' >> "$ambiguous_root/STATE.md" ;;
+  esac
+  if output="$(bash "$helper" "$ambiguous_root" 2>&1)" ||
+     ! grep -Fq 'one Current phase record with unique Phase and Status fields' <<<"$output"; then
+    printf 'run-root-validation.test: N07 duplicate %s must refuse readiness\n%s\n' "$duplicate" "$output" >&2
+    exit 1
+  fi
+done
+
+decoy_root="$tmp/n07-other-table-status"
+cp -R "$case_root" "$decoy_root"
+sed -i '1i ## Prior phase notes\n\n| Status | BLOCKED |\n' "$decoy_root/STATE.md"
+if output="$(bash "$helper" "$decoy_root" 2>&1)" ||
+   ! grep -Fq 'current Andon occurrence prevents dispatch' <<<"$output"; then
+  printf 'run-root-validation.test: N07 unrelated Status row masked current readiness\n%s\n' "$output" >&2
+  exit 1
+fi
+sed -i 's/open (rerun pending)/resolved/' "$decoy_root/STATE.md"
+bash "$helper" "$decoy_root"
+
+legacy_ready_root="$tmp/n07-legacy-ready-without-phase"
+cp -R fixtures/run-root/no-sentinel-legacy/root "$legacy_ready_root"
+sed -i 's/| Status | open |/| Status | READY_TO_DISPATCH |/' "$legacy_ready_root/STATE.md"
+if output="$(bash "$helper" "$legacy_ready_root" 2>&1)" ||
+   ! grep -Fq 'one Current phase record with unique Phase and Status fields' <<<"$output"; then
+  printf 'run-root-validation.test: N07 legacy status alone cannot establish readiness\n%s\n' "$output" >&2
+  exit 1
+fi
+
+# Row identity must be bound before a later legacy row can affect readiness.
+legacy_identity_root="$tmp/n07-legacy-row-identity"
+cp -R fixtures/run-root-example "$legacy_identity_root"
+sed -i '/^## Ledger/i | 2 | 2 | regression | separate phase | repaired | verified | resolved |\n' "$legacy_identity_root/STATE.md"
+bash "$helper" "$legacy_identity_root"
+legacy_duplicate_root="$tmp/n07-legacy-row-duplicate"
+cp -R "$legacy_identity_root" "$legacy_duplicate_root"
+sed -i '/^| 2 | 2 | regression |/i | 2 | 1 | failed-criterion | current proof failed | restore output | retained failure | open (rerun pending) |' \
+  "$legacy_duplicate_root/STATE.md"
+if output="$(bash "$helper" "$legacy_duplicate_root" 2>&1)" ||
+   ! grep -Fq 'ambiguous Andon row identity' <<<"$output"; then
+  printf 'run-root-validation.test: duplicate legacy row ID must refuse readiness\n%s\n' "$output" >&2
+  exit 1
+fi
+sed -i 's/^| 2 | 1 | failed-criterion |/| 1 | 1 | failed-criterion |/' "$legacy_duplicate_root/STATE.md"
+if output="$(bash "$helper" "$legacy_duplicate_root" 2>&1)" ||
+   ! grep -Fq 'current Andon occurrence prevents dispatch' <<<"$output"; then
+  printf 'run-root-validation.test: unique legacy rows must preserve the unresolved current phase\n%s\n' "$output" >&2
+  exit 1
+fi
+for row_id in 0 01 foreign; do
+  invalid_row_root="$tmp/n07-invalid-andon-id-$row_id"
+  cp -R "$legacy_identity_root" "$invalid_row_root"
+  sed -i "s/^| 2 | 2 | regression |/| $row_id | 2 | regression |/" "$invalid_row_root/STATE.md"
+  if output="$(bash "$helper" "$invalid_row_root" 2>&1)" ||
+     ! grep -Fq 'ambiguous Andon row identity' <<<"$output"; then
+    printf 'run-root-validation.test: invalid Andon row ID %s must refuse readiness\n%s\n' "$row_id" "$output" >&2
+    exit 1
+  fi
+done
+
+# Modern rows may share Occ, but their row IDs must still be distinct.
+modern_identity_root="$tmp/n07-modern-row-identity"
+cp -R fixtures/run-root-example "$modern_identity_root"
+sed -i -e 's/^| # | Phase | Class |/| # | Occ | Phase | Class |/' \
+  -e '/^## Ledger/i | 2 | o1 | 1 | defect | observed defect | repaired | verified | resolved |\n| 2 | o2 | 1 | regression | observed regression | repaired | verified | resolved |\n' \
+  "$modern_identity_root/STATE.md"
+if output="$(bash "$helper" "$modern_identity_root" 2>&1)" ||
+   ! grep -Fq 'ambiguous Andon row identity' <<<"$output"; then
+  printf 'run-root-validation.test: duplicate modern row ID must refuse readiness\n%s\n' "$output" >&2
+  exit 1
+fi
+sed -i 's/^| 2 | o2 | 1 | regression |/| 3 | o1 | 1 | regression |/' "$modern_identity_root/STATE.md"
+bash "$helper" "$modern_identity_root"
+
+# A resolution for another class cannot hide the first failure.
+sed -i '/^## Ledger/i | 2 | o1 | 1 | regression | another failure | repaired | verified | resolved |\n' "$case_root/STATE.md"
+if output="$(bash "$helper" "$case_root" 2>&1)" ||
+   ! grep -Fq 'current Andon occurrence prevents dispatch' <<<"$output"; then
+  printf 'run-root-validation.test: N07 wrong-class recovery cleared the open failure\n%s\n' "$output" >&2
+  exit 1
+fi
+
+independent_root="$tmp/n07-independent-phase"
+cp -R "$case_root" "$independent_root"
+sed -i 's/| Phase | 1 |/| Phase | 2 |/' "$independent_root/STATE.md"
+sed -i '/^Thinking file:/i | 2 | Inspect a separate surface | none | pending |\n' "$independent_root/ROADMAP.md"
+cp "$independent_root/phases/phase-1.md" "$independent_root/phases/phase-2.md"
+bash "$helper" "$independent_root"
+sed -i 's/| o1 | 1 | defect |/| o1 | - | defect |/' "$independent_root/STATE.md"
+if output="$(bash "$helper" "$independent_root" 2>&1)" ||
+   ! grep -Fq 'current Andon occurrence prevents dispatch' <<<"$output"; then
+  printf 'run-root-validation.test: N07 phase-less interruption must hold readiness\n%s\n' "$output" >&2
+  exit 1
+fi
+
+sed -i 's/| Status | READY_TO_DISPATCH |/| Status | BLOCKED |/' "$case_root/STATE.md"
+bash "$helper" "$case_root"
+sed -i -e 's/| Status | BLOCKED |/| Status | READY_TO_DISPATCH |/' \
+  -e '/^## Ledger/i | 3 | o1 | 1 | defect | Smoke B failed | repaired | reverified | resolved |\n' "$case_root/STATE.md"
+bash "$helper" "$case_root"
+
 # 1b. #139 full-mode evidence resolution. Only a phase explicitly marked done
 # resolves current mandatory-command capture grammar; open phases remain cheap.
 write_capture_phase() {
@@ -55,6 +190,20 @@ IMPLEMENTAUDIT_PHASE_DONE
 Status: $status
 EOF
 }
+
+# M03. A retained failure cannot satisfy an explicit phase output requirement.
+mkdir -p "$tmp/smoke-b-result/evidence"
+cp -r "$tmp/good/." "$tmp/smoke-b-result/"
+write_capture_phase "$tmp/smoke-b-result/phases/phase-1.md" done '<run-root>/evidence/smoke-b.log'
+sed -i 's/expected: exit 0$/expected: output line work verified/' "$tmp/smoke-b-result/phases/phase-1.md"
+printf 'missing\n' > "$tmp/smoke-b-result/evidence/smoke-b.log"
+if output="$(bash "$helper" "$tmp/smoke-b-result" 2>&1)" ||
+   ! grep -Fq 'declared capture lacks its expected output line' <<<"$output"; then
+  printf 'run-root-validation.test: M03 failed output must refuse phase admission\n%s\n' "$output" >&2
+  exit 1
+fi
+printf 'work verified\n' > "$tmp/smoke-b-result/evidence/smoke-b.log"
+bash "$helper" "$tmp/smoke-b-result"
 
 mkdir -p "$tmp/done-capture-missing"
 cp -r "$tmp/good/." "$tmp/done-capture-missing/"

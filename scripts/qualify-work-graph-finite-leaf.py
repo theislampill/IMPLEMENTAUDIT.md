@@ -45,7 +45,18 @@ CLAIM_BOUNDARY_CENSUS_BYTES = 4 * 1024**2
 CLAIM_BOUNDARY_CONFIG = "/profile/original96-overlay.json"
 CUSTODY_APPEND_PROFILE = "CONTROLLED_TASK_CUSTODY_APPEND_V1"
 CURRENT_CUSTODY_APPEND_PROFILE = "CONTROLLED_TASK_CUSTODY_APPEND_CURRENT_COMPOSITE_20261101_V1"
-CUSTODY_APPEND_PROFILES = (CUSTODY_APPEND_PROFILE, CURRENT_CUSTODY_APPEND_PROFILE)
+SCAN_REPAIRED_CUSTODY_APPEND_PROFILE = "CONTROLLED_TASK_CUSTODY_APPEND_SCAN_REPAIRED_20261123_V1"
+SHARED_SUCCESSOR_CUSTODY_APPEND_PROFILE = "CONTROLLED_TASK_CUSTODY_APPEND_SHARED_SUCCESSOR_20261123_V1"
+STAGE_B_CUSTODY_APPEND_PROFILE = "CONTROLLED_TASK_CUSTODY_APPEND_STAGE_B_BUILDER_20261125_V1"
+COMPOSITE_CUSTODY_APPEND_PROFILES = (CURRENT_CUSTODY_APPEND_PROFILE, SCAN_REPAIRED_CUSTODY_APPEND_PROFILE,
+                                     SHARED_SUCCESSOR_CUSTODY_APPEND_PROFILE, STAGE_B_CUSTODY_APPEND_PROFILE)
+# Closed composite profiles read their exact retained prefix helper copies.
+RETAINED_PREFIX_HELPERS = {
+    CURRENT_CUSTODY_APPEND_PROFILE: "test-support/r5-verifier-scan-history/v12-source/scripts/qualify-work-graph-prefix.py",
+    SCAN_REPAIRED_CUSTODY_APPEND_PROFILE: "test-support/r5-shared-successor-prefix-history/v16-source/scripts/qualify-work-graph-prefix.py",
+    SHARED_SUCCESSOR_CUSTODY_APPEND_PROFILE: "test-support/r5-stage-b-compiler-c5-history/v20-source/scripts/qualify-work-graph-prefix.py",
+}
+CUSTODY_APPEND_PROFILES = (CUSTODY_APPEND_PROFILE, *COMPOSITE_CUSTODY_APPEND_PROFILES)
 CUSTODY_APPEND_POLICY = "ORIGINAL105_PRIVATE_WORK_V1"
 CUSTODY_APPEND_CONFIG = "/profile/original105-overlay.json"
 CUSTODY_APPEND_WORK_BYTES = 2 * 1024**2
@@ -972,6 +983,16 @@ _CONTRACTS[CURRENT_CUSTODY_APPEND_PROFILE].update(
     complete_root=dict(file_bytes=128 * 1024**2, total_bytes=256 * 1024**2,
         entries=4096, depth=40, path_bytes=2048),
     projection="COMPLETE_CURRENT_ACTUAL_ROOT_BYTES_MODES_GIT_AND_EMPTY_DIRECTORIES_FIXED_PRIVATE_WORK_EXISTING_MEMBERS_READ_ONLY")
+_CONTRACTS[SCAN_REPAIRED_CUSTODY_APPEND_PROFILE] = copy.deepcopy(_CONTRACTS[CURRENT_CUSTODY_APPEND_PROFILE])
+_CONTRACTS[SCAN_REPAIRED_CUSTODY_APPEND_PROFILE].update(
+    registry_sha256="ea132140d64d2714f5a54356c4b79cd05dd2b32017c38cd2307115adc7ec6978",
+    prefix_helper_sha256="ef1219bd75e1ba1926f2c6e4f2037a8cb74667562b571d2afa4bd9fcdcf2a21c")
+_CONTRACTS[SHARED_SUCCESSOR_CUSTODY_APPEND_PROFILE] = copy.deepcopy(_CONTRACTS[SCAN_REPAIRED_CUSTODY_APPEND_PROFILE])
+_CONTRACTS[SHARED_SUCCESSOR_CUSTODY_APPEND_PROFILE].update(
+    prefix_helper_sha256="2718a778af3db7f1d296078d88fc8ead229eae312828dc1e832279a931b79811")
+_CONTRACTS[STAGE_B_CUSTODY_APPEND_PROFILE] = copy.deepcopy(_CONTRACTS[SHARED_SUCCESSOR_CUSTODY_APPEND_PROFILE])
+_CONTRACTS[STAGE_B_CUSTODY_APPEND_PROFILE].update(
+    prefix_helper_sha256="9390df7ae1f02ca467fa6c5696c6df69ed452a99e999616d575c62e1fc19b0a4")
 
 
 def contract_for(profile):
@@ -979,7 +1000,7 @@ def contract_for(profile):
                                                      COMMIT_PROFILE, AGENTS_PROFILE, ESCALATION_PROFILE, TOPOLOGY_PROFILE,
                                                      CAPABILITY_PROFILE, ISSUES_PROFILE, TERMINAL_PROFILE,
                                                      BACKGROUND_PROFILE, LIFECYCLE_PROFILE, PLAN_QUALITY_PROFILE,
-                                                     AUTHORIZATION_PROFILE, READ_ONLY_PROFILE, ROUTING_PROFILE, AUDIT_OBJECT_PROFILE, SAFEGUARD_PROFILE, INSTALLED_PROFILE, PLANNER_COPY_PROFILE, FANOUT_PROFILE, SKILL_LAYOUT_PROFILE, NATIVE_INTEGRATION_PROFILE, RETENTION_PROFILE, AUDIT_OBJECT_CONTRACT_PROFILE, CLAIM_BOUNDARY_PROFILE, TERMINOLOGY_PROFILE, LEAN_DISCIPLINE_PROFILE, INTERNAL_ROUTING_PROFILE, BOOTSTRAP_BUDGET_PROFILE, RESPEC_PROFILE, PACKAGE_SHAPE_PROFILE, MINI_AUDIT_PROFILE, ACTION_SELECTION_PROFILE, CUSTODY_APPEND_PROFILE, CURRENT_CUSTODY_APPEND_PROFILE):
+                                                     AUTHORIZATION_PROFILE, READ_ONLY_PROFILE, ROUTING_PROFILE, AUDIT_OBJECT_PROFILE, SAFEGUARD_PROFILE, INSTALLED_PROFILE, PLANNER_COPY_PROFILE, FANOUT_PROFILE, SKILL_LAYOUT_PROFILE, NATIVE_INTEGRATION_PROFILE, RETENTION_PROFILE, AUDIT_OBJECT_CONTRACT_PROFILE, CLAIM_BOUNDARY_PROFILE, TERMINOLOGY_PROFILE, LEAN_DISCIPLINE_PROFILE, INTERNAL_ROUTING_PROFILE, BOOTSTRAP_BUDGET_PROFILE, RESPEC_PROFILE, PACKAGE_SHAPE_PROFILE, MINI_AUDIT_PROFILE, ACTION_SELECTION_PROFILE, *CUSTODY_APPEND_PROFILES):
         raise ValueError("unsupported finite-leaf profile")
     return copy.deepcopy(_CONTRACTS[profile])
 
@@ -1011,7 +1032,7 @@ def select_node(compiler, registry, environment, *, profile=PROFILE):
         omitted_nodes=[n["id"] for n in nodes if n["id"] != node_id],
         source_sha256=node["source_sha256"], source_bytes=len(node["source"].encode()),
         composition="ONE_INDEPENDENT_ORIGINAL_NODE_NO_PREDECESSOR_SUBSTITUTION")
-    if profile == CURRENT_CUSTODY_APPEND_PROFILE:
+    if profile in COMPOSITE_CUSTODY_APPEND_PROFILES:
         scope.update(original_index=contract["original_index"], original_node=contract["original_node"])
     return graph, scope, node
 
@@ -1866,7 +1887,7 @@ def custody_append_image_reservation(files, directories, limits, overlay, enviro
         reserved = retention_image_reservation(files, limits)
     source, source_directories, targets = custody_append_source_plan(files, directories, overlay, profile=profile)
     runtime = {name: value for name, value in files.items() if name not in source}
-    if profile == CURRENT_CUSTODY_APPEND_PROFILE:
+    if profile in COMPOSITE_CUSTODY_APPEND_PROFILES:
         # Parent-owned physical source staging is not child-created runtime data.
         # Keep the child write ceiling and closed runtime ceiling unchanged.
         reserved = retention_image_reservation(runtime, limits)
@@ -3761,15 +3782,23 @@ def bind_session(base, compiler, engine_root, loaded_helper, *, profile=PROFILE)
     """Bind a fixed acquirer to existing custody, image and isolated-leaf owners."""
     contract = contract_for(profile)
     label = contract["label"]
-    path = engine_root / PREFIX_HELPER
+    path = engine_root / RETAINED_PREFIX_HELPERS.get(profile, PREFIX_HELPER)
     data = base._regular(path)[1]
     if digest(data) != contract.get("prefix_helper_sha256", PREFIX_HELPER_SHA256):
         raise compiler.WorkGraphError("unsupported captured prefix helper source")
     spec = importlib.util.spec_from_file_location("audit_spec_prefix", path)
     prefix = importlib.util.module_from_spec(spec)
     exec(compile(data, str(path), "exec"), prefix.__dict__)
-    parent = (prefix.bind_session(base, compiler, engine_root, data, profile=prefix.COMPOSITE_PROFILE)
-              if profile == CURRENT_CUSTODY_APPEND_PROFILE else prefix.bind_session(base, compiler, engine_root, data))
+    prefix_profile = prefix.PROFILE
+    if profile == CURRENT_CUSTODY_APPEND_PROFILE:
+        prefix_profile = prefix.COMPOSITE_PROFILE
+    elif profile == SCAN_REPAIRED_CUSTODY_APPEND_PROFILE:
+        prefix_profile = prefix.SCAN_REPAIRED_COMPOSITE_PROFILE
+    elif profile == SHARED_SUCCESSOR_CUSTODY_APPEND_PROFILE:
+        prefix_profile = prefix.SHARED_SUCCESSOR_COMPOSITE_PROFILE
+    elif profile == STAGE_B_CUSTODY_APPEND_PROFILE:
+        prefix_profile = prefix.STAGE_B_COMPOSITE_PROFILE
+    parent = prefix.bind_session(base, compiler, engine_root, data, profile=prefix_profile)
     # Reuse the exact established namespace owner from the captured qualifier;
     # do not fork the census algorithm or accept a receiving callback policy.
     registry_snapshot = (base._acquire.__globals__["_registry_membership_snapshot_v1"]
@@ -3823,7 +3852,16 @@ def bind_session(base, compiler, engine_root, loaded_helper, *, profile=PROFILE)
             super().__init__(source_root, output, max_age=max_age)
 
         def _engine_binding(self):
-            result = super()._engine_binding()
+            if profile in RETAINED_PREFIX_HELPERS:
+                # This profile loads a frozen prefix helper copy, so bind that
+                # exact selected source rather than the current scripts/ helper.
+                result = super(parent, self)._engine_binding()
+                selected = prefix.read_regular(path)[1]
+                if selected != self._helper:
+                    raise compiler.WorkGraphError("loaded prefix helper differs from its selected source")
+                result[str(path.relative_to(engine_root))] = digest(selected)
+            else:
+                result = super()._engine_binding()
             current = prefix.read_regular(engine_root / HELPER)[1]
             if current != loaded_helper:
                 raise compiler.WorkGraphError("loaded finite-leaf helper differs from current source")

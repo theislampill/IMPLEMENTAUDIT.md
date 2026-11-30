@@ -105,6 +105,39 @@ establish current runtime state, grant authority, or certify a native episode.
   between suspended creation and assignment is outside these controls; this is
   not a universal no-orphan certificate.
 
+## DG17-SELECTED-STOP-DISPOSITION
+
+- Owners: `host-session-binding.py` owns the attempt/pair, `host-stop-interlock.py`
+  owns selected policy and trial custody, `validate-run-root.sh` owns each outcome.
+- A first bind creates the pending marker before validation. A deterministic
+  refusal before either pair write records REFUSED. A retry clears that status
+  before validation. The ordinary lookup remains unavailable for an incomplete
+  attempt. Policy v3 reads the selected owner's exact refusal only if both pair
+  members are absent. Interrupted, foreign, malformed or partial state blocks.
+- Policy v3 binds unique candidate kinds and each required record digest. A
+  shared deadline bounds validation. Closures, handoffs and yields keep their
+  existing predicates. Multiple outcomes, timeout and drift block. Native
+  activation or host acceptance needs separate receiving.
+- On v3 BOUND, the pinned binding owner validates the complete expected record.
+  The selector compares it with the actual active lookup before disposition.
+  Missing, unknown, malformed or stale expectations refuse before record-owner
+  execution. Independent native policy and currentness readback remain required.
+- v3 uses typed first-activation argv only with a pinned owner that declares
+  the exact attempt schema. Legacy lookup can return an active exact binding.
+  Its other outcomes cannot supply the failed-first-activation fallback.
+- The prospective Windows binding route is limited to NTFS store initialization,
+  first binding and read-only lookup. Held path and file identities, current-user
+  ownership, protected owner-only DACLs and the existing cooperating writer lock
+  guard the store. A lookup publishes its decision after the checked read closes.
+  The same REFUSED bytes without the protected DACL stay UNAVAILABLE. Portable
+  POSIX, the exact historical legacy owner and the separate held disposition
+  validator keep their existing scopes. Windows rebinding and other store
+  mutations are outside this qualification. Neither route authenticates a host
+  event or replaces its own evidence and grant.
+- Source controls: `tests/host_session_binding_hardening.py` and
+  `tests/host_session_terminal.py`.
+
+
 ## DG17-SOURCE-PIN-CLOSURE
 
 - Sources: validator -> initialization pins in `claim-run-rotation.py` -> companion
@@ -232,6 +265,83 @@ establish current runtime state, grant authority, or certify a native episode.
 - Status/evidence: the publication owner maintains operation-specific guard tests
   and receipts. This registry is not a live publication ledger; consult actual
   branch state and those exact receipts before advancing the next transition.
+
+## DG18-C02-SOURCE-MATERIALIZATION
+
+- Scope: repo-only `scripts/package-contract.py --materialize-c02-source`.
+  The native-runtime and route-graph manifests own the missing companion bytes.
+  Selection, authentic occurrence and issuer entitlement belong to their existing
+  owners and remain separate from physical source materialization.
+- The operation accepts a clean separate checkout at the same commit/tree with
+  exact core bytes. It checks the fixed peer roster, modes and hashes, requires
+  inactive selector literals, writes only absent files and verifies readback.
+  A replay or an unexpected existing destination refuses; failed writes roll
+  back only the regular files created by the attempted operation.
+- Status: source materialization establishes no native admission. The existing
+  composite-source suite verifies the missing-producer path, unchanged claim
+  owner, replay refusal and the fixed pending reader's unbound-selection result.
+
+## DG18-A5-ACCEPTED-WITNESS
+
+- `canonical_hot_projection.py` preserves R0033's actual pending and consumed
+  state as typed evidence. Receipt, work graph and acceptance witness are
+  separate roles. The projection is never the issuer of a consumption witness.
+- An accepted observation requires the exact witness digest, the `EVIDENCE`
+  artifact role and the pending boundary owner's identity. An incompatible
+  role fails before projection can preserve it as accepted. The named
+  protected-projection control pins both the permitted witness and a
+  same-digest wrong-role substitution. Live R0033 adoption remains separate.
+- A supported retry names a retained original occurrence. It may be the
+  selected occurrence itself or come from the prior population. It points
+  to the same boundary owner's evidence role. The
+  projection refuses unretained identities and work-graph substitutes before
+  it preserves a retry. The protected-projection retry control verifies both
+  refusals and the existing positive, without admitting a live retry.
+
+## DG18-OWNED-STDIO-INTERVAL
+
+- Sources: `owned_stdio_loop.py`, `OwnedStdioQuiescenceV1`, and
+  `bounded_source_owner.py::transfer_live_interval_v1` in the native-runtime peer.
+- State: the original process and pipe identities, one in-flight request,
+  ingress prefix and epoch, and the ledger's terminal turn and read fence.
+  The transport owns framed send/receive. The fixed ledger admits protocol
+  records and the provider owner alone admits transfer and native effects.
+- A new inbound frame invalidates the old fence before parsing. EOF, malformed
+  records, refusal or timeout make the interval unusable. Cleanup uses only the
+  owned process. No later event can restore the same failed interval.
+- The preparation suite exercises same-process terminal/read fencing and
+  refusal after foreign ingress with a constructed child. `owned_stdio_capture.py`
+  has a separate inactive grant slot. Selection binds the current predecessor,
+  exact child image, profile and nominated turn before launch. An exclusive
+  attempt file prevents replay. The capture deadline remains a veto through
+  the existing C02 interval, and the independent issuer owns publication.
+- The grant binds the runner template after replacing its one selected grant
+  literal with `None`. The capture binds the actual held runner bytes only
+  after this check. Hashing the selected runner inside its grant would create
+  a circular dependency. Both checks precede the first launch attempt.
+- The unselected launch refusal is verified. The selected real capture driver,
+  native terminal record and actual correction remain unproved.
+
+## DG18-OR-OWNED-OBSERVATION
+
+- The selected prospective source owner arms the existing owned stdio reader
+  only after the claim owner's one-shot preparation request has been received.
+  The request retains the exact subject and population. The loop requires an
+  actual matching active turn and fresh input state.
+- The ledger admits exact raw counters, the later reported window and the
+  matching terminal event from the same reader. Receipt clocks come from that
+  reader. A later thread read must close the interval before the existing
+  reservation can publish. The read fence is checked when attaching the
+  reservation before publishing through the existing claim owner.
+- A new request or ingress after the fence invalidates it, and the first-byte
+  ingress guard signals any attached reservation before parsing. Transfer
+  refuses while an observation exists. EOF, rejected frames and timeouts close
+  the observation. The reservation reconciles its own exact effects and the
+  preparation owner retains the cancellation handle.
+- The constructed pipe control and unselected-owner refusal exercise the
+  transport and selection guards. Authentic issuer, owned native usage and
+  cost, and integrated package qualification remain open. The exact C02
+  candidate and its selector are separate.
 
 ## LOCAL-WINDOWS-SHELL-DISCOVERY
 
@@ -470,3 +580,126 @@ establish current runtime state, grant authority, or certify a native episode.
 - Failure/recovery: reconcile the actual call and retained carriers before any
   further operation. Ordinary read-only preflight observations and protected
   one-shot role effects are distinct; a lost protected frame is not replayable.
+
+## DG17-PHASE-REENTRY-OWNER
+
+- Scope: ordinary legacy claimed runs. The repo-local `scripts/work-graph-reentry.py`
+  owns selective reopening of the roadmap and affected phase records. The
+  existing claim owner retains control of the receipt and invalidation.
+- The current STATE binds the complete completed-phase input baseline. The
+  receiver compares actual input changes and rederives the exact compiler
+  projection before acquiring its writer lock or changing the run. Foreign or
+  changed projections refuse before plan effects.
+- The admitted writer rechecks claim, inputs and current receipt, preserves
+  exact preimages, and invalidates continuity before changing the selected
+  plan. It reopens only affected rows. The old receipt cannot dispatch work.
+- An interruption after invalidation keeps dispatch unavailable and preserves
+  the transaction record. Inspect exact prior/current phases before any owner
+  recovery. No automatic retry or native effect authorization.
+
+## DG17-PINNED-STRUCTURAL-WORKFLOW
+
+- Scope and decision owner: GitHub Actions push routing for
+  [DG17 structural qualification](.github/workflows/dg17-structural.yml).
+  Only that workstream's authorized writer changes the workflow and product pin.
+- A workflow source revision and its explicit product commit/tree are
+  independent. The runner checks out the pin and refuses on identity drift
+  before tests. Completing a job supplies evidence only for that tested product.
+- Former routing accepted changes to source, tests or the runner without
+  changing the product pin. Such a push could have rerun the frozen subject
+  instead of qualifying the changed source.
+- The branch-specific push filter now requires a workflow file change.
+  Review the product pin and authorized scope before such a publication.
+  Approved runs remain tied to their original provider run and product.
+  An unknown invocation requires provider readback before another attempt.
+
+## DG17-ANDON-DISPATCH-READINESS
+
+- Scope: the full run-root check before governor dispatch. The authoritative
+  phase status and Andon rows are in the selected STATE. A validator result
+  supplies a structural guard. The governor and scheduler decide dispatch.
+- Readiness and occurrence resolution are independent. The latest applicable
+  row for the same occurrence, phase and abnormality class decides resolution.
+  Full validation reads Phase and Status together from one Current phase record.
+  Duplicate sections or fields refuse. The unclaimed legacy status-only shape
+  remains inspectable in a non-ready state.
+  Structural checks and readiness share one plain Andon log section and one
+  supported table. Decorated, duplicate and misplaced sections or tables refuse.
+  Full validation requires unique positive row IDs before resolving Andon rows.
+  Repeated occurrences can share an Occ identity across distinct row IDs.
+  Terminal closure and audited handoff consume current rows from that section.
+  Blank lines and indentation do not hide outcomes, and superseded or
+  out-of-section rows cannot supply current handoff evidence.
+  An unresolved current-phase row or phase-less interruption refuses readiness.
+  A blocked run remains inspectable and a separate numeric phase still follows
+  its normal dependency and authority checks.
+- N07 reproduced a false accept on f43dddd0. The existing run-root validation
+  suite checks current, wrong-class, phase-less, blocked, resolved and
+  independent-phase inputs. A separate original arm still needs to observe
+  the failure producer and the governor's visible-signal behavior.
+- The prospective validator bytes must join the Stop route, DG18 initializer
+  and DG16 readers before a shared freeze. Preserve all historical tuples.
+
+## DG17-PHASE-OUTPUT-ADMISSION
+
+- Scope: a governing proposed DONE record with an explicit literal-output
+  requirement in a mandatory command. [Phase protocol](skills/implementaudit/templates/PROTOCOL.md)
+  defines the expected line and capture. The existing full run-root validator
+  reads the capture through descriptor-bound custody and checks the complete line.
+- Executed proof, captured bytes and phase acceptance are distinct. A failed
+  or absent capture refuses. The governor withholds the governing phase write
+  until the proposal validates. The checker supplies no lifecycle authority.
+- M03's retained failed Smoke B discriminates the typed gate and its
+  requirement-only mutant. Legacy capture-only rows keep their earlier check.
+
+## DG17-PRE-STOP-INTERRUPT-ROUTING
+
+- The actual detector exit, caller loop and ensuing interruption are distinct.
+  [The governor](skills/implementaudit/SKILL.md) calls the read-only
+  `repo-state.sh interrupt-after-check` owner before emitting Andon.
+- A nonzero observed exit routes L1, L2, L3 or L5 to L4. Zero returns the
+  caller loop. A malformed input or missing result holds work. The route
+  grants no execution, lifecycle or publication authority.
+- The existing repo-state suite checks the four entries and refusal shapes.
+  M01/N06 use retained real detector results to discriminate removal of the
+  L2 edge and restriction to L3 only. No mutant decision was consumed.
+
+
+## DG17-5S-CHANGE-CENSUS
+
+- The 5S census reads three independently relevant snapshots: committed HEAD,
+  the staged index and the working tree, all against the declared baseline.
+  The corresponding state authorities are Git objects, the index and the
+  filesystem. The governor reviews the output before deciding whether any
+  observed artifact is in scope for cleanup. The read-only census grants no
+  cleanup or mutation authority.
+- A later layer can exactly restore baseline bytes while an earlier layer
+  still differs. Frozen b30 omitted both the masked path and staged content
+  from the normal [repo-state owner](skills/implementaudit/scripts/repo-state.sh).
+  The successor inspects earlier layers without changing files or the index.
+  The [existing repo-state suite](tests/repo-state.test.sh) covers staged and
+  committed masking, including a path with spaces, and retains run-root
+  exclusions. Requalify affected 5S consumers on the joined candidate before
+  inferring terminal T7 coverage.
+
+- The frozen V19 text check independently exposed a second gap. A raw
+  prefix filter discarded valid added content beginning with two plus signs.
+  The successor distinguishes file headers from addition lines by the
+  unified-diff hunk state. The named test preserves both prefix increment
+  and ordinary addition while excluding a later file header.
+
+- The cold successor exposed color-dependent parsing, hidden Git acquisition
+  failures and merged line boundaries between untracked files. Both census
+  commands now publish only after successful acquisition. Added-line
+  parsing uses uncolored unified hunks, then emits each untracked text
+  file's lines independently. The named controls distinguish a successful
+  empty census from an explicit failure and an unterminated input line.
+
+- The cold rename and scratch cases further require raw path membership
+  before display. Both endpoints participate independently. The added-line
+  census excludes its own physically resolved scratch subtree from
+  untracked text intake, including when TMPDIR is inside the worktree.
+
+- A visible symbolic link is path evidence. Added-lines classifies the link
+  before regular-file content intake, so unchanged referent bytes do not
+  become additions. The named control pairs a link with a regular text file.

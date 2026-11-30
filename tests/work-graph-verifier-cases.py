@@ -100,6 +100,637 @@ def capture(root, output, mode="dag", environment=None):
     return process, json.loads((output / "result.json").read_bytes())
 
 
+def canonical_task_interruption_case(root, output):
+    # V04: the product entry must issue before the actual verifier launch.
+    for name in ("work-graph-verifier-task.py", "work-graph-completion.py"):
+        shutil.copy2(ROOT / "scripts" / name, root / "scripts" / name)
+    spec = importlib.util.spec_from_file_location("verifier_task", root / "scripts/work-graph-verifier-task.py")
+    owner = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(owner)
+    (root / "scripts/verify-package.sh").write_bytes(
+        b"set -euo pipefail\nprintf 'interrupted\\n'\nkill -TERM \"$$\"\n"
+        b"bash scripts/generate-readme-diagrams.sh --check\nbash tests/sample.test.sh\n"
+        b"git diff --check\nprintf 'verify-package: ok\\n'\n"
+    )
+    tools = output.parent / "tools"
+    tools.mkdir()
+    (tools / "python").symlink_to(Path(sys.executable).resolve())
+    with mock.patch.dict(os.environ, {"PATH": str(tools) + os.pathsep + os.environ["PATH"]}):
+        record = owner.run_task("dag", output)
+        legacy_dir = output.parent / "observed-legacy"
+        legacy = owner.run_task("legacy", legacy_dir)
+        compared = output.parent / "compared-task"
+        assert owner.compare_tasks(legacy_dir, output, compared) == 0
+    relation = json.loads((compared / "raw-comparison.json").read_bytes())
+    assert relation["raw_observables_equal"] and relation["authority"] == "NONE"
+    assert legacy["result"]["exit_code"] == -15
+    assert legacy["join"]["status"] == "NONVERDICT"
+    assert all(row["status"] == "UNSETTLED" for row in legacy["nodes"])
+    for name in ("stdout.log", "stderr.log", "exit-code.txt"):
+        assert (output / "capture" / name).read_bytes() == (output.parent / "observed-legacy/capture" / name).read_bytes()
+    assert record["result"]["status"] == "INTERRUPTED"
+    assert record["result"]["exit_code"] == -15
+    assert record["result"]["dispatch_id"] == record["issue"]["dispatch_id"]
+    assert record["join"]["all_required_settled"] and record["join"]["status"] == "NONVERDICT"
+    assert record["successor"] == "BLOCKED"
+    assert record["nodes"][0]["status"] == "INTERRUPTED"
+    assert all(row["status"] == "UNSETTLED" for row in record["nodes"][1:])
+    retained = output / "task-result.json"
+    exact = retained.read_bytes()
+    try:
+        corrupted = json.loads(exact)
+        corrupted["result"]["status"] = "PASS"
+        retained.write_text(json.dumps(corrupted) + "\n")
+        try:
+            owner.compare_tasks(legacy_dir, output, output.parent / "corrupt-task")
+        except ValueError as error:
+            assert "retained capture does not match" in str(error)
+        else:
+            raise AssertionError("accepted PASS for the signed interrupted exit")
+    finally:
+        retained.write_bytes(exact)
+    try:
+        corrupted = json.loads(exact)
+        corrupted["nodes"][0]["terminal"] = 1
+        retained.write_text(json.dumps(corrupted) + "\n")
+        comparison = output.parent / "numeric-terminal"
+        with unittest.TestCase().assertRaisesRegex(ValueError, "retained capture does not match"):
+            owner.compare_tasks(legacy_dir, output, comparison)
+        assert not comparison.exists()
+    finally:
+        retained.write_bytes(exact)
+    issue_path = output / "issue.json"
+    exact_issue = issue_path.read_bytes()
+    stale_issue = dict(record["issue"], dispatch_id="a" * 64)
+    stale_result = dict(record["result"], dispatch_id=stale_issue["dispatch_id"],
+                        independence_key=stale_issue["dispatch_id"] + "-VERIFY")
+    comparison = output.parent / "stale-dispatch"
+    try:
+        issue_path.write_text(json.dumps(stale_issue) + "\n")
+        retained.write_text(json.dumps(dict(record, issue=stale_issue, result=stale_result)) + "\n")
+        try:
+            owner.compare_tasks(legacy_dir, output, comparison)
+        except ValueError as error:
+            assert "retained capture does not match" in str(error)
+        else:
+            raise AssertionError("accepted a stale dispatch absent from the completion journal")
+        assert not comparison.exists()
+    finally:
+        issue_path.write_bytes(exact_issue)
+        retained.write_bytes(exact)
+    return owner
+
+
+def canonical_task_late_writer_case(root, output, owner):
+    # V04 W2: a foreground node child that outlives its SIGTERMed registry
+    # shell must not append to a capture stream after its digest is sealed.
+    registry = root / "scripts/verify-package.sh"
+    original = registry.read_bytes()
+    registry.write_bytes(
+        b"set -euo pipefail\nprintf 'interrupted\\n'\n(sleep 0.3; kill -TERM \"$$\") &\n"
+        b"bash -c 'sleep 1.5; printf \"late\\n\"'\n"
+        b"bash scripts/generate-readme-diagrams.sh --check\nbash tests/sample.test.sh\n"
+        b"git diff --check\nprintf 'verify-package: ok\\n'\n"
+    )
+    output.parent.mkdir(parents=True, exist_ok=True)
+    tools = output.parent / "late-tools"
+    tools.mkdir()
+    (tools / "python").symlink_to(Path(sys.executable).resolve())
+    try:
+        with mock.patch.dict(os.environ, {"PATH": str(tools) + os.pathsep + os.environ["PATH"]}):
+            record = owner.run_task("dag", output)
+            legacy_dir = output.parent / "late-writer-legacy"
+            legacy = owner.run_task("legacy", legacy_dir)
+            sealed = {}
+            for directory in (output, legacy_dir):
+                for name in ("result.json", "stdout.log", "stderr.log", "exit-code.txt", "nodes.tsv"):
+                    path = directory / "capture" / name
+                    sealed[path] = path.read_bytes() if path.exists() else None
+            # Outlast the orphan's write time before rechecking sealed digests.
+            time.sleep(2.5)
+            for path, data in sealed.items():
+                assert (path.read_bytes() if path.exists() else None) == data, f"sealed capture changed: {path}"
+            qualifier = owner.load_owner("qualify-work-graph-verifier")
+            for directory in (output, legacy_dir):
+                observed = qualifier.verified_record(directory / "capture")
+                for stream in ("stdout", "stderr"):
+                    assert observed[stream + "_sha256"] == hashlib.sha256(
+                        (directory / "capture" / (stream + ".log")).read_bytes()).hexdigest()
+                assert b"late" not in (directory / "capture/stdout.log").read_bytes()
+            compared = output.parent / "late-writer-compared"
+            assert owner.compare_tasks(legacy_dir, output, compared) == 0
+    finally:
+        registry.write_bytes(original)
+    relation = json.loads((compared / "raw-comparison.json").read_bytes())
+    assert relation["raw_observables_equal"] and relation["authority"] == "NONE"
+    assert legacy["result"]["exit_code"] == -15 and legacy["join"]["status"] == "NONVERDICT"
+    assert all(row["status"] == "UNSETTLED" for row in legacy["nodes"])
+    assert record["result"]["status"] == "INTERRUPTED" and record["result"]["exit_code"] == -15
+    assert record["join"]["status"] == "NONVERDICT" and record["successor"] == "BLOCKED"
+    assert record["nodes"][0]["status"] == "INTERRUPTED"
+    assert all(row["status"] == "UNSETTLED" for row in record["nodes"][1:])
+    print("work-graph-verifier: late-writer interruption sealed a stable record")
+
+
+def version_prelude_acceptance(owner):
+    paths = (
+        "scripts/verify-package.sh", ".claude-plugin/plugin.json", ".claude-plugin/marketplace.json",
+        "skills/implementaudit/SKILL.md", "README.md", "docs/portal/site.json",
+    )
+    members = {}
+    for path in paths:
+        member = ROOT / path
+        raw = member.read_bytes()
+        members[path] = dict(kind="FILE", bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest(),
+                             mode=member.stat().st_mode & 0o7777)
+    source = {"members": members}
+    if members[paths[0]]["sha256"] not in owner.PRELUDE_REGISTRIES:
+        with unittest.TestCase().assertRaisesRegex(ValueError, "exact supported registry"):
+            owner.version_prelude_inputs(source)
+        return
+    registry = (ROOT / paths[0]).read_bytes()
+    graph = wg.compile_verifier_graph_v1(registry, wg.verifier_registered_tests_v1(registry), {})
+    expected = [
+        "skill-frontmatter", "skill-version-present", "skill-plugin-version-equal",
+        "plugin-name", "plugin-source-skills-path", "plugin-version-present", "plugin-family-version",
+        "marketplace-list-nonempty", "marketplace-source-root", "marketplace-path-absent",
+        "milestone-shape", "milestone-family", "readme-claim-present", "each-readme-claim-matches",
+    ]
+    issued = {"dispatch_id": "a" * 64}
+    inputs = owner.version_prelude_inputs(source)
+    for status, outcome in (("PASS", "PASS"), ("FAIL", "UNVERIFIED"), ("UNSETTLED", "UNVERIFIED"),
+                            ("INTERRUPTED", "UNVERIFIED")):
+        observed = {"nodes": [{"node": "PRELUDE", "status": status}]}
+        rows = owner.version_prelude_rows(inputs, graph, observed, issued)
+        assert [row["id"] for row in rows] == expected
+        assert all(row["node"] == "PRELUDE" and row["dispatch_id"] == issued["dispatch_id"]
+                   and row["outcome"] == outcome for row in rows)
+        assert rows[0]["inputs"]["skills/implementaudit/SKILL.md"]["sha256"] == members[paths[3]]["sha256"]
+    drift = copy.deepcopy(graph)
+    drift["nodes"][0]["source"] += "\n"
+    with unittest.TestCase().assertRaisesRegex(ValueError, "version prelude"):
+        owner.version_prelude_rows(inputs, drift, observed, issued)
+    observed = {"nodes": [{"node": "PRELUDE", "status": "PASS"}]}
+    rows = owner.required_file_rows(source, graph, observed, issued)
+    assert len(rows) == len({row["id"] for row in rows}) == 380
+    assert rows[0]["id"] == "required-file:AGENTS.md" and rows[0]["outcome"] == "UNVERIFIED"
+    readme = next(row for row in rows if row["id"] == "required-file:README.md")
+    assert readme["outcome"] == "PASS" and readme["inputs"]["README.md"]["sha256"] == members["README.md"]["sha256"]
+    installer = next(row for row in rows if row["id"] == "required-file:scripts/install-plugin-from-release.sh")
+    assert len(installer["source_lines"]) == 2
+    assert sum(len(row["source_lines"]) for row in rows) == 381
+
+
+
+def all_obligation_acceptance(owner):
+    # V02: v4 maps every registry obligation exactly once, preserves non-PASS node results,
+    # binds the inputs guards actually read, and reports completeness apart from settlement.
+    registry = (ROOT / "scripts/verify-package.sh").read_bytes()
+    graph = wg.compile_verifier_graph_v1(registry, wg.verifier_registered_tests_v1(registry), {})
+    members = {}
+    for directory, subdirectories, files in os.walk(ROOT):
+        subdirectories[:] = [name for name in subdirectories if name != ".git"]
+        for name in files:
+            path = Path(directory) / name
+            if path.is_symlink() or not path.is_file():
+                continue
+            raw = path.read_bytes()
+            members[path.relative_to(ROOT).as_posix()] = dict(
+                kind="FILE", bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest(), mode=path.stat().st_mode & 0o7777)
+    source = {"members": members}
+    issued = {"dispatch_id": "b" * 64, "input_digest": "c" * 64, "graph_digest": "d" * 64}
+    names = [row["id"] for row in graph["nodes"]]
+    checker_id = "COMMAND:scripts/check-validation-registry.sh:0"
+    dag, legacy = ["bash", "scripts/run-work-graph-verifier.sh"], ["bash", "scripts/verify-package.sh"]
+    settled = {"all_required_settled": True, "missing": [], "status": "SATISFIED_AT_DECLARED_RESULT_CONTRACT",
+               "required": ["VERIFY"]}
+    failed = dict(settled, status="FAIL")
+    test = unittest.TestCase()
+    if graph["registry_sha256"] != owner.ALL_OBLIGATION_REGISTRY:
+        observed = {"command": dag, "nodes": [{"node": name, "status": "PASS"} for name in names]}
+        with test.assertRaisesRegex(ValueError, "exact supported registry"):
+            owner.all_obligation_rows(source, graph, observed, issued, [], {})
+        return
+    checker = {"inputs": {path: members[path] for path in
+                          ("scripts/check-validation-registry.sh", "scripts/verify-package.sh",
+                           ".github/workflows/validate.yml")},
+               "registered_roster": {"entries": {}}, "fixed_image_rule_applies": True}
+    passed = ["PASS"] * len(names)
+
+    interpreter = Path(sys.executable).resolve()
+    environment = {"child_python_resolution": {"external_fallback_argv": ["python3"]},
+                   "executables": {"python3": {"available": True, "resolved_path": str(interpreter), "mode": 0o755,
+                                               "bytes": interpreter.stat().st_size, "sha256": "a" * 64}}}
+
+    def derive(statuses, status, join, successor, command=dag, mapping=graph, existing=None, source=source,
+               populations=None, environment=environment):
+        observed = {"command": command, "nodes": [{"node": n, "status": s} for n, s in zip(names, statuses)],
+                    "environment": environment}
+        if existing is None:
+            existing = (owner.required_file_rows(source, mapping, observed, issued)
+                        + owner.version_prelude_rows(owner.version_prelude_inputs(source), mapping, observed, issued)
+                        + owner.property_rows(checker, mapping, observed, issued))
+        result = {"status": status, "exit_code": {"PASS": 0, "FAIL": 1}.get(status, -15), "evidence_digest": "f" * 64}
+        rows = owner.all_obligation_rows(source, mapping, observed, issued, existing,
+                                         {"join": join, "result": result, "successor": successor}, populations)
+        return existing, rows
+
+    def count(rows, key):
+        tally = {}
+        for row in rows:
+            tally[row[key]] = tally.get(row[key], 0) + 1
+        return tally
+
+    fields = {"id", "outcome", "dispatch_id", "node", "inputs", "requires", "environment_digest",
+              "writer_resource_constraint", "normalization", "evidence", "invalidators", "observation",
+              "observed_node_status", "source_lines"}
+    existing, rows = derive(passed, "PASS", settled, "READY")
+    every = existing + rows
+    by_id = {row["id"]: row for row in every}
+    assert len(existing) == 399 and len(rows) == 300 and len(by_id) == len(every) == 699
+    assert {row["node"] for row in every} == set(names) | {"SETTLE"} and len(names) == 119
+    assert all(fields <= set(row) and row["dispatch_id"] == issued["dispatch_id"] for row in rows)
+    assert count(rows, "obligation_kind") == {
+        "LOOP_EXPANDED_GUARD": 126, "INLINE_GUARD": 41, "ABSENCE_SCAN": 2, "INLINE_PYTHON_GUARD": 1,
+        "SET_E_COMMAND": 4, "INTERPRETER_SELECTION": 2, "ARGUMENT_GUARD": 1, "ARGUMENT_MODE": 2,
+        "CONDITIONAL_COMMANDS": 1, "TEST_NODE_EXIT": 91, "CHECK_NODE_EXIT": 24, "FINAL_CHECK_EXIT": 1,
+        "TERMINAL_REPORT": 1, "COMPOSITE_NODE_EXIT": 2, "JOIN_SEMANTICS": 1}
+    exits = [row for row in rows if row["id"].startswith("node-exit:")]
+    assert len(exits) == 117 and not {row["node"] for row in exits} & {"PRELUDE", checker_id}
+    assert all(row["outcome"] in ("PASS", "INAPPLICABLE_NO_ARGUMENTS_SUPPLIED") for row in every)
+    assert by_id["terminal:settle-join"]["outcome"] == "PASS"
+    # Composite resolvability: every member row names its composite observation and observed exit.
+    for node in ("PRELUDE", checker_id):
+        observation = by_id["composite-observation:" + node]
+        assert observation["outcome"] == "PASS" and observation["obligation_kind"] == "COMPOSITE_NODE_EXIT"
+        assert set(observation["members"]) == {row["id"] for row in every if row["node"] == node} - {observation["id"]}
+        assert all(row["composite"] == {"observation": observation["id"], "observed_exit": "PASS"}
+                   for row in rows if row["node"] == node and row is not observation)
+    # Inputs actually read: single-file greps bind the file; recursive directory scans carry an explicit unbound scope.
+    matrix = "skills/implementaudit/references/audit-category-matrix.md"
+    assert by_id["documented-claim:L663"]["inputs"][matrix] == members[matrix]
+    assert by_id["documented-claim:L663"]["read_scope"]["status"] == "UNVERIFIED_READ_POPULATION_MISSING_READ_POPULATION"
+    assert by_id["child-report-section:fixtures/child-agents/read-only-contract-auditor.md:Verdict:"][
+        "read_scope"]["status"] == "BOUND_FILES"
+    assert by_id["documented-claim:L592"]["read_scope"]["paths"] == ["skills", "README.md", "AGENTS.md"]
+    assert by_id["documented-claim:L592"]["inputs"]["README.md"] == members["README.md"]
+    for ident in ("absent-root-behavior-source-direction", "absent-nonstandard-child-agent-filename"):
+        assert by_id[ident]["read_scope"]["status"] == "UNVERIFIED_READ_POPULATION_MISSING_READ_POPULATION"
+        assert by_id[ident]["read_scope"]["paths"] == ["."]
+    report = "fixtures/child-agents/read-only-contract-auditor.md"
+    assert by_id[f"child-report-section:{report}:Verdict:"]["inputs"][report] == members[report]
+    unbound = [row for row in rows if row.get("read_scope", {}).get("status", "").startswith("UNVERIFIED")]
+    completeness = owner.property_completeness(every)
+    assert completeness["verdict"] == "INCOMPLETE_UNVERIFIED_READ_SCOPE" and completeness["not_accepted_rows"] == 0
+    assert completeness["unverified_read_scope_rows"] == len(unbound) > 0 and completeness["inapplicable_rows"] == 3
+    bound_only = [row for row in every if row not in unbound]
+    assert owner.property_completeness(bound_only)["verdict"] == "COMPLETE"
+    # Missing read input: the row is UNVERIFIED, settlement is unchanged, completeness is not COMPLETE.
+    absent = {"members": {path: member for path, member in members.items() if path != "AGENTS.md"}}
+    existing, rows = derive(passed, "PASS", settled, "READY", source=absent)
+    gaps = {row["id"]: row for row in existing + rows if row["outcome"] == "UNVERIFIED"}
+    assert "required-file:AGENTS.md" in gaps and gaps["documented-claim:L602"]["missing_inputs"] == ["AGENTS.md"]
+    assert all("AGENTS.md" in row.get("missing_inputs", ["AGENTS.md"]) for row in gaps.values())
+    assert rows[-1]["outcome"] == "PASS"
+    assert owner.property_completeness(existing + rows)["verdict"] == "INCOMPLETE_UNVERIFIED_ROWS"
+
+    # Read populations observed in the checkout before and after the occurrence establish every
+    # required scope: recursive greps, the existence test and the Git index query.
+    scopes = owner.required_read_scopes(graph["nodes"][0]["source"])
+    assert {descriptor["kind"] for descriptor in scopes.values()} == {"GREP_TREE", "EXISTENCE", "GIT_INDEX_QUERY"}
+
+    def populations(before, after, scopes=scopes):
+        raw = wg.canonical_json_v1(owner.read_population_evidence(scopes, before, after)) + b"\n"
+        evidence = json.loads(raw)
+        return {"summary": owner.summarize_read_populations(evidence, hashlib.sha256(raw).hexdigest()),
+                "evidence": evidence}
+
+    observed_before = owner.observe_read_populations(ROOT, scopes)
+    established = populations(observed_before, owner.observe_read_populations(ROOT, scopes))
+    assert {item["status"] for item in established["summary"]["scopes"].values()} == {"ESTABLISHED"}
+    existing, rows = derive(passed, "PASS", settled, "READY", populations=established)
+    by_id = {row["id"]: row for row in existing + rows}
+    assert by_id["documented-claim:L663"]["read_scope"]["status"] == "ESTABLISHED_BOUNDED_POPULATION"
+    assert by_id["absent-root-behavior-source-direction"]["read_scope"]["population_digest"] == \
+        established["summary"]["scopes"][by_id["absent-root-behavior-source-direction"]["read_scope"]["scope"]]["digest"]
+    assert by_id["root-implementaudit-md-absent"]["inputs"]["IMPLEMENTAUDIT.md"]["kind"] == "ABSENT"
+    assert by_id["python-interpreter-available"]["read_scope"]["selected_argv"] == ["python3"]
+    verdict = owner.property_completeness(existing + rows, established["summary"])
+    assert verdict["verdict"] == "COMPLETE" and verdict["unestablished_scopes"] == [], verdict
+    # Missing or unrecognized required scopes, and an unresolved interpreter, fail completeness.
+    dropped = sorted(scopes)[0]
+    partial = copy.deepcopy(established)
+    del partial["summary"]["scopes"][dropped]
+    existing, rows = derive(passed, "PASS", settled, "READY", populations=partial)
+    verdict = owner.property_completeness(existing + rows, partial["summary"])
+    assert verdict["verdict"] == "INCOMPLETE_UNVERIFIED_READ_SCOPE" and verdict["unestablished_scopes"] == [dropped]
+    foreign = copy.deepcopy(established)
+    foreign["summary"]["scopes"]["grep-tree:" + "0" * 16] = {"status": "ESTABLISHED", "digest": "0" * 64,
+                                                            "entry_count": 0}
+    existing, rows = derive(passed, "PASS", settled, "READY", populations=foreign)
+    verdict = owner.property_completeness(existing + rows, foreign["summary"])
+    assert verdict["verdict"] == "INCOMPLETE_UNRECOGNIZED_READ_SCOPE"
+    assert verdict["unrecognized_scopes"] == ["grep-tree:" + "0" * 16]
+    tampered = copy.deepcopy(established["evidence"])
+    tampered["scopes"][dropped]["descriptor"]["paths"] = ["elsewhere"]
+    assert owner.summarize_read_populations(tampered, "0" * 64)["scopes"][dropped]["status"] == "UNRECOGNIZED_SCOPE"
+    existing, rows = derive(passed, "PASS", settled, "READY", populations=established, environment={})
+    interpreter_row = next(row for row in rows if row["id"] == "python-interpreter-available")
+    assert interpreter_row["outcome"] == "UNVERIFIED" and interpreter_row["read_scope"]["status"].startswith("UNVERIFIED")
+    # Git-declared members alone miss AGENTS.md; the observed population supplies the actually read file.
+    existing, rows = derive(passed, "PASS", settled, "READY", source=absent, populations=established)
+    by_id = {row["id"]: row for row in existing + rows}
+    assert by_id["documented-claim:L602"]["outcome"] == "PASS"
+    assert by_id["documented-claim:L602"]["inputs"]["AGENTS.md"]["acquired_by"] == "READ_POPULATION"
+    assert by_id["documented-claim:L602"]["inputs"]["AGENTS.md"]["sha256"] == members["AGENTS.md"]["sha256"]
+    assert by_id["required-file:AGENTS.md"]["outcome"] == "UNVERIFIED"  # the v3 rule is unchanged
+    # Bound exceeded and drift across the occurrence leave the affected scopes incomplete.
+    exceeded = populations(owner.observe_read_populations(ROOT, scopes, max_entries=4), observed_before)
+    over = sorted(scope for scope, item in exceeded["summary"]["scopes"].items() if item["status"] == "EXCEEDED_BOUND")
+    assert over and all(observed_before[scope]["entry_count"] > 4 for scope in over)
+    existing, rows = derive(passed, "PASS", settled, "READY", populations=exceeded)
+    verdict = owner.property_completeness(existing + rows, exceeded["summary"])
+    assert verdict["verdict"] == "INCOMPLETE_UNVERIFIED_READ_SCOPE" and verdict["unestablished_scopes"] == over
+    # Drift is a consistent after-bookend whose rederived population differs from the before-bookend.
+    hashed = next(scope for scope in sorted(scopes)
+                  if any("sha256" in item for item in observed_before[scope]["entries"]))
+    drifted_after = copy.deepcopy(observed_before)
+    changed = next(item for item in drifted_after[hashed]["entries"] if "sha256" in item)
+    changed["sha256"] = "0" * 64
+    drifted_after[hashed]["digest"] = owner._digest([scopes[hashed], drifted_after[hashed]["entries"]])
+    drift = populations(observed_before, drifted_after)
+    assert drift["summary"]["scopes"][hashed]["status"] == "DRIFT_DURING_OCCURRENCE"
+    existing, rows = derive(passed, "PASS", settled, "READY", populations=drift)
+    assert owner.property_completeness(existing + rows, drift["summary"])["unestablished_scopes"] == [hashed]
+    # Each bounded bookend is accepted only when its structure, digest, count and byte accounting
+    # rederive from its own entries; a stale inner digest or count never reaches ESTABLISHED.
+    def bookend_status(side, edit):
+        evidence = copy.deepcopy(established["evidence"])
+        edit(evidence["scopes"][hashed][side])
+        raw = wg.canonical_json_v1(evidence) + b"\n"
+        return owner.summarize_read_populations(json.loads(raw), hashlib.sha256(raw).hexdigest())
+
+    def stale_entry(bookend):
+        next(item for item in bookend["entries"] if "sha256" in item)["sha256"] = "0" * 64
+
+    def stale_both(evidence_scope):
+        for side in ("before", "after"):
+            stale_entry(evidence_scope[side])
+
+    def entry_count(bookend):
+        bookend["entry_count"] += 1
+
+    def byte_total(bookend):
+        bookend["bytes"] += 1
+
+    def dropped_entry(bookend):
+        bookend["entries"].pop()
+
+    def malformed_entry(bookend):
+        bookend["entries"][0] = {"path": bookend["entries"][0]["path"]}
+
+    def unbounded_with_entries(bookend):
+        bookend["status"] = "EXCEEDED_BOUND"
+
+    def array_status(bookend):
+        bookend["status"] = ["BOUNDED"]
+
+    def object_status(bookend):
+        bookend["status"] = {"status": "BOUNDED"}
+
+    for side in ("before", "after"):
+        for edit in (stale_entry, entry_count, byte_total, dropped_entry, malformed_entry, unbounded_with_entries,
+                     array_status, object_status):
+            summary = bookend_status(side, edit)
+            assert summary["scopes"][hashed] == {"status": "INCONSISTENT_BOOKEND", "digest": None,
+                                                 "entry_count": None}, (side, edit.__name__, summary["scopes"][hashed])
+            assert {item["status"] for scope, item in summary["scopes"].items() if scope != hashed} == {"ESTABLISHED"}
+            existing, rows = derive(passed, "PASS", settled, "READY",
+                                    populations={"summary": summary, "evidence": established["evidence"]})
+            verdict = owner.property_completeness(existing + rows, summary)
+            assert verdict["verdict"] != "COMPLETE" and verdict["unestablished_scopes"] == [hashed], verdict
+    # A supported stop on both bookends keeps its own status; the same stop with a JSON array or object
+    # status is an inconsistent bookend, never a TypeError.
+    def stopped(evidence_scope, status):
+        for side in ("before", "after"):
+            evidence_scope[side] = {"status": status, "entries": [], "entry_count": None, "bytes": None, "digest": None}
+
+    supported = copy.deepcopy(established["evidence"])
+    stopped(supported["scopes"][hashed], "EXCEEDED_BOUND")
+    assert owner.summarize_read_populations(supported, "0" * 64)["scopes"][hashed]["status"] == "EXCEEDED_BOUND"
+    for status in (["EXCEEDED_BOUND"], {"status": "EXCEEDED_BOUND"}):
+        malformed = copy.deepcopy(established["evidence"])
+        stopped(malformed["scopes"][hashed], status)
+        assert owner.summarize_read_populations(malformed, "0" * 64)["scopes"][hashed]["status"] == \
+            "INCONSISTENT_BOOKEND", status
+    # Malformed scope items and descriptors are classified, never raised; a malformed top level is refused.
+    for shape, expected in ((lambda item: ["not", "an", "object"], "INCONSISTENT_BOOKEND"),
+                            (lambda item: {k: v for k, v in item.items() if k != "after"}, "INCONSISTENT_BOOKEND"),
+                            (lambda item: dict(item, descriptor=[item["descriptor"]]), "UNRECOGNIZED_SCOPE"),
+                            (lambda item: dict(item, descriptor=dict(item["descriptor"], kind=7)), "UNRECOGNIZED_SCOPE")):
+        malformed = copy.deepcopy(established["evidence"])
+        malformed["scopes"][hashed] = shape(malformed["scopes"][hashed])
+        summary = owner.summarize_read_populations(malformed, "0" * 64)
+        assert summary["scopes"][hashed] == {"status": expected, "digest": None, "entry_count": None}, expected
+        assert {item["status"] for scope, item in summary["scopes"].items() if scope != hashed} == {"ESTABLISHED"}
+    for top in ([established["evidence"]], dict(established["evidence"], scopes=[])):
+        with unittest.TestCase().assertRaisesRegex(ValueError, "read-population evidence"):
+            owner.summarize_read_populations(top, "0" * 64)
+    stale = copy.deepcopy(established["evidence"])
+    stale_both(stale["scopes"][hashed])
+    assert owner.summarize_read_populations(stale, "0" * 64)["scopes"][hashed]["status"] == "INCONSISTENT_BOOKEND"
+    limits = copy.deepcopy(established["evidence"])
+    limits["limits"]["max_entries"] += 1
+    assert {item["status"] for item in owner.summarize_read_populations(limits, "0" * 64)["scopes"].values()} == {
+        "INCONSISTENT_BOOKEND"}
+    clean = copy.deepcopy(established["evidence"])
+    assert owner.summarize_read_populations(clean, "0" * 64)["scopes"] == established["summary"]["scopes"]
+    # Population semantics on a small checkout: ignored and untracked files the grep reads are included,
+    # -R follows links inside the checkout, links resolving outside are refused, drift is observed.
+    with tempfile.TemporaryDirectory(dir=os.environ.get("TMPDIR")) as temporary:
+        checkout = Path(temporary) / "checkout"
+        (checkout / "skills/ignored").mkdir(parents=True)
+        (checkout / "skills/a.md").write_text("tracked\n")
+        (checkout / "skills/ignored/b.md").write_text("ignored\n")
+        (checkout / "skills/untracked.md").write_text("untracked\n")
+        (checkout / ".gitignore").write_text("skills/ignored/\n")
+        (checkout / "top.sh").write_text("exit 0\n")
+        (checkout / "skills/link.md").symlink_to("../top.sh")
+        run_command(["git", "init", "-q", str(checkout)], check=True)
+        run_command(["git", "add", ".gitignore", "skills/a.md", "top.sh"], cwd=checkout, check=True)
+        tracked = run_command(["git", "ls-files"], cwd=checkout, capture_output=True, check=True).stdout.decode()
+        assert "skills/ignored/b.md" not in tracked and "skills/untracked.md" not in tracked
+        tree = owner._grep_reads('grep -R "x" -n skills >/dev/null || fail "y"')
+        observed = owner.observe_read_population(checkout, tree)
+        paths = {item["path"]: item["kind"] for item in observed["entries"]}
+        assert observed["status"] == "BOUNDED" and paths == {
+            "skills/a.md": "FILE", "skills/ignored/b.md": "FILE", "skills/untracked.md": "FILE",
+            "skills/link.md": "SYMLINK_FILE"}
+        unfollowed = dict(tree, dereference=False)
+        assert "skills/link.md" not in {item["path"] for item in owner.observe_read_population(checkout, unfollowed)["entries"]}
+        excluded = owner._grep_reads('grep -R "x" --exclude-dir=ignored --exclude=a.md -n skills || fail "y"')
+        assert {item["path"] for item in owner.observe_read_population(checkout, excluded)["entries"]} == {
+            "skills/untracked.md", "skills/link.md"}
+        index = owner.observe_read_population(checkout, {"kind": "GIT_INDEX_QUERY", "argv": ["git", "ls-files", "*.sh"],
+                                                         "worktree_read": "IS_FILE_THEN_READ_BYTES_FOLLOWING_SYMLINKS"})
+        assert [item["path"] for item in index["entries"]] == ["top.sh"] and index["entries"][0]["blob"]
+        missing = owner.observe_read_population(checkout, dict(tree, paths=["skills", "absent.md"]))
+        assert missing["entries"][-1] == {"path": "absent.md", "kind": "MISSING"}
+        (checkout / "skills/untracked.md").write_text("changed\n")
+        assert owner.observe_read_population(checkout, tree)["digest"] != observed["digest"]
+        (checkout / "skills/escape.md").symlink_to(Path(temporary) / "outside.md")
+        (Path(temporary) / "outside.md").write_text("outside\n")
+        assert owner.observe_read_population(checkout, tree)["status"] == "OUTSIDE_CHECKOUT"
+        assert owner.observe_read_population(checkout, {"kind": "UNKNOWN"})["status"] == "UNRECOGNIZED_SCOPE"
+
+    # Namespace-style failure: prelude PASS, node 27 FAIL, every later node UNSETTLED.
+    statuses = ["PASS"] * 27 + ["FAIL"] + ["UNSETTLED"] * (len(names) - 28)
+    existing, rows = derive(statuses, "FAIL", failed, "BLOCKED")
+    by_id = {row["id"]: row for row in rows}
+    exits = {row["node"]: row for row in rows if row["id"].startswith("node-exit:")}
+    assert exits[names[27]]["outcome"] == "FAIL" and exits[names[27]]["observed_node_status"] == "FAIL"
+    assert all(exits[name]["outcome"] == "UNVERIFIED" and exits[name]["observed_node_status"] == "UNSETTLED"
+               for name in names[28:] if name in exits)
+    assert all(exits[name]["outcome"] == "PASS" for name in names[1:27] if name in exits)
+    assert not [row for row in rows if row["outcome"] == "PASS" and row["observed_node_status"] != "PASS"]
+    join = by_id["terminal:settle-join"]
+    assert join["outcome"] == "FAIL" and join["task_exit_code"] == 1 and join["successor"] == "BLOCKED"
+    assert owner.property_completeness(existing + rows)["verdict"] == "INCOMPLETE_FAILED_ROWS"
+    # A failed or interrupted composite keeps its own exit; unobserved members stay UNVERIFIED.
+    for status in ("FAIL", "INTERRUPTED"):
+        _, rows = derive([status] + ["UNSETTLED"] * (len(names) - 1), status, failed, "BLOCKED")
+        by_id = {row["id"]: row for row in rows}
+        assert by_id["composite-observation:PRELUDE"]["outcome"] == status
+        assert by_id["terminal:settle-join"]["outcome"] == status
+        assert all(row["outcome"] in ("UNVERIFIED", "INAPPLICABLE_NO_ARGUMENTS_SUPPLIED")
+                   and row["composite"]["observed_exit"] == status
+                   for row in rows if row["node"] == "PRELUDE" and "composite" in row)
+        assert "PASS" not in {row["outcome"] for row in rows}
+    # Legacy records settle no node: no row may pass, even for a passing process.
+    existing, rows = derive(["UNSETTLED"] * len(names), "PASS", settled, "READY", command=legacy)
+    assert "PASS" not in {row["outcome"] for row in existing + rows}
+    assert {row["outcome"] for row in rows if row["id"].startswith(("node-exit:", "composite-observation:"))} == {"UNVERIFIED"}
+
+    # Duplicates, incomplete classification and unsupported inputs are refused, not partially emitted.
+    base, _ = derive(passed, "PASS", settled, "READY")
+    with test.assertRaisesRegex(ValueError, "duplicated"):
+        derive(passed, "PASS", settled, "READY", existing=base + base[-1:])
+    with test.assertRaisesRegex(ValueError, "duplicate an obligation"):
+        derive(passed, "PASS", settled, "READY", existing=base + [dict(base[-1], id="node-exit:" + names[-1])])
+    overlap = owner.PRELUDE_OBLIGATIONS + (("overlap", (42,), "INLINE_GUARD", "NODE", ()),)
+    with mock.patch.object(owner, "PRELUDE_OBLIGATIONS", overlap), test.assertRaisesRegex(ValueError, "classified twice"):
+        derive(passed, "PASS", settled, "READY")
+    with mock.patch.object(owner, "PRELUDE_OBLIGATIONS", owner.PRELUDE_OBLIGATIONS[1:]), \
+            test.assertRaisesRegex(ValueError, "every prelude line exactly once"):
+        derive(passed, "PASS", settled, "READY")
+    with test.assertRaisesRegex(ValueError, "canonical route without registry arguments"):
+        derive(passed, "PASS", settled, "READY", command=legacy + ["--release-identity"])
+    unsupported = copy.deepcopy(graph)
+    unsupported["registry_sha256"] = "e" * 64
+    with test.assertRaisesRegex(ValueError, "exact supported registry"):
+        derive(passed, "PASS", settled, "READY", mapping=unsupported, existing=base)
+    drifted = copy.deepcopy(graph)
+    drifted["nodes"][0]["source"] = drifted["nodes"][0]["source"].replace("for marker in", "for  marker in")
+    with test.assertRaisesRegex(ValueError, "version prelude"):
+        derive(passed, "PASS", settled, "READY", mapping=drifted, existing=base)
+    with test.assertRaisesRegex(ValueError, "cover the mapping nodes"):
+        derive(passed[:-1], "PASS", settled, "READY", existing=base)
+    with test.assertRaisesRegex(ValueError, "unsupported grep guard"):
+        owner._grep_reads('grep -R "x" -n "$dir" >/dev/null || fail "x"')
+    assert owner.TASK_RECORD_SCOPES[3] == (
+        "implementaudit.canonical-verifier-task.v3", "REGISTRY_CHECKER_AND_PRELUDE_VERSION_AND_FILES")
+    assert owner.TASK_RECORD_SCOPES[4] == (
+        "implementaudit.canonical-verifier-task.v4", "REGISTRY_ALL_NODES_AND_PRELUDE_OBLIGATIONS")
+
+
+def canonical_task_acceptance(directory):
+    root = directory / "candidate"
+    for name in ("scripts/qualify-work-graph-verifier.py", "scripts/run-work-graph-verifier.sh",
+                 "skills/implementaudit/scripts/compile-work-graph.py"):
+        target = root / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(ROOT / name, target)
+    (root / "tests").mkdir()
+    (root / "tests/sample.test.sh").write_text("exit 0\n")
+    (root / "scripts/generate-readme-diagrams.sh").write_text("exit 0\n")
+    run_command(["git", "init", "-q", str(root)], check=True)
+    (root / "README.md").write_text("Canonical verifier acceptance fixture\n")
+    run_command(["git", "add", "."], cwd=root, check=True)
+    run_command(["git", "-c", "user.name=Fixture", "-c", "user.email=fixture@localhost",
+                 "commit", "-qm", "test input"], cwd=root, check=True)
+    owner = canonical_task_interruption_case(root, directory / "observed-task")
+    canonical_task_late_writer_case(root, directory / "late-writer" / "observed-task", owner)
+    version_prelude_acceptance(owner)
+    all_obligation_acceptance(owner)
+    refused = directory / "unsupported-version-prelude"
+    with unittest.TestCase().assertRaisesRegex(ValueError, "version prelude"):
+        owner.run_task("dag", refused, include_version_prelude=True)
+    assert not refused.exists()
+    with unittest.TestCase().assertRaisesRegex(ValueError, "requires version-prelude and required-file"):
+        owner.run_task("dag", refused, include_all_obligations=True)
+    with unittest.TestCase().assertRaisesRegex(ValueError, "version prelude"):
+        owner.run_task("dag", refused, include_version_prelude=True, include_required_files=True,
+                       include_all_obligations=True)
+    assert not refused.exists()
+    # V02: the actual passed canonical checker node owns its ordered property rows.
+    shutil.copy2(ROOT / "scripts/check-validation-registry.sh", root / "scripts/check-validation-registry.sh")
+    workflow = root / ".github/workflows/validate.yml"
+    workflow.parent.mkdir(parents=True)
+    workflow.write_text("jobs:\n  package:\n    runs-on: ubuntu-24.04\n    steps:\n      - run: bash scripts/verify-package.sh\n")
+    (root / "scripts/verify-package.sh").write_text(
+        "set -euo pipefail\nbash scripts/generate-readme-diagrams.sh --check\n"
+        "bash scripts/check-validation-registry.sh\nbash tests/sample.test.sh\n"
+        "git diff --check\nprintf 'verify-package: ok\\n'\n"
+    )
+    with mock.patch.dict(os.environ, {"PATH": str(directory / "tools") + os.pathsep + os.environ["PATH"]}):
+        record = owner.run_task("dag", directory / "observed-properties")
+    assert record["result"]["status"] == "PASS"
+    properties = record["properties"]
+    assert [row["id"] for row in properties] == [
+        "registry_nonempty", "fixed_python_runner_image", "registry_once",
+        "canonical_route_exactly_once", "no_direct_ci_test_dispatch",
+    ]
+    assert properties[1]["outcome"] == "INAPPLICABLE"
+    assert all(row["outcome"] == "PASS" for row in properties if row["id"] != "fixed_python_runner_image")
+    assert all(row["dispatch_id"] == record["issue"]["dispatch_id"] for row in properties)
+
+    legacy_dir = directory / "legacy-properties"
+    dag_dir = directory / "observed-properties"
+    with mock.patch.dict(os.environ, {"PATH": str(directory / "tools") + os.pathsep + os.environ["PATH"]}):
+        owner.run_task("legacy", legacy_dir)
+    retained = dag_dir / "task-result.json"
+    exact = retained.read_bytes()
+    invalid_properties = {
+        "missing": properties[:-1],
+        "duplicate": properties + properties[-1:],
+        "unknown": properties[:-1] + [dict(properties[-1], id="unknown")],
+        "reordered": list(reversed(properties)),
+        "stale": [dict(properties[0], dispatch_id="stale")] + properties[1:],
+        "falsely-settled": properties[:1] + [dict(properties[1], outcome="PASS")] + properties[2:],
+    }
+    try:
+        for case, rows in invalid_properties.items():
+            retained.write_text(json.dumps(dict(record, properties=rows)) + "\n")
+            comparison = directory / (case + "-property")
+            try:
+                owner.compare_tasks(legacy_dir, dag_dir, comparison)
+            except ValueError as error:
+                assert "retained capture does not match" in str(error)
+            else:
+                raise AssertionError(f"accepted {case} canonical checker properties")
+            assert not comparison.exists()
+    finally:
+        retained.write_bytes(exact)
+    assert owner.compare_tasks(legacy_dir, dag_dir, directory / "exact-properties") == 0
+
+
+    workflow.write_text(workflow.read_text() + "      - run: bash scripts/verify-package.sh\n")
+    with mock.patch.dict(os.environ, {"PATH": str(directory / "tools") + os.pathsep + os.environ["PATH"]}):
+        failed = owner.run_task("dag", directory / "refused-properties")
+    assert failed["result"]["status"] == "FAIL" and failed["successor"] == "BLOCKED"
+    assert all(row["outcome"] == "UNVERIFIED" for row in failed["properties"])
+
+
 def portal_receiving_cases(directory, captured, *, disposable=False):
     """Reseal malformed declarations from an intact real portal capture.
 
@@ -966,10 +1597,12 @@ def dist_existing_consumer_cases(directory):
     # Recover the exact existing first guard's argv. Keeping its patterns in
     # the original registry also avoids turning this fixture into a guard hit.
     lines = (ROOT / "scripts/verify-package.sh").read_text().splitlines()
-    start = next(i for i, line in enumerate(lines) if line.startswith("if grep -R -n -I"))
-    end = next(i for i in range(start, len(lines)) if lines[i].startswith("  . >"))
-    argv = shlex.split(" ".join(line.rstrip("\\").strip() for line in lines[start:end]))[1:] + ["."]
-    assert argv[0] == "grep" and argv.count("-e") == 5
+    start = next(i for i, line in enumerate(lines) if line.startswith('require_absent_matches "'))
+    end = next(i for i in range(start, len(lines)) if lines[i] == "  .")
+    call = shlex.split(" ".join(line.rstrip("\\").strip() for line in lines[start:end + 1]))
+    assert call[0] == "require_absent_matches"
+    argv = ["grep", *call[2:]]
+    assert argv[1:5] == ["-R", "-n", "-I", "--exclude-dir=.git"] and argv.count("-e") == 5 and argv[-1] == "."
     first_pattern = argv[argv.index("-e") + 1]
     for label, data, expected in (("benign", b"benign extra material\n", 1),
                                   ("forbidden", first_pattern.encode() + b"\n", 0)):
@@ -1456,6 +2089,19 @@ def selective_policy(current):
     reject(lambda: wg.compile_verifier_reuse_v1(drift_graph, drift, acquired, issued), "invocation")
 
 
+def constructed_observer_runtime():
+    """Valid finite ELF shape for observer-only controls; never executed."""
+    import struct
+    interpreter = b"/lib64/ld-linux-x86-64.so.2\0"
+    header = b"\x7fELF\x02\x01\x01" + b"\0" * 9
+    header += struct.pack("<HHIQQQIHHHHHH", 3, 62, 1, 0, 64, 0, 0, 64, 56, 1, 0, 0, 0)
+    program = struct.pack("<IIQQQQQQ", 3, 4, 120, 0, 0, len(interpreter), len(interpreter), 1)
+    files = {name: (header + program + interpreter, 0o555)
+             for name in ("/usr/bin/bash", "/usr/bin/dirname", "/usr/bin/python3.12")}
+    files["/lib64/ld-linux-x86-64.so.2"] = (b"constructed observer loader; never executed", 0o555)
+    return files
+
+
 def scoped_root_identity_cases(directory):
     """Real legacy binding/compiler with explicit constructed acquisition inputs.
 
@@ -1510,7 +2156,7 @@ def scoped_root_identity_cases(directory):
     if q.platform.system() != "Linux" or q.resource is None:
         return dict(scope="CONSTRUCTED_LEGACY_ROOT_IDENTITY", execution="UNSUPPORTED_LINUX_PROFILE")
     with mock.patch.object(session, "_source_state", return_value=(state, contents)), \
-         mock.patch.object(session, "_runtime", return_value={}), \
+         mock.patch.object(session, "_runtime", side_effect=constructed_observer_runtime), \
          mock.patch.object(session, "_regular", side_effect=constructed_regular), \
          mock.patch.object(Path, "stat", root_stat), mock.patch.object(session, "_execute") as execute:
         # This reaches the original acquisition's binding construction and the
@@ -1586,13 +2232,14 @@ class ScopedConsumerBoundaryCases(unittest.TestCase):
         session = self.q.VerifierTaskSession(source, source.parent / "evidence")
         graph = self.q.WG.compile_verifier_graph_v1(self.registry,
             self.q.WG.verifier_registered_tests_v1(self.registry), session.environment)
-        seccomp = session._object(session.SECCOMP)
-        inputs = {"COMMAND:" + name + ":0": dict(program_sha256=contract["sha256"], image_digest="1" * 64)
+        files = constructed_observer_runtime()
+        manifest, image_digest = session._image(files, {})
+        inputs = {"COMMAND:" + name + ":0": dict(program_sha256=contract["sha256"], image_digest=image_digest)
                   for name, contract in self.q.WG.VERIFIER_LEAF_CONTRACTS_V1.items()}
         acquired = dict(state=dict(control="CONSTRUCTED_ACQUISITION_NO_CHECKER_PROOF"), graph=graph, registry=self.registry,
             acquired=dict(schema="implementaudit.verifier-acquisition.v1", scope=session.SCOPE,
                           binding=dict(control="CONSTRUCTED_OBSERVER_CONTROL"), inputs=inputs),
-            images={name: ({}, dict(directories=[], files=[], seccomp_sha256=seccomp)) for name in inputs})
+            images={name: (files, manifest) for name in inputs})
         plan = self.q.WG.compile_verifier_reuse_v1(graph, self.registry, acquired["acquired"], {})
         return session, acquired, plan
 
@@ -1951,6 +2598,7 @@ def main():
     global RETAIN
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--retain-fixtures", type=Path)
+    parser.add_argument("--canonical-task-only", action="store_true")
     parser.add_argument("--portal-only", action="store_true")
     parser.add_argument("--portal-receiving", type=Path)
     parser.add_argument("--consumer-only", action="store_true")
@@ -1965,6 +2613,10 @@ def main():
         (RETAIN / "commands").mkdir()
         (RETAIN / "objects").mkdir()
         shutil.copyfile(__file__, RETAIN / "harness-source.py")
+    if options.canonical_task_only:
+        with fixture_directory() as td:
+            canonical_task_acceptance(Path(td))
+        return
     if options.consumer_only:
         with fixture_directory() as td:
             consumer_boundary_cases(Path(td) / "consumer-boundaries")
@@ -2005,6 +2657,7 @@ def main():
     # Preserve order, shell globals, terminal stdout/stderr and legacy fail-fast
     # in an actually executed held-out registry. No hand-written PASS oracle.
     with fixture_directory() as td:
+        canonical_task_acceptance(Path(td) / "canonical-task")
         fixture_capture_environment_cases(Path(td) / "fixture-capture-environment")
         scoped_root_identity_cases(Path(td) / "scoped-root-identity")
         consumer_boundary_cases(Path(td) / "consumer-boundaries")
