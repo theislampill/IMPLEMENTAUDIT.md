@@ -252,18 +252,39 @@ class AdmissionCases(LayoutFixture, unittest.TestCase):
         self.assertEqual(session.dispatch_count, 0)
         with self.assertRaises(TypeError): session.run(receipt={"exit": 0}, command="git ls-files")
 
+    def test_combined_recursive_bound_refuses_when_each_root_fits(self):
+        bounds = self.A.contract_for(PROFILE)["recursive"]["bounds"]
+        payload = b"x" * bounds["file_bytes"]
+        per_root = bounds["total_bytes"] // (2 * len(payload)) + 1
+        for name in ("scripts", "tests"):
+            for index in range(per_root):
+                self.member(f"{name}/combined-bound-{index}.bin", payload)
+            state, _ = P.snapshot_tree(self.source / name, {}, bounds)
+            self.assertLess(sum(member["bytes"] for member in state["files"].values()), bounds["total_bytes"])
+        with self.assertRaisesRegex(ValueError, "combined recursive source entry/byte bound"):
+            self.snapshot()
+
 
 @unittest.skipUnless(os.name == "posix", "complete current POSIX source acquisition")
 class CurrentSourceCases(unittest.TestCase):
     def test_actual_current_recursive_population_keeps_the_original_bound(self):
         helper, _ = shared.load("current_layout_bounds", ROOT / "scripts/qualify-work-graph-finite-leaf.py")
         contract = helper.contract_for(PROFILE)["recursive"]
-        paths = [path for name in contract["roots"] for path in (ROOT / name).rglob("*") if path.is_file()]
-        size = sum(path.stat().st_size for path in paths)
-        limit = contract["bounds"]["total_bytes"]
+        bounds = contract["bounds"]
+        root_sizes = [[path.stat().st_size for path in (ROOT / name).rglob("*") if path.is_file()]
+                      for name in contract["roots"]]
+        size = sum(map(sum, root_sizes))
+        limit = bounds["total_bytes"]
         self.assertEqual(limit, 8 * 1024**2)
+        self.assertEqual(bounds["file_bytes"], 1024**2)
+        individually_over = any(sum(sizes) > limit or max(sizes, default=0) > bounds["file_bytes"]
+                                for sizes in root_sizes)
         with mock.patch.object(subprocess, "Popen", side_effect=AssertionError("unexpected current-source launch")):
-            if size > limit:
+            if individually_over:
+                with self.assertRaisesRegex(ValueError, "^source input byte/entry bound exceeded$"):
+                    helper.snapshot_recursive_inputs(P, ROOT, {}, contract)
+                outcome = "REFUSED_OVER_BOUND"
+            elif size > limit:
                 with self.assertRaisesRegex(ValueError, "combined recursive source entry/byte bound"):
                     helper.snapshot_recursive_inputs(P, ROOT, {}, contract)
                 outcome = "REFUSED_OVER_BOUND"
