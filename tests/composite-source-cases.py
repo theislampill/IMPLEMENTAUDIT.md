@@ -157,7 +157,7 @@ class CompositeSourceCases(unittest.TestCase):
         self.addCleanup(temporary.cleanup)
         source = Path(temporary.name) / "source"
         fixture = load("composite_c5_selected_source_fixture", ROOT / "tests/c5-selected-source-fixture.py")
-        fixture.materialize(ROOT, source, mode)
+        fixture.materialize(ROOT, source, mode, archived=fixture.pre_f_members(ROOT))
         return source
 
     def test_c5_raw_export_oversize_refuses_before_kernel_open_work(self):
@@ -1719,7 +1719,30 @@ class CompositeSourceCases(unittest.TestCase):
     def test_hosted_current_reader_loads_actual_source_without_dispatch(self):
         """A stale loader pin must fail even if CI receiving continues on error."""
         owner = load("hosted_current_source_reader", ROOT / "scripts/qualify-work-graph-c5-setup.py")
-        loader = load("hosted_scan_source_loader", ROOT / "scripts/load-work-graph-c5-executor.py")
+        live_loader = load("hosted_scan_source_loader", ROOT / "scripts/load-work-graph-c5-executor.py")
+        fixture = load("retained_c5_selector_fixture", ROOT / "tests/c5-selected-source-fixture.py")
+        archive = fixture.pre_f_members(ROOT)
+        historical = Path(self.enterContext(tempfile.TemporaryDirectory(prefix="c5-retained-profiles-")))
+        revisions = (
+            live_loader.R5_HOST02_RUNTIME_SOURCE_REVISION, live_loader.R5_CANONICAL02_RUNTIME_SOURCE_REVISION,
+            live_loader.R5_NATIVE_OWNER_PROFILE_SOURCE_REVISION, live_loader.R5_SCAN_REPAIRED_SOURCE_REVISION,
+            live_loader.R5_N07_SOURCE_REVISION, live_loader.R5_CURRENT_PHASE_SOURCE_REVISION,
+            live_loader.R5_SHARED_SUCCESSOR_SOURCE_REVISION, live_loader.R5_FINAL_SUCCESSOR_SOURCE_REVISION,
+            live_loader.R5_T14_SUCCESSOR_SOURCE_REVISION, live_loader.R5_SEALED_QUALIFIER_SOURCE_REVISION,
+            live_loader.R5_STAGE_B_COMPILER_SOURCE_REVISION,
+        )
+        members = set(archive) | {live_loader.R5_RUNTIME_DIRECTORY_MODE_EXECUTOR_MEMBER}
+        for revision in revisions:
+            members.update(live_loader._selection(live_loader.R5_HOSTED_PROFILE, revision)[0])
+        for attr in fixture.HISTORIES:
+            members.update(name for name, _ in getattr(live_loader, attr).values())
+        for name in sorted(members):
+            data, mode = archive[name] if name in archive else fixture.read_member(ROOT, name, include_omitted=True)
+            target = historical / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(data)
+            target.chmod(mode)
+        loader = load("retained_scan_source_loader", historical / live_loader.LOADER)
         with mock.patch("subprocess.Popen", side_effect=AssertionError("source loading dispatched a producer")):
             selected = owner.hosted_current_owner(ROOT)
             self.assertTrue(callable(selected.GenuineC5Session))
@@ -1745,25 +1768,25 @@ class CompositeSourceCases(unittest.TestCase):
                 source_revision=loader.R5_NATIVE_OWNER_PROFILE_SOURCE_REVISION).load()
             for name, (path, pin) in loader.R5_SCAN_PHYSICAL_HISTORY.items():
                 raw = predecessor.SOURCES[name][0]
-                self.assertEqual(raw, (ROOT / path).read_bytes())
+                self.assertEqual(raw, (historical / path).read_bytes())
                 self.assertEqual(hashlib.sha256(raw).hexdigest(), pin)
                 self.assertNotEqual(raw, selected.SOURCES[name][0])
             retained_scan = loader._Engine(loader.R5_HOSTED_PROFILE,
                 source_revision=loader.R5_SCAN_REPAIRED_SOURCE_REVISION).load()
             path, pin = loader.R5_N07_PHYSICAL_HISTORY[loader.COMPILER]
-            self.assertEqual(retained_scan.SOURCES[loader.COMPILER][0], (ROOT / path).read_bytes())
+            self.assertEqual(retained_scan.SOURCES[loader.COMPILER][0], (historical / path).read_bytes())
             self.assertEqual(hashlib.sha256(retained_scan.SOURCES[loader.COMPILER][0]).hexdigest(), pin)
             self.assertNotEqual(retained_scan.SOURCES[loader.COMPILER][0], selected.SOURCES[loader.COMPILER][0])
             retained_n07 = loader._Engine(loader.R5_HOSTED_PROFILE,
                 source_revision=loader.R5_N07_SOURCE_REVISION).load()
             path, pin = loader.R5_CURRENT_PHASE_PHYSICAL_HISTORY[loader.COMPILER]
-            self.assertEqual(retained_n07.SOURCES[loader.COMPILER][0], (ROOT / path).read_bytes())
+            self.assertEqual(retained_n07.SOURCES[loader.COMPILER][0], (historical / path).read_bytes())
             self.assertEqual(hashlib.sha256(retained_n07.SOURCES[loader.COMPILER][0]).hexdigest(), pin)
             self.assertNotEqual(retained_n07.SOURCES[loader.COMPILER][0], selected.SOURCES[loader.COMPILER][0])
             retained_phase = loader._Engine(loader.R5_HOSTED_PROFILE,
                 source_revision=loader.R5_CURRENT_PHASE_SOURCE_REVISION).load()
             for member, (phase_path, phase_pin) in loader.R5_SHARED_SUCCESSOR_PHYSICAL_HISTORY.items():
-                self.assertEqual(retained_phase.SOURCES[member][0], (ROOT / phase_path).read_bytes())
+                self.assertEqual(retained_phase.SOURCES[member][0], (historical / phase_path).read_bytes())
                 self.assertEqual(hashlib.sha256(retained_phase.SOURCES[member][0]).hexdigest(), phase_pin)
                 self.assertNotEqual(retained_phase.SOURCES[member][0], selected.SOURCES[member][0])
             retained_shared = loader._Engine(loader.R5_HOSTED_PROFILE,
@@ -1775,19 +1798,19 @@ class CompositeSourceCases(unittest.TestCase):
             retained_sealed = loader._Engine(loader.R5_HOSTED_PROFILE,
                 source_revision=loader.R5_SEALED_QUALIFIER_SOURCE_REVISION).load()
             for member, (sealed_path, sealed_pin) in loader.R5_STAGE_B_COMPILER_PHYSICAL_HISTORY.items():
-                self.assertEqual(retained_sealed.SOURCES[member][0], (ROOT / sealed_path).read_bytes())
+                self.assertEqual(retained_sealed.SOURCES[member][0], (historical / sealed_path).read_bytes())
                 self.assertEqual(hashlib.sha256(retained_sealed.SOURCES[member][0]).hexdigest(), sealed_pin)
                 self.assertNotEqual(retained_sealed.SOURCES[member][0], selected.SOURCES[member][0])
             path, pin = loader.R5_5S_SUCCESSOR_PHYSICAL_HISTORY[loader.COMPILER]
-            self.assertEqual(retained_t14.SOURCES[loader.COMPILER][0], (ROOT / path).read_bytes())
+            self.assertEqual(retained_t14.SOURCES[loader.COMPILER][0], (historical / path).read_bytes())
             self.assertEqual(hashlib.sha256(retained_t14.SOURCES[loader.COMPILER][0]).hexdigest(), pin)
             self.assertNotEqual(retained_t14.SOURCES[loader.COMPILER][0], selected.SOURCES[loader.COMPILER][0])
             path, pin = loader.R5_T14_SUCCESSOR_PHYSICAL_HISTORY[loader.COMPILER]
-            self.assertEqual(retained_final.SOURCES[loader.COMPILER][0], (ROOT / path).read_bytes())
+            self.assertEqual(retained_final.SOURCES[loader.COMPILER][0], (historical / path).read_bytes())
             self.assertEqual(hashlib.sha256(retained_final.SOURCES[loader.COMPILER][0]).hexdigest(), pin)
             self.assertNotEqual(retained_final.SOURCES[loader.COMPILER][0], selected.SOURCES[loader.COMPILER][0])
             for member, (shared_path, shared_pin) in loader.R5_FINAL_SUCCESSOR_PHYSICAL_HISTORY.items():
-                self.assertEqual(retained_shared.SOURCES[member][0], (ROOT / shared_path).read_bytes())
+                self.assertEqual(retained_shared.SOURCES[member][0], (historical / shared_path).read_bytes())
                 self.assertEqual(hashlib.sha256(retained_shared.SOURCES[member][0]).hexdigest(), shared_pin)
                 self.assertNotEqual(retained_shared.SOURCES[member][0], selected.SOURCES[member][0])
             original_read = loader._read
