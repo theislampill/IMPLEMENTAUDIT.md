@@ -1,3 +1,4 @@
 COPYING -text whitespace=-trailing-space
 copyright -text
 *.dsc -text
+*.asc -text
