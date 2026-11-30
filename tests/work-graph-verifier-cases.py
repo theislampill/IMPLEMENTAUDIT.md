@@ -99,7 +99,7 @@ def capture(root, output, mode="dag", environment=None):
     return process, json.loads((output / "result.json").read_bytes())
 
 
-def portal_receiving_cases(directory, captured):
+def portal_receiving_cases(directory, captured, *, disposable=False):
     """Reseal malformed declarations from an intact real portal capture.
 
     The producer's original helper bytes stay in the request and retained
@@ -107,8 +107,9 @@ def portal_receiving_cases(directory, captured):
     claim a fresh producer execution or authenticate a resealed issuer.
     """
     directory.mkdir()
-    output = directory / "capture"
-    shutil.copytree(captured, output)
+    output = captured if disposable else directory / "capture"
+    if not disposable:
+        shutil.copytree(captured, output)
     helper = ROOT / "scripts/portal-event-capture.py"
     helper_source = helper.read_bytes()
     (directory / "receiving-helper.py").write_bytes(helper_source)
@@ -293,9 +294,15 @@ def portal_capture_cases(directory):
     assert record["schema"] == "implementaudit.verifier-run.v4"
     portal = record["portal_events"]
     assert portal["complete"] and portal["coverage"] == "FINITE_PORTAL_INVOCATIONS_COMPLETE"
+    assert portal["request"]["profile"] == "DOCS_PORTAL_TEST_V2"
     assert len(portal["events"]) == 49
     events = [json.loads((output / "portal-events" / name / "event.json").read_bytes())
               for name in portal["events"]]
+    packed_files = (path for name in portal["events"]
+                    for path in (output / "portal-events" / name / "artifact").rglob("*") if path.is_file())
+    stored = sum(path.stat().st_size for path in packed_files)
+    assert stored == sum(e["stored_artifact_bytes"] for e in events)
+    assert 0 < stored <= portal["request"]["limits"]["session_bytes"]
     assert sum(e["operation"] == "BUILD" for e in events) == 17
     assert sum(e["operation"] == "CHECK" and e["exit"] == 1 for e in events) == 25
     assert all(e["status"] == ("SUCCESS" if e["exit"] == 0 else "FAILURE") for e in events)
@@ -448,7 +455,7 @@ def portal_capture_cases(directory):
     (directory / "portal-integrity-controls.json").write_text(json.dumps(controls, indent=2) + "\n")
     checked = observer_probe(root, "q.verified_record(Path(sys.argv[2]))", output)
     assert checked.returncode == 0, ("restored complete capture", checked.stderr)
-    portal_receiving_cases(directory / "portal-receiving", output)
+    portal_receiving_cases(directory / "portal-receiving", output, disposable=True)
 
     # With capture disabled, the actual registered test preserves its raw result.
     off = directory / "portal-capture-off"
@@ -492,13 +499,15 @@ def portal_capture_cases(directory):
     assert not (drift / "result.json").exists()
 
     # Unsupported source and inherited capture requests refuse before dispatch.
-    producer = root / "scripts/build-docs-portal.py"
-    with changed_file(producer, producer.read_bytes() + b"\n# unreviewed source successor\n"):
-        bad = directory / "portal-stale-producer"
-        process = run_command([sys.executable, "-B", "scripts/qualify-work-graph-verifier.py", "dag", str(bad),
-                               "--capture-portal-events"], cwd=root, capture_output=True, env=environment)
-        assert process.returncode == 2 and not (bad / "exit-code.txt").exists()
-        assert b"unsupported portal source contract" in process.stderr
+    for relative in ("scripts/build-docs-portal.py", "tests/docs-portal.test.sh",
+                     "scripts/check-public-claim-boundaries.sh", "scripts/check-evolved-programme-docs.py"):
+        producer = root / relative
+        with changed_file(producer, producer.read_bytes() + b"\n# unreviewed source successor\n"):
+            bad = directory / ("portal-stale-" + producer.name)
+            process = run_command([sys.executable, "-B", "scripts/qualify-work-graph-verifier.py", "dag", str(bad),
+                                   "--capture-portal-events"], cwd=root, capture_output=True, env=environment)
+            assert process.returncode == 2 and not (bad / "exit-code.txt").exists()
+            assert f"unsupported portal source contract: {relative}".encode() in process.stderr
     bad = directory / "portal-ambiguous-request"
     process = run_command([sys.executable, "-B", "scripts/qualify-work-graph-verifier.py", "dag", str(bad),
                            "--capture-portal-events"], cwd=root, capture_output=True,

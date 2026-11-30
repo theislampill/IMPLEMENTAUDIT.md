@@ -7,6 +7,7 @@ There is no arbitrary command/callback interface or native lifecycle authority.
 """
 import contextlib
 import fcntl
+import gzip
 import hashlib
 import io
 import json
@@ -18,17 +19,31 @@ import stat
 import sys
 import time
 import traceback
+import zlib
 
 ENV = "IMPLEMENTAUDIT_PORTAL_CAPTURE"
 PROFILE = "DOCS_PORTAL_TEST_V1"
+COMPOSED_PROFILE = "DOCS_PORTAL_TEST_V2"
 NODE = "COMMAND:tests/docs-portal.test.sh:0"
 SOURCES = ("scripts/build-docs-portal.py", "scripts/check-docs-portal.py",
            "tests/docs-portal.test.sh", "scripts/verify-docs-portal.sh")
 # These inspected source contracts deliberately refuse unreviewed successors.
 SOURCE_PINS = {'scripts/build-docs-portal.py': 'e7d38cd1a44b7a435e67de6e5bfae2f96c1be5968b7237e2deaf8681935cfd9a', 'scripts/check-docs-portal.py': '83fc7248cba28f6c2e0db63da6ea453c8ada628e3ab371b78d9be1b209aeaf84', 'tests/docs-portal.test.sh': 'e4e2bdcf01a0e9a64bd18e4abcdbd0d6b48806f014c6750824a437fa371908d7', 'scripts/verify-docs-portal.sh': '8dee1bbb3aeab177c261fa6fcfe1f79b6a2d9b277068a11eddf9b144540b3ecb'}
+SOURCE_CONTRACTS = {
+    PROFILE: SOURCE_PINS,
+    COMPOSED_PROFILE: SOURCE_PINS | {
+        'tests/docs-portal.test.sh': 'b38b4de3ef03352f75c7c2094637471bf2bd05e45ca3f69a0c709dde6f5b91b3',
+        'scripts/check-evolved-programme-docs.py': 'f3165fd939d63f78eb53de3fc53cf9bed461a4f3055d3e01262da4506c81ec33',
+        'scripts/check-public-claim-boundaries.sh': '88dc668e9f645647bead9d85061b9a915a09be49f9f0eb0c758c8b39a191e4f2',
+    },
+}
 LIMITS = dict(events=64, entries=4096, depth=32, file_bytes=16 * 1024 * 1024,
               tree_bytes=64 * 1024 * 1024, stream_bytes=8 * 1024 * 1024,
               session_bytes=512 * 1024 * 1024, runtime_bytes=128 * 1024 * 1024, wall_seconds=120)
+PROFILE_LIMITS = {PROFILE: LIMITS, COMPOSED_PROFILE: dict(LIMITS, source_bytes=128 * 1024 * 1024)}
+# Incompressible members may need a small framing overhead. This is a physical
+# file ceiling only; the original member and each original tree stay bounded.
+PACKED_MEMBER_LIMIT = LIMITS["file_bytes"] + 64 * 1024
 LOADED_SOURCE = globals().get("_CAPTURE_SOURCE")
 if LOADED_SOURCE is None:
     LOADED_SOURCE = Path(__file__).read_bytes()
@@ -131,14 +146,16 @@ def bounded_names(fd):
     return sorted(result)
 
 
-def tree(path, target=None, *, byte_budget=None):
+def tree(path, target=None, *, byte_budget=None, packed=False):
     """Complete ordinary membership/bytes/modes and separate live race stamps."""
     path = absolute(path)
-    entries, stamps, total = {}, {}, 0
+    entries, stamps, total, stored = {}, {}, 0, 0
+    unpack = packed and target is None
+    file_limit = PACKED_MEMBER_LIMIT if unpack else LIMITS["file_bytes"]
     if target is not None:
         target.mkdir(mode=0o700)
     def walk(parent, name, rel, depth):
-        nonlocal total
+        nonlocal total, stored
         if depth > LIMITS["depth"] or len(entries) >= LIMITS["entries"]:
             raise CaptureError("portal tree exceeds entry/depth limit")
         before = os.stat(name, dir_fd=parent, follow_symlinks=False)
@@ -164,17 +181,30 @@ def tree(path, target=None, *, byte_budget=None):
                 if dest is not None:
                     dest.chmod(mode)
             else:
-                total += st.st_size
-                if (st.st_size > LIMITS["file_bytes"] or total > LIMITS["tree_bytes"] or
-                        (byte_budget is not None and total > byte_budget)):
+                if st.st_size > file_limit:
                     raise CaptureError("portal artifact exceeds byte limit")
                 with os.fdopen(fd, "rb", closefd=False) as stream:
-                    data = stream.read(LIMITS["file_bytes"] + 1)
-                if len(data) != st.st_size:
+                    raw = stream.read(file_limit + 1)
+                if len(raw) != st.st_size:
                     raise CaptureError("portal artifact length changed during acquisition")
+                data = raw
+                if unpack:
+                    try:
+                        with gzip.GzipFile(fileobj=io.BytesIO(raw)) as stream:
+                            data = stream.read(LIMITS["file_bytes"] + 1)
+                    except (OSError, EOFError, zlib.error) as exc:
+                        raise CaptureError("invalid packed portal artifact member") from exc
+                total += len(data)
+                if len(data) > LIMITS["file_bytes"] or total > LIMITS["tree_bytes"]:
+                    raise CaptureError("portal artifact exceeds byte limit")
+                encoded = gzip.compress(data, compresslevel=1, mtime=0) if packed and dest is not None else raw
+                stored += len(encoded)
+                if (packed and len(encoded) > PACKED_MEMBER_LIMIT or
+                        byte_budget is not None and stored > byte_budget):
+                    raise CaptureError("portal artifact exceeds storage byte limit")
                 entries[rel] = dict(kind="FILE", mode=mode, bytes=len(data), sha256=digest(data))
                 if dest is not None:
-                    write(dest, data)
+                    write(dest, encoded)
                     dest.chmod(mode)
             if (identity(st) != identity(os.fstat(fd)) or
                     identity(st) != identity(os.stat(name, dir_fd=parent, follow_symlinks=False))):
@@ -186,7 +216,7 @@ def tree(path, target=None, *, byte_budget=None):
         walk(parent, path.name, ".", 0)
     if entries["."]["kind"] != "DIRECTORY":
         raise CaptureError("portal artifact root must be a directory")
-    return entries, stamps
+    return entries, stamps, stored
 
 
 def process_identity(pid=None):
@@ -299,7 +329,7 @@ def validate_tree_observation(value, label):
     return total
 
 
-def validate_source_context(value, expected_root):
+def validate_source_context(value, expected_root, limits):
     fields = {"root", "portal", "declared_files", "coverage"}
     if (type(value) is not dict or set(value) != fields or value["root"] != expected_root or
             not bounded_text(value["root"], 4096) or str(absolute(value["root"])) != value["root"] or
@@ -321,7 +351,7 @@ def validate_source_context(value, expected_root):
             relative = name[len("docs/portal/"):]
             if value["portal"].get(relative) != dict(kind="FILE", **member):
                 raise CaptureError("contradictory repeated portal source observation")
-    if total > LIMITS["tree_bytes"]:
+    if total > limits.get("source_bytes", LIMITS["tree_bytes"]):
         raise CaptureError("portal declared source bytes exceed limit")
 
 
@@ -387,17 +417,25 @@ def profile():
 
 
 def observed_sources(root):
-    result = {}
-    for name in SOURCES:
-        data, member = read(root / name)
-        if digest(data) != SOURCE_PINS.get(name):
+    test = SOURCES[2]
+    _, test_member = read(root / test)
+    selected = next((profile for profile, pins in SOURCE_CONTRACTS.items()
+                     if pins[test] == test_member["sha256"]), None)
+    if selected is None:
+        raise CaptureError("unsupported portal source contract: " + test)
+    result = {test: test_member}
+    for name, pin in SOURCE_CONTRACTS[selected].items():
+        if name == test:
+            continue
+        _, member = read(root / name)
+        if member["sha256"] != pin:
             raise CaptureError("unsupported portal source contract: " + name)
         result[name] = member
     helper, member = read(root / "scripts/portal-event-capture.py")
     if helper != LOADED_SOURCE:
         raise CaptureError("loaded portal helper differs from current source")
     result["scripts/portal-event-capture.py"] = member
-    return result
+    return selected, result
 
 
 def prepare(path, source_root, mapping, source):
@@ -407,7 +445,7 @@ def prepare(path, source_root, mapping, source):
     if (len(node) != 1 or node[0]["source"].strip() != "bash tests/docs-portal.test.sh" or
             node[0]["kind"] != "TEST"):
         raise CaptureError("portal capture requires the exact registered zero-argument docs test")
-    sources = observed_sources(source_root)
+    selected, sources = observed_sources(source_root)
     for name, member in sources.items():
         actual = source.get("members", {}).get(name, {})
         if actual.get("sha256") != member["sha256"] or actual.get("kind") != "FILE":
@@ -416,12 +454,12 @@ def prepare(path, source_root, mapping, source):
     (path / "loaded").mkdir(mode=0o700)
     for name in sources:
         write(path / "loaded" / Path(name).name, read(source_root / name)[0])
-    request = dict(schema="implementaudit.portal-request.v1", profile=PROFILE, run_id=os.urandom(16).hex(),
+    request = dict(schema="implementaudit.portal-request.v1", profile=selected, run_id=os.urandom(16).hex(),
                    source_root=str(source_root), output=str(path),
                    source_binding={key: source[key] for key in ("head", "tree", "tracked_source_digest", "status_digest")},
                    mapping=dict(graph_digest=mapping["digest"], registry_sha256=mapping["registry_sha256"],
                                 node={key: node[0][key] for key in ("id", "source", "source_sha256", "command")}),
-                   sources=sources, plan=profile(), limits=LIMITS,
+                   sources=sources, plan=profile(), limits=PROFILE_LIMITS[selected],
                    qualifier=process_identity(), authority="NONE")
     write_json(path / "request.json", request)
     write(path / "lock", b"")
@@ -431,18 +469,20 @@ def prepare(path, source_root, mapping, source):
 def validate_request(request):
     fields = {"schema", "profile", "run_id", "source_root", "output", "source_binding", "mapping",
               "sources", "plan", "limits", "qualifier", "authority"}
+    selected = request.get("profile") if type(request) is dict else None
     if (type(request) is not dict or set(request) != fields or
-            request["schema"] != "implementaudit.portal-request.v1" or request["profile"] != PROFILE or
-            encode(request["plan"]) != encode(profile()) or request["limits"] != LIMITS or request["authority"] != "NONE" or
+            request["schema"] != "implementaudit.portal-request.v1" or type(selected) is not str or
+            selected not in SOURCE_CONTRACTS or encode(request["plan"]) != encode(profile()) or
+            request["limits"] != PROFILE_LIMITS[selected] or request["authority"] != "NONE" or
             type(request["run_id"]) is not str or len(request["run_id"]) != 32 or
             any(c not in "0123456789abcdef" for c in request["run_id"]) or
             any(type(request[k]) is not str or str(absolute(request[k])) != request[k] for k in ("source_root", "output")) or
-            set(request["sources"]) != set(SOURCES) | {"scripts/portal-event-capture.py"} or
+            set(request["sources"]) != set(SOURCE_CONTRACTS[selected]) | {"scripts/portal-event-capture.py"} or
             request["mapping"]["node"]["id"] != NODE or
             request["mapping"]["node"]["source"].strip() != "bash tests/docs-portal.test.sh"):
         raise CaptureError("unsupported portal request/profile")
-    for name in SOURCES:
-        if request["sources"][name]["sha256"] != SOURCE_PINS.get(name):
+    for name, pin in SOURCE_CONTRACTS[selected].items():
+        if request["sources"][name]["sha256"] != pin:
             raise CaptureError("stale portal producer/checker/test contract")
     validate_process(request["qualifier"])
     source, output = Path(request["source_root"]), Path(request["output"])
@@ -475,7 +515,7 @@ def live_request():
 def begin_node(temporary_root):
     with live_request() as (path, request):
         root = Path(request["source_root"])
-        if Path.cwd() != root or observed_sources(root) != request["sources"]:
+        if Path.cwd() != root or observed_sources(root) != (request["profile"], request["sources"]):
             raise CaptureError("foreign portal node source/cwd")
         owner = process_identity(process_identity()["ppid"])
         args = (Path("/proc") / str(owner["pid"]) / "cmdline").read_bytes().split(b"\0")[:-1]
@@ -513,8 +553,8 @@ def register_fixture(fixture):
                    owner=node["owner"], registration_lineage=lineage(node["owner"])))
 
 
-def source_context(root):
-    portal, _ = tree(root / "docs/portal")
+def source_context(root, limits):
+    portal, _, _ = tree(root / "docs/portal")
     site = load(root / "docs/portal/site.json")
     files = set(site.get("semantic_sources", []))
     for page in site["pages"].values():
@@ -529,7 +569,7 @@ def source_context(root):
             raise CaptureError("unsupported portal declared source path")
         members[name] = read(root / p)[1]
         total += members[name]["bytes"]
-        if total > LIMITS["tree_bytes"]:
+        if total > limits.get("source_bytes", LIMITS["tree_bytes"]):
             raise CaptureError("portal declared source bytes exceed limit")
     return dict(root=str(root), portal=portal, declared_files=members,
                 coverage="PORTAL_DECLARED_SOURCE_OBSERVATION_NOT_TRANSITIVE_READ_CLOSURE")
@@ -586,7 +626,7 @@ def invocation(path, request, node, operation, script, ordinal):
     result = dict(operation=operation, ordinal=ordinal, node=NODE, run_id=request["run_id"],
                   cwd=str(Path.cwd()), source_root=str(root), script=str(script),
                   argv=list(sys.argv), process_argv=list(sys.orig_argv), artifact_path=str(target),
-                  source_context=source_context(root), lineage=lineage(node["owner"]),
+                  source_context=source_context(root, request["limits"]), lineage=lineage(node["owner"]),
                   request_sha256=digest(encode(request)), sources=request["sources"])
     return result, engines[name], target
 
@@ -691,6 +731,7 @@ def capture(operation, script):
     event = None
     try:
         with live_request() as (path, request):
+            packed = request["profile"] == COMPOSED_PROFILE
             node = registered_node(path, request)
             names = event_names(path)
             used = 0
@@ -699,7 +740,8 @@ def capture(operation, script):
                 if previous["capture_status"] != "COMPLETE":
                     raise CaptureError("preceding portal invocation did not complete capture")
                 used += previous["stdout"]["bytes"] + previous["stderr"]["bytes"]
-                used += sum(v.get("bytes", 0) for v in (previous["artifact"] or {}).values())
+                used += (previous["stored_artifact_bytes"] if packed else
+                         sum(v.get("bytes", 0) for v in (previous["artifact"] or {}).values()))
             remaining = LIMITS["session_bytes"] - used
             if remaining < 2 * LIMITS["stream_bytes"]:
                 raise CaptureError("portal session exceeds remaining byte budget")
@@ -708,9 +750,11 @@ def capture(operation, script):
             event.mkdir(mode=0o700)
             write_json(event / "invocation.json", inv)
             artifact = stamps = None
+            stored = 0
             if operation == "CHECK":
-                artifact, stamps = tree(target, event / "artifact", byte_budget=remaining - 2 * LIMITS["stream_bytes"])
-                remaining -= sum(v.get("bytes", 0) for v in artifact.values())
+                artifact, stamps, stored = tree(target, event / "artifact", packed=packed,
+                                                byte_budget=remaining - 2 * LIMITS["stream_bytes"])
+                remaining -= stored
             write_json(event / "started.json", dict(operation=operation, ordinal=len(names), input_acquired=True))
             code, runtime, timed_out = execute(source, absolute(script), event, remaining)
             result = dict(schema="implementaudit.portal-event.v1", invocation=inv, operation=operation,
@@ -718,17 +762,18 @@ def capture(operation, script):
                           expected_exit=request["plan"][len(names)]["exit"], capture_status="COMPLETE",
                           runtime=load(event / "runtime.json"), artifact=None, generation=None,
                           consumed_generation=None, input_stamps=stamps, after_stamps=None,
-                          source_after=source_context(Path(inv["source_root"])),
+                          source_after=source_context(Path(inv["source_root"]), request["limits"]),
                           previous_event_sha256=None if not names else digest(read(path / names[-1] / "event.json")[0]),
                           stdout=read(event / "stdout.log", LIMITS["stream_bytes"])[1],
                           stderr=read(event / "stderr.log", LIMITS["stream_bytes"])[1], timed_out=timed_out)
             if timed_out or runtime_observation() != runtime or result["source_after"] != inv["source_context"]:
                 result["capture_status"] = "SOURCE_RUNTIME_OR_TIMEOUT_REFUSAL"
             if operation == "BUILD" and code == 0:
-                artifact, _ = tree(target, event / "artifact", byte_budget=remaining - result["stdout"]["bytes"] - result["stderr"]["bytes"])
+                artifact, _, stored = tree(target, event / "artifact", packed=packed,
+                                           byte_budget=remaining - result["stdout"]["bytes"] - result["stderr"]["bytes"])
                 result["generation"] = request["run_id"] + ":" + event.name
             if operation == "CHECK":
-                after, after_stamps = tree(target)
+                after, after_stamps, _ = tree(target)
                 result["after_stamps"] = after_stamps
                 if after != artifact or after_stamps != stamps:
                     result["capture_status"] = "CHECKER_INPUT_DRIFT"
@@ -740,6 +785,8 @@ def capture(operation, script):
                             result["consumed_generation"] = previous["generation"]
                         break
             result["artifact"] = artifact
+            if packed:
+                result["stored_artifact_bytes"] = stored
             # Failed builds do not turn a pre-existing tree (or --out .) into a generation.
             write_json(event / "event.json", result)
             if result["capture_status"] != "COMPLETE":
@@ -783,6 +830,7 @@ def exit_result(code):
 def verify(path, request, *, require_complete):
     """Validate restored declarations and all retained bytes; no live authentication."""
     validate_request(request)
+    packed = request["profile"] == COMPOSED_PROFILE
     if read(path / "request.json")[0] != encode(request):
         raise CaptureError("portal request differs from original qualifier binding")
     lock, lock_member = read(path / "lock")
@@ -828,6 +876,8 @@ def verify(path, request, *, require_complete):
         required = {"schema", "invocation", "operation", "ordinal", "exit", "status", "expected_exit", "capture_status",
                     "runtime", "artifact", "generation", "consumed_generation", "input_stamps", "after_stamps", "source_after",
                     "previous_event_sha256", "stdout", "stderr", "timed_out"}
+        if packed:
+            required.add("stored_artifact_bytes")
         invocation_fields = {"operation", "ordinal", "node", "run_id", "cwd", "source_root", "script", "argv",
                              "process_argv", "artifact_path", "source_context", "lineage", "request_sha256", "sources"}
         if (set(record) != required or set(inv) != invocation_fields or record["schema"] != "implementaudit.portal-event.v1" or
@@ -859,8 +909,8 @@ def verify(path, request, *, require_complete):
         script_name = SOURCES[0] if slot["operation"] == "BUILD" else SOURCES[1]
         if inv["source_root"] != expected_root or inv["script"] != expected_root + "/" + script_name:
             raise CaptureError("foreign portal source root")
-        validate_source_context(inv["source_context"], expected_root)
-        validate_source_context(record["source_after"], expected_root)
+        validate_source_context(inv["source_context"], expected_root, request["limits"])
+        validate_source_context(record["source_after"], expected_root, request["limits"])
         if slot["context"] == "FIXTURE":
             target = expected_root + "/dist/docs-portal"
         elif slot["context"] == "NESTED_VERIFY":
@@ -887,12 +937,15 @@ def verify(path, request, *, require_complete):
                 raise CaptureError("corrupt portal original raw process stream")
             total += len(data)
         artifact = record["artifact"]
+        stored = 0
         if artifact is not None:
             validate_tree_observation(artifact, "retained portal artifact")
-            retained, _ = tree(event / "artifact")
+            retained, _, stored = tree(event / "artifact", packed=packed, byte_budget=LIMITS["session_bytes"] - total)
             if retained != artifact:
                 raise CaptureError("missing/extra/corrupt portal artifact bytes or modes")
-            total += sum(v.get("bytes", 0) for v in retained.values())
+            total += stored
+        if packed and (type(record["stored_artifact_bytes"]) is not int or record["stored_artifact_bytes"] != stored):
+            raise CaptureError("inconsistent packed portal artifact byte count")
         is_build = record["operation"] == "BUILD"
         if is_build:
             generation = request["run_id"] + ":" + name if record["exit"] == 0 else None
