@@ -490,7 +490,21 @@ R5_IMAGE23_ACL_NAMESPACE_RUNTIME_PINS=types.MappingProxyType({
 })
 
 
+# F changes the composed compiler (M11) and completion reader (B03).
+# Keep V28's exact runtime files and policy. This row selects source only.
+R5_F_CURRENT_SOURCE_REVISION='R5_HOSTED_UBUNTU24_STAGE_B_IMAGE23_ACL_CURRENT_F_SOURCE_20261130_V29'
+R5_F_CURRENT_PINS=types.MappingProxyType({
+    **R5_IMAGE23_ACL_NAMESPACE_RUNTIME_PINS,
+    COMPILER:'0700eb4d666779a0e9f96c0d93683dca2a2bb986a25cd4b3af3908aeabbdc782',
+    COMPLETION:'76ca102835bc6e766556e4241822d80d5aa5b5b2a18195feb6631edefdd80038',
+})
+
+
 def _selection(profile,source_revision=None):
+    if source_revision == R5_F_CURRENT_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('F current source requires the fixed R5 hosted source profile')
+        return R5_F_CURRENT_PINS,R5_IMAGE23_RUNTIME_BASE_SELECTION,R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,R5_IMAGE23_RUNTIME_EXECUTION_SELECTION,R5_IMAGE23_RUNTIME_ORIGINS
     if source_revision == R5_IMAGE23_ACL_NAMESPACE_RUNTIME_SOURCE_REVISION:
         if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
             raise ValueError('image23 namespace ACL runtime source requires the fixed R5 hosted source profile')
@@ -756,7 +770,8 @@ def _read(name, profile=PROFILE,source_revision=None):
                             R5_IMAGE23_CACHE02_ENTROPY_RUNTIME_SOURCE_REVISION) and name == EXECUTOR
             and pins.get(name) == R5_HOSTED_ENTROPY_EXECUTOR_SHA256):
         physical = R5_HOSTED_ENTROPY_EXECUTOR_MEMBER
-    if (source_revision == R5_IMAGE23_ACL_NAMESPACE_RUNTIME_SOURCE_REVISION and name == EXECUTOR
+    if (source_revision in (R5_IMAGE23_ACL_NAMESPACE_RUNTIME_SOURCE_REVISION, R5_F_CURRENT_SOURCE_REVISION)
+            and name == EXECUTOR
             and pins.get(name) == R5_HOSTED_ACL_NAMESPACE_EXECUTOR_SHA256):
         physical = R5_HOSTED_ACL_NAMESPACE_EXECUTOR_MEMBER
     path=ROOT/physical
@@ -831,7 +846,7 @@ class _Engine:
                                     R5_IMAGE23_CACHE02_RUNTIME_SOURCE_REVISION,
                                     R5_IMAGE23_ENTROPY_RUNTIME_SOURCE_REVISION,
                                     R5_IMAGE23_CACHE02_ENTROPY_RUNTIME_SOURCE_REVISION,
-                                    R5_IMAGE23_ACL_NAMESPACE_RUNTIME_SOURCE_REVISION):
+                                    R5_IMAGE23_ACL_NAMESPACE_RUNTIME_SOURCE_REVISION, R5_F_CURRENT_SOURCE_REVISION):
             validate_git_directory_selection_v1(selection)
         # The unchanged data reader names its historical logical fixture key.
         # This explicit map binds that key to the separately captured execution
