@@ -24,23 +24,30 @@ import zlib
 ENV = "IMPLEMENTAUDIT_PORTAL_CAPTURE"
 PROFILE = "DOCS_PORTAL_TEST_V1"
 COMPOSED_PROFILE = "DOCS_PORTAL_TEST_V2"
+CURRENT_PROFILE = "DOCS_PORTAL_TEST_V3"
+PACKED_PROFILES = (COMPOSED_PROFILE, CURRENT_PROFILE)
 NODE = "COMMAND:tests/docs-portal.test.sh:0"
 SOURCES = ("scripts/build-docs-portal.py", "scripts/check-docs-portal.py",
            "tests/docs-portal.test.sh", "scripts/verify-docs-portal.sh")
 # These inspected source contracts deliberately refuse unreviewed successors.
 SOURCE_PINS = {'scripts/build-docs-portal.py': 'e7d38cd1a44b7a435e67de6e5bfae2f96c1be5968b7237e2deaf8681935cfd9a', 'scripts/check-docs-portal.py': '83fc7248cba28f6c2e0db63da6ea453c8ada628e3ab371b78d9be1b209aeaf84', 'tests/docs-portal.test.sh': 'e4e2bdcf01a0e9a64bd18e4abcdbd0d6b48806f014c6750824a437fa371908d7', 'scripts/verify-docs-portal.sh': '8dee1bbb3aeab177c261fa6fcfe1f79b6a2d9b277068a11eddf9b144540b3ecb'}
+COMPOSED_SOURCE_PINS = SOURCE_PINS | {
+    'tests/docs-portal.test.sh': 'b38b4de3ef03352f75c7c2094637471bf2bd05e45ca3f69a0c709dde6f5b91b3',
+    'scripts/check-evolved-programme-docs.py': 'f3165fd939d63f78eb53de3fc53cf9bed461a4f3055d3e01262da4506c81ec33',
+    'scripts/check-public-claim-boundaries.sh': '88dc668e9f645647bead9d85061b9a915a09be49f9f0eb0c758c8b39a191e4f2',
+}
 SOURCE_CONTRACTS = {
     PROFILE: SOURCE_PINS,
-    COMPOSED_PROFILE: SOURCE_PINS | {
-        'tests/docs-portal.test.sh': 'b38b4de3ef03352f75c7c2094637471bf2bd05e45ca3f69a0c709dde6f5b91b3',
-        'scripts/check-evolved-programme-docs.py': 'f3165fd939d63f78eb53de3fc53cf9bed461a4f3055d3e01262da4506c81ec33',
-        'scripts/check-public-claim-boundaries.sh': '88dc668e9f645647bead9d85061b9a915a09be49f9f0eb0c758c8b39a191e4f2',
+    COMPOSED_PROFILE: COMPOSED_SOURCE_PINS,
+    CURRENT_PROFILE: COMPOSED_SOURCE_PINS | {
+        'scripts/check-docs-portal.py': '77003039623b1d1bea12eb85206f17ebbd115e36dd5323f3eac73bf1dc016c50',
     },
 }
 LIMITS = dict(events=64, entries=4096, depth=32, file_bytes=16 * 1024 * 1024,
               tree_bytes=64 * 1024 * 1024, stream_bytes=8 * 1024 * 1024,
               session_bytes=512 * 1024 * 1024, runtime_bytes=128 * 1024 * 1024, wall_seconds=120)
-PROFILE_LIMITS = {PROFILE: LIMITS, COMPOSED_PROFILE: dict(LIMITS, source_bytes=128 * 1024 * 1024)}
+PROFILE_LIMITS = {PROFILE: LIMITS, **{name: dict(LIMITS, source_bytes=128 * 1024 * 1024)
+                                    for name in PACKED_PROFILES}}
 # Incompressible members may need a small framing overhead. This is a physical
 # file ceiling only; the original member and each original tree stay bounded.
 PACKED_MEMBER_LIMIT = LIMITS["file_bytes"] + 64 * 1024
@@ -420,15 +427,18 @@ def profile():
 
 
 def observed_sources(root):
-    test = SOURCES[2]
+    checker, test = SOURCES[1:3]
     _, test_member = read(root / test)
-    selected = next((profile for profile, pins in SOURCE_CONTRACTS.items()
-                     if pins[test] == test_member["sha256"]), None)
-    if selected is None:
+    candidates = [name for name, pins in SOURCE_CONTRACTS.items() if pins[test] == test_member["sha256"]]
+    if not candidates:
         raise CaptureError("unsupported portal source contract: " + test)
-    result = {test: test_member}
+    _, checker_member = read(root / checker)
+    selected = next((name for name in candidates if SOURCE_CONTRACTS[name][checker] == checker_member["sha256"]), None)
+    if selected is None:
+        raise CaptureError("unsupported portal source contract: " + checker)
+    result = {test: test_member, checker: checker_member}
     for name, pin in SOURCE_CONTRACTS[selected].items():
-        if name == test:
+        if name in result:
             continue
         _, member = read(root / name)
         if member["sha256"] != pin:
@@ -734,7 +744,7 @@ def capture(operation, script):
     event = None
     try:
         with live_request() as (path, request):
-            packed = request["profile"] == COMPOSED_PROFILE
+            packed = request["profile"] in PACKED_PROFILES
             node = registered_node(path, request)
             names = event_names(path)
             used = 0
@@ -769,8 +779,12 @@ def capture(operation, script):
                           previous_event_sha256=None if not names else digest(read(path / names[-1] / "event.json")[0]),
                           stdout=read(event / "stdout.log", LIMITS["stream_bytes"])[1],
                           stderr=read(event / "stderr.log", LIMITS["stream_bytes"])[1], timed_out=timed_out)
-            if timed_out or runtime_observation() != runtime or result["source_after"] != inv["source_context"]:
-                result["capture_status"] = "SOURCE_RUNTIME_OR_TIMEOUT_REFUSAL"
+            if timed_out:
+                result["capture_status"] = "INVOCATION_TIMEOUT"
+            elif runtime_observation() != runtime:
+                result["capture_status"] = "RUNTIME_OBSERVATION_DRIFT"
+            elif result["source_after"] != inv["source_context"]:
+                result["capture_status"] = "SOURCE_OBSERVATION_DRIFT"
             if operation == "BUILD" and code == 0:
                 artifact, _, stored = tree(target, event / "artifact", packed=packed,
                                            byte_budget=remaining - result["stdout"]["bytes"] - result["stderr"]["bytes"])
@@ -833,7 +847,7 @@ def exit_result(code):
 def verify(path, request, *, require_complete):
     """Validate restored declarations and all retained bytes; no live authentication."""
     validate_request(request)
-    packed = request["profile"] == COMPOSED_PROFILE
+    packed = request["profile"] in PACKED_PROFILES
     if read(path / "request.json")[0] != encode(request):
         raise CaptureError("portal request differs from original qualifier binding")
     lock, lock_member = read(path / "lock")
@@ -873,9 +887,21 @@ def verify(path, request, *, require_complete):
     events, previous, total = {}, None, 0
     for index, name in enumerate(names):
         event = path / name
-        record = load(event / "event.json")
-        inv = record["invocation"]
         slot = request["plan"][index]
+        event_sha256 = None
+        def require_event(condition, guard):
+            if not condition:
+                fingerprint = f" [retained event SHA-256 {event_sha256}]" if event_sha256 is not None else ""
+                raise CaptureError(
+                    f"portal event {index:04d} {slot['operation']} {slot['context']}/{slot['target']}: {guard}{fingerprint}")
+
+        try:
+            event_bytes, _ = read(event / "event.json")
+            event_sha256 = digest(event_bytes)
+            record = strict_json(event_bytes)
+        except (OSError, ValueError):
+            require_event(False, "retained event declaration unreadable")
+        inv = record.get("invocation") if type(record) is dict else None
         required = {"schema", "invocation", "operation", "ordinal", "exit", "status", "expected_exit", "capture_status",
                     "runtime", "artifact", "generation", "consumed_generation", "input_stamps", "after_stamps", "source_after",
                     "previous_event_sha256", "stdout", "stderr", "timed_out"}
@@ -883,20 +909,40 @@ def verify(path, request, *, require_complete):
             required.add("stored_artifact_bytes")
         invocation_fields = {"operation", "ordinal", "node", "run_id", "cwd", "source_root", "script", "argv",
                              "process_argv", "artifact_path", "source_context", "lineage", "request_sha256", "sources"}
-        if (set(record) != required or set(inv) != invocation_fields or record["schema"] != "implementaudit.portal-event.v1" or
-                type(record["ordinal"]) is not int or record["ordinal"] != index or type(inv["ordinal"]) is not int or inv["ordinal"] != index or
-                record["operation"] != slot["operation"] or inv["operation"] != slot["operation"] or
-                inv["run_id"] != request["run_id"] or inv["node"] != NODE or inv["cwd"] != request["source_root"] or
-                inv["request_sha256"] != digest(encode(request)) or inv["sources"] != request["sources"] or
-                encode(record["source_after"]) != encode(inv["source_context"]) or
-                record["previous_event_sha256"] != previous or type(record["exit"]) is not int or
-                type(record["expected_exit"]) is not int or record["expected_exit"] != slot["exit"] or
-                record["status"] != ("SUCCESS" if record["exit"] == 0 else "INTERRUPTED" if record["exit"] < 0 else "FAILURE") or
-                record["capture_status"] != "COMPLETE" or record["timed_out"] is not False or
-                read(event / "exit-code.txt")[0] != (str(record["exit"]) + "\n").encode() or
-                read(event / "invocation.json")[0] != encode(inv) or
-                read(event / "runtime.json")[0] != encode(record["runtime"])):
-            raise CaptureError("inconsistent portal event/source/result/order")
+        require_event(type(record) is dict and type(inv) is dict and set(record) == required and
+                      set(inv) == invocation_fields and record["schema"] == "implementaudit.portal-event.v1",
+                      "inconsistent event or invocation fields")
+        require_event(type(record["ordinal"]) is int and record["ordinal"] == index and
+                      type(inv["ordinal"]) is int and inv["ordinal"] == index and
+                      record["operation"] == slot["operation"] and inv["operation"] == slot["operation"],
+                      "inconsistent slot order or operation")
+        require_event(inv["run_id"] == request["run_id"] and inv["node"] == NODE and
+                      inv["cwd"] == request["source_root"] and
+                      inv["request_sha256"] == digest(encode(request)) and inv["sources"] == request["sources"],
+                      "inconsistent run, node, cwd or acquired source binding")
+        require_event(record["previous_event_sha256"] == previous, "inconsistent event digest chain")
+        code = record["exit"]
+        require_event(type(code) is int and type(record["expected_exit"]) is int and
+                      record["expected_exit"] == slot["exit"] and
+                      record["status"] == ("SUCCESS" if code == 0 else "INTERRUPTED" if code < 0 else "FAILURE"),
+                      "inconsistent declared exit or status")
+        state = record["capture_status"]
+        for member, expected in (("exit-code.txt", (str(code) + "\n").encode()),
+                                 ("invocation.json", encode(inv)), ("runtime.json", encode(record["runtime"]))):
+            try:
+                original = read(event / member)[0]
+            except (OSError, ValueError):
+                require_event(False, "unreadable retained " + member)
+            require_event(original == expected, "inconsistent retained " + member)
+        exit_label = str(code) if bounded_integer(code, -255, 255) else "outside exit range"
+        require_event(record["timed_out"] is False,
+                      f"child timeout or invalid timeout declaration (original exit {exit_label})")
+        require_event(encode(record["source_after"]) == encode(inv["source_context"]),
+                      f"source observations differ across the invocation (original exit {exit_label})")
+        known_states = ("INVOCATION_TIMEOUT", "RUNTIME_OBSERVATION_DRIFT", "SOURCE_OBSERVATION_DRIFT",
+                        "SOURCE_RUNTIME_OR_TIMEOUT_REFUSAL", "CHECKER_INPUT_DRIFT")
+        state_label = state if state in known_states else "unknown capture status"
+        require_event(state == "COMPLETE", f"{state_label} (original exit {exit_label})")
         validate_lineage(inv["lineage"], node["owner"])
         validate_runtime_observation(record["runtime"], inv["lineage"][0])
         if require_complete and record["exit"] != slot["exit"]:
@@ -979,6 +1025,7 @@ def verify(path, request, *, require_complete):
             raise CaptureError("inconsistent portal event start")
         events[name] = record
         previous = digest(read(event / "event.json")[0])
+        require_event(previous == event_sha256, "retained event declaration changed during verification")
     returned = load(path / "node-return.json") if (path / "node-return.json").exists() else None
     if returned is not None and (set(returned) != {"run_id", "node", "owner", "shell_exit_at_cleanup", "events", "complete"} or
             returned["run_id"] != request["run_id"] or returned["node"] != NODE or returned["owner"] != node["owner"] or

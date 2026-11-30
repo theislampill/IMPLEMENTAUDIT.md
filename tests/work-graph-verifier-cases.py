@@ -271,6 +271,25 @@ def packed_portal_integrity_cases(first_event, changed_file, refused):
             refused("malformed or extra packed artifact frame", b"invalid packed portal artifact member")
 
 
+def portal_event_diagnostic_cases(first_event, changed_file, refused):
+    event_path = first_event / "event.json"
+    original = json.loads(event_path.read_bytes())
+    for field, value, diagnostic in (
+        ("ordinal", 1, b"inconsistent slot order or operation"),
+        ("previous_event_sha256", "0" * 64, b"inconsistent event digest chain"),
+        ("source_after", {}, b"source observations differ across the invocation"),
+        ("capture_status", "RUNTIME_OBSERVATION_DRIFT", b"RUNTIME_OBSERVATION_DRIFT (original exit 0)"),
+    ):
+        candidate = json.dumps(dict(original, **{field: value})).encode()
+        with changed_file(event_path, candidate):
+            refused("event diagnostic for " + field, diagnostic)
+    timed_out = dict(original, exit=-9, status="INTERRUPTED", capture_status="INVOCATION_TIMEOUT", timed_out=True)
+    with changed_file(event_path, json.dumps(timed_out).encode()), changed_file(first_event / "exit-code.txt", b"-9\n"):
+        refused("timeout retains original exit", b"child timeout or invalid timeout declaration (original exit -9)")
+    with changed_file(first_event / "exit-code.txt", b"7\n"):
+        refused("changed original exit diagnostic", b"inconsistent retained exit-code.txt")
+
+
 def portal_capture_cases(directory):
     """Actual registered portal test, including its temporary copied sources.
 
@@ -312,7 +331,7 @@ def portal_capture_cases(directory):
     assert record["schema"] == "implementaudit.verifier-run.v4"
     portal = record["portal_events"]
     assert portal["complete"] and portal["coverage"] == "FINITE_PORTAL_INVOCATIONS_COMPLETE"
-    assert portal["request"]["profile"] == "DOCS_PORTAL_TEST_V2"
+    assert portal["request"]["profile"] == "DOCS_PORTAL_TEST_V3"
     assert len(portal["events"]) == 49
     events = [json.loads((output / "portal-events" / name / "event.json").read_bytes())
               for name in portal["events"]]
@@ -374,6 +393,7 @@ def portal_capture_cases(directory):
         finally:
             backup.rename(original)
     packed_portal_integrity_cases(first_event, changed_file, refused)
+    portal_event_diagnostic_cases(first_event, changed_file, refused)
     extra = artifact / "foreign.txt"
     extra.write_text("not part of this generation\n")
     try:
@@ -518,7 +538,7 @@ def portal_capture_cases(directory):
     assert not (drift / "result.json").exists()
 
     # Unsupported source and inherited capture requests refuse before dispatch.
-    for relative in ("scripts/build-docs-portal.py", "tests/docs-portal.test.sh",
+    for relative in ("scripts/build-docs-portal.py", "scripts/check-docs-portal.py", "tests/docs-portal.test.sh",
                      "scripts/check-public-claim-boundaries.sh", "scripts/check-evolved-programme-docs.py"):
         producer = root / relative
         with changed_file(producer, producer.read_bytes() + b"\n# unreviewed source successor\n"):

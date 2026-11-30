@@ -588,6 +588,10 @@ def local_target(out_dir: Path, html_path: Path, href: str) -> tuple[Path | None
 
 
 def validate_links(out_dir: Path, html_files: list[Path]) -> None:
+    max_cached_targets = 128
+    max_cached_chars = 32 * 1024 * 1024
+    ids_by_target: dict[Path, tuple[str, set[str], int]] = {}
+    cached_chars = 0
     for html_path in html_files:
         html_text = html_path.read_text(encoding="utf-8")
         for href in refs_in(html_text):
@@ -603,7 +607,20 @@ def validate_links(out_dir: Path, html_files: list[Path]) -> None:
                 fail(f"{html_path.relative_to(out_dir).as_posix()}: broken local link: {href}")
                 continue
             if fragment and target.suffix.lower() == ".html":
-                target_ids = set(ids_in(target.read_text(encoding="utf-8")))
+                # Reread each target so link checks still observe content changes.
+                target_html = target.read_text(encoding="utf-8")
+                cached = ids_by_target.get(target)
+                if cached is not None and cached[0] == target_html:
+                    target_ids = cached[1]
+                else:
+                    if cached is not None:
+                        cached_chars -= cached[2]
+                        del ids_by_target[target]
+                    target_ids = set(ids_in(target_html))
+                    entry_chars = len(target_html) + len(target_ids) + sum(map(len, target_ids))
+                    if len(ids_by_target) < max_cached_targets and cached_chars + entry_chars <= max_cached_chars:
+                        ids_by_target[target] = (target_html, target_ids, entry_chars)
+                        cached_chars += entry_chars
                 if fragment not in target_ids:
                     fail(
                         f"{html_path.relative_to(out_dir).as_posix()}: "
