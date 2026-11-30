@@ -3,7 +3,10 @@
 from pathlib import Path
 import ast,ctypes,ctypes.util,hashlib,json,os,shutil,sys,tempfile,types,unittest
 
-ROOT=Path(__file__).resolve().parents[1]
+from retained_history_fixture import prime_omitted_history, read_omitted_history
+
+CHECKOUT=Path(__file__).resolve().parents[1]
+ROOT=CHECKOUT
 if '--source-root' in sys.argv:
  i=sys.argv.index('--source-root');ROOT=Path(sys.argv[i+1]).resolve();del sys.argv[i:i+2]
 BASELINE=None
@@ -40,6 +43,8 @@ V13_MEMBER=V13_ROOT+COMPILER
 V12_COMPILER='ac4cc4180b1d4225b36252080245c5afd6824aaae5624b784b06e49a763bf772'
 V12_ROOT='test-support/r5-verifier-scan-history/v12-source/'
 V12_MEMBER=V12_ROOT+COMPILER
+V12_PREFIX=V12_ROOT+'scripts/qualify-work-graph-prefix.py'
+V12_PREFIX_SHA256='ff5dbdce5b4419268b0fc11c4659763ad68d40e32f18f721b6093a7dd269b7ab'
 V11_COMPILER='226f4897a5e8edd0ffe460426a9b2995cd5f2bcfb169b68978ae727d065f685b'
 V11_MEMBER='test-support/r5-native-owner-profile-history/14ed-source/skills/implementaudit/scripts/compile-work-graph.py'
 # Exact historical V9-V10 compiler (the 8754 bytes), kept as an explicit retained member.
@@ -72,6 +77,21 @@ def literal(value):
  if hasattr(value,'items'):return {k:literal(v) for k,v in value.items()}
  if isinstance(value,(tuple,list)):return tuple(literal(v) for v in value)
  return value
+
+class OmittedHistoryCases(unittest.TestCase):
+ def test_donor_member_preserves_exact_bytes_and_mode(self):
+  raw, mode = read_omitted_history(CHECKOUT, V12_PREFIX, V12_PREFIX_SHA256)
+  self.assertEqual((sha(raw), mode), (V12_PREFIX_SHA256, 0o644))
+  with self.assertRaisesRegex(ValueError, 'selected retained fixture digest'):
+   read_omitted_history(CHECKOUT, V12_PREFIX, '0' * 64)
+
+ def test_paths_outside_incoming_history_do_not_fall_back(self):
+  for path in (LOADER, V10_MEMBER, V12_ROOT + '../escape.py'):
+   with self.subTest(path=path), self.assertRaises(FileNotFoundError):
+    read_omitted_history(CHECKOUT, path)
+  with tempfile.TemporaryDirectory() as temporary, self.assertRaises(FileNotFoundError):
+   read_omitted_history(Path(temporary), V12_PREFIX)
+
 
 @unittest.skipUnless(os.name=='posix','C5 source custody needs POSIX descriptor/mode controls')
 class SourceReceiving(unittest.TestCase):
@@ -113,8 +133,16 @@ class SourceReceiving(unittest.TestCase):
   names.add('test-support/r5-shared-successor-prefix-history/v16-source/scripts/qualify-work-graph-prefix.py')
   for attr in F.HISTORIES:names.update(row[0] for row in getattr(L,attr,{}).values())
   for attr in ('R5_RUNTIME_DIRECTORY_REASON_EXECUTOR_MEMBER','R5_RUNTIME_DEFAULT_ACL_EXECUTOR_MEMBER','R5_RUNTIME_DIRECTORY_MODE_EXECUTOR_MEMBER'):names.add(getattr(L,attr))
-  for name in names:
-   p=self.source/name;p.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(ROOT/name,p);p.chmod((ROOT/name).stat().st_mode&0o777)
+  for name in sorted(names):
+   p=self.source/name;p.parent.mkdir(parents=True,exist_ok=True)
+   try:
+    shutil.copyfile(ROOT/name,p)
+   except FileNotFoundError:
+    raw,mode=read_omitted_history(ROOT,name)
+    p.write_bytes(raw)
+   else:
+    mode=(ROOT/name).stat().st_mode&0o777
+   p.chmod(mode)
   self.S=load(self.source/'scripts/qualify-work-graph-c5-setup.py','actual_hosted_reader')
 
  def current(self):return self.S.hosted_current_owner(self.source)
@@ -126,6 +154,10 @@ class SourceReceiving(unittest.TestCase):
 
  def engine(self,revision_name,name='selected_revision_loader'):
   L=load(self.source/LOADER,name);return L,L._Engine(L.R5_HOSTED_PROFILE,source_revision=getattr(L,revision_name))
+
+ def test_source_fixture_preserves_retained_prefix(self):
+  path=self.source/V12_PREFIX
+  self.assertEqual((sha(path.read_bytes()),path.stat().st_mode&0o777), (V12_PREFIX_SHA256,0o644))
 
  def test_actual_current_v11_reader_and_compiler_capture(self):
   # Keep the report ID while checking the active and retained selections.
@@ -541,6 +573,9 @@ class SourceReceiving(unittest.TestCase):
    self.assertGreaterEqual(accepted,25)
 
 if __name__=='__main__':
+ prime_omitted_history(ROOT)
+ if CHECKOUT != ROOT:
+  prime_omitted_history(CHECKOUT)
  def fence(event,args):
   if event.startswith(('subprocess.','socket.','ctypes.')) or event in ('os.fork','os.exec','os.posix_spawn','os.system','os.kill','os.killpg'):
    raise AssertionError('C5 SOURCE CONTROL ATTEMPTED DISPATCH_OR_NATIVE_EFFECT: '+event)

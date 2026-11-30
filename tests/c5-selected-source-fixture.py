@@ -10,6 +10,8 @@ from pathlib import Path, PurePosixPath
 import stat
 import types
 
+from retained_history_fixture import read_omitted_history
+
 LOADER = 'scripts/load-work-graph-c5-executor.py'
 QUALIFIER = 'scripts/qualify-work-graph-verifier.py'
 COMPILER = 'skills/implementaudit/scripts/compile-work-graph.py'
@@ -84,9 +86,14 @@ def relative(value):
     return value
 
 
-def read_member(source, name, expected=None):
+def read_member(source, name, expected=None, *, include_omitted=False):
     path = source / relative(name)
-    first = path.lstat()
+    try:
+        first = path.lstat()
+    except FileNotFoundError:
+        if include_omitted:
+            return read_omitted_history(source, name, expected)
+        raise
     require(stat.S_ISREG(first.st_mode) and first.st_nlink == 1
             and 0 < first.st_size <= 1024**2 and stat.S_IMODE(first.st_mode) in (0o644, 0o755),
             'ordinary source member')
@@ -226,7 +233,7 @@ def write_plan(source, destination, mode, owner, loader_raw, loader_permissions)
     plan, base = selected_plan(owner, mode)
     buffers = {LOADER: (loader_raw, loader_permissions)}
     for name, row in plan.items():
-        buffers[name] = read_member(source, row['source'], row['sha256'])
+        buffers[name] = read_member(source, row['source'], row['sha256'], include_omitted=True)
     if mode in R5_MODES:
         selection = json.loads(buffers[base][0])
         members = set(selection['programs']) | set(selection['payload_sources'])
@@ -241,7 +248,8 @@ def write_plan(source, destination, mode, owner, loader_raw, loader_permissions)
                 elif (name == 'scripts/package-contract.py'
                       and selection['programs'][name] == '506d52a9e12261c295a1bf0fe16e4cf4c382ec06335feeb8806f404396568c1f'):
                     historical_builder = 'test-support/r5-verifier-scan-history/v12-source/' + name
-                    buffers[name] = read_member(source, historical_builder, selection['programs'][name])
+                    buffers[name] = read_member(source, historical_builder, selection['programs'][name],
+                                                include_omitted=True)
                 else:
                     buffers[relative(name)] = read_member(source, name)
     require(0 < len(buffers) <= 128 and sum(len(raw) for raw, _ in buffers.values()) <= 8 * 1024**2,

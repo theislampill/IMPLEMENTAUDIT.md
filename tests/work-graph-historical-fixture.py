@@ -145,20 +145,32 @@ def load(name, path):
     return module
 
 
-def copy_engine(destination):
-    """Current driver/compiler/helper with exact historical runner and prefix."""
+def engine_input(name):
+    """Read a checkout member or an exact archived engine input for scratch."""
+    path = ROOT / name
+    try:
+        return path.read_bytes(), path.stat().st_mode & 0o777
+    except FileNotFoundError:
+        from retained_history_fixture import read_omitted_history
+        return read_omitted_history(ROOT, name)
+
+
+def copy_engine(destination, *, current=False):
+    """Copy the current engine with exact prefix and runner selections."""
     destination = Path(destination)
     for name in ENGINE_NAMES:
         path = destination / name
         path.parent.mkdir(parents=True, exist_ok=True)
-        if name == "scripts/qualify-work-graph-prefix.py":
+        if not current and name == "scripts/qualify-work-graph-prefix.py":
             raw = original(name)
-        elif name == "scripts/run-work-graph-verifier.sh":
+            mode = (ROOT / name).stat().st_mode & 0o777
+        elif not current and name == "scripts/run-work-graph-verifier.sh":
             raw = selected_input_bytes(name, ORIGINAL105_RUNNER["sha256"])
+            mode = (ROOT / name).stat().st_mode & 0o777
         else:
-            raw = (ROOT / name).read_bytes()
+            raw, mode = engine_input(name)
         path.write_bytes(raw)
-        path.chmod((ROOT / name).stat().st_mode & 0o777)
+        path.chmod(mode)
     return destination
 
 

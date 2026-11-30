@@ -597,7 +597,7 @@ class CurrentCompositeSourceCases(unittest.TestCase):
                          (105, "COMMAND:tests/custody-append.test.sh:0"))
         self.assertEqual(qualifier._FINITE_MODES["custody-append-current"], helper.CURRENT_CUSTODY_APPEND_PROFILE)
         self.assertEqual(qualifier._FINITE_MODES["custody-append-scan-repaired"], profile)
-        predecessor = (ROOT / "test-support/r5-verifier-scan-history/v12-source" / helper.REGISTRY).read_bytes()
+        predecessor, _ = H.engine_input("test-support/r5-verifier-scan-history/v12-source/" + helper.REGISTRY)
         helper.select_node(qualifier.WG, predecessor, {}, profile=helper.CURRENT_CUSTODY_APPEND_PROFILE)
         with self.assertRaisesRegex(ValueError, "registry"):
             helper.select_node(qualifier.WG, predecessor, {}, profile=profile)

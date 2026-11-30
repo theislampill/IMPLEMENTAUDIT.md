@@ -87,7 +87,7 @@ class FactoryCases(unittest.TestCase):
 
     def test_all_explicit_profiles_have_separate_live_session_custody(self):
         self.assertEqual(self.q._FINITE_MODES, PROFILES)
-        current = load()
+        current = load(H.copy_engine(self.base / "current-engine", current=True))
         sessions = [(current if mode in SELECTED_PREFIX else self.q).create_finite_leaf_session(
                         ROOT, self.base / mode, profile=profile)
                     for mode, profile in PROFILES.items()]
@@ -102,13 +102,13 @@ class FactoryCases(unittest.TestCase):
             with self.assertRaises(TypeError):
                 s.run(receipt={"exit": 0})
 
-    def test_current_checkout_factory_binds_explicit_current_profile(self):
-        current = load()
+    def test_copied_current_factory_binds_explicit_archived_profile(self):
+        current = load(H.copy_engine(self.base / "current-engine", current=True))
         session = current.create_finite_leaf_session(ROOT, self.base / "current-profile",
                     profile=PROFILES["custody-append-current"])
         prefix = SELECTED_PREFIX["custody-append-current"]
         self.assertEqual(session.SCOPE, PROFILES["custody-append-current"])
-        self.assertEqual(session._engine[prefix], current.sha((ROOT / prefix).read_bytes()))
+        self.assertEqual(session._engine[prefix], current.sha(H.engine_input(prefix)[0]))
         session._custody()
         self.assertEqual(session.dispatch_count, 0)
         self.assertEqual(list(session.output.rglob("receipt.json")), [])
@@ -116,13 +116,12 @@ class FactoryCases(unittest.TestCase):
     def test_current_prefix_drift_and_unreviewed_successor_refuse(self):
         for mode, prefix in SELECTED_PREFIX.items():
             with self.subTest(mode=mode):
-                engine = H.copy_engine(self.base / ("engine-" + mode))
+                engine = H.copy_engine(self.base / ("engine-" + mode), current=True)
                 path = engine / prefix
-                path.write_bytes((ROOT / prefix).read_bytes())
                 current = load(engine)
                 session = current.create_finite_leaf_session(ROOT, self.base / ("bound-" + mode),
                             profile=PROFILES[mode])
-                self.assertEqual(session._engine[prefix], current.sha((ROOT / prefix).read_bytes()))
+                self.assertEqual(session._engine[prefix], current.sha(H.engine_input(prefix)[0]))
                 path.write_bytes(path.read_bytes() + b"\n# unreviewed successor\n")
                 with self.assertRaisesRegex(ValueError, "loaded prefix helper differs"):
                     session._custody()
