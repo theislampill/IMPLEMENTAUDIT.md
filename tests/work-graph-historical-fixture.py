@@ -9,6 +9,7 @@ import hashlib
 import importlib.util
 import io
 import json
+from runpy import run_path
 from pathlib import Path
 import shutil
 import tarfile
@@ -145,14 +146,17 @@ def load(name, path):
     return module
 
 
+_read_omitted_history = run_path(str(Path(__file__).with_name("retained_history_fixture.py")))[
+    "read_omitted_history"]
+
+
 def engine_input(name):
     """Read a checkout member or an exact archived engine input for scratch."""
     path = ROOT / name
     try:
         return path.read_bytes(), path.stat().st_mode & 0o777
     except FileNotFoundError:
-        from retained_history_fixture import read_omitted_history
-        return read_omitted_history(ROOT, name)
+        return _read_omitted_history(ROOT, name)
 
 
 def copy_engine(destination, *, current=False):

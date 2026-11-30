@@ -298,7 +298,7 @@ class DagCase(unittest.TestCase):
         return "CAPACITY ACTIVE_1 FREE_1 B_DEFERRED" + (" OVERRIDE_REFUSED" if overspend else "")
 
     def unknown_population(self, *, mutate=False):
-        # R34 owns explicit UNKNOWN census accounting. The native document
+        # R0034 owns explicit UNKNOWN census accounting. The native document
         # schema has no UNKNOWN node-state operand.
         self.node("B")["state"] = "UNKNOWN"
         self.fixture.write_source()

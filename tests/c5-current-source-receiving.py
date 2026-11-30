@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 """Exact current/frozen C5 source readers; no setup, provider or dispatch."""
 from pathlib import Path
+from runpy import run_path
 import ast,ctypes,ctypes.util,hashlib,json,os,shutil,sys,tempfile,types,unittest
 
-from retained_history_fixture import prime_omitted_history, read_omitted_history
+_history_reader = run_path(str(Path(__file__).with_name('retained_history_fixture.py')))
+prime_omitted_history = _history_reader['prime_omitted_history']
+read_omitted_history = _history_reader['read_omitted_history']
 
 CHECKOUT=Path(__file__).resolve().parents[1]
 ROOT=CHECKOUT
@@ -101,7 +104,7 @@ class SourceReceiving(unittest.TestCase):
   self.addCleanup(self.temp.cleanup)
   self.parent=Path(self.temp.name);self.source=self.parent/'source'
   L=load(ROOT/LOADER,'declared_current_loader');F=load(ROOT/'tests/c5-selected-source-fixture.py','declared_fixture')
-  names={LOADER,'scripts/qualify-work-graph-c5-setup.py','tests/c5-selected-source-fixture.py'}
+  names={LOADER,'scripts/qualify-work-graph-c5-setup.py','tests/c5-selected-source-fixture.py', 'tests/retained_history_fixture.py'}
   names.add('test-support/r5-continuity-compiler-history/MANIFEST.json')
   names.add('test-support/r5-dg17-composed-compiler-history/MANIFEST.json')
   names.add('test-support/r5-native-owner-profile-history/MANIFEST.json')

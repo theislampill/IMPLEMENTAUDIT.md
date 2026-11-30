@@ -9,6 +9,7 @@ import json
 import os
 import re
 from pathlib import Path
+from runpy import run_path
 import shutil
 import subprocess
 import sys
@@ -18,7 +19,8 @@ import unittest
 from argparse import Namespace
 from unittest import mock
 
-from retained_history_fixture import read_omitted_history
+read_omitted_history = run_path(str(Path(__file__).with_name("retained_history_fixture.py")))[
+    "read_omitted_history"]
 
 ROOT = Path(__file__).resolve().parents[1]
 CORE = ROOT / "skills/implementaudit/scripts"

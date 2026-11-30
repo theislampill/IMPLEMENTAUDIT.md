@@ -8,10 +8,13 @@ import hashlib
 import json
 import os
 from pathlib import Path, PurePosixPath
+from runpy import run_path
 import stat
 import types
 
-from retained_history_fixture import _git, read_omitted_history
+_history_reader = run_path(str(Path(__file__).with_name('retained_history_fixture.py')))
+_git = _history_reader['_git']
+read_omitted_history = _history_reader['read_omitted_history']
 
 LOADER = 'scripts/load-work-graph-c5-executor.py'
 QUALIFIER = 'scripts/qualify-work-graph-verifier.py'
