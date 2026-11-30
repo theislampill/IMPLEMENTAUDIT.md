@@ -266,6 +266,22 @@ establish current runtime state, grant authority, or certify a native episode.
   and receipts. This registry is not a live publication ledger; consult actual
   branch state and those exact receipts before advancing the next transition.
 
+## CLOSURE-F-PR-VALIDATION
+
+- Scope: the same-repository pull request from `closure/dg16-18` into the
+  owner-merged `main`, with a single publisher. Sources are
+  [validate.yml](.github/workflows/validate.yml), the PR head and the run record.
+- The prepared branch, remote branch, draft PR, checked-out head, package job
+  result and downstream acceptance are independent. The closure PR checkout
+  uses its exact head and full Git history for the pinned archived fixtures.
+  Other validation checkouts keep their existing ref selection.
+- Before publishing, confirm the one expected target and current main, inspect
+  triggered workflows, and point only the authorized branch at the reviewed
+  commit. An ambiguous publish reconciles the exact ref before any retry.
+- A draft PR triggers ordinary validation. Job success counts only for its
+  checked source and package suite. Retired hosted workflows, the owner's main
+  merge, lane acceptance and release are separate.
+
 ## DG18-C02-SOURCE-MATERIALIZATION
 
 - Scope: repo-only `scripts/package-contract.py --materialize-c02-source`.
@@ -450,6 +466,10 @@ establish current runtime state, grant authority, or certify a native episode.
   `cbb616cc` preimages for both registry files. Only fixture construction selects
   them; acquisition never repairs a subject or accepts current substitution.
   Historical image assertions use the original contract, not current path bytes.
+- The [closure fixture reader](tests/retained_history_fixture.py) authenticates
+  exact donor additions omitted from the release tree. A missing committed
+  archive, path mismatch or digest mismatch fails fixture construction. It
+  writes only to test scratch, retaining the original tested profile and mode.
 - The closed changed-profile census includes the registry wrapper. Source controls
   require its positive snapshot and reject current substitutions before runtime,
   dispatch or receipts; same-size retained-specimen corruption also refuses.

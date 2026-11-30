@@ -18,6 +18,8 @@ import unittest
 from argparse import Namespace
 from unittest import mock
 
+from retained_history_fixture import read_omitted_history
+
 ROOT = Path(__file__).resolve().parents[1]
 CORE = ROOT / "skills/implementaudit/scripts"
 PEER = ROOT / "source-peers/native-runtime/skills/implementaudit/scripts"
@@ -28,6 +30,13 @@ def load(name, path):
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
+
+
+def historical_fixture_bytes(path, expected_sha256=None):
+    try:
+        return path.read_bytes()
+    except FileNotFoundError:
+        return read_omitted_history(ROOT, path.relative_to(ROOT).as_posix(), expected_sha256)[0]
 
 
 def attachment_dfa_tables(first=ord('/')):
@@ -1691,7 +1700,11 @@ class CompositeSourceCases(unittest.TestCase):
                 elif name == owner.COMPILER:
                     selected = ROOT / "test-support/work-graph-c5-profile-history/pre-composed-compiler-20261104" / name
                 elif name == owner.PREFIX:
-                    selected = ROOT / "test-support/r5-verifier-scan-history/v12-source" / name
+                    archived = "test-support/r5-verifier-scan-history/v12-source/" + name
+                    raw, mode = read_omitted_history(ROOT, archived, owner.CURRENT_PINS[name])
+                    target.write_bytes(raw)
+                    target.chmod(mode)
+                    continue
                 shutil.copyfile(selected, target)
             yield root, Path(temporary) / "evidence"
 
@@ -1967,12 +1980,12 @@ class CompositeSourceCases(unittest.TestCase):
         self.assertEqual({path.name for path in history.iterdir()}, overrides)
         for name, size, digest, mode in profile:
             path = historical.get(name, (history if name in overrides else CORE) / name)
-            raw = path.read_bytes()
+            raw = historical_fixture_bytes(path, digest)
             self.assertEqual((len(raw), hashlib.sha256(raw).hexdigest()), (size, digest))
         for name in overrides:
             self.assertNotEqual((history / name).read_bytes(), (CORE / name).read_bytes())
         self.assertNotEqual(prior_validator.read_bytes(), (CORE / "validate-run-root.sh").read_bytes())
-        self.assertNotEqual(prior_hot.read_bytes(), (CORE / "canonical_hot_projection.py").read_bytes())
+        self.assertNotEqual(historical_fixture_bytes(prior_hot), (CORE / "canonical_hot_projection.py").read_bytes())
 
     def test_prior_windows_capture_profile_has_exact_physical_members(self):
         """Actual copied file bytes; profile selection only, no native qualification."""
@@ -2006,10 +2019,10 @@ class CompositeSourceCases(unittest.TestCase):
             destination = Path(temporary)
             for name, size, digest, mode in profile:
                 selected = historical.get(name, (history if name in overrides else CORE) / name)
-                raw = selected.read_bytes()
+                raw = historical_fixture_bytes(selected, digest)
                 self.assertEqual((len(raw), hashlib.sha256(raw).hexdigest()), (size, digest))
                 target = destination / name
-                shutil.copyfile(selected, target)
+                target.write_bytes(raw)
                 target.chmod(mode)
                 self.assertEqual(target.read_bytes(), raw)
             observed = tuple((name, len((destination / name).read_bytes()),
@@ -2020,7 +2033,7 @@ class CompositeSourceCases(unittest.TestCase):
         for name in overrides:
             self.assertNotEqual((history / name).read_bytes(), (CORE / name).read_bytes())
         self.assertNotEqual(prior_validator.read_bytes(), (CORE / "validate-run-root.sh").read_bytes())
-        self.assertNotEqual(prior_hot.read_bytes(), (CORE / "canonical_hot_projection.py").read_bytes())
+        self.assertNotEqual(historical_fixture_bytes(prior_hot), (CORE / "canonical_hot_projection.py").read_bytes())
 
     def selected_core_continuity_profile(self, transport):
         names = (
@@ -2640,7 +2653,8 @@ else:
         self.assertEqual(len(old_graph["nodes"]), 117)
         with self.assertRaisesRegex(ValueError, "registry"):
             prefix.select_prefix(compiler, registry, prefix.ENVIRONMENT)
-        predecessor = (ROOT / "test-support/r5-verifier-scan-history/v12-source/scripts/verify-package.sh").read_bytes()
+        predecessor = historical_fixture_bytes(
+            ROOT / "test-support/r5-verifier-scan-history/v12-source/scripts/verify-package.sh")
         prior_graph, _, _ = prefix.select_prefix(compiler, predecessor, prefix.ENVIRONMENT, profile=prefix.COMPOSITE_PROFILE)
         for source, profile in ((registry, prefix.COMPOSITE_PROFILE), (predecessor, prefix.SCAN_REPAIRED_COMPOSITE_PROFILE)):
             with self.assertRaisesRegex(ValueError, "registry"):
@@ -2680,9 +2694,6 @@ else:
         with self.assertRaisesRegex(ValueError, "executable"):
             prefix.validate_programs({"files": programs}, profile=profile)
         retained_package = ROOT / "fixtures/work-graph-c5-inputs/r4-package-contract-before-build-cache.py"
-        # Exact checker bytes from the pre-merge PR #255 head, 51416b2f.
-        retained_checker = (ROOT / "test-support/work-graph-registry/composite-prefix23-before-evolved-docs"
-                            / "check-public-claim-boundaries.sh.gz")
         retained = {
             "scripts/package-contract.py": retained_package.read_bytes(),
             "scripts/check-public-claim-boundaries.sh": gzip.decompress(retained_checker.read_bytes()),
