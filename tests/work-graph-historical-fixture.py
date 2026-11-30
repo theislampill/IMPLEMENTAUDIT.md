@@ -4,11 +4,14 @@ Only fixture construction selects these bytes. Acquisition never repairs or
 restores a subject. Current source/engine refusal tests use ROOT explicitly.
 """
 import atexit
+import gzip
 import hashlib
 import importlib.util
+import io
 import json
 from pathlib import Path
 import shutil
+import tarfile
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -41,6 +44,13 @@ SUPPLEMENTAL = {
 # current variable source bytes, and is selected only while building fixtures.
 ORIGINAL105_RUNNER = dict(specimen="original105-runner/run-work-graph-verifier.sh",
     bytes=15266, sha256="6f6d2bdbcf8350d6b370d37a5e15f4ddb73d336b5bc42d941540f3269613150f")
+ORIGINAL96_CLAIM_CHECKER = dict(
+    specimen="composite-prefix23-before-evolved-docs/check-public-claim-boundaries.sh.gz",
+    bytes=13010, sha256="7187805b0d8be133244dda1057339b828de41a2799fa4bb3f8a045e75438c9ee")
+# Last-green integration source, 51416b2f, before the Evolved docs merge.
+BOUNDED_HISTORICAL_PORTAL = dict(
+    specimen="composite-prefix23-before-evolved-docs/portal-source.tar.gz",
+    bytes=150273, sha256="fb484664547f782b2bf50e48facf07b7c75780fe781ea0dfbe21158c5b222d21")
 ENGINE_NAMES = ("scripts/qualify-work-graph-verifier.py",
                 "scripts/run-work-graph-verifier.sh",
                 "skills/implementaudit/scripts/compile-work-graph.py",
@@ -77,11 +87,29 @@ def copy_input(name, destination):
     destination.chmod(input_mode(name))
 
 
+def copy_bounded_historical_portal(destination):
+    """Materialize the pre-merge portal for a disposable historical positive."""
+    source = BOUNDED_HISTORICAL_PORTAL
+    with (COLLECTION / source["specimen"]).open("rb") as stream:
+        raw = stream.read(source["bytes"] + 1)
+    if len(raw) != source["bytes"] or hashlib.sha256(raw).hexdigest() != source["sha256"]:
+        raise ValueError("historical portal specimen changed")
+    with tarfile.open(fileobj=io.BytesIO(raw), mode="r:gz") as archive:
+        members = [item for item in archive.getmembers()
+                   if item.name == "docs/portal" or item.name.startswith("docs/portal/")]
+        archive.extractall(destination, members=members, filter="data")
+
+
 def selected_input_bytes(name, expected):
-    """An explicit successor runner selection never changes historical defaults."""
+    """Use retained specimens only for their explicit source selections."""
     if name == "scripts/run-work-graph-verifier.sh" and expected == ORIGINAL105_RUNNER["sha256"]:
         raw = (COLLECTION / ORIGINAL105_RUNNER["specimen"]).read_bytes()
         if len(raw) != ORIGINAL105_RUNNER["bytes"]:
+            raise ValueError("fixture does not supply selected source pin: " + name)
+    elif name == "scripts/check-public-claim-boundaries.sh" and expected == ORIGINAL96_CLAIM_CHECKER["sha256"]:
+        with gzip.open(COLLECTION / ORIGINAL96_CLAIM_CHECKER["specimen"], "rb") as stream:
+            raw = stream.read(ORIGINAL96_CLAIM_CHECKER["bytes"] + 1)
+        if len(raw) != ORIGINAL96_CLAIM_CHECKER["bytes"]:
             raise ValueError("fixture does not supply selected source pin: " + name)
     else:
         raw = input_bytes(name)

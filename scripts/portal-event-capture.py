@@ -189,11 +189,14 @@ def tree(path, target=None, *, byte_budget=None, packed=False):
                     raise CaptureError("portal artifact length changed during acquisition")
                 data = raw
                 if unpack:
+                    decoder = zlib.decompressobj(16 + zlib.MAX_WBITS)
                     try:
-                        with gzip.GzipFile(fileobj=io.BytesIO(raw)) as stream:
-                            data = stream.read(LIMITS["file_bytes"] + 1)
-                    except (OSError, EOFError, zlib.error) as exc:
+                        data = decoder.decompress(raw, LIMITS["file_bytes"] + 1)
+                    except zlib.error as exc:
                         raise CaptureError("invalid packed portal artifact member") from exc
+                    if len(data) <= LIMITS["file_bytes"] and (
+                            not decoder.eof or decoder.unconsumed_tail or decoder.unused_data):
+                        raise CaptureError("invalid packed portal artifact member")
                 total += len(data)
                 if len(data) > LIMITS["file_bytes"] or total > LIMITS["tree_bytes"]:
                     raise CaptureError("portal artifact exceeds byte limit")

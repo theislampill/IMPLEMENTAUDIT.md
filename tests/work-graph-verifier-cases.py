@@ -1,6 +1,7 @@
 """Verifier graph/transport controls; optional --retain-fixtures preserves evidence."""
 import argparse
 import copy
+import gzip
 from contextlib import contextmanager
 import hashlib
 import importlib.util
@@ -253,6 +254,23 @@ except (OSError, ValueError, KeyError, TypeError) as error:
     assert all(row["exit"] == 2 for row in results), [row for row in results if row["exit"] != 2]
 
 
+def packed_portal_integrity_cases(first_event, changed_file, refused):
+    event_path = first_event / "event.json"
+    page = first_event / "artifact/index.html"
+    packed = page.read_bytes()
+    original = gzip.decompress(packed)
+    changed = original.replace(b"</title>", b"</Title>", 1)
+    assert len(changed) == len(original) and changed != original
+    encoded = gzip.compress(changed, compresslevel=1, mtime=0)
+    event = json.loads(event_path.read_bytes())
+    event["stored_artifact_bytes"] += len(encoded) - len(packed)
+    with changed_file(page, encoded), changed_file(event_path, json.dumps(event).encode()):
+        refused("validly packed changed logical artifact", b"missing/extra/corrupt portal artifact bytes or modes")
+    for variant in (b"", packed[:-1], packed + gzip.compress(b""), packed + b"\0"):
+        with changed_file(page, variant):
+            refused("malformed or extra packed artifact frame", b"invalid packed portal artifact member")
+
+
 def portal_capture_cases(directory):
     """Actual registered portal test, including its temporary copied sources.
 
@@ -326,9 +344,11 @@ def portal_capture_cases(directory):
     assert all(e["artifact"] is None for e in events if e["operation"] == "BUILD" and e["exit"] != 0)
 
     controls = []
-    def refused(label):
+    def refused(label, diagnostic=None):
         actual = observer_probe(root, "q.verified_record(Path(sys.argv[2]))", output)
         assert actual.returncode == 2, (label, actual.stdout, actual.stderr)
+        if diagnostic is not None:
+            assert diagnostic in actual.stderr, (label, actual.stderr)
         controls.append(dict(control=label, exit=actual.returncode, diagnostic=actual.stderr.decode()))
 
     @contextmanager
@@ -353,8 +373,7 @@ def portal_capture_cases(directory):
             refused(label)
         finally:
             backup.rename(original)
-    with changed_file(page, page.read_bytes() + b"\n<!-- retained bytes corrupted -->\n"):
-        refused("corrupt artifact despite structural comment acceptance")
+    packed_portal_integrity_cases(first_event, changed_file, refused)
     extra = artifact / "foreign.txt"
     extra.write_text("not part of this generation\n")
     try:
