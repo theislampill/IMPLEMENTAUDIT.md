@@ -2033,6 +2033,7 @@ class CompositeSourceCases(unittest.TestCase):
             "composite-20261124-dg17-t14-v1-core",
             "composite-20261124-dg17-5s-v1-core",
             "composite-20261125-dg18-or-rotation-v1-core",
+            "composite-20261130-closure-f-w-full-v1-core",
         )
         pair = tuple(hashlib.sha256((CORE / name).read_bytes()).hexdigest()
                      for name in ("claim-run.sh", "validate-run-root.sh"))
@@ -2105,8 +2106,17 @@ class CompositeSourceCases(unittest.TestCase):
         t14_core = "composite-20261124-dg17-t14-v1-core"
         s5_core = "composite-20261124-dg17-5s-v1-core"
         or_rotation_core = "composite-20261125-dg18-or-rotation-v1-core"
-        previous = {name: rows for name, rows in transport.SOURCE_PROFILES_V1.items() if name != or_rotation_core}
-        self.assertEqual(len(transport.SOURCE_PROFILES_V1), 59)
+        closure_f = "composite-20261130-closure-f-w-full-v1-core"
+        self.assertEqual(len(transport.SOURCE_PROFILES_V1), 60)
+        previous = {name: rows for name, rows in transport.SOURCE_PROFILES_V1.items() if name != closure_f}
+        self.assertEqual(len(previous), 59)
+        self.assertEqual(hashlib.sha256(json.dumps(previous, sort_keys=True,
+                         separators=(",", ":")).encode()).hexdigest(),
+                         "67a291695902ab2230583c0a6dd23f39a53e79f9738d45a25ad4ec91cb92edd8")
+        profile = transport.SOURCE_PROFILES_V1[closure_f]
+        self.assertIn(profile, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(profile))
+        previous = {name: rows for name, rows in previous.items() if name != or_rotation_core}
         self.assertEqual(len(previous), 58)
         self.assertEqual(hashlib.sha256(json.dumps(previous, sort_keys=True,
                          separators=(",", ":")).encode()).hexdigest(),
