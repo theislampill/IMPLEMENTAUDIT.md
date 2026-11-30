@@ -3,6 +3,29 @@
 This registry describes source contracts and unresolved transitions. It does not
 establish current runtime state, grant authority, or certify a native episode.
 
+## R0035-DELEGATED-DISPATCH-PRETOOL
+
+- Scope/owner: [repository companion](scripts/work-graph-pretool.py) for one
+  optional, exact Codex v2 delegated DAG enqueue. R0035 owns selection
+  and custody predicates, R0036 owns the lane/task mapping, R003A owns host
+  binding and R0033 owns route facts.
+  The [adapter contract](docs/maintenance/work-graph-pretool.md) names the
+  trusted invocation, current owner-data gap and rollback.
+- Dimensions: event scope, current graph and input pins, host/session/turn
+  binding, route identity, writer/resource custody, effect and native activation.
+  A valid unbound request gets no decision. A covered request can continue the
+  normal host permission flow only on exact matching owner comparisons. A
+  covered mismatch denies; missing observations refuse as unavailable.
+- No grant or observation advances any owner state. PostToolUse cannot supply
+  missing preconditions or revise a disposition. The stock command path has no
+  authenticated owner producer; its selected request returns unavailable.
+  Timeout, host failure and disabled/untrusted coverage have no prevention
+  credit. A later attempt requires a fresh observation from the existing owners.
+- [Constructed controls](tests/work-graph-pretool-cases.py) derive graph state
+  from the R0035 compiler and exercise the hook response format separately.
+  Product use, package installation and native-pipeline activation are open.
+
+
 ## DG17-WINDOWS-OWNER-CONTAINMENT
 
 - Scope/owner: `windows_owner` in
