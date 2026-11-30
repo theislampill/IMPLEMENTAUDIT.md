@@ -383,23 +383,26 @@ class DagCase(unittest.TestCase):
     def interruption(self):
         view = self.consumer.frontier()
         self.submit(view, "B")
-        interrupted = self.fixture.result(view, "A", "INTERRUPTED", output=b"fixture interruption")
         stale = self.fixture.result(view, "A")
-        interruption = self.consumer.accept(
-            view, [interrupted], "JOIN", expected_old=self.consumer.history_digest
-        )
-        self.assertEqual(interruption["body"]["records"][0]["result"]["status"], "INTERRUPTED")
         self.fixture.state["event"] = dict(id="interrupt-2", kind="INTERRUPTION", subject="A")
         self.fixture.write_source()
-        with self.assertRaisesRegex(self.owner.CompletionError, "not issued here"):
-            self.consumer.accept(view, [stale], "JOIN", expected_old=self.consumer.history_digest)
+        old = self.consumer.history_digest
+        with self.assertRaisesRegex(self.owner.CompletionError, "source interruption"):
+            self.consumer.accept(view, [stale], "JOIN", expected_old=old)
+        self.assertEqual(self.consumer.history_digest, old)
         state = self.consumer.transition()
         self.assertEqual(state["event"]["kind"], "INTERRUPTION")
+        self.assertNotEqual(state["source_graph_digest"], view["source_graph_digest"])
+        self.assertEqual(state["selected"], ["A"])
         self.assertEqual(state["states"]["JOIN"], "BLOCKED")
         self.assertEqual(state["states"]["B"], "DONE")
         self.assertEqual(state["authority"], "NONE")
         self.assertFalse(state["native_dispatch_authorized"])
-        return "INTERRUPTED_REGISTERED OLD_RESULT_FENCED INDEPENDENT_RESULT_RETAINED"
+        interrupted = self.fixture.result(state, "A", "INTERRUPTED", output=b"fixture interruption")
+        receipt = self.consumer.accept(state, [interrupted], "JOIN", expected_old=old)
+        self.assertEqual(receipt["body"]["records"][0]["result"]["status"], "INTERRUPTED")
+        self.assertEqual(self.join()["status"], "NONVERDICT")
+        return "SOURCE_INTERRUPTION_FENCED_LIVE_A B_RETAINED GAP_HOST_L4_ACTUATION"
 
     def lane_without_join(self):
         prompt_path = self.fixture.run / "inputs/lane-a-prompt.md"

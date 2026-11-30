@@ -470,3 +470,10 @@ establish current runtime state, grant authority, or certify a native episode.
 - Failure/recovery: reconcile the actual call and retained carriers before any
   further operation. Ordinary read-only preflight observations and protected
   one-shot role effects are distinct; a lost protected frame is not replayable.
+## DG16-PORTABLE-COMPLETION-INTERRUPTION
+
+- Scope and owner: the repository [portable completion consumer](scripts/work-graph-completion.py) issues and consumes frontier objects in one live process. The [source graph compiler](skills/implementaudit/scripts/compile-work-graph.py) derives the source event, subject and campaign scope. Native host events and effect custody have separate owners.
+- Dimensions: original issuance identity, current closed source observation, affected subject, retained fence, pending result custody and journal acceptance. A source observation alone does not commit a result.
+- Guard and transition: a newly observed `INTERRUPTION` fences older issued results for that subject in the same campaign, root and original scope after source, compiler and journal readback close. The live consumer retains the fence across later events. An outstanding independent result can still be accepted through its original issuance. A newly recomputed issuance has its own graph and event identity.
+- Failure and recovery: invalid source readback cannot establish a fence. A fenced result cannot change the journal. Pending custody continues to hold the subject and cannot be released by the interruption. No interruption history unavailable to this consumer is inferred. A new consumer cannot adopt in-memory issuances from a predecessor. Dead stale issuances retain the existing bounded lifetime of the portable consumer.
+- Control: the interruption tests in [`work-graph-completion-cases.py`](tests/work-graph-completion-cases.py) exercise the affected and unaffected subjects, later event replacement, original scope and pending custody. Host L4 actuation and C5 source-tuple integration remain separate. The current hosted loader's held source tuple and frozen historical tuples still pin their selected prior completion bytes.
