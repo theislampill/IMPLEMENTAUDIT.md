@@ -16,6 +16,27 @@ yield_cases = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(yield_cases)
 
 
+P06_DONOR = '3dff0b36dde110c9922f41d5186ce90af22e5cd7'
+P06_ARCHIVE = 'handoff/sol-dg17-20261122/p06-audit-fix'
+P06_INPUTS = {
+    'catalog-repaired.json': (165, 'b911b7c2d97e578db7721aa1ce21a4cc60f6a32225adbccbe4e8575199361ede'),
+    'p06-final-observation.json': (2221, '58d5e9deea8d87b5a9996dd9fa842056d508b615a97080eb81976ff2908af705'),
+    'audit-round1.md': (403, 'f43d0707cbf796d8e316dc3c4d7ded272fcaa38679da78eba95385b82b478862'),
+    'audit-round2.md': (257, 'be42380c197ede45466c8ea2aed4861dd91a87db81983ea47df24bdfd2bd9f4b'),
+}
+
+
+def p06_input(name):
+    size, digest = P06_INPUTS[name]
+    raw = subprocess.check_output([
+        'git', '--no-replace-objects', '-C', str(ROOT), 'cat-file',
+        'blob', f'{P06_DONOR}:{P06_ARCHIVE}/{name}',
+    ])
+    if len(raw) != size or hashlib.sha256(raw).hexdigest() != digest:
+        raise ValueError('retained P06 input differs: ' + name)
+    return raw
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--helper', type=Path, default=ROOT / 'skills/implementaudit/scripts/validate-run-root.sh')
@@ -297,19 +318,18 @@ def main():
         case('closure-positive', 'TERMINAL_CLOSURE', True)
 
         def p06_repaired_proposal(root, record, *, fresh_round):
-            retained = ROOT / 'handoff/sol-dg17-20261122/p06-audit-fix'
-            candidate = (retained / 'catalog-repaired.json').read_bytes()
-            result = json.loads((retained / 'p06-final-observation.json').read_bytes())
+            candidate = p06_input('catalog-repaired.json')
+            result = json.loads(p06_input('p06-final-observation.json'))
             digest = hashlib.sha256(candidate).hexdigest()
             assert digest == result['round2_candidate_sha256']
             assert all(check['exit'] == 0 for check in result['round2'].values())
             assert result['calls']['require_before'] == result['calls']['require_after']
             (root / 'evidence' / 'candidate.json').write_bytes(candidate)
-            first = (retained / 'audit-round1.md').read_text()
+            first = p06_input('audit-round1.md').decode('utf-8')
             assert '\nAUDIT_GAPS\n' in first and result['round1_candidate_sha256'] in first
             proposal = 'AUDIT_START\nAUDIT_GAPS\n'
             if fresh_round:
-                second = (retained / 'audit-round2.md').read_text()
+                second = p06_input('audit-round2.md').decode('utf-8')
                 assert digest in second and '\nAUDIT_VERIFY\n' in second
                 proposal += 'AUDIT_START\n' + second.split('AUDIT_START\n', 1)[1].split('AUDIT_VERIFY\n', 1)[0]
             replace(record, 'AUDIT_START\n', proposal)
