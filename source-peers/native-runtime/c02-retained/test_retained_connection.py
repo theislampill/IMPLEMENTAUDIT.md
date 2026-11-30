@@ -261,18 +261,66 @@ class RetainedTests(unittest.TestCase):
         peer.until(lambda s: s["first_failure"])
         self.assertFalse(old.current())
 
-    def test_diagnostic_bytes_and_partial_eof_are_preserved(self):
-        for channel, data in [("stderr", b"late diagnostic"), ("stdout", b'{"id":')]:
-            with self.subTest(channel=channel):
+    def test_diagnostic_bytes_are_preserved(self):
+        peer = Peer(self)
+        peer.allocated()
+        old = peer.observe()
+        data = b"late diagnostic"
+        peer.emit(data, "stderr")
+        state = peer.until(lambda s: s["first_failure"])
+        self.assertEqual(state["first_failure"], "diagnostic bytes observed")
+        self.assertEqual(state["raw"]["stderr"], data)
+        self.assertFalse(old.current())
+
+    def test_partial_stdout_is_preserved_across_endpoint_loss(self):
+        for observed in (False, True):
+            with self.subTest(observed_before_close=observed):
                 peer = Peer(self)
                 peer.allocated()
                 old = peer.observe()
-                peer.emit(data, channel)
-                if channel == "stdout":
+                prefix = peer.conn.snapshot()["raw"]["stdout"]
+                data = b'{"id":'
+                if observed:
+                    peer.emit(data)
+                    peer.until(lambda s: s["partial_bytes"] == len(data))
+                with peer.conn._condition:
+                    if not observed:
+                        peer.emit(data)
                     peer.command("eof")
                 state = peer.until(lambda s: s["first_failure"])
-                self.assertTrue(state["raw"][channel].endswith(data))
+                self.assertEqual(state["first_failure"], "child stdout endpoint unavailable")
+                self.assertEqual(state["raw"]["stdout"], prefix + (data if observed else b""))
+                self.assertEqual(state["partial_bytes"], len(data) if observed else 0)
+                self.assertFalse(state["eof_seen"]["stdout"])
                 self.assertFalse(old.current())
+                self.assertTrue(peer.conn.close().reaped)
+                final = peer.conn.snapshot()
+                self.assertEqual(final["first_failure"], state["first_failure"])
+                self.assertEqual(final["raw"]["stdout"], prefix + data)
+                self.assertEqual(final["cleanup_bytes"]["stdout"], 0 if observed else len(data))
+                self.assertTrue(final["eof_seen"]["stdout"])
+
+    def test_read_detects_partial_eof_after_successful_peer_check(self):
+        peer = Peer(self)
+        peer.allocated()
+        old = peer.observe()
+        data = b'{"id":'
+        peer.emit(data)
+        peer.until(lambda s: s["partial_bytes"] == len(data))
+        verify = peer.conn._verify_peer
+
+        def close_after_reader_check():
+            verify()
+            if threading.current_thread() is peer.conn._reader:
+                peer.command("eof")
+
+        with patch.object(peer.conn, "_verify_peer", close_after_reader_check):
+            state = peer.until(lambda s: s["first_failure"])
+        self.assertEqual(state["first_failure"], "partial EOF")
+        self.assertEqual(state["partial_bytes"], len(data))
+        self.assertTrue(state["raw"]["stdout"].endswith(data))
+        self.assertTrue(state["eof_seen"]["stdout"])
+        self.assertFalse(old.current())
 
     def test_capture_ceiling_reports_unretained_bytes(self):
         peer = Peer(self, capture_limit=32)
