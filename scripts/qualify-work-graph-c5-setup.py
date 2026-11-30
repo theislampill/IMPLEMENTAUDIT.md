@@ -1141,7 +1141,8 @@ def hosted_download():
             raise ValueError('hosted launcher package redirect refused')
 
     request = urllib.request.Request(HOSTED_PACKAGE_URL, headers={'User-Agent': 'implementaudit-c5-setup/1'})
-    with urllib.request.build_opener(NoRedirect).open(request, timeout=10) as response:
+    # The 20-second provisioning deadline still bounds the download, validation, and write.
+    with urllib.request.build_opener(NoRedirect).open(request, timeout=15) as response:
         if response.status != 200 or response.geturl() != HOSTED_PACKAGE_URL:
             raise ValueError('hosted launcher package origin changed')
         size = response.headers.get('Content-Length')

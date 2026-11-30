@@ -673,7 +673,7 @@ class CompositeSourceCases(unittest.TestCase):
             self.assertEqual(owner.hosted_download(), b"bounded-response-control")
             request = opener.open.call_args.args[0]
             self.assertEqual(request.full_url, owner.HOSTED_PACKAGE_URL)
-            self.assertEqual(opener.open.call_args.kwargs, {"timeout": 10})
+            self.assertEqual(opener.open.call_args.kwargs, {"timeout": 15})
             response.read.assert_called_once_with(50179)
             with self.assertRaisesRegex(ValueError, "redirect"):
                 build.call_args.args[0]().redirect_request(None, None, 302, None, {}, "https://elsewhere.invalid/")
