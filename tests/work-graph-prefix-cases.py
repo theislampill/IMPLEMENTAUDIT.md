@@ -33,6 +33,8 @@ def load(name, path):
 
 
 Q = load("prefix_qualifier", ROOT / "scripts/qualify-work-graph-verifier.py")
+H = load("prefix_historical_fixture", ROOT / "tests/work-graph-historical-fixture.py")
+CLAIM_CHECKER = "scripts/check-public-claim-boundaries.sh"
 
 
 def stat_record(info, **changes):
@@ -42,11 +44,9 @@ def stat_record(info, **changes):
     return SimpleNamespace(**fields)
 
 
-def historical_program(path):
-    # Historical admission must still consume its original executable bytes.
-    if path == "scripts/package-contract.py":
-        return (ROOT / "test-support/work-graph-registry/original-package-contract.py").read_bytes()
-    return (ROOT / path).read_bytes()
+def historical_program_state(pins):
+    return dict(files={path: dict(sha256=Q.sha(H.selected_input_bytes(path, expected)))
+                       for path, expected in pins.items()})
 
 
 class AdmissionCases(unittest.TestCase):
@@ -230,8 +230,11 @@ class AdmissionCases(unittest.TestCase):
 
     def test_changed_executable_requires_a_reviewed_prefix_contract(self):
         self.assertTrue(callable(getattr(self.P, "validate_programs", None)), "finite executable admission is absent")
-        state = dict(files={n: dict(sha256=Q.sha(historical_program(n))) for n in self.P.PROGRAM_PINS})
+        state = historical_program_state(self.P.PROGRAM_PINS)
         self.P.validate_programs(state)
+        current = state["files"] | {CLAIM_CHECKER: dict(sha256=Q.sha((ROOT / CLAIM_CHECKER).read_bytes()))}
+        with self.assertRaisesRegex(ValueError, "executable"):
+            self.P.validate_programs(dict(files=current))
         state["files"]["scripts/check-readme-toc.sh"]["sha256"] = "0" * 64
         with self.assertRaisesRegex(ValueError, "executable"):
             self.P.validate_programs(state)
@@ -255,17 +258,21 @@ class AdmissionCases(unittest.TestCase):
         self.assertNotIn(b"printf 'verify-package: ok", data)
 
     def test_prefix24_pins_both_new_transitive_programs(self):
-        paths = set(self.P.PROGRAM_PINS) | {"scripts/check-added-lines-clean.sh",
-            "skills/implementaudit/scripts/repo-state.sh"}
-        state = dict(files={n: dict(sha256=Q.sha(historical_program(n))) for n in paths})
-        self.P.validate_programs(state, profile="COMPOSED_SOURCE_PREFIX_24_V1")
-        for path in ("scripts/check-added-lines-clean.sh", "skills/implementaudit/scripts/repo-state.sh"):
+        profile = "COMPOSED_SOURCE_PREFIX_24_V1"
+        paths = ("scripts/check-added-lines-clean.sh", "skills/implementaudit/scripts/repo-state.sh")
+        self.assertEqual(set(self.P.PREFIX24_PROGRAM_PINS), set(paths))
+        state = historical_program_state(self.P.PROGRAM_PINS | self.P.PREFIX24_PROGRAM_PINS)
+        self.P.validate_programs(state, profile=profile)
+        current = state["files"] | {CLAIM_CHECKER: dict(sha256=Q.sha((ROOT / CLAIM_CHECKER).read_bytes()))}
+        with self.assertRaisesRegex(ValueError, "executable"):
+            self.P.validate_programs(dict(files=current), profile=profile)
+        for path in paths:
             original = state["files"].pop(path)
             with self.subTest(path=path, change="missing"), self.assertRaisesRegex(ValueError, "executable"):
-                self.P.validate_programs(state, profile="COMPOSED_SOURCE_PREFIX_24_V1")
+                self.P.validate_programs(state, profile=profile)
             state["files"][path] = dict(sha256="0" * 64)
             with self.subTest(path=path, change="changed"), self.assertRaisesRegex(ValueError, "executable"):
-                self.P.validate_programs(state, profile="COMPOSED_SOURCE_PREFIX_24_V1")
+                self.P.validate_programs(state, profile=profile)
             # Neither new pin changes the historical prefix23 admission scope.
             self.P.validate_programs(state)
             state["files"][path] = original
