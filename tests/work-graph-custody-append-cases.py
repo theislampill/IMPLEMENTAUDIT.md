@@ -114,7 +114,7 @@ class SourceCases(SourceFixture):
             self.snapshot()
 
     def test_full_root_currentness_includes_hidden_git_and_replacement(self):
-        path = self.add(".git/opaque", b"one")
+        path = self.add(".git/opaque", b"1")
         first, stamps1, _ = self.snapshot()
         path.write_bytes(b"two"); info = path.stat(); os.utime(path, ns=(info.st_atime_ns, info.st_mtime_ns + 10_000_000_000))  # no timestamp-tick race
         second, stamps2, _ = self.snapshot()

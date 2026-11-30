@@ -55,7 +55,6 @@ def correspondence_profile_globals():
     return supplied
 
 
-
 def current_c5_loader(name='c5_fixture_selected_source'):
     path = ROOT / 'scripts/load-work-graph-c5-executor.py'
     module = types.ModuleType(name); module.__file__ = str(path)
@@ -99,6 +98,16 @@ def copy_c5_closed_source(destination, *, current_builder=False):
     profile = module.R4_BUILD_CACHE_PROFILE if current_builder else module.CORRESPONDENCE_PROFILE
     revision = module.R4_BUILD_CACHE_SOURCE_REVISION if current_builder else module.R4_COMPOSED_SOURCE_REVISION
     return copy_selected_c5_source(destination, module, profile, revision)
+
+
+def c5_ubuntu24_uid0_startup_host():
+    if os.name != "posix" or (os.getuid(), os.geteuid(), os.getgid(), os.getegid()) != (0, 0, 0, 0):
+        return False
+    target = Path("/usr/bin/python3.12")
+    if not target.is_file():
+        return False
+    pin = json.loads((ROOT / "fixtures/work-graph-c5-inputs/execution-current-composite-python312.json").read_bytes())["runtime_pins"]["/usr/bin/python3.12"]
+    return hashlib.sha256(target.read_bytes()).hexdigest() == pin["sha256"]
 
 
 class C5InputFixture:
@@ -152,6 +161,8 @@ class C5InputFixture:
         return destination
 
 
+@unittest.skipUnless(c5_ubuntu24_uid0_startup_host(),
+                     "fixed Ubuntu 24.04 uid0 Python 3.12 startup host absent; no host-startup credit")
 class C5InputCases(C5InputFixture, unittest.TestCase):
     def test_actual_selected_normal_startup_and_alias(self):
         """Break caught: synthetic no-site alias or unbound alias ancestry."""
@@ -290,11 +301,8 @@ class C5InputFixtureRefusalCases(C5InputFixture, unittest.TestCase):
             spec = importlib.util.spec_from_file_location('c5_current_fixture_catalog', path)
             outer = importlib.util.module_from_spec(spec)
             exec(compile(path.read_bytes(), str(path), 'exec'), outer.__dict__)
-            for name in (outer.LOADER, *outer.R4_COMPOSED_PINS[outer.CORRESPONDENCE_PROFILE]):
-                target = root / name
-                target.parent.mkdir(parents=True, exist_ok=True)
-                target.write_bytes((ROOT / name).read_bytes())
-                target.chmod(0o644)
+            copy_selected_c5_source(root, outer, outer.CORRESPONDENCE_PROFILE,
+                                    outer.R4_COMPOSED_SOURCE_REVISION)
             historical = self.historical_engine(root / 'historical')
             (root / outer.PREFIX).write_bytes((historical / outer.PREFIX).read_bytes())
             selected = importlib.util.spec_from_file_location('c5_current_fixture_refusal', root / outer.LOADER)
@@ -773,7 +781,10 @@ class C5CorrespondenceLiveCases(unittest.TestCase):
             ast.unparse(ast.Module(body=functions,type_ignores=[]))+'\n'+
             'bootstrap_correspondence_pair(dict(scope=CORRESPONDENCE_PROFILE,correspondence_pair=CORRESPONDENCE_POLICY),int(sys.argv[1]))\n')
         parent,child=socket.socketpair();self.addCleanup(parent.close);self.addCleanup(child.close)
-        env=dict(fixture.env,TMPDIR=str(work),R0035_REPRO_EVENT_CAPTURE_DIR=str(work/'capture'),
+        python_bin=fixture.base/'python-bin';python_bin.mkdir()
+        (python_bin/'python').symlink_to(Path(sys.executable).resolve(strict=True))
+        env=dict(fixture.env,PATH=str(python_bin)+':/usr/bin:/bin',TMPDIR=str(work),
+                 R0035_REPRO_EVENT_CAPTURE_DIR=str(work/'capture'),
                  R0035_C5_CORRESPONDENCE_CAPTURE='FINITE_C5_ROLE_CORRESPONDENCE_V1',
                  R0035_C5_LIVE_GATE_FD=str(child.fileno()),C5_CASE_PROGRESS_LABELS='1')
         stdout=(fixture.base/'outer-stdout').open('wb');stderr=(fixture.base/'outer-stderr').open('wb')
@@ -787,7 +798,7 @@ class C5CorrespondenceLiveCases(unittest.TestCase):
             source_identity[label]=dict(path=name,bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest(),mode=stat.S_IMODE(path.stat().st_mode))
         executables={}
         for name in ('bash','git','cmp','python'):
-            path=Path(shutil.which(name)).resolve();executables[str(path)]=hashlib.sha256(path.read_bytes()).hexdigest()
+            path=Path(shutil.which(name,path=env['PATH'])).resolve();executables[str(path)]=hashlib.sha256(path.read_bytes()).hexdigest()
         gates=[];outcomes=[]
         try:
             for ordinal in range(2):
@@ -890,7 +901,10 @@ class C5CorrespondenceLiveCases(unittest.TestCase):
             ast.unparse(ast.Module(body=functions,type_ignores=[]))+'\n'+
             'bootstrap_correspondence_pair(dict(scope=CORRESPONDENCE_PROFILE,correspondence_pair=CORRESPONDENCE_POLICY),int(sys.argv[1]))\n')
         parent,child=socket.socketpair()
-        env=dict(fixture.env,TMPDIR=str(work),R0035_REPRO_EVENT_CAPTURE_DIR=str(work/'capture'),
+        python_bin=fixture.base/'python-bin';python_bin.mkdir()
+        (python_bin/'python').symlink_to(Path(sys.executable).resolve(strict=True))
+        env=dict(fixture.env,PATH=str(python_bin)+':/usr/bin:/bin',TMPDIR=str(work),
+            R0035_REPRO_EVENT_CAPTURE_DIR=str(work/'capture'),
             R0035_C5_CORRESPONDENCE_CAPTURE='FINITE_C5_ROLE_CORRESPONDENCE_V1',R0035_C5_LIVE_GATE_FD=str(child.fileno()))
         with (fixture.base/'outer-stderr').open('wb') as errors:
             process=subprocess.Popen([sys.executable,'-B',str(script),str(child.fileno())],cwd=fixture.repo,env=env,
