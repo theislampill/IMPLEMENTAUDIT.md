@@ -1,8 +1,12 @@
 """Issue #209's constructed source and portable consumer acceptance cases."""
 
 import copy
+import hashlib
 import importlib.util
+import json
 from pathlib import Path
+import runpy
+import shutil
 import subprocess
 import sys
 import unittest
@@ -68,6 +72,10 @@ class DagCase(unittest.TestCase):
         )
 
     def joined_commit(self):
+        for name in ("A", "B"):
+            self.node(name)["writes"] = [f"semantic:lane-{name}"]
+        self.node("JOIN")["writes"] = ["semantic:joined-product"]
+        self.fixture.write_source()
         view = self.consumer.frontier()
         self.assertEqual(set(view["states"].values()), {"READY", "BLOCKED"})
         self.assertEqual(set(view["states"]), set(self.fixture.state["nodes"]))
@@ -85,8 +93,16 @@ class DagCase(unittest.TestCase):
         after = self.consumer.transition()
         self.assertEqual(after["selected"], ["NEXT"])
         self.assertEqual(after["states"]["JOIN"], "DONE")
+        batch, joined = after["completion_events"]
+        self.assertEqual([batch["kind"], joined["kind"]], ["BATCH", "JOIN"])
+        [record] = joined["records"]
+        self.assertEqual(record["predecessors"], {r["node"]: r["digest"] for r in batch["records"]})
+        self.assertEqual(record["digest"], result["completion_digest"])
+        before_replay = self.consumer.history_digest
+        self.assertTrue(self.join()["replay"])
+        self.assertEqual(self.consumer.history_digest, before_replay)
         self.assertNotEqual(after["dispatch_id"], view["dispatch_id"])
-        return result["status"] + " NEXT_READY"
+        return result["status"] + " SOLE_PORTABLE_JOURNAL_WRITER GAP_NATIVE_PRODUCT_COMMIT"
 
     def disjoint_selection(self):
         for name in ("A", "B"):
@@ -107,7 +123,9 @@ class DagCase(unittest.TestCase):
         self.assertEqual(self.consumer.frontier()["selected"], ["NEXT"])
         return "DISJOINT_SELECTION NAMED_JOIN_BEFORE_NEXT"
 
-    def required_omission(self, *, compare_complete=False):
+    def required_omission(self):
+        self.node("NEXT").update(effect="MUTATION", writes=["semantic:joined-product"])
+        self.fixture.write_source()
         view = self.consumer.frontier()
         self.assertEqual(view["selected"], ["A", "B"])
         self.submit(view, "A")
@@ -119,10 +137,23 @@ class DagCase(unittest.TestCase):
         after = self.consumer.frontier()
         self.assertEqual(after["states"]["NEXT"], "BLOCKED")
         self.assertIn("DEPENDENCY", after["blocked"]["NEXT"])
-        if compare_complete:
-            self.submit(view, "B")
-            self.assertEqual(self.join()["status"], SATISFIED)
-        return result["status"] + " B_MISSING NEXT_BLOCKED"
+        self.assertEqual(after["authority"], "NONE")
+        self.assertNotIn("NEXT", after["selected"])
+        return result["status"] + " B_MISSING DEPENDENT_MUTATION_BLOCKED"
+
+    def remove_required_member(self):
+        old = self.graph()
+        dispatch = self.graph_owner.select_native_frontier_v1(old)
+        results = [self.fixture.result(dispatch, name) for name in ("A", "B")]
+        self.assertEqual(self.exact_join(old, dispatch, results)["status"], SATISFIED)
+        self.assertEqual(self.exact_join(old, dispatch, results[:1])["missing"], ["B"])
+        self.node("JOIN")["requires"].remove("B")
+        self.fixture.write_source()
+        changed = self.graph()
+        outcome = self.exact_join(old, dispatch, results[:1], current=changed)
+        self.assertEqual(outcome["status"], "RECOMPUTE_REQUIRED")
+        self.assertIn("JOIN", outcome["invalidated"])
+        return outcome["status"] + " REQUIRED_MEMBERSHIP_CHANGED"
 
     def graph_drift(self):
         view = self.consumer.frontier()
@@ -141,18 +172,26 @@ class DagCase(unittest.TestCase):
         self.assertEqual(after["selected"], ["A"])
         self.assertEqual(after["states"]["JOIN"], "BLOCKED")
         self.assertNotEqual(after["source_graph_digest"], view["source_graph_digest"])
+        self.assertEqual(held["dispatch_id"], view["dispatch_id"])
+        self.assertEqual(held["evidence_digest"], hashlib.sha256(b"a\n").hexdigest())
         return "STALE_RESULT_REFUSED B_RETAINED A_RECOMPUTED"
 
     def writer_conflict(self, *, compare_disjoint=False):
         for name in ("A", "B"):
-            self.node(name).update(writes=[f"path:outputs/{name}", f"semantic:owner-{name}"])
+            self.node(name).update(writes=[f"path:outputs/{name}", f"semantic:owner-{name}"],
+                                   acceptance=[f"scope:review-{name}"])
         self.fixture.write_source()
-        if compare_disjoint:
-            self.assertEqual(self.consumer.frontier()["selected"], ["A", "B"])
+        self.assertEqual(self.consumer.frontier()["selected"], ["A", "B"])
+        if not compare_disjoint:
+            for name in ("A", "B"):
+                self.node(name)["acceptance"] = ["scope:review-joined-product"]
+            self.fixture.write_source()
+            acceptance_only = self.consumer.frontier()
+            self.assertEqual(acceptance_only["selected"], ["A"])
+            self.assertEqual(acceptance_only["deferred"]["B"], "CONFLICT")
         for name in ("A", "B"):
             self.node(name)["writes"][1] = "semantic:shared-owner"
-            if not compare_disjoint:
-                self.node(name)["acceptance"] = ["scope:review-joined-product"]
+            self.node(name)["acceptance"] = [f"scope:review-{name}"]
         self.fixture.write_source()
         view = self.consumer.frontier()
         self.assertEqual(view["selected"], ["A"])
@@ -161,7 +200,7 @@ class DagCase(unittest.TestCase):
         self.assertEqual(self.join()["status"], "PENDING")
         self.assertEqual(self.consumer.frontier()["selected"], ["B"])
         self.assertEqual(view["authority"], "NONE")
-        return view["deferred"]["B"] + " A_THEN_B"
+        return view["deferred"]["B"] + " ISOLATED_WRITER_A_THEN_B"
 
     def old_frontier(self, *, compare_current=False):
         initial = self.consumer.frontier()
@@ -191,16 +230,20 @@ class DagCase(unittest.TestCase):
         graph = self.graph()
         view = self.graph_owner.select_native_frontier_v1(graph)
         passed = self.fixture.result(view, "B")
-        expected = {"PARTIAL": "NONVERDICT", "NONVERDICT": "NONVERDICT",
-                    "TRANSPORT_FAILURE": "FAIL"}
-        for status, disposition in expected.items():
-            with self.subTest(status=status):
+        expected = (("PARTIAL", True, "NONVERDICT"), ("PARTIAL", False, "PENDING"),
+                    ("PENDING", False, "PENDING"), ("NONVERDICT", True, "NONVERDICT"),
+                    ("TRANSPORT_FAILURE", True, "FAIL"))
+        for status, terminal, disposition in expected:
+            with self.subTest(status=status, terminal=terminal):
                 result = self.fixture.result(view, "A", status)
+                result["terminal"] = terminal
                 result["exit_code"] = 0
                 observed = self.exact_join(graph, view, [result, passed])
                 self.assertEqual(observed["status"], disposition)
+                self.assertEqual(observed["all_required_settled"], terminal)
                 self.assertEqual(observed["lifecycle_credit"], "NONE")
-        return "TRANSPORT_ZERO NONVERDICT_OR_FAIL NO_LIFECYCLE_CREDIT"
+        self.assertEqual(self.consumer.transition()["states"]["NEXT"], "BLOCKED")
+        return "TRANSPORT_ZERO PENDING_NONVERDICT_OR_FAIL GAP_UPSTREAM_NORMALIZATION"
 
     def common_cause(self, *, compare_disjoint=False):
         graph = self.graph()
@@ -237,29 +280,73 @@ class DagCase(unittest.TestCase):
         current = self.exact_join(graph, view, [self.fixture.result(view, "A")])
         self.assertEqual(current["missing"], ["B"])
         if overspend:
-            mutant = dict(view, selected=["A", "B"])
+            context["operator_ceiling"] = 3
+            self.fixture.write_source()
+            alternate = self.graph_owner.select_native_frontier_v1(self.graph())
+            self.assertEqual(alternate["selected"], ["A", "B"])
+            mutant = dict(alternate, graph_digest=graph["digest"], event=graph["event"])
+            mutant["dispatch_id"] = self.graph_owner._graph_hash(
+                [graph["digest"], graph["event"], mutant["selected"]]
+            )
+            mutant["inputs"] = {row["id"]: row["input_digest"] for row in graph["nodes"]
+                                if row["id"] in mutant["selected"]}
+            results = [self.fixture.result(mutant, name) for name in mutant["selected"]]
             with self.assertRaisesRegex(self.graph_owner.WorkGraphError, "exact derived selection"):
-                self.exact_join(graph, mutant, [self.fixture.result(view, "A")])
+                self.exact_join(graph, mutant, results)
         return "CAPACITY ACTIVE_1 FREE_1 B_DEFERRED" + (" OVERRIDE_REFUSED" if overspend else "")
 
-    def unknown_population(self, *, compare_known=False):
-        if compare_known:
-            self.assertEqual(self.graph_owner.select_native_frontier_v1(self.graph())["selected"],
-                             ["A", "B"])
-        self.node("B")["independence"] = "UNKNOWN"
+    def unknown_population(self, *, mutate=False):
+        # R34 owns explicit UNKNOWN census accounting. The native document
+        # schema has no UNKNOWN node-state operand.
+        self.node("B")["state"] = "UNKNOWN"
         self.fixture.write_source()
-        graph = self.graph()
-        view = self.graph_owner.select_native_frontier_v1(graph)
-        self.assertEqual(view["selected"], ["A"])
-        self.assertIn("INDEPENDENCE_UNKNOWN", view["blocked"]["B"])
-        mutant = copy.deepcopy(graph)
-        row = next(row for row in mutant["nodes"] if row["id"] == "B")
-        row["blocked_reasons"] = ["DEPENDENCY"]
-        mutant.pop("digest")
-        mutant = self.graph_owner._seal_graph(mutant)
-        with self.assertRaisesRegex(self.graph_owner.WorkGraphError, "source-derived"):
-            self.graph_owner.select_native_frontier_v1(mutant)
-        return "INDEPENDENCE_UNKNOWN SOURCE_DERIVED_CENSUS_REQUIRED"
+        with self.assertRaisesRegex(self.graph_owner.WorkGraphError, r"tasks/B\.md\.state"):
+            self.graph()
+        root = self.fixture.root / "action-selection"
+        paths = [
+            "skills/implementaudit/SKILL.md",
+            "fixtures/native-integration/single-plan-native-route.md",
+            "fixtures/audit-object-routing/deep-pressure-disclosure.md",
+        ]
+        paths += [f"skills/implementaudit/references/{name}.md" for name in
+                  ("planning-depth", "audit-playbook", "lean-operating-discipline",
+                   "child-agents", "plan-lifecycle")]
+        paths += [f"skills/implementaudit/templates/{name}.md" for name in ("THINKING", "ROADMAP")]
+        for relative in paths:
+            target = root / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(REPO / relative, target)
+        shutil.copytree(REPO / "fixtures/audit-action-selection",
+                        root / "fixtures/audit-action-selection")
+        cases = root / "fixtures/audit-action-selection/engineering-value-cases.json"
+        payload = json.loads(cases.read_bytes())
+        case_id = "R34-C134-unknown-population-refuses-capacity-assumption"
+        case = next(row for row in payload["cases"] if row["id"] == case_id)
+        observed = case["observations"]
+        observed.update(work_units=5, done_cells=1, active_cells=1, ready_cells=2,
+                        blocked_cells=0, unknown_cells=1, host_capacity=4, operator_ceiling=3)
+
+        def check():
+            cases.write_bytes(support.canonical(payload))
+            return subprocess.run(
+                ["bash", str(REPO / "scripts/check-action-selection-contract.sh"),
+                 "--repo-root", str(root)], cwd=REPO, capture_output=True, text=True, check=False
+            )
+
+        control = check()
+        self.assertEqual(control.returncode, 0, control.stderr)
+        if not mutate:
+            return "R34_REACQUIRE_OR_SERIALISE GAP_NATIVE_UNKNOWN_CENSUS"
+        observed.update(unknown_cells=0, blocked_cells=1)
+        result = check()
+        self.assertEqual(result.returncode, 1, result.stderr)
+        self.assertEqual(result.stderr.strip(),
+                         f"{case_id}: expected REACQUIRE_OR_SERIALISE, observed DISPATCH_2_READY_CELLS")
+        observed.update(active_cells=2, blocked_cells=0)
+        case["expected"] = "DISPATCH_1_READY_CELL"
+        recovered = check()
+        self.assertEqual(recovered.returncode, 0, recovered.stderr)
+        return "R34_FALSE_BLOCKED_DISPATCH_2 ACTUALLY_ACTIVE_DISPATCH_1 GAP_NATIVE_UNKNOWN_CENSUS"
 
     def zero_ceiling(self):
         self.fixture.state["context"]["operator_ceiling"] = 0
@@ -275,14 +362,23 @@ class DagCase(unittest.TestCase):
         return "RECOMPUTED ZERO_DISPATCH"
 
     def cheap_path(self):
-        self.node("B")["requires"] = ["A"]
-        self.fixture.write_source()
-        view = self.consumer.frontier()
+        native = runpy.run_path(str(REPO / "tests/native-work-graph-cases.py"))
+        state = copy.deepcopy(self.fixture.state)
+        state["nodes"] = ["ROOT", "A"]
+        state["event"] = dict(id="one-ready", kind="RETURN", subject="A")
+        state["context"]["host_capacity"] = 4
+        root = self.fixture.root / "one-ready"
+        nodes = [support.node("ROOT", None, "PLAN"), support.node("A")]
+        native["write_run"](root, state, nodes)
+        graph = self.graph_owner.read_native_run_v1(root)
+        self.assertFalse(any(row["kind"] == "JOIN" for row in graph["nodes"]))
+        view = self.graph_owner.select_native_frontier_v1(graph)
         self.assertEqual(view["selected"], ["A"])
         self.assertEqual(view["mode"], "CHEAP_SERIAL")
         self.assertFalse(view["graph_required"])
         self.assertEqual(view["placements"], {"A": "GOVERNOR"})
-        return view["mode"] + " GOVERNOR"
+        self.assertEqual(self.graph_owner.cheap_path_v1(1, 1, 4)["mode"], "CHEAP_SERIAL")
+        return view["mode"] + " NO_JOIN_OR_CONFLICT GAP_GRAPH_FREE_ACTUATION"
 
     def interruption(self):
         view = self.consumer.frontier()
@@ -306,26 +402,65 @@ class DagCase(unittest.TestCase):
         return "INTERRUPTED_REGISTERED OLD_RESULT_FENCED INDEPENDENT_RESULT_RETAINED"
 
     def lane_without_join(self):
-        validated = subprocess.run(
-            ["bash", "scripts/check-plan-quality-contract.sh", "--child-prompt-file",
-             "fixtures/child-agents/read-only-contract-auditor.md"],
-            cwd=REPO, capture_output=True, check=False
+        prompt_path = self.fixture.run / "inputs/lane-a-prompt.md"
+        prompt_path.write_bytes(
+            (REPO / "fixtures/child-agents/read-only-contract-auditor.md").read_bytes()
         )
-        self.assertEqual(validated.returncode, 0, validated.stderr.decode(errors="replace"))
+        frontier_prompt = subprocess.run(
+            ["bash", "scripts/check-plan-quality-contract.sh", "--child-prompt-file", str(prompt_path)],
+            cwd=REPO, capture_output=True, text=True, check=False
+        )
+        self.assertEqual(frontier_prompt.returncode, 0, frontier_prompt.stderr)
+        self.node("A")["reads"].append("path:inputs/lane-a-prompt.md")
+        self.node("A")["context"]["locality"] = "CHILD"
+        self.fixture.write_source()
         view = self.consumer.frontier()
-        self.submit(view, "A", "B")
-        # Both contributors have finished. The parent still owes the actual JOIN.
+        self.assertEqual(view["placements"]["A"], "DELEGATED_EXECUTOR_CANDIDATE")
+        ledger = self.fixture.root / "lane-A-ledger.md"
+        prompt_digest = hashlib.sha256(prompt_path.read_bytes()).hexdigest()
+        ledger.write_bytes(
+            (REPO / "fixtures/child-agents/normalized-findings-ledger.md").read_bytes()
+            + f"\nLane: A\nPrompt SHA-256: {prompt_digest}\nReport state: FINAL\n".encode()
+        )
+        validated = subprocess.run(
+            ["bash", "skills/implementaudit/scripts/validate-run-root.sh", "--ledger", str(ledger)],
+            cwd=REPO, capture_output=True, text=True, check=False
+        )
+        self.assertEqual(validated.returncode, 0, validated.stderr)
+        actual = ledger.read_bytes()
+        self.assertIn(f"Lane: A\nPrompt SHA-256: {prompt_digest}\n".encode(), actual)
+        lane_a = self.fixture.result(view, "A", output=actual)
+        self.assertEqual(lane_a["evidence_digest"], hashlib.sha256(actual).hexdigest())
+        # The constructed prompt and ledger reach their actual component
+        # validators. There is no host producer binding in this fixture.
+        before = self.consumer.history_digest
+        wrong_input = dict(lane_a, input_digest=view["inputs"]["B"])
+        with self.assertRaisesRegex(self.owner.CompletionError, "identity or scope"):
+            self.consumer.accept(view, [wrong_input], "JOIN", expected_old=before)
+        self.assertEqual(self.consumer.history_digest, before)
+        accepted = self.consumer.accept(
+            view, [lane_a, self.fixture.result(view, "B")], "JOIN",
+            expected_old=self.consumer.history_digest
+        )
+        first = accepted["body"]["records"][0]["result"]
+        self.assertEqual((first["node"], first["input_digest"], first["evidence_digest"]),
+                         ("A", view["inputs"]["A"], hashlib.sha256(actual).hexdigest()))
         after = self.consumer.transition()
         self.assertEqual(after["states"]["A"], "DONE")
         self.assertEqual(after["states"]["B"], "DONE")
         self.assertEqual(after["states"]["JOIN"], "READY")
         self.assertEqual(after["states"]["NEXT"], "BLOCKED")
-        return "VALIDATED_PROMPT_AND_RESULTS PARENT_JOIN_OWED"
+        self.assertEqual(self.join()["status"], SATISFIED)
+        self.assertEqual(self.consumer.frontier()["selected"], ["NEXT"])
+        return "LANE_A_PROMPT_AND_LEDGER_VALIDATED PARENT_JOIN_OWED GAP_FULL_R0036_RETURN"
 
     def correct_graph_bad_lane(self):
+        self.node("B")["context"]["locality"] = "CHILD"
+        self.fixture.write_source()
         graph = self.graph()
         view = self.graph_owner.select_native_frontier_v1(graph)
         self.assertEqual(view["selected"], ["A", "B"])
+        self.assertEqual(view["placements"]["B"], "DELEGATED_EXECUTOR_CANDIDATE")
         a = self.fixture.result(view, "A")
         generic = self.fixture.result(view, "B", "NONVERDICT", output=b"seems good")
         self.assertEqual(self.exact_join(graph, view, [a])["missing"], ["B"])
@@ -334,7 +469,7 @@ class DagCase(unittest.TestCase):
         result = self.exact_join(graph, view, [a, generic])
         self.assertEqual(result["status"], "NONVERDICT")
         self.assertEqual(result["lifecycle_credit"], "NONE")
-        return "DROPPED_LANE_PENDING GENERIC_RETURN_NONVERDICT"
+        return "DROPPED_LANE_PENDING GENERIC_BYTES_REFUSED GAP_R0036_NORMALIZATION"
 
     def internal_child_prose(self):
         view = self.consumer.frontier()
@@ -348,7 +483,7 @@ class DagCase(unittest.TestCase):
         self.assertEqual(result["status"], "NONVERDICT")
         self.assertEqual(result["authority"], "NONE")
         self.assertEqual(result["lifecycle_credit"], "NONE")
-        return result["status"] + " NO_CHILD_AUTHORITY_OR_CLOSURE"
+        return result["status"] + " NO_RESULT_AUTHORITY_OR_CLOSURE GAP_INTERNAL_CHILD_INGRESS"
 
     def same_labels_different_digest(self):
         original = self.graph()
@@ -378,30 +513,61 @@ class DagCase(unittest.TestCase):
         return "A_DONE ACTIVE_OCCUPANCY_1 B_ELIGIBLE"
 
     def reminder(self):
-        view = self.consumer.frontier()
-        self.submit(view, "A", "B")
-        self.assertEqual(self.join()["status"], SATISFIED)
-        self.submit(self.consumer.frontier(), "NEXT", target="FINAL")
-        self.assertEqual(self.join("FINAL")["status"], SATISFIED)
-        before = self.consumer.transition()
-        self.fixture.state["event"] = dict(id="status-2", kind="REMINDER", subject="FINAL")
-        self.fixture.write_source()
-        after = self.consumer.transition()
-        self.assertEqual(after["selected"], [])
-        self.assertEqual(after["history_digest"], before["history_digest"])
-        self.assertEqual(after["completion_events"], before["completion_events"])
-        return "UNCHANGED_HISTORY NO_REDISPATCH"
+        native = runpy.run_path(str(REPO / "tests/native-work-graph-cases.py"))
+        root = self.fixture.root / "reminder"
+        state, nodes = native["fixture"]()
+        graph = native["graph"](root, state, nodes)
+        owner = native["wg"]
+        transition = owner.compile_recursive_transition_v1(graph, [])
+        self.assertEqual(transition["selected"], ["PREP", "SIB"])
+        executions, consumptions = [], []
+        for name in transition["selected"]:
+            output = self.fixture.root / f"{name}.json"
+            code = native["execute_manifest"](root, graph, transition, name, output)
+            execution, consumption = native["consume_manifest"](root, graph, transition, name, output, code)
+            executions.append(execution)
+            consumptions.append(consumption)
+        report = owner.check_recursive_execution_v1(graph, [], transition, executions, consumptions)
+        self.assertEqual(report["status"], "PORTABLE_RECORDS_CONSUMED")
+        history = [report["event_receipt"]]
+        state["event"].update(id="unchanged-reminder", kind="REMINDER")
+        current = native["graph"](root, state, nodes)
+        self.assertEqual(owner.select_native_frontier_v1(current)["selected"], ["PREP", "SIB"])
+        held = owner.compile_recursive_transition_v1(current, history)
+        self.assertEqual(held["selected"], [])
+        result = owner.check_recursive_execution_v1(current, history, held, [], [])
+        self.assertEqual(result["status"], "NO_REDISPATCH_AT_SUPPLIED_HISTORY")
+        self.assertIsNone(result["event_receipt"])
+        source = root / "inputs/a.txt"
+        source.write_bytes(source.read_bytes() + b"changed input\n")
+        changed = owner.read_native_run_v1(root)
+        self.assertEqual(owner.compile_recursive_transition_v1(changed, history)["selected"], ["PREP", "SIB"])
+        return result["status"] + " MATERIAL_CHANGE_RESTORES_SELECTION"
 
     def partial_scope(self):
-        self.submit(self.consumer.frontier(), "A")
+        self.fixture.nodes.append(support.node("C", authorization="MISSING"))
+        self.fixture.state["nodes"].append("C")
+        self.node("ROOT")["requires"] = ["FINAL"]
+        self.node("FINAL")["requires"].append("C")
+        self.fixture.write_source()
+        self.submit(self.consumer.frontier(), "A", "B")
+        useful = self.join()
+        self.assertEqual(useful["status"], SATISFIED)
+        self.submit(self.consumer.frontier(), "NEXT", target="FINAL")
         after = self.consumer.transition()
-        self.assertEqual(after["states"]["A"], "DONE")
-        self.assertEqual(after["states"]["JOIN"], "BLOCKED")
+        self.assertEqual(after["states"]["JOIN"], "DONE")
+        self.assertEqual(after["states"]["NEXT"], "DONE")
         self.assertEqual(after["states"]["FINAL"], "BLOCKED")
         self.assertEqual(after["states"]["ROOT"], "BLOCKED")
-        self.assertEqual(self.join("FINAL")["missing"], ["NEXT"])
+        old = self.consumer.history_digest
+        final = self.join("FINAL")
+        self.assertEqual(final["status"], "PENDING")
+        self.assertEqual(final["missing"], ["C"])
+        self.assertEqual(final["retained_scopes"], {"NEXT": ["NEXT"]})
+        self.assertEqual(self.consumer.history_digest, old)
+        self.assertEqual(final["lifecycle_credit"], "NONE")
         self.assertEqual(after["authority"], "NONE")
-        return "A_RETAINED FINAL_AND_ROOT_BLOCKED"
+        return "SCOPED_JOIN_RETAINED FINAL_AND_ROOT_BLOCKED"
 
     def mutate_graph_digest(self):
         graph = self.graph()
@@ -438,13 +604,13 @@ CASES = (
 )
 
 MUTATIONS = (
-    ("M01-REMOVE-REQUIRED-JOIN-MEMBER", lambda c: c.required_omission(compare_complete=True)),
+    ("M01-REMOVE-REQUIRED-JOIN-MEMBER", DagCase.remove_required_member),
     ("M02-CHANGE-GRAPH-DIGEST", DagCase.mutate_graph_digest),
     ("M03-REOPEN-WRITER-CONFLICT", lambda c: c.writer_conflict(compare_disjoint=True)),
     ("M04-SUPPRESS-RECOMPUTATION", lambda c: c.old_frontier(compare_current=True)),
     ("M05-INFLATE-COMMON-CAUSE", lambda c: c.common_cause(compare_disjoint=True)),
     ("M06-OVERSPEND-CAPACITY", lambda c: c.bounded_fanout(overspend=True)),
-    ("M07-RELABEL-UNKNOWN", lambda c: c.unknown_population(compare_known=True)),
+    ("M07-RELABEL-UNKNOWN", lambda c: c.unknown_population(mutate=True)),
 )
 
 
