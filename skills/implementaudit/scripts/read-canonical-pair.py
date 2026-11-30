@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
-"""Read a claim-owner verified pair into a new private validation snapshot.
+"""Read claim-owner verified pairs into private validation snapshots.
 
-Exit 3 selects legacy structural validation only. This adapter owns no refs,
-currentness, schema migration, dispatch, or guard exemptions. --native-guards
-requires the paired preserved native profile and prepares inputs for the
-unchanged native validators. --verify-current compares the completed snapshot
-with another complete native read; neither snapshot is currentness authority.
+Exit 3 selects legacy structural validation. --native-guards uses the paired
+native profile and unchanged validators; --verify-current compares complete
+native reads. This adapter owns no refs, migration, dispatch, exemptions or
+currentness authority.
 """
 from __future__ import annotations
 
@@ -19,7 +18,7 @@ import stat
 import subprocess
 import sys
 
-# Private substrate is exact-source bound; it owns no transaction authority.
+# Exact-source-bound private substrate; no transaction authority.
 def _windows_custody():
     import types
     path = Path(__file__).absolute().with_name("canonical_custody.py")
@@ -29,14 +28,14 @@ def _windows_custody():
         raise ImportError("canonical custody substrate is aliased or nonregular")
     with open(path, "rb") as stream:
         opened = os.fstat(stream.fileno())
-        raw = stream.read(33630)
+        raw = stream.read(36368)
         after = os.fstat(stream.fileno())
     if ((before.st_dev, before.st_ino, before.st_size, before.st_mtime_ns)
             != (opened.st_dev, opened.st_ino, opened.st_size, opened.st_mtime_ns)
             or (opened.st_dev, opened.st_ino, opened.st_size, opened.st_mtime_ns)
             != (after.st_dev, after.st_ino, after.st_size, after.st_mtime_ns)
-            or len(raw) != 33629
-            or hashlib.sha256(raw).hexdigest() != "bfa07f0088f2df7b8c1196ccd149ebf8c6874337b35ac9a9c91ac51367a7fb1f"):
+            or len(raw) != 36367
+            or hashlib.sha256(raw).hexdigest() != "d52369e56c9e06d0b10b43ddffbae8f353c37b53aac8f7642bbaea356c31a389"):
         raise ImportError("canonical custody substrate source identity mismatch")
     module_name = "_canonical_custody_" + hashlib.sha256(raw).hexdigest()
     if module_name in sys.modules:
@@ -66,7 +65,7 @@ def require(condition, message):
 
 
 def directory(path):
-    """Open each POSIX ancestor without following a link; never resolve aliases."""
+    """Open POSIX ancestors without following links or resolving aliases."""
     if _WINDOWS is not None:
         held = _WINDOWS.Directory(path)
         return held.path, held
@@ -123,8 +122,9 @@ def call(cwd, argv):
     if os.name == "nt" and argv[0] in {"git", "bash"}:
         options = ["-c", "core.longpaths=true"] if argv[0] == "git" else []
         root = Path(r"C:\Program Files\Git")
-        direct = root / "mingw64/bin/git.exe"
-        executable = (direct if direct.is_file() and not direct.is_symlink() else root / "cmd/git.exe") if argv[0] == "git" else root / "bin/bash.exe"
+        direct = (root / "ucrt64/bin/git.exe", root / "mingw64/bin/git.exe")
+        executable = (next((path for path in direct if path.is_file() and not path.is_symlink()), root / "cmd/git.exe")
+                      if argv[0] == "git" else root / "bin/bash.exe")
         argv = [str(executable), *options, *argv[1:]]
     return subprocess.run(argv, cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=env)
 
@@ -310,7 +310,12 @@ def native_guard_views(run, pair, resolution):
               and effective.get("transition_kind") == "native-resume"
               and effective["boundary"] in {"host-reported-compaction", "new-session", "handoff-resume", "manual-resume", "inferred-context-gap"}
               and all(effective.get(key) is None for key in ("failed_transition_epoch", "failed_projection_generation_id", "failed_transition_receipt_ref_oid")))
-    require((rotation or resume) and effective["reconciled"] is True,
+    correction = (effective.get("schema_version") == "implementaudit.c02-correction-transition.v1"
+                  and effective.get("transition_kind") == "c02-correction"
+                  and effective["boundary"] == "erroneous-invalidation-correction"
+                  and all(key in effective and effective[key] is None for key in
+                          ("failed_transition_epoch", "failed_projection_generation_id", "failed_transition_receipt_ref_oid")))
+    require((rotation or resume or correction) and effective["reconciled"] is True,
             "native guard live envelope is not an admitted owner-bound transition")
     for rows in profiles.values():
         require(not any(re.match(r"^\s*\|\s*" + re.escape(effective["continuity_epoch"]) + r"\s*\|", line) for line in rows),
@@ -327,8 +332,7 @@ def native_guard_views(run, pair, resolution):
              for role in ("STATE", "ROADMAP")}
     for role in ("STATE", "ROADMAP"):
         views["native-records/" + role + ".md"] = views["native-" + role + ".md"]
-    # The unchanged #86 record parser scans all direct Markdown. Preserve that
-    # exact population and its contained references, with source owner hashes.
+    # Preserve #86's full Markdown/reference population and owner hashes.
     manifest_path = run / "state-generations" / pointer["projection_generation_id"] / "protected-state.json"
     require(str(manifest_path) == resolution["protected_manifest_path"], "protected manifest path changed")
     raw_manifest = read_path(manifest_path)
@@ -472,7 +476,7 @@ def materialize_pair(run_arg, output_arg, *, native_guards=False, verify_current
         pair.update(native_guard_views(run, pair, value))
     final = owner(repo, "--resolve-canonical-generation", controller)
     require(final.returncode == 0 and final.stdout == resolved.stdout, "canonical authority changed during pair read")
-    # These are derivative validation snapshots, never files in a generation.
+    # Derivative validation snapshots are not generation files.
     output, fd = directory(output_arg)
     try:
         pair["resolution.json"] = resolved.stdout
