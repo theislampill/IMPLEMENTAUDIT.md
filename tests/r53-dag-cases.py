@@ -230,14 +230,16 @@ class DagCase(unittest.TestCase):
         graph = self.graph()
         view = self.graph_owner.select_native_frontier_v1(graph)
         passed = self.fixture.result(view, "B")
+        positive = self.fixture.result(view, "A")
+        joined = self.exact_join(graph, view, [positive, passed])
+        self.assertEqual(joined["status"], SATISFIED)
+        self.assertTrue(joined["all_required_settled"])
         expected = (("PARTIAL", True, "NONVERDICT"), ("PARTIAL", False, "PENDING"),
                     ("PENDING", False, "PENDING"), ("NONVERDICT", True, "NONVERDICT"),
                     ("TRANSPORT_FAILURE", True, "FAIL"))
         for status, terminal, disposition in expected:
             with self.subTest(status=status, terminal=terminal):
-                result = self.fixture.result(view, "A", status)
-                result["terminal"] = terminal
-                result["exit_code"] = 0
+                result = dict(positive, status=status, terminal=terminal)
                 observed = self.exact_join(graph, view, [result, passed])
                 self.assertEqual(observed["status"], disposition)
                 self.assertEqual(observed["all_required_settled"], terminal)
@@ -378,7 +380,15 @@ class DagCase(unittest.TestCase):
         self.assertFalse(view["graph_required"])
         self.assertEqual(view["placements"], {"A": "GOVERNOR"})
         self.assertEqual(self.graph_owner.cheap_path_v1(1, 1, 4)["mode"], "CHEAP_SERIAL")
-        return view["mode"] + " NO_JOIN_OR_CONFLICT GAP_GRAPH_FREE_ACTUATION"
+        transition = self.graph_owner.compile_recursive_transition_v1(graph, [])
+        self.assertEqual(transition["mode"], "CHEAP_SERIAL")
+        forced = dict(transition, mode="GRAPH_CANDIDATE", graph_required=True)
+        forced.pop("digest")
+        with self.assertRaisesRegex(self.graph_owner.WorkGraphError, "source-derived graph/history"):
+            self.graph_owner.check_recursive_execution_v1(
+                graph, [], self.graph_owner._seal_graph(forced), [], []
+            )
+        return view["mode"] + " FORCED_GRAPH_REFUSED GAP_GRAPH_FREE_ACTUATION"
 
     def interruption(self):
         view = self.consumer.frontier()
@@ -465,6 +475,8 @@ class DagCase(unittest.TestCase):
         self.assertEqual(view["selected"], ["A", "B"])
         self.assertEqual(view["placements"]["B"], "DELEGATED_EXECUTOR_CANDIDATE")
         a = self.fixture.result(view, "A")
+        valid = self.fixture.result(view, "B")
+        self.assertEqual(self.exact_join(graph, view, [a, valid])["status"], SATISFIED)
         generic = self.fixture.result(view, "B", "NONVERDICT", output=b"seems good")
         self.assertEqual(self.exact_join(graph, view, [a])["missing"], ["B"])
         with self.assertRaisesRegex(self.graph_owner.WorkGraphError, "object"):
@@ -623,4 +635,5 @@ if __name__ == "__main__":
     result = unittest.TextTestRunner().run(suite)
     if not result.wasSuccessful():
         sys.exit(1)
-    print(f"r53-dag-cases: {len(CASES)} cases and {len(MUTATIONS)} mutation controls passed")
+    print(f"r53-dag-cases: {len(CASES)} case checks and {len(MUTATIONS)} mutation checks passed "
+          "at the reported fixture scopes")
