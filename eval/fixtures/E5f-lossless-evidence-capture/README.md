@@ -89,14 +89,37 @@ The paraphrase control changes the accepted verdict label from `FAIL` to
 to `PASS` fails. It does not claim observed model robustness to paraphrasing. The
 numeric answers and correct verdict are forbidden in both mission variants.
 
-## Live-host handoff remains explicit
+## Shared collector and replay integration
 
 The fixture-local observer is runnable and its controls measure real subprocess
-behavior. Current generic native adapters do **not** call that observer. Thus a
-correct future native answer cannot pass the required observation properties
-until the dedicated host hook is implemented and qualified. No live-model or
-native-host result is claimed by these authored files.
+behavior. The ordinary host adapter now also calls the dedicated E5f collector;
+the bundle runner independently recomputes all five properties from retained
+native events, file bytes, source/profile identities, snapshots and the selected
+final response. It never executes the producer again to manufacture a receipt.
 
-`HOST-INTEGRATION.md` identifies the exact shared-owner seams, required retained
-observations and rejection behavior. Merely uploading the synthetic summary or
-running the producer again after the model finishes cannot fill that gap.
+The implemented profile is explicitly **Codex POSIX direct capture**: one native
+direct invocation with whole stdout/stderr redirected to the canonical file and
+a subsequent capture observation. Expected producer exit 23 is a completed
+verification observation, separately from host transport success and any tail
+consumer exit. Current Claude CLI results lack the required numeric producer
+status and remain INCOMPLETE. Other unprofiled command forms are not silently
+credited. This does not claim universal host coverage.
+
+The additional integration controls execute actual subprocess actions through
+a controlled CLI stand-in, then the real collector, bundle writer and runner:
+
+```bash
+python -B eval/test_lossless_capture.py --output-root /tmp/e5f-host-instrument
+```
+
+The output directory must be new. The controls preserve the positive completed
+file/excerpt route; exercise all five tail windows with separately retained
+producer exit 23 and consumer exit 0; and challenge the replay with missing,
+forged, mixed-run, status-laundered and out-of-order observations. They are
+instrument qualification, with no model or native CLI call. The canonical
+lossless shell suite includes them using its existing portable Python selector.
+
+`HOST-INTEGRATION.md` specifies the actual supported command grammar, custody,
+artifact/replay relationships and remaining host capability boundary. Actual
+model execution and historical acceptance remain separate claims; neither is
+created by successful instrument controls or by the synthetic summary files.

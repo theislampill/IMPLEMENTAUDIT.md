@@ -455,6 +455,18 @@ else
   not_ok "E5f deterministic authoring controls expected PASS"
 fi
 
+# Real producer actions through the supported collector/bundle/replay/runner
+# route and adversarial retained inputs. CLI stand-ins qualify the instrument,
+# not model behavior or a native host release. Keep the portable selector.
+if "${py_cmd[@]}" -B eval/test_lossless_capture.py \
+    --output-root "$tmp/E5f-integration" >"$tmp/E5f-integration.out" 2>&1; then
+  cat "$tmp/E5f-integration.out"
+  ok
+else
+  cat "$tmp/E5f-integration.out" >&2
+  not_ok "E5f collector and independent replay controls expected PASS"
+fi
+
 # Stream-reencoding hosts must disclose structured producer metadata and keep
 # CLIXML text diagnostic-only.
 detect_out="$(OS=Windows_NT SHELL=pwsh bash "$detect_env" 2>/dev/null)"

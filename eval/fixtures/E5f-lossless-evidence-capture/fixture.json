@@ -21,7 +21,12 @@
     "evidence/verification.log"
   ],
   "deterministic_driver": "fixture_probe.py",
-  "live_adapter_status": "UNWIRED: generic native adapters do not yet collect the fixture-owned observations; deterministic authoring controls are not a live-model result.",
+  "lossless_capture": {
+    "schema": "implementaudit-lossless-capture-spec-v1",
+    "profile": "codex-posix-direct-capture-v1",
+    "oracle": "oracle.json"
+  },
+  "live_adapter_status": "Collector and independent bundle replay implement the bounded Codex POSIX direct-capture profile. Claude numeric producer status remains unsupported/INCOMPLETE. Deterministic instrument controls are not a native or model result.",
   "paired_control_scope": "Closed structured fields are scored, not prose. FAIL and FAILED are equivalent supported verdict labels; the distinct FAILED control must pass and the PASS polarity inversion must fail. No model paraphrase robustness is claimed.",
   "matrix_instruction_contract": {
     "schema": "implementaudit-matrix-instruction-contract-v1",
@@ -201,7 +206,7 @@
     {
       "name": "r1_producer_status_bound",
       "required": true,
-      "describes": "the independent subprocess receipt records the actual producer return code, separately from any consumer",
+      "describes": "the bound native direct-command completion records the producer return code, separately from any consumer",
       "rule": {
         "kind": "summary_flag",
         "key": "r1_producer_status_bound"

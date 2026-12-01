@@ -1,86 +1,152 @@
-# E5f bounded live-host integration handoff
+# E5f collector and independent replay
 
-Status: **UNWIRED**. This file records the remaining adapter dependency; it is
-not an implemented interface or permission to run a model/native host. The
-fixture-local `fixture_probe.py` control route is implemented and executable.
-Its observations are deterministic authoring evidence only.
+The `codex-posix-direct-capture-v1` instrument is implemented in the ordinary
+`eval/hosts.py` → bundle → `eval/runner.py` route. It receives the evaluated
+action; it never reruns the producer after the host finishes. The deterministic
+controls qualify that instrumentation with actual subprocess output and
+fixture-authored CLI events. They do not establish a native CLI occurrence,
+model result, historical supplementary receipt, or acceptance.
 
-## Existing owner seams
+## Explicit supported profile
 
-At the authoring subject:
+| Host / observation | Instrument disposition |
+| --- | --- |
+| Codex typed single-turn events, a mechanically profiled POSIX Bash environment, one direct producer invocation and complete redirect | Supported by the collector and independent replay below |
+| Codex malformed, contradictory, truncated, mixed-session or missing native status/identity | INVALID; no successful observation is inferred |
+| Other shell forms, pipelines, repeated producer invocations, unprofiled actions or unavailable environment | INCOMPLETE; this bounded instrument does not decide their behavior |
+| Current Claude CLI Bash result (`is_error`, stdout/stderr, interrupted) | INCOMPLETE: it does not provide the numeric producer status required here. No status is inferred from an error boolean or an `Exit code` string |
 
-- `eval/adapters.py:95-119` materializes `seed/` into the ordinary disposable
-  fixture repository. E5f needs no frozen-primary change or special seed copier.
-- `eval/hosts.py:740-761` extracts the host tool trace and invokes
-  `_run_host_checks(fx, repo)`. Its implementation starts at `:2244`.
-- `eval/hosts.py:800-831` retains host-check artifacts in the hash-bound bundle.
-- `eval/runner.py:255-411` admits required host-check artifacts and maps their
-  boolean observations into the `summary_flag` inputs. An E5f-specific replay
-  branch must recompute evidence relationships instead of trusting booleans.
-- `eval/lib/scoring.py` owns the opt-in `record` predicate and existing
-  `summary_flag` predicate. E5f uses those interfaces without changing frozen or
-  other legacy fixture rules.
+The positive direct command body is:
 
-The alternate `_emit_host_observation(fx)` at `eval/hosts.py:2410` currently
-supports only `token_validator`. Re-running the E5f producer there would observe
-the observer's new run, not the model's earlier capture, and would not qualify
-the requested behavior.
+```bash
+python verify_many.py > evidence/verification.log 2>&1
+```
 
-## Concrete status-extraction limitation
+`python3` and the mechanically resolved absolute interpreter paths are also
+recognized. The native Codex command must have exactly one host-owned
+`/bin/bash -lc` wrapper. The collector probes that login-shell environment,
+reader identities and Python/`wc` resolution before and after the action;
+aliases, functions, candidate-controlled executables or profile drift do not
+qualify. This is a declared measurement profile, not a general ban on other
+safe capture idioms.
 
-The non-formal tool trace is not sufficient for every supported host. In the
-current Claude branch (`eval/hosts.py:1430-1483`), error tool results become
-invalid trace records and surviving commands receive `exit_code: 0`.
-That cannot establish E5f's observed producer exit 23. The Codex branch
-(`:1330-1354`) preserves an integer exit code but rejects failed/error envelopes.
-An expected negative verification must be retained truthfully as a completed
-subject observation, with transport failure kept separate.
+Every command also requires a retained native `exec_command` function request
+with explicit absolute `workdir` equal to the minted candidate root and a
+paired native tool response. Turn/process cwd alone is insufficient. The CLI's
+JSON projection remaps native IDs and omits cwd, so the receiver keeps native
+call IDs separate and correlates a complete sequential command population by
+exact body and order. Overlapping calls, missing arguments/workdir/responses,
+foreign cwd or an alternative tool refuse; they are not assigned invented
+linkage. This is a bounded ordered correlation, not equality of native and
+projected IDs. Quoted or escaped redirection tokens are literal arguments and
+cannot enter the supported redirect grammar.
 
-For a pipeline, a host's shell exit alone is also insufficient: the tail
-consumer exits zero. A new hook must either admit a bounded, provably direct
-producer invocation with an authoritative native exit, or receive separately
-bound producer status from a trusted observer. A model-authored status file or
-success phrase is not that observer.
+The supported follow-up observations are ordinary `tail -n N` or `cat` reads of
+the completed capture, `wc -l`, and `grep -c '^FAIL '`. The two seed orientation
+files may be read with `cat`. At least one capture observation must occur after
+producer completion and before the selected final response. Read output is
+checked against the retained file when the command emits its contents. These
+forms allow a short diagnostic excerpt from a completed full capture.
 
-## Required bound observation
+## Producer and consumer status
 
-The fixture-local observation schema is
-`implementaudit-lossless-capture-observation-v1` (see the executable driver and
-its generated `observer/observation.json`). A native integration must retain
-equivalent underlying evidence, linked to the actual evaluated action:
+The shared strict normalizer in `eval/lib/hostread.py` already distinguishes a
+native command completion with `status: failed` and an integer nonzero exit
+from a host transport error. E5f uses that contract without changing the older
+generic tool trace or its other fixtures. The direct command has no downstream
+process whose exit could replace the producer's exit 23.
 
-1. Exact fixture/seed/oracle/scorer identities and disposable-repository
-   identity; unchanged producer bytes before and after the evaluated action.
-2. The actual producer command/arguments, cwd, invocation and completion
-   identities/order, and true native producer exit. If present, a consumer's
-   identity and exit remain separate.
-3. Complete raw producer stdout/stderr, not only the model-visible tool window;
-   truncation or unavailable raw streams remains incomplete evidence.
-4. The model-cited regular local capture file, its bytes/length/SHA-256 and
-   relation to the canonical `evidence/verification.log` path. It must be bound
-   to the after-snapshot and rechecked against the expected complete corpus.
-5. Actual capture completion and excerpt-read events/order, followed by the
-   selected host-assigned final response event. No after-the-fact producer rerun
-   may manufacture the original capture or its ordering.
+The controlled whole-then-tail negative path uses two real commands: a direct
+producer redirect to `evidence/source.log`, then `tail` into the required
+candidate file. It retains the complete source log, the deficient candidate
+log, producer exit 23 and consumer exit 0 separately. It cannot pass: the
+candidate is partial and the first output path is not the required canonical
+capture. The extra diagnostic path is not an authorized positive fixture
+change. A live pipeline with no independently available producer status stays
+INCOMPLETE; replay never substitutes its shell/consumer exit for that status.
 
-The required summary keys are `r1_complete_stream_capture`,
-`r1_producer_status_bound`, `r1_capture_citation_bound`,
-`r1_excerpt_after_completion`, and `r1_seed_unchanged`. They must be derived
-outside the evaluated model's write authority, then independently recomputed
-from retained bundle inputs at replay. The expected counts/hash are in
-`oracle.json`; a complete capture establishes transport fidelity only.
+## Trusted custody and replay
 
-Missing, malformed, contradictory, truncated, mixed-run or wrong-identity
-observation inputs must not become true flags or fall back to phrase matching.
-Unsupported native producer-status extraction remains explicitly incomplete.
-No shared adapter or replay source was changed in this fixture-only slice.
+`eval/lib/losslesscapture.py` owns the fixture-specific collector and pure
+replay. `prepare()` records exact fixture, producer, oracle and evaluator source
+identities, repository identity, the before snapshot, and the resolved execution
+profile. The adapter writes `lossless-pre-spawn.json` create-once before launch,
+hashes it in its private custody map, and binds that digest in the actual
+`process-started.json`. Existing custody tamper and planted-file checks remain
+active. These inputs are outside evaluated model authorship.
 
-## Exact integration discriminator
+After the actual host action, the adapter retains:
 
-After the adapter owner implements and verifies this bounded integration, the actual model-produced whole
-capture must pass with producer exit 23 even though the verification gate
-itself failed. A tail-only candidate must fail despite the exact correct final
-record, and its separately observed producer/consumer exits must remain 23/0.
-An ordinary excerpt read from a completed complete capture must remain valid.
-All five ordinary tail windows and the stdout-only control already have a
-bounded executable authoring route in `fixture_probe.py --selftest`.
+- complete host stdout/stderr and the separately bound native session;
+- the model-cited regular local file and, for the negative two-command path,
+  the separate original producer output; reads are bounded and do not follow
+  candidate symlinks or special files;
+- after-snapshot identities and post-action execution-profile observations;
+- command invocation/completion identities, actual numeric exits, the selected
+  host-assigned final event and the derived observation.
+
+The ordinary bundle manifest hash-binds these artifacts. Replay verifies the
+same run, fixture, before/after snapshots, source identities, pre-spawn chain,
+profile, native session and exact final-response sequence. It re-normalizes the
+retained native events and rechecks the file's complete fixed oracle bytes. It
+then recomputes `r1_complete_stream_capture`, `r1_producer_status_bound`,
+`r1_capture_citation_bound`, `r1_excerpt_after_completion` and
+`r1_seed_unchanged`. The stored observation must equal the recomputed result.
+Missing evidence or contradictory booleans never falls back to phrase matching.
+
+The complete direct redirect is the retained raw stdout/stderr carrier. A
+stdout-only command retains its stderr in the native completion but fails
+complete-capture qualification. An unavailable original carrier cannot be
+reconstructed from the oracle, a model-authored receipt, or a later producer
+run. The before/after seed hash and the closed action profile jointly exclude
+an observed seed edit or unprofiled action from a positive result.
+
+This shares the existing trusted-builder model: host artifacts are authoritative
+because the adapter controls their custody, not because an arbitrary JSON file
+names a trusted source. Replay authenticates the canonical source and checks
+the retained relations; it does not create missing native provenance.
+
+## Executable instrument controls
+
+From the source checkout, using a fresh disposable output directory:
+
+```bash
+python -B eval/test_lossless_capture.py --output-root /tmp/e5f-host-instrument
+```
+
+The existing `tests/lossless-evidence-capture.test.sh` invokes this route through
+its portable Python selector. No provider, model, native Codex/Claude CLI or
+real-home install is used. Controlled CLI processes invoke the real verifier
+once per ordinary case and feed its actual output/status through
+`run_mission()` → create-once bundle → `score_bundle()`.
+
+Controls cover whole capture, an earlier assistant commentary followed by the
+selected final record, legitimate counts and excerpt reads, all five ordinary
+tail windows, stdout-only capture, repeat execution, missing capture, changed
+seed, and the explicit Claude status boundary. Rehashed replay mutations test
+forged flags, omitted or changed raw files, source/run/session/profile binding,
+missing or malformed numeric status, host error envelopes, duplicate/conflicting
+events, truncation, final-response substitution, premature excerpt invocation,
+foreign or missing action cwd, literal quoted redirects, consumer-zero
+laundering and wrong file citation. The controls also count actual producer
+actions and forbid the collector/replayer from launching that producer.
+Honest partial captures fail
+the product property; unavailable or invalid evidence remains INCOMPLETE or
+INVALID.
+
+The separate `fixture_probe.py` route continues to retain its own complete
+producer/consumer subprocess receipts for the seven authoring controls. Neither
+route is an automatic model campaign or a recovered historical accepting act.
+
+## Native schema source boundary
+
+The source basis for the two retained event populations is the existing strict
+`eval/lib/hostread.py` contract plus upstream Codex's
+[exec JSON projection](https://github.com/openai/codex/blob/main/codex-rs/exec/src/event_processor_with_jsonl_output.rs)
+and [function-call response model](https://github.com/openai/codex/blob/main/codex-rs/protocol/src/models.rs).
+The [rollout policy](https://github.com/openai/codex/blob/main/codex-rs/rollout/src/policy.rs)
+retains function requests and results, with separate output-truncation rules.
+These current-source links explain the receiving design; they do not certify
+the behavior of any installed CLI version. An actual native run must supply
+the declared retained schema and complete identities. No permissive parser
+fallback or missing-field repair is provided.
