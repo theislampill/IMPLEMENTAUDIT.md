@@ -829,9 +829,9 @@ def main(argv=None):
     if hooked:
         # SessionStart stdout is injected into the model context; keep it clean.
         # Never block the host: the hook always exits 0 and reports on stderr.
-        print(payload, file=sys.stderr)
+        sys.stderr.write(payload + "\n")
         return 0
-    print(payload)
+    sys.stdout.write(payload + "\n")
     return code
 
 

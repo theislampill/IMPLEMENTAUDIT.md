@@ -427,8 +427,8 @@
       {
         "path": "source-peers/native-runtime/skills/implementaudit/scripts/compaction-source-owner-claude-code.py",
         "materialized_path": "skills/implementaudit/scripts/compaction-source-owner-claude-code.py",
-        "bytes": 51476,
-        "sha256": "ec6b8dd65a92ad0130ca373f2f8b5818c9c7178fafbf7237192c02659c66d7d8",
+        "bytes": 51495,
+        "sha256": "dfe7082f269e17b662ba2b949bf3154a3a80391b5cdc541d56dde5a4e649b66f",
         "mode": "100644",
         "state": "UNSELECTED_SOURCE_ONLY"
       },
