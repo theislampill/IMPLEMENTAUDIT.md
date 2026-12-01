@@ -1558,7 +1558,10 @@ class CompositeSourceCases(unittest.TestCase):
     @unittest.skipUnless(sys.platform == "linux" and hasattr(os, "pidfd_open"), "fixed C5 Linux pidfd constructor")
     def test_current_c5_entry_binds_current_inputs_before_execution(self):
         """Break caught: implicit historical fallback or stale compiler/provider binding."""
-        owner = load("explicit_current_c5", ROOT / "scripts/load-work-graph-c5-executor.py")
+        # Materialize retained Git objects before fencing producer dispatch.
+        frozen_source = self.c5_selected_source_fixture("R5_CURRENT_V4")
+        current_source = self.c5_selected_source_fixture("R5_CURRENT_BUILDER_V10")
+        successor_source = self.c5_selected_source_fixture("R5_CURRENT_COMPILER_V12")
         with self.current_c5_source_copy() as (legacy_root, _), \
                 tempfile.TemporaryDirectory(prefix="c5-current-inputs-") as temporary, \
                 mock.patch("subprocess.Popen", side_effect=AssertionError("input selection dispatched a producer")):
@@ -1609,7 +1612,6 @@ class CompositeSourceCases(unittest.TestCase):
             # refuse the actual builder instead of silently adopting it.
             builder = "scripts/package-contract.py"
             frozen_output = Path(temporary) / "frozen-v4-evidence"
-            frozen_source = self.c5_selected_source_fixture("R5_CURRENT_V4")
             frozen_owner = load("frozen_c5_selected_r5_v4", frozen_source / "scripts/load-work-graph-c5-executor.py")
             frozen = frozen_owner.create_r5_hosted_ubuntu24_inner_capture_c5_session_v4(
                 frozen_source, frozen_output, expected_source={"source_commit": "0" * 40, "source_tree": "1" * 40})
@@ -1628,7 +1630,6 @@ class CompositeSourceCases(unittest.TestCase):
             finally:
                 frozen.close()
             current_output = Path(temporary) / "correspondence-evidence"
-            current_source = self.c5_selected_source_fixture("R5_CURRENT_BUILDER_V10")
             current_owner = load("current_c5_selected_r5_builder", current_source / "scripts/load-work-graph-c5-executor.py")
             current = current_owner._Engine(current_owner.R5_HOSTED_PROFILE,
                 source_revision=current_owner.R5_BUDGET5_BUILDER_SOURCE_REVISION).load().GenuineC5Session(
@@ -1653,7 +1654,6 @@ class CompositeSourceCases(unittest.TestCase):
                              current_owner.R5_BUDGET5_BUILDER_PINS[compiler])
             self.assertNotEqual(current_owner.R5_BUDGET5_BUILDER_PINS[compiler], actual_compiler)
             successor_output = Path(temporary) / "successor-evidence"
-            successor_source = self.c5_selected_source_fixture("R5_CURRENT_COMPILER_V12")
             successor_owner = load("current_c5_selected_r5_compiler", successor_source / "scripts/load-work-graph-c5-executor.py")
             retained_compiler = successor_owner.R5_NATIVE_OWNER_PROFILE_COMPILER_SHA256
             self.assertEqual(dict(successor_owner.R5_NATIVE_OWNER_PROFILE_PINS),
@@ -1682,6 +1682,8 @@ class CompositeSourceCases(unittest.TestCase):
         owner = load("current_c5_copy_owner", ROOT / "scripts/load-work-graph-c5-executor.py")
         self.assertTrue(callable(getattr(owner, "create_current_composite_c5_session_v1", None)),
                         "explicit current C5 entry is absent")
+        fixture = load("legacy_current_c5_source_fixture", ROOT / "tests/c5-selected-source-fixture.py")
+        pre_f = fixture.pre_f_members(ROOT)
         selection = json.loads((ROOT / "fixtures/work-graph-c5-inputs/execution-current-composite-python312.json").read_bytes())
         members = {owner.LOADER, *owner.CURRENT_PINS, *selection["programs"], *selection["payload_sources"]}
         with tempfile.TemporaryDirectory(prefix="c5-current-source-") as temporary:
@@ -1701,6 +1703,11 @@ class CompositeSourceCases(unittest.TestCase):
                     selected = ROOT / "test-support/work-graph-c5-profile-history/pre-current105-qualifier-20261104" / name
                 elif name == owner.COMPILER:
                     selected = ROOT / "test-support/work-graph-c5-profile-history/pre-composed-compiler-20261104" / name
+                elif name == owner.COMPLETION:
+                    raw, mode = fixture.read_retained_member(ROOT, name, owner.CURRENT_PINS[name], pre_f)
+                    target.write_bytes(raw)
+                    target.chmod(mode)
+                    continue
                 elif name == owner.PREFIX:
                     archived = "test-support/r5-verifier-scan-history/v12-source/" + name
                     raw, mode = read_omitted_history(ROOT, archived, owner.CURRENT_PINS[name])
