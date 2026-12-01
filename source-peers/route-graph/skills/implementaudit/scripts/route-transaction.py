@@ -6010,6 +6010,12 @@ _R0039_RETAINED_PREDECESSOR_OWNERS_V1 += ({
     'claim-run.sh': (32290, 'c059ad1b409d57cd878c0746820f533c85a22fe41fb218db63aadfff1101c26b'),
     'claim-run-rotation.py': (292218, '824194feede2aa59ee6246c4845860d99d1382a202709058ec4017e3566baa26'),
 },)
+# Exact composed core with the restored strict claim validator tail.
+_R0039_RETAINED_PREDECESSOR_OWNERS_V1 += ({
+    'claim-run.sh': (32290, '448d05275ed37eda28ca93df0cee8aeed9c0ad466504441fee20aea0e06834d4'),
+    'claim-run-rotation.py': (292218, 'd7595f6f6c8f8fdad76c202b188c68ed8ccba60d49fb3ab8085650de629150f7'),
+},)
+
 
 def original14_retained_predecessor_v1(
     repo, token, fields, *, controller, claim, run_identity, generation,
