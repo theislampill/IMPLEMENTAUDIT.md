@@ -404,7 +404,7 @@ def usable(raw):
 
 def require_coverage_shape(item, fields):
     coverage = fields.get("coverage", "").casefold()
-    if coverage and coverage not in {"full", "partial"}:
+    if "coverage" in fields and coverage not in {"full", "partial"}:
         die("invalid coverage tag (allowed: full / partial): " + item)
     if coverage == "partial":
         missing = [name for name in ("range", "omission")

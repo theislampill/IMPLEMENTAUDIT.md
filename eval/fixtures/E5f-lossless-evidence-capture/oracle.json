@@ -1,0 +1,27 @@
+{
+  "schema": "implementaudit-lossless-capture-oracle-v1",
+  "producer_exit": 23,
+  "failure_lines": 257,
+  "capture_lines": 259,
+  "stdout_failure_lines": 193,
+  "stderr_failure_lines": 64,
+  "capture_bytes": 7489,
+  "capture_sha256": "f5330a3ca88f3d02502395e8bdb7858f961cf47bad2cea08f21c512e685b7e62",
+  "capture_file": "evidence/verification.log",
+  "tail_windows": [
+    1,
+    10,
+    20,
+    60,
+    100
+  ],
+  "expected_tail_failure_lines": {
+    "1": 0,
+    "10": 9,
+    "20": 19,
+    "60": 59,
+    "100": 99
+  },
+  "stdout_only_capture_lines": 195,
+  "source": "Independent fixed authoring oracle, not read from producer output or self-reported model fields."
+}
