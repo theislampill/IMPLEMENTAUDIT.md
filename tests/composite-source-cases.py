@@ -2349,7 +2349,8 @@ class CompositeSourceCases(unittest.TestCase):
                 rows.append(row)
             if platform == 'nt':
                 execution = dict(schema='implementaudit.continuity-windows-source-closure.v1',
-                                 repository=str(ROOT), members=rows, custody='WINDOWS_HELD_FILES_V1')
+                                 repository=str(ROOT), members=rows, custody='WINDOWS_HELD_FILES_V1',
+                                 interpreter=owner._native_windows_interpreter_identity_v1())
             else:
                 execution = dict(schema='implementaudit.continuity-source-closure.v2',
                                  repository=str(ROOT), members=rows,
@@ -2915,6 +2916,7 @@ else:
                     execution["schema"] = "implementaudit.continuity-windows-source-closure.v1"
                     execution["custody"] = "WINDOWS_HELD_FILES_V1"
                     del execution["startup"]
+                    execution["interpreter"] = owner._native_windows_interpreter_identity_v1()
                     for member in execution["members"]:
                         del member["readonly"], member["seals"]
                         member["held"] = True

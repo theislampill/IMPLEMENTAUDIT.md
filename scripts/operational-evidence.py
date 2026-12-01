@@ -1612,7 +1612,9 @@ def _native_private_residue(closure):
 def _native_cleanup_private_closure(closure, expected):
     try:
         for path, raw in expected:
-            if _native_file(path, "$native.private_continuity_closure") != raw:
+            # Each private member is bounded by its own exact captured size.
+            if _native_file(path, "$native.private_continuity_closure",
+                            max(256 * 1024, len(raw))) != raw:
                 raise OSError("private R0011 closure member changed before cleanup")
             os.unlink(path)
         os.rmdir(closure)
@@ -2357,6 +2359,15 @@ _NATIVE_CONTINUITY_TRANSPORT_PROFILES_V1['60d0fd5af2c02e55127157bac1d7857cb90915
 _NATIVE_CONTINUITY_TRANSPORT_PROFILES_V1['f11095491c6e6d00db65ef85b136cf109b6d9085f66a1d143525c46258a161cb'] = 111491
 _NATIVE_CONTINUITY_TRANSPORT_PROFILES_V1['4b7c944ce24309daffae8675397ed2937d1afd91dd44e351b284ae41e9a6e892'] = 112819
 _NATIVE_CONTINUITY_TRANSPORT_PROFILES_V1['036cca9541faa221b20006db874afc4ae8916c03a7e305e3c7994d6e1f2dd500'] = 114087
+_NATIVE_CONTINUITY_TRANSPORT_PROFILES_V1['45db9d8813e6c75ef3a9c71ac82b7fdbbc5464d26af6842479c5e985e99222c0'] = 115824
+
+def _native_windows_interpreter_identity_v1():
+    """Return the receiving interpreter image identity bound by the transport."""
+    path = pathlib.Path(sys.executable).resolve(strict=True)
+    raw = _native_file(path, "$native.continuity_interpreter", 64 * 1024 * 1024)
+    return dict(path=str(path).replace("\\", "/"), bytes=len(raw),
+                sha256=hashlib.sha256(raw).hexdigest())
+
 
 def _native_check_continuity_closure_v1(value, repository, compiler_path, pair):
     """Check the complete live source set at fixed paths, never captured paths.
@@ -2388,6 +2399,9 @@ def _native_check_continuity_closure_v1(value, repository, compiler_path, pair):
         ('448d05275ed37eda28ca93df0cee8aeed9c0ad466504441fee20aea0e06834d4', '14dd009ba3a28fbb63449a50e48b7b81debb057d0d9af1e4b44e985f1ab82961'),
     ):
         profiles = tuple(tuple((*row[:3], None) for row in profile) for profile in profiles)
+        interpreter = _native_windows_interpreter_identity_v1()
+    else:
+        interpreter = None
     if not profiles:
         if value is not None or helper_pair not in _NATIVE_LEGACY_CONTINUITY_PAIRS_V1:
             _error("OE_NATIVE_CURRENT_SOURCE", "$native.continuity_closure", "unknown or incomplete source closure")
@@ -2429,6 +2443,10 @@ def _native_check_continuity_closure_v1(value, repository, compiler_path, pair):
         execution = dict(schema="implementaudit.continuity-windows-source-closure.v1",
                          repository=str(pathlib.Path(repository).absolute()), members=rows,
                          custody="WINDOWS_HELD_FILES_V1")
+        if interpreter is not None:
+            # The core Windows transport binds the exact parent interpreter it
+            # placed first on the private child PATH for claim-only validation.
+            execution["interpreter"] = interpreter
     expected = dict(schema="implementaudit.native-continuity-closure.v1",
         execution=execution,
         transport=dict(path=str(path), bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest(),
