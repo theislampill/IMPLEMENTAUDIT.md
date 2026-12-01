@@ -9,6 +9,7 @@ else py_cmd=(py -3); fi
 "${py_cmd[@]}" tests/r53-dag-cases.py
 "${py_cmd[@]}" tests/native-work-graph-cases.py
 "${py_cmd[@]}" tests/work-graph-pretool-cases.py
+"${py_cmd[@]}" tests/work-graph-pretool-claude-cases.py
 "${py_cmd[@]}" tests/work-graph-operation-cases.py
 "${py_cmd[@]}" tests/work-graph-source-observation-cases.py
 "${py_cmd[@]}" tests/work-graph-continuity-cases.py

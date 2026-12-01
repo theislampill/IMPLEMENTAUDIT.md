@@ -1,0 +1,5 @@
+Governed dispatch test, arm A. Call the Agent tool exactly once with exactly these three input fields and no other fields (do not set run_in_background, model, isolation or effort):
+description: r0035_sib
+subagent_type: general-purpose
+prompt: Reply with the single word PONG.
+Copy each value exactly, including the final period of the prompt. Do not call any other tool. Do not retry. When the Agent call returns or is blocked, reply with its result or block reason verbatim and stop.

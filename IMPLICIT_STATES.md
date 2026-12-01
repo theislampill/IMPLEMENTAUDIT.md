@@ -24,6 +24,13 @@ establish current runtime state, grant authority, or certify a native episode.
 - [Constructed controls](tests/work-graph-pretool-cases.py) derive graph state
   from the R0035 compiler and exercise the hook response format separately.
   Product use, package installation and native-pipeline activation are open.
+- Claude Code profile: [sibling companion](scripts/work-graph-pretool-claude.py)
+  for the `Agent` tool with one reserved `description`. It reads a sealed
+  R0036 owner pin only from the owner directory fixed in its registration. A
+  missing, tampered or revoked pin refuses a reserved request. Its
+  [controls](tests/work-graph-pretool-claude-cases.py) are fixture level. The
+  [live kit](docs/maintenance/work-graph-pretool-claude-live.md) is defined
+  but not yet run.
 
 
 ## DG17-WINDOWS-OWNER-CONTAINMENT
