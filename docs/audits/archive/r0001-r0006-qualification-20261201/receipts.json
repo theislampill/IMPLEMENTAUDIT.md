@@ -1,0 +1,1377 @@
+{
+  "scope": "fresh task execution envelopes; exit codes are process results, not acceptance acts",
+  "records": [
+    {
+      "label": "baseline-census",
+      "command": [
+        "bash",
+        "tests/census-discipline.test.sh"
+      ],
+      "head": "a0c3542409e393461b164c90198c38b17c1c6a62",
+      "tree": "c98cf137f024a95986587241d4d358ae9a6e42c2",
+      "started": "2026-12-01T11:44:02.881111+00:00",
+      "finished": "2026-12-01T11:44:18.992045+00:00",
+      "exit_code": 0,
+      "coverage": "full",
+      "capture": {
+        "path": "evidence/baseline-census/output.log",
+        "bytes": 210,
+        "sha256": "8c2e549b666a82abd3ef4fe2707cad165aaff50ba857c937a7b3712611532ac0"
+      },
+      "dirty_before": "",
+      "dirty_after": "",
+      "record": "evidence/baseline-census/record.json"
+    },
+    {
+      "label": "baseline-closure",
+      "command": [
+        "bash",
+        "tests/closure-surface-contract.test.sh"
+      ],
+      "head": "a0c3542409e393461b164c90198c38b17c1c6a62",
+      "tree": "c98cf137f024a95986587241d4d358ae9a6e42c2",
+      "started": "2026-12-01T11:44:30.997023+00:00",
+      "finished": "2026-12-01T11:44:49.788706+00:00",
+      "exit_code": 0,
+      "coverage": "full",
+      "capture": {
+        "path": "evidence/baseline-closure/output.log",
+        "bytes": 134,
+        "sha256": "b2066c24d802ef088983a843d44dbb7e3eb02d7a8a53c233cd83a1705f1e82c7"
+      },
+      "dirty_before": "",
+      "dirty_after": "",
+      "record": "evidence/baseline-closure/record.json"
+    },
+    {
+      "label": "baseline-lossless",
+      "command": [
+        "bash",
+        "tests/lossless-evidence-capture.test.sh"
+      ],
+      "head": "a0c3542409e393461b164c90198c38b17c1c6a62",
+      "tree": "c98cf137f024a95986587241d4d358ae9a6e42c2",
+      "started": "2026-12-01T11:44:02.887122+00:00",
+      "finished": "2026-12-01T11:44:07.483218+00:00",
+      "exit_code": 0,
+      "coverage": "full",
+      "capture": {
+        "path": "evidence/baseline-lossless/output.log",
+        "bytes": 43,
+        "sha256": "2a8d93b284755682c4cacc43d3725ebb4e81948ecf0e296934ac2c38929c23a8"
+      },
+      "dirty_before": "",
+      "dirty_after": "",
+      "record": "evidence/baseline-lossless/record.json"
+    },
+    {
+      "label": "baseline-package",
+      "command": [
+        "bash",
+        "scripts/verify-package.sh"
+      ],
+      "head": "a0c3542409e393461b164c90198c38b17c1c6a62",
+      "tree": "c98cf137f024a95986587241d4d358ae9a6e42c2",
+      "started": "2026-12-01T11:46:00.688672+00:00",
+      "finished": "2026-12-01T11:47:20.579381+00:00",
+      "exit_code": 1,
+      "coverage": "full",
+      "capture": {
+        "path": "evidence/baseline-package/output.log",
+        "bytes": 1272,
+        "sha256": "d60f8bb23646a343f860ff7605344f8ef95ee0e00c20de9b7bffa57b21553262"
+      },
+      "dirty_before": "",
+      "dirty_after": "",
+      "record": "evidence/baseline-package/record.json"
+    },
+    {
+      "label": "baseline-phase",
+      "command": [
+        "bash",
+        "tests/phase-validation.test.sh"
+      ],
+      "head": "a0c3542409e393461b164c90198c38b17c1c6a62",
+      "tree": "c98cf137f024a95986587241d4d358ae9a6e42c2",
+      "started": "2026-12-01T11:44:30.997005+00:00",
+      "finished": "2026-12-01T11:44:41.373801+00:00",
+      "exit_code": 0,
+      "coverage": "full",
+      "capture": {
+        "path": "evidence/baseline-phase/output.log",
+        "bytes": 34,
+        "sha256": "29b4a09ac838e642c730d4f81063eca42e3acc2c00e7ff12b4320fc07396ca3f"
+      },
+      "dirty_before": "",
+      "dirty_after": "",
+      "record": "evidence/baseline-phase/record.json"
+    },
+    {
+      "label": "baseline-registry",
+      "command": [
+        "bash",
+        "scripts/check-validation-registry.sh"
+      ],
+      "head": "a0c3542409e393461b164c90198c38b17c1c6a62",
+      "tree": "c98cf137f024a95986587241d4d358ae9a6e42c2",
+      "started": "2026-12-01T11:44:31.016541+00:00",
+      "finished": "2026-12-01T11:44:31.175198+00:00",
+      "exit_code": 0,
+      "coverage": "full",
+      "capture": {
+        "path": "evidence/baseline-registry/output.log",
+        "bytes": 65,
+        "sha256": "24b5f738dfcc8594600e8154b70fb855e15729848f497dc311413a02af59c88e"
+      },
+      "dirty_before": "",
+      "dirty_after": "",
+      "record": "evidence/baseline-registry/record.json"
+    },
+    {
+      "label": "candidate-closure-regression",
+      "command": [
+        "bash",
+        "tests/closure-surface-contract.test.sh"
+      ],
+      "head": "a0c3542409e393461b164c90198c38b17c1c6a62",
+      "tree": "c98cf137f024a95986587241d4d358ae9a6e42c2",
+      "started": "2026-12-01T11:54:31.591128+00:00",
+      "finished": "2026-12-01T11:54:50.466798+00:00",
+      "exit_code": 0,
+      "coverage": "full",
+      "capture": {
+        "path": "evidence/candidate-closure-regression/output.log",
+        "bytes": 134,
+        "sha256": "b2066c24d802ef088983a843d44dbb7e3eb02d7a8a53c233cd83a1705f1e82c7"
+      },
+      "dirty_before": "M skills/implementaudit/references/lean-operating-discipline.md\n M skills/implementaudit/scripts/check-closure-surface.sh\n M skills/implementaudit/scripts/validate-phase.sh\n M tests/lossless-evidence-capture.test.sh",
+      "dirty_after": "M skills/implementaudit/references/lean-operating-discipline.md\n M skills/implementaudit/scripts/check-closure-surface.sh\n M skills/implementaudit/scripts/validate-phase.sh\n M tests/lossless-evidence-capture.test.sh",
+      "record": "evidence/candidate-closure-regression/record.json"
+    },
+    {
+      "label": "candidate-package-build",
+      "command": [
+        "bash",
+        "scripts/build-release-asset.sh"
+      ],
+      "head": "a0c3542409e393461b164c90198c38b17c1c6a62",
+      "tree": "c98cf137f024a95986587241d4d358ae9a6e42c2",
+      "started": "2026-12-01T11:54:31.618999+00:00",
+      "finished": "2026-12-01T11:54:39.155168+00:00",
+      "exit_code": 1,
+      "coverage": "full",
+      "capture": {
+        "path": "evidence/candidate-package-build/output.log",
+        "bytes": 145,
+        "sha256": "c1c3e64ee1108ef88861ada943b7b5b93bc1c4d09cc4ee0926a8e408ad823cae"
+      },
+      "dirty_before": "M skills/implementaudit/references/lean-operating-discipline.md\n M skills/implementaudit/scripts/check-closure-surface.sh\n M skills/implementaudit/scripts/validate-phase.sh\n M tests/lossless-evidence-capture.test.sh",
+      "dirty_after": "M skills/implementaudit/references/lean-operating-discipline.md\n M skills/implementaudit/scripts/check-closure-surface.sh\n M skills/implementaudit/scripts/validate-phase.sh\n M tests/lossless-evidence-capture.test.sh",
+      "record": "evidence/candidate-package-build/record.json"
+    },
+    {
+      "label": "candidate-phase-regression",
+      "command": [
+        "bash",
+        "tests/phase-validation.test.sh"
+      ],
+      "head": "a0c3542409e393461b164c90198c38b17c1c6a62",
+      "tree": "c98cf137f024a95986587241d4d358ae9a6e42c2",
+      "started": "2026-12-01T11:54:31.628739+00:00",
+      "finished": "2026-12-01T11:54:41.451356+00:00",
+      "exit_code": 0,
+      "coverage": "full",
+      "capture": {
+        "path": "evidence/candidate-phase-regression/output.log",
+        "bytes": 34,
+        "sha256": "29b4a09ac838e642c730d4f81063eca42e3acc2c00e7ff12b4320fc07396ca3f"
+      },
+      "dirty_before": "M skills/implementaudit/references/lean-operating-discipline.md\n M skills/implementaudit/scripts/check-closure-surface.sh\n M skills/implementaudit/scripts/validate-phase.sh\n M tests/lossless-evidence-capture.test.sh",
+      "dirty_after": "M skills/implementaudit/references/lean-operating-discipline.md\n M skills/implementaudit/scripts/check-closure-surface.sh\n M skills/implementaudit/scripts/validate-phase.sh\n M tests/lossless-evidence-capture.test.sh",
+      "record": "evidence/candidate-phase-regression/record.json"
+    },
+    {
+      "label": "candidate-semantic-evaluator",
+      "command": [
+        "python3",
+        "fixtures/semantic-preservation/evaluate.py",
+        "--cases",
+        "fixtures/semantic-preservation/cases.json",
+        "--check"
+      ],
+      "head": "0b92f56f66d40e0c78814a645fd1f7b314a1b958",
+      "tree": "b42af45ec0ee6c7c1192304cb65b1b2fdf806b56",
+      "started": "2026-12-01T12:15:51.120099+00:00",
+      "finished": "2026-12-01T12:15:51.188969+00:00",
+      "exit_code": 1,
+      "coverage": "full",
+      "capture": {
+        "path": "evidence/candidate-semantic-evaluator/output.log",
+        "bytes": 310,
+        "sha256": "49bc52ac0cc01e3a7cde8386b68a094e2bbceba53fd6401da6646ab1b38f4a95"
+      },
+      "dirty_before": "",
+      "dirty_after": "",
+      "record": "evidence/candidate-semantic-evaluator/record.json"
+    },
+    {
+      "label": "candidate-semantic-preservation",
+      "command": [
+        "bash",
+        "fixtures/semantic-preservation/test-cases.sh"
+      ],
+      "head": "0b92f56f66d40e0c78814a645fd1f7b314a1b958",
+      "tree": "b42af45ec0ee6c7c1192304cb65b1b2fdf806b56",
+      "started": "2026-12-01T12:15:45.090152+00:00",
+      "finished": "2026-12-01T12:15:45.184641+00:00",
+      "exit_code": 1,
+      "coverage": "full",
+      "capture": {
+        "path": "evidence/candidate-semantic-preservation/output.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "dirty_before": "",
+      "dirty_after": "",
+      "record": "evidence/candidate-semantic-preservation/record.json"
+    },
+    {
+      "label": "final-agents-budget",
+      "command": [
+        "bash",
+        "scripts/check-agents-bootstrap-budget.sh"
+      ],
+      "head": "0b92f56f66d40e0c78814a645fd1f7b314a1b958",
+      "tree": "b42af45ec0ee6c7c1192304cb65b1b2fdf806b56",
+      "started": "2026-12-01T12:11:01.269352+00:00",
+      "finished": "2026-12-01T12:11:01.318066+00:00",
+      "exit_code": 0,
+      "coverage": "full",
+      "capture": {
+        "path": "evidence/final-agents-budget/output.log",
+        "bytes": 59,
+        "sha256": "2384d3c14e37c2a6da576b0330ab585fe7973a54f3875fed878d3a536766c1f1"
+      },
+      "dirty_before": "",
+      "dirty_after": "",
+      "record": "evidence/final-agents-budget/record.json"
+    },
+    {
+      "label": "final-agents-budget-tests",
+      "command": [
+        "bash",
+        "tests/agents-bootstrap-budget.test.sh"
+      ],
+      "head": "0b92f56f66d40e0c78814a645fd1f7b314a1b958",
+      "tree": "b42af45ec0ee6c7c1192304cb65b1b2fdf806b56",
+      "started": "2026-12-01T12:11:01.362616+00:00",
+      "finished": "2026-12-01T12:11:01.506108+00:00",
+      "exit_code": 0,
+      "coverage": "full",
+      "capture": {
+        "path": "evidence/final-agents-budget-tests/output.log",
+        "bytes": 92,
+        "sha256": "6a8fc15bce935b51495e245e14478d7e8ba31e2bb7c0969d532a75be89336cbd"
+      },
+      "dirty_before": "",
+      "dirty_after": "",
+      "record": "evidence/final-agents-budget-tests/record.json"
+    },
+    {
+      "label": "final-census",
+      "command": [
+        "bash",
+        "tests/census-discipline.test.sh"
+      ],
+      "head": "0b92f56f66d40e0c78814a645fd1f7b314a1b958",
+      "tree": "b42af45ec0ee6c7c1192304cb65b1b2fdf806b56",
+      "started": "2026-12-01T12:12:45.198229+00:00",
+      "finished": "2026-12-01T12:13:00.667322+00:00",
+      "exit_code": 1,
+      "coverage": "full",
+      "capture": {
+        "path": "evidence/final-census/output.log",
+        "bytes": 509,
+        "sha256": "d66a2b99ea3d35ab2ba524bd2403b17a508804a003a043bdf32d8d1cbd45dcdd"
+      },
+      "dirty_before": "",
+      "dirty_after": "",
+      "record": "evidence/final-census/record.json"
+    },
+    {
+      "label": "final-closure",
+      "command": [
+        "bash",
+        "tests/closure-surface-contract.test.sh"
+      ],
+      "head": "0b92f56f66d40e0c78814a645fd1f7b314a1b958",
+      "tree": "b42af45ec0ee6c7c1192304cb65b1b2fdf806b56",
+      "started": "2026-12-01T12:12:25.453342+00:00",
+      "finished": "2026-12-01T12:12:45.158129+00:00",
+      "exit_code": 0,
+      "coverage": "full",
+      "capture": {
+        "path": "evidence/final-closure/output.log",
+        "bytes": 134,
+        "sha256": "b2066c24d802ef088983a843d44dbb7e3eb02d7a8a53c233cd83a1705f1e82c7"
+      },
+      "dirty_before": "",
+      "dirty_after": "",
+      "record": "evidence/final-closure/record.json"
+    },
+    {
+      "label": "final-diff",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "head": "0b92f56f66d40e0c78814a645fd1f7b314a1b958",
+      "tree": "b42af45ec0ee6c7c1192304cb65b1b2fdf806b56",
+      "started": "2026-12-01T12:11:01.207411+00:00",
+      "finished": "2026-12-01T12:11:01.227408+00:00",
+      "exit_code": 0,
+      "coverage": "full",
+      "capture": {
+        "path": "evidence/final-diff/output.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "dirty_before": "",
+      "dirty_after": "",
+      "record": "evidence/final-diff/record.json"
+    },
+    {
+      "label": "final-dogfood-bootstrap",
+      "command": [
+        "bash",
+        "scripts/check-dogfood-bootstrap-contract.sh"
+      ],
+      "head": "0b92f56f66d40e0c78814a645fd1f7b314a1b958",
+      "tree": "b42af45ec0ee6c7c1192304cb65b1b2fdf806b56",
+      "started": "2026-12-01T12:11:03.060511+00:00",
+      "finished": "2026-12-01T12:11:03.117960+00:00",
+      "exit_code": 0,
+      "coverage": "full",
+      "capture": {
+        "path": "evidence/final-dogfood-bootstrap/output.log",
+        "bytes": 37,
+        "sha256": "0a43a526728949dfcfca575ad03ddcde324d16bc923e7d8feb21303de46553db"
+      },
+      "dirty_before": "",
+      "dirty_after": "",
+      "record": "evidence/final-dogfood-bootstrap/record.json"
+    },
+    {
+      "label": "final-dogfood-bootstrap-tests",
+      "command": [
+        "bash",
+        "tests/dogfood-bootstrap-contract.test.sh"
+      ],
+      "head": "0b92f56f66d40e0c78814a645fd1f7b314a1b958",
+      "tree": "b42af45ec0ee6c7c1192304cb65b1b2fdf806b56",
+      "started": "2026-12-01T12:11:03.160244+00:00",
+      "finished": "2026-12-01T12:11:08.992670+00:00",
+      "exit_code": 0,
+      "coverage": "full",
+      "capture": {
+        "path": "evidence/final-dogfood-bootstrap-tests/output.log",
+        "bytes": 309,
+        "sha256": "b3816c4fea4d7bc5aeabac595c65d391dcaccea39d1e11d0048fe8ce1c61173d"
+      },
+      "dirty_before": "",
+      "dirty_after": "",
+      "record": "evidence/final-dogfood-bootstrap-tests/record.json"
+    },
+    {
+      "label": "final-eval",
+      "command": [
+        "python3",
+        "-B",
+        "eval/selftest.py"
+      ],
+      "head": "0b92f56f66d40e0c78814a645fd1f7b314a1b958",
+      "tree": "b42af45ec0ee6c7c1192304cb65b1b2fdf806b56",
+      "started": "2026-12-01T12:13:00.707107+00:00",
+      "finished": "2026-12-01T12:13:00.972888+00:00",
+      "exit_code": 0,
+      "coverage": "full",
+      "capture": {
+        "path": "evidence/final-eval/output.log",
+        "bytes": 67,
+        "sha256": "706c12a7c2dce07b82c1450c941aec025bc7ed4b5e575e12a3a7dcec869b754a"
+      },
+      "dirty_before": "",
+      "dirty_after": "",
+      "record": "evidence/final-eval/record.json"
+    },
+    {
+      "label": "final-helper-reachability",
+      "command": [
+        "bash",
+        "scripts/check-helper-reachability.sh"
+      ],
+      "head": "0b92f56f66d40e0c78814a645fd1f7b314a1b958",
+      "tree": "b42af45ec0ee6c7c1192304cb65b1b2fdf806b56",
+      "started": "2026-12-01T12:11:09.211809+00:00",
+      "finished": "2026-12-01T12:11:11.640701+00:00",
+      "exit_code": 0,
+      "coverage": "full",
+      "capture": {
+        "path": "evidence/final-helper-reachability/output.log",
+        "bytes": 336,
+        "sha256": "46b49405691eb28faa72cb51f2372bf2db046b3663ae52aeff50b2708898595f"
+      },
+      "dirty_before": "",
+      "dirty_after": "",
+      "record": "evidence/final-helper-reachability/record.json"
+    },
+    {
+      "label": "final-helper-reachability-tests",
+      "command": [
+        "bash",
+        "tests/helper-reachability.test.sh"
+      ],
+      "head": "0b92f56f66d40e0c78814a645fd1f7b314a1b958",
+      "tree": "b42af45ec0ee6c7c1192304cb65b1b2fdf806b56",
+      "started": "2026-12-01T12:11:11.686918+00:00",
+      "finished": "2026-12-01T12:12:06.438749+00:00",
+      "exit_code": 0,
+      "coverage": "full",
+      "capture": {
+        "path": "evidence/final-helper-reachability-tests/output.log",
+        "bytes": 5559,
+        "sha256": "69317eb629566e8597094be648e9e850c9d8aff84a38cb51a4f85fc7f596ecf1"
+      },
+      "dirty_before": "",
+      "dirty_after": "",
+      "record": "evidence/final-helper-reachability-tests/record.json"
+    },
+    {
+      "label": "final-lossless",
+      "command": [
+        "bash",
+        "tests/lossless-evidence-capture.test.sh"
+      ],
+      "head": "0b92f56f66d40e0c78814a645fd1f7b314a1b958",
+      "tree": "b42af45ec0ee6c7c1192304cb65b1b2fdf806b56",
+      "started": "2026-12-01T12:12:06.483229+00:00",
+      "finished": "2026-12-01T12:12:14.491543+00:00",
+      "exit_code": 0,
+      "coverage": "full",
+      "capture": {
+        "path": "evidence/final-lossless/output.log",
+        "bytes": 93,
+        "sha256": "04f634e5874b6f2361bf99e02f87ea235f4c7dd6601da79080f3667b722f5ccd"
+      },
+      "dirty_before": "",
+      "dirty_after": "",
+      "record": "evidence/final-lossless/record.json"
+    },
+    {
+      "label": "final-package",
+      "command": [
+        "bash",
+        "scripts/verify-package.sh"
+      ],
+      "head": "0b92f56f66d40e0c78814a645fd1f7b314a1b958",
+      "tree": "b42af45ec0ee6c7c1192304cb65b1b2fdf806b56",
+      "started": "2026-12-01T12:13:01.017615+00:00",
+      "finished": "2026-12-01T12:14:17.357873+00:00",
+      "exit_code": 1,
+      "coverage": "full",
+      "capture": {
+        "path": "evidence/final-package/output.log",
+        "bytes": 1131,
+        "sha256": "be50f82e27da9cb5b9535fd95d6ac250d7fa1b258284d2407172444ee2d441f4"
+      },
+      "dirty_before": "",
+      "dirty_after": "",
+      "record": "evidence/final-package/record.json"
+    },
+    {
+      "label": "final-package-build",
+      "command": [
+        "bash",
+        "scripts/build-release-asset.sh"
+      ],
+      "head": "0b92f56f66d40e0c78814a645fd1f7b314a1b958",
+      "tree": "b42af45ec0ee6c7c1192304cb65b1b2fdf806b56",
+      "started": "2026-12-01T12:14:17.402092+00:00",
+      "finished": "2026-12-01T12:14:25.322157+00:00",
+      "exit_code": 1,
+      "coverage": "full",
+      "capture": {
+        "path": "evidence/final-package-build/output.log",
+        "bytes": 145,
+        "sha256": "64005759feb9a0ec4b3e78d859a48c7178498860d44f0e8a7d12f46012ab7f0f"
+      },
+      "dirty_before": "",
+      "dirty_after": "",
+      "record": "evidence/final-package-build/record.json"
+    },
+    {
+      "label": "final-phase",
+      "command": [
+        "bash",
+        "tests/phase-validation.test.sh"
+      ],
+      "head": "0b92f56f66d40e0c78814a645fd1f7b314a1b958",
+      "tree": "b42af45ec0ee6c7c1192304cb65b1b2fdf806b56",
+      "started": "2026-12-01T12:12:14.532893+00:00",
+      "finished": "2026-12-01T12:12:25.414255+00:00",
+      "exit_code": 0,
+      "coverage": "full",
+      "capture": {
+        "path": "evidence/final-phase/output.log",
+        "bytes": 34,
+        "sha256": "29b4a09ac838e642c730d4f81063eca42e3acc2c00e7ff12b4320fc07396ca3f"
+      },
+      "dirty_before": "",
+      "dirty_after": "",
+      "record": "evidence/final-phase/record.json"
+    },
+    {
+      "label": "final-registry",
+      "command": [
+        "bash",
+        "scripts/check-validation-registry.sh"
+      ],
+      "head": "0b92f56f66d40e0c78814a645fd1f7b314a1b958",
+      "tree": "b42af45ec0ee6c7c1192304cb65b1b2fdf806b56",
+      "started": "2026-12-01T12:11:09.051627+00:00",
+      "finished": "2026-12-01T12:11:09.164730+00:00",
+      "exit_code": 0,
+      "coverage": "full",
+      "capture": {
+        "path": "evidence/final-registry/output.log",
+        "bytes": 65,
+        "sha256": "24b5f738dfcc8594600e8154b70fb855e15729848f497dc311413a02af59c88e"
+      },
+      "dirty_before": "",
+      "dirty_after": "",
+      "record": "evidence/final-registry/record.json"
+    },
+    {
+      "label": "final-skill-budget",
+      "command": [
+        "bash",
+        "scripts/check-skill-bootstrap-budget.sh"
+      ],
+      "head": "0b92f56f66d40e0c78814a645fd1f7b314a1b958",
+      "tree": "b42af45ec0ee6c7c1192304cb65b1b2fdf806b56",
+      "started": "2026-12-01T12:11:01.547867+00:00",
+      "finished": "2026-12-01T12:11:01.645628+00:00",
+      "exit_code": 0,
+      "coverage": "full",
+      "capture": {
+        "path": "evidence/final-skill-budget/output.log",
+        "bytes": 162,
+        "sha256": "14b2589f5a282f1080d9a49dc3d1e5c537f54a620973a20508ac36cb049dcdff"
+      },
+      "dirty_before": "",
+      "dirty_after": "",
+      "record": "evidence/final-skill-budget/record.json"
+    },
+    {
+      "label": "final-skill-budget-tests",
+      "command": [
+        "bash",
+        "tests/skill-bootstrap-budget.test.sh"
+      ],
+      "head": "0b92f56f66d40e0c78814a645fd1f7b314a1b958",
+      "tree": "b42af45ec0ee6c7c1192304cb65b1b2fdf806b56",
+      "started": "2026-12-01T12:11:01.696885+00:00",
+      "finished": "2026-12-01T12:11:03.022945+00:00",
+      "exit_code": 0,
+      "coverage": "full",
+      "capture": {
+        "path": "evidence/final-skill-budget-tests/output.log",
+        "bytes": 793,
+        "sha256": "518704de2fd2ec193ba7ef98eb5297539d38087b19395d9ea2d85b13cc2294cb"
+      },
+      "dirty_before": "",
+      "dirty_after": "",
+      "record": "evidence/final-skill-budget-tests/record.json"
+    },
+    {
+      "label": "green-capture-corrected-test",
+      "command": [
+        "bash",
+        "tests/lossless-evidence-capture.test.sh"
+      ],
+      "head": "a0c3542409e393461b164c90198c38b17c1c6a62",
+      "tree": "c98cf137f024a95986587241d4d358ae9a6e42c2",
+      "started": "2026-12-01T11:55:47.598698+00:00",
+      "finished": "2026-12-01T11:55:53.714802+00:00",
+      "exit_code": 0,
+      "coverage": "full",
+      "capture": {
+        "path": "evidence/green-capture-corrected-test/output.log",
+        "bytes": 43,
+        "sha256": "1a6ebfbe1e41854f25a0b16ddb46241ac473b093b6cc84299f1fefba665ba203"
+      },
+      "dirty_before": "M skills/implementaudit/references/lean-operating-discipline.md\n M skills/implementaudit/scripts/check-closure-surface.sh\n M skills/implementaudit/scripts/validate-phase.sh\n M tests/lossless-evidence-capture.test.sh",
+      "dirty_after": "M skills/implementaudit/references/lean-operating-discipline.md\n M skills/implementaudit/scripts/check-closure-surface.sh\n M skills/implementaudit/scripts/validate-phase.sh\n M tests/lossless-evidence-capture.test.sh",
+      "record": "evidence/green-capture-corrected-test/record.json"
+    },
+    {
+      "label": "green-capture-regressions",
+      "command": [
+        "bash",
+        "tests/lossless-evidence-capture.test.sh"
+      ],
+      "head": "a0c3542409e393461b164c90198c38b17c1c6a62",
+      "tree": "c98cf137f024a95986587241d4d358ae9a6e42c2",
+      "started": "2026-12-01T11:53:57.920968+00:00",
+      "finished": "2026-12-01T11:54:04.040907+00:00",
+      "exit_code": 1,
+      "coverage": "full",
+      "capture": {
+        "path": "evidence/green-capture-regressions/output.log",
+        "bytes": 133,
+        "sha256": "f4a31b4449961009acce061ebd7b33cc164cfb7a1ce3e5c73d669675ae5a99fe"
+      },
+      "dirty_before": "M skills/implementaudit/references/lean-operating-discipline.md\n M skills/implementaudit/scripts/check-closure-surface.sh\n M skills/implementaudit/scripts/validate-phase.sh\n M tests/lossless-evidence-capture.test.sh",
+      "dirty_after": "M skills/implementaudit/references/lean-operating-discipline.md\n M skills/implementaudit/scripts/check-closure-surface.sh\n M skills/implementaudit/scripts/validate-phase.sh\n M tests/lossless-evidence-capture.test.sh",
+      "record": "evidence/green-capture-regressions/record.json"
+    },
+    {
+      "label": "precommit-eval",
+      "command": [
+        "python3",
+        "-B",
+        "eval/selftest.py"
+      ],
+      "head": "a0c3542409e393461b164c90198c38b17c1c6a62",
+      "tree": "c98cf137f024a95986587241d4d358ae9a6e42c2",
+      "started": "2026-12-01T12:08:50.634732+00:00",
+      "finished": "2026-12-01T12:08:50.976558+00:00",
+      "exit_code": 0,
+      "coverage": "full",
+      "capture": {
+        "path": "evidence/precommit-eval/output.log",
+        "bytes": 67,
+        "sha256": "706c12a7c2dce07b82c1450c941aec025bc7ed4b5e575e12a3a7dcec869b754a"
+      },
+      "dirty_before": "M eval/fixtures/E5d-census-discipline/fixture.json\n M eval/lib/scoring.py\n M fixtures/census-discipline/cases.json\n M skills/implementaudit/references/lean-operating-discipline.md\n M skills/implementaudit/scripts/check-closure-surface.sh\n M skills/implementaudit/scripts/validate-phase.sh\n M tests/census-discipline.test.sh\n M tests/lossless-evidence-capture.test.sh\n?? eval/fixtures/E5f-lossless-evidence-capture/",
+      "dirty_after": "M eval/fixtures/E5d-census-discipline/fixture.json\n M eval/lib/scoring.py\n M fixtures/census-discipline/cases.json\n M skills/implementaudit/references/lean-operating-discipline.md\n M skills/implementaudit/scripts/check-closure-surface.sh\n M skills/implementaudit/scripts/validate-phase.sh\n M tests/census-discipline.test.sh\n M tests/lossless-evidence-capture.test.sh\n?? eval/fixtures/E5f-lossless-evidence-capture/",
+      "record": "evidence/precommit-eval/record.json"
+    },
+    {
+      "label": "precommit-lossless",
+      "command": [
+        "bash",
+        "tests/lossless-evidence-capture.test.sh"
+      ],
+      "head": "a0c3542409e393461b164c90198c38b17c1c6a62",
+      "tree": "c98cf137f024a95986587241d4d358ae9a6e42c2",
+      "started": "2026-12-01T12:08:50.643900+00:00",
+      "finished": "2026-12-01T12:08:57.966590+00:00",
+      "exit_code": 0,
+      "coverage": "full",
+      "capture": {
+        "path": "evidence/precommit-lossless/output.log",
+        "bytes": 93,
+        "sha256": "04f634e5874b6f2361bf99e02f87ea235f4c7dd6601da79080f3667b722f5ccd"
+      },
+      "dirty_before": "M eval/fixtures/E5d-census-discipline/fixture.json\n M eval/lib/scoring.py\n M fixtures/census-discipline/cases.json\n M skills/implementaudit/references/lean-operating-discipline.md\n M skills/implementaudit/scripts/check-closure-surface.sh\n M skills/implementaudit/scripts/validate-phase.sh\n M tests/census-discipline.test.sh\n M tests/lossless-evidence-capture.test.sh\n?? eval/fixtures/E5f-lossless-evidence-capture/",
+      "dirty_after": "M eval/fixtures/E5d-census-discipline/fixture.json\n M eval/lib/scoring.py\n M fixtures/census-discipline/cases.json\n M skills/implementaudit/references/lean-operating-discipline.md\n M skills/implementaudit/scripts/check-closure-surface.sh\n M skills/implementaudit/scripts/validate-phase.sh\n M tests/census-discipline.test.sh\n M tests/lossless-evidence-capture.test.sh\n?? eval/fixtures/E5f-lossless-evidence-capture/",
+      "record": "evidence/precommit-lossless/record.json"
+    },
+    {
+      "label": "published-agents-budget",
+      "command": [
+        "bash",
+        "scripts/check-agents-bootstrap-budget.sh"
+      ],
+      "head": "f1b57038fdeb870aeb49ba8eb03bf0fdb04c016c",
+      "tree": "3c08bdf02b2f197b76ca3703bcd27d591b5e10ba",
+      "started": "2026-12-01T13:42:58.063549+00:00",
+      "finished": "2026-12-01T13:42:58.108679+00:00",
+      "exit_code": 0,
+      "coverage": "full",
+      "capture": {
+        "path": "evidence/published-agents-budget/output.log",
+        "bytes": 59,
+        "sha256": "2384d3c14e37c2a6da576b0330ab585fe7973a54f3875fed878d3a536766c1f1"
+      },
+      "dirty_before": "",
+      "dirty_after": "",
+      "record": "evidence/published-agents-budget/record.json"
+    },
+    {
+      "label": "published-agents-budget-tests",
+      "command": [
+        "bash",
+        "tests/agents-bootstrap-budget.test.sh"
+      ],
+      "head": "f1b57038fdeb870aeb49ba8eb03bf0fdb04c016c",
+      "tree": "3c08bdf02b2f197b76ca3703bcd27d591b5e10ba",
+      "started": "2026-12-01T13:42:58.150053+00:00",
+      "finished": "2026-12-01T13:42:58.308659+00:00",
+      "exit_code": 0,
+      "coverage": "full",
+      "capture": {
+        "path": "evidence/published-agents-budget-tests/output.log",
+        "bytes": 92,
+        "sha256": "6a8fc15bce935b51495e245e14478d7e8ba31e2bb7c0969d532a75be89336cbd"
+      },
+      "dirty_before": "",
+      "dirty_after": "",
+      "record": "evidence/published-agents-budget-tests/record.json"
+    },
+    {
+      "label": "published-census",
+      "command": [
+        "bash",
+        "tests/census-discipline.test.sh"
+      ],
+      "head": "f1b57038fdeb870aeb49ba8eb03bf0fdb04c016c",
+      "tree": "3c08bdf02b2f197b76ca3703bcd27d591b5e10ba",
+      "started": "2026-12-01T13:44:45.875286+00:00",
+      "finished": "2026-12-01T13:45:01.913469+00:00",
+      "exit_code": 1,
+      "coverage": "full",
+      "capture": {
+        "path": "evidence/published-census/output.log",
+        "bytes": 509,
+        "sha256": "bc7b5de3967a5a60fc1fc58be0709a292d6a6d9db104085a6f0bfbdb7cffce91"
+      },
+      "dirty_before": "",
+      "dirty_after": "",
+      "record": "evidence/published-census/record.json"
+    },
+    {
+      "label": "published-closure",
+      "command": [
+        "bash",
+        "tests/closure-surface-contract.test.sh"
+      ],
+      "head": "f1b57038fdeb870aeb49ba8eb03bf0fdb04c016c",
+      "tree": "3c08bdf02b2f197b76ca3703bcd27d591b5e10ba",
+      "started": "2026-12-01T13:44:25.557523+00:00",
+      "finished": "2026-12-01T13:44:45.812576+00:00",
+      "exit_code": 0,
+      "coverage": "full",
+      "capture": {
+        "path": "evidence/published-closure/output.log",
+        "bytes": 134,
+        "sha256": "b2066c24d802ef088983a843d44dbb7e3eb02d7a8a53c233cd83a1705f1e82c7"
+      },
+      "dirty_before": "",
+      "dirty_after": "",
+      "record": "evidence/published-closure/record.json"
+    },
+    {
+      "label": "published-diff",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "head": "f1b57038fdeb870aeb49ba8eb03bf0fdb04c016c",
+      "tree": "3c08bdf02b2f197b76ca3703bcd27d591b5e10ba",
+      "started": "2026-12-01T13:42:57.978596+00:00",
+      "finished": "2026-12-01T13:42:58.007690+00:00",
+      "exit_code": 0,
+      "coverage": "full",
+      "capture": {
+        "path": "evidence/published-diff/output.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "dirty_before": "",
+      "dirty_after": "",
+      "record": "evidence/published-diff/record.json"
+    },
+    {
+      "label": "published-dogfood-bootstrap",
+      "command": [
+        "bash",
+        "scripts/check-dogfood-bootstrap-contract.sh"
+      ],
+      "head": "f1b57038fdeb870aeb49ba8eb03bf0fdb04c016c",
+      "tree": "3c08bdf02b2f197b76ca3703bcd27d591b5e10ba",
+      "started": "2026-12-01T13:43:00.163788+00:00",
+      "finished": "2026-12-01T13:43:00.211024+00:00",
+      "exit_code": 0,
+      "coverage": "full",
+      "capture": {
+        "path": "evidence/published-dogfood-bootstrap/output.log",
+        "bytes": 37,
+        "sha256": "0a43a526728949dfcfca575ad03ddcde324d16bc923e7d8feb21303de46553db"
+      },
+      "dirty_before": "",
+      "dirty_after": "",
+      "record": "evidence/published-dogfood-bootstrap/record.json"
+    },
+    {
+      "label": "published-dogfood-bootstrap-tests",
+      "command": [
+        "bash",
+        "tests/dogfood-bootstrap-contract.test.sh"
+      ],
+      "head": "f1b57038fdeb870aeb49ba8eb03bf0fdb04c016c",
+      "tree": "3c08bdf02b2f197b76ca3703bcd27d591b5e10ba",
+      "started": "2026-12-01T13:43:00.249418+00:00",
+      "finished": "2026-12-01T13:43:06.076274+00:00",
+      "exit_code": 0,
+      "coverage": "full",
+      "capture": {
+        "path": "evidence/published-dogfood-bootstrap-tests/output.log",
+        "bytes": 309,
+        "sha256": "b3816c4fea4d7bc5aeabac595c65d391dcaccea39d1e11d0048fe8ce1c61173d"
+      },
+      "dirty_before": "",
+      "dirty_after": "",
+      "record": "evidence/published-dogfood-bootstrap-tests/record.json"
+    },
+    {
+      "label": "published-eval",
+      "command": [
+        "python3",
+        "-B",
+        "eval/selftest.py"
+      ],
+      "head": "f1b57038fdeb870aeb49ba8eb03bf0fdb04c016c",
+      "tree": "3c08bdf02b2f197b76ca3703bcd27d591b5e10ba",
+      "started": "2026-12-01T13:45:01.959589+00:00",
+      "finished": "2026-12-01T13:45:02.268407+00:00",
+      "exit_code": 0,
+      "coverage": "full",
+      "capture": {
+        "path": "evidence/published-eval/output.log",
+        "bytes": 67,
+        "sha256": "706c12a7c2dce07b82c1450c941aec025bc7ed4b5e575e12a3a7dcec869b754a"
+      },
+      "dirty_before": "",
+      "dirty_after": "",
+      "record": "evidence/published-eval/record.json"
+    },
+    {
+      "label": "published-helper-reachability",
+      "command": [
+        "bash",
+        "scripts/check-helper-reachability.sh"
+      ],
+      "head": "f1b57038fdeb870aeb49ba8eb03bf0fdb04c016c",
+      "tree": "3c08bdf02b2f197b76ca3703bcd27d591b5e10ba",
+      "started": "2026-12-01T13:43:06.230841+00:00",
+      "finished": "2026-12-01T13:43:08.890065+00:00",
+      "exit_code": 0,
+      "coverage": "full",
+      "capture": {
+        "path": "evidence/published-helper-reachability/output.log",
+        "bytes": 336,
+        "sha256": "74da29f72d124d06251626cd675d26fb928ba237ac0118032f5af79515a8f48f"
+      },
+      "dirty_before": "",
+      "dirty_after": "",
+      "record": "evidence/published-helper-reachability/record.json"
+    },
+    {
+      "label": "published-helper-reachability-tests",
+      "command": [
+        "bash",
+        "tests/helper-reachability.test.sh"
+      ],
+      "head": "f1b57038fdeb870aeb49ba8eb03bf0fdb04c016c",
+      "tree": "3c08bdf02b2f197b76ca3703bcd27d591b5e10ba",
+      "started": "2026-12-01T13:43:08.931813+00:00",
+      "finished": "2026-12-01T13:44:05.216611+00:00",
+      "exit_code": 0,
+      "coverage": "full",
+      "capture": {
+        "path": "evidence/published-helper-reachability-tests/output.log",
+        "bytes": 5559,
+        "sha256": "5836a8a676e780376e7af8e71a4538bf5dd98fba7ed07bc1ff4512056f35e315"
+      },
+      "dirty_before": "",
+      "dirty_after": "",
+      "record": "evidence/published-helper-reachability-tests/record.json"
+    },
+    {
+      "label": "published-lossless",
+      "command": [
+        "bash",
+        "tests/lossless-evidence-capture.test.sh"
+      ],
+      "head": "f1b57038fdeb870aeb49ba8eb03bf0fdb04c016c",
+      "tree": "3c08bdf02b2f197b76ca3703bcd27d591b5e10ba",
+      "started": "2026-12-01T13:44:05.385760+00:00",
+      "finished": "2026-12-01T13:44:14.377551+00:00",
+      "exit_code": 0,
+      "coverage": "full",
+      "capture": {
+        "path": "evidence/published-lossless/output.log",
+        "bytes": 93,
+        "sha256": "04f634e5874b6f2361bf99e02f87ea235f4c7dd6601da79080f3667b722f5ccd"
+      },
+      "dirty_before": "",
+      "dirty_after": "",
+      "record": "evidence/published-lossless/record.json"
+    },
+    {
+      "label": "published-package",
+      "command": [
+        "bash",
+        "scripts/verify-package.sh"
+      ],
+      "head": "f1b57038fdeb870aeb49ba8eb03bf0fdb04c016c",
+      "tree": "3c08bdf02b2f197b76ca3703bcd27d591b5e10ba",
+      "started": "2026-12-01T13:45:02.317561+00:00",
+      "finished": "2026-12-01T13:46:32.914883+00:00",
+      "exit_code": 1,
+      "coverage": "full",
+      "capture": {
+        "path": "evidence/published-package/output.log",
+        "bytes": 1272,
+        "sha256": "d60f8bb23646a343f860ff7605344f8ef95ee0e00c20de9b7bffa57b21553262"
+      },
+      "dirty_before": "",
+      "dirty_after": "",
+      "record": "evidence/published-package/record.json"
+    },
+    {
+      "label": "published-package-build",
+      "command": [
+        "bash",
+        "scripts/build-release-asset.sh"
+      ],
+      "head": "f1b57038fdeb870aeb49ba8eb03bf0fdb04c016c",
+      "tree": "3c08bdf02b2f197b76ca3703bcd27d591b5e10ba",
+      "started": "2026-12-01T13:46:32.989160+00:00",
+      "finished": "2026-12-01T13:46:41.306172+00:00",
+      "exit_code": 1,
+      "coverage": "full",
+      "capture": {
+        "path": "evidence/published-package-build/output.log",
+        "bytes": 145,
+        "sha256": "c5f470a065dc7ff548da7066b7df08fc6303cfd70a77fa029f7a522a691ca1b0"
+      },
+      "dirty_before": "",
+      "dirty_after": "",
+      "record": "evidence/published-package-build/record.json"
+    },
+    {
+      "label": "published-payload-identity",
+      "command": [
+        "python3",
+        "<packet>/check-generated-payloads.py"
+      ],
+      "head": "f1b57038fdeb870aeb49ba8eb03bf0fdb04c016c",
+      "tree": "3c08bdf02b2f197b76ca3703bcd27d591b5e10ba",
+      "started": "2026-12-01T13:50:27.127878+00:00",
+      "finished": "2026-12-01T13:50:27.192157+00:00",
+      "exit_code": 0,
+      "coverage": "full",
+      "capture": {
+        "path": "evidence/published-payload-identity/output.log",
+        "bytes": 794,
+        "sha256": "8ec5cb543672d0e2be112c4829e52ef632238386b0cb21513d67518f0295b8d0"
+      },
+      "dirty_before": "",
+      "dirty_after": "",
+      "record": "evidence/published-payload-identity/record.json"
+    },
+    {
+      "label": "published-phase",
+      "command": [
+        "bash",
+        "tests/phase-validation.test.sh"
+      ],
+      "head": "f1b57038fdeb870aeb49ba8eb03bf0fdb04c016c",
+      "tree": "3c08bdf02b2f197b76ca3703bcd27d591b5e10ba",
+      "started": "2026-12-01T13:44:14.438671+00:00",
+      "finished": "2026-12-01T13:44:25.505928+00:00",
+      "exit_code": 0,
+      "coverage": "full",
+      "capture": {
+        "path": "evidence/published-phase/output.log",
+        "bytes": 34,
+        "sha256": "29b4a09ac838e642c730d4f81063eca42e3acc2c00e7ff12b4320fc07396ca3f"
+      },
+      "dirty_before": "",
+      "dirty_after": "",
+      "record": "evidence/published-phase/record.json"
+    },
+    {
+      "label": "published-registry",
+      "command": [
+        "bash",
+        "scripts/check-validation-registry.sh"
+      ],
+      "head": "f1b57038fdeb870aeb49ba8eb03bf0fdb04c016c",
+      "tree": "3c08bdf02b2f197b76ca3703bcd27d591b5e10ba",
+      "started": "2026-12-01T13:43:06.116302+00:00",
+      "finished": "2026-12-01T13:43:06.192996+00:00",
+      "exit_code": 0,
+      "coverage": "full",
+      "capture": {
+        "path": "evidence/published-registry/output.log",
+        "bytes": 65,
+        "sha256": "24b5f738dfcc8594600e8154b70fb855e15729848f497dc311413a02af59c88e"
+      },
+      "dirty_before": "",
+      "dirty_after": "",
+      "record": "evidence/published-registry/record.json"
+    },
+    {
+      "label": "published-skill-budget",
+      "command": [
+        "bash",
+        "scripts/check-skill-bootstrap-budget.sh"
+      ],
+      "head": "f1b57038fdeb870aeb49ba8eb03bf0fdb04c016c",
+      "tree": "3c08bdf02b2f197b76ca3703bcd27d591b5e10ba",
+      "started": "2026-12-01T13:42:58.346943+00:00",
+      "finished": "2026-12-01T13:42:58.439426+00:00",
+      "exit_code": 0,
+      "coverage": "full",
+      "capture": {
+        "path": "evidence/published-skill-budget/output.log",
+        "bytes": 162,
+        "sha256": "14b2589f5a282f1080d9a49dc3d1e5c537f54a620973a20508ac36cb049dcdff"
+      },
+      "dirty_before": "",
+      "dirty_after": "",
+      "record": "evidence/published-skill-budget/record.json"
+    },
+    {
+      "label": "published-skill-budget-tests",
+      "command": [
+        "bash",
+        "tests/skill-bootstrap-budget.test.sh"
+      ],
+      "head": "f1b57038fdeb870aeb49ba8eb03bf0fdb04c016c",
+      "tree": "3c08bdf02b2f197b76ca3703bcd27d591b5e10ba",
+      "started": "2026-12-01T13:42:58.480157+00:00",
+      "finished": "2026-12-01T13:43:00.118505+00:00",
+      "exit_code": 0,
+      "coverage": "full",
+      "capture": {
+        "path": "evidence/published-skill-budget-tests/output.log",
+        "bytes": 793,
+        "sha256": "518704de2fd2ec193ba7ef98eb5297539d38087b19395d9ea2d85b13cc2294cb"
+      },
+      "dirty_before": "",
+      "dirty_after": "",
+      "record": "evidence/published-skill-budget-tests/record.json"
+    },
+    {
+      "label": "push-product-candidate",
+      "command": [
+        "git",
+        "push",
+        "-u",
+        "origin",
+        "pro/r0001-r0006-current-qualification-20261201"
+      ],
+      "head": "0b92f56f66d40e0c78814a645fd1f7b314a1b958",
+      "tree": "b42af45ec0ee6c7c1192304cb65b1b2fdf806b56",
+      "started": "2026-12-01T12:12:01.027292+00:00",
+      "finished": "2026-12-01T12:12:10.977076+00:00",
+      "exit_code": 128,
+      "coverage": "full",
+      "capture": {
+        "path": "evidence/push-product-candidate/output.log",
+        "bytes": 83,
+        "sha256": "e7453c6dc500aaaa1021f84f9211ae0f9d8c309ea7dae88221bcde70770438f7"
+      },
+      "dirty_before": "",
+      "dirty_after": "",
+      "record": "evidence/push-product-candidate/record.json"
+    },
+    {
+      "label": "red-capture-regressions",
+      "command": [
+        "bash",
+        "tests/lossless-evidence-capture.test.sh"
+      ],
+      "head": "a0c3542409e393461b164c90198c38b17c1c6a62",
+      "tree": "c98cf137f024a95986587241d4d358ae9a6e42c2",
+      "started": "2026-12-01T11:51:31.236001+00:00",
+      "finished": "2026-12-01T11:51:37.201064+00:00",
+      "exit_code": 1,
+      "coverage": "full",
+      "capture": {
+        "path": "evidence/red-capture-regressions/output.log",
+        "bytes": 1017,
+        "sha256": "0fe5ecda3331ad4f4dba52f56ab3e73e5f1eb89ea3f223f9811ad609a3744962"
+      },
+      "dirty_before": "M tests/lossless-evidence-capture.test.sh",
+      "dirty_after": "M tests/lossless-evidence-capture.test.sh",
+      "record": "evidence/red-capture-regressions/record.json"
+    },
+    {
+      "label": "repair-semantic-worktree-pins",
+      "command": [
+        "python3",
+        "<packet>/rebind-lean-fixture.py"
+      ],
+      "head": "0b92f56f66d40e0c78814a645fd1f7b314a1b958",
+      "tree": "b42af45ec0ee6c7c1192304cb65b1b2fdf806b56",
+      "started": "2026-12-01T12:17:04.945485+00:00",
+      "finished": "2026-12-01T12:17:05.000480+00:00",
+      "exit_code": 0,
+      "coverage": "full",
+      "capture": {
+        "path": "evidence/repair-semantic-worktree-pins/output.log",
+        "bytes": 685,
+        "sha256": "c79a0935ebfb4a2bef18f0cce919e830beba6870a7fae68cefc9c6bc6ebb7c05"
+      },
+      "dirty_before": "M tests/lossless-evidence-capture.test.sh",
+      "dirty_after": "M fixtures/semantic-preservation/cases.json\n M tests/lossless-evidence-capture.test.sh",
+      "record": "evidence/repair-semantic-worktree-pins/record.json"
+    },
+    {
+      "label": "repaired-lean",
+      "command": [
+        "bash",
+        "tests/lean-discipline.test.sh"
+      ],
+      "head": "0b92f56f66d40e0c78814a645fd1f7b314a1b958",
+      "tree": "b42af45ec0ee6c7c1192304cb65b1b2fdf806b56",
+      "started": "2026-12-01T12:17:17.324288+00:00",
+      "finished": "2026-12-01T12:17:26.645570+00:00",
+      "exit_code": 0,
+      "coverage": "full",
+      "capture": {
+        "path": "evidence/repaired-lean/output.log",
+        "bytes": 33,
+        "sha256": "a68d5562a6eff6c4e98f13492fdecffb7f4e671bd61145e11cc96903c2ea42a1"
+      },
+      "dirty_before": "M fixtures/semantic-preservation/cases.json\n M tests/lossless-evidence-capture.test.sh",
+      "dirty_after": "M fixtures/semantic-preservation/cases.json\n M tests/lossless-evidence-capture.test.sh",
+      "record": "evidence/repaired-lean/record.json"
+    },
+    {
+      "label": "repaired-package",
+      "command": [
+        "bash",
+        "scripts/verify-package.sh"
+      ],
+      "head": "40e45daf3ace6756503818008f8f3374ffc246e8",
+      "tree": "3c08bdf02b2f197b76ca3703bcd27d591b5e10ba",
+      "started": "2026-12-01T13:40:12.325111+00:00",
+      "finished": "2026-12-01T13:41:38.649966+00:00",
+      "exit_code": 1,
+      "coverage": "full",
+      "capture": {
+        "path": "evidence/repaired-package/output.log",
+        "bytes": 1272,
+        "sha256": "d60f8bb23646a343f860ff7605344f8ef95ee0e00c20de9b7bffa57b21553262"
+      },
+      "dirty_before": "",
+      "dirty_after": "",
+      "record": "evidence/repaired-package/record.json"
+    },
+    {
+      "label": "repaired-portable-lossless",
+      "command": [
+        "bash",
+        "tests/lossless-evidence-capture.test.sh"
+      ],
+      "head": "0b92f56f66d40e0c78814a645fd1f7b314a1b958",
+      "tree": "b42af45ec0ee6c7c1192304cb65b1b2fdf806b56",
+      "started": "2026-12-01T12:17:17.324677+00:00",
+      "finished": "2026-12-01T12:17:25.378018+00:00",
+      "exit_code": 0,
+      "coverage": "full",
+      "capture": {
+        "path": "evidence/repaired-portable-lossless/output.log",
+        "bytes": 93,
+        "sha256": "04f634e5874b6f2361bf99e02f87ea235f4c7dd6601da79080f3667b722f5ccd"
+      },
+      "dirty_before": "M fixtures/semantic-preservation/cases.json\n M tests/lossless-evidence-capture.test.sh",
+      "dirty_after": "M fixtures/semantic-preservation/cases.json\n M tests/lossless-evidence-capture.test.sh",
+      "record": "evidence/repaired-portable-lossless/record.json"
+    },
+    {
+      "label": "run-root-intake",
+      "command": [
+        "bash",
+        "skills/implementaudit/scripts/validate-run-root.sh",
+        ".IMPLEMENTAUDIT/runs/r0001-r0006-qualification-rqODx8"
+      ],
+      "head": "a0c3542409e393461b164c90198c38b17c1c6a62",
+      "tree": "c98cf137f024a95986587241d4d358ae9a6e42c2",
+      "started": "2026-12-01T11:54:31.588860+00:00",
+      "finished": "2026-12-01T11:54:31.872450+00:00",
+      "exit_code": 1,
+      "coverage": "full",
+      "capture": {
+        "path": "evidence/run-root-intake/output.log",
+        "bytes": 332,
+        "sha256": "f87c769740421bcd34e4ee08946ab93135d70904908f7b432c09ec414851efb8"
+      },
+      "dirty_before": "M skills/implementaudit/references/lean-operating-discipline.md\n M skills/implementaudit/scripts/check-closure-surface.sh\n M skills/implementaudit/scripts/validate-phase.sh\n M tests/lossless-evidence-capture.test.sh",
+      "dirty_after": "M skills/implementaudit/references/lean-operating-discipline.md\n M skills/implementaudit/scripts/check-closure-surface.sh\n M skills/implementaudit/scripts/validate-phase.sh\n M tests/lossless-evidence-capture.test.sh",
+      "record": "evidence/run-root-intake/record.json"
+    },
+    {
+      "label": "run-root-intake-contained",
+      "command": [
+        "bash",
+        "skills/implementaudit/scripts/validate-run-root.sh",
+        ".IMPLEMENTAUDIT/runs/r0001-r0006-qualification-rqODx8"
+      ],
+      "head": "a0c3542409e393461b164c90198c38b17c1c6a62",
+      "tree": "c98cf137f024a95986587241d4d358ae9a6e42c2",
+      "started": "2026-12-01T11:59:16.197649+00:00",
+      "finished": "2026-12-01T11:59:16.333726+00:00",
+      "exit_code": 0,
+      "coverage": "full",
+      "capture": {
+        "path": "evidence/run-root-intake-contained/output.log",
+        "bytes": 22,
+        "sha256": "5ede41185d1b9fe52fe194129a106162aa07616895266f689791754d07cb491a"
+      },
+      "dirty_before": "M eval/fixtures/E5d-census-discipline/fixture.json\n M eval/lib/scoring.py\n M fixtures/census-discipline/cases.json\n M skills/implementaudit/references/lean-operating-discipline.md\n M skills/implementaudit/scripts/check-closure-surface.sh\n M skills/implementaudit/scripts/validate-phase.sh\n M tests/census-discipline.test.sh\n M tests/lossless-evidence-capture.test.sh\n?? eval/fixtures/E5f-lossless-evidence-capture/",
+      "dirty_after": "M eval/fixtures/E5d-census-discipline/fixture.json\n M eval/lib/scoring.py\n M fixtures/census-discipline/cases.json\n M skills/implementaudit/references/lean-operating-discipline.md\n M skills/implementaudit/scripts/check-closure-surface.sh\n M skills/implementaudit/scripts/validate-phase.sh\n M tests/census-discipline.test.sh\n M tests/lossless-evidence-capture.test.sh\n?? eval/fixtures/E5f-lossless-evidence-capture/",
+      "record": "evidence/run-root-intake-contained/record.json"
+    },
+    {
+      "label": "setup-release-dependency",
+      "command": [
+        "python",
+        "-m",
+        "pip",
+        "install",
+        "--disable-pip-version-check",
+        "--no-deps",
+        "--target",
+        "<packet>/deps",
+        "--requirement",
+        "requirements-release.txt"
+      ],
+      "head": "a0c3542409e393461b164c90198c38b17c1c6a62",
+      "tree": "c98cf137f024a95986587241d4d358ae9a6e42c2",
+      "started": "2026-12-01T11:43:44.627671+00:00",
+      "finished": "2026-12-01T11:43:58.379530+00:00",
+      "exit_code": 0,
+      "coverage": "full",
+      "capture": {
+        "path": "evidence/setup-release-dependency/output.log",
+        "bytes": 521,
+        "sha256": "b75852257076c30289f379fba24b82b00fc1fd5a1ac56267f12a27707315fc20"
+      },
+      "dirty_before": "",
+      "dirty_after": "",
+      "record": "evidence/setup-release-dependency/record.json"
+    }
+  ],
+  "generated_artifacts": [
+    {
+      "artifact": "IMPLEMENTAUDIT.plugin.zip",
+      "bytes": 589168,
+      "sha256": "4313f4d2aaa0ae4340f467e9146313a60dd6f5a5cdb16bd5e1e5c28254fdeca4",
+      "source": {
+        "commit": "f1b57038fdeb870aeb49ba8eb03bf0fdb04c016c",
+        "tree": "3c08bdf02b2f197b76ca3703bcd27d591b5e10ba",
+        "worktree_state": "clean"
+      },
+      "inventory_member_hashes_matched": 74,
+      "changed_shipped_owners_matched": 3,
+      "package_qualification": "NOT_CLAIMED"
+    },
+    {
+      "artifact": "IMPLEMENTAUDIT.skill",
+      "bytes": 584566,
+      "sha256": "f3ccf7272f6cbd61ba456a2c36db7a5abdc791bc4e03cb26668f6bde963bb9f5",
+      "source": {
+        "commit": "f1b57038fdeb870aeb49ba8eb03bf0fdb04c016c",
+        "tree": "3c08bdf02b2f197b76ca3703bcd27d591b5e10ba",
+        "worktree_state": "clean"
+      },
+      "inventory_member_hashes_matched": 71,
+      "changed_shipped_owners_matched": 3,
+      "package_qualification": "NOT_CLAIMED"
+    }
+  ],
+  "external_ci_observation": {
+    "run_id": 46659413160,
+    "job_id": 142684569172,
+    "head_sha": "f1b57038fdeb870aeb49ba8eb03bf0fdb04c016c",
+    "conclusion": "failure",
+    "job_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/actions/runs/46659413160/job/142684569172",
+    "raw_log_custody": "GitHub Actions job logs; not copied into tracked report or evidence packet",
+    "decoded_character_count": 78219,
+    "line_count": 425,
+    "safe_diagnostics": [
+      "2026-12-01T13:45:33.2866024Z lean-discipline.test: ok (17/17)",
+      "2026-12-01T13:45:56.8009235Z continuity-contract.test: ok (surfaces + validator: legacy pass, honest-provenance, kind/status tokens, terminal-status evidence)",
+      "2026-12-01T13:48:41.1418552Z package-contract: canonical_plugin artifact violates required reserve: 647 < 1240 bytes (589177 bytes; reviewed cap 589824)",
+      "2026-12-01T13:48:41.4322318Z ##[error]Process completed with exit code 1."
+    ],
+    "native_scope": [
+      {
+        "schema": "dg16.hosted-input-prerequisite.v1",
+        "overall_admission": "UNQUALIFIED",
+        "native_admission": false,
+        "original19_started": false,
+        "provider_imports": 0,
+        "source_receiving": {
+          "outcome": "REFUSED",
+          "reason": "source input byte/entry bound exceeded"
+        },
+        "source_commit": "856e5602533ddbdbd27e1aca627098604bb0b233",
+        "source_tree": "3c08bdf02b2f197b76ca3703bcd27d591b5e10ba"
+      }
+    ]
+  },
+  "executing_skill_identity": {
+    "observed_at": "2026-12-01T13:48:51.498355+00:00",
+    "scope": "selected executing skill files at receipt time; no install/native qualification and no claim of initial-time measurement",
+    "file_count": 54,
+    "sorted_manifest_sha256": "cc43a362332e767e49716be6ece4f68125d102bfa8428f629a5b760d470d0635"
+  },
+  "additional_receipts": [
+    {
+      "path": "r6-probes/published-controls/record.json",
+      "bytes": 772,
+      "sha256": "93db6f6a40d19a5460cb4bc5828327c86d670ae86e84f0450f15eda1c47f99d5"
+    },
+    {
+      "path": "r6-probes/published-controls/commands.json",
+      "bytes": 95347,
+      "sha256": "a292658c0b0be4c3e81f26a631f4fd81e870076151eb759647e83b2973145af4"
+    },
+    {
+      "path": "r6-probes/published-controls/summary.json",
+      "bytes": 7111,
+      "sha256": "5556f94021bb9f2842633d0d118dabb504cf5d7042797712589310ac6302ba77"
+    },
+    {
+      "path": "r6-probes/published-controls/artifact-observations.json",
+      "bytes": 15230,
+      "sha256": "240ab755c3707dd42af323739368f9db2d0ad569dcb55104593b6a853e701909"
+    },
+    {
+      "path": "independent-review/review.md",
+      "bytes": 30764,
+      "sha256": "677685b6e9ec7908b8740863ef8f46602380f8e520c81bbc1d048fb31556afb6"
+    },
+    {
+      "path": "independent-review/amendment-review-receipt.json",
+      "bytes": 4913,
+      "sha256": "7e69d00e825dc08e0b6fe2a772b4a192641554d043e69c0e04dc2c6eacad9870"
+    },
+    {
+      "path": "independent-review/receipt-integrity.json",
+      "bytes": 90007,
+      "sha256": "0c6a19af5e409766848a949a6f59334167309fecccac8cda9f36fa547d3880e3"
+    },
+    {
+      "path": "semantic-pin-repair/receipt.json",
+      "bytes": 707,
+      "sha256": "2545310130ae3224d29c5fa3b2a6ca47b16f4dabd983259c551c7aa236f19aa9"
+    },
+    {
+      "path": "r1-probes/E5f-authoring-selftest-final.json",
+      "bytes": 5082,
+      "sha256": "ffce35271b8334dd5428775cbcd343df3d65eaf1965ae831fa11fda094bb641e"
+    }
+  ]
+}
