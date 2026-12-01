@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Agent",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"<ABS_PYTHON>\" -I -S -B \"<ABS_TRUSTED_SOURCE>/scripts/work-graph-pretool-claude.py\" hook \"<ABS_OWNER_DIR>\" r0035_sib",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}
