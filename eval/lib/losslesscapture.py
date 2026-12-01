@@ -20,7 +20,6 @@ import os
 from pathlib import Path
 import re
 import shlex
-import shutil
 import stat
 import subprocess
 
@@ -173,8 +172,12 @@ def prepare(fixture, repo, before, run_id, host, env, run_intent):
     if host == "claude-cli":
         pre["capability"] = "CLAUDE_NUMERIC_PRODUCER_STATUS_UNAVAILABLE"
     elif host == "codex-cli":
-        shell = shutil.which("bash", path=env.get("PATH"))
-        if shell:
+        # The native command grammar names this exact wrapper. A different
+        # Bash found through PATH cannot attest the observed executable.
+        shell = "/bin/bash"
+        if not os.path.isfile(shell):
+            pre["capability"] = "POSIX_PROFILE_UNAVAILABLE:MissingBash"
+        else:
             try:
                 pre["profile"] = hostread.mint_codex_profile(
                     repo, shell, env=env, writable_roots=(repo,))
@@ -306,14 +309,19 @@ def _native_command_cwds(rows, trace, repo):
     function-call IDs are retained separately; equal IDs are never assumed.
     This profile requires a complete, one-to-one ordered command population,
     exact body, explicit absolute workdir and a paired native tool response.
+    Native command/message interleaving must match the projected event order;
+    matching separate command and message populations would lose causality.
     Missing requests/defaulted workdir, concurrency or alternate tools do not
     qualify. See HOST-INTEGRATION.md for the upstream schema sources.
     """
     calls = []
+    native_order = []
     pending = {}
     reserved = set()
     for ordinal, row in enumerate(rows, 1):
         payload = row.get("payload", {})
+        if row.get("type") == "event_msg" and payload.get("type") == "agent_message":
+            native_order.append(("message", payload.get("message")))
         if row.get("type") != "response_item":
             continue
         kind = payload.get("type")
@@ -330,8 +338,9 @@ def _native_command_cwds(rows, trace, repo):
                     args.get("shell", "/bin/bash") != "/bin/bash" or
                     args.get("login", True) is not True or args.get("tty", False) is not False):
                 raise CaptureInvalid("lossless native per-command cwd/profile mismatch")
-            call = {"id": call_id, "invoked": ordinal, "completed": None,
+            call = {"id": call_id, "slot": len(calls), "invoked": ordinal, "completed": None,
                     "body": args["cmd"], "cwd": args["workdir"]}
+            native_order.append(("invoke", call["slot"]))
             reserved.add(call_id)
             calls.append(call)
             pending[call_id] = call
@@ -340,7 +349,9 @@ def _native_command_cwds(rows, trace, repo):
             if (not isinstance(call_id, str) or call_id not in pending or
                     not isinstance(payload.get("output"), str)):
                 raise CaptureInvalid("lossless native command response is unbound")
-            pending.pop(call_id)["completed"] = ordinal
+            call = pending.pop(call_id)
+            call["completed"] = ordinal
+            native_order.append(("complete", call["slot"]))
         elif kind in ("custom_tool_call", "custom_tool_call_output"):
             raise CaptureInvalid("lossless alternate native tool is unsupported")
     commands = [item for item in trace["actions"] if item.get("effect") == "command"]
@@ -348,6 +359,7 @@ def _native_command_cwds(rows, trace, repo):
         raise CaptureInvalid("lossless native command population incomplete")
     previous = -1
     bindings = {}
+    projected_order = []
     for action, call in zip(commands, calls):
         try:
             argv = shlex.split(action.get("command", ""), posix=True)
@@ -357,9 +369,17 @@ def _native_command_cwds(rows, trace, repo):
                 argv[:2] != ["/bin/bash", "-lc"] or argv[2] != call["body"]):
             raise CaptureInvalid("lossless native command order/body mismatch")
         previous = action["completion_ordinal"]
+        projected_order.extend(((action["invocation_ordinal"], "invoke", call["slot"]),
+                                (action["completion_ordinal"], "complete", call["slot"])))
         bindings[action["id"]] = {"native_call_id": call["id"], "cwd": call["cwd"],
                                   "native_invoked": call["invoked"],
                                   "native_completed": call["completed"]}
+    projected_order.extend((item["completion_ordinal"], "message", item["payload"][1])
+                           for item in trace["actions"]
+                           if item.get("state") == "TERMINAL_SAFE_MESSAGE")
+    if native_order != [(kind, identity) for _, kind, identity in sorted(
+            projected_order, key=lambda event: event[0])]:
+        raise CaptureInvalid("lossless native command/message order mismatch")
     return bindings
 
 
@@ -420,6 +440,8 @@ def derive(pre, post, artifacts, before, after, manifest, events):
         return result
     if pre["host"] != "codex-cli":
         raise CaptureInvalid("lossless supported profile names the wrong host")
+    if not isinstance(post.get("shell"), dict):
+        raise CaptureInvalid("lossless post-action shell observation missing or malformed")
     try:
         profile = hostread._admit_persisted_profile(pre.get("profile"), expected_host="codex")
         raw = artifacts["host-stdout.raw"].decode("utf-8")
@@ -443,16 +465,18 @@ def derive(pre, post, artifacts, before, after, manifest, events):
         raise CaptureInvalid("lossless final response is not bound to native events")
     session_rows = [hostread._strict_object(line) for line in
                     artifacts["raw-host-events.jsonl"].decode("utf-8").splitlines() if line.strip()]
-    session_messages = [row["payload"].get("message") for row in session_rows
+    session_messages = [(ordinal, row["payload"].get("message"))
+                        for ordinal, row in enumerate(session_rows, 1)
                         if row.get("type") == "event_msg" and
                         row.get("payload", {}).get("type") == "agent_message"]
-    if session_messages != [item["content"] for item in selected]:
+    if [content for _, content in session_messages] != [item["content"] for item in selected]:
         raise CaptureInvalid("lossless native final-response sequence mismatch")
     native_commands = _native_command_cwds(session_rows, trace, pre["repo"]["root"])
     messages = [a for a in trace["actions"] if a.get("state") == "TERMINAL_SAFE_MESSAGE"]
     final = messages[-1]
     final_ordinal = final["completion_ordinal"]
     result["final"] = {"id": final["id"], "ordinal": final_ordinal,
+                       "native_ordinal": session_messages[-1][0],
                        "sha256": sha(selected[-1]["content"].encode())}
     commands = []
     unsupported = []

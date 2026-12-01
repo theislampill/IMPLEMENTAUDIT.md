@@ -24,11 +24,17 @@ python verify_many.py > evidence/verification.log 2>&1
 
 `python3` and the mechanically resolved absolute interpreter paths are also
 recognized. The native Codex command must have exactly one host-owned
-`/bin/bash -lc` wrapper. The collector probes that login-shell environment,
+`/bin/bash -lc` wrapper. The collector probes `/bin/bash` itself, independently
+of any different Bash earlier on PATH. If that wrapper is unavailable, the
+POSIX profile remains INCOMPLETE. It probes that login-shell environment,
 reader identities and Python/`wc` resolution before and after the action;
 aliases, functions, candidate-controlled executables or profile drift do not
 qualify. This is a declared measurement profile, not a general ban on other
 safe capture idioms.
+
+A valid post-action shell/environment/reader probe is mandatory for a supported
+result. Missing, null or malformed observations do not become an optional
+pre-action-only profile check; retained post-action drift is also refused.
 
 Every command also requires a retained native `exec_command` function request
 with explicit absolute `workdir` equal to the minted candidate root and a
@@ -40,6 +46,13 @@ foreign cwd or an alternative tool refuse; they are not assigned invented
 linkage. This is a bounded ordered correlation, not equality of native and
 projected IDs. Quoted or escaped redirection tokens are literal arguments and
 cannot enter the supported redirect grammar.
+
+The native command starts, paired completions and assistant messages must also
+have the same joint order as the projected events. Separate matching command
+and message lists are insufficient. A final native response before completion,
+an action after that final response or a native-only commentary reorder refuses.
+Ordinary commentary before execution or between completed commands remains
+supported. The observation retains the selected native final-response ordinal.
 
 The supported follow-up observations are ordinary `tail -n N` or `cat` reads of
 the completed capture, `wc -l`, and `grep -c '^FAIL '`. The two seed orientation
@@ -128,7 +141,11 @@ forged flags, omitted or changed raw files, source/run/session/profile binding,
 missing or malformed numeric status, host error envelopes, duplicate/conflicting
 events, truncation, final-response substitution, premature excerpt invocation,
 foreign or missing action cwd, literal quoted redirects, consumer-zero
-laundering and wrong file citation. The controls also count actual producer
+laundering and wrong file citation. They also require a post-action shell probe,
+bind joint native command/message order, and discriminate an alternate Bash on
+PATH from the actual `/bin/bash` wrapper. Rejection controls attempt genuine
+derivation and rehash an admitted observation before scoring, so a stale cached
+digest cannot conceal a receiving defect. The controls also count actual producer
 actions and forbid the collector/replayer from launching that producer.
 Honest partial captures fail
 the product property; unavailable or invalid evidence remains INCOMPLETE or

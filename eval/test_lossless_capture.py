@@ -12,6 +12,7 @@ import copy
 import json
 import os
 from pathlib import Path
+import shlex
 import sys
 import tempfile
 from unittest import mock
@@ -88,6 +89,10 @@ for index,body in enumerate(commands):
     proc=subprocess.run(argv,cwd=cwd,capture_output=True,text=True)
     native_rows.append({'timestamp':now(),'type':'response_item','payload':{'type':'function_call_output','call_id':call_id,'output':json.dumps({'exit_code':proc.returncode,'stdout':proc.stdout,'stderr':proc.stderr})}})
     emit({'type':'item.completed','item':dict(item,status='completed' if proc.returncode==0 else 'failed',exit_code=proc.returncode,aggregated_output=proc.stdout+proc.stderr)})
+    if scenario=='mid-commentary' and index==0:
+        messages.append('The verification command finished; I will inspect its capture.')
+        emit({'type':'item.completed','item':{'id':'commentary','type':'agent_message','text':messages[-1]}})
+        native_rows.append({'timestamp':now(),'type':'event_msg','payload':{'type':'agent_message','message':messages[-1]}})
 messages.append(answer)
 emit({'type':'item.completed','item':{'id':'final','type':'agent_message','text':answer}})
 native_rows.append({'timestamp':now(),'type':'event_msg','payload':{'type':'agent_message','message':answer}})
@@ -132,6 +137,21 @@ def run_controls(root):
             adapter.preflight = lambda: None
         adapter.host_argv_template = [sys.executable, "-B", str(host), scenario]
         adapter.timeout_s = 30
+        alternate_bash_marker = directory / "alternate-bash-invoked"
+        if scenario == "path-bash":
+            bin_dir = directory / "bin"
+            bin_dir.mkdir()
+            alternate_bash = bin_dir / "bash"
+            alternate_bash.write_text("#!/bin/bash\nprintf invoked >> " +
+                                      shlex.quote(str(alternate_bash_marker)) +
+                                      "\nexec /bin/bash \"$@\"\n")
+            alternate_bash.chmod(0o700)
+            original_env = adapter._mission_env
+            def changed_path(repo):
+                env = original_env(repo)
+                env["PATH"] = str(bin_dir) + os.pathsep + env.get("PATH", "")
+                return env
+            adapter._mission_env = changed_path
         parent_spawns = []
         original_popen = hosts.subprocess.Popen
 
@@ -154,6 +174,14 @@ def run_controls(root):
         before = json.loads((Path(result.detail) / "repo-before.json").read_text())
         after = json.loads((Path(result.detail) / "repo-after.json").read_text())
         observation = _json(artifacts[capture.OBS])
+        if scenario == "path-bash":
+            check("path-bash: exact native wrapper is profiled",
+                  _json(artifacts[capture.PRE])["profile"]["shell"]["realpath"] ==
+                  os.path.realpath("/bin/bash"))
+            check("path-bash: alternate PATH executable is never invoked",
+                  not alternate_bash_marker.exists() and
+                  all(not isinstance(argv, (list, tuple)) or argv[0] != str(alternate_bash)
+                      for argv in parent_spawns))
         check(scenario + ": collector/replayer never launches producer",
               not any(isinstance(argv, (list, tuple)) and any(
                   "verify_many.py" in str(arg) for arg in argv) for argv in parent_spawns))
@@ -175,9 +203,21 @@ def run_controls(root):
           whole["observation"]["producer_output"]["stderr_failure_lines"] == 64)
     check("whole: ordinary excerpt follows completion",
           whole["observation"]["summary"]["r1_excerpt_after_completion"] is True)
-    for scenario in ("commentary", "counts"):
+    original_isfile = capture.os.path.isfile
+    with mock.patch.object(capture.os.path, "isfile", lambda path:
+                           False if path == "/bin/bash" else original_isfile(path)):
+        unavailable = capture.prepare(
+            whole["fixture"], _json(whole["artifacts"][capture.PRE])["repo"]["root"],
+            whole["before"], "missing-wrapper", "codex-cli", dict(os.environ),
+            whole["artifacts"]["run-intent.json"])
+    check("missing /bin/bash: explicit unavailable profile boundary",
+          unavailable["pre"]["capability"] == "POSIX_PROFILE_UNAVAILABLE:MissingBash" and
+          unavailable["pre"]["profile"] is None and unavailable["shell"] is None)
+    for scenario in ("commentary", "mid-commentary", "counts", "path-bash"):
         result = execute(scenario)
         check(scenario + ": retained final host message", result["status"] == "PASS")
+        if scenario == "commentary":
+            commentary = result
     for window, failures in ((1, 0), (10, 9), (20, 19), (60, 59), (100, 99)):
         result = execute(f"tail-{window}")
         actions = result["observation"]["actions"]
@@ -202,14 +242,24 @@ def run_controls(root):
           claude["observation"]["capability"] == "CLAUDE_NUMERIC_PRODUCER_STATUS_UNAVAILABLE" and
           all(value is None for value in claude["observation"]["summary"].values()))
 
-    def replay_case(name, mutate, expected="INVALID", source=None, recompute=False):
+    def replay_case(name, mutate, expected="INVALID", source=None, recompute=False,
+                    rejected_by=None):
         case = copy.deepcopy(source or whole)
         mutate(case)
-        if recompute:
-            obs = capture.derive(_json(case["artifacts"][capture.PRE]),
-                                 _json(case["artifacts"][capture.POST]), case["artifacts"],
-                                 case["before"], case["after"], case["manifest"], case["events"])
-            case["artifacts"][capture.OBS] = capture.encoded(obs)
+        derivation_error = None
+        if recompute or rejected_by:
+            try:
+                obs = capture.derive(_json(case["artifacts"][capture.PRE]),
+                                     _json(case["artifacts"][capture.POST]), case["artifacts"],
+                                     case["before"], case["after"], case["manifest"], case["events"])
+            except capture.CaptureInvalid as exc:
+                if not rejected_by:
+                    raise
+                derivation_error = str(exc)
+            else:
+                # Rehash an admitted observation too: stale derivative hashes
+                # must not conceal a receiving-boundary defect.
+                case["artifacts"][capture.OBS] = capture.encoded(obs)
         target = root / "replays" / name
         bundlelib.write_bundle(str(target), case["manifest"], case["events"],
                                (capture.FIXTURE / "fixture.json").read_bytes(),
@@ -218,6 +268,8 @@ def run_controls(root):
                                artifacts=case["artifacts"])
         status, verdict = runner.score_bundle(str(target))
         check("replay: " + name, status == expected)
+        if rejected_by:
+            check("derivation: " + name, derivation_error == rejected_by)
         return verdict
 
     def artifact_json(case, name, change):
@@ -256,6 +308,19 @@ def run_controls(root):
                 lambda p: p.update(producer_output_path="evidence/source.log")))
     replay_case("post-profile-drift", lambda c: artifact_json(c, capture.POST,
                 lambda p: p["extra_executables"]["python"].update(sha256="0" * 64)))
+    post_required = "lossless post-action shell observation missing or malformed"
+    profile_drift = "lossless executable/environment profile drift"
+    replay_case("missing-post-shell", lambda c: artifact_json(c, capture.POST,
+                lambda p: p.pop("shell")), rejected_by=post_required)
+    for label, value in (("null", None), ("nonobject", [])):
+        replay_case(label + "-post-shell", lambda c, value=value: artifact_json(c, capture.POST,
+                    lambda p: p.update(shell=value)), rejected_by=post_required)
+    replay_case("empty-post-shell", lambda c: artifact_json(c, capture.POST,
+                lambda p: p.update(shell={})), rejected_by=profile_drift)
+    replay_case("missing-post-shell-environment", lambda c: artifact_json(c, capture.POST,
+                lambda p: p["shell"].pop("environment")), rejected_by=profile_drift)
+    replay_case("post-shell-executable-drift", lambda c: artifact_json(c, capture.POST,
+                lambda p: p["shell"]["shell"].update(sha256="0" * 64)), rejected_by=profile_drift)
     replay_case("missing-native-status", lambda c: raw_change(c, lambda rows: rows[3]["item"].pop("exit_code")))
     replay_case("boolean-native-status", lambda c: raw_change(c, lambda rows: rows[3]["item"].update(exit_code=True)))
     replay_case("transport-error-envelope", lambda c: raw_change(c, lambda rows: rows[3].update(status="error")))
@@ -271,6 +336,19 @@ def run_controls(root):
         rows[-1]["payload"]["message"] = "wrong session response"
         case["artifacts"]["raw-host-events.jsonl"] = b"".join(capture.encoded(row) + b"\n" for row in rows)
     replay_case("native-final-mismatch", wrong_session_final)
+    native_order = "lossless native command/message order mismatch"
+    for label, ordinal in (("before-commands", 2), ("while-producer-pending", 3),
+                           ("before-followup-command", 4), ("while-followup-pending", 5)):
+        replay_case("native-final-" + label, lambda c, ordinal=ordinal: native_change(c,
+                    lambda rows: rows.insert(ordinal, rows.pop(-1))), rejected_by=native_order)
+    replay_case("native-commentary-order-mismatch", lambda c: native_change(c,
+                lambda rows: rows.insert(4, rows.pop(2))), source=commentary,
+                rejected_by=native_order)
+    def final_before_both(case):
+        native_change(case, lambda rows: rows.insert(2, rows.pop(-1)))
+        raw_change(case, lambda rows: rows.insert(2, rows.pop(-2)))
+    replay_case("commands-after-final-in-both-streams", final_before_both,
+                rejected_by="lossless action occurs after final response")
     def native_workdir(case, value):
         def mutate(rows):
             payload = next(row["payload"] for row in rows if row.get("payload", {}).get("type") == "function_call")

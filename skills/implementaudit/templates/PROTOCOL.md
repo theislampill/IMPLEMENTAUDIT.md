@@ -121,7 +121,8 @@ Read `<run-root>/phases/phase-N.md` in full. Missing file or
 
 **Step 3 — Validate phase spec.**
 Run `bash "${IMPLEMENTAUDIT_SKILL_DIR:-skills/implementaudit}"/scripts/validate-phase.sh <phase>`.
-Require exit 0; otherwise stop and report the error before execution.
+Exit code must be 0. If not, stop and report the validation error before
+proceeding. Do not execute a phase against an invalid spec.
 
 **Step 4 — Print IMPLEMENTAUDIT_PHASE_START.**
 Echo the spec's Phase N header, Task, Type, Run root, Baseline ref, Owner/source
@@ -187,11 +188,12 @@ named tree and generated runtime surface-file hash. Regather mismatched
 evidence: stale substitution is ANDON_PROBE, class `evidence-mismatch`.
 Pre-contract unanchored legacy rows remain historical evidence.
 
-For `check-evidence-anchor.sh --artifact ... --tree ...`, optional
-`--bound-surfaces <manifest>` permits disjoint anchor-to-current changes,
-not intersections. Exactly one `Bound-Surfaces-SHA256: <digest>` line binds
-the manifest bytes against narrowed substitution. Absent manifest: require
-exact whole-tree equality.
+An evidence scope may supply `--bound-surfaces <manifest>` to
+`check-evidence-anchor.sh --artifact ... --tree ...`. Disjoint anchor-to-current
+changes do not invalidate the artifact; an intersection does. The artifact binds
+the manifest bytes with exactly one `Bound-Surfaces-SHA256: <digest>` line, so
+the caller cannot substitute a narrower set. Without the manifest, exact
+whole-tree equality remains mandatory.
 
 New out-of-repo evidence uses `external-evidence`: record `bytes`, RFC3339 UTC
 whole-second `mtime`, `liveness: snapshot|terminal`, `still-producing: true|false`, `use: orientation|terminal`, `closure-bytes` and `closure-mtime`.
