@@ -134,11 +134,23 @@ class HistoricalInputCases(unittest.TestCase):
     def test_physical_finite_engine_uses_current_code_and_exact_old_dependency(self):
         self.assertEqual(H.Q.ROOT, H.ENGINE_ROOT)
         self.assertEqual(H.Q.LOADED_DRIVER_PATH, H.ENGINE_ROOT / H.ENGINE_NAMES[0])
+        retained = {path: A.contract_for(profile)["prefix_helper_sha256"]
+                    for profile, path in A.RETAINED_PREFIX_HELPERS.items()}
         for name in H.ENGINE_NAMES:
-            expected = (H.original(name) if name == A.PREFIX_HELPER else
-                        H.selected_input_bytes(name, H.ORIGINAL105_RUNNER["sha256"]) if name == A.RUNNER else
-                        (ROOT / name).read_bytes())
-            self.assertEqual((H.ENGINE_ROOT / name).read_bytes(), expected)
+            if name == A.PREFIX_HELPER:
+                expected = H.original(name)
+                mode = (ROOT / name).stat().st_mode & 0o777
+            elif name == A.RUNNER:
+                expected = H.selected_input_bytes(name, H.ORIGINAL105_RUNNER["sha256"])
+                mode = (ROOT / name).stat().st_mode & 0o777
+            else:
+                expected, mode = H.engine_input(name)
+                if name in retained:
+                    self.assertEqual(hashlib.sha256(expected).hexdigest(), retained[name])
+            installed = H.ENGINE_ROOT / name
+            self.assertEqual(installed.read_bytes(), expected)
+            if sys.platform != "win32":
+                self.assertEqual(installed.stat().st_mode & 0o777, mode)
 
     def test_all_historical_selectors_refuse_current_registry(self):
         old, current = H.original(A.REGISTRY), (ROOT / A.REGISTRY).read_bytes()
