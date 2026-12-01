@@ -931,6 +931,23 @@ def _windows_parent_python_v1(repository):
     return str(path).replace('\\','/')
 
 
+def _windows_parent_python_identity_v1(repository):
+    # The nested claim-only validator selects ``python`` by name from PATH. Bind
+    # that name to this exact parent image so no ambient launcher can answer.
+    path=Path(_windows_parent_python_v1(repository))
+    alias=path.with_name('python.exe')
+    try:
+        before=path.lstat()
+        with path.open('rb') as stream:raw=stream.read(64*1024**2+1)
+        after=path.lstat()
+        same=alias.is_file() and not alias.is_symlink() and os.path.samefile(alias,path)
+    except OSError:
+        _refuse('STARTUP_REFUSED','Windows parent interpreter is unreadable')
+    if not same or len(raw)>64*1024**2 or len(raw)!=before.st_size or _identity(before)!=_identity(after):
+        _refuse('STARTUP_REFUSED','Windows parent interpreter is not one stable python.exe image')
+    return dict(path=str(path).replace('\\','/'),bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest())
+
+
 def _original14_call(owner, route, repository, sources, arguments):
     """Preserve published R0039's held eight-member Windows read domain."""
     import contextlib
@@ -951,8 +968,12 @@ def _original14_call(owner, route, repository, sources, arguments):
         _refuse("UNAVAILABLE", "fixed caller host route is required")
     repository = _path(repository)
     environment = owner._native_child_environment(route)
+    interpreter = None
     if _windows_core_profile_v1(profile):
-        environment["IMPLEMENTAUDIT_PYTHON"]=_windows_parent_python_v1(repository)
+        interpreter=_windows_parent_python_identity_v1(repository)
+        environment["IMPLEMENTAUDIT_PYTHON"]=interpreter['path']
+        # Only the verified parent directory precedes the fixed route PATH.
+        environment["PATH"]=str(Path(interpreter['path']).parent)+os.pathsep+environment["PATH"]
     environment.update(GIT_NO_REPLACE_OBJECTS='1', GIT_NO_LAZY_FETCH='1',
                        GIT_TERMINAL_PROMPT='0', GIT_CONFIG_SYSTEM=os.devnull)
     config = {'core.fsmonitor': 'false', 'core.hooksPath': os.devnull,
@@ -1014,17 +1035,26 @@ def _original14_call(owner, route, repository, sources, arguments):
                 held.verify()
             if set(directory.names()) != set(raw_by_name) or source_rows() != rows:
                 _refuse("SOURCE_CHANGED", "original14 closure changed during execution")
+            if interpreter is not None and _windows_parent_python_identity_v1(repository) != interpreter:
+                _refuse("SOURCE_CHANGED", "original14 parent interpreter changed during execution")
             marker = ('implementaudit-native-r0011-child-v1\t' + pair[0] + '\t' + pair[1]).encode()
             if (result.returncode or len(result.stdout) > 8192 or len(result.stderr) > 16384
                     or result.stderr.splitlines().count(marker) != 1):
                 _refuse("OWNER_REFUSED", "original14 continuity owner refused or changed")
+            executed = dict(schema='implementaudit.continuity-windows-source-closure.v1',
+                            repository=str(repository), members=rows,
+                            custody='WINDOWS_HELD_FILES_V1')
+            if interpreter is not None:
+                executed['interpreter'] = interpreter
             return dict(returncode=result.returncode, stdout=result.stdout,
                 stderr=b'\n'.join(line for line in result.stderr.splitlines() if line != marker),
-                closure=dict(schema='implementaudit.continuity-windows-source-closure.v1',
-                             repository=str(repository), members=rows,
-                             custody='WINDOWS_HELD_FILES_V1'))
+                closure=executed)
     finally:
-        owner._native_cleanup_private_closure(closure, expected)
+        try:
+            owner._native_cleanup_private_closure(closure, expected)
+        except ValueError as exc:
+            # A typed transport refusal keeps the caller's exit contract.
+            raise ContinuityTransportError("CONTINUITY_TRANSPORT_CLEANUP_REFUSED", str(exc)) from exc
 
 
 def call_readonly_v1(owner, *, repository, sources, arguments, route=None):
