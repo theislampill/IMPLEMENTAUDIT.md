@@ -41,6 +41,11 @@ def load_helper():
     return module
 
 
+class ConstructedCopyImageSession(Q.VerifierTaskSession):
+    # The fixture exercises transport vectors without claiming a captured runtime.
+    SCOPE = "CONSTRUCTED_TRANSPORT_ONLY"
+
+
 class CopyImageCases(unittest.TestCase):
     """Constructed transport controls never simulate successful execution."""
 
@@ -58,7 +63,7 @@ class CopyImageCases(unittest.TestCase):
             files = helper.copy_readonly_image(original) if copy_policy else dict(original)
             self.assertEqual(set(files), set(original))
             with self.subTest(copy_policy=copy_policy), tempfile.TemporaryDirectory() as temporary:
-                session = Q.VerifierTaskSession(ROOT, Path(temporary) / 'evidence')
+                session = ConstructedCopyImageSession(ROOT, Path(temporary) / 'evidence')
                 manifest, _ = session._image(files, {})
                 manifest['directories'] += ['/work/empty', '/work/empty/deeper', '/work/empty-peer']
                 if copy_policy:
@@ -135,7 +140,7 @@ class CopyImageCases(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'copy image'):
             helper.copy_readonly_image({'/work/foreign-mode': (b'x', 0o600)})
         with tempfile.TemporaryDirectory() as temporary:
-            session = Q.VerifierTaskSession(ROOT, Path(temporary) / 'evidence')
+            session = ConstructedCopyImageSession(ROOT, Path(temporary) / 'evidence')
             manifest, _ = session._image(files, {})
             manifest.update(source_materialization='SINGLE_LINK_FILES_READ_ONLY_ROOT',
                 data_permissions='OWNER_0600_READ_ONLY_MOUNT',
@@ -183,7 +188,7 @@ class CopyImageCases(unittest.TestCase):
             dict(source_materialization=None), dict(root_read_only=False),
             dict(data_permissions=None), dict(copy_umask=0), dict(copy_umask=None)]
         with tempfile.TemporaryDirectory() as temporary:
-            session = Q.VerifierTaskSession(ROOT, Path(temporary) / 'evidence')
+            session = ConstructedCopyImageSession(ROOT, Path(temporary) / 'evidence')
             node = dict(id='constructed', source='false\n', source_sha256=Q.sha(b'false\n'))
             for number, changes in enumerate(cases):
                 manifest, _ = session._image(files, {})
