@@ -282,7 +282,7 @@ def version_prelude_acceptance(owner):
 
 
 
-def all_obligation_acceptance(owner):
+def all_obligation_acceptance(owner, population_fixture):
     # V02: v4 maps every registry obligation exactly once, preserves non-PASS node results,
     # binds the inputs guards actually read, and reports completeness apart from settlement.
     registry = (ROOT / "scripts/verify-package.sh").read_bytes()
@@ -405,8 +405,52 @@ def all_obligation_acceptance(owner):
         return {"summary": owner.summarize_read_populations(evidence, hashlib.sha256(raw).hexdigest()),
                 "evidence": evidence}
 
+    population_root = ROOT
     observed_before = owner.observe_read_populations(ROOT, scopes)
-    established = populations(observed_before, owner.observe_read_populations(ROOT, scopes))
+    observed_after = owner.observe_read_populations(ROOT, scopes)
+    established = populations(observed_before, observed_after)
+    checkout_status = {scope: item["status"] for scope, item in established["summary"]["scopes"].items()}
+    assert set(checkout_status.values()) <= {"ESTABLISHED", "EXCEEDED_BOUND"}, checkout_status
+    checkout_excess = sorted(scope for scope, status in checkout_status.items() if status == "EXCEEDED_BOUND")
+    if checkout_excess:
+        assert all(observed_before[scope]["status"] == observed_after[scope]["status"] == "EXCEEDED_BOUND"
+                   for scope in checkout_excess)
+        existing, rows = derive(passed, "PASS", settled, "READY", populations=established)
+        verdict = owner.property_completeness(existing + rows, established["summary"])
+        assert verdict["verdict"] == "INCOMPLETE_UNVERIFIED_READ_SCOPE", verdict
+        assert verdict["unestablished_scopes"] == checkout_excess, verdict
+        print("verifier obligation read populations: actual checkout EXCEEDED_BOUND "
+              + ", ".join(checkout_excess) + "; completeness INCOMPLETE_UNVERIFIED_READ_SCOPE")
+
+        # Prove the conditional COMPLETE result in a physical, bounded Git
+        # fixture. Keep every named grep operand and the actual shell index
+        # entries; only the whole-tree populations intentionally differ.
+        population_root = population_fixture
+        run_command(["git", "init", "-q", str(population_root)], check=True)
+        shell_entries = run_command(["git", "ls-files", "--stage", "-z", "--", "*.sh"],
+                                    cwd=ROOT, capture_output=True, check=True).stdout
+        shell_paths = [os.fsdecode(entry.split(b"\t", 1)[1]) for entry in shell_entries.split(b"\0") if entry]
+        scoped_paths = {path for descriptor in scopes.values() if descriptor["kind"] == "GREP_TREE"
+                        for path in descriptor["paths"] if path != "."}
+        for name in sorted(scoped_paths | set(shell_paths) | {".gitattributes"}):
+            source_path, target_path = ROOT / name, population_root / name
+            if target_path.exists() or target_path.is_symlink():
+                continue
+            target_path.parent.mkdir(parents=True, exist_ok=True)
+            if source_path.is_dir() and not source_path.is_symlink():
+                shutil.copytree(source_path, target_path, symlinks=True)
+            else:
+                shutil.copy2(source_path, target_path, follow_symlinks=False)
+        run_command(["git", "add", "-f", "--", *shell_paths], cwd=population_root, check=True)
+        run_command(["git", "update-index", "-z", "--index-info"], cwd=population_root,
+                    input=shell_entries, check=True)
+        fixture_before = owner.observe_read_populations(population_root, scopes)
+        for scope, descriptor in scopes.items():
+            if descriptor.get("paths") != ["."]:
+                assert fixture_before[scope] == observed_before[scope], scope
+        observed_before = fixture_before
+        established = populations(observed_before, owner.observe_read_populations(population_root, scopes))
+
     assert {item["status"] for item in established["summary"]["scopes"].values()} == {"ESTABLISHED"}
     existing, rows = derive(passed, "PASS", settled, "READY", populations=established)
     by_id = {row["id"]: row for row in existing + rows}
@@ -445,7 +489,7 @@ def all_obligation_acceptance(owner):
     assert by_id["documented-claim:L602"]["inputs"]["AGENTS.md"]["sha256"] == members["AGENTS.md"]["sha256"]
     assert by_id["required-file:AGENTS.md"]["outcome"] == "UNVERIFIED"  # the v3 rule is unchanged
     # Bound exceeded and drift across the occurrence leave the affected scopes incomplete.
-    exceeded = populations(owner.observe_read_populations(ROOT, scopes, max_entries=4), observed_before)
+    exceeded = populations(owner.observe_read_populations(population_root, scopes, max_entries=4), observed_before)
     over = sorted(scope for scope, item in exceeded["summary"]["scopes"].items() if item["status"] == "EXCEEDED_BOUND")
     assert over and all(observed_before[scope]["entry_count"] > 4 for scope in over)
     existing, rows = derive(passed, "PASS", settled, "READY", populations=exceeded)
@@ -661,7 +705,7 @@ def canonical_task_acceptance(directory):
     owner = canonical_task_interruption_case(root, directory / "observed-task")
     canonical_task_late_writer_case(root, directory / "late-writer" / "observed-task", owner)
     version_prelude_acceptance(owner)
-    all_obligation_acceptance(owner)
+    all_obligation_acceptance(owner, directory / "obligation-read-population")
     refused = directory / "unsupported-version-prelude"
     with unittest.TestCase().assertRaisesRegex(ValueError, "version prelude"):
         owner.run_task("dag", refused, include_version_prelude=True)
