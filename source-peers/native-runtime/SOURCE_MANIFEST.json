@@ -416,5 +416,30 @@
         "mode": "100644"
       }
     ]
+  },
+  "additive_host_source_peers": {
+    "scope": "ADDITIVE_CLAUDE_CODE_OCCURRENCE_SOURCE_NOT_IN_C02_FILES",
+    "host_id": "claude",
+    "profile_id": "claude-code-2.1.333-transcript-hook-occurrence-v1",
+    "native_admission": "NOT_ESTABLISHED_BY_SOURCE_COPY",
+    "codex_members_changed": false,
+    "files": [
+      {
+        "path": "source-peers/native-runtime/skills/implementaudit/scripts/compaction-source-owner-claude-code.py",
+        "materialized_path": "skills/implementaudit/scripts/compaction-source-owner-claude-code.py",
+        "bytes": 51476,
+        "sha256": "ec6b8dd65a92ad0130ca373f2f8b5818c9c7178fafbf7237192c02659c66d7d8",
+        "mode": "100644",
+        "state": "UNSELECTED_SOURCE_ONLY"
+      },
+      {
+        "path": "source-peers/native-runtime/skills/implementaudit/references/claude-compaction-source.md",
+        "materialized_path": "skills/implementaudit/references/claude-compaction-source.md",
+        "bytes": 9610,
+        "sha256": "d9c8e7867cef6b69af934266fa427a60a94b622931abf88ef6205e13df9e5420",
+        "mode": "100644",
+        "state": "UNSELECTED_SOURCE_ONLY"
+      }
+    ]
   }
 }
