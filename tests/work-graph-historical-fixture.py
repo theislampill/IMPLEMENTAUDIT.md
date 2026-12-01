@@ -22,6 +22,14 @@ assert MANIFEST["scope"] == "HISTORICAL_INPUTS_ONLY_NOT_CURRENT_ACCEPTANCE"
 # Previously unchanged files absent from the original fixture manifest.
 # Retain exact cbb616cc bytes without editing that manifest or its source pins.
 SUPPLEMENTAL = {
+    "skills/implementaudit/scripts/validate-phase.sh": {
+        "specimen": "original117-validators/validate-phase.sh", "bytes": 45816,
+        "sha256": "07b2e04ba9aefffc572ac9cf60ecddf88654a26590aaa045dadf464da7bc7dab", "mode": 0o755,
+    },
+    "skills/implementaudit/scripts/check-closure-surface.sh": {
+        "specimen": "original117-validators/check-closure-surface.sh", "bytes": 94842,
+        "sha256": "ba994fed1fb6c5d4688627bd31a577e7ce6fec5f6214fa3cc1093c9b70337ed7", "mode": 0o644,
+    },
     "tests/validation-registry.test.sh": {
         "specimen": "original117-registry/tests/validation-registry.test.sh", "bytes": 3683,
         "sha256": "ac9459ec5485ae550251924f0e2365dec0ff86859e2b74fca44bebdcd752250e", "mode": 0o644,
