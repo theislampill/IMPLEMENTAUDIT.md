@@ -321,5 +321,100 @@
       "sha256": "6b69bf799489cbb73b575cb1c932e81a8431f3542bc5758bdf33b6a043a72ebf",
       "materialized_path": "skills/implementaudit/scripts/owned_stdio_loop.py"
     }
-  ]
+  ],
+  "retained_c02": {
+    "state": "RETAINED_SOURCE_NOT_NATIVE_ADMISSION",
+    "files": [
+      {
+        "path": "source-peers/native-runtime/c02-retained/HEADER_ASSOCIATION.md",
+        "bytes": 5452,
+        "sha256": "4ea65d9ab859fdd91cb8b26b397d99979e79fb7cd70e9a0d5237e21db65cc65c",
+        "mode": "100644"
+      },
+      {
+        "path": "source-peers/native-runtime/c02-retained/PRODUCER_METADATA.md",
+        "bytes": 7033,
+        "sha256": "d71edd8eb2a34da7709ab2d2e6a5d7b33a23a1ff8a865d0c9fdfd3b3e48dca90",
+        "mode": "100644"
+      },
+      {
+        "path": "source-peers/native-runtime/c02-retained/RAW_CUTOFF.md",
+        "bytes": 7990,
+        "sha256": "45269355e84590480a2e80d1096029db9cf4d81763774c5db2cde07ab8398481",
+        "mode": "100644"
+      },
+      {
+        "path": "source-peers/native-runtime/c02-retained/README.md",
+        "bytes": 7346,
+        "sha256": "19a9d598b79206743e61b3633b9b6b691426e2f79f9c8d892118cd0d0c0d087b",
+        "mode": "100644"
+      },
+      {
+        "path": "source-peers/native-runtime/c02-retained/SINGLE_TURN.md",
+        "bytes": 11578,
+        "sha256": "3fd935e4df02e827b1a27bce786891d49a93e7240da344b37ac3bd94fcfdd233",
+        "mode": "100644"
+      },
+      {
+        "path": "source-peers/native-runtime/c02-retained/producer_metadata_connection.py",
+        "bytes": 10020,
+        "sha256": "28bda8610a733daad7c6680314ffe3d0a0d6e4a50de87bc5ef30285c77ad85fa",
+        "mode": "100644"
+      },
+      {
+        "path": "source-peers/native-runtime/c02-retained/raw_cutoff_connection.py",
+        "bytes": 20781,
+        "sha256": "d3551e56b90411f0a4b8bb3dfa695eb21de580fb6e97861ed826fc8c1d29f556",
+        "mode": "100644"
+      },
+      {
+        "path": "source-peers/native-runtime/c02-retained/retained_connection.py",
+        "bytes": 26371,
+        "sha256": "2fbd9b358b0fc3326693124462ef2170609f35093c9744477db456486192c84e",
+        "mode": "100644"
+      },
+      {
+        "path": "source-peers/native-runtime/c02-retained/session_header_association.py",
+        "bytes": 5350,
+        "sha256": "56dfd188a2ee56766aa532e47ed25dbe7bc1a5890d204500d459c43df56d0039",
+        "mode": "100644"
+      },
+      {
+        "path": "source-peers/native-runtime/c02-retained/single_turn_connection.py",
+        "bytes": 15240,
+        "sha256": "1f4938adacb840bc7b89877a4d36e9517cf9d83a044eb85c84d4b2971545f330",
+        "mode": "100644"
+      },
+      {
+        "path": "source-peers/native-runtime/c02-retained/test_producer_metadata_connection.py",
+        "bytes": 19425,
+        "sha256": "1d270fc22056501115ac37ed2a7b313f6b823026b61a1a1d8ebafe8541f1ddaa",
+        "mode": "100644"
+      },
+      {
+        "path": "source-peers/native-runtime/c02-retained/test_raw_cutoff_connection.py",
+        "bytes": 26419,
+        "sha256": "c2fe6625caaec4b0ee5762725b60e91d4363cd5424a254894f000c5ebe2d4020",
+        "mode": "100644"
+      },
+      {
+        "path": "source-peers/native-runtime/c02-retained/test_retained_connection.py",
+        "bytes": 37497,
+        "sha256": "b0c9fb49c177a3ce0d5ea126937dbcab9047a0c60d972ea7b57b8f856a0ad2cc",
+        "mode": "100644"
+      },
+      {
+        "path": "source-peers/native-runtime/c02-retained/test_session_header_association.py",
+        "bytes": 13826,
+        "sha256": "b307d5950dd0a2c8b21a9429183781932a1a4b6743c3f5fbef5d9bc15ca27eca",
+        "mode": "100644"
+      },
+      {
+        "path": "source-peers/native-runtime/c02-retained/test_single_turn_connection.py",
+        "bytes": 22324,
+        "sha256": "16b0ba7f01d224b70e23cc444673d037ae563310a3dc2c76df7863a6349f2532",
+        "mode": "100644"
+      }
+    ]
+  }
 }

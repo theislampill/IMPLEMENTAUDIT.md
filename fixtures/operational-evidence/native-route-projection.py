@@ -155,6 +155,26 @@ class NativeRouteProjectionTests(unittest.TestCase):
                 self.assertIsInstance(slots[0], ast.Constant)
                 self.assertIsNone(slots[0].value)
                 declared.add(path)
+            retained_root = directory / "c02-retained"
+            if group == "native-runtime" and ("retained_c02" in manifest or retained_root.exists()):
+                retained = manifest["retained_c02"]
+                self.assertEqual(set(retained), {"state", "files"})
+                self.assertEqual(retained["state"], "RETAINED_SOURCE_NOT_NATIVE_ADMISSION")
+                self.assertTrue(retained["files"])
+                for row in retained["files"]:
+                    self.assertEqual(set(row), {"path", "bytes", "sha256", "mode"})
+                    path = ROOT / row["path"]
+                    self.assertEqual(path.parent, retained_root)
+                    self.assertEqual(path.resolve(), path)
+                    self.assertFalse(path.is_symlink())
+                    self.assertNotIn(path, declared)
+                    raw = path.read_bytes()
+                    self.assertEqual(len(raw), row["bytes"])
+                    self.assertEqual(hashlib.sha256(raw).hexdigest(), row["sha256"])
+                    self.assertIn(row["mode"], {"100644", "100755"})
+                    if sys.platform != "win32":
+                        self.assertEqual(path.stat().st_mode & 0o777, int(row["mode"][-3:], 8))
+                    declared.add(path)
             actual = {p for p in directory.rglob("*") if p.is_file() and p.name != "SOURCE_MANIFEST.json"}
             self.assertEqual(actual, declared)
         primary = (ROOT / "scripts/operational-evidence.py").read_bytes()
