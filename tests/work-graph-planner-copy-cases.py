@@ -44,8 +44,10 @@ class CatalogCases(unittest.TestCase):
         A, raw = shared.load("planner_copy_limits", ROOT / "scripts/qualify-work-graph-finite-leaf.py")
         parent = P.bind_session(Q.VerifierTaskSession, Q.WG, Q.ROOT,
             (Q.ROOT / "scripts/qualify-work-graph-prefix.py").read_bytes())
+        current_source = H.copy_engine(
+            Path(self.enterContext(tempfile.TemporaryDirectory(prefix="planner-copy-current-"))), current=True)
         current, _ = shared.load("planner_copy_current_qualifier",
-            ROOT / "scripts/qualify-work-graph-verifier.py")
+            current_source / "scripts/qualify-work-graph-verifier.py")
         classes = {}
         for profile in Q._FINITE_MODES.values():
             # Only the explicit current-source composite profiles select the
