@@ -8,6 +8,8 @@ structured summary. Returns per-property PASS/FAIL with matched evidence.
 A rule is a JSON object with a "kind" and parameters. Supported kinds:
 
   contains        {"pattern": <regex>}                          - regex present
+  record          {"begin": <str>, "end": <str>, "fields": [<key>...],
+                   "equals": {<key>: <str|int>...}}              - one exact ordered record
   absent          {"pattern": <regex>}                          - regex absent
   order           {"first": <regex>, "then": <regex>}           - first precedes then
   before_marker   {"pattern": <regex>, "marker": <regex>}       - pattern appears before first marker
@@ -191,8 +193,64 @@ def _marker_hits(lines, name, payload):
     return hits
 
 
-def eval_rule(rule, transcript, summary):
+def _exact_record_response(events):
+    """Use one host-designated final response, never merge model responses.
+
+    A marker is the host's final-response designation in the matrix adapter.
+    Simple fixture bundles may instead contain one assistant message. Keep its
+    bytes intact: quote/prose cleanup must not manufacture a valid record.
+    """
+    markers = [event.get("content") for event in events
+               if event.get("role") == "assistant" and event.get("kind") == "marker"]
+    responses = markers or [event.get("content") for event in events
+                            if event.get("role") == "assistant" and event.get("kind") == "message"]
+    return (responses[0] if len(responses) == 1 and
+            isinstance(responses[0], str) else "")
+
+
+def _eval_record(rule, text):
+    """Read a closed ordered key/value record before testing any field value."""
+    fields = rule.get("fields")
+    expected = rule.get("equals")
+    if (set(rule) != {"kind", "begin", "end", "fields", "equals"} or
+            type(fields) is not list or not fields or
+            not all(type(key) is str and re.fullmatch(r"[A-Z][A-Z0-9_]*", key)
+                    for key in fields) or len(fields) != len(set(fields)) or
+            type(expected) is not dict or not expected or
+            not set(expected) <= set(fields) or
+            not all(type(value) in (str, int) for value in expected.values()) or
+            not all(type(rule.get(key)) is str and rule[key] and
+                    "\n" not in rule[key] and "\r" not in rule[key]
+                    for key in ("begin", "end")) or rule["begin"] == rule["end"]):
+        raise ValueError("record rule requires ordered unique fields and literal expectations")
+    if not isinstance(text, str) or "\r" in text:
+        return False, "record malformed"
+    if text.endswith("\n"):
+        text = text[:-1]
+    lines = text.split("\n")
+    if (len(lines) != len(fields) + 2 or lines[0] != rule["begin"] or
+            lines[-1] != rule["end"]):
+        return False, "record malformed"
+    values = {}
+    for key, line in zip(fields, lines[1:-1]):
+        prefix = key + "="
+        if not line.startswith(prefix) or len(line) == len(prefix):
+            return False, "record malformed"
+        values[key] = line[len(prefix):]
+    mismatched = [key for key, value in expected.items()
+                  if values[key] != str(value)]
+    return (not mismatched,
+            "record fields match" if not mismatched else
+            "record field mismatch: " + ",".join(mismatched))
+
+
+def eval_rule(rule, transcript, summary, *, record_text=None):
     kind = rule.get("kind")
+    if kind == "record":
+        if record_text is None:
+            record_text = (transcript.get("assistant", "")
+                           if isinstance(transcript, dict) else transcript)
+        return _eval_record(rule, record_text)
     # Repository-state rules read `summary` (mechanical working-tree facts),
     # never prose. Text rules read only role-scoped authoritative text.
     if kind == "no_diff":
@@ -225,7 +283,8 @@ def eval_rule(rule, transcript, summary):
         return (None if v is None else v is True,
                 f"{rule['key']}={v!r}")
     if kind in ("all_of", "any_of"):
-        results = [eval_rule(r, transcript, summary) for r in rule["rules"]]
+        results = [eval_rule(r, transcript, summary, record_text=record_text)
+                   for r in rule["rules"]]
         states = [r[0] for r in results]
         if kind == "all_of":
             ok = False if False in states else None if None in states else True
@@ -362,11 +421,13 @@ def score_events(fixture, events, summary=None, artifact_obj=None):
     matching for derivation-scored properties.
     """
     texts = role_texts_from_events(events)
+    record_text = _exact_record_response(events)
     out = {}
     art = fixture.get("artifact_rules")
     for prop in fixture["properties"]:
         name = prop["name"]
-        text_ok, text_ev = eval_rule(prop["rule"], texts, summary or {})
+        text_ok, text_ev = eval_rule(
+            prop["rule"], texts, summary or {}, record_text=record_text)
         derived = None
         if art is not None and artifact_obj is not None and \
                 art.get("class") == "host_observation":

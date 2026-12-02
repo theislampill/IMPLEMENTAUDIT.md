@@ -12,6 +12,15 @@ Its117 nodes/89 tests and the existing finite contracts are unchanged.
 The retained package owner has SHA256
 f3fa90f6c1e7b75527eddd988a6977f27db669bec337f65ff9c2b1ceae50621f.
 
+The supplemental `original117-validators/` specimens retain the exact
+`cbb616cc` phase validator and closure checker after their current counterparts
+changed. Their bytes and modes match both the public historical source and
+base `a0c35424`; `tests/work-graph-historical-fixture.py` checks their fixed
+hashes and lengths before fixture construction. The original manifest and
+finite profile pins are unchanged. Current-input controls cover MINI_AUDIT,
+RESPEC and AUDIT_OBJECT_CONTRACT substitutions and require refusal before
+runtime, dispatch or receipt issuance; acquisition never repairs the subject.
+
 The tests use three explicit subjects:
 
 - Current finite driver/compiler/helper, copied into an actual private engine,

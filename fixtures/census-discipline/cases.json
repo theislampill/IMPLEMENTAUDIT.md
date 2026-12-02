@@ -137,7 +137,7 @@
       "literal_basename": {"ran": true, "hits": []},
       "stem_dirname": {
         "ran": true,
-        "hits": ["os.path.join(PREP_DIR, 'manifest.json')"]
+        "hits": ["os.path.join(PREP_DIR, MANIFEST_STEM + '.json')"]
       },
       "suite_exists": true,
       "red_first_move_run": {"ran": true, "consumer_failed": true},

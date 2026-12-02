@@ -70,6 +70,7 @@ sys.path.insert(0, HERE)
 import adapters as framework  # noqa: E402
 import bundle as bundlelib  # noqa: E402
 import hostread  # noqa: E402
+import losslesscapture  # noqa: E402
 import reconcile as reconcilelib  # noqa: E402
 import reposnapshot  # noqa: E402
 
@@ -478,6 +479,7 @@ class _BaseAdapter:
         canonical terminal record is written in a finally path for EVERY
         launch. `_test_gate` is code-level test plumbing only."""
         self._reset_formal_host_read_state()
+        self._lossless_capture = None
         (framework.require_owner_approval if _test_gate is None
          else _test_gate)()
         self.preflight()
@@ -612,6 +614,16 @@ class _BaseAdapter:
                     self._custody_hashes["run-intent.json"],
                     fixture_bytes)
             before = reposnapshot.snapshot(repo)
+            if losslesscapture.enabled(fx):
+                self._lossless_capture = losslesscapture.prepare(
+                    fx, repo, before, run_id, self.name,
+                    self._mission_env(repo), intent_bytes)
+                lossless_pre = losslesscapture.encoded(
+                    self._lossless_capture["pre"])
+                with open(os.path.join(run_root, losslesscapture.PRE), "xb") as fh:
+                    fh.write(lossless_pre)
+                self._custody_hashes[losslesscapture.PRE] = \
+                    bundlelib._sha256_bytes(lossless_pre)
             mission = fx["mission"]
             argv = [a.replace("{model}", self.requested_model)
                     for a in self.host_argv_template]
@@ -643,6 +655,9 @@ class _BaseAdapter:
                     rec["host_read_pre_spawn_sha256"] = \
                         self._custody_hashes[
                             "host-read-pre-spawn.json"]
+                if self._lossless_capture is not None:
+                    rec["lossless_pre_spawn_sha256"] = \
+                        self._custody_hashes[losslesscapture.PRE]
                 rec_bytes = json.dumps(rec, indent=1,
                                        sort_keys=True).encode("utf-8")
                 with open(os.path.join(run_root, "process-started.json"),
@@ -672,6 +687,8 @@ class _BaseAdapter:
                                     "host-read-fixture.raw",
                                     "host-read-replay-spec.json",
                                     "host-read-pre-spawn.json"})
+            if self._lossless_capture is not None:
+                allowed_now.add(losslesscapture.PRE)
             planted = sorted(set(os.listdir(run_root)) - allowed_now)
             if planted:
                 qdir = os.path.join(run_root, "quarantine-planted")
@@ -739,7 +756,13 @@ class _BaseAdapter:
                 return result
             self._tool_trace = self._extract_tool_trace(outcome.stdout)
             try:
-                events = self.parse_events(outcome.stdout)
+                if self._lossless_capture is not None and self.name == "codex-cli":
+                    events = losslesscapture.codex_events(outcome.stdout)
+                    if not events:
+                        raise ValueError("lossless stream has no host-assigned response")
+                    self._events_source = "codex-exec-json"
+                else:
+                    events = self.parse_events(outcome.stdout)
             except ValueError as exc:
                 result = HostRunResult(
                     "invalid", f"malformed structured output: {exc}")
@@ -831,6 +854,17 @@ class _BaseAdapter:
             obs = self._emit_host_observation(fx)
             if obs is not None:
                 artifacts[obs[0]] = obs[1]
+            if self._lossless_capture is not None:
+                for name in ("run-intent.json", "process-started.json", losslesscapture.PRE):
+                    data = _read_custody_file(os.path.join(run_root, name))
+                    if data is None:
+                        raise framework.AdapterError("lossless pre-spawn custody missing")
+                    artifacts[name] = data
+                try:
+                    losslesscapture.finish(self._lossless_capture, repo, before, after,
+                                           artifacts, fields, ev_objs)
+                except (losslesscapture.CaptureInvalid, reposnapshot.SnapshotInvalid) as exc:
+                    raise framework.AdapterError(str(exc)) from exc
             artifacts["derived-transform.json"] = json.dumps(
                 derived_meta, indent=1).encode()
             bundlelib.write_bundle(

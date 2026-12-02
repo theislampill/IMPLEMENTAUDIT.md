@@ -131,6 +131,38 @@ class HistoricalInputCases(unittest.TestCase):
                     H.input_bytes(name)
             self.assertEqual(path.read_bytes(), changed)
 
+    def test_validator_preimages_refuse_current_pins_and_changed_specimens(self):
+        # These exact historical inputs are separate from the repaired current
+        # validators. Neither a current pin nor same-size specimen corruption
+        # may be accepted as a historical source selection.
+        expected_inputs = {
+            "skills/implementaudit/scripts/validate-phase.sh":
+                (45816, "07b2e04ba9aefffc572ac9cf60ecddf88654a26590aaa045dadf464da7bc7dab", 0o755),
+            "skills/implementaudit/scripts/check-closure-surface.sh":
+                (94842, "ba994fed1fb6c5d4688627bd31a577e7ce6fec5f6214fa3cc1093c9b70337ed7", 0o644),
+        }
+        for name, (size, expected, mode) in expected_inputs.items():
+            with self.subTest(path=name):
+                old = H.selected_input_bytes(name, expected)
+                self.assertEqual((len(old), hashlib.sha256(old).hexdigest()), (size, expected))
+                self.assertEqual(H.input_mode(name), mode)
+                current = (ROOT / name).read_bytes()
+                self.assertNotEqual(old, current)
+                with self.assertRaisesRegex(ValueError, "selected source pin"):
+                    H.selected_input_bytes(name, hashlib.sha256(current).hexdigest())
+                with tempfile.TemporaryDirectory() as temporary:
+                    collection = Path(temporary)
+                    path = collection / H.SUPPLEMENTAL[name]["specimen"]
+                    path.parent.mkdir(parents=True)
+                    changed = old[:-1] + b"X"
+                    self.assertNotEqual(changed, old)
+                    path.write_bytes(changed)
+                    with mock.patch.object(H, "COLLECTION", collection):
+                        with self.assertRaisesRegex(ValueError, "historical specimen changed"):
+                            H.selected_input_bytes(name, expected)
+                    self.assertEqual(path.read_bytes(), changed)
+                self.assertEqual((ROOT / name).read_bytes(), current)
+
     def test_physical_finite_engine_uses_current_code_and_exact_old_dependency(self):
         self.assertEqual(H.Q.ROOT, H.ENGINE_ROOT)
         self.assertEqual(H.Q.LOADED_DRIVER_PATH, H.ENGINE_ROOT / H.ENGINE_NAMES[0])
@@ -191,6 +223,7 @@ class ChangedCurrentInputCases(unittest.TestCase):
             A.ACTION_SELECTION_PROFILE: ("action-selection", "SourceCases"),
             A.INTERNAL_ROUTING_PROFILE: ("internal-routing", "AdmissionCases"),
             A.AUDIT_OBJECT_CONTRACT_PROFILE: ("audit-object-contract", "AdmissionCases"),
+            A.RESPEC_PROFILE: ("respec-impact-set", "AdmissionCases"),
             A.MARKER_PROFILE: ("finite-batch", "MarkerAdmissionCases"),
             A.TERMINAL_PROFILE: ("recursive", "TerminalAdmission"),
             A.AUTHORIZATION_PROFILE: ("planning", "AuthorizationAdmission"),

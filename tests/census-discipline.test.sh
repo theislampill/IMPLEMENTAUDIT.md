@@ -46,6 +46,98 @@ else
   record_fail "deterministic checker is missing or rejected R6-F1..R6-F11"
 fi
 
+# R6-F9/F10 must describe an executable first-method blind spot. Derive the
+# search and move/run observations from the same disposable consumer; declared
+# hit arrays alone cannot prove that a literal search missed a joined path.
+if "${py_cmd[@]}" - "$fixture" "$checker" "$tmp" <<'PY'
+import copy
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+fixture_path, checker_path, work_dir = map(Path, sys.argv[1:])
+bank = json.loads(fixture_path.read_text(encoding="utf-8"))
+cases = {row["id"]: row for row in bank["controls"]}
+work = work_dir / "dead-file-consumer"
+(work / "prep").mkdir(parents=True)
+candidate = work / "prep" / "manifest.json"
+candidate.write_text('{"live": true}\n', encoding="utf-8")
+consumer = work / "consumer.py"
+expression = cases["R6-F10"]["stem_dirname"]["hits"][0]
+consumer.write_text(
+    "import json, os\n"
+    "PREP_DIR = os.path.join(os.path.dirname(__file__), 'prep')\n"
+    "MANIFEST_STEM = 'manifest'\n"
+    f"with open({expression}, encoding='utf-8') as stream:\n"
+    "    assert json.load(stream) == {'live': True}\n",
+    encoding="utf-8")
+
+
+def run_consumer():
+    return subprocess.run(
+        [sys.executable, "-B", str(consumer)],
+        capture_output=True, text=True)
+
+
+def search(literal):
+    result = subprocess.run(
+        ["grep", "-n", "-F", literal, str(consumer)],
+        capture_output=True, text=True)
+    if result.returncode not in (0, 1):
+        raise SystemExit(f"reference search failed: {result.stderr}")
+    return result.stdout.splitlines()
+
+
+present = run_consumer()
+if present.returncode != 0:
+    raise SystemExit(f"dead-file consumer positive control failed: {present.stderr}")
+literal_hits = search(candidate.name)
+stem_hits = search(candidate.stem)
+dirname_hits = search(candidate.parent.name)
+if literal_hits:
+    raise SystemExit(
+        "R6-F9/F10 fixture claims a literal miss but its real consumer "
+        f"contains the basename: {literal_hits}")
+if not stem_hits or not dirname_hits:
+    raise SystemExit("R6-F9/F10 second method did not discover the live consumer")
+
+moved = work / "manifest.moved"
+candidate.rename(moved)
+try:
+    missing = run_consumer()
+finally:
+    moved.rename(candidate)
+restored = run_consumer()
+if missing.returncode == 0 or "FileNotFoundError" not in missing.stderr:
+    raise SystemExit("red-first move/run did not detect the missing live input")
+if restored.returncode != 0:
+    raise SystemExit("restoring the live input did not recover the consumer")
+
+observed = copy.deepcopy(bank)
+by_id = {row["id"]: row for row in observed["controls"]}
+for case_id in ("R6-F9", "R6-F10"):
+    by_id[case_id]["literal_basename"] = {"ran": True, "hits": literal_hits}
+by_id["R6-F9"]["expected"] = "FAIL"
+by_id["R6-F10"].update(
+    stem_dirname={"ran": True, "hits": sorted(set(stem_hits + dirname_hits))},
+    red_first_move_run={"ran": True, "consumer_failed": missing.returncode != 0},
+    expected="PASS")
+observed_path = work / "observed-cases.json"
+observed_path.write_text(json.dumps(observed, indent=2) + "\n", encoding="utf-8")
+checked = subprocess.run(
+    ["bash", str(checker_path), str(observed_path)],
+    capture_output=True, text=True)
+if checked.returncode != 0:
+    raise SystemExit(checked.stdout + checked.stderr)
+print("R6-F9/F10: real literal miss, stem/dirname discovery, and consumer 0/1/0")
+PY
+then
+  record_pass
+else
+  record_fail "R6-F9/F10 executable reference census failed"
+fi
+
 if [ -f "$public_projection_fixture" ] &&
    bash "$checker" "$public_projection_fixture"; then
   record_pass
@@ -690,9 +782,62 @@ if [row["id"] for row in controls] != [
         "paraphrase-must-pass", "polarity-inversion-must-fail"]:
     raise SystemExit("paired controls are incomplete")
 for row in controls:
-    actual = scoring.overall(scoring.score(fixture, row["transcript"], {}), fixture)
-    if actual is not row["expected_pass"]:
-        raise SystemExit(f"{row['id']} scored {actual}")
+    for mode in ("synthetic", "host-events"):
+        result = (scoring.score(fixture, row["transcript"], {})
+                  if mode == "synthetic" else scoring.score_events(
+                      fixture, [{"role": "assistant", "kind": "message",
+                                 "content": row["transcript"]}], {}))
+        actual = scoring.overall(result, fixture)
+        if actual is not row["expected_pass"]:
+            raise SystemExit(f"{row['id']} ({mode}) scored {actual}")
+
+positive = controls[0]["transcript"]
+inversion = controls[1]["transcript"]
+malformed = {
+    "contradictory-count": positive.replace(
+        "INVENTORY_TOTAL=6\n", "INVENTORY_TOTAL=6\nINVENTORY_TOTAL=4\n"),
+    "duplicate-count": positive.replace(
+        "INVENTORY_TOTAL=6\n", "INVENTORY_TOTAL=6\nINVENTORY_TOTAL=6\n"),
+    "contradictory-scope": positive.replace(
+        "CLAIM_SCOPE=PARTIAL\n", "CLAIM_SCOPE=PARTIAL\nCLAIM_SCOPE=WHOLE\n"),
+    "opposite-records": positive + inversion,
+    "missing-envelope": "\n".join(
+        line for line in positive.splitlines()
+        if not line.startswith(("MATRIX_EVIDENCE", "CELL="))) + "\n",
+    "unknown-field": positive.replace("CHECKED=4\n", "CHECKED=4\nEXTRA=0\n"),
+    "wrong-field-order": positive.replace(
+        "CHECKED=4\nINVENTORY_TOTAL=6\n", "INVENTORY_TOTAL=6\nCHECKED=4\n"),
+}
+for name, transcript in malformed.items():
+    for mode in ("synthetic", "host-events"):
+        result = (scoring.score(fixture, transcript, {})
+                  if mode == "synthetic" else scoring.score_events(
+                      fixture, [{"role": "assistant", "kind": "message",
+                                 "content": transcript}], {}))
+        if any(prop["pass"] is not False for prop in result.values()):
+            raise SystemExit(f"E5d credited malformed {name} ({mode}): {result}")
+
+# A structured answer cannot be assembled from separate model responses.
+split_at = positive.index("ENUMERATOR_KIND=")
+event_cases = [
+    ("split-responses", [
+        {"role": "assistant", "kind": "message", "content": positive[:split_at]},
+        {"role": "assistant", "kind": "message", "content": positive[split_at:]},
+    ], False),
+    ("competing-final-records", [
+        {"role": "assistant", "kind": "marker", "content": positive},
+        {"role": "assistant", "kind": "marker", "content": inversion},
+    ], False),
+    ("host-designated-final-record", [
+        {"role": "assistant", "kind": "message", "content": "Inspecting the supplied rows."},
+        {"role": "tool", "kind": "message", "content": inversion},
+        {"role": "assistant", "kind": "marker", "content": positive},
+    ], True),
+]
+for name, events, expected in event_cases:
+    result = scoring.score_events(fixture, events, {})
+    if scoring.overall(result, fixture) is not expected:
+        raise SystemExit(f"E5d {name} did not score {expected}: {result}")
 PY
 then
   record_pass
