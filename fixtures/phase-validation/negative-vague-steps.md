@@ -39,7 +39,7 @@ Out of scope: tests/ — unchanged.
 
 ## Mandatory commands
 
-- npm test — property: behavioral; scope: full suite; expected: exit 0
+- npm test — property: behavioral; acceptance: non-textual; scope: full suite; expected: exit 0
 
 ## Evidence required
 

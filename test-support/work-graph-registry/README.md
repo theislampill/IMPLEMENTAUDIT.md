@@ -21,6 +21,16 @@ finite profile pins are unchanged. Current-input controls cover MINI_AUDIT,
 RESPEC and AUDIT_OBJECT_CONTRACT substitutions and require refusal before
 runtime, dispatch or receipt issuance; acquisition never repairs the subject.
 
+The supplemental `original117-qualification/` specimens retain the exact
+`cbb616cc` lean-discipline wrapper, semantic-preservation test script and
+mini-audit phase after their current acceptance inputs changed. The existing
+finite pins, original117 manifest and acquisition code are unchanged. The
+shared construction helper also supplies these retained defaults to five
+unpinned data slots: bootstrap budget and audit-object routing use the test
+script; plan quality, read-only plans and fanout use the phase. Those data
+slots remain variable during acquisition. Explicit controls reject current
+pins and same-size specimen corruption without repairing the supplied input.
+
 The tests use three explicit subjects:
 
 - Current finite driver/compiler/helper, copied into an actual private engine,

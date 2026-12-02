@@ -118,6 +118,8 @@ exercised. Authorization is NOT an evidence property; it stays a
 separate gate. Newly authored rows also declare `coverage: full|partial` and a
 capture file. Mandatory commands require `coverage: full`; partial evidence is
 diagnostic only and records both `range:` and `omission:`.
+Behavioral rows declare `acceptance: free-text|non-textual`; free-text rows
+also require the three control fields in the textual example below.
 
 New external-state rows use the canonical prefixes `external-kind`,
 `external-mutation-record`, `artifact-identity`, `collision-receipt`, and

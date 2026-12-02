@@ -46,6 +46,18 @@ SUPPLEMENTAL = {
         "specimen": "original117-completion/work-graph-completion.py", "bytes": 27353,
         "sha256": "1a73009c7085c66797d9310258b2b1d723f304a0034cbc6a7ce16e1c97283b92", "mode": 0o644,
     },
+    "tests/lean-discipline.test.sh": {
+        "specimen": "original117-qualification/tests/lean-discipline.test.sh", "bytes": 9724,
+        "sha256": "bef7d7bda08172f7a8aa709db10003a8709d9448bf552bf8b2fba157c1a30b3c", "mode": 0o644,
+    },
+    "fixtures/semantic-preservation/test-cases.sh": {
+        "specimen": "original117-qualification/fixtures/semantic-preservation/test-cases.sh", "bytes": 3388,
+        "sha256": "d1e398c230f2762c10580409d4ffb6a47ce64075dff6b641ea1d322b769c7194", "mode": 0o644,
+    },
+    "fixtures/e2e-mini-audit-loop/phase-1.md": {
+        "specimen": "original117-qualification/fixtures/e2e-mini-audit-loop/phase-1.md", "bytes": 5194,
+        "sha256": "44a48a1a22e8bb7a783aa0b4c3608e2d75afe4ad4d74ac720931f759b7cde06b", "mode": 0o644,
+    },
 }
 # The original105 source tuple selected this exact runner before the default
 # carrier descriptor repair. It remains separate from both original117 and

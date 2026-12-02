@@ -41,7 +41,7 @@ Out of scope: published API docs — regenerated separately.
 
 ## Mandatory commands
 
-- npm run build — property: behavioral; scope: compile after rename; expected: exit 0
+- npm run build — property: behavioral; acceptance: non-textual; scope: compile after rename; expected: exit 0
 
 ## Evidence required
 

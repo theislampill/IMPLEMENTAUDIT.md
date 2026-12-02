@@ -167,9 +167,9 @@ err() {
   errors=$((errors + 1))
 }
 
-# ---------------------------------------------------------------------------
-# Marker checks (required transcript anchors)
-# ---------------------------------------------------------------------------
+
+
+
 for marker in \
   IMPLEMENTAUDIT_PHASE_START \
   IMPLEMENTAUDIT_PHASE_VERIFY \
@@ -180,9 +180,9 @@ do
   grep -q "$marker" "$phase_file" || err "missing marker: $marker"
 done
 
-# ---------------------------------------------------------------------------
-# Inline field checks (must appear in the IMPLEMENTAUDIT_PHASE_START block)
-# ---------------------------------------------------------------------------
+
+
+
 for field in \
   "Run root:" \
   "Baseline ref:" \
@@ -193,12 +193,12 @@ do
   grep -qi "^${field}" "$phase_file" || err "missing field: $field"
 done
 
-# Depends on phases must be present (even if value is "none")
+
 grep -qi "^Depends on phases:" "$phase_file" || err "missing field: Depends on phases"
 
-# ---------------------------------------------------------------------------
-# Section checks (## headings)
-# ---------------------------------------------------------------------------
+
+
+
 for section in \
   "Work" \
   "Current state excerpts" \
@@ -211,15 +211,15 @@ do
   grep -qi "^## .*${section}" "$phase_file" || err "missing section: ## ${section}"
 done
 
-# Rollback / defer path section
+
 grep -qi "^## Rollback" "$phase_file" || err "missing section: ## Rollback / defer path"
 
-# Graphify / ActiveGraph / Markdown fallback status
+
 grep -qi "Markdown fallback:" "$phase_file" || err "missing literal field \`Markdown fallback:\` (any value) - see the sidecar status block in templates/phase-goal.txt"
 
-# ---------------------------------------------------------------------------
-# Python checks: non-placeholder content validation
-# ---------------------------------------------------------------------------
+
+
+
 if command -v python >/dev/null 2>&1; then
   py_cmd=(python)
 elif command -v python3 >/dev/null 2>&1; then
@@ -297,7 +297,7 @@ if change_class in {"irreversible-external", "unknown"} and re.search(
     die("irreversible-external keeps full ceremony per unit")
 PY
 
-  # Check: acceptance criteria section has at least 1 non-placeholder item
+
   "${py_cmd[@]}" - "$phase_file" <<'PY' || python_errors=$((python_errors + 1))
 import re, sys
 from pathlib import Path
@@ -332,8 +332,8 @@ PY
   [ "$python_errors" -eq 0 ] || err "## Acceptance criteria needs at least one non-placeholder list item (- [ ] ...)"
   python_errors=0
 
-  # Check: mandatory commands section has at least 1 non-placeholder item and
-  # each command item states an expected success shape.
+
+
   "${py_cmd[@]}" - "$phase_file" <<'PY' || python_errors=$((python_errors + 1))
 import re, sys
 from pathlib import Path
@@ -345,7 +345,7 @@ PLACEHOLDER = re.compile(
 
 lines = Path(sys.argv[1]).read_text(encoding="utf-8", errors="replace").splitlines()
 SHARED_FIELD_NAMES = {
-    "claim", "coverage", "capture", "range", "omission",
+    "claim", "coverage", "capture", "range", "omission", "acceptance",
     "population_definition", "population_size", "examined_count",
     "enumeration_source",
 }
@@ -430,11 +430,11 @@ if not items:
 if missing_expected:
     die('## Mandatory commands items must include expected success shape; missing: ' + '; '.join(missing_expected[:3]))
 
-# Evidence property tags (#3): every command declares which property class
-# it exercises (structural / behavioral / provenance). Newly authored specs
-# (any tagged item present) REQUIRE tags on every item; a fully untagged
-# spec is treated as legacy and warned, not failed. Authorization is not an
-# evidence property and is not accepted as one.
+# Any tagged item requires all property tags; wholly untagged legacy specs warn.
+
+
+
+
 TAG = re.compile(r"property:\s*(structural|behavioral|provenance)\b",
                  re.IGNORECASE)
 # \b-anchored: a PREFIX of a valid class ("structurally", "behavioralish")
@@ -448,9 +448,9 @@ if badly:
 if tagged and len(tagged) != len(items):
     untagged = [i for i in items if not TAG.search(i)]
     die('## Mandatory commands mixes tagged and untagged items — every command in a newly authored spec declares `property: structural|behavioral|provenance`; untagged: ' + '; '.join(untagged[:3]))
-# A property tag without a scope is the mis-scoped-validator hazard the
-# tag exists to prevent: the class says WHAT KIND of evidence, the scope
-# says what the check actually tests (and implicitly what it does not).
+
+
+
 noscope = [i for i in tagged
            if not re.search(r"scope:\s*\S", i, re.IGNORECASE)]
 if noscope:
@@ -461,8 +461,8 @@ if not tagged:
         "`property:` evidence tags (structural / behavioral / provenance); "
         "newly authored specs must tag every command\n")
 
-# Lossless verification capture (#74). Parse mandatory-command rows with the
-# same field grammar used below for claim-capable evidence rows.
+
+
 mandatory_rows = [(item, shared_fields(item)) for item in items]
 covered = [(item, fields) for item, fields in mandatory_rows
            if "coverage" in fields]
@@ -591,10 +591,10 @@ for item, fields in covered:
     if value == "partial":
         die('mandatory commands require `coverage: full`; partial capture is diagnostic only: ' + item)
 
-# Census discipline (#79) shares the parser and coverage diagnostics above.
-# A complete claim needs both a faithful capture and a reconciled mechanical
-# denominator. An honest M-of-N sample may carry the same full field group
-# without being promoted to a whole-population claim.
+
+
+
+
 CENSUS_FIELDS = (
     "population_definition", "population_size", "examined_count",
     "enumeration_source",
@@ -707,25 +707,18 @@ for item in section_items("Evidence required"):
         die("census `enumeration_source:` must name a mechanical command or "
             "explicit list")
 
-ACCEPTANCE = re.compile(r"acceptance:\s*(free-text|non-textual)\b",
-                        re.I)
-BAD_ACCEPTANCE = re.compile(
-    r"acceptance:\s*(?!(?:free-text|non-textual)\b)\S+", re.I)
-behavioral = [i for i in tagged
-              if TAG.search(i).group(1).casefold() == "behavioral"]
-bad_acceptance = [i for i in behavioral if BAD_ACCEPTANCE.search(i)]
-if bad_acceptance:
-    die('bad `acceptance:`: ' + '; '.join(bad_acceptance[:3]))
-declared_acceptance = [i for i in behavioral if ACCEPTANCE.search(i)]
-if declared_acceptance and len(declared_acceptance) != len(behavioral):
-    missing = [i for i in behavioral if not ACCEPTANCE.search(i)]
-    die('missing `acceptance:`: ' + '; '.join(missing[:3]))
-if behavioral and not declared_acceptance:
-    sys.stderr.write(
-        "validate-phase: WARNING legacy acceptance bank\n")
-
-free_text = [i for i in declared_acceptance
-             if ACCEPTANCE.search(i).group(1).casefold() == "free-text"]
+free_text = []
+for item, fields in mandatory_rows:
+    tag = TAG.search(item)
+    if not tag or tag.group(1).casefold() != "behavioral":
+        continue
+    acceptance = fields.get("acceptance", "").casefold()
+    if not acceptance:
+        die('missing `acceptance:`: ' + item)
+    if acceptance not in {"free-text", "non-textual"}:
+        die('bad `acceptance:`: ' + item)
+    if acceptance == "free-text":
+        free_text.append(item)
 required_control_fields = (
     "paraphrase_control",
     "inversion_control",
@@ -749,10 +742,10 @@ PY
   [ "$python_errors" -eq 0 ] || err "## Mandatory commands needs non-placeholder list items with expected success shape"
   python_errors=0
 
-  # Check (#50): executor reconstructibility — vague language always fails;
-  # ordered implementation steps with per-step verification, scope boundaries,
-  # and plan-specific STOP conditions are required on newly authored specs;
-  # specs without an Implementation steps section pass as legacy with warning.
+
+
+
+
   "${py_cmd[@]}" - "$phase_file" <<'PY' || python_errors=$((python_errors + 1))
 import re, sys
 from pathlib import Path
@@ -869,7 +862,7 @@ PY
   [ "$python_errors" -eq 0 ] || err "reconstructibility checks failed: ordered steps / scope boundaries / plan-specific STOP conditions (see --explain)"
   python_errors=0
 
-  # Check: current-state excerpts section has at least one non-placeholder item.
+
   "${py_cmd[@]}" - "$phase_file" <<'PY' || python_errors=$((python_errors + 1))
 import re, sys
 from pathlib import Path
@@ -903,7 +896,7 @@ PY
   [ "$python_errors" -eq 0 ] || err "## Current state excerpts needs at least one non-placeholder list item"
   python_errors=0
 
-  # Check: evidence required section has at least 1 non-placeholder item
+
   "${py_cmd[@]}" - "$phase_file" <<'PY' || python_errors=$((python_errors + 1))
 import re, sys
 from pathlib import Path
@@ -937,7 +930,7 @@ PY
   [ "$python_errors" -eq 0 ] || err "## Evidence required needs at least one non-placeholder list item (- <evidence>)"
   python_errors=0
 
-  # Check: maintenance notes section has at least one non-placeholder item.
+
   "${py_cmd[@]}" - "$phase_file" <<'PY' || python_errors=$((python_errors + 1))
 import re, sys
 from pathlib import Path
@@ -971,9 +964,9 @@ PY
   [ "$python_errors" -eq 0 ] || err "## Maintenance notes needs at least one non-placeholder list item"
 fi
 
-# ---------------------------------------------------------------------------
-# Final verdict
-# ---------------------------------------------------------------------------
+
+
+
 if (( errors > 0 )); then
   printf 'validate-phase: %d error(s); see templates/phase-goal.txt in the skill directory for the canonical filled shape\n' "$errors" >&2
   exit 1
