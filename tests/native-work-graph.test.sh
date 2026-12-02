@@ -20,3 +20,4 @@ else py_cmd=(py -3); fi
 "${py_cmd[@]}" tests/work-graph-pending-settlement-cases.py
 "${py_cmd[@]}" tests/work-graph-process-delivery-cases.py
 "${py_cmd[@]}" tests/work-graph-completion-transition-cases.py
+"${py_cmd[@]}" tests/native-join-completion-cases.py

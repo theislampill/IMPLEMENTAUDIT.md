@@ -807,3 +807,15 @@ limit. It cannot determine why an author edited packaged text.
 - Guard and transition: a newly observed `INTERRUPTION` fences older issued results for that subject in the same campaign, root and original scope after source, compiler and journal readback close. The live consumer retains the fence across later events. An outstanding independent result can still be accepted through its original issuance. A newly recomputed issuance has its own graph and event identity.
 - Failure and recovery: invalid source readback cannot establish a fence. A fenced result cannot change the journal. Pending custody continues to hold the subject and cannot be released by the interruption. No interruption history unavailable to this consumer is inferred. A new consumer cannot adopt in-memory issuances from a predecessor. Dead stale issuances retain the existing bounded lifetime of the portable consumer.
 - Control: the interruption tests in [`work-graph-completion-cases.py`](tests/work-graph-completion-cases.py) exercise the affected and unaffected subjects, later event replacement, original scope and pending custody. Host L4 actuation and C5 source-tuple integration remain separate. The current hosted loader's held source tuple and frozen historical tuples still pin their selected prior completion bytes.
+
+### DG16 native archive JOIN
+
+The [reader](scripts/native-join-completion.py) owns one cohort in one
+operator process. Native continuity and the selected worker set guard
+dispatch. A terminal return, its acceptance, the whole JOIN and the
+read-back scratch manifest are separate transitions. Missing members leave
+the original frontier intact. Duplicate, stale and foreign records cannot
+advance it. Interrupted attempts retain their evidence. The operator must
+never reconstruct live custody from those files or reissue a consumed run.
+[Offline controls](tests/native-join-completion-cases.py) use a constructed
+graph. Native campaign evidence belongs to issue #209.
