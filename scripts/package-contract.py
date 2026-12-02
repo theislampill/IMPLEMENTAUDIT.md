@@ -138,21 +138,28 @@ R003A_BUDGETS = {
     for role, budget in R0039_BUDGETS.items()
 }
 EXPECTED_BUDGET_REVISION = {
-    "revision": 4,
+    "revision": 6,
     "applicability": "prospective",
     "owner": "PR255_COMPOSITE",
-    "supersedes_revision": 3,
+    "supersedes_revision": 5,
     "owner_approval": {
-        "path": "package/budgets/pr255-v4-owner-approval.md",
-        "sha256": "e4af32dc219e8c041d62170b960cdb465f0cdfebdb7e414d0f45b7726cc31488"
+        "path": "package/budgets/pr255-v6-owner-approval.md",
+        "sha256": "473e69644d4ff99d125c9569971c87cc8c90d0510a6991eed35ef00bf7e80b86"
     }
 }
 PR255_V4_BUDGETS = {
     role: {**budget, "cap_bytes": 589824, "owner": "PR255_COMPOSITE"}
     for role, budget in R003A_BUDGETS.items()
 }
-# Revision 5's bounded exception remains in its historical approval record.
-EXPECTED_BUDGETS = PR255_V4_BUDGETS
+# The canonical reserve exception was specific to revision 5.
+PR255_V5_BUDGETS = {
+    **PR255_V4_BUDGETS,
+    "canonical_plugin": {**PR255_V4_BUDGETS["canonical_plugin"], "reserve_bytes": 1240},
+}
+EXPECTED_BUDGETS = {
+    role: {**budget, "cap_bytes": 655360}
+    for role, budget in PR255_V4_BUDGETS.items()
+}
 TEXT_SUFFIXES = {".md", ".txt", ".sh", ".json", ".yaml", ".yml"}
 INVENTORY_NAME = "IMPLEMENTAUDIT_INVENTORY.json"
 PACKAGE_NAME = "IMPLEMENTAUDIT_PACKAGE.json"
@@ -256,7 +263,8 @@ def validate_contract(root: Path) -> dict[str, Any]:
         "budget_revision", contract.get("budget_revision"), EXPECTED_BUDGET_REVISION
     )
     require_equal("budget_history", contract.get("budget_history"),
-                  {"1": HISTORICAL_BUDGETS, "2": R0039_BUDGETS, "3": R003A_BUDGETS})
+                  {"1": HISTORICAL_BUDGETS, "2": R0039_BUDGETS, "3": R003A_BUDGETS,
+                   "4": PR255_V4_BUDGETS, "5": PR255_V5_BUDGETS})
     require_equal("budgets", contract.get("budgets"), EXPECTED_BUDGETS)
     require_equal(
         "generic_activegraph_dependency",

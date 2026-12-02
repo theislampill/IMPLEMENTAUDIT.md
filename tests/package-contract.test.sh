@@ -234,7 +234,7 @@ if mutation == "missing-reserve":
 elif mutation == "reduced-reserve":
     data["budgets"]["canonical_plugin"]["reserve_bytes"] = 1999
 elif mutation == "unapproved-revision":
-    data.setdefault("budget_revision", {})["revision"] = 6
+    data.setdefault("budget_revision", {})["revision"] = 7
 elif mutation == "missing-revision":
     data.pop("budget_revision", None)
 elif mutation == "substituted-approval":
@@ -248,7 +248,7 @@ elif mutation == "changed-second-history":
 elif mutation == "changed-third-history":
     data["budget_history"]["3"]["canonical_plugin"]["cap_bytes"] = 589824
 elif mutation == "unexpected-current-as-history":
-    data["budget_history"]["4"] = data["budgets"]
+    data["budget_history"]["6"] = data["budgets"]
 elif mutation == "historical-v5":
     data["budget_revision"] = {
         "revision": 5, "applicability": "prospective", "owner": "PR255_COMPOSITE",
@@ -290,12 +290,12 @@ expect_budget_reject canonical_plugin not-an-integer "artifact byte size is not 
 expect_budget_reject standalone_compatibility -1 "artifact byte size must be non-negative"
 
 for role in canonical_plugin standalone_compatibility; do
-  # The active revision 4 retains the same mandatory reserve for both roles.
-  limit=587824
+  # The active revision 6 retains the same mandatory reserve for both roles.
+  limit=653360
   bash "$checker" --check-budget-size "$role" "$limit"
   expect_budget_reject "$role" "$((limit + 1))" "required reserve"
-  expect_budget_reject "$role" 589824 "required reserve"
-  expect_budget_reject "$role" 589825 "exceeds reviewed cap"
+  expect_budget_reject "$role" 655360 "required reserve"
+  expect_budget_reject "$role" 655361 "exceeds reviewed cap"
 done
 
 python - <<'PY'
@@ -344,6 +344,15 @@ if hashlib.sha256(Path("package/budgets/pr255-v4-owner-approval.md").read_bytes(
     raise SystemExit("revision 4 approval changed")
 if hashlib.sha256(Path("package/budgets/pr255-v5-owner-approval.md").read_bytes()).hexdigest() != "9cce88d8d9822c42fcaa485ffbb8a82cf9b53256c93ca926969448d3affc1538":
     raise SystemExit("historical revision 5 approval changed")
+for role in contract["budget_history"]["4"]:
+    prior = {"budgets": contract["budget_history"]["4"]}
+    owner.enforce_budget_size(prior, role, 587824)
+    try:
+        owner.enforce_budget_size(prior, role, 587825)
+    except owner.ContractError as error:
+        assert "required reserve" in str(error)
+    else:
+        raise SystemExit("historical revision 4 failure became a pass")
 historical_v5 = {"budgets": {
     **owner.PR255_V4_BUDGETS,
     "canonical_plugin": {**owner.PR255_V4_BUDGETS["canonical_plugin"], "reserve_bytes": 1240},

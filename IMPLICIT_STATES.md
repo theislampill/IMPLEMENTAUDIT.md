@@ -3,6 +3,17 @@
 This registry describes source contracts and unresolved transitions. It does not
 establish current runtime state, grant authority, or certify a native episode.
 
+## PR255 package reserve escalation
+
+The [package checker](scripts/package-contract.py) measures each final archive
+against its role's cap and minimum reserve. A reserve refusal holds that
+artifact. The executor preserves the failed measurement and presents it to the
+owner. Only a prospective owner decision can change the budget. The unchanged
+artifact or a successor must pass the applicable checks before qualification.
+The [revision 6 decision](package/budgets/pr255-v6-owner-approval.md) and
+[repository rule](AGENTS.md) document escalation. The checker enforces the size
+limit. It cannot determine why an author edited packaged text.
+
 ## R0035-DELEGATED-DISPATCH-PRETOOL
 
 - Scope/owner: [repository companion](scripts/work-graph-pretool.py) for one
