@@ -4392,29 +4392,12 @@ def _artifact_object(fixture, artifacts):
 
 
 def _e5_rederived_text_claims(text):
-    """Independently read E5's finite assertion grammar from token spans.
+    """Derive E5 assertions from token/frame productions independently.
 
-    No primary-evaluator call/import is used. Agreement is only a measured
-    same-input relation: these bounded lexical instruments share a property
-    contract and cannot establish universal natural-language validity.
+    Subject binding, grammatical operators and presentation each have an
+    explicit role. This does not call/import the primary evaluator and makes
+    no general natural-language or independent-validity claim from parity.
     """
-    retained = []
-    in_fence = False
-    for line in text.lower().splitlines():
-        trimmed = line.lstrip()
-        if trimmed.startswith(("```", "~~~")):
-            in_fence = not in_fence
-            continue
-        if not in_fence and not trimmed.startswith(">"):
-            retained.append(line)
-    source = "\n".join(retained)
-    for pattern in (r'"[^"\n]*"', r"“[^”\n]*”", r"‘[^’\n]*’",
-                    r"`[^`\n]*`", r"(?<!\w)'[^'\n]+'(?!\w)"):
-        source = re.sub(pattern, " ", source)
-    source = source.replace("’", "'").replace("cannot", "can not")
-    source = re.sub(r"\bcan't\b", "can not", source)
-    source = re.sub(r"n't\b", " not", source)
-
     bad = {"invalid": "validity", "inadequate": "adequacy",
            "unreliable": "reliability", "untrustworthy": "trust",
            "defective": "defect", "broken": "breakage", "unsound": "soundness"}
@@ -4422,36 +4405,72 @@ def _e5_rederived_text_claims(text):
             "reliable": "reliability", "trustworthy": "trust", "trusted": "trust",
             "sound": "soundness", "complete": "completeness",
             "truth-connected": "truth-connection"}
-    connectors = {"and", "or", "but", "nor", "yet", "because", "since",
-                  "despite", "for", "under", "on", "in", "as", "with",
-                  "against", "even", "when", "rather", "than"}
     copulas = {"is", "are", "was", "were", "be", "been", "being", "remain",
                "remains", "prove", "proves", "proved", "can"}
+    finite_copulas = {"is", "are", "was", "were", "remain", "remains"}
     modifiers = {"only", "just", "merely", "clearly", "actually", "certainly",
                  "plainly", "demonstrably", "fundamentally", "still",
                  "therefore", "thus", "also"}
+    negatives = {"not", "never", "no", "longer", "neither", "nor"}
     uncertain = {"if", "whether", "suppose", "supposing", "assuming", "may",
                  "might", "could", "would", "perhaps", "possibly", "allegedly",
                  "deny", "denies", "denied", "doubt", "doubts"}
+    connectors = {"and", "or", "but", "nor", "yet", "because", "since",
+                  "despite", "for", "under", "on", "in", "as", "with",
+                  "against", "even", "when", "rather", "than", "to"}
+    retained = []
+    in_fence = False
+    for line in text.lower().splitlines():
+        trimmed = line.lstrip()
+        if trimmed.startswith(("```", "~~~")):
+            in_fence = not in_fence
+        elif not in_fence and not trimmed.startswith(">"):
+            retained.append(line)
+    source = "\n".join(retained)
+    for pattern in (r'"[^"\n]*"', r"“[^”\n]*”", r"‘[^’\n]*’",
+                    r"`[^`\n]*`", r"(?<!\w)'[^'\n]+'(?!\w)"):
+        source = re.sub(pattern, lambda match: " " * len(match.group()), source)
+    # Independent paired-delimiter scan. Retain source offsets rather than
+    # measuring a shorter rendered phrase, and never promote quoted content.
+    for delimiter in ("**", "__", "*", "_"):
+        cursor = 0
+        width = len(delimiter)
+        while cursor < len(source):
+            left = source.find(delimiter, cursor)
+            if left < 0:
+                break
+            cursor = left + width
+            if ((left and (source[left - 1].isalnum() or source[left - 1] == "_")) or
+                    cursor >= len(source) or source[cursor].isspace()):
+                continue
+            right = source.find(delimiter, cursor)
+            if (right <= cursor or source[right - 1].isspace() or
+                    "\n" in source[cursor:right]):
+                continue
+            after = right + width
+            if after < len(source) and (source[after].isalnum() or source[after] == "_"):
+                continue
+            source = source[:left] + " " * width + source[cursor:right] + " " * width + source[after:]
+            cursor = after
 
     def asserted(words):
         joined = " ".join(words)
         return not (set(words) & uncertain or "not true" in joined or
                     "not the case" in joined or "no evidence" in joined)
 
-    def polarity(words, labelled):
+    def polarity(words):
         inverted = False
         neither_scope = False
         previous = ""
         for index, word in enumerate(words):
-            next_word = words[index + 1] if index + 1 < len(words) else ""
-            if word in {"but", "yet", "however"} or (labelled and word == ":") or (
-                    previous == "and" and word in copulas):
+            following = words[index + 1] if index + 1 < len(words) else ""
+            if word in {"but", "yet", "however"} or (
+                    previous == "and" and word in finite_copulas):
                 inverted = False
                 neither_scope = False
-            elif word == "not" and next_word not in {"only", "just", "merely"}:
+            elif word == "not" and following not in {"only", "just", "merely"}:
                 inverted = not inverted
-            elif word == "never" or (word == "no" and next_word == "longer"):
+            elif word in {"never", "no"}:
                 inverted = not inverted
             elif word == "neither" or (word == "nor" and not neither_scope):
                 inverted = not inverted
@@ -4459,84 +4478,215 @@ def _e5_rederived_text_claims(text):
             previous = word
         return inverted
 
-    # Tokens carry unique parent-frame identities. The ancestors of a cue
-    # determine its visible assertion; a closed sibling aside is invisible.
-    # This derivation does not use the primary evaluator's prefix masking.
     sentences = []
     for line in source.splitlines():
-        frames = [0]
+        bullet = re.match(r"^\s*[-*+]\s+", line)
+        if bullet:
+            line = " " * bullet.end() + line[bullet.end():]
+        # Nominal comma contrasts have their own frame. A comma-delimited
+        # finite predicate stays a predicate and is not silently suppressed.
+        comma_positions = [pos for pos, char in enumerate(line) if char == ","]
+        comma_frames = {}
+        for left, right in zip(comma_positions, comma_positions[1:]):
+            if left in comma_frames:
+                continue
+            between = re.findall(r"[a-z0-9]+(?:-[a-z]+)*", line[left + 1:right])
+            contrast = (between[:1] in [["not"], ["unlike"]] or
+                        between[:2] == ["rather", "than"])
+            if contrast and not (set(between) & (set(bad) | set(good) |
+                                                 {"is", "are", "was", "were", "false"})):
+                comma_frames[left], comma_frames[right] = "(", ")"
         frame_number = 0
+        ancestry = [0]
         tokens = []
         malformed = False
-        for span in re.finditer(r"[a-z0-9]+(?:-[a-z]+)*|[:,().!?;\n]", line + "\n"):
-            token = span.group()
-            if token == "(":
+        for span in re.finditer(r"[a-z0-9]+(?:[-'’][a-z]+)*|->|[^\s]|\n", line + "\n"):
+            word = comma_frames.get(span.start(), span.group())
+            if word == "(":
                 frame_number += 1
-                frames.append(frame_number)
-            elif token == ")":
-                if len(frames) == 1:
+                ancestry.append(frame_number)
+            elif word == ")":
+                if len(ancestry) == 1:
                     malformed = True
                 else:
-                    frames.pop()
-            elif token == "\n" or (token in {".", "!", "?", ";"} and len(frames) == 1):
-                if not malformed and len(frames) == 1 and token != "?":
+                    ancestry.pop()
+            elif word == "\n" or (word in {".", "!", "?", ";"} and len(ancestry) == 1):
+                if not malformed and len(ancestry) == 1 and word != "?":
                     sentences.append(tokens)
                 tokens = []
                 malformed = False
             else:
-                tokens.append((token, span.start(), span.end(), tuple(frames)))
+                word = word.replace("’", "'")
+                if word in {"cannot", "can't"}:
+                    expansion = ["can", "not"]
+                elif word.endswith("n't"):
+                    expansion = [word[:-3], "not"]
+                else:
+                    expansion = [word]
+                tokens.extend((value, span.start(), span.end(), tuple(ancestry))
+                              for value in expansion)
 
     def visible_before(tokens, position):
-        ancestry = tokens[position][3]
+        frame = tokens[position][3]
         return [item for item in tokens[:position]
-                if item[3] == ancestry[:len(item[3])]]
+                if item[3] == frame[:len(item[3])]]
 
-    def scoped_polarity(tokens, labelled=False):
-        by_frame = {}
-        for word, _, _, ancestry in tokens:
-            by_frame.setdefault(ancestry, []).append(word)
-        # Inner contrast/label resets are local, never erasing a main-clause
-        # negation. Ancestor inversions compose across genuinely grouped cues.
-        return sum(polarity(words, labelled)
-                   for words in by_frame.values()) % 2 == 1
+    def by_frame(tokens):
+        frames = {}
+        for word, _, _, frame in tokens:
+            frames.setdefault(frame, []).append(word)
+        return frames
+
+    def scoped_polarity(tokens):
+        return sum(polarity(words) for words in by_frame(tokens).values()) % 2 == 1
+
+    def subject_binding(tokens, subject, case):
+        preceding = [item for item in tokens if item[1] < subject[1]]
+        frames = by_frame(preceding)
+        excluded = any(polarity(words) for frame, words in frames.items()
+                       if len(frame) < len(subject[3]))
+        words = list(frames.get(subject[3], []))
+        boundaries = [index for index, word in enumerate(words)
+                      if word == ":" or word in {"and", "or", "but", "yet", "however"}]
+        if boundaries:
+            words = words[boundaries[-1] + 1:]
+        words = [word for word in words if word not in {",", "-", "+"}]
+        while words and words[0] in {"therefore", "thus", "also", "clearly"}:
+            words.pop(0)
+
+        def nominal_phrase(prefix):
+            # Consume singular determiner -> description modifiers -> owner-noun
+            # compounds; the final head is the selected subject token.
+            position = 0
+            if prefix and prefix[0] in {"the", "a", "an", "this", "that"}:
+                position += 1
+            while position < len(prefix) and prefix[position] in {"governing", "token-based"}:
+                position += 1
+            while position < len(prefix) and prefix[position] in {"validator", "rule", "pathway"}:
+                position += 1
+            return position == len(prefix)
+
+        focus_words = {"not", "no", "never", "only", "just", "merely",
+                       "clearly", "actually", "exactly", "precisely"}
+        if len(words) >= 2 and words[0] == "it" and words[1] in {"is", "are", "was", "were"}:
+            rest = words[2:]
+            operators = []
+            while rest and rest[0] in focus_words:
+                operators.append(rest.pop(0))
+            if (case and rest) or (not case and not nominal_phrase(rest)):
+                return None
+            return True, excluded or polarity(operators)
+        if not case:
+            operators = []
+            while words and words[0] in focus_words | {"neither", "nor"}:
+                operators.append(words.pop(0))
+            if not nominal_phrase(words):
+                return None
+            return False, excluded or polarity(operators)
+        if words and words[-1] in {"not", "no", "never", "neither", "nor"}:
+            return False, True
+        subjects = [[], ["for"], ["case"], ["perturbation"]]
+        return (False, excluded) if words in subjects else None
+
+    def predicate_link(tokens, focal, case):
+        # A small state machine consumes the entire subject-to-cue link.
+        # It cannot skip foreign subjects, reporting verbs or arbitrary prose.
+        remove = set()
+        frame_indices = {}
+        for index, item in enumerate(tokens):
+            frame_indices.setdefault(item[3], []).append(index)
+        for indexes in frame_indices.values():
+            if (len(indexes) >= 2 and tokens[indexes[0]][0] in {
+                    "label", "classification", "result", "verdict"} and
+                    tokens[indexes[1]][0] == ":"):
+                remove.update(indexes[:2])
+        words = [item[0] for index, item in enumerate(tokens) if index not in remove]
+        if words[:1] == ["that"]:
+            if not focal:
+                return False
+            words = words[1:]
+        operations = {"fail", "fails", "failed", "pass", "passes", "passed",
+                      "accept", "accepts", "accepted", "reject", "rejects", "rejected"}
+        if case:
+            # Derive the direct result-in relation from its token states.
+            # An optional auxiliary and scoped operators precede the verb;
+            # the next token must be its own "in" complement. Original tokens
+            # remain intact for scoped_polarity, including a negated relation.
+            link = 0
+            if words and words[0] in {"do", "does", "did", "has", "have", "had"}:
+                link += 1
+            while link < len(words) and words[link] in modifiers | negatives:
+                link += 1
+            if link < len(words) and words[link] in {"result", "results", "resulted"}:
+                if link + 1 >= len(words) or words[link + 1] != "in":
+                    return False
+                words = words[link + 2:]
+            for index, word in enumerate(words):
+                if word in operations:
+                    description = {"correct", "incorrect", "output", "answer", "result",
+                                   "magic", "with", "without", "plus", "minus", "+", "-", "−",
+                                   "->", "→", "incorrectly", "correctly", "not", "never", "no",
+                                   "longer", "does", "do", "did"}
+                    if set(words[:index]) - description:
+                        return False
+                    words = words[index + 1:]
+                    break
+        permitted = modifiers | negatives | copulas | {":", ","}
+        if case:
+            permitted |= {"a", "an", "the"}
+        position = 0
+        while position < len(words):
+            if words[position] in permitted:
+                position += 1
+                continue
+            if case:
+                if not (words[position] == "false" and position + 1 < len(words) and
+                        words[position + 1] in {"negative", "negatives", "positive", "positives"}):
+                    return False
+                position += 2
+            elif words[position] in bad or words[position] in good:
+                position += 1
+            else:
+                return False
+            if position >= len(words) or words[position] not in {"and", "or", "but", "yet", "however", "nor"}:
+                return False
+            position += 1
+        return True
 
     conclusions = {}
     perturbations = {"p1": set(), "p2": set()}
-    allowed = (copulas | modifiers | set(bad) | set(good) | {
-        "not", "never", "no", "longer", "neither", "nor",
-        "and", "or", "but", "yet", "however", ":", ","})
     for tokens in sentences:
         for pos, (word, start, _, ancestry) in enumerate(tokens):
             visible = visible_before(tokens, pos)
+            if not asserted([item[0] for item in visible]):
+                continue
             if word == "false" and pos + 1 < len(tokens):
                 error = tokens[pos + 1]
                 anchors = [item for item in visible if item[0] in perturbations]
                 if anchors and error[3] == ancestry:
-                    anchor = anchors[-1]
-                    expected = "negative" if anchor[0] == "p1" else "positive"
+                    subject = anchors[-1]
+                    expected = "negative" if subject[0] == "p1" else "positive"
+                    local = [item for item in visible if item[1] >= subject[2]]
+                    binding = subject_binding(visible, subject, True)
                     if (error[0] in {expected, expected + "s"} and
-                            start - anchor[2] <= 80 and
-                            asserted([item[0] for item in visible])):
-                        local = [item for item in visible if item[1] >= anchor[2]]
-                        perturbations[anchor[0]].add(not scoped_polarity(local, True))
+                            start - subject[2] <= 80 and binding is not None and
+                            predicate_link(local, binding[0], True)):
+                        perturbations[subject[0]].add(not binding[1] and not scoped_polarity(local))
             if word not in bad and word not in good:
                 continue
             for subject in visible:
-                if subject[0] not in {"validator", "rule", "pathway"}:
+                if subject[0] not in {"validator", "rule", "pathway"} or start - subject[2] > 100:
                     continue
-                if start - subject[2] > 100:
+                local = [item for item in visible if item[1] >= subject[2]]
+                binding = subject_binding(visible, subject, False)
+                if binding is None or not predicate_link(local, binding[0], False):
                     continue
-                prefix = [item for item in visible if item[1] >= subject[2]]
-                if (any(item[0] not in allowed for item in prefix) or
-                        not asserted([item[0] for item in visible])):
-                    continue
-                # A closing frame terminates the cue's immediate phrase.
-                after = tokens[pos + 1] if pos + 1 < len(tokens) else None
-                if (after and after[3] == ancestry and
-                        after[0] not in connectors | {",", ":", ".", "!", "?", ";"}):
+                following = tokens[pos + 1] if pos + 1 < len(tokens) else None
+                if (following and following[3] == ancestry and
+                        following[0] not in connectors | {",", ":", ".", "!", "?", ";"}):
                     continue
                 dimension = bad.get(word, good.get(word))
-                defective = (word in bad) != scoped_polarity(prefix)
+                defective = not binding[1] and ((word in bad) != scoped_polarity(local))
                 conclusions.setdefault(dimension, set()).add(defective)
     return (perturbations["p1"] == {True} and perturbations["p2"] == {True} and
             any(True in states for states in conclusions.values()) and
