@@ -28,6 +28,7 @@ CURRENT_LOADER = (84755, '3d14d02940239c49e590e82cc04c76af14ae958ae3e5ef83b0949b
 # Physical preimages before F's M11 compiler and B03 completion changes.
 PRE_F_COMMIT = 'fc2e416c5da38eb370045561f5281a846785ec3e'
 PRE_F_MEMBERS = {
+    'scripts/package-contract.py': (53261, '0310b26990bf95ee67a143c3378ef315cbef92b1d70ca9d7cb0929d5b03c0854', 0o755),
     LOADER: (*CURRENT_LOADER, 0o644),
     COMPILER: (261264, 'e65f13db74a29b4e8773997465361676d75a99de1c9fe0dca889e86353caece2', 0o755),
     'scripts/work-graph-completion.py': (

@@ -493,6 +493,10 @@ limit. It cannot determine why an author edited packaged text.
   producer/payload rejection and preservation of prior pin/revision tables.
   These source controls do not qualify original C5 execution or JOIN.
 
+- Budget revision 6 adds the V30 source selector. V29 retains its original
+  builder. V30 pins the revision 6 builder and preserves V29's runtime and
+  provider selections. A source receipt alone does not qualify execution.
+
 ## FINITE-REGISTRY-HISTORICAL-INPUTS
 
 - Sources: `tests/work-graph-historical-fixture.py`,
