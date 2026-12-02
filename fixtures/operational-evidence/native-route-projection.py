@@ -175,6 +175,24 @@ class NativeRouteProjectionTests(unittest.TestCase):
                     if sys.platform != "win32":
                         self.assertEqual(path.stat().st_mode & 0o777, int(row["mode"][-3:], 8))
                     declared.add(path)
+            additive = manifest.get("additive_host_source_peers")
+            if group == "native-runtime" and additive is not None:
+                # Additive host occurrence sources: pinned source only, never C02 members or native admission.
+                self.assertEqual(additive["native_admission"], "NOT_ESTABLISHED_BY_SOURCE_COPY")
+                self.assertIs(additive["codex_members_changed"], False)
+                self.assertTrue(additive["files"])
+                for row in additive["files"]:
+                    self.assertEqual(row["state"], "UNSELECTED_SOURCE_ONLY")
+                    path = ROOT / row["path"]
+                    self.assertTrue(path.is_relative_to(directory))
+                    self.assertEqual(path.resolve(), path)
+                    self.assertFalse(path.is_symlink())
+                    self.assertNotIn(path, declared)
+                    raw = path.read_bytes()
+                    self.assertEqual(len(raw), row["bytes"])
+                    self.assertEqual(hashlib.sha256(raw).hexdigest(), row["sha256"])
+                    self.assertIn(row["mode"], {"100644", "100755"})
+                    declared.add(path)
             actual = {p for p in directory.rglob("*") if p.is_file() and p.name != "SOURCE_MANIFEST.json"}
             self.assertEqual(actual, declared)
         primary = (ROOT / "scripts/operational-evidence.py").read_bytes()
