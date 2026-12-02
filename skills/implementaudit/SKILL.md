@@ -142,7 +142,7 @@ Drift/refusal returns here; value checks grant no authority. Route
 diagnosis can change the response; it returns to L4/governor. An explicit
 direct cord-pull may invoke the same bounded cognition and returns to the actual
 caller without creating lifecycle, currentness, mutation, RXX or closure
-authority. Cheap deterministic Andons bypass the child.
+authority. Cheap deterministic Andons bypass the child. Read §E before bypass.
 
 A missing package/authority gate refuses child loading. The required completed-
 boundary route is the narrow currentness exception owned by continuity; every

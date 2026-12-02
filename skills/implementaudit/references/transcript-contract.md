@@ -287,6 +287,18 @@ native receipt verification or confer currentness; see `continuity.md`.
 
 ## Evidential-support contract
 
+When competing causes would change the evidence request or remedy,
+record the L4 interruption before deciding the remedy. Hold the affected
+scope, preserve independent work, and route the bounded diagnostic question
+to `audit-andon` when its answer can change the response. A provisional
+hold alone does not settle which countermeasure to take.
+
+Do not dispatch a named advisory role for file discovery. Send the validated
+envelope and its substantive question. Keep the assessment unanswered until
+the selected role answers the bound proposition and the post-return check
+passes. Verify that the reasons address the decision even when the schema
+passes. Report a missing prerequisite or irrelevant return to the caller.
+
 Use the read-only stdlib owner
 `../scripts/validate-audit-implement-return.py`. Existing
 mechanical owners establish facts first; this consumer only validates supplied

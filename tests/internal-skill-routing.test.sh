@@ -50,6 +50,7 @@ if governor_meta.get("name") != "implementaudit" or governor_meta.get("version")
     fail("governor identity/version drift")
 
 governor_tokens = [
+    "Read §E before bypass.",
     "/implementaudit remains the sole stable public/default governor",
     "INTERNAL_SKILL_POPULATION=audit-state,audit-assess,audit-implement,audit-andon",
     "INTERNAL_SKILL_ROUTE_MAX=1",
@@ -89,6 +90,14 @@ governor_tokens = [
     "references/planning-depth.md",
     "references/plan-lifecycle.md",
 ]
+route_contract = Path("skills/implementaudit/references/transcript-contract.md").read_text(encoding="utf-8")
+for token in [
+    "record the L4 interruption before deciding the remedy",
+    "Do not dispatch a named advisory role for file discovery",
+    "the selected role answers the bound proposition",
+]:
+    require(route_contract, token, "progressive route contract")
+
 for token in governor_tokens:
     require(governor, token, governor_path.as_posix())
 
