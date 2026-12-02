@@ -163,6 +163,45 @@ class HistoricalInputCases(unittest.TestCase):
                     self.assertEqual(path.read_bytes(), changed)
                 self.assertEqual((ROOT / name).read_bytes(), current)
 
+    def test_qualification_preimages_refuse_current_pins_and_changed_specimens(self):
+        # Exact cbb616cc inputs remain separate from the changed current
+        # acceptance fixtures. Copying occurs only during fixture construction.
+        expected_inputs = {
+            "tests/lean-discipline.test.sh":
+                (9724, "bef7d7bda08172f7a8aa709db10003a8709d9448bf552bf8b2fba157c1a30b3c"),
+            "fixtures/semantic-preservation/test-cases.sh":
+                (3388, "d1e398c230f2762c10580409d4ffb6a47ce64075dff6b641ea1d322b769c7194"),
+            "fixtures/e2e-mini-audit-loop/phase-1.md":
+                (5194, "44a48a1a22e8bb7a783aa0b4c3608e2d75afe4ad4d74ac720931f759b7cde06b"),
+        }
+        for name, (size, expected) in expected_inputs.items():
+            with self.subTest(path=name):
+                old = H.selected_input_bytes(name, expected)
+                self.assertEqual((len(old), hashlib.sha256(old).hexdigest()), (size, expected))
+                self.assertEqual(H.input_mode(name), 0o644)
+                current = (ROOT / name).read_bytes()
+                self.assertNotEqual(old, current)
+                with self.assertRaisesRegex(ValueError, "selected source pin"):
+                    H.selected_input_bytes(name, hashlib.sha256(current).hexdigest())
+                with tempfile.TemporaryDirectory() as temporary:
+                    copied = Path(temporary) / "copied-input"
+                    H.copy_input(name, copied)
+                    self.assertEqual(copied.read_bytes(), old)
+                    self.assertEqual(copied.stat().st_mode & 0o777, 0o644)
+                    collection = Path(temporary) / "collection"
+                    path = collection / H.SUPPLEMENTAL[name]["specimen"]
+                    path.parent.mkdir(parents=True)
+                    changed = old[:-1] + b"X"
+                    self.assertEqual(len(changed), len(old))
+                    self.assertNotEqual(changed, old)
+                    path.write_bytes(changed)
+                    with mock.patch.object(H, "COLLECTION", collection):
+                        with self.assertRaisesRegex(ValueError, "historical specimen changed"):
+                            H.selected_input_bytes(name, expected)
+                    self.assertEqual(path.read_bytes(), changed)
+                self.assertEqual((ROOT / name).read_bytes(), current)
+
+
     def test_physical_finite_engine_uses_current_code_and_exact_old_dependency(self):
         self.assertEqual(H.Q.ROOT, H.ENGINE_ROOT)
         self.assertEqual(H.Q.LOADED_DRIVER_PATH, H.ENGINE_ROOT / H.ENGINE_NAMES[0])
