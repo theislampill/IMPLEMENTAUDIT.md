@@ -49,8 +49,12 @@ governor_meta, governor = frontmatter(governor_path)
 if governor_meta.get("name") != "implementaudit" or governor_meta.get("version") != "0.4.0":
     fail("governor identity/version drift")
 
+if "If competing causes change the next check or remedy, register L4 before deciding." not in governor.partition("Run invariants:")[0]:
+    fail("Competing-cause trigger must be visible in the opening workflow before cheap-route decisions")
+
 governor_tokens = [
-    "Read §E before bypass.",
+    "read §E before bypass.",
+    "If competing causes change the next check or remedy, register L4 before deciding.",
     "/implementaudit remains the sole stable public/default governor",
     "INTERNAL_SKILL_POPULATION=audit-state,audit-assess,audit-implement,audit-andon",
     "INTERNAL_SKILL_ROUTE_MAX=1",

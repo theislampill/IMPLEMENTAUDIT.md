@@ -291,7 +291,8 @@ When competing causes would change the evidence request or remedy,
 record the L4 interruption before deciding the remedy. Hold the affected
 scope, preserve independent work, and route the bounded diagnostic question
 to `audit-andon` when its answer can change the response. A provisional
-hold alone does not settle which countermeasure to take.
+hold alone does not settle which countermeasure to take. Report a quantity
+as a bound only when the evidence establishes it under every live explanation.
 
 Do not dispatch a named advisory role for file discovery. Send the validated
 envelope and its substantive question. Keep the assessment unanswered until
