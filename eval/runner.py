@@ -33,6 +33,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "lib"))
 import bundle as bundlelib  # noqa: E402
 import hostread  # noqa: E402
+import losslesscapture  # noqa: E402
 import reposnapshot  # noqa: E402
 import scoring  # noqa: E402
 import verdict as verdictlib  # noqa: E402
@@ -409,6 +410,18 @@ def score_bundle(run_root, repo_dir=None, property_override=None):
                     summary[key] = recomputed
                 else:
                     summary[key] = hc_obj[key]
+
+        # E5f is admitted only through independently replayed native action,
+        # file and pre-spawn custody relationships. Cached summary flags and
+        # model-created status files are not evidence. Unsupported host status
+        # extraction stays INCOMPLETE rather than becoming a product result.
+        if losslesscapture.enabled(fixture):
+            try:
+                lossless = losslesscapture.replay(
+                    artifact_map, before, after, manifest, events)
+            except (losslesscapture.CaptureInvalid, reposnapshot.SnapshotInvalid) as exc:
+                raise bundlelib.BundleInvalid(str(exc)) from exc
+            summary.update(lossless["summary"])
 
         # Required artifact gate (fail-closed; never fall back to phrases).
         art = fixture.get("artifact_rules")

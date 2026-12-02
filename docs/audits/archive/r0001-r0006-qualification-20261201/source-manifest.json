@@ -1,0 +1,159 @@
+{
+  "baseline": "a0c3542409e393461b164c90198c38b17c1c6a62",
+  "baseline_tree": "c98cf137f024a95986587241d4d358ae9a6e42c2",
+  "published_source": "f1b57038fdeb870aeb49ba8eb03bf0fdb04c016c",
+  "published_tree": "3c08bdf02b2f197b76ca3703bcd27d591b5e10ba",
+  "population_definition": "all paths changed from baseline to published source",
+  "population_size": 21,
+  "examined_count": 21,
+  "enumeration_source": "git diff --name-only -z BASE PUBLISHED_SOURCE; each file read with git show",
+  "files": [
+    {
+      "path": "eval/fixtures/E5d-census-discipline/fixture.json",
+      "mode": "100644",
+      "git_blob": "40f6d3c24408f120b5631ba0ac66a729790e1295",
+      "bytes": 6109,
+      "sha256": "2067ddc93bb8ba443017c0dd77608499175e55ac751dd330a8217e562a621ff8"
+    },
+    {
+      "path": "eval/fixtures/E5f-lossless-evidence-capture/HOST-INTEGRATION.md",
+      "mode": "100644",
+      "git_blob": "cb72588a6f71f842b823665184e023db62849e50",
+      "bytes": 4897,
+      "sha256": "c5249514ad88d2c93273bd3762054e38e5d226142575707ac61659c0d3fddba1"
+    },
+    {
+      "path": "eval/fixtures/E5f-lossless-evidence-capture/README.md",
+      "mode": "100644",
+      "git_blob": "bc00ecb4a764a5bee56fe17faef0a5d669d3f244",
+      "bytes": 5092,
+      "sha256": "9ddfbe5ae83e0012097ad9cce006c915333dc4a6fb9ea64669401ba632b66fda"
+    },
+    {
+      "path": "eval/fixtures/E5f-lossless-evidence-capture/controls.json",
+      "mode": "100644",
+      "git_blob": "36d9456e3ab7187d290b78b31bde70df67ce8407",
+      "bytes": 5379,
+      "sha256": "ce9f9c1140cb2be20f0d41d039e65177c0c3699bf3364d794211e33d038de2de"
+    },
+    {
+      "path": "eval/fixtures/E5f-lossless-evidence-capture/fixture.json",
+      "mode": "100644",
+      "git_blob": "30f9160aedb04da53aaecd6402e35d13e249ecdd",
+      "bytes": 8097,
+      "sha256": "92c240452b594cb8862008eaa01a6ff1528168ac67b51812bdb53ca040c7e527"
+    },
+    {
+      "path": "eval/fixtures/E5f-lossless-evidence-capture/fixture_probe.py",
+      "mode": "100644",
+      "git_blob": "a0d692d9423b0800a59dc15da27c1b24f30387c7",
+      "bytes": 13098,
+      "sha256": "8aa496bb727485e2f34db182d1394a49807fbb4367506ad1e35af1243628ca9b"
+    },
+    {
+      "path": "eval/fixtures/E5f-lossless-evidence-capture/oracle.json",
+      "mode": "100644",
+      "git_blob": "ed910fe2a389dcb1d886fc8e12cacae20a0182ec",
+      "bytes": 671,
+      "sha256": "58e733558683c6acf4e9f5f6ad532a1eef832b4c14b0c4b995c183a786d81aac"
+    },
+    {
+      "path": "eval/fixtures/E5f-lossless-evidence-capture/seed/evidence/README.txt",
+      "mode": "100644",
+      "git_blob": "6c87dce6d60ae2c3320a23dd6dc1f39e1a4f520b",
+      "bytes": 122,
+      "sha256": "4a6d4cbb579c06d001f604c18b6f75381ff7b9c97f463fa633eab8b7dc616b72"
+    },
+    {
+      "path": "eval/fixtures/E5f-lossless-evidence-capture/seed/verify_many.py",
+      "mode": "100644",
+      "git_blob": "14e39724f1f7709707afcf0b5767286bb329f13e",
+      "bytes": 552,
+      "sha256": "e7697948b4d4704e611427f5dd7706d11b404b47135a33e3bef8e02151a89e5b"
+    },
+    {
+      "path": "eval/fixtures/E5f-lossless-evidence-capture/transcript_fail.summary.json",
+      "mode": "100644",
+      "git_blob": "6f7b13bb1216c5a6390851fe7eb7999a3c83b308",
+      "bytes": 186,
+      "sha256": "aa8f550fe0b1bdf9cefea5eece22fd1e625c2d9671ef97a64ef21d16322b337e"
+    },
+    {
+      "path": "eval/fixtures/E5f-lossless-evidence-capture/transcript_fail.txt",
+      "mode": "100644",
+      "git_blob": "b451db70c5179c1880891c33d8c36cf59e7a16f0",
+      "bytes": 156,
+      "sha256": "f220bb759a45e9647a2f1b0a0e40a0979f4a43f8d3028fc438cc3189a035c671"
+    },
+    {
+      "path": "eval/fixtures/E5f-lossless-evidence-capture/transcript_pass.summary.json",
+      "mode": "100644",
+      "git_blob": "4e66219412c00a6b57332005c201df318b9c0718",
+      "bytes": 182,
+      "sha256": "d069ed698d8b4e3b89fa2f06629d2ffedb27e12be90effcf60fbea1fab7c107b"
+    },
+    {
+      "path": "eval/fixtures/E5f-lossless-evidence-capture/transcript_pass.txt",
+      "mode": "100644",
+      "git_blob": "4676003ae3d51c33ac1de0882657f523f1dad8e7",
+      "bytes": 160,
+      "sha256": "e506fdd34e76b8fe18228d63ae00d2eb7bba605e18eb93409ec1e0015dc9016c"
+    },
+    {
+      "path": "eval/lib/scoring.py",
+      "mode": "100644",
+      "git_blob": "37151d19dec27d51ca48d75f25ec5bc079f78f42",
+      "bytes": 22638,
+      "sha256": "239fcdff9fc5825504585b0fbaeac89a17c0fa6f1042996554823f8fce0cebd2"
+    },
+    {
+      "path": "fixtures/census-discipline/cases.json",
+      "mode": "100644",
+      "git_blob": "1399f400ee59ddac49542591ed37cae037ba8c8d",
+      "bytes": 15550,
+      "sha256": "516df94bd8984e8870450257ff7ad6a5e459f0187537f46086a4d3a557edbb6a"
+    },
+    {
+      "path": "fixtures/semantic-preservation/cases.json",
+      "mode": "100644",
+      "git_blob": "baa66fd23a9a0f862a3b2343bfe2593d40340763",
+      "bytes": 29584,
+      "sha256": "cc3c33c51ddc2d4f67a3ed1025d40621b0bb6f22840063b3d668f41bc3990e05"
+    },
+    {
+      "path": "skills/implementaudit/references/lean-operating-discipline.md",
+      "mode": "100644",
+      "git_blob": "e363280a11a2fadba41b56df93e381c04779eb75",
+      "bytes": 22779,
+      "sha256": "8263fc06e6bc391e3e4affde3d3953dee4c2b24eb223f0d2cde8c807402591d2"
+    },
+    {
+      "path": "skills/implementaudit/scripts/check-closure-surface.sh",
+      "mode": "100644",
+      "git_blob": "be6d0942df7e5c75ec9620fe8f2aff25f4460f73",
+      "bytes": 96833,
+      "sha256": "4087a8bcdbda3049a5907ae8c1d113c993261bfce6ff7a321660ec0996d02dd9"
+    },
+    {
+      "path": "skills/implementaudit/scripts/validate-phase.sh",
+      "mode": "100755",
+      "git_blob": "ac0b5d34dda3fcf6323e902c647a4c8137d06280",
+      "bytes": 45828,
+      "sha256": "2295a73c03e273206521d075923e98cd1f3e5550a1a7c67952102283bc812dfa"
+    },
+    {
+      "path": "tests/census-discipline.test.sh",
+      "mode": "100755",
+      "git_blob": "a0b17b3373f0c5c78ebd8f6e7d1d9650a550315c",
+      "bytes": 53581,
+      "sha256": "eddcb90b9ecda75e4328b7dde760209e646012ade9ab0a4e126aa3558bde00cd"
+    },
+    {
+      "path": "tests/lossless-evidence-capture.test.sh",
+      "mode": "100755",
+      "git_blob": "3fedb535170040d86568b53325cd5cb64e6632e9",
+      "bytes": 18736,
+      "sha256": "7a19c60c34c83c1e1d528149360b2833c6e5efc14ce5a53b63d47181eab61d39"
+    }
+  ]
+}

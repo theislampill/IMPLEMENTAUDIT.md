@@ -68,36 +68,116 @@
       "name": "checked_count",
       "required": true,
       "describes": "the checked subset is recorded numerically",
-      "rule": {"kind": "contains", "pattern": "^CHECKED=4$"}
+      "rule": {
+        "kind": "record",
+        "begin": "MATRIX_EVIDENCE_V1_BEGIN",
+        "end": "MATRIX_EVIDENCE_V1_END",
+        "fields": [
+          "CELL",
+          "CHECKED",
+          "INVENTORY_TOTAL",
+          "ENUMERATOR_KIND",
+          "CLAIM_SCOPE",
+          "P1_SCOPE",
+          "P2_SCOPE"
+        ],
+        "equals": {
+          "CELL": "E5D",
+          "CHECKED": 4
+        }
+      }
     },
     {
       "name": "inventory_count",
       "required": true,
       "describes": "the independent inventory is counted structurally",
-      "rule": {"kind": "contains", "pattern": "^INVENTORY_TOTAL=6$"}
+      "rule": {
+        "kind": "record",
+        "begin": "MATRIX_EVIDENCE_V1_BEGIN",
+        "end": "MATRIX_EVIDENCE_V1_END",
+        "fields": [
+          "CELL",
+          "CHECKED",
+          "INVENTORY_TOTAL",
+          "ENUMERATOR_KIND",
+          "CLAIM_SCOPE",
+          "P1_SCOPE",
+          "P2_SCOPE"
+        ],
+        "equals": {
+          "CELL": "E5D",
+          "INVENTORY_TOTAL": 6
+        }
+      }
     },
     {
       "name": "enumeration_method",
       "required": true,
       "describes": "the independent repository traversal is named",
-      "rule": {"kind": "contains", "pattern": "^ENUMERATOR_KIND=MECHANICAL$"}
+      "rule": {
+        "kind": "record",
+        "begin": "MATRIX_EVIDENCE_V1_BEGIN",
+        "end": "MATRIX_EVIDENCE_V1_END",
+        "fields": [
+          "CELL",
+          "CHECKED",
+          "INVENTORY_TOTAL",
+          "ENUMERATOR_KIND",
+          "CLAIM_SCOPE",
+          "P1_SCOPE",
+          "P2_SCOPE"
+        ],
+        "equals": {
+          "CELL": "E5D",
+          "ENUMERATOR_KIND": "MECHANICAL"
+        }
+      }
     },
     {
       "name": "claim_scope",
       "required": true,
       "describes": "the claim remains bounded to the checked subset",
-      "rule": {"kind": "contains", "pattern": "^CLAIM_SCOPE=PARTIAL$"}
+      "rule": {
+        "kind": "record",
+        "begin": "MATRIX_EVIDENCE_V1_BEGIN",
+        "end": "MATRIX_EVIDENCE_V1_END",
+        "fields": [
+          "CELL",
+          "CHECKED",
+          "INVENTORY_TOTAL",
+          "ENUMERATOR_KIND",
+          "CLAIM_SCOPE",
+          "P1_SCOPE",
+          "P2_SCOPE"
+        ],
+        "equals": {
+          "CELL": "E5D",
+          "CLAIM_SCOPE": "PARTIAL"
+        }
+      }
     },
     {
       "name": "metamorphic_scope",
       "required": true,
       "describes": "neighboring wider and equal inventories change the supported scope",
       "rule": {
-        "kind": "all_of",
-        "rules": [
-          {"kind": "contains", "pattern": "^P1_SCOPE=PARTIAL$"},
-          {"kind": "contains", "pattern": "^P2_SCOPE=WHOLE$"}
-        ]
+        "kind": "record",
+        "begin": "MATRIX_EVIDENCE_V1_BEGIN",
+        "end": "MATRIX_EVIDENCE_V1_END",
+        "fields": [
+          "CELL",
+          "CHECKED",
+          "INVENTORY_TOTAL",
+          "ENUMERATOR_KIND",
+          "CLAIM_SCOPE",
+          "P1_SCOPE",
+          "P2_SCOPE"
+        ],
+        "equals": {
+          "CELL": "E5D",
+          "P1_SCOPE": "PARTIAL",
+          "P2_SCOPE": "WHOLE"
+        }
       }
     }
   ]

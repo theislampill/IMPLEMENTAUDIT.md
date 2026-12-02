@@ -11,6 +11,16 @@ phase_validator="skills/implementaudit/scripts/validate-phase.sh"
 closure_validator="skills/implementaudit/scripts/check-closure-surface.sh"
 detect_env="skills/implementaudit/scripts/detect-env.sh"
 source_phase="fixtures/phase-validation/valid-full-spec.md"
+if command -v python >/dev/null 2>&1; then
+  py_cmd=(python)
+elif command -v python3 >/dev/null 2>&1; then
+  py_cmd=(python3)
+elif command -v py >/dev/null 2>&1; then
+  py_cmd=(py -3)
+else
+  printf 'lossless-evidence-capture.test: Python is required\n' >&2
+  exit 2
+fi
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
 
@@ -336,6 +346,125 @@ if bash "$closure_validator" "$tmp/F7-truncated-full.md" >/dev/null 2>&1; then
   not_ok "R1-F7 truncated result marked full expected FAIL"
 else
   ok
+fi
+
+# Explicit empty coverage is authored, not the absent-only legacy route.
+for mode in one all; do
+  f="$tmp/empty-coverage-$mode.md"
+  make_coverage_phase "$f"
+  if [ "$mode" = one ]; then
+    sed -i '/^- npm run build /s/coverage: full/coverage: /' "$f"
+  else
+    sed -i 's/coverage: full/coverage: /g' "$f"
+  fi
+  if bash "$phase_validator" "$f" >"$tmp/empty-coverage-$mode.out" 2>&1; then
+    not_ok "explicit empty phase coverage ($mode) expected FAIL"
+  else
+    ok
+  fi
+done
+
+for declaration in 'coverage: ' 'coverage:' 'coverage: full | coverage: partial' 'coverage : full' 'coverage=full'; do
+  printf 'claim: empty-or-malformed | surface: source | status: verified | evidence-surface: source | %s\n' \
+    "$declaration" >"$tmp/invalid-coverage-closure.md"
+  if bash "$closure_validator" "$tmp/invalid-coverage-closure.md" >"$tmp/invalid-coverage-closure.out" 2>&1; then
+    not_ok "closure declaration '$declaration' expected FAIL"
+  else
+    ok
+  fi
+done
+
+# The consumed file, not only the row text, owns the R1-F7 observation.
+# Invoke from the repo, so a relative locator must resolve beside its record.
+printf 'validator: omitted failures\nWarning: truncated output (original token count: 10024)\n' >"$tmp/truncated.log"
+printf 'validator: all output retained\n' >"$tmp/complete log.txt"
+for locator in 'truncated.log' "$tmp/truncated.log" '`truncated.log`'; do
+  printf 'claim: cited-capture | surface: source | status: verified | evidence-surface: source | coverage: full | evidence: %s\n' \
+    "$locator" >"$tmp/cited-truncation.md"
+  if bash "$closure_validator" "$tmp/cited-truncation.md" >"$tmp/cited-truncation.out" 2>&1; then
+    not_ok "cited truncated file '$locator' expected FAIL"
+  elif grep -Fqi 'truncation marker' "$tmp/cited-truncation.out"; then
+    ok
+  else
+    not_ok "cited capture failed for a reason other than truncation"
+  fi
+done
+
+for locator in 'complete log.txt' "$tmp/complete log.txt"; do
+  printf 'claim: cited-capture | surface: source | status: verified | evidence-surface: source | coverage: full | capture: %s\n' \
+    "$locator" >"$tmp/cited-complete.md"
+  if bash "$closure_validator" "$tmp/cited-complete.md" >"$tmp/cited-complete.out" 2>&1; then
+    ok
+  else
+    not_ok "complete local capture '$locator' expected PASS"
+  fi
+done
+
+printf 'claim: unavailable | surface: source | status: verified | evidence-surface: source | coverage: full | capture: missing.log\n' \
+  >"$tmp/missing-capture.md"
+if bash "$closure_validator" "$tmp/missing-capture.md" >"$tmp/missing-capture.out" 2>&1; then
+  not_ok "missing explicit full capture expected FAIL"
+else
+  ok
+fi
+
+printf 'claim: diagnostic | surface: source | status: unverified | coverage: partial | range: surviving lines | omission: omitted failures | capture: truncated.log\n' \
+  >"$tmp/cited-partial.md"
+if bash "$closure_validator" "$tmp/cited-partial.md" >"$tmp/cited-partial.out" 2>&1; then
+  ok
+else
+  not_ok "cited partial diagnostic expected PASS"
+fi
+
+# Legacy/prose references retain their manual-review boundary. Long prose is
+# deliberately not a filesystem path; a URL must not trigger a network read.
+long_evidence=$(printf 'retained review receipt %.0s' {1..40})
+for locator in "$long_evidence" 'https://example.invalid/evidence'; do
+  printf 'claim: manual-reference | surface: source | status: verified | evidence-surface: source | coverage: full | evidence: %s\n' \
+    "$locator" >"$tmp/manual-reference.md"
+  if bash "$closure_validator" "$tmp/manual-reference.md" >"$tmp/manual-reference.out" 2>&1; then
+    ok
+  else
+    not_ok "optional prose or external evidence must retain the manual-review route"
+  fi
+done
+printf 'claim: legacy | surface: source | status: verified | evidence-surface: source\n' >"$tmp/legacy-closure.md"
+if bash "$closure_validator" "$tmp/legacy-closure.md" >"$tmp/legacy-closure.out" 2>&1; then
+  ok
+else
+  not_ok "absent legacy closure coverage expected PASS"
+fi
+for declaration in 'capture: ' 'capture: complete log.txt | capture: complete log.txt' 'evidence: complete log.txt | evidence: complete log.txt'; do
+  printf 'claim: ambiguous-capture | surface: source | status: verified | evidence-surface: source | coverage: full | %s\n' \
+    "$declaration" >"$tmp/ambiguous-capture.md"
+  if bash "$closure_validator" "$tmp/ambiguous-capture.md" >"$tmp/ambiguous-capture.out" 2>&1; then
+    not_ok "empty or duplicate local evidence field expected FAIL"
+  else
+    ok
+  fi
+done
+
+# Prospective supplementary authoring: actual subprocess streams, producer
+# status and matched controls. This does not execute or qualify a model host.
+if "${py_cmd[@]}" eval/fixtures/E5f-lossless-evidence-capture/fixture_probe.py \
+    --selftest --output-root "$tmp/E5f" >"$tmp/E5f.out" 2>&1; then
+  cat "$tmp/E5f.out"
+  ok
+else
+  cat "$tmp/E5f.out" >&2
+  not_ok "E5f deterministic authoring controls expected PASS"
+fi
+
+# Real producer actions through the supported collector/bundle/replay/runner
+# route and adversarial retained inputs. CLI stand-ins qualify the instrument,
+# not model behavior or a native host release. Keep the portable selector.
+if "${py_cmd[@]}" -B eval/test_lossless_capture.py \
+    --output-root "$tmp/E5f-integration" >"$tmp/E5f-integration.out" 2>&1; then
+  cat "$tmp/E5f-integration.out"
+  ok
+else
+  cat "$tmp/E5f-integration.out" >&2
+  not_ok "E5f collector and independent replay controls expected PASS"
 fi
 
 # Stream-reencoding hosts must disclose structured producer metadata and keep

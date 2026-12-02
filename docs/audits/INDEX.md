@@ -146,6 +146,15 @@ Standing gate owners: `check-action-selection-contract.sh`,
   issue acceptance remain open]. Final publication/package/CI identities belong
   to the associated draft PR and its terminal execution receipts.
 
+## R-0001 / R-0006 current-source qualification
+
+- [Qualification report and separate criterion matrices](archive/r0001-r0006-qualification-20261201/README.md)
+  — PR #326 repairs capture validation and census evidence oracles, adds prospective
+  supplementary E5f authoring, and retains complete failure/receipt boundaries
+  [proof level: PL2 instructions + PL4 structural checks + PL5 deterministic
+  fixture/subprocess controls; not general native/model behavior or fresh-executor
+  acceptance]. Package reserve, full integration and entitled acceptance remain open.
+
 ## Boundary
 
 The index points to current proof owners only. Detailed historical narratives,

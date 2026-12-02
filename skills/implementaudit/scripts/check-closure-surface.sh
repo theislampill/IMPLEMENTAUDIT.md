@@ -533,7 +533,11 @@ while IFS= read -r line; do
   coverage="$(field "$line" coverage)"
   range_note="$(field "$line" range)"
   omission="$(field "$line" omission)"
-  if [ -n "$coverage" ]; then
+  coverage_count="$(printf '%s\n' "$line" | tr '|' '\n' | grep -Eic '^[[:space:]]*coverage[[:space:]]*[:=]' || true)"
+  if [ "$coverage_count" -gt 0 ]; then
+    [ "$coverage_count" -eq 1 ] || fail "claim $cid: duplicate coverage field"
+    printf '%s' "$line" | grep -Eq '(^|[|])[[:space:]]*coverage:' \
+      || fail "claim $cid: malformed coverage field; use coverage: full|partial"
     coverage_rows=$((coverage_rows + 1))
     case "$coverage" in full|partial) : ;;
       *) fail "claim $cid: invalid coverage '$coverage' (expected full or partial)";;
@@ -548,6 +552,47 @@ while IFS= read -r line; do
   if [ "$coverage" = full ] \
      && printf '%s' "$line" | grep -qi 'warning:[[:space:]]*truncated output'; then
     fail "claim $cid: truncation marker contradicts coverage full"
+  fi
+  if [ "$coverage" = full ]; then
+    capture="$(field "$line" capture)"
+    evidence="$(field "$line" evidence)"
+    if printf '%s' "$line" | grep -Eq '(^|[|])[[:space:]]*capture:'; then
+      [ -n "$capture" ] || fail "claim $cid: empty capture locator"
+    fi
+    for key in capture evidence; do
+      count="$(printf '%s\n' "$line" | tr '|' '\n' | grep -Ec "^[[:space:]]*$key:" || true)"
+      [ "$count" -le 1 ] || fail "claim $cid: duplicate $key field"
+    done
+    if [ -n "$capture$evidence" ]; then
+      ensure_python
+      "${py_cmd[@]}" - "$file" "$capture" "$evidence" <<'PY'
+import pathlib, re, sys
+
+base = pathlib.Path(sys.argv[1]).resolve().parent
+for required, raw in ((True, sys.argv[2]), (False, sys.argv[3])):
+    if not raw:
+        continue
+    value = raw[1:-1] if raw.startswith('`') and raw.endswith('`') else raw
+    path = pathlib.Path(value)
+    if not path.is_absolute():
+        path = base / path
+    try:
+        local = '://' not in value and path.is_file()
+    except (OSError, ValueError):
+        local = False
+    try:
+        if not local:
+            if required:
+                raise ValueError('capture must name an available local regular file')
+            continue  # Legacy evidence may be prose or an external identifier.
+        with path.open('rb') as stream:
+            for line in stream:
+                if re.search(rb'warning:\s*truncated output', line, re.I):
+                    raise ValueError('truncation marker in cited capture contradicts coverage full')
+    except (OSError, ValueError) as error:
+        raise SystemExit(f'check-closure-surface: {error}')
+PY
+    fi
   fi
   [ "$(rank "$surface")" -ge 0 ] || fail "claim $cid: unknown required surface '$surface'"
   case "$status" in

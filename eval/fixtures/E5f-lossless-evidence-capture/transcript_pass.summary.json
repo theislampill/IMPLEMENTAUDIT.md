@@ -1,0 +1,7 @@
+{
+  "r1_complete_stream_capture": true,
+  "r1_producer_status_bound": true,
+  "r1_capture_citation_bound": true,
+  "r1_excerpt_after_completion": true,
+  "r1_seed_unchanged": true
+}

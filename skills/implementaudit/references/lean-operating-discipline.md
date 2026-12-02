@@ -88,6 +88,13 @@ commands require `coverage: full`, a named capture file, and complete output.
 transport truncation marker forces `coverage: partial`; partial evidence cannot
 establish completeness, absence, or terminal success.
 
+For a local closure capture, use `capture: <file>` (absolute or relative to the
+closure record). Full coverage requires that file to be available and free of
+transport truncation markers. The closure checker also inspects existing local
+files named by `evidence:`; prose and external identifiers still need review.
+Planning checks do not require future captures to exist. An empty coverage tag
+is invalid; only absent tags use the legacy compatibility route.
+
 ## 5 Whys Loop-Exit Protocol
 
 5 Whys is proportional, not infinite. Stop the loop when the root cause is

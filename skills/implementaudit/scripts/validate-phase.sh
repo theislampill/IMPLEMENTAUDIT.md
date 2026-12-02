@@ -404,7 +404,7 @@ def usable(raw):
 
 def require_coverage_shape(item, fields):
     coverage = fields.get("coverage", "").casefold()
-    if coverage and coverage not in {"full", "partial"}:
+    if "coverage" in fields and coverage not in {"full", "partial"}:
         die("invalid coverage tag (allowed: full / partial): " + item)
     if coverage == "partial":
         missing = [name for name in ("range", "omission")
@@ -426,15 +426,9 @@ for item in items:
         missing_expected.append(item)
 
 if not items:
-    sys.stderr.write("validate-phase: ## Mandatory commands needs at least one non-placeholder `- <command>` list item (bare lines are not counted)\n")
-    raise SystemExit(1)
+    die('## Mandatory commands needs at least one non-placeholder `- <command>` list item (bare lines are not counted)')
 if missing_expected:
-    sys.stderr.write(
-        "validate-phase: ## Mandatory commands items must include expected success shape; missing: "
-        + "; ".join(missing_expected[:3])
-        + "\n"
-    )
-    raise SystemExit(1)
+    die('## Mandatory commands items must include expected success shape; missing: ' + '; '.join(missing_expected[:3]))
 
 # Evidence property tags (#3): every command declares which property class
 # it exercises (structural / behavioral / provenance). Newly authored specs
@@ -450,30 +444,17 @@ BAD_TAG = re.compile(r"property:\s*(?!(?:structural|behavioral|provenance)\b)\w+
 tagged = [i for i in items if TAG.search(i)]
 badly = [i for i in items if BAD_TAG.search(i)]
 if badly:
-    sys.stderr.write(
-        "validate-phase: invalid evidence property tag (allowed: "
-        "structural / behavioral / provenance; authorization is a separate "
-        "gate, not a property): " + "; ".join(badly[:3]) + "\n")
-    raise SystemExit(1)
+    die('invalid evidence property tag (allowed: structural / behavioral / provenance; authorization is a separate gate, not a property): ' + '; '.join(badly[:3]))
 if tagged and len(tagged) != len(items):
     untagged = [i for i in items if not TAG.search(i)]
-    sys.stderr.write(
-        "validate-phase: ## Mandatory commands mixes tagged and untagged "
-        "items — every command in a newly authored spec declares "
-        "`property: structural|behavioral|provenance`; untagged: "
-        + "; ".join(untagged[:3]) + "\n")
-    raise SystemExit(1)
+    die('## Mandatory commands mixes tagged and untagged items — every command in a newly authored spec declares `property: structural|behavioral|provenance`; untagged: ' + '; '.join(untagged[:3]))
 # A property tag without a scope is the mis-scoped-validator hazard the
 # tag exists to prevent: the class says WHAT KIND of evidence, the scope
 # says what the check actually tests (and implicitly what it does not).
 noscope = [i for i in tagged
            if not re.search(r"scope:\s*\S", i, re.IGNORECASE)]
 if noscope:
-    sys.stderr.write(
-        "validate-phase: property-tagged command lacks `scope:` (the "
-        "plain-language statement of what this check actually tests): "
-        + "; ".join(noscope[:3]) + "\n")
-    raise SystemExit(1)
+    die('property-tagged command lacks `scope:` (the plain-language statement of what this check actually tests): ' + '; '.join(noscope[:3]))
 if not tagged:
     sys.stderr.write(
         "validate-phase: WARNING legacy spec — mandatory commands carry no "
@@ -490,12 +471,7 @@ for item, fields in mandatory_rows:
 if covered and len(covered) != len(mandatory_rows):
     missing = [item for item, fields in mandatory_rows
                if "coverage" not in fields]
-    sys.stderr.write(
-        "validate-phase: ## Mandatory commands mixes coverage-tagged and "
-        "untagged items — every newly authored row declares "
-        "`coverage: full|partial`; untagged: "
-        + "; ".join(missing[:3]) + "\n")
-    raise SystemExit(1)
+    die('## Mandatory commands mixes coverage-tagged and untagged items — every newly authored row declares `coverage: full|partial`; untagged: ' + '; '.join(missing[:3]))
 if not covered:
     sys.stderr.write(
         "validate-phase: WARNING legacy coverage bank — mandatory commands "
@@ -580,26 +556,15 @@ for item, fields in covered:
     command = item.split(" — ", 1)[0]
     capture_value = fields.get("capture", "")
     if not usable(capture_value):
-        sys.stderr.write(
-            "validate-phase: coverage-tagged mandatory command lacks a "
-            "concrete `capture:` file: " + item + "\n")
-        raise SystemExit(1)
+        die('coverage-tagged mandatory command lacks a concrete `capture:` file: ' + item)
     if re.search(r"(?<!\S)\*>[ \t]*\S+", command):
-        sys.stderr.write(
-            "validate-phase: PowerShell `*>` requires explicit shell context; "
-            "use the cross-shell `> capture 2>&1` form in phase rows: "
-            + item + "\n")
-        raise SystemExit(1)
+        die('PowerShell `*>` requires explicit shell context; use the cross-shell `> capture 2>&1` form in phase rows: ' + item)
     capture_matches = list(WHOLE_CAPTURE.finditer(command))
     capture_matches.extend(TEE_CAPTURE.finditer(command))
     targets = [match.group("target").strip("'\"")
                for match in capture_matches]
     if capture_value.strip("'\"") not in targets:
-        sys.stderr.write(
-            "validate-phase: `coverage: full` requires whole capture; add "
-            "whole-output capture redirection to the declared `capture:` "
-            "file: " + item + "\n")
-        raise SystemExit(1)
+        die('`coverage: full` requires whole capture; add whole-output capture redirection to the declared `capture:` file: ' + item)
     pipes = list(PIPELINE.finditer(command))
     window = WINDOW_EXCERPT.search(command)
     if window and pipes:
@@ -608,44 +573,23 @@ for item, fields in covered:
             capture_value.strip("'\"") and match.start() < window.start()
             for match in capture_matches)
         if not matching_capture_before_window:
-            sys.stderr.write(
-                "validate-phase: whole capture must write the declared file "
-                "before the truncating stage: " + item + "\n")
-            raise SystemExit(1)
+            die('whole capture must write the declared file before the truncating stage: ' + item)
     whole_capture_matches = [
         match for match in capture_matches
         if match.group("target").strip("'\"") ==
         capture_value.strip("'\"") and captures_all_streams(match, command)]
     if not whole_capture_matches:
-        sys.stderr.write(
-            "validate-phase: whole capture must preserve both stdout and "
-            "stderr in the declared file: " + item + "\n")
-        raise SystemExit(1)
+        die('whole capture must preserve both stdout and stderr in the declared file: ' + item)
     if pipes:
         pipefail = PIPEFAIL.search(command[:pipes[0].start()])
         if not pipefail and not preserved_pipestatus(command, pipes[-1].end()):
-            sys.stderr.write(
-                "validate-phase: preserve producer exit authority: enable "
-                "`set -o pipefail` before the first pipe or immediately "
-                "preserve `${PIPESTATUS[0]}` as the exit verdict: "
-                + item + "\n")
-            raise SystemExit(1)
+            die('preserve producer exit authority: enable `set -o pipefail` before the first pipe or immediately preserve `${PIPESTATUS[0]}` as the exit verdict: ' + item)
     if not has_one_verification_producer(command):
-        sys.stderr.write(
-            "validate-phase: a coverage-full row permits one verification "
-            "producer, optional leading pipefail setup, and immediate "
-            "PIPESTATUS exit propagation only: " + item + "\n")
-        raise SystemExit(1)
+        die('a coverage-full row permits one verification producer, optional leading pipefail setup, and immediate PIPESTATUS exit propagation only: ' + item)
     if window and not pipes:
-        sys.stderr.write(
-            "validate-phase: mandatory command captures only a tail/head "
-            "window instead of whole output: " + item + "\n")
-        raise SystemExit(1)
+        die('mandatory command captures only a tail/head window instead of whole output: ' + item)
     if value == "partial":
-        sys.stderr.write(
-            "validate-phase: mandatory commands require `coverage: full`; "
-            "partial capture is diagnostic only: " + item + "\n")
-        raise SystemExit(1)
+        die('mandatory commands require `coverage: full`; partial capture is diagnostic only: ' + item)
 
 # Census discipline (#79) shares the parser and coverage diagnostics above.
 # A complete claim needs both a faithful capture and a reconciled mechanical
@@ -771,17 +715,11 @@ behavioral = [i for i in tagged
               if TAG.search(i).group(1).casefold() == "behavioral"]
 bad_acceptance = [i for i in behavioral if BAD_ACCEPTANCE.search(i)]
 if bad_acceptance:
-    sys.stderr.write(
-        "validate-phase: bad `acceptance:`: "
-        + "; ".join(bad_acceptance[:3]) + "\n")
-    raise SystemExit(1)
+    die('bad `acceptance:`: ' + '; '.join(bad_acceptance[:3]))
 declared_acceptance = [i for i in behavioral if ACCEPTANCE.search(i)]
 if declared_acceptance and len(declared_acceptance) != len(behavioral):
     missing = [i for i in behavioral if not ACCEPTANCE.search(i)]
-    sys.stderr.write(
-        "validate-phase: missing `acceptance:`: "
-        + "; ".join(missing[:3]) + "\n")
-    raise SystemExit(1)
+    die('missing `acceptance:`: ' + '; '.join(missing[:3]))
 if behavioral and not declared_acceptance:
     sys.stderr.write(
         "validate-phase: WARNING legacy acceptance bank\n")
