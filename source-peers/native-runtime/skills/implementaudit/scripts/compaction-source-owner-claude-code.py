@@ -49,6 +49,9 @@ DIALECT_VERIFICATION = 'ROW_SHAPE_CHECKED_AGAINST_LOCAL_2.1.330_2.1.331; 2.1.333
 MAX_ROW = 16 * 1024 * 1024
 MAX_TRANSCRIPT = 512 * 1024 * 1024
 MAX_EVENTS = 4096
+HOOK_READ_ATTEMPTS = 5
+HOOK_READ_PAUSE = 0.2
+HOOK_READ_TRANSIENT = ('TRANSCRIPT_TRUNCATED_OR_PARTIAL_TAIL', 'TRANSCRIPT_CHANGED_DURING_READ')
 OBLIGATION_MARKER = 'IMPLEMENTAUDIT_COMPACTION_OBLIGATION='
 RESULT_PREFIX = 'IMPLEMENTAUDIT_COMPACTION_RESULT '
 SPAWN_TOOLS = ('Agent', 'Task')
@@ -178,6 +181,21 @@ def read_jsonl(path, visit, expect=None):
     return {'path': str(path), 'physical': PENDING.OBSERVATION.identity(before), 'bytes': offset, 'sha256': full.hexdigest(), 'rows': number}
 
 
+def read_settled(path, visit, expect=None):
+    """Hook-only read: the host cannot replay a hook, so wait out a mid-append tail.
+
+    The same bounded read is repeated; a tail that never settles still refuses and
+    nothing is recorded for it. Only complete newline-terminated rows are ever read.
+    """
+    for attempt in range(HOOK_READ_ATTEMPTS):
+        try:
+            return read_jsonl(path, visit, expect)
+        except Refusal as exc:
+            if str(exc) not in HOOK_READ_TRANSIENT or attempt + 1 == HOOK_READ_ATTEMPTS:
+                raise
+            time.sleep(HOOK_READ_PAUSE)
+
+
 def row_session(row, session):
     if 'sessionId' in row:
         require(row['sessionId'] == session, 'FOREIGN_SESSION_ROW')
@@ -272,6 +290,22 @@ def transcript_expect(source):
     return {'physical': transcript['physical'], 'prefix_bytes': transcript['prefix_bytes'], 'prefix_sha256': transcript['prefix_sha256']}
 
 
+def session_start_for(source, boundary, following):
+    return next((item for item in source['session_starts'] if item.get('matched_boundary') is None
+                 and item['transcript_bytes'] >= boundary['offset'] + boundary['bytes']
+                 and (following is None or item['transcript_bytes'] <= following)), None)
+
+
+def association_summary(state, scope):
+    rows = []
+    for covered in scope:
+        association = state['observations'][covered['id']]['proof'].get('precompact_association')
+        rows.append({'id': covered['id'], 'basis': 'UNRECORDED' if association is None else association['basis'],
+                     'candidates': None if association is None else len(association['candidates']),
+                     'host_event_identity': 'NOT_ESTABLISHED', 'abandoned_signal_exclusion': 'NOT_ESTABLISHED'})
+    return rows
+
+
 def refresh(state):
     """Register every complete, signalled, post-H0 automatic boundary once."""
     source = state['source']
@@ -283,8 +317,11 @@ def refresh(state):
     observed, groups, _ = analyze_parent(transcript['path'], state['session_id'], transcript_expect(source), source['h0_anchor']['prefix_bytes'])
     registered, refused, awaiting = [], [], []
     problems = []
-    for group in groups:
+    for index, group in enumerate(groups):
         boundary = group['boundary']
+        following = groups[index + 1]['boundary']['offset'] if index + 1 < len(groups) else None
+        previous = groups[index - 1]['boundary'] if index else None
+        floor = 0 if previous is None else previous['offset'] + previous['bytes']
         if group['pre_h0']:
             if boundary['uuid'] not in source['pre_h0_boundaries']:
                 source['pre_h0_boundaries'].append(boundary['uuid'])
@@ -292,7 +329,17 @@ def refresh(state):
             continue
         identifier = occurrence_id(state['session_id'], boundary)
         if identifier in state['observations']:
-            require(state['observations'][identifier]['proof']['boundary'] == boundary, 'DUPLICATE_BOUNDARY_CONFLICT')
+            item = state['observations'][identifier]
+            require(item['proof']['boundary'] == boundary, 'DUPLICATE_BOUNDARY_CONFLICT')
+            late = source.setdefault('late_corroboration', {})
+            if item['proof']['session_start_compact'] is None and identifier not in late:
+                # The observation is immutable. A SessionStart that arrives after registration is kept
+                # beside it and changes no proof, version, scope or assignment.
+                start = session_start_for(source, boundary, following)
+                if start is not None:
+                    start['matched_boundary'] = boundary['uuid']
+                    late[identifier] = {'session_start_compact': {key: start[key] for key in ('event_sha256', 'transcript_bytes')},
+                                        'basis': 'RECORDED_AFTER_REGISTRATION', 'initial_observation': 'UNCHANGED'}
             continue
         if boundary['trigger'] == 'manual':
             if boundary['uuid'] not in [item['uuid'] for item in source['non_qualifying']]:
@@ -311,14 +358,24 @@ def refresh(state):
             awaiting.append(boundary['uuid'])
             problems.append('COMPACTION_BOUNDARY_AWAITING_SAME_SESSION_REENTRY')
             continue
-        signal = next((item for item in source['signals'] if item['status'] == 'UNMATCHED' and item['trigger'] == 'auto' and item['transcript_bytes'] <= boundary['offset']), None)
-        if signal is None:
+        # Eligibility: an automatic PreCompact delivery recorded after the previous boundary row and
+        # before this one. The interval cannot tell an abandoned compaction's delivery from this
+        # compaction's own (a missed real hook looks identical), so the nearest one is only a
+        # temporal association and the proof records every candidate. Nothing here is host identity.
+        candidates = [item for item in source['signals']
+                      if item['status'] == 'UNMATCHED' and item['trigger'] == 'auto' and floor <= item['transcript_bytes'] <= boundary['offset']]
+        if not candidates:
             refused.append({'uuid': boundary['uuid'], 'reason': 'BOUNDARY_WITHOUT_PRECOMPACT_SIGNAL'})
             problems.append('BOUNDARY_WITHOUT_PRECOMPACT_SIGNAL')
             continue
+        signal = candidates[-1]
+        association = {'basis': 'TEMPORAL_INTERVAL_ONLY', 'interval': {'start_bytes': floor, 'end_bytes': boundary['offset']},
+                       'selection_rule': 'NEAREST_PRECEDING_UNMATCHED', 'candidates': [item['event_sha256'] for item in candidates],
+                       'selected': signal['event_sha256'], 'host_event_identity': 'NOT_ESTABLISHED', 'abandoned_signal_exclusion': 'NOT_ESTABLISHED'}
         signal['status'] = 'MATCHED'
         signal['matched_boundary'] = boundary['uuid']
-        start = next((item for item in source['session_starts'] if item['transcript_bytes'] >= boundary['offset'] + boundary['bytes'] and item.get('matched_boundary') is None), None)
+        # SessionStart(compact) lands after its boundary and before the next boundary row.
+        start = session_start_for(source, boundary, following)
         if start is not None:
             start['matched_boundary'] = boundary['uuid']
         proof = {'host_id': HOST_ID, 'profile_id': PROFILE_ID, 'session_id': state['session_id'], 'boundary': boundary,
@@ -326,6 +383,7 @@ def refresh(state):
                  'transcript': {'path': observed['path'], 'physical': observed['physical'], 'prefix_bytes': observed['bytes'], 'prefix_sha256': observed['sha256']},
                  'h0': {key: source['h0'][key] for key in ('binding_generation', 'applicable_continuity_generation', 'applicable_continuity_receipt')},
                  'precompact_signal': {key: signal[key] for key in ('event_sha256', 'transcript_bytes', 'transcript_sha256')},
+                 'precompact_association': association,
                  'session_start_compact': None if start is None else {key: start[key] for key in ('event_sha256', 'transcript_bytes')},
                  'dialect_verification': DIALECT_VERIFICATION, 'native_producer_runtime_equivalence': 'UNVERIFIED'}
         PENDING.add_observation(state, identifier, 'COMPLETED_RESUMED_BOUNDARY', proof)
@@ -345,6 +403,8 @@ def status_value(state):
                   'unmatched_precompact_signals': [] if source is None else [item for item in source['signals'] if item['status'] == 'UNMATCHED'],
                   'non_qualifying': [] if source is None else source['non_qualifying'],
                   'pre_h0_boundaries': [] if source is None else source['pre_h0_boundaries'],
+                  'late_corroboration': {} if source is None else source.get('late_corroboration', {}),
+                  'precompact_association': association_summary(state, [{'id': item['id']} for item in sorted(state['observations'].values(), key=lambda item: item['proof']['boundary']['offset'])]),
                   'covered': sorted([{'id': item['id'], 'version': item['consumed_version']} for item in state['observations'].values() if item['consumed_version'] > 0], key=lambda item: item['id']),
                   'occurrences': [{'id': item['id'], 'uuid': item['proof']['boundary']['uuid'], 'offset': item['proof']['boundary']['offset'], 'version': item['version'], 'consumed_version': item['consumed_version']} for item in sorted(state['observations'].values(), key=lambda item: item['proof']['boundary']['offset'])]})
     return value
@@ -370,7 +430,7 @@ def bind_h0(store, session, owner, transcript):
             return {'status': 'H0_ALREADY_ANCHORED', 'h0_anchor': old['h0_anchor'], 'state_path': str(claude_state_path(store, session)), **CEILING}
         state['source'] = {'host_id': HOST_ID, 'profile_id': PROFILE_ID, 'session_id': session, 'h0': binding, 'h0_anchor': anchor,
                            'transcript': {'path': str(path), 'physical': anchor['physical'], 'prefix_bytes': anchor['prefix_bytes'], 'prefix_sha256': anchor['prefix_sha256']},
-                           'signals': [], 'session_starts': [], 'non_qualifying': [], 'pre_h0_boundaries': [], 'code': code_identity(),
+                           'signals': [], 'session_starts': [], 'late_corroboration': {}, 'non_qualifying': [], 'pre_h0_boundaries': [], 'code': code_identity(),
                            'dialect_verification': DIALECT_VERIFICATION, 'native_producer_runtime_equivalence': 'UNVERIFIED'}
         state['source_problem'] = None
         PENDING.save(store, state)
@@ -407,7 +467,7 @@ def hook(store, owner, raw):
         require(Path(source['transcript']['path']) == path, 'FOREIGN_TRANSCRIPT')
         require(len(source['signals']) + len(source['session_starts']) < MAX_EVENTS, 'HOOK_EVENT_BOUND')
         if path.exists():
-            observed = read_jsonl(path, lambda desc, row: row_session(row, session), transcript_expect(source))
+            observed = read_settled(path, lambda desc, row: row_session(row, session), transcript_expect(source))
             size, sha = observed['bytes'], observed['sha256']
         else:
             require(source['transcript']['prefix_bytes'] == 0, 'TRANSCRIPT_REMOVED')
@@ -647,6 +707,7 @@ def subject_value(state, assignment):
     return {'schema': 'implementaudit.claude-compaction-release-subject.v1', 'host_id': HOST_ID, 'profile_id': PROFILE_ID, 'session_id': state['session_id'],
             'child_id': assignment['child_id'], 'agent_id': result['identity']['agent_id'], 'obligation_digest': assignment['obligation_digest'],
             'observation_id': result['observation_id'], 'return_digest': result['return_digest'], 'covered': result['identity']['scope'],
+            'precompact_association': association_summary(state, result['identity']['scope']),
             'h0': {key: source['h0'][key] for key in ('binding_generation', 'applicable_continuity_generation', 'applicable_continuity_receipt')}, 'authority_ceiling': 'NONE'}
 
 
@@ -671,11 +732,11 @@ def join(store, session, owner, request):
     require(isinstance(request, dict) and set(request) == {'child_id', 'return_digest', 'acceptance', 'covered'}, 'JOIN_SHAPE')
     with CORE.writer_lock(store):
         state = load(store, session)
+        require_h0_current(store, state, owner)
         child, assignment = assignment_for(state, request)
         if assignment['join'] is not None:
             require(assignment['join_request'] == request, 'ADMITTED_EPISODE_RETRY_DIFFERS')
             return assignment['join']
-        require_h0_current(store, state, owner)
         require(assignment['code'] == code_identity(), 'CHILD_OR_SOURCE_CHANGED')
         result = assignment['return']
         require(result is not None and result['status'] == 'SUCCEEDED' and result['return_digest'] == request['return_digest'], 'EXACT_SUCCESSFUL_RETURN_REQUIRED')
@@ -729,9 +790,21 @@ def export(store, session, owner):
                          'covered_scope': [] if episode is None else episode['join']['covered'],
                          'pending_scope': [{key: row[key] for key in ('id', 'version', 'kind')} for row in rows if row['version'] > row['consumed_version']]},
              'signals': source['signals'], 'non_qualifying': source['non_qualifying'], 'pre_h0_boundaries': source['pre_h0_boundaries'],
+             'late_corroboration': source.get('late_corroboration', {}),
              'episode': episode, 'dialect_verification': DIALECT_VERIFICATION, 'native_producer_runtime_equivalence': 'UNVERIFIED', 'authority_ceiling': 'NONE'}
     require(path.read_bytes() == before, 'SELECTED_EPISODE_CHANGED_DURING_READ')
     return {**value, 'export_digest': digest(canonical(value))}
+
+
+def session_start_in_interval(value, boundary, start):
+    """Producer window: after this boundary row, no later than the next boundary row.
+
+    The export shows only registered and manual boundaries. Where none follows, the
+    upper bound is unavailable and stays unverified; the lower bound is always checked.
+    """
+    later = [item['proof']['boundary']['offset'] for item in value['pending']['observations']] + [item['offset'] for item in value['non_qualifying']]
+    ceiling = min((offset for offset in later if offset > boundary['offset']), default=None)
+    return start['transcript_bytes'] >= boundary['offset'] + boundary['bytes'] and (ceiling is None or start['transcript_bytes'] <= ceiling)
 
 
 def verify_export(value, check_transcripts=False):
@@ -745,6 +818,18 @@ def verify_export(value, check_transcripts=False):
         require(row['id'] == occurrence_id(value['session_id'], row['proof']['boundary']) and row['kind'] == 'COMPLETED_RESUMED_BOUNDARY'
                 and row['proof']['boundary']['trigger'] == 'auto' and row['proof']['boundary']['offset'] >= value['h0_anchor']['prefix_bytes']
                 and row['proof']['h0'] == {key: value['h0'][key] for key in ('binding_generation', 'applicable_continuity_generation', 'applicable_continuity_receipt')}, 'EXPORT_OCCURRENCE_INVALID')
+    for row in rows.values():
+        association = row['proof'].get('precompact_association')
+        require(isinstance(association, dict) and association['basis'] == 'TEMPORAL_INTERVAL_ONLY' and association['host_event_identity'] == 'NOT_ESTABLISHED'
+                and association['abandoned_signal_exclusion'] == 'NOT_ESTABLISHED' and association['selected'] == row['proof']['precompact_signal']['event_sha256']
+                and association['selected'] in association['candidates'], 'EXPORT_ASSOCIATION_INVALID')
+    for row in rows.values():
+        start = row['proof']['session_start_compact']
+        require(start is None or session_start_in_interval(value, row['proof']['boundary'], start), 'EXPORT_SESSION_START_INTERVAL_INVALID')
+    for identifier, late in value.get('late_corroboration', {}).items():
+        boundary = rows[identifier]['proof']['boundary'] if identifier in rows else None
+        require(boundary is not None and rows[identifier]['proof']['session_start_compact'] is None and late['basis'] == 'RECORDED_AFTER_REGISTRATION'
+                and session_start_in_interval(value, boundary, late['session_start_compact']), 'EXPORT_LATE_CORROBORATION_INVALID')
     pending = [{'id': row['id'], 'version': row['version'], 'kind': row['kind']} for row in value['pending']['observations'] if row['version'] > row['consumed_version']]
     require(pending == value['pending']['pending_scope'], 'EXPORT_PENDING_SCOPE_MISMATCH')
     episode = value['episode']

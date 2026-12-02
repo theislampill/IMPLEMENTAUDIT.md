@@ -427,16 +427,16 @@
       {
         "path": "source-peers/native-runtime/skills/implementaudit/scripts/compaction-source-owner-claude-code.py",
         "materialized_path": "skills/implementaudit/scripts/compaction-source-owner-claude-code.py",
-        "bytes": 51495,
-        "sha256": "dfe7082f269e17b662ba2b949bf3154a3a80391b5cdc541d56dde5a4e649b66f",
+        "bytes": 57421,
+        "sha256": "4f5a5d82ff220fa7f2b9a702fa18e5d1425574ae273cfa4185e6fcafe8610885",
         "mode": "100644",
         "state": "UNSELECTED_SOURCE_ONLY"
       },
       {
         "path": "source-peers/native-runtime/skills/implementaudit/references/claude-compaction-source.md",
         "materialized_path": "skills/implementaudit/references/claude-compaction-source.md",
-        "bytes": 9610,
-        "sha256": "d9c8e7867cef6b69af934266fa427a60a94b622931abf88ef6205e13df9e5420",
+        "bytes": 13665,
+        "sha256": "02ce622be4a9682d8076875786f8767cfbb49ac51a65dc5fb57f37206494bfee",
         "mode": "100644",
         "state": "UNSELECTED_SOURCE_ONLY"
       }

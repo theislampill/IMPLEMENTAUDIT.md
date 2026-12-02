@@ -6,6 +6,7 @@ here is live Claude Code evidence or proof of a native occurrence.
 from __future__ import annotations
 
 import hashlib
+import importlib.util
 import json
 import os
 import shutil
@@ -429,6 +430,353 @@ class ClaudeCompactionSourceCases(unittest.TestCase):
         code, joined = f.owner('join', request)
         self.assertEqual(code, 0)
         self.assertRefused(f.owner('join', {**request, 'acceptance': '1' * 64}), 'ADMITTED_EPISODE_RETRY_DIFFERS')
+
+
+    def test_boundary_binds_nearest_precompact_signal(self):
+        f = self.f
+        f.h0(); f.turn(); f.bind_h0()
+        abandoned = f.hook('PreCompact', trigger='auto')
+        f.boundary(with_reentry=False)  # CONSTRUCTED: a boundary row that never re-enters
+        real = f.hook('PreCompact', trigger='auto')
+        uuid = f.boundary()
+        outcome = f.hook('SessionStart', source='compact')
+        self.assertEqual([item['uuid'] for item in outcome['registered']], [uuid])
+        self.assertNotEqual(abandoned['transcript_bytes'], real['transcript_bytes'])
+        code, exported = f.owner('export')
+        self.assertEqual(code, 0, exported)
+        proof = exported['pending']['observations'][0]['proof']
+        self.assertEqual(proof['precompact_signal']['transcript_bytes'], real['transcript_bytes'])
+        code, status = f.owner('status')
+        self.assertEqual([item['transcript_bytes'] for item in status['unmatched_precompact_signals']], [abandoned['transcript_bytes']])
+
+    def test_missed_session_start_not_borrowed_by_earlier_boundary(self):
+        f = self.f
+        f.h0(); f.turn(); f.bind_h0()
+        f.hook('PreCompact', trigger='auto')
+        first = f.boundary()  # CONSTRUCTED: the SessionStart(compact) for this compaction is never delivered
+        f.turn('between compactions')
+        f.hook('PreCompact', trigger='auto')
+        second = f.boundary()
+        outcome = f.hook('SessionStart', source='compact')
+        self.assertEqual([item['uuid'] for item in outcome['registered']], [first, second])
+        code, exported = f.owner('export')
+        rows = exported['pending']['observations']
+        self.assertEqual([row['proof']['boundary']['uuid'] for row in rows], [first, second])
+        self.assertIsNone(rows[0]['proof']['session_start_compact'])
+        self.assertIsNotNone(rows[1]['proof']['session_start_compact'])
+
+    def test_joined_retry_requires_current_h0(self):
+        f = self.f
+        returned, subject, request = self.joined()
+        code, joined = f.owner('join', request)
+        self.assertEqual(code, 0, joined)
+        self.assertEqual(f.owner('join', request), (0, joined))
+        p = f.rebind()
+        self.assertEqual(p.returncode, 0, p.stdout)
+        state = next((f.store / 'compaction-audits-v1' / 'hosts' / 'claude').glob('*/pending.json'))
+        before = state.read_bytes()
+        self.assertRefused(f.owner('join', request), 'H0_CURRENTNESS_CHANGED')
+        self.assertRefused(f.owner('export'), 'H0_CURRENTNESS_CHANGED')
+        self.assertEqual(state.read_bytes(), before)
+
+    def test_interruption_after_episode_write_before_state_commit(self):
+        f = self.f
+        returned, subject, request = self.joined()
+        state = next((f.store / 'compaction-audits-v1' / 'hosts' / 'claude').glob('*/pending.json'))
+        episodes = state.parent / 'episodes'
+        before = state.read_bytes()
+        # CONSTRUCTED interruption: only the pending.json commit fails; the immutable episode file lands first.
+        crash = ('import os,runpy,sys\n'
+                 'real = os.replace\n'
+                 'def boom(src, dst, *a, **k):\n'
+                 '    if os.path.basename(str(dst)) == "pending.json": raise OSError("CONSTRUCTED interruption")\n'
+                 '    return real(src, dst, *a, **k)\n'
+                 'os.replace = boom\n'
+                 'sys.argv = sys.argv[1:]\n'
+                 'runpy.run_path(sys.argv[0], run_name="__main__")\n')
+        p = subprocess.run([sys.executable, '-B', '-c', crash, str(OWNER), '--store', str(f.store), '--owner-id', OWNER_ID, '--session', f.session, 'join'],
+                           input=json.dumps(request).encode(), capture_output=True, timeout=120)
+        self.assertEqual(p.returncode, 2, p.stdout)
+        self.assertEqual(state.read_bytes(), before)
+        written = sorted(item.name for item in episodes.iterdir())
+        self.assertEqual(len(written), 1)
+        self.assertEqual([item.name for item in state.parent.iterdir() if item.name.startswith('.pending.json.')], [])
+        self.assertEqual(len(f.owner('status')[1]['pending']), 2)
+        code, joined = f.owner('join', request)
+        self.assertEqual(code, 0, joined)
+        self.assertEqual(sorted(item.name for item in episodes.iterdir()), written)
+        self.assertEqual(Path(joined['episode']['path']).name, written[0])
+        self.assertEqual(f.owner('status')[1]['pending'], [f.items[1]])
+
+
+    def test_unmatched_signal_not_counted_for_later_boundary(self):
+        f = self.f
+        f.h0(); f.turn(); f.bind_h0()
+        stale = f.hook('PreCompact', trigger='auto')
+        f.boundary(with_reentry=False)  # CONSTRUCTED: the first boundary never re-enters, so its signal stays unmatched
+        second = f.boundary()           # CONSTRUCTED: no PreCompact hook was delivered for this boundary
+        outcome = f.hook('SessionStart', source='compact')
+        self.assertEqual(outcome['registered'], [])
+        self.assertIn({'uuid': second, 'reason': 'BOUNDARY_WITHOUT_PRECOMPACT_SIGNAL'}, outcome['refused'])
+        code, status = f.owner('status')
+        self.assertEqual(status['pending'], [])
+        self.assertEqual([item['transcript_bytes'] for item in status['unmatched_precompact_signals']], [stale['transcript_bytes']])
+        # The missing evidence stays unknown; a later boundary with its own signal still registers.
+        fresh = f.hook('PreCompact', trigger='auto')
+        third = f.boundary()
+        outcome = f.hook('SessionStart', source='compact')
+        self.assertEqual([item['uuid'] for item in outcome['registered']], [third])
+        code, exported = f.owner('export')
+        rows = exported['pending']['observations']
+        self.assertEqual([row['proof']['boundary']['uuid'] for row in rows], [third])
+        self.assertEqual(rows[0]['proof']['precompact_signal']['transcript_bytes'], fresh['transcript_bytes'])
+        self.assertNotEqual(fresh['transcript_bytes'], stale['transcript_bytes'])
+
+    def late_row(self):
+        f = self.f
+        row = f.row(type='user', uuid=f.uuid(), parentUuid=f.last, message={'role': 'user', 'content': 'CONSTRUCTED late row'})
+        return (json.dumps(row) + '\n').encode(), row
+
+    def test_hook_read_waits_for_partial_tail_then_reads_only_complete_rows(self):
+        f = self.f
+        f.h0(); f.turn(); f.bind_h0()
+        spec = importlib.util.spec_from_file_location('_claude_owner_under_test', OWNER)
+        owner = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(owner)
+        wire, row = self.late_row()
+        f.append(raw=wire[:20])
+        calls = []
+
+        def settle(_):
+            calls.append(1)
+            with open(f.transcript, 'ab') as stream:
+                stream.write(wire[20:])
+        seen = []
+        original = owner.time.sleep
+        owner.time.sleep = settle
+        try:
+            observed = owner.read_settled(f.transcript, lambda desc, item: seen.append(item))
+        finally:
+            owner.time.sleep = original
+        self.assertEqual(len(calls), 1)
+        self.assertEqual(seen[-1]['uuid'], row['uuid'])
+        self.assertEqual(observed['bytes'], len(f.transcript.read_bytes()))
+        # A read that never settles still refuses, and the pause is bounded.
+        f.append(raw=wire[:20])
+        calls.clear()
+        owner.time.sleep = lambda _: calls.append(1)
+        try:
+            with self.assertRaises(owner.Refusal) as caught:
+                owner.read_settled(f.transcript, lambda desc, item: None)
+        finally:
+            owner.time.sleep = original
+        self.assertIn('TRANSCRIPT_TRUNCATED_OR_PARTIAL_TAIL', str(caught.exception))
+        self.assertEqual(len(calls), owner.HOOK_READ_ATTEMPTS - 1)
+
+    def test_persistent_partial_tail_records_no_signal(self):
+        f = self.f
+        f.h0(); f.turn(); f.bind_h0()
+        wire, row = self.late_row()
+        f.append(raw=wire[:20])
+        self.assertIn('TRANSCRIPT_TRUNCATED_OR_PARTIAL_TAIL', f.hook('PreCompact', trigger='auto')['reason'])
+        code, status = f.owner('status')
+        self.assertEqual((status['unmatched_precompact_signals'], status['signal_observations']), ([], 0))
+        f.append(raw=wire[20:])
+        self.assertEqual(f.hook('PreCompact', trigger='auto')['status'], 'PRECOMPACT_SIGNAL_RECORDED')
+        self.assertEqual(f.owner('status')[1]['signal_observations'], 1)
+
+
+    # CONSTRUCTED lifecycle orders. None of these transcripts or hook payloads is live evidence.
+    def association(self, identifier, candidates):
+        return {'id': identifier, 'basis': 'TEMPORAL_INTERVAL_ONLY', 'candidates': candidates,
+                'host_event_identity': 'NOT_ESTABLISHED', 'abandoned_signal_exclusion': 'NOT_ESTABLISHED'}
+
+    def test_missing_real_hook_is_not_distinguishable_from_abandoned_signal(self):
+        f = self.f
+        f.h0(); f.turn(); f.bind_h0()
+        only = f.hook('PreCompact', trigger='auto')  # abandoned, or the real hook: the interval cannot say
+        uuid = f.boundary()
+        outcome = f.hook('SessionStart', source='compact')
+        self.assertEqual([item['uuid'] for item in outcome['registered']], [uuid])
+        code, exported = f.owner('export')
+        row = exported['pending']['observations'][0]
+        proof = row['proof']
+        self.assertEqual(proof['precompact_signal']['transcript_bytes'], only['transcript_bytes'])
+        self.assertEqual(proof['precompact_association']['candidates'], [proof['precompact_signal']['event_sha256']])
+        self.assertEqual(proof['precompact_association']['basis'], 'TEMPORAL_INTERVAL_ONLY')
+        self.assertEqual((proof['precompact_association']['host_event_identity'], proof['precompact_association']['abandoned_signal_exclusion']),
+                         ('NOT_ESTABLISHED', 'NOT_ESTABLISHED'))
+        self.assertEqual(proof['precompact_association']['interval']['end_bytes'], proof['boundary']['offset'])
+        code, status = f.owner('status')
+        self.assertEqual(status['precompact_association'], [self.association(row['id'], 1)])
+
+    def test_two_candidates_are_exposed_and_only_the_nearest_is_consumed(self):
+        f = self.f
+        f.h0(); f.turn(); f.bind_h0()
+        first = f.hook('PreCompact', trigger='auto')
+        f.turn('constructed activity after the first delivery')
+        second = f.hook('PreCompact', trigger='auto')
+        f.boundary()
+        f.hook('SessionStart', source='compact')
+        code, exported = f.owner('export')
+        proof = exported['pending']['observations'][0]['proof']
+        self.assertEqual(len(proof['precompact_association']['candidates']), 2)
+        self.assertEqual(proof['precompact_association']['candidates'][-1], proof['precompact_signal']['event_sha256'])
+        self.assertEqual(proof['precompact_signal']['transcript_bytes'], second['transcript_bytes'])
+        code, status = f.owner('status')
+        self.assertEqual([item['transcript_bytes'] for item in status['unmatched_precompact_signals']], [first['transcript_bytes']])
+
+    def test_release_subject_and_export_carry_the_association_limits(self):
+        f = self.f
+        returned, subject, request = self.joined()
+        self.assertEqual(subject['subject']['precompact_association'], [self.association(f.items[0]['id'], 1)])
+        self.assertEqual(f.owner('join', request)[0], 0)
+        code, exported = f.owner('export')
+        tampered = json.loads(json.dumps(exported))
+        del tampered['pending']['observations'][0]['proof']['precompact_association']
+        body = {key: item for key, item in tampered.items() if key != 'export_digest'}
+        tampered['export_digest'] = hashlib.sha256(json.dumps(body, sort_keys=True, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest()
+        p = run([OWNER, 'verify-export'], json.dumps(tampered).encode())
+        self.assertEqual(p.returncode, 2)
+        self.assertIn('EXPORT_ASSOCIATION_INVALID', json.loads(p.stdout)['reason'])
+
+    def test_session_start_before_reentry_is_corroborated_at_registration(self):
+        f = self.f
+        f.h0(); f.turn(); f.bind_h0()
+        f.hook('PreCompact', trigger='auto')
+        uuid = f.boundary(with_reentry=False)
+        started = f.hook('SessionStart', source='compact')  # fires before any re-entry row exists
+        self.assertEqual((started['registered'], started['awaiting']), ([], [uuid]))
+        summary = f.uuid()
+        f.append(f.row(type='user', uuid=summary, parentUuid=uuid, isCompactSummary=True, isVisibleInTranscriptOnly=True,
+                       message={'role': 'user', 'content': 'CONSTRUCTED summary'}))
+        f.last = summary
+        f.turn('constructed post-compaction re-entry')
+        code, scanned = f.owner('scan')
+        self.assertEqual([item['uuid'] for item in scanned['registered']], [uuid])
+        code, exported = f.owner('export')
+        self.assertIsNotNone(exported['pending']['observations'][0]['proof']['session_start_compact'])
+        self.assertEqual(exported['late_corroboration'], {})
+
+    def test_late_session_start_is_recorded_beside_the_immutable_observation(self):
+        f = self.f
+        f.h0(); f.turn(); f.bind_h0()
+        f.compaction()
+        f.turn('between compactions')
+        f.hook('PreCompact', trigger='auto')
+        f.boundary()  # scan registers this boundary before its SessionStart(compact) arrives
+        code, scanned = f.owner('scan')
+        self.assertEqual((code, len(scanned['registered'])), (0, 1))
+        code, status = f.owner('status')
+        items = [{'id': row['id'], 'version': 1, 'kind': 'COMPLETED_RESUMED_BOUNDARY'} for row in status['occurrences']]
+        code, reserved = f.owner('reserve', {'child_id': 'audit-first', 'bounded_purpose': 'first only', 'scope': [items[0]]})
+        self.assertEqual(code, 0, reserved)
+        line = 'IMPLEMENTAUDIT_COMPACTION_RESULT obligation={} status=SUCCEEDED covered={}@1'.format(reserved['obligation_digest'], items[0]['id'])
+        _, final = f.child('aconstructed05', reserved['delivery_marker'], line)
+        code, observed = f.owner('observe-child', {'child_id': 'audit-first', 'agent_id': 'aconstructed05'})
+        self.assertEqual(code, 0, observed)
+        code, returned = f.owner('return', {'child_id': 'audit-first', 'observation_id': observed['observation_id'], 'result_row_uuid': final})
+        self.assertEqual(code, 0, returned)
+        code, subject = f.owner('release-subject', {'child_id': 'audit-first', 'return_digest': returned['return_digest']})
+        request = {'child_id': 'audit-first', 'return_digest': returned['return_digest'], 'acceptance': subject['subject_digest'], 'covered': [items[0]]}
+        code, joined = f.owner('join', request)
+        self.assertEqual(code, 0, joined)
+        code, before = f.owner('export')
+        self.assertEqual(before['late_corroboration'], {})
+        self.assertIsNone(before['pending']['observations'][1]['proof']['session_start_compact'])
+        late = f.hook('SessionStart', source='compact')
+        self.assertEqual((late['status'], late['registered']), ('SCANNED', []))
+        code, after = f.owner('export')
+        second = after['pending']['observations'][1]
+        self.assertEqual(list(after['late_corroboration']), [second['id']])
+        entry = after['late_corroboration'][second['id']]
+        self.assertEqual((entry['basis'], entry['initial_observation']), ('RECORDED_AFTER_REGISTRATION', 'UNCHANGED'))
+        self.assertGreaterEqual(entry['session_start_compact']['transcript_bytes'], second['proof']['boundary']['offset'] + second['proof']['boundary']['bytes'])
+        # No duplicate occurrence, no change to the observations, covered scope or the completed assignment.
+        self.assertEqual(after['pending']['observations'], before['pending']['observations'])
+        self.assertEqual(after['pending']['covered_scope'], before['pending']['covered_scope'])
+        self.assertEqual(after['pending']['pending_scope'], before['pending']['pending_scope'])
+        self.assertEqual(after['episode'], before['episode'])
+        self.assertEqual(f.owner('join', request), (0, joined))
+        self.assertEqual(f.owner('status')[1]['pending'], [items[1]])
+        self.assertEqual(f.owner('scan')[1]['registered'], [])
+        self.assertEqual(f.owner('export')[1]['late_corroboration'], after['late_corroboration'])
+        p = run([OWNER, '--check-transcripts', 'verify-export'], json.dumps(after).encode())
+        self.assertEqual(p.returncode, 0, p.stdout)
+
+
+    # CONSTRUCTED cold-verification interval cases. The exports are forged from constructed fixtures.
+    def sealed(self, value):
+        body = {key: item for key, item in value.items() if key != 'export_digest'}
+        value['export_digest'] = hashlib.sha256(json.dumps(body, sort_keys=True, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest()
+        return json.dumps(value).encode()
+
+    def verify(self, value):
+        p = run([OWNER, 'verify-export'], self.sealed(json.loads(json.dumps(value))))
+        return p.returncode, json.loads(p.stdout)
+
+    def test_cold_verification_bounds_late_session_start_by_the_next_boundary(self):
+        f = self.f
+        f.h0(); f.turn(); f.bind_h0()
+        f.hook('PreCompact', trigger='auto')
+        f.boundary()  # registered by scan before any SessionStart(compact)
+        self.assertEqual(len(f.owner('scan')[1]['registered']), 1)
+        f.turn('between compactions')
+        f.hook('PreCompact', trigger='auto')
+        f.boundary()
+        f.hook('SessionStart', source='compact')  # lands after the second boundary only
+        code, exported = f.owner('export')
+        first, second = exported['pending']['observations']
+        self.assertEqual(exported['late_corroboration'], {})
+        self.assertIsNone(first['proof']['session_start_compact'])
+        self.assertIsNotNone(second['proof']['session_start_compact'])
+        self.assertEqual(self.verify(exported)[0], 0)
+        limit = second['proof']['boundary']['offset']
+        forged = json.loads(json.dumps(exported))
+        entry = {'session_start_compact': {'event_sha256': '0' * 64, 'transcript_bytes': limit},
+                 'basis': 'RECORDED_AFTER_REGISTRATION', 'initial_observation': 'UNCHANGED'}
+        forged['late_corroboration'] = {first['id']: entry}
+        self.assertEqual(self.verify(forged)[0], 0)  # exactly at the next boundary row is inside the window
+        entry['session_start_compact']['transcript_bytes'] = limit + 1
+        code, value = self.verify(forged)
+        self.assertEqual(code, 2)
+        self.assertIn('EXPORT_LATE_CORROBORATION_INVALID', value['reason'])
+        entry['session_start_compact']['transcript_bytes'] = first['proof']['boundary']['offset'] + first['proof']['boundary']['bytes'] - 1
+        self.assertIn('EXPORT_LATE_CORROBORATION_INVALID', self.verify(forged)[1]['reason'])
+
+    def test_cold_verification_bounds_on_time_session_start_by_the_next_boundary(self):
+        f = self.f
+        f.two_boundaries()
+        code, exported = f.owner('export')
+        first, second = exported['pending']['observations']
+        self.assertEqual(self.verify(exported)[0], 0)
+        forged = json.loads(json.dumps(exported))
+        start = forged['pending']['observations'][0]['proof']['session_start_compact']
+        start['transcript_bytes'] = second['proof']['boundary']['offset'] + 1
+        code, value = self.verify(forged)
+        self.assertEqual(code, 2)
+        self.assertIn('EXPORT_SESSION_START_INTERVAL_INVALID', value['reason'])
+        start['transcript_bytes'] = first['proof']['boundary']['offset']
+        self.assertIn('EXPORT_SESSION_START_INTERVAL_INVALID', self.verify(forged)[1]['reason'])
+
+    def test_cold_verification_keeps_the_limit_when_no_next_boundary_is_exported(self):
+        f = self.f
+        f.h0(); f.turn(); f.bind_h0()
+        f.hook('PreCompact', trigger='auto')
+        f.boundary()
+        self.assertEqual(len(f.owner('scan')[1]['registered']), 1)
+        f.hook('SessionStart', source='compact')
+        code, exported = f.owner('export')
+        row = exported['pending']['observations'][0]
+        late = exported['late_corroboration'][row['id']]
+        self.assertEqual(self.verify(exported)[0], 0)
+        # No later boundary is in the export, so the upper bound is unavailable and stays unverified;
+        # the lower bound is still enforced.
+        forged = json.loads(json.dumps(exported))
+        forged['late_corroboration'][row['id']]['session_start_compact']['transcript_bytes'] = late['session_start_compact']['transcript_bytes'] + 10 ** 6
+        self.assertEqual(self.verify(forged)[0], 0)
+        forged['late_corroboration'][row['id']]['session_start_compact']['transcript_bytes'] = row['proof']['boundary']['offset']
+        self.assertIn('EXPORT_LATE_CORROBORATION_INVALID', self.verify(forged)[1]['reason'])
 
 
 class ClaudeSourcePeerManifestCases(unittest.TestCase):
