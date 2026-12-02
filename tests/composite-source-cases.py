@@ -2710,7 +2710,15 @@ else:
         retained_checker = (ROOT / "test-support/work-graph-registry/composite-prefix23-before-evolved-docs"
                             / "check-public-claim-boundaries.sh.gz")
         previous_checker = {"sha256": hashlib.sha256(gzip.decompress(retained_checker.read_bytes())).hexdigest()}
-        stage_b = programs | {claim_checker: previous_checker}
+        with self.assertRaisesRegex(ValueError, "executable"):
+            prefix.validate_programs({"files": programs | {claim_checker: previous_checker}},
+                                     profile=prefix.STAGE_B_COMPOSITE_PROFILE)
+        # Stage B accepted its original physical builder. V30 is source receiving only.
+        fixture = load("retained_stage_b_programs", ROOT / "tests/c5-selected-source-fixture.py")
+        builder = "scripts/package-contract.py"
+        previous_builder, _ = fixture.pre_f_members(ROOT)[builder]
+        stage_b = programs | {claim_checker: previous_checker,
+                              builder: {"sha256": hashlib.sha256(previous_builder).hexdigest()}}
         prefix.validate_programs({"files": stage_b}, profile=prefix.STAGE_B_COMPOSITE_PROFILE)
         # The closed shared-successor profile binds the previous repo-only builder.
         with self.assertRaisesRegex(ValueError, "executable"):
