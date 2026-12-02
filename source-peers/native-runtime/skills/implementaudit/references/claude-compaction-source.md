@@ -166,13 +166,45 @@ re-entry rows exist.
 
 ```bash
 CL scan      # registers any boundary whose re-entry row now exists (idempotent)
-CL status    # pending == [first, second]; available_scope; unmatched_precompact_signals
+CL status    # occurrences (offset-sorted), pending (hash-sorted by ID), available_scope, unmatched_precompact_signals
 ```
 
 ### 4. Reserve the first occurrence only
 
+`status.pending` is in hash-sorted ID order after any write/load cycle because
+`save()` emits `state.observations` with `sort_keys=True`. `status.pending[0]`
+selects by hash order and may be a later physical occurrence. Use
+`status.occurrences` (explicitly sorted by `proof.boundary.offset`) to find the
+first pending occurrence by offset, then consult `status.available_scope` and
+`status.assigned_scope` from the same status read. `status.pending` carries the
+exact `{id, version, kind}` for each pending item; use those values directly for
+the reserve scope rather than constructing them independently. If the first
+pending occurrence by offset is already assigned, the script below reports its
+`child_id` to stderr and exits non-zero without issuing a reserve call; wait for
+that assignment to complete before re-running this step.
+
 ```bash
-FIRST='{"id":"claude-boundary-<sha>","version":1,"kind":"COMPLETED_RESUMED_BOUNDARY"}'   # copy from status.pending[0]
+FIRST=$(CL status | python3 -c "
+import json, sys
+s = json.load(sys.stdin)
+pending_map  = {x['id']: x for x in s['pending']}
+avail_ids    = {x['id'] for x in s['available_scope']}
+assigned_map = {x['id']: x for x in s['assigned_scope']}
+for o in s['occurrences']:
+    if o['id'] not in pending_map:
+        continue
+    item = pending_map[o['id']]
+    if o['id'] in avail_ids:
+        print(json.dumps({'id': item['id'], 'version': item['version'], 'kind': item['kind']}))
+        sys.exit(0)
+    if o['id'] in assigned_map:
+        print('FIRST_PENDING_ASSIGNED child_id=' + assigned_map[o['id']]['child_id'], file=sys.stderr)
+        sys.exit(1)
+    print('FIRST_PENDING_INCONSISTENT: id absent from both available_scope and assigned_scope', file=sys.stderr)
+    sys.exit(1)
+print('NO_PENDING_OCCURRENCES', file=sys.stderr)
+sys.exit(1)
+") || { echo 'Selection did not succeed; see stderr above.'; exit 1; }
 echo "{\"child_id\":\"audit-first\",\"bounded_purpose\":\"audit first compaction\",\"scope\":[$FIRST]}" | CL reserve
 ```
 

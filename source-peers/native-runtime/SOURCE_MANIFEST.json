@@ -435,8 +435,8 @@
       {
         "path": "source-peers/native-runtime/skills/implementaudit/references/claude-compaction-source.md",
         "materialized_path": "skills/implementaudit/references/claude-compaction-source.md",
-        "bytes": 13665,
-        "sha256": "02ce622be4a9682d8076875786f8767cfbb49ac51a65dc5fb57f37206494bfee",
+        "bytes": 15322,
+        "sha256": "b2d7c6eaa2fa8fbf4c0a05ca77cee5ae995e368423308cc1dfa0a5d394769634",
         "mode": "100644",
         "state": "UNSELECTED_SOURCE_ONLY"
       }

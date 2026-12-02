@@ -509,6 +509,96 @@ class ClaudeCompactionSourceCases(unittest.TestCase):
         self.assertEqual(f.owner('status')[1]['pending'], [f.items[1]])
 
 
+    # ---- CONSTRUCTED ordering controls (pending ID-sort vs occurrences offset-sort)
+
+    def test_constructed_occurrences_offset_sorted_pending_id_sorted(self):
+        """CONSTRUCTED fixture. After any write/load cycle save() emits state.observations
+        with sort_keys=True, so outstanding() iterates in alphabetical-by-sha256-ID order.
+        status.pending reflects that hash order, not transcript offset order. status.occurrences
+        is explicitly sorted by proof.boundary.offset in status_value(); that is the correct
+        basis for selecting the first occurrence. This test verifies both orderings.
+        Every transcript here is a CONSTRUCTED fixture; none is live evidence.
+        """
+        f = self.f
+        f.two_boundaries()
+        code, status = f.owner('status')
+        self.assertEqual(code, 0)
+        self.assertEqual(len(status['pending']), 2)
+        self.assertEqual(len(status['occurrences']), 2)
+        # occurrences is explicitly sorted by transcript offset
+        offsets = [x['offset'] for x in status['occurrences']]
+        self.assertEqual(offsets, sorted(offsets))
+        self.assertLess(offsets[0], offsets[1])
+        # pending is sorted by ID string (hash order) after save/load; it may or may not
+        # match offset order depending on the sha256 values of the boundary rows
+        pending_ids = [x['id'] for x in status['pending']]
+        self.assertEqual(pending_ids, sorted(pending_ids))
+        # both fields cover the same occurrence set
+        self.assertEqual(set(pending_ids), {x['id'] for x in status['occurrences']})
+        # the correct first occurrence is occurrences[0], whose offset is smallest
+        first_by_offset_id = status['occurrences'][0]['id']
+        avail_map = {x['id']: x for x in status['available_scope']}
+        self.assertIn(first_by_offset_id, avail_map)
+        # reserve using the exact {id, version, kind} from available_scope (not hardcoded values)
+        first = avail_map[first_by_offset_id]
+        self.assertEqual(first['kind'], 'COMPLETED_RESUMED_BOUNDARY')
+        code, reserved = f.owner('reserve', {'child_id': 'audit-offset-first', 'bounded_purpose': 'first by offset', 'scope': [first]})
+        self.assertEqual(code, 0, reserved)
+        self.assertEqual(reserved['obligation']['covered_boundary_versions'], [first])
+
+    def test_constructed_first_by_offset_assigned_stops_selection(self):
+        """CONSTRUCTED fixture. When the earliest occurrence by transcript offset is already
+        assigned, the correct selection procedure identifies it as the first pending
+        occurrence by offset, finds it in assigned_scope (not available_scope), reports its
+        child_id, and stops without issuing a reserve call. The second occurrence remains
+        available and untouched. No reserve call is issued for either occurrence here.
+        Every transcript here is a CONSTRUCTED fixture; none is live evidence.
+        """
+        f = self.f
+        f.two_boundaries()
+        code, status = f.owner('status')
+        self.assertEqual(code, 0)
+        # use exact {id, version, kind} from available_scope, not hardcoded values
+        avail_map = {x['id']: x for x in status['available_scope']}
+        first_by_offset = avail_map[status['occurrences'][0]['id']]
+        second_by_offset_id = status['occurrences'][1]['id']
+        # reserve the first by offset to simulate the already-assigned state
+        code, reserved = f.owner('reserve', {'child_id': 'audit-first', 'bounded_purpose': 'first only', 'scope': [first_by_offset]})
+        self.assertEqual(code, 0, reserved)
+        # re-read status: first by offset is now assigned, not available
+        code, status2 = f.owner('status')
+        self.assertEqual(code, 0)
+        pending_map  = {x['id']: x for x in status2['pending']}
+        avail_ids    = {x['id'] for x in status2['available_scope']}
+        assigned_map = {x['id']: x for x in status2['assigned_scope']}
+        # occurrences still lists both in offset order and both remain pending
+        occ_ids = [x['id'] for x in status2['occurrences']]
+        self.assertEqual(occ_ids, [first_by_offset['id'], second_by_offset_id])
+        self.assertIn(first_by_offset['id'], pending_map)
+        self.assertIn(second_by_offset_id, pending_map)
+        # correct selection loop: finds the first pending occurrence by offset
+        # it is in assigned_scope, not available_scope -> report and stop
+        selected_id = None
+        stop_reason = None
+        for o in status2['occurrences']:
+            if o['id'] not in pending_map:
+                continue
+            if o['id'] in avail_ids:
+                selected_id = o['id']
+            elif o['id'] in assigned_map:
+                stop_reason = 'FIRST_PENDING_ASSIGNED'
+                stop_child  = assigned_map[o['id']]['child_id']
+            else:
+                stop_reason = 'FIRST_PENDING_INCONSISTENT'
+            break
+        # first pending by offset is assigned: selection must stop, not fall through to second
+        self.assertIsNone(selected_id)
+        self.assertEqual(stop_reason, 'FIRST_PENDING_ASSIGNED')
+        self.assertEqual(stop_child, 'audit-first')
+        # second occurrence is still available and untouched (no reserve was issued for it)
+        self.assertIn(second_by_offset_id, avail_ids)
+        self.assertNotIn(second_by_offset_id, assigned_map)
+
     def test_unmatched_signal_not_counted_for_later_boundary(self):
         f = self.f
         f.h0(); f.turn(); f.bind_h0()
