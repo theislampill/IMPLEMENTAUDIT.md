@@ -46,7 +46,7 @@ Out of scope: README.md — the inline-section alternative was rejected at Analy
 ## Mandatory commands
 
 - test -s docs/quickstart-fragment.md — property: structural; scope: file exists and is non-empty, not content quality; expected: exit 0 when the file exists and is non-empty
-- grep -c '^[0-9]\.' docs/quickstart-fragment.md — property: behavioral; scope: the numbered-step count in the produced doc; expected: outputs 4 and exits 0
+- grep -c '^[0-9]\.' docs/quickstart-fragment.md — property: behavioral; acceptance: non-textual; scope: the numbered-step count in the produced doc; expected: outputs 4 and exits 0
 
 ## Evidence required
 

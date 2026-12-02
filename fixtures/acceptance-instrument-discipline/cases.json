@@ -897,6 +897,69 @@
       ],
       "expected": "WARN",
       "diagnostic": "WARNING legacy spec"
+    },
+    {
+      "id": "tagged-omitted-acceptance",
+      "commands": [
+        "- score output — property: behavioral; scope: scored response text only; expected: exit 0 with PASS"
+      ],
+      "expected": "FAIL",
+      "diagnostic": "acceptance:"
+    },
+    {
+      "id": "tagged-blank-acceptance",
+      "commands": [
+        "- score output — property: behavioral; acceptance: ; scope: scored response text only; expected: exit 0 with PASS"
+      ],
+      "expected": "FAIL",
+      "diagnostic": "acceptance:"
+    },
+    {
+      "id": "tagged-invalid-acceptance",
+      "commands": [
+        "- score output — property: behavioral; acceptance: textual; scope: scored response text only; expected: exit 0 with PASS"
+      ],
+      "expected": "FAIL",
+      "diagnostic": "acceptance:"
+    },
+    {
+      "id": "tagged-acceptance-prefix-alias",
+      "commands": [
+        "- score output — property: behavioral; acceptance: non-textual-extra; scope: scored response text only; expected: exit 0 with PASS"
+      ],
+      "expected": "FAIL",
+      "diagnostic": "acceptance:"
+    },
+    {
+      "id": "mixed-acceptance-declarations",
+      "commands": [
+        "- run computation — property: behavioral; acceptance: non-textual; scope: numeric equality; expected: exit 0",
+        "- score output — property: behavioral; scope: scored response text only; expected: exit 0 with PASS"
+      ],
+      "expected": "FAIL",
+      "diagnostic": "acceptance:"
+    },
+    {
+      "id": "duplicate-acceptance-declarations",
+      "commands": [
+        "- score output — property: behavioral; acceptance: non-textual; acceptance: free-text; scope: scored response text only; expected: exit 0 with PASS; paraphrase_control: legitimate wording; inversion_control: inverted wording; forbidden_instruction_phrases: expected verdict"
+      ],
+      "expected": "FAIL",
+      "diagnostic": "acceptance:"
+    },
+    {
+      "id": "explicit-non-textual-no-paired-controls",
+      "commands": [
+        "- run computation — property: behavioral; acceptance: non-textual; scope: numeric equality; expected: exit 0"
+      ],
+      "expected": "PASS"
+    },
+    {
+      "id": "provenance-no-paired-controls",
+      "commands": [
+        "- verify digest — property: provenance; scope: retained source identity; expected: exit 0"
+      ],
+      "expected": "PASS"
     }
   ]
 }

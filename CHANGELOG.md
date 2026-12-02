@@ -15,6 +15,16 @@ schema evidence proved four-component plugin manifest versions are accepted.
 
 ### Changed
 
+- Current source requires explicit textual or non-textual classification on
+  tagged behavioral checks. E5 evaluation distinguishes local assertion
+  polarity, with separate paraphrase, emission and prompt-leak controls.
+- [Conditional measurement, model and joint-system rules](skills/implementaudit/references/phase-design.md#conditional-evidence-distinctions)
+  and [layered-security checks](skills/implementaudit/references/audit-playbook.md#conditional-systems-security-profile)
+  load through their existing owners when those claims govern a direct decision.
+  Deterministic predicates retain the cheap path. Package reductions preserve executable
+  behavior and rendered reference meaning within the existing caps and reserves.
+  These are current-source changes; native and published-asset acceptance remain
+  bound to their separately qualified subjects.
 - Current source moves the complete planner-stage detail into the existing
   plan-lifecycle reference, with a governor read-before-decision route and
   unchanged authority fences. Source checks retain a measured single-stage

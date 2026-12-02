@@ -10,8 +10,8 @@ err() {
 warn() { printf 'validate-run-root: WARNING: %s\n' "$*" >&2; }
 has_non_whitespace() { LC_ALL=C grep -q '[^[:space:]]' "$1" 2>/dev/null; }
 
-# Portable composition of the existing record owners. This is not a host Stop
-# adapter, an authority resolver, or an alternative lifecycle controller.
+# Record semantics: templates/PROTOCOL.md; references/host-session-binding.md.
+
 if [ "${1:-}" = "--turn-disposition" ]; then
   shift
   if command -v python >/dev/null 2>&1; then disposition_py=(python -B)
@@ -25,8 +25,8 @@ from pathlib import Path
 def refuse(message):
     raise ValueError(message)
 class OwnerTimeout(Exception):
-    # A bounded owner that did not finish says nothing about the record it was
-    # reading. It is neither a record refusal nor an out-of-profile input.
+
+
     pass
 def safe_read(path):
     path=Path(os.path.abspath(path))
@@ -118,7 +118,7 @@ def windows_owner(command,env=None):
         finally:kernel.CloseHandle(job)
 
 def run(command,allowed=(0,)):
-    # This bounds a read-only helper, never the governor's audit/retry lifecycle.
+
     if os.name=='nt' and command[0]=='bash':
         # Windows SearchPath can choose System32/bash.exe (WSL) before PATH.
         # Use the same explicit Git Bash owner as read-canonical-pair.py.
@@ -227,8 +227,8 @@ try:
     if args.disposition=='NONTERMINAL_YIELD' and (closure or packet or args.superseded_plan or args.plan_cycle_record):refuse('yield cannot consume closure/handoff inputs')
     if args.disposition!='TERMINAL_CLOSURE' and (args.superseded_plan or args.plan_cycle_record):refuse('plan inputs apply only to closure')
     plans=[contained(p) for p in args.superseded_plan];cycles=[contained(p) for p in args.plan_cycle_record]
-    # The existing full validator compares siblings only for a claimed root.
-    # Capture that optional family and the templates it actually consumes too.
+
+
     read_root=root.parent if (root/'.claimed').exists() else root
     def source_identity():
         return inventory(owner.parent) # Packaged directory identities, references, templates and executable source.
@@ -261,8 +261,8 @@ try:
         if args.disposition=='NONTERMINAL_YIELD' and (terminal or handoff):refuse('requested yield cannot downgrade actual claims')
         if args.disposition=='TERMINAL_CLOSURE' and (not terminal or handoff):refuse('closure claim mismatch')
         if args.disposition=='AUDITED_HANDOFF' and (not handoff or terminal):refuse('handoff claim mismatch')
-        # Keep optional repo-only and active replay dependencies out of this
-        # bounded source record cell; their native owners retain admission.
+
+
         record_root=pair/'native-records' if selected.returncode==0 else root
         if selected.returncode==0:
             bound_members={p.relative_to(record_root).as_posix() for p in record_root.rglob('*') if p.is_file()}
@@ -278,8 +278,8 @@ try:
             except (OSError,ValueError) as exc:refuse('unsupported repository review owner: '+str(exc))
             if ahead and review_first!=[review_owner_before]:refuse('unsupported repository review owner changed during disposition validation')
         for phase in (root/'phases').glob('phase-*.md'):
-            # Check the supported dependency profile, leaving DONE applicability
-            # and missing required captures with their existing semantic owner.
+
+
             contained(phase)
             phase_text=safe_read(phase)[0].decode('utf-8')
             for raw in re.findall(r';\s*capture:\s*([^;]+);',phase_text):
@@ -310,8 +310,8 @@ try:
             if numerator!=fresh or fresh+prior<=0 or abs(Fraction(coverage[0][3])-Fraction(fresh,fresh+prior))>Fraction(1,10000):refuse('coverage arithmetic does not match its nonzero population')
             claim_rows=[line for line in text.splitlines() if line.startswith('claim:')]
             if not claim_rows or any(not re.search(r'\|\s*status:\s*(verified|not-applicable)(?:\s*\||\s*$)',line) for line in claim_rows):refuse('unclosed required closure claim')
-            # Hosted publication may perform live retrieval and dynamically select
-            # dependencies; it needs its own authorized accepting executor.
+
+
             if re.search(r'(?m)^publication-identity:|^claim:.*\|\s*surface:\s*publication\b',text):refuse('unsupported dynamic publication dependency')
             for rel in re.findall(r'(?:evidence-file|record-file|readback-file):\s*([^|\n]+)',text):contained(rel.strip())
             inventory_sections=re.findall(r'(?ms)^(?:## Final closure checker inputs|Final closure checker inputs:)\s*\n(.*?)(?=^## |\Z)',state)
@@ -1161,9 +1161,9 @@ fi
 }
 [ -d "$run_root" ] || { printf 'validate-run-root: not a directory: %s\n' "$run_root" >&2; exit 2; }
 
-# Claim-owned canonical selection precedes every native STATE/ROADMAP guard.
-# The original legacy parser remains intact; typed projection custody alone
-# cannot discharge an unmapped native semantic guard.
+
+
+
 state="$run_root/STATE.md"
 roadmap="$run_root/ROADMAP.md"
 canonical_record_root="$run_root"
@@ -1199,9 +1199,9 @@ case "$selection_rc" in
 esac
 
 
-# Selected-record consistency for the additive yield mode. This is read evidence,
-# not controller/host currentness. Legacy records otherwise have no final pair
-# token, so a stable individual late read would miss earlier structural drift.
+
+
+
 yield_read_identity() {
   "${reader_py[@]}" - "$state" "$roadmap" "$run_root" "$@" <<'PYIDENTITY'
 import hashlib,json,os,re,stat,sys
@@ -1678,9 +1678,9 @@ if [ -f "$state" ] && grep -qi '^## Occurrence resolution and residuals' "$state
   fi
 fi
 
-# #87 execution identity is prospective. Legacy roots without a row remain
-# valid. New rows use the sibling-harness vocabulary exactly once; a requested
-# versus actual mismatch is transport, never an independent/bound executor.
+# Legacy identity rows remain optional; new rows follow templates/PROTOCOL.md #87.
+
+
 if [ -f "$state" ] && grep -qi '^[[:space:]]*model-identity:' "$state"; then
   identity_total="$(grep -Eic '^[[:space:]]*model-identity:' "$state")"
   identity_valid="$(grep -Ec '^model-identity: requested_model: [^|[:space:]][^|]* \| actual_model: [^|[:space:]][^|]* \| evidence: (self-report|host-event:[^|[:space:]][^|]*) \| claims: (bound|IDENTITY_UNBOUND)$' "$state" || true)"
@@ -1725,10 +1725,10 @@ if [ -f "$state" ] && grep -qi '^[[:space:]]*model-identity:' "$state"; then
   done < <(grep -E '^model-identity:' "$state" || true)
 fi
 
-# #86 cold-review provenance is prospective. Legacy roots without a row stay
-# valid. Once declared, every disposition resolves a contained attestation;
-# an authoring-context report is retained as self-critique but cannot satisfy
-# the independent cold-review gate.
+
+
+
+
 if [ -f "$state" ] && grep -qi '^[[:space:]]*cold-review[[:space:]]*:' "$state"; then
   cold_py=()
   if command -v python >/dev/null 2>&1; then cold_py=(python)
@@ -1899,12 +1899,12 @@ PY
   fi
 fi
 
-# The repository-side #86 successor/non-verdict parser is mandatory whenever a
-# live record root carries those prospective rows. Direct Markdown files are
-# the record surface; nested installs, frozen repositories, and fixture corpora
-# retain their own custody and must not activate the current root's parser.
-# Installed consumers without the repo checker still fail closed for an actual
-# direct live row instead of silently treating the contract as optional.
+# Only direct live Markdown activates #86; nested artifacts keep their custody.
+
+
+
+
+
 if grep -E -q '^(successor-review:|lane-status: status: REVIEWER_RUNTIME_NON_VERDICT)' \
   "$canonical_record_root"/*.md 2>/dev/null; then
   validator_repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." 2>/dev/null && pwd || true)"
@@ -2016,10 +2016,10 @@ fi
 
 check_background_chains "$run_root" "$state"
 
-# R0037's additive record predicate shares the selected canonical pair and the
-# ordinary structural checks above. It neither binds a host session nor grants
-# Stop, currentness, effect, handoff or closure authority. Native callers must
-# establish their authentic binding/currentness through the existing owners.
+
+
+
+
 if [ "$nonterminal_yield" = yes ] && [ "$err_count" -eq 0 ]; then
   if ! "${reader_py[@]}" - "$state" "$run_root" <<'PY'
 import os
@@ -2083,8 +2083,8 @@ def required(key):
 
 def action(key):
     value = required(key).lower()
-    # Record concreteness is not a closed English verb grammar or proof of
-    # semantic sufficiency. Reject unresolved templates and bare continuations.
+
+
     ignored = {'a', 'an', 'and', 'at', 'for', 'from', 'it', 'now', 'of', 'on', 'or', 'that', 'the', 'then', 'this', 'to', 'with'} | placeholders
     words = re.findall(r'[a-z0-9]+', value)
     # Recognized placeholders remain unresolved inside paths or with suffixes.
@@ -2136,8 +2136,8 @@ elif status == 'PAUSED':
         context = required('Pause phase context')
         if context not in {'IN_PROGRESS', 'OUTSIDE_PHASE'}:
             refuse("unknown pause phase context")
-        # Phase specs contain START/DONE template anchors before execution.
-        # Applicability is an explicit supplied fact, not inferred chronology.
+
+
         if context == 'OUTSIDE_PHASE':
             if 'IMPLEMENTAUDIT_PAUSE' in lines:
                 refuse("out-of-phase user pause cannot fabricate an in-phase pause record")

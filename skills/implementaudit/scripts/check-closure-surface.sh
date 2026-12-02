@@ -610,10 +610,10 @@ PY
   fi
 done < "$file"
 
-# #89 publication identity is prospective and deterministic. A publication
-# claim is never kept verified merely because its label still resolves: the
-# evidence digest must equal a hash-bound current-digest receipt. Drift is
-# retained explicitly as SUPERSEDED.
+# Prospective #89 publication identity: references/repo-state-comparison.md.
+
+
+
 if grep -Eq '^claim:.*\|[[:space:]]*surface:[[:space:]]*publication([[:space:]]*\||$)|^publication-identity:' "$file"; then
   ensure_python
   publication_error=""
@@ -1062,9 +1062,9 @@ PY
   fi
 fi
 
-# #87 closure identity fields are prospective. Once any field is present, the
-# complete exact grammar is mandatory. Start/verify drift cannot close as
-# unchanged, and repeated equivalent draws require a declared sampling budget.
+# Prospective #87 closure fields are atomic; templates/PROTOCOL.md owns anchors and sampling.
+
+
 if grep -Eqi '^[[:space:]]*(AUDIT_START_ANCHOR|AUDIT_VERIFY_ANCHOR|REANCHOR_DISPOSITION|REANCHOR_EVIDENCE|equivalent_config_attempts|stochasticity_budget|stochasticity_budget_anchor|stochasticity_budget_path|terminal_qualification):' "$file"; then
   exact_value() {
     local key="$1" required="${2:-yes}" near exact
@@ -1252,11 +1252,11 @@ PY
   fi
 fi
 
-# #78 blocker rows are prospective and coexist with legacy claim-only records.
-# Scope and still-runnable work are always explicit. A negative-capability
-# assertion needs two case-normalized method identities, distinct method
-# classes, and evidence bound to every method. Repeating or merely renaming a
-# probe never manufactures confidence.
+# Prospective #78 blockers: templates/PROTOCOL.md ANDON_PROBE; legacy claims stay valid.
+
+
+
+
 while IFS= read -r line; do
   if printf '%s' "$line" | grep -qiE '^[[:space:]]*blocker:'; then
     case "$line" in blocker:*) : ;; *)
@@ -1398,9 +1398,9 @@ fi
 [ "$coverage_rows" -eq 0 ] || [ "$coverage_rows" -eq "$rows" ] \
   || fail "closure record mixes coverage-tagged and untagged claim rows"
 
-# #88 external-state schemas are prospective: only the new record prefixes,
-# explicit #88 claim fields, and schema headings enter this validator. Existing
-# claim rows and the source-to-publication rank ladder above retain their behavior.
+# Opt-in #88 prefixes/claims/headings: references/repo-state-comparison.md; legacy rank is unchanged.
+
+
 schema_required=0
 if grep -Eqi '^[[:space:]]*(external-mutation-record|external-authorization-grant|artifact-identity|collision-receipt|external-evidence):|external-(kind|mutation|mutation-record|authorization-grant):[[:space:]]|^## Suggested Commit Message When No Commit Authorized$' "$file"; then
   schema_required=1
@@ -2045,9 +2045,9 @@ PY
   fi
 fi
 
-# #78 decision-time ledger. Absence means no decision was declared. When the
-# sibling ledger exists, validate each append-only JSONL row strictly and
-# refuse terminal closure while a row remains pending or unresolved.
+# Optional decision ledger: templates/PROTOCOL.md Occurrence resolution, residuals, and the route-sufficient rule.
+
+
 deferrals_file="$(dirname "$file")/deferrals.jsonl"
 if [ -e "$deferrals_file" ]; then
   [ -f "$deferrals_file" ] && [ ! -L "$deferrals_file" ] \

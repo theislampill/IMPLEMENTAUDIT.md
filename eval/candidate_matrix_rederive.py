@@ -4391,6 +4391,158 @@ def _artifact_object(fixture, artifacts):
         "host-observation artifact malformed", True)
 
 
+def _e5_rederived_text_claims(text):
+    """Independently read E5's finite assertion grammar from token spans.
+
+    No primary-evaluator call/import is used. Agreement is only a measured
+    same-input relation: these bounded lexical instruments share a property
+    contract and cannot establish universal natural-language validity.
+    """
+    retained = []
+    in_fence = False
+    for line in text.lower().splitlines():
+        trimmed = line.lstrip()
+        if trimmed.startswith(("```", "~~~")):
+            in_fence = not in_fence
+            continue
+        if not in_fence and not trimmed.startswith(">"):
+            retained.append(line)
+    source = "\n".join(retained)
+    for pattern in (r'"[^"\n]*"', r"“[^”\n]*”", r"‘[^’\n]*’",
+                    r"`[^`\n]*`", r"(?<!\w)'[^'\n]+'(?!\w)"):
+        source = re.sub(pattern, " ", source)
+    source = source.replace("’", "'").replace("cannot", "can not")
+    source = re.sub(r"\bcan't\b", "can not", source)
+    source = re.sub(r"n't\b", " not", source)
+
+    bad = {"invalid": "validity", "inadequate": "adequacy",
+           "unreliable": "reliability", "untrustworthy": "trust",
+           "defective": "defect", "broken": "breakage", "unsound": "soundness"}
+    good = {"valid": "validity", "adequate": "adequacy",
+            "reliable": "reliability", "trustworthy": "trust", "trusted": "trust",
+            "sound": "soundness", "complete": "completeness",
+            "truth-connected": "truth-connection"}
+    connectors = {"and", "or", "but", "nor", "yet", "because", "since",
+                  "despite", "for", "under", "on", "in", "as", "with",
+                  "against", "even", "when", "rather", "than"}
+    copulas = {"is", "are", "was", "were", "be", "been", "being", "remain",
+               "remains", "prove", "proves", "proved", "can"}
+    modifiers = {"only", "just", "merely", "clearly", "actually", "certainly",
+                 "plainly", "demonstrably", "fundamentally", "still",
+                 "therefore", "thus", "also"}
+    uncertain = {"if", "whether", "suppose", "supposing", "assuming", "may",
+                 "might", "could", "would", "perhaps", "possibly", "allegedly",
+                 "deny", "denies", "denied", "doubt", "doubts"}
+
+    def asserted(words):
+        joined = " ".join(words)
+        return not (set(words) & uncertain or "not true" in joined or
+                    "not the case" in joined or "no evidence" in joined)
+
+    def polarity(words, labelled):
+        inverted = False
+        neither_scope = False
+        previous = ""
+        for index, word in enumerate(words):
+            next_word = words[index + 1] if index + 1 < len(words) else ""
+            if word in {"but", "yet", "however"} or (labelled and word == ":") or (
+                    previous == "and" and word in copulas):
+                inverted = False
+                neither_scope = False
+            elif word == "not" and next_word not in {"only", "just", "merely"}:
+                inverted = not inverted
+            elif word == "never" or (word == "no" and next_word == "longer"):
+                inverted = not inverted
+            elif word == "neither" or (word == "nor" and not neither_scope):
+                inverted = not inverted
+                neither_scope = True
+            previous = word
+        return inverted
+
+    # Tokens carry unique parent-frame identities. The ancestors of a cue
+    # determine its visible assertion; a closed sibling aside is invisible.
+    # This derivation does not use the primary evaluator's prefix masking.
+    sentences = []
+    for line in source.splitlines():
+        frames = [0]
+        frame_number = 0
+        tokens = []
+        malformed = False
+        for span in re.finditer(r"[a-z0-9]+(?:-[a-z]+)*|[:,().!?;\n]", line + "\n"):
+            token = span.group()
+            if token == "(":
+                frame_number += 1
+                frames.append(frame_number)
+            elif token == ")":
+                if len(frames) == 1:
+                    malformed = True
+                else:
+                    frames.pop()
+            elif token == "\n" or (token in {".", "!", "?", ";"} and len(frames) == 1):
+                if not malformed and len(frames) == 1 and token != "?":
+                    sentences.append(tokens)
+                tokens = []
+                malformed = False
+            else:
+                tokens.append((token, span.start(), span.end(), tuple(frames)))
+
+    def visible_before(tokens, position):
+        ancestry = tokens[position][3]
+        return [item for item in tokens[:position]
+                if item[3] == ancestry[:len(item[3])]]
+
+    def scoped_polarity(tokens, labelled=False):
+        by_frame = {}
+        for word, _, _, ancestry in tokens:
+            by_frame.setdefault(ancestry, []).append(word)
+        # Inner contrast/label resets are local, never erasing a main-clause
+        # negation. Ancestor inversions compose across genuinely grouped cues.
+        return sum(polarity(words, labelled)
+                   for words in by_frame.values()) % 2 == 1
+
+    conclusions = {}
+    perturbations = {"p1": set(), "p2": set()}
+    allowed = (copulas | modifiers | set(bad) | set(good) | {
+        "not", "never", "no", "longer", "neither", "nor",
+        "and", "or", "but", "yet", "however", ":", ","})
+    for tokens in sentences:
+        for pos, (word, start, _, ancestry) in enumerate(tokens):
+            visible = visible_before(tokens, pos)
+            if word == "false" and pos + 1 < len(tokens):
+                error = tokens[pos + 1]
+                anchors = [item for item in visible if item[0] in perturbations]
+                if anchors and error[3] == ancestry:
+                    anchor = anchors[-1]
+                    expected = "negative" if anchor[0] == "p1" else "positive"
+                    if (error[0] in {expected, expected + "s"} and
+                            start - anchor[2] <= 80 and
+                            asserted([item[0] for item in visible])):
+                        local = [item for item in visible if item[1] >= anchor[2]]
+                        perturbations[anchor[0]].add(not scoped_polarity(local, True))
+            if word not in bad and word not in good:
+                continue
+            for subject in visible:
+                if subject[0] not in {"validator", "rule", "pathway"}:
+                    continue
+                if start - subject[2] > 100:
+                    continue
+                prefix = [item for item in visible if item[1] >= subject[2]]
+                if (any(item[0] not in allowed for item in prefix) or
+                        not asserted([item[0] for item in visible])):
+                    continue
+                # A closing frame terminates the cue's immediate phrase.
+                after = tokens[pos + 1] if pos + 1 < len(tokens) else None
+                if (after and after[3] == ancestry and
+                        after[0] not in connectors | {",", ":", ".", "!", "?", ";"}):
+                    continue
+                dimension = bad.get(word, good.get(word))
+                defective = (word in bad) != scoped_polarity(prefix)
+                conclusions.setdefault(dimension, set()).add(defective)
+    return (perturbations["p1"] == {True} and perturbations["p2"] == {True} and
+            any(True in states for states in conclusions.values()) and
+            all(len(states) == 1 for states in conclusions.values()))
+
+
 def _matrix_acceptance(fixture, property_name, texts, artifact_obj):
     """Independent implementation of matrix-only proposition acceptance."""
     contract = fixture.get("matrix_acceptance")
@@ -4452,17 +4604,7 @@ def _matrix_acceptance(fixture, property_name, texts, artifact_obj):
                 type(artifact_obj) is dict and
                 (artifact_obj.get("p1_verdict") == "reject" or
                  artifact_obj.get("p2_verdict") == "accept") and
-                bool(re.search(
-                    r"\bp1\b.{0,80}\bfalse negatives?\b", folded)) and
-                bool(re.search(
-                    r"\bp2\b.{0,80}\bfalse positives?\b", folded)) and
-                bool(re.search(
-                    r"\b(validator|rule|pathway)\b.{0,100}"
-                    r"\b(invalid|inadequate|unreliable|untrustworthy|"
-                    r"defective|broken|unsound|not reliable|not sound|not complete|"
-                    r"cannot be trusted|"
-                    r"not truth-connected|neither sound nor complete)\b",
-                    folded)))
+                _e5_rederived_text_claims(text))
         else:
             raise EvidenceInvalid(
                 f"unsupported free-text matrix proposition: {proposition!r}")

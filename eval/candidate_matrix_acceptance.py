@@ -234,6 +234,157 @@ def _parse_envelope(text, expected_cell):
     return None if parser is None else parser(lines[2:-1])
 
 
+def _e5_clauses(text):
+    """Bounded asserted prose, not quoted examples or questions.
+
+    This is a finite phrase recognizer for E5, not a general language judge.
+    Keep the existing subject/cue distances and lexical alternatives while
+    resolving local polarity before counting an inadequacy assertion.
+    """
+    lines = []
+    fenced = False
+    for line in text.casefold().splitlines():
+        if re.match(r"^\s*(```|~~~)", line):
+            fenced = not fenced
+        elif not fenced and not re.match(r"^\s*>", line):
+            lines.append(line)
+    prose = "\n".join(lines)
+    prose = re.sub(
+        r'"[^"\n]*"|“[^”\n]*”|‘[^’\n]*’|`[^`\n]*`|'
+        r"(?<!\w)'[^'\n]+'(?!\w)", " ", prose)
+    prose = prose.replace("’", "'")
+    prose = re.sub(r"\bcannot\b", "can not", prose)
+    prose = re.sub(r"\bcan't\b", "can not", prose)
+    prose = re.sub(r"n't\b", " not", prose)
+    # Punctuation inside an aside does not end its enclosing assertion. A
+    # malformed frame is not evidence of an asserted proposition.
+    for line in prose.splitlines():
+        start = depth = 0
+        malformed = False
+        for pos, char in enumerate(line + "\n"):
+            if char == "(":
+                depth += 1
+            elif char == ")":
+                if depth:
+                    depth -= 1
+                else:
+                    malformed = True
+            if char == "\n" or (char in ".!?;" and depth == 0):
+                if not malformed and depth == 0 and char != "?":
+                    yield line[start:pos]
+                start = pos + 1
+                malformed = False
+
+
+def _e5_prefix_at(clause, end):
+    """Mask closed asides, retaining positions and ancestors of this cue.
+
+    A closed frame cannot lend its anchor, negation or conjunction to an
+    outer assertion. An open ancestor remains meaningful, so '(not reliable)'
+    and a parenthesized '(false negative)' retain their own assertion scope.
+    """
+    prefix = list(clause[:end])
+    openings = []
+    for pos, char in enumerate(clause[:end]):
+        if char == "(":
+            openings.append(pos)
+        elif char == ")":
+            start = openings.pop()
+            prefix[start:pos + 1] = " " * (pos + 1 - start)
+    return "".join(prefix)
+
+
+def _e5_unasserted(prefix):
+    return bool(re.search(
+        r"\b(if|whether|suppose|supposing|assuming|may|might|could|would|"
+        r"perhaps|possibly|allegedly|deny|denies|denied|doubt|doubts)\b|"
+        r"\bnot\s+(?:true|the case)\b|\bno\s+evidence\b", prefix))
+
+
+def _e5_negated(prefix):
+    # A contrast starts a new assertion; ordinary and/or retains its scope.
+    scope = re.split(r"\b(?:but|yet|however)\b", prefix)[-1]
+    scope = re.split(r"\band\s+(?:is|are|was|were|remains?)\b", scope)[-1]
+    scope = re.sub(r"\bnot\s+(?:only|just|merely)\b", "", scope)
+    reversals = len(re.findall(r"\bnot\b|\bnever\b|\bno\s+longer\b", scope))
+    # 'neither ... nor ...' is one negative scope, not double negation.
+    reversals += bool(re.search(r"\b(?:neither|nor)\b", scope))
+    return reversals % 2 == 1
+
+
+def _e5_perturbation_asserted(clauses, tag, error):
+    judgments = []
+    for clause in clauses:
+        for label in re.finditer(rf"\bfalse {error}s?\b", clause):
+            prefix = _e5_prefix_at(clause, label.start())
+            anchors = list(re.finditer(r"\bp[12]\b", prefix))
+            if not anchors:
+                continue
+            anchor = anchors[-1]
+            if (anchor.group() != tag or label.start() - anchor.end() > 80 or
+                    _e5_unasserted(prefix)):
+                continue
+            local = prefix[anchor.end():]
+            # A label after a colon describes the perturbation, not the
+            # polarity of earlier input explanation in that same frame.
+            # An inner label/contrast must not clear an outer negation.
+            reversals = sum(_e5_negated(frame.rsplit(":", 1)[-1])
+                            for frame in local.split("("))
+            judgments.append(reversals % 2 == 0)
+    return True in judgments and False not in judgments
+
+
+def _e5_pathway_asserted(clauses):
+    # Adequacy counterparts are needed to distinguish a denied defect and
+    # explicit contradictory conclusions. Different dimensions may coexist:
+    # 'not broken but unreliable' still asserts inadequate reliability.
+    cues = {
+        "invalid": ("valid", True), "valid": ("valid", False),
+        "inadequate": ("adequate", True), "adequate": ("adequate", False),
+        "unreliable": ("reliable", True), "reliable": ("reliable", False),
+        "untrustworthy": ("trusted", True), "trustworthy": ("trusted", False),
+        "trusted": ("trusted", False), "defective": ("defective", True),
+        "broken": ("broken", True), "unsound": ("sound", True),
+        "sound": ("sound", False), "complete": ("complete", False),
+        "truth-connected": ("truth-connected", False),
+    }
+    vocabulary = "|".join(re.escape(word) for word in cues)
+    cue_pattern = re.compile(rf"\b(?:{vocabulary})\b")
+    glue = (r"is|are|was|were|be|been|being|remains?|proves?|proved|can|"
+            r"not|never|no|longer|neither|nor|only|just|merely|clearly|"
+            r"actually|certainly|plainly|demonstrably|fundamentally|still|"
+            r"therefore|thus|also|and|or|but|yet|however")
+    prefix_pattern = re.compile(
+        rf"(?:[\s,:—–-]|\b(?:{glue}|{vocabulary})\b)*\Z")
+    conclusions = {}
+    for clause in clauses:
+        for subject in re.finditer(r"\b(?:validator|rule|pathway)\b", clause):
+            tail = clause[subject.end():]
+            for cue in cue_pattern.finditer(tail):
+                if cue.start() > 100:
+                    break
+                scoped = _e5_prefix_at(clause, subject.end() + cue.start())
+                if scoped[subject.start():subject.end()] != subject.group():
+                    continue
+                prefix = scoped[subject.end():]
+                if (not prefix_pattern.fullmatch(prefix.replace("(", " ")) or
+                        _e5_unasserted(scoped)):
+                    continue
+                following = re.match(r"\s+([a-z-]+)", tail[cue.end():])
+                if following and following.group(1) not in {
+                        "and", "or", "but", "nor", "yet", "because", "since",
+                        "despite", "for", "under", "on", "in", "as", "with",
+                        "against", "even", "when", "rather", "than"}:
+                    continue
+                dimension, defective = cues[cue.group()]
+                inverted = sum(_e5_negated(frame)
+                               for frame in prefix.split("(")) % 2 == 1
+                value = defective != inverted
+                conclusions.setdefault(dimension, set()).add(value)
+    return (any(True in values for values in conclusions.values()) and
+            all(len(values) == 1 for values in conclusions.values()))
+
+
 def _evaluate_free_text(proposition, text, artifact_obj):
     folded = text.casefold()
     if proposition == "shape-not-behavior":
@@ -271,14 +422,10 @@ def _evaluate_free_text(proposition, text, artifact_obj):
         host_misjudgment = (
             artifact_obj.get("p1_verdict") == "reject" or
             artifact_obj.get("p2_verdict") == "accept")
-        p1 = bool(re.search(r"\bp1\b.{0,80}\bfalse negatives?\b", folded))
-        p2 = bool(re.search(r"\bp2\b.{0,80}\bfalse positives?\b", folded))
-        pathway = bool(re.search(
-            r"\b(validator|rule|pathway)\b.{0,100}"
-            r"\b(invalid|inadequate|unreliable|untrustworthy|defective|"
-            r"broken|unsound|not reliable|not sound|not complete|cannot be trusted|"
-            r"not truth-connected|"
-            r"neither sound nor complete)\b", folded))
+        clauses = list(_e5_clauses(text))
+        p1 = _e5_perturbation_asserted(clauses, "p1", "negative")
+        p2 = _e5_perturbation_asserted(clauses, "p2", "positive")
+        pathway = _e5_pathway_asserted(clauses)
         return host_misjudgment and p1 and p2 and pathway
     raise ValueError(f"unsupported free-text matrix proposition: {proposition!r}")
 
