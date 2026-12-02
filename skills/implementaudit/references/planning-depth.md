@@ -109,11 +109,28 @@ Compare total received benefit and lifecycle cost against credible alternatives,
 
 Activate for a proposed permanent gate or artefact; repeated unchanged evidence, planning, or reporting; unclear artefact consumption; unexplained process-heavy work; avoidable serialisation; live-control retirement; or IMPLEMENTAUDIT self-modification. No activation factor means no R0022 diagnostic or artefact. Ordinary bounded work keeps its existing minimum Smoke A/B and self-check path without a worksheet, meta-work ratio, or per-command defence.
 
-Select feedback cadence, finite slack or buffers, sustainable recovery capacity, temporary option preservation, and control depth proportionately to variability, information value, actionability, consequence, reversibility, recovery need, and carrying cost. Protective slack or a buffer is not waste when it has an authoritative consumer, protects a named consequence, and its benefit exceeds its bounded carrying cost. Feedback value depends on actionable information rather than frequency alone. Temporary option value is retained only while expected information value exceeds carrying cost and an exit or reclassification condition remains live. Preserve sustainable recovery capacity instead of treating maximum utilisation as value.
+Select feedback cadence, finite slack or buffers, sustainable recovery
+capacity, temporary option preservation, and control depth proportionately to
+variability, information value, actionability, consequence, reversibility,
+recovery need, and carrying cost. Protective slack or a buffer is not waste
+when it has an authoritative consumer, protects a named consequence, and its
+benefit exceeds its bounded carrying cost. Feedback value depends on actionable
+information rather than frequency alone. Temporary option value is retained
+only while expected information value exceeds carrying cost and an exit or
+reclassification condition remains live. Preserve sustainable recovery
+capacity instead of treating maximum utilisation as value.
 
 For conflicting objectives, expose consequences and who gains, waits, pays or bears risk. Preserve hard constraints and unresolved stakeholder disagreement; an aggregate score cannot settle legitimacy. Use consequence, dominance and sensitivity checks before optimisation; interacting choices must justify the model's cost. Inspect binding/conflicting constraints and actual implementability. Interpret solver gaps/tolerances by whether their bounds change the real action; model uncertainty may dominate. Dual/shadow prices are local model-relative signals: test finite changes when discreteness, instability or strategic response matters. Noisy selection needs independent out-of-sample confirmation against a simple baseline; predictive accuracy does not establish decision benefit under deployment feedback. Service/reserve choices state shortage, delay/service and holding/carrying trade-offs; do not fit an unidentified cost curve. Track only decision-changing indicators, margins/trends, uncertainty and response/reclassification rules. A hard constraint, dominating option or direct experiment can end analysis.
 
-Material retry, recovery, or redispatch admission is conjunctive. Require semantic retry eligibility from the durable `FAILED_NO_EFFECT` state, a live deadline, queue age within policy, downstream capacity for the requested work, and recovery headroom for the requested work. Unknown effect state or any missing input refuses admission. Host/free executor slots and queue depth are observations, not downstream/recovery capacity or retry authority. Definitive, untriggered local work remains the serial cheap path and creates no retry queue. `CHEAP_PATH` requires canonical `NOT_STARTED`, no semantic retry eligibility, and zero requested work, deadline, queue-age, downstream, and recovery fields.
+Material retry, recovery, or redispatch admission is conjunctive. Require
+semantic retry eligibility from the durable `FAILED_NO_EFFECT` state, a live
+deadline, queue age within policy, downstream capacity for the requested work,
+and recovery headroom for the requested work. Unknown effect state or any
+missing input refuses admission. Host/free executor slots and queue depth are
+observations, not downstream/recovery capacity or retry authority. Definitive,
+untriggered local work remains the serial cheap path and creates no retry queue.
+`CHEAP_PATH` requires canonical `NOT_STARTED`, no semantic retry eligibility,
+and zero requested work, deadline, queue-age, downstream, and recovery fields.
 
 No universal rule makes shorter feedback, lower work in progress, smaller batches, higher utilisation, more slack, or less slack correct. Stronger control depth is warranted by material consequence or hard-to-reverse action, not by a methodology label. Reuse the native action-selection record; do not add lifecycle ceremonies, mandatory buffers, sprint machinery, traceability matrices, or methodology-specific modes. When no proportionality pressure is live, create no R0022 artefact.
 

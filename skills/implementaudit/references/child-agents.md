@@ -80,7 +80,15 @@ The required completed-compaction/resume audit-state route in `continuity.md` re
 
 ## Specialist loops
 
-Specialist fanout is a warranted `ydqyq-audit-action`, not an optional flourish. When the action-selection contract (`planning-depth.md`) or the category matrix marks material coverage that one inspection pass cannot establish reliably, bounded specialist review lanes are required for those coverage areas — parallel when the host supports concurrent subagents, serialized as separate bounded written review passes carrying the same per-lane contract when it does not. Host concurrency limits may change scheduling; they never silently erase a warranted lane. A coverage table documents executed lanes; it never substitutes for them.
+Specialist fanout is a warranted `ydqyq-audit-action`, not an optional
+flourish. When the action-selection contract (`planning-depth.md`) or the
+category matrix marks material coverage that one inspection pass cannot
+establish reliably, bounded specialist review lanes are required for those
+coverage areas — parallel when the host supports concurrent subagents,
+serialized as separate bounded written review passes carrying the same
+per-lane contract when it does not. Host concurrency limits may change
+scheduling; they never silently erase a warranted lane. A coverage table
+documents executed lanes; it never substitutes for them.
 
 No worker output becomes authoritative because it was scheduled correctly. Across agent or worktree boundaries, pass an explicit context capsule and require the consuming root or independent reviewer to reread fresh source and the returned evidence before acceptance. Missing context stops the lane for reconstruction; insufficient delegated capability stops for escalation.
 
@@ -96,7 +104,13 @@ Use the narrower exploratory-discrimination variant only when all five condition
 4. common orchestrator anchoring could falsely appear as independent support;
 5. no authoritative deterministic discriminator already settles the question.
 
-For that first bounded pass, share authoritative common facts, scope and boundaries, the planning-security rules, and the evidence boundary, but withhold the root-favoured conclusion. Key lanes by materially different mechanisms, not by different phrasings of the same proposed answer. Before synthesis, each lane must return a decision-changing discriminator, counterexample, or concrete causal mechanism. Semantically duplicated seeded outputs are not independent corroboration.
+For that first bounded pass, share authoritative common facts, scope and
+boundaries, the planning-security rules, and the evidence boundary, but
+withhold the root-favoured conclusion. Key lanes by materially different
+mechanisms, not by different phrasings of the same proposed answer. Before
+synthesis, each lane must return a decision-changing discriminator,
+counterexample, or concrete causal mechanism. Semantically duplicated seeded
+outputs are not independent corroboration.
 
 Share current identity, scope, constraints, observations, provenance/limits and known risks; label interpretations, hypotheses, preferences and disputed observations separately. Settled-plan execution shares approved intent directly; broad hypothesis independence adds no value there.
 
@@ -110,13 +124,41 @@ Only host concurrency limits may serialize declared-independent lanes. Batch to 
 
 ### Work-conserving ready-cell frontier
 
-Maintain a ready-cell frontier for a materially decomposable run. Derive the unfinished implementation, research, verification, review, documentation, package, publication, and acceptance cells only as deeply as needed to expose their dependency, read, write, acceptance, resource, authority, and composed-only boundaries. Classify cells as ready, waiting on a named dependency, conflicting/serial, or final-composed-only. A shared issue, milestone, PR train, runtime owner, package, or eventual public surface does not create a dependency without an overlapping current cell.
+Maintain a ready-cell frontier for a materially decomposable run. Derive the
+unfinished implementation, research, verification, review, documentation,
+package, publication, and acceptance cells only as deeply as needed to expose
+their dependency, read, write, acceptance, resource, authority, and
+composed-only boundaries. Classify cells as ready, waiting on a named
+dependency, conflicting/serial, or final-composed-only. A shared issue,
+milestone, PR train, runtime owner, package, or eventual public surface does not
+create a dependency without an overlapping current cell.
 
 At initial dispatch, execute worthwhile ready cells when host capacity, rollback margin, and any positive operator-supplied ceiling permit; independence is known; and their expected engineering or information value exceeds dispatch and reconciliation cost. Keep the named join point. Unknown independence, shared write/acceptance/resource authority, and irreversible external effects serialise only the affected cell.
 
-Recompute after a material scheduling transition: a cell completes or blocks; review, verification, hosted CI, Pages, or external readback begins or ends; a parent or write set freezes; capacity changes; owner, source, scope, authority, or a mutation family changes; a conflict or dependency appears or disappears; a cell becomes composed-only; or new evidence changes the topology. Reconcile authority and boundaries before dispatch. An unchanged reminder or status message never redispatches work. Partition each governed cell once, from current evidence, as DONE, ACTIVE, READY, or BLOCKED; READY needs satisfied dependencies. Unknown, stale, duplicate, or missing state prevents dispatch. Before dispatch, expose: `DONE + ACTIVE + READY + BLOCKED = population`; `capacity = 0 at ceiling 0, host if absent, else min(host, ceiling)`; `free = max(0, capacity - ACTIVE)`; `dispatch = min(READY, free)`. Use deterministic tooling, not model estimates; ungrounded terms require reacquisition or serial execution. Completion reconciles; never infer other ACTIVE=0.
+Recompute after a material scheduling transition: a cell completes or blocks;
+review, verification, hosted CI, Pages, or external readback begins or ends; a
+parent or write set freezes; capacity changes; owner, source, scope, authority,
+or a mutation family changes; a conflict or dependency appears or disappears;
+a cell becomes composed-only; or new evidence changes the topology. Reconcile
+authority and boundaries before dispatch. An unchanged reminder or status
+message never redispatches work. Partition each governed cell once, from
+current evidence, as DONE, ACTIVE, READY, or BLOCKED; READY needs satisfied
+dependencies. Unknown, stale, duplicate, or
+missing state prevents dispatch. Before dispatch, expose:
+`DONE + ACTIVE + READY + BLOCKED = population`;
+`capacity = 0 at ceiling 0, host if absent, else min(host, ceiling)`;
+`free = max(0, capacity - ACTIVE)`; `dispatch = min(READY, free)`.
+Use deterministic tooling, not model estimates; ungrounded terms require
+reacquisition or serial execution.
+Completion reconciles; never infer other ACTIVE=0.
 
-Ready-cell host capacity schedules already-authorised executor cells; it does not establish semantic retry eligibility or substitute for deadline/queue-age policy, downstream capacity, or recovery headroom. Host/free slots and queue depth alone cannot authorise retry, recovery, or redispatch. The definitive untriggered local cheap path stays serial and creates no ready or retry queue. It requires canonical `NOT_STARTED`, no semantic retry eligibility, and zero requested work, deadline, queue-age, downstream, and recovery fields.
+Ready-cell host capacity schedules already-authorised executor cells; it does not
+establish semantic retry eligibility or substitute for deadline/queue-age
+policy, downstream capacity, or recovery headroom. Host/free slots and queue
+depth alone cannot authorise retry, recovery, or redispatch. The definitive
+untriggered local cheap path stays serial and creates no ready or retry queue.
+It requires canonical `NOT_STARTED`, no semantic retry eligibility, and zero
+requested work, deadline, queue-age, downstream, and recovery fields.
 
 Use the serial cheap path for fewer than three material units, one ready cell, a strict dependency chain, unavailable concurrency, or when coordination would cost more than the work. Do not create a ready-queue artefact, mandatory child lane, minimum agent count, utilisation target, dashboard, or artificial split for that path.
 
