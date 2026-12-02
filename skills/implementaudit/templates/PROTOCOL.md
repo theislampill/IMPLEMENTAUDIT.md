@@ -298,7 +298,10 @@ Every matched workflow contributes `workflow-run:<path>` and therefore
 
 Version-skew rule: if Stage 0 recorded dogfood version skew (the installed skill payload is older or newer than the working repo's manifest), live repo files remain the contract of record; never resolve a contradiction in favor of packaged instructions.
 
-Read `<run-root>/sidecars.md` before using Graphify or ActiveGraph. Graphify output is orientation evidence, not proof. ActiveGraph custody is not correctness proof. Missing, stale, or unauthorized sidecars must route to Markdown fallback and ordinary Gemba; they must not block the run.
+Read `<run-root>/sidecars.md` before using Graphify or ActiveGraph. Graphify
+output is orientation evidence, not proof. ActiveGraph custody is not correctness
+proof. Missing, stale, or unauthorized sidecars must route to Markdown fallback
+and ordinary Gemba; they must not block the run.
 
 **Graphify Lean leverage rules (when present and authorized):**
 - Graphify query results cannot close acceptance criteria without live-file Gemba confirmation. Use Graphify to identify candidates; use live files to prove.
