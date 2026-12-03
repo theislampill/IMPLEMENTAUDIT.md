@@ -117,6 +117,7 @@ governor_tokens = [
 ]
 route_contract = Path("skills/implementaudit/references/transcript-contract.md").read_text(encoding="utf-8")
 for item in ("CHILD_SKILL_ROUTE=audit-implement", "I'm using audit-implement to",
+             "Dispatch intent never counts", "before staging the result",
              "before validation or reliance", "Pass the original JSON unchanged"):
     require(route_contract.partition("Never load Skill to discover")[2].partition("If competing causes change")[0], item, "governor return gate")
 for item in ("Do not parse and reserialize", "A duplicate key is a failed return",
@@ -389,6 +390,14 @@ def accepts(events: list[Event]) -> bool:
     announce_index, announce = announces[0]
     if load.value not in CHILDREN or announce.value != load.value or announce_index <= load_index:
         return False
+    if load.value == "audit-implement":
+        confirmations = [i for i, event in enumerate(events) if event.kind == "load-confirmed"]
+        if confirmations and (len(confirmations) != 1 or not load_index < confirmations[0] < announce_index):
+            return False
+        confirmed = confirmations[0] if confirmations else load_index
+        if (any(event.kind in {"stage-return", "validate-return"} for event in events[:announce_index])
+                or any(event.kind == "assistant-narration" for event in events[confirmed + 1:announce_index])):
+            return False
     if load.value == "audit-state":
         receipts = [(index, event) for index, event in enumerate(events) if event.kind == "verified-receipt"]
         if len(receipts) == 1 and receipts[0][0] < load_index:
@@ -414,6 +423,34 @@ def accepts(events: list[Event]) -> bool:
 
 
 cases = {
+    "implement-stage-before-confirmation": (
+        False,
+        [Event("child-loaded", "audit-implement"), Event("stage-return"),
+         Event("load-confirmed"), Event("route-announcement", "audit-implement", 2)],
+    ),
+    "implement-verify-load-before-announcing": (
+        True,
+        [Event("child-loaded", "audit-implement"), Event("assistant-narration", "checking load", 1),
+         Event("load-confirmed"), Event("route-announcement", "audit-implement", 2)],
+    ),
+    "implement-confirmed-first-visible-response": (
+        True,
+        [Event("dispatch-intent"), Event("child-loaded", "audit-implement"),
+         Event("load-confirmed"), Event("route-announcement", "audit-implement", 2),
+         Event("stage-return"), Event("validate-return")],
+    ),
+    "implement-intent-then-silent-staging": (
+        False,
+        [Event("dispatch-intent"), Event("child-loaded", "audit-implement"),
+         Event("load-confirmed"), Event("stage-return"),
+         Event("route-announcement", "audit-implement", 2)],
+    ),
+    "implement-recommendation-before-disclosure": (
+        False,
+        [Event("child-loaded", "audit-implement"), Event("load-confirmed"),
+         Event("assistant-narration", "recommendation", 1),
+         Event("route-announcement", "audit-implement", 2)],
+    ),
     "andon-loaded-then-refused-still-visible": (
         True,
         [Event("child-loaded", "audit-andon"), Event("child-refusal"),

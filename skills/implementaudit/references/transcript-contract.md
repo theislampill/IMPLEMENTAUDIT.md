@@ -302,10 +302,10 @@ acknowledgement or governor-authored answer cannot serve as the child return.
 Use a registered Agent or Task if inline execution lacks a separately
 attributable substantive return.
 
-On an audit-implement return, verify the exact load.
-At the first permitted narration after
-confirmation, before validation or reliance, say both lines once, even on
-refusal (replace the reason):
+On an audit-implement return, verify the exact load. Dispatch intent never counts
+as disclosure. Once confirmed, the next permitted governor response must start
+with both lines below. Send them before staging the result and before validation or reliance,
+even on refusal. Replace the reason and announce the route only once.
 
     CHILD_SKILL_ROUTE=audit-implement
     I'm using audit-implement to <bounded reason>.
