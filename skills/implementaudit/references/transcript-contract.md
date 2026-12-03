@@ -302,6 +302,17 @@ acknowledgement or governor-authored answer cannot serve as the child return.
 Use a registered Agent or Task if inline execution lacks a separately
 attributable substantive return.
 
+On an audit-implement return, verify the exact load.
+At the first permitted narration after
+confirmation, before validation or reliance, say both lines once, even on
+refusal (replace the reason):
+
+    CHILD_SKILL_ROUTE=audit-implement
+    I'm using audit-implement to <bounded reason>.
+
+Never announce an unconfirmed load. Pass the original JSON unchanged to
+the validator. If exact transport fails, withhold the recommendation.
+
 If competing causes change the next check or remedy, register L4 before deciding.
 A shared hold never cancels L4. Hold affected work and route decision-changing
 diagnosis to `audit-andon`.
@@ -385,6 +396,14 @@ validates the current envelope, and demands complete equality with the original
 before reading the result. Any subject, configuration, evidence, consumer,
 decision-time, candidate or executing-package drift returns to the governor;
 no stale result is consumed. Fresh values alone do not prove host freshness.
+
+Keep the decision cutoff fixed for the same proposition. Record the time
+of each fresh check separately. A changed decision horizon requires new
+admission. Pass the exact child JSON to the return check, retaining keys,
+escapes and whitespace inside strings. Do not parse and reserialize,
+deduplicate or repair it. A duplicate key is a failed return even if the
+values agree. Preserve the original and withhold judgment on refusal or
+uncertain transport. Only the child may supply a corrected assessment.
 
 The exact envelope keys are `contract_version`, `child`, `routing_owner`,
 `entry`, `subject_class`, `semantic_need`, `subject`, `package`, `evidence_set`,

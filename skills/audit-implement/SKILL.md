@@ -91,6 +91,8 @@ repair is warranted, explain why. Distinguish prospective improvements
 from evidence about the original event. Leave application and verification
 to the governor. Keep each string within 4096 characters, including the
 overall rationale and each claim rationale.
+Emit each JSON key exactly once per object. Check the complete object for
+duplicate fields before returning it, including the overall support state.
 
 The single exact field/legacy-map owner is
 `../implementaudit/references/transcript-contract.md` §Evidential-support

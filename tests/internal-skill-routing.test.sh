@@ -59,6 +59,7 @@ if ("If competing causes change checks or remedies, register L4 and hold affecte
 if "Require VALID before Skill, Agent or Task." not in opening.partition("need `audit-implement`")[2]:
     fail("Admission must precede inline discovery as well as delegation")
 implementation = Path("skills/audit-implement/SKILL.md").read_text(encoding="utf-8")
+require(implementation, "Emit each JSON key exactly once", "audit-implement return transport")
 for item in ("Develop your own repair", "what observation would disprove it", "4096 characters"):
     require(implementation, item, "audit-implement return contract")
 
@@ -115,6 +116,12 @@ governor_tokens = [
     "references/plan-lifecycle.md",
 ]
 route_contract = Path("skills/implementaudit/references/transcript-contract.md").read_text(encoding="utf-8")
+for item in ("CHILD_SKILL_ROUTE=audit-implement", "I'm using audit-implement to",
+             "before validation or reliance", "Pass the original JSON unchanged"):
+    require(route_contract.partition("Never load Skill to discover")[2].partition("If competing causes change")[0], item, "governor return gate")
+for item in ("Do not parse and reserialize", "A duplicate key is a failed return",
+             "Keep the decision cutoff fixed"):
+    require(route_contract, item, "original return and cutoff")
 for token in [
     "Before any audit-implement Agent or Task, including a placeholder, require",
     "Never load Skill to discover the envelope requirements.",
