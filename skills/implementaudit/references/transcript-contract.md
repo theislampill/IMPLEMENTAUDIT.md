@@ -287,6 +287,21 @@ native receipt verification or confer currentness; see `continuity.md`.
 
 ## Evidential-support contract
 
+Never load Skill to discover the envelope requirements. Read this section
+from the governor first. For audit-implement, even inline Skill invocation
+is a load. Validate the exact envelope before invoking any role. A later
+VALID cannot cure an earlier load. Cite the observed check and result for each mechanical assertion.
+If a fact is missing, identify it and stop. An instruction echo, launch
+acknowledgement or governor-authored answer cannot serve as the child return.
+Use a registered Agent or Task if inline execution lacks a separately
+attributable substantive return.
+
+A common hold does not make distinct evidence checks equivalent.
+Compare the next check under each plausible cause before choosing a bypass.
+If they differ, visibly register L4 and route the diagnostic question before
+recommending checks. Keep the immediate hold in place. Reassess the evidence
+after the return and record which checks changed or remained warranted.
+
 Before any audit-implement Agent or Task, including a placeholder, require
 VALID for the exact envelope. Copy supplied manifest digests exactly. If a
 digest is unavailable, stop and identify the missing input. Never guess.

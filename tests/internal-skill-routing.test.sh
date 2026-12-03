@@ -56,6 +56,8 @@ if "For fewer than three material units in the whole task, work serially without
     fail("Make the cheap-path decision before compiler or child routing")
 
 governor_tokens = [
+    "A shared hold never cancels L4.",
+    "Require VALID before Skill, Agent or Task.",
     "Read §E pre-dispatch.",
     "Skill loads instructions. A launch or load proves no return.",
     "For governed diagnosis use a registered Agent there unless a distinct inline",
@@ -105,6 +107,10 @@ governor_tokens = [
 route_contract = Path("skills/implementaudit/references/transcript-contract.md").read_text(encoding="utf-8")
 for token in [
     "Before any audit-implement Agent or Task, including a placeholder, require",
+    "Never load Skill to discover the envelope requirements.",
+    "governor-authored answer cannot serve as the child return.",
+    "A common hold does not make distinct evidence checks equivalent.",
+    "Cite the observed check and result for each mechanical assertion.",
     "Copy supplied manifest digests exactly",
     "Before governed Andon dispatch, record the L4 occurrence",
     "package identity, digest and precedence",

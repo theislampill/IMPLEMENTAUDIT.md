@@ -34,8 +34,9 @@ Treat each row as a gate. Pass it, or stop with Andon/handoff evidence.
 | Trace | Update ledger/docs, boundaries, Capability Ledger if configured, and proposed commit text. |
 | Self-check | Verify all items terminal; no proof claim exceeds evidence. |
 
-If competing causes change the next check or remedy, register L4 before deciding. Hold affected
-work and route decision-changing diagnosis to `audit-andon`.
+If competing causes change the next check or remedy, register L4 before deciding.
+A shared hold never cancels L4. Hold affected work and route decision-changing
+diagnosis to `audit-andon`.
 
 Run invariants:
 
@@ -132,8 +133,9 @@ obligation still requires bounded audit-state execution with unresolved
 currentness/epoch recorded; it grants no authority or ordinary execution.
 Route `audit-assess` only for a digest-bound
 immutable packet under the independence contract in
-`references/plan-lifecycle.md`. For `audit-implement`, progressively read
-`references/transcript-contract.md` §Evidential-support contract before load:
+`references/plan-lifecycle.md`. For `audit-implement`, read
+`references/transcript-contract.md` §E first.
+Require VALID before Skill, Agent or Task.
 Both branches require package maintainer admission. Release claims require
 release currentness; non-release claims bind subject currentness. Mixed subjects
 stop; ordinary or mechanically settled work bypasses.
@@ -147,9 +149,8 @@ returns bounded decision-changing diagnosis to the governor. Cheap deterministic
 Andons: read §E before bypass. Direct cord-pulls return to the caller without lifecycle,
 currentness, mutation, RXX or closure authority.
 
-A missing package/authority gate refuses child loading. The required completed-
-boundary route is the narrow currentness exception owned by continuity; every
-other missing currentness gate refuses child loading.
+Missing package or authority bars loading. Missing currentness bars loading
+except for continuity’s required completed-boundary route.
 
 Read §E pre-dispatch.
 On Claude Code, Skill loads instructions. A launch or load proves no return.
