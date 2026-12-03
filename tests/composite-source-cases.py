@@ -98,6 +98,56 @@ def kernel_export_fixture(root, name, raw, ident='1'):
 
 
 class CompositeSourceCases(unittest.TestCase):
+    def assert_route_fingerprint(self, subject):
+        scripts = subject / "skills/implementaudit/scripts"
+        reference = scripts.parent / "references/route-obligations.md"
+        expected = (PEER.parent / "references/route-obligations.md").read_bytes()
+        self.assertEqual(reference.read_bytes(), expected)
+        with mock.patch.object(sys, "path", [str(scripts), *sys.path]), mock.patch.dict(sys.modules):
+            route = load("ordinary_route_materialized", scripts / "route-transaction.py")
+            request = {"action": {"argv": ["route-trigger", "IMMUTABLE_INDEPENDENT_REVIEW"]}}
+            package, child = route.executing_package_evidence(subject, request, "REQUIRED")
+        self.assertEqual(package["source_digests"][reference.name], "sha256:" + hashlib.sha256(expected).hexdigest())
+        self.assertEqual(Path(child["identity"]), subject / "skills/audit-assess/SKILL.md")
+
+    def test_route_reference_refusal_and_rollback(self):
+        contract = load("route_materialization_contract", ROOT / "scripts/package-contract.py")
+        with tempfile.TemporaryDirectory(prefix="route-source-") as temporary:
+            subject = Path(temporary).resolve() / "subject"
+            git = ["git", "-c", f"core.hooksPath={os.devnull}"]
+            subprocess.run([*git, "clone", "--shared", "--sparse", "-q", str(ROOT), str(subject)], check=True)
+            subprocess.run([*git, "-C", str(subject), "sparse-checkout", "set", "skills"], check=True)
+            refs = subject / "skills/implementaudit/references"
+            ref = refs / "route-obligations.md"
+            original = subprocess.check_output
+
+            def altered(argv, **kwargs):
+                raw = original(argv, **kwargs)
+                return raw + b"!" if argv[-1].endswith("/route-obligations.md") else raw
+
+            with mock.patch.object(subprocess, "check_output", altered):
+                with self.assertRaisesRegex(contract.ContractError, "differs from its manifest"):
+                    contract.materialize_c02_source(ROOT, subject)
+            original_read = Path.read_bytes
+
+            def failed_read(path):
+                return b"" if path == ref else original_read(path)
+
+            with mock.patch.object(Path, "read_bytes", failed_read):
+                with self.assertRaisesRegex(contract.ContractError, "readback differs"):
+                    contract.materialize_c02_source(ROOT, subject)
+            self.assertEqual(original([*git, "-C", str(subject), "status", "--porcelain"]), b"")
+            ref.write_bytes(b"preserve")
+            with self.assertRaises(contract.ContractError):
+                contract.materialize_c02_source(ROOT, subject)
+            self.assertEqual(ref.read_bytes(), b"preserve")
+            if os.name == "posix":
+                moved = refs.rename(subject.parent / "original")
+                refs.symlink_to(moved, target_is_directory=True)
+                with self.assertRaisesRegex(contract.ContractError, "aliased"):
+                    contract.materialize_c02_source(ROOT, subject)
+                self.assertEqual(ref.read_bytes(), b"preserve")
+
     def test_c02_packaging_materializes_unselected_canonical_producer(self):
         with tempfile.TemporaryDirectory(prefix="c02-source-") as temporary:
             subject = Path(temporary) / "subject"
@@ -115,6 +165,7 @@ class CompositeSourceCases(unittest.TestCase):
                        "--materialize-c02-source", str(subject)]
             result = subprocess.run(command, capture_output=True, text=True)
             self.assertEqual(result.returncode, 0, result.stderr)
+            self.assert_route_fingerprint(subject)
             for name in (producer.name, *c02_members):
                 self.assertEqual((target / name).read_bytes(), (PEER / name).read_bytes())
             self.assertIsNone(load("materialized_c02_capture", target / c02_members[0]).C02_CAPTURE_GRANT_PIN)
@@ -141,6 +192,7 @@ class CompositeSourceCases(unittest.TestCase):
                        "--materialize-or-source", str(subject)]
             result = subprocess.run(command, capture_output=True, text=True)
             self.assertEqual(result.returncode, 0, result.stderr)
+            self.assert_route_fingerprint(subject)
             self.assertIn("unselected prospective OR source members", result.stdout)
             aliases = ROOT / "source-peers/native-runtime/prospective-or"
             for name in (producer.name, "owned_stdio_loop.py"):
@@ -1756,8 +1808,8 @@ class CompositeSourceCases(unittest.TestCase):
             selected = owner.hosted_current_owner(ROOT)
             self.assertTrue(callable(selected.GenuineC5Session))
             for name in (loader.COMPILER, loader.PREFIX, loader.QUALIFIER, loader.R5_SCAN_REGISTRY, loader.R5_SCAN_FINITE_LEAF,
-                         live_loader.R5_BUDGET6_BASE_SELECTION, loader.R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,
-                         live_loader.R5_BUDGET6_EXECUTION_SELECTION):
+                         live_loader.R5_ROUTE_REF_BASE_SELECTION, loader.R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,
+                         live_loader.R5_ROUTE_REF_EXECUTION_SELECTION):
                 self.assertEqual(selected.SOURCES[name][0], (ROOT / name).read_bytes())
             retained_host02 = loader._Engine(loader.R5_HOSTED_PROFILE,
                 source_revision=loader.R5_HOST02_RUNTIME_SOURCE_REVISION).load()

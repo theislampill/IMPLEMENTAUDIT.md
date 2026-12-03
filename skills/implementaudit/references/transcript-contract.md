@@ -287,6 +287,16 @@ native receipt verification or confer currentness; see `continuity.md`.
 
 ## Evidential-support contract
 
+Before any audit-implement Agent or Task, including a placeholder, require
+VALID for the exact envelope. Copy supplied manifest digests exactly. If a
+digest is unavailable, stop and identify the missing input. Never guess.
+
+Before governed Andon dispatch, record the L4 occurrence in the governor
+trace. Send its ID, audit object, current receipt, executing package identity, digest and precedence,
+authority ceiling and decision-changing question together in the child
+envelope. Missing proof stops dispatch. A refusal returns to L4 without
+diagnostic credit.
+
 When competing causes would change the evidence request or remedy,
 record the L4 interruption before deciding the remedy. Hold the affected
 scope, preserve independent work, and route the bounded diagnostic question

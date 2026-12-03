@@ -497,6 +497,11 @@ limit. It cannot determine why an author edited packaged text.
   builder. V30 pins the revision 6 builder and preserves V29's runtime and
   provider selections. A source receipt alone does not qualify execution.
 
+- V31 binds the builder that materializes the route reference for C02 and
+  prospective OR. V30 keeps its original builder. The source receiving test
+  checks adjacent builder substitutions. A valid fingerprint supplies no
+  host activation, obligation satisfaction or execution authority.
+
 ## FINITE-REGISTRY-HISTORICAL-INPUTS
 
 - Sources: `tests/work-graph-historical-fixture.py`,

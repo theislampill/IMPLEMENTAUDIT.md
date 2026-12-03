@@ -514,7 +514,24 @@ R5_BUDGET6_PINS=types.MappingProxyType({
     R5_BUDGET6_EXECUTION_SELECTION:'469527f75137181937ffe24af1d0edb1511a453d7cb39d2b8c6fbfbd4f643ce5',
 })
 
+# The materializer changes the builder only. Retain V30 for its original source.
+R5_ROUTE_REF_SOURCE_REVISION='R5_HOSTED_UBUNTU24_ROUTE_REF_BUILDER_SOURCE_20261203_V31'
+R5_ROUTE_REF_BASE_SELECTION='fixtures/work-graph-c5-inputs/execution-r5-hosted-ubuntu24-route-ref-python312.json'
+R5_ROUTE_REF_EXECUTION_SELECTION='fixtures/work-graph-c5-inputs/genuine-r5-hosted-ubuntu24-route-ref-execution-profile.json'
+R5_ROUTE_REF_ORIGINS=types.MappingProxyType(dict(R5_IMAGE23_RUNTIME_ORIGINS,
+    base_actual_member=R5_ROUTE_REF_BASE_SELECTION))
+R5_ROUTE_REF_PINS=types.MappingProxyType({
+    **{name:pin for name,pin in R5_F_CURRENT_PINS.items()
+       if name not in (R5_IMAGE23_RUNTIME_BASE_SELECTION,R5_IMAGE23_RUNTIME_EXECUTION_SELECTION)},
+    R5_ROUTE_REF_BASE_SELECTION:'2182be9176336b1a0dbd57436d1a2b78d612575234a262497b1d6a110750df09',
+    R5_ROUTE_REF_EXECUTION_SELECTION:'8b64f57e41dbcb0f506f0a0cc764eee46db96b5c734f6fa2e1d00f4c504c1d1e',
+})
+
 def _selection(profile,source_revision=None):
+    if source_revision == R5_ROUTE_REF_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('Route reference requires the fixed R5 hosted source profile')
+        return R5_ROUTE_REF_PINS,R5_ROUTE_REF_BASE_SELECTION,R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,R5_ROUTE_REF_EXECUTION_SELECTION,R5_ROUTE_REF_ORIGINS
     if source_revision == R5_BUDGET6_SOURCE_REVISION:
         if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
             raise ValueError('Budget 6 requires the fixed R5 hosted source profile')
@@ -788,7 +805,7 @@ def _read(name, profile=PROFILE,source_revision=None):
                             R5_IMAGE23_CACHE02_ENTROPY_RUNTIME_SOURCE_REVISION) and name == EXECUTOR
             and pins.get(name) == R5_HOSTED_ENTROPY_EXECUTOR_SHA256):
         physical = R5_HOSTED_ENTROPY_EXECUTOR_MEMBER
-    if (source_revision in (R5_IMAGE23_ACL_NAMESPACE_RUNTIME_SOURCE_REVISION, R5_F_CURRENT_SOURCE_REVISION, R5_BUDGET6_SOURCE_REVISION)
+    if (source_revision in (R5_IMAGE23_ACL_NAMESPACE_RUNTIME_SOURCE_REVISION, R5_F_CURRENT_SOURCE_REVISION, R5_BUDGET6_SOURCE_REVISION, R5_ROUTE_REF_SOURCE_REVISION)
             and name == EXECUTOR
             and pins.get(name) == R5_HOSTED_ACL_NAMESPACE_EXECUTOR_SHA256):
         physical = R5_HOSTED_ACL_NAMESPACE_EXECUTOR_MEMBER
@@ -864,7 +881,7 @@ class _Engine:
                                     R5_IMAGE23_CACHE02_RUNTIME_SOURCE_REVISION,
                                     R5_IMAGE23_ENTROPY_RUNTIME_SOURCE_REVISION,
                                     R5_IMAGE23_CACHE02_ENTROPY_RUNTIME_SOURCE_REVISION,
-                                    R5_IMAGE23_ACL_NAMESPACE_RUNTIME_SOURCE_REVISION, R5_F_CURRENT_SOURCE_REVISION, R5_BUDGET6_SOURCE_REVISION):
+                                    R5_IMAGE23_ACL_NAMESPACE_RUNTIME_SOURCE_REVISION, R5_F_CURRENT_SOURCE_REVISION, R5_BUDGET6_SOURCE_REVISION, R5_ROUTE_REF_SOURCE_REVISION):
             validate_git_directory_selection_v1(selection)
         # The unchanged data reader names its historical logical fixture key.
         # This explicit map binds that key to the separately captured execution

@@ -59,6 +59,7 @@ HOSTED_R5_SCAN_REPAIRED_LOADER_PIN = {'bytes': 65114, 'sha256': '2b9bab2844f9cad
 HOSTED_R5_N07_LOADER_PIN = {'bytes': 66221, 'sha256': '6f51a1a4b85f410258180f0ed9d97f870eb72f7f91c85b9a2947ed35b81719f1'}
 HOSTED_R5_IMAGE23_RUNTIME_LOADER_PIN = {'bytes': 84755, 'sha256': '3d14d02940239c49e590e82cc04c76af14ae958ae3e5ef83b0949b53d7ec7c74'}
 HOSTED_R5_BUDGET6_LOADER_PIN = {'bytes': 93055, 'sha256': 'd557ff47b0bc52027237d813ce97e3f0dc9455280f86cc51bb69206f6bd5dbcb'}
+HOSTED_R5_ROUTE_REF_LOADER_PIN = {'bytes': 94468, 'sha256': 'eb10c93b0921db32dd2bd5d9156bed566dbbde0fb470fb698042fa11013da595'}
 HOSTED_R5_F_CURRENT_LOADER_PIN = {'bytes': 91684, 'sha256': '68fbb5db2e73d33b02550b0a298ce028a537ba703eb6d0cd866cf1e66dc1bf6c'}
 HOSTED_R5_IMAGE23_CACHE02_RUNTIME_LOADER_PIN = {'bytes': 86773, 'sha256': '128a5d7aa7fbb7ce99c924e29ea2188ec50d095953e3c412941401a1c7b14b3f'}
 HOSTED_R5_HOST02_RUNTIME_LOADER_PIN = {'bytes': 82932, 'sha256': 'ebd225fcfed711cb0546203000977b13489c10eaa89399e947b83d220281ac65'}
@@ -95,7 +96,7 @@ def hosted_current_owner(root):
                 HOSTED_R5_SEALED_QUALIFIER_LOADER_PIN, HOSTED_R5_STAGE_B_COMPILER_LOADER_PIN,
                 HOSTED_R5_CANONICAL02_RUNTIME_LOADER_PIN, HOSTED_R5_HOST02_RUNTIME_LOADER_PIN,
                 HOSTED_R5_IMAGE23_RUNTIME_LOADER_PIN, HOSTED_R5_IMAGE23_CACHE02_RUNTIME_LOADER_PIN,
-                HOSTED_R5_F_CURRENT_LOADER_PIN, HOSTED_R5_BUDGET6_LOADER_PIN)
+                HOSTED_R5_F_CURRENT_LOADER_PIN, HOSTED_R5_BUDGET6_LOADER_PIN, HOSTED_R5_ROUTE_REF_LOADER_PIN)
         if not stat.S_ISREG(opening[2]) or opening[3] != 1 or opening[4] not in tuple(pin['bytes'] for pin in pins):
             raise ValueError('hosted current loader pin differs')
         raw = os.pread(fd, max(pin['bytes'] for pin in pins) + 1, 0)
@@ -128,6 +129,9 @@ def hosted_current_owner(root):
         elif observed == HOSTED_R5_WINDOWS_INITIALIZATION_LOADER_PIN:
             current = module._Engine(module.R4_BUILD_CACHE_PROFILE,
                 source_revision=module.R5_WINDOWS_INITIALIZATION_SOURCE_REVISION).load()
+        elif observed == HOSTED_R5_ROUTE_REF_LOADER_PIN:
+            current = module._Engine(module.R5_HOSTED_PROFILE,
+                source_revision=module.R5_ROUTE_REF_SOURCE_REVISION).load()
         elif observed == HOSTED_R5_BUDGET6_LOADER_PIN:
             current = module._Engine(module.R5_HOSTED_PROFILE,
                 source_revision=module.R5_BUDGET6_SOURCE_REVISION).load()

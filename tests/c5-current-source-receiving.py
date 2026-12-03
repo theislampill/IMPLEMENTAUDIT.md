@@ -186,7 +186,18 @@ class SourceReceiving(unittest.TestCase):
    L._selection(L.CURRENT_PROFILE,L.R5_BUDGET6_SOURCE_REVISION)
   self.check_composed_source(L,pins,base,budget6=True)
 
- def check_composed_source(self,L,pins,base,*,budget6):
+ def test_route_ref_source_accepts_only_its_current_builder(self):
+  L=load(ROOT/LOADER,'route_ref_source_loader')
+  pins,base,provider,execution,origins=L._selection(L.R5_HOSTED_PROFILE,L.R5_ROUTE_REF_SOURCE_REVISION)
+  prior,old_base,old_provider,old_execution,old_origins=L._selection(L.R5_HOSTED_PROFILE,L.R5_BUDGET6_SOURCE_REVISION)
+  self.assertEqual(provider,old_provider)
+  self.assertEqual({n:v for n,v in pins.items() if n not in (base,execution)},
+                   {n:v for n,v in prior.items() if n not in (old_base,old_execution)})
+  with self.assertRaisesRegex(ValueError,'fixed R5 hosted source profile'):
+   L._selection(L.CURRENT_PROFILE,L.R5_ROUTE_REF_SOURCE_REVISION)
+  self.check_composed_source(L,pins,base,budget6=True,route_ref=True)
+
+ def check_composed_source(self,L,pins,base,*,budget6,route_ref=False):
   root=self.parent/'composed'
   setup='scripts/qualify-work-graph-c5-setup.py'
   selection=json.loads((ROOT/base).read_bytes())
@@ -194,6 +205,9 @@ class SourceReceiving(unittest.TestCase):
   for name in sorted(members):
    target=root/name;target.parent.mkdir(parents=True,exist_ok=True)
    shutil.copyfile(ROOT/name,target);target.chmod((ROOT/name).stat().st_mode&0o777)
+  if budget6 and not route_ref:
+   self.assertEqual(sha(V30_LOADER_BYTES),'d557ff47b0bc52027237d813ce97e3f0dc9455280f86cc51bb69206f6bd5dbcb')
+   (root/LOADER).write_bytes(V30_LOADER_BYTES)
   if not budget6:
    # Use the immutable V29 loader, never the successor reader masquerading as V29.
    raw=V29_LOADER_BYTES
@@ -203,8 +217,8 @@ class SourceReceiving(unittest.TestCase):
   actual=read(root)
   self.assertEqual({name:sha(actual.SOURCES[name][0]) for name in pins},dict(pins))
   self.assertEqual(actual.Q.LOADED_COMPILER,(root/L.COMPILER).read_bytes())
-  new=(ROOT/BUILDER).read_bytes()
-  old=(self.source/BUILDER).read_bytes()
+  new=(ROOT/BUILDER).read_bytes() if route_ref else V30_BUILDER_BYTES
+  old=V30_BUILDER_BYTES if route_ref else (self.source/BUILDER).read_bytes()
   self.assertNotEqual(sha(old),sha(new))
   (root/BUILDER).write_bytes(old if budget6 else new)
   with self.assertRaisesRegex(ValueError,'original producer source differs: scripts/package-contract.py'):
@@ -635,6 +649,9 @@ class SourceReceiving(unittest.TestCase):
 if __name__=='__main__':
  fixture=load(ROOT/'tests/c5-selected-source-fixture.py','pre_f_selected_fixture')
  V29_LOADER_BYTES=_history_reader['_git'](CHECKOUT,'show','b617af82eab872f05b0d49eca62273c7da1ca497:'+LOADER)
+ v30='344dc83d3ac62f5501bf151e8ab5d5d5d8c1b04a:'
+ V30_LOADER_BYTES=_history_reader['_git'](CHECKOUT,'show',v30+LOADER)
+ V30_BUILDER_BYTES=_history_reader['_git'](CHECKOUT,'show',v30+BUILDER)
  PRE_F_MEMBERS=fixture.pre_f_members(CHECKOUT)
  prime_omitted_history(ROOT)
  if CHECKOUT != ROOT:

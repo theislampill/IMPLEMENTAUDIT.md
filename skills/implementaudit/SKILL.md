@@ -151,6 +151,7 @@ A missing package/authority gate refuses child loading. The required completed-
 boundary route is the narrow currentness exception owned by continuity; every
 other missing currentness gate refuses child loading.
 
+Read §E pre-dispatch.
 On Claude Code, Skill loads instructions. A launch or load proves no return.
 For governed diagnosis use a registered Agent there unless a distinct inline
 return is available. Bind the substantive return to caller and occurrence

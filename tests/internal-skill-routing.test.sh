@@ -56,6 +56,7 @@ if "For fewer than three material units in the whole task, work serially without
     fail("Make the cheap-path decision before compiler or child routing")
 
 governor_tokens = [
+    "Read §E pre-dispatch.",
     "Skill loads instructions. A launch or load proves no return.",
     "For governed diagnosis use a registered Agent there unless a distinct inline",
     "Bind the substantive return to caller and occurrence",
@@ -103,6 +104,12 @@ governor_tokens = [
 ]
 route_contract = Path("skills/implementaudit/references/transcript-contract.md").read_text(encoding="utf-8")
 for token in [
+    "Before any audit-implement Agent or Task, including a placeholder, require",
+    "Copy supplied manifest digests exactly",
+    "Before governed Andon dispatch, record the L4 occurrence",
+    "package identity, digest and precedence",
+
+    "VALID for the exact envelope.",
     "record the L4 interruption before deciding the remedy",
     "Do not dispatch a named advisory role for file discovery",
     "Classify the proposition separately from the action it informs.",
@@ -223,6 +230,11 @@ for name, contract in children.items():
         if name == "audit-andon"
         else "DIRECT_ENTRY=REFUSE_OR_RETURN_TO_GOVERNOR"
     )
+    if name == "audit-andon" and not all(rule in text for rule in (
+        "Never convert a failed governed request into a direct cord-pull.",
+        "Report which required fields are missing and return without diagnosing.",
+    )):
+        fail("Incomplete governed Andon must return a refusal to its governor")
     for token in common_child_tokens + [direct_entry] + contract["tokens"]:
         require(text, token, path.as_posix())
 

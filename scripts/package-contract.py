@@ -37,6 +37,7 @@ C02_SOURCE_GROUPS = {
         "compaction-source-owner-codex-app.py",
         "owned_stdio_capture.py",
         "owned_stdio_loop.py",
+        "route-obligations.md",
     ),
     "route-graph": ("route-transaction.py", "route_request_policy.py"),
 }
@@ -359,7 +360,8 @@ def materialize_c02_source(root: Path, target: Path, *, prospective_or: bool = F
     if target != target.resolve(strict=True) or target == root or root in target.parents:
         raise ContractError("C02 source target must be a separate physical checkout")
     scripts = target / "skills/implementaudit/scripts"
-    for path in (target, target / ".git", scripts, scripts.parent, scripts.parent.parent):
+    for path in (target, target / ".git", scripts.parent.parent, scripts.parent, scripts,
+                 scripts.parent / "references"):
         info = path.lstat()
         if not stat.S_ISDIR(info.st_mode) or getattr(info, "st_file_attributes", 0) & 0x400:
             raise ContractError(f"C02 source directory is aliased or unavailable: {path.name}")
@@ -385,7 +387,8 @@ def materialize_c02_source(root: Path, target: Path, *, prospective_or: bool = F
         require_equal("C02 peer manifest schema", manifest["schema"],
                       "implementaudit.repository-source-peer-manifest.v1")
         for name in names:
-            relative = f"skills/implementaudit/scripts/{name}"
+            folder = "references" if name == "route-obligations.md" else "scripts"
+            relative = f"skills/implementaudit/{folder}/{name}"
             matches = [row for row in manifest["files"] if row["materialized_path"] == relative]
             if len(matches) != 1 or matches[0]["path"] != prefix + relative:
                 raise ContractError(f"C02 peer member is missing or ambiguous: {name}")
@@ -414,7 +417,7 @@ def materialize_c02_source(root: Path, target: Path, *, prospective_or: bool = F
                         pins.remove(declaration.targets[0].id)
                 if pins:
                     raise ContractError("C02 source template lacks a fixed selection slot")
-            path = scripts / name
+            path = target / relative
             if os.path.lexists(path):
                 raise ContractError(f"C02 peer member destination already exists: {name}")
             selected.append((path, body, int(row["mode"], 8) & 0o777))
