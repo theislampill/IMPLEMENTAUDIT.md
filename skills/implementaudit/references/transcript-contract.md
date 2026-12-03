@@ -296,6 +296,18 @@ acknowledgement or governor-authored answer cannot serve as the child return.
 Use a registered Agent or Task if inline execution lacks a separately
 attributable substantive return.
 
+If competing causes change the next check or remedy, register L4 before deciding.
+A shared hold never cancels L4. Hold affected work and route decision-changing
+diagnosis to `audit-andon`.
+
+Choosing between discriminating checks is a decision.
+A child can challenge that choice without collecting new measurements.
+Register the occurrence and contain the affected work first. Ask which
+observation would distinguish the competing causes before selecting or
+recommending a check. Keep the hold if the required route lacks proof.
+When an existing rule uniquely determines the check, perform it directly.
+Reopen diagnosis if interpreting its result changes the next choice.
+
 A common hold does not make distinct evidence checks equivalent.
 Compare the next check under each plausible cause before choosing a bypass.
 If they differ, visibly register L4 and route the diagnostic question before
@@ -321,6 +333,13 @@ as a bound only when the evidence establishes it under every live explanation.
 
 Classify the proposition separately from the action it informs. A reversible
 action can depend on a non-mechanical judgment about conflicting evidence.
+Read the supplied maintainer admission, proposition, consumer and consequence
+before declaring a task ordinary. When an admitted proposition depends on
+unresolved evidence that changes the recommendation, route that judgment to
+`audit-implement` through the gates below. A read-only answer, a provisional
+label and a reversible recommendation all count as decisions. Settling
+one mechanical fact does not settle a separate disputed inference. If the
+route is unavailable, report the missing gate and withhold the recommendation.
 When that judgment changes the decision and the maintainer gate is met,
 validate the bounded proposition before loading the role. Any byte change to receipt-bound
 STATE.md or ROADMAP.md invalidates that receipt. Reacquire currentness and rebuild

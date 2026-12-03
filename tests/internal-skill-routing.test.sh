@@ -49,7 +49,11 @@ governor_meta, governor = frontmatter(governor_path)
 if governor_meta.get("name") != "implementaudit" or governor_meta.get("version") != "0.4.0":
     fail("governor identity/version drift")
 
-if "If competing causes change the next check or remedy, register L4 before deciding." not in governor.partition("Run invariants:")[0]:
+opening = governor.partition("Run invariants:")[0]
+if "Material evidence disputes with maintainer admission need `audit-implement`" not in opening or "even for reversible advice. Read §E before bypass." not in opening:
+    fail("Check the admitted proposition before treating an advisory action as a bypass")
+if ("If competing causes change checks or remedies, register L4 and hold affected work." not in opening
+        or "Route to `audit-andon` before choosing checks even without new data." not in opening):
     fail("Competing-cause trigger must be visible in the opening workflow before cheap-route decisions")
 
 if "For fewer than three material units in the whole task, work serially without the graph compiler. Keep required gates." not in governor.partition("## Governor-routed internal cognition")[0]:
@@ -64,7 +68,7 @@ governor_tokens = [
     "Bind the substantive return to caller and occurrence",
     "If absent, report the gap and identify your own analysis.",
     "read §E before bypass.",
-    "If competing causes change the next check or remedy, register L4 before deciding.",
+    "If competing causes change checks or remedies, register L4 and hold affected work.",
     "/implementaudit remains the sole stable public/default governor",
     "INTERNAL_SKILL_POPULATION=audit-state,audit-assess,audit-implement,audit-andon",
     "INTERNAL_SKILL_ROUTE_MAX=1",
@@ -110,6 +114,9 @@ for token in [
     "Never load Skill to discover the envelope requirements.",
     "governor-authored answer cannot serve as the child return.",
     "A common hold does not make distinct evidence checks equivalent.",
+    "Choosing between discriminating checks is a decision.",
+    "A child can challenge that choice without collecting new measurements.",
+    "When an existing rule uniquely determines the check, perform it directly.",
     "Cite the observed check and result for each mechanical assertion.",
     "Copy supplied manifest digests exactly",
     "Before governed Andon dispatch, record the L4 occurrence",

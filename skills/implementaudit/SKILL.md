@@ -34,9 +34,11 @@ Treat each row as a gate. Pass it, or stop with Andon/handoff evidence.
 | Trace | Update ledger/docs, boundaries, Capability Ledger if configured, and proposed commit text. |
 | Self-check | Verify all items terminal; no proof claim exceeds evidence. |
 
-If competing causes change the next check or remedy, register L4 before deciding.
-A shared hold never cancels L4. Hold affected work and route decision-changing
-diagnosis to `audit-andon`.
+If competing causes change checks or remedies, register L4 and hold affected work.
+Route to `audit-andon` before choosing checks even without new data.
+A shared hold never cancels L4.
+Material evidence disputes with maintainer admission need `audit-implement`
+even for reversible advice. Read §E before bypass.
 
 Run invariants:
 
@@ -139,7 +141,6 @@ Require VALID before Skill, Agent or Task.
 Both branches require package maintainer admission. Release claims require
 release currentness; non-release claims bind subject currentness. Mixed subjects
 stop; ordinary or mechanically settled work bypasses.
-Reversible action alone cannot settle disputed evidence. Read §E before bypass.
 Run `python3 scripts/validate-audit-implement-return.py --envelope <envelope>`
 before load: `VALID` permits remaining route gates; `BYPASS` means zero loads.
 After return, re-establish current facts, then run
