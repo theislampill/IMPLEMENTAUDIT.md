@@ -60,7 +60,7 @@ repository-only evidence; they are outside the release projections.
 | `source-peers/route-graph/SOURCE_MANIFEST.json` | Route peer source manifest | Bind the two revised peer members and retain their immediate preimages and original provenance. |
 | `fixtures/canonical-state-rotation/native_preparation_test.py` | Existing current admission fixture owner | Positive clock boundaries, future-wall RED/GREEN and other temporal refusals; unchanged historical interpretation. |
 | `fixtures/canonical-state-rotation/claim_transaction_test.py` | Existing real-helper fixture owner | Optional constructed-body configurator before rendering and predecessor receipt creation. Existing callers retain original inputs. |
-| `fixtures/canonical-state-rotation/occurrence_preservation_test.py` | Existing occurrence/cold receiving fixture owner | Default amended archive and full public-claim/current-JOIN controls; seven semantic faults and actual missing-authority refusals. |
+| `fixtures/canonical-state-rotation/occurrence_preservation_test.py` | Existing occurrence/cold receiving fixture owner | Default amended archive and full public-claim/current-JOIN controls; nine semantic faults and actual missing-authority refusals. |
 | `tests/composite-source-cases.py` | Existing source composition regression owner | Select current tuple, prove exact preservation of all 60 prior domains, verify current physical bytes. |
 
 The immutable engineering manifest records bytes and SHA-256 for these twelve
@@ -84,9 +84,9 @@ The cold process resolves one current pointer, reads STATE and ROADMAP against
 it, verifies the original fourteen-field v3 receipt and permanent marker, and
 reads the archived preimage. Deleting each pointer, receipt, marker or archive
 ref causes refusal; a newer constructed boundary prevents current receiving
-without revoking the historical archive. The seven semantic mutations detect
+without revoking the historical archive. The nine current semantic mutations detect
 loss or promotion of protected meaning. An independent reviewer also disabled
-the equivalence oracle in a disposable source and observed all seven refusals
+the equivalence oracle in a disposable source and observed all nine current refusals
 disappear, so the controls fail under that fault.
 
 These fixtures are not genuine compaction observations or an entitled native
@@ -154,3 +154,31 @@ original H0/currentness premises, two natural automatic compactions, an entitled
 first-only JOIN, qualified rotation with both payoffs, and an independent cold
 receiver preserving the exact uncovered successor. The owner retains the final
 acceptance and integration decision.
+
+
+## Receiving the exact separable source patch
+
+The complete twelve-file engineering diff can be reproduced from published Git objects. It is **66,358 bytes**, SHA-256 `d77be9a3a90bd51db21044598414f96ae820301da505ebcd8b808724d7568dff`, matching the immutable independently reviewed R1 patch. The original seven-mutant packet and its reviews remain historical evidence; the current R1 packet has nine discriminators and the owned original/later response facts. See `SOURCE-REVIEW-R1.md` and `COLD-RECEIVING-REVIEW-R1.md`.
+
+```bash
+git diff --binary \
+  28fd0cdd16accef996e3d44dcbb3b07ffa2b206d \
+  4bf69bd5a20fd514fd127a44acd023c9cff251e6 -- \
+  fixtures/canonical-state-rotation/claim_transaction_test.py \
+  fixtures/canonical-state-rotation/native_preparation_test.py \
+  fixtures/canonical-state-rotation/occurrence_preservation_test.py \
+  scripts/operational-evidence.py \
+  scripts/work-graph-continuity-transport.py \
+  skills/implementaudit/scripts/claim-run-rotation.py \
+  skills/implementaudit/scripts/claim-run.sh \
+  skills/implementaudit/scripts/compile-work-graph.py \
+  source-peers/route-graph/SOURCE_MANIFEST.json \
+  source-peers/route-graph/skills/implementaudit/scripts/compile-work-graph.py \
+  source-peers/route-graph/skills/implementaudit/scripts/route-transaction.py \
+  tests/composite-source-cases.py > dg18-engineering-r1.patch
+sha256sum dg18-engineering-r1.patch
+```
+
+The portable harness kit is a separately reviewed five-file reproduction artifact under `harness-controls/`, bound by `harness-controls-manifest-r2.json`. It is not shipped in either package. The remaining additions are repository-only reports, manifests and selected evidence. `published-source-inventory-c1.json` enumerates the initial complete publication, and Git records the subsequent evidence-only changes.
+
+Before applying the patch to a moved principal candidate, compare the actual receiver and source-pin owners. The supplied principal R2 changes may supersede the v1 current receiver. Port the adverse case and predicate into that owner and derive its affected source-pin closure; do not blindly keep both implementations. A final principal integration must rebuild and requalify its own exact package identity. The tested product checkpoint here is `4bf69bd5a20fd514fd127a44acd023c9cff251e6`; subsequent record commits preserve its product, test and kit populations, as checked in `evidence/product-record-population-equality.json`.

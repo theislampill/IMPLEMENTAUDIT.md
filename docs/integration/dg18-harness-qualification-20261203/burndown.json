@@ -111,10 +111,12 @@
       "obligation": "Qualify bounded process termination and uncertain-delivery handling; repair established defects",
       "contract": "original numbered 4,9; commission 7",
       "closed": false,
-      "result": "IMPLEMENTED_PENDING_QUALIFICATION",
-      "state": "ACTIVE",
+      "result": "BLOCKED_BY_ENVIRONMENT_OR_AUTHORITY",
+      "state": "BLOCKED",
       "evidence": [],
-      "review": "Engineering evidence collected; final scope and independent receiving pending"
+      "review": "Engineering evidence collected; final scope and independent receiving pending",
+      "dependency": "Complete native descendant/process-tree custody and cleanup remains unqualified. Direct-child constructed success and bounded descendant refusal do not establish full teardown.",
+      "direct_claude_inference_required": false
     },
     {
       "id": "CP05",
@@ -122,10 +124,12 @@
       "obligation": "Admit reviewed actual-host calibration and authentic producer/custody",
       "contract": "commission 4,7 prospective calibration and producer work; historical additional item1 telemetry award remains scoped and is not reopened",
       "closed": false,
-      "result": "BLOCKED_BY_NATIVE_INFERENCE",
+      "result": "BLOCKED_BY_ENVIRONMENT_OR_AUTHORITY",
       "state": "BLOCKED",
       "evidence": [],
-      "review": "pending"
+      "review": "pending",
+      "dependency": "Authentic actual-host semantics, source/issuer entitlement and custody; admissible existing captures may support analysis. Fresh inference is conditional on missing evidence, not mandatory by label. A fresh accepting lease cannot be manufactured from history.",
+      "direct_claude_inference_required": "CONDITIONAL_IF_ADMISSIBLE_EXISTING_EVIDENCE_INSUFFICIENT"
     },
     {
       "id": "RI01",
@@ -295,10 +299,12 @@
       "obligation": "Independent cold receiving of the genuine same-subject composed proof",
       "contract": "original numbered 5; additional 4; commission 9",
       "closed": false,
-      "result": "BLOCKED_BY_NATIVE_INFERENCE",
+      "result": "BLOCKED_BY_ENVIRONMENT_OR_AUTHORITY",
       "state": "BLOCKED",
       "evidence": [],
-      "review": "pending"
+      "review": "pending",
+      "dependency": "Complete same-subject successor and independent entitled semantic receiver with bound identity and exposure order. Mechanical receiving is deterministic; semantic receiving can use a human or separately available model without an additional owner Claude turn.",
+      "direct_claude_inference_required": false
     },
     {
       "id": "NP01",
@@ -317,10 +323,12 @@
       "obligation": "Preflight authentic subject admission, reduction capacity, freshness and correlation",
       "contract": "commission 9; original additional 1,2",
       "closed": false,
-      "result": "NOT_CLAIMED",
-      "state": "READY",
+      "result": "BLOCKED_BY_ENVIRONMENT_OR_AUTHORITY",
+      "state": "BLOCKED",
       "evidence": [],
-      "review": "pending"
+      "review": "pending",
+      "dependency": "Principal must provide an entitled actual current subject, complete schema/owner-map/artifact population and measurable reducible material; preflight is deterministic and should precede scarce inference.",
+      "direct_claude_inference_required": false
     },
     {
       "id": "NP03",
@@ -331,7 +339,9 @@
       "result": "BLOCKED_BY_NATIVE_INFERENCE",
       "state": "BLOCKED",
       "evidence": [],
-      "review": "pending"
+      "review": "pending",
+      "dependency": "First determine whether qualifying same-subject physical occurrence/JOIN evidence remains admissible. If either genuine natural occurrence is missing on the eventual eligible subject, ordinary commissioned host/model progression is required. Do not transfer events from another subject or force compaction.",
+      "direct_claude_inference_required": "CONDITIONAL_IF_GENUINE_SAME_SUBJECT_OCCURRENCES_MISSING"
     },
     {
       "id": "NP04",
@@ -339,10 +349,12 @@
       "obligation": "Genuine eligible canonical rotation with measured payoff and operation cost/storage",
       "contract": "original additional 1; whole cost; commission 9",
       "closed": false,
-      "result": "BLOCKED_BY_NATIVE_INFERENCE",
+      "result": "BLOCKED_BY_ENVIRONMENT_OR_AUTHORITY",
       "state": "BLOCKED",
       "evidence": [],
-      "review": "pending"
+      "review": "pending",
+      "dependency": "Actual eligible subject, both payoffs, currentness/custody/sole owner and any applicable authentic native lease. Model progression may be an upstream NP03 dependency; rotation itself is zero-model work.",
+      "direct_claude_inference_required": false
     },
     {
       "id": "NP05",
@@ -591,6 +603,15 @@
         "IR01"
       ],
       "reason": "Revised constructed occurrence source and blind-first cold receiving passed; exact R2 kit source/records independently received; assigned branch and draft PR329 published and read back with same-tree/distinct-commit mapping."
+    },
+    {
+      "report": "R7",
+      "previous": 30,
+      "new": 0,
+      "reopened": 0,
+      "qualified_closures": 0,
+      "remaining": 30,
+      "reason": "Independent receiving refined direct versus inherited inference dependencies. CP04/CP05/NP02/NP04/CR03 remain open with primary environment/authority blockers; NP03 direct inference is conditional on missing admissible genuine same-subject events. No native obligation is closed."
     }
   ],
   "current_candidate": "4bf69bd5a20fd514fd127a44acd023c9cff251e6",

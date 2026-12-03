@@ -1,58 +1,75 @@
-# DG18 parallel engineering checkpoint
+# DG18 parallel engineering and receiving
 
-This is an intermediate engineering candidate on the owner-assigned branch,
-not DG18 acceptance or final qualification. The draft PR targets
-`closure/dg16-18`. The principal retains integration; the owner retains merge,
-release, acceptance and issue-closure authority.
+This owner-assigned branch provides an intermediate engineering candidate and
+an independently reviewed receiving packet for draft [PR #329](https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/329), targeting `closure/dg16-18`.
+The principal retains integration. The owner retains acceptance, merge, release
+and issue closure. Whole composed DG18 qualification remains open.
 
 ## Current evidence boundary
 
+The product checkpoint is `4bf69bd5a20fd514fd127a44acd023c9cff251e6`, tree
+`e56a0bad4a79aef5700285083494f158eacbea76`. The independently reviewed local
+commit `288d84d3970f7196dad21ff971ba2be8db98b5f9` has that exact tree and different
+commit metadata. Record checkpoint C2 is `3b60dc36bd6244617ea218513059472069c252a0`,
+tree `243cec0277eddd6f705474a82120c638008747ed`. The next record checkpoint adds
+the reviews linked below without modifying the product. Its exact publication
+readback belongs to the PR and subsequent checkpoint receipt.
+
 The CP06 current-window wall-clock repair and additive source bindings have
-independent exact-source review. The amended constructed cold test has a
-passing nine-case suite with two optional documentary skips; its revised
-selected-prior/response-disposition population is undergoing independent
-review. The portable local-provider harness kit has an independently reviewed
-stale-output refusal repair, nine adverse controls and an actual controlled
-harness run. All constructed observations are excluded from authentic native
-qualification. The native kit is prepared and awaits independent cold review
-and the principal's actual subject/custody inputs.
+independent exact-source review. The amended constructed occurrence fixture
+passed nine cases with two optional historical-document skips, nine semantic
+mutants and fresh independent cold receiving. The portable harness kit rejects
+stale output reuse and has independent review of nine launcher controls, four
+output controls and inspection of an actual current controlled-provider run.
+These scopes do not supply authentic native qualification.
 
-The first full registry invocation ended at the clean-baseline versus dirty
-candidate package-binding check. It is retained as a failed invocation. The
-next package run will use this clean committed candidate; no full package gate
-PASS is claimed here. Final package and installed identities are pending.
+R7 retains **40 total obligations, 10 scoped closures and 30 outstanding**.
+The final receiving review confirms census integrity and conditional executor
+directions; it keeps native dispatch blocked. CP04 complete descendant/native
+teardown and RI04 the full crash/competing-writer matrix remain incomplete.
+Historical accepted work and every original adverse result retain their actual
+scope. The authentic same-subject two-compaction, first-only-JOIN, accepting
+rotation and independent cold proof remain open.
 
-## Navigation
+## Package, harness and gate results
+
+The clean product checkpoint produced the canonical plugin at **591,537 bytes**,
+SHA-256 `fa0b51dd00f9ce097c01a58e887dd078f08edcc97231b3270839d65adc4a5f04`,
+and standalone compatibility archive at **586,934 bytes**, SHA-256
+`566e5169f33fa4a1c66b55ce627136295e8df278fb6c37a2643b9d528e57a6a9`.
+Actual isolated installs, full member/source readback and Claude Code 2.1.333
+registration and five exact body expansions were independently received.
+These are actual harness executions with constructed local provider responses;
+no owner credential, protected profile or inference allowance was used.
+
+The full registry r0 refused dirty-source/clean-baseline package binding;
+r1 was interrupted without a terminal marker; **r2 terminated exit 1 with eight
+portable fixture setup errors**. Its task namespace forwarded Bash/Git through
+symlinks and the existing physical-file guard correctly refused them. Replacing
+only those task-owned links with byte-identical regular binaries yielded
+**38/38 focused portable controls passing**, without changing product source or
+guards. A separately bounded actual competing-writer fixture also passed.
+The subsequent canonical suite and full registry remain pending. No partial
+result supplies a full gate PASS or Windows runtime qualification.
+
+## Receiving navigation
 
 - [Continuous burn-down](DG18-BURNDOWN.md) and [row census](burndown.json)
-- [Engineering receiving boundary and owner inventory](ENGINEERING-RECEIVING.md)
-- [Requirement/evidence map](DG18-REQUIREMENT-EVIDENCE-MAP.md)
-- [Native qualification kit](DG18-NATIVE-QUALIFICATION-KIT.md)
+- [Source-owner inventory, exact separable patch and rollback](ENGINEERING-RECEIVING.md)
+- [Requirement-to-evidence map](DG18-REQUIREMENT-EVIDENCE-MAP.md)
+- [Minimal native qualification kit](DG18-NATIVE-QUALIFICATION-KIT.md)
+- [Filled planning bindings](candidate-bindings.json), with unresolved native fields
+- [Package and harness receiving](PACKAGE-HARNESS-RECEIVING.md)
+- [Final independent artifact review](FINAL-ARTIFACT-INDEPENDENT-REVIEW.md)
+- [Final kit and census receiving](FINAL-KIT-RECEIVING.md)
 - [Harness capability](HARNESS-CAPABILITY.md), [supplement](HARNESS-SUPPLEMENT.md)
   and [portable controls](harness-controls/README.md)
 - [Producer findings](PRODUCER-FINDINGS.md) and [rotation evidence](ROTATION-EVIDENCE.md)
-- [Original integrated source review](SOURCE-REVIEW.md) and
-  [reproduction-kit review](HARNESS-KIT-REVIEW.md)
-- [Revised source postimages](engineering-source-manifest-r1.json) and
-  [derived evidence index](evidence/index.json)
+- [Original source review](SOURCE-REVIEW.md), [R1 source review](SOURCE-REVIEW-R1.md),
+  [R1 cold first account](COLD-RECEIVING-FIRST-ACCOUNT-R1.md),
+  [R1 cold comparison](COLD-RECEIVING-REVIEW-R1.md) and [R2 kit review](HARNESS-KIT-REVIEW-R2.md)
 
-Original reports retain their original subjects and pending labels. Later
-receiving dispositions supersede only the stated affected scope. The reporting
-categories are not runtime states. Five of forty current reporting obligations
-are closed at their declared engineering scopes; thirty-five remain outstanding.
-
-Historical item-1 telemetry and item-3 awards remain at their recorded scope.
-The genuine single-subject two-compaction/first-only-JOIN/rotation/cold-receiving
-proof remains open. No owner's Claude credentials, profile or inference
-allowance was used.
-
-The checkpoint normalizes the portable kit CLI output to explicit stdout writes
-and removes extra final blank lines to satisfy repository cleanliness checks.
-The r1 behavioral review remains recorded at its exact hash; r2 formatting
-and current-run readback are pending affected verification.
-
-## Published checkpoint and subsequent receiving
-
-Draft [PR #329](https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/329) now contains the exact initial engineering tree at `4bf69bd5a20fd514fd127a44acd023c9cff251e6`. This connector-created commit and local reviewed `288d84d3970f7196dad21ff971ba2be8db98b5f9` share tree `e56a0bad4a79aef5700285083494f158eacbea76`; they are distinct commits. See `evidence/publication-checkpoint-1.json`. Latest census R6 is 40 total, 10 scoped closures and 30 outstanding. The historical counts above remain at their checkpoint scope.
-
-New reports: [R1 source review](SOURCE-REVIEW-R1.md), [blind first account](COLD-RECEIVING-FIRST-ACCOUNT-R1.md), [R1 constructed cold comparison](COLD-RECEIVING-REVIEW-R1.md), and [R2 kit review](HARNESS-KIT-REVIEW-R2.md). Source/fixture reviews and actual harness record inspection are scoped; no full DG18 acceptance or final package verdict is implied. The first clean registry run was interrupted without a terminal marker; a new durable run is active.
+The planning bindings and six reporting categories create no runtime authority.
+Public report indexes distinguish original raw digests from any path-normalized
+copies. Original reports preserve their historical pending labels and failures;
+only expressly scoped later evidence advances the corresponding obligation.
