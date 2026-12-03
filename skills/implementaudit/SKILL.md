@@ -39,6 +39,7 @@ Route to `audit-andon` before choosing checks even without new data.
 A shared hold never cancels L4.
 Material evidence disputes with maintainer admission need `audit-implement`
 even for reversible advice. Read §E before bypass.
+Require VALID before Skill, Agent or Task.
 
 Run invariants:
 
@@ -137,7 +138,6 @@ Route `audit-assess` only for a digest-bound
 immutable packet under the independence contract in
 `references/plan-lifecycle.md`. For `audit-implement`, read
 `references/transcript-contract.md` §E first.
-Require VALID before Skill, Agent or Task.
 Both branches require package maintainer admission. Release claims require
 release currentness; non-release claims bind subject currentness. Mixed subjects
 stop; ordinary or mechanically settled work bypasses.

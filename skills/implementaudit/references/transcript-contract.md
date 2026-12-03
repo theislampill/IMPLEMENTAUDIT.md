@@ -287,6 +287,12 @@ native receipt verification or confer currentness; see `continuity.md`.
 
 ## Evidential-support contract
 
+After confirmed load, emit both route lines before using the return.
+See Child-skill routing observability below. A foreground return may be
+the first evidence of load. In that case announce at the first governor
+opportunity. Never announce an unconfirmed load. Disclose a confirmed
+load even when the child subsequently refuses the request.
+
 Never load Skill to discover the envelope requirements. Read this section
 from the governor first. For audit-implement, even inline Skill invocation
 is a load. Validate the exact envelope before invoking any role. A later
@@ -346,6 +352,15 @@ STATE.md or ROADMAP.md invalidates that receipt. Reacquire currentness and rebui
 the envelope before dispatch. After a return keep the original envelope immutable
 and supply a separate fresh current envelope. Refuse drift. If any gate fails,
 leave the claim unanswered, even when an unvalidated answer seems plausible.
+
+Do not supply a proposed repair for the child to echo. If an evidence gap
+affects the next decision, ask for independent advice on resolving it and
+a distinguishing check. On refusal, preserve the original and identify
+the failed contract field without dictating a substantive answer. Wait
+for the outstanding role before reissuing the same proposition or routing
+a dependent question. Preserve immediate interruption and independent work.
+Do not use a different role as a stand-in. Recheck the receipt after
+any checkpoint edit before relying on currentness again.
 
 Do not dispatch a named advisory role for file discovery. Send the validated
 envelope and its substantive question. Keep the assessment unanswered until

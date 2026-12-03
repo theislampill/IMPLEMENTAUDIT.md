@@ -56,6 +56,12 @@ if ("If competing causes change checks or remedies, register L4 and hold affecte
         or "Route to `audit-andon` before choosing checks even without new data." not in opening):
     fail("Competing-cause trigger must be visible in the opening workflow before cheap-route decisions")
 
+if "Require VALID before Skill, Agent or Task." not in opening.partition("need `audit-implement`")[2]:
+    fail("Admission must precede inline discovery as well as delegation")
+implementation = Path("skills/audit-implement/SKILL.md").read_text(encoding="utf-8")
+for item in ("Develop your own repair", "what observation would disprove it", "4096 characters"):
+    require(implementation, item, "audit-implement return contract")
+
 if "For fewer than three material units in the whole task, work serially without the graph compiler. Keep required gates." not in governor.partition("## Governor-routed internal cognition")[0]:
     fail("Make the cheap-path decision before compiler or child routing")
 
@@ -113,6 +119,12 @@ for token in [
     "Before any audit-implement Agent or Task, including a placeholder, require",
     "Never load Skill to discover the envelope requirements.",
     "governor-authored answer cannot serve as the child return.",
+    "Do not supply a proposed repair for the child to echo.",
+    "Do not use a different role as a stand-in.",
+    "After confirmed load, emit both route lines before using the return.",
+    "Never announce an unconfirmed load. Disclose a confirmed",
+    "load even when the child subsequently refuses the request.",
+    "a dependent question. Preserve immediate interruption and independent work.",
     "A common hold does not make distinct evidence checks equivalent.",
     "Choosing between discriminating checks is a decision.",
     "A child can challenge that choice without collecting new measurements.",
@@ -395,6 +407,19 @@ def accepts(events: list[Event]) -> bool:
 
 
 cases = {
+    "andon-loaded-then-refused-still-visible": (
+        True,
+        [Event("child-loaded", "audit-andon"), Event("child-refusal"),
+         Event("route-announcement", "audit-andon", 1)],
+    ),
+    "andon-loaded-then-refused-without-disclosure": (
+        False,
+        [Event("child-loaded", "audit-andon"), Event("child-refusal")],
+    ),
+    "andon-refused-before-load-cannot-announce": (
+        False,
+        [Event("preflight-refusal"), Event("route-announcement", "audit-andon", 1)],
+    ),
     "state-route-after-receipt-visible": (
         True,
         [
