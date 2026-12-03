@@ -1,0 +1,565 @@
+{
+  "schema": "dg18.parallel-engineering-report.v1",
+  "reporting_only": true,
+  "baseline": "28fd0cdd16accef996e3d44dcbb3b07ffa2b206d",
+  "baseline_tree": "247c7c898fd017798373f571a1d1510be21334e8",
+  "branch": "pro/dg18-harness-qualification-20261203",
+  "initial_population": 38,
+  "rows": [
+    {
+      "id": "HC01",
+      "workstream": "Harness capability",
+      "obligation": "Pin official executable, provenance and isolated installation",
+      "contract": "commission 5",
+      "closed": false,
+      "result": "IMPLEMENTED_PENDING_QUALIFICATION",
+      "state": "ACTIVE",
+      "evidence": [],
+      "review": "Engineering evidence collected; final scope and independent receiving pending"
+    },
+    {
+      "id": "HC02",
+      "workstream": "Harness capability",
+      "obligation": "Exercise CLI, configuration and permission processing",
+      "contract": "commission 5",
+      "closed": false,
+      "result": "IMPLEMENTED_PENDING_QUALIFICATION",
+      "state": "ACTIVE",
+      "evidence": [],
+      "review": "Engineering evidence collected; final scope and independent receiving pending"
+    },
+    {
+      "id": "HC03",
+      "workstream": "Harness capability",
+      "obligation": "Exercise plugin, tool and subagent discovery and loading",
+      "contract": "commission 5",
+      "closed": false,
+      "result": "IMPLEMENTED_PENDING_QUALIFICATION",
+      "state": "ACTIVE",
+      "evidence": [],
+      "review": "Engineering evidence collected; final scope and independent receiving pending"
+    },
+    {
+      "id": "HC04",
+      "workstream": "Harness capability",
+      "obligation": "Exercise hook/session lifecycle, structured output and mode differences",
+      "contract": "commission 5",
+      "closed": false,
+      "result": "IMPLEMENTED_PENDING_QUALIFICATION",
+      "state": "ACTIVE",
+      "evidence": [],
+      "review": "Engineering evidence collected; final scope and independent receiving pending"
+    },
+    {
+      "id": "HC05",
+      "workstream": "Harness capability",
+      "obligation": "Exercise supported controlled-provider path and interruption controls",
+      "contract": "commission 6",
+      "closed": false,
+      "result": "IMPLEMENTED_PENDING_QUALIFICATION",
+      "state": "ACTIVE",
+      "evidence": [],
+      "review": "Engineering evidence collected; final scope and independent receiving pending"
+    },
+    {
+      "id": "HC06",
+      "workstream": "Harness capability",
+      "obligation": "Establish documented versus observed context interfaces and host limits",
+      "contract": "commission 5,7",
+      "closed": false,
+      "result": "IMPLEMENTED_PENDING_QUALIFICATION",
+      "state": "ACTIVE",
+      "evidence": [],
+      "review": "Engineering evidence collected; final scope and independent receiving pending"
+    },
+    {
+      "id": "CP01",
+      "workstream": "Context-health producer",
+      "obligation": "Resolve current semantic owners and unpublished R2 overlap",
+      "contract": "original additional 1; commission 2,7",
+      "closed": false,
+      "result": "IMPLEMENTED_PENDING_QUALIFICATION",
+      "state": "ACTIVE",
+      "evidence": [],
+      "review": "Engineering evidence collected; final scope and independent receiving pending"
+    },
+    {
+      "id": "CP02",
+      "workstream": "Context-health producer",
+      "obligation": "Bound occupancy, reserved capacity, API usage and correlation meanings",
+      "contract": "original additional 1; commission 4,7",
+      "closed": false,
+      "result": "IMPLEMENTED_PENDING_QUALIFICATION",
+      "state": "ACTIVE",
+      "evidence": [],
+      "review": "Engineering evidence collected; final scope and independent receiving pending"
+    },
+    {
+      "id": "CP03",
+      "workstream": "Context-health producer",
+      "obligation": "Qualify stale, foreign, replayed, incomplete, contradictory and superseded refusals",
+      "contract": "original additional 1; commission 7",
+      "closed": false,
+      "result": "IMPLEMENTED_PENDING_QUALIFICATION",
+      "state": "ACTIVE",
+      "evidence": [],
+      "review": "Engineering evidence collected; final scope and independent receiving pending"
+    },
+    {
+      "id": "CP04",
+      "workstream": "Context-health producer",
+      "obligation": "Qualify bounded process termination and uncertain-delivery handling; repair established defects",
+      "contract": "original numbered 4,9; commission 7",
+      "closed": false,
+      "result": "IMPLEMENTED_PENDING_QUALIFICATION",
+      "state": "ACTIVE",
+      "evidence": [],
+      "review": "Engineering evidence collected; final scope and independent receiving pending"
+    },
+    {
+      "id": "CP05",
+      "workstream": "Context-health producer",
+      "obligation": "Admit reviewed actual-host calibration and authentic producer/custody",
+      "contract": "commission 4,7 prospective calibration and producer work; historical additional item1 telemetry award remains scoped and is not reopened",
+      "closed": false,
+      "result": "BLOCKED_BY_NATIVE_INFERENCE",
+      "state": "BLOCKED",
+      "evidence": [],
+      "review": "pending"
+    },
+    {
+      "id": "RI01",
+      "workstream": "Rotation integration",
+      "obligation": "Verify predecessor/currentness, native-input and lease binding",
+      "contract": "original numbered 4,10,12; commission 8",
+      "closed": false,
+      "result": "IMPLEMENTED_PENDING_QUALIFICATION",
+      "state": "ACTIVE",
+      "evidence": [],
+      "review": "Engineering evidence collected; final scope and independent receiving pending"
+    },
+    {
+      "id": "RI02",
+      "workstream": "Rotation integration",
+      "obligation": "Verify full OR arms and separate mandatory byte/token payoffs",
+      "contract": "original additional 1; commission 4,8",
+      "closed": false,
+      "result": "IMPLEMENTED_PENDING_QUALIFICATION",
+      "state": "ACTIVE",
+      "evidence": [],
+      "review": "Engineering evidence collected; final scope and independent receiving pending"
+    },
+    {
+      "id": "RI03",
+      "workstream": "Rotation integration",
+      "obligation": "Verify archive/generation/pointer/permanent-marker transaction and readers",
+      "contract": "original numbered 1,3,6,13,14; commission 8",
+      "closed": false,
+      "result": "IMPLEMENTED_PENDING_QUALIFICATION",
+      "state": "ACTIVE",
+      "evidence": [],
+      "review": "Engineering evidence collected; final scope and independent receiving pending"
+    },
+    {
+      "id": "RI04",
+      "workstream": "Rotation integration",
+      "obligation": "Verify interruption, competing-writer refusal and compensating recovery",
+      "contract": "original numbered 4,8,9,12; commission 8",
+      "closed": false,
+      "result": "IMPLEMENTED_PENDING_QUALIFICATION",
+      "state": "ACTIVE",
+      "evidence": [],
+      "review": "Engineering evidence collected; final scope and independent receiving pending"
+    },
+    {
+      "id": "RI05",
+      "workstream": "Rotation integration",
+      "obligation": "Preserve existing C02 adapter fixture scope and no competing owner",
+      "contract": "original additional 5; commission 2,8",
+      "closed": false,
+      "result": "IMPLEMENTED_PENDING_QUALIFICATION",
+      "state": "ACTIVE",
+      "evidence": [],
+      "review": "Engineering evidence collected; final scope and independent receiving pending"
+    },
+    {
+      "id": "RI06",
+      "workstream": "Rotation integration",
+      "obligation": "Actual entitled C02 publication and independent host readback",
+      "contract": "original additional 5; retained NOT_EXERCISED boundary",
+      "closed": false,
+      "result": "BLOCKED_BY_ENVIRONMENT_OR_AUTHORITY",
+      "state": "BLOCKED",
+      "evidence": [],
+      "review": "pending"
+    },
+    {
+      "id": "DQ01",
+      "workstream": "Deterministic qualification",
+      "obligation": "Constructed two-occurrence first-only coverage survives real rotation",
+      "contract": "5638756120 control 1; commission 8",
+      "closed": true,
+      "result": "QUALIFIED_AT_DECLARED_SCOPE",
+      "state": "DONE",
+      "evidence": [
+        "engineering-source-manifest.json",
+        "SOURCE-REVIEW.md",
+        "ROTATION-EVIDENCE.md"
+      ],
+      "review": "Independent non-author source review PASS; source-review-integrated.md SHA256 86b2450d61b8b3806b4dfdbec0fe0d2d9ae17aec49a4241f326e08aa57b5caef",
+      "declared_scope": "Constructed deterministic preservation and real claim/fresh-process receiving; no authentic native or model-canary credit"
+    },
+    {
+      "id": "DQ02",
+      "workstream": "Deterministic qualification",
+      "obligation": "Original/prior/retry/physical-binding and wrong-original discriminators",
+      "contract": "5638756120 control 2; original additional 3",
+      "closed": false,
+      "result": "IMPLEMENTED_PENDING_QUALIFICATION",
+      "state": "ACTIVE",
+      "evidence": [
+        "engineering-source-manifest.json",
+        "SOURCE-REVIEW.md",
+        "ROTATION-EVIDENCE.md"
+      ],
+      "review": "Reopened for independently identified cold-population and reproduction-kit corrections; prior exact-source PASS retained at its original digest",
+      "declared_scope": "Constructed deterministic preservation and real claim/fresh-process receiving; no authentic native or model-canary credit"
+    },
+    {
+      "id": "DQ03",
+      "workstream": "Deterministic qualification",
+      "obligation": "Mandatory unresolved-currentness/absent-epoch obligations survive",
+      "contract": "5638756120 control 3; original numbered 2",
+      "closed": true,
+      "result": "QUALIFIED_AT_DECLARED_SCOPE",
+      "state": "DONE",
+      "evidence": [
+        "engineering-source-manifest.json",
+        "SOURCE-REVIEW.md",
+        "ROTATION-EVIDENCE.md"
+      ],
+      "review": "Independent non-author source review PASS; source-review-integrated.md SHA256 86b2450d61b8b3806b4dfdbec0fe0d2d9ae17aec49a4241f326e08aa57b5caef",
+      "declared_scope": "Constructed deterministic preservation and real claim/fresh-process receiving; no authentic native or model-canary credit"
+    },
+    {
+      "id": "DQ04",
+      "workstream": "Deterministic qualification",
+      "obligation": "TC06 retirement and TC11 historical validity/current-use distinctions",
+      "contract": "5638756120 control 4; original lifecycle",
+      "closed": true,
+      "result": "QUALIFIED_AT_DECLARED_SCOPE",
+      "state": "DONE",
+      "evidence": [
+        "engineering-source-manifest.json",
+        "SOURCE-REVIEW.md",
+        "ROTATION-EVIDENCE.md"
+      ],
+      "review": "Independent non-author source review PASS; source-review-integrated.md SHA256 86b2450d61b8b3806b4dfdbec0fe0d2d9ae17aec49a4241f326e08aa57b5caef",
+      "declared_scope": "Constructed deterministic preservation and real claim/fresh-process receiving; no authentic native or model-canary credit"
+    },
+    {
+      "id": "CR01",
+      "workstream": "Cold receiving",
+      "obligation": "Fresh-process constructed cold read verifies exact pointer/receipt/marker/archive",
+      "contract": "original numbered 5,6; commission 8",
+      "closed": true,
+      "result": "QUALIFIED_AT_DECLARED_SCOPE",
+      "state": "DONE",
+      "evidence": [
+        "engineering-source-manifest.json",
+        "SOURCE-REVIEW.md",
+        "ROTATION-EVIDENCE.md"
+      ],
+      "review": "Independent non-author source review PASS; source-review-integrated.md SHA256 86b2450d61b8b3806b4dfdbec0fe0d2d9ae17aec49a4241f326e08aa57b5caef",
+      "declared_scope": "Constructed deterministic preservation and real claim/fresh-process receiving; no authentic native or model-canary credit"
+    },
+    {
+      "id": "CR02",
+      "workstream": "Cold receiving",
+      "obligation": "Independent semantic receiver derives identity/frontier/obligations/next action and detects mutations",
+      "contract": "original numbered 5; 5638756120; commission 8,10",
+      "closed": false,
+      "result": "NOT_CLAIMED",
+      "state": "READY",
+      "evidence": [],
+      "review": "pending"
+    },
+    {
+      "id": "CR03",
+      "workstream": "Cold receiving",
+      "obligation": "Independent cold receiving of the genuine same-subject composed proof",
+      "contract": "original numbered 5; additional 4; commission 9",
+      "closed": false,
+      "result": "BLOCKED_BY_NATIVE_INFERENCE",
+      "state": "BLOCKED",
+      "evidence": [],
+      "review": "pending"
+    },
+    {
+      "id": "NP01",
+      "workstream": "Native qualification preparation",
+      "obligation": "Exact source/package/harness and producer/custody setup instructions",
+      "contract": "commission 9",
+      "closed": false,
+      "result": "NOT_CLAIMED",
+      "state": "READY",
+      "evidence": [],
+      "review": "pending"
+    },
+    {
+      "id": "NP02",
+      "workstream": "Native qualification preparation",
+      "obligation": "Preflight authentic subject admission, reduction capacity, freshness and correlation",
+      "contract": "commission 9; original additional 1,2",
+      "closed": false,
+      "result": "NOT_CLAIMED",
+      "state": "READY",
+      "evidence": [],
+      "review": "pending"
+    },
+    {
+      "id": "NP03",
+      "workstream": "Native qualification preparation",
+      "obligation": "Genuine same-subject H0, two natural compactions, entitled first-only JOIN",
+      "contract": "original additional 2; 7294659581 A2; commission 9",
+      "closed": false,
+      "result": "BLOCKED_BY_NATIVE_INFERENCE",
+      "state": "BLOCKED",
+      "evidence": [],
+      "review": "pending"
+    },
+    {
+      "id": "NP04",
+      "workstream": "Native qualification preparation",
+      "obligation": "Genuine eligible canonical rotation with measured payoff and operation cost/storage",
+      "contract": "original additional 1; whole cost; commission 9",
+      "closed": false,
+      "result": "BLOCKED_BY_NATIVE_INFERENCE",
+      "state": "BLOCKED",
+      "evidence": [],
+      "review": "pending"
+    },
+    {
+      "id": "NP05",
+      "workstream": "Native qualification preparation",
+      "obligation": "Executor-ready minimal native procedure with expected outcomes and non-verdicts",
+      "contract": "commission 9,11",
+      "closed": false,
+      "result": "NOT_CLAIMED",
+      "state": "READY",
+      "evidence": [],
+      "review": "pending"
+    },
+    {
+      "id": "IR01",
+      "workstream": "Independent review",
+      "obligation": "Non-author exact-source review of each material repair and adverse controls",
+      "contract": "original F9; commission 10",
+      "closed": false,
+      "result": "IMPLEMENTED_PENDING_QUALIFICATION",
+      "state": "ACTIVE",
+      "evidence": [
+        "engineering-source-manifest.json",
+        "SOURCE-REVIEW.md",
+        "ROTATION-EVIDENCE.md"
+      ],
+      "review": "Reopened for independently identified cold-population and reproduction-kit corrections; prior exact-source PASS retained at its original digest",
+      "declared_scope": "Exact engineering-source review"
+    },
+    {
+      "id": "IR02",
+      "workstream": "Independent review",
+      "obligation": "Non-author cold review of census, evidence boundaries and native kit",
+      "contract": "original F9; commission 10,11",
+      "closed": false,
+      "result": "NOT_CLAIMED",
+      "state": "READY",
+      "evidence": [],
+      "review": "pending"
+    },
+    {
+      "id": "IR03",
+      "workstream": "Independent review",
+      "obligation": "Affected-premise carryover and supported-host successor qualification disposition",
+      "contract": "7294580389 carryover; commission 10",
+      "closed": false,
+      "result": "NOT_CLAIMED",
+      "state": "READY",
+      "evidence": [],
+      "review": "pending",
+      "dependency": "Actual supported-Windows successor disposition, exact F carryover map and source comparison; historical W-FULL measurement is not a current-candidate measurement"
+    },
+    {
+      "id": "IR04",
+      "workstream": "Independent review",
+      "obligation": "Separate entitled final DG18 acceptance and closure decision",
+      "contract": "owner reserved authority; outside parallel execution grant",
+      "closed": false,
+      "result": "BLOCKED_BY_ENVIRONMENT_OR_AUTHORITY",
+      "state": "BLOCKED",
+      "evidence": [],
+      "review": "pending"
+    },
+    {
+      "id": "DP01",
+      "workstream": "Draft publication and receiving",
+      "obligation": "Exact base/head/tree, source-owner inventory and reviewable patch boundary",
+      "contract": "commission 11",
+      "closed": false,
+      "result": "NOT_CLAIMED",
+      "state": "ACTIVE",
+      "evidence": [],
+      "review": "pending"
+    },
+    {
+      "id": "DP02",
+      "workstream": "Draft publication and receiving",
+      "obligation": "Applicable package/inventory and isolated-install parity at candidate identity",
+      "contract": "original numbered 10,11; R001E/R0034; commission 10,11",
+      "closed": false,
+      "result": "NOT_CLAIMED",
+      "state": "READY",
+      "evidence": [],
+      "review": "pending"
+    },
+    {
+      "id": "DP03",
+      "workstream": "Draft publication and receiving",
+      "obligation": "Sanitize publication population, commit and push assigned branch",
+      "contract": "commission 2,10,11",
+      "closed": false,
+      "result": "NOT_CLAIMED",
+      "state": "READY",
+      "evidence": [],
+      "review": "pending"
+    },
+    {
+      "id": "DP04",
+      "workstream": "Draft publication and receiving",
+      "obligation": "Create draft PR against closure/dg16-18 and independently read back head/base",
+      "contract": "commission 2,11",
+      "closed": false,
+      "result": "NOT_CLAIMED",
+      "state": "READY",
+      "evidence": [],
+      "review": "pending"
+    },
+    {
+      "id": "DP05",
+      "workstream": "Draft publication and receiving",
+      "obligation": "Deliver principal receiving packet with dependencies, conflicts, rollback and residuals",
+      "contract": "commission 11,12",
+      "closed": false,
+      "result": "NOT_CLAIMED",
+      "state": "READY",
+      "evidence": [],
+      "review": "pending"
+    },
+    {
+      "id": "CP06",
+      "workstream": "Context-health producer",
+      "obligation": "Reject future reported-window wall timestamps at current native admission; preserve historical structural parser",
+      "contract": "original additional 1 future refusal; commission 7,10",
+      "closed": false,
+      "result": "IMPLEMENTED_PENDING_QUALIFICATION",
+      "state": "ACTIVE",
+      "evidence": [
+        "engineering-source-manifest.json",
+        "PRODUCER-FINDINGS.md",
+        "SOURCE-REVIEW.md"
+      ],
+      "review": "Exact integrated source review PASS; full registered/package qualification pending"
+    },
+    {
+      "id": "HC07",
+      "workstream": "Harness capability",
+      "obligation": "Refuse reused task roots and absent current supervisor outputs in portable harness reproduction kit",
+      "contract": "commission 6,10 evidence identity and incomplete delivery",
+      "closed": true,
+      "result": "QUALIFIED_AT_DECLARED_SCOPE",
+      "state": "DONE",
+      "evidence": [
+        "HARNESS-KIT-REVIEW.md",
+        "evidence/harness-kit-original-red.json",
+        "evidence/harness-kit-r1-controls.json",
+        "evidence/harness-kit-r1-actual-summary.json"
+      ],
+      "review": "Independent HC07 r1 PASS; exact source, 9 mocked controls and inspection of actual current-run records",
+      "declared_scope": "Portable reproduction artifact refuses stale/failed/missing/foreign outputs; actual harness with constructed provider only"
+    }
+  ],
+  "events": [
+    {
+      "report": "R0",
+      "previous": 38,
+      "new": 0,
+      "reopened": 0,
+      "qualified_closures": 0,
+      "remaining": 38,
+      "reason": "Initial census from live issue body, applicable amendments and 2026-12-03 commission. Historical scoped awards are preserved; none counted as a new closure."
+    },
+    {
+      "report": "R1",
+      "previous": 38,
+      "new": 1,
+      "reopened": 0,
+      "qualified_closures": 0,
+      "remaining": 39,
+      "reason": "Reproduced current receiver future-wall admission gap CP06; prior scopes unchanged."
+    },
+    {
+      "report": "R2",
+      "previous": 39,
+      "new": 0,
+      "reopened": 0,
+      "qualified_closures": 0,
+      "remaining": 39,
+      "reason": "Integrated source frozen; focused gates passed; full registry, source review and kit incomplete."
+    },
+    {
+      "report": "R3",
+      "previous": 39,
+      "new": 0,
+      "reopened": 0,
+      "qualified_closures": 6,
+      "remaining": 33,
+      "closed_ids": [
+        "CR01",
+        "DQ01",
+        "DQ02",
+        "DQ03",
+        "DQ04",
+        "IR01"
+      ],
+      "reason": "Independent exact-source review PASS plus discriminating authored and independent constructed controls close four deterministic rows, mechanical cold receiving, and exact-source review only. Authentic composed proof remains open."
+    },
+    {
+      "report": "R4",
+      "previous": 33,
+      "new": 1,
+      "reopened": 2,
+      "qualified_closures": 0,
+      "remaining": 36,
+      "new_ids": [
+        "HC07"
+      ],
+      "reopened_ids": [
+        "DQ02",
+        "IR01"
+      ],
+      "reason": "Cold receiver found absent selected-prior positive and absent original-response verdict facts, not projection loss. Separate reviewer reproduced stale output reuse after failed kit launches. Clean-source registry gate refused dirty-candidate comparison; next run requires clean commit."
+    },
+    {
+      "report": "R5",
+      "previous": 36,
+      "new": 0,
+      "reopened": 0,
+      "qualified_closures": 1,
+      "remaining": 35,
+      "closed_ids": [
+        "HC07"
+      ],
+      "reason": "Reproduction-kit r1 independently reviewed and actual current-run evidence inspected; original stale-reuse RED retained. New occurrence packet and review still pending."
+    }
+  ]
+}

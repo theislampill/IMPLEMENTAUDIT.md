@@ -2131,6 +2131,7 @@ class CompositeSourceCases(unittest.TestCase):
             "composite-20261124-dg17-5s-v1-core",
             "composite-20261125-dg18-or-rotation-v1-core",
             "composite-20261130-closure-f-w-full-v1-core",
+            "composite-20261203-dg18-window-clock-v1-core",
         )
         pair = tuple(hashlib.sha256((CORE / name).read_bytes()).hexdigest()
                      for name in ("claim-run.sh", "validate-run-root.sh"))
@@ -2204,8 +2205,21 @@ class CompositeSourceCases(unittest.TestCase):
         s5_core = "composite-20261124-dg17-5s-v1-core"
         or_rotation_core = "composite-20261125-dg18-or-rotation-v1-core"
         closure_f = "composite-20261130-closure-f-w-full-v1-core"
-        self.assertEqual(len(transport.SOURCE_PROFILES_V1), 60)
-        previous = {name: rows for name, rows in transport.SOURCE_PROFILES_V1.items() if name != closure_f}
+        clock_core = 'composite-20261203-dg18-window-clock-v1-core'
+        self.assertEqual(len(transport.SOURCE_PROFILES_V1), 61)
+        retained = {name: rows for name, rows in transport.SOURCE_PROFILES_V1.items() if name != clock_core}
+        self.assertEqual(len(retained), 60)
+        self.assertEqual(hashlib.sha256(json.dumps(retained, sort_keys=True,
+                         separators=(",", ":")).encode()).hexdigest(),
+                         '865e09f43002838c675ae7c6cb787bb3de1593996b98d401b9f1cba2a2c13a2f')
+        profile = transport.SOURCE_PROFILES_V1[clock_core]
+        self.assertIn(profile, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(profile))
+        observed = tuple((name, len((CORE / name).read_bytes()),
+                          hashlib.sha256((CORE / name).read_bytes()).hexdigest(), mode)
+                         for name, _, _, mode in profile)
+        self.assertEqual(observed, profile)
+        previous = {name: rows for name, rows in retained.items() if name != closure_f}
         self.assertEqual(len(previous), 59)
         self.assertEqual(hashlib.sha256(json.dumps(previous, sort_keys=True,
                          separators=(",", ":")).encode()).hexdigest(),

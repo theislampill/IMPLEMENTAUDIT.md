@@ -1,0 +1,101 @@
+# DG18 continuous burn-down
+
+This is the parallel executor's reporting census, not a runtime state registry or an acceptance ledger. The contract remains [#215](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/215), its applicable owner amendments and the 3 December 2026 parallel engineering commission. The principal Codex executor retains canonical integration; the owner retains acceptance, merge, release and closure authority.
+
+## Counting rule
+
+The initial population is **38 separately checkable obligations**. An obligation closes here only when its declared scope has passed applicable qualification and non-author review. A fixture result cannot close a native row. Blocked, prepared, implemented, deferred and awaiting-receiving rows remain outstanding. A qualified engineering row is not whole-DG18 acceptance. Changes to population and affected-premise invalidations are append-only report events. `burndown.json` supplies the exact row census.
+
+Historical numbered 1–4 and 6–14 and additional item 3 retain the scope recorded in [7294580389](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/215#issuecomment-7294580389); they are not re-counted as new work completed here. Current-candidate checks support only the stated carryover. [7294659581](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/215#issuecomment-7294659581) preserves the live two-compaction requirement. [5638756120](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/215#issuecomment-5638756120) supplies the four amended preservation controls, TC06 and TC11. The [current evidence record](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/215#issuecomment-7341562914) preserves the 11,157-byte and historical 252,020-byte subjects separately.
+
+No fresh inference is authorized in this environment. The original small subject cannot meet the 32,768-byte reduction minimum. Two natural compactions already observed on that subject do not establish rotation of another subject. The native rows include subject eligibility, protected custody and independent receiving dependencies as well as inference.
+
+## Initial receiving checkpoint — R0
+
+Candidate branch: `pro/dg18-harness-qualification-20261203`.
+Remote base/head: `28fd0cdd16accef996e3d44dcbb3b07ffa2b206d`; tree: `247c7c898fd017798373f571a1d1510be21334e8`.
+Verified through independent Git remote and PR #258 metadata reads. Dedicated clone was clean before branch creation. No principal branch or profile was changed.
+
+| Workstream | Outstanding | Qualified closures | Current state | Next executable action |
+|---|---:|---:|---|---|
+| Harness capability | 6 | 0 | Active or dependency blocked | Execute the independently ready scope below |
+| Context-health producer | 5 | 0 | Active or dependency blocked | Execute the independently ready scope below |
+| Rotation integration | 6 | 0 | Active or dependency blocked | Execute the independently ready scope below |
+| Deterministic qualification | 4 | 0 | Active or dependency blocked | Execute the independently ready scope below |
+| Cold receiving | 3 | 0 | Active or dependency blocked | Execute the independently ready scope below |
+| Native qualification preparation | 5 | 0 | Active or dependency blocked | Execute the independently ready scope below |
+| Independent review | 4 | 0 | Active or dependency blocked | Execute the independently ready scope below |
+| Draft publication and receiving | 5 | 0 | Active or dependency blocked | Execute the independently ready scope below |
+
+## Requirement-to-evidence census
+
+| ID | Workstream | Obligation and contract | Reporting category | Evidence / review |
+|---|---|---|---|---|
+| HC01 | Harness capability | Pin official executable, provenance and isolated installation — commission 5 | `NOT_CLAIMED` | pending |
+| HC02 | Harness capability | Exercise CLI, configuration and permission processing — commission 5 | `NOT_CLAIMED` | pending |
+| HC03 | Harness capability | Exercise plugin, tool and subagent discovery and loading — commission 5 | `NOT_CLAIMED` | pending |
+| HC04 | Harness capability | Exercise hook/session lifecycle, structured output and mode differences — commission 5 | `NOT_CLAIMED` | pending |
+| HC05 | Harness capability | Exercise supported controlled-provider path and interruption controls — commission 6 | `NOT_CLAIMED` | pending |
+| HC06 | Harness capability | Establish documented versus observed context interfaces and host limits — commission 5,7 | `NOT_CLAIMED` | pending |
+| CP01 | Context-health producer | Resolve current semantic owners and unpublished R2 overlap — original additional 1; commission 2,7 | `NOT_CLAIMED` | pending |
+| CP02 | Context-health producer | Bound occupancy, reserved capacity, API usage and correlation meanings — original additional 1; commission 4,7 | `NOT_CLAIMED` | pending |
+| CP03 | Context-health producer | Qualify stale, foreign, replayed, incomplete, contradictory and superseded refusals — original additional 1; commission 7 | `NOT_CLAIMED` | pending |
+| CP04 | Context-health producer | Qualify bounded process termination and uncertain-delivery handling; repair established defects — original numbered 4,9; commission 7 | `NOT_CLAIMED` | pending |
+| CP05 | Context-health producer | Admit reviewed actual-host calibration and authentic producer/custody — original additional 1; commission 4,7 | `BLOCKED_BY_NATIVE_INFERENCE` | pending |
+| RI01 | Rotation integration | Verify predecessor/currentness, native-input and lease binding — original numbered 4,10,12; commission 8 | `NOT_CLAIMED` | pending |
+| RI02 | Rotation integration | Verify full OR arms and separate mandatory byte/token payoffs — original additional 1; commission 4,8 | `NOT_CLAIMED` | pending |
+| RI03 | Rotation integration | Verify archive/generation/pointer/permanent-marker transaction and readers — original numbered 1,3,6,13,14; commission 8 | `NOT_CLAIMED` | pending |
+| RI04 | Rotation integration | Verify interruption, competing-writer refusal and compensating recovery — original numbered 4,8,9,12; commission 8 | `NOT_CLAIMED` | pending |
+| RI05 | Rotation integration | Preserve existing C02 adapter fixture scope and no competing owner — original additional 5; commission 2,8 | `NOT_CLAIMED` | pending |
+| RI06 | Rotation integration | Actual entitled C02 publication and independent host readback — original additional 5; retained NOT_EXERCISED boundary | `BLOCKED_BY_ENVIRONMENT_OR_AUTHORITY` | pending |
+| DQ01 | Deterministic qualification | Constructed two-occurrence first-only coverage survives real rotation — 5638756120 control 1; commission 8 | `NOT_CLAIMED` | pending |
+| DQ02 | Deterministic qualification | Original/prior/retry/physical-binding and wrong-original discriminators — 5638756120 control 2; original additional 3 | `NOT_CLAIMED` | pending |
+| DQ03 | Deterministic qualification | Mandatory unresolved-currentness/absent-epoch obligations survive — 5638756120 control 3; original numbered 2 | `NOT_CLAIMED` | pending |
+| DQ04 | Deterministic qualification | TC06 retirement and TC11 historical validity/current-use distinctions — 5638756120 control 4; original lifecycle | `NOT_CLAIMED` | pending |
+| CR01 | Cold receiving | Fresh-process constructed cold read verifies exact pointer/receipt/marker/archive — original numbered 5,6; commission 8 | `NOT_CLAIMED` | pending |
+| CR02 | Cold receiving | Independent semantic receiver derives identity/frontier/obligations/next action and detects mutations — original numbered 5; 5638756120; commission 8,10 | `NOT_CLAIMED` | pending |
+| CR03 | Cold receiving | Independent cold receiving of the genuine same-subject composed proof — original numbered 5; additional 4; commission 9 | `BLOCKED_BY_NATIVE_INFERENCE` | pending |
+| NP01 | Native qualification preparation | Exact source/package/harness and producer/custody setup instructions — commission 9 | `NOT_CLAIMED` | pending |
+| NP02 | Native qualification preparation | Preflight authentic subject admission, reduction capacity, freshness and correlation — commission 9; original additional 1,2 | `NOT_CLAIMED` | pending |
+| NP03 | Native qualification preparation | Genuine same-subject H0, two natural compactions, entitled first-only JOIN — original additional 2; 7294659581 A2; commission 9 | `BLOCKED_BY_NATIVE_INFERENCE` | pending |
+| NP04 | Native qualification preparation | Genuine eligible canonical rotation with measured payoff and operation cost/storage — original additional 1; whole cost; commission 9 | `BLOCKED_BY_NATIVE_INFERENCE` | pending |
+| NP05 | Native qualification preparation | Executor-ready minimal native procedure with expected outcomes and non-verdicts — commission 9,11 | `NOT_CLAIMED` | pending |
+| IR01 | Independent review | Non-author exact-source review of each material repair and adverse controls — original F9; commission 10 | `NOT_CLAIMED` | pending |
+| IR02 | Independent review | Non-author cold review of census, evidence boundaries and native kit — original F9; commission 10,11 | `NOT_CLAIMED` | pending |
+| IR03 | Independent review | Affected-premise carryover and supported-host successor qualification disposition — 7294580389 carryover; commission 10 | `NOT_CLAIMED` | pending |
+| IR04 | Independent review | Separate entitled final DG18 acceptance and closure decision — owner reserved authority; outside parallel execution grant | `BLOCKED_BY_ENVIRONMENT_OR_AUTHORITY` | pending |
+| DP01 | Draft publication and receiving | Exact base/head/tree, source-owner inventory and reviewable patch boundary — commission 11 | `NOT_CLAIMED` | pending |
+| DP02 | Draft publication and receiving | Applicable package/inventory and isolated-install parity at candidate identity — original numbered 10,11; R001E/R0034; commission 10,11 | `NOT_CLAIMED` | pending |
+| DP03 | Draft publication and receiving | Sanitize publication population, commit and push assigned branch — commission 2,10,11 | `NOT_CLAIMED` | pending |
+| DP04 | Draft publication and receiving | Create draft PR against closure/dg16-18 and independently read back head/base — commission 2,11 | `NOT_CLAIMED` | pending |
+| DP05 | Draft publication and receiving | Deliver principal receiving packet with dependencies, conflicts, rollback and residuals — commission 11,12 | `NOT_CLAIMED` | pending |
+
+## Net burn-down
+
+R0: 38 previous + 0 new/reopened − 0 qualified closures = **38 remaining**.
+
+## Coordination and next action
+
+Published native-runtime source, retained C02 peers and prospective OR materialization are distinct. The principal's unpublished R2 `WindowStateV2`, category accounting, observation revisions and transfer/lease changes described in the supplied transcript are an overlap boundary; this branch will not reconstruct or adopt them from prose. Separate harness capability, producer transport and deterministic cold-reader lanes are inspecting the current source. Product changes require reproduced cause, existing semantic owner and a separable patch.
+
+Resources are confined to the dedicated clone and sibling `harness-lab`, `producer-lab`, `rotation-lab` directories. Native credentials, profiles, raw private captures and personal paths are excluded from publication. No release/native acceptance is claimed.
+
+## R1 — reproduced receiver gap
+
+38 previous + 1 new (CP06) − 0 qualified closures = **39 outstanding**. CP06 rejects a future reported-window wall timestamp at current admission. Baseline exact-usage freshness checks do not constrain that later window timestamp. Repair and independent review are pending. Existing fixture passes do not close native rows. Official isolated Claude Code 2.1.333 installation and executable signature/hash checks succeeded; capability probes continue. Real claim controls refuse the cloud interpreter custody; no product guard was weakened.
+
+## R2 — frozen integrated candidate
+
+39 previous + 0 new/reopened − 0 qualified closures = **39 outstanding**. The twelve-file engineering patch is frozen at SHA-256 `76d6a5f248be9fe725398c4e6a81a1c31b80f9d58a4ad3fabb80839fc6fe38b7`. Focused source-domain, bootstrap and registry-consistency controls passed. Full registered qualification and independent review remained pending.
+
+## R3 — independently reviewed constructed controls
+
+39 previous + 0 new/reopened − 6 qualified closures = **33 outstanding**. Closed IDs: `DQ01`, `DQ02`, `DQ03`, `DQ04`, `CR01`, `IR01`. These close only their constructed deterministic preservation, mechanical receiving and exact-source review scopes. The independent reviewer verified all twelve postimages, exact retention of all historical source domains, four source/pin controls, eight occurrence-suite passes with two optional documentary skips, 29 receiver cases and seven independently discriminating semantic faults. Review: `SOURCE-REVIEW.md`; original report SHA-256 `86b2450d61b8b3806b4dfdbec0fe0d2d9ae17aec49a4241f326e08aa57b5caef`. Native calibration, producer/custody, genuine composed subject and owner decisions remain outstanding. CP06 is implemented with reviewed source but awaits the full applicable qualification boundary.
+
+## R4 — cold receiving and reproduction-kit findings
+
+33 previous + 1 new (`HC07`) + 2 reopened (`DQ02`, `IR01`) − 0 qualified closures = **36 outstanding** across 40 obligations. The independent cold reader found two missing positive/interpretive fixture facts, not projection loss: no actual selected-prior positive and no owner-bound interpretation of the distinct original/returned response hashes. The independent kit reviewer reproduced stale native-output reuse when both current launches failed on a reused marked directory. Original reports and REDs remain immutable. The full registry stopped at the expected dirty-current versus clean-baseline archive binding mismatch; no full gate PASS is claimed. Existing IR03 includes the supported-Windows/cost carryover boundary; prior W-FULL measurements remain historical rather than being silently relabelled current.
+
+## R5 — reproduction-kit refusal qualified
+
+36 previous + 0 new/reopened − 1 qualified closure (`HC07`) = **35 outstanding**. Exact repaired launcher rejects reused roots before effects and refuses failed/missing/foreign current supervisor outputs. Nine independent mocked controls passed; the reviewer independently inspected the root-executed exact current harness run. That run observed registration exit 0 and one result; the stalled turn exited 143 without a terminal result. Shared-network limits remain. Original stale-reuse RED and reviewer network-namespace refusal remain recorded. Corrected constructed occurrence suite: nine passes, two optional documentary skips; fresh independent receiving and delta review pending.

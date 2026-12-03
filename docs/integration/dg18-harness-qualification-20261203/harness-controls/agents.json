@@ -1,0 +1,10 @@
+{
+  "dg18-registration-canary": {
+    "description": "Harmless registration-only canary for a local harness capability check. Do not delegate to it during this check.",
+    "prompt": "This is a registration canary. If selected in a separately commissioned run, inspect only the task-owned canary.txt and report its literal marker. Do not run commands, browse, or access credentials.",
+    "tools": ["Read"],
+    "model": "inherit",
+    "permissionMode": "dontAsk",
+    "maxTurns": 1
+  }
+}

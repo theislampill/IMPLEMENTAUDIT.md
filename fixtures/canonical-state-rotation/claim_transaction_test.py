@@ -718,6 +718,9 @@ class RealHelperIntegration(unittest.TestCase):
                     item["locator"] = rref
         bodies["STATE"]["history"][0]["payload"]["text"] += getattr(
             self, 'history_text', " Historical exact observation." * 6500)
+        configure = getattr(self, 'configure_constructed_bodies', None)
+        if configure is not None:
+            configure(bodies, source['artifact_texts'])
         raw = self.factory.render_pair(bodies)
         self.original_pair = raw
         for role in ("STATE", "ROADMAP"):

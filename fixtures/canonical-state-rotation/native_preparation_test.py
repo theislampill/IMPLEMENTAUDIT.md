@@ -461,6 +461,65 @@ class PortablePreparationShapeControls(unittest.TestCase):
         with self.assertRaisesRegex(owner.RotationError,'actual local retained predecessor'):
             owner._NativePreparationConsumerV1(self.context,{},None,{},1,1)
 
+    def test_current_revision_checks_window_wall_receipt_without_refreshing_history(self):
+        from native_input_adapter_test import binding, exact, reported_window, terminal
+
+        # Exercise the real current receiver. Only unavailable owner selection
+        # and physical image/process custody are constructed; no admission.
+        native = owner.projection_helper().native_inputs_module_v1()
+        wall, mono = self.record['created_wall_ms'], self.record['created_monotonic_ns']
+        selected_binding = binding()
+        selected = {'issuer':selected_binding['issuer'],'source_owner':'CONSTRUCTED_CLOCK_SOURCE',
+            'source_contract_sha256':selected_binding['semantic_contract_sha256'],
+            'provider_selection_sha256':'a'*64,'producer_sha256':selected_binding['producer_sha256'],
+            'owner_decision_locator':'CONSTRUCTED_OFFLINE_ONLY'}
+        grant = {'schema':'implementaudit.native-rotation-owner-grant.v1','status':'ACTIVE',
+            **selected,'episode_binding_sha256':'b'*64,'consumer_sha256':self.code,
+            **{key:selected_binding[key] for key in ('subject','host','budget_policy','tokenizer')},
+            'not_before_unix_ms':wall-100,'expires_at_unix_ms':wall+10000}
+        selected_binding['grant_sha256'] = hashlib.sha256(owner.canonical(grant)).hexdigest()
+        with mock.patch.object(owner,'_native_selection_v1',return_value=selected), \
+                mock.patch.object(owner,'_hold_native_input_image_v1'), \
+                mock.patch.object(time,'time_ns',return_value=wall*1000000), \
+                mock.patch.object(time,'monotonic_ns',return_value=mono):
+            state = native.NativeInputState(selected_binding)
+            state.observe(exact(),received_at_unix_ms=wall-2,received_monotonic_ns=mono-2000000)
+            state.observe(reported_window(),received_at_unix_ms=wall-1,received_monotonic_ns=mono-1000000)
+            state.observe(terminal(),received_at_unix_ms=wall,received_monotonic_ns=mono)
+            source = {'schema':'implementaudit.native-rotation-source.v3','phase':'READY',
+                'binding':state._binding,'exact_usage':state._snapshot,'reported_window':state._reported_window,
+                'cutoff_revision':state._revision,'observed_monotonic_ns':state._received_monotonic_ns,
+                'reservation_id':'d'*32,'producer_process':dict(self.processes[41]),
+                'host_process':dict(self.processes[42]),'cancellation':copy.deepcopy(self.record['cancellation']),
+                'episode_binding_sha256':grant['episode_binding_sha256'],
+                **{key:selected[key] for key in ('source_owner','source_contract_sha256','provider_selection_sha256')}}
+            for delta in (-1,0):
+                value = copy.deepcopy(source)
+                value['reported_window']['received_at_unix_ms'] = wall+delta
+                with self.subTest(window_wall_delta=delta):
+                    owner._validate_native_revision_v1(self.context,value,grant,native)
+            for delta in (1,60000):
+                value = copy.deepcopy(source)
+                value['reported_window']['received_at_unix_ms'] = wall+delta
+                # Frozen structural interpretation remains separate from the
+                # current consumer's clock check; no historical lease is minted.
+                native.validate_reported_window_v1(value['reported_window'],value['binding'],
+                    value['exact_usage'],value['cutoff_revision'])
+                with self.subTest(window_wall_delta=delta), self.assertRaisesRegex(
+                        owner.RotationError,'reported window has a foreign receipt clock'):
+                    owner._validate_native_revision_v1(self.context,value,grant,native)
+            for kind in ('stale-raw-wall','future-raw-wall','stale-raw-mono',
+                         'future-window-mono','window-mono-before-raw','window-wall-before-raw'):
+                value = copy.deepcopy(source)
+                if kind == 'stale-raw-wall':value['exact_usage']['received_at_unix_ms']=wall-30001
+                elif kind == 'future-raw-wall':value['exact_usage']['received_at_unix_ms']=wall+1
+                elif kind == 'stale-raw-mono':value['observed_monotonic_ns']=mono-30000000001
+                elif kind == 'future-window-mono':value['reported_window']['received_monotonic_ns']=mono+1
+                elif kind == 'window-mono-before-raw':value['reported_window']['received_monotonic_ns']=mono-2000001
+                else:value['reported_window']['received_at_unix_ms']=wall-3
+                with self.subTest(kind=kind), self.assertRaises((owner.RotationError,native.NativeInputError)):
+                    owner._validate_native_revision_v1(self.context,value,grant,native)
+
 
 def _preparation_fixture_load(name, path):
     spec = importlib.util.spec_from_file_location(name, path)

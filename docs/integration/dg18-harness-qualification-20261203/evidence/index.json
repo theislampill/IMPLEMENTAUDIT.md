@@ -1,0 +1,104 @@
+{
+  "reporting_only": true,
+  "derived_artifacts": [
+    {
+      "path": "cp06-original-red.log",
+      "scope": "CONSTRUCTED_RECEIVER",
+      "source_bytes": 2391,
+      "source_sha256": "55de7635e30e1670ff9527034aabe35a3271df99204c1f9fc20ef8d7a5427347",
+      "public_bytes": 2359,
+      "public_sha256": "742e180e4fada1f6f85bcb2aae369ac0a247f99341189d32f7b192ac6a56d257",
+      "transformation": "Only task-root path replaced with <isolated-task>/; raw artifact retained privately"
+    },
+    {
+      "path": "cp06-green.log",
+      "scope": "CONSTRUCTED_RECEIVER",
+      "source_bytes": 300,
+      "source_sha256": "ac99093640a632af6345f32d278e52cfe7c4cf25761e872522c29fa8f0a259ff",
+      "public_bytes": 300,
+      "public_sha256": "ac99093640a632af6345f32d278e52cfe7c4cf25761e872522c29fa8f0a259ff",
+      "transformation": "Only task-root path replaced with <isolated-task>/; raw artifact retained privately"
+    },
+    {
+      "path": "or-tokenizer-controls.log",
+      "scope": "CONSTRUCTED_PINNED_TOKENIZER",
+      "source_bytes": 1945,
+      "source_sha256": "57f086daa7f8a9567fec14e16f7975a6df1673962c4f53ddb86091ffc1ea8604",
+      "public_bytes": 1945,
+      "public_sha256": "57f086daa7f8a9567fec14e16f7975a6df1673962c4f53ddb86091ffc1ea8604",
+      "transformation": "Only task-root path replaced with <isolated-task>/; raw artifact retained privately"
+    },
+    {
+      "path": "cold-population-original-red.log",
+      "scope": "CONSTRUCTED_MISSING_FACTS",
+      "source_bytes": 2590,
+      "source_sha256": "9ac39ac5c1b771be4e37c04f8602b4507737a9dcac40aa74221e9af3eb97fba0",
+      "public_bytes": 2542,
+      "public_sha256": "68a977a66838de547221359079b2f4ff22e148cb0cedaa63fd64d3c3c7b63c13",
+      "transformation": "Only task-root path replaced with <isolated-task>/; raw artifact retained privately"
+    },
+    {
+      "path": "cold-population-wiring-error.log",
+      "scope": "CONSTRUCTED_ARTIFACT_WIRING_ERROR",
+      "source_bytes": 3082,
+      "source_sha256": "3a13d5a050ef389979d762c28fcc8dfaf4b53f48d02f3ba2e47d3d95bf84d130",
+      "public_bytes": 2954,
+      "public_sha256": "a0c2c96a25bbb86e9cd3a7af3965d39d4183b179583757a3b1943b71de856b5b",
+      "transformation": "Only task-root path replaced with <isolated-task>/; raw artifact retained privately"
+    },
+    {
+      "path": "cold-population-green-r1.log",
+      "scope": "CONSTRUCTED_ARCHIVE",
+      "source_bytes": 101,
+      "source_sha256": "dc0eb475ebfcdd6db4285bada851135a3f047d803b93fce37e8dbc92eb418d4e",
+      "public_bytes": 101,
+      "public_sha256": "dc0eb475ebfcdd6db4285bada851135a3f047d803b93fce37e8dbc92eb418d4e",
+      "transformation": "Only task-root path replaced with <isolated-task>/; raw artifact retained privately"
+    },
+    {
+      "path": "occurrence-r1.log",
+      "scope": "CONSTRUCTED_POSIX_NAMESPACE",
+      "source_bytes": 123,
+      "source_sha256": "642688417b4e556a79f4025dc952fa46d46c6f51de6bcbe55dce79673d515347",
+      "public_bytes": 123,
+      "public_sha256": "642688417b4e556a79f4025dc952fa46d46c6f51de6bcbe55dce79673d515347",
+      "transformation": "Only task-root path replaced with <isolated-task>/; raw artifact retained privately"
+    },
+    {
+      "path": "harness-kit-original-red.json",
+      "scope": "MOCKED_NO_NATIVE_EXECUTION",
+      "source_bytes": 1366,
+      "source_sha256": "25abfc0d89e2e9c1f7d3b7309647f689b4b8d928709fec0117dcb61858b1761c",
+      "public_bytes": 1350,
+      "public_sha256": "5bfb479a73bd93f4294ecd703fbc647d17431911829eb071195a126246172ad8",
+      "transformation": "Only task-root path replaced with <isolated-task>/; raw artifact retained privately"
+    },
+    {
+      "path": "harness-kit-r1-controls.json",
+      "scope": "MOCKED_NO_NATIVE_EXECUTION",
+      "source_bytes": 3883,
+      "source_sha256": "01cb054331a7440cef8c508feb61002fd9a3afdd8a8c7831e56da276da58a5e1",
+      "public_bytes": 3867,
+      "public_sha256": "351c4ad5b5b5e13af586bd1a22fe49ea0459bc78322812fc5b4c5d687bf62003",
+      "transformation": "Only task-root path replaced with <isolated-task>/; raw artifact retained privately"
+    },
+    {
+      "path": "focused-gates.json",
+      "scope": "CONSTRUCTED_POSIX_NAMESPACE",
+      "source_bytes": 3984,
+      "source_sha256": "238d8f46d1be61380f13581967dd34ce0a92d03d8c1b226d9c4cc9fd6525cbfa",
+      "public_bytes": 3728,
+      "public_sha256": "87aea274f5e3dcaa90dde6dbebb7b26218e8ce6212fc756a9d498c55795f7f59",
+      "transformation": "Only task-root path replaced with <isolated-task>/; raw artifact retained privately"
+    },
+    {
+      "path": "registry-r0-dirty-refusal.json",
+      "scope": "CONSTRUCTED_POSIX_NAMESPACE",
+      "source_bytes": 780,
+      "source_sha256": "92505b2206935677a65376fdcd27d4e122c16dc04c80f6ce5b80397919fe1ae3",
+      "public_bytes": 748,
+      "public_sha256": "db40e9242364c59e0f4d8b2810b1dadc608546eb0f9bb18e22333fba81fdb9a0",
+      "transformation": "Only task-root path replaced with <isolated-task>/; raw artifact retained privately"
+    }
+  ]
+}

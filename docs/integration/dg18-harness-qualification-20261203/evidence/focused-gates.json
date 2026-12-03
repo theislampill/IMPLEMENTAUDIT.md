@@ -1,0 +1,125 @@
+{
+  "phase": "focused",
+  "scope": "CONSTRUCTED_POSIX_NAMESPACE",
+  "started_utc": "2026-12-03T17:59:53.223388+00:00",
+  "head": "28fd0cdd16accef996e3d44dcbb3b07ffa2b206d",
+  "diff_sha256": "76d6a5f248be9fe725398c4e6a81a1c31b80f9d58a4ad3fabb80839fc6fe38b7",
+  "commands": [
+    {
+      "argv": [
+        "<isolated-task>/posix-lab/run",
+        "/usr/bin/env",
+        "PYTHONPATH=<isolated-task>/posix-lab/modules",
+        "python3",
+        "-B",
+        "tests/composite-source-cases.py",
+        "CompositeSourceCases.test_engineered_profiles_select_current_bytes_and_preserve_every_historical_domain"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 0.377,
+      "log": "00.log",
+      "log_bytes": 379,
+      "log_sha256": "3bc4e86f81e5d07281ee43b33f44a02120ca06ccc3643dd91b10615cf87d145a"
+    },
+    {
+      "argv": [
+        "<isolated-task>/posix-lab/run",
+        "/usr/bin/env",
+        "PYTHONPATH=<isolated-task>/posix-lab/modules",
+        "bash",
+        "scripts/check-agents-bootstrap-budget.sh"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 0.044,
+      "log": "01.log",
+      "log_bytes": 59,
+      "log_sha256": "c47e8d989e268a15722e91902f9a1b4c85d1f391f6fa5b8ee3af306dc0c46a72"
+    },
+    {
+      "argv": [
+        "<isolated-task>/posix-lab/run",
+        "/usr/bin/env",
+        "PYTHONPATH=<isolated-task>/posix-lab/modules",
+        "bash",
+        "tests/agents-bootstrap-budget.test.sh"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 0.143,
+      "log": "02.log",
+      "log_bytes": 92,
+      "log_sha256": "52559a72e7023b8c77aa3077690befb2d4b799ec3cbf5bc9bfc1293e77231b2a"
+    },
+    {
+      "argv": [
+        "<isolated-task>/posix-lab/run",
+        "/usr/bin/env",
+        "PYTHONPATH=<isolated-task>/posix-lab/modules",
+        "bash",
+        "scripts/check-skill-bootstrap-budget.sh"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 0.086,
+      "log": "03.log",
+      "log_bytes": 162,
+      "log_sha256": "c954d79b9aac49e10f887d92208295d39c8fbdcc6afe3390cf47c87a3133503c"
+    },
+    {
+      "argv": [
+        "<isolated-task>/posix-lab/run",
+        "/usr/bin/env",
+        "PYTHONPATH=<isolated-task>/posix-lab/modules",
+        "bash",
+        "tests/skill-bootstrap-budget.test.sh"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 1.447,
+      "log": "04.log",
+      "log_bytes": 793,
+      "log_sha256": "c8c811d5975a19ef6ff8bce87a41909200d36d0ddd45738674fbe0f20f85b2f6"
+    },
+    {
+      "argv": [
+        "<isolated-task>/posix-lab/run",
+        "/usr/bin/env",
+        "PYTHONPATH=<isolated-task>/posix-lab/modules",
+        "bash",
+        "scripts/check-dogfood-bootstrap-contract.sh"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 0.047,
+      "log": "05.log",
+      "log_bytes": 37,
+      "log_sha256": "0a43a526728949dfcfca575ad03ddcde324d16bc923e7d8feb21303de46553db"
+    },
+    {
+      "argv": [
+        "<isolated-task>/posix-lab/run",
+        "/usr/bin/env",
+        "PYTHONPATH=<isolated-task>/posix-lab/modules",
+        "bash",
+        "tests/dogfood-bootstrap-contract.test.sh"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 5.474,
+      "log": "06.log",
+      "log_bytes": 309,
+      "log_sha256": "c92df55430473b79596266d8b03a878fd6a92944de21f5bb31681a64c5b3891c"
+    },
+    {
+      "argv": [
+        "<isolated-task>/posix-lab/run",
+        "/usr/bin/env",
+        "PYTHONPATH=<isolated-task>/posix-lab/modules",
+        "bash",
+        "scripts/check-validation-registry.sh"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 0.075,
+      "log": "07.log",
+      "log_bytes": 65,
+      "log_sha256": "24b5f738dfcc8594600e8154b70fb855e15729848f497dc311413a02af59c88e"
+    }
+  ],
+  "finished_utc": "2026-12-03T18:00:00.961969+00:00",
+  "exit": 0
+}

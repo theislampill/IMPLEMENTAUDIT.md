@@ -2406,7 +2406,8 @@ def _validate_native_revision_v1(context, source, grant, native, *, claimed=Fals
             or not 0 <= now_wall - exact['received_at_unix_ms'] <= min(30000, binding['budget_policy']['maximum_age_ms'])):
         raise RotationError('native exact-event cutoff is stale, future or unbound')
     native.validate_reported_window_v1(source['reported_window'], binding, exact, source['cutoff_revision'])
-    if not source['observed_monotonic_ns'] <= source['reported_window']['received_monotonic_ns'] <= now_mono:
+    if (source['reported_window']['received_at_unix_ms'] > now_wall
+            or not source['observed_monotonic_ns'] <= source['reported_window']['received_monotonic_ns'] <= now_mono):
         raise RotationError('native reported window has a foreign receipt clock')
     for key in ('producer_process', 'host_process'):
         record = source[key]

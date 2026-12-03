@@ -6017,6 +6017,13 @@ _R0039_RETAINED_PREDECESSOR_OWNERS_V1 += ({
 },)
 
 
+# DG18 future-window refusal's exact current initializer; history is retained.
+_R0039_RETAINED_PREDECESSOR_OWNERS_V1 += ({
+    'claim-run.sh': (32290, '19e789f945adfabe84eb4799b27dac25610dfaaa931103d4e8479bf8922dc0e0'),
+    'claim-run-rotation.py': (292295, '71e4655f3cf3dc9485c737f6a4ddc120b3596c10bb49b91e957b064b6d2d451c'),
+},)
+
+
 def original14_retained_predecessor_v1(
     repo, token, fields, *, controller, claim, run_identity, generation,
     current_receipt, explicit_run_root,
