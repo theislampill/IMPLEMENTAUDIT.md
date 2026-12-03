@@ -1,0 +1,7 @@
+{
+  "source": "reviews/CP04-diagnostic/CP04-diagnostic-report.md",
+  "raw_sha256": "5cd4b9b6938ec47d54ca2f566a5120fd45019aac4b89a5b52b450ef345d00d50",
+  "public_sha256": "5cd4b9b6938ec47d54ca2f566a5120fd45019aac4b89a5b52b450ef345d00d50",
+  "raw_manifest_sha256": "2e6525ccb19456250eddd4eb6c37beece7e1666f0861bba146cbb478ae84e39a",
+  "transformation": "Task-root normalization only; source and process qualification scopes unchanged."
+}

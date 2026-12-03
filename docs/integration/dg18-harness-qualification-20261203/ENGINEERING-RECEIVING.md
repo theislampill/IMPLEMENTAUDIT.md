@@ -182,3 +182,17 @@ sha256sum dg18-engineering-r1.patch
 The portable harness kit is a separately reviewed five-file reproduction artifact under `harness-controls/`, bound by `harness-controls-manifest-r2.json`. It is not shipped in either package. The remaining additions are repository-only reports, manifests and selected evidence. `published-source-inventory-c1.json` enumerates the initial complete publication, and Git records the subsequent evidence-only changes.
 
 Before applying the patch to a moved principal candidate, compare the actual receiver and source-pin owners. The supplied principal R2 changes may supersede the v1 current receiver. Port the adverse case and predicate into that owner and derive its affected source-pin closure; do not blindly keep both implementations. A final principal integration must rebuild and requalify its own exact package identity. The tested product checkpoint here is `4bf69bd5a20fd514fd127a44acd023c9cff251e6`; subsequent record commits preserve its product, test and kit populations, as checked in `evidence/product-record-population-equality.json`.
+
+## Supplemental permission-control source inventory
+
+The later evidence checkpoint also contains three independently received
+harness-only scripts under `harness-permission-controls/scripts/`:
+`run_controls.py`, `native_supervisor.py`, and `capture_hook.py`. They run the
+isolated constructed-provider Read allow/deny pair, supervise its exact child
+and record its hooks. They are not shipped IMPLEMENTAUDIT runtime owners.
+Their complete raw/public identity map is `harness-permission-controls/publication-index.json`.
+The actual native pair ran the original source bytes. The public derivative
+normalizes task-local paths, three equivalent stdout output calls and final
+blank lines; it does not relabel the original execution. This supplements the
+existing five-file portable registration/stall kit and the twelve-file product
+patch inventory. No new producer, authority store, lifecycle or rotator is added.

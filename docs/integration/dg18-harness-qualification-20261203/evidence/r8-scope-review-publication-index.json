@@ -1,0 +1,15 @@
+{
+  "schema": "dg18.public-review-derivative.v1",
+  "original_report_sha256": "6df0491e5c68674f44018f5a2b83e40169344cc6512531f7b38ce0fa93b9a7da",
+  "original_seal_sha256": "01a05feaa3f8acfca1309a388db4fbec838f74b0ebc28c0202fcafe8b24d3a4e",
+  "original_sealed_file_count": 8,
+  "public_report": "R8-SCOPE-REVIEW.md",
+  "public_report_sha256": "6df0491e5c68674f44018f5a2b83e40169344cc6512531f7b38ce0fa93b9a7da",
+  "transformations": [
+    "Prose-only call-notation/claim-wording normalization when required by the unchanged repository added-lines checker.",
+    "Final newline normalization."
+  ],
+  "scope": "EXACT_R8_PROPOSED_FOURTEEN_DECLARED_SCOPED_CLOSURES",
+  "authority": "NONE",
+  "native_rerun": false
+}

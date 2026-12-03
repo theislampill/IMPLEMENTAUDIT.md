@@ -10,22 +10,24 @@ Historical numbered 1–4 and 6–14 and additional item 3 retain the scope reco
 
 No fresh inference is authorized in this environment. The original small subject cannot meet the 32,768-byte reduction minimum. Two natural compactions already observed on that subject do not establish rotation of another subject. The native rows include subject eligibility, protected custody and independent receiving dependencies as well as inference.
 
-## Current reconciled census — R7
+## Current reconciled census — R8
 
-Published draft: [PR #329](https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/329). R7 record checkpoint read back at `3b60dc36bd6244617ea218513059472069c252a0`, tree `243cec0277eddd6f705474a82120c638008747ed`. The tested product checkpoint remains `4bf69bd5a20fd514fd127a44acd023c9cff251e6`, tree `e56a0bad4a79aef5700285083494f158eacbea76`; it is not the later record head. **40 total, 10 scoped closures, 30 outstanding.** Full registry and final published-commit package qualification are pending.
+Published draft: [PR #329](https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/329). Last publication receipt included here: C3 `b7663f84b10003aac228d6fa6de900e2f131edc9`, tree `dde96c9578aa0a5fcfcbb819f993e3fbf9de6ae0`. The tested product remains `4bf69bd5a20fd514fd127a44acd023c9cff251e6`, tree `e56a0bad4a79aef5700285083494f158eacbea76`. The next record checkpoint gets its own remote readback; it is not a new product package identity.
 
-| Workstream | Outstanding | Closed in R6 | Next executable action |
-|---|---:|---:|---|
-| Harness capability | 6 | 0 | Complete the remaining exact scoped gates below |
-| Context-health producer | 6 | 0 | Complete the remaining exact scoped gates below |
-| Rotation integration | 6 | 0 | Complete the remaining exact scoped gates below |
-| Deterministic qualification | 0 | 1 | Complete the remaining exact scoped gates below |
-| Cold receiving | 1 | 1 | Complete the remaining exact scoped gates below |
-| Native qualification preparation | 5 | 0 | Complete the remaining exact scoped gates below |
-| Independent review | 3 | 1 | Complete the remaining exact scoped gates below |
-| Draft publication and receiving | 3 | 2 | Complete the remaining exact scoped gates below |
+**40 total, 24 scoped closures, 16 outstanding.** [R8 scope review](R8-SCOPE-REVIEW.md) supports fourteen additional engineering/instruction-artifact closures. Actual native setup and execution remain prepared or blocked at their original scopes. Full registered qualification remains incomplete: registry r4 terminated exit 128 because the task filesystem filled during fixture checkout. [Terminal evidence](evidence/registry-r4-task-capacity.json) preserves that result.
 
-R0 below is the original intake census; `burndown.json` and this current section own the latest reporting projection. No runtime registry or accepted result is replaced.
+| Workstream | Outstanding | Closed in R8 | Current state | Next executable action |
+|---|---:|---:|---|---|
+| Harness capability | 0 | 6 | Qualified at declared controlled-harness scopes | Carry exact version and evidence limits into receiving |
+| Context-health producer | 4 | 2 | Partial constructed qualification; authentic calibration open | Complete current candidate gates and preserve custody diagnosis |
+| Rotation integration | 4 | 2 | OR/payoff semantics and retained owner boundary received | Complete affected transaction qualification |
+| Deterministic qualification | 0 | 0 | Amended declared fixture controls received | Preserve original RED and exact preimages |
+| Cold receiving | 1 | 0 | Constructed receiving complete; authentic successor absent | Receive eventual same-subject successor independently |
+| Native qualification preparation | 3 | 2 | Conditional directions received; actual run not executed | Admit real subject before consuming inference |
+| Independent review | 2 | 1 | Source/kit scopes reviewed; final host and owner decisions open | Receive remaining terminal gates and exact-F disposition |
+| Draft publication and receiving | 2 | 1 | Identity/patch inventory received; final handback incomplete | Publish checkpoint and finish applicable candidate qualification |
+
+R0 below is the original intake census. Historical rows and event reports retain their original status. `burndown.json` and this section own the current reporting projection; neither changes the governing runtime registry.
 
 ## Initial receiving checkpoint — R0
 
@@ -128,3 +130,13 @@ Candidate: `pro/dg18-harness-qualification-20261203` at `4bf69bd5a20fd514fd127a4
 30 previous + 0 new/reopened − 0 qualified closures = **30 outstanding**. Independent final receiving confirmed that subject/payoff preflight (NP02), accepting rotation/cost/storage (NP04), and mechanical cold receiving (CR03) require no model call of their own. They remain blocked here by absent entitled current subject, custody and same-subject inputs. CP05 calibration can use existing admissible authentic records for analysis, while an accepting native-input lease still requires current qualified source/revision/receipt guards; historical records cannot be replayed into current authority. NP03 requires authentic ordinary host/model progression only if the required genuine natural occurrences are missing for the eventual eligible subject. The 11,157-byte subject's two events cannot be assigned to a different subject. CP04 full descendant/native teardown remains unqualified despite bounded direct-child controls. These are reporting reclassifications, not accepted results or new runtime states.
 
 Candidate: `pro/dg18-harness-qualification-20261203` at `3b60dc36bd6244617ea218513059472069c252a0`. Claude inference dependency: conditional genuine progression/observations, after all available deterministic preflight. Coordination: actual supported-host custody and R2 integration remain principal-owned. Next action: complete registered qualification and final independent receiving, then publish the evidence and minimal principal sequence.
+
+## R8 — independently reviewed scope reconciliation
+
+Previous outstanding **30**, newly discovered **0**, reopened **0**, qualified scoped closures **14**, remaining **16**. Closed IDs: HC01–HC06, CP01, CP02, RI02, RI05, NP01, NP05, IR02 and DP01. The exact reviewed proposal is retained in `evidence/r8-reviewed-proposal.json`; the independent report binds SHA-256 `43e6f4a8ae9d59ad00fa32520de51125ff4d0d031370ccc54c1cf0b52c4c68b4`. The public derivative's separate review preserves both the R1 receiving-route defect and R2 missing-import RED, and receives the corrected R3 without another native run.
+
+NP01/NP05 close reviewed instructions only: actual native setup and execution remain `PREPARED_NOT_EXECUTED`. CP02 closes the bounded measurement-semantics investigation; CP05 authentic calibration remains open. The sixteen remaining IDs are CP03, CP04, CP05, CP06, RI01, RI03, RI04, RI06, CR03, NP02, NP03, NP04, IR03, IR04, DP02 and DP05.
+
+The canonical-r1 task deadline expired after 66 transaction tests passed while the reader bank remained active. Registry-r3 was interrupted after discovering a retained untracked fixture. Its task driver now refuses any dirty candidate before launch. Registry-r4 started clean and terminated with task disk exhaustion during fixture checkout; none is a full gate PASS. These are new adverse execution records within existing obligations, not hidden closures or a new product defect. Existing package, source and harness reviews remain at their exact unchanged scopes.
+
+**Candidate:** assigned branch; tested product `4bf69bd5a20fd514fd127a44acd023c9cff251e6`; latest included published record head `b7663f84b10003aac228d6fa6de900e2f131edc9`. **Claude inference dependency:** NP03 missing genuine natural same-subject events, and conditionally CP05 missing authentic observation evidence. Subject admission, rotation mechanics, independent receiving and C02/acceptance authority are separate dependencies. **Coordination:** principal source and protected runtime untouched; exact twelve-file patch stays separable. **Next action:** publish C4 with remote readback, reclaim only verified reproducible task-owned checkout copies, then run affected qualification and the required full gate.

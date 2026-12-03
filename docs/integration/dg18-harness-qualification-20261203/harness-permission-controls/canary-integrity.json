@@ -1,0 +1,21 @@
+{
+  "before": {
+    "bytes": 70,
+    "sha256": "66beebab6bcd2b0b50ca80ea1660795a7b1d91aab52b98b312fa77e824128c49",
+    "mode": "0o444",
+    "mtime_ns": 1796325355405734903,
+    "device": 65040,
+    "inode": 313947
+  },
+  "after": {
+    "bytes": 70,
+    "sha256": "66beebab6bcd2b0b50ca80ea1660795a7b1d91aab52b98b312fa77e824128c49",
+    "mode": "0o444",
+    "mtime_ns": 1796325355405734903,
+    "device": 65040,
+    "inode": 313947
+  },
+  "unchanged": true,
+  "readonly_bind_at": "/lab/canaries",
+  "scope": "content, size, mode, mtime, device and inode; access time is not evaluated"
+}

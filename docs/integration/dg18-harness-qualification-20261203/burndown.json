@@ -11,88 +11,126 @@
       "workstream": "Harness capability",
       "obligation": "Pin official executable, provenance and isolated installation",
       "contract": "commission 5",
-      "closed": false,
-      "result": "IMPLEMENTED_PENDING_QUALIFICATION",
-      "state": "ACTIVE",
-      "evidence": [],
-      "review": "Engineering evidence collected; final scope and independent receiving pending"
+      "closed": true,
+      "result": "QUALIFIED_AT_DECLARED_SCOPE",
+      "state": "DONE",
+      "evidence": [
+        "FINAL-ARTIFACT-INDEPENDENT-REVIEW.md",
+        "PACKAGE-HARNESS-RECEIVING.md"
+      ],
+      "review": "R8-SCOPE-REVIEW.md; exact proposed scope independently received at raw report SHA256 6df0491e5c68674f44018f5a2b83e40169344cc6512531f7b38ce0fa93b9a7da. HC02 public derivative separately received in PERMISSION-PUBLICATION-REVIEW.md.",
+      "declared_scope": "Exact official Claude2.1.333 executable/provenance and isolated install identities. No protected-profile or vendor-installer integration claim."
     },
     {
       "id": "HC02",
       "workstream": "Harness capability",
       "obligation": "Exercise CLI, configuration and permission processing",
       "contract": "commission 5",
-      "closed": false,
-      "result": "IMPLEMENTED_PENDING_QUALIFICATION",
-      "state": "ACTIVE",
-      "evidence": [],
-      "review": "Engineering evidence collected; final scope and independent receiving pending"
+      "closed": true,
+      "result": "QUALIFIED_AT_DECLARED_SCOPE",
+      "state": "DONE",
+      "evidence": [
+        "PERMISSION-CONTROLS-REVIEW.md",
+        "harness-permission-controls/permission-controls-report.md",
+        "harness-permission-controls/receiving.json"
+      ],
+      "review": "R8-SCOPE-REVIEW.md; exact proposed scope independently received at raw report SHA256 6df0491e5c68674f44018f5a2b83e40169344cc6512531f7b38ce0fa93b9a7da. HC02 public derivative separately received in PERMISSION-PUBLICATION-REVIEW.md.",
+      "declared_scope": "CLI/configuration plus actual configured headless Read grant/refusal at2.1.333; human dialogs and other-tool policy matrices unclaimed."
     },
     {
       "id": "HC03",
       "workstream": "Harness capability",
       "obligation": "Exercise plugin, tool and subagent discovery and loading",
       "contract": "commission 5",
-      "closed": false,
-      "result": "IMPLEMENTED_PENDING_QUALIFICATION",
-      "state": "ACTIVE",
-      "evidence": [],
-      "review": "Engineering evidence collected; final scope and independent receiving pending"
+      "closed": true,
+      "result": "QUALIFIED_AT_DECLARED_SCOPE",
+      "state": "DONE",
+      "evidence": [
+        "FINAL-ARTIFACT-INDEPENDENT-REVIEW.md",
+        "HARNESS-CAPABILITY.md",
+        "HARNESS-SUPPLEMENT.md"
+      ],
+      "review": "R8-SCOPE-REVIEW.md; exact proposed scope independently received at raw report SHA256 6df0491e5c68674f44018f5a2b83e40169344cc6512531f7b38ce0fa93b9a7da. HC02 public derivative separately received in PERMISSION-PUBLICATION-REVIEW.md.",
+      "declared_scope": "Plugin loading/five exact skill bodies and tool/subagent registration. No child cognition/completion or internal-skill authority claim."
     },
     {
       "id": "HC04",
       "workstream": "Harness capability",
       "obligation": "Exercise hook/session lifecycle, structured output and mode differences",
       "contract": "commission 5",
-      "closed": false,
-      "result": "IMPLEMENTED_PENDING_QUALIFICATION",
-      "state": "ACTIVE",
-      "evidence": [],
-      "review": "Engineering evidence collected; final scope and independent receiving pending"
+      "closed": true,
+      "result": "QUALIFIED_AT_DECLARED_SCOPE",
+      "state": "DONE",
+      "evidence": [
+        "FINAL-ARTIFACT-INDEPENDENT-REVIEW.md",
+        "HARNESS-CAPABILITY.md",
+        "HARNESS-SUPPLEMENT.md"
+      ],
+      "review": "R8-SCOPE-REVIEW.md; exact proposed scope independently received at raw report SHA256 6df0491e5c68674f44018f5a2b83e40169344cc6512531f7b38ce0fa93b9a7da. HC02 public derivative separately received in PERMISSION-PUBLICATION-REVIEW.md.",
+      "declared_scope": "Ordinary hook/session lifecycle, structured modes, PTYstatusline and unchanged-prefix resume. Genuine automatic compactions remain NP03."
     },
     {
       "id": "HC05",
       "workstream": "Harness capability",
       "obligation": "Exercise supported controlled-provider path and interruption controls",
       "contract": "commission 6",
-      "closed": false,
-      "result": "IMPLEMENTED_PENDING_QUALIFICATION",
-      "state": "ACTIVE",
-      "evidence": [],
-      "review": "Engineering evidence collected; final scope and independent receiving pending"
+      "closed": true,
+      "result": "QUALIFIED_AT_DECLARED_SCOPE",
+      "state": "DONE",
+      "evidence": [
+        "FINAL-ARTIFACT-INDEPENDENT-REVIEW.md",
+        "HARNESS-KIT-REVIEW-R2.md"
+      ],
+      "review": "R8-SCOPE-REVIEW.md; exact proposed scope independently received at raw report SHA256 6df0491e5c68674f44018f5a2b83e40169344cc6512531f7b38ce0fa93b9a7da. HC02 public derivative separately received in PERMISSION-PUBLICATION-REVIEW.md.",
+      "declared_scope": "Actual controlled-provider route, complete replies and bounded owned-child stall termination; no upstream retry, complete native descendants or OS egress-confinement claim."
     },
     {
       "id": "HC06",
       "workstream": "Harness capability",
       "obligation": "Establish documented versus observed context interfaces and host limits",
       "contract": "commission 5,7",
-      "closed": false,
-      "result": "IMPLEMENTED_PENDING_QUALIFICATION",
-      "state": "ACTIVE",
-      "evidence": [],
-      "review": "Engineering evidence collected; final scope and independent receiving pending"
+      "closed": true,
+      "result": "QUALIFIED_AT_DECLARED_SCOPE",
+      "state": "DONE",
+      "evidence": [
+        "FINAL-ARTIFACT-INDEPENDENT-REVIEW.md",
+        "HARNESS-SUPPLEMENT.md",
+        "HARNESS-CAPABILITY.md"
+      ],
+      "review": "R8-SCOPE-REVIEW.md; exact proposed scope independently received at raw report SHA256 6df0491e5c68674f44018f5a2b83e40169344cc6512531f7b38ce0fa93b9a7da. HC02 public derivative separately received in PERMISSION-PUBLICATION-REVIEW.md.",
+      "declared_scope": "Documented/observed version-bound context interfaces and explicit host limits; current/cumulative/API/derived quantities distinguished. Authentic physical calibration remains CP05."
     },
     {
       "id": "CP01",
       "workstream": "Context-health producer",
       "obligation": "Resolve current semantic owners and unpublished R2 overlap",
       "contract": "original additional 1; commission 2,7",
-      "closed": false,
-      "result": "IMPLEMENTED_PENDING_QUALIFICATION",
-      "state": "ACTIVE",
-      "evidence": [],
-      "review": "Engineering evidence collected; final scope and independent receiving pending"
+      "closed": true,
+      "result": "QUALIFIED_AT_DECLARED_SCOPE",
+      "state": "DONE",
+      "evidence": [
+        "FINAL-ARTIFACT-INDEPENDENT-REVIEW.md",
+        "PRODUCER-FINDINGS.md",
+        "ENGINEERING-RECEIVING.md"
+      ],
+      "review": "R8-SCOPE-REVIEW.md; exact proposed scope independently received at raw report SHA256 6df0491e5c68674f44018f5a2b83e40169344cc6512531f7b38ce0fa93b9a7da. HC02 public derivative separately received in PERMISSION-PUBLICATION-REVIEW.md.",
+      "declared_scope": "Current published semantic owners and exact principal overlap boundary identified; unpublished R2 completion/receipt is not claimed."
     },
     {
       "id": "CP02",
       "workstream": "Context-health producer",
       "obligation": "Bound occupancy, reserved capacity, API usage and correlation meanings",
       "contract": "original additional 1; commission 4,7",
-      "closed": false,
-      "result": "IMPLEMENTED_PENDING_QUALIFICATION",
-      "state": "ACTIVE",
-      "evidence": [],
-      "review": "Engineering evidence collected; final scope and independent receiving pending"
+      "closed": true,
+      "result": "QUALIFIED_AT_DECLARED_SCOPE",
+      "state": "DONE",
+      "evidence": [
+        "FINAL-ARTIFACT-INDEPENDENT-REVIEW.md",
+        "PRODUCER-FINDINGS.md",
+        "HARNESS-SUPPLEMENT.md"
+      ],
+      "review": "R8-SCOPE-REVIEW.md; exact proposed scope independently received at raw report SHA256 6df0491e5c68674f44018f5a2b83e40169344cc6512531f7b38ce0fa93b9a7da. HC02 public derivative separately received in PERMISSION-PUBLICATION-REVIEW.md.",
+      "declared_scope": "Evidence domains and configured/API/physical measurement distinctions established; no arbitrary counter equality or authentic capacity claim. Actual occupancy/reserve/cutoff calibration remains CP05."
     },
     {
       "id": "CP03",
@@ -147,11 +185,16 @@
       "workstream": "Rotation integration",
       "obligation": "Verify full OR arms and separate mandatory byte/token payoffs",
       "contract": "original additional 1; commission 4,8",
-      "closed": false,
-      "result": "IMPLEMENTED_PENDING_QUALIFICATION",
-      "state": "ACTIVE",
-      "evidence": [],
-      "review": "Engineering evidence collected; final scope and independent receiving pending"
+      "closed": true,
+      "result": "QUALIFIED_AT_DECLARED_SCOPE",
+      "state": "DONE",
+      "evidence": [
+        "FINAL-ARTIFACT-INDEPENDENT-REVIEW.md",
+        "PRODUCER-FINDINGS.md",
+        "ROTATION-EVIDENCE.md"
+      ],
+      "review": "R8-SCOPE-REVIEW.md; exact proposed scope independently received at raw report SHA256 6df0491e5c68674f44018f5a2b83e40169344cc6512531f7b38ce0fa93b9a7da. HC02 public derivative separately received in PERMISSION-PUBLICATION-REVIEW.md.",
+      "declared_scope": "Constructed exact full-OR threshold and separate dual-payoff mechanics; authentic admitted subject and accepting payoff remain NP02/NP04."
     },
     {
       "id": "RI03",
@@ -180,11 +223,15 @@
       "workstream": "Rotation integration",
       "obligation": "Preserve existing C02 adapter fixture scope and no competing owner",
       "contract": "original additional 5; commission 2,8",
-      "closed": false,
-      "result": "IMPLEMENTED_PENDING_QUALIFICATION",
-      "state": "ACTIVE",
-      "evidence": [],
-      "review": "Engineering evidence collected; final scope and independent receiving pending"
+      "closed": true,
+      "result": "QUALIFIED_AT_DECLARED_SCOPE",
+      "state": "DONE",
+      "evidence": [
+        "FINAL-ARTIFACT-INDEPENDENT-REVIEW.md",
+        "ENGINEERING-RECEIVING.md"
+      ],
+      "review": "R8-SCOPE-REVIEW.md; exact proposed scope independently received at raw report SHA256 6df0491e5c68674f44018f5a2b83e40169344cc6512531f7b38ce0fa93b9a7da. HC02 public derivative separately received in PERMISSION-PUBLICATION-REVIEW.md.",
+      "declared_scope": "Preserved entire existing native-runtime source tree and C02 ownership/fixture ceiling. Actual entitled C02 publication remains RI06."
     },
     {
       "id": "RI06",
@@ -311,11 +358,16 @@
       "workstream": "Native qualification preparation",
       "obligation": "Exact source/package/harness and producer/custody setup instructions",
       "contract": "commission 9",
-      "closed": false,
-      "result": "NOT_CLAIMED",
-      "state": "READY",
-      "evidence": [],
-      "review": "pending"
+      "closed": true,
+      "result": "QUALIFIED_AT_DECLARED_SCOPE",
+      "state": "DONE",
+      "evidence": [
+        "DG18-NATIVE-QUALIFICATION-KIT.md",
+        "candidate-bindings.json",
+        "FINAL-KIT-RECEIVING.md"
+      ],
+      "review": "R8-SCOPE-REVIEW.md; exact proposed scope independently received at raw report SHA256 6df0491e5c68674f44018f5a2b83e40169344cc6512531f7b38ce0fa93b9a7da. HC02 public derivative separately received in PERMISSION-PUBLICATION-REVIEW.md.",
+      "declared_scope": "Independently reviewed exact available candidate/package/harness setup directions and explicit producer/custody prerequisites. Native fields remain unresolved; setup/execution is PREPARED_NOT_EXECUTED."
     },
     {
       "id": "NP02",
@@ -361,11 +413,16 @@
       "workstream": "Native qualification preparation",
       "obligation": "Executor-ready minimal native procedure with expected outcomes and non-verdicts",
       "contract": "commission 9,11",
-      "closed": false,
-      "result": "NOT_CLAIMED",
-      "state": "READY",
-      "evidence": [],
-      "review": "pending"
+      "closed": true,
+      "result": "QUALIFIED_AT_DECLARED_SCOPE",
+      "state": "DONE",
+      "evidence": [
+        "DG18-NATIVE-QUALIFICATION-KIT.md",
+        "FINAL-KIT-RECEIVING.md",
+        "DG18-REQUIREMENT-EVIDENCE-MAP.md"
+      ],
+      "review": "R8-SCOPE-REVIEW.md; exact proposed scope independently received at raw report SHA256 6df0491e5c68674f44018f5a2b83e40169344cc6512531f7b38ce0fa93b9a7da. HC02 public derivative separately received in PERMISSION-PUBLICATION-REVIEW.md.",
+      "declared_scope": "Independently received conditional executor procedure with outcomes/non-verdicts, admission before progression and minimum remaining inference dependencies. Actual native execution remains NP02-NP04/CR03."
     },
     {
       "id": "IR01",
@@ -388,11 +445,15 @@
       "workstream": "Independent review",
       "obligation": "Non-author cold review of census, evidence boundaries and native kit",
       "contract": "original F9; commission 10,11",
-      "closed": false,
-      "result": "NOT_CLAIMED",
-      "state": "READY",
-      "evidence": [],
-      "review": "pending"
+      "closed": true,
+      "result": "QUALIFIED_AT_DECLARED_SCOPE",
+      "state": "DONE",
+      "evidence": [
+        "FINAL-KIT-RECEIVING.md",
+        "evidence/final-kit-publication-index.json"
+      ],
+      "review": "R8-SCOPE-REVIEW.md; exact proposed scope independently received at raw report SHA256 6df0491e5c68674f44018f5a2b83e40169344cc6512531f7b38ce0fa93b9a7da. HC02 public derivative separately received in PERMISSION-PUBLICATION-REVIEW.md.",
+      "declared_scope": "Non-author kit, census and evidence-boundary review completed at exact R6/R7 inputs; no native acceptance or distinct-model credit. R8 needs its own scope-delta receiving."
     },
     {
       "id": "IR03",
@@ -422,11 +483,17 @@
       "workstream": "Draft publication and receiving",
       "obligation": "Exact base/head/tree, source-owner inventory and reviewable patch boundary",
       "contract": "commission 11",
-      "closed": false,
-      "result": "NOT_CLAIMED",
-      "state": "ACTIVE",
-      "evidence": [],
-      "review": "pending"
+      "closed": true,
+      "result": "QUALIFIED_AT_DECLARED_SCOPE",
+      "state": "DONE",
+      "evidence": [
+        "ENGINEERING-RECEIVING.md",
+        "engineering-source-manifest-r1.json",
+        "FINAL-KIT-RECEIVING.md",
+        "FINAL-ARTIFACT-INDEPENDENT-REVIEW.md"
+      ],
+      "review": "R8-SCOPE-REVIEW.md; exact proposed scope independently received at raw report SHA256 6df0491e5c68674f44018f5a2b83e40169344cc6512531f7b38ce0fa93b9a7da. HC02 public derivative separately received in PERMISSION-PUBLICATION-REVIEW.md.",
+      "declared_scope": "Exact base/product/record identities, complete twelve-file product-source inventory and separable patch/rollback independently received. Later record/source changes need new inventory/readback."
     },
     {
       "id": "DP02",
@@ -612,9 +679,46 @@
       "qualified_closures": 0,
       "remaining": 30,
       "reason": "Independent receiving refined direct versus inherited inference dependencies. CP04/CP05/NP02/NP04/CR03 remain open with primary environment/authority blockers; NP03 direct inference is conditional on missing admissible genuine same-subject events. No native obligation is closed."
+    },
+    {
+      "report": "R8",
+      "previous": 30,
+      "new": 0,
+      "reopened": 0,
+      "qualified_closures": 14,
+      "remaining": 16,
+      "closed_ids": [
+        "HC01",
+        "HC02",
+        "HC03",
+        "HC04",
+        "HC05",
+        "HC06",
+        "CP01",
+        "CP02",
+        "RI02",
+        "RI05",
+        "NP01",
+        "NP05",
+        "IR02",
+        "DP01"
+      ],
+      "reason": "Adopted fourteen declared scoped closures after independent R8 census review and HC02 R3 publication-delta receiving. No actual native setup, composed proof, full registered gate, final host qualification or acceptance closes."
     }
   ],
   "current_candidate": "4bf69bd5a20fd514fd127a44acd023c9cff251e6",
   "current_tree": "e56a0bad4a79aef5700285083494f158eacbea76",
-  "pr": 329
+  "pr": 329,
+  "record_checkpoint": {
+    "commit": "b7663f84b10003aac228d6fa6de900e2f131edc9",
+    "tree": "dde96c9578aa0a5fcfcbb819f993e3fbf9de6ae0"
+  },
+  "r8_adoption": {
+    "at_utc": "2026-12-03T19:58:17.670682+00:00",
+    "reviewed_proposal_sha256": "43e6f4a8ae9d59ad00fa32520de51125ff4d0d031370ccc54c1cf0b52c4c68b4",
+    "independent_review_raw_sha256": "6df0491e5c68674f44018f5a2b83e40169344cc6512531f7b38ce0fa93b9a7da",
+    "permitted_adoption_delta": "Replace pending review references and proposed-event wording with the received decision; obligation identities, declared scopes, counts and all sixteen open rows unchanged.",
+    "reported_product_commit": "4bf69bd5a20fd514fd127a44acd023c9cff251e6",
+    "record_identity_note": "Last verified included publication receipt; future record checkpoint identity belongs to remote readback."
+  }
 }

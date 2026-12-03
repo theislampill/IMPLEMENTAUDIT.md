@@ -10,9 +10,10 @@ and issue closure. Whole composed DG18 qualification remains open.
 The product checkpoint is `4bf69bd5a20fd514fd127a44acd023c9cff251e6`, tree
 `e56a0bad4a79aef5700285083494f158eacbea76`. The independently reviewed local
 commit `288d84d3970f7196dad21ff971ba2be8db98b5f9` has that exact tree and different
-commit metadata. Record checkpoint C2 is `3b60dc36bd6244617ea218513059472069c252a0`,
-tree `243cec0277eddd6f705474a82120c638008747ed`. The next record checkpoint adds
-the reviews linked below without modifying the product. Its exact publication
+commit metadata. The last publication receipt included here is C3
+`b7663f84b10003aac228d6fa6de900e2f131edc9`, tree
+`dde96c9578aa0a5fcfcbb819f993e3fbf9de6ae0`. Later record checkpoints add the
+reviews linked below without modifying the product. Exact current publication
 readback belongs to the PR and subsequent checkpoint receipt.
 
 The CP06 current-window wall-clock repair and additive source bindings have
@@ -23,7 +24,8 @@ stale output reuse and has independent review of nine launcher controls, four
 output controls and inspection of an actual current controlled-provider run.
 These scopes do not supply authentic native qualification.
 
-R7 retains **40 total obligations, 10 scoped closures and 30 outstanding**.
+R8 records **40 total obligations, 24 scoped closures and 16 outstanding**,
+after the exact fourteen-scope reconciliation in [R8 review](R8-SCOPE-REVIEW.md).
 The final receiving review confirms census integrity and conditional executor
 directions; it keeps native dispatch blocked. CP04 complete descendant/native
 teardown and RI04 the full crash/competing-writer matrix remain incomplete.
@@ -49,10 +51,21 @@ symlinks and the existing physical-file guard correctly refused them. Replacing
 only those task-owned links with byte-identical regular binaries yielded
 **38/38 focused portable controls passing**, without changing product source or
 guards. A separately bounded actual competing-writer fixture also passed.
-The subsequent canonical suite and full registry remain pending. No partial
-result supplies a full gate PASS or Windows runtime qualification.
+The later canonical run passed its 66 transaction cases but hit the external
+task deadline while readers were still running. Registry-r3 was interrupted
+for an untracked retained fixture; registry-r4 started clean and terminated
+exit 128 because task disk capacity was exhausted during checkout. The task
+capacity remedy and required full gate remain pending. No partial result
+supplies a full gate PASS or Windows runtime qualification.
 
 ## Receiving navigation
+
+- [Principal: minimum next sequence](PRINCIPAL-START-HERE.md)
+- [R8 scoped reconciliation](R8-SCOPE-REVIEW.md)
+- [Controlled permission pair](harness-permission-controls/README.md), [original review](PERMISSION-CONTROLS-REVIEW.md) and [publication delta](PERMISSION-PUBLICATION-REVIEW.md)
+- [Historical/current carryover](CARRYOVER-DISPOSITION.md) and [independent review](CARRYOVER-INDEPENDENT-REVIEW.md)
+- [Process-custody diagnosis](CP04-CUSTODY-DIAGNOSIS.md)
+- [C4 planning bindings](candidate-bindings-c4.json), preserving the original binding snapshot
 
 - [Continuous burn-down](DG18-BURNDOWN.md) and [row census](burndown.json)
 - [Source-owner inventory, exact separable patch and rollback](ENGINEERING-RECEIVING.md)
