@@ -52,7 +52,14 @@ if governor_meta.get("name") != "implementaudit" or governor_meta.get("version")
 if "If competing causes change the next check or remedy, register L4 before deciding." not in governor.partition("Run invariants:")[0]:
     fail("Competing-cause trigger must be visible in the opening workflow before cheap-route decisions")
 
+if "For fewer than three material units in the whole task, work serially without the graph compiler. Keep required gates." not in governor.partition("## Governor-routed internal cognition")[0]:
+    fail("Make the cheap-path decision before compiler or child routing")
+
 governor_tokens = [
+    "Skill loads instructions. A launch or load proves no return.",
+    "For governed diagnosis use a registered Agent there unless a distinct inline",
+    "Bind the substantive return to caller and occurrence",
+    "If absent, report the gap and identify your own analysis.",
     "read §E before bypass.",
     "If competing causes change the next check or remedy, register L4 before deciding.",
     "/implementaudit remains the sole stable public/default governor",
@@ -98,6 +105,10 @@ route_contract = Path("skills/implementaudit/references/transcript-contract.md")
 for token in [
     "record the L4 interruption before deciding the remedy",
     "Do not dispatch a named advisory role for file discovery",
+    "Classify the proposition separately from the action it informs.",
+    "Reacquire currentness and rebuild",
+    "After a return keep the original envelope immutable",
+    "leave the claim unanswered",
     "the selected role answers the bound proposition",
 ]:
     require(route_contract, token, "progressive route contract")

@@ -294,6 +294,15 @@ to `audit-andon` when its answer can change the response. A provisional
 hold alone does not settle which countermeasure to take. Report a quantity
 as a bound only when the evidence establishes it under every live explanation.
 
+Classify the proposition separately from the action it informs. A reversible
+action can depend on a non-mechanical judgment about conflicting evidence.
+When that judgment changes the decision and the maintainer gate is met,
+validate the bounded proposition before loading the role. Any byte change to receipt-bound
+STATE.md or ROADMAP.md invalidates that receipt. Reacquire currentness and rebuild
+the envelope before dispatch. After a return keep the original envelope immutable
+and supply a separate fresh current envelope. Refuse drift. If any gate fails,
+leave the claim unanswered, even when an unvalidated answer seems plausible.
+
 Do not dispatch a named advisory role for file discovery. Send the validated
 envelope and its substantive question. Keep the assessment unanswered until
 the selected role answers the bound proposition and the post-return check
@@ -399,6 +408,16 @@ preconditions or drift. None of these exits authorizes a consequential action.
 
 
 ## Child-skill routing observability
+
+An ordinary cheap-path action stays on
+the Execution Spine. Planning remains progressively owned by
+`references/planning-depth.md`; execution/repair remains progressively owned by
+the Runtime Loop and `references/plan-lifecycle.md`. A verifier failure in the
+target package is a bound audit gate failure, not evidence that the executing
+IMPLEMENTAUDIT package is partial.
+
+Procedural methods and typed subordinate recovery follow the child-routing
+contract in `references/transcript-contract.md`; they add no child or authority.
 
 A governed child route is user-visible only after the exact package gate,
 resolver selection, and actual child load have occurred. The route narration

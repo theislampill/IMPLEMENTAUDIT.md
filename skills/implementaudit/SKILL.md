@@ -65,6 +65,7 @@ It is not a user-selected mode. Full installed-payload readback is non-evidence.
 `ORDINARY_IMPLEMENTAUDIT_CONTROL` keeps the Execution Spine above as the whole
 route: do not load or activate the dogfood reference, broker, or event schema.
 Ordinary cheap work remains inspect -> act -> verify -> done.
+For fewer than three material units in the whole task, work serially without the graph compiler. Keep required gates.
 
 ## Governor-routed internal cognition
 `/implementaudit remains the sole stable public/default governor`. The atomic
@@ -136,6 +137,7 @@ immutable packet under the independence contract in
 Both branches require package maintainer admission. Release claims require
 release currentness; non-release claims bind subject currentness. Mixed subjects
 stop; ordinary or mechanically settled work bypasses.
+Reversible action alone cannot settle disputed evidence. Read §E before bypass.
 Run `python3 scripts/validate-audit-implement-return.py --envelope <envelope>`
 before load: `VALID` permits remaining route gates; `BYPASS` means zero loads.
 After return, re-establish current facts, then run
@@ -147,15 +149,13 @@ currentness, mutation, RXX or closure authority.
 
 A missing package/authority gate refuses child loading. The required completed-
 boundary route is the narrow currentness exception owned by continuity; every
-other missing currentness gate refuses child loading. An ordinary cheap-path action stays on
-the Execution Spine. Planning remains progressively owned by
-`references/planning-depth.md`; execution/repair remains progressively owned by
-the Runtime Loop and `references/plan-lifecycle.md`. A verifier failure in the
-target package is a bound audit gate failure, not evidence that the executing
-IMPLEMENTAUDIT package is partial.
+other missing currentness gate refuses child loading.
 
-Procedural methods and typed subordinate recovery follow the child-routing
-contract in `references/transcript-contract.md`; they add no child or authority.
+On Claude Code, Skill loads instructions. A launch or load proves no return.
+For governed diagnosis use a registered Agent there unless a distinct inline
+return is available. Bind the substantive return to caller and occurrence
+before deciding. If absent, report the gap and identify your own analysis.
+
 
 ---
 
