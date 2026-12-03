@@ -429,16 +429,17 @@
       "workstream": "Independent review",
       "obligation": "Non-author exact-source review of each material repair and adverse controls",
       "contract": "original F9; commission 10",
-      "closed": true,
-      "result": "QUALIFIED_AT_DECLARED_SCOPE",
-      "state": "DONE",
+      "closed": false,
+      "result": "IMPLEMENTED_PENDING_QUALIFICATION",
+      "state": "open",
       "evidence": [
         "SOURCE-REVIEW.md",
         "SOURCE-REVIEW-R1.md",
         "HARNESS-KIT-REVIEW-R2.md"
       ],
       "review": "Independent exact-source review of 12-file R1 packet plus exact R2 portable kit review PASS. Original REDs and reviewer visibility limitations retained.",
-      "declared_scope": "Exact source and controlled-provider artifact review only; not full registered qualification or authentic DG18 acceptance."
+      "declared_scope": "Exact source and controlled-provider artifact review only; not full registered qualification or authentic DG18 acceptance.",
+      "reopened_reason": "Existing hosted CI revealed an omitted current C5 compiler admission dependency. Original exact-source review/inventory remains historical; repair requires a successor review and complete affected-owner inventory."
     },
     {
       "id": "IR02",
@@ -483,9 +484,9 @@
       "workstream": "Draft publication and receiving",
       "obligation": "Exact base/head/tree, source-owner inventory and reviewable patch boundary",
       "contract": "commission 11",
-      "closed": true,
-      "result": "QUALIFIED_AT_DECLARED_SCOPE",
-      "state": "DONE",
+      "closed": false,
+      "result": "IMPLEMENTED_PENDING_QUALIFICATION",
+      "state": "open",
       "evidence": [
         "ENGINEERING-RECEIVING.md",
         "engineering-source-manifest-r1.json",
@@ -493,7 +494,8 @@
         "FINAL-ARTIFACT-INDEPENDENT-REVIEW.md"
       ],
       "review": "R8-SCOPE-REVIEW.md; exact proposed scope independently received at raw report SHA256 6df0491e5c68674f44018f5a2b83e40169344cc6512531f7b38ce0fa93b9a7da. HC02 public derivative separately received in PERMISSION-PUBLICATION-REVIEW.md.",
-      "declared_scope": "Exact base/product/record identities, complete twelve-file product-source inventory and separable patch/rollback independently received. Later record/source changes need new inventory/readback."
+      "declared_scope": "Exact base/product/record identities, complete twelve-file product-source inventory and separable patch/rollback independently received. Later record/source changes need new inventory/readback.",
+      "reopened_reason": "Existing hosted CI revealed an omitted current C5 compiler admission dependency. Original exact-source review/inventory remains historical; repair requires a successor review and complete affected-owner inventory."
     },
     {
       "id": "DP02",
@@ -580,6 +582,19 @@
       ],
       "review": "R1 source review preserved. R2 formatting-only delta and 9 mocked + 4 output controls passed independently; exact actual R2 run inspected without reviewer native execution credit.",
       "declared_scope": "Portable reproduction artifact refuses stale/failed/missing/foreign outputs; actual harness with constructed provider only"
+    },
+    {
+      "id": "CP07",
+      "workstream": "Context-health producer",
+      "obligation": "Restore exact current C5 execution-member admission for the DG18 compiler successor without repinning historical domains",
+      "contract": "commission 2,7,10; existing fixed C5 source-owner admission contract",
+      "closed": false,
+      "result": "NOT_CLAIMED",
+      "state": "open",
+      "evidence": [
+        "Hosted PR329 runs 47176789586 / 47183323174 / 47191308633: receive-current-input step ValueError; old compiler pin 4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265 differs from current ece3ee8ba6f6c40ced9dd46f100fed9850d28507f55829c5c50c032fe14275a2."
+      ],
+      "review": "Read-only source-cause diagnosis in progress; no repair or closure claimed."
     }
   ],
   "events": [
@@ -704,6 +719,22 @@
         "DP01"
       ],
       "reason": "Adopted fourteen declared scoped closures after independent R8 census review and HC02 R3 publication-delta receiving. No actual native setup, composed proof, full registered gate, final host qualification or acceptance closes."
+    },
+    {
+      "report": "R9",
+      "previous": 16,
+      "new": 1,
+      "reopened": 2,
+      "qualified_closures": 0,
+      "remaining": 19,
+      "new_ids": [
+        "CP07"
+      ],
+      "reopened_ids": [
+        "IR01",
+        "DP01"
+      ],
+      "reason": "Read-only receipt of existing hosted CI found a transitive current C5 source-admission gap and a separate whitespace failure in the public original-RED derivative. CP07 requires an exact successor admission tuple; source review and complete semantic-owner inventory reopen for the affected repair. Whitespace correction remains inside the existing publication obligation, with original raw RED preserved."
     }
   ],
   "current_candidate": "4bf69bd5a20fd514fd127a44acd023c9cff251e6",

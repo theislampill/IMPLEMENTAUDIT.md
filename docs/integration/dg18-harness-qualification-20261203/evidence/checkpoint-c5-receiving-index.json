@@ -1,0 +1,118 @@
+{
+  "schema": "dg18.record-publication-derivatives.v1",
+  "reporting_only": true,
+  "raw_hosted_seal_sha256": "7eb9c7ac500c7adb1c91ab0f674b7a3722342b6b9ccfd7c11af894c76b174056",
+  "raw_cp07_diagnosis_seal_sha256": "f99fcbd210bd9798c9e1e4d7406a402024b64fb0aa74ce1d7bfe2b000dc39d09",
+  "raw_remaining_gate_seal_sha256": "bc340d386fb872c1a1fcfd2eeed4624a26fd0a18e14176a80427c6ad95ed9fb7",
+  "files": [
+    {
+      "source_path": "hosted-ci-receiving/REPORT.md",
+      "source_bytes": 12290,
+      "source_sha256": "cb0a1ab0469dd6965f7efe95ef5d80fc0a6b70ad30dcd3e7cede70bf41b980c9",
+      "public_path": "HOSTED-CI-RECEIVING.md",
+      "public_bytes": 12289,
+      "public_sha256": "dc0e1ce6743625548cc4130152b6fe6a55b0e349bc211c707761b9f61009eab3",
+      "transformation": "Task-root and task-home path normalization if present; remove extra empty EOF line to satisfy repository whitespace gate. No substantive content change."
+    },
+    {
+      "source_path": "hosted-ci-receiving/analysis/run-receiving.json",
+      "source_bytes": 48256,
+      "source_sha256": "a62b8c15d7834f67fb03ec9350fa8cbbdc39fe106a4d5ae5545f43a12e7826da",
+      "public_path": "evidence/hosted-ci-run-receiving.json",
+      "public_bytes": 48256,
+      "public_sha256": "a62b8c15d7834f67fb03ec9350fa8cbbdc39fe106a4d5ae5545f43a12e7826da",
+      "transformation": "Only task-root and task-home path normalization, if present; original sealed record is retained."
+    },
+    {
+      "source_path": "hosted-ci-receiving/analysis/source-bindings.json",
+      "source_bytes": 6652,
+      "source_sha256": "34d9238f3deca637d46c3539416798d40205775605de48ad3bbd2fa0e890aa8c",
+      "public_path": "evidence/hosted-ci-source-bindings.json",
+      "public_bytes": 6652,
+      "public_sha256": "34d9238f3deca637d46c3539416798d40205775605de48ad3bbd2fa0e890aa8c",
+      "transformation": "Only task-root and task-home path normalization, if present; original sealed record is retained."
+    },
+    {
+      "source_path": "reviews/c5-source-admission-diagnosis/DIAGNOSIS.md",
+      "source_bytes": 13933,
+      "source_sha256": "d93cd221ddc73ecab9d7171c347fd8e2bb787a33a4ef3cb1fe2d3673cf233876",
+      "public_path": "CP07-SOURCE-ADMISSION-DIAGNOSIS.md",
+      "public_bytes": 13933,
+      "public_sha256": "d93cd221ddc73ecab9d7171c347fd8e2bb787a33a4ef3cb1fe2d3673cf233876",
+      "transformation": "Only task-root and task-home path normalization, if present; original sealed record is retained."
+    },
+    {
+      "source_path": "reviews/c5-source-admission-diagnosis/control-results.json",
+      "source_bytes": 10961,
+      "source_sha256": "af9476d49184d5eba0df9d349abcdb710f766444412f43495817b125e13c20a6",
+      "public_path": "evidence/cp07-diagnosis-controls.json",
+      "public_bytes": 10961,
+      "public_sha256": "af9476d49184d5eba0df9d349abcdb710f766444412f43495817b125e13c20a6",
+      "transformation": "Only task-root and task-home path normalization, if present; original sealed record is retained."
+    },
+    {
+      "source_path": "kit-cold-review/remaining-gate-map/MAP.md",
+      "source_bytes": 9990,
+      "source_sha256": "f59402b08c68764a8f0c9fc301f7d85400ffab312f5f036e4e912d2154cd6782",
+      "public_path": "remaining-gate-map/MAP.md",
+      "public_bytes": 9990,
+      "public_sha256": "f59402b08c68764a8f0c9fc301f7d85400ffab312f5f036e4e912d2154cd6782",
+      "transformation": "Only task-root and task-home path normalization, if present; original sealed record is retained."
+    },
+    {
+      "source_path": "kit-cold-review/remaining-gate-map/DETAILS.md",
+      "source_bytes": 21461,
+      "source_sha256": "d8918aa9cc68bfe4a14da6e0a71bb978c609835e54b24cf08791a3d8b1bc7ca3",
+      "public_path": "remaining-gate-map/DETAILS.md",
+      "public_bytes": 21461,
+      "public_sha256": "d8918aa9cc68bfe4a14da6e0a71bb978c609835e54b24cf08791a3d8b1bc7ca3",
+      "transformation": "Only task-root and task-home path normalization, if present; original sealed record is retained."
+    },
+    {
+      "source_path": "kit-cold-review/remaining-gate-map/source-map.json",
+      "source_bytes": 55886,
+      "source_sha256": "a8a5a9c9bd8fc0f8cdb3320066177d4e76ead62635e48ff638f141ddce6b477a",
+      "public_path": "remaining-gate-map/source-map.json",
+      "public_bytes": 55886,
+      "public_sha256": "a8a5a9c9bd8fc0f8cdb3320066177d4e76ead62635e48ff638f141ddce6b477a",
+      "transformation": "Only task-root and task-home path normalization, if present; original sealed record is retained."
+    },
+    {
+      "source_path": "kit-cold-review/remaining-gate-map/input-inventory.json",
+      "source_bytes": 15278,
+      "source_sha256": "8c9b2b4f1592ba2e02f2d889e4cdab464c24c8e0907f41a105b49f1e13483d83",
+      "public_path": "remaining-gate-map/input-inventory.json",
+      "public_bytes": 15278,
+      "public_sha256": "8c9b2b4f1592ba2e02f2d889e4cdab464c24c8e0907f41a105b49f1e13483d83",
+      "transformation": "Only task-root and task-home path normalization, if present; original sealed record is retained."
+    },
+    {
+      "source_path": "kit-cold-review/remaining-gate-map/review-seal.json",
+      "source_bytes": 4836,
+      "source_sha256": "bc340d386fb872c1a1fcfd2eeed4624a26fd0a18e14176a80427c6ad95ed9fb7",
+      "public_path": "remaining-gate-map/review-seal.json",
+      "public_bytes": 4836,
+      "public_sha256": "bc340d386fb872c1a1fcfd2eeed4624a26fd0a18e14176a80427c6ad95ed9fb7",
+      "transformation": "Only task-root and task-home path normalization, if present; original sealed record is retained."
+    },
+    {
+      "source_path": "kit-cold-review/remaining-gate-map/frontier-update.json",
+      "source_bytes": 2748,
+      "source_sha256": "0583cfdb117953ba96d8d29b3bfd8a745f638f8ddee8e09e224d686c671d924c",
+      "public_path": "remaining-gate-map/frontier-update.json",
+      "public_bytes": 2748,
+      "public_sha256": "0583cfdb117953ba96d8d29b3bfd8a745f638f8ddee8e09e224d686c671d924c",
+      "transformation": "Only task-root and task-home path normalization, if present; original sealed record is retained."
+    },
+    {
+      "source_path": "kit-cold-review/remaining-gate-map/received-obligations.json",
+      "source_bytes": 3342,
+      "source_sha256": "cb1cccab2b6057892cc7d6a85179a1e3b2e6ed2c3ac71a486d743bc81214f0b4",
+      "public_path": "remaining-gate-map/received-obligations.json",
+      "public_bytes": 3342,
+      "public_sha256": "cb1cccab2b6057892cc7d6a85179a1e3b2e6ed2c3ac71a486d743bc81214f0b4",
+      "transformation": "Only task-root and task-home path normalization, if present; original sealed record is retained."
+    }
+  ],
+  "no_test_or_native_execution_credit": true
+}

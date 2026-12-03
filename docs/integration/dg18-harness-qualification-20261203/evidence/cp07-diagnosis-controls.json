@@ -1,0 +1,277 @@
+{
+  "status": "PARTIAL",
+  "diagnosis": "OMITTED_CURRENT_C5_COMPILER_SOURCE_ADMISSION",
+  "baseline": "28fd0cdd16accef996e3d44dcbb3b07ffa2b206d",
+  "product": "4bf69bd5a20fd514fd127a44acd023c9cff251e6",
+  "profile": "FIXED_GENUINE_C5_SHARED_IMAGE_R5_HOSTED_UBUNTU24_SINGLE_COPY_20261105_V1",
+  "revision": "R5_HOSTED_UBUNTU24_ROUTE_REF_BUILDER_SOURCE_20261203_V31",
+  "loader_sha256": "eb10c93b0921db32dd2bd5d9156bed566dbbde0fb470fb698042fa11013da595",
+  "observer_sha256": "9bb723fa4e62c838748aeb3a77525693a715c9c41474f01b580d6d3e60825a97",
+  "selected_members": [
+    {
+      "logical": "scripts/load-work-graph-c5-executor.py",
+      "physical": "scripts/load-work-graph-c5-executor.py",
+      "expected": null,
+      "baseline": {
+        "bytes": 94468,
+        "sha256": "eb10c93b0921db32dd2bd5d9156bed566dbbde0fb470fb698042fa11013da595"
+      },
+      "product": {
+        "bytes": 94468,
+        "sha256": "eb10c93b0921db32dd2bd5d9156bed566dbbde0fb470fb698042fa11013da595"
+      },
+      "same": true
+    },
+    {
+      "logical": "scripts/qualify-work-graph-prefix.py",
+      "physical": "scripts/qualify-work-graph-prefix.py",
+      "expected": "9390df7ae1f02ca467fa6c5696c6df69ed452a99e999616d575c62e1fc19b0a4",
+      "baseline": {
+        "bytes": 54950,
+        "sha256": "9390df7ae1f02ca467fa6c5696c6df69ed452a99e999616d575c62e1fc19b0a4"
+      },
+      "product": {
+        "bytes": 54950,
+        "sha256": "9390df7ae1f02ca467fa6c5696c6df69ed452a99e999616d575c62e1fc19b0a4"
+      },
+      "same": true
+    },
+    {
+      "logical": "scripts/work-graph-c5-inputs.py",
+      "physical": "scripts/work-graph-c5-inputs.py",
+      "expected": "2befafe8c933467bd6dffbe2d4d27b09b4d6e3b52cab3e1ce680ac061a49310a",
+      "baseline": {
+        "bytes": 21275,
+        "sha256": "2befafe8c933467bd6dffbe2d4d27b09b4d6e3b52cab3e1ce680ac061a49310a"
+      },
+      "product": {
+        "bytes": 21275,
+        "sha256": "2befafe8c933467bd6dffbe2d4d27b09b4d6e3b52cab3e1ce680ac061a49310a"
+      },
+      "same": true
+    },
+    {
+      "logical": "scripts/work-graph-c5-provider-inputs.py",
+      "physical": "scripts/work-graph-c5-provider-inputs.py",
+      "expected": "e6cb523c3ce2f59fcdb2a1ed90db75d987ca59456dc423d82aceeeaff01d594f",
+      "baseline": {
+        "bytes": 24898,
+        "sha256": "e6cb523c3ce2f59fcdb2a1ed90db75d987ca59456dc423d82aceeeaff01d594f"
+      },
+      "product": {
+        "bytes": 24898,
+        "sha256": "e6cb523c3ce2f59fcdb2a1ed90db75d987ca59456dc423d82aceeeaff01d594f"
+      },
+      "same": true
+    },
+    {
+      "logical": "scripts/repro-event-capture.py",
+      "physical": "scripts/repro-event-capture.py",
+      "expected": "e1e40d28121f648ab1742ecc169d70e4a1f54054419225a12a696d3ac14f0d08",
+      "baseline": {
+        "bytes": 87416,
+        "sha256": "e1e40d28121f648ab1742ecc169d70e4a1f54054419225a12a696d3ac14f0d08"
+      },
+      "product": {
+        "bytes": 87416,
+        "sha256": "e1e40d28121f648ab1742ecc169d70e4a1f54054419225a12a696d3ac14f0d08"
+      },
+      "same": true
+    },
+    {
+      "logical": "scripts/work-graph-completion.py",
+      "physical": "scripts/work-graph-completion.py",
+      "expected": "76ca102835bc6e766556e4241822d80d5aa5b5b2a18195feb6631edefdd80038",
+      "baseline": {
+        "bytes": 31121,
+        "sha256": "76ca102835bc6e766556e4241822d80d5aa5b5b2a18195feb6631edefdd80038"
+      },
+      "product": {
+        "bytes": 31121,
+        "sha256": "76ca102835bc6e766556e4241822d80d5aa5b5b2a18195feb6631edefdd80038"
+      },
+      "same": true
+    },
+    {
+      "logical": "skills/implementaudit/scripts/compile-work-graph.py",
+      "physical": "skills/implementaudit/scripts/compile-work-graph.py",
+      "expected": "4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265",
+      "baseline": {
+        "bytes": 261675,
+        "sha256": "4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265"
+      },
+      "product": {
+        "bytes": 261835,
+        "sha256": "ece3ee8ba6f6c40ced9dd46f100fed9850d28507f55829c5c50c032fe14275a2"
+      },
+      "same": false
+    },
+    {
+      "logical": "scripts/qualify-work-graph-verifier.py",
+      "physical": "scripts/qualify-work-graph-verifier.py",
+      "expected": "b5a3fb17b1be72ead4168d965403d93a1127c2367a7c54876cc89bebe6c760e0",
+      "baseline": {
+        "bytes": 279440,
+        "sha256": "b5a3fb17b1be72ead4168d965403d93a1127c2367a7c54876cc89bebe6c760e0"
+      },
+      "product": {
+        "bytes": 279440,
+        "sha256": "b5a3fb17b1be72ead4168d965403d93a1127c2367a7c54876cc89bebe6c760e0"
+      },
+      "same": true
+    },
+    {
+      "logical": "scripts/work-graph-c5-live-gate.py",
+      "physical": "scripts/work-graph-c5-live-gate.py",
+      "expected": "b252d0c1ac55e64caa9d8ed8b45402e0e8a6854227e4681b7ffe612eb5c7c3d5",
+      "baseline": {
+        "bytes": 40531,
+        "sha256": "b252d0c1ac55e64caa9d8ed8b45402e0e8a6854227e4681b7ffe612eb5c7c3d5"
+      },
+      "product": {
+        "bytes": 40531,
+        "sha256": "b252d0c1ac55e64caa9d8ed8b45402e0e8a6854227e4681b7ffe612eb5c7c3d5"
+      },
+      "same": true
+    },
+    {
+      "logical": "scripts/work-graph-c5-executor.py",
+      "physical": "test-support/r5-hosted-acl-namespace-source/work-graph-c5-executor.py",
+      "expected": "7fa9c0f0641b587cde4472bcf084d3cde5b63c16fc131d8f7d6a3e1648c6d182",
+      "baseline": {
+        "bytes": 109268,
+        "sha256": "7fa9c0f0641b587cde4472bcf084d3cde5b63c16fc131d8f7d6a3e1648c6d182"
+      },
+      "product": {
+        "bytes": 109268,
+        "sha256": "7fa9c0f0641b587cde4472bcf084d3cde5b63c16fc131d8f7d6a3e1648c6d182"
+      },
+      "same": true
+    },
+    {
+      "logical": "scripts/verify-package.sh",
+      "physical": "scripts/verify-package.sh",
+      "expected": "ea132140d64d2714f5a54356c4b79cd05dd2b32017c38cd2307115adc7ec6978",
+      "baseline": {
+        "bytes": 44184,
+        "sha256": "ea132140d64d2714f5a54356c4b79cd05dd2b32017c38cd2307115adc7ec6978"
+      },
+      "product": {
+        "bytes": 44184,
+        "sha256": "ea132140d64d2714f5a54356c4b79cd05dd2b32017c38cd2307115adc7ec6978"
+      },
+      "same": true
+    },
+    {
+      "logical": "scripts/qualify-work-graph-finite-leaf.py",
+      "physical": "scripts/qualify-work-graph-finite-leaf.py",
+      "expected": "f5a1d7559686bff9cb0ffe706051b99a24f2de1d0cf873e1f774456773645305",
+      "baseline": {
+        "bytes": 290144,
+        "sha256": "f5a1d7559686bff9cb0ffe706051b99a24f2de1d0cf873e1f774456773645305"
+      },
+      "product": {
+        "bytes": 290144,
+        "sha256": "f5a1d7559686bff9cb0ffe706051b99a24f2de1d0cf873e1f774456773645305"
+      },
+      "same": true
+    },
+    {
+      "logical": "fixtures/work-graph-c5-inputs/package-r5-hosted-single-copy-image23-python312.json",
+      "physical": "fixtures/work-graph-c5-inputs/package-r5-hosted-single-copy-image23-python312.json",
+      "expected": "76c3dd9b867ec273d67b43c0e5b5de48dec21a0a8ba9dc8758f1e9978fbe568f",
+      "baseline": {
+        "bytes": 9783,
+        "sha256": "76c3dd9b867ec273d67b43c0e5b5de48dec21a0a8ba9dc8758f1e9978fbe568f"
+      },
+      "product": {
+        "bytes": 9783,
+        "sha256": "76c3dd9b867ec273d67b43c0e5b5de48dec21a0a8ba9dc8758f1e9978fbe568f"
+      },
+      "same": true
+    },
+    {
+      "logical": "fixtures/work-graph-c5-inputs/execution-r5-hosted-ubuntu24-route-ref-python312.json",
+      "physical": "fixtures/work-graph-c5-inputs/execution-r5-hosted-ubuntu24-route-ref-python312.json",
+      "expected": "2182be9176336b1a0dbd57436d1a2b78d612575234a262497b1d6a110750df09",
+      "baseline": {
+        "bytes": 8282,
+        "sha256": "2182be9176336b1a0dbd57436d1a2b78d612575234a262497b1d6a110750df09"
+      },
+      "product": {
+        "bytes": 8282,
+        "sha256": "2182be9176336b1a0dbd57436d1a2b78d612575234a262497b1d6a110750df09"
+      },
+      "same": true
+    },
+    {
+      "logical": "fixtures/work-graph-c5-inputs/genuine-r5-hosted-ubuntu24-route-ref-execution-profile.json",
+      "physical": "fixtures/work-graph-c5-inputs/genuine-r5-hosted-ubuntu24-route-ref-execution-profile.json",
+      "expected": "8b64f57e41dbcb0f506f0a0cc764eee46db96b5c734f6fa2e1d00f4c504c1d1e",
+      "baseline": {
+        "bytes": 9718,
+        "sha256": "8b64f57e41dbcb0f506f0a0cc764eee46db96b5c734f6fa2e1d00f4c504c1d1e"
+      },
+      "product": {
+        "bytes": 9718,
+        "sha256": "8b64f57e41dbcb0f506f0a0cc764eee46db96b5c734f6fa2e1d00f4c504c1d1e"
+      },
+      "same": true
+    }
+  ],
+  "constructor_controls": [
+    {
+      "case": "baseline",
+      "phase": "exact_source_constructor_only",
+      "compiler_sha256": "4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265",
+      "expected_compiler_sha256": "4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265",
+      "result": "SOURCE_CONSTRUCTOR_ACCEPTED",
+      "captured_members": 15,
+      "descriptor_count_restored": true
+    },
+    {
+      "case": "product",
+      "phase": "exact_source_constructor_only",
+      "compiler_sha256": "ece3ee8ba6f6c40ced9dd46f100fed9850d28507f55829c5c50c032fe14275a2",
+      "expected_compiler_sha256": "4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265",
+      "result": "REFUSED",
+      "exception_type": "ValueError",
+      "reason": "Unsupported fixed C5 execution member: skills/implementaudit/scripts/compile-work-graph.py",
+      "descriptor_count_restored": true
+    },
+    {
+      "case": "product_with_baseline_compiler_only",
+      "phase": "exact_source_constructor_only",
+      "compiler_sha256": "4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265",
+      "expected_compiler_sha256": "4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265",
+      "result": "SOURCE_CONSTRUCTOR_ACCEPTED",
+      "captured_members": 15,
+      "descriptor_count_restored": true
+    },
+    {
+      "case": "baseline_one_byte_compiler_drift",
+      "phase": "exact_source_constructor_only",
+      "compiler_sha256": "f551b9f445763d20219953993dd5d9efc4a1b8a107d6ba0e56108e26009d77b8",
+      "expected_compiler_sha256": "4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265",
+      "result": "REFUSED",
+      "exception_type": "ValueError",
+      "reason": "Unsupported fixed C5 execution member: skills/implementaudit/scripts/compile-work-graph.py",
+      "descriptor_count_restored": true
+    }
+  ],
+  "hosted_source_receiver_control": {
+    "result": "REFUSED",
+    "reason": "Unsupported fixed C5 execution member: skills/implementaudit/scripts/compile-work-graph.py",
+    "phase": "current_owner_receiving"
+  },
+  "wrong_profile_control": {
+    "result": "REFUSED",
+    "reason": "Route reference requires the fixed R5 hosted source profile"
+  },
+  "product_source_modified": false,
+  "source_pin_or_guard_modified_in_controls": false,
+  "engine_load_called_by_reviewer": false,
+  "native_or_provider_started": false,
+  "qualification_workload_started": false,
+  "counterfactual_is_diagnostic_only_not_a_proposed_rollback": true
+}

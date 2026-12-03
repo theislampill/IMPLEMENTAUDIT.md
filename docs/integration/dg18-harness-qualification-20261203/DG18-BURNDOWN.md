@@ -10,24 +10,26 @@ Historical numbered 1–4 and 6–14 and additional item 3 retain the scope reco
 
 No fresh inference is authorized in this environment. The original small subject cannot meet the 32,768-byte reduction minimum. Two natural compactions already observed on that subject do not establish rotation of another subject. The native rows include subject eligibility, protected custody and independent receiving dependencies as well as inference.
 
-## Current reconciled census — R8
+## Current reconciled census — R9
 
-Published draft: [PR #329](https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/329). Last publication receipt included here: C3 `b7663f84b10003aac228d6fa6de900e2f131edc9`, tree `dde96c9578aa0a5fcfcbb819f993e3fbf9de6ae0`. The tested product remains `4bf69bd5a20fd514fd127a44acd023c9cff251e6`, tree `e56a0bad4a79aef5700285083494f158eacbea76`. The next record checkpoint gets its own remote readback; it is not a new product package identity.
+Published draft: [PR #329](https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/329). Last included verified publication: C4 `bfc9b0bac3f35349e536c2bf6bb46d9a9222a8d2`, tree `cec6fe7ba322e077772fa73fb58cbd907ec532d1`. Product checkpoint remains `4bf69bd5a20fd514fd127a44acd023c9cff251e6`, tree `e56a0bad4a79aef5700285083494f158eacbea76`, with a newly discovered current C5 admission gap under diagnosis.
 
-**40 total, 24 scoped closures, 16 outstanding.** [R8 scope review](R8-SCOPE-REVIEW.md) supports fourteen additional engineering/instruction-artifact closures. Actual native setup and execution remain prepared or blocked at their original scopes. Full registered qualification remains incomplete: registry r4 terminated exit 128 because the task filesystem filled during fixture checkout. [Terminal evidence](evidence/registry-r4-task-capacity.json) preserves that result.
+**41 total, 22 scoped closures, 19 outstanding.** R9 adds CP07 and reopens IR01/DP01 for the necessary current-source repair and receiving boundary. R8's historical fourteen scoped closures remain recorded below. Existing hosted CI is adverse evidence, not a full PASS: it rejects trailing whitespace in the public CP06 original-RED derivative and also records an internally failed current C5 prerequisite step that has `continue-on-error`. The latter selects an old compiler digest against the new current compiler.
 
-| Workstream | Outstanding | Closed in R8 | Current state | Next executable action |
+| Workstream | Outstanding | Closed in R9 | Current state | Next executable action |
 |---|---:|---:|---|---|
-| Harness capability | 0 | 6 | Qualified at declared controlled-harness scopes | Carry exact version and evidence limits into receiving |
-| Context-health producer | 4 | 2 | Partial constructed qualification; authentic calibration open | Complete current candidate gates and preserve custody diagnosis |
-| Rotation integration | 4 | 2 | OR/payoff semantics and retained owner boundary received | Complete affected transaction qualification |
-| Deterministic qualification | 0 | 0 | Amended declared fixture controls received | Preserve original RED and exact preimages |
-| Cold receiving | 1 | 0 | Constructed receiving complete; authentic successor absent | Receive eventual same-subject successor independently |
-| Native qualification preparation | 3 | 2 | Conditional directions received; actual run not executed | Admit real subject before consuming inference |
-| Independent review | 2 | 1 | Source/kit scopes reviewed; final host and owner decisions open | Receive remaining terminal gates and exact-F disposition |
-| Draft publication and receiving | 2 | 1 | Identity/patch inventory received; final handback incomplete | Publish checkpoint and finish applicable candidate qualification |
+| Harness capability | 0 | 0 | Declared controlled-harness scopes unchanged | Preserve exact version and evidence limits |
+| Context-health producer | 5 | 0 | New CP07 current C5 dependency diagnosed | Establish original RED and smallest closed-tuple repair |
+| Rotation integration | 4 | 0 | Existing full qualification active | Receive exact transaction/reader matrices |
+| Deterministic qualification | 0 | 0 | Amended fixture scopes unchanged | Preserve exact preimages and outcomes |
+| Cold receiving | 1 | 0 | Authentic successor unavailable | Keep same-subject receiving prerequisite |
+| Native qualification preparation | 3 | 0 | Conditional instructions reviewed | Admit real subject before inference |
+| Independent review | 3 | 0 | IR01 reopened for affected repair | Review immutable successor source |
+| Draft publication and receiving | 3 | 0 | DP01 reopened; public RED whitespace defect | Preserve raw RED, fix derivative and update inventory |
 
-R0 below is the original intake census. Historical rows and event reports retain their original status. `burndown.json` and this section own the current reporting projection; neither changes the governing runtime registry.
+The task disk blocker was repaired after independent clean-clone inspection and evidence-preservation checks; the affected official reproducibility test passed. The required full registry on product4bf is still running and cannot supply a verdict yet. No native, Windows, final-F or acceptance obligation closes.
+
+Historical reports retain their original scope. `burndown.json` and this section own the current reporting projection; neither changes the governing runtime registry.
 
 ## Initial receiving checkpoint — R0
 
@@ -140,3 +142,13 @@ NP01/NP05 close reviewed instructions only: actual native setup and execution re
 The canonical-r1 task deadline expired after 66 transaction tests passed while the reader bank remained active. Registry-r3 was interrupted after discovering a retained untracked fixture. Its task driver now refuses any dirty candidate before launch. Registry-r4 started clean and terminated with task disk exhaustion during fixture checkout; none is a full gate PASS. These are new adverse execution records within existing obligations, not hidden closures or a new product defect. Existing package, source and harness reviews remain at their exact unchanged scopes.
 
 **Candidate:** assigned branch; tested product `4bf69bd5a20fd514fd127a44acd023c9cff251e6`; latest included published record head `b7663f84b10003aac228d6fa6de900e2f131edc9`. **Claude inference dependency:** NP03 missing genuine natural same-subject events, and conditionally CP05 missing authentic observation evidence. Subject admission, rotation mechanics, independent receiving and C02/acceptance authority are separate dependencies. **Coordination:** principal source and protected runtime untouched; exact twelve-file patch stays separable. **Next action:** publish C4 with remote readback, reclaim only verified reproducible task-owned checkout copies, then run affected qualification and the required full gate.
+
+## R9 — hosted evidence exposes additional admission work
+
+Previous outstanding **16**, new **1** (CP07), reopened **2** (IR01 and DP01), qualified closures **0**, remaining **19**. Total population rises from40 to41. The original source review and complete twelve-file inventory remain historical evidence; the affected successor requires its own exact review and expanded owner inventory.
+
+Existing hosted runs for product4bf, C3 and C4 all stopped at whitespace validation before package verification. Their generated merge commits have the exact respective product/record trees, as independently checked. A separate non-blocking prerequisite step also failed: unchanged fixed-C5 loader V31 selects compiler digest `4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265`, but the additive DG18 current compiler is `ece3ee8ba6f6c40ced9dd46f100fed9850d28507f55829c5c50c032fe14275a2`. Its accepted historical tuple must not be silently repinned. The source-cause lane is determining the smallest warranted current successor through the existing owner.
+
+The whitespace failure is one trailing space in `evidence/cp06-original-red.log`. That published file is already a path-normalized derivative. Its original raw source, historical public blob and original adverse outcome will be retained; only an explicitly recorded current publication derivative may be normalized. This correction does not consume a new DG18 obligation or change the clock counterexample.
+
+**Candidate:** assigned branch at C4 `bfc9b0bac3f35349e536c2bf6bb46d9a9222a8d2`; product4bf unchanged pending repair. **Claude inference dependency:** unchanged. **Coordination:** principal remote again read back as28fd0cdd; current C5 loader/setup source owners are a newly identified integration dependency. **Next action:** preserve and correct the public derivative, independently diagnose/repair current source admission, and qualify only affected successor premises before another complete gate is claimed.

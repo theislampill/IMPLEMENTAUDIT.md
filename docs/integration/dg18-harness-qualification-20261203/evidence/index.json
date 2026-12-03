@@ -6,9 +6,15 @@
       "scope": "CONSTRUCTED_RECEIVER",
       "source_bytes": 2391,
       "source_sha256": "55de7635e30e1670ff9527034aabe35a3271df99204c1f9fc20ef8d7a5427347",
-      "public_bytes": 2359,
-      "public_sha256": "742e180e4fada1f6f85bcb2aae369ac0a247f99341189d32f7b192ac6a56d257",
-      "transformation": "Only task-root path replaced with <isolated-task>/; raw artifact retained privately"
+      "public_bytes": 2358,
+      "public_sha256": "db2d2bf8207f358ebc4a3e6fd1a0927254bc84c1969681321fabd62ac7259373",
+      "transformation": "Task-root path replaced with <isolated-task>/; one terminal U+0020 on progress line 1 removed for repository whitespace compatibility. Original raw capture and original public derivative retained with exact digests; failure text and outcome unchanged.",
+      "previous_public_derivative": {
+        "bytes": 2359,
+        "sha256": "742e180e4fada1f6f85bcb2aae369ac0a247f99341189d32f7b192ac6a56d257",
+        "git_blob": "4833eb34f5d5af465d384b147130e5f498f5e978",
+        "published_at": "4bf69bd5a20fd514fd127a44acd023c9cff251e6"
+      }
     },
     {
       "path": "cp06-green.log",

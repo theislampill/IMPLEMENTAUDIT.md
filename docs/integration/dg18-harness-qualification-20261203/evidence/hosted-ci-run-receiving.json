@@ -1,0 +1,1363 @@
+{
+  "authority": "NONE",
+  "fixed_source_explanation": {
+    "classification": "STATIC_IDENTITY_EXPLANATION_NOT_EXECUTOR_REPLAY",
+    "compiler_actual_sha256": "ece3ee8ba6f6c40ced9dd46f100fed9850d28507f55829c5c50c032fe14275a2",
+    "compiler_expected_equals_base": true,
+    "compiler_expected_sha256": "4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265",
+    "compiler_mode_base_and_product": [
+      "100755",
+      "100755"
+    ],
+    "fixed_pin_assignment": "R5_F_CURRENT_PINS=types.MappingProxyType({\n    **R5_IMAGE23_ACL_NAMESPACE_RUNTIME_PINS,\n    COMPILER:'4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265',\n    COMPLETION:'76ca102835bc6e766556e4241822d80d5aa5b5b2a18195feb6631edefdd80038',\n})",
+    "no_source_modules_executed": true,
+    "route_assignment": "R5_ROUTE_REF_PINS=types.MappingProxyType({\n    **{name:pin for name,pin in R5_F_CURRENT_PINS.items()\n       if name not in (R5_IMAGE23_RUNTIME_BASE_SELECTION,R5_IMAGE23_RUNTIME_EXECUTION_SELECTION)},\n    R5_ROUTE_REF_BASE_SELECTION:'2182be9176336b1a0dbd57436d1a2b78d612575234a262497b1d6a110750df09',\n    R5_ROUTE_REF_EXECUTION_SELECTION:'8b64f57e41dbcb0f506f0a0cc764eee46db96b5c734f6fa2e1d00f4c504c1d1e',\n})",
+    "selected_loader_sha256": "eb10c93b0921db32dd2bd5d9156bed566dbbde0fb470fb698042fa11013da595",
+    "unchanged_loader_blob_from_base": true
+  },
+  "limits": [
+    "Ubuntu24 only",
+    "Generated PR merge commits, not exact head commit execution",
+    "All package qualification steps skipped after whitespace failure",
+    "C5 receive step internally failed despite displayed continue-on-error success",
+    "No native model, authentic context, Windows, final-F or acceptance credit",
+    "No CI dispatch/rerun/cancel or repository mutation"
+  ],
+  "local_registry_r5": "RUNNING_AT_ASSIGNMENT_NO_RESULT_INFERRED",
+  "qualification_disposition": "NO_COMPLETED_PACKAGE_QUALIFICATION",
+  "runs": [
+    {
+      "actual_checkout_commit": "5ce2b21a143df7a75e50bf4481ac020037cd53aa",
+      "actual_checkout_parents": [
+        "28fd0cdd16accef996e3d44dcbb3b07ffa2b206d",
+        "4bf69bd5a20fd514fd127a44acd023c9cff251e6"
+      ],
+      "actual_checkout_tree": "e56a0bad4a79aef5700285083494f158eacbea76",
+      "bounded_secret_pattern_scan": {
+        "anthropic_api_key": 0,
+        "github_fine_grained_token": 0,
+        "github_personal_token": 0,
+        "private_key_header": 0
+      },
+      "checkout_tree_equals_head_tree": true,
+      "decoded_log_identity": {
+        "bytes": 34698,
+        "sha256": "b56548947dd1f03ac38eaf058a27ad2f47abf620882fd75fef015a5d56d2aaf7"
+      },
+      "equivalent_first_parent_delta_check": {
+        "command": [
+          "git",
+          "diff",
+          "--check",
+          "28fd0cdd16accef996e3d44dcbb3b07ffa2b206d",
+          "4bf69bd5a20fd514fd127a44acd023c9cff251e6"
+        ],
+        "exit_code": 2,
+        "stderr": "",
+        "stdout": "docs/integration/dg18-harness-qualification-20261203/evidence/cp06-original-red.log:1: trailing whitespace.\n+test_current_revision_checks_window_wall_receipt_without_refreshing_history (__main__.PortablePreparationShapeControls.test_current_revision_checks_window_wall_receipt_without_refreshing_history) ... \n"
+      },
+      "errors": [
+        {
+          "line": 239,
+          "text": "2026-12-03T18:42:31.4607692Z ValueError: Unsupported fixed C5 execution member: skills/implementaudit/scripts/compile-work-graph.py"
+        },
+        {
+          "line": 240,
+          "text": "2026-12-03T18:42:31.4686344Z ##[error]Process completed with exit code 1."
+        },
+        {
+          "line": 347,
+          "text": "2026-12-03T18:42:46.2995410Z docs/integration/dg18-harness-qualification-20261203/evidence/cp06-original-red.log:1: trailing whitespace."
+        },
+        {
+          "line": 349,
+          "text": "2026-12-03T18:42:46.3005906Z ##[error]Process completed with exit code 2."
+        }
+      ],
+      "event": "pull_request",
+      "head_commit": "4bf69bd5a20fd514fd127a44acd023c9cff251e6",
+      "job_completed_at": "2026-12-03T18:42:49Z",
+      "job_conclusion": "failure",
+      "job_id": 144504735987,
+      "job_started_at": "2026-12-03T18:42:21Z",
+      "job_status": "completed",
+      "job_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/actions/runs/47176789586/job/144504735987",
+      "masked_credential_values_observed": true,
+      "pr_relation_head_at_receiving": [
+        "bfc9b0bac3f35349e536c2bf6bb46d9a9222a8d2"
+      ],
+      "run_attempt": 1,
+      "run_conclusion": "failure",
+      "run_created_at": "2026-12-03T18:42:17Z",
+      "run_id": 47176789586,
+      "run_number": 749,
+      "run_status": "completed",
+      "run_updated_at": "2026-12-03T18:42:50Z",
+      "run_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/actions/runs/47176789586",
+      "runner_labels": [
+        "ubuntu-24.04"
+      ],
+      "setup_records": [
+        {
+          "line": 214,
+          "record": {
+            "launcher": {
+              "bytes": 72160,
+              "closing": [
+                2049,
+                4919,
+                33261,
+                1,
+                72160,
+                1796323350855888336,
+                1796323350855888336,
+                0,
+                0
+              ],
+              "exclusive_creation": true,
+              "mode": "0755",
+              "opening": [
+                2049,
+                4919,
+                33261,
+                1,
+                72160,
+                1796323350855888336,
+                1796323350855888336,
+                0,
+                0
+              ],
+              "sha256": "52231e1caf55bcbc667b269f49c63599a6f7db4767ae6a039580d0ff853db712"
+            },
+            "package": {
+              "bytes": 50178,
+              "path": "test-support/vendor/bubblewrap/bubblewrap_0.9.0-1ubuntu0.1_amd64.deb",
+              "sha256": "1b506492bd9c7fd0cdb4f02ac822f1d3e336b0aead5113c1239baf8db5db562a"
+            },
+            "scope": "LINUX_LAUNCHER_PROVISION_ONLY_NO_C5_OR_NATIVE_ACCEPTANCE",
+            "target": "/usr/bin/bwrap"
+          }
+        },
+        {
+          "line": 216,
+          "record": {
+            "argument_sha256": "202b2d3ebfb664398f158f302c22256000d200c24feceecbe1f3712dcd3c18f5",
+            "arguments": [
+              "--unshare-all",
+              "--unshare-user",
+              "--die-with-parent",
+              "--new-session",
+              "--clearenv",
+              "--cap-drop",
+              "ALL",
+              "--perms",
+              "0755",
+              "--dir",
+              "/proc",
+              "--perms",
+              "0755",
+              "--dir",
+              "/dev",
+              "--proc",
+              "/proc",
+              "--remount-ro",
+              "/proc",
+              "--symlink",
+              "/proc/self/fd",
+              "/dev/fd",
+              "--dev-bind",
+              "/dev/null",
+              "/dev/null",
+              "--remount-ro",
+              "/",
+              "--chdir",
+              "/",
+              "--seccomp",
+              "4"
+            ],
+            "argv": [
+              "/usr/bin/bwrap",
+              "--args",
+              "5",
+              "/__c5_proc_setup_intentionally_absent_target__"
+            ],
+            "authority": "NONE",
+            "classification": "SETUP_REACHED_ABSENT_TARGET",
+            "complete_custody": true,
+            "cwd": "/",
+            "descriptor_restoration": true,
+            "elapsed_seconds": 0.024546657000001915,
+            "environment": {
+              "LANG": "C",
+              "LC_ALL": "C",
+              "PATH": "/usr/bin:/bin",
+              "TZ": "UTC"
+            },
+            "eof": {
+              "stderr": true,
+              "stdout": true
+            },
+            "exit_code": 1,
+            "launcher": {
+              "bytes": 72160,
+              "closing": [
+                2049,
+                4919,
+                33261,
+                1,
+                72160,
+                1796323350855888336,
+                1796323350855888336,
+                0,
+                0
+              ],
+              "current": true,
+              "opening": [
+                2049,
+                4919,
+                33261,
+                1,
+                72160,
+                1796323350855888336,
+                1796323350855888336,
+                0,
+                0
+              ],
+              "sha256": "52231e1caf55bcbc667b269f49c63599a6f7db4767ae6a039580d0ff853db712"
+            },
+            "native_admission": false,
+            "original19_started": false,
+            "overflow": false,
+            "owned_group_absent": true,
+            "parent_closing": {
+              "namespaces": {
+                "mnt": "mnt:[4026531832]",
+                "net": "net:[4026531833]",
+                "pid": "pid:[4026531836]",
+                "user": "user:[4026531837]"
+              },
+              "pgid": 2082,
+              "pid": 2380,
+              "ppid": 2379,
+              "sid": 2082,
+              "status": {
+                "CapAmb": "0000000000000000",
+                "CapBnd": "000001ffffffffff",
+                "CapEff": "000001ffffffffff",
+                "CapInh": "0000000000000000",
+                "CapPrm": "000001ffffffffff",
+                "Gid": "0\t0\t0\t0",
+                "NSpid": "2380",
+                "NStgid": "2380",
+                "NoNewPrivs": "0",
+                "Seccomp": "0",
+                "Seccomp_filters": "0",
+                "Uid": "0\t0\t0\t0"
+              }
+            },
+            "parent_opening": {
+              "namespaces": {
+                "mnt": "mnt:[4026531832]",
+                "net": "net:[4026531833]",
+                "pid": "pid:[4026531836]",
+                "user": "user:[4026531837]"
+              },
+              "pgid": 2082,
+              "pid": 2380,
+              "ppid": 2379,
+              "sid": 2082,
+              "status": {
+                "CapAmb": "0000000000000000",
+                "CapBnd": "000001ffffffffff",
+                "CapEff": "000001ffffffffff",
+                "CapInh": "0000000000000000",
+                "CapPrm": "000001ffffffffff",
+                "Gid": "0\t0\t0\t0",
+                "NSpid": "2380",
+                "NStgid": "2380",
+                "NoNewPrivs": "0",
+                "Seccomp": "0",
+                "Seccomp_filters": "0",
+                "Uid": "0\t0\t0\t0"
+              }
+            },
+            "pidfd_kill": false,
+            "provider_acquired": false,
+            "raw_wait_status": 256,
+            "rusage": {
+              "maxrss_kib": 21160,
+              "system_seconds": 0.00216,
+              "user_seconds": 0.0
+            },
+            "schema": "dg16.ordinary-setup-capability.v1",
+            "seccomp_sha256": "df124088b9f6eabc9d06654bae67a6b8a09706936ccab78d358d0165a98fe4da",
+            "stderr": "bwrap: execvp /__c5_proc_setup_intentionally_absent_target__: No such file or directory\n",
+            "stdout": "",
+            "stream_bytes": {
+              "stderr": 88,
+              "stdout": 0
+            },
+            "timed_out": false,
+            "wait4_reaped": true
+          }
+        },
+        {
+          "line": 222,
+          "record": {
+            "compiled_profiles": {
+              "implementaudit-c5-bwrap-v1": "c7e6cf7fed403be06e8714dc9cde0ad2c8091d9b5f2808f24d409b880b9d9ff9",
+              "implementaudit-c5-unpriv-bwrap-v1": "363a0c89250d404cf6f18b30f30a3d9fb7879754f9bb89520b8659098e327ed3"
+            },
+            "global_state_unchanged": true,
+            "loaded": {
+              "implementaudit-c5-bwrap-v1": {
+                "attach": "<unknown>",
+                "mode": "enforce",
+                "sha256": "c7e6cf7fed403be06e8714dc9cde0ad2c8091d9b5f2808f24d409b880b9d9ff9"
+              },
+              "implementaudit-c5-unpriv-bwrap-v1": {
+                "attach": "implementaudit-c5-unpriv-bwrap-v1",
+                "mode": "enforce",
+                "sha256": "363a0c89250d404cf6f18b30f30a3d9fb7879754f9bb89520b8659098e327ed3"
+              }
+            },
+            "opaque_proofs_sha256": "7e157fba5bef6f6157608a0e461475f41bab391d285b518baf7086f1773bd55a",
+            "parser": {
+              "exit_code": 0,
+              "stderr": "",
+              "stdout": ""
+            },
+            "profile_sha256": "b3f303f76b8f2c097f92ca5e41b6e0126cd34a10df1d5d0e67b9e86e92e322af",
+            "receipt": "/run/implementaudit-c5-bwrap-v1.json",
+            "resolved_opaque_count": 100,
+            "scope": "EPHEMERAL_CI_BWRAP_POLICY_ONLY_NO_NATIVE_ACCEPTANCE"
+          }
+        },
+        {
+          "line": 354,
+          "record": {
+            "kernel_policy_unloaded": false,
+            "loaded": {
+              "implementaudit-c5-bwrap-v1": {
+                "attach": "<unknown>",
+                "mode": "enforce",
+                "sha256": "c7e6cf7fed403be06e8714dc9cde0ad2c8091d9b5f2808f24d409b880b9d9ff9"
+              },
+              "implementaudit-c5-unpriv-bwrap-v1": {
+                "attach": "implementaudit-c5-unpriv-bwrap-v1",
+                "mode": "enforce",
+                "sha256": "363a0c89250d404cf6f18b30f30a3d9fb7879754f9bb89520b8659098e327ed3"
+              }
+            },
+            "observation_limit": "SNAPSHOT_ONLY_NOT_LAUNCH_EXCLUSION",
+            "profile_sha256": "b3f303f76b8f2c097f92ca5e41b6e0126cd34a10df1d5d0e67b9e86e92e322af",
+            "receipt_unlinked": false,
+            "retained_until": "EPHEMERAL_VM_DISPOSAL",
+            "scope": "EPHEMERAL_CI_BWRAP_POLICY_OBSERVATION_ONLY",
+            "status": "ACTIVE_POLICY_AND_RECEIPT_RETAINED"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "completed_at": "2026-12-03T18:42:23Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "started_at": "2026-12-03T18:42:22Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-03T18:42:30Z",
+          "conclusion": "success",
+          "name": "Check out repository",
+          "number": 2,
+          "started_at": "2026-12-03T18:42:23Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-03T18:42:30Z",
+          "conclusion": "success",
+          "name": "Observe the C5 setup prerequisite",
+          "number": 3,
+          "started_at": "2026-12-03T18:42:30Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-03T18:42:31Z",
+          "conclusion": "success",
+          "name": "Provision the scoped hosted bwrap AppArmor prerequisite",
+          "number": 4,
+          "started_at": "2026-12-03T18:42:30Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-03T18:42:31Z",
+          "conclusion": "success",
+          "name": "Receive the C5 current input prerequisites",
+          "number": 5,
+          "started_at": "2026-12-03T18:42:31Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-03T18:42:32Z",
+          "conclusion": "success",
+          "name": "Observe the ordinary continuity transport prerequisite",
+          "number": 6,
+          "started_at": "2026-12-03T18:42:31Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-03T18:42:46Z",
+          "conclusion": "success",
+          "name": "Install validation dependencies",
+          "number": 7,
+          "started_at": "2026-12-03T18:42:32Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-03T18:42:46Z",
+          "conclusion": "failure",
+          "name": "Validate whitespace",
+          "number": 8,
+          "started_at": "2026-12-03T18:42:46Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-03T18:42:46Z",
+          "conclusion": "skipped",
+          "name": "Validate package-owner JSON",
+          "number": 9,
+          "started_at": "2026-12-03T18:42:46Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-03T18:42:46Z",
+          "conclusion": "skipped",
+          "name": "Verify package contract",
+          "number": 10,
+          "started_at": "2026-12-03T18:42:46Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-03T18:42:46Z",
+          "conclusion": "success",
+          "name": "Observe retained job-owned bwrap AppArmor prerequisite",
+          "number": 11,
+          "started_at": "2026-12-03T18:42:46Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-03T18:42:46Z",
+          "conclusion": "success",
+          "name": "Post Check out repository",
+          "number": 22,
+          "started_at": "2026-12-03T18:42:46Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-03T18:42:46Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 23,
+          "started_at": "2026-12-03T18:42:46Z",
+          "status": "completed"
+        }
+      ],
+      "subject": "product",
+      "tool_receipt_identity": {
+        "bytes": 54662,
+        "sha256": "ed9ea5b0399d021d0ccaa1d34dfd728282002eb8e74ac47569c4bd965bef2413"
+      }
+    },
+    {
+      "actual_checkout_commit": "3064a30c614b7555d4329d6663962441cf2c0d4c",
+      "actual_checkout_parents": [
+        "28fd0cdd16accef996e3d44dcbb3b07ffa2b206d",
+        "b7663f84b10003aac228d6fa6de900e2f131edc9"
+      ],
+      "actual_checkout_tree": "dde96c9578aa0a5fcfcbb819f993e3fbf9de6ae0",
+      "bounded_secret_pattern_scan": {
+        "anthropic_api_key": 0,
+        "github_fine_grained_token": 0,
+        "github_personal_token": 0,
+        "private_key_header": 0
+      },
+      "checkout_tree_equals_head_tree": true,
+      "decoded_log_identity": {
+        "bytes": 34326,
+        "sha256": "9b42fb54f898d684df77f9439a7294501f176feab16242478aa26f3c20042a97"
+      },
+      "equivalent_first_parent_delta_check": {
+        "command": [
+          "git",
+          "diff",
+          "--check",
+          "28fd0cdd16accef996e3d44dcbb3b07ffa2b206d",
+          "b7663f84b10003aac228d6fa6de900e2f131edc9"
+        ],
+        "exit_code": 2,
+        "stderr": "",
+        "stdout": "docs/integration/dg18-harness-qualification-20261203/evidence/cp06-original-red.log:1: trailing whitespace.\n+test_current_revision_checks_window_wall_receipt_without_refreshing_history (__main__.PortablePreparationShapeControls.test_current_revision_checks_window_wall_receipt_without_refreshing_history) ... \n"
+      },
+      "errors": [
+        {
+          "line": 230,
+          "text": "2026-12-03T19:17:39.3001664Z ValueError: Unsupported fixed C5 execution member: skills/implementaudit/scripts/compile-work-graph.py"
+        },
+        {
+          "line": 231,
+          "text": "2026-12-03T19:17:39.3068305Z ##[error]Process completed with exit code 1."
+        },
+        {
+          "line": 338,
+          "text": "2026-12-03T19:18:06.1526106Z docs/integration/dg18-harness-qualification-20261203/evidence/cp06-original-red.log:1: trailing whitespace."
+        },
+        {
+          "line": 340,
+          "text": "2026-12-03T19:18:06.1531835Z ##[error]Process completed with exit code 2."
+        }
+      ],
+      "event": "pull_request",
+      "head_commit": "b7663f84b10003aac228d6fa6de900e2f131edc9",
+      "job_completed_at": "2026-12-03T19:18:09Z",
+      "job_conclusion": "failure",
+      "job_id": 144528288022,
+      "job_started_at": "2026-12-03T19:17:23Z",
+      "job_status": "completed",
+      "job_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/actions/runs/47183323174/job/144528288022",
+      "masked_credential_values_observed": true,
+      "pr_relation_head_at_receiving": [
+        "bfc9b0bac3f35349e536c2bf6bb46d9a9222a8d2"
+      ],
+      "run_attempt": 1,
+      "run_conclusion": "failure",
+      "run_created_at": "2026-12-03T19:17:20Z",
+      "run_id": 47183323174,
+      "run_number": 751,
+      "run_status": "completed",
+      "run_updated_at": "2026-12-03T19:18:10Z",
+      "run_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/actions/runs/47183323174",
+      "runner_labels": [
+        "ubuntu-24.04"
+      ],
+      "setup_records": [
+        {
+          "line": 205,
+          "record": {
+            "launcher": {
+              "bytes": 72160,
+              "closing": [
+                64512,
+                22517,
+                33261,
+                1,
+                72160,
+                1796325458917950997,
+                1796325458917950997,
+                0,
+                0
+              ],
+              "exclusive_creation": true,
+              "mode": "0755",
+              "opening": [
+                64512,
+                22517,
+                33261,
+                1,
+                72160,
+                1796325458917950997,
+                1796325458917950997,
+                0,
+                0
+              ],
+              "sha256": "52231e1caf55bcbc667b269f49c63599a6f7db4767ae6a039580d0ff853db712"
+            },
+            "package": {
+              "bytes": 50178,
+              "path": "test-support/vendor/bubblewrap/bubblewrap_0.9.0-1ubuntu0.1_amd64.deb",
+              "sha256": "1b506492bd9c7fd0cdb4f02ac822f1d3e336b0aead5113c1239baf8db5db562a"
+            },
+            "scope": "LINUX_LAUNCHER_PROVISION_ONLY_NO_C5_OR_NATIVE_ACCEPTANCE",
+            "target": "/usr/bin/bwrap"
+          }
+        },
+        {
+          "line": 207,
+          "record": {
+            "argument_sha256": "202b2d3ebfb664398f158f302c22256000d200c24feceecbe1f3712dcd3c18f5",
+            "arguments": [
+              "--unshare-all",
+              "--unshare-user",
+              "--die-with-parent",
+              "--new-session",
+              "--clearenv",
+              "--cap-drop",
+              "ALL",
+              "--perms",
+              "0755",
+              "--dir",
+              "/proc",
+              "--perms",
+              "0755",
+              "--dir",
+              "/dev",
+              "--proc",
+              "/proc",
+              "--remount-ro",
+              "/proc",
+              "--symlink",
+              "/proc/self/fd",
+              "/dev/fd",
+              "--dev-bind",
+              "/dev/null",
+              "/dev/null",
+              "--remount-ro",
+              "/",
+              "--chdir",
+              "/",
+              "--seccomp",
+              "4"
+            ],
+            "argv": [
+              "/usr/bin/bwrap",
+              "--args",
+              "5",
+              "/__c5_proc_setup_intentionally_absent_target__"
+            ],
+            "authority": "NONE",
+            "classification": "SETUP_REACHED_ABSENT_TARGET",
+            "complete_custody": true,
+            "cwd": "/",
+            "descriptor_restoration": true,
+            "elapsed_seconds": 0.023122177999994165,
+            "environment": {
+              "LANG": "C",
+              "LC_ALL": "C",
+              "PATH": "/usr/bin:/bin",
+              "TZ": "UTC"
+            },
+            "eof": {
+              "stderr": true,
+              "stdout": true
+            },
+            "exit_code": 1,
+            "launcher": {
+              "bytes": 72160,
+              "closing": [
+                64512,
+                22517,
+                33261,
+                1,
+                72160,
+                1796325458917950997,
+                1796325458917950997,
+                0,
+                0
+              ],
+              "current": true,
+              "opening": [
+                64512,
+                22517,
+                33261,
+                1,
+                72160,
+                1796325458917950997,
+                1796325458917950997,
+                0,
+                0
+              ],
+              "sha256": "52231e1caf55bcbc667b269f49c63599a6f7db4767ae6a039580d0ff853db712"
+            },
+            "native_admission": false,
+            "original19_started": false,
+            "overflow": false,
+            "owned_group_absent": true,
+            "parent_closing": {
+              "namespaces": {
+                "mnt": "mnt:[4026531832]",
+                "net": "net:[4026531833]",
+                "pid": "pid:[4026531836]",
+                "user": "user:[4026531837]"
+              },
+              "pgid": 1925,
+              "pid": 2163,
+              "ppid": 2162,
+              "sid": 1925,
+              "status": {
+                "CapAmb": "0000000000000000",
+                "CapBnd": "000001ffffffffff",
+                "CapEff": "000001ffffffffff",
+                "CapInh": "0000000000000000",
+                "CapPrm": "000001ffffffffff",
+                "Gid": "0\t0\t0\t0",
+                "NSpid": "2163",
+                "NStgid": "2163",
+                "NoNewPrivs": "0",
+                "Seccomp": "0",
+                "Seccomp_filters": "0",
+                "Uid": "0\t0\t0\t0"
+              }
+            },
+            "parent_opening": {
+              "namespaces": {
+                "mnt": "mnt:[4026531832]",
+                "net": "net:[4026531833]",
+                "pid": "pid:[4026531836]",
+                "user": "user:[4026531837]"
+              },
+              "pgid": 1925,
+              "pid": 2163,
+              "ppid": 2162,
+              "sid": 1925,
+              "status": {
+                "CapAmb": "0000000000000000",
+                "CapBnd": "000001ffffffffff",
+                "CapEff": "000001ffffffffff",
+                "CapInh": "0000000000000000",
+                "CapPrm": "000001ffffffffff",
+                "Gid": "0\t0\t0\t0",
+                "NSpid": "2163",
+                "NStgid": "2163",
+                "NoNewPrivs": "0",
+                "Seccomp": "0",
+                "Seccomp_filters": "0",
+                "Uid": "0\t0\t0\t0"
+              }
+            },
+            "pidfd_kill": false,
+            "provider_acquired": false,
+            "raw_wait_status": 256,
+            "rusage": {
+              "maxrss_kib": 21052,
+              "system_seconds": 0.001465,
+              "user_seconds": 0.0
+            },
+            "schema": "dg16.ordinary-setup-capability.v1",
+            "seccomp_sha256": "df124088b9f6eabc9d06654bae67a6b8a09706936ccab78d358d0165a98fe4da",
+            "stderr": "bwrap: execvp /__c5_proc_setup_intentionally_absent_target__: No such file or directory\n",
+            "stdout": "",
+            "stream_bytes": {
+              "stderr": 88,
+              "stdout": 0
+            },
+            "timed_out": false,
+            "wait4_reaped": true
+          }
+        },
+        {
+          "line": 213,
+          "record": {
+            "compiled_profiles": {
+              "implementaudit-c5-bwrap-v1": "c7e6cf7fed403be06e8714dc9cde0ad2c8091d9b5f2808f24d409b880b9d9ff9",
+              "implementaudit-c5-unpriv-bwrap-v1": "363a0c89250d404cf6f18b30f30a3d9fb7879754f9bb89520b8659098e327ed3"
+            },
+            "global_state_unchanged": true,
+            "loaded": {
+              "implementaudit-c5-bwrap-v1": {
+                "attach": "<unknown>",
+                "mode": "enforce",
+                "sha256": "c7e6cf7fed403be06e8714dc9cde0ad2c8091d9b5f2808f24d409b880b9d9ff9"
+              },
+              "implementaudit-c5-unpriv-bwrap-v1": {
+                "attach": "implementaudit-c5-unpriv-bwrap-v1",
+                "mode": "enforce",
+                "sha256": "363a0c89250d404cf6f18b30f30a3d9fb7879754f9bb89520b8659098e327ed3"
+              }
+            },
+            "opaque_proofs_sha256": "7e157fba5bef6f6157608a0e461475f41bab391d285b518baf7086f1773bd55a",
+            "parser": {
+              "exit_code": 0,
+              "stderr": "",
+              "stdout": ""
+            },
+            "profile_sha256": "b3f303f76b8f2c097f92ca5e41b6e0126cd34a10df1d5d0e67b9e86e92e322af",
+            "receipt": "/run/implementaudit-c5-bwrap-v1.json",
+            "resolved_opaque_count": 100,
+            "scope": "EPHEMERAL_CI_BWRAP_POLICY_ONLY_NO_NATIVE_ACCEPTANCE"
+          }
+        },
+        {
+          "line": 345,
+          "record": {
+            "kernel_policy_unloaded": false,
+            "loaded": {
+              "implementaudit-c5-bwrap-v1": {
+                "attach": "<unknown>",
+                "mode": "enforce",
+                "sha256": "c7e6cf7fed403be06e8714dc9cde0ad2c8091d9b5f2808f24d409b880b9d9ff9"
+              },
+              "implementaudit-c5-unpriv-bwrap-v1": {
+                "attach": "implementaudit-c5-unpriv-bwrap-v1",
+                "mode": "enforce",
+                "sha256": "363a0c89250d404cf6f18b30f30a3d9fb7879754f9bb89520b8659098e327ed3"
+              }
+            },
+            "observation_limit": "SNAPSHOT_ONLY_NOT_LAUNCH_EXCLUSION",
+            "profile_sha256": "b3f303f76b8f2c097f92ca5e41b6e0126cd34a10df1d5d0e67b9e86e92e322af",
+            "receipt_unlinked": false,
+            "retained_until": "EPHEMERAL_VM_DISPOSAL",
+            "scope": "EPHEMERAL_CI_BWRAP_POLICY_OBSERVATION_ONLY",
+            "status": "ACTIVE_POLICY_AND_RECEIPT_RETAINED"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "completed_at": "2026-12-03T19:17:26Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "started_at": "2026-12-03T19:17:24Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-03T19:17:38Z",
+          "conclusion": "success",
+          "name": "Check out repository",
+          "number": 2,
+          "started_at": "2026-12-03T19:17:26Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-03T19:17:38Z",
+          "conclusion": "success",
+          "name": "Observe the C5 setup prerequisite",
+          "number": 3,
+          "started_at": "2026-12-03T19:17:38Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-03T19:17:39Z",
+          "conclusion": "success",
+          "name": "Provision the scoped hosted bwrap AppArmor prerequisite",
+          "number": 4,
+          "started_at": "2026-12-03T19:17:38Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-03T19:17:39Z",
+          "conclusion": "success",
+          "name": "Receive the C5 current input prerequisites",
+          "number": 5,
+          "started_at": "2026-12-03T19:17:39Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-03T19:17:39Z",
+          "conclusion": "success",
+          "name": "Observe the ordinary continuity transport prerequisite",
+          "number": 6,
+          "started_at": "2026-12-03T19:17:39Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-03T19:18:06Z",
+          "conclusion": "success",
+          "name": "Install validation dependencies",
+          "number": 7,
+          "started_at": "2026-12-03T19:17:39Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-03T19:18:06Z",
+          "conclusion": "failure",
+          "name": "Validate whitespace",
+          "number": 8,
+          "started_at": "2026-12-03T19:18:06Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-03T19:18:06Z",
+          "conclusion": "skipped",
+          "name": "Validate package-owner JSON",
+          "number": 9,
+          "started_at": "2026-12-03T19:18:06Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-03T19:18:06Z",
+          "conclusion": "skipped",
+          "name": "Verify package contract",
+          "number": 10,
+          "started_at": "2026-12-03T19:18:06Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-03T19:18:06Z",
+          "conclusion": "success",
+          "name": "Observe retained job-owned bwrap AppArmor prerequisite",
+          "number": 11,
+          "started_at": "2026-12-03T19:18:06Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-03T19:18:06Z",
+          "conclusion": "success",
+          "name": "Post Check out repository",
+          "number": 22,
+          "started_at": "2026-12-03T19:18:06Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-03T19:18:06Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 23,
+          "started_at": "2026-12-03T19:18:06Z",
+          "status": "completed"
+        }
+      ],
+      "subject": "c3",
+      "tool_receipt_identity": {
+        "bytes": 53688,
+        "sha256": "68ad1a25f0640c1ad127f7b23baf5c42cee80c9296adfc7f490cbf20f1eb395b"
+      }
+    },
+    {
+      "actual_checkout_commit": "9596b37830143951e2c4966a8ecb764e851a3a05",
+      "actual_checkout_parents": [
+        "28fd0cdd16accef996e3d44dcbb3b07ffa2b206d",
+        "bfc9b0bac3f35349e536c2bf6bb46d9a9222a8d2"
+      ],
+      "actual_checkout_tree": "cec6fe7ba322e077772fa73fb58cbd907ec532d1",
+      "bounded_secret_pattern_scan": {
+        "anthropic_api_key": 0,
+        "github_fine_grained_token": 0,
+        "github_personal_token": 0,
+        "private_key_header": 0
+      },
+      "checkout_tree_equals_head_tree": true,
+      "decoded_log_identity": {
+        "bytes": 34716,
+        "sha256": "6f303fe6e4709ac8de970dc2a86d62770d138f56a1efc503cf810e7674d29c3b"
+      },
+      "equivalent_first_parent_delta_check": {
+        "command": [
+          "git",
+          "diff",
+          "--check",
+          "28fd0cdd16accef996e3d44dcbb3b07ffa2b206d",
+          "bfc9b0bac3f35349e536c2bf6bb46d9a9222a8d2"
+        ],
+        "exit_code": 2,
+        "stderr": "",
+        "stdout": "docs/integration/dg18-harness-qualification-20261203/evidence/cp06-original-red.log:1: trailing whitespace.\n+test_current_revision_checks_window_wall_receipt_without_refreshing_history (__main__.PortablePreparationShapeControls.test_current_revision_checks_window_wall_receipt_without_refreshing_history) ... \n"
+      },
+      "errors": [
+        {
+          "line": 239,
+          "text": "2026-12-03T20:01:10.6358653Z ValueError: Unsupported fixed C5 execution member: skills/implementaudit/scripts/compile-work-graph.py"
+        },
+        {
+          "line": 240,
+          "text": "2026-12-03T20:01:10.6456184Z ##[error]Process completed with exit code 1."
+        },
+        {
+          "line": 347,
+          "text": "2026-12-03T20:01:25.0349375Z docs/integration/dg18-harness-qualification-20261203/evidence/cp06-original-red.log:1: trailing whitespace."
+        },
+        {
+          "line": 349,
+          "text": "2026-12-03T20:01:25.0360066Z ##[error]Process completed with exit code 2."
+        }
+      ],
+      "event": "pull_request",
+      "head_commit": "bfc9b0bac3f35349e536c2bf6bb46d9a9222a8d2",
+      "job_completed_at": "2026-12-03T20:01:28Z",
+      "job_conclusion": "failure",
+      "job_id": 144557255009,
+      "job_started_at": "2026-12-03T20:00:59Z",
+      "job_status": "completed",
+      "job_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/actions/runs/47191308633/job/144557255009",
+      "masked_credential_values_observed": true,
+      "pr_relation_head_at_receiving": [
+        "bfc9b0bac3f35349e536c2bf6bb46d9a9222a8d2"
+      ],
+      "run_attempt": 1,
+      "run_conclusion": "failure",
+      "run_created_at": "2026-12-03T20:00:56Z",
+      "run_id": 47191308633,
+      "run_number": 752,
+      "run_status": "completed",
+      "run_updated_at": "2026-12-03T20:01:29Z",
+      "run_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/actions/runs/47191308633",
+      "runner_labels": [
+        "ubuntu-24.04"
+      ],
+      "setup_records": [
+        {
+          "line": 214,
+          "record": {
+            "launcher": {
+              "bytes": 72160,
+              "closing": [
+                2049,
+                4919,
+                33261,
+                1,
+                72160,
+                1796328070025820599,
+                1796328070025820599,
+                0,
+                0
+              ],
+              "exclusive_creation": true,
+              "mode": "0755",
+              "opening": [
+                2049,
+                4919,
+                33261,
+                1,
+                72160,
+                1796328070025820599,
+                1796328070025820599,
+                0,
+                0
+              ],
+              "sha256": "52231e1caf55bcbc667b269f49c63599a6f7db4767ae6a039580d0ff853db712"
+            },
+            "package": {
+              "bytes": 50178,
+              "path": "test-support/vendor/bubblewrap/bubblewrap_0.9.0-1ubuntu0.1_amd64.deb",
+              "sha256": "1b506492bd9c7fd0cdb4f02ac822f1d3e336b0aead5113c1239baf8db5db562a"
+            },
+            "scope": "LINUX_LAUNCHER_PROVISION_ONLY_NO_C5_OR_NATIVE_ACCEPTANCE",
+            "target": "/usr/bin/bwrap"
+          }
+        },
+        {
+          "line": 216,
+          "record": {
+            "argument_sha256": "202b2d3ebfb664398f158f302c22256000d200c24feceecbe1f3712dcd3c18f5",
+            "arguments": [
+              "--unshare-all",
+              "--unshare-user",
+              "--die-with-parent",
+              "--new-session",
+              "--clearenv",
+              "--cap-drop",
+              "ALL",
+              "--perms",
+              "0755",
+              "--dir",
+              "/proc",
+              "--perms",
+              "0755",
+              "--dir",
+              "/dev",
+              "--proc",
+              "/proc",
+              "--remount-ro",
+              "/proc",
+              "--symlink",
+              "/proc/self/fd",
+              "/dev/fd",
+              "--dev-bind",
+              "/dev/null",
+              "/dev/null",
+              "--remount-ro",
+              "/",
+              "--chdir",
+              "/",
+              "--seccomp",
+              "4"
+            ],
+            "argv": [
+              "/usr/bin/bwrap",
+              "--args",
+              "5",
+              "/__c5_proc_setup_intentionally_absent_target__"
+            ],
+            "authority": "NONE",
+            "classification": "SETUP_REACHED_ABSENT_TARGET",
+            "complete_custody": true,
+            "cwd": "/",
+            "descriptor_restoration": true,
+            "elapsed_seconds": 0.024899589000000333,
+            "environment": {
+              "LANG": "C",
+              "LC_ALL": "C",
+              "PATH": "/usr/bin:/bin",
+              "TZ": "UTC"
+            },
+            "eof": {
+              "stderr": true,
+              "stdout": true
+            },
+            "exit_code": 1,
+            "launcher": {
+              "bytes": 72160,
+              "closing": [
+                2049,
+                4919,
+                33261,
+                1,
+                72160,
+                1796328070025820599,
+                1796328070025820599,
+                0,
+                0
+              ],
+              "current": true,
+              "opening": [
+                2049,
+                4919,
+                33261,
+                1,
+                72160,
+                1796328070025820599,
+                1796328070025820599,
+                0,
+                0
+              ],
+              "sha256": "52231e1caf55bcbc667b269f49c63599a6f7db4767ae6a039580d0ff853db712"
+            },
+            "native_admission": false,
+            "original19_started": false,
+            "overflow": false,
+            "owned_group_absent": true,
+            "parent_closing": {
+              "namespaces": {
+                "mnt": "mnt:[4026531832]",
+                "net": "net:[4026531833]",
+                "pid": "pid:[4026531836]",
+                "user": "user:[4026531837]"
+              },
+              "pgid": 2088,
+              "pid": 2366,
+              "ppid": 2365,
+              "sid": 2088,
+              "status": {
+                "CapAmb": "0000000000000000",
+                "CapBnd": "000001ffffffffff",
+                "CapEff": "000001ffffffffff",
+                "CapInh": "0000000000000000",
+                "CapPrm": "000001ffffffffff",
+                "Gid": "0\t0\t0\t0",
+                "NSpid": "2366",
+                "NStgid": "2366",
+                "NoNewPrivs": "0",
+                "Seccomp": "0",
+                "Seccomp_filters": "0",
+                "Uid": "0\t0\t0\t0"
+              }
+            },
+            "parent_opening": {
+              "namespaces": {
+                "mnt": "mnt:[4026531832]",
+                "net": "net:[4026531833]",
+                "pid": "pid:[4026531836]",
+                "user": "user:[4026531837]"
+              },
+              "pgid": 2088,
+              "pid": 2366,
+              "ppid": 2365,
+              "sid": 2088,
+              "status": {
+                "CapAmb": "0000000000000000",
+                "CapBnd": "000001ffffffffff",
+                "CapEff": "000001ffffffffff",
+                "CapInh": "0000000000000000",
+                "CapPrm": "000001ffffffffff",
+                "Gid": "0\t0\t0\t0",
+                "NSpid": "2366",
+                "NStgid": "2366",
+                "NoNewPrivs": "0",
+                "Seccomp": "0",
+                "Seccomp_filters": "0",
+                "Uid": "0\t0\t0\t0"
+              }
+            },
+            "pidfd_kill": false,
+            "provider_acquired": false,
+            "raw_wait_status": 256,
+            "rusage": {
+              "maxrss_kib": 21192,
+              "system_seconds": 0.0015609999999999999,
+              "user_seconds": 0.00078
+            },
+            "schema": "dg16.ordinary-setup-capability.v1",
+            "seccomp_sha256": "df124088b9f6eabc9d06654bae67a6b8a09706936ccab78d358d0165a98fe4da",
+            "stderr": "bwrap: execvp /__c5_proc_setup_intentionally_absent_target__: No such file or directory\n",
+            "stdout": "",
+            "stream_bytes": {
+              "stderr": 88,
+              "stdout": 0
+            },
+            "timed_out": false,
+            "wait4_reaped": true
+          }
+        },
+        {
+          "line": 222,
+          "record": {
+            "compiled_profiles": {
+              "implementaudit-c5-bwrap-v1": "c7e6cf7fed403be06e8714dc9cde0ad2c8091d9b5f2808f24d409b880b9d9ff9",
+              "implementaudit-c5-unpriv-bwrap-v1": "363a0c89250d404cf6f18b30f30a3d9fb7879754f9bb89520b8659098e327ed3"
+            },
+            "global_state_unchanged": true,
+            "loaded": {
+              "implementaudit-c5-bwrap-v1": {
+                "attach": "<unknown>",
+                "mode": "enforce",
+                "sha256": "c7e6cf7fed403be06e8714dc9cde0ad2c8091d9b5f2808f24d409b880b9d9ff9"
+              },
+              "implementaudit-c5-unpriv-bwrap-v1": {
+                "attach": "implementaudit-c5-unpriv-bwrap-v1",
+                "mode": "enforce",
+                "sha256": "363a0c89250d404cf6f18b30f30a3d9fb7879754f9bb89520b8659098e327ed3"
+              }
+            },
+            "opaque_proofs_sha256": "7e157fba5bef6f6157608a0e461475f41bab391d285b518baf7086f1773bd55a",
+            "parser": {
+              "exit_code": 0,
+              "stderr": "",
+              "stdout": ""
+            },
+            "profile_sha256": "b3f303f76b8f2c097f92ca5e41b6e0126cd34a10df1d5d0e67b9e86e92e322af",
+            "receipt": "/run/implementaudit-c5-bwrap-v1.json",
+            "resolved_opaque_count": 100,
+            "scope": "EPHEMERAL_CI_BWRAP_POLICY_ONLY_NO_NATIVE_ACCEPTANCE"
+          }
+        },
+        {
+          "line": 354,
+          "record": {
+            "kernel_policy_unloaded": false,
+            "loaded": {
+              "implementaudit-c5-bwrap-v1": {
+                "attach": "<unknown>",
+                "mode": "enforce",
+                "sha256": "c7e6cf7fed403be06e8714dc9cde0ad2c8091d9b5f2808f24d409b880b9d9ff9"
+              },
+              "implementaudit-c5-unpriv-bwrap-v1": {
+                "attach": "implementaudit-c5-unpriv-bwrap-v1",
+                "mode": "enforce",
+                "sha256": "363a0c89250d404cf6f18b30f30a3d9fb7879754f9bb89520b8659098e327ed3"
+              }
+            },
+            "observation_limit": "SNAPSHOT_ONLY_NOT_LAUNCH_EXCLUSION",
+            "profile_sha256": "b3f303f76b8f2c097f92ca5e41b6e0126cd34a10df1d5d0e67b9e86e92e322af",
+            "receipt_unlinked": false,
+            "retained_until": "EPHEMERAL_VM_DISPOSAL",
+            "scope": "EPHEMERAL_CI_BWRAP_POLICY_OBSERVATION_ONLY",
+            "status": "ACTIVE_POLICY_AND_RECEIPT_RETAINED"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "completed_at": "2026-12-03T20:01:01Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "started_at": "2026-12-03T20:01:00Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-03T20:01:09Z",
+          "conclusion": "success",
+          "name": "Check out repository",
+          "number": 2,
+          "started_at": "2026-12-03T20:01:01Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-03T20:01:10Z",
+          "conclusion": "success",
+          "name": "Observe the C5 setup prerequisite",
+          "number": 3,
+          "started_at": "2026-12-03T20:01:09Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-03T20:01:10Z",
+          "conclusion": "success",
+          "name": "Provision the scoped hosted bwrap AppArmor prerequisite",
+          "number": 4,
+          "started_at": "2026-12-03T20:01:10Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-03T20:01:10Z",
+          "conclusion": "success",
+          "name": "Receive the C5 current input prerequisites",
+          "number": 5,
+          "started_at": "2026-12-03T20:01:10Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-03T20:01:11Z",
+          "conclusion": "success",
+          "name": "Observe the ordinary continuity transport prerequisite",
+          "number": 6,
+          "started_at": "2026-12-03T20:01:10Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-03T20:01:24Z",
+          "conclusion": "success",
+          "name": "Install validation dependencies",
+          "number": 7,
+          "started_at": "2026-12-03T20:01:11Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-03T20:01:25Z",
+          "conclusion": "failure",
+          "name": "Validate whitespace",
+          "number": 8,
+          "started_at": "2026-12-03T20:01:24Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-03T20:01:25Z",
+          "conclusion": "skipped",
+          "name": "Validate package-owner JSON",
+          "number": 9,
+          "started_at": "2026-12-03T20:01:25Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-03T20:01:25Z",
+          "conclusion": "skipped",
+          "name": "Verify package contract",
+          "number": 10,
+          "started_at": "2026-12-03T20:01:25Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-03T20:01:25Z",
+          "conclusion": "success",
+          "name": "Observe retained job-owned bwrap AppArmor prerequisite",
+          "number": 11,
+          "started_at": "2026-12-03T20:01:25Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-03T20:01:25Z",
+          "conclusion": "success",
+          "name": "Post Check out repository",
+          "number": 22,
+          "started_at": "2026-12-03T20:01:25Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-03T20:01:25Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 23,
+          "started_at": "2026-12-03T20:01:25Z",
+          "status": "completed"
+        }
+      ],
+      "subject": "c4",
+      "tool_receipt_identity": {
+        "bytes": 54397,
+        "sha256": "0d71188c0232ba5881eecb968711d261556b008891daef325f2644bc92e2667b"
+      }
+    }
+  ],
+  "schema": "dg18.hosted-ci-receiving.v1"
+}

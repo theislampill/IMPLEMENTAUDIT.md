@@ -10,9 +10,9 @@ and issue closure. Whole composed DG18 qualification remains open.
 The product checkpoint is `4bf69bd5a20fd514fd127a44acd023c9cff251e6`, tree
 `e56a0bad4a79aef5700285083494f158eacbea76`. The independently reviewed local
 commit `288d84d3970f7196dad21ff971ba2be8db98b5f9` has that exact tree and different
-commit metadata. The last publication receipt included here is C3
-`b7663f84b10003aac228d6fa6de900e2f131edc9`, tree
-`dde96c9578aa0a5fcfcbb819f993e3fbf9de6ae0`. Later record checkpoints add the
+commit metadata. The last publication receipt included here is C4
+`bfc9b0bac3f35349e536c2bf6bb46d9a9222a8d2`, tree
+`cec6fe7ba322e077772fa73fb58cbd907ec532d1`. Later record checkpoints add the
 reviews linked below without modifying the product. Exact current publication
 readback belongs to the PR and subsequent checkpoint receipt.
 
@@ -24,14 +24,23 @@ stale output reuse and has independent review of nine launcher controls, four
 output controls and inspection of an actual current controlled-provider run.
 These scopes do not supply authentic native qualification.
 
-R8 records **40 total obligations, 24 scoped closures and 16 outstanding**,
-after the exact fourteen-scope reconciliation in [R8 review](R8-SCOPE-REVIEW.md).
-The final receiving review confirms census integrity and conditional executor
-directions; it keeps native dispatch blocked. CP04 complete descendant/native
-teardown and RI04 the full crash/competing-writer matrix remain incomplete.
-Historical accepted work and every original adverse result retain their actual
-scope. The authentic same-subject two-compaction, first-only-JOIN, accepting
-rotation and independent cold proof remain open.
+R9 records **41 total obligations, 22 scoped closures and 19 outstanding**.
+The earlier [R8 review](R8-SCOPE-REVIEW.md) remains historical scoped evidence.
+Existing hosted CI revealed an omitted current C5 compiler admission dependency;
+CP07 is added and IR01/DP01 reopen for its exact successor review and inventory.
+The [independent diagnosis](CP07-SOURCE-ADMISSION-DIAGNOSIS.md) confirms the
+existing guard correctly refuses the changed compiler before provider acquisition.
+A narrow additive repair is in progress and is not included in this record-only
+checkpoint. The separate hosted whitespace failure is corrected by an explicitly
+identified one-byte publication derivative; the original raw and previously
+published RED remain retained. No qualification result is inferred from that edit.
+
+The final receiving review confirms conditional executor directions and keeps
+native dispatch blocked. CP04 complete descendant/native teardown and RI04 the
+full crash/competing-writer matrix remain incomplete. Historical accepted work
+and every original adverse result retain their actual scope. The authentic
+same-subject two-compaction, first-only-JOIN, accepting rotation and independent
+cold proof remain open.
 
 ## Package, harness and gate results
 
@@ -54,11 +63,21 @@ guards. A separately bounded actual competing-writer fixture also passed.
 The later canonical run passed its 66 transaction cases but hit the external
 task deadline while readers were still running. Registry-r3 was interrupted
 for an untracked retained fixture; registry-r4 started clean and terminated
-exit 128 because task disk capacity was exhausted during checkout. The task
-capacity remedy and required full gate remain pending. No partial result
-supplies a full gate PASS or Windows runtime qualification.
+exit 128 because task disk capacity was exhausted during checkout. Exactly three independently inspected clean, reconstructible task clones were
+removed; sealed evidence remained unchanged. The affected official reproducibility
+test then passed. The required registry-r5 is running at exact published product
+4bf; it has no terminal verdict yet. Existing hosted product/C3/C4 runs all failed
+whitespace validation and skipped the full gate. No partial result supplies a
+full gate PASS or Windows runtime qualification.
 
 ## Receiving navigation
+
+- [Existing hosted CI failures and exact checkout identities](HOSTED-CI-RECEIVING.md)
+- [CP07 independent diagnosis](CP07-SOURCE-ADMISSION-DIAGNOSIS.md)
+- [Remaining engineering gate map](remaining-gate-map/MAP.md)
+- [Task capacity recovery](TASK-ENVIRONMENT-RECOVERY.md)
+- [Entry-point independent review](PRINCIPAL-ENTRY-INDEPENDENT-REVIEW.md)
+- [Public RED format-repair receipt](evidence/cp06-public-red-format-repair.json)
 
 - [Principal: minimum next sequence](PRINCIPAL-START-HERE.md)
 - [R8 scoped reconciliation](R8-SCOPE-REVIEW.md)
