@@ -1,0 +1,108 @@
+{
+  "status": "PARTIAL",
+  "source_review_disposition": "PASS_FOR_PK01_REPAIR",
+  "native_execution": "NOT_PERFORMED",
+  "controls": 9,
+  "launcher_sha256": "308fc0683303f97801febb932ab2583ec2c4a3d0940c2b17153b22cbe8e898ac",
+  "cases": [
+    {
+      "case": "valid matching case with spaces",
+      "fault": null,
+      "fault_case": "registration",
+      "existing": null,
+      "outcome": "MATCHING_CURRENT_MOCK_RECORDS_REPORTED",
+      "error": null,
+      "launch_count": 2,
+      "scope": "MOCKED_LAUNCH_LISTENER_AND_SOCKET_ONLY",
+      "stdout": "{\"report\": \"<isolated-task>/reviews/public-kit-run/r2 controls/valid matching case with spaces/reports/summary.json\", \"listener_closed\": true, \"request_count\": 0, \"authority_ceiling\": \"NONE\"}\n"
+    },
+    {
+      "case": "existing-empty",
+      "fault": null,
+      "fault_case": "registration",
+      "existing": "empty",
+      "outcome": "REFUSED_EXISTING_ROOT_BEFORE_ANY_LAUNCH_OR_WRITE",
+      "error": "Refusing an existing task root; select a new directory for this invocation",
+      "launch_count": 0,
+      "scope": "MOCKED_LAUNCH_LISTENER_AND_SOCKET_ONLY",
+      "stdout": ""
+    },
+    {
+      "case": "exact-original-stale-red",
+      "fault": null,
+      "fault_case": "registration",
+      "existing": "original-red",
+      "outcome": "REFUSED_EXISTING_ROOT_BEFORE_ANY_LAUNCH_OR_WRITE",
+      "error": "Refusing an existing task root; select a new directory for this invocation",
+      "launch_count": 0,
+      "scope": "MOCKED_LAUNCH_LISTENER_AND_SOCKET_ONLY",
+      "stdout": ""
+    },
+    {
+      "case": "failed-registration",
+      "fault": "failed",
+      "fault_case": "registration",
+      "existing": null,
+      "outcome": "REFUSED_WITHOUT_SUMMARY",
+      "error": "Current supervisor result unavailable for registration; no capability summary issued",
+      "launch_count": 1,
+      "scope": "MOCKED_LAUNCH_LISTENER_AND_SOCKET_ONLY",
+      "stdout": ""
+    },
+    {
+      "case": "failed-stalled-stream",
+      "fault": "failed",
+      "fault_case": "stalled-stream",
+      "existing": null,
+      "outcome": "REFUSED_WITHOUT_SUMMARY",
+      "error": "Current supervisor result unavailable for stalled-stream; no capability summary issued",
+      "launch_count": 2,
+      "scope": "MOCKED_LAUNCH_LISTENER_AND_SOCKET_ONLY",
+      "stdout": ""
+    },
+    {
+      "case": "missing-registration",
+      "fault": "missing",
+      "fault_case": "registration",
+      "existing": null,
+      "outcome": "REFUSED_WITHOUT_SUMMARY",
+      "error": "Current supervisor result unavailable for registration; no capability summary issued",
+      "launch_count": 1,
+      "scope": "MOCKED_LAUNCH_LISTENER_AND_SOCKET_ONLY",
+      "stdout": ""
+    },
+    {
+      "case": "missing-stalled-stream",
+      "fault": "missing",
+      "fault_case": "stalled-stream",
+      "existing": null,
+      "outcome": "REFUSED_WITHOUT_SUMMARY",
+      "error": "Current supervisor result unavailable for stalled-stream; no capability summary issued",
+      "launch_count": 2,
+      "scope": "MOCKED_LAUNCH_LISTENER_AND_SOCKET_ONLY",
+      "stdout": ""
+    },
+    {
+      "case": "foreign-registration",
+      "fault": "foreign",
+      "fault_case": "registration",
+      "existing": null,
+      "outcome": "REFUSED_WITHOUT_SUMMARY",
+      "error": "Current supervisor case identity differs; no capability summary issued",
+      "launch_count": 1,
+      "scope": "MOCKED_LAUNCH_LISTENER_AND_SOCKET_ONLY",
+      "stdout": ""
+    },
+    {
+      "case": "foreign-stalled-stream",
+      "fault": "foreign",
+      "fault_case": "stalled-stream",
+      "existing": null,
+      "outcome": "REFUSED_WITHOUT_SUMMARY",
+      "error": "Current supervisor case identity differs; no capability summary issued",
+      "launch_count": 2,
+      "scope": "MOCKED_LAUNCH_LISTENER_AND_SOCKET_ONLY",
+      "stdout": ""
+    }
+  ]
+}

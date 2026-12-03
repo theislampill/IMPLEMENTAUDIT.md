@@ -1,0 +1,22 @@
+{
+  "schema": "dg18.parallel-publication-checkpoint.v1",
+  "reporting_only": true,
+  "pr": 329,
+  "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/329",
+  "draft": true,
+  "merged": false,
+  "base_branch": "closure/dg16-18",
+  "base": "28fd0cdd16accef996e3d44dcbb3b07ffa2b206d",
+  "base_tree": "247c7c898fd017798373f571a1d1510be21334e8",
+  "branch": "pro/dg18-harness-qualification-20261203",
+  "published_head": "4bf69bd5a20fd514fd127a44acd023c9cff251e6",
+  "published_tree": "e56a0bad4a79aef5700285083494f158eacbea76",
+  "reviewed_local_commit": "288d84d3970f7196dad21ff971ba2be8db98b5f9",
+  "reviewed_local_tree": "e56a0bad4a79aef5700285083494f158eacbea76",
+  "git_fetch_head_matches": true,
+  "connector_commit_tree_readback_matches": true,
+  "pr_metadata_readback_matches": true,
+  "transfer": "Nine individual large blobs and a bounded tree with smaller entries; all Git blob/tree identities verified",
+  "retained_adverse": "Ordinary push lacked Git credentials; initial 2.55MB inline tree tool body was too long and returned a generic rejection; owner clarified size cause. No credentials were obtained.",
+  "identity_limit": "Connector-created commit metadata differs from local checkpoint; same tree does not make the commits identical. Source-tree qualification and published-commit package binding are recorded separately."
+}

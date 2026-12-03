@@ -50,3 +50,9 @@ The checkpoint normalizes the portable kit CLI output to explicit stdout writes
 and removes extra final blank lines to satisfy repository cleanliness checks.
 The r1 behavioral review remains recorded at its exact hash; r2 formatting
 and current-run readback are pending affected verification.
+
+## Published checkpoint and subsequent receiving
+
+Draft [PR #329](https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/329) now contains the exact initial engineering tree at `4bf69bd5a20fd514fd127a44acd023c9cff251e6`. This connector-created commit and local reviewed `288d84d3970f7196dad21ff971ba2be8db98b5f9` share tree `e56a0bad4a79aef5700285083494f158eacbea76`; they are distinct commits. See `evidence/publication-checkpoint-1.json`. Latest census R6 is 40 total, 10 scoped closures and 30 outstanding. The historical counts above remain at their checkpoint scope.
+
+New reports: [R1 source review](SOURCE-REVIEW-R1.md), [blind first account](COLD-RECEIVING-FIRST-ACCOUNT-R1.md), [R1 constructed cold comparison](COLD-RECEIVING-REVIEW-R1.md), and [R2 kit review](HARNESS-KIT-REVIEW-R2.md). Source/fixture reviews and actual harness record inspection are scoped; no full DG18 acceptance or final package verdict is implied. The first clean registry run was interrupted without a terminal marker; a new durable run is active.

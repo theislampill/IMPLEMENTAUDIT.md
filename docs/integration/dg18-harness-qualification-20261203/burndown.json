@@ -214,16 +214,16 @@
       "workstream": "Deterministic qualification",
       "obligation": "Original/prior/retry/physical-binding and wrong-original discriminators",
       "contract": "5638756120 control 2; original additional 3",
-      "closed": false,
-      "result": "IMPLEMENTED_PENDING_QUALIFICATION",
-      "state": "ACTIVE",
+      "closed": true,
+      "result": "QUALIFIED_AT_DECLARED_SCOPE",
+      "state": "DONE",
       "evidence": [
-        "engineering-source-manifest.json",
-        "SOURCE-REVIEW.md",
-        "ROTATION-EVIDENCE.md"
+        "SOURCE-REVIEW-R1.md",
+        "COLD-RECEIVING-REVIEW-R1.md",
+        "engineering-source-manifest-r1.json"
       ],
-      "review": "Reopened for independently identified cold-population and reproduction-kit corrections; prior exact-source PASS retained at its original digest",
-      "declared_scope": "Constructed deterministic preservation and real claim/fresh-process receiving; no authentic native or model-canary credit"
+      "review": "Non-author R1 source PASS: original three RED subcases, corrected positive, nine semantic faults; fresh independent constructed receiving PASS.",
+      "declared_scope": "Constructed selected-prior and wrong-original/later-correct preservation; response labels and fixture custody do not establish authentic native correctness."
     },
     {
       "id": "DQ03",
@@ -278,11 +278,16 @@
       "workstream": "Cold receiving",
       "obligation": "Independent semantic receiver derives identity/frontier/obligations/next action and detects mutations",
       "contract": "original numbered 5; 5638756120; commission 8,10",
-      "closed": false,
-      "result": "NOT_CLAIMED",
-      "state": "READY",
-      "evidence": [],
-      "review": "pending"
+      "closed": true,
+      "result": "QUALIFIED_AT_DECLARED_SCOPE",
+      "state": "DONE",
+      "evidence": [
+        "COLD-RECEIVING-FIRST-ACCOUNT-R1.md",
+        "COLD-RECEIVING-REVIEW-R1.md",
+        "evidence/cold-receiving-result-r1.json"
+      ],
+      "review": "Independent fresh-context first account sealed before source/archive comparison; current paired reader and verify-current passed; 29 refs and 71 files unchanged; 259 owner rows verified.",
+      "declared_scope": "CONSTRUCTED_CURRENT_GENERATION_NO_NATIVE_CREDIT; no different-model credit. The separate source review provides nine mutation discriminators."
     },
     {
       "id": "CR03",
@@ -355,16 +360,16 @@
       "workstream": "Independent review",
       "obligation": "Non-author exact-source review of each material repair and adverse controls",
       "contract": "original F9; commission 10",
-      "closed": false,
-      "result": "IMPLEMENTED_PENDING_QUALIFICATION",
-      "state": "ACTIVE",
+      "closed": true,
+      "result": "QUALIFIED_AT_DECLARED_SCOPE",
+      "state": "DONE",
       "evidence": [
-        "engineering-source-manifest.json",
         "SOURCE-REVIEW.md",
-        "ROTATION-EVIDENCE.md"
+        "SOURCE-REVIEW-R1.md",
+        "HARNESS-KIT-REVIEW-R2.md"
       ],
-      "review": "Reopened for independently identified cold-population and reproduction-kit corrections; prior exact-source PASS retained at its original digest",
-      "declared_scope": "Exact engineering-source review"
+      "review": "Independent exact-source review of 12-file R1 packet plus exact R2 portable kit review PASS. Original REDs and reviewer visibility limitations retained.",
+      "declared_scope": "Exact source and controlled-provider artifact review only; not full registered qualification or authentic DG18 acceptance."
     },
     {
       "id": "IR02",
@@ -427,22 +432,30 @@
       "workstream": "Draft publication and receiving",
       "obligation": "Sanitize publication population, commit and push assigned branch",
       "contract": "commission 2,10,11",
-      "closed": false,
-      "result": "NOT_CLAIMED",
-      "state": "READY",
-      "evidence": [],
-      "review": "pending"
+      "closed": true,
+      "result": "QUALIFIED_AT_DECLARED_SCOPE",
+      "state": "DONE",
+      "evidence": [
+        "evidence/publication-checkpoint-1.json",
+        "published-source-inventory-c1.json"
+      ],
+      "review": "Public population inspected; content-addressed tree equals local checkpoint. Fresh connector PR/commit readback plus Git fetch verify published head, base and draft status.",
+      "declared_scope": "Intermediate assigned-branch publication and draft PR329 only; future record checkpoints remain subject to exact remote readback."
     },
     {
       "id": "DP04",
       "workstream": "Draft publication and receiving",
       "obligation": "Create draft PR against closure/dg16-18 and independently read back head/base",
       "contract": "commission 2,11",
-      "closed": false,
-      "result": "NOT_CLAIMED",
-      "state": "READY",
-      "evidence": [],
-      "review": "pending"
+      "closed": true,
+      "result": "QUALIFIED_AT_DECLARED_SCOPE",
+      "state": "DONE",
+      "evidence": [
+        "evidence/publication-checkpoint-1.json",
+        "published-source-inventory-c1.json"
+      ],
+      "review": "Public population inspected; content-addressed tree equals local checkpoint. Fresh connector PR/commit readback plus Git fetch verify published head, base and draft status.",
+      "declared_scope": "Intermediate assigned-branch publication and draft PR329 only; future record checkpoints remain subject to exact remote readback."
     },
     {
       "id": "DP05",
@@ -482,9 +495,11 @@
         "HARNESS-KIT-REVIEW.md",
         "evidence/harness-kit-original-red.json",
         "evidence/harness-kit-r1-controls.json",
-        "evidence/harness-kit-r1-actual-summary.json"
+        "evidence/harness-kit-r1-actual-summary.json",
+        "HARNESS-KIT-REVIEW-R2.md",
+        "evidence/harness-kit-r2-actual-summary.json"
       ],
-      "review": "Independent HC07 r1 PASS; exact source, 9 mocked controls and inspection of actual current-run records",
+      "review": "R1 source review preserved. R2 formatting-only delta and 9 mocked + 4 output controls passed independently; exact actual R2 run inspected without reviewer native execution credit.",
       "declared_scope": "Portable reproduction artifact refuses stale/failed/missing/foreign outputs; actual harness with constructed provider only"
     }
   ],
@@ -560,6 +575,25 @@
         "HC07"
       ],
       "reason": "Reproduction-kit r1 independently reviewed and actual current-run evidence inspected; original stale-reuse RED retained. New occurrence packet and review still pending."
+    },
+    {
+      "report": "R6",
+      "previous": 35,
+      "new": 0,
+      "reopened": 0,
+      "qualified_closures": 5,
+      "remaining": 30,
+      "closed_ids": [
+        "CR02",
+        "DP03",
+        "DP04",
+        "DQ02",
+        "IR01"
+      ],
+      "reason": "Revised constructed occurrence source and blind-first cold receiving passed; exact R2 kit source/records independently received; assigned branch and draft PR329 published and read back with same-tree/distinct-commit mapping."
     }
-  ]
+  ],
+  "current_candidate": "4bf69bd5a20fd514fd127a44acd023c9cff251e6",
+  "current_tree": "e56a0bad4a79aef5700285083494f158eacbea76",
+  "pr": 329
 }

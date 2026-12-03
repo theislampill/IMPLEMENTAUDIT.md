@@ -10,6 +10,23 @@ Historical numbered 1–4 and 6–14 and additional item 3 retain the scope reco
 
 No fresh inference is authorized in this environment. The original small subject cannot meet the 32,768-byte reduction minimum. Two natural compactions already observed on that subject do not establish rotation of another subject. The native rows include subject eligibility, protected custody and independent receiving dependencies as well as inference.
 
+## Current reconciled census — R6
+
+Published draft: [PR #329](https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/329), head `4bf69bd5a20fd514fd127a44acd023c9cff251e6`, tree `e56a0bad4a79aef5700285083494f158eacbea76`. **40 total, 10 scoped closures, 30 outstanding.** Full registry and final published-commit package qualification are pending.
+
+| Workstream | Outstanding | Closed in R6 | Next executable action |
+|---|---:|---:|---|
+| Harness capability | 6 | 0 | Complete the remaining exact scoped gates below |
+| Context-health producer | 6 | 0 | Complete the remaining exact scoped gates below |
+| Rotation integration | 6 | 0 | Complete the remaining exact scoped gates below |
+| Deterministic qualification | 0 | 1 | Complete the remaining exact scoped gates below |
+| Cold receiving | 1 | 1 | Complete the remaining exact scoped gates below |
+| Native qualification preparation | 5 | 0 | Complete the remaining exact scoped gates below |
+| Independent review | 3 | 1 | Complete the remaining exact scoped gates below |
+| Draft publication and receiving | 3 | 2 | Complete the remaining exact scoped gates below |
+
+R0 below is the original intake census; `burndown.json` and this current section own the latest reporting projection. No runtime registry or accepted result is replaced.
+
 ## Initial receiving checkpoint — R0
 
 Candidate branch: `pro/dg18-harness-qualification-20261203`.
@@ -99,3 +116,9 @@ Resources are confined to the dedicated clone and sibling `harness-lab`, `produc
 ## R5 — reproduction-kit refusal qualified
 
 36 previous + 0 new/reopened − 1 qualified closure (`HC07`) = **35 outstanding**. Exact repaired launcher rejects reused roots before effects and refuses failed/missing/foreign current supervisor outputs. Nine independent mocked controls passed; the reviewer independently inspected the root-executed exact current harness run. That run observed registration exit 0 and one result; the stalled turn exited 143 without a terminal result. Shared-network limits remain. Original stale-reuse RED and reviewer network-namespace refusal remain recorded. Corrected constructed occurrence suite: nine passes, two optional documentary skips; fresh independent receiving and delta review pending.
+
+## R6 — published checkpoint and revised independent receiving
+
+35 previous + 0 new/reopened − 5 qualified closures (`DQ02`, `CR02`, `IR01`, `DP03`, `DP04`) = **30 outstanding**. R1 source review and fresh blind-first constructed receiving now retain selected-prior and owned original/later verdict facts; no native/model correctness credit is taken. R2 kit review binds the exact committed five-file artifact, nine launcher and four output controls, and independent inspection of the actual current harness run. Original adverse reports remain. Draft PR329 and assigned branch were independently read back through Git and the connector. The connector head is distinct from the local reviewed commit, with exact identical tree; final package identity will use the published head. The first clean registry run was interrupted without terminal evidence; a fresh durable run is active. No full registry result is inferred.
+
+Candidate: `pro/dg18-harness-qualification-20261203` at `4bf69bd5a20fd514fd127a44acd023c9cff251e6`. Claude inference dependency: authentic calibration/custody and the genuine same-subject H0/two-compaction/first-only-JOIN/rotation/cold proof remain. Coordination: principal branch unchanged; prospective R2 receiver integration remains principal-owned. Next action: finish clean registered qualification, published-commit package/install binding, independent kit receiving and the next record checkpoint.
