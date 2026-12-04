@@ -27,6 +27,67 @@ spec.loader.exec_module(owner)
 
 
 class PreparationControls(unittest.TestCase):
+    def test_initial_stage_guard_profiles(self):
+        driver = _preparation_fixture_load('initial_native', OR_SOURCE_TEMPLATE.with_name('owned_stdio_or_start.py'))
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for case in ('valid', 'absent', 'crossed'):
+                prev = {}
+                for role in ('STATE', 'ROADMAP'):
+                    rows = ['## Current phase', '| Phase | ' + ('other' if case == 'crossed' else 'work') + ' |',
+                            '| Status | open |', '| Next action | read |']
+                    payload = dict(continuation=dict(value=dict(phase='work', status='open', next_action='read')))
+                    if case != 'absent':
+                        payload['native_guards'] = dict(owner=role+'.md', value=dict(
+                            schema_version='implementaudit.native-guard-profile.v1', lines=rows))
+                    body = dict(schema_version='implementaudit.canonical-pair.v2', role=role, pair_id='pair', payload=payload)
+                    raw = b'\n'*15 + b'```json\n' + owner.canonical(body).rstrip() + b'\n```\n'
+                    (root / (role+'.md')).write_bytes(raw)
+                    prev[role.lower()+'_sha256'] = hashlib.sha256(raw).hexdigest()
+                if case == 'valid':
+                    driver._initial_profiles(owner, dict(run_root=root), prev)
+                    with self.assertRaisesRegex(ValueError, 'GUARD_PAIR_CHANGED'):
+                        driver._initial_profiles(owner, dict(run_root=root), dict(prev, state_sha256='0'*64))
+                else:
+                    with self.assertRaisesRegex(Exception, 'PROFILE_UNSUPPORTED' if case == 'absent' else 'Current phase Phase'):
+                        driver._initial_profiles(owner, dict(run_root=root), prev)
+
+    def test_initial_stage_requires_selected_typed_preimage(self):
+        driver = _preparation_fixture_load('initial_pre_pointer', OR_SOURCE_TEMPLATE.with_name('owned_stdio_or_start.py'))
+        ctx = dict(controller='holder', controller_oid='a'*40, claim_id='b'*32,
+                   run_root_identity='.IMPLEMENTAUDIT/runs/test-Ab12Cd')
+        old = dict(controller=ctx['controller_oid'], pointer=None, marker=None, invalidation=None)
+        previous = dict(ctx, head='c'*40, tree='d'*40, receipt_ref='refs/test/G0001',
+                        receipt_oid='e'*40, receipt_schema='implementaudit.continuity-receipt.v2',
+                        pointer_oid=None, migration_marker_oid=None, invalidation_oid='none')
+        snapshot = dict(schema='implementaudit.pre-pointer-guard-read.v1', predecessor=previous,
+                        artifacts={'graph':'f'*64}, owner_map_sha256='a'*64)
+        grant = dict(expected_old=old, candidate=previous['head'], tree=previous['tree'],
+                     receipt_token=previous['receipt_ref']+'@'+previous['receipt_oid'],
+                     initial_guard_sha256=hashlib.sha256(owner.canonical(snapshot)).hexdigest())
+        profiles = mock.patch.object(driver, '_initial_profiles')
+        profiles.start()
+        self.addCleanup(profiles.stop)
+        holder = mock.Mock(canonical=owner.canonical)
+        holder.resolve_pre_pointer_guards.return_value = snapshot
+        holder.authorities.return_value = old
+        driver._check_initial(holder, ctx, grant)
+        for change in (dict(marker='a'*40), dict(pointer='a'*40), dict(invalidation='b'*40),
+                       dict(controller='c'*40)):
+            holder.authorities.side_effect = [old, dict(old, **change)]
+            with self.assertRaisesRegex(ValueError, 'INITIAL_BINDING_CHANGED'):
+                driver._check_initial(holder, ctx, grant)
+        holder.authorities.side_effect = None
+        for change in (dict(artifacts={}), dict(owner_map_sha256='b'*64),
+                       dict(predecessor=dict(previous, receipt_oid='f'*40))):
+            holder.resolve_pre_pointer_guards.return_value = dict(snapshot, **change)
+            with self.assertRaisesRegex(ValueError, 'INITIAL_BINDING_CHANGED'):
+                driver._check_initial(holder, ctx, grant)
+        holder.resolve_pre_pointer_guards.side_effect = RuntimeError('typed root refused')
+        with self.assertRaisesRegex(RuntimeError, 'typed root refused'):
+            driver._check_initial(holder, ctx, grant)
+        holder.require_current_generation_join_v1.assert_not_called()
+
     def test_or_stage_a_requires_fixed_grant_before_start(self):
         driver = _preparation_fixture_load('or_stage_a_startup', OR_SOURCE_TEMPLATE.with_name('owned_stdio_or_start.py'))
         with mock.patch.object(driver.subprocess, 'Popen') as start:

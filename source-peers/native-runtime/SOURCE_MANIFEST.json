@@ -316,8 +316,8 @@
   ],
   "prospective_or_unselected_caller": {
     "path": "source-peers/native-runtime/prospective-or/owned_stdio_or_start.py",
-    "bytes": 12163,
-    "sha256": "e87f4ab611b97caae63d55df0b908a0c70fc3bea708f3381db88cd079a18a835",
+    "bytes": 15061,
+    "sha256": "66595958f8e1da2f664dc99e0080bdfc2c7da34737fbe743fca1cb05b9b9eb2b",
     "state": "UNSELECTED_SOURCE_ONLY"
   },
   "prospective_or_files": [

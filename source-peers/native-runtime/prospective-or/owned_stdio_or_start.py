@@ -87,13 +87,58 @@ def _held_pin(owner, stack, pin, maximum, *, image=False):
     return held, raw
 
 
+_INITIAL_STAGE = 'implementaudit.or-owned-stdio-stage-a.initial-v1'
+
+
+def _initial_profiles(owner, context, previous):
+    import types
+    path = Path(owner.__file__).absolute().with_name('read-canonical-pair.py')
+    raw = owner.read_regular(path, max_bytes=31646)
+    require(_descriptor(raw) == {'bytes': 31646, 'sha256': 'd98accc46e5894b613162ff724752969c368785d02f949dd4a518b4075a38c46'}, 'OR_STAGE_A_GUARD_READER_CHANGED')
+    reader = types.ModuleType('_stage_a_canonical_reader')
+    reader.__file__ = str(path)
+    exec(compile(raw, str(path), 'exec'), reader.__dict__)
+    pair = {}
+    for role in ('STATE', 'ROADMAP'):
+        name = role + '.md'
+        pair[name] = owner.read_regular(context['run_root'] / name)
+        require(hashlib.sha256(pair[name]).hexdigest() == previous[role.lower() + '_sha256'],
+                'OR_STAGE_A_GUARD_PAIR_CHANGED')
+    reader.guard_profiles(pair, pre_pointer=True)
+
+
+def _check_initial(owner, context, grant):
+    """No fallback from a managed root. Bind the entire typed pre-pointer read."""
+    old = grant['expected_old']
+    require(type(old) is dict and set(old) == {'controller', 'pointer', 'marker', 'invalidation'}
+            and old['pointer'] is None and old['marker'] is None
+            and old['controller'] == context['controller_oid']
+            and owner.authorities(context) == old, 'OR_STAGE_A_INITIAL_AUTHORITY_CHANGED')
+    snapshot = owner.resolve_pre_pointer_guards(context)
+    previous = snapshot['predecessor']
+    _initial_profiles(owner, context, previous)
+    require(snapshot['schema'] == 'implementaudit.pre-pointer-guard-read.v1'
+            and previous['receipt_schema'] == 'implementaudit.continuity-receipt.v2'
+            and previous['pointer_oid'] is None and previous['migration_marker_oid'] is None
+            and previous['head'] == grant['candidate'] and previous['tree'] == grant['tree']
+            and previous['receipt_ref'] + '@' + previous['receipt_oid'] == grant['receipt_token']
+            and previous['controller_oid'] == old['controller']
+            and all(previous[k] == context[k] for k in ('controller', 'claim_id', 'run_root_identity'))
+            and previous['invalidation_oid'] == (old['invalidation'] or 'none')
+            and hashlib.sha256(owner.canonical(snapshot)).hexdigest() == grant['initial_guard_sha256']
+            and owner.authorities(context) == old, 'OR_STAGE_A_INITIAL_BINDING_CHANGED')
+
+
 def _validate_scope(owner, context, grant):
     fields = {'schema', 'operation', 'effect', 'owner_decision_locator', 'operator',
               'runner_process', 'runner_template', 'subject', 'candidate', 'tree',
               'expected_old', 'receipt_token', 'binary', 'profile', 'profile_config',
               'producer_pins', 'initialize', 'thread_start', 'expires_at_ms', 'maximum_seconds'}
+    initial = type(grant) is dict and grant.get('schema') == _INITIAL_STAGE
+    if initial:
+        fields.add('initial_guard_sha256')
     require(type(grant) is dict and set(grant) == fields
-            and grant['schema'] == 'implementaudit.or-owned-stdio-stage-a.v2'
+            and (initial or grant['schema'] == 'implementaudit.or-owned-stdio-stage-a.v2')
             and grant['effect'] == 'ONE_OR_STARTUP_WITHOUT_MODEL_OR_ROTATION'
             and type(grant['operation']) is str and re.fullmatch('[A-Za-z0-9-]{1,80}', grant['operation'])
             and all(type(grant[key]) is str and grant[key] for key in ('owner_decision_locator', 'operator'))
@@ -107,11 +152,14 @@ def _validate_scope(owner, context, grant):
     for key, revision in (('candidate', 'HEAD'), ('tree', 'HEAD^{tree}')):
         require(owner.git(context['repo'], 'rev-parse', revision).decode().strip() == grant[key],
                 'OR_STAGE_A_CANDIDATE_CHANGED')
-    joined = owner.require_current_generation_join_v1(context)
-    require(joined['receipt_token'] == grant['receipt_token']
-            and owner.managed(context) == grant['expected_old']
-            and joined['pointer_oid'] == grant['expected_old']['pointer']
-            and joined['marker_oid'] == grant['expected_old']['marker'], 'OR_STAGE_A_PREIMAGE_CHANGED')
+    if initial:
+        _check_initial(owner, context, grant)
+    else:
+        joined = owner.require_current_generation_join_v1(context)
+        require(joined['receipt_token'] == grant['receipt_token']
+                and owner.managed(context) == grant['expected_old']
+                and joined['pointer_oid'] == grant['expected_old']['pointer']
+                and joined['marker_oid'] == grant['expected_old']['marker'], 'OR_STAGE_A_PREIMAGE_CHANGED')
     thread = grant['thread_start']
     require(type(grant['initialize']) is dict and type(thread) is dict
             and set(thread) == {'cwd', 'model', 'modelProvider', 'sandbox', 'approvalPolicy', 'experimentalRawEvents'}
@@ -164,7 +212,11 @@ def open_owned_or_stage_a_v1(owner, source, context, *, emit):
         def check():
             for held in handles:
                 held.verify()
-            require(owner.managed(context) == grant['expected_old'], 'OR_STAGE_A_PREIMAGE_ADVANCED')
+            if grant.get('schema') == _INITIAL_STAGE:
+                _check_initial(owner, context, grant)
+                require(time.time_ns() // 1000000 < grant['expires_at_ms'], 'OR_STAGE_A_EXPIRED')
+            else:
+                require(owner.managed(context) == grant['expected_old'], 'OR_STAGE_A_PREIMAGE_ADVANCED')
             require(time.monotonic() < end, 'OR_STAGE_A_DEADLINE')
             return min(end, time.monotonic() + 30)
 
