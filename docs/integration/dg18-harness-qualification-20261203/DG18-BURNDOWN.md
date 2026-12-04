@@ -10,24 +10,30 @@ Historical numbered 1–4 and 6–14 and additional item 3 retain the scope reco
 
 No fresh inference is authorized in this environment. The original small subject cannot meet the 32,768-byte reduction minimum. Two natural compactions already observed on that subject do not establish rotation of another subject. The native rows include subject eligibility, protected custody and independent receiving dependencies as well as inference.
 
-## Current reconciled census — R10
+## Current reconciled census — DG18-B11
 
-Published draft: [PR #329](https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/329). Last verified checkpoint: C5 `feebef7d2513e5eaa204e7239defe990d11cdb02`, tree `ac57984cd828657362a65827baa38d56cdbd3a0d`. The twelve-file product remains unchanged at this record-only recovery boundary.
+Published draft: [PR #329](https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/329). Exact source candidate: `17a384de51992b887d98ee5edbdc7e53dd7204db`, tree `e86b593fb26265caee36bae4b9407b7f0bc4306d`, based on principal `28fd0cdd16accef996e3d44dcbb3b07ffa2b206d`. CP07 and CP08 are separate commits. The complete source boundary has nineteen members; the original twelve postimages remain unchanged.
 
-**42 total, 22 scoped closures, 20 outstanding.** R10 adds CP08, the separate current native JOIN compiler admission investigation. No closure or acceptance is inferred from recovering source, reinitializing task continuity or publishing this record. See [recovery](RECOVERY-CHECKPOINT.md) and [public availability](PUBLIC-RECORD-LOCATIONS.md).
+**42 total, 21 scoped closures, 21 outstanding.** This event reopens NP01 and NP05 for the current successor's exact bindings and complete preflight order, and closes IR01 only after the [final nineteen-member source attestation](SOURCE-ATTESTATION-R2.md). Original scoped awards and failed inputs remain retained. The new [cold gaps](COLD-RECEIVING-INITIAL-GAPS.md) require successor receiving before either preparation row closes again.
 
-| Workstream | Outstanding | Closed in R10 | Current state | Next executable action |
+| Workstream | Outstanding | Closed in DG18-B11 | Current state | Next executable action |
 |---|---:|---:|---|---|
-| Harness capability | 0 | 0 | Published declared scopes retained | Check successor applicability |
-| Context-health producer | 6 | 0 | CP07 reconstruction; new CP08 diagnosis | Reproduce, repair and independently review affected admission owners |
-| Rotation integration | 4 | 0 | Full and composed gates open | Receive affected exact-candidate qualification |
-| Deterministic qualification | 0 | 0 | Published constructed scopes retained | Recheck only changed premises |
-| Cold receiving | 1 | 0 | Authentic same-subject proof unavailable | Keep custody and receiving prerequisites exact |
-| Native qualification preparation | 3 | 0 | Conditional directions reviewed | Bind successor before entitled native execution |
-| Independent review | 3 | 0 | Source successor and final receiving outstanding | Review immutable packets |
-| Draft publication and receiving | 3 | 0 | C5 recovered; unpublished C6 unavailable | Publish coherent recovery and source successors |
+| Harness capability | 0 | 0 | Historical bounded scopes retained | Receive exact package payload carryover |
+| Context-health producer | 6 | 0 | CP07/CP08 source reviewed; integration incomplete | Diagnose actual hosted C5 population and startup refusals |
+| Rotation integration | 4 | 0 | New real token claim passed; four native-claim failures retained | Resolve source-versus-host premises before further qualification |
+| Deterministic qualification | 0 | 0 | Prior constructed awards retained | Qualify only affected new premises |
+| Cold receiving | 1 | 0 | Authentic composed subject unavailable | Receive conditional procedure at documentary scope |
+| Native qualification preparation | 5 | 0 | NP01/NP05 reopened | Bind nineteen-source successor and order preflight first |
+| Independent review | 2 | 1 | IR01 source-only PASS adopted | Receive package and successor documents |
+| Draft publication and receiving | 3 | 0 | Exact source published; record successor pending | Publish and read back coherent records |
 
-Registry-r5 has no received terminal verdict; old private artifacts are now unavailable. No full gate, current Windows runtime, native composition or acceptance claim is made.
+Current clean17a package/install execution completed 924 readback checks without failure; [independent artifact receiving](PACKAGE-INSTALL-17A-REVIEW.md) passed at its exact source/archive/installed-copy scope. Hosted source17a run47261722582 terminated failure at seven local reporting-label diagnostics. Its C5 receipt separately records source-input bound refusal and provider startup cache drift; the API step label does not grant admission. The full registered gate therefore remains unqualified.
+
+The first missing-tokenizer launch has no execution verdict. Managed R2 is terminally failed: seventeen passes and five interpreter setup errors. The independently reviewed namespace correction lets the sole token-claim case pass in R3; four native-claim cases then fail inside their intended execution at template identity or supported-path gates. These results remain distinct; neither an all-bank PASS nor native authority is asserted.
+
+**Candidate:** assigned branch at source17a above; the record-only successor must be separately read back. **Net burn-down:** 20 previous + 0 new + 2 reopened − 1 qualified closure = **21 remaining**. **Claude inference dependency:** CP05 authentic calibration/current observation, and NP03 progression only for missing admissible genuine same-subject events; eligible-subject preflight, rotation and mechanical receiving require no model call themselves. **Coordination:** principal R2 integration, supported Windows/current F and acceptance remain principal/owner held. **Next action:** receive the current documentary successor, correct actual remaining premises, and publish bounded checkpoints.
+
+Reporting labels from the tenth event onward use `DG18-Bnn`, avoiding the repository's durable Rockstar namespace. This is a documentary naming correction only. The historical tenth-event bytes remain available at source17a; its obligation arithmetic is unchanged.
 
 ## Initial receiving checkpoint — R0
 
@@ -151,8 +157,12 @@ The whitespace failure is one trailing space in `evidence/cp06-original-red.log`
 
 **Candidate:** assigned branch at C4 `bfc9b0bac3f35349e536c2bf6bb46d9a9222a8d2`; product4bf unchanged pending repair. **Claude inference dependency:** unchanged. **Coordination:** principal remote again read back as28fd0cdd; current C5 loader/setup source owners are a newly identified integration dependency. **Next action:** preserve and correct the public derivative, independently diagnose/repair current source admission, and qualify only affected successor premises before another complete gate is claimed.
 
-## R10 — recovery and additional live JOIN admission finding
+## DG18-B10 — recovery and additional live JOIN admission finding
 
 Previous outstanding **19**, new **1** (CP08), reopened **0**, qualified closures **0**, remaining **20**. The transient workspace and unpublished C6 were lost; published C5 was cloned and independently identified. Historical scoped evidence remains public, while original private packets are unavailable. Separate live JOIN admission still pins the historical compiler at the current compiler path. Its actual reproduction and repair remain open; it is not silently consolidated into CP07.
 
 **Candidate:** assigned branch at recovered C5 `feebef7d2513e5eaa204e7239defe990d11cdb02`. **Claude inference dependency:** missing genuine same-subject events and conditionally missing authentic calibration observations. **Coordination:** principal28fd unchanged; source admissions stay independently composable. **Next action:** publish this record, reconstruct CP07, reproduce CP08 and receive affected qualification/review.
+
+## DG18-B11 — exact successor source and new receiving gaps
+
+20 previous + 0 new + 2 reopened (`NP01`, `NP05`) − 1 qualified source-review closure (`IR01`) = **21 outstanding**. See the current table and `burndown.json` for the complete reporting population. The original R8 preparation awards remain historical; current source/package bindings and full-kit ordering require fresh successor receiving. Current hosted and tokenizer adverse findings remain open and are not hidden by successful source review or package readback.

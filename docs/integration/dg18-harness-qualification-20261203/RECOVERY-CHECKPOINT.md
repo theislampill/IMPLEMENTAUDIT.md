@@ -24,7 +24,7 @@ The publication-only HCI03 correction rephrases one sentence in the public R8 re
 
 ## Counting and next boundary
 
-R10: previous 19 open + one newly identified CP08 investigation - zero qualified closures = 20 open, across 42 reporting obligations. The 22 prior scoped closures retain their published evidence and original limits. Recovery and publication are preservation steps inside existing obligations, not additional qualification credit.
+DG18-B10: previous 19 open + one newly identified CP08 investigation - zero qualified closures = 20 open, across 42 reporting obligations. The 22 prior scoped closures retain their published evidence and original limits. Recovery and publication are preservation steps inside existing obligations, not additional qualification credit.
 
 Next: reconstruct CP07 with original RED and fresh discriminating controls; independently diagnose CP08; receive complete affected source inventory and review; commit and publish coherent source; then bind exact package/install evidence and receive existing automatic CI. Missing genuine same-subject events and conditionally missing authentic calibration observations remain inference-dependent. Subject admission, rotation mechanics and cold receiving additionally need entitled current subject/custody, not a model call by themselves.
 

@@ -1,20 +1,33 @@
 # DG18 parallel engineering and receiving
 
 This owner-assigned branch provides an intermediate engineering candidate and
-an independently reviewed receiving packet for draft [PR #329](https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/329), targeting `closure/dg16-18`.
+scoped receiving evidence for draft [PR #329](https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/329), targeting `closure/dg16-18`.
 The principal retains integration. The owner retains acceptance, merge, release
-and issue closure. Whole composed DG18 qualification remains open.
+and issue closure. Whole composed DG18 qualification remains open. The corrected
+current native kit is authored and **pending independent successor receiving**;
+the [initial cold GAP](COLD-RECEIVING-INITIAL-GAPS.md) remains preserved.
 
 ## Current evidence boundary
 
-The product checkpoint is `4bf69bd5a20fd514fd127a44acd023c9cff251e6`, tree
-`e56a0bad4a79aef5700285083494f158eacbea76`. The independently reviewed local
-commit `288d84d3970f7196dad21ff971ba2be8db98b5f9` has that exact tree and different
-commit metadata. The last verified publication received here is C5
-`feebef7d2513e5eaa204e7239defe990d11cdb02`, tree
-`ac57984cd828657362a65827baa38d56cdbd3a0d`. Later record checkpoints add the
-reviews linked below without modifying the product. Exact current publication
-readback belongs to the PR and subsequent checkpoint receipt.
+The current engineering source is actual published commit
+`17a384de51992b887d98ee5edbdc7e53dd7204db`, tree
+`e86b593fb26265caee36bae4b9407b7f0bc4306d`. The
+[nineteen-member source manifest](engineering-source-manifest-r2.json) contains
+the original twelve product/fixture postimages, unchanged from
+`4bf69bd5a20fd514fd127a44acd023c9cff251e6` / tree
+`e56a0bad4a79aef5700285083494f158eacbea76`, plus five CP07 and two CP08
+source/test/history members. CP07 was committed as
+`5acfcf8cefb0be1221400a71dfc24403a10f323c`; CP08 is source17a. The
+[final independent source attestation](SOURCE-ATTESTATION-R2.md) binds exactly
+those nineteen members. It does not review every record/harness path or supply
+full registered, platform or native qualification.
+
+The [current planning binding](candidate-bindings-r2.json) distinguishes this
+source, its new archives, historical product4bf, and the still-unresolved final
+principal F/native subject. Subsequent record commits have their own PR readback
+identities and must not be relabelled as the source commit in either older or
+current package inventories. The original [binding](candidate-bindings.json)
+and [C4 binding](candidate-bindings-c4.json) remain unchanged historical snapshots.
 
 The CP06 current-window wall-clock repair and additive source bindings have
 independent exact-source review. The amended constructed occurrence fixture
@@ -24,23 +37,29 @@ stale output reuse and has independent review of nine launcher controls, four
 output controls and inspection of an actual current controlled-provider run.
 These scopes do not supply authentic native qualification.
 
-R10 records **42 total obligations, 22 scoped closures and 20 outstanding**.
+DG18-B11 records **42 total obligations, 21 scoped closures and 21 outstanding**.
+This is the documentary successor to DG18-B10: NP01/NP05 reopen for the two
+fresh cold findings, and IR01 closes only at the independently attested
+nineteen-member source scope. These current report labels are documentary
+identities; they do not alter any durable runtime namespace. No row closes
+through authoring these corrections.
 The [recovery record](RECOVERY-CHECKPOINT.md) preserves the interruption and
 unpublished C6 loss; [public record locations](PUBLIC-RECORD-LOCATIONS.md)
 distinguish available files from original private packets that are now unavailable.
-CP08 separately tracks live native JOIN compiler admission.
 The earlier [R8 review](R8-SCOPE-REVIEW.md) remains historical scoped evidence.
 Existing hosted CI revealed an omitted current C5 compiler admission dependency;
-CP07 is added and IR01/DP01 reopen for its exact successor review and inventory.
+CP07 and the separately discovered CP08 JOIN compiler admission defect now have
+committed repairs and bounded independent source review, with remaining
+qualification obligations kept open.
 The [independent diagnosis](CP07-SOURCE-ADMISSION-DIAGNOSIS.md) confirms the
 existing guard correctly refuses the changed compiler before provider acquisition.
-A narrow additive repair is in progress and is not included in this record-only
-checkpoint. The separate hosted whitespace failure is corrected by an explicitly
+The separate hosted whitespace failure is corrected by an explicitly
 identified one-byte publication derivative; the previously published RED remains
 in Git history. Original private raw captures are now unavailable after interruption. No qualification result is inferred from that edit.
 
-The final receiving review confirms conditional executor directions and keeps
-native dispatch blocked. CP04 complete descendant/native teardown and RI04 the
+Earlier receiving reviews retain their historical scopes; the current directions
+await fresh successor receiving and native dispatch remains blocked. CP04
+complete descendant/native teardown and RI04 the
 full crash/competing-writer matrix remain incomplete. Historical accepted work
 and every original adverse result retain their actual scope. The authentic
 same-subject two-compaction, first-only-JOIN, accepting rotation and independent
@@ -48,14 +67,35 @@ cold proof remain open.
 
 ## Package, harness and gate results
 
-The clean product checkpoint produced the canonical plugin at **591,537 bytes**,
-SHA-256 `fa0b51dd00f9ce097c01a58e887dd078f08edcc97231b3270839d65adc4a5f04`,
-and standalone compatibility archive at **586,934 bytes**, SHA-256
-`566e5169f33fa4a1c66b55ce627136295e8df278fb6c37a2643b9d528e57a6a9`.
-Actual isolated installs, full member/source readback and Claude Code 2.1.333
-registration and five exact body expansions were independently received.
-These are actual harness executions with constructed local provider responses;
-no owner credential, protected profile or inference allowance was used.
+The [clean source17a package receipt](PACKAGE-INSTALL-17A.md) records the actual
+canonical plugin at **591,530 bytes**, SHA-256
+`95e6048c3ea5efa9e7bd4cd32fda2e0d3a55e5493e5292f1f68374c5e62071db`,
+and standalone compatibility archive at **586,936 bytes**, SHA-256
+`8ec99f776104e3764e91e8dc3d152197a2b4c7643c1e3eafbef752262ee660d5`.
+The [independent package review](PACKAGE-INSTALL-17A-REVIEW.md) received exact
+source projections, archive/inventory populations and all 222 installed file
+instances across the three isolated copies. It reconciled all 924 author
+identity/readback checks with zero failures; these are not 924 behavioral tests.
+The original cap/reserve remain unchanged. DP02's full-gate obligation stays open.
+
+The [historical product4bf package/harness receipt](PACKAGE-HARNESS-RECEIVING.md)
+retains its plugin `fa0b51dd...` and standalone `566e5169...` identities. Its
+Claude Code 2.1.333 registration and five exact body expansions were actual
+harness executions with constructed local provider responses. The new package
+review found all 74 canonical source inputs unchanged, supporting bounded
+carryover comparison; it did not rerun native discovery or recreate the lost
+private executable/transcript packet. Old sessions remain at their original
+archive identities. No owner credential, protected profile or inference
+allowance was used by these engineering lanes.
+
+The existing source17a hosted run has a **received terminal failure**: documentary
+identity-label errors and separate C5 input-bound/cache refusals remain recorded
+by root. The current names above correct the reporting collision without
+changing its checker or rewriting the original failure. The tokenizer R2 setup
+failures remain retained; the corrected R3 environment reached four NativeClaim
+body failures after the token-claim control passed. Those results are separate
+from source and package review. Consult the [current burn-down](DG18-BURNDOWN.md)
+for their exact receiving and diagnosis. No current full-registry pass exists.
 
 The full registry r0 refused dirty-source/clean-baseline package binding;
 r1 was interrupted without a terminal marker; **r2 terminated exit 1 with eight
@@ -77,6 +117,10 @@ full gate PASS or Windows runtime qualification.
 
 ## Receiving navigation
 
+- [Current source/package/principal planning binding](candidate-bindings-r2.json)
+- [Nineteen-member source inventory](engineering-source-manifest-r2.json) and [independent attestation](SOURCE-ATTESTATION-R2.md)
+- [Current package/install receipt](PACKAGE-INSTALL-17A.md) and [independent package review](PACKAGE-INSTALL-17A-REVIEW.md)
+- [Initial cold GAP preserved](COLD-RECEIVING-INITIAL-GAPS.md) and [raw/public receiving transformations](evidence/recovery-source-publication-index.json)
 - [Existing hosted CI failures and exact checkout identities](HOSTED-CI-RECEIVING.md)
 - [CP07 independent diagnosis](CP07-SOURCE-ADMISSION-DIAGNOSIS.md)
 - [Remaining engineering gate map](remaining-gate-map/MAP.md)
@@ -95,8 +139,8 @@ full gate PASS or Windows runtime qualification.
 - [Source-owner inventory, exact separable patch and rollback](ENGINEERING-RECEIVING.md)
 - [Requirement-to-evidence map](DG18-REQUIREMENT-EVIDENCE-MAP.md)
 - [Minimal native qualification kit](DG18-NATIVE-QUALIFICATION-KIT.md)
-- [Filled planning bindings](candidate-bindings.json), with unresolved native fields
-- [Package and harness receiving](PACKAGE-HARNESS-RECEIVING.md)
+- [Historical planning bindings](candidate-bindings.json), preserved with their original unresolved fields
+- [Historical package and harness receiving](PACKAGE-HARNESS-RECEIVING.md)
 - [Final independent artifact review](FINAL-ARTIFACT-INDEPENDENT-REVIEW.md)
 - [Final kit and census receiving](FINAL-KIT-RECEIVING.md)
 - [Harness capability](HARNESS-CAPABILITY.md), [supplement](HARNESS-SUPPLEMENT.md)

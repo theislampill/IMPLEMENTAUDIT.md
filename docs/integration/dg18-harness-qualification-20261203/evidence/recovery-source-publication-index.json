@@ -1,0 +1,379 @@
+{
+  "schema": "dg18.recovery-publication-subset.v1",
+  "scope": "Selected reports and result records; original task packet directories are not mirrored in full. These are fresh recovery artifacts, distinct from unavailable pre-interruption private artifacts.",
+  "copies": [
+    {
+      "original_task_relative_path": "recovery-hosted/review-r2/REPORT.md",
+      "original_sha256": "2430ab201933272e0535d4aab97a039259eed5f34249335229c65fae1f48c36a",
+      "original_bytes": 7957,
+      "public_path": "RECOVERY-PUBLICATION-REVIEW.md",
+      "public_sha256": "70da9e9e29d33c11b8cbf77ae5be8db473e44296ce1b5748d0686ab138d00870",
+      "public_bytes": 7967,
+      "transformations": [
+        "Normalize local two-digit report labels to DG18-Bnn in the declared public derivative; original bytes/digest retained."
+      ]
+    },
+    {
+      "original_task_relative_path": "recovery-hosted/review-r2/verification.json",
+      "original_sha256": "c9c483cf490d4a84a3366e5f566b22c5754ac8000e4cadcd4a71e8a870097611",
+      "original_bytes": 13995,
+      "public_path": "evidence/recovery-publication-verification.json",
+      "public_sha256": "a50bdbfbb1a0e6c3bc3c3652d6535b66e293fdea8a2809d87d9bbadd303b0e68",
+      "public_bytes": 14015,
+      "transformations": [
+        "Normalize local two-digit report labels to DG18-Bnn in the declared public derivative; original bytes/digest retained."
+      ]
+    },
+    {
+      "original_task_relative_path": "cp07-recovery/REPORT.md",
+      "original_sha256": "aef81022869b81b65387cbf6dd816f33a7ae9b1f084a56298a3b6cb8ed065bb9",
+      "original_bytes": 13413,
+      "public_path": "CP07-RECOVERY-R2.md",
+      "public_sha256": "aef81022869b81b65387cbf6dd816f33a7ae9b1f084a56298a3b6cb8ed065bb9",
+      "public_bytes": 13413,
+      "transformations": []
+    },
+    {
+      "original_task_relative_path": "cp07-recovery/source-manifest.json",
+      "original_sha256": "f60bc7739cf223644aeb3a0fdfb025fd82e4b88ef99825bcf6b7f13bb79aa4f2",
+      "original_bytes": 1935,
+      "public_path": "evidence/cp07-recovery-r2-source-manifest.json",
+      "public_sha256": "f60bc7739cf223644aeb3a0fdfb025fd82e4b88ef99825bcf6b7f13bb79aa4f2",
+      "public_bytes": 1935,
+      "transformations": []
+    },
+    {
+      "original_task_relative_path": "cp07-recovery/author-results.json",
+      "original_sha256": "e7e20bb31f050572ee37ea21eca0afafa1db12a397bd45d3395a959b12c7ab4d",
+      "original_bytes": 32672,
+      "public_path": "evidence/cp07-recovery-r2-author-results.json",
+      "public_sha256": "59b10ed876e5fe6250b553c79d2643d210ffd36d86e5928bca9ba3d3d0247231",
+      "public_bytes": 32622,
+      "transformations": [
+        "Replace task workspace prefix with <task>/; no verdict or source changes."
+      ]
+    },
+    {
+      "original_task_relative_path": "cp07-recovery/baseline-red.log",
+      "original_sha256": "cdf17ab2480c07eff641eff6c04a2cd6176ed411532f599a66f217317d5fcc17",
+      "original_bytes": 1396,
+      "public_path": "evidence/cp07-recovery-r2-original-red.log",
+      "public_sha256": "35496f170dee66adb8f976cb481507df6c2116fa8e48fda803ba5ca8836c2904",
+      "public_bytes": 1321,
+      "transformations": [
+        "Replace task workspace prefix with <task>/; no verdict or source changes."
+      ]
+    },
+    {
+      "original_task_relative_path": "cp07-recovery/c5-receiving-r2.log",
+      "original_sha256": "bfe5d44b473641d05d1d2afe2b5d6a5b366f9555f6a89211bfeeb012f55861c5",
+      "original_bytes": 6013,
+      "public_path": "evidence/cp07-recovery-r2-receiving.log",
+      "public_sha256": "bfe5d44b473641d05d1d2afe2b5d6a5b366f9555f6a89211bfeeb012f55861c5",
+      "public_bytes": 6013,
+      "transformations": []
+    },
+    {
+      "original_task_relative_path": "recovery-review/cp08-diagnosis/DIAGNOSIS.md",
+      "original_sha256": "841f445a8b9a37c52a792af35182179c8337632bb8994266294e919e845e29d2",
+      "original_bytes": 14029,
+      "public_path": "CP08-SOURCE-ADMISSION-DIAGNOSIS.md",
+      "public_sha256": "841f445a8b9a37c52a792af35182179c8337632bb8994266294e919e845e29d2",
+      "public_bytes": 14029,
+      "transformations": []
+    },
+    {
+      "original_task_relative_path": "recovery-review/cp08-diagnosis/control-results.json",
+      "original_sha256": "7cd63866da0339cbc3dda380890cbdbb824fa4f1f7c65d17ad9c463099eabf0c",
+      "original_bytes": 10778,
+      "public_path": "evidence/cp08-diagnosis-controls.json",
+      "public_sha256": "16b83596b80457d31f4b88aef5ecddd1d1e68ac818684a45e0b6566a65b1a306",
+      "public_bytes": 10403,
+      "transformations": [
+        "Replace task workspace prefix with <task>/; no verdict or source changes."
+      ]
+    },
+    {
+      "original_task_relative_path": "posix-lab/results/composite-two-controls.json",
+      "original_sha256": "99ea6c0cd8e4b7c5d4b0c93c554dbc10ca4f521b23e42df26b64c7a5b838d3fc",
+      "original_bytes": 2285,
+      "public_path": "evidence/recovery-namespace-two-controls.json",
+      "public_sha256": "03ec6bf6541a77ab04978bcda01eb52dcd0df210be3f8cfc97998b1ed448f61d",
+      "public_bytes": 2160,
+      "transformations": [
+        "Replace task workspace prefix with <task>/; no verdict or source changes.",
+        "Normalize bare task-root argv/location values to <task>, including entries without a trailing slash."
+      ]
+    },
+    {
+      "original_task_relative_path": "posix-lab/results/composite-two-controls.log",
+      "original_sha256": "b81c9377e1693503f9047bd15e5105b16b13ad7eb1c61d19c0b05e3bc0e35beb",
+      "original_bytes": 444,
+      "public_path": "evidence/recovery-namespace-two-controls.log",
+      "public_sha256": "b81c9377e1693503f9047bd15e5105b16b13ad7eb1c61d19c0b05e3bc0e35beb",
+      "public_bytes": 444,
+      "transformations": []
+    },
+    {
+      "original_task_relative_path": "recovery-review/cp07-r2/REVIEW.md",
+      "original_sha256": "d11196262fac34a3d89f77fa6aff3e38ddee2dd742e6e1c38766d634a05347b4",
+      "original_bytes": 14392,
+      "public_path": "CP07-INDEPENDENT-REVIEW-R2.md",
+      "public_sha256": "4c015466e1311214f22f0bc58930a2a0330bd69a1e40935bae6abedeb918fe7e",
+      "public_bytes": 14367,
+      "transformations": [
+        "Replace task workspace prefix with <task>/; no verdict or source changes."
+      ]
+    },
+    {
+      "original_task_relative_path": "recovery-hosted/HOSTED-AND-PREREQUISITES.md",
+      "original_sha256": "12164994ea719c97f4044022691c5d778d00b5eda8102005a8c3030e2890444b",
+      "original_bytes": 10018,
+      "public_path": "HOSTED-CI-RECOVERY.md",
+      "public_sha256": "12164994ea719c97f4044022691c5d778d00b5eda8102005a8c3030e2890444b",
+      "public_bytes": 10018,
+      "transformations": []
+    },
+    {
+      "original_task_relative_path": "recovery-hosted/hosted-receiving.json",
+      "original_sha256": "7a5225b1a1f6125cdd7014d757decf209e6534c831eedd6e3948cf012f4cb68f",
+      "original_bytes": 60030,
+      "public_path": "evidence/hosted-recovery-receiving.json",
+      "public_sha256": "ed8a785e79e8badad5d3f5b567b4de41107b00e406920463ec7397e351c42570",
+      "public_bytes": 60062,
+      "transformations": [
+        "Replace one quoted prior checker diagnostic with original-value digest and exact historical location; raw received value remains retained privately."
+      ],
+      "diagnostic_substitutions": [
+        {
+          "json_path": "/runs/0/log/selected_lines/5/text",
+          "original_value_sha256": "d2cfc05f50983b7828bc20a24b93a942c833d45148819f2626515acefae53192"
+        }
+      ]
+    },
+    {
+      "original_task_relative_path": "cp08-recovery/REPORT.md",
+      "original_sha256": "1e2323e64e12ddf24c56b046ba31cb0a85605b0b44af8b74f57d547f664a5bb6",
+      "original_bytes": 10096,
+      "public_path": "CP08-REPAIR.md",
+      "public_sha256": "1e2323e64e12ddf24c56b046ba31cb0a85605b0b44af8b74f57d547f664a5bb6",
+      "public_bytes": 10096,
+      "transformations": []
+    },
+    {
+      "original_task_relative_path": "cp08-recovery/source-manifest.json",
+      "original_sha256": "a28b5eb6e74614391c9315e58433013f0cf5e2ce78e9104881de3175e96d5945",
+      "original_bytes": 1213,
+      "public_path": "evidence/cp08-repair-source-manifest.json",
+      "public_sha256": "a28b5eb6e74614391c9315e58433013f0cf5e2ce78e9104881de3175e96d5945",
+      "public_bytes": 1213,
+      "transformations": []
+    },
+    {
+      "original_task_relative_path": "cp08-recovery/author-results.json",
+      "original_sha256": "ab055354a0bcc230f7e4869066685ec42fc09373d32dd45b214ab36a336faa32",
+      "original_bytes": 9723,
+      "public_path": "evidence/cp08-repair-author-results.json",
+      "public_sha256": "0892afa02d0226a2e52f31a7f25ab01762b56669d17f451e3e9e1d725fd46355",
+      "public_bytes": 9523,
+      "transformations": [
+        "Replace task workspace prefix with <task>/; no verdict or source changes."
+      ]
+    },
+    {
+      "original_task_relative_path": "cp08-recovery/original-bank-red.log",
+      "original_sha256": "9e53cc3add65f842dc1d70e3e580d99ddeeb4db71ed82fa4e6c85a23e2b985fb",
+      "original_bytes": 7969,
+      "public_path": "evidence/cp08-original-bank-red.log",
+      "public_sha256": "7ed33bd0f21e598bca6fb4ed189e2736e795c4aa91ea0155bbb4f598d059ba74",
+      "public_bytes": 7219,
+      "transformations": [
+        "Replace task workspace prefix with <task>/; no verdict or source changes."
+      ]
+    },
+    {
+      "original_task_relative_path": "package-recovery/TOKENIZER-PREREQUISITES.md",
+      "original_sha256": "a920953c1321dbc4e7a3ae9ed26dc8f41ce107c1a90155bf4a9910e6bf3a7901",
+      "original_bytes": 5549,
+      "public_path": "TOKENIZER-PREREQUISITES.md",
+      "public_sha256": "a920953c1321dbc4e7a3ae9ed26dc8f41ce107c1a90155bf4a9910e6bf3a7901",
+      "public_bytes": 5549,
+      "transformations": []
+    },
+    {
+      "original_task_relative_path": "package-recovery/tokenizer-manifest.json",
+      "original_sha256": "f9f3d2e7e72a251c5b79a3cf9dd74ceeceb5f3a54aeb15fb6cc711c648c20acc",
+      "original_bytes": 3590,
+      "public_path": "evidence/tokenizer-prerequisites-manifest.json",
+      "public_sha256": "f9f3d2e7e72a251c5b79a3cf9dd74ceeceb5f3a54aeb15fb6cc711c648c20acc",
+      "public_bytes": 3590,
+      "transformations": []
+    },
+    {
+      "original_task_relative_path": "recovery-review/final-source-receiving/SOURCE-ATTESTATION.md",
+      "original_sha256": "2e24406add13f13dbc61e69b21cc30c079868f1558a16d82506b4e8e7496f756",
+      "original_bytes": 11158,
+      "public_path": "SOURCE-ATTESTATION-R2.md",
+      "public_sha256": "2e24406add13f13dbc61e69b21cc30c079868f1558a16d82506b4e8e7496f756",
+      "public_bytes": 11158,
+      "transformations": []
+    },
+    {
+      "original_task_relative_path": "recovery-review/final-source-receiving/committed-source-binding.json",
+      "original_sha256": "b3a4325f1a00c694bb6ed26e5e0c53a36759a2d670d980469f244e84b5add4f1",
+      "original_bytes": 21577,
+      "public_path": "evidence/committed-source-binding-r2.json",
+      "public_sha256": "b3a4325f1a00c694bb6ed26e5e0c53a36759a2d670d980469f244e84b5add4f1",
+      "public_bytes": 21577,
+      "transformations": []
+    },
+    {
+      "original_task_relative_path": "recovery-review/cp08-successor/REVIEW.md",
+      "original_sha256": "0c9159b4e63f577dbe54cc460225e9bcb215bc2c25493a086b14f1746c23caff",
+      "original_bytes": 10321,
+      "public_path": "CP08-INDEPENDENT-REVIEW.md",
+      "public_sha256": "a604bc36b0a86108cc334890df436e2af69a0be47f0ad836e112f886a07296d0",
+      "public_bytes": 10296,
+      "transformations": [
+        "Replace task workspace prefix with <task>/; no verdict or source changes."
+      ]
+    },
+    {
+      "original_task_relative_path": "recovery-cold-receiver/INITIAL-COLD-ACCOUNT.md",
+      "original_sha256": "31593c2f1acafbbbb5604976e144c0ddc2b822312772279697c22a7fb1d87a0e",
+      "original_bytes": 15813,
+      "public_path": "COLD-RECEIVING-INITIAL-GAPS.md",
+      "public_sha256": "e3e8c27963ea703893fc145df8bf6fa4ae8487da95276f765b6a7d6d6914fe83",
+      "public_bytes": 15818,
+      "transformations": [
+        "Render two-digit local burn-down labels as DG18-Bnn to avoid the maintained durable-identity namespace; original report bytes and digest retained separately."
+      ]
+    },
+    {
+      "original_task_relative_path": "recovery-cold-receiver/initial-inputs.json",
+      "original_sha256": "97b9b211341f5877f5a0885dbe55898b69e9586fd7ce49709b2a736e5f0c99fd",
+      "original_bytes": 2759,
+      "public_path": "evidence/cold-receiving-initial-inputs.json",
+      "public_sha256": "97b9b211341f5877f5a0885dbe55898b69e9586fd7ce49709b2a736e5f0c99fd",
+      "public_bytes": 2759,
+      "transformations": []
+    },
+    {
+      "original_task_relative_path": "recovery-review/tokenizer-environment/REVIEW.md",
+      "original_sha256": "74c5b1e569a0e6d828e61db1856557f294a1c16247f1ee4e5657c780d65a82f6",
+      "original_bytes": 12693,
+      "public_path": "TOKENIZER-ENVIRONMENT-REVIEW.md",
+      "public_sha256": "74c5b1e569a0e6d828e61db1856557f294a1c16247f1ee4e5657c780d65a82f6",
+      "public_bytes": 12693,
+      "transformations": []
+    },
+    {
+      "original_task_relative_path": "recovery-review/tokenizer-environment/receiving.json",
+      "original_sha256": "d41d7374f162ee92d398693de10062ceb8c95538e85c5edd7b5381338363fa55",
+      "original_bytes": 16465,
+      "public_path": "evidence/tokenizer-environment-receiving.json",
+      "public_sha256": "76799ae82b5c226dc854503574283116e5213bd2afc0b5ebc50fd216a5be91d7",
+      "public_bytes": 15515,
+      "transformations": [
+        "Replace task workspace prefix with <task>/; no verdict or source changes.",
+        "Normalize bare task-root argv/location values to <task>, including entries without a trailing slash."
+      ]
+    },
+    {
+      "original_task_relative_path": "package-recovery/candidate-17a/managed/PACKAGE-INSTALL-RECEIVING.md",
+      "original_sha256": "4e0c6700f065b5c4d0b61e1e9e0a85917a84d44b83000900df374e7f1bb94c28",
+      "original_bytes": 11408,
+      "public_path": "PACKAGE-INSTALL-17A.md",
+      "public_sha256": "4e0c6700f065b5c4d0b61e1e9e0a85917a84d44b83000900df374e7f1bb94c28",
+      "public_bytes": 11408,
+      "transformations": []
+    },
+    {
+      "original_task_relative_path": "package-recovery/candidate-17a/managed/receipts/full-readback-verdict.json",
+      "original_sha256": "f9a1d7dd638eb474b2eba202843037090bb25ff4c50e237c5a0ca4286078b13b",
+      "original_bytes": 139861,
+      "public_path": "evidence/package-17a-full-readback.json",
+      "public_sha256": "e251db053e08375db52a2b0f363eed36796e988539e171326bad1ebc970592af",
+      "public_bytes": 108327,
+      "transformations": [
+        "Serialize identical JSON values compactly for bounded transfer; original whitespace retained in sealed raw artifact."
+      ]
+    },
+    {
+      "original_task_relative_path": "package-recovery/candidate-17a/managed/receipts/payload-carryover.json",
+      "original_sha256": "a4911f9e1fce78a20ee078a4f4f4ab39adb337c8c525d2e4ac963d29ac16988f",
+      "original_bytes": 38221,
+      "public_path": "evidence/package-17a-payload-carryover.json",
+      "public_sha256": "a4911f9e1fce78a20ee078a4f4f4ab39adb337c8c525d2e4ac963d29ac16988f",
+      "public_bytes": 38221,
+      "transformations": []
+    },
+    {
+      "original_task_relative_path": "dg18/.IMPLEMENTAUDIT/runs/dg18-remote-checkpoint-receiving-CAmk1N/background/tokenizer-17a-r2/results.json",
+      "original_sha256": "7668ca6603d6c10869fb75cc1c08d8d6d129f0bfcdc0f2ef561130771f5b0f42",
+      "original_bytes": 9215,
+      "public_path": "evidence/tokenizer-r2-results.json",
+      "public_sha256": "5851ccf2d3bd49757ef6d1905437e2db6ed20724018e16ad6bef59ca4f8e35a2",
+      "public_bytes": 8465,
+      "transformations": [
+        "Replace task workspace prefix with <task>/; no verdict or source changes.",
+        "Normalize bare task-root argv/location values to <task>, including entries without a trailing slash."
+      ]
+    },
+    {
+      "original_task_relative_path": "dg18/.IMPLEMENTAUDIT/runs/dg18-remote-checkpoint-receiving-CAmk1N/background/tokenizer-17a-r3/results.json",
+      "original_sha256": "7646d4a53e12e894c0406cd7517d9aa7e9ac21c1040046495d49d848c8cb5b19",
+      "original_bytes": 6787,
+      "public_path": "evidence/tokenizer-r3-results.json",
+      "public_sha256": "a870e1056e2b5bc84bc53b55e4ab9395afdbc7f3e1572447208f5e3572467bd3",
+      "public_bytes": 6187,
+      "transformations": [
+        "Replace task workspace prefix with <task>/; no verdict or source changes.",
+        "Normalize bare task-root argv/location values to <task>, including entries without a trailing slash."
+      ]
+    },
+    {
+      "original_task_relative_path": "package-recovery/ci-17a-terminal/TERMINAL-CI-RECEIVING.md",
+      "original_sha256": "8dfb3b00b86c4adfc2023bf4e631a6492e0ad26f009295975692039623d23267",
+      "original_bytes": 5364,
+      "public_path": "HOSTED-CI-17A-TERMINAL.md",
+      "public_sha256": "8dfb3b00b86c4adfc2023bf4e631a6492e0ad26f009295975692039623d23267",
+      "public_bytes": 5364,
+      "transformations": []
+    },
+    {
+      "original_task_relative_path": "package-recovery/ci-17a-terminal/terminal-receipt.json",
+      "original_sha256": "002ad5332defe33ecc2fc03e1a99c347beb3b683a6e6fce6e8785043b31893d5",
+      "original_bytes": 46942,
+      "public_path": "evidence/hosted-ci-17a-terminal.json",
+      "public_sha256": "0c30a60bacc72da95d84c79e7dc4127600b3ba569dcbd0558c63c5d17c549e11",
+      "public_bytes": 46977,
+      "transformations": [
+        "Documentary two-digit report labels normalized in this public derivative; original exact diagnostics remain bound by original raw SHA256."
+      ]
+    },
+    {
+      "original_task_relative_path": "recovery-review/package-17a/REVIEW.md",
+      "original_sha256": "89337bd97f08d0225b8f298f1726ab36eef6569a162fb32ea5a72ebb9b2e1978",
+      "original_bytes": 13641,
+      "public_path": "PACKAGE-INSTALL-17A-REVIEW.md",
+      "public_sha256": "223163dc0961cbbfa18aa0e823c31dc98a21da852026d430dcf33aa0000360c1",
+      "public_bytes": 13616,
+      "transformations": [
+        "Replace task workspace prefix with <task>/; no evidence-value change."
+      ]
+    },
+    {
+      "original_task_relative_path": "recovery-review/package-17a/receiving.json",
+      "original_sha256": "e86b7c2847c0fd5197ac7534a24cadb4601d7a638964814175b2125f65612c13",
+      "original_bytes": 5434,
+      "public_path": "evidence/package-17a-independent-receiving.json",
+      "public_sha256": "e86b7c2847c0fd5197ac7534a24cadb4601d7a638964814175b2125f65612c13",
+      "public_bytes": 5434,
+      "transformations": []
+    }
+  ],
+  "consumer_inventory_public_sha256": "6588de97ace26b53846bd690eebdcda5424b8283306b2fd3c571ec46bf8bf33f",
+  "native_authority": "NONE",
+  "full_registry_verdict": "NOT_CLAIMED"
+}

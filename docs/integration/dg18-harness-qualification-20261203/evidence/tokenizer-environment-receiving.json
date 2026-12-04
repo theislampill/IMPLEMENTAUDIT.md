@@ -1,0 +1,451 @@
+{
+  "schema": "dg18.tokenizer-environment-independent-receiving.v1",
+  "reviewer": "/root/independent_source_review",
+  "read_only_target": true,
+  "reviewer_native_or_test_execution": false,
+  "root_head": "17a384de51992b887d98ee5edbdc7e53dd7204db",
+  "root_tree": "e86b593fb26265caee36bae4b9407b7f0bc4306d",
+  "qualification_head": "17a384de51992b887d98ee5edbdc7e53dd7204db",
+  "qualification_tree": "e86b593fb26265caee36bae4b9407b7f0bc4306d",
+  "qualification_status": "",
+  "sources": [
+    {
+      "relative_path": "skills/implementaudit/scripts/claim-run.sh",
+      "bytes": 32290,
+      "sha256": "19e789f945adfabe84eb4799b27dac25610dfaaa931103d4e8479bf8922dc0e0",
+      "root_and_qualification_equal_exact_commit": true
+    },
+    {
+      "relative_path": "fixtures/canonical-state-rotation/claim_transaction_test.py",
+      "bytes": 103628,
+      "sha256": "3dfef9e0a19e00c6be3f54b766139cd953e17425924cdd29c66de59a2605eb77",
+      "root_and_qualification_equal_exact_commit": true
+    },
+    {
+      "relative_path": "fixtures/canonical-state-rotation/token_admission_test.py",
+      "bytes": 7217,
+      "sha256": "fe5d9fcae1a25940c0879b59dd2f6116655d99e256dd18d589e87dfd29ffdd3f",
+      "root_and_qualification_equal_exact_commit": true
+    },
+    {
+      "relative_path": "fixtures/canonical-state-rotation/native_or_rotation_test.py",
+      "bytes": 11338,
+      "sha256": "31b1b66602fbb44198b3f9e71f05dd9729070f684d441aed2ed69c04844aa81b",
+      "root_and_qualification_equal_exact_commit": true
+    },
+    {
+      "relative_path": "fixtures/canonical-state-rotation/native_claim_test.py",
+      "bytes": 15340,
+      "sha256": "8e4fc98abb4da841349710fb96a2710e41ecd1af4851a211a778c016a931ddd9",
+      "root_and_qualification_equal_exact_commit": true
+    }
+  ],
+  "received_inputs": [
+    {
+      "path": "<task>/dg18/.IMPLEMENTAUDIT/runs/dg18-remote-checkpoint-receiving-CAmk1N/background/tokenizer-17a-r2/results.json",
+      "bytes": 9215,
+      "sha256": "7668ca6603d6c10869fb75cc1c08d8d6d129f0bfcdc0f2ef561130771f5b0f42",
+      "received_path": "received/results.json"
+    },
+    {
+      "path": "<task>/dg18/.IMPLEMENTAUDIT/runs/dg18-remote-checkpoint-receiving-CAmk1N/background/tokenizer-17a-r2/chain-status.txt",
+      "bytes": 1174,
+      "sha256": "6aa8fb9433ee4cf3692ba8b0e7c73a655e04bf401beefbb9ab9ea064973731aa",
+      "received_path": "received/chain-status.txt"
+    },
+    {
+      "path": "<task>/dg18/.IMPLEMENTAUDIT/runs/dg18-remote-checkpoint-receiving-CAmk1N/background/tokenizer-17a-r2/chain.done",
+      "bytes": 7,
+      "sha256": "6da5b18878e110928643ebcc38dbb7552cf3a296eea56493e23edc2b93eecff8",
+      "received_path": "received/chain.done"
+    },
+    {
+      "path": "<task>/dg18/.IMPLEMENTAUDIT/runs/dg18-remote-checkpoint-receiving-CAmk1N/background/tokenizer-17a-r2/token_admission_test.py.log",
+      "bytes": 2375,
+      "sha256": "24cf0982f8c1260f048f364b74e09d6158b48cb545fb7b251159019a2dae289e",
+      "received_path": "received/token_admission_test.py.log"
+    },
+    {
+      "path": "<task>/dg18/.IMPLEMENTAUDIT/runs/dg18-remote-checkpoint-receiving-CAmk1N/background/tokenizer-17a-r2/native_or_rotation_test.py.log",
+      "bytes": 1945,
+      "sha256": "27d402c4782bcd6069b08c5bcf60e06a35250b8abbfddfaa31b9a27e521c4917",
+      "received_path": "received/native_or_rotation_test.py.log"
+    },
+    {
+      "path": "<task>/dg18/.IMPLEMENTAUDIT/runs/dg18-remote-checkpoint-receiving-CAmk1N/background/tokenizer-17a-r2/native_claim_test.py.log",
+      "bytes": 7116,
+      "sha256": "3f84392b4150f03b4b751daa26ed0bd2dff5d8a8ac1cb192b85225ffa29aacef",
+      "received_path": "received/native_claim_test.py.log"
+    },
+    {
+      "path": "<task>/package-recovery/tokenizer-manifest.json",
+      "bytes": 3590,
+      "sha256": "f9f3d2e7e72a251c5b79a3cf9dd74ceeceb5f3a54aeb15fb6cc711c648c20acc",
+      "received_path": "received/tokenizer-manifest.json"
+    },
+    {
+      "path": "<task>/package-recovery/tokenizer-setup/07-installed-identity.json",
+      "bytes": 54681,
+      "sha256": "53ddc19199de7228d2e552e47baa97929128f1fcb33fb5f834103a331ccd979c",
+      "received_path": "received/07-installed-identity.json"
+    },
+    {
+      "path": "<task>/package-recovery/tokenizer-venv/pyvenv.cfg",
+      "bytes": 382,
+      "sha256": "5d1133afb6d4f8dc71671305f099674ac33111ae453249f69786d68cd8e1efac",
+      "received_path": "received/pyvenv.cfg"
+    },
+    {
+      "path": "<task>/package-recovery/tokenizer-setup-seal.json",
+      "bytes": 5789,
+      "sha256": "ae252423d2a94a40b9056622ebd4cae6c9618c541f82ca6d6206ca67a0860c1f",
+      "received_path": "received/tokenizer-setup-seal.json"
+    },
+    {
+      "path": "<task>/posix-lab/run-tokenizer-banks-r2.py",
+      "bytes": 5980,
+      "sha256": "516e584f94d0ef517bff5aa204a973498ec05df4d82927278d098f7717b0fbf0",
+      "received_path": "received/run-tokenizer-banks-r2.py"
+    },
+    {
+      "path": "<task>/posix-lab/tool-identities.json",
+      "bytes": 352,
+      "sha256": "6f018150a2d3e60b58c0e0f84ffe17590dd016fa6d7069b95be133b8e1f855f6",
+      "received_path": "received/tool-identities.json"
+    }
+  ],
+  "banks": [
+    {
+      "bank": "token_admission_test.py",
+      "exit_code": 1,
+      "run_count": 6,
+      "setup_error_cases": [
+        [
+          "test_claim_cli_publishes_token_only_rotation_and_keeps_fourteen_field_receipt",
+          "__main__.TokenClaimAdmission.test_claim_cli_publishes_token_only_rotation_and_keeps_fourteen_field_receipt"
+        ]
+      ],
+      "runtime_error_messages": [
+        "claim-run.sh: a supported physical Python 3 interpreter is required; set IMPLEMENTAUDIT_PYTHON to its absolute path"
+      ],
+      "log": {
+        "path": "<task>/dg18/.IMPLEMENTAUDIT/runs/dg18-remote-checkpoint-receiving-CAmk1N/background/tokenizer-17a-r2/token_admission_test.py.log",
+        "bytes": 2375,
+        "sha256": "24cf0982f8c1260f048f364b74e09d6158b48cb545fb7b251159019a2dae289e"
+      },
+      "elapsed_wrapper_seconds": 4.881
+    },
+    {
+      "bank": "native_or_rotation_test.py",
+      "exit_code": 0,
+      "run_count": 11,
+      "setup_error_cases": [],
+      "runtime_error_messages": [],
+      "log": {
+        "path": "<task>/dg18/.IMPLEMENTAUDIT/runs/dg18-remote-checkpoint-receiving-CAmk1N/background/tokenizer-17a-r2/native_or_rotation_test.py.log",
+        "bytes": 1945,
+        "sha256": "27d402c4782bcd6069b08c5bcf60e06a35250b8abbfddfaa31b9a27e521c4917"
+      },
+      "elapsed_wrapper_seconds": 17.57
+    },
+    {
+      "bank": "native_claim_test.py",
+      "exit_code": 1,
+      "run_count": 5,
+      "setup_error_cases": [
+        [
+          "test_below_all_thresholds_is_no_effect",
+          "__main__.NativeClaim.test_below_all_thresholds_is_no_effect"
+        ],
+        [
+          "test_health_only_input_reaches_real_claim_cas_and_original_receipt",
+          "__main__.NativeClaim.test_health_only_input_reaches_real_claim_cas_and_original_receipt"
+        ],
+        [
+          "test_public_native_mode_refuses_unadmitted_source_before_archive",
+          "__main__.NativeClaim.test_public_native_mode_refuses_unadmitted_source_before_archive"
+        ],
+        [
+          "test_source_withdrawal_during_actual_cas_is_unknown_without_automatic_recovery",
+          "__main__.NativeClaim.test_source_withdrawal_during_actual_cas_is_unknown_without_automatic_recovery"
+        ]
+      ],
+      "runtime_error_messages": [
+        "claim-run.sh: a supported physical Python 3 interpreter is required; set IMPLEMENTAUDIT_PYTHON to its absolute path",
+        "claim-run.sh: a supported physical Python 3 interpreter is required; set IMPLEMENTAUDIT_PYTHON to its absolute path",
+        "claim-run.sh: a supported physical Python 3 interpreter is required; set IMPLEMENTAUDIT_PYTHON to its absolute path",
+        "claim-run.sh: a supported physical Python 3 interpreter is required; set IMPLEMENTAUDIT_PYTHON to its absolute path"
+      ],
+      "log": {
+        "path": "<task>/dg18/.IMPLEMENTAUDIT/runs/dg18-remote-checkpoint-receiving-CAmk1N/background/tokenizer-17a-r2/native_claim_test.py.log",
+        "bytes": 7116,
+        "sha256": "3f84392b4150f03b4b751daa26ed0bd2dff5d8a8ac1cb192b85225ffa29aacef"
+      },
+      "elapsed_wrapper_seconds": 0.617
+    }
+  ],
+  "interpreters": [
+    {
+      "path": "<task>/package-recovery/tokenizer-venv/bin/python",
+      "exists": true,
+      "symlink": false,
+      "uid": 1000,
+      "gid": 1000,
+      "mode": "0o755",
+      "device": 65040,
+      "inode": 270896,
+      "links": 1,
+      "bytes": 31028464,
+      "sha256": "23bc148d2b48964b621c5561ff2b81c1d9c7b717967a7491efbf12f4304882b5",
+      "resolved": "<task>/package-recovery/tokenizer-venv/bin/python",
+      "magic_hex": "7f454c46"
+    },
+    {
+      "path": "<task>/package-recovery/tokenizer-venv/bin/python3",
+      "exists": true,
+      "symlink": false,
+      "uid": 1000,
+      "gid": 1000,
+      "mode": "0o755",
+      "device": 65040,
+      "inode": 270897,
+      "links": 1,
+      "bytes": 31028464,
+      "sha256": "23bc148d2b48964b621c5561ff2b81c1d9c7b717967a7491efbf12f4304882b5",
+      "resolved": "<task>/package-recovery/tokenizer-venv/bin/python3",
+      "magic_hex": "7f454c46"
+    },
+    {
+      "path": "<task>/package-recovery/tokenizer-venv/bin/python3.12",
+      "exists": true,
+      "symlink": false,
+      "uid": 1000,
+      "gid": 1000,
+      "mode": "0o755",
+      "device": 65040,
+      "inode": 270898,
+      "links": 1,
+      "bytes": 31028464,
+      "sha256": "23bc148d2b48964b621c5561ff2b81c1d9c7b717967a7491efbf12f4304882b5",
+      "resolved": "<task>/package-recovery/tokenizer-venv/bin/python3.12",
+      "magic_hex": "7f454c46"
+    },
+    {
+      "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+      "exists": true,
+      "symlink": false,
+      "uid": 65534,
+      "gid": 65534,
+      "mode": "0o755",
+      "device": 27,
+      "inode": 9223372036854854388,
+      "links": 1,
+      "bytes": 31028464,
+      "sha256": "23bc148d2b48964b621c5561ff2b81c1d9c7b717967a7491efbf12f4304882b5",
+      "resolved": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+      "magic_hex": "7f454c46"
+    },
+    {
+      "path": "/usr/bin/python3",
+      "exists": true,
+      "symlink": true,
+      "uid": 65534,
+      "gid": 65534,
+      "mode": "0o777",
+      "device": 27,
+      "inode": 9223372036855057629,
+      "links": 1,
+      "link_text": "python3.13",
+      "bytes": 6832784,
+      "sha256": "889c603f0d17cb54060951bcf4c4f9b8c9ebd9e52b392c70209bbb9755d797d9",
+      "resolved": "/usr/bin/python3.13",
+      "magic_hex": "7f454c46"
+    },
+    {
+      "path": "/usr/local/bin/python3",
+      "exists": false
+    }
+  ],
+  "same_file_comparisons_outside_namespace": [
+    {
+      "selected": "<task>/package-recovery/tokenizer-venv/bin/python",
+      "leaf_admitted": false,
+      "existing_host_reference_matches": [],
+      "same_file_as_original_runtime": false,
+      "same_bytes_as_original_runtime": true
+    },
+    {
+      "selected": "<task>/package-recovery/tokenizer-venv/bin/python3",
+      "leaf_admitted": true,
+      "existing_host_reference_matches": [],
+      "same_file_as_original_runtime": false,
+      "same_bytes_as_original_runtime": true
+    },
+    {
+      "selected": "<task>/package-recovery/tokenizer-venv/bin/python3.12",
+      "leaf_admitted": true,
+      "existing_host_reference_matches": [],
+      "same_file_as_original_runtime": false,
+      "same_bytes_as_original_runtime": true
+    }
+  ],
+  "host_ancestry_metadata_not_namespace_observation": [
+    {
+      "path": "<task>/package-recovery/tokenizer-venv/bin/python3",
+      "exists": true,
+      "symlink": false,
+      "uid": 1000,
+      "gid": 1000,
+      "mode": "0o755",
+      "device": 65040,
+      "inode": 270897,
+      "links": 1
+    },
+    {
+      "path": "<task>/package-recovery/tokenizer-venv/bin",
+      "exists": true,
+      "symlink": false,
+      "uid": 1000,
+      "gid": 1000,
+      "mode": "0o755",
+      "device": 65040,
+      "inode": 270894,
+      "links": 2
+    },
+    {
+      "path": "<task>/package-recovery/tokenizer-venv",
+      "exists": true,
+      "symlink": false,
+      "uid": 1000,
+      "gid": 1000,
+      "mode": "0o755",
+      "device": 65040,
+      "inode": 270887,
+      "links": 5
+    },
+    {
+      "path": "<task>/package-recovery",
+      "exists": true,
+      "symlink": false,
+      "uid": 1000,
+      "gid": 1000,
+      "mode": "0o755",
+      "device": 65040,
+      "inode": 269452,
+      "links": 12
+    },
+    {
+      "path": "<task>",
+      "exists": true,
+      "symlink": false,
+      "uid": 1000,
+      "gid": 1000,
+      "mode": "0o755",
+      "device": 65040,
+      "inode": 131738,
+      "links": 14
+    },
+    {
+      "path": "/workspace/scratch",
+      "exists": true,
+      "symlink": false,
+      "uid": 1000,
+      "gid": 1000,
+      "mode": "0o700",
+      "device": 65040,
+      "inode": 917505,
+      "links": 21
+    },
+    {
+      "path": "/workspace",
+      "exists": true,
+      "symlink": false,
+      "uid": 1000,
+      "gid": 1000,
+      "mode": "0o777",
+      "device": 65040,
+      "inode": 2,
+      "links": 8
+    },
+    {
+      "path": "/",
+      "exists": true,
+      "symlink": false,
+      "uid": 1000,
+      "gid": 1000,
+      "mode": "0o755",
+      "device": 34,
+      "inode": 2,
+      "links": 12
+    }
+  ],
+  "r2_usrbin_entries": [
+    {
+      "path": "<task>/posix-lab/usr-bin/python",
+      "exists": false
+    },
+    {
+      "path": "<task>/posix-lab/usr-bin/python3",
+      "exists": true,
+      "symlink": true,
+      "uid": 1000,
+      "gid": 1000,
+      "mode": "0o777",
+      "device": 65040,
+      "inode": 268806,
+      "links": 1,
+      "link_text": "/native-bin/python3"
+    },
+    {
+      "path": "<task>/posix-lab/usr-bin/python3.12",
+      "exists": false
+    },
+    {
+      "path": "<task>/posix-lab/usr-bin/python3.13",
+      "exists": true,
+      "symlink": true,
+      "uid": 1000,
+      "gid": 1000,
+      "mode": "0o777",
+      "device": 65040,
+      "inode": 268807,
+      "links": 1,
+      "link_text": "/native-bin/python3.13"
+    },
+    {
+      "path": "<task>/posix-lab/usr-bin/bash",
+      "exists": true,
+      "symlink": false,
+      "uid": 1000,
+      "gid": 1000,
+      "mode": "0o755",
+      "device": 65040,
+      "inode": 267941,
+      "links": 1
+    },
+    {
+      "path": "<task>/posix-lab/usr-bin/git",
+      "exists": true,
+      "symlink": false,
+      "uid": 1000,
+      "gid": 1000,
+      "mode": "0o755",
+      "device": 65040,
+      "inode": 268305,
+      "links": 1
+    }
+  ],
+  "interpreter_version_received_from_existing_identity": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "proposed_namespace_change": {
+    "existing_r2_usrbin_untouched": true,
+    "separate_task_directory": "<task>/posix-lab/usr-bin-tokenizer",
+    "python3_symlink_target": "<task>/package-recovery/tokenizer-venv/bin/python3",
+    "mount_at": "/usr/bin",
+    "venv_read_only_bind": "<task>/package-recovery/tokenizer-venv",
+    "same_file_reference_reason": "New namespace /usr/bin/python3 resolves to the selected regular venv/bin/python3 inode.",
+    "root_custody_reason": "Task-owned uid maps to namespace uid0; generated namespace ancestors must be uid0 and non-group/world-writable.",
+    "executed_by_reviewer": false,
+    "native_custody_or_host_installation_proof": false
+  },
+  "conclusion": "PASS bounded environment-correction plan; actual corrected selection and five case outcomes remain unexecuted in this review."
+}

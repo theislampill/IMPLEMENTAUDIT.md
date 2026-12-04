@@ -2,6 +2,12 @@
 
 **Authored draft for independent receiving. No award, acceptance, closure or currentness is issued here.** This map accompanies [DG18-NATIVE-QUALIFICATION-KIT.md](DG18-NATIVE-QUALIFICATION-KIT.md). It maps every original numbered criterion, all five additional items, all four criterion-5 amendment controls, and the later carryover/cost rulings. Commission engineering rows are cross-references, not replacement acceptance criteria.
 
+## Current engineering successor — DG18-B11
+
+The current source boundary is nineteen members at `17a384de51992b887d98ee5edbdc7e53dd7204db`, tree `e86b593fb26265caee36bae4b9407b7f0bc4306d`; base28fd remains unchanged. [Source attestation](SOURCE-ATTESTATION-R2.md) independently receives that exact scope. Historical E01–E11 and later source/fixture/harness evidence below retain their named original subjects. Current package/install execution is in [PACKAGE-INSTALL-17A.md](PACKAGE-INSTALL-17A.md), independently received at source/archive/installed-copy scope in [PACKAGE-INSTALL-17A-REVIEW.md](PACKAGE-INSTALL-17A-REVIEW.md). The source17a hosted gate failed; no full registry result is inferred.
+
+The [current census](burndown.json) is42 total /21 scoped closures /21 open. NP01/NP05 are reopened after [fresh cold receiving](COLD-RECEIVING-INITIAL-GAPS.md); IR01 alone closes at nineteen-path source scope. CP07 and CP08 are `IMPLEMENTED_PENDING_QUALIFICATION`. The actual principal native candidate F, subject admission, producer/custody, calibration and authentic composed proof remain unresolved. The current nineteen-path manifest is additive to the historical twelve-path inventory.
+
 ## 1. Governing records and disposition rules
 
 | Record | Use in this map |
@@ -157,3 +163,21 @@ If an original body is genuinely unrecoverable under the owner ruling, label the
 | Independent receiver, reviewer and decider | Separate semantic derivation, exact-tree review and entitled acceptance. Implementation, fixtures and packet author have no closure authority. |
 
 The candidate keeps generation-v1, projection-v2, fourteen-field receipt-v3 and acyclic F0–F9 ordering. Any required protocol or ownership change is an explicit existing-owner decision, not a kit workaround. TC06/TC11 prevent disabling new writers from silently retiring old-reader/retention duties or changing historical validity. All unfinished rows stay visible for the principal; no whole-R0039 disposition is inferred.
+
+## Recovery admission findings and unchanged requirement scope
+
+Historical DG18-B10 added CP08 to the existing reporting census: **42 obligations, 22 prior scoped
+closures, 20 outstanding**. The full contract and six reporting categories above
+remain unchanged. No inference-blocked or authority-blocked native obligation is
+counted complete.
+
+| Finding | Actual owner and evidence | Current reporting category | Remaining receiving |
+|---|---|---|---|
+| CP07 current C5 compiler admission | Existing fixed loader/setup; [fresh R2 reconstruction](CP07-RECOVERY-R2.md), original refusal and positive/adverse controls | IMPLEMENTED_PENDING_QUALIFICATION | Source attestation PASS at nineteen-path scope; hosted C5 input-bound/cache refusals and applicable full gate remain unresolved |
+| CP08 current native JOIN compiler admission | Existing native JOIN constructor; [independent diagnosis](CP08-SOURCE-ADMISSION-DIAGNOSIS.md), [repair](CP08-REPAIR.md) and [independent source review](CP08-INDEPENDENT-REVIEW.md) | IMPLEMENTED_PENDING_QUALIFICATION | Complete thirteen-case constructed file passed; actual native JOIN and applicable full gate remain unqualified |
+| Recovery publication availability | [Recovery checkpoint](RECOVERY-CHECKPOINT.md), [selected public files](PUBLIC-RECORD-LOCATIONS.md), [non-author record review](RECOVERY-PUBLICATION-REVIEW.md) | QUALIFIED_AT_DECLARED_SCOPE for seven record files only | Later source and evidence deltas need their own exact receiving; no DG18 acceptance |
+
+The latest public #215 evidence comment7341562914 was reread during recovery and
+still assigns unpublished R2 producer integration and protected/native composition
+to the principal. Its measured category/API discrepancies and all earlier subjects
+remain distinct. No constructed provider or fixture result resolves that calibration.

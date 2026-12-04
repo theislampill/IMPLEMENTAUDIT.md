@@ -141,7 +141,9 @@
       "result": "IMPLEMENTED_PENDING_QUALIFICATION",
       "state": "ACTIVE",
       "evidence": [],
-      "review": "Engineering evidence collected; final scope and independent receiving pending"
+      "review": "Engineering evidence collected; final scope and independent receiving pending",
+      "execution_frontier": "engineering_dependency",
+      "execution_owner": "parallel portable executor"
     },
     {
       "id": "CP04",
@@ -154,7 +156,9 @@
       "evidence": [],
       "review": "Engineering evidence collected; final scope and independent receiving pending",
       "dependency": "Complete native descendant/process-tree custody and cleanup remains unqualified. Direct-child constructed success and bounded descendant refusal do not establish full teardown.",
-      "direct_claude_inference_required": false
+      "direct_claude_inference_required": false,
+      "execution_frontier": "principal_or_owner_owned",
+      "execution_owner": "principal Codex executor"
     },
     {
       "id": "CP05",
@@ -167,7 +171,9 @@
       "evidence": [],
       "review": "pending",
       "dependency": "Authentic actual-host semantics, source/issuer entitlement and custody; admissible existing captures may support analysis. Fresh inference is conditional on missing evidence, not mandatory by label. A fresh accepting lease cannot be manufactured from history.",
-      "direct_claude_inference_required": "CONDITIONAL_IF_ADMISSIBLE_EXISTING_EVIDENCE_INSUFFICIENT"
+      "direct_claude_inference_required": "CONDITIONAL_IF_ADMISSIBLE_EXISTING_EVIDENCE_INSUFFICIENT",
+      "execution_frontier": "authentic_inference_dependency",
+      "execution_owner": "principal Codex executor"
     },
     {
       "id": "RI01",
@@ -178,7 +184,9 @@
       "result": "IMPLEMENTED_PENDING_QUALIFICATION",
       "state": "ACTIVE",
       "evidence": [],
-      "review": "Engineering evidence collected; final scope and independent receiving pending"
+      "review": "Engineering evidence collected; final scope and independent receiving pending",
+      "execution_frontier": "independently_executable",
+      "execution_owner": "parallel portable executor"
     },
     {
       "id": "RI02",
@@ -205,7 +213,9 @@
       "result": "IMPLEMENTED_PENDING_QUALIFICATION",
       "state": "ACTIVE",
       "evidence": [],
-      "review": "Engineering evidence collected; final scope and independent receiving pending"
+      "review": "Engineering evidence collected; final scope and independent receiving pending",
+      "execution_frontier": "engineering_dependency",
+      "execution_owner": "parallel portable executor"
     },
     {
       "id": "RI04",
@@ -216,7 +226,9 @@
       "result": "IMPLEMENTED_PENDING_QUALIFICATION",
       "state": "ACTIVE",
       "evidence": [],
-      "review": "Engineering evidence collected; final scope and independent receiving pending"
+      "review": "Engineering evidence collected; final scope and independent receiving pending",
+      "execution_frontier": "independently_executable",
+      "execution_owner": "parallel portable executor"
     },
     {
       "id": "RI05",
@@ -242,7 +254,9 @@
       "result": "BLOCKED_BY_ENVIRONMENT_OR_AUTHORITY",
       "state": "BLOCKED",
       "evidence": [],
-      "review": "pending"
+      "review": "pending",
+      "execution_frontier": "principal_or_owner_owned",
+      "execution_owner": "principal Codex executor"
     },
     {
       "id": "DQ01",
@@ -351,23 +365,35 @@
       "evidence": [],
       "review": "pending",
       "dependency": "Complete same-subject successor and independent entitled semantic receiver with bound identity and exposure order. Mechanical receiving is deterministic; semantic receiving can use a human or separately available model without an additional owner Claude turn.",
-      "direct_claude_inference_required": false
+      "direct_claude_inference_required": false,
+      "execution_frontier": "principal_or_owner_owned",
+      "execution_owner": "principal Codex executor"
     },
     {
       "id": "NP01",
       "workstream": "Native qualification preparation",
       "obligation": "Exact source/package/harness and producer/custody setup instructions",
       "contract": "commission 9",
-      "closed": true,
-      "result": "QUALIFIED_AT_DECLARED_SCOPE",
-      "state": "DONE",
+      "closed": false,
+      "result": "PREPARED_NOT_EXECUTED",
+      "state": "open",
       "evidence": [
         "DG18-NATIVE-QUALIFICATION-KIT.md",
         "candidate-bindings.json",
-        "FINAL-KIT-RECEIVING.md"
+        "FINAL-KIT-RECEIVING.md",
+        "COLD-RECEIVING-INITIAL-GAPS.md"
       ],
-      "review": "R8-SCOPE-REVIEW.md; exact proposed scope independently received at raw report SHA256 6df0491e5c68674f44018f5a2b83e40169344cc6512531f7b38ce0fa93b9a7da. HC02 public derivative separately received in PERMISSION-PUBLICATION-REVIEW.md.",
-      "declared_scope": "Independently reviewed exact available candidate/package/harness setup directions and explicit producer/custody prerequisites. Native fields remain unresolved; setup/execution is PREPARED_NOT_EXECUTED."
+      "review": "Successor independent receiving pending; historical R8 award retained at original input scope.",
+      "declared_scope": "Independently reviewed exact available candidate/package/harness setup directions and explicit producer/custody prerequisites. Native fields remain unresolved; setup/execution is PREPARED_NOT_EXECUTED.",
+      "historical_award": {
+        "closed": true,
+        "result": "QUALIFIED_AT_DECLARED_SCOPE",
+        "review": "R8-SCOPE-REVIEW.md; exact proposed scope independently received at raw report SHA256 6df0491e5c68674f44018f5a2b83e40169344cc6512531f7b38ce0fa93b9a7da. HC02 public derivative separately received in PERMISSION-PUBLICATION-REVIEW.md.",
+        "declared_scope": "Independently reviewed exact available candidate/package/harness setup directions and explicit producer/custody prerequisites. Native fields remain unresolved; setup/execution is PREPARED_NOT_EXECUTED."
+      },
+      "reopened_reason": "Fresh cold receiver CR-G1 found current successor source/package bindings still naming the historical twelve-path candidate.",
+      "execution_frontier": "independently_executable",
+      "execution_owner": "parallel portable executor"
     },
     {
       "id": "NP02",
@@ -380,7 +406,9 @@
       "evidence": [],
       "review": "pending",
       "dependency": "Principal must provide an entitled actual current subject, complete schema/owner-map/artifact population and measurable reducible material; preflight is deterministic and should precede scarce inference.",
-      "direct_claude_inference_required": false
+      "direct_claude_inference_required": false,
+      "execution_frontier": "principal_or_owner_owned",
+      "execution_owner": "principal Codex executor"
     },
     {
       "id": "NP03",
@@ -393,7 +421,9 @@
       "evidence": [],
       "review": "pending",
       "dependency": "First determine whether qualifying same-subject physical occurrence/JOIN evidence remains admissible. If either genuine natural occurrence is missing on the eventual eligible subject, ordinary commissioned host/model progression is required. Do not transfer events from another subject or force compaction.",
-      "direct_claude_inference_required": "CONDITIONAL_IF_GENUINE_SAME_SUBJECT_OCCURRENCES_MISSING"
+      "direct_claude_inference_required": "CONDITIONAL_IF_GENUINE_SAME_SUBJECT_OCCURRENCES_MISSING",
+      "execution_frontier": "authentic_inference_dependency",
+      "execution_owner": "principal Codex executor"
     },
     {
       "id": "NP04",
@@ -406,39 +436,55 @@
       "evidence": [],
       "review": "pending",
       "dependency": "Actual eligible subject, both payoffs, currentness/custody/sole owner and any applicable authentic native lease. Model progression may be an upstream NP03 dependency; rotation itself is zero-model work.",
-      "direct_claude_inference_required": false
+      "direct_claude_inference_required": false,
+      "execution_frontier": "principal_or_owner_owned",
+      "execution_owner": "principal Codex executor"
     },
     {
       "id": "NP05",
       "workstream": "Native qualification preparation",
       "obligation": "Executor-ready minimal native procedure with expected outcomes and non-verdicts",
       "contract": "commission 9,11",
-      "closed": true,
-      "result": "QUALIFIED_AT_DECLARED_SCOPE",
-      "state": "DONE",
+      "closed": false,
+      "result": "PREPARED_NOT_EXECUTED",
+      "state": "open",
       "evidence": [
         "DG18-NATIVE-QUALIFICATION-KIT.md",
         "FINAL-KIT-RECEIVING.md",
-        "DG18-REQUIREMENT-EVIDENCE-MAP.md"
+        "DG18-REQUIREMENT-EVIDENCE-MAP.md",
+        "COLD-RECEIVING-INITIAL-GAPS.md"
       ],
-      "review": "R8-SCOPE-REVIEW.md; exact proposed scope independently received at raw report SHA256 6df0491e5c68674f44018f5a2b83e40169344cc6512531f7b38ce0fa93b9a7da. HC02 public derivative separately received in PERMISSION-PUBLICATION-REVIEW.md.",
-      "declared_scope": "Independently received conditional executor procedure with outcomes/non-verdicts, admission before progression and minimum remaining inference dependencies. Actual native execution remains NP02-NP04/CR03."
+      "review": "Successor independent receiving pending; historical R8 award retained at original input scope.",
+      "declared_scope": "Independently received conditional executor procedure with outcomes/non-verdicts, admission before progression and minimum remaining inference dependencies. Actual native execution remains NP02-NP04/CR03.",
+      "historical_award": {
+        "closed": true,
+        "result": "QUALIFIED_AT_DECLARED_SCOPE",
+        "review": "R8-SCOPE-REVIEW.md; exact proposed scope independently received at raw report SHA256 6df0491e5c68674f44018f5a2b83e40169344cc6512531f7b38ce0fa93b9a7da. HC02 public derivative separately received in PERMISSION-PUBLICATION-REVIEW.md.",
+        "declared_scope": "Independently received conditional executor procedure with outcomes/non-verdicts, admission before progression and minimum remaining inference dependencies. Actual native execution remains NP02-NP04/CR03."
+      },
+      "reopened_reason": "Fresh cold receiver CR-G2 found the full numbered procedure obtains missing compactions before subject/payoff preflight; short entry already orders preflight first.",
+      "execution_frontier": "independently_executable",
+      "execution_owner": "parallel portable executor"
     },
     {
       "id": "IR01",
       "workstream": "Independent review",
       "obligation": "Non-author exact-source review of each material repair and adverse controls",
       "contract": "original F9; commission 10",
-      "closed": false,
-      "result": "IMPLEMENTED_PENDING_QUALIFICATION",
-      "state": "open",
+      "closed": true,
+      "result": "QUALIFIED_AT_DECLARED_SCOPE",
+      "state": "DONE",
       "evidence": [
         "SOURCE-REVIEW.md",
         "SOURCE-REVIEW-R1.md",
-        "HARNESS-KIT-REVIEW-R2.md"
+        "HARNESS-KIT-REVIEW-R2.md",
+        "SOURCE-ATTESTATION-R2.md",
+        "evidence/committed-source-binding-r2.json",
+        "CP07-INDEPENDENT-REVIEW-R2.md",
+        "CP08-INDEPENDENT-REVIEW.md"
       ],
-      "review": "Independent exact-source review of 12-file R1 packet plus exact R2 portable kit review PASS. Original REDs and reviewer visibility limitations retained.",
-      "declared_scope": "Exact source and controlled-provider artifact review only; not full registered qualification or authentic DG18 acceptance.",
+      "review": "Final independent nineteen-member committed source attestation PASS; exact17a/treee86b, authoring_context_reuse:no, other_reviewer_output_seen:yes; full registry/native scopes excluded.",
+      "declared_scope": "Exact nineteen-path source boundary, including CP07 five paths and CP08 two paths, baseline REDs and discriminating controls. Original twelve postimages unchanged. No whole-tree, hosted, supported-host, native or acceptance verdict.",
       "reopened_reason": "Existing hosted CI revealed an omitted current C5 compiler admission dependency. Original exact-source review/inventory remains historical; repair requires a successor review and complete affected-owner inventory."
     },
     {
@@ -466,7 +512,9 @@
       "state": "READY",
       "evidence": [],
       "review": "pending",
-      "dependency": "Actual supported-Windows successor disposition, exact F carryover map and source comparison; historical W-FULL measurement is not a current-candidate measurement"
+      "dependency": "Actual supported-Windows successor disposition, exact F carryover map and source comparison; historical W-FULL measurement is not a current-candidate measurement",
+      "execution_frontier": "principal_or_owner_owned",
+      "execution_owner": "principal Codex executor"
     },
     {
       "id": "IR04",
@@ -477,7 +525,9 @@
       "result": "BLOCKED_BY_ENVIRONMENT_OR_AUTHORITY",
       "state": "BLOCKED",
       "evidence": [],
-      "review": "pending"
+      "review": "pending",
+      "execution_frontier": "principal_or_owner_owned",
+      "execution_owner": "owner"
     },
     {
       "id": "DP01",
@@ -491,11 +541,15 @@
         "ENGINEERING-RECEIVING.md",
         "engineering-source-manifest-r1.json",
         "FINAL-KIT-RECEIVING.md",
-        "FINAL-ARTIFACT-INDEPENDENT-REVIEW.md"
+        "FINAL-ARTIFACT-INDEPENDENT-REVIEW.md",
+        "engineering-source-manifest-r2.json",
+        "SOURCE-ATTESTATION-R2.md"
       ],
       "review": "R8-SCOPE-REVIEW.md; exact proposed scope independently received at raw report SHA256 6df0491e5c68674f44018f5a2b83e40169344cc6512531f7b38ce0fa93b9a7da. HC02 public derivative separately received in PERMISSION-PUBLICATION-REVIEW.md.",
       "declared_scope": "Exact base/product/record identities, complete twelve-file product-source inventory and separable patch/rollback independently received. Later record/source changes need new inventory/readback.",
-      "reopened_reason": "Existing hosted CI revealed an omitted current C5 compiler admission dependency. Original exact-source review/inventory remains historical; repair requires a successor review and complete affected-owner inventory."
+      "reopened_reason": "Existing hosted CI revealed an omitted current C5 compiler admission dependency. Original exact-source review/inventory remains historical; repair requires a successor review and complete affected-owner inventory.",
+      "execution_frontier": "independently_executable",
+      "execution_owner": "parallel portable executor"
     },
     {
       "id": "DP02",
@@ -503,10 +557,16 @@
       "obligation": "Applicable package/inventory and isolated-install parity at candidate identity",
       "contract": "original numbered 10,11; R001E/R0034; commission 10,11",
       "closed": false,
-      "result": "NOT_CLAIMED",
+      "result": "IMPLEMENTED_PENDING_QUALIFICATION",
       "state": "READY",
-      "evidence": [],
-      "review": "pending"
+      "evidence": [
+        "PACKAGE-INSTALL-17A.md",
+        "evidence/package-17a-full-readback.json",
+        "PACKAGE-INSTALL-17A-REVIEW.md"
+      ],
+      "review": "Exact clean17a archive/source/installed-copy receiving independently PASS; applicable full registered gate remains failed/incomplete. No DP02 closure.",
+      "execution_frontier": "engineering_dependency",
+      "execution_owner": "parallel portable executor"
     },
     {
       "id": "DP03",
@@ -547,7 +607,9 @@
       "result": "NOT_CLAIMED",
       "state": "READY",
       "evidence": [],
-      "review": "pending"
+      "review": "pending",
+      "execution_frontier": "engineering_dependency",
+      "execution_owner": "parallel portable executor"
     },
     {
       "id": "CP06",
@@ -562,7 +624,9 @@
         "PRODUCER-FINDINGS.md",
         "SOURCE-REVIEW.md"
       ],
-      "review": "Exact integrated source review PASS; full registered/package qualification pending"
+      "review": "Exact integrated source review PASS; full registered/package qualification pending",
+      "execution_frontier": "engineering_dependency",
+      "execution_owner": "parallel portable executor"
     },
     {
       "id": "HC07",
@@ -589,12 +653,16 @@
       "obligation": "Restore exact current C5 execution-member admission for the DG18 compiler successor without repinning historical domains",
       "contract": "commission 2,7,10; existing fixed C5 source-owner admission contract",
       "closed": false,
-      "result": "NOT_CLAIMED",
-      "state": "open",
+      "result": "IMPLEMENTED_PENDING_QUALIFICATION",
+      "state": "ACTIVE",
       "evidence": [
-        "Hosted PR329 runs 47176789586 / 47183323174 / 47191308633: receive-current-input step ValueError; old compiler pin 4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265 differs from current ece3ee8ba6f6c40ced9dd46f100fed9850d28507f55829c5c50c032fe14275a2."
+        "Hosted PR329 runs 47176789586 / 47183323174 / 47191308633: receive-current-input step ValueError; old compiler pin 4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265 differs from current ece3ee8ba6f6c40ced9dd46f100fed9850d28507f55829c5c50c032fe14275a2.",
+        "CP07-RECOVERY-R2.md",
+        "CP07-INDEPENDENT-REVIEW-R2.md"
       ],
-      "review": "Read-only source-cause diagnosis in progress; no repair or closure claimed."
+      "review": "Exact committed source and discriminating controls independently received PASS; applicable integrated qualification remains incomplete.",
+      "execution_frontier": "independently_executable",
+      "execution_owner": "parallel portable executor"
     },
     {
       "id": "CP08",
@@ -602,13 +670,17 @@
       "obligation": "Diagnose and repair exact current native JOIN compiler admission with discriminating no-native controls",
       "contract": "commission 2,7,8,10; existing native JOIN source-custody contract",
       "closed": false,
-      "result": "NOT_CLAIMED",
-      "state": "open",
+      "result": "IMPLEMENTED_PENDING_QUALIFICATION",
+      "state": "ACTIVE",
       "evidence": [
         "RECOVERY-CHECKPOINT.md",
-        "scripts/native-join-completion.py::NativeJoinReader.__init__: old compiler4870 digest at current compiler path; actual current ece3 digest"
+        "scripts/native-join-completion.py::NativeJoinReader.__init__: old compiler4870 digest at current compiler path; actual current ece3 digest",
+        "CP08-REPAIR.md",
+        "CP08-INDEPENDENT-REVIEW.md"
       ],
-      "review": "Static finding received; actual reproduction, warranted repair and non-author review outstanding."
+      "review": "Exact committed source and discriminating controls independently received PASS; applicable integrated qualification remains incomplete.",
+      "execution_frontier": "engineering_dependency",
+      "execution_owner": "parallel portable executor"
     }
   ],
   "events": [
@@ -751,7 +823,7 @@
       "reason": "Read-only receipt of existing hosted CI found a transitive current C5 source-admission gap and a separate whitespace failure in the public original-RED derivative. CP07 requires an exact successor admission tuple; source review and complete semantic-owner inventory reopen for the affected repair. Whitespace correction remains inside the existing publication obligation, with original raw RED preserved."
     },
     {
-      "report": "R10",
+      "report": "DG18-B10",
       "previous": 19,
       "new": 1,
       "reopened": 0,
@@ -761,15 +833,31 @@
         "CP08"
       ],
       "reason": "Published C5 recovered after transient workspace loss. Separate native JOIN current compiler admission requires diagnosis; lost unpublished C6 and incomplete registry-r5 receive no qualification credit. Historical scopes remain unchanged."
+    },
+    {
+      "report": "DG18-B11",
+      "previous": 20,
+      "new": 0,
+      "reopened": 2,
+      "reopened_ids": [
+        "NP01",
+        "NP05"
+      ],
+      "qualified_closures": 1,
+      "closed_ids": [
+        "IR01"
+      ],
+      "remaining": 21,
+      "reason": "Fresh cold receiving reopens current candidate/setup binding and complete preflight ordering; exact nineteen-member source attestation closes IR01 only. Hosted17a gate failed; current C5 source-bound and provider-startup refusals remain. Corrected namespace token claim passed; four native-claim body failures remain. Historical awards and original adverse reports are preserved."
     }
   ],
-  "current_candidate": "4bf69bd5a20fd514fd127a44acd023c9cff251e6",
-  "current_tree": "e56a0bad4a79aef5700285083494f158eacbea76",
+  "current_candidate": "17a384de51992b887d98ee5edbdc7e53dd7204db",
+  "current_tree": "e86b593fb26265caee36bae4b9407b7f0bc4306d",
   "pr": 329,
   "record_checkpoint": {
-    "commit": "feebef7d2513e5eaa204e7239defe990d11cdb02",
-    "tree": "ac57984cd828657362a65827baa38d56cdbd3a0d",
-    "note": "Recovered published C5; this record successor is identified by subsequent remote readback."
+    "commit": "17a384de51992b887d98ee5edbdc7e53dd7204db",
+    "tree": "e86b593fb26265caee36bae4b9407b7f0bc4306d",
+    "note": "Last verified published source head; this record-only successor requires its own remote readback. Embedded package inventories bind17a, not a later record commit."
   },
   "r8_adoption": {
     "at_utc": "2026-12-03T19:58:17.670682+00:00",
@@ -778,5 +866,19 @@
     "permitted_adoption_delta": "Replace pending review references and proposed-event wording with the received decision; obligation identities, declared scopes, counts and all sixteen open rows unchanged.",
     "reported_product_commit": "4bf69bd5a20fd514fd127a44acd023c9cff251e6",
     "record_identity_note": "Last verified included publication receipt; future record checkpoint identity belongs to remote readback."
+  },
+  "report_label_mapping": {
+    "DG18-B10": "Historical tenth local burn-down report, originally bare R10 at17a; documentary namespace collision corrected with unchanged obligation/event arithmetic.",
+    "DG18-B11": "Eleventh local burn-down report; not a runtime state or Rockstar identity."
+  },
+  "convergence_directive": {
+    "reporting_only": true,
+    "counts": {
+      "independently_executable": 6,
+      "engineering_dependency": 6,
+      "principal_or_owner_owned": 7,
+      "authentic_inference_dependency": 2
+    },
+    "note": "Primary next-action categories; authentic inference is conditional on absent admissible authentic observations. Transfer of responsibility closes no obligation. Existing underlying dependency fields retain finer scope."
   }
 }

@@ -1,42 +1,62 @@
 # Principal receiving: minimum next sequence
 
-This is the short entry point to the independently reviewed
+This is the short entry point to the corrected
 [full native kit](DG18-NATIVE-QUALIFICATION-KIT.md),
 [requirement map](DG18-REQUIREMENT-EVIDENCE-MAP.md) and
-[current burn-down](DG18-BURNDOWN.md). It changes no acceptance condition or
-runtime state. The principal owns composition and integration; the owner
-retains acceptance, merge, release and closure.
+[current burn-down](DG18-BURNDOWN.md). **Independent receiving of these successor
+directions is pending.** The [initial cold GAP](COLD-RECEIVING-INITIAL-GAPS.md)
+is retained; NP01/NP05 remain open in DG18-B11. It changes no acceptance
+condition or runtime state. The principal owns composition and integration;
+the owner retains acceptance, merge, release and closure.
 
 ## 1. Receive the separable product before selecting a native subject
 
-The engineering product is `4bf69bd5a20fd514fd127a44acd023c9cff251e6`, tree
-`e56a0bad4a79aef5700285083494f158eacbea76`, based on principal
-`28fd0cdd16accef996e3d44dcbb3b07ffa2b206d`. Later commits on the assigned draft
-branch contain receiving records and harness artifacts. Use the PR's actual
-head/readback for those records; do not call its record identity the identity
-of an older package.
+The current engineering source is `17a384de51992b887d98ee5edbdc7e53dd7204db`,
+tree `e86b593fb26265caee36bae4b9407b7f0bc4306d`, based on principal
+`28fd0cdd16accef996e3d44dcbb3b07ffa2b206d`. The current
+[planning binding](candidate-bindings-r2.json) distinguishes this source from
+record-only successors, historical product4bf and the **unresolved final
+principal F**. Use the PR's actual readback for subsequent record identities;
+do not call a later record commit the source commit inside an earlier package.
 
-The exact twelve-file product/fixture patch is 66,358 bytes, SHA-256
+The original twelve-file product/fixture patch is 66,358 bytes, SHA-256
 `d77be9a3a90bd51db21044598414f96ae820301da505ebcd8b808724d7568dff`.
-[Engineering receiving](ENGINEERING-RECEIVING.md) provides its reconstruction,
-complete source owners and rollback boundary. Receive CP06's original
-future-wall counterexample into the actual final native-revision owner. The
-principal's prospective R2 must remain the sole owner; do not preserve two
-current implementations or rewrite old source domains.
+Its twelve postimages remain unchanged from `4bf69bd5a20fd514fd127a44acd023c9cff251e6`.
+The [nineteen-member inventory](engineering-source-manifest-r2.json) adds five
+CP07 source/test/history members and two CP08 members. CP07 admits the exact
+current compiler through C5 while retaining the older compiler's genuine source;
+CP08 corrects the current JOIN reader pin and its discriminating offline controls.
+The [independent source attestation](SOURCE-ATTESTATION-R2.md) binds all nineteen
+members at 17a, with original failures and skips preserved. That is a source
+engineering disposition, not whole-registry or native qualification.
+[Engineering receiving](ENGINEERING-RECEIVING.md) records owners and rollback.
+Receive CP06's original future-wall counterexample into the actual final
+native-revision owner. The principal's prospective R2 remains the sole owner;
+do not preserve two current implementations or rewrite historical source domains.
 
-The existing canonical builder on a clean product checkout, with Python
-3.12.16 and Zopfli 0.2.3.post1, produces the exact artifacts recorded in
-[package receiving](PACKAGE-HARNESS-RECEIVING.md). The plugin is 591,537 bytes /
-`fa0b51dd00f9ce097c01a58e887dd078f08edcc97231b3270839d65adc4a5f04`;
-standalone is 586,934 bytes /
-`566e5169f33fa4a1c66b55ce627136295e8df278fb6c37a2643b9d528e57a6a9`.
-Use the existing builder/install commands there in an isolated task-owned
-home, or the principal's entitled artifact route. These are local generated
+The existing builder actually ran on a clean 17a checkout with Python 3.12.16
+and Zopfli 0.2.3.post1. [Current package receiving](PACKAGE-INSTALL-17A.md)
+binds the plugin at 591,530 bytes /
+`95e6048c3ea5efa9e7bd4cd32fda2e0d3a55e5493e5292f1f68374c5e62071db`
+and standalone at 586,936 bytes /
+`8ec99f776104e3764e91e8dc3d152197a2b4c7643c1e3eafbef752262ee660d5`.
+Their inventories name actual 17a/e86b. Isolated Claude/Codex plugin copies and
+Codex standalone copy yielded 924 author identity/readback checks with zero
+failures. The [independent package review](PACKAGE-INSTALL-17A-REVIEW.md)
+received that exact bounded source/archive/installed-copy scope; the full
+registered gate remains open.
+The [4bf package/harness receipt](PACKAGE-HARNESS-RECEIVING.md) remains historical:
+its archives and Claude Code 2.1.333 controlled-provider runs are not new 17a
+native execution. Equal packaged source inputs permit scoped carryover review,
+not replacement of either archive's source metadata. These are local generated
 artifacts, not a release. A later composed product gets its own package and
-affected receiving. Do not rebuild merely for an evidence-only commit.
+affected receiving; an evidence-only commit alone does not require rebuilding.
 
 Read the latest terminal gate evidence before treating the engineering leg as
-qualified. A running, interrupted or partial registry is not a full pass.
+qualified. The existing 17a hosted run terminated with failure, including
+documentary identity-label errors and separate C5 input-bound/cache refusals;
+the root records its exact scope in the burn-down. There is no current full
+registry pass. A running, interrupted or partial registry is not a full pass.
 The historical/current [carryover disposition](CARRYOVER-DISPOSITION.md)
 separates 23 source-path identities, unchanged consumers, prior awards and
 current Windows/final-F obligations. It does not migrate old performance
@@ -51,8 +71,10 @@ paired read path and one observed pointer token; consume STATE and ROADMAP
 in separate completed reads and verify currentness afterward. The full kit
 contains the exact supported CLI selectors and refusal rules.
 
-Measure actual UTF-8 pair bytes and pinned tokenizer output, then establish
-attainable reduction through the existing supported preparation owner. At
+Before obtaining any missing genuine compaction, measure actual UTF-8 pair
+bytes and pinned tokenizer output, then measure the prospective reduced pair
+through the existing supported projection owner. Preserve the exact before/after
+population, owner map and hashes; do not infer attainable payoff from size alone. At
 least one trigger must hold: **131,072 bytes OR 32,768 tokens OR authentic actual
 remaining context at most 2,500 basis points**. Both payoff minima must hold:
 **32,768 bytes AND 8,192 tokens saved**. Trigger eligibility is not payoff proof.
@@ -62,6 +84,10 @@ remain its own evidence. The historical 252,020-byte subject needs complete
 current admission; size alone is insufficient. Do not pad, concatenate,
 reconstruct or translate an unsupported historical format to make it eligible.
 If no eligible subject is available, stop before consuming scarce progression.
+If real commissioned work must first accumulate eligible material, record that
+dependency and return to this preflight when it does. Do not launch a
+qualification-only volume loop, invent a dry-run selector or pool the currentness,
+events, grant or payoff evidence of different subjects.
 
 For a selected native-input route, establish the actual producer, issuer/grant,
 exclusive process/pipe custody, source revision, session/model/response/command
@@ -94,6 +120,13 @@ pending. Repeated native reads and constructed provider usage are not
 independent physical-context corroboration.
 
 ## 4. Perform the deterministic rotation and independent receiving
+
+Immediately before rotation, repeat the exact same-subject pair/owner/artifact,
+currentness, trigger and measured dual-payoff checks from section 2. Reconcile
+intervening changes through their actual owners. A selected native-input route
+must hold its actual fresh source/issuer/grant and live lease at the accepting
+attempt; the earlier preflight or a historical capture cannot renew it.
+If any premise no longer holds, stop and retain all existing evidence.
 
 Once those exact prerequisites hold, use the existing sole public rotation
 owner for the admitted attempt. Retain exact predecessor and currentness,

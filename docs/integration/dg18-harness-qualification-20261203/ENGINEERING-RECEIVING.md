@@ -5,6 +5,12 @@ principal executor's `closure/dg16-18`. It advances the owner commission and
 [#215](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/215). It does not
 accept DG18, merge the principal candidate, release a package, or close the issue.
 
+## Current independently reviewed source identity
+
+Current source is `17a384de51992b887d98ee5edbdc7e53dd7204db`, tree `e86b593fb26265caee36bae4b9407b7f0bc4306d`. [The nineteen-member manifest](engineering-source-manifest-r2.json) and [final independent source attestation](SOURCE-ATTESTATION-R2.md) bind the original twelve unchanged postimages plus the five-path CP07 commit `5acfcf8cefb0be1221400a71dfc24403a10f323c` and two-path CP08 commit17a. This source verdict excludes integration records, full registered/hosted qualification, authentic native authority and owner acceptance.
+
+The new [clean17a package receipt](PACKAGE-INSTALL-17A.md) records canonical591530 bytes / SHA256 `95e6048c3ea5efa9e7bd4cd32fda2e0d3a55e5493e5292f1f68374c5e62071db` and standalone586936 bytes / SHA256 `8ec99f776104e3764e91e8dc3d152197a2b4c7643c1e3eafbef752262ee660d5`. Their embedded inventories bind source17a. A later record-only commit has a distinct tree and does not inherit those archive metadata identities. Historical4bf archives and actual controlled Claude2.1.333 observations retain their original scope; payload identity supports bounded carryover, not a new native run.
+
 ## Exact incoming subject and overlap
 
 The Git remote and PR #258 metadata independently selected base commit
@@ -17,9 +23,9 @@ reviewed postimage of every changed source file.
 
 The supplied principal transcript describes unpublished R2 `WindowStateV2`,
 Claude category/API accounting, actual-window calibration, observation revision,
-transfer and lease changes. None was reconstructed from prose. The only
-production behavior change here is the omitted future wall-clock check in the
-existing current receiver. The principal should receive its counterexample and
+transfer and lease changes. None was reconstructed from prose. The CP06 production behavior repair is the omitted future wall-clock check in the
+existing current receiver. CP07 and CP08 additionally close current source-admission
+dependencies described below; they do not grant new native authority. The principal should receive its counterexample and
 port that predicate to the actual final receiver if R2 supersedes the v1 path.
 Do not install two producers or choose a stale v1 owner to avoid a merge conflict.
 
@@ -63,8 +69,31 @@ repository-only evidence; they are outside the release projections.
 | `fixtures/canonical-state-rotation/occurrence_preservation_test.py` | Existing occurrence/cold receiving fixture owner | Default amended archive and full public-claim/current-JOIN controls; nine semantic faults and actual missing-authority refusals. |
 | `tests/composite-source-cases.py` | Existing source composition regression owner | Select current tuple, prove exact preservation of all 60 prior domains, verify current physical bytes. |
 
-The immutable engineering manifest records bytes and SHA-256 for these twelve
-postimages. New source profile:
+The original immutable engineering manifest records bytes and SHA-256 for these twelve
+postimages. They remain byte-identical during recovery. The additional affected
+owners are independently composable:
+
+| Additional changed source | Existing semantic owner | Change and receiving duty |
+|---|---|---|
+| `scripts/load-work-graph-c5-executor.py` | Fixed C5 source selector/loader | Add exact V32 current compiler tuple; retain V29–V31 identities and existing host/provider selections. |
+| `scripts/qualify-work-graph-c5-setup.py` | Hosted current-source admission | Bind the exact new loader bytes/hash to V32; retain every historical loader pair and branch. |
+| `tests/c5-current-source-receiving.py` | Current/historical C5 receiving controls | Discriminate actual current admission, original historical loaders, substitution, drift, ACL mapping and Git-directory guards without native dispatch. |
+| `fixtures/work-graph-c5-inputs/r5-current-f-compiler-v29-v31.py.txt` | Retained exact historical source input | Preserve original compiler bytes from base28fd, never inject them into current logical source. |
+| `fixtures/work-graph-c5-inputs/r5-dg18-window-clock-history.json` | Documentary source-identity regression input | Bind original declarations and accepted selections; it supplies no runtime authority. |
+| `scripts/native-join-completion.py` | Current native archive JOIN reader | Bind actual current compiler at the existing bounded read/hash/import gate; all later host/graph/custody guards remain. |
+| `tests/native-join-completion-cases.py` | Existing constructed JOIN regression owner | Assert current source admission and intended run refusal separately, retaining old/foreign/drift negatives and the full offline bank. |
+
+CP07 reconstruction is a new R2 source subject, not the unavailable local C6.
+Its frozen five-file manifest and author results are in
+[CP07 recovery](CP07-RECOVERY-R2.md). The independently established CP08 RED and
+bounded recursive consumer inventory are in [CP08 diagnosis](CP08-SOURCE-ADMISSION-DIAGNOSIS.md).
+The inventory covers fifteen producer identities, nine runtime consumer files and
+152 version-labelled literal edges; it is not a whole-program dynamic dependency
+proof. The current successor manifest binds all nineteen changed source/fixture
+members separately from record-only publication files. No source review or whole
+gate is inferred solely from listing these owners.
+
+New source profile:
 `composite-20261203-dg18-window-clock-v1-core`. The old 60-profile population hash
 is `865e09f43002838c675ae7c6cb787bb3de1593996b98d401b9f1cba2a2c13a2f`.
 The current and peer compilers are each 261,835 bytes, leaving 309 bytes below
@@ -196,3 +225,28 @@ normalizes task-local paths, three equivalent stdout output calls and final
 blank lines; it does not relabel the original execution. This supplements the
 existing five-file portable registration/stall kit and the twelve-file product
 patch inventory. No new producer, authority store, lifecycle or rotator is added.
+
+## Recovery successor and affected-only receiving
+
+The recovered DG18-B10 record head is `671e4ca9dbad938994cceb9bbd55c097b191158b`, tree
+`2f0aeff24ac30138a88e12595c98f6df0b189b5c`. Earlier product package identities
+remain bound to product4bf. The source repairs require exact successor
+commit/tree and installed inventories before any new package claim. These seven
+additional source files are outside the canonical plugin and standalone payload,
+but archive inventory metadata still binds the actual build subject.
+
+Receive CP07 and CP08 as separate source commits. If the principal's unpublished
+R2 changes compiler or paired-loader bytes, derive the accepting current pin from
+the reviewed actual final owner and re-run affected admission/substitution controls.
+Do not copy this branch's digest onto different principal source. Historical fixed
+profiles retain their exact source inputs. A rollback restores both sides of each
+current admission pair and its selected source domain; reverting only a hash or
+only the compiler will correctly refuse. No runtime archive, receipt, pointer,
+migration marker, coverage relation or protected profile is modified by rollback.
+
+The fresh task-only namespace corrected the two current composition refusals using
+byte-identical regular Bash/Git copies; both named controls passed. The original
+unprivileged refusal and first namespace setup error remain recorded in the public
+result derivative. This is constructed POSIX evidence, not a supported native or
+Windows custody result. The full registered successor gate, token/native-OR subsets
+and exact package/install receiving remain separately reported.
