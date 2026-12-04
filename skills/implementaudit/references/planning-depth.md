@@ -195,6 +195,14 @@ new inquiry, field exposure, authority or worksheet. Unknowns remain unknown;
 hold only the dependent claim or exposure and continue independently authorised
 work. A direct readback inside a proven low-consequence envelope stays cheap.
 
+For a material product or process choice, state the actual decision,
+consequence, useful horizon and feasible alternatives before ranking a supplied
+shortlist. Include an adequate incumbent, no action, deferral or staged action
+when genuinely available; retain material exclusion reasons and binding duties.
+A fixed authorised contract or hard constraint may settle the choice directly.
+Do not invent unavailable options, require exhaustive search or turn a narrow
+sufficient choice into a worksheet.
+
 For feedback, cadence or temporary option choices, identify the decision the
 information can inform or support, its next consequential commitment or option
 expiry, and whether observation, receipt, interpretation, decision and the
@@ -206,6 +214,13 @@ reserve only for the function, usable duration and exposure it actually
 protects; retain its reliability, carrying cost and exit conditions. A reserve
 may make slower, better evidence usable but does not supply evidence quality
 or authority. No universal cadence, buffer size or clock estimate follows.
+
+Do not infer that further inquiry has no value solely because each check is
+individually uninformative: a credible complementary bundle can inform the
+same decision. Apply the existing total-burden, authority, response-capacity
+and timing constraints to that bundle. An adequate direct discriminator or
+justified stopping bound remains sufficient; no exhaustive subset search
+follows.
 
 For intended-use or outcome claims, reuse routing.md's existing need, CTQ acceptance criteria and
 supplier-to-customer boundary. Identify whose need and which population,
