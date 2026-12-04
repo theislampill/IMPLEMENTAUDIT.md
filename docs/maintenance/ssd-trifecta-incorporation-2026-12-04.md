@@ -238,8 +238,8 @@ response or an applicable privacy/authority limit can remove the useful path.
 Confirmation of an unchanged realized choice can still have prospective value.
 These assumed values do not establish field calibration or universal stopping.
 
-This is explanatory strengthening of L3-P014/R05 and S009-C06, not a separately
-demonstrated missing runtime criterion. The raw decision lane named bundle
+This is explanatory strengthening of L3-P014's complementary-inquiry relation
+and S009-C06, not a separately demonstrated missing runtime criterion. The raw decision lane named bundle
 DEC-01 and alternatives DEC-02; stable delivery IDs are SSD-BUNDLE-02 and
 SSD-CHOICE-01 respectively. The alias map prevents evidence being swapped.
 
