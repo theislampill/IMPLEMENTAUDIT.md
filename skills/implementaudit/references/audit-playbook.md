@@ -90,6 +90,17 @@ reviewed `31/18/4/6/1` allocation across those layers; it is not 60 mechanisms.
 The six external/domain rows and all domain and effectiveness claims remain
 unverified until their required representative context exists.
 
+Before crediting layered protection, identify the failure each control blocks,
+shared dependencies and common-cause bypasses, and the evidence and limits of
+their independence. Several controls defeated by one cause are not independent
+barriers. For low-exposure reversible work, one strong deterministic control
+with recovery may suffice; control count alone justifies no added layer.
+
+Prioritise a material vulnerability backlog by actual exposure/reachability,
+protected consequence and patch/recovery trade-offs, not severity score alone.
+For a small inventory with a safe fix and material exposure, validate and
+patch directly.
+
 Reject "humans are the weakest link" as a terminal security explanation.
 Where human decisions matter, examine control design, burden, incentives and
 authority; prefer secure defaults and phishing-resistant controls that remove
@@ -339,8 +350,9 @@ silently dropping them, and preserve remaining risk when evidence is incomplete.
 
 Flag an invariant whose predicate is entailed by the code path that sets it. A
 setter that writes every field the predicate checks makes the gate record its
-own claim instead of testing it. This is a review judgment, not a mechanical
-dataflow claim.
+own claim instead of testing it. Check whether an early return bypasses the
+interaction the invariant claims to test. This is a review judgment, not a
+mechanical dataflow claim.
 
 ## Hygiene instruments
 
