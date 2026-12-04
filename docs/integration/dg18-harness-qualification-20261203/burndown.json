@@ -143,7 +143,18 @@
       "evidence": [],
       "review": "Engineering evidence collected; final scope and independent receiving pending",
       "execution_frontier": "engineering_dependency",
-      "execution_owner": "parallel portable executor"
+      "execution_owner": "parallel portable executor",
+      "b14_portable_evidence_receiving": {
+        "source20_successful_cells_received": true,
+        "tokenizer_named_successes_received": 17,
+        "evidence": "evidence/successor-receiving-b14.json",
+        "limit": "Full current-owner row stays open; no narrower clock/token-only closure, no native/Windows authority, no automatic principal-source carryover."
+      },
+      "b14_actual_current_dependency": {
+        "runtime_commit": "827d274c64d6d62ff4bcb2f5256262b36afdfdee",
+        "suspension_commit": "6636a92b47d32196c9b16f13e2a8891146700247",
+        "residual": "Receive current structural/refusal/native-input/lease controls against the actual composition; existing principal host evidence before any warranted repeat."
+      }
     },
     {
       "id": "CP04",
@@ -158,7 +169,12 @@
       "dependency": "Complete native descendant/process-tree custody and cleanup remains unqualified. Direct-child constructed success and bounded descendant refusal do not establish full teardown.",
       "direct_claude_inference_required": false,
       "execution_frontier": "principal_or_owner_owned",
-      "execution_owner": "principal Codex executor"
+      "execution_owner": "principal Codex executor",
+      "b14_principal_suspension": {
+        "source": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/329#issuecomment-7404776153",
+        "principal_commit": "6636a92b47d32196c9b16f13e2a8891146700247",
+        "effect": "Existing ownership and open obligation retained; principal parked, portable grant continues; no qualification or closure from transfer."
+      }
     },
     {
       "id": "CP05",
@@ -173,7 +189,12 @@
       "dependency": "Authentic actual-host semantics, source/issuer entitlement and custody; admissible existing captures may support analysis. Fresh inference is conditional on missing evidence, not mandatory by label. A fresh accepting lease cannot be manufactured from history.",
       "direct_claude_inference_required": "CONDITIONAL_IF_ADMISSIBLE_EXISTING_EVIDENCE_INSUFFICIENT",
       "execution_frontier": "authentic_inference_dependency",
-      "execution_owner": "principal Codex executor"
+      "execution_owner": "principal Codex executor",
+      "b14_principal_suspension": {
+        "source": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/329#issuecomment-7404776153",
+        "principal_commit": "6636a92b47d32196c9b16f13e2a8891146700247",
+        "effect": "Existing ownership and open obligation retained; principal parked, portable grant continues; no qualification or closure from transfer."
+      }
     },
     {
       "id": "RI01",
@@ -205,6 +226,17 @@
         "scope": "Public principal non-author fixture report received; raw Windows archives/log/review not re-received here. Four outcomes across WIN20-02/03, not one green suite or native admission.",
         "prior_local_nonexecution": "Retained unchanged at Pro/Linux scope",
         "next_action": "Receive existing principal packet before any affected repeat; no row closure."
+      },
+      "b14_portable_evidence_receiving": {
+        "source20_successful_cells_received": true,
+        "tokenizer_named_successes_received": 17,
+        "evidence": "evidence/successor-receiving-b14.json",
+        "limit": "Full current-owner row stays open; no narrower clock/token-only closure, no native/Windows authority, no automatic principal-source carryover."
+      },
+      "b14_actual_current_dependency": {
+        "runtime_commit": "827d274c64d6d62ff4bcb2f5256262b36afdfdee",
+        "suspension_commit": "6636a92b47d32196c9b16f13e2a8891146700247",
+        "residual": "Receive current structural/refusal/native-input/lease controls against the actual composition; existing principal host evidence before any warranted repeat."
       }
     },
     {
@@ -234,7 +266,28 @@
       "evidence": [],
       "review": "Engineering evidence collected; final scope and independent receiving pending",
       "execution_frontier": "engineering_dependency",
-      "execution_owner": "parallel portable executor"
+      "execution_owner": "parallel portable executor",
+      "b14_source20_terminal_receiving": {
+        "result": "QUALIFIED_AT_DECLARED_SCOPE",
+        "source_commit": "e2265d6818aea16b66183a08967a05a1e7807381",
+        "actual_checkout": "8ccf25f8c36314f4a74de9be101198f024225ac0",
+        "tree": "75660cea07fdbfa288791a10b97d35b7cff484cc",
+        "scope": "Archive18/projection32/native-resume18/native-episode9/readers70/default-occurrence9/transaction66/POSIX pending47 and K1",
+        "evidence": [
+          "SUCCESSOR-RECEIVING-B14.md",
+          "evidence/successor-receiving-b14.json"
+        ],
+        "supersedes_only": "Earlier source20 terminal-execution absence; prior review text remains historical and no current-successor qualification is inferred."
+      },
+      "b14_actual_current_dependency": {
+        "runtime_commit": "827d274c64d6d62ff4bcb2f5256262b36afdfdee",
+        "suspension_commit": "6636a92b47d32196c9b16f13e2a8891146700247",
+        "reported_prospective_tree": "9c7f90fe56b39eadc34ac048d6147628fbb66b08",
+        "disposition": "IMPLEMENTED_PENDING_QUALIFICATION",
+        "residual": "Changed rotator and paired readers, including pre-pointer native guard, require changed-premise carryover/affected execution; genuine semantic receiving remains separately owned.",
+        "execution_owner": "parallel portable executor",
+        "scope_transfer_to_ir03": false
+      }
     },
     {
       "id": "RI04",
@@ -247,7 +300,28 @@
       "evidence": [],
       "review": "Engineering evidence collected; final scope and independent receiving pending",
       "execution_frontier": "independently_executable",
-      "execution_owner": "parallel portable executor"
+      "execution_owner": "parallel portable executor",
+      "b14_source20_terminal_receiving": {
+        "result": "QUALIFIED_AT_DECLARED_SCOPE",
+        "source_commit": "e2265d6818aea16b66183a08967a05a1e7807381",
+        "actual_checkout": "8ccf25f8c36314f4a74de9be101198f024225ac0",
+        "tree": "75660cea07fdbfa288791a10b97d35b7cff484cc",
+        "scope": "Complete66-case portable transaction matrix, archive/recovery checks and mandatory POSIX Job refusal",
+        "evidence": [
+          "SUCCESSOR-RECEIVING-B14.md",
+          "evidence/successor-receiving-b14.json"
+        ],
+        "supersedes_only": "Earlier source20 terminal-execution absence; prior review text remains historical and no current-successor qualification is inferred."
+      },
+      "b14_actual_current_dependency": {
+        "runtime_commit": "827d274c64d6d62ff4bcb2f5256262b36afdfdee",
+        "suspension_commit": "6636a92b47d32196c9b16f13e2a8891146700247",
+        "reported_prospective_tree": "9c7f90fe56b39eadc34ac048d6147628fbb66b08",
+        "disposition": "IMPLEMENTED_PENDING_QUALIFICATION",
+        "residual": "Changed transaction/admission owners require affected crash/CAS/compensation/pre-pointer receiving; Windows/native custody retains its distinct scope.",
+        "execution_owner": "parallel portable executor",
+        "scope_transfer_to_ir03": false
+      }
     },
     {
       "id": "RI05",
@@ -275,7 +349,12 @@
       "evidence": [],
       "review": "pending",
       "execution_frontier": "principal_or_owner_owned",
-      "execution_owner": "principal Codex executor"
+      "execution_owner": "principal Codex executor",
+      "b14_principal_suspension": {
+        "source": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/329#issuecomment-7404776153",
+        "principal_commit": "6636a92b47d32196c9b16f13e2a8891146700247",
+        "effect": "Existing ownership and open obligation retained; principal parked, portable grant continues; no qualification or closure from transfer."
+      }
     },
     {
       "id": "DQ01",
@@ -386,7 +465,12 @@
       "dependency": "Complete same-subject successor and independent entitled semantic receiver with bound identity and exposure order. Mechanical receiving is deterministic; semantic receiving can use a human or separately available model without an additional owner Claude turn.",
       "direct_claude_inference_required": false,
       "execution_frontier": "principal_or_owner_owned",
-      "execution_owner": "principal Codex executor"
+      "execution_owner": "principal Codex executor",
+      "b14_principal_suspension": {
+        "source": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/329#issuecomment-7404776153",
+        "principal_commit": "6636a92b47d32196c9b16f13e2a8891146700247",
+        "effect": "Existing ownership and open obligation retained; principal parked, portable grant continues; no qualification or closure from transfer."
+      }
     },
     {
       "id": "NP01",
@@ -428,7 +512,12 @@
       "dependency": "Principal must provide an entitled actual current subject, complete schema/owner-map/artifact population and measurable reducible material; preflight is deterministic and should precede scarce inference.",
       "direct_claude_inference_required": false,
       "execution_frontier": "principal_or_owner_owned",
-      "execution_owner": "principal Codex executor"
+      "execution_owner": "principal Codex executor",
+      "b14_principal_suspension": {
+        "source": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/329#issuecomment-7404776153",
+        "principal_commit": "6636a92b47d32196c9b16f13e2a8891146700247",
+        "effect": "Existing ownership and open obligation retained; principal parked, portable grant continues; no qualification or closure from transfer."
+      }
     },
     {
       "id": "NP03",
@@ -443,7 +532,12 @@
       "dependency": "First determine whether qualifying same-subject physical occurrence/JOIN evidence remains admissible. If either genuine natural occurrence is missing on the eventual eligible subject, ordinary commissioned host/model progression is required. Do not transfer events from another subject or force compaction.",
       "direct_claude_inference_required": "CONDITIONAL_IF_GENUINE_SAME_SUBJECT_OCCURRENCES_MISSING",
       "execution_frontier": "authentic_inference_dependency",
-      "execution_owner": "principal Codex executor"
+      "execution_owner": "principal Codex executor",
+      "b14_principal_suspension": {
+        "source": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/329#issuecomment-7404776153",
+        "principal_commit": "6636a92b47d32196c9b16f13e2a8891146700247",
+        "effect": "Existing ownership and open obligation retained; principal parked, portable grant continues; no qualification or closure from transfer."
+      }
     },
     {
       "id": "NP04",
@@ -458,7 +552,12 @@
       "dependency": "Actual eligible subject, both payoffs, currentness/custody/sole owner and any applicable authentic native lease. Model progression may be an upstream NP03 dependency; rotation itself is zero-model work.",
       "direct_claude_inference_required": false,
       "execution_frontier": "principal_or_owner_owned",
-      "execution_owner": "principal Codex executor"
+      "execution_owner": "principal Codex executor",
+      "b14_principal_suspension": {
+        "source": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/329#issuecomment-7404776153",
+        "principal_commit": "6636a92b47d32196c9b16f13e2a8891146700247",
+        "effect": "Existing ownership and open obligation retained; principal parked, portable grant continues; no qualification or closure from transfer."
+      }
     },
     {
       "id": "NP05",
@@ -544,7 +643,12 @@
       "review": "pending",
       "dependency": "Actual supported-Windows successor disposition, exact F carryover map and source comparison; historical W-FULL measurement is not a current-candidate measurement",
       "execution_frontier": "principal_or_owner_owned",
-      "execution_owner": "principal Codex executor"
+      "execution_owner": "principal Codex executor",
+      "b14_principal_suspension": {
+        "source": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/329#issuecomment-7404776153",
+        "principal_commit": "6636a92b47d32196c9b16f13e2a8891146700247",
+        "effect": "Existing ownership and open obligation retained; principal parked, portable grant continues; no qualification or closure from transfer."
+      }
     },
     {
       "id": "IR04",
@@ -557,7 +661,12 @@
       "evidence": [],
       "review": "pending",
       "execution_frontier": "principal_or_owner_owned",
-      "execution_owner": "owner"
+      "execution_owner": "owner",
+      "b14_principal_suspension": {
+        "source": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/329#issuecomment-7404776153",
+        "principal_commit": "6636a92b47d32196c9b16f13e2a8891146700247",
+        "effect": "Existing ownership and open obligation retained; principal parked, portable grant continues; no qualification or closure from transfer."
+      }
     },
     {
       "id": "DP01",
@@ -597,7 +706,28 @@
       ],
       "review": "Exact clean17a archive/source/installed-copy receiving independently PASS; applicable full registered gate remains failed/incomplete. No DP02 closure.",
       "execution_frontier": "engineering_dependency",
-      "execution_owner": "parallel portable executor"
+      "execution_owner": "parallel portable executor",
+      "b14_source20_terminal_receiving": {
+        "result": "QUALIFIED_AT_DECLARED_SCOPE",
+        "source_commit": "e2265d6818aea16b66183a08967a05a1e7807381",
+        "actual_checkout": "8ccf25f8c36314f4a74de9be101198f024225ac0",
+        "tree": "75660cea07fdbfa288791a10b97d35b7cff484cc",
+        "scope": "Actual8ccf25 current-checkout registry/build/reproducibility/inventory/mode/staged-install/current-consumer/budget execution plus exact17a retained payload receiving",
+        "evidence": [
+          "SUCCESSOR-RECEIVING-B14.md",
+          "evidence/successor-receiving-b14.json"
+        ],
+        "supersedes_only": "Earlier source20 terminal-execution absence; prior review text remains historical and no current-successor qualification is inferred."
+      },
+      "b14_actual_current_dependency": {
+        "runtime_commit": "827d274c64d6d62ff4bcb2f5256262b36afdfdee",
+        "suspension_commit": "6636a92b47d32196c9b16f13e2a8891146700247",
+        "reported_prospective_tree": "9c7f90fe56b39eadc34ac048d6147628fbb66b08",
+        "disposition": "IMPLEMENTED_PENDING_QUALIFICATION",
+        "residual": "Principal changes packaged owners and consumers; qualify actual successor after repair. No repeat e226 build is required solely to rename inventories or obtain absent hosted ZIP retention.",
+        "execution_owner": "parallel portable executor",
+        "scope_transfer_to_ir03": false
+      }
     },
     {
       "id": "DP03",
@@ -640,7 +770,17 @@
       "evidence": [],
       "review": "pending",
       "execution_frontier": "engineering_dependency",
-      "execution_owner": "parallel portable executor"
+      "execution_owner": "parallel portable executor",
+      "b14_preparation": {
+        "result": "PREPARED_NOT_EXECUTED",
+        "packet": "PRINCIPAL-RECEIVING-B14.md",
+        "private_evidence_locator": "PENDING_ROOT_PRESERVATION_AND_READBACK",
+        "public_derivative_review": "PENDING_SEPARATE_NON_AUTHOR_REVIEW",
+        "publication_and_readback": "PENDING",
+        "principal_receiving": "NOT_YET_RECEIVED",
+        "publication_is_not_receiving": true,
+        "scope": "Incremental engineering packet; does not wait for whole native completion but requires its own concrete receiving."
+      }
     },
     {
       "id": "CP06",
@@ -657,7 +797,28 @@
       ],
       "review": "Exact integrated source review PASS; full registered/package qualification pending",
       "execution_frontier": "engineering_dependency",
-      "execution_owner": "parallel portable executor"
+      "execution_owner": "parallel portable executor",
+      "b14_source20_terminal_receiving": {
+        "result": "QUALIFIED_AT_DECLARED_SCOPE",
+        "source_commit": "e2265d6818aea16b66183a08967a05a1e7807381",
+        "actual_checkout": "8ccf25f8c36314f4a74de9be101198f024225ac0",
+        "tree": "75660cea07fdbfa288791a10b97d35b7cff484cc",
+        "scope": "Exact future-window case, both preparation factories,17 P3 composition/history controls, transitive CP07/CP08 admission and K1",
+        "evidence": [
+          "SUCCESSOR-RECEIVING-B14.md",
+          "evidence/successor-receiving-b14.json"
+        ],
+        "supersedes_only": "Earlier source20 terminal-execution absence; prior review text remains historical and no current-successor qualification is inferred."
+      },
+      "b14_actual_current_dependency": {
+        "runtime_commit": "827d274c64d6d62ff4bcb2f5256262b36afdfdee",
+        "suspension_commit": "6636a92b47d32196c9b16f13e2a8891146700247",
+        "reported_prospective_tree": "9c7f90fe56b39eadc34ac048d6147628fbb66b08",
+        "disposition": "IMPLEMENTED_PENDING_QUALIFICATION",
+        "residual": "Published v5/window-v2 receiver and transitive current source/pin closure require affected receiving; current canonical/peer compiler bound defect is reproduced.",
+        "execution_owner": "parallel portable executor",
+        "scope_transfer_to_ir03": false
+      }
     },
     {
       "id": "HC07",
@@ -693,7 +854,28 @@
       ],
       "review": "Exact committed source and discriminating controls independently received PASS; applicable integrated qualification remains incomplete.",
       "execution_frontier": "independently_executable",
-      "execution_owner": "parallel portable executor"
+      "execution_owner": "parallel portable executor",
+      "b14_source20_terminal_receiving": {
+        "result": "QUALIFIED_AT_DECLARED_SCOPE",
+        "source_commit": "e2265d6818aea16b66183a08967a05a1e7807381",
+        "actual_checkout": "8ccf25f8c36314f4a74de9be101198f024225ac0",
+        "tree": "75660cea07fdbfa288791a10b97d35b7cff484cc",
+        "scope": "All13 current C5 source-member controls, P3 composition and K1; historical domains and optional-loader absences preserved",
+        "evidence": [
+          "SUCCESSOR-RECEIVING-B14.md",
+          "evidence/successor-receiving-b14.json"
+        ],
+        "supersedes_only": "Earlier source20 terminal-execution absence; prior review text remains historical and no current-successor qualification is inferred."
+      },
+      "b14_actual_current_dependency": {
+        "runtime_commit": "827d274c64d6d62ff4bcb2f5256262b36afdfdee",
+        "suspension_commit": "6636a92b47d32196c9b16f13e2a8891146700247",
+        "reported_prospective_tree": "9c7f90fe56b39eadc34ac048d6147628fbb66b08",
+        "disposition": "IMPLEMENTED_PENDING_QUALIFICATION",
+        "residual": "Actual V33/V34/current compiler selections and affected consuming paths require receiving; full C5 provider/host admission remains a distinct unqualified domain.",
+        "execution_owner": "parallel portable executor",
+        "scope_transfer_to_ir03": false
+      }
     },
     {
       "id": "CP08",
@@ -711,7 +893,28 @@
       ],
       "review": "Exact committed source and discriminating controls independently received PASS; applicable integrated qualification remains incomplete.",
       "execution_frontier": "engineering_dependency",
-      "execution_owner": "parallel portable executor"
+      "execution_owner": "parallel portable executor",
+      "b14_source20_terminal_receiving": {
+        "result": "QUALIFIED_AT_DECLARED_SCOPE",
+        "source_commit": "e2265d6818aea16b66183a08967a05a1e7807381",
+        "actual_checkout": "8ccf25f8c36314f4a74de9be101198f024225ac0",
+        "tree": "75660cea07fdbfa288791a10b97d35b7cff484cc",
+        "scope": "Five SourceAdmissionCases plus eight JoinCases, intended downstream unclaimed-run refusal and K1",
+        "evidence": [
+          "SUCCESSOR-RECEIVING-B14.md",
+          "evidence/successor-receiving-b14.json"
+        ],
+        "supersedes_only": "Earlier source20 terminal-execution absence; prior review text remains historical and no current-successor qualification is inferred."
+      },
+      "b14_actual_current_dependency": {
+        "runtime_commit": "827d274c64d6d62ff4bcb2f5256262b36afdfdee",
+        "suspension_commit": "6636a92b47d32196c9b16f13e2a8891146700247",
+        "reported_prospective_tree": "9c7f90fe56b39eadc34ac048d6147628fbb66b08",
+        "disposition": "IMPLEMENTED_PENDING_QUALIFICATION",
+        "residual": "Principal JOIN pins a different compiler/source constellation; receive actual successor admission and package dependencies, without duplicating old V32 repair.",
+        "execution_owner": "parallel portable executor",
+        "scope_transfer_to_ir03": false
+      }
     }
   ],
   "events": [
@@ -904,6 +1107,29 @@
       "closed_ids": [],
       "remaining": 18,
       "reason": "Owner-directed successor transfer after actual same-tree main merge and principal retarget. Exact CP06 complete closure, reviewed instrument correction and existing campaign receiving instructions preserved. Transfer and prepared/observed pending results grant no row closure."
+    },
+    {
+      "report": "DG18-B14",
+      "previous": 18,
+      "new": 0,
+      "reopened": 0,
+      "qualified_closures": 0,
+      "closed_ids": [],
+      "remaining": 18,
+      "reason": "Existing source20 terminal campaign and seventeen separately bound tokenizer successes received. CP06/CP07/CP08/RI03/RI04/DP02 retain completed source20 subresults while published principal successor changes affected owners. Reproduced current canonical/peer compiler bound failure is consolidated within existing obligations. Principal suspension retains portable authority; concrete incremental packet prepared, not yet principally received.",
+      "completed_source20_subresults": [
+        "CP06",
+        "CP07",
+        "CP08",
+        "RI03",
+        "RI04",
+        "DP02"
+      ],
+      "new_findings_consolidated": [
+        "Principal canonical and peer compiler 262155 B exceed unchanged 262144 B reader; actual bounded paths refuse."
+      ],
+      "historical_awards_invalidated": 0,
+      "evidence": "evidence/successor-receiving-b14.json"
     }
   ],
   "current_candidate": "e2265d6818aea16b66183a08967a05a1e7807381",
@@ -925,7 +1151,8 @@
   "report_label_mapping": {
     "DG18-B10": "Historical tenth local burn-down report, originally bare R10 at17a; documentary namespace collision corrected with unchanged obligation/event arithmetic.",
     "DG18-B11": "Eleventh local burn-down report; not a runtime state or Rockstar identity.",
-    "DG18-B12": "Twelfth local burn-down report; instructions and inventory receiving only, not a runtime state or Rockstar identity."
+    "DG18-B12": "Twelfth local burn-down report; instructions and inventory receiving only, not a runtime state or Rockstar identity.",
+    "DG18-B14": "Fourteenth documentary receiving checkpoint; source20 execution received and current-principal dependencies explicit; not a runtime state or Rockstar identity."
   },
   "convergence_directive": {
     "reporting_only": true,
@@ -981,5 +1208,43 @@
       "row_closures": 0,
       "final_delivery": "Separate exact publication/readback and actual observer/writer stop required"
     }
+  },
+  "b14_receiving": {
+    "reporting_only": true,
+    "entry": "SUCCESSOR-RECEIVING-B14.md",
+    "principal_packet": "PRINCIPAL-RECEIVING-B14.md",
+    "evidence": "evidence/successor-receiving-b14.json",
+    "scope_review_sha256": "370f6eecd271ba87116d497cf28e38a59537a265adf4c8893ca479c9049c7924",
+    "source20_subresults": [
+      "CP06",
+      "CP07",
+      "CP08",
+      "RI03",
+      "RI04",
+      "DP02"
+    ],
+    "current_principal_runtime": "827d274c64d6d62ff4bcb2f5256262b36afdfdee",
+    "current_principal_checkpoint": "6636a92b47d32196c9b16f13e2a8891146700247",
+    "principal_suspension_tree": "c5a5085c1f24e58838b247cf1ca35bf4645b1264",
+    "prospective_composition_tree": "9c7f90fe56b39eadc34ac048d6147628fbb66b08",
+    "prospective_scope": "Independently reconstructed exact reported tree before source edits; identity proof only, no merge or qualification",
+    "census": {
+      "total": 42,
+      "qualified_at_declared_scope": 24,
+      "open": 18,
+      "new": 0,
+      "reopened": 0,
+      "closed": 0
+    },
+    "private_evidence": {
+      "state": "PRESERVED_AND_READ_BACK",
+      "commit": "98def512c720ddafee26166956396c79402f91ff",
+      "tree": "628e0c4f9e0a767b72946335d6104cafbd84a311",
+      "capsule": "https://github.com/theislampill/ilm/blob/98def512c720ddafee26166956396c79402f91ff/handoffs/dg18-pro-20261203/capsules/20261204-r6/CAPSULE.json",
+      "files": 135
+    },
+    "native_or_issue_acceptance": false,
+    "old_review_pending_statements": "Preserved at their original boundaries; only source20 terminal-execution absence is superseded by this received result.",
+    "public_derivative_review_sha256": "b832bce4f48274e5399ed26710392df672d7f5ebdab8a1e2ea22f4ae48f2206f"
   }
 }
