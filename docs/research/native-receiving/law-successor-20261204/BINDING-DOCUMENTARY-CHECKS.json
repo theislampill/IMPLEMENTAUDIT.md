@@ -1,0 +1,897 @@
+{
+  "schema": "law.additive-binding-documentary-checks.v1",
+  "status": "FINAL_DOCUMENTARY_CHECKS_ONLY",
+  "subject": "bcb40c1d2de0fb33ed1f64308a3285d7639d58dd",
+  "tree": "3056bdbaea8888906839936c87e0152f1025510a",
+  "population": {
+    "historical_binding_sources": 46,
+    "historical_source_blobs_verified": 46,
+    "source_files_equal_historical": 34,
+    "source_files_different_historical": 12,
+    "changes_from_historical_caused_by_actual_rebase": 10,
+    "preexisting_documentary_correction_files": 2,
+    "original_anchors": 104,
+    "anchors_in_changed_files": 28,
+    "exact_excerpt_transfers": 90,
+    "manually_received_changed_excerpts": 14,
+    "lost_or_unavailable_anchors": 0,
+    "ambiguous_exact_matches": 0,
+    "directly_affected_rows": 12,
+    "current_family_rows": 106,
+    "historical_crosswalk_cells": 636,
+    "selected_direction_rows": 51,
+    "external_regime_guards_unestablished_within_selected": 8,
+    "separately_retained_named_unknown_directions": 4,
+    "original_acceptance_criteria": 18,
+    "separately_applicable_shared_duties": 42
+  },
+  "historical_commit_available_now": false,
+  "source_blobs_all_match_recorded_git_and_sha256": true,
+  "all104_original_excerpt_digests_verified": true,
+  "all90_current_exact_excerpt_matches_unique": true,
+  "all14_current_correspondences_manually_selected_and_read": true,
+  "same_line_range_literal_matches": 79,
+  "initial_to_current_bound_sources_equal": true,
+  "initial_to_current_data_equal": true,
+  "all_historical_source_records_unmodified": true,
+  "row_checks": [
+    {
+      "id": "EL-001",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EL-002",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EL-003",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EL-004",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EL-005",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EL-006",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EL-007",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EL-008",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EL-009",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EL-010",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EL-011",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EL-012",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EL-013",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EL-014",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EL-015",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EL-016",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EL-017",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EL-018",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EL-019",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EL-020",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EL-021",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EL-022",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EL-023",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EL-024",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EL-025",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EL-026",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EL-027",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EL-028",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EL-029",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EL-030",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EL-031",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EL-032",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EL-033",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EL-034",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EL-035",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EL-036",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EL-037",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EL-038",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EL-039",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EL-040",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EA-01",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EA-02",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EA-03",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EA-04",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EA-05",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EA-06",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EA-07",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EA-08",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EA-09",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EA-10",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EA-11",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EA-12",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EA-13",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EA-14",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EA-15",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EA-16",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EA-17",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EA-18",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EA-19",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EA-20",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EA-21",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EA-22",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EA-23",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EA-24",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EA-25",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EA-26",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EA-27",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EA-28",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EW-P001",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EW-P002",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EW-P003",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EW-P004",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EW-P005",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EW-P006",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EW-P007",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EW-P008",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EW-P009",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EW-P010",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EW-P011",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EW-P012",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EW-P013",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EW-P014",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EW-P015",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EW-P016",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EW-P017",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EW-P018",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EW-P019",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EW-P020",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EW-P021",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EW-P022",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EW-P023",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EW-P024",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EW-P025",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EW-P026",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EW-P027",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EW-P028",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EW-P029",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EW-P030",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EW-P031",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EW-P032",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EW-P033",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EW-P034",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EW-P035",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EW-P036",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EW-P037",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    },
+    {
+      "id": "EW-P038",
+      "predicate_digest_matches": true,
+      "scientific_digest_matches": true,
+      "six_historical_cells_unchanged": true,
+      "all_direct_anchors_resolve": true,
+      "all_route_anchors_resolve": true
+    }
+  ],
+  "all51_source_records_and_independent_judgments_equal_transfer": true,
+  "semantic_fixture_cases_and_expected_results_unchanged": true,
+  "canonical91_order_unchanged": true,
+  "workflow_registry_pin_matches_actual": true,
+  "current_green_or_any_product_test_executed_by_this_lane": false,
+  "complete_original_criteria_and_shared_scope_preserved": {
+    "original_requirements": 18,
+    "separate_shared_requirement_records": 42,
+    "all_accepting_dispositions_not_made": true
+  }
+}

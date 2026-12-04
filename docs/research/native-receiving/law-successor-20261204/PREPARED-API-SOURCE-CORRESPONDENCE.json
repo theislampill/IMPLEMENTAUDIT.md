@@ -1,0 +1,105 @@
+{
+  "schema": "law.successor-prepared-to-api-source-correspondence.v1",
+  "status": "PL2_SOURCE_IDENTITY_ONLY",
+  "base_commit": "fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5",
+  "received_remote_head": "4f2bb68c4c67f4d6642ac99ef6172e746d5534e3",
+  "scope": "API commit metadata differs. Exact trees and ordered source correspondence are retained; local executions stay bound to their actual local subjects. This file does not attest branch publication or hosted qualification.",
+  "commits": [
+    {
+      "ordinal": 1,
+      "local_prepared_commit": "476d2167dd0c9077ba37034deed59c7adc40230d",
+      "local_prepared_parent": "fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5",
+      "tree": "a372437d5f9fdcb33edf04628175acd11cec0fb0",
+      "api_commit": "f85029811116c0edb802b94372f5c7fab1098e8c",
+      "api_parent": "fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5"
+    },
+    {
+      "ordinal": 2,
+      "local_prepared_commit": "c12d728458a5250a9f7e3b6a9e7456093989ea52",
+      "local_prepared_parent": "476d2167dd0c9077ba37034deed59c7adc40230d",
+      "tree": "d42bebe2ecd0af184d58f8e7a7f54a03050040ea",
+      "api_commit": "92eda2cccf31fcd3e8f274517a2ecc1e35f91487",
+      "api_parent": "f85029811116c0edb802b94372f5c7fab1098e8c"
+    },
+    {
+      "ordinal": 3,
+      "local_prepared_commit": "6b408cb88d3e9b938a15d6e8a435e59dd262cddc",
+      "local_prepared_parent": "c12d728458a5250a9f7e3b6a9e7456093989ea52",
+      "tree": "cf49e5acd2a0a4b516a47df4b81c7b5bf82f687a",
+      "api_commit": "ca2f699e4ae1ca7266f6ac28b4cb2df99aeeb985",
+      "api_parent": "92eda2cccf31fcd3e8f274517a2ecc1e35f91487"
+    },
+    {
+      "ordinal": 4,
+      "local_prepared_commit": "bd6b7ae353f90654c8d003fa914dc7e966034809",
+      "local_prepared_parent": "6b408cb88d3e9b938a15d6e8a435e59dd262cddc",
+      "tree": "e08c0535ffb0cab7e2f55dbd62239cd94e9f5c23",
+      "api_commit": "f12cb4cadfc60e5fc8732541900e4da6b78b3dfe",
+      "api_parent": "ca2f699e4ae1ca7266f6ac28b4cb2df99aeeb985"
+    },
+    {
+      "ordinal": 5,
+      "local_prepared_commit": "50090b124024619100197bbd812285128e15c326",
+      "local_prepared_parent": "bd6b7ae353f90654c8d003fa914dc7e966034809",
+      "tree": "00f3c4a8f2ec64d4a6dfb2229e876f379e6731ed",
+      "api_commit": "f028f28709e6edf8183d669b06da7b861a8dfaf1",
+      "api_parent": "f12cb4cadfc60e5fc8732541900e4da6b78b3dfe"
+    },
+    {
+      "ordinal": 6,
+      "local_prepared_commit": "61b4171a0abe42040607a4a5f1cbddfc9d8761e9",
+      "local_prepared_parent": "50090b124024619100197bbd812285128e15c326",
+      "tree": "45b4d39654c0480787bd7ad18a1576d964a9a27d",
+      "api_commit": "601e0b1886a8fa57470fa74ca276929033e48fcf",
+      "api_parent": "f028f28709e6edf8183d669b06da7b861a8dfaf1"
+    },
+    {
+      "ordinal": 7,
+      "local_prepared_commit": "523414be24d1c01a6127a25277baca1d6a1a4a1b",
+      "local_prepared_parent": "61b4171a0abe42040607a4a5f1cbddfc9d8761e9",
+      "tree": "40fa1f1534b5d3b631e485d386c71427406fb9f5",
+      "api_commit": "3d97c954af016ada4e197f5555871ed3c6c9580c",
+      "api_parent": "601e0b1886a8fa57470fa74ca276929033e48fcf"
+    },
+    {
+      "ordinal": 8,
+      "local_prepared_commit": "72f163e30642dc6df404d45527b21a9bab61db01",
+      "local_prepared_parent": "523414be24d1c01a6127a25277baca1d6a1a4a1b",
+      "tree": "7c1479804c344077e121d1cb8da3a993a6cea488",
+      "api_commit": "2fa1fde24493c31d300d57b60a67bfb6f7d2952e",
+      "api_parent": "3d97c954af016ada4e197f5555871ed3c6c9580c"
+    },
+    {
+      "ordinal": 9,
+      "local_prepared_commit": "b4d1d5db71bd7c56a76f42aebd9ae1cd25bdef16",
+      "local_prepared_parent": "72f163e30642dc6df404d45527b21a9bab61db01",
+      "tree": "ab42ec7687e844cd800bd7bfea67efcc45346b30",
+      "api_commit": "bc1f84e6a3a22d2c31b1511a3d1ef006f8071e04",
+      "api_parent": "2fa1fde24493c31d300d57b60a67bfb6f7d2952e"
+    },
+    {
+      "ordinal": 10,
+      "local_prepared_commit": "48dee816cf38abd73035a8bd30148d9eb527d2bc",
+      "local_prepared_parent": "b4d1d5db71bd7c56a76f42aebd9ae1cd25bdef16",
+      "tree": "2d97842caf9305e342d784cd3995d2663773ce5e",
+      "api_commit": "a445788285b479f592eba2c086c3bd6d6cb6341b",
+      "api_parent": "bc1f84e6a3a22d2c31b1511a3d1ef006f8071e04"
+    },
+    {
+      "ordinal": 11,
+      "local_prepared_commit": "bc23e15dd659079f75e94461c3530a2a33f70434",
+      "local_prepared_parent": "48dee816cf38abd73035a8bd30148d9eb527d2bc",
+      "tree": "e6d9460b85df2ca796f2e1581d2f5e3b9be3734c",
+      "api_commit": "7939bc1a1d6253eee235b7bb9d2ac5daa3685a43",
+      "api_parent": "a445788285b479f592eba2c086c3bd6d6cb6341b"
+    },
+    {
+      "ordinal": 12,
+      "local_prepared_commit": "bcb40c1d2de0fb33ed1f64308a3285d7639d58dd",
+      "local_prepared_parent": "bc23e15dd659079f75e94461c3530a2a33f70434",
+      "tree": "3056bdbaea8888906839936c87e0152f1025510a",
+      "api_commit": "f3888411b08043b20ff6a3498db6d9be3e123cea",
+      "api_parent": "7939bc1a1d6253eee235b7bb9d2ac5daa3685a43"
+    }
+  ]
+}

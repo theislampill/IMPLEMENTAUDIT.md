@@ -1,0 +1,25 @@
+{
+  "status": "FINAL_AUTHOR_DELIVERY_PENDING_INDEPENDENT_RECEIVING",
+  "subject": "bcb40c1d2de0fb33ed1f64308a3285d7639d58dd",
+  "tree": "3056bdbaea8888906839936c87e0152f1025510a",
+  "files": [
+    {
+      "name": "LAW-CURRENT-SOURCE-BINDINGS.json",
+      "bytes": 1175144,
+      "sha256": "90e03ac42713d0f0a5eea2a8b86fb19421557f421e4ce1891e09188f1250bc19"
+    },
+    {
+      "name": "LAW-CURRENT-SOURCE-ADDENDUM.md",
+      "bytes": 16596,
+      "sha256": "969abea5584a241decffe997481ac53b7aea96ca305b321bca119af237e66bff"
+    },
+    {
+      "name": "BINDING-DOCUMENTARY-CHECKS.json",
+      "bytes": 27923,
+      "sha256": "4411af94870bb0ba466483adf15ff20d28d03b8a70381380872087a5493df43c"
+    }
+  ],
+  "retained_preliminary_files": "Census and diff files in this author directory are supporting preparation, not additional accepted source/qualification records.",
+  "no_target_repo_write": true,
+  "no_test_native_acceptance_or_external_effect": true
+}
