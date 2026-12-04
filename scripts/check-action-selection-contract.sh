@@ -82,6 +82,35 @@ do
   require "$depth_ref" "$text"
 done
 
+# SSD receiving: PL4 source-presence/routing only, not model behavior or
+# operational acceptance. The repo-only examples retain stipulated premises.
+for text in \
+  "For a material product or process choice, state the actual decision" \
+  "consequence, useful horizon and feasible alternatives before ranking" \
+  "Include an adequate incumbent, no action, deferral or staged action" \
+  "retain material exclusion reasons and binding duties" \
+  "A fixed authorised contract or hard constraint may settle the choice directly" \
+  "Do not invent unavailable options, require exhaustive search" \
+  "Do not infer that further inquiry has no value solely because each check" \
+  "individually uninformative: a credible complementary bundle can inform" \
+  "Apply the existing total-burden, authority, response-capacity" \
+  "An adequate direct discriminator or" \
+  "justified stopping bound remains sufficient; no exhaustive subset search"
+do
+  require "$depth_ref" "$text"
+done
+ssd_cases="fixtures/audit-action-selection/ssd-composition-cases.md"
+for text in \
+  "PL4 source-contract evidence only" \
+  "skills/implementaudit/references/planning-depth.md" \
+  "## DEC-01: feasible choice set" \
+  "## DEC-02: complementary inquiry" \
+  "## SYS-NC: joint feasibility already required" \
+  "## SEC-NC: scoped trust restoration already required"
+do
+  require "$ssd_cases" "$text"
+done
+
 plan_lifecycle="skills/implementaudit/references/plan-lifecycle.md"
 for text in \
   "keep the planning and" \

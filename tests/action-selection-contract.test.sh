@@ -108,6 +108,43 @@ printf '\nAdvertised mode: /implementaudit deep\n' \
   >>"$tmp_root/fixtures/audit-action-selection/ordinary-task-deepens.md"
 expect_fail "command-mode advertisement in an action-selection fixture"
 
+# SSD-1/2. Each new material-choice obligation remains at its native owner.
+# These are PL4 source-contract mutation controls, not model-behavior tests.
+for opening in \
+  "For a material product or process choice, state the actual decision" \
+  "Do not infer that further inquiry has no value solely because each check"
+do
+  reset_sandbox
+  "${py_cmd[@]}" - \
+    "$tmp_root/skills/implementaudit/references/planning-depth.md" \
+    "$opening" <<'PY'
+from pathlib import Path
+import sys
+
+path = Path(sys.argv[1])
+text = path.read_text(encoding="utf-8")
+paragraphs = text.split("\n\n")
+matched = [p for p in paragraphs if p.startswith(sys.argv[2])]
+if len(matched) != 1:
+    raise SystemExit("SSD source mutation must identify exactly one paragraph")
+path.write_text("\n\n".join(p for p in paragraphs if p not in matched), encoding="utf-8")
+PY
+  expect_fail "SSD native obligation removed: $opening"
+done
+
+# SSD-3/4. The repo-only discriminator and its native-owner route remain reachable.
+reset_sandbox
+rm "$tmp_root/fixtures/audit-action-selection/ssd-composition-cases.md"
+expect_fail "missing SSD composition receiving fixture"
+
+reset_sandbox
+sed 's@skills/implementaudit/references/planning-depth.md@unowned/planning-depth.md@' \
+  "$tmp_root/fixtures/audit-action-selection/ssd-composition-cases.md" \
+  >"$tmp_root/ssd-composition.tmp"
+mv "$tmp_root/ssd-composition.tmp" \
+  "$tmp_root/fixtures/audit-action-selection/ssd-composition-cases.md"
+expect_fail "SSD receiving fixture loses native-owner route"
+
 # 7. The engineering-value owner clause disappears -> must fail.
 reset_sandbox
 sed '/^## Engineering-value admission and control lifecycle$/,/^## Unit independence and change class$/{
