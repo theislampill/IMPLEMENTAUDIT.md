@@ -190,6 +190,35 @@ def selection(repo):
                                  hashlib.sha256(raw).hexdigest(), ",".join(map(str, law.ORDINALS)))
 
 
+# Admission must precede every non-bootstrap import, independently of argparse.
+helper_ast = ast.parse(HELPER.read_text())
+gate_index = next(index for index, node in enumerate(helper_ast.body)
+                  if isinstance(node, ast.Expr) and isinstance(node.value, ast.Call)
+                  and isinstance(node.value.func, ast.Name) and node.value.func.id == "_admit_environment")
+before_imports = [alias.name for node in helper_ast.body[:gate_index]
+                  if isinstance(node, ast.Import) for alias in node.names]
+checked(before_imports == ["os", "sys"] and not any(isinstance(node, ast.ImportFrom)
+        for node in helper_ast.body[:gate_index]), "non-bootstrap import precedes admission")
+import_sentinel = WORK / "later-import"
+hook_program = (
+    "import os,sys\n"
+    "def hook(event,args):\n"
+    " if event == 'import' and args[0] not in ('os','sys'):\n"
+    "  with open(" + repr(str(import_sentinel)) + ", 'wb') as stream: stream.write(args[0].encode())\n"
+    "  raise RuntimeError('fixture import boundary reached')\n"
+    "sys.addaudithook(hook)\n"
+    "exec(compile(" + repr(HELPER.read_bytes()) + ", '<synthetic-import>', 'exec'), "
+    "{'__name__':'synthetic_law_import','__file__':" + repr(str(HELPER)) + "})\n"
+)
+blocked = subprocess.run(PYTHON + ["-c", hook_program], env=dict(CLEAN, R0039_EXACT_USAGE_PROBE=""),
+                         stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=False)
+checked(blocked.returncode == 2 and not import_sentinel.exists(), "refusal reached later imports")
+allowed = subprocess.run(PYTHON + ["-c", hook_program], env=CLEAN,
+                         stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=False)
+checked(allowed.returncode != 0 and import_sentinel.read_bytes() == b"argparse", "import sentinel did not discriminate")
+import_sentinel.unlink()
+
+
 # Each real refused name/prefix, including empty values, fails before effects.
 poison = WORK / "poison.sh"
 sentinel = WORK / "poison-executed"
@@ -260,6 +289,18 @@ for bad in bad_lines:
     refuses(lambda: selection(repo), "registry grammar/path/duplicate accepted: " + bad)
 registry.write_bytes(original + b"\xff")
 refuses(lambda: selection(repo), "non-UTF-8 registry accepted")
+try:
+    law._derive_selection(repo, head, digest, ordinal_text)
+except law.Refusal as error:
+    checked(str(error) == "registry byte identity differs", "identity was not checked before decoding")
+else:
+    raise AssertionError("wrong digest plus invalid UTF-8 was accepted")
+registry.write_bytes(original.replace(b"bash tests/fixture-001.test.sh\nbash tests/fixture-002.test.sh",
+                                     b"bash tests/fixture-002.test.sh\nbash tests/fixture-001.test.sh"))
+refuses(lambda: law._derive_selection(repo, head, digest, ordinal_text), "reordered bytes accepted under old pin")
+for separator in (b"\r\n", b"\x0b"):
+    registry.write_bytes(original.replace(b"\n", separator))
+    refuses(lambda: selection(repo), "noncanonical registry line separator accepted")
 registry.write_bytes(original)
 wrapper = repo / "tests/fixture-020.test.sh"
 wrapper_bytes = wrapper.read_bytes()
@@ -271,17 +312,38 @@ wrapper.write_bytes(wrapper_bytes)
 git(repo, "rm", "--cached", "--", "tests/fixture-020.test.sh")
 refuses(lambda: selection(repo), "untracked wrapper accepted")
 git(repo, "add", "tests/fixture-020.test.sh")
+for kind in ("missing", "directory"):
+    wrapper.unlink()
+    if kind == "directory": wrapper.mkdir()
+    refuses(lambda: selection(repo), "missing/nonregular wrapper accepted")
+    if wrapper.exists(): wrapper.rmdir()
+    wrapper.write_bytes(wrapper_bytes)
+alias = WORK / "wrapper-hardlink"
+os.link(wrapper, alias)
+refuses(lambda: selection(repo), "hard-linked wrapper alias accepted")
+alias.unlink()
+tests_target = WORK / "linked-tests-target"
+(repo / "tests").rename(tests_target)
+(repo / "tests").symlink_to(tests_target, target_is_directory=True)
+refuses(lambda: selection(repo), "symlink directory component accepted")
+(repo / "tests").unlink()
+tests_target.rename(repo / "tests")
+refuses(lambda: law._physical("/" + str(WORK), directory=True), "double-leading-slash alias accepted")
+real_derivation_popen = law.subprocess.Popen
+def metadata_only(argv, *args, **kwargs):
+    checked(argv[0] == "git" and not kwargs.get("shell", False), "derivation launched a non-metadata command")
+    return real_derivation_popen(argv, *args, **kwargs)
+with mock.patch.object(law.subprocess, "Popen", side_effect=metadata_only):
+    selection(repo)
 for args in (["arbitrary"], ["plan", "--command-file", "commands.json"],
              ["plan", "--head", head, "--registry-sha256", digest, "--ordinals", ordinal_text, "extra"],
              ["plan", "--head", head, "--head", head, "--registry-sha256", digest, "--ordinals", ordinal_text]):
     with mock.patch("sys.stderr"):
         refuses(lambda: law._arguments(args), "open operation/extra argv accepted")
 
-# Inspect real registry derivation only, under the labelled synthetic envelope.
-# No real selected wrapper or production host admission is attempted here.
-actual = law._derive_selection(ROOT, git(ROOT, "rev-parse", "HEAD").decode().strip(),
-                              hashlib.sha256((ROOT / law.REGISTRY).read_bytes()).hexdigest(), ordinal_text)
-checked(len(actual["rows"]) == 10 and actual["population"] == 91, "actual selection inspection differs")
+# Actual candidate mapping is a separate implementation receipt. Permanent
+# controls use synthetic registries, so a future unrelated registry revision
+# does not fail this canonical test merely because this hosted route is pinned.
 print("validation-registry.test: LAW synthetic admission/derivation ok (%d assertions)" % checks)
 
 
@@ -329,6 +391,8 @@ class Sink:
         self.raised = False
 
     def write(self, data):
+        if self.mode == "discard":
+            return len(data)  # Private adverse sink: claimed writes lose bytes.
         if self.mode == "write":
             self.base.write(data[:1])
             raise OSError("fixture write failure")
@@ -368,19 +432,24 @@ for name, expected in (("stdout", payload_out), ("stderr", payload_err)):
 checked(captured["returncode"] == 0 and captured["primary_exit_observed"], "primary exit was not observed")
 
 # Write/flush/close faults occur after real wrapper dispatch, not in setup.
-for mode in ("write", "flush", "close"):
+for mode in ("discard", "write", "flush", "close"):
     fixture = envelope("sink-" + mode)
     def fault_sink(path, mode=mode):
         base = real_sink(path)
         return Sink(base, mode) if "/process/" in str(path) and path.name.startswith("stdout") else base
     with mock.patch.object(law, "_open_sink", side_effect=fault_sink):
         status, qualification = sequence(fixture)
-    checked(status == 2, "sink fault was treated as ordinary wrapper failure")
+    checked(status == 2, "sink fault failed to stop: mode=" + mode + " status=" + str(status) +
+            " first_result=" + ((qualification / "row-20/result.json").read_text()
+                                if (qualification / "row-20/result.json").exists() else "absent"))
     no_completion(qualification / "row-20")
     checked((qualification / "row-20/process/stdout.bin.partial").exists(),
             "failed capture was not reached/retained: " + (qualification / "aggregate.incomplete.json").read_text())
     checked(not (qualification / "row-40").exists() and not (qualification / "aggregate.done").exists(),
             "sink failure continued or completed aggregate")
+    reason = json.loads((qualification / "aggregate.incomplete.json").read_text())["reason"]
+    checked(reason == ("capture stream readback differs from received pipe bytes" if mode == "discard"
+                       else "fixture " + mode + " failure"), "unrelated refusal satisfied sink control")
 
 fixture = envelope("read-failure")
 real_popen, real_read = law.subprocess.Popen, law.os.read
@@ -398,6 +467,9 @@ with mock.patch.object(law.subprocess, "Popen", side_effect=reading_popen), mock
     status, qualification = sequence(fixture)
 checked(status == 2 and not (qualification / "row-40").exists(), "read failure continued")
 no_completion(qualification / "row-20")
+checked(json.loads((qualification / "aggregate.incomplete.json").read_text())["reason"] ==
+        "fixture pipe read failure" and (qualification / "row-20/process/stdout.bin.partial").exists(),
+        "unrelated refusal satisfied pipe-read control")
 print("validation-registry.test: LAW binary partial-write and sink/read faults ok (%d assertions)" % checks)
 
 
@@ -536,6 +608,321 @@ for mode in ("both-open", "stdout-first", "stderr-first", "interrupted"):
         if child_pid is not None:
             reap_owned(child_pid)
 print("validation-registry.test: LAW real delayed-descendant, both EOF orders, interruption ok (%d assertions)" % checks)
+
+
+def raises(expected, call, message):
+    try:
+        call()
+    except expected as error:
+        checked(True, message)
+        return error
+    raise AssertionError(message)
+
+
+authored_body = r"""
+mkdir -p "$TMPDIR/loader"
+printf 'VALUE = "authored-python"\n' > "$TMPDIR/loader/authored_probe.py"
+printf 'printf authored-bash > "$TMPDIR/bash-seen"\n' > "$TMPDIR/authored-startup"
+export REPRO_CAPTURE_SOURCE=authored-repro C5_CASE_ZIP=authored-c5 R0035_TRANSPORT_TRACE=authored-trace
+export FIXTURE_CAPTURE_SENTINEL=authored-sentinel RES_OCC=authored-occ RES_ROWS=authored-rows ANDON_EVENT=authored-event
+export BASH_ENV="$TMPDIR/authored-startup" ENV="$TMPDIR/authored-startup"
+export PYTHONPATH="$TMPDIR/loader" GIT_CONFIG_GLOBAL="$TMPDIR/authored.gitconfig"
+git config --global law.fixture authored-git
+bash -c 'test "$(cat "$TMPDIR/bash-seen")" = authored-bash'
+python3 - <<'AUTHORED_PY'
+import os, pathlib, subprocess, authored_probe
+expected = {'REPRO_CAPTURE_SOURCE':'authored-repro','C5_CASE_ZIP':'authored-c5',
+            'R0035_TRANSPORT_TRACE':'authored-trace','FIXTURE_CAPTURE_SENTINEL':'authored-sentinel',
+            'RES_OCC':'authored-occ','RES_ROWS':'authored-rows','ANDON_EVENT':'authored-event'}
+assert all(os.environ[name] == value for name,value in expected.items())
+assert authored_probe.VALUE == 'authored-python'
+assert os.environ['BASH_ENV'] == os.environ['ENV']
+assert subprocess.check_output(['git','config','--global','law.fixture']).strip() == b'authored-git'
+pathlib.Path(os.environ['TMPDIR'],'authored-inputs-observed').write_text('all authored children effective')
+AUTHORED_PY
+"""
+fixture = envelope("lifecycle", {20: "exit 7\n", 40: authored_body,
+                                85: "printf transient > .host-claim-fixture.md\nrm .host-claim-fixture.md\n"})
+repo, selected, source, outside, scratch = fixture
+platform_output = outside / "platform-output"
+platform_output.touch()
+owned_env = dict(RUNNER_TEMP=str(outside), GITHUB_OUTPUT=str(platform_output))
+setup_calls = []
+def setup_spy(argv, cwd, environment, directory):
+    setup_calls.append((list(argv), dict(environment)))
+    directory.mkdir(mode=0o700)
+    result = dict(argv=list(argv), returncode=0, scope="SYNTHETIC_COMMAND_SPY_NO_PROCESS_EXECUTION")
+    return result, law._store_json(directory / "result.json", result)
+with mock.patch.dict(os.environ, owned_env), mock.patch.object(law, "_resources", side_effect=fixture_resources), \
+        mock.patch.object(law, "_command", side_effect=setup_spy):
+    checked(law._prepare(repo, selected) == 0, "private fixed-setup spy did not complete")
+owned_root = next(outside.glob("law-source-*"))
+expected_setup = [
+    ["sudo", "apt-get", "update"], ["sudo", "apt-get", "install", "--yes", "ripgrep"],
+    ["python", "-m", "pip", "install", "--disable-pip-version-check", "--no-deps", "--requirement", "requirements-release.txt"],
+    ["sudo", "/usr/bin/python3.12", "-I", "-S", "-B", law.SETUP, "--provision-hosted-launcher", "--offline"],
+    ["sudo", "--preserve-env=GITHUB_ACTIONS,RUNNER_ENVIRONMENT", "/usr/bin/python3.12", "-I", "-S", "-B", law.SETUP,
+     "--provision-hosted-bwrap-policy"],
+    ["/usr/bin/python3.12", "-I", "-S", "-B", "-c",
+     'import runpy; runpy.run_path("tests/work-graph-continuity-cases.py")["require_host"]()', "--require-supported-host"],
+]
+checked([item[0] for item in setup_calls] == expected_setup, "fixed prerequisite argv/order differs")
+checked(all(item[1]["PATH"] == CLEAN["PATH"] for item in setup_calls[:3]) and
+        all(item[1]["PATH"].startswith("/usr/bin:/bin:") for item in setup_calls[3:]), "prerequisite PATH transition differs")
+with mock.patch.dict(os.environ, owned_env):
+    loaded_root, owner = law._load_owned(repo, str(owned_root), selected["head"], selected["registry"]["sha256"], ordinal_text)
+    checked(loaded_root == owned_root, "owned storage readback differs")
+    marker = owned_root / "setup/setup.done"
+    marker_bytes = marker.read_bytes()
+    marker.write_bytes(b"wrong-binding\n")
+    refuses(lambda: law._observe(repo, owned_root, owner), "wrong setup marker accepted")
+    checked(not (owned_root / "qualification").exists(), "setup refusal opened qualification")
+    marker.write_bytes(marker_bytes)
+    with mock.patch.object(law, "_resources", side_effect=fixture_resources):
+        status = law._observe(repo, owned_root, owner)
+    checked(status == 1, "ordinary first-row failure did not keep aggregate nonzero")
+    aggregate_path = owned_root / "qualification/aggregate.json"
+    aggregate = json.loads(aggregate_path.read_text())
+    checked([row["ordinal"] for row in aggregate["rows"]] == list(law.ORDINALS), "aggregate lost selected rows")
+    checked(aggregate["state"] == "FAILED" and aggregate["rows"][0]["returncode"] == 7 and
+            all(row["state"] == "PASSED" for row in aggregate["rows"][1:]), "ordinary failure suppressed independent rows")
+    checked((owned_root / "tmp/authored-inputs-observed").exists(), "fixture-authored inputs were filtered")
+    for ordinal in (20, 40, 85, 89, 90):
+        row_dir = owned_root / ("qualification/row-" + str(ordinal))
+        checked((row_dir / "qualification.done").exists(), "valid window did not close")
+        for label in ("opening", "closing"):
+            state = json.loads((row_dir / (label + "-source.json")).read_text())
+            checked(state["normal"]["bytes"] == state["ignored"]["bytes"] == 0 and
+                    state["host_claim_fixture_absent"], "bookend did not retain full clean fixture absence")
+    with mock.patch.object(law, "_observe_sequence", side_effect=AssertionError("reused dispatch")):
+        raises(FileExistsError, lambda: law._observe(repo, owned_root, owner), "qualification reuse accepted")
+    refuses(lambda: law._load_owned(repo, str(owned_root), "0" * 40, selected["registry"]["sha256"], ordinal_text),
+            "wrong source binding accepted")
+    with mock.patch.dict(os.environ, {"GITHUB_RUN_ID": "synthetic-other-run"}):
+        refuses(lambda: law._load_owned(repo, str(owned_root), selected["head"], selected["registry"]["sha256"], ordinal_text),
+                "foreign workflow binding accepted")
+    refuses(lambda: law._load_owned(repo, str(owned_root) + "/.", selected["head"], selected["registry"]["sha256"], ordinal_text),
+            "owned path lexical alias accepted")
+    (owned_root / "tmp").rename(owned_root / "tmp-original")
+    (owned_root / "tmp").symlink_to(scratch, target_is_directory=True)
+    refuses(lambda: law._load_owned(repo, str(owned_root), selected["head"], selected["registry"]["sha256"], ordinal_text),
+            "owned child symlink accepted")
+    (owned_root / "tmp").unlink()
+    (owned_root / "tmp-original").rename(owned_root / "tmp")
+    final_calls = []
+    def final_spy(argv, cwd, environment, directory):
+        final_calls.append(list(argv))
+        return {"returncode": 7}, {"scope": "SYNTHETIC_FINALIZER_NO_PROCESS"}
+    with mock.patch.object(law, "_command", side_effect=final_spy):
+        checked(law._finalize(repo, owned_root, owner) == 1, "finalizer nonzero status was hidden")
+    checked(final_calls == [["sudo", "--preserve-env=GITHUB_ACTIONS,RUNNER_ENVIRONMENT", "/usr/bin/python3.12",
+                            "-I", "-S", "-B", law.SETUP, "--finalize-hosted-bwrap-policy"]], "finalizer argv differs")
+with mock.patch.dict(os.environ, dict(owned_env, RUNNER_TEMP=str(repo))):
+    refuses(lambda: law._allocate(repo, selected, source), "overlapping output parent accepted")
+
+# Setup failure is recorded without dispatching a selected row or final marker.
+fixture = envelope("setup-failure")
+repo, selected, source, outside, scratch = fixture
+output = outside / "platform-output"
+output.touch()
+failed_calls = []
+def failing_setup(argv, cwd, environment, directory):
+    failed_calls.append(list(argv))
+    return {"returncode": 7}, {"scope": "SYNTHETIC_SETUP_FAILURE_NO_PROCESS"}
+with mock.patch.dict(os.environ, dict(RUNNER_TEMP=str(outside), GITHUB_OUTPUT=str(output))), \
+        mock.patch.object(law, "_resources", side_effect=fixture_resources), mock.patch.object(law, "_command", side_effect=failing_setup):
+    refuses(lambda: law._prepare(repo, selected), "failed setup continued")
+failed_root = next(outside.glob("law-source-*"))
+refused_rows = json.loads((failed_root / "setup/setup.incomplete.json").read_text())["rows"]
+checked(failed_calls == expected_setup[:1] and all(row["state"] == "NOT_RUN" for row in refused_rows) and
+        len(refused_rows) == 10 and not (failed_root / "qualification").exists() and
+        not (failed_root / "setup/setup.done").exists(), "global setup failure did not retain ten NOT_RUN rows")
+print("validation-registry.test: LAW owned lifecycle, fixed argv, authored inputs and failed-row continuation ok (%d assertions)" % checks)
+
+
+# Full unchanged instruments reject dirty, ignored, index and receipt changes.
+for kind in ("opening-dirty", "opening-ignored", "tracked", "ignored", "fixture-residue", "index", "receipt", "chain", "opening-checker"):
+    name = "window-" + kind
+    proof = WORK / (name + "-evidence/qualification/row-85/opening/stdout.bin")
+    bodies = {85: "printf changed > tracked.txt\n"} if kind == "tracked" else {}
+    if kind == "ignored": bodies[85] = "printf ignored > ignored-residue\n"
+    if kind == "fixture-residue": bodies[85] = "printf residue > .host-claim-fixture.md\n"
+    if kind == "index": bodies[85] = "git update-index --assume-unchanged tracked.txt\n"
+    if kind == "receipt": bodies[85] = "printf drift >> '" + str(proof) + "'\n"
+    fixture = envelope(name, bodies)
+    repo, selected, source, outside, scratch = fixture
+    if kind == "opening-dirty": (repo / "ordinary-debris").write_text("debris")
+    if kind == "opening-ignored": (repo / "ignored-debris").write_text("debris")
+    real_store, real_intent = law._store_bytes, law._intent
+    def changed_store(path, data, **kwargs):
+        receipt = real_store(path, data, **kwargs)
+        if kind == "chain" and path.name == "chain.done" and path.parent.name == "row-85":
+            path.unlink()
+        return receipt
+    def changed_intent(*args, **kwargs):
+        raw = real_intent(*args, **kwargs)
+        return raw.replace(b"chain: row-20", b"chain: wrong-chain") if kind == "opening-checker" else raw
+    with mock.patch.object(law, "_store_bytes", side_effect=changed_store), mock.patch.object(law, "_intent", side_effect=changed_intent):
+        status, qualification = sequence(fixture)
+    incomplete = json.loads((qualification / "aggregate.incomplete.json").read_text())
+    checked(status == 2 and [row["ordinal"] for row in incomplete["rows"]] == list(law.ORDINALS) and
+            not (qualification / "aggregate.done").exists(), "window/source failure did not retain full incomplete population")
+    stopped = 20 if kind.startswith("opening-") else 85
+    checked(not (qualification / ("row-" + str(stopped)) / "qualification.done").exists(), "invalid window qualified")
+    checked(not (qualification / ("row-40" if stopped == 20 else "row-89")).exists(), "window failure continued later dispatch")
+    if kind in ("receipt", "chain", "opening-checker"):
+        check_dir = qualification / ("row-20/opening-checker" if kind == "opening-checker" else "row-85/closing-checker")
+        checked(json.loads((check_dir / "result.json").read_text())["returncode"] != 0,
+                "unchanged real checker did not supply the refusal")
+
+# Normal result and chain publication failures also withhold closing observation.
+for failed_name in ("result.json", "chain.done"):
+    fixture = envelope("record-" + failed_name.replace(".", "-"))
+    real_store = law._store_bytes
+    def fail_record(path, raw, **kwargs):
+        if path.parent.name == "row-20" and path.name == failed_name:
+            raise OSError("fixture normal record publication failed")
+        return real_store(path, raw, **kwargs)
+    with mock.patch.object(law, "_store_bytes", side_effect=fail_record):
+        status, qualification = sequence(fixture)
+    checked(status == 2 and not (qualification / "row-40").exists() and
+            not (qualification / "row-20/closing-source.json").exists() and
+            not (qualification / "row-20/chain.done").exists(), "record failure published or closed prematurely")
+print("validation-registry.test: LAW full-source, real-checker and publication failure controls ok (%d assertions)" % checks)
+
+
+# A measured 73-only refusal persists before a later, real fixture invocation.
+name = "low-fd"
+refusal_path = WORK / (name + "-evidence/qualification/row-73/not-run.json")
+later_body = "python3 - '" + str(refusal_path) + "' <<'RECEIVE_REFUSAL'\n" + r"""
+import hashlib,json,pathlib,sys
+raw=pathlib.Path(sys.argv[1]).read_bytes();record=json.loads(raw)
+assert record['state']=='NOT_RUN' and record['process_started'] is False and record['window_opened'] is False
+assert 'returncode' not in record and 'streams' not in record
+print(hashlib.sha256(raw).hexdigest())
+RECEIVE_REFUSAL
+"""
+fixture = envelope(name, {73: "touch \"$TMPDIR/73-executed\"\nexit 9\n", 83: later_body})
+events = []
+real_sink, real_fsync, real_receipt, real_row = law._open_sink, law.os.fsync, law._file_receipt, law._observe_row
+def observed_sink(path):
+    base = real_sink(path)
+    return Sink(base, "normal", events, path) if path.name == "not-run.json.partial" else base
+def observed_fsync(fd):
+    path = os.readlink("/proc/self/fd/" + str(fd))
+    result = real_fsync(fd)
+    if "low-fd-evidence/qualification" in path:
+        events.append(("fsync", path))
+    return result
+def observed_receipt(path):
+    result = real_receipt(path)
+    if Path(path).name.startswith("not-run.json"):
+        events.append(("readback", str(path)))
+    return result
+def observed_row(repo, selected, source, row, directory, scratch, measured):
+    if row["ordinal"] == 83:
+        partial = str(refusal_path) + ".partial"
+        required = [("fsync", str(refusal_path.parent.parent)), ("flush", partial), ("fsync", partial),
+                    ("close", partial), ("readback", partial), ("fsync", str(refusal_path.parent)),
+                    ("readback", str(refusal_path))]
+        positions = [events.index(event) for event in required]
+        checked(positions == sorted(positions), "durable refusal events did not precede later admission")
+        checked(set(path.name for path in refusal_path.parent.iterdir()) == {"not-run.json"},
+                "73 fabricated execution or closing evidence")
+        events.append(("next-row", str(directory)))
+    return real_row(repo, selected, source, row, directory, scratch, measured)
+with mock.patch.object(law.resource, "getrlimit", return_value=(64, 64)), \
+        mock.patch.object(law, "_open_sink", side_effect=observed_sink), mock.patch.object(law.os, "fsync", side_effect=observed_fsync), \
+        mock.patch.object(law, "_file_receipt", side_effect=observed_receipt), mock.patch.object(law, "_observe_row", side_effect=observed_row):
+    status, qualification = sequence(fixture)
+aggregate = json.loads((qualification / "aggregate.json").read_text())
+refusal = json.loads(refusal_path.read_text())
+refusal_digest = hashlib.sha256(refusal_path.read_bytes()).hexdigest()
+checked(status == 1 and aggregate["state"] == "FAILED" and len(aggregate["rows"]) == 10,
+        "73 refusal disappeared from aggregate failure")
+checked(aggregate["rows"][5]["state"] == "NOT_RUN" and aggregate["rows"][5]["record"]["sha256"] == refusal_digest and
+        all(row["state"] == "PASSED" for row in aggregate["rows"][6:]), "independent later rows were suppressed")
+checked(refusal["measurement"]["nofile"] == {"soft": 64, "hard": 64} and
+        refusal["measurement"]["fd_census"]["count"] > 0 and refusal["required_new_descriptors"] == 2197,
+        "refusal lost actual returned measurement/source demand")
+checked((qualification / "row-83/process/stdout.bin").read_bytes() == (refusal_digest + "\n").encode() and
+        not (fixture[4] / "73-executed").exists(), "later fixture did not independently receive refusal or 73 executed")
+
+for failure in ("write", "flush", "file-fsync", "close", "readback", "binding", "leaf-fsync", "parent-fsync"):
+    fixture = envelope("refusal-" + failure)
+    target = fixture[3] / "qualification/row-73"
+    real_sink, real_sync, real_receipt, real_fsync = law._open_sink, law._sync_directory, law._file_receipt, law.os.fsync
+    def failing_sink(path):
+        base = real_sink(path)
+        return Sink(base, failure) if path.name == "not-run.json.partial" and failure in ("write", "flush", "close") else base
+    def failing_sync(path):
+        if (failure == "leaf-fsync" and path == target) or (failure == "parent-fsync" and path == target.parent):
+            raise OSError("fixture refusal directory fsync failed")
+        return real_sync(path)
+    def failing_receipt(path):
+        receipt = real_receipt(path)
+        name = Path(path).name
+        if (failure == "readback" and name == "not-run.json.partial") or (failure == "binding" and name == "not-run.json"):
+            receipt["sha256"] = "0" * 64
+        return receipt
+    def failing_fsync(fd):
+        if failure == "file-fsync" and os.readlink("/proc/self/fd/" + str(fd)).endswith("/not-run.json.partial"):
+            raise OSError("fixture refusal file fsync failed")
+        return real_fsync(fd)
+    with mock.patch.object(law.resource, "getrlimit", return_value=(64, 64)), \
+            mock.patch.object(law, "_open_sink", side_effect=failing_sink), mock.patch.object(law, "_sync_directory", side_effect=failing_sync), \
+            mock.patch.object(law, "_file_receipt", side_effect=failing_receipt), mock.patch.object(law.os, "fsync", side_effect=failing_fsync):
+        status, qualification = sequence(fixture)
+    checked(status == 2 and not (qualification / "row-83").exists() and not (qualification / "aggregate.done").exists(),
+            "failed refusal persistence allowed continuation: " + failure)
+    checked(not any((target / name).exists() for name in ("process", "opening", "result.json", "chain.done", "qualification.done")),
+            "failed refusal fabricated 73 execution")
+    incomplete = json.loads((qualification / "aggregate.incomplete.json").read_text())
+    checked([row["ordinal"] for row in incomplete["rows"]] == list(law.ORDINALS) and
+            all(row["state"] == "NOT_RUN" for row in incomplete["rows"][6:]), "refusal infrastructure stop lost later rows")
+
+# Exercise the other two actual parent-entry boundaries, not sequence()'s fixture mkdir.
+fixture = envelope("allocation-parent-fsync")
+repo, selected, source, outside, scratch = fixture
+output = outside / "platform-output"
+output.touch()
+real_sync = law._sync_directory
+def allocation_sync(path):
+    if path == outside: raise OSError("fixture RUNNER_TEMP fsync failed")
+    return real_sync(path)
+with mock.patch.dict(os.environ, dict(RUNNER_TEMP=str(outside), GITHUB_OUTPUT=str(output))), \
+        mock.patch.object(law, "_sync_directory", side_effect=allocation_sync):
+    raises(OSError, lambda: law._allocate(repo, selected, source), "owned root parent fsync was ignored")
+checked(output.read_bytes() == b"", "failed owned root durability published ownership")
+with mock.patch.dict(os.environ, dict(RUNNER_TEMP=str(outside), GITHUB_OUTPUT=str(output))):
+    root, owner = law._allocate(repo, selected, source)
+    summary = law._store_json(root / "setup/setup.json", {"scope": "SYNTHETIC_SETUP_RECORD_NO_PROCESS"})
+    law._store_bytes(root / "setup/setup.done", (summary["sha256"] + "\n").encode())
+    def qualification_sync(path):
+        if path == root: raise OSError("fixture owned root fsync failed")
+        return real_sync(path)
+    with mock.patch.object(law, "_sync_directory", side_effect=qualification_sync), \
+            mock.patch.object(law, "_observe_sequence", side_effect=AssertionError("unsafe sequence launch")):
+        raises(OSError, lambda: law._observe(repo, root, owner), "qualification parent fsync was ignored")
+    checked(list((root / "qualification").iterdir()) == [], "failed qualification durability dispatched rows")
+
+for failure in ("shared-api", "resource-error"):
+    fixture = envelope("resource-" + failure)
+    def unavailable(repo, scratch):
+        measured = fixture_resources(repo, scratch)
+        if failure == "shared-api": measured["apis"]["fork"] = False
+        return measured
+    context = mock.patch.object(law.resource, "getrlimit", side_effect=OSError("fixture resource observation failed")) \
+        if failure == "resource-error" else contextlib.nullcontext()
+    with context:
+        status, qualification = sequence(fixture, unavailable)
+    measured = json.loads((qualification / "resources-before-20.json").read_text())
+    incomplete = json.loads((qualification / "aggregate.incomplete.json").read_text())
+    checked(status == 2 and all(row["state"] == "NOT_RUN" for row in incomplete["rows"]) and
+            not any(qualification.glob("row-*")), "global resource failure allowed continuation")
+    checked(bool(measured["errors"]) if failure == "resource-error" else not measured["apis"]["fork"],
+            "resource error/measurement was not retained")
+print("validation-registry.test: LAW durable73 continuation, each persistence stop, parent entries and shared holds ok (%d assertions)" % checks)
 '''
 
 # A deliberately constructed test envelope, never an ambient repair or hosted

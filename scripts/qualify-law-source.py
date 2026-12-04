@@ -96,7 +96,8 @@ def _sha(data):
 def _physical(path, *, directory=False):
     """Reject lexical aliases and every symlink component before use."""
     raw = os.fspath(path)
-    _need(os.path.isabs(raw) and raw == os.path.normpath(raw), "noncanonical absolute path")
+    _need(os.path.isabs(raw) and not raw.startswith("//") and raw == os.path.normpath(raw),
+          "noncanonical absolute path")
     parts = Path(raw).parts
     current = Path(parts[0])
     for index, part in enumerate(parts):
@@ -256,7 +257,7 @@ def _derive_selection(repo, expected_head, registry_sha256, ordinal_text):
     _need(registry_receipt["sha256"] == registry_sha256, "registry byte identity differs")
     raw = (repo / REGISTRY).read_bytes()
     _need(_sha(raw) == registry_sha256, "registry changed before strict parsing")
-    lines = raw.decode("utf-8", "strict").splitlines()
+    lines = raw.decode("utf-8", "strict").split("\n")
     wrappers = []
     for line_number, line in enumerate(lines, 1):
         match = re.fullmatch(r"bash (tests/[^\s]+\.test\.sh)", line)
@@ -324,6 +325,8 @@ def _capture(argv, repo, environment, directory):
     selector = selectors.DefaultSelector()
     complete = False
     eof = {"stdout": False, "stderr": False}
+    received_bytes = {name: 0 for name in eof}
+    received_hashes = {name: hashlib.sha256() for name in eof}
     started = time.monotonic()
     try:
         for name in eof:
@@ -337,6 +340,8 @@ def _capture(argv, repo, environment, directory):
                 block = os.read(key.fd, 65536)
                 if block:
                     _write_all(sinks[key.data], block)
+                    received_bytes[key.data] += len(block)
+                    received_hashes[key.data].update(block)
                 else:
                     eof[key.data] = True
                     selector.unregister(key.fileobj)
@@ -350,8 +355,13 @@ def _capture(argv, repo, environment, directory):
         streams = {}
         for name in eof:
             partial = directory / (name + ".bin.partial")
-            streams[name] = dict(_file_receipt(partial), eof=True, write_complete=True,
+            readback = _file_receipt(partial)
+            _need(readback == {"bytes": received_bytes[name], "sha256": received_hashes[name].hexdigest()},
+                  "capture stream readback differs from received pipe bytes")
+            streams[name] = dict(readback, eof=True, write_complete=True,
                                  flush_complete=True, close_complete=True,
+                                 received_bytes=received_bytes[name],
+                                 received_sha256=received_hashes[name].hexdigest(),
                                  path=name + ".bin")
         for name in eof:
             _publish(directory / (name + ".bin.partial"), directory / (name + ".bin"))
@@ -515,6 +525,21 @@ def _prepare(repo, selection):
     state, raw = _source_state(repo, selection)
     _require_clean(state, selection)
     root, owner = _allocate(repo, selection, state)
+    try:
+        return _prepare_owned(repo, selection, state, raw, root, owner)
+    except (Exception, KeyboardInterrupt, SystemExit) as exc:
+        try:
+            _store_json(root / "setup/setup.incomplete.json", dict(scope=SCOPE, state="INCOMPLETE",
+                        reason=str(exc), error_type=type(exc).__name__, selection=selection,
+                        rows=[dict(ordinal=row["ordinal"], state="NOT_RUN", process_started=False,
+                                   window_opened=False, reason="fixed preparation did not complete")
+                              for row in selection["rows"]]))
+        except (Exception, KeyboardInterrupt):
+            pass
+        raise
+
+
+def _prepare_owned(repo, selection, state, raw, root, owner):
     setup = root / "setup"
     _save_state(setup, "opening", state, raw)
     initial = _resources(repo, root / "tmp")
