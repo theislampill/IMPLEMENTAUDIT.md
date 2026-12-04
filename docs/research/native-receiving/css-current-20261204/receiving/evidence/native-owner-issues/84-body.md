@@ -1,4 +1,6 @@
-# R000B (legacy R11) — Scarce-resource launch rehearsal: prove the launch path against a stub before spending an irreversible resource
+# R000B (legacy alias R11) — Scarce-resource launch rehearsal: prove the launch path against a stub before spending an irreversible resource
+
+> Documentary rendering of the captured historical issue body. The [exact original](84-body.md.gz) retains SHA-256 `b04651fca68538486298c93df24205947de014f9926ed4bd8d06386c747708c3`. Only the identifier context recorded in the [projection receipt](../../DOCUMENTARY-PROJECTION.json) and any earlier declared whitespace rendering differ. Current scientific qualification, inherited access ceilings and all substantive judgments are unchanged.
 
 **Classification:** **(b) new gate.** Amends `references/phase-design.md`
 `## Phase shape requirements` (lines 116-224) as a new **Rule P4-11**, beside
@@ -256,8 +258,7 @@ the same discipline applied to inputs.
   **escalation after a pass** — the +338-line second apparatus the owner cut.
 
 **The one-pass bound is stated inside this issue, and the general rule now has
-a home: R0013.** [Numbering repair, per synthesis §7a.1: the synthesis originally
-directed R000B to lean on "R13's proportionality rule"; R000D was re-scoped to
+a home: R0013.** [Historical numbering repair, per synthesis §7a.1: the synthesis originally directed R000B to lean on "R13's proportionality rule"; R000D was re-scoped to
 reviewer integrity, and the CLS-3 / EXP-10 proportionality material was
 renumbered and drafted as
 **`R19-countermeasure-scope-proportionality.md`** — landing in
@@ -476,8 +477,7 @@ textual overlap.
    sits beside P4-3/P4-4/P4-5, and P4-7 already supplies its skip path) and
    costs zero spine bytes. Reported, not silently fixed.
 2. **The proportionality cross-reference the synthesis directs R000B to make has
-   no target.** Synthesis §3 R000B's no-regression clause reads: "EXP-10's
-   proportionality rule (R13) bounds rehearsal escalation so this cannot become
+   no target.** Historical synthesis §3 R000B's no-regression clause reads: "EXP-10's proportionality rule (R13) bounds rehearsal escalation so this cannot become
    the next over-engineering vector — the two issues cross-reference." The R000D
    drafter re-scoped R000D to reviewer integrity (per synthesis §5's own
    cross-index, which maps "Review killed by platform classifier" and

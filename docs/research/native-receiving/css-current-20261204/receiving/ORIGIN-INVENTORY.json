@@ -9,7 +9,7 @@
       "bytes": 13988,
       "sha256": "9a1fbc17a7fe9138b15d5bf0e45a3ba2303551a191a9ae543514aba1dbd86130",
       "disposition": "RETAINED_EXACT",
-      "retained_path": "reports/author-cases.md"
+      "retained_path": "reports/author-cases.md.gz"
     },
     {
       "origin": "cognitive-final/cognitive-outward-directions.csv",
@@ -44,7 +44,7 @@
       "bytes": 23867,
       "sha256": "73c9800610b0de6c2fd47a99fcdc9bd88454a5cf90a272826afce56ce4f660cf",
       "disposition": "RETAINED_EXACT",
-      "retained_path": "reports/cognitive.md"
+      "retained_path": "reports/cognitive.md.gz"
     },
     {
       "origin": "cognitive-final/cognitive-source-boundaries.json",
@@ -219,7 +219,7 @@
       "bytes": 17633,
       "sha256": "a144d7e185dfdc07ea6c1929c8321fb3121f03834425e3221adf7aa12e05bbfb",
       "disposition": "RETAINED_EXACT",
-      "retained_path": "reports/common-qualification.md"
+      "retained_path": "reports/common-qualification.md.gz"
     },
     {
       "origin": "cognitive-work/common-record-set-coverage.json",
@@ -1556,7 +1556,7 @@
       "bytes": 32154,
       "sha256": "fd1964a8e1555dec3c2f2151db5841207a445cd3c1a23aa10420edf173447460",
       "disposition": "RETAINED_EXACT",
-      "retained_path": "evidence/native-owner-issues/81-body.md"
+      "retained_path": "evidence/native-owner-issues/81-body.md.gz"
     },
     {
       "origin": "safety-final/native-owner-issues/81-metadata.json",
@@ -1584,7 +1584,7 @@
       "bytes": 30105,
       "sha256": "b04651fca68538486298c93df24205947de014f9926ed4bd8d06386c747708c3",
       "disposition": "RETAINED_EXACT",
-      "retained_path": "evidence/native-owner-issues/84-body.md"
+      "retained_path": "evidence/native-owner-issues/84-body.md.gz"
     },
     {
       "origin": "safety-final/native-owner-issues/84-metadata.json",
@@ -1612,7 +1612,7 @@
       "bytes": 30014,
       "sha256": "311a77c17e8274b3c998ce2cfde76cbb039300a4f0f0edb28c9baec60d76679b",
       "disposition": "RETAINED_EXACT",
-      "retained_path": "evidence/native-owner-issues/91-body.md"
+      "retained_path": "evidence/native-owner-issues/91-body.md.gz"
     },
     {
       "origin": "safety-final/native-owner-issues/91-metadata.json",
@@ -1640,7 +1640,7 @@
       "bytes": 37171,
       "sha256": "0e49de93e893c96325b222d41b77764ac6cc19795193cdf0bd1363e6a68423fc",
       "disposition": "RETAINED_EXACT",
-      "retained_path": "evidence/native-owner-issues/98-body.md"
+      "retained_path": "evidence/native-owner-issues/98-body.md.gz"
     },
     {
       "origin": "safety-final/native-owner-issues/98-metadata.json",

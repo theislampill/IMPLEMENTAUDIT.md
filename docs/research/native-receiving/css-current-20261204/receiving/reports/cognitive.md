@@ -1,5 +1,7 @@
 # R-002A substantive receiving report — 4 December 2026
 
+> Documentary rendering of the receiving report. The [exact original](cognitive.md.gz) retains SHA-256 `73c9800610b0de6c2fd47a99fcdc9bd88454a5cf90a272826afce56ce4f660cf`. Only the identifier context recorded in the [projection receipt](../DOCUMENTARY-PROJECTION.json) and any earlier declared whitespace rendering differ. Current scientific qualification, inherited access ceilings and all substantive judgments are unchanged.
+
 ## Conclusion and authority
 
 The complete current cognitive property population and its outward synthesis support a **narrow improvement to the competence premise for consequential learned recognition**. They do not demonstrate a need for a new CSE mode, governor, lifecycle, dashboard, human approval ritual, property-by-property mechanism, or fixed test campaign. The LAW-preserving baseline already has stronger or adequate controls for effect verification, receiver state, actual intervention capability, whole-work burden, proportionality and recovery dependencies. Preserve them.
@@ -28,7 +30,7 @@ The current issue #298 body and both incorporated companion comments were receiv
 
 **Native owner:** `skills/implementaudit/references/planning-depth.md`, adjacent to consequential intervention capability and conditional delegation; `child-agents.md` consumes the same actual-capability premise. The base already requires current capability, competence, permissions, information, time, control, stop/recovery and escalation. It does not explicitly discriminate a confident or previously successful recognition judgment in changed cues from recognition grounded in a learnable current environment and relevant feedback.
 
-**Source:** ECSE-63, supported at its declared limits by CSS-L1 S091/R06 (Kahneman and Klein, theoretical synthesis; selected pages 515, 519–521) and S092/R07 (recognition-primed decision making, selected retrospective firefighter incidents; 1986/2010 related reports, not replications). Current outward D44, D63, D79, D124 and their guarded native interfaces make learning, cue validity, role and transport actual inputs; neither competence nor an analytical relation grants permission. D20/D23 require reopening only affected measurement, reliance or human-control claims after meaningful work/cue/feedback changes.
+**Source:** ECSE-63, supported at its declared limits by CSS-L1 S091 (historical source-local citation label R06) (Kahneman and Klein, theoretical synthesis; selected pages 515, 519–521) and S092 (historical source-local citation label R07) (recognition-primed decision making, selected retrospective firefighter incidents; 1986/2010 related reports, not replications). Current outward D44, D63, D79, D124 and their guarded native interfaces make learning, cue validity, role and transport actual inputs; neither competence nor an analytical relation grants permission. D20/D23 require reopening only affected measurement, reliance or human-control claims after meaningful work/cue/feedback changes.
 
 **Proposed rule:** When a consequential role is credited specifically for rapid recognition, anomaly interpretation or prior-experience judgment, identify the relevant cue–expectation–action domain and require informative cues **and** relevant learning/practice **and** adequate feedback for that credited recognition. Confidence, seniority, credential or training completion alone cannot establish that credit. A material change to cue validity, task or feedback withdraws only the dependent recognition claim until relevant evidence, direct observation, deliberation, competent consultation, an aid, or a bounded safe alternative supports it. Keep stable familiar low-consequence and deterministic routes cheap. Do not demand a universal expertise score, particular training duration, fixed retraining quota, all-purpose human reliability number or additional approval role.
 
@@ -69,7 +71,7 @@ The four outward unresolved cases are retained exactly:
 | ECSE-50 → ESS-045 (U01) | Particular workload measure, policy, users, temporal validity, hazard/state evidence, dependence and authority are unproved. Keep the separate partial D23 assumption-change input. |
 | ECSE-63 → P045 (U03) | A physical stress-to-use law does not provide a learning/real-event expertise transfer law; require an actual common mechanism and prospective transfer evidence. |
 | ECSE-47 → P045 (U05) | CRM training labels do not supply a physical/behavioral acceleration bridge or distal safety effect. |
-| ECSE-15 → P045 (U07) | Stress/rehearsal exposure is not retained skill transfer; R54 is limited related-task immediate simulator evidence, not a long-term acceleration law. |
+| ECSE-15 → P045 (U07) | Stress/rehearsal exposure is not retained skill transfer; the historical source-local citation label R54 identifies limited related-task immediate simulator evidence, not a long-term acceleration law. |
 
 ## Current and historical evidence ceilings
 

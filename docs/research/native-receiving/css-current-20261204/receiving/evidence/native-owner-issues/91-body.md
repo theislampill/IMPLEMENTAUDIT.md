@@ -1,4 +1,6 @@
-# R0012 (legacy R18) — Mechanical second-order recurrence trigger: give #7's governing-rule judgment a deterministic firing condition
+# R0012 (legacy alias R18) — Mechanical second-order recurrence trigger: give #7's governing-rule judgment a deterministic firing condition
+
+> Documentary rendering of the captured historical issue body. The [exact original](91-body.md.gz) retains SHA-256 `311a77c17e8274b3c998ce2cfde76cbb039300a4f0f0edb28c9baec60d76679b`. Only the identifier context recorded in the [projection receipt](../../DOCUMENTARY-PROJECTION.json) and any earlier declared whitespace rendering differ. Current scientific qualification, inherited access ceilings and all substantive judgments are unchanged.
 
 **Classification:** **(a) enforcement → (c) tightening** of closed **#7**
 (second-order recurrence / governing-rule review), whose contract text lives at

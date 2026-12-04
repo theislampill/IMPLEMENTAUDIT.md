@@ -1,22 +1,40 @@
 {
   "schema": "css-receiving-packet-inventory/1",
-  "scope": "Repo-only receiving evidence. Custody checks only; no runtime, empirical, independent-review or acceptance result.",
-  "file_count_including_this_inventory": 84,
-  "total_bytes_including_this_inventory": 4016878,
+  "scope": "Repo-only receiving evidence and declared documentary projection. Custody checks only; no runtime, empirical, independent-review or acceptance result.",
+  "file_count_including_this_inventory": 92,
+  "total_bytes_including_this_inventory": 4130215,
   "inventory_self_hash": "Not embedded: a file cannot contain its own final digest. Every other file is bound below.",
+  "predecessor_inventory": {
+    "commit": "d6e596142bd93f03162d1961e2e50f6cb8f38fe3",
+    "tree": "fb33362731d0fe83aa09f44904c8e087695c5596",
+    "files": 84,
+    "bytes": 4016878,
+    "sha256": "8d65e0426b0a6b489ce78e09fbc2557546856f74138c48e80df4b18d8674c4c2"
+  },
   "verification": {
     "exact_retained_origins_round_trip": 74,
     "individual_rows_bound": 196,
     "record_sets": 32,
     "declared_scope_unowned_or_unread_current_ids": 0,
-    "portable_overview_method_property_links": "all resolve",
-    "completed_shared_masks": 13
+    "portable_overview_method_property_and_rendering_links": "all resolve",
+    "completed_shared_masks": 13,
+    "reversible_documentary_renderings": 9,
+    "reported_hosted_occurrences_classified": 18,
+    "source_and_mask_payloads_byte_identical_to_predecessor": true,
+    "unchanged_predecessor_payload_files": 70,
+    "all74_original_identity_tuples_equal_predecessor": true,
+    "all45_versioned_source_bytes_match_bindings": true
   },
   "files": [
     {
+      "path": "DOCUMENTARY-PROJECTION.json",
+      "bytes": 23833,
+      "sha256": "8f89996703519a5d5c516cd7fdcfa184daf948dee8a8bfca76a11cfed4fc7f73"
+    },
+    {
       "path": "ORIGIN-INVENTORY.json",
-      "bytes": 130905,
-      "sha256": "751595c3aca808312335fa34e0833a5807c86ef18f6e5d8f8a7ee21860aaca7f"
+      "bytes": 130926,
+      "sha256": "77d9076d63a70ad4bff9065749c4ecb5417dac3cbeb9de95f45106cfc0e67e85"
     },
     {
       "path": "PROPERTY-DISPOSITIONS.json",
@@ -30,18 +48,18 @@
     },
     {
       "path": "READING-METHOD.md",
-      "bytes": 7813,
-      "sha256": "b8db31918024dd22ead2108b8c5d6f57fc3ca3de15b129ed55b52120629d9e45"
+      "bytes": 8801,
+      "sha256": "2a85f26f50a7309274be6c233a9101f799ecce2e98344b04a244ccca605a2480"
     },
     {
       "path": "RECEIVING-REPORT.md",
-      "bytes": 25290,
-      "sha256": "1db812d4a68a12042edd46844bc950a9ebf70ab4562e54ba811e4faa7bd0088b"
+      "bytes": 25789,
+      "sha256": "7a4a7a30ccd1c65e263799e8b4f469e9e8b5911edf395282a1f03bda530c482c"
     },
     {
       "path": "RETAINED-FILES.json",
-      "bytes": 39618,
-      "sha256": "ff85721d908bdc4b8870a1fc8ebce662a48d2402454191d07a14d9f041f72130"
+      "bytes": 44488,
+      "sha256": "df549afa3e887067dcbaf09e63504e0f659d268d33d016f45d621ddb3559bc0f"
     },
     {
       "path": "SOURCE-BINDINGS.json",
@@ -95,8 +113,13 @@
     },
     {
       "path": "evidence/native-owner-issues/81-body.md",
-      "bytes": 32154,
-      "sha256": "fd1964a8e1555dec3c2f2151db5841207a445cd3c1a23aa10420edf173447460"
+      "bytes": 32603,
+      "sha256": "bf965282a03c16941bcef9b60769672f6d5990daf94d877d25e94ada2b0e84a2"
+    },
+    {
+      "path": "evidence/native-owner-issues/81-body.md.gz",
+      "bytes": 13856,
+      "sha256": "fc8959b2afd2d8401cfdfd6b1a3984aad4a24276a9b3ac2c43f51357a450ba94"
     },
     {
       "path": "evidence/native-owner-issues/81-metadata.json",
@@ -105,8 +128,13 @@
     },
     {
       "path": "evidence/native-owner-issues/84-body.md",
-      "bytes": 30105,
-      "sha256": "b04651fca68538486298c93df24205947de014f9926ed4bd8d06386c747708c3"
+      "bytes": 30573,
+      "sha256": "36793523bb748b43203d8af1d668a80f1a959a53d977d1d4747851eef07e4e88"
+    },
+    {
+      "path": "evidence/native-owner-issues/84-body.md.gz",
+      "bytes": 12522,
+      "sha256": "a2be2409ac51a9446e39da6ac37184239f03da9cc2087747bdfb764c33a45d21"
     },
     {
       "path": "evidence/native-owner-issues/84-metadata.json",
@@ -115,8 +143,13 @@
     },
     {
       "path": "evidence/native-owner-issues/91-body.md",
-      "bytes": 30014,
-      "sha256": "311a77c17e8274b3c998ce2cfde76cbb039300a4f0f0edb28c9baec60d76679b"
+      "bytes": 30463,
+      "sha256": "9c75aa2ddbedbbab746d1816971f665da2d84325af72d14981d9cc10eca59737"
+    },
+    {
+      "path": "evidence/native-owner-issues/91-body.md.gz",
+      "bytes": 12078,
+      "sha256": "38b82bf0a49c163b82304639851fe12fd4f29c48fd8aa9622cb20746557b2b0b"
     },
     {
       "path": "evidence/native-owner-issues/91-metadata.json",
@@ -125,8 +158,13 @@
     },
     {
       "path": "evidence/native-owner-issues/98-body.md",
-      "bytes": 37171,
-      "sha256": "0e49de93e893c96325b222d41b77764ac6cc19795193cdf0bd1363e6a68423fc"
+      "bytes": 37620,
+      "sha256": "965643d526ebee27c3dadfb454c18cafb750f8abcdeaa83945640339e1096c57"
+    },
+    {
+      "path": "evidence/native-owner-issues/98-body.md.gz",
+      "bytes": 15349,
+      "sha256": "82c213b16535f5907e2a888eacfacc622d8c7ae0973158ca959d0743c229ec3a"
     },
     {
       "path": "evidence/native-owner-issues/98-metadata.json",
@@ -380,18 +418,28 @@
     },
     {
       "path": "reports/author-cases.md",
-      "bytes": 13988,
-      "sha256": "9a1fbc17a7fe9138b15d5bf0e45a3ba2303551a191a9ae543514aba1dbd86130"
+      "bytes": 14566,
+      "sha256": "ff10cc22585e91d9d903af90b84b56d6e55866c327e90d6648a3d69ad285029e"
+    },
+    {
+      "path": "reports/author-cases.md.gz",
+      "bytes": 5875,
+      "sha256": "5378e5909f2f1e60c22bf1966c4e8878d0e3575c6d97a431068fd8c37853aeb0"
     },
     {
       "path": "reports/cognitive.md",
-      "bytes": 23867,
-      "sha256": "73c9800610b0de6c2fd47a99fcdc9bd88454a5cf90a272826afce56ce4f660cf"
+      "bytes": 24428,
+      "sha256": "f0c46d455e37048f2fc98f64f93b48a337512eaed5d813fa575210a3cc5f57df"
+    },
+    {
+      "path": "reports/cognitive.md.gz",
+      "bytes": 9875,
+      "sha256": "97951789bc3519e0f197da5db8df33a5c9ad908a4a7e7f5fbaef0e2e863d6187"
     },
     {
       "path": "reports/common-history.md",
-      "bytes": 10346,
-      "sha256": "4d562e7a9df7f975288150971830a19699c590ffb0673c771b8e065b11f9085e"
+      "bytes": 10794,
+      "sha256": "c6d19ca59c42d542df4fd599a7a6fcf9de50a85a8b75d6ba4271f64a1b893b29"
     },
     {
       "path": "reports/common-history.md.gz",
@@ -400,8 +448,13 @@
     },
     {
       "path": "reports/common-qualification.md",
-      "bytes": 17633,
-      "sha256": "a144d7e185dfdc07ea6c1929c8321fb3121f03834425e3221adf7aa12e05bbfb"
+      "bytes": 18171,
+      "sha256": "42eb19824f24c201ba8b29265c2aff8fe31621c65823ea448e08ebf7a07f3864"
+    },
+    {
+      "path": "reports/common-qualification.md.gz",
+      "bytes": 7192,
+      "sha256": "5739a25764be5a0364fff842e40586e95659454849302b23c4fc2c677fa23f7c"
     },
     {
       "path": "reports/common-synthesis.md",
@@ -420,8 +473,8 @@
     },
     {
       "path": "reports/statistical.md",
-      "bytes": 30013,
-      "sha256": "3ec0808e01fd84d99bebc29802f9868d8ca829cdac96ccfb76b1844febd56b86"
+      "bytes": 30443,
+      "sha256": "c6c03c415d682630772b9286baff21468e2040e510066771cf58d45a082af46f"
     },
     {
       "path": "reports/statistical.md.gz",

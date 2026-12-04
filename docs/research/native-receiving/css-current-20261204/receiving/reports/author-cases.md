@@ -1,5 +1,7 @@
 # CSS author constructions and check records: receiving supplement
 
+> Documentary rendering of the receiving report. The [exact original](author-cases.md.gz) retains SHA-256 `9a1fbc17a7fe9138b15d5bf0e45a3ba2303551a191a9ae543514aba1dbd86130`. Only the identifier context recorded in the [projection receipt](../DOCUMENTARY-PROJECTION.json) and any earlier declared whitespace rendering differ. Current scientific qualification, inherited access ceilings and all substantive judgments are unchanged.
+
 Reader: cognitive receiving child, 2026-12-04. This is substantive receiving evidence for the root executor, not product qualification, an independently executed case campaign, a final-tree review or an accepting act.
 
 ## Received subject and exact limits
@@ -24,9 +26,9 @@ The received author records report their own calculations and checks. **I did no
 | `CASE_RESULTS_R7.json` | 6 | 37 |
 | `CASE_RESULTS_R8.json` | 3 | 22 |
 | `CASE_RESULTS_R9.json` | 5 | 25 |
-| `CASE_RESULTS_R10.json` | 6 | 57 |
-| `CASE_RESULTS_R11.json` | 4 | 33 |
-| `CASE_RESULTS_R12.json` | 3 | 26 |
+| Historical author-case source (review round 10): `CASE_RESULTS_R10.json` | 6 | 57 |
+| Historical author-case source (review round 11): `CASE_RESULTS_R11.json` | 4 | 33 |
+| Historical author-case source (review round 12): `CASE_RESULTS_R12.json` | 3 | 26 |
 | **Total** | **84** | **232** |
 
 ## What these cases warrant in the native source

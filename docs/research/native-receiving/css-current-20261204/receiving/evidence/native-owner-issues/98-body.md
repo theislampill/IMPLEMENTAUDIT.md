@@ -1,4 +1,6 @@
-# R0018 (legacy R24) — Commit-message information contract: the one ledger that always survives carries what changed, why, and its anchor
+# R0018 (legacy alias R24) — Commit-message information contract: the one ledger that always survives carries what changed, why, and its anchor
+
+> Documentary rendering of the captured historical issue body. The [exact original](98-body.md.gz) retains SHA-256 `0e49de93e893c96325b222d41b77764ac6cc19795193cdf0bd1363e6a68423fc`. Only the identifier context recorded in the [projection receipt](../../DOCUMENTARY-PROJECTION.json) and any earlier declared whitespace rendering differ. Current scientific qualification, inherited access ceilings and all substantive judgments are unchanged.
 
 **Classification:** **(c) tightening** of the rule that already exists at
 `references/repo-state-comparison.md:65-69` ("Commit bodies should include

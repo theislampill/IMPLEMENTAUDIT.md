@@ -1,4 +1,6 @@
-# R0008 (legacy R08) — Background-run wait and quota contract: poll budget, report cadence, transport ceiling, advisory resets, kill authority
+# R0008 (legacy alias R08) — Background-run wait and quota contract: poll budget, report cadence, transport ceiling, advisory resets, kill authority
+
+> Documentary rendering of the captured historical issue body. The [exact original](81-body.md.gz) retains SHA-256 `fd1964a8e1555dec3c2f2151db5841207a445cd3c1a23aa10420edf173447460`. Only the identifier context recorded in the [projection receipt](../../DOCUMENTARY-PROJECTION.json) and any earlier declared whitespace rendering differ. Current scientific qualification, inherited access ceilings and all substantive judgments are unchanged.
 
 **Classification:** **(a) enforcement** of closed **#2** (background /
 long-running command contract, `templates/PROTOCOL.md:367-404`) and closed **#1**
