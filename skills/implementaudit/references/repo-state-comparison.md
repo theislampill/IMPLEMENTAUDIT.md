@@ -709,6 +709,7 @@ helper-mode: claim-run.sh|--require-current-continuity|<controller>|native-curre
 helper-mode: claim-run.sh|--resolve-canonical-generation|<controller>|native-current-read
 helper-mode: claim-run.sh|--read-canonical-state|<controller> --role <role> --expected-pointer <pointer-token>|native-current-read
 helper-mode: claim-run.sh|--read-current-state|<controller> <role> --expected-pointer <pointer-token>|native-current-read
+helper-mode: claim-run.sh|--read-pre-pointer-guards|<controller>|native-current-read
 helper-mode: claim-run.sh|--resolve-resume-generation|<controller>|pre-resume-evidence
 helper-mode: claim-run.sh|--read-resume-state|<controller> --role <role> --expected-pointer <pointer-token> --expected-invalidation <invalidation-token>|pre-resume-evidence
 helper-mode: claim-run.sh|--rotate-canonical-state|<controller> --owner-map <owner-map>|rotation-publication

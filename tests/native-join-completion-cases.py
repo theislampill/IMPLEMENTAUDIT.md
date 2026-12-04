@@ -44,7 +44,7 @@ class SourceAdmissionCases(unittest.TestCase):
             ['git', '-C', str(ROOT), 'show', baseline + ':' + cls.compiler_path])
         cls.old_reader = subprocess.check_output(
             ['git', '-C', str(ROOT), 'show', baseline + ':' + cls.reader_path])
-        assert hashlib.sha256(cls.current_compiler).hexdigest() == 'ece3ee8ba6f6c40ced9dd46f100fed9850d28507f55829c5c50c032fe14275a2'
+        assert hashlib.sha256(cls.current_compiler).hexdigest() == 'ff2458f552e88c0220a9adaac441819521b36eafed7f660b4e7352caa300e8af'
         assert hashlib.sha256(cls.old_compiler).hexdigest() == '4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265'
         assert hashlib.sha256(cls.old_reader).hexdigest() == '63419d0e40f3ec28702f494db3c5fe5656d22b1a097afb6a8f34089317f46229'
 

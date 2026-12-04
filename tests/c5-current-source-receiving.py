@@ -214,6 +214,9 @@ class SourceReceiving(unittest.TestCase):
    self.assertEqual((len(V31_LOADER_BYTES),sha(V31_LOADER_BYTES)),
                     (94468,'eb10c93b0921db32dd2bd5d9156bed566dbbde0fb470fb698042fa11013da595'))
    (root/LOADER).write_bytes(V31_LOADER_BYTES)
+   builder=(ROOT/'fixtures/work-graph-c5-inputs/r5-package-contract-v32.py.txt').read_bytes()
+   self.assertEqual(sha(builder),'274f990d8c9688cc5ebcd471a069bf4138a78c07e233659f578e07a7f284f4d3')
+   (root/'scripts/package-contract.py').write_bytes(builder)
   if budget6 and not route_ref:
    self.assertEqual(sha(V30_LOADER_BYTES),'d557ff47b0bc52027237d813ce97e3f0dc9455280f86cc51bb69206f6bd5dbcb')
    (root/LOADER).write_bytes(V30_LOADER_BYTES)
@@ -226,7 +229,7 @@ class SourceReceiving(unittest.TestCase):
   actual=read(root)
   self.assertEqual({name:sha(actual.SOURCES[name][0]) for name in pins},dict(pins))
   self.assertEqual(actual.Q.LOADED_COMPILER,(root/L.COMPILER).read_bytes())
-  new=(ROOT/BUILDER).read_bytes() if route_ref else V30_BUILDER_BYTES
+  new=builder if route_ref else V30_BUILDER_BYTES
   old=V30_BUILDER_BYTES if route_ref else (self.source/BUILDER).read_bytes()
   self.assertNotEqual(sha(old),sha(new))
   (root/BUILDER).write_bytes(old if budget6 else new)
@@ -678,6 +681,12 @@ class DG18CurrentCompilerReceiving(unittest.TestCase):
   for name in sorted(members):
    target=self.source/name;target.parent.mkdir(parents=True,exist_ok=True)
    shutil.copyfile(ROOT/name,target);target.chmod((ROOT/name).stat().st_mode&0o777)
+  if type(self) is DG18CurrentCompilerReceiving:
+   for logical,member in ((COMPILER,'r5-dg18-compiler-v32.py.txt'),(LOADER,'r5-load-work-graph-c5-executor-v32.py.txt')):
+    (self.source/logical).write_bytes((ROOT/'fixtures/work-graph-c5-inputs'/member).read_bytes())
+  else:
+   for member in (declared.R5_DG18_PRINCIPAL_BASE_SELECTION,declared.R5_DG18_PRINCIPAL_EXECUTION_SELECTION,'fixtures/work-graph-c5-inputs/r5-dg18-compiler-v32.py.txt'):
+    shutil.copyfile(ROOT/member,self.source/member)
   self.L=load(self.source/LOADER,'dg18_current_source_loader')
   self.S=load(self.source/'scripts/qualify-work-graph-c5-setup.py','dg18_current_source_observer')
 
@@ -695,7 +704,7 @@ class DG18CurrentCompilerReceiving(unittest.TestCase):
   # Catches stale outer-loader admission and stale inner compiler admission.
   actual=self.S.hosted_current_owner(self.source)
   self.assertEqual(sha(actual.Q.LOADED_COMPILER),self.CURRENT_COMPILER)
-  self.assertEqual(actual.Q.LOADED_COMPILER,(ROOT/COMPILER).read_bytes())
+  self.assertEqual(actual.Q.LOADED_COMPILER,(self.source/COMPILER).read_bytes())
   self.assertEqual(sha(actual.SOURCES[self.L.EXECUTOR][0]),
                    '7fa9c0f0641b587cde4472bcf084d3cde5b63c16fc131d8f7d6a3e1648c6d182')
   self.assertTrue(callable(actual.GenuineC5Session));actual.CHECK()
@@ -820,6 +829,32 @@ class DG18CurrentCompilerReceiving(unittest.TestCase):
   engine.sources=types.MappingProxyType(sources)
   with self.assertRaisesRegex(ValueError,'C5 clone template declaration is contradictory'):engine.load()
 
+
+class DG18PrincipalReceiving(DG18CurrentCompilerReceiving):
+ REVISION='R5_HOSTED_UBUNTU24_DG18_PRINCIPAL_SOURCE_20261204_V33'
+ CURRENT_COMPILER='ff2458f552e88c0220a9adaac441819521b36eafed7f660b4e7352caa300e8af'
+
+ def test_new_tuple_changes_only_current_compiler(self):
+  old=self.L._selection(self.L.R5_HOSTED_PROFILE,self.L.R5_DG18_WINDOW_CLOCK_SOURCE_REVISION)
+  new=self.L._selection(self.L.R5_HOSTED_PROFILE,self.REVISION)
+  self.assertEqual(old[2],new[2])
+  self.assertEqual({k:v for k,v in old[0].items() if k not in (old[1],old[3],COMPILER)},
+                   {k:v for k,v in new[0].items() if k not in (new[1],new[3],COMPILER)})
+  for idx in (1,3):
+   before=json.loads((self.source/old[idx]).read_bytes())
+   after=json.loads((self.source/new[idx]).read_bytes())
+   if idx==1:before['programs']['scripts/package-contract.py']=sha((ROOT/'scripts/package-contract.py').read_bytes())
+   else:before['selection_origins']['base_actual_member']=new[1]
+   self.assertEqual(before,after)
+  self.assertEqual(new[0][COMPILER],self.CURRENT_COMPILER)
+  self.assertEqual(sha(self.engine(self.L.R5_DG18_WINDOW_CLOCK_SOURCE_REVISION).load().Q.LOADED_COMPILER),DG18CurrentCompilerReceiving.CURRENT_COMPILER)
+
+ def test_v32_v33_cannot_cross(self):
+  rev=self.L.R5_DG18_WINDOW_CLOCK_SOURCE_REVISION
+  source=self.source/'fixtures/work-graph-c5-inputs/r5-dg18-compiler-v32.py.txt'
+  source.write_bytes((self.source/COMPILER).read_bytes())
+  with self.assertRaisesRegex(ValueError,'Unsupported fixed C5 execution member'):self.engine(rev)
+  self.engine().load().CHECK()
 
 if __name__=='__main__':
  fixture=load(ROOT/'tests/c5-selected-source-fixture.py','pre_f_selected_fixture')

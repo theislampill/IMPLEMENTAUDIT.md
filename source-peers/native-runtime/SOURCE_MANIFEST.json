@@ -285,6 +285,18 @@
       "state": "SOURCE_PROPOSAL_NOT_NATIVE_ADMISSION",
       "modified": true,
       "additional_delta": "One fixed selected capture grant, same-process terminal interval, and separate C02 publication authority."
+    },
+    {
+      "path": "source-peers/native-runtime/skills/implementaudit/scripts/read-canonical-pair.py",
+      "materialized_path": "skills/implementaudit/scripts/read-canonical-pair.py",
+      "bytes": 27024,
+      "sha256": "733964e51ed4d65ebf8bdfba0e63cae1942e3697cab6a5cb95825d1a62f97b8c",
+      "source_commit": "e2265d6818aea16b66183a08967a05a1e7807381",
+      "source_path": "skills/implementaudit/scripts/read-canonical-pair.py",
+      "modified": false,
+      "mode": "100644",
+      "semantic_owner": "R0033",
+      "additional_delta": "Retained original14 reader only. Current canonical reader remains in core."
     }
   ],
   "composition_domain": "R0039_ORIGINAL14_OWNER_WITH_R0033_VERIFIED_READ_VIEW",

@@ -1808,8 +1808,8 @@ class CompositeSourceCases(unittest.TestCase):
             selected = owner.hosted_current_owner(ROOT)
             self.assertTrue(callable(selected.GenuineC5Session))
             for name in (loader.COMPILER, loader.PREFIX, loader.QUALIFIER, loader.R5_SCAN_REGISTRY, loader.R5_SCAN_FINITE_LEAF,
-                         live_loader.R5_ROUTE_REF_BASE_SELECTION, loader.R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,
-                         live_loader.R5_ROUTE_REF_EXECUTION_SELECTION):
+                         live_loader.R5_DG18_PRINCIPAL_BASE_SELECTION, loader.R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,
+                         live_loader.R5_DG18_PRINCIPAL_EXECUTION_SELECTION):
                 self.assertEqual(selected.SOURCES[name][0], (ROOT / name).read_bytes())
             retained_host02 = loader._Engine(loader.R5_HOSTED_PROFILE,
                 source_revision=loader.R5_HOST02_RUNTIME_SOURCE_REVISION).load()
@@ -2132,6 +2132,7 @@ class CompositeSourceCases(unittest.TestCase):
             "composite-20261125-dg18-or-rotation-v1-core",
             "composite-20261130-closure-f-w-full-v1-core",
             "composite-20261203-dg18-window-clock-v1-core",
+            "composite-20261204-dg18-principal-v1-core",
         )
         pair = tuple(hashlib.sha256((CORE / name).read_bytes()).hexdigest()
                      for name in ("claim-run.sh", "validate-run-root.sh"))
@@ -2206,13 +2207,19 @@ class CompositeSourceCases(unittest.TestCase):
         or_rotation_core = "composite-20261125-dg18-or-rotation-v1-core"
         closure_f = "composite-20261130-closure-f-w-full-v1-core"
         clock_core = 'composite-20261203-dg18-window-clock-v1-core'
-        self.assertEqual(len(transport.SOURCE_PROFILES_V1), 61)
-        retained = {name: rows for name, rows in transport.SOURCE_PROFILES_V1.items() if name != clock_core}
+        self.assertEqual(len(transport.SOURCE_PROFILES_V1), 62)
+        principal = 'composite-20261204-dg18-principal-v1-core'
+        prior = {k: v for k, v in transport.SOURCE_PROFILES_V1.items() if k != principal}
+        self.assertEqual(len(prior), 61)
+        self.assertEqual(hashlib.sha256(json.dumps(prior, sort_keys=True, separators=(",", ":")).encode()).hexdigest(), 'a094644175bedbb627d1f9a4a85fdd4823086b1ee0726d63cb5360b9dba1119d')
+        self.assertIn(prior[clock_core], owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(prior[clock_core]))
+        retained = {name: rows for name, rows in prior.items() if name != clock_core}
         self.assertEqual(len(retained), 60)
         self.assertEqual(hashlib.sha256(json.dumps(retained, sort_keys=True,
                          separators=(",", ":")).encode()).hexdigest(),
                          '865e09f43002838c675ae7c6cb787bb3de1593996b98d401b9f1cba2a2c13a2f')
-        profile = transport.SOURCE_PROFILES_V1[clock_core]
+        profile = transport.SOURCE_PROFILES_V1[principal]
         self.assertIn(profile, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
         self.assertTrue(transport._windows_core_profile_v1(profile))
         observed = tuple((name, len((CORE / name).read_bytes()),
