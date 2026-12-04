@@ -196,6 +196,15 @@
         "portable_controls": "5 PASS",
         "historical_windows_operations": "4 unexecuted; supported custody required",
         "counting": "Consolidated within existing predecessor/native-input/lease obligation; no additional census row and no closure."
+      },
+      "principal_win20_receiving": {
+        "evidence": [
+          "WIN20-CURRENT-RECEIVING.md",
+          "evidence/win20-current-receiving.json"
+        ],
+        "scope": "Public principal non-author fixture report received; raw Windows archives/log/review not re-received here. Four outcomes across WIN20-02/03, not one green suite or native admission.",
+        "prior_local_nonexecution": "Retained unchanged at Pro/Linux scope",
+        "next_action": "Receive existing principal packet before any affected repeat; no row closure."
       }
     },
     {
@@ -885,15 +894,25 @@
       ],
       "remaining": 18,
       "reason": "Non-author source20 documentary delta PASS supports instructions-only NP01/NP05 and complete twenty-source identity/inventory DP01. Actual packages remain17a; four Windows operations and current hosted terminal remain outstanding. No native/full-gate/C5 closure."
+    },
+    {
+      "report": "DG18-B13",
+      "previous": 18,
+      "new": 0,
+      "reopened": 0,
+      "qualified_closures": 0,
+      "closed_ids": [],
+      "remaining": 18,
+      "reason": "Owner-directed successor transfer after actual same-tree main merge and principal retarget. Exact CP06 complete closure, reviewed instrument correction and existing campaign receiving instructions preserved. Transfer and prepared/observed pending results grant no row closure."
     }
   ],
   "current_candidate": "e2265d6818aea16b66183a08967a05a1e7807381",
   "current_tree": "75660cea07fdbfa288791a10b97d35b7cff484cc",
   "pr": 329,
   "record_checkpoint": {
-    "commit": "e2265d6818aea16b66183a08967a05a1e7807381",
-    "tree": "75660cea07fdbfa288791a10b97d35b7cff484cc",
-    "note": "Latest verified source20 publication; this later documentary delta requires its own receiving and remote readback. Actual package inventories remain bound to17a."
+    "commit": "cfb90202884f771f4d30933f90ea7ccd2e94d1a3",
+    "tree": "615ca4d896c0fe510dfcf72d5ef0f3480ef6d399",
+    "note": "Verified pre-handoff record. This source-unchanged transfer publication has its own final external readback; actual package inventories remain17a."
   },
   "r8_adoption": {
     "at_utc": "2026-12-03T19:58:17.670682+00:00",
@@ -923,5 +942,44 @@
     "input_manifest_sha256": "e7617597f7c3a70977decf4e84abd50ae5f67fe8d85d6edb4ae70cad8c24252d",
     "proposal_sha256": "9d1e9712b446442c9bcc53ec0358d0de1e80a14410dec3600d1b8b5b7757326d",
     "scope": "Mechanical adoption of three reviewed documentary scopes only; no source or native procedure change."
+  },
+  "integration_base": {
+    "commit": "fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5",
+    "tree": "247c7c898fd017798373f571a1d1510be21334e8",
+    "same_tree_as_original_baseline": true,
+    "pr_target": "main",
+    "retarget_performed_by": "principal Codex executor",
+    "source_changes_due_to_transition": 0,
+    "dg18_acceptance": false
+  },
+  "successor_transfer": {
+    "scope": "unfinished portable commission; owner-directed safe stop after verified transfer",
+    "handoff": "SUCCESSOR-HANDOFF.md",
+    "commission": "SUCCESSOR-COMMISSION.md",
+    "matrix": "SUCCESSOR-OBLIGATIONS.md",
+    "terminal_boundary": "PORTABLE-TERMINAL-RECEIVING.md",
+    "cold_review": "pending separate final receipt",
+    "running_campaign": {
+      "run": 47267539331,
+      "job": 144821760653,
+      "attempt": 1,
+      "submitted_head": "e2265d6818aea16b66183a08967a05a1e7807381",
+      "status": "PENDING_AT_PACKET_PREPARATION; receive final transfer snapshot or later terminal separately"
+    },
+    "unclosed_work_orders": [
+      "DG18",
+      "DG21b",
+      "DG22 final integration",
+      "DG30 closure"
+    ],
+    "row_closures": 0,
+    "initial_cold_review": "GAP-REVISE: current Windows absence wording omitted existing WIN20 report. Original first account preserved; bounded successor review required.",
+    "delivery_review": {
+      "report": "SUCCESSOR-COLD-REVIEW.md",
+      "binding": "evidence/successor-cold-review-index.json",
+      "result": "PASS_ENGINEERING_HANDOFF_RECOVERABILITY_ONLY",
+      "row_closures": 0,
+      "final_delivery": "Separate exact publication/readback and actual observer/writer stop required"
+    }
   }
 }

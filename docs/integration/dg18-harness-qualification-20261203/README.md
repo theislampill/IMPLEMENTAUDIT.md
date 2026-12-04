@@ -1,5 +1,8 @@
 # DG18 parallel engineering and receiving
 
+> Current owner-directed transfer: read [SUCCESSOR-HANDOFF.md](SUCCESSOR-HANDOFF.md) for accepted main, the unchanged eighteen-open census, exact CP06 closure and the continuing campaign. Earlier source/package/native procedures below retain their original scope.
+
+
 This owner-assigned branch provides an intermediate engineering candidate and
 scoped receiving evidence for draft [PR #329](https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/329), targeting `closure/dg16-18`.
 The principal retains integration. The owner retains acceptance, merge, release

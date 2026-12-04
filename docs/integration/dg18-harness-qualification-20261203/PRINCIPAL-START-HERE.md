@@ -1,5 +1,8 @@
 # Principal receiving: minimum next sequence
 
+> Current owner-directed transfer: read [SUCCESSOR-HANDOFF.md](SUCCESSOR-HANDOFF.md) for accepted main, the unchanged eighteen-open census, exact CP06 closure and the continuing campaign. Earlier source/package/native procedures below retain their original scope.
+
+
 This is the short entry point to the corrected [full native kit](DG18-NATIVE-QUALIFICATION-KIT.md), [requirement map](DG18-REQUIREMENT-EVIDENCE-MAP.md) and [current burn-down](DG18-BURNDOWN.md). The [source20 documentary delta](SOURCE20-DOCUMENTARY-REVIEW.md) is independently received. DG18-B12 adopts only NP01/NP05 instructions and DP01 twenty-source inventory:42 total,24 scoped closures,18 open. The [initial cold GAP](COLD-RECEIVING-INITIAL-GAPS.md) and [source19 successor](KIT-SUCCESSOR-COLD-RECEIVING.md) remain unchanged historical evidence. Actual native setup and execution remain outstanding. The principal owns composition and integration; the owner retains acceptance, merge, release and closure.
 
 ## 1. Receive the separable product before selecting a native subject

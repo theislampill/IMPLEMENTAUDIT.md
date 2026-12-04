@@ -10,7 +10,28 @@ Historical numbered 1–4 and 6–14 and additional item 3 retain the scope reco
 
 No fresh inference is authorized in this environment. The original small subject cannot meet the 32,768-byte reduction minimum. Two natural compactions already observed on that subject do not establish rotation of another subject. The native rows include subject eligibility, protected custody and independent receiving dependencies as well as inference.
 
-## Current reconciled census — DG18-B12
+## Current transfer checkpoint — DG18-B13
+
+**42 total,24 qualified at declared scope,18 outstanding.** The owner requests transfer of the entire unfinished commission to a fresh Pro thread. [Successor handoff](SUCCESSOR-HANDOFF.md), [complete operative commission](SUCCESSOR-COMMISSION.md), [remaining-obligation matrix](SUCCESSOR-OBLIGATIONS.md), and [CP06-complete terminal receiving boundary](PORTABLE-TERMINAL-RECEIVING.md) preserve the exact next actions. [Independent successor cold receiving](SUCCESSOR-COLD-REVIEW.md) passed the corrected246-file transfer at engineering recoverability scope. The original GAP remains. Final publication/readback and observer/writer stop are separately recorded; this PASS closes no DG18 row.
+
+Accepted main is `fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5`, tree `247c7c898fd017798373f571a1d1510be21334e8`, exactly the original baseline tree. Principal already retargeted329 to main and reports twenty-source/pin/prospective-tree verification. Root connector/Git readback confirms the complete patch is unchanged. Source20 remains `e2265d6818aea16b66183a08967a05a1e7807381`; pre-handoff record is `cfb90202884f771f4d30933f90ea7ccd2e94d1a3`. No product edit, rebase or test replay followed solely from this transition.
+
+| Workstream | Outstanding | Closed since DG18-B12 | Current state | Next executable action |
+|---|---:|---:|---|---|
+| Harness capability |0|0|Qualified historical scopes retained|Preserve exact evidence and campaign state|
+| Context-health producer |6|0|CP06–08 reviewed; integrated receiving pending|Receive CP06 full affected closure first|
+| Rotation integration |4|0|Portable mechanisms and Windows/native gaps distinct|Receive actual required banks and retained skips|
+| Deterministic qualification |0|0|Existing constructed awards retained|Carry unchanged-source results only|
+| Cold receiving |1|0|Genuine same-subject proof still open|Separate engineering transfer from native proof|
+| Native qualification preparation |3|0|Instructions received; actual prerequisites unresolved|Principal executes eligible-subject preflight|
+| Independent review |2|0|Existing reviews retained|Receive terminal/final-host scopes separately|
+| Draft publication and receiving |2|0|Current transfer is a safe continuation boundary|Verify public/private delivery and one-writer stop|
+
+Existing hosted run47267539331/job144821760653 remains pending at packet preparation. The final transfer receipt supplies its latest observed state or later terminal packet; no full PASS is inferred here. The independently received two-label catalog correction resolves only its instrumentation defect. Original erroneous labels, adverse test subjects, C5 limitations, earlier Pro/Linux Windows nonexecution and all original native obligations remain. The current [WIN20 report](WIN20-CURRENT-RECEIVING.md) receives four fixture outcomes across two principal Windows runs; actual raw packet receiving remains with principal custody. The initial transfer cold GAP is preserved; no rerun or closure follows from this correction. The exact corrected catalog and raw controls are durably preserved separately.
+
+**Candidate:** assigned branch/source20 above; exact later record head comes from final publication readback. **Net burn-down:**18 previous +0 new/reopened −0 qualified closures = **18 remaining**. **Claude inference dependency:**CP05 andNP03 only where admissible existing authentic observations/events are insufficient; native custody, deterministic preflight/rotation and semantic receiving have distinct dependencies. **Coordination:**principal retains native producer/custody/calibration and composed proof; DG18/DG21b/DG22/DG30 remain outstanding. **Next action:**successor receives the existing campaign under the frozen CP06-complete boundary, then continues affected portable work. Outgoing execution stops after verified transfer; no competing writer.
+
+## Historical reconciled census — DG18-B12
 
 Published draft: [PR #329](https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/329). Current source is `e2265d6818aea16b66183a08967a05a1e7807381`, tree `75660cea07fdbfa288791a10b97d35b7cff484cc`, based on principal `28fd0cdd16accef996e3d44dcbb3b07ffa2b206d`. The twenty-source inventory preserves all nineteen preceding source postimages. This new documentary publication requires its own exact remote readback.
 
@@ -172,3 +193,7 @@ Previous outstanding **19**, new **1** (CP08), reopened **0**, qualified closure
 ## DG18-B12 — received source20 directions and complete inventory
 
 21 previous +0 new +0 reopened −3 qualified scoped closures (`NP01`, `NP05`, `DP01`) = **18 outstanding**. The non-author source20 documentary review receives the exact22-file delta and proposal. These are instructions/inventory closures only; actual native setup, composed proof, four Windows outcomes, current full campaign and owner acceptance stay open. `burndown.json` retains the complete42-row population and all prior events.
+
+## DG18-B13 — owner-directed successor transfer
+
+18 previous +0 new/reopened −0 qualified closures =18 remaining. This additive record preserves the whole unfinished commission, accepted-main equality, principal coordination, exact CP06–08/source20 dependencies, reviewed instrument correction, existing campaign receiving and independent transfer process. It changes no source, criterion, accepted result or native authority. The final publication/cold-review receipts establish actual delivery and outgoing stop.
