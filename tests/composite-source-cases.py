@@ -2786,6 +2786,13 @@ else:
         self.assertEqual(scope["historical_receipt_reuse"], "FORBIDDEN")
         programs = {name: {"sha256": hashlib.sha256((ROOT / name).read_bytes()).hexdigest()}
                     for name in prefix.PROGRAM_PINS}
+        # Historical prefix profiles retain the physical pre-inventory scanner.
+        scanner = "scripts/check-installed-payload-self-contained.sh"
+        retained_scanner = (ROOT / "test-support/work-graph-registry"
+                            / "standalone-inventory-scanner-v1" / scanner)
+        previous_scanner = {"sha256": hashlib.sha256(retained_scanner.read_bytes()).hexdigest()}
+        self.assertEqual(previous_scanner["sha256"], prefix.PROGRAM_PINS[scanner])
+        self.assertNotEqual(previous_scanner, programs[scanner])
         claim_checker = "scripts/check-public-claim-boundaries.sh"
         retained_checker = (ROOT / "test-support/work-graph-registry/composite-prefix23-before-evolved-docs"
                             / "check-public-claim-boundaries.sh.gz")
@@ -2797,7 +2804,7 @@ else:
         fixture = load("retained_stage_b_programs", ROOT / "tests/c5-selected-source-fixture.py")
         builder = "scripts/package-contract.py"
         previous_builder, _ = fixture.pre_f_members(ROOT)[builder]
-        stage_b = programs | {claim_checker: previous_checker,
+        stage_b = programs | {claim_checker: previous_checker, scanner: previous_scanner,
                               builder: {"sha256": hashlib.sha256(previous_builder).hexdigest()}}
         prefix.validate_programs({"files": stage_b}, profile=prefix.STAGE_B_COMPOSITE_PROFILE)
         # The closed shared-successor profile binds the previous repo-only builder.
@@ -2805,6 +2812,12 @@ else:
             prefix.validate_programs({"files": programs}, profile=prefix.SHARED_SUCCESSOR_COMPOSITE_PROFILE)
         shared = dict(stage_b, **{"scripts/package-contract.py": {"sha256": prefix.SHARED_SUCCESSOR_PROGRAM_PINS["scripts/package-contract.py"]}})
         prefix.validate_programs({"files": shared}, profile=prefix.SHARED_SUCCESSOR_COMPOSITE_PROFILE)
+        for selected_profile, selected_programs in (
+                (prefix.STAGE_B_COMPOSITE_PROFILE, stage_b),
+                (prefix.SHARED_SUCCESSOR_COMPOSITE_PROFILE, shared)):
+            with self.subTest(current_scanner=selected_profile), self.assertRaisesRegex(ValueError, "executable"):
+                prefix.validate_programs({"files": selected_programs | {scanner: programs[scanner]}},
+                                         profile=selected_profile)
         with self.assertRaisesRegex(ValueError, "executable"):
             prefix.validate_programs({"files": shared}, profile=prefix.STAGE_B_COMPOSITE_PROFILE)
         # The closed scan-repaired profile binds an earlier repo-only builder.
@@ -2816,6 +2829,7 @@ else:
             prefix.validate_programs({"files": programs}, profile=profile)
         retained_package = ROOT / "fixtures/work-graph-c5-inputs/r4-package-contract-before-build-cache.py"
         retained = {
+            scanner: retained_scanner.read_bytes(),
             "scripts/package-contract.py": retained_package.read_bytes(),
             "scripts/check-public-claim-boundaries.sh": gzip.decompress(retained_checker.read_bytes()),
         }
