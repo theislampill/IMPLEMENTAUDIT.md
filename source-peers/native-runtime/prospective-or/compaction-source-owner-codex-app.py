@@ -1195,6 +1195,7 @@ class OwnedStdioQuiescenceV1:
         self._turns, self._items, self._completed = set(), {}, set()
         self._mcp, self._remote_seen = {}, False
         self._initial_routing_seen = self._routing_open = False
+        self._startup_name = None
         self._lifecycle = False
         self._lifecycle_validator = None
         self._compaction_expected = 0
@@ -1225,6 +1226,15 @@ class OwnedStdioQuiescenceV1:
             self._failure = 'OWNER_CANCELLATION_FAILED'
             raise errors[0]
 
+    def arm_startup_name(self, thread):
+        with self._lock:
+            if (self._failure or type(self) is not OwnedStdioQuiescenceV1 or self._lifecycle
+                    or self._selected_thread_id is not None or not self._routing_open
+                    or not self._thread or thread != self._thread or self._pending
+                    or self._startup_name is not None):
+                self._deny('STARTUP_NAME_ARM_REFUSED')
+            self._startup_name = 'armed'
+
     def before_send(self, message):
         with self._lock:
             self._poison_all()  # ALL immediate vetoes, no durable cleanup here.
@@ -1244,7 +1254,7 @@ class OwnedStdioQuiescenceV1:
             identity_key = (type(identity), identity)
             if identity_key in self._seen_ids:
                 self._deny('DUPLICATE_OR_UNKNOWN_REQUEST_ID')
-            if method not in {'initialize', 'thread/start', 'thread/resume', 'turn/start', 'thread/read'} | ({'thread/compact/start'} if self._lifecycle else set()):
+            if method not in {'initialize', 'thread/name/set', 'thread/start', 'thread/resume', 'turn/start', 'thread/read'} | ({'thread/compact/start'} if self._lifecycle else set()):
                 self._deny('REQUEST_OUTSIDE_CONSERVATIVE_PROFILE')
             if method == 'initialize':
                 if self._initialized or self._pending or self._seen_ids:
@@ -1266,6 +1276,18 @@ class OwnedStdioQuiescenceV1:
                 self._compaction_expected = 1
             if method in {'turn/start', 'thread/read', 'thread/compact/start'} and (self._thread is None or params.get('threadId') != self._thread):
                 self._deny('FOREIGN_REQUEST_SCOPE')
+            if method == 'thread/name/set':
+                if (type(self) is not OwnedStdioQuiescenceV1 or self._selected_thread_id is not None
+                        or not self._routing_open or self._lifecycle or not self._thread or self._pending
+                        or self._startup_name != 'armed' or self._turns or self._completed or self._items
+                        or params != {'threadId': self._thread, 'name': 'DG18 owned startup'}):
+                    self._deny('UNSELECTED_STARTUP_NAME')
+                self._startup_name = 'requested'
+            elif self._startup_name == 'armed':
+                self._deny('STARTUP_NAME_REQUIRED')
+            elif self._startup_name in ('requested', 'announced') and (
+                    method != 'thread/read' or self._pending or self._startup_name != 'announced'):
+                self._deny('STARTUP_NAME_NOT_SETTLED')
             self._routing_open = method == 'thread/start'
             self._seen_ids.add(identity_key)
             self._pending[identity_key] = method
@@ -1313,7 +1335,14 @@ class OwnedStdioQuiescenceV1:
                         self._deny('TURN_CREATION_SCOPE')
                     if turn not in self._completed:
                         self._turns.add(turn)
+                elif method == 'thread/name/set':
+                    if result != {}:
+                        self._deny('STARTUP_NAME_REPLY')
                 elif method == 'thread/read':
+                    if self._startup_name == 'announced':
+                        if result.get('thread', {}).get('name') != 'DG18 owned startup':
+                            self._deny('STARTUP_NAME_READBACK')
+                        self._startup_name = 'verified'
                     if result.get('thread', {}).get('id') != self._thread:
                         self._deny('READ_FENCE_SCOPE')
                     if not self._pending and not self._turns and not self._items and self._last_completed and all(v == 'ready' for v in self._mcp.values()):
@@ -1358,6 +1387,11 @@ class OwnedStdioQuiescenceV1:
             self._announced_thread = identity
             return
         need(self._thread is not None and p.get('threadId') == self._thread, 'FOREIGN_OR_UNKNOWN_NATIVE_SCOPE')
+        if method == 'thread/name/updated':
+            need(self._startup_name == 'requested' and p == {
+                'threadId': self._thread, 'threadName': 'DG18 owned startup'}, 'UNEXPECTED_STARTUP_NAME')
+            self._startup_name = 'announced'
+            return
         if method == 'mcpServer/startupStatus/updated':
             need({'threadId','name','status'} <= set(p) <= {'threadId','name','status','error','failureReason','environmentId'} and
                  p.get('environmentId') is None and

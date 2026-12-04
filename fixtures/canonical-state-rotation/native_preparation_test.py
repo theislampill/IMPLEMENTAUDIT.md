@@ -27,6 +27,41 @@ spec.loader.exec_module(owner)
 
 
 class PreparationControls(unittest.TestCase):
+    def test_named_stage_ledger(self):
+        import queue
+        source = _preparation_fixture_load('stage_name_source', OR_SOURCE_TEMPLATE)
+        name = 'DG18 owned startup'
+        def start():
+            ledger = source.OwnedStdioQuiescenceV1(queue.Queue())
+            ledger.before_send(dict(method='initialize', id=1, params={}))
+            ledger.after_record(dict(id=1, result={}))
+            ledger.before_send(dict(method='initialized'))
+            ledger.before_send(dict(method='thread/start', id=2, params={}))
+            ledger.after_record(dict(id=2, result=dict(thread=dict(id='T'))))
+            return ledger
+        request = dict(method='thread/name/set', id=3, params=dict(threadId='T', name=name))
+        notice = dict(method='thread/name/updated', params=dict(threadId='T', threadName=name))
+        read = dict(method='thread/read', id=4, params=dict(threadId='T', includeTurns=False))
+        for case in ('ok', 'unarmed', 'wrong', 'duplicate', 'foreign', 'changed', 'late', 'missing', 'reply', 'overlap'):
+            with self.subTest(case=case):
+                ledger = start()
+                if case != 'unarmed':
+                    ledger.arm_startup_name('T')
+                with (contextlib.nullcontext() if case == 'ok' else self.assertRaises(source.QuiescenceRefusal)):
+                    ledger.before_send(request if case != 'wrong' else dict(request, params=dict(threadId='T', name='other')))
+                    if case == 'overlap':
+                        ledger.before_send(read)
+                    ledger.after_record(dict(id=3, result={'extra':1} if case == 'reply' else {}))
+                    if case != 'missing':
+                        ledger.after_record(notice if case != 'foreign' else dict(notice, params=dict(threadId='U', threadName=name)))
+                    if case == 'duplicate':
+                        ledger.after_record(notice)
+                    ledger.before_send(read)
+                    ledger.after_record(dict(id=4, result=dict(thread=dict(id='T', name='other' if case == 'changed' else name))))
+                    if case == 'late':
+                        ledger.arm_startup_name('T')
+                    self.assertEqual(ledger._startup_name, 'verified')
+
     def test_initial_stage_guard_profiles(self):
         driver = _preparation_fixture_load('initial_native', OR_SOURCE_TEMPLATE.with_name('owned_stdio_or_start.py'))
         with tempfile.TemporaryDirectory() as tmp:

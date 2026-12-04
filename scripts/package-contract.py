@@ -48,7 +48,7 @@ C02_CORE_SCRIPTS = (
 )
 PROSPECTIVE_OR_PEERS = {
     "compaction-source-owner-codex-app.py": (
-        194793, "f5594cc6f7acdb00c5fef0c4ffea5625e963b91d1d233076c6fcaaf5b180ff8b",
+        196900, "eca70c54c0a237f8a56c29cdeb6ca49e5c1814fff08bf96b75e05bb79b894a18",
     ),
     "owned_stdio_loop.py": (
         22390, "5635dde47a9ae35d933e449799f85574e41bb27616ebcab952aaaa85fcd2d55c",

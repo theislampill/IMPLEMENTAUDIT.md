@@ -90,6 +90,10 @@ def _held_pin(owner, stack, pin, maximum, *, image=False):
 _INITIAL_STAGE = 'implementaudit.or-owned-stdio-stage-a.initial-v1'
 
 
+_NAMED_INITIAL = 'implementaudit.or-owned-stdio-stage-a.named-initial-v1'
+_STARTUP_NAME = 'DG18 owned startup'
+
+
 def _initial_profiles(owner, context, previous):
     import types
     path = Path(owner.__file__).absolute().with_name('read-canonical-pair.py')
@@ -134,12 +138,13 @@ def _validate_scope(owner, context, grant):
               'runner_process', 'runner_template', 'subject', 'candidate', 'tree',
               'expected_old', 'receipt_token', 'binary', 'profile', 'profile_config',
               'producer_pins', 'initialize', 'thread_start', 'expires_at_ms', 'maximum_seconds'}
-    initial = type(grant) is dict and grant.get('schema') == _INITIAL_STAGE
+    initial = type(grant) is dict and grant.get('schema') in (_INITIAL_STAGE, _NAMED_INITIAL)
     if initial:
         fields.add('initial_guard_sha256')
     require(type(grant) is dict and set(grant) == fields
             and (initial or grant['schema'] == 'implementaudit.or-owned-stdio-stage-a.v2')
-            and grant['effect'] == 'ONE_OR_STARTUP_WITHOUT_MODEL_OR_ROTATION'
+            and grant['effect'] == ('ONE_NAMED_OR_STARTUP_WITHOUT_MODEL_OR_ROTATION'
+                                    if grant['schema'] == _NAMED_INITIAL else 'ONE_OR_STARTUP_WITHOUT_MODEL_OR_ROTATION')
             and type(grant['operation']) is str and re.fullmatch('[A-Za-z0-9-]{1,80}', grant['operation'])
             and all(type(grant[key]) is str and grant[key] for key in ('owner_decision_locator', 'operator'))
             and type(grant['expires_at_ms']) is int and type(grant['maximum_seconds']) is int
@@ -212,7 +217,7 @@ def open_owned_or_stage_a_v1(owner, source, context, *, emit):
         def check():
             for held in handles:
                 held.verify()
-            if grant.get('schema') == _INITIAL_STAGE:
+            if grant.get('schema') in (_INITIAL_STAGE, _NAMED_INITIAL):
                 _check_initial(owner, context, grant)
                 require(time.time_ns() // 1000000 < grant['expires_at_ms'], 'OR_STAGE_A_EXPIRED')
             else:
@@ -257,7 +262,16 @@ def open_owned_or_stage_a_v1(owner, source, context, *, emit):
             loop.call('initialize', grant['initialize'], check())
             loop.notify('initialized', {}, check())
             start = loop.call('thread/start', grant['thread_start'], check())
-            loop.call('thread/read', {'threadId': start['thread']['id'], 'includeTurns': False}, check())
+            thread = start['thread']['id']
+            named = grant.get('schema') == _NAMED_INITIAL
+            if named:
+                loop.ledger.arm_startup_name(thread)
+                require(loop.call('thread/name/set', {'threadId': thread, 'name': _STARTUP_NAME}, check()) == {},
+                        'OR_STAGE_A_NAME_REPLY')
+            read = loop.call('thread/read', {'threadId': thread, 'includeTurns': False}, check())
+            if named:
+                require(read['thread']['id'] == thread and read['thread']['name'] == _STARTUP_NAME,
+                        'OR_STAGE_A_NAME_READBACK')
             facts = loop.live_acquisition_facts_v1()
             path = Path(facts['source_path'])
             require(path.is_absolute() and path.resolve(strict=True) == path

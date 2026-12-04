@@ -1627,7 +1627,7 @@ def _native_predecessor_scope_v1(read, retained):
 # repo/issuer/episode literal. Only the governed private pin expression may vary
 # from this source-owner template. Actual episode/grant data comes AFTER OPEN.
 _NATIVE_SOURCE_OWNER_TEMPLATE_SHA256 = '8d6e51fcd82ab3d236c5b6707129228a73483fcb7700825c42b0fb797cef9ebf'
-_NATIVE_WINDOW_TEMPLATE_SHA256 = 'f5594cc6f7acdb00c5fef0c4ffea5625e963b91d1d233076c6fcaaf5b180ff8b'
+_NATIVE_WINDOW_TEMPLATE_SHA256 = 'eca70c54c0a237f8a56c29cdeb6ca49e5c1814fff08bf96b75e05bb79b894a18'
 _NATIVE_OR_SOURCE_OWNER_TEMPLATE_SHA256 = '3d10e2cdedb66427b7dc20ac159aa493ac288f584499000515ef54adb2c3a6cd'
 _NATIVE_SOURCE_OWNER_TEMPLATE_SHA256S = {_NATIVE_SOURCE_OWNER_TEMPLATE_SHA256, '5e10f2e36842c7f5dcfe5a131da43c502e9f36b0d1d727ca9bdb4412bde4c523'}
 _NATIVE_PRIVATE_PROFILE_V1 = None

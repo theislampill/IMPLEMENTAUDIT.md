@@ -687,6 +687,12 @@ class DG18CurrentCompilerReceiving(unittest.TestCase):
   else:
    for member in (declared.R5_DG18_PRINCIPAL_BASE_SELECTION,declared.R5_DG18_PRINCIPAL_EXECUTION_SELECTION,'fixtures/work-graph-c5-inputs/r5-dg18-compiler-v32.py.txt'):
     shutil.copyfile(ROOT/member,self.source/member)
+  if type(self) is DG18PrincipalReceiving:
+   for logical,member in ((COMPILER,'r5-dg18-compiler-v33.py.txt'),(LOADER,'r5-load-work-graph-c5-executor-v33.py.txt')):
+    (self.source/logical).write_bytes((ROOT/'fixtures/work-graph-c5-inputs'/member).read_bytes())
+  if type(self) is DG18NamedReceiving:
+   for member in (declared.R5_DG18_NAMED_BASE_SELECTION,declared.R5_DG18_NAMED_EXECUTION_SELECTION,'fixtures/work-graph-c5-inputs/r5-dg18-compiler-v33.py.txt'):
+    shutil.copyfile(ROOT/member,self.source/member)
   self.L=load(self.source/LOADER,'dg18_current_source_loader')
   self.S=load(self.source/'scripts/qualify-work-graph-c5-setup.py','dg18_current_source_observer')
 
@@ -843,7 +849,7 @@ class DG18PrincipalReceiving(DG18CurrentCompilerReceiving):
   for idx in (1,3):
    before=json.loads((self.source/old[idx]).read_bytes())
    after=json.loads((self.source/new[idx]).read_bytes())
-   if idx==1:before['programs']['scripts/package-contract.py']=sha((ROOT/'scripts/package-contract.py').read_bytes())
+   if idx==1:before['programs']['scripts/package-contract.py']=sha((ROOT/'fixtures/work-graph-c5-inputs/r5-package-contract-v33.py.txt').read_bytes())
    else:before['selection_origins']['base_actual_member']=new[1]
    self.assertEqual(before,after)
   self.assertEqual(new[0][COMPILER],self.CURRENT_COMPILER)
@@ -852,6 +858,32 @@ class DG18PrincipalReceiving(DG18CurrentCompilerReceiving):
  def test_v32_v33_cannot_cross(self):
   rev=self.L.R5_DG18_WINDOW_CLOCK_SOURCE_REVISION
   source=self.source/'fixtures/work-graph-c5-inputs/r5-dg18-compiler-v32.py.txt'
+  source.write_bytes((self.source/COMPILER).read_bytes())
+  with self.assertRaisesRegex(ValueError,'Unsupported fixed C5 execution member'):self.engine(rev)
+  self.engine().load().CHECK()
+
+class DG18NamedReceiving(DG18CurrentCompilerReceiving):
+ REVISION='R5_HOSTED_UBUNTU24_DG18_NAMED_SOURCE_20261204_V34'
+ CURRENT_COMPILER='4c1cbb6e45e6894824be5efb092470c9a39874ded35e7ff99abb2e9f1bd17d98'
+
+ def test_new_tuple_changes_only_current_compiler(self):
+  old=self.L._selection(self.L.R5_HOSTED_PROFILE,self.L.R5_DG18_PRINCIPAL_SOURCE_REVISION)
+  new=self.L._selection(self.L.R5_HOSTED_PROFILE,self.REVISION)
+  self.assertEqual(old[2],new[2])
+  self.assertEqual({k:v for k,v in old[0].items() if k not in (old[1],old[3],COMPILER)},
+                   {k:v for k,v in new[0].items() if k not in (new[1],new[3],COMPILER)})
+  for idx in (1,3):
+   before=json.loads((self.source/old[idx]).read_bytes())
+   after=json.loads((self.source/new[idx]).read_bytes())
+   if idx==1:before['programs']['scripts/package-contract.py']=sha((ROOT/'scripts/package-contract.py').read_bytes())
+   else:before['selection_origins']['base_actual_member']=new[1]
+   self.assertEqual(before,after)
+  self.assertEqual(new[0][COMPILER],self.CURRENT_COMPILER)
+  self.assertEqual(sha(self.engine(self.L.R5_DG18_PRINCIPAL_SOURCE_REVISION).load().Q.LOADED_COMPILER),DG18PrincipalReceiving.CURRENT_COMPILER)
+
+ def test_v33_v34_cannot_cross(self):
+  rev=self.L.R5_DG18_PRINCIPAL_SOURCE_REVISION
+  source=self.source/'fixtures/work-graph-c5-inputs/r5-dg18-compiler-v33.py.txt'
   source.write_bytes((self.source/COMPILER).read_bytes())
   with self.assertRaisesRegex(ValueError,'Unsupported fixed C5 execution member'):self.engine(rev)
   self.engine().load().CHECK()

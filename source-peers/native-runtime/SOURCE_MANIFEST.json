@@ -316,15 +316,15 @@
   ],
   "prospective_or_unselected_caller": {
     "path": "source-peers/native-runtime/prospective-or/owned_stdio_or_start.py",
-    "bytes": 15061,
-    "sha256": "66595958f8e1da2f664dc99e0080bdfc2c7da34737fbe743fca1cb05b9b9eb2b",
+    "bytes": 15844,
+    "sha256": "c7d5e4d1ba59bad8ad670be0f7de3a30576a72d7d93fba9d9c9755399734370b",
     "state": "UNSELECTED_SOURCE_ONLY"
   },
   "prospective_or_files": [
     {
       "path": "source-peers/native-runtime/prospective-or/compaction-source-owner-codex-app.py",
-      "bytes": 194793,
-      "sha256": "f5594cc6f7acdb00c5fef0c4ffea5625e963b91d1d233076c6fcaaf5b180ff8b",
+      "bytes": 196900,
+      "sha256": "eca70c54c0a237f8a56c29cdeb6ca49e5c1814fff08bf96b75e05bb79b894a18",
       "materialized_path": "skills/implementaudit/scripts/compaction-source-owner-codex-app.py"
     },
     {
