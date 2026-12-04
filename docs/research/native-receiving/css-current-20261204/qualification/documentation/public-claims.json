@@ -1,0 +1,20 @@
+{
+  "stage": "documentation",
+  "name": "public-claims",
+  "command": [
+    "bash",
+    "scripts/check-public-claim-boundaries.sh"
+  ],
+  "cwd": "/tmp/css-trifecta-20261204",
+  "head": "c8ef64561885863b0ad0d596484fed6c1843ade0",
+  "committed_tree": "14f14edf6c8ab4aaff8f7dce2c96aa425525a8fd",
+  "started_at": "2026-12-04T16:02:34.590217+00:00",
+  "elapsed_seconds": 49.53,
+  "exit_code": 0,
+  "log_path": "/tmp/css-trifecta-qualification/documentation/public-claims.log",
+  "log_bytes": 34,
+  "log_sha256": "c2f4404506f908c605db03dbac9adc967d355701e53be9b2764099991223c921",
+  "dependency_environment": "/workspace/scratch/b7e5e22d13eb/release-venv (existing, read-only reuse)",
+  "scope": "Actual local command output; no installed-host or empirical inference",
+  "retained_log_relative": "qualification/documentation/public-claims.txt"
+}

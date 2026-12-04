@@ -1,0 +1,20 @@
+{
+  "stage": "candidate",
+  "name": "lean-check",
+  "command": [
+    "bash",
+    "scripts/check-lean-discipline.sh"
+  ],
+  "cwd": "/tmp/css-trifecta-20261204",
+  "head": "c8ef64561885863b0ad0d596484fed6c1843ade0",
+  "committed_tree": "14f14edf6c8ab4aaff8f7dce2c96aa425525a8fd",
+  "started_at": "2026-12-04T15:56:32.103265+00:00",
+  "elapsed_seconds": 0.136,
+  "exit_code": 0,
+  "log_path": "/tmp/css-trifecta-qualification/candidate/lean-check.log",
+  "log_bytes": 26,
+  "log_sha256": "c00a4830a11a53df678e459e85d78a7888016f27628647331d139143d7a59294",
+  "dependency_environment": "/workspace/scratch/b7e5e22d13eb/release-venv (existing, read-only reuse)",
+  "scope": "Actual local command output; no installed-host or empirical inference",
+  "retained_log_relative": "qualification/candidate/lean-check.txt"
+}

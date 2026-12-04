@@ -1,0 +1,555 @@
+{
+  "date": "2026-12-04",
+  "reader_role": "Cognitive common receiving/reconciliation; no implementation, independent final review or acceptance",
+  "source_baseline": "05756e7ecf781de05bdc1a75d61b590013ea3d49",
+  "record_set_count": 32,
+  "all_expanded_semantic_hashes_match_index": true,
+  "record_sets": [
+    {
+      "record_set": "CSS-L1-properties",
+      "records": 63,
+      "owner": "Cognitive",
+      "status": "RECEIVED_AT_DECLARED_SCOPE",
+      "scope": "Complete current property fields; 63 individualized dispositions.",
+      "expanded_semantic_sha256": "91cb13e875692b820717a881307ffbee9e8f8694719551c854b9c358a880ef4f"
+    },
+    {
+      "record_set": "CSS-L2-properties",
+      "records": 65,
+      "owner": "Statistical",
+      "status": "RECEIVED_AT_DECLARED_SCOPE",
+      "scope": "Complete current property fields and amendments.",
+      "expanded_semantic_sha256": "708ffc2fd6cdcdef00d515a58e5285fccd623aa2f3f1bc1cd11723ae79c94835"
+    },
+    {
+      "record_set": "CSS-L3-properties",
+      "records": 68,
+      "owner": "Safety",
+      "status": "RECEIVED_AT_DECLARED_SCOPE",
+      "scope": "Complete current property fields.",
+      "expanded_semantic_sha256": "9a935ddcbb2c36743495ec12279e0b9c16f9c5fb597f8bef6db69946eef3c8e1"
+    },
+    {
+      "record_set": "genealogy",
+      "records": 52,
+      "owner": "Cognitive + Statistical + Safety",
+      "status": "RECEIVED_AT_DECLARED_SCOPE",
+      "scope": "G01–G16 cognitive; 16 statistical; GE01–GE20 safety. Complete selected typed records; no new primary historical research.",
+      "expanded_semantic_sha256": "e7fac1baab43f414bb6a2c1a2debf5ef4a0b48ca88781027d1b88e69b73e869b"
+    },
+    {
+      "record_set": "ordered-directions",
+      "records": 25598,
+      "owner": "Three outward lane owners",
+      "status": "RECEIVED_AT_DECLARED_SCOPE",
+      "scope": "Disjoint 8,379 + 8,515 + 8,704 identity union; semantic work follows native rule/predicate masks.",
+      "expanded_semantic_sha256": "61565900c8b2100e4f892f8c288cec97a277f41f8c174cc0be37181dead7d137"
+    },
+    {
+      "record_set": "native_property_predicate",
+      "records": 196,
+      "owner": "All three lane owners",
+      "status": "RECEIVED_AT_DECLARED_SCOPE",
+      "scope": "196 endpoint predicates; repeated identical values received once per actual reader scope.",
+      "expanded_semantic_sha256": "7200967aaccda1ce087c5cfe7a53b82ae7fc988100cc1c4c0de1e83c9897b41a"
+    },
+    {
+      "record_set": "semantic_group",
+      "records": 25,
+      "owner": "Safety common supplement",
+      "status": "RECEIVED_AT_DECLARED_SCOPE",
+      "scope": "All 25 bounded group records; no union of member powers.",
+      "expanded_semantic_sha256": "86ae1c6adef6c6a9b455409a8e6502ca3ea8cdc350c7b1a87b576705bbb10e46",
+      "actual_projection_mask_status": "ACTUAL_COMPLETE_PROJECTED_VALUES_READ_WITH_EXCLUSION_AUDIT",
+      "projection_mask": {
+        "path": "/tmp/css-root-receiving/semantic_group-mask.json",
+        "sha256": "d2b9a5749e06d083c0cc86d34c2a2b36943de626458c8308bdfb5249bc706410",
+        "bytes": 75860
+      }
+    },
+    {
+      "record_set": "relation_rule",
+      "records": 400,
+      "owner": "Three lane owners",
+      "status": "RECEIVED_AT_DECLARED_SCOPE",
+      "scope": "400 exact current rule identities covered by selected-record union; historical nested scopes retained.",
+      "expanded_semantic_sha256": "36788278ae87f7c42e0eafbca0c9dc6e35f7910b74072426e0f5f7f81d633f3c"
+    },
+    {
+      "record_set": "configuration",
+      "records": 9,
+      "owner": "Safety",
+      "status": "RECEIVED_AT_DECLARED_SCOPE",
+      "scope": "All 9 current/cumulative operative records; prior snapshots excluded from fresh full-history credit; 50 semantic source IDs separately received.",
+      "expanded_semantic_sha256": "62e73fe449bade00ecddf75e0fd2f592dce1624a1df680a9639f0b76fd823039"
+    },
+    {
+      "record_set": "higher_order_finding",
+      "records": 6,
+      "owner": "Safety",
+      "status": "RECEIVED_AT_DECLARED_SCOPE",
+      "scope": "All 6 current/cumulative operative records; H01 and H06 remain distinct.",
+      "expanded_semantic_sha256": "b8dff46d8715d3b2ef85d21446843b23ecc9935f9e378c24b3b8b33a14caedc4"
+    },
+    {
+      "record_set": "novelty_assessment",
+      "records": 8,
+      "owner": "Safety",
+      "status": "RECEIVED_AT_DECLARED_SCOPE",
+      "scope": "All 8 current/cumulative operative records; zero new distinct property identities at declared scope.",
+      "expanded_semantic_sha256": "ed710bb50f8c257369774f2d893850244f21bf3a91b3e336efc00dc41977b530"
+    },
+    {
+      "record_set": "scientific_claim",
+      "records": 33,
+      "owner": "Statistical",
+      "status": "RECEIVED_AT_DECLARED_SCOPE",
+      "scope": "All 33 exact-value projections plus skipped-field audit.",
+      "expanded_semantic_sha256": "59c13ff1398d777c49f90388c5b66e79294caca9794a4533faea2532d12b54a2",
+      "actual_projection_mask_status": "ACTUALLY_READ_COMPLETE_EXACT_UNIQUE_VALUE_PROJECTION",
+      "projection_mask": {
+        "path": "/tmp/css-root-receiving/scientific_claim-mask.json",
+        "sha256": "c0c0747381bef2ba413a4d6e1ac7a806a575e937bfaecfb3e1119299f71f4aac",
+        "bytes": 151342
+      }
+    },
+    {
+      "record_set": "criticism_and_response",
+      "records": 30,
+      "owner": "Statistical",
+      "status": "RECEIVED_AT_DECLARED_SCOPE",
+      "scope": "All 30 exact-value projections plus skipped-field audit.",
+      "expanded_semantic_sha256": "b881e82816a08b55dc6be4e38f6b4d14a7985c4d95a6058219ebede8fe77e141",
+      "actual_projection_mask_status": "ACTUALLY_READ_COMPLETE_EXACT_UNIQUE_VALUE_PROJECTION",
+      "projection_mask": {
+        "path": "/tmp/css-root-receiving/criticism_and_response-mask.json",
+        "sha256": "6a3d927ded2ee8dbd65745fde7a5339cd4680dee10cfeb00c475d11d1bf1e199",
+        "bytes": 130673
+      }
+    },
+    {
+      "record_set": "open_question",
+      "records": 10,
+      "owner": "Safety common supplement",
+      "status": "RECEIVED_AT_DECLARED_SCOPE",
+      "scope": "All 10 projections and exclusions; unknowns and held identities retained.",
+      "expanded_semantic_sha256": "498c0548c76d044fe6b9016265ff145c6686adb04336f80ddb24471ef0fb21bd",
+      "actual_projection_mask_status": "ACTUAL_COMPLETE_PROJECTED_VALUES_READ_WITH_EXCLUSION_AUDIT",
+      "projection_mask": {
+        "path": "/tmp/css-root-receiving/open_question-mask.json",
+        "sha256": "f1168c9dc2160e054cfc5f9f3af5139893b5efc6dd196bc2d2a010eaa1e67f92",
+        "bytes": 44607
+      }
+    },
+    {
+      "record_set": "negative_block",
+      "records": 356,
+      "owner": "Three lanes + Cognitive common supplement",
+      "status": "RECEIVED_AT_DECLARED_SCOPE",
+      "scope": "354 consumed records plus 2 empty-member retained carriers now fully received; total 356.",
+      "expanded_semantic_sha256": "39d0cf4579d5dfa12e8ff4c9539feb8a125400bce48e009f8f991f7b702070b1"
+    },
+    {
+      "record_set": "unresolved_direction",
+      "records": 8,
+      "owner": "Three lane owners",
+      "status": "RECEIVED_AT_DECLARED_SCOPE",
+      "scope": "All 8 exact identities and unresolved bridges.",
+      "expanded_semantic_sha256": "5d86f0db131dd9ed64dc7a77e0f87a89f56bfcff99dbac27ec89246a97170c85"
+    },
+    {
+      "record_set": "semantic_counter_control",
+      "records": 10,
+      "owner": "Statistical",
+      "status": "RECEIVED_AT_DECLARED_SCOPE",
+      "scope": "All 10 including superseded NC02/NC03/NC04 history.",
+      "expanded_semantic_sha256": "1c4e00b6ece9b23ac462ccba3dc3f25d3b49a698c205353703d5f4e8a695b28d"
+    },
+    {
+      "record_set": "r12_native_frame",
+      "records": 41,
+      "owner": "Cognitive; Safety corroborating coverage",
+      "status": "RECEIVED_AT_DECLARED_SCOPE",
+      "scope": "All 41 current frames.",
+      "expanded_semantic_sha256": "a31d86a8e32e871302b864e217bc7b6bd1b42857941999ebf823cab0e282e5be"
+    },
+    {
+      "record_set": "r12_native_direction",
+      "records": 216,
+      "owner": "Cognitive + Safety",
+      "status": "RECEIVED_AT_DECLARED_SCOPE",
+      "scope": "109 + 107 disjoint current direction records.",
+      "expanded_semantic_sha256": "03d7ba6ce4dc85ca585b4bfbb1991ff868138dfb38e4fa8a3c08397db3600bc3"
+    },
+    {
+      "record_set": "r12_negative_rationale",
+      "records": 34,
+      "owner": "Cognitive + Statistical",
+      "status": "RECEIVED_AT_DECLARED_SCOPE",
+      "scope": "All 34 exact reasons; cognitive exact binding to already received operative carriers.",
+      "expanded_semantic_sha256": "aef0477945811dbaefcfb7f6aa5d0aa1158a929fb042a79ad0be39dcbfd1c38d"
+    },
+    {
+      "record_set": "cumulative_directional_judgment",
+      "records": 5448,
+      "owner": "Three lane owners",
+      "status": "RECEIVED_AT_DECLARED_SCOPE",
+      "scope": "1,750 + 2,424 + 1,274 exact identity union.",
+      "expanded_semantic_sha256": "65df366272b8fa85cbf48340c4e47af8089637d0d5a31770745971976613cded"
+    },
+    {
+      "record_set": "author_self_critique",
+      "records": 7,
+      "owner": "Root body; Safety exclusion audit",
+      "status": "RECEIVED_AT_DECLARED_SCOPE",
+      "scope": "Root explicit actual-reading attestation; Safety claims only excluded-field supplement.",
+      "expanded_semantic_sha256": "58f8cd80e00ec8050feb22d065477fa561080528562dc0919b28d30e8eb42f68",
+      "actual_projection_mask_status": "ACTUAL_COMPLETE_PROJECTED_VALUES_READ_BY_ROOT_WITH_SAFETY_EXCLUSION_AUDIT",
+      "projection_mask": {
+        "path": "/tmp/css-root-receiving/author_self_critique-mask.json",
+        "sha256": "31f19960429d27cc5509ef26ff82d325179e1bf8e3ef8d20f806322741f14210",
+        "bytes": 6317
+      }
+    },
+    {
+      "record_set": "author_constructed_case",
+      "records": 84,
+      "owner": "Cognitive",
+      "status": "RECEIVED_AT_DECLARED_SCOPE",
+      "scope": "84 cases; 9 exact-value pages; 7 semantic path omissions separately received; no reruns.",
+      "expanded_semantic_sha256": "a314232e5ab8944989500e7871384e710180fe176ba55a7191c5a90f0c92a41f",
+      "actual_projection_mask_status": "RECEIVED_AT_DECLARED_SCOPE",
+      "projection_mask": {
+        "path": "/tmp/css-root-receiving/author_constructed_case-mask.json",
+        "sha256": "41b4a1cdb5575a42b7198c1695b564a7ebf21ecfa81c6e2a17f3bf5da002c504",
+        "bytes": 422756
+      }
+    },
+    {
+      "record_set": "author_case_check",
+      "records": 232,
+      "owner": "Cognitive",
+      "status": "RECEIVED_AT_DECLARED_SCOPE",
+      "scope": "232 reported checks; all 3 exact-value pages; no reruns.",
+      "expanded_semantic_sha256": "4a42e05f822e5d6cb01969d72d736ccfd28cf1be6480f9c89a6c427ebdf18ade",
+      "actual_projection_mask_status": "RECEIVED_AT_DECLARED_SCOPE",
+      "projection_mask": {
+        "path": "/tmp/css-root-receiving/author_case_check-mask.json",
+        "sha256": "3f43b20fda2b455df25bbda2e8f281b5c31b924b97e850dc2287fb7667a36630",
+        "bytes": 167329
+      }
+    },
+    {
+      "record_set": "accepted_review_findings",
+      "records": 2,
+      "owner": "Root body; Safety exclusion audit",
+      "status": "RECEIVED_AT_DECLARED_SCOPE",
+      "scope": "Exposure-bearing omitted source prose recovered by Safety; no new independent review.",
+      "expanded_semantic_sha256": "6c7d525702a7508a8b5c0bafdbb991ae34fc2c677f8657c026c14d5a6738406c",
+      "actual_projection_mask_status": "ACTUAL_COMPLETE_PROJECTED_VALUES_READ_BY_ROOT_WITH_SAFETY_EXCLUSION_AUDIT",
+      "projection_mask": {
+        "path": "/tmp/css-root-receiving/accepted_review_findings-mask.json",
+        "sha256": "6ea90074563bdcd01eb2255ad22ef240411f4b842a2624a1d9cb2da47a5c4094",
+        "bytes": 15591
+      }
+    },
+    {
+      "record_set": "accepted_review_exposure",
+      "records": 2,
+      "owner": "Root body; Safety exclusion audit",
+      "status": "RECEIVED_AT_DECLARED_SCOPE",
+      "scope": "Root actual reading; original review exposures preserved.",
+      "expanded_semantic_sha256": "d15fe43d9c74bb5a67ba72c050f4693532f60447a8cf3dd972c9e2b193cd65b5",
+      "actual_projection_mask_status": "ACTUAL_COMPLETE_PROJECTED_VALUES_READ_BY_ROOT_WITH_SAFETY_EXCLUSION_AUDIT",
+      "projection_mask": {
+        "path": "/tmp/css-root-receiving/accepted_review_exposure-mask.json",
+        "sha256": "59aba28ac928344061056c4cd9b53e08e000e7a0b8c7c6e52333233369e7cb2c",
+        "bytes": 10395
+      }
+    },
+    {
+      "record_set": "accepted_review_read_mask",
+      "records": 2,
+      "owner": "Root body; Safety exclusion audit",
+      "status": "RECEIVED_AT_DECLARED_SCOPE",
+      "scope": "All 3 pages attested by Root; original semantic/unviewed/truncated scopes retained.",
+      "expanded_semantic_sha256": "a505a7ed7db48622e0c9cf32c6994d946f7db29f60d62e60307e2d77ea26a7de",
+      "actual_projection_mask_status": "ACTUAL_COMPLETE_PROJECTED_VALUES_READ_BY_ROOT_WITH_SAFETY_EXCLUSION_AUDIT",
+      "projection_mask": {
+        "path": "/tmp/css-root-receiving/accepted_review_read_mask-mask.json",
+        "sha256": "95c59e8a3464b29d7e524e445f337f0217b2b6e8cff886b045afa98fb263a2ba",
+        "bytes": 213349
+      }
+    },
+    {
+      "record_set": "accepted_adversarial_evidence",
+      "records": 2,
+      "owner": "Safety common supplement",
+      "status": "RECEIVED_AT_DECLARED_SCOPE",
+      "scope": "Complete 2 record projections + exclusions; original 18 inquiries and 53 checks received, not executed.",
+      "expanded_semantic_sha256": "04e156740f63bb4e121348bb3b6b05142d9061aa429c55d1a635ac69ce99ddee",
+      "actual_projection_mask_status": "ACTUAL_COMPLETE_PROJECTED_VALUES_READ_WITH_EXCLUSION_AUDIT",
+      "projection_mask": {
+        "path": "/tmp/css-root-receiving/accepted_adversarial_evidence-mask.json",
+        "sha256": "4e1e51b2172b1a6d34ce737bc02b35119a04b22038a0ac694e8ec5ba2c5772b0",
+        "bytes": 90838
+      }
+    },
+    {
+      "record_set": "scope_or_history_record",
+      "records": 8,
+      "owner": "Statistical",
+      "status": "RECEIVED_AT_DECLARED_SCOPE",
+      "scope": "All 8 projections and excluded nonhash values inspected; historical status not current override.",
+      "expanded_semantic_sha256": "b4a4040095b9b4ac62128dd20a0a59d8404defa99d9918304481213e69e18a9c",
+      "actual_projection_mask_status": "ACTUALLY_READ_COMPLETE_EXACT_UNIQUE_VALUE_PROJECTION_AND_SKIPPED_VALUE_INSPECTION",
+      "projection_mask": {
+        "path": "/tmp/css-root-receiving/scope_or_history_record-mask.json",
+        "sha256": "51966dd40db2c6ff714b361445af1881691c4625f8467c8590c65043bfc81034",
+        "bytes": 131788
+      }
+    },
+    {
+      "record_set": "prior_review_receipt",
+      "records": 13,
+      "owner": "Statistical",
+      "status": "RECEIVED_AT_DECLARED_SCOPE",
+      "scope": "All 13 projections and excluded nonhash values inspected; original exposure/limits retained.",
+      "expanded_semantic_sha256": "f4d81ba8ec9e42ad7dbdbc13088225521f0337a4c99eb5b11a6aaa006ae8760a",
+      "actual_projection_mask_status": "ACTUALLY_READ_COMPLETE_EXACT_UNIQUE_VALUE_PROJECTION_AND_SKIPPED_VALUE_INSPECTION",
+      "projection_mask": {
+        "path": "/tmp/css-root-receiving/prior_review_receipt-mask.json",
+        "sha256": "7491b499795c21593e13f45410d3809fc9c687b28c2e89b2fca596d9c58f6427",
+        "bytes": 276255
+      }
+    },
+    {
+      "record_set": "alternative_or_removal",
+      "records": 4708,
+      "owner": "Statistical",
+      "status": "RECEIVED_AT_DECLARED_SCOPE",
+      "scope": "4,556 current + 152 explicit historical records; 969 exact same-direction current-rule joins.",
+      "expanded_semantic_sha256": "0a95c12373b990a65189dcf27652846aca6a727103d46f209772a5a011e15787"
+    },
+    {
+      "record_set": "citation_identity",
+      "records": 342,
+      "owner": "Cognitive + Statistical + Safety + Common",
+      "status": "RECEIVED_AT_DECLARED_SCOPE",
+      "scope": "98 + 118 + 125 + 1 exact source records; access scope retained; no fresh external reading.",
+      "expanded_semantic_sha256": "1bd57281e8d0e2fbf40d02456d51169f2e28af095846c562f2db60b4682030d0"
+    }
+  ],
+  "selected_id_unions": {
+    "relation_rule": {
+      "expected": 400,
+      "owned_union": 400,
+      "lane_counts_with_overlap": {
+        "cognitive": 180,
+        "statistical": 160,
+        "safety": 105
+      },
+      "additional_common_records": [],
+      "missing_ids": [],
+      "surplus_ids": []
+    },
+    "negative_block": {
+      "expected": 356,
+      "owned_union": 356,
+      "lane_counts_with_overlap": {
+        "cognitive": 125,
+        "statistical": 107,
+        "safety": 122
+      },
+      "additional_common_records": [
+        "NB-CG1-TO-TG7",
+        "NB-TG7-TO-CG1"
+      ],
+      "missing_ids": [],
+      "surplus_ids": []
+    },
+    "unresolved_direction": {
+      "expected": 8,
+      "owned_union": 8,
+      "lane_counts_with_overlap": {
+        "cognitive": 4,
+        "statistical": 3,
+        "safety": 1
+      },
+      "additional_common_records": [],
+      "missing_ids": [],
+      "surplus_ids": []
+    },
+    "cumulative_directional_judgment": {
+      "expected": 5448,
+      "owned_union": 5448,
+      "lane_counts_with_overlap": {
+        "cognitive": 1750,
+        "statistical": 2424,
+        "safety": 1274
+      },
+      "additional_common_records": [],
+      "missing_ids": [],
+      "surplus_ids": []
+    },
+    "r12_native_direction": {
+      "expected": 216,
+      "owned_union": 216,
+      "lane_counts_with_overlap": {
+        "cognitive": 109,
+        "statistical": 0,
+        "safety": 107
+      },
+      "additional_common_records": [],
+      "missing_ids": [],
+      "surplus_ids": []
+    },
+    "r12_native_frame": {
+      "expected": 41,
+      "owned_union": 41,
+      "lane_counts_with_overlap": {
+        "cognitive": 41,
+        "statistical": 0,
+        "safety": 0
+      },
+      "additional_common_records": [],
+      "missing_ids": [],
+      "surplus_ids": []
+    },
+    "r12_negative_rationale": {
+      "expected": 34,
+      "owned_union": 34,
+      "lane_counts_with_overlap": {
+        "cognitive": 34,
+        "statistical": 34,
+        "safety": 0
+      },
+      "additional_common_records": [],
+      "missing_ids": [],
+      "surplus_ids": []
+    },
+    "native_property_predicate": {
+      "expected": 196,
+      "owned_union": 196,
+      "lane_counts_with_overlap": {
+        "cognitive": 196,
+        "statistical": 196,
+        "safety": 196
+      },
+      "additional_common_records": [],
+      "missing_ids": [],
+      "surplus_ids": []
+    },
+    "ordered-directions": {
+      "expected": 25598,
+      "owned_union": 25598,
+      "disjoint_lane_counts": {
+        "cognitive": 8379,
+        "statistical": 8515,
+        "safety": 8704
+      },
+      "missing_ids": []
+    }
+  },
+  "genealogy_membership": {
+    "CSS-L1": 16,
+    "CSS-L2": 16,
+    "CSS-L3": 20
+  },
+  "unowned_current_record_sets": [],
+  "unread_current_record_ids_at_declared_scopes": [],
+  "qualification_bindings": {
+    "CSS_units": 4,
+    "original_final_review_receipts": 8,
+    "subject_qualification_and_review_identities_match_PUBLIC_SCIENCE": true
+  },
+  "common_additional_reads": [
+    {
+      "path": "/tmp/css-trifecta-20261204/docs/research/genealogy/current-programme/v1/families/css/current/CSS-S.md",
+      "sha256": "8d4ee525014603716607e8b81f068cc3bb17ee2a76ca88d13bd89807825b62fa",
+      "bytes": 65571,
+      "scope": "lines 150–190 and 310–end; remaining narrative reading belongs to root"
+    },
+    {
+      "path": "/tmp/css-trifecta-20261204/docs/research/genealogy/current-programme/v1/families/css/current/README.md",
+      "sha256": "9ade07c37a4ba187728510fb0cc42ced4a289c04c325c5b46ca7550067df4f5a",
+      "bytes": 3452,
+      "scope": "complete; identical earlier actual full reading reused"
+    },
+    {
+      "path": "/tmp/css-trifecta-20261204/docs/research/genealogy/current-programme/v1/families/css/current/RECEIVING.md",
+      "sha256": "679ed1f7eeb6e3989490584efd3a531170c7eefff37468929fc0a353f28efe9e",
+      "bytes": 15324,
+      "scope": "complete"
+    },
+    {
+      "path": "/tmp/css-trifecta-20261204/docs/research/genealogy/current-programme/v1/families/css/current/SOURCE_QUALIFICATION.json",
+      "sha256": "4da02bdd5d98e75ed3cada5eceb1f3d6c06e97ed04cf870f8eb548285e9363e7",
+      "bytes": 11707,
+      "scope": "complete four-unit document"
+    },
+    {
+      "path": "/tmp/css-trifecta-20261204/docs/research/genealogy/current-programme/v1/PUBLIC_SCIENCE.json",
+      "sha256": "ac757e79ab9b74ac30b974b635e3410ffc78386aa2eda0b4a020147bbada8e9c",
+      "bytes": 160439,
+      "scope": "all exact CSS records and global registry/publication boundaries; other 28 scientific units not claimed"
+    },
+    {
+      "path": "/tmp/css-cognitive-receiving/synthesis-citation.json",
+      "sha256": "325ab0b4538db608e89de955e42273c999a57796ba60bb3028225d76a9a5f87d",
+      "bytes": 2599,
+      "scope": "complete single CSS-S citation identity, assessment and access ceiling"
+    },
+    {
+      "path": "/tmp/css-cognitive-receiving/unconsumed-negative-blocks.json",
+      "sha256": "b04878542dc3e50ada9c54ec2e24394dac115514e7937c4b9f9bfbcfcb76b253",
+      "bytes": 26218,
+      "scope": "both entire expanded empty-member negative carrier records"
+    }
+  ],
+  "team_receipts": [
+    {
+      "path": "/workspace/scratch/73e8acff54f0/analysis/cognitive/cognitive-receiving-coverage.json",
+      "sha256": "75764336b0e001fea70913e8647b3061d815d47bd082ab0fb5737fab2ec1bea2",
+      "bytes": 246868
+    },
+    {
+      "path": "/workspace/scratch/73e8acff54f0/analysis/statistical/receiving-coverage.json",
+      "sha256": "0e5757ef3c2f42b3775730a7333ba16425ea5636e88e98c013906306a73d2091",
+      "bytes": 8575
+    },
+    {
+      "path": "/tmp/statistical-receiving/common-history-bindings.json",
+      "sha256": "357c723280ff3bcea00115ad974d15359edb7e9f699c1778600893a869cd5084",
+      "bytes": 3032
+    },
+    {
+      "path": "/tmp/safety-receiving/read-mask.json",
+      "sha256": "be5b93c5a5f56182ce89ae77748cdee900471da567d7920b7e98c8aff72cbbc6",
+      "bytes": 13545
+    },
+    {
+      "path": "/tmp/safety-receiving/common-synthesis-read-mask.json",
+      "sha256": "b5a446a791aa3d1b2a80ee5090371a1d16f2c040922a7e56356d495f4862a2fd",
+      "bytes": 15857
+    },
+    {
+      "path": "/tmp/safety-receiving/safety-genealogy-reading.json",
+      "sha256": "ec95a09883eccd9314e85116fbef4658256c62db509ea378e0bbe237f588d01a",
+      "bytes": 19602
+    },
+    {
+      "path": "/tmp/safety-receiving/shared-source-identities.json",
+      "sha256": "400955fb25d8ab0b7e88c5644cc92ee4bb5f8e4c7ad2303b894da1be27693ef5",
+      "bytes": 5462
+    }
+  ],
+  "limits": [
+    "Source enumeration/hash equality establishes identity and coverage, not scientific truth or independent semantic review.",
+    "Exact-value/grouped current operative reading masks retain explicit historical, metadata and external-primary-source exclusions.",
+    "Original author and reviewer executions remain attributed; no historical case or checker rerun performed.",
+    "Current successor science does not recover the missing original historical synthesis, executed prompt or original post060 r12 freeze.",
+    "Original no-mutation statements bind their historical scientific act; current owner commission separately authorizes engineering within its conditions.",
+    "Selected LAW adequacy is not main-landed delivery; applicable LAW join conditions remain separate."
+  ]
+}

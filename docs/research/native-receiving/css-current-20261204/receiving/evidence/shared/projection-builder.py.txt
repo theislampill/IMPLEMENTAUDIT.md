@@ -1,0 +1,43 @@
+import json, hashlib, re
+from pathlib import Path
+
+root=Path('/tmp/css-trifecta-20261204/docs/research/genealogy/current-programme/v1/families/css/current/data')
+out=Path('/tmp/css-root-receiving')
+definitions=json.loads((root/'shared-records.json').read_text())['definitions']
+def expand(value, stack=()):
+    if isinstance(value,dict):
+        if set(value)=={'$scientific_ref'}:
+            key=value['$scientific_ref']
+            if key in stack: raise ValueError('cyclic reference '+key)
+            return expand(definitions[key],stack+(key,))
+        return {k:expand(v,stack) for k,v in value.items()}
+    if isinstance(value,list): return [expand(v,stack) for v in value]
+    return value
+
+sets=['semantic_group','scientific_claim','criticism_and_response','open_question','author_self_critique','author_constructed_case','author_case_check','accepted_review_findings','accepted_review_exposure','accepted_review_read_mask','accepted_adversarial_evidence','scope_or_history_record','prior_review_receipt']
+skip={'source','sha256','filename','pointer','source_sha256','path','receipt_sha256','subject_sha256'}
+for name in sets:
+    document=json.loads((root/(name+'.json')).read_text());body=expand(document['body'])
+    canonical=json.dumps(body,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()
+    digest=hashlib.sha256(canonical).hexdigest()
+    assert digest==document['expanded_semantic_sha256'],(name,digest)
+    texts={};metadata=[]
+    def walk(value,path):
+        if isinstance(value,dict):
+            for k,v in value.items():
+                if k in skip: metadata.append(path+'/'+k)
+                else: walk(v,path+'/'+k)
+        elif isinstance(value,list):
+            for i,v in enumerate(value):walk(v,path+'/'+str(i))
+        elif isinstance(value,str):texts.setdefault(value,[]).append(path)
+        elif value is not None:texts.setdefault(str(value),[]).append(path)
+    walk(body,'')
+    parts=[];part='';index=[]
+    for i,(value,paths) in enumerate(texts.items(),1):
+        item=f'{i}. {paths[0]} ({len(paths)} exact occurrences)\n{value}\n\n'
+        if len(part)+len(item)>20500 and part:parts.append(part);part=''
+        part+=item;index.append({'ordinal':i,'value_sha256':hashlib.sha256(value.encode()).hexdigest(),'paths':paths})
+    if part:parts.append(part)
+    for i,part in enumerate(parts,1):(out/f'{name}-{i:02}.txt').write_text(part)
+    (out/f'{name}-mask.json').write_text(json.dumps({'record_set':name,'expanded_semantic_sha256':digest,'records':len(body.get('records',[])),'exact_unique_values':len(texts),'pages':len(parts),'reading_status':'PENDING_ACTUAL_READ','metadata_paths_not_semantically_read':metadata,'value_path_bindings':index},indent=2)+'\n')
+    print(name,len(body.get('records',[])),len(texts),len(parts),sum(len(x) for x in parts))

@@ -1,0 +1,2262 @@
+{
+  "schema": "css-receiving-origin-inventory/1",
+  "origin_names": "Logical receiving-work roots; no private transcript or other executor workspace is included. Original reports retain their source-local strings as historical locators only.",
+  "artifact_count": 322,
+  "total_original_bytes": 110795973,
+  "artifacts": [
+    {
+      "origin": "cognitive-final/author-case-receiving-supplement.md",
+      "bytes": 13988,
+      "sha256": "9a1fbc17a7fe9138b15d5bf0e45a3ba2303551a191a9ae543514aba1dbd86130",
+      "disposition": "RETAINED_EXACT",
+      "retained_path": "reports/author-cases.md"
+    },
+    {
+      "origin": "cognitive-final/cognitive-outward-directions.csv",
+      "bytes": 756700,
+      "sha256": "100180557b094e26b51db701a59ed54d19c6933e19269583522ec3f3e98eebbc",
+      "disposition": "RETAINED_EXACT",
+      "retained_path": "evidence/cognitive-final/cognitive-outward-directions.csv.gz"
+    },
+    {
+      "origin": "cognitive-final/cognitive-property-dispositions.json",
+      "bytes": 53001,
+      "sha256": "0940359e206f5ae6cda876d34f1b36bade186ac043fd7736cd9f0f68c1d8839d",
+      "disposition": "RETAINED_EXACT",
+      "retained_path": "properties/cognitive.json"
+    },
+    {
+      "origin": "cognitive-final/cognitive-property-dispositions.md",
+      "bytes": 14190,
+      "sha256": "b296b0ce6221b415463d834d87ab22dfc7b52f098c1a66c75cb90839f60e71eb",
+      "disposition": "RETAINED_EXACT",
+      "retained_path": "properties/cognitive.md"
+    },
+    {
+      "origin": "cognitive-final/cognitive-receiving-coverage.json",
+      "bytes": 246868,
+      "sha256": "75764336b0e001fea70913e8647b3061d815d47bd082ab0fb5737fab2ec1bea2",
+      "disposition": "RETAINED_EXACT",
+      "retained_path": "evidence/cognitive-final/cognitive-receiving-coverage.json.gz"
+    },
+    {
+      "origin": "cognitive-final/cognitive-receiving-report.md",
+      "bytes": 23867,
+      "sha256": "73c9800610b0de6c2fd47a99fcdc9bd88454a5cf90a272826afce56ce4f660cf",
+      "disposition": "RETAINED_EXACT",
+      "retained_path": "reports/cognitive.md"
+    },
+    {
+      "origin": "cognitive-final/cognitive-source-boundaries.json",
+      "bytes": 4173,
+      "sha256": "1122cd86293a3ef2f7bbd909ab678d5b03baded52c942832b2eb704e8c521f75",
+      "disposition": "RETAINED_EXACT",
+      "retained_path": "evidence/cognitive-final/cognitive-source-boundaries.json"
+    },
+    {
+      "origin": "statistical-final/acceptance-a1-a19.json",
+      "bytes": 4401,
+      "sha256": "81b8c9d858925c9dc2d62904a64174a9a4eaefda4e8933bb460f18f87e1a211a",
+      "disposition": "RETAINED_EXACT",
+      "retained_path": "evidence/statistical-final/acceptance-a1-a19.json"
+    },
+    {
+      "origin": "statistical-final/property-dispositions.json",
+      "bytes": 50555,
+      "sha256": "d0e5ab473e093b469c2f00f5aba42ca9377906974b1fd3f72ef5f81af609c0f2",
+      "disposition": "RETAINED_EXACT",
+      "retained_path": "properties/statistical.json"
+    },
+    {
+      "origin": "statistical-final/property-dispositions.md",
+      "bytes": 22015,
+      "sha256": "cbb4dbff0fcb93e16300d42d505eeea180f95ac0aadb7fd1f998d5d39b931597",
+      "disposition": "RETAINED_EXACT",
+      "retained_path": "properties/statistical.md"
+    },
+    {
+      "origin": "statistical-final/receiving-coverage.json",
+      "bytes": 8575,
+      "sha256": "0e5757ef3c2f42b3775730a7333ba16425ea5636e88e98c013906306a73d2091",
+      "disposition": "RETAINED_EXACT",
+      "retained_path": "evidence/statistical-final/receiving-coverage.json"
+    },
+    {
+      "origin": "statistical-final/receiving-notes.md",
+      "bytes": 410,
+      "sha256": "fe33276b644b03434283f7a7cdc6f4d292183c365b5b2bc7ef5d359cb7f5f7e1",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-final/statistical-receiving-report.md",
+      "bytes": 30017,
+      "sha256": "210c6c6e42eb96b23602f246104e1b0d4d2209bb41377c87dda2fdf5cdc6c0bd",
+      "disposition": "RETAINED_EXACT",
+      "retained_path": "reports/statistical.md.gz"
+    },
+    {
+      "origin": "cognitive-work/COVERAGE.json",
+      "bytes": 240573,
+      "sha256": "62037542bd9676e881523cc5f462b11aaaaa5ad024517c547f273ee02a8472f6",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/author_case_check-binding-results.json",
+      "bytes": 35248,
+      "sha256": "e39baf9866fcb1b143ca5c16871d4b8d949fbb016889a1bca74e14f0c19076a4",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/author_constructed_case-binding-results.json",
+      "bytes": 142112,
+      "sha256": "d758c8be07f87b01dec4539b447871e025689a9568710e8cd05e600d9db09efc",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/citations-dedup-01.txt",
+      "bytes": 19172,
+      "sha256": "e5df2a442edcff59f58c75e137669f776a8e6c99a4f35b71656b1e74b8a0a00f",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/citations-dedup-02.txt",
+      "bytes": 19866,
+      "sha256": "8e3becd49cc6a4841242cd0131a1941e422955957366bd49c69d8a2115e18702",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/citations-dedup-03.txt",
+      "bytes": 19772,
+      "sha256": "d6965bf37177d3790d77ea20ca764f682159f2184887e7fd0256a3e7779b5583",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/citations-dedup-04.txt",
+      "bytes": 19624,
+      "sha256": "047191e6bdf9b281b509e14439258a5ef326b01c72bf83756ff464c54b0a0c6d",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/citations-dedup-05.txt",
+      "bytes": 19868,
+      "sha256": "861c90a3177206fa97109016296820f562148297a9672b08c0903b35e6662314",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/citations-read-01.txt",
+      "bytes": 21346,
+      "sha256": "b53af10048febc8688821ad4e38fd4cf4d72db342923665a7ec07a70a27ab8c0",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/citations-read-02.txt",
+      "bytes": 21976,
+      "sha256": "15dc5567fe32638988f5b7aaa050c95140cd08a46f31bcb77e5e5f03ad0be854",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/citations-read-03.txt",
+      "bytes": 21967,
+      "sha256": "6f29c773ed5356d7f013697133d5b40a54609c2e114cbcdf5408749f25f57f32",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/citations-read-04.txt",
+      "bytes": 21420,
+      "sha256": "7edb7d7f673611f2111a36c9f1e3ab7c32f4c71f3903565670d390159497facb",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/citations-read-05.txt",
+      "bytes": 21571,
+      "sha256": "1ef5a6bfb8e86b44aab2f4971ff6184d324cbd6cade3abf455cff417927dacf4",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/citations-read-06.txt",
+      "bytes": 13663,
+      "sha256": "9ac68cc7d631ed13ed0c707330719208f783c48905d23efd3b10663fc0aa68fb",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/cognitive-citations.json",
+      "bytes": 215989,
+      "sha256": "3d1190d924a31e1a78191827d8eddd324a4e5927fc7a7c7b44ae0ab01de81104",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/cognitive-genealogy.json",
+      "bytes": 13610,
+      "sha256": "5d931418e7ec83af8e828f965959ea0524877235dcdf26622112d792949abd2f",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/cognitive-qualification-identity.json",
+      "bytes": 2536,
+      "sha256": "745e76c318495d7c676f3ab5b45441033cc1f363ee798a0b63f13b7411a62011",
+      "disposition": "RETAINED_EXACT",
+      "retained_path": "evidence/cognitive-work/cognitive-qualification-identity.json"
+    },
+    {
+      "origin": "cognitive-work/common-qualification-receiving.md",
+      "bytes": 17633,
+      "sha256": "a144d7e185dfdc07ea6c1929c8321fb3121f03834425e3221adf7aa12e05bbfb",
+      "disposition": "RETAINED_EXACT",
+      "retained_path": "reports/common-qualification.md"
+    },
+    {
+      "origin": "cognitive-work/common-record-set-coverage.json",
+      "bytes": 23306,
+      "sha256": "04b525cfd7a3a160bbab572857b2a97b984ce43f071c8528f6e89158883771a7",
+      "disposition": "RETAINED_EXACT",
+      "retained_path": "evidence/cognitive-work/common-record-set-coverage.json"
+    },
+    {
+      "origin": "cognitive-work/common-record-set-table.md",
+      "bytes": 4269,
+      "sha256": "28729495845da99fed2aef1deadbe29fada3c01cfd17fe6f45173056014f0799",
+      "disposition": "RETAINED_EXACT",
+      "retained_path": "evidence/cognitive-work/common-record-set-table.md"
+    },
+    {
+      "origin": "cognitive-work/factored-read-01.txt",
+      "bytes": 21811,
+      "sha256": "3009eb30eaef36a225996bca7b2994ee293ccb41201b13d10158a4e487397d6c",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/factored-read-02.txt",
+      "bytes": 21936,
+      "sha256": "b1abed8270f781f842ccb89eb45f6ae70e1d4b66b111d39c0dd7d40c9dbed274",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/factored-read-03.txt",
+      "bytes": 21969,
+      "sha256": "441e8c09b89eb96ea33a4a1fb9a233424c6d237485251274c2c9f04b26949abc",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/factored-read-04.txt",
+      "bytes": 21894,
+      "sha256": "70656eb1c90b1d508ec48c641fd7d6919b991bf255191d92ee3152b61c349c61",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/factored-read-05.txt",
+      "bytes": 22010,
+      "sha256": "380da40539a47eb2cba8b629ad6a948d99b5f706e0c4b7ae39b071cbc9ea3d09",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/factored-read-06.txt",
+      "bytes": 21976,
+      "sha256": "71450987bf6484bd9f2a495da710cfd7ef7993b69a315c5511511d7cf9654927",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/factored-read-07.txt",
+      "bytes": 21922,
+      "sha256": "77797d7eb5b076e683747bcf76e9687f426d092b0a0caa963ebed0c8f33286f2",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/factored-read-08.txt",
+      "bytes": 21996,
+      "sha256": "ae14a74108afdd39b6f92c34e1fff9666f1ea8bd7b5a4001c65032ddabcbcf31",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/factored-read-09.txt",
+      "bytes": 21889,
+      "sha256": "24dad66294434ac1827d2a87a3e0eccf41a47e88ebec44f426788a1a1f9eb2f3",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/factored-read-10.txt",
+      "bytes": 21991,
+      "sha256": "563d194de4e5cbc7be83726b34ff0a229ede87b099749ad108d8e38e9a1c894f",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/factored-read-11.txt",
+      "bytes": 21896,
+      "sha256": "fb135c97861299be2abca27790bdb9cb1a1352f7f387fd9b83cce7044f97ae30",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/factored-read-12.txt",
+      "bytes": 22325,
+      "sha256": "3ecc00317e0abf7584fe30448320eaa4aa0f140e4c698b040d982542e590e25f",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/factored-read-13.txt",
+      "bytes": 241,
+      "sha256": "f17228b785368201196f64b288a6df5b929fc38eff8b7fe8531c26267edc37f1",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/literal-factoring.json",
+      "bytes": 362407,
+      "sha256": "9b745c98a1a79ab9eda1d0e540e71df23566c969adfda025530e0c86ddc8fe00",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/outward-expanded.json",
+      "bytes": 11262982,
+      "sha256": "b7c8375b83c5f85d91ec159a2aa5c578b1bbd0d3770d237739d217cc1c425dcb",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/public-science-css-records.json",
+      "bytes": 22455,
+      "sha256": "0ea6cf02d9461f527a228213a44e6478c9cb72955cc6d23447198b402f0dd7cf",
+      "disposition": "RETAINED_EXACT",
+      "retained_path": "evidence/cognitive-work/public-science-css-records.json"
+    },
+    {
+      "origin": "cognitive-work/read-01.txt",
+      "bytes": 21966,
+      "sha256": "ab1ee63539a5e51f8f834a062a4fc55ab32a1c3ee4a488702e01ac9f491a9c96",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/read-02.txt",
+      "bytes": 21941,
+      "sha256": "68642e744793c563b03fd2982d77c70305bd965a3f93c32f9a7d43b4731aa68c",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/read-03.txt",
+      "bytes": 21845,
+      "sha256": "7440a3435c064303ce507bb155a35dd2e89c4e5a2fc47c314bd30796d7af1479",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/read-04.txt",
+      "bytes": 21991,
+      "sha256": "718caef17cf8c735e7b4b437415acba4dae826f708ddaf77b3e15cb29e957c07",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/read-05.txt",
+      "bytes": 21886,
+      "sha256": "b07278f98d7aeae928aa0214ab6c2e13de5906ced9682f1a04c93eaea715b381",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/read-06.txt",
+      "bytes": 21964,
+      "sha256": "d9b8a212d11aa855dc211071bab140bb342c7546da190487d13bb589396bf4ca",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/read-07.txt",
+      "bytes": 21920,
+      "sha256": "be453ffc088ec0bd37a50babe61cbf265e650d0d079f1fb53750c2b4638ef4f2",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/read-08.txt",
+      "bytes": 21969,
+      "sha256": "bb25a924846fb3d1a60dcd39314160bf0d370d0ab76db5ee82fca1cf63927560",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/read-09.txt",
+      "bytes": 22001,
+      "sha256": "00a6aec21a523c8c0aba46e3a9cc7d2630c325be0d014d8c19f0004a73a965e0",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/read-10.txt",
+      "bytes": 21943,
+      "sha256": "1d06a2b604f3ca7a4b2685c045aad938cdf303a88732d4a2a8769054ee229f77",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/read-11.txt",
+      "bytes": 21922,
+      "sha256": "045cae852b591769b41863092c5c3cd94278ffba535329cbe990591f7d0f0f77",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/read-12.txt",
+      "bytes": 21838,
+      "sha256": "e9c8e4d92dc2f4e8c35b57bbafc03c143cc34bc7e08524c9ab710c794009144d",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/read-13.txt",
+      "bytes": 21919,
+      "sha256": "f502ae9eb920106132f0954ba8daa0b4a59750a04a637b79b35071b12f9e474f",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/read-14.txt",
+      "bytes": 21872,
+      "sha256": "d4bc1631066c66b34981d72b188cb3ee05eb37b982e9f2d323bfc82e78a90494",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/read-15.txt",
+      "bytes": 21938,
+      "sha256": "d4fb52f28d06410797974e3b061b995f9c12642b937ccef311f7ffc7a803a731",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/read-16.txt",
+      "bytes": 21877,
+      "sha256": "8ba8478e683a7a782887189cd7bcc29c32ca57ae163d17030e44642b029188de",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/read-17.txt",
+      "bytes": 21926,
+      "sha256": "3bcaf50d9780ac043300509edf38205a79290af9ae7a0d8b2b22c61d19cd64e6",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/read-18.txt",
+      "bytes": 21995,
+      "sha256": "76e9642a2ac24c6e74fe34ff22f242523c2b000f7df1a94468fac2f0a959312b",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/read-19.txt",
+      "bytes": 21805,
+      "sha256": "2cac13d4faa389d1f4a92746d5d5dab5dce95172b8aaab917c546ac19e390690",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/read-20.txt",
+      "bytes": 21819,
+      "sha256": "c6706844d816b800e5e2885dce20b842cd403484bedd4061c84fe6a7a56389da",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/read-21.txt",
+      "bytes": 21832,
+      "sha256": "9a3edcc474d3585264e3e962a253e3c07eca1d2ab9567b8eddb7480e48797790",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/read-22.txt",
+      "bytes": 21854,
+      "sha256": "ea1a1e4284b54b2a23ee527f4f718d8ca75de6853c96bedf6992f3ac2d269735",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/read-23.txt",
+      "bytes": 21985,
+      "sha256": "49b2c942ac299f1a90c445ed14d2ac89633ccb0ef547303359145342f1268f46",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/read-24.txt",
+      "bytes": 21848,
+      "sha256": "74e0fa63eff091cad175de5109750116d53c7f7bc71121188101c6944697dbeb",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/read-25.txt",
+      "bytes": 21964,
+      "sha256": "361e295e732699db833191f20b54ee9ae1d37b132c39a9e820c59d3042b7472f",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/read-26.txt",
+      "bytes": 21834,
+      "sha256": "065b9761b26100d83038e4d6ddfa42a71ccebd7542f6eee3685acb9df5357dcc",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/read-27.txt",
+      "bytes": 21825,
+      "sha256": "8e51dc196339f9b26fa596b251f18db08d8d12779f8eddc22d470cf119f1aba0",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/read-28.txt",
+      "bytes": 22036,
+      "sha256": "a2d79201548bf48bd0380790a4221abc491552bc82dc7740ed159c8c2e0eebfc",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/read-29.txt",
+      "bytes": 22135,
+      "sha256": "dc36617c77f322e1408fb42ede62162e8d96b92aec25aa556dd334ae94873d71",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/read-30.txt",
+      "bytes": 22135,
+      "sha256": "2038059cb0b1e962ec5a20e4afda6689a38d1849dd1324754280888e4650759a",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/read-31.txt",
+      "bytes": 22054,
+      "sha256": "30a9b546ce7a13fb8301d0663cdffa21c6cc7e0a2d69064e79036f327739eda6",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/read-32.txt",
+      "bytes": 22032,
+      "sha256": "c08c9a7c545c2159243765d3e6f35685098e10dc26df5703b8fe84b28755ee2f",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/read-33.txt",
+      "bytes": 21900,
+      "sha256": "b883ec225efd5025f5707750d7f5f230cce9e17eb5ade29d9e1c320bdb781756",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/read-34.txt",
+      "bytes": 21877,
+      "sha256": "7dbdaaa4bb418b3a17810dd496b54fa927a25a78826e1ca2f669cda596142f35",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/read-35.txt",
+      "bytes": 21923,
+      "sha256": "9cce70f189196d0648bea07a1bf83a1729d763cc1d5e22515d2b6b673d9cb87c",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/read-36.txt",
+      "bytes": 21858,
+      "sha256": "b74730674f217f8e1d70701f9b37be935f49c9115bb4793862eb193a74ba5b03",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/read-37.txt",
+      "bytes": 21975,
+      "sha256": "e132f7018aa4bf3eb64281c32af0d568dd666e78a021226ed5e7ac27eda97e4e",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/read-38.txt",
+      "bytes": 22206,
+      "sha256": "1bd2e9ebcf77df90ccbf6a72a450ecbfee0b8303bf3199aa3ddf9fd2b9d23ea2",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/read-39.txt",
+      "bytes": 4880,
+      "sha256": "8d3134fbf55304149b1f7ea2f3d1cb06adb3eb92e2e4f22dbe928c8254a3445b",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/semantic-read-01.txt",
+      "bytes": 29948,
+      "sha256": "23e4003d95b51825753a95cee1f03dcf6cb090ba464b138656eeca25a5bb20a0",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/semantic-read-02.txt",
+      "bytes": 30023,
+      "sha256": "cc9f59132e1a9ee62dcbd71dd3bc16012837d212715c44cc8041e2f9dbfd8716",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/semantic-read-03.txt",
+      "bytes": 29995,
+      "sha256": "46df7bc95d5db6ccd8c7aec4f7511fd8fd3f4f77ebe5fbd41500e0650be29f38",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/semantic-read-04.txt",
+      "bytes": 29997,
+      "sha256": "953dc266b099d96dd032a69d32724c9f27249631806cb90c602e05f168f84095",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/semantic-read-05.txt",
+      "bytes": 29998,
+      "sha256": "f6297d57e0806fdcbfbf67f8a96b46c036f3591710db767188058cb524536790",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/semantic-read-06.txt",
+      "bytes": 29991,
+      "sha256": "cb18e849bda004ec40cd3aa141c976685c65275e7ffc5ca7a581fb58874c1fbc",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/semantic-read-07.txt",
+      "bytes": 29911,
+      "sha256": "4de7b585552e1f1fa0f0d74d692461090b149ad7f11218bf00b293b9a5b4de3e",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/semantic-read-08.txt",
+      "bytes": 29969,
+      "sha256": "1530ed57c1dd30c255cc3894f361ffca4c7269a9032244fb572f4c141137664c",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/semantic-read-09.txt",
+      "bytes": 29766,
+      "sha256": "a71d913de004aa3d499bdedaec04c988243484549df1c42c5cb86b4e3fc07538",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/semantic-read-10.txt",
+      "bytes": 29920,
+      "sha256": "702a65e610a31a8013a5bb11fda60cf31f686dd43dacaade00b9eddb46b4bde9",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/semantic-read-11.txt",
+      "bytes": 29974,
+      "sha256": "3f6a0b8b737e95b6eac2e0656068835e81bd2f7078bc2ad4ed91f78976228e51",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/semantic-read-12.txt",
+      "bytes": 29840,
+      "sha256": "3e793f8aba0fae85cc6867c4f68b9e61c01764deef3b65961e34f7dd88d72df1",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/semantic-read-13.txt",
+      "bytes": 29941,
+      "sha256": "aa0eae3fe662df8c6e9d71b3a8b339b6201f50ff55df589ea16750639f1003f4",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/semantic-read-14.txt",
+      "bytes": 30009,
+      "sha256": "09fed5ca6034974e4e5962851d44ee6a1f64f3e6c9fd9b0bdfcf8342959430f7",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/semantic-read-15.txt",
+      "bytes": 29973,
+      "sha256": "7bbc1ed07a301eb2e3d83ab69267136489a893c9b4edd6fa023d3c0bf857e861",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/semantic-read-16.txt",
+      "bytes": 29999,
+      "sha256": "da5bf8250c3b4e7efd08a9cae191c82561b0b7adc1b8d394ad60a389c3540d38",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/semantic-read-17.txt",
+      "bytes": 30007,
+      "sha256": "177d50136350a659465765f43461166ed2bfdf1c545035b5fdfa7997a6dbdd64",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/semantic-read-18.txt",
+      "bytes": 29933,
+      "sha256": "1e20eb082c31ff1c44958ab0ca5973f3dec8ddc70f302a924b2f2011f6d98406",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/semantic-read-19.txt",
+      "bytes": 30387,
+      "sha256": "c099e6e28c33be2f95ce48fa5e94240eccb637599d54fe9f7beb6bcc32625fe3",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/semantic-read-20.txt",
+      "bytes": 975,
+      "sha256": "3f70f3f04900a17a4ee1c5490631f83ebc761ed68adb14b418495d1b503f2e04",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "cognitive-work/sentence-map.json",
+      "bytes": 11749695,
+      "sha256": "1537f006012bcf60d579fde0ead030dffda134c79080e075760ee324cf10e15e",
+      "disposition": "RETAINED_EXACT",
+      "retained_path": "evidence/cognitive-work/sentence-map.json.gz"
+    },
+    {
+      "origin": "cognitive-work/synthesis-citation.json",
+      "bytes": 2599,
+      "sha256": "325ab0b4538db608e89de955e42273c999a57796ba60bb3028225d76a9a5f87d",
+      "disposition": "RETAINED_EXACT",
+      "retained_path": "evidence/cognitive-work/synthesis-citation.json"
+    },
+    {
+      "origin": "cognitive-work/unconsumed-negative-blocks.json",
+      "bytes": 26218,
+      "sha256": "b04878542dc3e50ada9c54ec2e24394dac115514e7937c4b9f9bfbcfcb76b253",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/alternative-read-mask.json",
+      "bytes": 2438528,
+      "sha256": "64c44b1996bbe226d232bcb8395323176482efc2bef605080a8a82e3ef72c2e3",
+      "disposition": "RETAINED_EXACT",
+      "retained_path": "evidence/statistical-work/alternative-read-mask.json.gz"
+    },
+    {
+      "origin": "statistical-work/alternative-reference-validation.json",
+      "bytes": 472730,
+      "sha256": "95990b29c1762bb23fdb320629ec907d710c85e59f5b75d8981e5afddbcd8876",
+      "disposition": "RETAINED_EXACT",
+      "retained_path": "evidence/statistical-work/alternative-reference-validation.json.gz"
+    },
+    {
+      "origin": "statistical-work/alternative_or_removal-expanded.json",
+      "bytes": 3609808,
+      "sha256": "660b0b3e778fc4116cc849bec6c4afa5c07db90b18056b05e8cf99cb6c51f5da",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/alternatives-01.txt",
+      "bytes": 23592,
+      "sha256": "96dc3e4e8a9ae09d189946da473802975dd9e1b312f9d5e2323534a6d9a83af3",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/alternatives-02.txt",
+      "bytes": 23484,
+      "sha256": "7374ef0c12e94b03f56604ea1a7b88f09ded29af557b5a3653bb7419508a33ee",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/alternatives-03.txt",
+      "bytes": 23533,
+      "sha256": "178088a487cd2e055d926e6191b84f3affc86436847f9ed1998b937b072dc55a",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/alternatives-04.txt",
+      "bytes": 23521,
+      "sha256": "35565b2501fed42c42b98c821323d89f1d8bc49ba48f0b736c67f97c234c090d",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/alternatives-05.txt",
+      "bytes": 23606,
+      "sha256": "d471cbc5cbad3fc67b6dec3c1a06625fda820f3c922fe45ba608819561ca02d3",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/alternatives-06.txt",
+      "bytes": 23569,
+      "sha256": "d99cabb67724eb4462403860ae7b9ced264daccd4ea483758acf972992579393",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/alternatives-07.txt",
+      "bytes": 473,
+      "sha256": "d3a72076919e4b5e3db24636e8c3c1e3b822ebc01a4679f952a1ea7866669299",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/citation-compact-01.txt",
+      "bytes": 23865,
+      "sha256": "7264aa831002b77487abc9e6c490196e2bb4a3b43128156d0a5ea9dfbbdd51b8",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/citation-compact-02.txt",
+      "bytes": 23834,
+      "sha256": "95c42dbf6131324ede601b47dd1cb5a1551cef13cbe128efd83958ed75721f3d",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/citation-compact-03.txt",
+      "bytes": 23779,
+      "sha256": "84e0c6352373b22f26c316b80a662f3b7b9bde42089ce508fd39ff6319ad2bee",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/citation-compact-04.txt",
+      "bytes": 23828,
+      "sha256": "0d6c939bd5d28744fb8130a988e67366dc2d3492cc0a0a82aeddcd750fa00646",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/citation-compact-05.txt",
+      "bytes": 12469,
+      "sha256": "f5de92505d4308a2eb3b4b8b7e1da91bdfcd5e0bbf156a8233b998f7391da590",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/citation-read-mask.json",
+      "bytes": 249482,
+      "sha256": "2d0a82a3b8d4099bf26075199b184efd309863c64a26889de8ce5cd7a0e427d3",
+      "disposition": "RETAINED_EXACT",
+      "retained_path": "evidence/statistical-work/citation-read-mask.json.gz"
+    },
+    {
+      "origin": "statistical-work/citations-01.txt",
+      "bytes": 22433,
+      "sha256": "757209b89ec46f0a9a6b4dd2542483bfbf59317482549a12ef03a137e6489405",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/citations-02.txt",
+      "bytes": 23484,
+      "sha256": "e8c43e738c70e1adc9f6e678336a08d5c3f53dd11c750332fa45c7962589e42d",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/citations-03.txt",
+      "bytes": 23968,
+      "sha256": "4539ce0c8805a84de7527fdb694ca3569ba90d235d5ca8beef09e47778da0646",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/citations-04.txt",
+      "bytes": 23752,
+      "sha256": "7501ea3a6060299c9a3e4444b011b1d1f5e1788ac8d8215e99c99752fe362454",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/citations-05.txt",
+      "bytes": 22491,
+      "sha256": "96868dc7c3ba95f7b279b7724d2f512129fde92f1354ed78216961df80b17f5f",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/citations-06.txt",
+      "bytes": 23139,
+      "sha256": "6de2767922ab5421fac90271b982fe207155e4e69f4ca3a4a1549911487b6fce",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/citations-07.txt",
+      "bytes": 23349,
+      "sha256": "9667802408502d1b71ba19478db90a44ab1dea00741416496623f0811a8dc59f",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/citations-08.txt",
+      "bytes": 23166,
+      "sha256": "8d476972b6763c49849d4735e5334edd6bf5a469a89418f0e4690a273b228202",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/citations-09.txt",
+      "bytes": 22804,
+      "sha256": "96083d1877e747eec4313230c31de3d9cf18fce09155a1c4d6d4fc6a2830db9e",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/citations-10.txt",
+      "bytes": 6970,
+      "sha256": "040e326b38516896e2d9761b1bf8426882cbaf5e61b2a9f1242e17555635560a",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/common-history-bindings.json",
+      "bytes": 3032,
+      "sha256": "357c723280ff3bcea00115ad974d15359edb7e9f699c1778600893a869cd5084",
+      "disposition": "RETAINED_EXACT",
+      "retained_path": "evidence/statistical-work/common-history-bindings.json"
+    },
+    {
+      "origin": "statistical-work/common-history-receiving.md",
+      "bytes": 10348,
+      "sha256": "936bf5f1dd2db1da77264869366598d44dbb94df9c3efedcdad8af3388b3898c",
+      "disposition": "RETAINED_EXACT",
+      "retained_path": "reports/common-history.md.gz"
+    },
+    {
+      "origin": "statistical-work/common-history-skipped-values.json",
+      "bytes": 763854,
+      "sha256": "0e8ccc548723db16aa31f8fdfbacc620791206610d1b28eb736ed6644e634234",
+      "disposition": "RETAINED_EXACT",
+      "retained_path": "evidence/statistical-work/common-history-skipped-values.json.gz"
+    },
+    {
+      "origin": "statistical-work/common-history-skips-01.txt",
+      "bytes": 16894,
+      "sha256": "29a2330e0b089ec099b01ee438b02f24199ef24d710cdd49755777435921070c",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/common-history-skips-02.txt",
+      "bytes": 16897,
+      "sha256": "86869108e63e1be6a50cfe8300ccf0be30d94023304868807af73f8da8ea5448",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/common-history-skips-03.txt",
+      "bytes": 8188,
+      "sha256": "8070dc2d3b780a9394e22d5d1d6bff77bf643da5ccc0f14427e512901384b62c",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/common-paragraphs.txt",
+      "bytes": 1191,
+      "sha256": "70100bcd9bc2d123e11838f40b3bbcb6ab320ede561f1eb01c4a8fd6968f2bba",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/compact-01.txt",
+      "bytes": 23702,
+      "sha256": "840454898c742abc9f60a2ba9a269107bda34e79cd54e0b1ea251826a50e037e",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/compact-02.txt",
+      "bytes": 23706,
+      "sha256": "ec78c6c3c25c05f6937f99ed4abc0211837ae71555ceb1a98a1b424ebb0837c4",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/compact-03.txt",
+      "bytes": 23709,
+      "sha256": "208e185461a4fa3a905536b6d976b029fcfbd23eb6ea5c716f8bcce587c4c5e7",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/compact-04.txt",
+      "bytes": 23666,
+      "sha256": "3334b32308332e67db5a6d1d207a7f165b86918d2514afaa9b8475a5566124fc",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/compact-05.txt",
+      "bytes": 23705,
+      "sha256": "f84b8bbcb37b55b8e2b680d50708e2227da50486ecc0049775897158f4d4cbf0",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/compact-06.txt",
+      "bytes": 23562,
+      "sha256": "6244b697492cad88398bad37d2af435102140b505c0e0fbf1110ad33e601df6f",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/compact-07.txt",
+      "bytes": 23584,
+      "sha256": "d3d3488bb9f733a598fe37595964ce7a1a359ec374d1febea3d1be6719fe67ec",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/compact-08.txt",
+      "bytes": 23680,
+      "sha256": "1517652ab2ffb4c5e5e6eadead3137524c7f169960572ad103ba5869ad222c75",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/compact-09.txt",
+      "bytes": 23817,
+      "sha256": "cd45615a5173ca5d30e91fcfc1ec133274f272fb6dc86a3f2fbfdbf58ffcf8dc",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/compact-10.txt",
+      "bytes": 23635,
+      "sha256": "05c9b7881594e4538b42655e1f94c1df848b469faac9401c531487fead09b931",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/compact-11.txt",
+      "bytes": 23792,
+      "sha256": "41c573d5ee41793d9979629c952ba4375bfac302f3e50cb36e5c7bb4df3d5b2b",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/compact-12.txt",
+      "bytes": 23915,
+      "sha256": "5010f63039eda8264b5dd0c9283d2c505b4a7ac0accfe7d94b5b226c427a779b",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/compact-13.txt",
+      "bytes": 1767,
+      "sha256": "a2dc5825ce5683fc3ff957e29d562740a40b40e23dabd81dadd8ed467bbd168c",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/direction-joining.json",
+      "bytes": 5504417,
+      "sha256": "0b5c28707533332c76aa8fd1833023e7115d843a77f07c14c2595c7c1792ab8a",
+      "disposition": "RETAINED_EXACT",
+      "retained_path": "evidence/statistical-work/direction-joining.json.gz"
+    },
+    {
+      "origin": "statistical-work/genealogy.txt",
+      "bytes": 13219,
+      "sha256": "c58f4a64aa35718d3fba0ee548b7ad2509bb38b00470cfa841f4be0499fa2aa4",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/properties-01-10.txt",
+      "bytes": 29922,
+      "sha256": "16f65c7541ed0695aa6572b8b0fa9345f1ed89f571d77465a56c23b9f0d6b01b",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/properties-11-20.txt",
+      "bytes": 28611,
+      "sha256": "046ba2de018795edc9f986f26f1354eec08d1006ae6e4c72fb1df2a265ab43a0",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/properties-21-30.txt",
+      "bytes": 28593,
+      "sha256": "243e375489190e1ac3383d92be73104cb7537493e9386e9e227a46c8c276a7e1",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/properties-31-40.txt",
+      "bytes": 30055,
+      "sha256": "1e1bc472cc4fc51981660438b2183fa7b37e265670e3fd286e318ac48dc15526",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/properties-41-50.txt",
+      "bytes": 30906,
+      "sha256": "fa065d40ce300820ccdb6823098b77b757e78877b44912a0f94f0f33b5fccb0d",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/properties-51-60.txt",
+      "bytes": 31294,
+      "sha256": "6b36acf8696272fbac4b2283319429405eeaed16880fc501086083ffaf5ca70a",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/properties-61-65.txt",
+      "bytes": 14330,
+      "sha256": "e78fc386e076b135dff375fcf0b4cd686c62aa468e98bcfe3eda1afc68140ee6",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/receivers-001-040.txt",
+      "bytes": 20415,
+      "sha256": "3a9c89f66c50e2ffa176fd1fe05ccdeaef37b06041e9c66dd03b17a20a08e116",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/receivers-041-080.txt",
+      "bytes": 22780,
+      "sha256": "8e4b0a096e9d4623d4e7c5e7fdd22e31f37868c31b2bb5d99e0fad509eaa54ee",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/receivers-081-120.txt",
+      "bytes": 27444,
+      "sha256": "e16bca8452a6e9fc0645c6964444d6b98e8720d6fd5021d919b685e35c06585b",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/receivers-121-131.txt",
+      "bytes": 7324,
+      "sha256": "5a557558b1345c8f7e92b8704dcf75c6af7381ca8ca9c4e055821b0b535e438e",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/rule-prose-01.txt",
+      "bytes": 28181,
+      "sha256": "a84945fc9c5d353d1a6daa10a4a1ee41f362b620072a53cd3341bf6cdd21f96f",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/rule-prose-02.txt",
+      "bytes": 28141,
+      "sha256": "bd82c65c6d37bd44cc029593ea138875a1f9a724642d1cdda9a170060e1c863f",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/rule-prose-03.txt",
+      "bytes": 27992,
+      "sha256": "ad8606510b26fc85f2314d73c5d7cc9362ac2547806f3d5bf3ce4f97e8573781",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/rule-prose-04.txt",
+      "bytes": 27958,
+      "sha256": "74fefb2b01b3c9bc6cb5d68c3e6b1017986d3c439c6ae2c2e50d0e2471e54067",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/rule-prose-05.txt",
+      "bytes": 28046,
+      "sha256": "c49dbbd0585da74fd3fde4cc0828ee788bbfc9a0ae88b354b1b0edf4583c73f4",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/rule-prose-06.txt",
+      "bytes": 28120,
+      "sha256": "650d3920b421e0a056b7f25dac62c322d4f9d66094d379bdad535d7a6a6f38e9",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/rule-prose-07.txt",
+      "bytes": 13921,
+      "sha256": "fcb3f742ab8bb090eb3a62da68d6fceb7b5f741ebf1e2d491f27f525b1faddfd",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/rule-top-read-mask.json",
+      "bytes": 269246,
+      "sha256": "ce0a72ed924c6bdf0c56c8178ccea22558957c571addd61b8d98700e3cf41d6f",
+      "disposition": "RETAINED_EXACT",
+      "retained_path": "evidence/statistical-work/rule-top-read-mask.json.gz"
+    },
+    {
+      "origin": "statistical-work/rules-001-040.txt",
+      "bytes": 69338,
+      "sha256": "626f53476a090c86a97fac98300f43510e026a8fc4663e54879cf44f8f7e8b1d",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/rules-041-080.txt",
+      "bytes": 90372,
+      "sha256": "77b17f1da25d3f1f478160661b49f360ff99da54fa720b2d93d938bfb783920d",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/rules-081-120.txt",
+      "bytes": 100123,
+      "sha256": "05cba1d7d6128ee21ddb6bb29fca1ef93c12c077b205fe2b95e8541c1b172630",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/rules-121-160.txt",
+      "bytes": 100546,
+      "sha256": "8f9ed7d8da6a1b26d500a7429c125dc48ec6b926141da28dcb84b049fe0832e6",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/selected-scientific-records.json",
+      "bytes": 9968885,
+      "sha256": "a058859aeb9c59c938281a666c90e467af77ea2a83faa3cdc2227bc3501501a7",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/semantic_counter_control-expanded.json",
+      "bytes": 11332,
+      "sha256": "b05e681dc97af99ca01b69e804fbd8810d90ad31ce436f222542d957ff44b28e",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/statistical-citations-expanded.json",
+      "bytes": 362687,
+      "sha256": "681adcb209905fdfefcefffb4b8375b073219b8b8ba4f793a66e56b120caf617",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/supplementary-01.txt",
+      "bytes": 23602,
+      "sha256": "e49c59ac8f1837a98a8bb86195c6d4290a63f51da22ce3cf4cd021826f086e7b",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/supplementary-02.txt",
+      "bytes": 23562,
+      "sha256": "f8b1e89948c183a9f4767672a066e073d03701fb2fc63540e5b032b91cb3bb79",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/supplementary-03.txt",
+      "bytes": 23429,
+      "sha256": "e5cd1624b26759306e55b50b44aaf1ddcb1e93ea33d914403779b30c9fa2bc8d",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/supplementary-04.txt",
+      "bytes": 23438,
+      "sha256": "b9334727c205175b586f3eafa0bee37d4496ba65ca6529bc384cf9fa990e1d9a",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/supplementary-05.txt",
+      "bytes": 23433,
+      "sha256": "491b1bc2984bd90cba2e6e38c5e2b9a2a238ad94eb7698f98f16f4c54df6c649",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/supplementary-06.txt",
+      "bytes": 23579,
+      "sha256": "d1b12bcda29a615ec19d8b0b59e29e35df1ec86ec691d6951f80457fd4b26603",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/supplementary-07.txt",
+      "bytes": 23545,
+      "sha256": "1e511c178adf8655454177b54cbf8884f0f3961def8e864581b9fbaf4195cea9",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/supplementary-08.txt",
+      "bytes": 23548,
+      "sha256": "ff0a3c847fa315ebb53c201ff0f70808a40bd5adda21b4fa6e2235df459fdb51",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/supplementary-09.txt",
+      "bytes": 23503,
+      "sha256": "38e91c3391bea3c3d21c68c45bed5875b2d74a13f01f6590e5d7fae3bf8c90b3",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/supplementary-10.txt",
+      "bytes": 23527,
+      "sha256": "e439c1241f2672c9a5d7975261cee5746253a0562f37c3f618538e1396353d8c",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/supplementary-11.txt",
+      "bytes": 23617,
+      "sha256": "92e608a0ddee07e8f7976be1b8a0df66f00739a2d6ac52a57ce657c09285b66c",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/supplementary-12.txt",
+      "bytes": 23580,
+      "sha256": "2cbe135865bc019658758a80e13bb84bd2ad1db30f185cbd8634819328d93fe0",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/supplementary-13.txt",
+      "bytes": 23556,
+      "sha256": "04b157c76fbe796a34c6d62fbbf7badf4dc5a473ce71300b3c7c6d31dfbf7290",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/supplementary-14.txt",
+      "bytes": 23411,
+      "sha256": "033abdf502b3d54cd22de0ad25161e000b69f289197ce2a7efc05f5ecae6053f",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/supplementary-15.txt",
+      "bytes": 23568,
+      "sha256": "9861aa13a840da4d628814e5986f18a4600fe8f27eac9bd30a877ff086226cd5",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/supplementary-16.txt",
+      "bytes": 23625,
+      "sha256": "a703660717e25b4ece1e9b7f42bde5d4a21a6d158a1ab4b5665fe161f8043006",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/supplementary-17.txt",
+      "bytes": 23668,
+      "sha256": "55f1f7cd3fca7514d7412b183eb2d1c58ab5af3f77cb8720740ebe93783a5d4f",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/supplementary-18.txt",
+      "bytes": 23574,
+      "sha256": "36ac02b1a26f7ca216f80b70d465f952432d70a2eeef35976a50f1e9cc5c9d1c",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/supplementary-19.txt",
+      "bytes": 23604,
+      "sha256": "638a73b127484f31a0d3ed4f68487acb611ed906308eada578f1238521f6c286",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/supplementary-20.txt",
+      "bytes": 23611,
+      "sha256": "31136e6f4d1c59d204f181636b65c16dcb3283be74040c435ddb7fdb9b415438",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/supplementary-21.txt",
+      "bytes": 23788,
+      "sha256": "2992e3259a545f57ef352c80b885aaa8d6c0f8197ee24e6e39174824201f692b",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/supplementary-22.txt",
+      "bytes": 23756,
+      "sha256": "e808e9b193c42649cc784cd297737ae93338173483ccd67be8328120ba2aa168",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/supplementary-23.txt",
+      "bytes": 3985,
+      "sha256": "ad704dbcd650cdfacdccfe0dd0124565cd7c690f507b7ef9e938132112e4ffeb",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/supplementary-read-mask.json",
+      "bytes": 7452697,
+      "sha256": "d3bbb5272b815c63fafb09a1689509a9d0ceefbc877eede1be1c3efcd0b8370e",
+      "disposition": "RETAINED_EXACT",
+      "retained_path": "evidence/statistical-work/supplementary-read-mask.json.gz"
+    },
+    {
+      "origin": "statistical-work/unique-scientific-prose.json",
+      "bytes": 3420806,
+      "sha256": "6d8f422b53f58049f8762e92f7518b07e567b763ce41e711566b2071ef6ef8de",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "statistical-work/unique-scientific-sentences.json",
+      "bytes": 920939,
+      "sha256": "e9937001c4e98e1cae082fb61922dc4fd62abb70473dd423fff0e0119b6b61d0",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "safety-final/SAFETY_RECEIVING_REPORT.md",
+      "bytes": 11592,
+      "sha256": "a320ff8314d98c81e06b537b910f2229a7ac2ac8f1225efd8074db1b4cdebe5f",
+      "disposition": "RETAINED_EXACT",
+      "retained_path": "reports/safety.md"
+    },
+    {
+      "origin": "safety-final/acceptance-clauses.json",
+      "bytes": 6003,
+      "sha256": "3b126f00188437d61ea76b510b58ed79810adee47ca6d07c5acbf7ec23b895a7",
+      "disposition": "RETAINED_EXACT",
+      "retained_path": "evidence/safety-final/acceptance-clauses.json"
+    },
+    {
+      "origin": "safety-final/architecture-read-mask.json",
+      "bytes": 6492,
+      "sha256": "1f68d6e54331586eb6143ec29bfcddcf5cf1f5645f99d62f6c5f471fa3a47ccd",
+      "disposition": "RETAINED_EXACT",
+      "retained_path": "evidence/safety-final/architecture-read-mask.json"
+    },
+    {
+      "origin": "safety-final/architecture-receiving.md",
+      "bytes": 11172,
+      "sha256": "0d4fe44209fc1a2e9d852a622c42dbfb03d09aeb21d8e3c4f5ac9f66217491a4",
+      "disposition": "RETAINED_EXACT",
+      "retained_path": "reports/architecture.md"
+    },
+    {
+      "origin": "safety-final/common-exclusion-audit.json",
+      "bytes": 366156,
+      "sha256": "33de7dc5e5f3d1dac68c9589c88ea5d927a7f1a7de809e0b4293253f6d159522",
+      "disposition": "RETAINED_EXACT",
+      "retained_path": "evidence/safety-final/common-exclusion-audit.json.gz"
+    },
+    {
+      "origin": "safety-final/common-exclusions-01.txt",
+      "bytes": 17994,
+      "sha256": "779181d1793d20e2b3a46c60812b63a140d5db12c6040671121bd9a0dd49a5c1",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "safety-final/common-exclusions-02.txt",
+      "bytes": 10561,
+      "sha256": "2bb8bf11b98807bfa6b541ff0a879e9fae53c2233a7392e0c1ea27bca789150c",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "safety-final/common-synthesis-read-mask.json",
+      "bytes": 15857,
+      "sha256": "b5a446a791aa3d1b2a80ee5090371a1d16f2c040922a7e56356d495f4862a2fd",
+      "disposition": "RETAINED_EXACT",
+      "retained_path": "evidence/safety-final/common-synthesis-read-mask.json"
+    },
+    {
+      "origin": "safety-final/common-synthesis-receiving.md",
+      "bytes": 18894,
+      "sha256": "40670897052a35a2ffb92e1378da8fc1a961d1fb8bff1a4642793756de796222",
+      "disposition": "RETAINED_EXACT",
+      "retained_path": "reports/common-synthesis.md"
+    },
+    {
+      "origin": "safety-final/direction-census.json",
+      "bytes": 2034369,
+      "sha256": "b9ac0cdb30d75571fdec105fefca625aa832a84ada664a9e4e641b695a109da6",
+      "disposition": "RETAINED_EXACT",
+      "retained_path": "evidence/safety-final/direction-census.json.gz"
+    },
+    {
+      "origin": "safety-final/native-owner-issues/81-body.md",
+      "bytes": 32154,
+      "sha256": "fd1964a8e1555dec3c2f2151db5841207a445cd3c1a23aa10420edf173447460",
+      "disposition": "RETAINED_EXACT",
+      "retained_path": "evidence/native-owner-issues/81-body.md"
+    },
+    {
+      "origin": "safety-final/native-owner-issues/81-metadata.json",
+      "bytes": 2831,
+      "sha256": "b0de106e649f7db7290e095a7b3adfbb6a76ce75484439947ff3ee578f231467",
+      "disposition": "RETAINED_EXACT",
+      "retained_path": "evidence/native-owner-issues/81-metadata.json"
+    },
+    {
+      "origin": "safety-final/native-owner-issues/81-read-01.txt",
+      "bytes": 16165,
+      "sha256": "361603a44714599aa52f9eabe19effde79ee7372b3bcb651bb08c91724866087",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "safety-final/native-owner-issues/81-read-02.txt",
+      "bytes": 15989,
+      "sha256": "264beb2f9a52f8dac4497cc94f3b0413c47e5a0f3220e5d17a637464cee1da84",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "safety-final/native-owner-issues/84-body.md",
+      "bytes": 30105,
+      "sha256": "b04651fca68538486298c93df24205947de014f9926ed4bd8d06386c747708c3",
+      "disposition": "RETAINED_EXACT",
+      "retained_path": "evidence/native-owner-issues/84-body.md"
+    },
+    {
+      "origin": "safety-final/native-owner-issues/84-metadata.json",
+      "bytes": 2835,
+      "sha256": "37ae29480850ed1fccd109e1a68cfac91abbacf1033d964c546ef1a0080356b9",
+      "disposition": "RETAINED_EXACT",
+      "retained_path": "evidence/native-owner-issues/84-metadata.json"
+    },
+    {
+      "origin": "safety-final/native-owner-issues/84-read-01.txt",
+      "bytes": 16114,
+      "sha256": "98bd11515483faf66e2eb8346c08cd48aac8f04daa809605abd1ca94fb01da12",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "safety-final/native-owner-issues/84-read-02.txt",
+      "bytes": 13991,
+      "sha256": "046d7a1304adc558e2b0b7d64d46d70e7f99bdf493f7fa28c3b409acc09252d0",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "safety-final/native-owner-issues/91-body.md",
+      "bytes": 30014,
+      "sha256": "311a77c17e8274b3c998ce2cfde76cbb039300a4f0f0edb28c9baec60d76679b",
+      "disposition": "RETAINED_EXACT",
+      "retained_path": "evidence/native-owner-issues/91-body.md"
+    },
+    {
+      "origin": "safety-final/native-owner-issues/91-metadata.json",
+      "bytes": 2812,
+      "sha256": "0856083b434def3a915550e51f8b1cfb5eb071a7f4bd32182c641d8e80fcc449",
+      "disposition": "RETAINED_EXACT",
+      "retained_path": "evidence/native-owner-issues/91-metadata.json"
+    },
+    {
+      "origin": "safety-final/native-owner-issues/91-read-01.txt",
+      "bytes": 16155,
+      "sha256": "405b86446672717b8b9711a6c61873861e0c6edbe87102742b6d8059c62ed0b7",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "safety-final/native-owner-issues/91-read-02.txt",
+      "bytes": 13859,
+      "sha256": "879f68d0dcea411942243b58814881f72f3fec4ee932e1313b41aacbb2311bb1",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "safety-final/native-owner-issues/98-body.md",
+      "bytes": 37171,
+      "sha256": "0e49de93e893c96325b222d41b77764ac6cc19795193cdf0bd1363e6a68423fc",
+      "disposition": "RETAINED_EXACT",
+      "retained_path": "evidence/native-owner-issues/98-body.md"
+    },
+    {
+      "origin": "safety-final/native-owner-issues/98-metadata.json",
+      "bytes": 3138,
+      "sha256": "84f7218e3cb27575b763988b8625b7c4538caa1ac0a1e7fe7d38db06accdc869",
+      "disposition": "RETAINED_EXACT",
+      "retained_path": "evidence/native-owner-issues/98-metadata.json"
+    },
+    {
+      "origin": "safety-final/native-owner-issues/98-read-01.txt",
+      "bytes": 16104,
+      "sha256": "2457fc7391db2d1965b69a892aa20852f5b6e5cf6d44124083d580078c318485",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "safety-final/native-owner-issues/98-read-02.txt",
+      "bytes": 16108,
+      "sha256": "045874fcfbee72648802d04ace651ba83bea4446e7614e3713f3fe78b611d71f",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "safety-final/native-owner-issues/98-read-03.txt",
+      "bytes": 4959,
+      "sha256": "fee68452cedfdf14fd30c421499bf5a9f34279ca2d97523933c9aa0a69198b4e",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "safety-final/native-owner-issues/receipt-index.json",
+      "bytes": 13724,
+      "sha256": "ae7f25c03553b85eb6d488533750baf125bb02900f18eb10e49e98e1adca8815",
+      "disposition": "RETAINED_EXACT",
+      "retained_path": "evidence/native-owner-issues/receipt-index.json"
+    },
+    {
+      "origin": "safety-final/native-owner-issues.md",
+      "bytes": 8573,
+      "sha256": "c8f74261f7e9d5248c735d3ad72ab85884c5caeda54f26f9240d8871f01e5e18",
+      "disposition": "RETAINED_EXACT",
+      "retained_path": "reports/native-owner-issues.md"
+    },
+    {
+      "origin": "safety-final/property-dispositions.json",
+      "bytes": 71219,
+      "sha256": "1e1b072745abeba084477a63ec7805e8e5fa0adadb2331975fa8a577b899f4ae",
+      "disposition": "RETAINED_EXACT",
+      "retained_path": "properties/safety.json"
+    },
+    {
+      "origin": "safety-final/read-mask.json",
+      "bytes": 13545,
+      "sha256": "be5b93c5a5f56182ce89ae77748cdee900471da567d7920b7e98c8aff72cbbc6",
+      "disposition": "RETAINED_EXACT",
+      "retained_path": "evidence/safety-final/read-mask.json"
+    },
+    {
+      "origin": "safety-final/safety-genealogy-reading.json",
+      "bytes": 19602,
+      "sha256": "ec95a09883eccd9314e85116fbef4658256c62db509ea378e0bbe237f588d01a",
+      "disposition": "RETAINED_EXACT",
+      "retained_path": "evidence/safety-final/safety-genealogy-reading.json"
+    },
+    {
+      "origin": "safety-final/shared-dispositions.json",
+      "bytes": 15370,
+      "sha256": "0ed9b8a9365c06301e75b59542a457591461c8489924fc283b9447ca3dce1892",
+      "disposition": "RETAINED_EXACT",
+      "retained_path": "evidence/safety-final/shared-dispositions.json"
+    },
+    {
+      "origin": "safety-final/shared-source-identities.json",
+      "bytes": 5462,
+      "sha256": "400955fb25d8ab0b7e88c5644cc92ee4bb5f8e4c7ad2303b894da1be27693ef5",
+      "disposition": "RETAINED_EXACT",
+      "retained_path": "evidence/safety-final/shared-source-identities.json"
+    },
+    {
+      "origin": "safety-work/additional-values.json",
+      "bytes": 29775,
+      "sha256": "574710d3621e0d9a4370d56ad0b7d789006f7d514a8628def0f253436732335e",
+      "disposition": "RETAINED_EXACT",
+      "retained_path": "evidence/safety-work/additional-values.json"
+    },
+    {
+      "origin": "safety-work/citation-values.json",
+      "bytes": 331554,
+      "sha256": "c96d05457d0b5f8639f095fb0bca55506deadcd48db1d7618e7b63dfc5159e42",
+      "disposition": "RETAINED_EXACT",
+      "retained_path": "evidence/safety-work/citation-values.json.gz"
+    },
+    {
+      "origin": "safety-work/directions.json",
+      "bytes": 3421044,
+      "sha256": "7046b92b34702d3745093c60acef3194604938ec39c7fbc055740cf4535ff0c1",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "safety-work/operative-sentences.json",
+      "bytes": 560645,
+      "sha256": "43b1a8796a3ec6906518692374136b3e43c3c296bc095f1ea7e08396579264f6",
+      "disposition": "RETAINED_EXACT",
+      "retained_path": "evidence/safety-work/operative-sentences.json.gz"
+    },
+    {
+      "origin": "safety-work/operative-values.json",
+      "bytes": 1917138,
+      "sha256": "f9dfdc7b63ec33306a2d1f9d85b7660fc43328c204347dc8eca0cb6e0cba60e3",
+      "disposition": "RETAINED_EXACT",
+      "retained_path": "evidence/safety-work/operative-values.json.gz"
+    },
+    {
+      "origin": "safety-work/owned-selected.json",
+      "bytes": 5988045,
+      "sha256": "b9623d7db22318aee025b921b79136887f8ae224b9bc49d9c56d6311b0a73d42",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "safety-work/r12-extra-values.json",
+      "bytes": 19818,
+      "sha256": "a097fe618b189d2a4c81949ba4b1d07157dfe00fb2859bb2d6edde14aafe8107",
+      "disposition": "RETAINED_EXACT",
+      "retained_path": "evidence/safety-work/r12-extra-values.json"
+    },
+    {
+      "origin": "safety-work/selected.json",
+      "bytes": 6257315,
+      "sha256": "af9f0f7e9d10dda748cd744af92d99fed712849b860426f2e16f69f3d6153fb2",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "safety-work/semantic-values.json",
+      "bytes": 2086908,
+      "sha256": "54572a7582d11aac15b55b3e9eaa064450700c8774fbc016b924f9f14ace06db",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "safety-work/sentences.json",
+      "bytes": 629513,
+      "sha256": "3b7f2f754cd850277b04b0341fa53f5012605adfd045bbb23b78b3ccce885993",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "safety-work/shared-current-new-sentences.json",
+      "bytes": 600540,
+      "sha256": "e533ca9085ae2ad2bc20e008982b5ec834fd312b3b6a955ad556de1b84302bbf",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "safety-work/shared-current-prose.json",
+      "bytes": 451026,
+      "sha256": "89f93cee1b2490781fe9e9cea55acd19e13f989e111b30828ae3a57feaa3612b",
+      "disposition": "RETAINED_EXACT",
+      "retained_path": "evidence/safety-work/shared-current-prose.json.gz"
+    },
+    {
+      "origin": "safety-work/shared-current-read-mask.json",
+      "bytes": 8342,
+      "sha256": "37f5a6103a2b65464652471688bbe3b390ac3264a78667b162b21d1c757a787b",
+      "disposition": "RETAINED_EXACT",
+      "retained_path": "evidence/safety-work/shared-current-read-mask.json"
+    },
+    {
+      "origin": "safety-work/shared-current-sentences.json",
+      "bytes": 648122,
+      "sha256": "55079f5c8a189e527f0f5ac520e65b5b03e150beac248256aa200b6646eb6709",
+      "disposition": "RETAINED_EXACT",
+      "retained_path": "evidence/safety-work/shared-current-sentences.json.gz"
+    },
+    {
+      "origin": "safety-work/shared-extra-records.json",
+      "bytes": 692417,
+      "sha256": "cae635f471bee928816327ecdeaaac4005fe832b4e7b28dcae80fce12e5a04cd",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "safety-work/shared-extra-values.json",
+      "bytes": 1080809,
+      "sha256": "3ebd84c4b54a72dcc8cca86fb8d618ddc6af7770bf17cf273df087fa4ddafd39",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "safety-work/short-operative-values.json",
+      "bytes": 2699239,
+      "sha256": "2f2032615bca961221597f41745c62d56639d6d1ae1e6a8778434920efce68b7",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "safety-work/short-semantic-values.json",
+      "bytes": 2902322,
+      "sha256": "825ead73ea0969d332f30e2fed3846ef7e1dc28a105ef65420095384d4957eff",
+      "disposition": "RETAINED_EXACT",
+      "retained_path": "evidence/safety-work/short-semantic-values.json.gz"
+    },
+    {
+      "origin": "safety-work/short-values.json",
+      "bytes": 3405955,
+      "sha256": "c9d312f21f4899e3cd3ee9ff8a65c15c54ed354a46e375e479de9a0523e810cb",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "safety-work/uncovered-values.json",
+      "bytes": 6805398,
+      "sha256": "289e6f6757cc0c8e147665c250fc5e179e427c710a319a36724e53055421ded2",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "shared-work/accepted_adversarial_evidence-01.txt",
+      "bytes": 20469,
+      "sha256": "81671def648392c4fe4a9c8338d48ac80b8b2521f2e47c5356a86b5e5ffa8483",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "shared-work/accepted_adversarial_evidence-02.txt",
+      "bytes": 16052,
+      "sha256": "7a7c99c7868ba0ae778ec00d943952f9196063d5efb6538459dc7cb2844858bc",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "shared-work/accepted_adversarial_evidence-mask.json",
+      "bytes": 90838,
+      "sha256": "4e1e51b2172b1a6d34ce737bc02b35119a04b22038a0ac694e8ec5ba2c5772b0",
+      "disposition": "RETAINED_EXACT",
+      "retained_path": "evidence/shared/accepted_adversarial_evidence-mask.json"
+    },
+    {
+      "origin": "shared-work/accepted_review_exposure-01.txt",
+      "bytes": 6546,
+      "sha256": "4403b6c0dece5bd4694fc64a9fe5d13722d829d6a8c0dab53e867edfa5bc2fc7",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "shared-work/accepted_review_exposure-mask.json",
+      "bytes": 10395,
+      "sha256": "59aba28ac928344061056c4cd9b53e08e000e7a0b8c7c6e52333233369e7cb2c",
+      "disposition": "RETAINED_EXACT",
+      "retained_path": "evidence/shared/accepted_review_exposure-mask.json"
+    },
+    {
+      "origin": "shared-work/accepted_review_findings-01.txt",
+      "bytes": 8910,
+      "sha256": "b6efee36887826754b8bae9f67b3a6ec7f1998881ec5e83f9b2f0cc2c256ab77",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "shared-work/accepted_review_findings-mask.json",
+      "bytes": 15591,
+      "sha256": "6ea90074563bdcd01eb2255ad22ef240411f4b842a2624a1d9cb2da47a5c4094",
+      "disposition": "RETAINED_EXACT",
+      "retained_path": "evidence/shared/accepted_review_findings-mask.json"
+    },
+    {
+      "origin": "shared-work/accepted_review_read_mask-01.txt",
+      "bytes": 20482,
+      "sha256": "cdc4a0d052e2874c1180aea74f4d46c68481d25672bb2e1f6dad267a2340c33c",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "shared-work/accepted_review_read_mask-02.txt",
+      "bytes": 20422,
+      "sha256": "dceb2be954492d029c78cb19279370c6103aef8f57aa15029fa00e69da3c3686",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "shared-work/accepted_review_read_mask-03.txt",
+      "bytes": 4822,
+      "sha256": "dd1d5e2fce079f724a517c17dc6a0a517808edbedae16cffea5899c599ffd7bc",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "shared-work/accepted_review_read_mask-mask.json",
+      "bytes": 213349,
+      "sha256": "95c59e8a3464b29d7e524e445f337f0217b2b6e8cff886b045afa98fb263a2ba",
+      "disposition": "RETAINED_EXACT",
+      "retained_path": "evidence/shared/accepted_review_read_mask-mask.json.gz"
+    },
+    {
+      "origin": "shared-work/author_case_check-01.txt",
+      "bytes": 20436,
+      "sha256": "b03108dd8a04ec71cb633d4067d4eb884e47ec0a61e1288103c6cf63a84a93b3",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "shared-work/author_case_check-02.txt",
+      "bytes": 20484,
+      "sha256": "a24d346daeba7dffbfb63c037d0d74ed98000b3dfd6aff59b22f2610a27fc98c",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "shared-work/author_case_check-03.txt",
+      "bytes": 18865,
+      "sha256": "61669fa6119412eb114094d92b96b3378e5a4ea6931f3574ee7331d7588f3f53",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "shared-work/author_case_check-mask.json",
+      "bytes": 167329,
+      "sha256": "3f43b20fda2b455df25bbda2e8f281b5c31b924b97e850dc2287fb7667a36630",
+      "disposition": "RETAINED_EXACT",
+      "retained_path": "evidence/shared/author_case_check-mask.json.gz"
+    },
+    {
+      "origin": "shared-work/author_constructed_case-01.txt",
+      "bytes": 20360,
+      "sha256": "182b437ef14fa348f1b836a327d2534ee5d08ec3e7067253f9e0d87a523a4653",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "shared-work/author_constructed_case-02.txt",
+      "bytes": 20387,
+      "sha256": "dd40992461b9e59c70e589fc860ad9caae04d70324c3bdf18c3218a2acc2af31",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "shared-work/author_constructed_case-03.txt",
+      "bytes": 20487,
+      "sha256": "793fb6676907052b7bcfac9fb052ccf7450473653a47984dae59f8cf70c061cc",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "shared-work/author_constructed_case-04.txt",
+      "bytes": 20280,
+      "sha256": "e61963d642fff08746913db107ec39f770d8847f3ad90131ccf1312e30d937ad",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "shared-work/author_constructed_case-05.txt",
+      "bytes": 20478,
+      "sha256": "95d52f559fe41524d65c09dfe57cced911011c9a4fcf6877b7d030bdd2fc180b",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "shared-work/author_constructed_case-06.txt",
+      "bytes": 20528,
+      "sha256": "6b50b94cb181a1765f0ce5e81db678d7f1f390f824a615f9957c1bf174e210cd",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "shared-work/author_constructed_case-07.txt",
+      "bytes": 20481,
+      "sha256": "abc9dd9335ccc0600ad7803225fb3e26266d41e933cc927f4f61f25dab706241",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "shared-work/author_constructed_case-08.txt",
+      "bytes": 20345,
+      "sha256": "7ee838cbe1fe88a2f45fb50ca165d568c294e9367ef0099ca4c707fbea66606b",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "shared-work/author_constructed_case-09.txt",
+      "bytes": 2939,
+      "sha256": "0c182b21403387c882cf4df0a6c9131a3c1e3d866d70d619b849eb8d3cd45800",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "shared-work/author_constructed_case-mask.json",
+      "bytes": 422756,
+      "sha256": "41b4a1cdb5575a42b7198c1695b564a7ebf21ecfa81c6e2a17f3bf5da002c504",
+      "disposition": "RETAINED_EXACT",
+      "retained_path": "evidence/shared/author_constructed_case-mask.json.gz"
+    },
+    {
+      "origin": "shared-work/author_self_critique-01.txt",
+      "bytes": 2480,
+      "sha256": "b517effaf950c7d64a1a483bae81a3ecf63065abe160d03171035c2d27f2a9dd",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "shared-work/author_self_critique-mask.json",
+      "bytes": 6317,
+      "sha256": "31f19960429d27cc5509ef26ff82d325179e1bf8e3ef8d20f806322741f14210",
+      "disposition": "RETAINED_EXACT",
+      "retained_path": "evidence/shared/author_self_critique-mask.json"
+    },
+    {
+      "origin": "shared-work/criticism_and_response-01.txt",
+      "bytes": 19907,
+      "sha256": "d4575f283b7afbcb96f090301e3de4f083e559077b0a398bad29d3eac9b7ed95",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "shared-work/criticism_and_response-02.txt",
+      "bytes": 19994,
+      "sha256": "75cc91a1267f009cba4cdb901cd968deba1a6d7aaf57883f85b2f456d263cac9",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "shared-work/criticism_and_response-03.txt",
+      "bytes": 20469,
+      "sha256": "9bf62bb4a13d6ef658b34282dbc2f01edba9a0820f9bc32d1f56dfc2ac7d9211",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "shared-work/criticism_and_response-04.txt",
+      "bytes": 20347,
+      "sha256": "8db34983399e0b5bb82e5728067d8438c71d2bf40cf5cd94f4a2aaa1e5e1be25",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "shared-work/criticism_and_response-05.txt",
+      "bytes": 13215,
+      "sha256": "0ceceb5cf0ceeed6c02b53a8c3e32bed8d628f4620b5c1b377f9892e51518a73",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "shared-work/criticism_and_response-mask.json",
+      "bytes": 130673,
+      "sha256": "6a3d927ded2ee8dbd65745fde7a5339cd4680dee10cfeb00c475d11d1bf1e199",
+      "disposition": "RETAINED_EXACT",
+      "retained_path": "evidence/shared/criticism_and_response-mask.json.gz"
+    },
+    {
+      "origin": "shared-work/open_question-01.txt",
+      "bytes": 19502,
+      "sha256": "1dc8198b6a456fcec84f84b4d6af646d1b22c3720eafdd15d9db47a9bb9dc070",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "shared-work/open_question-mask.json",
+      "bytes": 44607,
+      "sha256": "f1168c9dc2160e054cfc5f9f3af5139893b5efc6dd196bc2d2a010eaa1e67f92",
+      "disposition": "RETAINED_EXACT",
+      "retained_path": "evidence/shared/open_question-mask.json"
+    },
+    {
+      "origin": "shared-work/prior_review_receipt-01.txt",
+      "bytes": 20433,
+      "sha256": "7c8aaf8b45aee9de3906f543da3340aa5fdac24e7729955537427f7c92c736ad",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "shared-work/prior_review_receipt-02.txt",
+      "bytes": 20474,
+      "sha256": "1a866d68e961e0b30d85d5bb9cd1e521e3d9c5d2ab449e6f40fd6a2b9533dfca",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "shared-work/prior_review_receipt-03.txt",
+      "bytes": 20471,
+      "sha256": "d7f65243a92b5c0628c2cbb62308db85c27993fd8673b193426b37f8c4dbb3d7",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "shared-work/prior_review_receipt-04.txt",
+      "bytes": 20488,
+      "sha256": "af190d361b200f5989a7176dd9ac3d94c7c9d0455e9cbf255ea94736945e5b69",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "shared-work/prior_review_receipt-05.txt",
+      "bytes": 20367,
+      "sha256": "25cd66c0503b4f4be269825744ed1d87ad5e042d52c9f683c77360531b343436",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "shared-work/prior_review_receipt-06.txt",
+      "bytes": 12577,
+      "sha256": "56e4d7f17a8a8d93d4dd989647492e7e740b73b806e87dbf719035dbb52030c1",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "shared-work/prior_review_receipt-mask.json",
+      "bytes": 276255,
+      "sha256": "7491b499795c21593e13f45410d3809fc9c687b28c2e89b2fca596d9c58f6427",
+      "disposition": "RETAINED_EXACT",
+      "retained_path": "evidence/shared/prior_review_receipt-mask.json.gz"
+    },
+    {
+      "origin": "shared-work/scientific_claim-01.txt",
+      "bytes": 20412,
+      "sha256": "937df3757c3638810adbb531f0d686de7625db335db3d1c75deb8157a6444773",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "shared-work/scientific_claim-02.txt",
+      "bytes": 20490,
+      "sha256": "c8db5c00b5eec30221418b28dc962a1c98ebc3ebfe2999d035917e182b2ba93f",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "shared-work/scientific_claim-03.txt",
+      "bytes": 20436,
+      "sha256": "f20a650ac848b465da356b5e8c91945ab2702b3ec45a3b2196080003e4d7da67",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "shared-work/scientific_claim-04.txt",
+      "bytes": 20166,
+      "sha256": "ed9ec3773a7c089a5a014bd3d2cc3d12cd39e573bc54dc13ee85d523d2759dde",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "shared-work/scientific_claim-05.txt",
+      "bytes": 6549,
+      "sha256": "9aa4f0b43058b04f1f87895783248eee87866eed92a7d9070778860217d8aa12",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "shared-work/scientific_claim-mask.json",
+      "bytes": 151342,
+      "sha256": "c0c0747381bef2ba413a4d6e1ac7a806a575e937bfaecfb3e1119299f71f4aac",
+      "disposition": "RETAINED_EXACT",
+      "retained_path": "evidence/shared/scientific_claim-mask.json.gz"
+    },
+    {
+      "origin": "shared-work/scope_or_history_record-01.txt",
+      "bytes": 20328,
+      "sha256": "0d0e8f2db48187081a121bbb7f6673d03b5f20c01244a9f1f0419d38084e2928",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "shared-work/scope_or_history_record-02.txt",
+      "bytes": 20392,
+      "sha256": "19a0f89dfb1e13ac4c9b1a228dedad27307eebe9e40bf1aa2b31c79cd5663c77",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "shared-work/scope_or_history_record-03.txt",
+      "bytes": 20512,
+      "sha256": "573f7e5b6565243ea1456b0a0bcf3de19da8e447c922b6857c2f33a16cfaf609",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "shared-work/scope_or_history_record-04.txt",
+      "bytes": 13243,
+      "sha256": "153233b5cc0dbf7aa53d4624ec56bcd40b9278de87112c893e82c722be4cec83",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "shared-work/scope_or_history_record-mask.json",
+      "bytes": 131788,
+      "sha256": "51966dd40db2c6ff714b361445af1881691c4625f8467c8590c65043bfc81034",
+      "disposition": "RETAINED_EXACT",
+      "retained_path": "evidence/shared/scope_or_history_record-mask.json.gz"
+    },
+    {
+      "origin": "shared-work/semantic_group-01.txt",
+      "bytes": 20500,
+      "sha256": "aa6eadcd3822fd9325dfd740c79ab6d3043aeaeb2bdc90d231dd88b6961dace5",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "shared-work/semantic_group-02.txt",
+      "bytes": 18525,
+      "sha256": "f0e13b6848d3a73d21385c6f5115beef9c341de3c342830bb0184539a0579cd6",
+      "disposition": "NOT_COPIED_DUPLICATE_OR_INTERMEDIATE_PROJECTION",
+      "reason": "Canonical versioned scientific data and retained exact masks/path bindings or exact issue body preserve the applicable reconstruction; presence here grants no reading credit."
+    },
+    {
+      "origin": "shared-work/semantic_group-mask.json",
+      "bytes": 75860,
+      "sha256": "d2b9a5749e06d083c0cc86d34c2a2b36943de626458c8308bdfb5249bc706410",
+      "disposition": "RETAINED_EXACT",
+      "retained_path": "evidence/shared/semantic_group-mask.json"
+    },
+    {
+      "origin": "shared-work/build_reading.py",
+      "bytes": 2820,
+      "sha256": "1367215f1f66bc3fe7beda29a0a84904cfc0a18fa4e1d9db296dbd4cea4b37b0",
+      "disposition": "RETAINED_EXACT",
+      "retained_path": "evidence/shared/projection-builder.py.txt"
+    }
+  ]
+}

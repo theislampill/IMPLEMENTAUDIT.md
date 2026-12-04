@@ -1,0 +1,340 @@
+[
+  {
+    "unit_id": "CSS-L1",
+    "family": "CSS",
+    "kind": "lineage",
+    "scientific_qualification": "EXISTING_QUALIFICATION_RETAINED",
+    "frozen_subject": {
+      "bytes": 24939,
+      "sha256": "45802b8614ffea83bf28ab0f00dd660366fad1700d2bd819ac57a06c13e44695"
+    },
+    "qualification_receipt": {
+      "bytes": 7230,
+      "sha256": "c1883437f82cb756753390b451fb42903c4eabdc9f009eafda49d291775b032d"
+    },
+    "qualification_identity_kind": "CENTRAL_WRAPPER_WITH_EXPLICIT_NATIVE_BINDING",
+    "historical_final_review_positions": 2,
+    "recovered_original_final_review_receipts": 2,
+    "scientific_reviews": [
+      {
+        "role": "FIDELITY_COMPLETENESS",
+        "reported_disposition": "ACCEPTED_AT_DECLARED_SCOPE",
+        "receipt": {
+          "bytes": 7336,
+          "sha256": "ad3d6f997d31ea7ab67449506f18d3226e8fd1f9f3afeb3a13493d9b482c2e8c"
+        },
+        "availability": "EXACT_ORIGINAL_BYTES_RECOVERED"
+      },
+      {
+        "role": "ADVERSARIAL",
+        "reported_disposition": "ACCEPTED_AT_DECLARED_SCOPE",
+        "receipt": {
+          "bytes": 12107,
+          "sha256": "53e893238256c8447b9a5a5a87cb019119fc761980b832b577b425bf924de946"
+        },
+        "availability": "EXACT_ORIGINAL_BYTES_RECOVERED"
+      }
+    ],
+    "retained_scientific_limits": [
+      "Complete appropriate scientific assessment uses each reviewer’s documented prior full reading,exact unchanged carryforward and every affected r3 meaning; no fresh full-restart claim.",
+      "Original62property/90citation population preserved;63currentproperties98citationrecords.54author access groups are not54 independent studies; selected passages and identity checks are not full-paper reading.",
+      "S023 intended source identity remains unresolved and its proof role withheld. RestrictedR02identity access,unverifiedR04/R05quantities,and current normative-edition questions retain stated limits.",
+      "R12publisher selectedtext confirms Table4pp663–664; Results49/Discussion47 discrepancy remains unresolved. No reconciled overlapcount or fullpaper review claimed.",
+      "Executed historical commission binding remains unestablished; no original-commission failure attributed.",
+      "Constructed scenarios/timing cases and conditional configurations do not establish intervention efficacy, real operator parallelism, empirical bundle validation or fieldwide novelty.",
+      "Static HTML correspondence and links checked; no browser,accessibility,participant comprehension or operational validation claim.",
+      "All original,r1,r2,adverse/acceptedreview and sourceaccess histories remain immutable. No target defect,integration,GitHubwrite,publication or release follows."
+    ],
+    "new_scientific_qualification": false,
+    "native_implementation_credit": false,
+    "name": "Cognitive Systems Engineering",
+    "research_account": "families/css/current/CSS-L1.md",
+    "family_current_index": "families/css/current/README.md",
+    "portal_page_id": "research-lineage-cognitive-systems-engineering",
+    "portal_route": "research-engineering-lineage/cognitive-systems-engineering/",
+    "rough_responsibility_slot": "CSS-L1",
+    "disclosure_authority": "OWNER_AUTHORIZED_ORIGINAL_DERIVED_RESEARCH_2026-11-13",
+    "documentary_review_record": "PUBLICATION_REVIEW.json",
+    "retained_scientific_limits_scope": "Limits of the original unit qualification and its original review exposure; later documentary or publication effects are separately recorded.",
+    "retained_scientific_limits_disposition": "VERBATIM_SOURCE_LIMITS",
+    "retained_scientific_limits_source": {
+      "source_index_pointer": "/rows/12/retained_limitations",
+      "source_array_sha256": "1f9af59d74b6d2e83a4878af14c8b590bdaa711d3bdc209f17bffc1d5e69d634",
+      "entry_count": 8,
+      "source_kind": "Original scientific qualification/receiving limitations; no later publication or native authority inferred."
+    }
+  },
+  {
+    "unit_id": "CSS-L2",
+    "family": "CSS",
+    "kind": "lineage",
+    "scientific_qualification": "EXISTING_QUALIFICATION_RETAINED",
+    "frozen_subject": {
+      "bytes": 21382,
+      "sha256": "4596e030b9a33cd5a8669d19caa07388c2f9a7cb0e02a1505d382cd178419042"
+    },
+    "qualification_receipt": {
+      "bytes": 9700,
+      "sha256": "b2f53e0600422d75d13cffaab3d9193d12456fc38a5c087c6d596debe680cbbb"
+    },
+    "qualification_identity_kind": "CENTRAL_WRAPPER_WITH_EXPLICIT_NATIVE_BINDING",
+    "historical_final_review_positions": 2,
+    "recovered_original_final_review_receipts": 2,
+    "scientific_reviews": [
+      {
+        "role": "FIDELITY_COMPLETENESS",
+        "reported_disposition": "ACCEPTED_AT_DECLARED_SCOPE",
+        "receipt": {
+          "bytes": 15501,
+          "sha256": "d3e899f8973a44758a00dea40822a3cfaf1a6738cfe7fc6fe56d42c636d609e7"
+        },
+        "availability": "EXACT_ORIGINAL_BYTES_RECOVERED"
+      },
+      {
+        "role": "ADVERSARIAL",
+        "reported_disposition": "ACCEPTED_AT_DECLARED_SCOPE",
+        "receipt": {
+          "bytes": 12939,
+          "sha256": "7415e59a00e0c6af35b34bb93e7a4e17e385efcb5b6e7b6cd450205037f4d0c0"
+        },
+        "availability": "EXACT_ORIGINAL_BYTES_RECOVERED"
+      }
+    ],
+    "retained_scientific_limits": [
+      "Original executed commission binding/finality unresolved; no original-commission failure asserted.",
+      "Several original books and papers are inherited rather than newly read in full. Actual access ranges from metadata/abstract to selected passages/full short texts.",
+      "Constructed cases are author analyses, not empirical replications or actual deployment outcomes.",
+      "No new composition property was justified; no whole-programme unique causal effect established.",
+      "Primary controller has disclosed other-cohort intake and author/reviewer progress exposure; not a blind author. Sibling conclusions are not research premises.",
+      "No browser rendering, live publication, target absorption, Git action or operational effectiveness claim.",
+      "Target-facing native question fields/sections excluded as scholarly premises; no target implementation inspected.",
+      "Allcitationrecords read is not all external fulltexts read.31bounded independent primary checks have exact actual scopes in SOURCE_VERIFICATION.json.",
+      "Inherited books/papers/standards, uninspected proofs/full clauses and underlying empirical data remain outside fresh full-read/reproduction scope.",
+      "Constructed calculations establish only their stated models; no field efficacy or deployment result.",
+      "Original historical prompt finality/execution binding unresolved; no original-commission failure or full prompt execution qualification inferred.",
+      "No browser rendering/accessibility/live publication or independent user-comprehension experiment.",
+      "No new external source access in r2 or r3. The 31 independent first-review primary checks retain their original passage/abstract/metadata scope. The adversary's 23 external checks are not claimed as this reviewer's own source reading.",
+      "The author's historical writer/case execution assertions were read, not independently observed or replayed. Only reviewer-authored independent mathematical and correspondence code was executed.",
+      "The same first-reviewer context continues. No newly fresh review is claimed; the same distinct adversarial reviewer must separately reconsider the identical final subject.",
+      "The adverse r2 report/findings and receipt metadata were read; all 161 adverse review payload identities were checked. This is not a claim of reading every adversarial working view or inheriting its independent source accesses.",
+      "Same returning reviewer; original r2 exposure/threecompactions and limited accidental P001 target-question sample remain disclosed. No new actual target inspection or renewed freshness.",
+      "All local source records read does not mean all external works read.23prior bounded primary checks retain actual access;0newexternalchecks. First reviewer31checks not counted as own.",
+      "Original executed commission binding/finality unresolved; no original-commission breach or full prompt execution qualification.",
+      "Exact numerical constructions establish stipulated models only, not actual field costs, causal programme efficacy, reliability or transport.",
+      "No browser rendering/accessibility/livepublication, real deployment, full normative compliance or empirical dataset reanalysis.",
+      "Author code read inertly; no author execution/import or full generator replay claimed."
+    ],
+    "new_scientific_qualification": false,
+    "native_implementation_credit": false,
+    "name": "Statistical Engineering",
+    "research_account": "families/css/current/CSS-L2.md",
+    "family_current_index": "families/css/current/README.md",
+    "portal_page_id": "research-lineage-statistical-engineering",
+    "portal_route": "research-engineering-lineage/statistical-engineering/",
+    "rough_responsibility_slot": "CSS-L2",
+    "disclosure_authority": "OWNER_AUTHORIZED_ORIGINAL_DERIVED_RESEARCH_2026-11-13",
+    "documentary_review_record": "PUBLICATION_REVIEW.json",
+    "retained_scientific_limits_scope": "Limits of the original unit qualification and its original review exposure; later documentary or publication effects are separately recorded.",
+    "retained_scientific_limits_disposition": "VERBATIM_SOURCE_LIMITS",
+    "retained_scientific_limits_source": {
+      "source_index_pointer": "/rows/13/retained_limitations",
+      "source_array_sha256": "eba011df288042dccedcb119ccb5ba9cfc3a6a3dd287624e3ff2952694224017",
+      "entry_count": 22,
+      "source_kind": "Original scientific qualification/receiving limitations; no later publication or native authority inferred."
+    }
+  },
+  {
+    "unit_id": "CSS-L3",
+    "family": "CSS",
+    "kind": "lineage",
+    "scientific_qualification": "EXISTING_QUALIFICATION_RETAINED",
+    "frozen_subject": {
+      "bytes": 49646,
+      "sha256": "e9e0bf64463a764ac5b232cbf2c34533eda87b3dd49a262171f67fb53f05bd7b"
+    },
+    "qualification_receipt": {
+      "bytes": 12770,
+      "sha256": "06e8f904637897240b6e5ff4e743529c4ca94e23e77d4bf5d3b6a0c324ec7a7a"
+    },
+    "qualification_identity_kind": "CENTRAL_WRAPPER_WITH_EXPLICIT_NATIVE_BINDING",
+    "historical_final_review_positions": 2,
+    "recovered_original_final_review_receipts": 2,
+    "scientific_reviews": [
+      {
+        "role": "FIDELITY_COMPLETENESS",
+        "reported_disposition": "ACCEPTED_AT_DECLARED_SCOPE",
+        "receipt": {
+          "bytes": 13602,
+          "sha256": "29d60e34d1dadf60d4ffac559589598cee7b0690f99268b7debee8c432b3eb20"
+        },
+        "availability": "EXACT_ORIGINAL_BYTES_RECOVERED"
+      },
+      {
+        "role": "ADVERSARIAL",
+        "reported_disposition": "ACCEPTED_AT_DECLARED_SCOPE",
+        "receipt": {
+          "bytes": 16560,
+          "sha256": "169dd7128276e703a07edc088b87c24284d40d3ca327947ed1ed56e3a2fce9a6"
+        },
+        "availability": "EXACT_ORIGINAL_BYTES_RECOVERED"
+      }
+    ],
+    "retained_scientific_limits": [
+      "Original historical executed commission binding remains unestablished; no original-commission failure inferred.",
+      "68 guarded research properties are not an empirically validated integrated programme, universal method ranking or guarantee of loss prevention.",
+      "All125source records/assessments were reviewed; fresh adversarial primary checks covered19works represented by20sourceIDs, leaving105IDs with no independent external reading by that reviewer. Author and fidelity scopes remain separate.",
+      "Eight unresolved source identities and inherited access limits remain visible; failed access is not nonexistence.",
+      "Ten supplied constructed cases and11stronger alternatives establish conditional model results only, not measured failure probabilities, physical deadlines, empirical replication or operational permission.",
+      "Named current editions and selected normative passages do not establish complete standards or legal compliance.",
+      "All31previously omitted neutral conflicts and62occurrences restored; adverse r1 completeness claim and withdrawn provisional false-error attributions preserved.",
+      "All scientific bytes and negative history immutable; no target absorption, Git action or publication."
+    ],
+    "new_scientific_qualification": false,
+    "native_implementation_credit": false,
+    "name": "Systems Safety",
+    "research_account": "families/css/current/CSS-L3.md",
+    "family_current_index": "families/css/current/README.md",
+    "portal_page_id": "research-lineage-systems-safety",
+    "portal_route": "research-engineering-lineage/systems-safety/",
+    "rough_responsibility_slot": "CSS-L3",
+    "disclosure_authority": "OWNER_AUTHORIZED_ORIGINAL_DERIVED_RESEARCH_2026-11-13",
+    "documentary_review_record": "PUBLICATION_REVIEW.json",
+    "retained_scientific_limits_scope": "Limits of the original unit qualification and its original review exposure; later documentary or publication effects are separately recorded.",
+    "retained_scientific_limits_disposition": "VERBATIM_SOURCE_LIMITS",
+    "retained_scientific_limits_source": {
+      "source_index_pointer": "/rows/14/retained_limitations",
+      "source_array_sha256": "6da743501aa573221e8e7b7a930ebf5a055917439ed711c15ecbe1607b7affb6",
+      "entry_count": 8,
+      "source_kind": "Original scientific qualification/receiving limitations; no later publication or native authority inferred."
+    }
+  },
+  {
+    "unit_id": "CSS-S",
+    "family": "CSS",
+    "kind": "synthesis",
+    "scientific_qualification": "EXISTING_QUALIFICATION_RETAINED",
+    "frozen_subject": {
+      "bytes": 534025,
+      "sha256": "80ac8bf91f9850999cd9c9fceb3f12fde76b911097da31e78dc3bc72038858aa"
+    },
+    "qualification_receipt": {
+      "bytes": 16178,
+      "sha256": "3b9dba6bd68ff3745afa350a03d1e4b7af2c9c2afb2011851bb76c31ed03d3e8"
+    },
+    "qualification_identity_kind": null,
+    "historical_final_review_positions": 2,
+    "recovered_original_final_review_receipts": 2,
+    "scientific_reviews": [
+      {
+        "role": "fidelity",
+        "reported_disposition": "ACCEPTED_AT_DECLARED_SCIENTIFIC_SCOPE",
+        "receipt": {
+          "bytes": 9975,
+          "sha256": "92719d1814c5e28df7b9ba4a3dbedcc4356262b09ad74fbdd66e18a86f53a6ba"
+        },
+        "availability": "EXACT_ORIGINAL_BYTES_RECOVERED"
+      },
+      {
+        "role": "adversarial",
+        "reported_disposition": "ACCEPT_CURRENT_WHOLE_NEW_NEUTRAL_SCIENTIFIC_STUDY_AT_DECLARED_SCOPE",
+        "receipt": {
+          "bytes": 11932,
+          "sha256": "237f73b7d4ca9570a9b784d755ff3ba6f426c03fd1246e5be36f46310f3de27c"
+        },
+        "availability": "EXACT_ORIGINAL_BYTES_RECOVERED"
+      }
+    ],
+    "retained_scientific_limits": [
+      "Current new-neutral scientific qualification only. The original historical CSS-S synthesis body and its executed prompt remain unlocated within the recorded search; historical-original requalification remains unresolved and its master increment is0.",
+      "The reported original post060 r12 whole freeze is unavailable. The qualified subject is the separately identified successor003 integration of recovered native inquiry/cases, not an assertion that old freeze bytes survived.",
+      "195 historical property identities and196 selected constituent identities remain distinct. ECSE-63 is a qualified constituent addition, not synthesis novelty.342 citation identities do not constitute342 independent studies.",
+      "Three recovered r12 groups26 comparisons and81 earlier case bodies remain attributed executions; successor003 integration added no old-case rerun. Fidelity five groups31 checks and adversarial eight groups53 checks are exposed independent analytical constructions, not independent empirical samples.",
+      "The eight unresolved directions retain physical-to-human transfer and workload-informed policy limitations. No physical acceleration-to-human learning law, general capability, whole-configuration efficacy, authority, regulatory determination or implementation defect is established.",
+      "O-ADV-01: the published twelve-world state helper is bounded; future timestamps and mixed known-false/unknown extensions would require explicit semantics before a generalized API claim. No such general claim is qualified.",
+      "O-ADV-02: some old pending-review labels retain earlier revision names. Current exact identity, per-record scope and precedence control; old labels confer no acceptance and remain frozen history.",
+      "O-FID-R12-S003-01: five repeated general limits fields are not literally duplicated in rendered CL29-33, but local premises, current status and global qualifications retain their scientific meaning. No material repair is required.",
+      "Reviewer actual masks distinguish semantic examination from identity traversal, grouped mechanisms and unviewed/truncated content. No fresh full external corpus or independent clause-by-clause reread of all25,598 directed entries is claimed.",
+      "No constituent requalification, SSD-S work, central master writing, native engineering controller/continuity claim, GitHub mutation, release or publication is authorized."
+    ],
+    "new_scientific_qualification": false,
+    "native_implementation_credit": false,
+    "name": "CSS synthesis",
+    "research_account": "families/css/current/CSS-S.md",
+    "family_current_index": "families/css/current/README.md",
+    "portal_page_id": "research-lineage-evolved-css",
+    "portal_route": "research-engineering-lineage/evolved-css/",
+    "rough_responsibility_slot": "CSS-S",
+    "disclosure_authority": "OWNER_AUTHORIZED_ORIGINAL_DERIVED_RESEARCH_2026-11-13",
+    "documentary_review_record": "PUBLICATION_REVIEW.json",
+    "retained_scientific_limits_scope": "Limits and recorded observations of the original scientific qualification and original reviewer exposure. Historical statements about publication or mutation authority describe that scientific act; the later owner authorization separately permits the reviewed documentary publication. Current central application remains separately staged.",
+    "retained_scientific_limits_source_map": [
+      {
+        "source_index_pointer": "/rows/15/original_binding/preserved_receiving_record/limitations_exactly_retained/0",
+        "original_text_sha256": "d4578923700b39808f37c525c077a755a34024d527445d88d394deccaea93a4b",
+        "public_text_sha256": "d4578923700b39808f37c525c077a755a34024d527445d88d394deccaea93a4b",
+        "transformation": "VERBATIM"
+      },
+      {
+        "source_index_pointer": "/rows/15/original_binding/preserved_receiving_record/limitations_exactly_retained/1",
+        "original_text_sha256": "d3e0d8bcb4679c1ec59f09fd5d53bec178d2c86fbbdbd2fab4c5fb60aa0300fe",
+        "public_text_sha256": "d3e0d8bcb4679c1ec59f09fd5d53bec178d2c86fbbdbd2fab4c5fb60aa0300fe",
+        "transformation": "VERBATIM"
+      },
+      {
+        "source_index_pointer": "/rows/15/original_binding/preserved_receiving_record/limitations_exactly_retained/2",
+        "original_text_sha256": "b50611e589b13afd348b6bbb5c3c6ce7c9151f217fd43e194c2411b95507457a",
+        "public_text_sha256": "b50611e589b13afd348b6bbb5c3c6ce7c9151f217fd43e194c2411b95507457a",
+        "transformation": "VERBATIM"
+      },
+      {
+        "source_index_pointer": "/rows/15/original_binding/preserved_receiving_record/limitations_exactly_retained/3",
+        "original_text_sha256": "0c8f80a11a954f674456ec5fe2be64ecfe8c9a9a05253f664e5080f7abb63836",
+        "public_text_sha256": "0c8f80a11a954f674456ec5fe2be64ecfe8c9a9a05253f664e5080f7abb63836",
+        "transformation": "VERBATIM"
+      },
+      {
+        "source_index_pointer": "/rows/15/original_binding/preserved_receiving_record/limitations_exactly_retained/4",
+        "original_text_sha256": "808b8f635d14d0211d210a6ffd479feb78c64230712f6b1219c2013c78b3aec4",
+        "public_text_sha256": "808b8f635d14d0211d210a6ffd479feb78c64230712f6b1219c2013c78b3aec4",
+        "transformation": "VERBATIM"
+      },
+      {
+        "source_index_pointer": "/rows/15/original_binding/preserved_receiving_record/limitations_exactly_retained/5",
+        "original_text_sha256": "fd22f11b04e31045b5ed226a272430b0768360ee8dabd82ddf9629e3fb945735",
+        "public_text_sha256": "fd22f11b04e31045b5ed226a272430b0768360ee8dabd82ddf9629e3fb945735",
+        "transformation": "VERBATIM"
+      },
+      {
+        "source_index_pointer": "/rows/15/original_binding/preserved_receiving_record/limitations_exactly_retained/6",
+        "original_text_sha256": "f4b377cc6d051a63349eb5971a6ac39d6daba816051685eadfeb58f1e89d90cd",
+        "public_text_sha256": "f4b377cc6d051a63349eb5971a6ac39d6daba816051685eadfeb58f1e89d90cd",
+        "transformation": "VERBATIM"
+      },
+      {
+        "source_index_pointer": "/rows/15/original_binding/preserved_receiving_record/limitations_exactly_retained/7",
+        "original_text_sha256": "8fa2ae7a4a2de13cc1fb26dd8582d7599dde9107399c19e77c61a385985baea6",
+        "public_text_sha256": "8fa2ae7a4a2de13cc1fb26dd8582d7599dde9107399c19e77c61a385985baea6",
+        "transformation": "VERBATIM"
+      },
+      {
+        "source_index_pointer": "/rows/15/original_binding/preserved_receiving_record/limitations_exactly_retained/8",
+        "original_text_sha256": "ad3b43380e97afe18dbd7348c19761c3329724feeb3bcba6fd32bb417981b910",
+        "public_text_sha256": "ad3b43380e97afe18dbd7348c19761c3329724feeb3bcba6fd32bb417981b910",
+        "transformation": "VERBATIM"
+      },
+      {
+        "source_index_pointer": "/rows/15/original_binding/preserved_receiving_record/limitations_exactly_retained/9",
+        "original_text_sha256": "2586605fe56a8e5bccadd77e0d0b21eee20a522d141d73cadd38971e2e74c300",
+        "public_text_sha256": "2586605fe56a8e5bccadd77e0d0b21eee20a522d141d73cadd38971e2e74c300",
+        "transformation": "VERBATIM"
+      }
+    ],
+    "retained_scientific_limits_disposition": "VERBATIM_SOURCE_LIMITS",
+    "retained_scientific_limits_source": {
+      "source_index_pointer": "/rows/15/original_binding/preserved_receiving_record/limitations_exactly_retained",
+      "source_array_sha256": "a988866ae82f889512eb21afc1bbd63ac49cecf675c8245c34700ba4cca378fa",
+      "entry_count": 10,
+      "source_kind": "Original scientific qualification/receiving limitations; no later publication or native authority inferred."
+    }
+  }
+]

@@ -1,0 +1,359 @@
+{
+  "record_set": "accepted_review_exposure",
+  "expanded_semantic_sha256": "d15fe43d9c74bb5a67ba72c050f4693532f60447a8cf3dd972c9e2b193cd65b5",
+  "records": 2,
+  "exact_unique_values": 45,
+  "pages": 1,
+  "reading_status": "ACTUAL_COMPLETE_PROJECTED_VALUES_READ_BY_ROOT_WITH_SAFETY_EXCLUSION_AUDIT",
+  "metadata_paths_not_semantically_read": [
+    "/records/0/record/instrument_history/path",
+    "/records/0/record/instrument_history/sha256",
+    "/records/0/record/subject_sha256",
+    "/records/0/source",
+    "/records/1/source"
+  ],
+  "value_path_bindings": [
+    {
+      "ordinal": 1,
+      "value_sha256": "6b9eacd03b2abf5c4992409912dcbc1c5d821d6783bac3ad8752fbbcbdd243c8",
+      "paths": [
+        "/kind"
+      ]
+    },
+    {
+      "ordinal": 2,
+      "value_sha256": "f611beab46437c769c2c4a665d0ab8fbe29827c1ec42cb173838b66863e0771c",
+      "paths": [
+        "/records/0/id"
+      ]
+    },
+    {
+      "ordinal": 3,
+      "value_sha256": "182e499256bea391f0891e85aa5d782074934150b986e530eb4a4170f073312e",
+      "paths": [
+        "/records/0/narrative_sections/0",
+        "/records/1/narrative_sections/0"
+      ]
+    },
+    {
+      "ordinal": 4,
+      "value_sha256": "e836108ef2b04d5e83b542867b46b331311809183774be9b05c0b75a76abae46",
+      "paths": [
+        "/records/0/narrative_sections/1",
+        "/records/1/narrative_sections/1"
+      ]
+    },
+    {
+      "ordinal": 5,
+      "value_sha256": "4fdaba1dd11add0dac7f40f46cdf62e72b65862377f6ec60b2db3d281c23bc80",
+      "paths": [
+        "/records/0/record/at_utc"
+      ]
+    },
+    {
+      "ordinal": 6,
+      "value_sha256": "20528e5cdc6c307119ae3b92e2c39045f2cbbc8e802685dfe450650779efdc17",
+      "paths": [
+        "/records/0/record/continuity"
+      ]
+    },
+    {
+      "ordinal": 7,
+      "value_sha256": "64b258d6b1a8c01dd1d30e383a049d7f978e9dd8602dc16d9ad65b3abf50b91d",
+      "paths": [
+        "/records/0/record/exposed_material/0"
+      ]
+    },
+    {
+      "ordinal": 8,
+      "value_sha256": "96679f3876f2d8128f38c015bcc8545fd1123fe44acf2d34914507804879fa17",
+      "paths": [
+        "/records/0/record/exposed_material/1"
+      ]
+    },
+    {
+      "ordinal": 9,
+      "value_sha256": "aa1c10030ee37171608b9b205bce22c20b7aff9612bb2b3c7526e685ea85f7e9",
+      "paths": [
+        "/records/0/record/exposed_material/2"
+      ]
+    },
+    {
+      "ordinal": 10,
+      "value_sha256": "6d15cac09f6129d61d2872676a417238e250f27b93c9d24210c79fd9de3a1693",
+      "paths": [
+        "/records/0/record/independence"
+      ]
+    },
+    {
+      "ordinal": 11,
+      "value_sha256": "a2f88b20043527fbd264fc85749bb11221112c27c05c7ab060fbf565b3d8c240",
+      "paths": [
+        "/records/0/record/initial_context"
+      ]
+    },
+    {
+      "ordinal": 12,
+      "value_sha256": "271940834e91c81f0fd264201945dea72507267c40a1bdc6617a75082b7b9486",
+      "paths": [
+        "/records/0/record/instrument_history/bytes"
+      ]
+    },
+    {
+      "ordinal": 13,
+      "value_sha256": "79d1699dd3d3253361a832a3bf56b856ee2245c39ea6cfccccc2e0bd26c7ab3f",
+      "paths": [
+        "/records/0/record/not_inherited/0"
+      ]
+    },
+    {
+      "ordinal": 14,
+      "value_sha256": "ed713d1ab062e4c8e9a491834866dc17c81d51f3ae5e0009893cef023886465c",
+      "paths": [
+        "/records/0/record/not_inherited/1"
+      ]
+    },
+    {
+      "ordinal": 15,
+      "value_sha256": "a0353567074430bdc356ba481fce7f7780756e29b2d7fa50e8c6ab780ebdec50",
+      "paths": [
+        "/records/0/record/not_inherited/2"
+      ]
+    },
+    {
+      "ordinal": 16,
+      "value_sha256": "c000c89ccbae5df03aa13482e470dd313e62e260dab466ab9f7b3a4e62f7bdc7",
+      "paths": [
+        "/records/0/record/not_inherited/3"
+      ]
+    },
+    {
+      "ordinal": 17,
+      "value_sha256": "bee660d70b70170f2702bfd8d434ae432cd928c7c2329a53ac4348bcb0c8bc0b",
+      "paths": [
+        "/records/0/record/reviewer",
+        "/records/1/record/distinct_from/1"
+      ]
+    },
+    {
+      "ordinal": 18,
+      "value_sha256": "949fe012150f0a0a9a5f3ffb1ff0dad1c466547379a98b9e746b554e10424570",
+      "paths": [
+        "/records/0/record/schema"
+      ]
+    },
+    {
+      "ordinal": 19,
+      "value_sha256": "4f72e839d948c3ad5f30ee22a5d8975654492ee9e873082f6d8127584155032e",
+      "paths": [
+        "/records/1/id"
+      ]
+    },
+    {
+      "ordinal": 20,
+      "value_sha256": "c49af1f4cfc6760e0753042421aa9b913ba7a2dbca7f2922deec0f53916ccfc3",
+      "paths": [
+        "/records/1/record/author_exposure/0"
+      ]
+    },
+    {
+      "ordinal": 21,
+      "value_sha256": "591df77feb8196dd4c5a08bf472b1bf1bf1e434f1d6458641c718d370e443f12",
+      "paths": [
+        "/records/1/record/author_exposure/1"
+      ]
+    },
+    {
+      "ordinal": 22,
+      "value_sha256": "9129879a18dc618a173949f468602662be2d813faa7cab4b6e35e10ae87c360b",
+      "paths": [
+        "/records/1/record/author_exposure/2"
+      ]
+    },
+    {
+      "ordinal": 23,
+      "value_sha256": "60a33e6cf5151f2d52eddae9685cfa270426aa89d8dbc7dfb854606f1d1a40fe",
+      "paths": [
+        "/records/1/record/blind_to_fidelity_verdict",
+        "/records/1/record/qualification_authority",
+        "/records/1/record/test_count_is_acceptance_authority"
+      ]
+    },
+    {
+      "ordinal": 24,
+      "value_sha256": "b9d0d5911f7e5b7fd8eca9419c7c37762f65bce5ea4d9bad77836e81bd061b8d",
+      "paths": [
+        "/records/1/record/cognition"
+      ]
+    },
+    {
+      "ordinal": 25,
+      "value_sha256": "3986d81b74c9b94977972010124d53c680fc74c33d28156ae187ab2e2b681749",
+      "paths": [
+        "/records/1/record/context"
+      ]
+    },
+    {
+      "ordinal": 26,
+      "value_sha256": "7a715896142d6b1e842753225f3603624f59f3b17bfc1c72afafe0f7acc0382b",
+      "paths": [
+        "/records/1/record/delegation/reason"
+      ]
+    },
+    {
+      "ordinal": 27,
+      "value_sha256": "d44683f3b73bb0a21197336164a5a8480ab13ac203dca01b9a99624ac291a4ad",
+      "paths": [
+        "/records/1/record/direct_fidelity_read"
+      ]
+    },
+    {
+      "ordinal": 28,
+      "value_sha256": "4ad0dffdf910791eb2ea89a0854133a37c6dc5df333b033a42aeb64aacd16cf4",
+      "paths": [
+        "/records/1/record/distinct_from/0"
+      ]
+    },
+    {
+      "ordinal": 29,
+      "value_sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "paths": [
+        "/records/1/record/empirical_study_count"
+      ]
+    },
+    {
+      "ordinal": 30,
+      "value_sha256": "0f378e76e62b18b1cffbfed272d2edcc6e7c7d274a8cfe762f92bc87e834efb3",
+      "paths": [
+        "/records/1/record/executed_programs/0"
+      ]
+    },
+    {
+      "ordinal": 31,
+      "value_sha256": "9f49179c02ebe611700999d7c03736cc336337d0c9fbbf3f2be6f84a9de0a403",
+      "paths": [
+        "/records/1/record/executed_programs/1"
+      ]
+    },
+    {
+      "ordinal": 32,
+      "value_sha256": "c14eecf5c10b4839a3097c198bb96e2e2379db23065fa3b3faa0426b6638916e",
+      "paths": [
+        "/records/1/record/executed_programs/2"
+      ]
+    },
+    {
+      "ordinal": 33,
+      "value_sha256": "f1d7c3533e2fe9cce6bd223dff2cf4a4bba3ddb9abfbb105a55caf65dad7be56",
+      "paths": [
+        "/records/1/record/executed_programs/3"
+      ]
+    },
+    {
+      "ordinal": 34,
+      "value_sha256": "eb50c8d438913bd6cc56beabfec780cf87795b013fff0984256824d3857a1d5d",
+      "paths": [
+        "/records/1/record/exposed_at_dispatch/0"
+      ]
+    },
+    {
+      "ordinal": 35,
+      "value_sha256": "5a823db25d584ee76ece5e79fd79f2921fda5ee562f93c240c74dcac0a15a15a",
+      "paths": [
+        "/records/1/record/exposed_at_dispatch/1"
+      ]
+    },
+    {
+      "ordinal": 36,
+      "value_sha256": "672db52af32994e93b0a6c053c979e27e128b86c9e1d973b8d2a1bc4ade5c975",
+      "paths": [
+        "/records/1/record/exposed_at_dispatch/2"
+      ]
+    },
+    {
+      "ordinal": 37,
+      "value_sha256": "e79c3bb7edf1a56dd6dfd78c67cdc3b97137eeaa04cf29268030890e97ad386c",
+      "paths": [
+        "/records/1/record/exposed_at_dispatch/3"
+      ]
+    },
+    {
+      "ordinal": 38,
+      "value_sha256": "feda4f1d712221e312139a5a3dca7a0823529a8a03e3589b26d9bc4f539d1940",
+      "paths": [
+        "/records/1/record/exposed_at_dispatch/4"
+      ]
+    },
+    {
+      "ordinal": 39,
+      "value_sha256": "3cbc87c7681f34db4617feaa2c8801931bc5e42d8d0f560e756dd4cd92885f18",
+      "paths": [
+        "/records/1/record/fresh_dispatch"
+      ]
+    },
+    {
+      "ordinal": 40,
+      "value_sha256": "a2d28d25d45bf55457e336d3f4fc3332be3b5d24aef3a0f25f5bfd62f3b600c2",
+      "paths": [
+        "/records/1/record/independence_meaning"
+      ]
+    },
+    {
+      "ordinal": 41,
+      "value_sha256": "5a669df8f40465adf4f63d7fa25e140d18283db4b4ec648ff7770ac9d4757cc8",
+      "paths": [
+        "/records/1/record/library_owner"
+      ]
+    },
+    {
+      "ordinal": 42,
+      "value_sha256": "1213256abbc322e754d190bd1063ca39135ed67883cf6706c88f0e148be6b926",
+      "paths": [
+        "/records/1/record/schema"
+      ]
+    },
+    {
+      "ordinal": 43,
+      "value_sha256": "4b2919b9a537e0ac0e1b855274cfffd7be70dcf16a46acd7e1ba85a07b93d00b",
+      "paths": [
+        "/records/1/record/tools_and_skills/0"
+      ]
+    },
+    {
+      "ordinal": 44,
+      "value_sha256": "e827b6895f5fa2d33d4f9b4146f6cec579f025cf2d145ec60efd897043be0ff6",
+      "paths": [
+        "/records/1/record/tools_and_skills/1"
+      ]
+    },
+    {
+      "ordinal": 45,
+      "value_sha256": "d3c2dfdd0ccaa330cf964d3730a61eefeb7359b94f2658d83981801c21e8ebc3",
+      "paths": [
+        "/records/1/record/write_boundary"
+      ]
+    }
+  ],
+  "exclusion_audit_supplement": {
+    "path": "/tmp/safety-receiving/common-exclusion-audit.json",
+    "semantic_omissions_read": 0,
+    "all_other_exclusions": "Source locator or hash identity; underlying source not newly read by pointer traversal.",
+    "receiver": "/root/safety_receiving",
+    "receipt": "/tmp/safety-receiving/common-synthesis-read-mask.json"
+  },
+  "actual_read_by": "/root",
+  "read_attestation": "Parent explicitly attested complete page reading before compaction on 2026-12-04; safety receiver inspected excluded values only.",
+  "actual_read_pages": [
+    {
+      "path": "/tmp/css-root-receiving/accepted_review_exposure-01.txt",
+      "sha256": "4403b6c0dece5bd4694fc64a9fe5d13722d829d6a8c0dab53e867edfa5bc2fc7",
+      "bytes": 6546,
+      "unique_value_ordinals_inclusive": [
+        1,
+        45
+      ],
+      "actual_read_by": "/root",
+      "evidence": "explicit parent attestation"
+    }
+  ]
+}

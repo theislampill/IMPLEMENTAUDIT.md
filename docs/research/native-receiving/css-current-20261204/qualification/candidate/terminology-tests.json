@@ -1,0 +1,20 @@
+{
+  "stage": "candidate",
+  "name": "terminology-tests",
+  "command": [
+    "bash",
+    "tests/terminology-integration.test.sh"
+  ],
+  "cwd": "/tmp/css-trifecta-20261204",
+  "head": "c8ef64561885863b0ad0d596484fed6c1843ade0",
+  "committed_tree": "14f14edf6c8ab4aaff8f7dce2c96aa425525a8fd",
+  "started_at": "2026-12-04T15:56:32.125902+00:00",
+  "elapsed_seconds": 6.055,
+  "exit_code": 0,
+  "log_path": "/tmp/css-trifecta-qualification/candidate/terminology-tests.log",
+  "log_bytes": 41,
+  "log_sha256": "dd6d3e81d5d73173491c0fe78e58307e805b6eb6b43b0fb5bda82eb765ee4c64",
+  "dependency_environment": "/workspace/scratch/b7e5e22d13eb/release-venv (existing, read-only reuse)",
+  "scope": "Actual local command output; no installed-host or empirical inference",
+  "retained_log_relative": "qualification/candidate/terminology-tests.txt"
+}

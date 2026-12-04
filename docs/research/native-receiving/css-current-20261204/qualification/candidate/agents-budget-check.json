@@ -1,0 +1,20 @@
+{
+  "stage": "candidate",
+  "name": "agents-budget-check",
+  "command": [
+    "bash",
+    "scripts/check-agents-bootstrap-budget.sh"
+  ],
+  "cwd": "/tmp/css-trifecta-20261204",
+  "head": "c8ef64561885863b0ad0d596484fed6c1843ade0",
+  "committed_tree": "14f14edf6c8ab4aaff8f7dce2c96aa425525a8fd",
+  "started_at": "2026-12-04T15:56:32.080234+00:00",
+  "elapsed_seconds": 0.139,
+  "exit_code": 0,
+  "log_path": "/tmp/css-trifecta-qualification/candidate/agents-budget-check.log",
+  "log_bytes": 59,
+  "log_sha256": "c47e8d989e268a15722e91902f9a1b4c85d1f391f6fa5b8ee3af306dc0c46a72",
+  "dependency_environment": "/workspace/scratch/b7e5e22d13eb/release-venv (existing, read-only reuse)",
+  "scope": "Actual local command output; no installed-host or empirical inference",
+  "retained_log_relative": "qualification/candidate/agents-budget-check.txt"
+}

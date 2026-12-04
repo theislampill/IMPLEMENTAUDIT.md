@@ -1,0 +1,2709 @@
+{
+  "record_set": "semantic_group",
+  "expanded_semantic_sha256": "86ae1c6adef6c6a9b455409a8e6502ca3ea8cdc350c7b1a87b576705bbb10e46",
+  "records": 25,
+  "exact_unique_values": 357,
+  "pages": 2,
+  "reading_status": "ACTUAL_COMPLETE_PROJECTED_VALUES_READ_WITH_EXCLUSION_AUDIT",
+  "metadata_paths_not_semantically_read": [
+    "/records/0/source",
+    "/records/1/source",
+    "/records/2/source",
+    "/records/3/source",
+    "/records/4/source",
+    "/records/5/source",
+    "/records/6/source",
+    "/records/7/source",
+    "/records/8/source",
+    "/records/9/source",
+    "/records/10/source",
+    "/records/11/source",
+    "/records/12/source",
+    "/records/13/source",
+    "/records/14/source",
+    "/records/15/source",
+    "/records/16/source",
+    "/records/17/source",
+    "/records/18/source",
+    "/records/19/source",
+    "/records/20/source",
+    "/records/21/source",
+    "/records/22/source",
+    "/records/23/source",
+    "/records/24/source"
+  ],
+  "value_path_bindings": [
+    {
+      "ordinal": 1,
+      "value_sha256": "f58aabd8441d4e1d9bdce160f65d1eb77c48d071923fec3a107764e6aef4de5e",
+      "paths": [
+        "/kind"
+      ]
+    },
+    {
+      "ordinal": 2,
+      "value_sha256": "a274b267bf2d794dc6b7e386f9946cfddd45c5dccb0148adeb5235540d74a06d",
+      "paths": [
+        "/records/0/id",
+        "/records/0/record/group_id"
+      ]
+    },
+    {
+      "ordinal": 3,
+      "value_sha256": "1a84bba2205f1cf7848d60c7c84331f81dbff8d86c58b18568a69ef20c19edc0",
+      "paths": [
+        "/records/0/narrative_sections/0",
+        "/records/1/narrative_sections/0",
+        "/records/2/narrative_sections/0",
+        "/records/3/narrative_sections/0",
+        "/records/4/narrative_sections/0",
+        "/records/5/narrative_sections/0",
+        "/records/6/narrative_sections/0",
+        "/records/7/narrative_sections/0",
+        "/records/8/narrative_sections/0",
+        "/records/9/narrative_sections/0",
+        "/records/10/narrative_sections/0",
+        "/records/11/narrative_sections/0",
+        "/records/12/narrative_sections/0",
+        "/records/13/narrative_sections/0",
+        "/records/14/narrative_sections/0",
+        "/records/15/narrative_sections/0",
+        "/records/16/narrative_sections/0",
+        "/records/17/narrative_sections/0",
+        "/records/18/narrative_sections/0",
+        "/records/19/narrative_sections/0",
+        "/records/20/narrative_sections/0",
+        "/records/21/narrative_sections/0",
+        "/records/22/narrative_sections/0",
+        "/records/23/narrative_sections/0",
+        "/records/24/narrative_sections/0"
+      ]
+    },
+    {
+      "ordinal": 4,
+      "value_sha256": "5eddda6b5c31ad6193275ea5d0edd9b90004f822a5236ff73e8c04a7e099d182",
+      "paths": [
+        "/records/0/narrative_sections/1",
+        "/records/1/narrative_sections/1",
+        "/records/2/narrative_sections/1",
+        "/records/3/narrative_sections/1",
+        "/records/4/narrative_sections/1",
+        "/records/5/narrative_sections/1",
+        "/records/6/narrative_sections/1",
+        "/records/7/narrative_sections/1",
+        "/records/8/narrative_sections/1",
+        "/records/9/narrative_sections/1",
+        "/records/10/narrative_sections/1",
+        "/records/11/narrative_sections/1",
+        "/records/12/narrative_sections/1",
+        "/records/13/narrative_sections/1",
+        "/records/14/narrative_sections/1",
+        "/records/15/narrative_sections/1",
+        "/records/16/narrative_sections/1",
+        "/records/17/narrative_sections/1",
+        "/records/18/narrative_sections/1",
+        "/records/19/narrative_sections/1",
+        "/records/20/narrative_sections/1",
+        "/records/21/narrative_sections/1",
+        "/records/22/narrative_sections/1",
+        "/records/23/narrative_sections/1",
+        "/records/24/narrative_sections/1"
+      ]
+    },
+    {
+      "ordinal": 5,
+      "value_sha256": "1a2141effeb2e048ad13730c90094b76e92b15016126e581ff4eea821ac4acb6",
+      "paths": [
+        "/records/0/narrative_sections/2",
+        "/records/1/narrative_sections/2",
+        "/records/2/narrative_sections/2",
+        "/records/3/narrative_sections/2",
+        "/records/4/narrative_sections/2",
+        "/records/5/narrative_sections/2",
+        "/records/6/narrative_sections/2",
+        "/records/7/narrative_sections/2",
+        "/records/8/narrative_sections/2",
+        "/records/9/narrative_sections/2",
+        "/records/10/narrative_sections/2",
+        "/records/11/narrative_sections/2",
+        "/records/12/narrative_sections/2",
+        "/records/13/narrative_sections/2",
+        "/records/14/narrative_sections/2",
+        "/records/15/narrative_sections/2",
+        "/records/16/narrative_sections/2",
+        "/records/17/narrative_sections/2",
+        "/records/18/narrative_sections/2",
+        "/records/19/narrative_sections/2",
+        "/records/20/narrative_sections/2",
+        "/records/21/narrative_sections/2",
+        "/records/22/narrative_sections/2",
+        "/records/23/narrative_sections/2",
+        "/records/24/narrative_sections/2"
+      ]
+    },
+    {
+      "ordinal": 6,
+      "value_sha256": "300b1ef8a61667a90a51d1377741f8830e6a3cebd8767bb1c5414183d950d92a",
+      "paths": [
+        "/records/0/record/lineage",
+        "/records/1/record/lineage",
+        "/records/2/record/lineage",
+        "/records/3/record/lineage",
+        "/records/4/record/lineage",
+        "/records/5/record/lineage",
+        "/records/6/record/lineage",
+        "/records/7/record/lineage",
+        "/records/8/record/lineage"
+      ]
+    },
+    {
+      "ordinal": 7,
+      "value_sha256": "00793abe22b557d0bafd967163e6a2912b96146a3111761e7cc3da346aca3ea5",
+      "paths": [
+        "/records/0/record/members/0"
+      ]
+    },
+    {
+      "ordinal": 8,
+      "value_sha256": "b5a1bb0462bd041a0518738963e882a04d1f1177ba491078be801014fad206f1",
+      "paths": [
+        "/records/0/record/members/1"
+      ]
+    },
+    {
+      "ordinal": 9,
+      "value_sha256": "c4a6a07656d6207664dd442c7b378f3248288c6532a1deeb6529323b393ee3b7",
+      "paths": [
+        "/records/0/record/members/2"
+      ]
+    },
+    {
+      "ordinal": 10,
+      "value_sha256": "1a46aab115b0bf8e11f0d0adc9c9748bdecbd33a67cbdb345d0c244081d04db6",
+      "paths": [
+        "/records/0/record/members/3"
+      ]
+    },
+    {
+      "ordinal": 11,
+      "value_sha256": "68420c60f3778f33c568fa54fab9a9fb7bfda685174a8cbb010b6cbc6626b223",
+      "paths": [
+        "/records/0/record/members/4"
+      ]
+    },
+    {
+      "ordinal": 12,
+      "value_sha256": "1399cc8aab8be6aa445b7fa6e9a7f2b8963692f6af013c67689e3db933d63156",
+      "paths": [
+        "/records/0/record/members/5"
+      ]
+    },
+    {
+      "ordinal": 13,
+      "value_sha256": "716b91b524e8a6216fb6886aba588b32c4353726a322e608c04a3716e1b3e9a0",
+      "paths": [
+        "/records/0/record/members/6"
+      ]
+    },
+    {
+      "ordinal": 14,
+      "value_sha256": "7238fe73f64eaf3a3135afdaeb75d144a039e96c8d22722b00433afa95f9e19c",
+      "paths": [
+        "/records/0/record/members/7"
+      ]
+    },
+    {
+      "ordinal": 15,
+      "value_sha256": "3ac7e7195a2322b302fe9171df9ca1f328bf2598e35e4223942ed8bebf26e2a9",
+      "paths": [
+        "/records/0/record/name"
+      ]
+    },
+    {
+      "ordinal": 16,
+      "value_sha256": "a29694b20920e67e8d47c1a7aceb7af86355c68b3d4a4897f51d708fda15e515",
+      "paths": [
+        "/records/0/record/noninferable_from_this_offer"
+      ]
+    },
+    {
+      "ordinal": 17,
+      "value_sha256": "ae613074d44aee5a6742564381dffc4dd76e8fee24985bf5f0b59124e3146bf1",
+      "paths": [
+        "/records/0/record/receiving_questions"
+      ]
+    },
+    {
+      "ordinal": 18,
+      "value_sha256": "6a28f0c34ec8cb3e90293f41d900b45d1152f2948511658534d14ab9582b4d16",
+      "paths": [
+        "/records/0/record/reentry_basis"
+      ]
+    },
+    {
+      "ordinal": 19,
+      "value_sha256": "7ac3c460d624a9fb8eec3c33b0da2a1cf09992c45cf25648bf6f67447242eab8",
+      "paths": [
+        "/records/0/record/semantic_offer"
+      ]
+    },
+    {
+      "ordinal": 20,
+      "value_sha256": "a75fa7d48372770bb6802502756ae3f66764d1e4b1b6724056c325d2b05d9746",
+      "paths": [
+        "/records/0/record/why_grouping_holds",
+        "/records/1/record/why_grouping_holds",
+        "/records/2/record/why_grouping_holds",
+        "/records/3/record/why_grouping_holds",
+        "/records/4/record/why_grouping_holds",
+        "/records/5/record/why_grouping_holds",
+        "/records/6/record/why_grouping_holds",
+        "/records/7/record/why_grouping_holds",
+        "/records/8/record/why_grouping_holds",
+        "/records/9/record/why_grouping_holds",
+        "/records/10/record/why_grouping_holds",
+        "/records/11/record/why_grouping_holds",
+        "/records/12/record/why_grouping_holds",
+        "/records/13/record/why_grouping_holds",
+        "/records/14/record/why_grouping_holds",
+        "/records/15/record/why_grouping_holds",
+        "/records/16/record/why_grouping_holds",
+        "/records/17/record/why_grouping_holds",
+        "/records/18/record/why_grouping_holds",
+        "/records/19/record/why_grouping_holds",
+        "/records/20/record/why_grouping_holds",
+        "/records/21/record/why_grouping_holds",
+        "/records/22/record/why_grouping_holds",
+        "/records/23/record/why_grouping_holds",
+        "/records/24/record/why_grouping_holds"
+      ]
+    },
+    {
+      "ordinal": 21,
+      "value_sha256": "23834118d757a362ea9110fb20cfb97fdfe1cec9cce42082d9f2a431b2ae8740",
+      "paths": [
+        "/records/1/id",
+        "/records/1/record/group_id"
+      ]
+    },
+    {
+      "ordinal": 22,
+      "value_sha256": "d20fe9c236e1f8f9816361de884953675a944b9d10bf190a455b9aca3e984256",
+      "paths": [
+        "/records/1/record/members/0"
+      ]
+    },
+    {
+      "ordinal": 23,
+      "value_sha256": "b9d56872ff965e7cadad96ab733f79fdb0608f0dbdff5e9f84080fd5cee6a607",
+      "paths": [
+        "/records/1/record/members/1"
+      ]
+    },
+    {
+      "ordinal": 24,
+      "value_sha256": "b64dd23f4b0642c4459a7d4a468503f48a2fff6c97d665908d520ea25d71b895",
+      "paths": [
+        "/records/1/record/members/2"
+      ]
+    },
+    {
+      "ordinal": 25,
+      "value_sha256": "d2c27071b1d553eb52ef7836698dc547195a5c9ebdc392d3b7fc64585b0423ec",
+      "paths": [
+        "/records/1/record/members/3"
+      ]
+    },
+    {
+      "ordinal": 26,
+      "value_sha256": "7ead6eb3f8f77b978de8b34ef6f0c3f132080ef524e90546366168550c2ace59",
+      "paths": [
+        "/records/1/record/members/4"
+      ]
+    },
+    {
+      "ordinal": 27,
+      "value_sha256": "dced1aba192bdebbd6fbc240a1e7164cfad8046e5244590a17ed32cd035a8ab2",
+      "paths": [
+        "/records/1/record/members/5"
+      ]
+    },
+    {
+      "ordinal": 28,
+      "value_sha256": "75d7f29e5686d4a4bed6d48f168f289f6d93484ce129d19583d1319e2b5c8ee2",
+      "paths": [
+        "/records/1/record/members/6"
+      ]
+    },
+    {
+      "ordinal": 29,
+      "value_sha256": "d1acd428f3554c379204d636c836637570626a8285361a379c5405a029059f6e",
+      "paths": [
+        "/records/1/record/members/7"
+      ]
+    },
+    {
+      "ordinal": 30,
+      "value_sha256": "bb238ee9cc6c74765eca93a9daaad9f06dd3b8d1c114a91b1937085b349d83ef",
+      "paths": [
+        "/records/1/record/members/8"
+      ]
+    },
+    {
+      "ordinal": 31,
+      "value_sha256": "6fdcb07eeee0aa9f2f529f5856b044efb08e02167d7bf077b18220246485bce1",
+      "paths": [
+        "/records/1/record/members/9"
+      ]
+    },
+    {
+      "ordinal": 32,
+      "value_sha256": "6a6b8e120b1f085060773badb2b52c65df91e7cad52f53b98b1a35bc44f550c7",
+      "paths": [
+        "/records/1/record/members/10"
+      ]
+    },
+    {
+      "ordinal": 33,
+      "value_sha256": "b1945568ae4923b35829b65e0ab7606d0fc2294fe1ab87fbf0fc7e10d5ef5fb8",
+      "paths": [
+        "/records/1/record/members/11"
+      ]
+    },
+    {
+      "ordinal": 34,
+      "value_sha256": "af019c87d197bc6a43b57322f0a9e03e13c43fdb83d3fb18577b7a79ef2bfb52",
+      "paths": [
+        "/records/1/record/members/12"
+      ]
+    },
+    {
+      "ordinal": 35,
+      "value_sha256": "9e374f6f316f2838672a3bdd92af6fbcab49de6641f0e208a053091f1c830b0a",
+      "paths": [
+        "/records/1/record/name"
+      ]
+    },
+    {
+      "ordinal": 36,
+      "value_sha256": "98c43ce76e661ca67c861d0f2b372c3ab722d037e563ad1ed07af526745d3f86",
+      "paths": [
+        "/records/1/record/noninferable_from_this_offer"
+      ]
+    },
+    {
+      "ordinal": 37,
+      "value_sha256": "2d59e2310bcf908d3bd4322f30ed1073ec8da72bd2b4c67f3ae90387510b7e91",
+      "paths": [
+        "/records/1/record/receiving_questions"
+      ]
+    },
+    {
+      "ordinal": 38,
+      "value_sha256": "77cd09f6ac1b8d2f7cc29b22e78fe2c89cb620595f69c8fa762aaf3ad639e740",
+      "paths": [
+        "/records/1/record/reentry_basis"
+      ]
+    },
+    {
+      "ordinal": 39,
+      "value_sha256": "ba7ed95553111643b09c791f1afece5c844376829c10ffd62f06826ea2ef57a1",
+      "paths": [
+        "/records/1/record/semantic_offer"
+      ]
+    },
+    {
+      "ordinal": 40,
+      "value_sha256": "2ae39737b4c9ce4ccb2e7197a24b9fffeb3f9cf7fdc69a081c9b5ebc49b3c514",
+      "paths": [
+        "/records/2/id",
+        "/records/2/record/group_id"
+      ]
+    },
+    {
+      "ordinal": 41,
+      "value_sha256": "c1d316d4bef440a20946ba1639a050d42a8a2820f3b3be20984852c410408fad",
+      "paths": [
+        "/records/2/record/members/0"
+      ]
+    },
+    {
+      "ordinal": 42,
+      "value_sha256": "7f252b3cdb5388667bbdb316dc3053124f653d5904d68e06cd6a22ae88f4c285",
+      "paths": [
+        "/records/2/record/members/1"
+      ]
+    },
+    {
+      "ordinal": 43,
+      "value_sha256": "f454ea81cbfbc5557cfd97ba8ff6a9e0a8a3ebc2c492a23ead7e6ce3accd6e89",
+      "paths": [
+        "/records/2/record/members/2"
+      ]
+    },
+    {
+      "ordinal": 44,
+      "value_sha256": "882ff47ba2de524ee2013edb36bd98ebd1d23ee8064a57794a2f67d3407b92cc",
+      "paths": [
+        "/records/2/record/members/3"
+      ]
+    },
+    {
+      "ordinal": 45,
+      "value_sha256": "ab4e64f65355bf7515e6bcf3215fba248fa7186f46b7436d04fbf79cc2865082",
+      "paths": [
+        "/records/2/record/members/4"
+      ]
+    },
+    {
+      "ordinal": 46,
+      "value_sha256": "a4ad1dc1e5d2f8b98a5f561ab3023285a226c6a95d99663bd90e37622ff4f591",
+      "paths": [
+        "/records/2/record/members/5"
+      ]
+    },
+    {
+      "ordinal": 47,
+      "value_sha256": "0b194d12bfa7605a8a08680557c1543a6ecf83e217206eee02e49fc6c17e2617",
+      "paths": [
+        "/records/2/record/members/6"
+      ]
+    },
+    {
+      "ordinal": 48,
+      "value_sha256": "608529b5a015fa77e4a4a6a8db858568215bc8ddf8c1a03d1b1dc9b5eb6a5625",
+      "paths": [
+        "/records/2/record/members/7"
+      ]
+    },
+    {
+      "ordinal": 49,
+      "value_sha256": "985466c4797bb8f8412ad65c3fab53fd3c8f0b800c29e2ef4b0b2c5407c26c58",
+      "paths": [
+        "/records/2/record/name"
+      ]
+    },
+    {
+      "ordinal": 50,
+      "value_sha256": "65b7a8bd015cf2cd3478d93d0afc5049a9b11c18dd823a0abbda058b1dd2f4dc",
+      "paths": [
+        "/records/2/record/noninferable_from_this_offer"
+      ]
+    },
+    {
+      "ordinal": 51,
+      "value_sha256": "55b12c49d4fe8b6e063dbdd9dade2a7d63c9a8bb344d33e0845686bb8d273bd5",
+      "paths": [
+        "/records/2/record/receiving_questions"
+      ]
+    },
+    {
+      "ordinal": 52,
+      "value_sha256": "487513d9a0601e6cf53a7aa95153dbd3e353a5075a4d5e99b05c4bb37cf215ca",
+      "paths": [
+        "/records/2/record/reentry_basis"
+      ]
+    },
+    {
+      "ordinal": 53,
+      "value_sha256": "da202245d784b91cb3809d96984377e26cc730fddd441a6da66dde8fe84e070a",
+      "paths": [
+        "/records/2/record/semantic_offer"
+      ]
+    },
+    {
+      "ordinal": 54,
+      "value_sha256": "6a6c12f05e1e9f7e6c2b34937ce33bebc894708e04566f457a84875e3a651e56",
+      "paths": [
+        "/records/3/id",
+        "/records/3/record/group_id"
+      ]
+    },
+    {
+      "ordinal": 55,
+      "value_sha256": "983f5b77dee44261c9273906d6d46cad943f22e3bba9c8d187a3c8009068e79c",
+      "paths": [
+        "/records/3/record/members/0"
+      ]
+    },
+    {
+      "ordinal": 56,
+      "value_sha256": "db5b7f6012f45b0918e0234ce3e767585e5b4d5e411355a49eea4a423e30644a",
+      "paths": [
+        "/records/3/record/members/1"
+      ]
+    },
+    {
+      "ordinal": 57,
+      "value_sha256": "2282516373514de395fabe315b4a472aeac5d7d2792d7b39e4c3b65d9ed9d607",
+      "paths": [
+        "/records/3/record/members/2"
+      ]
+    },
+    {
+      "ordinal": 58,
+      "value_sha256": "de12e7638d06e3b6983ec9cbf7c4c385052deea2a61cd88b31e9180c7e88d857",
+      "paths": [
+        "/records/3/record/members/3"
+      ]
+    },
+    {
+      "ordinal": 59,
+      "value_sha256": "294b8a6741478009397b1eebdcfb802252b566321b2a42e67926453d0d6b59f9",
+      "paths": [
+        "/records/3/record/members/4"
+      ]
+    },
+    {
+      "ordinal": 60,
+      "value_sha256": "9a824b1442db52d706095a666b3973c707d4314c420ef889844712ea93def4eb",
+      "paths": [
+        "/records/3/record/members/5"
+      ]
+    },
+    {
+      "ordinal": 61,
+      "value_sha256": "51d8557bbe63b7645b8781327eaae84b7324649736c64d5a8dcd032521216ef9",
+      "paths": [
+        "/records/3/record/members/6"
+      ]
+    },
+    {
+      "ordinal": 62,
+      "value_sha256": "13fb96327b0c16573a91dcfb92a7b3c6f9795549b926179054d7691d2a97aea6",
+      "paths": [
+        "/records/3/record/members/7"
+      ]
+    },
+    {
+      "ordinal": 63,
+      "value_sha256": "275281d9100c881396562cf2d589167ea5d8b6aa9454eff608308b5cca3555c2",
+      "paths": [
+        "/records/3/record/name"
+      ]
+    },
+    {
+      "ordinal": 64,
+      "value_sha256": "03a89ecbd4486ceb056f5f49fc730b750ebe6905548b79d10030ab08c59c1b81",
+      "paths": [
+        "/records/3/record/noninferable_from_this_offer"
+      ]
+    },
+    {
+      "ordinal": 65,
+      "value_sha256": "f6493a2d3c404ec14bb502d0ea22ce250d02b8399a1d8e342ca65386cb98b154",
+      "paths": [
+        "/records/3/record/receiving_questions"
+      ]
+    },
+    {
+      "ordinal": 66,
+      "value_sha256": "14ebc948c5c9dd8829c93c4751cbe57f7d843cb5d77c7cde16812cf423ddf039",
+      "paths": [
+        "/records/3/record/reentry_basis"
+      ]
+    },
+    {
+      "ordinal": 67,
+      "value_sha256": "529e5a9a3743a97a053cf6771aa841dbe584d8b69742bf54dc2e189b8f0cc8ba",
+      "paths": [
+        "/records/3/record/semantic_offer"
+      ]
+    },
+    {
+      "ordinal": 68,
+      "value_sha256": "69fdd354a0cb3082f581b08d878f8c9aee490803792b7c43b91110ab0645fb03",
+      "paths": [
+        "/records/4/id",
+        "/records/4/record/group_id"
+      ]
+    },
+    {
+      "ordinal": 69,
+      "value_sha256": "c6ba57f9885a2ce2dadf21e5d67e0a48425b49bd48eca2f0fe2f6a9d30b7854f",
+      "paths": [
+        "/records/4/record/members/0"
+      ]
+    },
+    {
+      "ordinal": 70,
+      "value_sha256": "566b369410ba6a03863190c11216922cb7d7dcfdfb8317f687875acf1ed57460",
+      "paths": [
+        "/records/4/record/members/1"
+      ]
+    },
+    {
+      "ordinal": 71,
+      "value_sha256": "ce26ab833bd6a6c3f14c675b4334e07a16aa65eda0c447184343b304892c1b3f",
+      "paths": [
+        "/records/4/record/members/2"
+      ]
+    },
+    {
+      "ordinal": 72,
+      "value_sha256": "4672ae30a3541ffe4e570e7a86c94bd2e684e8f3cb300d17d0fc6915cf700505",
+      "paths": [
+        "/records/4/record/members/3"
+      ]
+    },
+    {
+      "ordinal": 73,
+      "value_sha256": "f5bae3e49b18225a1e5b738217f629b4f5d86aca5a5fd278adc0e0f2be57af86",
+      "paths": [
+        "/records/4/record/members/4"
+      ]
+    },
+    {
+      "ordinal": 74,
+      "value_sha256": "7bf2e1435c7104fbbf64903ee446fcbec0b2178fd9de061e9c692c7db8460fa9",
+      "paths": [
+        "/records/4/record/members/5"
+      ]
+    },
+    {
+      "ordinal": 75,
+      "value_sha256": "818a9f1853cd443a59c7edc71c4551731bdc9ba9ad987821a333013343b4a486",
+      "paths": [
+        "/records/4/record/members/6"
+      ]
+    },
+    {
+      "ordinal": 76,
+      "value_sha256": "a762bd3b529c0b3c47b5c9a9d76a7cd1b4b1f27940fac5f1ab63217c244dfa12",
+      "paths": [
+        "/records/4/record/members/7"
+      ]
+    },
+    {
+      "ordinal": 77,
+      "value_sha256": "30d32db01a885600e41c45a32e068b18393d5957fc9faaa243d88cb63087a097",
+      "paths": [
+        "/records/4/record/members/8"
+      ]
+    },
+    {
+      "ordinal": 78,
+      "value_sha256": "7166ead637bd3643444e57ecd4846970063e00be13f54b4d69e3d2fc79bdebb1",
+      "paths": [
+        "/records/4/record/name"
+      ]
+    },
+    {
+      "ordinal": 79,
+      "value_sha256": "991f6449657c90bb23177ae64e583a4c5445338fec97361522c0cb7eaaa1ee7b",
+      "paths": [
+        "/records/4/record/noninferable_from_this_offer"
+      ]
+    },
+    {
+      "ordinal": 80,
+      "value_sha256": "b439ae5e7c8b8db14321dc60a7a6e5ed1200718cdaece718405303cb78cb7b20",
+      "paths": [
+        "/records/4/record/receiving_questions"
+      ]
+    },
+    {
+      "ordinal": 81,
+      "value_sha256": "11f770e54043132d18a84f75b4ff100bf22ae09a535465e181d0138856d10a03",
+      "paths": [
+        "/records/4/record/reentry_basis"
+      ]
+    },
+    {
+      "ordinal": 82,
+      "value_sha256": "88896b24029e2afa62b86b847acf01dcac5fae5cb7d80aae4bf00529669b1d1d",
+      "paths": [
+        "/records/4/record/semantic_offer"
+      ]
+    },
+    {
+      "ordinal": 83,
+      "value_sha256": "cf3b5cba2bf9faa7eec977cbeefb0fd62bfd73cf6d734283d17769402663cd98",
+      "paths": [
+        "/records/5/id",
+        "/records/5/record/group_id"
+      ]
+    },
+    {
+      "ordinal": 84,
+      "value_sha256": "31c7951a6076ddc39119c67cfd712b4a376c79692476f074817f8c9700497f95",
+      "paths": [
+        "/records/5/record/members/0"
+      ]
+    },
+    {
+      "ordinal": 85,
+      "value_sha256": "5c3bb52d9a2189a0f50709f0bc7838c7c343c37e3c642296983ec8ff201c6fe4",
+      "paths": [
+        "/records/5/record/members/1"
+      ]
+    },
+    {
+      "ordinal": 86,
+      "value_sha256": "8375ffdcd6ae7fd3cc37cd6a190f566c2f2720c4f5dac06f1f377bf4196dca24",
+      "paths": [
+        "/records/5/record/members/2"
+      ]
+    },
+    {
+      "ordinal": 87,
+      "value_sha256": "ee39713d89a543dab1bc808c9e290acccef2b77c8dcb413629a2328c766ffe9c",
+      "paths": [
+        "/records/5/record/name"
+      ]
+    },
+    {
+      "ordinal": 88,
+      "value_sha256": "3c33ceaf042d886224a92165d9b8ae019488108dc70f1ca7416cd9df923d0407",
+      "paths": [
+        "/records/5/record/noninferable_from_this_offer"
+      ]
+    },
+    {
+      "ordinal": 89,
+      "value_sha256": "12021bb7ae718b446958561b1962e0bd26113a576ed3ef08f58fe27f71873e92",
+      "paths": [
+        "/records/5/record/receiving_questions"
+      ]
+    },
+    {
+      "ordinal": 90,
+      "value_sha256": "5ab720356a1265e3b82b546ecf2a81fc6fcbe53c30b38a991cddfeab32ffb994",
+      "paths": [
+        "/records/5/record/reentry_basis"
+      ]
+    },
+    {
+      "ordinal": 91,
+      "value_sha256": "3546abad4c519c40eac7d85bcd144ebfd5e378129aaba330c0c409038a3c41d5",
+      "paths": [
+        "/records/5/record/semantic_offer"
+      ]
+    },
+    {
+      "ordinal": 92,
+      "value_sha256": "5c35b1ad95b945042673b4dcb55e212e1ee48c4489d09258ec3fecbc365c342b",
+      "paths": [
+        "/records/6/id",
+        "/records/6/record/group_id"
+      ]
+    },
+    {
+      "ordinal": 93,
+      "value_sha256": "afab71a6e48bc33c32eb63beabf7848d9a956e55e491c4196c688c1911567839",
+      "paths": [
+        "/records/6/record/members/0"
+      ]
+    },
+    {
+      "ordinal": 94,
+      "value_sha256": "b595540feb6b6d69d68fc153950bb4a32edee21a6198f9412a992494ad83f33f",
+      "paths": [
+        "/records/6/record/members/1"
+      ]
+    },
+    {
+      "ordinal": 95,
+      "value_sha256": "bd301cb77bc8fce49ce10503c57d161a9bc3b3d97c5fe06dd89f460e57acf6a3",
+      "paths": [
+        "/records/6/record/members/2"
+      ]
+    },
+    {
+      "ordinal": 96,
+      "value_sha256": "b28f51abaf1992afeeb19b14ebe955dfcfff518c690ba81e78411463ae7967bb",
+      "paths": [
+        "/records/6/record/name"
+      ]
+    },
+    {
+      "ordinal": 97,
+      "value_sha256": "b6b4a24c0230ebf14fb4399af0dea6e5ea56557f82ab990dd18b511620eb7234",
+      "paths": [
+        "/records/6/record/noninferable_from_this_offer"
+      ]
+    },
+    {
+      "ordinal": 98,
+      "value_sha256": "afea53c55c94fc64fcce4bee300e64644f95016296b434cebdc9e712034c49b2",
+      "paths": [
+        "/records/6/record/receiving_questions"
+      ]
+    },
+    {
+      "ordinal": 99,
+      "value_sha256": "8ec21bed20b3d6006f6b746475b0ae7c6990de4939d2eb425d4b49cba763afc8",
+      "paths": [
+        "/records/6/record/reentry_basis"
+      ]
+    },
+    {
+      "ordinal": 100,
+      "value_sha256": "163fdfc29a6ab2ac2d3922d7bdaae5eb0e359b168b3ad385a66ce88fd2bf63ad",
+      "paths": [
+        "/records/6/record/semantic_offer"
+      ]
+    },
+    {
+      "ordinal": 101,
+      "value_sha256": "503e3cd419b492ed2650ec70fc338c93dadd7f6cede3cf024dcfec2549631e44",
+      "paths": [
+        "/records/7/id",
+        "/records/7/record/group_id"
+      ]
+    },
+    {
+      "ordinal": 102,
+      "value_sha256": "50ec525c248ec2f08c0b653ed9360c8115ea7a9dc54070454e163d1cfb7069e0",
+      "paths": [
+        "/records/7/record/members/0"
+      ]
+    },
+    {
+      "ordinal": 103,
+      "value_sha256": "1dd81897faf35420da6e56d34faf1afc56aa32e90a7f4fe698dba14589532e99",
+      "paths": [
+        "/records/7/record/members/1"
+      ]
+    },
+    {
+      "ordinal": 104,
+      "value_sha256": "47404d0cf71b69e31c48452c7934b9cd4a819e6c5860ba494983bf06a39b94f5",
+      "paths": [
+        "/records/7/record/members/2"
+      ]
+    },
+    {
+      "ordinal": 105,
+      "value_sha256": "14ea024a5f4f64d44f897e982ccb3bb71c67f0d57576fc74c04d2b37dc5b8b3f",
+      "paths": [
+        "/records/7/record/name"
+      ]
+    },
+    {
+      "ordinal": 106,
+      "value_sha256": "8499ced0988c5ebcc723255cdc105573d930e4105ef8aaff757936a8b9db8680",
+      "paths": [
+        "/records/7/record/noninferable_from_this_offer"
+      ]
+    },
+    {
+      "ordinal": 107,
+      "value_sha256": "a2043d6bdba6689b99c97721bbccdd29f4bac5109f62cc4925dc0b1086847924",
+      "paths": [
+        "/records/7/record/receiving_questions"
+      ]
+    },
+    {
+      "ordinal": 108,
+      "value_sha256": "79a649c10f4c13684e85743fda63aa0496a1f44d727eedfa4630651db17ae4c1",
+      "paths": [
+        "/records/7/record/reentry_basis"
+      ]
+    },
+    {
+      "ordinal": 109,
+      "value_sha256": "0471050f41b94551108fe49a2e9ff8d019648d535a32f6c26071565fdc3e7540",
+      "paths": [
+        "/records/7/record/semantic_offer"
+      ]
+    },
+    {
+      "ordinal": 110,
+      "value_sha256": "10a70feedd30760e4e48f5e6c937b29144f4d088b835ba70811e48caf322ca4c",
+      "paths": [
+        "/records/8/id",
+        "/records/8/record/group_id"
+      ]
+    },
+    {
+      "ordinal": 111,
+      "value_sha256": "21927911bf09b6438ea2a3c48e2f8e0713e636d89990a0938ab78e63132b6e4d",
+      "paths": [
+        "/records/8/record/members/0"
+      ]
+    },
+    {
+      "ordinal": 112,
+      "value_sha256": "87c5276a13ed2ada10fa3c6455721f47973682508fc3ba103b322d816afb3a29",
+      "paths": [
+        "/records/8/record/members/1"
+      ]
+    },
+    {
+      "ordinal": 113,
+      "value_sha256": "768a897c20f2be220a96a5ad29b2d0fb8894544a536b6723859f40fd94fc0d95",
+      "paths": [
+        "/records/8/record/members/2"
+      ]
+    },
+    {
+      "ordinal": 114,
+      "value_sha256": "eb141a13c4749b06274e14a09c442b866e4326b5cac89109424eaa9324dea42e",
+      "paths": [
+        "/records/8/record/members/3"
+      ]
+    },
+    {
+      "ordinal": 115,
+      "value_sha256": "a7b6bc5a352f8649f73d8166665dda99ef774ed6802dd8a2a6cb22ea9d04c551",
+      "paths": [
+        "/records/8/record/members/4"
+      ]
+    },
+    {
+      "ordinal": 116,
+      "value_sha256": "a3190e8f6c34516aa76811d7ccafb75677a697ade0321a3f2266a80dd1f9bc7f",
+      "paths": [
+        "/records/8/record/members/5"
+      ]
+    },
+    {
+      "ordinal": 117,
+      "value_sha256": "1b8f8361fc37619107fbe489674fcd8716820fc872ed070432d2460106f80801",
+      "paths": [
+        "/records/8/record/members/6"
+      ]
+    },
+    {
+      "ordinal": 118,
+      "value_sha256": "496c730b4c055e857ea46752b8eef6cc911d71f0458e2f0d963d543a3aedf192",
+      "paths": [
+        "/records/8/record/members/7"
+      ]
+    },
+    {
+      "ordinal": 119,
+      "value_sha256": "cf2a37c01f2899a19cb0f6efe5bbf54bd90e23e10fcb7c6b2afd8ff6bc5fbfc1",
+      "paths": [
+        "/records/8/record/name"
+      ]
+    },
+    {
+      "ordinal": 120,
+      "value_sha256": "6dd27673855e78c86e542938ccab38563859b0bb40db3d6b3ffc4546188c43fa",
+      "paths": [
+        "/records/8/record/noninferable_from_this_offer"
+      ]
+    },
+    {
+      "ordinal": 121,
+      "value_sha256": "29bb7952ad62888153e62a1c0cd5d375cfd9ef6dafde5590324f11de8d40b36d",
+      "paths": [
+        "/records/8/record/receiving_questions"
+      ]
+    },
+    {
+      "ordinal": 122,
+      "value_sha256": "27f538c8b35da4dbc06d37061e2bbdc2cb723315b87ca1ecf8f9c5d6ed18c3a7",
+      "paths": [
+        "/records/8/record/reentry_basis"
+      ]
+    },
+    {
+      "ordinal": 123,
+      "value_sha256": "c0de74507b268b40c596dcdb2e8eae2a5467ae8fa4a634e3197337b59334556b",
+      "paths": [
+        "/records/8/record/semantic_offer"
+      ]
+    },
+    {
+      "ordinal": 124,
+      "value_sha256": "013c5a5579424faf336d40c01474cf470f4ed4e0532384bf45cc9f8d15ebf763",
+      "paths": [
+        "/records/9/id",
+        "/records/9/record/group_id"
+      ]
+    },
+    {
+      "ordinal": 125,
+      "value_sha256": "2f9822903ac98b0f1b2b42e6e2f8377c491653421b4840eae14e07caa38e97fd",
+      "paths": [
+        "/records/9/record/lineage",
+        "/records/10/record/lineage",
+        "/records/11/record/lineage",
+        "/records/12/record/lineage",
+        "/records/13/record/lineage",
+        "/records/14/record/lineage",
+        "/records/15/record/lineage",
+        "/records/16/record/lineage"
+      ]
+    },
+    {
+      "ordinal": 126,
+      "value_sha256": "df1e40051eff4bcf9b4ebc93083bfcad7f5195746b3e657de6b72bf3cb8897c3",
+      "paths": [
+        "/records/9/record/members/0"
+      ]
+    },
+    {
+      "ordinal": 127,
+      "value_sha256": "eea502719605f8ec96582d94a0f1738190fe72d16c7b57de48fcfcebfbcb631a",
+      "paths": [
+        "/records/9/record/members/1"
+      ]
+    },
+    {
+      "ordinal": 128,
+      "value_sha256": "12061cdd9a5c92ac2919a8567b74417f879ec93612941fb6bf4fdb941e7003eb",
+      "paths": [
+        "/records/9/record/members/2"
+      ]
+    },
+    {
+      "ordinal": 129,
+      "value_sha256": "00be3dd19f080c4255bba1ed6fcfbe7d8490f6a0299e336c906b212ee035bb80",
+      "paths": [
+        "/records/9/record/members/3"
+      ]
+    },
+    {
+      "ordinal": 130,
+      "value_sha256": "e370b726b942a9efa03d66cc60370da2bcd962fb69ceba7f8e3d8d3a27d2a42f",
+      "paths": [
+        "/records/9/record/members/4"
+      ]
+    },
+    {
+      "ordinal": 131,
+      "value_sha256": "7da069eca0948d1f28ee2d7757f32d086afc1866ea3879473d49af20aa515fbc",
+      "paths": [
+        "/records/9/record/members/5"
+      ]
+    },
+    {
+      "ordinal": 132,
+      "value_sha256": "742fe1df5696bdb805ff8cfcf88538f236d7251f8dfea5a4f878a3ad09ee0e92",
+      "paths": [
+        "/records/9/record/members/6"
+      ]
+    },
+    {
+      "ordinal": 133,
+      "value_sha256": "e16c9047240f1c1c8816fa587c18b121486dd1969dc7f3c3a971b53fd7fc7235",
+      "paths": [
+        "/records/9/record/members/7"
+      ]
+    },
+    {
+      "ordinal": 134,
+      "value_sha256": "28c093421a0d7dfbfad9457e923b75b9d08fd7784d4a52653bced05ade764a3f",
+      "paths": [
+        "/records/9/record/members/8"
+      ]
+    },
+    {
+      "ordinal": 135,
+      "value_sha256": "9c5cbd6619d086c8fb5bbb7cc4492f686aa3de1818f79d965cd4ca5cf8e082e4",
+      "paths": [
+        "/records/9/record/members/9"
+      ]
+    },
+    {
+      "ordinal": 136,
+      "value_sha256": "143ae8cee2c63f5491894695c33dc8fadc3e5fb2b0b11e7a6b242fb24aef9b47",
+      "paths": [
+        "/records/9/record/members/10"
+      ]
+    },
+    {
+      "ordinal": 137,
+      "value_sha256": "194f74af33cfc0865f5400323dc8cbffc414ad49fd4303923f730aea5f79d213",
+      "paths": [
+        "/records/9/record/members/11"
+      ]
+    },
+    {
+      "ordinal": 138,
+      "value_sha256": "586db9902a182825ce022208fa451cb8badc58cef9797c25f663bdb95882d7b5",
+      "paths": [
+        "/records/9/record/name"
+      ]
+    },
+    {
+      "ordinal": 139,
+      "value_sha256": "30f9728082ce51c2485d69666274689d2a1f785bcbdb2e790a341d0f8001cf7b",
+      "paths": [
+        "/records/9/record/noninferable_from_this_offer"
+      ]
+    },
+    {
+      "ordinal": 140,
+      "value_sha256": "f0d0bd935d5d98d3a5a11f647bab1246d45a7ebef07e7b22ef344ba8bb8dc738",
+      "paths": [
+        "/records/9/record/receiving_questions"
+      ]
+    },
+    {
+      "ordinal": 141,
+      "value_sha256": "172a0227017f1c96d73f37b959e916722bf95acf51bead058dc290283cab61be",
+      "paths": [
+        "/records/9/record/reentry_basis"
+      ]
+    },
+    {
+      "ordinal": 142,
+      "value_sha256": "043ac65e63433f3519c7ba42d1927469e53037e204c4f9b50b86b683f1527df0",
+      "paths": [
+        "/records/9/record/semantic_offer"
+      ]
+    },
+    {
+      "ordinal": 143,
+      "value_sha256": "1284fd4d4fbee3fba71f87d883b8fec73049bbfe3ae1a63f4e0ee1d57057c99d",
+      "paths": [
+        "/records/10/id",
+        "/records/10/record/group_id"
+      ]
+    },
+    {
+      "ordinal": 144,
+      "value_sha256": "229921285c7e2e77e64a07913b97f968aa4b54370f279a99cc81c8226f2fe54e",
+      "paths": [
+        "/records/10/record/members/0"
+      ]
+    },
+    {
+      "ordinal": 145,
+      "value_sha256": "8210e0dac999e3d2d32a193352fd586e020a7cc30bd3361b06f74a70c9aeefd5",
+      "paths": [
+        "/records/10/record/members/1"
+      ]
+    },
+    {
+      "ordinal": 146,
+      "value_sha256": "ad3bd16fbc37676cff23d6f193e0bfce2c54a1ae271581923589a641866de911",
+      "paths": [
+        "/records/10/record/members/2"
+      ]
+    },
+    {
+      "ordinal": 147,
+      "value_sha256": "353b5d89c9c27b1684e936bdfd3a77467c4a7f4e27d3071d6f23b8a68f701adc",
+      "paths": [
+        "/records/10/record/members/3"
+      ]
+    },
+    {
+      "ordinal": 148,
+      "value_sha256": "8e3e2c0307fee583555af8f4ad48db8117a32ab08bd478d153016a6297710dce",
+      "paths": [
+        "/records/10/record/members/4"
+      ]
+    },
+    {
+      "ordinal": 149,
+      "value_sha256": "1561472e14129ff258dc99308e5cb057a04a00bd7f878dbe01827a939545eb1a",
+      "paths": [
+        "/records/10/record/name"
+      ]
+    },
+    {
+      "ordinal": 150,
+      "value_sha256": "f7036d0658bcfe22fcc312b0dbca6861da44300fdf0a7afbb0ff75499fb01a1d",
+      "paths": [
+        "/records/10/record/noninferable_from_this_offer"
+      ]
+    },
+    {
+      "ordinal": 151,
+      "value_sha256": "74ff6adaf35d22da35e51078b4db817c4fdf25de458884b7ec7e85ebdd11d4db",
+      "paths": [
+        "/records/10/record/receiving_questions"
+      ]
+    },
+    {
+      "ordinal": 152,
+      "value_sha256": "2bd3949dbdbc87f639f649f1f3610c7fda8e2a382dea35b0cd7842e68455364c",
+      "paths": [
+        "/records/10/record/reentry_basis"
+      ]
+    },
+    {
+      "ordinal": 153,
+      "value_sha256": "d6ad31ee8e3598b4995c573fbd7a2ebab85b0b90d8195acd4a1fa1495f5a9556",
+      "paths": [
+        "/records/10/record/semantic_offer"
+      ]
+    },
+    {
+      "ordinal": 154,
+      "value_sha256": "8c51a3d6300c62031a8ceed4768af0be1e843e302bb378f99c5e1f5432825969",
+      "paths": [
+        "/records/11/id",
+        "/records/11/record/group_id"
+      ]
+    },
+    {
+      "ordinal": 155,
+      "value_sha256": "c81c6cd760737847099ad23a054fcc435475ce02e4acd759faac7e030817e631",
+      "paths": [
+        "/records/11/record/members/0"
+      ]
+    },
+    {
+      "ordinal": 156,
+      "value_sha256": "dfddddbab62610889355f597b711c5cfefb122428b8d87a536ed0984f4a33ff6",
+      "paths": [
+        "/records/11/record/members/1"
+      ]
+    },
+    {
+      "ordinal": 157,
+      "value_sha256": "781b0d6961a43ca4d55524aff1e679c14a8e247158f42d3eba24e508df3e0cfc",
+      "paths": [
+        "/records/11/record/members/2"
+      ]
+    },
+    {
+      "ordinal": 158,
+      "value_sha256": "a638ecc641a4af43e0e627126fd9c873aae4d7b68cdebaa5b10b9cd9d63d0f09",
+      "paths": [
+        "/records/11/record/members/3"
+      ]
+    },
+    {
+      "ordinal": 159,
+      "value_sha256": "82952e00c26e8d557dff2b1a3b805be9635515105a75fc64b519d75e175eb4a9",
+      "paths": [
+        "/records/11/record/members/4"
+      ]
+    },
+    {
+      "ordinal": 160,
+      "value_sha256": "ec4c605b3261ffe1d3b34c79a3d0dc7a2ea48f3c273fecd5be6ac25a9b0c7ba3",
+      "paths": [
+        "/records/11/record/members/5"
+      ]
+    },
+    {
+      "ordinal": 161,
+      "value_sha256": "ddcfce2f93176896211c8019e39261c67ba7febc31c96f6c50196fb96b1b32bd",
+      "paths": [
+        "/records/11/record/members/6"
+      ]
+    },
+    {
+      "ordinal": 162,
+      "value_sha256": "2ab4fdb67cb9fac4c89a19dd35804e2dea8409769a57782e1e965b19ac9649db",
+      "paths": [
+        "/records/11/record/members/7"
+      ]
+    },
+    {
+      "ordinal": 163,
+      "value_sha256": "55ed023de661368ce933d9f8fcbd9b39ad03946d80e0563fe1983845ee79eb94",
+      "paths": [
+        "/records/11/record/name"
+      ]
+    },
+    {
+      "ordinal": 164,
+      "value_sha256": "183d868d20d6e9ca72d0cf339f9858ad548fdfb9a7a84ab5bf512a75915f647c",
+      "paths": [
+        "/records/11/record/noninferable_from_this_offer"
+      ]
+    },
+    {
+      "ordinal": 165,
+      "value_sha256": "a11aca77175fcf80ab85a3a41dbd7870b0891a1274f8077a59003274adfb9892",
+      "paths": [
+        "/records/11/record/receiving_questions"
+      ]
+    },
+    {
+      "ordinal": 166,
+      "value_sha256": "15ff4b0aab43816fd3bf36353276f3d2edfcc3c83b13deb8e5c35c3a5bdee5fc",
+      "paths": [
+        "/records/11/record/reentry_basis"
+      ]
+    },
+    {
+      "ordinal": 167,
+      "value_sha256": "9ac32e9de9a6e743861660053c8423857f73a36171d0b05f69603f1c97b4188d",
+      "paths": [
+        "/records/11/record/semantic_offer"
+      ]
+    },
+    {
+      "ordinal": 168,
+      "value_sha256": "96451297fa87b507fcb25fd87ecc1bfdb6f8f5daf53cbc6b4b470264e248301e",
+      "paths": [
+        "/records/12/id",
+        "/records/12/record/group_id"
+      ]
+    },
+    {
+      "ordinal": 169,
+      "value_sha256": "cb84c57cb83391bde11857c42fe6920849b64c32e2cd14cc91ced355286db8ea",
+      "paths": [
+        "/records/12/record/members/0"
+      ]
+    },
+    {
+      "ordinal": 170,
+      "value_sha256": "b61214da6d3cdcba130effe23d77ab4ab19f6db95cdc6ba593061f1c3ae34e4e",
+      "paths": [
+        "/records/12/record/members/1"
+      ]
+    },
+    {
+      "ordinal": 171,
+      "value_sha256": "187133557a1ee5630b908993c4525eb08236b916ff6b965cfaff1b9d7ea845c8",
+      "paths": [
+        "/records/12/record/members/2"
+      ]
+    },
+    {
+      "ordinal": 172,
+      "value_sha256": "2557a236b7647671e68786c2f83aa37826b2d3273457de474c5edc727f6d03df",
+      "paths": [
+        "/records/12/record/members/3"
+      ]
+    },
+    {
+      "ordinal": 173,
+      "value_sha256": "eb6704fd5bde47e7b7da02e109cebfda0cda8ce5daa980f9168b31a347a01174",
+      "paths": [
+        "/records/12/record/members/4"
+      ]
+    },
+    {
+      "ordinal": 174,
+      "value_sha256": "ba0707856b787b20fcd2b9ea937f55e7ae67bc3d9b261198fff8ed2ea017ff92",
+      "paths": [
+        "/records/12/record/members/5"
+      ]
+    },
+    {
+      "ordinal": 175,
+      "value_sha256": "8b676e88f6229cd440cc797c1c58c48f27025dcc9b31a207ce0662f4f02d13b2",
+      "paths": [
+        "/records/12/record/members/6"
+      ]
+    },
+    {
+      "ordinal": 176,
+      "value_sha256": "e139449151ec5d59c5c14ec8a2be2895eb4b44886f2bc5b92973f44394cdbb18",
+      "paths": [
+        "/records/12/record/members/7"
+      ]
+    },
+    {
+      "ordinal": 177,
+      "value_sha256": "4e2dc7bc2d70607b615c0024c2c7db29c7b95ca4e07794b2326a9d45c2187d64",
+      "paths": [
+        "/records/12/record/members/8"
+      ]
+    },
+    {
+      "ordinal": 178,
+      "value_sha256": "b5713e573bc21f897a9d15c5892b3bfc798dcb0069a86f961d891c4198290922",
+      "paths": [
+        "/records/12/record/name"
+      ]
+    },
+    {
+      "ordinal": 179,
+      "value_sha256": "4262808b36c667032601dcacf01f12dab18851aa64db336900ee94fb9b2bacb7",
+      "paths": [
+        "/records/12/record/noninferable_from_this_offer"
+      ]
+    },
+    {
+      "ordinal": 180,
+      "value_sha256": "4db66473290b646aa5806c66dbbb4391421d16b1f7688ca13dca98f25f71015d",
+      "paths": [
+        "/records/12/record/receiving_questions"
+      ]
+    },
+    {
+      "ordinal": 181,
+      "value_sha256": "0c649c229aded4deac0e7f0158f80f4ab15b7efc6f8057e2d66db2236d7ade0b",
+      "paths": [
+        "/records/12/record/reentry_basis"
+      ]
+    },
+    {
+      "ordinal": 182,
+      "value_sha256": "a6e8062fba2aef8b4a8c87ba62a6e29f00426609f8c93f4c63f438949fe180f8",
+      "paths": [
+        "/records/12/record/semantic_offer"
+      ]
+    },
+    {
+      "ordinal": 183,
+      "value_sha256": "4f9a23a3bec1d62b9a6e74f38a8bdcf9ccd4d27d2f02efa64420626baa171867",
+      "paths": [
+        "/records/13/id",
+        "/records/13/record/group_id"
+      ]
+    },
+    {
+      "ordinal": 184,
+      "value_sha256": "15b0ad5dcde97fdefb4e86fb90b9b507ee295396240b80717d9446ffef641c7d",
+      "paths": [
+        "/records/13/record/members/0"
+      ]
+    },
+    {
+      "ordinal": 185,
+      "value_sha256": "4da908e404efb35fa4b60ff0ff3abcb748451c9dee520dd73b8b0292987df032",
+      "paths": [
+        "/records/13/record/members/1"
+      ]
+    },
+    {
+      "ordinal": 186,
+      "value_sha256": "613c4bb8c11768c348d02ec3f6f8365cf0b133f9ad7b9aeac7aa905d7b76f457",
+      "paths": [
+        "/records/13/record/members/2"
+      ]
+    },
+    {
+      "ordinal": 187,
+      "value_sha256": "e95b160216340ff35d8b86be4d5a03f526a449ad6dbf108c84966a38d625b129",
+      "paths": [
+        "/records/13/record/members/3"
+      ]
+    },
+    {
+      "ordinal": 188,
+      "value_sha256": "77b75dd96f8d80d2273bd0fd61d4180bf3a7833b83d87e104d3287f3d70ba160",
+      "paths": [
+        "/records/13/record/members/4"
+      ]
+    },
+    {
+      "ordinal": 189,
+      "value_sha256": "ff094f4279480d9bfb7a5fcef58a45e2468f61e445f408287da3e0f94b2ead6b",
+      "paths": [
+        "/records/13/record/members/5"
+      ]
+    },
+    {
+      "ordinal": 190,
+      "value_sha256": "7ff62ef3c7ffe4626eef5c9804db0220b6c90e4902a2f16f40a8be852ea05615",
+      "paths": [
+        "/records/13/record/members/6"
+      ]
+    },
+    {
+      "ordinal": 191,
+      "value_sha256": "b975733e6ca40ea4b27fcebb2e2dbc0ec707d2fbc3e639a525dc5c62ebb8acd8",
+      "paths": [
+        "/records/13/record/members/7"
+      ]
+    },
+    {
+      "ordinal": 192,
+      "value_sha256": "139e07576e47375d00738f74f2667d3936a43378b02a4b91be36cc9d6bf3acb7",
+      "paths": [
+        "/records/13/record/members/8"
+      ]
+    },
+    {
+      "ordinal": 193,
+      "value_sha256": "b4710f35fb64eeffae7b359142ce0b969b9e00ed3b64a706e16d7e8a03b456be",
+      "paths": [
+        "/records/13/record/members/9"
+      ]
+    },
+    {
+      "ordinal": 194,
+      "value_sha256": "73ce5a752047b8944378073c407151bb1aac9f1c3dd2bb6e60f88bee288f57d5",
+      "paths": [
+        "/records/13/record/members/10"
+      ]
+    },
+    {
+      "ordinal": 195,
+      "value_sha256": "38745d2ab95a0eff8ee25d7de9d0ace3d845d940f2326c7233bb5d1c9eb5767f",
+      "paths": [
+        "/records/13/record/members/11"
+      ]
+    },
+    {
+      "ordinal": 196,
+      "value_sha256": "6f80c75ccc2d224218702d6b219151cfc973552bd4ca049356296526b1e2c9b2",
+      "paths": [
+        "/records/13/record/name"
+      ]
+    },
+    {
+      "ordinal": 197,
+      "value_sha256": "c9517e114f199af8b086ff7a463b8e40cb34d0523209a1b7cb337b270f53b84b",
+      "paths": [
+        "/records/13/record/noninferable_from_this_offer"
+      ]
+    },
+    {
+      "ordinal": 198,
+      "value_sha256": "4751af55c321ec8bfc8d9d754ab3a12f3ce6b1bc8afef9dcb4a02bf484685969",
+      "paths": [
+        "/records/13/record/receiving_questions"
+      ]
+    },
+    {
+      "ordinal": 199,
+      "value_sha256": "295d40136cfe665a31b9185c181467cd3c941efcb909e13dfbd3b402a3dd2f61",
+      "paths": [
+        "/records/13/record/reentry_basis"
+      ]
+    },
+    {
+      "ordinal": 200,
+      "value_sha256": "d95e8190057b00b2566eafff72a2397ede1ca0d8fac383911fb98750c8905faa",
+      "paths": [
+        "/records/13/record/semantic_offer"
+      ]
+    },
+    {
+      "ordinal": 201,
+      "value_sha256": "8c90251bcfc4358ac135c11e0b90ea7ded09c9f912326579cf2dd92b328bc359",
+      "paths": [
+        "/records/14/id",
+        "/records/14/record/group_id"
+      ]
+    },
+    {
+      "ordinal": 202,
+      "value_sha256": "37be168511c403087826eb360dd8be620c762ef8bf9e9b9f1c4de5530513bcd3",
+      "paths": [
+        "/records/14/record/members/0"
+      ]
+    },
+    {
+      "ordinal": 203,
+      "value_sha256": "226c12b54eb4c7cf15935ba17490d91398f9078d69d216331c72d7832cbf50b9",
+      "paths": [
+        "/records/14/record/members/1"
+      ]
+    },
+    {
+      "ordinal": 204,
+      "value_sha256": "055f27046a1bc5eb4b5e64c880bfe0bcf28e032bb55f341cae0f48233e07cc56",
+      "paths": [
+        "/records/14/record/members/2"
+      ]
+    },
+    {
+      "ordinal": 205,
+      "value_sha256": "9ef0fe535b959ee31d6c91893b1fd39d0d2e5635aede869ee1bf52c1ae6644b9",
+      "paths": [
+        "/records/14/record/members/3"
+      ]
+    },
+    {
+      "ordinal": 206,
+      "value_sha256": "edcfdd8effdb90f57dffe45c7c5f5a190d8033bc6cd5f06ba4f48eacf9a0af8d",
+      "paths": [
+        "/records/14/record/members/4"
+      ]
+    },
+    {
+      "ordinal": 207,
+      "value_sha256": "c385195ba2c5544f7222cb8b50e4ca56bd16c1f75356766165282be8f5fc2bf9",
+      "paths": [
+        "/records/14/record/members/5"
+      ]
+    },
+    {
+      "ordinal": 208,
+      "value_sha256": "3de1343b32a5afd345ae9e5976aebb0feed22d41e8d37da80428cff927c33021",
+      "paths": [
+        "/records/14/record/members/6"
+      ]
+    },
+    {
+      "ordinal": 209,
+      "value_sha256": "de3bc74cd869038e6e54f24c87c002e20d5793bd2c3135cfafbbb1971b64db5d",
+      "paths": [
+        "/records/14/record/members/7"
+      ]
+    },
+    {
+      "ordinal": 210,
+      "value_sha256": "6bcfa73dbcd406c04c1e0544a816ac6958297497f81c83ab305004baabfbb6ef",
+      "paths": [
+        "/records/14/record/members/8"
+      ]
+    },
+    {
+      "ordinal": 211,
+      "value_sha256": "a8b43d3cf956bf1aa82ee216464636f0485d9ed9d435441689930d9fe85db4ea",
+      "paths": [
+        "/records/14/record/name"
+      ]
+    },
+    {
+      "ordinal": 212,
+      "value_sha256": "cece8ab9c97b129a3dd498b06f45ad5f1831e067cbf09eb6706eb9008c33801d",
+      "paths": [
+        "/records/14/record/noninferable_from_this_offer"
+      ]
+    },
+    {
+      "ordinal": 213,
+      "value_sha256": "3681cc0f8ca4487cdfd6b27a7249661581f81bd66d2d02bb2ec6f446a2de3014",
+      "paths": [
+        "/records/14/record/receiving_questions"
+      ]
+    },
+    {
+      "ordinal": 214,
+      "value_sha256": "1e58abdcb6c4eb79d55628db133727eb2e0d2e358d72cf06f89694976356ea48",
+      "paths": [
+        "/records/14/record/reentry_basis"
+      ]
+    },
+    {
+      "ordinal": 215,
+      "value_sha256": "356d010c606409b62fe5baf925b304e0597291f73a71203a0e4993558eab87e3",
+      "paths": [
+        "/records/14/record/semantic_offer"
+      ]
+    },
+    {
+      "ordinal": 216,
+      "value_sha256": "8aae2c96e41e2785288eddc53c3617d95daa5f6e91f881f66ce749bf7dc82669",
+      "paths": [
+        "/records/15/id",
+        "/records/15/record/group_id"
+      ]
+    },
+    {
+      "ordinal": 217,
+      "value_sha256": "55ec00dcf2e3975ba944bd6958b926add98e0aaa07ecdb07ca9fe4c40f17433e",
+      "paths": [
+        "/records/15/record/members/0"
+      ]
+    },
+    {
+      "ordinal": 218,
+      "value_sha256": "7e1080f1889d6fe47175f60de4059ce18108cab18be1db4fbcf00bf504ad6242",
+      "paths": [
+        "/records/15/record/members/1"
+      ]
+    },
+    {
+      "ordinal": 219,
+      "value_sha256": "df35989186dc8f74a4ec03d3d3971bbbd4f87fe7847fd8dc51559fe58469841f",
+      "paths": [
+        "/records/15/record/name"
+      ]
+    },
+    {
+      "ordinal": 220,
+      "value_sha256": "38f16fcf6e03a779222e438306fffda6a1fea105c3db0311826dcc7f1a9a5b06",
+      "paths": [
+        "/records/15/record/noninferable_from_this_offer"
+      ]
+    },
+    {
+      "ordinal": 221,
+      "value_sha256": "eeef8ab48475dd9180c911d4470dcd6e65da32b554b22bf7149b2b37938cfdcf",
+      "paths": [
+        "/records/15/record/prior_r5_semantic_offer"
+      ]
+    },
+    {
+      "ordinal": 222,
+      "value_sha256": "3f7713299ae161ba6a153fc1009cdb4f845a752fe06d572670a8a42b66004064",
+      "paths": [
+        "/records/15/record/r7_consumer_clarification"
+      ]
+    },
+    {
+      "ordinal": 223,
+      "value_sha256": "3376a3b3a57b5d211d4e1d33c9328e502e2b31f30895951eb0315d2a856c6476",
+      "paths": [
+        "/records/15/record/r8_consumer_clarification"
+      ]
+    },
+    {
+      "ordinal": 224,
+      "value_sha256": "087a20414e15c335d66e2783d9f9596bd4c760e0c5ef113e95802069d891fe9f",
+      "paths": [
+        "/records/15/record/receiving_questions"
+      ]
+    },
+    {
+      "ordinal": 225,
+      "value_sha256": "feac991a6a826480dbaa6c7b61dbc1e2a17f22fd70dd16610c51c941613da54e",
+      "paths": [
+        "/records/15/record/reentry_basis"
+      ]
+    },
+    {
+      "ordinal": 226,
+      "value_sha256": "4452d144ccd871fc4830ff73cac5e5712e4a3e0be4158405a0e3a312f08569d5",
+      "paths": [
+        "/records/15/record/semantic_offer"
+      ]
+    },
+    {
+      "ordinal": 227,
+      "value_sha256": "69167d7547986653898e045935e31dda2509a900570ad919450e86744c7e22b2",
+      "paths": [
+        "/records/16/id",
+        "/records/16/record/group_id"
+      ]
+    },
+    {
+      "ordinal": 228,
+      "value_sha256": "6b886c76a1e4005a818ace21ac3bd2a0359ab1fa238c79491eb4ee62a38f2c68",
+      "paths": [
+        "/records/16/record/members/0"
+      ]
+    },
+    {
+      "ordinal": 229,
+      "value_sha256": "c5929c6f695e38df6add3bed3d009012501082202942c19cbb2af6e5a35b9ac8",
+      "paths": [
+        "/records/16/record/members/1"
+      ]
+    },
+    {
+      "ordinal": 230,
+      "value_sha256": "f2ef5fcb65d0b45d21f1e5013815edfa3696ff29c09a163d15a25c7dfba5dcb2",
+      "paths": [
+        "/records/16/record/members/2"
+      ]
+    },
+    {
+      "ordinal": 231,
+      "value_sha256": "b843c8d0f3a844e4daa95579af1370baa8412af4492fbe2fddcd7f34767677e3",
+      "paths": [
+        "/records/16/record/members/3"
+      ]
+    },
+    {
+      "ordinal": 232,
+      "value_sha256": "75bbcec32b79cd0479b92e1891533ef7e3f8785071769420776cd3f8009215af",
+      "paths": [
+        "/records/16/record/members/4"
+      ]
+    },
+    {
+      "ordinal": 233,
+      "value_sha256": "4a9170e9c8ccb0f7e476dbbab3c34bd100f8a3ce0498f6878bbbf49069b2de6a",
+      "paths": [
+        "/records/16/record/members/5"
+      ]
+    },
+    {
+      "ordinal": 234,
+      "value_sha256": "46283cdcd332d453891da496af71d9f6ea3c7fc6a98f440353b4b902d19c23f8",
+      "paths": [
+        "/records/16/record/members/6"
+      ]
+    },
+    {
+      "ordinal": 235,
+      "value_sha256": "a1a6dd967bb7a0e2c3f052166a5fe05dc4f5ba1713b83119e38870cb2d840741",
+      "paths": [
+        "/records/16/record/members/7"
+      ]
+    },
+    {
+      "ordinal": 236,
+      "value_sha256": "35ed4ade52744cdb6c1b21ab03b40fa36d30db21ab096a33a32dd15113061eb4",
+      "paths": [
+        "/records/16/record/name"
+      ]
+    },
+    {
+      "ordinal": 237,
+      "value_sha256": "a5c95f8664ecbe10bc86effde1d7c55692fe71b545fbd559c7becdb8fe570e8d",
+      "paths": [
+        "/records/16/record/noninferable_from_this_offer"
+      ]
+    },
+    {
+      "ordinal": 238,
+      "value_sha256": "a3dcf08507010aa5d55257d6dd64f3949c369b6493a5e76fdb43da81365a9fb2",
+      "paths": [
+        "/records/16/record/receiving_questions"
+      ]
+    },
+    {
+      "ordinal": 239,
+      "value_sha256": "4e39f98818b37958a844a4b8cf2546fba23eac81e0cd9c23a9190e768b847741",
+      "paths": [
+        "/records/16/record/reentry_basis"
+      ]
+    },
+    {
+      "ordinal": 240,
+      "value_sha256": "c011fb526738516b15acde42d2768350dbfe896538ec1d0df5d9c66ddb572d25",
+      "paths": [
+        "/records/16/record/semantic_offer"
+      ]
+    },
+    {
+      "ordinal": 241,
+      "value_sha256": "2fd6fe5cea9170f6730a5d69bb07d9d7ef7e2415a8f2154a542f90adceeb5c06",
+      "paths": [
+        "/records/17/id",
+        "/records/17/record/group_id"
+      ]
+    },
+    {
+      "ordinal": 242,
+      "value_sha256": "145c600a4a7500ec5e8b3723f206869c3ac0a30a004f2786be3f2c1403796b5b",
+      "paths": [
+        "/records/17/record/lineage",
+        "/records/18/record/lineage",
+        "/records/19/record/lineage",
+        "/records/20/record/lineage",
+        "/records/21/record/lineage",
+        "/records/22/record/lineage",
+        "/records/23/record/lineage",
+        "/records/24/record/lineage"
+      ]
+    },
+    {
+      "ordinal": 243,
+      "value_sha256": "eab6d9e798aff5c95d4b191559a5d0c6dff2fd0f1441ceebe6bbda51425827cc",
+      "paths": [
+        "/records/17/record/members/0"
+      ]
+    },
+    {
+      "ordinal": 244,
+      "value_sha256": "f61a765a3fbd5488f12f4199663c61a09c19c10ea7cdb8a9c52f12a356d54cae",
+      "paths": [
+        "/records/17/record/members/1"
+      ]
+    },
+    {
+      "ordinal": 245,
+      "value_sha256": "b1a7172fd19f3b72738f49ec408669a3b89ba103a2aab8f134ee96a2d17bcf4c",
+      "paths": [
+        "/records/17/record/members/2"
+      ]
+    },
+    {
+      "ordinal": 246,
+      "value_sha256": "f36b3556fedd5c34160ea3976a71e93380e4f8119849652a210712e9de9be43c",
+      "paths": [
+        "/records/17/record/members/3"
+      ]
+    },
+    {
+      "ordinal": 247,
+      "value_sha256": "b799ed782f667671bc55ab8ed95b8d2bcbf82fd8fd86038c218fded12b501a67",
+      "paths": [
+        "/records/17/record/members/4"
+      ]
+    },
+    {
+      "ordinal": 248,
+      "value_sha256": "dd3ef1632a3500d11b1f7998e3bd07febe6ef39f4978cbb1eed4e50ce56b78a9",
+      "paths": [
+        "/records/17/record/members/5"
+      ]
+    },
+    {
+      "ordinal": 249,
+      "value_sha256": "d86048f94bb9fc7ce87ccc7d5693b249278ef41ec70f1edea470cc90c111c2a2",
+      "paths": [
+        "/records/17/record/members/6"
+      ]
+    },
+    {
+      "ordinal": 250,
+      "value_sha256": "cc172132cb98cf334254494485f21ef1758a218c9cce0c42a7f440be0cfc9568",
+      "paths": [
+        "/records/17/record/members/7"
+      ]
+    },
+    {
+      "ordinal": 251,
+      "value_sha256": "14a33b9fe4fc2154f850168fa43260200dfc4e10a893c705bf6f3b54b0e9625c",
+      "paths": [
+        "/records/17/record/members/8"
+      ]
+    },
+    {
+      "ordinal": 252,
+      "value_sha256": "fa613d1a74cf87af94d637bc006e6e5a35d41d38c9a1f7905916564b51563acd",
+      "paths": [
+        "/records/17/record/members/9"
+      ]
+    },
+    {
+      "ordinal": 253,
+      "value_sha256": "fa903dd8582c9c7e0bd1233858965d49dde7b5b11d28c54841a49510339aae1a",
+      "paths": [
+        "/records/17/record/members/10"
+      ]
+    },
+    {
+      "ordinal": 254,
+      "value_sha256": "8c786e338eb399173181abc16e086c60361912b9573e1e9ae5ba75d5d5e4e00b",
+      "paths": [
+        "/records/17/record/name"
+      ]
+    },
+    {
+      "ordinal": 255,
+      "value_sha256": "76bf35af4ef5b92a4c70ed492274d11685df80ccfce93bd9d5fe4412eb86d738",
+      "paths": [
+        "/records/17/record/noninferable_from_this_offer"
+      ]
+    },
+    {
+      "ordinal": 256,
+      "value_sha256": "6f8a63a651d4ba6b525a508ea911bca33fe0cbfdc238bad7b32d0aa5a6e0f306",
+      "paths": [
+        "/records/17/record/receiving_questions"
+      ]
+    },
+    {
+      "ordinal": 257,
+      "value_sha256": "2214dbca01e137871dbab55f84532b8d86389f96a47167aaac127fda3a20f116",
+      "paths": [
+        "/records/17/record/reentry_basis"
+      ]
+    },
+    {
+      "ordinal": 258,
+      "value_sha256": "b9c43bd02923bc38d3ce611f8d230a0cf69354b9b6408856ca1062315ad4b21c",
+      "paths": [
+        "/records/17/record/semantic_offer"
+      ]
+    },
+    {
+      "ordinal": 259,
+      "value_sha256": "c5d4ae74948d7c6d7271612fc291c66af0f64dc7537266b9d04e9b47a34920ed",
+      "paths": [
+        "/records/18/id",
+        "/records/18/record/group_id"
+      ]
+    },
+    {
+      "ordinal": 260,
+      "value_sha256": "1e8c2e9d5a363e9f392aa7b809457dd54142fc9a8e9ecf3c331623eaa54f6dc2",
+      "paths": [
+        "/records/18/record/members/0"
+      ]
+    },
+    {
+      "ordinal": 261,
+      "value_sha256": "3ff7ea8c069c9e596e7391301120377a7ea50338af5bd2572a17c47599066dd8",
+      "paths": [
+        "/records/18/record/members/1"
+      ]
+    },
+    {
+      "ordinal": 262,
+      "value_sha256": "7c34258144c433cd1ac2b5fa4fb56f2b2065d2a9684a3f4d8b6e6ffe371abb79",
+      "paths": [
+        "/records/18/record/members/2"
+      ]
+    },
+    {
+      "ordinal": 263,
+      "value_sha256": "fbf44226afe0ecbda14831fcc78a789723bf74cd0b1fc03d4af94a3ab88ddc21",
+      "paths": [
+        "/records/18/record/members/3"
+      ]
+    },
+    {
+      "ordinal": 264,
+      "value_sha256": "cc98cc99f0477d69a1e45d73da12485d63ca935232c020b2b09fc1bc6adf475c",
+      "paths": [
+        "/records/18/record/members/4"
+      ]
+    },
+    {
+      "ordinal": 265,
+      "value_sha256": "bd3fd4d05400b3f3a397598bcd3abb46e7e2d83904acc031fe502a9b7544fc1f",
+      "paths": [
+        "/records/18/record/members/5"
+      ]
+    },
+    {
+      "ordinal": 266,
+      "value_sha256": "658a999f27a50f08fb3f9b384c86d50803cf6fddca0dfd4f9b19555c791f09b5",
+      "paths": [
+        "/records/18/record/members/6"
+      ]
+    },
+    {
+      "ordinal": 267,
+      "value_sha256": "e842f0109f59083f3a3cf60d7ca2092b151f9a9b6dbe3a5c63590d1db2644a14",
+      "paths": [
+        "/records/18/record/members/7"
+      ]
+    },
+    {
+      "ordinal": 268,
+      "value_sha256": "519566753fe84e04c96b52f811cd9935b08e6e2a8889f8960a7daf9129b26112",
+      "paths": [
+        "/records/18/record/members/8"
+      ]
+    },
+    {
+      "ordinal": 269,
+      "value_sha256": "eed6e77ddeff68400c424326b1d8e102c87e4f65f7037d1e45f9d85e3a9e5bd5",
+      "paths": [
+        "/records/18/record/members/9"
+      ]
+    },
+    {
+      "ordinal": 270,
+      "value_sha256": "18a1bb7fc7d902054cb3d7d98b21ddce8612d5a456283d6d525df2a0df4280e9",
+      "paths": [
+        "/records/18/record/members/10"
+      ]
+    },
+    {
+      "ordinal": 271,
+      "value_sha256": "1058588dfd7650e6985d27ca9fb4e262b194e6105c0440e0adc5daeb0ced5876",
+      "paths": [
+        "/records/18/record/members/11"
+      ]
+    },
+    {
+      "ordinal": 272,
+      "value_sha256": "ce90813823b99f90ff644d51eba4394d882be8e5d6d3ec167a17dce86a8898b1",
+      "paths": [
+        "/records/18/record/members/12"
+      ]
+    },
+    {
+      "ordinal": 273,
+      "value_sha256": "9ef31d04635ef20557be92dfc6126c6cddbf623467a13557252f318df37f8e7d",
+      "paths": [
+        "/records/18/record/name"
+      ]
+    },
+    {
+      "ordinal": 274,
+      "value_sha256": "cc98dfd376e1706bcbbc401f42cc20f3b4062d0b2cae634e50d91bb039af2148",
+      "paths": [
+        "/records/18/record/noninferable_from_this_offer"
+      ]
+    },
+    {
+      "ordinal": 275,
+      "value_sha256": "191325e4281fed9fe935749d15731a285c91f363edaab6993dc24e60d8298718",
+      "paths": [
+        "/records/18/record/receiving_questions"
+      ]
+    },
+    {
+      "ordinal": 276,
+      "value_sha256": "45ea20f6f48bb5d9c8c6049e56d1ae9d6e7e5fbf7579fd72f8497b71567fa198",
+      "paths": [
+        "/records/18/record/reentry_basis"
+      ]
+    },
+    {
+      "ordinal": 277,
+      "value_sha256": "f8a18d47161f73fc2e52ddf3867b636765ae03ceb9ec4bae10dc6be55a4c2e4e",
+      "paths": [
+        "/records/18/record/semantic_offer"
+      ]
+    },
+    {
+      "ordinal": 278,
+      "value_sha256": "a742996b9eb89ff40e5d9cb57a9524524a267d4dbad951cd9ea61d06dabf034d",
+      "paths": [
+        "/records/19/id",
+        "/records/19/record/group_id"
+      ]
+    },
+    {
+      "ordinal": 279,
+      "value_sha256": "4ffabd38378e656389c509522ed1cb9d31abd38a1a86229e7b54cfab8c00951c",
+      "paths": [
+        "/records/19/record/members/0"
+      ]
+    },
+    {
+      "ordinal": 280,
+      "value_sha256": "9098f651081f65898a95e11453321edafc7428fbe2494a7ffa514d508b0a0383",
+      "paths": [
+        "/records/19/record/members/1"
+      ]
+    },
+    {
+      "ordinal": 281,
+      "value_sha256": "61d7d30e9e3a3f5195879b28dc8581493e709a463cedb2299012da132cb98d82",
+      "paths": [
+        "/records/19/record/members/2"
+      ]
+    },
+    {
+      "ordinal": 282,
+      "value_sha256": "e5305f81887d978495a01dd80c42897d99d0bd5f2fb05276c55f3a5135a78dcc",
+      "paths": [
+        "/records/19/record/members/3"
+      ]
+    },
+    {
+      "ordinal": 283,
+      "value_sha256": "c141cf9c394e5476624e001837897b9379fa1d91510ba7cc313f81532847f3a3",
+      "paths": [
+        "/records/19/record/members/4"
+      ]
+    },
+    {
+      "ordinal": 284,
+      "value_sha256": "af34cf4400000cd2ce19517fa4ff34715066a5ddaa87afaa1ddb05732262b97d",
+      "paths": [
+        "/records/19/record/members/5"
+      ]
+    },
+    {
+      "ordinal": 285,
+      "value_sha256": "f6fdda0eecf4f3c0cdd20a9014d72da20622741671ed7edf44a22271fe6db85b",
+      "paths": [
+        "/records/19/record/name"
+      ]
+    },
+    {
+      "ordinal": 286,
+      "value_sha256": "aee3771ff3c6270ac1906dd4f42f46d2d65da1cefd9ed114c719b766934da45a",
+      "paths": [
+        "/records/19/record/noninferable_from_this_offer"
+      ]
+    },
+    {
+      "ordinal": 287,
+      "value_sha256": "a794956c97c28ed1f50dd894310a3d1ec186671b4b1e2cc663ab123c43f8fb05",
+      "paths": [
+        "/records/19/record/receiving_questions"
+      ]
+    },
+    {
+      "ordinal": 288,
+      "value_sha256": "b9c9e811fc555ea90211c29ff601b421384310954b2a152ef1f1b200b0879ab2",
+      "paths": [
+        "/records/19/record/reentry_basis"
+      ]
+    },
+    {
+      "ordinal": 289,
+      "value_sha256": "1c74aa6f5458c1586baa8329a4cb3f9528c5f59e5f3f02e6f5a52ea46226f960",
+      "paths": [
+        "/records/19/record/semantic_offer"
+      ]
+    },
+    {
+      "ordinal": 290,
+      "value_sha256": "fb878e07361a2ab3a66305eeacd851fa7c863a283733a16f2cbaad75ca02aadf",
+      "paths": [
+        "/records/20/id",
+        "/records/20/record/group_id"
+      ]
+    },
+    {
+      "ordinal": 291,
+      "value_sha256": "17dbe20451cb77b74b96e92f6425b4df33ebdfea6c5025dd2d7c0de87f0b8064",
+      "paths": [
+        "/records/20/record/members/0"
+      ]
+    },
+    {
+      "ordinal": 292,
+      "value_sha256": "e909ed2f14a25c9e1908fb4ad1441770f0db89bfd3c9ce3b5925115de156192f",
+      "paths": [
+        "/records/20/record/members/1"
+      ]
+    },
+    {
+      "ordinal": 293,
+      "value_sha256": "89262a9c049e1e01672108f4ac985c2f175155a3e1e3bdab0945da7f0416ce91",
+      "paths": [
+        "/records/20/record/members/2"
+      ]
+    },
+    {
+      "ordinal": 294,
+      "value_sha256": "378f7a401a5b55e391bc6dba11c8947d273250a37e805eda72d226275c87c2b2",
+      "paths": [
+        "/records/20/record/members/3"
+      ]
+    },
+    {
+      "ordinal": 295,
+      "value_sha256": "6d33fbb676fe77b6b5686f4a7d792807ffd9e97a4d433789e6a14982c07fe008",
+      "paths": [
+        "/records/20/record/members/4"
+      ]
+    },
+    {
+      "ordinal": 296,
+      "value_sha256": "7927459268a9473f15d29fe2b07537755c44cbefe0482ed718de84ebab871974",
+      "paths": [
+        "/records/20/record/members/5"
+      ]
+    },
+    {
+      "ordinal": 297,
+      "value_sha256": "62303a0675043307cce05c383a4de2751ab76480a3226a5ed9333a521e560e4e",
+      "paths": [
+        "/records/20/record/members/6"
+      ]
+    },
+    {
+      "ordinal": 298,
+      "value_sha256": "9e278870bf0afa60996fa6640e378ae077e873a0459ac4fbcdfcfab73c86a106",
+      "paths": [
+        "/records/20/record/members/7"
+      ]
+    },
+    {
+      "ordinal": 299,
+      "value_sha256": "1bfea752f5c5375fa27104723fe8730a2a872b98992d0b0e3fede7a7d064e08c",
+      "paths": [
+        "/records/20/record/members/8"
+      ]
+    },
+    {
+      "ordinal": 300,
+      "value_sha256": "68c9ae77e2386a48fe4447f7937c98cff10ea08211a7097ae320df7339d9d8b4",
+      "paths": [
+        "/records/20/record/members/9"
+      ]
+    },
+    {
+      "ordinal": 301,
+      "value_sha256": "9736cf01ee961dd37e6bb18a9b6c21433c6856f43a48f7415869f0e3a3d00380",
+      "paths": [
+        "/records/20/record/name"
+      ]
+    },
+    {
+      "ordinal": 302,
+      "value_sha256": "11dafe78de829996aec42e49fcb3ec07bcf30a1a6c892d1a5dff60ef7582c613",
+      "paths": [
+        "/records/20/record/noninferable_from_this_offer"
+      ]
+    },
+    {
+      "ordinal": 303,
+      "value_sha256": "b0a106ac3339c4c6e3e8eb301c50f6860cadb99b3bf79f4166b6f0d6554ad14c",
+      "paths": [
+        "/records/20/record/receiving_questions"
+      ]
+    },
+    {
+      "ordinal": 304,
+      "value_sha256": "d9d94fdd96bd5382b37e4aa897cb179170680875d3713502e34132217684bb86",
+      "paths": [
+        "/records/20/record/reentry_basis"
+      ]
+    },
+    {
+      "ordinal": 305,
+      "value_sha256": "d2ce9e0792db78abcec60c56b952cea3b234a0dfabfe6d4e7c8ebc25a6bddf8a",
+      "paths": [
+        "/records/20/record/semantic_offer"
+      ]
+    },
+    {
+      "ordinal": 306,
+      "value_sha256": "e766a78af47467ae45f85aef7543183b6fe6765a0f8ade2fce9d791713c17b58",
+      "paths": [
+        "/records/21/id",
+        "/records/21/record/group_id"
+      ]
+    },
+    {
+      "ordinal": 307,
+      "value_sha256": "d356fe5823e581db3b0db7408df30d8f0c191674bd4cf3460f226370386cf378",
+      "paths": [
+        "/records/21/record/members/0"
+      ]
+    },
+    {
+      "ordinal": 308,
+      "value_sha256": "e23e1a6799f78a1f730302c8c812710fb64b7c4e3f79f837134c479017037e0d",
+      "paths": [
+        "/records/21/record/members/1"
+      ]
+    },
+    {
+      "ordinal": 309,
+      "value_sha256": "d25bd4c13666858604dfea62f813714a9dc050fc916d0a7579df3b92c55a35fc",
+      "paths": [
+        "/records/21/record/members/2"
+      ]
+    },
+    {
+      "ordinal": 310,
+      "value_sha256": "04611ba2bab015693980d62b2c1f9e4204b604af5b574dae740e0bdb7c7f0283",
+      "paths": [
+        "/records/21/record/members/3"
+      ]
+    },
+    {
+      "ordinal": 311,
+      "value_sha256": "97619ba3399ed7ba6cc5ca34113e0c108db68b897640d7ac4652d52ba0398211",
+      "paths": [
+        "/records/21/record/members/4"
+      ]
+    },
+    {
+      "ordinal": 312,
+      "value_sha256": "dd279af2f7828ac7f3443fdbba7cb4fce2873ea0de4a135ea09b6f2feb799370",
+      "paths": [
+        "/records/21/record/members/5"
+      ]
+    },
+    {
+      "ordinal": 313,
+      "value_sha256": "5c114a23315f41fb6e5f8f8a686dd19070bfd48e0fe50e1cc06d8659a1e27a6c",
+      "paths": [
+        "/records/21/record/members/6"
+      ]
+    },
+    {
+      "ordinal": 314,
+      "value_sha256": "3a94800a9082b6d82a7d1e8aa54b2c35ecca5b4183f69b7e63efdf8c8f6eeb24",
+      "paths": [
+        "/records/21/record/members/7"
+      ]
+    },
+    {
+      "ordinal": 315,
+      "value_sha256": "c7e66bffc95e2617baa4409091d8c24ee4d2c5c238969081ed4765374d9c84cd",
+      "paths": [
+        "/records/21/record/members/8"
+      ]
+    },
+    {
+      "ordinal": 316,
+      "value_sha256": "335c7dbdd88b5349886cf2d31e4beb2e2572aaa5a25210f0767f4ef31425761f",
+      "paths": [
+        "/records/21/record/members/9"
+      ]
+    },
+    {
+      "ordinal": 317,
+      "value_sha256": "89718d6f1191589bb7f381c388ed42dc6f2b7cdcde700ddac0e7f11217a36909",
+      "paths": [
+        "/records/21/record/members/10"
+      ]
+    },
+    {
+      "ordinal": 318,
+      "value_sha256": "1f10b55cd723339904d0afa5d3d4f2951b0b530fd3c25be6a1231f044e5eb882",
+      "paths": [
+        "/records/21/record/name"
+      ]
+    },
+    {
+      "ordinal": 319,
+      "value_sha256": "37d5d1d23e9db4a80c5a94d9af13cf2c807e8835a1f5ab7cefbf1c3edeb8b17c",
+      "paths": [
+        "/records/21/record/noninferable_from_this_offer"
+      ]
+    },
+    {
+      "ordinal": 320,
+      "value_sha256": "9a0fff48cef55b7e7f33a7266f01bbeaf6a55e655f7e8bf4bc1fbce8b561884a",
+      "paths": [
+        "/records/21/record/receiving_questions"
+      ]
+    },
+    {
+      "ordinal": 321,
+      "value_sha256": "9b623aa739b8bb352b47174ada5f74b9bd6380e93cc43f1146e96bdc2f6e098d",
+      "paths": [
+        "/records/21/record/reentry_basis"
+      ]
+    },
+    {
+      "ordinal": 322,
+      "value_sha256": "76117abd444283b5308888b4e0573611099711015b45fb2daf4089eccc037bff",
+      "paths": [
+        "/records/21/record/semantic_offer"
+      ]
+    },
+    {
+      "ordinal": 323,
+      "value_sha256": "c3df0073d3268d85d615ba3f95cc8358b587fa48866dbf37f10bba7380e99b13",
+      "paths": [
+        "/records/22/id",
+        "/records/22/record/group_id"
+      ]
+    },
+    {
+      "ordinal": 324,
+      "value_sha256": "ac0374a81790b85728f17226d090a88f83763948fa8699488a7739c1f1036de6",
+      "paths": [
+        "/records/22/record/members/0"
+      ]
+    },
+    {
+      "ordinal": 325,
+      "value_sha256": "d37a183491100181563cf35297f667cce7412314340d98f1ef8a2eb1649cce68",
+      "paths": [
+        "/records/22/record/members/1"
+      ]
+    },
+    {
+      "ordinal": 326,
+      "value_sha256": "d42ade35d435cdbab58022f4994ffea53c50b25dc406493897541c3f61387deb",
+      "paths": [
+        "/records/22/record/members/2"
+      ]
+    },
+    {
+      "ordinal": 327,
+      "value_sha256": "fc650596df92a14a47ba788fa9628e1f1480f6f12ab5c8270025f0849e4d244b",
+      "paths": [
+        "/records/22/record/members/3"
+      ]
+    },
+    {
+      "ordinal": 328,
+      "value_sha256": "14a2839d874f7211be92dbb1dc99a3f5bda889a21ac62763b90fc14f4d43252c",
+      "paths": [
+        "/records/22/record/name"
+      ]
+    },
+    {
+      "ordinal": 329,
+      "value_sha256": "7b826c317ad67200b8e130e49cf64389f51fb66fc142392b548159e251ec493e",
+      "paths": [
+        "/records/22/record/noninferable_from_this_offer"
+      ]
+    },
+    {
+      "ordinal": 330,
+      "value_sha256": "5d427c7e27c23af4d79ac135aa081654a40d73ca76c99c0d2a028ce1a65034b7",
+      "paths": [
+        "/records/22/record/receiving_questions"
+      ]
+    },
+    {
+      "ordinal": 331,
+      "value_sha256": "d6d2496e2f1c0700c5a709936ba7af0de371abc2d48c8f97bf4db85f8c5b5d23",
+      "paths": [
+        "/records/22/record/reentry_basis"
+      ]
+    },
+    {
+      "ordinal": 332,
+      "value_sha256": "a8a12f9af75a74ea0c3b3052588199639b433f58c297bd1f5d6c9f734451f90a",
+      "paths": [
+        "/records/22/record/semantic_offer"
+      ]
+    },
+    {
+      "ordinal": 333,
+      "value_sha256": "7f382fe7852168685dc38ddf154ea436bb16cf1fc6e2acac19911f16b381decf",
+      "paths": [
+        "/records/23/id",
+        "/records/23/record/group_id"
+      ]
+    },
+    {
+      "ordinal": 334,
+      "value_sha256": "7eef0ed06786fd3591dd59027e505049623eca8bf9f6f48c7bb58cbe7769e332",
+      "paths": [
+        "/records/23/record/members/0"
+      ]
+    },
+    {
+      "ordinal": 335,
+      "value_sha256": "604728e6eadcc5121da1208b0e205a692b176091765c39d72537acb42a85b051",
+      "paths": [
+        "/records/23/record/members/1"
+      ]
+    },
+    {
+      "ordinal": 336,
+      "value_sha256": "8b5e81cbc336947169db396385d19ac1384b708c55709a69e07b5a4821dce2c2",
+      "paths": [
+        "/records/23/record/members/2"
+      ]
+    },
+    {
+      "ordinal": 337,
+      "value_sha256": "a0e6604a936675ffeefd7e4c516659deeac667a043df372072f09fc8a3616962",
+      "paths": [
+        "/records/23/record/members/3"
+      ]
+    },
+    {
+      "ordinal": 338,
+      "value_sha256": "e5cd207ae7eb85da10bb4a82552a78a241d429f80abd36b3798508c8645caa61",
+      "paths": [
+        "/records/23/record/members/4"
+      ]
+    },
+    {
+      "ordinal": 339,
+      "value_sha256": "e73f99fe960a24009bdf0d1ef8fe57266c7a88461229613626c9fd2e4e49a6b8",
+      "paths": [
+        "/records/23/record/members/5"
+      ]
+    },
+    {
+      "ordinal": 340,
+      "value_sha256": "7f869452d7daf91aeccba8ae6810f1571f0b6b4c943d90e4d5f89ac4b7912916",
+      "paths": [
+        "/records/23/record/members/6"
+      ]
+    },
+    {
+      "ordinal": 341,
+      "value_sha256": "3053d9a31188b8e0d7063e28fa4411a72fb9ea68d10790c38e93a13e27bf4dd8",
+      "paths": [
+        "/records/23/record/members/7"
+      ]
+    },
+    {
+      "ordinal": 342,
+      "value_sha256": "b203b3a789e4f674efd5d5fd1a60ac042094bbeeee32edbb9d757d244cc29946",
+      "paths": [
+        "/records/23/record/name"
+      ]
+    },
+    {
+      "ordinal": 343,
+      "value_sha256": "52e28fa4bf338de78f1530f8c037f260fe6ab54b11476ad0caa40daa1fd067cf",
+      "paths": [
+        "/records/23/record/noninferable_from_this_offer"
+      ]
+    },
+    {
+      "ordinal": 344,
+      "value_sha256": "039e2638024994fd3426a1e26cfc4a5ffbe8724e09573413daa18b6f6fcfdbfc",
+      "paths": [
+        "/records/23/record/receiving_questions"
+      ]
+    },
+    {
+      "ordinal": 345,
+      "value_sha256": "57fc4429004a4032353efc3a584aeb860ce6681e4d308d9ca9ad388de6fb66f8",
+      "paths": [
+        "/records/23/record/reentry_basis"
+      ]
+    },
+    {
+      "ordinal": 346,
+      "value_sha256": "5c04191051f26b29434d4c461b52ce9b504554ecbc57739e24bdb4eb0c93dde3",
+      "paths": [
+        "/records/23/record/semantic_offer"
+      ]
+    },
+    {
+      "ordinal": 347,
+      "value_sha256": "c2be6de5353026123aa25361fbf2732b8e54e8d3e6745c4c714714bce658f907",
+      "paths": [
+        "/records/24/id",
+        "/records/24/record/group_id"
+      ]
+    },
+    {
+      "ordinal": 348,
+      "value_sha256": "188bdcc929ce99021216f891ef2658031a8b101efca1ff5d6f1af1ba93c949c8",
+      "paths": [
+        "/records/24/record/members/0"
+      ]
+    },
+    {
+      "ordinal": 349,
+      "value_sha256": "3b3dc74df60f0d058f28ee0bcfa0b421f554604d968a5ca00fbc58e844bba26b",
+      "paths": [
+        "/records/24/record/members/1"
+      ]
+    },
+    {
+      "ordinal": 350,
+      "value_sha256": "b95f0aca5a1fe7f1ba4b1fef18dfbfbdb4a08c06ef00c65f68336cf9411227ce",
+      "paths": [
+        "/records/24/record/members/2"
+      ]
+    },
+    {
+      "ordinal": 351,
+      "value_sha256": "9a5b42da734268e66502bb0be9e1f2612e6b32d28b0defec2fe9e7b9fa0285a9",
+      "paths": [
+        "/records/24/record/members/3"
+      ]
+    },
+    {
+      "ordinal": 352,
+      "value_sha256": "561a3bbc151370ee28582ef1b46bf56f8d216f323a30c6daaabc010620700380",
+      "paths": [
+        "/records/24/record/members/4"
+      ]
+    },
+    {
+      "ordinal": 353,
+      "value_sha256": "4eb8cf170f6a9c14d561c71dc0a89673294b0efe4a17f0e266ae35453fcbd8f5",
+      "paths": [
+        "/records/24/record/name"
+      ]
+    },
+    {
+      "ordinal": 354,
+      "value_sha256": "f6253466e96321aef95e96a0da4df41e62d04ef9bab34af6876ce8683db098e4",
+      "paths": [
+        "/records/24/record/noninferable_from_this_offer"
+      ]
+    },
+    {
+      "ordinal": 355,
+      "value_sha256": "ffbb67b2e96a703459ff15e1a12c8367ff747670ed2beba70eaa934b452b42ff",
+      "paths": [
+        "/records/24/record/receiving_questions"
+      ]
+    },
+    {
+      "ordinal": 356,
+      "value_sha256": "a90a592a74f1ed687a67ed69bd2d35d616de6f7a8136f96bea90ce7b3a5508db",
+      "paths": [
+        "/records/24/record/reentry_basis"
+      ]
+    },
+    {
+      "ordinal": 357,
+      "value_sha256": "fb98dc21b3cebce08d6f1499d6ebf21155144c69fddc179c842894c044a8bc7f",
+      "paths": [
+        "/records/24/record/semantic_offer"
+      ]
+    }
+  ],
+  "actual_read_by": "/root/safety_receiving",
+  "actual_read_pages": [
+    {
+      "path": "/tmp/css-root-receiving/semantic_group-01.txt",
+      "bytes": 20500,
+      "sha256": "aa6eadcd3822fd9325dfd740c79ab6d3043aeaeb2bdc90d231dd88b6961dace5",
+      "unique_value_ordinals_inclusive": [
+        1,
+        196
+      ],
+      "actual_read": true
+    },
+    {
+      "path": "/tmp/css-root-receiving/semantic_group-02.txt",
+      "bytes": 18525,
+      "sha256": "f0e13b6848d3a73d21385c6f5115beef9c341de3c342830bb0184539a0579cd6",
+      "unique_value_ordinals_inclusive": [
+        197,
+        357
+      ],
+      "actual_read": true
+    }
+  ],
+  "exclusion_audit_supplement": {
+    "path": "/tmp/safety-receiving/common-exclusion-audit.json",
+    "semantic_omissions_read": 0,
+    "all_other_exclusions": "Source locator or hash identity; underlying source not newly read by pointer traversal.",
+    "receiver": "/root/safety_receiving",
+    "receipt": "/tmp/safety-receiving/common-synthesis-read-mask.json"
+  }
+}
