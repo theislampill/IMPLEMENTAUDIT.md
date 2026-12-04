@@ -10,9 +10,9 @@ and issue closure. Whole composed DG18 qualification remains open.
 The product checkpoint is `4bf69bd5a20fd514fd127a44acd023c9cff251e6`, tree
 `e56a0bad4a79aef5700285083494f158eacbea76`. The independently reviewed local
 commit `288d84d3970f7196dad21ff971ba2be8db98b5f9` has that exact tree and different
-commit metadata. The last publication receipt included here is C4
-`bfc9b0bac3f35349e536c2bf6bb46d9a9222a8d2`, tree
-`cec6fe7ba322e077772fa73fb58cbd907ec532d1`. Later record checkpoints add the
+commit metadata. The last verified publication received here is C5
+`feebef7d2513e5eaa204e7239defe990d11cdb02`, tree
+`ac57984cd828657362a65827baa38d56cdbd3a0d`. Later record checkpoints add the
 reviews linked below without modifying the product. Exact current publication
 readback belongs to the PR and subsequent checkpoint receipt.
 
@@ -24,7 +24,11 @@ stale output reuse and has independent review of nine launcher controls, four
 output controls and inspection of an actual current controlled-provider run.
 These scopes do not supply authentic native qualification.
 
-R9 records **41 total obligations, 22 scoped closures and 19 outstanding**.
+R10 records **42 total obligations, 22 scoped closures and 20 outstanding**.
+The [recovery record](RECOVERY-CHECKPOINT.md) preserves the interruption and
+unpublished C6 loss; [public record locations](PUBLIC-RECORD-LOCATIONS.md)
+distinguish available files from original private packets that are now unavailable.
+CP08 separately tracks live native JOIN compiler admission.
 The earlier [R8 review](R8-SCOPE-REVIEW.md) remains historical scoped evidence.
 Existing hosted CI revealed an omitted current C5 compiler admission dependency;
 CP07 is added and IR01/DP01 reopen for its exact successor review and inventory.
@@ -32,8 +36,8 @@ The [independent diagnosis](CP07-SOURCE-ADMISSION-DIAGNOSIS.md) confirms the
 existing guard correctly refuses the changed compiler before provider acquisition.
 A narrow additive repair is in progress and is not included in this record-only
 checkpoint. The separate hosted whitespace failure is corrected by an explicitly
-identified one-byte publication derivative; the original raw and previously
-published RED remain retained. No qualification result is inferred from that edit.
+identified one-byte publication derivative; the previously published RED remains
+in Git history. Original private raw captures are now unavailable after interruption. No qualification result is inferred from that edit.
 
 The final receiving review confirms conditional executor directions and keeps
 native dispatch blocked. CP04 complete descendant/native teardown and RI04 the
@@ -65,8 +69,9 @@ task deadline while readers were still running. Registry-r3 was interrupted
 for an untracked retained fixture; registry-r4 started clean and terminated
 exit 128 because task disk capacity was exhausted during checkout. Exactly three independently inspected clean, reconstructible task clones were
 removed; sealed evidence remained unchanged. The affected official reproducibility
-test then passed. The required registry-r5 is running at exact published product
-4bf; it has no terminal verdict yet. Existing hosted product/C3/C4 runs all failed
+test then passed. Registry-r5 ran at exact published product
+4bf but never yielded a received terminal verdict; its old execution workspace
+is now unavailable. It is not treated as still running or as a completed gate. Existing hosted product/C3/C4 runs all failed
 whitespace validation and skipped the full gate. No partial result supplies a
 full gate PASS or Windows runtime qualification.
 

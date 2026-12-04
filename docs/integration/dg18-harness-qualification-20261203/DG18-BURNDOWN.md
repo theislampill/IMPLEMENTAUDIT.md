@@ -10,26 +10,24 @@ Historical numbered 1–4 and 6–14 and additional item 3 retain the scope reco
 
 No fresh inference is authorized in this environment. The original small subject cannot meet the 32,768-byte reduction minimum. Two natural compactions already observed on that subject do not establish rotation of another subject. The native rows include subject eligibility, protected custody and independent receiving dependencies as well as inference.
 
-## Current reconciled census — R9
+## Current reconciled census — R10
 
-Published draft: [PR #329](https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/329). Last included verified publication: C4 `bfc9b0bac3f35349e536c2bf6bb46d9a9222a8d2`, tree `cec6fe7ba322e077772fa73fb58cbd907ec532d1`. Product checkpoint remains `4bf69bd5a20fd514fd127a44acd023c9cff251e6`, tree `e56a0bad4a79aef5700285083494f158eacbea76`, with a newly discovered current C5 admission gap under diagnosis.
+Published draft: [PR #329](https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/329). Last verified checkpoint: C5 `feebef7d2513e5eaa204e7239defe990d11cdb02`, tree `ac57984cd828657362a65827baa38d56cdbd3a0d`. The twelve-file product remains unchanged at this record-only recovery boundary.
 
-**41 total, 22 scoped closures, 19 outstanding.** R9 adds CP07 and reopens IR01/DP01 for the necessary current-source repair and receiving boundary. R8's historical fourteen scoped closures remain recorded below. Existing hosted CI is adverse evidence, not a full PASS: it rejects trailing whitespace in the public CP06 original-RED derivative and also records an internally failed current C5 prerequisite step that has `continue-on-error`. The latter selects an old compiler digest against the new current compiler.
+**42 total, 22 scoped closures, 20 outstanding.** R10 adds CP08, the separate current native JOIN compiler admission investigation. No closure or acceptance is inferred from recovering source, reinitializing task continuity or publishing this record. See [recovery](RECOVERY-CHECKPOINT.md) and [public availability](PUBLIC-RECORD-LOCATIONS.md).
 
-| Workstream | Outstanding | Closed in R9 | Current state | Next executable action |
+| Workstream | Outstanding | Closed in R10 | Current state | Next executable action |
 |---|---:|---:|---|---|
-| Harness capability | 0 | 0 | Declared controlled-harness scopes unchanged | Preserve exact version and evidence limits |
-| Context-health producer | 5 | 0 | New CP07 current C5 dependency diagnosed | Establish original RED and smallest closed-tuple repair |
-| Rotation integration | 4 | 0 | Existing full qualification active | Receive exact transaction/reader matrices |
-| Deterministic qualification | 0 | 0 | Amended fixture scopes unchanged | Preserve exact preimages and outcomes |
-| Cold receiving | 1 | 0 | Authentic successor unavailable | Keep same-subject receiving prerequisite |
-| Native qualification preparation | 3 | 0 | Conditional instructions reviewed | Admit real subject before inference |
-| Independent review | 3 | 0 | IR01 reopened for affected repair | Review immutable successor source |
-| Draft publication and receiving | 3 | 0 | DP01 reopened; public RED whitespace defect | Preserve raw RED, fix derivative and update inventory |
+| Harness capability | 0 | 0 | Published declared scopes retained | Check successor applicability |
+| Context-health producer | 6 | 0 | CP07 reconstruction; new CP08 diagnosis | Reproduce, repair and independently review affected admission owners |
+| Rotation integration | 4 | 0 | Full and composed gates open | Receive affected exact-candidate qualification |
+| Deterministic qualification | 0 | 0 | Published constructed scopes retained | Recheck only changed premises |
+| Cold receiving | 1 | 0 | Authentic same-subject proof unavailable | Keep custody and receiving prerequisites exact |
+| Native qualification preparation | 3 | 0 | Conditional directions reviewed | Bind successor before entitled native execution |
+| Independent review | 3 | 0 | Source successor and final receiving outstanding | Review immutable packets |
+| Draft publication and receiving | 3 | 0 | C5 recovered; unpublished C6 unavailable | Publish coherent recovery and source successors |
 
-The task disk blocker was repaired after independent clean-clone inspection and evidence-preservation checks; the affected official reproducibility test passed. The required full registry on product4bf is still running and cannot supply a verdict yet. No native, Windows, final-F or acceptance obligation closes.
-
-Historical reports retain their original scope. `burndown.json` and this section own the current reporting projection; neither changes the governing runtime registry.
+Registry-r5 has no received terminal verdict; old private artifacts are now unavailable. No full gate, current Windows runtime, native composition or acceptance claim is made.
 
 ## Initial receiving checkpoint — R0
 
@@ -152,3 +150,9 @@ Existing hosted runs for product4bf, C3 and C4 all stopped at whitespace validat
 The whitespace failure is one trailing space in `evidence/cp06-original-red.log`. That published file is already a path-normalized derivative. Its original raw source, historical public blob and original adverse outcome will be retained; only an explicitly recorded current publication derivative may be normalized. This correction does not consume a new DG18 obligation or change the clock counterexample.
 
 **Candidate:** assigned branch at C4 `bfc9b0bac3f35349e536c2bf6bb46d9a9222a8d2`; product4bf unchanged pending repair. **Claude inference dependency:** unchanged. **Coordination:** principal remote again read back as28fd0cdd; current C5 loader/setup source owners are a newly identified integration dependency. **Next action:** preserve and correct the public derivative, independently diagnose/repair current source admission, and qualify only affected successor premises before another complete gate is claimed.
+
+## R10 — recovery and additional live JOIN admission finding
+
+Previous outstanding **19**, new **1** (CP08), reopened **0**, qualified closures **0**, remaining **20**. The transient workspace and unpublished C6 were lost; published C5 was cloned and independently identified. Historical scoped evidence remains public, while original private packets are unavailable. Separate live JOIN admission still pins the historical compiler at the current compiler path. Its actual reproduction and repair remain open; it is not silently consolidated into CP07.
+
+**Candidate:** assigned branch at recovered C5 `feebef7d2513e5eaa204e7239defe990d11cdb02`. **Claude inference dependency:** missing genuine same-subject events and conditionally missing authentic calibration observations. **Coordination:** principal28fd unchanged; source admissions stay independently composable. **Next action:** publish this record, reconstruct CP07, reproduce CP08 and receive affected qualification/review.

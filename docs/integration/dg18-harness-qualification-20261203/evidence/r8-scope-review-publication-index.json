@@ -4,12 +4,22 @@
   "original_seal_sha256": "01a05feaa3f8acfca1309a388db4fbec838f74b0ebc28c0202fcafe8b24d3a4e",
   "original_sealed_file_count": 8,
   "public_report": "R8-SCOPE-REVIEW.md",
-  "public_report_sha256": "6df0491e5c68674f44018f5a2b83e40169344cc6512531f7b38ce0fa93b9a7da",
+  "public_report_sha256": "46202b75ab8b5e391b8d78339965321cdf2d894df5efc071849561c6861ee237",
   "transformations": [
     "Prose-only call-notation/claim-wording normalization when required by the unchanged repository added-lines checker.",
     "Final newline normalization."
   ],
   "scope": "EXACT_R8_PROPOSED_FOURTEEN_DECLARED_SCOPED_CLOSURES",
   "authority": "NONE",
-  "native_rerun": false
+  "native_rerun": false,
+  "previous_public_report_sha256": "6df0491e5c68674f44018f5a2b83e40169344cc6512531f7b38ce0fa93b9a7da",
+  "hci03_derivative": {
+    "original_public_commit": "feebef7d2513e5eaa204e7239defe990d11cdb02",
+    "reason": "Explicit exclusion wording for unchanged added-lines public-claim checker; no substantive review or scope change.",
+    "replacement_sentence": "No vendor installer integration, protected profiles, authentication or support on untested hosts is claimed.",
+    "native_rerun": false,
+    "original_sentence_reference": "R8-SCOPE-REVIEW.md line49 at feebef7d2513e5eaa204e7239defe990d11cdb02",
+    "original_sentence_sha256": "4ad450474ea8b858faf50fddf3e89b81d555181be21db231c37b31df2b611d67",
+    "recovery_r1_adverse": "The first proposed index repeated the old wording in a quotation; the unchanged checker rejected that JSON line19. The R2 index uses this historical reference and digest instead. No review finding or checker changes."
+  }
 }

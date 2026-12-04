@@ -595,6 +595,20 @@
         "Hosted PR329 runs 47176789586 / 47183323174 / 47191308633: receive-current-input step ValueError; old compiler pin 4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265 differs from current ece3ee8ba6f6c40ced9dd46f100fed9850d28507f55829c5c50c032fe14275a2."
       ],
       "review": "Read-only source-cause diagnosis in progress; no repair or closure claimed."
+    },
+    {
+      "id": "CP08",
+      "workstream": "Context-health producer",
+      "obligation": "Diagnose and repair exact current native JOIN compiler admission with discriminating no-native controls",
+      "contract": "commission 2,7,8,10; existing native JOIN source-custody contract",
+      "closed": false,
+      "result": "NOT_CLAIMED",
+      "state": "open",
+      "evidence": [
+        "RECOVERY-CHECKPOINT.md",
+        "scripts/native-join-completion.py::NativeJoinReader.__init__: old compiler4870 digest at current compiler path; actual current ece3 digest"
+      ],
+      "review": "Static finding received; actual reproduction, warranted repair and non-author review outstanding."
     }
   ],
   "events": [
@@ -735,14 +749,27 @@
         "DP01"
       ],
       "reason": "Read-only receipt of existing hosted CI found a transitive current C5 source-admission gap and a separate whitespace failure in the public original-RED derivative. CP07 requires an exact successor admission tuple; source review and complete semantic-owner inventory reopen for the affected repair. Whitespace correction remains inside the existing publication obligation, with original raw RED preserved."
+    },
+    {
+      "report": "R10",
+      "previous": 19,
+      "new": 1,
+      "reopened": 0,
+      "qualified_closures": 0,
+      "remaining": 20,
+      "new_ids": [
+        "CP08"
+      ],
+      "reason": "Published C5 recovered after transient workspace loss. Separate native JOIN current compiler admission requires diagnosis; lost unpublished C6 and incomplete registry-r5 receive no qualification credit. Historical scopes remain unchanged."
     }
   ],
   "current_candidate": "4bf69bd5a20fd514fd127a44acd023c9cff251e6",
   "current_tree": "e56a0bad4a79aef5700285083494f158eacbea76",
   "pr": 329,
   "record_checkpoint": {
-    "commit": "b7663f84b10003aac228d6fa6de900e2f131edc9",
-    "tree": "dde96c9578aa0a5fcfcbb819f993e3fbf9de6ae0"
+    "commit": "feebef7d2513e5eaa204e7239defe990d11cdb02",
+    "tree": "ac57984cd828657362a65827baa38d56cdbd3a0d",
+    "note": "Recovered published C5; this record successor is identified by subsequent remote readback."
   },
   "r8_adoption": {
     "at_utc": "2026-12-03T19:58:17.670682+00:00",
