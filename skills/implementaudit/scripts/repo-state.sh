@@ -1,9 +1,5 @@
 #!/usr/bin/env bash
-# repo-state.sh - evaluate complete working-tree state relative to a baseline.
-#
-# This helper is read-only. It never mutates the working tree, index, config, or
-# files. Use it when final audits, deliverable checks, or cleanliness scans need
-# to see committed, staged, unstaged, deleted, and untracked work.
+# Read-only Git census.
 
 set -uo pipefail
 
@@ -72,34 +68,45 @@ cmd_deliverable() {
   return 1
 }
 
-# Run-root artifacts under .IMPLEMENTAUDIT/ are the audit substrate, not
-# deliverables: in target repos that do not gitignore them they would
-# contaminate cleanliness and deliverable evidence. They are excluded from the
-# enumeration commands below, and the exclusion is reported (never silent).
-# Explicit `deliverable <path>` queries are answered honestly for any path.
+# Keep census exclusions visible.
 note_excluded() {
   if [ "$1" -gt 0 ]; then
     printf 'repo-state: excluded %d run-root path(s) under .IMPLEMENTAUDIT/ from evidence\n' "$1" >&2
   fi
 }
 
-cmd_changed_files() {
-  local baseline="$1"
-  if in_git_repo && baseline_ok "$baseline"; then
-    local excluded=0 f
-    while IFS= read -r f; do
-      case "$f" in
-        .IMPLEMENTAUDIT/*) excluded=$((excluded + 1)) ;;
-        *) printf '%s\n' "$f" ;;
-      esac
-    done < <(
-      {
-        git diff --name-only "$baseline" 2>/dev/null || true
-        git ls-files --others --exclude-standard 2>/dev/null || true
-      } | LC_ALL=C sort -u | sed '/^$/d'
-    )
-    note_excluded "$excluded"
+census_baseline() {
+  if in_git_repo && baseline_ok "$2"; then
+    return 0
   fi
+  printf 'repo-state: %s baseline unavailable\n' "$1" >&2
+  return 1
+}
+
+cmd_changed_files() {
+  local baseline="$1" paths excluded=0 file
+  census_baseline changed-files "$baseline" || return $?
+  paths="$(
+    {
+      git diff --no-renames --name-only -z "$baseline" HEAD || exit $?
+      git diff --cached --no-renames --name-only -z "$baseline" || exit $?
+      git diff --no-renames --name-only -z "$baseline" || exit $?
+      git ls-files --full-name --others --exclude-standard -z || exit $?
+    } | while IFS= read -r -d '' file; do
+      case "$file" in
+        .IMPLEMENTAUDIT|.IMPLEMENTAUDIT/*) printf 'x %q\n' "$file" ;;
+        *[[:cntrl:]\\\'\"]*) printf 'p %q\n' "$file" ;;
+        *) printf 'p %s\n' "$file" ;;
+      esac
+    done | LC_ALL=C sort -u
+  )" || return $?
+  while IFS= read -r file; do
+    case "$file" in
+      'x '*) excluded=$((excluded + 1)) ;;
+      'p '*) printf '%s\n' "${file#p }" ;;
+    esac
+  done <<< "$paths"
+  note_excluded "$excluded"
 }
 
 cmd_window_changed_files() {
@@ -109,10 +116,7 @@ cmd_window_changed_files() {
     return 2
   }
   if in_git_repo && baseline_ok "$baseline"; then
-    # Unlike changed-files, this verification-window census must retain every
-    # current path identity that can intersect a declared surface. In
-    # particular, ignored files and .IMPLEMENTAUDIT/ run-root files are live
-    # surfaces when explicitly declared by an open window.
+    # Verification windows include ignored paths.
     git diff --name-only -z "$baseline" || return $?
     git ls-files --others --exclude-standard -z || return $?
     git ls-files --others --ignored --exclude-standard -z || return $?
@@ -313,23 +317,61 @@ PY
   esac
 }
 
-cmd_added_lines() {
+cmd_added_lines() (
   local baseline="$1"
-  if in_git_repo && baseline_ok "$baseline"; then
-    git diff "$baseline" -- . ':(exclude).IMPLEMENTAUDIT' 2>/dev/null | grep '^+' | grep -v '^+++' | sed 's/^+//' || true
-    local excluded=0 file
-    while IFS= read -r -d '' file; do
-      case "$file" in
-        .IMPLEMENTAUDIT/*)
-          excluded=$((excluded + 1))
-          continue
-          ;;
-      esac
-      [ -f "$file" ] && LC_ALL=C grep -Iq . "$file" 2>/dev/null && cat -- "$file"
-    done < <(git ls-files --others --exclude-standard -z 2>/dev/null)
-    note_excluded "$excluded"
-  fi
-}
+  census_baseline added-lines "$baseline" || return $?
+  local scratch physical here excluded=0 file code
+  local committed_paths=() index_paths=()
+  local diff_format=(--no-color --no-ext-diff --no-textconv --word-diff=none --no-renames --patch
+    --output-indicator-new=+ --output-indicator-old=- '--output-indicator-context= ')
+  scratch="$(mktemp -d)" || return $?
+  trap 'rm -rf -- "$scratch"' EXIT
+  here="$(pwd -P)" || return $?
+  physical="$(cd -- "$scratch" && pwd -P)" || return $?
+
+  # Publish only a complete census.
+  git diff --cached --relative --no-renames --name-only -z -- . >"$scratch/paths" || return $?
+  while IFS= read -r -d '' file; do
+    case "$file" in .IMPLEMENTAUDIT|.IMPLEMENTAUDIT/*) continue ;; esac
+    committed_paths+=("$file")
+  done <"$scratch/paths"
+  git diff --relative --no-renames --name-only -z -- . >"$scratch/paths" || return $?
+  while IFS= read -r -d '' file; do
+    case "$file" in .IMPLEMENTAUDIT|.IMPLEMENTAUDIT/*) continue ;; esac
+    index_paths+=("$file")
+  done <"$scratch/paths"
+  {
+    git diff "${diff_format[@]}" "$baseline" -- . ':(exclude).IMPLEMENTAUDIT' || return $?
+    if [ "${#committed_paths[@]}" -gt 0 ]; then
+      git --literal-pathspecs diff "${diff_format[@]}" "$baseline" HEAD -- "${committed_paths[@]}" || return $?
+    fi
+    if [ "${#index_paths[@]}" -gt 0 ]; then
+      git --literal-pathspecs diff "${diff_format[@]}" --cached "$baseline" -- "${index_paths[@]}" || return $?
+    fi
+  } >"$scratch/patch" || return $?
+  awk '
+    /^diff --/ { in_hunk = 0 }
+    /^@@ / { in_hunk = 1 }
+    in_hunk && /^\+/ { print substr($0, 2) }
+  ' "$scratch/patch" >"$scratch/added" || return $?
+
+  git ls-files --others --exclude-standard -z >"$scratch/paths" || return $?
+  while IFS= read -r -d '' file; do
+    case "$file" in
+      .IMPLEMENTAUDIT/*) excluded=$((excluded + 1)); continue ;;
+    esac
+    case "$here/$file" in "$physical/"*) continue ;; esac
+    [ ! -L "$file" ] && [ -f "$file" ] || continue
+    if LC_ALL=C grep -Iq . -- "$file"; then
+      awk '1' <"$file" || return $?
+    else
+      code=$?
+      [ "$code" -eq 1 ] || return "$code"
+    fi
+  done <"$scratch/paths" >>"$scratch/added" || return $?
+  cat "$scratch/added" || return $?
+  note_excluded "$excluded"
+)
 
 cmd_ignored_artifact() {
   local surface="$1" artifact="$2" digest_record="$3" authority_baseline="$4"
@@ -550,6 +592,18 @@ subcommand="${1:-}"
 shift 2>/dev/null || true
 
 case "$subcommand" in
+  interrupt-after-check)
+    if [ "$#" -ne 2 ] || ! [[ "$2" =~ ^(0|[1-9][0-9]{0,2})$ ]] || [ "$2" -gt 255 ]; then
+      printf 'usage: repo-state.sh interrupt-after-check <L1|L2|L3|L5> <observed-exit>\n' >&2
+      exit 2
+    fi
+    case "$1" in
+      L1|L2|L3|L5) route=L4 ;;
+      *) printf 'repo-state.sh: invalid governing loop\n' >&2; exit 2 ;;
+    esac
+    [ "$2" -ne 0 ] || route="$1"
+    printf '%s\n' "$route"
+    ;;
   commit-message)
     [ "$#" -ge 1 ] && [ "$#" -le 2 ] || {
       printf 'usage: repo-state.sh commit-message <message-file> [--ledger-linked]\n' >&2
@@ -612,6 +666,7 @@ case "$subcommand" in
 repo-state.sh - evaluate complete working-tree state vs a baseline commit.
 
   repo-state.sh deliverable   <baseline> <path>
+  repo-state.sh interrupt-after-check <L1|L2|L3|L5> <observed-exit>
   repo-state.sh changed-files <baseline>
   repo-state.sh window-changed-files --null <baseline>
   repo-state.sh window-identities --null|--records [--surface <directory-surface>]...

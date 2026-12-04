@@ -14,7 +14,10 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
         with:
-          fetch-depth: 2
+          # The F fixture bank reads pinned historical inputs from donor objects.
+          # The closure PR qualifies its exact head from the same repository.
+          fetch-depth: 0
+          ref: ${{ github.event_name == 'pull_request' && github.head_ref == 'closure/dg16-18' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.sha || github.sha }}
 
       - name: Observe the C5 setup prerequisite
         if: always()
@@ -41,7 +44,7 @@ jobs:
         if: always()
         continue-on-error: true
         timeout-minutes: 5
-        run: sudo /usr/bin/python3.12 -I -S -B scripts/qualify-work-graph-c5-setup.py --receive-hosted-prerequisites "$GITHUB_SHA"
+        run: sudo /usr/bin/python3.12 -I -S -B scripts/qualify-work-graph-c5-setup.py --receive-hosted-prerequisites "$(git rev-parse HEAD)"
 
       - name: Observe the ordinary continuity transport prerequisite
         if: always()

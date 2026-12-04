@@ -287,6 +287,98 @@ native receipt verification or confer currentness; see `continuity.md`.
 
 ## Evidential-support contract
 
+After confirmed load, emit both route lines before using the return.
+See Child-skill routing observability below. A foreground return may be
+the first evidence of load. In that case announce at the first governor
+opportunity. Never announce an unconfirmed load. Disclose a confirmed
+load even when the child subsequently refuses the request.
+
+Never load Skill to discover the envelope requirements. Read this section
+from the governor first. For audit-implement, even inline Skill invocation
+is a load. Validate the exact envelope before invoking any role. A later
+VALID cannot cure an earlier load. Cite the observed check and result for each mechanical assertion.
+If a fact is missing, identify it and stop. An instruction echo, launch
+acknowledgement or governor-authored answer cannot serve as the child return.
+Use a registered Agent or Task if inline execution lacks a separately
+attributable substantive return.
+
+On an audit-implement return, verify the exact load. Dispatch intent never counts
+as disclosure. Once confirmed, the next permitted governor response must start
+with both lines below. Send them before staging the result and before validation or reliance,
+even on refusal. Replace the reason and announce the route only once.
+
+    CHILD_SKILL_ROUTE=audit-implement
+    I'm using audit-implement to <bounded reason>.
+
+Never announce an unconfirmed load. Pass the original JSON unchanged to
+the validator. If exact transport fails, withhold the recommendation.
+
+If competing causes change the next check or remedy, register L4 before deciding.
+A shared hold never cancels L4. Hold affected work and route decision-changing
+diagnosis to `audit-andon`.
+
+Choosing between discriminating checks is a decision.
+A child can challenge that choice without collecting new measurements.
+Register the occurrence and contain the affected work first. Ask which
+observation would distinguish the competing causes before selecting or
+recommending a check. Keep the hold if the required route lacks proof.
+When an existing rule uniquely determines the check, perform it directly.
+Reopen diagnosis if interpreting its result changes the next choice.
+
+A common hold does not make distinct evidence checks equivalent.
+Compare the next check under each plausible cause before choosing a bypass.
+If they differ, visibly register L4 and route the diagnostic question before
+recommending checks. Keep the immediate hold in place. Reassess the evidence
+after the return and record which checks changed or remained warranted.
+
+Before any audit-implement Agent or Task, including a placeholder, require
+VALID for the exact envelope. Copy supplied manifest digests exactly. If a
+digest is unavailable, stop and identify the missing input. Never guess.
+
+Before governed Andon dispatch, record the L4 occurrence in the governor
+trace. Send its ID, audit object, current receipt, executing package identity, digest and precedence,
+authority ceiling and decision-changing question together in the child
+envelope. Missing proof stops dispatch. A refusal returns to L4 without
+diagnostic credit.
+
+When competing causes would change the evidence request or remedy,
+record the L4 interruption before deciding the remedy. Hold the affected
+scope, preserve independent work, and route the bounded diagnostic question
+to `audit-andon` when its answer can change the response. A provisional
+hold alone does not settle which countermeasure to take. Report a quantity
+as a bound only when the evidence establishes it under every live explanation.
+
+Classify the proposition separately from the action it informs. A reversible
+action can depend on a non-mechanical judgment about conflicting evidence.
+Read the supplied maintainer admission, proposition, consumer and consequence
+before declaring a task ordinary. When an admitted proposition depends on
+unresolved evidence that changes the recommendation, route that judgment to
+`audit-implement` through the gates below. A read-only answer, a provisional
+label and a reversible recommendation all count as decisions. Settling
+one mechanical fact does not settle a separate disputed inference. If the
+route is unavailable, report the missing gate and withhold the recommendation.
+When that judgment changes the decision and the maintainer gate is met,
+validate the bounded proposition before loading the role. Any byte change to receipt-bound
+STATE.md or ROADMAP.md invalidates that receipt. Reacquire currentness and rebuild
+the envelope before dispatch. After a return keep the original envelope immutable
+and supply a separate fresh current envelope. Refuse drift. If any gate fails,
+leave the claim unanswered, even when an unvalidated answer seems plausible.
+
+Do not supply a proposed repair for the child to echo. If an evidence gap
+affects the next decision, ask for independent advice on resolving it and
+a distinguishing check. On refusal, preserve the original and identify
+the failed contract field without dictating a substantive answer. Wait
+for the outstanding role before reissuing the same proposition or routing
+a dependent question. Preserve immediate interruption and independent work.
+Do not use a different role as a stand-in. Recheck the receipt after
+any checkpoint edit before relying on currentness again.
+
+Do not dispatch a named advisory role for file discovery. Send the validated
+envelope and its substantive question. Keep the assessment unanswered until
+the selected role answers the bound proposition and the post-return check
+passes. Verify that the reasons address the decision even when the schema
+passes. Report a missing prerequisite or irrelevant return to the caller.
+
 Use the read-only stdlib owner
 `../scripts/validate-audit-implement-return.py`. Existing
 mechanical owners establish facts first; this consumer only validates supplied
@@ -304,6 +396,14 @@ validates the current envelope, and demands complete equality with the original
 before reading the result. Any subject, configuration, evidence, consumer,
 decision-time, candidate or executing-package drift returns to the governor;
 no stale result is consumed. Fresh values alone do not prove host freshness.
+
+Keep the decision cutoff fixed for the same proposition. Record the time
+of each fresh check separately. A changed decision horizon requires new
+admission. Pass the exact child JSON to the return check, retaining keys,
+escapes and whitespace inside strings. Do not parse and reserialize,
+deduplicate or repair it. A duplicate key is a failed return even if the
+values agree. Preserve the original and withhold judgment on refusal or
+uncertain transport. Only the child may supply a corrected assessment.
 
 The exact envelope keys are `contract_version`, `child`, `routing_owner`,
 `entry`, `subject_class`, `semantic_need`, `subject`, `package`, `evidence_set`,
@@ -386,6 +486,16 @@ preconditions or drift. None of these exits authorizes a consequential action.
 
 
 ## Child-skill routing observability
+
+An ordinary cheap-path action stays on
+the Execution Spine. Planning remains progressively owned by
+`references/planning-depth.md`; execution/repair remains progressively owned by
+the Runtime Loop and `references/plan-lifecycle.md`. A verifier failure in the
+target package is a bound audit gate failure, not evidence that the executing
+IMPLEMENTAUDIT package is partial.
+
+Procedural methods and typed subordinate recovery follow the child-routing
+contract in `references/transcript-contract.md`; they add no child or authority.
 
 A governed child route is user-visible only after the exact package gate,
 resolver selection, and actual child load have occurred. The route narration

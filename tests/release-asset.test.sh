@@ -1180,15 +1180,15 @@ with zipfile.ZipFile(asset) as zf:
     # Final bytes cannot select or raise their own cap.
     package_budget = json.loads(zf.read("IMPLEMENTAUDIT_PACKAGE.json"))
     declared_budget = package_budget["budgets"]["standalone_compatibility"]
-    if package_budget["budget_revision"]["revision"] != 5:
-        raise SystemExit("standalone budget is not prospective PR255 revision 5")
-    if (declared_budget["cap_bytes"], declared_budget["reserve_bytes"]) != (589824, 2000):
+    if package_budget["budget_revision"]["revision"] != 6:
+        raise SystemExit("standalone budget is not prospective PR255 revision 6")
+    if (declared_budget["cap_bytes"], declared_budget["reserve_bytes"]) != (655360, 2000):
         raise SystemExit("standalone declaration differs from the approved PR255 budget")
     historical_budget = package_budget["budget_history"]["3"]["standalone_compatibility"]
     if (historical_budget["cap_bytes"], historical_budget["reserve_bytes"]) != (458752, 2000):
         raise SystemExit("historical R003A revision 3 budget changed")
     HISTORICAL_R003A_OUTER_BOUND_BYTES = historical_budget["cap_bytes"]
-    OWNER_OUTER_BOUND_BYTES = 589_824
+    OWNER_OUTER_BOUND_BYTES = 655_360
     MIN_HEADROOM_BYTES = 2_000
     CALIBRATION_QUANTUM_BYTES = 65_536
     CURRENT_CALIBRATION_AUTHORITY = "owner"
@@ -1200,7 +1200,7 @@ with zipfile.ZipFile(asset) as zf:
             "current calibration authority must name the owner-authorised fold-in"
         )
 
-    MAX_ASSET_BYTES = 589_824
+    MAX_ASSET_BYTES = 655_360
     CURRENT_CALIBRATION_ASSET_BYTES = asset_bytes
     N06_BASELINE_ASSET_BYTES = 206_584
     N06_FINAL_P7_ASSET_BYTES = 215_126

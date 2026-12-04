@@ -9,6 +9,7 @@ import hashlib
 import importlib.util
 import io
 import json
+from runpy import run_path
 from pathlib import Path
 import shutil
 import tarfile
@@ -22,6 +23,11 @@ assert MANIFEST["scope"] == "HISTORICAL_INPUTS_ONLY_NOT_CURRENT_ACCEPTANCE"
 # Previously unchanged files absent from the original fixture manifest.
 # Retain exact cbb616cc bytes without editing that manifest or its source pins.
 SUPPLEMENTAL = {
+    # Pre-L4 exact body; the current packaged repo-state.sh gained interrupt-after-check.
+    "skills/implementaudit/scripts/repo-state.sh": {
+        "specimen": "shared-successor-retained/skills/implementaudit/scripts/repo-state.sh", "bytes": 22629,
+        "sha256": "b2220d0627c5e66d106bb3ce8a9daafb5310b87643b9281d63db5a5aa886df3b", "mode": 0o644,
+    },
     "skills/implementaudit/scripts/validate-phase.sh": {
         "specimen": "original117-validators/validate-phase.sh", "bytes": 45816,
         "sha256": "07b2e04ba9aefffc572ac9cf60ecddf88654a26590aaa045dadf464da7bc7dab", "mode": 0o755,
@@ -63,6 +69,9 @@ ENGINE_NAMES = ("scripts/qualify-work-graph-verifier.py",
                 "scripts/run-work-graph-verifier.sh",
                 "skills/implementaudit/scripts/compile-work-graph.py",
                 "scripts/qualify-work-graph-finite-leaf.py",
+                "test-support/r5-verifier-scan-history/v12-source/scripts/qualify-work-graph-prefix.py",
+                "test-support/r5-shared-successor-prefix-history/v16-source/scripts/qualify-work-graph-prefix.py",
+                "test-support/r5-stage-b-compiler-c5-history/v20-source/scripts/qualify-work-graph-prefix.py",
                 "scripts/qualify-work-graph-prefix.py")
 
 
@@ -145,20 +154,35 @@ def load(name, path):
     return module
 
 
-def copy_engine(destination):
-    """Current driver/compiler/helper with exact historical runner and prefix."""
+_read_omitted_history = run_path(str(Path(__file__).with_name("retained_history_fixture.py")))[
+    "read_omitted_history"]
+
+
+def engine_input(name):
+    """Read a checkout member or an exact archived engine input for scratch."""
+    path = ROOT / name
+    try:
+        return path.read_bytes(), path.stat().st_mode & 0o777
+    except FileNotFoundError:
+        return _read_omitted_history(ROOT, name)
+
+
+def copy_engine(destination, *, current=False):
+    """Copy the current engine with exact prefix and runner selections."""
     destination = Path(destination)
     for name in ENGINE_NAMES:
         path = destination / name
         path.parent.mkdir(parents=True, exist_ok=True)
-        if name == "scripts/qualify-work-graph-prefix.py":
+        if not current and name == "scripts/qualify-work-graph-prefix.py":
             raw = original(name)
-        elif name == "scripts/run-work-graph-verifier.sh":
+            mode = (ROOT / name).stat().st_mode & 0o777
+        elif not current and name == "scripts/run-work-graph-verifier.sh":
             raw = selected_input_bytes(name, ORIGINAL105_RUNNER["sha256"])
+            mode = (ROOT / name).stat().st_mode & 0o777
         else:
-            raw = (ROOT / name).read_bytes()
+            raw, mode = engine_input(name)
         path.write_bytes(raw)
-        path.chmod((ROOT / name).stat().st_mode & 0o777)
+        path.chmod(mode)
     return destination
 
 

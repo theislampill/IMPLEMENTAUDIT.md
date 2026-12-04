@@ -38,6 +38,9 @@ audit object, currentness and authority ceiling, and identifies what bounded
 diagnostic judgement can change the response. Cheap mechanical Andons bypass
 this skill. Return the result to L4/governor for every authoritative action.
 
+Never convert a failed governed request into a direct cord-pull.
+Report which required fields are missing and return without diagnosing.
+
 For direct entry, require an actual observed abnormality, the caller and its
 authority ceiling, available facts, requested containment/diagnosis scope, and
 prohibited effects. Direct invocation requests the same bounded cognition; it

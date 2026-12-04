@@ -141,6 +141,96 @@ class CompletionCases(unittest.TestCase):
                 self.consumer.accept(view, [result], "JOIN", expected_old=self.consumer.history_digest)
         self.assertEqual(self.consumer.frontier()["states"]["A"], "READY")
 
+    def test_new_source_interruption_fences_only_outstanding_subject(self):
+        self.state["context"]["host_capacity"] = 2
+        self.write_source()
+        with self.owner.CompletionContract(self.run, self.root / "control-journal") as control:
+            unchanged = control.frontier()
+            result = self.result(unchanged, "A")
+            control.accept(unchanged, [result], "JOIN", expected_old=control.history_digest)
+            self.assertEqual(control.frontier()["states"]["A"], "DONE")
+
+        initial = self.consumer.frontier()
+        a, b = (self.result(initial, name) for name in ("A", "B"))
+        self.assertEqual(initial["selected"], ["A", "B"])
+        self.state["event"] = dict(id="interruption-2", kind="INTERRUPTION", subject="A")
+        self.write_source()
+        current = self.consumer.transition()
+        self.assertNotEqual(initial["source_graph_digest"], current["source_graph_digest"])
+        old = self.consumer.history_digest
+        with self.assertRaisesRegex(self.owner.CompletionError, "source interruption"):
+            self.consumer.accept(initial, [a], "JOIN", expected_old=old)
+        self.assertEqual(self.consumer.history_digest, old)
+
+        self.consumer.accept(initial, [b], "JOIN", expected_old=old)
+        recomputed = self.consumer.transition()
+        self.assertEqual(recomputed["states"]["B"], "DONE")
+        self.assertEqual(recomputed["states"]["JOIN"], "BLOCKED")
+        self.assertEqual(recomputed["event"]["kind"], "INTERRUPTION")
+        own = self.result(recomputed, "A", "INTERRUPTED", output=b"constructed interrupted lane")
+        self.consumer.accept(recomputed, [own], "JOIN", expected_old=self.consumer.history_digest)
+        self.assertEqual(self.consumer.join("JOIN", expected_old=self.consumer.history_digest)["status"],
+                         "NONVERDICT")
+
+    def test_observed_interruption_cannot_be_erased_by_next_source_event(self):
+        self.state["context"]["host_capacity"] = 2
+        self.write_source()
+        initial = self.consumer.frontier()
+        a, b = (self.result(initial, name) for name in ("A", "B"))
+        self.state["event"] = dict(id="interruption-a", kind="INTERRUPTION", subject="A")
+        self.write_source()
+        original_selection = initial["selected"]
+        initial["selected"] = ["B"]
+        self.consumer.transition()
+        initial["selected"] = original_selection
+        self.state["event"] = dict(id="return-a", kind="RETURN", subject="A")
+        self.write_source()
+        with self.assertRaisesRegex(self.owner.CompletionError, "source interruption"):
+            self.consumer.accept(initial, [a], "JOIN", expected_old=self.consumer.history_digest)
+
+        self.state["event"] = dict(id="interruption-b", kind="INTERRUPTION", subject="B")
+        self.write_source()
+        with self.assertRaisesRegex(self.owner.CompletionError, "source interruption"):
+            self.consumer.accept(initial, [b], "JOIN", expected_old=self.consumer.history_digest)
+        self.state["event"] = dict(id="return-b", kind="RETURN", subject="B")
+        self.write_source()
+        with self.assertRaisesRegex(self.owner.CompletionError, "source interruption"):
+            self.consumer.accept(initial, [b], "JOIN", expected_old=self.consumer.history_digest)
+        fresh = self.consumer.transition()
+        self.assertEqual(fresh["completion_events"], [])
+        self.assertNotEqual(fresh["dispatch_id"], initial["dispatch_id"])
+        result = self.result(fresh, "A")
+        self.consumer.accept(fresh, [result], "JOIN", expected_old=self.consumer.history_digest)
+        self.assertEqual(self.consumer.frontier()["states"]["A"], "DONE")
+
+    def test_interruption_of_same_label_in_other_scope_does_not_fence(self):
+        initial = self.consumer.frontier()
+        a = self.result(initial, "A")
+        original = self.state["original_scope"]
+        self.state["original_scope"] = "different scope"
+        self.state["event"] = dict(id="foreign-interruption", kind="INTERRUPTION", subject="A")
+        self.write_source()
+        self.consumer.transition()
+        self.state["original_scope"] = original
+        self.state["event"] = dict(id="return-a", kind="RETURN", subject="A")
+        self.write_source()
+        self.consumer.accept(initial, [a], "JOIN", expected_old=self.consumer.history_digest)
+        self.assertEqual(self.consumer.frontier()["states"]["A"], "DONE")
+
+    def test_source_interruption_does_not_release_pending_custody(self):
+        initial = self.consumer.frontier()
+        pending = self.result(initial, "A", "PENDING")
+        self.consumer.accept(initial, [pending], "JOIN", expected_old=self.consumer.history_digest)
+        self.state["event"] = dict(id="pending-interruption", kind="INTERRUPTION", subject="A")
+        self.write_source()
+        current = self.consumer.transition()
+        self.assertEqual(current["blocked"]["A"], ["COMPLETION_PENDING"])
+        self.assertNotIn("A", current["selected"])
+        result = self.result(initial, "A")
+        with self.assertRaisesRegex(self.owner.CompletionError, "source interruption"):
+            self.consumer.accept(initial, [result], "JOIN", expected_old=self.consumer.history_digest)
+        self.assertEqual(self.consumer.transition()["blocked"]["A"], ["COMPLETION_PENDING"])
+
     def test_imported_or_modified_frontier_refuses(self):
         view = self.consumer.frontier()
         with self.assertRaisesRegex(self.owner.CompletionError, "issued"):

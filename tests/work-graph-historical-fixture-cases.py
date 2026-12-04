@@ -36,7 +36,7 @@ class HistoricalInputCases(unittest.TestCase):
                 self.assertIn(row["mode"], (0o644, 0o755))
         self.assertEqual(hashlib.sha256(H.original(A.REGISTRY)).hexdigest(), A.REGISTRY_SHA256)
         self.assertEqual(hashlib.sha256(H.original(A.PREFIX_HELPER)).hexdigest(), A.PREFIX_HELPER_SHA256)
-        for profile in (name for name in A._CONTRACTS if name != A.CURRENT_CUSTODY_APPEND_PROFILE):
+        for profile in (name for name in A._CONTRACTS if name not in A.COMPOSITE_CUSTODY_APPEND_PROFILES):
             contract = A.contract_for(profile)
             for name, expected in {**contract["programs"], **contract.get("pinned_data", {})}.items():
                 with self.subTest(profile=profile, pin=name):
@@ -166,16 +166,28 @@ class HistoricalInputCases(unittest.TestCase):
     def test_physical_finite_engine_uses_current_code_and_exact_old_dependency(self):
         self.assertEqual(H.Q.ROOT, H.ENGINE_ROOT)
         self.assertEqual(H.Q.LOADED_DRIVER_PATH, H.ENGINE_ROOT / H.ENGINE_NAMES[0])
+        retained = {path: A.contract_for(profile)["prefix_helper_sha256"]
+                    for profile, path in A.RETAINED_PREFIX_HELPERS.items()}
         for name in H.ENGINE_NAMES:
-            expected = (H.original(name) if name == A.PREFIX_HELPER else
-                        H.selected_input_bytes(name, H.ORIGINAL105_RUNNER["sha256"]) if name == A.RUNNER else
-                        (ROOT / name).read_bytes())
-            self.assertEqual((H.ENGINE_ROOT / name).read_bytes(), expected)
+            if name == A.PREFIX_HELPER:
+                expected = H.original(name)
+                mode = (ROOT / name).stat().st_mode & 0o777
+            elif name == A.RUNNER:
+                expected = H.selected_input_bytes(name, H.ORIGINAL105_RUNNER["sha256"])
+                mode = (ROOT / name).stat().st_mode & 0o777
+            else:
+                expected, mode = H.engine_input(name)
+                if name in retained:
+                    self.assertEqual(hashlib.sha256(expected).hexdigest(), retained[name])
+            installed = H.ENGINE_ROOT / name
+            self.assertEqual(installed.read_bytes(), expected)
+            if sys.platform != "win32":
+                self.assertEqual(installed.stat().st_mode & 0o777, mode)
 
     def test_all_historical_selectors_refuse_current_registry(self):
         old, current = H.original(A.REGISTRY), (ROOT / A.REGISTRY).read_bytes()
         self.assertNotEqual(old, current)
-        for profile in (name for name in A._CONTRACTS if name != A.CURRENT_CUSTODY_APPEND_PROFILE):
+        for profile in (name for name in A._CONTRACTS if name not in A.COMPOSITE_CUSTODY_APPEND_PROFILES):
             with self.subTest(profile=profile):
                 graph, scope, node = A.select_node(H.Q.WG, old, H.P.ENVIRONMENT, profile=profile)
                 self.assertEqual(len(graph["nodes"]), 117)
@@ -188,7 +200,7 @@ class HistoricalInputCases(unittest.TestCase):
     def test_current_factory_cannot_use_old_profile_or_create_evidence(self):
         current = load("actual_current_factory", ROOT / "scripts/qualify-work-graph-verifier.py")
         with tempfile.TemporaryDirectory() as temporary:
-            for number, profile in enumerate(name for name in A._CONTRACTS if name != A.CURRENT_CUSTODY_APPEND_PROFILE):
+            for number, profile in enumerate(name for name in A._CONTRACTS if name not in A.COMPOSITE_CUSTODY_APPEND_PROFILES):
                 output = Path(temporary) / str(number)
                 with self.subTest(profile=profile), self.assertRaisesRegex(ValueError, "captured prefix helper"):
                     current.create_finite_leaf_session(ROOT, output, profile=profile)
@@ -221,6 +233,7 @@ class ChangedCurrentInputCases(unittest.TestCase):
             A.RETENTION_PROFILE: ("audit-retention", "AdmissionCases"),
             A.CLAIM_BOUNDARY_PROFILE: ("claim-boundary", "AdmissionCases"),
             A.TERMINOLOGY_PROFILE: ("terminology", "AdmissionCases"),
+            A.COMMIT_PROFILE: ("finite-next", "CommitAdmission"),
             A.MINI_AUDIT_PROFILE: ("mini-audit-loop", "CatalogCases"),
         }
         changed = {}

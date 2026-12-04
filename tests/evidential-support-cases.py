@@ -249,6 +249,12 @@ class SubprocessTests(unittest.TestCase):
         bad["evidence_set"]["sha256"] = digest(bad["evidence_set"]["manifest"])
         self.reject(bad)
 
+    def test_file_listing_cannot_answer_the_bound_proposition(self):
+        packet = envelope(NONRELEASE)
+        self.invoke(packet)
+        self.reject(packet, {"files": ["STATE.md", "ROADMAP.md"]})
+        self.invoke(packet, result_for(packet))
+
     def test_exact_keys_and_authority_injection(self):
         packet = envelope()
         self.reject(dict(packet, authority="MERGE"))

@@ -1,9 +1,15 @@
 #!/usr/bin/env python3
 """Exact current/frozen C5 source readers; no setup, provider or dispatch."""
 from pathlib import Path
+from runpy import run_path
 import ast,ctypes,ctypes.util,hashlib,json,os,shutil,sys,tempfile,types,unittest
 
-ROOT=Path(__file__).resolve().parents[1]
+_history_reader = run_path(str(Path(__file__).with_name('retained_history_fixture.py')))
+prime_omitted_history = _history_reader['prime_omitted_history']
+read_omitted_history = _history_reader['read_omitted_history']
+
+CHECKOUT=Path(__file__).resolve().parents[1]
+ROOT=CHECKOUT
 if '--source-root' in sys.argv:
  i=sys.argv.index('--source-root');ROOT=Path(sys.argv[i+1]).resolve();del sys.argv[i:i+2]
 BASELINE=None
@@ -15,7 +21,33 @@ if '--baseline-v10-loader' in sys.argv:
 LOADER='scripts/load-work-graph-c5-executor.py'
 COMPILER='skills/implementaudit/scripts/compile-work-graph.py'
 OLD='0aa4572a03c7270c538b954d435569b882be59674c9d8275b002402cf9f8d78d'
-CURRENT='ac4cc4180b1d4225b36252080245c5afd6824aaae5624b784b06e49a763bf772'
+CURRENT='e65f13db74a29b4e8773997465361676d75a99de1c9fe0dca889e86353caece2'
+V20_COMPILER='b9c3fde1eab9b06266920064faa317bcc6897f9bcc4a2e143ff6f4175c745610'
+V20_ROOT='test-support/r5-stage-b-compiler-c5-history/v20-source/'
+V20_MEMBER=V20_ROOT+COMPILER
+V18_COMPILER='10a1f3f0275774b3eb71cc6a86bc32f29046716af2e4e4a0db1b099564b26ff3'
+V18_ROOT='test-support/r5-5s-successor-c5-history/v18-source/'
+V18_MEMBER=V18_ROOT+COMPILER
+V17_COMPILER='a5bcffee707e2853eb3d256ec19d3e0860d0993851d6b4e0d1e565de0e09837f'
+V17_ROOT='test-support/r5-t14-successor-c5-history/v17-source/'
+V17_MEMBER=V17_ROOT+COMPILER
+V16_COMPILER='f148ccad0e336c6d69b7a998e54cb35358be96c0736037daf873473f57239f76'
+V16_ROOT='test-support/r5-final-successor-c5-history/v16-source/'
+V16_MEMBER=V16_ROOT+COMPILER
+V15_COMPILER='f34de578db2a142557ded367cd3316a7f966302d825600ff1bfcffdbc27832bb'
+V15_ROOT='test-support/r5-shared-successor-c5-history/v15-source/'
+V15_MEMBER=V15_ROOT+COMPILER
+V14_COMPILER='de1832e65a9298f3e58c3422194880a35989447b917efcb08c46edfe3b5d58d1'
+V14_ROOT='test-support/r5-current-phase-compiler-history/v14-source/'
+V14_MEMBER=V14_ROOT+COMPILER
+V13_COMPILER='d9fb8b1f2fb706afd688e59f1d186ee26aa75e1bef396d071e9b0ce4c700c576'
+V13_ROOT='test-support/r5-n07-compiler-history/v13-source/'
+V13_MEMBER=V13_ROOT+COMPILER
+V12_COMPILER='ac4cc4180b1d4225b36252080245c5afd6824aaae5624b784b06e49a763bf772'
+V12_ROOT='test-support/r5-verifier-scan-history/v12-source/'
+V12_MEMBER=V12_ROOT+COMPILER
+V12_PREFIX=V12_ROOT+'scripts/qualify-work-graph-prefix.py'
+V12_PREFIX_SHA256='ff5dbdce5b4419268b0fc11c4659763ad68d40e32f18f721b6093a7dd269b7ab'
 V11_COMPILER='226f4897a5e8edd0ffe460426a9b2995cd5f2bcfb169b68978ae727d065f685b'
 V11_MEMBER='test-support/r5-native-owner-profile-history/14ed-source/skills/implementaudit/scripts/compile-work-graph.py'
 # Exact historical V9-V10 compiler (the 8754 bytes), kept as an explicit retained member.
@@ -29,8 +61,17 @@ OLD_BASE=('fixtures/work-graph-c5-inputs/execution-r5-hosted-ubuntu24-python312.
  '15e71318bfb65427e5f5bb49bd0a7e6f5cf4460618ef1b64d3d598b447646e97','ed7a1b3cc5d02660b6fef32a40a99d51e41ee3cf302a56548de8a4aca0c03960')
 NEW_BASE=('fixtures/work-graph-c5-inputs/execution-r5-hosted-ubuntu24-budget5-builder-python312.json',8304,
  '5963c8779ebc1717fd120f44ab21b10386e86e3afe66c644526fe4cc9d7bbc26','506d52a9e12261c295a1bf0fe16e4cf4c382ec06335feeb8806f404396568c1f')
+SCAN_BASE=('fixtures/work-graph-c5-inputs/execution-r5-hosted-ubuntu24-scan-repaired-python312.json',8290,
+ 'bdd38d50c9c261ebf0d28f335042317675ab9a59f6df8755a9221dedde516df4','af3f496ea9803e0f92e9ef6ce0e01b3f9153a811f578ccdf6d334d8e08da9b92')
+# The final shared-successor base: the scan-repaired selection with the current builder.
+FINAL_BASE=('fixtures/work-graph-c5-inputs/execution-r5-hosted-ubuntu24-final-successor-python312.json',8290,
+ 'daed0c51b9006ca1b2b4fc8ee824b39d793b70aa2e9b1692983ce4308f0536cb','3b631cf230b59df6f443ca3daa63ae449f050c8da67d1a0e7f8a39cd47086564')
+# The Stage-B base: the final shared-successor selection with the current builder.
+STAGE_B_BASE=('fixtures/work-graph-c5-inputs/execution-r5-hosted-ubuntu24-stage-b-compiler-python312.json',8290,
+ '0c804b674fb19d476f711176d337310d69c5aecc33a9a9b4a1ae97abdf7527cb','0310b26990bf95ee67a143c3378ef315cbef92b1d70ca9d7cb0929d5b03c0854')
 V9_TUPLE='715625ea17e5c3084a24d71a7c3d3f3a7aa9a7e71e99bdea8ac769545faa17e9'  # sha256 of the baseline 8754 V9 _selection literal
 sha=lambda b:hashlib.sha256(b).hexdigest()
+PRE_F_MEMBERS=None
 
 def load(p,name):
  m=types.ModuleType(name);m.__file__=str(p);sys.modules[name]=m
@@ -41,6 +82,21 @@ def literal(value):
  if isinstance(value,(tuple,list)):return tuple(literal(v) for v in value)
  return value
 
+class OmittedHistoryCases(unittest.TestCase):
+ def test_donor_member_preserves_exact_bytes_and_mode(self):
+  raw, mode = read_omitted_history(CHECKOUT, V12_PREFIX, V12_PREFIX_SHA256)
+  self.assertEqual((sha(raw), mode), (V12_PREFIX_SHA256, 0o644))
+  with self.assertRaisesRegex(ValueError, 'selected retained fixture digest'):
+   read_omitted_history(CHECKOUT, V12_PREFIX, '0' * 64)
+
+ def test_paths_outside_incoming_history_do_not_fall_back(self):
+  for path in (LOADER, V10_MEMBER, V12_ROOT + '../escape.py'):
+   with self.subTest(path=path), self.assertRaises(FileNotFoundError):
+    read_omitted_history(CHECKOUT, path)
+  with tempfile.TemporaryDirectory() as temporary, self.assertRaises(FileNotFoundError):
+   read_omitted_history(Path(temporary), V12_PREFIX)
+
+
 @unittest.skipUnless(os.name=='posix','C5 source custody needs POSIX descriptor/mode controls')
 class SourceReceiving(unittest.TestCase):
  def setUp(self):
@@ -48,7 +104,7 @@ class SourceReceiving(unittest.TestCase):
   self.addCleanup(self.temp.cleanup)
   self.parent=Path(self.temp.name);self.source=self.parent/'source'
   L=load(ROOT/LOADER,'declared_current_loader');F=load(ROOT/'tests/c5-selected-source-fixture.py','declared_fixture')
-  names={LOADER,'scripts/qualify-work-graph-c5-setup.py','tests/c5-selected-source-fixture.py'}
+  names={LOADER,'scripts/qualify-work-graph-c5-setup.py','tests/c5-selected-source-fixture.py', 'tests/retained_history_fixture.py'}
   names.add('test-support/r5-continuity-compiler-history/MANIFEST.json')
   names.add('test-support/r5-dg17-composed-compiler-history/MANIFEST.json')
   names.add('test-support/r5-native-owner-profile-history/MANIFEST.json')
@@ -59,38 +115,181 @@ class SourceReceiving(unittest.TestCase):
   names.update(L._selection(L.R5_HOSTED_PROFILE,L.R5_BUDGET5_BUILDER_SOURCE_REVISION)[0])
   names.update(L._selection(L.R5_HOSTED_PROFILE,L.R5_DG17_OWNER_TEMPORARY_SOURCE_REVISION)[0])
   names.update(L._selection(L.R5_HOSTED_PROFILE,L.R5_NATIVE_OWNER_PROFILE_SOURCE_REVISION)[0])
+  names.update(L._selection(L.R5_HOSTED_PROFILE,L.R5_STAGE_B_COMPILER_SOURCE_REVISION)[0])
+  pins,base,*_=L._selection(L.R5_HOSTED_PROFILE,L.R5_CANONICAL02_RUNTIME_SOURCE_REVISION)
+  names.update(pins)
+  names.update(L._selection(L.R5_HOSTED_PROFILE,L.R5_HOST02_RUNTIME_SOURCE_REVISION)[0])
+  names.update(L._selection(L.R5_HOSTED_PROFILE,L.R5_IMAGE23_RUNTIME_SOURCE_REVISION)[0])
+  selected=json.loads((ROOT/base).read_bytes());names.update(selected['programs']);names.update(selected['payload_sources'])
+  names.add(V12_ROOT+BUILDER)
+  names.add(V12_ROOT+LOADER)
+  names.add(V13_ROOT+LOADER)
+  names.add(V14_ROOT+LOADER)
+  names.add(V15_ROOT+LOADER)
+  names.add(V16_ROOT+LOADER)
+  names.add(V17_ROOT+LOADER)
+  names.add(V18_ROOT+LOADER)
+  names.add(V20_ROOT+LOADER)
+  names.add('fixtures/work-graph-c5-inputs/execution-r5-hosted-ubuntu24-final-successor-python312.json')
+  names.add('fixtures/work-graph-c5-inputs/genuine-r5-hosted-ubuntu24-final-successor-execution-profile.json')
+  names.add('fixtures/work-graph-c5-inputs/execution-r5-hosted-ubuntu24-scan-repaired-python312.json')
+  names.add('fixtures/work-graph-c5-inputs/genuine-r5-hosted-ubuntu24-scan-repaired-execution-profile.json')
+  names.add('test-support/r5-shared-successor-prefix-history/v16-source/scripts/qualify-work-graph-prefix.py')
   for attr in F.HISTORIES:names.update(row[0] for row in getattr(L,attr,{}).values())
   for attr in ('R5_RUNTIME_DIRECTORY_REASON_EXECUTOR_MEMBER','R5_RUNTIME_DEFAULT_ACL_EXECUTOR_MEMBER','R5_RUNTIME_DIRECTORY_MODE_EXECUTOR_MEMBER'):names.add(getattr(L,attr))
-  for name in names:
-   p=self.source/name;p.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(ROOT/name,p);p.chmod((ROOT/name).stat().st_mode&0o777)
+  archived=PRE_F_MEMBERS if PRE_F_MEMBERS is not None else F.pre_f_members(CHECKOUT)
+  for name in sorted(names):
+   p=self.source/name;p.parent.mkdir(parents=True,exist_ok=True)
+   if name in archived:
+    raw,mode=archived[name]
+   else:
+    try:
+     raw=(ROOT/name).read_bytes();mode=(ROOT/name).stat().st_mode&0o777
+    except FileNotFoundError:
+     raw,mode=read_omitted_history(ROOT,name)
+   p.write_bytes(raw);p.chmod(mode)
   self.S=load(self.source/'scripts/qualify-work-graph-c5-setup.py','actual_hosted_reader')
 
  def current(self):return self.S.hosted_current_owner(self.source)
 
- def actual_state(self,engine):
+ def actual_state(self,engine,root=None):
+  root=self.source if root is None else root
   names=set(engine.B.SPEC['programs'])|set(engine.B.SPEC['payload_sources'])
-  return {'files':{n:{'sha256':sha((self.source/n).read_bytes())} for n in names}}
+  return {'files':{n:{'sha256':sha((root/n).read_bytes())} for n in names}}
 
  def engine(self,revision_name,name='selected_revision_loader'):
   L=load(self.source/LOADER,name);return L,L._Engine(L.R5_HOSTED_PROFILE,source_revision=getattr(L,revision_name))
 
+ def test_source_fixture_preserves_retained_prefix(self):
+  path=self.source/V12_PREFIX
+  self.assertEqual((sha(path.read_bytes()),path.stat().st_mode&0o777), (V12_PREFIX_SHA256,0o644))
+
+ def test_f_composed_source_loads_separately_from_its_preimages(self):
+  L=load(ROOT/LOADER,'f_composed_source_loader')
+  pins,base,_,_,origins=L._selection(L.R5_HOSTED_PROFILE,L.R5_F_CURRENT_SOURCE_REVISION)
+  prior=L._selection(L.R5_HOSTED_PROFILE,L.R5_IMAGE23_ACL_NAMESPACE_RUNTIME_SOURCE_REVISION)
+  self.assertEqual(set(pins),set(prior[0]))
+  self.assertEqual({name for name in pins if pins[name]!=prior[0][name]}, {L.COMPILER,L.COMPLETION})
+  self.assertEqual((base,origins),(prior[1],prior[4]))
+  with self.assertRaisesRegex(ValueError,'fixed R5 hosted source profile'):
+   L._selection(L.CURRENT_PROFILE,L.R5_F_CURRENT_SOURCE_REVISION)
+  self.check_composed_source(L,pins,base,budget6=False)
+
+ def test_budget6_source_accepts_only_its_current_builder(self):
+  L=load(ROOT/LOADER,'budget6_source_loader')
+  pins,base,provider,execution,origins=L._selection(L.R5_HOSTED_PROFILE,L.R5_BUDGET6_SOURCE_REVISION)
+  prior,old_base,old_provider,old_execution,old_origins=L._selection(L.R5_HOSTED_PROFILE,L.R5_F_CURRENT_SOURCE_REVISION)
+  self.assertEqual(provider,old_provider)
+  self.assertEqual({n:v for n,v in pins.items() if n not in (base,execution)},
+                   {n:v for n,v in prior.items() if n not in (old_base,old_execution)})
+  with self.assertRaisesRegex(ValueError,'fixed R5 hosted source profile'):
+   L._selection(L.CURRENT_PROFILE,L.R5_BUDGET6_SOURCE_REVISION)
+  self.check_composed_source(L,pins,base,budget6=True)
+
+ def test_route_ref_source_accepts_only_its_current_builder(self):
+  L=load(ROOT/LOADER,'route_ref_source_loader')
+  pins,base,provider,execution,origins=L._selection(L.R5_HOSTED_PROFILE,L.R5_ROUTE_REF_SOURCE_REVISION)
+  prior,old_base,old_provider,old_execution,old_origins=L._selection(L.R5_HOSTED_PROFILE,L.R5_BUDGET6_SOURCE_REVISION)
+  self.assertEqual(provider,old_provider)
+  self.assertEqual({n:v for n,v in pins.items() if n not in (base,execution)},
+                   {n:v for n,v in prior.items() if n not in (old_base,old_execution)})
+  with self.assertRaisesRegex(ValueError,'fixed R5 hosted source profile'):
+   L._selection(L.CURRENT_PROFILE,L.R5_ROUTE_REF_SOURCE_REVISION)
+  self.check_composed_source(L,pins,base,budget6=True,route_ref=True)
+
+ def check_composed_source(self,L,pins,base,*,budget6,route_ref=False):
+  root=self.parent/'composed'
+  setup='scripts/qualify-work-graph-c5-setup.py'
+  selection=json.loads((ROOT/base).read_bytes())
+  members={LOADER,setup,L.R5_HOSTED_ACL_NAMESPACE_EXECUTOR_MEMBER,*pins,*selection['programs'],*selection['payload_sources']}
+  for name in sorted(members):
+   target=root/name;target.parent.mkdir(parents=True,exist_ok=True)
+   shutil.copyfile(ROOT/name,target);target.chmod((ROOT/name).stat().st_mode&0o777)
+  if budget6 and not route_ref:
+   self.assertEqual(sha(V30_LOADER_BYTES),'d557ff47b0bc52027237d813ce97e3f0dc9455280f86cc51bb69206f6bd5dbcb')
+   (root/LOADER).write_bytes(V30_LOADER_BYTES)
+  if not budget6:
+   # Use the immutable V29 loader, never the successor reader masquerading as V29.
+   raw=V29_LOADER_BYTES
+   self.assertEqual((len(raw),sha(raw)),(91684,'68fbb5db2e73d33b02550b0a298ce028a537ba703eb6d0cd866cf1e66dc1bf6c'))
+   (root/LOADER).write_bytes(raw)
+  read=load(root/setup,'f_composed_source_observer').hosted_current_owner
+  actual=read(root)
+  self.assertEqual({name:sha(actual.SOURCES[name][0]) for name in pins},dict(pins))
+  self.assertEqual(actual.Q.LOADED_COMPILER,(root/L.COMPILER).read_bytes())
+  new=(ROOT/BUILDER).read_bytes() if route_ref else V30_BUILDER_BYTES
+  old=V30_BUILDER_BYTES if route_ref else (self.source/BUILDER).read_bytes()
+  self.assertNotEqual(sha(old),sha(new))
+  (root/BUILDER).write_bytes(old if budget6 else new)
+  with self.assertRaisesRegex(ValueError,'original producer source differs: scripts/package-contract.py'):
+   actual.B._producer_contract(self.actual_state(actual,root))
+  (root/BUILDER).write_bytes(new if budget6 else old)
+  actual.B._producer_contract(self.actual_state(actual,root))
+  for name in (L.COMPILER,L.COMPLETION):
+   current=(root/name).read_bytes()
+   (root/name).write_bytes((self.source/name).read_bytes())
+   with self.subTest(name=name),self.assertRaisesRegex(ValueError,'Unsupported fixed C5 execution member: '+name):
+    read(root)
+   (root/name).write_bytes(current)
+  read(root).CHECK()
+
  def test_actual_current_v11_reader_and_compiler_capture(self):
-  # Keep the existing report ID: V11 is retained exactly; the current owner is V12.
+  # Keep the report ID while checking the active and retained selections.
   L,retained=self.engine('R5_DG17_OWNER_TEMPORARY_SOURCE_REVISION');frozen=retained.load()
   self.assertEqual(sha(frozen.SOURCES[COMPILER][0]),V11_COMPILER)
   frozen.CHECK();self.assertEqual(sha(frozen.Q.LOADED_COMPILER),V11_COMPILER)
   self.assertEqual(dict(L.R5_DG17_OWNER_TEMPORARY_COMPILER_PHYSICAL_HISTORY),{COMPILER:(V11_MEMBER,V11_COMPILER)})
-  current=self.current();self.assertEqual(len(current.SOURCES),13)
+  current=self.current();self.assertEqual(len(current.SOURCES),15)
   self.assertNotIn(OLD_BASE[0],current.SOURCES)
-  self.assertEqual((len(current.SOURCES[NEW_BASE[0]][0]),sha(current.SOURCES[NEW_BASE[0]][0])),NEW_BASE[1:3])
-  self.assertEqual(current.SPEC['selection_origins']['base_actual_member'],NEW_BASE[0])
-  self.assertEqual(current.B.SPEC['programs'][BUILDER],NEW_BASE[3])
-  self.assertEqual(sha((self.source/BUILDER).read_bytes()),NEW_BASE[3])
+  self.assertNotIn(NEW_BASE[0],current.SOURCES)
+  self.assertNotIn(FINAL_BASE[0],current.SOURCES)
+  runtime_base='fixtures/work-graph-c5-inputs/execution-r5-hosted-ubuntu24-stage-b-runtime-canonical02-python312.json'
+  self.assertNotIn(STAGE_B_BASE[0],current.SOURCES)
+  self.assertEqual((len(current.SOURCES[runtime_base][0]),sha(current.SOURCES[runtime_base][0])),(8310,'f21789841d1e46d27e0779d8de6a829480d5de8e8e5c640e92da20831add1097'))
+  self.assertEqual(current.SPEC['selection_origins']['base_actual_member'],runtime_base)
+  stage_b=self.engine('R5_STAGE_B_COMPILER_SOURCE_REVISION')[1].load()
+  self.assertEqual((len(stage_b.SOURCES[STAGE_B_BASE[0]][0]),sha(stage_b.SOURCES[STAGE_B_BASE[0]][0])),STAGE_B_BASE[1:3])
+  self.assertEqual(current.B.SPEC['programs'][BUILDER],STAGE_B_BASE[3])
+  self.assertEqual(sha((self.source/BUILDER).read_bytes()),STAGE_B_BASE[3])
+  sealed=self.engine('R5_SEALED_QUALIFIER_SOURCE_REVISION')[1]
+  self.assertEqual(sha(sealed.sources[FINAL_BASE[0]][0]),FINAL_BASE[2])
+  shared=self.engine('R5_SHARED_SUCCESSOR_SOURCE_REVISION')[1]
+  self.assertEqual(sha(shared.sources[SCAN_BASE[0]][0]),SCAN_BASE[2])
   current.B._producer_contract(self.actual_state(current))
   self.assertEqual(sha(current.SOURCES[COMPILER][0]),CURRENT)
   current.CHECK()
   self.assertEqual(sha(current.Q.LOADED_COMPILER),CURRENT)
   self.assertEqual(sha((self.source/COMPILER).read_bytes()),CURRENT)
+  # Keep the complete prior V23/V22 assertions on their exact named tuples.
+  active=current
+  current=self.engine('R5_HOST02_RUNTIME_SOURCE_REVISION')[1].load()
+  # The retained reader owns V23; the independently named V22 tuple still loads.
+  self.assertIn(L.R5_HOST02_RUNTIME_PROVIDER_SELECTION,current.SOURCES)
+  self.assertNotIn(L.R5_CANONICAL02_RUNTIME_PROVIDER_SELECTION,current.SOURCES)
+  self.assertEqual(current.SPEC['selection_origins']['provider_actual_member'],L.R5_HOST02_RUNTIME_PROVIDER_SELECTION)
+  prior=self.engine('R5_CANONICAL02_RUNTIME_SOURCE_REVISION')[1].load()
+  self.assertIn(L.R5_CANONICAL02_RUNTIME_PROVIDER_SELECTION,prior.SOURCES)
+  self.assertNotIn(L.R5_HOST02_RUNTIME_PROVIDER_SELECTION,prior.SOURCES)
+  self.assertEqual(prior.SPEC['selection_origins']['provider_actual_member'],L.R5_CANONICAL02_RUNTIME_PROVIDER_SELECTION)
+  old_provider=json.loads(prior.SOURCES[L.R5_CANONICAL02_RUNTIME_PROVIDER_SELECTION][0])
+  new_provider=json.loads(current.SOURCES[L.R5_HOST02_RUNTIME_PROVIDER_SELECTION][0])
+  old_tuple={**old_provider['native_pins'],**old_provider['startup_pins']}
+  new_tuple={**new_provider['native_pins'],**new_provider['startup_pins']}
+  self.assertEqual(len(old_tuple),12);self.assertEqual(set(old_tuple),set(new_tuple))
+  self.assertEqual([name for name in old_tuple if old_tuple[name]!=new_tuple[name]],['/etc/ld.so.cache'])
+  self.assertEqual(old_tuple['/etc/ld.so.cache'],{'bytes': 38836, 'link': None, 'mode': 420, 'resolved': '/etc/ld.so.cache', 'sha256': 'b0b5f4c96e3aedcc1c035c54839b5c39b92ff95a5359726052ba200474f0dc4b'})
+  self.assertEqual(new_tuple['/etc/ld.so.cache'],{'bytes': 38396, 'link': None, 'mode': 420, 'resolved': '/etc/ld.so.cache', 'sha256': '347fdaed89f5b040c24b9d44f4b0700e8de4ef0585eb7e3d1ec6d3bdf664cd84'})
+  prior.CHECK();current.CHECK()
+  self.assertIn(L.R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,active.SOURCES)
+  self.assertNotIn(L.R5_HOST02_RUNTIME_PROVIDER_SELECTION,active.SOURCES)
+  self.assertNotIn(L.R5_CANONICAL02_RUNTIME_PROVIDER_SELECTION,active.SOURCES)
+  self.assertEqual(active.SPEC['selection_origins']['provider_actual_member'],L.R5_IMAGE23_RUNTIME_PROVIDER_SELECTION)
+  image23_provider=json.loads(active.SOURCES[L.R5_IMAGE23_RUNTIME_PROVIDER_SELECTION][0])
+  image23_tuple={**image23_provider['native_pins'],**image23_provider['startup_pins']}
+  self.assertEqual(len(image23_tuple),12);self.assertEqual(set(new_tuple),set(image23_tuple))
+  self.assertEqual([name for name in new_tuple if new_tuple[name]!=image23_tuple[name]],['/etc/ld.so.cache'])
+  self.assertEqual(image23_tuple['/etc/ld.so.cache'],{'bytes': 38836, 'link': None, 'mode': 420, 'resolved': '/etc/ld.so.cache', 'sha256': 'b6068d0301c8b1c9b1cde616fe33aff858dd3fe4bd72ebf0d196a4b7be9312d3'})
+  active.CHECK()
 
  def test_historical_v10_exact_tuple_loads_its_retained_compiler(self):
   # V10 keeps the actual builder base and the 8754 compiler; it never reads the current compiler.
@@ -100,7 +299,9 @@ class SourceReceiving(unittest.TestCase):
   self.assertNotEqual(sha((self.source/COMPILER).read_bytes()),V10_COMPILER)
   self.assertEqual((len(E.SOURCES[NEW_BASE[0]][0]),sha(E.SOURCES[NEW_BASE[0]][0])),NEW_BASE[1:3])
   self.assertEqual(E.B.SPEC['programs'][BUILDER],NEW_BASE[3])
-  E.B._producer_contract(self.actual_state(E))
+  F=load(self.source/'tests/c5-selected-source-fixture.py','v10_retained_builder_fixture')
+  v10_source=self.parent/'v10-source';F.materialize(self.source,v10_source,'R5_CURRENT_BUILDER_V10')
+  E.B._producer_contract(self.actual_state(E,v10_source))
   E.CHECK();self.assertEqual(sha(E.Q.LOADED_COMPILER),V10_COMPILER)
   selected=L._selection(L.R5_HOSTED_PROFILE,L.R5_BUDGET5_BUILDER_SOURCE_REVISION)
   self.assertEqual(sha(json.dumps(literal(selected),sort_keys=True,separators=(',',':')).encode()),V10_TUPLE)
@@ -113,7 +314,7 @@ class SourceReceiving(unittest.TestCase):
   self.assertEqual(frozen[0][COMPILER],V11_COMPILER)
   self.assertEqual({n:p for n,p in frozen[0].items() if n!=COMPILER},{n:p for n,p in new[0].items() if n!=COMPILER})
   self.assertEqual(literal(frozen[1:]),literal(new[1:]))
-  self.assertEqual((old[0][COMPILER],new[0][COMPILER]),(V10_COMPILER,CURRENT))
+  self.assertEqual((old[0][COMPILER],new[0][COMPILER]),(V10_COMPILER,V12_COMPILER))
   self.assertEqual({n:p for n,p in old[0].items() if n!=COMPILER},{n:p for n,p in new[0].items() if n!=COMPILER})
   self.assertEqual(literal(old[1:]),literal(new[1:]))
   for revision in (L.R5_DG17_COMPOSED_SOURCE_REVISION,L.R5_BUDGET5_BUILDER_SOURCE_REVISION):
@@ -131,6 +332,36 @@ class SourceReceiving(unittest.TestCase):
   with self.assertRaisesRegex(ValueError,'Unsupported fixed C5 execution member: '+COMPILER):self.current()
   self.assertEqual(sha(self.engine('R5_BUDGET5_BUILDER_SOURCE_REVISION')[1].load().SOURCES[COMPILER][0]),V10_COMPILER)
   self.assertEqual(sha(self.engine('R5_DG17_OWNER_TEMPORARY_SOURCE_REVISION')[1].load().SOURCES[COMPILER][0]),V11_COMPILER)
+  self.assertEqual(sha(self.engine('R5_NATIVE_OWNER_PROFILE_SOURCE_REVISION')[1].load().SOURCES[COMPILER][0]),V12_COMPILER)
+  archived=self.engine('R5_SCAN_REPAIRED_SOURCE_REVISION')[1].load()
+  self.assertEqual(sha(archived.SOURCES[COMPILER][0]),V13_COMPILER)
+  self.assertEqual(archived.SOURCES[COMPILER][0],(self.source/V13_MEMBER).read_bytes())
+  retained_n07=self.engine('R5_N07_SOURCE_REVISION')[1].load()
+  self.assertEqual(sha(retained_n07.SOURCES[COMPILER][0]),V14_COMPILER)
+  self.assertEqual(retained_n07.SOURCES[COMPILER][0],(self.source/V14_MEMBER).read_bytes())
+  retained_phase=self.engine('R5_CURRENT_PHASE_SOURCE_REVISION')[1].load()
+  self.assertEqual(sha(retained_phase.SOURCES[COMPILER][0]),V15_COMPILER)
+  self.assertEqual(retained_phase.SOURCES[COMPILER][0],(self.source/V15_MEMBER).read_bytes())
+  retained_shared=self.engine('R5_SHARED_SUCCESSOR_SOURCE_REVISION')[1].load()
+  self.assertEqual(sha(retained_shared.SOURCES[COMPILER][0]),V16_COMPILER)
+  self.assertEqual(retained_shared.SOURCES[COMPILER][0],(self.source/V16_MEMBER).read_bytes())
+  retained_final=self.engine('R5_FINAL_SUCCESSOR_SOURCE_REVISION')[1].load()
+  self.assertEqual(sha(retained_final.SOURCES[COMPILER][0]),V17_COMPILER)
+  self.assertEqual(retained_final.SOURCES[COMPILER][0],(self.source/V17_MEMBER).read_bytes())
+  retained_t14=self.engine('R5_T14_SUCCESSOR_SOURCE_REVISION')[1].load()
+  self.assertEqual(sha(retained_t14.SOURCES[COMPILER][0]),V18_COMPILER)
+  self.assertEqual(retained_t14.SOURCES[COMPILER][0],(self.source/V18_MEMBER).read_bytes())
+  for revision in ('R5_5S_SUCCESSOR_SOURCE_REVISION','R5_SEALED_QUALIFIER_SOURCE_REVISION'):
+   retained_v20=self.engine(revision)[1].load()
+   self.assertEqual(sha(retained_v20.SOURCES[COMPILER][0]),V20_COMPILER,revision)
+   self.assertEqual(retained_v20.SOURCES[COMPILER][0],(self.source/V20_MEMBER).read_bytes(),revision)
+  L=load(self.source/LOADER,'stage_b_history')
+  retained_v20=self.engine('R5_SEALED_QUALIFIER_SOURCE_REVISION')[1].load()
+  for member,(path,pin) in L.R5_STAGE_B_COMPILER_PHYSICAL_HISTORY.items():
+   self.assertEqual(path,V20_ROOT+member)
+   self.assertEqual(sha(retained_v20.SOURCES[member][0]),pin,member)
+   self.assertEqual(retained_v20.SOURCES[member][0],(self.source/path).read_bytes(),member)
+   self.assertNotEqual(L.R5_STAGE_B_COMPILER_PINS[member],pin,member)
 
  def test_same_size_altered_retained_compiler_byte_refuses_v10(self):
   captured=self.engine('R5_BUDGET5_BUILDER_SOURCE_REVISION')[1];captured.check()
@@ -145,17 +376,18 @@ class SourceReceiving(unittest.TestCase):
   self.assertEqual(sha((frozen/COMPILER).read_bytes()),V10_COMPILER)
   L=load(frozen/LOADER,'frozen_v10_loader');E=L._Engine(L.R5_HOSTED_PROFILE,source_revision=L.R5_BUDGET5_BUILDER_SOURCE_REVISION).load()
   self.assertEqual(sha(E.SOURCES[COMPILER][0]),V10_COMPILER)
-  # The existing report ID now checks retained V11 as well as explicit current V12.
+  # The existing report ID checks retained V11 and V12 independently.
   frozen11=self.parent/'frozen-v11';F.materialize(self.source,frozen11,'R5_CURRENT_COMPILER_V11')
   self.assertEqual(sha((frozen11/COMPILER).read_bytes()),V11_COMPILER)
   self.assertEqual(sha((frozen11/V11_MEMBER).read_bytes()),V11_COMPILER)
   L=load(frozen11/LOADER,'frozen_v11_loader');E=L._Engine(L.R5_HOSTED_PROFILE,source_revision=L.R5_DG17_OWNER_TEMPORARY_SOURCE_REVISION).load()
   self.assertEqual(sha(E.SOURCES[COMPILER][0]),V11_COMPILER)
   actual=self.parent/'current-v12';F.materialize(self.source,actual,'R5_CURRENT_COMPILER_V12')
-  self.assertEqual(sha((actual/COMPILER).read_bytes()),CURRENT)
+  self.assertEqual(sha((actual/COMPILER).read_bytes()),V12_COMPILER)
+  self.assertEqual(sha((actual/V12_MEMBER).read_bytes()),V12_COMPILER)
   self.assertFalse((actual/V10_MEMBER).exists());self.assertFalse((actual/V11_MEMBER).exists())
   L=load(actual/LOADER,'current_v12_loader');E=L._Engine(L.R5_HOSTED_PROFILE,source_revision=L.R5_NATIVE_OWNER_PROFILE_SOURCE_REVISION).load()
-  self.assertEqual(sha(E.SOURCES[COMPILER][0]),CURRENT)
+  self.assertEqual(sha(E.SOURCES[COMPILER][0]),V12_COMPILER)
 
  def test_stale_v10_loader_keeps_its_exact_tuple(self):
   # The integrated V10 loader pair stays an exact historical row of the held reader; it has no
@@ -163,6 +395,8 @@ class SourceReceiving(unittest.TestCase):
   if BASELINE_V10 is None:self.skipTest('needs --baseline-v10-loader <integrated V10 loader>')
   raw=BASELINE_V10.read_bytes();self.assertEqual((len(raw),sha(raw)),V10_LOADER)
   (self.source/LOADER).write_bytes(raw)
+  prefix='scripts/qualify-work-graph-prefix.py'
+  (self.source/prefix).write_bytes((self.source/V12_ROOT/prefix).read_bytes())
   with self.assertRaisesRegex(ValueError,'Unsupported fixed C5 execution member: '+COMPILER):self.current()
   (self.source/COMPILER).write_bytes((self.source/V10_MEMBER).read_bytes());stale=self.current()
   self.assertEqual(sha(stale.SOURCES[COMPILER][0]),V10_COMPILER)
@@ -190,12 +424,20 @@ class SourceReceiving(unittest.TestCase):
   with self.assertRaisesRegex(ValueError,'selected member digest'):
    F.materialize(self.source,self.parent/'substituted-v4','R5_CURRENT_V4')
   self.assertFalse((self.parent/'substituted-v4').exists())
-  self.assertEqual(len(self.current().SOURCES),13)
+  self.assertEqual(len(self.current().SOURCES),15)
 
  def test_historical_base_bytes_at_current_selector_refuse(self):
   new=self.source/NEW_BASE[0];raw=(self.source/OLD_BASE[0]).read_bytes()
   self.assertEqual(len(raw),new.stat().st_size);new.write_bytes(raw)
-  with self.assertRaisesRegex(ValueError,'Unsupported fixed C5 execution member: '+NEW_BASE[0]):self.current()
+  with self.assertRaisesRegex(ValueError,'Unsupported fixed C5 execution member: '+NEW_BASE[0]):
+   self.engine('R5_NATIVE_OWNER_PROFILE_SOURCE_REVISION')
+  self.current()
+  (self.source/STAGE_B_BASE[0]).write_bytes(raw)
+  with self.assertRaisesRegex(ValueError,'Unsupported fixed C5 execution member: '+STAGE_B_BASE[0]):self.engine('R5_STAGE_B_COMPILER_SOURCE_REVISION')
+  self.current()
+  runtime_base='fixtures/work-graph-c5-inputs/execution-r5-hosted-ubuntu24-stage-b-runtime-canonical02-python312.json'
+  (self.source/runtime_base).write_bytes(raw)
+  with self.assertRaisesRegex(ValueError,'Unsupported fixed C5 execution member: '+runtime_base):self.current()
   self.engine('R5_DG17_COMPOSED_SOURCE_REVISION')[1].load()
 
  def test_same_size_altered_base_byte_refuses_each_selection(self):
@@ -226,6 +468,8 @@ class SourceReceiving(unittest.TestCase):
   if BASELINE is None:self.skipTest('needs --baseline-loader <8754 loader>')
   raw=BASELINE.read_bytes();self.assertEqual((len(raw),sha(raw)),(58016,'fb416808867945e763d5ed175d49722fc21ca4e4cc933deb5471fd43ada1a33c'))
   (self.source/LOADER).write_bytes(raw)
+  prefix='scripts/qualify-work-graph-prefix.py'
+  (self.source/prefix).write_bytes((self.source/V12_ROOT/prefix).read_bytes())
   with self.assertRaisesRegex(ValueError,'Unsupported fixed C5 execution member: '+COMPILER):self.current()
   # Its exact V9 tuple names the 8754 compiler at the logical path; supply those exact bytes.
   (self.source/COMPILER).write_bytes((self.source/V10_MEMBER).read_bytes());stale=self.current()
@@ -274,12 +518,86 @@ class SourceReceiving(unittest.TestCase):
  def test_new_revision_does_not_select_another_profile(self):
   L=load(self.source/LOADER,'wrong_profile_loader')
   with self.assertRaisesRegex(ValueError,'fixed R5 hosted profile'):L._selection(L.CURRENT_PROFILE,L.R5_DG17_COMPOSED_SOURCE_REVISION)
-  for revision in (L.R5_BUDGET5_BUILDER_SOURCE_REVISION,L.R5_DG17_OWNER_TEMPORARY_SOURCE_REVISION,L.R5_NATIVE_OWNER_PROFILE_SOURCE_REVISION):
+  for revision in (L.R5_BUDGET5_BUILDER_SOURCE_REVISION,L.R5_DG17_OWNER_TEMPORARY_SOURCE_REVISION,
+      L.R5_NATIVE_OWNER_PROFILE_SOURCE_REVISION,L.R5_SCAN_REPAIRED_SOURCE_REVISION,L.R5_N07_SOURCE_REVISION,
+      L.R5_CURRENT_PHASE_SOURCE_REVISION,L.R5_SHARED_SUCCESSOR_SOURCE_REVISION,
+      L.R5_FINAL_SUCCESSOR_SOURCE_REVISION,L.R5_T14_SUCCESSOR_SOURCE_REVISION,L.R5_5S_SUCCESSOR_SOURCE_REVISION,
+      L.R5_SEALED_QUALIFIER_SOURCE_REVISION,L.R5_STAGE_B_COMPILER_SOURCE_REVISION,L.R5_CANONICAL02_RUNTIME_SOURCE_REVISION):
    for profile in (L.CURRENT_PROFILE,L.R4_BUILD_CACHE_PROFILE):
-    with self.assertRaisesRegex(ValueError,'fixed R5 hosted profile'):L._selection(profile,revision)
+    with self.assertRaisesRegex(ValueError,'fixed R5 hosted (source )?profile'):L._selection(profile,revision)
 
  def test_all_prior_pin_and_revision_tables_are_unchanged(self):
   current=load(self.source/LOADER,'current_pin_tables')
+  old_loader=self.source/V12_ROOT/LOADER
+  old_raw=old_loader.read_bytes()
+  self.assertEqual((len(old_raw),sha(old_raw)),(62545,'d80a77c108323e32907a7699b04761979743a421e18f37a51f12d7a546ded493'))
+  v12=load(old_loader,'retained_v12_pin_tables')
+  for name in (name for name in vars(v12) if name.isupper() and name!='ROOT'):
+   self.assertEqual(literal(getattr(current,name)),literal(getattr(v12,name)),name)
+  v13_loader=self.source/V13_ROOT/LOADER
+  v13_raw=v13_loader.read_bytes()
+  self.assertEqual((len(v13_raw),sha(v13_raw)),(65114,'2b9bab2844f9cada3abf868cea43e6f4ede9bc4d0404101064a6b4b4dcac436c'))
+  v13=load(v13_loader,'retained_v13_pin_tables')
+  for name in (name for name in vars(v13) if name.isupper() and name!='ROOT'):
+   self.assertEqual(literal(getattr(current,name)),literal(getattr(v13,name)),name)
+  old_selection=v13._selection(v13.R5_HOSTED_PROFILE,v13.R5_SCAN_REPAIRED_SOURCE_REVISION)
+  self.assertEqual(literal(current._selection(current.R5_HOSTED_PROFILE,current.R5_SCAN_REPAIRED_SOURCE_REVISION)),
+                   literal(old_selection))
+  v14_loader=self.source/V14_ROOT/LOADER
+  v14_raw=v14_loader.read_bytes()
+  self.assertEqual((len(v14_raw),sha(v14_raw)),(66221,'6f51a1a4b85f410258180f0ed9d97f870eb72f7f91c85b9a2947ed35b81719f1'))
+  v14=load(v14_loader,'retained_v14_pin_tables')
+  for name in (name for name in vars(v14) if name.isupper() and name!='ROOT'):
+   self.assertEqual(literal(getattr(current,name)),literal(getattr(v14,name)),name)
+  old_selection=v14._selection(v14.R5_HOSTED_PROFILE,v14.R5_N07_SOURCE_REVISION)
+  self.assertEqual(literal(current._selection(current.R5_HOSTED_PROFILE,current.R5_N07_SOURCE_REVISION)),
+                   literal(old_selection))
+  v15_loader=self.source/V15_ROOT/LOADER
+  v15_raw=v15_loader.read_bytes()
+  self.assertEqual((len(v15_raw),sha(v15_raw)),(67444,'3e25fb71cc16a9299a639a94342f66167ae7b50eb6af3734b6c3c5bac83254c9'))
+  v15=load(v15_loader,'retained_v15_pin_tables')
+  for name in (name for name in vars(v15) if name.isupper() and name!='ROOT'):
+   self.assertEqual(literal(getattr(current,name)),literal(getattr(v15,name)),name)
+  old_selection=v15._selection(v15.R5_HOSTED_PROFILE,v15.R5_CURRENT_PHASE_SOURCE_REVISION)
+  self.assertEqual(literal(current._selection(current.R5_HOSTED_PROFILE,current.R5_CURRENT_PHASE_SOURCE_REVISION)),
+                   literal(old_selection))
+  v20_loader=self.source/V20_ROOT/LOADER
+  v20_raw=v20_loader.read_bytes()
+  self.assertEqual((len(v20_raw),sha(v20_raw)),(75536,'c48e71e1039ad87747ac0d23093702798ff9ba991ffe58283d64b15b9ac97020'))
+  v20=load(v20_loader,'retained_v20_pin_tables')
+  for name in (name for name in vars(v20) if name.isupper() and name!='ROOT'):
+   self.assertEqual(literal(getattr(current,name)),literal(getattr(v20,name)),name)
+  for revision in ('R5_SEALED_QUALIFIER_SOURCE_REVISION','R5_5S_SUCCESSOR_SOURCE_REVISION'):
+   old_selection=v20._selection(v20.R5_HOSTED_PROFILE,getattr(v20,revision))
+   self.assertEqual(literal(current._selection(current.R5_HOSTED_PROFILE,getattr(current,revision))),
+                    literal(old_selection),revision)
+  v18_loader=self.source/V18_ROOT/LOADER
+  v18_raw=v18_loader.read_bytes()
+  self.assertEqual((len(v18_raw),sha(v18_raw)),(73014,'8e4b18de5b2d0e486c977d455be0e5d14213e60eabe26c069411e60ed45a2a89'))
+  v18=load(v18_loader,'retained_v18_pin_tables')
+  for name in (name for name in vars(v18) if name.isupper() and name!='ROOT'):
+   self.assertEqual(literal(getattr(current,name)),literal(getattr(v18,name)),name)
+  old_selection=v18._selection(v18.R5_HOSTED_PROFILE,v18.R5_T14_SUCCESSOR_SOURCE_REVISION)
+  self.assertEqual(literal(current._selection(current.R5_HOSTED_PROFILE,current.R5_T14_SUCCESSOR_SOURCE_REVISION)),
+                   literal(old_selection))
+  v17_loader=self.source/V17_ROOT/LOADER
+  v17_raw=v17_loader.read_bytes()
+  self.assertEqual((len(v17_raw),sha(v17_raw)),(71765,'1d0e39c316d6dabfa20276b02a588557a57c328423efee1e2280187eed4e50f0'))
+  v17=load(v17_loader,'retained_v17_pin_tables')
+  for name in (name for name in vars(v17) if name.isupper() and name!='ROOT'):
+   self.assertEqual(literal(getattr(current,name)),literal(getattr(v17,name)),name)
+  old_selection=v17._selection(v17.R5_HOSTED_PROFILE,v17.R5_FINAL_SUCCESSOR_SOURCE_REVISION)
+  self.assertEqual(literal(current._selection(current.R5_HOSTED_PROFILE,current.R5_FINAL_SUCCESSOR_SOURCE_REVISION)),
+                   literal(old_selection))
+  v16_loader=self.source/V16_ROOT/LOADER
+  v16_raw=v16_loader.read_bytes()
+  self.assertEqual((len(v16_raw),sha(v16_raw)),(69086,'3a4f03c263b62463b9c95974b6b927547b29ec06744f208235d2a076e14cd681'))
+  v16=load(v16_loader,'retained_v16_pin_tables')
+  for name in (name for name in vars(v16) if name.isupper() and name!='ROOT'):
+   self.assertEqual(literal(getattr(current,name)),literal(getattr(v16,name)),name)
+  old_selection=v16._selection(v16.R5_HOSTED_PROFILE,v16.R5_SHARED_SUCCESSOR_SOURCE_REVISION)
+  self.assertEqual(literal(current._selection(current.R5_HOSTED_PROFILE,current.R5_SHARED_SUCCESSOR_SOURCE_REVISION)),
+                   literal(old_selection))
   manifest=json.loads((self.source/'test-support/r5-continuity-compiler-history/MANIFEST.json').read_bytes())
   names=manifest['prior_table_names'];self.assertTrue(names)
   tables={n:literal(getattr(current,n)) for n in names}
@@ -329,6 +647,15 @@ class SourceReceiving(unittest.TestCase):
    self.assertGreaterEqual(accepted,25)
 
 if __name__=='__main__':
+ fixture=load(ROOT/'tests/c5-selected-source-fixture.py','pre_f_selected_fixture')
+ V29_LOADER_BYTES=_history_reader['_git'](CHECKOUT,'show','b617af82eab872f05b0d49eca62273c7da1ca497:'+LOADER)
+ v30='344dc83d3ac62f5501bf151e8ab5d5d5d8c1b04a:'
+ V30_LOADER_BYTES=_history_reader['_git'](CHECKOUT,'show',v30+LOADER)
+ V30_BUILDER_BYTES=_history_reader['_git'](CHECKOUT,'show',v30+BUILDER)
+ PRE_F_MEMBERS=fixture.pre_f_members(CHECKOUT)
+ prime_omitted_history(ROOT)
+ if CHECKOUT != ROOT:
+  prime_omitted_history(CHECKOUT)
  def fence(event,args):
   if event.startswith(('subprocess.','socket.','ctypes.')) or event in ('os.fork','os.exec','os.posix_spawn','os.system','os.kill','os.killpg'):
    raise AssertionError('C5 SOURCE CONTROL ATTEMPTED DISPATCH_OR_NATIVE_EFFECT: '+event)

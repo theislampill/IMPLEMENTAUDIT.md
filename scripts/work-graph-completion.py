@@ -17,6 +17,7 @@ from pathlib import Path
 import stat
 import types
 import threading
+from typing import NamedTuple
 import uuid
 
 MAX_JOURNAL_BYTES = 64 * 1024 * 1024
@@ -29,6 +30,17 @@ STATUSES = {'PASS', 'FAIL', 'PARTIAL', 'NONVERDICT', 'UNKNOWN', 'PENDING',
 
 class CompletionError(ValueError):
     pass
+
+
+class _IssuedFrontier(NamedTuple):
+    view: dict
+    sealed_view: bytes
+    graph: dict
+    consumed: set
+    predecessors: dict
+    pending: dict
+    interrupted: set
+
 
 def _require(condition, message):
     if not condition:
@@ -52,6 +64,9 @@ def _record_delivery(record):
     _require(delivery is None or type(delivery) is str and delivery,
              'completion history logical delivery is malformed')
     return delivery
+
+def _campaign_scope(graph):
+    return graph['campaign'], graph['root'], graph['original_scope']
 
 def _identity(st):
     return (st.st_dev, st.st_ino, st.st_mode, st.st_nlink, st.st_size,
@@ -280,11 +295,23 @@ class CompletionContract:
         self.owner.check()
         try:
             with self.wg.observe_native_run_v1(self.run, input_root=self.inputs) as raw:
-                yield self.wg.decode_strict_json_bytes(raw, 'completion source graph')
+                graph = self.wg.decode_strict_json_bytes(raw, 'completion source graph')
+                scope, event = _campaign_scope(graph), dict(graph['event'])
+                yield graph
             self.owner.check()
             self.journal.check()
+            self._fence_source_interruption(scope, event)
         except self.wg.WorkGraphError as exc:
             raise CompletionError(str(exc)) from exc
+
+    def _fence_source_interruption(self, scope, event):
+        if event['kind'] != 'INTERRUPTION':
+            return
+        subject = event['subject']
+        for issued in self._issued.values():
+            if (subject in issued.predecessors and scope == _campaign_scope(issued.graph)
+                    and event != issued.graph['event']):
+                issued.interrupted.add(subject)
 
     def _applicable(self, graph):
         nodes = {n['id']: n for n in graph['nodes']}
@@ -393,7 +420,9 @@ class CompletionContract:
         _require(len(raw) <= MAX_JOURNAL_BYTES, 'completion projection byte bound')
         # Retain pending record identities on the exact issuing object. A second
         # otherwise equal frontier must not acquire another dispatch's custody.
-        self._issued[id(frontier)] = (frontier, raw, copy.deepcopy(graph), set(), predecessors, {})
+        self._issued[id(frontier)] = _IssuedFrontier(
+            frontier, raw, copy.deepcopy(graph), set(), predecessors, {}, set()
+        )
         return frontier
 
     @_serialized
@@ -413,18 +442,20 @@ class CompletionContract:
     @_serialized
     def accept(self, frontier, results, consumer, *, expected_old):
         issued = self._issued.get(id(frontier))
-        _require(issued is not None and issued[0] is frontier and issued[1] == _raw(frontier),
+        _require(issued is not None and issued.view is frontier and issued.sealed_view == _raw(frontier),
                  'frontier was not issued here or was modified')
         _require(expected_old == self.history_digest, 'journal expected-old mismatch')
+        interrupted = False
         with self._graph() as graph:
             current, valid = self._derive(graph)
-            delta = self.wg.diff_native_graphs_v1(issued[2], graph)
-            _require(all(issued[2][key] == graph[key] for key in ('campaign', 'root', 'original_scope')),
+            delta = self.wg.diff_native_graphs_v1(issued.graph, graph)
+            _require(_campaign_scope(issued.graph) == _campaign_scope(graph),
                      'stale campaign scope')
             nodes = {n['id']: n for n in graph['nodes']}
             _require(consumer in nodes and nodes[consumer]['kind'] == 'JOIN', 'unknown consumer')
             contributes = set(nodes[consumer]['requires'] + nodes[consumer]['optional'])
             _require(type(results) is list and results, 'nonempty result batch required')
+            event = graph['event']
             records, seen = [], set()
             for result in results:
                 _require(type(result) is dict and set(result) == RESULT_FIELDS,
@@ -434,7 +465,14 @@ class CompletionContract:
                          'foreign, duplicate or undispatched contributor')
                 seen.add(name)
                 _require(nodes[name]['kind'] == 'TASK', 'JOIN completion requires the shared JOIN reducer')
-                pending_digest = issued[5].get(name)
+                # Close the source observation before retaining the fence.
+                # This also preserves the fence if this is the first reader
+                # to see the interruption and the result batch is refused.
+                if name in issued.interrupted or (event['kind'] == 'INTERRUPTION'
+                        and event['subject'] == name and event != issued.graph['event']):
+                    interrupted = True
+                    break
+                pending_digest = issued.pending.get(name)
                 settling = pending_digest is not None
                 pending = valid.get(name)
                 _require(not settling or (pending is not None and pending['digest'] == pending_digest
@@ -443,14 +481,14 @@ class CompletionContract:
                 available = (current['states'].get(name) == 'READY' if not settling else
                              current['states'].get(name) == 'BLOCKED'
                              and current['blocked'].get(name) == ['COMPLETION_PENDING'])
-                _require(name not in issued[3] and name not in delta['invalidated']
+                _require(name not in issued.consumed and name not in delta['invalidated']
                          and available, 'stale or already consumed result')
                 # An already executed contributor need not win a new dispatch.
                 # Its original prerequisite identities must still be applicable.
-                _require(issued[4][name] == {dep: valid.get(dep, {}).get('digest')
+                _require(issued.predecessors[name] == {dep: valid.get(dep, {}).get('digest')
                          for dep in nodes[name]['requires'] + nodes[name]['optional']},
                          'stale predecessor result identities')
-                prior_nodes = {n['id']: n for n in issued[2]['nodes']}
+                prior_nodes = {n['id']: n for n in issued.graph['nodes']}
                 _require(prior_nodes[name]['input_digest'] == nodes[name]['input_digest'], 'stale result inputs')
                 future = nodes[name]['future_consumer']
                 _require(name in contributes and (future is None or future['node'] == consumer),
@@ -472,20 +510,21 @@ class CompletionContract:
                          and result['independence_key'] == pending['result']['independence_key']),
                          'pending settlement must be terminal with unchanged consumer and independence')
                 record = dict(node=name, status=result['status'], consumer=consumer,
-                              source_graph=copy.deepcopy(issued[2]), result=copy.deepcopy(result),
-                              predecessors=copy.deepcopy(issued[4][name]))
+                              source_graph=copy.deepcopy(issued.graph), result=copy.deepcopy(result),
+                              predecessors=copy.deepcopy(issued.predecessors[name]))
                 record['digest'] = _hash(record)
                 records.append(record)
+        _require(not interrupted, 'stale result crossed its source interruption')
         event = self.journal.append('BATCH', dict(records=records), expected_old)
         for record in records:
             name = record['node']
             self._live[name] = record
             if record['status'] == 'PENDING':
-                issued[5][name] = record['digest']
+                issued.pending[name] = record['digest']
             else:
-                issued[5].pop(name, None)
-                issued[3].add(name)
-        if issued[3] == set(frontier['selected']):
+                issued.pending.pop(name, None)
+                issued.consumed.add(name)
+        if issued.consumed == set(frontier['selected']):
             del self._issued[id(frontier)]
         return event
 

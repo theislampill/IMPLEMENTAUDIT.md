@@ -211,3 +211,28 @@ are tested through the unchanged compiler rules. These statements describe
 source/consumer scope, not full original-criterion acceptance. The original
 48 requirements, 20 cases, 117 verifier nodes, eight raw-comparator failures,
 native populations and authentic acceptance gates remain binding.
+
+## Native archive comparison
+
+The controlling operator opens `NativeJoinReader` from
+[`scripts/native-join-completion.py`](../../scripts/native-join-completion.py)
+in a protected process with a pinned native clone, isolated host-binding
+store, session, run, one inventory and one Git v2 bundle, and the graph's
+JOIN, comparison, scratch manifest and verification nodes. The actor has
+no raw filesystem or Git access to the operator store or Git administrative
+directory. The broker exposes bounded methods only. Without those controls
+the archive receiver must not be commissioned.
+
+`start` exclusively claims a fixed per-run/claim directory in the clone's
+Git administrative area before launching workers. A duplicate or interrupted
+attempt cannot be reopened, even from a different evidence directory.
+`accept` admits only results issued by those child processes. `selection`
+reads the authenticated accepted stages against current host and graph
+bindings. The archive executor consumes this queue via `compare`, then
+`write_manifest`, then a fresh readback process via `verify_manifest`.
+An uncertain write retains its intent and exact expected digest. Preserve
+and inspect it without retrying the effect.
+
+This receiver authorizes only these archive operations. General selection
+without a commissioned receiver continues to report the graph's declarations.
+No release, whole-campaign or general native-dispatch credit follows.

@@ -32,6 +32,7 @@ keywords (`skills/implementaudit/references/planning-depth.md`).
 - Packaged references/templates/scripts: `skills/implementaudit/references/`,
   `skills/implementaudit/templates/`, and `skills/implementaudit/scripts/`.
 - Canonical package contract: `package/implementaudit-package.json`.
+- When package reserve would be violated, stop and bring the measured build to the owner; never shorten or remove packaged text to fit.
 - Consult `IMPLICIT_STATES.md` before changing a listed lifecycle, containment,
   pinning or publication transition. It records source-linked guards and gaps;
   live operation records remain authoritative for what actually occurred.

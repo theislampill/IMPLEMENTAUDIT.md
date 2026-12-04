@@ -264,8 +264,346 @@ R5_NATIVE_OWNER_PROFILE_PINS=types.MappingProxyType(dict(R5_DG17_OWNER_TEMPORARY
 R5_DG17_OWNER_TEMPORARY_COMPILER_PHYSICAL_HISTORY=types.MappingProxyType({COMPILER:(
     'test-support/r5-native-owner-profile-history/14ed-source/skills/implementaudit/scripts/compile-work-graph.py',R5_DG17_OWNER_TEMPORARY_COMPILER_SHA256)})
 
+# Source receiving only. The previous execution tuples still select their exact bytes.
+R5_SCAN_REPAIRED_SOURCE_REVISION='R5_HOSTED_UBUNTU24_VERIFIER_SCAN_REPAIRED_SOURCE_20261123_V13'
+R5_SCAN_REGISTRY='scripts/verify-package.sh'
+R5_SCAN_FINITE_LEAF='scripts/qualify-work-graph-finite-leaf.py'
+R5_SCAN_BASE_SELECTION='fixtures/work-graph-c5-inputs/execution-r5-hosted-ubuntu24-scan-repaired-python312.json'
+R5_SCAN_EXECUTION_SELECTION='fixtures/work-graph-c5-inputs/genuine-r5-hosted-ubuntu24-scan-repaired-execution-profile.json'
+R5_SCAN_ORIGINS=types.MappingProxyType(dict(R5_BUDGET5_BUILDER_ORIGINS,base_actual_member=R5_SCAN_BASE_SELECTION))
+R5_SCAN_REPAIRED_PINS=types.MappingProxyType({
+    **{name:pin for name,pin in R5_NATIVE_OWNER_PROFILE_PINS.items()
+       if name not in (R5_BUDGET5_BUILDER_BASE_SELECTION, R5_BUDGET5_BUILDER_EXECUTION_SELECTION)},
+    PREFIX:'ef1219bd75e1ba1926f2c6e4f2037a8cb74667562b571d2afa4bd9fcdcf2a21c',
+    COMPILER:'d9fb8b1f2fb706afd688e59f1d186ee26aa75e1bef396d071e9b0ce4c700c576',
+    R5_SCAN_REGISTRY:'ea132140d64d2714f5a54356c4b79cd05dd2b32017c38cd2307115adc7ec6978',
+    R5_SCAN_FINITE_LEAF:'64d74527a8c0fd6ab2d809514baf06c314d274483698467b061946b2f13d724e',
+    QUALIFIER:'05840b610fc4490aed9f825eca2f5ccb1caf1169137c4820c3c9f0e2a68d1046',
+    R5_SCAN_BASE_SELECTION:'bdd38d50c9c261ebf0d28f335042317675ab9a59f6df8755a9221dedde516df4',
+    R5_SCAN_EXECUTION_SELECTION:'558e5660c3de7452a9709d5f34c98c73fbfe4ff29ec40d2b640f64caf80751b7',
+})
+R5_SCAN_PHYSICAL_HISTORY=types.MappingProxyType({
+    PREFIX:('test-support/r5-verifier-scan-history/v12-source/'+PREFIX,
+            R5_NATIVE_OWNER_PROFILE_PINS[PREFIX]),
+    COMPILER:('test-support/r5-verifier-scan-history/v12-source/'+COMPILER,
+              R5_NATIVE_OWNER_PROFILE_COMPILER_SHA256),
+    QUALIFIER:('test-support/r5-verifier-scan-history/v12-source/'+QUALIFIER,
+               R5_NATIVE_OWNER_PROFILE_PINS[QUALIFIER]),
+})
+# Exact N07 source receiving successor; the repaired-registry V13 tuple is retained.
+R5_N07_SOURCE_REVISION='R5_HOSTED_UBUNTU24_N07_COMPILER_SOURCE_20261123_V14'
+R5_N07_COMPILER_SHA256='de1832e65a9298f3e58c3422194880a35989447b917efcb08c46edfe3b5d58d1'
+R5_N07_PINS=types.MappingProxyType(dict(R5_SCAN_REPAIRED_PINS, **{COMPILER:R5_N07_COMPILER_SHA256}))
+R5_N07_PHYSICAL_HISTORY=types.MappingProxyType({COMPILER:(
+    'test-support/r5-n07-compiler-history/v13-source/'+COMPILER,R5_SCAN_REPAIRED_PINS[COMPILER])})
+# Exact Current-phase source receiving successor. V14 remains a frozen selection.
+R5_CURRENT_PHASE_SOURCE_REVISION='R5_HOSTED_UBUNTU24_CURRENT_PHASE_COMPILER_SOURCE_20261123_V15'
+R5_CURRENT_PHASE_COMPILER_SHA256='f34de578db2a142557ded367cd3316a7f966302d825600ff1bfcffdbc27832bb'
+R5_CURRENT_PHASE_PINS=types.MappingProxyType(dict(R5_N07_PINS, **{COMPILER:R5_CURRENT_PHASE_COMPILER_SHA256}))
+R5_CURRENT_PHASE_PHYSICAL_HISTORY=types.MappingProxyType({COMPILER:(
+    'test-support/r5-current-phase-compiler-history/v14-source/'+COMPILER,R5_N07_COMPILER_SHA256)})
+
+# Exact shared-successor receiving: DG17 compiler and the integrated finite-entry
+# repair. V13-V15 keep their pinned finite-leaf bytes via retained history.
+R5_SHARED_SUCCESSOR_SOURCE_REVISION='R5_HOSTED_UBUNTU24_SHARED_SUCCESSOR_SOURCE_20261123_V16'
+R5_SHARED_SUCCESSOR_COMPILER_SHA256='f148ccad0e336c6d69b7a998e54cb35358be96c0736037daf873473f57239f76'
+R5_SHARED_SUCCESSOR_FINITE_LEAF_SHA256='680696baac0d0e21f1968b000f08c4ff5a784e8c89725c1a1a875a566cf87c3e'
+R5_SHARED_SUCCESSOR_PINS=types.MappingProxyType(dict(R5_CURRENT_PHASE_PINS, **{
+    COMPILER:R5_SHARED_SUCCESSOR_COMPILER_SHA256,R5_SCAN_FINITE_LEAF:R5_SHARED_SUCCESSOR_FINITE_LEAF_SHA256}))
+R5_SHARED_SUCCESSOR_PHYSICAL_HISTORY=types.MappingProxyType({
+    COMPILER:('test-support/r5-shared-successor-c5-history/v15-source/'+COMPILER,R5_CURRENT_PHASE_COMPILER_SHA256),
+    R5_SCAN_FINITE_LEAF:('test-support/r5-shared-successor-c5-history/v15-source/'+R5_SCAN_FINITE_LEAF,R5_SCAN_REPAIRED_PINS[R5_SCAN_FINITE_LEAF])})
+
+# Exact final shared-successor receiving: DG17 compiler, DG16 builder profiles and
+# the shared-successor repo-only builder. V16 keeps its exact members as history.
+R5_FINAL_SUCCESSOR_SOURCE_REVISION='R5_HOSTED_UBUNTU24_FINAL_SUCCESSOR_SOURCE_20261123_V17'
+R5_FINAL_SUCCESSOR_BASE_SELECTION='fixtures/work-graph-c5-inputs/execution-r5-hosted-ubuntu24-final-successor-python312.json'
+R5_FINAL_SUCCESSOR_EXECUTION_SELECTION='fixtures/work-graph-c5-inputs/genuine-r5-hosted-ubuntu24-final-successor-execution-profile.json'
+R5_FINAL_SUCCESSOR_ORIGINS=types.MappingProxyType(dict(R5_SCAN_ORIGINS,base_actual_member=R5_FINAL_SUCCESSOR_BASE_SELECTION))
+R5_FINAL_SUCCESSOR_PINS=types.MappingProxyType({
+    **{name:pin for name,pin in R5_SHARED_SUCCESSOR_PINS.items()
+       if name not in (R5_SCAN_BASE_SELECTION, R5_SCAN_EXECUTION_SELECTION)},
+    COMPILER:'a5bcffee707e2853eb3d256ec19d3e0860d0993851d6b4e0d1e565de0e09837f',
+    PREFIX:'2718a778af3db7f1d296078d88fc8ead229eae312828dc1e832279a931b79811',
+    R5_SCAN_FINITE_LEAF:'4bebc37ed79dac58f395f901e3119f125180c08e249445cffa65813b9f6d5ab2',
+    QUALIFIER:'e84ab863fa86e2550706db0518f358b654b912ce4e209943c2689860dfaa2679',
+    R5_FINAL_SUCCESSOR_BASE_SELECTION:'daed0c51b9006ca1b2b4fc8ee824b39d793b70aa2e9b1692983ce4308f0536cb',
+    R5_FINAL_SUCCESSOR_EXECUTION_SELECTION:'6032d5b45e34acc22e44ae571ab861f58837e79585f28f92e41fd8f73a7cf738',
+})
+R5_FINAL_SUCCESSOR_PHYSICAL_HISTORY=types.MappingProxyType({
+    COMPILER:('test-support/r5-final-successor-c5-history/v16-source/'+COMPILER,R5_SHARED_SUCCESSOR_COMPILER_SHA256),
+    PREFIX:('test-support/r5-shared-successor-prefix-history/v16-source/scripts/qualify-work-graph-prefix.py',R5_SCAN_REPAIRED_PINS[PREFIX]),
+    R5_SCAN_FINITE_LEAF:('test-support/r5-final-successor-c5-history/v16-source/'+R5_SCAN_FINITE_LEAF,R5_SHARED_SUCCESSOR_FINITE_LEAF_SHA256),
+    QUALIFIER:('test-support/r5-final-successor-c5-history/v16-source/'+QUALIFIER,R5_SCAN_REPAIRED_PINS[QUALIFIER])})
+
+# Exact T14 receiving: only DG17's compiler differs from V17; V17 keeps its compiler.
+R5_T14_SUCCESSOR_SOURCE_REVISION='R5_HOSTED_UBUNTU24_T14_SUCCESSOR_SOURCE_20261124_V18'
+R5_T14_SUCCESSOR_COMPILER_SHA256='10a1f3f0275774b3eb71cc6a86bc32f29046716af2e4e4a0db1b099564b26ff3'
+R5_T14_SUCCESSOR_PINS=types.MappingProxyType(dict(R5_FINAL_SUCCESSOR_PINS, **{COMPILER:R5_T14_SUCCESSOR_COMPILER_SHA256}))
+R5_T14_SUCCESSOR_PHYSICAL_HISTORY=types.MappingProxyType({COMPILER:(
+    'test-support/r5-t14-successor-c5-history/v17-source/'+COMPILER,R5_FINAL_SUCCESSOR_PINS[COMPILER])})
+
+# Exact 5S receiving: only DG17's compiler differs from V18; V18 keeps its compiler.
+R5_5S_SUCCESSOR_SOURCE_REVISION='R5_HOSTED_UBUNTU24_5S_SUCCESSOR_SOURCE_20261124_V19'
+R5_5S_SUCCESSOR_COMPILER_SHA256='b9c3fde1eab9b06266920064faa317bcc6897f9bcc4a2e143ff6f4175c745610'
+R5_5S_SUCCESSOR_PINS=types.MappingProxyType(dict(R5_T14_SUCCESSOR_PINS, **{COMPILER:R5_5S_SUCCESSOR_COMPILER_SHA256}))
+R5_5S_SUCCESSOR_PHYSICAL_HISTORY=types.MappingProxyType({COMPILER:(
+    'test-support/r5-5s-successor-c5-history/v18-source/'+COMPILER,R5_T14_SUCCESSOR_PINS[COMPILER])})
+
+# Exact sealed-capture receiving: only the DG16 qualifier differs from V19; V19 keeps its qualifier.
+R5_SEALED_QUALIFIER_SOURCE_REVISION='R5_HOSTED_UBUNTU24_SEALED_QUALIFIER_SOURCE_20261124_V20'
+R5_SEALED_QUALIFIER_SHA256='33b605d09c2e49ea0d3b64db5ecc0a97ae33cd0934dbbad4ebff34de1a1d15c8'
+R5_SEALED_QUALIFIER_PINS=types.MappingProxyType(dict(R5_5S_SUCCESSOR_PINS, **{QUALIFIER:R5_SEALED_QUALIFIER_SHA256}))
+R5_SEALED_QUALIFIER_PHYSICAL_HISTORY=types.MappingProxyType({QUALIFIER:(
+    'test-support/r5-sealed-qualifier-c5-history/v19-source/'+QUALIFIER,R5_5S_SUCCESSOR_PINS[QUALIFIER])})
+
+# Exact Stage-B receiving: DG17's compiler, DG18's builder pin (base-selection data) and
+# the matching prefix/finite-leaf/qualifier builder profiles differ from V20; V20 keeps
+# its compiler, prefix, finite leaf, qualifier and base/execution selections.
+R5_STAGE_B_COMPILER_SOURCE_REVISION='R5_HOSTED_UBUNTU24_STAGE_B_COMPILER_SOURCE_20261125_V21'
+R5_STAGE_B_COMPILER_SHA256='e65f13db74a29b4e8773997465361676d75a99de1c9fe0dca889e86353caece2'
+R5_STAGE_B_COMPILER_BASE_SELECTION='fixtures/work-graph-c5-inputs/execution-r5-hosted-ubuntu24-stage-b-compiler-python312.json'
+R5_STAGE_B_COMPILER_EXECUTION_SELECTION='fixtures/work-graph-c5-inputs/genuine-r5-hosted-ubuntu24-stage-b-compiler-execution-profile.json'
+R5_STAGE_B_COMPILER_ORIGINS=types.MappingProxyType(dict(R5_FINAL_SUCCESSOR_ORIGINS,base_actual_member=R5_STAGE_B_COMPILER_BASE_SELECTION))
+R5_STAGE_B_COMPILER_PINS=types.MappingProxyType({
+    **{name:pin for name,pin in R5_SEALED_QUALIFIER_PINS.items()
+       if name not in (R5_FINAL_SUCCESSOR_BASE_SELECTION, R5_FINAL_SUCCESSOR_EXECUTION_SELECTION)},
+    COMPILER:R5_STAGE_B_COMPILER_SHA256,
+    PREFIX:'9390df7ae1f02ca467fa6c5696c6df69ed452a99e999616d575c62e1fc19b0a4',
+    R5_SCAN_FINITE_LEAF:'f5a1d7559686bff9cb0ffe706051b99a24f2de1d0cf873e1f774456773645305',
+    QUALIFIER:'304cd722d27601ae5144605602ea0f9b814420a8fe1e7d8ba4b63bf32d9d4c8e',
+    R5_STAGE_B_COMPILER_BASE_SELECTION:'0c804b674fb19d476f711176d337310d69c5aecc33a9a9b4a1ae97abdf7527cb',
+    R5_STAGE_B_COMPILER_EXECUTION_SELECTION:'18d256a9bb7ccfd4ae2fbb155ba08415b0a4ad50aedade66f5babc7a58c4b4a3',
+})
+R5_STAGE_B_COMPILER_PHYSICAL_HISTORY=types.MappingProxyType({
+    COMPILER:('test-support/r5-stage-b-compiler-c5-history/v20-source/'+COMPILER,R5_SEALED_QUALIFIER_PINS[COMPILER]),
+    PREFIX:('test-support/r5-stage-b-compiler-c5-history/v20-source/'+PREFIX,R5_SEALED_QUALIFIER_PINS[PREFIX]),
+    R5_SCAN_FINITE_LEAF:('test-support/r5-stage-b-compiler-c5-history/v20-source/'+R5_SCAN_FINITE_LEAF,R5_SEALED_QUALIFIER_PINS[R5_SCAN_FINITE_LEAF]),
+    QUALIFIER:('test-support/r5-stage-b-compiler-c5-history/v20-source/'+QUALIFIER,R5_SEALED_QUALIFIER_PINS[QUALIFIER])})
+
+
+# Retain V21's exact qualifier after the independently reviewed fixed-image repair.
+# This is physical history only: no old tuple pin or source revision changes.
+R5_RUNTIME_QUALIFIER_PHYSICAL_HISTORY=types.MappingProxyType({QUALIFIER:(
+    'test-support/r5-runtime-qualifier-c5-history/v21-source/'+QUALIFIER,
+    R5_STAGE_B_COMPILER_PINS[QUALIFIER])})
+
+# One prospective finite runtime/source tuple from independently received canonical02.
+# This changes no historical tuple and grants no runtime/host qualification.
+R5_CANONICAL02_RUNTIME_SOURCE_REVISION='R5_HOSTED_UBUNTU24_STAGE_B_CANONICAL02_RUNTIME_SOURCE_20261126_V22'
+R5_CANONICAL02_RUNTIME_BASE_SELECTION='fixtures/work-graph-c5-inputs/execution-r5-hosted-ubuntu24-stage-b-runtime-canonical02-python312.json'
+R5_CANONICAL02_RUNTIME_PROVIDER_SELECTION='fixtures/work-graph-c5-inputs/package-r5-hosted-single-copy-canonical02-python312.json'
+R5_CANONICAL02_RUNTIME_EXECUTION_SELECTION='fixtures/work-graph-c5-inputs/genuine-r5-hosted-ubuntu24-stage-b-runtime-canonical02-execution-profile.json'
+R5_CANONICAL02_RUNTIME_ORIGINS=types.MappingProxyType(dict(R5_STAGE_B_COMPILER_ORIGINS,
+    base_actual_member=R5_CANONICAL02_RUNTIME_BASE_SELECTION,
+    provider_actual_member=R5_CANONICAL02_RUNTIME_PROVIDER_SELECTION))
+R5_CANONICAL02_RUNTIME_PINS=types.MappingProxyType({
+    **{name:pin for name,pin in R5_STAGE_B_COMPILER_PINS.items()
+       if name not in (R5_STAGE_B_COMPILER_BASE_SELECTION, R5_HOSTED_PROVIDER_SELECTION,
+                       R5_STAGE_B_COMPILER_EXECUTION_SELECTION)},
+    QUALIFIER:'b5a3fb17b1be72ead4168d965403d93a1127c2367a7c54876cc89bebe6c760e0',
+    R5_CANONICAL02_RUNTIME_BASE_SELECTION:'f21789841d1e46d27e0779d8de6a829480d5de8e8e5c640e92da20831add1097',
+    R5_CANONICAL02_RUNTIME_PROVIDER_SELECTION:'98b87d682d44b5b1eb1ead511f9aadc00ce8b0b62f1123d734eec8cb544a3afc',
+    R5_CANONICAL02_RUNTIME_EXECUTION_SELECTION:'4e189d83d7c1254953f56458cb063ab4e1dce03908dbcee9e7c5f5181dc0cce7',
+})
+
+
+# One separate, finite whole tuple measured by host02; V22 remains unchanged.
+# This is source selection only. Root adoption and actual full acquisition are
+# independent predicates; no image wildcard, per-file alternatives or retry.
+R5_HOST02_RUNTIME_SOURCE_REVISION='R5_HOSTED_UBUNTU24_STAGE_B_HOST02_RUNTIME_SOURCE_20261126_V23'
+R5_HOST02_RUNTIME_BASE_SELECTION=R5_CANONICAL02_RUNTIME_BASE_SELECTION
+R5_HOST02_RUNTIME_PROVIDER_SELECTION='fixtures/work-graph-c5-inputs/package-r5-hosted-single-copy-host02-python312.json'
+R5_HOST02_RUNTIME_EXECUTION_SELECTION='fixtures/work-graph-c5-inputs/genuine-r5-hosted-ubuntu24-stage-b-runtime-host02-execution-profile.json'
+R5_HOST02_RUNTIME_ORIGINS=types.MappingProxyType(dict(R5_CANONICAL02_RUNTIME_ORIGINS,
+    provider_actual_member=R5_HOST02_RUNTIME_PROVIDER_SELECTION))
+R5_HOST02_RUNTIME_PINS=types.MappingProxyType({
+    **{name:pin for name,pin in R5_CANONICAL02_RUNTIME_PINS.items()
+       if name not in (R5_CANONICAL02_RUNTIME_PROVIDER_SELECTION,
+                       R5_CANONICAL02_RUNTIME_EXECUTION_SELECTION)},
+    R5_HOST02_RUNTIME_PROVIDER_SELECTION:'7cc202521ecd4da4cfc51bc48714c2f4618ebfc0ff375b19dcf1dd665b7520a8',
+    R5_HOST02_RUNTIME_EXECUTION_SELECTION:'da81a9794e05a4614bbb8961eb5d117ff0d92c17ec40d0409460b9c2fdc2beac',
+})
+
+
+# Separate finite whole tuple measured on image23; V22/V23 remain unchanged.
+# Source selection only: actual receiving, Root adoption and full acquisition
+# remain independent predicates. No wildcard, per-file alternatives or retry.
+R5_IMAGE23_RUNTIME_SOURCE_REVISION='R5_HOSTED_UBUNTU24_STAGE_B_IMAGE23_RUNTIME_SOURCE_20261126_V24'
+R5_IMAGE23_RUNTIME_BASE_SELECTION=R5_HOST02_RUNTIME_BASE_SELECTION
+R5_IMAGE23_RUNTIME_PROVIDER_SELECTION='fixtures/work-graph-c5-inputs/package-r5-hosted-single-copy-image23-python312.json'
+R5_IMAGE23_RUNTIME_EXECUTION_SELECTION='fixtures/work-graph-c5-inputs/genuine-r5-hosted-ubuntu24-stage-b-runtime-image23-execution-profile.json'
+R5_IMAGE23_RUNTIME_ORIGINS=types.MappingProxyType(dict(R5_HOST02_RUNTIME_ORIGINS,
+    provider_actual_member=R5_IMAGE23_RUNTIME_PROVIDER_SELECTION))
+R5_IMAGE23_RUNTIME_PINS=types.MappingProxyType({
+    **{name:pin for name,pin in R5_HOST02_RUNTIME_PINS.items()
+       if name not in (R5_HOST02_RUNTIME_PROVIDER_SELECTION,
+                       R5_HOST02_RUNTIME_EXECUTION_SELECTION)},
+    R5_IMAGE23_RUNTIME_PROVIDER_SELECTION:'76c3dd9b867ec273d67b43c0e5b5de48dec21a0a8ba9dc8758f1e9978fbe568f',
+    R5_IMAGE23_RUNTIME_EXECUTION_SELECTION:'fc41180a291cdaac01cdd0827b27bb4113593adcc0a3711e0cf10b808852ef57',
+})
+
+
+# Separate exact cache02 selection from genuine diagnostic02; V24 stays unchanged.
+# Source selection only. The other eleven pins and complete runtime obligations
+# need fresh acquisition; no historical equivalence, alternatives or auto-adoption.
+R5_IMAGE23_CACHE02_RUNTIME_SOURCE_REVISION='R5_HOSTED_UBUNTU24_STAGE_B_IMAGE23_CACHE02_RUNTIME_SOURCE_20261128_V25'
+R5_IMAGE23_CACHE02_RUNTIME_BASE_SELECTION=R5_IMAGE23_RUNTIME_BASE_SELECTION
+R5_IMAGE23_CACHE02_RUNTIME_PROVIDER_SELECTION='fixtures/work-graph-c5-inputs/package-r5-hosted-single-copy-image23-cache02-python312.json'
+R5_IMAGE23_CACHE02_RUNTIME_EXECUTION_SELECTION='fixtures/work-graph-c5-inputs/genuine-r5-hosted-ubuntu24-stage-b-runtime-image23-cache02-execution-profile.json'
+R5_IMAGE23_CACHE02_RUNTIME_ORIGINS=types.MappingProxyType(dict(R5_IMAGE23_RUNTIME_ORIGINS,
+    provider_actual_member=R5_IMAGE23_CACHE02_RUNTIME_PROVIDER_SELECTION))
+R5_IMAGE23_CACHE02_RUNTIME_PINS=types.MappingProxyType({
+    **{name:pin for name,pin in R5_IMAGE23_RUNTIME_PINS.items()
+       if name not in (R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,
+                       R5_IMAGE23_RUNTIME_EXECUTION_SELECTION)},
+    R5_IMAGE23_CACHE02_RUNTIME_PROVIDER_SELECTION:'554a286646d6d0c349754404a85e78cda4cf441520673ad0ddb28b6a26452271',
+    R5_IMAGE23_CACHE02_RUNTIME_EXECUTION_SELECTION:'74aae3fff5c7b9d13ba68b2aa93d6dc92f9007d2bed32d13b6e5355bf91a41f9',
+})
+
+
+# Exact entropy-source successors; the V24/V25 fixture tuples remain frozen.
+# Old revisions keep their physical executor. These new routes grant no runtime
+# qualification or Root admission and retain the original acquisition gates.
+R5_HOSTED_ENTROPY_EXECUTOR_MEMBER='test-support/r5-hosted-entropy-selection-source/work-graph-c5-executor.py'
+R5_HOSTED_ENTROPY_EXECUTOR_SHA256='2ea74c9efc58c014cd260eb76d22264457d421ba51959fc77a8f718f165ea846'
+R5_IMAGE23_ENTROPY_RUNTIME_SOURCE_REVISION='R5_HOSTED_UBUNTU24_STAGE_B_IMAGE23_ENTROPY_RUNTIME_SOURCE_20261128_V26'
+R5_IMAGE23_ENTROPY_RUNTIME_PINS=types.MappingProxyType({
+    **R5_IMAGE23_RUNTIME_PINS,
+    EXECUTOR:R5_HOSTED_ENTROPY_EXECUTOR_SHA256,
+})
+R5_IMAGE23_CACHE02_ENTROPY_RUNTIME_SOURCE_REVISION='R5_HOSTED_UBUNTU24_STAGE_B_IMAGE23_CACHE02_ENTROPY_RUNTIME_SOURCE_20261128_V27'
+R5_IMAGE23_CACHE02_ENTROPY_RUNTIME_PINS=types.MappingProxyType({
+    **R5_IMAGE23_CACHE02_RUNTIME_PINS,
+    EXECUTOR:R5_HOSTED_ENTROPY_EXECUTOR_SHA256,
+})
+
+
+# Additive namespace-ACL readback successor; V26/V27 retain their exact owners.
+# This selection changes no runtime fixture or qualification/admission gate.
+R5_HOSTED_ACL_NAMESPACE_EXECUTOR_MEMBER='test-support/r5-hosted-acl-namespace-source/work-graph-c5-executor.py'
+R5_HOSTED_ACL_NAMESPACE_EXECUTOR_SHA256='7fa9c0f0641b587cde4472bcf084d3cde5b63c16fc131d8f7d6a3e1648c6d182'
+R5_IMAGE23_ACL_NAMESPACE_RUNTIME_SOURCE_REVISION='R5_HOSTED_UBUNTU24_STAGE_B_IMAGE23_ACL_NAMESPACE_RUNTIME_SOURCE_20261129_V28'
+R5_IMAGE23_ACL_NAMESPACE_RUNTIME_PINS=types.MappingProxyType({
+    **R5_IMAGE23_ENTROPY_RUNTIME_PINS,
+    EXECUTOR:R5_HOSTED_ACL_NAMESPACE_EXECUTOR_SHA256,
+})
+
+
+# F changes the composed compiler (M11) and completion reader (B03).
+# Keep V28's exact runtime files and policy. This row selects source only.
+R5_F_CURRENT_SOURCE_REVISION='R5_HOSTED_UBUNTU24_STAGE_B_IMAGE23_ACL_CURRENT_F_SOURCE_20261130_V29'
+R5_F_CURRENT_PINS=types.MappingProxyType({
+    **R5_IMAGE23_ACL_NAMESPACE_RUNTIME_PINS,
+    COMPILER:'4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265',
+    COMPLETION:'76ca102835bc6e766556e4241822d80d5aa5b5b2a18195feb6631edefdd80038',
+})
+
+
+
+# Revision 6 changes the producer program. V29 remains bound to its old builder.
+R5_BUDGET6_SOURCE_REVISION='R5_HOSTED_UBUNTU24_BUDGET6_BUILDER_SOURCE_20261202_V30'
+R5_BUDGET6_BASE_SELECTION='fixtures/work-graph-c5-inputs/execution-r5-hosted-ubuntu24-budget6-python312.json'
+R5_BUDGET6_EXECUTION_SELECTION='fixtures/work-graph-c5-inputs/genuine-r5-hosted-ubuntu24-budget6-execution-profile.json'
+R5_BUDGET6_ORIGINS=types.MappingProxyType(dict(R5_IMAGE23_RUNTIME_ORIGINS,
+    base_actual_member=R5_BUDGET6_BASE_SELECTION))
+R5_BUDGET6_PINS=types.MappingProxyType({
+    **{name:pin for name,pin in R5_F_CURRENT_PINS.items()
+       if name not in (R5_IMAGE23_RUNTIME_BASE_SELECTION,R5_IMAGE23_RUNTIME_EXECUTION_SELECTION)},
+    R5_BUDGET6_BASE_SELECTION:'e1d1799a85c893ab67f009ac717c972f99b662eb57c5a002d329491266b04a19',
+    R5_BUDGET6_EXECUTION_SELECTION:'469527f75137181937ffe24af1d0edb1511a453d7cb39d2b8c6fbfbd4f643ce5',
+})
+
+# The materializer changes the builder only. Retain V30 for its original source.
+R5_ROUTE_REF_SOURCE_REVISION='R5_HOSTED_UBUNTU24_ROUTE_REF_BUILDER_SOURCE_20261203_V31'
+R5_ROUTE_REF_BASE_SELECTION='fixtures/work-graph-c5-inputs/execution-r5-hosted-ubuntu24-route-ref-python312.json'
+R5_ROUTE_REF_EXECUTION_SELECTION='fixtures/work-graph-c5-inputs/genuine-r5-hosted-ubuntu24-route-ref-execution-profile.json'
+R5_ROUTE_REF_ORIGINS=types.MappingProxyType(dict(R5_IMAGE23_RUNTIME_ORIGINS,
+    base_actual_member=R5_ROUTE_REF_BASE_SELECTION))
+R5_ROUTE_REF_PINS=types.MappingProxyType({
+    **{name:pin for name,pin in R5_F_CURRENT_PINS.items()
+       if name not in (R5_IMAGE23_RUNTIME_BASE_SELECTION,R5_IMAGE23_RUNTIME_EXECUTION_SELECTION)},
+    R5_ROUTE_REF_BASE_SELECTION:'2182be9176336b1a0dbd57436d1a2b78d612575234a262497b1d6a110750df09',
+    R5_ROUTE_REF_EXECUTION_SELECTION:'8b64f57e41dbcb0f506f0a0cc764eee46db96b5c734f6fa2e1d00f4c504c1d1e',
+})
 
 def _selection(profile,source_revision=None):
+    if source_revision == R5_ROUTE_REF_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('Route reference requires the fixed R5 hosted source profile')
+        return R5_ROUTE_REF_PINS,R5_ROUTE_REF_BASE_SELECTION,R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,R5_ROUTE_REF_EXECUTION_SELECTION,R5_ROUTE_REF_ORIGINS
+    if source_revision == R5_BUDGET6_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('Budget 6 requires the fixed R5 hosted source profile')
+        return R5_BUDGET6_PINS,R5_BUDGET6_BASE_SELECTION,R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,R5_BUDGET6_EXECUTION_SELECTION,R5_BUDGET6_ORIGINS
+    if source_revision == R5_F_CURRENT_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('F current source requires the fixed R5 hosted source profile')
+        return R5_F_CURRENT_PINS,R5_IMAGE23_RUNTIME_BASE_SELECTION,R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,R5_IMAGE23_RUNTIME_EXECUTION_SELECTION,R5_IMAGE23_RUNTIME_ORIGINS
+    if source_revision == R5_IMAGE23_ACL_NAMESPACE_RUNTIME_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('image23 namespace ACL runtime source requires the fixed R5 hosted source profile')
+        return R5_IMAGE23_ACL_NAMESPACE_RUNTIME_PINS,R5_IMAGE23_RUNTIME_BASE_SELECTION,R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,R5_IMAGE23_RUNTIME_EXECUTION_SELECTION,R5_IMAGE23_RUNTIME_ORIGINS
+    if source_revision == R5_IMAGE23_CACHE02_ENTROPY_RUNTIME_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('image23 cache02 entropy runtime source requires the fixed R5 hosted source profile')
+        return R5_IMAGE23_CACHE02_ENTROPY_RUNTIME_PINS,R5_IMAGE23_CACHE02_RUNTIME_BASE_SELECTION,R5_IMAGE23_CACHE02_RUNTIME_PROVIDER_SELECTION,R5_IMAGE23_CACHE02_RUNTIME_EXECUTION_SELECTION,R5_IMAGE23_CACHE02_RUNTIME_ORIGINS
+    if source_revision == R5_IMAGE23_ENTROPY_RUNTIME_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('image23 entropy runtime source requires the fixed R5 hosted source profile')
+        return R5_IMAGE23_ENTROPY_RUNTIME_PINS,R5_IMAGE23_RUNTIME_BASE_SELECTION,R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,R5_IMAGE23_RUNTIME_EXECUTION_SELECTION,R5_IMAGE23_RUNTIME_ORIGINS
+    if source_revision == R5_IMAGE23_CACHE02_RUNTIME_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('image23 cache02 runtime source requires the fixed R5 hosted source profile')
+        return R5_IMAGE23_CACHE02_RUNTIME_PINS,R5_IMAGE23_CACHE02_RUNTIME_BASE_SELECTION,R5_IMAGE23_CACHE02_RUNTIME_PROVIDER_SELECTION,R5_IMAGE23_CACHE02_RUNTIME_EXECUTION_SELECTION,R5_IMAGE23_CACHE02_RUNTIME_ORIGINS
+    if source_revision == R5_IMAGE23_RUNTIME_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('image23 runtime source requires the fixed R5 hosted source profile')
+        return R5_IMAGE23_RUNTIME_PINS,R5_IMAGE23_RUNTIME_BASE_SELECTION,R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,R5_IMAGE23_RUNTIME_EXECUTION_SELECTION,R5_IMAGE23_RUNTIME_ORIGINS
+    if source_revision == R5_HOST02_RUNTIME_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('host02 runtime source requires the fixed R5 hosted source profile')
+        return R5_HOST02_RUNTIME_PINS,R5_HOST02_RUNTIME_BASE_SELECTION,R5_HOST02_RUNTIME_PROVIDER_SELECTION,R5_HOST02_RUNTIME_EXECUTION_SELECTION,R5_HOST02_RUNTIME_ORIGINS
+    if source_revision == R5_CANONICAL02_RUNTIME_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('canonical02 runtime source requires the fixed R5 hosted source profile')
+        return R5_CANONICAL02_RUNTIME_PINS,R5_CANONICAL02_RUNTIME_BASE_SELECTION,R5_CANONICAL02_RUNTIME_PROVIDER_SELECTION,R5_CANONICAL02_RUNTIME_EXECUTION_SELECTION,R5_CANONICAL02_RUNTIME_ORIGINS
+    if source_revision == R5_STAGE_B_COMPILER_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('Stage-B compiler source requires the fixed R5 hosted source profile')
+        return R5_STAGE_B_COMPILER_PINS,R5_STAGE_B_COMPILER_BASE_SELECTION,R5_HOSTED_PROVIDER_SELECTION,R5_STAGE_B_COMPILER_EXECUTION_SELECTION,R5_STAGE_B_COMPILER_ORIGINS
+    if source_revision == R5_SEALED_QUALIFIER_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('sealed qualifier source requires the fixed R5 hosted source profile')
+        return R5_SEALED_QUALIFIER_PINS,R5_FINAL_SUCCESSOR_BASE_SELECTION,R5_HOSTED_PROVIDER_SELECTION,R5_FINAL_SUCCESSOR_EXECUTION_SELECTION,R5_FINAL_SUCCESSOR_ORIGINS
+    if source_revision == R5_5S_SUCCESSOR_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('5S successor source requires the fixed R5 hosted source profile')
+        return R5_5S_SUCCESSOR_PINS,R5_FINAL_SUCCESSOR_BASE_SELECTION,R5_HOSTED_PROVIDER_SELECTION,R5_FINAL_SUCCESSOR_EXECUTION_SELECTION,R5_FINAL_SUCCESSOR_ORIGINS
+    if source_revision == R5_T14_SUCCESSOR_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('T14 successor source requires the fixed R5 hosted source profile')
+        return R5_T14_SUCCESSOR_PINS,R5_FINAL_SUCCESSOR_BASE_SELECTION,R5_HOSTED_PROVIDER_SELECTION,R5_FINAL_SUCCESSOR_EXECUTION_SELECTION,R5_FINAL_SUCCESSOR_ORIGINS
+    if source_revision == R5_FINAL_SUCCESSOR_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('final shared-successor source requires the fixed R5 hosted source profile')
+        return R5_FINAL_SUCCESSOR_PINS,R5_FINAL_SUCCESSOR_BASE_SELECTION,R5_HOSTED_PROVIDER_SELECTION,R5_FINAL_SUCCESSOR_EXECUTION_SELECTION,R5_FINAL_SUCCESSOR_ORIGINS
+    if source_revision == R5_SHARED_SUCCESSOR_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('shared-successor source requires the fixed R5 hosted source profile')
+        return R5_SHARED_SUCCESSOR_PINS,R5_SCAN_BASE_SELECTION,R5_HOSTED_PROVIDER_SELECTION,R5_SCAN_EXECUTION_SELECTION,R5_SCAN_ORIGINS
+    if source_revision == R5_CURRENT_PHASE_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('Current-phase compiler successor requires the fixed R5 hosted source profile')
+        return R5_CURRENT_PHASE_PINS,R5_SCAN_BASE_SELECTION,R5_HOSTED_PROVIDER_SELECTION,R5_SCAN_EXECUTION_SELECTION,R5_SCAN_ORIGINS
+    if source_revision == R5_N07_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('N07 compiler successor requires the fixed R5 hosted source profile')
+        return R5_N07_PINS,R5_SCAN_BASE_SELECTION,R5_HOSTED_PROVIDER_SELECTION,R5_SCAN_EXECUTION_SELECTION,R5_SCAN_ORIGINS
+    if source_revision == R5_SCAN_REPAIRED_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('Verifier scan repair requires the fixed R5 hosted source profile')
+        return R5_SCAN_REPAIRED_PINS,R5_SCAN_BASE_SELECTION,R5_HOSTED_PROVIDER_SELECTION,R5_SCAN_EXECUTION_SELECTION,R5_SCAN_ORIGINS
     if source_revision == R5_NATIVE_OWNER_PROFILE_SOURCE_REVISION:
         if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
             raise ValueError('Current native owner source requires the fixed R5 hosted profile')
@@ -422,11 +760,55 @@ def _read(name, profile=PROFILE,source_revision=None):
     retained = R5_DG17_OWNER_TEMPORARY_COMPILER_PHYSICAL_HISTORY.get(name)
     if retained is not None and pins.get(name) == retained[1]:
         physical = retained[0]
+    retained = R5_SCAN_PHYSICAL_HISTORY.get(name)
+    if retained is not None and pins.get(name) == retained[1]:
+        physical = retained[0]
+    retained = R5_N07_PHYSICAL_HISTORY.get(name)
+    if retained is not None and pins.get(name) == retained[1]:
+        physical = retained[0]
+    retained = R5_CURRENT_PHASE_PHYSICAL_HISTORY.get(name)
+    if retained is not None and pins.get(name) == retained[1]:
+        physical = retained[0]
+    retained = R5_SHARED_SUCCESSOR_PHYSICAL_HISTORY.get(name)
+    if retained is not None and pins.get(name) == retained[1]:
+        physical = retained[0]
+    retained = R5_FINAL_SUCCESSOR_PHYSICAL_HISTORY.get(name)
+    if retained is not None and pins.get(name) == retained[1]:
+        physical = retained[0]
+    retained = R5_T14_SUCCESSOR_PHYSICAL_HISTORY.get(name)
+    if retained is not None and pins.get(name) == retained[1]:
+        physical = retained[0]
+    retained = R5_5S_SUCCESSOR_PHYSICAL_HISTORY.get(name)
+    if retained is not None and pins.get(name) == retained[1]:
+        physical = retained[0]
+    retained = R5_SEALED_QUALIFIER_PHYSICAL_HISTORY.get(name)
+    if retained is not None and pins.get(name) == retained[1]:
+        physical = retained[0]
+    retained = R5_STAGE_B_COMPILER_PHYSICAL_HISTORY.get(name)
+    if retained is not None and pins.get(name) == retained[1]:
+        physical = retained[0]
+    retained = R5_RUNTIME_QUALIFIER_PHYSICAL_HISTORY.get(name)
+    if retained is not None and pins.get(name) == retained[1]:
+        physical = retained[0]
     if (source_revision in (R5_RUNTIME_DIRECTORY_MODE_SOURCE_REVISION, R5_DG17_COMPOSED_SOURCE_REVISION,
                             R5_BUDGET5_BUILDER_SOURCE_REVISION, R5_DG17_OWNER_TEMPORARY_SOURCE_REVISION,
-                            R5_NATIVE_OWNER_PROFILE_SOURCE_REVISION) and name == EXECUTOR
+                            R5_NATIVE_OWNER_PROFILE_SOURCE_REVISION, R5_SCAN_REPAIRED_SOURCE_REVISION,
+                            R5_N07_SOURCE_REVISION, R5_CURRENT_PHASE_SOURCE_REVISION,
+                            R5_SHARED_SUCCESSOR_SOURCE_REVISION, R5_FINAL_SUCCESSOR_SOURCE_REVISION,
+                            R5_T14_SUCCESSOR_SOURCE_REVISION, R5_5S_SUCCESSOR_SOURCE_REVISION,
+                            R5_SEALED_QUALIFIER_SOURCE_REVISION, R5_STAGE_B_COMPILER_SOURCE_REVISION,
+                            R5_CANONICAL02_RUNTIME_SOURCE_REVISION, R5_HOST02_RUNTIME_SOURCE_REVISION,
+                            R5_IMAGE23_RUNTIME_SOURCE_REVISION, R5_IMAGE23_CACHE02_RUNTIME_SOURCE_REVISION) and name == EXECUTOR
             and pins.get(name) == R5_RUNTIME_DIRECTORY_MODE_EXECUTOR_SHA256):
         physical = R5_RUNTIME_DIRECTORY_MODE_EXECUTOR_MEMBER
+    if (source_revision in (R5_IMAGE23_ENTROPY_RUNTIME_SOURCE_REVISION,
+                            R5_IMAGE23_CACHE02_ENTROPY_RUNTIME_SOURCE_REVISION) and name == EXECUTOR
+            and pins.get(name) == R5_HOSTED_ENTROPY_EXECUTOR_SHA256):
+        physical = R5_HOSTED_ENTROPY_EXECUTOR_MEMBER
+    if (source_revision in (R5_IMAGE23_ACL_NAMESPACE_RUNTIME_SOURCE_REVISION, R5_F_CURRENT_SOURCE_REVISION, R5_BUDGET6_SOURCE_REVISION, R5_ROUTE_REF_SOURCE_REVISION)
+            and name == EXECUTOR
+            and pins.get(name) == R5_HOSTED_ACL_NAMESPACE_EXECUTOR_SHA256):
+        physical = R5_HOSTED_ACL_NAMESPACE_EXECUTOR_MEMBER
     path=ROOT/physical
     if not path.is_absolute() or '..' in path.parts:raise ValueError('C5 execution source alias is unsupported')
     directory=os.open('/',os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW)
@@ -489,7 +871,17 @@ class _Engine:
         if self.source_revision in (R5_TEMPLATE_POPULATION_SOURCE_REVISION, R5_RUNTIME_DIRECTORY_REASON_SOURCE_REVISION,
                                     R5_RUNTIME_DEFAULT_ACL_SOURCE_REVISION, R5_RUNTIME_DIRECTORY_MODE_SOURCE_REVISION,
                                     R5_DG17_COMPOSED_SOURCE_REVISION, R5_BUDGET5_BUILDER_SOURCE_REVISION,
-                                    R5_DG17_OWNER_TEMPORARY_SOURCE_REVISION, R5_NATIVE_OWNER_PROFILE_SOURCE_REVISION):
+                                    R5_DG17_OWNER_TEMPORARY_SOURCE_REVISION, R5_NATIVE_OWNER_PROFILE_SOURCE_REVISION,
+                                    R5_SCAN_REPAIRED_SOURCE_REVISION, R5_N07_SOURCE_REVISION,
+                                    R5_CURRENT_PHASE_SOURCE_REVISION, R5_SHARED_SUCCESSOR_SOURCE_REVISION,
+                                    R5_FINAL_SUCCESSOR_SOURCE_REVISION, R5_T14_SUCCESSOR_SOURCE_REVISION,
+                                    R5_5S_SUCCESSOR_SOURCE_REVISION, R5_SEALED_QUALIFIER_SOURCE_REVISION,
+                                    R5_STAGE_B_COMPILER_SOURCE_REVISION, R5_CANONICAL02_RUNTIME_SOURCE_REVISION,
+                                    R5_HOST02_RUNTIME_SOURCE_REVISION, R5_IMAGE23_RUNTIME_SOURCE_REVISION,
+                                    R5_IMAGE23_CACHE02_RUNTIME_SOURCE_REVISION,
+                                    R5_IMAGE23_ENTROPY_RUNTIME_SOURCE_REVISION,
+                                    R5_IMAGE23_CACHE02_ENTROPY_RUNTIME_SOURCE_REVISION,
+                                    R5_IMAGE23_ACL_NAMESPACE_RUNTIME_SOURCE_REVISION, R5_F_CURRENT_SOURCE_REVISION, R5_BUDGET6_SOURCE_REVISION, R5_ROUTE_REF_SOURCE_REVISION):
             validate_git_directory_selection_v1(selection)
         # The unchanged data reader names its historical logical fixture key.
         # This explicit map binds that key to the separately captured execution

@@ -1,4 +1,5 @@
 """Frozen route-projection controls; constructed data grants no native credit."""
+import ast
 import copy
 import hashlib
 import importlib.util
@@ -118,6 +119,80 @@ class NativeRouteProjectionTests(unittest.TestCase):
                 raw = path.read_bytes()
                 self.assertEqual(len(raw), row["bytes"])
                 self.assertEqual(hashlib.sha256(raw).hexdigest(), row["sha256"])
+            alias_root = directory / "prospective-or"
+            if group == "native-runtime" and ("prospective_or_files" in manifest or alias_root.exists()):
+                expected_names = {"compaction-source-owner-codex-app.py", "owned_stdio_loop.py"}
+                aliases = manifest["prospective_or_files"]
+                self.assertEqual(len(aliases), len(expected_names))
+                for row in aliases:
+                    path = ROOT / row["path"]
+                    self.assertIn(path.name, expected_names)
+                    self.assertEqual(path, alias_root / path.name)
+                    self.assertEqual(path.resolve(), path)
+                    self.assertFalse(path.is_symlink())
+                    self.assertNotIn(path, declared)
+                    self.assertEqual(row["materialized_path"], f"skills/implementaudit/scripts/{path.name}")
+                    body = path.read_bytes()
+                    self.assertEqual(len(body), row["bytes"])
+                    self.assertEqual(hashlib.sha256(body).hexdigest(), row["sha256"])
+                    declared.add(path)
+            if group == "native-runtime" and "prospective_or_unselected_caller" in manifest:
+                row = manifest["prospective_or_unselected_caller"]
+                self.assertEqual(set(row), {"path", "bytes", "sha256", "state"})
+                self.assertEqual(row["state"], "UNSELECTED_SOURCE_ONLY")
+                path = ROOT / row["path"]
+                self.assertEqual(path, alias_root / "owned_stdio_or_start.py")
+                self.assertEqual(path.resolve(), path)
+                self.assertFalse(path.is_symlink())
+                self.assertNotIn(path, declared)
+                body = path.read_bytes()
+                self.assertEqual(len(body), row["bytes"])
+                self.assertEqual(hashlib.sha256(body).hexdigest(), row["sha256"])
+                slots = [item.value for item in ast.parse(body).body if isinstance(item, ast.Assign)
+                         and any(isinstance(t, ast.Name) and t.id == "OR_STAGE_A_GRANT_PIN"
+                                 for t in item.targets)]
+                self.assertEqual(len(slots), 1)
+                self.assertIsInstance(slots[0], ast.Constant)
+                self.assertIsNone(slots[0].value)
+                declared.add(path)
+            retained_root = directory / "c02-retained"
+            if group == "native-runtime" and ("retained_c02" in manifest or retained_root.exists()):
+                retained = manifest["retained_c02"]
+                self.assertEqual(set(retained), {"state", "files"})
+                self.assertEqual(retained["state"], "RETAINED_SOURCE_NOT_NATIVE_ADMISSION")
+                self.assertTrue(retained["files"])
+                for row in retained["files"]:
+                    self.assertEqual(set(row), {"path", "bytes", "sha256", "mode"})
+                    path = ROOT / row["path"]
+                    self.assertEqual(path.parent, retained_root)
+                    self.assertEqual(path.resolve(), path)
+                    self.assertFalse(path.is_symlink())
+                    self.assertNotIn(path, declared)
+                    raw = path.read_bytes()
+                    self.assertEqual(len(raw), row["bytes"])
+                    self.assertEqual(hashlib.sha256(raw).hexdigest(), row["sha256"])
+                    self.assertIn(row["mode"], {"100644", "100755"})
+                    if sys.platform != "win32":
+                        self.assertEqual(path.stat().st_mode & 0o777, int(row["mode"][-3:], 8))
+                    declared.add(path)
+            additive = manifest.get("additive_host_source_peers")
+            if group == "native-runtime" and additive is not None:
+                # Additive host occurrence sources: pinned source only, never C02 members or native admission.
+                self.assertEqual(additive["native_admission"], "NOT_ESTABLISHED_BY_SOURCE_COPY")
+                self.assertIs(additive["codex_members_changed"], False)
+                self.assertTrue(additive["files"])
+                for row in additive["files"]:
+                    self.assertEqual(row["state"], "UNSELECTED_SOURCE_ONLY")
+                    path = ROOT / row["path"]
+                    self.assertTrue(path.is_relative_to(directory))
+                    self.assertEqual(path.resolve(), path)
+                    self.assertFalse(path.is_symlink())
+                    self.assertNotIn(path, declared)
+                    raw = path.read_bytes()
+                    self.assertEqual(len(raw), row["bytes"])
+                    self.assertEqual(hashlib.sha256(raw).hexdigest(), row["sha256"])
+                    self.assertIn(row["mode"], {"100644", "100755"})
+                    declared.add(path)
             actual = {p for p in directory.rglob("*") if p.is_file() and p.name != "SOURCE_MANIFEST.json"}
             self.assertEqual(actual, declared)
         primary = (ROOT / "scripts/operational-evidence.py").read_bytes()

@@ -49,7 +49,33 @@ governor_meta, governor = frontmatter(governor_path)
 if governor_meta.get("name") != "implementaudit" or governor_meta.get("version") != "0.4.0":
     fail("governor identity/version drift")
 
+opening = governor.partition("Run invariants:")[0]
+if "Material evidence disputes with maintainer admission need `audit-implement`" not in opening or "even for reversible advice. Read §E before bypass." not in opening:
+    fail("Check the admitted proposition before treating an advisory action as a bypass")
+if ("If competing causes change checks or remedies, register L4 and hold affected work." not in opening
+        or "Route to `audit-andon` before choosing checks even without new data." not in opening):
+    fail("Competing-cause trigger must be visible in the opening workflow before cheap-route decisions")
+
+if "Require VALID before Skill, Agent or Task." not in opening.partition("need `audit-implement`")[2]:
+    fail("Admission must precede inline discovery as well as delegation")
+implementation = Path("skills/audit-implement/SKILL.md").read_text(encoding="utf-8")
+require(implementation, "Emit each JSON key exactly once", "audit-implement return transport")
+for item in ("Develop your own repair", "what observation would disprove it", "4096 characters"):
+    require(implementation, item, "audit-implement return contract")
+
+if "For fewer than three material units in the whole task, work serially without the graph compiler. Keep required gates." not in governor.partition("## Governor-routed internal cognition")[0]:
+    fail("Make the cheap-path decision before compiler or child routing")
+
 governor_tokens = [
+    "A shared hold never cancels L4.",
+    "Require VALID before Skill, Agent or Task.",
+    "Read §E pre-dispatch.",
+    "Skill loads instructions. A launch or load proves no return.",
+    "For governed diagnosis use a registered Agent there unless a distinct inline",
+    "Bind the substantive return to caller and occurrence",
+    "If absent, report the gap and identify your own analysis.",
+    "read §E before bypass.",
+    "If competing causes change checks or remedies, register L4 and hold affected work.",
     "/implementaudit remains the sole stable public/default governor",
     "INTERNAL_SKILL_POPULATION=audit-state,audit-assess,audit-implement,audit-andon",
     "INTERNAL_SKILL_ROUTE_MAX=1",
@@ -89,6 +115,44 @@ governor_tokens = [
     "references/planning-depth.md",
     "references/plan-lifecycle.md",
 ]
+route_contract = Path("skills/implementaudit/references/transcript-contract.md").read_text(encoding="utf-8")
+for item in ("CHILD_SKILL_ROUTE=audit-implement", "I'm using audit-implement to",
+             "Dispatch intent never counts", "before staging the result",
+             "before validation or reliance", "Pass the original JSON unchanged"):
+    require(route_contract.partition("Never load Skill to discover")[2].partition("If competing causes change")[0], item, "governor return gate")
+for item in ("Do not parse and reserialize", "A duplicate key is a failed return",
+             "Keep the decision cutoff fixed"):
+    require(route_contract, item, "original return and cutoff")
+for token in [
+    "Before any audit-implement Agent or Task, including a placeholder, require",
+    "Never load Skill to discover the envelope requirements.",
+    "governor-authored answer cannot serve as the child return.",
+    "Do not supply a proposed repair for the child to echo.",
+    "Do not use a different role as a stand-in.",
+    "After confirmed load, emit both route lines before using the return.",
+    "Never announce an unconfirmed load. Disclose a confirmed",
+    "load even when the child subsequently refuses the request.",
+    "a dependent question. Preserve immediate interruption and independent work.",
+    "A common hold does not make distinct evidence checks equivalent.",
+    "Choosing between discriminating checks is a decision.",
+    "A child can challenge that choice without collecting new measurements.",
+    "When an existing rule uniquely determines the check, perform it directly.",
+    "Cite the observed check and result for each mechanical assertion.",
+    "Copy supplied manifest digests exactly",
+    "Before governed Andon dispatch, record the L4 occurrence",
+    "package identity, digest and precedence",
+
+    "VALID for the exact envelope.",
+    "record the L4 interruption before deciding the remedy",
+    "Do not dispatch a named advisory role for file discovery",
+    "Classify the proposition separately from the action it informs.",
+    "Reacquire currentness and rebuild",
+    "After a return keep the original envelope immutable",
+    "leave the claim unanswered",
+    "the selected role answers the bound proposition",
+]:
+    require(route_contract, token, "progressive route contract")
+
 for token in governor_tokens:
     require(governor, token, governor_path.as_posix())
 
@@ -199,6 +263,11 @@ for name, contract in children.items():
         if name == "audit-andon"
         else "DIRECT_ENTRY=REFUSE_OR_RETURN_TO_GOVERNOR"
     )
+    if name == "audit-andon" and not all(rule in text for rule in (
+        "Never convert a failed governed request into a direct cord-pull.",
+        "Report which required fields are missing and return without diagnosing.",
+    )):
+        fail("Incomplete governed Andon must return a refusal to its governor")
     for token in common_child_tokens + [direct_entry] + contract["tokens"]:
         require(text, token, path.as_posix())
 
@@ -321,6 +390,14 @@ def accepts(events: list[Event]) -> bool:
     announce_index, announce = announces[0]
     if load.value not in CHILDREN or announce.value != load.value or announce_index <= load_index:
         return False
+    if load.value == "audit-implement":
+        confirmations = [i for i, event in enumerate(events) if event.kind == "load-confirmed"]
+        if confirmations and (len(confirmations) != 1 or not load_index < confirmations[0] < announce_index):
+            return False
+        confirmed = confirmations[0] if confirmations else load_index
+        if (any(event.kind in {"stage-return", "validate-return"} for event in events[:announce_index])
+                or any(event.kind == "assistant-narration" for event in events[confirmed + 1:announce_index])):
+            return False
     if load.value == "audit-state":
         receipts = [(index, event) for index, event in enumerate(events) if event.kind == "verified-receipt"]
         if len(receipts) == 1 and receipts[0][0] < load_index:
@@ -346,6 +423,47 @@ def accepts(events: list[Event]) -> bool:
 
 
 cases = {
+    "implement-stage-before-confirmation": (
+        False,
+        [Event("child-loaded", "audit-implement"), Event("stage-return"),
+         Event("load-confirmed"), Event("route-announcement", "audit-implement", 2)],
+    ),
+    "implement-verify-load-before-announcing": (
+        True,
+        [Event("child-loaded", "audit-implement"), Event("assistant-narration", "checking load", 1),
+         Event("load-confirmed"), Event("route-announcement", "audit-implement", 2)],
+    ),
+    "implement-confirmed-first-visible-response": (
+        True,
+        [Event("dispatch-intent"), Event("child-loaded", "audit-implement"),
+         Event("load-confirmed"), Event("route-announcement", "audit-implement", 2),
+         Event("stage-return"), Event("validate-return")],
+    ),
+    "implement-intent-then-silent-staging": (
+        False,
+        [Event("dispatch-intent"), Event("child-loaded", "audit-implement"),
+         Event("load-confirmed"), Event("stage-return"),
+         Event("route-announcement", "audit-implement", 2)],
+    ),
+    "implement-recommendation-before-disclosure": (
+        False,
+        [Event("child-loaded", "audit-implement"), Event("load-confirmed"),
+         Event("assistant-narration", "recommendation", 1),
+         Event("route-announcement", "audit-implement", 2)],
+    ),
+    "andon-loaded-then-refused-still-visible": (
+        True,
+        [Event("child-loaded", "audit-andon"), Event("child-refusal"),
+         Event("route-announcement", "audit-andon", 1)],
+    ),
+    "andon-loaded-then-refused-without-disclosure": (
+        False,
+        [Event("child-loaded", "audit-andon"), Event("child-refusal")],
+    ),
+    "andon-refused-before-load-cannot-announce": (
+        False,
+        [Event("preflight-refusal"), Event("route-announcement", "audit-andon", 1)],
+    ),
     "state-route-after-receipt-visible": (
         True,
         [

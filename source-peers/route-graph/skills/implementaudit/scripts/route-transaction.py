@@ -15,13 +15,17 @@ import copy
 from datetime import datetime
 import errno
 import hashlib
+import hmac
 import json
 import math
 import os
 import queue
 import re
+import secrets
 import shutil
+import socket
 import stat
+import struct
 import subprocess
 import sys
 import threading
@@ -87,6 +91,10 @@ PACKET_SCHEMA = "implementaudit.route-packet.v1"
 SOURCE_EVENT_SCHEMA = "implementaudit.source-event.v1"
 SOURCE_EVENT_PROVENANCE_SCHEMA = "implementaudit.source-event-provenance.v1"
 CHILD_RETURN_SCHEMA = "implementaudit.child-return.v1"
+ANDON_RECEIVER_SCHEMA = "implementaudit.andon-receiver-endpoint.v1"
+ANDON_RECEIVER_ROLE = "governed-andon-return-owner"
+ANDON_RETURN_DOMAIN = b"implementaudit.andon-return-response.v1\0"
+ANDON_RECEIVER_TIMEOUT = 5.0
 GOVERNOR_DECISION_SCHEMA = "implementaudit.governor-route-decision.v1"
 DECISIONS = {"PENDING", "NOT_REQUIRED", "REQUIRED"}
 CLASSIFICATIONS = {
@@ -677,6 +685,180 @@ def mapped_child_route(record: dict[str, Any]) -> tuple[str, str]:
             decision=record.get("decision", "PENDING"),
         )
     return CHILD_ROUTE_MAP[reason]
+
+
+def andon_receiver_policy(value: Any, record: dict[str, Any], *, binding: bool) -> dict[str, Any]:
+    keys = {"schema", "controller_id", "route_transaction_id", "role", "uid", "gid", "socket_path"}
+    if binding:
+        keys |= {"challenge", "socket_device", "socket_inode"}
+    value = exact_keys(value, keys, "Andon destination")
+    if (value["schema"] != ANDON_RECEIVER_SCHEMA or value["role"] != ANDON_RECEIVER_ROLE
+            or value["controller_id"] != record["controller_id"]
+            or value["route_transaction_id"] != record["route_transaction_id"]
+            or any(type(value[key]) is not int or not 0 < value[key] < 2**32 - 1 for key in ("uid", "gid"))
+            or not isinstance(value["socket_path"], str) or not value["socket_path"].startswith("/")
+            or "\0" in value["socket_path"]):
+        fail("governed Andon destination policy is malformed or foreign", decision="REQUIRED")
+    if binding and (not isinstance(value["challenge"], str) or not re.fullmatch("[a-f0-9]{64}", value["challenge"])
+                    or any(type(value[key]) is not int or value[key] < 0 for key in ("socket_device", "socket_inode"))):
+        fail("governed Andon OPEN destination is malformed", decision="REQUIRED")
+    return value
+
+
+def andon_kernel_broker_uid() -> int:
+    if sys.platform != "linux" or not hasattr(socket, "SO_PEERCRED"):
+        fail("governed Andon destination authentication requires Linux SO_PEERCRED", decision="REQUIRED")
+    return os.geteuid()
+
+
+def andon_receiver_policy_path(common: str, transaction: str, *, create: bool = False) -> Path:
+    owner = andon_kernel_broker_uid()
+    if not isinstance(transaction, str) or not HEX_RE.fullmatch(transaction):
+        fail("governed Andon destination has a malformed transaction", decision="REQUIRED")
+    root = Path(common)
+    for directory in (root, root / "implementaudit-andon-receivers"):
+        try:
+            if create and directory.parent == root:
+                directory.mkdir(mode=0o700, exist_ok=True)
+            info = directory.lstat()
+            if (not stat.S_ISDIR(info.st_mode) or info.st_uid != owner or stat.S_IMODE(info.st_mode) != 0o700
+                    or directory != directory.resolve(strict=True)):
+                raise OSError("untrusted directory")
+        except OSError:
+            fail("governed Andon destination policy custody is unavailable", decision="REQUIRED")
+    return directory / (transaction.removeprefix("sha256:") + ".json")
+
+
+def andon_receiver_listener(value: dict[str, Any]) -> os.stat_result:
+    owner = andon_kernel_broker_uid()
+    path = Path(value["socket_path"])
+    try:
+        info = path.lstat()
+        if (path != path.resolve(strict=True) or not stat.S_ISSOCK(info.st_mode)
+                or info.st_uid not in {0, owner} or value["uid"] == owner):
+            raise OSError("untrusted listener")
+        for parent in path.parents:
+            directory = parent.lstat()
+            if (not stat.S_ISDIR(directory.st_mode) or directory.st_uid not in {0, owner}
+                    or (directory.st_mode & 0o022 and not directory.st_mode & stat.S_ISVTX)):
+                raise OSError("untrusted listener ancestor")
+        if path.parent.lstat().st_mode & 0o022:
+            raise OSError("shared listener directory")
+    except OSError:
+        fail("governed Andon destination listener is unavailable or untrusted", decision="REQUIRED")
+    return info
+
+
+def bind_andon_receiver(common: str, record: dict[str, Any]) -> dict[str, Any]:
+    owner = andon_kernel_broker_uid()
+    path = andon_receiver_policy_path(common, record["route_transaction_id"])
+    try:
+        fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+        with os.fdopen(fd, "rb") as stream:
+            info = os.fstat(stream.fileno())
+            if (not stat.S_ISREG(info.st_mode) or info.st_uid != owner
+                    or stat.S_IMODE(info.st_mode) != 0o600 or info.st_nlink != 1):
+                raise OSError("untrusted policy")
+            raw = stream.read(4097)
+            after = os.fstat(stream.fileno())
+            active = path.lstat()
+            fields = ("st_mode", "st_uid", "st_nlink", "st_dev", "st_ino", "st_size", "st_mtime_ns", "st_ctime_ns")
+            if len(raw) > 4096 or any(getattr(info, key) != getattr(after, key)
+                                      or getattr(info, key) != getattr(active, key) for key in fields):
+                raise OSError("changed policy")
+    except OSError:
+        fail("governed Andon OPEN requires an owner-provisioned destination policy", decision="REQUIRED")
+    value = andon_receiver_policy(decoded_artifact(raw, "Andon destination"), record, binding=False)
+    listener = andon_receiver_listener(value)
+    return {**value, "challenge": secrets.token_hex(32),
+            "socket_device": listener.st_dev, "socket_inode": listener.st_ino}
+
+
+def authenticated_andon_record(record: dict[str, Any]) -> bool:
+    value = record.get("lifecycle", {}).get("return_destination", {})
+    return value.get("schema") == ANDON_RECEIVER_SCHEMA
+
+
+def andon_destination_projection(record: dict[str, Any]) -> dict[str, str]:
+    if record["decision"] != "REQUIRED" or mapped_child_route(record)[0] != "audit-andon":
+        return {}
+    if "lifecycle" not in record:
+        state = "UNPROVISIONED"
+    else:
+        state = "KERNEL_ENDPOINT_BOUND" if authenticated_andon_record(record) else "LEGACY_UNBOUND"
+    return {"destination_binding": state}
+
+
+@contextlib.contextmanager
+def require_andon_return_destination(
+    args: argparse.Namespace, record: dict[str, Any], mapped_child: str
+) -> Iterator[socket.socket | None]:
+    fd = getattr(args, "receiver_peer_fd", None)
+    if mapped_child != "audit-andon":
+        if fd is not None:
+            fail("destination authentication applies only to governed Andon", decision="REQUIRED")
+        yield None
+        return
+    if not authenticated_andon_record(record):
+        fail("legacy governed Andon has no authenticated OPEN destination; owner reconciliation required",
+             decision="REQUIRED")
+    if fd is None or not 3 <= fd < 2**31:
+        fail("governed Andon return requires an inherited authenticated destination socket", decision="REQUIRED")
+    binding = record["lifecycle"]["return_destination"]
+    listener = andon_receiver_listener(binding)
+    if (listener.st_dev, listener.st_ino) != (binding["socket_device"], binding["socket_inode"]):
+        fail("governed Andon destination listener changed after OPEN", decision="REQUIRED")
+    try:
+        channel = socket.fromfd(fd, socket.AF_UNIX, socket.SOCK_STREAM)
+    except OSError:
+        fail("governed Andon destination socket descriptor is unavailable", decision="REQUIRED")
+    with channel:
+        try:
+            channel.getpeername()
+            pid, uid, gid = struct.unpack("iII", channel.getsockopt(socket.SOL_SOCKET, socket.SO_PEERCRED, 12))
+            matching = (pid > 0 and uid == binding["uid"] and gid == binding["gid"]
+                        and channel.getsockname() == binding["socket_path"]
+                        and channel.getsockopt(socket.SOL_SOCKET, socket.SO_TYPE) == socket.SOCK_STREAM)
+        except (OSError, struct.error):
+            matching = False
+        if not matching:
+            fail("governed Andon return destination does not match OPEN", decision="REQUIRED")
+        yield channel
+
+
+def verify_andon_return_challenge(
+    channel: socket.socket | None, record: dict[str, Any], phase: str, raw: bytes
+) -> None:
+    if channel is None:
+        return
+    challenge = bytes.fromhex(record["lifecycle"]["return_destination"]["challenge"])
+    transaction = record["route_transaction_id"].encode("ascii")
+    expected = hashlib.sha256(ANDON_RETURN_DOMAIN + challenge + b"\0" + transaction
+                              + b"\0" + phase.encode("ascii") + b"\0" + hashlib.sha256(raw).digest()).digest()
+    try:
+        deadline = time.monotonic() + ANDON_RECEIVER_TIMEOUT
+        channel.settimeout(ANDON_RECEIVER_TIMEOUT)
+        channel.sendall(challenge)
+        received = b""
+        while len(received) < 33:
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                raise TimeoutError
+            channel.settimeout(remaining)
+            part = channel.recv(33 - len(received))
+            if not part:
+                break
+            received += part
+    except OSError:
+        fail("governed Andon destination challenge did not complete", decision="REQUIRED")
+    if not hmac.compare_digest(expected, received):
+        fail("governed Andon destination challenge did not attest the exact return", decision="REQUIRED")
+
+
+def satisfied_for_advancement(record: dict[str, Any]) -> bool:
+    if record["decision"] != "REQUIRED" or record.get("route_state") != "SATISFIED":
+        return False
+    return mapped_child_route(record)[0] != "audit-andon" or authenticated_andon_record(record)
 
 
 def transaction_child_admission(
@@ -1848,6 +2030,17 @@ def validate_route_record_local(
             and record["recovery_capsule"]["schema"] == RECOVERY_ATTEMPT_CAPSULE_SCHEMA)
         if attempt_variant:
             lifecycle_keys.add("attempt_evidence")
+        if isinstance(lifecycle, dict) and "return_destination" in lifecycle:
+            binding = lifecycle["return_destination"]
+            if mapped_child_route(record)[0] != "audit-andon" or not isinstance(binding, dict):
+                fail("route lifecycle destination binding is malformed or foreign")
+            if binding.get("schema") == "implementaudit.andon-return-capability.v1":
+                if (set(binding) != {"schema", "capability_digest"} or not isinstance(binding["capability_digest"], str)
+                        or not HEX_RE.fullmatch(binding["capability_digest"])):
+                    fail("route lifecycle destination binding is malformed or foreign")
+            else:
+                andon_receiver_policy(binding, record, binding=True)
+            lifecycle_keys.add("return_destination")
         if not isinstance(lifecycle, dict) or set(lifecycle) not in {
             frozenset(lifecycle_keys | extra) for extra in
             (set(), {"execution_evidence"}, {"logical_task"}, {"execution_evidence", "logical_task"})
@@ -4882,6 +5075,48 @@ def emit_visible_child_route(mapped_child: str, reason: str, *, logical_task: st
           "` skill to " + reason + ".", file=sys.stderr)
 
 
+def command_provision_andon_receiver(args: argparse.Namespace) -> None:
+    andon_kernel_broker_uid()
+    import pwd
+
+    repo, _, common = repo_context()
+    request = read_request(args.request)
+    with namespace_gate(common):
+        oid, record = current_ref(repo, args.controller, route_transaction_id=args.route_transaction_id)
+        if (oid is None or record is None or oid != args.expected_record or record.get("route_state") != "UNSATISFIED"
+                or mapped_child_route(record)[0] != "audit-andon"):
+            fail("Andon destination provisioning requires the exact unsatisfied route", decision="REQUIRED")
+        try:
+            require_governor_dispatch_requester(args.requester_identity)
+            account = pwd.getpwnam(args.receiver_account)
+        except (RouteUnavailable, KeyError):
+            fail("governed Andon destination account or requester is unavailable", decision="REQUIRED")
+        validate_route_currentness(repo, common, args, request, record)
+        policy = andon_receiver_policy({
+            "schema": ANDON_RECEIVER_SCHEMA,
+            "controller_id": args.controller,
+            "route_transaction_id": args.route_transaction_id,
+            "role": ANDON_RECEIVER_ROLE,
+            "uid": account.pw_uid,
+            "gid": account.pw_gid,
+            "socket_path": args.receiver_socket,
+        }, record, binding=False)
+        andon_receiver_listener(policy)
+        path = andon_receiver_policy_path(common, args.route_transaction_id, create=True)
+        try:
+            fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+            with os.fdopen(fd, "wb") as stream:
+                os.fchmod(stream.fileno(), 0o600)
+                stream.write((json.dumps(policy, sort_keys=True, separators=(",", ":")) + "\n").encode("ascii"))
+                stream.flush()
+                os.fsync(stream.fileno())
+        except OSError:
+            fail("governed Andon destination provisioning did not create fresh custody; reconcile before retry",
+                 decision="REQUIRED")
+    emit({"schema": RESULT_SCHEMA, "status": "ANDON_RECEIVER_PROVISIONED", "decision": "REQUIRED",
+          "advance_allowed": False, "route_transaction_id": args.route_transaction_id})
+
+
 def command_open(args: argparse.Namespace) -> None:
     if getattr(args, "recovery_capsule", None) is not None:
         return command_recovery_transaction_v1(args, "open")
@@ -4905,6 +5140,8 @@ def command_open(args: argparse.Namespace) -> None:
         logical_task = logical_task_name(getattr(args, "logical_task", None), mapped_child,
                                          old["route_transaction_id"], old.get("host_session_id"))
         current, _, fingerprint = validate_route_currentness(repo, common, args, request, old)
+        if mapped_child == "audit-andon":
+            return_destination = bind_andon_receiver(common, old)
         packet_raw, packet = read_route_packet(
             args.packet,
             old["obligation_id"],
@@ -4943,6 +5180,8 @@ def command_open(args: argparse.Namespace) -> None:
             "source_event_status": "active",
             "execution_evidence": None,
         }
+        if mapped_child == "audit-andon":
+            lifecycle["return_destination"] = return_destination
         record_base = {
             **{key: value for key, value in old.items() if key != "record_identity"},
             "predecessor_record_oid": old_oid,
@@ -5043,10 +5282,12 @@ def command_open(args: argparse.Namespace) -> None:
 
 def command_return(args: argparse.Namespace) -> None:
     if getattr(args, "recovery_capsule", None) is not None:
+        if getattr(args, "receiver_peer_fd", None) is not None:
+            fail("destination authentication applies only to governed Andon", decision="REQUIRED")
         return command_recovery_transaction_v1(args, "return")
     repo, _, common = repo_context()
     request = read_request(args.request)
-    with namespace_gate(common):
+    with namespace_gate(common), contextlib.ExitStack() as stack:
         old_oid, old = current_ref(
             repo, args.controller, route_transaction_id=args.route_transaction_id
         )
@@ -5057,6 +5298,7 @@ def command_return(args: argparse.Namespace) -> None:
             fail("only an exact OPEN route can accept a child return", decision=old["decision"])
         mapped_child, _ = mapped_child_route(old)
         current, _, fingerprint = validate_route_currentness(repo, common, args, request, old)
+        peer = stack.enter_context(require_andon_return_destination(args, old, mapped_child))
         capsule = post_compaction_recovery_capsule(repo, request)
         return_raw, returned = read_child_return(
             args.return_path,
@@ -5066,6 +5308,7 @@ def command_return(args: argparse.Namespace) -> None:
             expected_child=mapped_child,
             expected_capsule=capsule,
         )
+        verify_andon_return_challenge(peer, old, "return", return_raw)
         raw_execution = returned["payload"].get("holon_execution_evidence")
         resolved_execution = None
         if raw_execution is not None:
@@ -5162,10 +5405,12 @@ def completion_payload(oid: str, record: dict[str, Any], *, idempotent: bool) ->
 
 def command_complete(args: argparse.Namespace) -> None:
     if getattr(args, "recovery_capsule", None) is not None:
+        if getattr(args, "receiver_peer_fd", None) is not None:
+            fail("destination authentication applies only to governed Andon", decision="REQUIRED")
         return command_recovery_transaction_v1(args, "complete")
     repo, _, common = repo_context()
     request = read_request(args.request)
-    with namespace_gate(common):
+    with namespace_gate(common), contextlib.ExitStack() as stack:
         old_oid, old = current_ref(
             repo, args.controller, route_transaction_id=args.route_transaction_id
         )
@@ -5176,6 +5421,7 @@ def command_complete(args: argparse.Namespace) -> None:
             fail("only an exact REQUIRED lifecycle can complete", decision=old["decision"])
         mapped_child, _ = mapped_child_route(old)
         current, _, fingerprint = validate_route_currentness(repo, common, args, request, old)
+        peer = stack.enter_context(require_andon_return_destination(args, old, mapped_child))
         capsule = post_compaction_recovery_capsule(repo, request)
         packet_raw, packet = read_route_packet(
             args.packet,
@@ -5201,6 +5447,7 @@ def command_complete(args: argparse.Namespace) -> None:
             expected_child=mapped_child,
             expected_capsule=capsule,
         )
+        verify_andon_return_challenge(peer, old, "complete", return_raw)
         returned_value = decoded_artifact(return_raw, "child return")
         raw_execution = returned_value["payload"].get("holon_execution_evidence")
         resolved_execution = None
@@ -5453,13 +5700,14 @@ def command_replay(args: argparse.Namespace) -> None:
             "decision": "REQUIRED",
             "route_state": "SATISFIED",
             "target_state": "SATISFIED",
-            "advance_allowed": not review_required,
+            "advance_allowed": not review_required and satisfied_for_advancement(record),
             "record_oid": oid,
             "record_identity": record["record_identity"],
             "source_identity": incoming_event["source_identity"],
             "source_event_relation": replay["source_event_relation"],
             "effects": zero_replay_effects(),
             "history_read_performed": False,
+            **andon_destination_projection(record),
         }
     )
     if review_required:
@@ -5547,7 +5795,7 @@ def validate_current_result(
         "obligation_id": obligation_id,
         "route_transaction_id": transaction_id if obligation_id is not None else None,
         "current_not_required": record["decision"] == "NOT_REQUIRED",
-        "current_satisfied": record["decision"] == "REQUIRED" and record.get("route_state") == "SATISFIED",
+        "current_satisfied": satisfied_for_advancement(record),
     }
 
 
@@ -5585,6 +5833,7 @@ def current_result_payload(
             "host_activation": "UNVERIFIED",
         },
         "host_activation_proven": False,
+        **andon_destination_projection(record),
         **({"presentation": record["presentation"]} if "presentation" in record else {}),
     }
 
@@ -5704,6 +5953,69 @@ _R0039_RETAINED_PREDECESSOR_OWNERS_V1 += ({'claim-run.sh': (32290, '0815c06589f6
 
 # Exact current owner pair; retained predecessor and native18 guards are unchanged.
 _R0039_RETAINED_PREDECESSOR_OWNERS_V1 += ({'claim-run.sh': (32290, 'd8cff91ec4ba64a6cec43922f359c40c96539d1e1d2544f796814d0441c12b71'), 'claim-run-rotation.py': (291693, '9eebc5d5e57b47b0e4b4a2a846de1c0b55407713e14008a6de4d01e7a8c5e19e')},)
+
+# Exact DG18 A5 owner pair. Retained predecessor checks stay unchanged.
+_R0039_RETAINED_PREDECESSOR_OWNERS_V1 += ({'claim-run.sh': (32290, '8ef82acf854b48bb2491eda99fc7a6015217d1b746f76e10ca45f29885aba7ac'), 'claim-run-rotation.py': (291693, 'f025447ecb28e288b1cb47168154e0c118bfc33feaff9a223372f706614f6138')},)
+
+# Exact prospective claim initializer paired to the N07 run-root validator.
+_R0039_RETAINED_PREDECESSOR_OWNERS_V1 += ({
+    'claim-run.sh': (32290, '084767d3b92877f4975abaae4cdad63c2a4ed78032253f8183910a850b7c87cb'),
+    'claim-run-rotation.py': (291693, '26012fb8274517810092a136532c1662c17e8add74757b65e6266478b0aae0a5'),
+},)
+
+# Exact initializer for the unambiguous Current phase validator.
+_R0039_RETAINED_PREDECESSOR_OWNERS_V1 += ({
+    'claim-run.sh': (32290, 'b3784da915d4b24e8610705a9cf4941a85f10bb32aa1b7e238537619a61a71d6'),
+    'claim-run-rotation.py': (291693, '794917bac03af26275f34733fc3f3ccc9df6771b839df126e5b66c06983586fe'),
+},)
+
+# Exact initializer for the shared successor's unified Andon table check.
+_R0039_RETAINED_PREDECESSOR_OWNERS_V1 += ({
+    'claim-run.sh': (32290, 'bbd654fc3c3bc3e57a3d7f1ed6d82d6d77aa8aa05fe9e5e6bdccc1883c3802e2'),
+    'claim-run-rotation.py': (291693, '00ec0f2e757bdf20cc5ee9f2a4245bf845ab10984285f1ee04c075ee4a52f53d'),
+},)
+
+# Exact initializer for the duplicate Andon header discriminator.
+_R0039_RETAINED_PREDECESSOR_OWNERS_V1 += ({
+    'claim-run.sh': (32290, 'b059b6d903b9852053d7db6d3dbc23992440091dc43b4847468b6acc5208f784'),
+    'claim-run-rotation.py': (291693, 'd89e81193028b310b8a28f0cd2378829f0100a876bf56c75fcd0702aa727907d'),
+},)
+
+# Exact initializer for the prospective OR source selection.
+_R0039_RETAINED_PREDECESSOR_OWNERS_V1 += ({
+    'claim-run.sh': (32290, '0db7bc898cd39d005231655d4d3ca9b07731b4d3f6b9b752e2050d30185aa013'),
+    'claim-run-rotation.py': (292218, '8080adc3a2e4c2a659592844e36646f1f9b190c6b0e0dc7d4568463aaac1d759'),
+},)
+
+# Exact initializer for the T14 validator (e8152a64).
+_R0039_RETAINED_PREDECESSOR_OWNERS_V1 += ({
+    'claim-run.sh': (32290, '81738e54b7475bb68ac6084e4200d194f5e7118e580c1aeab6a26820d29eb237'),
+    'claim-run-rotation.py': (292218, '09882124335860c69fc58d352f9b0cfd67b49b9c2eca9bbaca79a1f6e07d55a9'),
+},)
+
+# Exact initializer for the 5S prejoin validator (e7bf4637).
+_R0039_RETAINED_PREDECESSOR_OWNERS_V1 += ({
+    'claim-run.sh': (32290, 'dfcb8f4aa56552494da8d1c2fc144dadaba6703b4b7d0f211085c6c4ba4b5050'),
+    'claim-run-rotation.py': (292218, 'd3b43697bdae0e55d63e8cd6140212584b27e9f65d09817737ea6e1ee42dfc1b'),
+},)
+
+# Exact prospective OR initializer pair (9b2ec155).
+_R0039_RETAINED_PREDECESSOR_OWNERS_V1 += ({
+    'claim-run.sh': (32290, 'f82b223ec36a038f211c216b95571f4ecb40dfbfb11e10b692c22a3096f877ff'),
+    'claim-run-rotation.py': (292218, '8a7529c06849f3934d2ac2d3685450f33f4b35c404e2ab9506119743c927ae3a'),
+},)
+
+# Exact prospective Stage B initializer pair (8f59b2c8).
+_R0039_RETAINED_PREDECESSOR_OWNERS_V1 += ({
+    'claim-run.sh': (32290, 'c059ad1b409d57cd878c0746820f533c85a22fe41fb218db63aadfff1101c26b'),
+    'claim-run-rotation.py': (292218, '824194feede2aa59ee6246c4845860d99d1382a202709058ec4017e3566baa26'),
+},)
+# Exact composed core with the restored strict claim validator tail.
+_R0039_RETAINED_PREDECESSOR_OWNERS_V1 += ({
+    'claim-run.sh': (32290, '448d05275ed37eda28ca93df0cee8aeed9c0ad466504441fee20aea0e06834d4'),
+    'claim-run-rotation.py': (292218, 'd7595f6f6c8f8fdad76c202b188c68ed8ccba60d49fb3ab8085650de629150f7'),
+},)
+
 
 def original14_retained_predecessor_v1(
     repo, token, fields, *, controller, claim, run_identity, generation,
@@ -6601,7 +6913,7 @@ def command_decide_transaction(args: argparse.Namespace) -> None:
                         "status": "DECIDED",
                         "decision": "REQUIRED",
                         "classification": old["classification"],
-                        "advance_allowed": old.get("route_state") == "SATISFIED",
+                        "advance_allowed": satisfied_for_advancement(old),
                         "enforcement_available": True,
                         "record_oid": old_oid,
                         "record_identity": old["record_identity"],
@@ -6739,7 +7051,7 @@ def command_decide(args: argparse.Namespace) -> None:
                 transaction_id,
             )
         if old and current_context_matches and old.get("expiry_fingerprint") == fingerprint and old["decision"] == decision:
-            satisfied = old.get("route_state") == "SATISFIED"
+            satisfied = satisfied_for_advancement(old)
             emit(
                 {
                     "schema": RESULT_SCHEMA,
@@ -7122,6 +7434,13 @@ def parse_args() -> argparse.Namespace:
     common_args(consume)
     consume.add_argument("--expected-record", required=True)
     consume.set_defaults(run=command_consume)
+    provision_andon = subparsers.add_parser("provision-andon-receiver")
+    common_args(provision_andon)
+    provision_andon.add_argument("--expected-record", required=True)
+    provision_andon.add_argument("--route-transaction-id", required=True)
+    provision_andon.add_argument("--receiver-account", required=True)
+    provision_andon.add_argument("--receiver-socket", required=True)
+    provision_andon.set_defaults(run=command_provision_andon_receiver)
     open_child = subparsers.add_parser("open")
     common_args(open_child)
     open_child.add_argument("--recovery-capsule")
@@ -7137,6 +7456,8 @@ def parse_args() -> argparse.Namespace:
     recovery_observer_args_v1(return_child)
     return_child.add_argument("--expected-record", required=True)
     return_child.add_argument("--return", dest="return_path", required=True)
+    return_child.add_argument("--receiver-peer-fd", type=int,
+                              help="governed Andon only: inherited accepted Unix destination socket")
     return_child.add_argument("--route-transaction-id")
     return_child.set_defaults(run=command_return)
     complete = subparsers.add_parser("complete")
@@ -7147,6 +7468,8 @@ def parse_args() -> argparse.Namespace:
     complete.add_argument("--packet", required=True)
     complete.add_argument("--return", dest="return_path", required=True)
     complete.add_argument("--decision", required=True)
+    complete.add_argument("--receiver-peer-fd", type=int,
+                          help="governed Andon only: inherited accepted Unix destination socket")
     complete.add_argument("--route-transaction-id")
     complete.set_defaults(run=command_complete)
     replay = subparsers.add_parser("replay")

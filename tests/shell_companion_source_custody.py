@@ -173,12 +173,51 @@ class CompanionIdentityPredicate(unittest.TestCase):
                     guard(*rows)
 
 
+def remove_launcher_registrations_under(root):
+    """Delete only PEP 514 HKCU registrations whose install path is in root."""
+    import winreg
+    base = r"Software\Python\PythonCore"
+    def delete_tree(parent, name):
+        with winreg.OpenKey(parent, name, 0, winreg.KEY_ALL_ACCESS) as key:
+            while True:
+                try:
+                    child = winreg.EnumKey(key, 0)
+                except OSError:
+                    break
+                delete_tree(key, child)
+        winreg.DeleteKey(parent, name)
+    prefix = os.path.normcase(os.path.abspath(root)) + os.sep
+    try:
+        cores = winreg.OpenKey(winreg.HKEY_CURRENT_USER, base, 0, winreg.KEY_ALL_ACCESS)
+    except OSError:
+        return
+    with cores:
+        names, index = [], 0
+        while True:
+            try:
+                names.append(winreg.EnumKey(cores, index))
+            except OSError:
+                break
+            index += 1
+        for name in names:
+            try:
+                with winreg.OpenKey(cores, name + r"\InstallPath") as install:
+                    home = winreg.QueryValueEx(install, "")[0]
+            except OSError:
+                continue
+            if isinstance(home, str) and os.path.normcase(os.path.abspath(home) + os.sep).startswith(prefix):
+                delete_tree(cores, name)
+
+
 class ShellCompanionSourceCustody(unittest.TestCase):
     def setUp(self):
         WORK.mkdir(parents=True, exist_ok=True)
         self.temporary = tempfile.TemporaryDirectory(prefix="shell-custody-", dir=WORK)
         self.addCleanup(self.temporary.cleanup)
         self.root = Path(self.temporary.name).absolute()
+        if os.name == "nt":
+            # Registered after the directory cleanup so it runs first.
+            self.addCleanup(remove_launcher_registrations_under, self.root)
         self.cwd = self.root / "caller directory"
         self.cwd.mkdir()
         self.scripts = self.layout("source layout", "skills/implementaudit/scripts")
@@ -203,6 +242,13 @@ class ShellCompanionSourceCustody(unittest.TestCase):
                        "GIT_NO_LAZY_FETCH": "1", "GIT_CONFIG_NOSYSTEM": "1",
                        "GIT_CONFIG_GLOBAL": os.devnull}
         environment.update(extra_env or {})
+        if os.name == "nt":
+            # App-execution aliases (python/py in WindowsApps) can start the
+            # Python install manager, which installs and registers a runtime
+            # relative to this caller directory when LOCALAPPDATA is absent.
+            environment["PATH"] = os.pathsep.join(
+                entry for entry in environment["PATH"].split(os.pathsep)
+                if "\\windowsapps" not in entry.lower().replace("/", "\\"))
         # Windows CreateProcess searches System32 before PATH for a bare name;
         # resolve the selected shell instead of accidentally starting WSL bash.
         for key in ("SystemRoot", "TEMP", "TMP"):

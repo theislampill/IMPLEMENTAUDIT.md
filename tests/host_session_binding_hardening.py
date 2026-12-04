@@ -42,6 +42,16 @@ if fault == "bind-before-state-write":
    raise OSError("diagnostic interruption before state write")
   return original(path,payload)
  module.atomic_json=interrupted
+elif fault == "activation-custody-drift":
+ original=module.binding_custody_from_args
+ checks=0
+ def drift(args):
+  global checks
+  checks+=1
+  if checks >= 3:
+   module.fail("diagnostic activation custody changed")
+  return original(args)
+ module.binding_custody_from_args=drift
 elif fault == "after-replace":
  original=os.replace
  def interrupted(source,target):
@@ -473,7 +483,7 @@ class BindingHardening(unittest.TestCase):
         self.assertTrue(marker.exists(), "an admitted failed activation lost its session attribution")
         self.assertEqual(json.loads(marker.read_bytes()), {
             "schema": "implementaudit.host-session-binding-attempt.v1",
-            "owner_id": "fixture-owner", "host_id": "codex", "host_session_id": "session-a"})
+            "owner_id": "fixture-owner", "host_id": "codex", "host_session_id": "session-a", "outcome": "REFUSED"})
         self.assertFalse(core.session_index_path(self.store, "session-a").exists())
         self.assertFalse(self.state_path().exists())
         output = io.StringIO()
@@ -482,12 +492,85 @@ class BindingHardening(unittest.TestCase):
             core.command_lookup(argparse.Namespace(store=str(self.store), **self.lookup_options()))
         self.assertEqual(failure.exception.code, 2)
         self.assertEqual(json.loads(output.getvalue())["status"], "UNAVAILABLE")
-        before = marker.read_bytes()
         result = self.expect("bind", "BOUND", options=self.options)
         self.assertEqual(result["binding"]["binding_generation"], "G0001")
         self.assertIs(result["host_activation_proven"], False)
-        self.assertEqual(marker.read_bytes(), before)
+        self.assertNotIn("outcome", json.loads(marker.read_bytes()))
         self.expect("lookup", "BOUND", options=self.lookup_options())
+
+    def test_selected_stop_receives_proven_refusal_but_not_interrupted_attempt(self):
+        self.init()
+        flags = ("--stop-activation-fallback",)
+        evidence = self.root / "selected-stop-evidence"
+        evidence.mkdir()
+        policy = self.root / "selected-stop-policy.json"
+        body = json.dumps({
+            "schema": "implementaudit.codex-stop-policy.v3",
+            "session_id": "session-a",
+            "cwd": str(self.worktree),
+            "evidence_directory": str(evidence),
+            "binding_store": str(self.store),
+            "binding_owner": str(CORE),
+            "binding_owner_sha256": hashlib.sha256(CORE.read_bytes()).hexdigest(),
+        }).encode()
+        policy.write_bytes(body)
+        stop = REPO / "skills/implementaudit/scripts/host-stop-interlock.py"
+
+        def selected_stop(turn):
+            event = json.dumps({
+                "session_id": "session-a", "turn_id": turn, "hook_event_name": "Stop",
+                "stop_hook_active": False, "last_assistant_message": "ordinary source control",
+                "cwd": str(self.worktree),
+            })
+            result = subprocess.run(
+                [sys.executable, "-I", "-S", "-B", str(stop), "--codex-stop-policy", str(policy),
+                 hashlib.sha256(body).hexdigest()],
+                input=event, text=True, capture_output=True, check=False, timeout=10,
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+            return json.loads(result.stdout)
+
+        self.assertEqual(selected_stop("never-bound")["reason"], "selected Stop has no active exact binding")
+        self.expect("bind", "UNAVAILABLE", options=self.options, fault="after-attempt-create")
+        self.expect("lookup", "UNAVAILABLE", options=self.lookup_options(), extra=flags)
+        self.assertEqual(selected_stop("interrupted")["reason"], "selected Stop has no active exact binding")
+        self.expect("bind", "UNAVAILABLE", options=dict(self.options, controller_id=""))
+        self.expect("lookup", "ACTIVATION_FAILED", options=self.lookup_options(), extra=flags)
+        observed = selected_stop("refused")
+        self.assertEqual(set(observed), {"systemMessage"})
+        self.assertIn("HOST_NATIVE_STOP_ENFORCEMENT=UNAVAILABLE", observed["systemMessage"])
+        self.assertEqual(len(list(evidence.glob("input-*.json"))), 3)
+        self.assertEqual(len(list(evidence.iterdir())), 3)
+        self.assertFalse((self.run / "evidence/native-stop-responses").exists())
+        self.expect("lookup", "UNAVAILABLE", options=self.lookup_options())
+        self.expect("bind", "BOUND", options=self.options)
+        self.expect("lookup", "BOUND", options=self.lookup_options(), extra=flags)
+
+    def test_selected_stop_refuses_first_activation_with_custody_drift(self):
+        self.init()
+        self.expect("bind", "UNAVAILABLE", options=self.options, fault="activation-custody-drift")
+        self.expect("lookup", "UNAVAILABLE", options=self.lookup_options(), extra=("--stop-activation-fallback",))
+
+    @unittest.skipUnless(os.name == "nt", "Windows typed-store read-only control")
+    def test_windows_initial_binding_lookups_preserve_the_store(self):
+        def snapshot():
+            return {path.relative_to(self.store): path.read_bytes()
+                    for path in self.store.rglob("*") if path.is_file()}
+
+        flags = ("--stop-activation-fallback",)
+        self.expect("lookup", "UNBOUND", options=self.lookup_options(), extra=flags)
+        self.assertFalse(self.store.exists())
+        self.init()
+        self.expect("bind", "UNAVAILABLE", options=dict(self.options, controller_id=""))
+        refused = snapshot()
+        self.expect("lookup", "ACTIVATION_FAILED", options=self.lookup_options(), extra=flags)
+        self.assertEqual(snapshot(), refused)
+        self.expect("bind", "BOUND", options=self.options)
+        bound = snapshot()
+        result = self.expect("lookup", "BOUND", options=self.lookup_options(), extra=flags)
+        self.assertIs(result["host_activation_proven"], False)
+        self.expect("lookup", "UNBOUND", options=self.lookup_options("foreign-session"), extra=flags)
+        self.assertEqual(snapshot(), bound)
 
     def test_failed_attempt_refuses_foreign_host_without_poisoning_owner_retry(self):
         self.init()

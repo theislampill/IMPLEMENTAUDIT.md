@@ -55,6 +55,22 @@ HOSTED_R5_BUDGET5_BUILDER_LOADER_PIN = {'bytes': 59606, 'sha256': 'eba57563d794e
 HOSTED_R5_DG17_OWNER_TEMPORARY_LOADER_PIN = {'bytes': 61142, 'sha256': '378844cf42ccd83009b0f1b0b42c800b2f303eb9a3ac0f4709a72788f2414943'}
 # V12 is an exact new loader pair; the V11 historical row remains unchanged.
 HOSTED_R5_NATIVE_OWNER_PROFILE_LOADER_PIN = {'bytes': 62545, 'sha256': 'd80a77c108323e32907a7699b04761979743a421e18f37a51f12d7a546ded493'}
+HOSTED_R5_SCAN_REPAIRED_LOADER_PIN = {'bytes': 65114, 'sha256': '2b9bab2844f9cada3abf868cea43e6f4ede9bc4d0404101064a6b4b4dcac436c'}
+HOSTED_R5_N07_LOADER_PIN = {'bytes': 66221, 'sha256': '6f51a1a4b85f410258180f0ed9d97f870eb72f7f91c85b9a2947ed35b81719f1'}
+HOSTED_R5_IMAGE23_RUNTIME_LOADER_PIN = {'bytes': 84755, 'sha256': '3d14d02940239c49e590e82cc04c76af14ae958ae3e5ef83b0949b53d7ec7c74'}
+HOSTED_R5_BUDGET6_LOADER_PIN = {'bytes': 93055, 'sha256': 'd557ff47b0bc52027237d813ce97e3f0dc9455280f86cc51bb69206f6bd5dbcb'}
+HOSTED_R5_ROUTE_REF_LOADER_PIN = {'bytes': 94468, 'sha256': 'eb10c93b0921db32dd2bd5d9156bed566dbbde0fb470fb698042fa11013da595'}
+HOSTED_R5_F_CURRENT_LOADER_PIN = {'bytes': 91684, 'sha256': '68fbb5db2e73d33b02550b0a298ce028a537ba703eb6d0cd866cf1e66dc1bf6c'}
+HOSTED_R5_IMAGE23_CACHE02_RUNTIME_LOADER_PIN = {'bytes': 86773, 'sha256': '128a5d7aa7fbb7ce99c924e29ea2188ec50d095953e3c412941401a1c7b14b3f'}
+HOSTED_R5_HOST02_RUNTIME_LOADER_PIN = {'bytes': 82932, 'sha256': 'ebd225fcfed711cb0546203000977b13489c10eaa89399e947b83d220281ac65'}
+HOSTED_R5_CANONICAL02_RUNTIME_LOADER_PIN = {'bytes': 81096, 'sha256': '15e8a7b7f9bf26e22c0d9bc8f1ec6313f4eba46e2a94b47326c0dc56f6d376a4'}
+HOSTED_R5_STAGE_B_COMPILER_LOADER_PIN = {'bytes': 78388, 'sha256': '94fc7da12c3438d6e6ffc12db78ee1a8bc161827462425faf149da3e01918cdf'}
+HOSTED_R5_SEALED_QUALIFIER_LOADER_PIN = {'bytes': 75536, 'sha256': 'c48e71e1039ad87747ac0d23093702798ff9ba991ffe58283d64b15b9ac97020'}
+HOSTED_R5_5S_SUCCESSOR_LOADER_PIN = {'bytes': 74253, 'sha256': '4a37c2de0996d2eb0f1ba07c898ffa0c228cd5287f58260c2f2b06da6697b9e0'}
+HOSTED_R5_T14_SUCCESSOR_LOADER_PIN = {'bytes': 73014, 'sha256': '8e4b18de5b2d0e486c977d455be0e5d14213e60eabe26c069411e60ed45a2a89'}
+HOSTED_R5_FINAL_SUCCESSOR_LOADER_PIN = {'bytes': 71765, 'sha256': '1d0e39c316d6dabfa20276b02a588557a57c328423efee1e2280187eed4e50f0'}
+HOSTED_R5_SHARED_SUCCESSOR_LOADER_PIN = {'bytes': 69086, 'sha256': '3a4f03c263b62463b9c95974b6b927547b29ec06744f208235d2a076e14cd681'}
+HOSTED_R5_CURRENT_PHASE_LOADER_PIN = {'bytes': 67444, 'sha256': '3e25fb71cc16a9299a639a94342f66167ae7b50eb6af3734b6c3c5bac83254c9'}
 
 
 class HostedPrerequisiteDeadline(BaseException):
@@ -73,7 +89,14 @@ def hosted_current_owner(root):
                 HOSTED_CURRENT105_LOADER_PIN, HOSTED_CURRENT105_COMPOSED_LOADER_PIN,
                 HOSTED_R4_COMPOSED_LOADER_PIN, HOSTED_R4_BUILD_LOCAL_LOADER_PIN, HOSTED_R4_INITIALIZATION_LOADER_PIN, HOSTED_R5_WINDOWS_INITIALIZATION_LOADER_PIN, HOSTED_R5_WINDOWS_CAPTURE_LOADER_PIN, HOSTED_R5_DG17_COMPOSED_LOADER_PIN,
                 HOSTED_R5_BUDGET5_BUILDER_LOADER_PIN, HOSTED_R5_DG17_OWNER_TEMPORARY_LOADER_PIN,
-                HOSTED_R5_NATIVE_OWNER_PROFILE_LOADER_PIN)
+                HOSTED_R5_NATIVE_OWNER_PROFILE_LOADER_PIN, HOSTED_R5_SCAN_REPAIRED_LOADER_PIN,
+                HOSTED_R5_N07_LOADER_PIN, HOSTED_R5_CURRENT_PHASE_LOADER_PIN,
+                HOSTED_R5_SHARED_SUCCESSOR_LOADER_PIN, HOSTED_R5_FINAL_SUCCESSOR_LOADER_PIN,
+                HOSTED_R5_T14_SUCCESSOR_LOADER_PIN, HOSTED_R5_5S_SUCCESSOR_LOADER_PIN,
+                HOSTED_R5_SEALED_QUALIFIER_LOADER_PIN, HOSTED_R5_STAGE_B_COMPILER_LOADER_PIN,
+                HOSTED_R5_CANONICAL02_RUNTIME_LOADER_PIN, HOSTED_R5_HOST02_RUNTIME_LOADER_PIN,
+                HOSTED_R5_IMAGE23_RUNTIME_LOADER_PIN, HOSTED_R5_IMAGE23_CACHE02_RUNTIME_LOADER_PIN,
+                HOSTED_R5_F_CURRENT_LOADER_PIN, HOSTED_R5_BUDGET6_LOADER_PIN, HOSTED_R5_ROUTE_REF_LOADER_PIN)
         if not stat.S_ISREG(opening[2]) or opening[3] != 1 or opening[4] not in tuple(pin['bytes'] for pin in pins):
             raise ValueError('hosted current loader pin differs')
         raw = os.pread(fd, max(pin['bytes'] for pin in pins) + 1, 0)
@@ -106,6 +129,54 @@ def hosted_current_owner(root):
         elif observed == HOSTED_R5_WINDOWS_INITIALIZATION_LOADER_PIN:
             current = module._Engine(module.R4_BUILD_CACHE_PROFILE,
                 source_revision=module.R5_WINDOWS_INITIALIZATION_SOURCE_REVISION).load()
+        elif observed == HOSTED_R5_ROUTE_REF_LOADER_PIN:
+            current = module._Engine(module.R5_HOSTED_PROFILE,
+                source_revision=module.R5_ROUTE_REF_SOURCE_REVISION).load()
+        elif observed == HOSTED_R5_BUDGET6_LOADER_PIN:
+            current = module._Engine(module.R5_HOSTED_PROFILE,
+                source_revision=module.R5_BUDGET6_SOURCE_REVISION).load()
+        elif observed == HOSTED_R5_F_CURRENT_LOADER_PIN:
+            current = module._Engine(module.R5_HOSTED_PROFILE,
+                source_revision=module.R5_F_CURRENT_SOURCE_REVISION).load()
+        elif observed == HOSTED_R5_IMAGE23_CACHE02_RUNTIME_LOADER_PIN:
+            current = module._Engine(module.R5_HOSTED_PROFILE,
+                source_revision=module.R5_IMAGE23_CACHE02_RUNTIME_SOURCE_REVISION).load()
+        elif observed == HOSTED_R5_IMAGE23_RUNTIME_LOADER_PIN:
+            current = module._Engine(module.R5_HOSTED_PROFILE,
+                source_revision=module.R5_IMAGE23_RUNTIME_SOURCE_REVISION).load()
+        elif observed == HOSTED_R5_HOST02_RUNTIME_LOADER_PIN:
+            current = module._Engine(module.R5_HOSTED_PROFILE,
+                source_revision=module.R5_HOST02_RUNTIME_SOURCE_REVISION).load()
+        elif observed == HOSTED_R5_CANONICAL02_RUNTIME_LOADER_PIN:
+            current = module._Engine(module.R5_HOSTED_PROFILE,
+                source_revision=module.R5_CANONICAL02_RUNTIME_SOURCE_REVISION).load()
+        elif observed == HOSTED_R5_STAGE_B_COMPILER_LOADER_PIN:
+            current = module._Engine(module.R5_HOSTED_PROFILE,
+                source_revision=module.R5_STAGE_B_COMPILER_SOURCE_REVISION).load()
+        elif observed == HOSTED_R5_SEALED_QUALIFIER_LOADER_PIN:
+            current = module._Engine(module.R5_HOSTED_PROFILE,
+                source_revision=module.R5_SEALED_QUALIFIER_SOURCE_REVISION).load()
+        elif observed == HOSTED_R5_5S_SUCCESSOR_LOADER_PIN:
+            current = module._Engine(module.R5_HOSTED_PROFILE,
+                source_revision=module.R5_5S_SUCCESSOR_SOURCE_REVISION).load()
+        elif observed == HOSTED_R5_T14_SUCCESSOR_LOADER_PIN:
+            current = module._Engine(module.R5_HOSTED_PROFILE,
+                source_revision=module.R5_T14_SUCCESSOR_SOURCE_REVISION).load()
+        elif observed == HOSTED_R5_FINAL_SUCCESSOR_LOADER_PIN:
+            current = module._Engine(module.R5_HOSTED_PROFILE,
+                source_revision=module.R5_FINAL_SUCCESSOR_SOURCE_REVISION).load()
+        elif observed == HOSTED_R5_SHARED_SUCCESSOR_LOADER_PIN:
+            current = module._Engine(module.R5_HOSTED_PROFILE,
+                source_revision=module.R5_SHARED_SUCCESSOR_SOURCE_REVISION).load()
+        elif observed == HOSTED_R5_CURRENT_PHASE_LOADER_PIN:
+            current = module._Engine(module.R5_HOSTED_PROFILE,
+                source_revision=module.R5_CURRENT_PHASE_SOURCE_REVISION).load()
+        elif observed == HOSTED_R5_N07_LOADER_PIN:
+            current = module._Engine(module.R5_HOSTED_PROFILE,
+                source_revision=module.R5_N07_SOURCE_REVISION).load()
+        elif observed == HOSTED_R5_SCAN_REPAIRED_LOADER_PIN:
+            current = module._Engine(module.R5_HOSTED_PROFILE,
+                source_revision=module.R5_SCAN_REPAIRED_SOURCE_REVISION).load()
         elif observed == HOSTED_R5_NATIVE_OWNER_PROFILE_LOADER_PIN:
             current = module._Engine(module.R5_HOSTED_PROFILE,
                 source_revision=module.R5_NATIVE_OWNER_PROFILE_SOURCE_REVISION).load()
