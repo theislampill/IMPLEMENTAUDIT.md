@@ -949,6 +949,9 @@ checked(re.findall(r"(?m)^  ([a-z][a-z0-9-]+):", header.split("jobs:\n", 1)[1]) 
         "runs-on: ubuntu-24.04" in header, "workflow job/PR/repository/image boundary differs")
 checked(re.search(r"LAW_REGISTRY_SHA256: [0-9a-f]{64}\n", header) is not None and
         'LAW_ORDINALS: "20,40,41,69,72,73,83,85,89,90"' in header, "workflow selection request is not closed")
+checked(re.search(r"LAW_REGISTRY_SHA256: ([0-9a-f]{64})\n", header).group(1) ==
+        hashlib.sha256((ROOT / law.REGISTRY).read_bytes()).hexdigest(),
+        "workflow registry pin does not bind the actual canonical registry bytes")
 for forbidden in ("pull_request_target", "workflow_dispatch", "continue-on-error", "id-token:", "contents: write",
                   "write-all", "secrets.", "verify-package.sh", "bash tests/", "sudo ", "unset "):
     checked(forbidden not in workflow, "workflow broadened route: " + forbidden)
