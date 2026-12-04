@@ -171,6 +171,11 @@ synthesis, each lane must return a decision-changing discriminator,
 counterexample, or concrete causal mechanism. Semantically duplicated seeded
 outputs are not independent corroboration.
 
+Share current identity, scope, constraints, observations, provenance/limits
+and known risks; label interpretations, hypotheses, preferences and disputed
+observations separately. Settled-plan execution shares approved intent
+directly; broad hypothesis independence adds no value there.
+
 Concurrency is optional. Fresh-context serial passes remain valid when the
 host cannot run independent lanes concurrently. If the same blocked family has
 no new discriminator and no changed evidence, state, or a new plausible

@@ -1,7 +1,9 @@
 # Planning Depth
 
-Use this reference when `/implementaudit` must decide whether to govern a
-supplied target or synthesize a better bounded work target first.
+Use this reference for goal/action depth or a material feedback, outcome or
+control choice. These choices can arise during direct execution without goal
+synthesis or a phase plan. Apply only the relevant conditional guidance below;
+untriggered bounded work keeps its ordinary execution and evidence path.
 
 ## Native integration support reference
 
@@ -177,6 +179,61 @@ as inputs only and revalidate them at their native owners before consequence;
 neither a relation nor an earlier PASS waives a gate. R0013 remains
 the narrower owner for repeat verification after a prior PASS.
 
+For a decision-governing measurement, evaluator, empirical comparison, model
+or joint-system claim, load the applicable evidence distinctions in
+`phase-design.md` even without phase decomposition. A direct authoritative
+predicate remains cheap; a dormant study trigger creates no study or
+worksheet.
+
+## Material feedback, outcome and control choices
+
+Apply the relevant distinction when it can affect a consequential decision or
+the adequacy of its evidence; use the existing action-selection, finding or
+continuation record. This includes direct product work as well as process
+controls. It does not by itself activate an R0022 diagnostic, a phase plan,
+new inquiry, field exposure, authority or worksheet. Unknowns remain unknown;
+hold only the dependent claim or exposure and continue independently authorised
+work. A direct readback inside a proven low-consequence envelope stays cheap.
+
+For feedback, cadence or temporary option choices, identify the decision the
+information can inform or support, its next consequential commitment or option
+expiry, and whether observation, receipt, interpretation, decision and the
+permitted response can finish in time. Check usable response capacity, access
+and the actual actor's rights; an available executor slot is not that proof.
+Valid evidence can confirm an unchanged choice. When timing or feasibility is
+unknown, do not label the information actionable on that basis. Credit a
+reserve only for the function, usable duration and exposure it actually
+protects; retain its reliability, carrying cost and exit conditions. A reserve
+may make slower, better evidence usable but does not supply evidence quality
+or authority. No universal cadence, buffer size or clock estimate follows.
+
+For intended-use or outcome claims, reuse routing.md's existing need, CTQ acceptance criteria and
+supplier-to-customer boundary. Identify whose need and which population,
+outcome and horizon the available observation represents, and material
+unobserved interests. Distinguish technical conformance, entitled acceptance,
+intended-use fit and an observed beneficiary outcome. If a proxy supports a
+delayed or different outcome, state the evidence connecting the actual
+intervention, population and horizon; otherwise retain that inference as
+unverified. An owner's explicit internal interface requirement and a directly
+representative acceptance example can settle that narrow requirement without
+interviews or field study. They do not prove a broader unobserved benefit or
+grant permission to operate.
+
+For a claimed end-to-end improvement, bound the actual demand-to-beneficiary
+path and include material pre-entry waiting, rework, handoffs, qualification,
+response/recovery and shifted work that could defeat the claim. A ready-cell
+census measures its stated occupancy/admission boundary. A correctly scoped
+local-efficiency claim need not become a whole-system time study; keep its
+boundary and material transferred burden visible. For selected controls that
+share evidence, resources or protected consequences, compare the package's
+actual marginal protection and total burden with credible alternatives. Count
+common setup/evidence once and actual marginal uses separately; retain overlap,
+common failure, waiting, upkeep and retirement/transfer costs. Preserve each
+independently binding duty and its authority even when evidence is shared.
+Use adequate qualitative evidence when exact quantities are unavailable. No
+universal formula, minimum batch, utilisation target or duplicate control
+follows; retain the existing lifecycle and retirement owners.
+
 ## Engineering-value admission and control lifecycle
 
 Preserve the gate or engineering obligation where warranted, while omitting
@@ -219,6 +276,22 @@ information rather than frequency alone. Temporary option value is retained
 only while expected information value exceeds carrying cost and an exit or
 reclassification condition remains live. Preserve sustainable recovery
 capacity instead of treating maximum utilisation as value.
+
+For conflicting objectives, expose consequences and who gains, waits, pays or
+bears risk. Preserve hard constraints and unresolved stakeholder disagreement;
+an aggregate score cannot settle legitimacy. Use consequence, dominance and
+sensitivity checks before optimisation; interacting choices must justify the
+model's cost. Inspect binding/conflicting constraints and actual
+implementability. Interpret solver gaps/tolerances by whether their bounds
+change the real action; model uncertainty may dominate. Dual/shadow prices are
+local model-relative signals: test finite changes when discreteness,
+instability or strategic response matters. Noisy selection needs independent
+out-of-sample confirmation against a simple baseline; predictive accuracy does
+not establish decision benefit under deployment feedback. Service/reserve
+choices state shortage, delay/service and holding/carrying trade-offs; do not
+fit an unidentified cost curve. Track only decision-changing indicators,
+margins/trends, uncertainty and response/reclassification rules. A hard
+constraint, dominating option or direct experiment can end analysis.
 
 Material retry, recovery, or redispatch admission is conjunctive. Require
 semantic retry eligibility from the durable `FAILED_NO_EFFECT` state, a live
@@ -315,10 +388,16 @@ remain ordered. This adds no frontier artefact to the ordinary serial path.
 |---|---|
 | `reversible-local` | Smoke A/B + Stage 6; no repetition-only cold review. |
 | `reversible-local-multi` | Smoke A/B + phase validation; one review/batch. |
-| `reversible-deployed` | Local floor + rollback proof + one cold review/batch. |
-| `irreversible-local` | P4-3 characterization + rollback proof/unit. |
-| `irreversible-external` | Full ceremony/review/external gates + rollback or rehearsal/unit; no amortization. |
+| `reversible-deployed` | Local floor + P4-3 recovery evidence + one cold review/batch. |
+| `irreversible-local` | P4-3 characterization + recovery/containment evidence/unit. |
+| `irreversible-external` | Full ceremony/review/external gates + P4-3 recovery/containment proof or rehearsal/unit; no amortization. |
 | `unknown` | Treat as `irreversible-external` until evidence narrows it. |
+
+Apply P4-3 in `phase-design.md` to these recovery floors even without phase
+decomposition: evidence must cover the affected state/effects and actual
+authority. A rehearsal's occurrence, clean source tree or named fallback alone
+does not establish an adequate response; preserve legitimate authorized
+alternatives and unrecovered effects.
 
 The most consequential action sets the class; external mutation forbids a local
 class. On change, stop, reclassify, and re-plan.

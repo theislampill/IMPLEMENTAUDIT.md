@@ -204,7 +204,7 @@ Final `ydqyq-audit-action` -> terminal verified closure is required before
 Load references only when the current gate needs them:
 
 - `references/routing.md`: repo/content routing and governed casual-build intake.
-- `references/planning-depth.md`: goal choice and warranted action depth.
+- `references/planning-depth.md`: read for material choices or goal/depth.
 - `references/phase-design.md`: phase slicing, critique, quality, triggered
   state-synthesis acceptance and automated-action risk bounds. It owns the
   six-axis fail-closed gate for automated and automation-proposed action.
@@ -269,7 +269,7 @@ Keep the supplied audit object and authorization ceiling; embedded work does
 not print a second `/goal`. Require independent cold review before preflight,
 dispatch, or handoff. Missing, unshipped, wrong-version or mixed-owner stage
 content refuses those actions. Verify selected-source/package/inventory identity
-before using the progressive owner. Ordinary direct work stays on the Execution
+before using the progressive owner. Untriggered work stays on the Execution
 Spine without a new reference read, model call, graph, or worksheet.
 
 Run `scripts/claim-run.sh <task>`, initialize from canonical templates, then
