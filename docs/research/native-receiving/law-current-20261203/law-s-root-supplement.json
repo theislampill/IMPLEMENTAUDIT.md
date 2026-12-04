@@ -1,0 +1,144 @@
+{
+  "status": "root source receiving; independent review pending",
+  "baseline": "3d06020951fc567d7303c190d252c0659b83dc75",
+  "root_initial_direction_count": 6,
+  "overlap_with_law_s_lane": 3,
+  "additional_unique_directions": 3,
+  "union_unique_directions": 51,
+  "relationships": [
+    {
+      "direction": "LAW-L1::EL-008->LAW-L2::EA-01",
+      "source_function": "Reserve buys time for actionable evidence only where usable capacity/material/response and the decision horizon actually support waiting.",
+      "current_native_decision": "The normal planning/value path must distinguish an informative slower readback from shortest latency, and verify actual reserve/capability before a consequential wait.",
+      "guard": "Actual variability/consequence and authoritative evidence consumer; no universal reserve or feedback cadence.",
+      "adverse_and_cheap_control": "A useful slower readback within a real recovery window versus the same label with no usable capacity or arrival after commitment.",
+      "actor_right": "Actual planning/recovery/acceptance holder; this receiving grants no new right.",
+      "cost": "Count actual reading, reserve, response/wait, upkeep and transition burden once; no mandatory ceremony or free-benefit inference.",
+      "evidence": "Root complete selected argument and required common context receiving, source-level; no new native/model or service observation.",
+      "claim_limit": "No reverse, transitive or whole-LAW inference; no independent replication. Operative route/adequacy remains subject to strengthened all106 receiving.",
+      "index": {
+        "direction": "LAW-L1::EL-008->LAW-L2::EA-01",
+        "disposition": "MATERIAL",
+        "assignment_kind": "DIRECT",
+        "projection_ref": "research/DIRECT_JUDGMENTS.json#DJ-0077",
+        "independent_reverse": "LAW-L2::EA-01->LAW-L1::EL-008",
+        "complete_argument_chain": [
+          {
+            "source_id": "S-f0bb9a2f2968efb3",
+            "pointer": "/source_record/judgments/76",
+            "original_record_sha256": "9a71103039b7006451830c6f9aecb4352acb18104dae88fc9f9340729a8b0aa4"
+          }
+        ],
+        "additional_scientific_argument_chains": [],
+        "required_common_context": null
+      },
+      "source_bindings": [
+        {
+          "source": {
+            "source_id": "S-f0bb9a2f2968efb3",
+            "scientific_name": "DIRECT_JUDGMENTS.json",
+            "original_bytes": 6752694,
+            "original_sha256": "f0bb9a2f2968efb363ed709a27abd044cb215e4de5909c931ce965266de07604",
+            "public_path": "docs/research/genealogy/current-programme/v1/families/law/current/records/S-f0bb9a2f2968efb3-DIRECT_JUDGMENTS.json"
+          },
+          "pointer": "/source_record/judgments/76",
+          "public_wrapper_sha256": "5868b31d67608b0412f5e6bf301da6d318c811332f5f2c3df0593f8fbd073bbc"
+        }
+      ]
+    },
+    {
+      "direction": "LAW-L1::EL-020->LAW-L2::EA-24",
+      "source_function": "Retain, revise or retire reusable evidence/control through actual current consumers, preservation obligations and total upkeep/transition cost.",
+      "current_native_decision": "Existing lifecycle and qualification owners may reuse only current relevant evidence and may retire duplication only after real retained consumers/descendants are accounted for.",
+      "guard": "A real continuing control/evidence use, relevant changed conditions or cost; a calendar-only renewal is not required.",
+      "adverse_and_cheap_control": "Retain a stable cheap current record versus retire overlap whose transition preserves actual duties; missing consumer evidence requires defer, not removal.",
+      "actor_right": "Actual planning/recovery/acceptance holder; this receiving grants no new right.",
+      "cost": "Count actual reading, reserve, response/wait, upkeep and transition burden once; no mandatory ceremony or free-benefit inference.",
+      "evidence": "Root complete selected argument and required common context receiving, source-level; no new native/model or service observation.",
+      "claim_limit": "No reverse, transitive or whole-LAW inference; no independent replication. Operative route/adequacy remains subject to strengthened all106 receiving.",
+      "index": {
+        "direction": "LAW-L1::EL-020->LAW-L2::EA-24",
+        "disposition": "MATERIAL",
+        "assignment_kind": "DIRECT",
+        "projection_ref": "research/DIRECT_JUDGMENTS.json#DJ-0187",
+        "independent_reverse": "LAW-L2::EA-24->LAW-L1::EL-020",
+        "complete_argument_chain": [
+          {
+            "source_id": "S-f0bb9a2f2968efb3",
+            "pointer": "/source_record/judgments/186",
+            "original_record_sha256": "0be59a4c771fe473437f3a4bdd20ec838cf84b5aaed6ab9648f6828f5c127c88"
+          }
+        ],
+        "additional_scientific_argument_chains": [],
+        "required_common_context": null
+      },
+      "source_bindings": [
+        {
+          "source": {
+            "source_id": "S-f0bb9a2f2968efb3",
+            "scientific_name": "DIRECT_JUDGMENTS.json",
+            "original_bytes": 6752694,
+            "original_sha256": "f0bb9a2f2968efb363ed709a27abd044cb215e4de5909c931ce965266de07604",
+            "public_path": "docs/research/genealogy/current-programme/v1/families/law/current/records/S-f0bb9a2f2968efb3-DIRECT_JUDGMENTS.json"
+          },
+          "pointer": "/source_record/judgments/186",
+          "public_wrapper_sha256": "5868b31d67608b0412f5e6bf301da6d318c811332f5f2c3df0593f8fbd073bbc"
+        }
+      ]
+    },
+    {
+      "direction": "LAW-L3::EW-P033->LAW-L1::EL-008",
+      "source_function": "Consequence-sensitive assurance sets the function a finite reserve must perform at its actual commitment; information and nominal headroom are not physical response or recovery.",
+      "current_native_decision": "The planning/consequence/recovery owners must bind justified reserve to qualified resources, staffing/access/rights and the relevant time, including the P4-3 stateful case.",
+      "guard": "Same actual item/configuration/horizon, independently meaningful assurance and reserve premises; EL028 critical dependencies/common causes remain received.",
+      "adverse_and_cheap_control": "A feasible qualified recovery resource is a valid bounded reserve; a map, free executor slot or unavailable alternative is not restoration capacity.",
+      "actor_right": "Actual planning/recovery/acceptance holder; this receiving grants no new right.",
+      "cost": "Count actual reading, reserve, response/wait, upkeep and transition burden once; no mandatory ceremony or free-benefit inference.",
+      "evidence": "Root complete selected argument and required common context receiving, source-level; no new native/model or service observation.",
+      "claim_limit": "No reverse, transitive or whole-LAW inference; no independent replication. Operative route/adequacy remains subject to strengthened all106 receiving.",
+      "index": {
+        "direction": "LAW-L3::EW-P033->LAW-L1::EL-008",
+        "disposition": "MATERIAL",
+        "assignment_kind": "SCOPED_BLOCK",
+        "projection_ref": "SB-R3-012",
+        "independent_reverse": "LAW-L1::EL-008->LAW-L3::EW-P033",
+        "complete_argument_chain": [
+          {
+            "source_id": "S-27071e09e5f92f9b",
+            "pointer": "/source_record/member_to_premise_evidence/7",
+            "original_record_sha256": "b0cb98d6544ea87c6352c27ce7beb0e4eff418e0850fbf0c3d384c89b8669a4c"
+          }
+        ],
+        "additional_scientific_argument_chains": [],
+        "required_common_context": {
+          "source_id": "S-27071e09e5f92f9b",
+          "pointer": "/source_record"
+        }
+      },
+      "source_bindings": [
+        {
+          "source": {
+            "source_id": "S-27071e09e5f92f9b",
+            "scientific_name": "SB-R3-012_EL008_F7_REVERSE.json",
+            "original_bytes": 69346,
+            "original_sha256": "27071e09e5f92f9beb3cb1715c24f0fb5dbda16360ac94fd893e134ad9eeb58f",
+            "public_path": "docs/research/genealogy/current-programme/v1/families/law/current/records/S-27071e09e5f92f9b-SB-R3-012_EL008_F7_REVERSE.json"
+          },
+          "pointer": "/source_record/member_to_premise_evidence/7",
+          "public_wrapper_sha256": "85e49388b3f39d9daf94075c6da7d93b8dacfb1492ee1b9e223eb007bcf7d2b2"
+        },
+        {
+          "source": {
+            "source_id": "S-27071e09e5f92f9b",
+            "scientific_name": "SB-R3-012_EL008_F7_REVERSE.json",
+            "original_bytes": 69346,
+            "original_sha256": "27071e09e5f92f9beb3cb1715c24f0fb5dbda16360ac94fd893e134ad9eeb58f",
+            "public_path": "docs/research/genealogy/current-programme/v1/families/law/current/records/S-27071e09e5f92f9b-SB-R3-012_EL008_F7_REVERSE.json"
+          },
+          "pointer": "/source_record",
+          "public_wrapper_sha256": "85e49388b3f39d9daf94075c6da7d93b8dacfb1492ee1b9e223eb007bcf7d2b2"
+        }
+      ]
+    }
+  ]
+}

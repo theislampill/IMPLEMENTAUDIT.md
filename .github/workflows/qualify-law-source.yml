@@ -1,0 +1,126 @@
+name: LAW partial source qualification
+
+on:
+  pull_request:
+    types: [synchronize]
+
+permissions:
+  contents: read
+
+jobs:
+  law-source-observations:
+    if: >-
+      github.event.pull_request.number == 328 &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONNOUSERSITE: "1"
+      LAW_EXPECTED_HEAD: ${{ github.event.pull_request.head.sha }}
+      LAW_REGISTRY_SHA256: ea132140d64d2714f5a54356c4b79cd05dd2b32017c38cd2307115adc7ec6978
+      LAW_ORDINALS: "20,40,41,69,72,73,83,85,89,90"
+    steps:
+      - name: Admit ambient names before checkout
+        id: admission
+        shell: /usr/bin/python3.12 -I -S -B {0}
+        run: |
+          import os
+          import sys
+
+          # Keep this admission block identical to the helper's import gate.
+          FORBIDDEN_PREFIXES = (
+              "IMPLEMENTAUDIT_", "R0035_", "R0039_", "R36_", "SHELL_CUSTODY_",
+              "SHELL_OBSERVER_", "SHELL_BINDER_", "SHELL_CAPTURE_", "BASH_FUNC_",
+              "GIT_", "LD_", "DYLD_", "REPRO_", "C5_CASE_",
+          )
+          FORBIDDEN_NAMES = (
+              "PYTHON", "BASH_ENV", "ENV", "BASHOPTS", "SHELLOPTS", "CDPATH",
+              "BASH_XTRACEFD", "CODEX_SESSION_ID", "PLUGIN_ROOT", "PLUGIN_DATA",
+              "GCONV_PATH", "PAGER", "FIXTURE_CAPTURE_SENTINEL",
+              "COLOREDLOGS_AUTO_INSTALL", "CODEX_THREAD_ID",
+          )
+          PYTHON_SUPPRESSION = ("PYTHONDONTWRITEBYTECODE", "PYTHONNOUSERSITE")
+
+
+          def _admit_environment():
+              refused = sorted(
+                  name for name, value in os.environ.items()
+                  if name in FORBIDDEN_NAMES or name.startswith(FORBIDDEN_PREFIXES)
+                  or (name.startswith("PYTHON")
+                      and (name not in PYTHON_SUPPRESSION or value != "1"))
+              )
+              if refused:
+                  print("qualify-law-source: refused ambient names: " + ", ".join(refused),
+                        file=sys.stderr)
+                  raise SystemExit(2)
+
+
+          _admit_environment()
+          # END EARLY ADMISSION: no checkout, Bash, other import or allocation above.
+          with open(os.environ["GITHUB_OUTPUT"], "ab", buffering=0) as output:
+              pending = memoryview(b"admitted=true\n")
+              while pending:
+                  count = output.write(pending)
+                  if type(count) is not int or not 0 < count <= len(pending):
+                      raise RuntimeError("platform admission output write did not advance")
+                  pending = pending[count:]
+              output.flush()
+
+      - name: Check out the exact same-repository PR head
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Prepare fixed source prerequisites and owned evidence
+        id: preparation
+        shell: /usr/bin/python3.12 -I -S -B {0}
+        run: |
+          import os
+          os.execv("/usr/bin/python3.12", [
+              "/usr/bin/python3.12", "-I", "-S", "-B", "scripts/qualify-law-source.py", "prepare",
+              "--head", os.environ["LAW_EXPECTED_HEAD"],
+              "--registry-sha256", os.environ["LAW_REGISTRY_SHA256"],
+              "--ordinals", os.environ["LAW_ORDINALS"],
+          ])
+
+      - name: Observe the registry-derived original source wrappers
+        shell: /usr/bin/python3.12 -I -S -B {0}
+        env:
+          LAW_OWNED_ROOT: ${{ steps.preparation.outputs.root }}
+        run: |
+          import os
+          os.execv("/usr/bin/python3.12", [
+              "/usr/bin/python3.12", "-I", "-S", "-B", "scripts/qualify-law-source.py", "observe",
+              "--head", os.environ["LAW_EXPECTED_HEAD"],
+              "--registry-sha256", os.environ["LAW_REGISTRY_SHA256"],
+              "--ordinals", os.environ["LAW_ORDINALS"],
+              "--owned-root", os.environ["LAW_OWNED_ROOT"],
+          ])
+
+      - name: Observe retained job-owned bwrap policy
+        id: finalization
+        if: ${{ always() && steps.admission.outputs.admitted == 'true' && steps.preparation.outputs.owned == 'true' }}
+        shell: /usr/bin/python3.12 -I -S -B {0}
+        env:
+          LAW_OWNED_ROOT: ${{ steps.preparation.outputs.root }}
+        run: |
+          import os
+          os.execv("/usr/bin/python3.12", [
+              "/usr/bin/python3.12", "-I", "-S", "-B", "scripts/qualify-law-source.py", "finalize",
+              "--head", os.environ["LAW_EXPECTED_HEAD"],
+              "--registry-sha256", os.environ["LAW_REGISTRY_SHA256"],
+              "--ordinals", os.environ["LAW_ORDINALS"],
+              "--owned-root", os.environ["LAW_OWNED_ROOT"],
+          ])
+
+      - name: Retain admitted owned source evidence
+        if: ${{ always() && steps.admission.outputs.admitted == 'true' && steps.preparation.outputs.owned == 'true' && steps.finalization.outputs.upload_admitted == 'true' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: law-source-observations-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ steps.preparation.outputs.setup }}
+            ${{ steps.preparation.outputs.qualification }}
+          if-no-files-found: error

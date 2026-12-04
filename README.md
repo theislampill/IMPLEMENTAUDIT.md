@@ -640,6 +640,12 @@ it grants no publication, receiving, implementation or closure authority. The
 owns the detailed comparison, admission and cheap-path rules. These current-source
 changes do not alter the published release assets.
 
+### Draft source: material decisions and recovery
+
+[Draft PR328](https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/328) adds four instruction refinements: check whether useful feedback and a permitted response fit the decision window; distinguish tests and acceptance from evidence of intended use or outcomes; assess whole-flow effects and combined control costs; and verify recovery of the actual state and effects a change can affect. The relevant guidance also applies during direct execution. Small, reversible work with an adequate direct check keeps its ordinary path.
+
+These changes have been reviewed as source instructions, with separately scoped structural and constructed-case evidence. Installed-agent compliance and real operational outcomes have not been established. At the 4 December successor source checkpoint, PR #258 had merged and the LAW candidate had been rebased onto actual main under revision 6; complete composed qualification and integration remained due. The [detailed planning explanation (HTML source)](docs/portal/pages/planning-and-phases.html), [successor source checkpoint](docs/research/native-receiving/law-successor-20261204/SUCCESSOR-CHECKPOINT.md), [historical source receiving record](docs/research/native-receiving/law-current-20261203/CURRENT-RECEIVING.md) and [latest work-order status](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/295) explain the instructions, exact evidence subjects and remaining conditions. Affected installed evidence, final composed public receiving and separate family accepting decisions remain due.
+
 ## Greenfield / brownfield routing
 
 ImplementAudit classifies work before planning or mutation:

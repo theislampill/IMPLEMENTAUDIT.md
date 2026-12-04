@@ -1,0 +1,60 @@
+{
+  "state": "FINAL",
+  "report": "INDEPENDENT-RECEIVING-b82-v2.md",
+  "report_bytes": 126275,
+  "report_sha256": "2fc6e515221b21597484e51a2f1a5411ba932920af633ff3673a1d62691cb0d0",
+  "base_sha": "3d06020951fc567d7303c190d252c0659b83dc75",
+  "head_sha": "b82df51977a2b31f81e96a15e232b0ea82ae288e",
+  "tree": "d5762e0687b64e491de1d2c882e579cf1245a8ac",
+  "packet_name": "SOURCE-RECEIVING-PACKET-b82-v2.json",
+  "packet_sha256": "7e6cbde754fbd70e0bd4cbbb94edbcfc2d7e9e3293303963b5771e1453c6bb92",
+  "base_ancestor": true,
+  "candidate_clean_unchanged_at_assembly": true,
+  "source_semantic_scope": "PL2 authoritative conditional runtime instruction, not PL6/PL7",
+  "cold_review_disposition": "BLOCKED",
+  "row_count": 106,
+  "row_original_sha256": "cf6e867f5d105cae1330d7972707cc363622004b7c1478301b86fe574a5c8872",
+  "row_transfer_basis": [
+    "postsource-transfer-verification-2c551.json",
+    "postsource-transfer-verification-b82.json"
+  ],
+  "all_independent_row_judgment_texts_preserved_verbatim": true,
+  "all_original_row_specific_semantic_challenges_preserved_verbatim": true,
+  "law_s_directions": 51,
+  "law_s_judgments_sha256": "35350e1157641bbb38e30c14e9b6639fc5abbe52a1f1051f4ef918fddfec8ca1",
+  "later_supplemental_author_inputs": [
+    {
+      "artifact": "package-capacity-diagnosis/report.md",
+      "sha256": "ca9bcb0f83c87713d9fa6b3456572b8eb080c94ec1e3a3bb94c0c3633bc07652"
+    },
+    {
+      "artifact": "package-capacity-diagnosis/proposal.md",
+      "sha256": "d31e8cc874dc74c37474aee513256457c0219f39e374ac708dae180ec5fc1328"
+    }
+  ],
+  "later_owner_authority_manifest": {
+    "artifact": "revision6-owner-steering/manifest.json",
+    "sha256": "1058e7d7611fb013cfbba050086f3821f3141af2b94fc56c92095e60cfe5a228",
+    "captured_pr258_head": "b3aa7819b9ca189f5f575dd574341e7627417d7c",
+    "revision6_approval_sha256": "473e69644d4ff99d125c9569971c87cc8c90d0510a6991eed35ef00bf7e80b86",
+    "all_six_capture_files_verified": true,
+    "current_package_gate": "pending rebase onto main after PR #258 merges (revision 6)",
+    "no_package_shortening_or_new_budget_build_claim": true
+  },
+  "private_workspace_paths_in_public_report": false,
+  "no_product_tests_run_or_product_source_modified_by_reviewer": true,
+  "authority": "Evidence input only; no publication, acceptance, integration, lifecycle or closure authority.",
+  "wording_correction": {
+    "predecessor_report": "INDEPENDENT-RECEIVING-b82.md",
+    "predecessor_report_sha256": "81ea1b494bd96e6c08724c52310f6e83d4d10c3168d49d20fbaf4a78d260b9aa",
+    "predecessor_receipt": "INDEPENDENT-RECEIVING-b82-receipt.json",
+    "predecessor_receipt_sha256": "fedd0cedad403284f1ee19b6dd6e73bc72641ec137c1a944b0c3683a3f096f47",
+    "section": "3.4 Binding corrections preserved the oracle and negative controls",
+    "exact_removed_utf8": "historical revision references, ",
+    "removed_occurrences": 1,
+    "reason": "The complete 41-reference fixture census contains WORKTREE references, with no historical/non-current fixture pins. Avoid implying that such pins were present.",
+    "all_other_report_bytes_identical": true,
+    "prior_source_and_qualification_observations_retained_at_their_original_cutoff": true,
+    "new_semantic_review_test_build_or_source_change": false
+  }
+}

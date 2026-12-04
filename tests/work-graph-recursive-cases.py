@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Complete finite recursive inputs for three unchanged original commands."""
+import copy
 import hashlib
 import importlib.util
+import io
 import json
 import os
 from pathlib import Path
@@ -9,6 +11,8 @@ import select
 import shutil
 import signal
 import stat
+import tarfile
+import tempfile
 import unittest
 from unittest import mock
 
@@ -54,12 +58,15 @@ class CatalogCases(unittest.TestCase):
 
 class RecursiveFixture(shared.ProfileFixture):
     PROFILE = CAPABILITY
+    HISTORICAL_TERMINAL_FIXTURES = False
 
     def setUp(self):
         super().setUp()
         contract = self.A.contract_for(self.profile)["recursive"]
         for name in contract["roots"]:
-            if self.SOURCE_ADMISSION_ONLY and name == "docs/portal":
+            if self.HISTORICAL_TERMINAL_FIXTURES and name == "fixtures":
+                H.copy_original117_terminal_fixtures(self.source)
+            elif self.SOURCE_ADMISSION_ONLY and name == "docs/portal":
                 H.copy_bounded_historical_portal(self.source)
             elif (ROOT/name).exists():
                 shutil.copytree(ROOT/name,self.source/name,dirs_exist_ok=True)
@@ -211,6 +218,9 @@ class IssuesAdmission(AdmissionMixin,RecursiveFixture,unittest.TestCase):
 
 class TerminalAdmission(AdmissionMixin,RecursiveFixture,unittest.TestCase):
     PROFILE=TERMINAL
+    # Complete original117 fixtures plus the existing other operands/current
+    # engine: a constructed source-only positive, not a historical checkout.
+    HISTORICAL_TERMINAL_FIXTURES = True
 
     def test_required_literal_or_positive_operand_absence_refuses(self):
         for name in self.A.contract_for(self.profile)["programs"]:
@@ -400,6 +410,149 @@ class TerminalLive(LiveMixin,RecursiveLiveFixture,unittest.TestCase):
         self.assertEqual(set(probes),{"skills","docs/diagrams","docs/portal","fixtures","README.md","AGENTS.md"})
         self.assertTrue(all(row["kind"]=="MISSING" for row in probes.values()))
         self.assertEqual(session.dispatch_count,1)
+
+
+class TerminalFixtureConstructionCases(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.manifest, cls.body = H._terminal_fixture_artifacts()
+
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.destination = Path(temporary.name) / "source"
+        self.destination.mkdir()
+        (self.destination / "existing-operand").write_bytes(b"unchanged operand\n")
+
+    def reject_population(self, manifest, body):
+        # Reach semantic guards deliberately after the separately tested fixed
+        # envelopes. The real construction path still must write nothing.
+        with mock.patch.object(H, "_terminal_fixture_artifacts", return_value=(manifest, body)):
+            with self.assertRaisesRegex(ValueError, "historical terminal"):
+                H.copy_original117_terminal_fixtures(self.destination)
+        self.assertEqual([p.name for p in self.destination.iterdir()], ["existing-operand"])
+        self.assertEqual((self.destination / "existing-operand").read_bytes(), b"unchanged operand\n")
+
+    def archive_variant(self, kind):
+        with tarfile.open(fileobj=io.BytesIO(self.body), mode="r:") as original:
+            members = copy.deepcopy(original.getmembers())
+            contents = {member.name: original.extractfile(member).read()
+                        for member in members if member.isfile()}
+        file = next(member for member in members if member.isfile())
+        directory = next(member for member in members if member.isdir() and member.name != "fixtures")
+        if kind == "missing": members.remove(file)
+        elif kind == "extra":
+            added = copy.copy(file); added.name = "fixtures/unselected-member"; members.append(added)
+            contents[added.name] = contents[file.name]
+        elif kind == "duplicate": members.append(copy.copy(file))
+        elif kind == "file-mode": file.mode ^= 0o111
+        elif kind == "directory-mode": directory.mode = 0o700
+        elif kind == "file-size":
+            file.size += 1; contents[file.name] += b"X"
+        elif kind == "file-bytes":
+            contents[file.name] = bytes([contents[file.name][0] ^ 1]) + contents[file.name][1:]
+        elif kind in ("symlink", "hardlink", "fifo"):
+            file.type = {"symlink": tarfile.SYMTYPE, "hardlink": tarfile.LNKTYPE, "fifo": tarfile.FIFOTYPE}[kind]
+            file.size = 0
+            if kind != "fifo": file.linkname = "outside"
+        elif kind in ("traversal", "absolute", "backslash"):
+            old = file.name
+            file.name = {"traversal": "fixtures/../outside", "absolute": "/fixtures/outside",
+                         "backslash": "fixtures/dir\\outside"}[kind]
+            contents[file.name] = contents[old]
+        elif kind == "pax": file.pax_headers = {"comment": "unselected metadata"}
+        else: self.fail("unhandled archive mutation: " + kind)
+        output = io.BytesIO()
+        with tarfile.open(fileobj=output, mode="w", format=tarfile.PAX_FORMAT if kind == "pax" else tarfile.USTAR_FORMAT) as archive:
+            for member in members:
+                archive.addfile(member, io.BytesIO(contents[member.name]) if member.isfile() else None)
+        return output.getvalue()
+
+    def test_complete_retained_population_bytes_modes_and_git_blobs(self):
+        H.copy_original117_terminal_fixtures(self.destination)
+        actual_files = {}
+        actual_directories = []
+        for path in sorted((self.destination / "fixtures").rglob("*")):
+            self.assertFalse(path.is_symlink())
+            name = path.relative_to(self.destination).as_posix()
+            if path.is_dir():
+                actual_directories.append(name)
+                if os.name != "nt": self.assertEqual(stat.S_IMODE(path.stat().st_mode), 0o755)
+            else:
+                self.assertTrue(path.is_file()); self.assertEqual(path.stat().st_nlink, 1)
+                raw = path.read_bytes()
+                actual_files[name] = (len(raw), hashlib.sha256(raw).hexdigest(),
+                    hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest())
+        self.assertEqual(sorted(["fixtures", *actual_directories]), self.manifest["directories"])
+        self.assertEqual(actual_files, {row["path"]: (row["bytes"], row["sha256"], row["git_blob"])
+                                       for row in self.manifest["files"]})
+        if os.name != "nt":
+            for row in self.manifest["files"]:
+                self.assertEqual(stat.S_IMODE((self.destination / row["path"]).stat().st_mode), int(row["mode"], 8) & 0o777)
+        self.assertEqual((self.destination / "existing-operand").read_bytes(), b"unchanged operand\n")
+
+    def test_changed_fixed_artifact_refuses_before_writing(self):
+        for kind in ("manifest", "archive"):
+            with self.subTest(artifact=kind), tempfile.TemporaryDirectory() as temporary:
+                collection = Path(temporary)
+                for name in ("manifest", "archive"):
+                    specimen = H.ORIGINAL117_TERMINAL_FIXTURES[name]["specimen"]
+                    raw = (H.COLLECTION / specimen).read_bytes()
+                    if name == kind: raw = raw[:-1] + bytes([raw[-1] ^ 1])
+                    (collection / specimen).write_bytes(raw)
+                with mock.patch.object(H, "COLLECTION", collection):
+                    with self.assertRaisesRegex(ValueError, "historical terminal " + kind + " specimen changed"):
+                        H.copy_original117_terminal_fixtures(self.destination)
+                self.assertFalse((self.destination / "fixtures").exists())
+
+    def test_complete_archive_semantics_refuse_before_writing(self):
+        for kind in ("missing", "extra", "duplicate", "file-mode", "directory-mode", "file-size",
+                     "file-bytes", "symlink", "hardlink", "fifo", "traversal", "absolute", "backslash", "pax"):
+            with self.subTest(mutation=kind):
+                self.reject_population(self.manifest, self.archive_variant(kind))
+        with self.subTest(mutation="hidden-trailing-member"):
+            self.reject_population(self.manifest, self.body + b"unexpected member after end marker")
+
+    def test_complete_manifest_semantics_refuse_before_writing(self):
+        for kind in ("foreign-source", "foreign-tree", "missing-row", "duplicate-row", "missing-directory",
+                     "extra-directory", "traversal", "mode", "size", "sha256", "git-blob"):
+            manifest = copy.deepcopy(self.manifest)
+            if kind == "foreign-source": manifest["source_commit"] = "0" * 40
+            elif kind == "foreign-tree": manifest["fixtures_tree"] = "0" * 40
+            elif kind == "missing-row": manifest["files"].pop()
+            elif kind == "duplicate-row": manifest["files"][-1] = copy.deepcopy(manifest["files"][0])
+            elif kind == "missing-directory": manifest["directories"].pop()
+            elif kind == "extra-directory": manifest["directories"].append("fixtures/unselected-directory")
+            elif kind == "traversal": manifest["files"][0]["path"] = "fixtures/../outside"
+            elif kind == "mode": manifest["files"][0]["mode"] = "120000"
+            elif kind == "size": manifest["files"][0]["bytes"] = True
+            elif kind == "sha256": manifest["files"][0]["sha256"] = "0" * 64
+            elif kind == "git-blob": manifest["files"][0]["git_blob"] = "0" * 40
+            with self.subTest(mutation=kind): self.reject_population(manifest, self.body)
+
+    def test_nonfresh_destination_is_not_removed_or_repaired(self):
+        target = self.destination / "fixtures"
+        for kind in ("directory", "file", "symlink", "broken-symlink"):
+            with self.subTest(existing=kind):
+                if kind == "directory": target.mkdir(); (target / "existing").write_bytes(b"retain me")
+                elif kind == "file": target.write_bytes(b"retain me")
+                else: target.symlink_to(self.destination if kind == "symlink" else self.destination / "missing")
+                with self.assertRaisesRegex(ValueError, "fresh destination"):
+                    H.copy_original117_terminal_fixtures(self.destination)
+                if kind == "directory":
+                    self.assertEqual((target / "existing").read_bytes(), b"retain me"); shutil.rmtree(target)
+                else:
+                    if kind == "file": self.assertEqual(target.read_bytes(), b"retain me")
+                    else: self.assertTrue(target.is_symlink())
+                    target.unlink()
+
+    def test_only_terminal_admission_selects_the_complete_historical_tree(self):
+        self.assertIs(TerminalAdmission.HISTORICAL_TERMINAL_FIXTURES, True)
+        for fixture in (RecursiveFixture, RecursiveLiveFixture, CapabilityAdmission, IssuesAdmission,
+                        CapabilityLive, IssuesLive, TerminalLive):
+            with self.subTest(fixture=fixture.__name__):
+                self.assertIs(fixture.HISTORICAL_TERMINAL_FIXTURES, False)
+        self.assertIs(RecursiveLiveFixture.SOURCE_ADMISSION_ONLY, True)
 
 
 if __name__=="__main__":unittest.main()

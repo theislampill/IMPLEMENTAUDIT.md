@@ -1,0 +1,373 @@
+{
+  "schema": "law-current-public-receiving-v1",
+  "scope": "PL2 conditional source receiving and exact limited qualification observations; whole candidate remains BLOCKED pending due gates",
+  "engineering_subject": {
+    "commit": "b82df51977a2b31f81e96a15e232b0ea82ae288e",
+    "tree": "d5762e0687b64e491de1d2c882e579cf1245a8ac"
+  },
+  "public_files": {
+    "CAPABILITY-BINDING-ADDENDUM.md": {
+      "bytes": 4268,
+      "sha256": "f36e752521c73f2446dae4925331e30bcb85124acf88eaef955c9a22cc589305"
+    },
+    "CAPABILITY-PLAN-PACKET.json": {
+      "bytes": 2072,
+      "sha256": "808c55ec3a8db6cbbd811a59efc277ea4f6a039c95d34c7b2e4b94afb82aa972"
+    },
+    "CAPABILITY-PLAN.md": {
+      "bytes": 15637,
+      "sha256": "189bcb2586450345486ab54c948402373160e2c3238ae0aec96abe0fb39896e1"
+    },
+    "CONTINUATION.md": {
+      "bytes": 19660,
+      "sha256": "72038680e2c156ce88dd2c779fb27d922d03132043da5ae8c7af453f1082c50b"
+    },
+    "CURRENT-RECEIVING.md": {
+      "bytes": 28062,
+      "sha256": "d5dcb5cd48de92aaa004a6ed3c1ad3fd481f07c2effc46af80fcf881bca2dca8"
+    },
+    "INDEPENDENT-RECEIVING-RECEIPT.json": {
+      "bytes": 3261,
+      "sha256": "431bac347b62b3adcae3cac7dff1e7176bf492be342bc1a082b7d195ac06ab42"
+    },
+    "INDEPENDENT-RECEIVING.md": {
+      "bytes": 126275,
+      "sha256": "2fc6e515221b21597484e51a2f1a5411ba932920af633ff3673a1d62691cb0d0"
+    },
+    "MANIFEST.json": {
+      "bytes": 3061,
+      "sha256": "bf0cdd4e4270950e89e8fc6da789fb185f7d9d0fd48202369e5a971607554d8f"
+    },
+    "PACKET.json": {
+      "bytes": 3315,
+      "sha256": "1b6c5b5ed42d71b532ee687d72eae5b667f39466d355499a909687115afbb92f"
+    },
+    "PUBLICATION-SOURCE.json": {
+      "bytes": 2482,
+      "sha256": "2622f9219aff6a69bd2b7969ecb3ca7f84e37a7bcfcad2eea5371d3d49ef3ec8"
+    },
+    "QUALIFICATION-RECEIPTS.json": {
+      "bytes": 60233,
+      "sha256": "f11f5b76854e34c7559440e20ae618103a783125b43d1857388e6d5982e52560"
+    },
+    "README.md": {
+      "bytes": 5860,
+      "sha256": "6adf1e5d950a73dd16ce7b80f44d97b40ea50ef185563b421930a02e2aa18146"
+    },
+    "RECOVERY-WITNESS.md": {
+      "bytes": 1313,
+      "sha256": "a5aaef4c2d3d48faf26ff0f250102dc98a669c8dcae9a6033572692346caec18"
+    },
+    "REVISION6-RECEIPT.json": {
+      "bytes": 1783,
+      "sha256": "02822eac7be2152a9aec97b4643e07a1b1e30a4c78e6b69acd0acc9a19e70a85"
+    },
+    "agile-map.json": {
+      "bytes": 365758,
+      "sha256": "2284dc730879052d657062708dae0d23cb9874b173599cd2f87cb096b42a9623"
+    },
+    "independent-law-s-assessments.json": {
+      "bytes": 17151,
+      "sha256": "35350e1157641bbb38e30c14e9b6639fc5abbe52a1f1051f4ef918fddfec8ca1"
+    },
+    "independent-row-assessments.json": {
+      "bytes": 286325,
+      "sha256": "d3cd9b3a1ae1dc41d7f7cd64d28fc65c681c1cedb607bea4efc47f0a8c82eea3"
+    },
+    "law-s-applicability.json": {
+      "bytes": 16639,
+      "sha256": "c64fe74b8ec5e32a21d0052ec04e61b12f39a9cf43c96d492e27e4002d6df419"
+    },
+    "law-s-reading-receipt.json": {
+      "bytes": 98099,
+      "sha256": "4a38ec336fd9a7f453bf2dfdf034f1af77effa8366ae7ef76e54532982057c46"
+    },
+    "law-s-relationships.json": {
+      "bytes": 237912,
+      "sha256": "89a1b142b18f28a08458ba2d782e77b807e0590b87aa63840132b901a196825a"
+    },
+    "law-s-report.md": {
+      "bytes": 13900,
+      "sha256": "11b5c4912e435d517eb5bc0a33c7b994045bd1b2c3095b1448993a60ab1ce2ab"
+    },
+    "law-s-root-supplement.json": {
+      "bytes": 8945,
+      "sha256": "20ec1ce909f41b6edbed4044b5d275f9ff667140d1c617c5961bd1a87aaffd41"
+    },
+    "lean-map.json": {
+      "bytes": 885737,
+      "sha256": "4fbdffed2017527b6dd2589561b04cf7c298eabd72c61a888e314ceb53540b81"
+    },
+    "operative-rows.json": {
+      "bytes": 719935,
+      "sha256": "17c608f532dd1c4ba073cb51016fe8334c606a3142855a8536826e6823da4f68"
+    },
+    "recovery-discriminator-result.json": {
+      "bytes": 2357,
+      "sha256": "26d8dcb00731f925110b78a0a1fc7e9c226ae66b1940bfa027de7e3b1e46d2ea"
+    },
+    "recovery-discriminator.py": {
+      "bytes": 3739,
+      "sha256": "918fa3f7be2a2138e436cd8468ef777cbbe6873c4e59e4a753c843c0e79d6f2e"
+    },
+    "waterfall-map.json": {
+      "bytes": 864105,
+      "sha256": "284dc2a5387a8c7f1bc4f9862f2b0c0f12e5ca58a0af408d637245479272719c"
+    },
+    "project-durable-identities.py": {
+      "bytes": 8311,
+      "sha256": "9918838fd730c51c06683eb97c34facae5486c21fff8a8499907ec077c5d1125"
+    },
+    "CONTINUATION-CHECKPOINT.md": {
+      "bytes": 20839,
+      "sha256": "f315b4163c8e809f92415ad1f31c158c66498df41ca614bbf2c0bbf209dba6bc"
+    },
+    "QUALIFICATION-CHECKPOINT.json": {
+      "bytes": 31090,
+      "sha256": "ea792fe8364e4b8be841d6a3981917a30a48056b468d0628b38c03577e19fb16"
+    },
+    "CONTINUATION-CHECKPOINT-02.md": {
+      "bytes": 13378,
+      "sha256": "ad1e8c03ac95cc4b2c57d7876a993866c2ce289d6e1b0cb8651d259072ecfea1"
+    },
+    "QUALIFICATION-CHECKPOINT-02.json": {
+      "bytes": 16218,
+      "sha256": "ddaff4301d2ab861fc7d046a658677c12512012aa702244c2fa2647111032c5c"
+    }
+  },
+  "original_author_maps_and_manifest": "Initial author dispositions, MANIFEST.json and PACKET.json remain historical snapshots. operative-rows.json retains its exact b82 input identities. The later transformations in normalization bridge those preserved original map identities to the current public_files identities; old hashes are not claims that the projected files are byte-identical. All636 historical crosswalk cells and all106 current scientific predicates remain unchanged. No new qualification, native observation, independent acceptance, integration or closure follows.",
+  "normalization": [
+    {
+      "path": "docs/research/native-receiving/law-current-20261203/law-s-relationships.json",
+      "input_commit": "b82df51977a2b31f81e96a15e232b0ea82ae288e",
+      "input_sha256": "71cb4a77d49ad31fb6c3fee6f87a5dc2230d2ecabd526cabb0349a542efa7868",
+      "output_sha256": "89a1b142b18f28a08458ba2d782e77b807e0590b87aa63840132b901a196825a",
+      "replacements": 32,
+      "transformation": "Only fixed private handoff and executing-governor locator prefixes become retained-owner-evidence locators. No source assertion, context, guard, judgment or evidence hash changes. These locators are not files claimed to ship in this repository."
+    },
+    {
+      "path": "docs/research/native-receiving/law-current-20261203/law-s-reading-receipt.json",
+      "input_commit": "b82df51977a2b31f81e96a15e232b0ea82ae288e",
+      "input_sha256": "1cc60c579a013871794c8c2640bbc61a06d66595247b4c710707aebadb8f8d4f",
+      "output_sha256": "4a38ec336fd9a7f453bf2dfdf034f1af77effa8366ae7ef76e54532982057c46",
+      "replacements": 3,
+      "transformation": "Only fixed private handoff and executing-governor locator prefixes become retained-owner-evidence locators. No source assertion, context, guard, judgment or evidence hash changes. These locators are not files claimed to ship in this repository."
+    },
+    {
+      "path": "docs/research/native-receiving/law-current-20261203/lean-map.json",
+      "input_commit": "cf4929b1cd059e0697c43edde7d5b8525b56462b",
+      "input_tree": "d08a09e76ff340429a750256af039af760f3f975",
+      "input_sha256": "9776111378a4222e3660654a46e17774a3a6bbfcfb6f4e762a2d0b43525d4d92",
+      "output_sha256": "4fbdffed2017527b6dd2589561b04cf7c298eabd72c61a888e314ceb53540b81",
+      "replacements": 40,
+      "json_pointers": [
+        "/0/historical_source/historical_receipt/scope",
+        "/1/historical_source/historical_receipt/scope",
+        "/2/historical_source/historical_receipt/scope",
+        "/3/historical_source/historical_receipt/scope",
+        "/4/historical_source/historical_receipt/scope",
+        "/5/historical_source/historical_receipt/scope",
+        "/6/historical_source/historical_receipt/scope",
+        "/7/historical_source/historical_receipt/scope",
+        "/8/historical_source/historical_receipt/scope",
+        "/9/historical_source/historical_receipt/scope",
+        "/10/historical_source/historical_receipt/scope",
+        "/11/historical_source/historical_receipt/scope",
+        "/12/historical_source/historical_receipt/scope",
+        "/13/historical_source/historical_receipt/scope",
+        "/14/historical_source/historical_receipt/scope",
+        "/15/historical_source/historical_receipt/scope",
+        "/16/historical_source/historical_receipt/scope",
+        "/17/historical_source/historical_receipt/scope",
+        "/18/historical_source/historical_receipt/scope",
+        "/19/historical_source/historical_receipt/scope",
+        "/20/historical_source/historical_receipt/scope",
+        "/21/historical_source/historical_receipt/scope",
+        "/22/historical_source/historical_receipt/scope",
+        "/23/historical_source/historical_receipt/scope",
+        "/24/historical_source/historical_receipt/scope",
+        "/25/historical_source/historical_receipt/scope",
+        "/26/historical_source/historical_receipt/scope",
+        "/27/historical_source/historical_receipt/scope",
+        "/28/historical_source/historical_receipt/scope",
+        "/29/historical_source/historical_receipt/scope",
+        "/30/historical_source/historical_receipt/scope",
+        "/31/historical_source/historical_receipt/scope",
+        "/32/historical_source/historical_receipt/scope",
+        "/33/historical_source/historical_receipt/scope",
+        "/34/historical_source/historical_receipt/scope",
+        "/35/historical_source/historical_receipt/scope",
+        "/36/historical_source/historical_receipt/scope",
+        "/37/historical_source/historical_receipt/scope",
+        "/38/historical_source/historical_receipt/scope",
+        "/39/historical_source/historical_receipt/scope"
+      ],
+      "row_ids": [
+        "EL-001",
+        "EL-002",
+        "EL-003",
+        "EL-004",
+        "EL-005",
+        "EL-006",
+        "EL-007",
+        "EL-008",
+        "EL-009",
+        "EL-010",
+        "EL-011",
+        "EL-012",
+        "EL-013",
+        "EL-014",
+        "EL-015",
+        "EL-016",
+        "EL-017",
+        "EL-018",
+        "EL-019",
+        "EL-020",
+        "EL-021",
+        "EL-022",
+        "EL-023",
+        "EL-024",
+        "EL-025",
+        "EL-026",
+        "EL-027",
+        "EL-028",
+        "EL-029",
+        "EL-030",
+        "EL-031",
+        "EL-032",
+        "EL-033",
+        "EL-034",
+        "EL-035",
+        "EL-036",
+        "EL-037",
+        "EL-038",
+        "EL-039",
+        "EL-040"
+      ],
+      "transformation": "Prefix each existing historical receipt-scope summary with 'Historical receipt scope: '. Its complete prior wording, captured receipt identity and historical scope remain intact. No current statement is reclassified as historical.",
+      "preservation": "Reversing only these40 prefixes restores the complete input JSON. All six historical crosswalk columns, current predicates, scientific sources, owner/consumer routes, controls, gates and qualifications are unchanged."
+    },
+    {
+      "path": "docs/research/native-receiving/law-current-20261203/waterfall-map.json",
+      "input_commit": "cf4929b1cd059e0697c43edde7d5b8525b56462b",
+      "input_tree": "d08a09e76ff340429a750256af039af760f3f975",
+      "input_sha256": "e2cc7757873f131bd9db64139a0068dc6e4cd15085354ea3716c5e8b3dd662a2",
+      "output_sha256": "284dc2a5387a8c7f1bc4f9862f2b0c0f12e5ca58a0af408d637245479272719c",
+      "replacements": 1,
+      "json_pointers": [
+        "/32/discriminator/cheap_control"
+      ],
+      "row_ids": [
+        "EW-P033"
+      ],
+      "transformation": "Use the canonical R0022 identity in the current cheap-control sentence. The superseded bare legacy alias is removed; the live-pressure condition and direct harmless-edit control remain verbatim.",
+      "preservation": "Reversing only this identity spelling restores the complete input JSON. All six historical crosswalk columns, current predicates, scientific sources, owner/consumer routes, other controls, gates and qualifications are unchanged."
+    }
+  ],
+  "root_export_provenance": {
+    "scope": "prepared repo-only public projection; not yet copied, committed, published or independently received",
+    "source_subject": "b82df51977a2b31f81e96a15e232b0ea82ae288e",
+    "projections": [
+      {
+        "output": "operative-rows.json",
+        "sha256": "17c608f532dd1c4ba073cb51016fe8334c606a3142855a8536826e6823da4f68",
+        "bytes": 719935
+      },
+      {
+        "output": "independent-row-assessments.json",
+        "sha256": "d3cd9b3a1ae1dc41d7f7cd64d28fc65c681c1cedb607bea4efc47f0a8c82eea3",
+        "bytes": 286325
+      }
+    ],
+    "core_operative_rows_equal_after_locator_normalization": true,
+    "all_current_source_and_anchor_catalogues_equal_after_locator_normalization": true,
+    "all106_retained_route_names_resolve_in_embedded_catalog": true,
+    "non_source_additions": "provenance+embeddedoriginalroutecatalogue only"
+  },
+  "review_public_alias": {
+    "original_name": "INDEPENDENT-RECEIVING-b82-v2.md",
+    "public_name": "INDEPENDENT-RECEIVING.md",
+    "sha256": "2fc6e515221b21597484e51a2f1a5411ba932920af633ff3673a1d62691cb0d0",
+    "bytes_identical": true
+  },
+  "readme_history": "The complete b82 README is retained verbatim as a historical suffix.",
+  "self_identity": "This manifest excludes its own hash. The exact publication tree and external independent publication packet bind it.",
+  "package_gate": "pending rebase onto main after PR #258 merges (revision 6)",
+  "public_source_boundaries": "The current checkpoint additionally reuses exactly tests/sidecars.test.sh from protected PR327, changing repository-only fixture allocation and cleanup. This evidence directory also adds the dated checkpoint and qualification record and refreshes this manifest. No packaged runtime text, checker, registry, budget, bootstrap, workflow or build implementation changes. Remote commit metadata and ancestry may differ while the prepared tree must match exactly. The preceding evidence-directory-only statement is retained below at its historical subject.",
+  "continuation_checkpoint_projection": {
+    "date": "2026-12-03",
+    "stage": "Provisional documentary repair and intermediate complete-obligation checkpoint; changed-subject identity wrapper still pending.",
+    "projection_manifest_before_checkpoint_documents_sha256": "d4b079722b356f1a88027305c6c91c8fc3e73305c018408a5b29b5322636f202",
+    "operation": "After the exact reviewed durable-identity projection, root added only the two named checkpoint documents to public_files and this assembly declaration. Historical source/receiving manifests retain their exact prior subjects.",
+    "files": [
+      "CONTINUATION-CHECKPOINT.md",
+      "QUALIFICATION-CHECKPOINT.json"
+    ],
+    "evidence_scope": "Four closed independent-wrapper windows precede the documentary repair:18 successful/4 failed wrappers; no whole canonical, native, protected integration, acceptance or closure credit."
+  },
+  "continuation_checkpoint_02": {
+    "report": "CONTINUATION-CHECKPOINT-02.md",
+    "qualification": "QUALIFICATION-CHECKPOINT-02.json",
+    "scope": "Partial current observations plus exact test-only owner reuse; changed test qualification still due; original source maps/receipts remain at their actual subjects.",
+    "test_owner_reuse": {
+      "path": "tests/sidecars.test.sh",
+      "owner_commit": "e9d7c155b3834c5a15070b5f9ad047c24f7f66ed",
+      "owner_blob": "caedc5d12ab1acb3a369074d39f68111ea32e35d",
+      "sha256": "91166963ae33452bf14254b2730bfb54bb76de1d3d27fcd98c4a31ac17a328f2",
+      "review_sha256": "7dc987d19931e050b570df78ede388a21f3b90d3a8787779400d3b478685fd08",
+      "root_admitted": true,
+      "exact_landing_verified": true,
+      "changed_subject_test_execution": "NOT_RUN_IN_THIS_CHECKPOINT",
+      "package_policy_or_runtime_change": false
+    }
+  },
+  "historical_public_source_boundaries": {
+    "applies_through_published_commit": "1311c2b29a959fa4f7560a962dc095ff9f2a379c",
+    "text": "Only this repository evidence directory changes after b82. No packaged text, fixture, checker, budget or workflow changes. Remote commit metadata may differ while the prepared tree must match exactly."
+  },
+  "public_projection_source_placement_reconstruction": {
+    "date": "2026-12-03",
+    "state": "Draft source-placement preparation; no final composed public receiving or deployment claim.",
+    "input_subject": {
+      "commit": "11ef0a8689de3c9747fe7f0a476f07a415461474",
+      "tree": "da058a172aa20bd6b90b37a6b9853ae8727fc48a",
+      "parent": "1311c2b29a959fa4f7560a962dc095ff9f2a379c",
+      "relationship": "Recovered local checkpoint 02 publication object; no remote publication observation follows from its local identity."
+    },
+    "input_manifest_sha256": "b72b1e0251284793f72ca2340525e31ab803c6280547927e46003ea5c835a19c",
+    "operation": "Change only the leading evidence README navigation paragraph, add a dated forward notice below the CURRENT-RECEIVING title, and refresh these two public_files entries. Co-place the draft explanation in the existing root README and planning page. Preserve all earlier manifest values and historical evidence.",
+    "evidence_document_relations": [
+      {
+        "path": "docs/research/native-receiving/law-current-20261203/README.md",
+        "input": {
+          "bytes": 5631,
+          "sha256": "0467802cc624f8343a0b85da81f7325280eb66085acb09e85d41b653fce42bf0"
+        },
+        "output": {
+          "bytes": 5860,
+          "sha256": "6adf1e5d950a73dd16ce7b80f44d97b40ea50ef185563b421930a02e2aa18146"
+        },
+        "preservation": "Replace only the leading navigation paragraph; the complete remaining file, including the preserved initial authoring view, is byte-identical."
+      },
+      {
+        "path": "docs/research/native-receiving/law-current-20261203/CURRENT-RECEIVING.md",
+        "input": {
+          "bytes": 27423,
+          "sha256": "8403aba955501b3acd6d3f3fc984f099c0fc7adf26db2d8596092df9393fc330"
+        },
+        "output": {
+          "bytes": 28062,
+          "sha256": "d5dcb5cd48de92aaa004a6ed3c1ad3fd481f07c2effc46af80fcf881bca2dca8"
+        },
+        "preservation": "Remove only the dated forward notice to restore every byte of the original receiving report."
+      }
+    ],
+    "co_placed_source_paths": [
+      "README.md",
+      "docs/portal/pages/planning-and-phases.html"
+    ],
+    "historical_boundary_relationship": "The unchanged public_source_boundaries and historical_public_source_boundaries fields retain their checkpoint 02 and earlier subjects. This later five-path documentation placement additionally changes the two existing public explanation owners; it changes no runtime, fixture, checker, budget, bootstrap, workflow, generator, portal navigation or site configuration.",
+    "scope_limit": "Prior scientific/source judgments and qualification observations retain their original subjects. This source placement supplies no whole-candidate qualification, installed observation, deployed-route correctness, final public acceptance, family acceptance or closure. Final public receiving follows the actual composition and the entitled publication actor's actual effect.",
+    "time_zone": "America/New_York"
+  }
+}

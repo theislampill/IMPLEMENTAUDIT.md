@@ -148,10 +148,22 @@ Ordinary prose stays cheap (public/release: R001D in `audit-playbook.md`).
 **Rule P4-3 — Brownfield safety-net before risky mutation.**
 Before any risky brownfield mutation — schema migration, public API change,
 deletion of actively-used code, filesystem restructuring — a characterization
-phase must run first. The characterization phase captures: current behavior
-snapshot, coverage baseline, known-failing test catalog, and rollback proof
-(`git stash pop` or `git checkout HEAD -- <paths>` tested dry). Only after that
-baseline is recorded may the mutation phase proceed.
+phase must run first. Capture current behavior, coverage, known failures and
+recovery evidence for the actual affected state and effects. Tested file
+restoration can suffice for a genuinely file-only reversible change; clean Git
+or a successful rollback command does not prove data or service restoration.
+For persistent state or external effects, name the baseline, required recovery
+result, relevant dependencies/concurrent changes, usable resources and access,
+responsible actor, authority and required response time. Use applicable current
+evidence or a representative isolated rehearsal to verify the needed data,
+function and timing; retain its limits and any unrecovered or irreversible
+effects. A stop or smaller isolated exposure can protect its own bounded scope
+without reversing prior effects. If full reversal is unavailable, assess an
+adequate authorized containment, compensation or roll-forward path and its
+residuals. Hold or redesign the affected mutation if no adequate permitted path
+is established. Proceed only after its baseline, response and residual decision
+are received by the entitled actor; do not add a rehearsal where existing
+evidence or direct file restoration already covers the actual consequence.
 
 **Rule P4-4 — Package and release phases must be separate.**
 Phases that *build* artifacts (compile, zip, sign) must not be merged with
@@ -336,6 +348,78 @@ classification, four baseline/candidate verdicts, discovery/migration, residual
 coupling, rollback/reclassification. Derive—not assert with bare Booleans—
 activation, authority, retention, and equivalence. Add no universal ledger,
 test-path trigger, model call, helper, marker, or parallel lifecycle.
+
+### Conditional evidence distinctions
+
+For trade-offs, resource or solver decisions and linked evidence transfer,
+read the applicable rules in `planning-depth.md`. For receiving reviewer/team
+evidence, read `child-agents.md`'s independence and shared-state rules even
+without dispatch. These conditional reads preserve each owner's triggers and
+cheap paths; they require no planner stages, study or worksheet.
+
+When empirical evidence governs a decision, fix property/estimand, scope,
+consumer, target population, consequential error and an independently
+justified threshold before measuring; demonstrate discrimination at that
+boundary. Separate systematic bias from precision, within-condition
+repeatability from changed-condition reproducibility, and both from validity;
+state the factors actually varied. For judgement-based measures, match the
+design to use and inspect disagreement by case/decision boundary, not just
+aggregate agreement; unresolved decision-changing disagreement blocks the
+dependent claim. References must cover the claimed range/context and resist
+shared defects and optimisation. Recalibration requires independent evidence,
+an old/new bridge and reconsideration of materially affected prior
+conclusions.
+
+Account for attempted, missing, censored, excluded and selected units;
+preserve selection reasons and bound inference when the missingness mechanism
+is unknown. Exhaustive enumeration replaces sampling only for the closed
+population checked. Carry uncertainty far enough to discriminate the action; a
+conservative bound may suffice. Control limits detect process change;
+requirements/tolerances govern conformance, with justified guard bands or
+decision rules for uncertain results. Report consequential effect magnitude
+and uncertainty; empirical equivalence or noninferiority needs a justified
+margin fixed independently of observed results. A non-significant difference
+is not equivalence.
+
+Choose experiment structure only to remove live ambiguity: randomise when it
+reduces causal ambiguity and preserve actual assignment; block pre-outcome
+nuisance factors without hiding interactions; vary interacting factors
+together. Treat response surfaces as local provisional maps; confirm the
+selected point and relevant neighbourhood. Retain the opportunity set of
+variants, metrics, subgroups, prompts and repeated looks; separate exploration
+from confirmation and preserve valid stopping/error assumptions. Adaptive
+reuse cannot manufacture fresh confidence. Complex rare-event or multivariate
+monitoring needs added discrimination over a cheap baseline, interpretable
+response and recalibration. Separate mean, variation, tails, temporal
+reliability and robustness claims. Bound transport to tested contexts;
+held-outs do not establish deployment validity or universal robustness.
+
+For stochastic simulation, separate input/model uncertainty, transients,
+dependence and independent replications; pair/common-random-number comparisons
+only where appropriate and stop at decision-sufficient precision. Replication
+cannot cure structural model error. AI-assisted formal checking binds only the
+exact statement, assumptions, abstraction, artefact and toolchain/version:
+translation, source/environment correspondence, runtime activation and
+stakeholder meaning remain separate. No proof or solver result grants
+acceptance authority. Direct exact predicates, small enumeration,
+deterministic mechanism checks and conservative bounds remain cheap
+alternatives; no empirical study is required merely because a method is named.
+
+For decision-relevant remote, derived or degraded state, retain as-of age,
+source/transformation lineage, uncertainty/calibration,
+missingness/degradation, and measured versus inferred versus claimed values;
+direct current local facts need no decoration. Fallible advice/actions expose
+task/state-specific limits and verification/abstention routes. Communicate
+material reliability or scope changes before restoring reliance, using
+representative recalibration evidence. Expose only decision-changing intent,
+evidence, constraints, uncertainty and future/counterfactual factors.
+Joint-system improvement claims need consequential outcomes, error classes,
+intervention quality, coordination/recovery timing and cost, with human-alone,
+automation-alone and joint baselines where relevant. Cognitive-construct
+claims need task/process evidence plus the least intrusive justified validated
+measure; preserve disagreement rather than averaging it away. Deterministic
+functions expose inputs, rule, result and failure; low-risk iteration may use
+observed task outcomes without a trust programme or comparative trial.
 
 ---
 

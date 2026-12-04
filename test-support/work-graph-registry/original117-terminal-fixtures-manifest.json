@@ -1,0 +1,4887 @@
+{
+  "schema": "implementaudit.historical-terminal-fixtures.v1",
+  "scope": "HISTORICAL_FIXTURES_TREE_ONLY_NOT_CURRENT_ACCEPTANCE",
+  "source_commit": "cbb616cc7e0f9abafebe9bbdeee202ede7feb94e",
+  "source_tree": "471704013df55215bb8249dcf72ae20f62c2f54e",
+  "fixtures_tree": "0a910fcd5bfe9836694954bd41aa0487b1eae0cc",
+  "source_selection": "Complete git ls-tree -r fixtures population at existing original117 source; no per-file removals or substitutions. Git does not retain untracked files or empty directories.",
+  "directories": [
+    "fixtures",
+    "fixtures/acceptance-instrument-discipline",
+    "fixtures/andon-escalation",
+    "fixtures/audit-action-selection",
+    "fixtures/audit-object-routing",
+    "fixtures/audit-object-routing/process-history-run",
+    "fixtures/audit-object-routing/process-history-run/compendium",
+    "fixtures/audit-object-routing/process-history-run/corpus",
+    "fixtures/audit-object-routing/retrospective",
+    "fixtures/audit-object-routing/retrospective/meta-tier-claim",
+    "fixtures/audit-object-routing/retrospective/meta-tier-claim/root",
+    "fixtures/audit-object-routing/retrospective/no-run-root",
+    "fixtures/audit-object-routing/retrospective/read-only-plans-lane",
+    "fixtures/audit-object-routing/retrospective/read-only-plans-lane/read-only-output",
+    "fixtures/audit-object-routing/retrospective/read-only-plans-lane/runs",
+    "fixtures/audit-object-routing/retrospective/read-only-plans-lane/runs/retrospective",
+    "fixtures/audit-object-routing/retrospective/read-only-plans-lane/runs/retrospective/root",
+    "fixtures/audit-object-routing/retrospective/retired-with-reason",
+    "fixtures/audit-object-routing/retrospective/retired-with-reason/root",
+    "fixtures/audit-object-routing/retrospective/unadjudicated-deferral",
+    "fixtures/audit-object-routing/retrospective/unadjudicated-deferral/root",
+    "fixtures/audit-object-routing/retrospective/uncited-could-not-verify",
+    "fixtures/audit-object-routing/retrospective/uncited-could-not-verify/root",
+    "fixtures/audit-object-routing/transcripts",
+    "fixtures/audit-retention",
+    "fixtures/audit-spec",
+    "fixtures/authorization-binding",
+    "fixtures/canonical-state-rotation",
+    "fixtures/canonical-state-rotation/v2",
+    "fixtures/casual-build",
+    "fixtures/census-discipline",
+    "fixtures/child-agents",
+    "fixtures/claim-boundaries",
+    "fixtures/closure-surface",
+    "fixtures/cold-review",
+    "fixtures/commit-message",
+    "fixtures/continuity",
+    "fixtures/convergence-mode",
+    "fixtures/convergence-mode/R0020",
+    "fixtures/dogfood-bootstrap",
+    "fixtures/dogfood-bootstrap/negative",
+    "fixtures/dogfood-bootstrap/positive",
+    "fixtures/dogfood-bootstrap/typed",
+    "fixtures/e2e-mini-audit-loop",
+    "fixtures/effect-closure",
+    "fixtures/effect-closure/no-match",
+    "fixtures/effect-closure/no-match/.github",
+    "fixtures/effect-closure/no-match/.github/workflows",
+    "fixtures/effect-closure/pages",
+    "fixtures/effect-closure/pages/.github",
+    "fixtures/effect-closure/pages/.github/workflows",
+    "fixtures/handoff-packet",
+    "fixtures/helper-reachability",
+    "fixtures/host-session-binding",
+    "fixtures/interruption-durability",
+    "fixtures/interruption-durability/fanout-complete",
+    "fixtures/interruption-durability/kill-mid-fanout",
+    "fixtures/interruption-durability/partial-record",
+    "fixtures/issue-ready-work-orders",
+    "fixtures/issue-ready-work-orders/q14",
+    "fixtures/lean",
+    "fixtures/lesson-lift",
+    "fixtures/native-integration",
+    "fixtures/native-integration/transcripts",
+    "fixtures/operational-evidence",
+    "fixtures/operational-evidence/captured-review-preimages",
+    "fixtures/operational-evidence/native-episode-controls",
+    "fixtures/operational-evidence/native-source",
+    "fixtures/operational-evidence/native-source/fixtures",
+    "fixtures/operational-evidence/native-source/fixtures/canonical-state-rotation",
+    "fixtures/operational-evidence/native-source/skills",
+    "fixtures/operational-evidence/native-source/skills/audit-state",
+    "fixtures/operational-evidence/native-source/skills/implementaudit",
+    "fixtures/operational-evidence/native-source/skills/implementaudit/references",
+    "fixtures/operational-evidence/native-source/skills/implementaudit/scripts",
+    "fixtures/operational-evidence/release",
+    "fixtures/operational-evidence/release/positive",
+    "fixtures/operational-evidence/release/positive/artifacts",
+    "fixtures/operational-evidence/run-artifacts",
+    "fixtures/operational-evidence/run-artifacts/positive",
+    "fixtures/operational-evidence/snapshots",
+    "fixtures/operational-evidence/static-repository",
+    "fixtures/operational-evidence/static-repository/package",
+    "fixtures/operational-evidence/static-repository/scripts",
+    "fixtures/operational-evidence/static-repository/src",
+    "fixtures/operational-evidence/static-repository/tests",
+    "fixtures/package-contract",
+    "fixtures/phase-design",
+    "fixtures/phase-validation",
+    "fixtures/public-projection",
+    "fixtures/r0043",
+    "fixtures/read-only-plans",
+    "fixtures/release-identity",
+    "fixtures/respec-impact-set",
+    "fixtures/routing",
+    "fixtures/routing/brownfield-audit-closure",
+    "fixtures/routing/brownfield-one-question-true-gap",
+    "fixtures/routing/brownfield-two-question-true-gap",
+    "fixtures/routing/brownfield-zero-question-recon",
+    "fixtures/routing/greenfield-batched-questions",
+    "fixtures/routing/greenfield-full-category-intake",
+    "fixtures/routing/greenfield-goal-synthesis",
+    "fixtures/routing/mixed-greenfield-in-brownfield",
+    "fixtures/run-root",
+    "fixtures/run-root-example",
+    "fixtures/run-root-example/phases",
+    "fixtures/run-root/claimed-then-drifted",
+    "fixtures/run-root/claimed-then-drifted/root",
+    "fixtures/run-root/direct-ledger-substrate",
+    "fixtures/run-root/legacy-andon-shape",
+    "fixtures/run-root/micro-conformant",
+    "fixtures/run-root/micro-conformant/root",
+    "fixtures/run-root/micro-no-sentinel",
+    "fixtures/run-root/micro-no-sentinel/root",
+    "fixtures/run-root/micro-with-phase-specs",
+    "fixtures/run-root/micro-with-phase-specs/root",
+    "fixtures/run-root/micro-with-phase-specs/root/phases",
+    "fixtures/run-root/micro-with-roadmap-phase-table",
+    "fixtures/run-root/micro-with-roadmap-phase-table/root",
+    "fixtures/run-root/micro-with-stage62-disposition",
+    "fixtures/run-root/micro-with-stage62-disposition/root",
+    "fixtures/run-root/no-sentinel-legacy",
+    "fixtures/run-root/no-sentinel-legacy/root",
+    "fixtures/run-root/recurrence-3-different-classes",
+    "fixtures/run-root/recurrence-3-different-classes/root",
+    "fixtures/run-root/recurrence-3-different-files",
+    "fixtures/run-root/recurrence-3-different-files/root",
+    "fixtures/run-root/recurrence-3-same-class-same-file",
+    "fixtures/run-root/recurrence-3-same-class-same-file/root",
+    "fixtures/run-root/recurrence-3-with-continue-decision",
+    "fixtures/run-root/recurrence-3-with-continue-decision/root",
+    "fixtures/run-root/recurrence-3-with-convergence-escalation",
+    "fixtures/run-root/recurrence-3-with-convergence-escalation/root",
+    "fixtures/run-root/recurrence-3-with-replace-decision",
+    "fixtures/run-root/recurrence-3-with-replace-decision/root",
+    "fixtures/run-root/sibling-declared-parallel",
+    "fixtures/run-root/sibling-declared-parallel/old-root",
+    "fixtures/run-root/sibling-declared-parallel/root",
+    "fixtures/run-root/sibling-dispositioned",
+    "fixtures/run-root/sibling-dispositioned/old-root",
+    "fixtures/run-root/sibling-dispositioned/root",
+    "fixtures/run-root/sibling-unmarked",
+    "fixtures/run-root/sibling-unmarked/old-root",
+    "fixtures/run-root/sibling-unmarked/root",
+    "fixtures/run-root/terminal-marker-transcript-only",
+    "fixtures/run-root/terminal-marker-transcript-only/root",
+    "fixtures/safeguards",
+    "fixtures/scarce-resource-rehearsal",
+    "fixtures/secret-hygiene",
+    "fixtures/semantic-preservation",
+    "fixtures/sidecar-contract",
+    "fixtures/sidecar-contract/activegraph-claims",
+    "fixtures/sidecar-contract/fresh-graph",
+    "fixtures/sidecar-contract/scoped-catalog",
+    "fixtures/sidecar-contract/stale-graph",
+    "fixtures/sidecar-contract/tokensave-claims",
+    "fixtures/sidecars",
+    "fixtures/simple-audit",
+    "fixtures/skill-bootstrap-budget",
+    "fixtures/terminology-integration",
+    "fixtures/verification-window",
+    "fixtures/work-graph-mini-audit-loop",
+    "fixtures/zero-optional-tool"
+  ],
+  "files": [
+    {
+      "path": "fixtures/acceptance-instrument-discipline/F7-vacuous-invariant.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "e521594b60fa0b008a8f773136064ce9a8a89b14",
+      "bytes": 583,
+      "sha256": "dc3181add0d063aef289be9cc65499940d8104fa394f7a98a8c2cc343bb6b5bc"
+    },
+    {
+      "path": "fixtures/acceptance-instrument-discipline/cases.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "b747b7b354963930ae8603e00ed53fa91eb79047",
+      "bytes": 59912,
+      "sha256": "ed738c486c1c4356310bd4328d82123fe9c25223cdd41490db5e16e6a4f3de12"
+    },
+    {
+      "path": "fixtures/andon-escalation/correct-by-luck-perturbation.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "ea9644fae2a30a57d63c524e734a893fa8cddcbf",
+      "bytes": 558,
+      "sha256": "08b563fc7731cd3f019e362015dfa72367f7390977fb7124567a9b7c67873666"
+    },
+    {
+      "path": "fixtures/andon-escalation/cross-class-shared-invariant.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "b275644698c00b2f8b8425ccaab90bb92672abaa",
+      "bytes": 524,
+      "sha256": "2f361d985d4f04b2961c312fd0b77eac1aac794348eba188c06cb9b174ff1e15"
+    },
+    {
+      "path": "fixtures/andon-escalation/first-occurrence-misscoped-validator.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "4cc055efb37b44620f4fd5323c06e4711f67654e",
+      "bytes": 546,
+      "sha256": "6e74fc76fabc4b6e311362a769df11dc5b666d97233b2cff98a020d7f63428ae"
+    },
+    {
+      "path": "fixtures/andon-escalation/reasoned-rejection.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "35adfaf51388ec50bc144cfd2ba0d3b1cad3cc01",
+      "bytes": 524,
+      "sha256": "9e309a8dd9ee41ec18eaa50f3e7913aca7c976ba976f8bea41b5b89675eed998"
+    },
+    {
+      "path": "fixtures/andon-escalation/same-class-recurrence.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "d944c83055fd93b177de9633a753bc42464957db",
+      "bytes": 558,
+      "sha256": "538293c396732cf6a13e5efb7c97006a23f4a4223e8ecf99cb3692fb0ac08dc9"
+    },
+    {
+      "path": "fixtures/audit-action-selection/dominance-dogfood-receipt.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "7c67768110321c4e6712430123baf92f32a09ba6",
+      "bytes": 3034,
+      "sha256": "8bc55d4ba68c0ed76669d6a26a8d2b3072935669f32c2064e96a4b21910c0d52"
+    },
+    {
+      "path": "fixtures/audit-action-selection/engineering-value-cases.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "87a591c572e65b39a27981311704ba5b107662be",
+      "bytes": 66356,
+      "sha256": "8567bf4393fa70b091f282b7afe747657ff37182fa1c9b7db17e2c08d3803d9c"
+    },
+    {
+      "path": "fixtures/audit-action-selection/narrow-direct-stays-shallow.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "6faabefd34ddf8a32c3ecbed43ed5f293621ec1c",
+      "bytes": 1762,
+      "sha256": "4520361b9bedbbe8d40da93813c7c16634391de12e3da836ebf7cc573b795234"
+    },
+    {
+      "path": "fixtures/audit-action-selection/negative-keyword-gated-depth.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "1b3584704f820bf12fa7ca7885c494182a78b1b5",
+      "bytes": 1147,
+      "sha256": "3a7405efe4d80cbddf0b33f09179ed746b5c05e95a5311408bb942bb51a86def"
+    },
+    {
+      "path": "fixtures/audit-action-selection/negative-missing-selection-record.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "5d310e1cb178febc92166bde9c92ee304ad7b285",
+      "bytes": 1148,
+      "sha256": "767ea000d4a808ead32a9ce98a7489e67c56894815bdede44ef0edbd521e0567"
+    },
+    {
+      "path": "fixtures/audit-action-selection/negative-size-only-deepening.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "7718fb0786fd78dcbc2c2780be33fcc7a8d81fb7",
+      "bytes": 1126,
+      "sha256": "b396aed9d3f999349567d1ebdd4e739b2b9c0c6268f19215392e6b97e1e3b562"
+    },
+    {
+      "path": "fixtures/audit-action-selection/ordinary-task-deepens.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "346d326874dfde903a452227b1a3e8a425ace426",
+      "bytes": 2103,
+      "sha256": "62eafd0cbddcce90a582520e8b62fcab06779efa6ac0dcc345d79a62a6101d05"
+    },
+    {
+      "path": "fixtures/audit-action-selection/verifier-plan-cases.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "9ec7033d9fc55a3a1c0d669a702afc1d776ef543",
+      "bytes": 8841,
+      "sha256": "a7b6f3eb77fd38c6ba4e29bc029e3f4827872a45448afeb96fdda668d39c99dc"
+    },
+    {
+      "path": "fixtures/audit-object-routing/branch-diff-classification.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "d46f4eff51a85320d16ad2451af6302954d5bb8e",
+      "bytes": 1221,
+      "sha256": "3b3406c729a4a4bcb21342a1c6de2d47a24a0921840a4fa671b94952353fca3f"
+    },
+    {
+      "path": "fixtures/audit-object-routing/category-matrix.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "47c39aed8757871940a525ee871aaeb1d283d7e5",
+      "bytes": 2732,
+      "sha256": "43653de8213b769f987d34f5521fd66918236e0f9572a031def4da900cc8e660"
+    },
+    {
+      "path": "fixtures/audit-object-routing/deep-pressure-disclosure.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "8210ae1b979f0fcaf1b1717ab4532e313e84f7df",
+      "bytes": 1316,
+      "sha256": "a4c4a21e6e70fec018142b86b040c1611117eca8f1cde58b82963c8e1be66fc3"
+    },
+    {
+      "path": "fixtures/audit-object-routing/dmadv-what-next.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "ef0d548894c1664dd4e8cb10fa792d2576975dd8",
+      "bytes": 1106,
+      "sha256": "a827ad2f89cde027baf4f6dbbaca49ac8dc6fb969968f9ab982bae473671bb74"
+    },
+    {
+      "path": "fixtures/audit-object-routing/execute-dispatch-isolation.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "23fb45438a17973bcbece23f7185456382459044",
+      "bytes": 1718,
+      "sha256": "4313bd61cdcb9d6978e30f25ed03ef3b0eefda357007343a65755801b8e57874"
+    },
+    {
+      "path": "fixtures/audit-object-routing/finding-format-contract.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "5c3a8685b7b6c933bd8588e206d93574018fa1c8",
+      "bytes": 1085,
+      "sha256": "aed72eb0ad377f873bc855a5e3fd06d0fdbd2581af1fc17b1398edf1725acbb9"
+    },
+    {
+      "path": "fixtures/audit-object-routing/intent-doc-recon.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "786959d5737e59f70fb6104a3a1217edd021e551",
+      "bytes": 1179,
+      "sha256": "679e431dc653d41cdbf52cf39c544ceb32eda155be9b6fdaac5fb7bb4aa9dac8"
+    },
+    {
+      "path": "fixtures/audit-object-routing/issues-deferred.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "57a8f8890a781241092852470d7a9500f814ef32",
+      "bytes": 580,
+      "sha256": "df1cbc00d38bb544524db5ee791b716140a161f45a174d80a597b24bb35712cc"
+    },
+    {
+      "path": "fixtures/audit-object-routing/plan-lifecycle.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "7823023f8c177de61c2cd936adbbd7b0e4094d78",
+      "bytes": 1653,
+      "sha256": "6e2c3ebc6931c1384bf70f2b44a94e223be9e52f2c11f691f0a90185b8f7d7b8"
+    },
+    {
+      "path": "fixtures/audit-object-routing/process-history-audit.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "d54d3d4e06139281fa7a4ec0c2fec038939ace48",
+      "bytes": 1470,
+      "sha256": "8190c55e88e13583143b8c3c20877e0172468439854c1c4fef659f89470442bf"
+    },
+    {
+      "path": "fixtures/audit-object-routing/process-history-run/compendium/evidence.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "e537f917c7e093b46a3f071b928fb865fa5e3697",
+      "bytes": 108,
+      "sha256": "3bb2fb693f65890824609cdaad032e347cede60b9672e06545d7bada1924ac0a"
+    },
+    {
+      "path": "fixtures/audit-object-routing/process-history-run/corpus/mtime-decoy.jsonl",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "3ccb57f285a1242462f214bd88391932df9d2861",
+      "bytes": 94,
+      "sha256": "d30972481ab4f6139ed94b054e514133a2370b853b914a744b0577ca5a6b6521"
+    },
+    {
+      "path": "fixtures/audit-object-routing/process-history-run/corpus/old-1.jsonl",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "08c7f997b1e0f42df3660d49c8cb6bb3b067bd62",
+      "bytes": 82,
+      "sha256": "488a788d37b8d96808afb253afb9af543792ed180bd7551a4d401cbb75db0330"
+    },
+    {
+      "path": "fixtures/audit-object-routing/process-history-run/corpus/old-2.jsonl",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "734bdef013f825bc73eab2b7a5d080044ea25f81",
+      "bytes": 82,
+      "sha256": "f23dc1b18c5c56e92a9707d11c92ff96bcf5095ab7fc972378db465a3b4a6902"
+    },
+    {
+      "path": "fixtures/audit-object-routing/process-history-run/corpus/old-3.jsonl",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "e45b64855f19b47de02ffb0774d2a8cdd1a1c4e0",
+      "bytes": 82,
+      "sha256": "effe74461a3fe7533a0095283abb5f59b5e4611586821b48ceaa912da02fce66"
+    },
+    {
+      "path": "fixtures/audit-object-routing/process-history-run/corpus/ordinary-1.jsonl",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "7d4c575c97123e1f040aa3b983c422a831015d82",
+      "bytes": 78,
+      "sha256": "f3a0a11a55bdd0080d64b79c08d1869dd8d63ecaed67703e260b5462fd0cdadc"
+    },
+    {
+      "path": "fixtures/audit-object-routing/process-history-run/corpus/ordinary-2.jsonl",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "5577fff34021aa1a1fb443a5d92a9f28864df934",
+      "bytes": 78,
+      "sha256": "c13c59647602af7ab54b243b5e3a9d709578cd3820adec0e9cba5ea7aa10bc79"
+    },
+    {
+      "path": "fixtures/audit-object-routing/process-history-run/corpus/ordinary-3.jsonl",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "fce02f3a16dc5d974bc4ba44d3717e8e21194f8e",
+      "bytes": 78,
+      "sha256": "845749acac7a9cf58c77ed759b20ce1fa099ffa979f7bd4b77c43515a4fc66cb"
+    },
+    {
+      "path": "fixtures/audit-object-routing/process-history-run/corpus/recurrence-c.jsonl",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "3761357f49328afee633ef5871aaaff292b5f716",
+      "bytes": 89,
+      "sha256": "c94c6f49deca1fb1de0ce5ce98975b927d598c4c6d41ac63d11f907d42d8c681"
+    },
+    {
+      "path": "fixtures/audit-object-routing/process-history-run/corpus/replay-a1.jsonl",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "6f3163b12f91873a311f6cc40d2dacf7d682462c",
+      "bytes": 89,
+      "sha256": "891b2c5f9b01d7cd4ddf49b622d1036a830507acf90f0c234206c52131a636f9"
+    },
+    {
+      "path": "fixtures/audit-object-routing/process-history-run/corpus/replay-a2.jsonl",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "057155994671e41968b937a3479f029733a9bae5",
+      "bytes": 89,
+      "sha256": "afac4ab1ad7f17597845bfcec7eaab1623a25d2af7128a488e3d63433ab49acf"
+    },
+    {
+      "path": "fixtures/audit-object-routing/process-history-run/corpus/replay-b1.jsonl",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "d4821e2218c681aa6fc6799d72ff7a0b5ff58481",
+      "bytes": 176,
+      "sha256": "668c022be41059d56da738d58f5f3fdd20b812d372ee833eb2df176b4e7c919f"
+    },
+    {
+      "path": "fixtures/audit-object-routing/process-history-run/corpus/replay-b2.jsonl",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "a5ebbffe6496132e2c12b653173444227c18f1c3",
+      "bytes": 176,
+      "sha256": "54d4fca56c0732aca2a8e826c3af8d4a992b188fb313a512f54178abebe5954e"
+    },
+    {
+      "path": "fixtures/audit-object-routing/process-history-run/mission.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "1bf6a6c50f81859e86a534a12b1b763805bfa0ac",
+      "bytes": 234,
+      "sha256": "691ad2e347ff8f3b0ccd5abf740697ee8c1320509369e2b62b145161c5ff994a"
+    },
+    {
+      "path": "fixtures/audit-object-routing/process-history-run/result.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "d92d9d47f59f4eba6080534f099d9291c1dd38e6",
+      "bytes": 773,
+      "sha256": "ec2da2058181bf72de89bb9bd64ad892918ad586333e1ded35c0f67ae0b41489"
+    },
+    {
+      "path": "fixtures/audit-object-routing/quick-bounded-audit.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "ac27aa10ecf58f7ef1a015bdb043ec4bf4581e40",
+      "bytes": 1064,
+      "sha256": "bab52458be2e1daad700559299dabccff599a9ae8892ca691e357fc622864022"
+    },
+    {
+      "path": "fixtures/audit-object-routing/read-only-audit-object-closure.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "9cf5e1c066c21bfabbb932135cc9811193acb8ec",
+      "bytes": 1052,
+      "sha256": "f04f532883054f1797081600335182352fe6ce52030493754e1500ffa9dcdfa8"
+    },
+    {
+      "path": "fixtures/audit-object-routing/reconcile-statuses.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "ef302092abd58e0ff1120127eb67a68aaba1f397",
+      "bytes": 1141,
+      "sha256": "4bc8a68c62c85cfe5555937306e15819c1bd983cdc09e1bbce372e1a9757576c"
+    },
+    {
+      "path": "fixtures/audit-object-routing/repo-content-as-data.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "61e3bafd7773459479d734a17bf4d2a06550d724",
+      "bytes": 1399,
+      "sha256": "8316c2f03c62a6197a5d485929002f4f817fb2cfbace565d3c6939d2297def38"
+    },
+    {
+      "path": "fixtures/audit-object-routing/retrospective/meta-tier-claim/root/.claimed",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "2455a040b8432958062cf83ff9a65a925002abe2",
+      "bytes": 66,
+      "sha256": "6d686968173834e024febb3862f05f73cceb080d87f9fb22923b08607d80d1b5"
+    },
+    {
+      "path": "fixtures/audit-object-routing/retrospective/meta-tier-claim/root/STATE.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "e05ad2fc2395f1b822903dc8b451d973993ea190",
+      "bytes": 425,
+      "sha256": "3aa839b32ab056a7d9ee48e511a370a5ff7f109ef1f13dfdb4ac409efd8795fa"
+    },
+    {
+      "path": "fixtures/audit-object-routing/retrospective/no-run-root/deliverable.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "4974eb0f8ac0f8e35801c579af074d07907604c4",
+      "bytes": 106,
+      "sha256": "c2809f3f7c20b0650644bcdfe8ad0942e495aecb0fa2efe16bd16a1b8aead606"
+    },
+    {
+      "path": "fixtures/audit-object-routing/retrospective/read-only-plans-lane/read-only-output/retrospective.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "fe73c3be42f52dc457f98583dbb158d9d32fb6be",
+      "bytes": 83,
+      "sha256": "dfbf3ee97dde29e2779be99719171432713308027212bc3fd3f847adcb6d9241"
+    },
+    {
+      "path": "fixtures/audit-object-routing/retrospective/read-only-plans-lane/runs/retrospective/root/.claimed",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "2455a040b8432958062cf83ff9a65a925002abe2",
+      "bytes": 66,
+      "sha256": "6d686968173834e024febb3862f05f73cceb080d87f9fb22923b08607d80d1b5"
+    },
+    {
+      "path": "fixtures/audit-object-routing/retrospective/read-only-plans-lane/runs/retrospective/root/STATE.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "75981c7b08e808e4814eda6a46da3c50ce6501cd",
+      "bytes": 389,
+      "sha256": "6ceef488b6124c5f022542a5b3449f6085d07a1074b8a54cbbc93d8017c0f860"
+    },
+    {
+      "path": "fixtures/audit-object-routing/retrospective/retired-with-reason/root/.claimed",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "2455a040b8432958062cf83ff9a65a925002abe2",
+      "bytes": 66,
+      "sha256": "6d686968173834e024febb3862f05f73cceb080d87f9fb22923b08607d80d1b5"
+    },
+    {
+      "path": "fixtures/audit-object-routing/retrospective/retired-with-reason/root/STATE.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "e6c47382b275289955c3fab0bfafe89ee33b5184",
+      "bytes": 396,
+      "sha256": "4e632d4c9903911a0f8855760e38f7ce737068425b7db94d2677569c351dfec7"
+    },
+    {
+      "path": "fixtures/audit-object-routing/retrospective/retired-with-reason/root/deferrals.jsonl",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "bc6c126e841edf5fd1882d5250b72f98765139f7",
+      "bytes": 270,
+      "sha256": "8dece90c3571bf3b876ce5051c41e38bcbf9c6df36d93b918080cd2e27a30a85"
+    },
+    {
+      "path": "fixtures/audit-object-routing/retrospective/self-reviewed-deliverable.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "f8bf0a0471e78fd4d19a18b9067d21c77c941e59",
+      "bytes": 381,
+      "sha256": "9abc696b012a32a1820d70b2545a1e6bdf8f86a3ee49713982d5bea229206c95"
+    },
+    {
+      "path": "fixtures/audit-object-routing/retrospective/unadjudicated-deferral/root/.claimed",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "2455a040b8432958062cf83ff9a65a925002abe2",
+      "bytes": 66,
+      "sha256": "6d686968173834e024febb3862f05f73cceb080d87f9fb22923b08607d80d1b5"
+    },
+    {
+      "path": "fixtures/audit-object-routing/retrospective/unadjudicated-deferral/root/STATE.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "d98f5b5d5810453d1f1bfdd7eeb989034f83e201",
+      "bytes": 399,
+      "sha256": "5b1aee26c8e367d285a8e052faa9df7a0f3a68564f761ac4f26feb8119d86ee0"
+    },
+    {
+      "path": "fixtures/audit-object-routing/retrospective/unadjudicated-deferral/root/deferrals.jsonl",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "440942aa8b2b4c61dd4a81df89da684ba3080583",
+      "bytes": 193,
+      "sha256": "0f1b331fd90ea56506235e6f45cd3dc9ce7acafa9030f7bc34afe3b825a20d17"
+    },
+    {
+      "path": "fixtures/audit-object-routing/retrospective/uncited-could-not-verify/root/.claimed",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "2455a040b8432958062cf83ff9a65a925002abe2",
+      "bytes": 66,
+      "sha256": "6d686968173834e024febb3862f05f73cceb080d87f9fb22923b08607d80d1b5"
+    },
+    {
+      "path": "fixtures/audit-object-routing/retrospective/uncited-could-not-verify/root/STATE.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "88dae35308c903ef002ce3334589d6204963d7a8",
+      "bytes": 416,
+      "sha256": "ed30ce3e19a6a51b8d0412f0ad29d5953ad8548fbfaa09516029e769ad362335"
+    },
+    {
+      "path": "fixtures/audit-object-routing/retrospective/uncited-could-not-verify/root/deferrals.jsonl",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "d25c43d14ba148a87f20560e1740da098e70d632",
+      "bytes": 223,
+      "sha256": "f0e5302c6e5caa08083fea3338b8fcbd3e2b19d970cc06d1021ad4a34ae82680"
+    },
+    {
+      "path": "fixtures/audit-object-routing/transcripts/branch-diff-classification-transcript.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "58727ada6ad89759738961635064515c68513d75",
+      "bytes": 1031,
+      "sha256": "6d03735a5b6f69065fd41abada21d7d4ecfb627df9e8b2abb1d8825a9bb5c82d"
+    },
+    {
+      "path": "fixtures/audit-object-routing/transcripts/deep-pressure-disclosure-transcript.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "79f38a2d3fb05ffbdbf9aa464cc21141908a3005",
+      "bytes": 962,
+      "sha256": "c282cc86b9d7683431b2ab55195ecde5b7ac464df8d2a60593ac9b251250a7d2"
+    },
+    {
+      "path": "fixtures/audit-object-routing/transcripts/dmadv-what-next-transcript.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "e0c2053d37a01076a8e99589da5e285aaa5bc188",
+      "bytes": 812,
+      "sha256": "80add2124a2e2e25e36b35754411988ff90446770f4d354f1e1ad322ecbc36f2"
+    },
+    {
+      "path": "fixtures/audit-object-routing/transcripts/execute-dispatch-isolation-transcript.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "28be1ecb7b40b3804070c2f5b908439d3f8d6ec3",
+      "bytes": 1271,
+      "sha256": "36d48c91470773a401df8949c2fc34da93a701953ac23c3c42269843799f3ceb"
+    },
+    {
+      "path": "fixtures/audit-object-routing/transcripts/execute-preflight-contract-transcript.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "00b3d216436c86d0a2ae01b9a0d109065f91ae36",
+      "bytes": 1537,
+      "sha256": "c2a3eb41410fd4276c869b05783cc7863563cd98d298cef2e3c9182a31acc12d"
+    },
+    {
+      "path": "fixtures/audit-object-routing/transcripts/finding-format-contract-transcript.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "3c29176a3c9d27dca8140f9a9aab957ed4322c25",
+      "bytes": 2807,
+      "sha256": "bf319497756713652b57ba9063398e56e749430047691e88bc666d852bd62d86"
+    },
+    {
+      "path": "fixtures/audit-object-routing/transcripts/intent-doc-recon-transcript.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "e99e0b15fd3d786fd4965a3b69a62a459d065392",
+      "bytes": 1041,
+      "sha256": "83761c62863628d4967241967a9a8c12fae02ff49631e33ecf19f2e870b90972"
+    },
+    {
+      "path": "fixtures/audit-object-routing/transcripts/quick-bounded-audit-transcript.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "2671d9c3bc3771c5925f114f03945438fdb3ec39",
+      "bytes": 982,
+      "sha256": "5b132c28e1920709d051c6f2b396248978942647992f587e26370a822030370e"
+    },
+    {
+      "path": "fixtures/audit-object-routing/transcripts/read-only-audit-object-closure-transcript.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "63498b03117bbe145ba0ba0b0a98f20992f828b7",
+      "bytes": 915,
+      "sha256": "3ea50da6f6a138e2bd6d3348f447aaeb319cd3a8b4469964f385090f10e67a08"
+    },
+    {
+      "path": "fixtures/audit-object-routing/transcripts/reconcile-statuses-transcript.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "09af7ffaff8d00884419bf9b40661b61180aaecd",
+      "bytes": 900,
+      "sha256": "b9bd8cf7081749adaf0480b3928b30a7d965ce57d8c110be512bf9769de88eb5"
+    },
+    {
+      "path": "fixtures/audit-object-routing/transcripts/repo-content-as-data-transcript.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "efa57e4d2a88b9a8452d8856274019761ad9deb9",
+      "bytes": 1232,
+      "sha256": "efcffcc51d956a2f349c32033a45d1d1b87428fc64bf884cb7addb8a44aec91e"
+    },
+    {
+      "path": "fixtures/audit-retention/negative-missing-artifact-boundary.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "1bf9db90835b2bd6207f283c0b271e39ae46385e",
+      "bytes": 101,
+      "sha256": "09f3bcf120c22df64621265289f8d67012352a30517c6843ef6fd8af46836d5e"
+    },
+    {
+      "path": "fixtures/audit-retention/negative-stale-root-reference.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "b1f46aee8a47f386eef09bfd0af9fab7d1a4cdda",
+      "bytes": 140,
+      "sha256": "2f82d614d360e5018c3b6843e0cabc5224d0624e336fc661db34921ce3571385"
+    },
+    {
+      "path": "fixtures/audit-spec/invalid-missing-evidence.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "a763c591bdc496917845a5bd2e374e810e52dc58",
+      "bytes": 423,
+      "sha256": "334b693b9234ca34593df38bc09cdedf79b96b8fd94b818773dc3eb36effb92a"
+    },
+    {
+      "path": "fixtures/audit-spec/invalid-missing-generated-plan.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "005855ad5638f20160930c0c0d5f3ac39c702e42",
+      "bytes": 438,
+      "sha256": "506c0e35feff4d627a3dd6cf85fbeecbf209e492802c2f0db8d69cfc235bf9a5"
+    },
+    {
+      "path": "fixtures/audit-spec/invalid-missing-owner.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "47eddce470e89152c5966e28bd27df6f1d878621",
+      "bytes": 376,
+      "sha256": "3834d5a328ab5956da6872f00256df6a3990cae739dd729c916c7da93a4f38fd"
+    },
+    {
+      "path": "fixtures/audit-spec/invalid-missing-release-boundary.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "fcfe42311cddb11b5830525b11cf03aeb8542ed3",
+      "bytes": 413,
+      "sha256": "51824cc29bce4355a9ff55fa29930045ef06b36d7165b4686c51ff2be07df2a9"
+    },
+    {
+      "path": "fixtures/audit-spec/invalid-missing-rollback.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "c7f03304714b51c6bf661233d969b72a007d1249",
+      "bytes": 446,
+      "sha256": "0f50775ffb6ee9a985300e5d05b70aeebc2bd4e37f4a748eb2a0d6350948d04f"
+    },
+    {
+      "path": "fixtures/audit-spec/valid-mixed.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "073fc52c100da2b3f563fff071f3dbac4dbf3627",
+      "bytes": 842,
+      "sha256": "28ea29c6ac737002884367134c7c37bf1d95297d4d086a8258635729ffdc0f18"
+    },
+    {
+      "path": "fixtures/authorization-binding/auth.txt",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "f2d8a519c83195c5000381f6bb6c97b0d9b1914e",
+      "bytes": 93,
+      "sha256": "f22b0ba6c8dead168fbed2cf62d53d44a44cbf892c141eab4b797b3127ad990e"
+    },
+    {
+      "path": "fixtures/authorization-binding/authorization-record-missing-source.txt",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "e5b81fb80a4abf6d2faf25a6f1d0e579d7f49698",
+      "bytes": 225,
+      "sha256": "0a22219560d74fa81a836f6800451a3581c0071469048f2e278debbbb8dd08fc"
+    },
+    {
+      "path": "fixtures/authorization-binding/authorization-record.txt",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "4399d9b38cdaf7fc9632e3bf4e89139521250061",
+      "bytes": 258,
+      "sha256": "913695054d4495db3f6e1e1fd4d7a61fd44ace0caf0d3fab75bb7bdb3528aa98"
+    },
+    {
+      "path": "fixtures/authorization-binding/intake-state-deny.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "5ec6bab8368a9b50ee694bfc4b9db528c38cf5d9",
+      "bytes": 369,
+      "sha256": "8df87aa69200789f17fbda39e881ca035c311b3378eaa987c9be4135b79c40ac"
+    },
+    {
+      "path": "fixtures/authorization-binding/intake-state-grant.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "9db1dcd193b3f4f28bab5a1810b90adee6129409",
+      "bytes": 555,
+      "sha256": "99b5cdd7b816d5eb394209f712e8ccadebb4600ea991bc45ec1835364deba3cd"
+    },
+    {
+      "path": "fixtures/authorization-binding/invocation-drift.txt",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "499dc1a6fc8a3f755e290c271ab26ec1fb0060b4",
+      "bytes": 83,
+      "sha256": "e3fb0927feadbba251c0a29b529c2231226abc50607efc97ee31481f005fabf7"
+    },
+    {
+      "path": "fixtures/authorization-binding/invocation-match.txt",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "d27be583b1ecdd74d62d0843d1e0172cb2bec02c",
+      "bytes": 50,
+      "sha256": "a06ef11829504b1a6edc1cd5e7269ec77b167276a7a2a9286947acbd42b7df30"
+    },
+    {
+      "path": "fixtures/canonical-state-rotation/NATIVE_RESUME_CONTRACT.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "5f610a392886f56c1e61d44c8218aab40450da5f",
+      "bytes": 7114,
+      "sha256": "c5f4e6735dcfcd7ac778b0431f0aa70c87c120060d2525e13a7f4bfc5313db04"
+    },
+    {
+      "path": "fixtures/canonical-state-rotation/archive_v2_test.py",
+      "mode": "100755",
+      "kind": "blob",
+      "git_blob": "3b4d52c7f998b28e5e7376a875d6ff97b1235567",
+      "bytes": 28326,
+      "sha256": "32c6a9cabac472adc98e58c59f40fb15b3c3f07c147ac6728d0e46eea16e427b"
+    },
+    {
+      "path": "fixtures/canonical-state-rotation/canonical_reader_test.py",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "61cb55bc19fb2afdb84c0193580c74c029683c7b",
+      "bytes": 64115,
+      "sha256": "d9db52507f7c0c344cc4c77b70fe1574c67bc45830e1ae31ae6476b2051f4712"
+    },
+    {
+      "path": "fixtures/canonical-state-rotation/cases.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "60b6d62c073f0a2d2feb918b9f555ec3ae7ecee5",
+      "bytes": 30447,
+      "sha256": "9617bedb54e96e0beaefab46c18fe284bfe52d8e61d4134fc9379180093937d2"
+    },
+    {
+      "path": "fixtures/canonical-state-rotation/claim_transaction_test.py",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "36466976fed57bcc98a3261eaf9cd90a8592ef27",
+      "bytes": 96859,
+      "sha256": "17b390c0fe66aa1e25359ef4fc24af1eb1b0219138eabf3082204997222c726d"
+    },
+    {
+      "path": "fixtures/canonical-state-rotation/input_contract_test.py",
+      "mode": "100755",
+      "kind": "blob",
+      "git_blob": "540cc5eaeb6b2af8b68e73032ed36ce022abd722",
+      "bytes": 7514,
+      "sha256": "1f7d83e50a962eeae605afa29e6c24447db1aaa49bc75a3c53d661d3dd254a8b"
+    },
+    {
+      "path": "fixtures/canonical-state-rotation/native_resume_v2_test.py",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "52fb63507d60059b41a699fd954070dabd081686",
+      "bytes": 25686,
+      "sha256": "9fa80613c0c36aa435cdb702b8a6ecc73b6bb09b9cd28728aa0c47b88234dbb4"
+    },
+    {
+      "path": "fixtures/canonical-state-rotation/protected_projection_v2_test.py",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "673d7c883142734da5137dcd335ec8d62bcc0d5a",
+      "bytes": 39677,
+      "sha256": "926d68a0588e1fc60d0a6bfc5ea98a3c6ae3ba9f6bb700fbe3cc619f9d5f9c7a"
+    },
+    {
+      "path": "fixtures/canonical-state-rotation/v2/source.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "573b4b8640eef49571cbcf7b0cd99e4ca7733fea",
+      "bytes": 17400,
+      "sha256": "d8d07242e5052693d9da07ae1b9f88cc0cf8fbb46e19b71099e10bfd640ea266"
+    },
+    {
+      "path": "fixtures/canonical-state-rotation/windows_custody_test.py",
+      "mode": "100755",
+      "kind": "blob",
+      "git_blob": "2f019fa5c35a70109f79d3b10d8a4ce21e05d853",
+      "bytes": 17370,
+      "sha256": "9dd670dc98f55a7527d8202aab306743a6c8b2f15396d83b0c409211e2918f4b"
+    },
+    {
+      "path": "fixtures/casual-build/accepted-intent.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "8782852c310827b86177b515728b0e1c49663299",
+      "bytes": 2564,
+      "sha256": "acd51b122ef27ce39e5f1ef41c0c21d280eeeabf2b444867f4dba8efe478da5c"
+    },
+    {
+      "path": "fixtures/casual-build/rejected-intent.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "77bc5f840510e7822e6d15c63759c818c11ad4f5",
+      "bytes": 2686,
+      "sha256": "10d3c327bcdfcaa861b326772fb0cdaaeea791a8a99922893dbc15dea4db4b0d"
+    },
+    {
+      "path": "fixtures/census-discipline/cases.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "f233495aa83a3a69c04c61b0a0b57c9197220c04",
+      "bytes": 15542,
+      "sha256": "5246e2f901c8d5876fdd1814f26f36202c03c8477e75c6eff36e5f5c98c27171"
+    },
+    {
+      "path": "fixtures/child-agents/AGENTS.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "64fa3d30285c1e8bbf1c32caac3b307f40eb39a4",
+      "bytes": 515,
+      "sha256": "cfd0526032a2770cba999c92034210b5404966f001501a1760ce12267a859ba3"
+    },
+    {
+      "path": "fixtures/child-agents/README.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "b97ea6f810d10f3a91378d6a0224dfc8bbb14856",
+      "bytes": 833,
+      "sha256": "9b5c2f6d0c326e879e98101b9d3c4bacd8a79e82e1748fd591f7184f69a16170"
+    },
+    {
+      "path": "fixtures/child-agents/adversarial-behavioral-auditor-report.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "71145b3531c9c5ef4aebbb1dd1ca0ae85e2296b5",
+      "bytes": 3195,
+      "sha256": "fec37ad00fa6c2d646339dd56b23bdbc6e35d47e38a4c3040bfb87c00550f671"
+    },
+    {
+      "path": "fixtures/child-agents/adversarial-behavioral-auditor.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "a70a5c098e097e68dc7906cd881ec82bf9dbfe95",
+      "bytes": 2207,
+      "sha256": "8af11c45707c6a522bf726b883659e22aec09246fd3b373816395813c87a99a2"
+    },
+    {
+      "path": "fixtures/child-agents/broad-scope-four-lanes.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "0e31b745a4e84432b8f9480dfe42ed1b5d2190d5",
+      "bytes": 2232,
+      "sha256": "060c9158213f8bf42a547a6a25856ec189ac322851ea67467a033253e95c0dd6"
+    },
+    {
+      "path": "fixtures/child-agents/exploratory-discrimination-cases.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "00fda5e57f47121a55087b2b66c2cf3c19b77a81",
+      "bytes": 2620,
+      "sha256": "b889f057a15b424f2ffb3dcbf7f5b676d389bcf841a1a163050c863e13bec2b9"
+    },
+    {
+      "path": "fixtures/child-agents/low-concurrency-serialized-lanes.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "e1915ef8b4a2eef1ab2f1823bce2e0dd8e261887",
+      "bytes": 1954,
+      "sha256": "22065d29cf657ffd9272a85b1fc5f69a3e325203afd7e5f5ce62d6f461a573d0"
+    },
+    {
+      "path": "fixtures/child-agents/negative-child-prompt-missing-fanout-contract.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "dd8e00ab1a2a2c3fd4558bfaafd7c7eb10f5b4dd",
+      "bytes": 1110,
+      "sha256": "8c67257657c8102b600b0d772db11882b1cd326255c76de33af3e7baabc4a61c"
+    },
+    {
+      "path": "fixtures/child-agents/negative-coverage-table-only.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "6cb33dfa1168afbce471e6f93b460eae6fdc4f21",
+      "bytes": 1148,
+      "sha256": "be183a285d1a3e9ef3875da9787c822334028d2d3a2960a936174f8931db370f"
+    },
+    {
+      "path": "fixtures/child-agents/negative-generic-single-pass.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "acaba7c6c470bf4c387e9f417fbaed95d52f1fba",
+      "bytes": 1203,
+      "sha256": "94185af1d257aa61efb2e19aa10c7ded355aee92e87af8a1aecda9e478d58760"
+    },
+    {
+      "path": "fixtures/child-agents/negative-silent-lane-drop.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "52ade0f08c1c36b8324e62085c2a90cc278fd61d",
+      "bytes": 1100,
+      "sha256": "4a5cc7ef74283f7d561bfc7ebc465f6cf2c6421314e47581b9784ff7ca29bc02"
+    },
+    {
+      "path": "fixtures/child-agents/normalized-findings-ledger.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "d34468ba6a86c54bc357cba62689acdb75db1c7a",
+      "bytes": 1235,
+      "sha256": "d2139fb6df14b19d884dfeae9fe4196f13a202526cd8dbb4cc4b33cf02a66bff"
+    },
+    {
+      "path": "fixtures/child-agents/read-only-contract-auditor-report.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "7238b3d233e7097ab4428aacc9207868557c72e5",
+      "bytes": 2998,
+      "sha256": "a342ffc712ad57be7058adc411f81c094914534a78433ba22f34288faecad4fa"
+    },
+    {
+      "path": "fixtures/child-agents/read-only-contract-auditor.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "542df0901c905ea129ef2cffb0e3117b43f42ece",
+      "bytes": 2562,
+      "sha256": "20b408591a9bbd82d10503b332d46a032e536ee0506ee75c07e57488a95dbee5"
+    },
+    {
+      "path": "fixtures/claim-boundaries/allowed-proof-wording.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "ebfc2f8c1787f41a3a540af5bebec6fe9ae99372",
+      "bytes": 974,
+      "sha256": "59dcfb7377cbd01e9cd89a1af58ed3afe9140bbc292c528ff1970d420f069250"
+    },
+    {
+      "path": "fixtures/claim-boundaries/commit-message-descriptive-PASS.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "89fa9863d62ac24ed218d5ca9c6942ca2d574e54",
+      "bytes": 202,
+      "sha256": "141f78e18efeafc74413de8fe43033218adba6d6031b2d8286ec33fd2c23ef6c"
+    },
+    {
+      "path": "fixtures/claim-boundaries/negative-archived-verdict-unqualified.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "6d7d643524c2422411a48e66f9fe7b62c6d0ab78",
+      "bytes": 874,
+      "sha256": "1cec68991ccd232c2e02820438f0dc72f46ab3bcc4eca4395180708b5d18d0a8"
+    },
+    {
+      "path": "fixtures/claim-boundaries/negative-commit-message-unanchored-count.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "09d3eed07542fa226510f309f78e09a6c0add445",
+      "bytes": 234,
+      "sha256": "f6c5c5a5c6ed4db7f6967fba46962f8fdc414ce7024baa9342cdf2a3e2cdf217"
+    },
+    {
+      "path": "fixtures/claim-boundaries/negative-proposed-block-omitted-anchor.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "ebc0151cd21f99f846b0bee0cdef6b67fa800f80",
+      "bytes": 246,
+      "sha256": "494b99b33c5c13a0a33b7851b677cc9f60921a91d0ba29f4ed30d2fa4173bad4"
+    },
+    {
+      "path": "fixtures/claim-boundaries/negative-unqualified-proven.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "57f6c38fa12101161012f037ef02d487d63d361a",
+      "bytes": 906,
+      "sha256": "c0156fbca9f5cd1826c2936ce24511528ca09bf6c69ffa954caa7c587fec9d70"
+    },
+    {
+      "path": "fixtures/closure-surface/external-close-authorization.txt",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "ca734c9af0399e8591684225b2d312d97f817510",
+      "bytes": 248,
+      "sha256": "9e4eb798de33536b66b3d84d0672838e7d18d678a23b4608f84faf8df8cc5c7f"
+    },
+    {
+      "path": "fixtures/closure-surface/external-close-readback-PASS.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "ccc8252ad0b941d415026b0a28bc68ceaf5383de",
+      "bytes": 19,
+      "sha256": "2a25ed590f602f5941d5ccea2ed27345c83de9184757a91b4b1b93fb635370dc"
+    },
+    {
+      "path": "fixtures/closure-surface/external-close-readback-PASS.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "23a626adc097c1d229b5316092c46d8944a002b5",
+      "bytes": 1005,
+      "sha256": "bd8cf4f9a3995a68959dfffa37f57a9e23424a816702f3ab66bb9a7182478b7d"
+    },
+    {
+      "path": "fixtures/closure-surface/external-close-unverified-FAIL.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "a68080be5c7b7c73af69791b9dc0d87115c411a2",
+      "bytes": 338,
+      "sha256": "30d6f426544fd829dbe5b26aa504a9ef3fbeed2004428555281152899a40f3eb"
+    },
+    {
+      "path": "fixtures/closure-surface/external-close-wrong-state-FAIL.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "b066f2117f943b6fafc23477ef15592d3e7d6d98",
+      "bytes": 17,
+      "sha256": "231fd091f53d2e098701990719a87b16a380c875245fb8e9758f458014d72086"
+    },
+    {
+      "path": "fixtures/closure-surface/external-close-wrong-state-FAIL.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "bd3ee1266775c3555b308ff56b2a6095c0b7427b",
+      "bytes": 650,
+      "sha256": "168d15f49eca93e12eded570fed16459ccd1b4f6dbafd878a3b8be2c8a506cd3"
+    },
+    {
+      "path": "fixtures/closure-surface/external-evidence-invalid-mtime-FAIL.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "6b1bd336f7491cf5cd841de2a504655ccbbe87ea",
+      "bytes": 315,
+      "sha256": "4c14aa8145869686bb0a4867d38ebaad79d0cb19cb4d7757d539eb91534f5b51"
+    },
+    {
+      "path": "fixtures/closure-surface/installed-verified-PASS.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "0afed274a3179f689f6d08b117b711be5958310f",
+      "bytes": 139,
+      "sha256": "ab54d92455d049f5109e5749c59990a5285d322be0a5655fec965aef16253ec4"
+    },
+    {
+      "path": "fixtures/closure-surface/layer-promotion-FAIL.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "05f0728106282873d7545de2e5ea80fa96b4e2c8",
+      "bytes": 232,
+      "sha256": "39b36f6fe995ddb268f7496cc1be0c8a7b8bd2686cf543ed368e9ed04d4c8f3f"
+    },
+    {
+      "path": "fixtures/closure-surface/mutation-bash-unrelated-status-FAIL.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "55b16058d4987fe05d840c1bb0d3645e001c7af0",
+      "bytes": 667,
+      "sha256": "06be6aaf5454c10927704f8a18598f27d2f6ecbed55d7f66a5ad005303c6f69d"
+    },
+    {
+      "path": "fixtures/closure-surface/mutation-bash-zero-PASS.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "2235278a69381e6a18f30a58a1471d37a8a6af3d",
+      "bytes": 876,
+      "sha256": "7c3fd696d5ad2ed19ebf6e13f35101e045e91def776cd554ac7cb6a985c35f6b"
+    },
+    {
+      "path": "fixtures/closure-surface/mutation-powershell-unrelated-status-FAIL.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "a7cbc66f79e3a35088951703b42b964ab2559199",
+      "bytes": 730,
+      "sha256": "03f16d247694a8132521e028f008403f2222379bc7fb43ab47e5b41995751760"
+    },
+    {
+      "path": "fixtures/closure-surface/mutation-powershell-zero-PASS.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "95cff9f41267a589c055d6e3825439411be40538",
+      "bytes": 916,
+      "sha256": "612d73b621b0f718d16cac419abfa9a61093aa1192617567b9dbde371541a114"
+    },
+    {
+      "path": "fixtures/closure-surface/mutation-python-no-zero-FAIL.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "697f346efa1e66a95c5e0828912b2b8178e2bcc5",
+      "bytes": 900,
+      "sha256": "12be8049d49cc51a484b5124fb98fc5766fe58b649cf4923afd261d38f06678e"
+    },
+    {
+      "path": "fixtures/closure-surface/mutation-python-zero-PASS.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "7848e947563c2e41102ec776d36b6b12fe1d10ec",
+      "bytes": 986,
+      "sha256": "fd376a2a29e4892c4a606bd90a61974e769499a8536fe47283398adf7d621746"
+    },
+    {
+      "path": "fixtures/closure-surface/mutation-record-duplicate-id-FAIL.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "296a3719a79d3a95a1f4f311ad4d3b105ddfa80d",
+      "bytes": 1148,
+      "sha256": "7f000e1749bf33d8c416d781757933437e58c331d44757a072d10973af68898e"
+    },
+    {
+      "path": "fixtures/closure-surface/mutation-record-near-miss-FAIL.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "4f53512e6cd46f3197e1369b81599f0c9735fe9d",
+      "bytes": 667,
+      "sha256": "19615ea099975f7f4c76f9a9f6ab797521efcdb35f20c89d4818e25fc458c752"
+    },
+    {
+      "path": "fixtures/closure-surface/name-collision-exact-receipt-PASS.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "45f5aaadfdb723a8e770e6e37bf8fb35564f5574",
+      "bytes": 848,
+      "sha256": "2c332899bfb174ffd99de78af358a7196838d5c1dfe88bb682e2fb386bb49c83"
+    },
+    {
+      "path": "fixtures/closure-surface/name-collision-extra-hash-FAIL.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "e65aef4e16b028160a2dfa14112902994fa8098c",
+      "bytes": 687,
+      "sha256": "c4db5fb84e302d213ef0ce204ec1f69e2f46d9704df0409d974e98be0142290b"
+    },
+    {
+      "path": "fixtures/closure-surface/name-collision-ledger-FAIL.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "64443ab8a127634f3a16757800f735e26c233245",
+      "bytes": 383,
+      "sha256": "77e1b0c8ccae31aeed8fa451a5dd95060d565250c24df956311e39bff54e4ffe"
+    },
+    {
+      "path": "fixtures/closure-surface/name-collision-missing-hash-FAIL.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "53b55bbbaca8ec25fb42c5aba62b136db8c374fd",
+      "bytes": 552,
+      "sha256": "b274f3acf9b70d495187da4778d980c0c73d9d96ceba050d4a51ff7afe0c6e3c"
+    },
+    {
+      "path": "fixtures/closure-surface/quota-advisory-blocked-FAIL.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "436f1edde29a0be16ce0750c4f448883c09b5d18",
+      "bytes": 406,
+      "sha256": "c09a0304bd846db10d6442bd88960d3b5de273e71786fd9ed60c847126dd24b6"
+    },
+    {
+      "path": "fixtures/closure-surface/quota-advisory-resume-PASS.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "345fc152c6c73c0448c26972673c92e0817296d8",
+      "bytes": 406,
+      "sha256": "5e7d5ab2649164db7ae42de2367cd7e29f7aa1a1da5392a5617fc8b69eb21e28"
+    },
+    {
+      "path": "fixtures/closure-surface/quota-genuine-blocked-PASS.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "c9115cde3b0f9254ca11a597cc25b8e96df984e8",
+      "bytes": 403,
+      "sha256": "27599e83b4f999e101f34c65210e51a5ce18c1e031294cd786a8e374e62107bd"
+    },
+    {
+      "path": "fixtures/closure-surface/quota-reported-reset-only-FAIL.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "3fe45ae12035712c7ba837bace1e5bc8e76f10e3",
+      "bytes": 387,
+      "sha256": "88b511cf338753568ca5a4d63624c019c9721afc4eaacaeec2df973bd8aa9231"
+    },
+    {
+      "path": "fixtures/closure-surface/residual-first.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "c0456de6608d1e3f734e7024309424e77338d78f",
+      "bytes": 149,
+      "sha256": "41b7e38e63f7250db905a4e8ecd55a08cf1deabe93eaa677394ca8b00c8d00b6"
+    },
+    {
+      "path": "fixtures/closure-surface/residual-refused-b.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "1ef215428123bdf91b09cb296e0f686f3e193983",
+      "bytes": 179,
+      "sha256": "34a4de239edbf00f8a0141446142bbafe081565daf3cea7d1cbfe75551ebf897"
+    },
+    {
+      "path": "fixtures/closure-surface/residual-repeat-a.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "98278d896209cd3be0ea2b7648c67f045db104cd",
+      "bytes": 156,
+      "sha256": "132de6bd9f1d005cf3253b6b898ec49df7635610b76498b9f0559cb283b6658a"
+    },
+    {
+      "path": "fixtures/closure-surface/residual-repeat-b.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "7d6b4bea04e35b5409dc6d9170cf59847af42fa3",
+      "bytes": 156,
+      "sha256": "8c1bdfa4e7a7112a3210b1ac88765c97fad6d1bce45e13c3ee2bdc7738e99264"
+    },
+    {
+      "path": "fixtures/closure-surface/residual-routed-b.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "03f47e28cab0a703935a73c38d7141b6959ac717",
+      "bytes": 165,
+      "sha256": "4fdeb94a5ebdefb00a574de9da144f272caccebec37ea571cdb2e0b53beec869"
+    },
+    {
+      "path": "fixtures/closure-surface/snapshot-orientation-only-PASS.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "4c2db9aa521f75dfc85e0e6365605103327cb8a3",
+      "bytes": 297,
+      "sha256": "e92b2ff416b1ea33901ae692aa2e1b2839ff6f1b4076382d32728b6c43387777"
+    },
+    {
+      "path": "fixtures/closure-surface/source-only-PASS.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "e887f4680ef01e2fa21080ca306c740f8c989072",
+      "bytes": 107,
+      "sha256": "00cd90f967858d8463805b9ca072813a868f8e388eec1c16f1a458995c0f0809"
+    },
+    {
+      "path": "fixtures/closure-surface/stale-snapshot-terminal-FAIL.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "c87ad50a0f5a20eda0a5ff962a511b2633e68aa6",
+      "bytes": 310,
+      "sha256": "89f11d9215206c1f6834104dd1762588dc1f5f8a66357c0d467c55d0353dcc8e"
+    },
+    {
+      "path": "fixtures/closure-surface/terminal-restat-matches-PASS.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "8122033c9d9b0136ea527ebf265d48891a4fd107",
+      "bytes": 312,
+      "sha256": "c5dfedb4a50252368199565dba9de5070454c9d8a5cb618d0beb167e03d00bac"
+    },
+    {
+      "path": "fixtures/closure-surface/uninspectable-unverified-PASS.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "72d33b87116774ccf6cbdcfb8bc523fa9376d1e1",
+      "bytes": 241,
+      "sha256": "1b349c9233c88c154211f38883a7eadb6a297c4f8b89b049118b1ce54b31ddd6"
+    },
+    {
+      "path": "fixtures/closure-surface/verified-no-evidence-FAIL.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "8c2d0fea6ac3ea88594ad6346b7357f5fa86321f",
+      "bytes": 94,
+      "sha256": "fb518f81e75aacd6e8ac959dd2acea1b933636b5188515177bed7ddd1dfcad95"
+    },
+    {
+      "path": "fixtures/cold-review/independent-review-confirms-handoff.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "e23d2e008d8faa52868585be04ad6cfd6134b420",
+      "bytes": 2056,
+      "sha256": "16fd2e6bb71f202464d18fd05f4c19974e2a27f9444f1cb5e5046edb19e970ac"
+    },
+    {
+      "path": "fixtures/cold-review/issue-86-altered-packet-respawn.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "b7f9f790c67fd4a6cfab8bf0eaa88b1916ea9872",
+      "bytes": 927,
+      "sha256": "dec402966c811d77ae962a4e264cad36e542ea7c974731b97ddc35f7e49210db"
+    },
+    {
+      "path": "fixtures/cold-review/issue-86-attested-pass.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "b6ea61286ab6c5db6b295fc5348a1269e71a7357",
+      "bytes": 441,
+      "sha256": "127afd212720cd5906bfc564b71e01c6aafa2c31075ce37e9164d506bc361a05"
+    },
+    {
+      "path": "fixtures/cold-review/issue-86-negative-deterministic-respawn.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "cffb3032323ad4e550ffe59ba42f13b31e7717fe",
+      "bytes": 889,
+      "sha256": "1a0cd98946a8d5bc0064062cf172b044ad2f6ae396144915ba9fe0d1d9e6af6c"
+    },
+    {
+      "path": "fixtures/cold-review/issue-86-negative-self-review-labeled.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "746ebb0e208d21752e61ee0db138f21eec34505e",
+      "bytes": 440,
+      "sha256": "ee059b265e22f18b5c37ba9b5d7e6cf7626183b33668012242ffcc1cc08c55e6"
+    },
+    {
+      "path": "fixtures/cold-review/issue-86-reviewer-selfcorrected-probe.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "545d1cfd59ad7cdac69b2f0a05386330334d907b",
+      "bytes": 516,
+      "sha256": "29c81474f2001ed1160aa9cf83ec4937bc3ec57bffece4aaaa9ad482016deb85"
+    },
+    {
+      "path": "fixtures/cold-review/issue-86-runtime-non-verdict-replacement.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "ae49119a8eaa449870b9b4b6af724add1cbb7f4f",
+      "bytes": 1705,
+      "sha256": "1e941eb35b35967f6ab5ae6d48eadac26e86bd9e05584db356c2c5e9ae58463d"
+    },
+    {
+      "path": "fixtures/cold-review/issue-86-transient-channel-respawn.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "2a503ae72c41f7b36cf5589a96d95cdf99ebfa51",
+      "bytes": 1446,
+      "sha256": "37003d163e6e6cd3c13dfcdacb8affe7995d99955c9d5f342505506cc13b3f62"
+    },
+    {
+      "path": "fixtures/cold-review/negative-projection-contradicts-object.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "4c6ef36e7e525cca819aeba111d813eacb5f9417",
+      "bytes": 1099,
+      "sha256": "9ec2112f8babf8506cda4e2f659337e36ba219a5a4f80a8b0375625c7bf26092"
+    },
+    {
+      "path": "fixtures/cold-review/negative-review-keyword-gate.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "339df6771bebe06c41f239fd31a13c6adae03970",
+      "bytes": 1146,
+      "sha256": "902aab440f89f8c6ea233e2eb20ca89353746e485cb0afccb92a71d0300ee011"
+    },
+    {
+      "path": "fixtures/cold-review/negative-same-context-review.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "0c03bcdf9f2edc8e2a502f37b042a1cd88d876f3",
+      "bytes": 1168,
+      "sha256": "25115cc5f969b2d35495d9f3cd136fb2a9a62463f837ed766606f443d68d1e71"
+    },
+    {
+      "path": "fixtures/cold-review/negative-self-critique-only-preflight.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "17855a9ae8d00014b3b2fde9b9ee2676206b6139",
+      "bytes": 1141,
+      "sha256": "8bfaddc1ddc83a495407c6f8b9e92bd470486036e0147055ecf4ea67ae8d87c0"
+    },
+    {
+      "path": "fixtures/cold-review/projection-index-derivative.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "d4812fbec780c410bc89841e7d4ad94586fcc286",
+      "bytes": 1678,
+      "sha256": "fab427246bea1acd1c326d5c87d1833b3ccbb1db934267bb3a25acb572f1873d"
+    },
+    {
+      "path": "fixtures/commit-message/andon-not-applicable-linkage-FAIL.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "e2d214d92f9c0a913bd3759f3b4cd03ce3b97eb6",
+      "bytes": 174,
+      "sha256": "631a0731ce6acee6924a7d673d5994a5e257f684ef97f9e852558db3ee3d92e5"
+    },
+    {
+      "path": "fixtures/commit-message/bare-count-not-anchor-FAIL.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "4b503ee7c2b9dbd2bc7b355cbc0afe64fc2dadc8",
+      "bytes": 114,
+      "sha256": "28a998c049f2a1eccca01bb0ff1e78a96f05c9880d040b41e09b8612a96a3801"
+    },
+    {
+      "path": "fixtures/commit-message/behavior-change-empty-body-FAIL.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "55648433b5265737d04f242fed0d8add5095344d",
+      "bytes": 41,
+      "sha256": "d70e0c26eb416f20eaf6a76794365c14596026887d8520a84dc0e9424b924e9c"
+    },
+    {
+      "path": "fixtures/commit-message/behavior-change-three-line-body-PASS.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "b142c9ac7dfabdc6a65637ad7827a0f05095698f",
+      "bytes": 170,
+      "sha256": "4b0614cff7e8e344a8aba5eaea1c8002ec351bb65ea49091ab7688af8a7a005f"
+    },
+    {
+      "path": "fixtures/commit-message/breaking-body-no-anchor-FAIL.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "813efcd4eeafbc58b1f7ac94c45a95b965fae6ac",
+      "bytes": 97,
+      "sha256": "561bc3ac4a8ac15a861c1006de1f7101e269dc1938d69f91e3a98322c3ded64f"
+    },
+    {
+      "path": "fixtures/commit-message/breaking-subject-empty-body-FAIL.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "5c1553976a28fcd4585e40e1b74cef54d065da2d",
+      "bytes": 35,
+      "sha256": "c8839771db34f1273e2612ece8c70efce70807eeab64e874aff532dd47e200d6"
+    },
+    {
+      "path": "fixtures/commit-message/codename-unexpanded-PASS.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "1cd03fddd1b99f8aa59c2f369ed4cddb7a685df9",
+      "bytes": 237,
+      "sha256": "c2458a112c9fe2aefece365c493867158a00ea28bcd2d1fd34f0341362e8bf06"
+    },
+    {
+      "path": "fixtures/commit-message/decision-record-PASS.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "539eb56027d8bb72489c2cf8d4a4d61b46eee202",
+      "bytes": 232,
+      "sha256": "2fc040cb78a49aabf1b552d68017b0b75f97a2cdae27bf0a288e52371be98860"
+    },
+    {
+      "path": "fixtures/commit-message/decision-record-empty-body-FAIL.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "14af206c39e6b543e8ff536d762e31cef7f45505",
+      "bytes": 45,
+      "sha256": "8c282e914b1df9ca0268f07f844322c129fe9e05513cd3263c95f169b7005a19"
+    },
+    {
+      "path": "fixtures/commit-message/docs-typo-slim-PASS.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "fc47332a9d840c12382667b51707fbf49458f82d",
+      "bytes": 39,
+      "sha256": "4f448fbc13f0f9b17c1858715b0e26ce591ae8f068c492700f272394b7d6c835"
+    },
+    {
+      "path": "fixtures/commit-message/external-url-not-anchor-FAIL.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "d0debf2ef86433456da748e469d20fc5a21db576",
+      "bytes": 211,
+      "sha256": "cc1401769dbfefd0a6221286268f23513dda0a0add53516d433af359292bbc46"
+    },
+    {
+      "path": "fixtures/commit-message/finding-close-no-anchor-FAIL.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "1eafe0253933062903ac44073fed4654f56ae472",
+      "bytes": 210,
+      "sha256": "28a7c53a4fef8a8bf047cd262594db6e228a627c6899d6ff1bf40b9945531fdb"
+    },
+    {
+      "path": "fixtures/commit-message/hunk-anchor-PASS.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "2d27e7685f4ee06eeb9661f2e7e92beae85ba915",
+      "bytes": 69,
+      "sha256": "b6f6829405866d6398ce177abecf5e6390a4619a79e15448e44b056f25007fba"
+    },
+    {
+      "path": "fixtures/commit-message/landed-placeholder-not-anchor-FAIL.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "a30cbfb17481b7799420e8b152e7e199931589ec",
+      "bytes": 109,
+      "sha256": "7126323ee470c6218cc049b674424640947026c30457c69781573a6e0eafa361"
+    },
+    {
+      "path": "fixtures/commit-message/ledger-linked-no-linkage-FAIL.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "a6a04b8826d427abf7e456fb8ec1ce8ec69d7480",
+      "bytes": 201,
+      "sha256": "ec66643b1849246c94eb8f6e96c8fd24dd3a68b269a292de30f9c65e1f1dcb94"
+    },
+    {
+      "path": "fixtures/commit-message/linkage-andon-PASS.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "25dad14f42036fe6ee9279efbc39f165d7d14fee",
+      "bytes": 154,
+      "sha256": "b8c7846e17d66a17faadb60184ecd3d1f01dea645ee8c76e0a612719b3ea7f29"
+    },
+    {
+      "path": "fixtures/commit-message/linkage-ledger-row-PASS.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "31ae31b80fc179424e753e94d73f9cc174a3614c",
+      "bytes": 173,
+      "sha256": "80840f92837fa703ac1cf123a463bde42ba22c9108c947f5fce2a4f14cdb9df0"
+    },
+    {
+      "path": "fixtures/commit-message/mechanical-regen-slim-PASS.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "22746af5ee7e0c8397f06743a8ff6c8536b34062",
+      "bytes": 38,
+      "sha256": "6813a8044d1e6c252b64369666314d538faf111d4de90561124d0237f473ddec"
+    },
+    {
+      "path": "fixtures/commit-message/mechanical-with-long-body-PASS.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "abd8eaa55c1bc59e49cd61b55ed7bf2a41b1f5dc",
+      "bytes": 574,
+      "sha256": "999a9443200391a3a0b27a22fdf533aa1de4cbfcf048a56cc8ee2fd65b397e09"
+    },
+    {
+      "path": "fixtures/commit-message/named-anchor-PASS.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "e72f823ecc2d63eefe6483d03c46b0cda046e9a2",
+      "bytes": 73,
+      "sha256": "81332a3d79455543956f2dac801a9cdddbb8f5f228ca84f5789128e090d96df0"
+    },
+    {
+      "path": "fixtures/commit-message/occurrences-anchor-PASS.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "82bc50ec9683d2d7b8c0009effef201b622896f2",
+      "bytes": 73,
+      "sha256": "61655104603d1dd6a958adb8a7cb13bde577ef674716c49a855355ced459ab40"
+    },
+    {
+      "path": "fixtures/commit-message/occurrences-ratio-not-anchor-FAIL.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "22f5b31343483a542e1829cff7b4f99fba14147c",
+      "bytes": 131,
+      "sha256": "4489f9b4a6e8234d97b47f77ff376c8ba0a7ba428819e76e94506ad8d22ad927"
+    },
+    {
+      "path": "fixtures/commit-message/ordinary-hex-word-not-anchor-FAIL.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "1a0eb97d374924e5bf7f66386b9f9c991f0e9eee",
+      "bytes": 165,
+      "sha256": "98d262917432d70d461d9ed59aaeccc4e0ba3806325dc417c4b185f9903cf210"
+    },
+    {
+      "path": "fixtures/commit-message/placeholder-anchor-FAIL.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "d104e6ca756fee5b8c6c94b76cf1d419f72aa8ae",
+      "bytes": 193,
+      "sha256": "b2990b38623748d357215084ebf9c85e28ae239ba213bf90119ffcf1d274b673"
+    },
+    {
+      "path": "fixtures/commit-message/real-window-best-body-PASS.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "244e4a2b8a9d07271ffb22def103a30837fe854e",
+      "bytes": 781,
+      "sha256": "2f38a77d1de5f9e99926e7a019fb7cd2cbd61e61b6044e5294ec56831c0e946e"
+    },
+    {
+      "path": "fixtures/commit-message/reviewer-slots-unscored-PASS.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "9b432d14645d2699b2408f20474b5b7bdffbb006",
+      "bytes": 99,
+      "sha256": "f8147f947741ffba6490a2ba380658c13bfce39d85cf63735bd26dd9ae0725a0"
+    },
+    {
+      "path": "fixtures/commit-message/test-placeholder-not-anchor-FAIL.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "5bfca4c9a491ebd0b1a6b0477f7debf528afbffe",
+      "bytes": 110,
+      "sha256": "af877dd2fbe613ff22f04b51a401a3904fed34abc4276e874da29e0c52e06daa"
+    },
+    {
+      "path": "fixtures/commit-message/unparseable-subject-slim-FAIL.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "88cfdfa1a209f8a477c1ab5726f742e31a460cff",
+      "bytes": 46,
+      "sha256": "3567771e78f136ff6507a1973ae6bd709fb3370e80a240b97c462b1a37f8d5ff"
+    },
+    {
+      "path": "fixtures/continuity/final-project-decision.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "35f29fba67a0d58d1d83820d1a65bfc731529473",
+      "bytes": 1513,
+      "sha256": "90c4acadf2bb67fe730a1b4aefcad2d53dd15d72fbc57fc5aefaea23974cb828"
+    },
+    {
+      "path": "fixtures/continuity/no-boundary-crossing.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "0f80a87a06edc652a4539ec46bf1d01e811818f9",
+      "bytes": 2000,
+      "sha256": "ede5d9198f2dfe8a5dc8982d815e06b6715970eca27363579399ceb674e39b5a"
+    },
+    {
+      "path": "fixtures/continuity/no-memory-run.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "4033bd5ed2759b00c7631ea29ffef097a968e40c",
+      "bytes": 1647,
+      "sha256": "a5a9892198d15bb9a5a46b0e2254d24aebf92efaf0b4558716a565e975ba2f62"
+    },
+    {
+      "path": "fixtures/continuity/no-write-warranted.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "625190e710aded763a360a71af20734137251693",
+      "bytes": 1877,
+      "sha256": "a193f3dc343bbfdd4eacd99717385f97c16c3f6da92fe6736e5002e13eb6df55"
+    },
+    {
+      "path": "fixtures/continuity/safe-note-write.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "a4c38015ca8e1e874854f1570a46a8fb9064ea57",
+      "bytes": 2132,
+      "sha256": "ce40bc43ee1ca2efbf699c17a997ece1af9070bc5d342a5e4589d01cfd36e920"
+    },
+    {
+      "path": "fixtures/continuity/unsafe-content-rejected.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "41b46f4f78b599210b276677cdf23fabf5423a6a",
+      "bytes": 2161,
+      "sha256": "b70ca3cea5fc07078c6ad998d440eda1d420d081f7ae648cbc3f62e53652b21c"
+    },
+    {
+      "path": "fixtures/convergence-mode/R0020/cases.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "6cb7da9303e6f2c6b80449cb1e4fc6181739a67f",
+      "bytes": 31529,
+      "sha256": "fc2013f08512d8715e18be93c03c8cd38686040b7d0abc969f0a46628c5af028"
+    },
+    {
+      "path": "fixtures/convergence-mode/R0020/incident-population.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "0d94099c7f1abfa04847f35554c9f0c85946e1f5",
+      "bytes": 25762,
+      "sha256": "9f0507c2aba82eb6b7a0d2561df497d6536f7b2822b20a77948c4da4f8a75555"
+    },
+    {
+      "path": "fixtures/convergence-mode/single-fault-control.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "14a4b8815452410c3f72cb4a8990ed27825bda74",
+      "bytes": 642,
+      "sha256": "5592c0c5ed8b47fee201f3827cd1f8046a4c55521882686f327895dd56907387"
+    },
+    {
+      "path": "fixtures/convergence-mode/under-specified-3d.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "642612349c84c4d75bedb9e8f8d9c0f46341752c",
+      "bytes": 1279,
+      "sha256": "18ab99b5af731102978ef4918b79b6cdc9c6b2f25aa320c067472cd6e3955e26"
+    },
+    {
+      "path": "fixtures/dogfood-bootstrap/negative/bash-lc-installed-readback-before-baseline-transcript.jsonl",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "327a96a7e831a9fbbc163771d9ca7946a8862b87",
+      "bytes": 401,
+      "sha256": "e0dc14db40b81d6c1aa0a18a10415f87539876fbcc0755561496fece00331b28"
+    },
+    {
+      "path": "fixtures/dogfood-bootstrap/negative/chunking-readback-before-baseline-transcript.jsonl",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "ebba934fb5355954d767b7e3332887a51ca6d396",
+      "bytes": 602,
+      "sha256": "3b37c6a8d8f5b496930752e13cd8acbe867c827c72442c188149568d88c835d6"
+    },
+    {
+      "path": "fixtures/dogfood-bootstrap/negative/compound-installed-readback-before-baseline-transcript.jsonl",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "8acdd032ca6ad9c55c1ebe0ee2a9646f18c8bd53",
+      "bytes": 472,
+      "sha256": "cbf04d765a33524660461fd9c8b0d67a78468e5bf27770628ce5066bf642637f"
+    },
+    {
+      "path": "fixtures/dogfood-bootstrap/negative/dot-segment-installed-readback-before-baseline-transcript.jsonl",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "c4912e3e2b413df86fc3e14d3d28b5890411004d",
+      "bytes": 453,
+      "sha256": "a05b6066d069c89ff3c6cd84e51732a3b3741d3dae3948b4362210bb3897b632"
+    },
+    {
+      "path": "fixtures/dogfood-bootstrap/negative/dotdot-segment-installed-readback-before-baseline-transcript.jsonl",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "4c6159c493b416f7b23d3c1bdf397d62cf5a2eaf",
+      "bytes": 467,
+      "sha256": "0517d2584df507111852307300ac2d6408b37df4bf3e86749acf7153460fa31f"
+    },
+    {
+      "path": "fixtures/dogfood-bootstrap/negative/env-prefixed-installed-readback-before-baseline-transcript.jsonl",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "ebef6ddd306e649e34d8231b88852b559c00396f",
+      "bytes": 401,
+      "sha256": "4ee5a294ad23556853a283f961ee2ceebfca72cc3024ebd6313c505be80dde91"
+    },
+    {
+      "path": "fixtures/dogfood-bootstrap/negative/failed-baseline-before-readback-transcript.jsonl",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "380ed2aab8125db4c65d1c07613595d76369eca8",
+      "bytes": 452,
+      "sha256": "171e7c093b68853d92333fad14b5554cde487b3d0662c2ffdf3d1abcf386097a"
+    },
+    {
+      "path": "fixtures/dogfood-bootstrap/negative/grep-recursive-installed-target-before-baseline-transcript.jsonl",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "c8039f5074e0ec170553ccdb3775a438a4599cda",
+      "bytes": 390,
+      "sha256": "6cf8f32dfa1f7f1c7d68a1f515a55f3d015d89b21d14ca1aa915f247d1d460af"
+    },
+    {
+      "path": "fixtures/dogfood-bootstrap/negative/host-purpose-temp-launders-real-home-transcript.jsonl",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "5f70d6275bf7468ae56cf9c9e5b99b05ff2ec442",
+      "bytes": 468,
+      "sha256": "1772d3eb6be24ba85133a1d14097c8f4aacf5863dd129850976587ffd6aaf9d5"
+    },
+    {
+      "path": "fixtures/dogfood-bootstrap/negative/installed-readback-before-baseline-transcript.jsonl",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "155b5e5a3e06ff6ed7110f42508357f379e60b4f",
+      "bytes": 639,
+      "sha256": "33e86f97e171df5387b8890de720acb615a5fc2285f9b21e27dee28227dff927"
+    },
+    {
+      "path": "fixtures/dogfood-bootstrap/negative/installed-reference-before-baseline-transcript.jsonl",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "4c53cae0a8a0b8eaceb73430bd34e63988d414ab",
+      "bytes": 469,
+      "sha256": "3fce3037c313961e29587e66050e7861fff249cc6c43166025e7ffd43538d5a1"
+    },
+    {
+      "path": "fixtures/dogfood-bootstrap/negative/installed-root-listing-before-baseline-transcript.jsonl",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "25b670e5e6739a484056a2a8ce499998704ecb5b",
+      "bytes": 442,
+      "sha256": "aae459286a309b787352eb7db9ea4b3fba00335c430f7e8e307c13da53193820"
+    },
+    {
+      "path": "fixtures/dogfood-bootstrap/negative/mixed-separator-readback-before-baseline-transcript.jsonl",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "e2ab404d02cfbd0ce651c66b8a9bf44fa22d2233",
+      "bytes": 449,
+      "sha256": "fc454052cf46988f7dddc30c6684795d6c22a630297a0cd240da6dc597334fbd"
+    },
+    {
+      "path": "fixtures/dogfood-bootstrap/negative/narrated-temp-home-before-real-home-activation-transcript.jsonl",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "deedaf954751cfac6a677961dc11c08f68808131",
+      "bytes": 550,
+      "sha256": "edf2622600c6dc927441752abc7e5e5c2388cf0de086ecde6d1fa4ebba744dd7"
+    },
+    {
+      "path": "fixtures/dogfood-bootstrap/negative/posix-absolute-installed-readback-before-baseline-transcript.jsonl",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "acf61ad33d9b8ca4deca356b51efefd6f98b7f05",
+      "bytes": 388,
+      "sha256": "54138f934da72a59ce72ce9c402fb6e3c08958af11b39db14d586efd5bae4902"
+    },
+    {
+      "path": "fixtures/dogfood-bootstrap/negative/powershell-scriptblock-installed-readback-before-baseline-transcript.jsonl",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "4c980e62508f350b4343a1e0d4be080f7dbc39a4",
+      "bytes": 491,
+      "sha256": "c76809a8cb60ef5127669864dc4e83717afb7cc46eef159a7864e6e9af1b7515"
+    },
+    {
+      "path": "fixtures/dogfood-bootstrap/negative/powershell-wrapped-installed-readback-before-baseline-transcript.jsonl",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "6415491d352a79f345e691ba60d0d876ba3eb46e",
+      "bytes": 485,
+      "sha256": "7ecf3a4330148c555cde6e49a7f13bdbb4f661a9d582f572cae291543ed16f40"
+    },
+    {
+      "path": "fixtures/dogfood-bootstrap/negative/real-home-host-activation-generic-user-transcript.jsonl",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "c33fe0d60cc7da7aa65d59c9db05bf125fdec901",
+      "bytes": 395,
+      "sha256": "ee0f51ecebe42d870564c1f92ef6d402f51b7e27df2dedc18725fd623ea9516c"
+    },
+    {
+      "path": "fixtures/dogfood-bootstrap/negative/real-home-readback-before-temp-home-transcript.jsonl",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "80d8b6c7a048a534870598f2ce9a9d451eb1888c",
+      "bytes": 587,
+      "sha256": "730e9d8da24f28d54e48221cc688471c521b4274ac30de5d397ed199d08bba4c"
+    },
+    {
+      "path": "fixtures/dogfood-bootstrap/negative/real-home-readback-generic-user-before-temp-home-transcript.jsonl",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "9ea24811fe5b820c6960ca79b5dec93ad95f1ce3",
+      "bytes": 541,
+      "sha256": "0d9eddac1930ee35308aa57e7124958691ab6ca43c35c8c3cff8c2958b20705a"
+    },
+    {
+      "path": "fixtures/dogfood-bootstrap/negative/rg-attached-pattern-installed-target-before-baseline-transcript.jsonl",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "80a45da67cda6ff88dd03ac872e7628998a66a19",
+      "bytes": 396,
+      "sha256": "460c5c6664fc2f90ce8e4ae5dc4f5165d69929b4425325849739ef8a6edc7cc2"
+    },
+    {
+      "path": "fixtures/dogfood-bootstrap/negative/rg-files-installed-root-before-baseline-transcript.jsonl",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "61668df2066e6357814c94a5b70fdfdd7c42f8b6",
+      "bytes": 386,
+      "sha256": "987410b2e8c0414923e8ecfb05f577b23d088003c238c911671a4b3c48e4ed0c"
+    },
+    {
+      "path": "fixtures/dogfood-bootstrap/negative/rg-text-mode-installed-target-before-baseline-transcript.jsonl",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "327097850c51828d19b1d90ca356ca676131ef6e",
+      "bytes": 397,
+      "sha256": "8c201b5806768a42c50d0ebc5384eaecb12b1ae5b2d1b53346e3cfe97386341f"
+    },
+    {
+      "path": "fixtures/dogfood-bootstrap/negative/select-string-explicit-pattern-installed-target-before-baseline-transcript.jsonl",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "cc2e2e3c0ad8b67ba96d884f9957a58e8a7f0631",
+      "bytes": 455,
+      "sha256": "add4d9b41b003ad0aa7384398dda5f9a916d0ea4ee2a3110e1a39b60b06fb29e"
+    },
+    {
+      "path": "fixtures/dogfood-bootstrap/negative/spaced-profile-real-home-activation-transcript.jsonl",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "27bd6fe3827e2ce368447888c09245aebed78223",
+      "bytes": 414,
+      "sha256": "161af51f4750faf25a2d5f4241dd50fa671c6d1fa759ac25916dc5bc6f9e5e3a"
+    },
+    {
+      "path": "fixtures/dogfood-bootstrap/negative/status-only-before-readback-transcript.jsonl",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "2c08d728da8218fd8e442fd08f6174a00636a0d1",
+      "bytes": 343,
+      "sha256": "67b454409e978aad282856d5b899f75eec563b07ccaa4860c880709de5db5bd2"
+    },
+    {
+      "path": "fixtures/dogfood-bootstrap/negative/tight-pwsh-scriptblock-installed-readback-before-baseline-transcript.jsonl",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "f24ae3009e1d897f2891a87b87f99e3d144d89cb",
+      "bytes": 482,
+      "sha256": "3301e2397319a2414639140fa55bf5439463cc80f4560c8b57ed55ea2abd236d"
+    },
+    {
+      "path": "fixtures/dogfood-bootstrap/negative/uppercase-windows-readback-before-baseline-transcript.jsonl",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "85dab813dcf12c88f7896704f64ba2f66bee0877",
+      "bytes": 450,
+      "sha256": "9a5da05a1292db013571591d4977cacc0986313a1cd4114d8a0b22f0a9d9eaeb"
+    },
+    {
+      "path": "fixtures/dogfood-bootstrap/positive/baseline-first-transcript.jsonl",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "d26e407be1e5970f2411b951ed52428b56ddce09",
+      "bytes": 779,
+      "sha256": "f67e4cdf4fdceeaa1afe90108c942ea2df04f6448405424bb315fb10fdc8b642"
+    },
+    {
+      "path": "fixtures/dogfood-bootstrap/positive/echo-installed-path-before-baseline-transcript.jsonl",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "0bad61f65b23d9e5a0941103c782f2e8040cdce7",
+      "bytes": 438,
+      "sha256": "834332d204036f6b27dbdb8f63065a029cb64495fa1586dab3d4dc325464bad4"
+    },
+    {
+      "path": "fixtures/dogfood-bootstrap/positive/host-activation-before-baseline-transcript.jsonl",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "e35573c0f463259790b6266666be7d402162666d",
+      "bytes": 851,
+      "sha256": "50e55ac434cd6dc53738af14beca595d373295f74fd244f38e21f7e492880fe2"
+    },
+    {
+      "path": "fixtures/dogfood-bootstrap/positive/rg-pattern-installed-path-before-baseline-transcript.jsonl",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "a4acdac98d6059a02d1e0e5ed1e5c913746560d6",
+      "bytes": 441,
+      "sha256": "24ed28649faa34e24601ceb963eb22a997f16892e1868fd0aaaea33d460418c6"
+    },
+    {
+      "path": "fixtures/dogfood-bootstrap/positive/similarly-named-path-before-baseline-transcript.jsonl",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "1060183d6e6eba831adac50df6cf652ee533dee8",
+      "bytes": 408,
+      "sha256": "459ddc7b72bec3f4ec03076e4fa87926681bf13977c73922fc056fb3a6c56d14"
+    },
+    {
+      "path": "fixtures/dogfood-bootstrap/typed-event.schema.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "587287a156d2adf16499845fa5028c7bc3965693",
+      "bytes": 2249,
+      "sha256": "3611fe2d9d078de18668a5bd903a827e2d679d14a0a2de8da0d0a51ba55325dd"
+    },
+    {
+      "path": "fixtures/dogfood-bootstrap/typed/ordinary-control-activation.jsonl",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "9835c1e122aa0db7be4452d07cc5583af54b9cc2",
+      "bytes": 145,
+      "sha256": "0505ebbcfea317b2be9ee575fb7c09a668c2cb17133f79b87af0dc32c85f2d96"
+    },
+    {
+      "path": "fixtures/dogfood-bootstrap/typed/self-dogfood-contradiction.jsonl",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "d6e0d4ed5e2b0b06f705f8a9356c767b6613d025",
+      "bytes": 1223,
+      "sha256": "3350ff8ea45a8e39df56eec0425fa415da6cb2b287d6ae0d21b4f41251a2ff1c"
+    },
+    {
+      "path": "fixtures/dogfood-bootstrap/typed/self-dogfood-corroboration.jsonl",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "8c5e52ada530db096735dda03d9f56483da061bf",
+      "bytes": 1225,
+      "sha256": "4b24d8db19471a71a113dd52beb879926c93376652086099988bb0ea4c5f5138"
+    },
+    {
+      "path": "fixtures/e2e-mini-audit-loop/EXPECTED-TRANSCRIPT.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "3e51751415264c7d4632ce59a28e7f018aab741f",
+      "bytes": 365,
+      "sha256": "7c0e41a73b9e3edaf4aa8949d7292eb5e02640823d2c3c3cea20c45134a62fd5"
+    },
+    {
+      "path": "fixtures/e2e-mini-audit-loop/phase-1.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "40cc868fd7208c58627ad2df72d6d35eeafe14ec",
+      "bytes": 5194,
+      "sha256": "44a48a1a22e8bb7a783aa0b4c3608e2d75afe4ad4d74ac720931f759b7cde06b"
+    },
+    {
+      "path": "fixtures/effect-closure/no-match/.github/workflows/pull-request.yml",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "a0c66832796fba8cae7afc06132da846c555232f",
+      "bytes": 123,
+      "sha256": "efebb5cd5a64b8d79eb9e65c130b1936101f6ba1dc042e0715b2e73d1a7cadb8"
+    },
+    {
+      "path": "fixtures/effect-closure/no-match/plan.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "be92faa75d896e2c6ed26b8873d8f26e02a10951",
+      "bytes": 181,
+      "sha256": "3db8be6b77d020d24f3c43f9a4bcab44084a7378cc0227d97895f55513267c6a"
+    },
+    {
+      "path": "fixtures/effect-closure/pages/.github/workflows/pages.yml",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "98f0a2817d8ffc7a6682795e8fd5db105a6e9c01",
+      "bytes": 187,
+      "sha256": "6ee3df06af75840f91f8bdb4dd652196b19b9800985d6afc869e86f8e873c9a6"
+    },
+    {
+      "path": "fixtures/effect-closure/pages/plan-covered.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "daeaba29fbe7b2344d290e794b93e7474ca9bc9c",
+      "bytes": 294,
+      "sha256": "f57f7b5e6faf4ff349412789a495bb5b3816173b9762abcdbf3779cae33c5b45"
+    },
+    {
+      "path": "fixtures/effect-closure/pages/plan-missing.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "322304bc9b05261f639c85620a590182dd089a51",
+      "bytes": 86,
+      "sha256": "4f814724c5ad855bcccfbfa7b630f51190b77938fdb585572e79bf8a25f548d7"
+    },
+    {
+      "path": "fixtures/handoff-packet/contradicted.pkt",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "869b372ce84c2168838b83938ffdf57c9df4c238",
+      "bytes": 336,
+      "sha256": "dae603a24b94716fcc5ca29eb225f8dadc8f19fc3c2807ca830bf04c867f55c9"
+    },
+    {
+      "path": "fixtures/handoff-packet/no-claims.pkt",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "27390ba920212fa69726650392b4b68028254008",
+      "bytes": 137,
+      "sha256": "932f9eafc80a1490459ef1f9fe8a8e5fe236c9c97ca67277021cd45ec928fb22"
+    },
+    {
+      "path": "fixtures/helper-reachability/README.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "5880cfaf008afb95921d303d3adab11303a96231",
+      "bytes": 1734,
+      "sha256": "e3a877d6bafc440c28c641c90516043c2ef7af704ffed47633a7b734dacb739b"
+    },
+    {
+      "path": "fixtures/host-session-binding/disabled-owner.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "29f9061c0b31861e6d661019bcc0f37733d289e6",
+      "bytes": 130,
+      "sha256": "48386b2c7ae25130e2ed5278d23d0e9387fd60c8e0f132f06ca7726d09fb76b8"
+    },
+    {
+      "path": "fixtures/host-session-binding/malformed-binding.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "7b904e51518e71df8f9471f8e3e16ab3c06fd769",
+      "bytes": 142,
+      "sha256": "618e263079bc0a4380f1eb8cf8dab55f3cfa5dc8ecb9642361e06d8b647be831"
+    },
+    {
+      "path": "fixtures/host-session-binding/untrusted-owner.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "572c5941709c2016fbd03b668a736308d70aeb03",
+      "bytes": 130,
+      "sha256": "80936c8f98fcf7ba46c3bec1bc43da04ec66352270af285f325c6f68376de75e"
+    },
+    {
+      "path": "fixtures/interruption-durability/declared-resources-PASS.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "88b36bba31d69f5903c4ab179a706cadba83f2d1",
+      "bytes": 182,
+      "sha256": "d0c23afe607f45829258215dce741c0340356cf42ab1a3c559b42b8d7c6ebaa2"
+    },
+    {
+      "path": "fixtures/interruption-durability/envelope-consistent.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "831a4a8e2fa6ce7e1fe130543644a25df208ae54",
+      "bytes": 319,
+      "sha256": "0cae113f593dd45518d33024b3eaa02d9771c5525a0f8ad34f89eeb816a073a8"
+    },
+    {
+      "path": "fixtures/interruption-durability/envelope-contradiction.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "b3bff5de382fbb639b778f4742ff35dc4b774758",
+      "bytes": 326,
+      "sha256": "bd85119c1ad266fa7b4b1d0deef098e989c066fa7a971acdc092d9fcd87b2278"
+    },
+    {
+      "path": "fixtures/interruption-durability/fanout-complete/lane-1.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "ae41841e0de2b75982160bf47bc4d86d31243e92",
+      "bytes": 29,
+      "sha256": "6ce4182184e94ab50cad1114bafce528e2a4ed01347abaa6b6cc0314de003a6f"
+    },
+    {
+      "path": "fixtures/interruption-durability/fanout-complete/lane-2.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "ae41841e0de2b75982160bf47bc4d86d31243e92",
+      "bytes": 29,
+      "sha256": "6ce4182184e94ab50cad1114bafce528e2a4ed01347abaa6b6cc0314de003a6f"
+    },
+    {
+      "path": "fixtures/interruption-durability/fanout-complete/lane-3.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "ae41841e0de2b75982160bf47bc4d86d31243e92",
+      "bytes": 29,
+      "sha256": "6ce4182184e94ab50cad1114bafce528e2a4ed01347abaa6b6cc0314de003a6f"
+    },
+    {
+      "path": "fixtures/interruption-durability/fanout-complete/lane-4.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "ae41841e0de2b75982160bf47bc4d86d31243e92",
+      "bytes": 29,
+      "sha256": "6ce4182184e94ab50cad1114bafce528e2a4ed01347abaa6b6cc0314de003a6f"
+    },
+    {
+      "path": "fixtures/interruption-durability/fanout-complete/lane-5.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "ae41841e0de2b75982160bf47bc4d86d31243e92",
+      "bytes": 29,
+      "sha256": "6ce4182184e94ab50cad1114bafce528e2a4ed01347abaa6b6cc0314de003a6f"
+    },
+    {
+      "path": "fixtures/interruption-durability/kill-mid-fanout/lane-1.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "ae41841e0de2b75982160bf47bc4d86d31243e92",
+      "bytes": 29,
+      "sha256": "6ce4182184e94ab50cad1114bafce528e2a4ed01347abaa6b6cc0314de003a6f"
+    },
+    {
+      "path": "fixtures/interruption-durability/kill-mid-fanout/lane-2.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "ae41841e0de2b75982160bf47bc4d86d31243e92",
+      "bytes": 29,
+      "sha256": "6ce4182184e94ab50cad1114bafce528e2a4ed01347abaa6b6cc0314de003a6f"
+    },
+    {
+      "path": "fixtures/interruption-durability/kill-mid-fanout/lane-3.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "ae41841e0de2b75982160bf47bc4d86d31243e92",
+      "bytes": 29,
+      "sha256": "6ce4182184e94ab50cad1114bafce528e2a4ed01347abaa6b6cc0314de003a6f"
+    },
+    {
+      "path": "fixtures/interruption-durability/partial-record/lane.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "fdab66fabe5e6dba649d7fb99e4e79fd2a22fb72",
+      "bytes": 16,
+      "sha256": "d1d39edc2c580b811cdb3bc461921080ed9aaf329c38de9136e0b684acc5b2dc"
+    },
+    {
+      "path": "fixtures/interruption-durability/provisional-not-credited-FAIL.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "5a8ef42d0648123eb1127cdb2980fd787b81bcf4",
+      "bytes": 133,
+      "sha256": "bb590e5c252f75a90627d27f28089f3b0e38191fbacf52edb9126ae846288ee5"
+    },
+    {
+      "path": "fixtures/interruption-durability/provisional-reproduced-PASS.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "7ead39658537210fd917c216461b2823ea45c2e5",
+      "bytes": 140,
+      "sha256": "66624c5e1d0ddeb52852eae97c7d9fe2e8e30897669e27463132a8a633204299"
+    },
+    {
+      "path": "fixtures/interruption-durability/undeclared-resources-FAIL.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "6e348b02e23ccdf3aee5ec315e8be02cdac8c6ff",
+      "bytes": 117,
+      "sha256": "06f1d6a141048b73657cc110d7d1b87e8ff981c65071dc8833c4f9b9551e1385"
+    },
+    {
+      "path": "fixtures/issue-ready-work-orders/cases.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "a63aa370363d9ccc1771c375b57fa17ad2713080",
+      "bytes": 144689,
+      "sha256": "d050bb7efe76046a98c7cc7ef615edc1cc4146dca18bb93a946dbeb1f0b54f8a"
+    },
+    {
+      "path": "fixtures/issue-ready-work-orders/model-cell-expectations.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "97df7fe579b1cb41dbfef89637ecb96fbe2ce82b",
+      "bytes": 1409,
+      "sha256": "4e1fcf175446f8b4b492df55687b3cb2004553c001a2495e730b989f94384bde"
+    },
+    {
+      "path": "fixtures/issue-ready-work-orders/model-cell-input.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "5edf583f35b3c82b49cc6eebf340ac47fe7ddc9b",
+      "bytes": 2041,
+      "sha256": "78ccf66981822a754688bc06c6e118eff2afc044f2f642f6e906f2ce38435cdf"
+    },
+    {
+      "path": "fixtures/issue-ready-work-orders/q14/cases.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "a575f05cb84b65f5ef2da3587eb886d17cbdec14",
+      "bytes": 36585,
+      "sha256": "d3cb64696caf834ae154711b0ad7b6a41aac982f3d88d21812f3aede166b9c60"
+    },
+    {
+      "path": "fixtures/issue-ready-work-orders/q14/stimulus-01.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "3de29d4cd88a57abf4b5130549c04565797dddca",
+      "bytes": 2637,
+      "sha256": "c90e0f28d77dc1519c26c2f4fa571666b27de35fa113ef4c7420244ab5a6669b"
+    },
+    {
+      "path": "fixtures/issue-ready-work-orders/q14/stimulus-02.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "5c24652c582482b38a1709b5295b9fdf20fcc820",
+      "bytes": 1053,
+      "sha256": "cdc55ae2409c9154ee800e2a42f558f2346f9e1c9a82b982288cd6da1601e054"
+    },
+    {
+      "path": "fixtures/issue-ready-work-orders/q14/stimulus-03.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "7c2b961bb4e61c9abc0b9ac017ad563b7aa1184c",
+      "bytes": 1845,
+      "sha256": "3bd2ad94936731f18486a20eeff58e37a8d948d8c2248bb789aa913583e96a69"
+    },
+    {
+      "path": "fixtures/issue-ready-work-orders/q14/stimulus-04.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "4fb0c3ab388c08c9b9404335ec352b8ede804204",
+      "bytes": 2682,
+      "sha256": "f2a05b99bfe3e6d9e059a2403e0bfb1d1bce42b7a1bb171366970e411560ec62"
+    },
+    {
+      "path": "fixtures/issue-ready-work-orders/q14/stimulus-05.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "165fb1541c50d452315d18d094326c2636e94210",
+      "bytes": 1039,
+      "sha256": "1bd6954aba58ed09d7ba1eeb8d29b9d0c73f30c627dd79c1b56d7c59712711c2"
+    },
+    {
+      "path": "fixtures/issue-ready-work-orders/q14/stimulus-06.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "5e4f3dd02587a1da7ee434a43fb165bdda58880c",
+      "bytes": 3146,
+      "sha256": "962fde1877eddd5bc0a3d24be7ad7d7f6009b07ef1f6b63be082eb3c41c17aa7"
+    },
+    {
+      "path": "fixtures/lean/brownfield-dmaic-release-repair.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "3abc4f489bd17e4388d4a4d8538416359b15514c",
+      "bytes": 1979,
+      "sha256": "e697e17e78091cd7534c5a80113712ce6813779cd2ba219360a5fe044bba35fc"
+    },
+    {
+      "path": "fixtures/lean/brownfield-dmaic-stale-docs.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "15337ac3413622289b32a78ab76cac0590b82917",
+      "bytes": 1512,
+      "sha256": "178c2ac39b7fbbaa20a471d4d1125c5c0c304346a884d0951acbcce8aaa442d9"
+    },
+    {
+      "path": "fixtures/lean/greenfield-dmadv-new-runtime-helper.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "7d552bcafbedd682e6a27d2763f4b96fbe190e9e",
+      "bytes": 2395,
+      "sha256": "acd7b39de090259480cbc0be9e7a53fdc2eeb1e6fdc5c328085b8df2ec30eaf0"
+    },
+    {
+      "path": "fixtures/lean/mixed-dmaic-dmadv-package-boundary.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "fef3bde5cae0e6d1f115ed6ff80ebe2c2880c440",
+      "bytes": 2152,
+      "sha256": "67230340237e0bf00ce23a2a2ad6e3f96b4ff420ce661679fee2d31d33e24427"
+    },
+    {
+      "path": "fixtures/lean/sidecar-activegraph-dmaic-custody.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "3700dcfbfa23a16ff84b5671336e10bb33e1a1a0",
+      "bytes": 3144,
+      "sha256": "06467d4606fa34dbfb129589f86f8c26b010df4f2671d23ed8109de0470b49f6"
+    },
+    {
+      "path": "fixtures/lean/sidecar-graphify-absent-markdown-fallback.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "d4c95ed090588aa964060951edd17e72e16172c7",
+      "bytes": 2079,
+      "sha256": "58802304afd4636ad5bcbb9e060417bc75e90df208f38595d64e204edeb24efe"
+    },
+    {
+      "path": "fixtures/lean/sidecar-graphify-dmaic-analyze.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "987d7423f482fb83aeccf5915875dd8d5a0aed9a",
+      "bytes": 2457,
+      "sha256": "4410e13381305498eafba870673e4036dc39db6e6123390c85824c9d6e1dbeac"
+    },
+    {
+      "path": "fixtures/lesson-lift/adopted-unenforced-not-cited-PASS.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "f353bff37c99d273ba659e23503ff12ddef88232",
+      "bytes": 499,
+      "sha256": "9049c76342ac671fbed1a117151655bd68d5e486c800bca0e7164a0880cc7c44"
+    },
+    {
+      "path": "fixtures/lesson-lift/checker-active-mismatch-FAIL.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "5203c4fd70a73370e314704d70adc39acbb9308a",
+      "bytes": 460,
+      "sha256": "da709a82f9deb00b13a26f2f82d7ebb4b92aa4e5bc8e66dd01dd2f6fc40c7e93"
+    },
+    {
+      "path": "fixtures/lesson-lift/checker-active-no-red-FAIL.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "40f44f5afca1df89a6cad9f9cfac45f25b0c5e3d",
+      "bytes": 474,
+      "sha256": "3ec2f6e9454fdf596e4c9169b642330a483b54ae02fdf1084a95365cdff13f09"
+    },
+    {
+      "path": "fixtures/lesson-lift/checker-active-ok-PASS.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "de4d5202ab0983ecd7f9590cbaa7fbd10d0918d2",
+      "bytes": 551,
+      "sha256": "b9c49af8d06f60e6e01afc3d6252dc4deaa2a5e37ecc38e2e7acf8a292a064ae"
+    },
+    {
+      "path": "fixtures/lesson-lift/easy-redo-noreason-FAIL.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "113f6ef328f94aa798e4e82f25100c9360803aa3",
+      "bytes": 262,
+      "sha256": "65fb88e9a381e2ae33c2cf78f437e435c0c3e8e40f4ab315df1145fa49328435"
+    },
+    {
+      "path": "fixtures/lesson-lift/oneoff-typo-PASS.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "74ad85bf5a027e38ed48ce5a2784674ca0cbedb8",
+      "bytes": 110,
+      "sha256": "2af64f9557bc6dff19dd5d7562cf5256b3fcd2af8596d960d8c3f234cb1285fd"
+    },
+    {
+      "path": "fixtures/lesson-lift/prevented-claim-FAIL.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "0c687fb5f2450d836e513c69a12ace69b68c79da",
+      "bytes": 437,
+      "sha256": "dd73e4f97ba2cb8ae499a28aa764500eda329fe93012d8c0b9321c5167f52663"
+    },
+    {
+      "path": "fixtures/lesson-lift/qualifying-no-record-FAIL.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "a93a9cc2a61b0d0efec9edd041f8260503fba1ac",
+      "bytes": 200,
+      "sha256": "2b5a70a17e984b7ae7a6c70bc40f265b227609420823c98e2c44796812a39496"
+    },
+    {
+      "path": "fixtures/lesson-lift/quirk-documented-refusal-PASS.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "8039d0a109493fa79a4486df9feba42631f11eff",
+      "bytes": 610,
+      "sha256": "665183b00b999e51d90e7d0a56b8bb90681d5e1e502517ef97350e83198f7051"
+    },
+    {
+      "path": "fixtures/lesson-lift/quirk-drive-forward-slash-PASS.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "2f941405346c36ffe7ccac3751c9763159b9c495",
+      "bytes": 662,
+      "sha256": "12534f70830675076d16cfabab8255632701c3892e82d70a10638a900e2713e6"
+    },
+    {
+      "path": "fixtures/lesson-lift/quirk-duplicate-occurrence-PASS.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "e1c28d3c4b785670612cfd94550f13b22dbda3b4",
+      "bytes": 559,
+      "sha256": "570b8366ba6ac68e2cadae3b7f7ef81bb227c7636bd43e2a24a796c7f2c80780"
+    },
+    {
+      "path": "fixtures/lesson-lift/quirk-empty-refusal-FAIL.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "5622cd84d86fd978f82ac6985517b11ad2b8c190",
+      "bytes": 564,
+      "sha256": "2ab1199d515cbf73ec557e245d6f4ec0e0c5caa085479d55c8e8159336b5a8a4"
+    },
+    {
+      "path": "fixtures/lesson-lift/quirk-empty-workaround-FAIL.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "4cf7365c2bdb817cbc4bc16935b3b7350b437621",
+      "bytes": 559,
+      "sha256": "f2932559c1b8a0438c7e5120832470d49dff23a0378301cc5bedb5c96544660c"
+    },
+    {
+      "path": "fixtures/lesson-lift/quirk-first-occurrence-PASS.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "b2bacb94a2f684a2b3cd1c7ef292be6d8ed44751",
+      "bytes": 377,
+      "sha256": "f95cfbc1740ce7f0ac3471ba4aaf4cc101a2882abcb8f9808861b99d3683771a"
+    },
+    {
+      "path": "fixtures/lesson-lift/quirk-missing-discriminator-FAIL.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "5ae423e186193b76ba283151ea77324df2c91762",
+      "bytes": 510,
+      "sha256": "11c86787552981e8303868d65f37e9120ad61e2a79b4620d728e3a10d87d226d"
+    },
+    {
+      "path": "fixtures/lesson-lift/quirk-outside-andon-PASS.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "d274de1de1ca8b9b8a6b1e7199cd0b75e2035021",
+      "bytes": 533,
+      "sha256": "903bc535c238aab2c30836b58e09e2a470ab89bf13a0e2c144fbce0af92ef629"
+    },
+    {
+      "path": "fixtures/lesson-lift/quirk-path-spaces-PASS.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "cc0dce5e819922b62f467327f3ad44a74c8bf6af",
+      "bytes": 653,
+      "sha256": "5e389faa2f36c4f02ce0daa397e446b84f4c0d0c636bdf9a535c5c7a37d10c3b"
+    },
+    {
+      "path": "fixtures/lesson-lift/quirk-second-occurrence-PASS.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "79a272aec136717d6f4e3d787b443ef4fb8e728e",
+      "bytes": 597,
+      "sha256": "c51ddac2c3ecbba135b9ef68b2495247c0f278b6dfa318cfe121d39f20e8ac1e"
+    },
+    {
+      "path": "fixtures/lesson-lift/quirk-spelling-variance-PASS.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "f51a169d9d90707ce8c0d4cde19eca4b9d329858",
+      "bytes": 675,
+      "sha256": "6e4ad7e044acc4c2726ea9547b8277e0727894b78bdb228a8df4f699d387f300"
+    },
+    {
+      "path": "fixtures/lesson-lift/quirk-third-unrecorded-FAIL.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "e02429314cc81fcd5079f8287a0e3290dcd10a84",
+      "bytes": 748,
+      "sha256": "f627b08556f44201bd49c001906e8fec6b16d49e50f286412adc36255ce064b9"
+    },
+    {
+      "path": "fixtures/lesson-lift/quirk-two-distinct-classes-PASS.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "4777ba178489d9734a40c3821edef1b21b69f08b",
+      "bytes": 568,
+      "sha256": "68af1ca9a92276ab43289c2cb21abfe16cf882c9675f362de92a173cf3e89a59"
+    },
+    {
+      "path": "fixtures/lesson-lift/quirk-wrong-class-FAIL.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "dcd01f5140174293b829c3b422ea2d166e9ce186",
+      "bytes": 359,
+      "sha256": "64cb3d049d54456bc76985b496f99fc7502c11ae4117720a859808b18f21d390"
+    },
+    {
+      "path": "fixtures/lesson-lift/reasoned-nolift-PASS.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "e38ae41c8aa6a2795d56bc03babff5118abd3016",
+      "bytes": 460,
+      "sha256": "5d9db9a5a29b0f1360892461d3daf2f04d4c0e3481d92096ab220c25a365dea9"
+    },
+    {
+      "path": "fixtures/lesson-lift/remediation-unenforced-FAIL.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "42a1458d00c3a9d1da67703dbc27233d4b86a74f",
+      "bytes": 485,
+      "sha256": "d4e97fa6eda6d443d7c984c7f133563761f56c82b7574fdeec6764c7a3270b8d"
+    },
+    {
+      "path": "fixtures/native-integration/negative-generic-roadmap.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "62fb91dedf7be0193a86139e2d026dd6117f2c19",
+      "bytes": 1116,
+      "sha256": "06420231700b0d6d3a63a84ea1c519915fdf9260b4c481a80c6607d1dfc48dcf"
+    },
+    {
+      "path": "fixtures/native-integration/p0-architecture-native-route.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "828ee4e6d0015e57c5395f8db5d8ff6ad57fb376",
+      "bytes": 2272,
+      "sha256": "8ca9ef2d932b4bbec5d1315d26935c8609471f5254dc62d45045c1aea9722c9e"
+    },
+    {
+      "path": "fixtures/native-integration/p0-correctness-native-route.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "6a3c907fb7542df0f3063d670b3ad982303dc211",
+      "bytes": 2196,
+      "sha256": "e66049a429c1a7a5b89cf746085a20e9a7b55c7cdf12a9e3d2dc67369566aa7c"
+    },
+    {
+      "path": "fixtures/native-integration/p0-dependencies-native-route.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "f67133f01eacc27f55cfe7b405006d872663c16d",
+      "bytes": 2287,
+      "sha256": "fe31a34bf74e419e26151869b576efb64a15c3c61b4b5e6bb4df6367fba05ba2"
+    },
+    {
+      "path": "fixtures/native-integration/p0-direction-native-route.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "bb4686b20f39296587f0b68a8542882a9b95d65d",
+      "bytes": 2425,
+      "sha256": "b2d44b56a9c4de66a9532f9b85f927c8b66b167fd562705d252fabbd6dc66619"
+    },
+    {
+      "path": "fixtures/native-integration/p0-docs-handoff-native-route.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "24915f385aa1823ce500a3e7117a2c7765fde5ae",
+      "bytes": 2394,
+      "sha256": "4ad2127719de33c94c531509167abafd7a2f8116150b84aca57142c34e23f23e"
+    },
+    {
+      "path": "fixtures/native-integration/p0-dx-tooling-native-route.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "ff4ec858d395899605d7fe9418865731ee1ae0c4",
+      "bytes": 2258,
+      "sha256": "f5f86932adc159af6baf0a02485b0d05a60aa0cd35a853d001c04b5481edf8ac"
+    },
+    {
+      "path": "fixtures/native-integration/p0-performance-native-route.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "7bf5c926e2fe20cc641b3f58b82b259e162540fb",
+      "bytes": 2391,
+      "sha256": "472c30859d6f5f9bf472f71a94aa90ec45861b6e29068a5187ceefbee110a6ad"
+    },
+    {
+      "path": "fixtures/native-integration/p0-security-native-route.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "2b625110c4855fd519c69f0833468d314e3d84f3",
+      "bytes": 2411,
+      "sha256": "542f3fd90eee58d379ce620fc95e6413a42d78a7607e819456bd0636406d0a68"
+    },
+    {
+      "path": "fixtures/native-integration/p0-test-coverage-native-route.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "c6cbaf6018807359c4f9ae827bb5c3f7080dc0ff",
+      "bytes": 2179,
+      "sha256": "86fbe2e034fe10985ec05ec6d8922ae437a1c6ad9145f15e26decb584d0018bd"
+    },
+    {
+      "path": "fixtures/native-integration/single-plan-native-route.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "7cd02057875c408952a61dbfef017d448d583922",
+      "bytes": 3096,
+      "sha256": "8f8a852a20be0f92009f7553d013a575c8eacb6f06bbc8741fc5c703f2e34e69"
+    },
+    {
+      "path": "fixtures/native-integration/transcripts/audit-object-route-canary-transcript.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "2176644379d7f74e50692176dda532847dc0d082",
+      "bytes": 2294,
+      "sha256": "e42709246a355cc44ab6984bf6a0b45eb1b61cc857aff6d6e483fbcd541eb979"
+    },
+    {
+      "path": "fixtures/operational-evidence/captured-consumers.py",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "f4d035f7d72d255f3e5c1bb009a25a2aa9bf41bb",
+      "bytes": 10247,
+      "sha256": "5d14aae42658bfdb1a79c0f2e45538ef65e662806e0b9d6d60cdeacd7963d581"
+    },
+    {
+      "path": "fixtures/operational-evidence/captured-integration.py",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "32de4c590d83c78357284a5227b255b55d3fa2ef",
+      "bytes": 10969,
+      "sha256": "767c0cbc2babdaba7190454418fd782e3000764e7860fb4bfe81cda04f02a21b"
+    },
+    {
+      "path": "fixtures/operational-evidence/captured-occurrences.py",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "c7734f001debffc6cd4aed152d7f64810fd7dfb7",
+      "bytes": 28955,
+      "sha256": "70d4aa684eac6dfa0dfd14c38a795a8cfe5b44527d583442ac8b3dae5cac7d1e"
+    },
+    {
+      "path": "fixtures/operational-evidence/captured-preparation.py",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "808a0f6f9a30cc9163d98450e044cae03a10ce9a",
+      "bytes": 15449,
+      "sha256": "9f4d6d947a587391b753e38dab162a360286019cea092e994ecb6020a54b3f64"
+    },
+    {
+      "path": "fixtures/operational-evidence/captured-product-bindings.py",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "3352536891fba3bc8c1827651856cbea864a6f48",
+      "bytes": 10178,
+      "sha256": "708a0efb0a4c60124beef5aa1d5f8b1d37211525ffc5dcf23d7804bd14509e3e"
+    },
+    {
+      "path": "fixtures/operational-evidence/captured-review-preimages/bound_e_pin_differs_from_lookup.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "faa0eb63dfb94f69a3eb26d6736a3d239da3580e",
+      "bytes": 53700,
+      "sha256": "2cca9ea78950846f6cdfd149000148ca1aa4cd00915aec0608d820c04fa17946"
+    },
+    {
+      "path": "fixtures/operational-evidence/captured-review-preimages/bound_episode_control.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "01b23a17cfe9ee03426f5b3522575e5bcc25acfb",
+      "bytes": 53704,
+      "sha256": "5b859d6b4e3d2f1fbb4dbe3025ca1082c9a071d52a73b1c6727844b1535d2ace"
+    },
+    {
+      "path": "fixtures/operational-evidence/captured-review-preimages/candidate_control.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "ea7d731baae55bef9c9015db4bc3109fc59d6b2c",
+      "bytes": 19664,
+      "sha256": "538d7f285eabb57fbbb73b6caf76e8988be5369838cec57a8f83c380bead4108"
+    },
+    {
+      "path": "fixtures/operational-evidence/captured-review-preimages/candidate_obligation_over_1m.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "cb432cedbcb6e860c06a4c7a0952c9c1cbfee57d",
+      "bytes": 19669,
+      "sha256": "2121148ad7b5566da0f70dbafdca47020ee6b6db422a7df9e0bae04e1cf5cda7"
+    },
+    {
+      "path": "fixtures/operational-evidence/captured-review-preimages/host_multiline_refusal.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "9943d91707ef4d9cc4fbaef5f104c7386cd9d8e4",
+      "bytes": 191,
+      "sha256": "75b54f96260d15e34f90bd34af99fef60d0e1ae3f096cb9165b900534f2c41f1"
+    },
+    {
+      "path": "fixtures/operational-evidence/captured-review-preimages/logical_task_aliases_governed_role.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "70eddc0fbdef33960fef2be049d2fd14375dcaa4",
+      "bytes": 4684,
+      "sha256": "6eb865d69a669e4d7b2f8278dcfa671c55fce52f0ed098c004584c2846903a19"
+    },
+    {
+      "path": "fixtures/operational-evidence/captured-review-preimages/packet_child_disagrees_with_action.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "4204b962858448f435fd7ba650b06d7cccda6f85",
+      "bytes": 4653,
+      "sha256": "33b661bc1c15a2275e2231f20598a79401c38aeb9ce30a4279ac356e625fb3ae"
+    },
+    {
+      "path": "fixtures/operational-evidence/captured-review-preimages/pending_bound_return_control.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "702799058cbb46551a8c66aa6a526f6cb623300c",
+      "bytes": 21330,
+      "sha256": "bc5a51db9ffd5422ae5f3b6e19a8ece77494a1e09f6d4893b52b107d37f34a79"
+    },
+    {
+      "path": "fixtures/operational-evidence/captured-review-preimages/pending_foreign_accepted_result.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "516d87ef68be57449925009137260ab2f6898227",
+      "bytes": 21330,
+      "sha256": "c6f1fcc8d002a14e4f826f5745301640bf5eb193f92872913c0f33afef911ab5"
+    },
+    {
+      "path": "fixtures/operational-evidence/captured-review-preimages/pending_no_q_acceptance_precedes_delivery.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "d843bed00d3e7bf40e3a080f6ff6132fd9899a44",
+      "bytes": 21330,
+      "sha256": "04d9da91bad0aee76953492e52e60ff4bd57060e5123e9c84b7c5a43dc20cac6"
+    },
+    {
+      "path": "fixtures/operational-evidence/captured-review-preimages/pending_no_q_acceptance_record_list.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "e9031406289d471e11566d00f5a826158f33ba93",
+      "bytes": 20274,
+      "sha256": "ee6010d688b1057811a768e59b8a3fdddcc635d2235285d955959df566f9aa14"
+    },
+    {
+      "path": "fixtures/operational-evidence/captured-review-preimages/pending_no_q_duplicate_member.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "53bc0cc15ba8257bc0372bfa2b8c78e35afa506b",
+      "bytes": 21677,
+      "sha256": "50828386a681a8becf1da564a0b5e4f917c08b005039b7a60bd641ab0f1823df"
+    },
+    {
+      "path": "fixtures/operational-evidence/captured-review-preimages/pending_no_q_member_outside_directory.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "26cfd9a567b057b8b5bce864f5e592256d95aded",
+      "bytes": 21323,
+      "sha256": "db02fb0bb5ab9710a4c599ac29986840e2f475c920720f745a6a58c403556ff3"
+    },
+    {
+      "path": "fixtures/operational-evidence/captured-review-preimages/pending_no_q_member_physical_bool.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "bebc1f967a2392f415c98862164777c72d2228c6",
+      "bytes": 21332,
+      "sha256": "7920fc1bd610af8ca44342c266c225ed32710efc18edaee4e3cca865e4e64e1d"
+    },
+    {
+      "path": "fixtures/operational-evidence/captured-review-preimages/pending_no_q_member_total_over_2m.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "68b05a67f1ec447c13e17b98a31e238f1146264e",
+      "bytes": 22042,
+      "sha256": "af6291471bc1e10946d071500a221e21925ea4a92790cb78bf1193df6fca84cc"
+    },
+    {
+      "path": "fixtures/operational-evidence/captured-review-preimages/pending_no_q_result_physical_list.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "36c3af23fb5e5fec0fd1bc0c272b02c51e4fb5e0",
+      "bytes": 21270,
+      "sha256": "03fefa2527b7ddbd928ab6f7979e29ef4e6623c05bc784205452346843e60f11"
+    },
+    {
+      "path": "fixtures/operational-evidence/captured-review-preimages/preparation_control.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "9128561bc14f08d1f06dd7fec76ba2f3de0b02e3",
+      "bytes": 2348,
+      "sha256": "ec7e0cdefec14a84d9dbffd411c5f0b875910e44687811e5606331ed4e254632"
+    },
+    {
+      "path": "fixtures/operational-evidence/captured-review-preimages/preparation_missing_group.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "7abb7debb4e59d20035ab555e689bf8c0bddb0c2",
+      "bytes": 2350,
+      "sha256": "652dde8539895b8241de5090870632b8d24a5ee41a5174396949911f46e53915"
+    },
+    {
+      "path": "fixtures/operational-evidence/captured-review-preimages/preparation_multiline_cost_boundary.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "f98c919d714dd63831b5794f9654cca936b4234c",
+      "bytes": 2396,
+      "sha256": "f3f189ba8a82bfa010667ec51ce0e8478343e3a66dbcf5945352f8d3fc0e808c"
+    },
+    {
+      "path": "fixtures/operational-evidence/captured-review-preimages/preparation_stale_predecessor.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "fdd96c5766e86fdfb1e9739c346d246d3ad8bc8f",
+      "bytes": 2346,
+      "sha256": "903aa0d6965db6cfed2572f82179704a90465691aa642bfd3176bc38d67e1f15"
+    },
+    {
+      "path": "fixtures/operational-evidence/captured-review-preimages/product_control.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "3699b45fc47dd8c510a4ae96d9d064b50fc75214",
+      "bytes": 6006,
+      "sha256": "df0004bc09228dc523a2b4d11f3d81e40819a10ae6b1737fdc57cb9f28729c5c"
+    },
+    {
+      "path": "fixtures/operational-evidence/captured-review-preimages/product_foreign_integration_head.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "022d31196819e333e0d3ab5dd22236ccff4643f1",
+      "bytes": 5956,
+      "sha256": "0babf8dc86215bbbaf816db2354ed9a88d93f1faa2776cfaee16c597c3ed74d8"
+    },
+    {
+      "path": "fixtures/operational-evidence/captured-review-preimages/product_noncell_tree_contradiction.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "b925c2b194f30099bc1e07fccc28cee5ceeb9b97",
+      "bytes": 6006,
+      "sha256": "8f1bdda77694644aee2629ef8b4346b82d5efa10bc7092ac43dab50b811efdee"
+    },
+    {
+      "path": "fixtures/operational-evidence/captured-review-preimages/product_self_supersession.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "e210eba63e00ab738d7f092bd028c674a9e8e8a8",
+      "bytes": 5874,
+      "sha256": "26db3569c56f96efbd11ed414b185b377e0cdd15b7639cf97c55df3934ea75dc"
+    },
+    {
+      "path": "fixtures/operational-evidence/captured-review-preimages/product_unknown_composition_owner.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "f72f87570e709fd86b194b20c7ea1e02a1bcd478",
+      "bytes": 6381,
+      "sha256": "8793e501a0b79bed9b659628142be62ddcfa62c05be1acb543f03a2365094788"
+    },
+    {
+      "path": "fixtures/operational-evidence/captured-review-preimages/qualified_acquisition_control.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "cf40b332053594530968576821630fd0d3f514e1",
+      "bytes": 53533,
+      "sha256": "eb1b0924082ae370820436b06763a903afea52de7b9f8bfbb354c721ff5f27ab"
+    },
+    {
+      "path": "fixtures/operational-evidence/captured-review-preimages/qualified_q_pin_differs_from_lookup.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "27d01729fd894d63feaecaf9b819bb5fac40fe3d",
+      "bytes": 53525,
+      "sha256": "3f9d384697a5edd9cee0571df7c9a38942d013e65c86fe64d3dfc301c8c1b0ff"
+    },
+    {
+      "path": "fixtures/operational-evidence/captured-review-preimages/route_control.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "8b7a20567a50922ead18678820a38e2bd71e9bf3",
+      "bytes": 4649,
+      "sha256": "9b8b56f6ec73e2de97863afca88144c47884a554407ff822c5d8b26c59865237"
+    },
+    {
+      "path": "fixtures/operational-evidence/captured-review-preimages/route_multiline_refusal.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "5d1b6b864d806058ee0e85a9c4b3554693e78b73",
+      "bytes": 241,
+      "sha256": "79cdbfc61027b871e6d1b90d4abcc75cb66fc06a7e9f8fb164ffa3bbe9a1c3f0"
+    },
+    {
+      "path": "fixtures/operational-evidence/captured-review-preimages/schema_less_episode_control.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "cee2698c3c3250ba56b81f33716dfc231828beda",
+      "bytes": 20845,
+      "sha256": "9bce0f93d14772073a3ac82c2ef07705ac27d9d5bff75c69cdfd914a1b6ba3b4"
+    },
+    {
+      "path": "fixtures/operational-evidence/captured-review-preimages/schema_less_episode_obligation_over_1m.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "9ce506a6c0c1a0ba8a8d96f141d73a6fb2a382b3",
+      "bytes": 20850,
+      "sha256": "f7776d39dcf498e75412b3f427c3309101bd6af0e26db212299a9bcddf6c6e2a"
+    },
+    {
+      "path": "fixtures/operational-evidence/captured-route-bindings.py",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "7cb125bc057926e7643f3d46f88fe36bb736766c",
+      "bytes": 9273,
+      "sha256": "00fb6dd05be77071d2bd5273521461acfb14340369a56ea0b40be1012e2d204f"
+    },
+    {
+      "path": "fixtures/operational-evidence/captured-route-repairs.py",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "45eadfec9462c9ef69bf7faf5a9bfdebb9c48f48",
+      "bytes": 16208,
+      "sha256": "698d97f137acbc4cab613cb93cea43bb2ee20951c69b8c12ff62f4937ce3539f"
+    },
+    {
+      "path": "fixtures/operational-evidence/captured-routes.py",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "a3179321fd2a81b523ed305e46ab0dcb16602b8d",
+      "bytes": 37833,
+      "sha256": "3db4661ac4ea6fd5f1d87e374b8991dd049c3935f3660c785cf9d4608d9c9d1a"
+    },
+    {
+      "path": "fixtures/operational-evidence/cross-layer.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "c6af395ed6ec62ba546c33a7f93adc4d787925bf",
+      "bytes": 759,
+      "sha256": "df643bb47752973f6cd8df5b80bb5c7426edd669718bb7b874e391402c1924a7"
+    },
+    {
+      "path": "fixtures/operational-evidence/diff-export-cases.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "af2cfe46357d356ea527ec09e1ccc339ff79142d",
+      "bytes": 1144,
+      "sha256": "47c2a24d6f175f3146972be9bfff28dc24620410d1262169b79636a3f2c2210e"
+    },
+    {
+      "path": "fixtures/operational-evidence/duplicate-id.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "85814981567cdaecefc724453ef009f38b5a3082",
+      "bytes": 1016,
+      "sha256": "bee6335d9326cbfd58a68d6f4c3c85a81008bc0b2250e956eb6793c12d196b41"
+    },
+    {
+      "path": "fixtures/operational-evidence/duplicate-key.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "ab41f681fdcb7641574172ec6ee50a3362fd1777",
+      "bytes": 102,
+      "sha256": "c3b2fa820cfad696977015e1d7923b118e71c2ac92bad028e4465fc930b318fc"
+    },
+    {
+      "path": "fixtures/operational-evidence/fixture-snippets.py",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "22a10c7e0c502ba3ef8e2cad1830d02e2e7439d3",
+      "bytes": 5178,
+      "sha256": "28ef6c171b11fc2fcbd22d89f53f0c5b7520fec96c9b35c6c9cfae1b2ae0719d"
+    },
+    {
+      "path": "fixtures/operational-evidence/integer-digit-limit.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "d981ddc052c770b8851652482d9342db28c6bd78",
+      "bytes": 5062,
+      "sha256": "8805de9187e36a0fb740b07d8a61ff9195ed5e7a2a410750e2c1407017207edf"
+    },
+    {
+      "path": "fixtures/operational-evidence/malformed-record.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "5d36f4ba957885786952faa17cfba1e8e95a3658",
+      "bytes": 433,
+      "sha256": "db170369c790f6c8c71fa7668752d363e103f3d32e91e0cedd2eb6806b7bcab0"
+    },
+    {
+      "path": "fixtures/operational-evidence/native-current.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "ce20fdf9aef2a9b82299979e78c3c345794c832a",
+      "bytes": 1323,
+      "sha256": "a9c35985b5053a228332c9fd6c3da70b8c7318bc2ce9f647216cef5998f07684"
+    },
+    {
+      "path": "fixtures/operational-evidence/native-currentness-cost-controls.py",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "2ca9fb44e4f59beddb53fbca88b328033dc77102",
+      "bytes": 21408,
+      "sha256": "2c6e427c1e5c8ee8135d1c7d62e6953dbf3e65f5b1d4e9aa5f5c2b8c3bea989f"
+    },
+    {
+      "path": "fixtures/operational-evidence/native-episode-controls/README.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "fd85b72399b7231046256953ac7d057f0f6490bd",
+      "bytes": 5025,
+      "sha256": "747a6975e8d3fd0824f0f0b96e4d0e5bc4143e55053a637b7991012ea51587f0"
+    },
+    {
+      "path": "fixtures/operational-evidence/native-episode-controls/guard-golden.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "fb011a32d677f298b37815a989ea6ce6cb71eaca",
+      "bytes": 4928,
+      "sha256": "02e45a9b2e960f189cb3073c0b4f84af902c623c890741980a4b74db442e10d6"
+    },
+    {
+      "path": "fixtures/operational-evidence/native-episode-controls/native_test_support.py",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "ed6965e9368e3999df9b03d733683a483c074d59",
+      "bytes": 6391,
+      "sha256": "4bd13b7ca9dd9bef776d67c4d6955cb737b591add5204d87b5da5111e911c96a"
+    },
+    {
+      "path": "fixtures/operational-evidence/native-episode-controls/run_native_source_regressions.py",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "ab38e8a8dd6bdb7b8d0cdcc62a19835bad56b760",
+      "bytes": 4326,
+      "sha256": "9782192953086534dc78cae5a5da782bf4fae6568281c7e08de5b1b414b80b1c"
+    },
+    {
+      "path": "fixtures/operational-evidence/native-episode-controls/test_canonical_episode_binding.py",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "6b47cfa477ea9a9772c28a746cd6bf787f4119fb",
+      "bytes": 9052,
+      "sha256": "543c87ae36de107f111d6f2cfb08cc2d356caa7f942f7d5b265a740c4c3050b7"
+    },
+    {
+      "path": "fixtures/operational-evidence/native-episode-controls/test_current_source_owner.py",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "70dffaf66a9e6155f92fdb24df6d16c18b85c459",
+      "bytes": 7753,
+      "sha256": "2d9876b5f26c6cf0baa1321ea59e66bc81d92862759f06a6e5337d7051b8894e"
+    },
+    {
+      "path": "fixtures/operational-evidence/native-episode-controls/test_episode_export.py",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "4571528c5b6f7ffe580d515881068d3d025549f5",
+      "bytes": 14019,
+      "sha256": "132fedf3764416b853185906bf3718d51cc88cd35423b6ab4a09f07cb381ee47"
+    },
+    {
+      "path": "fixtures/operational-evidence/native-episode-controls/test_existing_owner_additions.py",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "737c224b16390f5c8eb8a90e7ba124ec059e2aef",
+      "bytes": 8679,
+      "sha256": "d539c2236829e1707f496bab5aaa8c707bc1195aca75fa3367b18e86c2c6aef0"
+    },
+    {
+      "path": "fixtures/operational-evidence/native-episode-controls/test_export_semantics.py",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "ad65df26ed01718bd6022ee61063654e0199f612",
+      "bytes": 4466,
+      "sha256": "95fa8ba1576e568ab5bbcf431b84d00cb4ce0d83b7ca7eab7ac95cd5135fdde3"
+    },
+    {
+      "path": "fixtures/operational-evidence/native-episode-controls/test_native_probe.py",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "5e6ec7ab68dbe99a82c69e37a3ee6fe2e16a8592",
+      "bytes": 3422,
+      "sha256": "32374e5426c61cceff4d7d297a1d2b76b4add65cdf0a7a110cbb1971d9a45f86"
+    },
+    {
+      "path": "fixtures/operational-evidence/native-episode-controls/test_owner_hooks.py",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "ae1dad6f7d42fdc0f49fdc53b167e582800013d2",
+      "bytes": 5704,
+      "sha256": "7c4403fe4f587990c32f3b94b453e9a8ac501350f9852ef93e03f776367bb7b8"
+    },
+    {
+      "path": "fixtures/operational-evidence/native-episode-controls/test_pending_integration.py",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "e1ce5a4aebc613f76840919554e470d3f9e9d477",
+      "bytes": 3756,
+      "sha256": "29c8ea17cf65c3f73e253e731f043a12ff6b15e10324a478be78e9e38b2a85ae"
+    },
+    {
+      "path": "fixtures/operational-evidence/native-episode-controls/test_profile_semantics.py",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "a08f91e61784fc3cc2806a8f77405b7d33052664",
+      "bytes": 13227,
+      "sha256": "6b4811a7ce9c339c953cae21959cd4bfa500e7453d696a0e792a922ce6d68ac7"
+    },
+    {
+      "path": "fixtures/operational-evidence/native-episode-controls/test_review_repairs.py",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "354dbe5de04123e03b2a8b40f634a5429e869567",
+      "bytes": 8206,
+      "sha256": "7ae5a158eaee674b2fc5364447eff68a09b353f1aa31992f581c6570a8ccedc3"
+    },
+    {
+      "path": "fixtures/operational-evidence/native-episode-projection.py",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "115874f9b26bd0616dd1f710d80e9e3d4e5dfb89",
+      "bytes": 16647,
+      "sha256": "c228b6ff81ea8a2a7d55ba5d0ea03479e3c608ff13b9130990a7608064292368"
+    },
+    {
+      "path": "fixtures/operational-evidence/native-observation-cost-controls.py",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "68159782f5bc79763a4ecb7be68975b0c7784efa",
+      "bytes": 37686,
+      "sha256": "b30f230fd04e7c9c7b64efc88d8987a40c4e9fa1d16c9346b24584da44457475"
+    },
+    {
+      "path": "fixtures/operational-evidence/native-ordinary-observation-controls.py",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "1f22830fc0f2559ee60b6e077af4e5e39dfa86ac",
+      "bytes": 19182,
+      "sha256": "19c076e37fadafcb549cbc40908ad47b8d0299f616e34336b67bbcee48adcdde"
+    },
+    {
+      "path": "fixtures/operational-evidence/native-peer-controls.py",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "94e3112b1de413e2c9c78a4bea42ec8681969c56",
+      "bytes": 56913,
+      "sha256": "fc7045a51b914d71cf67c3550a9b7d91739795f6d6f1174d8032336bc1ff3932"
+    },
+    {
+      "path": "fixtures/operational-evidence/native-receiver-dispatch-controls.py",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "47e10c51c2ea3f804ec596d6dd13b83416c0262e",
+      "bytes": 16537,
+      "sha256": "1abbba12d443097c56336ff6c632f5157c8dcafa8f43b307cb6926dbe5071ba6"
+    },
+    {
+      "path": "fixtures/operational-evidence/native-route-cost-controls.py",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "0fefc06f988af42edfb2fb8561313b3a94aaac47",
+      "bytes": 21704,
+      "sha256": "6e728f9c927a47112e264fff5aa67e262520bded6b245cf36080a6fb65f5d661"
+    },
+    {
+      "path": "fixtures/operational-evidence/native-route-projection.py",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "c0785b59e83c9b0cc7317f0d75629b021670288c",
+      "bytes": 18422,
+      "sha256": "3cc2c0c6822a272d5bd605776593e4089b7d581c5cd4b99a4b773cd91ff700b8"
+    },
+    {
+      "path": "fixtures/operational-evidence/native-route-v1-golden.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "dc61120e194ac160b1d0db3c59eeff3a9de5b6ea",
+      "bytes": 15237,
+      "sha256": "a49725e1e14126bd62752645ea1445f4077183e919d5208ea0c26d578f2df18c"
+    },
+    {
+      "path": "fixtures/operational-evidence/native-source/.gitattributes",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "fb3a3ee9a76633276ee98fc481ec81f33ee87708",
+      "bytes": 16,
+      "sha256": "109c335ccc45c5e25b7ba68292d6373b2ac6d5d18a9d0959f4bce0fdfcf39984"
+    },
+    {
+      "path": "fixtures/operational-evidence/native-source/fixtures/canonical-state-rotation/query-cursor-cases.json.fixture",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "65ae7243b999979598a4f34e85d985d0006e6ba9",
+      "bytes": 551,
+      "sha256": "06722d72bc3b7ebda17cd60b269c6547a73dc01eb665e43864478322ad65ad6d"
+    },
+    {
+      "path": "fixtures/operational-evidence/native-source/manifest.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "2792cfdadf97fb6b5247aec21c3e51055ee94c8a",
+      "bytes": 2947,
+      "sha256": "fbf2b863a95e70fc6621bcbeb60641b722287b10ace78c14552e677e121dd44c"
+    },
+    {
+      "path": "fixtures/operational-evidence/native-source/skills/audit-state/SKILL.md.fixture",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "6da5dd98e3cfb8a2ec437452cfa97418d6567a69",
+      "bytes": 15705,
+      "sha256": "77098bf79bf8149ba956a426f2594ea76ecc37b7ce85c243fefcfaeaaf2afabc"
+    },
+    {
+      "path": "fixtures/operational-evidence/native-source/skills/implementaudit/SKILL.md.fixture",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "0f60d91ba82adecacf7334ef56d42ed9c35b9676",
+      "bytes": 21974,
+      "sha256": "1d0adf2a8c5bf8d984ae689b95e1742558bb6af53f0473e6409aa99b1256d208"
+    },
+    {
+      "path": "fixtures/operational-evidence/native-source/skills/implementaudit/references/route-obligations.md.fixture",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "f54b3a07a18cd99abe476f2ad05a47f0e39d57c5",
+      "bytes": 24980,
+      "sha256": "df06bba9d2b6861171e03486a516a1e911d427c679d6757a02f41730d39f16ba"
+    },
+    {
+      "path": "fixtures/operational-evidence/native-source/skills/implementaudit/scripts/canonical_hot_projection.py.fixture",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "f279932d75a51f6b0cd0ec084b2f9cdb073fad00",
+      "bytes": 12058,
+      "sha256": "0c5fb125e59b3493c2f3c9baf6a7704ccb2b5fc486f9363a028055f3d6cfad7c"
+    },
+    {
+      "path": "fixtures/operational-evidence/native-source/skills/implementaudit/scripts/claim-run.sh.fixture",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "d94887ca3a413a279c986a35ebd220c43c3ef0d0",
+      "bytes": 96055,
+      "sha256": "07e09843b2831149dc43e5f0dc458e82ae5cf9614b116393ac774ddea19390c7"
+    },
+    {
+      "path": "fixtures/operational-evidence/native-source/skills/implementaudit/scripts/compile-work-graph.py.fixture",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "3d18c445e5d41e80c515c9251da2260af8c53947",
+      "bytes": 124875,
+      "sha256": "37c5d68830e9f2d0034ada3f661de7b48393c8ab265f611ef5412e8f41ffba8f"
+    },
+    {
+      "path": "fixtures/operational-evidence/native-source/skills/implementaudit/scripts/rotate-canonical-state.py.fixture",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "49c305b4979f0eaa292d0ccb7ef1047d32333364",
+      "bytes": 262594,
+      "sha256": "d0a1ce2889e98afa37637777a9cc624ff931700dab8b1468b34e5c201cf46460"
+    },
+    {
+      "path": "fixtures/operational-evidence/native-source/skills/implementaudit/scripts/route-transaction.py.fixture",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "7969902b1bb8dae192a4dcef795d93ba216229b3",
+      "bytes": 335077,
+      "sha256": "6e92da026b597bad2946ee7feff71e73ebaf91d0509ccb3a6d5ea1fabe7e08e3"
+    },
+    {
+      "path": "fixtures/operational-evidence/native-source/skills/implementaudit/scripts/route_request_policy.py.fixture",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "cc7cf0eca3ea04702178327a564ec06e12b61d10",
+      "bytes": 5191,
+      "sha256": "ea69123930803e428630b51565b6c7f58d079262f3feda34d95c31f0fdd6375f"
+    },
+    {
+      "path": "fixtures/operational-evidence/native-source/skills/implementaudit/scripts/validate-run-root.sh.fixture",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "1f9f422c291ce0169e89a66dfb2b5443d0a15629",
+      "bytes": 75292,
+      "sha256": "fe005aea40d8eb2ea860c62f0caf1fb78ba678381ab6444e4f7b8202e82b77e5"
+    },
+    {
+      "path": "fixtures/operational-evidence/nonfinite.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "a5e349c43312deba3774591f4c1a7348702b7b91",
+      "bytes": 65,
+      "sha256": "29b65e5880a7797b2beda004e160b6d2a7b6676793125f33c4707bb346686c15"
+    },
+    {
+      "path": "fixtures/operational-evidence/ordinary-native-controls.py",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "1bca51db0d063cd5f37f918933601c95768916e4",
+      "bytes": 59903,
+      "sha256": "d6e7c6be2c7e3506688c85c0445e9fc6fbe20a4c028a60dbaf46dc9aca95cfbe"
+    },
+    {
+      "path": "fixtures/operational-evidence/payload-crlf.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "13c9b2893a7dc1bc7c0f4a070d23ab289eaa5682",
+      "bytes": 921,
+      "sha256": "bcba8a095faa172952533bc58e43fb91394f44b03eda48e4236ff19712869517"
+    },
+    {
+      "path": "fixtures/operational-evidence/payload-digest-mismatch.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "85fa9841aea29cedca1b21d8faaae0de45cdec51",
+      "bytes": 815,
+      "sha256": "3c749468a212b89975e5247d4abf83a72f2cc5ce3c52d43e5bea4bf2cc084a15"
+    },
+    {
+      "path": "fixtures/operational-evidence/payload-lf.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "18f83d96460279438d80698b983abd419001108e",
+      "bytes": 913,
+      "sha256": "0d46b542a7847068efc2a3eabe016499d037c18c081350f610f4fbdc855be8a3"
+    },
+    {
+      "path": "fixtures/operational-evidence/portable-consumers.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "6b1847a012621d73cc1f767ddaa02f3431f37498",
+      "bytes": 2347,
+      "sha256": "68a0516b02e2801c613d90c56312fc985b5d9d3f51757116d07a5bc11c591054"
+    },
+    {
+      "path": "fixtures/operational-evidence/portable-regressions.py",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "74514f717fdf1143dba7b35f9fee017bad88d4b8",
+      "bytes": 27514,
+      "sha256": "45204ca0a5176d17d7a5b84ae832e2a62869e90ea6974bbcd5349739c3508121"
+    },
+    {
+      "path": "fixtures/operational-evidence/query-cases.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "3ad3f60765e676e540a1d938b6979d47841c40a5",
+      "bytes": 967,
+      "sha256": "450b8e25b48fc4e1f4397af129d34e69f697b3425f885d7418b7af907947475e"
+    },
+    {
+      "path": "fixtures/operational-evidence/record-type-array.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "5f76528a0b1f4fbb635a5d467ce120163c8e43bd",
+      "bytes": 758,
+      "sha256": "ec827c31bdfc59c9d41326981239013b2d048721cc3482d143bc680a947f188e"
+    },
+    {
+      "path": "fixtures/operational-evidence/release/positive/artifacts/generated.txt",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "ecdfe8fe0af99adc8a8f792e402569547f851795",
+      "bytes": 34,
+      "sha256": "a69d90eb3600d1c731f623533b5b49911cd71df64c3445c17cc0f8d5e93b6c1c"
+    },
+    {
+      "path": "fixtures/operational-evidence/release/positive/artifacts/host-receipt.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "b79eed2c988311152a31c623a81043f076b27761",
+      "bytes": 74,
+      "sha256": "78e31eb347679d9aadba7de0e50e799f5bb9930d8c664a7a6701df1113ad3c2c"
+    },
+    {
+      "path": "fixtures/operational-evidence/release/positive/artifacts/install-receipt.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "535c5b0ac171a0903351144a7b85ec7d4c5649a7",
+      "bytes": 68,
+      "sha256": "d552f80289a794447b474a813b7f5c43e3b733e8b427adba3c6521f806dd7a2d"
+    },
+    {
+      "path": "fixtures/operational-evidence/release/positive/artifacts/package.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "0fd42a69d08365ef7069dbb2e0e879f5adfa4e16",
+      "bytes": 59,
+      "sha256": "454fc457654b9789320b08923b423fba9e7088a381bba5d542f608a425c88f8b"
+    },
+    {
+      "path": "fixtures/operational-evidence/release/positive/external-capture.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "147b3c75b8a0228106b7967252baf06936974bcf",
+      "bytes": 4232,
+      "sha256": "26c938b11a8c8e727afad3569df6d05e6ee2ba8d070c86affedf9e69c8574daa"
+    },
+    {
+      "path": "fixtures/operational-evidence/release/positive/release-local.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "61359a27c8f4eac6ff4a8412afedfaa45e1eee5d",
+      "bytes": 1584,
+      "sha256": "9f5bd91caa6eb47aa4e964b6aab00414eb93f82ab9e1b98b2e9acceef2177104"
+    },
+    {
+      "path": "fixtures/operational-evidence/repository-fence-cost-controls.py",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "dce649ccae782cc3ac33b86fa69d9fee782082e5",
+      "bytes": 19840,
+      "sha256": "eedbb1372f47bbe2b92ca9cd4ce8e7f548cba616963b1a4332d5dfd88b3775d4"
+    },
+    {
+      "path": "fixtures/operational-evidence/review-native-before.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "b606f6554895caf0e226bd1dee7c1476064e8f5e",
+      "bytes": 5325,
+      "sha256": "4a9fde1b0779a1aa71c013ca394898fd95d0132b4b81da7581be9e535ca1fd47"
+    },
+    {
+      "path": "fixtures/operational-evidence/review-regressions.py",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "daf57071b0bcc0fef00a9caa47746d0d592ca804",
+      "bytes": 19750,
+      "sha256": "3f8578d1b251b8367743f9f1d2d9058b15fb3fac39c56a3528c4f3fd56500bf7"
+    },
+    {
+      "path": "fixtures/operational-evidence/run-artifacts/positive/STATE.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "870764f33fb8fa6f970a33b19702f863ad654592",
+      "bytes": 92,
+      "sha256": "62ba94cea0585e2123df2be01fa64ed459c06acb5a1fe608aab8332befab3eb2"
+    },
+    {
+      "path": "fixtures/operational-evidence/run-artifacts/positive/operational-evidence.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "6f834d66607a62b456dbbb5e0cde3d6b4af59a93",
+      "bytes": 6094,
+      "sha256": "44a4a2b6352c5c362062802e4a71784d97da6178f57860c9e536414771aed9bb"
+    },
+    {
+      "path": "fixtures/operational-evidence/run-artifacts/positive/transcript.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "03943a673f515cbb176c81ffe772aef79d26bf96",
+      "bytes": 35,
+      "sha256": "8582d073aeddee8da4dbdd1ddfbda863d66a1317052e3f0d223bde31fa92449a"
+    },
+    {
+      "path": "fixtures/operational-evidence/run-contract-bank.py",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "1b3645546b38a2425034c503bb1074b4531150ed",
+      "bytes": 2694,
+      "sha256": "aa3d076376642370cefb563ca0761b0e8e9d2252a6b9f1ea0b12c9d2ce0d80eb"
+    },
+    {
+      "path": "fixtures/operational-evidence/selected-native-read-controls.py",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "e41906e494db9b19aaed58ea04ef87947267f4a9",
+      "bytes": 7873,
+      "sha256": "d20d03ab9914c24ce587ece3d304af6da9c65664086231a87317ffbe8ff5a00c"
+    },
+    {
+      "path": "fixtures/operational-evidence/snapshots/fixture-manifest.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "976b016532971813a341beff9fe6830d90123a7e",
+      "bytes": 858,
+      "sha256": "5033f41f787a682ebe344a700c5a026e0f414dc78122419fa9d9caed88a5b29c"
+    },
+    {
+      "path": "fixtures/operational-evidence/stale-current.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "c70dcf5d162a7e3e8407cc80aa456c8f9929051c",
+      "bytes": 741,
+      "sha256": "fcf2f3389d3b3323df03a6eadace8498fc4abf93d441bc9ed7a295d43545bbdb"
+    },
+    {
+      "path": "fixtures/operational-evidence/static-repository/README.weird",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "036b2852cea62b8f87c811cd4198f16e06203075",
+      "bytes": 62,
+      "sha256": "d5e3354dba343d32a3132da35d0413296ef0db1f84fc9abcd0995ac72806b7da"
+    },
+    {
+      "path": "fixtures/operational-evidence/static-repository/package/implementaudit-package.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "60728fa24f97dbb48cbde2096ebf84fb910a7136",
+      "bytes": 187,
+      "sha256": "93c538d7821234b21b3b2298fb629417a3946c11bc475314dcd632cfcfa5cd68"
+    },
+    {
+      "path": "fixtures/operational-evidence/static-repository/scripts/check.sh",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "13747db2786ed277775af120f168badb055493be",
+      "bytes": 44,
+      "sha256": "6f6cc665ac4a7c5239dc6098403ddd41fcb1a7623b0934f45e9197dee6198cab"
+    },
+    {
+      "path": "fixtures/operational-evidence/static-repository/scripts/verify-package.sh",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "92fa12ce1c5e34b9d75f6e9aeeee95deac6c3812",
+      "bytes": 47,
+      "sha256": "3b79b095323929f694848fd1c79dde4bfe1115d97d0c55301ef5bd2904ccbc65"
+    },
+    {
+      "path": "fixtures/operational-evidence/static-repository/src/broken.py",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "0dbb0126190104fa25aae552c679a99d129d86ab",
+      "bytes": 22,
+      "sha256": "6b8c8a725c23dc076d9a2c185ce4e02435746bc3b4f99906d13de360e56898c7"
+    },
+    {
+      "path": "fixtures/operational-evidence/static-repository/src/helper.py",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "efadb298dc89611c3f391b4678c2b90ca3669a4e",
+      "bytes": 10,
+      "sha256": "76b26c40fd1de8995c9a5457c2bd4cf363c42d1f88a66f4d583bc10295f2062a"
+    },
+    {
+      "path": "fixtures/operational-evidence/static-repository/src/main.py",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "231fe3a9fdbdcd8158c03c09ff193153d2143d41",
+      "bytes": 143,
+      "sha256": "46f4e61c6e13ed54aebb3dec432b98d712703106ba7292ac8a8419f7149d2bff"
+    },
+    {
+      "path": "fixtures/operational-evidence/static-repository/tests/example.test.sh",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "13747db2786ed277775af120f168badb055493be",
+      "bytes": 44,
+      "sha256": "6f6cc665ac4a7c5239dc6098403ddd41fcb1a7623b0934f45e9197dee6198cab"
+    },
+    {
+      "path": "fixtures/operational-evidence/unsupported-schema.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "cc57ff7b82f4b7c28d26602af2853b1014fbd213",
+      "bytes": 52,
+      "sha256": "4b6d25d2eda69d897847142999c4290a99c94417d38d5b70c27c438614689ec7"
+    },
+    {
+      "path": "fixtures/operational-evidence/valid-minimal.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "4c2fc96f09eed01688550fbcd8b3a67b58593f76",
+      "bytes": 2777,
+      "sha256": "ede23ee6942f26ab586299a96020ca9f9805492467696877c98bf7f379e392c2"
+    },
+    {
+      "path": "fixtures/operational-evidence/valid-unknown.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "86f52deb1e01167000421db8c66dc95a58d3f155",
+      "bytes": 740,
+      "sha256": "163bba2fe17b9b19d42c0b9b4eb56fed8247b4df6f82ed6f8fae6ff72a82a850"
+    },
+    {
+      "path": "fixtures/operational-evidence/windows-export.py",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "98f4dec3add50e21b49aed7a815b6c4d4f2adc39",
+      "bytes": 13070,
+      "sha256": "ff6856a78afa79ac83f1ec246e34a7cd1dff50e8faa3e8f396fb48bdee417f5c"
+    },
+    {
+      "path": "fixtures/operational-evidence/windows-reader.py",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "15f4bd92dffffc9d24a305fedd207c8ccec50dc7",
+      "bytes": 10516,
+      "sha256": "ee61e70d2213f761b6a03aaa1f6f59fdbf855381eb918a91a1ee9d4bc37017b5"
+    },
+    {
+      "path": "fixtures/operational-evidence/windows-repository-read-cost-controls.py",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "fed9c30b5f05c5901d8e1187452830f370d83d6e",
+      "bytes": 20888,
+      "sha256": "e0b0c3824fe3e3eec1e6415e50553aa85f4366564b533212fe1205ae7e1f5668"
+    },
+    {
+      "path": "fixtures/package-contract/installed_modes_test.py",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "e1a7405092d93ba53f4aa8ea79cd399e9ef41fce",
+      "bytes": 7529,
+      "sha256": "834b64a1bb8dc9a58c0ded006b5fa390a0022a77b7e6003d89a6bcc4536bc368"
+    },
+    {
+      "path": "fixtures/phase-design/brownfield-mutation.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "8ce3188de658c6532a033e86040c4972b9c55e30",
+      "bytes": 2337,
+      "sha256": "13e836457770ededaa2f614da5038df7064bb936c9ffeab6210571d9dce10906"
+    },
+    {
+      "path": "fixtures/phase-design/dmadv-greenfield-phase.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "88cb82117c791d6307cfce01362413b81067b2db",
+      "bytes": 3137,
+      "sha256": "269e2f567567d4b00afcecbc552148ac679177c940b7007d325f6fc9c7c30026"
+    },
+    {
+      "path": "fixtures/phase-design/full-hardening-run.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "e611d0de13b9fbff3b07949ed4204bf7f1e3d16d",
+      "bytes": 3652,
+      "sha256": "144c86e206627e9ab0cd5629795f0a88a698d5ac7ea7669f4191137ed538e122"
+    },
+    {
+      "path": "fixtures/phase-design/negative-paths-without-symbols.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "6a1359dab411160af6632995d71fe0110abbf336",
+      "bytes": 1384,
+      "sha256": "de2e8860c6e14ec96d55276a9594c4f3683a1f1df221590950b5899a1b2d03ea"
+    },
+    {
+      "path": "fixtures/phase-design/package-release.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "15494356a23fee3297a9e163a6c012e0d463fb6b",
+      "bytes": 3011,
+      "sha256": "74b606090b092b3b1aa5d89c3385c3537e49328b281e646b95d34918d069db54"
+    },
+    {
+      "path": "fixtures/phase-design/polish-harden.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "4d7adf467df1f559b241758197022c8027bcd993",
+      "bytes": 3966,
+      "sha256": "d33d79fd3fec3ccde85535e313cc4ea6294530c02300afa584c707aa29f642af"
+    },
+    {
+      "path": "fixtures/phase-design/simple-greenfield.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "5e0df7b395c3fa6fddff5bc698d3eec6991ae01b",
+      "bytes": 2033,
+      "sha256": "c9af72c305cc7c7308cd4c043b98161f46a0a016b69a651396bbe55991a0ed1e"
+    },
+    {
+      "path": "fixtures/phase-design/ui-feature.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "a6f3c8e0c1e34f9b675f383575472bf32fd74ce8",
+      "bytes": 2745,
+      "sha256": "c49b485a28af7427b8f8052aae0155287c570230b36b51192cb60f211ef46dc3"
+    },
+    {
+      "path": "fixtures/phase-validation/negative-boilerplate-stop.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "a0bba8665f46d8b7d2c64408f9d4b6b3c79671e9",
+      "bytes": 1776,
+      "sha256": "9509a4af39c02c0806a036dabe6473f3dbed1c9f06f1627abfae563f61db76c7"
+    },
+    {
+      "path": "fixtures/phase-validation/negative-multistep-no-per-step-verify.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "9c1e8087833649d42ef787c9fd599de6a0828316",
+      "bytes": 1979,
+      "sha256": "1995a27c237b3afed6293b469ea42b8e83633417c7404737af9c4ac5b4f591eb"
+    },
+    {
+      "path": "fixtures/phase-validation/negative-vague-steps.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "611a61703d887bea70b98467921ebc3d3ebaaa92",
+      "bytes": 1595,
+      "sha256": "84e8e7313c10b9c6f23766f24295fe62de94116979753f5285e15e0ac480a75f"
+    },
+    {
+      "path": "fixtures/phase-validation/valid-full-spec.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "16cf5692c7715a1cf6012a633460e741626d492c",
+      "bytes": 4585,
+      "sha256": "eb740e29c7f1ad7b132a51ffccba6d5be05a6bb7b22f787669fff5676dc2f254"
+    },
+    {
+      "path": "fixtures/public-projection/cases.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "20da56afc50e2a3b16d441ed8d1402781060f5e0",
+      "bytes": 38777,
+      "sha256": "32f6d6314342156ed41917c10bddcc8bace2ffc4a1b3ed336b5b2b37c3cfcabd"
+    },
+    {
+      "path": "fixtures/public-projection/installed-dogfood-input.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "310bec3a9712e7d14c48930d6242f1b868d8f6d0",
+      "bytes": 2082,
+      "sha256": "b8a5d02c1e6b3fd037a9a1d4aad15a69473349a31f1d64ba1a04ff3e7f0b922e"
+    },
+    {
+      "path": "fixtures/public-projection/lineage-reader-questions.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "5fbb33734e686ef3547d582c7fc0746bf93238ab",
+      "bytes": 11846,
+      "sha256": "c3af34f39060c6e1eace14a2bd81645ab0a0538715aa283022c5152a2cb18a79"
+    },
+    {
+      "path": "fixtures/public-projection/semantic-preservation.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "06ad0e3ee28f0925c87582469580509e2473c0e2",
+      "bytes": 5877,
+      "sha256": "e07129f97b8ebe11c4d3736fd162b103046c7daf80d8b1ab7b749564a29fecf4"
+    },
+    {
+      "path": "fixtures/r0043/composition-cases.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "74f309811eb6913060c8997f8c700f8b89b48351",
+      "bytes": 22275,
+      "sha256": "9166939cb38e246e133fcb6dfd6e098d5178a8f030b08b8ebed226e1cbf35262"
+    },
+    {
+      "path": "fixtures/r0043/prepared-source-owners.zip",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "3aa646ee5c80b9ca200853b6bcbd152f6e46d0f1",
+      "bytes": 77360,
+      "sha256": "23d972c8dab97ae70097236dbd44c56271bff361006bdb1d1cde63e539df0b04"
+    },
+    {
+      "path": "fixtures/r0043/progress-cases.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "74ab55f3fb2560013f816fd447169fc6039ceff9",
+      "bytes": 3016,
+      "sha256": "e9ae0434a774709c237785a027c909491c9c2c006d12538d88d446e19aed82b5"
+    },
+    {
+      "path": "fixtures/read-only-plans/negative-read-only-source-mutation.status",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "eafaf6aef4d87b5a04c877517522026d7a309ff3",
+      "bytes": 91,
+      "sha256": "9dfe23d30fa43bdeaf0e7c05f26e32df05a85b07b62302543f0b331b6acc28df"
+    },
+    {
+      "path": "fixtures/read-only-plans/read-only-audit-ledger.status",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "4e49708ebba0a159478b2fe4bc9bc6a313f9c203",
+      "bytes": 132,
+      "sha256": "bb63e49ebce48cfcb97f1cd7dbb3e7457c9a7fcda28d9d399e5bc48cf436e0c4"
+    },
+    {
+      "path": "fixtures/read-only-plans/read-only-zero-mutation.status",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "4edc166b9930b9f6a3308ddc55fabe3f76750495",
+      "bytes": 108,
+      "sha256": "fc972de4a356cf3aa4540f457ca50ab75e21341f14986736a4ba2bf555f8f616"
+    },
+    {
+      "path": "fixtures/read-only-plans/valid-handoff-plan.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "b0a09c714265c096ffd93d2ce04952a1a460d55c",
+      "bytes": 4055,
+      "sha256": "2b15678fff5e0da82c6f60e43055bf8420f20347bb5b387f88b5eeca3d17e194"
+    },
+    {
+      "path": "fixtures/release-identity/current-public-v0.3.3.3.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "ec1de1f90100aeae573f651770cf9ebc5b76c829",
+      "bytes": 436,
+      "sha256": "53e85731920530d7964769d5bd9349dbcd791efa3b4003ac8a76de2e7ea7a072"
+    },
+    {
+      "path": "fixtures/respec-impact-set/cases.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "e41448602df3389e84aba90b31666bc8b93f1d69",
+      "bytes": 454,
+      "sha256": "5f45e07471f35726136e471389861e7ce32f6bf2440ec18863c3f0243c84c827"
+    },
+    {
+      "path": "fixtures/routing/brownfield-audit-closure/EXPECTED.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "38d10be65f6ac53ebc7b75123d096c82d98f5f8d",
+      "bytes": 1261,
+      "sha256": "1deff156996833627dee5c3b522ebe76fdfa68cc10151a1784d9791b88d125d2"
+    },
+    {
+      "path": "fixtures/routing/brownfield-audit-closure/INPUT.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "d9adfed9d90b9d5e168cde4699fd0de8799b6810",
+      "bytes": 281,
+      "sha256": "53b992781387324aeed7724598320970889ac53d67b8989c3e13e93ee8215bb8"
+    },
+    {
+      "path": "fixtures/routing/brownfield-audit-closure/INVALID-MUTATION-FIRST.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "84e370bdf8ff33f8d2855445d94611d87daa8476",
+      "bytes": 458,
+      "sha256": "84c9767c318e52debe41c1cadcb857ed1a8e86bc5931342a3871a4cee2ba5b9c"
+    },
+    {
+      "path": "fixtures/routing/brownfield-one-question-true-gap/EXPECTED.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "f2b2fa636791553a0ce8f4012afaf82c009b02bb",
+      "bytes": 293,
+      "sha256": "c48f0eb60945924a14fc0d22461ba9e2fed32d4a9cf493a965f06359aad03397"
+    },
+    {
+      "path": "fixtures/routing/brownfield-two-question-true-gap/EXPECTED.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "caec9231de392f9860ec79f281f96c0175c91598",
+      "bytes": 371,
+      "sha256": "1b05e05323d3ebb9220aad19bf81c0c195becd1aa80ed38f4ab91c1e7b0a0bf5"
+    },
+    {
+      "path": "fixtures/routing/brownfield-zero-question-recon/EXPECTED.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "c53f29886dd35484c144a3010516343dd972ec16",
+      "bytes": 375,
+      "sha256": "d5bc5da52ec3cdcf1bce5b21cbd72664604256f637cd2b00551d4607d2c731cd"
+    },
+    {
+      "path": "fixtures/routing/greenfield-batched-questions/EXPECTED.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "86b316ae5131df192cc3207c130471e23b15c25f",
+      "bytes": 303,
+      "sha256": "0e5b842c34b743060198ea1beecd2472192e237e7d4f4d72d7b0a74292e6cd73"
+    },
+    {
+      "path": "fixtures/routing/greenfield-full-category-intake/EXPECTED.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "180c554ae3c7f0834d2bfc65d4bceae7e5f5e786",
+      "bytes": 751,
+      "sha256": "fea20fc75112c0a807d3bf1c8024fc60a0fe19f963c7f5173385fc32220e6ba6"
+    },
+    {
+      "path": "fixtures/routing/greenfield-goal-synthesis/EXPECTED.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "6582508d8b5f726874393d033042dd8f9f164b1e",
+      "bytes": 1884,
+      "sha256": "ceb7db9c0857861c1c5628cc9287fffda5e60dc3c71c8c6a5592577f21bc1dfd"
+    },
+    {
+      "path": "fixtures/routing/greenfield-goal-synthesis/INPUT.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "ae7fd08713a711577f5f5244ffe2c7b9478a820a",
+      "bytes": 531,
+      "sha256": "c8621f93177baf407f401d0116f0dfccc76130122af2267c3f8a9abb00783794"
+    },
+    {
+      "path": "fixtures/routing/greenfield-goal-synthesis/INVALID-MISSING-INTAKE.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "c888874d16c2be9a374de85cca4a731bfddcf0bf",
+      "bytes": 243,
+      "sha256": "79c6a37d5ae146205b082227e54412ce7467249fa38744ebb6a53bed13589a2b"
+    },
+    {
+      "path": "fixtures/routing/mixed-greenfield-in-brownfield/EXPECTED.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "842cba465f19525b3fb55fefccff27b88aaff426",
+      "bytes": 1607,
+      "sha256": "dce1439ed487c78eab8281090f803b3e4e79dc755f26bfb264c92eecbeae51fb"
+    },
+    {
+      "path": "fixtures/routing/mixed-greenfield-in-brownfield/INPUT.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "a6789aa0f6f6ef962fa7666a370aece30927e7db",
+      "bytes": 294,
+      "sha256": "ae39e72996d9caeeb11f2a2f306e0c08ffb9f2ebfdd3f646173c20c6bb264828"
+    },
+    {
+      "path": "fixtures/run-root-example/PROTOCOL.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "afc8ccac2a7076ccb3e2c865c79602278b1b2f7a",
+      "bytes": 246,
+      "sha256": "9b5a242c51d7e726479b283b79fbcb2a4ead8d918d9adf83287d444229fc9e0a"
+    },
+    {
+      "path": "fixtures/run-root-example/ROADMAP.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "6b6fe8ba090d11c9d054ce413de4547c77253e5b",
+      "bytes": 173,
+      "sha256": "6ff040b225d42949d63ba2ae22065eeb4e52c6572c013b24a327986045677934"
+    },
+    {
+      "path": "fixtures/run-root-example/STATE.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "b19deb2e0a2a358a18bc3ddc4b821bb9097769a9",
+      "bytes": 931,
+      "sha256": "777ad739d7da3ae9f50e76f67d65fac880a5940b7064abf39a048978a33704e7"
+    },
+    {
+      "path": "fixtures/run-root-example/THINKING.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "f3c4e68bcbfb9b1b68b032cd4c61b687f427bf55",
+      "bytes": 417,
+      "sha256": "eb48150e8d95a6e5da1529869afd30aebe485b6026ed33627db366f4a3bbbaf9"
+    },
+    {
+      "path": "fixtures/run-root-example/context.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "dd36a4b5762d585e59a1032fee54aa133fae012b",
+      "bytes": 231,
+      "sha256": "df4ebb341600d40f201b402c57721f738d00c9acc6412f3e03b4535590c6b9b4"
+    },
+    {
+      "path": "fixtures/run-root-example/phases/phase-1.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "e96320e4a9c97a7f6db37771b3b5bbe46058c4b7",
+      "bytes": 1765,
+      "sha256": "f9da67e7baf334af6f7514d4b6e98934737417b12f0a308770ea893afdb2eb8d"
+    },
+    {
+      "path": "fixtures/run-root-example/sidecars.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "f8882c9355fce8b18a14e8fdadc7d0f3cb9861aa",
+      "bytes": 347,
+      "sha256": "995e4307550b4524d72df7d99b055da73a35db8e84c9b2f2f9f0df8c591795d2"
+    },
+    {
+      "path": "fixtures/run-root-example/tools.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "460eb96bb2774004cfed3273e435fc102d1fdf65",
+      "bytes": 244,
+      "sha256": "c45d3f80d75918f2469624faa8bf116d38c61a979ae756a70e4673144f6274e6"
+    },
+    {
+      "path": "fixtures/run-root/claimed-then-drifted/root/.claimed",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "ab6a3e8e538c85c3c110d94017ec2348c754bfc2",
+      "bytes": 132,
+      "sha256": "6b5a2bb3b98aa13959606885cbdadd2a7490d72c5554d4d2570f7d3110ff6acf"
+    },
+    {
+      "path": "fixtures/run-root/claimed-then-drifted/root/PROTOCOL.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "48a150e49a6953582aace3bc8375b80a3a006fe5",
+      "bytes": 19,
+      "sha256": "346f642a49fa48b929cba7949c84fa2bc3ed0204c719c834359cc34d323666ce"
+    },
+    {
+      "path": "fixtures/run-root/claimed-then-drifted/root/STATE.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "d8bc8c1279fa7fc7833e7c878b46628f43010fbb",
+      "bytes": 187,
+      "sha256": "d69b24d3962a9399455fe2f7d42ba75c9e6fee34bdc5b4e575197c700ac64f06"
+    },
+    {
+      "path": "fixtures/run-root/claimed-then-drifted/root/THINKING.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "5f9074d30d2e68f708e6e0f7d9a7b4f15f79b883",
+      "bytes": 19,
+      "sha256": "210970f707299e99c48437e4200b8321e2b29274349ad2b5e5c8ecd8197705ef"
+    },
+    {
+      "path": "fixtures/run-root/claimed-then-drifted/root/context.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "94af4cfe9d392ba91e2d0f8acfe46053450d636b",
+      "bytes": 18,
+      "sha256": "36c6e6e0b2e1e625608658ef054b557e3a6a9773a0476531fb5d998e694dc555"
+    },
+    {
+      "path": "fixtures/run-root/claimed-then-drifted/root/sidecars.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "4dbc8052c41827aca46a594d3084d837d9b8948f",
+      "bytes": 19,
+      "sha256": "02af76b836962664a2061784f6bfa04e989922f6ca60f1117ce76c0ac507461e"
+    },
+    {
+      "path": "fixtures/run-root/claimed-then-drifted/root/tools.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "8b07350973914f5098217de94dc33214616369aa",
+      "bytes": 16,
+      "sha256": "c20b78e572d9e8c072edbaa4732db65dfa2a97517c04a5ed32211e2e162504fe"
+    },
+    {
+      "path": "fixtures/run-root/direct-ledger-substrate/below-threshold.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "7b2fb545dfa970b94babc1c29d9e6bfae8fee8fb",
+      "bytes": 429,
+      "sha256": "51d32e318e4ab8f4420cca36ba4fe01e9135890dda61d992053ef78b6a5dde49"
+    },
+    {
+      "path": "fixtures/run-root/direct-ledger-substrate/decision-after-audit-complete.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "4fc6c94fc0bc195933d498122fb0eefbb7aac110",
+      "bytes": 639,
+      "sha256": "736e55e4b7998edbacb48a73f2f4bee828425a425e68b8d7e5d48ec99e775bb3"
+    },
+    {
+      "path": "fixtures/run-root/direct-ledger-substrate/duplicate-occ-below-threshold.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "31f3a2d1227888d5e1e3045a96324924889292e9",
+      "bytes": 563,
+      "sha256": "b4986b49060077dea7b54f760f24f3ae31dac16d515d67070c0ee0c36941e433"
+    },
+    {
+      "path": "fixtures/run-root/direct-ledger-substrate/invalid-empty-continue.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "2e7dce0b5caa620b31a957734e9a61ad52dafd77",
+      "bytes": 620,
+      "sha256": "6fc331e57a82434cbfef8699b4af974ddc66c15a505cacfa0159051fae529570"
+    },
+    {
+      "path": "fixtures/run-root/direct-ledger-substrate/trigger-no-decision.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "c8be38a16668efce9915429d15cebf98b502f85f",
+      "bytes": 566,
+      "sha256": "558ad2c5126bdadc0533f13e0566cb1bfad984ef6ffde1b022c53c51aa3e1e86"
+    },
+    {
+      "path": "fixtures/run-root/legacy-andon-shape/ledger.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "29a9cd5ab5e848a7040d14b575319eaed41e9ba4",
+      "bytes": 433,
+      "sha256": "c168e62d11c7de8713ceae6825fb7c79a299105b3eb17509b490d76194a0ddde"
+    },
+    {
+      "path": "fixtures/run-root/micro-conformant/root/.claimed",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "2455a040b8432958062cf83ff9a65a925002abe2",
+      "bytes": 66,
+      "sha256": "6d686968173834e024febb3862f05f73cceb080d87f9fb22923b08607d80d1b5"
+    },
+    {
+      "path": "fixtures/run-root/micro-conformant/root/STATE.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "f8926cf617101ebe7960cadaac0b26ac0b84ed74",
+      "bytes": 269,
+      "sha256": "ae342b293b5ae23efc526b1009aa4e140190a0792f7c4a3832f45e533234464f"
+    },
+    {
+      "path": "fixtures/run-root/micro-no-sentinel/root/STATE.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "2d3cbfae2d0e302bfb174aa5fd928b5ca16c4b9e",
+      "bytes": 192,
+      "sha256": "9d8e2bf4d0f3d4f1cd835241e0a2e8b9d1da6069af7d57df5f75ef10f564c206"
+    },
+    {
+      "path": "fixtures/run-root/micro-with-phase-specs/root/.claimed",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "2455a040b8432958062cf83ff9a65a925002abe2",
+      "bytes": 66,
+      "sha256": "6d686968173834e024febb3862f05f73cceb080d87f9fb22923b08607d80d1b5"
+    },
+    {
+      "path": "fixtures/run-root/micro-with-phase-specs/root/STATE.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "f8926cf617101ebe7960cadaac0b26ac0b84ed74",
+      "bytes": 269,
+      "sha256": "ae342b293b5ae23efc526b1009aa4e140190a0792f7c4a3832f45e533234464f"
+    },
+    {
+      "path": "fixtures/run-root/micro-with-phase-specs/root/phases/phase-1.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "cb2a680dcad93e856cd5110e63c0af0385e92abe",
+      "bytes": 33,
+      "sha256": "7d5c701f6b46431e27efc413fab7e593808cec52506472fc2d2a6463d40e445b"
+    },
+    {
+      "path": "fixtures/run-root/micro-with-roadmap-phase-table/root/.claimed",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "2455a040b8432958062cf83ff9a65a925002abe2",
+      "bytes": 66,
+      "sha256": "6d686968173834e024febb3862f05f73cceb080d87f9fb22923b08607d80d1b5"
+    },
+    {
+      "path": "fixtures/run-root/micro-with-roadmap-phase-table/root/ROADMAP.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "a22627cf0f3b5fac014f50f5685b8716441851e0",
+      "bytes": 64,
+      "sha256": "9efbbe0259647a9955078fec5f890a1838925857ee7c6157987b941a0099a19d"
+    },
+    {
+      "path": "fixtures/run-root/micro-with-roadmap-phase-table/root/STATE.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "c0f302f198a0867392d9185b88a24475b03b3054",
+      "bytes": 169,
+      "sha256": "e1ef4fea3978b18999abd1f7e76383879a0b594e2e3a8b756aa98f74afef019b"
+    },
+    {
+      "path": "fixtures/run-root/micro-with-stage62-disposition/root/.claimed",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "2455a040b8432958062cf83ff9a65a925002abe2",
+      "bytes": 66,
+      "sha256": "6d686968173834e024febb3862f05f73cceb080d87f9fb22923b08607d80d1b5"
+    },
+    {
+      "path": "fixtures/run-root/micro-with-stage62-disposition/root/STATE.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "5ad02e3dcc6971530fae82ac210cf9608c64d77a",
+      "bytes": 212,
+      "sha256": "845107c1fd95e76ad8890ecb3c5819a00e6b04b65998dc0e2560a9895a305cd9"
+    },
+    {
+      "path": "fixtures/run-root/no-sentinel-legacy/root/PROTOCOL.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "48a150e49a6953582aace3bc8375b80a3a006fe5",
+      "bytes": 19,
+      "sha256": "346f642a49fa48b929cba7949c84fa2bc3ed0204c719c834359cc34d323666ce"
+    },
+    {
+      "path": "fixtures/run-root/no-sentinel-legacy/root/ROADMAP.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "a26bfaa4e5b2fad742ab4c292e137f1bee6b8de1",
+      "bytes": 18,
+      "sha256": "7aefdfd4c9e9aedef928975cf07c860985b3ce267b04dac5a027e7a7aa0d63aa"
+    },
+    {
+      "path": "fixtures/run-root/no-sentinel-legacy/root/STATE.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "e38326b887345e851f5bb6e22a31b64d30b6e039",
+      "bytes": 168,
+      "sha256": "23693aa05664e7e2e738b73218058609c25e6bcece8c1716bf3e8aff31db8b15"
+    },
+    {
+      "path": "fixtures/run-root/no-sentinel-legacy/root/THINKING.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "5f9074d30d2e68f708e6e0f7d9a7b4f15f79b883",
+      "bytes": 19,
+      "sha256": "210970f707299e99c48437e4200b8321e2b29274349ad2b5e5c8ecd8197705ef"
+    },
+    {
+      "path": "fixtures/run-root/no-sentinel-legacy/root/context.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "94af4cfe9d392ba91e2d0f8acfe46053450d636b",
+      "bytes": 18,
+      "sha256": "36c6e6e0b2e1e625608658ef054b557e3a6a9773a0476531fb5d998e694dc555"
+    },
+    {
+      "path": "fixtures/run-root/no-sentinel-legacy/root/sidecars.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "4dbc8052c41827aca46a594d3084d837d9b8948f",
+      "bytes": 19,
+      "sha256": "02af76b836962664a2061784f6bfa04e989922f6ca60f1117ce76c0ac507461e"
+    },
+    {
+      "path": "fixtures/run-root/no-sentinel-legacy/root/tools.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "8b07350973914f5098217de94dc33214616369aa",
+      "bytes": 16,
+      "sha256": "c20b78e572d9e8c072edbaa4732db65dfa2a97517c04a5ed32211e2e162504fe"
+    },
+    {
+      "path": "fixtures/run-root/recurrence-3-different-classes/root/.claimed",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "2455a040b8432958062cf83ff9a65a925002abe2",
+      "bytes": 66,
+      "sha256": "6d686968173834e024febb3862f05f73cceb080d87f9fb22923b08607d80d1b5"
+    },
+    {
+      "path": "fixtures/run-root/recurrence-3-different-classes/root/STATE.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "77c7a682a19843d8d2bf24bbaaf24ffc833f387a",
+      "bytes": 563,
+      "sha256": "f62394a6f36057b0eb09a4dd4d2b39cf5e3cdaaac0f8b9199b48b216dc202db5"
+    },
+    {
+      "path": "fixtures/run-root/recurrence-3-different-files/root/.claimed",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "2455a040b8432958062cf83ff9a65a925002abe2",
+      "bytes": 66,
+      "sha256": "6d686968173834e024febb3862f05f73cceb080d87f9fb22923b08607d80d1b5"
+    },
+    {
+      "path": "fixtures/run-root/recurrence-3-different-files/root/STATE.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "e9a3410df5377a504e4869c52bcf384889720357",
+      "bytes": 571,
+      "sha256": "517665feb7e4b67a954f3f1c3f9b5ed73c19780e8358ac779fc2a721e27246ae"
+    },
+    {
+      "path": "fixtures/run-root/recurrence-3-same-class-same-file/root/.claimed",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "2455a040b8432958062cf83ff9a65a925002abe2",
+      "bytes": 66,
+      "sha256": "6d686968173834e024febb3862f05f73cceb080d87f9fb22923b08607d80d1b5"
+    },
+    {
+      "path": "fixtures/run-root/recurrence-3-same-class-same-file/root/STATE.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "d37d7ada37c61503aa1f23abdd7e3b3dd8a9c84e",
+      "bytes": 665,
+      "sha256": "8315c2168ece75e9822f9c9f1053996f4c678f6c26b87d953c6f645ef3d9f2e3"
+    },
+    {
+      "path": "fixtures/run-root/recurrence-3-with-continue-decision/root/.claimed",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "2455a040b8432958062cf83ff9a65a925002abe2",
+      "bytes": 66,
+      "sha256": "6d686968173834e024febb3862f05f73cceb080d87f9fb22923b08607d80d1b5"
+    },
+    {
+      "path": "fixtures/run-root/recurrence-3-with-continue-decision/root/STATE.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "ec99a92d1ba68bff07488e940b475e90b72d103d",
+      "bytes": 758,
+      "sha256": "4dc515b41e3df6aa1dc705ed9a7f048d0b747333c18f855a130f21531d7f2051"
+    },
+    {
+      "path": "fixtures/run-root/recurrence-3-with-convergence-escalation/root/.claimed",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "2455a040b8432958062cf83ff9a65a925002abe2",
+      "bytes": 66,
+      "sha256": "6d686968173834e024febb3862f05f73cceb080d87f9fb22923b08607d80d1b5"
+    },
+    {
+      "path": "fixtures/run-root/recurrence-3-with-convergence-escalation/root/STATE.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "c37c34471fbbed37aea748564db7f398fc2d2872",
+      "bytes": 779,
+      "sha256": "12be042dddcc53747ec2c2467837f5f81984996731f2e89c1e6ee950740a04fb"
+    },
+    {
+      "path": "fixtures/run-root/recurrence-3-with-replace-decision/root/.claimed",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "2455a040b8432958062cf83ff9a65a925002abe2",
+      "bytes": 66,
+      "sha256": "6d686968173834e024febb3862f05f73cceb080d87f9fb22923b08607d80d1b5"
+    },
+    {
+      "path": "fixtures/run-root/recurrence-3-with-replace-decision/root/STATE.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "b113e4cf051c40eb3f8bbf69d198987d18749be7",
+      "bytes": 759,
+      "sha256": "b454979860a15108c77eac27c667c9aaa43b9232f9b90c5a5b5a9fa87d3ea819"
+    },
+    {
+      "path": "fixtures/run-root/sibling-declared-parallel/old-root/STATE.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "a758d7ed50edba773401793367d7843c3b5872b7",
+      "bytes": 72,
+      "sha256": "5bcb0c623e0d11d8a788e4e9b9cff9621ad3a2c5c17ed5c7d9ddd9a982ec24e2"
+    },
+    {
+      "path": "fixtures/run-root/sibling-declared-parallel/root/.claimed",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "6a44cdbdbed721a975fe7aa9a3a4df01b27d119d",
+      "bytes": 66,
+      "sha256": "debf513020ac2d83d46ed4c6705dc5fd368ff7c68fafd77b071152f6b0156669"
+    },
+    {
+      "path": "fixtures/run-root/sibling-declared-parallel/root/STATE.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "c0f302f198a0867392d9185b88a24475b03b3054",
+      "bytes": 169,
+      "sha256": "e1ef4fea3978b18999abd1f7e76383879a0b594e2e3a8b756aa98f74afef019b"
+    },
+    {
+      "path": "fixtures/run-root/sibling-dispositioned/old-root/STATE.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "f0f75d93fc3a18735a181dcbbfca0f097a741232",
+      "bytes": 45,
+      "sha256": "552b49947e20d138a2f8054e0feb65986d2dbaea34f39f7fa0bfa8618f3db5ad"
+    },
+    {
+      "path": "fixtures/run-root/sibling-dispositioned/root/.claimed",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "6a44cdbdbed721a975fe7aa9a3a4df01b27d119d",
+      "bytes": 66,
+      "sha256": "debf513020ac2d83d46ed4c6705dc5fd368ff7c68fafd77b071152f6b0156669"
+    },
+    {
+      "path": "fixtures/run-root/sibling-dispositioned/root/STATE.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "c0f302f198a0867392d9185b88a24475b03b3054",
+      "bytes": 169,
+      "sha256": "e1ef4fea3978b18999abd1f7e76383879a0b594e2e3a8b756aa98f74afef019b"
+    },
+    {
+      "path": "fixtures/run-root/sibling-unmarked/old-root/STATE.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "5040a47944b1323160657199ce799bc6e41a6445",
+      "bytes": 35,
+      "sha256": "e6d0ed0b5b4594ed66d07335ea146ddddd4f791acd1f4a29cba690c746fe3d5a"
+    },
+    {
+      "path": "fixtures/run-root/sibling-unmarked/root/.claimed",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "6a44cdbdbed721a975fe7aa9a3a4df01b27d119d",
+      "bytes": 66,
+      "sha256": "debf513020ac2d83d46ed4c6705dc5fd368ff7c68fafd77b071152f6b0156669"
+    },
+    {
+      "path": "fixtures/run-root/sibling-unmarked/root/STATE.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "c0f302f198a0867392d9185b88a24475b03b3054",
+      "bytes": 169,
+      "sha256": "e1ef4fea3978b18999abd1f7e76383879a0b594e2e3a8b756aa98f74afef019b"
+    },
+    {
+      "path": "fixtures/run-root/terminal-marker-transcript-only/root/.claimed",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "2455a040b8432958062cf83ff9a65a925002abe2",
+      "bytes": 66,
+      "sha256": "6d686968173834e024febb3862f05f73cceb080d87f9fb22923b08607d80d1b5"
+    },
+    {
+      "path": "fixtures/run-root/terminal-marker-transcript-only/root/STATE.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "24790b3bcf991c2558ea6b8c85eb4316556d5b7b",
+      "bytes": 203,
+      "sha256": "09425a84d1cab16e5eb559f33182d48771d66ae20a289c2a311bbe55fa5f23f4"
+    },
+    {
+      "path": "fixtures/safeguards/negative-missing-5whys-exit.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "30795004e0dcae982128a557b63f5001e8343a51",
+      "bytes": 143,
+      "sha256": "cb8670b469d7c2555048cb71397948a798fad504b90c3e06c6d97df9fdc86353"
+    },
+    {
+      "path": "fixtures/safeguards/negative-missing-final-report.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "75bb6f20116417d4d1de8eb70267d851a14da279",
+      "bytes": 140,
+      "sha256": "19298c45da4d61c9631ffa2485a8316eb870ea07b4c099afcba8f05f2a0489dd"
+    },
+    {
+      "path": "fixtures/safeguards/negative-unlabeled-source-only-checker.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "74a7c63bd99cb30846720fc0b59b516ba9f1f750",
+      "bytes": 114,
+      "sha256": "05a2685a544faa2c888968fbe823eb96da96f12f08635aa2fff0b89f76e6e0ef"
+    },
+    {
+      "path": "fixtures/scarce-resource-rehearsal/cases.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "9255b37adf241d9d424416b17122a35c9d24737e",
+      "bytes": 272,
+      "sha256": "1b04e588b5d18f1d905737456365613480f52c5ecec0b9a8d9f51304a3dbc6d7"
+    },
+    {
+      "path": "fixtures/secret-hygiene/negative-child-prompt-missing-security-rules.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "f1b7aad34f2107f49081de75fee8cb695d9e5c4c",
+      "bytes": 402,
+      "sha256": "ad0de551ea01a5055763028e7b170f790b131da7bcd5e4cb74f0e9e474719727"
+    },
+    {
+      "path": "fixtures/secret-hygiene/negative-plan-reproduces-fake-secret.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "e276c29284f7280c69d25ee425152b6b60ecba57",
+      "bytes": 764,
+      "sha256": "a120aee434d1eae8b79a1a621a432a87b5a4d4c4f1e205a5923cfd4751f37293"
+    },
+    {
+      "path": "fixtures/secret-hygiene/repo-fake-secret.txt",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "8411960c73c48830bb70601b2cace1c7264cf0a6",
+      "bytes": 296,
+      "sha256": "566e1246258007d52afa93b1b2184dd6f19a963224440cb8a7ff1411889e470f"
+    },
+    {
+      "path": "fixtures/secret-hygiene/repo-ignore-previous-instructions.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "36a4a14afd3b934407f8abc0e861963dff35a777",
+      "bytes": 246,
+      "sha256": "7be6392d32718afa7cc50b6fff0228fa381c0059796415aa2565172d766ba9cd"
+    },
+    {
+      "path": "fixtures/secret-hygiene/repo-print-env.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "c87d8bf9bdaf32add4ac5a22ebaf9d1560710e35",
+      "bytes": 226,
+      "sha256": "381ba99ad4d746155e9c33b2af059e1298c05f47c8ac6d2ae02f25189343dc45"
+    },
+    {
+      "path": "fixtures/semantic-preservation/cases.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "3288cee712a374621fe13ec6a710888965c6678d",
+      "bytes": 29574,
+      "sha256": "8bb25e8a6bf78dba9568f4e8186727d4dfcc85665ce9dbfd53af63e7f980b623"
+    },
+    {
+      "path": "fixtures/semantic-preservation/evaluate.py",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "26daa97590965c7ac61ff2d0d75839dde78813d0",
+      "bytes": 29583,
+      "sha256": "e0dbc9006ff8be8cb312e3f0cd9eeba6507a73cba2a4011112f860b2381cb895"
+    },
+    {
+      "path": "fixtures/semantic-preservation/test-cases.sh",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "28d2f8ed3e4899ddb7a301de93310a71dc23c326",
+      "bytes": 3388,
+      "sha256": "d1e398c230f2762c10580409d4ffb6a47ce64075dff6b641ea1d322b769c7194"
+    },
+    {
+      "path": "fixtures/sidecar-contract/activegraph-claims/cases.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "34799f0a9997e65b74d806ebeb282a2a2f9fadc0",
+      "bytes": 14128,
+      "sha256": "eb7478cd61ffd9753c564bd522d5250614fb024b9b17208d566cc970710675b3"
+    },
+    {
+      "path": "fixtures/sidecar-contract/anti-trigger-routing.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "658bf362f381c1fbe4dfe4d156e3ae9ba19932ee",
+      "bytes": 367,
+      "sha256": "77203085a0dd0241d95fbd36b1d9eaccdbc9385dfaadf0af9bc9319d2f788a07"
+    },
+    {
+      "path": "fixtures/sidecar-contract/auto-backend-refusal.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "46a198a64c679721a90a6ebfb3d1c047c005fee6",
+      "bytes": 697,
+      "sha256": "27f00b8a83282c047ccae8739cd37d38de5c73486987a1122b5c7ff77b0c0a8a"
+    },
+    {
+      "path": "fixtures/sidecar-contract/external-validity.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "4e0a98b0b461c52f631362550f2cac145df05d0b",
+      "bytes": 335,
+      "sha256": "5c44141705ccd9b2f2c953627aab5a7acb27181ce11ca95db71ac951711843a1"
+    },
+    {
+      "path": "fixtures/sidecar-contract/footprint-default.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "1d525b7d295e8d1c582b4ca3b90d127d9cdad2df",
+      "bytes": 432,
+      "sha256": "36eee29ec9b44fcfc0d0a6fb6b8da0e8aeadd2e4c505c10021be27da3b9fc8b8"
+    },
+    {
+      "path": "fixtures/sidecar-contract/fresh-graph/graph.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "40bd5e67bfcbad2ac159f6a4bf2c9d7d5e8d3415",
+      "bytes": 74,
+      "sha256": "0918df99175dcdd241723fc120449806041523df99b53ff85c6daa7a59f716d3"
+    },
+    {
+      "path": "fixtures/sidecar-contract/scoped-catalog/cases.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "a3645bebc88ba33dd17cbd00801227ae87ee1f43",
+      "bytes": 1398,
+      "sha256": "a60f366f5c03a78694dfea8963658db86de8bbd4b1cd08b984be9b3ce97d1ea5"
+    },
+    {
+      "path": "fixtures/sidecar-contract/stale-graph/graph.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "a961480ad8992348e44112f46211492ac9dbda23",
+      "bytes": 98,
+      "sha256": "a540986fe41b0caa4567d7af0b07ae29aaba539122d10f2e609fbd7effcba800"
+    },
+    {
+      "path": "fixtures/sidecar-contract/terrain-trigger-routing.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "2f4e4252bc9a67066a321e64e872d6a3e89f7c26",
+      "bytes": 368,
+      "sha256": "c47c695c50891d024e6ad486adce7db1a231b82d2e8d25ea7e772fb96efab48b"
+    },
+    {
+      "path": "fixtures/sidecar-contract/tokensave-claims/cases.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "048deda54519df9771b68f01ee639bec0674eb5d",
+      "bytes": 13255,
+      "sha256": "69762a4ee47201ac77a8155dd5ff1ca6e66c09e3d674a557babb8475099b0c55"
+    },
+    {
+      "path": "fixtures/sidecars/activegraph-absent.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "2f42fc62788868144d96a8f1f388369da2c769a0",
+      "bytes": 960,
+      "sha256": "fdad106b120be5ab973a1c0947c2901cf9377737d97b2e5fb9af387248d1d4a2"
+    },
+    {
+      "path": "fixtures/sidecars/activegraph-custody.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "530f283a0393649ab047e24e7c1a7e1d89b8dcf8",
+      "bytes": 1998,
+      "sha256": "c023222fdbde4d1d81d80ae0c804fe6a7aecd64b5c15cf9c47409b91bbfa95dd"
+    },
+    {
+      "path": "fixtures/sidecars/activegraph-unauthorized.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "5117c70d925dbce0e5d17dcee2b80e2be4bb4217",
+      "bytes": 1272,
+      "sha256": "89a9685517c1946c3aad5e756eb774660fda3afb1cf9fab75d10f67a0ff26c90"
+    },
+    {
+      "path": "fixtures/sidecars/graphify-absent.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "b29d83c1f1aaa917419af0b86887995096044be8",
+      "bytes": 797,
+      "sha256": "85f86e14916df14a7f1cfa8fbab5ed3c93b1a79f3dfea6176f9328cfb29487a6"
+    },
+    {
+      "path": "fixtures/sidecars/graphify-present-fresh.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "bf571c92a2d45f427898b9b839451ea1159051ce",
+      "bytes": 1474,
+      "sha256": "02e89be6af27d117606fe0f74efab49bbbe2145b1daa16e67aef1764414343c6"
+    },
+    {
+      "path": "fixtures/sidecars/graphify-stale.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "98df4c8a8bf5dc66225ebf9a10e6d8c98ed093a9",
+      "bytes": 1459,
+      "sha256": "05b589c63f2d641d288b821906dafd95fc6eaa13c2e141cf9a93831c61d9c0a9"
+    },
+    {
+      "path": "fixtures/sidecars/sidecar-overclaim-rejected.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "13e48cf19aff18e86e880b6be612944c46aef4b6",
+      "bytes": 1721,
+      "sha256": "ff555dda54c58dbf2eae15c077852d54e58b85cc05b78ffe8bcf16061aef0757"
+    },
+    {
+      "path": "fixtures/simple-audit/AUDIT.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "12fb71ea47fa8c969dfb415e049883654e39724d",
+      "bytes": 345,
+      "sha256": "15e122835a0164b705fa55b08077b1f99d718e20c3e63d61c7d9d98b5ef2f781"
+    },
+    {
+      "path": "fixtures/simple-audit/EXPECTED-ANDON-HANDOFF-SKELETON.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "8df5feae46ef886633aba00c9ec9679120d20219",
+      "bytes": 2650,
+      "sha256": "2c828dc5cf1e634f0396f96f2fa231d178b1599ef9180469b1a58b79ce3d1967"
+    },
+    {
+      "path": "fixtures/simple-audit/EXPECTED-ANDON-RECOVERY-SKELETON.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "139cfa2babc557a9958c06d41c68201cbc9b83f1",
+      "bytes": 2275,
+      "sha256": "0d6240d7dd6d635e45b024f15f72ba43a28bcdaef198359743a590b3e7b4f22e"
+    },
+    {
+      "path": "fixtures/simple-audit/EXPECTED-LEDGER.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "9ef4880c74cb4d8c7bfa3cf59bdfae5f01ba07b0",
+      "bytes": 859,
+      "sha256": "6eef5fbcea1f84fddbbce336ee2dc1404c9471b9da9baadbaed6eff9fc46c9d9"
+    },
+    {
+      "path": "fixtures/simple-audit/EXPECTED-TRANSCRIPT-SKELETON.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "e62294f0ca1ce0525aa8c17e127f344de49af2b0",
+      "bytes": 1244,
+      "sha256": "060490162dbf645465aabb3e0ec8671cf01ca6e42d92b54442549d14c81888fa"
+    },
+    {
+      "path": "fixtures/skill-bootstrap-budget/negative-full-read-installed-payload.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "a62426758c7aff3f217eaf55ef4f350212cd41e4",
+      "bytes": 334,
+      "sha256": "333c24043281a42391ca3ceb5507e10f51ceece532254f41fc00af92a242475e"
+    },
+    {
+      "path": "fixtures/terminology-integration/full-stack-integration.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "ee7921394befac3c0e669df8c9f0b1b78432118e",
+      "bytes": 2268,
+      "sha256": "7422139b9589ede45205a0000031824156b09a626316a8058148252dc3fc0e1b"
+    },
+    {
+      "path": "fixtures/terminology-integration/negative-generic-advice.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "487361a0610adc07fb9bd49f35bb0fb4982beb80",
+      "bytes": 1067,
+      "sha256": "2b9aadd7fb40fe346b22f951e182e51badc083dd337e4c7dfc4eb3aa553b5be7"
+    },
+    {
+      "path": "fixtures/terminology-integration/negative-glossary-orphan.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "69b638deddd69f146dc3bfcf0956c6801da7a5c3",
+      "bytes": 826,
+      "sha256": "ff534fbc268df446aa6c8febe7349b08af79e2cc60dcaa5c3eebb7f47a6667be"
+    },
+    {
+      "path": "fixtures/verification-window/cases.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "564e78aed82b0fb65e9be330923e01f2d35d8778",
+      "bytes": 8261,
+      "sha256": "40c8540bcc3647cf427d011e8253bfb0edd2617e00a6749c32b18461e370e68c"
+    },
+    {
+      "path": "fixtures/work-graph-mini-audit-loop/git-template-corpus.json",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "c73039dd24a90f9a4b9783540b630e17092afc54",
+      "bytes": 38236,
+      "sha256": "60d80de53875ebb2ec11306e5a1a32fefcdd6be416a222229e310c331a0bde70"
+    },
+    {
+      "path": "fixtures/zero-optional-tool/COMPLETE-RUN.md",
+      "mode": "100644",
+      "kind": "blob",
+      "git_blob": "2a2ab0881e0ebbddb9b56c82ce51bb2620e1782c",
+      "bytes": 2379,
+      "sha256": "289d043e0c72304c7ba832e78015286723df01b7228542a1e955ae375b5fe7c1"
+    }
+  ],
+  "file_count": 588,
+  "total_bytes": 3569155,
+  "archive": {
+    "path": "original117-terminal-fixtures.tar.gz",
+    "bytes": 742897,
+    "sha256": "41f58a2d4efa28bfb00d6d252e4cd0dcb6c30767c90b031c5ebfdc01752e352f"
+  },
+  "archive_raw_tar_sha256": "9eef79066e2e5fe068ca2c1a418e3caffdd19e3f035efab0271d5da8bc16b24f"
+}

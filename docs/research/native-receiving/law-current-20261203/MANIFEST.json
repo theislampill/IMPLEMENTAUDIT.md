@@ -1,0 +1,63 @@
+{
+  "status": "AUTHORING_RECEIVING_EVIDENCE; independent review pending; no integration/acceptance/closure",
+  "baseline_commit": "3d06020951fc567d7303c190d252c0659b83dc75",
+  "baseline_tree": "893a5aaf5600d884cbc5b1b12f5324f2432ceaf8",
+  "population": 106,
+  "historical_cells": 636,
+  "counts": {
+    "lean": {
+      "covered": 32,
+      "bounded_engineering_needed": 4,
+      "current_nontrigger": 3,
+      "research_only": 1
+    },
+    "agile": {
+      "covered": 22,
+      "bounded_engineering_needed": 1,
+      "current_nontrigger": 5
+    },
+    "waterfall": {
+      "covered": 27,
+      "current_nontrigger": 10,
+      "bounded_engineering_needed": 1
+    }
+  },
+  "families": [
+    {
+      "family": "lean",
+      "identities": 40,
+      "historical_cells": 240,
+      "original_author_map_bytes": 882641,
+      "original_author_map_sha256": "80fa8e610b7385ba8d0a2b46ba0ca1d05d13f5d712724c3141f6289a2320a0f5",
+      "portable_map": "lean-map.json",
+      "portable_map_sha256": "9776111378a4222e3660654a46e17774a3a6bbfcfb6f4e762a2d0b43525d4d92",
+      "transformation": "Fixed workspace prefixes normalized. Every original semantic field retained, including the four original author-proposed gates under original_author_proposed_gate; their mandatory_gate fields now explicitly select the root PL2 guidance/example scope and retain stronger unperformed behavior/functional gates conditionally. This is a reviewed scope reconciliation, not a claim that any gate passed."
+    },
+    {
+      "family": "agile",
+      "identities": 28,
+      "historical_cells": 168,
+      "original_author_map_bytes": 378796,
+      "original_author_map_sha256": "c797250c289d10eb28900121f7d9cb8e2bc0fba4ba7c2ada1a91762f97b2fca6",
+      "portable_map": "agile-map.json",
+      "portable_map_sha256": "2284dc730879052d657062708dae0d23cb9874b173599cd2f87cb096b42a9623",
+      "transformation": "Only fixed workspace source/capture prefixes normalized; every semantic field and six historical columns retained."
+    },
+    {
+      "family": "waterfall",
+      "identities": 38,
+      "historical_cells": 228,
+      "original_author_map_bytes": 865189,
+      "original_author_map_sha256": "e019dfcaf5edbd055bc9aee7ad1ca8a657584c1c743e7b4b53888850c976e2be",
+      "portable_map": "waterfall-map.json",
+      "portable_map_sha256": "e2cc7757873f131bd9db64139a0068dc6e4cd15085354ea3716c5e8b3dd662a2",
+      "transformation": "Only fixed workspace source/capture prefixes normalized; every semantic field and six historical columns retained."
+    }
+  ],
+  "limits": [
+    "Covered is source instruction/consumer comparison at the named scope, not observed executor compliance or effectiveness.",
+    "captured-evidence paths identify original local snapshots; live public URLs and body hashes are retained; original captures are in the separate evidence bundle.",
+    "Scientific qualification remains same-subject and is not native acceptance.",
+    "All three LAW orders remain open until required integration and independent receiving precede separate accepting decisions."
+  ]
+}

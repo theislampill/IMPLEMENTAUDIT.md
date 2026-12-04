@@ -1,0 +1,572 @@
+{
+  "schema": "law-continuation-qualification-checkpoint-v2",
+  "status": "PARTIAL_OBSERVATIONS_WHOLE_CANDIDATE_UNQUALIFIED",
+  "prior_checkpoint": {
+    "public_commit": "1311c2b29a959fa4f7560a962dc095ff9f2a379c",
+    "path": "QUALIFICATION-CHECKPOINT.json",
+    "sha256": "ea792fe8364e4b8be841d6a3981917a30a48056b468d0628b38c03577e19fb16",
+    "scope": "Four closed windows at e830/tree d08a,18successful4failed; not superseded or upgraded."
+  },
+  "new_closed_window": {
+    "local_commit": "1cb764c0211b9f046d51e5878b55163275df9f9c",
+    "tree": "636d43021ee9a842d434e1afdd2e6a5ec25ad790",
+    "equal_tree_public_commit": "1311c2b29a959fa4f7560a962dc095ff9f2a379c",
+    "commit_and_ancestry_equal": false,
+    "chain": "o5-corrected-independent-01",
+    "result_sha256": "5cbd248578d3e85e6299ce4f81d2a8e22118a10d0201bdaf090a30728a6354bd",
+    "window_receipt_sha256": "41d7ae53b1d21e99d343937ea34dcd68b0ded4a3d10b3db8b10307331c363f32",
+    "source_window_valid": true,
+    "terminal_status": "failed",
+    "supervisor_exit": 1,
+    "qualification_received_producer_field": false,
+    "commands": [
+      {
+        "selected_number": 1,
+        "registry_ordinal": 14,
+        "argv": [
+          "bash",
+          "tests/durable-identity-contract.test.sh"
+        ],
+        "started": "2026-12-03T18:44:57.736965+00:00",
+        "ended": "2026-12-03T18:45:35.465442+00:00",
+        "exit_code": 0,
+        "status": "succeeded",
+        "streams": {
+          "01.stdout": {
+            "bytes": 2472,
+            "sha256": "7303e35266332e3aafd5055bc112702796c25cdbbf686c058e742800c0abd6af"
+          },
+          "01.stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "capture_completeness": "Retained complete streams independently received at exact closed-window scope"
+      },
+      {
+        "selected_number": 2,
+        "registry_ordinal": 42,
+        "argv": [
+          "bash",
+          "tests/phase-validation.test.sh"
+        ],
+        "started": "2026-12-03T18:45:35.487372+00:00",
+        "ended": "2026-12-03T18:45:45.587612+00:00",
+        "exit_code": 0,
+        "status": "succeeded",
+        "streams": {
+          "02.stdout": {
+            "bytes": 34,
+            "sha256": "29b4a09ac838e642c730d4f81063eca42e3acc2c00e7ff12b4320fc07396ca3f"
+          },
+          "02.stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "capture_completeness": "Retained complete streams independently received at exact closed-window scope"
+      },
+      {
+        "selected_number": 3,
+        "registry_ordinal": 43,
+        "argv": [
+          "bash",
+          "tests/acceptance-instrument-discipline.test.sh"
+        ],
+        "started": "2026-12-03T18:45:45.603015+00:00",
+        "ended": "2026-12-03T18:45:50.060575+00:00",
+        "exit_code": 0,
+        "status": "succeeded",
+        "streams": {
+          "03.stdout": {
+            "bytes": 164,
+            "sha256": "2f7546f5e747db76a7364de1bc344febc19cd6c8073e4777cd335cf842192af2"
+          },
+          "03.stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "capture_completeness": "Retained complete streams independently received at exact closed-window scope"
+      },
+      {
+        "selected_number": 4,
+        "registry_ordinal": 44,
+        "argv": [
+          "bash",
+          "tests/lossless-evidence-capture.test.sh"
+        ],
+        "started": "2026-12-03T18:45:50.090008+00:00",
+        "ended": "2026-12-03T18:46:06.830313+00:00",
+        "exit_code": 0,
+        "status": "succeeded",
+        "streams": {
+          "04.stdout": {
+            "bytes": 6492,
+            "sha256": "4dcb89a9472d6318233536915eae7a57f9b972e394b39fd5ce858b3f192797e5"
+          },
+          "04.stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "capture_completeness": "Retained complete streams independently received at exact closed-window scope"
+      },
+      {
+        "selected_number": 5,
+        "registry_ordinal": 46,
+        "argv": [
+          "bash",
+          "tests/sidecars.test.sh"
+        ],
+        "started": "2026-12-03T18:46:06.844338+00:00",
+        "ended": "2026-12-03T18:46:13.381158+00:00",
+        "exit_code": 1,
+        "status": "failed",
+        "streams": {
+          "05.stdout": {
+            "bytes": 29,
+            "sha256": "9a77a223aab1d804f97f7651cb3317190c928a2a065b65d386331b25c969c05d"
+          },
+          "05.stderr": {
+            "bytes": 4096,
+            "sha256": "ca0d321d383100b3e570c64b472ea3d40c2a1b96346b44dcc94f8e00f103cf04"
+          }
+        },
+        "capture_completeness": "INCOMPLETE_CAPTURE: stderr ends mid-path at4096 bytes"
+      }
+    ],
+    "selected_unreached_ordinals": [
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      70,
+      71,
+      73,
+      74,
+      75,
+      76,
+      77,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91
+    ],
+    "independent_receiving": {
+      "report_sha256": "45966f4e2a0eac80d062db7122157b69c5f3ad55a789f569be2aa52f0ee7afed",
+      "scope": "Four individually successful wrappers; failed sidecars46 and incomplete4096B capture; valid source window; no whole qualification."
+    }
+  },
+  "interrupted_attempt": {
+    "local_commit": "1cb764c0211b9f046d51e5878b55163275df9f9c",
+    "tree": "636d43021ee9a842d434e1afdd2e6a5ec25ad790",
+    "chain": "o5-corrected-independent-02",
+    "status": "terminal-state-unverified",
+    "declared_selected_count": 42,
+    "producer_result_present": false,
+    "completion_marker_present": false,
+    "closed_window_present": false,
+    "prefix_observations": [
+      {
+        "selected_number": 1,
+        "registry_ordinal": 47,
+        "argv": [
+          "bash",
+          "tests/capability-ledger.test.sh"
+        ],
+        "emitted_exit": 0,
+        "ended": "2026-12-03T18:51:07.647992+00:00",
+        "qualification_credit": false
+      },
+      {
+        "selected_number": 2,
+        "registry_ordinal": 48,
+        "argv": [
+          "bash",
+          "tests/audit-object-routing.test.sh"
+        ],
+        "emitted_exit": 0,
+        "ended": "2026-12-03T18:51:07.856096+00:00",
+        "qualification_credit": false
+      },
+      {
+        "selected_number": 3,
+        "registry_ordinal": 49,
+        "argv": [
+          "bash",
+          "tests/audit-object-plan-lifecycle.test.sh"
+        ],
+        "emitted_exit": 0,
+        "ended": "2026-12-03T18:51:08.121142+00:00",
+        "qualification_credit": false
+      },
+      {
+        "selected_number": 4,
+        "registry_ordinal": 50,
+        "argv": [
+          "bash",
+          "tests/issues-deferred-gate.test.sh"
+        ],
+        "emitted_exit": 0,
+        "ended": "2026-12-03T18:51:08.190536+00:00",
+        "qualification_credit": false
+      },
+      {
+        "selected_number": 5,
+        "registry_ordinal": 51,
+        "argv": [
+          "bash",
+          "tests/audit-object-routing-contract.test.sh"
+        ],
+        "emitted_exit": 0,
+        "ended": "2026-12-03T18:51:13.353191+00:00",
+        "qualification_credit": false
+      },
+      {
+        "selected_number": 6,
+        "registry_ordinal": 52,
+        "argv": [
+          "bash",
+          "tests/native-integration.test.sh"
+        ],
+        "emitted_exit": 0,
+        "ended": "2026-12-03T18:51:18.116532+00:00",
+        "qualification_credit": false
+      },
+      {
+        "selected_number": 7,
+        "registry_ordinal": 53,
+        "argv": [
+          "bash",
+          "tests/package-shape-claims.test.sh"
+        ],
+        "emitted_exit": 0,
+        "ended": "2026-12-03T18:51:21.811797+00:00",
+        "qualification_credit": false
+      },
+      {
+        "selected_number": 8,
+        "registry_ordinal": 54,
+        "argv": [
+          "bash",
+          "tests/package-contract.test.sh"
+        ],
+        "emitted_exit": 0,
+        "ended": "2026-12-03T18:51:25.455524+00:00",
+        "qualification_credit": false
+      },
+      {
+        "selected_number": 9,
+        "registry_ordinal": 55,
+        "argv": [
+          "bash",
+          "tests/internal-skill-topology.test.sh"
+        ],
+        "emitted_exit": 0,
+        "ended": "2026-12-03T18:51:25.498544+00:00",
+        "qualification_credit": false
+      },
+      {
+        "selected_number": 10,
+        "registry_ordinal": 56,
+        "argv": [
+          "bash",
+          "tests/internal-skill-routing.test.sh"
+        ],
+        "emitted_exit": 0,
+        "ended": "2026-12-03T18:51:52.232175+00:00",
+        "qualification_credit": false
+      },
+      {
+        "selected_number": 11,
+        "registry_ordinal": 57,
+        "argv": [
+          "bash",
+          "tests/terminology-integration.test.sh"
+        ],
+        "emitted_exit": 0,
+        "ended": "2026-12-03T18:51:59.638518+00:00",
+        "qualification_credit": false
+      },
+      {
+        "selected_number": 12,
+        "registry_ordinal": 58,
+        "argv": [
+          "bash",
+          "tests/read-only-plans-lane.test.sh"
+        ],
+        "emitted_exit": 0,
+        "ended": "2026-12-03T18:51:59.782916+00:00",
+        "qualification_credit": false
+      },
+      {
+        "selected_number": 13,
+        "registry_ordinal": 59,
+        "argv": [
+          "bash",
+          "tests/source-evidence-pack-runnable.test.sh"
+        ],
+        "emitted_exit": 0,
+        "ended": "2026-12-03T18:52:05.106113+00:00",
+        "qualification_credit": false
+      },
+      {
+        "selected_number": 14,
+        "registry_ordinal": 60,
+        "argv": [
+          "bash",
+          "tests/dogfood-bootstrap-contract.test.sh"
+        ],
+        "emitted_exit": 0,
+        "ended": "2026-12-03T18:52:10.606969+00:00",
+        "qualification_credit": false
+      },
+      {
+        "selected_number": 15,
+        "registry_ordinal": 61,
+        "argv": [
+          "bash",
+          "tests/safeguard-restoration.test.sh"
+        ],
+        "emitted_exit": 0,
+        "ended": "2026-12-03T18:52:11.360657+00:00",
+        "qualification_credit": false
+      },
+      {
+        "selected_number": 16,
+        "registry_ordinal": 62,
+        "argv": [
+          "bash",
+          "tests/plan-quality-contract.test.sh"
+        ],
+        "emitted_exit": 0,
+        "ended": "2026-12-03T18:52:12.062546+00:00",
+        "qualification_credit": false
+      },
+      {
+        "selected_number": 17,
+        "registry_ordinal": 63,
+        "argv": [
+          "bash",
+          "tests/installed-payload-self-contained.test.sh"
+        ],
+        "emitted_exit": 0,
+        "ended": "2026-12-03T18:52:12.912567+00:00",
+        "qualification_credit": false
+      },
+      {
+        "selected_number": 18,
+        "registry_ordinal": 64,
+        "argv": [
+          "bash",
+          "tests/skill-layout-contract.test.sh"
+        ],
+        "emitted_exit": 0,
+        "ended": "2026-12-03T18:52:14.104194+00:00",
+        "qualification_credit": false
+      },
+      {
+        "selected_number": 19,
+        "registry_ordinal": 65,
+        "argv": [
+          "bash",
+          "tests/e2e-mini-audit-loop.test.sh"
+        ],
+        "emitted_exit": 0,
+        "ended": "2026-12-03T18:52:14.341596+00:00",
+        "qualification_credit": false
+      },
+      {
+        "selected_number": 20,
+        "registry_ordinal": 66,
+        "argv": [
+          "bash",
+          "tests/skill-bootstrap-budget.test.sh"
+        ],
+        "emitted_exit": 0,
+        "ended": "2026-12-03T18:52:15.793824+00:00",
+        "qualification_credit": false
+      },
+      {
+        "selected_number": 21,
+        "registry_ordinal": 67,
+        "argv": [
+          "bash",
+          "tests/source-evidence-pack.test.sh"
+        ],
+        "emitted_exit": 0,
+        "ended": "2026-12-03T18:52:19.423638+00:00",
+        "qualification_credit": false
+      },
+      {
+        "selected_number": 22,
+        "registry_ordinal": 68,
+        "argv": [
+          "bash",
+          "tests/action-selection-contract.test.sh"
+        ],
+        "emitted_exit": 0,
+        "ended": "2026-12-03T18:53:23.838142+00:00",
+        "qualification_credit": false
+      },
+      {
+        "selected_number": 23,
+        "registry_ordinal": 70,
+        "argv": [
+          "bash",
+          "tests/fanout-coverage-contract.test.sh"
+        ],
+        "emitted_exit": 0,
+        "ended": "2026-12-03T18:53:25.296076+00:00",
+        "qualification_credit": false
+      },
+      {
+        "selected_number": 24,
+        "registry_ordinal": 71,
+        "argv": [
+          "bash",
+          "tests/work-graph-compiler.test.sh"
+        ],
+        "emitted_exit": 0,
+        "ended": "2026-12-03T18:53:26.888349+00:00",
+        "qualification_credit": false
+      }
+    ],
+    "started_without_received_exit": {
+      "selected_number": 25,
+      "registry_ordinal": 73,
+      "argv": [
+        "bash",
+        "tests/work-graph-verifier.test.sh"
+      ]
+    },
+    "later_selected_commands": [
+      [
+        "bash",
+        "tests/cold-review-contract.test.sh"
+      ],
+      [
+        "bash",
+        "tests/claim-boundary-proof-levels.test.sh"
+      ],
+      [
+        "bash",
+        "tests/no-terminal-cap.test.sh"
+      ],
+      [
+        "bash",
+        "tests/eval-harness.test.sh"
+      ],
+      [
+        "bash",
+        "tests/helper-reachability.test.sh"
+      ],
+      [
+        "bash",
+        "tests/issue-ready-work-orders.test.sh"
+      ],
+      [
+        "bash",
+        "tests/summarize-repo.test.sh"
+      ],
+      [
+        "bash",
+        "tests/shipped-scripts-smoke.test.sh"
+      ],
+      [
+        "bash",
+        "tests/run-root-validation.test.sh"
+      ],
+      [
+        "bash",
+        "tests/custody-append.test.sh"
+      ],
+      [
+        "bash",
+        "tests/docs-portal.test.sh"
+      ],
+      [
+        "bash",
+        "tests/genealogy-corpus.test.sh"
+      ],
+      [
+        "bash",
+        "tests/r0044-reconstruction.test.sh"
+      ],
+      [
+        "bash",
+        "tests/r0043-reconstruction.test.sh"
+      ],
+      [
+        "bash",
+        "tests/operational-evidence-contract.test.sh"
+      ],
+      [
+        "bash",
+        "tests/operational-evidence-portable.test.sh"
+      ],
+      [
+        "bash",
+        "tests/validation-registry.test.sh"
+      ]
+    ],
+    "qualification_credit": false,
+    "retained_snapshot_receipt_sha256": "d738ad48f0e5e15d2e39af83c8398a86f776f9745d10f5e9ce9b1da4d8f4eee3",
+    "recovery": "Original source and private temporary population left untouched; independent no-hardlinks same-branch checkout verified at exact source. No original completion or containment inferred."
+  },
+  "new_test_owner_reuse": {
+    "path": "tests/sidecars.test.sh",
+    "owner_commit": "e9d7c155b3834c5a15070b5f9ad047c24f7f66ed",
+    "owner_blob": "caedc5d12ab1acb3a369074d39f68111ea32e35d",
+    "sha256": "91166963ae33452bf14254b2730bfb54bb76de1d3d27fcd98c4a31ac17a328f2",
+    "review_sha256": "7dc987d19931e050b570df78ede388a21f3b90d3a8787779400d3b478685fd08",
+    "root_admitted": true,
+    "exact_landing_verified": true,
+    "changed_subject_test_execution": "NOT_RUN_IN_THIS_CHECKPOINT",
+    "package_policy_or_runtime_change": false
+  },
+  "whole_candidate_qualified": false,
+  "native_admitted": false,
+  "C5": "UNQUALIFIED",
+  "protected_integration": false,
+  "family_acceptances": {
+    "314": false,
+    "294": false,
+    "295": false
+  },
+  "family_closures": {
+    "314": false,
+    "294": false,
+    "295": false
+  },
+  "package_gate": "pending rebase onto main after PR #258 merges (revision 6)",
+  "next_action": "Publish and read back coherent committed candidate, then actual affected wrapper46 and remaining supported bounded qualification; preserve all incomplete/failed attempts."
+}

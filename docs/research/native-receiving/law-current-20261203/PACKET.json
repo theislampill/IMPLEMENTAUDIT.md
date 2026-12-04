@@ -1,0 +1,74 @@
+{
+  "status": "Plan/evidence snapshot for bounded recovery-unit review; complete operative106 incorporation and later publication gates remain open",
+  "base": "3d06020951fc567d7303c190d252c0659b83dc75",
+  "files": [
+    {
+      "path": "docs/research/native-receiving/law-current-20261203/CONTINUATION.md",
+      "bytes": 19660,
+      "sha256": "72038680e2c156ce88dd2c779fb27d922d03132043da5ae8c7af453f1082c50b"
+    },
+    {
+      "path": "docs/research/native-receiving/law-current-20261203/MANIFEST.json",
+      "bytes": 3061,
+      "sha256": "bf0cdd4e4270950e89e8fc6da789fb185f7d9d0fd48202369e5a971607554d8f"
+    },
+    {
+      "path": "docs/research/native-receiving/law-current-20261203/README.md",
+      "bytes": 2594,
+      "sha256": "8ac990fbe4cb5d3b5c9c51568f4ec5d8be9954dc08041edebf8fd0e34baec80b"
+    },
+    {
+      "path": "docs/research/native-receiving/law-current-20261203/RECOVERY-WITNESS.md",
+      "bytes": 1313,
+      "sha256": "a5aaef4c2d3d48faf26ff0f250102dc98a669c8dcae9a6033572692346caec18"
+    },
+    {
+      "path": "docs/research/native-receiving/law-current-20261203/agile-map.json",
+      "bytes": 365758,
+      "sha256": "2284dc730879052d657062708dae0d23cb9874b173599cd2f87cb096b42a9623"
+    },
+    {
+      "path": "docs/research/native-receiving/law-current-20261203/law-s-applicability.json",
+      "bytes": 16639,
+      "sha256": "c64fe74b8ec5e32a21d0052ec04e61b12f39a9cf43c96d492e27e4002d6df419"
+    },
+    {
+      "path": "docs/research/native-receiving/law-current-20261203/law-s-reading-receipt.json",
+      "bytes": 98180,
+      "sha256": "1cc60c579a013871794c8c2640bbc61a06d66595247b4c710707aebadb8f8d4f"
+    },
+    {
+      "path": "docs/research/native-receiving/law-current-20261203/law-s-relationships.json",
+      "bytes": 238200,
+      "sha256": "71cb4a77d49ad31fb6c3fee6f87a5dc2230d2ecabd526cabb0349a542efa7868"
+    },
+    {
+      "path": "docs/research/native-receiving/law-current-20261203/law-s-report.md",
+      "bytes": 13900,
+      "sha256": "11b5c4912e435d517eb5bc0a33c7b994045bd1b2c3095b1448993a60ab1ce2ab"
+    },
+    {
+      "path": "docs/research/native-receiving/law-current-20261203/law-s-root-supplement.json",
+      "bytes": 8945,
+      "sha256": "20ec1ce909f41b6edbed4044b5d275f9ff667140d1c617c5961bd1a87aaffd41"
+    },
+    {
+      "path": "docs/research/native-receiving/law-current-20261203/lean-map.json",
+      "bytes": 884697,
+      "sha256": "9776111378a4222e3660654a46e17774a3a6bbfcfb6f4e762a2d0b43525d4d92"
+    },
+    {
+      "path": "docs/research/native-receiving/law-current-20261203/waterfall-map.json",
+      "bytes": 864109,
+      "sha256": "e2cc7757873f131bd9db64139a0068dc6e4cd15085354ea3716c5e8b3dd662a2"
+    }
+  ],
+  "witness_script_sha256": "918fa3f7be2a2138e436cd8468ef777cbbe6873c4e59e4a753c843c0e79d6f2e",
+  "witness_result_sha256": "26d8dcb00731f925110b78a0a1fc7e9c226ae66b1940bfa027de7e3b1e46d2ea",
+  "supersedes_plan_packet": "4252e861ca9bda0213398440e74d5294b431dc71d51e69d448211caebc3f4607 at6f44bc34febfe657e8de90e2d958cecdd42399f2; bounded third-carrier correction only",
+  "selected_product_write_set": [
+    "skills/implementaudit/references/phase-design.md P4-3",
+    "fixtures/phase-design/brownfield-mutation.md",
+    "skills/implementaudit/references/planning-depth.md change-class recovery floor entries/linkage"
+  ]
+}

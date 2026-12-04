@@ -1,0 +1,34 @@
+{
+  "scope": "Additive owner direction and observed protected-branch budget; no new-budget build or integration claim",
+  "observed_at": "2026-12-03T16:16:10.240341+00:00",
+  "main": "3d06020951fc567d7303c190d252c0659b83dc75",
+  "pr258": {
+    "head": "b3aa7819b9ca189f5f575dd574341e7627417d7c",
+    "draft": true,
+    "merged": false,
+    "merged_at": null
+  },
+  "approved_revision": 6,
+  "cap_bytes": 655360,
+  "reserve_bytes": 2000,
+  "usable_ceiling_bytes": 653360,
+  "package_gate": "pending rebase onto main after PR #258 merges (revision 6)",
+  "packaged_text": "preserve unchanged; capacity-reduction search stopped",
+  "approval": {
+    "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/b3aa7819b9ca189f5f575dd574341e7627417d7c/package/budgets/pr255-v6-owner-approval.md",
+    "bytes": 938,
+    "sha256": "473e69644d4ff99d125c9569971c87cc8c90d0510a6991eed35ef00bf7e80b86",
+    "hash_matches_contract": true
+  },
+  "contract": {
+    "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/b3aa7819b9ca189f5f575dd574341e7627417d7c/package/implementaudit-package.json",
+    "bytes": 6206,
+    "sha256": "f343f41a9e8212f432ea8bc1d6527d7f8ceddb0d3bb3b83f07274cb16cf35eb7"
+  },
+  "builder": {
+    "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/b3aa7819b9ca189f5f575dd574341e7627417d7c/scripts/package-contract.py",
+    "bytes": 53693,
+    "sha256": "274f990d8c9688cc5ebcd471a069bf4138a78c07e233659f578e07a7f284f4d3"
+  },
+  "limits": "The owner-named local document was not opened in this environment. The committed public approval, contract and builder expectation were read. Preserve prior revision5 failure evidence; actual current composed source must be rebased, rebuilt and qualified after PR258 merges. No packaged merge before then."
+}
