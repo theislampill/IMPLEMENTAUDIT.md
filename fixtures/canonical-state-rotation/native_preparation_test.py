@@ -27,6 +27,53 @@ spec.loader.exec_module(owner)
 
 
 class PreparationControls(unittest.TestCase):
+    def test_named_stage_distinct_grant(self):
+        driver = _preparation_fixture_load('stage_scope', OR_SOURCE_TEMPLATE.with_name('owned_stdio_or_start.py'))
+        repo = Path.cwd()
+        ctx = dict(repo=repo, controller='holder', claim_id='claim', run_root_identity='root')
+        holder = mock.Mock()
+        holder.native_process_identity_v1.return_value = 'process'
+        holder.git.return_value = b'hash'
+        grant = dict(operation='operation', owner_decision_locator='decision', operator='operator',
+                     runner_process='process', runner_template=None, subject=dict(repository=str(repo),
+                     controller='holder', claim_id='claim', run_root_identity='root'), candidate='hash',
+                     tree='hash', expected_old={}, receipt_token=None, binary=None, profile=None,
+                     profile_config=None, producer_pins=None, initialize={}, initial_guard_sha256='digest',
+                     expires_at_ms=123, maximum_seconds=10, thread_start=dict(cwd=str(repo), model='m',
+                     modelProvider='p', sandbox='read-only', approvalPolicy='never', experimentalRawEvents=True))
+        with mock.patch.object(driver, '_check_initial') as initial:
+            for schema in (driver._INITIAL_STAGE, driver._NAMED_INITIAL):
+                for named in (False, True):
+                    effect = 'ONE_' + ('NAMED_' if named else '') + 'OR_STARTUP_WITHOUT_MODEL_OR_ROTATION'
+                    current = dict(grant, schema=schema, effect=effect)
+                    if named == (schema == driver._NAMED_INITIAL):
+                        driver._validate_scope(holder, ctx, current)
+                    else:
+                        with self.assertRaisesRegex(ValueError, 'GRANT_SCOPE'):
+                            driver._validate_scope(holder, ctx, current)
+            self.assertEqual(initial.call_count, 2)
+
+    def test_named_stage_wait_uses_one_deadline(self):
+        driver = _preparation_fixture_load('stage_wait', OR_SOURCE_TEMPLATE.with_name('owned_stdio_or_start.py'))
+        loop = mock.MagicMock()
+        loop.ledger._startup_name = 'requested'
+        loop._budget.return_value = 0.5
+        def announce(remaining):
+            self.assertEqual(remaining, 0.5)
+            loop.ledger._startup_name = 'announced'
+        loop._condition.wait.side_effect = announce
+        driver._await_startup_name(loop, 17)
+        self.assertEqual(loop._budget.call_args_list, [mock.call(17), mock.call(17)])
+        loop.ledger._startup_name = 'requested'
+        loop._condition.wait.side_effect = None
+        loop._budget.side_effect = [0.25, TimeoutError('deadline')]
+        with self.assertRaises(TimeoutError):
+            driver._await_startup_name(loop, 18)
+        loop._check.side_effect = EOFError('closed')
+        with self.assertRaises(EOFError):
+            driver._await_startup_name(loop, 19)
+        loop.call.assert_not_called()
+
     def test_named_stage_ledger(self):
         import queue
         source = _preparation_fixture_load('stage_name_source', OR_SOURCE_TEMPLATE)
@@ -133,6 +180,11 @@ class PreparationControls(unittest.TestCase):
 
     @unittest.skipUnless(os.name == 'nt', 'Windows startup caller, inert host seam')
     def test_or_stage_a_holds_one_pipe_pair_and_refuses_replay(self):
+        for named in (False, True):
+            with self.subTest(named=named):
+                self._stage_interval(named)
+
+    def _stage_interval(self, named):
         driver = _preparation_fixture_load('or_stage_a_interval', OR_SOURCE_TEMPLATE.with_name('owned_stdio_or_start.py'))
         with tempfile.TemporaryDirectory(prefix='or-stage-a-inert-') as scratch:
             root = Path(scratch).resolve()
@@ -144,13 +196,25 @@ class PreparationControls(unittest.TestCase):
             sessions.mkdir()
             thread = '11111111-1111-1111-1111-111111111111'
             rollout = sessions / ('rollout-' + thread + '.jsonl')
-            rollout.touch()
+            if not named:
+                rollout.touch()
             source = mock.Mock(__file__=str(OR_SOURCE_TEMPLATE))
             producer = source.own_live_stdio_process_v1.return_value
             binary = {'path': str(root / 'inert.exe'), 'bytes': 123, 'sha256': '3' * 64}
             producer.process_identity = {'image': binary['path']}
             facts = {'source_path': str(rollout), 'thread_id': thread}
-            producer.loop.call.return_value = {'thread': {'id': thread}}
+            def host(method, params, deadline):
+                if method == 'thread/name/set':
+                    self.assertTrue(named)
+                    self.assertEqual(params, {'threadId': thread, 'name': 'DG18 owned startup'})
+                    producer.loop.ledger.arm_startup_name.assert_called_once_with(thread)
+                    self.assertFalse(rollout.exists())
+                    producer.loop._condition = threading.Condition()
+                    producer.loop.ledger._startup_name = 'announced'
+                    rollout.touch()
+                    return {}
+                return {'thread': {'id': thread, 'name': 'DG18 owned startup' if named else None}}
+            producer.loop.call.side_effect = host
             producer.loop.live_acquisition_facts_v1.return_value = facts
             claim = mock.Mock(__file__=str(SCRIPTS / 'claim-run-rotation.py'))
             predecessor = {'pointer': 'preimage', 'marker': 'marker'}
@@ -164,6 +228,8 @@ class PreparationControls(unittest.TestCase):
                          'claim': Path(claim.__file__)}.items()},
                      'initialize': {'clientInfo': {'name': 'inert'}}, 'thread_start': {'cwd': str(root / 'repo')},
                      'expires_at_ms': time.time_ns() // 1_000_000 + 10000, 'maximum_seconds': 9}
+            if named:
+                grant.update(schema=driver._NAMED_INITIAL, effect='ONE_NAMED_OR_STARTUP_WITHOUT_MODEL_OR_ROTATION')
             claim.decode_json.return_value = grant
             claim.canonical.return_value = b'fixture'
             claim.PinnedFile.return_value.__enter__ = mock.Mock(return_value=mock.Mock())
@@ -173,7 +239,7 @@ class PreparationControls(unittest.TestCase):
                     mock.patch.object(driver, '_runner_template', return_value=grant['runner_template']), \
                     mock.patch.object(driver, '_held_pin', return_value=(mock.Mock(), b'inert')), \
                     mock.patch.object(driver, '_current_release', return_value={}) as latest, \
-                    mock.patch.object(driver, '_validate_scope'), \
+                    mock.patch.object(driver, '_check_initial'), mock.patch.object(driver, '_validate_scope'), \
                     mock.patch.object(driver.subprocess, 'Popen') as start:
                 latest.side_effect = ValueError('OR_STAGE_A_CLI_IDENTITY')
                 with self.assertRaisesRegex(ValueError, 'OR_STAGE_A_CLI_IDENTITY'):
@@ -188,7 +254,7 @@ class PreparationControls(unittest.TestCase):
                     argv, = start.call_args.args
                     self.assertEqual(argv, [binary['path'], 'app-server', '--listen', 'stdio://'])
                     self.assertEqual([call.args[0] for call in producer.loop.call.call_args_list],
-                                     ['initialize', 'thread/start', 'thread/read'])
+                                     ['initialize', 'thread/start'] + (['thread/name/set'] if named else []) + ['thread/read'])
                     producer.loop.notify.assert_called_once()
                     producer.loop.close.assert_not_called()
                 producer.loop.close.assert_called_once()

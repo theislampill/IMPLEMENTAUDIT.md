@@ -94,6 +94,19 @@ _NAMED_INITIAL = 'implementaudit.or-owned-stdio-stage-a.named-initial-v1'
 _STARTUP_NAME = 'DG18 owned startup'
 
 
+def _await_startup_name(loop, deadline):
+    # The response and the announcement are independently delivered frames.
+    # Use the sole reader's condition without issuing another request.
+    with loop._condition:
+        while True:
+            loop._check()
+            remaining = loop._budget(deadline)
+            if loop.ledger._startup_name == 'announced':
+                return
+            require(loop.ledger._startup_name == 'requested', 'OR_STAGE_A_NAME_STATE')
+            loop._condition.wait(remaining)
+
+
 def _initial_profiles(owner, context, previous):
     import types
     path = Path(owner.__file__).absolute().with_name('read-canonical-pair.py')
@@ -268,6 +281,7 @@ def open_owned_or_stage_a_v1(owner, source, context, *, emit):
                 loop.ledger.arm_startup_name(thread)
                 require(loop.call('thread/name/set', {'threadId': thread, 'name': _STARTUP_NAME}, check()) == {},
                         'OR_STAGE_A_NAME_REPLY')
+                _await_startup_name(loop, check())
             read = loop.call('thread/read', {'threadId': thread, 'includeTurns': False}, check())
             if named:
                 require(read['thread']['id'] == thread and read['thread']['name'] == _STARTUP_NAME,

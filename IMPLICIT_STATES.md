@@ -379,6 +379,28 @@ limit. It cannot determine why an author edited packaged text.
 - The unselected launch refusal is verified. The selected real capture driver,
   native terminal record and actual correction remain unproved.
 
+## DG18-OR-INITIAL-STARTUP
+
+- The prospective caller in `source-peers/native-runtime/prospective-or/owned_stdio_or_start.py`
+  defaults to unselected. The managed route keeps its generation JOIN. An
+  initial grant binds an actual typed v2 predecessor, absent pointer and marker,
+  controller, invalidation state, receipt and complete pre-pointer guard digest.
+  The pinned canonical reader checks both role hashes and native profiles,
+  including Current phase. This check alone does not validate the full run root.
+- On Windows, a new thread can report a path before any rollout exists.
+  Only the distinct named initial effect permits the startup caller to name
+  its own newly created thread once. The prospective source ledger requires
+  arming, the fixed name, an empty result, the matching notification and a
+  matching readback. The sole reader can observe the notification before or
+  after the result. The caller waits under one deadline and still requires
+  the physical path under the selected profile. An absent file is a refusal.
+- The exclusive attempt marker precedes launch. Reconcile an interrupted
+  attempt in place, including a possible persisted name even after refusal.
+  Never repeat a spent operation. Startup confers no model, issuer, rotation
+  or acceptance authority. See the stage controls in
+  `fixtures/canonical-state-rotation/native_preparation_test.py`. The
+  protected grant-to-rotation composition remains unqualified.
+
 ## DG18-OR-OWNED-OBSERVATION
 
 - The selected prospective source owner arms the existing owned stdio reader
