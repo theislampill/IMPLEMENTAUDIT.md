@@ -550,8 +550,6 @@ def _prepare_owned(repo, selection, state, raw, root, owner):
     operations = (
         ("apt-update", ["sudo", "apt-get", "update"], inherited),
         ("ripgrep", ["sudo", "apt-get", "install", "--yes", "ripgrep"], inherited),
-        ("zopfli", ["python", "-m", "pip", "install", "--disable-pip-version-check", "--no-deps",
-                     "--requirement", "requirements-release.txt"], inherited),
         ("launcher", ["sudo", "/usr/bin/python3.12", "-I", "-S", "-B", SETUP,
                        "--provision-hosted-launcher", "--offline"], trusted),
         ("bwrap-policy", ["sudo", "--preserve-env=GITHUB_ACTIONS,RUNNER_ENVIRONMENT",

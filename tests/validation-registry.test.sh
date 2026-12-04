@@ -651,7 +651,14 @@ setup_calls = []
 def setup_spy(argv, cwd, environment, directory):
     setup_calls.append((list(argv), dict(environment)))
     directory.mkdir(mode=0o700)
-    result = dict(argv=list(argv), returncode=0, scope="SYNTHETIC_COMMAND_SPY_NO_PROCESS_EXECUTION")
+    # Reproduce the hosted failure only at this private no-process seam.
+    # Source qualification must reach its other prerequisites without this call.
+    release_install = ["python", "-m", "pip", "install", "--disable-pip-version-check", "--no-deps",
+                       "--requirement", "requirements-release.txt"]
+    status = 1 if list(argv) == release_install else 0
+    if status:
+        print("validation-registry.test: SYNTHETIC_DENIED_RELEASE_INSTALL exit 1; no installer executed", flush=True)
+    result = dict(argv=list(argv), returncode=status, scope="SYNTHETIC_COMMAND_SPY_NO_PROCESS_EXECUTION")
     return result, law._store_json(directory / "result.json", result)
 with mock.patch.dict(os.environ, owned_env), mock.patch.object(law, "_resources", side_effect=fixture_resources), \
         mock.patch.object(law, "_command", side_effect=setup_spy):
@@ -659,7 +666,6 @@ with mock.patch.dict(os.environ, owned_env), mock.patch.object(law, "_resources"
 owned_root = next(outside.glob("law-source-*"))
 expected_setup = [
     ["sudo", "apt-get", "update"], ["sudo", "apt-get", "install", "--yes", "ripgrep"],
-    ["python", "-m", "pip", "install", "--disable-pip-version-check", "--no-deps", "--requirement", "requirements-release.txt"],
     ["sudo", "/usr/bin/python3.12", "-I", "-S", "-B", law.SETUP, "--provision-hosted-launcher", "--offline"],
     ["sudo", "--preserve-env=GITHUB_ACTIONS,RUNNER_ENVIRONMENT", "/usr/bin/python3.12", "-I", "-S", "-B", law.SETUP,
      "--provision-hosted-bwrap-policy"],
@@ -667,8 +673,9 @@ expected_setup = [
      'import runpy; runpy.run_path("tests/work-graph-continuity-cases.py")["require_host"]()', "--require-supported-host"],
 ]
 checked([item[0] for item in setup_calls] == expected_setup, "fixed prerequisite argv/order differs")
-checked(all(item[1]["PATH"] == CLEAN["PATH"] for item in setup_calls[:3]) and
-        all(item[1]["PATH"].startswith("/usr/bin:/bin:") for item in setup_calls[3:]), "prerequisite PATH transition differs")
+checked(all(item[1]["PATH"] == CLEAN["PATH"] for item in setup_calls[:2]) and
+        all(item[1]["PATH"].startswith("/usr/bin:/bin:") for item in setup_calls[2:]), "prerequisite PATH transition differs")
+checked(not (owned_root / "setup/zopfli").exists(), "source prerequisites attempted release-only compressor installation")
 with mock.patch.dict(os.environ, owned_env):
     loaded_root, owner = law._load_owned(repo, str(owned_root), selected["head"], selected["registry"]["sha256"], ordinal_text)
     checked(loaded_root == owned_root, "owned storage readback differs")
