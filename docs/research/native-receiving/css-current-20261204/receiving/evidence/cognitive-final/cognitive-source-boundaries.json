@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-04",
+  "reader": "/root/cognitive_receiving",
+  "status": "RECEIVED_AT_DECLARED_SCOPE",
+  "genealogy": {
+    "record_count": 16,
+    "ids": [
+      "G01",
+      "G02",
+      "G03",
+      "G04",
+      "G05",
+      "G06",
+      "G07",
+      "G08",
+      "G09",
+      "G10",
+      "G11",
+      "G12",
+      "G13",
+      "G14",
+      "G15",
+      "G16"
+    ],
+    "selected_semantic_sha256": "10cc8d47872b45680a3e5c5b3c5e5c2fa89a67e77b2246259c13704a86931b8e",
+    "record_scope": "All selected CSS-L1 typed relations, supporting passages, competing accounts and confidence/access limits fully read. No fresh external source access or whole historical causal reconstruction.",
+    "file": "/tmp/css-cognitive-receiving/cognitive-genealogy.json"
+  },
+  "qualification_identity": {
+    "selected_semantic_sha256": "bf24b4e2f24d996026e4aacf40914b1cbd130408559f044485a4ac60e843f9ee",
+    "file": "/tmp/css-cognitive-receiving/cognitive-qualification-identity.json",
+    "read_scope": "Complete CSS-L1 block in current/SOURCE_QUALIFICATION.json, including existing subject/qualification/fidelity/adversarial bindings and historical-normalization boundary. Identity evidence only; original raw receipt reading belongs to global receiving owner.",
+    "frozen_subject_sha256": "45802b8614ffea83bf28ab0f00dd660366fad1700d2bd819ac57a06c13e44695",
+    "qualification_sha256": "c1883437f82cb756753390b451fb42903c4eabdc9f009eafda49d291775b032d"
+  },
+  "additional_documents_read": [
+    {
+      "path": "/tmp/css-trifecta-20261204/docs/research/genealogy/current-programme/v1/families/css/GENEALOGY.md",
+      "sha256": "27320e2797d43533bcc30f253d8aa83c5d8c40932f971b4c3f5bd6ec24908709",
+      "scope": "complete"
+    },
+    {
+      "path": "/tmp/css-trifecta-20261204/docs/research/genealogy/current-programme/v1/families/css/current/README.md",
+      "sha256": "9ade07c37a4ba187728510fb0cc42ced4a289c04c325c5b46ca7550067df4f5a",
+      "scope": "complete"
+    },
+    {
+      "path": "/tmp/css-trifecta-20261204/docs/research/genealogy/current-programme/v1/families/css/current/SOURCES.md",
+      "sha256": "6b1827c5c436bc6ccdc808f2bd25e0e3b59a969fbcd2656b3311c22c7313a801",
+      "scope": "intro and all CSE-001 through CSE-019 bindings; remaining statistical/safety/synthesis tokens not claimed"
+    }
+  ],
+  "substantive_boundaries": [
+    "195 original historical identities versus 196 current identities; original 62 cognitive rows versus selected 63.",
+    "Unresolved original-commission to execution bindings for constituents remain distinct from qualified successor science.",
+    "Missing historical CSS synthesis body, executed prompt and reported original r12 freeze are not recovered by current neutral r12 study.",
+    "Evidence type, author inference, retrospective ancestry, cited contact, analogy and descriptive field account are not interchangeable scientific warrants.",
+    "Empty registry limitations field does not override embedded source/property/reviewer limitations.",
+    "Current exact-source correction does not reopen all frozen history as new qualification or turn repeated reports into independent evidence."
+  ],
+  "remaining_assigned_current_records_unread": [],
+  "not_newly_received_by_this_child": [
+    "Underlying full 98 third-party works: no fresh access claimed.",
+    "Full raw original historical 195-row corpus and all frozen prior case/review receipts outside current selected carriers.",
+    "Every passage of the long historical #194 amendment: complete bytes fetched, operative current requirements received, blanket semantic reread not claimed.",
+    "Statistical/safety full property ledgers, citation populations and complete genealogy relations: sibling receiving owners.",
+    "Global source qualification originals, accepted/prior review read masks, scope/history, configurations, higher-order, alternatives and other common sets: root or assigned sibling receiving scopes, not credited to this child."
+  ],
+  "claims_excluded": [
+    "New case execution",
+    "Fresh independent final-tree review",
+    "Installed-host qualification",
+    "Field benefit",
+    "Engineering acceptance",
+    "Issue closure"
+  ]
+}

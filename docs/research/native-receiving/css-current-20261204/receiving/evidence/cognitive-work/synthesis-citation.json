@@ -1,0 +1,59 @@
+[
+  {
+    "fresh_external_read_by_documentary_author": false,
+    "id": "citation:341",
+    "independent_study_inference": false,
+    "narrative_sections": [
+      "LIMITS",
+      "HISTORY"
+    ],
+    "record": {
+      "access_ceiling": [
+        "Abstract only. No methods, outcomes, quantitative effect or transfer to this study independently inspected; one reported case is not general efficacy or a second independent observation of the present finite construction."
+      ],
+      "access_events": [
+        "R11-A02"
+      ],
+      "assessment_locator": {
+        "bytes": 2622,
+        "native_id": "R11-A02",
+        "path": "R11_SOURCE_ACCESS.json",
+        "pointer": "/records/1",
+        "sha256": "deff3d097353800c6b92a390dff451742c8aee0ac95693e45bb3f4bd5f54199b"
+      },
+      "bibliographic_record": {
+        "AUTHOR_OR_ORGANISATION": "Neelam Naikar; Penelope M. Sanderson",
+        "DATE_VERSION_EDITION": "2001",
+        "EXACT_SECTION_PAGE_TABLE_FIGURE_LOCATOR": "Human Factors43(4),529-542; primary publisher abstract only",
+        "EXACT_TITLE": "Evaluating Design Proposals for Complex Systems with Work Domain Analysis",
+        "SOURCE_CLASS": "PRIMARY_RESEARCH_PAPER_ABSTRACT_ACCESS",
+        "SOURCE_ID": "CSS-S:R11-S001",
+        "STABLE_URL_OR_DOI": "https://journals.sagepub.com/doi/10.1518/001872001775870322"
+      },
+      "citation_identity": "CSS-S:R11-S001",
+      "constituent": "CSS-S",
+      "fresh_full_work_read_by_this_synthesis": false,
+      "identity_state": "Primary publisher bibliographic identity and abstract received through search.",
+      "independent_study_count": null,
+      "native_source_id": null,
+      "original_record_preserved": false,
+      "selected_record": {
+        "bytes": 2622,
+        "native_id": "R11-A02",
+        "path": "R11_SOURCE_ACCESS.json",
+        "pointer": "/records/1",
+        "sha256": "deff3d097353800c6b92a390dff451742c8aee0ac95693e45bb3f4bd5f54199b"
+      },
+      "selected_use": "FRESH_SUPPORT_AT_ABSTRACT_SCOPE",
+      "source_specific_assessment": "The authors explicitly use work-domain analysis, the first CWA phase, to evaluate design proposals in a reported Airborne Early Warning and Control case. This supports a scoped analysis-to-decision use without asserting completion of every CWA phase.",
+      "synthesis_selected_passage_access_refs": [
+        "R11_SOURCE_ACCESS.json#/records/1"
+      ]
+    },
+    "source": {
+      "filename": "SOURCE_IDENTITY_INDEX.json",
+      "pointer": "/records/341",
+      "sha256": "17574baaa1c129ecddade2108b23c9b54cb6823b5d58db1f007d616c168476f7"
+    }
+  }
+]

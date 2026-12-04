@@ -640,6 +640,14 @@ it grants no publication, receiving, implementation or closure authority. The
 owns the detailed comparison, admission and cheap-path rules. These current-source
 changes do not alter the published release assets.
 
+### Material decisions and recovery
+
+The source merged in [PR328](https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/328) adds four instruction refinements: check whether useful feedback and a permitted response fit the decision window; distinguish tests and acceptance from evidence of intended use or outcomes; assess whole-flow effects and combined control costs; and verify recovery of the actual state and effects a change can affect. The relevant guidance also applies during direct execution. Small, reversible work with an adequate direct check keeps its ordinary path.
+
+At the 4 December successor source checkpoint, review had established the written requirements, structural checks and constructed examples; complete qualification, integration, affected installed evidence and separate family accepting decisions remained due. That historical checkpoint is retained in the [successor source record](docs/research/native-receiving/law-successor-20261204/SUCCESSOR-CHECKPOINT.md), alongside [earlier source receiving](docs/research/native-receiving/law-current-20261203/CURRENT-RECEIVING.md) at its named subjects and dates.
+
+The later [LAW completion record](https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/328#issuecomment-7418365120) establishes merged source `59420f289032c7ce3dfb136fcebe6d95d27bbcbb`, bounded Pro behavioral qualification, and three separate acceptances and completed closures. It does not relabel the original native protocol as passed: claims-only progressive loading, enforced filesystem inaccessibility and automatic discovery remain unproved. Operational benefit, real-service recovery and beneficiary outcomes require their own evidence. LAW acceptance does not establish DG18's composed native qualification or final acceptance. The [detailed planning explanation (HTML source)](docs/portal/pages/planning-and-phases.html) and [work-order status](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/295) retain the relevant instructions and evidence boundaries.
+
 ## Greenfield / brownfield routing
 
 ImplementAudit classifies work before planning or mutation:

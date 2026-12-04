@@ -1,0 +1,20 @@
+{
+  "stage": "baseline",
+  "name": "action-tests",
+  "command": [
+    "bash",
+    "tests/action-selection-contract.test.sh"
+  ],
+  "cwd": "/tmp/css-trifecta-20261204",
+  "head": "59cb0164d41cf37794e8930bdda833ff21689820",
+  "committed_tree": "c4754ad5e0162aab37f1e10a1ab347d2a5e444fc",
+  "started_at": "2026-12-04T15:51:46.152098+00:00",
+  "elapsed_seconds": 61.021,
+  "exit_code": 0,
+  "log_path": "/tmp/css-trifecta-qualification/baseline/action-tests.log",
+  "log_bytes": 211,
+  "log_sha256": "86c356ac065169d9a487ce4bbfb413e271e4baf98cbc091da9eee6586d870152",
+  "dependency_environment": "/workspace/scratch/b7e5e22d13eb/release-venv (existing, read-only reuse)",
+  "scope": "Actual local command output; no installed-host or empirical inference",
+  "retained_log_relative": "qualification/baseline/action-tests.txt"
+}

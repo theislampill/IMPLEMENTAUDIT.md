@@ -1,0 +1,20 @@
+{
+  "stage": "baseline",
+  "name": "plan-tests",
+  "command": [
+    "bash",
+    "tests/plan-quality-contract.test.sh"
+  ],
+  "cwd": "/tmp/css-trifecta-20261204",
+  "head": "59cb0164d41cf37794e8930bdda833ff21689820",
+  "committed_tree": "c4754ad5e0162aab37f1e10a1ab347d2a5e444fc",
+  "started_at": "2026-12-04T15:51:46.156450+00:00",
+  "elapsed_seconds": 0.725,
+  "exit_code": 0,
+  "log_path": "/tmp/css-trifecta-qualification/baseline/plan-tests.log",
+  "log_bytes": 127,
+  "log_sha256": "01b048917fa0b73d8edd145e34e21c3de8332ebcf077972160bda17e2ddbcd85",
+  "dependency_environment": "/workspace/scratch/b7e5e22d13eb/release-venv (existing, read-only reuse)",
+  "scope": "Actual local command output; no installed-host or empirical inference",
+  "retained_log_relative": "qualification/baseline/plan-tests.txt"
+}

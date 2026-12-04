@@ -1,0 +1,53 @@
+{
+  "record_kind": "immutable pre-implementation CAP plan packet; no admission/acceptance",
+  "base_sha": "664a730ab78812f94203e9cdf485c5241fadb28d",
+  "base_tree": "4bb9be31712413a4ee895c1b5d6ea829907fc64d",
+  "plan": {
+    "CAPABILITY-PLAN.md": {
+      "bytes": 15637,
+      "sha256": "189bcb2586450345486ab54c948402373160e2c3238ae0aec96abe0fb39896e1"
+    }
+  },
+  "current_product_sources": {
+    "skills/implementaudit/SKILL.md": {
+      "bytes": 21259,
+      "sha256": "a6b0e2801147508766572c7dc44599da1e8a804967bc4a0a0fb8427ac21600ef"
+    },
+    "skills/implementaudit/references/planning-depth.md": {
+      "bytes": 20892,
+      "sha256": "ff03889b1604986767a94d23b4fdddb18607e762152bb90c33f17f42c58e528e"
+    },
+    "skills/implementaudit/references/phase-design.md": {
+      "bytes": 21344,
+      "sha256": "dd6df2faffebd7e21a468b878c5514b1dbe382dea8e3ace89eb5275558b7b4c1"
+    },
+    "fixtures/phase-design/brownfield-mutation.md": {
+      "bytes": 5455,
+      "sha256": "2943f2fdb4b98c397e774df4c84fc6477aa09a37d8c24f54e32fba6acaddb37f"
+    }
+  },
+  "author_inputs": {
+    "capability-opportunities/report.md": {
+      "bytes": 20169,
+      "sha256": "250004402d7f50d50bfa1242697126dd4f646a6a47e77518f5ee5accd6f2413a"
+    },
+    "capability-opportunities/screen.json": {
+      "bytes": 874627,
+      "sha256": "feed68975af2db62aac31177379261925bcc789153141945cf7c78a174da13f9"
+    },
+    "capability-opportunities/proposals.json": {
+      "bytes": 25546,
+      "sha256": "7099408ca26a98a5b6914ffc2ded2e9c2ea7808a26d28ccc32a49c4fbe25555c"
+    },
+    "capability-opportunities/verification.json": {
+      "bytes": 46433,
+      "sha256": "446c186e1a17174df67e3337e7c73ce3907b1e632539ebc64a355988a927e2b7"
+    }
+  },
+  "planned_product_paths": [
+    "skills/implementaudit/SKILL.md",
+    "skills/implementaudit/references/planning-depth.md",
+    "fixtures/audit-action-selection/material-decisions.md"
+  ],
+  "evidence_ceiling": "PL2 source guidance and illustrative semantic cases; actual native route observation and family integration/acceptance not asserted"
+}

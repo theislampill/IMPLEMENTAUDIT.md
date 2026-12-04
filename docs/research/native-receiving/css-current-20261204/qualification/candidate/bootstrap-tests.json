@@ -1,0 +1,20 @@
+{
+  "stage": "candidate",
+  "name": "bootstrap-tests",
+  "command": [
+    "bash",
+    "tests/dogfood-bootstrap-contract.test.sh"
+  ],
+  "cwd": "/tmp/css-trifecta-20261204",
+  "head": "c8ef64561885863b0ad0d596484fed6c1843ade0",
+  "committed_tree": "14f14edf6c8ab4aaff8f7dce2c96aa425525a8fd",
+  "started_at": "2026-12-04T15:56:32.133746+00:00",
+  "elapsed_seconds": 6.066,
+  "exit_code": 0,
+  "log_path": "/tmp/css-trifecta-qualification/candidate/bootstrap-tests.log",
+  "log_bytes": 309,
+  "log_sha256": "5f5f1be79c6112bd1d5cd391e8865a69eeed8ad897454bc35a907b6b26626d2a",
+  "dependency_environment": "/workspace/scratch/b7e5e22d13eb/release-venv (existing, read-only reuse)",
+  "scope": "Actual local command output; no installed-host or empirical inference",
+  "retained_log_relative": "qualification/candidate/bootstrap-tests.txt"
+}

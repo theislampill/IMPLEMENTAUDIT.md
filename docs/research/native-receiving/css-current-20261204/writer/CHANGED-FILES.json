@@ -1,0 +1,23 @@
+[
+  {
+    "path": "skills/implementaudit/references/planning-depth.md",
+    "before_sha256": "74823fcb52c2805a370d97ce760258beacee6f513b35face3565c3eb11ebe087",
+    "before_bytes": 25772,
+    "after_sha256": "24337628c72b9a221afca1651c6493f2357bcc1384e629396e0f73b778796d51",
+    "after_bytes": 26540
+  },
+  {
+    "path": "skills/implementaudit/references/phase-design.md",
+    "before_sha256": "48f16d9b9d2c71c55b3bacd3b9e6771f5af06fc6e6fcb4c4e8b087727d870cdb",
+    "before_bytes": 26011,
+    "after_sha256": "357260e9d060fe0e878d0e315ca36b80c7a4d9431a2f9900598a3aa7d9923631",
+    "after_bytes": 26914
+  },
+  {
+    "path": "skills/implementaudit/references/child-agents.md",
+    "before_sha256": "96180a6caaf9a70605fda6b4c7667fb3a28b95019bcf43955077e6ad67fd9080",
+    "before_bytes": 19241,
+    "after_sha256": "7becbb9b00b0e6a065bd0c94e75b3d195c4547d7d8569b721f185966de7fa103",
+    "after_bytes": 19535
+  }
+]

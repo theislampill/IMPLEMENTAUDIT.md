@@ -1,0 +1,1 @@
+check-fanout-coverage-contract: ok

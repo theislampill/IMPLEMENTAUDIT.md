@@ -1,0 +1,70 @@
+{
+  "unit_id": "CSS-L1",
+  "family": "CSS",
+  "kind": "lineage",
+  "name": "Cognitive Systems Engineering",
+  "lineage_identity": "EVOLVED_COGNITIVE_SYSTEMS_ENGINEERING",
+  "historical_property_rows": 62,
+  "selected_property_identities": 63,
+  "scientific_status": "qualified_at_declared_scope",
+  "qualification_origin": "central_cohort_A",
+  "reported_disposition": "QUALIFIED_AT_DECLARED_SCOPE",
+  "frozen_subject": {
+    "sha256": "45802b8614ffea83bf28ab0f00dd660366fad1700d2bd819ac57a06c13e44695",
+    "bytes": 24939
+  },
+  "qualification_receipt": {
+    "sha256": "c1883437f82cb756753390b451fb42903c4eabdc9f009eafda49d291775b032d",
+    "bytes": 7230
+  },
+  "accepted_reviews": [
+    {
+      "role": "fidelity",
+      "receipt": {
+        "sha256": "ad3d6f997d31ea7ab67449506f18d3226e8fd1f9f3afeb3a13493d9b482c2e8c",
+        "bytes": 7336
+      },
+      "accepted_subject_sha256": "45802b8614ffea83bf28ab0f00dd660366fad1700d2bd819ac57a06c13e44695",
+      "reported_verdict": "ACCEPTED_AT_DECLARED_SCOPE",
+      "receipt_bytes_verified": true
+    },
+    {
+      "role": "adversarial",
+      "receipt": {
+        "sha256": "53e893238256c8447b9a5a5a87cb019119fc761980b832b577b425bf924de946",
+        "bytes": 12107
+      },
+      "accepted_subject_sha256": "45802b8614ffea83bf28ab0f00dd660366fad1700d2bd819ac57a06c13e44695",
+      "reported_verdict": "ACCEPTED_AT_DECLARED_SCOPE",
+      "receipt_bytes_verified": true
+    }
+  ],
+  "limitations": [],
+  "fresh_identity_readback": [
+    {
+      "role": "subject",
+      "sha256": "45802b8614ffea83bf28ab0f00dd660366fad1700d2bd819ac57a06c13e44695",
+      "bytes": 24939,
+      "actual_receiving_file": "SCIENTIFIC_SUBJECT.json"
+    },
+    {
+      "role": "qualification",
+      "sha256": "c1883437f82cb756753390b451fb42903c4eabdc9f009eafda49d291775b032d",
+      "bytes": 7230,
+      "actual_receiving_file": "QUALIFICATION.json"
+    },
+    {
+      "role": "fidelity",
+      "sha256": "ad3d6f997d31ea7ab67449506f18d3226e8fd1f9f3afeb3a13493d9b482c2e8c",
+      "bytes": 7336,
+      "actual_receiving_file": "FINAL_REVIEW_1.json"
+    },
+    {
+      "role": "adversarial",
+      "sha256": "53e893238256c8447b9a5a5a87cb019119fc761980b832b577b425bf924de946",
+      "bytes": 12107,
+      "actual_receiving_file": "FINAL_REVIEW_2.json"
+    }
+  ],
+  "new_presentation_scope": "Historical scientific acceptance identifies the source. This normalization is a separate documentary candidate; no new science, operational result, native acceptance or fresh full-primary-source reading is asserted."
+}

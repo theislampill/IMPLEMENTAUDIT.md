@@ -1,0 +1,21 @@
+{
+  "stage": "candidate",
+  "name": "whitespace",
+  "command": [
+    "git",
+    "diff",
+    "--check"
+  ],
+  "cwd": "/tmp/css-trifecta-20261204",
+  "head": "c8ef64561885863b0ad0d596484fed6c1843ade0",
+  "committed_tree": "14f14edf6c8ab4aaff8f7dce2c96aa425525a8fd",
+  "started_at": "2026-12-04T15:56:32.035323+00:00",
+  "elapsed_seconds": 0.047,
+  "exit_code": 0,
+  "log_path": "/tmp/css-trifecta-qualification/candidate/whitespace.log",
+  "log_bytes": 0,
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "dependency_environment": "/workspace/scratch/b7e5e22d13eb/release-venv (existing, read-only reuse)",
+  "scope": "Actual local command output; no installed-host or empirical inference",
+  "retained_log_relative": "qualification/candidate/whitespace.txt"
+}

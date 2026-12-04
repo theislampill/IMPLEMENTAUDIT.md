@@ -1,0 +1,268 @@
+{
+  "report_state": "FINAL",
+  "reviewer": "/root/law_independent_review",
+  "base_sha": "3d06020951fc567d7303c190d252c0659b83dc75",
+  "head_sha": "b82df51977a2b31f81e96a15e232b0ea82ae288e",
+  "tree": "d5762e0687b64e491de1d2c882e579cf1245a8ac",
+  "packet_sha256": "7e6cbde754fbd70e0bd4cbbb94edbcfc2d7e9e3293303963b5771e1453c6bb92",
+  "proof_scope": "Independent directional source-semantic receiving; no PL6/PL7, acceptance, publication or closure authority.",
+  "source_basis": "Previously completed exact selected scientific arguments/common-context reading, transferred with unchanged qualified source and current b82 native owners.",
+  "directions": [
+    {
+      "id": "B01",
+      "direction": "LAW-L1::EL-008->LAW-L2::EA-09",
+      "independent_judgment": "A reserve must be usable for the actual recovery function within its horizon. A named backup without retrievable state, access or response capacity is adverse; a current sufficient resource can satisfy the bounded P4-3 instruction."
+    },
+    {
+      "id": "B02",
+      "direction": "LAW-L2::EA-09->LAW-L1::EL-008",
+      "independent_judgment": "State ownership and the relevant failure domain determine the needed reserve. An unrelated source copy does not restore a lost database row. Architecture evidence must select a reserve that actually serves the receiving recovery function."
+    },
+    {
+      "id": "B03",
+      "direction": "LAW-L1::EL-008->LAW-L2::EA-11",
+      "independent_judgment": "Capacity must be usable before the consequential commitment or expiry. A resource arriving later does not make exposure recoverable; capacity alone does not grant permission to expose or restore the affected system."
+    },
+    {
+      "id": "B04",
+      "direction": "LAW-L2::EA-11->LAW-L1::EL-008",
+      "independent_judgment": "Actual exposure and feasible response bound the reserve requirement. A small stateless source edit can keep its cheap control, while a single change touching shared persistent state may still require real data recovery."
+    },
+    {
+      "id": "B05",
+      "direction": "LAW-L1::EL-028->LAW-L2::EA-09",
+      "independent_judgment": "A nominal alternate can share the backup, access or dependency that fails. The relevant common-cause path must be received; a focused critical-dependency check is sufficient without a mandatory organization-wide map."
+    },
+    {
+      "id": "B06",
+      "direction": "LAW-L2::EA-09->LAW-L1::EL-028",
+      "independent_judgment": "The architecture should focus dependency inquiry on consequential state and propagation. A large dependency picture that omits the shared state at risk is inadequate; unrelated detail adds no recovery adequacy."
+    },
+    {
+      "id": "B07",
+      "direction": "LAW-L1::EL-028->LAW-L2::EA-11",
+      "independent_judgment": "A small cohort may still mutate global state. Exposure reduction earns its actual independent benefit, while the shared dependency prevents inferring isolation or past-state restoration from the cohort's size."
+    },
+    {
+      "id": "B08",
+      "direction": "LAW-L2::EA-11->LAW-L1::EL-028",
+      "independent_judgment": "Observed response evidence must qualify the claimed alternate. A named alternate with the same failure cause cannot supply resilience; a genuinely independent, usable response can count within its demonstrated limit."
+    },
+    {
+      "id": "B09",
+      "direction": "LAW-L2::EA-09->LAW-L3::EW-P028",
+      "independent_judgment": "Actual state ownership and propagation constrain the migration recovery claim. The source-clean, missing-row adverse case rejects Git-only restoration; the P4-3 receiving requires the relevant state and effects."
+    },
+    {
+      "id": "B10",
+      "direction": "LAW-L3::EW-P028->LAW-L2::EA-09",
+      "independent_judgment": "Demonstrated restoration function and timing constrain architecture adequacy. A representative check qualifies its own configuration and horizon; a green build does not establish database restoration or service recovery."
+    },
+    {
+      "id": "B11",
+      "direction": "LAW-L2::EA-11->LAW-L3::EW-P028",
+      "independent_judgment": "Stopping future writes can limit further harm but does not restore past data or emitted effects. The instruction must preserve that partial benefit and the remaining irreversible residual instead of renaming containment rollback."
+    },
+    {
+      "id": "B12",
+      "direction": "LAW-L3::EW-P028->LAW-L2::EA-11",
+      "independent_judgment": "Semantic state readback, feasible timing and usable resources determine response adequacy. A successful down-migration command alone is insufficient; direct evidence sufficient for the actual file-only case remains legitimate."
+    },
+    {
+      "id": "B13",
+      "direction": "LAW-L2::EA-11->LAW-L3::EW-P033",
+      "independent_judgment": "Actual exposure, consequence and feasible response select assurance depth. Cheap stateless restoration can suffice, while even a tiny irreversible disclosure may be consequential. Small size alone cannot justify weak proof."
+    },
+    {
+      "id": "B14",
+      "direction": "LAW-L3::EW-P033->LAW-L2::EA-11",
+      "independent_judgment": "Proportionate assurance admits adequate existing checks, direct manual evidence, isolated rehearsal or avoiding exposure. It does not require one universal recovery platform; any selected alternative still has to meet the actual consequence."
+    },
+    {
+      "id": "B15",
+      "direction": "LAW-L1::EL-028->LAW-L3::EW-P033",
+      "independent_judgment": "Shared dependencies, restored-service delay and common failures contribute real assurance cost. Omitting them underprices a control and can make an ostensibly cheap recovery unusable at the relevant commitment."
+    },
+    {
+      "id": "B16",
+      "direction": "LAW-L3::EW-P033->LAW-L1::EL-028",
+      "independent_judgment": "Consequence and the relevant horizon limit dependency-mapping depth. Stop when the evidence is sufficient; neither a full supply-chain map nor an unsupported cheap map follows from the scientific relation."
+    },
+    {
+      "id": "B17",
+      "direction": "LAW-L1::EL-012->LAW-L2::EA-10",
+      "independent_judgment": "An actual bounded hold can prevent release of an unready candidate. A previous baseline's successful evidence cannot release a changed current candidate; the hold must govern the relevant action and configuration."
+    },
+    {
+      "id": "B18",
+      "direction": "LAW-L2::EA-10->LAW-L1::EL-012",
+      "independent_judgment": "Candidate- and stage-specific readiness determines the relevant hold. Failure of the target candidate does not itself show failure of the currently executing release; technical identity and the affected gate must remain distinct."
+    },
+    {
+      "id": "B19",
+      "direction": "LAW-L1::EL-012->LAW-L2::EA-11",
+      "independent_judgment": "An enforceable hold limits future exposure and deserves that credit. A nominal pause while writes continue is adverse, and even a real stop supplies no proof that prior effects were restored."
+    },
+    {
+      "id": "B20",
+      "direction": "LAW-L2::EA-11->LAW-L1::EL-012",
+      "independent_judgment": "The affected population and shared state determine what stopping or shrinking exposure achieves. A traffic percentage is not a database-state boundary; the response must govern the actual consequence."
+    },
+    {
+      "id": "B21",
+      "direction": "LAW-L1::EL-012->LAW-L3::EW-P014",
+      "independent_judgment": "Hold results, recovery evidence and residuals belong in the actual acceptance packet. Restart is not proof of correction, and a technically successful recovery does not erase an unrecovered effect."
+    },
+    {
+      "id": "B22",
+      "direction": "LAW-L3::EW-P014->LAW-L1::EL-012",
+      "independent_judgment": "Actual accepting conditions constrain resumption. A reviewer's technical disposition is evidence for the entitled actor, not the actor's permission or a replacement for the unmet accepting condition."
+    },
+    {
+      "id": "B23",
+      "direction": "LAW-L1::EL-012->LAW-L3::EW-P015",
+      "independent_judgment": "The actual external eligibility regime is unestablished here. An internal hold or draft status may be useful control but does not create certification or external compliance evidence."
+    },
+    {
+      "id": "B24",
+      "direction": "LAW-L3::EW-P015->LAW-L1::EL-012",
+      "independent_judgment": "An actual external basis and configuration could constrain restart. A label or generic regulatory analogy is insufficient, so the external-regime trigger remains unestablished rather than scientifically rejected."
+    },
+    {
+      "id": "B25",
+      "direction": "LAW-L1::EL-012->LAW-L3::EW-P032",
+      "independent_judgment": "A real hold can enforce a condition of an existing grant. The stop mechanism does not create the operating right, and technical controllability cannot stand in for the grant's scope."
+    },
+    {
+      "id": "B26",
+      "direction": "LAW-L3::EW-P032->LAW-L1::EL-012",
+      "independent_judgment": "Actual permission, scope, expiry and residual risk constrain restart. Permission alone does not prove technical fitness, and an available control cannot enlarge the grant."
+    },
+    {
+      "id": "B27",
+      "direction": "LAW-L3::EW-P032->LAW-L1::EL-022",
+      "independent_judgment": "Actual delegation limits local decisions and escalation. This reviewer's reporting role does not make the reviewer the controller, acceptor or employer; the bounded agent analogy does not establish an employment/protection institution."
+    },
+    {
+      "id": "B28",
+      "direction": "LAW-L2::EA-10->LAW-L3::EW-P014",
+      "independent_judgment": "Exact current technical evidence can inform acceptance without exhausting it. Identity counts and a prior favorable disposition cannot substitute for current meaning, configuration and the actual accepting criterion."
+    },
+    {
+      "id": "B29",
+      "direction": "LAW-L3::EW-P014->LAW-L2::EA-10",
+      "independent_judgment": "A real recipient's conditions constrain candidate preparation. An imagined customer or contract must not create a new duty, while an actual condition cannot be dropped merely because a technical check is green."
+    },
+    {
+      "id": "B30",
+      "direction": "LAW-L2::EA-10->LAW-L3::EW-P015",
+      "independent_judgment": "Technical evidence could support an actual external eligibility basis. No such regime/bearer is established here; an internal source review is not external certification."
+    },
+    {
+      "id": "B31",
+      "direction": "LAW-L3::EW-P015->LAW-L2::EA-10",
+      "independent_judgment": "An actual eligibility condition could constrain preparation for the relevant configuration. None is established in this undertaking, so no regulatory obligation is invented or silently discharged."
+    },
+    {
+      "id": "B32",
+      "direction": "LAW-L2::EA-10->LAW-L3::EW-P032",
+      "independent_judgment": "Readiness evidence informs an operating decision but does not supply operating permission. A successful current check is a technical input to the entitled actor, not authorization."
+    },
+    {
+      "id": "B33",
+      "direction": "LAW-L3::EW-P032->LAW-L2::EA-10",
+      "independent_judgment": "The actual grant bounds candidate and configuration choices. A draft pull request or a successful test merge identity does not expand an allowed action or permit protected integration."
+    },
+    {
+      "id": "B34",
+      "direction": "LAW-L2::EA-11->LAW-L3::EW-P014",
+      "independent_judgment": "A bounded response witness is one acceptance input. A small exposed count neither proves acceptable harm nor complete recovery; the actual affected state, effects and recipient conditions still matter."
+    },
+    {
+      "id": "B35",
+      "direction": "LAW-L2::EA-11->LAW-L3::EW-P015",
+      "independent_judgment": "The external-regime guard remains unestablished. An isolated recovery rehearsal may be useful technical evidence but cannot be promoted to eligibility under a nonexistent accepting basis."
+    },
+    {
+      "id": "B36",
+      "direction": "LAW-L2::EA-11->LAW-L3::EW-P032",
+      "independent_judgment": "Recovery evidence can inform operation within an actual grant. A working rollback does not authorize a prohibited integration or another protected action; permission is a separate premise."
+    },
+    {
+      "id": "B37",
+      "direction": "LAW-L3::EW-P032->LAW-L2::EA-11",
+      "independent_judgment": "Actual authorized scope limits feasible exposure. Permitted isolated evidence may be gathered while protected integration remains held; that independence does not waive the protected merge prerequisite."
+    },
+    {
+      "id": "B38",
+      "direction": "LAW-L1::EL-022->LAW-L2::EA-10",
+      "independent_judgment": "An existing reporting channel can raise an unmet readiness criterion. A green build cannot erase a justified concern or hold; using that channel does not establish broader employment/protection rights."
+    },
+    {
+      "id": "B39",
+      "direction": "LAW-L1::EL-022->LAW-L2::EA-11",
+      "independent_judgment": "An existing right requires actual control or an effective receiver to change exposure. A nominal right to raise a concern is not recovery capacity, and a useful mechanism does not create the right."
+    },
+    {
+      "id": "B40",
+      "direction": "LAW-L1::EL-022->LAW-L3::EW-P014",
+      "independent_judgment": "A credible criterion challenge is input to the entitled acceptor. The reporter does not become the acceptor; the original condition and the residual disposition must remain visible."
+    },
+    {
+      "id": "B41",
+      "direction": "LAW-L1::EL-022->LAW-L3::EW-P015",
+      "independent_judgment": "The actual external-regime guard is unestablished. An agent's report or objection is not a certification system or proof of eligibility."
+    },
+    {
+      "id": "B42",
+      "direction": "LAW-L1::EL-022->LAW-L3::EW-P032",
+      "independent_judgment": "An actual stop/escalation right can constrain operation. A nominal report without an effective receiver cannot establish enforcement; the received right and operating grant must be separately grounded."
+    },
+    {
+      "id": "B43",
+      "direction": "LAW-L3::EW-P014->LAW-L2::EA-11",
+      "independent_judgment": "Actual delivery/support accepting conditions constrain the next step. Acceptance does not itself supply recovery resources, response timing or a new operating grant."
+    },
+    {
+      "id": "B44",
+      "direction": "LAW-L3::EW-P015->LAW-L2::EA-11",
+      "independent_judgment": "The external eligibility guard remains unestablished. An internal favorable review does not make an alternate externally eligible or supply a missing regulatory basis."
+    },
+    {
+      "id": "B45",
+      "direction": "LAW-L2::EA-11->LAW-L1::EL-022",
+      "independent_judgment": "A tested containment mechanism can make an existing stop/report right usable. It does not create protection, delegation or restart authority; those premises must be received separately."
+    },
+    {
+      "id": "B46",
+      "direction": "LAW-L3::EW-P015->LAW-L1::EL-022",
+      "independent_judgment": "Without an actual external basis, the direction is not activated. An invented regime cannot be used either to grant rights or to abolish an existing right to report or challenge."
+    },
+    {
+      "id": "B47",
+      "direction": "LAW-L2::EA-10->LAW-L1::EL-022",
+      "independent_judgment": "An exact technical response can answer a reported concern. The right to raise that concern must not be made conditional on the reporter first proving the candidate ready."
+    },
+    {
+      "id": "B48",
+      "direction": "LAW-L3::EW-P014->LAW-L1::EL-022",
+      "independent_judgment": "A real effective transfer plus existing receiving/support duties is required. No such transfer is observed here; mere artifact receipt or acceptance does not transfer appeal, protection or employer duties."
+    },
+    {
+      "id": "B49",
+      "direction": "LAW-L1::EL-008->LAW-L2::EA-01",
+      "independent_judgment": "A real reserve can permit a slower but useful evidence window. Availability, carrying cost and authority cannot be inferred from a free slot or nominal headroom; CAP-01 keeps the actual commitment and usable response bound."
+    },
+    {
+      "id": "B50",
+      "direction": "LAW-L1::EL-020->LAW-L2::EA-24",
+      "independent_judgment": "Reuse or retirement must account for current consumers, descendants, supported products and transfer duties. Calendar-only renewal is unwarranted; missing consumer evidence defers removal rather than authorizing it."
+    },
+    {
+      "id": "B51",
+      "direction": "LAW-L3::EW-P033->LAW-L1::EL-008",
+      "independent_judgment": "Consequence and horizon specify the function a reserve must perform. A map, executor slot or unavailable alternate is not qualified response capacity; common dependencies, resources, access and rights remain part of CAP-01/P4-3 receiving."
+    }
+  ],
+  "counting_limit": "51 selected directional judgments; no inverse, transitive, full LAW universe or actual regime/response realization inferred."
+}

@@ -1,0 +1,1324 @@
+{
+  "schema": "law-public-qualification-receipts-v1",
+  "record_role": "PL4/PL5 bounded public observation projection; not family acceptance, native efficacy or release",
+  "drafting_cutoff": "2026-12-03",
+  "baseline_source": "3d06020951fc567d7303c190d252c0659b83dc75",
+  "baseline_tree": "893a5aaf5600d884cbc5b1b12f5324f2432ceaf8",
+  "baseline_observations": [
+    {
+      "operation": "original detached baseline launch",
+      "outcome": "No result/done; terminal outcome unverified, no execution credit.",
+      "proof_scope": "No PL4/PL5 execution claim"
+    },
+    {
+      "operation": [
+        "bash",
+        "tests/action-selection-contract.test.sh"
+      ],
+      "source": "3d06020951fc567d7303c190d252c0659b83dc75",
+      "exit_code": 0,
+      "proof_scope": "PL4/PL5 encoded-contract and fixture scope; not the later recovery meaning",
+      "engineering_value_controls": 150,
+      "verifier_controls": 15,
+      "security_controls": 9,
+      "retry_controls": 76,
+      "result_sha256": "e47d605645f5ddbdac84a5f4b9f3ed9e930ab4b5873d4f33ce0411fbcb607ab3"
+    }
+  ],
+  "earlier_bootstrap_diagnostic": {
+    "base_head": "87c1dc37a4289f8780b44aa61922748157d16ca1",
+    "subject_limit": "Modified admitted CAP working tree, not the clean commit alone; source hashes in original diagnostic receipt.",
+    "actual_bootstrap_exit": 1,
+    "external_one_field_contrast_exit": 0,
+    "result_sha256": "d8eb114ca645ea3b0cfe2f42eee201b4b695f2482a387d106360f0d648e36da5",
+    "proof_scope": "PL4/PL5 external input contrast only; not candidate package qualification"
+  },
+  "pretest_setup": {
+    "attempt": "composed-e6a16-01",
+    "host_exit": 130,
+    "tests_launched": false,
+    "completed_opening_window": false,
+    "qualification_credit": "NONE",
+    "setup_receipt_sha256": "6a7b49553cd92fda1c716adbe19b5fdabc72f0583536f5b89283d61cd2d60b3b"
+  },
+  "canonical_attempts": [
+    {
+      "attempt": "composed-e6a16-02",
+      "source": "e6a16c65d568f15198d41e922097320dad113617",
+      "tree": "1dec65b9e1e64938b403115eff43036b5994c613",
+      "started": "2026-12-03T15:16:26.357713+00:00",
+      "ended": "2026-12-03T15:18:59.486529+00:00",
+      "supervisor_exit": 1,
+      "result_scope": "PL4/PL5 source/fixture/package gate; no observed native effectiveness",
+      "commands": [
+        {
+          "number": 1,
+          "argv": [
+            "git",
+            "diff",
+            "--check"
+          ],
+          "started": "2026-12-03T15:16:26.370182+00:00",
+          "ended": "2026-12-03T15:16:26.373782+00:00",
+          "exit_code": 0,
+          "evidence_scope": "PL4 structural / PL5 fixture where applicable; no PL6/PL7 claim",
+          "outcome": "exit 0 on the selected command",
+          "streams": {
+            "01.stdout": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "01.stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          }
+        },
+        {
+          "number": 2,
+          "argv": [
+            "bash",
+            "tests/action-selection-contract.test.sh"
+          ],
+          "started": "2026-12-03T15:16:26.385542+00:00",
+          "ended": "2026-12-03T15:17:31.813974+00:00",
+          "exit_code": 0,
+          "evidence_scope": "PL4 structural / PL5 fixture where applicable; no PL6/PL7 claim",
+          "outcome": "exit 0 on the selected command",
+          "streams": {
+            "02.stdout": {
+              "bytes": 211,
+              "sha256": "86c356ac065169d9a487ce4bbfb413e271e4baf98cbc091da9eee6586d870152"
+            },
+            "02.stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          }
+        },
+        {
+          "number": 3,
+          "argv": [
+            "bash",
+            "tests/phase-validation.test.sh"
+          ],
+          "started": "2026-12-03T15:17:31.831220+00:00",
+          "ended": "2026-12-03T15:17:42.201658+00:00",
+          "exit_code": 0,
+          "evidence_scope": "PL4 structural / PL5 fixture where applicable; no PL6/PL7 claim",
+          "outcome": "exit 0 on the selected command",
+          "streams": {
+            "03.stdout": {
+              "bytes": 34,
+              "sha256": "29b4a09ac838e642c730d4f81063eca42e3acc2c00e7ff12b4320fc07396ca3f"
+            },
+            "03.stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          }
+        },
+        {
+          "number": 4,
+          "argv": [
+            "bash",
+            "scripts/check-agents-bootstrap-budget.sh"
+          ],
+          "started": "2026-12-03T15:17:42.216541+00:00",
+          "ended": "2026-12-03T15:17:42.241493+00:00",
+          "exit_code": 0,
+          "evidence_scope": "PL4 structural / PL5 fixture where applicable; no PL6/PL7 claim",
+          "outcome": "exit 0 on the selected command",
+          "streams": {
+            "04.stdout": {
+              "bytes": 59,
+              "sha256": "2384d3c14e37c2a6da576b0330ab585fe7973a54f3875fed878d3a536766c1f1"
+            },
+            "04.stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          }
+        },
+        {
+          "number": 5,
+          "argv": [
+            "bash",
+            "tests/agents-bootstrap-budget.test.sh"
+          ],
+          "started": "2026-12-03T15:17:42.255248+00:00",
+          "ended": "2026-12-03T15:17:42.395954+00:00",
+          "exit_code": 0,
+          "evidence_scope": "PL4 structural / PL5 fixture where applicable; no PL6/PL7 claim",
+          "outcome": "exit 0 on the selected command",
+          "streams": {
+            "05.stdout": {
+              "bytes": 92,
+              "sha256": "6a8fc15bce935b51495e245e14478d7e8ba31e2bb7c0969d532a75be89336cbd"
+            },
+            "05.stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          }
+        },
+        {
+          "number": 6,
+          "argv": [
+            "bash",
+            "scripts/check-skill-bootstrap-budget.sh"
+          ],
+          "started": "2026-12-03T15:17:42.408378+00:00",
+          "ended": "2026-12-03T15:17:42.503380+00:00",
+          "exit_code": 0,
+          "evidence_scope": "PL4 structural / PL5 fixture where applicable; no PL6/PL7 claim",
+          "outcome": "exit 0 on the selected command",
+          "streams": {
+            "06.stdout": {
+              "bytes": 162,
+              "sha256": "01302bba2d24f0a0db52db8cea5a3b8b502fb55b80f94491360e3ae81b118303"
+            },
+            "06.stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          }
+        },
+        {
+          "number": 7,
+          "argv": [
+            "bash",
+            "tests/skill-bootstrap-budget.test.sh"
+          ],
+          "started": "2026-12-03T15:17:42.517003+00:00",
+          "ended": "2026-12-03T15:17:43.938953+00:00",
+          "exit_code": 0,
+          "evidence_scope": "PL4 structural / PL5 fixture where applicable; no PL6/PL7 claim",
+          "outcome": "exit 0 on the selected command",
+          "streams": {
+            "07.stdout": {
+              "bytes": 793,
+              "sha256": "e45014b946e9646d678ac9ab2a29ffcbda0f42030629b0dac75d7161df280352"
+            },
+            "07.stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          }
+        },
+        {
+          "number": 8,
+          "argv": [
+            "bash",
+            "scripts/check-dogfood-bootstrap-contract.sh"
+          ],
+          "started": "2026-12-03T15:17:43.953305+00:00",
+          "ended": "2026-12-03T15:17:43.997887+00:00",
+          "exit_code": 0,
+          "evidence_scope": "PL4 structural / PL5 fixture where applicable; no PL6/PL7 claim",
+          "outcome": "exit 0 on the selected command",
+          "streams": {
+            "08.stdout": {
+              "bytes": 37,
+              "sha256": "0a43a526728949dfcfca575ad03ddcde324d16bc923e7d8feb21303de46553db"
+            },
+            "08.stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          }
+        },
+        {
+          "number": 9,
+          "argv": [
+            "bash",
+            "tests/dogfood-bootstrap-contract.test.sh"
+          ],
+          "started": "2026-12-03T15:17:44.010750+00:00",
+          "ended": "2026-12-03T15:17:50.036693+00:00",
+          "exit_code": 0,
+          "evidence_scope": "PL4 structural / PL5 fixture where applicable; no PL6/PL7 claim",
+          "outcome": "exit 0 on the selected command",
+          "streams": {
+            "09.stdout": {
+              "bytes": 309,
+              "sha256": "dc8b94f43532f97a95c7007093c8ebd960c504230ed8905c15f4e22a817a2b74"
+            },
+            "09.stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          }
+        },
+        {
+          "number": 10,
+          "argv": [
+            "bash",
+            "scripts/check-validation-registry.sh"
+          ],
+          "started": "2026-12-03T15:17:50.053182+00:00",
+          "ended": "2026-12-03T15:17:50.136909+00:00",
+          "exit_code": 0,
+          "evidence_scope": "PL4 structural / PL5 fixture where applicable; no PL6/PL7 claim",
+          "outcome": "exit 0 on the selected command",
+          "streams": {
+            "10.stdout": {
+              "bytes": 65,
+              "sha256": "24b5f738dfcc8594600e8154b70fb855e15729848f497dc311413a02af59c88e"
+            },
+            "10.stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          }
+        },
+        {
+          "number": 11,
+          "argv": [
+            "bash",
+            "scripts/verify-package.sh"
+          ],
+          "started": "2026-12-03T15:17:50.153536+00:00",
+          "ended": "2026-12-03T15:18:59.486350+00:00",
+          "exit_code": 1,
+          "evidence_scope": "PL4 structural / PL5 fixture where applicable; no PL6/PL7 claim",
+          "outcome": "nonzero exit on the selected command",
+          "streams": {
+            "11.stdout": {
+              "bytes": 974,
+              "sha256": "c4944993dea9c56cece8eec5a29fe2e1b9cff6d27b0d5ae3fca2ce8d25ab4d04"
+            },
+            "11.stderr": {
+              "bytes": 271,
+              "sha256": "500fc382ce3cbf6fe16d8d01a30f52ab441b1447679e52a902a3b0c06263e9b4"
+            }
+          }
+        }
+      ],
+      "actual_result_sha256": "8f5fa8268e03810fb55de194e32d9fe191488183b3e825497af420a4b8b0595d",
+      "actual_window_result_sha256": "d21929fefd88cfe2ca80f1a966fb91c835b173649a629c55b8fca4cc6eb3b870",
+      "source_window": {
+        "bookends": {
+          "head.txt": true,
+          "tree.txt": true,
+          "status.nul": true,
+          "index.nul": true
+        },
+        "source_identity_payload_equal": true,
+        "opening_identity_sha256": "7d7c66e094e4f669442941eef3e60ec058ea09efd2d0e33248eaf87ef1eaa03a",
+        "closing_identity_sha256": "7d7c66e094e4f669442941eef3e60ec058ea09efd2d0e33248eaf87ef1eaa03a",
+        "window_checker_exit": 0,
+        "source_window_valid": true,
+        "method_limit": "operator-frozen cross-repo subject, not atomic writer enforcement; empty untracked directories unclaimed"
+      },
+      "generated_output_boundary": "Declared dist outputs separate from source; artifact acceptance remains distinct.",
+      "canonical_exit": 1,
+      "canonical_stop": "terminology attachment precheck",
+      "registered_wrappers_reached": 0,
+      "registered_wrappers_unreached": 91,
+      "preceding_selected_commands_exit0": 10,
+      "skips": "README diagram rendering not applicable: no projection change; none of the 91 registered wrappers reached."
+    },
+    {
+      "attempt": "composed-2c551-03",
+      "source": "2c551e6ce4d170005eaaf16d5dfe788d4c2f14ec",
+      "tree": "b3ad2f4543e0807031f64ddc23046472de694d06",
+      "started": "2026-12-03T15:26:17.159938+00:00",
+      "ended": "2026-12-03T15:27:32.792318+00:00",
+      "supervisor_exit": 1,
+      "result_scope": "PL4/PL5 source/fixture/package gate; no observed native effectiveness",
+      "commands": [
+        {
+          "number": 1,
+          "argv": [
+            "git",
+            "diff",
+            "--check"
+          ],
+          "started": "2026-12-03T15:26:17.173116+00:00",
+          "ended": "2026-12-03T15:26:17.177747+00:00",
+          "exit_code": 0,
+          "evidence_scope": "PL4 structural / PL5 fixture where applicable; no PL6/PL7 claim",
+          "outcome": "exit 0 on the selected command",
+          "streams": {
+            "01.stdout": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "01.stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          }
+        },
+        {
+          "number": 2,
+          "argv": [
+            "bash",
+            "scripts/check-terminology-integration.sh"
+          ],
+          "started": "2026-12-03T15:26:17.190944+00:00",
+          "ended": "2026-12-03T15:26:17.331705+00:00",
+          "exit_code": 0,
+          "evidence_scope": "PL4 structural / PL5 fixture where applicable; no PL6/PL7 claim",
+          "outcome": "exit 0 on the selected command",
+          "streams": {
+            "02.stdout": {
+              "bytes": 34,
+              "sha256": "447dc635295817a156dff99932983d91d89a8c0b842f58f4a438154c30fdcd20"
+            },
+            "02.stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          }
+        },
+        {
+          "number": 3,
+          "argv": [
+            "bash",
+            "scripts/verify-package.sh"
+          ],
+          "started": "2026-12-03T15:26:17.343977+00:00",
+          "ended": "2026-12-03T15:27:32.792146+00:00",
+          "exit_code": 1,
+          "evidence_scope": "PL4 structural / PL5 fixture where applicable; no PL6/PL7 claim",
+          "outcome": "nonzero exit on the selected command",
+          "streams": {
+            "03.stdout": {
+              "bytes": 1036,
+              "sha256": "cbef1421e6dd78293cef9efe50ce29eaec32bebccd4c153e43c31aa5fb6eda1b"
+            },
+            "03.stderr": {
+              "bytes": 95,
+              "sha256": "979e51e327bf7e008e78c21d19aecf56327dd0dd74c7d547759c962fc00da340"
+            }
+          }
+        }
+      ],
+      "actual_result_sha256": "91eec2cb185e0c8cfc4a76ceea5fdc1eb7377544592d6d90f72026f62ad6a2fa",
+      "actual_window_result_sha256": "2bf21bcd2ce74bb20380855db0cb27e83c0e7d7850bb07c176bed37c2707f68b",
+      "source_window": {
+        "bookends": {
+          "head.txt": true,
+          "tree.txt": true,
+          "status.nul": true,
+          "index.nul": true
+        },
+        "source_identity_payload_equal": true,
+        "opening_identity_sha256": "c0c87c810c0465995538066d5c6c70ef4d03279364a586add085dd834e035974",
+        "closing_identity_sha256": "c0c87c810c0465995538066d5c6c70ef4d03279364a586add085dd834e035974",
+        "window_checker_exit": 0,
+        "source_window_valid": true,
+        "method_limit": "operator freeze, no atomic cross-repo guard; empty untracked directories unclaimed"
+      },
+      "generated_output_boundary": "Declared dist outputs separate from source; artifact acceptance remains distinct.",
+      "canonical_exit": 1,
+      "canonical_stop": "first registered wrapper tests/lean-discipline.test.sh, 16/17",
+      "registered_wrappers_reached": 1,
+      "registered_wrappers_unreached": 90,
+      "preceding_selected_commands_exit0": 2,
+      "skips": "README diagram rendering not applicable: no projection change."
+    },
+    {
+      "attempt": "composed-b82df-04",
+      "source": "b82df51977a2b31f81e96a15e232b0ea82ae288e",
+      "tree": "d5762e0687b64e491de1d2c882e579cf1245a8ac",
+      "started": "2026-12-03T15:41:50.670047+00:00",
+      "ended": "2026-12-03T15:43:16.932799+00:00",
+      "supervisor_exit": 1,
+      "result_scope": "PL4/PL5 source/fixture/package attempt; no observed native effectiveness",
+      "commands": [
+        {
+          "number": 1,
+          "argv": [
+            "git",
+            "diff",
+            "--check"
+          ],
+          "started": "2026-12-03T15:41:50.695149+00:00",
+          "ended": "2026-12-03T15:41:50.702752+00:00",
+          "exit_code": 0,
+          "streams": {
+            "01.stdout": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "01.stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "evidence_scope": "PL4 structural / PL5 fixture where applicable; no PL6/PL7 claim",
+          "outcome": "exit 0 on selected command"
+        },
+        {
+          "number": 2,
+          "argv": [
+            "python",
+            "fixtures/semantic-preservation/evaluate.py",
+            "--cases",
+            "fixtures/semantic-preservation/cases.json",
+            "--check"
+          ],
+          "started": "2026-12-03T15:41:50.730473+00:00",
+          "ended": "2026-12-03T15:41:50.798164+00:00",
+          "exit_code": 0,
+          "streams": {
+            "02.stdout": {
+              "bytes": 2315,
+              "sha256": "3a61cb822719e89e3a3c85b689eb312f3e8a0d1ff3fd52eae8259d5473e9ff07"
+            },
+            "02.stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "evidence_scope": "PL4 structural / PL5 fixture where applicable; no PL6/PL7 claim",
+          "outcome": "exit 0 on selected command"
+        },
+        {
+          "number": 3,
+          "argv": [
+            "bash",
+            "tests/lean-discipline.test.sh"
+          ],
+          "started": "2026-12-03T15:41:50.812148+00:00",
+          "ended": "2026-12-03T15:41:57.996526+00:00",
+          "exit_code": 0,
+          "streams": {
+            "03.stdout": {
+              "bytes": 33,
+              "sha256": "a68d5562a6eff6c4e98f13492fdecffb7f4e671bd61145e11cc96903c2ea42a1"
+            },
+            "03.stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "evidence_scope": "PL4 structural / PL5 fixture where applicable; no PL6/PL7 claim",
+          "outcome": "exit 0 on selected command"
+        },
+        {
+          "number": 4,
+          "argv": [
+            "bash",
+            "scripts/verify-package.sh"
+          ],
+          "started": "2026-12-03T15:41:58.037638+00:00",
+          "ended": "2026-12-03T15:43:16.932638+00:00",
+          "exit_code": 1,
+          "streams": {
+            "04.stdout": {
+              "bytes": 1214,
+              "sha256": "e5b6144d35ddb3f89966ec516c2e9fecd1b77c700f32f3ad690958467d6be73c"
+            },
+            "04.stderr": {
+              "bytes": 58,
+              "sha256": "9159c924bb295b1b6e8e9760b738501093e2d18cd20e9cf863a1dfd2fab64dea"
+            }
+          },
+          "evidence_scope": "PL4 structural / PL5 fixture where applicable; no PL6/PL7 claim",
+          "outcome": "nonzero exit on selected command"
+        }
+      ],
+      "not_run": [],
+      "actual_result_sha256": "8dfeb88396a1f9d5a18a7217445f7e9a822d15983ca821da7b4a0118bd03fc88",
+      "actual_window_result_sha256": "5875098411244a407b7f71cb3e4801301a39f14472218c6f8ca7b2099c082a8f",
+      "terminal_marker_matches_actual_result": true,
+      "complete_stream_identities_verified": true,
+      "source_window": {
+        "bookends": {
+          "head.txt": true,
+          "tree.txt": true,
+          "status.nul": true,
+          "index.nul": true
+        },
+        "source_identity_payload_equal": true,
+        "opening_identity_sha256": "2c9a8aafcf75233b49c87fdb6a3d504b6221f7098895dd1fcf5d4c52180e6421",
+        "closing_identity_sha256": "2c9a8aafcf75233b49c87fdb6a3d504b6221f7098895dd1fcf5d4c52180e6421",
+        "window_checker_exit": 0,
+        "source_window_valid": true,
+        "method_limit": "operator freeze, no atomic cross-repo guard; empty untracked directories unclaimed"
+      },
+      "generated_output_boundary": "Declared dist outputs separate from source; artifact receiving remains distinct.",
+      "canonical_exit": 1,
+      "canonical_stop": "third registered wrapper tests/continuity-contract.test.sh, initial controller claim failed",
+      "registered_wrappers_reached": 3,
+      "registered_wrappers_unreached": 88,
+      "registered_wrappers_completed_exit0": [
+        "tests/lean-discipline.test.sh",
+        "tests/andon-class-contract.test.sh"
+      ],
+      "preceding_selected_commands_exit0": 3,
+      "focused_fixture_counts": {
+        "semantic_preservation": {
+          "expected": 21,
+          "observed": 21
+        },
+        "lean_discipline": {
+          "expected": 17,
+          "observed": 17
+        }
+      },
+      "root_complete_streams_received": true,
+      "root_receiving_sha256": "7468f56687fb14b211ffa0fe0d54ad2d85459c6882670507cf4a0b68e42cf1b7",
+      "independent_receiving_sha256": "1a8f141e5639300149e6ebf2f565ff46ffce0a8b260c6fd75a8a3d145a6b894e",
+      "qualification_disposition": "FAILED / environment-blocked at unchanged host prerequisite; no waiver or substitution by partial checks.",
+      "skips": "README diagram rendering not applicable: no projection change."
+    }
+  ],
+  "current_pin_diagnostic": {
+    "source": "2c551e6ce4d170005eaaf16d5dfe788d4c2f14ec",
+    "tree": "b3ad2f4543e0807031f64ddc23046472de694d06",
+    "worktree_references_total": 41,
+    "nonnull_current_pins": 39,
+    "intentionally_null_negative_references": 2,
+    "stale_current_skill_pins": 14,
+    "actual_evaluator_exit": 1,
+    "external_digest_only_contrast_exit": 0,
+    "expected_cases_unchanged": 21,
+    "negative_reason_codes_unchanged": true,
+    "evaluator_unchanged_sha256": "e0dbc9006ff8be8cb312e3f0cd9eeba6507a73cba2a4011112f860b2381cb895",
+    "bootstrap_binding_unchanged": true,
+    "source_bookends_equal": true,
+    "fixture_before_sha256": "f234f444b50c2a3e8943a5cdb7a823f7fa774506cd8c6da6da3b46689839a59b",
+    "external_fixture_sha256": "51d9bfe1402b5dff1606f035bb8375a2912e0c6cb2b71ad1e54d40ba09e56864",
+    "exact_proposed_json_pointer_changes": [
+      [
+        "/exact_literal_evidence/canonical-event-token/owner/sha256",
+        "a6b0e2801147508766572c7dc44599da1e8a804967bc4a0a0fb8427ac21600ef",
+        "a200bec1c8af423a70b9fffd86ab36e3291190d969addffce054a5c8e1d71536"
+      ],
+      [
+        "/evidence_profiles/lean-current/consumers/0/sha256",
+        "a6b0e2801147508766572c7dc44599da1e8a804967bc4a0a0fb8427ac21600ef",
+        "a200bec1c8af423a70b9fffd86ab36e3291190d969addffce054a5c8e1d71536"
+      ],
+      [
+        "/evidence_profiles/lean-same-owner-equivalent/consumers/0/sha256",
+        "a6b0e2801147508766572c7dc44599da1e8a804967bc4a0a0fb8427ac21600ef",
+        "a200bec1c8af423a70b9fffd86ab36e3291190d969addffce054a5c8e1d71536"
+      ],
+      [
+        "/evidence_profiles/lean-lost/after/sha256",
+        "a6b0e2801147508766572c7dc44599da1e8a804967bc4a0a0fb8427ac21600ef",
+        "a200bec1c8af423a70b9fffd86ab36e3291190d969addffce054a5c8e1d71536"
+      ],
+      [
+        "/evidence_profiles/unshipped-owner/consumers/0/sha256",
+        "a6b0e2801147508766572c7dc44599da1e8a804967bc4a0a0fb8427ac21600ef",
+        "a200bec1c8af423a70b9fffd86ab36e3291190d969addffce054a5c8e1d71536"
+      ],
+      [
+        "/evidence_profiles/nonexistent-owner/consumers/0/sha256",
+        "a6b0e2801147508766572c7dc44599da1e8a804967bc4a0a0fb8427ac21600ef",
+        "a200bec1c8af423a70b9fffd86ab36e3291190d969addffce054a5c8e1d71536"
+      ],
+      [
+        "/evidence_profiles/broken-consumer/consumers/0/sha256",
+        "a6b0e2801147508766572c7dc44599da1e8a804967bc4a0a0fb8427ac21600ef",
+        "a200bec1c8af423a70b9fffd86ab36e3291190d969addffce054a5c8e1d71536"
+      ],
+      [
+        "/evidence_profiles/safe-progressive/before/sha256",
+        "a6b0e2801147508766572c7dc44599da1e8a804967bc4a0a0fb8427ac21600ef",
+        "a200bec1c8af423a70b9fffd86ab36e3291190d969addffce054a5c8e1d71536"
+      ],
+      [
+        "/evidence_profiles/safe-progressive/consumers/0/sha256",
+        "a6b0e2801147508766572c7dc44599da1e8a804967bc4a0a0fb8427ac21600ef",
+        "a200bec1c8af423a70b9fffd86ab36e3291190d969addffce054a5c8e1d71536"
+      ],
+      [
+        "/evidence_profiles/exact-marker-changed/before/sha256",
+        "a6b0e2801147508766572c7dc44599da1e8a804967bc4a0a0fb8427ac21600ef",
+        "a200bec1c8af423a70b9fffd86ab36e3291190d969addffce054a5c8e1d71536"
+      ],
+      [
+        "/evidence_profiles/exact-marker-broken-consumer/before/sha256",
+        "a6b0e2801147508766572c7dc44599da1e8a804967bc4a0a0fb8427ac21600ef",
+        "a200bec1c8af423a70b9fffd86ab36e3291190d969addffce054a5c8e1d71536"
+      ],
+      [
+        "/evidence_profiles/exact-marker-broken-consumer/after/sha256",
+        "a6b0e2801147508766572c7dc44599da1e8a804967bc4a0a0fb8427ac21600ef",
+        "a200bec1c8af423a70b9fffd86ab36e3291190d969addffce054a5c8e1d71536"
+      ],
+      [
+        "/evidence_profiles/held-out-fails/consumers/0/sha256",
+        "a6b0e2801147508766572c7dc44599da1e8a804967bc4a0a0fb8427ac21600ef",
+        "a200bec1c8af423a70b9fffd86ab36e3291190d969addffce054a5c8e1d71536"
+      ],
+      [
+        "/evidence_profiles/optional-only/consumers/0/sha256",
+        "a6b0e2801147508766572c7dc44599da1e8a804967bc4a0a0fb8427ac21600ef",
+        "a200bec1c8af423a70b9fffd86ab36e3291190d969addffce054a5c8e1d71536"
+      ]
+    ],
+    "diagnostic_receipt_sha256": "3537a0e59134c8c1b90376379dc09dd91064391ff36457c7e89f97f52c759d02",
+    "independent_contrast_receipt_sha256": "3450ec0109cdf36ae951e91c8453c2b93f0330d2cafa450319b7c8a9c21be7aa",
+    "proof_scope": "PL4/PL5 diagnostic and unchanged expected-case scope only; no canonical qualification or mutation inferred",
+    "later_actual_source_receiving": {
+      "base": "2c551e6ce4d170005eaaf16d5dfe788d4c2f14ec",
+      "head": "b82df51977a2b31f81e96a15e232b0ea82ae288e",
+      "tree": "d5762e0687b64e491de1d2c882e579cf1245a8ac",
+      "changed_paths": [
+        "fixtures/semantic-preservation/cases.json"
+      ],
+      "exact_14_reviewed_digest_only_replacements": true,
+      "source_clean": true,
+      "fixture_sha256": "51d9bfe1402b5dff1606f035bb8375a2912e0c6cb2b71ad1e54d40ba09e56864",
+      "fixture_bytes": 29580,
+      "unchanged_cases": 21,
+      "bootstrap_unchanged": true,
+      "all_other_source_blobs_unchanged": true,
+      "independent_receipt_sha256": "76f20a9cb5c63192cac107de6c9d018f4d41d589a4d02870c7903ec2b2616a8e"
+    },
+    "complete_reference_census_scope": "All41 references in the current fixture are WORKTREE references: 39 non-null current pins and 2 deliberately null controls; no historical/non-current fixture pins.",
+    "historical_or_non_current_fixture_pins": 0
+  },
+  "final_source": "Local engineering subject b82df51977a2b31f81e96a15e232b0ea82ae288e, tree d5762e0687b64e491de1d2c882e579cf1245a8ac; exact six-file product identities and unchanged runtime/fixture trees are in PUBLICATION-SOURCE.json. The later publication identity is received separately on the draft PR and current issue views; no whole-tree qualification is transferred.",
+  "final_qualification": "Actual focused structural/fixture evidence is retained at its exact subjects. At b82, semantic 21/21 and focused Lean 17/17 returned 0; the canonical verifier returned 1 at continuity wrapper 3, with 2 completed wrappers and 88 unreached. The local host prerequisite remains unavailable. The old revision-5 canonical build returned 1; separate standalone verification returned 0. Package gate: pending rebase onto main after PR #258 merges (revision 6). No new-budget build, full qualification, integration or acceptance is claimed.",
+  "final_review": "[INDEPENDENT-RECEIVING.md](INDEPENDENT-RECEIVING.md), SHA-256 2fc6e515221b21597484e51a2f1a5411ba932920af633ff3673a1d62691cb0d0: FINAL non-author receiving of all 106 identities and 51 selected LAW-S directions; PL2 conditional source incorporation supported, whole candidate BLOCKED. This is technical receiving, separate from publication receiving and entitled acceptance.",
+  "remaining_requirements": [
+    "Bind local b82 receiving and actual published identity/equality relation separately; preserve every earlier failed observation.",
+    "Receive exact-source/publication review before the reviewed blocked DRAFT uses existing normal pull_request CI; record actual CI checkout and results.",
+    "Package gate: pending rebase onto main after PR #258 merges (revision 6).",
+    "After actual protected merge, reconcile overlap, rebase/rebuild under approved revision 6 and receive exact source/artifacts; no predicted fit or full-qualification transfer.",
+    "Keep three family issues OPEN for separate integration, receiving, entitled accepting decisions and manual readbacks."
+  ],
+  "reproduction_limit": "Commands and exact source/fixture identities support a new reproduction; original raw diagnostics are not provided by their hashes. This record is a normalized bounded observation projection.",
+  "separate_package_attempts": [
+    {
+      "attempt": "clean-packages-b82df-05",
+      "source": "b82df51977a2b31f81e96a15e232b0ea82ae288e",
+      "tree": "d5762e0687b64e491de1d2c882e579cf1245a8ac",
+      "started": "2026-12-03T15:47:33.062775+00:00",
+      "ended": "2026-12-03T15:47:33.399670+00:00",
+      "supervisor_exit": 1,
+      "result_scope": "PL4/PL5 source/fixture/package attempt; no observed native effectiveness",
+      "commands": [
+        {
+          "number": 1,
+          "argv": [
+            "bash",
+            "scripts/build-release-asset.sh"
+          ],
+          "started": "2026-12-03T15:47:33.076208+00:00",
+          "ended": "2026-12-03T15:47:33.399450+00:00",
+          "exit_code": 1,
+          "streams": {
+            "01.stdout": {
+              "bytes": 21,
+              "sha256": "0ad162667b175ec4c22e51cd3510dd12d519bf29b7f1fb3cd9018eeeec07bb04"
+            },
+            "01.stderr": {
+              "bytes": 137,
+              "sha256": "29a72260a595218f070eff44c7c88d22a0ff7aeb2ffac31b64cc28739e74ac0a"
+            }
+          },
+          "evidence_scope": "PL4 structural / PL5 fixture where applicable; no PL6/PL7 claim",
+          "outcome": "nonzero exit on selected command"
+        }
+      ],
+      "not_run": [
+        [
+          "python",
+          "scripts/package-contract.py",
+          "--verify-artifact",
+          "canonical_plugin",
+          "dist/IMPLEMENTAUDIT.plugin.zip",
+          "--require-clean-source"
+        ],
+        [
+          "python",
+          "scripts/package-contract.py",
+          "--verify-artifact",
+          "standalone_compatibility",
+          "dist/IMPLEMENTAUDIT.skill",
+          "--require-clean-source"
+        ]
+      ],
+      "actual_result_sha256": "7a081b58c1b5933bb433577f601cc7856d740031b1b5e8394dd73e87aaaa0581",
+      "actual_window_result_sha256": "244870ae0c9af23cd5d3afe5010c8ee9743cd0a062585604a7205f29f021779d",
+      "terminal_marker_matches_actual_result": true,
+      "complete_stream_identities_verified": true,
+      "source_window": {
+        "bookends": {
+          "head.txt": true,
+          "tree.txt": true,
+          "status.nul": true,
+          "index.nul": true
+        },
+        "source_identity_payload_equal": true,
+        "opening_identity_sha256": "2c9a8aafcf75233b49c87fdb6a3d504b6221f7098895dd1fcf5d4c52180e6421",
+        "closing_identity_sha256": "2c9a8aafcf75233b49c87fdb6a3d504b6221f7098895dd1fcf5d4c52180e6421",
+        "window_checker_exit": 0,
+        "source_window_valid": true,
+        "method_limit": "operator freeze; no empty untracked directory identity claim"
+      },
+      "generated_output_boundary": "Declared dist outputs separate from source; artifact receiving remains distinct.",
+      "build_exit": 1,
+      "reason": "Required pinned zopfli 0.2.3.post1 dependency absent.",
+      "artifact_verifiers_unrun": 2,
+      "artifact_success_credited": false,
+      "qualification_substitution": "None; separate package build cannot replace full canonical gate."
+    },
+    {
+      "attempt": "clean-packages-b82df-06",
+      "source": "b82df51977a2b31f81e96a15e232b0ea82ae288e",
+      "tree": "d5762e0687b64e491de1d2c882e579cf1245a8ac",
+      "started": "2026-12-03T15:52:27.683261+00:00",
+      "ended": "2026-12-03T15:52:35.215387+00:00",
+      "supervisor_exit": 1,
+      "commands": [
+        {
+          "number": 1,
+          "argv": [
+            "bash",
+            "scripts/build-release-asset.sh"
+          ],
+          "started": "2026-12-03T15:52:27.698882+00:00",
+          "ended": "2026-12-03T15:52:35.215191+00:00",
+          "exit_code": 1,
+          "streams": {
+            "01.stdout": {
+              "bytes": 21,
+              "sha256": "0ad162667b175ec4c22e51cd3510dd12d519bf29b7f1fb3cd9018eeeec07bb04"
+            },
+            "01.stderr": {
+              "bytes": 88,
+              "sha256": "ce026ee27070c6e85072ec30679d1510b4a62034c9cf437beb55fa06bf885a41"
+            }
+          },
+          "evidence_scope": "PL4 structural package-cap check; no artifact or PL6/PL7 success claim"
+        }
+      ],
+      "not_run": [
+        [
+          "python",
+          "scripts/package-contract.py",
+          "--verify-artifact",
+          "canonical_plugin",
+          "dist/IMPLEMENTAUDIT.plugin.zip",
+          "--require-clean-source"
+        ],
+        [
+          "python",
+          "scripts/package-contract.py",
+          "--verify-artifact",
+          "standalone_compatibility",
+          "dist/IMPLEMENTAUDIT.skill",
+          "--require-clean-source"
+        ]
+      ],
+      "actual_result_sha256": "4a9eab58186c6f36800b399852698499f8e0fd8cef49d07b011cf49c9b2217fc",
+      "terminal_marker_matches_actual_result": true,
+      "complete_stream_identities_verified": true,
+      "build_exit": 1,
+      "reason": "canonical_plugin artifact exceeds reviewed cap",
+      "observed_artifact_bytes": 590132,
+      "existing_cap_bytes": 589824,
+      "excess_bytes": 308,
+      "artifact_verifiers_unrun": 2,
+      "artifact_success_credited": false,
+      "external_dependency": {
+        "version": "0.2.3.post1",
+        "opening_manifest_sha256": "620da498495789bd02263d6b59bcb79ac8a83c817b15e77a6322f691e1752f3d",
+        "runtime_readback_sha256": "c94c344de5398ea551fe0a8ae748933b2dad878ab4ac046e3534ec234ec5f87a",
+        "scope": "Isolated exact dependency; all 19 complete file/mode/hash identities equal at opening/closing."
+      },
+      "source_window_receiving": "Completed valid source/dependency window; operator freeze, no atomic enforcement or empty-directory identity claim.",
+      "qualification_substitution": "None; separate package build cannot replace full canonical gate.",
+      "preserved_limits": "Old-policy failure remains historical evidence. No local policy edit or packaged-text shortening; revision 6 applies only after actual protected merge and rebase.",
+      "actual_window_result_sha256": "825ad0a6deff5b19a6198d217df2b15a76e1d8d903b357396605aec8291ab52b",
+      "source_window": {
+        "bookends": {
+          "head.txt": true,
+          "tree.txt": true,
+          "status.nul": true,
+          "index.nul": true
+        },
+        "source_identity_payload_equal": true,
+        "opening_identity_sha256": "2c9a8aafcf75233b49c87fdb6a3d504b6221f7098895dd1fcf5d4c52180e6421",
+        "closing_identity_sha256": "2c9a8aafcf75233b49c87fdb6a3d504b6221f7098895dd1fcf5d4c52180e6421",
+        "window_checker_exit": 0,
+        "source_window_valid": true,
+        "method_limit": "operator freeze source+dependency; no atomic guard/emptydirectoryclaim",
+        "closed_at": "2026-12-03T15:54:40.487660+00:00"
+      },
+      "dependency_window": {
+        "dependency_files": 19,
+        "dependency_payload_equal": true,
+        "dependency_opening_sha256": "620da498495789bd02263d6b59bcb79ac8a83c817b15e77a6322f691e1752f3d",
+        "dependency_closing_sha256": "620da498495789bd02263d6b59bcb79ac8a83c817b15e77a6322f691e1752f3d"
+      },
+      "complete_streams_received_by_root": true,
+      "historical_policy": {
+        "revision": 5,
+        "hard_cap_bytes": 589824,
+        "mandatory_reserve_bytes": 1240,
+        "usable_ceiling_bytes": 588584,
+        "observed_artifact_bytes": 590132,
+        "hard_cap_excess_bytes": 308,
+        "gap_beyond_usable_ceiling_bytes": 1548
+      },
+      "current_next_action": "pending rebase onto main after PR #258 merges (revision 6)"
+    }
+  ],
+  "host_prerequisite_diagnosis": {
+    "source": "b82df51977a2b31f81e96a15e232b0ea82ae288e",
+    "classification": "HOST_PREREQUISITE_UNAVAILABLE_FOR_UNCHANGED_STANDARD_POSIX_SELECTOR",
+    "proof_scope": "PL4/PL5 source-path and disposable reproduced-failure evidence; not executed baseline full qualification or absence of latent candidate failures.",
+    "unchanged_failure_owners": [
+      {
+        "path": "skills/implementaudit/scripts/claim-run.sh",
+        "sha256": "d8cff91ec4ba64a6cec43922f359c40c96539d1e1d2544f796814d0441c12b71",
+        "baseline_candidate_equal": true
+      },
+      {
+        "path": "tests/continuity-contract.test.sh",
+        "sha256": "4858eaa7edfe1e572c1073f91a0a99bd2c9d667b7ad10846c066d34ad989c4df",
+        "baseline_candidate_equal": true
+      },
+      {
+        "path": "scripts/verify-package.sh",
+        "sha256": "65c7b6939c7bf9396f83cdad58c735cabbc7e28232ceff816e7a8909bf625878",
+        "baseline_candidate_equal": true
+      }
+    ],
+    "required_predicate": "Supported physical Python plus UID0 ownership and safe modes of the executable and every ancestor; fixed alternative route absent.",
+    "observed_metadata": {
+      "selected_supported_interpreters_uid": 65534,
+      "root_directory_uid": 1000,
+      "executable_ancestry_requirement_satisfied": false,
+      "fixed_alternative_route_observed": false
+    },
+    "actual_default_disposable_reproduction": {
+      "exit_code": 1,
+      "helper_sha256": "d8cff91ec4ba64a6cec43922f359c40c96539d1e1d2544f796814d0441c12b71",
+      "disposable_only": true,
+      "error": "A supported physical Python 3 interpreter is required; controller ref readback unverified.",
+      "relevant_environment_presence": {
+        "IMPLEMENTAUDIT_PYTHON": false,
+        "IMPLEMENTAUDIT_CLAIM_HELPER": false,
+        "GIT_DIR": false,
+        "GIT_WORK_TREE": false,
+        "GIT_COMMON_DIR": false
+      }
+    },
+    "environment_receipt_sha256": "d37dab0f62c571533ba6d76d7336aaaceb9ccbf788b174eaacec235bb6401a67",
+    "reproduction_receipt_sha256": "472ec90d4dc149a322fd5aabdd8c87316a50aa9e69d08c0e7a9f52f9c8729d25",
+    "independent_classification_sha256": "e3e3cdd0f1528a498a0ce9401bd194b16be45b17d8bd57148fe8c072dfbf05ae",
+    "mutation_or_bypass": "None: no chmod/chown, interpreter installation for this diagnosis, renamed wrapper, alternate claim helper or weakened guard.",
+    "limit": "Only supported observed candidates assessed. Later canonical wrappers remain unrun; local full qualification failed."
+  },
+  "canonical_registry": {
+    "source": "scripts/verify-package.sh",
+    "sha256": "65c7b6939c7bf9396f83cdad58c735cabbc7e28232ceff816e7a8909bf625878",
+    "registered_count": 91,
+    "population": [
+      "tests/lean-discipline.test.sh",
+      "tests/andon-class-contract.test.sh",
+      "tests/continuity-contract.test.sh",
+      "tests/interruption-durability.test.sh",
+      "tests/lesson-lift-contract.test.sh",
+      "tests/handoff-packet-contract.test.sh",
+      "tests/closure-surface-contract.test.sh",
+      "tests/authorization-binding-contract.test.sh",
+      "tests/host-session-binding-hardening.test.sh",
+      "tests/host-session-binding.test.sh",
+      "tests/host-session-terminal.test.sh",
+      "tests/scarce-resource-rehearsal-contract.test.sh",
+      "tests/R000B-R001E-review-heldouts.test.sh",
+      "tests/durable-identity-contract.test.sh",
+      "tests/convergence-mode-contract.test.sh",
+      "tests/andon-escalation-judgment.test.sh",
+      "tests/background-chain-contract.test.sh",
+      "tests/evidence-anchoring.test.sh",
+      "tests/verification-window-contract.test.sh",
+      "tests/observation-bound-mutation-integrity.test.sh",
+      "tests/respec-impact-set-contract.test.sh",
+      "tests/marker-order.test.sh",
+      "tests/planner-stages.test.sh",
+      "tests/release-asset.test.sh",
+      "tests/reproducible-release-asset.test.sh",
+      "tests/release-asset-install.test.sh",
+      "tests/release-asset-install-claude.test.sh",
+      "tests/plugin-release-asset.test.sh",
+      "tests/plugin-install.test.sh",
+      "tests/install-copy-smoke.test.sh",
+      "tests/routing.test.sh",
+      "tests/repo-state.test.sh",
+      "tests/commit-message-contract.test.sh",
+      "tests/audit-spec.test.sh",
+      "tests/audit-retention.test.sh",
+      "tests/agents-bootstrap-budget.test.sh",
+      "tests/added-lines-clean.test.sh",
+      "tests/claim-run.test.sh",
+      "tests/continuity.test.sh",
+      "tests/canonical-state-rotation.test.sh",
+      "tests/composite-source.test.sh",
+      "tests/phase-validation.test.sh",
+      "tests/acceptance-instrument-discipline.test.sh",
+      "tests/lossless-evidence-capture.test.sh",
+      "tests/census-discipline.test.sh",
+      "tests/sidecars.test.sh",
+      "tests/capability-ledger.test.sh",
+      "tests/audit-object-routing.test.sh",
+      "tests/audit-object-plan-lifecycle.test.sh",
+      "tests/issues-deferred-gate.test.sh",
+      "tests/audit-object-routing-contract.test.sh",
+      "tests/native-integration.test.sh",
+      "tests/package-shape-claims.test.sh",
+      "tests/package-contract.test.sh",
+      "tests/internal-skill-topology.test.sh",
+      "tests/internal-skill-routing.test.sh",
+      "tests/terminology-integration.test.sh",
+      "tests/read-only-plans-lane.test.sh",
+      "tests/source-evidence-pack-runnable.test.sh",
+      "tests/dogfood-bootstrap-contract.test.sh",
+      "tests/safeguard-restoration.test.sh",
+      "tests/plan-quality-contract.test.sh",
+      "tests/installed-payload-self-contained.test.sh",
+      "tests/skill-layout-contract.test.sh",
+      "tests/e2e-mini-audit-loop.test.sh",
+      "tests/skill-bootstrap-budget.test.sh",
+      "tests/source-evidence-pack.test.sh",
+      "tests/action-selection-contract.test.sh",
+      "tests/distributed-runtime-contract.test.sh",
+      "tests/fanout-coverage-contract.test.sh",
+      "tests/work-graph-compiler.test.sh",
+      "tests/native-work-graph.test.sh",
+      "tests/work-graph-verifier.test.sh",
+      "tests/cold-review-contract.test.sh",
+      "tests/claim-boundary-proof-levels.test.sh",
+      "tests/no-terminal-cap.test.sh",
+      "tests/eval-harness.test.sh",
+      "tests/payload-path-hygiene.test.sh",
+      "tests/helper-reachability.test.sh",
+      "tests/issue-ready-work-orders.test.sh",
+      "tests/summarize-repo.test.sh",
+      "tests/shipped-scripts-smoke.test.sh",
+      "tests/run-root-validation.test.sh",
+      "tests/custody-append.test.sh",
+      "tests/docs-portal.test.sh",
+      "tests/genealogy-corpus.test.sh",
+      "tests/r0044-reconstruction.test.sh",
+      "tests/r0043-reconstruction.test.sh",
+      "tests/operational-evidence-contract.test.sh",
+      "tests/operational-evidence-portable.test.sh",
+      "tests/validation-registry.test.sh"
+    ],
+    "population_source_binding": "b82df51977a2b31f81e96a15e232b0ea82ae288e"
+  },
+  "next_qualification_route": {
+    "workflow": ".github/workflows/validate.yml",
+    "sha256": "dd0a2a179b999684c864a155fd6e5c722b4f63fc8545a38ff4fd0b80bda2857e",
+    "event": "pull_request",
+    "runner": "ubuntu-24.04",
+    "prerequisite": "Existing physical-Python/continuity observation and validation dependencies, unchanged.",
+    "condition": "Exact source and publication receiving plus root decision under existing technical-publication grant permits a truthfully blocked DRAFT.",
+    "not_inferred": [
+      "CI execution or result",
+      "readiness",
+      "protected packaged integration",
+      "family acceptance"
+    ],
+    "local_full_gate_remains": "FAILED / environment-blocked, with actual reached/unreached population preserved.",
+    "package_gate": "pending rebase onto main after PR #258 merges (revision 6)",
+    "policy_limit": "The current local revision 5 failure remains evidence; approved revision 6 awaits actual PR258 merge/rebase. Normal CI is an attempt, not a predicted full-gate result."
+  },
+  "current_blockers_at_drafting_cutoff": [
+    "Local b82 canonical gate failed/environment-blocked; 88 registered wrappers unreached in latest local canonical attempt.",
+    "Package gate: pending rebase onto main after PR #258 merges (revision 6).",
+    "Final exact-source/publication receiving and actual remote/CI identities remain pending; no readiness, integration or family acceptance."
+  ],
+  "refined_at_utc": "2026-12-03T16:20:36.146202+00:00",
+  "separate_capacity_measurements": {
+    "actual_result_sha256": "7f5ea968bb089e9208dfe436e4ef90fe0862d9051ed9631497710415d40dac93",
+    "builder_sha256": "506d52a9e12261c295a1bf0fe16e4cf4c382ec06335feeb8806f404396568c1f",
+    "commands": [
+      {
+        "label": "baseline-build",
+        "started": "2026-12-03T15:55:14.287571+00:00",
+        "ended": "2026-12-03T15:55:22.124873+00:00",
+        "opening": {
+          "head": "3d06020951fc567d7303c190d252c0659b83dc75",
+          "tree": "893a5aaf5600d884cbc5b1b12f5324f2432ceaf8",
+          "status": ""
+        },
+        "closing": {
+          "head": "3d06020951fc567d7303c190d252c0659b83dc75",
+          "tree": "893a5aaf5600d884cbc5b1b12f5324f2432ceaf8",
+          "status": ""
+        },
+        "exit_code": 0,
+        "stdout_sha256": "d2699a36f53daa1f524aba8bc536ca8325632003a8f77585d7390e53dca15a42",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "proof_scope": "PL4 exact artifact-contract scope; no canonical full-gate, native behavior, integration or acceptance.",
+        "operation": {
+          "interpreter": "python",
+          "script_source": "b82df51977a2b31f81e96a15e232b0ea82ae288e",
+          "script_path": "scripts/package-contract.py",
+          "mode": "--build",
+          "repo_source": "3d06020951fc567d7303c190d252c0659b83dc75",
+          "output_role": "isolated external baseline artifact directory"
+        }
+      },
+      {
+        "label": "current-standalone",
+        "started": "2026-12-03T15:55:22.142354+00:00",
+        "ended": "2026-12-03T15:55:22.341753+00:00",
+        "opening": {
+          "head": "b82df51977a2b31f81e96a15e232b0ea82ae288e",
+          "tree": "d5762e0687b64e491de1d2c882e579cf1245a8ac",
+          "status": ""
+        },
+        "closing": {
+          "head": "b82df51977a2b31f81e96a15e232b0ea82ae288e",
+          "tree": "d5762e0687b64e491de1d2c882e579cf1245a8ac",
+          "status": ""
+        },
+        "exit_code": 0,
+        "stdout_sha256": "0ad162667b175ec4c22e51cd3510dd12d519bf29b7f1fb3cd9018eeeec07bb04",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "proof_scope": "PL4 exact artifact-contract scope; no canonical full-gate, native behavior, integration or acceptance.",
+        "operation": {
+          "interpreter": "python",
+          "script_source": "b82df51977a2b31f81e96a15e232b0ea82ae288e",
+          "script_path": "scripts/package-contract.py",
+          "mode": "--verify-artifact",
+          "role": "standalone_compatibility",
+          "artifact_sha256": "95cc5463b1a555c63470935ae705f0f213b8c8c8ca277e1161afd11287bc6da0",
+          "artifact_filename": "IMPLEMENTAUDIT.skill",
+          "require_clean_source": true
+        }
+      }
+    ],
+    "limits": "Separate actual observations; chain06 skipped commands remain unrun. Baseline build is not baseline full-test qualification."
+  },
+  "capacity_artifacts": [
+    {
+      "group": "baseline-artifacts",
+      "name": "IMPLEMENTAUDIT.plugin.zip",
+      "bytes": 588546,
+      "sha256": "313e267d7726815fa27f183725e6e4e8301ac76491c81a3f0153e524a82f3c85",
+      "member_count": 75,
+      "all_members_and_inventory_verified": true
+    },
+    {
+      "group": "baseline-artifacts",
+      "name": "IMPLEMENTAUDIT.skill",
+      "bytes": 583945,
+      "sha256": "94e14e08153ef16921f8d5db73fe1cbb47d8f87976df90f3c2e94aae50a0f4f9",
+      "member_count": 72,
+      "all_members_and_inventory_verified": true
+    },
+    {
+      "group": "b82df-artifacts",
+      "name": "IMPLEMENTAUDIT.plugin.zip",
+      "bytes": 590132,
+      "sha256": "ea29a5a7a51e940ee2642f50ac984f9003dd5977c9cdea797f20c365a8aa4135",
+      "member_count": 75,
+      "all_members_and_inventory_verified": true
+    },
+    {
+      "group": "b82df-artifacts",
+      "name": "IMPLEMENTAUDIT.skill",
+      "bytes": 585549,
+      "sha256": "95cc5463b1a555c63470935ae705f0f213b8c8c8ca277e1161afd11287bc6da0",
+      "member_count": 72,
+      "all_members_and_inventory_verified": true
+    }
+  ],
+  "capacity_under_revision5": {
+    "canonical_cap_bytes": 589824,
+    "canonical_reserve_bytes": 1240,
+    "canonical_usable_ceiling_bytes": 588584,
+    "baseline_canonical_bytes": 588546,
+    "baseline_usable_margin_bytes": 38,
+    "current_canonical_bytes": 590132,
+    "historical_gap_beyond_usable_ceiling_bytes": 1548,
+    "standalone_cap_bytes": 589824,
+    "standalone_reserve_bytes": 2000,
+    "current_standalone_bytes": 585549,
+    "standalone_margin_beyond_reserve_bytes": 2275,
+    "current_source": "b82df51977a2b31f81e96a15e232b0ea82ae288e",
+    "scope": "Historical measured source/artifact observations under unchanged revision 5; no current mandatory reduction task."
+  },
+  "bounded_capacity_diagnosis": {
+    "report_sha256": "ca9bcb0f83c87713d9fa6b3456572b8eb080c94ec1e3a3bb94c0c3633bc07652",
+    "proposal_sha256": "d31e8cc874dc74c37474aee513256457c0219f39e374ac708dae180ec5fc1328",
+    "independent_package_receiving_sha256": "58128b164164a5dc8a996379719ed1048a90e418d512fc0297bc883e687ad94f",
+    "result": "No narrow semantics-preserving fit established; no product edit proposed or admitted.",
+    "limit": "Not a proof that all possible concision is impossible. No alternative archive was built.",
+    "current_status": "Completed historical diagnosis; owner revision 6 steering ends capacity-reduction search. No packaged-text shortening."
+  },
+  "revision6_owner_direction": {
+    "observed_at_utc": "2026-12-03T16:16:10.240341+00:00",
+    "source": "protected PR258 branch",
+    "head": "b3aa7819b9ca189f5f575dd574341e7627417d7c",
+    "pr258_state": "draft/open/unmerged",
+    "main_at_observation": "3d06020951fc567d7303c190d252c0659b83dc75",
+    "approved_revision": 6,
+    "cap_bytes_each_role": 655360,
+    "mandatory_reserve_bytes_each_role": 2000,
+    "usable_ceiling_bytes_each_role": 653360,
+    "approval_sha256": "473e69644d4ff99d125c9569971c87cc8c90d0510a6991eed35ef00bf7e80b86",
+    "approval_hash_matches_contract": true,
+    "approval_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/b3aa7819b9ca189f5f575dd574341e7627417d7c/package/budgets/pr255-v6-owner-approval.md",
+    "contract_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/b3aa7819b9ca189f5f575dd574341e7627417d7c/package/implementaudit-package.json",
+    "builder_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/b3aa7819b9ca189f5f575dd574341e7627417d7c/scripts/package-contract.py",
+    "contract_sha256": "f343f41a9e8212f432ea8bc1d6527d7f8ceddb0d3bb3b83f07274cb16cf35eb7",
+    "builder_sha256": "274f990d8c9688cc5ebcd471a069bf4138a78c07e233659f578e07a7f284f4d3",
+    "readback_manifest_sha256": "1058e7d7611fb013cfbba050086f3821f3141af2b94fc56c92095e60cfe5a228",
+    "local_owner_document_bytes_read": false,
+    "public_committed_approval_read": true,
+    "current_package_gate": "pending rebase onto main after PR #258 merges (revision 6)",
+    "activation_condition": "Actual PR258 merge, rebase onto actual main, overlap reconciliation, exact-subject rebuild/qualification and receiving.",
+    "not_performed": [
+      "local package-policy change",
+      "packaged-text shortening",
+      "rebase",
+      "revision 6 build",
+      "protected packaged integration"
+    ],
+    "limit": "Branch approval verification does not prove main merge, future fit, artifact identity, full qualification or family acceptance."
+  },
+  "source_qualification_vs_publication": {
+    "local_subject": {
+      "head": "b82df51977a2b31f81e96a15e232b0ea82ae288e",
+      "tree": "d5762e0687b64e491de1d2c882e579cf1245a8ac",
+      "product_files": [
+        {
+          "path": "skills/implementaudit/SKILL.md",
+          "git_blob": "03af4d60db524bd9fc13957c31ada27181fe7c07",
+          "bytes": 21256,
+          "sha256": "a200bec1c8af423a70b9fffd86ab36e3291190d969addffce054a5c8e1d71536",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/implementaudit/references/planning-depth.md",
+          "git_blob": "71759ccb1750d2bdf3e809b3f76b5a7a087ba82c",
+          "bytes": 24350,
+          "sha256": "eda2bddc125e3ae071a7a929cfb7b34c61546a38b18deafffc212f1444569f09",
+          "mode": "100644"
+        },
+        {
+          "path": "skills/implementaudit/references/phase-design.md",
+          "git_blob": "0311e9966d3be62eba4b43108476fd3d4993d58c",
+          "bytes": 21344,
+          "sha256": "dd6df2faffebd7e21a468b878c5514b1dbe382dea8e3ace89eb5275558b7b4c1",
+          "mode": "100644"
+        },
+        {
+          "path": "fixtures/phase-design/brownfield-mutation.md",
+          "git_blob": "6309b122c9b25cef3ecf3729a54932f51cd5c1f5",
+          "bytes": 5455,
+          "sha256": "2943f2fdb4b98c397e774df4c84fc6477aa09a37d8c24f54e32fba6acaddb37f",
+          "mode": "100644"
+        },
+        {
+          "path": "fixtures/audit-action-selection/material-decisions.md",
+          "git_blob": "4eb999a900187aabdd6027d5c4880f58c38795ae",
+          "bytes": 5503,
+          "sha256": "02557d072d33e0ba04509e3817bb55b39822dc8adee22e471434ba8c78b0947c",
+          "mode": "100644"
+        },
+        {
+          "path": "fixtures/semantic-preservation/cases.json",
+          "git_blob": "1402060955d25a335b2a93831d00196484958f72",
+          "bytes": 29580,
+          "sha256": "51d9bfe1402b5dff1606f035bb8375a2912e0c6cb2b71ad1e54d40ba09e56864",
+          "mode": "100644"
+        }
+      ],
+      "unchanged_input_object_bindings": [
+        {
+          "path": "skills",
+          "git_object": "f5435edf08e62352b8b19b7bae49060e2ce1ffcb"
+        },
+        {
+          "path": "fixtures",
+          "git_object": "96dded8e152adf442b8f64ff733a859b622f89d0"
+        },
+        {
+          "path": "scripts",
+          "git_object": "63efe48edde32f24d455d846f903aef1cc147810"
+        },
+        {
+          "path": "tests",
+          "git_object": "059244009f711bfb4f4ea23588b9fb87bca29f78"
+        },
+        {
+          "path": "package",
+          "git_object": "cb913c312ce66182b40670ca8718a18901a93579"
+        },
+        {
+          "path": "eval",
+          "git_object": "598355334abfa7fc29700f91149dfb2fa2ca84b9"
+        },
+        {
+          "path": "test-support",
+          "git_object": "72dd51941f4641b30e07a11a968f095bace238c1"
+        },
+        {
+          "path": "requirements-release.txt",
+          "git_object": "9a8fb8c657eae96b270cf7c089cbed39463cd379"
+        },
+        {
+          "path": ".github/workflows/validate.yml",
+          "git_object": "6e0488ffc2ffafa37180ca82f54fddcb221a689f"
+        }
+      ]
+    },
+    "publication_relation": {
+      "actual_remote_identity": "Local engineering subject b82df51977a2b31f81e96a15e232b0ea82ae288e, tree d5762e0687b64e491de1d2c882e579cf1245a8ac; exact six-file product identities and unchanged runtime/fixture trees are in PUBLICATION-SOURCE.json. The later publication identity is received separately on the draft PR and current issue views; no whole-tree qualification is transferred.",
+      "planned_changes": "Evidence-only receiving documentation; preserve exact product blobs and qualification inputs.",
+      "required_readback": [
+        "Actual published commit and tree separately from local b82.",
+        "Declared documentation-only diff and exact unchanged product/qualification-input equality.",
+        "Any API-created commit metadata distinction stated explicitly.",
+        "Actual normal CI checkout and results received at their own subject.",
+        "Exact equality of prepared publication tree and actual remote tree, separately from equality of unchanged product inputs against b82."
+      ],
+      "transfer_scope": "Only unchanged source meanings and identified observations retain original-subject scope; no full-qualification or artifact transfer.",
+      "artifact_limit": "Inventories bind source commit/tree; equal product blobs alone do not establish archive equality or capacity.",
+      "remote_equality_verified_in_this_lane": false,
+      "prepared_publication_tree_to_remote_tree": "The remote API-created commit must preserve the prepared documentation tree exactly. Different commit metadata may change its SHA without changing that tree.",
+      "declared_documentation_boundary": "Only docs/research/native-receiving/law-current-20261203 changes after engineering_subject. No packaged text shortened or changed."
+    }
+  },
+  "public_projection_inputs": {
+    "operative_rows": {
+      "filename": "operative-rows.json",
+      "sha256": "17c608f532dd1c4ba073cb51016fe8334c606a3142855a8536826e6823da4f68",
+      "row_count": 106,
+      "subject": "b82df51977a2b31f81e96a15e232b0ea82ae288e"
+    },
+    "independent_row_assessments": {
+      "filename": "independent-row-assessments.json",
+      "sha256": "d3cd9b3a1ae1dc41d7f7cd64d28fc65c681c1cedb607bea4efc47f0a8c82eea3",
+      "row_count": 106,
+      "original_subject": "e6a16c65d568f15198d41e922097320dad113617",
+      "later_transfer_and_formal_review": "[INDEPENDENT-RECEIVING.md](INDEPENDENT-RECEIVING.md), SHA-256 2fc6e515221b21597484e51a2f1a5411ba932920af633ff3673a1d62691cb0d0: FINAL non-author receiving of all 106 identities and 51 selected LAW-S directions; PL2 conditional source incorporation supported, whole candidate BLOCKED. This is technical receiving, separate from publication receiving and entitled acceptance."
+    },
+    "limits": "Existing owner projections retained; row categories are guarded source receiving, not all 106 native adoption or fulfilled coverage. Formal b82 receiving supplies its explicit transfer/limits.",
+    "publication_source": {
+      "filename": "PUBLICATION-SOURCE.json",
+      "sha256": "2622f9219aff6a69bd2b7969ecb3ca7f84e37a7bcfcad2eea5371d3d49ef3ec8",
+      "six_product_file_modes_blobs_sizes_hashes_match": true,
+      "runtime_tree": "f5435edf08e62352b8b19b7bae49060e2ce1ffcb",
+      "fixtures_tree": "96dded8e152adf442b8f64ff733a859b622f89d0",
+      "qualification_limit": "Recorded runs bind the named local engineering commits, not a later evidence-only publication tree. Equality of product blobs can transfer bounded source judgments; it does not transfer whole-tree qualification, generated inventory or package artifact identity."
+    }
+  },
+  "publication_identity_receiving": {
+    "location": "Actual remote publication identity and exact-tree readback are recorded externally on the PR and current issue views.",
+    "local_product_binding": "PUBLICATION-SOURCE.json",
+    "evidence_manifest": "PUBLIC-MANIFEST.json",
+    "full_qualification_transfer": false
+  }
+}

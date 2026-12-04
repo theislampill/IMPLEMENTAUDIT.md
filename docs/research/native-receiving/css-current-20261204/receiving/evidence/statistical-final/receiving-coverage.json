@@ -1,0 +1,207 @@
+{
+  "document_role": "INTERMEDIATE_SOURCE_RECEIVING_RECORD_NOT_RUNTIME_ACCEPTANCE_OR_NEW_GATE",
+  "reader": "/root/statistical_receiving",
+  "date": "2026-12-04",
+  "selected_composed_baseline": "05756e7ecf781de05bdc1a75d61b590013ea3d49",
+  "observed_main": "fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5",
+  "observed_main_tree": "247c7c898fd017798373f571a1d1510be21334e8",
+  "main_delivery_scope": "Existing native P4-16/17/child/planning owners observed; LAW Conditional evidence distinctions and material feedback/outcome clauses absent from main. Their composed source adequacy is pending actual LAW delivery conditions, not asserted landed.",
+  "source_identity_receipts": [
+    {
+      "set": "ordered-directions",
+      "expanded_sha256": "61565900c8b2100e4f892f8c288cec97a277f41f8c174cc0be37181dead7d137"
+    },
+    {
+      "set": "relation_rule",
+      "expanded_sha256": "36788278ae87f7c42e0eafbca0c9dc6e35f7910b74072426e0f5f7f81d633f3c"
+    },
+    {
+      "set": "negative_block",
+      "expanded_sha256": "39d0cf4579d5dfa12e8ff4c9539feb8a125400bce48e009f8f991f7b702070b1"
+    },
+    {
+      "set": "unresolved_direction",
+      "expanded_sha256": "5d86f0db131dd9ed64dc7a77e0f87a89f56bfcff99dbac27ec89246a97170c85"
+    },
+    {
+      "set": "cumulative_directional_judgment",
+      "expanded_sha256": "65df366272b8fa85cbf48340c4e47af8089637d0d5a31770745971976613cded"
+    },
+    {
+      "set": "r12_native_direction",
+      "expanded_sha256": "03d7ba6ce4dc85ca585b4bfbb1991ff868138dfb38e4fa8a3c08397db3600bc3"
+    },
+    {
+      "set": "r12_native_frame",
+      "expanded_sha256": "a31d86a8e32e871302b864e217bc7b6bd1b42857941999ebf823cab0e282e5be"
+    },
+    {
+      "set": "r12_negative_rationale",
+      "expanded_sha256": "aef0477945811dbaefcfb7f6aa5d0aa1158a929fb042a79ad0be39dcbfd1c38d"
+    },
+    {
+      "set": "native_property_predicate",
+      "expanded_sha256": "7200967aaccda1ce087c5cfe7a53b82ae7fc988100cc1c4c0de1e83c9897b41a"
+    }
+  ],
+  "css_l2": {
+    "properties": 65,
+    "status": "ACTUALLY_READ_COMPLETE_CURRENT_FIELDS_AND_AMENDMENTS",
+    "semantic_sha256": "708ffc2fd6cdcdef00d515a58e5285fccd623aa2f3f1bc1cd11723ae79c94835",
+    "citation_records": 118,
+    "citation_unique_text_fields_read": 1177,
+    "citation_subset_canonical_sha256": "f2154ee09182d2114145967900bef740f752799ff38bd80b6ec91ace6a27f531",
+    "genealogy_edges_read": 16,
+    "source_keys_read": "STAT-001 through STAT-021",
+    "external_primary_works_newly_accessed": 0,
+    "normative_full_standards_newly_read": 0
+  },
+  "outward_directions": {
+    "selected_from": "P001-P065",
+    "selected_to": "ECSE01-63 or ESS001-068",
+    "count": 8515,
+    "states": {
+      "BOUNDED_NO_MATERIAL": 5153,
+      "EXAMINED_MATERIAL_CONDITIONAL": 3359,
+      "EXAMINED_UNRESOLVED": 3
+    },
+    "enumeration": "Complete ordered selection; exact source/receiver; no inverse-arrow inference",
+    "selected_record_counts": {
+      "relation_rule": 160,
+      "negative_block": 107,
+      "unresolved_direction": 3,
+      "cumulative_directional_judgment": 2424,
+      "r12_native_direction": 0,
+      "r12_native_frame": 0,
+      "r12_negative_rationale": 34,
+      "native_property_predicate": 196
+    },
+    "shared_catalog_definitions": 2698,
+    "resolved_definition_ids_bound": 2582,
+    "top_level_unique_rule_values_read": 1011,
+    "supplementary_unique_operative_clauses_read": 2771,
+    "supplementary_known_prior_clause_count": 2533,
+    "factoring": "Exact clause identity only; punctuation retained; all bindings stored",
+    "omission_reasons": {
+      "mechanically_joined_metadata_or_enum": 23390,
+      "historical_subrecord_not_fresh_reread_current_precedence_is_read": 74
+    },
+    "history_scope": "74 prior_* subrecords not freshly reread as whole histories. Current precedence read; later exposed historical alternative/claim/criticism prose read at its named scope only."
+  },
+  "alternative_or_removal": {
+    "records": 4708,
+    "current": 4556,
+    "explicitly_preserved_history": 152,
+    "new_unique_clauses_read": 941,
+    "exact_prior_read_clauses_bound": 614,
+    "numeric_leaves_read": 14,
+    "reference_objects": 969,
+    "exact_same_direction_current_rule_joins": 969,
+    "missing_or_mismatched_joins": 0,
+    "rule_semantic_ownership": "Team source-direction receiving; reference join alone grants no semantic or operational acceptance",
+    "semantic_sha256": "0a95c12373b990a65189dcf27652846aca6a727103d46f209772a5a011e15787",
+    "status": "ACTUALLY_READ_COMPLETE_UNIQUE_CURRENT_AND_HISTORICAL_VALUES"
+  },
+  "semantic_counter_control": {
+    "records": 10,
+    "status": "ACTUALLY_READ_COMPLETE_INCLUDING_SUPERSEDED_NC02_NC03_NC04_HISTORY",
+    "semantic_sha256": "1c4e00b6ece9b23ac462ccba3dc3f25d3b49a698c205353703d5f4e8a695b28d"
+  },
+  "scientific_claim": {
+    "records": 33,
+    "unique_values_read": 464,
+    "pages_read": 5,
+    "status": "ACTUALLY_READ_COMPLETE_EXACT_UNIQUE_VALUE_PROJECTION",
+    "semantic_sha256": "59c13ff1398d777c49f90388c5b66e79294caca9794a4533faea2532d12b54a2"
+  },
+  "criticism_and_response": {
+    "records": 30,
+    "unique_values_read": 401,
+    "pages_read": 5,
+    "status": "ACTUALLY_READ_COMPLETE_EXACT_UNIQUE_VALUE_PROJECTION",
+    "semantic_sha256": "b881e82816a08b55dc6be4e38f6b4d14a7985c4d95a6058219ebede8fe77e141"
+  },
+  "actual_product_files_mutated": [],
+  "actual_external_writes": [],
+  "new_behavioral_or_empirical_runs": 0,
+  "nonclaims": [
+    "No whole external-work reread or inherited actor cognition",
+    "No independent final technical review or scientific acceptance",
+    "No property/direction/model/citation count as independent evidence",
+    "No new case execution from historical result reading",
+    "No #299 installed/model campaign gate",
+    "No main-landed delivery assertion for unmerged LAW clauses"
+  ],
+  "artifacts": [
+    {
+      "path": "/tmp/statistical-receiving/direction-joining.json",
+      "bytes": 5504417,
+      "sha256": "0b5c28707533332c76aa8fd1833023e7115d843a77f07c14c2595c7c1792ab8a"
+    },
+    {
+      "path": "/tmp/statistical-receiving/selected-scientific-records.json",
+      "bytes": 9968885,
+      "sha256": "a058859aeb9c59c938281a666c90e467af77ea2a83faa3cdc2227bc3501501a7"
+    },
+    {
+      "path": "/tmp/statistical-receiving/rule-top-read-mask.json",
+      "bytes": 269246,
+      "sha256": "ce0a72ed924c6bdf0c56c8178ccea22558957c571addd61b8d98700e3cf41d6f"
+    },
+    {
+      "path": "/tmp/statistical-receiving/supplementary-read-mask.json",
+      "bytes": 7452697,
+      "sha256": "d3bbb5272b815c63fafb09a1689509a9d0ceefbc877eede1be1c3efcd0b8370e"
+    },
+    {
+      "path": "/tmp/statistical-receiving/citation-read-mask.json",
+      "bytes": 249482,
+      "sha256": "2d0a82a3b8d4099bf26075199b184efd309863c64a26889de8ce5cd7a0e427d3"
+    },
+    {
+      "path": "/tmp/statistical-receiving/statistical-citations-expanded.json",
+      "bytes": 362687,
+      "sha256": "681adcb209905fdfefcefffb4b8375b073219b8b8ba4f793a66e56b120caf617"
+    },
+    {
+      "path": "/tmp/statistical-receiving/alternative-read-mask.json",
+      "bytes": 2438528,
+      "sha256": "64c44b1996bbe226d232bcb8395323176482efc2bef605080a8a82e3ef72c2e3"
+    },
+    {
+      "path": "/tmp/statistical-receiving/alternative-reference-validation.json",
+      "bytes": 472730,
+      "sha256": "95990b29c1762bb23fdb320629ec907d710c85e59f5b75d8981e5afddbcd8876"
+    },
+    {
+      "path": "/tmp/statistical-receiving/alternative_or_removal-expanded.json",
+      "bytes": 3609808,
+      "sha256": "660b0b3e778fc4116cc849bec6c4afa5c07db90b18056b05e8cf99cb6c51f5da"
+    },
+    {
+      "path": "/tmp/statistical-receiving/semantic_counter_control-expanded.json",
+      "bytes": 11332,
+      "sha256": "b05e681dc97af99ca01b69e804fbd8810d90ad31ce436f222542d957ff44b28e"
+    },
+    {
+      "path": "/tmp/css-root-receiving/scientific_claim-mask.json",
+      "bytes": 151342,
+      "sha256": "c0c0747381bef2ba413a4d6e1ac7a806a575e937bfaecfb3e1119299f71f4aac"
+    },
+    {
+      "path": "/tmp/css-root-receiving/criticism_and_response-mask.json",
+      "bytes": 130673,
+      "sha256": "6a3d927ded2ee8dbd65745fde7a5339cd4680dee10cfeb00c475d11d1bf1e199"
+    },
+    {
+      "path": "/workspace/scratch/73e8acff54f0/analysis/statistical/acceptance-a1-a19.json",
+      "bytes": 4401,
+      "sha256": "81b8c9d858925c9dc2d62904a64174a9a4eaefda4e8933bb460f18f87e1a211a"
+    },
+    {
+      "path": "/workspace/scratch/73e8acff54f0/analysis/statistical/property-dispositions.json",
+      "bytes": 50555,
+      "sha256": "d0e5ab473e093b469c2f00f5aba42ca9377906974b1fd3f72ef5f81af609c0f2"
+    }
+  ]
+}

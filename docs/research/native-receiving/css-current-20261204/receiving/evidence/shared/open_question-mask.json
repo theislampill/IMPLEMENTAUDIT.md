@@ -1,0 +1,1109 @@
+{
+  "record_set": "open_question",
+  "expanded_semantic_sha256": "498c0548c76d044fe6b9016265ff145c6686adb04336f80ddb24471ef0fb21bd",
+  "records": 10,
+  "exact_unique_values": 115,
+  "pages": 1,
+  "reading_status": "ACTUAL_COMPLETE_PROJECTED_VALUES_READ_WITH_EXCLUSION_AUDIT",
+  "metadata_paths_not_semantically_read": [
+    "/records/0/source",
+    "/records/1/source",
+    "/records/2/source",
+    "/records/3/source",
+    "/records/4/source",
+    "/records/5/source",
+    "/records/6/source",
+    "/records/7/source",
+    "/records/8/source",
+    "/records/9/source"
+  ],
+  "value_path_bindings": [
+    {
+      "ordinal": 1,
+      "value_sha256": "506e7a6f27beedcecaf710edfd2478f138c4944c027e0f69cb2cb3d3b8393b81",
+      "paths": [
+        "/kind"
+      ]
+    },
+    {
+      "ordinal": 2,
+      "value_sha256": "3a232dbec1a8f1f6d58cee3fee64f193b1c77ebef75433bb359f18c62e62a4e9",
+      "paths": [
+        "/records/0/id",
+        "/records/0/narrative_sections/2",
+        "/records/0/record/id"
+      ]
+    },
+    {
+      "ordinal": 3,
+      "value_sha256": "5bb1877ee327b27eaf8f2bdecfc2d7815d12244fb6ab682abd798944d776952b",
+      "paths": [
+        "/records/0/narrative_sections/0",
+        "/records/1/narrative_sections/0",
+        "/records/2/narrative_sections/0",
+        "/records/3/narrative_sections/0",
+        "/records/4/narrative_sections/0",
+        "/records/5/narrative_sections/0",
+        "/records/6/narrative_sections/0",
+        "/records/7/narrative_sections/0",
+        "/records/8/narrative_sections/0",
+        "/records/9/narrative_sections/0"
+      ]
+    },
+    {
+      "ordinal": 4,
+      "value_sha256": "e836108ef2b04d5e83b542867b46b331311809183774be9b05c0b75a76abae46",
+      "paths": [
+        "/records/0/narrative_sections/1",
+        "/records/1/narrative_sections/1",
+        "/records/2/narrative_sections/1",
+        "/records/3/narrative_sections/1",
+        "/records/4/narrative_sections/1",
+        "/records/5/narrative_sections/1",
+        "/records/6/narrative_sections/1",
+        "/records/7/narrative_sections/1",
+        "/records/8/narrative_sections/1",
+        "/records/9/narrative_sections/1"
+      ]
+    },
+    {
+      "ordinal": 5,
+      "value_sha256": "ef092c6a0c82e768db4256a8a4f4b6452814b416546bb4df8dde98ad031e6457",
+      "paths": [
+        "/records/0/record/directions/0"
+      ]
+    },
+    {
+      "ordinal": 6,
+      "value_sha256": "0b3cdfcf8fe6bda71857358107d922bbe660f61385e20039caed1c62b1ec64e6",
+      "paths": [
+        "/records/0/record/directions/1"
+      ]
+    },
+    {
+      "ordinal": 7,
+      "value_sha256": "92661f188a97ca5062959ef7c0e0d123fa57376b8a6085ac739f7e48f7e81da7",
+      "paths": [
+        "/records/0/record/known"
+      ]
+    },
+    {
+      "ordinal": 8,
+      "value_sha256": "8eb4599ae6b547c340d395522ba1d65398783552ae999c82b5113d20d1591e82",
+      "paths": [
+        "/records/0/record/next_discriminator"
+      ]
+    },
+    {
+      "ordinal": 9,
+      "value_sha256": "0be05e36e81d595be98813b65ecf7590dea3585e75983917d926acb959dffb75",
+      "paths": [
+        "/records/0/record/question"
+      ]
+    },
+    {
+      "ordinal": 10,
+      "value_sha256": "1d7a676ef880d299546ef2eb1c1d0f3ad4b69584c6e91bfc9f554a3830fcd942",
+      "paths": [
+        "/records/0/record/record",
+        "/records/1/record/record"
+      ]
+    },
+    {
+      "ordinal": 11,
+      "value_sha256": "892c12cb16b22cd8039198b9e54418e62916414fc64ad8f9446fac6129fdf0cc",
+      "paths": [
+        "/records/0/record/state",
+        "/records/1/record/state"
+      ]
+    },
+    {
+      "ordinal": 12,
+      "value_sha256": "4d25782e7bf35f82977fa082bd8d9817dfd704086f3da32c2dd1723233118821",
+      "paths": [
+        "/records/1/id",
+        "/records/1/narrative_sections/2",
+        "/records/1/record/id"
+      ]
+    },
+    {
+      "ordinal": 13,
+      "value_sha256": "382f44787d67e85441c463546a6edbf69c941553d0f13d88d884e1bf1010cca7",
+      "paths": [
+        "/records/1/record/directions/0"
+      ]
+    },
+    {
+      "ordinal": 14,
+      "value_sha256": "c0f04ac542624cfe692a03009b3d32b904afbceab84f1a096d91c67c94b9ba0e",
+      "paths": [
+        "/records/1/record/directions/1"
+      ]
+    },
+    {
+      "ordinal": 15,
+      "value_sha256": "37d130df33afde654ad34d17dc16f24278148e5855a80bf3e8daff14de0235fb",
+      "paths": [
+        "/records/1/record/directions/2"
+      ]
+    },
+    {
+      "ordinal": 16,
+      "value_sha256": "b45c0260701350f585bcac87789bacc621eab8be5d9558b38490f1f4d944f8c9",
+      "paths": [
+        "/records/1/record/directions/3"
+      ]
+    },
+    {
+      "ordinal": 17,
+      "value_sha256": "6fdb4cdb47007ca6c3df5ad5290ab12d87bb09854e3caf43fe73496cd41322f3",
+      "paths": [
+        "/records/1/record/known"
+      ]
+    },
+    {
+      "ordinal": 18,
+      "value_sha256": "a884c81233d4dfbfc6100211fc7a73af180ac284cad19341fd6568622e7f9a4f",
+      "paths": [
+        "/records/1/record/next_discriminator"
+      ]
+    },
+    {
+      "ordinal": 19,
+      "value_sha256": "2de5ac9215488a0ece286485dd425ac56af9f8d825b2d32e83177cb4e9a5b108",
+      "paths": [
+        "/records/1/record/question"
+      ]
+    },
+    {
+      "ordinal": 20,
+      "value_sha256": "a739460067f7850105f70ffb3b47cf6b11cb1bdf8061e7a081ceeb19998d32ce",
+      "paths": [
+        "/records/1/record/r6_evidence_refs/0",
+        "/records/9/record/r6_evidence_refs/0"
+      ]
+    },
+    {
+      "ordinal": 21,
+      "value_sha256": "f98ee5b34cb032e83b5f9142152d88a838cbef4a43cc46fe7dfb5975cb745321",
+      "paths": [
+        "/records/2/id",
+        "/records/2/narrative_sections/2",
+        "/records/2/record/id"
+      ]
+    },
+    {
+      "ordinal": 22,
+      "value_sha256": "72d18a3705fc9379e87cab437aab70042736bcb8626dea64dc013102f0e47e56",
+      "paths": [
+        "/records/2/record/known"
+      ]
+    },
+    {
+      "ordinal": 23,
+      "value_sha256": "0c68f05d32cdb1b05653e5062daa67d84ec330aed3609a09dba0645f93959bcc",
+      "paths": [
+        "/records/2/record/next_discriminator"
+      ]
+    },
+    {
+      "ordinal": 24,
+      "value_sha256": "b67d7e753440f820b9b0df0d0a8e5ef57d7d42b8e1dafdefa7cf60d41e99cbcd",
+      "paths": [
+        "/records/2/record/question"
+      ]
+    },
+    {
+      "ordinal": 25,
+      "value_sha256": "e4e721bcfa42920d7f6f8bef804387e475c74bfac6532cd3fbcb8d21167cb54c",
+      "paths": [
+        "/records/2/record/r11_scope",
+        "/records/3/record/r11_scope",
+        "/records/7/record/prior_r11_current_fields_r12/r11_scope",
+        "/records/7/record/r11_scope",
+        "/records/8/record/prior_r11_current_fields_r12/r11_scope",
+        "/records/8/record/r11_scope"
+      ]
+    },
+    {
+      "ordinal": 26,
+      "value_sha256": "7f9a69d4b5a98134f25c63325a4e9072c3e108df17929a8ec44feabc156306a1",
+      "paths": [
+        "/records/2/record/record"
+      ]
+    },
+    {
+      "ordinal": 27,
+      "value_sha256": "6ebf851239bf87b3733a0b930bb55ba71625cb1f157afacddf7aae0411d60f16",
+      "paths": [
+        "/records/2/record/state"
+      ]
+    },
+    {
+      "ordinal": 28,
+      "value_sha256": "c44fb7ab076814d382737162f19a60eed9eca3c992f97f11dc21a66ebd5abd89",
+      "paths": [
+        "/records/3/id",
+        "/records/3/narrative_sections/2",
+        "/records/3/record/id"
+      ]
+    },
+    {
+      "ordinal": 29,
+      "value_sha256": "8a0f7beda3256ba084d0c10d434913a95fd1d5794850d968adb098b68d10c5e6",
+      "paths": [
+        "/records/3/record/known"
+      ]
+    },
+    {
+      "ordinal": 30,
+      "value_sha256": "4a82f2d5e1b8c9fb52885aaa98568bb7c75b763c4ebe0ead5aad3fef4635ff6c",
+      "paths": [
+        "/records/3/record/next_discriminator"
+      ]
+    },
+    {
+      "ordinal": 31,
+      "value_sha256": "74c9d079a322fd7f4266ecb50614b46675f3e4b51e187b572657e37552a9e5c9",
+      "paths": [
+        "/records/3/record/question"
+      ]
+    },
+    {
+      "ordinal": 32,
+      "value_sha256": "a76126ff20a196f4a7699f3208c57923dfee6a0e9a0bbe3fdd0752f290cc2964",
+      "paths": [
+        "/records/3/record/r6_evidence_refs/0"
+      ]
+    },
+    {
+      "ordinal": 33,
+      "value_sha256": "b1f465ee65d4569b735825b63ff11fde16b94dbeb50071963186eb18faec44db",
+      "paths": [
+        "/records/3/record/r6_evidence_refs/1"
+      ]
+    },
+    {
+      "ordinal": 34,
+      "value_sha256": "9ea7df0f1e8d9a5c7df366f9f6bbb882d582295166da9a25438a45476a5a1349",
+      "paths": [
+        "/records/3/record/record"
+      ]
+    },
+    {
+      "ordinal": 35,
+      "value_sha256": "f16ef9710227615f7aeea805735b961bed7296932904058d9166783bc1afc9ac",
+      "paths": [
+        "/records/3/record/state"
+      ]
+    },
+    {
+      "ordinal": 36,
+      "value_sha256": "725f1213a0e5b897bbb2fd7fd5c85fa0674bf10a4da940f503ddec0b726a35a7",
+      "paths": [
+        "/records/4/id",
+        "/records/4/narrative_sections/2",
+        "/records/4/record/id"
+      ]
+    },
+    {
+      "ordinal": 37,
+      "value_sha256": "efac53328178a8040874b12531cb67b2f9aa7785bd6c82ac75a19db69f83c010",
+      "paths": [
+        "/records/4/record/known"
+      ]
+    },
+    {
+      "ordinal": 38,
+      "value_sha256": "d568f449af8a7e8fcf4babe8fde9af61c76e95376f6ef37b5d7351ee7f318002",
+      "paths": [
+        "/records/4/record/next_discriminator"
+      ]
+    },
+    {
+      "ordinal": 39,
+      "value_sha256": "85a959516e49753a009a5cccc7db7077dd4a3eba4537da27954827d75ffbf467",
+      "paths": [
+        "/records/4/record/question"
+      ]
+    },
+    {
+      "ordinal": 40,
+      "value_sha256": "14c712453074c3c0171ce0347c5b2e832191e4532190d1435e6be558f99fb068",
+      "paths": [
+        "/records/4/record/record"
+      ]
+    },
+    {
+      "ordinal": 41,
+      "value_sha256": "bf4bc5132b01758e63e45dbe0b21ea8e78aa07b305ca697915c985e7ce75ca70",
+      "paths": [
+        "/records/4/record/state"
+      ]
+    },
+    {
+      "ordinal": 42,
+      "value_sha256": "0f7a974dc7d0621ff3a9b61a7ccfbcb5b9292540f4b7f19570ad12a066597203",
+      "paths": [
+        "/records/5/id",
+        "/records/5/narrative_sections/2",
+        "/records/5/record/id"
+      ]
+    },
+    {
+      "ordinal": 43,
+      "value_sha256": "3e232ca62ac9a7375bf66177b763e4794f85381008dece90d9247132df32310b",
+      "paths": [
+        "/records/5/record/known"
+      ]
+    },
+    {
+      "ordinal": 44,
+      "value_sha256": "1e3abca48db0a56d2424fc7ccd559d50a4fb536eb13a8f7626f02ffb73c66351",
+      "paths": [
+        "/records/5/record/next_discriminator"
+      ]
+    },
+    {
+      "ordinal": 45,
+      "value_sha256": "e736a4568f0a2c60f4060202249ca28e36758fde0cfed6c4f539f1d126d5e418",
+      "paths": [
+        "/records/5/record/question"
+      ]
+    },
+    {
+      "ordinal": 46,
+      "value_sha256": "ca6a797a16a9ce0d05f6d44fdb117bc8f2cfc8ee800c817ae4aa9b3304cddcab",
+      "paths": [
+        "/records/5/record/record"
+      ]
+    },
+    {
+      "ordinal": 47,
+      "value_sha256": "af05555f7dcbb997429f1475088a130c07318c01c67b60c5cf6ef1a6da3bb10d",
+      "paths": [
+        "/records/5/record/state"
+      ]
+    },
+    {
+      "ordinal": 48,
+      "value_sha256": "7b336f699bcb0c1277d9eb6223fd7ccf76d065bd66a67b7f301b005cf43a30e3",
+      "paths": [
+        "/records/6/id",
+        "/records/6/narrative_sections/2",
+        "/records/6/record/id"
+      ]
+    },
+    {
+      "ordinal": 49,
+      "value_sha256": "c831479182023afa1bfdaa9fe4c1f631cb85fe3d503f5d3f41062bbe105594d9",
+      "paths": [
+        "/records/6/record/known"
+      ]
+    },
+    {
+      "ordinal": 50,
+      "value_sha256": "86883b21c7261d199eafe18b1aa5e0420488e533b9bb9ff17ad5747ce98638a5",
+      "paths": [
+        "/records/6/record/next_discriminator"
+      ]
+    },
+    {
+      "ordinal": 51,
+      "value_sha256": "bbff235b29785e04a3c9fd170cca5c2e8d0024b5b512a72a071b6b1f4a5f3192",
+      "paths": [
+        "/records/6/record/question"
+      ]
+    },
+    {
+      "ordinal": 52,
+      "value_sha256": "e455a5a88e0405474225b8411e3d635c38e4cd665d45715dbbc83a7ae331b1e6",
+      "paths": [
+        "/records/6/record/record"
+      ]
+    },
+    {
+      "ordinal": 53,
+      "value_sha256": "89c19ce0bfe90272c34eb869db5fa96eb790cada3b5c60e88c0003be973d213e",
+      "paths": [
+        "/records/6/record/state"
+      ]
+    },
+    {
+      "ordinal": 54,
+      "value_sha256": "9cef4451de96e95d6d780cdcdd005f067941e5214d70e20f11e8b38a2104a485",
+      "paths": [
+        "/records/7/id",
+        "/records/7/narrative_sections/2",
+        "/records/7/record/id",
+        "/records/7/record/prior_r11_current_fields_r12/id"
+      ]
+    },
+    {
+      "ordinal": 55,
+      "value_sha256": "9a3c946fef05f1f385b5136e46a2f5493e83c7081082e39281c3035ade58972f",
+      "paths": [
+        "/records/7/record/known",
+        "/records/8/record/known"
+      ]
+    },
+    {
+      "ordinal": 56,
+      "value_sha256": "7da92c13d3aa35533181f7ca0e2e9ae4d7fbfd6240525377f1c1e7f531e94bd2",
+      "paths": [
+        "/records/7/record/next_discriminator",
+        "/records/8/record/next_discriminator"
+      ]
+    },
+    {
+      "ordinal": 57,
+      "value_sha256": "ed4dd7c6867e20928c1b318fef0c59533ae66c58aad8c1d51d35fce8e0958c5f",
+      "paths": [
+        "/records/7/record/prior_r11_current_fields_r12/known",
+        "/records/8/record/prior_r10_question_r11/known",
+        "/records/8/record/prior_r11_current_fields_r12/known",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r10_question_r11/known"
+      ]
+    },
+    {
+      "ordinal": 58,
+      "value_sha256": "f3f5f28a6e4eebbde9ef4d6ca0cb53e4c69294fa813ee100867c3eaaca854105",
+      "paths": [
+        "/records/7/record/prior_r11_current_fields_r12/next_discriminator",
+        "/records/8/record/prior_r10_question_r11/next_discriminator",
+        "/records/8/record/prior_r11_current_fields_r12/next_discriminator",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r10_question_r11/next_discriminator"
+      ]
+    },
+    {
+      "ordinal": 59,
+      "value_sha256": "58588f0ad7431931a3fe446d4239594082b4467f67d093ea8d1d6882ffe39989",
+      "paths": [
+        "/records/7/record/prior_r11_current_fields_r12/prior_r6_current_fields/known",
+        "/records/7/record/prior_r6_current_fields/known"
+      ]
+    },
+    {
+      "ordinal": 60,
+      "value_sha256": "3d3cb1c2751bff2191c690c967cbb8b5a2dd1ef90042f2cf2b36da9e997f1abe",
+      "paths": [
+        "/records/7/record/prior_r11_current_fields_r12/prior_r6_current_fields/next_discriminator",
+        "/records/7/record/prior_r6_current_fields/next_discriminator"
+      ]
+    },
+    {
+      "ordinal": 61,
+      "value_sha256": "f67ab30c0aa5585c4ef260f0b76d2b594148569102e1d1215e8d867380c1fe3f",
+      "paths": [
+        "/records/7/record/prior_r11_current_fields_r12/prior_r6_current_fields/question",
+        "/records/7/record/prior_r11_current_fields_r12/prior_r8_current_fields/question",
+        "/records/7/record/prior_r11_current_fields_r12/question",
+        "/records/7/record/prior_r6_current_fields/question",
+        "/records/7/record/prior_r8_current_fields/question",
+        "/records/7/record/question"
+      ]
+    },
+    {
+      "ordinal": 62,
+      "value_sha256": "820bb68504eb839fbf29de7bb7b1dbae16aad15bc7e8b8a6d0642aa3e5c9582c",
+      "paths": [
+        "/records/7/record/prior_r11_current_fields_r12/prior_r6_current_fields/state",
+        "/records/7/record/prior_r6_current_fields/state"
+      ]
+    },
+    {
+      "ordinal": 63,
+      "value_sha256": "7106b7457e687af18a4a5c3396fccb6c2aec025a70c486f300ede8080e6c6e26",
+      "paths": [
+        "/records/7/record/prior_r11_current_fields_r12/prior_r7_current_fields/known",
+        "/records/7/record/prior_r7_current_fields/known",
+        "/records/8/record/prior_r10_question_r11/prior_r7_current_fields/known",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r10_question_r11/prior_r7_current_fields/known",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r7_current_fields/known",
+        "/records/8/record/prior_r7_current_fields/known"
+      ]
+    },
+    {
+      "ordinal": 64,
+      "value_sha256": "e856de639496cb90c9d2251fcb4335401700fdd9bcb8dcf2e40c8630a08ebf69",
+      "paths": [
+        "/records/7/record/prior_r11_current_fields_r12/prior_r7_current_fields/next_discriminator",
+        "/records/7/record/prior_r7_current_fields/next_discriminator",
+        "/records/8/record/prior_r10_question_r11/prior_r7_current_fields/next_discriminator",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r10_question_r11/prior_r7_current_fields/next_discriminator",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r7_current_fields/next_discriminator",
+        "/records/8/record/prior_r7_current_fields/next_discriminator"
+      ]
+    },
+    {
+      "ordinal": 65,
+      "value_sha256": "437307df49ae30401d58c5f3daf7a0b000b75a327531dbf1f37e495e2bd78d19",
+      "paths": [
+        "/records/7/record/prior_r11_current_fields_r12/prior_r7_current_fields/state",
+        "/records/7/record/prior_r7_current_fields/state",
+        "/records/8/record/prior_r10_question_r11/prior_r7_current_fields/state",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r10_question_r11/prior_r7_current_fields/state",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r7_current_fields/state",
+        "/records/8/record/prior_r7_current_fields/state"
+      ]
+    },
+    {
+      "ordinal": 66,
+      "value_sha256": "07c757479efd8a9ff88bbc16dfd3a3be9bb2ba6f0e0cdc2eaf8bd7b555f34b7b",
+      "paths": [
+        "/records/7/record/prior_r11_current_fields_r12/prior_r8_current_fields/known",
+        "/records/7/record/prior_r8_current_fields/known"
+      ]
+    },
+    {
+      "ordinal": 67,
+      "value_sha256": "bf45bff2c822062c64d9df3a45e7eead5182c340dcad9a628286f42654685f58",
+      "paths": [
+        "/records/7/record/prior_r11_current_fields_r12/prior_r8_current_fields/next_discriminator",
+        "/records/7/record/prior_r8_current_fields/next_discriminator"
+      ]
+    },
+    {
+      "ordinal": 68,
+      "value_sha256": "e0d38bb9f645bc89f18c4372a68588aebcec278c40c72251504bfc95157afdc0",
+      "paths": [
+        "/records/7/record/prior_r11_current_fields_r12/prior_r8_current_fields/record",
+        "/records/7/record/prior_r11_current_fields_r12/r5_evidence_refs/2",
+        "/records/7/record/prior_r11_current_fields_r12/r6_evidence_refs/2",
+        "/records/7/record/prior_r11_current_fields_r12/r7_evidence_refs/3",
+        "/records/7/record/prior_r8_current_fields/record",
+        "/records/7/record/r5_evidence_refs/2",
+        "/records/7/record/r6_evidence_refs/2",
+        "/records/7/record/r7_evidence_refs/3",
+        "/records/8/record/prior_r10_question_r11/r5_evidence_refs/2",
+        "/records/8/record/prior_r10_question_r11/r6_evidence_refs/2",
+        "/records/8/record/prior_r10_question_r11/r7_evidence_refs/3",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r10_question_r11/r5_evidence_refs/2",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r10_question_r11/r6_evidence_refs/2",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r10_question_r11/r7_evidence_refs/3",
+        "/records/8/record/prior_r11_current_fields_r12/r5_evidence_refs/2",
+        "/records/8/record/prior_r11_current_fields_r12/r6_evidence_refs/2",
+        "/records/8/record/prior_r11_current_fields_r12/r7_evidence_refs/3",
+        "/records/8/record/r5_evidence_refs/2",
+        "/records/8/record/r6_evidence_refs/2",
+        "/records/8/record/r7_evidence_refs/3"
+      ]
+    },
+    {
+      "ordinal": 69,
+      "value_sha256": "b69e82effba48fc97b5238f897387d014db4ddc2e6622edf45c0471c9cfdb4e2",
+      "paths": [
+        "/records/7/record/prior_r11_current_fields_r12/prior_r8_current_fields/state",
+        "/records/7/record/prior_r8_current_fields/state"
+      ]
+    },
+    {
+      "ordinal": 70,
+      "value_sha256": "63020881d468d0237e4ff9dd92fa07dee665cc1789b939c52e8566e9c06430e1",
+      "paths": [
+        "/records/7/record/prior_r11_current_fields_r12/r5_evidence_refs/0",
+        "/records/7/record/r5_evidence_refs/0",
+        "/records/8/record/prior_r10_question_r11/r5_evidence_refs/0",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r10_question_r11/r5_evidence_refs/0",
+        "/records/8/record/prior_r11_current_fields_r12/r5_evidence_refs/0",
+        "/records/8/record/r5_evidence_refs/0"
+      ]
+    },
+    {
+      "ordinal": 71,
+      "value_sha256": "0f7955dcaf5af6a426ca02a16a26e28a6947e43ca172d3e9c80133fc180287df",
+      "paths": [
+        "/records/7/record/prior_r11_current_fields_r12/r5_evidence_refs/1",
+        "/records/7/record/prior_r11_current_fields_r12/r6_evidence_refs/1",
+        "/records/7/record/prior_r11_current_fields_r12/r7_evidence_refs/2",
+        "/records/7/record/r5_evidence_refs/1",
+        "/records/7/record/r6_evidence_refs/1",
+        "/records/7/record/r7_evidence_refs/2",
+        "/records/8/record/prior_r10_question_r11/prior_r2_question_preserved/record",
+        "/records/8/record/prior_r10_question_r11/prior_r3_question_preserved/prior_r2_question_preserved/record",
+        "/records/8/record/prior_r10_question_r11/prior_r3_question_preserved/record",
+        "/records/8/record/prior_r10_question_r11/prior_r5_current_fields/record",
+        "/records/8/record/prior_r10_question_r11/prior_r7_current_fields/record",
+        "/records/8/record/prior_r10_question_r11/r5_evidence_refs/1",
+        "/records/8/record/prior_r10_question_r11/r7_evidence_refs/2",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r10_question_r11/prior_r2_question_preserved/record",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r10_question_r11/prior_r3_question_preserved/prior_r2_question_preserved/record",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r10_question_r11/prior_r3_question_preserved/record",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r10_question_r11/prior_r5_current_fields/record",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r10_question_r11/prior_r7_current_fields/record",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r10_question_r11/r5_evidence_refs/1",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r10_question_r11/r7_evidence_refs/2",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r2_question_preserved/record",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r3_question_preserved/prior_r2_question_preserved/record",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r3_question_preserved/record",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r5_current_fields/record",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r7_current_fields/record",
+        "/records/8/record/prior_r11_current_fields_r12/r5_evidence_refs/1",
+        "/records/8/record/prior_r11_current_fields_r12/r7_evidence_refs/2",
+        "/records/8/record/prior_r2_question_preserved/record",
+        "/records/8/record/prior_r3_question_preserved/prior_r2_question_preserved/record",
+        "/records/8/record/prior_r3_question_preserved/record",
+        "/records/8/record/prior_r5_current_fields/record",
+        "/records/8/record/prior_r7_current_fields/record",
+        "/records/8/record/r5_evidence_refs/1",
+        "/records/8/record/r7_evidence_refs/2"
+      ]
+    },
+    {
+      "ordinal": 72,
+      "value_sha256": "0aedbdcdd019dfd61a97ad997f357a09bf8499c3d00614b47939ac80eca09695",
+      "paths": [
+        "/records/7/record/prior_r11_current_fields_r12/r6_evidence_refs/0",
+        "/records/7/record/r6_evidence_refs/0",
+        "/records/8/record/prior_r10_question_r11/r6_evidence_refs/1",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r10_question_r11/r6_evidence_refs/1",
+        "/records/8/record/prior_r11_current_fields_r12/r6_evidence_refs/1",
+        "/records/8/record/r6_evidence_refs/1"
+      ]
+    },
+    {
+      "ordinal": 73,
+      "value_sha256": "abe2c1c878ac143efba4db9c2037d2b6ecd6fea32c86794842d2ea3dbfd045ec",
+      "paths": [
+        "/records/7/record/prior_r11_current_fields_r12/r7_evidence_refs/0",
+        "/records/7/record/r7_evidence_refs/0",
+        "/records/8/record/prior_r10_question_r11/r7_evidence_refs/0",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r10_question_r11/r7_evidence_refs/0",
+        "/records/8/record/prior_r11_current_fields_r12/r7_evidence_refs/0",
+        "/records/8/record/r7_evidence_refs/0"
+      ]
+    },
+    {
+      "ordinal": 74,
+      "value_sha256": "9df0ff5c8155f47c233a244a76c22a3763d3e758c707492887dac584caba0c21",
+      "paths": [
+        "/records/7/record/prior_r11_current_fields_r12/r7_evidence_refs/1",
+        "/records/7/record/r7_evidence_refs/1",
+        "/records/8/record/prior_r10_question_r11/r7_evidence_refs/1",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r10_question_r11/r7_evidence_refs/1",
+        "/records/8/record/prior_r11_current_fields_r12/r7_evidence_refs/1",
+        "/records/8/record/r7_evidence_refs/1"
+      ]
+    },
+    {
+      "ordinal": 75,
+      "value_sha256": "70eddc05f5938edd6bee8d5cf3613e80c294eac26e33502296921f3de9211a73",
+      "paths": [
+        "/records/7/record/prior_r11_current_fields_r12/record",
+        "/records/7/record/record",
+        "/records/8/record/prior_r10_question_r11/record",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r10_question_r11/record"
+      ]
+    },
+    {
+      "ordinal": 76,
+      "value_sha256": "3a086d50aebf399378bf9ad359901fb158469ea17778ee611a07061fe1450019",
+      "paths": [
+        "/records/7/record/prior_r11_current_fields_r12/state",
+        "/records/8/record/prior_r10_question_r11/state",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r10_question_r11/state",
+        "/records/8/record/prior_r11_current_fields_r12/state"
+      ]
+    },
+    {
+      "ordinal": 77,
+      "value_sha256": "e6e94ccbb1244e1a531788601b2f54ee7f2cec70276851cd00ef94a2786e887a",
+      "paths": [
+        "/records/7/record/r12_evidence_refs/0",
+        "/records/8/record/r12_evidence_refs/0"
+      ]
+    },
+    {
+      "ordinal": 78,
+      "value_sha256": "ac8f4b209fcd81442deea43f031d7e645c34995f89d74132f6d60381b705bc79",
+      "paths": [
+        "/records/7/record/r12_evidence_refs/1",
+        "/records/8/record/r12_evidence_refs/1"
+      ]
+    },
+    {
+      "ordinal": 79,
+      "value_sha256": "c784d91c08d7b0f4ba54ab19e60602b210aff3cc277af0a244aedfc217022e42",
+      "paths": [
+        "/records/7/record/r12_evidence_refs/2",
+        "/records/8/record/r12_evidence_refs/2"
+      ]
+    },
+    {
+      "ordinal": 80,
+      "value_sha256": "3bacc097596d672ee37d19f595dd8166069e5d6718fc846d8f0cc9a281c1dc1b",
+      "paths": [
+        "/records/7/record/state",
+        "/records/8/record/state"
+      ]
+    },
+    {
+      "ordinal": 81,
+      "value_sha256": "c6c483fad65737e015389b27850303bbf7e989f03e720d5cd94b14a5f9b67356",
+      "paths": [
+        "/records/8/id",
+        "/records/8/narrative_sections/2",
+        "/records/8/record/id",
+        "/records/8/record/prior_r10_question_r11/id",
+        "/records/8/record/prior_r10_question_r11/prior_r2_question_preserved/id",
+        "/records/8/record/prior_r10_question_r11/prior_r3_question_preserved/id",
+        "/records/8/record/prior_r10_question_r11/prior_r3_question_preserved/prior_r2_question_preserved/id",
+        "/records/8/record/prior_r11_current_fields_r12/id",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r10_question_r11/id",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r10_question_r11/prior_r2_question_preserved/id",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r10_question_r11/prior_r3_question_preserved/id",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r10_question_r11/prior_r3_question_preserved/prior_r2_question_preserved/id",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r2_question_preserved/id",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r3_question_preserved/id",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r3_question_preserved/prior_r2_question_preserved/id",
+        "/records/8/record/prior_r2_question_preserved/id",
+        "/records/8/record/prior_r3_question_preserved/id",
+        "/records/8/record/prior_r3_question_preserved/prior_r2_question_preserved/id"
+      ]
+    },
+    {
+      "ordinal": 82,
+      "value_sha256": "75b93212fa0071dbf609c71d3fe5838de2ca1667630ed411d9d08ef0f7d4bff3",
+      "paths": [
+        "/records/8/record/prior_r10_question_r11/prior_r2_question_preserved/known",
+        "/records/8/record/prior_r10_question_r11/prior_r3_question_preserved/prior_r2_question_preserved/known",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r10_question_r11/prior_r2_question_preserved/known",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r10_question_r11/prior_r3_question_preserved/prior_r2_question_preserved/known",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r2_question_preserved/known",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r3_question_preserved/prior_r2_question_preserved/known",
+        "/records/8/record/prior_r2_question_preserved/known",
+        "/records/8/record/prior_r3_question_preserved/prior_r2_question_preserved/known"
+      ]
+    },
+    {
+      "ordinal": 83,
+      "value_sha256": "b66b56009623794e9e4e93e64d9a7b5982cd40e89591bccb2ae0d22542569c66",
+      "paths": [
+        "/records/8/record/prior_r10_question_r11/prior_r2_question_preserved/next_discriminator",
+        "/records/8/record/prior_r10_question_r11/prior_r3_question_preserved/prior_r2_question_preserved/next_discriminator",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r10_question_r11/prior_r2_question_preserved/next_discriminator",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r10_question_r11/prior_r3_question_preserved/prior_r2_question_preserved/next_discriminator",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r2_question_preserved/next_discriminator",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r3_question_preserved/prior_r2_question_preserved/next_discriminator",
+        "/records/8/record/prior_r2_question_preserved/next_discriminator",
+        "/records/8/record/prior_r3_question_preserved/prior_r2_question_preserved/next_discriminator"
+      ]
+    },
+    {
+      "ordinal": 84,
+      "value_sha256": "9d7fda766fd243a6473cc1d1a2915309856844e7dcd024fa07921f2cb5365eb0",
+      "paths": [
+        "/records/8/record/prior_r10_question_r11/prior_r2_question_preserved/question",
+        "/records/8/record/prior_r10_question_r11/prior_r3_question_preserved/prior_r2_question_preserved/question",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r10_question_r11/prior_r2_question_preserved/question",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r10_question_r11/prior_r3_question_preserved/prior_r2_question_preserved/question",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r2_question_preserved/question",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r3_question_preserved/prior_r2_question_preserved/question",
+        "/records/8/record/prior_r2_question_preserved/question",
+        "/records/8/record/prior_r3_question_preserved/prior_r2_question_preserved/question"
+      ]
+    },
+    {
+      "ordinal": 85,
+      "value_sha256": "118578ff94cb2fbfe86935db271e49e7791bee53e4ff29193494462c558a489d",
+      "paths": [
+        "/records/8/record/prior_r10_question_r11/prior_r2_question_preserved/state",
+        "/records/8/record/prior_r10_question_r11/prior_r3_question_preserved/prior_r2_question_preserved/state",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r10_question_r11/prior_r2_question_preserved/state",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r10_question_r11/prior_r3_question_preserved/prior_r2_question_preserved/state",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r2_question_preserved/state",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r3_question_preserved/prior_r2_question_preserved/state",
+        "/records/8/record/prior_r2_question_preserved/state",
+        "/records/8/record/prior_r3_question_preserved/prior_r2_question_preserved/state"
+      ]
+    },
+    {
+      "ordinal": 86,
+      "value_sha256": "7eadf9592b3bf3927823c3fb8488acd1c9dd89634e50198eeb8273689e7217ca",
+      "paths": [
+        "/records/8/record/prior_r10_question_r11/prior_r3_question_preserved/known",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r10_question_r11/prior_r3_question_preserved/known",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r3_question_preserved/known",
+        "/records/8/record/prior_r3_question_preserved/known"
+      ]
+    },
+    {
+      "ordinal": 87,
+      "value_sha256": "a7d011dfc6f4d780a9e17e6317ca3764fc0642b7c15b544245fd4654b7d0e761",
+      "paths": [
+        "/records/8/record/prior_r10_question_r11/prior_r3_question_preserved/next_discriminator",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r10_question_r11/prior_r3_question_preserved/next_discriminator",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r3_question_preserved/next_discriminator",
+        "/records/8/record/prior_r3_question_preserved/next_discriminator"
+      ]
+    },
+    {
+      "ordinal": 88,
+      "value_sha256": "e30ba4f69d9c9b21afba83894208fd30d7d5e120353d7cb521cd6b694319690f",
+      "paths": [
+        "/records/8/record/prior_r10_question_r11/prior_r3_question_preserved/question",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r10_question_r11/prior_r3_question_preserved/question",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r3_question_preserved/question",
+        "/records/8/record/prior_r3_question_preserved/question"
+      ]
+    },
+    {
+      "ordinal": 89,
+      "value_sha256": "7e2c440ad54ef9f9c41b5a5f7f8253a957803327f3967edb2452ec03c2c5980a",
+      "paths": [
+        "/records/8/record/prior_r10_question_r11/prior_r3_question_preserved/state",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r10_question_r11/prior_r3_question_preserved/state",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r3_question_preserved/state",
+        "/records/8/record/prior_r3_question_preserved/state"
+      ]
+    },
+    {
+      "ordinal": 90,
+      "value_sha256": "9ad7629de59c5aff3acf0067f00c878bbb34ab312503dce5b474e4ed53da0a4b",
+      "paths": [
+        "/records/8/record/prior_r10_question_r11/prior_r4_question",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r10_question_r11/prior_r4_question",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r4_question",
+        "/records/8/record/prior_r4_question"
+      ]
+    },
+    {
+      "ordinal": 91,
+      "value_sha256": "1c8c742824d61cad3563945c22ae1384dd00098db9b4f2ed6d01b5e64b5b2aa5",
+      "paths": [
+        "/records/8/record/prior_r10_question_r11/prior_r5_current_fields/known",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r10_question_r11/prior_r5_current_fields/known",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r5_current_fields/known",
+        "/records/8/record/prior_r5_current_fields/known"
+      ]
+    },
+    {
+      "ordinal": 92,
+      "value_sha256": "2073df8b33cbed7f4cfb6eec1b2e5a325fa37fb9d17c058e0d838d21457d280a",
+      "paths": [
+        "/records/8/record/prior_r10_question_r11/prior_r5_current_fields/next_discriminator",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r10_question_r11/prior_r5_current_fields/next_discriminator",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r5_current_fields/next_discriminator",
+        "/records/8/record/prior_r5_current_fields/next_discriminator"
+      ]
+    },
+    {
+      "ordinal": 93,
+      "value_sha256": "137e4e88a1792a55d021179ff1a5698e43008536c25814b176e3dc1b040115ff",
+      "paths": [
+        "/records/8/record/prior_r10_question_r11/prior_r6_current_fields/known",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r10_question_r11/prior_r6_current_fields/known",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r6_current_fields/known",
+        "/records/8/record/prior_r6_current_fields/known"
+      ]
+    },
+    {
+      "ordinal": 94,
+      "value_sha256": "6223e05774ecd070d254137cbf7b9ddbcfed7b2beef86743451877ca898548e9",
+      "paths": [
+        "/records/8/record/prior_r10_question_r11/prior_r6_current_fields/next_discriminator",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r10_question_r11/prior_r6_current_fields/next_discriminator",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r6_current_fields/next_discriminator",
+        "/records/8/record/prior_r6_current_fields/next_discriminator"
+      ]
+    },
+    {
+      "ordinal": 95,
+      "value_sha256": "3d59e75fd34e7dfbbd829113b4301b3435ea7f6d08e970d79fe190e38cb036fe",
+      "paths": [
+        "/records/8/record/prior_r10_question_r11/prior_r6_current_fields/question",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r10_question_r11/prior_r6_current_fields/question",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r6_current_fields/question",
+        "/records/8/record/prior_r6_current_fields/question"
+      ]
+    },
+    {
+      "ordinal": 96,
+      "value_sha256": "57fe2c3fd9644517f7cff99c383b24271d4637546706618742a36b8f676373b5",
+      "paths": [
+        "/records/8/record/prior_r10_question_r11/prior_r6_current_fields/state",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r10_question_r11/prior_r6_current_fields/state",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r6_current_fields/state",
+        "/records/8/record/prior_r6_current_fields/state"
+      ]
+    },
+    {
+      "ordinal": 97,
+      "value_sha256": "16482d2c239982495a32b1f6ab8547a49840e2dc4e59b9baaf19f61fa4b2a16e",
+      "paths": [
+        "/records/8/record/prior_r10_question_r11/prior_r7_current_fields/question",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r10_question_r11/prior_r7_current_fields/question",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r7_current_fields/question",
+        "/records/8/record/prior_r7_current_fields/question"
+      ]
+    },
+    {
+      "ordinal": 98,
+      "value_sha256": "a354b8bca7a137b723b4036927ac314a8868d3fd8f77e5a0e0bd3c11de3c67d7",
+      "paths": [
+        "/records/8/record/prior_r10_question_r11/prior_r8_current_fields/known",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r10_question_r11/prior_r8_current_fields/known",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r8_current_fields/known",
+        "/records/8/record/prior_r8_current_fields/known"
+      ]
+    },
+    {
+      "ordinal": 99,
+      "value_sha256": "edd498a410861f5279afcbc389b66345202dd38788818523d4fdd9f6b5d7c2e6",
+      "paths": [
+        "/records/8/record/prior_r10_question_r11/prior_r8_current_fields/next_discriminator",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r10_question_r11/prior_r8_current_fields/next_discriminator",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r8_current_fields/next_discriminator",
+        "/records/8/record/prior_r8_current_fields/next_discriminator"
+      ]
+    },
+    {
+      "ordinal": 100,
+      "value_sha256": "bd013861701e6f3954094caec891a367727749aa1f117096952d294cc1cd58e3",
+      "paths": [
+        "/records/8/record/prior_r10_question_r11/prior_r8_current_fields/question",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r10_question_r11/prior_r8_current_fields/question",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r8_current_fields/question",
+        "/records/8/record/prior_r8_current_fields/question"
+      ]
+    },
+    {
+      "ordinal": 101,
+      "value_sha256": "f98708f94a40f9c6ac3c9373d13e9e6bf24ff9ae3f2622c1d722ba965101182c",
+      "paths": [
+        "/records/8/record/prior_r10_question_r11/prior_r8_current_fields/record",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r10_question_r11/prior_r8_current_fields/record",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r8_current_fields/record",
+        "/records/8/record/prior_r8_current_fields/record"
+      ]
+    },
+    {
+      "ordinal": 102,
+      "value_sha256": "1e7f6dc72f33fd5669ee2d6218848aeeb0d4b59f6c5f9a77a75cecbf893ded5c",
+      "paths": [
+        "/records/8/record/prior_r10_question_r11/prior_r8_current_fields/state",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r10_question_r11/prior_r8_current_fields/state",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r8_current_fields/state",
+        "/records/8/record/prior_r8_current_fields/state"
+      ]
+    },
+    {
+      "ordinal": 103,
+      "value_sha256": "c0bd37462ae49a10480db948c1c0833bbeb171ecf83b3501264e2c64bce87a5f",
+      "paths": [
+        "/records/8/record/prior_r10_question_r11/question",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r10_question_r11/question"
+      ]
+    },
+    {
+      "ordinal": 104,
+      "value_sha256": "236b65f124f372eefbc554fca4c8d1117459526caab77265fa0a0e35951edce9",
+      "paths": [
+        "/records/8/record/prior_r10_question_r11/r6_evidence_refs/0",
+        "/records/8/record/prior_r11_current_fields_r12/prior_r10_question_r11/r6_evidence_refs/0",
+        "/records/8/record/prior_r11_current_fields_r12/r6_evidence_refs/0",
+        "/records/8/record/r6_evidence_refs/0"
+      ]
+    },
+    {
+      "ordinal": 105,
+      "value_sha256": "e7734c53bada97f75c990219e10bfefcc0cc21c6607f9d904b195a88b78cf163",
+      "paths": [
+        "/records/8/record/prior_r11_current_fields_r12/question"
+      ]
+    },
+    {
+      "ordinal": 106,
+      "value_sha256": "1349c198cd81f0580d2ee8c87a157310d3282c97d5a79037290f83af9c26ba37",
+      "paths": [
+        "/records/8/record/prior_r11_current_fields_r12/record",
+        "/records/8/record/record"
+      ]
+    },
+    {
+      "ordinal": 107,
+      "value_sha256": "968bda669bf29d1f0ba85022c03d2ee91f515237e48b92f3c0a9b4433ba07b14",
+      "paths": [
+        "/records/8/record/question"
+      ]
+    },
+    {
+      "ordinal": 108,
+      "value_sha256": "805487266d4de2f9df144e4ee285f56eaf10ae62b61b61227ac1d231b819394d",
+      "paths": [
+        "/records/9/id",
+        "/records/9/narrative_sections/2",
+        "/records/9/record/id"
+      ]
+    },
+    {
+      "ordinal": 109,
+      "value_sha256": "f966eb7233e0b811dd5089622e15d145ce3e09ce94dd6b8b157ee10be879ee35",
+      "paths": [
+        "/records/9/record/directions/0"
+      ]
+    },
+    {
+      "ordinal": 110,
+      "value_sha256": "66f53e97970e7356ac1f4532a67a701011fedaad72d008e2837e1f5ff578e649",
+      "paths": [
+        "/records/9/record/directions/1"
+      ]
+    },
+    {
+      "ordinal": 111,
+      "value_sha256": "5627f1a88e7fa339ead3836d0b790867010fb45d768775157903296cc702d6e2",
+      "paths": [
+        "/records/9/record/known"
+      ]
+    },
+    {
+      "ordinal": 112,
+      "value_sha256": "051f323ac4d2c02991d6fd2baf18852f0e86aa3e4beb568bd00702304c3d34f1",
+      "paths": [
+        "/records/9/record/next_discriminator"
+      ]
+    },
+    {
+      "ordinal": 113,
+      "value_sha256": "ce1427025ed3e08cb78a7f4c2c0b3a1acbe8764f00e4a2a5073da2a48d4672a6",
+      "paths": [
+        "/records/9/record/question"
+      ]
+    },
+    {
+      "ordinal": 114,
+      "value_sha256": "f1eec4d03e236760aabdeee20a82c6e6d175068c6fe5657e2448e7aab233a360",
+      "paths": [
+        "/records/9/record/record"
+      ]
+    },
+    {
+      "ordinal": 115,
+      "value_sha256": "7c2bd4d423260c0b5dd0b1786d96f8755e557befc68b04f41877d2dbc4a735e3",
+      "paths": [
+        "/records/9/record/state"
+      ]
+    }
+  ],
+  "actual_read_by": "/root/safety_receiving",
+  "actual_read_pages": [
+    {
+      "path": "/tmp/css-root-receiving/open_question-01.txt",
+      "bytes": 19502,
+      "sha256": "1dc8198b6a456fcec84f84b4d6af646d1b22c3720eafdd15d9db47a9bb9dc070",
+      "unique_value_ordinals_inclusive": [
+        1,
+        115
+      ],
+      "actual_read": true
+    }
+  ],
+  "exclusion_audit_supplement": {
+    "path": "/tmp/safety-receiving/common-exclusion-audit.json",
+    "semantic_omissions_read": 0,
+    "all_other_exclusions": "Source locator or hash identity; underlying source not newly read by pointer traversal.",
+    "receiver": "/root/safety_receiving",
+    "receipt": "/tmp/safety-receiving/common-synthesis-read-mask.json"
+  }
+}

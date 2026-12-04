@@ -1,0 +1,2205 @@
+{
+  "record_kind": "read-only scientific-to-native receiving author record; not independent review, qualification, acceptance or closure",
+  "author_lane": "/root/law_s_current_receive",
+  "source_repo": "baseline-source-checkout",
+  "head": "3d06020951fc567d7303c190d252c0659b83dc75",
+  "tree": "893a5aaf5600d884cbc5b1b12f5324f2432ceaf8",
+  "source_worktree_status_at_materialization": "clean",
+  "controller": "law-current-20261203",
+  "continuity_receipt": "refs/implementaudit/continuity-receipts/law-current-20261203/G0005@1b301955b91e4d992f774e982078b6ffddd9b300",
+  "authority": "read-only subordinate grant; output artifacts only; root reconciled this subordinate boundary",
+  "recorded_at_utc": "2026-12-03T14:05:32.671950+00:00",
+  "reading_method": "Read complete selected scientific bodies and complete governing fields, resolving native/factor/scope dependencies through SOURCE_MAP. Where fields were identical, read one full base and each exact complete delta, mechanically comparing equality; no pointer-existence-only semantic credit. Current argument chains are those selected by LAW-S-DIRECTIONS, not an invented transitive closure.",
+  "public_semantic_sources": [
+    {
+      "path": "docs/research/genealogy/current-programme/v1/families/law/current/records/S-1527a1b3c68279c5-a002-EA09_LEAN_ARGUMENTS.json",
+      "bytes": 34604,
+      "sha256": "a84cf4d187cb11cb1bcb15db7a3350a8dbb7456f058b6d69f30790bd4e1fe932",
+      "source_id": "S-1527a1b3c68279c5",
+      "original_source_identity": {
+        "source_id": "S-1527a1b3c68279c5",
+        "scientific_name": "a002-EA09_LEAN_ARGUMENTS.json",
+        "original_bytes": 33673,
+        "original_sha256": "1527a1b3c68279c5793398afd730bb0c6c1cf72571430081ce2abd985e3c21a9"
+      },
+      "materially_read": [
+        {
+          "json_pointer": "/source_record/pair_arguments/17",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/pair_arguments/7",
+          "scope": "complete selected value"
+        }
+      ],
+      "outside_read_scope": "All other semantic values in this wrapper, unless separately enumerated; whole-file hashing/resolution is identity evidence only."
+    },
+    {
+      "path": "docs/research/genealogy/current-programme/v1/families/law/current/records/S-1a97c9cc7f0e1b0a-A008_SCIENTIFIC_RESPONSE.json",
+      "bytes": 593083,
+      "sha256": "021d2dfd5ba1b40bd5345018881593a94f547bbf9e2096121211f3303dd6effd",
+      "source_id": "S-1a97c9cc7f0e1b0a",
+      "original_source_identity": {
+        "source_id": "S-1a97c9cc7f0e1b0a",
+        "scientific_name": "A008_SCIENTIFIC_RESPONSE.json",
+        "original_bytes": 579374,
+        "original_sha256": "1a97c9cc7f0e1b0a8de932b50030daa9a0b6711db690ba70b99ea2cf45285bdd"
+      },
+      "materially_read": [
+        {
+          "json_pointer": "/source_record/authored_at_utc",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/authority_ceiling",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/causal_extent",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/change_count",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/changes/24",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/changes/25",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/changes/33",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/changes/34",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/changes/41",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/changes/5",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/changes/53",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/changes/54",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/changes/58",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/changes/6",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/changes/75",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/exact_closed_adverse_review",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/exact_parent",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/exposed_support",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/findings",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/preservation",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/retained_anchored_unknowns",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/retained_unknown_arguments",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/review_receipt",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/schema",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/scope_ceiling",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/status",
+          "scope": "complete selected value"
+        }
+      ],
+      "outside_read_scope": "All other semantic values in this wrapper, unless separately enumerated; whole-file hashing/resolution is identity evidence only."
+    },
+    {
+      "path": "docs/research/genealogy/current-programme/v1/families/law/current/records/S-1c60daa3ca3c069f-OWNER_SCIENTIFIC_SCOPES.json",
+      "bytes": 36032,
+      "sha256": "24d9749107e99e078bfbe906efff60aa0e480fffad3828afc7c4f264da5eba80",
+      "source_id": "S-1c60daa3ca3c069f",
+      "original_source_identity": {
+        "source_id": "S-1c60daa3ca3c069f",
+        "scientific_name": "OWNER_SCIENTIFIC_SCOPES.json",
+        "original_bytes": 32297,
+        "original_sha256": "1c60daa3ca3c069fd5fb4ba0a885e11db555ec415afebc7b01639b27a5713db6"
+      },
+      "materially_read": [
+        {
+          "json_pointer": "/source_record/columns",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/interpretation",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/rows/11",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/rows/21",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/rows/27",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/rows/37",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/rows/38",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/rows/69",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/rows/7",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/rows/70",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/rows/83",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/rows/87",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/rows/88",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/schema",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/status",
+          "scope": "complete selected value"
+        }
+      ],
+      "outside_read_scope": "All other semantic values in this wrapper, unless separately enumerated; whole-file hashing/resolution is identity evidence only."
+    },
+    {
+      "path": "docs/research/genealogy/current-programme/v1/families/law/current/records/S-2510ae2fbf6538f9-SB-R3-061_EA09_F11_FORWARD.json",
+      "bytes": 60576,
+      "sha256": "12400b8c46e64c16ffac211e3ca51dba67206d5d4e6f7e93e00f0018a45c49e0",
+      "source_id": "S-2510ae2fbf6538f9",
+      "original_source_identity": {
+        "source_id": "S-2510ae2fbf6538f9",
+        "scientific_name": "SB-R3-061_EA09_F11_FORWARD.json",
+        "original_bytes": 58389,
+        "original_sha256": "2510ae2fbf6538f99e4238713955bc0bfe7258262dc56a37a650bfd955457354"
+      },
+      "materially_read": [
+        {
+          "json_pointer": "/source_record/author_context",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/author_validation_status",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/authored_at_utc",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/block_id",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/bounded_interface_domain",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/common_cost_and_alternative",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/common_source_dependence",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/common_subconditions",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/direction",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/disposition",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/evidence_ceiling",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/exceptions",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/explicit_member_keys",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/finite_controls",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/full_native_reading_receipt",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/independent_acceptance",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/independent_review_scope",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/inference",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/inquiry_family",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/literal_argument_carrier",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/member_to_premise_evidence/4",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/native_adapter",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/native_common_basis",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/negative_controls",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/positive_controls",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/reentry",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/rule_version",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/schema",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/selected_subject_bindings",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/title",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        }
+      ],
+      "outside_read_scope": "All other semantic values in this wrapper, unless separately enumerated; whole-file hashing/resolution is identity evidence only."
+    },
+    {
+      "path": "docs/research/genealogy/current-programme/v1/families/law/current/records/S-4268117a7b45e9d3-NATIVE_OWNER_EVIDENCE.json",
+      "bytes": 486859,
+      "sha256": "b9d4d6db86b7c1727eafa1cd7e28073628a36a92e0b5b326fc2cb16ce4aa904c",
+      "source_id": "S-4268117a7b45e9d3",
+      "original_source_identity": {
+        "source_id": "S-4268117a7b45e9d3",
+        "scientific_name": "NATIVE_OWNER_EVIDENCE.json",
+        "original_bytes": 473218,
+        "original_sha256": "4268117a7b45e9d3eeb02a17fc9e213192e713cc044e03a9199c36369965a8e3"
+      },
+      "materially_read": [
+        {
+          "json_pointer": "/source_record/native_identity_count",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/owners/EA-09",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/owners/EA-10",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/owners/EA-11",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/owners/EL-008",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/owners/EL-012",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/owners/EL-022",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/owners/EL-028",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/owners/EW-P014",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/owners/EW-P015",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/owners/EW-P028",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/owners/EW-P032",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/owners/EW-P033",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/status",
+          "scope": "complete selected value"
+        }
+      ],
+      "outside_read_scope": "All other semantic values in this wrapper, unless separately enumerated; whole-file hashing/resolution is identity evidence only."
+    },
+    {
+      "path": "docs/research/genealogy/current-programme/v1/families/law/current/records/S-4e87f093e5ee1eba-a002-EA09_OWNER_INCIDENCE.json",
+      "bytes": 23470,
+      "sha256": "904fea687e5b782bea7060367d4975228a079da1e3fc4e4dd38a473d2535109b",
+      "source_id": "S-4e87f093e5ee1eba",
+      "original_source_identity": {
+        "source_id": "S-4e87f093e5ee1eba",
+        "scientific_name": "a002-EA09_OWNER_INCIDENCE.json",
+        "original_bytes": 22182,
+        "original_sha256": "4e87f093e5ee1ebad5c52d8781195a62e564ad66c79960b9e19f7cad0239a714"
+      },
+      "materially_read": [
+        {
+          "json_pointer": "/source_record/members/14",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/members/15",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/members/34",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/members/35",
+          "scope": "complete selected value"
+        }
+      ],
+      "outside_read_scope": "All other semantic values in this wrapper, unless separately enumerated; whole-file hashing/resolution is identity evidence only."
+    },
+    {
+      "path": "docs/research/genealogy/current-programme/v1/families/law/current/records/S-5531e7ccc619fb2f-SB-R3-020_EL028_F7_REVERSE.json",
+      "bytes": 70198,
+      "sha256": "7602b927f2e10b167c72b71b3926025de41560eedc643d50d660c9be8b3ad36c",
+      "source_id": "S-5531e7ccc619fb2f",
+      "original_source_identity": {
+        "source_id": "S-5531e7ccc619fb2f",
+        "scientific_name": "SB-R3-020_EL028_F7_REVERSE.json",
+        "original_bytes": 67919,
+        "original_sha256": "5531e7ccc619fb2f475af456830f7ac71362dc29bb22773b64f17c8c352385cb"
+      },
+      "materially_read": [
+        {
+          "json_pointer": "/source_record/attempted_contrary_interfaces",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/author_challenge",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/author_context",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/author_validation_status",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/authored_at_utc",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/block_id",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/bounded_interface_domain",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/common_cost_and_alternative",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/common_source_dependence",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/common_subconditions",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/direction",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/disposition",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/domain_horizon_authority",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/evidence_ceiling",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/exceptions",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/explicit_member_keys",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/full_native_reading_receipt",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/independent_acceptance",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/independent_review_scope",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/inference",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/inquiry_family",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/member_to_premise_evidence/7",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/native_common_basis",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/native_field_mask",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/negative_controls",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/positive_controls",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/reentry",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/relation_types",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/rule_version",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/schema",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/selected_subject_bindings",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/source_inquiry",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/source_refs",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/title",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        }
+      ],
+      "outside_read_scope": "All other semantic values in this wrapper, unless separately enumerated; whole-file hashing/resolution is identity evidence only."
+    },
+    {
+      "path": "docs/research/genealogy/current-programme/v1/families/law/current/records/S-73288663ac431701-SB-R3-066_EA11_F11_REVERSE.json",
+      "bytes": 74520,
+      "sha256": "e5c96a2f01e91b440d552a8c58510a5261359243632cab83992fdf2ed07ca8ed",
+      "source_id": "S-73288663ac431701",
+      "original_source_identity": {
+        "source_id": "S-73288663ac431701",
+        "scientific_name": "SB-R3-066_EA11_F11_REVERSE.json",
+        "original_bytes": 71973,
+        "original_sha256": "73288663ac4317011cf2a9beee397e64a316b0d07489ea3cf111e6a041acdc46"
+      },
+      "materially_read": [
+        {
+          "json_pointer": "/source_record/author_context",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/author_validation_status",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/authored_at_utc",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/block_id",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/bounded_interface_domain",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/common_cost_and_alternative",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/common_source_dependence",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/common_subconditions",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/direction",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/disposition",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/evidence_ceiling",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/exceptions",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/explicit_member_keys",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/finite_controls",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/full_native_reading_receipt",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/independent_acceptance",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/independent_review_scope",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/inference",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/inquiry_family",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/literal_argument_carrier",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/member_to_premise_evidence/5",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/member_to_premise_evidence/7",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/native_adapter",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/native_common_basis",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/negative_controls",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/positive_controls",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/reentry",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/rule_version",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/schema",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/selected_subject_bindings",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/title",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        }
+      ],
+      "outside_read_scope": "All other semantic values in this wrapper, unless separately enumerated; whole-file hashing/resolution is identity evidence only."
+    },
+    {
+      "path": "docs/research/genealogy/current-programme/v1/families/law/current/records/S-9cd0fd57b3e51e91-WHOLE_DIRECTIONAL_AMENDMENT_003.json",
+      "bytes": 4355,
+      "sha256": "a8251ce591abfa08f84afd49fb109ce9d964a41014e7b852132b12aefff19ae3",
+      "source_id": "S-9cd0fd57b3e51e91",
+      "original_source_identity": {
+        "source_id": "S-9cd0fd57b3e51e91",
+        "scientific_name": "WHOLE_DIRECTIONAL_AMENDMENT_003.json",
+        "original_bytes": 3651,
+        "original_sha256": "9cd0fd57b3e51e91ff7eadf2f965b0a545e1642f6d6c1b272fcfb5ac7c7b670a"
+      },
+      "materially_read": [
+        {
+          "json_pointer": "/source_record/directions/0",
+          "scope": "complete selected value"
+        }
+      ],
+      "outside_read_scope": "All other semantic values in this wrapper, unless separately enumerated; whole-file hashing/resolution is identity evidence only."
+    },
+    {
+      "path": "docs/research/genealogy/current-programme/v1/families/law/current/records/S-affef716ed4c9e2b-a005-WHOLE_DIRECTION_INCIDENCE.json",
+      "bytes": 6975492,
+      "sha256": "0d5f215d958a47e1c90f9f80b681bfcf1c8d0e2b1bae8037f0577dfd40ea401a",
+      "source_id": "S-affef716ed4c9e2b",
+      "original_source_identity": {
+        "source_id": "S-affef716ed4c9e2b",
+        "scientific_name": "a005-WHOLE_DIRECTION_INCIDENCE.json",
+        "original_bytes": 6773087,
+        "original_sha256": "affef716ed4c9e2b6b896770f5377146c6f3388d56f4c253aafd29ea157ee9ad"
+      },
+      "materially_read": [
+        {
+          "json_pointer": "/source_record/a004_transport_limit",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/a005_transport_limit",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/counts",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/family_counts",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/members/130",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/members/131",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/members/1867",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/members/2732",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/members/2733",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/members/2734",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/members/2735",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/members/2750",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/members/2751",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/members/2776",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/members/2778",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/members/2804",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/members/2805",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/members/726",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/members/727",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/population",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/projection_input_sha256",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/scientific_basis",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/status",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/transport_limit",
+          "scope": "complete selected value"
+        }
+      ],
+      "outside_read_scope": "All other semantic values in this wrapper, unless separately enumerated; whole-file hashing/resolution is identity evidence only."
+    },
+    {
+      "path": "docs/research/genealogy/current-programme/v1/families/law/current/records/S-bdb884f7734490a9-WHOLE_FUNCTIONAL_FACTORS.json",
+      "bytes": 23191,
+      "sha256": "e2ea2b3ed1fbc736333626731fb92a88c58f1d59acebf1c4fc16ea4599afa70a",
+      "source_id": "S-bdb884f7734490a9",
+      "original_source_identity": {
+        "source_id": "S-bdb884f7734490a9",
+        "scientific_name": "WHOLE_FUNCTIONAL_FACTORS.json",
+        "original_bytes": 21083,
+        "original_sha256": "bdb884f7734490a96bedbc75bbcf04fabc2d8a98f73631f75a84280136826395"
+      },
+      "materially_read": [
+        {
+          "json_pointer": "/source_record",
+          "scope": "entire scientific record, all 40 functional factors and governing fields"
+        }
+      ],
+      "outside_read_scope": "All other semantic values in this wrapper, unless separately enumerated; whole-file hashing/resolution is identity evidence only."
+    },
+    {
+      "path": "docs/research/genealogy/current-programme/v1/families/law/current/records/S-d66b709c915e9622-SB-R3-062_EA09_F11_REVERSE.json",
+      "bytes": 60268,
+      "sha256": "8f53b9e990c3d88a9ff2aa48fc921300cd4b7dfb0e31f8cf83d130ee69c3a5c1",
+      "source_id": "S-d66b709c915e9622",
+      "original_source_identity": {
+        "source_id": "S-d66b709c915e9622",
+        "scientific_name": "SB-R3-062_EA09_F11_REVERSE.json",
+        "original_bytes": 58081,
+        "original_sha256": "d66b709c915e9622841894f62d8dbeb3eef03ae01ab8becadc1d5e86c2cfccc7"
+      },
+      "materially_read": [
+        {
+          "json_pointer": "/source_record/author_context",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/author_validation_status",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/authored_at_utc",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/block_id",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/bounded_interface_domain",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/common_cost_and_alternative",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/common_source_dependence",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/common_subconditions",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/direction",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/disposition",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/evidence_ceiling",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/exceptions",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/explicit_member_keys",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/finite_controls",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/full_native_reading_receipt",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/independent_acceptance",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/independent_review_scope",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/inference",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/inquiry_family",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/literal_argument_carrier",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/member_to_premise_evidence/4",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/native_adapter",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/native_common_basis",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/negative_controls",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/positive_controls",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/reentry",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/rule_version",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/schema",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/selected_subject_bindings",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/title",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        }
+      ],
+      "outside_read_scope": "All other semantic values in this wrapper, unless separately enumerated; whole-file hashing/resolution is identity evidence only."
+    },
+    {
+      "path": "docs/research/genealogy/current-programme/v1/families/law/current/records/S-dc78970ab5776792-SB-R3-065_EA11_F11_FORWARD.json",
+      "bytes": 76544,
+      "sha256": "be9c8067fa50c5a7896f7104c75f44826261a2dd96743bb4b7a7635bb4f5a4fe",
+      "source_id": "S-dc78970ab5776792",
+      "original_source_identity": {
+        "source_id": "S-dc78970ab5776792",
+        "scientific_name": "SB-R3-065_EA11_F11_FORWARD.json",
+        "original_bytes": 73997,
+        "original_sha256": "dc78970ab5776792f40c3910c3d0d68950f50db2af0992760d50de48ed588256"
+      },
+      "materially_read": [
+        {
+          "json_pointer": "/source_record/author_context",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/author_validation_status",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/authored_at_utc",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/block_id",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/bounded_interface_domain",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/common_cost_and_alternative",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/common_source_dependence",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/common_subconditions",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/direction",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/disposition",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/evidence_ceiling",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/exceptions",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/explicit_member_keys",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/finite_controls",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/full_native_reading_receipt",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/independent_acceptance",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/independent_review_scope",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/inference",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/inquiry_family",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/literal_argument_carrier",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/member_to_premise_evidence/5",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/member_to_premise_evidence/7",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/native_adapter",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/native_common_basis",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/negative_controls",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/positive_controls",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/reentry",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/rule_version",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/schema",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/selected_subject_bindings",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/title",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        }
+      ],
+      "outside_read_scope": "All other semantic values in this wrapper, unless separately enumerated; whole-file hashing/resolution is identity evidence only."
+    },
+    {
+      "path": "docs/research/genealogy/current-programme/v1/families/law/current/records/S-f0bb9a2f2968efb3-DIRECT_JUDGMENTS.json",
+      "bytes": 6964059,
+      "sha256": "5868b31d67608b0412f5e6bf301da6d318c811332f5f2c3df0593f8fbd073bbc",
+      "source_id": "S-f0bb9a2f2968efb3",
+      "original_source_identity": {
+        "source_id": "S-f0bb9a2f2968efb3",
+        "scientific_name": "DIRECT_JUDGMENTS.json",
+        "original_bytes": 6752694,
+        "original_sha256": "f0bb9a2f2968efb363ed709a27abd044cb215e4de5909c931ce965266de07604"
+      },
+      "materially_read": [
+        {
+          "json_pointer": "/source_record/judgments/174",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/judgments/175",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/judgments/266",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/judgments/267",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/judgments/742",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/judgments/743",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/judgments/744",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/judgments/745",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/judgments/760",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/judgments/761",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/relation_semantics",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/schema",
+          "scope": "complete selected value"
+        }
+      ],
+      "outside_read_scope": "All other semantic values in this wrapper, unless separately enumerated; whole-file hashing/resolution is identity evidence only."
+    },
+    {
+      "path": "docs/research/genealogy/current-programme/v1/families/law/current/records/S-f9eb831f449d4ba1-WHOLE_COMPOSITION_NOVELTY.json",
+      "bytes": 261937,
+      "sha256": "3c0d206a8507d08c367d5563c79066ed7181174a69247c9535616c545a625550",
+      "source_id": "S-f9eb831f449d4ba1",
+      "original_source_identity": {
+        "source_id": "S-f9eb831f449d4ba1",
+        "scientific_name": "WHOLE_COMPOSITION_NOVELTY.json",
+        "original_bytes": 252486,
+        "original_sha256": "f9eb831f449d4ba122649aaa8f1fabb34ccd975b3605412c1dcf104c246eb7e6"
+      },
+      "materially_read": [
+        {
+          "json_pointer": "/source_record/candidates/0/A003_dependency_reassessment",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/0/A004_dependency_reassessment",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/0/A005_dependency_reassessment",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/0/A006_dependency_reassessment",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/0/A007_dependency_reassessment",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/0/A008_dependency_reassessment",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/0/bearer",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/0/candidate",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/0/countercontext",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/0/disposition",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/0/id",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/0/mechanism",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/0/parent_removals",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/0/parents",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/0/proposed_criterion",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/0/relation_consequence",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/0/subsumption",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/0/whole_lineage_removals",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/1/A003_dependency_reassessment",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/1/A004_dependency_reassessment",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/1/A005_dependency_reassessment",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/1/A006_dependency_reassessment",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/1/A007_dependency_reassessment",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/1/A008_dependency_reassessment",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/1/bearer",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/1/candidate",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/1/countercontext",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/1/disposition",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/1/id",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/1/mechanism",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/1/parent_removals",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/1/parents",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/1/proposed_criterion",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/1/relation_consequence",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/1/subsumption",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/1/whole_lineage_removals",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/2/A003_dependency_reassessment",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/2/A004_dependency_reassessment",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/2/A005_dependency_reassessment",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/2/A006_dependency_reassessment",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/2/A007_dependency_reassessment",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/2/A008_dependency_reassessment",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/2/bearer",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/2/candidate",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/2/countercontext",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/2/disposition",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/2/exact_directional_relations",
+          "scope": "complete current candidate uses; 32 for candidate3 and 16 for candidate4, independently followed to current public argument bodies"
+        },
+        {
+          "json_pointer": "/source_record/candidates/2/id",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/2/mechanism",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/2/parent_removals",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/2/parents",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/2/proposed_criterion",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/2/relation_consequence",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/2/subsumption",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/2/whole_lineage_removals",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/3/A003_dependency_reassessment",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/3/A004_dependency_reassessment",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/3/A005_dependency_reassessment",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/3/A006_dependency_reassessment",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/3/A007_dependency_reassessment",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/3/A008_dependency_reassessment",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/3/bearer",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/3/candidate",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/3/countercontext",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/3/disposition",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/3/exact_directional_relations",
+          "scope": "complete current candidate uses; 32 for candidate3 and 16 for candidate4, independently followed to current public argument bodies"
+        },
+        {
+          "json_pointer": "/source_record/candidates/3/id",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/3/mechanism",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/3/parent_removals",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/3/parents",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/3/proposed_criterion",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/3/relation_consequence",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/3/subsumption",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/3/whole_lineage_removals",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/4/A003_dependency_reassessment",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/4/A004_dependency_reassessment",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/4/A005_dependency_reassessment",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/4/A006_dependency_reassessment",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/4/A007_dependency_reassessment",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/4/A008_current_synopsis",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/4/A008_dependency_reassessment",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/4/candidate",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/4/disposition",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/4/evidence_limit",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/4/historical_identity",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/4/id",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/4/mechanism",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/4/parent_removals",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/4/parents",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/4/relation_consequence",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/4/source",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/4/subsumption",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/candidates/4/whole_lineage_removals",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/method",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/parent_removal_semantics",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/relation_limit",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/schema",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/status",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/whole_result",
+          "scope": "complete selected value"
+        }
+      ],
+      "outside_read_scope": "All other semantic values in this wrapper, unless separately enumerated; whole-file hashing/resolution is identity evidence only."
+    },
+    {
+      "path": "docs/research/genealogy/current-programme/v1/families/law/current/records/S-fb778177a8cd8e54-SB-R3-019_EL028_F7_FORWARD.json",
+      "bytes": 69507,
+      "sha256": "e44cd25dc3c006dc3cf81d4081a1c5d86fe49a4dd3a2a0583f60768382eb6f3a",
+      "source_id": "S-fb778177a8cd8e54",
+      "original_source_identity": {
+        "source_id": "S-fb778177a8cd8e54",
+        "scientific_name": "SB-R3-019_EL028_F7_FORWARD.json",
+        "original_bytes": 67228,
+        "original_sha256": "fb778177a8cd8e5477dbcafef08860e01e79a4a58392f43751b64e61b7930739"
+      },
+      "materially_read": [
+        {
+          "json_pointer": "/source_record/attempted_contrary_interfaces",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/author_challenge",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/author_context",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/author_validation_status",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/authored_at_utc",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/block_id",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/bounded_interface_domain",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/common_cost_and_alternative",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/common_source_dependence",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/common_subconditions",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/direction",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/disposition",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/domain_horizon_authority",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/evidence_ceiling",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/exceptions",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/explicit_member_keys",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/full_native_reading_receipt",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/independent_acceptance",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/independent_review_scope",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/inference",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/inquiry_family",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/member_to_premise_evidence/7",
+          "scope": "complete selected value"
+        },
+        {
+          "json_pointer": "/source_record/native_common_basis",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/native_field_mask",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/negative_controls",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/positive_controls",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/reentry",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/relation_types",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/rule_version",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/schema",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/selected_subject_bindings",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/source_inquiry",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/source_refs",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        },
+        {
+          "json_pointer": "/source_record/title",
+          "scope": "complete governing field; identical fields deduplicated against SB-R3-061, all exact deltas read"
+        }
+      ],
+      "outside_read_scope": "All other semantic values in this wrapper, unless separately enumerated; whole-file hashing/resolution is identity evidence only."
+    },
+    {
+      "path": "docs/research/genealogy/current-programme/v1/families/law/current/records/S-fd1aff9ed6215bf6-WHOLE_SEMANTIC_DECISIONS.json",
+      "bytes": 28627,
+      "sha256": "8ebfa9fd8ea2e668d9edd51a00da0cacc730936184d978186440170b757862ba",
+      "source_id": "S-fd1aff9ed6215bf6",
+      "original_source_identity": {
+        "source_id": "S-fd1aff9ed6215bf6",
+        "scientific_name": "WHOLE_SEMANTIC_DECISIONS.json",
+        "original_bytes": 27244,
+        "original_sha256": "fd1aff9ed6215bf66b71a1a7e45d278c3a5231f52c7ddcb54729597f9b73394a"
+      },
+      "materially_read": [
+        {
+          "json_pointer": "/source_record/manual_material_interfaces/1",
+          "scope": "complete selected value"
+        }
+      ],
+      "outside_read_scope": "All other semantic values in this wrapper, unless separately enumerated; whole-file hashing/resolution is identity evidence only."
+    }
+  ],
+  "documents": [
+    {
+      "path": "docs/research/genealogy/current-programme/v1/families/law/current/README.md",
+      "bytes": 2803,
+      "sha256": "9b0fab3a5ea03727dff1788b62fbb2c3b42e0b5a3e1fec8f67f37bfdf55b06d2",
+      "materially_read_scope": "whole document; complete applicable meaning and stated limitations"
+    },
+    {
+      "path": "docs/research/genealogy/current-programme/v1/families/law/current/GENEALOGY.md",
+      "bytes": 13629,
+      "sha256": "761d4f525a053774ae477639764afa82c4a625ebf169944d4eba890073ed197d",
+      "materially_read_scope": "whole document; complete applicable meaning and stated limitations"
+    },
+    {
+      "path": "docs/research/genealogy/current-programme/v1/families/law/current/QUALIFICATION_AND_REVIEW_BINDINGS.json",
+      "bytes": 4515,
+      "sha256": "52d0f8d03d19a8c42aec4acb4f23ab0c8eb439b5985652496ca68513bec64da0",
+      "materially_read_scope": "whole document; complete applicable meaning and stated limitations"
+    },
+    {
+      "path": "docs/research/genealogy/current-programme/v1/families/law/current/LAW-S.md",
+      "bytes": 38809,
+      "sha256": "5516c86396322842be01fd9613c971fb944b72ca0b4e0df80e1674b0af6f019a",
+      "materially_read_scope": "whole document; complete applicable meaning and stated limitations"
+    },
+    {
+      "path": "docs/research/genealogy/current-programme/v1/families/law/current/records/S-9fc1809882513618-WHOLE_CONFIGURATIONS.md",
+      "bytes": 87337,
+      "sha256": "111998613f7518a21b292331704864e8fa0f25e6b57cd7085322b3f24ac450af",
+      "materially_read_scope": "whole document; complete applicable meaning and stated limitations"
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 15004,
+      "sha256": "fa7dcc3591c4b37489d6cc1c04bad563e6fd1c8dfb44b0e00138fa02e84f481c",
+      "materially_read_scope": "whole document"
+    },
+    {
+      "path": "retained-owner-evidence/executing-governor/SKILL.md",
+      "bytes": 21994,
+      "sha256": "325cb0f7be5c89aa300d859b27b69f109dbcab65c29511dc69317c5315fa58b7",
+      "materially_read_scope": "whole installed governor read through skill tool"
+    },
+    {
+      "path": "retained-owner-evidence/executing-governor/references/continuity.md",
+      "bytes": 7232,
+      "sha256": "32813ccfdb15463d6f0230c147606bb48fedc1838f18d36171c523502f03070f",
+      "materially_read_scope": "whole document; post-boundary current controller and separate STATE/ROADMAP reads; root writer reconciled G0005"
+    },
+    {
+      "path": "skills/implementaudit/references/phase-design.md",
+      "bytes": 20396,
+      "sha256": "65756c5b90280795d20c5235f5c74359d2179befa408e72e26d12182344105a0",
+      "materially_read_scope": "lines 100-210 including P4-3 and adjacent receiving/phase controls; other lines not asserted semantically read"
+    },
+    {
+      "path": "fixtures/phase-design/brownfield-mutation.md",
+      "bytes": 2337,
+      "sha256": "13e836457770ededaa2f614da5038df7064bb936c9ffeab6210571d9dce10906",
+      "materially_read_scope": "whole fixture"
+    },
+    {
+      "path": ".IMPLEMENTAUDIT/runs/law-current-predicate-receiving-oR9EDC/authorization-record.md",
+      "bytes": 1617,
+      "sha256": "0cc4500be79a2dd01369c496fc1f8e5577be80e01143b7af9e66b767efc437b6",
+      "materially_read_scope": "whole current grant"
+    },
+    {
+      "path": "retained-owner-evidence/input/R0025-R0026-R0027-Next-Thread-Handoff-20261203.txt",
+      "bytes": 187858,
+      "sha256": "ef11d683925f370c77163df9b292c212ecb6a57ac0295748e6ccf75c21323831",
+      "materially_read_scope": "sections 8-11, lines 183-246 fully received; earlier oversized/truncated output does not count as complete handoff reading"
+    },
+    {
+      "path": "captured-evidence/source/pr-258-required-gate.json",
+      "bytes": 2853,
+      "sha256": "9fa5dddaf47f882f3efb71d3023045ba7b39224cc2c96f4f88072a6894d2de5d",
+      "materially_read_scope": "state/draft/merged/merged_at/head/base/updated_at and applicable protected-hold facts; whole response body is not claimed received",
+      "freshness_limit": "Saved source snapshot supplied by root; this lane made no fresh GitHub read."
+    },
+    {
+      "path": "captured-evidence/source/pr-327.json",
+      "bytes": 15032,
+      "sha256": "df582ca4d2e77592d7b4d8ef04afd84e94e3b5af22c237cc3e3ead25cff3028c",
+      "materially_read_scope": "state/draft/merged/merged_at/head/base/updated_at and applicable protected-hold facts; whole response body is not claimed received",
+      "freshness_limit": "Saved source snapshot supplied by root; this lane made no fresh GitHub read."
+    },
+    {
+      "path": "captured-evidence/source/pr-327-files.json",
+      "bytes": 3304,
+      "sha256": "6bf6ce78d10bf4cc3e8f5615d4c74a0650cea2724e97e8e12700084b3187b49d",
+      "materially_read_scope": "whole saved file list and exact phase-design overlap",
+      "freshness_limit": "Saved source snapshot supplied by root; this lane made no fresh GitHub read."
+    }
+  ],
+  "navigation_only": [
+    {
+      "path": "docs/research/genealogy/current-programme/v1/families/law/current/SOURCE_MAP.json",
+      "bytes": 89712,
+      "sha256": "5ffc7b30ff2f93f3e8c9cc348cda08a2ebaeb01f57671642a70503759243ad2d",
+      "scope": "catalog metadata used to resolve exact source IDs/paths; no claim that every catalog source body was read"
+    },
+    {
+      "path": "docs/research/genealogy/current-programme/v1/families/law/current/LAW-S-DIRECTIONS.json",
+      "bytes": 5460947,
+      "sha256": "497682c874898ef3029386ad6780307d2a25c1e7f991beda25585f679d3c193c",
+      "scope": "all index metadata parsed for selection; the 48 enumerated current direction entries are followed in relationships.json; remaining 7360 bodies are not claimed read in this lane"
+    }
+  ],
+  "candidate4_extract_integrity": [
+    {
+      "path": "captured-evidence/law-s-candidate4/S-1527a1b3c68279c5-source_record_pair_arguments_17.json",
+      "bytes": 2183,
+      "sha256": "c645fe194b2d1f702f3106dc42a0da60d97ea50723737ffeac69b3923957e72b",
+      "source_id": "S-1527a1b3c68279c5",
+      "pointer": "/source_record/pair_arguments/17",
+      "equal_public_selected_value": true,
+      "semantic_scope": "complete selected value received"
+    },
+    {
+      "path": "captured-evidence/law-s-candidate4/S-1527a1b3c68279c5-source_record_pair_arguments_7.json",
+      "bytes": 2045,
+      "sha256": "cca89084011d17c15dfe47be840739209b8db9161b4f81cec2b8c7ce38d52bda",
+      "source_id": "S-1527a1b3c68279c5",
+      "pointer": "/source_record/pair_arguments/7",
+      "equal_public_selected_value": true,
+      "semantic_scope": "complete selected value received"
+    },
+    {
+      "path": "captured-evidence/law-s-candidate4/S-2510ae2fbf6538f9-common.json",
+      "bytes": 60516,
+      "sha256": "3a3fc325434254ee3d9692fe1e4fb262b24bdcdf95e7a005e52f624a5846be65",
+      "source_id": "S-2510ae2fbf6538f9",
+      "pointer": "/source_record",
+      "equal_public_selected_value": true,
+      "semantic_scope": "all governing fields except unrelated sibling member_to_premise_evidence bodies; selected member bodies separately received"
+    },
+    {
+      "path": "captured-evidence/law-s-candidate4/S-2510ae2fbf6538f9-source_record_member_to_premise_evidence_4.json",
+      "bytes": 6759,
+      "sha256": "28c52c929848fc9f8e33ff8b127108d6a0818c9c352d2e531f558a3b5ff9c0b1",
+      "source_id": "S-2510ae2fbf6538f9",
+      "pointer": "/source_record/member_to_premise_evidence/4",
+      "equal_public_selected_value": true,
+      "semantic_scope": "complete selected value received"
+    },
+    {
+      "path": "captured-evidence/law-s-candidate4/S-4e87f093e5ee1eba-source_record_members_14.json",
+      "bytes": 1027,
+      "sha256": "c0d3292e7bfdd1ada4bb65f61a0f9ae835a332b0a8a385d41f54e6bb3e0ee05a",
+      "source_id": "S-4e87f093e5ee1eba",
+      "pointer": "/source_record/members/14",
+      "equal_public_selected_value": true,
+      "semantic_scope": "complete selected value received"
+    },
+    {
+      "path": "captured-evidence/law-s-candidate4/S-4e87f093e5ee1eba-source_record_members_15.json",
+      "bytes": 1027,
+      "sha256": "4b37a8a60af6ce14f75d42b2ffb36991db6e2978447be6d205e784c72756b2d7",
+      "source_id": "S-4e87f093e5ee1eba",
+      "pointer": "/source_record/members/15",
+      "equal_public_selected_value": true,
+      "semantic_scope": "complete selected value received"
+    },
+    {
+      "path": "captured-evidence/law-s-candidate4/S-4e87f093e5ee1eba-source_record_members_34.json",
+      "bytes": 1028,
+      "sha256": "00e293b3bbfc9b7a876a07bc50e049c76805c845b8488e4b393065d9a2c530a3",
+      "source_id": "S-4e87f093e5ee1eba",
+      "pointer": "/source_record/members/34",
+      "equal_public_selected_value": true,
+      "semantic_scope": "complete selected value received"
+    },
+    {
+      "path": "captured-evidence/law-s-candidate4/S-4e87f093e5ee1eba-source_record_members_35.json",
+      "bytes": 1028,
+      "sha256": "05394e139a0cb811a67d8609f5fc984800a351c9b274f81f952d938d678c9553",
+      "source_id": "S-4e87f093e5ee1eba",
+      "pointer": "/source_record/members/35",
+      "equal_public_selected_value": true,
+      "semantic_scope": "complete selected value received"
+    },
+    {
+      "path": "captured-evidence/law-s-candidate4/S-5531e7ccc619fb2f-common.json",
+      "bytes": 70138,
+      "sha256": "4ed59265690dab7b2ef1671d72285c95eacf1b44f58ba7581ee5c968ffeca67b",
+      "source_id": "S-5531e7ccc619fb2f",
+      "pointer": "/source_record",
+      "equal_public_selected_value": true,
+      "semantic_scope": "all governing fields except unrelated sibling member_to_premise_evidence bodies; selected member bodies separately received"
+    },
+    {
+      "path": "captured-evidence/law-s-candidate4/S-5531e7ccc619fb2f-source_record_member_to_premise_evidence_7.json",
+      "bytes": 7040,
+      "sha256": "2eeef7ab20b278dda848e25ff4ef04fbcf0a883f2cfbf63d7bee888276cd247c",
+      "source_id": "S-5531e7ccc619fb2f",
+      "pointer": "/source_record/member_to_premise_evidence/7",
+      "equal_public_selected_value": true,
+      "semantic_scope": "complete selected value received"
+    },
+    {
+      "path": "captured-evidence/law-s-candidate4/S-73288663ac431701-common.json",
+      "bytes": 74460,
+      "sha256": "232339af3255fbddcc3933999fbde3d6a7e3d1b621921eb1d8ba3b08791d56ee",
+      "source_id": "S-73288663ac431701",
+      "pointer": "/source_record",
+      "equal_public_selected_value": true,
+      "semantic_scope": "all governing fields except unrelated sibling member_to_premise_evidence bodies; selected member bodies separately received"
+    },
+    {
+      "path": "captured-evidence/law-s-candidate4/S-73288663ac431701-source_record_member_to_premise_evidence_5.json",
+      "bytes": 6679,
+      "sha256": "a31b9b3b9a1efd990aa78384e89b5ebd3ef2f18bfb67ad59d0c2880c83636a3e",
+      "source_id": "S-73288663ac431701",
+      "pointer": "/source_record/member_to_premise_evidence/5",
+      "equal_public_selected_value": true,
+      "semantic_scope": "complete selected value received"
+    },
+    {
+      "path": "captured-evidence/law-s-candidate4/S-73288663ac431701-source_record_member_to_premise_evidence_7.json",
+      "bytes": 6711,
+      "sha256": "ecbcfdf88ed71f4fb9aecfcfc4f08b39b8d3cbd4b7b8a45ab4632c2ef954271b",
+      "source_id": "S-73288663ac431701",
+      "pointer": "/source_record/member_to_premise_evidence/7",
+      "equal_public_selected_value": true,
+      "semantic_scope": "complete selected value received"
+    },
+    {
+      "path": "captured-evidence/law-s-candidate4/S-9cd0fd57b3e51e91-source_record_directions_0.json",
+      "bytes": 1544,
+      "sha256": "d323261b7fd650d9b6477d747663da23be75ace018362c72ad309dead60bd08b",
+      "source_id": "S-9cd0fd57b3e51e91",
+      "pointer": "/source_record/directions/0",
+      "equal_public_selected_value": true,
+      "semantic_scope": "complete selected value received"
+    },
+    {
+      "path": "captured-evidence/law-s-candidate4/S-affef716ed4c9e2b-source_record_members_130.json",
+      "bytes": 2277,
+      "sha256": "4496ae960c221510ea2cd8c03a644c75808267b0375a51bccbca08dac941c762",
+      "source_id": "S-affef716ed4c9e2b",
+      "pointer": "/source_record/members/130",
+      "equal_public_selected_value": true,
+      "semantic_scope": "complete selected value received"
+    },
+    {
+      "path": "captured-evidence/law-s-candidate4/S-affef716ed4c9e2b-source_record_members_131.json",
+      "bytes": 2277,
+      "sha256": "601bdb197fc4244af3ffb8916173b0da829f8bfe19949d7a0f0ba0e333b5ef47",
+      "source_id": "S-affef716ed4c9e2b",
+      "pointer": "/source_record/members/131",
+      "equal_public_selected_value": true,
+      "semantic_scope": "complete selected value received"
+    },
+    {
+      "path": "captured-evidence/law-s-candidate4/S-affef716ed4c9e2b-source_record_members_726.json",
+      "bytes": 1288,
+      "sha256": "e33532e5ce38f8465c2a2aabccd56d5be29a19127a4303a8c4a43d378575bfbd",
+      "source_id": "S-affef716ed4c9e2b",
+      "pointer": "/source_record/members/726",
+      "equal_public_selected_value": true,
+      "semantic_scope": "complete selected value received"
+    },
+    {
+      "path": "captured-evidence/law-s-candidate4/S-affef716ed4c9e2b-source_record_members_727.json",
+      "bytes": 2373,
+      "sha256": "9096aa7fc2ca2387a3836f4bd4b420446e7658ca13fb57ad878409b6cfd763cc",
+      "source_id": "S-affef716ed4c9e2b",
+      "pointer": "/source_record/members/727",
+      "equal_public_selected_value": true,
+      "semantic_scope": "complete selected value received"
+    },
+    {
+      "path": "captured-evidence/law-s-candidate4/S-d66b709c915e9622-common.json",
+      "bytes": 60208,
+      "sha256": "555e7374649a0d228e49b09e7edea045f13dd891d53649219080820609e7645b",
+      "source_id": "S-d66b709c915e9622",
+      "pointer": "/source_record",
+      "equal_public_selected_value": true,
+      "semantic_scope": "all governing fields except unrelated sibling member_to_premise_evidence bodies; selected member bodies separately received"
+    },
+    {
+      "path": "captured-evidence/law-s-candidate4/S-d66b709c915e9622-source_record_member_to_premise_evidence_4.json",
+      "bytes": 6667,
+      "sha256": "85d40a3cbc1c6848892a0e4a635da71516ac98a85f88b56ffad59faceb0f1818",
+      "source_id": "S-d66b709c915e9622",
+      "pointer": "/source_record/member_to_premise_evidence/4",
+      "equal_public_selected_value": true,
+      "semantic_scope": "complete selected value received"
+    },
+    {
+      "path": "captured-evidence/law-s-candidate4/S-dc78970ab5776792-common.json",
+      "bytes": 76484,
+      "sha256": "7ff6b48fc56466842dda68ee26c713184d0aa913ee6c3613c5708bfd69fef50c",
+      "source_id": "S-dc78970ab5776792",
+      "pointer": "/source_record",
+      "equal_public_selected_value": true,
+      "semantic_scope": "all governing fields except unrelated sibling member_to_premise_evidence bodies; selected member bodies separately received"
+    },
+    {
+      "path": "captured-evidence/law-s-candidate4/S-dc78970ab5776792-source_record_member_to_premise_evidence_5.json",
+      "bytes": 6853,
+      "sha256": "1663f78ef914569c4f90d3841d6e6384de59f005f30aaaa5593794d9c42fe2c5",
+      "source_id": "S-dc78970ab5776792",
+      "pointer": "/source_record/member_to_premise_evidence/5",
+      "equal_public_selected_value": true,
+      "semantic_scope": "complete selected value received"
+    },
+    {
+      "path": "captured-evidence/law-s-candidate4/S-dc78970ab5776792-source_record_member_to_premise_evidence_7.json",
+      "bytes": 6981,
+      "sha256": "98fc916ca5ce51a7d6faf193672062f597e924fe2b741a8d01443d9a59905495",
+      "source_id": "S-dc78970ab5776792",
+      "pointer": "/source_record/member_to_premise_evidence/7",
+      "equal_public_selected_value": true,
+      "semantic_scope": "complete selected value received"
+    },
+    {
+      "path": "captured-evidence/law-s-candidate4/S-fb778177a8cd8e54-common.json",
+      "bytes": 69447,
+      "sha256": "10b5950727f97fca19ca9d12e3e990dba04b52eaeae6c1554212c393781c4827",
+      "source_id": "S-fb778177a8cd8e54",
+      "pointer": "/source_record",
+      "equal_public_selected_value": true,
+      "semantic_scope": "all governing fields except unrelated sibling member_to_premise_evidence bodies; selected member bodies separately received"
+    },
+    {
+      "path": "captured-evidence/law-s-candidate4/S-fb778177a8cd8e54-source_record_member_to_premise_evidence_7.json",
+      "bytes": 6900,
+      "sha256": "6f885e52661e9e221a91d948cf3e5ffb2b1ba0797d0946ba28d0d369072c7445",
+      "source_id": "S-fb778177a8cd8e54",
+      "pointer": "/source_record/member_to_premise_evidence/7",
+      "equal_public_selected_value": true,
+      "semantic_scope": "complete selected value received"
+    },
+    {
+      "path": "captured-evidence/law-s-candidate4/candidate.json",
+      "bytes": 51196,
+      "sha256": "552e96f84bb5349b15a5fc85ed355b2da06ae612d6e8924e147db62b46ac3a06",
+      "equal_public_selected_value": true,
+      "public_pointer": "/source_record/candidates/3"
+    },
+    {
+      "path": "captured-evidence/law-s-candidate4/index.json",
+      "bytes": 14850,
+      "sha256": "b0383ff96cf800d0fe725feb224c14b7938e5c53fd4c5d7a5ba933ba47e8a54d",
+      "equal_current_direction_index_records": true
+    }
+  ],
+  "deduplicated_reading": [
+    {
+      "base_source": "S-2510ae2fbf6538f9",
+      "comparison_sources": [
+        "S-d66b709c915e9622",
+        "S-dc78970ab5776792",
+        "S-73288663ac431701",
+        "S-fb778177a8cd8e54",
+        "S-5531e7ccc619fb2f"
+      ],
+      "scope": "Every top-level governing field except sibling member_to_premise_evidence array; exact deltas read, identical complete fields deduplicated. All selected members separately read. Unrelated sibling bodies are not joint premises and are not claimed semantically read."
+    },
+    {
+      "base_source": "S-f0bb9a2f2968efb3#/source_record/judgments/742",
+      "scope": "Complete selected direct judgments; selected 744/745/760/761 received as exact complete field deltas; 266/267 reread after earlier truncation."
+    },
+    {
+      "base_source": "S-affef716ed4c9e2b#/source_record/members/2732",
+      "scope": "Complete selected factoring members; each exact complete field delta and dependencies received, including manual acceptance-to-readiness semantic supplement."
+    }
+  ],
+  "explicit_unreceived_or_nonselected": [
+    "Full unrelated sibling argument bodies in six common-context wrappers; their complete governing/common fields and selected members were received.",
+    "Candidate1/2/5 direction argument campaigns except any shared selected record explicitly listed here; their core/removal/reassessment bodies and all seven configurations were received. Root-reported six additional direction receipts are not credited as this lane's independent reads.",
+    "Candidate3 historical excluded-edge tables and superseded predecessor bodies are not requalified; current A008 argument bodies, all eleven added current-use clauses, current factors and native dependencies are received.",
+    "Original private archive carriers, original neutral-body/contract material not present in public current qualified records, and scientific qualification replay. Preserve current source's historical exact-text and evidence limits.",
+    "All 106 constituent historical/current maps and parent local Git/SQLite witness execution are parent/family-lane evidence, not independently read/executed by this lane.",
+    "No fresh external state read, native/model/product execution or actual deployment/acceptance is asserted."
+  ],
+  "verification_scope": "Artifact JSON structure, exact extract-to-public value equality and source HEAD/tree/cleanliness only. These checks are not semantic acceptance, scientific qualification or product tests."
+}

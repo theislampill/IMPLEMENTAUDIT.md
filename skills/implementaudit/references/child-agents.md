@@ -193,12 +193,16 @@ its cost. It introduces no fixed agent count, round quota, extra phase, or
 mandatory worksheet, and it does not weaken the existing reconnaissance,
 security, evidence-boundary, or child-agent non-authority requirements.
 
-Independence is evidential, not a count, role label, or repeated prompt. Shared
-authoritative facts may remain common, but material hypothesis, mechanism,
-oracle, diagnostic, or evidence paths must resist the same common cause. If
-that independence or the delegate's current access, competence, time, control,
-stop, recovery, and escalation capability is unknown, do not use fanout or a
-nominally available reviewer as corroboration.
+Independence is evidential, not a count, role label, or repeated prompt.
+Shared authoritative facts may remain common, but material hypothesis,
+mechanism, oracle, diagnostic, or evidence paths claimed as independent must
+resist the same common cause. Do not present fanout or a nominally available
+reviewer as independent corroboration when that independence is unknown.
+Dependent reports may still add bounded information through their identified
+evidence or discrimination; do not count them as independent replication.
+Independently require current access, competence, time, control, stop,
+recovery and escalation capability before relying on the delegate for the
+claimed role; unknown capability still blocks that reliance.
 
 Only host concurrency limits may serialize declared-independent lanes. Batch to
 that limit and rollback margin: one class-appropriate review/batch, not one

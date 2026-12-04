@@ -1,0 +1,58 @@
+{
+  "engineering_subject": {
+    "commit": "b82df51977a2b31f81e96a15e232b0ea82ae288e",
+    "tree": "d5762e0687b64e491de1d2c882e579cf1245a8ac"
+  },
+  "baseline": {
+    "commit": "3d06020951fc567d7303c190d252c0659b83dc75",
+    "tree": "893a5aaf5600d884cbc5b1b12f5324f2432ceaf8"
+  },
+  "product_example_qualification_files": [
+    {
+      "path": "fixtures/audit-action-selection/material-decisions.md",
+      "mode": "100644",
+      "blob": "4eb999a900187aabdd6027d5c4880f58c38795ae",
+      "bytes": 5503,
+      "sha256": "02557d072d33e0ba04509e3817bb55b39822dc8adee22e471434ba8c78b0947c"
+    },
+    {
+      "path": "fixtures/phase-design/brownfield-mutation.md",
+      "mode": "100644",
+      "blob": "6309b122c9b25cef3ecf3729a54932f51cd5c1f5",
+      "bytes": 5455,
+      "sha256": "2943f2fdb4b98c397e774df4c84fc6477aa09a37d8c24f54e32fba6acaddb37f"
+    },
+    {
+      "path": "fixtures/semantic-preservation/cases.json",
+      "mode": "100644",
+      "blob": "1402060955d25a335b2a93831d00196484958f72",
+      "bytes": 29580,
+      "sha256": "51d9bfe1402b5dff1606f035bb8375a2912e0c6cb2b71ad1e54d40ba09e56864"
+    },
+    {
+      "path": "skills/implementaudit/SKILL.md",
+      "mode": "100644",
+      "blob": "03af4d60db524bd9fc13957c31ada27181fe7c07",
+      "bytes": 21256,
+      "sha256": "a200bec1c8af423a70b9fffd86ab36e3291190d969addffce054a5c8e1d71536"
+    },
+    {
+      "path": "skills/implementaudit/references/phase-design.md",
+      "mode": "100644",
+      "blob": "0311e9966d3be62eba4b43108476fd3d4993d58c",
+      "bytes": 21344,
+      "sha256": "dd6df2faffebd7e21a468b878c5514b1dbe382dea8e3ace89eb5275558b7b4c1"
+    },
+    {
+      "path": "skills/implementaudit/references/planning-depth.md",
+      "mode": "100644",
+      "blob": "71759ccb1750d2bdf3e809b3f76b5a7a087ba82c",
+      "bytes": 24350,
+      "sha256": "eda2bddc125e3ae071a7a929cfb7b34c61546a38b18deafffc212f1444569f09"
+    }
+  ],
+  "runtime_tree": "f5435edf08e62352b8b19b7bae49060e2ce1ffcb",
+  "fixtures_tree": "96dded8e152adf442b8f64ff733a859b622f89d0",
+  "publication_delta_boundary": "Only docs/research/native-receiving/law-current-20261203 changes after engineering_subject. No packaged text shortened or changed.",
+  "qualification_limit": "Recorded runs bind the named local engineering commits, not a later evidence-only publication tree. Equality of product blobs can transfer bounded source judgments; it does not transfer whole-tree qualification, generated inventory or package artifact identity."
+}

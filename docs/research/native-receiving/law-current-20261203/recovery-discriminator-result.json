@@ -1,0 +1,136 @@
+{
+  "kind": "constructed_local_counterexample_and_matched_controls",
+  "claim_limit": "No native/model, production recovery, elapsed-exposure reversal, or general service-time guarantee.",
+  "adverse_git_only": {
+    "source_restored": true,
+    "git_clean": true,
+    "baseline_records": [
+      [
+        1,
+        "retained-a"
+      ],
+      [
+        2,
+        "retained-b"
+      ]
+    ],
+    "current_records": [
+      [
+        1,
+        "retained-a"
+      ]
+    ],
+    "state_recovered": false,
+    "external_effect_erased": false
+  },
+  "persistent_state_control": {
+    "actual_records_restored": true,
+    "observed_local_restore_seconds": 0.0034039169986499473,
+    "external_effect_still_present": true
+  },
+  "source_only_control": {
+    "source_restored": true,
+    "state_unchanged": true,
+    "git_clean": true
+  },
+  "command_events": [
+    {
+      "argv": [
+        "git",
+        "init",
+        "-q"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "config",
+        "user.name",
+        "LAW local witness"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "config",
+        "user.email",
+        "witness@example.invalid"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "add",
+        ".gitignore",
+        "schema.sql"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "commit",
+        "-qm",
+        "constructed baseline"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "checkout",
+        "HEAD",
+        "--",
+        "schema.sql"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "status",
+        "--porcelain"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "checkout",
+        "HEAD",
+        "--",
+        "schema.sql"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "status",
+        "--porcelain"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ]
+}
