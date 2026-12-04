@@ -277,7 +277,7 @@ def _np_episode(runtime):
 
 def _np_subject(runtime):
     episode = _np_episode(runtime)
-    subject = (runtime[3]._subject_from_owned_stdio_episode_v1 if runtime[0]['profile_id'] == OWNED_STDIO_PROFILE else runtime[3]._subject_from_episode_v1)(runtime, episode, _np_call)
+    subject = (runtime[3]._subject_from_owned_stdio_episode_v1 if runtime[0]['profile_id'] in OWNED_PROFILES else runtime[3]._subject_from_episode_v1)(runtime, episode, _np_call)
     require(_np_episode(runtime) == episode, 'NONPROTECTED_CANONICAL_EPISODE_CHANGED_DURING_NATIVE_READ')
     return subject
 
@@ -338,7 +338,7 @@ def nonprotected_fixed_policy(obs, code_pins):
     selected, _, _, helpers, _ = _np_runtime(obs, code_pins)
     if selected['profile_id'] == MECHANICAL_PROFILE:
         return _mechanical_fixed_policy_v1(obs, code_pins, selected)
-    if selected['profile_id'] == OWNED_STDIO_PROFILE:
+    if selected['profile_id'] in OWNED_PROFILES:
         return _as_fixed_policy_v1(obs, code_pins, selected)
     require(isinstance(selected['episode_owner'], dict) and selected['episode_owner'].get('module_pin') is not None, 'NONPROTECTED_CANONICAL_EPISODE_OWNER_UNBOUND')
 
@@ -360,7 +360,7 @@ def _np_provider_guard(runtime):
     selected, custody, protocol, helpers, _ = runtime
     if selected['profile_id'] == MECHANICAL_PROFILE:
         return _fresh_canary_provider_guard_v1(runtime)
-    if selected['profile_id'] == OWNED_STDIO_PROFILE:
+    if selected['profile_id'] in OWNED_PROFILES:
         return _as_provider_guard_v1(runtime)
 
     @contextlib.contextmanager
@@ -394,7 +394,7 @@ def _np_provider_guard(runtime):
 def nonprotected_host_binding(obs, context, policy):
     runtime = _np_runtime(obs, policy['code_and_skill_pins'])
     selected = runtime[0]
-    if selected['profile_id'] == OWNED_STDIO_PROFILE:
+    if selected['profile_id'] in OWNED_PROFILES:
         return _as_host_binding_v1(obs, context, policy, runtime)
     require(nonprotected_fixed_policy(obs, policy['code_and_skill_pins']) == policy, 'NONPROTECTED_FIXED_P_CHANGED')
     with _np_provider_guard(runtime):
@@ -409,7 +409,7 @@ def nonprotected_host_binding(obs, context, policy):
 def nonprotected_public_binding(obs, context, policy, pins):
     runtime = _np_runtime(obs, policy['code_and_skill_pins'])
     selected, custody, _, _, _ = runtime
-    if selected['profile_id'] == OWNED_STDIO_PROFILE:
+    if selected['profile_id'] in OWNED_PROFILES:
         return _as_public_binding_v1(obs, context, policy, pins, runtime)
     require(context['profile_id'] in SOURCE_PROFILES and 0 < len(pins) <= 16, 'NONPROTECTED_PUBLIC_SCOPE')
     with _np_provider_guard(runtime):
@@ -917,7 +917,9 @@ FRESH_CANARY_BINARY_SHA256 = 'b8a11fedf24b2dfb59a70c9e52b030f9a508dcd49cd2dd0d41
 OWNED_STDIO_SELECTION_PIN = None
 MECHANICAL_PROFILE = 'codex-app-server-0.166.0-linux-prior-mechanical-v1'
 MECHANICAL_SELECTION_PIN = None
-SOURCE_PROFILES = (NONPROTECTED_PROFILE, OWNED_STDIO_PROFILE)
+WINDOW_PROFILE_V2 = 'codex-app-server-stable-owned-stdio-window-v2'
+OWNED_PROFILES = (OWNED_STDIO_PROFILE, WINDOW_PROFILE_V2)
+SOURCE_PROFILES = (NONPROTECTED_PROFILE, *OWNED_PROFILES)
 
 def selected_source_pin_v1():
     selected = [pin for pin in (NONPROTECTED_SELECTION_PIN, OWNED_STDIO_SELECTION_PIN, MECHANICAL_SELECTION_PIN) if pin is not None]
@@ -935,10 +937,28 @@ def validate_owned_stdio_selection_shape_v1(selected):
     required = {'schema', 'profile_id', 'root_thread_id', 'root_agent_path', 'root_source',
         'session_root', 'cwd', 'cli_version', 'native_version', 'native_executable', 'codex_home',
         'runtime_helpers', 'episode_owner', 'pending_owner', 'producer_capture_pin', 'capture_producer_pin', 'tool_evidence_contract'}
-    require(type(selected) is dict and set(selected) - {'c02_adjudication', 'rotation_input_owner', 'producer_dependencies'} == required and
-        selected['schema'] == 'implementaudit.codex-owned-stdio-provider-selection.v1' and
-        selected['profile_id'] == OWNED_STDIO_PROFILE and selected['cli_version'] == '0.153.4' and
-        selected['native_version'] == 'codex-cli 0.153.4' and selected['root_agent_path'] == '/root' and
+    require(type(selected) is dict, 'OWNED_STDIO_FIXED_SELECTION_SHAPE')
+    if selected.get('profile_id') == WINDOW_PROFILE_V2:
+        activation = selected.get('window_activation')
+        version = selected.get('cli_version')
+        require(set(selected) == required | {'window_activation','rotation_input_owner','producer_dependencies'}
+                and selected['schema'] == 'implementaudit.codex-owned-stdio-provider-selection.v2'
+                and type(version) is str and re.fullmatch(r'[0-9]+[.][0-9]+[.][0-9]+',version)
+                and selected['native_version'] == 'codex-cli ' + version
+                and type(activation) is dict and activation.get('thread_id') == selected['root_thread_id']
+                and type(activation.get('host')) is dict and activation['host'].get('name') == 'codex'
+                and activation['host'].get('version') == version
+                and type(selected['native_executable']) is dict
+                and type(activation['host'].get('binary_sha256')) is str
+                and re.fullmatch('[a-f0-9]{64}',activation['host']['binary_sha256'])
+                and activation['host']['binary_sha256'] == selected['native_executable'].get('sha256'),
+                'OWNED_STDIO_WINDOW_SELECTION_MISMATCH')
+    else:
+        require(set(selected) - {'c02_adjudication', 'rotation_input_owner', 'producer_dependencies'} == required
+                and selected['schema'] == 'implementaudit.codex-owned-stdio-provider-selection.v1'
+                and selected['profile_id'] == OWNED_STDIO_PROFILE and selected['cli_version'] == '0.153.4'
+                and selected['native_version'] == 'codex-cli 0.153.4', 'OWNED_STDIO_FIXED_SELECTION_SHAPE')
+    require(selected['root_agent_path'] == '/root' and
         selected['tool_evidence_contract'] == 'EXACT_ORIGINAL_CUSTOM_EXEC_AND_COLLABORATION_V1' and
         set(selected['runtime_helpers']) == {'bounded_native_reader.py', 'bounded_source_owner.py', 'bounded_file_custody.py'},
         'OWNED_STDIO_FIXED_SELECTION_SHAPE')
@@ -1077,8 +1097,8 @@ def _as_fixed_policy_v1(obs, code_pins, selected):
         return pin
     capture = _as_capture_v1(selected)
     descriptor = {'schema': 'implementaudit.compaction-fixed-acquisition-policy.v1',
-        'profile_id': OWNED_STDIO_PROFILE, 'custody_namespace': 'result-observations-v1', 'qualification_key': 'qualification/Q.json',
-        'provider_selection': {'profile_id': OWNED_STDIO_PROFILE, 'selection_pin': dict(OWNED_STDIO_SELECTION_PIN),
+        'profile_id': selected['profile_id'], 'custody_namespace': 'result-observations-v1', 'qualification_key': 'qualification/Q.json',
+        'provider_selection': {'profile_id': selected['profile_id'], 'selection_pin': dict(OWNED_STDIO_SELECTION_PIN),
             'native_version': selected['native_version'], 'native_executable': selected['native_executable'],
             'codex_home': selected['codex_home'], 'producer_capture_pin': selected['producer_capture_pin'],
             'capture_producer_pin': selected['capture_producer_pin'],
@@ -1123,7 +1143,7 @@ def _as_public_turn_v1(obs, context, role, pin):
 def _as_public_binding_v1(obs, context, policy, pins, runtime):
     import contextlib
     selected, custody, _, _, _ = runtime
-    require(context['profile_id'] == OWNED_STDIO_PROFILE and 0 < len(pins) <= 8, 'OWNED_STDIO_PUBLIC_SCOPE')
+    require(context['profile_id'] in OWNED_PROFILES and 0 < len(pins) <= 8, 'OWNED_STDIO_PUBLIC_SCOPE')
     with _np_provider_guard(runtime):
         episode = _np_episode(runtime)
         require(episode['opening_digest'] == context['canonical_episode_binding']['opening_digest'], 'OWNED_STDIO_PUBLIC_OPEN_CHANGED')
@@ -1174,6 +1194,7 @@ class OwnedStdioQuiescenceV1:
         self._pending, self._seen_ids = {}, set()
         self._turns, self._items, self._completed = set(), {}, set()
         self._mcp, self._remote_seen = {}, False
+        self._initial_routing_seen = self._routing_open = False
         self._lifecycle = False
         self._lifecycle_validator = None
         self._compaction_expected = 0
@@ -1245,6 +1266,7 @@ class OwnedStdioQuiescenceV1:
                 self._compaction_expected = 1
             if method in {'turn/start', 'thread/read', 'thread/compact/start'} and (self._thread is None or params.get('threadId') != self._thread):
                 self._deny('FOREIGN_REQUEST_SCOPE')
+            self._routing_open = method == 'thread/start'
             self._seen_ids.add(identity_key)
             self._pending[identity_key] = method
 
@@ -1313,6 +1335,16 @@ class OwnedStdioQuiescenceV1:
                  all(type(p[k]) is str and p[k] for k in ('installationId','serverName')))
             self._remote_seen = True
             return
+        if method == 'account/updated':
+            # Same-owner initial routing only. Never allow account changes during work.
+            need(type(self) is OwnedStdioQuiescenceV1 and self._notified
+                 and self._routing_open and not self._initial_routing_seen and not self._turns
+                 and not self._items and not self._last_completed and not self._lifecycle
+                 and set(p) == {'authMode','planType','reason'}
+                 and p['reason'] == 'workspaceRoutingReady' and p['authMode'] == 'chatgpt'
+                 and type(p['planType']) is str and re.fullmatch('[a-z][a-z0-9_]{0,63}', p['planType']))
+            self._initial_routing_seen = True
+            return
         if method == 'account/rateLimits/updated':
             need(set(p) == {'rateLimits'} and type(p['rateLimits']) is dict and set(p['rateLimits']) <=
                  {'credits','individualLimit','limitId','limitName','planType','primary','secondary','rateLimitReachedType','spendControlReached'})
@@ -1327,7 +1359,8 @@ class OwnedStdioQuiescenceV1:
             return
         need(self._thread is not None and p.get('threadId') == self._thread, 'FOREIGN_OR_UNKNOWN_NATIVE_SCOPE')
         if method == 'mcpServer/startupStatus/updated':
-            need({'threadId','name','status'} <= set(p) <= {'threadId','name','status','error','failureReason'} and
+            need({'threadId','name','status'} <= set(p) <= {'threadId','name','status','error','failureReason','environmentId'} and
+                 p.get('environmentId') is None and
                  type(p['name']) is str and p['name'] and p.get('error') is None and p.get('failureReason') is None)
             name, status = p['name'], p['status']
             need(status == 'starting' and name not in self._mcp or status == 'ready' and self._mcp.get(name) == 'starting',
@@ -1882,7 +1915,7 @@ def rotation_input_owner_selection_v1():
     require(type(owner) is dict and set(owner) == fields
             and all(type(value) is str and value for value in owner.values()),
             'ROTATION_INPUT_PRIVATE_OWNER_SHAPE')
-    return dict(owner, source_owner='codex-owned-stdio-canonical-episode-public-source-v1',
+    return dict(owner, source_owner=('codex-owned-stdio-window-v2' if selected['profile_id'] == WINDOW_PROFILE_V2 else 'codex-owned-stdio-canonical-episode-public-source-v1'),
                 provider_selection_sha256=OWNED_STDIO_SELECTION_PIN['sha256'],
                 producer_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest())
 
@@ -1915,6 +1948,7 @@ def _prepared_rotation_producer_v1(runtime, producer, owner, preparation):
 
 def arm_prepared_rotation_input_v1(runtime, producer, owner, preparation, binding):
     loop = _prepared_rotation_producer_v1(runtime, producer, owner, preparation)
+    require(runtime[0]['profile_id'] != WINDOW_PROFILE_V2, 'WINDOW_NEXT_TURN_REQUIRED')
     request = preparation.request
     require(type(binding) is dict and binding.get('thread_id') == runtime[0]['root_thread_id']
             and all(binding.get(key) == request[key] for key in ('subject', 'source_bytes', 'source_tokens')),
@@ -1925,10 +1959,37 @@ def arm_prepared_rotation_input_v1(runtime, producer, owner, preparation, bindin
     return state
 
 
-def arm_next_prepared_rotation_input_v1(runtime, producer, owner, preparation, params, nomination):
+def window_payload_v2(native, state, grant):
+    """Read under the existing reservation lock. No owner selection or grant issuance."""
+    require(type(state) is native.WindowStateV2, 'WRONG_WINDOW_STATE')
+    if type(grant) is not dict or not {'not_before_unix_ms','expires_at_unix_ms'} <= set(grant):
+        raise native.NativeInputError('INVALID_WINDOW_GRANT_INTERVAL')
+    with state._signal_lock:
+        b = state._binding
+        state._verify(b['subject'], b['source_bytes'], b['source_tokens'])
+        observation = native._RotationInputLease(state).observation
+        native.recheck_window_v2(state, observation, grant['not_before_unix_ms'], grant['expires_at_unix_ms'])
+    import copy
+    payload = {k:v for k,v in observation.items() if k not in state._binding}
+    payload['binding'] = copy.deepcopy(state._binding)
+    payload['observed_monotonic_ns'] = payload.pop('first_mono_ns')
+    return payload
+
+
+def arm_next_prepared_rotation_input_v1(runtime, producer, owner, preparation, params, nomination=None):
     """Arm observation only. The separately authorized sender owns the actual request."""
     loop = _prepared_rotation_producer_v1(runtime, producer, owner, preparation)
     request = preparation.request
+    if runtime[0]['profile_id'] == WINDOW_PROFILE_V2:
+        require(nomination is None, 'WINDOW_CALLER_NOMINATION_FORBIDDEN')
+        with preparation._lock:
+            try:
+                episode = _np_episode(runtime)
+                nomination = owner._issue_prepared_window_v2(preparation, episode['binding_digest'])
+                require(episode == _np_episode(runtime), 'WINDOW_EPISODE_CHANGED_DURING_ISSUANCE')
+            except BaseException:
+                preparation.cancel_now()
+                raise
     require(type(nomination) is dict and 'turn_id' not in nomination
             and nomination.get('thread_id') == runtime[0]['root_thread_id']
             and all(nomination.get(key) == request[key] for key in ('subject', 'source_bytes', 'source_tokens')),
@@ -1936,13 +1997,26 @@ def arm_next_prepared_rotation_input_v1(runtime, producer, owner, preparation, p
     native = owner.projection_helper().native_inputs_module_v1()
     # Validate the other binding fields before a send. Only the reader can
     # construct an observation with the actual turn ID.
-    native._validate_binding(dict(nomination, turn_id='pending-validation-only'))
-    loop.arm_next_rotation_observation_v1(params, nomination, native.NativeInputState)
+    candidate = dict(nomination, turn_id='pending-validation-only')
+    if runtime[0]['profile_id'] == WINDOW_PROFILE_V2:
+        activation = owner._held_window_activation_v2(preparation.context, preparation.selected)
+        owner._match_window_activation_v2(native, candidate, activation)
+        require(params.get('model') == candidate['host']['model'], 'WINDOW_EXPLICIT_MODEL_REQUIRED')
+        with loop._state_lock, loop.ledger._lock:
+            loop.verify_selected_window_v2(params, candidate, runtime[0]['root_source'], owner.canonical)
+            return loop.arm_next_rotation_observation_v1(params, nomination, native.WindowStateV2)
+    else:
+        native._validate_binding(candidate)
+        state_type = native.NativeInputState
+    loop.arm_next_rotation_observation_v1(params, nomination, state_type)
 
 
 @_c02_contextlib.contextmanager
-def publish_prepared_rotation_input_v1(runtime, producer, owner, preparation, state, grant):
+def publish_prepared_rotation_input_v1(runtime, producer, owner, preparation, state, grant=None):
     loop = _prepared_rotation_producer_v1(runtime, producer, owner, preparation)
+    if runtime[0]['profile_id'] == WINDOW_PROFILE_V2:
+        require(grant is None and preparation._window_issued is not None, 'WINDOW_CALLER_GRANT_FORBIDDEN')
+        grant = owner.decode_json(preparation._window_issued)
     fence = loop.rotation_observation_fence_v1(state)
     reservation = OwnedStdioRotationReservationV1(runtime, state, producer.process,
                                                    owner, preparation.context, grant)
@@ -1964,7 +2038,7 @@ class OwnedStdioRotationReservationV1:
         import subprocess
         import threading
         selected = runtime[0]
-        require(OWNED_STDIO_SELECTION_PIN is not None and selected['profile_id'] == OWNED_STDIO_PROFILE,
+        require(OWNED_STDIO_SELECTION_PIN is not None and selected['profile_id'] in OWNED_PROFILES,
                 'ROTATION_SOURCE_PROFILE_NOT_ADMITTED')
         require(type(native_process) is subprocess.Popen and native_process.poll() is None
                 and native_process.stdin is not None and native_process.stdout is not None,
@@ -1980,7 +2054,14 @@ class OwnedStdioRotationReservationV1:
                 and policy['producer_sha256'] == hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
                 'ROTATION_SOURCE_CODE_PROFILE_OR_ISSUER_EPISODE_DIFFERS')
         native = claim_owner.projection_helper().native_inputs_module_v1()
-        require(type(native_state) is native.NativeInputState, 'ROTATION_NATIVE_STATE_SOURCE_DIFFERS')
+        r2 = selected['profile_id'] == WINDOW_PROFILE_V2
+        require(type(native_state) is (native.WindowStateV2 if r2 else native.NativeInputState),
+                'ROTATION_NATIVE_STATE_SOURCE_DIFFERS')
+        if r2:
+            claim_owner._match_window_activation_v2(native, native_state._binding,
+                claim_owner._held_window_activation_v2(claim_context, policy))
+            require(claim_owner._native_preparation_producer_v1(claim_context) is not None,
+                    'WINDOW_PREPARATION_REQUIRED')
         reservation_id, signal = claim_owner.native_rotation_parts_v1(claim_context,native_state,grant)
         try:
             with native_state._signal_lock:
@@ -1996,6 +2077,8 @@ class OwnedStdioRotationReservationV1:
                     'host_process': claim_owner.native_process_identity_v1(native_process.pid),
                     'cancellation': signal.descriptor, 'episode_binding_sha256': episode['binding_digest'],
                     **{key: policy[key] for key in ('source_owner', 'source_contract_sha256', 'provider_selection_sha256')}}
+                if r2:
+                    snapshot.update(window_payload_v2(native, native_state, grant))
             snapshot = claim_owner.bind_native_preparation_v1(claim_context,snapshot)
             claim_owner._validate_native_revision_v1(claim_context, snapshot, grant, native)
         except BaseException:

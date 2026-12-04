@@ -360,8 +360,8 @@ import types
 
 argument_path = sys.argv[1]
 path = Path(os.path.abspath(argument_path))
-expected_bytes = 292295
-expected_sha256 = "71e4655f3cf3dc9485c737f6a4ddc120b3596c10bb49b91e957b064b6d2d451c"
+expected_bytes = 315316
+expected_sha256 = "fdc578a8cf4df6e44d84d46c966c1324e7f0a134957b5dd173013b679ec95f31"
 nodes = []
 descriptor = None
 def identity(info):
@@ -464,13 +464,14 @@ case "${1:-}" in
       --activate-controller) initialization_operation=initialization-activate ;;
     esac
     rotation_io "$initialization_operation" "$controller" "$@"; exit $? ;;
-  --rotate-canonical-state|--recover-canonical-state|--read-current-state|--read-canonical-state|--resolve-canonical-generation|--resolve-retained-continuity-predecessor|--resolve-resume-generation|--read-resume-state|--prepare-c02-correction|--append-c02-correction|--apply-c02-correction)
+  --rotate-canonical-state|--recover-canonical-state|--read-current-state|--read-canonical-state|--read-pre-pointer-guards|--resolve-canonical-generation|--resolve-retained-continuity-predecessor|--resolve-resume-generation|--read-resume-state|--prepare-c02-correction|--append-c02-correction|--apply-c02-correction)
     rotation_operation="$1"; controller="${2:-}"; shift 2
     case "$rotation_operation" in
       --rotate-canonical-state) rotation_operation=rotate ;;
       --recover-canonical-state) rotation_operation=recover ;;
       --read-current-state) rotation_operation=read ;;
       --read-canonical-state) rotation_operation=read-role ;;
+      --read-pre-pointer-guards) rotation_operation=pre-pointer-guards ;;
       --resolve-canonical-generation) rotation_operation=resolve ;;
       --resolve-retained-continuity-predecessor) rotation_operation=resolve-retained-predecessor ;;
       --resolve-resume-generation) rotation_operation=resolve-resume ;;

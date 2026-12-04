@@ -51,7 +51,7 @@ class PreparationControls(unittest.TestCase):
             rollout.touch()
             source = mock.Mock(__file__=str(OR_SOURCE_TEMPLATE))
             producer = source.own_live_stdio_process_v1.return_value
-            binary = {'path': str(root / 'inert.exe'), 'bytes': driver.CLI_BYTES, 'sha256': driver.CLI_SHA256}
+            binary = {'path': str(root / 'inert.exe'), 'bytes': 123, 'sha256': '3' * 64}
             producer.process_identity = {'image': binary['path']}
             facts = {'source_path': str(rollout), 'thread_id': thread}
             producer.loop.call.return_value = {'thread': {'id': thread}}
@@ -69,14 +69,23 @@ class PreparationControls(unittest.TestCase):
                      'initialize': {'clientInfo': {'name': 'inert'}}, 'thread_start': {'cwd': str(root / 'repo')},
                      'expires_at_ms': time.time_ns() // 1_000_000 + 10000, 'maximum_seconds': 9}
             claim.decode_json.return_value = grant
+            claim.canonical.return_value = b'fixture'
             claim.PinnedFile.return_value.__enter__ = mock.Mock(return_value=mock.Mock())
             claim.PinnedFile.return_value.__exit__ = mock.Mock(return_value=False)
             claim.PinnedFile.return_value.__enter__.return_value.read.return_value = Path(driver.__file__).read_bytes()
             with mock.patch.object(driver, 'OR_STAGE_A_GRANT_PIN', {'fixture': True}), \
                     mock.patch.object(driver, '_runner_template', return_value=grant['runner_template']), \
                     mock.patch.object(driver, '_held_pin', return_value=(mock.Mock(), b'inert')), \
+                    mock.patch.object(driver, '_current_release', return_value={}) as latest, \
                     mock.patch.object(driver, '_validate_scope'), \
                     mock.patch.object(driver.subprocess, 'Popen') as start:
+                latest.side_effect = ValueError('OR_STAGE_A_CLI_IDENTITY')
+                with self.assertRaisesRegex(ValueError, 'OR_STAGE_A_CLI_IDENTITY'):
+                    with driver.open_owned_or_stage_a_v1(claim, source, {'repo': root / 'repo'}, emit=mock.Mock()):
+                        self.fail('stale image launched')
+                start.assert_not_called()
+                self.assertFalse((profile / '.or-stage-a-start-fixture').exists())
+                latest.side_effect = None
                 with driver.open_owned_or_stage_a_v1(claim, source, {'repo': root / 'repo'}, emit=mock.Mock()) as live:
                     self.assertEqual(live, (producer, facts))
                     self.assertIs(source.own_live_stdio_process_v1.call_args.args[0], start.return_value)
@@ -88,7 +97,7 @@ class PreparationControls(unittest.TestCase):
                     producer.loop.close.assert_not_called()
                 producer.loop.close.assert_called_once()
                 producer.finish.assert_called_once_with()
-                with self.assertRaises(FileExistsError):
+                with self.assertRaisesRegex(ValueError, 'OR_STAGE_A_ALREADY_ATTEMPTED'):
                     with driver.open_owned_or_stage_a_v1(claim, source, {'repo': root / 'repo'}, emit=mock.Mock()):
                         self.fail('Stage A reused the spent operation marker')
                 start.assert_called_once()
@@ -110,6 +119,20 @@ class PreparationControls(unittest.TestCase):
         fixture.stack = self.enterContext(contextlib.ExitStack())
         fixture.prepare_fixture(OR_SOURCE_TEMPLATE.read_bytes(), selected_source=OR_SOURCE_TEMPLATE)
         fixture.producer.source_owner = fixture.source
+        # The prospective template is R2. A historical selection must not admit it.
+        selected = fixture.claim._native_selection_v1(fixture.context)
+        with mock.patch.object(fixture.source, 'OWNED_STDIO_SELECTION_PIN', {'fixture': True}), \
+                mock.patch.object(fixture.source, '_np_selection', return_value=fixture.runtime[0]):
+            with self.assertRaisesRegex(fixture.claim.RotationError, 'differs from its selected dependency closure'):
+                fixture.source.prepare_owned_rotation_observation_v1(
+                    fixture.runtime, fixture.producer, fixture.claim, fixture.context)
+        selected['source_owner'] = 'codex-owned-stdio-canonical-episode-public-source-v1'
+        with mock.patch.object(fixture.source, 'OWNED_STDIO_SELECTION_PIN', {'fixture': True}), \
+                mock.patch.object(fixture.source, '_np_selection', return_value=fixture.runtime[0]):
+            with self.assertRaisesRegex(fixture.claim.RotationError, 'differs from its selected dependency closure'):
+                fixture.source.prepare_owned_rotation_observation_v1(
+                    fixture.runtime, fixture.producer, fixture.claim, fixture.context)
+        selected['source_owner'] = 'codex-owned-stdio-window-v2'
         with mock.patch.object(fixture.source, 'OWNED_STDIO_SELECTION_PIN', {'fixture': True}), \
                 mock.patch.object(fixture.source, '_np_selection', return_value=fixture.runtime[0]):
             with self.assertRaisesRegex(fixture.claim.RotationError, 'requires the existing live owned host'):
@@ -124,7 +147,7 @@ class PreparationControls(unittest.TestCase):
         helper = mock.Mock()
         helper.load_live_claim_v1.return_value = owner
         evidence = binding()
-        runtime = ({'root_thread_id': evidence['thread_id']},)
+        runtime = ({'root_thread_id': evidence['thread_id'], 'profile_id': source.OWNED_STDIO_PROFILE},)
         pins = dict.fromkeys(('helper', 'runner', 'loop', 'claim'))
         pins['source_owner'] = {'path': str(OR_SOURCE_TEMPLATE)}
         process = object()
@@ -582,6 +605,8 @@ class PortableFactoryLoaderControls(unittest.TestCase):
             'compaction-source-owner-codex-app.py':_preparation_fixture_pin(producer_path),
             'owned_stdio_loop.py':runner_pin}
         provider={'producer_dependencies':dependencies,'capture_producer_pin':runner_pin}
+        if selected_source == OR_SOURCE_TEMPLATE:
+            provider['profile_id'] = self.source.WINDOW_PROFILE_V2
         provider_path=self.root/'provider.json';provider_path.write_bytes(self.claim.canonical(provider))
         selected={'producer_sha256':_preparation_fixture_pin(self.source_path)['sha256']}
         self.context={'repo':self.root}

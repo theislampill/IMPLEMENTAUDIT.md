@@ -477,8 +477,9 @@ SOURCE_MEMORY_RESERVE_FACTOR = 12
 SOURCE_EXCLUSIONS = {'.git', 'state-generations', 'state-archives', 'quarantine'}
 TOKENIZER_SHA256 = '223921b76ee99bde995b7ff738513eef100fb51d18c93597a113bcffe865b2a7'
 TOKENIZER_OID = 'f1f50811175d9446bcd26399db7108ef2969ad94'
-NATIVE_INPUT_MODULE_SHA256 = '33c9ae520aa7c9695a03a6849e8eb8a919449f2c6af36ac0bf757eb901ba91e3'
-NATIVE_INPUT_MODULE_BYTES = 27931
+NATIVE_INPUT_MODULE_SHA256 = '949aa1de721fb6e151aa490692682a903a22385761716c47155729a07ae29be5'
+_PRE_R2_INPUT_SHA256 = '33c9ae520aa7c9695a03a6849e8eb8a919449f2c6af36ac0bf757eb901ba91e3'
+NATIVE_INPUT_MODULE_BYTES = 66829
 
 # The optional dependency runs in an isolated subprocess. It receives exact
 # pinned encoding bytes over stdin, never a URL, import path or executable from
@@ -567,8 +568,20 @@ def fresh_canary_or_calibration_contract_v1() -> dict:
     return contract
 
 
+def window_calibration_r2():
+    # Versioned accounting. Physical host selection belongs to the authenticated issuer.
+    contract = _windows_or_calibration_v1(NATIVE_INPUT_MODULE_SHA256)
+    del contract['configured_usable_context_tokens'], contract['native_input_host']
+    contract.update(schema='implementaudit.rotation-calibration-admission.v2',
+                    calibration_host={'codex':'latest-stable','claude':'protected-profile'},
+                    admission_route='EXACT_BYTES_OR_TOKENS_OR_NATIVE_REMAINING_WINDOW',
+                    native_input_policy_id='R2-NATIVE-REMAINING-WINDOW',
+                    context_health_semantics='NATIVE_REMAINING_WINDOW_EXACT_AT_CUTOFF_R2')
+    return contract
+
+
 def _live_or_calibrations_v1():
-    return (full_or_calibration_contract_v1(), fresh_canary_or_calibration_contract_v1())
+    return (full_or_calibration_contract_v1(), fresh_canary_or_calibration_contract_v1(), window_calibration_r2())
 
 
 _RETAINED_WINDOW_INPUT_SHA256 = 'dc95d31e4a1fabb922013fe4b1da051ba5ec6194f12a5ca0eb02a6eef1637d76'
@@ -576,10 +589,11 @@ _RETAINED_WINDOW_INPUT_SHA256 = 'dc95d31e4a1fabb922013fe4b1da051ba5ec6194f12a5ca
 
 def _historical_or_calibrations_v1():
     """Exact old interpretation only; neither producer admission nor live freshness."""
-    live = _live_or_calibrations_v1()
+    live = (full_or_calibration_contract_v1(), fresh_canary_or_calibration_contract_v1())
     retained = tuple(dict(row, native_input_module_sha256=_RETAINED_WINDOW_INPUT_SHA256) for row in live)
     return (
-        *live, *retained,
+        *live, *retained, window_calibration_r2(),
+        *(dict(row, native_input_module_sha256=_PRE_R2_INPUT_SHA256) for row in live),
         _windows_or_calibration_v1('96aefca5859a974ebbccfd9a6d8bac80b472017366ba45aee07d4c0f36099489'),
         _windows_or_calibration_v1('dd730efccd2bbfbec092316b59d93cbcd18ba20ad0e7479626727b2d1bc38d70'),
         _windows_or_calibration_v1('63bc2f32dd829d7b6185262653431c82ce05fbbcbf7a7fc5c120f53ea4d685d4'),
@@ -628,6 +642,35 @@ def _verify_live_native_lease(lease, predecessor: dict, source_bytes: int, sourc
     return observation
 
 
+def _frozen_claude_binding(native, observation, prepared_ms):
+    """Recompute historical accounting only. Authenticity belongs to the enclosing receipt."""
+    o = observation
+    extra = {'claude_projection', 'claude_interval', 'cutoff_revision', 'context_health_bp',
+             'health_semantics', 'authority_ceiling'}
+    binding = {k:v for k,v in o.items() if k not in extra}
+    native.validate_window_shape_v2(binding)
+    interval = o.get('claude_interval')
+    fields = {'first_wall_ms', 'first_mono_ns', 'first_revision',
+              'reply_wall_ms', 'reply_mono_ns', 'reply_revision'}
+    if (not extra <= o.keys() or type(interval) is not dict or set(interval) != fields
+            or any(type(v) is not int or v < 0 for v in interval.values())
+            or type(prepared_ms) is not int or type(o['cutoff_revision']) is not int
+            or type(o['context_health_bp']) is not int
+            or o['health_semantics'] != native.WINDOW_SEMANTICS_V2
+            or o['authority_ceiling'] != 'INPUT_ONLY_NO_CURRENTNESS_OR_PUBLICATION_AUTHORITY'):
+        raise RotationError('invalid Claude receipt fields')
+    maximum = binding['budget_policy']['maximum_age_ms']
+    if (not 0 < interval['first_revision'] < interval['reply_revision'] == o['cutoff_revision']
+            or not interval['first_wall_ms'] <= interval['reply_wall_ms'] <= prepared_ms
+            or prepared_ms - interval['first_wall_ms'] > maximum
+            or not 0 <= interval['reply_mono_ns'] - interval['first_mono_ns'] <= maximum * 1000000):
+        raise RotationError('invalid Claude receipt cutoff')
+    _, _, bp = native.read_claude_window_v2(o['claude_projection'], binding)
+    if bp != o['context_health_bp']:
+        raise RotationError('Claude receipt accounting differs')
+    return binding
+
+
 def _check_native_input_record(record: dict, predecessor: dict, source_bytes: int,
                                source_tokens: int, calibration: dict) -> None:
     """Verify frozen semantics/population, never reauthenticate archival authority.
@@ -635,6 +678,29 @@ def _check_native_input_record(record: dict, predecessor: dict, source_bytes: in
     Freshness is checked against the recorded preparation time, not today's time.
     Only _verify_live_native_lease can establish a live selected-owner input.
     """
+    if calibration == window_calibration_r2():
+        native = native_inputs_module_v1()
+        if (type(record) is not dict or set(record) != {'schema','authority_ceiling','observation','prepared_at_unix_ms'}
+                or record['schema'] != 'implementaudit.rotation-native-input.v3'
+                or record['authority_ceiling'] != 'HISTORICAL_INPUT_NOT_REAUTHENTICATED'
+                or type(record['observation']) is not dict):
+            raise RotationError('invalid R2 frozen input')
+        o = record['observation']
+        derived = {'exact_usage','reported_window','cutoff_revision','context_health_bp',
+                   'health_semantics','authority_ceiling','terminal_receipt','first_mono_ns'}
+        binding = {k:v for k,v in o.items() if k not in derived}
+        try:
+            if o.get('channel') == 'protected-stream-json':
+                binding = _frozen_claude_binding(native, o, record['prepared_at_unix_ms'])
+            else:
+                native.verify_frozen_codex_window_v2(o,binding,record['prepared_at_unix_ms'])
+        except native.NativeInputError as exc:
+            raise RotationError('invalid R2 frozen observation') from exc
+        if (binding['subject'] != _native_subject(predecessor)
+                or binding['source_bytes'] != source_bytes or binding['source_tokens'] != source_tokens
+                or binding['tokenizer'] != dict(calibration['tokenizer'],encoding_sha256=TOKENIZER_SHA256)):
+            raise RotationError('foreign R2 predecessor, measurement or tokenizer')
+        return
     if (calibration not in _historical_or_calibrations_v1() or type(record) is not dict
             or set(record) != {'schema', 'observation', 'prepared_at_unix_ms', 'authority_ceiling'}
             or record['schema'] not in {'implementaudit.rotation-native-input.v1','implementaudit.rotation-native-input.v2'}
@@ -642,7 +708,7 @@ def _check_native_input_record(record: dict, predecessor: dict, source_bytes: in
         raise RotationError('unknown frozen native input schema or policy')
     # Archive format follows the exact producer, independently of live admission.
     # R3's retained 96aef producer already emitted v2 with reported_window.
-    v2_producers = {NATIVE_INPUT_MODULE_SHA256, _RETAINED_WINDOW_INPUT_SHA256,
+    v2_producers = {_PRE_R2_INPUT_SHA256, NATIVE_INPUT_MODULE_SHA256, _RETAINED_WINDOW_INPUT_SHA256,
                     '96aefca5859a974ebbccfd9a6d8bac80b472017366ba45aee07d4c0f36099489'}
     expected_schema = ('implementaudit.rotation-native-input.v2'
                        if calibration['native_input_module_sha256'] in v2_producers
@@ -697,7 +763,9 @@ def _check_native_input_record(record: dict, predecessor: dict, source_bytes: in
 def _freeze_native_input(lease, predecessor: dict, source_bytes: int,
                          source_tokens: int, calibration: dict) -> dict:
     import time
-    record = {'schema': 'implementaudit.rotation-native-input.v2',
+    schema = ('implementaudit.rotation-native-input.v3' if calibration == window_calibration_r2()
+              else 'implementaudit.rotation-native-input.v2')
+    record = {'schema': schema,
               'observation': _verify_live_native_lease(lease, predecessor, source_bytes, source_tokens),
               'prepared_at_unix_ms': time.time_ns() // 1000000,
               'authority_ceiling': 'HISTORICAL_INPUT_NOT_REAUTHENTICATED'}
@@ -1060,12 +1128,24 @@ def _store_blob(repo: Path, raw: bytes) -> str:
     return oid
 
 
-def _anchor_object(repo: Path, controller: str, raw: bytes) -> str:
-    oid = _store_blob(repo, raw)
+def _checked_archive_write(recheck, operation):
+    if recheck is None:
+        return operation()
+    recheck()
+    try:
+        result = operation()
+        recheck()
+        return result
+    except Exception as exc:
+        raise RotationError('archive effect uncertain, reconcile objects and refs before retry') from exc
+
+
+def _anchor_object(repo: Path, controller: str, raw: bytes, *, recheck=None) -> str:
+    oid = _checked_archive_write(recheck, lambda: _store_blob(repo, raw))
     ref = f'{ARCHIVE_PREFIX}/{controller}/objects/{oid}'
     old = _ref(repo, ref, absent=True)
     if old is None:
-        git(repo, 'update-ref', ref, oid, ZERO_OID)
+        _checked_archive_write(recheck, lambda: git(repo, 'update-ref', ref, oid, ZERO_OID))
     elif old != oid:
         raise RotationError('retained object anchor drifted')
     if _ref(repo, ref) != oid or _blob(repo, oid) != raw:
@@ -1237,11 +1317,11 @@ def _derive(preimage: dict, transition: dict | None, pointers: list,
     return result
 
 
-def _archive_entries(repo: Path, controller: str, records: list[tuple[dict, bytes]]) -> list:
+def _archive_entries(repo: Path, controller: str, records: list[tuple[dict, bytes]], *, recheck=None) -> list:
     entries = []
     for metadata, raw in records:
         item = dict(metadata)
-        item['blob_oid'] = _anchor_object(repo, controller, raw)
+        item['blob_oid'] = _anchor_object(repo, controller, raw, recheck=recheck)
         if item['sha256'] != sha256(raw) or item['byte_length'] != len(raw):
             raise RotationError('archive input identity drift')
         entries.append(item)
@@ -1751,7 +1831,11 @@ def _prepare_canonical_draft(repo: Path, run_root: Path, controller: str,
     records.extend((entry, artifacts[entry['artifact_id']]) for entry in artifact_entries)
     if full_or and _verify_live_native_lease(native_observation, predecessor, live_bytes, source_tokens) != native_input['observation']:
         raise RotationError('native input changed before archive preparation')
-    if tokens_selected and _anchor_object(repo, controller, tokenizer_bytes) != TOKENIZER_OID:
+    def recheck_archive():
+        if _verify_live_native_lease(native_observation, predecessor, live_bytes, source_tokens) != native_input['observation']:
+            raise RotationError('native observation changed before archive write')
+    check_write = recheck_archive if full_or and calibration == window_calibration_r2() else None
+    if tokens_selected and _anchor_object(repo, controller, tokenizer_bytes, recheck=check_write) != TOKENIZER_OID:
         raise RotationError('tokenizer retention identity mismatch')
     bound_predecessor = dict(predecessor)
     for role in ('state', 'roadmap'):
@@ -1760,7 +1844,7 @@ def _prepare_canonical_draft(repo: Path, run_root: Path, controller: str,
         'schema': ARCHIVE_SCHEMA, 'controller': controller,
         'claim_id': predecessor['claim_id'], 'run_root_identity': predecessor['run_root_identity'],
         'preparation_generation_id': generation, 'predecessor': bound_predecessor,
-        'entries': _archive_entries(repo, controller, records),
+        'entries': _archive_entries(repo, controller, records, recheck=check_write),
         'projection_schema': PROJECTION_SCHEMA, 'owner_map_schema': owner['schema'],
         'discovery': 'EXCLUDED_FROM_CURRENT_AND_RECURSIVE_POPULATIONS',
         'retention': 'NO_DELETE_WITHOUT_ACCEPTED_RETENTION_SUCCESSOR',
@@ -1774,8 +1858,8 @@ def _prepare_canonical_draft(repo: Path, run_root: Path, controller: str,
         manifest['correction_record_oid'] = correction_record_oid
         _correction_guard(repo, controller, manifest)
     archive_raw = canonical_bytes(manifest)
-    archive_oid = _store_blob(repo, archive_raw)
-    git(repo, 'update-ref', archive_ref, archive_oid, ZERO_OID)
+    archive_oid = _checked_archive_write(check_write, lambda: _store_blob(repo, archive_raw))
+    _checked_archive_write(check_write, lambda: git(repo, 'update-ref', archive_ref, archive_oid, ZERO_OID))
     verify_canonical_archive(repo, controller, archive_ref, sha256(archive_raw))
     pointers = _pointers(preimage, archive_ref, archive_oid, sha256(archive_raw), generation)
     draft = _derive(preimage, None, pointers)

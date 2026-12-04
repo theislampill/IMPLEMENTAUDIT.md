@@ -12,14 +12,50 @@ import time
 
 
 OR_STAGE_A_GRANT_PIN = None
-CLI_BYTES = 295408944
-CLI_SHA256 = '444a3f0008050605cae73cd9b7a2dcac61294062dfaab56dd20430fd6498518b'
 MAX_STAGE_A_SECONDS = 600
 
 
 def require(condition, reason):
     if not condition:
         raise ValueError(reason)
+
+
+def _release_read(host, path, end):
+    import http.client
+    import json
+    def unique(pairs):
+        result = dict(pairs)
+        require(len(result) == len(pairs), 'OR_STAGE_A_DUPLICATE_RELEASE_FIELD')
+        return result
+    remaining = end - time.monotonic()
+    require(remaining > 0, 'OR_STAGE_A_DEADLINE')
+    connection = http.client.HTTPSConnection(host, timeout=min(remaining, 10))
+    try:
+        connection.request('GET', path, headers={'User-Agent': 'DG18-stable-readback',
+                                                 'Cache-Control': 'no-cache'})
+        response = connection.getresponse()
+        require(response.status == 200, 'OR_STAGE_A_RELEASE_UNAVAILABLE')
+        raw = response.read(2097153)
+        require(0 < len(raw) <= 2097152 and time.monotonic() < end, 'OR_STAGE_A_RELEASE_BOUND')
+        return json.loads(raw.decode('utf-8'), object_pairs_hook=unique), hashlib.sha256(raw).hexdigest()
+    finally:
+        connection.close()
+
+
+def _current_release(binary, end):
+    npm, npm_sha = _release_read('registry.npmjs.org', '/@openai%2fcodex/latest', end)
+    gh, gh_sha = _release_read('api.github.com', '/repos/openai/codex/releases/latest', end)
+    version = npm.get('version')
+    require(npm.get('name') == '@openai/codex' and type(version) is str
+            and re.fullmatch(r'[0-9]+[.][0-9]+[.][0-9]+', version)
+            and gh.get('draft') is False and gh.get('prerelease') is False
+            and gh.get('tag_name') == 'rust-v' + version
+            and type(gh.get('assets')) is list, 'OR_STAGE_A_STABLE_DISAGREEMENT')
+    assets = [a for a in gh['assets'] if a['name'] == 'codex-x86_64-pc-windows-msvc.exe']
+    require(len(assets) == 1 and assets[0]['digest'] == 'sha256:' + binary['sha256']
+            and assets[0]['size'] == binary['bytes'], 'OR_STAGE_A_CLI_IDENTITY')
+    return dict(stable=version, image_sha256=binary['sha256'], npm_sha256=npm_sha,
+                github_sha256=gh_sha, observed_ns=time.time_ns())
 
 
 def _descriptor(raw):
@@ -57,7 +93,7 @@ def _validate_scope(owner, context, grant):
               'expected_old', 'receipt_token', 'binary', 'profile', 'profile_config',
               'producer_pins', 'initialize', 'thread_start', 'expires_at_ms', 'maximum_seconds'}
     require(type(grant) is dict and set(grant) == fields
-            and grant['schema'] == 'implementaudit.or-owned-stdio-stage-a.v1'
+            and grant['schema'] == 'implementaudit.or-owned-stdio-stage-a.v2'
             and grant['effect'] == 'ONE_OR_STARTUP_WITHOUT_MODEL_OR_ROTATION'
             and type(grant['operation']) is str and re.fullmatch('[A-Za-z0-9-]{1,80}', grant['operation'])
             and all(type(grant[key]) is str and grant[key] for key in ('owner_decision_locator', 'operator'))
@@ -98,8 +134,6 @@ def open_owned_or_stage_a_v1(owner, source, context, *, emit):
         require(remaining > 0, 'OR_STAGE_A_EXPIRED')
         end = time.monotonic() + min(remaining, grant['maximum_seconds'])
         binary = grant['binary']
-        require(binary.get('bytes') == CLI_BYTES and binary.get('sha256') == CLI_SHA256,
-                'OR_STAGE_A_CLI_IDENTITY')
         image_handle, _ = _held_pin(owner, stack, binary, 512 * 1024 * 1024, image=True)
         profile = Path(grant['profile'])
         require(profile.is_absolute() and profile.resolve(strict=True) == profile and profile.is_dir()
@@ -136,11 +170,17 @@ def open_owned_or_stage_a_v1(owner, source, context, *, emit):
 
         check()
         attempt = profile / ('.or-stage-a-start-' + grant['operation'])
+        require(not attempt.exists(), 'OR_STAGE_A_ALREADY_ATTEMPTED')
+        current = _current_release(binary, end)
+        check()
+        require(time.time_ns() // 1000000 < grant['expires_at_ms'], 'OR_STAGE_A_EXPIRED')
         with attempt.open('xb') as receipt:
             receipt.write((grant['operation'] + '\n').encode('ascii'))
+            receipt.write(owner.canonical(current))
             receipt.flush()
             os.fsync(receipt.fileno())
         check()
+        require(time.time_ns() // 1000000 < grant['expires_at_ms'], 'OR_STAGE_A_EXPIRED')
         process = subprocess.Popen([binary['path'], 'app-server', '--listen', 'stdio://'],
                                    cwd=context['repo'], env=environment, stdin=subprocess.PIPE,
                                    stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
