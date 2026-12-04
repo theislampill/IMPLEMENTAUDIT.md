@@ -10,7 +10,7 @@ import importlib.util
 import io
 import json
 from runpy import run_path
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import shutil
 import tarfile
 import tempfile
@@ -23,6 +23,15 @@ assert MANIFEST["scope"] == "HISTORICAL_INPUTS_ONLY_NOT_CURRENT_ACCEPTANCE"
 # Previously unchanged files absent from the original fixture manifest.
 # Retain exact cbb616cc bytes without editing that manifest or its source pins.
 SUPPLEMENTAL = {
+    # Exact checker/wrapper before generated standalone inventory metadata handling.
+    "scripts/check-installed-payload-self-contained.sh": {
+        "specimen": "standalone-inventory-scanner-v1/scripts/check-installed-payload-self-contained.sh", "bytes": 4372,
+        "sha256": "228ab1ed29c50d7916cca4e82b0696d42314c6a4efb3b2a7bdd43b5a3bfd70b8", "mode": 0o644,
+    },
+    "tests/installed-payload-self-contained.test.sh": {
+        "specimen": "standalone-inventory-scanner-v1/tests/installed-payload-self-contained.test.sh", "bytes": 5401,
+        "sha256": "842e9c7063a40fca12816feb0cbc5484b5954e913dac1af5cc767d517251f9a0", "mode": 0o644,
+    },
     # Pre-L4 exact body; the current packaged repo-state.sh gained interrupt-after-check.
     "skills/implementaudit/scripts/repo-state.sh": {
         "specimen": "shared-successor-retained/skills/implementaudit/scripts/repo-state.sh", "bytes": 22629,
@@ -65,6 +74,16 @@ ORIGINAL96_CLAIM_CHECKER = dict(
 BOUNDED_HISTORICAL_PORTAL = dict(
     specimen="composite-prefix23-before-evolved-docs/portal-source.tar.gz",
     bytes=150273, sha256="fb484664547f782b2bf50e48facf07b7c75780fe781ea0dfbe21158c5b222d21")
+# The complete original117 fixtures Git tree is selected only by TerminalAdmission.
+# Other operands/current engines remain separately selected; this is no checkout
+# reconstruction or current-source acceptance.
+ORIGINAL117_TERMINAL_FIXTURES = dict(
+    manifest=dict(specimen="original117-terminal-fixtures-manifest.json", bytes=187407,
+                  sha256="cd0f17b447d922368f8f50b750c91bef2df9e83e0214ac727cda04333822a288"),
+    archive=dict(specimen="original117-terminal-fixtures.tar.gz", bytes=742897,
+                 sha256="41f58a2d4efa28bfb00d6d252e4cd0dcb6c30767c90b031c5ebfdc01752e352f"),
+    tar_bytes=4126720,
+    tar_sha256="9eef79066e2e5fe068ca2c1a418e3caffdd19e3f035efab0271d5da8bc16b24f")
 ENGINE_NAMES = ("scripts/qualify-work-graph-verifier.py",
                 "scripts/run-work-graph-verifier.sh",
                 "skills/implementaudit/scripts/compile-work-graph.py",
@@ -115,6 +134,131 @@ def copy_bounded_historical_portal(destination):
         members = [item for item in archive.getmembers()
                    if item.name == "docs/portal" or item.name.startswith("docs/portal/")]
         archive.extractall(destination, members=members, filter="data")
+
+
+def _terminal_fixture_artifacts():
+    """Read both fixed envelopes before interpreting their complete population."""
+    source = ORIGINAL117_TERMINAL_FIXTURES
+    raw = {}
+    for kind in ("manifest", "archive"):
+        row = source[kind]
+        with (COLLECTION / row["specimen"]).open("rb") as stream:
+            raw[kind] = stream.read(row["bytes"] + 1)
+        if len(raw[kind]) != row["bytes"] or hashlib.sha256(raw[kind]).hexdigest() != row["sha256"]:
+            raise ValueError("historical terminal " + kind + " specimen changed")
+
+    def unique(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError("historical terminal manifest duplicate key")
+            result[key] = value
+        return result
+
+    manifest = json.loads(raw["manifest"], object_pairs_hook=unique)
+    with gzip.GzipFile(fileobj=io.BytesIO(raw["archive"]), mode="rb") as stream:
+        body = stream.read(source["tar_bytes"] + 1)
+    if len(body) != source["tar_bytes"] or hashlib.sha256(body).hexdigest() != source["tar_sha256"]:
+        raise ValueError("historical terminal archive body changed")
+    return manifest, body
+
+
+def _terminal_fixture_population(manifest, body):
+    """Validate every selected member before a destination can be written."""
+    header = dict(schema="implementaudit.historical-terminal-fixtures.v1",
+        scope="HISTORICAL_FIXTURES_TREE_ONLY_NOT_CURRENT_ACCEPTANCE",
+        source_commit=MANIFEST["source_commit"],
+        source_tree="471704013df55215bb8249dcf72ae20f62c2f54e",
+        fixtures_tree="0a910fcd5bfe9836694954bd41aa0487b1eae0cc",
+        source_selection="Complete git ls-tree -r fixtures population at existing original117 source; no per-file removals or substitutions. Git does not retain untracked files or empty directories.",
+        file_count=588, total_bytes=3569155,
+        archive=dict(path=ORIGINAL117_TERMINAL_FIXTURES["archive"]["specimen"],
+                     bytes=742897, sha256="41f58a2d4efa28bfb00d6d252e4cd0dcb6c30767c90b031c5ebfdc01752e352f"),
+        archive_raw_tar_sha256=ORIGINAL117_TERMINAL_FIXTURES["tar_sha256"])
+    if (type(manifest) is not dict or set(manifest) != {*header, "files", "directories"}
+            or any(manifest[key] != value for key, value in header.items())
+            or type(manifest["file_count"]) is not int or type(manifest["total_bytes"]) is not int):
+        raise ValueError("historical terminal manifest source or schema changed")
+
+    def canonical(name, *, directory=False):
+        if (type(name) is not str or "\\" in name or "\0" in name
+                or PurePosixPath(name).as_posix() != name
+                or any(part in ("", ".", "..") for part in name.split("/"))
+                or not (name.startswith("fixtures/") or directory and name == "fixtures")):
+            raise ValueError("historical terminal member path is not canonical")
+        return name
+
+    rows, directories = manifest["files"], manifest["directories"]
+    if type(rows) is not list or len(rows) != 588 or type(directories) is not list:
+        raise ValueError("historical terminal manifest population changed")
+    files = {}
+    for row in rows:
+        if (type(row) is not dict or set(row) != {"path", "mode", "kind", "git_blob", "bytes", "sha256"}
+                or row["mode"] not in ("100644", "100755") or row["kind"] != "blob"
+                or type(row["bytes"]) is not int or row["bytes"] < 0
+                or any(type(row[key]) is not str or len(row[key]) != length
+                       or any(char not in "0123456789abcdef" for char in row[key])
+                       for key, length in (("git_blob", 40), ("sha256", 64)))):
+            raise ValueError("historical terminal manifest member shape changed")
+        name = canonical(row["path"])
+        if name in files:
+            raise ValueError("historical terminal manifest duplicate member")
+        files[name] = row
+    expected_directories = {parent.as_posix() for name in files
+                            for parent in PurePosixPath(name).parents if parent.as_posix() != "."}
+    if (list(files) != sorted(files) or sum(row["bytes"] for row in rows) != manifest["total_bytes"]
+            or [canonical(name, directory=True) for name in directories] != sorted(expected_directories)
+            or len(directories) != 163 or set(files) & set(directories)):
+        raise ValueError("historical terminal manifest complete population changed")
+    contents = {}
+    with tarfile.open(fileobj=io.BytesIO(body), mode="r:") as archive:
+        members = archive.getmembers()
+        names = [canonical(member.name, directory=member.isdir()) for member in members]
+        if (archive.pax_headers or len(names) != len(set(names))
+                or set(names) != set(files) | set(directories)):
+            raise ValueError("historical terminal archive member population changed")
+        offset = 0
+        for member in members:
+            if (member.offset != offset or member.offset_data != offset + 512
+                    or member.pax_headers or member.linkname or member.sparse is not None
+                    or (member.uid, member.gid, member.uname, member.gname, member.mtime) != (0, 0, "", "", 0)):
+                raise ValueError("historical terminal archive member metadata changed")
+            offset += 512 + (member.size + 511) // 512 * 512
+            if member.name in expected_directories:
+                if (member.type, member.mode, member.size) != (tarfile.DIRTYPE, 0o755, 0):
+                    raise ValueError("historical terminal archive directory type or mode changed")
+                continue
+            row = files[member.name]
+            if (member.type, member.mode, member.size) != (tarfile.REGTYPE, int(row["mode"], 8) & 0o777, row["bytes"]):
+                raise ValueError("historical terminal archive file type, mode or size changed")
+            with archive.extractfile(member) as stream:
+                raw = stream.read(row["bytes"] + 1)
+            if (len(raw) != row["bytes"] or hashlib.sha256(raw).hexdigest() != row["sha256"]
+                    or hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest() != row["git_blob"]):
+                raise ValueError("historical terminal archive member bytes changed")
+            contents[member.name] = raw
+        if len(body) - offset < 1024 or any(body[offset:]):
+            raise ValueError("historical terminal archive trailing population changed")
+    return directories, files, contents
+
+
+def copy_original117_terminal_fixtures(destination):
+    """Construct a fresh complete historical tree, never repair an acquired one."""
+    destination = Path(destination)
+    target = destination / "fixtures"
+    if destination.is_symlink() or not destination.is_dir() or target.exists() or target.is_symlink():
+        raise ValueError("historical terminal fixtures require a fresh destination")
+    directories, files, contents = _terminal_fixture_population(*_terminal_fixture_artifacts())
+    # No destination writes precede complete envelope/member validation.
+    for name in directories:
+        path = destination / name
+        path.mkdir(mode=0o755)
+        path.chmod(0o755)
+    for name, raw in contents.items():
+        path = destination / name
+        with path.open("xb") as stream:
+            stream.write(raw)
+        path.chmod(int(files[name]["mode"], 8) & 0o777)
 
 
 def selected_input_bytes(name, expected):

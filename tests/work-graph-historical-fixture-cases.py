@@ -235,6 +235,8 @@ class ChangedCurrentInputCases(unittest.TestCase):
             A.TERMINOLOGY_PROFILE: ("terminology", "AdmissionCases"),
             A.COMMIT_PROFILE: ("finite-next", "CommitAdmission"),
             A.MINI_AUDIT_PROFILE: ("mini-audit-loop", "CatalogCases"),
+            A.INSTALLED_PROFILE: ("installed", "AdmissionCases"),
+            A.SAFEGUARD_PROFILE: ("safeguard", "AdmissionCases"),
         }
         changed = {}
         for profile, contract in A._CONTRACTS.items():
