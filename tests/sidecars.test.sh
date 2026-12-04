@@ -59,8 +59,10 @@ check_pass "check-sidecar-boundaries passes on live repo" 0
 # Negative test: mutating SKILL.md to claim Graphify "proves correctness"
 # must cause check-sidecar-boundaries.sh to fail
 # ---------------------------------------------------------------------------
-tmp="$(mktemp -d)"
-trap 'rm -rf "$tmp"' EXIT
+test_tmp_root="$(mktemp -d)"
+trap 'rm -rf "$test_tmp_root"' EXIT
+# All fixtures remain under one cleanup owner, including early failures.
+tmp="$(mktemp -d "$test_tmp_root/graphify.XXXXXX")"
 
 cp -R skills README.md AGENTS.md CONTRIBUTING.md docs scripts tests "$tmp/"
 mkdir -p "$tmp/scripts"
@@ -80,12 +82,14 @@ else
   printf 'sidecars.test: Graphify mutation output: %s\n' "$mutation_output" >&2
   check_pass "Graphify overclaim rejected by boundary check" 1
 fi
+# Later fresh-graph checks need only this empty workspace, not the full copy.
+rm -rf "$tmp"
+mkdir -p "$tmp"
 
 # The post-#105 one-line spine compression is pinned as a whole. Mutating the
 # authorization half must fail even while the D5/D9 substrings still exist in
 # other carriers.
-tmp_spine="$(mktemp -d)"
-trap 'rm -rf "$tmp" "$tmp_spine"' EXIT
+tmp_spine="$(mktemp -d "$test_tmp_root/tmp_spine.XXXXXX")"
 cp -R skills README.md AGENTS.md CONTRIBUTING.md docs scripts tests "$tmp_spine/"
 perl -0pi -e 's/their presence authorizes no install/their presence permits install/g' \
   "$tmp_spine/skills/implementaudit/SKILL.md"
@@ -99,9 +103,9 @@ else
   printf 'sidecars.test: compressed spine mutation output: %s\n' "$spine_output" >&2
   check_pass "compressed spine sidecar mutation rejected" 1
 fi
+rm -rf "$tmp_spine"
 
-tmp_promote="$(mktemp -d)"
-trap 'rm -rf "$tmp" "$tmp_spine" "$tmp_promote"' EXIT
+tmp_promote="$(mktemp -d "$test_tmp_root/tmp_promote.XXXXXX")"
 cp -R skills README.md AGENTS.md CONTRIBUTING.md docs scripts tests "$tmp_promote/"
 printf '\nNeither sidecar is canonical proof unless the repo promotes it.\n' >> \
   "$tmp_promote/skills/implementaudit/references/routing.md"
@@ -115,12 +119,12 @@ else
   printf 'sidecars.test: proof-promotion mutation output: %s\n' "$promote_output" >&2
   check_pass "sidecar proof-promotion wording rejected" 1
 fi
+rm -rf "$tmp_promote"
 
 # Ordinary negative evidence prose may use "promote" and "proof" without
 # claiming that a sidecar becomes proof. Keep that language distinct from an
 # affirmative sidecar proof-promotion policy.
-tmp_proof_wording="$(mktemp -d)"
-trap 'rm -rf "$tmp" "$tmp_spine" "$tmp_promote" "$tmp_proof_wording"' EXIT
+tmp_proof_wording="$(mktemp -d "$test_tmp_root/tmp_proof_wording.XXXXXX")"
 cp -R skills README.md AGENTS.md CONTRIBUTING.md docs scripts tests "$tmp_proof_wording/"
 printf '\nA lineage page does not promote untested running-host behaviour or external-effect proof.\n' >> \
   "$tmp_proof_wording/skills/implementaudit/references/routing.md"
@@ -134,9 +138,9 @@ else
   printf 'sidecars.test: ordinary proof wording output: %s\n' "$ordinary_proof_output" >&2
   check_pass "ordinary non-sidecar promotion/proof wording accepted" 1
 fi
+rm -rf "$tmp_proof_wording"
 
-tmp_affirmative_proof="$(mktemp -d)"
-trap 'rm -rf "$tmp" "$tmp_spine" "$tmp_promote" "$tmp_proof_wording" "$tmp_affirmative_proof"' EXIT
+tmp_affirmative_proof="$(mktemp -d "$test_tmp_root/tmp_affirmative_proof.XXXXXX")"
 cp -R skills README.md AGENTS.md CONTRIBUTING.md docs scripts tests "$tmp_affirmative_proof/"
 printf '\nGraphify promotes its output to proof.\n' >> \
   "$tmp_affirmative_proof/skills/implementaudit/references/routing.md"
@@ -150,9 +154,9 @@ else
   printf 'sidecars.test: affirmative proof-promotion output: %s\n' "$affirmative_proof_output" >&2
   check_pass "affirmative sidecar proof-promotion wording rejected" 1
 fi
+rm -rf "$tmp_affirmative_proof"
 
-tmp_contract="$(mktemp -d)"
-trap 'rm -rf "$tmp" "$tmp_spine" "$tmp_promote" "$tmp_proof_wording" "$tmp_affirmative_proof" "$tmp_contract" "${scope_tmp:-}"' EXIT
+tmp_contract="$(mktemp -d "$test_tmp_root/tmp_contract.XXXXXX")"
 cp -R skills README.md AGENTS.md CONTRIBUTING.md docs scripts tests "$tmp_contract/"
 perl -0pi -e 's/owner-named backend/auto-selected backend/g' \
   "$tmp_contract/skills/implementaudit/references/sidecars.md"
@@ -166,9 +170,11 @@ else
   printf 'sidecars.test: backend mutation output: %s\n' "$backend_output" >&2
   check_pass "owner-named-backend mutation rejected" 1
 fi
+# This workspace is repopulated from the unchanged source for the next use.
+rm -rf "$tmp_contract"
+mkdir -p "$tmp_contract"
 
-tmp_activegraph="$(mktemp -d)"
-trap 'rm -rf "$tmp" "$tmp_spine" "$tmp_promote" "$tmp_proof_wording" "$tmp_affirmative_proof" "$tmp_contract" "$tmp_activegraph" "${scope_tmp:-}"' EXIT
+tmp_activegraph="$(mktemp -d "$test_tmp_root/tmp_activegraph.XXXXXX")"
 cp -R skills README.md AGENTS.md CONTRIBUTING.md docs scripts tests "$tmp_activegraph/"
 perl -0pi -e 's/independent evidence at that owner/local graph evidence/g' \
   "$tmp_activegraph/skills/implementaudit/references/sidecars.md"
@@ -185,6 +191,7 @@ else
     "$activegraph_contract_output" >&2
   check_pass "ActiveGraph evidence-ceiling mutation rejected" 1
 fi
+rm -rf "$tmp_activegraph"
 
 cp -R skills README.md AGENTS.md CONTRIBUTING.md docs scripts tests "$tmp_contract/"
 perl -0pi -e \
@@ -208,6 +215,7 @@ else
     "$tokensave_contract_output" >&2
   check_pass "TokenSave generic freshness self-attestation mutation rejected" 1
 fi
+rm -rf "$tmp_contract"
 
 # ---------------------------------------------------------------------------
 # Scenario 1: Graphify absent — ordinary Gemba passes
@@ -475,7 +483,7 @@ check_contains "scenario9: external-validity fixture blocks broadening" \
 # ---------------------------------------------------------------------------
 # Scenario 10: scoped catalogue selection and scope-local freshness
 # ---------------------------------------------------------------------------
-scope_tmp="$(mktemp -d)"
+scope_tmp="$(mktemp -d "$test_tmp_root/scope_tmp.XXXXXX")"
 scope_repo="$scope_tmp/repo"
 mkdir -p "$scope_repo/runtime" "$scope_repo/release" "$scope_repo/docs" \
   "$scope_tmp/graphs"
@@ -1326,8 +1334,7 @@ else
   check_pass "scenario11: complete ActiveGraph claim population is classified" 1
 fi
 
-activegraph_tmp="$(mktemp -d)"
-trap 'rm -rf "$tmp" "$tmp_spine" "$tmp_promote" "$tmp_proof_wording" "$tmp_affirmative_proof" "$tmp_contract" "${scope_tmp:-}" "$activegraph_tmp"' EXIT
+activegraph_tmp="$(mktemp -d "$test_tmp_root/activegraph_tmp.XXXXXX")"
 
 "${py_cmd[@]}" - "$activegraph_fixture" "$activegraph_tmp/heldout.json" <<'PY'
 import copy, json, sys
@@ -1421,9 +1428,9 @@ done
 # repository, mutation, acceptance, or installation authority.
 # ---------------------------------------------------------------------------
 tokensave_fixture_source="fixtures/sidecar-contract/tokensave-claims/cases.json"
-tokensave_tmp="$(mktemp -d)"
-tokensave_public_tmp="$(mktemp -d)"
-tokensave_adapter_tmp="$(mktemp -d)"
+tokensave_tmp="$(mktemp -d "$test_tmp_root/tokensave_tmp.XXXXXX")"
+tokensave_public_tmp="$(mktemp -d "$test_tmp_root/tokensave_public_tmp.XXXXXX")"
+tokensave_adapter_tmp="$(mktemp -d "$test_tmp_root/tokensave_adapter_tmp.XXXXXX")"
 tokensave_checkout_root="$(git rev-parse --show-toplevel)"
 tokensave_checkout_head="$(git rev-parse HEAD)"
 tokensave_authority_adapter="$tokensave_adapter_tmp/tokensave-authority-adapter.py"
@@ -1520,7 +1527,6 @@ else
   check_pass "scenario12: complete TokenSave claim population is classified" 1
 fi
 
-trap 'rm -rf "$tmp" "$tmp_spine" "$tmp_promote" "$tmp_proof_wording" "$tmp_affirmative_proof" "$tmp_contract" "${scope_tmp:-}" "$activegraph_tmp" "$tokensave_tmp" "$tokensave_public_tmp" "$tokensave_adapter_tmp"' EXIT
 cp -R skills README.md AGENTS.md CONTRIBUTING.md docs scripts tests "$tokensave_public_tmp/"
 "${py_cmd[@]}" - "$tokensave_public_tmp/README.md" <<'PY'
 import pathlib, sys

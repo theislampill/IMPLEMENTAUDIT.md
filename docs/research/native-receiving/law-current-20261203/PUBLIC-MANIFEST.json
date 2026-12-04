@@ -125,6 +125,14 @@
     "QUALIFICATION-CHECKPOINT.json": {
       "bytes": 31090,
       "sha256": "ea792fe8364e4b8be841d6a3981917a30a48056b468d0628b38c03577e19fb16"
+    },
+    "CONTINUATION-CHECKPOINT-02.md": {
+      "bytes": 13378,
+      "sha256": "ad1e8c03ac95cc4b2c57d7876a993866c2ce289d6e1b0cb8651d259072ecfea1"
+    },
+    "QUALIFICATION-CHECKPOINT-02.json": {
+      "bytes": 16218,
+      "sha256": "ddaff4301d2ab861fc7d046a658677c12512012aa702244c2fa2647111032c5c"
     }
   },
   "original_author_maps_and_manifest": "Initial author dispositions, MANIFEST.json and PACKET.json remain historical snapshots. operative-rows.json retains its exact b82 input identities. The later transformations in normalization bridge those preserved original map identities to the current public_files identities; old hashes are not claims that the projected files are byte-identical. All636 historical crosswalk cells and all106 current scientific predicates remain unchanged. No new qualification, native observation, independent acceptance, integration or closure follows.",
@@ -285,7 +293,7 @@
   "readme_history": "The complete b82 README is retained verbatim as a historical suffix.",
   "self_identity": "This manifest excludes its own hash. The exact publication tree and external independent publication packet bind it.",
   "package_gate": "pending rebase onto main after PR #258 merges (revision 6)",
-  "public_source_boundaries": "Only this repository evidence directory changes after b82. No packaged text, fixture, checker, budget or workflow changes. Remote commit metadata may differ while the prepared tree must match exactly.",
+  "public_source_boundaries": "The current checkpoint additionally reuses exactly tests/sidecars.test.sh from protected PR327, changing repository-only fixture allocation and cleanup. This evidence directory also adds the dated checkpoint and qualification record and refreshes this manifest. No packaged runtime text, checker, registry, budget, bootstrap, workflow or build implementation changes. Remote commit metadata and ancestry may differ while the prepared tree must match exactly. The preceding evidence-directory-only statement is retained below at its historical subject.",
   "continuation_checkpoint_projection": {
     "date": "2026-12-03",
     "stage": "Provisional documentary repair and intermediate complete-obligation checkpoint; changed-subject identity wrapper still pending.",
@@ -296,5 +304,25 @@
       "QUALIFICATION-CHECKPOINT.json"
     ],
     "evidence_scope": "Four closed independent-wrapper windows precede the documentary repair:18 successful/4 failed wrappers; no whole canonical, native, protected integration, acceptance or closure credit."
+  },
+  "continuation_checkpoint_02": {
+    "report": "CONTINUATION-CHECKPOINT-02.md",
+    "qualification": "QUALIFICATION-CHECKPOINT-02.json",
+    "scope": "Partial current observations plus exact test-only owner reuse; changed test qualification still due; original source maps/receipts remain at their actual subjects.",
+    "test_owner_reuse": {
+      "path": "tests/sidecars.test.sh",
+      "owner_commit": "e9d7c155b3834c5a15070b5f9ad047c24f7f66ed",
+      "owner_blob": "caedc5d12ab1acb3a369074d39f68111ea32e35d",
+      "sha256": "91166963ae33452bf14254b2730bfb54bb76de1d3d27fcd98c4a31ac17a328f2",
+      "review_sha256": "7dc987d19931e050b570df78ede388a21f3b90d3a8787779400d3b478685fd08",
+      "root_admitted": true,
+      "exact_landing_verified": true,
+      "changed_subject_test_execution": "NOT_RUN_IN_THIS_CHECKPOINT",
+      "package_policy_or_runtime_change": false
+    }
+  },
+  "historical_public_source_boundaries": {
+    "applies_through_published_commit": "1311c2b29a959fa4f7560a962dc095ff9f2a379c",
+    "text": "Only this repository evidence directory changes after b82. No packaged text, fixture, checker, budget or workflow changes. Remote commit metadata may differ while the prepared tree must match exactly."
   }
 }
