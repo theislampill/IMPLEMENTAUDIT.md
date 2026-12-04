@@ -3,16 +3,22 @@
 This owner-assigned branch provides an intermediate engineering candidate and
 scoped receiving evidence for draft [PR #329](https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/329), targeting `closure/dg16-18`.
 The principal retains integration. The owner retains acceptance, merge, release
-and issue closure. Whole composed DG18 qualification remains open. The corrected
-current native kit is authored and **pending independent successor receiving**;
-the [initial cold GAP](COLD-RECEIVING-INITIAL-GAPS.md) remains preserved.
+and issue closure. Whole composed DG18 qualification remains open. The
+[corrected source19 kit was independently received](KIT-SUCCESSOR-COLD-RECEIVING.md)
+at record fb25 / source17a. The [source20 documentary delta](SOURCE20-DOCUMENTARY-REVIEW.md)
+is now independently received at instructions/inventory scope; the
+[initial cold GAP](COLD-RECEIVING-INITIAL-GAPS.md) remains preserved.
 
 ## Current evidence boundary
 
 The current engineering source is actual published commit
-`17a384de51992b887d98ee5edbdc7e53dd7204db`, tree
-`e86b593fb26265caee36bae4b9407b7f0bc4306d`. The
-[nineteen-member source manifest](engineering-source-manifest-r2.json) contains
+`e2265d6818aea16b66183a08967a05a1e7807381`, tree
+`75660cea07fdbfa288791a10b97d35b7cff484cc`. The
+[twenty-member source manifest](engineering-source-manifest-r3.json) retains
+the nineteen source17a members unchanged and adds only
+`fixtures/canonical-state-rotation/native_claim_test.py`. The
+[source20 attestation](SOURCE20-ATTESTATION.md) binds the exact additive scope.
+The preceding [nineteen-member source manifest](engineering-source-manifest-r2.json) contains
 the original twelve product/fixture postimages, unchanged from
 `4bf69bd5a20fd514fd127a44acd023c9cff251e6` / tree
 `e56a0bad4a79aef5700285083494f158eacbea76`, plus five CP07 and two CP08
@@ -22,12 +28,21 @@ source/test/history members. CP07 was committed as
 those nineteen members. It does not review every record/harness path or supply
 full registered, platform or native qualification.
 
-The [current planning binding](candidate-bindings-r2.json) distinguishes this
-source, its new archives, historical product4bf, and the still-unresolved final
+The [one-file fixture review](NATIVE-CLAIM-FIXTURE-REVIEW.md) independently
+receives the exact retained native template, preserved checksum guard, actual
+Windows gate and portable real-method source controls. Five portable cases pass;
+four historical Windows operation outcomes remain unexecuted and are not pass
+credit. The source file is 20,410 bytes, SHA-256
+`7c58c9ec98ce850870db763b91a2074882216ac111e2355ee1e4fc28b507fc87`.
+No runtime owner, product guard, fresh-operation witness or package input changed.
+
+The [current planning binding](candidate-bindings-r3.json) distinguishes this
+source20 checkpoint, the actual source17a archives/install evidence, historical product4bf, and the still-unresolved final
 principal F/native subject. Subsequent record commits have their own PR readback
 identities and must not be relabelled as the source commit in either older or
-current package inventories. The original [binding](candidate-bindings.json)
-and [C4 binding](candidate-bindings-c4.json) remain unchanged historical snapshots.
+current package inventories. The [source19 binding](candidate-bindings-r2.json),
+original [binding](candidate-bindings.json) and [C4 binding](candidate-bindings-c4.json)
+remain unchanged historical snapshots.
 
 The CP06 current-window wall-clock repair and additive source bindings have
 independent exact-source review. The amended constructed occurrence fixture
@@ -37,12 +52,7 @@ stale output reuse and has independent review of nine launcher controls, four
 output controls and inspection of an actual current controlled-provider run.
 These scopes do not supply authentic native qualification.
 
-DG18-B11 records **42 total obligations, 21 scoped closures and 21 outstanding**.
-This is the documentary successor to DG18-B10: NP01/NP05 reopen for the two
-fresh cold findings, and IR01 closes only at the independently attested
-nineteen-member source scope. These current report labels are documentary
-identities; they do not alter any durable runtime namespace. No row closes
-through authoring these corrections.
+DG18-B12 records **42 total obligations,24 scoped closures and18 outstanding**. The independent source20 documentary review supports NP01/NP05 only as instructions and DP01 only as the complete twenty-source identity/inventory/rollback boundary. Exactly those three scoped closures are adopted. Source review, native setup, full-gate qualification and owner acceptance remain distinct; four Windows outcomes stay unexecuted. Earlier events and original review awards remain unchanged.
 The [recovery record](RECOVERY-CHECKPOINT.md) preserves the interruption and
 unpublished C6 loss; [public record locations](PUBLIC-RECORD-LOCATIONS.md)
 distinguish available files from original private packets that are now unavailable.
@@ -57,8 +67,9 @@ The separate hosted whitespace failure is corrected by an explicitly
 identified one-byte publication derivative; the previously published RED remains
 in Git history. Original private raw captures are now unavailable after interruption. No qualification result is inferred from that edit.
 
-Earlier receiving reviews retain their historical scopes; the current directions
-await fresh successor receiving and native dispatch remains blocked. CP04
+Earlier receiving reviews retain their historical scopes; the unchanged native
+procedure has its source19 cold receipt and bounded source20 delta receipt;
+native dispatch remains blocked. CP04
 complete descendant/native teardown and RI04 the
 full crash/competing-writer matrix remain incomplete. Historical accepted work
 and every original adverse result retain their actual scope. The authentic
@@ -77,6 +88,11 @@ source projections, archive/inventory populations and all 222 installed file
 instances across the three isolated copies. It reconciled all 924 author
 identity/readback checks with zero failures; these are not 924 behavioral tests.
 The original cap/reserve remain unchanged. DP02's full-gate obligation stays open.
+These archives were actually built from source17a, with that commit/tree in
+their inventories. The source20 fixture is outside the payload, and exact
+unchanged package inputs support bounded carryover to e226. **No archive or
+installed-copy result is relabelled as built or executed from e226.** No new
+package build, installation or native discovery is asserted for this increment.
 
 The [historical product4bf package/harness receipt](PACKAGE-HARNESS-RECEIVING.md)
 retains its plugin `fa0b51dd...` and standalone `566e5169...` identities. Its
@@ -96,6 +112,14 @@ failures remain retained; the corrected R3 environment reached four NativeClaim
 body failures after the token-claim control passed. Those results are separate
 from source and package review. Consult the [current burn-down](DG18-BURNDOWN.md)
 for their exact receiving and diagnosis. No current full-registry pass exists.
+Existing automatic source20 run `47267539331` is in progress according to root's
+receiving at this author snapshot; it has no received terminal full-gate verdict.
+The fixture's later portable results and Windows skips do not rewrite R2/R3.
+The [C5 contract assessment](C5-CONTRACT-ASSESSMENT.md) separately retains the
+unsupported finite current-repository profile and its historical host-tuple
+mismatch. That optional prerequisite observation is distinct from the required
+ordinary serial registry; widening limits/pins or treating a serial result as
+C5 qualification is not part of this increment.
 
 The full registry r0 refused dirty-source/clean-baseline package binding;
 r1 was interrupted without a terminal marker; **r2 terminated exit 1 with eight
@@ -117,8 +141,10 @@ full gate PASS or Windows runtime qualification.
 
 ## Receiving navigation
 
-- [Current source/package/principal planning binding](candidate-bindings-r2.json)
-- [Nineteen-member source inventory](engineering-source-manifest-r2.json) and [independent attestation](SOURCE-ATTESTATION-R2.md)
+- [Current source20/package/principal planning binding](candidate-bindings-r3.json), preserving [source19 bindings](candidate-bindings-r2.json)
+- [Twenty-member source inventory](engineering-source-manifest-r3.json), [source20 attestation](SOURCE20-ATTESTATION.md) and [one-file fixture review](NATIVE-CLAIM-FIXTURE-REVIEW.md)
+- [Earlier nineteen-member source inventory](engineering-source-manifest-r2.json) and [independent attestation](SOURCE-ATTESTATION-R2.md)
+- [Source19 corrected-kit cold receiving](KIT-SUCCESSOR-COLD-RECEIVING.md), retained at record fb25 / source17a
 - [Current package/install receipt](PACKAGE-INSTALL-17A.md) and [independent package review](PACKAGE-INSTALL-17A-REVIEW.md)
 - [Initial cold GAP preserved](COLD-RECEIVING-INITIAL-GAPS.md) and [raw/public receiving transformations](evidence/recovery-source-publication-index.json)
 - [Existing hosted CI failures and exact checkout identities](HOSTED-CI-RECEIVING.md)

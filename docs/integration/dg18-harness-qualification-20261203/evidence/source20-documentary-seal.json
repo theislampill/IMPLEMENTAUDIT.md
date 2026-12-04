@@ -1,0 +1,38 @@
+{
+  "schema": "dg18.source20.documentary-review-seal.v1",
+  "disposition": "PASS",
+  "scope": "22-file frozen documentary delta and NP01/NP05 instructions-only plus DP01 twenty-source inventory proposal",
+  "source_head": "e2265d6818aea16b66183a08967a05a1e7807381",
+  "source_tree": "75660cea07fdbfa288791a10b97d35b7cff484cc",
+  "input_manifest_sha256": "e7617597f7c3a70977decf4e84abd50ae5f67fe8d85d6edb4ae70cad8c24252d",
+  "proposal_sha256": "9d1e9712b446442c9bcc53ec0358d0de1e80a14410dec3600d1b8b5b7757326d",
+  "files": [
+    {
+      "path": "REVIEW.md",
+      "bytes": 12143,
+      "sha256": "e7e0f78f42eb1784143c5022b1ab67eea22f7f317cf87650c9c55cef0acacfcc"
+    },
+    {
+      "path": "EVIDENCE.json",
+      "bytes": 11882,
+      "sha256": "6e5552d560d7b0508f3866dcb443590d0529786803ba018f4ae1616d27b9c5d3"
+    }
+  ],
+  "census_adopted_by_reviewer": false,
+  "current_counts": {
+    "total": 42,
+    "scoped_closed": 21,
+    "open": 21
+  },
+  "permitted_root_adoption_counts": {
+    "total": 42,
+    "scoped_closed": 24,
+    "open": 18
+  },
+  "closure_ids": [
+    "NP01",
+    "NP05",
+    "DP01"
+  ],
+  "product_tests_or_native_execution": false
+}

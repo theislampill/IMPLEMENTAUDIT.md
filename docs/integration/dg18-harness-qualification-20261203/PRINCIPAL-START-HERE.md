@@ -1,28 +1,22 @@
 # Principal receiving: minimum next sequence
 
-This is the short entry point to the corrected
-[full native kit](DG18-NATIVE-QUALIFICATION-KIT.md),
-[requirement map](DG18-REQUIREMENT-EVIDENCE-MAP.md) and
-[current burn-down](DG18-BURNDOWN.md). **Independent receiving of these successor
-directions is pending.** The [initial cold GAP](COLD-RECEIVING-INITIAL-GAPS.md)
-is retained; NP01/NP05 remain open in DG18-B11. It changes no acceptance
-condition or runtime state. The principal owns composition and integration;
-the owner retains acceptance, merge, release and closure.
+This is the short entry point to the corrected [full native kit](DG18-NATIVE-QUALIFICATION-KIT.md), [requirement map](DG18-REQUIREMENT-EVIDENCE-MAP.md) and [current burn-down](DG18-BURNDOWN.md). The [source20 documentary delta](SOURCE20-DOCUMENTARY-REVIEW.md) is independently received. DG18-B12 adopts only NP01/NP05 instructions and DP01 twenty-source inventory:42 total,24 scoped closures,18 open. The [initial cold GAP](COLD-RECEIVING-INITIAL-GAPS.md) and [source19 successor](KIT-SUCCESSOR-COLD-RECEIVING.md) remain unchanged historical evidence. Actual native setup and execution remain outstanding. The principal owns composition and integration; the owner retains acceptance, merge, release and closure.
 
 ## 1. Receive the separable product before selecting a native subject
 
-The current engineering source is `17a384de51992b887d98ee5edbdc7e53dd7204db`,
-tree `e86b593fb26265caee36bae4b9407b7f0bc4306d`, based on principal
+The current engineering source is `e2265d6818aea16b66183a08967a05a1e7807381`,
+tree `75660cea07fdbfa288791a10b97d35b7cff484cc`, based on principal
 `28fd0cdd16accef996e3d44dcbb3b07ffa2b206d`. The current
-[planning binding](candidate-bindings-r2.json) distinguishes this source from
-record-only successors, historical product4bf and the **unresolved final
-principal F**. Use the PR's actual readback for subsequent record identities;
+[planning binding](candidate-bindings-r3.json) distinguishes source20 from
+actual source17a package/install evidence, record-only successors, historical
+product4bf and the **unresolved final principal F**. The
+[source19 binding](candidate-bindings-r2.json) remains unchanged. Use the PR's actual readback for subsequent record identities;
 do not call a later record commit the source commit inside an earlier package.
 
 The original twelve-file product/fixture patch is 66,358 bytes, SHA-256
 `d77be9a3a90bd51db21044598414f96ae820301da505ebcd8b808724d7568dff`.
 Its twelve postimages remain unchanged from `4bf69bd5a20fd514fd127a44acd023c9cff251e6`.
-The [nineteen-member inventory](engineering-source-manifest-r2.json) adds five
+The source17a [nineteen-member inventory](engineering-source-manifest-r2.json) adds five
 CP07 source/test/history members and two CP08 members. CP07 admits the exact
 current compiler through C5 while retaining the older compiler's genuine source;
 CP08 corrects the current JOIN reader pin and its discriminating offline controls.
@@ -30,6 +24,14 @@ The [independent source attestation](SOURCE-ATTESTATION-R2.md) binds all ninetee
 members at 17a, with original failures and skips preserved. That is a source
 engineering disposition, not whole-registry or native qualification.
 [Engineering receiving](ENGINEERING-RECEIVING.md) records owners and rollback.
+The current [twenty-member inventory](engineering-source-manifest-r3.json) and
+[source20 attestation](SOURCE20-ATTESTATION.md) retain those nineteen exact
+postimages and add only `fixtures/canonical-state-rotation/native_claim_test.py`.
+The [independent one-file review](NATIVE-CLAIM-FIXTURE-REVIEW.md) receives its
+retained-template selection and portable source-role controls: five portable
+cases pass; four historical operation outcomes are explicitly Windows-only and
+**remain unexecuted**. Product/runtime and package inputs are unchanged. This
+fixture correction does not broaden any historical acceptance or native scope.
 Receive CP06's original future-wall counterexample into the actual final
 native-revision owner. The principal's prospective R2 remains the sole owner;
 do not preserve two current implementations or rewrite historical source domains.
@@ -45,6 +47,11 @@ Codex standalone copy yielded 924 author identity/readback checks with zero
 failures. The [independent package review](PACKAGE-INSTALL-17A-REVIEW.md)
 received that exact bounded source/archive/installed-copy scope; the full
 registered gate remains open.
+Those actual archives, inventories and installed-copy results remain bound to
+`17a384de51992b887d98ee5edbdc7e53dd7204db` / tree
+`e86b593fb26265caee36bae4b9407b7f0bc4306d`. Exact unchanged package inputs support
+bounded carryover to the source20 engineering record; **the archives were not
+built from e226**. No new build, install or native discovery is asserted for e226.
 The [4bf package/harness receipt](PACKAGE-HARNESS-RECEIVING.md) remains historical:
 its archives and Claude Code 2.1.333 controlled-provider runs are not new 17a
 native execution. Equal packaged source inputs permit scoped carryover review,
@@ -55,8 +62,13 @@ affected receiving; an evidence-only commit alone does not require rebuilding.
 Read the latest terminal gate evidence before treating the engineering leg as
 qualified. The existing 17a hosted run terminated with failure, including
 documentary identity-label errors and separate C5 input-bound/cache refusals;
-the root records its exact scope in the burn-down. There is no current full
+the root records its exact scope in the burn-down. Root reports existing
+source20 automatic run `47267539331` in progress at this author snapshot.
+There is no received current full
 registry pass. A running, interrupted or partial registry is not a full pass.
+The [C5 contract assessment](C5-CONTRACT-ASSESSMENT.md) distinguishes the
+unsupported finite current-repository C5 profile from this required serial
+registry; neither its observation nor a later serial result grants C5 admission.
 The historical/current [carryover disposition](CARRYOVER-DISPOSITION.md)
 separates 23 source-path identities, unchanged consumers, prior awards and
 current Windows/final-F obligations. It does not migrate old performance

@@ -371,6 +371,163 @@
       "public_sha256": "e86b7c2847c0fd5197ac7534a24cadb4601d7a638964814175b2125f65612c13",
       "public_bytes": 5434,
       "transformations": []
+    },
+    {
+      "original_task_relative_path": "recovery-review/native-claim-fixture-successor/REVIEW.md",
+      "original_sha256": "a9e2bed407b291484d909f77f8eb3e687b82d5461fcb511ac16de807c0fb9644",
+      "original_bytes": 12814,
+      "public_path": "NATIVE-CLAIM-FIXTURE-REVIEW.md",
+      "public_sha256": "f2fc3adbfc855979c3d359e0ceb857d2222ad5f86795f9a1cab6b369eedefbda",
+      "public_bytes": 12764,
+      "transformations": [
+        "Normalize task-root paths and any two-digit local report labels in this declared public derivative; original digest/preimage retained."
+      ]
+    },
+    {
+      "original_task_relative_path": "recovery-review/source20-committed/SOURCE20-ATTESTATION.md",
+      "original_sha256": "06eb8d549a12e988d583019e8bfc08fce6f1e14161761c9f330c227f2adc557d",
+      "original_bytes": 5949,
+      "public_path": "SOURCE20-ATTESTATION.md",
+      "public_sha256": "06eb8d549a12e988d583019e8bfc08fce6f1e14161761c9f330c227f2adc557d",
+      "public_bytes": 5949,
+      "transformations": []
+    },
+    {
+      "original_task_relative_path": "recovery-cold-receiver/SUCCESSOR-COLD-RECEIVING.md",
+      "original_sha256": "33fd56bf5593515dce409d5fe5c5961fa3370e6bd8b1792595e7f26096af7307",
+      "original_bytes": 18257,
+      "public_path": "KIT-SUCCESSOR-COLD-RECEIVING.md",
+      "public_sha256": "33fd56bf5593515dce409d5fe5c5961fa3370e6bd8b1792595e7f26096af7307",
+      "public_bytes": 18257,
+      "transformations": []
+    },
+    {
+      "original_task_relative_path": "recovery-review/tokenizer-r3-diagnosis/DIAGNOSIS.md",
+      "original_sha256": "834ba36a8f262f236744a2c37c7f03d068fc0e90d68176cd0beb1b8c655fb5fe",
+      "original_bytes": 17198,
+      "public_path": "NATIVE-CLAIM-BASELINE-DIAGNOSIS.md",
+      "public_sha256": "97bed140f6bd5eb5801121d91fd725dfda9c11caaba8212b40b432c277d2cdf9",
+      "public_bytes": 17448,
+      "transformations": [
+        "Render ten unmirrored private packet hyperlinks as labelled literal locators; preserve their exact relative target text and underlying original report."
+      ]
+    },
+    {
+      "original_task_relative_path": "native-claim-fixture-repair/REPORT.md",
+      "original_sha256": "41f82fac43b65f31d146321db4bfe087f282ea639a93e906d19f06e407be5eba",
+      "original_bytes": 8385,
+      "public_path": "NATIVE-CLAIM-FIXTURE-REPAIR.md",
+      "public_sha256": "41f82fac43b65f31d146321db4bfe087f282ea639a93e906d19f06e407be5eba",
+      "public_bytes": 8385,
+      "transformations": []
+    },
+    {
+      "original_task_relative_path": "package-recovery/ci-source-bound-diagnosis/SOURCE-BOUND-DIAGNOSIS.md",
+      "original_sha256": "2ef2727bc4c6af97878a365e7c777441b9f0e862a1c2641c54a37e6b42f608c9",
+      "original_bytes": 8340,
+      "public_path": "C5-SOURCE-BOUND-DIAGNOSIS.md",
+      "public_sha256": "2ef2727bc4c6af97878a365e7c777441b9f0e862a1c2641c54a37e6b42f608c9",
+      "public_bytes": 8340,
+      "transformations": []
+    },
+    {
+      "original_task_relative_path": "package-recovery/c5-contract-assessment/C5-CONTRACT-ASSESSMENT.md",
+      "original_sha256": "2c1a405b29c03327e6c25c7fa5c9214fc62893944d3bfa558731780e440839de",
+      "original_bytes": 14924,
+      "public_path": "C5-CONTRACT-ASSESSMENT.md",
+      "public_sha256": "2c1a405b29c03327e6c25c7fa5c9214fc62893944d3bfa558731780e440839de",
+      "public_bytes": 14924,
+      "transformations": []
+    },
+    {
+      "original_task_relative_path": "recovery-review/source20-committed/committed-source20-binding.json",
+      "original_sha256": "821531b998a874984a081a2f824ab06012719dd9eaecd7d1b3ec014676d0a32a",
+      "original_bytes": 31029,
+      "public_path": "evidence/source20-committed-binding.json",
+      "public_sha256": "821531b998a874984a081a2f824ab06012719dd9eaecd7d1b3ec014676d0a32a",
+      "public_bytes": 31029,
+      "transformations": []
+    },
+    {
+      "original_task_relative_path": "record-checkpoint-b11/publication-readback.json",
+      "original_sha256": "789d6d8bb4bd81f8f374da669bf5998bc70a812a53cbb809378e198e5cfb43cb",
+      "original_bytes": 433,
+      "public_path": "evidence/record-b11-publication-readback.json",
+      "public_sha256": "789d6d8bb4bd81f8f374da669bf5998bc70a812a53cbb809378e198e5cfb43cb",
+      "public_bytes": 433,
+      "transformations": []
+    },
+    {
+      "original_task_relative_path": "fixture-publication/publication-readback.json",
+      "original_sha256": "77a75eb57b2b8570e4d41c0e96f29887d8b446ab112c45b1fc387cda647e7cdc",
+      "original_bytes": 328,
+      "public_path": "evidence/source20-publication-readback.json",
+      "public_sha256": "77a75eb57b2b8570e4d41c0e96f29887d8b446ab112c45b1fc387cda647e7cdc",
+      "public_bytes": 328,
+      "transformations": []
+    },
+    {
+      "original_task_relative_path": "native-claim-fixture-repair/source-manifest.json",
+      "original_sha256": "37ef58d5056743cffd2139b281599600458749e697cada550bed778afe364b73",
+      "original_bytes": 866,
+      "public_path": "evidence/native-claim-fixture-source-manifest.json",
+      "public_sha256": "37ef58d5056743cffd2139b281599600458749e697cada550bed778afe364b73",
+      "public_bytes": 866,
+      "transformations": []
+    },
+    {
+      "original_task_relative_path": "recovery-review/c5-contract-assessment/REVIEW.md",
+      "original_sha256": "e2d4ae021a79f2ec83458dac1d6315d4f107282e5234ec23da69d050ab32a4b2",
+      "original_bytes": 16192,
+      "public_path": "C5-CONTRACT-REVIEW.md",
+      "public_sha256": "e2d4ae021a79f2ec83458dac1d6315d4f107282e5234ec23da69d050ab32a4b2",
+      "public_bytes": 16192,
+      "transformations": []
+    },
+    {
+      "original_task_relative_path": "recovery-cold-receiver/source20-delta/REVIEW.md",
+      "original_sha256": "e7e0f78f42eb1784143c5022b1ab67eea22f7f317cf87650c9c55cef0acacfcc",
+      "original_bytes": 12143,
+      "public_path": "SOURCE20-DOCUMENTARY-REVIEW.md",
+      "public_sha256": "e7e0f78f42eb1784143c5022b1ab67eea22f7f317cf87650c9c55cef0acacfcc",
+      "public_bytes": 12143,
+      "transformations": []
+    },
+    {
+      "original_task_relative_path": "recovery-cold-receiver/source20-delta/EVIDENCE.json",
+      "original_sha256": "6e5552d560d7b0508f3866dcb443590d0529786803ba018f4ae1616d27b9c5d3",
+      "original_bytes": 11882,
+      "public_path": "evidence/source20-documentary-verification.json",
+      "public_sha256": "6e5552d560d7b0508f3866dcb443590d0529786803ba018f4ae1616d27b9c5d3",
+      "public_bytes": 11882,
+      "transformations": []
+    },
+    {
+      "original_task_relative_path": "recovery-cold-receiver/source20-delta/SEAL.json",
+      "original_sha256": "66154dc56514233fa36f186a80fdd87a71edbe6178a20e29f39050ac469cb078",
+      "original_bytes": 1151,
+      "public_path": "evidence/source20-documentary-seal.json",
+      "public_sha256": "66154dc56514233fa36f186a80fdd87a71edbe6178a20e29f39050ac469cb078",
+      "public_bytes": 1151,
+      "transformations": []
+    },
+    {
+      "original_task_relative_path": "source20-receiving-delta-r2/manifest.json",
+      "original_sha256": "e7617597f7c3a70977decf4e84abd50ae5f67fe8d85d6edb4ae70cad8c24252d",
+      "original_bytes": 4312,
+      "public_path": "evidence/source20-documentary-input-manifest.json",
+      "public_sha256": "e7617597f7c3a70977decf4e84abd50ae5f67fe8d85d6edb4ae70cad8c24252d",
+      "public_bytes": 4312,
+      "transformations": []
+    },
+    {
+      "original_task_relative_path": "source20-receiving-delta-r2/proposed-closures.json",
+      "original_sha256": "9d1e9712b446442c9bcc53ec0358d0de1e80a14410dec3600d1b8b5b7757326d",
+      "original_bytes": 1972,
+      "public_path": "evidence/source20-documentary-closure-proposal.json",
+      "public_sha256": "9d1e9712b446442c9bcc53ec0358d0de1e80a14410dec3600d1b8b5b7757326d",
+      "public_bytes": 1972,
+      "transformations": []
     }
   ],
   "consumer_inventory_public_sha256": "6588de97ace26b53846bd690eebdcda5424b8283306b2fd3c571ec46bf8bf33f",

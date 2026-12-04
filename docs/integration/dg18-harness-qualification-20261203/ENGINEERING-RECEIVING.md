@@ -7,9 +7,9 @@ accept DG18, merge the principal candidate, release a package, or close the issu
 
 ## Current independently reviewed source identity
 
-Current source is `17a384de51992b887d98ee5edbdc7e53dd7204db`, tree `e86b593fb26265caee36bae4b9407b7f0bc4306d`. [The nineteen-member manifest](engineering-source-manifest-r2.json) and [final independent source attestation](SOURCE-ATTESTATION-R2.md) bind the original twelve unchanged postimages plus the five-path CP07 commit `5acfcf8cefb0be1221400a71dfc24403a10f323c` and two-path CP08 commit17a. This source verdict excludes integration records, full registered/hosted qualification, authentic native authority and owner acceptance.
+Current source is `e2265d6818aea16b66183a08967a05a1e7807381`, tree `75660cea07fdbfa288791a10b97d35b7cff484cc`. [The twenty-member manifest](engineering-source-manifest-r3.json) and [committed source20 attestation](SOURCE20-ATTESTATION.md) bind the original twelve unchanged postimages, the five-path CP07 commit `5acfcf8cefb0be1221400a71dfc24403a10f323c`, two-path CP08 commit `17a384de51992b887d98ee5edbdc7e53dd7204db`, and the one-file fixture successor at e226. The preceding nineteen-member attestation remains at its exact17a scope. These source verdicts exclude integration records, full registered/hosted qualification, authentic native authority and owner acceptance.
 
-The new [clean17a package receipt](PACKAGE-INSTALL-17A.md) records canonical591530 bytes / SHA256 `95e6048c3ea5efa9e7bd4cd32fda2e0d3a55e5493e5292f1f68374c5e62071db` and standalone586936 bytes / SHA256 `8ec99f776104e3764e91e8dc3d152197a2b4c7643c1e3eafbef752262ee660d5`. Their embedded inventories bind source17a. A later record-only commit has a distinct tree and does not inherit those archive metadata identities. Historical4bf archives and actual controlled Claude2.1.333 observations retain their original scope; payload identity supports bounded carryover, not a new native run.
+The [clean17a package receipt](PACKAGE-INSTALL-17A.md) records canonical591530 bytes / SHA256 `95e6048c3ea5efa9e7bd4cd32fda2e0d3a55e5493e5292f1f68374c5e62071db` and standalone586936 bytes / SHA256 `8ec99f776104e3764e91e8dc3d152197a2b4c7643c1e3eafbef752262ee660d5`. Their embedded inventories bind source17a. The source20 increment changes one repository-only fixture and no package input; exact payload carryover does not relabel either archive as an e226 build. Later record commits also retain distinct trees and archive metadata identities. Historical4bf archives and actual controlled Claude2.1.333 observations retain their original scope; no new native run is claimed.
 
 ## Exact incoming subject and overlap
 
@@ -82,6 +82,7 @@ owners are independently composable:
 | `fixtures/work-graph-c5-inputs/r5-dg18-window-clock-history.json` | Documentary source-identity regression input | Bind original declarations and accepted selections; it supplies no runtime authority. |
 | `scripts/native-join-completion.py` | Current native archive JOIN reader | Bind actual current compiler at the existing bounded read/hash/import gate; all later host/graph/custody guards remain. |
 | `tests/native-join-completion-cases.py` | Existing constructed JOIN regression owner | Assert current source admission and intended run refusal separately, retaining old/foreign/drift negatives and the full offline bank. |
+| `fixtures/canonical-state-rotation/native_claim_test.py` | Existing native-claim fixture and source-role controls | Select retained actual native preparation owner8d6, retain exact identity guards, add portable positive and three substitution refusals, and expose the four historical Windows operations as unexecuted on this POSIX host. No native witness or authority is fabricated. |
 
 CP07 reconstruction is a new R2 source subject, not the unavailable local C6.
 Its frozen five-file manifest and author results are in
@@ -89,7 +90,7 @@ Its frozen five-file manifest and author results are in
 bounded recursive consumer inventory are in [CP08 diagnosis](CP08-SOURCE-ADMISSION-DIAGNOSIS.md).
 The inventory covers fifteen producer identities, nine runtime consumer files and
 152 version-labelled literal edges; it is not a whole-program dynamic dependency
-proof. The current successor manifest binds all nineteen changed source/fixture
+proof. The current successor manifest binds all twenty changed source/fixture
 members separately from record-only publication files. No source review or whole
 gate is inferred solely from listing these owners.
 
@@ -210,7 +211,7 @@ sha256sum dg18-engineering-r1.patch
 
 The portable harness kit is a separately reviewed five-file reproduction artifact under `harness-controls/`, bound by `harness-controls-manifest-r2.json`. It is not shipped in either package. The remaining additions are repository-only reports, manifests and selected evidence. `published-source-inventory-c1.json` enumerates the initial complete publication, and Git records the subsequent evidence-only changes.
 
-Before applying the patch to a moved principal candidate, compare the actual receiver and source-pin owners. The supplied principal R2 changes may supersede the v1 current receiver. Port the adverse case and predicate into that owner and derive its affected source-pin closure; do not blindly keep both implementations. A final principal integration must rebuild and requalify its own exact package identity. The tested product checkpoint here is `4bf69bd5a20fd514fd127a44acd023c9cff251e6`; subsequent record commits preserve its product, test and kit populations, as checked in `evidence/product-record-population-equality.json`.
+Before applying the patch to a moved principal candidate, compare the actual receiver and source-pin owners. The supplied principal R2 changes may supersede the v1 current receiver. Port the adverse case and predicate into that owner and derive its affected source-pin closure; do not blindly keep both implementations. A final principal integration must rebuild and requalify its own exact package identity. The original twelve-file product checkpoint is `4bf69bd5a20fd514fd127a44acd023c9cff251e6`; `evidence/product-record-population-equality.json` binds only its named earlier record population. CP07, CP08 and source20 are later, separately attested source changes and do not inherit that historical equality statement.
 
 ## Supplemental permission-control source inventory
 
@@ -250,3 +251,39 @@ unprivileged refusal and first namespace setup error remain recorded in the publ
 result derivative. This is constructed POSIX evidence, not a supported native or
 Windows custody result. The full registered successor gate, token/native-OR subsets
 and exact package/install receiving remain separately reported.
+
+## Source20 fixture increment and present qualification boundary
+
+Commit `e2265d6818aea16b66183a08967a05a1e7807381` has parent record checkpoint
+`fb25d7aeaef0bf45700de5fe61d65d8e15bf7cb5` and changes exactly the native-claim
+fixture above. Its 20,410-byte postimage has SHA256
+`7c58c9ec98ce850870db763b91a2074882216ac111e2355ee1e4fc28b507fc87`.
+The [baseline diagnosis](NATIVE-CLAIM-BASELINE-DIAGNOSIS.md),
+[repair](NATIVE-CLAIM-FIXTURE-REPAIR.md) and
+[non-author review](NATIVE-CLAIM-FIXTURE-REVIEW.md) retain the original template
+role mismatch and POSIX custody refusal. Five portable controls pass; four
+historical Windows operations remain unexecuted. The independent review checks
+twelve unchanged dependencies plus the fixture postimage. Neither those skips
+nor the earlier failed tokenizer banks count as a native-claim PASS. Reverting
+this one-file commit is separable from CP06/CP07/CP08 and changes no runtime state.
+
+The fixture duties refine existing RI01 and source-review duties; they do not
+create a second lifecycle or an additional deterministic census row. RI01 stays
+open for its remaining applicable native-input, lease and supported-host checks.
+Original R2 (17 passes, five setup errors) and R3 (one token-claim pass, four
+native-claim failures) remain distinct adverse execution subjects.
+
+The existing automatic source20 run `47267539331`, job `144821760653`, is still
+running at this packet's preparation. No terminal serial verdict is supplied.
+Source17a run `47261722582` remains failed at documentary identity checks;
+the corrected documentary labels do not rewrite its result.
+
+The [C5 contract assessment](C5-CONTRACT-ASSESSMENT.md) and its
+[independent classification review](C5-CONTRACT-REVIEW.md) establish that the
+complete baseline already exceeds the unchanged finite source domain. The
+selected historical startup tuple also mismatches the current hosted image
+before dependency installation. These do not establish an introduced source
+guard or workflow-order defect. Full-source C5 admission remains unqualified;
+ordinary serial package verification is separately required. Supporting a
+larger C5 domain would require coherent resource, host and control qualification,
+not an isolated limit increase or exclusion of source members.
