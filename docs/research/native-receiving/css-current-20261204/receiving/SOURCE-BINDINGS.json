@@ -1,0 +1,722 @@
+{
+  "schema": "css-receiving-versioned-source-bindings/1",
+  "selected_main": "fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5",
+  "selected_law": "05756e7ecf781de05bdc1a75d61b590013ea3d49",
+  "source_files": [
+    {
+      "repository_path": "docs/research/genealogy/current-programme/v1/PUBLIC_SCIENCE.json",
+      "relative_path": "../../../genealogy/current-programme/v1/PUBLIC_SCIENCE.json",
+      "bytes": 160439,
+      "sha256": "ac757e79ab9b74ac30b974b635e3410ffc78386aa2eda0b4a020147bbada8e9c",
+      "immutable_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5/docs/research/genealogy/current-programme/v1/PUBLIC_SCIENCE.json",
+      "observed_main_commit": "fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5"
+    },
+    {
+      "repository_path": "docs/research/genealogy/current-programme/v1/families/css/current/CSS-L1.md",
+      "relative_path": "../../../genealogy/current-programme/v1/families/css/current/CSS-L1.md",
+      "bytes": 14658,
+      "sha256": "52c49015e8762c45245136179cddc455cf63e66a8ef0b53c3abd8cc63151919a",
+      "immutable_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5/docs/research/genealogy/current-programme/v1/families/css/current/CSS-L1.md",
+      "observed_main_commit": "fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5"
+    },
+    {
+      "repository_path": "docs/research/genealogy/current-programme/v1/families/css/current/CSS-L2.md",
+      "relative_path": "../../../genealogy/current-programme/v1/families/css/current/CSS-L2.md",
+      "bytes": 15855,
+      "sha256": "0d96f721f5cfee11b0f808127aed583b0bef724d2f20fc9377506cc7e37d50f3",
+      "immutable_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5/docs/research/genealogy/current-programme/v1/families/css/current/CSS-L2.md",
+      "observed_main_commit": "fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5"
+    },
+    {
+      "repository_path": "docs/research/genealogy/current-programme/v1/families/css/current/CSS-L3.md",
+      "relative_path": "../../../genealogy/current-programme/v1/families/css/current/CSS-L3.md",
+      "bytes": 16987,
+      "sha256": "83220ecd8ff57881d5c6e559ffd64f7cec988a3504ec8c18ef99ded269ae54bf",
+      "immutable_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5/docs/research/genealogy/current-programme/v1/families/css/current/CSS-L3.md",
+      "observed_main_commit": "fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5"
+    },
+    {
+      "repository_path": "docs/research/genealogy/current-programme/v1/families/css/current/CSS-S.md",
+      "relative_path": "../../../genealogy/current-programme/v1/families/css/current/CSS-S.md",
+      "bytes": 65571,
+      "sha256": "8d4ee525014603716607e8b81f068cc3bb17ee2a76ca88d13bd89807825b62fa",
+      "immutable_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5/docs/research/genealogy/current-programme/v1/families/css/current/CSS-S.md",
+      "observed_main_commit": "fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5"
+    },
+    {
+      "repository_path": "docs/research/genealogy/current-programme/v1/families/css/current/README.md",
+      "relative_path": "../../../genealogy/current-programme/v1/families/css/current/README.md",
+      "bytes": 3452,
+      "sha256": "9ade07c37a4ba187728510fb0cc42ced4a289c04c325c5b46ca7550067df4f5a",
+      "immutable_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5/docs/research/genealogy/current-programme/v1/families/css/current/README.md",
+      "observed_main_commit": "fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5"
+    },
+    {
+      "repository_path": "docs/research/genealogy/current-programme/v1/families/css/current/RECEIVING.md",
+      "relative_path": "../../../genealogy/current-programme/v1/families/css/current/RECEIVING.md",
+      "bytes": 15324,
+      "sha256": "679ed1f7eeb6e3989490584efd3a531170c7eefff37468929fc0a353f28efe9e",
+      "immutable_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5/docs/research/genealogy/current-programme/v1/families/css/current/RECEIVING.md",
+      "observed_main_commit": "fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5"
+    },
+    {
+      "repository_path": "docs/research/genealogy/current-programme/v1/families/css/current/SOURCES.md",
+      "relative_path": "../../../genealogy/current-programme/v1/families/css/current/SOURCES.md",
+      "bytes": 40609,
+      "sha256": "6b1827c5c436bc6ccdc808f2bd25e0e3b59a969fbcd2656b3311c22c7313a801",
+      "immutable_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5/docs/research/genealogy/current-programme/v1/families/css/current/SOURCES.md",
+      "observed_main_commit": "fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5"
+    },
+    {
+      "repository_path": "docs/research/genealogy/current-programme/v1/families/css/current/SOURCE_QUALIFICATION.json",
+      "relative_path": "../../../genealogy/current-programme/v1/families/css/current/SOURCE_QUALIFICATION.json",
+      "bytes": 11707,
+      "sha256": "4da02bdd5d98e75ed3cada5eceb1f3d6c06e97ed04cf870f8eb548285e9363e7",
+      "immutable_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5/docs/research/genealogy/current-programme/v1/families/css/current/SOURCE_QUALIFICATION.json",
+      "observed_main_commit": "fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5"
+    },
+    {
+      "repository_path": "docs/research/genealogy/current-programme/v1/families/css/current/data/CSS-L1-properties.json",
+      "relative_path": "../../../genealogy/current-programme/v1/families/css/current/data/CSS-L1-properties.json",
+      "bytes": 209374,
+      "sha256": "1609a36b9dc7fce8187f90c59610cf8af1b765daec3ca747818a82bd1dd9fcc7",
+      "immutable_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5/docs/research/genealogy/current-programme/v1/families/css/current/data/CSS-L1-properties.json",
+      "observed_main_commit": "fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5"
+    },
+    {
+      "repository_path": "docs/research/genealogy/current-programme/v1/families/css/current/data/CSS-L2-properties.json",
+      "relative_path": "../../../genealogy/current-programme/v1/families/css/current/data/CSS-L2-properties.json",
+      "bytes": 261078,
+      "sha256": "60f49f37cb1dd8c6450c262f84646861634b0451affb9852f99467231a961d5a",
+      "immutable_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5/docs/research/genealogy/current-programme/v1/families/css/current/data/CSS-L2-properties.json",
+      "observed_main_commit": "fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5"
+    },
+    {
+      "repository_path": "docs/research/genealogy/current-programme/v1/families/css/current/data/CSS-L3-properties.json",
+      "relative_path": "../../../genealogy/current-programme/v1/families/css/current/data/CSS-L3-properties.json",
+      "bytes": 268076,
+      "sha256": "9c2be9541686abfa27c7b4d270e296ddef01ac94aa527ce2f5bbaa18b871afe3",
+      "immutable_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5/docs/research/genealogy/current-programme/v1/families/css/current/data/CSS-L3-properties.json",
+      "observed_main_commit": "fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5"
+    },
+    {
+      "repository_path": "docs/research/genealogy/current-programme/v1/families/css/current/data/README.md",
+      "relative_path": "../../../genealogy/current-programme/v1/families/css/current/data/README.md",
+      "bytes": 3794,
+      "sha256": "f4a915e4519a3f41b3480f0faab76895d7e06fbb1cf326ff737d8ab153850283",
+      "immutable_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5/docs/research/genealogy/current-programme/v1/families/css/current/data/README.md",
+      "observed_main_commit": "fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5"
+    },
+    {
+      "repository_path": "docs/research/genealogy/current-programme/v1/families/css/current/data/RECORD_INDEX.json",
+      "relative_path": "../../../genealogy/current-programme/v1/families/css/current/data/RECORD_INDEX.json",
+      "bytes": 12691,
+      "sha256": "9a9eea23b3b9003eaeb8ef493c7e60df44b3777e25add5da7ad361b9df205dfa",
+      "immutable_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5/docs/research/genealogy/current-programme/v1/families/css/current/data/RECORD_INDEX.json",
+      "observed_main_commit": "fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5"
+    },
+    {
+      "repository_path": "docs/research/genealogy/current-programme/v1/families/css/current/data/accepted_adversarial_evidence.json",
+      "relative_path": "../../../genealogy/current-programme/v1/families/css/current/data/accepted_adversarial_evidence.json",
+      "bytes": 29897,
+      "sha256": "bea227a0d010e53bfb440ad9372b803f7407194c9129a5e04b2a1a7684bee367",
+      "immutable_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5/docs/research/genealogy/current-programme/v1/families/css/current/data/accepted_adversarial_evidence.json",
+      "observed_main_commit": "fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5"
+    },
+    {
+      "repository_path": "docs/research/genealogy/current-programme/v1/families/css/current/data/accepted_review_exposure.json",
+      "relative_path": "../../../genealogy/current-programme/v1/families/css/current/data/accepted_review_exposure.json",
+      "bytes": 5595,
+      "sha256": "9fc227a74bc8c3ad8d85c8d89ef490e05bfe5ae83bbde96de2bd03ef2159a19a",
+      "immutable_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5/docs/research/genealogy/current-programme/v1/families/css/current/data/accepted_review_exposure.json",
+      "observed_main_commit": "fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5"
+    },
+    {
+      "repository_path": "docs/research/genealogy/current-programme/v1/families/css/current/data/accepted_review_findings.json",
+      "relative_path": "../../../genealogy/current-programme/v1/families/css/current/data/accepted_review_findings.json",
+      "bytes": 7263,
+      "sha256": "8d3d3656859eda630e12234dde21f5bf2bf38c30a56e10f9b385d57189529776",
+      "immutable_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5/docs/research/genealogy/current-programme/v1/families/css/current/data/accepted_review_findings.json",
+      "observed_main_commit": "fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5"
+    },
+    {
+      "repository_path": "docs/research/genealogy/current-programme/v1/families/css/current/data/accepted_review_read_mask.json",
+      "relative_path": "../../../genealogy/current-programme/v1/families/css/current/data/accepted_review_read_mask.json",
+      "bytes": 82434,
+      "sha256": "56a665c677643fccf8d549b41adbf1611e6b44b4510c7dd1a4f627f10d2c4aa1",
+      "immutable_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5/docs/research/genealogy/current-programme/v1/families/css/current/data/accepted_review_read_mask.json",
+      "observed_main_commit": "fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5"
+    },
+    {
+      "repository_path": "docs/research/genealogy/current-programme/v1/families/css/current/data/alternative_or_removal.json",
+      "relative_path": "../../../genealogy/current-programme/v1/families/css/current/data/alternative_or_removal.json",
+      "bytes": 2407152,
+      "sha256": "37b3265509ea20eb1445a3bfb9b76ea2000d7400bf09fa547b240f8e2ab8391f",
+      "immutable_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5/docs/research/genealogy/current-programme/v1/families/css/current/data/alternative_or_removal.json",
+      "observed_main_commit": "fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5"
+    },
+    {
+      "repository_path": "docs/research/genealogy/current-programme/v1/families/css/current/data/author_case_check.json",
+      "relative_path": "../../../genealogy/current-programme/v1/families/css/current/data/author_case_check.json",
+      "bytes": 86649,
+      "sha256": "a1dff6459638de553218ddf855e1bc6e00bf61445ababe0d91cd5549f0130848",
+      "immutable_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5/docs/research/genealogy/current-programme/v1/families/css/current/data/author_case_check.json",
+      "observed_main_commit": "fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5"
+    },
+    {
+      "repository_path": "docs/research/genealogy/current-programme/v1/families/css/current/data/author_constructed_case.json",
+      "relative_path": "../../../genealogy/current-programme/v1/families/css/current/data/author_constructed_case.json",
+      "bytes": 177337,
+      "sha256": "a2793cd74047f2213990b50cabca9d5bf0c27ad6809ad8bf90b3dbeeaa1f891e",
+      "immutable_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5/docs/research/genealogy/current-programme/v1/families/css/current/data/author_constructed_case.json",
+      "observed_main_commit": "fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5"
+    },
+    {
+      "repository_path": "docs/research/genealogy/current-programme/v1/families/css/current/data/author_self_critique.json",
+      "relative_path": "../../../genealogy/current-programme/v1/families/css/current/data/author_self_critique.json",
+      "bytes": 3454,
+      "sha256": "513bc5df385a7b9e54d388bc5d275ce47a9788e3edca76059572f7e82a44b8ec",
+      "immutable_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5/docs/research/genealogy/current-programme/v1/families/css/current/data/author_self_critique.json",
+      "observed_main_commit": "fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5"
+    },
+    {
+      "repository_path": "docs/research/genealogy/current-programme/v1/families/css/current/data/citation_identity.json",
+      "relative_path": "../../../genealogy/current-programme/v1/families/css/current/data/citation_identity.json",
+      "bytes": 874847,
+      "sha256": "8d9e5dfe64b40064c3c853a8b669730a75d084f6eb8eb9ed9554b980835e5399",
+      "immutable_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5/docs/research/genealogy/current-programme/v1/families/css/current/data/citation_identity.json",
+      "observed_main_commit": "fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5"
+    },
+    {
+      "repository_path": "docs/research/genealogy/current-programme/v1/families/css/current/data/configuration.json",
+      "relative_path": "../../../genealogy/current-programme/v1/families/css/current/data/configuration.json",
+      "bytes": 347502,
+      "sha256": "bf5b548e21c5d2dec5c33e70db716216f5d9c9618f8540495e7cf0dc7b9edf20",
+      "immutable_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5/docs/research/genealogy/current-programme/v1/families/css/current/data/configuration.json",
+      "observed_main_commit": "fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5"
+    },
+    {
+      "repository_path": "docs/research/genealogy/current-programme/v1/families/css/current/data/criticism_and_response.json",
+      "relative_path": "../../../genealogy/current-programme/v1/families/css/current/data/criticism_and_response.json",
+      "bytes": 117092,
+      "sha256": "b7f803360c6455f282eeabcf5f9309f6be47148ea49983d486ed10bc7b0325bf",
+      "immutable_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5/docs/research/genealogy/current-programme/v1/families/css/current/data/criticism_and_response.json",
+      "observed_main_commit": "fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5"
+    },
+    {
+      "repository_path": "docs/research/genealogy/current-programme/v1/families/css/current/data/cumulative_directional_judgment.json",
+      "relative_path": "../../../genealogy/current-programme/v1/families/css/current/data/cumulative_directional_judgment.json",
+      "bytes": 9525876,
+      "sha256": "c300e43fc779c20b4a6b3469654c6058cc1339cd23484bbdc3c6f644d5f3cfb0",
+      "immutable_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5/docs/research/genealogy/current-programme/v1/families/css/current/data/cumulative_directional_judgment.json",
+      "observed_main_commit": "fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5"
+    },
+    {
+      "repository_path": "docs/research/genealogy/current-programme/v1/families/css/current/data/genealogy.json",
+      "relative_path": "../../../genealogy/current-programme/v1/families/css/current/data/genealogy.json",
+      "bytes": 38339,
+      "sha256": "9bf147ab4aed67c88255aebf4b4b0983f66512353ac5701f0dd242a223600b06",
+      "immutable_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5/docs/research/genealogy/current-programme/v1/families/css/current/data/genealogy.json",
+      "observed_main_commit": "fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5"
+    },
+    {
+      "repository_path": "docs/research/genealogy/current-programme/v1/families/css/current/data/higher_order_finding.json",
+      "relative_path": "../../../genealogy/current-programme/v1/families/css/current/data/higher_order_finding.json",
+      "bytes": 37754,
+      "sha256": "bd4164bc87df001eccad52e5206d8a46b93ec4929a230e27c304545fb4c48d22",
+      "immutable_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5/docs/research/genealogy/current-programme/v1/families/css/current/data/higher_order_finding.json",
+      "observed_main_commit": "fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5"
+    },
+    {
+      "repository_path": "docs/research/genealogy/current-programme/v1/families/css/current/data/native_property_predicate.json",
+      "relative_path": "../../../genealogy/current-programme/v1/families/css/current/data/native_property_predicate.json",
+      "bytes": 344652,
+      "sha256": "bba7941cb7933110175a632f938eacfab6259cd0c732b61ca1eb103c8f35c99d",
+      "immutable_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5/docs/research/genealogy/current-programme/v1/families/css/current/data/native_property_predicate.json",
+      "observed_main_commit": "fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5"
+    },
+    {
+      "repository_path": "docs/research/genealogy/current-programme/v1/families/css/current/data/negative_block.json",
+      "relative_path": "../../../genealogy/current-programme/v1/families/css/current/data/negative_block.json",
+      "bytes": 2315647,
+      "sha256": "4662e4261b263f681e796eb66b17de2148b5c8c8946546813fbcaf15b4bf9289",
+      "immutable_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5/docs/research/genealogy/current-programme/v1/families/css/current/data/negative_block.json",
+      "observed_main_commit": "fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5"
+    },
+    {
+      "repository_path": "docs/research/genealogy/current-programme/v1/families/css/current/data/novelty_assessment.json",
+      "relative_path": "../../../genealogy/current-programme/v1/families/css/current/data/novelty_assessment.json",
+      "bytes": 51661,
+      "sha256": "e603688b47e47d3c15fcb16d62ab90e5741d6aa2f33d5848d6ea40831f538584",
+      "immutable_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5/docs/research/genealogy/current-programme/v1/families/css/current/data/novelty_assessment.json",
+      "observed_main_commit": "fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5"
+    },
+    {
+      "repository_path": "docs/research/genealogy/current-programme/v1/families/css/current/data/open_question.json",
+      "relative_path": "../../../genealogy/current-programme/v1/families/css/current/data/open_question.json",
+      "bytes": 14992,
+      "sha256": "600d0ccd3b32dcb345d193c8a674a83a2bfd6a0cebac511355eca2af2f8dcdad",
+      "immutable_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5/docs/research/genealogy/current-programme/v1/families/css/current/data/open_question.json",
+      "observed_main_commit": "fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5"
+    },
+    {
+      "repository_path": "docs/research/genealogy/current-programme/v1/families/css/current/data/ordered-directions.json",
+      "relative_path": "../../../genealogy/current-programme/v1/families/css/current/data/ordered-directions.json",
+      "bytes": 9602367,
+      "sha256": "611699f25c4e23d971ff0e5cb2f51aa40b64caf3fd56554d5151b458ff14aedf",
+      "immutable_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5/docs/research/genealogy/current-programme/v1/families/css/current/data/ordered-directions.json",
+      "observed_main_commit": "fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5"
+    },
+    {
+      "repository_path": "docs/research/genealogy/current-programme/v1/families/css/current/data/prior_review_receipt.json",
+      "relative_path": "../../../genealogy/current-programme/v1/families/css/current/data/prior_review_receipt.json",
+      "bytes": 175349,
+      "sha256": "ea2103691c5e35ecec50d16790bca55b8407a06021a9813bd484bb1ecc39dc6c",
+      "immutable_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5/docs/research/genealogy/current-programme/v1/families/css/current/data/prior_review_receipt.json",
+      "observed_main_commit": "fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5"
+    },
+    {
+      "repository_path": "docs/research/genealogy/current-programme/v1/families/css/current/data/r12_native_direction.json",
+      "relative_path": "../../../genealogy/current-programme/v1/families/css/current/data/r12_native_direction.json",
+      "bytes": 427972,
+      "sha256": "eca17a01713a7911cf9e0e69c5738741c332ed0de4b22c2b9cf0e094fd438912",
+      "immutable_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5/docs/research/genealogy/current-programme/v1/families/css/current/data/r12_native_direction.json",
+      "observed_main_commit": "fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5"
+    },
+    {
+      "repository_path": "docs/research/genealogy/current-programme/v1/families/css/current/data/r12_native_frame.json",
+      "relative_path": "../../../genealogy/current-programme/v1/families/css/current/data/r12_native_frame.json",
+      "bytes": 102890,
+      "sha256": "457f9982a95447fa078b905ccb77016ff12b5be29340c5f08fd95b2a8ae5590d",
+      "immutable_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5/docs/research/genealogy/current-programme/v1/families/css/current/data/r12_native_frame.json",
+      "observed_main_commit": "fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5"
+    },
+    {
+      "repository_path": "docs/research/genealogy/current-programme/v1/families/css/current/data/r12_negative_rationale.json",
+      "relative_path": "../../../genealogy/current-programme/v1/families/css/current/data/r12_negative_rationale.json",
+      "bytes": 37336,
+      "sha256": "5768e63853e182bafe390ef1c64fc0530508ae62adee6c1393c4b991f4e16678",
+      "immutable_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5/docs/research/genealogy/current-programme/v1/families/css/current/data/r12_negative_rationale.json",
+      "observed_main_commit": "fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5"
+    },
+    {
+      "repository_path": "docs/research/genealogy/current-programme/v1/families/css/current/data/relation_rule.json",
+      "relative_path": "../../../genealogy/current-programme/v1/families/css/current/data/relation_rule.json",
+      "bytes": 2823109,
+      "sha256": "695dbb4f4143b0b5e9f426e348f3debec730c27db68fe8267fba2fe158c7519a",
+      "immutable_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5/docs/research/genealogy/current-programme/v1/families/css/current/data/relation_rule.json",
+      "observed_main_commit": "fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5"
+    },
+    {
+      "repository_path": "docs/research/genealogy/current-programme/v1/families/css/current/data/scientific_claim.json",
+      "relative_path": "../../../genealogy/current-programme/v1/families/css/current/data/scientific_claim.json",
+      "bytes": 123964,
+      "sha256": "6431f4fa1d1c4509bdf97e4844464237a81ca4a0a4ee6b740dd2400e45158a97",
+      "immutable_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5/docs/research/genealogy/current-programme/v1/families/css/current/data/scientific_claim.json",
+      "observed_main_commit": "fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5"
+    },
+    {
+      "repository_path": "docs/research/genealogy/current-programme/v1/families/css/current/data/scope_or_history_record.json",
+      "relative_path": "../../../genealogy/current-programme/v1/families/css/current/data/scope_or_history_record.json",
+      "bytes": 64079,
+      "sha256": "54ff5445aff963a10766dfbe5193b361a0a987c246fc948f34e9e73859f73a1e",
+      "immutable_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5/docs/research/genealogy/current-programme/v1/families/css/current/data/scope_or_history_record.json",
+      "observed_main_commit": "fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5"
+    },
+    {
+      "repository_path": "docs/research/genealogy/current-programme/v1/families/css/current/data/semantic_counter_control.json",
+      "relative_path": "../../../genealogy/current-programme/v1/families/css/current/data/semantic_counter_control.json",
+      "bytes": 9252,
+      "sha256": "39337fb553c2ba3d86f68b6c48669036315a50aae3e17424e4f6250fc3068c21",
+      "immutable_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5/docs/research/genealogy/current-programme/v1/families/css/current/data/semantic_counter_control.json",
+      "observed_main_commit": "fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5"
+    },
+    {
+      "repository_path": "docs/research/genealogy/current-programme/v1/families/css/current/data/semantic_group.json",
+      "relative_path": "../../../genealogy/current-programme/v1/families/css/current/data/semantic_group.json",
+      "bytes": 30829,
+      "sha256": "86e79acef587beb1f66fcb8a09763cdf4c7e6f59e61460bca366bbd833028887",
+      "immutable_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5/docs/research/genealogy/current-programme/v1/families/css/current/data/semantic_group.json",
+      "observed_main_commit": "fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5"
+    },
+    {
+      "repository_path": "docs/research/genealogy/current-programme/v1/families/css/current/data/shared-records.json",
+      "relative_path": "../../../genealogy/current-programme/v1/families/css/current/data/shared-records.json",
+      "bytes": 1524113,
+      "sha256": "fddb424b46f3175a3256aa75ca0eb732145692ef8b33923a3c9f6cdaaa9dafb3",
+      "immutable_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5/docs/research/genealogy/current-programme/v1/families/css/current/data/shared-records.json",
+      "observed_main_commit": "fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5"
+    },
+    {
+      "repository_path": "docs/research/genealogy/current-programme/v1/families/css/current/data/unresolved_direction.json",
+      "relative_path": "../../../genealogy/current-programme/v1/families/css/current/data/unresolved_direction.json",
+      "bytes": 2951,
+      "sha256": "d897af5f49c8a11724c2c05b9f1224124da7e5b22e84bb0695774ffca1e91841",
+      "immutable_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5/docs/research/genealogy/current-programme/v1/families/css/current/data/unresolved_direction.json",
+      "observed_main_commit": "fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5"
+    },
+    {
+      "repository_path": "docs/research/genealogy/current-programme/v1/families/css/current/genealogy.md",
+      "relative_path": "../../../genealogy/current-programme/v1/families/css/current/genealogy.md",
+      "bytes": 36395,
+      "sha256": "f49036ef391303e7a810f1b22de19f8a71731ed8665477ca4aaffdb705e9acd7",
+      "immutable_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5/docs/research/genealogy/current-programme/v1/families/css/current/genealogy.md",
+      "observed_main_commit": "fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5"
+    }
+  ],
+  "record_set_semantic_bindings": [
+    {
+      "record_set": "CSS-L1-properties",
+      "path": "CSS-L1-properties.json",
+      "expanded_semantic_sha256": "91cb13e875692b820717a881307ffbee9e8f8694719551c854b9c358a880ef4f",
+      "source_bindings": [
+        {
+          "filename": "PROPOSED_CSS-L1_PROPERTY_READER.md",
+          "sha256": "23ef4f051c2a073dd375994544c3424f240746425bd22684bdf1c92507763fe8"
+        }
+      ]
+    },
+    {
+      "record_set": "CSS-L2-properties",
+      "path": "CSS-L2-properties.json",
+      "expanded_semantic_sha256": "708ffc2fd6cdcdef00d515a58e5285fccd623aa2f3f1bc1cd11723ae79c94835",
+      "source_bindings": [
+        {
+          "filename": "PROPOSED_CSS-L2_PROPERTY_READER.md",
+          "sha256": "38671f7b7363b6ab8c38d95a426b54f234cf282910722df817e913cffc5049f8"
+        }
+      ]
+    },
+    {
+      "record_set": "CSS-L3-properties",
+      "path": "CSS-L3-properties.json",
+      "expanded_semantic_sha256": "9a935ddcbb2c36743495ec12279e0b9c16f9c5fb597f8bef6db69946eef3c8e1",
+      "source_bindings": [
+        {
+          "filename": "PROPOSED_CSS-L3_PROPERTY_READER.md",
+          "sha256": "1edd0817ed9c609af1a5728e8cbc6aa24acae1985800a3ff4b0d0e477e7a0fc7"
+        }
+      ]
+    },
+    {
+      "record_set": "genealogy",
+      "path": "genealogy.json",
+      "expanded_semantic_sha256": "e7fac1baab43f414bb6a2c1a2debf5ef4a0b48ca88781027d1b88e69b73e869b",
+      "source_bindings": [
+        {
+          "filename": "CURRENT_GENEALOGY_EXCERPT_SOURCE_MAP.json",
+          "sha256": "a1a20c37a0feee8406ffdb91b969053a8b3889bc5bb591c02fe20e6524037ac7"
+        }
+      ]
+    },
+    {
+      "record_set": "ordered-directions",
+      "path": "ordered-directions.json",
+      "expanded_semantic_sha256": "61565900c8b2100e4f892f8c288cec97a277f41f8c174cc0be37181dead7d137",
+      "source_bindings": [
+        {
+          "filename": "DIRECTION_COVERAGE.jsonl",
+          "sha256": "dea9913e81e9aa1e94985ebf4a0632e52597516de3991e2085bb4e73081e6d7d"
+        }
+      ]
+    },
+    {
+      "record_set": "native_property_predicate",
+      "path": "native_property_predicate.json",
+      "expanded_semantic_sha256": "7200967aaccda1ce087c5cfe7a53b82ae7fc988100cc1c4c0de1e83c9897b41a",
+      "source_bindings": [
+        {
+          "filename": "SCIENTIFIC_RECORDS.jsonl",
+          "sha256": "a1190780464ab6cd5c6de38f0804fe60888e3924b9ddea27a207fff7b41550c8"
+        }
+      ]
+    },
+    {
+      "record_set": "semantic_group",
+      "path": "semantic_group.json",
+      "expanded_semantic_sha256": "86ae1c6adef6c6a9b455409a8e6502ca3ea8cdc350c7b1a87b576705bbb10e46",
+      "source_bindings": [
+        {
+          "filename": "SCIENTIFIC_RECORDS.jsonl",
+          "sha256": "a1190780464ab6cd5c6de38f0804fe60888e3924b9ddea27a207fff7b41550c8"
+        }
+      ]
+    },
+    {
+      "record_set": "relation_rule",
+      "path": "relation_rule.json",
+      "expanded_semantic_sha256": "36788278ae87f7c42e0eafbca0c9dc6e35f7910b74072426e0f5f7f81d633f3c",
+      "source_bindings": [
+        {
+          "filename": "SCIENTIFIC_RECORDS.jsonl",
+          "sha256": "a1190780464ab6cd5c6de38f0804fe60888e3924b9ddea27a207fff7b41550c8"
+        }
+      ]
+    },
+    {
+      "record_set": "configuration",
+      "path": "configuration.json",
+      "expanded_semantic_sha256": "62e73fe449bade00ecddf75e0fd2f592dce1624a1df680a9639f0b76fd823039",
+      "source_bindings": [
+        {
+          "filename": "SCIENTIFIC_RECORDS.jsonl",
+          "sha256": "a1190780464ab6cd5c6de38f0804fe60888e3924b9ddea27a207fff7b41550c8"
+        }
+      ]
+    },
+    {
+      "record_set": "higher_order_finding",
+      "path": "higher_order_finding.json",
+      "expanded_semantic_sha256": "b8dff46d8715d3b2ef85d21446843b23ecc9935f9e378c24b3b8b33a14caedc4",
+      "source_bindings": [
+        {
+          "filename": "SCIENTIFIC_RECORDS.jsonl",
+          "sha256": "a1190780464ab6cd5c6de38f0804fe60888e3924b9ddea27a207fff7b41550c8"
+        }
+      ]
+    },
+    {
+      "record_set": "novelty_assessment",
+      "path": "novelty_assessment.json",
+      "expanded_semantic_sha256": "ed710bb50f8c257369774f2d893850244f21bf3a91b3e336efc00dc41977b530",
+      "source_bindings": [
+        {
+          "filename": "SCIENTIFIC_RECORDS.jsonl",
+          "sha256": "a1190780464ab6cd5c6de38f0804fe60888e3924b9ddea27a207fff7b41550c8"
+        }
+      ]
+    },
+    {
+      "record_set": "scientific_claim",
+      "path": "scientific_claim.json",
+      "expanded_semantic_sha256": "59c13ff1398d777c49f90388c5b66e79294caca9794a4533faea2532d12b54a2",
+      "source_bindings": [
+        {
+          "filename": "SCIENTIFIC_RECORDS.jsonl",
+          "sha256": "a1190780464ab6cd5c6de38f0804fe60888e3924b9ddea27a207fff7b41550c8"
+        }
+      ]
+    },
+    {
+      "record_set": "criticism_and_response",
+      "path": "criticism_and_response.json",
+      "expanded_semantic_sha256": "b881e82816a08b55dc6be4e38f6b4d14a7985c4d95a6058219ebede8fe77e141",
+      "source_bindings": [
+        {
+          "filename": "SCIENTIFIC_RECORDS.jsonl",
+          "sha256": "a1190780464ab6cd5c6de38f0804fe60888e3924b9ddea27a207fff7b41550c8"
+        }
+      ]
+    },
+    {
+      "record_set": "open_question",
+      "path": "open_question.json",
+      "expanded_semantic_sha256": "498c0548c76d044fe6b9016265ff145c6686adb04336f80ddb24471ef0fb21bd",
+      "source_bindings": [
+        {
+          "filename": "SCIENTIFIC_RECORDS.jsonl",
+          "sha256": "a1190780464ab6cd5c6de38f0804fe60888e3924b9ddea27a207fff7b41550c8"
+        }
+      ]
+    },
+    {
+      "record_set": "negative_block",
+      "path": "negative_block.json",
+      "expanded_semantic_sha256": "39d0cf4579d5dfa12e8ff4c9539feb8a125400bce48e009f8f991f7b702070b1",
+      "source_bindings": [
+        {
+          "filename": "SCIENTIFIC_RECORDS.jsonl",
+          "sha256": "a1190780464ab6cd5c6de38f0804fe60888e3924b9ddea27a207fff7b41550c8"
+        }
+      ]
+    },
+    {
+      "record_set": "unresolved_direction",
+      "path": "unresolved_direction.json",
+      "expanded_semantic_sha256": "5d86f0db131dd9ed64dc7a77e0f87a89f56bfcff99dbac27ec89246a97170c85",
+      "source_bindings": [
+        {
+          "filename": "SCIENTIFIC_RECORDS.jsonl",
+          "sha256": "a1190780464ab6cd5c6de38f0804fe60888e3924b9ddea27a207fff7b41550c8"
+        }
+      ]
+    },
+    {
+      "record_set": "semantic_counter_control",
+      "path": "semantic_counter_control.json",
+      "expanded_semantic_sha256": "1c4e00b6ece9b23ac462ccba3dc3f25d3b49a698c205353703d5f4e8a695b28d",
+      "source_bindings": [
+        {
+          "filename": "SCIENTIFIC_RECORDS.jsonl",
+          "sha256": "a1190780464ab6cd5c6de38f0804fe60888e3924b9ddea27a207fff7b41550c8"
+        }
+      ]
+    },
+    {
+      "record_set": "r12_native_frame",
+      "path": "r12_native_frame.json",
+      "expanded_semantic_sha256": "a31d86a8e32e871302b864e217bc7b6bd1b42857941999ebf823cab0e282e5be",
+      "source_bindings": [
+        {
+          "filename": "SCIENTIFIC_RECORDS.jsonl",
+          "sha256": "a1190780464ab6cd5c6de38f0804fe60888e3924b9ddea27a207fff7b41550c8"
+        }
+      ]
+    },
+    {
+      "record_set": "r12_native_direction",
+      "path": "r12_native_direction.json",
+      "expanded_semantic_sha256": "03d7ba6ce4dc85ca585b4bfbb1991ff868138dfb38e4fa8a3c08397db3600bc3",
+      "source_bindings": [
+        {
+          "filename": "SCIENTIFIC_RECORDS.jsonl",
+          "sha256": "a1190780464ab6cd5c6de38f0804fe60888e3924b9ddea27a207fff7b41550c8"
+        }
+      ]
+    },
+    {
+      "record_set": "r12_negative_rationale",
+      "path": "r12_negative_rationale.json",
+      "expanded_semantic_sha256": "aef0477945811dbaefcfb7f6aa5d0aa1158a929fb042a79ad0be39dcbfd1c38d",
+      "source_bindings": [
+        {
+          "filename": "SCIENTIFIC_RECORDS.jsonl",
+          "sha256": "a1190780464ab6cd5c6de38f0804fe60888e3924b9ddea27a207fff7b41550c8"
+        }
+      ]
+    },
+    {
+      "record_set": "cumulative_directional_judgment",
+      "path": "cumulative_directional_judgment.json",
+      "expanded_semantic_sha256": "65df366272b8fa85cbf48340c4e47af8089637d0d5a31770745971976613cded",
+      "source_bindings": [
+        {
+          "filename": "SCIENTIFIC_RECORDS.jsonl",
+          "sha256": "a1190780464ab6cd5c6de38f0804fe60888e3924b9ddea27a207fff7b41550c8"
+        }
+      ]
+    },
+    {
+      "record_set": "author_self_critique",
+      "path": "author_self_critique.json",
+      "expanded_semantic_sha256": "58f8cd80e00ec8050feb22d065477fa561080528562dc0919b28d30e8eb42f68",
+      "source_bindings": [
+        {
+          "filename": "SCIENTIFIC_RECORDS.jsonl",
+          "sha256": "a1190780464ab6cd5c6de38f0804fe60888e3924b9ddea27a207fff7b41550c8"
+        }
+      ]
+    },
+    {
+      "record_set": "author_constructed_case",
+      "path": "author_constructed_case.json",
+      "expanded_semantic_sha256": "a314232e5ab8944989500e7871384e710180fe176ba55a7191c5a90f0c92a41f",
+      "source_bindings": [
+        {
+          "filename": "SCIENTIFIC_RECORDS.jsonl",
+          "sha256": "a1190780464ab6cd5c6de38f0804fe60888e3924b9ddea27a207fff7b41550c8"
+        }
+      ]
+    },
+    {
+      "record_set": "author_case_check",
+      "path": "author_case_check.json",
+      "expanded_semantic_sha256": "4a42e05f822e5d6cb01969d72d736ccfd28cf1be6480f9c89a6c427ebdf18ade",
+      "source_bindings": [
+        {
+          "filename": "SCIENTIFIC_RECORDS.jsonl",
+          "sha256": "a1190780464ab6cd5c6de38f0804fe60888e3924b9ddea27a207fff7b41550c8"
+        }
+      ]
+    },
+    {
+      "record_set": "accepted_review_findings",
+      "path": "accepted_review_findings.json",
+      "expanded_semantic_sha256": "6c7d525702a7508a8b5c0bafdbb991ae34fc2c677f8657c026c14d5a6738406c",
+      "source_bindings": [
+        {
+          "filename": "SCIENTIFIC_RECORDS.jsonl",
+          "sha256": "a1190780464ab6cd5c6de38f0804fe60888e3924b9ddea27a207fff7b41550c8"
+        }
+      ]
+    },
+    {
+      "record_set": "accepted_review_exposure",
+      "path": "accepted_review_exposure.json",
+      "expanded_semantic_sha256": "d15fe43d9c74bb5a67ba72c050f4693532f60447a8cf3dd972c9e2b193cd65b5",
+      "source_bindings": [
+        {
+          "filename": "SCIENTIFIC_RECORDS.jsonl",
+          "sha256": "a1190780464ab6cd5c6de38f0804fe60888e3924b9ddea27a207fff7b41550c8"
+        }
+      ]
+    },
+    {
+      "record_set": "accepted_review_read_mask",
+      "path": "accepted_review_read_mask.json",
+      "expanded_semantic_sha256": "a505a7ed7db48622e0c9cf32c6994d946f7db29f60d62e60307e2d77ea26a7de",
+      "source_bindings": [
+        {
+          "filename": "SCIENTIFIC_RECORDS.jsonl",
+          "sha256": "a1190780464ab6cd5c6de38f0804fe60888e3924b9ddea27a207fff7b41550c8"
+        }
+      ]
+    },
+    {
+      "record_set": "accepted_adversarial_evidence",
+      "path": "accepted_adversarial_evidence.json",
+      "expanded_semantic_sha256": "04e156740f63bb4e121348bb3b6b05142d9061aa429c55d1a635ac69ce99ddee",
+      "source_bindings": [
+        {
+          "filename": "SCIENTIFIC_RECORDS.jsonl",
+          "sha256": "a1190780464ab6cd5c6de38f0804fe60888e3924b9ddea27a207fff7b41550c8"
+        }
+      ]
+    },
+    {
+      "record_set": "scope_or_history_record",
+      "path": "scope_or_history_record.json",
+      "expanded_semantic_sha256": "b4a4040095b9b4ac62128dd20a0a59d8404defa99d9918304481213e69e18a9c",
+      "source_bindings": [
+        {
+          "filename": "SCIENTIFIC_RECORDS.jsonl",
+          "sha256": "a1190780464ab6cd5c6de38f0804fe60888e3924b9ddea27a207fff7b41550c8"
+        }
+      ]
+    },
+    {
+      "record_set": "prior_review_receipt",
+      "path": "prior_review_receipt.json",
+      "expanded_semantic_sha256": "f4d81ba8ec9e42ad7dbdbc13088225521f0337a4c99eb5b11a6aaa006ae8760a",
+      "source_bindings": [
+        {
+          "filename": "SCIENTIFIC_RECORDS.jsonl",
+          "sha256": "a1190780464ab6cd5c6de38f0804fe60888e3924b9ddea27a207fff7b41550c8"
+        }
+      ]
+    },
+    {
+      "record_set": "alternative_or_removal",
+      "path": "alternative_or_removal.json",
+      "expanded_semantic_sha256": "0a95c12373b990a65189dcf27652846aca6a727103d46f209772a5a011e15787",
+      "source_bindings": [
+        {
+          "filename": "ALTERNATIVES.jsonl",
+          "sha256": "58b6f89b6643b93310fa01f409eebb44e4cab536efb971d5283f200d5a753fbe"
+        }
+      ]
+    },
+    {
+      "record_set": "citation_identity",
+      "path": "citation_identity.json",
+      "expanded_semantic_sha256": "1bd57281e8d0e2fbf40d02456d51169f2e28af095846c562f2db60b4682030d0",
+      "source_bindings": [
+        {
+          "filename": "CITATION_IDENTITIES.jsonl",
+          "sha256": "132b67cbd721813b5e80b5eae1fbb93a404d7c56eef4c1d70d9a9b33f1943aec"
+        }
+      ]
+    }
+  ],
+  "rule": "File equality identifies source bytes; it does not create semantic reading credit, primary-source access, review or acceptance."
+}

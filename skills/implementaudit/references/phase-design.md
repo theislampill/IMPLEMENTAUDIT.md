@@ -370,13 +370,27 @@ shared defects and optimisation. Recalibration requires independent evidence,
 an old/new bridge and reconsideration of materially affected prior
 conclusions.
 
+Identify the actual sampled or assigned experimental unit, the observation
+or technical-repeat unit, and material dependence. Match uncertainty and
+error assessment to the design actually run. Correlated or repeated
+observations may add justified conditional information or measurement
+precision; retain that contribution without counting them as independent
+replication or treating a fitted model as new assigned units. Judge obtained
+evidence by its validity and identifiable information. Acquisition cost
+governs whether to seek more evidence; it does not retroactively invalidate
+a sound observation.
+
 Account for attempted, missing, censored, excluded and selected units;
 preserve selection reasons and bound inference when the missingness mechanism
 is unknown. Exhaustive enumeration replaces sampling only for the closed
 population checked. Carry uncertainty far enough to discriminate the action; a
-conservative bound may suffice. Control limits detect process change;
-requirements/tolerances govern conformance, with justified guard bands or
-decision rules for uncertain results. Report consequential effect magnitude
+conservative bound may suffice. Control limits flag departures from a specified observed-stream baseline
+under its calibration assumptions; a signal alone proves neither latent
+process change nor its cause. Requirements and tolerances govern conformance,
+with justified guard bands or decision rules for uncertain results.
+Cause-specific repair needs discriminating cause evidence; separately
+justified temporary containment may proceed while causal identity remains
+unresolved. Report consequential effect magnitude
 and uncertainty; empirical equivalence or noninferiority needs a justified
 margin fixed independently of observed results. A non-significant difference
 is not equivalence.

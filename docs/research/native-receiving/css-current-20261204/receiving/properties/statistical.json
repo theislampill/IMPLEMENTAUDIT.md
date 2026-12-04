@@ -1,0 +1,982 @@
+{
+  "scope": "Source-level current qualified science receiving and disposition, not a runtime acceptance register or new operational gate. Main and selected LAW baseline deliberately separate.",
+  "reader": "/root/statistical_receiving",
+  "read_date": "2026-12-04",
+  "composed_source_baseline": "05756e7ecf781de05bdc1a75d61b590013ea3d49",
+  "observed_main": "fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5",
+  "source_semantic_sha256": "708ffc2fd6cdcdef00d515a58e5285fccd623aa2f3f1bc1cd11723ae79c94835",
+  "owners": {
+    "P4-16": {
+      "file": "skills/implementaudit/references/phase-design.md",
+      "anchor": "Rule P4-16: Post-failure evaluator mutation (#164)",
+      "at_main": true
+    },
+    "P4-17": {
+      "file": "skills/implementaudit/references/phase-design.md",
+      "anchor": "Rule P4-17 — Triggered state-synthesis acceptance",
+      "at_main": true
+    },
+    "CE1": {
+      "file": "skills/implementaudit/references/phase-design.md",
+      "anchor": "Conditional evidence distinctions: empirical property/fitness, varied factors, disagreement and references",
+      "at_main": false
+    },
+    "CE2": {
+      "file": "skills/implementaudit/references/phase-design.md",
+      "anchor": "Conditional evidence distinctions: units/selection, uncertainty, conformance and equivalence",
+      "at_main": false
+    },
+    "CE3": {
+      "file": "skills/implementaudit/references/phase-design.md",
+      "anchor": "Conditional evidence distinctions: experiments, opportunity set, stopping, monitoring and transport",
+      "at_main": false
+    },
+    "CE4": {
+      "file": "skills/implementaudit/references/phase-design.md",
+      "anchor": "Conditional evidence distinctions: simulation/formal scope and cheap exact alternatives",
+      "at_main": false
+    },
+    "PL": {
+      "file": "skills/implementaudit/references/planning-depth.md",
+      "anchor": "Engineering-value admission and control lifecycle; Material feedback, outcome and control choices (latter LAW-only)",
+      "at_main": "partial_existing_lifecycle_owner; LAW adds material feedback/outcome distinctions"
+    },
+    "CA": {
+      "file": "skills/implementaudit/references/child-agents.md",
+      "anchor": "Exploratory hypothesis discrimination; Independence is evidential",
+      "at_main": true
+    },
+    "AI": {
+      "file": "skills/audit-implement/SKILL.md",
+      "anchor": "Claim support and correlated observations",
+      "at_main": true
+    },
+    "G1": {
+      "file": "skills/implementaudit/references/phase-design.md",
+      "anchor": "Proposed empirical units/dependence clarification in existing Conditional evidence distinctions",
+      "at_main": false,
+      "status": "PROPOSED_NOT_IMPLEMENTED_BY_RECEIVING_AGENT"
+    },
+    "G2": {
+      "file": "skills/implementaudit/references/phase-design.md",
+      "anchor": "Proposed observed-stream signal/cause clarification in existing Conditional evidence distinctions",
+      "at_main": false,
+      "status": "PROPOSED_NOT_IMPLEMENTED_BY_RECEIVING_AGENT"
+    }
+  },
+  "properties": [
+    {
+      "id": "P001",
+      "name": "Define the decision-relevant measurand or construct before quantification",
+      "source_locator": "data/CSS-L2-properties.json#/properties/0",
+      "source_status": "STRONGLY_RETAINED",
+      "selected_composed_source_assessment": "ADEQUATE_AT_COMPOSED_SOURCE",
+      "source_owners": [
+        "CE1"
+      ],
+      "rationale_and_nontrigger": "A repeatable score of the wrong construct cannot govern; the current owner fixes property, consumer, population and error before measuring.",
+      "main_delivery": "PENDING_LAW_COMPOSED_DELIVERY",
+      "observed_operational_status": "NOT_ASSESSED_NO_NEW_RUNTIME_RECEIPT"
+    },
+    {
+      "id": "P002",
+      "name": "Establish measurement-system fitness before metric governance",
+      "source_locator": "data/CSS-L2-properties.json#/properties/1",
+      "source_status": "MEASUREMENT_PRECONDITION_PROPERTY",
+      "selected_composed_source_assessment": "ADEQUATE_AT_COMPOSED_SOURCE",
+      "source_owners": [
+        "CE1",
+        "P4-16",
+        "P4-17"
+      ],
+      "rationale_and_nontrigger": "Fitness is decision-specific discrimination and evaluator independence; a general instrument quality label is insufficient.",
+      "main_delivery": "PENDING_LAW_COMPOSED_DELIVERY",
+      "observed_operational_status": "NOT_ASSESSED_NO_NEW_RUNTIME_RECEIPT"
+    },
+    {
+      "id": "P003",
+      "name": "Calibration and metrological traceability where decision-relevant",
+      "source_locator": "data/CSS-L2-properties.json#/properties/2",
+      "source_status": "MEASUREMENT_PRECONDITION_PROPERTY",
+      "selected_composed_source_assessment": "NARROW_APPLICATION_ONLY",
+      "source_owners": [
+        "CE1"
+      ],
+      "rationale_and_nontrigger": "Use the purpose-appropriate reference/range; document provenance alone is not a metrological chain and calibration alone is not fitness. No new calibration programme.",
+      "main_delivery": "PENDING_LAW_COMPOSED_DELIVERY",
+      "observed_operational_status": "NOT_ASSESSED_NO_NEW_RUNTIME_RECEIPT"
+    },
+    {
+      "id": "P004",
+      "name": "Keep bias/accuracy distinct from precision",
+      "source_locator": "data/CSS-L2-properties.json#/properties/3",
+      "source_status": "MEASUREMENT_PRECONDITION_PROPERTY",
+      "selected_composed_source_assessment": "ADEQUATE_AT_COMPOSED_SOURCE",
+      "source_owners": [
+        "CE1"
+      ],
+      "rationale_and_nontrigger": "Systematic error and precision remain separate; repeated readings cannot remove a common bias.",
+      "main_delivery": "PENDING_LAW_COMPOSED_DELIVERY",
+      "observed_operational_status": "NOT_ASSESSED_NO_NEW_RUNTIME_RECEIPT"
+    },
+    {
+      "id": "P005",
+      "name": "Distinguish repeatability, reproducibility and validity",
+      "source_locator": "data/CSS-L2-properties.json#/properties/4",
+      "source_status": "MEASUREMENT_PRECONDITION_PROPERTY",
+      "selected_composed_source_assessment": "NARROW_PATCH_PROPOSED",
+      "source_owners": [
+        "CE1",
+        "G1"
+      ],
+      "rationale_and_nontrigger": "Existing varied-factor language is sound; the general unit/dependence clause makes justified technical-repeat information explicit without promoting repeatability to reproducibility or validity.",
+      "main_delivery": "PENDING_LAW_COMPOSED_DELIVERY",
+      "observed_operational_status": "NOT_ASSESSED_NO_NEW_RUNTIME_RECEIPT"
+    },
+    {
+      "id": "P006",
+      "name": "Match resolution, sensitivity, specificity and threshold discrimination to the decision",
+      "source_locator": "data/CSS-L2-properties.json#/properties/5",
+      "source_status": "MEASUREMENT_PRECONDITION_PROPERTY",
+      "selected_composed_source_assessment": "ADEQUATE_AT_COMPOSED_SOURCE",
+      "source_owners": [
+        "CE1",
+        "P4-17"
+      ],
+      "rationale_and_nontrigger": "The same consequential decision governs resolution, false alarms, misses and threshold; direct authoritative discrimination remains sufficient.",
+      "main_delivery": "PENDING_LAW_COMPOSED_DELIVERY",
+      "observed_operational_status": "NOT_ASSESSED_NO_NEW_RUNTIME_RECEIPT"
+    },
+    {
+      "id": "P007",
+      "name": "Carry measurement uncertainty into engineering decisions",
+      "source_locator": "data/CSS-L2-properties.json#/properties/6",
+      "source_status": "MEASUREMENT_PRECONDITION_PROPERTY",
+      "selected_composed_source_assessment": "ADEQUATE_AT_COMPOSED_SOURCE",
+      "source_owners": [
+        "CE2"
+      ],
+      "rationale_and_nontrigger": "Carry uncertainty only far enough to distinguish the actual action; conservative bounds may settle it without a full budget ritual.",
+      "main_delivery": "PENDING_LAW_COMPOSED_DELIVERY",
+      "observed_operational_status": "NOT_ASSESSED_NO_NEW_RUNTIME_RECEIPT"
+    },
+    {
+      "id": "P008",
+      "name": "Evaluate inter-rater/evaluator agreement with a design matched to use",
+      "source_locator": "data/CSS-L2-properties.json#/properties/7",
+      "source_status": "MEASUREMENT_PRECONDITION_PROPERTY",
+      "selected_composed_source_assessment": "ADEQUATE_AT_COMPOSED_SOURCE",
+      "source_owners": [
+        "CE1"
+      ],
+      "rationale_and_nontrigger": "Inspect case and boundary disagreements for the actual use. Unresolved disagreement holds only the dependent stable-evaluator claim; legitimate adjudication/authority remains distinct.",
+      "main_delivery": "PENDING_LAW_COMPOSED_DELIVERY",
+      "observed_operational_status": "NOT_ASSESSED_NO_NEW_RUNTIME_RECEIPT"
+    },
+    {
+      "id": "P009",
+      "name": "Test measurement invariance and transport across contexts",
+      "source_locator": "data/CSS-L2-properties.json#/properties/8",
+      "source_status": "MEASUREMENT_PRECONDITION_PROPERTY",
+      "selected_composed_source_assessment": "ADEQUATE_AT_COMPOSED_SOURCE",
+      "source_owners": [
+        "CE1",
+        "CE3"
+      ],
+      "rationale_and_nontrigger": "Covered range/context and tested transport bound equivalence; no universal invariance claim from one score.",
+      "main_delivery": "PENDING_LAW_COMPOSED_DELIVERY",
+      "observed_operational_status": "NOT_ASSESSED_NO_NEW_RUNTIME_RECEIPT"
+    },
+    {
+      "id": "P010",
+      "name": "Monitor evaluator/instrument drift and require independent recalibration evidence",
+      "source_locator": "data/CSS-L2-properties.json#/properties/9",
+      "source_status": "RETAINED_IN_EVOLVED_FORM",
+      "selected_composed_source_assessment": "ADEQUATE_AT_COMPOSED_SOURCE",
+      "source_owners": [
+        "CE1",
+        "P4-16"
+      ],
+      "rationale_and_nontrigger": "Independent defect/context evidence plus old/new bridge governs recalibration and materially affected prior conclusions.",
+      "main_delivery": "PENDING_LAW_COMPOSED_DELIVERY",
+      "observed_operational_status": "NOT_ASSESSED_NO_NEW_RUNTIME_RECEIPT"
+    },
+    {
+      "id": "P011",
+      "name": "Use representative reference standards and challenge shared-reference bias",
+      "source_locator": "data/CSS-L2-properties.json#/properties/10",
+      "source_status": "MEASUREMENT_PRECONDITION_PROPERTY",
+      "selected_composed_source_assessment": "ADEQUATE_AT_COMPOSED_SOURCE",
+      "source_owners": [
+        "CE1",
+        "P4-16"
+      ],
+      "rationale_and_nontrigger": "Reference range and resistance to shared defects/optimization prevent a protected but unrepresentative reference from self-authenticating.",
+      "main_delivery": "PENDING_LAW_COMPOSED_DELIVERY",
+      "observed_operational_status": "NOT_ASSESSED_NO_NEW_RUNTIME_RECEIPT"
+    },
+    {
+      "id": "P012",
+      "name": "Preserve data provenance, preprocessing, version and lineage",
+      "source_locator": "data/CSS-L2-properties.json#/properties/11",
+      "source_status": "STRONGLY_RETAINED",
+      "selected_composed_source_assessment": "ADEQUATE_EXISTING_MAIN_OWNER",
+      "source_owners": [
+        "P4-16",
+        "P4-17",
+        "AI"
+      ],
+      "rationale_and_nontrigger": "Current identity, stimulus/population/contract deltas and received evidence preserve necessary lineage; retain historical unproved row-level activation.",
+      "main_delivery": "EXISTING_MAIN_NATIVE_OWNER_ONLY_FINAL_CSS_REVALIDATION_PENDING",
+      "observed_operational_status": "NOT_ASSESSED_NO_NEW_RUNTIME_RECEIPT"
+    },
+    {
+      "id": "P013",
+      "name": "Model missingness, censoring, exclusions and selection mechanisms",
+      "source_locator": "data/CSS-L2-properties.json#/properties/12",
+      "source_status": "MEASUREMENT_PRECONDITION_PROPERTY",
+      "selected_composed_source_assessment": "ADEQUATE_AT_COMPOSED_SOURCE",
+      "source_owners": [
+        "CE2"
+      ],
+      "rationale_and_nontrigger": "Attempted, missing, censored, excluded and selected units remain in the inference account; unknown missingness limits the claim.",
+      "main_delivery": "PENDING_LAW_COMPOSED_DELIVERY",
+      "observed_operational_status": "NOT_ASSESSED_NO_NEW_RUNTIME_RECEIPT"
+    },
+    {
+      "id": "P014",
+      "name": "Account for measurement intervention, destruction and contamination",
+      "source_locator": "data/CSS-L2-properties.json#/properties/13",
+      "source_status": "CONTEXT_DEPENDENT",
+      "selected_composed_source_assessment": "NARROW_APPLICATION_ONLY",
+      "source_owners": [
+        "CE1",
+        "CE2",
+        "G1"
+      ],
+      "rationale_and_nontrigger": "Intervention/destruction/carryover can alter observed units. Use the actual observation/assignment history when relevant; no universal fresh-unit or counterbalance mandate.",
+      "main_delivery": "PENDING_LAW_COMPOSED_DELIVERY",
+      "observed_operational_status": "NOT_ASSESSED_NO_NEW_RUNTIME_RECEIPT"
+    },
+    {
+      "id": "P015",
+      "name": "Discriminate routine/common variation from evidence of a changed process",
+      "source_locator": "data/CSS-L2-properties.json#/properties/14",
+      "source_status": "RETAINED_IN_EVOLVED_FORM",
+      "selected_composed_source_assessment": "NARROW_PATCH_PROPOSED",
+      "source_owners": [
+        "CE2",
+        "G2"
+      ],
+      "rationale_and_nontrigger": "Replace unqualified process-change wording: an observed-stream signal can occur without latent change or identified cause; separately justified containment may still precede diagnosis.",
+      "main_delivery": "PENDING_LAW_COMPOSED_DELIVERY",
+      "observed_operational_status": "NOT_ASSESSED_NO_NEW_RUNTIME_RECEIPT"
+    },
+    {
+      "id": "P016",
+      "name": "Choose rational subgroups and model dependence rather than count correlated observations as sample size",
+      "source_locator": "data/CSS-L2-properties.json#/properties/15",
+      "source_status": "ASSUMPTION_SENSITIVE",
+      "selected_composed_source_assessment": "NARROW_PATCH_PROPOSED",
+      "source_owners": [
+        "G1"
+      ],
+      "rationale_and_nontrigger": "Actual sampling/assignment unit and covariance govern information. Correlated observations are neither iid sample-size inflation nor automatically worthless.",
+      "main_delivery": "PENDING_LAW_COMPOSED_DELIVERY",
+      "observed_operational_status": "NOT_ASSESSED_NO_NEW_RUNTIME_RECEIPT"
+    },
+    {
+      "id": "P017",
+      "name": "Keep statistical control limits separate from engineering specifications and tolerances",
+      "source_locator": "data/CSS-L2-properties.json#/properties/16",
+      "source_status": "STRONGLY_RETAINED",
+      "selected_composed_source_assessment": "ADEQUATE_WITH_SIGNAL_CLARIFICATION",
+      "source_owners": [
+        "CE2",
+        "G2"
+      ],
+      "rationale_and_nontrigger": "Requirements/tolerances and uncertain conformance remain separate from calibrated chart limits; change detection is not conformance or causal diagnosis.",
+      "main_delivery": "PENDING_LAW_COMPOSED_DELIVERY",
+      "observed_operational_status": "NOT_ASSESSED_NO_NEW_RUNTIME_RECEIPT"
+    },
+    {
+      "id": "P018",
+      "name": "Establish a justified regime or time model before capability interpretation or long-run prediction",
+      "source_locator": "data/CSS-L2-properties.json#/properties/17",
+      "source_status": "STRONGLY_RETAINED",
+      "selected_composed_source_assessment": "NARROW_APPLICATION_ONLY",
+      "source_owners": [
+        "CE3",
+        "AI"
+      ],
+      "rationale_and_nontrigger": "A justified regime or conditional/time model bounds prediction; global stationarity is unnecessary and a current direct observation may settle a narrower state question.",
+      "main_delivery": "PENDING_LAW_COMPOSED_DELIVERY",
+      "observed_operational_status": "NOT_ASSESSED_NO_NEW_RUNTIME_RECEIPT"
+    },
+    {
+      "id": "P019",
+      "name": "Use capability indices only conditionally on stability, distribution and measurement fitness",
+      "source_locator": "data/CSS-L2-properties.json#/properties/18",
+      "source_status": "ASSUMPTION_SENSITIVE",
+      "selected_composed_source_assessment": "NARROW_APPLICATION_ONLY",
+      "source_owners": [
+        "CE1",
+        "CE3",
+        "AI"
+      ],
+      "rationale_and_nontrigger": "No generic capability-index evaluator is warranted. If the user makes a capability claim, verify actual regime/distribution/measurement assumptions and scope.",
+      "main_delivery": "PENDING_LAW_COMPOSED_DELIVERY",
+      "observed_operational_status": "NOT_ASSESSED_NO_NEW_RUNTIME_RECEIPT"
+    },
+    {
+      "id": "P020",
+      "name": "Prevent tampering and overadjustment to routine variation",
+      "source_locator": "data/CSS-L2-properties.json#/properties/19",
+      "source_status": "STRONGLY_RETAINED",
+      "selected_composed_source_assessment": "ADEQUATE_WITH_SIGNAL_CLARIFICATION",
+      "source_owners": [
+        "P4-17",
+        "PL",
+        "G2"
+      ],
+      "rationale_and_nontrigger": "No reactive cause-specific repair from routine noise alone; direct independently established defect or planned valuable learning remains legitimate.",
+      "main_delivery": "PENDING_LAW_COMPOSED_DELIVERY",
+      "observed_operational_status": "NOT_ASSESSED_NO_NEW_RUNTIME_RECEIPT"
+    },
+    {
+      "id": "P021",
+      "name": "Design monitoring economically around false-alarm, missed-shift and delay costs",
+      "source_locator": "data/CSS-L2-properties.json#/properties/20",
+      "source_status": "CONTEXT_DEPENDENT",
+      "selected_composed_source_assessment": "ADEQUATE_AT_COMPOSED_SOURCE",
+      "source_owners": [
+        "P4-17",
+        "CE3",
+        "PL"
+      ],
+      "rationale_and_nontrigger": "False alarms, misses, delay, actual response capacity and acquisition cost share one horizon; lower alarm counts alone do not establish benefit.",
+      "main_delivery": "PENDING_LAW_COMPOSED_DELIVERY",
+      "observed_operational_status": "NOT_ASSESSED_NO_NEW_RUNTIME_RECEIPT"
+    },
+    {
+      "id": "P022",
+      "name": "Adapt monitoring to autocorrelation, seasonality, drift and nonstationarity",
+      "source_locator": "data/CSS-L2-properties.json#/properties/21",
+      "source_status": "RETAINED_IN_EVOLVED_FORM",
+      "selected_composed_source_assessment": "ADEQUATE_WITH_SIGNAL_CLARIFICATION",
+      "source_owners": [
+        "CE3",
+        "G2"
+      ],
+      "rationale_and_nontrigger": "Dynamic observed-stream baseline and actual calibration can be valid under dependence; rebaseline/control assumptions remain explicit rather than requiring global stationarity.",
+      "main_delivery": "PENDING_LAW_COMPOSED_DELIVERY",
+      "observed_operational_status": "NOT_ASSESSED_NO_NEW_RUNTIME_RECEIPT"
+    },
+    {
+      "id": "P023",
+      "name": "Stratify mixtures, high-mix/low-volume and changing populations before aggregation",
+      "source_locator": "data/CSS-L2-properties.json#/properties/22",
+      "source_status": "CONTEXT_DEPENDENT",
+      "selected_composed_source_assessment": "ADEQUATE_AT_COMPOSED_SOURCE",
+      "source_owners": [
+        "CE2",
+        "CE3"
+      ],
+      "rationale_and_nontrigger": "Preserve material mixtures, pretreatment nuisance factors and interactions; an aggregate or adjusted average cannot conceal an opposite subgroup effect.",
+      "main_delivery": "PENDING_LAW_COMPOSED_DELIVERY",
+      "observed_operational_status": "NOT_ASSESSED_NO_NEW_RUNTIME_RECEIPT"
+    },
+    {
+      "id": "P024",
+      "name": "Use context-adapted multivariate, rare-event, short-run or change-point monitoring only when its added discrimination pays",
+      "source_locator": "data/CSS-L2-properties.json#/properties/23",
+      "source_status": "CONTEXT_DEPENDENT",
+      "selected_composed_source_assessment": "NARROW_APPLICATION_ONLY",
+      "source_owners": [
+        "CE3",
+        "P4-17"
+      ],
+      "rationale_and_nontrigger": "Rare/multivariate/change-point machinery needs incremental discrimination and interpretable response over a cheap baseline; no chart quota.",
+      "main_delivery": "PENDING_LAW_COMPOSED_DELIVERY",
+      "observed_operational_status": "NOT_ASSESSED_NO_NEW_RUNTIME_RECEIPT"
+    },
+    {
+      "id": "P025",
+      "name": "Design sampling to represent the decision population and selection process",
+      "source_locator": "data/CSS-L2-properties.json#/properties/24",
+      "source_status": "STRONGLY_RETAINED",
+      "selected_composed_source_assessment": "ADEQUATE_AT_COMPOSED_SOURCE",
+      "source_owners": [
+        "CE1",
+        "CE2"
+      ],
+      "rationale_and_nontrigger": "Target population and all attempted/selected units bound the sample claim; complete enumeration covers only its closed population.",
+      "main_delivery": "PENDING_LAW_COMPOSED_DELIVERY",
+      "observed_operational_status": "NOT_ASSESSED_NO_NEW_RUNTIME_RECEIPT"
+    },
+    {
+      "id": "P026",
+      "name": "Use acceptance sampling only for bounded lot-disposition decisions where inspection cost or destruction justifies it",
+      "source_locator": "data/CSS-L2-properties.json#/properties/25",
+      "source_status": "DOMAIN_SPECIFIC",
+      "selected_composed_source_assessment": "NARROW_APPLICATION_ONLY",
+      "source_owners": [
+        "P4-17",
+        "AI"
+      ],
+      "rationale_and_nontrigger": "Lot disposition is a bounded domain method with inspection-error/risk conditions. It may supply actual recovery work/evidence but cannot establish process restoration or authority alone.",
+      "main_delivery": "EXISTING_MAIN_NATIVE_OWNER_ONLY_FINAL_CSS_REVALIDATION_PENDING",
+      "observed_operational_status": "NOT_ASSESSED_NO_NEW_RUNTIME_RECEIPT"
+    },
+    {
+      "id": "P027",
+      "name": "Do not use acceptance sampling as a substitute for process understanding, prevention or improvement",
+      "source_locator": "data/CSS-L2-properties.json#/properties/26",
+      "source_status": "STRONGLY_RETAINED",
+      "selected_composed_source_assessment": "ADEQUATE_WITH_PARENT_SYNTHESIS",
+      "source_owners": [
+        "P4-17",
+        "PL",
+        "AI"
+      ],
+      "rationale_and_nontrigger": "Lot acceptance, implemented correction and observed current process effect are distinct. Preserve actual effect duties where restoration is claimed; one-off lot disposition need not create an improvement programme.",
+      "main_delivery": "PENDING_LAW_COMPOSED_DELIVERY",
+      "observed_operational_status": "NOT_ASSESSED_NO_NEW_RUNTIME_RECEIPT"
+    },
+    {
+      "id": "P028",
+      "name": "Size samples around effect/precision, dependence and decision loss—not a universal count",
+      "source_locator": "data/CSS-L2-properties.json#/properties/27",
+      "source_status": "ASSUMPTION_SENSITIVE",
+      "selected_composed_source_assessment": "NARROW_PATCH_PROPOSED",
+      "source_owners": [
+        "CE2",
+        "CE3",
+        "G1"
+      ],
+      "rationale_and_nontrigger": "Information, effect/precision, covariance and consequential error govern sample planning; technical repeat count cannot set independent n and more collection must earn its prospective value.",
+      "main_delivery": "PENDING_LAW_COMPOSED_DELIVERY",
+      "observed_operational_status": "NOT_ASSESSED_NO_NEW_RUNTIME_RECEIPT"
+    },
+    {
+      "id": "P029",
+      "name": "Frame experiments around an explicit engineering decision, estimand and rival alternatives",
+      "source_locator": "data/CSS-L2-properties.json#/properties/28",
+      "source_status": "EXPERIMENTAL_DESIGN_PROPERTY",
+      "selected_composed_source_assessment": "ADEQUATE_AT_COMPOSED_SOURCE",
+      "source_owners": [
+        "CE1",
+        "CE3",
+        "PL"
+      ],
+      "rationale_and_nontrigger": "Engineering decision/estimand/rivals govern method selection; exploration may seek learning without promising an immediate changed action.",
+      "main_delivery": "PENDING_LAW_COMPOSED_DELIVERY",
+      "observed_operational_status": "NOT_ASSESSED_NO_NEW_RUNTIME_RECEIPT"
+    },
+    {
+      "id": "P030",
+      "name": "Use randomisation to protect causal comparisons against assignment bias and support valid error assessment",
+      "source_locator": "data/CSS-L2-properties.json#/properties/29",
+      "source_status": "EXPERIMENTAL_DESIGN_PROPERTY",
+      "selected_composed_source_assessment": "ADEQUATE_AT_COMPOSED_SOURCE_HISTORICAL_PARTIAL_RETAINED",
+      "source_owners": [
+        "CE3",
+        "G1"
+      ],
+      "rationale_and_nontrigger": "Actual assignment and error assessment, rather than the word randomized, govern a causal comparison. Existing LAW clause covers assignment; G1 adds the unit explicitly. No new row-level runtime receipt claimed.",
+      "main_delivery": "PENDING_LAW_COMPOSED_DELIVERY",
+      "observed_operational_status": "NOT_ASSESSED_NO_NEW_RUNTIME_RECEIPT"
+    },
+    {
+      "id": "P031",
+      "name": "Block or stratify known nuisance variation without erasing interactions",
+      "source_locator": "data/CSS-L2-properties.json#/properties/30",
+      "source_status": "EXPERIMENTAL_DESIGN_PROPERTY",
+      "selected_composed_source_assessment": "ADEQUATE_AT_COMPOSED_SOURCE",
+      "source_owners": [
+        "CE3"
+      ],
+      "rationale_and_nontrigger": "Block known pre-outcome nuisance only when it removes live ambiguity, and preserve context interactions; outcome-selected blocks are not justified.",
+      "main_delivery": "PENDING_LAW_COMPOSED_DELIVERY",
+      "observed_operational_status": "NOT_ASSESSED_NO_NEW_RUNTIME_RECEIPT"
+    },
+    {
+      "id": "P032",
+      "name": "Require independent replication at the experimental-unit level; treat technical repeats as measurement information",
+      "source_locator": "data/CSS-L2-properties.json#/properties/31",
+      "source_status": "EXPERIMENTAL_DESIGN_PROPERTY",
+      "selected_composed_source_assessment": "NARROW_PATCH_PROPOSED_HISTORICAL_PARTIAL_RETAINED",
+      "source_owners": [
+        "G1",
+        "CA"
+      ],
+      "rationale_and_nontrigger": "Count units at actual assignment/sampling level; repeated/dependent observations may add conditional information but not independent replication. A hierarchical fit creates no new assignment units.",
+      "main_delivery": "PENDING_LAW_COMPOSED_DELIVERY",
+      "observed_operational_status": "NOT_ASSESSED_NO_NEW_RUNTIME_RECEIPT"
+    },
+    {
+      "id": "P033",
+      "name": "Use factorial structure to discover interactions and avoid one-factor-at-a-time ambiguity",
+      "source_locator": "data/CSS-L2-properties.json#/properties/32",
+      "source_status": "EXPERIMENTAL_DESIGN_PROPERTY",
+      "selected_composed_source_assessment": "NARROW_APPLICATION_ONLY",
+      "source_owners": [
+        "CE3"
+      ],
+      "rationale_and_nontrigger": "Joint factor variation is warranted only where interaction rivals can change the decision; no universal full factorial.",
+      "main_delivery": "PENDING_LAW_COMPOSED_DELIVERY",
+      "observed_operational_status": "NOT_ASSESSED_NO_NEW_RUNTIME_RECEIPT"
+    },
+    {
+      "id": "P034",
+      "name": "Use fractional factorial/screening designs only with explicit alias and sparsity assumptions",
+      "source_locator": "data/CSS-L2-properties.json#/properties/33",
+      "source_status": "ASSUMPTION_SENSITIVE",
+      "selected_composed_source_assessment": "NARROW_APPLICATION_ONLY",
+      "source_owners": [
+        "CE3",
+        "AI"
+      ],
+      "rationale_and_nontrigger": "Aliased effects stay provisional when a live rival remains; exact evidence can exclude a rival without purchasing a larger screening study.",
+      "main_delivery": "PENDING_LAW_COMPOSED_DELIVERY",
+      "observed_operational_status": "NOT_ASSESSED_NO_NEW_RUNTIME_RECEIPT"
+    },
+    {
+      "id": "P035",
+      "name": "Use response surfaces and iterative experimentation as local learning, with confirmation and boundary discipline",
+      "source_locator": "data/CSS-L2-properties.json#/properties/34",
+      "source_status": "EXPERIMENTAL_DESIGN_PROPERTY",
+      "selected_composed_source_assessment": "ADEQUATE_AT_COMPOSED_SOURCE",
+      "source_owners": [
+        "CE3"
+      ],
+      "rationale_and_nontrigger": "Response surfaces are local provisional maps requiring confirmation around the selected point; exact finite enumeration or known mechanism may suffice.",
+      "main_delivery": "PENDING_LAW_COMPOSED_DELIVERY",
+      "observed_operational_status": "NOT_ASSESSED_NO_NEW_RUNTIME_RECEIPT"
+    },
+    {
+      "id": "P036",
+      "name": "Report effect magnitude, uncertainty and engineering significance; use equivalence/noninferiority when “no important difference” is the decision",
+      "source_locator": "data/CSS-L2-properties.json#/properties/35",
+      "source_status": "STRONGLY_RETAINED",
+      "selected_composed_source_assessment": "ADEQUATE_AT_COMPOSED_SOURCE_HISTORICAL_PARTIAL_RETAINED",
+      "source_owners": [
+        "CE2"
+      ],
+      "rationale_and_nontrigger": "Effect, uncertainty and a justified margin independent of observed results govern equivalence/noninferiority. Nonsignificance does not establish no important difference; no new historical runtime receipt.",
+      "main_delivery": "PENDING_LAW_COMPOSED_DELIVERY",
+      "observed_operational_status": "NOT_ASSESSED_NO_NEW_RUNTIME_RECEIPT"
+    },
+    {
+      "id": "P037",
+      "name": "Control multiplicity, analyst degrees of freedom and selective inference across the actual family of opportunities",
+      "source_locator": "data/CSS-L2-properties.json#/properties/36",
+      "source_status": "STRONGLY_RETAINED",
+      "selected_composed_source_assessment": "ADEQUATE_AT_COMPOSED_SOURCE",
+      "source_owners": [
+        "CE3"
+      ],
+      "rationale_and_nontrigger": "Preserve actual variant/metric/subgroup/prompt/look opportunities and exploration versus confirmation; the final table alone is not the selection population.",
+      "main_delivery": "PENDING_LAW_COMPOSED_DELIVERY",
+      "observed_operational_status": "NOT_ASSESSED_NO_NEW_RUNTIME_RECEIPT"
+    },
+    {
+      "id": "P038",
+      "name": "Plan sequential evidence and stopping so repeated looks do not manufacture confidence",
+      "source_locator": "data/CSS-L2-properties.json#/properties/37",
+      "source_status": "RETAINED_IN_EVOLVED_FORM",
+      "selected_composed_source_assessment": "ADEQUATE_AT_COMPOSED_SOURCE",
+      "source_owners": [
+        "CE3",
+        "PL"
+      ],
+      "rationale_and_nontrigger": "Stopping must preserve the chosen fixed-time/anytime/Bayesian guarantee and acquisition value. Valid data-dependent stopping is possible; no universal fixed-n or repeated-look ban.",
+      "main_delivery": "PENDING_LAW_COMPOSED_DELIVERY",
+      "observed_operational_status": "NOT_ASSESSED_NO_NEW_RUNTIME_RECEIPT"
+    },
+    {
+      "id": "P039",
+      "name": "Bound causal claims by external validity, interference, carryover and order effects",
+      "source_locator": "data/CSS-L2-properties.json#/properties/38",
+      "source_status": "CONTEXT_DEPENDENT",
+      "selected_composed_source_assessment": "NARROW_APPLICATION_ONLY",
+      "source_owners": [
+        "CE1",
+        "CE3",
+        "AI"
+      ],
+      "rationale_and_nontrigger": "Causal estimand, interference, carryover/order and context limit transport; a local effect does not authorize broad deployment.",
+      "main_delivery": "PENDING_LAW_COMPOSED_DELIVERY",
+      "observed_operational_status": "NOT_ASSESSED_NO_NEW_RUNTIME_RECEIPT"
+    },
+    {
+      "id": "P040",
+      "name": "Use robustness and sensitivity analysis to expose dependence on model, confounding and nuisance assumptions",
+      "source_locator": "data/CSS-L2-properties.json#/properties/39",
+      "source_status": "ASSUMPTION_SENSITIVE",
+      "selected_composed_source_assessment": "ADEQUATE_AT_COMPOSED_SOURCE",
+      "source_owners": [
+        "CE3",
+        "CE4",
+        "PL"
+      ],
+      "rationale_and_nontrigger": "Challenge only assumptions capable of changing the action; robust to one model does not mean universally valid, and direct bounds may suffice.",
+      "main_delivery": "PENDING_LAW_COMPOSED_DELIVERY",
+      "observed_operational_status": "NOT_ASSESSED_NO_NEW_RUNTIME_RECEIPT"
+    },
+    {
+      "id": "P041",
+      "name": "Choose experiments and measurements by expected information or decision value relative to cost",
+      "source_locator": "data/CSS-L2-properties.json#/properties/40",
+      "source_status": "CONTEXT_DEPENDENT",
+      "selected_composed_source_assessment": "ADEQUATE_AT_COMPOSED_SOURCE",
+      "source_owners": [
+        "PL",
+        "G1"
+      ],
+      "rationale_and_nontrigger": "Prospective value and acquisition cost are separate from realized action change and from the validity of obtained evidence; exact-but-expensive need not dominate noisy-but-adequate.",
+      "main_delivery": "PENDING_LAW_COMPOSED_DELIVERY",
+      "observed_operational_status": "NOT_ASSESSED_NO_NEW_RUNTIME_RECEIPT"
+    },
+    {
+      "id": "P042",
+      "name": "Give precedence to an authoritative deterministic discriminator when it settles the decision",
+      "source_locator": "data/CSS-L2-properties.json#/properties/41",
+      "source_status": "STRONGLY_RETAINED",
+      "selected_composed_source_assessment": "ADEQUATE_EXISTING_MAIN_OWNER",
+      "source_owners": [
+        "P4-17",
+        "PL"
+      ],
+      "rationale_and_nontrigger": "One authoritative deterministic discriminator ends same-claim collection when already adequate; finite predicate truth does not mean its purchase is cheapest or settles a different future claim.",
+      "main_delivery": "EXISTING_MAIN_NATIVE_OWNER_ONLY_FINAL_CSS_REVALIDATION_PENDING",
+      "observed_operational_status": "NOT_ASSESSED_NO_NEW_RUNTIME_RECEIPT"
+    },
+    {
+      "id": "P043",
+      "name": "Design robustness to nuisance factors and context variation, not only nominal mean performance",
+      "source_locator": "data/CSS-L2-properties.json#/properties/42",
+      "source_status": "RETAINED_IN_EVOLVED_FORM",
+      "selected_composed_source_assessment": "NARROW_APPLICATION_ONLY",
+      "source_owners": [
+        "CE3",
+        "PL"
+      ],
+      "rationale_and_nontrigger": "Nominal mean improvement cannot erase variance/tail/nuisance loss. Test relevant contexts and confirmation only where the claim actually depends on them.",
+      "main_delivery": "PENDING_LAW_COMPOSED_DELIVERY",
+      "observed_operational_status": "NOT_ASSESSED_NO_NEW_RUNTIME_RECEIPT"
+    },
+    {
+      "id": "P044",
+      "name": "Model reliability over time with explicit failure definitions, exposure, censoring and degradation",
+      "source_locator": "data/CSS-L2-properties.json#/properties/43",
+      "source_status": "DOMAIN_SPECIFIC",
+      "selected_composed_source_assessment": "NARROW_APPLICATION_ONLY",
+      "source_owners": [
+        "CE2",
+        "CE3",
+        "AI"
+      ],
+      "rationale_and_nontrigger": "Reliability depends on failure definition, exposure/time, censoring and context; no survival calculator or physical failure law is transferred to human competence.",
+      "main_delivery": "PENDING_LAW_COMPOSED_DELIVERY",
+      "observed_operational_status": "NOT_ASSESSED_NO_NEW_RUNTIME_RECEIPT"
+    },
+    {
+      "id": "P045",
+      "name": "Use accelerated testing only with validated stress-to-use mechanisms and explicit extrapolation uncertainty",
+      "source_locator": "data/CSS-L2-properties.json#/properties/44",
+      "source_status": "ASSUMPTION_SENSITIVE",
+      "selected_composed_source_assessment": "NARROW_APPLICATION_ONLY_UNRESOLVED_HUMAN_TRANSFER",
+      "source_owners": [
+        "CE3",
+        "AI"
+      ],
+      "rationale_and_nontrigger": "Physical stress-to-use bridge is domain bound. P045 to ECSE15/47/63 stays unresolved at the actual source scope; no inferred skill half-life or training acceleration law.",
+      "main_delivery": "PENDING_LAW_COMPOSED_DELIVERY",
+      "observed_operational_status": "NOT_ASSESSED_NO_NEW_RUNTIME_RECEIPT"
+    },
+    {
+      "id": "P046",
+      "name": "Treat reliability growth as intervention-conditioned evidence, not an automatically improving trend",
+      "source_locator": "data/CSS-L2-properties.json#/properties/45",
+      "source_status": "DOMAIN_SPECIFIC",
+      "selected_composed_source_assessment": "NARROW_APPLICATION_ONLY",
+      "source_owners": [
+        "P4-16",
+        "CE3",
+        "AI"
+      ],
+      "rationale_and_nontrigger": "Documented fix plus comparable exposure and fresh validation can support an intervention-conditioned claim; an improving trend alone does not assign cause.",
+      "main_delivery": "PENDING_LAW_COMPOSED_DELIVERY",
+      "observed_operational_status": "NOT_ASSESSED_NO_NEW_RUNTIME_RECEIPT"
+    },
+    {
+      "id": "P047",
+      "name": "Translate zero observed failures into an upper risk bound, never “perfect reliability”",
+      "source_locator": "data/CSS-L2-properties.json#/properties/46",
+      "source_status": "ASSUMPTION_SENSITIVE",
+      "selected_composed_source_assessment": "NARROW_APPLICATION_ONLY",
+      "source_owners": [
+        "CE2",
+        "CE3",
+        "AI"
+      ],
+      "rationale_and_nontrigger": "Zero failures supports a model-specific upper bound with representative independent exposure and ascertainment; no perfect reliability or posterior safety assertion. No new bound engine.",
+      "main_delivery": "PENDING_LAW_COMPOSED_DELIVERY",
+      "observed_operational_status": "NOT_ASSESSED_NO_NEW_RUNTIME_RECEIPT"
+    },
+    {
+      "id": "P048",
+      "name": "Treat rare-event and tail claims as distinct, data-hungry and model-sensitive",
+      "source_locator": "data/CSS-L2-properties.json#/properties/47",
+      "source_status": "ASSUMPTION_SENSITIVE",
+      "selected_composed_source_assessment": "NARROW_APPLICATION_ONLY",
+      "source_owners": [
+        "CE3",
+        "P4-17"
+      ],
+      "rationale_and_nontrigger": "Tail/rare-event evidence is distinct from central performance and must carry its assumptions; a complete deterministic invariant does not require sampled tails.",
+      "main_delivery": "PENDING_LAW_COMPOSED_DELIVERY",
+      "observed_operational_status": "NOT_ASSESSED_NO_NEW_RUNTIME_RECEIPT"
+    },
+    {
+      "id": "P049",
+      "name": "Test distribution shift and stress contexts; do not equate held-out performance with deployment validity",
+      "source_locator": "data/CSS-L2-properties.json#/properties/48",
+      "source_status": "RETAINED_IN_EVOLVED_FORM",
+      "selected_composed_source_assessment": "ADEQUATE_AT_COMPOSED_SOURCE_HISTORICAL_PARTIAL_RETAINED",
+      "source_owners": [
+        "CE3",
+        "AI"
+      ],
+      "rationale_and_nontrigger": "Heldouts are local evidence; context coverage, shift sensitivity and evaluator integrity govern deployment transport. Preserve initial PARTIAL history rather than inventing runtime credit.",
+      "main_delivery": "PENDING_LAW_COMPOSED_DELIVERY",
+      "observed_operational_status": "NOT_ASSESSED_NO_NEW_RUNTIME_RECEIPT"
+    },
+    {
+      "id": "P050",
+      "name": "Keep mean performance, variability, tail behaviour, reliability over time and model robustness as separate claims",
+      "source_locator": "data/CSS-L2-properties.json#/properties/49",
+      "source_status": "STRONGLY_RETAINED",
+      "selected_composed_source_assessment": "ADEQUATE_AT_COMPOSED_SOURCE",
+      "source_owners": [
+        "CE3"
+      ],
+      "rationale_and_nontrigger": "Mean, variability, tails, time reliability and model robustness remain separate claims; no aggregate score silently promotes one to another.",
+      "main_delivery": "PENDING_LAW_COMPOSED_DELIVERY",
+      "observed_operational_status": "NOT_ASSESSED_NO_NEW_RUNTIME_RECEIPT"
+    },
+    {
+      "id": "P051",
+      "name": "Treat optimised metrics as vulnerable proxies and monitor for gaming/surrogation",
+      "source_locator": "data/CSS-L2-properties.json#/properties/50",
+      "source_status": "USEFUL_BUT_EASILY_GAMED",
+      "selected_composed_source_assessment": "ADEQUATE_EXISTING_MAIN_OWNER",
+      "source_owners": [
+        "P4-16",
+        "P4-17",
+        "AI"
+      ],
+      "rationale_and_nontrigger": "Required function and independent construct/reference evidence constrain optimized proxies; green scores cannot authorize evaluator weakening or beneficiary-outcome claims.",
+      "main_delivery": "EXISTING_MAIN_NATIVE_OWNER_ONLY_FINAL_CSS_REVALIDATION_PENDING",
+      "observed_operational_status": "NOT_ASSESSED_NO_NEW_RUNTIME_RECEIPT"
+    },
+    {
+      "id": "P052",
+      "name": "Require independent, prospective justification before changing an evaluator, fixture, expected answer or threshold after failure",
+      "source_locator": "data/CSS-L2-properties.json#/properties/51",
+      "source_status": "STRONGLY_RETAINED",
+      "selected_composed_source_assessment": "ADEQUATE_EXISTING_MAIN_OWNER",
+      "source_owners": [
+        "P4-16"
+      ],
+      "rationale_and_nontrigger": "Retained failure, independent property authority, old/new crossing or independent instrument and discriminating heldouts govern evaluator changes; preserve protected #327 owner.",
+      "main_delivery": "EXISTING_MAIN_NATIVE_OWNER_ONLY_FINAL_CSS_REVALIDATION_PENDING",
+      "observed_operational_status": "NOT_ASSESSED_NO_NEW_RUNTIME_RECEIPT"
+    },
+    {
+      "id": "P053",
+      "name": "Separate candidate/process variation from evaluator/measurement variation before assigning corrective action",
+      "source_locator": "data/CSS-L2-properties.json#/properties/52",
+      "source_status": "STRONGLY_RETAINED",
+      "selected_composed_source_assessment": "ADEQUATE_EXISTING_MAIN_OWNER",
+      "source_owners": [
+        "P4-16"
+      ],
+      "rationale_and_nontrigger": "Candidate versus evaluator variation is crossed or held fixed against independent reference; confounded diagonal effects remain unresolved.",
+      "main_delivery": "EXISTING_MAIN_NATIVE_OWNER_ONLY_FINAL_CSS_REVALIDATION_PENDING",
+      "observed_operational_status": "NOT_ASSESSED_NO_NEW_RUNTIME_RECEIPT"
+    },
+    {
+      "id": "P054",
+      "name": "Protect holdouts, reproduce analyses and prevent adaptive evaluation reuse from masquerading as fresh evidence",
+      "source_locator": "data/CSS-L2-properties.json#/properties/53",
+      "source_status": "RETAINED_IN_EVOLVED_FORM",
+      "selected_composed_source_assessment": "ADEQUATE_AT_COMPOSED_SOURCE",
+      "source_owners": [
+        "P4-16",
+        "CE3"
+      ],
+      "rationale_and_nontrigger": "Protected heldouts and retained opportunity set distinguish fresh confirmation from adaptive reuse; source/analysis reproduction is not independent empirical replication.",
+      "main_delivery": "PENDING_LAW_COMPOSED_DELIVERY",
+      "observed_operational_status": "NOT_ASSESSED_NO_NEW_RUNTIME_RECEIPT"
+    },
+    {
+      "id": "P055",
+      "name": "Check model adequacy and misspecification against the decision, not through ritual assumption tests",
+      "source_locator": "data/CSS-L2-properties.json#/properties/54",
+      "source_status": "ASSUMPTION_SENSITIVE",
+      "selected_composed_source_assessment": "NARROW_APPLICATION_ONLY",
+      "source_owners": [
+        "CE1",
+        "CE3",
+        "CE4"
+      ],
+      "rationale_and_nontrigger": "Model checks must discriminate actual decision adequacy; a normality ritual or extra paperwork without consequence is not a required control.",
+      "main_delivery": "PENDING_LAW_COMPOSED_DELIVERY",
+      "observed_operational_status": "NOT_ASSESSED_NO_NEW_RUNTIME_RECEIPT"
+    },
+    {
+      "id": "P056",
+      "name": "Integrate multiple statistical and engineering methods into a system-level evidence strategy",
+      "source_locator": "data/CSS-L2-properties.json#/properties/55",
+      "source_status": "RETAINED_IN_EVOLVED_FORM",
+      "selected_composed_source_assessment": "ADEQUATE_EXISTING_MAIN_OWNER",
+      "source_owners": [
+        "P4-17",
+        "PL",
+        "AI"
+      ],
+      "rationale_and_nontrigger": "Existing owner/consumer/evidence selection composes useful methods; singles/pairs/direct checks can suffice and no three-lineage property or mandatory portfolio is adopted.",
+      "main_delivery": "EXISTING_MAIN_NATIVE_OWNER_ONLY_FINAL_CSS_REVALIDATION_PENDING",
+      "observed_operational_status": "NOT_ASSESSED_NO_NEW_RUNTIME_RECEIPT"
+    },
+    {
+      "id": "P057",
+      "name": "Make measurement and controls economically proportional; retire, revalidate or recalibrate stale controls",
+      "source_locator": "data/CSS-L2-properties.json#/properties/56",
+      "source_status": "CONTEXT_DEPENDENT",
+      "selected_composed_source_assessment": "ADEQUATE_EXISTING_MAIN_OWNER_WITH_LAW_DETAIL",
+      "source_owners": [
+        "PL"
+      ],
+      "rationale_and_nontrigger": "Current consumer, protected consequence, actual marginal benefit/cost and latent duties govern retain/simplify/revalidate/retire; quiet nonactivation does not remove a protective role.",
+      "main_delivery": "PENDING_LAW_COMPOSED_DELIVERY",
+      "observed_operational_status": "NOT_ASSESSED_NO_NEW_RUNTIME_RECEIPT"
+    },
+    {
+      "id": "P058",
+      "name": "Universal p < 0.05 threshold as an engineering decision rule",
+      "source_locator": "data/CSS-L2-properties.json#/properties/57",
+      "source_status": "REJECTED_OR_DISFAVOURED",
+      "selected_composed_source_assessment": "NO_UNIVERSAL_ADOPTION",
+      "source_owners": [
+        "CE2",
+        "CE3",
+        "P4-17"
+      ],
+      "rationale_and_nontrigger": "Reject universal p<0.05 governance while retaining justified declared-family error thresholds and continuous evidence under actual decision loss.",
+      "main_delivery": "PENDING_LAW_COMPOSED_DELIVERY",
+      "observed_operational_status": "NOT_ASSESSED_NO_NEW_RUNTIME_RECEIPT"
+    },
+    {
+      "id": "P059",
+      "name": "Control-chart-everything and automatic run-rule escalation",
+      "source_locator": "data/CSS-L2-properties.json#/properties/58",
+      "source_status": "CEREMONY_NOT_GENERAL_PROPERTY",
+      "selected_composed_source_assessment": "NO_UNIVERSAL_ADOPTION_WITH_SIGNAL_CLARIFICATION",
+      "source_owners": [
+        "CE3",
+        "P4-17",
+        "G2"
+      ],
+      "rationale_and_nontrigger": "Reject chart-everything/run-rule escalation. A calibrated useful observed-stream monitor remains permissible with explicit costs and response.",
+      "main_delivery": "PENDING_LAW_COMPOSED_DELIVERY",
+      "observed_operational_status": "NOT_ASSESSED_NO_NEW_RUNTIME_RECEIPT"
+    },
+    {
+      "id": "P060",
+      "name": "Universal 3.4 DPMO or “six-sigma level” as the definition of quality",
+      "source_locator": "data/CSS-L2-properties.json#/properties/59",
+      "source_status": "CEREMONY_NOT_GENERAL_PROPERTY",
+      "selected_composed_source_assessment": "NO_UNIVERSAL_ADOPTION",
+      "source_owners": [
+        "P4-17",
+        "PL"
+      ],
+      "rationale_and_nontrigger": "Reject a universal sigma/DPMO target; targets derive from the actual requirement and consequences, with no brand numerology gate.",
+      "main_delivery": "PENDING_LAW_COMPOSED_DELIVERY",
+      "observed_operational_status": "NOT_ASSESSED_NO_NEW_RUNTIME_RECEIPT"
+    },
+    {
+      "id": "P061",
+      "name": "DMAIC/DMADV phase names and tollgates as a general statistical property",
+      "source_locator": "data/CSS-L2-properties.json#/properties/60",
+      "source_status": "CEREMONY_NOT_GENERAL_PROPERTY",
+      "selected_composed_source_assessment": "NO_UNIVERSAL_ADOPTION_RETAIN_NATIVE_GATES",
+      "source_owners": [
+        "P4-17",
+        "PL"
+      ],
+      "rationale_and_nontrigger": "Mandatory phase names are rejected; real evidence dependencies/order/gates may materially constrain a scoped mechanism without proving its whole safety predicate.",
+      "main_delivery": "PENDING_LAW_COMPOSED_DELIVERY",
+      "observed_operational_status": "NOT_ASSESSED_NO_NEW_RUNTIME_RECEIPT"
+    },
+    {
+      "id": "P062",
+      "name": "Belt hierarchy and certification as a general engineering property",
+      "source_locator": "data/CSS-L2-properties.json#/properties/61",
+      "source_status": "CEREMONY_NOT_GENERAL_PROPERTY",
+      "selected_composed_source_assessment": "NO_UNIVERSAL_ADOPTION_RETAIN_COMPETENCE",
+      "source_owners": [
+        "CA",
+        "PL"
+      ],
+      "rationale_and_nontrigger": "No belt taxonomy is required. Actual competence, permission, activation and availability remain distinct and necessary where the role is credited; an unbranded competent actor can suffice.",
+      "main_delivery": "PENDING_LAW_COMPOSED_DELIVERY",
+      "observed_operational_status": "NOT_ASSESSED_NO_NEW_RUNTIME_RECEIPT"
+    },
+    {
+      "id": "P063",
+      "name": "More samples, more reruns or repeated green tests automatically mean more truth",
+      "source_locator": "data/CSS-L2-properties.json#/properties/62",
+      "source_status": "REJECTED_OR_DISFAVOURED",
+      "selected_composed_source_assessment": "NARROW_PATCH_PROPOSED_REJECT_COUNT_INFLATION",
+      "source_owners": [
+        "P4-17",
+        "G1",
+        "CA"
+      ],
+      "rationale_and_nontrigger": "Reject automatic truth from count, while preserving valid conditional information. Acquisition cost governs another observation, not retroactive erasure of existing evidence.",
+      "main_delivery": "PENDING_LAW_COMPOSED_DELIVERY",
+      "observed_operational_status": "NOT_ASSESSED_NO_NEW_RUNTIME_RECEIPT"
+    },
+    {
+      "id": "P064",
+      "name": "Mandatory normality tests, fixed gauge R&R cutoffs and full MSA paperwork for every metric",
+      "source_locator": "data/CSS-L2-properties.json#/properties/63",
+      "source_status": "CEREMONY_NOT_GENERAL_PROPERTY",
+      "selected_composed_source_assessment": "NO_UNIVERSAL_ADOPTION",
+      "source_owners": [
+        "CE1",
+        "CE3"
+      ],
+      "rationale_and_nontrigger": "No universal normality test, gauge cutoff or MSA packet; smallest decision-discriminating diagnostic remains eligible and accepted narrow procedures are not globally banned.",
+      "main_delivery": "PENDING_LAW_COMPOSED_DELIVERY",
+      "observed_operational_status": "NOT_ASSESSED_NO_NEW_RUNTIME_RECEIPT"
+    },
+    {
+      "id": "P065",
+      "name": "Universal Taguchi signal-to-noise ratios and orthogonal-array recipes as the definition of robust design",
+      "source_locator": "data/CSS-L2-properties.json#/properties/64",
+      "source_status": "SUPERSEDED_BY_STRONGER_FORM",
+      "selected_composed_source_assessment": "NO_UNIVERSAL_ADOPTION",
+      "source_owners": [
+        "CE3"
+      ],
+      "rationale_and_nontrigger": "Universal Taguchi recipes are not robustness. Preserve a justified specific S/N or array design when it matches actual loss, interactions and confirmation.",
+      "main_delivery": "PENDING_LAW_COMPOSED_DELIVERY",
+      "observed_operational_status": "NOT_ASSESSED_NO_NEW_RUNTIME_RECEIPT"
+    }
+  ]
+}

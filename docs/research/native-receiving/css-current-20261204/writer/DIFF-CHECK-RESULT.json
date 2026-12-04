@@ -1,0 +1,9 @@
+{
+  "command": "git diff --check",
+  "cwd": "/tmp/css-trifecta-20261204",
+  "exit_code": 0,
+  "output_log": "/tmp/css-writer/git-diff-check.log",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "output_bytes": 0,
+  "scope": "Whitespace/conflict-marker diff check only; no runtime/behavior/package/installed validation claimed."
+}

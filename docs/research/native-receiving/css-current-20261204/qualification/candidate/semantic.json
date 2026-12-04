@@ -1,0 +1,20 @@
+{
+  "stage": "candidate",
+  "name": "semantic",
+  "command": [
+    "bash",
+    "fixtures/semantic-preservation/test-cases.sh"
+  ],
+  "cwd": "/tmp/css-trifecta-20261204",
+  "head": "c8ef64561885863b0ad0d596484fed6c1843ade0",
+  "committed_tree": "14f14edf6c8ab4aaff8f7dce2c96aa425525a8fd",
+  "started_at": "2026-12-04T15:56:32.040476+00:00",
+  "elapsed_seconds": 0.438,
+  "exit_code": 0,
+  "log_path": "/tmp/css-trifecta-qualification/candidate/semantic.log",
+  "log_bytes": 2315,
+  "log_sha256": "3a61cb822719e89e3a3c85b689eb312f3e8a0d1ff3fd52eae8259d5473e9ff07",
+  "dependency_environment": "/workspace/scratch/b7e5e22d13eb/release-venv (existing, read-only reuse)",
+  "scope": "Actual local command output; no installed-host or empirical inference",
+  "retained_log_relative": "qualification/candidate/semantic.txt"
+}

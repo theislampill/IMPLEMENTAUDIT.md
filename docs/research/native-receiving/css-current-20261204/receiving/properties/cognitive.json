@@ -1,0 +1,1277 @@
+{
+  "base": "05756e7ecf781de05bdc1a75d61b590013ea3d49",
+  "scope": "Source-level substantive receiving dispositions before integration; adequate means existing native rule/cheap path at stated scope, not observed activation or universal empirical efficacy.",
+  "owners": {
+    "PD": "skills/implementaudit/references/planning-depth.md",
+    "P4": "skills/implementaudit/references/phase-design.md",
+    "P4-3": "phase-design.md Rule P4-3 (LAW recovery baseline)",
+    "CA": "skills/implementaudit/references/child-agents.md",
+    "RS": "skills/implementaudit/references/repo-state-comparison.md",
+    "HO": "issue-ready-work-orders.md + plan-lifecycle.md + templates/PROTOCOL.md receiving",
+    "G": "sole governor plus four bounded child contracts"
+  },
+  "rows": [
+    {
+      "id": "ECSE-01",
+      "name": "Joint cognitive work system as the unit of design",
+      "scientific_status": "SCOPED_RETAINED",
+      "native_owners": [
+        "PD",
+        "HO"
+      ],
+      "receiving_disposition": "ADEQUATE_NATIVE_SCOPE",
+      "reason": "Current material-dependency boundary and receiver state preserve joint work without requiring all stakeholders for a local task.",
+      "outward_direction_count": 133,
+      "outward_states": {
+        "EXAMINED_MATERIAL_CONDITIONAL": 34,
+        "BOUNDED_NO_MATERIAL": 99
+      },
+      "provenance": {
+        "property_record": "data/CSS-L1-properties.json#/properties/0",
+        "source_scope": "Complete current expanded property plus operative outward rule references; no runtime effectiveness claim."
+      }
+    },
+    {
+      "id": "ECSE-02",
+      "name": "Decision-relevant work-domain and constraint modelling",
+      "scientific_status": "SCOPED_RETAINED",
+      "native_owners": [
+        "PD",
+        "P4"
+      ],
+      "receiving_disposition": "BOUNDED_METHOD_USE",
+      "reason": "Goal/means/constraints may be represented by a checked small sketch; no full CWA adoption follows from a model's partial input.",
+      "outward_direction_count": 133,
+      "outward_states": {
+        "BOUNDED_NO_MATERIAL": 85,
+        "EXAMINED_MATERIAL_CONDITIONAL": 48
+      },
+      "provenance": {
+        "property_record": "data/CSS-L1-properties.json#/properties/1",
+        "source_scope": "Complete current expanded property plus operative outward rule references; no runtime effectiveness claim."
+      }
+    },
+    {
+      "id": "ECSE-03",
+      "name": "Distributed representations and external cognitive support",
+      "scientific_status": "SCOPED_RETAINED",
+      "native_owners": [
+        "HO",
+        "RS"
+      ],
+      "receiving_disposition": "ADEQUATE_NATIVE_SCOPE",
+      "reason": "Durable authoritative state and evidence are tied to actual receiver reconstruction; a direct shared state remains adequate.",
+      "outward_direction_count": 133,
+      "outward_states": {
+        "BOUNDED_NO_MATERIAL": 115,
+        "EXAMINED_MATERIAL_CONDITIONAL": 18
+      },
+      "provenance": {
+        "property_record": "data/CSS-L1-properties.json#/properties/2",
+        "source_scope": "Complete current expanded property plus operative outward rule references; no runtime effectiveness claim."
+      }
+    },
+    {
+      "id": "ECSE-04",
+      "name": "Coordination design beyond function allocation",
+      "scientific_status": "SCOPED_RETAINED",
+      "native_owners": [
+        "PD",
+        "P4"
+      ],
+      "receiving_disposition": "ADEQUATE_NATIVE_SCOPE",
+      "reason": "Allocation requires coordination, actual permissions, dependencies and capacity; a stable separable assignment remains sufficient.",
+      "outward_direction_count": 133,
+      "outward_states": {
+        "EXAMINED_MATERIAL_CONDITIONAL": 42,
+        "BOUNDED_NO_MATERIAL": 91
+      },
+      "provenance": {
+        "property_record": "data/CSS-L1-properties.json#/properties/3",
+        "source_scope": "Complete current expanded property plus operative outward rule references; no runtime effectiveness claim."
+      }
+    },
+    {
+      "id": "ECSE-05",
+      "name": "Dynamic role, function and authority coordination",
+      "scientific_status": "SCOPED_RETAINED",
+      "native_owners": [
+        "PD",
+        "HO"
+      ],
+      "receiving_disposition": "ADEQUATE_NATIVE_SCOPE",
+      "reason": "Current grant and receiver capability constrain a real reassignment; role labels confer neither control nor transition completion.",
+      "outward_direction_count": 133,
+      "outward_states": {
+        "BOUNDED_NO_MATERIAL": 98,
+        "EXAMINED_MATERIAL_CONDITIONAL": 35
+      },
+      "provenance": {
+        "property_record": "data/CSS-L1-properties.json#/properties/4",
+        "source_scope": "Complete current expanded property plus operative outward rule references; no runtime effectiveness claim."
+      }
+    },
+    {
+      "id": "ECSE-06",
+      "name": "Residual-task and workload-migration analysis",
+      "scientific_status": "SCOPED_RETAINED",
+      "native_owners": [
+        "PD"
+      ],
+      "receiving_disposition": "ADEQUATE_NATIVE_SCOPE",
+      "reason": "Whole-flow burden includes verification, monitoring, exception/recovery and displaced work; useful partial automation is retained.",
+      "outward_direction_count": 133,
+      "outward_states": {
+        "EXAMINED_MATERIAL_CONDITIONAL": 42,
+        "BOUNDED_NO_MATERIAL": 91
+      },
+      "provenance": {
+        "property_record": "data/CSS-L1-properties.json#/properties/5",
+        "source_scope": "Complete current expanded property plus operative outward rule references; no runtime effectiveness claim."
+      }
+    },
+    {
+      "id": "ECSE-07",
+      "name": "Decision-relevant state, mode, intent and consequence legibility",
+      "scientific_status": "SCOPED_RETAINED",
+      "native_owners": [
+        "RS",
+        "HO",
+        "G"
+      ],
+      "receiving_disposition": "ADEQUATE_NATIVE_SCOPE",
+      "reason": "Current task state and permitted next action remain distinct; compact understood representations need no universal dashboard.",
+      "outward_direction_count": 133,
+      "outward_states": {
+        "EXAMINED_MATERIAL_CONDITIONAL": 23,
+        "BOUNDED_NO_MATERIAL": 110
+      },
+      "provenance": {
+        "property_record": "data/CSS-L1-properties.json#/properties/6",
+        "source_scope": "Complete current expanded property plus operative outward rule references; no runtime effectiveness claim."
+      }
+    },
+    {
+      "id": "ECSE-08",
+      "name": "Transition, pending-action and commitment visibility",
+      "scientific_status": "SCOPED_RETAINED",
+      "native_owners": [
+        "RS",
+        "HO"
+      ],
+      "receiving_disposition": "ADEQUATE_STRONGER_CONTROL",
+      "reason": "Current async effect rule already separates request/receipt/local success from terminal world state; atomic visible actions need no artificial pending stages.",
+      "outward_direction_count": 133,
+      "outward_states": {
+        "BOUNDED_NO_MATERIAL": 114,
+        "EXAMINED_MATERIAL_CONDITIONAL": 19
+      },
+      "provenance": {
+        "property_record": "data/CSS-L1-properties.json#/properties/7",
+        "source_scope": "Complete current expanded property plus operative outward rule references; no runtime effectiveness claim."
+      }
+    },
+    {
+      "id": "ECSE-09",
+      "name": "Freshness, provenance, uncertainty and degradation visibility",
+      "scientific_status": "SCOPED_RETAINED",
+      "native_owners": [
+        "RS",
+        "HO",
+        "P4"
+      ],
+      "receiving_disposition": "ADEQUATE_NATIVE_SCOPE",
+      "reason": "Identity, freshness, lineage and uncertainty invalidate only dependent claims; provenance never supplies truth or authority.",
+      "outward_direction_count": 133,
+      "outward_states": {
+        "EXAMINED_MATERIAL_CONDITIONAL": 35,
+        "BOUNDED_NO_MATERIAL": 98
+      },
+      "provenance": {
+        "property_record": "data/CSS-L1-properties.json#/properties/8",
+        "source_scope": "Complete current expanded property plus operative outward rule references; no runtime effectiveness claim."
+      }
+    },
+    {
+      "id": "ECSE-10",
+      "name": "Command-to-world feedback closure",
+      "scientific_status": "SCOPED_RETAINED",
+      "native_owners": [
+        "RS",
+        "P4"
+      ],
+      "receiving_disposition": "ADEQUATE_STRONGER_CONTROL",
+      "reason": "Independent intended-effect feedback is explicit for consequential async work; immediate reversible before/after remains direct.",
+      "outward_direction_count": 133,
+      "outward_states": {
+        "BOUNDED_NO_MATERIAL": 114,
+        "EXAMINED_MATERIAL_CONDITIONAL": 19
+      },
+      "provenance": {
+        "property_record": "data/CSS-L1-properties.json#/properties/9",
+        "source_scope": "Complete current expanded property plus operative outward rule references; no runtime effectiveness claim."
+      }
+    },
+    {
+      "id": "ECSE-11",
+      "name": "Authority, responsibility, observability and capability alignment",
+      "scientific_status": "SCOPED_RETAINED",
+      "native_owners": [
+        "PD",
+        "CA"
+      ],
+      "receiving_disposition": "ADEQUATE_WITH_RECOGNITION_REFINEMENT",
+      "reason": "Actual observation, competence, permission, time, control and recovery are required; ECSE63 sharpens only recognition-based competence credit.",
+      "outward_direction_count": 133,
+      "outward_states": {
+        "BOUNDED_NO_MATERIAL": 107,
+        "EXAMINED_MATERIAL_CONDITIONAL": 26
+      },
+      "provenance": {
+        "property_record": "data/CSS-L1-properties.json#/properties/10",
+        "source_scope": "Complete current expanded property plus operative outward rule references; no runtime effectiveness claim."
+      }
+    },
+    {
+      "id": "ECSE-12",
+      "name": "Genuine human intervention capability rather than ceremonial oversight",
+      "scientific_status": "SCOPED_RETAINED",
+      "native_owners": [
+        "PD",
+        "P4"
+      ],
+      "receiving_disposition": "ADEQUATE_NATIVE_SCOPE",
+      "reason": "Nominal human presence/override cannot establish intervention; actual joint outcome and timing are separate empirical claims.",
+      "outward_direction_count": 133,
+      "outward_states": {
+        "BOUNDED_NO_MATERIAL": 111,
+        "EXAMINED_MATERIAL_CONDITIONAL": 22
+      },
+      "provenance": {
+        "property_record": "data/CSS-L1-properties.json#/properties/11",
+        "source_scope": "Complete current expanded property plus operative outward rule references; no runtime effectiveness claim."
+      }
+    },
+    {
+      "id": "ECSE-13",
+      "name": "Explicit and verified handoff of state, authority and obligations",
+      "scientific_status": "SCOPED_RETAINED",
+      "native_owners": [
+        "HO"
+      ],
+      "receiving_disposition": "ADEQUATE_STRONGER_CONTROL",
+      "reason": "Receiver validates live continuation-critical state, pending effects, capability, authority and discrepancies; receipt is not acceptance.",
+      "outward_direction_count": 133,
+      "outward_states": {
+        "BOUNDED_NO_MATERIAL": 105,
+        "EXAMINED_MATERIAL_CONDITIONAL": 28
+      },
+      "provenance": {
+        "property_record": "data/CSS-L1-properties.json#/properties/12",
+        "source_scope": "Complete current expanded property plus operative outward rule references; no runtime effectiveness claim."
+      }
+    },
+    {
+      "id": "ECSE-14",
+      "name": "Takeover and re-entry readiness with state reacquisition and time budget",
+      "scientific_status": "REVISED",
+      "native_owners": [
+        "P4-3",
+        "PD"
+      ],
+      "receiving_disposition": "ADEQUATE_LAW_PRESERVED",
+      "reason": "LAW recovery already binds required recovered result, dependencies, concurrency, resources and response time; no serial-sum repair is evidenced.",
+      "outward_direction_count": 133,
+      "outward_states": {
+        "EXAMINED_MATERIAL_CONDITIONAL": 80,
+        "BOUNDED_NO_MATERIAL": 53
+      },
+      "provenance": {
+        "property_record": "data/CSS-L1-properties.json#/properties/13",
+        "source_scope": "Complete current expanded property plus operative outward rule references; no runtime effectiveness claim."
+      }
+    },
+    {
+      "id": "ECSE-15",
+      "name": "Skill, knowledge and readiness maintenance for retained human functions",
+      "scientific_status": "SCOPED_RETAINED",
+      "native_owners": [
+        "PD",
+        "CA"
+      ],
+      "receiving_disposition": "BOUNDED_CONDITIONAL_USE",
+      "reason": "Retained infrequent duty requires actual current capability; training exposure is not transfer proof. Recognition-specific changed cues are covered by proposed ECSE63 refinement.",
+      "outward_direction_count": 133,
+      "outward_states": {
+        "EXAMINED_MATERIAL_CONDITIONAL": 83,
+        "EXAMINED_UNRESOLVED": 1,
+        "BOUNDED_NO_MATERIAL": 49
+      },
+      "provenance": {
+        "property_record": "data/CSS-L1-properties.json#/properties/14",
+        "source_scope": "Complete current expanded property plus operative outward rule references; no runtime effectiveness claim."
+      }
+    },
+    {
+      "id": "ECSE-16",
+      "name": "Calibrated reliance and verifiability rather than maximal trust",
+      "scientific_status": "SCOPED_RETAINED",
+      "native_owners": [
+        "PD",
+        "P4"
+      ],
+      "receiving_disposition": "ADEQUATE_NATIVE_SCOPE",
+      "reason": "Choose warranted use using current evidence and alternatives; neither trust maximization nor mandatory distrust is adopted.",
+      "outward_direction_count": 133,
+      "outward_states": {
+        "EXAMINED_MATERIAL_CONDITIONAL": 25,
+        "BOUNDED_NO_MATERIAL": 108
+      },
+      "provenance": {
+        "property_record": "data/CSS-L1-properties.json#/properties/15",
+        "source_scope": "Complete current expanded property plus operative outward rule references; no runtime effectiveness claim."
+      }
+    },
+    {
+      "id": "ECSE-17",
+      "name": "Countermeasures to automation bias, disuse and correlated judgement",
+      "scientific_status": "SCOPED_RETAINED",
+      "native_owners": [
+        "PD",
+        "P4"
+      ],
+      "receiving_disposition": "ADEQUATE_NATIVE_SCOPE",
+      "reason": "Countermeasures must justify joint effects and checking burden; no forced delay or extra cognition for settled direct work.",
+      "outward_direction_count": 133,
+      "outward_states": {
+        "EXAMINED_MATERIAL_CONDITIONAL": 25,
+        "BOUNDED_NO_MATERIAL": 108
+      },
+      "provenance": {
+        "property_record": "data/CSS-L1-properties.json#/properties/16",
+        "source_scope": "Complete current expanded property plus operative outward rule references; no runtime effectiveness claim."
+      }
+    },
+    {
+      "id": "ECSE-18",
+      "name": "Actionable, prioritised, routed and escalated alerting",
+      "scientific_status": "SCOPED_RETAINED",
+      "native_owners": [
+        "PD"
+      ],
+      "receiving_disposition": "ADEQUATE_NATIVE_SCOPE",
+      "reason": "A signal needs a capable recipient, actionable response and useful window under shared capacity; suppression is not a universal goal.",
+      "outward_direction_count": 133,
+      "outward_states": {
+        "BOUNDED_NO_MATERIAL": 110,
+        "EXAMINED_MATERIAL_CONDITIONAL": 23
+      },
+      "provenance": {
+        "property_record": "data/CSS-L1-properties.json#/properties/17",
+        "source_scope": "Complete current expanded property plus operative outward rule references; no runtime effectiveness claim."
+      }
+    },
+    {
+      "id": "ECSE-19",
+      "name": "Alarm lifecycle rationalisation, monitoring and retirement",
+      "scientific_status": "SCOPED_RETAINED",
+      "native_owners": [
+        "PD"
+      ],
+      "receiving_disposition": "ADEQUATE_NATIVE_SCOPE",
+      "reason": "Control retention uses actual consumer, demand and validity; quiet rare severe hazards remain protected.",
+      "outward_direction_count": 133,
+      "outward_states": {
+        "BOUNDED_NO_MATERIAL": 101,
+        "EXAMINED_MATERIAL_CONDITIONAL": 32
+      },
+      "provenance": {
+        "property_record": "data/CSS-L1-properties.json#/properties/18",
+        "source_scope": "Complete current expanded property plus operative outward rule references; no runtime effectiveness claim."
+      }
+    },
+    {
+      "id": "ECSE-20",
+      "name": "Interruption timing and resumption support",
+      "scientific_status": "SCOPED_RETAINED",
+      "native_owners": [
+        "PD",
+        "P4-3"
+      ],
+      "receiving_disposition": "ADEQUATE_NATIVE_SCOPE",
+      "reason": "Interruption, peak attention, displaced work and recovery constrain scheduling; urgency can justify interrupting when its response remains feasible.",
+      "outward_direction_count": 133,
+      "outward_states": {
+        "EXAMINED_MATERIAL_CONDITIONAL": 80,
+        "BOUNDED_NO_MATERIAL": 53
+      },
+      "provenance": {
+        "property_record": "data/CSS-L1-properties.json#/properties/19",
+        "source_scope": "Complete current expanded property plus operative outward rule references; no runtime effectiveness claim."
+      }
+    },
+    {
+      "id": "ECSE-21",
+      "name": "Peak workload, transition load and reserve-capacity engineering",
+      "scientific_status": "SCOPED_RETAINED",
+      "native_owners": [
+        "PD",
+        "P4"
+      ],
+      "receiving_disposition": "ADEQUATE_NATIVE_SCOPE",
+      "reason": "Actual shared resource windows and peak demand govern feasibility; staffing count or task means cannot establish available reserve.",
+      "outward_direction_count": 133,
+      "outward_states": {
+        "EXAMINED_MATERIAL_CONDITIONAL": 80,
+        "BOUNDED_NO_MATERIAL": 53
+      },
+      "provenance": {
+        "property_record": "data/CSS-L1-properties.json#/properties/20",
+        "source_scope": "Complete current expanded property plus operative outward rule references; no runtime effectiveness claim."
+      }
+    },
+    {
+      "id": "ECSE-22",
+      "name": "Underload, vigilance and engagement management",
+      "scientific_status": "SCOPED_RETAINED",
+      "native_owners": [
+        "PD",
+        "CA"
+      ],
+      "receiving_disposition": "BOUNDED_CONDITIONAL_USE",
+      "reason": "Retained intervention capability must remain current; remove unnecessary monitoring instead of creating engagement work by default.",
+      "outward_direction_count": 133,
+      "outward_states": {
+        "EXAMINED_MATERIAL_CONDITIONAL": 78,
+        "BOUNDED_NO_MATERIAL": 55
+      },
+      "provenance": {
+        "property_record": "data/CSS-L1-properties.json#/properties/21",
+        "source_scope": "Complete current expanded property plus operative outward rule references; no runtime effectiveness claim."
+      }
+    },
+    {
+      "id": "ECSE-23",
+      "name": "Grounded common ground with discrepancy detection and repair",
+      "scientific_status": "SCOPED_RETAINED",
+      "native_owners": [
+        "HO",
+        "CA"
+      ],
+      "receiving_disposition": "ADEQUATE_NATIVE_SCOPE",
+      "reason": "Grounding is purpose-relative and actual receipt/understanding/action/authority stay distinct; no compulsory readback ritual for every exchange.",
+      "outward_direction_count": 133,
+      "outward_states": {
+        "BOUNDED_NO_MATERIAL": 110,
+        "EXAMINED_MATERIAL_CONDITIONAL": 23
+      },
+      "provenance": {
+        "property_record": "data/CSS-L1-properties.json#/properties/22",
+        "source_scope": "Complete current expanded property plus operative outward rule references; no runtime effectiveness claim."
+      }
+    },
+    {
+      "id": "ECSE-24",
+      "name": "Shared factual state separated from interpretations and favoured hypotheses",
+      "scientific_status": "SCOPED_RETAINED",
+      "native_owners": [
+        "CA",
+        "HO"
+      ],
+      "receiving_disposition": "ADEQUATE_NATIVE_SCOPE",
+      "reason": "Share authoritative facts and label hypotheses/preferences; preserve correction and privacy without forcing identical interpretations.",
+      "outward_direction_count": 133,
+      "outward_states": {
+        "BOUNDED_NO_MATERIAL": 102,
+        "EXAMINED_MATERIAL_CONDITIONAL": 31
+      },
+      "provenance": {
+        "property_record": "data/CSS-L1-properties.json#/properties/23",
+        "source_scope": "Complete current expanded property plus operative outward rule references; no runtime effectiveness claim."
+      }
+    },
+    {
+      "id": "ECSE-25",
+      "name": "Independent exploratory judgement where evidence diversity has value",
+      "scientific_status": "SCOPED_RETAINED",
+      "native_owners": [
+        "CA",
+        "P4"
+      ],
+      "receiving_disposition": "ADEQUATE_WITH_DEPENDENCE_CLARIFICATION",
+      "reason": "Exploratory independence is conditional; distinguish independent corroboration from useful bounded conditional information under disclosed common sources.",
+      "outward_direction_count": 133,
+      "outward_states": {
+        "EXAMINED_MATERIAL_CONDITIONAL": 62,
+        "BOUNDED_NO_MATERIAL": 71
+      },
+      "provenance": {
+        "property_record": "data/CSS-L1-properties.json#/properties/24",
+        "source_scope": "Complete current expanded property plus operative outward rule references; no runtime effectiveness claim."
+      }
+    },
+    {
+      "id": "ECSE-26",
+      "name": "Constraint- and affordance-oriented representation for adaptive diagnosis",
+      "scientific_status": "SCOPED_RETAINED",
+      "native_owners": [
+        "PD",
+        "P4"
+      ],
+      "receiving_disposition": "BOUNDED_METHOD_USE",
+      "reason": "A representation earns its cost only for a real constraint/recipient decision; no display family or extra model is required by label.",
+      "outward_direction_count": 133,
+      "outward_states": {
+        "EXAMINED_MATERIAL_CONDITIONAL": 20,
+        "BOUNDED_NO_MATERIAL": 113
+      },
+      "provenance": {
+        "property_record": "data/CSS-L1-properties.json#/properties/25",
+        "source_scope": "Complete current expanded property plus operative outward rule references; no runtime effectiveness claim."
+      }
+    },
+    {
+      "id": "ECSE-27",
+      "name": "Procedural baselines combined with governed adaptation",
+      "scientific_status": "SCOPED_RETAINED",
+      "native_owners": [
+        "PD",
+        "G"
+      ],
+      "receiving_disposition": "ADEQUATE_NATIVE_SCOPE",
+      "reason": "Changed assumptions and current authority bound adaptation; a functioning applicable ordinary procedure remains valid.",
+      "outward_direction_count": 133,
+      "outward_states": {
+        "BOUNDED_NO_MATERIAL": 107,
+        "EXAMINED_MATERIAL_CONDITIONAL": 26
+      },
+      "provenance": {
+        "property_record": "data/CSS-L1-properties.json#/properties/26",
+        "source_scope": "Complete current expanded property plus operative outward rule references; no runtime effectiveness claim."
+      }
+    },
+    {
+      "id": "ECSE-28",
+      "name": "Decision-linked explanation, intent, limits and provenance",
+      "scientific_status": "SCOPED_RETAINED",
+      "native_owners": [
+        "P4",
+        "HO"
+      ],
+      "receiving_disposition": "ADEQUATE_NATIVE_SCOPE",
+      "reason": "Explanations serve recipient verification and actual action; checkable direct evidence can suffice and does not confer authority.",
+      "outward_direction_count": 133,
+      "outward_states": {
+        "EXAMINED_MATERIAL_CONDITIONAL": 26,
+        "BOUNDED_NO_MATERIAL": 107
+      },
+      "provenance": {
+        "property_record": "data/CSS-L1-properties.json#/properties/27",
+        "source_scope": "Complete current expanded property plus operative outward rule references; no runtime effectiveness claim."
+      }
+    },
+    {
+      "id": "ECSE-29",
+      "name": "Reliability-change signalling, recalibration and trust repair",
+      "scientific_status": "SCOPED_RETAINED",
+      "native_owners": [
+        "RS",
+        "PD",
+        "P4"
+      ],
+      "receiving_disposition": "ADEQUATE_NATIVE_SCOPE",
+      "reason": "Material capability/context/identity change withdraws affected evidence or reliance; stable relevant conditions allow justified reuse.",
+      "outward_direction_count": 133,
+      "outward_states": {
+        "BOUNDED_NO_MATERIAL": 108,
+        "EXAMINED_MATERIAL_CONDITIONAL": 25
+      },
+      "provenance": {
+        "property_record": "data/CSS-L1-properties.json#/properties/28",
+        "source_scope": "Complete current expanded property plus operative outward rule references; no runtime effectiveness claim."
+      }
+    },
+    {
+      "id": "ECSE-30",
+      "name": "Mutual observability, predictability and directability in joint activity",
+      "scientific_status": "SCOPED_RETAINED",
+      "native_owners": [
+        "PD",
+        "HO",
+        "CA"
+      ],
+      "receiving_disposition": "ADEQUATE_NATIVE_SCOPE",
+      "reason": "Actual information, intent, requests, capacity and authority at interdependence points are explicit; no anthropomorphic team interface is required.",
+      "outward_direction_count": 133,
+      "outward_states": {
+        "BOUNDED_NO_MATERIAL": 113,
+        "EXAMINED_MATERIAL_CONDITIONAL": 20
+      },
+      "provenance": {
+        "property_record": "data/CSS-L1-properties.json#/properties/29",
+        "source_scope": "Complete current expanded property plus operative outward rule references; no runtime effectiveness claim."
+      }
+    },
+    {
+      "id": "ECSE-31",
+      "name": "Operational process-model alignment and repair",
+      "scientific_status": "SCOPED_RETAINED",
+      "native_owners": [
+        "RS",
+        "P4"
+      ],
+      "receiving_disposition": "ADEQUATE_NATIVE_SCOPE",
+      "reason": "Expected behavior must be checked against actual context and world effect; simple reliable input-output evidence may suffice.",
+      "outward_direction_count": 133,
+      "outward_states": {
+        "BOUNDED_NO_MATERIAL": 96,
+        "EXAMINED_MATERIAL_CONDITIONAL": 37
+      },
+      "provenance": {
+        "property_record": "data/CSS-L1-properties.json#/properties/30",
+        "source_scope": "Complete current expanded property plus operative outward rule references; no runtime effectiveness claim."
+      }
+    },
+    {
+      "id": "ECSE-32",
+      "name": "Learning from coordination failures, near misses and automation surprises",
+      "scientific_status": "SCOPED_RETAINED",
+      "native_owners": [
+        "PD",
+        "P4",
+        "RS"
+      ],
+      "receiving_disposition": "ADEQUATE_NATIVE_SCOPE",
+      "reason": "Action/effect, causal alternatives and continued learning remain separate; the present correction does not manufacture causal identification.",
+      "outward_direction_count": 133,
+      "outward_states": {
+        "BOUNDED_NO_MATERIAL": 105,
+        "EXAMINED_MATERIAL_CONDITIONAL": 28
+      },
+      "provenance": {
+        "property_record": "data/CSS-L1-properties.json#/properties/31",
+        "source_scope": "Complete current expanded property plus operative outward rule references; no runtime effectiveness claim."
+      }
+    },
+    {
+      "id": "ECSE-33",
+      "name": "Graceful adaptation, boundary awareness and recoverable degradation",
+      "scientific_status": "SCOPED_RETAINED",
+      "native_owners": [
+        "PD",
+        "P4-3"
+      ],
+      "receiving_disposition": "ADEQUATE_NATIVE_SCOPE",
+      "reason": "Actual reserve, neighboring burden and authority constrain adaptation; safe stop or an independently adequate protected state can be better.",
+      "outward_direction_count": 133,
+      "outward_states": {
+        "EXAMINED_MATERIAL_CONDITIONAL": 80,
+        "BOUNDED_NO_MATERIAL": 53
+      },
+      "provenance": {
+        "property_record": "data/CSS-L1-properties.json#/properties/32",
+        "source_scope": "Complete current expanded property plus operative outward rule references; no runtime effectiveness claim."
+      }
+    },
+    {
+      "id": "ECSE-34",
+      "name": "Risk- and complexity-proportional cognitive coordination cheap path",
+      "scientific_status": "SCOPED_RETAINED",
+      "native_owners": [
+        "PD"
+      ],
+      "receiving_disposition": "ADEQUATE_STRONGER_CONTROL",
+      "reason": "LAW whole-flow/control costs, no-change and adequate cheaper alternatives preserve proportionality without erasing binding duties.",
+      "outward_direction_count": 133,
+      "outward_states": {
+        "BOUNDED_NO_MATERIAL": 106,
+        "EXAMINED_MATERIAL_CONDITIONAL": 27
+      },
+      "provenance": {
+        "property_record": "data/CSS-L1-properties.json#/properties/33",
+        "source_scope": "Complete current expanded property plus operative outward rule references; no runtime effectiveness claim."
+      }
+    },
+    {
+      "id": "ECSE-35",
+      "name": "Live decision consumer and lifecycle governance for cognitive artefacts",
+      "scientific_status": "SCOPED_RETAINED",
+      "native_owners": [
+        "PD",
+        "HO"
+      ],
+      "receiving_disposition": "ADEQUATE_NATIVE_SCOPE",
+      "reason": "Artifacts have actual or credible latent consumers and necessary retention; current silence alone cannot justify retirement.",
+      "outward_direction_count": 133,
+      "outward_states": {
+        "BOUNDED_NO_MATERIAL": 88,
+        "EXAMINED_MATERIAL_CONDITIONAL": 45
+      },
+      "provenance": {
+        "property_record": "data/CSS-L1-properties.json#/properties/34",
+        "source_scope": "Complete current expanded property plus operative outward rule references; no runtime effectiveness claim."
+      }
+    },
+    {
+      "id": "ECSE-36",
+      "name": "Temporal coordination and explicit pending obligations",
+      "scientific_status": "SCOPED_RETAINED",
+      "native_owners": [
+        "HO",
+        "RS",
+        "P4-3"
+      ],
+      "receiving_disposition": "ADEQUATE_NATIVE_SCOPE",
+      "reason": "Pending effects, prerequisites and useful time remain part of live continuation; synchronous immediate work needs no separate tracker.",
+      "outward_direction_count": 133,
+      "outward_states": {
+        "BOUNDED_NO_MATERIAL": 102,
+        "EXAMINED_MATERIAL_CONDITIONAL": 31
+      },
+      "provenance": {
+        "property_record": "data/CSS-L1-properties.json#/properties/35",
+        "source_scope": "Complete current expanded property plus operative outward rule references; no runtime effectiveness claim."
+      }
+    },
+    {
+      "id": "ECSE-37",
+      "name": "Degraded-mode, fallback and source-independence engineering",
+      "scientific_status": "SCOPED_RETAINED",
+      "native_owners": [
+        "PD",
+        "P4-3",
+        "CA"
+      ],
+      "receiving_disposition": "ADEQUATE_NATIVE_SCOPE",
+      "reason": "Fallback credit is failure-class specific with real information/resources/authority; correlated fallback can still cover an independent fault.",
+      "outward_direction_count": 133,
+      "outward_states": {
+        "BOUNDED_NO_MATERIAL": 95,
+        "EXAMINED_MATERIAL_CONDITIONAL": 38
+      },
+      "provenance": {
+        "property_record": "data/CSS-L1-properties.json#/properties/36",
+        "source_scope": "Complete current expanded property plus operative outward rule references; no runtime effectiveness claim."
+      }
+    },
+    {
+      "id": "ECSE-38",
+      "name": "Independent cross-check and verification at consequential boundaries",
+      "scientific_status": "SCOPED_RETAINED",
+      "native_owners": [
+        "CA",
+        "P4"
+      ],
+      "receiving_disposition": "ADEQUATE_WITH_DEPENDENCE_CLARIFICATION",
+      "reason": "Added checks need relevant discrimination and timing; one adequate direct check may suffice and correlated evidence need not have zero information.",
+      "outward_direction_count": 133,
+      "outward_states": {
+        "BOUNDED_NO_MATERIAL": 89,
+        "EXAMINED_MATERIAL_CONDITIONAL": 44
+      },
+      "provenance": {
+        "property_record": "data/CSS-L1-properties.json#/properties/37",
+        "source_scope": "Complete current expanded property plus operative outward rule references; no runtime effectiveness claim."
+      }
+    },
+    {
+      "id": "ECSE-39",
+      "name": "Work-as-done and local-rationality reconstruction",
+      "scientific_status": "SCOPED_RETAINED",
+      "native_owners": [
+        "P4",
+        "RS"
+      ],
+      "receiving_disposition": "BOUNDED_CONDITIONAL_USE",
+      "reason": "Contemporaneous conditions supply rival mechanisms, not exoneration or proof of cognition; simple direct repair remains allowed.",
+      "outward_direction_count": 133,
+      "outward_states": {
+        "BOUNDED_NO_MATERIAL": 105,
+        "EXAMINED_MATERIAL_CONDITIONAL": 28
+      },
+      "provenance": {
+        "property_record": "data/CSS-L1-properties.json#/properties/38",
+        "source_scope": "Complete current expanded property plus operative outward rule references; no runtime effectiveness claim."
+      }
+    },
+    {
+      "id": "ECSE-40",
+      "name": "Organisational, resource and production-pressure context in cognitive design",
+      "scientific_status": "SCOPED_RETAINED",
+      "native_owners": [
+        "PD"
+      ],
+      "receiving_disposition": "ADEQUATE_LAW_PRESERVED",
+      "reason": "Whole-flow shifted burden and actual authority/resource constraints include affected outsiders when decision-relevant; no universal wide consultation.",
+      "outward_direction_count": 133,
+      "outward_states": {
+        "EXAMINED_MATERIAL_CONDITIONAL": 47,
+        "BOUNDED_NO_MATERIAL": 86
+      },
+      "provenance": {
+        "property_record": "data/CSS-L1-properties.json#/properties/39",
+        "source_scope": "Complete current expanded property plus operative outward rule references; no runtime effectiveness claim."
+      }
+    },
+    {
+      "id": "ECSE-41",
+      "name": "Decision-centred evaluation of joint-system performance",
+      "scientific_status": "SCOPED_RETAINED",
+      "native_owners": [
+        "P4",
+        "PD"
+      ],
+      "receiving_disposition": "ADEQUATE_WITH_STATISTICAL_REFINEMENT",
+      "reason": "Joint performance needs relevant baseline, complete outcome, distribution and recovery burden; actual empirical units/dependence sharpen this existing owner.",
+      "outward_direction_count": 133,
+      "outward_states": {
+        "EXAMINED_MATERIAL_CONDITIONAL": 37,
+        "BOUNDED_NO_MATERIAL": 96
+      },
+      "provenance": {
+        "property_record": "data/CSS-L1-properties.json#/properties/40",
+        "source_scope": "Complete current expanded property plus operative outward rule references; no runtime effectiveness claim."
+      }
+    },
+    {
+      "id": "ECSE-42",
+      "name": "Triangulated measurement of workload, awareness, reliance and coordination",
+      "scientific_status": "SCOPED_RETAINED",
+      "native_owners": [
+        "P4"
+      ],
+      "receiving_disposition": "ADEQUATE_WITH_STATISTICAL_REFINEMENT",
+      "reason": "Construct-matched evidence, evaluator fitness and outcome distinction are explicit; actual unit and dependence refinement avoids false independent samples.",
+      "outward_direction_count": 133,
+      "outward_states": {
+        "EXAMINED_MATERIAL_CONDITIONAL": 32,
+        "BOUNDED_NO_MATERIAL": 101
+      },
+      "provenance": {
+        "property_record": "data/CSS-L1-properties.json#/properties/41",
+        "source_scope": "Complete current expanded property plus operative outward rule references; no runtime effectiveness claim."
+      }
+    },
+    {
+      "id": "ECSE-43",
+      "name": "Individual situation awareness and SAGAT-style measurement",
+      "scientific_status": "CONTESTED_SCOPED_METHOD",
+      "native_owners": [
+        "P4"
+      ],
+      "receiving_disposition": "BOUNDED_METHOD_USE",
+      "reason": "SAGAT can inform sampled individual situation knowledge under valid administration; it is not competence, blame, action or total safety evidence.",
+      "outward_direction_count": 133,
+      "outward_states": {
+        "EXAMINED_MATERIAL_CONDITIONAL": 30,
+        "BOUNDED_NO_MATERIAL": 103
+      },
+      "provenance": {
+        "property_record": "data/CSS-L1-properties.json#/properties/42",
+        "source_scope": "Complete current expanded property plus operative outward rule references; no runtime effectiveness claim."
+      }
+    },
+    {
+      "id": "ECSE-44",
+      "name": "Distributed or team situation awareness as a named construct",
+      "scientific_status": "CONTESTED_SCOPED_METHOD",
+      "native_owners": [
+        "P4",
+        "HO"
+      ],
+      "receiving_disposition": "BOUNDED_METHOD_USE",
+      "reason": "Distributed relations require an actual system unit and observation design; summing individual scores does not establish the construct.",
+      "outward_direction_count": 133,
+      "outward_states": {
+        "EXAMINED_MATERIAL_CONDITIONAL": 55,
+        "BOUNDED_NO_MATERIAL": 78
+      },
+      "provenance": {
+        "property_record": "data/CSS-L1-properties.json#/properties/43",
+        "source_scope": "Complete current expanded property plus operative outward rule references; no runtime effectiveness claim."
+      }
+    },
+    {
+      "id": "ECSE-45",
+      "name": "Full multi-stage Cognitive Work Analysis programme",
+      "scientific_status": "CONTEXT_DEPENDENT_METHOD",
+      "native_owners": [
+        "PD",
+        "P4"
+      ],
+      "receiving_disposition": "BOUNDED_METHOD_USE",
+      "reason": "Decision-selected CWA output is admitted as a partial model input; no requirement for every phase, extra artifact or full efficacy proof.",
+      "outward_direction_count": 133,
+      "outward_states": {
+        "BOUNDED_NO_MATERIAL": 81,
+        "EXAMINED_MATERIAL_CONDITIONAL": 52
+      },
+      "provenance": {
+        "property_record": "data/CSS-L1-properties.json#/properties/44",
+        "source_scope": "Complete current expanded property plus operative outward rule references; no runtime effectiveness claim."
+      }
+    },
+    {
+      "id": "ECSE-46",
+      "name": "Ecological interface design as a canonical display family",
+      "scientific_status": "CONTEXT_DEPENDENT_METHOD",
+      "native_owners": [
+        "P4",
+        "PD"
+      ],
+      "receiving_disposition": "NO_GENERAL_ADOPTION",
+      "reason": "EID retains implementation/task/expertise conditions; generic runtime adoption and universal superiority are unsupported.",
+      "outward_direction_count": 133,
+      "outward_states": {
+        "EXAMINED_MATERIAL_CONDITIONAL": 31,
+        "BOUNDED_NO_MATERIAL": 102
+      },
+      "provenance": {
+        "property_record": "data/CSS-L1-properties.json#/properties/45",
+        "source_scope": "Complete current expanded property plus operative outward rule references; no runtime effectiveness claim."
+      }
+    },
+    {
+      "id": "ECSE-47",
+      "name": "Crew Resource Management as a transferable method",
+      "scientific_status": "CONTEXT_DEPENDENT_METHOD",
+      "native_owners": [
+        "PD",
+        "P4"
+      ],
+      "receiving_disposition": "NO_GENERAL_ADOPTION",
+      "reason": "CRM retains proximal/distal distinction and domain transfer limits; no crew-training programme or safety benefit follows for this plugin.",
+      "outward_direction_count": 133,
+      "outward_states": {
+        "EXAMINED_MATERIAL_CONDITIONAL": 31,
+        "BOUNDED_NO_MATERIAL": 101,
+        "EXAMINED_UNRESOLVED": 1
+      },
+      "provenance": {
+        "property_record": "data/CSS-L1-properties.json#/properties/46",
+        "source_scope": "Complete current expanded property plus operative outward rule references; no runtime effectiveness claim."
+      }
+    },
+    {
+      "id": "ECSE-48",
+      "name": "Standardised handoff or checklist bundle",
+      "scientific_status": "CONTEXT_DEPENDENT_METHOD",
+      "native_owners": [
+        "HO",
+        "P4"
+      ],
+      "receiving_disposition": "BOUNDED_METHOD_USE",
+      "reason": "A concise existing handoff can suffice; bundle intervention efficacy cannot be assigned to a form and null results remain adverse evidence.",
+      "outward_direction_count": 133,
+      "outward_states": {
+        "EXAMINED_MATERIAL_CONDITIONAL": 38,
+        "BOUNDED_NO_MATERIAL": 95
+      },
+      "provenance": {
+        "property_record": "data/CSS-L1-properties.json#/properties/47",
+        "source_scope": "Complete current expanded property plus operative outward rule references; no runtime effectiveness claim."
+      }
+    },
+    {
+      "id": "ECSE-49",
+      "name": "Adaptive automation and mixed initiative as a general solution",
+      "scientific_status": "CONTEXT_DEPENDENT_METHOD",
+      "native_owners": [
+        "PD",
+        "G"
+      ],
+      "receiving_disposition": "BOUNDED_CONDITIONAL_USE",
+      "reason": "An adaptive policy requires actual trigger, transition cost, state, authority and fallback; fixed adequate allocation remains eligible.",
+      "outward_direction_count": 133,
+      "outward_states": {
+        "EXAMINED_MATERIAL_CONDITIONAL": 47,
+        "BOUNDED_NO_MATERIAL": 86
+      },
+      "provenance": {
+        "property_record": "data/CSS-L1-properties.json#/properties/48",
+        "source_scope": "Complete current expanded property plus operative outward rule references; no runtime effectiveness claim."
+      }
+    },
+    {
+      "id": "ECSE-50",
+      "name": "Workload-inferred adaptive authority transfer",
+      "scientific_status": "UNRESOLVED_GUARDED_PROPOSAL",
+      "native_owners": [
+        "PD",
+        "G"
+      ],
+      "receiving_disposition": "UNRESOLVED_NO_AUTOMATIC_ADOPTION",
+      "reason": "Workload-inferred consequential authority requires actual measurement/policy/temporal bridge and legitimate authority; retain partial constraints while withholding realization credit.",
+      "outward_direction_count": 133,
+      "outward_states": {
+        "EXAMINED_MATERIAL_CONDITIONAL": 42,
+        "BOUNDED_NO_MATERIAL": 90,
+        "EXAMINED_UNRESOLVED": 1
+      },
+      "provenance": {
+        "property_record": "data/CSS-L1-properties.json#/properties/49",
+        "source_scope": "Complete current expanded property plus operative outward rule references; no runtime effectiveness claim."
+      }
+    },
+    {
+      "id": "ECSE-51",
+      "name": "NASA-TLX or another scalar workload score as the engineering property",
+      "scientific_status": "CONTESTED_MEASUREMENT_SCOPE",
+      "native_owners": [
+        "P4"
+      ],
+      "receiving_disposition": "NO_SCORE_ORACLE",
+      "reason": "NASA-TLX is a bounded subjective workload measure; its popularity or lower score does not establish safety, competence or benefit.",
+      "outward_direction_count": 133,
+      "outward_states": {
+        "EXAMINED_MATERIAL_CONDITIONAL": 32,
+        "BOUNDED_NO_MATERIAL": 101
+      },
+      "provenance": {
+        "property_record": "data/CSS-L1-properties.json#/properties/50",
+        "source_scope": "Complete current expanded property plus operative outward rule references; no runtime effectiveness claim."
+      }
+    },
+    {
+      "id": "ECSE-52",
+      "name": "Levels-of-automation taxonomy as a design prescription",
+      "scientific_status": "REVISED_SCOPE_NOT_OBSOLETE",
+      "native_owners": [
+        "PD",
+        "P4"
+      ],
+      "receiving_disposition": "DESCRIPTIVE_USE_ONLY",
+      "reason": "Automation levels can orient actual task/function analysis; no universal maturity scale, optimal level or obsolete-taxonomy assertion.",
+      "outward_direction_count": 133,
+      "outward_states": {
+        "EXAMINED_MATERIAL_CONDITIONAL": 129,
+        "BOUNDED_NO_MATERIAL": 4
+      },
+      "provenance": {
+        "property_record": "data/CSS-L1-properties.json#/properties/51",
+        "source_scope": "Complete current expanded property plus operative outward rule references; no runtime effectiveness claim."
+      }
+    },
+    {
+      "id": "ECSE-53",
+      "name": "Static Fitts-list or MABA-MABA allocation as a universal rule",
+      "scientific_status": "REJECTED_UNIVERSAL_GUARDED_USE_RETAINED",
+      "native_owners": [
+        "PD"
+      ],
+      "receiving_disposition": "REJECT_UNIVERSAL_KEEP_SCOPED_USE",
+      "reason": "Reject static MABA-MABA as universal allocation; a preliminary bounded capability comparison may remain useful.",
+      "outward_direction_count": 133,
+      "outward_states": {
+        "EXAMINED_MATERIAL_CONDITIONAL": 27,
+        "BOUNDED_NO_MATERIAL": 106
+      },
+      "provenance": {
+        "property_record": "data/CSS-L1-properties.json#/properties/52",
+        "source_scope": "Complete current expanded property plus operative outward rule references; no runtime effectiveness claim."
+      }
+    },
+    {
+      "id": "ECSE-54",
+      "name": "Ceremonial human-in-the-loop click or nominal override",
+      "scientific_status": "REJECTED_SUFFICIENCY",
+      "native_owners": [
+        "PD",
+        "CA",
+        "G"
+      ],
+      "receiving_disposition": "REJECT_UNIVERSAL_KEEP_SCOPED_USE",
+      "reason": "Nominal human presence or sign-off is insufficient; a quick confirmation remains adequate when it genuinely discriminates the consequential choice.",
+      "outward_direction_count": 133,
+      "outward_states": {
+        "BOUNDED_NO_MATERIAL": 110,
+        "EXAMINED_MATERIAL_CONDITIONAL": 23
+      },
+      "provenance": {
+        "property_record": "data/CSS-L1-properties.json#/properties/53",
+        "source_scope": "Complete current expanded property plus operative outward rule references; no runtime effectiveness claim."
+      }
+    },
+    {
+      "id": "ECSE-55",
+      "name": "Maximise trust in automation",
+      "scientific_status": "REJECTED_UNIVERSAL",
+      "native_owners": [
+        "PD",
+        "P4"
+      ],
+      "receiving_disposition": "REJECT_UNIVERSAL_KEEP_SCOPED_USE",
+      "reason": "Reject maximum trust as objective; retain task-relative justified reliance and practical checks.",
+      "outward_direction_count": 133,
+      "outward_states": {
+        "EXAMINED_MATERIAL_CONDITIONAL": 25,
+        "BOUNDED_NO_MATERIAL": 108
+      },
+      "provenance": {
+        "property_record": "data/CSS-L1-properties.json#/properties/54",
+        "source_scope": "Complete current expanded property plus operative outward rule references; no runtime effectiveness claim."
+      }
+    },
+    {
+      "id": "ECSE-56",
+      "name": "More information, transparency or explanation is universally better",
+      "scientific_status": "REJECTED_UNIVERSAL",
+      "native_owners": [
+        "PD",
+        "HO"
+      ],
+      "receiving_disposition": "REJECT_UNIVERSAL_KEEP_SCOPED_USE",
+      "reason": "Reject more information as monotonic benefit; preserve necessary evidence while assessing reading and displaced-action burden.",
+      "outward_direction_count": 133,
+      "outward_states": {
+        "EXAMINED_MATERIAL_CONDITIONAL": 38,
+        "BOUNDED_NO_MATERIAL": 95
+      },
+      "provenance": {
+        "property_record": "data/CSS-L1-properties.json#/properties/55",
+        "source_scope": "Complete current expanded property plus operative outward rule references; no runtime effectiveness claim."
+      }
+    },
+    {
+      "id": "ECSE-57",
+      "name": "Visible mode annunciator or dashboard as sufficient mode understanding",
+      "scientific_status": "REVISED_REJECTED_UNIVERSAL",
+      "native_owners": [
+        "RS",
+        "HO",
+        "PD"
+      ],
+      "receiving_disposition": "REJECT_UNIVERSAL_KEEP_SCOPED_USE",
+      "reason": "Reject mode label as universally sufficient; learned compact correct indication can suffice. Earlier contrary native-error allegation was withdrawn.",
+      "outward_direction_count": 133,
+      "outward_states": {
+        "EXAMINED_MATERIAL_CONDITIONAL": 45,
+        "BOUNDED_NO_MATERIAL": 88
+      },
+      "provenance": {
+        "property_record": "data/CSS-L1-properties.json#/properties/56",
+        "source_scope": "Complete current expanded property plus operative outward rule references; no runtime effectiveness claim."
+      }
+    },
+    {
+      "id": "ECSE-58",
+      "name": "Human error as a terminal causal explanation",
+      "scientific_status": "REJECTED_TERMINAL_EXPLANATION",
+      "native_owners": [
+        "P4",
+        "RS"
+      ],
+      "receiving_disposition": "REJECT_UNIVERSAL_KEEP_SCOPED_USE",
+      "reason": "Human error cannot close causal analysis by label; a directly evidenced individual act can remain a contributing cause.",
+      "outward_direction_count": 133,
+      "outward_states": {
+        "BOUNDED_NO_MATERIAL": 105,
+        "EXAMINED_MATERIAL_CONDITIONAL": 28
+      },
+      "provenance": {
+        "property_record": "data/CSS-L1-properties.json#/properties/57",
+        "source_scope": "Complete current expanded property plus operative outward rule references; no runtime effectiveness claim."
+      }
+    },
+    {
+      "id": "ECSE-59",
+      "name": "Display of chain-of-thought or internal reasoning as required transparency",
+      "scientific_status": "REJECTED_UNIVERSAL_DERIVED",
+      "native_owners": [
+        "P4",
+        "CA"
+      ],
+      "receiving_disposition": "REJECT_UNIVERSAL_KEEP_SCOPED_USE",
+      "reason": "No requirement to disclose internal reasoning; direct tool evidence and bounded checkable explanation can answer the task.",
+      "outward_direction_count": 133,
+      "outward_states": {
+        "BOUNDED_NO_MATERIAL": 107,
+        "EXAMINED_MATERIAL_CONDITIONAL": 26
+      },
+      "provenance": {
+        "property_record": "data/CSS-L1-properties.json#/properties/58",
+        "source_scope": "Complete current expanded property plus operative outward rule references; no runtime effectiveness claim."
+      }
+    },
+    {
+      "id": "ECSE-60",
+      "name": "More alerts or maximum sensitivity as more awareness",
+      "scientific_status": "REJECTED_UNIVERSAL",
+      "native_owners": [
+        "PD"
+      ],
+      "receiving_disposition": "REJECT_UNIVERSAL_KEEP_SCOPED_USE",
+      "reason": "More alarms or maximal sensitivity is not success; severe missed-event losses may still justify sensitive protection with a feasible response.",
+      "outward_direction_count": 133,
+      "outward_states": {
+        "EXAMINED_MATERIAL_CONDITIONAL": 30,
+        "BOUNDED_NO_MATERIAL": 103
+      },
+      "provenance": {
+        "property_record": "data/CSS-L1-properties.json#/properties/59",
+        "source_scope": "Complete current expanded property plus operative outward rule references; no runtime effectiveness claim."
+      }
+    },
+    {
+      "id": "ECSE-61",
+      "name": "Acknowledgement, checklist completion or message receipt as understanding",
+      "scientific_status": "REJECTED_UNIVERSAL_GUARDED_USE_RETAINED",
+      "native_owners": [
+        "HO",
+        "RS"
+      ],
+      "receiving_disposition": "REJECT_UNIVERSAL_KEEP_SCOPED_USE",
+      "reason": "Acknowledgment is not universal understanding/permission/effect; simple meaningful acknowledgment can be enough for its exact purpose.",
+      "outward_direction_count": 133,
+      "outward_states": {
+        "BOUNDED_NO_MATERIAL": 109,
+        "EXAMINED_MATERIAL_CONDITIONAL": 24
+      },
+      "provenance": {
+        "property_record": "data/CSS-L1-properties.json#/properties/60",
+        "source_scope": "Complete current expanded property plus operative outward rule references; no runtime effectiveness claim."
+      }
+    },
+    {
+      "id": "ECSE-62",
+      "name": "Minimise workload as a universal design objective",
+      "scientific_status": "REJECTED_UNIVERSAL",
+      "native_owners": [
+        "PD",
+        "P4"
+      ],
+      "receiving_disposition": "REJECT_UNIVERSAL_KEEP_SCOPED_USE",
+      "reason": "Minimum workload is not joint performance; retain necessary readiness/monitoring duties while removing unnecessary burden.",
+      "outward_direction_count": 133,
+      "outward_states": {
+        "EXAMINED_MATERIAL_CONDITIONAL": 79,
+        "BOUNDED_NO_MATERIAL": 54
+      },
+      "provenance": {
+        "property_record": "data/CSS-L1-properties.json#/properties/61",
+        "source_scope": "Complete current expanded property plus operative outward rule references; no runtime effectiveness claim."
+      }
+    },
+    {
+      "id": "ECSE-63",
+      "name": "Validity-bounded recognition and expertise",
+      "scientific_status": "NEW_SCOPED_PROPERTY",
+      "native_owners": [
+        "PD",
+        "CA"
+      ],
+      "receiving_disposition": "NARROW_SOURCE_IMPROVEMENT",
+      "reason": "When consequential competence credit depends on learned recognition, check informative task cues and relevant learning/feedback; changed cues withdraw only dependent credit, with direct/check/consultative alternatives. Confidence, seniority or training completion alone cannot supply it.",
+      "outward_direction_count": 133,
+      "outward_states": {
+        "EXAMINED_MATERIAL_CONDITIONAL": 83,
+        "EXAMINED_UNRESOLVED": 1,
+        "BOUNDED_NO_MATERIAL": 49
+      },
+      "provenance": {
+        "property_record": "data/CSS-L1-properties.json#/properties/62",
+        "source_scope": "Complete current expanded property plus operative outward rule references; no runtime effectiveness claim."
+      }
+    }
+  ]
+}

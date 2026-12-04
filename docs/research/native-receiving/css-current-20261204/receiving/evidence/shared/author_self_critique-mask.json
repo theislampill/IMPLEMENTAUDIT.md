@@ -1,0 +1,221 @@
+{
+  "record_set": "author_self_critique",
+  "expanded_semantic_sha256": "58f8cd80e00ec8050feb22d065477fa561080528562dc0919b28d30e8eb42f68",
+  "records": 7,
+  "exact_unique_values": 24,
+  "pages": 1,
+  "reading_status": "ACTUAL_COMPLETE_PROJECTED_VALUES_READ_BY_ROOT_WITH_SAFETY_EXCLUSION_AUDIT",
+  "metadata_paths_not_semantically_read": [
+    "/records/0/source",
+    "/records/1/source",
+    "/records/2/source",
+    "/records/3/source",
+    "/records/4/source",
+    "/records/5/source",
+    "/records/6/source"
+  ],
+  "value_path_bindings": [
+    {
+      "ordinal": 1,
+      "value_sha256": "7a392f3f71fe231ba7c50b7fe6ab4052328dd06f9b68e2ab4d878ee157bf2e92",
+      "paths": [
+        "/kind"
+      ]
+    },
+    {
+      "ordinal": 2,
+      "value_sha256": "4dcadecfb1cb9127caba3826e1a4ba807b0e08a641f6b508614ee137677da65f",
+      "paths": [
+        "/records/0/id"
+      ]
+    },
+    {
+      "ordinal": 3,
+      "value_sha256": "c59076a63d9dfbeb5c90c9b3b61ae33669ff1801f843a5b5c1a3e9a4cbcea3a1",
+      "paths": [
+        "/records/0/narrative_sections/0",
+        "/records/1/narrative_sections/0",
+        "/records/2/narrative_sections/0",
+        "/records/3/narrative_sections/0",
+        "/records/4/narrative_sections/0",
+        "/records/5/narrative_sections/0",
+        "/records/6/narrative_sections/0"
+      ]
+    },
+    {
+      "ordinal": 4,
+      "value_sha256": "23e04084df125efcc954cba154e2f4c9e06e45d9a0111c8789bc7e6e723f5782",
+      "paths": [
+        "/records/0/narrative_sections/1",
+        "/records/1/narrative_sections/1",
+        "/records/2/narrative_sections/1",
+        "/records/3/narrative_sections/1",
+        "/records/4/narrative_sections/1",
+        "/records/5/narrative_sections/1",
+        "/records/6/narrative_sections/1"
+      ]
+    },
+    {
+      "ordinal": 5,
+      "value_sha256": "b437fe590c739bcdfe9ab1f6dd276a4231121c2258a0feeccb4a6915a291d5b0",
+      "paths": [
+        "/records/0/record/response"
+      ]
+    },
+    {
+      "ordinal": 6,
+      "value_sha256": "8ccce11111f8e47dfd3b78ce6fc8cc1d9d9d0978c48bb076ee17a7fe72d3e307",
+      "paths": [
+        "/records/0/record/risk"
+      ]
+    },
+    {
+      "ordinal": 7,
+      "value_sha256": "dae1b89f8d939930c9691daf94802a2883a1a837d40c4b6c9473ec2094983190",
+      "paths": [
+        "/records/1/id"
+      ]
+    },
+    {
+      "ordinal": 8,
+      "value_sha256": "06ea161e3a7d752519c4689b537bc946ba9087828a094e0f6527e0ddc21f888d",
+      "paths": [
+        "/records/1/record/response"
+      ]
+    },
+    {
+      "ordinal": 9,
+      "value_sha256": "855980e1b240fd81d0c83049f598458deb4b1b1629bda730159df6b5eaa2dea1",
+      "paths": [
+        "/records/1/record/risk"
+      ]
+    },
+    {
+      "ordinal": 10,
+      "value_sha256": "e418a301783e51eeb76522aca6a47b67b4ffb8216b56c472a752bb22691d2e16",
+      "paths": [
+        "/records/2/id"
+      ]
+    },
+    {
+      "ordinal": 11,
+      "value_sha256": "fdb2c79b151e49ca2a3cfb23b4505ae460f2fb3339da8cb708b7a1d5f68068fc",
+      "paths": [
+        "/records/2/record/response"
+      ]
+    },
+    {
+      "ordinal": 12,
+      "value_sha256": "4ee763b4953caef646036f92fa72bec4b16957ad0f075dfdb7c2bec56c7c6279",
+      "paths": [
+        "/records/2/record/risk"
+      ]
+    },
+    {
+      "ordinal": 13,
+      "value_sha256": "6b500273f4e1825afe85903f7edcd1659863a8f7b6562b2e78dfa906d12d3c64",
+      "paths": [
+        "/records/3/id"
+      ]
+    },
+    {
+      "ordinal": 14,
+      "value_sha256": "b2c34ce5098d4c1b3f0a4dc9797b2447c932443d829c41cd9c9a0b0e3cfb86ab",
+      "paths": [
+        "/records/3/record/response"
+      ]
+    },
+    {
+      "ordinal": 15,
+      "value_sha256": "f1ad23ff3c8c1295849e069890274d3429b79944e85df7339747d3a2136a50ed",
+      "paths": [
+        "/records/3/record/risk"
+      ]
+    },
+    {
+      "ordinal": 16,
+      "value_sha256": "351aac0d2837b615ba4617f41834f6889df5b187a9bdf87a007a7abdacc2e6a5",
+      "paths": [
+        "/records/4/id"
+      ]
+    },
+    {
+      "ordinal": 17,
+      "value_sha256": "d0b952d3e30bd9c24c53022f507fe3118465b231484db8bce530f35d5757ad17",
+      "paths": [
+        "/records/4/record/response"
+      ]
+    },
+    {
+      "ordinal": 18,
+      "value_sha256": "eeee6e41fa4cce9d5492b12346b7a3517e015f19e6c181f9b5ea044347701ed7",
+      "paths": [
+        "/records/4/record/risk"
+      ]
+    },
+    {
+      "ordinal": 19,
+      "value_sha256": "7f9af353a20d3d67feb3839ff948d34d890a028a70e2a08a48cc415466bf0402",
+      "paths": [
+        "/records/5/id"
+      ]
+    },
+    {
+      "ordinal": 20,
+      "value_sha256": "2e67e37613b4244e13ed2a67d6ffa72e8a7ae558091ef85731bc06a3a37f10ee",
+      "paths": [
+        "/records/5/record/response"
+      ]
+    },
+    {
+      "ordinal": 21,
+      "value_sha256": "98910eca39147c7eadfb5962ea652724e3ffc1059da41af5c514c88b92b17654",
+      "paths": [
+        "/records/5/record/risk"
+      ]
+    },
+    {
+      "ordinal": 22,
+      "value_sha256": "59fa5fd0ab5bfc2286233d8ffee1c3b18fd4c8a07fe539684607807f8aa7665e",
+      "paths": [
+        "/records/6/id"
+      ]
+    },
+    {
+      "ordinal": 23,
+      "value_sha256": "fbe033149b98068f5d1a20a86d6d19ffab8d057d4bcdb0614566b4132926104e",
+      "paths": [
+        "/records/6/record/response"
+      ]
+    },
+    {
+      "ordinal": 24,
+      "value_sha256": "cc92c2d24bc66b83d128a45ca6e426fc3238b3b67bcffc216c9a80e4ab4e5cc0",
+      "paths": [
+        "/records/6/record/risk"
+      ]
+    }
+  ],
+  "exclusion_audit_supplement": {
+    "path": "/tmp/safety-receiving/common-exclusion-audit.json",
+    "semantic_omissions_read": 0,
+    "all_other_exclusions": "Source locator or hash identity; underlying source not newly read by pointer traversal.",
+    "receiver": "/root/safety_receiving",
+    "receipt": "/tmp/safety-receiving/common-synthesis-read-mask.json"
+  },
+  "actual_read_by": "/root",
+  "read_attestation": "Parent explicitly attested complete page reading before compaction on 2026-12-04; safety receiver inspected excluded values only.",
+  "actual_read_pages": [
+    {
+      "path": "/tmp/css-root-receiving/author_self_critique-01.txt",
+      "sha256": "b517effaf950c7d64a1a483bae81a3ecf63065abe160d03171035c2d27f2a9dd",
+      "bytes": 2480,
+      "unique_value_ordinals_inclusive": [
+        1,
+        24
+      ],
+      "actual_read_by": "/root",
+      "evidence": "explicit parent attestation"
+    }
+  ]
+}

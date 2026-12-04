@@ -1,0 +1,360 @@
+{
+  "schema": "css-common-synthesis-receiving-supplement/1",
+  "receiver": "/root/safety_receiving",
+  "date": "2026-12-04",
+  "scope": "Read-only receiving; no fresh empirical finding, independent scientific requalification, product edit, acceptance or execution of source case programs.",
+  "source_root": "/tmp/css-trifecta-20261204/docs/research/genealogy/current-programme/v1/families/css/current/data",
+  "projection_builder": {
+    "path": "/tmp/css-root-receiving/build_reading.py",
+    "sha256": "1367215f1f66bc3fe7beda29a0a84904cfc0a18fa4e1d9db296dbd4cea4b37b0",
+    "actual_read": true
+  },
+  "shared_definitions": {
+    "path": "/tmp/css-trifecta-20261204/docs/research/genealogy/current-programme/v1/families/css/current/data/shared-records.json",
+    "sha256": "fddb424b46f3175a3256aa75ca0eb732145692ef8b33923a3c9f6cdaaa9dafb3",
+    "scope": "All references used by these seven bodies recursively expanded; no blanket claim of fresh reading unrelated definitions."
+  },
+  "fully_read_projection_sets": [
+    {
+      "expanded_semantic_sha256": "86ae1c6adef6c6a9b455409a8e6502ca3ea8cdc350c7b1a87b576705bbb10e46",
+      "excluded_roots": 25,
+      "source_sha256": "86e79acef587beb1f66fcb8a09763cdf4c7e6f59e61460bca366bbd833028887",
+      "records": 25,
+      "unique_projected_values": 357,
+      "pages": 2,
+      "record_set": "semantic_group",
+      "exclusion_leaf_occurrences": 75,
+      "exact_unique_excluded_values": 27,
+      "exclusion_audit": {
+        "path": "/tmp/safety-receiving/common-exclusion-audit.json",
+        "semantic_omissions_read": 0,
+        "all_other_exclusions": "Source locator or hash identity; underlying source not newly read by pointer traversal."
+      },
+      "actual_read_pages": [
+        {
+          "path": "/tmp/css-root-receiving/semantic_group-01.txt",
+          "bytes": 20500,
+          "sha256": "aa6eadcd3822fd9325dfd740c79ab6d3043aeaeb2bdc90d231dd88b6961dace5",
+          "unique_value_ordinals_inclusive": [
+            1,
+            196
+          ],
+          "actual_read": true
+        },
+        {
+          "path": "/tmp/css-root-receiving/semantic_group-02.txt",
+          "bytes": 18525,
+          "sha256": "f0e13b6848d3a73d21385c6f5115beef9c341de3c342830bb0184539a0579cd6",
+          "unique_value_ordinals_inclusive": [
+            197,
+            357
+          ],
+          "actual_read": true
+        }
+      ],
+      "read_status": "ACTUAL_COMPLETE_PROJECTED_VALUES_READ_WITH_EXCLUSION_AUDIT"
+    },
+    {
+      "expanded_semantic_sha256": "498c0548c76d044fe6b9016265ff145c6686adb04336f80ddb24471ef0fb21bd",
+      "excluded_roots": 10,
+      "source_sha256": "600d0ccd3b32dcb345d193c8a674a83a2bfd6a0cebac511355eca2af2f8dcdad",
+      "records": 10,
+      "unique_projected_values": 115,
+      "pages": 1,
+      "record_set": "open_question",
+      "exclusion_leaf_occurrences": 30,
+      "exact_unique_excluded_values": 12,
+      "exclusion_audit": {
+        "path": "/tmp/safety-receiving/common-exclusion-audit.json",
+        "semantic_omissions_read": 0,
+        "all_other_exclusions": "Source locator or hash identity; underlying source not newly read by pointer traversal."
+      },
+      "actual_read_pages": [
+        {
+          "path": "/tmp/css-root-receiving/open_question-01.txt",
+          "bytes": 19502,
+          "sha256": "1dc8198b6a456fcec84f84b4d6af646d1b22c3720eafdd15d9db47a9bb9dc070",
+          "unique_value_ordinals_inclusive": [
+            1,
+            115
+          ],
+          "actual_read": true
+        }
+      ],
+      "read_status": "ACTUAL_COMPLETE_PROJECTED_VALUES_READ_WITH_EXCLUSION_AUDIT"
+    },
+    {
+      "expanded_semantic_sha256": "04e156740f63bb4e121348bb3b6b05142d9061aa429c55d1a635ac69ce99ddee",
+      "excluded_roots": 4,
+      "source_sha256": "bea227a0d010e53bfb440ad9372b803f7407194c9129a5e04b2a1a7684bee367",
+      "records": 2,
+      "unique_projected_values": 294,
+      "pages": 2,
+      "record_set": "accepted_adversarial_evidence",
+      "exclusion_leaf_occurrences": 8,
+      "exact_unique_excluded_values": 7,
+      "exclusion_audit": {
+        "path": "/tmp/safety-receiving/common-exclusion-audit.json",
+        "semantic_omissions_read": 0,
+        "all_other_exclusions": "Source locator or hash identity; underlying source not newly read by pointer traversal."
+      },
+      "actual_read_pages": [
+        {
+          "path": "/tmp/css-root-receiving/accepted_adversarial_evidence-01.txt",
+          "bytes": 20469,
+          "sha256": "81671def648392c4fe4a9c8338d48ac80b8b2521f2e47c5356a86b5e5ffa8483",
+          "unique_value_ordinals_inclusive": [
+            1,
+            160
+          ],
+          "actual_read": true
+        },
+        {
+          "path": "/tmp/css-root-receiving/accepted_adversarial_evidence-02.txt",
+          "bytes": 16052,
+          "sha256": "7a7c99c7868ba0ae778ec00d943952f9196063d5efb6538459dc7cb2844858bc",
+          "unique_value_ordinals_inclusive": [
+            161,
+            294
+          ],
+          "actual_read": true
+        }
+      ],
+      "read_status": "ACTUAL_COMPLETE_PROJECTED_VALUES_READ_WITH_EXCLUSION_AUDIT"
+    }
+  ],
+  "parent_read_projection_sets_supplemented_only": [
+    {
+      "expanded_semantic_sha256": "6c7d525702a7508a8b5c0bafdbb991ae34fc2c677f8657c026c14d5a6738406c",
+      "excluded_roots": 11,
+      "source_sha256": "8d3d3656859eda630e12234dde21f5bf2bf38c30a56e10f9b385d57189529776",
+      "records": 2,
+      "unique_projected_values": 62,
+      "pages": 1,
+      "record_set": "accepted_review_findings",
+      "exclusion_leaf_occurrences": 15,
+      "exact_unique_excluded_values": 10,
+      "exclusion_audit": {
+        "path": "/tmp/safety-receiving/common-exclusion-audit.json",
+        "semantic_omissions_read": 1,
+        "all_other_exclusions": "Source locator or hash identity; underlying source not newly read by pointer traversal."
+      },
+      "read_status": "EXCLUSIONS_INSPECTED_ONLY_PARENT_RETAINS_BODY_READ_CREDIT",
+      "inherited_parent_mask_status_unmodified": "PENDING_ACTUAL_READ",
+      "body_read_by": "/root",
+      "body_read_status": "ACTUAL_COMPLETE_PROJECTED_VALUES_READ_BY_ROOT_WITH_SAFETY_EXCLUSION_AUDIT",
+      "root_read_attestation": "Parent explicitly attested complete page reading before compaction on 2026-12-04; safety receiver inspected excluded values only.",
+      "root_read_pages": [
+        {
+          "path": "/tmp/css-root-receiving/accepted_review_findings-01.txt",
+          "sha256": "b6efee36887826754b8bae9f67b3a6ec7f1998881ec5e83f9b2f0cc2c256ab77",
+          "bytes": 8910,
+          "unique_value_ordinals_inclusive": [
+            1,
+            62
+          ],
+          "actual_read_by": "/root",
+          "evidence": "explicit parent attestation"
+        }
+      ]
+    },
+    {
+      "expanded_semantic_sha256": "d15fe43d9c74bb5a67ba72c050f4693532f60447a8cf3dd972c9e2b193cd65b5",
+      "excluded_roots": 5,
+      "source_sha256": "9fc227a74bc8c3ad8d85c8d89ef490e05bfe5ae83bbde96de2bd03ef2159a19a",
+      "records": 2,
+      "unique_projected_values": 45,
+      "pages": 1,
+      "record_set": "accepted_review_exposure",
+      "exclusion_leaf_occurrences": 9,
+      "exact_unique_excluded_values": 7,
+      "exclusion_audit": {
+        "path": "/tmp/safety-receiving/common-exclusion-audit.json",
+        "semantic_omissions_read": 0,
+        "all_other_exclusions": "Source locator or hash identity; underlying source not newly read by pointer traversal."
+      },
+      "read_status": "EXCLUSIONS_INSPECTED_ONLY_PARENT_RETAINS_BODY_READ_CREDIT",
+      "inherited_parent_mask_status_unmodified": "PENDING_ACTUAL_READ",
+      "body_read_by": "/root",
+      "body_read_status": "ACTUAL_COMPLETE_PROJECTED_VALUES_READ_BY_ROOT_WITH_SAFETY_EXCLUSION_AUDIT",
+      "root_read_attestation": "Parent explicitly attested complete page reading before compaction on 2026-12-04; safety receiver inspected excluded values only.",
+      "root_read_pages": [
+        {
+          "path": "/tmp/css-root-receiving/accepted_review_exposure-01.txt",
+          "sha256": "4403b6c0dece5bd4694fc64a9fe5d13722d829d6a8c0dab53e867edfa5bc2fc7",
+          "bytes": 6546,
+          "unique_value_ordinals_inclusive": [
+            1,
+            45
+          ],
+          "actual_read_by": "/root",
+          "evidence": "explicit parent attestation"
+        }
+      ]
+    },
+    {
+      "expanded_semantic_sha256": "a505a7ed7db48622e0c9cf32c6994d946f7db29f60d62e60307e2d77ea26a7de",
+      "excluded_roots": 680,
+      "source_sha256": "56a665c677643fccf8d549b41adbf1611e6b44b4510c7dd1a4f627f10d2c4aa1",
+      "records": 2,
+      "unique_projected_values": 381,
+      "pages": 3,
+      "record_set": "accepted_review_read_mask",
+      "exclusion_leaf_occurrences": 684,
+      "exact_unique_excluded_values": 229,
+      "exclusion_audit": {
+        "path": "/tmp/safety-receiving/common-exclusion-audit.json",
+        "semantic_omissions_read": 0,
+        "all_other_exclusions": "Source locator or hash identity; underlying source not newly read by pointer traversal."
+      },
+      "read_status": "EXCLUSIONS_INSPECTED_ONLY_PARENT_RETAINS_BODY_READ_CREDIT",
+      "inherited_parent_mask_status_unmodified": "PENDING_ACTUAL_READ",
+      "body_read_by": "/root",
+      "body_read_status": "ACTUAL_COMPLETE_PROJECTED_VALUES_READ_BY_ROOT_WITH_SAFETY_EXCLUSION_AUDIT",
+      "root_read_attestation": "Parent explicitly attested complete page reading before compaction on 2026-12-04; safety receiver inspected excluded values only.",
+      "root_read_pages": [
+        {
+          "path": "/tmp/css-root-receiving/accepted_review_read_mask-01.txt",
+          "sha256": "cdc4a0d052e2874c1180aea74f4d46c68481d25672bb2e1f6dad267a2340c33c",
+          "bytes": 20482,
+          "unique_value_ordinals_inclusive": [
+            1,
+            205
+          ],
+          "actual_read_by": "/root",
+          "evidence": "explicit parent attestation"
+        },
+        {
+          "path": "/tmp/css-root-receiving/accepted_review_read_mask-02.txt",
+          "sha256": "dceb2be954492d029c78cb19279370c6103aef8f57aa15029fa00e69da3c3686",
+          "bytes": 20422,
+          "unique_value_ordinals_inclusive": [
+            206,
+            353
+          ],
+          "actual_read_by": "/root",
+          "evidence": "explicit parent attestation"
+        },
+        {
+          "path": "/tmp/css-root-receiving/accepted_review_read_mask-03.txt",
+          "sha256": "dd1d5e2fce079f724a517c17dc6a0a517808edbedae16cffea5899c599ffd7bc",
+          "bytes": 4822,
+          "unique_value_ordinals_inclusive": [
+            354,
+            381
+          ],
+          "actual_read_by": "/root",
+          "evidence": "explicit parent attestation"
+        }
+      ]
+    },
+    {
+      "expanded_semantic_sha256": "58f8cd80e00ec8050feb22d065477fa561080528562dc0919b28d30e8eb42f68",
+      "excluded_roots": 7,
+      "source_sha256": "513bc5df385a7b9e54d388bc5d275ce47a9788e3edca76059572f7e82a44b8ec",
+      "records": 7,
+      "unique_projected_values": 24,
+      "pages": 1,
+      "record_set": "author_self_critique",
+      "exclusion_leaf_occurrences": 21,
+      "exact_unique_excluded_values": 9,
+      "exclusion_audit": {
+        "path": "/tmp/safety-receiving/common-exclusion-audit.json",
+        "semantic_omissions_read": 0,
+        "all_other_exclusions": "Source locator or hash identity; underlying source not newly read by pointer traversal."
+      },
+      "read_status": "EXCLUSIONS_INSPECTED_ONLY_PARENT_RETAINS_BODY_READ_CREDIT",
+      "inherited_parent_mask_status_unmodified": "PENDING_ACTUAL_READ",
+      "body_read_by": "/root",
+      "body_read_status": "ACTUAL_COMPLETE_PROJECTED_VALUES_READ_BY_ROOT_WITH_SAFETY_EXCLUSION_AUDIT",
+      "root_read_attestation": "Parent explicitly attested complete page reading before compaction on 2026-12-04; safety receiver inspected excluded values only.",
+      "root_read_pages": [
+        {
+          "path": "/tmp/css-root-receiving/author_self_critique-01.txt",
+          "sha256": "b517effaf950c7d64a1a483bae81a3ecf63065abe160d03171035c2d27f2a9dd",
+          "bytes": 2480,
+          "unique_value_ordinals_inclusive": [
+            1,
+            24
+          ],
+          "actual_read_by": "/root",
+          "evidence": "explicit parent attestation"
+        }
+      ]
+    }
+  ],
+  "exclusion_audit": {
+    "path": "/tmp/safety-receiving/common-exclusion-audit.json",
+    "sha256": "33de7dc5e5f3d1dac68c9589c88ea5d927a7f1a7de809e0b4293253f6d159522",
+    "counts": {
+      "excluded_roots": 742,
+      "excluded_leaf_occurrences": 842,
+      "exact_unique_excluded_values": 291,
+      "semantic_values_actually_read": 1,
+      "source_locator_values_actually_inspected": 231,
+      "hash_identity_values_mechanically_bound": 59
+    }
+  },
+  "exclusion_pages": [
+    {
+      "path": "/tmp/safety-receiving/common-exclusions-01.txt",
+      "sha256": "779181d1793d20e2b3a46c60812b63a140d5db12c6040671121bd9a0dd49a5c1",
+      "actual_read": true
+    },
+    {
+      "path": "/tmp/safety-receiving/common-exclusions-02.txt",
+      "sha256": "2bb8bf11b98807bfa6b541ff0a879e9fae53c2233a7392e0c1ea27bca789150c",
+      "actual_read": true
+    }
+  ],
+  "historical_mask": "Current normalized body projections, including unique embedded historical text where present, were read at the stated hashes. Pointers to original frozen histories, source works, independent programs and other historical review bodies do not grant fresh read or execution credit. Historical author-stage pending labels remain subject-bound and do not overwrite later qualified receiving status.",
+  "new_semantic_omission": {
+    "record_set": "accepted_review_findings",
+    "pointer": "/records/1/record/literal_limits_note/source",
+    "value": "Parent exposed fidelity note; independently examined actual current JSON and rendered CL29–33 and global limits.",
+    "disposition": "Prior reviewer exposure and bounded independent examination are retained. This receiving agent does not inherit that independence or claim to have rerun its review."
+  },
+  "adverse_limits": [
+    "O-ADV-01: the author helper is not a general three-valued decision API; future-dated evidence and mixed unknown/known-false inputs are additional controls outside the published twelve worlds.",
+    "O-ADV-02: older pending-R11 headers remain historical nonmaterial observations; qualification is subject-bound.",
+    "Fifty-three accepted independently authored finite checks are construction evidence with disclosed source/results/fidelity exposure, not held-out empirical performance.",
+    "Eight physical-to-human or adaptive-policy unknown directions remain unknown.",
+    "No real-system whole-configuration efficacy, study-independence census, missing historical execution recovery, source-hold resolution or operational authority established."
+  ],
+  "safety_genealogy_supplement": {
+    "path": "/tmp/safety-receiving/safety-genealogy-reading.json",
+    "sha256": "ec95a09883eccd9314e85116fbef4658256c62db509ea378e0bbe237f588d01a",
+    "records": 20,
+    "ids": [
+      "GE01",
+      "GE02",
+      "GE03",
+      "GE04",
+      "GE05",
+      "GE06",
+      "GE07",
+      "GE08",
+      "GE09",
+      "GE10",
+      "GE11",
+      "GE12",
+      "GE13",
+      "GE14",
+      "GE15",
+      "GE16",
+      "GE17",
+      "GE18",
+      "GE19",
+      "GE20"
+    ],
+    "actual_read_by": "/root/safety_receiving"
+  },
+  "shared_component_source_identity_supplement": {
+    "path": "/tmp/safety-receiving/shared-source-identities.json",
+    "sha256": "400955fb25d8ab0b7e88c5644cc92ee4bb5f8e4c7ad2303b894da1be27693ef5",
+    "occurrences": 50,
+    "unique_values": 36,
+    "actual_read_by": "/root/safety_receiving",
+    "scope": "All50 source ID values actually read after previous mechanical retention; their already-read operative interface mappings retain original locators. No new primary-source credit."
+  }
+}

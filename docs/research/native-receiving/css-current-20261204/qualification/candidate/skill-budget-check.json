@@ -1,0 +1,20 @@
+{
+  "stage": "candidate",
+  "name": "skill-budget-check",
+  "command": [
+    "bash",
+    "scripts/check-skill-bootstrap-budget.sh"
+  ],
+  "cwd": "/tmp/css-trifecta-20261204",
+  "head": "c8ef64561885863b0ad0d596484fed6c1843ade0",
+  "committed_tree": "14f14edf6c8ab4aaff8f7dce2c96aa425525a8fd",
+  "started_at": "2026-12-04T15:56:32.124367+00:00",
+  "elapsed_seconds": 0.293,
+  "exit_code": 0,
+  "log_path": "/tmp/css-trifecta-qualification/candidate/skill-budget-check.log",
+  "log_bytes": 162,
+  "log_sha256": "ac486e78737aac90a7c083939a7d5966bd292bc509e03a31ab756aa8ddf3f758",
+  "dependency_environment": "/workspace/scratch/b7e5e22d13eb/release-venv (existing, read-only reuse)",
+  "scope": "Actual local command output; no installed-host or empirical inference",
+  "retained_log_relative": "qualification/candidate/skill-budget-check.txt"
+}

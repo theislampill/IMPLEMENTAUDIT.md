@@ -336,6 +336,17 @@ although the material proposal is `BLOCK`; they differ. Retire the control when
 its consumer/driver ends. Reversible low-consequence work with
 direct readback is the serial cheap path.
 
+When a consequential role relies on rapid recognition or prior-experience
+judgement, identify the cue–expectation–action relation and actual use context.
+Credit that recognition only when the cues are sufficiently informative for
+the task and relevant learning and adequate feedback support the claimed
+competence. Confidence, rank, familiarity or training completion alone does
+not establish validity, retained capability or authority. Material changes to
+cues, task or feedback reopen only the dependent recognition claim. If its
+premises are unestablished, use a direct check, deliberate analysis, capable
+consultation, an aid or a bounded safe alternative. Existing adequate evidence
+and stable familiar low-consequence work need no new proficiency exercise.
+
 ## Conditional delegation and work-conserving execution
 
 Use **conditional planner/executor separation** when material engineering

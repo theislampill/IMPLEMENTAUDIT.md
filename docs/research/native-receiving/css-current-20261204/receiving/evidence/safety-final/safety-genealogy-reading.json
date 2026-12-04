@@ -1,0 +1,463 @@
+{
+  "record_set": "genealogy",
+  "unit": "CSS-L3",
+  "source_file_sha256": "9bf147ab4aed67c88255aebf4b4b0983f66512353ac5701f0dd242a223600b06",
+  "selected_ids": [
+    "GE01",
+    "GE02",
+    "GE03",
+    "GE04",
+    "GE05",
+    "GE06",
+    "GE07",
+    "GE08",
+    "GE09",
+    "GE10",
+    "GE11",
+    "GE12",
+    "GE13",
+    "GE14",
+    "GE15",
+    "GE16",
+    "GE17",
+    "GE18",
+    "GE19",
+    "GE20"
+  ],
+  "actual_read_status": "ALL20COMPLETE_RECORDS_READ",
+  "records": [
+    {
+      "record": {
+        "current_claim": "Shared loss-prevention concern; no direct institutional or technical influence chain authenticated here.",
+        "edge_id": "GE01",
+        "from": "G01",
+        "relation_type": "ANALOGY_OR_HISTORICAL_CONTEXT",
+        "reverse_does_not_follow": "The converse influence or universal entailment is not inferred. Where present bidirectional analytical contribution is intended, it is stated explicitly and is not a claim of historical descent.",
+        "source_ids": [
+          "S001",
+          "S013"
+        ],
+        "support_status": "INFERRED_NOT_DOCUMENTED_DIRECT_INFLUENCE",
+        "to": "G05"
+      },
+      "source": {
+        "filename": "GENEALOGY.json",
+        "pointer": "/typed_edges/0",
+        "sha256": "427359fcadb86c53520e759d52ac0bab56443b1ae30c3ff6bbc1a8a9fce91f6a"
+      },
+      "unit": "CSS-L3"
+    },
+    {
+      "record": {
+        "current_claim": "Contemporary programme history incorporates reliability and failure-oriented engineering while distinguishing lifecycle safety duties.",
+        "edge_id": "GE02",
+        "from": "G02",
+        "relation_type": "METHOD_IMPORT_OR_SHARED_ANCESTRY",
+        "reverse_does_not_follow": "The converse influence or universal entailment is not inferred. Where present bidirectional analytical contribution is intended, it is stated explicitly and is not a claim of historical descent.",
+        "source_ids": [
+          "S013"
+        ],
+        "support_status": "CONTEMPORARY_PARTICIPANT_ACCOUNT",
+        "to": "G05"
+      },
+      "source": {
+        "filename": "GENEALOGY.json",
+        "pointer": "/typed_edges/1",
+        "sha256": "427359fcadb86c53520e759d52ac0bab56443b1ae30c3ff6bbc1a8a9fce91f6a"
+      },
+      "unit": "CSS-L3"
+    },
+    {
+      "record": {
+        "current_claim": "Fault/event representations can enter a hazard programme; they do not exhaust it. Early detailed transfer history remains inherited.",
+        "edge_id": "GE03",
+        "from": "G03",
+        "relation_type": "METHOD_INTEGRATION",
+        "reverse_does_not_follow": "The converse influence or universal entailment is not inferred. Where present bidirectional analytical contribution is intended, it is stated explicitly and is not a claim of historical descent.",
+        "source_ids": [
+          "S008",
+          "S009",
+          "S013"
+        ],
+        "support_status": "MIXED_INHERITED_AND_ANALYTICAL",
+        "to": "G05"
+      },
+      "source": {
+        "filename": "GENEALOGY.json",
+        "pointer": "/typed_edges/2",
+        "sha256": "427359fcadb86c53520e759d52ac0bab56443b1ae30c3ff6bbc1a8a9fce91f6a"
+      },
+      "unit": "CSS-L3"
+    },
+    {
+      "record": {
+        "current_claim": "Process deviation search converges on loss control; this is not asserted as the origin of military system safety.",
+        "edge_id": "GE04",
+        "from": "G04",
+        "relation_type": "CONVERGENT_ENGINEERING",
+        "reverse_does_not_follow": "The converse influence or universal entailment is not inferred. Where present bidirectional analytical contribution is intended, it is stated explicitly and is not a claim of historical descent.",
+        "source_ids": [
+          "S010",
+          "S013"
+        ],
+        "support_status": "SEPARATE_PRIMARY_HISTORIES_NO_DIRECT_DESCENT_CLAIM",
+        "to": "G05"
+      },
+      "source": {
+        "filename": "GENEALOGY.json",
+        "pointer": "/typed_edges/3",
+        "sha256": "427359fcadb86c53520e759d52ac0bab56443b1ae30c3ff6bbc1a8a9fce91f6a"
+      },
+      "unit": "CSS-L3"
+    },
+    {
+      "record": {
+        "current_claim": "PRA uses logical failure/event models and common-cause analysis; selected NASA PRA pages establish dependence issues, not complete nuclear history.",
+        "edge_id": "GE05",
+        "from": "G03",
+        "relation_type": "DOMAIN_TRANSLATION",
+        "reverse_does_not_follow": "The converse influence or universal entailment is not inferred. Where present bidirectional analytical contribution is intended, it is stated explicitly and is not a claim of historical descent.",
+        "source_ids": [
+          "S040",
+          "S056"
+        ],
+        "support_status": "BOUNDED_PRIMARY_METHOD_SCOPE",
+        "to": "G06"
+      },
+      "source": {
+        "filename": "GENEALOGY.json",
+        "pointer": "/typed_edges/4",
+        "sha256": "427359fcadb86c53520e759d52ac0bab56443b1ae30c3ff6bbc1a8a9fce91f6a"
+      },
+      "unit": "CSS-L3"
+    },
+    {
+      "record": {
+        "current_claim": "Control reasoning can expose cases outside a represented failure model, and physical failure/PRA detail can expose omissions in a control model. No historical succession follows merely from complementarity.",
+        "edge_id": "GE06",
+        "from": "G06",
+        "relation_type": "CONTRAST_AND_COMPLEMENT",
+        "reverse_does_not_follow": "The converse influence or universal entailment is not inferred. Where present bidirectional analytical contribution is intended, it is stated explicitly and is not a claim of historical descent.",
+        "source_ids": [
+          "S017",
+          "S018",
+          "S040"
+        ],
+        "support_status": "AUTHOR_COMPOSITION_INFERENCE",
+        "to": "G14"
+      },
+      "source": {
+        "filename": "GENEALOGY.json",
+        "pointer": "/typed_edges/5",
+        "sha256": "427359fcadb86c53520e759d52ac0bab56443b1ae30c3ff6bbc1a8a9fce91f6a"
+      },
+      "unit": "CSS-L3"
+    },
+    {
+      "record": {
+        "current_claim": "Hazard-derived safety functions and lifecycle responsibilities overlap; exact formal historical descent was not authenticated.",
+        "edge_id": "GE07",
+        "from": "G05",
+        "relation_type": "SHARED_ENGINEERING_CONCERNS",
+        "reverse_does_not_follow": "The converse influence or universal entailment is not inferred. Where present bidirectional analytical contribution is intended, it is stated explicitly and is not a claim of historical descent.",
+        "source_ids": [
+          "S012",
+          "S021",
+          "S024"
+        ],
+        "support_status": "ANALYTICAL_SHARED_ANCESTRY_NOT_DIRECT_PROOF",
+        "to": "G07"
+      },
+      "source": {
+        "filename": "GENEALOGY.json",
+        "pointer": "/typed_edges/6",
+        "sha256": "427359fcadb86c53520e759d52ac0bab56443b1ae30c3ff6bbc1a8a9fce91f6a"
+      },
+      "unit": "CSS-L3"
+    },
+    {
+      "record": {
+        "current_claim": "Aircraft assurance translates safety questions into a particular certification and operating context. Retain categorical/affected-scope limits.",
+        "edge_id": "GE08",
+        "from": "G05",
+        "relation_type": "DOMAIN_TRANSLATION",
+        "reverse_does_not_follow": "The converse influence or universal entailment is not inferred. Where present bidirectional analytical contribution is intended, it is stated explicitly and is not a claim of historical descent.",
+        "source_ids": [
+          "S013",
+          "S029",
+          "S052",
+          "S059"
+        ],
+        "support_status": "MIXED_PRIMARY_CONTEXT_AND_INHERITED_HISTORY",
+        "to": "G08"
+      },
+      "source": {
+        "filename": "GENEALOGY.json",
+        "pointer": "/typed_edges/7",
+        "sha256": "427359fcadb86c53520e759d52ac0bab56443b1ae30c3ff6bbc1a8a9fce91f6a"
+      },
+      "unit": "CSS-L3"
+    },
+    {
+      "record": {
+        "current_claim": "Lifecycle risk and functional performance questions appear in medical technology; detailed medical normative claims remain bounded by inherited access.",
+        "edge_id": "GE09",
+        "from": "G07",
+        "relation_type": "DOMAIN_TRANSLATION_OR_CONVERGENCE",
+        "reverse_does_not_follow": "The converse influence or universal entailment is not inferred. Where present bidirectional analytical contribution is intended, it is stated explicitly and is not a claim of historical descent.",
+        "source_ids": [
+          "S021",
+          "S027",
+          "S028"
+        ],
+        "support_status": "INHERITED_DOMAIN_RELATION",
+        "to": "G09"
+      },
+      "source": {
+        "filename": "GENEALOGY.json",
+        "pointer": "/typed_edges/8",
+        "sha256": "427359fcadb86c53520e759d52ac0bab56443b1ae30c3ff6bbc1a8a9fce91f6a"
+      },
+      "unit": "CSS-L3"
+    },
+    {
+      "record": {
+        "current_claim": "Denney/Pai/Habli2015 dynamic assurance and Hawkins2025 objectives-driven technical report explicitly develop lifecycle/decision-oriented case ideas. These are proposals, not broad efficacy trials.",
+        "edge_id": "GE10",
+        "from": "G10",
+        "relation_type": "DOCUMENTED_SUCCESSOR_PROPOSAL",
+        "reverse_does_not_follow": "The converse influence or universal entailment is not inferred. Where present bidirectional analytical contribution is intended, it is stated explicitly and is not a claim of historical descent.",
+        "source_ids": [
+          "S047",
+          "S045",
+          "S098"
+        ],
+        "support_status": "PRIMARY_PROPOSALS_AT_RECORDED_SCOPE",
+        "to": "G17"
+      },
+      "source": {
+        "filename": "GENEALOGY.json",
+        "pointer": "/typed_edges/9",
+        "sha256": "427359fcadb86c53520e759d52ac0bab56443b1ae30c3ff6bbc1a8a9fce91f6a"
+      },
+      "unit": "CSS-L3"
+    },
+    {
+      "record": {
+        "current_claim": "Formal verification can supply one class of case evidence when its premises/correspondence apply; it is not an argument that every case must contain a proof.",
+        "edge_id": "GE11",
+        "from": "G11",
+        "relation_type": "EVIDENCE_CONTRIBUTION",
+        "reverse_does_not_follow": "The converse influence or universal entailment is not inferred. Where present bidirectional analytical contribution is intended, it is stated explicitly and is not a claim of historical descent.",
+        "source_ids": [
+          "S049",
+          "S046"
+        ],
+        "support_status": "BOUNDED_PRIMARY_AND_ANALYTICAL",
+        "to": "G10"
+      },
+      "source": {
+        "filename": "GENEALOGY.json",
+        "pointer": "/typed_edges/10",
+        "sha256": "427359fcadb86c53520e759d52ac0bab56443b1ae30c3ff6bbc1a8a9fce91f6a"
+      },
+      "unit": "CSS-L3"
+    },
+    {
+      "record": {
+        "current_claim": "Rasmussen1997 explicitly discusses Berkeley HRO; Leveson2004 cites and extends Rasmussen/Svedung system/control thinking. The mediated link does not assert that all HRO theory entails STAMP.",
+        "edge_id": "GE12",
+        "from": "G12",
+        "relation_type": "DOCUMENTED_MEDIATED_INFLUENCE",
+        "reverse_does_not_follow": "The converse influence or universal entailment is not inferred. Where present bidirectional analytical contribution is intended, it is stated explicitly and is not a claim of historical descent.",
+        "source_ids": [
+          "S062",
+          "S067",
+          "S017"
+        ],
+        "support_status": "DOCUMENTED_SELECTED_PASSAGES",
+        "to": "G14"
+      },
+      "source": {
+        "filename": "GENEALOGY.json",
+        "pointer": "/typed_edges/11",
+        "sha256": "427359fcadb86c53520e759d52ac0bab56443b1ae30c3ff6bbc1a8a9fce91f6a"
+      },
+      "unit": "CSS-L3"
+    },
+    {
+      "record": {
+        "current_claim": "Local context, feedback and authority overlap with control explanations. Shared concern alone is not a proved direct genealogy from each human-error author to STAMP.",
+        "edge_id": "GE13",
+        "from": "G13",
+        "relation_type": "SHARED_PROBLEM_AND_REFORMULATION",
+        "reverse_does_not_follow": "The converse influence or universal entailment is not inferred. Where present bidirectional analytical contribution is intended, it is stated explicitly and is not a claim of historical descent.",
+        "source_ids": [
+          "S063",
+          "S064",
+          "S017"
+        ],
+        "support_status": "ANALYTICAL_CONVERGENCE_WITH_INHERITED_HISTORY",
+        "to": "G14"
+      },
+      "source": {
+        "filename": "GENEALOGY.json",
+        "pointer": "/typed_edges/12",
+        "sha256": "427359fcadb86c53520e759d52ac0bab56443b1ae30c3ff6bbc1a8a9fce91f6a"
+      },
+      "unit": "CSS-L3"
+    },
+    {
+      "record": {
+        "current_claim": "STPA supplies an explicit unsafe-control/scenario formulation for wider safety work. FAA2024 evaluation examines contribution under selected study conditions, not universal replacement.",
+        "edge_id": "GE14",
+        "from": "G14",
+        "relation_type": "METHOD_CONTRIBUTION",
+        "reverse_does_not_follow": "The converse influence or universal entailment is not inferred. Where present bidirectional analytical contribution is intended, it is stated explicitly and is not a claim of historical descent.",
+        "source_ids": [
+          "S018",
+          "S020"
+        ],
+        "support_status": "PRIMARY_METHOD_AND_BOUNDED_EVALUATION",
+        "to": "G05"
+      },
+      "source": {
+        "filename": "GENEALOGY.json",
+        "pointer": "/typed_edges/13",
+        "sha256": "427359fcadb86c53520e759d52ac0bab56443b1ae30c3ff6bbc1a8a9fce91f6a"
+      },
+      "unit": "CSS-L3"
+    },
+    {
+      "record": {
+        "current_claim": "Organizational reliability, normal-accident and adaptive-performance discussions partly overlap and disagree. The full intellectual influence chain remains unresolved; Hopkins critique is not a final adjudication.",
+        "edge_id": "GE15",
+        "from": "G12",
+        "relation_type": "FORK_OR_NEIGHBORING_CRITIQUE",
+        "reverse_does_not_follow": "The converse influence or universal entailment is not inferred. Where present bidirectional analytical contribution is intended, it is stated explicitly and is not a claim of historical descent.",
+        "source_ids": [
+          "S066",
+          "S067",
+          "S068",
+          "S069"
+        ],
+        "support_status": "INHERITED_HISTORY_AND_BOUNDED_CRITICISM",
+        "to": "G15"
+      },
+      "source": {
+        "filename": "GENEALOGY.json",
+        "pointer": "/typed_edges/14",
+        "sha256": "427359fcadb86c53520e759d52ac0bab56443b1ae30c3ff6bbc1a8a9fce91f6a"
+      },
+      "unit": "CSS-L3"
+    },
+    {
+      "record": {
+        "current_claim": "Adaptive operation can create a reason to revisit assurance assumptions. This functional dependency does not prove a historical origin of dynamic assurance in resilience engineering.",
+        "edge_id": "GE16",
+        "from": "G15",
+        "relation_type": "ANALYTICAL_COMPLEMENT",
+        "reverse_does_not_follow": "The converse influence or universal entailment is not inferred. Where present bidirectional analytical contribution is intended, it is stated explicitly and is not a claim of historical descent.",
+        "source_ids": [
+          "S047",
+          "S069"
+        ],
+        "support_status": "AUTHOR_INFERENCE",
+        "to": "G17"
+      },
+      "source": {
+        "filename": "GENEALOGY.json",
+        "pointer": "/typed_edges/15",
+        "sha256": "427359fcadb86c53520e759d52ac0bab56443b1ae30c3ff6bbc1a8a9fce91f6a"
+      },
+      "unit": "CSS-L3"
+    },
+    {
+      "record": {
+        "current_claim": "Spoofed feedback, unsafe authority and unavailable controls create common safety/security questions; threat and accidental-failure models still differ.",
+        "edge_id": "GE17",
+        "from": "G14",
+        "relation_type": "ANALYTICAL_HYBRID",
+        "reverse_does_not_follow": "The converse influence or universal entailment is not inferred. Where present bidirectional analytical contribution is intended, it is stated explicitly and is not a claim of historical descent.",
+        "source_ids": [
+          "S017",
+          "S026",
+          "S028",
+          "S061"
+        ],
+        "support_status": "AUTHOR_INFERENCE_WITH_INHERITED_DOMAIN_SOURCES",
+        "to": "G16"
+      },
+      "source": {
+        "filename": "GENEALOGY.json",
+        "pointer": "/typed_edges/16",
+        "sha256": "427359fcadb86c53520e759d52ac0bab56443b1ae30c3ff6bbc1a8a9fce91f6a"
+      },
+      "unit": "CSS-L3"
+    },
+    {
+      "record": {
+        "current_claim": "Selected FAA changed-product guidance permits justified unaffected evidence reuse and requires affected assessment. It is one practical relative of incremental assurance, not proof all regimes use the same rule.",
+        "edge_id": "GE18",
+        "from": "G08",
+        "relation_type": "DOMAIN_CHANGE_PRACTICE",
+        "reverse_does_not_follow": "The converse influence or universal entailment is not inferred. Where present bidirectional analytical contribution is intended, it is stated explicitly and is not a claim of historical descent.",
+        "source_ids": [
+          "S052"
+        ],
+        "support_status": "BOUNDED_PRIMARY_GUIDANCE",
+        "to": "G17"
+      },
+      "source": {
+        "filename": "GENEALOGY.json",
+        "pointer": "/typed_edges/17",
+        "sha256": "427359fcadb86c53520e759d52ac0bab56443b1ae30c3ff6bbc1a8a9fce91f6a"
+      },
+      "unit": "CSS-L3"
+    },
+    {
+      "record": {
+        "current_claim": "Nimrod exposes failure of a particular accepted safety case, outsourced thinking and authority conditions. The consequence is defeasible current arguments, not abandonment of all assurance.",
+        "edge_id": "GE19",
+        "from": "G10",
+        "relation_type": "CRITICISM_AND_REFINEMENT",
+        "reverse_does_not_follow": "The converse influence or universal entailment is not inferred. Where present bidirectional analytical contribution is intended, it is stated explicitly and is not a claim of historical descent.",
+        "source_ids": [
+          "S048",
+          "S046"
+        ],
+        "support_status": "BOUNDED_INQUIRY_AND_ARGUMENT_ANALYSIS",
+        "to": "G05"
+      },
+      "source": {
+        "filename": "GENEALOGY.json",
+        "pointer": "/typed_edges/18",
+        "sha256": "427359fcadb86c53520e759d52ac0bab56443b1ae30c3ff6bbc1a8a9fce91f6a"
+      },
+      "unit": "CSS-L3"
+    },
+    {
+      "record": {
+        "current_claim": "The multiversion experiment challenges naive statistical independence in its tested programs. Retain useful redundancy under justified dependence and binding domain independence obligations.",
+        "edge_id": "GE20",
+        "from": "G02",
+        "relation_type": "CRITICISM_AND_REFINEMENT",
+        "reverse_does_not_follow": "The converse influence or universal entailment is not inferred. Where present bidirectional analytical contribution is intended, it is stated explicitly and is not a claim of historical descent.",
+        "source_ids": [
+          "S050",
+          "S040",
+          "S059"
+        ],
+        "support_status": "ABSTRACT_LEVEL_EXPERIMENT_AND_SCOPED_MODEL",
+        "to": "G07"
+      },
+      "source": {
+        "filename": "GENEALOGY.json",
+        "pointer": "/typed_edges/19",
+        "sha256": "427359fcadb86c53520e759d52ac0bab56443b1ae30c3ff6bbc1a8a9fce91f6a"
+      },
+      "unit": "CSS-L3"
+    }
+  ],
+  "limits": "Typed genealogy relations with status, claim, source IDs and reverse ceiling read. No new primary-source access, direct-influence proof, reverse entailment or operational authority inferred."
+}

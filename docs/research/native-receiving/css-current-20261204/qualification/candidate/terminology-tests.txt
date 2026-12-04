@@ -1,0 +1,1 @@
+terminology-integration.test: ok (10/10)

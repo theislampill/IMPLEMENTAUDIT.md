@@ -1,0 +1,587 @@
+{
+  "scope": "9 actual baseline,19 candidate and1 documentary public-claim command observations; no installed-host credit",
+  "results": [
+    {
+      "stage": "baseline",
+      "name": "action-check",
+      "command": [
+        "bash",
+        "scripts/check-action-selection-contract.sh"
+      ],
+      "cwd": "/tmp/css-trifecta-20261204",
+      "head": "59cb0164d41cf37794e8930bdda833ff21689820",
+      "committed_tree": "c4754ad5e0162aab37f1e10a1ab347d2a5e444fc",
+      "started_at": "2026-12-04T15:51:46.105523+00:00",
+      "elapsed_seconds": 0.415,
+      "exit_code": 0,
+      "log_path": "/tmp/css-trifecta-qualification/baseline/action-check.log",
+      "log_bytes": 133,
+      "log_sha256": "0c85fa31cf0db2a6bc835cb88a4a344de83273543f5644aabcb39cf42d6492f0",
+      "dependency_environment": "/workspace/scratch/b7e5e22d13eb/release-venv (existing, read-only reuse)",
+      "scope": "Actual local command output; no installed-host or empirical inference",
+      "retained_log_relative": "qualification/baseline/action-check.txt"
+    },
+    {
+      "stage": "baseline",
+      "name": "action-tests",
+      "command": [
+        "bash",
+        "tests/action-selection-contract.test.sh"
+      ],
+      "cwd": "/tmp/css-trifecta-20261204",
+      "head": "59cb0164d41cf37794e8930bdda833ff21689820",
+      "committed_tree": "c4754ad5e0162aab37f1e10a1ab347d2a5e444fc",
+      "started_at": "2026-12-04T15:51:46.152098+00:00",
+      "elapsed_seconds": 61.021,
+      "exit_code": 0,
+      "log_path": "/tmp/css-trifecta-qualification/baseline/action-tests.log",
+      "log_bytes": 211,
+      "log_sha256": "86c356ac065169d9a487ce4bbfb413e271e4baf98cbc091da9eee6586d870152",
+      "dependency_environment": "/workspace/scratch/b7e5e22d13eb/release-venv (existing, read-only reuse)",
+      "scope": "Actual local command output; no installed-host or empirical inference",
+      "retained_log_relative": "qualification/baseline/action-tests.txt"
+    },
+    {
+      "stage": "baseline",
+      "name": "fanout-check",
+      "command": [
+        "bash",
+        "scripts/check-fanout-coverage-contract.sh"
+      ],
+      "cwd": "/tmp/css-trifecta-20261204",
+      "head": "59cb0164d41cf37794e8930bdda833ff21689820",
+      "committed_tree": "c4754ad5e0162aab37f1e10a1ab347d2a5e444fc",
+      "started_at": "2026-12-04T15:51:46.119574+00:00",
+      "elapsed_seconds": 0.212,
+      "exit_code": 0,
+      "log_path": "/tmp/css-trifecta-qualification/baseline/fanout-check.log",
+      "log_bytes": 35,
+      "log_sha256": "6cacfb38a0689004b1ed24b24d9061c6c7fa019174eb43a5fa6bdbd2ee5d552b",
+      "dependency_environment": "/workspace/scratch/b7e5e22d13eb/release-venv (existing, read-only reuse)",
+      "scope": "Actual local command output; no installed-host or empirical inference",
+      "retained_log_relative": "qualification/baseline/fanout-check.txt"
+    },
+    {
+      "stage": "baseline",
+      "name": "fanout-tests",
+      "command": [
+        "bash",
+        "tests/fanout-coverage-contract.test.sh"
+      ],
+      "cwd": "/tmp/css-trifecta-20261204",
+      "head": "59cb0164d41cf37794e8930bdda833ff21689820",
+      "committed_tree": "c4754ad5e0162aab37f1e10a1ab347d2a5e444fc",
+      "started_at": "2026-12-04T15:51:46.162979+00:00",
+      "elapsed_seconds": 1.517,
+      "exit_code": 0,
+      "log_path": "/tmp/css-trifecta-qualification/baseline/fanout-tests.log",
+      "log_bytes": 69,
+      "log_sha256": "03ea242a4452704a3b540755c356321e79cf98e9fb74f1a60e0629cbce1fd55a",
+      "dependency_environment": "/workspace/scratch/b7e5e22d13eb/release-venv (existing, read-only reuse)",
+      "scope": "Actual local command output; no installed-host or empirical inference",
+      "retained_log_relative": "qualification/baseline/fanout-tests.txt"
+    },
+    {
+      "stage": "baseline",
+      "name": "plan-check",
+      "command": [
+        "bash",
+        "scripts/check-plan-quality-contract.sh"
+      ],
+      "cwd": "/tmp/css-trifecta-20261204",
+      "head": "59cb0164d41cf37794e8930bdda833ff21689820",
+      "committed_tree": "c4754ad5e0162aab37f1e10a1ab347d2a5e444fc",
+      "started_at": "2026-12-04T15:51:46.170248+00:00",
+      "elapsed_seconds": 0.068,
+      "exit_code": 0,
+      "log_path": "/tmp/css-trifecta-qualification/baseline/plan-check.log",
+      "log_bytes": 32,
+      "log_sha256": "699ba74518a4874c832f6a385d473cb4a7dad15bc81b3c35cb2b05c9caa95870",
+      "dependency_environment": "/workspace/scratch/b7e5e22d13eb/release-venv (existing, read-only reuse)",
+      "scope": "Actual local command output; no installed-host or empirical inference",
+      "retained_log_relative": "qualification/baseline/plan-check.txt"
+    },
+    {
+      "stage": "baseline",
+      "name": "plan-tests",
+      "command": [
+        "bash",
+        "tests/plan-quality-contract.test.sh"
+      ],
+      "cwd": "/tmp/css-trifecta-20261204",
+      "head": "59cb0164d41cf37794e8930bdda833ff21689820",
+      "committed_tree": "c4754ad5e0162aab37f1e10a1ab347d2a5e444fc",
+      "started_at": "2026-12-04T15:51:46.156450+00:00",
+      "elapsed_seconds": 0.725,
+      "exit_code": 0,
+      "log_path": "/tmp/css-trifecta-qualification/baseline/plan-tests.log",
+      "log_bytes": 127,
+      "log_sha256": "01b048917fa0b73d8edd145e34e21c3de8332ebcf077972160bda17e2ddbcd85",
+      "dependency_environment": "/workspace/scratch/b7e5e22d13eb/release-venv (existing, read-only reuse)",
+      "scope": "Actual local command output; no installed-host or empirical inference",
+      "retained_log_relative": "qualification/baseline/plan-tests.txt"
+    },
+    {
+      "stage": "baseline",
+      "name": "registry",
+      "command": [
+        "bash",
+        "scripts/check-validation-registry.sh"
+      ],
+      "cwd": "/tmp/css-trifecta-20261204",
+      "head": "59cb0164d41cf37794e8930bdda833ff21689820",
+      "committed_tree": "c4754ad5e0162aab37f1e10a1ab347d2a5e444fc",
+      "started_at": "2026-12-04T15:51:46.164882+00:00",
+      "elapsed_seconds": 0.124,
+      "exit_code": 0,
+      "log_path": "/tmp/css-trifecta-qualification/baseline/registry.log",
+      "log_bytes": 65,
+      "log_sha256": "24b5f738dfcc8594600e8154b70fb855e15729848f497dc311413a02af59c88e",
+      "dependency_environment": "/workspace/scratch/b7e5e22d13eb/release-venv (existing, read-only reuse)",
+      "scope": "Actual local command output; no installed-host or empirical inference",
+      "retained_log_relative": "qualification/baseline/registry.txt"
+    },
+    {
+      "stage": "baseline",
+      "name": "semantic",
+      "command": [
+        "bash",
+        "fixtures/semantic-preservation/test-cases.sh"
+      ],
+      "cwd": "/tmp/css-trifecta-20261204",
+      "head": "59cb0164d41cf37794e8930bdda833ff21689820",
+      "committed_tree": "c4754ad5e0162aab37f1e10a1ab347d2a5e444fc",
+      "started_at": "2026-12-04T15:51:46.159061+00:00",
+      "elapsed_seconds": 0.28,
+      "exit_code": 0,
+      "log_path": "/tmp/css-trifecta-qualification/baseline/semantic.log",
+      "log_bytes": 2315,
+      "log_sha256": "3a61cb822719e89e3a3c85b689eb312f3e8a0d1ff3fd52eae8259d5473e9ff07",
+      "dependency_environment": "/workspace/scratch/b7e5e22d13eb/release-venv (existing, read-only reuse)",
+      "scope": "Actual local command output; no installed-host or empirical inference",
+      "retained_log_relative": "qualification/baseline/semantic.txt"
+    },
+    {
+      "stage": "baseline",
+      "name": "whitespace",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "cwd": "/tmp/css-trifecta-20261204",
+      "head": "59cb0164d41cf37794e8930bdda833ff21689820",
+      "committed_tree": "c4754ad5e0162aab37f1e10a1ab347d2a5e444fc",
+      "started_at": "2026-12-04T15:51:46.109434+00:00",
+      "elapsed_seconds": 0.025,
+      "exit_code": 0,
+      "log_path": "/tmp/css-trifecta-qualification/baseline/whitespace.log",
+      "log_bytes": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "dependency_environment": "/workspace/scratch/b7e5e22d13eb/release-venv (existing, read-only reuse)",
+      "scope": "Actual local command output; no installed-host or empirical inference",
+      "retained_log_relative": "qualification/baseline/whitespace.txt"
+    },
+    {
+      "stage": "candidate",
+      "name": "action-check",
+      "command": [
+        "bash",
+        "scripts/check-action-selection-contract.sh"
+      ],
+      "cwd": "/tmp/css-trifecta-20261204",
+      "head": "c8ef64561885863b0ad0d596484fed6c1843ade0",
+      "committed_tree": "14f14edf6c8ab4aaff8f7dce2c96aa425525a8fd",
+      "started_at": "2026-12-04T15:56:32.106822+00:00",
+      "elapsed_seconds": 0.609,
+      "exit_code": 0,
+      "log_path": "/tmp/css-trifecta-qualification/candidate/action-check.log",
+      "log_bytes": 133,
+      "log_sha256": "0c85fa31cf0db2a6bc835cb88a4a344de83273543f5644aabcb39cf42d6492f0",
+      "dependency_environment": "/workspace/scratch/b7e5e22d13eb/release-venv (existing, read-only reuse)",
+      "scope": "Actual local command output; no installed-host or empirical inference",
+      "retained_log_relative": "qualification/candidate/action-check.txt"
+    },
+    {
+      "stage": "candidate",
+      "name": "action-tests",
+      "command": [
+        "bash",
+        "tests/action-selection-contract.test.sh"
+      ],
+      "cwd": "/tmp/css-trifecta-20261204",
+      "head": "c8ef64561885863b0ad0d596484fed6c1843ade0",
+      "committed_tree": "14f14edf6c8ab4aaff8f7dce2c96aa425525a8fd",
+      "started_at": "2026-12-04T15:56:31.859517+00:00",
+      "elapsed_seconds": 66.208,
+      "exit_code": 0,
+      "log_path": "/tmp/css-trifecta-qualification/candidate/action-tests.log",
+      "log_bytes": 211,
+      "log_sha256": "86c356ac065169d9a487ce4bbfb413e271e4baf98cbc091da9eee6586d870152",
+      "dependency_environment": "/workspace/scratch/b7e5e22d13eb/release-venv (existing, read-only reuse)",
+      "scope": "Actual local command output; no installed-host or empirical inference",
+      "retained_log_relative": "qualification/candidate/action-tests.txt"
+    },
+    {
+      "stage": "candidate",
+      "name": "agents-budget-check",
+      "command": [
+        "bash",
+        "scripts/check-agents-bootstrap-budget.sh"
+      ],
+      "cwd": "/tmp/css-trifecta-20261204",
+      "head": "c8ef64561885863b0ad0d596484fed6c1843ade0",
+      "committed_tree": "14f14edf6c8ab4aaff8f7dce2c96aa425525a8fd",
+      "started_at": "2026-12-04T15:56:32.080234+00:00",
+      "elapsed_seconds": 0.139,
+      "exit_code": 0,
+      "log_path": "/tmp/css-trifecta-qualification/candidate/agents-budget-check.log",
+      "log_bytes": 59,
+      "log_sha256": "c47e8d989e268a15722e91902f9a1b4c85d1f391f6fa5b8ee3af306dc0c46a72",
+      "dependency_environment": "/workspace/scratch/b7e5e22d13eb/release-venv (existing, read-only reuse)",
+      "scope": "Actual local command output; no installed-host or empirical inference",
+      "retained_log_relative": "qualification/candidate/agents-budget-check.txt"
+    },
+    {
+      "stage": "candidate",
+      "name": "agents-budget-tests",
+      "command": [
+        "bash",
+        "tests/agents-bootstrap-budget.test.sh"
+      ],
+      "cwd": "/tmp/css-trifecta-20261204",
+      "head": "c8ef64561885863b0ad0d596484fed6c1843ade0",
+      "committed_tree": "14f14edf6c8ab4aaff8f7dce2c96aa425525a8fd",
+      "started_at": "2026-12-04T15:56:32.069210+00:00",
+      "elapsed_seconds": 0.352,
+      "exit_code": 0,
+      "log_path": "/tmp/css-trifecta-qualification/candidate/agents-budget-tests.log",
+      "log_bytes": 92,
+      "log_sha256": "52559a72e7023b8c77aa3077690befb2d4b799ec3cbf5bc9bfc1293e77231b2a",
+      "dependency_environment": "/workspace/scratch/b7e5e22d13eb/release-venv (existing, read-only reuse)",
+      "scope": "Actual local command output; no installed-host or empirical inference",
+      "retained_log_relative": "qualification/candidate/agents-budget-tests.txt"
+    },
+    {
+      "stage": "candidate",
+      "name": "bootstrap-check",
+      "command": [
+        "bash",
+        "scripts/check-dogfood-bootstrap-contract.sh"
+      ],
+      "cwd": "/tmp/css-trifecta-20261204",
+      "head": "c8ef64561885863b0ad0d596484fed6c1843ade0",
+      "committed_tree": "14f14edf6c8ab4aaff8f7dce2c96aa425525a8fd",
+      "started_at": "2026-12-04T15:56:31.893834+00:00",
+      "elapsed_seconds": 0.123,
+      "exit_code": 0,
+      "log_path": "/tmp/css-trifecta-qualification/candidate/bootstrap-check.log",
+      "log_bytes": 37,
+      "log_sha256": "0a43a526728949dfcfca575ad03ddcde324d16bc923e7d8feb21303de46553db",
+      "dependency_environment": "/workspace/scratch/b7e5e22d13eb/release-venv (existing, read-only reuse)",
+      "scope": "Actual local command output; no installed-host or empirical inference",
+      "retained_log_relative": "qualification/candidate/bootstrap-check.txt"
+    },
+    {
+      "stage": "candidate",
+      "name": "bootstrap-tests",
+      "command": [
+        "bash",
+        "tests/dogfood-bootstrap-contract.test.sh"
+      ],
+      "cwd": "/tmp/css-trifecta-20261204",
+      "head": "c8ef64561885863b0ad0d596484fed6c1843ade0",
+      "committed_tree": "14f14edf6c8ab4aaff8f7dce2c96aa425525a8fd",
+      "started_at": "2026-12-04T15:56:32.133746+00:00",
+      "elapsed_seconds": 6.066,
+      "exit_code": 0,
+      "log_path": "/tmp/css-trifecta-qualification/candidate/bootstrap-tests.log",
+      "log_bytes": 309,
+      "log_sha256": "5f5f1be79c6112bd1d5cd391e8865a69eeed8ad897454bc35a907b6b26626d2a",
+      "dependency_environment": "/workspace/scratch/b7e5e22d13eb/release-venv (existing, read-only reuse)",
+      "scope": "Actual local command output; no installed-host or empirical inference",
+      "retained_log_relative": "qualification/candidate/bootstrap-tests.txt"
+    },
+    {
+      "stage": "candidate",
+      "name": "fanout-check",
+      "command": [
+        "bash",
+        "scripts/check-fanout-coverage-contract.sh"
+      ],
+      "cwd": "/tmp/css-trifecta-20261204",
+      "head": "c8ef64561885863b0ad0d596484fed6c1843ade0",
+      "committed_tree": "14f14edf6c8ab4aaff8f7dce2c96aa425525a8fd",
+      "started_at": "2026-12-04T15:56:31.973900+00:00",
+      "elapsed_seconds": 0.437,
+      "exit_code": 0,
+      "log_path": "/tmp/css-trifecta-qualification/candidate/fanout-check.log",
+      "log_bytes": 35,
+      "log_sha256": "6cacfb38a0689004b1ed24b24d9061c6c7fa019174eb43a5fa6bdbd2ee5d552b",
+      "dependency_environment": "/workspace/scratch/b7e5e22d13eb/release-venv (existing, read-only reuse)",
+      "scope": "Actual local command output; no installed-host or empirical inference",
+      "retained_log_relative": "qualification/candidate/fanout-check.txt"
+    },
+    {
+      "stage": "candidate",
+      "name": "fanout-tests",
+      "command": [
+        "bash",
+        "tests/fanout-coverage-contract.test.sh"
+      ],
+      "cwd": "/tmp/css-trifecta-20261204",
+      "head": "c8ef64561885863b0ad0d596484fed6c1843ade0",
+      "committed_tree": "14f14edf6c8ab4aaff8f7dce2c96aa425525a8fd",
+      "started_at": "2026-12-04T15:56:31.898466+00:00",
+      "elapsed_seconds": 1.981,
+      "exit_code": 0,
+      "log_path": "/tmp/css-trifecta-qualification/candidate/fanout-tests.log",
+      "log_bytes": 69,
+      "log_sha256": "03ea242a4452704a3b540755c356321e79cf98e9fb74f1a60e0629cbce1fd55a",
+      "dependency_environment": "/workspace/scratch/b7e5e22d13eb/release-venv (existing, read-only reuse)",
+      "scope": "Actual local command output; no installed-host or empirical inference",
+      "retained_log_relative": "qualification/candidate/fanout-tests.txt"
+    },
+    {
+      "stage": "candidate",
+      "name": "lean-check",
+      "command": [
+        "bash",
+        "scripts/check-lean-discipline.sh"
+      ],
+      "cwd": "/tmp/css-trifecta-20261204",
+      "head": "c8ef64561885863b0ad0d596484fed6c1843ade0",
+      "committed_tree": "14f14edf6c8ab4aaff8f7dce2c96aa425525a8fd",
+      "started_at": "2026-12-04T15:56:32.103265+00:00",
+      "elapsed_seconds": 0.136,
+      "exit_code": 0,
+      "log_path": "/tmp/css-trifecta-qualification/candidate/lean-check.log",
+      "log_bytes": 26,
+      "log_sha256": "c00a4830a11a53df678e459e85d78a7888016f27628647331d139143d7a59294",
+      "dependency_environment": "/workspace/scratch/b7e5e22d13eb/release-venv (existing, read-only reuse)",
+      "scope": "Actual local command output; no installed-host or empirical inference",
+      "retained_log_relative": "qualification/candidate/lean-check.txt"
+    },
+    {
+      "stage": "candidate",
+      "name": "lean-tests",
+      "command": [
+        "bash",
+        "tests/lean-discipline.test.sh"
+      ],
+      "cwd": "/tmp/css-trifecta-20261204",
+      "head": "c8ef64561885863b0ad0d596484fed6c1843ade0",
+      "committed_tree": "14f14edf6c8ab4aaff8f7dce2c96aa425525a8fd",
+      "started_at": "2026-12-04T15:56:32.116184+00:00",
+      "elapsed_seconds": 7.372,
+      "exit_code": 0,
+      "log_path": "/tmp/css-trifecta-qualification/candidate/lean-tests.log",
+      "log_bytes": 33,
+      "log_sha256": "a68d5562a6eff6c4e98f13492fdecffb7f4e671bd61145e11cc96903c2ea42a1",
+      "dependency_environment": "/workspace/scratch/b7e5e22d13eb/release-venv (existing, read-only reuse)",
+      "scope": "Actual local command output; no installed-host or empirical inference",
+      "retained_log_relative": "qualification/candidate/lean-tests.txt"
+    },
+    {
+      "stage": "candidate",
+      "name": "plan-check",
+      "command": [
+        "bash",
+        "scripts/check-plan-quality-contract.sh"
+      ],
+      "cwd": "/tmp/css-trifecta-20261204",
+      "head": "c8ef64561885863b0ad0d596484fed6c1843ade0",
+      "committed_tree": "14f14edf6c8ab4aaff8f7dce2c96aa425525a8fd",
+      "started_at": "2026-12-04T15:56:32.105488+00:00",
+      "elapsed_seconds": 0.132,
+      "exit_code": 0,
+      "log_path": "/tmp/css-trifecta-qualification/candidate/plan-check.log",
+      "log_bytes": 32,
+      "log_sha256": "699ba74518a4874c832f6a385d473cb4a7dad15bc81b3c35cb2b05c9caa95870",
+      "dependency_environment": "/workspace/scratch/b7e5e22d13eb/release-venv (existing, read-only reuse)",
+      "scope": "Actual local command output; no installed-host or empirical inference",
+      "retained_log_relative": "qualification/candidate/plan-check.txt"
+    },
+    {
+      "stage": "candidate",
+      "name": "plan-tests",
+      "command": [
+        "bash",
+        "tests/plan-quality-contract.test.sh"
+      ],
+      "cwd": "/tmp/css-trifecta-20261204",
+      "head": "c8ef64561885863b0ad0d596484fed6c1843ade0",
+      "committed_tree": "14f14edf6c8ab4aaff8f7dce2c96aa425525a8fd",
+      "started_at": "2026-12-04T15:56:32.040271+00:00",
+      "elapsed_seconds": 0.946,
+      "exit_code": 0,
+      "log_path": "/tmp/css-trifecta-qualification/candidate/plan-tests.log",
+      "log_bytes": 127,
+      "log_sha256": "01b048917fa0b73d8edd145e34e21c3de8332ebcf077972160bda17e2ddbcd85",
+      "dependency_environment": "/workspace/scratch/b7e5e22d13eb/release-venv (existing, read-only reuse)",
+      "scope": "Actual local command output; no installed-host or empirical inference",
+      "retained_log_relative": "qualification/candidate/plan-tests.txt"
+    },
+    {
+      "stage": "candidate",
+      "name": "registry",
+      "command": [
+        "bash",
+        "scripts/check-validation-registry.sh"
+      ],
+      "cwd": "/tmp/css-trifecta-20261204",
+      "head": "c8ef64561885863b0ad0d596484fed6c1843ade0",
+      "committed_tree": "14f14edf6c8ab4aaff8f7dce2c96aa425525a8fd",
+      "started_at": "2026-12-04T15:56:32.043152+00:00",
+      "elapsed_seconds": 0.218,
+      "exit_code": 0,
+      "log_path": "/tmp/css-trifecta-qualification/candidate/registry.log",
+      "log_bytes": 65,
+      "log_sha256": "24b5f738dfcc8594600e8154b70fb855e15729848f497dc311413a02af59c88e",
+      "dependency_environment": "/workspace/scratch/b7e5e22d13eb/release-venv (existing, read-only reuse)",
+      "scope": "Actual local command output; no installed-host or empirical inference",
+      "retained_log_relative": "qualification/candidate/registry.txt"
+    },
+    {
+      "stage": "candidate",
+      "name": "semantic",
+      "command": [
+        "bash",
+        "fixtures/semantic-preservation/test-cases.sh"
+      ],
+      "cwd": "/tmp/css-trifecta-20261204",
+      "head": "c8ef64561885863b0ad0d596484fed6c1843ade0",
+      "committed_tree": "14f14edf6c8ab4aaff8f7dce2c96aa425525a8fd",
+      "started_at": "2026-12-04T15:56:32.040476+00:00",
+      "elapsed_seconds": 0.438,
+      "exit_code": 0,
+      "log_path": "/tmp/css-trifecta-qualification/candidate/semantic.log",
+      "log_bytes": 2315,
+      "log_sha256": "3a61cb822719e89e3a3c85b689eb312f3e8a0d1ff3fd52eae8259d5473e9ff07",
+      "dependency_environment": "/workspace/scratch/b7e5e22d13eb/release-venv (existing, read-only reuse)",
+      "scope": "Actual local command output; no installed-host or empirical inference",
+      "retained_log_relative": "qualification/candidate/semantic.txt"
+    },
+    {
+      "stage": "candidate",
+      "name": "skill-budget-check",
+      "command": [
+        "bash",
+        "scripts/check-skill-bootstrap-budget.sh"
+      ],
+      "cwd": "/tmp/css-trifecta-20261204",
+      "head": "c8ef64561885863b0ad0d596484fed6c1843ade0",
+      "committed_tree": "14f14edf6c8ab4aaff8f7dce2c96aa425525a8fd",
+      "started_at": "2026-12-04T15:56:32.124367+00:00",
+      "elapsed_seconds": 0.293,
+      "exit_code": 0,
+      "log_path": "/tmp/css-trifecta-qualification/candidate/skill-budget-check.log",
+      "log_bytes": 162,
+      "log_sha256": "ac486e78737aac90a7c083939a7d5966bd292bc509e03a31ab756aa8ddf3f758",
+      "dependency_environment": "/workspace/scratch/b7e5e22d13eb/release-venv (existing, read-only reuse)",
+      "scope": "Actual local command output; no installed-host or empirical inference",
+      "retained_log_relative": "qualification/candidate/skill-budget-check.txt"
+    },
+    {
+      "stage": "candidate",
+      "name": "skill-budget-tests",
+      "command": [
+        "bash",
+        "tests/skill-bootstrap-budget.test.sh"
+      ],
+      "cwd": "/tmp/css-trifecta-20261204",
+      "head": "c8ef64561885863b0ad0d596484fed6c1843ade0",
+      "committed_tree": "14f14edf6c8ab4aaff8f7dce2c96aa425525a8fd",
+      "started_at": "2026-12-04T15:56:31.951962+00:00",
+      "elapsed_seconds": 1.921,
+      "exit_code": 0,
+      "log_path": "/tmp/css-trifecta-qualification/candidate/skill-budget-tests.log",
+      "log_bytes": 793,
+      "log_sha256": "c0e4d78d98aacc041a87122dc247452c6bd7eb5a2ea6d788b756cd66fd363715",
+      "dependency_environment": "/workspace/scratch/b7e5e22d13eb/release-venv (existing, read-only reuse)",
+      "scope": "Actual local command output; no installed-host or empirical inference",
+      "retained_log_relative": "qualification/candidate/skill-budget-tests.txt"
+    },
+    {
+      "stage": "candidate",
+      "name": "terminology-check",
+      "command": [
+        "bash",
+        "scripts/check-terminology-integration.sh"
+      ],
+      "cwd": "/tmp/css-trifecta-20261204",
+      "head": "c8ef64561885863b0ad0d596484fed6c1843ade0",
+      "committed_tree": "14f14edf6c8ab4aaff8f7dce2c96aa425525a8fd",
+      "started_at": "2026-12-04T15:56:32.170815+00:00",
+      "elapsed_seconds": 0.201,
+      "exit_code": 0,
+      "log_path": "/tmp/css-trifecta-qualification/candidate/terminology-check.log",
+      "log_bytes": 34,
+      "log_sha256": "447dc635295817a156dff99932983d91d89a8c0b842f58f4a438154c30fdcd20",
+      "dependency_environment": "/workspace/scratch/b7e5e22d13eb/release-venv (existing, read-only reuse)",
+      "scope": "Actual local command output; no installed-host or empirical inference",
+      "retained_log_relative": "qualification/candidate/terminology-check.txt"
+    },
+    {
+      "stage": "candidate",
+      "name": "terminology-tests",
+      "command": [
+        "bash",
+        "tests/terminology-integration.test.sh"
+      ],
+      "cwd": "/tmp/css-trifecta-20261204",
+      "head": "c8ef64561885863b0ad0d596484fed6c1843ade0",
+      "committed_tree": "14f14edf6c8ab4aaff8f7dce2c96aa425525a8fd",
+      "started_at": "2026-12-04T15:56:32.125902+00:00",
+      "elapsed_seconds": 6.055,
+      "exit_code": 0,
+      "log_path": "/tmp/css-trifecta-qualification/candidate/terminology-tests.log",
+      "log_bytes": 41,
+      "log_sha256": "dd6d3e81d5d73173491c0fe78e58307e805b6eb6b43b0fb5bda82eb765ee4c64",
+      "dependency_environment": "/workspace/scratch/b7e5e22d13eb/release-venv (existing, read-only reuse)",
+      "scope": "Actual local command output; no installed-host or empirical inference",
+      "retained_log_relative": "qualification/candidate/terminology-tests.txt"
+    },
+    {
+      "stage": "candidate",
+      "name": "whitespace",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "cwd": "/tmp/css-trifecta-20261204",
+      "head": "c8ef64561885863b0ad0d596484fed6c1843ade0",
+      "committed_tree": "14f14edf6c8ab4aaff8f7dce2c96aa425525a8fd",
+      "started_at": "2026-12-04T15:56:32.035323+00:00",
+      "elapsed_seconds": 0.047,
+      "exit_code": 0,
+      "log_path": "/tmp/css-trifecta-qualification/candidate/whitespace.log",
+      "log_bytes": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "dependency_environment": "/workspace/scratch/b7e5e22d13eb/release-venv (existing, read-only reuse)",
+      "scope": "Actual local command output; no installed-host or empirical inference",
+      "retained_log_relative": "qualification/candidate/whitespace.txt"
+    },
+    {
+      "stage": "documentation",
+      "name": "public-claims",
+      "command": [
+        "bash",
+        "scripts/check-public-claim-boundaries.sh"
+      ],
+      "cwd": "/tmp/css-trifecta-20261204",
+      "head": "c8ef64561885863b0ad0d596484fed6c1843ade0",
+      "committed_tree": "14f14edf6c8ab4aaff8f7dce2c96aa425525a8fd",
+      "started_at": "2026-12-04T16:02:34.590217+00:00",
+      "elapsed_seconds": 49.53,
+      "exit_code": 0,
+      "log_path": "/tmp/css-trifecta-qualification/documentation/public-claims.log",
+      "log_bytes": 34,
+      "log_sha256": "c2f4404506f908c605db03dbac9adc967d355701e53be9b2764099991223c921",
+      "dependency_environment": "/workspace/scratch/b7e5e22d13eb/release-venv (existing, read-only reuse)",
+      "scope": "Actual local command output; no installed-host or empirical inference",
+      "retained_log_relative": "qualification/documentation/public-claims.txt"
+    }
+  ]
+}

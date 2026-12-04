@@ -1,0 +1,54 @@
+{
+  "issue_number": 98,
+  "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/98",
+  "title": "[historical] R0018 (legacy R24) — Commit-message information contract: the one ledger that always survives carries what changed, why, and its anchor",
+  "state": "closed",
+  "state_reason": "completed",
+  "created_at": "2026-08-05T20:59:18Z",
+  "updated_at": "2026-12-01T10:10:49Z",
+  "closed_at": "2026-08-07T10:47:54Z",
+  "comments": 5,
+  "repository": "theislampill/IMPLEMENTAUDIT.md",
+  "receipt_recorded_at_utc": "2026-12-04T15:55:05Z",
+  "body_path": "/tmp/safety-receiving/native-owner-issues/98-body.md",
+  "body_bytes": 37171,
+  "body_sha256": "0e49de93e893c96325b222d41b77764ac6cc19795193cdf0bd1363e6a68423fc",
+  "hash_scope": "Exact UTF-8 bytes of live connector issue.body, no newline or whitespace normalization",
+  "snapshot_sha256": "c68864d6b0bcefe7f27062cd29105ed4d7d6f946b89e64f07da63b50de9d02ba",
+  "read_pages": [
+    {
+      "path": "/tmp/safety-receiving/native-owner-issues/98-read-01.txt",
+      "sha256": "2457fc7391db2d1965b69a892aa20852f5b6e5cf6d44124083d580078c318485",
+      "bytes": 16104,
+      "read_status": "ACTUAL_COMPLETE_PAGE_READ"
+    },
+    {
+      "path": "/tmp/safety-receiving/native-owner-issues/98-read-02.txt",
+      "sha256": "045874fcfbee72648802d04ace651ba83bea4446e7614e3713f3fe78b611d71f",
+      "bytes": 16108,
+      "read_status": "ACTUAL_COMPLETE_PAGE_READ"
+    },
+    {
+      "path": "/tmp/safety-receiving/native-owner-issues/98-read-03.txt",
+      "sha256": "fee68452cedfdf14fd30c421499bf5a9f34279ca2d97523933c9aa0a69198b4e",
+      "bytes": 4959,
+      "read_status": "ACTUAL_COMPLETE_PAGE_READ"
+    }
+  ],
+  "read_status": "ACTUAL_COMPLETE_LIVE_ISSUE_BODY_READ",
+  "limits": "Current complete issue body only. Comments and underlying primary artifacts not fetched by this bounded receipt.",
+  "read_by": "/root/safety_receiving",
+  "disposition": "PRESERVE_HISTORICAL_COMPLETED_OWNER_CONTROL_NO_NEW_CSS_IMPLEMENTATION_CLAIM",
+  "bounded_role": {
+    "id": "R0018",
+    "role": "Class-scoped proposed commit-message information: relevant behavior/contract/finding/decision messages retain concrete change, reason, evidence anchor and applicable linkage; mechanical messages can stay slim.",
+    "applicability": "The final CSS source-change message should use current native commit-message/claim owners for its actual change and evidence. Historical control does not establish that a new change landed, tests passed, or acceptance occurred. It authorizes no commit, hook, history rewrite or repository mutation.",
+    "controls": "Structure-only checking is separate from truth and anchor adequacy. A bare tally is not an evidence anchor; no length minimum or maximum; mechanical/no-finding messages may have empty bodies; historical messages are not rescored.",
+    "source_owners_named_in_historical_body": [
+      "references/repo-state-comparison.md Commit Granularity",
+      "scripts/repo-state.sh commit-message",
+      "templates/final-report.md Suggested Commit Message",
+      "R000F/#88 claim-truthfulness and R0003/#76 landed-postcondition owners"
+    ]
+  }
+}

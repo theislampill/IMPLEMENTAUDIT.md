@@ -1,0 +1,219 @@
+{
+  "schema": "css-r002b-a6-live-native-owner-issues/1",
+  "receiver": "/root/safety_receiving",
+  "receipt_recorded_at_utc": "2026-12-04T15:55:05Z",
+  "criterion_scope": "Original R002B A6 missing four exact live owner-issue body receipts only; no whole-A6 or R002B acceptance claimed.",
+  "repository": "theislampill/IMPLEMENTAUDIT.md",
+  "issues": [
+    {
+      "issue_number": 81,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/81",
+      "title": "[historical] R0008 (legacy R08) — Background-run wait and quota contract: poll budget, report cadence, transport ceiling, advisory resets, kill authority",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-08-05T20:24:03Z",
+      "updated_at": "2026-12-01T09:51:56Z",
+      "closed_at": "2026-08-06T07:35:45Z",
+      "comments": 3,
+      "repository": "theislampill/IMPLEMENTAUDIT.md",
+      "receipt_recorded_at_utc": "2026-12-04T15:55:05Z",
+      "body_path": "/tmp/safety-receiving/native-owner-issues/81-body.md",
+      "body_bytes": 32154,
+      "body_sha256": "fd1964a8e1555dec3c2f2151db5841207a445cd3c1a23aa10420edf173447460",
+      "hash_scope": "Exact UTF-8 bytes of live connector issue.body, no newline or whitespace normalization",
+      "snapshot_sha256": "30777be6e1ed957c4516c602ad95ec42291c78247d0557f05843816493d383a8",
+      "read_pages": [
+        {
+          "path": "/tmp/safety-receiving/native-owner-issues/81-read-01.txt",
+          "sha256": "361603a44714599aa52f9eabe19effde79ee7372b3bcb651bb08c91724866087",
+          "bytes": 16165,
+          "read_status": "ACTUAL_COMPLETE_PAGE_READ"
+        },
+        {
+          "path": "/tmp/safety-receiving/native-owner-issues/81-read-02.txt",
+          "sha256": "264beb2f9a52f8dac4497cc94f3b0413c47e5a0f3220e5d17a637464cee1da84",
+          "bytes": 15989,
+          "read_status": "ACTUAL_COMPLETE_PAGE_READ"
+        }
+      ],
+      "read_status": "ACTUAL_COMPLETE_LIVE_ISSUE_BODY_READ",
+      "limits": "Current complete issue body only. Comments and underlying primary artifacts not fetched by this bounded receipt.",
+      "read_by": "/root/safety_receiving",
+      "disposition": "PRESERVE_HISTORICAL_COMPLETED_OWNER_CONTROL_NO_NEW_CSS_IMPLEMENTATION_CLAIM",
+      "bounded_role": {
+        "id": "R0008",
+        "role": "Bounded long-running/background supervision: declared poll budget, terminal signal, report cadence, transport ceiling, owned-process identity and advisory quota reprobe. Existing terminal-state semantics remain distinct.",
+        "applicability": "Apply the native wait/supervision owner only when actual work triggers it. Current issue-body receipt entails no background launch, process kill, retry, quota probe or terminal classification. It supplies a preserved historical control boundary, not new statistical proof.",
+        "controls": "State changes and actual terminal evidence; genuine blocked probe allowed; justified per-item cadence allowed; no missing completion promoted to failure or pass; no name-based process kill; no new Andon class or scored-work replay.",
+        "source_owners_named_in_historical_body": [
+          "templates/PROTOCOL.md",
+          "references/transcript-contract.md",
+          "references/audit-playbook.md",
+          "scripts/validate-run-root.sh",
+          "scripts/check-closure-surface.sh"
+        ]
+      }
+    },
+    {
+      "issue_number": 84,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/84",
+      "title": "[historical] R000B (legacy R11) — Scarce-resource launch rehearsal: prove the launch path against a stub before spending an irreversible resource",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-08-05T20:24:13Z",
+      "updated_at": "2026-12-01T09:53:33Z",
+      "closed_at": "2026-08-11T21:11:49Z",
+      "comments": 6,
+      "repository": "theislampill/IMPLEMENTAUDIT.md",
+      "receipt_recorded_at_utc": "2026-12-04T15:55:05Z",
+      "body_path": "/tmp/safety-receiving/native-owner-issues/84-body.md",
+      "body_bytes": 30105,
+      "body_sha256": "b04651fca68538486298c93df24205947de014f9926ed4bd8d06386c747708c3",
+      "hash_scope": "Exact UTF-8 bytes of live connector issue.body, no newline or whitespace normalization",
+      "snapshot_sha256": "a603699feddc1c7e988ba663648534c593a3761f52ad9c8a73b7900c5ae9149f",
+      "read_pages": [
+        {
+          "path": "/tmp/safety-receiving/native-owner-issues/84-read-01.txt",
+          "sha256": "98bd11515483faf66e2eb8346c08cd48aac8f04daa809605abd1ca94fb01da12",
+          "bytes": 16114,
+          "read_status": "ACTUAL_COMPLETE_PAGE_READ"
+        },
+        {
+          "path": "/tmp/safety-receiving/native-owner-issues/84-read-02.txt",
+          "sha256": "046d7a1304adc558e2b0b7d64d46d70e7f99bdf493f7fa28c3b409acc09252d0",
+          "bytes": 13991,
+          "read_status": "ACTUAL_COMPLETE_PAGE_READ"
+        }
+      ],
+      "read_status": "ACTUAL_COMPLETE_LIVE_ISSUE_BODY_READ",
+      "limits": "Current complete issue body only. Comments and underlying primary artifacts not fetched by this bounded receipt.",
+      "read_by": "/root/safety_receiving",
+      "disposition": "PRESERVE_HISTORICAL_COMPLETED_OWNER_CONTROL_NO_NEW_CSS_IMPLEMENTATION_CLAIM",
+      "bounded_role": {
+        "id": "R000B",
+        "role": "Scarce-resource launch-path rehearsal: match exact argv/wrapper/environment/schema/terminal path with a substitute only at the metered producer; disclose unexercised components.",
+        "applicability": "Existing conditional P4-11 owner applies before actual scarce/irreversible consumption, with its current omission/proportionality rules. Reading or editing CSS references does not itself create a new scarce-budget claim. A rehearsal is not scientific instrument validity or operational outcome evidence.",
+        "controls": "No scarce budget preserves the no-obligation path; failure can be repaired and rerun; scope-gap pass covers only exercised components; a pass does not override contrary evidence or justify unlimited rehearsal escalation; no secret env values.",
+        "source_owners_named_in_historical_body": [
+          "references/phase-design.md P4-11",
+          "templates/phase-goal.txt",
+          "scripts/check-authorization-binding.sh",
+          "references/lean-operating-discipline.md proportionality cross-reference"
+        ]
+      }
+    },
+    {
+      "issue_number": 91,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/91",
+      "title": "[historical] R0012 (legacy R18) — Mechanical second-order recurrence trigger: give #7's governing-rule judgment a deterministic firing condition",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-08-05T20:24:35Z",
+      "updated_at": "2026-12-01T09:58:22Z",
+      "closed_at": "2026-08-06T01:43:05Z",
+      "comments": 3,
+      "repository": "theislampill/IMPLEMENTAUDIT.md",
+      "receipt_recorded_at_utc": "2026-12-04T15:55:05Z",
+      "body_path": "/tmp/safety-receiving/native-owner-issues/91-body.md",
+      "body_bytes": 30014,
+      "body_sha256": "311a77c17e8274b3c998ce2cfde76cbb039300a4f0f0edb28c9baec60d76679b",
+      "hash_scope": "Exact UTF-8 bytes of live connector issue.body, no newline or whitespace normalization",
+      "snapshot_sha256": "f0aa1aa5af6df44f30a8a3b543d52b85e7a5b00589cc0b87444318d9eb5b75ef",
+      "read_pages": [
+        {
+          "path": "/tmp/safety-receiving/native-owner-issues/91-read-01.txt",
+          "sha256": "405b86446672717b8b9711a6c61873861e0c6edbe87102742b6d8059c62ed0b7",
+          "bytes": 16155,
+          "read_status": "ACTUAL_COMPLETE_PAGE_READ"
+        },
+        {
+          "path": "/tmp/safety-receiving/native-owner-issues/91-read-02.txt",
+          "sha256": "879f68d0dcea411942243b58814881f72f3fec4ee932e1313b41aacbb2311bb1",
+          "bytes": 13859,
+          "read_status": "ACTUAL_COMPLETE_PAGE_READ"
+        }
+      ],
+      "read_status": "ACTUAL_COMPLETE_LIVE_ISSUE_BODY_READ",
+      "limits": "Current complete issue body only. Comments and underlying primary artifacts not fetched by this bounded receipt.",
+      "read_by": "/root/safety_receiving",
+      "disposition": "PRESERVE_HISTORICAL_COMPLETED_OWNER_CONTROL_NO_NEW_CSS_IMPLEMENTATION_CLAIM",
+      "bounded_role": {
+        "id": "R0012",
+        "role": "Second-order recurrence judgment uses distinct linked occurrence IDs and the relevant repeated owner/source condition, rather than treating repeated rows as independent events.",
+        "applicability": "Preserve the existing occurrence/recurrence owner and its current trigger. Historical numerical firing conditions are not a new CSS retry cap, statistical stopping rule, universal independence rule or convergence adoption. Continue with justification remains a legitimate decision.",
+        "controls": "Single fault, different classes/files and legacy substrate retain declared non-trigger paths. One occurrence may create several rows; count distinct Occ IDs. A triggered judgment does not forbid further repair and supplies no automatic convergence adoption.",
+        "source_owners_named_in_historical_body": [
+          "templates/PROTOCOL.md governing-rule review",
+          "references/transcript-contract.md Andon escalation",
+          "scripts/validate-run-root.sh",
+          "references/convergence-mode.md"
+        ]
+      }
+    },
+    {
+      "issue_number": 98,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/98",
+      "title": "[historical] R0018 (legacy R24) — Commit-message information contract: the one ledger that always survives carries what changed, why, and its anchor",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-08-05T20:59:18Z",
+      "updated_at": "2026-12-01T10:10:49Z",
+      "closed_at": "2026-08-07T10:47:54Z",
+      "comments": 5,
+      "repository": "theislampill/IMPLEMENTAUDIT.md",
+      "receipt_recorded_at_utc": "2026-12-04T15:55:05Z",
+      "body_path": "/tmp/safety-receiving/native-owner-issues/98-body.md",
+      "body_bytes": 37171,
+      "body_sha256": "0e49de93e893c96325b222d41b77764ac6cc19795193cdf0bd1363e6a68423fc",
+      "hash_scope": "Exact UTF-8 bytes of live connector issue.body, no newline or whitespace normalization",
+      "snapshot_sha256": "c68864d6b0bcefe7f27062cd29105ed4d7d6f946b89e64f07da63b50de9d02ba",
+      "read_pages": [
+        {
+          "path": "/tmp/safety-receiving/native-owner-issues/98-read-01.txt",
+          "sha256": "2457fc7391db2d1965b69a892aa20852f5b6e5cf6d44124083d580078c318485",
+          "bytes": 16104,
+          "read_status": "ACTUAL_COMPLETE_PAGE_READ"
+        },
+        {
+          "path": "/tmp/safety-receiving/native-owner-issues/98-read-02.txt",
+          "sha256": "045874fcfbee72648802d04ace651ba83bea4446e7614e3713f3fe78b611d71f",
+          "bytes": 16108,
+          "read_status": "ACTUAL_COMPLETE_PAGE_READ"
+        },
+        {
+          "path": "/tmp/safety-receiving/native-owner-issues/98-read-03.txt",
+          "sha256": "fee68452cedfdf14fd30c421499bf5a9f34279ca2d97523933c9aa0a69198b4e",
+          "bytes": 4959,
+          "read_status": "ACTUAL_COMPLETE_PAGE_READ"
+        }
+      ],
+      "read_status": "ACTUAL_COMPLETE_LIVE_ISSUE_BODY_READ",
+      "limits": "Current complete issue body only. Comments and underlying primary artifacts not fetched by this bounded receipt.",
+      "read_by": "/root/safety_receiving",
+      "disposition": "PRESERVE_HISTORICAL_COMPLETED_OWNER_CONTROL_NO_NEW_CSS_IMPLEMENTATION_CLAIM",
+      "bounded_role": {
+        "id": "R0018",
+        "role": "Class-scoped proposed commit-message information: relevant behavior/contract/finding/decision messages retain concrete change, reason, evidence anchor and applicable linkage; mechanical messages can stay slim.",
+        "applicability": "The final CSS source-change message should use current native commit-message/claim owners for its actual change and evidence. Historical control does not establish that a new change landed, tests passed, or acceptance occurred. It authorizes no commit, hook, history rewrite or repository mutation.",
+        "controls": "Structure-only checking is separate from truth and anchor adequacy. A bare tally is not an evidence anchor; no length minimum or maximum; mechanical/no-finding messages may have empty bodies; historical messages are not rescored.",
+        "source_owners_named_in_historical_body": [
+          "references/repo-state-comparison.md Commit Granularity",
+          "scripts/repo-state.sh commit-message",
+          "templates/final-report.md Suggested Commit Message",
+          "R000F/#88 claim-truthfulness and R0003/#76 landed-postcondition owners"
+        ]
+      }
+    }
+  ],
+  "body_count": 4,
+  "total_body_utf8_bytes": 129444,
+  "complete_read_pages": 9,
+  "hash_scope": "Exact UTF-8 bytes of connector issue.body, without added newline, trimming, whitespace or Unicode normalization.",
+  "limits": [
+    "Full live bodies received and read; 17 listed comments were not fetched or newly read.",
+    "Body-contained primary artifact citations and prior programme measurements remain inherited; no primary re-search or fresh empirical verification.",
+    "Live closed/completed metadata preserves historical status; it does not independently prove current source incorporation or a new CSS run.",
+    "Historical proposed file line numbers, thresholds and integration wording are retained as historical subject text; current canonical owner and applicable contract govern present consequences.",
+    "No external comment, mutation, reopen, test execution, protected operation or independent final acceptance performed."
+  ]
+}

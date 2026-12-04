@@ -1,0 +1,676 @@
+[
+  {
+    "id": "F000",
+    "text": "Author causal extension at the individually stated same-model or newly explicit C07 branch; no claim that reviewer required this extra direction",
+    "locators": [
+      "SCF01/basis",
+      "SCF02/basis",
+      "SCF03/basis",
+      "SCF04/basis",
+      "SCF15/basis",
+      "SCF16/basis",
+      "SCF17/basis",
+      "SCF18/basis",
+      "SCF19/basis",
+      "SCF20/basis",
+      "SCF25/basis",
+      "SCF26/basis",
+      "SCF27/basis",
+      "SCF28/basis",
+      "SCF31/basis",
+      "SCF32/basis"
+    ]
+  },
+  {
+    "id": "F001",
+    "text": "The checked goal/means model identifies the required restored or bounded state and the actual actor, gate, actuation and feedback premises for reaching it.",
+    "locators": [
+      "SCF01/forward_reason",
+      "SCF02/forward_reason"
+    ]
+  },
+  {
+    "id": "F002",
+    "text": "Removing a real permission or feedback premise changes the supported control action even when a lot label or nominal command is unchanged.",
+    "locators": [
+      "SCF01/forward_reason",
+      "SCF02/forward_reason"
+    ]
+  },
+  {
+    "id": "F003",
+    "text": "This is a concrete input to whether the specified constraint has a feasible enforcer, not a declaration that the constraint is actually enforced.",
+    "locators": [
+      "SCF01/forward_reason",
+      "SCF02/forward_reason"
+    ]
+  },
+  {
+    "id": "F004",
+    "text": "Checked goal–means and constraint relations of the actual bounded work model.",
+    "locators": [
+      "SCF01/source_facet",
+      "SCF03/source_facet",
+      "SCF05/source_facet",
+      "SCF07/source_facet",
+      "SCF09/source_facet",
+      "SCF11/source_facet",
+      "SCF13/source_facet",
+      "SCF15/source_facet",
+      "SCF17/source_facet",
+      "SCF19/source_facet",
+      "SCF21/source_facet",
+      "SCF23/source_facet",
+      "SCF25/source_facet",
+      "SCF27/source_facet",
+      "SCF29/source_facet",
+      "SCF31/source_facet"
+    ]
+  },
+  {
+    "id": "F005",
+    "text": "AUTHOR_ANALYTICAL_JUDGMENT_PENDING_REVIEW",
+    "locators": [
+      "SCF01/status",
+      "SCF02/status",
+      "SCF03/status",
+      "SCF04/status",
+      "SCF05/status",
+      "SCF06/status",
+      "SCF07/status",
+      "SCF08/status",
+      "SCF09/status",
+      "SCF10/status",
+      "SCF11/status",
+      "SCF12/status",
+      "SCF13/status",
+      "SCF14/status",
+      "SCF15/status",
+      "SCF16/status",
+      "SCF17/status",
+      "SCF18/status",
+      "SCF19/status",
+      "SCF20/status",
+      "SCF21/status",
+      "SCF22/status",
+      "SCF23/status",
+      "SCF24/status",
+      "SCF25/status",
+      "SCF26/status",
+      "SCF27/status",
+      "SCF28/status",
+      "SCF29/status",
+      "SCF30/status",
+      "SCF31/status",
+      "SCF32/status",
+      "SCF33/status",
+      "SCF34/status",
+      "SCF35/status",
+      "SCF36/status",
+      "SCF37/status",
+      "SCF38/status",
+      "SCF39/status",
+      "SCF40/status",
+      "SCF41/status"
+    ]
+  },
+  {
+    "id": "F006",
+    "text": "Selected bounded work-domain/task analysis whose actual output justifies the named design or knowledge question.",
+    "locators": [
+      "SCF02/source_facet",
+      "SCF04/source_facet",
+      "SCF06/source_facet",
+      "SCF08/source_facet",
+      "SCF10/source_facet",
+      "SCF12/source_facet",
+      "SCF14/source_facet",
+      "SCF16/source_facet",
+      "SCF18/source_facet",
+      "SCF20/source_facet",
+      "SCF22/source_facet",
+      "SCF24/source_facet",
+      "SCF26/source_facet",
+      "SCF28/source_facet",
+      "SCF30/source_facet",
+      "SCF32/source_facet"
+    ]
+  },
+  {
+    "id": "F007",
+    "text": "SC-A03 constructs a separate explicit C07 branch whose stated top event is temperature>=100 by tick5.",
+    "locators": [
+      "SCF03/forward_reason",
+      "SCF04/forward_reason"
+    ]
+  },
+  {
+    "id": "F008",
+    "text": "The checked means/context/resource relation supplies the heating and cooling path: cutting power reaches that event at3 while maintaining the required cooling does not.",
+    "locators": [
+      "SCF03/forward_reason",
+      "SCF04/forward_reason"
+    ]
+  },
+  {
+    "id": "F009",
+    "text": "These inputs change the qualitative path conclusion without any failure-rate estimate or complete fault-tree claim.",
+    "locators": [
+      "SCF03/forward_reason",
+      "SCF04/forward_reason"
+    ]
+  },
+  {
+    "id": "F010",
+    "text": "Completed r11 reviewer witness exposed and independently authored native interpretation",
+    "locators": [
+      "SCF05/basis",
+      "SCF06/basis",
+      "SCF07/basis",
+      "SCF08/basis",
+      "SCF09/basis",
+      "SCF10/basis",
+      "SCF11/basis",
+      "SCF12/basis",
+      "SCF13/basis",
+      "SCF14/basis",
+      "SCF21/basis",
+      "SCF22/basis",
+      "SCF23/basis",
+      "SCF24/basis",
+      "SCF29/basis",
+      "SCF30/basis"
+    ]
+  },
+  {
+    "id": "F011",
+    "text": "The actual restore/observe distinction and SC-A01 current, stale, faulty and unvalidated observations change what the receiving controller can know.",
+    "locators": [
+      "SCF05/forward_reason",
+      "SCF06/forward_reason"
+    ]
+  },
+  {
+    "id": "F012",
+    "text": "A receipt or completed command can coexist with a persisting fault or an unestablished current state.",
+    "locators": [
+      "SCF05/forward_reason",
+      "SCF06/forward_reason"
+    ]
+  },
+  {
+    "id": "F013",
+    "text": "The model supplies those specific feedback distinctions, not sensor accuracy or a whole closed-loop guarantee.",
+    "locators": [
+      "SCF05/forward_reason",
+      "SCF06/forward_reason"
+    ]
+  },
+  {
+    "id": "F014",
+    "text": "The C07 model separates maintenance from recovery despite an equal restored-effect label.",
+    "locators": [
+      "SCF07/forward_reason",
+      "SCF08/forward_reason"
+    ]
+  },
+  {
+    "id": "F015",
+    "text": "SC-A01 and the preserved CW-A03 worlds therefore yield different action answers.",
+    "locators": [
+      "SCF07/forward_reason",
+      "SCF08/forward_reason"
+    ]
+  },
+  {
+    "id": "F016",
+    "text": "The named model output is a partial input to process-model/mode consistency; it does not establish every human mental state or an implemented display.",
+    "locators": [
+      "SCF07/forward_reason",
+      "SCF08/forward_reason"
+    ]
+  },
+  {
+    "id": "F017",
+    "text": "The already executed full path results differ under parallel, shared, later and unavailable gate resources.",
+    "locators": [
+      "SCF09/forward_reason",
+      "SCF10/forward_reason"
+    ]
+  },
+  {
+    "id": "F018",
+    "text": "SC-A02 consumes those exact results and obtains margins1,-4,-4,2,-3 against the explicitly different14-unit window.",
+    "locators": [
+      "SCF09/forward_reason",
+      "SCF10/forward_reason"
+    ]
+  },
+  {
+    "id": "F019",
+    "text": "The model supplies timing/ordering premises for the complete endpoint, not an observed human response distribution.",
+    "locators": [
+      "SCF09/forward_reason",
+      "SCF10/forward_reason"
+    ]
+  },
+  {
+    "id": "F020",
+    "text": "The preserved CW-A03 shared-supply world changes the dependence premise while the narrower specified-action result remains true.",
+    "locators": [
+      "SCF11/forward_reason",
+      "SCF12/forward_reason"
+    ]
+  },
+  {
+    "id": "F021",
+    "text": "The checked dependency distinction is therefore a material input to the actual independence question.",
+    "locators": [
+      "SCF11/forward_reason",
+      "SCF12/forward_reason"
+    ]
+  },
+  {
+    "id": "F022",
+    "text": "It does not supply a joint failure distribution or turn an informational lot into redundant channels.",
+    "locators": [
+      "SCF11/forward_reason",
+      "SCF12/forward_reason"
+    ]
+  },
+  {
+    "id": "F023",
+    "text": "The actual control action requires a particular capable, permitted, assigned and available actor.",
+    "locators": [
+      "SCF13/forward_reason",
+      "SCF14/forward_reason"
+    ]
+  },
+  {
+    "id": "F024",
+    "text": "SC-A01 separates known absent permission or availability from an unknown premise, even while effect remains restored.",
+    "locators": [
+      "SCF13/forward_reason",
+      "SCF14/forward_reason"
+    ]
+  },
+  {
+    "id": "F025",
+    "text": "Those model distinctions constrain responsibility alignment; they grant no real authority or competence.",
+    "locators": [
+      "SCF13/forward_reason",
+      "SCF14/forward_reason"
+    ]
+  },
+  {
+    "id": "F026",
+    "text": "The current analytical checks consume the model of the complete path, selected state/context and explicitly stated thermal dynamics.",
+    "locators": [
+      "SCF15/forward_reason",
+      "SCF16/forward_reason"
+    ]
+  },
+  {
+    "id": "F027",
+    "text": "Those are actual inputs to the finite verification question; testing a component or an earlier endpoint cannot discharge that same model claim.",
+    "locators": [
+      "SCF15/forward_reason",
+      "SCF16/forward_reason"
+    ]
+  },
+  {
+    "id": "F028",
+    "text": "The contribution does not validate a field abstraction or prove the physical plant.",
+    "locators": [
+      "SCF15/forward_reason",
+      "SCF16/forward_reason"
+    ]
+  },
+  {
+    "id": "F029",
+    "text": "SC-A03 gives the C07 containment question a concrete means/ends instance: an acknowledged stopped command can remove cooling and allow the specified hazard, while controlled hold maintains the bounded state.",
+    "locators": [
+      "SCF17/forward_reason",
+      "SCF18/forward_reason"
+    ]
+  },
+  {
+    "id": "F030",
+    "text": "The source supplies reachable-state and necessary-service distinctions to the containment analysis; the mathematical result is not an emergency operating instruction.",
+    "locators": [
+      "SCF17/forward_reason",
+      "SCF18/forward_reason"
+    ]
+  },
+  {
+    "id": "F031",
+    "text": "The same C07 thermal construction distinguishes heat requiring cooling from a passive context.",
+    "locators": [
+      "SCF19/forward_reason",
+      "SCF20/forward_reason"
+    ]
+  },
+  {
+    "id": "F032",
+    "text": "Power cut is inadequate for the first stated goal and adequate for the second; controlled hold is not universally necessary.",
+    "locators": [
+      "SCF19/forward_reason",
+      "SCF20/forward_reason"
+    ]
+  },
+  {
+    "id": "F033",
+    "text": "The model supplies precisely the contextual loss-path comparison needed for selecting a fail-safe or continuing response.",
+    "locators": [
+      "SCF19/forward_reason",
+      "SCF20/forward_reason"
+    ]
+  },
+  {
+    "id": "F034",
+    "text": "The C07 restore/observe path and the actual effect/context/role distinctions separate accomplished work from support for restart.",
+    "locators": [
+      "SCF21/forward_reason",
+      "SCF22/forward_reason"
+    ]
+  },
+  {
+    "id": "F035",
+    "text": "Stale or invalid evidence leaves that warrant unestablished; persistent fault or maintenance context defeats the specified action even with a completed label.",
+    "locators": [
+      "SCF21/forward_reason",
+      "SCF22/forward_reason"
+    ]
+  },
+  {
+    "id": "F036",
+    "text": "The model supplies partial restoration and acceptance premises.",
+    "locators": [
+      "SCF21/forward_reason",
+      "SCF22/forward_reason"
+    ]
+  },
+  {
+    "id": "F037",
+    "text": "The actual C07/P027 correction path distinguishes restoration work from the later observation, and the fault world distinguishes action execution from achieved effect.",
+    "locators": [
+      "SCF23/forward_reason",
+      "SCF24/forward_reason"
+    ]
+  },
+  {
+    "id": "F038",
+    "text": "That is a concrete input to corrective-effect closure.",
+    "locators": [
+      "SCF23/forward_reason",
+      "SCF24/forward_reason"
+    ]
+  },
+  {
+    "id": "F039",
+    "text": "A current state answer does not establish root cause, recurrence prevention or long-term causal effectiveness.",
+    "locators": [
+      "SCF23/forward_reason",
+      "SCF24/forward_reason"
+    ]
+  },
+  {
+    "id": "F040",
+    "text": "The complete response time and resource conditions yield different margins against the fixed deadline in SC-A02.",
+    "locators": [
+      "SCF25/forward_reason",
+      "SCF26/forward_reason"
+    ]
+  },
+  {
+    "id": "F041",
+    "text": "The thermal state path in SC-A03 distinguishes a margin that remains positive from a boundary crossed at3.",
+    "locators": [
+      "SCF25/forward_reason",
+      "SCF26/forward_reason"
+    ]
+  },
+  {
+    "id": "F042",
+    "text": "These actual values contribute to the stated operating-boundary analysis, not to unmodeled disturbance or field calibration.",
+    "locators": [
+      "SCF25/forward_reason",
+      "SCF26/forward_reason"
+    ]
+  },
+  {
+    "id": "F043",
+    "text": "The model identifies which gate, resource, observation-validity, freshness and context premises change the claim.",
+    "locators": [
+      "SCF27/forward_reason",
+      "SCF28/forward_reason"
+    ]
+  },
+  {
+    "id": "F044",
+    "text": "SC-A01 makes unavailable versus unknown premises explicit, and SC-A02 shows that the parallel-path result cannot simply be carried into a shared-resource condition.",
+    "locators": [
+      "SCF27/forward_reason",
+      "SCF28/forward_reason"
+    ]
+  },
+  {
+    "id": "F045",
+    "text": "This supplies the actual material assumption set and counterexample, not a complete monitoring organization.",
+    "locators": [
+      "SCF27/forward_reason",
+      "SCF28/forward_reason"
+    ]
+  },
+  {
+    "id": "F046",
+    "text": "The actual model joins sensing/analysis, real gate, restoration and final observation rather than crediting isolated component completion.",
+    "locators": [
+      "SCF29/forward_reason",
+      "SCF30/forward_reason"
+    ]
+  },
+  {
+    "id": "F047",
+    "text": "Its mode/effect differences and the new thermal process path change whether the complete stated constraint is achieved within the selected horizon.",
+    "locators": [
+      "SCF29/forward_reason",
+      "SCF30/forward_reason"
+    ]
+  },
+  {
+    "id": "F048",
+    "text": "This is a concrete partial input to integrated verification.",
+    "locators": [
+      "SCF29/forward_reason",
+      "SCF30/forward_reason"
+    ]
+  },
+  {
+    "id": "F049",
+    "text": "Maintenance and recovery contexts in the actual model permit different actions.",
+    "locators": [
+      "SCF31/forward_reason",
+      "SCF32/forward_reason"
+    ]
+  },
+  {
+    "id": "F050",
+    "text": "The complete transition also consumes gate, role and observation work in a real shared window.",
+    "locators": [
+      "SCF31/forward_reason",
+      "SCF32/forward_reason"
+    ]
+  },
+  {
+    "id": "F051",
+    "text": "These model distinctions supply concrete transition-state, hold-point and resource inputs, without proving every lifecycle hazard or a field commissioning process.",
+    "locators": [
+      "SCF31/forward_reason",
+      "SCF32/forward_reason"
+    ]
+  },
+  {
+    "id": "F052",
+    "text": "Separately reasoned ECSE02 contribution to the actual portfolio purpose; existing ECSE45 relation preserved without duplicate new edges.",
+    "locators": [
+      "SCF33/basis",
+      "SCF34/basis",
+      "SCF35/basis",
+      "SCF36/basis",
+      "SCF37/basis",
+      "SCF38/basis",
+      "SCF39/basis",
+      "SCF40/basis",
+      "SCF41/basis"
+    ]
+  },
+  {
+    "id": "F053",
+    "text": "The C08 goal/means model distinguishes actual state, dependency and learning questions and compares the named available outputs.",
+    "locators": [
+      "SCF33/forward_reason"
+    ]
+  },
+  {
+    "id": "F054",
+    "text": "That checked coverage/constraint information changes which methods answer the actual problem; a method menu alone supplies no relationship.",
+    "locators": [
+      "SCF33/forward_reason"
+    ]
+  },
+  {
+    "id": "F055",
+    "text": "Actual checked C08 goal/means/resource model, independently considered under ECSE02 native scope rather than copied by transitivity from ECSE45.",
+    "locators": [
+      "SCF33/source_facet",
+      "SCF34/source_facet",
+      "SCF35/source_facet",
+      "SCF36/source_facet",
+      "SCF37/source_facet",
+      "SCF38/source_facet",
+      "SCF39/source_facet",
+      "SCF40/source_facet",
+      "SCF41/source_facet"
+    ]
+  },
+  {
+    "id": "F056",
+    "text": "The actual C07/C08 model exposes complete path, common resources, observability and remaining recovery work, rather than just a local operation count.",
+    "locators": [
+      "SCF34/forward_reason"
+    ]
+  },
+  {
+    "id": "F057",
+    "text": "Those concrete constraints contribute to selecting proportionate control effort.",
+    "locators": [
+      "SCF34/forward_reason"
+    ]
+  },
+  {
+    "id": "F058",
+    "text": "The C08 model identifies the particular unresolved question, remaining work window and actual resources for a proposed challenge.",
+    "locators": [
+      "SCF35/forward_reason"
+    ]
+  },
+  {
+    "id": "F059",
+    "text": "Those are partial inputs to assessable review scope and feasibility; they do not supply reviewer independence or competence.",
+    "locators": [
+      "SCF35/forward_reason"
+    ]
+  },
+  {
+    "id": "F060",
+    "text": "The C08 checked goal model distinguishes current state from structural explanation and continuing learning.",
+    "locators": [
+      "SCF36/forward_reason"
+    ]
+  },
+  {
+    "id": "F061",
+    "text": "The existing CW-A04 alternatives therefore have different adequacy under the actual requested question.",
+    "locators": [
+      "SCF36/forward_reason"
+    ]
+  },
+  {
+    "id": "F062",
+    "text": "This contribution does not prove a causal explanation or empirical inquiry value.",
+    "locators": [
+      "SCF36/forward_reason"
+    ]
+  },
+  {
+    "id": "F063",
+    "text": "The actual means/constraints model identifies when an existing current fact answers the state question and when it omits structure or a required duty.",
+    "locators": [
+      "SCF37/forward_reason"
+    ]
+  },
+  {
+    "id": "F064",
+    "text": "That comparison supplies a concrete same-claim boundary for using a cheap discriminator.",
+    "locators": [
+      "SCF37/forward_reason"
+    ]
+  },
+  {
+    "id": "F065",
+    "text": "C08 distinguishes an unused model from one still serving structure, learning or a credible required role.",
+    "locators": [
+      "SCF38/forward_reason"
+    ]
+  },
+  {
+    "id": "F066",
+    "text": "Its actual goal/dependency account is a partial input to whether the modeled artifact can be omitted or retired; recent silence is not proof of no latent duty.",
+    "locators": [
+      "SCF38/forward_reason"
+    ]
+  },
+  {
+    "id": "F067",
+    "text": "The C08 model names the state, dependency or learning question its output serves and distinguishes what an alternative already answers.",
+    "locators": [
+      "SCF39/forward_reason"
+    ]
+  },
+  {
+    "id": "F068",
+    "text": "Those concrete functions supply the consumer/use account, not just a label that a model exists.",
+    "locators": [
+      "SCF39/forward_reason"
+    ]
+  },
+  {
+    "id": "F069",
+    "text": "The actual C08 coverage and resource comparison shows that full-extra-phase work can add no needed distinction over a small model, while a direct current fact can be sufficient for another actual question.",
+    "locators": [
+      "SCF40/forward_reason"
+    ]
+  },
+  {
+    "id": "F070",
+    "text": "This is a bounded countercontrol to uniform maximal process, not evidence that deep work is always waste.",
+    "locators": [
+      "SCF40/forward_reason"
+    ]
+  },
+  {
+    "id": "F071",
+    "text": "The actual C08 model distinguishes which of its named alternatives answers state, structure and learning questions.",
+    "locators": [
+      "SCF41/forward_reason"
+    ]
+  },
+  {
+    "id": "F072",
+    "text": "That supplies a concrete bounded method-coverage comparison rather than endorsing one analysis for every hazard.",
+    "locators": [
+      "SCF41/forward_reason"
+    ]
+  }
+]
