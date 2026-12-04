@@ -6,6 +6,7 @@ import importlib.util
 from pathlib import Path
 import tempfile
 import unittest
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -27,6 +28,113 @@ class OfflineReader(reader.NativeJoinReader):
 
     def _acquire(self):
         return self.compiler.read_native_run_v1(self.run, input_root=self.repo)
+
+
+class SourceAdmissionCases(unittest.TestCase):
+    """Exact source receiving; stop before graph, host, custody or workers."""
+
+    @classmethod
+    def setUpClass(cls):
+        baseline = '28fd0cdd16accef996e3d44dcbb3b07ffa2b206d'
+        cls.compiler_path = 'skills/implementaudit/scripts/compile-work-graph.py'
+        cls.reader_path = 'scripts/native-join-completion.py'
+        cls.current_compiler = (ROOT / cls.compiler_path).read_bytes()
+        cls.current_reader = (ROOT / cls.reader_path).read_bytes()
+        cls.old_compiler = subprocess.check_output(
+            ['git', '-C', str(ROOT), 'show', baseline + ':' + cls.compiler_path])
+        cls.old_reader = subprocess.check_output(
+            ['git', '-C', str(ROOT), 'show', baseline + ':' + cls.reader_path])
+        assert hashlib.sha256(cls.current_compiler).hexdigest() == 'ece3ee8ba6f6c40ced9dd46f100fed9850d28507f55829c5c50c032fe14275a2'
+        assert hashlib.sha256(cls.old_compiler).hexdigest() == '4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265'
+        assert hashlib.sha256(cls.old_reader).hexdigest() == '63419d0e40f3ec28702f494db3c5fe5656d22b1a097afb6a8f34089317f46229'
+
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory(prefix='native-join-source-only-')
+        self.addCleanup(temporary.cleanup)
+        self.base = Path(temporary.name).resolve()
+        self.source = self.base / 'source'
+        self.compiler = self.source / self.compiler_path
+        self.owner = self.source / self.reader_path
+        self.compiler.parent.mkdir(parents=True)
+        self.owner.parent.mkdir(parents=True)
+        self.repo = self.base / 'repo'
+        self.run = self.repo / '.IMPLEMENTAUDIT/runs/source-only'
+        self.run.mkdir(parents=True)
+        self.custody = self.base / 'custody'
+        self.manifest = self.run / 'archive-readback-manifest.json'
+        self.host = self.base / 'uncreated-host-store'
+        self.reached = []
+
+    class AcquisitionReached(Exception):
+        pass
+
+    def attempt(self, compiler, owner=None, *, replace_compiler=True):
+        if replace_compiler:
+            self.compiler.write_bytes(compiler)
+        self.owner.write_bytes(self.current_reader if owner is None else owner)
+        selected = load('source_only_join_reader', self.owner)
+        reached, stop = self.reached, self.AcquisitionReached
+
+        class StopAtAcquisition(selected.NativeJoinReader):
+            def _acquire(self):
+                reached.append(self.compiler.__file__)
+                raise stop('source admitted; acquisition not executed')
+
+            def _host(self, graph):
+                raise AssertionError('source control reached host receiving')
+
+        try:
+            with mock.patch('subprocess.Popen', side_effect=AssertionError('source control dispatched a child')):
+                StopAtAcquisition(self.run, self.repo, self.custody, join='JOIN', operands={},
+                    reconcile_node='COMPARE', manifest_node='NEXT', manifest=self.manifest,
+                    session='source-only', host_store=self.host)
+        finally:
+            self.assertFalse(self.custody.exists())
+            self.assertFalse(self.manifest.exists())
+            self.assertFalse(self.host.exists())
+
+    def test_current_compiler_reaches_acquisition_without_dispatch(self):
+        # Catches a stale current-reader compiler pin before any native operation.
+        with self.assertRaises(self.AcquisitionReached):
+            self.attempt(self.current_compiler)
+        self.assertEqual(self.reached, [str(self.compiler)])
+
+    def test_historical_reader_keeps_its_exact_source_context(self):
+        # Catches relabelling a new compiler as the immutable historical input.
+        with self.assertRaises(self.AcquisitionReached):
+            self.attempt(self.old_compiler, self.old_reader)
+        self.reached.clear()
+        with self.assertRaisesRegex(ValueError, '^unqualified native compiler$'):
+            self.attempt(self.current_compiler, self.old_reader)
+        self.assertEqual(self.reached, [])
+
+    def test_current_reader_rejects_historical_compiler(self):
+        # Catches an indiscriminate old/current digest union.
+        with self.assertRaisesRegex(ValueError, '^unqualified native compiler$'):
+            self.attempt(self.old_compiler)
+        self.assertEqual(self.reached, [])
+
+    def test_changed_and_foreign_compilers_refuse_before_acquisition(self):
+        # Catches adaptive approval, same-size drift and syntax-only admission.
+        changed = bytes([self.current_compiler[0] ^ 1]) + self.current_compiler[1:]
+        for label, raw in [('same-size drift', changed), ('foreign valid Python', b'FOREIGN = True\n'), ('empty', b'')]:
+            with self.subTest(input=label), self.assertRaisesRegex(ValueError, '^unqualified native compiler$'):
+                self.attempt(raw)
+            self.assertEqual(self.reached, [])
+
+    @unittest.skipUnless(os.name == 'posix', 'POSIX source alias and link controls')
+    def test_source_alias_and_multiple_links_remain_refused(self):
+        # Catches replacement of the ordinary physical source reader by open().
+        actual = self.base / 'actual-compiler.py'
+        actual.write_bytes(self.current_compiler)
+        self.compiler.symlink_to(actual)
+        with self.assertRaisesRegex(ValueError, '^operand alias$'):
+            self.attempt(self.current_compiler, replace_compiler=False)
+        self.compiler.unlink()
+        os.link(actual, self.compiler)
+        with self.assertRaisesRegex(ValueError, '^operand is not a bounded ordinary file$'):
+            self.attempt(self.current_compiler, replace_compiler=False)
+        self.assertEqual(self.reached, [])
 
 
 class JoinCases(unittest.TestCase):
@@ -154,9 +262,27 @@ class JoinCases(unittest.TestCase):
         self.damaged(lambda b:b[:-1])
 
     def test_native_entry_refuses_unclaimed_run(self):
-        with self.assertRaises(Exception):
-            reader.NativeJoinReader(*self.args,**self.kw)
+        """The real native-acquisition predicate rejects an explicit constructed graph."""
+        acquired = []
+
+        class ConstructedAcquisition(reader.NativeJoinReader):
+            def _acquire(self):
+                graph = self.compiler.read_native_run_v1(self.run, input_root=self.repo)
+                acquired.append(graph['binding']['acquisition'])
+                # Supply the actual offline projection at the acquisition seam;
+                # execute the native reader's real predicate without a host call.
+                with mock.patch.object(self.compiler, 'read_native_run_v1', return_value=graph):
+                    return super()._acquire()
+
+            def _host(self, graph):
+                raise AssertionError('constructed refusal reached host receiving')
+
+        with mock.patch('subprocess.Popen', side_effect=AssertionError('constructed refusal dispatched a child')):
+            with self.assertRaisesRegex(ValueError, '^native controller unavailable$'):
+                ConstructedAcquisition(*self.args, **self.kw)
+        self.assertEqual(acquired, ['CONSTRUCTED_FILESYSTEM'])
         self.assertFalse(self.args[2].exists())
+        self.assertFalse(self.manifest.exists())
 
 
 if __name__ == '__main__':
