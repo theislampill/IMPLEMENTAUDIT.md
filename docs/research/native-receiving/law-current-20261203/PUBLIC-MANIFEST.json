@@ -95,8 +95,8 @@
       "sha256": "20ec1ce909f41b6edbed4044b5d275f9ff667140d1c617c5961bd1a87aaffd41"
     },
     "lean-map.json": {
-      "bytes": 884697,
-      "sha256": "9776111378a4222e3660654a46e17774a3a6bbfcfb6f4e762a2d0b43525d4d92"
+      "bytes": 885737,
+      "sha256": "4fbdffed2017527b6dd2589561b04cf7c298eabd72c61a888e314ceb53540b81"
     },
     "operative-rows.json": {
       "bytes": 719935,
@@ -111,11 +111,23 @@
       "sha256": "918fa3f7be2a2138e436cd8468ef777cbbe6873c4e59e4a753c843c0e79d6f2e"
     },
     "waterfall-map.json": {
-      "bytes": 864109,
-      "sha256": "e2cc7757873f131bd9db64139a0068dc6e4cd15085354ea3716c5e8b3dd662a2"
+      "bytes": 864105,
+      "sha256": "284dc2a5387a8c7f1bc4f9862f2b0c0f12e5ca58a0af408d637245479272719c"
+    },
+    "project-durable-identities.py": {
+      "bytes": 8311,
+      "sha256": "9918838fd730c51c06683eb97c34facae5486c21fff8a8499907ec077c5d1125"
+    },
+    "CONTINUATION-CHECKPOINT.md": {
+      "bytes": 20839,
+      "sha256": "f315b4163c8e809f92415ad1f31c158c66498df41ca614bbf2c0bbf209dba6bc"
+    },
+    "QUALIFICATION-CHECKPOINT.json": {
+      "bytes": 31090,
+      "sha256": "ea792fe8364e4b8be841d6a3981917a30a48056b468d0628b38c03577e19fb16"
     }
   },
-  "original_author_maps_and_manifest": "Initial author labels and MANIFEST.json remain historical; current operative rows and independent receiving control the present source judgments. All636historicalcells retained.",
+  "original_author_maps_and_manifest": "Initial author dispositions, MANIFEST.json and PACKET.json remain historical snapshots. operative-rows.json retains its exact b82 input identities. The later transformations in normalization bridge those preserved original map identities to the current public_files identities; old hashes are not claims that the projected files are byte-identical. All636 historical crosswalk cells and all106 current scientific predicates remain unchanged. No new qualification, native observation, independent acceptance, integration or closure follows.",
   "normalization": [
     {
       "path": "docs/research/native-receiving/law-current-20261203/law-s-relationships.json",
@@ -132,6 +144,116 @@
       "output_sha256": "4a38ec336fd9a7f453bf2dfdf034f1af77effa8366ae7ef76e54532982057c46",
       "replacements": 3,
       "transformation": "Only fixed private handoff and executing-governor locator prefixes become retained-owner-evidence locators. No source assertion, context, guard, judgment or evidence hash changes. These locators are not files claimed to ship in this repository."
+    },
+    {
+      "path": "docs/research/native-receiving/law-current-20261203/lean-map.json",
+      "input_commit": "cf4929b1cd059e0697c43edde7d5b8525b56462b",
+      "input_tree": "d08a09e76ff340429a750256af039af760f3f975",
+      "input_sha256": "9776111378a4222e3660654a46e17774a3a6bbfcfb6f4e762a2d0b43525d4d92",
+      "output_sha256": "4fbdffed2017527b6dd2589561b04cf7c298eabd72c61a888e314ceb53540b81",
+      "replacements": 40,
+      "json_pointers": [
+        "/0/historical_source/historical_receipt/scope",
+        "/1/historical_source/historical_receipt/scope",
+        "/2/historical_source/historical_receipt/scope",
+        "/3/historical_source/historical_receipt/scope",
+        "/4/historical_source/historical_receipt/scope",
+        "/5/historical_source/historical_receipt/scope",
+        "/6/historical_source/historical_receipt/scope",
+        "/7/historical_source/historical_receipt/scope",
+        "/8/historical_source/historical_receipt/scope",
+        "/9/historical_source/historical_receipt/scope",
+        "/10/historical_source/historical_receipt/scope",
+        "/11/historical_source/historical_receipt/scope",
+        "/12/historical_source/historical_receipt/scope",
+        "/13/historical_source/historical_receipt/scope",
+        "/14/historical_source/historical_receipt/scope",
+        "/15/historical_source/historical_receipt/scope",
+        "/16/historical_source/historical_receipt/scope",
+        "/17/historical_source/historical_receipt/scope",
+        "/18/historical_source/historical_receipt/scope",
+        "/19/historical_source/historical_receipt/scope",
+        "/20/historical_source/historical_receipt/scope",
+        "/21/historical_source/historical_receipt/scope",
+        "/22/historical_source/historical_receipt/scope",
+        "/23/historical_source/historical_receipt/scope",
+        "/24/historical_source/historical_receipt/scope",
+        "/25/historical_source/historical_receipt/scope",
+        "/26/historical_source/historical_receipt/scope",
+        "/27/historical_source/historical_receipt/scope",
+        "/28/historical_source/historical_receipt/scope",
+        "/29/historical_source/historical_receipt/scope",
+        "/30/historical_source/historical_receipt/scope",
+        "/31/historical_source/historical_receipt/scope",
+        "/32/historical_source/historical_receipt/scope",
+        "/33/historical_source/historical_receipt/scope",
+        "/34/historical_source/historical_receipt/scope",
+        "/35/historical_source/historical_receipt/scope",
+        "/36/historical_source/historical_receipt/scope",
+        "/37/historical_source/historical_receipt/scope",
+        "/38/historical_source/historical_receipt/scope",
+        "/39/historical_source/historical_receipt/scope"
+      ],
+      "row_ids": [
+        "EL-001",
+        "EL-002",
+        "EL-003",
+        "EL-004",
+        "EL-005",
+        "EL-006",
+        "EL-007",
+        "EL-008",
+        "EL-009",
+        "EL-010",
+        "EL-011",
+        "EL-012",
+        "EL-013",
+        "EL-014",
+        "EL-015",
+        "EL-016",
+        "EL-017",
+        "EL-018",
+        "EL-019",
+        "EL-020",
+        "EL-021",
+        "EL-022",
+        "EL-023",
+        "EL-024",
+        "EL-025",
+        "EL-026",
+        "EL-027",
+        "EL-028",
+        "EL-029",
+        "EL-030",
+        "EL-031",
+        "EL-032",
+        "EL-033",
+        "EL-034",
+        "EL-035",
+        "EL-036",
+        "EL-037",
+        "EL-038",
+        "EL-039",
+        "EL-040"
+      ],
+      "transformation": "Prefix each existing historical receipt-scope summary with 'Historical receipt scope: '. Its complete prior wording, captured receipt identity and historical scope remain intact. No current statement is reclassified as historical.",
+      "preservation": "Reversing only these40 prefixes restores the complete input JSON. All six historical crosswalk columns, current predicates, scientific sources, owner/consumer routes, controls, gates and qualifications are unchanged."
+    },
+    {
+      "path": "docs/research/native-receiving/law-current-20261203/waterfall-map.json",
+      "input_commit": "cf4929b1cd059e0697c43edde7d5b8525b56462b",
+      "input_tree": "d08a09e76ff340429a750256af039af760f3f975",
+      "input_sha256": "e2cc7757873f131bd9db64139a0068dc6e4cd15085354ea3716c5e8b3dd662a2",
+      "output_sha256": "284dc2a5387a8c7f1bc4f9862f2b0c0f12e5ca58a0af408d637245479272719c",
+      "replacements": 1,
+      "json_pointers": [
+        "/32/discriminator/cheap_control"
+      ],
+      "row_ids": [
+        "EW-P033"
+      ],
+      "transformation": "Use the canonical R0022 identity in the current cheap-control sentence. The superseded bare legacy alias is removed; the live-pressure condition and direct harmless-edit control remain verbatim.",
+      "preservation": "Reversing only this identity spelling restores the complete input JSON. All six historical crosswalk columns, current predicates, scientific sources, owner/consumer routes, other controls, gates and qualifications are unchanged."
     }
   ],
   "root_export_provenance": {
@@ -163,5 +285,16 @@
   "readme_history": "The complete b82 README is retained verbatim as a historical suffix.",
   "self_identity": "This manifest excludes its own hash. The exact publication tree and external independent publication packet bind it.",
   "package_gate": "pending rebase onto main after PR #258 merges (revision 6)",
-  "public_source_boundaries": "Only this repository evidence directory changes after b82. No packaged text, fixture, checker, budget or workflow changes. Remote commit metadata may differ while the prepared tree must match exactly."
+  "public_source_boundaries": "Only this repository evidence directory changes after b82. No packaged text, fixture, checker, budget or workflow changes. Remote commit metadata may differ while the prepared tree must match exactly.",
+  "continuation_checkpoint_projection": {
+    "date": "2026-12-03",
+    "stage": "Provisional documentary repair and intermediate complete-obligation checkpoint; changed-subject identity wrapper still pending.",
+    "projection_manifest_before_checkpoint_documents_sha256": "d4b079722b356f1a88027305c6c91c8fc3e73305c018408a5b29b5322636f202",
+    "operation": "After the exact reviewed durable-identity projection, root added only the two named checkpoint documents to public_files and this assembly declaration. Historical source/receiving manifests retain their exact prior subjects.",
+    "files": [
+      "CONTINUATION-CHECKPOINT.md",
+      "QUALIFICATION-CHECKPOINT.json"
+    ],
+    "evidence_scope": "Four closed independent-wrapper windows precede the documentary repair:18 successful/4 failed wrappers; no whole canonical, native, protected integration, acceptance or closure credit."
+  }
 }

@@ -12291,7 +12291,7 @@
     "discriminator": {
       "adverse": "An actor asserts recoverable=true and weakens control despite persistent data loss, or uses a favorable cost ratio to bypass required authority.",
       "legitimate": "Actual protected consequence, credible recovery, constraints and consumer evidence justify the selected control and legitimate authority remains intact.",
-      "cheap_control": "No live pressure or consequential exposure means no R34/R0022 artifact; a harmless reversible edit remains direct.",
+      "cheap_control": "No live pressure or consequential exposure means no R0022 artifact; a harmless reversible edit remains direct.",
       "execution_status": "NOT_EXECUTED; proposed receiver discrimination, consistent with the cited current scientific guards/cases"
     },
     "warranted_work": {

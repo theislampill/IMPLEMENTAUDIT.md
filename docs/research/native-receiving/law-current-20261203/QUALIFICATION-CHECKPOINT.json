@@ -1,0 +1,1144 @@
+{
+  "schema": "LAW-independent-wrapper-checkpoint-v1",
+  "status": "INCOMPLETE; original canonical and package failures retained",
+  "source_subject": "e830c789e9bb90388674da5be7b43555f00f2b4d",
+  "tree": "d08a09e76ff340429a750256af039af760f3f975",
+  "published_predecessor": "cf4929b1cd059e0697c43edde7d5b8525b56462b",
+  "identity_relation": "Equal tree; distinct commit and ancestry. These are individual registered wrapper results, not a replacement canonical verifier or whole-subject qualification.",
+  "retention": "Full original stdout/stderr and supervisor/window records retained outside public source. Stream and original receipt identities below support exact retrieval and comparison; this projection deliberately omits private local paths and temporary resources.",
+  "chains": [
+    {
+      "name": "o5-wrappers14-23",
+      "subject": "e830c789e9bb90388674da5be7b43555f00f2b4d",
+      "tree": "d08a09e76ff340429a750256af039af760f3f975",
+      "selected_ordinals": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "started": "2026-12-03T18:15:55.745120+00:00",
+      "ended": "2026-12-03T18:16:31.339630+00:00",
+      "status": "failed",
+      "commands": [
+        {
+          "number": 1,
+          "argv": [
+            "bash",
+            "tests/durable-identity-contract.test.sh"
+          ],
+          "started": "2026-12-03T18:15:55.759514+00:00",
+          "ended": "2026-12-03T18:16:31.335957+00:00",
+          "status": "failed",
+          "exit_code": 1,
+          "streams": {
+            "01.stdout": {
+              "bytes": 2408,
+              "sha256": "9e385e3de3baec8ee2e90ab542dfd797bea0d03b6d95b777e961d8a93ec5c75e"
+            },
+            "01.stderr": {
+              "bytes": 4197,
+              "sha256": "5cf2618b55e5d770fe40017c77437b77382f4bd8127d77f4b508e4abbff4f5b0"
+            }
+          },
+          "canonical_ordinal": 14
+        }
+      ],
+      "unreached_in_this_attempt": [
+        [
+          "bash",
+          "tests/convergence-mode-contract.test.sh"
+        ],
+        [
+          "bash",
+          "tests/andon-escalation-judgment.test.sh"
+        ],
+        [
+          "bash",
+          "tests/background-chain-contract.test.sh"
+        ],
+        [
+          "bash",
+          "tests/evidence-anchoring.test.sh"
+        ],
+        [
+          "bash",
+          "tests/verification-window-contract.test.sh"
+        ],
+        [
+          "bash",
+          "tests/observation-bound-mutation-integrity.test.sh"
+        ],
+        [
+          "bash",
+          "tests/respec-impact-set-contract.test.sh"
+        ],
+        [
+          "bash",
+          "tests/marker-order.test.sh"
+        ],
+        [
+          "bash",
+          "tests/planner-stages.test.sh"
+        ]
+      ],
+      "result_sha256": "2c8063480f404e2dcc58749c8b1187ffec2f930a0bb46e55cec6190bb832bc44",
+      "source_window_receipt_sha256": "51954913a3678f0226c08de38c63aee099f8227037dedc0b226a5730fd809227",
+      "source_window_valid": true,
+      "source_window_scope": "Declared file/symlink populations and Git HEAD/tree/index/status under operator freeze; no atomic writer-exclusion or empty-untracked-directory claim."
+    },
+    {
+      "name": "o5-wrappers15-23",
+      "subject": "e830c789e9bb90388674da5be7b43555f00f2b4d",
+      "tree": "d08a09e76ff340429a750256af039af760f3f975",
+      "selected_ordinals": [
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "started": "2026-12-03T18:18:20.008276+00:00",
+      "ended": "2026-12-03T18:19:29.908310+00:00",
+      "status": "failed",
+      "commands": [
+        {
+          "number": 1,
+          "argv": [
+            "bash",
+            "tests/convergence-mode-contract.test.sh"
+          ],
+          "started": "2026-12-03T18:18:20.028054+00:00",
+          "ended": "2026-12-03T18:18:20.149130+00:00",
+          "status": "succeeded",
+          "exit_code": 0,
+          "streams": {
+            "01.stdout": {
+              "bytes": 230,
+              "sha256": "62173b4ae34603cb05499d2189591784978288e00f21ca2b3d996ee1b0fc45f6"
+            },
+            "01.stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "canonical_ordinal": 15
+        },
+        {
+          "number": 2,
+          "argv": [
+            "bash",
+            "tests/andon-escalation-judgment.test.sh"
+          ],
+          "started": "2026-12-03T18:18:20.166041+00:00",
+          "ended": "2026-12-03T18:18:20.197109+00:00",
+          "status": "succeeded",
+          "exit_code": 0,
+          "streams": {
+            "02.stdout": {
+              "bytes": 61,
+              "sha256": "6f0c4aecc33ebf8018aa52ac12c77124826397ec9ed5c44b813904ab559d857e"
+            },
+            "02.stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "canonical_ordinal": 16
+        },
+        {
+          "number": 3,
+          "argv": [
+            "bash",
+            "tests/background-chain-contract.test.sh"
+          ],
+          "started": "2026-12-03T18:18:20.212225+00:00",
+          "ended": "2026-12-03T18:18:20.315684+00:00",
+          "status": "succeeded",
+          "exit_code": 0,
+          "streams": {
+            "03.stdout": {
+              "bytes": 102,
+              "sha256": "118d79c853b3dc81d5f6d48872655c138bfb3ea44c0b96f713177fb15566bc67"
+            },
+            "03.stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "canonical_ordinal": 17
+        },
+        {
+          "number": 4,
+          "argv": [
+            "bash",
+            "tests/evidence-anchoring.test.sh"
+          ],
+          "started": "2026-12-03T18:18:20.327807+00:00",
+          "ended": "2026-12-03T18:18:22.167316+00:00",
+          "status": "succeeded",
+          "exit_code": 0,
+          "streams": {
+            "04.stdout": {
+              "bytes": 23,
+              "sha256": "e82862542e825b6fd014247b627d9d63a92c7ce85653ed0f5b701f2a2530815c"
+            },
+            "04.stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "canonical_ordinal": 18
+        },
+        {
+          "number": 5,
+          "argv": [
+            "bash",
+            "tests/verification-window-contract.test.sh"
+          ],
+          "started": "2026-12-03T18:18:22.181555+00:00",
+          "ended": "2026-12-03T18:18:33.020428+00:00",
+          "status": "succeeded",
+          "exit_code": 0,
+          "streams": {
+            "05.stdout": {
+              "bytes": 46,
+              "sha256": "215cee3c2a7e1b051f54e94f74d1ab7d35b9840d4a7d14168f1a0f6388f7ed4e"
+            },
+            "05.stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "canonical_ordinal": 19
+        },
+        {
+          "number": 6,
+          "argv": [
+            "bash",
+            "tests/observation-bound-mutation-integrity.test.sh"
+          ],
+          "started": "2026-12-03T18:18:33.035045+00:00",
+          "ended": "2026-12-03T18:19:29.908007+00:00",
+          "status": "failed",
+          "exit_code": 1,
+          "streams": {
+            "06.stdout": {
+              "bytes": 425,
+              "sha256": "a70a5a761f69d3b1328ff5c6928b110dab7fd1631f2de575056368e03df41a94"
+            },
+            "06.stderr": {
+              "bytes": 8493,
+              "sha256": "7e00337a09fc7b745622023f182a1f0a2a7e2ab1ebc089afb7f1e1c9e2f1a56e"
+            }
+          },
+          "canonical_ordinal": 20
+        }
+      ],
+      "unreached_in_this_attempt": [
+        [
+          "bash",
+          "tests/respec-impact-set-contract.test.sh"
+        ],
+        [
+          "bash",
+          "tests/marker-order.test.sh"
+        ],
+        [
+          "bash",
+          "tests/planner-stages.test.sh"
+        ]
+      ],
+      "result_sha256": "bd25bedf8fd90b835b3df606ae71b8501de73c64283b3ab485e3d060a25e9640",
+      "source_window_receipt_sha256": "d5a43473eb7bc0d09dfbedb91ee4de5e5a4ce2d121c3964834849e3015c35e6f",
+      "source_window_valid": true,
+      "source_window_scope": "Declared file/symlink populations and Git HEAD/tree/index/status under operator freeze; no atomic writer-exclusion or empty-untracked-directory claim."
+    },
+    {
+      "name": "o5-remaining-independent-01",
+      "subject": "e830c789e9bb90388674da5be7b43555f00f2b4d",
+      "tree": "d08a09e76ff340429a750256af039af760f3f975",
+      "selected_ordinals": [
+        21,
+        22,
+        23,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91
+      ],
+      "started": "2026-12-03T18:25:14.652179+00:00",
+      "ended": "2026-12-03T18:25:34.225681+00:00",
+      "status": "failed",
+      "commands": [
+        {
+          "number": 1,
+          "argv": [
+            "bash",
+            "tests/respec-impact-set-contract.test.sh"
+          ],
+          "started": "2026-12-03T18:25:14.671570+00:00",
+          "ended": "2026-12-03T18:25:15.406485+00:00",
+          "status": "succeeded",
+          "exit_code": 0,
+          "streams": {
+            "01.stdout": {
+              "bytes": 44,
+              "sha256": "0e180e0eb06ea2d4a54e03ac3fae632d8344032d3c215bbbc4cf01b62dfc87b4"
+            },
+            "01.stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "canonical_ordinal": 21
+        },
+        {
+          "number": 2,
+          "argv": [
+            "bash",
+            "tests/marker-order.test.sh"
+          ],
+          "started": "2026-12-03T18:25:15.422166+00:00",
+          "ended": "2026-12-03T18:25:15.854777+00:00",
+          "status": "succeeded",
+          "exit_code": 0,
+          "streams": {
+            "02.stdout": {
+              "bytes": 114,
+              "sha256": "f7034031ba627f80a67e2d29dd5b87bff4d1a761466735406bb5cddd0619a5fe"
+            },
+            "02.stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "canonical_ordinal": 22
+        },
+        {
+          "number": 3,
+          "argv": [
+            "bash",
+            "tests/planner-stages.test.sh"
+          ],
+          "started": "2026-12-03T18:25:15.870212+00:00",
+          "ended": "2026-12-03T18:25:16.323795+00:00",
+          "status": "succeeded",
+          "exit_code": 0,
+          "streams": {
+            "03.stdout": {
+              "bytes": 49,
+              "sha256": "fcc527983c9a9f8701b18ca4e76c4b1d00244ae0a33dbf87aa060f756ca3c364"
+            },
+            "03.stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "canonical_ordinal": 23
+        },
+        {
+          "number": 4,
+          "argv": [
+            "bash",
+            "tests/install-copy-smoke.test.sh"
+          ],
+          "started": "2026-12-03T18:25:16.337572+00:00",
+          "ended": "2026-12-03T18:25:16.545433+00:00",
+          "status": "succeeded",
+          "exit_code": 0,
+          "streams": {
+            "04.stdout": {
+              "bytes": 47,
+              "sha256": "36ec0871f65e0720ea49bb4dd7ef217aea6984726c3e46d656b372f32d652058"
+            },
+            "04.stderr": {
+              "bytes": 522,
+              "sha256": "aaa556d65774a5669f4ceca1513ec218cd7e88b598331351e014521b0fb84c23"
+            }
+          },
+          "canonical_ordinal": 30
+        },
+        {
+          "number": 5,
+          "argv": [
+            "bash",
+            "tests/routing.test.sh"
+          ],
+          "started": "2026-12-03T18:25:16.560567+00:00",
+          "ended": "2026-12-03T18:25:16.924780+00:00",
+          "status": "succeeded",
+          "exit_code": 0,
+          "streams": {
+            "05.stdout": {
+              "bytes": 35,
+              "sha256": "c9538bc91d80562e4d88569ecbd6f682278a2f7268493ed4aa3fa7c7dadb8aa8"
+            },
+            "05.stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "canonical_ordinal": 31
+        },
+        {
+          "number": 6,
+          "argv": [
+            "bash",
+            "tests/repo-state.test.sh"
+          ],
+          "started": "2026-12-03T18:25:16.943003+00:00",
+          "ended": "2026-12-03T18:25:17.253886+00:00",
+          "status": "succeeded",
+          "exit_code": 0,
+          "streams": {
+            "06.stdout": {
+              "bytes": 20,
+              "sha256": "77496276f0f21b2d2d1b67dca4d8b2adb0508933fce2d834dc98798ba6f91b3e"
+            },
+            "06.stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "canonical_ordinal": 32
+        },
+        {
+          "number": 7,
+          "argv": [
+            "bash",
+            "tests/commit-message-contract.test.sh"
+          ],
+          "started": "2026-12-03T18:25:17.269434+00:00",
+          "ended": "2026-12-03T18:25:17.999588+00:00",
+          "status": "succeeded",
+          "exit_code": 0,
+          "streams": {
+            "07.stdout": {
+              "bytes": 42,
+              "sha256": "a4674c88ed56df35e3744392d6fb8ed18825483b9af227a465d9b16280a2b097"
+            },
+            "07.stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "canonical_ordinal": 33
+        },
+        {
+          "number": 8,
+          "argv": [
+            "bash",
+            "tests/audit-spec.test.sh"
+          ],
+          "started": "2026-12-03T18:25:18.013570+00:00",
+          "ended": "2026-12-03T18:25:18.115965+00:00",
+          "status": "succeeded",
+          "exit_code": 0,
+          "streams": {
+            "08.stdout": {
+              "bytes": 79,
+              "sha256": "318e8562c9bd9cade6926bca4ea8a24cfc09ef1c3bffe5059c651d10cc189c4b"
+            },
+            "08.stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "canonical_ordinal": 34
+        },
+        {
+          "number": 9,
+          "argv": [
+            "bash",
+            "tests/audit-retention.test.sh"
+          ],
+          "started": "2026-12-03T18:25:18.130085+00:00",
+          "ended": "2026-12-03T18:25:29.124633+00:00",
+          "status": "succeeded",
+          "exit_code": 0,
+          "streams": {
+            "09.stdout": {
+              "bytes": 51,
+              "sha256": "a86382dee7558c2a1775f6a29e15eb03c42a0c41453ec67e075fb34933cc4d1a"
+            },
+            "09.stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "canonical_ordinal": 35
+        },
+        {
+          "number": 10,
+          "argv": [
+            "bash",
+            "tests/agents-bootstrap-budget.test.sh"
+          ],
+          "started": "2026-12-03T18:25:29.150511+00:00",
+          "ended": "2026-12-03T18:25:29.308828+00:00",
+          "status": "succeeded",
+          "exit_code": 0,
+          "streams": {
+            "10.stdout": {
+              "bytes": 92,
+              "sha256": "6a8fc15bce935b51495e245e14478d7e8ba31e2bb7c0969d532a75be89336cbd"
+            },
+            "10.stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "canonical_ordinal": 36
+        },
+        {
+          "number": 11,
+          "argv": [
+            "bash",
+            "tests/added-lines-clean.test.sh"
+          ],
+          "started": "2026-12-03T18:25:29.324058+00:00",
+          "ended": "2026-12-03T18:25:29.550560+00:00",
+          "status": "succeeded",
+          "exit_code": 0,
+          "streams": {
+            "11.stdout": {
+              "bytes": 111,
+              "sha256": "0356ed5f46151500b8e0afebaacee4eef9998af203c34ed6d38444afaade6d8c"
+            },
+            "11.stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "canonical_ordinal": 37
+        },
+        {
+          "number": 12,
+          "argv": [
+            "bash",
+            "tests/claim-run.test.sh"
+          ],
+          "started": "2026-12-03T18:25:29.565306+00:00",
+          "ended": "2026-12-03T18:25:30.173452+00:00",
+          "status": "succeeded",
+          "exit_code": 0,
+          "streams": {
+            "12.stdout": {
+              "bytes": 19,
+              "sha256": "cd3ce625fa4e55b81518d8332233f701238d237145f8452aeb70821c4d35219f"
+            },
+            "12.stderr": {
+              "bytes": 104,
+              "sha256": "ca72498874a8a35ef0dd0f132026a374c0fa63be1e6e801cd253aa6cc7fab8ba"
+            }
+          },
+          "canonical_ordinal": 38
+        },
+        {
+          "number": 13,
+          "argv": [
+            "bash",
+            "tests/continuity.test.sh"
+          ],
+          "started": "2026-12-03T18:25:30.190912+00:00",
+          "ended": "2026-12-03T18:25:30.249894+00:00",
+          "status": "succeeded",
+          "exit_code": 0,
+          "streams": {
+            "13.stdout": {
+              "bytes": 28,
+              "sha256": "b5ecf2f8d66d9c41abe7fde09934b197b03add36afe4ec7a09b39a4f21196485"
+            },
+            "13.stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "canonical_ordinal": 39
+        },
+        {
+          "number": 14,
+          "argv": [
+            "bash",
+            "tests/canonical-state-rotation.test.sh"
+          ],
+          "started": "2026-12-03T18:25:30.264687+00:00",
+          "ended": "2026-12-03T18:25:34.225178+00:00",
+          "status": "failed",
+          "exit_code": 1,
+          "streams": {
+            "14.stdout": {
+              "bytes": 84,
+              "sha256": "e5c5b29c89ec874cc7be6479a57b1a28c78e3482a7d021ed4c78daaedef94dd7"
+            },
+            "14.stderr": {
+              "bytes": 42209,
+              "sha256": "15ccfa65832b011cbca09a12c8937a330a4b5190a3467a9edf8f9a341ef33c1e"
+            }
+          },
+          "canonical_ordinal": 40
+        }
+      ],
+      "unreached_in_this_attempt": [
+        [
+          "bash",
+          "tests/composite-source.test.sh"
+        ],
+        [
+          "bash",
+          "tests/phase-validation.test.sh"
+        ],
+        [
+          "bash",
+          "tests/acceptance-instrument-discipline.test.sh"
+        ],
+        [
+          "bash",
+          "tests/lossless-evidence-capture.test.sh"
+        ],
+        [
+          "bash",
+          "tests/sidecars.test.sh"
+        ],
+        [
+          "bash",
+          "tests/capability-ledger.test.sh"
+        ],
+        [
+          "bash",
+          "tests/audit-object-routing.test.sh"
+        ],
+        [
+          "bash",
+          "tests/audit-object-plan-lifecycle.test.sh"
+        ],
+        [
+          "bash",
+          "tests/issues-deferred-gate.test.sh"
+        ],
+        [
+          "bash",
+          "tests/audit-object-routing-contract.test.sh"
+        ],
+        [
+          "bash",
+          "tests/native-integration.test.sh"
+        ],
+        [
+          "bash",
+          "tests/package-shape-claims.test.sh"
+        ],
+        [
+          "bash",
+          "tests/package-contract.test.sh"
+        ],
+        [
+          "bash",
+          "tests/internal-skill-topology.test.sh"
+        ],
+        [
+          "bash",
+          "tests/internal-skill-routing.test.sh"
+        ],
+        [
+          "bash",
+          "tests/terminology-integration.test.sh"
+        ],
+        [
+          "bash",
+          "tests/read-only-plans-lane.test.sh"
+        ],
+        [
+          "bash",
+          "tests/source-evidence-pack-runnable.test.sh"
+        ],
+        [
+          "bash",
+          "tests/dogfood-bootstrap-contract.test.sh"
+        ],
+        [
+          "bash",
+          "tests/safeguard-restoration.test.sh"
+        ],
+        [
+          "bash",
+          "tests/plan-quality-contract.test.sh"
+        ],
+        [
+          "bash",
+          "tests/installed-payload-self-contained.test.sh"
+        ],
+        [
+          "bash",
+          "tests/skill-layout-contract.test.sh"
+        ],
+        [
+          "bash",
+          "tests/e2e-mini-audit-loop.test.sh"
+        ],
+        [
+          "bash",
+          "tests/skill-bootstrap-budget.test.sh"
+        ],
+        [
+          "bash",
+          "tests/source-evidence-pack.test.sh"
+        ],
+        [
+          "bash",
+          "tests/action-selection-contract.test.sh"
+        ],
+        [
+          "bash",
+          "tests/distributed-runtime-contract.test.sh"
+        ],
+        [
+          "bash",
+          "tests/fanout-coverage-contract.test.sh"
+        ],
+        [
+          "bash",
+          "tests/work-graph-compiler.test.sh"
+        ],
+        [
+          "bash",
+          "tests/native-work-graph.test.sh"
+        ],
+        [
+          "bash",
+          "tests/work-graph-verifier.test.sh"
+        ],
+        [
+          "bash",
+          "tests/cold-review-contract.test.sh"
+        ],
+        [
+          "bash",
+          "tests/claim-boundary-proof-levels.test.sh"
+        ],
+        [
+          "bash",
+          "tests/no-terminal-cap.test.sh"
+        ],
+        [
+          "bash",
+          "tests/eval-harness.test.sh"
+        ],
+        [
+          "bash",
+          "tests/helper-reachability.test.sh"
+        ],
+        [
+          "bash",
+          "tests/issue-ready-work-orders.test.sh"
+        ],
+        [
+          "bash",
+          "tests/summarize-repo.test.sh"
+        ],
+        [
+          "bash",
+          "tests/shipped-scripts-smoke.test.sh"
+        ],
+        [
+          "bash",
+          "tests/run-root-validation.test.sh"
+        ],
+        [
+          "bash",
+          "tests/custody-append.test.sh"
+        ],
+        [
+          "bash",
+          "tests/docs-portal.test.sh"
+        ],
+        [
+          "bash",
+          "tests/genealogy-corpus.test.sh"
+        ],
+        [
+          "bash",
+          "tests/r0044-reconstruction.test.sh"
+        ],
+        [
+          "bash",
+          "tests/r0043-reconstruction.test.sh"
+        ],
+        [
+          "bash",
+          "tests/operational-evidence-contract.test.sh"
+        ],
+        [
+          "bash",
+          "tests/operational-evidence-portable.test.sh"
+        ],
+        [
+          "bash",
+          "tests/validation-registry.test.sh"
+        ]
+      ],
+      "result_sha256": "b761ab214e4ac2dbe8ee41e7e2a70710275430fc8d7d3847ff20b1b9422ddc2b",
+      "source_window_receipt_sha256": "f5c25aedbc42c48b20d52ef0e7e044f188a1d019bf0c4b5f2941103267deccfd",
+      "source_window_valid": true,
+      "source_window_scope": "Declared file/symlink populations and Git HEAD/tree/index/status under operator freeze; no atomic writer-exclusion or empty-untracked-directory claim."
+    },
+    {
+      "name": "o5-remaining-independent-02",
+      "subject": "e830c789e9bb90388674da5be7b43555f00f2b4d",
+      "tree": "d08a09e76ff340429a750256af039af760f3f975",
+      "selected_ordinals": [
+        41,
+        42,
+        43,
+        44,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91
+      ],
+      "started": "2026-12-03T18:29:31.120512+00:00",
+      "ended": "2026-12-03T18:29:44.993219+00:00",
+      "status": "failed",
+      "commands": [
+        {
+          "number": 1,
+          "argv": [
+            "bash",
+            "tests/composite-source.test.sh"
+          ],
+          "started": "2026-12-03T18:29:31.133347+00:00",
+          "ended": "2026-12-03T18:29:44.992499+00:00",
+          "status": "failed",
+          "exit_code": 1,
+          "streams": {
+            "01.stdout": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "01.stderr": {
+              "bytes": 31466,
+              "sha256": "4b07efab779bb96bf20196283e8b9dd8e12284786466fff3eff98d5e28cd32b9"
+            }
+          },
+          "canonical_ordinal": 41
+        }
+      ],
+      "unreached_in_this_attempt": [
+        [
+          "bash",
+          "tests/phase-validation.test.sh"
+        ],
+        [
+          "bash",
+          "tests/acceptance-instrument-discipline.test.sh"
+        ],
+        [
+          "bash",
+          "tests/lossless-evidence-capture.test.sh"
+        ],
+        [
+          "bash",
+          "tests/sidecars.test.sh"
+        ],
+        [
+          "bash",
+          "tests/capability-ledger.test.sh"
+        ],
+        [
+          "bash",
+          "tests/audit-object-routing.test.sh"
+        ],
+        [
+          "bash",
+          "tests/audit-object-plan-lifecycle.test.sh"
+        ],
+        [
+          "bash",
+          "tests/issues-deferred-gate.test.sh"
+        ],
+        [
+          "bash",
+          "tests/audit-object-routing-contract.test.sh"
+        ],
+        [
+          "bash",
+          "tests/native-integration.test.sh"
+        ],
+        [
+          "bash",
+          "tests/package-shape-claims.test.sh"
+        ],
+        [
+          "bash",
+          "tests/package-contract.test.sh"
+        ],
+        [
+          "bash",
+          "tests/internal-skill-topology.test.sh"
+        ],
+        [
+          "bash",
+          "tests/internal-skill-routing.test.sh"
+        ],
+        [
+          "bash",
+          "tests/terminology-integration.test.sh"
+        ],
+        [
+          "bash",
+          "tests/read-only-plans-lane.test.sh"
+        ],
+        [
+          "bash",
+          "tests/source-evidence-pack-runnable.test.sh"
+        ],
+        [
+          "bash",
+          "tests/dogfood-bootstrap-contract.test.sh"
+        ],
+        [
+          "bash",
+          "tests/safeguard-restoration.test.sh"
+        ],
+        [
+          "bash",
+          "tests/plan-quality-contract.test.sh"
+        ],
+        [
+          "bash",
+          "tests/installed-payload-self-contained.test.sh"
+        ],
+        [
+          "bash",
+          "tests/skill-layout-contract.test.sh"
+        ],
+        [
+          "bash",
+          "tests/e2e-mini-audit-loop.test.sh"
+        ],
+        [
+          "bash",
+          "tests/skill-bootstrap-budget.test.sh"
+        ],
+        [
+          "bash",
+          "tests/source-evidence-pack.test.sh"
+        ],
+        [
+          "bash",
+          "tests/action-selection-contract.test.sh"
+        ],
+        [
+          "bash",
+          "tests/distributed-runtime-contract.test.sh"
+        ],
+        [
+          "bash",
+          "tests/fanout-coverage-contract.test.sh"
+        ],
+        [
+          "bash",
+          "tests/work-graph-compiler.test.sh"
+        ],
+        [
+          "bash",
+          "tests/native-work-graph.test.sh"
+        ],
+        [
+          "bash",
+          "tests/work-graph-verifier.test.sh"
+        ],
+        [
+          "bash",
+          "tests/cold-review-contract.test.sh"
+        ],
+        [
+          "bash",
+          "tests/claim-boundary-proof-levels.test.sh"
+        ],
+        [
+          "bash",
+          "tests/no-terminal-cap.test.sh"
+        ],
+        [
+          "bash",
+          "tests/eval-harness.test.sh"
+        ],
+        [
+          "bash",
+          "tests/helper-reachability.test.sh"
+        ],
+        [
+          "bash",
+          "tests/issue-ready-work-orders.test.sh"
+        ],
+        [
+          "bash",
+          "tests/summarize-repo.test.sh"
+        ],
+        [
+          "bash",
+          "tests/shipped-scripts-smoke.test.sh"
+        ],
+        [
+          "bash",
+          "tests/run-root-validation.test.sh"
+        ],
+        [
+          "bash",
+          "tests/custody-append.test.sh"
+        ],
+        [
+          "bash",
+          "tests/docs-portal.test.sh"
+        ],
+        [
+          "bash",
+          "tests/genealogy-corpus.test.sh"
+        ],
+        [
+          "bash",
+          "tests/r0044-reconstruction.test.sh"
+        ],
+        [
+          "bash",
+          "tests/r0043-reconstruction.test.sh"
+        ],
+        [
+          "bash",
+          "tests/operational-evidence-contract.test.sh"
+        ],
+        [
+          "bash",
+          "tests/operational-evidence-portable.test.sh"
+        ],
+        [
+          "bash",
+          "tests/validation-registry.test.sh"
+        ]
+      ],
+      "result_sha256": "05e52c369faf0c9b1bbb847ce0aff57c26f5859eab80d00c0c9dfbe919219154",
+      "source_window_receipt_sha256": "ebdcdbf3b43553dd6e57ecaabc8f71fa5f90ed9211277013783efd2aeab463c5",
+      "source_window_valid": true,
+      "source_window_scope": "Declared file/symlink populations and Git HEAD/tree/index/status under operator freeze; no atomic writer-exclusion or empty-untracked-directory claim."
+    }
+  ],
+  "totals": {
+    "commands_completed_successfully": 18,
+    "commands_failed": 4
+  },
+  "whole_candidate_qualified": false,
+  "native_admitted": false,
+  "protected_integration": false,
+  "family_acceptances": [],
+  "family_closures": [],
+  "documentary_repair_verification": "The subsequent 41-field correction has no changed-subject wrapper result in this checkpoint; these retained observations all precede that correction."
+}
