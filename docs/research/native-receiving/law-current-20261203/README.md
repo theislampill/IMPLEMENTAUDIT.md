@@ -1,6 +1,6 @@
 # Current LAW receiving — 3 December 2026
 
-Read [CURRENT-RECEIVING.md](CURRENT-RECEIVING.md) for the current source-level result and remaining qualification/integration gates, and [INDEPENDENT-RECEIVING.md](INDEPENDENT-RECEIVING.md) for the separate non-author assessment. The product objective is the actual holarchic plugin: its applicable decisions must reach adequate instructions and mechanisms informed by the current qualified catalogue. All three LAW orders remain open.
+Start with [CONTINUATION-CHECKPOINT-02.md](CONTINUATION-CHECKPOINT-02.md) and [QUALIFICATION-CHECKPOINT-02.json](QUALIFICATION-CHECKPOINT-02.json) for the preserved 3 December continuation and qualification checkpoint; their observations retain their own subjects and cutoff. Read [CURRENT-RECEIVING.md](CURRENT-RECEIVING.md) for the earlier source-level result and [INDEPENDENT-RECEIVING.md](INDEPENDENT-RECEIVING.md) for its separate non-author assessment. The product objective is the actual holarchic plugin: its applicable decisions must reach adequate instructions and mechanisms informed by the current qualified catalogue. All three LAW orders remain open.
 
 **Package gate: pending rebase onto main after PR #258 merges (revision 6).** The owner-approved 655,360-byte cap and 2,000-byte reserve are verified on the protected closure branch. The failed build under the previous budget is retained. Packaged text is preserved; there is no capacity-reduction task. Actual rebase, rebuild and current qualification follow the protected merge before integration and separate acceptance.
 

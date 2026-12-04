@@ -1,5 +1,7 @@
 # Current LAW receiving — 3 December 2026
 
+**Forward navigation — 3 December 2026 (EST).** The later dated [continuation checkpoint 02](CONTINUATION-CHECKPOINT-02.md) and [qualification record](QUALIFICATION-CHECKPOINT-02.json) carry the preserved continuation and additional observations at their own subjects and cutoff. The original source receiving below remains unchanged, including its earlier failures, pending descriptions and evidence limits. These navigation and draft-explanation additions supply no new execution result, installed behaviour, integration, acceptance or closure. The package gate remains **pending rebase onto main after PR #258 merges (revision 6)**.
+
 **Current scope: PL2 authoritative runtime instructions, with separately identified PL4 structural checks and PL5 constructed/fixture evidence.** This report supports the existing R-0025/#314, R-0026/#294 and R-0027/#295 undertaking. It does not establish observed model compliance, installed activation, operational effectiveness or fresh-executor performance. All three orders remain OPEN for their separate due integration, receiving and accepting decisions.
 
 ## Subject and purpose

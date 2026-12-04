@@ -23,8 +23,8 @@
       "sha256": "72038680e2c156ce88dd2c779fb27d922d03132043da5ae8c7af453f1082c50b"
     },
     "CURRENT-RECEIVING.md": {
-      "bytes": 27423,
-      "sha256": "8403aba955501b3acd6d3f3fc984f099c0fc7adf26db2d8596092df9393fc330"
+      "bytes": 28062,
+      "sha256": "d5dcb5cd48de92aaa004a6ed3c1ad3fd481f07c2effc46af80fcf881bca2dca8"
     },
     "INDEPENDENT-RECEIVING-RECEIPT.json": {
       "bytes": 3261,
@@ -51,8 +51,8 @@
       "sha256": "f11f5b76854e34c7559440e20ae618103a783125b43d1857388e6d5982e52560"
     },
     "README.md": {
-      "bytes": 5631,
-      "sha256": "0467802cc624f8343a0b85da81f7325280eb66085acb09e85d41b653fce42bf0"
+      "bytes": 5860,
+      "sha256": "6adf1e5d950a73dd16ce7b80f44d97b40ea50ef185563b421930a02e2aa18146"
     },
     "RECOVERY-WITNESS.md": {
       "bytes": 1313,
@@ -324,5 +324,50 @@
   "historical_public_source_boundaries": {
     "applies_through_published_commit": "1311c2b29a959fa4f7560a962dc095ff9f2a379c",
     "text": "Only this repository evidence directory changes after b82. No packaged text, fixture, checker, budget or workflow changes. Remote commit metadata may differ while the prepared tree must match exactly."
+  },
+  "public_projection_source_placement_reconstruction": {
+    "date": "2026-12-03",
+    "state": "Draft source-placement preparation; no final composed public receiving or deployment claim.",
+    "input_subject": {
+      "commit": "11ef0a8689de3c9747fe7f0a476f07a415461474",
+      "tree": "da058a172aa20bd6b90b37a6b9853ae8727fc48a",
+      "parent": "1311c2b29a959fa4f7560a962dc095ff9f2a379c",
+      "relationship": "Recovered local checkpoint 02 publication object; no remote publication observation follows from its local identity."
+    },
+    "input_manifest_sha256": "b72b1e0251284793f72ca2340525e31ab803c6280547927e46003ea5c835a19c",
+    "operation": "Change only the leading evidence README navigation paragraph, add a dated forward notice below the CURRENT-RECEIVING title, and refresh these two public_files entries. Co-place the draft explanation in the existing root README and planning page. Preserve all earlier manifest values and historical evidence.",
+    "evidence_document_relations": [
+      {
+        "path": "docs/research/native-receiving/law-current-20261203/README.md",
+        "input": {
+          "bytes": 5631,
+          "sha256": "0467802cc624f8343a0b85da81f7325280eb66085acb09e85d41b653fce42bf0"
+        },
+        "output": {
+          "bytes": 5860,
+          "sha256": "6adf1e5d950a73dd16ce7b80f44d97b40ea50ef185563b421930a02e2aa18146"
+        },
+        "preservation": "Replace only the leading navigation paragraph; the complete remaining file, including the preserved initial authoring view, is byte-identical."
+      },
+      {
+        "path": "docs/research/native-receiving/law-current-20261203/CURRENT-RECEIVING.md",
+        "input": {
+          "bytes": 27423,
+          "sha256": "8403aba955501b3acd6d3f3fc984f099c0fc7adf26db2d8596092df9393fc330"
+        },
+        "output": {
+          "bytes": 28062,
+          "sha256": "d5dcb5cd48de92aaa004a6ed3c1ad3fd481f07c2effc46af80fcf881bca2dca8"
+        },
+        "preservation": "Remove only the dated forward notice to restore every byte of the original receiving report."
+      }
+    ],
+    "co_placed_source_paths": [
+      "README.md",
+      "docs/portal/pages/planning-and-phases.html"
+    ],
+    "historical_boundary_relationship": "The unchanged public_source_boundaries and historical_public_source_boundaries fields retain their checkpoint 02 and earlier subjects. This later five-path documentation placement additionally changes the two existing public explanation owners; it changes no runtime, fixture, checker, budget, bootstrap, workflow, generator, portal navigation or site configuration.",
+    "scope_limit": "Prior scientific/source judgments and qualification observations retain their original subjects. This source placement supplies no whole-candidate qualification, installed observation, deployed-route correctness, final public acceptance, family acceptance or closure. Final public receiving follows the actual composition and the entitled publication actor's actual effect.",
+    "time_zone": "America/New_York"
   }
 }
