@@ -1,0 +1,2 @@
+check-agents-bootstrap-budget: ok (306 lines, 15140 bytes)
+agents-bootstrap-budget.test: ok

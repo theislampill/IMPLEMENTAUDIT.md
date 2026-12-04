@@ -1,0 +1,17 @@
+{
+  "purpose": "Preserve exact source evidence while keeping the readable documentation whitespace-clean; source and original raw evidence unchanged",
+  "originals": [
+    {
+      "origin_name": "SOURCE.patch",
+      "original_bytes": 5507,
+      "original_sha256": "705e25d97095b7c4e643afcc1723dcb9095ae2c05b052a04d2e3bf5fde8fd6c9",
+      "exact_original": "SOURCE.patch.gz"
+    },
+    {
+      "origin_name": "WRITE-RECEIPT.md",
+      "original_bytes": 8768,
+      "original_sha256": "f3ce63146f62a8fd843369f2463ec1387feda2639d4d2ba117d179e606675cd8",
+      "exact_original": "WRITE-RECEIPT.md.gz"
+    }
+  ]
+}

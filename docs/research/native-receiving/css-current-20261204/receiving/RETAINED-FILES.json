@@ -1,0 +1,837 @@
+{
+  "schema": "css-receiving-retained-files/1",
+  "encoding": "Large machine-only JSON/CSV payloads use deterministic gzip with mtime=0. Decompression yields exact original bytes.",
+  "files": [
+    {
+      "origin": "cognitive-final/cognitive-receiving-report.md",
+      "origin_bytes": 23867,
+      "origin_sha256": "73c9800610b0de6c2fd47a99fcdc9bd88454a5cf90a272826afce56ce4f660cf",
+      "retained_path": "reports/cognitive.md.gz",
+      "retained_bytes": 9875,
+      "retained_sha256": "97951789bc3519e0f197da5db8df33a5c9ad908a4a7e7f5fbaef0e2e863d6187",
+      "encoding": "gzip; mtime=0; exact original bytes after decompression",
+      "role": "receiving evidence; original reader credit and limits unchanged",
+      "portable_rendering": "reports/cognitive.md",
+      "documentary_rendering": {
+        "path": "reports/cognitive.md",
+        "bytes": 24428,
+        "sha256": "f0c46d455e37048f2fc98f64f93b48a337512eaed5d813fa575210a3cc5f57df",
+        "projection_receipt": "DOCUMENTARY-PROJECTION.json",
+        "input_commit": "d6e596142bd93f03162d1961e2e50f6cb8f38fe3",
+        "input_rendering_sha256": "73c9800610b0de6c2fd47a99fcdc9bd88454a5cf90a272826afce56ce4f660cf"
+      }
+    },
+    {
+      "origin": "statistical-final/statistical-receiving-report.md",
+      "origin_bytes": 30017,
+      "origin_sha256": "210c6c6e42eb96b23602f246104e1b0d4d2209bb41377c87dda2fdf5cdc6c0bd",
+      "retained_path": "reports/statistical.md.gz",
+      "retained_bytes": 12251,
+      "retained_sha256": "80f99f796ff5dd30297fdce1972c0fa0fb3f79239bbcd7cb59809bbd5e7efca6",
+      "encoding": "gzip; mtime=0; exact original bytes after decompression",
+      "role": "receiving evidence; original reader credit and limits unchanged",
+      "portable_rendering": "reports/statistical.md",
+      "rendering_transformation": "Six total Markdown hard-break spaces replaced by blank lines across two reports; no substantive text changed.",
+      "documentary_rendering": {
+        "path": "reports/statistical.md",
+        "bytes": 30443,
+        "sha256": "c6c03c415d682630772b9286baff21468e2040e510066771cf58d45a082af46f",
+        "projection_receipt": "DOCUMENTARY-PROJECTION.json",
+        "input_commit": "d6e596142bd93f03162d1961e2e50f6cb8f38fe3",
+        "input_rendering_sha256": "3ec0808e01fd84d99bebc29802f9868d8ca829cdac96ccfb76b1844febd56b86"
+      }
+    },
+    {
+      "origin": "safety-final/SAFETY_RECEIVING_REPORT.md",
+      "origin_bytes": 11592,
+      "origin_sha256": "a320ff8314d98c81e06b537b910f2229a7ac2ac8f1225efd8074db1b4cdebe5f",
+      "retained_path": "reports/safety.md",
+      "retained_bytes": 11592,
+      "retained_sha256": "a320ff8314d98c81e06b537b910f2229a7ac2ac8f1225efd8074db1b4cdebe5f",
+      "encoding": "exact original bytes",
+      "role": "receiving evidence; original reader credit and limits unchanged"
+    },
+    {
+      "origin": "cognitive-work/common-qualification-receiving.md",
+      "origin_bytes": 17633,
+      "origin_sha256": "a144d7e185dfdc07ea6c1929c8321fb3121f03834425e3221adf7aa12e05bbfb",
+      "retained_path": "reports/common-qualification.md.gz",
+      "retained_bytes": 7192,
+      "retained_sha256": "5739a25764be5a0364fff842e40586e95659454849302b23c4fc2c677fa23f7c",
+      "encoding": "gzip; mtime=0; exact original bytes after decompression",
+      "role": "receiving evidence; original reader credit and limits unchanged",
+      "portable_rendering": "reports/common-qualification.md",
+      "documentary_rendering": {
+        "path": "reports/common-qualification.md",
+        "bytes": 18171,
+        "sha256": "42eb19824f24c201ba8b29265c2aff8fe31621c65823ea448e08ebf7a07f3864",
+        "projection_receipt": "DOCUMENTARY-PROJECTION.json",
+        "input_commit": "d6e596142bd93f03162d1961e2e50f6cb8f38fe3",
+        "input_rendering_sha256": "a144d7e185dfdc07ea6c1929c8321fb3121f03834425e3221adf7aa12e05bbfb"
+      }
+    },
+    {
+      "origin": "statistical-work/common-history-receiving.md",
+      "origin_bytes": 10348,
+      "origin_sha256": "936bf5f1dd2db1da77264869366598d44dbb94df9c3efedcdad8af3388b3898c",
+      "retained_path": "reports/common-history.md.gz",
+      "retained_bytes": 4697,
+      "retained_sha256": "a7623c3f82f2e3be6363ee5951787908cae7dd12518117d191e12591ef58f170",
+      "encoding": "gzip; mtime=0; exact original bytes after decompression",
+      "role": "receiving evidence; original reader credit and limits unchanged",
+      "portable_rendering": "reports/common-history.md",
+      "rendering_transformation": "Six total Markdown hard-break spaces replaced by blank lines across two reports; no substantive text changed.",
+      "documentary_rendering": {
+        "path": "reports/common-history.md",
+        "bytes": 10794,
+        "sha256": "c6d19ca59c42d542df4fd599a7a6fcf9de50a85a8b75d6ba4271f64a1b893b29",
+        "projection_receipt": "DOCUMENTARY-PROJECTION.json",
+        "input_commit": "d6e596142bd93f03162d1961e2e50f6cb8f38fe3",
+        "input_rendering_sha256": "4d562e7a9df7f975288150971830a19699c590ffb0673c771b8e065b11f9085e"
+      }
+    },
+    {
+      "origin": "safety-final/common-synthesis-receiving.md",
+      "origin_bytes": 18894,
+      "origin_sha256": "40670897052a35a2ffb92e1378da8fc1a961d1fb8bff1a4642793756de796222",
+      "retained_path": "reports/common-synthesis.md",
+      "retained_bytes": 18894,
+      "retained_sha256": "40670897052a35a2ffb92e1378da8fc1a961d1fb8bff1a4642793756de796222",
+      "encoding": "exact original bytes",
+      "role": "receiving evidence; original reader credit and limits unchanged"
+    },
+    {
+      "origin": "safety-final/architecture-receiving.md",
+      "origin_bytes": 11172,
+      "origin_sha256": "0d4fe44209fc1a2e9d852a622c42dbfb03d09aeb21d8e3c4f5ac9f66217491a4",
+      "retained_path": "reports/architecture.md",
+      "retained_bytes": 11172,
+      "retained_sha256": "0d4fe44209fc1a2e9d852a622c42dbfb03d09aeb21d8e3c4f5ac9f66217491a4",
+      "encoding": "exact original bytes",
+      "role": "receiving evidence; original reader credit and limits unchanged"
+    },
+    {
+      "origin": "cognitive-final/author-case-receiving-supplement.md",
+      "origin_bytes": 13988,
+      "origin_sha256": "9a1fbc17a7fe9138b15d5bf0e45a3ba2303551a191a9ae543514aba1dbd86130",
+      "retained_path": "reports/author-cases.md.gz",
+      "retained_bytes": 5875,
+      "retained_sha256": "5378e5909f2f1e60c22bf1966c4e8878d0e3575c6d97a431068fd8c37853aeb0",
+      "encoding": "gzip; mtime=0; exact original bytes after decompression",
+      "role": "receiving evidence; original reader credit and limits unchanged",
+      "portable_rendering": "reports/author-cases.md",
+      "documentary_rendering": {
+        "path": "reports/author-cases.md",
+        "bytes": 14566,
+        "sha256": "ff10cc22585e91d9d903af90b84b56d6e55866c327e90d6648a3d69ad285029e",
+        "projection_receipt": "DOCUMENTARY-PROJECTION.json",
+        "input_commit": "d6e596142bd93f03162d1961e2e50f6cb8f38fe3",
+        "input_rendering_sha256": "9a1fbc17a7fe9138b15d5bf0e45a3ba2303551a191a9ae543514aba1dbd86130"
+      }
+    },
+    {
+      "origin": "safety-final/native-owner-issues.md",
+      "origin_bytes": 8573,
+      "origin_sha256": "c8f74261f7e9d5248c735d3ad72ab85884c5caeda54f26f9240d8871f01e5e18",
+      "retained_path": "reports/native-owner-issues.md",
+      "retained_bytes": 8573,
+      "retained_sha256": "c8f74261f7e9d5248c735d3ad72ab85884c5caeda54f26f9240d8871f01e5e18",
+      "encoding": "exact original bytes",
+      "role": "receiving evidence; original reader credit and limits unchanged"
+    },
+    {
+      "origin": "cognitive-final/cognitive-property-dispositions.json",
+      "origin_bytes": 53001,
+      "origin_sha256": "0940359e206f5ae6cda876d34f1b36bade186ac043fd7736cd9f0f68c1d8839d",
+      "retained_path": "properties/cognitive.json",
+      "retained_bytes": 53001,
+      "retained_sha256": "0940359e206f5ae6cda876d34f1b36bade186ac043fd7736cd9f0f68c1d8839d",
+      "encoding": "exact original bytes",
+      "role": "receiving evidence; original reader credit and limits unchanged"
+    },
+    {
+      "origin": "statistical-final/property-dispositions.json",
+      "origin_bytes": 50555,
+      "origin_sha256": "d0e5ab473e093b469c2f00f5aba42ca9377906974b1fd3f72ef5f81af609c0f2",
+      "retained_path": "properties/statistical.json",
+      "retained_bytes": 50555,
+      "retained_sha256": "d0e5ab473e093b469c2f00f5aba42ca9377906974b1fd3f72ef5f81af609c0f2",
+      "encoding": "exact original bytes",
+      "role": "receiving evidence; original reader credit and limits unchanged"
+    },
+    {
+      "origin": "safety-final/property-dispositions.json",
+      "origin_bytes": 71219,
+      "origin_sha256": "1e1b072745abeba084477a63ec7805e8e5fa0adadb2331975fa8a577b899f4ae",
+      "retained_path": "properties/safety.json",
+      "retained_bytes": 71219,
+      "retained_sha256": "1e1b072745abeba084477a63ec7805e8e5fa0adadb2331975fa8a577b899f4ae",
+      "encoding": "exact original bytes",
+      "role": "receiving evidence; original reader credit and limits unchanged"
+    },
+    {
+      "origin": "cognitive-final/cognitive-property-dispositions.md",
+      "origin_bytes": 14190,
+      "origin_sha256": "b296b0ce6221b415463d834d87ab22dfc7b52f098c1a66c75cb90839f60e71eb",
+      "retained_path": "properties/cognitive.md",
+      "retained_bytes": 14190,
+      "retained_sha256": "b296b0ce6221b415463d834d87ab22dfc7b52f098c1a66c75cb90839f60e71eb",
+      "encoding": "exact original bytes",
+      "role": "receiving evidence; original reader credit and limits unchanged"
+    },
+    {
+      "origin": "statistical-final/property-dispositions.md",
+      "origin_bytes": 22015,
+      "origin_sha256": "cbb4dbff0fcb93e16300d42d505eeea180f95ac0aadb7fd1f998d5d39b931597",
+      "retained_path": "properties/statistical.md",
+      "retained_bytes": 22015,
+      "retained_sha256": "cbb4dbff0fcb93e16300d42d505eeea180f95ac0aadb7fd1f998d5d39b931597",
+      "encoding": "exact original bytes",
+      "role": "receiving evidence; original reader credit and limits unchanged"
+    },
+    {
+      "origin": "cognitive-final/cognitive-receiving-coverage.json",
+      "origin_bytes": 246868,
+      "origin_sha256": "75764336b0e001fea70913e8647b3061d815d47bd082ab0fb5737fab2ec1bea2",
+      "retained_path": "evidence/cognitive-final/cognitive-receiving-coverage.json.gz",
+      "retained_bytes": 30873,
+      "retained_sha256": "ccc495dbef3dc1210679c68b0f00fcf6f767748c688d486d4473e37702b33c31",
+      "encoding": "gzip; mtime=0; original bytes after decompression",
+      "role": "receiving evidence; original reader credit and limits unchanged"
+    },
+    {
+      "origin": "cognitive-final/cognitive-outward-directions.csv",
+      "origin_bytes": 756700,
+      "origin_sha256": "100180557b094e26b51db701a59ed54d19c6933e19269583522ec3f3e98eebbc",
+      "retained_path": "evidence/cognitive-final/cognitive-outward-directions.csv.gz",
+      "retained_bytes": 72154,
+      "retained_sha256": "e88861c8caa7fbd3dcc721d763774faa0a50c8f65a54e09a45f34e132eb635ee",
+      "encoding": "gzip; mtime=0; original bytes after decompression",
+      "role": "receiving evidence; original reader credit and limits unchanged"
+    },
+    {
+      "origin": "cognitive-final/cognitive-source-boundaries.json",
+      "origin_bytes": 4173,
+      "origin_sha256": "1122cd86293a3ef2f7bbd909ab678d5b03baded52c942832b2eb704e8c521f75",
+      "retained_path": "evidence/cognitive-final/cognitive-source-boundaries.json",
+      "retained_bytes": 4173,
+      "retained_sha256": "1122cd86293a3ef2f7bbd909ab678d5b03baded52c942832b2eb704e8c521f75",
+      "encoding": "exact original bytes",
+      "role": "receiving evidence; original reader credit and limits unchanged"
+    },
+    {
+      "origin": "cognitive-work/sentence-map.json",
+      "origin_bytes": 11749695,
+      "origin_sha256": "1537f006012bcf60d579fde0ead030dffda134c79080e075760ee324cf10e15e",
+      "retained_path": "evidence/cognitive-work/sentence-map.json.gz",
+      "retained_bytes": 512918,
+      "retained_sha256": "0febc6281f85d8d4a216d6641f556baca315bca0a49e4a08e4999178a651afcb",
+      "encoding": "gzip; mtime=0; original bytes after decompression",
+      "role": "receiving evidence; original reader credit and limits unchanged"
+    },
+    {
+      "origin": "cognitive-work/common-record-set-coverage.json",
+      "origin_bytes": 23306,
+      "origin_sha256": "04b525cfd7a3a160bbab572857b2a97b984ce43f071c8528f6e89158883771a7",
+      "retained_path": "evidence/cognitive-work/common-record-set-coverage.json",
+      "retained_bytes": 23306,
+      "retained_sha256": "04b525cfd7a3a160bbab572857b2a97b984ce43f071c8528f6e89158883771a7",
+      "encoding": "exact original bytes",
+      "role": "receiving evidence; original reader credit and limits unchanged"
+    },
+    {
+      "origin": "cognitive-work/common-record-set-table.md",
+      "origin_bytes": 4269,
+      "origin_sha256": "28729495845da99fed2aef1deadbe29fada3c01cfd17fe6f45173056014f0799",
+      "retained_path": "evidence/cognitive-work/common-record-set-table.md",
+      "retained_bytes": 4269,
+      "retained_sha256": "28729495845da99fed2aef1deadbe29fada3c01cfd17fe6f45173056014f0799",
+      "encoding": "exact original bytes",
+      "role": "receiving evidence; original reader credit and limits unchanged"
+    },
+    {
+      "origin": "cognitive-work/public-science-css-records.json",
+      "origin_bytes": 22455,
+      "origin_sha256": "0ea6cf02d9461f527a228213a44e6478c9cb72955cc6d23447198b402f0dd7cf",
+      "retained_path": "evidence/cognitive-work/public-science-css-records.json",
+      "retained_bytes": 22455,
+      "retained_sha256": "0ea6cf02d9461f527a228213a44e6478c9cb72955cc6d23447198b402f0dd7cf",
+      "encoding": "exact original bytes",
+      "role": "receiving evidence; original reader credit and limits unchanged"
+    },
+    {
+      "origin": "cognitive-work/synthesis-citation.json",
+      "origin_bytes": 2599,
+      "origin_sha256": "325ab0b4538db608e89de955e42273c999a57796ba60bb3028225d76a9a5f87d",
+      "retained_path": "evidence/cognitive-work/synthesis-citation.json",
+      "retained_bytes": 2599,
+      "retained_sha256": "325ab0b4538db608e89de955e42273c999a57796ba60bb3028225d76a9a5f87d",
+      "encoding": "exact original bytes",
+      "role": "receiving evidence; original reader credit and limits unchanged"
+    },
+    {
+      "origin": "cognitive-work/cognitive-qualification-identity.json",
+      "origin_bytes": 2536,
+      "origin_sha256": "745e76c318495d7c676f3ab5b45441033cc1f363ee798a0b63f13b7411a62011",
+      "retained_path": "evidence/cognitive-work/cognitive-qualification-identity.json",
+      "retained_bytes": 2536,
+      "retained_sha256": "745e76c318495d7c676f3ab5b45441033cc1f363ee798a0b63f13b7411a62011",
+      "encoding": "exact original bytes",
+      "role": "receiving evidence; original reader credit and limits unchanged"
+    },
+    {
+      "origin": "statistical-final/receiving-coverage.json",
+      "origin_bytes": 8575,
+      "origin_sha256": "0e5757ef3c2f42b3775730a7333ba16425ea5636e88e98c013906306a73d2091",
+      "retained_path": "evidence/statistical-final/receiving-coverage.json",
+      "retained_bytes": 8575,
+      "retained_sha256": "0e5757ef3c2f42b3775730a7333ba16425ea5636e88e98c013906306a73d2091",
+      "encoding": "exact original bytes",
+      "role": "receiving evidence; original reader credit and limits unchanged"
+    },
+    {
+      "origin": "statistical-final/acceptance-a1-a19.json",
+      "origin_bytes": 4401,
+      "origin_sha256": "81b8c9d858925c9dc2d62904a64174a9a4eaefda4e8933bb460f18f87e1a211a",
+      "retained_path": "evidence/statistical-final/acceptance-a1-a19.json",
+      "retained_bytes": 4401,
+      "retained_sha256": "81b8c9d858925c9dc2d62904a64174a9a4eaefda4e8933bb460f18f87e1a211a",
+      "encoding": "exact original bytes",
+      "role": "receiving evidence; original reader credit and limits unchanged"
+    },
+    {
+      "origin": "statistical-work/direction-joining.json",
+      "origin_bytes": 5504417,
+      "origin_sha256": "0b5c28707533332c76aa8fd1833023e7115d843a77f07c14c2595c7c1792ab8a",
+      "retained_path": "evidence/statistical-work/direction-joining.json.gz",
+      "retained_bytes": 234903,
+      "retained_sha256": "04c5e715d35ee1b10de64f2824ee10af8d19ac79dbb9214a203bb04659af5cf1",
+      "encoding": "gzip; mtime=0; original bytes after decompression",
+      "role": "receiving evidence; original reader credit and limits unchanged"
+    },
+    {
+      "origin": "statistical-work/rule-top-read-mask.json",
+      "origin_bytes": 269246,
+      "origin_sha256": "ce0a72ed924c6bdf0c56c8178ccea22558957c571addd61b8d98700e3cf41d6f",
+      "retained_path": "evidence/statistical-work/rule-top-read-mask.json.gz",
+      "retained_bytes": 48557,
+      "retained_sha256": "82d8b27fac47d1d3c0f89900b8d62dc006c579e0624927e0b3aa04233cecca28",
+      "encoding": "gzip; mtime=0; original bytes after decompression",
+      "role": "receiving evidence; original reader credit and limits unchanged"
+    },
+    {
+      "origin": "statistical-work/supplementary-read-mask.json",
+      "origin_bytes": 7452697,
+      "origin_sha256": "d3bbb5272b815c63fafb09a1689509a9d0ceefbc877eede1be1c3efcd0b8370e",
+      "retained_path": "evidence/statistical-work/supplementary-read-mask.json.gz",
+      "retained_bytes": 305007,
+      "retained_sha256": "5aff417caef140317ab9c4a085f1cc9aafad78b33602917865a33773beaefcf1",
+      "encoding": "gzip; mtime=0; original bytes after decompression",
+      "role": "receiving evidence; original reader credit and limits unchanged"
+    },
+    {
+      "origin": "statistical-work/citation-read-mask.json",
+      "origin_bytes": 249482,
+      "origin_sha256": "2d0a82a3b8d4099bf26075199b184efd309863c64a26889de8ce5cd7a0e427d3",
+      "retained_path": "evidence/statistical-work/citation-read-mask.json.gz",
+      "retained_bytes": 40966,
+      "retained_sha256": "5ea82a9cc79804ff4328858ca6e6726c60e0c170bd0a2df82677052c2314a397",
+      "encoding": "gzip; mtime=0; original bytes after decompression",
+      "role": "receiving evidence; original reader credit and limits unchanged"
+    },
+    {
+      "origin": "statistical-work/alternative-read-mask.json",
+      "origin_bytes": 2438528,
+      "origin_sha256": "64c44b1996bbe226d232bcb8395323176482efc2bef605080a8a82e3ef72c2e3",
+      "retained_path": "evidence/statistical-work/alternative-read-mask.json.gz",
+      "retained_bytes": 117577,
+      "retained_sha256": "2df49216f2e81e636310a8ab5c6036235f56c477a787351ddb83759b83203eac",
+      "encoding": "gzip; mtime=0; original bytes after decompression",
+      "role": "receiving evidence; original reader credit and limits unchanged"
+    },
+    {
+      "origin": "statistical-work/alternative-reference-validation.json",
+      "origin_bytes": 472730,
+      "origin_sha256": "95990b29c1762bb23fdb320629ec907d710c85e59f5b75d8981e5afddbcd8876",
+      "retained_path": "evidence/statistical-work/alternative-reference-validation.json.gz",
+      "retained_bytes": 9809,
+      "retained_sha256": "89782434dcf122ebc92c16063fb51a6058310c67e02eb590a1807c5c2d3ff3c3",
+      "encoding": "gzip; mtime=0; original bytes after decompression",
+      "role": "receiving evidence; original reader credit and limits unchanged"
+    },
+    {
+      "origin": "statistical-work/common-history-bindings.json",
+      "origin_bytes": 3032,
+      "origin_sha256": "357c723280ff3bcea00115ad974d15359edb7e9f699c1778600893a869cd5084",
+      "retained_path": "evidence/statistical-work/common-history-bindings.json",
+      "retained_bytes": 3032,
+      "retained_sha256": "357c723280ff3bcea00115ad974d15359edb7e9f699c1778600893a869cd5084",
+      "encoding": "exact original bytes",
+      "role": "receiving evidence; original reader credit and limits unchanged"
+    },
+    {
+      "origin": "statistical-work/common-history-skipped-values.json",
+      "origin_bytes": 763854,
+      "origin_sha256": "0e8ccc548723db16aa31f8fdfbacc620791206610d1b28eb736ed6644e634234",
+      "retained_path": "evidence/statistical-work/common-history-skipped-values.json.gz",
+      "retained_bytes": 53344,
+      "retained_sha256": "f6042973d20d9662bf508b0c7df6ad0b6f7a8037b080d747ff95c97f1479c4e9",
+      "encoding": "gzip; mtime=0; original bytes after decompression",
+      "role": "receiving evidence; original reader credit and limits unchanged"
+    },
+    {
+      "origin": "safety-final/read-mask.json",
+      "origin_bytes": 13545,
+      "origin_sha256": "be5b93c5a5f56182ce89ae77748cdee900471da567d7920b7e98c8aff72cbbc6",
+      "retained_path": "evidence/safety-final/read-mask.json",
+      "retained_bytes": 13545,
+      "retained_sha256": "be5b93c5a5f56182ce89ae77748cdee900471da567d7920b7e98c8aff72cbbc6",
+      "encoding": "exact original bytes",
+      "role": "receiving evidence; original reader credit and limits unchanged"
+    },
+    {
+      "origin": "safety-final/direction-census.json",
+      "origin_bytes": 2034369,
+      "origin_sha256": "b9ac0cdb30d75571fdec105fefca625aa832a84ada664a9e4e641b695a109da6",
+      "retained_path": "evidence/safety-final/direction-census.json.gz",
+      "retained_bytes": 32552,
+      "retained_sha256": "3210dc0019470576bafa5af4f92cd3028dd8fdfd93e3db6c1e82e27c46e1bc87",
+      "encoding": "gzip; mtime=0; original bytes after decompression",
+      "role": "receiving evidence; original reader credit and limits unchanged"
+    },
+    {
+      "origin": "safety-final/shared-dispositions.json",
+      "origin_bytes": 15370,
+      "origin_sha256": "0ed9b8a9365c06301e75b59542a457591461c8489924fc283b9447ca3dce1892",
+      "retained_path": "evidence/safety-final/shared-dispositions.json",
+      "retained_bytes": 15370,
+      "retained_sha256": "0ed9b8a9365c06301e75b59542a457591461c8489924fc283b9447ca3dce1892",
+      "encoding": "exact original bytes",
+      "role": "receiving evidence; original reader credit and limits unchanged"
+    },
+    {
+      "origin": "safety-final/acceptance-clauses.json",
+      "origin_bytes": 6003,
+      "origin_sha256": "3b126f00188437d61ea76b510b58ed79810adee47ca6d07c5acbf7ec23b895a7",
+      "retained_path": "evidence/safety-final/acceptance-clauses.json",
+      "retained_bytes": 6003,
+      "retained_sha256": "3b126f00188437d61ea76b510b58ed79810adee47ca6d07c5acbf7ec23b895a7",
+      "encoding": "exact original bytes",
+      "role": "receiving evidence; original reader credit and limits unchanged"
+    },
+    {
+      "origin": "safety-final/architecture-read-mask.json",
+      "origin_bytes": 6492,
+      "origin_sha256": "1f68d6e54331586eb6143ec29bfcddcf5cf1f5645f99d62f6c5f471fa3a47ccd",
+      "retained_path": "evidence/safety-final/architecture-read-mask.json",
+      "retained_bytes": 6492,
+      "retained_sha256": "1f68d6e54331586eb6143ec29bfcddcf5cf1f5645f99d62f6c5f471fa3a47ccd",
+      "encoding": "exact original bytes",
+      "role": "receiving evidence; original reader credit and limits unchanged"
+    },
+    {
+      "origin": "safety-final/common-synthesis-read-mask.json",
+      "origin_bytes": 15857,
+      "origin_sha256": "b5a446a791aa3d1b2a80ee5090371a1d16f2c040922a7e56356d495f4862a2fd",
+      "retained_path": "evidence/safety-final/common-synthesis-read-mask.json",
+      "retained_bytes": 15857,
+      "retained_sha256": "b5a446a791aa3d1b2a80ee5090371a1d16f2c040922a7e56356d495f4862a2fd",
+      "encoding": "exact original bytes",
+      "role": "receiving evidence; original reader credit and limits unchanged"
+    },
+    {
+      "origin": "safety-final/common-exclusion-audit.json",
+      "origin_bytes": 366156,
+      "origin_sha256": "33de7dc5e5f3d1dac68c9589c88ea5d927a7f1a7de809e0b4293253f6d159522",
+      "retained_path": "evidence/safety-final/common-exclusion-audit.json.gz",
+      "retained_bytes": 29416,
+      "retained_sha256": "a80e6ad4a6f3ae2be4033b37c29f4d56e46f79805c82baca5db4b74f6cd62abf",
+      "encoding": "gzip; mtime=0; original bytes after decompression",
+      "role": "receiving evidence; original reader credit and limits unchanged"
+    },
+    {
+      "origin": "safety-final/safety-genealogy-reading.json",
+      "origin_bytes": 19602,
+      "origin_sha256": "ec95a09883eccd9314e85116fbef4658256c62db509ea378e0bbe237f588d01a",
+      "retained_path": "evidence/safety-final/safety-genealogy-reading.json",
+      "retained_bytes": 19602,
+      "retained_sha256": "ec95a09883eccd9314e85116fbef4658256c62db509ea378e0bbe237f588d01a",
+      "encoding": "exact original bytes",
+      "role": "receiving evidence; original reader credit and limits unchanged"
+    },
+    {
+      "origin": "safety-final/shared-source-identities.json",
+      "origin_bytes": 5462,
+      "origin_sha256": "400955fb25d8ab0b7e88c5644cc92ee4bb5f8e4c7ad2303b894da1be27693ef5",
+      "retained_path": "evidence/safety-final/shared-source-identities.json",
+      "retained_bytes": 5462,
+      "retained_sha256": "400955fb25d8ab0b7e88c5644cc92ee4bb5f8e4c7ad2303b894da1be27693ef5",
+      "encoding": "exact original bytes",
+      "role": "receiving evidence; original reader credit and limits unchanged"
+    },
+    {
+      "origin": "safety-work/operative-values.json",
+      "origin_bytes": 1917138,
+      "origin_sha256": "f9dfdc7b63ec33306a2d1f9d85b7660fc43328c204347dc8eca0cb6e0cba60e3",
+      "retained_path": "evidence/safety-work/operative-values.json.gz",
+      "retained_bytes": 242743,
+      "retained_sha256": "b0d4f8eb8911b73f5fd0e6a72ffb440f45361a87b3fd96099ffc50690ee9aeb6",
+      "encoding": "gzip; mtime=0; original bytes after decompression",
+      "role": "receiving evidence; original reader credit and limits unchanged"
+    },
+    {
+      "origin": "safety-work/operative-sentences.json",
+      "origin_bytes": 560645,
+      "origin_sha256": "43b1a8796a3ec6906518692374136b3e43c3c296bc095f1ea7e08396579264f6",
+      "retained_path": "evidence/safety-work/operative-sentences.json.gz",
+      "retained_bytes": 139265,
+      "retained_sha256": "ba5b0184c24fa6a06c8f3e8aeeb331cf9002916c7c91ecbe98459246d4488d28",
+      "encoding": "gzip; mtime=0; original bytes after decompression",
+      "role": "receiving evidence; original reader credit and limits unchanged"
+    },
+    {
+      "origin": "safety-work/short-semantic-values.json",
+      "origin_bytes": 2902322,
+      "origin_sha256": "825ead73ea0969d332f30e2fed3846ef7e1dc28a105ef65420095384d4957eff",
+      "retained_path": "evidence/safety-work/short-semantic-values.json.gz",
+      "retained_bytes": 172382,
+      "retained_sha256": "01e9ce94dd10ca084f4279612b9b0472ffa8a3126f9a685e785ee379115d5e19",
+      "encoding": "gzip; mtime=0; original bytes after decompression",
+      "role": "receiving evidence; original reader credit and limits unchanged"
+    },
+    {
+      "origin": "safety-work/additional-values.json",
+      "origin_bytes": 29775,
+      "origin_sha256": "574710d3621e0d9a4370d56ad0b7d789006f7d514a8628def0f253436732335e",
+      "retained_path": "evidence/safety-work/additional-values.json",
+      "retained_bytes": 29775,
+      "retained_sha256": "574710d3621e0d9a4370d56ad0b7d789006f7d514a8628def0f253436732335e",
+      "encoding": "exact original bytes",
+      "role": "receiving evidence; original reader credit and limits unchanged"
+    },
+    {
+      "origin": "safety-work/r12-extra-values.json",
+      "origin_bytes": 19818,
+      "origin_sha256": "a097fe618b189d2a4c81949ba4b1d07157dfe00fb2859bb2d6edde14aafe8107",
+      "retained_path": "evidence/safety-work/r12-extra-values.json",
+      "retained_bytes": 19818,
+      "retained_sha256": "a097fe618b189d2a4c81949ba4b1d07157dfe00fb2859bb2d6edde14aafe8107",
+      "encoding": "exact original bytes",
+      "role": "receiving evidence; original reader credit and limits unchanged"
+    },
+    {
+      "origin": "safety-work/citation-values.json",
+      "origin_bytes": 331554,
+      "origin_sha256": "c96d05457d0b5f8639f095fb0bca55506deadcd48db1d7618e7b63dfc5159e42",
+      "retained_path": "evidence/safety-work/citation-values.json.gz",
+      "retained_bytes": 56722,
+      "retained_sha256": "2891d0f80e590ed610fc3ffe00263d7026cb0d4e0a3f67a8d434ab9e6a17e92b",
+      "encoding": "gzip; mtime=0; original bytes after decompression",
+      "role": "receiving evidence; original reader credit and limits unchanged"
+    },
+    {
+      "origin": "safety-work/shared-current-sentences.json",
+      "origin_bytes": 648122,
+      "origin_sha256": "55079f5c8a189e527f0f5ac520e65b5b03e150beac248256aa200b6646eb6709",
+      "retained_path": "evidence/safety-work/shared-current-sentences.json.gz",
+      "retained_bytes": 94742,
+      "retained_sha256": "725122787fcc4800896814834b978d3e8ac6618ebd7def37add21accdbb83c87",
+      "encoding": "gzip; mtime=0; original bytes after decompression",
+      "role": "receiving evidence; original reader credit and limits unchanged"
+    },
+    {
+      "origin": "safety-work/shared-current-prose.json",
+      "origin_bytes": 451026,
+      "origin_sha256": "89f93cee1b2490781fe9e9cea55acd19e13f989e111b30828ae3a57feaa3612b",
+      "retained_path": "evidence/safety-work/shared-current-prose.json.gz",
+      "retained_bytes": 72905,
+      "retained_sha256": "902708f2a1877bca04786c1a1b8a9aacf78a770eb9d18030633cb3e78fa3768e",
+      "encoding": "gzip; mtime=0; original bytes after decompression",
+      "role": "receiving evidence; original reader credit and limits unchanged"
+    },
+    {
+      "origin": "safety-work/shared-current-read-mask.json",
+      "origin_bytes": 8342,
+      "origin_sha256": "37f5a6103a2b65464652471688bbe3b390ac3264a78667b162b21d1c757a787b",
+      "retained_path": "evidence/safety-work/shared-current-read-mask.json",
+      "retained_bytes": 8342,
+      "retained_sha256": "37f5a6103a2b65464652471688bbe3b390ac3264a78667b162b21d1c757a787b",
+      "encoding": "exact original bytes",
+      "role": "receiving evidence; original reader credit and limits unchanged"
+    },
+    {
+      "origin": "shared-work/accepted_adversarial_evidence-mask.json",
+      "origin_bytes": 90838,
+      "origin_sha256": "4e1e51b2172b1a6d34ce737bc02b35119a04b22038a0ac694e8ec5ba2c5772b0",
+      "retained_path": "evidence/shared/accepted_adversarial_evidence-mask.json",
+      "retained_bytes": 90838,
+      "retained_sha256": "4e1e51b2172b1a6d34ce737bc02b35119a04b22038a0ac694e8ec5ba2c5772b0",
+      "encoding": "exact original bytes",
+      "role": "receiving evidence; original reader credit and limits unchanged"
+    },
+    {
+      "origin": "shared-work/accepted_review_exposure-mask.json",
+      "origin_bytes": 10395,
+      "origin_sha256": "59aba28ac928344061056c4cd9b53e08e000e7a0b8c7c6e52333233369e7cb2c",
+      "retained_path": "evidence/shared/accepted_review_exposure-mask.json",
+      "retained_bytes": 10395,
+      "retained_sha256": "59aba28ac928344061056c4cd9b53e08e000e7a0b8c7c6e52333233369e7cb2c",
+      "encoding": "exact original bytes",
+      "role": "receiving evidence; original reader credit and limits unchanged"
+    },
+    {
+      "origin": "shared-work/accepted_review_findings-mask.json",
+      "origin_bytes": 15591,
+      "origin_sha256": "6ea90074563bdcd01eb2255ad22ef240411f4b842a2624a1d9cb2da47a5c4094",
+      "retained_path": "evidence/shared/accepted_review_findings-mask.json",
+      "retained_bytes": 15591,
+      "retained_sha256": "6ea90074563bdcd01eb2255ad22ef240411f4b842a2624a1d9cb2da47a5c4094",
+      "encoding": "exact original bytes",
+      "role": "receiving evidence; original reader credit and limits unchanged"
+    },
+    {
+      "origin": "shared-work/accepted_review_read_mask-mask.json",
+      "origin_bytes": 213349,
+      "origin_sha256": "95c59e8a3464b29d7e524e445f337f0217b2b6e8cff886b045afa98fb263a2ba",
+      "retained_path": "evidence/shared/accepted_review_read_mask-mask.json.gz",
+      "retained_bytes": 26365,
+      "retained_sha256": "d2a22ce0e7789974b641a36cfedf7aa7710057ee9afa1e6689b44f4638d320b6",
+      "encoding": "gzip; mtime=0; original bytes after decompression",
+      "role": "receiving evidence; original reader credit and limits unchanged"
+    },
+    {
+      "origin": "shared-work/author_case_check-mask.json",
+      "origin_bytes": 167329,
+      "origin_sha256": "3f43b20fda2b455df25bbda2e8f281b5c31b924b97e850dc2287fb7667a36630",
+      "retained_path": "evidence/shared/author_case_check-mask.json.gz",
+      "retained_bytes": 36393,
+      "retained_sha256": "65ee598352ccfef2daa1a0042271a0200bfa52446170085975173c41034a5e4b",
+      "encoding": "gzip; mtime=0; original bytes after decompression",
+      "role": "receiving evidence; original reader credit and limits unchanged"
+    },
+    {
+      "origin": "shared-work/author_constructed_case-mask.json",
+      "origin_bytes": 422756,
+      "origin_sha256": "41b4a1cdb5575a42b7198c1695b564a7ebf21ecfa81c6e2a17f3bf5da002c504",
+      "retained_path": "evidence/shared/author_constructed_case-mask.json.gz",
+      "retained_bytes": 81742,
+      "retained_sha256": "47207688afe34ef01074ec954c70be6189c539feb945c28eb8b140e4d829a402",
+      "encoding": "gzip; mtime=0; original bytes after decompression",
+      "role": "receiving evidence; original reader credit and limits unchanged"
+    },
+    {
+      "origin": "shared-work/author_self_critique-mask.json",
+      "origin_bytes": 6317,
+      "origin_sha256": "31f19960429d27cc5509ef26ff82d325179e1bf8e3ef8d20f806322741f14210",
+      "retained_path": "evidence/shared/author_self_critique-mask.json",
+      "retained_bytes": 6317,
+      "retained_sha256": "31f19960429d27cc5509ef26ff82d325179e1bf8e3ef8d20f806322741f14210",
+      "encoding": "exact original bytes",
+      "role": "receiving evidence; original reader credit and limits unchanged"
+    },
+    {
+      "origin": "shared-work/criticism_and_response-mask.json",
+      "origin_bytes": 130673,
+      "origin_sha256": "6a3d927ded2ee8dbd65745fde7a5339cd4680dee10cfeb00c475d11d1bf1e199",
+      "retained_path": "evidence/shared/criticism_and_response-mask.json.gz",
+      "retained_bytes": 23518,
+      "retained_sha256": "bb0c6dd20cd517debb546483e8b2a7f1ebf318ecce5886c715d90a4b60a6f249",
+      "encoding": "gzip; mtime=0; original bytes after decompression",
+      "role": "receiving evidence; original reader credit and limits unchanged"
+    },
+    {
+      "origin": "shared-work/open_question-mask.json",
+      "origin_bytes": 44607,
+      "origin_sha256": "f1168c9dc2160e054cfc5f9f3af5139893b5efc6dd196bc2d2a010eaa1e67f92",
+      "retained_path": "evidence/shared/open_question-mask.json",
+      "retained_bytes": 44607,
+      "retained_sha256": "f1168c9dc2160e054cfc5f9f3af5139893b5efc6dd196bc2d2a010eaa1e67f92",
+      "encoding": "exact original bytes",
+      "role": "receiving evidence; original reader credit and limits unchanged"
+    },
+    {
+      "origin": "shared-work/prior_review_receipt-mask.json",
+      "origin_bytes": 276255,
+      "origin_sha256": "7491b499795c21593e13f45410d3809fc9c687b28c2e89b2fca596d9c58f6427",
+      "retained_path": "evidence/shared/prior_review_receipt-mask.json.gz",
+      "retained_bytes": 57304,
+      "retained_sha256": "d03ab60932dc684e7306543848f86a75bccf1115ecfc6bc237472e857604aabe",
+      "encoding": "gzip; mtime=0; original bytes after decompression",
+      "role": "receiving evidence; original reader credit and limits unchanged"
+    },
+    {
+      "origin": "shared-work/scientific_claim-mask.json",
+      "origin_bytes": 151342,
+      "origin_sha256": "c0c0747381bef2ba413a4d6e1ac7a806a575e937bfaecfb3e1119299f71f4aac",
+      "retained_path": "evidence/shared/scientific_claim-mask.json.gz",
+      "retained_bytes": 26931,
+      "retained_sha256": "44ba2ec7da24c68dc9e7e7bcf95222ca5a504f02bb535b9bc8ba6dfdc6a89813",
+      "encoding": "gzip; mtime=0; original bytes after decompression",
+      "role": "receiving evidence; original reader credit and limits unchanged"
+    },
+    {
+      "origin": "shared-work/scope_or_history_record-mask.json",
+      "origin_bytes": 131788,
+      "origin_sha256": "51966dd40db2c6ff714b361445af1881691c4625f8467c8590c65043bfc81034",
+      "retained_path": "evidence/shared/scope_or_history_record-mask.json.gz",
+      "retained_bytes": 28750,
+      "retained_sha256": "605d19e1974c29d1dc661112238dcec76c96ef74291726af466cc8eebe83c55a",
+      "encoding": "gzip; mtime=0; original bytes after decompression",
+      "role": "receiving evidence; original reader credit and limits unchanged"
+    },
+    {
+      "origin": "shared-work/semantic_group-mask.json",
+      "origin_bytes": 75860,
+      "origin_sha256": "d2b9a5749e06d083c0cc86d34c2a2b36943de626458c8308bdfb5249bc706410",
+      "retained_path": "evidence/shared/semantic_group-mask.json",
+      "retained_bytes": 75860,
+      "retained_sha256": "d2b9a5749e06d083c0cc86d34c2a2b36943de626458c8308bdfb5249bc706410",
+      "encoding": "exact original bytes",
+      "role": "receiving evidence; original reader credit and limits unchanged"
+    },
+    {
+      "origin": "shared-work/build_reading.py",
+      "origin_bytes": 2820,
+      "origin_sha256": "1367215f1f66bc3fe7beda29a0a84904cfc0a18fa4e1d9db296dbd4cea4b37b0",
+      "retained_path": "evidence/shared/projection-builder.py.txt",
+      "retained_bytes": 2820,
+      "retained_sha256": "1367215f1f66bc3fe7beda29a0a84904cfc0a18fa4e1d9db296dbd4cea4b37b0",
+      "encoding": "exact original bytes",
+      "role": "receiving evidence; original reader credit and limits unchanged"
+    },
+    {
+      "origin": "safety-final/native-owner-issues/receipt-index.json",
+      "origin_bytes": 13724,
+      "origin_sha256": "ae7f25c03553b85eb6d488533750baf125bb02900f18eb10e49e98e1adca8815",
+      "retained_path": "evidence/native-owner-issues/receipt-index.json",
+      "retained_bytes": 13724,
+      "retained_sha256": "ae7f25c03553b85eb6d488533750baf125bb02900f18eb10e49e98e1adca8815",
+      "encoding": "exact original bytes",
+      "role": "receiving evidence; original reader credit and limits unchanged"
+    },
+    {
+      "origin": "safety-final/native-owner-issues/81-body.md",
+      "origin_bytes": 32154,
+      "origin_sha256": "fd1964a8e1555dec3c2f2151db5841207a445cd3c1a23aa10420edf173447460",
+      "retained_path": "evidence/native-owner-issues/81-body.md.gz",
+      "retained_bytes": 13856,
+      "retained_sha256": "fc8959b2afd2d8401cfdfd6b1a3984aad4a24276a9b3ac2c43f51357a450ba94",
+      "encoding": "gzip; mtime=0; exact original bytes after decompression",
+      "role": "receiving evidence; original reader credit and limits unchanged",
+      "portable_rendering": "evidence/native-owner-issues/81-body.md",
+      "documentary_rendering": {
+        "path": "evidence/native-owner-issues/81-body.md",
+        "bytes": 32603,
+        "sha256": "bf965282a03c16941bcef9b60769672f6d5990daf94d877d25e94ada2b0e84a2",
+        "projection_receipt": "DOCUMENTARY-PROJECTION.json",
+        "input_commit": "d6e596142bd93f03162d1961e2e50f6cb8f38fe3",
+        "input_rendering_sha256": "fd1964a8e1555dec3c2f2151db5841207a445cd3c1a23aa10420edf173447460"
+      }
+    },
+    {
+      "origin": "safety-final/native-owner-issues/81-metadata.json",
+      "origin_bytes": 2831,
+      "origin_sha256": "b0de106e649f7db7290e095a7b3adfbb6a76ce75484439947ff3ee578f231467",
+      "retained_path": "evidence/native-owner-issues/81-metadata.json",
+      "retained_bytes": 2831,
+      "retained_sha256": "b0de106e649f7db7290e095a7b3adfbb6a76ce75484439947ff3ee578f231467",
+      "encoding": "exact original bytes",
+      "role": "receiving evidence; original reader credit and limits unchanged"
+    },
+    {
+      "origin": "safety-final/native-owner-issues/84-body.md",
+      "origin_bytes": 30105,
+      "origin_sha256": "b04651fca68538486298c93df24205947de014f9926ed4bd8d06386c747708c3",
+      "retained_path": "evidence/native-owner-issues/84-body.md.gz",
+      "retained_bytes": 12522,
+      "retained_sha256": "a2be2409ac51a9446e39da6ac37184239f03da9cc2087747bdfb764c33a45d21",
+      "encoding": "gzip; mtime=0; exact original bytes after decompression",
+      "role": "receiving evidence; original reader credit and limits unchanged",
+      "portable_rendering": "evidence/native-owner-issues/84-body.md",
+      "documentary_rendering": {
+        "path": "evidence/native-owner-issues/84-body.md",
+        "bytes": 30573,
+        "sha256": "36793523bb748b43203d8af1d668a80f1a959a53d977d1d4747851eef07e4e88",
+        "projection_receipt": "DOCUMENTARY-PROJECTION.json",
+        "input_commit": "d6e596142bd93f03162d1961e2e50f6cb8f38fe3",
+        "input_rendering_sha256": "b04651fca68538486298c93df24205947de014f9926ed4bd8d06386c747708c3"
+      }
+    },
+    {
+      "origin": "safety-final/native-owner-issues/84-metadata.json",
+      "origin_bytes": 2835,
+      "origin_sha256": "37ae29480850ed1fccd109e1a68cfac91abbacf1033d964c546ef1a0080356b9",
+      "retained_path": "evidence/native-owner-issues/84-metadata.json",
+      "retained_bytes": 2835,
+      "retained_sha256": "37ae29480850ed1fccd109e1a68cfac91abbacf1033d964c546ef1a0080356b9",
+      "encoding": "exact original bytes",
+      "role": "receiving evidence; original reader credit and limits unchanged"
+    },
+    {
+      "origin": "safety-final/native-owner-issues/91-body.md",
+      "origin_bytes": 30014,
+      "origin_sha256": "311a77c17e8274b3c998ce2cfde76cbb039300a4f0f0edb28c9baec60d76679b",
+      "retained_path": "evidence/native-owner-issues/91-body.md.gz",
+      "retained_bytes": 12078,
+      "retained_sha256": "38b82bf0a49c163b82304639851fe12fd4f29c48fd8aa9622cb20746557b2b0b",
+      "encoding": "gzip; mtime=0; exact original bytes after decompression",
+      "role": "receiving evidence; original reader credit and limits unchanged",
+      "portable_rendering": "evidence/native-owner-issues/91-body.md",
+      "documentary_rendering": {
+        "path": "evidence/native-owner-issues/91-body.md",
+        "bytes": 30463,
+        "sha256": "9c75aa2ddbedbbab746d1816971f665da2d84325af72d14981d9cc10eca59737",
+        "projection_receipt": "DOCUMENTARY-PROJECTION.json",
+        "input_commit": "d6e596142bd93f03162d1961e2e50f6cb8f38fe3",
+        "input_rendering_sha256": "311a77c17e8274b3c998ce2cfde76cbb039300a4f0f0edb28c9baec60d76679b"
+      }
+    },
+    {
+      "origin": "safety-final/native-owner-issues/91-metadata.json",
+      "origin_bytes": 2812,
+      "origin_sha256": "0856083b434def3a915550e51f8b1cfb5eb071a7f4bd32182c641d8e80fcc449",
+      "retained_path": "evidence/native-owner-issues/91-metadata.json",
+      "retained_bytes": 2812,
+      "retained_sha256": "0856083b434def3a915550e51f8b1cfb5eb071a7f4bd32182c641d8e80fcc449",
+      "encoding": "exact original bytes",
+      "role": "receiving evidence; original reader credit and limits unchanged"
+    },
+    {
+      "origin": "safety-final/native-owner-issues/98-body.md",
+      "origin_bytes": 37171,
+      "origin_sha256": "0e49de93e893c96325b222d41b77764ac6cc19795193cdf0bd1363e6a68423fc",
+      "retained_path": "evidence/native-owner-issues/98-body.md.gz",
+      "retained_bytes": 15349,
+      "retained_sha256": "82c213b16535f5907e2a888eacfacc622d8c7ae0973158ca959d0743c229ec3a",
+      "encoding": "gzip; mtime=0; exact original bytes after decompression",
+      "role": "receiving evidence; original reader credit and limits unchanged",
+      "portable_rendering": "evidence/native-owner-issues/98-body.md",
+      "documentary_rendering": {
+        "path": "evidence/native-owner-issues/98-body.md",
+        "bytes": 37620,
+        "sha256": "965643d526ebee27c3dadfb454c18cafb750f8abcdeaa83945640339e1096c57",
+        "projection_receipt": "DOCUMENTARY-PROJECTION.json",
+        "input_commit": "d6e596142bd93f03162d1961e2e50f6cb8f38fe3",
+        "input_rendering_sha256": "0e49de93e893c96325b222d41b77764ac6cc19795193cdf0bd1363e6a68423fc"
+      }
+    },
+    {
+      "origin": "safety-final/native-owner-issues/98-metadata.json",
+      "origin_bytes": 3138,
+      "origin_sha256": "84f7218e3cb27575b763988b8625b7c4538caa1ac0a1e7fe7d38db06accdc869",
+      "retained_path": "evidence/native-owner-issues/98-metadata.json",
+      "retained_bytes": 3138,
+      "retained_sha256": "84f7218e3cb27575b763988b8625b7c4538caa1ac0a1e7fe7d38db06accdc869",
+      "encoding": "exact original bytes",
+      "role": "receiving evidence; original reader credit and limits unchanged"
+    }
+  ],
+  "origin_file_count": 74,
+  "origin_total_bytes": 41582929,
+  "retained_total_bytes": 3390124,
+  "exclusions": "No raw connector snapshots, private transcripts, primary-work downloads, executor runtime, package artifact or other actor workspace is retained.",
+  "documentary_projection": {
+    "receipt": "DOCUMENTARY-PROJECTION.json",
+    "scope": "Nine explicitly labeled renderings; 74 original origins remain exact. This changes representation only, not source reading, scientific qualification or independent acceptance."
+  }
+}

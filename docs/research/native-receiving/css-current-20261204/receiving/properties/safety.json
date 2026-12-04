@@ -1,0 +1,876 @@
+{
+  "schema": "css-safety-substantive-dispositions.v1",
+  "base": "05756e7ecf781de05bdc1a75d61b590013ea3d49",
+  "role": "read-only receiving; author analysis, not independent acceptance",
+  "properties": [
+    {
+      "property_id": "ESS-001",
+      "disposition": "SCOPED_NATIVE_NO_SOURCE_DELTA",
+      "native_anchors": [
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle",
+        "skills/implementaudit/references/audit-playbook.md: conditional systems-security profile (protected consequence, unacceptable state, current authority, shared cause, recovery)"
+      ],
+      "substantive_receiving": "Protected consequence, unacceptable state, stakeholder need and legitimate authority already govern material choices. The qualified loss frame is a conditional input; it creates no complete hazard census or new loss norm.",
+      "separate_safety_source_mutation_warranted": false,
+      "assessment_scope": "LAW base 05756e7ecf781de05bdc1a75d61b590013ea3d49; root shared CSS deltas proposed, not tested or accepted by this receiver",
+      "original_source_identity_preserved": true
+    },
+    {
+      "property_id": "ESS-002",
+      "disposition": "SCOPED_NATIVE_NO_SOURCE_DELTA",
+      "native_anchors": [
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle",
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance",
+        "skills/implementaudit/references/audit-playbook.md: conditional systems-security profile (protected consequence, unacceptable state, current authority, shared cause, recovery)"
+      ],
+      "substantive_receiving": "Actual process state and effects, coupling and changed assumptions govern admission; component correctness is not whole-system safety. No new safety-specific state machine is warranted.",
+      "separate_safety_source_mutation_warranted": false,
+      "assessment_scope": "LAW base 05756e7ecf781de05bdc1a75d61b590013ea3d49; root shared CSS deltas proposed, not tested or accepted by this receiver",
+      "original_source_identity_preserved": true
+    },
+    {
+      "property_id": "ESS-003",
+      "disposition": "SCOPED_NATIVE_NO_SOURCE_DELTA",
+      "native_anchors": [
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle",
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance",
+        "skills/implementaudit/references/audit-playbook.md: conditional systems-security profile (protected consequence, unacceptable state, current authority, shared cause, recovery)"
+      ],
+      "substantive_receiving": "Material work requires adequate enforceable protection and actual feedback/recovery capability. A passive invariant or direct complete discriminator remains adequate; a worksheet does not enforce a constraint.",
+      "separate_safety_source_mutation_warranted": false,
+      "assessment_scope": "LAW base 05756e7ecf781de05bdc1a75d61b590013ea3d49; root shared CSS deltas proposed, not tested or accepted by this receiver",
+      "original_source_identity_preserved": true
+    },
+    {
+      "property_id": "ESS-004",
+      "disposition": "CONDITIONAL_METHOD_NO_AUTOMATIC_ADOPTION",
+      "native_anchors": [
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle",
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance",
+        "skills/audit-assess/SKILL.md: immutable packet, proved fresh independence, claim-level findings without acceptance"
+      ],
+      "substantive_receiving": "Bound inquiry by actual consequence, scope and residual uncertainty. Existing affected-frontier planning and review owners support it without claiming exhaustive hazard knowledge or a compulsory workshop.",
+      "separate_safety_source_mutation_warranted": false,
+      "assessment_scope": "LAW base 05756e7ecf781de05bdc1a75d61b590013ea3d49; root shared CSS deltas proposed, not tested or accepted by this receiver",
+      "original_source_identity_preserved": true
+    },
+    {
+      "property_id": "ESS-005",
+      "disposition": "CONDITIONAL_METHOD_NO_AUTOMATIC_ADOPTION",
+      "native_anchors": [
+        "skills/implementaudit/references/terminology-integration.md: native parent and triggered method attachment; no glossary-only adoption",
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle"
+      ],
+      "substantive_receiving": "FMEA is a useful bounded component/process technique when that causal representation fits. Six withdrawn whole-property-error labels include this property; no universal deficiency or compulsory control diagram follows.",
+      "separate_safety_source_mutation_warranted": false,
+      "assessment_scope": "LAW base 05756e7ecf781de05bdc1a75d61b590013ea3d49; root shared CSS deltas proposed, not tested or accepted by this receiver",
+      "original_source_identity_preserved": true
+    },
+    {
+      "property_id": "ESS-006",
+      "disposition": "CONDITIONAL_METHOD_NO_AUTOMATIC_ADOPTION",
+      "native_anchors": [
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle",
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance"
+      ],
+      "substantive_receiving": "A qualitative event tree or exact finite invariant may answer the actual question. Probabilities need actual dependence/model support; one adequate method may suffice.",
+      "separate_safety_source_mutation_warranted": false,
+      "assessment_scope": "LAW base 05756e7ecf781de05bdc1a75d61b590013ea3d49; root shared CSS deltas proposed, not tested or accepted by this receiver",
+      "original_source_identity_preserved": true
+    },
+    {
+      "property_id": "ESS-007",
+      "disposition": "CONDITIONAL_METHOD_NO_AUTOMATIC_ADOPTION",
+      "native_anchors": [
+        "skills/implementaudit/references/terminology-integration.md: native parent and triggered method attachment; no glossary-only adoption",
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle"
+      ],
+      "substantive_receiving": "Focused deviation inquiry can be selected for a real process/change consumer. No full HAZOP is required for a tiny reversible change with a complete discriminator.",
+      "separate_safety_source_mutation_warranted": false,
+      "assessment_scope": "LAW base 05756e7ecf781de05bdc1a75d61b590013ea3d49; root shared CSS deltas proposed, not tested or accepted by this receiver",
+      "original_source_identity_preserved": true
+    },
+    {
+      "property_id": "ESS-008",
+      "disposition": "SCOPED_NATIVE_NO_SOURCE_DELTA",
+      "native_anchors": [
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle",
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance",
+        "skills/implementaudit/references/audit-playbook.md: conditional systems-security profile (protected consequence, unacceptable state, current authority, shared cause, recovery)"
+      ],
+      "substantive_receiving": "Current context, action, feedback and integrated effects already constrain consequential admission. Preserve this stronger native composition without adding a parallel STPA runtime or claiming all scenarios covered.",
+      "separate_safety_source_mutation_warranted": false,
+      "assessment_scope": "LAW base 05756e7ecf781de05bdc1a75d61b590013ea3d49; root shared CSS deltas proposed, not tested or accepted by this receiver",
+      "original_source_identity_preserved": true
+    },
+    {
+      "property_id": "ESS-009",
+      "disposition": "ADEQUATE_STRONGER_NATIVE_NO_SOURCE_DELTA",
+      "native_anchors": [
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance",
+        "skills/implementaudit/SKILL.md: sole governor, evidence/authority separation and progressive reference routing",
+        "skills/audit-state/SKILL.md: bounded rehydration without currentness, mutation, custody or resume authority"
+      ],
+      "substantive_receiving": "LAW P4-3 and P4-17 require actual effects, current relevant evidence and honest UNKNOWNs; child outputs cannot manufacture currentness. A command/receipt is insufficient when world effect can diverge.",
+      "separate_safety_source_mutation_warranted": false,
+      "assessment_scope": "LAW base 05756e7ecf781de05bdc1a75d61b590013ea3d49; root shared CSS deltas proposed, not tested or accepted by this receiver",
+      "original_source_identity_preserved": true
+    },
+    {
+      "property_id": "ESS-010",
+      "disposition": "ADEQUATE_STRONGER_NATIVE_NO_SOURCE_DELTA",
+      "native_anchors": [
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance",
+        "skills/audit-state/SKILL.md: bounded rehydration without currentness, mutation, custody or resume authority",
+        "skills/audit-implement/SKILL.md: exact subject/configuration/evidence currentness and bounded support without authority"
+      ],
+      "substantive_receiving": "Exact subject, current configuration and actual claim-relevant state distinguish supported action from a restored label. Maintenance context can preclude restart despite the same current effect.",
+      "separate_safety_source_mutation_warranted": false,
+      "assessment_scope": "LAW base 05756e7ecf781de05bdc1a75d61b590013ea3d49; root shared CSS deltas proposed, not tested or accepted by this receiver",
+      "original_source_identity_preserved": true
+    },
+    {
+      "property_id": "ESS-011",
+      "disposition": "ADEQUATE_NATIVE_NO_SOURCE_DELTA",
+      "native_anchors": [
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle",
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance",
+        "skills/implementaudit/references/child-agents.md: independence, bounded delegation and actual resource/authority contracts"
+      ],
+      "substantive_receiving": "LAW already requires observation through permitted response to finish before commitment/expiry with usable capacity; recovery includes actual function/timing and dependencies. New timing machinery is unwarranted without a surviving wrong decision.",
+      "separate_safety_source_mutation_warranted": false,
+      "assessment_scope": "LAW base 05756e7ecf781de05bdc1a75d61b590013ea3d49; root shared CSS deltas proposed, not tested or accepted by this receiver",
+      "original_source_identity_preserved": true
+    },
+    {
+      "property_id": "ESS-012",
+      "disposition": "ADEQUATE_NATIVE_NO_SOURCE_DELTA",
+      "native_anchors": [
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle",
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance",
+        "skills/audit-implement/SKILL.md: exact subject/configuration/evidence currentness and bounded support without authority"
+      ],
+      "substantive_receiving": "Version and affected-dependency comparison constrain reuse; unchanged valid evidence remains reusable. No universal contract worksheet or blanket requalification.",
+      "separate_safety_source_mutation_warranted": false,
+      "assessment_scope": "LAW base 05756e7ecf781de05bdc1a75d61b590013ea3d49; root shared CSS deltas proposed, not tested or accepted by this receiver",
+      "original_source_identity_preserved": true
+    },
+    {
+      "property_id": "ESS-013",
+      "disposition": "SHARED_REFINEMENT_NO_SEPARATE_SAFETY_DELTA",
+      "native_anchors": [
+        "skills/implementaudit/references/child-agents.md: independence, bounded delegation and actual resource/authority contracts",
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance",
+        "skills/implementaudit/references/audit-playbook.md: conditional systems-security profile (protected consequence, unacceptable state, current authority, shared cause, recovery)"
+      ],
+      "substantive_receiving": "Actual common causes and evidence origin matter. Root's shared dependence refinement should preserve useful correlated information while refusing independent-replication credit; it must not invent physical channel probabilities for reviewers.",
+      "separate_safety_source_mutation_warranted": false,
+      "assessment_scope": "LAW base 05756e7ecf781de05bdc1a75d61b590013ea3d49; root shared CSS deltas proposed, not tested or accepted by this receiver",
+      "original_source_identity_preserved": true
+    },
+    {
+      "property_id": "ESS-014",
+      "disposition": "SCOPED_NATIVE_NO_SOURCE_DELTA",
+      "native_anchors": [
+        "skills/implementaudit/references/audit-playbook.md: conditional systems-security profile (protected consequence, unacceptable state, current authority, shared cause, recovery)",
+        "skills/implementaudit/references/child-agents.md: independence, bounded delegation and actual resource/authority contracts",
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle"
+      ],
+      "substantive_receiving": "Claim-specific independence/common-cause checks are already native. Correlated redundancy may help under its actual model; a voter may worsen it. Retain applicable separation duties; do not demand universal independence.",
+      "separate_safety_source_mutation_warranted": false,
+      "assessment_scope": "LAW base 05756e7ecf781de05bdc1a75d61b590013ea3d49; root shared CSS deltas proposed, not tested or accepted by this receiver",
+      "original_source_identity_preserved": true
+    },
+    {
+      "property_id": "ESS-015",
+      "disposition": "CONDITIONAL_METHOD_NO_AUTOMATIC_ADOPTION",
+      "native_anchors": [
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle",
+        "skills/audit-assess/SKILL.md: immutable packet, proved fresh independence, claim-level findings without acceptance"
+      ],
+      "substantive_receiving": "Smallest adequate method portfolio with uncovered questions and total burden; method plurality is conditional. No quota of complementary methods.",
+      "separate_safety_source_mutation_warranted": false,
+      "assessment_scope": "LAW base 05756e7ecf781de05bdc1a75d61b590013ea3d49; root shared CSS deltas proposed, not tested or accepted by this receiver",
+      "original_source_identity_preserved": true
+    },
+    {
+      "property_id": "ESS-016",
+      "disposition": "SHARED_COGNITIVE_OWNER_NO_SEPARATE_SAFETY_DELTA",
+      "native_anchors": [
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle",
+        "skills/implementaudit/references/child-agents.md: independence, bounded delegation and actual resource/authority contracts",
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance"
+      ],
+      "substantive_receiving": "Actual residual work, peak demand, available intervention capability and authority already gate protective credit. Root's cue-validity refinement addresses a bounded cognitive gap without making all safety work a CWA programme.",
+      "separate_safety_source_mutation_warranted": false,
+      "assessment_scope": "LAW base 05756e7ecf781de05bdc1a75d61b590013ea3d49; root shared CSS deltas proposed, not tested or accepted by this receiver",
+      "original_source_identity_preserved": true
+    },
+    {
+      "property_id": "ESS-017",
+      "disposition": "ADEQUATE_STRONGER_NATIVE_NO_SOURCE_DELTA",
+      "native_anchors": [
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle",
+        "skills/implementaudit/references/child-agents.md: independence, bounded delegation and actual resource/authority contracts",
+        "skills/implementaudit/SKILL.md: sole governor, evidence/authority separation and progressive reference routing"
+      ],
+      "substantive_receiving": "Authority, capability, access, information and practical availability remain separate; nominal role/slot does not suffice. One competent authorized actor can meet multiple logical conditions unless actual required separation applies.",
+      "separate_safety_source_mutation_warranted": false,
+      "assessment_scope": "LAW base 05756e7ecf781de05bdc1a75d61b590013ea3d49; root shared CSS deltas proposed, not tested or accepted by this receiver",
+      "original_source_identity_preserved": true
+    },
+    {
+      "property_id": "ESS-018",
+      "disposition": "SCOPED_NATIVE_NO_SOURCE_DELTA",
+      "native_anchors": [
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance",
+        "skills/implementaudit/SKILL.md: sole governor, evidence/authority separation and progressive reference routing",
+        "skills/implementaudit/references/terminology-integration.md: native parent and triggered method attachment; no glossary-only adoption"
+      ],
+      "substantive_receiving": "Existing finding/owner/evidence and configuration links preserve the relevant trace. A dedicated universal hazard ledger or matrix is not required and is not established as a native gap.",
+      "separate_safety_source_mutation_warranted": false,
+      "assessment_scope": "LAW base 05756e7ecf781de05bdc1a75d61b590013ea3d49; root shared CSS deltas proposed, not tested or accepted by this receiver",
+      "original_source_identity_preserved": true
+    },
+    {
+      "property_id": "ESS-019",
+      "disposition": "ADEQUATE_NATIVE_NO_SOURCE_DELTA",
+      "native_anchors": [
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle",
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance"
+      ],
+      "substantive_receiving": "Hard constraints, stakeholder disagreement, uncertainty, dominance and sensitivity are retained before optimization. Ordinal cells are not cardinal risk or authority.",
+      "separate_safety_source_mutation_warranted": false,
+      "assessment_scope": "LAW base 05756e7ecf781de05bdc1a75d61b590013ea3d49; root shared CSS deltas proposed, not tested or accepted by this receiver",
+      "original_source_identity_preserved": true
+    },
+    {
+      "property_id": "ESS-020",
+      "disposition": "ADEQUATE_STRONGER_NATIVE_NO_SOURCE_DELTA",
+      "native_anchors": [
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle",
+        "skills/implementaudit/references/lean-operating-discipline.md: authoritative consumer, total burden, retirement and preserved obligations",
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance"
+      ],
+      "substantive_receiving": "Consequence, reversibility, coupling, observability and recovery drive depth; direct adequate work stays cheap. Existing whole-burden LAW additions are retained rather than duplicated.",
+      "separate_safety_source_mutation_warranted": false,
+      "assessment_scope": "LAW base 05756e7ecf781de05bdc1a75d61b590013ea3d49; root shared CSS deltas proposed, not tested or accepted by this receiver",
+      "original_source_identity_preserved": true
+    },
+    {
+      "property_id": "ESS-021",
+      "disposition": "ADEQUATE_STRONGER_NATIVE_NO_SOURCE_DELTA",
+      "native_anchors": [
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle",
+        "skills/implementaudit/SKILL.md: sole governor, evidence/authority separation and progressive reference routing",
+        "skills/audit-implement/SKILL.md: exact subject/configuration/evidence currentness and bounded support without authority"
+      ],
+      "substantive_receiving": "Entitled acceptance and actual rights remain separate from evidence strength and child support. Current residual risk must have its legitimate decision owner; this commission grants no historical UNKNOWN effects.",
+      "separate_safety_source_mutation_warranted": false,
+      "assessment_scope": "LAW base 05756e7ecf781de05bdc1a75d61b590013ea3d49; root shared CSS deltas proposed, not tested or accepted by this receiver",
+      "original_source_identity_preserved": true
+    },
+    {
+      "property_id": "ESS-022",
+      "disposition": "DOMAIN_BOUND_ONLY_NO_GENERAL_ADOPTION",
+      "native_anchors": [
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle",
+        "skills/implementaudit/references/audit-playbook.md: conditional systems-security profile (protected consequence, unacceptable state, current authority, shared cause, recovery)"
+      ],
+      "substantive_receiving": "ALARP/SFAIRP remains jurisdiction-specific proportionality reasoning. General control/cost comparison does not import universal legal thresholds or authorize waiver.",
+      "separate_safety_source_mutation_warranted": false,
+      "assessment_scope": "LAW base 05756e7ecf781de05bdc1a75d61b590013ea3d49; root shared CSS deltas proposed, not tested or accepted by this receiver",
+      "original_source_identity_preserved": true
+    },
+    {
+      "property_id": "ESS-023",
+      "disposition": "DOMAIN_BOUND_ONLY_NO_GENERAL_ADOPTION",
+      "native_anchors": [
+        "skills/implementaudit/references/audit-playbook.md: conditional systems-security profile (protected consequence, unacceptable state, current authority, shared cause, recovery)",
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle"
+      ],
+      "substantive_receiving": "Distinct barrier functions and shared dependencies matter where the hazard requires them. Elimination or one adequate barrier can be enough; no default stacked defenses or full high-integrity programme.",
+      "separate_safety_source_mutation_warranted": false,
+      "assessment_scope": "LAW base 05756e7ecf781de05bdc1a75d61b590013ea3d49; root shared CSS deltas proposed, not tested or accepted by this receiver",
+      "original_source_identity_preserved": true
+    },
+    {
+      "property_id": "ESS-024",
+      "disposition": "DOMAIN_BOUND_ONLY_NO_GENERAL_ADOPTION",
+      "native_anchors": [
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle",
+        "skills/implementaudit/references/audit-playbook.md: conditional systems-security profile (protected consequence, unacceptable state, current authority, shared cause, recovery)"
+      ],
+      "substantive_receiving": "Domain integrity/assurance classifications remain conditional on actual functions and applicable regimes. A label or SIL is not total-system safety probability; no generic level taxonomy added.",
+      "separate_safety_source_mutation_warranted": false,
+      "assessment_scope": "LAW base 05756e7ecf781de05bdc1a75d61b590013ea3d49; root shared CSS deltas proposed, not tested or accepted by this receiver",
+      "original_source_identity_preserved": true
+    },
+    {
+      "property_id": "ESS-025",
+      "disposition": "SHARED_REFINEMENT_NO_SEPARATE_SAFETY_DELTA",
+      "native_anchors": [
+        "skills/implementaudit/references/child-agents.md: independence, bounded delegation and actual resource/authority contracts",
+        "skills/audit-assess/SKILL.md: immutable packet, proved fresh independence, claim-level findings without acceptance",
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance"
+      ],
+      "substantive_receiving": "Evidence relevance, provenance and distinct error mechanisms matter more than counts. Shared dependence clarification retains actual required independent review and allows modeled conditional information.",
+      "separate_safety_source_mutation_warranted": false,
+      "assessment_scope": "LAW base 05756e7ecf781de05bdc1a75d61b590013ea3d49; root shared CSS deltas proposed, not tested or accepted by this receiver",
+      "original_source_identity_preserved": true
+    },
+    {
+      "property_id": "ESS-026",
+      "disposition": "SCOPED_NATIVE_NO_SOURCE_DELTA",
+      "native_anchors": [
+        "skills/audit-implement/SKILL.md: exact subject/configuration/evidence currentness and bounded support without authority",
+        "skills/audit-assess/SKILL.md: immutable packet, proved fresh independence, claim-level findings without acceptance",
+        "skills/implementaudit/SKILL.md: sole governor, evidence/authority separation and progressive reference routing"
+      ],
+      "substantive_receiving": "Native bounded claims, evidence, limitations, defeaters and authority already form the needed argument. No mandatory notation or full safety-case artifact.",
+      "separate_safety_source_mutation_warranted": false,
+      "assessment_scope": "LAW base 05756e7ecf781de05bdc1a75d61b590013ea3d49; root shared CSS deltas proposed, not tested or accepted by this receiver",
+      "original_source_identity_preserved": true
+    },
+    {
+      "property_id": "ESS-027",
+      "disposition": "ADEQUATE_STRONGER_NATIVE_NO_SOURCE_DELTA",
+      "native_anchors": [
+        "skills/audit-assess/SKILL.md: immutable packet, proved fresh independence, claim-level findings without acceptance",
+        "skills/audit-implement/SKILL.md: exact subject/configuration/evidence currentness and bounded support without authority",
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance"
+      ],
+      "substantive_receiving": "Current immutable-packet adversarial review and bounded support retain contrary evidence and unresolved premises; no ceremonial challenge board is needed.",
+      "separate_safety_source_mutation_warranted": false,
+      "assessment_scope": "LAW base 05756e7ecf781de05bdc1a75d61b590013ea3d49; root shared CSS deltas proposed, not tested or accepted by this receiver",
+      "original_source_identity_preserved": true
+    },
+    {
+      "property_id": "ESS-028",
+      "disposition": "ADEQUATE_STRONGER_NATIVE_NO_SOURCE_DELTA",
+      "native_anchors": [
+        "skills/audit-implement/SKILL.md: exact subject/configuration/evidence currentness and bounded support without authority",
+        "skills/implementaudit/SKILL.md: sole governor, evidence/authority separation and progressive reference routing",
+        "skills/audit-state/SKILL.md: bounded rehydration without currentness, mutation, custody or resume authority"
+      ],
+      "substantive_receiving": "Exact source/package/installed/subject identities and currentness are distinct; a hash does not prove present applicability. Current canonical authority owner remains untouched.",
+      "separate_safety_source_mutation_warranted": false,
+      "assessment_scope": "LAW base 05756e7ecf781de05bdc1a75d61b590013ea3d49; root shared CSS deltas proposed, not tested or accepted by this receiver",
+      "original_source_identity_preserved": true
+    },
+    {
+      "property_id": "ESS-029",
+      "disposition": "ADEQUATE_NATIVE_NO_SOURCE_DELTA",
+      "native_anchors": [
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle",
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance",
+        "skills/audit-implement/SKILL.md: exact subject/configuration/evidence currentness and bounded support without authority"
+      ],
+      "substantive_receiving": "Re-establish affected claims and preserve justified unaffected evidence. Pre-assured adaptation can retain identity within its actual envelope; no full requalification by default.",
+      "separate_safety_source_mutation_warranted": false,
+      "assessment_scope": "LAW base 05756e7ecf781de05bdc1a75d61b590013ea3d49; root shared CSS deltas proposed, not tested or accepted by this receiver",
+      "original_source_identity_preserved": true
+    },
+    {
+      "property_id": "ESS-030",
+      "disposition": "SCOPED_NATIVE_NO_SOURCE_DELTA",
+      "native_anchors": [
+        "skills/audit-state/SKILL.md: bounded rehydration without currentness, mutation, custody or resume authority",
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance",
+        "skills/implementaudit/SKILL.md: sole governor, evidence/authority separation and progressive reference routing"
+      ],
+      "substantive_receiving": "Native current-state and evidence invalidation owners cover relevant live premises. A passive stable mechanism may need event-triggered review, not continuous instrumentation or an added living-case service.",
+      "separate_safety_source_mutation_warranted": false,
+      "assessment_scope": "LAW base 05756e7ecf781de05bdc1a75d61b590013ea3d49; root shared CSS deltas proposed, not tested or accepted by this receiver",
+      "original_source_identity_preserved": true
+    },
+    {
+      "property_id": "ESS-031",
+      "disposition": "ADEQUATE_STRONGER_NATIVE_NO_SOURCE_DELTA",
+      "native_anchors": [
+        "skills/implementaudit/references/child-agents.md: independence, bounded delegation and actual resource/authority contracts",
+        "skills/audit-assess/SKILL.md: immutable packet, proved fresh independence, claim-level findings without acceptance"
+      ],
+      "substantive_receiving": "Fresh-context non-author challenge, exact packet and actual reviewer competence/access are already required when triggered. Counts alone supply no protection; required separate acceptance remains distinct.",
+      "separate_safety_source_mutation_warranted": false,
+      "assessment_scope": "LAW base 05756e7ecf781de05bdc1a75d61b590013ea3d49; root shared CSS deltas proposed, not tested or accepted by this receiver",
+      "original_source_identity_preserved": true
+    },
+    {
+      "property_id": "ESS-032",
+      "disposition": "CONDITIONAL_METHOD_NO_AUTOMATIC_ADOPTION",
+      "native_anchors": [
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance",
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle",
+        "skills/audit-implement/SKILL.md: exact subject/configuration/evidence currentness and bounded support without authority"
+      ],
+      "substantive_receiving": "Formal proof can settle a finite invariant while empirical/physical correspondence remains separate. No formal-tool mandate or all-method bundle follows.",
+      "separate_safety_source_mutation_warranted": false,
+      "assessment_scope": "LAW base 05756e7ecf781de05bdc1a75d61b590013ea3d49; root shared CSS deltas proposed, not tested or accepted by this receiver",
+      "original_source_identity_preserved": true
+    },
+    {
+      "property_id": "ESS-033",
+      "disposition": "SCOPED_NATIVE_NO_SOURCE_DELTA",
+      "native_anchors": [
+        "skills/implementaudit/references/audit-playbook.md: conditional systems-security profile (protected consequence, unacceptable state, current authority, shared cause, recovery)",
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle"
+      ],
+      "substantive_receiving": "Existing systems-security profile already owns actual shared safety/security controls, feedback, permissions and recovery. Add no second safety-security programme or generic adversary when no path exists.",
+      "separate_safety_source_mutation_warranted": false,
+      "assessment_scope": "LAW base 05756e7ecf781de05bdc1a75d61b590013ea3d49; root shared CSS deltas proposed, not tested or accepted by this receiver",
+      "original_source_identity_preserved": true
+    },
+    {
+      "property_id": "ESS-034",
+      "disposition": "ADEQUATE_NATIVE_NO_SOURCE_DELTA",
+      "native_anchors": [
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle",
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance"
+      ],
+      "substantive_receiving": "LAW actionability and response-capacity checks preserve real event, timely authorized response, false/missed cost and effect. A passive control can eliminate the human-alarm need; no maximum-sensitivity rule.",
+      "separate_safety_source_mutation_warranted": false,
+      "assessment_scope": "LAW base 05756e7ecf781de05bdc1a75d61b590013ea3d49; root shared CSS deltas proposed, not tested or accepted by this receiver",
+      "original_source_identity_preserved": true
+    },
+    {
+      "property_id": "ESS-035",
+      "disposition": "ADEQUATE_STRONGER_NATIVE_NO_SOURCE_DELTA",
+      "native_anchors": [
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance",
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle"
+      ],
+      "substantive_receiving": "P4-3 actual state/effect recovery and P4-17 required function preclude equating stop/command success with containment. Do not duplicate established LAW recovery semantics.",
+      "separate_safety_source_mutation_warranted": false,
+      "assessment_scope": "LAW base 05756e7ecf781de05bdc1a75d61b590013ea3d49; root shared CSS deltas proposed, not tested or accepted by this receiver",
+      "original_source_identity_preserved": true
+    },
+    {
+      "property_id": "ESS-036",
+      "disposition": "SCOPED_NATIVE_NO_SOURCE_DELTA",
+      "native_anchors": [
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle",
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance"
+      ],
+      "substantive_receiving": "Existing conditional bounded observable degradation recognizes harmful stopping and actual recovery. The thermal construction is analytical and does not justify new production-operation authority or a universal continuation preference.",
+      "separate_safety_source_mutation_warranted": false,
+      "assessment_scope": "LAW base 05756e7ecf781de05bdc1a75d61b590013ea3d49; root shared CSS deltas proposed, not tested or accepted by this receiver",
+      "original_source_identity_preserved": true
+    },
+    {
+      "property_id": "ESS-037",
+      "disposition": "ADEQUATE_NATIVE_WITH_PROTECTED_RESIDUAL",
+      "native_anchors": [
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance",
+        "skills/implementaudit/SKILL.md: sole governor, evidence/authority separation and progressive reference routing",
+        "skills/audit-state/SKILL.md: bounded rehydration without currentness, mutation, custody or resume authority"
+      ],
+      "substantive_receiving": "Current restored constraints/feedback, actual authority and received residuals govern recovery. Historical August missing activation and GHK_RECOVERY_AUTHORITY_ENGINEERING native recovery remain unproved; no retry/reconciliation/cleanup/compensation grant.",
+      "separate_safety_source_mutation_warranted": false,
+      "assessment_scope": "LAW base 05756e7ecf781de05bdc1a75d61b590013ea3d49; root shared CSS deltas proposed, not tested or accepted by this receiver",
+      "original_source_identity_preserved": true
+    },
+    {
+      "property_id": "ESS-038",
+      "disposition": "DOMAIN_BOUND_ONLY_NO_GENERAL_ADOPTION",
+      "native_anchors": [
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle",
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance",
+        "skills/implementaudit/SKILL.md: sole governor, evidence/authority separation and progressive reference routing"
+      ],
+      "substantive_receiving": "A legitimate temporary exception needs current bounded authority, exposure/configuration/time and adequate compensation. Existing native scope/authority/recovery owners remain; no observed false pass justifies a new waiver workflow or checker quota.",
+      "separate_safety_source_mutation_warranted": false,
+      "assessment_scope": "LAW base 05756e7ecf781de05bdc1a75d61b590013ea3d49; root shared CSS deltas proposed, not tested or accepted by this receiver",
+      "original_source_identity_preserved": true
+    },
+    {
+      "property_id": "ESS-039",
+      "disposition": "SCOPED_NATIVE_NO_SOURCE_DELTA",
+      "native_anchors": [
+        "skills/audit-andon/SKILL.md: facts before causal claims, local/systemic distinction and returned countermeasure/evidence obligations",
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance",
+        "skills/implementaudit/references/lean-operating-discipline.md: authoritative consumer, total burden, retirement and preserved obligations"
+      ],
+      "substantive_receiving": "Facts, observation limits, real consumer and owned follow-through matter. Reports/near misses can support learning under exposure/incentive limits; no compulsory reporting programme.",
+      "separate_safety_source_mutation_warranted": false,
+      "assessment_scope": "LAW base 05756e7ecf781de05bdc1a75d61b590013ea3d49; root shared CSS deltas proposed, not tested or accepted by this receiver",
+      "original_source_identity_preserved": true
+    },
+    {
+      "property_id": "ESS-040",
+      "disposition": "SCOPED_NATIVE_NO_SOURCE_DELTA",
+      "native_anchors": [
+        "skills/audit-andon/SKILL.md: facts before causal claims, local/systemic distinction and returned countermeasure/evidence obligations",
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle",
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance"
+      ],
+      "substantive_receiving": "Existing causal alternatives, systemic-versus-local diagnosis and prospective learning/evidence objectives support bounded inquiry. An unchanged realized action does not alone remove a genuine learning/accountability duty.",
+      "separate_safety_source_mutation_warranted": false,
+      "assessment_scope": "LAW base 05756e7ecf781de05bdc1a75d61b590013ea3d49; root shared CSS deltas proposed, not tested or accepted by this receiver",
+      "original_source_identity_preserved": true
+    },
+    {
+      "property_id": "ESS-041",
+      "disposition": "ADEQUATE_NATIVE_NO_SOURCE_DELTA",
+      "native_anchors": [
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance",
+        "skills/audit-andon/SKILL.md: facts before causal claims, local/systemic distinction and returned countermeasure/evidence obligations",
+        "skills/implementaudit/SKILL.md: sole governor, evidence/authority separation and progressive reference routing"
+      ],
+      "substantive_receiving": "Implementation, current effect and recurring causal effectiveness are distinct; native Smoke A/B, explicit result scope and follow-up obligations preserve this. Administrative closure alone is not prevention.",
+      "separate_safety_source_mutation_warranted": false,
+      "assessment_scope": "LAW base 05756e7ecf781de05bdc1a75d61b590013ea3d49; root shared CSS deltas proposed, not tested or accepted by this receiver",
+      "original_source_identity_preserved": true
+    },
+    {
+      "property_id": "ESS-042",
+      "disposition": "SCOPED_NATIVE_NO_SOURCE_DELTA",
+      "native_anchors": [
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle",
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance",
+        "skills/implementaudit/references/lean-operating-discipline.md: authoritative consumer, total burden, retirement and preserved obligations"
+      ],
+      "substantive_receiving": "Decision-linked indicators and evaluator fitness require relevant denominators, thresholds and actual response. A direct control-state observation can dominate proxies; no dashboard mandate.",
+      "separate_safety_source_mutation_warranted": false,
+      "assessment_scope": "LAW base 05756e7ecf781de05bdc1a75d61b590013ea3d49; root shared CSS deltas proposed, not tested or accepted by this receiver",
+      "original_source_identity_preserved": true
+    },
+    {
+      "property_id": "ESS-043",
+      "disposition": "SCOPED_NATIVE_NO_SOURCE_DELTA",
+      "native_anchors": [
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle",
+        "skills/implementaudit/references/child-agents.md: independence, bounded delegation and actual resource/authority contracts",
+        "skills/implementaudit/references/lean-operating-discipline.md: authoritative consumer, total burden, retirement and preserved obligations"
+      ],
+      "substantive_receiving": "Actual resources, shifted burden, conflicting constraints and actor rights govern feasible work. No universal culture programme; evidenced individual agency remains.",
+      "separate_safety_source_mutation_warranted": false,
+      "assessment_scope": "LAW base 05756e7ecf781de05bdc1a75d61b590013ea3d49; root shared CSS deltas proposed, not tested or accepted by this receiver",
+      "original_source_identity_preserved": true
+    },
+    {
+      "property_id": "ESS-044",
+      "disposition": "DOMAIN_BOUND_ONLY_NO_GENERAL_ADOPTION",
+      "native_anchors": [
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle",
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance",
+        "skills/implementaudit/references/audit-playbook.md: conditional systems-security profile (protected consequence, unacceptable state, current authority, shared cause, recovery)"
+      ],
+      "substantive_receiving": "Actual supplier interface, changed assumptions and integration claim remain the integrator's burden. Bounded lot acceptance does not prove whole integration or process restoration.",
+      "separate_safety_source_mutation_warranted": false,
+      "assessment_scope": "LAW base 05756e7ecf781de05bdc1a75d61b590013ea3d49; root shared CSS deltas proposed, not tested or accepted by this receiver",
+      "original_source_identity_preserved": true
+    },
+    {
+      "property_id": "ESS-045",
+      "disposition": "SCOPED_NATIVE_WITH_EXPLICIT_UNRESOLVED",
+      "native_anchors": [
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle",
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance",
+        "skills/implementaudit/SKILL.md: sole governor, evidence/authority separation and progressive reference routing"
+      ],
+      "substantive_receiving": "Adaptive decisions remain within actual state, envelope and authority; U02 ESS045→ECSE50 lacks validated timely human-state inference for a specified policy. No workload-derived authority transfer or physical-to-human law is adopted.",
+      "separate_safety_source_mutation_warranted": false,
+      "assessment_scope": "LAW base 05756e7ecf781de05bdc1a75d61b590013ea3d49; root shared CSS deltas proposed, not tested or accepted by this receiver",
+      "original_source_identity_preserved": true
+    },
+    {
+      "property_id": "ESS-046",
+      "disposition": "ADEQUATE_STRONGER_NATIVE_NO_SOURCE_DELTA",
+      "native_anchors": [
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle",
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance",
+        "skills/implementaudit/references/lean-operating-discipline.md: authoritative consumer, total burden, retirement and preserved obligations"
+      ],
+      "substantive_receiving": "An authoritative complete current discriminator settles its exact claim; acquisition cost, different claims and actual applicability remain separate. A cheap replacement cannot hide propagated severe harm.",
+      "separate_safety_source_mutation_warranted": false,
+      "assessment_scope": "LAW base 05756e7ecf781de05bdc1a75d61b590013ea3d49; root shared CSS deltas proposed, not tested or accepted by this receiver",
+      "original_source_identity_preserved": true
+    },
+    {
+      "property_id": "ESS-047",
+      "disposition": "ADEQUATE_NATIVE_NO_SOURCE_DELTA",
+      "native_anchors": [
+        "skills/implementaudit/references/lean-operating-discipline.md: authoritative consumer, total burden, retirement and preserved obligations",
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle"
+      ],
+      "substantive_receiving": "Existing retirement retains pending descendants, supported older products, transferred duties and credible latent consumers. Silence or low activation is not no value; hypothetical indefinite use is not unlimited justification.",
+      "separate_safety_source_mutation_warranted": false,
+      "assessment_scope": "LAW base 05756e7ecf781de05bdc1a75d61b590013ea3d49; root shared CSS deltas proposed, not tested or accepted by this receiver",
+      "original_source_identity_preserved": true
+    },
+    {
+      "property_id": "ESS-048",
+      "disposition": "ADEQUATE_NATIVE_NO_SOURCE_DELTA",
+      "native_anchors": [
+        "skills/implementaudit/references/lean-operating-discipline.md: authoritative consumer, total burden, retirement and preserved obligations",
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle"
+      ],
+      "substantive_receiving": "Actual or credible latent decision, verification, learning/accountability and retention purposes justify artifacts. Immediate action change is not required on each use; current adequate evidence can eliminate duplicate acquisition.",
+      "separate_safety_source_mutation_warranted": false,
+      "assessment_scope": "LAW base 05756e7ecf781de05bdc1a75d61b590013ea3d49; root shared CSS deltas proposed, not tested or accepted by this receiver",
+      "original_source_identity_preserved": true
+    },
+    {
+      "property_id": "ESS-049",
+      "disposition": "SCOPED_METHOD_NO_AUTOMATIC_ADOPTION",
+      "native_anchors": [
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle",
+        "skills/implementaudit/references/audit-playbook.md: conditional systems-security profile (protected consequence, unacceptable state, current authority, shared cause, recovery)",
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance"
+      ],
+      "substantive_receiving": "Elimination/passive/direct controls are legitimate alternatives to human/procedural protection when they meet the actual need. Domain control hierarchy is not a universal requirement for new product mechanisms.",
+      "separate_safety_source_mutation_warranted": false,
+      "assessment_scope": "LAW base 05756e7ecf781de05bdc1a75d61b590013ea3d49; root shared CSS deltas proposed, not tested or accepted by this receiver",
+      "original_source_identity_preserved": true
+    },
+    {
+      "property_id": "ESS-050",
+      "disposition": "ADEQUATE_NATIVE_NO_SOURCE_DELTA",
+      "native_anchors": [
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle",
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance"
+      ],
+      "substantive_receiving": "Actual time/state limits, uncertainty and response capacity bound useful margin. No generic coefficient, invented clock or silent deadline relaxation; a tight proven finite bound may suffice.",
+      "separate_safety_source_mutation_warranted": false,
+      "assessment_scope": "LAW base 05756e7ecf781de05bdc1a75d61b590013ea3d49; root shared CSS deltas proposed, not tested or accepted by this receiver",
+      "original_source_identity_preserved": true
+    },
+    {
+      "property_id": "ESS-051",
+      "disposition": "ADEQUATE_STRONGER_NATIVE_NO_SOURCE_DELTA",
+      "native_anchors": [
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance",
+        "skills/audit-implement/SKILL.md: exact subject/configuration/evidence currentness and bounded support without authority",
+        "skills/audit-state/SKILL.md: bounded rehydration without currentness, mutation, custody or resume authority"
+      ],
+      "substantive_receiving": "Claim-critical premises and current relevant evidence govern transfer and action; failed/unobserved premises leave the dependent claim unestablished. An enforced invariant need not acquire a register.",
+      "separate_safety_source_mutation_warranted": false,
+      "assessment_scope": "LAW base 05756e7ecf781de05bdc1a75d61b590013ea3d49; root shared CSS deltas proposed, not tested or accepted by this receiver",
+      "original_source_identity_preserved": true
+    },
+    {
+      "property_id": "ESS-052",
+      "disposition": "ADEQUATE_NATIVE_WITH_PROTECTED_RESIDUAL",
+      "native_anchors": [
+        "skills/audit-state/SKILL.md: bounded rehydration without currentness, mutation, custody or resume authority",
+        "skills/implementaudit/SKILL.md: sole governor, evidence/authority separation and progressive reference routing",
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance"
+      ],
+      "substantive_receiving": "Current bounded reconstruction and durable obligations exist at native continuity owners. This does not upgrade historical protected UNKNOWN or prove native canonical recovery; no duplicate state registry.",
+      "separate_safety_source_mutation_warranted": false,
+      "assessment_scope": "LAW base 05756e7ecf781de05bdc1a75d61b590013ea3d49; root shared CSS deltas proposed, not tested or accepted by this receiver",
+      "original_source_identity_preserved": true
+    },
+    {
+      "property_id": "ESS-053",
+      "disposition": "ADEQUATE_STRONGER_NATIVE_NO_SOURCE_DELTA",
+      "native_anchors": [
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance",
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle",
+        "skills/implementaudit/SKILL.md: sole governor, evidence/authority separation and progressive reference routing"
+      ],
+      "substantive_receiving": "LAW actual effects, required function, integrated dependencies and recovery verification cover the intended end state. An earlier command/restore endpoint cannot prove a later required feedback state.",
+      "separate_safety_source_mutation_warranted": false,
+      "assessment_scope": "LAW base 05756e7ecf781de05bdc1a75d61b590013ea3d49; root shared CSS deltas proposed, not tested or accepted by this receiver",
+      "original_source_identity_preserved": true
+    },
+    {
+      "property_id": "ESS-054",
+      "disposition": "DOMAIN_BOUND_ONLY_NO_GENERAL_ADOPTION",
+      "native_anchors": [
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance",
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle",
+        "skills/implementaudit/references/audit-playbook.md: conditional systems-security profile (protected consequence, unacceptable state, current authority, shared cause, recovery)"
+      ],
+      "substantive_receiving": "Material transition configurations, altered assumptions, hold points, actual authority and exit criteria fit existing planning/recovery owners. Proven equivalent routine transitions remain reusable; no lifecycle bureaucracy by default.",
+      "separate_safety_source_mutation_warranted": false,
+      "assessment_scope": "LAW base 05756e7ecf781de05bdc1a75d61b590013ea3d49; root shared CSS deltas proposed, not tested or accepted by this receiver",
+      "original_source_identity_preserved": true
+    },
+    {
+      "property_id": "ESS-055",
+      "disposition": "REJECT_UNIVERSAL_RETAIN_BOUNDED_USE",
+      "native_anchors": [
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle",
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance"
+      ],
+      "substantive_receiving": "Reject ordinal risk-cell-as-objective-risk; preserve transparent coarse communication where fit and limitations/authority are explicit. No new scoring system.",
+      "separate_safety_source_mutation_warranted": false,
+      "assessment_scope": "LAW base 05756e7ecf781de05bdc1a75d61b590013ea3d49; root shared CSS deltas proposed, not tested or accepted by this receiver",
+      "original_source_identity_preserved": true
+    },
+    {
+      "property_id": "ESS-056",
+      "disposition": "REJECT_UNIVERSAL_RETAIN_PROPORTIONALITY",
+      "native_anchors": [
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle",
+        "skills/implementaudit/references/lean-operating-discipline.md: authoritative consumer, total burden, retirement and preserved obligations"
+      ],
+      "substantive_receiving": "Reject maximal assurance on every change; preserve existing consequence/impact depth, binding gates and adequate cheaper alternatives. Less work is not sufficient if it drops a real duty.",
+      "separate_safety_source_mutation_warranted": false,
+      "assessment_scope": "LAW base 05756e7ecf781de05bdc1a75d61b590013ea3d49; root shared CSS deltas proposed, not tested or accepted by this receiver",
+      "original_source_identity_preserved": true
+    },
+    {
+      "property_id": "ESS-057",
+      "disposition": "REJECT_SUFFICIENCY_RETAIN_BOUNDED_EVIDENCE",
+      "native_anchors": [
+        "skills/audit-implement/SKILL.md: exact subject/configuration/evidence currentness and bounded support without authority",
+        "skills/implementaudit/SKILL.md: sole governor, evidence/authority separation and progressive reference routing",
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance"
+      ],
+      "substantive_receiving": "Certification/conformance is bounded evidence, not current total safety. Installed/source/package/public states stay separate; applicable domain duties remain.",
+      "separate_safety_source_mutation_warranted": false,
+      "assessment_scope": "LAW base 05756e7ecf781de05bdc1a75d61b590013ea3d49; root shared CSS deltas proposed, not tested or accepted by this receiver",
+      "original_source_identity_preserved": true
+    },
+    {
+      "property_id": "ESS-058",
+      "disposition": "SHARED_STATISTICAL_REFINEMENT_NO_SEPARATE_SAFETY_DELTA",
+      "native_anchors": [
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance",
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle"
+      ],
+      "substantive_receiving": "Zero observed incidents require actual exposure, dependence and capture interpretation; no causal effectiveness or zero-risk inference. Root's empirical-units/dependence/signal refinement reinforces the existing statistical owner.",
+      "separate_safety_source_mutation_warranted": false,
+      "assessment_scope": "LAW base 05756e7ecf781de05bdc1a75d61b590013ea3d49; root shared CSS deltas proposed, not tested or accepted by this receiver",
+      "original_source_identity_preserved": true
+    },
+    {
+      "property_id": "ESS-059",
+      "disposition": "REJECT_TERMINAL_LABEL_RETAIN_CONTEXT",
+      "native_anchors": [
+        "skills/audit-andon/SKILL.md: facts before causal claims, local/systemic distinction and returned countermeasure/evidence obligations",
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance"
+      ],
+      "substantive_receiving": "Human error or awareness loss cannot close causal/accountability duties by itself; actual individual agency may still be relevant. Existing causal reconstruction owner suffices.",
+      "separate_safety_source_mutation_warranted": false,
+      "assessment_scope": "LAW base 05756e7ecf781de05bdc1a75d61b590013ea3d49; root shared CSS deltas proposed, not tested or accepted by this receiver",
+      "original_source_identity_preserved": true
+    },
+    {
+      "property_id": "ESS-060",
+      "disposition": "REJECT_AUTOMATICITY_RETAIN_SCOPED_REDUNDANCY",
+      "native_anchors": [
+        "skills/implementaudit/references/audit-playbook.md: conditional systems-security profile (protected consequence, unacceptable state, current authority, shared cause, recovery)",
+        "skills/implementaudit/references/child-agents.md: independence, bounded delegation and actual resource/authority contracts",
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle"
+      ],
+      "substantive_receiving": "More channels are not automatically safer; actual joint failure, voter and maintenance matter. Correlation need not eliminate value, and required separation remains binding. No new architecture is inferred.",
+      "separate_safety_source_mutation_warranted": false,
+      "assessment_scope": "LAW base 05756e7ecf781de05bdc1a75d61b590013ea3d49; root shared CSS deltas proposed, not tested or accepted by this receiver",
+      "original_source_identity_preserved": true
+    },
+    {
+      "property_id": "ESS-061",
+      "disposition": "SHARED_REFINEMENT_REJECT_COUNT_AS_ASSURANCE",
+      "native_anchors": [
+        "skills/implementaudit/references/child-agents.md: independence, bounded delegation and actual resource/authority contracts",
+        "skills/audit-assess/SKILL.md: immutable packet, proved fresh independence, claim-level findings without acceptance",
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance"
+      ],
+      "substantive_receiving": "Reviewer/citation/record counts do not establish independent information or strong assurance. Preserve required independent acceptance while allowing valid correlated observations to contribute under their actual dependence.",
+      "separate_safety_source_mutation_warranted": false,
+      "assessment_scope": "LAW base 05756e7ecf781de05bdc1a75d61b590013ea3d49; root shared CSS deltas proposed, not tested or accepted by this receiver",
+      "original_source_identity_preserved": true
+    },
+    {
+      "property_id": "ESS-062",
+      "disposition": "REJECT_SUFFICIENCY_RETAIN_BOUNDED_ARGUMENT",
+      "native_anchors": [
+        "skills/audit-implement/SKILL.md: exact subject/configuration/evidence currentness and bounded support without authority",
+        "skills/audit-assess/SKILL.md: immutable packet, proved fresh independence, claim-level findings without acceptance",
+        "skills/implementaudit/SKILL.md: sole governor, evidence/authority separation and progressive reference routing"
+      ],
+      "substantive_receiving": "A complete case or document cannot prove all hazards controlled. Native claim/evidence/currentness/unknown and authority ceilings already preserve that distinction.",
+      "separate_safety_source_mutation_warranted": false,
+      "assessment_scope": "LAW base 05756e7ecf781de05bdc1a75d61b590013ea3d49; root shared CSS deltas proposed, not tested or accepted by this receiver",
+      "original_source_identity_preserved": true
+    },
+    {
+      "property_id": "ESS-063",
+      "disposition": "REJECT_UNIVERSAL_RETAIN_FIT_METHOD",
+      "native_anchors": [
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle",
+        "skills/implementaudit/references/terminology-integration.md: native parent and triggered method attachment; no glossary-only adoption",
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance"
+      ],
+      "substantive_receiving": "No single method universally covers every causal class. One adequate bounded method may nevertheless suffice; no compulsory plurality.",
+      "separate_safety_source_mutation_warranted": false,
+      "assessment_scope": "LAW base 05756e7ecf781de05bdc1a75d61b590013ea3d49; root shared CSS deltas proposed, not tested or accepted by this receiver",
+      "original_source_identity_preserved": true
+    },
+    {
+      "property_id": "ESS-064",
+      "disposition": "REJECT_UNIVERSAL_RETAIN_SPECIFIC_PROHIBITIONS",
+      "native_anchors": [
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle",
+        "skills/implementaudit/references/audit-playbook.md: conditional systems-security profile (protected consequence, unacceptable state, current authority, shared cause, recovery)",
+        "skills/implementaudit/SKILL.md: sole governor, evidence/authority separation and progressive reference routing"
+      ],
+      "substantive_receiving": "No absolute physical zero-risk target is imported. Specific unacceptable states and binding prohibitions may remain strict; finite invariant proof retains its own exact scope.",
+      "separate_safety_source_mutation_warranted": false,
+      "assessment_scope": "LAW base 05756e7ecf781de05bdc1a75d61b590013ea3d49; root shared CSS deltas proposed, not tested or accepted by this receiver",
+      "original_source_identity_preserved": true
+    },
+    {
+      "property_id": "ESS-065",
+      "disposition": "REJECT_DIRECT_PROXY_RETAIN_SCOPED_INQUIRY",
+      "native_anchors": [
+        "skills/audit-andon/SKILL.md: facts before causal claims, local/systemic distinction and returned countermeasure/evidence obligations",
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance",
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle"
+      ],
+      "substantive_receiving": "A culture score is not direct causal control evidence. A targeted survey may inform an actual inquiry under construct/selection limits; no culture programme is added.",
+      "separate_safety_source_mutation_warranted": false,
+      "assessment_scope": "LAW base 05756e7ecf781de05bdc1a75d61b590013ea3d49; root shared CSS deltas proposed, not tested or accepted by this receiver",
+      "original_source_identity_preserved": true
+    },
+    {
+      "property_id": "ESS-066",
+      "disposition": "SUPERSEDED_METAPHOR_NATIVE_MECHANISM_RETAINED",
+      "native_anchors": [
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle",
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance",
+        "skills/implementaudit/references/audit-playbook.md: conditional systems-security profile (protected consequence, unacceptable state, current authority, shared cause, recovery)"
+      ],
+      "substantive_receiving": "Swiss-cheese communication may remain, but explicit causal/control/feedback and actual dependency owners carry mechanism claims. C07/C08 partial inputs do not establish total safety or novel runtime.",
+      "separate_safety_source_mutation_warranted": false,
+      "assessment_scope": "LAW base 05756e7ecf781de05bdc1a75d61b590013ea3d49; root shared CSS deltas proposed, not tested or accepted by this receiver",
+      "original_source_identity_preserved": true
+    },
+    {
+      "property_id": "ESS-067",
+      "disposition": "CONTESTED_UNIVERSAL_NO_AUTOMATIC_ADOPTION",
+      "native_anchors": [
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle",
+        "skills/implementaudit/references/terminology-integration.md: native parent and triggered method attachment; no glossary-only adoption",
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance"
+      ],
+      "substantive_receiving": "STPA is retained where unsafe control/interaction search has a consumer; no universal replacement or mandatory diagram. Existing native mechanisms are adequate without new branding.",
+      "separate_safety_source_mutation_warranted": false,
+      "assessment_scope": "LAW base 05756e7ecf781de05bdc1a75d61b590013ea3d49; root shared CSS deltas proposed, not tested or accepted by this receiver",
+      "original_source_identity_preserved": true
+    },
+    {
+      "property_id": "ESS-068",
+      "disposition": "CONTESTED_GENERAL_CLAIM_NO_AUTOMATIC_ADOPTION",
+      "native_anchors": [
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle",
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance",
+        "skills/audit-andon/SKILL.md: facts before causal claims, local/systemic distinction and returned countermeasure/evidence obligations"
+      ],
+      "substantive_receiving": "Only specific bounded adaptive/recovery mechanisms with actual hazard, feedback and authority are usable. Resilience terminology alone neither establishes efficacy nor supplies an operational grant.",
+      "separate_safety_source_mutation_warranted": false,
+      "assessment_scope": "LAW base 05756e7ecf781de05bdc1a75d61b590013ea3d49; root shared CSS deltas proposed, not tested or accepted by this receiver",
+      "original_source_identity_preserved": true
+    }
+  ],
+  "comparison_and_delivery_subjects": {
+    "main_at_commission": "fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5",
+    "received_law_composed_baseline": "05756e7ecf781de05bdc1a75d61b590013ea3d49",
+    "distinction": "Main fd74 retained the older P4-3 rollback-proof framing. LAW05756 supplies the actual-state/effect recovery correction in existing owners. NO_SOURCE_DELTA is relative to received LAW, not proof of main incorporation.",
+    "delivery_status": "Existing LAW owner implementation and qualification are a genuine applicable dependency pending delivery in the composed CSS join. This receiver neither duplicated LAW recovery engineering nor established main incorporation."
+  }
+}

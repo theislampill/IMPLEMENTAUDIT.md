@@ -1,0 +1,2 @@
+check-fanout-coverage-contract: ok
+fanout-coverage-contract.test: ok

@@ -1,0 +1,2866 @@
+{
+  "schema": "css-individual-receiving-disposition-index/1",
+  "selected_composed_source": "05756e7ecf781de05bdc1a75d61b590013ea3d49",
+  "observed_main": "fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5",
+  "count": 196,
+  "counts": {
+    "CSS-L1": 63,
+    "CSS-L2": 65,
+    "CSS-L3": 68
+  },
+  "original_disposition_label_counts": {
+    "CSS-L1": {
+      "ADEQUATE_NATIVE_SCOPE": 26,
+      "BOUNDED_METHOD_USE": 6,
+      "ADEQUATE_STRONGER_CONTROL": 4,
+      "ADEQUATE_WITH_RECOGNITION_REFINEMENT": 1,
+      "ADEQUATE_LAW_PRESERVED": 2,
+      "BOUNDED_CONDITIONAL_USE": 4,
+      "ADEQUATE_WITH_DEPENDENCE_CLARIFICATION": 2,
+      "ADEQUATE_WITH_STATISTICAL_REFINEMENT": 2,
+      "NO_GENERAL_ADOPTION": 2,
+      "UNRESOLVED_NO_AUTOMATIC_ADOPTION": 1,
+      "NO_SCORE_ORACLE": 1,
+      "DESCRIPTIVE_USE_ONLY": 1,
+      "REJECT_UNIVERSAL_KEEP_SCOPED_USE": 10,
+      "NARROW_SOURCE_IMPROVEMENT": 1
+    },
+    "CSS-L2": {
+      "ADEQUATE_AT_COMPOSED_SOURCE": 22,
+      "NARROW_APPLICATION_ONLY": 15,
+      "NARROW_PATCH_PROPOSED": 4,
+      "ADEQUATE_EXISTING_MAIN_OWNER": 6,
+      "ADEQUATE_WITH_SIGNAL_CLARIFICATION": 3,
+      "ADEQUATE_WITH_PARENT_SYNTHESIS": 1,
+      "ADEQUATE_AT_COMPOSED_SOURCE_HISTORICAL_PARTIAL_RETAINED": 3,
+      "NARROW_PATCH_PROPOSED_HISTORICAL_PARTIAL_RETAINED": 1,
+      "NARROW_APPLICATION_ONLY_UNRESOLVED_HUMAN_TRANSFER": 1,
+      "ADEQUATE_EXISTING_MAIN_OWNER_WITH_LAW_DETAIL": 1,
+      "NO_UNIVERSAL_ADOPTION": 4,
+      "NO_UNIVERSAL_ADOPTION_WITH_SIGNAL_CLARIFICATION": 1,
+      "NO_UNIVERSAL_ADOPTION_RETAIN_NATIVE_GATES": 1,
+      "NO_UNIVERSAL_ADOPTION_RETAIN_COMPETENCE": 1,
+      "NARROW_PATCH_PROPOSED_REJECT_COUNT_INFLATION": 1
+    },
+    "CSS-L3": {
+      "SCOPED_NATIVE_NO_SOURCE_DELTA": 14,
+      "CONDITIONAL_METHOD_NO_AUTOMATIC_ADOPTION": 6,
+      "ADEQUATE_STRONGER_NATIVE_NO_SOURCE_DELTA": 12,
+      "ADEQUATE_NATIVE_NO_SOURCE_DELTA": 9,
+      "SHARED_REFINEMENT_NO_SEPARATE_SAFETY_DELTA": 2,
+      "SHARED_COGNITIVE_OWNER_NO_SEPARATE_SAFETY_DELTA": 1,
+      "DOMAIN_BOUND_ONLY_NO_GENERAL_ADOPTION": 6,
+      "ADEQUATE_NATIVE_WITH_PROTECTED_RESIDUAL": 2,
+      "SCOPED_NATIVE_WITH_EXPLICIT_UNRESOLVED": 1,
+      "SCOPED_METHOD_NO_AUTOMATIC_ADOPTION": 1,
+      "REJECT_UNIVERSAL_RETAIN_BOUNDED_USE": 1,
+      "REJECT_UNIVERSAL_RETAIN_PROPORTIONALITY": 1,
+      "REJECT_SUFFICIENCY_RETAIN_BOUNDED_EVIDENCE": 1,
+      "SHARED_STATISTICAL_REFINEMENT_NO_SEPARATE_SAFETY_DELTA": 1,
+      "REJECT_TERMINAL_LABEL_RETAIN_CONTEXT": 1,
+      "REJECT_AUTOMATICITY_RETAIN_SCOPED_REDUNDANCY": 1,
+      "SHARED_REFINEMENT_REJECT_COUNT_AS_ASSURANCE": 1,
+      "REJECT_SUFFICIENCY_RETAIN_BOUNDED_ARGUMENT": 1,
+      "REJECT_UNIVERSAL_RETAIN_FIT_METHOD": 1,
+      "REJECT_UNIVERSAL_RETAIN_SPECIFIC_PROHIBITIONS": 1,
+      "REJECT_DIRECT_PROXY_RETAIN_SCOPED_INQUIRY": 1,
+      "SUPERSEDED_METAPHOR_NATIVE_MECHANISM_RETAINED": 1,
+      "CONTESTED_UNIVERSAL_NO_AUTOMATIC_ADOPTION": 1,
+      "CONTESTED_GENERAL_CLAIM_NO_AUTOMATIC_ADOPTION": 1
+    }
+  },
+  "rows": [
+    {
+      "property_id": "ECSE-01",
+      "unit": "CSS-L1",
+      "receiving_disposition": "ADEQUATE_NATIVE_SCOPE",
+      "reason": "Current material-dependency boundary and receiver state preserve joint work without requiring all stakeholders for a local task.",
+      "native_owners": [
+        "PD",
+        "HO"
+      ],
+      "original_receipt": "properties/cognitive.json",
+      "original_record_pointer": "/rows/0",
+      "original_record_sha256": "270be5fa8005bfca85885d8ad32f9d7476afb9e51d65cf3b548055f1194b6efc",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ECSE-02",
+      "unit": "CSS-L1",
+      "receiving_disposition": "BOUNDED_METHOD_USE",
+      "reason": "Goal/means/constraints may be represented by a checked small sketch; no full CWA adoption follows from a model's partial input.",
+      "native_owners": [
+        "PD",
+        "P4"
+      ],
+      "original_receipt": "properties/cognitive.json",
+      "original_record_pointer": "/rows/1",
+      "original_record_sha256": "6c60aedef263b8e02c04ac4539cae7cbb988d5c13794f815e00b9716fa974cbb",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ECSE-03",
+      "unit": "CSS-L1",
+      "receiving_disposition": "ADEQUATE_NATIVE_SCOPE",
+      "reason": "Durable authoritative state and evidence are tied to actual receiver reconstruction; a direct shared state remains adequate.",
+      "native_owners": [
+        "HO",
+        "RS"
+      ],
+      "original_receipt": "properties/cognitive.json",
+      "original_record_pointer": "/rows/2",
+      "original_record_sha256": "40406758cadee29108a69dd01eca6dc9a725093ed4bf0def2e00ccd91d11042b",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ECSE-04",
+      "unit": "CSS-L1",
+      "receiving_disposition": "ADEQUATE_NATIVE_SCOPE",
+      "reason": "Allocation requires coordination, actual permissions, dependencies and capacity; a stable separable assignment remains sufficient.",
+      "native_owners": [
+        "PD",
+        "P4"
+      ],
+      "original_receipt": "properties/cognitive.json",
+      "original_record_pointer": "/rows/3",
+      "original_record_sha256": "429436b27cad0b2d4d5dd1025d46271fb602e53cf06979555cce2f5b645d506e",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ECSE-05",
+      "unit": "CSS-L1",
+      "receiving_disposition": "ADEQUATE_NATIVE_SCOPE",
+      "reason": "Current grant and receiver capability constrain a real reassignment; role labels confer neither control nor transition completion.",
+      "native_owners": [
+        "PD",
+        "HO"
+      ],
+      "original_receipt": "properties/cognitive.json",
+      "original_record_pointer": "/rows/4",
+      "original_record_sha256": "1ce1aebc1e4ba0c1461343ccb1f3260e68422587b4c6c5f7963b7dbcde933289",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ECSE-06",
+      "unit": "CSS-L1",
+      "receiving_disposition": "ADEQUATE_NATIVE_SCOPE",
+      "reason": "Whole-flow burden includes verification, monitoring, exception/recovery and displaced work; useful partial automation is retained.",
+      "native_owners": [
+        "PD"
+      ],
+      "original_receipt": "properties/cognitive.json",
+      "original_record_pointer": "/rows/5",
+      "original_record_sha256": "80cab3bbf22cee0e5041494662f9fb1c4ffa0c2fa217c54d46051a0a9cc074f1",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ECSE-07",
+      "unit": "CSS-L1",
+      "receiving_disposition": "ADEQUATE_NATIVE_SCOPE",
+      "reason": "Current task state and permitted next action remain distinct; compact understood representations need no universal dashboard.",
+      "native_owners": [
+        "RS",
+        "HO",
+        "G"
+      ],
+      "original_receipt": "properties/cognitive.json",
+      "original_record_pointer": "/rows/6",
+      "original_record_sha256": "b5e952d1ef1a3b26146246ef8bb36141e8f4ddd45b3fe4035b13866388703e2c",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ECSE-08",
+      "unit": "CSS-L1",
+      "receiving_disposition": "ADEQUATE_STRONGER_CONTROL",
+      "reason": "Current async effect rule already separates request/receipt/local success from terminal world state; atomic visible actions need no artificial pending stages.",
+      "native_owners": [
+        "RS",
+        "HO"
+      ],
+      "original_receipt": "properties/cognitive.json",
+      "original_record_pointer": "/rows/7",
+      "original_record_sha256": "957aa64ce12c3df546ce6c2c5a08e900e3c86a9f91cda40b4c0f7c0532a39d2f",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ECSE-09",
+      "unit": "CSS-L1",
+      "receiving_disposition": "ADEQUATE_NATIVE_SCOPE",
+      "reason": "Identity, freshness, lineage and uncertainty invalidate only dependent claims; provenance never supplies truth or authority.",
+      "native_owners": [
+        "RS",
+        "HO",
+        "P4"
+      ],
+      "original_receipt": "properties/cognitive.json",
+      "original_record_pointer": "/rows/8",
+      "original_record_sha256": "a312990c49d555f9d3ac596709834d4efea9993b901b52398c3bfcd718c564f9",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ECSE-10",
+      "unit": "CSS-L1",
+      "receiving_disposition": "ADEQUATE_STRONGER_CONTROL",
+      "reason": "Independent intended-effect feedback is explicit for consequential async work; immediate reversible before/after remains direct.",
+      "native_owners": [
+        "RS",
+        "P4"
+      ],
+      "original_receipt": "properties/cognitive.json",
+      "original_record_pointer": "/rows/9",
+      "original_record_sha256": "546eef5c18d0593ea2a6db4febf4b2a9fa2cec50142e280d3f400ccf8f769007",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ECSE-11",
+      "unit": "CSS-L1",
+      "receiving_disposition": "ADEQUATE_WITH_RECOGNITION_REFINEMENT",
+      "reason": "Actual observation, competence, permission, time, control and recovery are required; ECSE63 sharpens only recognition-based competence credit.",
+      "native_owners": [
+        "PD",
+        "CA"
+      ],
+      "original_receipt": "properties/cognitive.json",
+      "original_record_pointer": "/rows/10",
+      "original_record_sha256": "7282e2f6ae27bbe3a232fcea3b946dfad11495f362c31d517ff245170a96e139",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ECSE-12",
+      "unit": "CSS-L1",
+      "receiving_disposition": "ADEQUATE_NATIVE_SCOPE",
+      "reason": "Nominal human presence/override cannot establish intervention; actual joint outcome and timing are separate empirical claims.",
+      "native_owners": [
+        "PD",
+        "P4"
+      ],
+      "original_receipt": "properties/cognitive.json",
+      "original_record_pointer": "/rows/11",
+      "original_record_sha256": "60a0915e22bd600863f125460ca39da75e97d77a6cf75708fe5e95f191b4b6b1",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ECSE-13",
+      "unit": "CSS-L1",
+      "receiving_disposition": "ADEQUATE_STRONGER_CONTROL",
+      "reason": "Receiver validates live continuation-critical state, pending effects, capability, authority and discrepancies; receipt is not acceptance.",
+      "native_owners": [
+        "HO"
+      ],
+      "original_receipt": "properties/cognitive.json",
+      "original_record_pointer": "/rows/12",
+      "original_record_sha256": "4169b4a1b706029d8112019b578e68f761c781a82f1e02323a48ef913fbb0e38",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ECSE-14",
+      "unit": "CSS-L1",
+      "receiving_disposition": "ADEQUATE_LAW_PRESERVED",
+      "reason": "LAW recovery already binds required recovered result, dependencies, concurrency, resources and response time; no serial-sum repair is evidenced.",
+      "native_owners": [
+        "P4-3",
+        "PD"
+      ],
+      "original_receipt": "properties/cognitive.json",
+      "original_record_pointer": "/rows/13",
+      "original_record_sha256": "ab7365cbcd58abe3ccdd8341780a8a789753588c48205a5ae44e4f7a5e1b9f32",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ECSE-15",
+      "unit": "CSS-L1",
+      "receiving_disposition": "BOUNDED_CONDITIONAL_USE",
+      "reason": "Retained infrequent duty requires actual current capability; training exposure is not transfer proof. Recognition-specific changed cues are covered by proposed ECSE63 refinement.",
+      "native_owners": [
+        "PD",
+        "CA"
+      ],
+      "original_receipt": "properties/cognitive.json",
+      "original_record_pointer": "/rows/14",
+      "original_record_sha256": "ac4df839503e00e60baa1fd4b897513b99c53d969ab3cd698cf6334b9a3e8b67",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ECSE-16",
+      "unit": "CSS-L1",
+      "receiving_disposition": "ADEQUATE_NATIVE_SCOPE",
+      "reason": "Choose warranted use using current evidence and alternatives; neither trust maximization nor mandatory distrust is adopted.",
+      "native_owners": [
+        "PD",
+        "P4"
+      ],
+      "original_receipt": "properties/cognitive.json",
+      "original_record_pointer": "/rows/15",
+      "original_record_sha256": "8c6974794a3aa50da0ceb7d59f5e86cb7feb269de976a336200f94cda946d9a5",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ECSE-17",
+      "unit": "CSS-L1",
+      "receiving_disposition": "ADEQUATE_NATIVE_SCOPE",
+      "reason": "Countermeasures must justify joint effects and checking burden; no forced delay or extra cognition for settled direct work.",
+      "native_owners": [
+        "PD",
+        "P4"
+      ],
+      "original_receipt": "properties/cognitive.json",
+      "original_record_pointer": "/rows/16",
+      "original_record_sha256": "e7d811000aa792c6b78b288eac3c96794314f18c008756c8bae04fb3512048d6",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ECSE-18",
+      "unit": "CSS-L1",
+      "receiving_disposition": "ADEQUATE_NATIVE_SCOPE",
+      "reason": "A signal needs a capable recipient, actionable response and useful window under shared capacity; suppression is not a universal goal.",
+      "native_owners": [
+        "PD"
+      ],
+      "original_receipt": "properties/cognitive.json",
+      "original_record_pointer": "/rows/17",
+      "original_record_sha256": "bf9c1af8edcd45e654f776ee8884c7a5431453146e4db898a8a8c02d21599edf",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ECSE-19",
+      "unit": "CSS-L1",
+      "receiving_disposition": "ADEQUATE_NATIVE_SCOPE",
+      "reason": "Control retention uses actual consumer, demand and validity; quiet rare severe hazards remain protected.",
+      "native_owners": [
+        "PD"
+      ],
+      "original_receipt": "properties/cognitive.json",
+      "original_record_pointer": "/rows/18",
+      "original_record_sha256": "5e7eba5c2a7b943576f746ad63914cfc833ccd324efd46d09ee04905790bfa12",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ECSE-20",
+      "unit": "CSS-L1",
+      "receiving_disposition": "ADEQUATE_NATIVE_SCOPE",
+      "reason": "Interruption, peak attention, displaced work and recovery constrain scheduling; urgency can justify interrupting when its response remains feasible.",
+      "native_owners": [
+        "PD",
+        "P4-3"
+      ],
+      "original_receipt": "properties/cognitive.json",
+      "original_record_pointer": "/rows/19",
+      "original_record_sha256": "d08079c0419cbccbc31624ee70e0204e437aff6d321f60f74658a1a45e76d04a",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ECSE-21",
+      "unit": "CSS-L1",
+      "receiving_disposition": "ADEQUATE_NATIVE_SCOPE",
+      "reason": "Actual shared resource windows and peak demand govern feasibility; staffing count or task means cannot establish available reserve.",
+      "native_owners": [
+        "PD",
+        "P4"
+      ],
+      "original_receipt": "properties/cognitive.json",
+      "original_record_pointer": "/rows/20",
+      "original_record_sha256": "204d5b5613357bc26a1d4025d04873221caa4e5edf694b634b1fc63152bd1bba",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ECSE-22",
+      "unit": "CSS-L1",
+      "receiving_disposition": "BOUNDED_CONDITIONAL_USE",
+      "reason": "Retained intervention capability must remain current; remove unnecessary monitoring instead of creating engagement work by default.",
+      "native_owners": [
+        "PD",
+        "CA"
+      ],
+      "original_receipt": "properties/cognitive.json",
+      "original_record_pointer": "/rows/21",
+      "original_record_sha256": "fc5abba8ddf05be37174e522096ebce4f5c4b350d459c57444b260aac07b27ec",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ECSE-23",
+      "unit": "CSS-L1",
+      "receiving_disposition": "ADEQUATE_NATIVE_SCOPE",
+      "reason": "Grounding is purpose-relative and actual receipt/understanding/action/authority stay distinct; no compulsory readback ritual for every exchange.",
+      "native_owners": [
+        "HO",
+        "CA"
+      ],
+      "original_receipt": "properties/cognitive.json",
+      "original_record_pointer": "/rows/22",
+      "original_record_sha256": "0875ddddad66bada892198a2d74e3bb9d1e84c743bfd49d4bf37dc7c498b7bf9",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ECSE-24",
+      "unit": "CSS-L1",
+      "receiving_disposition": "ADEQUATE_NATIVE_SCOPE",
+      "reason": "Share authoritative facts and label hypotheses/preferences; preserve correction and privacy without forcing identical interpretations.",
+      "native_owners": [
+        "CA",
+        "HO"
+      ],
+      "original_receipt": "properties/cognitive.json",
+      "original_record_pointer": "/rows/23",
+      "original_record_sha256": "47eee9e723cca4fab77767374e0510b5396d89e8c056ba77caa48f328a859caa",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ECSE-25",
+      "unit": "CSS-L1",
+      "receiving_disposition": "ADEQUATE_WITH_DEPENDENCE_CLARIFICATION",
+      "reason": "Exploratory independence is conditional; distinguish independent corroboration from useful bounded conditional information under disclosed common sources.",
+      "native_owners": [
+        "CA",
+        "P4"
+      ],
+      "original_receipt": "properties/cognitive.json",
+      "original_record_pointer": "/rows/24",
+      "original_record_sha256": "e6b02cf13193a86bb33d39809a46a6a480ccb0c7305f6a33b561b971d08bb5ff",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ECSE-26",
+      "unit": "CSS-L1",
+      "receiving_disposition": "BOUNDED_METHOD_USE",
+      "reason": "A representation earns its cost only for a real constraint/recipient decision; no display family or extra model is required by label.",
+      "native_owners": [
+        "PD",
+        "P4"
+      ],
+      "original_receipt": "properties/cognitive.json",
+      "original_record_pointer": "/rows/25",
+      "original_record_sha256": "4ba32d501867e517749088f1026452fa628b75896bfad44c57d369dc21c3e03d",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ECSE-27",
+      "unit": "CSS-L1",
+      "receiving_disposition": "ADEQUATE_NATIVE_SCOPE",
+      "reason": "Changed assumptions and current authority bound adaptation; a functioning applicable ordinary procedure remains valid.",
+      "native_owners": [
+        "PD",
+        "G"
+      ],
+      "original_receipt": "properties/cognitive.json",
+      "original_record_pointer": "/rows/26",
+      "original_record_sha256": "df2805419f868b586d237c761c119f54648cae95f701b73481e42d29bc360e26",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ECSE-28",
+      "unit": "CSS-L1",
+      "receiving_disposition": "ADEQUATE_NATIVE_SCOPE",
+      "reason": "Explanations serve recipient verification and actual action; checkable direct evidence can suffice and does not confer authority.",
+      "native_owners": [
+        "P4",
+        "HO"
+      ],
+      "original_receipt": "properties/cognitive.json",
+      "original_record_pointer": "/rows/27",
+      "original_record_sha256": "fd5be6cd47671a5124e6111c26be475930754d19e0cc9befbff3ec473b0783d1",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ECSE-29",
+      "unit": "CSS-L1",
+      "receiving_disposition": "ADEQUATE_NATIVE_SCOPE",
+      "reason": "Material capability/context/identity change withdraws affected evidence or reliance; stable relevant conditions allow justified reuse.",
+      "native_owners": [
+        "RS",
+        "PD",
+        "P4"
+      ],
+      "original_receipt": "properties/cognitive.json",
+      "original_record_pointer": "/rows/28",
+      "original_record_sha256": "7c2c0f01d9d7b1c90afc0b5a3dbef37d29918639f769e9c04208132c7957ec60",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ECSE-30",
+      "unit": "CSS-L1",
+      "receiving_disposition": "ADEQUATE_NATIVE_SCOPE",
+      "reason": "Actual information, intent, requests, capacity and authority at interdependence points are explicit; no anthropomorphic team interface is required.",
+      "native_owners": [
+        "PD",
+        "HO",
+        "CA"
+      ],
+      "original_receipt": "properties/cognitive.json",
+      "original_record_pointer": "/rows/29",
+      "original_record_sha256": "49204a793ddbd4ebfef3567fcd2932158f4fe48a1c9d306c50ca166da77f1333",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ECSE-31",
+      "unit": "CSS-L1",
+      "receiving_disposition": "ADEQUATE_NATIVE_SCOPE",
+      "reason": "Expected behavior must be checked against actual context and world effect; simple reliable input-output evidence may suffice.",
+      "native_owners": [
+        "RS",
+        "P4"
+      ],
+      "original_receipt": "properties/cognitive.json",
+      "original_record_pointer": "/rows/30",
+      "original_record_sha256": "0c943c7b76184670fef811134e067a3b5491c302315d49612e09566fa4eb8d54",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ECSE-32",
+      "unit": "CSS-L1",
+      "receiving_disposition": "ADEQUATE_NATIVE_SCOPE",
+      "reason": "Action/effect, causal alternatives and continued learning remain separate; the present correction does not manufacture causal identification.",
+      "native_owners": [
+        "PD",
+        "P4",
+        "RS"
+      ],
+      "original_receipt": "properties/cognitive.json",
+      "original_record_pointer": "/rows/31",
+      "original_record_sha256": "23a6bfb4449c628d5c8ffec60023680fc14dc7bc5b84ecffc744d1a44333b7bf",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ECSE-33",
+      "unit": "CSS-L1",
+      "receiving_disposition": "ADEQUATE_NATIVE_SCOPE",
+      "reason": "Actual reserve, neighboring burden and authority constrain adaptation; safe stop or an independently adequate protected state can be better.",
+      "native_owners": [
+        "PD",
+        "P4-3"
+      ],
+      "original_receipt": "properties/cognitive.json",
+      "original_record_pointer": "/rows/32",
+      "original_record_sha256": "016b424bd35c673a00451e7e6ac45557438345cea4a09aa505144023324bf08e",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ECSE-34",
+      "unit": "CSS-L1",
+      "receiving_disposition": "ADEQUATE_STRONGER_CONTROL",
+      "reason": "LAW whole-flow/control costs, no-change and adequate cheaper alternatives preserve proportionality without erasing binding duties.",
+      "native_owners": [
+        "PD"
+      ],
+      "original_receipt": "properties/cognitive.json",
+      "original_record_pointer": "/rows/33",
+      "original_record_sha256": "7363540ab69758b11cb4014dcbd5f9a7177551836da8a7796aaa6f3a6a099c96",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ECSE-35",
+      "unit": "CSS-L1",
+      "receiving_disposition": "ADEQUATE_NATIVE_SCOPE",
+      "reason": "Artifacts have actual or credible latent consumers and necessary retention; current silence alone cannot justify retirement.",
+      "native_owners": [
+        "PD",
+        "HO"
+      ],
+      "original_receipt": "properties/cognitive.json",
+      "original_record_pointer": "/rows/34",
+      "original_record_sha256": "8888b39d3438aa9acb85825741fe3106930bc095b29532efbbe17ecf98a6bca1",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ECSE-36",
+      "unit": "CSS-L1",
+      "receiving_disposition": "ADEQUATE_NATIVE_SCOPE",
+      "reason": "Pending effects, prerequisites and useful time remain part of live continuation; synchronous immediate work needs no separate tracker.",
+      "native_owners": [
+        "HO",
+        "RS",
+        "P4-3"
+      ],
+      "original_receipt": "properties/cognitive.json",
+      "original_record_pointer": "/rows/35",
+      "original_record_sha256": "47f633e3d5805485d8ad32819c9695199648bf94afdd8106784436291ccf3024",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ECSE-37",
+      "unit": "CSS-L1",
+      "receiving_disposition": "ADEQUATE_NATIVE_SCOPE",
+      "reason": "Fallback credit is failure-class specific with real information/resources/authority; correlated fallback can still cover an independent fault.",
+      "native_owners": [
+        "PD",
+        "P4-3",
+        "CA"
+      ],
+      "original_receipt": "properties/cognitive.json",
+      "original_record_pointer": "/rows/36",
+      "original_record_sha256": "83898cd37b296fe1f49550dbcd42772197c508c68223d4f8e1c18d82fb5fbf69",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ECSE-38",
+      "unit": "CSS-L1",
+      "receiving_disposition": "ADEQUATE_WITH_DEPENDENCE_CLARIFICATION",
+      "reason": "Added checks need relevant discrimination and timing; one adequate direct check may suffice and correlated evidence need not have zero information.",
+      "native_owners": [
+        "CA",
+        "P4"
+      ],
+      "original_receipt": "properties/cognitive.json",
+      "original_record_pointer": "/rows/37",
+      "original_record_sha256": "a7d6b37157cc19787599d3fcc510444a5ee993040a510a89d09ed9212d95f622",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ECSE-39",
+      "unit": "CSS-L1",
+      "receiving_disposition": "BOUNDED_CONDITIONAL_USE",
+      "reason": "Contemporaneous conditions supply rival mechanisms, not exoneration or proof of cognition; simple direct repair remains allowed.",
+      "native_owners": [
+        "P4",
+        "RS"
+      ],
+      "original_receipt": "properties/cognitive.json",
+      "original_record_pointer": "/rows/38",
+      "original_record_sha256": "61acc33e0997f76f0f24faa3cd1cdb1c4601866052e0a0836c869fc1c6d896ac",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ECSE-40",
+      "unit": "CSS-L1",
+      "receiving_disposition": "ADEQUATE_LAW_PRESERVED",
+      "reason": "Whole-flow shifted burden and actual authority/resource constraints include affected outsiders when decision-relevant; no universal wide consultation.",
+      "native_owners": [
+        "PD"
+      ],
+      "original_receipt": "properties/cognitive.json",
+      "original_record_pointer": "/rows/39",
+      "original_record_sha256": "a4309cff43e3fa9027cbef35905b9383df30c75d4af76d75ad1d146ef730b2a0",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ECSE-41",
+      "unit": "CSS-L1",
+      "receiving_disposition": "ADEQUATE_WITH_STATISTICAL_REFINEMENT",
+      "reason": "Joint performance needs relevant baseline, complete outcome, distribution and recovery burden; actual empirical units/dependence sharpen this existing owner.",
+      "native_owners": [
+        "P4",
+        "PD"
+      ],
+      "original_receipt": "properties/cognitive.json",
+      "original_record_pointer": "/rows/40",
+      "original_record_sha256": "baf98140c479fe1efd7972024d2c5b7711e49367848862f0bc5894b08179fa94",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ECSE-42",
+      "unit": "CSS-L1",
+      "receiving_disposition": "ADEQUATE_WITH_STATISTICAL_REFINEMENT",
+      "reason": "Construct-matched evidence, evaluator fitness and outcome distinction are explicit; actual unit and dependence refinement avoids false independent samples.",
+      "native_owners": [
+        "P4"
+      ],
+      "original_receipt": "properties/cognitive.json",
+      "original_record_pointer": "/rows/41",
+      "original_record_sha256": "11a9a04adc4449c871d710c026899eb555c552ac5c6b6fc246c8d1732d629f3e",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ECSE-43",
+      "unit": "CSS-L1",
+      "receiving_disposition": "BOUNDED_METHOD_USE",
+      "reason": "SAGAT can inform sampled individual situation knowledge under valid administration; it is not competence, blame, action or total safety evidence.",
+      "native_owners": [
+        "P4"
+      ],
+      "original_receipt": "properties/cognitive.json",
+      "original_record_pointer": "/rows/42",
+      "original_record_sha256": "4518c81829de442a08e82831afd2e0273a48baa9d991c4a89abe99843ff39466",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ECSE-44",
+      "unit": "CSS-L1",
+      "receiving_disposition": "BOUNDED_METHOD_USE",
+      "reason": "Distributed relations require an actual system unit and observation design; summing individual scores does not establish the construct.",
+      "native_owners": [
+        "P4",
+        "HO"
+      ],
+      "original_receipt": "properties/cognitive.json",
+      "original_record_pointer": "/rows/43",
+      "original_record_sha256": "93860204829050420d2f0919db63a456b6515af1c3f0031452bbfd32a9aa4223",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ECSE-45",
+      "unit": "CSS-L1",
+      "receiving_disposition": "BOUNDED_METHOD_USE",
+      "reason": "Decision-selected CWA output is admitted as a partial model input; no requirement for every phase, extra artifact or full efficacy proof.",
+      "native_owners": [
+        "PD",
+        "P4"
+      ],
+      "original_receipt": "properties/cognitive.json",
+      "original_record_pointer": "/rows/44",
+      "original_record_sha256": "1392c200a21ab8e93e8ce738e8e93d7e512edca961dd4c26a306d2e80d7cfa0a",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ECSE-46",
+      "unit": "CSS-L1",
+      "receiving_disposition": "NO_GENERAL_ADOPTION",
+      "reason": "EID retains implementation/task/expertise conditions; generic runtime adoption and universal superiority are unsupported.",
+      "native_owners": [
+        "P4",
+        "PD"
+      ],
+      "original_receipt": "properties/cognitive.json",
+      "original_record_pointer": "/rows/45",
+      "original_record_sha256": "240b716d2e17098386d15e2dc1d4a128795baf8c08bb74c5c6642a1827e1a062",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ECSE-47",
+      "unit": "CSS-L1",
+      "receiving_disposition": "NO_GENERAL_ADOPTION",
+      "reason": "CRM retains proximal/distal distinction and domain transfer limits; no crew-training programme or safety benefit follows for this plugin.",
+      "native_owners": [
+        "PD",
+        "P4"
+      ],
+      "original_receipt": "properties/cognitive.json",
+      "original_record_pointer": "/rows/46",
+      "original_record_sha256": "381e31f9e9d1f0fb75bbca8b3994556a5b37234fac4bc93f2ab68611a2bc11ba",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ECSE-48",
+      "unit": "CSS-L1",
+      "receiving_disposition": "BOUNDED_METHOD_USE",
+      "reason": "A concise existing handoff can suffice; bundle intervention efficacy cannot be assigned to a form and null results remain adverse evidence.",
+      "native_owners": [
+        "HO",
+        "P4"
+      ],
+      "original_receipt": "properties/cognitive.json",
+      "original_record_pointer": "/rows/47",
+      "original_record_sha256": "aa4e80c02bba7be3f6256fb5dc0574e3848aaace2b1e91094efeba8048a80f99",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ECSE-49",
+      "unit": "CSS-L1",
+      "receiving_disposition": "BOUNDED_CONDITIONAL_USE",
+      "reason": "An adaptive policy requires actual trigger, transition cost, state, authority and fallback; fixed adequate allocation remains eligible.",
+      "native_owners": [
+        "PD",
+        "G"
+      ],
+      "original_receipt": "properties/cognitive.json",
+      "original_record_pointer": "/rows/48",
+      "original_record_sha256": "aee356503bdfa6238969bbd7cc06f90b811e9b2675868c779e05c943df10538d",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ECSE-50",
+      "unit": "CSS-L1",
+      "receiving_disposition": "UNRESOLVED_NO_AUTOMATIC_ADOPTION",
+      "reason": "Workload-inferred consequential authority requires actual measurement/policy/temporal bridge and legitimate authority; retain partial constraints while withholding realization credit.",
+      "native_owners": [
+        "PD",
+        "G"
+      ],
+      "original_receipt": "properties/cognitive.json",
+      "original_record_pointer": "/rows/49",
+      "original_record_sha256": "c988cf8bd453404229711fca4e4c28ce7487f0f0ac01c3253bbd09e98e2b9db6",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ECSE-51",
+      "unit": "CSS-L1",
+      "receiving_disposition": "NO_SCORE_ORACLE",
+      "reason": "NASA-TLX is a bounded subjective workload measure; its popularity or lower score does not establish safety, competence or benefit.",
+      "native_owners": [
+        "P4"
+      ],
+      "original_receipt": "properties/cognitive.json",
+      "original_record_pointer": "/rows/50",
+      "original_record_sha256": "816e4f70eadb6e9f7da22a9dece97469adc620a5bff262971c990a51e5ef3175",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ECSE-52",
+      "unit": "CSS-L1",
+      "receiving_disposition": "DESCRIPTIVE_USE_ONLY",
+      "reason": "Automation levels can orient actual task/function analysis; no universal maturity scale, optimal level or obsolete-taxonomy assertion.",
+      "native_owners": [
+        "PD",
+        "P4"
+      ],
+      "original_receipt": "properties/cognitive.json",
+      "original_record_pointer": "/rows/51",
+      "original_record_sha256": "421c5cda180e8029c19a2e5635034374f8f553eef51c186ef21a51d5524a2762",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ECSE-53",
+      "unit": "CSS-L1",
+      "receiving_disposition": "REJECT_UNIVERSAL_KEEP_SCOPED_USE",
+      "reason": "Reject static MABA-MABA as universal allocation; a preliminary bounded capability comparison may remain useful.",
+      "native_owners": [
+        "PD"
+      ],
+      "original_receipt": "properties/cognitive.json",
+      "original_record_pointer": "/rows/52",
+      "original_record_sha256": "feb14d3b8fca45144ca49dfac8696abfda059206b162164f280a43052166b53b",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ECSE-54",
+      "unit": "CSS-L1",
+      "receiving_disposition": "REJECT_UNIVERSAL_KEEP_SCOPED_USE",
+      "reason": "Nominal human presence or sign-off is insufficient; a quick confirmation remains adequate when it genuinely discriminates the consequential choice.",
+      "native_owners": [
+        "PD",
+        "CA",
+        "G"
+      ],
+      "original_receipt": "properties/cognitive.json",
+      "original_record_pointer": "/rows/53",
+      "original_record_sha256": "3412c6bed33054096ffb4bd54720b2d0f41e618d2bebff62cfaa8b318823fde1",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ECSE-55",
+      "unit": "CSS-L1",
+      "receiving_disposition": "REJECT_UNIVERSAL_KEEP_SCOPED_USE",
+      "reason": "Reject maximum trust as objective; retain task-relative justified reliance and practical checks.",
+      "native_owners": [
+        "PD",
+        "P4"
+      ],
+      "original_receipt": "properties/cognitive.json",
+      "original_record_pointer": "/rows/54",
+      "original_record_sha256": "66a42b41686c44cd52da45c994b830eb6f0a39cf84c2fdcd22198d710645278f",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ECSE-56",
+      "unit": "CSS-L1",
+      "receiving_disposition": "REJECT_UNIVERSAL_KEEP_SCOPED_USE",
+      "reason": "Reject more information as monotonic benefit; preserve necessary evidence while assessing reading and displaced-action burden.",
+      "native_owners": [
+        "PD",
+        "HO"
+      ],
+      "original_receipt": "properties/cognitive.json",
+      "original_record_pointer": "/rows/55",
+      "original_record_sha256": "8acc61293121e1c565e79bf40607d0d2bb43b04647d8859b1c86356a9fdac59b",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ECSE-57",
+      "unit": "CSS-L1",
+      "receiving_disposition": "REJECT_UNIVERSAL_KEEP_SCOPED_USE",
+      "reason": "Reject mode label as universally sufficient; learned compact correct indication can suffice. Earlier contrary native-error allegation was withdrawn.",
+      "native_owners": [
+        "RS",
+        "HO",
+        "PD"
+      ],
+      "original_receipt": "properties/cognitive.json",
+      "original_record_pointer": "/rows/56",
+      "original_record_sha256": "43f3bd70e05570228f876227abee24191b7d7e9f599ad859655782c4f2e7a20c",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ECSE-58",
+      "unit": "CSS-L1",
+      "receiving_disposition": "REJECT_UNIVERSAL_KEEP_SCOPED_USE",
+      "reason": "Human error cannot close causal analysis by label; a directly evidenced individual act can remain a contributing cause.",
+      "native_owners": [
+        "P4",
+        "RS"
+      ],
+      "original_receipt": "properties/cognitive.json",
+      "original_record_pointer": "/rows/57",
+      "original_record_sha256": "aa5a25ac69aa2fda1cf6136b7d930b0eb89de80f73a8a392ded57f19f35322d7",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ECSE-59",
+      "unit": "CSS-L1",
+      "receiving_disposition": "REJECT_UNIVERSAL_KEEP_SCOPED_USE",
+      "reason": "No requirement to disclose internal reasoning; direct tool evidence and bounded checkable explanation can answer the task.",
+      "native_owners": [
+        "P4",
+        "CA"
+      ],
+      "original_receipt": "properties/cognitive.json",
+      "original_record_pointer": "/rows/58",
+      "original_record_sha256": "e62bbd7c1e0ef9a9a5d26b0d2f95d72f4d07e1deded5896d90664d001f147117",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ECSE-60",
+      "unit": "CSS-L1",
+      "receiving_disposition": "REJECT_UNIVERSAL_KEEP_SCOPED_USE",
+      "reason": "More alarms or maximal sensitivity is not success; severe missed-event losses may still justify sensitive protection with a feasible response.",
+      "native_owners": [
+        "PD"
+      ],
+      "original_receipt": "properties/cognitive.json",
+      "original_record_pointer": "/rows/59",
+      "original_record_sha256": "11f302db31bea6ebbb56e7b28ed8e7bf3c7e252d49ceadad0f8d62c653327463",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ECSE-61",
+      "unit": "CSS-L1",
+      "receiving_disposition": "REJECT_UNIVERSAL_KEEP_SCOPED_USE",
+      "reason": "Acknowledgment is not universal understanding/permission/effect; simple meaningful acknowledgment can be enough for its exact purpose.",
+      "native_owners": [
+        "HO",
+        "RS"
+      ],
+      "original_receipt": "properties/cognitive.json",
+      "original_record_pointer": "/rows/60",
+      "original_record_sha256": "b6b4eb406efafd0760f21e8b8d05a409fd91619db67eb3919e8f176fc62c0205",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ECSE-62",
+      "unit": "CSS-L1",
+      "receiving_disposition": "REJECT_UNIVERSAL_KEEP_SCOPED_USE",
+      "reason": "Minimum workload is not joint performance; retain necessary readiness/monitoring duties while removing unnecessary burden.",
+      "native_owners": [
+        "PD",
+        "P4"
+      ],
+      "original_receipt": "properties/cognitive.json",
+      "original_record_pointer": "/rows/61",
+      "original_record_sha256": "db5d0c92311ec24a20588793a344d67dc20e7db007edc47a96c77d57b1630c00",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ECSE-63",
+      "unit": "CSS-L1",
+      "receiving_disposition": "NARROW_SOURCE_IMPROVEMENT",
+      "reason": "When consequential competence credit depends on learned recognition, check informative task cues and relevant learning/feedback; changed cues withdraw only dependent credit, with direct/check/consultative alternatives. Confidence, seniority or training completion alone cannot supply it.",
+      "native_owners": [
+        "PD",
+        "CA"
+      ],
+      "original_receipt": "properties/cognitive.json",
+      "original_record_pointer": "/rows/62",
+      "original_record_sha256": "6c460d263a28831404533f45467e929cc85bbae0d54afe0100810cbc2de6a7fc",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "P001",
+      "unit": "CSS-L2",
+      "receiving_disposition": "ADEQUATE_AT_COMPOSED_SOURCE",
+      "reason": "A repeatable score of the wrong construct cannot govern; the current owner fixes property, consumer, population and error before measuring.",
+      "native_owners": [
+        "CE1"
+      ],
+      "original_receipt": "properties/statistical.json",
+      "original_record_pointer": "/properties/0",
+      "original_record_sha256": "8305a27829672d5606516444e34b115e99829634f2fedbc7ce4a62719191462f",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "P002",
+      "unit": "CSS-L2",
+      "receiving_disposition": "ADEQUATE_AT_COMPOSED_SOURCE",
+      "reason": "Fitness is decision-specific discrimination and evaluator independence; a general instrument quality label is insufficient.",
+      "native_owners": [
+        "CE1",
+        "P4-16",
+        "P4-17"
+      ],
+      "original_receipt": "properties/statistical.json",
+      "original_record_pointer": "/properties/1",
+      "original_record_sha256": "4739171a9e1384fda600d80caf58f828928fbd97bea807d887574724d1a1beac",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "P003",
+      "unit": "CSS-L2",
+      "receiving_disposition": "NARROW_APPLICATION_ONLY",
+      "reason": "Use the purpose-appropriate reference/range; document provenance alone is not a metrological chain and calibration alone is not fitness. No new calibration programme.",
+      "native_owners": [
+        "CE1"
+      ],
+      "original_receipt": "properties/statistical.json",
+      "original_record_pointer": "/properties/2",
+      "original_record_sha256": "4004545447cbdfac008fb72ea57360c48fb5b9fbda35b6e5967ef8a8475aace5",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "P004",
+      "unit": "CSS-L2",
+      "receiving_disposition": "ADEQUATE_AT_COMPOSED_SOURCE",
+      "reason": "Systematic error and precision remain separate; repeated readings cannot remove a common bias.",
+      "native_owners": [
+        "CE1"
+      ],
+      "original_receipt": "properties/statistical.json",
+      "original_record_pointer": "/properties/3",
+      "original_record_sha256": "197a36e163ad77e1e9cffd0ca7874ec5774966aa369820beb41dc4f9c23acc44",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "P005",
+      "unit": "CSS-L2",
+      "receiving_disposition": "NARROW_PATCH_PROPOSED",
+      "reason": "Existing varied-factor language is sound; the general unit/dependence clause makes justified technical-repeat information explicit without promoting repeatability to reproducibility or validity.",
+      "native_owners": [
+        "CE1",
+        "G1"
+      ],
+      "original_receipt": "properties/statistical.json",
+      "original_record_pointer": "/properties/4",
+      "original_record_sha256": "3f88b3edd31be4f1faa314955f2090481d87a548027eed2fa41e2fbf2e31fda4",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "P006",
+      "unit": "CSS-L2",
+      "receiving_disposition": "ADEQUATE_AT_COMPOSED_SOURCE",
+      "reason": "The same consequential decision governs resolution, false alarms, misses and threshold; direct authoritative discrimination remains sufficient.",
+      "native_owners": [
+        "CE1",
+        "P4-17"
+      ],
+      "original_receipt": "properties/statistical.json",
+      "original_record_pointer": "/properties/5",
+      "original_record_sha256": "90f10591f837af373ba62166987a23cfa7e210b2d5cd971928c6600ceaa820c0",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "P007",
+      "unit": "CSS-L2",
+      "receiving_disposition": "ADEQUATE_AT_COMPOSED_SOURCE",
+      "reason": "Carry uncertainty only far enough to distinguish the actual action; conservative bounds may settle it without a full budget ritual.",
+      "native_owners": [
+        "CE2"
+      ],
+      "original_receipt": "properties/statistical.json",
+      "original_record_pointer": "/properties/6",
+      "original_record_sha256": "94ccd54f8899ccc41edf9b19176263bef88837e2dd86e4a7ebcc5ce1f4d9762b",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "P008",
+      "unit": "CSS-L2",
+      "receiving_disposition": "ADEQUATE_AT_COMPOSED_SOURCE",
+      "reason": "Inspect case and boundary disagreements for the actual use. Unresolved disagreement holds only the dependent stable-evaluator claim; legitimate adjudication/authority remains distinct.",
+      "native_owners": [
+        "CE1"
+      ],
+      "original_receipt": "properties/statistical.json",
+      "original_record_pointer": "/properties/7",
+      "original_record_sha256": "76da9754e92939eb6c790cf1c735e7ffcdd7c534ae5e3a5b371d69335fc531c3",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "P009",
+      "unit": "CSS-L2",
+      "receiving_disposition": "ADEQUATE_AT_COMPOSED_SOURCE",
+      "reason": "Covered range/context and tested transport bound equivalence; no universal invariance claim from one score.",
+      "native_owners": [
+        "CE1",
+        "CE3"
+      ],
+      "original_receipt": "properties/statistical.json",
+      "original_record_pointer": "/properties/8",
+      "original_record_sha256": "debe49bff0e01a897cd9219fdf132d28b6aa4f6429bc81e296c4149ee2084608",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "P010",
+      "unit": "CSS-L2",
+      "receiving_disposition": "ADEQUATE_AT_COMPOSED_SOURCE",
+      "reason": "Independent defect/context evidence plus old/new bridge governs recalibration and materially affected prior conclusions.",
+      "native_owners": [
+        "CE1",
+        "P4-16"
+      ],
+      "original_receipt": "properties/statistical.json",
+      "original_record_pointer": "/properties/9",
+      "original_record_sha256": "1b5a0252e5256285c2e3027b708c64bf0992fd081e43b8ad6d3643002dda7231",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "P011",
+      "unit": "CSS-L2",
+      "receiving_disposition": "ADEQUATE_AT_COMPOSED_SOURCE",
+      "reason": "Reference range and resistance to shared defects/optimization prevent a protected but unrepresentative reference from self-authenticating.",
+      "native_owners": [
+        "CE1",
+        "P4-16"
+      ],
+      "original_receipt": "properties/statistical.json",
+      "original_record_pointer": "/properties/10",
+      "original_record_sha256": "679e15e007dc17c062d09402af1086f3cab9d4b025a0f5bed8e7d97fbb436c64",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "P012",
+      "unit": "CSS-L2",
+      "receiving_disposition": "ADEQUATE_EXISTING_MAIN_OWNER",
+      "reason": "Current identity, stimulus/population/contract deltas and received evidence preserve necessary lineage; retain historical unproved row-level activation.",
+      "native_owners": [
+        "P4-16",
+        "P4-17",
+        "AI"
+      ],
+      "original_receipt": "properties/statistical.json",
+      "original_record_pointer": "/properties/11",
+      "original_record_sha256": "91feb3d221074a2804cef8974d48da03dd67addff09ae2ce2e59457a71406818",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "P013",
+      "unit": "CSS-L2",
+      "receiving_disposition": "ADEQUATE_AT_COMPOSED_SOURCE",
+      "reason": "Attempted, missing, censored, excluded and selected units remain in the inference account; unknown missingness limits the claim.",
+      "native_owners": [
+        "CE2"
+      ],
+      "original_receipt": "properties/statistical.json",
+      "original_record_pointer": "/properties/12",
+      "original_record_sha256": "a13c907138290abbede8d0778ac554798d7c79c93b9b8d44b50318987815ed4e",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "P014",
+      "unit": "CSS-L2",
+      "receiving_disposition": "NARROW_APPLICATION_ONLY",
+      "reason": "Intervention/destruction/carryover can alter observed units. Use the actual observation/assignment history when relevant; no universal fresh-unit or counterbalance mandate.",
+      "native_owners": [
+        "CE1",
+        "CE2",
+        "G1"
+      ],
+      "original_receipt": "properties/statistical.json",
+      "original_record_pointer": "/properties/13",
+      "original_record_sha256": "fa358527c52bf201542cf4b2d006d76bdde7370811c3476e34507d69eeba5012",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "P015",
+      "unit": "CSS-L2",
+      "receiving_disposition": "NARROW_PATCH_PROPOSED",
+      "reason": "Replace unqualified process-change wording: an observed-stream signal can occur without latent change or identified cause; separately justified containment may still precede diagnosis.",
+      "native_owners": [
+        "CE2",
+        "G2"
+      ],
+      "original_receipt": "properties/statistical.json",
+      "original_record_pointer": "/properties/14",
+      "original_record_sha256": "41884f6d395bb7128c63e80d47762abe123da62749ea49d9ed6ba7db9b091603",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "P016",
+      "unit": "CSS-L2",
+      "receiving_disposition": "NARROW_PATCH_PROPOSED",
+      "reason": "Actual sampling/assignment unit and covariance govern information. Correlated observations are neither iid sample-size inflation nor automatically worthless.",
+      "native_owners": [
+        "G1"
+      ],
+      "original_receipt": "properties/statistical.json",
+      "original_record_pointer": "/properties/15",
+      "original_record_sha256": "da1c176ede2173992551e207b4e9a52692e9c50a7db71c05bb550e9caf6aa98b",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "P017",
+      "unit": "CSS-L2",
+      "receiving_disposition": "ADEQUATE_WITH_SIGNAL_CLARIFICATION",
+      "reason": "Requirements/tolerances and uncertain conformance remain separate from calibrated chart limits; change detection is not conformance or causal diagnosis.",
+      "native_owners": [
+        "CE2",
+        "G2"
+      ],
+      "original_receipt": "properties/statistical.json",
+      "original_record_pointer": "/properties/16",
+      "original_record_sha256": "0f314df4768b9ccb06a42c254c1472030ec5459f6cdb2a41d4cad2319a81cd7f",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "P018",
+      "unit": "CSS-L2",
+      "receiving_disposition": "NARROW_APPLICATION_ONLY",
+      "reason": "A justified regime or conditional/time model bounds prediction; global stationarity is unnecessary and a current direct observation may settle a narrower state question.",
+      "native_owners": [
+        "CE3",
+        "AI"
+      ],
+      "original_receipt": "properties/statistical.json",
+      "original_record_pointer": "/properties/17",
+      "original_record_sha256": "bc5a7e03685fd440ad2e698e2f3be63e04df16d833c721a418d9bd53ac7244f0",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "P019",
+      "unit": "CSS-L2",
+      "receiving_disposition": "NARROW_APPLICATION_ONLY",
+      "reason": "No generic capability-index evaluator is warranted. If the user makes a capability claim, verify actual regime/distribution/measurement assumptions and scope.",
+      "native_owners": [
+        "CE1",
+        "CE3",
+        "AI"
+      ],
+      "original_receipt": "properties/statistical.json",
+      "original_record_pointer": "/properties/18",
+      "original_record_sha256": "815f0425d75ce4679b9d21eafdf094be554ac187706c037942a5ace54b448753",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "P020",
+      "unit": "CSS-L2",
+      "receiving_disposition": "ADEQUATE_WITH_SIGNAL_CLARIFICATION",
+      "reason": "No reactive cause-specific repair from routine noise alone; direct independently established defect or planned valuable learning remains legitimate.",
+      "native_owners": [
+        "P4-17",
+        "PL",
+        "G2"
+      ],
+      "original_receipt": "properties/statistical.json",
+      "original_record_pointer": "/properties/19",
+      "original_record_sha256": "eaf541d1ecbdbd6b8922017707fc75173dcd2592d0e95edb6a8b9abbe92abf3c",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "P021",
+      "unit": "CSS-L2",
+      "receiving_disposition": "ADEQUATE_AT_COMPOSED_SOURCE",
+      "reason": "False alarms, misses, delay, actual response capacity and acquisition cost share one horizon; lower alarm counts alone do not establish benefit.",
+      "native_owners": [
+        "P4-17",
+        "CE3",
+        "PL"
+      ],
+      "original_receipt": "properties/statistical.json",
+      "original_record_pointer": "/properties/20",
+      "original_record_sha256": "456114e88b635d54d48e5f0acef59198a8845e3961b8bbbfa0d3d974da67cae7",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "P022",
+      "unit": "CSS-L2",
+      "receiving_disposition": "ADEQUATE_WITH_SIGNAL_CLARIFICATION",
+      "reason": "Dynamic observed-stream baseline and actual calibration can be valid under dependence; rebaseline/control assumptions remain explicit rather than requiring global stationarity.",
+      "native_owners": [
+        "CE3",
+        "G2"
+      ],
+      "original_receipt": "properties/statistical.json",
+      "original_record_pointer": "/properties/21",
+      "original_record_sha256": "5c1e66874d5af8f6692915b8180464cb1dff5f862d36106e1cf09c70f7d506f6",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "P023",
+      "unit": "CSS-L2",
+      "receiving_disposition": "ADEQUATE_AT_COMPOSED_SOURCE",
+      "reason": "Preserve material mixtures, pretreatment nuisance factors and interactions; an aggregate or adjusted average cannot conceal an opposite subgroup effect.",
+      "native_owners": [
+        "CE2",
+        "CE3"
+      ],
+      "original_receipt": "properties/statistical.json",
+      "original_record_pointer": "/properties/22",
+      "original_record_sha256": "7523b2345b584a4ce809367cab2032488fedd6c8b49f9e33a0a8133261473ef7",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "P024",
+      "unit": "CSS-L2",
+      "receiving_disposition": "NARROW_APPLICATION_ONLY",
+      "reason": "Rare/multivariate/change-point machinery needs incremental discrimination and interpretable response over a cheap baseline; no chart quota.",
+      "native_owners": [
+        "CE3",
+        "P4-17"
+      ],
+      "original_receipt": "properties/statistical.json",
+      "original_record_pointer": "/properties/23",
+      "original_record_sha256": "e29144b281d60e9b691961beb152b47c6f30777c2fb05b27d52d0e4a0b8eaa35",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "P025",
+      "unit": "CSS-L2",
+      "receiving_disposition": "ADEQUATE_AT_COMPOSED_SOURCE",
+      "reason": "Target population and all attempted/selected units bound the sample claim; complete enumeration covers only its closed population.",
+      "native_owners": [
+        "CE1",
+        "CE2"
+      ],
+      "original_receipt": "properties/statistical.json",
+      "original_record_pointer": "/properties/24",
+      "original_record_sha256": "ce562e3ea8663acf44a8d280b2507ef91a7770443789b5455eb15a1d2ec365e9",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "P026",
+      "unit": "CSS-L2",
+      "receiving_disposition": "NARROW_APPLICATION_ONLY",
+      "reason": "Lot disposition is a bounded domain method with inspection-error/risk conditions. It may supply actual recovery work/evidence but cannot establish process restoration or authority alone.",
+      "native_owners": [
+        "P4-17",
+        "AI"
+      ],
+      "original_receipt": "properties/statistical.json",
+      "original_record_pointer": "/properties/25",
+      "original_record_sha256": "06560caae9f3b7f95e921c7cdf163f11a88fdc7b0b38b98e470b24f43bb7fd0a",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "P027",
+      "unit": "CSS-L2",
+      "receiving_disposition": "ADEQUATE_WITH_PARENT_SYNTHESIS",
+      "reason": "Lot acceptance, implemented correction and observed current process effect are distinct. Preserve actual effect duties where restoration is claimed; one-off lot disposition need not create an improvement programme.",
+      "native_owners": [
+        "P4-17",
+        "PL",
+        "AI"
+      ],
+      "original_receipt": "properties/statistical.json",
+      "original_record_pointer": "/properties/26",
+      "original_record_sha256": "97dad76815a6fc39aa9aa4f6ad878f820f0e834a8efa76f8f2431818f65681fc",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "P028",
+      "unit": "CSS-L2",
+      "receiving_disposition": "NARROW_PATCH_PROPOSED",
+      "reason": "Information, effect/precision, covariance and consequential error govern sample planning; technical repeat count cannot set independent n and more collection must earn its prospective value.",
+      "native_owners": [
+        "CE2",
+        "CE3",
+        "G1"
+      ],
+      "original_receipt": "properties/statistical.json",
+      "original_record_pointer": "/properties/27",
+      "original_record_sha256": "6b871150abf52956faca8a3352a1abcbe7222661f3eb6aa352a0efc60dae5ff9",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "P029",
+      "unit": "CSS-L2",
+      "receiving_disposition": "ADEQUATE_AT_COMPOSED_SOURCE",
+      "reason": "Engineering decision/estimand/rivals govern method selection; exploration may seek learning without promising an immediate changed action.",
+      "native_owners": [
+        "CE1",
+        "CE3",
+        "PL"
+      ],
+      "original_receipt": "properties/statistical.json",
+      "original_record_pointer": "/properties/28",
+      "original_record_sha256": "5aa7f1a32eeb5692baaa3eab5d4fabd138dd51559b4ff11885aaf0dc680ab05a",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "P030",
+      "unit": "CSS-L2",
+      "receiving_disposition": "ADEQUATE_AT_COMPOSED_SOURCE_HISTORICAL_PARTIAL_RETAINED",
+      "reason": "Actual assignment and error assessment, rather than the word randomized, govern a causal comparison. Existing LAW clause covers assignment; G1 adds the unit explicitly. No new row-level runtime receipt claimed.",
+      "native_owners": [
+        "CE3",
+        "G1"
+      ],
+      "original_receipt": "properties/statistical.json",
+      "original_record_pointer": "/properties/29",
+      "original_record_sha256": "3a6de554f21210bfa4f5f7024b963df85176bc13ddca59c65f18671fece72ec5",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "P031",
+      "unit": "CSS-L2",
+      "receiving_disposition": "ADEQUATE_AT_COMPOSED_SOURCE",
+      "reason": "Block known pre-outcome nuisance only when it removes live ambiguity, and preserve context interactions; outcome-selected blocks are not justified.",
+      "native_owners": [
+        "CE3"
+      ],
+      "original_receipt": "properties/statistical.json",
+      "original_record_pointer": "/properties/30",
+      "original_record_sha256": "16fa2db7f578c7370309481a1fef6af6b566f0d9167f35a60bbd5c4822c43ac0",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "P032",
+      "unit": "CSS-L2",
+      "receiving_disposition": "NARROW_PATCH_PROPOSED_HISTORICAL_PARTIAL_RETAINED",
+      "reason": "Count units at actual assignment/sampling level; repeated/dependent observations may add conditional information but not independent replication. A hierarchical fit creates no new assignment units.",
+      "native_owners": [
+        "G1",
+        "CA"
+      ],
+      "original_receipt": "properties/statistical.json",
+      "original_record_pointer": "/properties/31",
+      "original_record_sha256": "909f907bc41bfa37a77738263b2609a586015a60f786b47e13e886ff51feda7c",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "P033",
+      "unit": "CSS-L2",
+      "receiving_disposition": "NARROW_APPLICATION_ONLY",
+      "reason": "Joint factor variation is warranted only where interaction rivals can change the decision; no universal full factorial.",
+      "native_owners": [
+        "CE3"
+      ],
+      "original_receipt": "properties/statistical.json",
+      "original_record_pointer": "/properties/32",
+      "original_record_sha256": "5b197fc50d9f6a86bafe0ecacf7c27629c7afac0d0eea119f01596933a3f201d",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "P034",
+      "unit": "CSS-L2",
+      "receiving_disposition": "NARROW_APPLICATION_ONLY",
+      "reason": "Aliased effects stay provisional when a live rival remains; exact evidence can exclude a rival without purchasing a larger screening study.",
+      "native_owners": [
+        "CE3",
+        "AI"
+      ],
+      "original_receipt": "properties/statistical.json",
+      "original_record_pointer": "/properties/33",
+      "original_record_sha256": "4ba48b26b500f51b20708fe3d82a4f6d169fa0f6fbf85e7dd58c5db3e6331b1b",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "P035",
+      "unit": "CSS-L2",
+      "receiving_disposition": "ADEQUATE_AT_COMPOSED_SOURCE",
+      "reason": "Response surfaces are local provisional maps requiring confirmation around the selected point; exact finite enumeration or known mechanism may suffice.",
+      "native_owners": [
+        "CE3"
+      ],
+      "original_receipt": "properties/statistical.json",
+      "original_record_pointer": "/properties/34",
+      "original_record_sha256": "ed7772e9733df7b696d2d159ae0826f3e887f53a30559ade1a6f84926764da62",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "P036",
+      "unit": "CSS-L2",
+      "receiving_disposition": "ADEQUATE_AT_COMPOSED_SOURCE_HISTORICAL_PARTIAL_RETAINED",
+      "reason": "Effect, uncertainty and a justified margin independent of observed results govern equivalence/noninferiority. Nonsignificance does not establish no important difference; no new historical runtime receipt.",
+      "native_owners": [
+        "CE2"
+      ],
+      "original_receipt": "properties/statistical.json",
+      "original_record_pointer": "/properties/35",
+      "original_record_sha256": "a2a0d635de41d937bc2bfd288f5b1c996377403c21a58ed7cbf88001246c4b60",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "P037",
+      "unit": "CSS-L2",
+      "receiving_disposition": "ADEQUATE_AT_COMPOSED_SOURCE",
+      "reason": "Preserve actual variant/metric/subgroup/prompt/look opportunities and exploration versus confirmation; the final table alone is not the selection population.",
+      "native_owners": [
+        "CE3"
+      ],
+      "original_receipt": "properties/statistical.json",
+      "original_record_pointer": "/properties/36",
+      "original_record_sha256": "b61452373acd3160b067226bd8af79a5a28fe8b02868e9959ca4bf8d76dbeb8c",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "P038",
+      "unit": "CSS-L2",
+      "receiving_disposition": "ADEQUATE_AT_COMPOSED_SOURCE",
+      "reason": "Stopping must preserve the chosen fixed-time/anytime/Bayesian guarantee and acquisition value. Valid data-dependent stopping is possible; no universal fixed-n or repeated-look ban.",
+      "native_owners": [
+        "CE3",
+        "PL"
+      ],
+      "original_receipt": "properties/statistical.json",
+      "original_record_pointer": "/properties/37",
+      "original_record_sha256": "631cb12c928c2bf67a901acd051b8df29a7bcc7fcc7c3a3f2ab2e2ba8d539780",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "P039",
+      "unit": "CSS-L2",
+      "receiving_disposition": "NARROW_APPLICATION_ONLY",
+      "reason": "Causal estimand, interference, carryover/order and context limit transport; a local effect does not authorize broad deployment.",
+      "native_owners": [
+        "CE1",
+        "CE3",
+        "AI"
+      ],
+      "original_receipt": "properties/statistical.json",
+      "original_record_pointer": "/properties/38",
+      "original_record_sha256": "a6516e41d5f22845b82e7ce819aa0371ffa2cdb5a6a2896df36648288f90ab3e",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "P040",
+      "unit": "CSS-L2",
+      "receiving_disposition": "ADEQUATE_AT_COMPOSED_SOURCE",
+      "reason": "Challenge only assumptions capable of changing the action; robust to one model does not mean universally valid, and direct bounds may suffice.",
+      "native_owners": [
+        "CE3",
+        "CE4",
+        "PL"
+      ],
+      "original_receipt": "properties/statistical.json",
+      "original_record_pointer": "/properties/39",
+      "original_record_sha256": "0f1f9baa062d9371c5d2a67b3b9aad15bd083e859a1f16d57a5e0deb1b462f24",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "P041",
+      "unit": "CSS-L2",
+      "receiving_disposition": "ADEQUATE_AT_COMPOSED_SOURCE",
+      "reason": "Prospective value and acquisition cost are separate from realized action change and from the validity of obtained evidence; exact-but-expensive need not dominate noisy-but-adequate.",
+      "native_owners": [
+        "PL",
+        "G1"
+      ],
+      "original_receipt": "properties/statistical.json",
+      "original_record_pointer": "/properties/40",
+      "original_record_sha256": "0671efd35486d7c7b2a27cb3ff589c9c32db364745d545346f6bf8f561c7dfb0",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "P042",
+      "unit": "CSS-L2",
+      "receiving_disposition": "ADEQUATE_EXISTING_MAIN_OWNER",
+      "reason": "One authoritative deterministic discriminator ends same-claim collection when already adequate; finite predicate truth does not mean its purchase is cheapest or settles a different future claim.",
+      "native_owners": [
+        "P4-17",
+        "PL"
+      ],
+      "original_receipt": "properties/statistical.json",
+      "original_record_pointer": "/properties/41",
+      "original_record_sha256": "0e1333839631d8bf6d5645b1184503f9d7bcd22555cc98b1950e53a794c7677b",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "P043",
+      "unit": "CSS-L2",
+      "receiving_disposition": "NARROW_APPLICATION_ONLY",
+      "reason": "Nominal mean improvement cannot erase variance/tail/nuisance loss. Test relevant contexts and confirmation only where the claim actually depends on them.",
+      "native_owners": [
+        "CE3",
+        "PL"
+      ],
+      "original_receipt": "properties/statistical.json",
+      "original_record_pointer": "/properties/42",
+      "original_record_sha256": "0d66d33b7831f3f66646df02eca74f10a4b2aabf5a674509f2597d83c3668c1b",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "P044",
+      "unit": "CSS-L2",
+      "receiving_disposition": "NARROW_APPLICATION_ONLY",
+      "reason": "Reliability depends on failure definition, exposure/time, censoring and context; no survival calculator or physical failure law is transferred to human competence.",
+      "native_owners": [
+        "CE2",
+        "CE3",
+        "AI"
+      ],
+      "original_receipt": "properties/statistical.json",
+      "original_record_pointer": "/properties/43",
+      "original_record_sha256": "09f22d5bbb791cb7dbdb3bf512a4dc3e261e98ba5cb6526cff51f323e1dfc8a6",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "P045",
+      "unit": "CSS-L2",
+      "receiving_disposition": "NARROW_APPLICATION_ONLY_UNRESOLVED_HUMAN_TRANSFER",
+      "reason": "Physical stress-to-use bridge is domain bound. P045 to ECSE15/47/63 stays unresolved at the actual source scope; no inferred skill half-life or training acceleration law.",
+      "native_owners": [
+        "CE3",
+        "AI"
+      ],
+      "original_receipt": "properties/statistical.json",
+      "original_record_pointer": "/properties/44",
+      "original_record_sha256": "c82834862aa94990a6cb03896f33c74e6c3c16e16cc71f0f9a630fe975a65273",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "P046",
+      "unit": "CSS-L2",
+      "receiving_disposition": "NARROW_APPLICATION_ONLY",
+      "reason": "Documented fix plus comparable exposure and fresh validation can support an intervention-conditioned claim; an improving trend alone does not assign cause.",
+      "native_owners": [
+        "P4-16",
+        "CE3",
+        "AI"
+      ],
+      "original_receipt": "properties/statistical.json",
+      "original_record_pointer": "/properties/45",
+      "original_record_sha256": "7d7bfcd07f599b478317f19da7c9b951769373ec3b44207a9770366cf528f514",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "P047",
+      "unit": "CSS-L2",
+      "receiving_disposition": "NARROW_APPLICATION_ONLY",
+      "reason": "Zero failures supports a model-specific upper bound with representative independent exposure and ascertainment; no perfect reliability or posterior safety assertion. No new bound engine.",
+      "native_owners": [
+        "CE2",
+        "CE3",
+        "AI"
+      ],
+      "original_receipt": "properties/statistical.json",
+      "original_record_pointer": "/properties/46",
+      "original_record_sha256": "7adb57b310872c111dd00c51cd56c1316a47cc8b254e40124cd5d378db8feb86",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "P048",
+      "unit": "CSS-L2",
+      "receiving_disposition": "NARROW_APPLICATION_ONLY",
+      "reason": "Tail/rare-event evidence is distinct from central performance and must carry its assumptions; a complete deterministic invariant does not require sampled tails.",
+      "native_owners": [
+        "CE3",
+        "P4-17"
+      ],
+      "original_receipt": "properties/statistical.json",
+      "original_record_pointer": "/properties/47",
+      "original_record_sha256": "c40bb959d877d9dfc21b89c00e660f51166a06857aed6785ea3a9ff9557c4025",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "P049",
+      "unit": "CSS-L2",
+      "receiving_disposition": "ADEQUATE_AT_COMPOSED_SOURCE_HISTORICAL_PARTIAL_RETAINED",
+      "reason": "Heldouts are local evidence; context coverage, shift sensitivity and evaluator integrity govern deployment transport. Preserve initial PARTIAL history rather than inventing runtime credit.",
+      "native_owners": [
+        "CE3",
+        "AI"
+      ],
+      "original_receipt": "properties/statistical.json",
+      "original_record_pointer": "/properties/48",
+      "original_record_sha256": "98785ef560b40786e34750dcf59696066036bb5491218f8a6cc5d774d9790aed",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "P050",
+      "unit": "CSS-L2",
+      "receiving_disposition": "ADEQUATE_AT_COMPOSED_SOURCE",
+      "reason": "Mean, variability, tails, time reliability and model robustness remain separate claims; no aggregate score silently promotes one to another.",
+      "native_owners": [
+        "CE3"
+      ],
+      "original_receipt": "properties/statistical.json",
+      "original_record_pointer": "/properties/49",
+      "original_record_sha256": "65d1d8f3330080bc84d80e6a0c88f5d9ce6fc9df3633bc96f6c5aa4b2441af58",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "P051",
+      "unit": "CSS-L2",
+      "receiving_disposition": "ADEQUATE_EXISTING_MAIN_OWNER",
+      "reason": "Required function and independent construct/reference evidence constrain optimized proxies; green scores cannot authorize evaluator weakening or beneficiary-outcome claims.",
+      "native_owners": [
+        "P4-16",
+        "P4-17",
+        "AI"
+      ],
+      "original_receipt": "properties/statistical.json",
+      "original_record_pointer": "/properties/50",
+      "original_record_sha256": "d1dd78c1b4fde9e8d641273be9aee38ab7eebaa5cdd33cc1112dca6aa7cef30b",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "P052",
+      "unit": "CSS-L2",
+      "receiving_disposition": "ADEQUATE_EXISTING_MAIN_OWNER",
+      "reason": "Retained failure, independent property authority, old/new crossing or independent instrument and discriminating heldouts govern evaluator changes; preserve protected #327 owner.",
+      "native_owners": [
+        "P4-16"
+      ],
+      "original_receipt": "properties/statistical.json",
+      "original_record_pointer": "/properties/51",
+      "original_record_sha256": "e6c76b5bee66af713cfbfb8e5187840010521dd03626fa50965d4bc8c889914f",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "P053",
+      "unit": "CSS-L2",
+      "receiving_disposition": "ADEQUATE_EXISTING_MAIN_OWNER",
+      "reason": "Candidate versus evaluator variation is crossed or held fixed against independent reference; confounded diagonal effects remain unresolved.",
+      "native_owners": [
+        "P4-16"
+      ],
+      "original_receipt": "properties/statistical.json",
+      "original_record_pointer": "/properties/52",
+      "original_record_sha256": "5a47b3b77a743044d964700db03fe8be4e24974cf847f582a19052cf8fba234a",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "P054",
+      "unit": "CSS-L2",
+      "receiving_disposition": "ADEQUATE_AT_COMPOSED_SOURCE",
+      "reason": "Protected heldouts and retained opportunity set distinguish fresh confirmation from adaptive reuse; source/analysis reproduction is not independent empirical replication.",
+      "native_owners": [
+        "P4-16",
+        "CE3"
+      ],
+      "original_receipt": "properties/statistical.json",
+      "original_record_pointer": "/properties/53",
+      "original_record_sha256": "219392d8a6e8571152fab1444d70bc65d099428ef38782cfe5c738911f1bd819",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "P055",
+      "unit": "CSS-L2",
+      "receiving_disposition": "NARROW_APPLICATION_ONLY",
+      "reason": "Model checks must discriminate actual decision adequacy; a normality ritual or extra paperwork without consequence is not a required control.",
+      "native_owners": [
+        "CE1",
+        "CE3",
+        "CE4"
+      ],
+      "original_receipt": "properties/statistical.json",
+      "original_record_pointer": "/properties/54",
+      "original_record_sha256": "b0c43394d7bd956e211b3e4828d008416dd5f59c585bd34494d4dd64a0bc0bee",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "P056",
+      "unit": "CSS-L2",
+      "receiving_disposition": "ADEQUATE_EXISTING_MAIN_OWNER",
+      "reason": "Existing owner/consumer/evidence selection composes useful methods; singles/pairs/direct checks can suffice and no three-lineage property or mandatory portfolio is adopted.",
+      "native_owners": [
+        "P4-17",
+        "PL",
+        "AI"
+      ],
+      "original_receipt": "properties/statistical.json",
+      "original_record_pointer": "/properties/55",
+      "original_record_sha256": "1f3bc601893c55843887d9c4413c4224aa019ccb7f38af43d1c546a30c0f4001",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "P057",
+      "unit": "CSS-L2",
+      "receiving_disposition": "ADEQUATE_EXISTING_MAIN_OWNER_WITH_LAW_DETAIL",
+      "reason": "Current consumer, protected consequence, actual marginal benefit/cost and latent duties govern retain/simplify/revalidate/retire; quiet nonactivation does not remove a protective role.",
+      "native_owners": [
+        "PL"
+      ],
+      "original_receipt": "properties/statistical.json",
+      "original_record_pointer": "/properties/56",
+      "original_record_sha256": "0cb43814e21296047962eec5307f148fe59ae619493fa4e54ee99f3092344366",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "P058",
+      "unit": "CSS-L2",
+      "receiving_disposition": "NO_UNIVERSAL_ADOPTION",
+      "reason": "Reject universal p<0.05 governance while retaining justified declared-family error thresholds and continuous evidence under actual decision loss.",
+      "native_owners": [
+        "CE2",
+        "CE3",
+        "P4-17"
+      ],
+      "original_receipt": "properties/statistical.json",
+      "original_record_pointer": "/properties/57",
+      "original_record_sha256": "7170444a3af40a7d9ee2dc606911b93540dafa40fed780e951f8a9cf3141a8f3",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "P059",
+      "unit": "CSS-L2",
+      "receiving_disposition": "NO_UNIVERSAL_ADOPTION_WITH_SIGNAL_CLARIFICATION",
+      "reason": "Reject chart-everything/run-rule escalation. A calibrated useful observed-stream monitor remains permissible with explicit costs and response.",
+      "native_owners": [
+        "CE3",
+        "P4-17",
+        "G2"
+      ],
+      "original_receipt": "properties/statistical.json",
+      "original_record_pointer": "/properties/58",
+      "original_record_sha256": "04f95f66e732df65c1247649268cfc655fa31673c1709a20b45b547c68b9d35d",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "P060",
+      "unit": "CSS-L2",
+      "receiving_disposition": "NO_UNIVERSAL_ADOPTION",
+      "reason": "Reject a universal sigma/DPMO target; targets derive from the actual requirement and consequences, with no brand numerology gate.",
+      "native_owners": [
+        "P4-17",
+        "PL"
+      ],
+      "original_receipt": "properties/statistical.json",
+      "original_record_pointer": "/properties/59",
+      "original_record_sha256": "41262144d996bf6da0087ec6e75d6cfd749a10a002eb7f429dbc8e48102c9458",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "P061",
+      "unit": "CSS-L2",
+      "receiving_disposition": "NO_UNIVERSAL_ADOPTION_RETAIN_NATIVE_GATES",
+      "reason": "Mandatory phase names are rejected; real evidence dependencies/order/gates may materially constrain a scoped mechanism without proving its whole safety predicate.",
+      "native_owners": [
+        "P4-17",
+        "PL"
+      ],
+      "original_receipt": "properties/statistical.json",
+      "original_record_pointer": "/properties/60",
+      "original_record_sha256": "bbd5bebbaab2c5fe623337f88461f7b913abe763aec924610ec9ecf3d8e9a633",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "P062",
+      "unit": "CSS-L2",
+      "receiving_disposition": "NO_UNIVERSAL_ADOPTION_RETAIN_COMPETENCE",
+      "reason": "No belt taxonomy is required. Actual competence, permission, activation and availability remain distinct and necessary where the role is credited; an unbranded competent actor can suffice.",
+      "native_owners": [
+        "CA",
+        "PL"
+      ],
+      "original_receipt": "properties/statistical.json",
+      "original_record_pointer": "/properties/61",
+      "original_record_sha256": "2d024f66d514096c6bd70f4f297ae2955e3b3da2520c3afad8f03b6734bb7cda",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "P063",
+      "unit": "CSS-L2",
+      "receiving_disposition": "NARROW_PATCH_PROPOSED_REJECT_COUNT_INFLATION",
+      "reason": "Reject automatic truth from count, while preserving valid conditional information. Acquisition cost governs another observation, not retroactive erasure of existing evidence.",
+      "native_owners": [
+        "P4-17",
+        "G1",
+        "CA"
+      ],
+      "original_receipt": "properties/statistical.json",
+      "original_record_pointer": "/properties/62",
+      "original_record_sha256": "aa6188f35afcea4500023131e88963c44ca82f40c81323d09b1dff10e3237599",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "P064",
+      "unit": "CSS-L2",
+      "receiving_disposition": "NO_UNIVERSAL_ADOPTION",
+      "reason": "No universal normality test, gauge cutoff or MSA packet; smallest decision-discriminating diagnostic remains eligible and accepted narrow procedures are not globally banned.",
+      "native_owners": [
+        "CE1",
+        "CE3"
+      ],
+      "original_receipt": "properties/statistical.json",
+      "original_record_pointer": "/properties/63",
+      "original_record_sha256": "90e186276ce66a3ee41acd2656153cf24af5588c430e1c7484d6af752cae3d67",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "P065",
+      "unit": "CSS-L2",
+      "receiving_disposition": "NO_UNIVERSAL_ADOPTION",
+      "reason": "Universal Taguchi recipes are not robustness. Preserve a justified specific S/N or array design when it matches actual loss, interactions and confirmation.",
+      "native_owners": [
+        "CE3"
+      ],
+      "original_receipt": "properties/statistical.json",
+      "original_record_pointer": "/properties/64",
+      "original_record_sha256": "16eb97e1f44646dc20014fee2c50f67481f4aec4edfaddacc9075c10d1c2630d",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ESS-001",
+      "unit": "CSS-L3",
+      "receiving_disposition": "SCOPED_NATIVE_NO_SOURCE_DELTA",
+      "reason": "Protected consequence, unacceptable state, stakeholder need and legitimate authority already govern material choices. The qualified loss frame is a conditional input; it creates no complete hazard census or new loss norm.",
+      "native_owners": [
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle",
+        "skills/implementaudit/references/audit-playbook.md: conditional systems-security profile (protected consequence, unacceptable state, current authority, shared cause, recovery)"
+      ],
+      "original_receipt": "properties/safety.json",
+      "original_record_pointer": "/properties/0",
+      "original_record_sha256": "6a297e2b004ba8069499253572c7857e71097d2d0f71eb8b20d8117886afeddb",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ESS-002",
+      "unit": "CSS-L3",
+      "receiving_disposition": "SCOPED_NATIVE_NO_SOURCE_DELTA",
+      "reason": "Actual process state and effects, coupling and changed assumptions govern admission; component correctness is not whole-system safety. No new safety-specific state machine is warranted.",
+      "native_owners": [
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle",
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance",
+        "skills/implementaudit/references/audit-playbook.md: conditional systems-security profile (protected consequence, unacceptable state, current authority, shared cause, recovery)"
+      ],
+      "original_receipt": "properties/safety.json",
+      "original_record_pointer": "/properties/1",
+      "original_record_sha256": "190ec5e77c09fb107c42a5dbdf00164401cbb30107aa3073d68596edaa084d34",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ESS-003",
+      "unit": "CSS-L3",
+      "receiving_disposition": "SCOPED_NATIVE_NO_SOURCE_DELTA",
+      "reason": "Material work requires adequate enforceable protection and actual feedback/recovery capability. A passive invariant or direct complete discriminator remains adequate; a worksheet does not enforce a constraint.",
+      "native_owners": [
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle",
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance",
+        "skills/implementaudit/references/audit-playbook.md: conditional systems-security profile (protected consequence, unacceptable state, current authority, shared cause, recovery)"
+      ],
+      "original_receipt": "properties/safety.json",
+      "original_record_pointer": "/properties/2",
+      "original_record_sha256": "d009f7fed876b5285dc5ac90a562bb32813b00bd9087db654b85eeea8cd58acc",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ESS-004",
+      "unit": "CSS-L3",
+      "receiving_disposition": "CONDITIONAL_METHOD_NO_AUTOMATIC_ADOPTION",
+      "reason": "Bound inquiry by actual consequence, scope and residual uncertainty. Existing affected-frontier planning and review owners support it without claiming exhaustive hazard knowledge or a compulsory workshop.",
+      "native_owners": [
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle",
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance",
+        "skills/audit-assess/SKILL.md: immutable packet, proved fresh independence, claim-level findings without acceptance"
+      ],
+      "original_receipt": "properties/safety.json",
+      "original_record_pointer": "/properties/3",
+      "original_record_sha256": "fe2b3308db562f504fc26fa8bd2fb02bfd4c2b75bda85328625b8d600dc55ec7",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ESS-005",
+      "unit": "CSS-L3",
+      "receiving_disposition": "CONDITIONAL_METHOD_NO_AUTOMATIC_ADOPTION",
+      "reason": "FMEA is a useful bounded component/process technique when that causal representation fits. Six withdrawn whole-property-error labels include this property; no universal deficiency or compulsory control diagram follows.",
+      "native_owners": [
+        "skills/implementaudit/references/terminology-integration.md: native parent and triggered method attachment; no glossary-only adoption",
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle"
+      ],
+      "original_receipt": "properties/safety.json",
+      "original_record_pointer": "/properties/4",
+      "original_record_sha256": "599396745e36e0c560d8295d2e13717d1a72c686a672775b21f54b38e98c15cc",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ESS-006",
+      "unit": "CSS-L3",
+      "receiving_disposition": "CONDITIONAL_METHOD_NO_AUTOMATIC_ADOPTION",
+      "reason": "A qualitative event tree or exact finite invariant may answer the actual question. Probabilities need actual dependence/model support; one adequate method may suffice.",
+      "native_owners": [
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle",
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance"
+      ],
+      "original_receipt": "properties/safety.json",
+      "original_record_pointer": "/properties/5",
+      "original_record_sha256": "19a09c6d16f9b213f1aab9d8163d303a7ae7d4eee15633ee694f4c3c973953c4",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ESS-007",
+      "unit": "CSS-L3",
+      "receiving_disposition": "CONDITIONAL_METHOD_NO_AUTOMATIC_ADOPTION",
+      "reason": "Focused deviation inquiry can be selected for a real process/change consumer. No full HAZOP is required for a tiny reversible change with a complete discriminator.",
+      "native_owners": [
+        "skills/implementaudit/references/terminology-integration.md: native parent and triggered method attachment; no glossary-only adoption",
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle"
+      ],
+      "original_receipt": "properties/safety.json",
+      "original_record_pointer": "/properties/6",
+      "original_record_sha256": "a3504f10a59cf5188284f59aa8c60939c366955f22f060ee6dad023c7bc0a539",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ESS-008",
+      "unit": "CSS-L3",
+      "receiving_disposition": "SCOPED_NATIVE_NO_SOURCE_DELTA",
+      "reason": "Current context, action, feedback and integrated effects already constrain consequential admission. Preserve this stronger native composition without adding a parallel STPA runtime or claiming all scenarios covered.",
+      "native_owners": [
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle",
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance",
+        "skills/implementaudit/references/audit-playbook.md: conditional systems-security profile (protected consequence, unacceptable state, current authority, shared cause, recovery)"
+      ],
+      "original_receipt": "properties/safety.json",
+      "original_record_pointer": "/properties/7",
+      "original_record_sha256": "5445a4a7033b83a3446c4e3d7a3bd6dc7a59f42a5f5dfa2414e9ac8c104ddc46",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ESS-009",
+      "unit": "CSS-L3",
+      "receiving_disposition": "ADEQUATE_STRONGER_NATIVE_NO_SOURCE_DELTA",
+      "reason": "LAW P4-3 and P4-17 require actual effects, current relevant evidence and honest UNKNOWNs; child outputs cannot manufacture currentness. A command/receipt is insufficient when world effect can diverge.",
+      "native_owners": [
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance",
+        "skills/implementaudit/SKILL.md: sole governor, evidence/authority separation and progressive reference routing",
+        "skills/audit-state/SKILL.md: bounded rehydration without currentness, mutation, custody or resume authority"
+      ],
+      "original_receipt": "properties/safety.json",
+      "original_record_pointer": "/properties/8",
+      "original_record_sha256": "5a80e486ddbe9d39b8298ed29cc56273a6843fc31f67ccf2f7c3f25e7a7eb283",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ESS-010",
+      "unit": "CSS-L3",
+      "receiving_disposition": "ADEQUATE_STRONGER_NATIVE_NO_SOURCE_DELTA",
+      "reason": "Exact subject, current configuration and actual claim-relevant state distinguish supported action from a restored label. Maintenance context can preclude restart despite the same current effect.",
+      "native_owners": [
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance",
+        "skills/audit-state/SKILL.md: bounded rehydration without currentness, mutation, custody or resume authority",
+        "skills/audit-implement/SKILL.md: exact subject/configuration/evidence currentness and bounded support without authority"
+      ],
+      "original_receipt": "properties/safety.json",
+      "original_record_pointer": "/properties/9",
+      "original_record_sha256": "1e97e26d609a94a16fd7343633c62955844023cffc326e6d41437d88b3e5004e",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ESS-011",
+      "unit": "CSS-L3",
+      "receiving_disposition": "ADEQUATE_NATIVE_NO_SOURCE_DELTA",
+      "reason": "LAW already requires observation through permitted response to finish before commitment/expiry with usable capacity; recovery includes actual function/timing and dependencies. New timing machinery is unwarranted without a surviving wrong decision.",
+      "native_owners": [
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle",
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance",
+        "skills/implementaudit/references/child-agents.md: independence, bounded delegation and actual resource/authority contracts"
+      ],
+      "original_receipt": "properties/safety.json",
+      "original_record_pointer": "/properties/10",
+      "original_record_sha256": "9309e2679d1c85dfa14e8073af604ca3a8a64243a4727b2d504ecc347ead2562",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ESS-012",
+      "unit": "CSS-L3",
+      "receiving_disposition": "ADEQUATE_NATIVE_NO_SOURCE_DELTA",
+      "reason": "Version and affected-dependency comparison constrain reuse; unchanged valid evidence remains reusable. No universal contract worksheet or blanket requalification.",
+      "native_owners": [
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle",
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance",
+        "skills/audit-implement/SKILL.md: exact subject/configuration/evidence currentness and bounded support without authority"
+      ],
+      "original_receipt": "properties/safety.json",
+      "original_record_pointer": "/properties/11",
+      "original_record_sha256": "030b6e2e719b6f39f6cbf6f3dd3307d8d5f5ba67baaa63da5ac55208939bbd50",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ESS-013",
+      "unit": "CSS-L3",
+      "receiving_disposition": "SHARED_REFINEMENT_NO_SEPARATE_SAFETY_DELTA",
+      "reason": "Actual common causes and evidence origin matter. Root's shared dependence refinement should preserve useful correlated information while refusing independent-replication credit; it must not invent physical channel probabilities for reviewers.",
+      "native_owners": [
+        "skills/implementaudit/references/child-agents.md: independence, bounded delegation and actual resource/authority contracts",
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance",
+        "skills/implementaudit/references/audit-playbook.md: conditional systems-security profile (protected consequence, unacceptable state, current authority, shared cause, recovery)"
+      ],
+      "original_receipt": "properties/safety.json",
+      "original_record_pointer": "/properties/12",
+      "original_record_sha256": "ab39116763a201ae7c3909f3f7661003b346a700bd36c5c3a3a2a1b6349c3c26",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ESS-014",
+      "unit": "CSS-L3",
+      "receiving_disposition": "SCOPED_NATIVE_NO_SOURCE_DELTA",
+      "reason": "Claim-specific independence/common-cause checks are already native. Correlated redundancy may help under its actual model; a voter may worsen it. Retain applicable separation duties; do not demand universal independence.",
+      "native_owners": [
+        "skills/implementaudit/references/audit-playbook.md: conditional systems-security profile (protected consequence, unacceptable state, current authority, shared cause, recovery)",
+        "skills/implementaudit/references/child-agents.md: independence, bounded delegation and actual resource/authority contracts",
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle"
+      ],
+      "original_receipt": "properties/safety.json",
+      "original_record_pointer": "/properties/13",
+      "original_record_sha256": "b4780e83fe9fef02c710cbf3234ecc4a560b30c864733e76531229c3af0f0a5e",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ESS-015",
+      "unit": "CSS-L3",
+      "receiving_disposition": "CONDITIONAL_METHOD_NO_AUTOMATIC_ADOPTION",
+      "reason": "Smallest adequate method portfolio with uncovered questions and total burden; method plurality is conditional. No quota of complementary methods.",
+      "native_owners": [
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle",
+        "skills/audit-assess/SKILL.md: immutable packet, proved fresh independence, claim-level findings without acceptance"
+      ],
+      "original_receipt": "properties/safety.json",
+      "original_record_pointer": "/properties/14",
+      "original_record_sha256": "878d78c60acfc7c13df1d0ea524240371c4998e7f7c98d0ad000d7a74e69c126",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ESS-016",
+      "unit": "CSS-L3",
+      "receiving_disposition": "SHARED_COGNITIVE_OWNER_NO_SEPARATE_SAFETY_DELTA",
+      "reason": "Actual residual work, peak demand, available intervention capability and authority already gate protective credit. Root's cue-validity refinement addresses a bounded cognitive gap without making all safety work a CWA programme.",
+      "native_owners": [
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle",
+        "skills/implementaudit/references/child-agents.md: independence, bounded delegation and actual resource/authority contracts",
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance"
+      ],
+      "original_receipt": "properties/safety.json",
+      "original_record_pointer": "/properties/15",
+      "original_record_sha256": "5da3a632bc5cfd8f05a1547ae16717c3e5f80f2dc2889fc6dc698b9b3cb3caf2",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ESS-017",
+      "unit": "CSS-L3",
+      "receiving_disposition": "ADEQUATE_STRONGER_NATIVE_NO_SOURCE_DELTA",
+      "reason": "Authority, capability, access, information and practical availability remain separate; nominal role/slot does not suffice. One competent authorized actor can meet multiple logical conditions unless actual required separation applies.",
+      "native_owners": [
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle",
+        "skills/implementaudit/references/child-agents.md: independence, bounded delegation and actual resource/authority contracts",
+        "skills/implementaudit/SKILL.md: sole governor, evidence/authority separation and progressive reference routing"
+      ],
+      "original_receipt": "properties/safety.json",
+      "original_record_pointer": "/properties/16",
+      "original_record_sha256": "c8b204b74202382d697cdece7f8dce43f6dbd41371a1889eadb849296db9c0e6",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ESS-018",
+      "unit": "CSS-L3",
+      "receiving_disposition": "SCOPED_NATIVE_NO_SOURCE_DELTA",
+      "reason": "Existing finding/owner/evidence and configuration links preserve the relevant trace. A dedicated universal hazard ledger or matrix is not required and is not established as a native gap.",
+      "native_owners": [
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance",
+        "skills/implementaudit/SKILL.md: sole governor, evidence/authority separation and progressive reference routing",
+        "skills/implementaudit/references/terminology-integration.md: native parent and triggered method attachment; no glossary-only adoption"
+      ],
+      "original_receipt": "properties/safety.json",
+      "original_record_pointer": "/properties/17",
+      "original_record_sha256": "067768b31f1a192dfd35248dd52e8da604e3da1ccc3d2aa4068577a8282209f0",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ESS-019",
+      "unit": "CSS-L3",
+      "receiving_disposition": "ADEQUATE_NATIVE_NO_SOURCE_DELTA",
+      "reason": "Hard constraints, stakeholder disagreement, uncertainty, dominance and sensitivity are retained before optimization. Ordinal cells are not cardinal risk or authority.",
+      "native_owners": [
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle",
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance"
+      ],
+      "original_receipt": "properties/safety.json",
+      "original_record_pointer": "/properties/18",
+      "original_record_sha256": "bdb219e00aa8ec7458adc7a3b083132e165ec872defab7d751e23fb3fe7d8f3a",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ESS-020",
+      "unit": "CSS-L3",
+      "receiving_disposition": "ADEQUATE_STRONGER_NATIVE_NO_SOURCE_DELTA",
+      "reason": "Consequence, reversibility, coupling, observability and recovery drive depth; direct adequate work stays cheap. Existing whole-burden LAW additions are retained rather than duplicated.",
+      "native_owners": [
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle",
+        "skills/implementaudit/references/lean-operating-discipline.md: authoritative consumer, total burden, retirement and preserved obligations",
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance"
+      ],
+      "original_receipt": "properties/safety.json",
+      "original_record_pointer": "/properties/19",
+      "original_record_sha256": "6224f628178f8a2a8012680ff2e8ab3c11fcb6ee0895bcea735365a6ba2f7668",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ESS-021",
+      "unit": "CSS-L3",
+      "receiving_disposition": "ADEQUATE_STRONGER_NATIVE_NO_SOURCE_DELTA",
+      "reason": "Entitled acceptance and actual rights remain separate from evidence strength and child support. Current residual risk must have its legitimate decision owner; this commission grants no historical UNKNOWN effects.",
+      "native_owners": [
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle",
+        "skills/implementaudit/SKILL.md: sole governor, evidence/authority separation and progressive reference routing",
+        "skills/audit-implement/SKILL.md: exact subject/configuration/evidence currentness and bounded support without authority"
+      ],
+      "original_receipt": "properties/safety.json",
+      "original_record_pointer": "/properties/20",
+      "original_record_sha256": "51bf87a596f1285c3e3474041ece204a2c0fa810700c8e76f332448c2f994afc",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ESS-022",
+      "unit": "CSS-L3",
+      "receiving_disposition": "DOMAIN_BOUND_ONLY_NO_GENERAL_ADOPTION",
+      "reason": "ALARP/SFAIRP remains jurisdiction-specific proportionality reasoning. General control/cost comparison does not import universal legal thresholds or authorize waiver.",
+      "native_owners": [
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle",
+        "skills/implementaudit/references/audit-playbook.md: conditional systems-security profile (protected consequence, unacceptable state, current authority, shared cause, recovery)"
+      ],
+      "original_receipt": "properties/safety.json",
+      "original_record_pointer": "/properties/21",
+      "original_record_sha256": "5909a3b0d74d92007378fd29dbe71e82e8fba1100c20ebf8be83f8f89391cec3",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ESS-023",
+      "unit": "CSS-L3",
+      "receiving_disposition": "DOMAIN_BOUND_ONLY_NO_GENERAL_ADOPTION",
+      "reason": "Distinct barrier functions and shared dependencies matter where the hazard requires them. Elimination or one adequate barrier can be enough; no default stacked defenses or full high-integrity programme.",
+      "native_owners": [
+        "skills/implementaudit/references/audit-playbook.md: conditional systems-security profile (protected consequence, unacceptable state, current authority, shared cause, recovery)",
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle"
+      ],
+      "original_receipt": "properties/safety.json",
+      "original_record_pointer": "/properties/22",
+      "original_record_sha256": "cbdf36618b02cf83df1bfccd8a811ea91c25d3ae21db09d89fb4b10348b16aa7",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ESS-024",
+      "unit": "CSS-L3",
+      "receiving_disposition": "DOMAIN_BOUND_ONLY_NO_GENERAL_ADOPTION",
+      "reason": "Domain integrity/assurance classifications remain conditional on actual functions and applicable regimes. A label or SIL is not total-system safety probability; no generic level taxonomy added.",
+      "native_owners": [
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle",
+        "skills/implementaudit/references/audit-playbook.md: conditional systems-security profile (protected consequence, unacceptable state, current authority, shared cause, recovery)"
+      ],
+      "original_receipt": "properties/safety.json",
+      "original_record_pointer": "/properties/23",
+      "original_record_sha256": "32c8cb57c61e053ca62be4f25e4c4b61415f0999d3bf9faa0d633243c355e0fa",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ESS-025",
+      "unit": "CSS-L3",
+      "receiving_disposition": "SHARED_REFINEMENT_NO_SEPARATE_SAFETY_DELTA",
+      "reason": "Evidence relevance, provenance and distinct error mechanisms matter more than counts. Shared dependence clarification retains actual required independent review and allows modeled conditional information.",
+      "native_owners": [
+        "skills/implementaudit/references/child-agents.md: independence, bounded delegation and actual resource/authority contracts",
+        "skills/audit-assess/SKILL.md: immutable packet, proved fresh independence, claim-level findings without acceptance",
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance"
+      ],
+      "original_receipt": "properties/safety.json",
+      "original_record_pointer": "/properties/24",
+      "original_record_sha256": "0b288fa5ae21fadd5c993683fb23332c65c4ef74f5040b1772087aef95c712e1",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ESS-026",
+      "unit": "CSS-L3",
+      "receiving_disposition": "SCOPED_NATIVE_NO_SOURCE_DELTA",
+      "reason": "Native bounded claims, evidence, limitations, defeaters and authority already form the needed argument. No mandatory notation or full safety-case artifact.",
+      "native_owners": [
+        "skills/audit-implement/SKILL.md: exact subject/configuration/evidence currentness and bounded support without authority",
+        "skills/audit-assess/SKILL.md: immutable packet, proved fresh independence, claim-level findings without acceptance",
+        "skills/implementaudit/SKILL.md: sole governor, evidence/authority separation and progressive reference routing"
+      ],
+      "original_receipt": "properties/safety.json",
+      "original_record_pointer": "/properties/25",
+      "original_record_sha256": "d9237b5cd4f49fce7d19c3ffa1545bd2fc9caebfc4d37f4589fb639c21fab17e",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ESS-027",
+      "unit": "CSS-L3",
+      "receiving_disposition": "ADEQUATE_STRONGER_NATIVE_NO_SOURCE_DELTA",
+      "reason": "Current immutable-packet adversarial review and bounded support retain contrary evidence and unresolved premises; no ceremonial challenge board is needed.",
+      "native_owners": [
+        "skills/audit-assess/SKILL.md: immutable packet, proved fresh independence, claim-level findings without acceptance",
+        "skills/audit-implement/SKILL.md: exact subject/configuration/evidence currentness and bounded support without authority",
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance"
+      ],
+      "original_receipt": "properties/safety.json",
+      "original_record_pointer": "/properties/26",
+      "original_record_sha256": "99cc2b5e6061f85ce1de36e0c0c0f55bf23691018ad21570d21b2005d741e858",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ESS-028",
+      "unit": "CSS-L3",
+      "receiving_disposition": "ADEQUATE_STRONGER_NATIVE_NO_SOURCE_DELTA",
+      "reason": "Exact source/package/installed/subject identities and currentness are distinct; a hash does not prove present applicability. Current canonical authority owner remains untouched.",
+      "native_owners": [
+        "skills/audit-implement/SKILL.md: exact subject/configuration/evidence currentness and bounded support without authority",
+        "skills/implementaudit/SKILL.md: sole governor, evidence/authority separation and progressive reference routing",
+        "skills/audit-state/SKILL.md: bounded rehydration without currentness, mutation, custody or resume authority"
+      ],
+      "original_receipt": "properties/safety.json",
+      "original_record_pointer": "/properties/27",
+      "original_record_sha256": "51c860cb28061e3ac4b44f22e0943d03b20c3e569f1dfcbf8c10b966742f84e9",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ESS-029",
+      "unit": "CSS-L3",
+      "receiving_disposition": "ADEQUATE_NATIVE_NO_SOURCE_DELTA",
+      "reason": "Re-establish affected claims and preserve justified unaffected evidence. Pre-assured adaptation can retain identity within its actual envelope; no full requalification by default.",
+      "native_owners": [
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle",
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance",
+        "skills/audit-implement/SKILL.md: exact subject/configuration/evidence currentness and bounded support without authority"
+      ],
+      "original_receipt": "properties/safety.json",
+      "original_record_pointer": "/properties/28",
+      "original_record_sha256": "6a87779924feb653c60aed9a4369d88ae79c4c0029d48645d42edaddd7525bdb",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ESS-030",
+      "unit": "CSS-L3",
+      "receiving_disposition": "SCOPED_NATIVE_NO_SOURCE_DELTA",
+      "reason": "Native current-state and evidence invalidation owners cover relevant live premises. A passive stable mechanism may need event-triggered review, not continuous instrumentation or an added living-case service.",
+      "native_owners": [
+        "skills/audit-state/SKILL.md: bounded rehydration without currentness, mutation, custody or resume authority",
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance",
+        "skills/implementaudit/SKILL.md: sole governor, evidence/authority separation and progressive reference routing"
+      ],
+      "original_receipt": "properties/safety.json",
+      "original_record_pointer": "/properties/29",
+      "original_record_sha256": "dd5aac1e7a87f11e467134534ebd4c7636aa599d96db6af2ea433cde8489943b",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ESS-031",
+      "unit": "CSS-L3",
+      "receiving_disposition": "ADEQUATE_STRONGER_NATIVE_NO_SOURCE_DELTA",
+      "reason": "Fresh-context non-author challenge, exact packet and actual reviewer competence/access are already required when triggered. Counts alone supply no protection; required separate acceptance remains distinct.",
+      "native_owners": [
+        "skills/implementaudit/references/child-agents.md: independence, bounded delegation and actual resource/authority contracts",
+        "skills/audit-assess/SKILL.md: immutable packet, proved fresh independence, claim-level findings without acceptance"
+      ],
+      "original_receipt": "properties/safety.json",
+      "original_record_pointer": "/properties/30",
+      "original_record_sha256": "1bd682eab08b29f8d06ecd17afcf7eda1f46297328b878a7d07e35dd0028fdd4",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ESS-032",
+      "unit": "CSS-L3",
+      "receiving_disposition": "CONDITIONAL_METHOD_NO_AUTOMATIC_ADOPTION",
+      "reason": "Formal proof can settle a finite invariant while empirical/physical correspondence remains separate. No formal-tool mandate or all-method bundle follows.",
+      "native_owners": [
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance",
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle",
+        "skills/audit-implement/SKILL.md: exact subject/configuration/evidence currentness and bounded support without authority"
+      ],
+      "original_receipt": "properties/safety.json",
+      "original_record_pointer": "/properties/31",
+      "original_record_sha256": "84a03e81506a664ea07c8bc976c0f2da366f98da4443f9b861ca034cd6b7fffe",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ESS-033",
+      "unit": "CSS-L3",
+      "receiving_disposition": "SCOPED_NATIVE_NO_SOURCE_DELTA",
+      "reason": "Existing systems-security profile already owns actual shared safety/security controls, feedback, permissions and recovery. Add no second safety-security programme or generic adversary when no path exists.",
+      "native_owners": [
+        "skills/implementaudit/references/audit-playbook.md: conditional systems-security profile (protected consequence, unacceptable state, current authority, shared cause, recovery)",
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle"
+      ],
+      "original_receipt": "properties/safety.json",
+      "original_record_pointer": "/properties/32",
+      "original_record_sha256": "f1c5e13997c8ace4fc719e000096128c4b6efd362ba6c24b1d6fae331d62a65c",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ESS-034",
+      "unit": "CSS-L3",
+      "receiving_disposition": "ADEQUATE_NATIVE_NO_SOURCE_DELTA",
+      "reason": "LAW actionability and response-capacity checks preserve real event, timely authorized response, false/missed cost and effect. A passive control can eliminate the human-alarm need; no maximum-sensitivity rule.",
+      "native_owners": [
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle",
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance"
+      ],
+      "original_receipt": "properties/safety.json",
+      "original_record_pointer": "/properties/33",
+      "original_record_sha256": "8cd4aed15d242067cbc92705dad7cafca2df18d07c7c8685ee4ec3da5f10f444",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ESS-035",
+      "unit": "CSS-L3",
+      "receiving_disposition": "ADEQUATE_STRONGER_NATIVE_NO_SOURCE_DELTA",
+      "reason": "P4-3 actual state/effect recovery and P4-17 required function preclude equating stop/command success with containment. Do not duplicate established LAW recovery semantics.",
+      "native_owners": [
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance",
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle"
+      ],
+      "original_receipt": "properties/safety.json",
+      "original_record_pointer": "/properties/34",
+      "original_record_sha256": "2af9caa9d5b3e7a37beec08b36aae02ea89c3655ad77dfe863cea2fd5a4048f6",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ESS-036",
+      "unit": "CSS-L3",
+      "receiving_disposition": "SCOPED_NATIVE_NO_SOURCE_DELTA",
+      "reason": "Existing conditional bounded observable degradation recognizes harmful stopping and actual recovery. The thermal construction is analytical and does not justify new production-operation authority or a universal continuation preference.",
+      "native_owners": [
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle",
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance"
+      ],
+      "original_receipt": "properties/safety.json",
+      "original_record_pointer": "/properties/35",
+      "original_record_sha256": "98970230d27c36b51f330cfb64507d0392932e527c039b7e250674f0448edd75",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ESS-037",
+      "unit": "CSS-L3",
+      "receiving_disposition": "ADEQUATE_NATIVE_WITH_PROTECTED_RESIDUAL",
+      "reason": "Current restored constraints/feedback, actual authority and received residuals govern recovery. Historical August missing activation and GHK_RECOVERY_AUTHORITY_ENGINEERING native recovery remain unproved; no retry/reconciliation/cleanup/compensation grant.",
+      "native_owners": [
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance",
+        "skills/implementaudit/SKILL.md: sole governor, evidence/authority separation and progressive reference routing",
+        "skills/audit-state/SKILL.md: bounded rehydration without currentness, mutation, custody or resume authority"
+      ],
+      "original_receipt": "properties/safety.json",
+      "original_record_pointer": "/properties/36",
+      "original_record_sha256": "fbd7840650ac3d2fc9ca299821f9ed7eb4ba89e601ba2581f008abe841cabb78",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ESS-038",
+      "unit": "CSS-L3",
+      "receiving_disposition": "DOMAIN_BOUND_ONLY_NO_GENERAL_ADOPTION",
+      "reason": "A legitimate temporary exception needs current bounded authority, exposure/configuration/time and adequate compensation. Existing native scope/authority/recovery owners remain; no observed false pass justifies a new waiver workflow or checker quota.",
+      "native_owners": [
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle",
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance",
+        "skills/implementaudit/SKILL.md: sole governor, evidence/authority separation and progressive reference routing"
+      ],
+      "original_receipt": "properties/safety.json",
+      "original_record_pointer": "/properties/37",
+      "original_record_sha256": "fac43bd0ac9ec71065645893e876c607694c0a673120b3956fcb2f5954d84e1d",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ESS-039",
+      "unit": "CSS-L3",
+      "receiving_disposition": "SCOPED_NATIVE_NO_SOURCE_DELTA",
+      "reason": "Facts, observation limits, real consumer and owned follow-through matter. Reports/near misses can support learning under exposure/incentive limits; no compulsory reporting programme.",
+      "native_owners": [
+        "skills/audit-andon/SKILL.md: facts before causal claims, local/systemic distinction and returned countermeasure/evidence obligations",
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance",
+        "skills/implementaudit/references/lean-operating-discipline.md: authoritative consumer, total burden, retirement and preserved obligations"
+      ],
+      "original_receipt": "properties/safety.json",
+      "original_record_pointer": "/properties/38",
+      "original_record_sha256": "0232751f188ab40da1f61dd4f10d1c341675d623cd9571933ba71335c724f35e",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ESS-040",
+      "unit": "CSS-L3",
+      "receiving_disposition": "SCOPED_NATIVE_NO_SOURCE_DELTA",
+      "reason": "Existing causal alternatives, systemic-versus-local diagnosis and prospective learning/evidence objectives support bounded inquiry. An unchanged realized action does not alone remove a genuine learning/accountability duty.",
+      "native_owners": [
+        "skills/audit-andon/SKILL.md: facts before causal claims, local/systemic distinction and returned countermeasure/evidence obligations",
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle",
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance"
+      ],
+      "original_receipt": "properties/safety.json",
+      "original_record_pointer": "/properties/39",
+      "original_record_sha256": "8e9c55214f8c08ce8f1680e91830e3d7116c4e1f912e2938fe21193127907fed",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ESS-041",
+      "unit": "CSS-L3",
+      "receiving_disposition": "ADEQUATE_NATIVE_NO_SOURCE_DELTA",
+      "reason": "Implementation, current effect and recurring causal effectiveness are distinct; native Smoke A/B, explicit result scope and follow-up obligations preserve this. Administrative closure alone is not prevention.",
+      "native_owners": [
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance",
+        "skills/audit-andon/SKILL.md: facts before causal claims, local/systemic distinction and returned countermeasure/evidence obligations",
+        "skills/implementaudit/SKILL.md: sole governor, evidence/authority separation and progressive reference routing"
+      ],
+      "original_receipt": "properties/safety.json",
+      "original_record_pointer": "/properties/40",
+      "original_record_sha256": "63e86adf3d54e2dcc1dc813c8f4b1fd300c943ab9df288d937de368f86518260",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ESS-042",
+      "unit": "CSS-L3",
+      "receiving_disposition": "SCOPED_NATIVE_NO_SOURCE_DELTA",
+      "reason": "Decision-linked indicators and evaluator fitness require relevant denominators, thresholds and actual response. A direct control-state observation can dominate proxies; no dashboard mandate.",
+      "native_owners": [
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle",
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance",
+        "skills/implementaudit/references/lean-operating-discipline.md: authoritative consumer, total burden, retirement and preserved obligations"
+      ],
+      "original_receipt": "properties/safety.json",
+      "original_record_pointer": "/properties/41",
+      "original_record_sha256": "7ea59ef17e80731c0a95ac58ddb73e7751cf2dd36366edbfb633b40e4b1ce4ed",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ESS-043",
+      "unit": "CSS-L3",
+      "receiving_disposition": "SCOPED_NATIVE_NO_SOURCE_DELTA",
+      "reason": "Actual resources, shifted burden, conflicting constraints and actor rights govern feasible work. No universal culture programme; evidenced individual agency remains.",
+      "native_owners": [
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle",
+        "skills/implementaudit/references/child-agents.md: independence, bounded delegation and actual resource/authority contracts",
+        "skills/implementaudit/references/lean-operating-discipline.md: authoritative consumer, total burden, retirement and preserved obligations"
+      ],
+      "original_receipt": "properties/safety.json",
+      "original_record_pointer": "/properties/42",
+      "original_record_sha256": "1caf3f452f937f274e809a6d8efe3b5cf8c6841e7a5d52ad9243c0f617bd6a15",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ESS-044",
+      "unit": "CSS-L3",
+      "receiving_disposition": "DOMAIN_BOUND_ONLY_NO_GENERAL_ADOPTION",
+      "reason": "Actual supplier interface, changed assumptions and integration claim remain the integrator's burden. Bounded lot acceptance does not prove whole integration or process restoration.",
+      "native_owners": [
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle",
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance",
+        "skills/implementaudit/references/audit-playbook.md: conditional systems-security profile (protected consequence, unacceptable state, current authority, shared cause, recovery)"
+      ],
+      "original_receipt": "properties/safety.json",
+      "original_record_pointer": "/properties/43",
+      "original_record_sha256": "81093bc999b4c9bedb9b0086d28a94eab91fb1bc1413fb9d29cc31d644883101",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ESS-045",
+      "unit": "CSS-L3",
+      "receiving_disposition": "SCOPED_NATIVE_WITH_EXPLICIT_UNRESOLVED",
+      "reason": "Adaptive decisions remain within actual state, envelope and authority; U02 ESS045→ECSE50 lacks validated timely human-state inference for a specified policy. No workload-derived authority transfer or physical-to-human law is adopted.",
+      "native_owners": [
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle",
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance",
+        "skills/implementaudit/SKILL.md: sole governor, evidence/authority separation and progressive reference routing"
+      ],
+      "original_receipt": "properties/safety.json",
+      "original_record_pointer": "/properties/44",
+      "original_record_sha256": "916d9e79243eb42252f5d8751c339651bc840ea789d4b5c8d00a6732823b437e",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ESS-046",
+      "unit": "CSS-L3",
+      "receiving_disposition": "ADEQUATE_STRONGER_NATIVE_NO_SOURCE_DELTA",
+      "reason": "An authoritative complete current discriminator settles its exact claim; acquisition cost, different claims and actual applicability remain separate. A cheap replacement cannot hide propagated severe harm.",
+      "native_owners": [
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle",
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance",
+        "skills/implementaudit/references/lean-operating-discipline.md: authoritative consumer, total burden, retirement and preserved obligations"
+      ],
+      "original_receipt": "properties/safety.json",
+      "original_record_pointer": "/properties/45",
+      "original_record_sha256": "6b3c6a73d24c7580345e8c773b9b7de7cc0ab0bad6a0258eec963fb211bab64d",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ESS-047",
+      "unit": "CSS-L3",
+      "receiving_disposition": "ADEQUATE_NATIVE_NO_SOURCE_DELTA",
+      "reason": "Existing retirement retains pending descendants, supported older products, transferred duties and credible latent consumers. Silence or low activation is not no value; hypothetical indefinite use is not unlimited justification.",
+      "native_owners": [
+        "skills/implementaudit/references/lean-operating-discipline.md: authoritative consumer, total burden, retirement and preserved obligations",
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle"
+      ],
+      "original_receipt": "properties/safety.json",
+      "original_record_pointer": "/properties/46",
+      "original_record_sha256": "fc358785a690fa404d8b3a3bf374e73709012683d35ec632a7e65f44dbc4d583",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ESS-048",
+      "unit": "CSS-L3",
+      "receiving_disposition": "ADEQUATE_NATIVE_NO_SOURCE_DELTA",
+      "reason": "Actual or credible latent decision, verification, learning/accountability and retention purposes justify artifacts. Immediate action change is not required on each use; current adequate evidence can eliminate duplicate acquisition.",
+      "native_owners": [
+        "skills/implementaudit/references/lean-operating-discipline.md: authoritative consumer, total burden, retirement and preserved obligations",
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle"
+      ],
+      "original_receipt": "properties/safety.json",
+      "original_record_pointer": "/properties/47",
+      "original_record_sha256": "bb7a7cf32c62d3eaececf6ee78449a054cce381ae449060a470e6564a3ce107d",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ESS-049",
+      "unit": "CSS-L3",
+      "receiving_disposition": "SCOPED_METHOD_NO_AUTOMATIC_ADOPTION",
+      "reason": "Elimination/passive/direct controls are legitimate alternatives to human/procedural protection when they meet the actual need. Domain control hierarchy is not a universal requirement for new product mechanisms.",
+      "native_owners": [
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle",
+        "skills/implementaudit/references/audit-playbook.md: conditional systems-security profile (protected consequence, unacceptable state, current authority, shared cause, recovery)",
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance"
+      ],
+      "original_receipt": "properties/safety.json",
+      "original_record_pointer": "/properties/48",
+      "original_record_sha256": "a865265fc6e79e65d53c35e46266caa753a644d15723fec580b27bbbf90e2e61",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ESS-050",
+      "unit": "CSS-L3",
+      "receiving_disposition": "ADEQUATE_NATIVE_NO_SOURCE_DELTA",
+      "reason": "Actual time/state limits, uncertainty and response capacity bound useful margin. No generic coefficient, invented clock or silent deadline relaxation; a tight proven finite bound may suffice.",
+      "native_owners": [
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle",
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance"
+      ],
+      "original_receipt": "properties/safety.json",
+      "original_record_pointer": "/properties/49",
+      "original_record_sha256": "03bb38543b5c2326748239b6ac7e29078759cbc0e61ff209871fd07a0e5596f4",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ESS-051",
+      "unit": "CSS-L3",
+      "receiving_disposition": "ADEQUATE_STRONGER_NATIVE_NO_SOURCE_DELTA",
+      "reason": "Claim-critical premises and current relevant evidence govern transfer and action; failed/unobserved premises leave the dependent claim unestablished. An enforced invariant need not acquire a register.",
+      "native_owners": [
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance",
+        "skills/audit-implement/SKILL.md: exact subject/configuration/evidence currentness and bounded support without authority",
+        "skills/audit-state/SKILL.md: bounded rehydration without currentness, mutation, custody or resume authority"
+      ],
+      "original_receipt": "properties/safety.json",
+      "original_record_pointer": "/properties/50",
+      "original_record_sha256": "8bda8da01347cf6350f93cc7f01d8e7600b94c9beab6b1a83d633c8f789899f3",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ESS-052",
+      "unit": "CSS-L3",
+      "receiving_disposition": "ADEQUATE_NATIVE_WITH_PROTECTED_RESIDUAL",
+      "reason": "Current bounded reconstruction and durable obligations exist at native continuity owners. This does not upgrade historical protected UNKNOWN or prove native canonical recovery; no duplicate state registry.",
+      "native_owners": [
+        "skills/audit-state/SKILL.md: bounded rehydration without currentness, mutation, custody or resume authority",
+        "skills/implementaudit/SKILL.md: sole governor, evidence/authority separation and progressive reference routing",
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance"
+      ],
+      "original_receipt": "properties/safety.json",
+      "original_record_pointer": "/properties/51",
+      "original_record_sha256": "5dc463e296216e0f9083eec9f6c89489aaf0ec5c9404c8ef9ecc08d7c8f50eba",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ESS-053",
+      "unit": "CSS-L3",
+      "receiving_disposition": "ADEQUATE_STRONGER_NATIVE_NO_SOURCE_DELTA",
+      "reason": "LAW actual effects, required function, integrated dependencies and recovery verification cover the intended end state. An earlier command/restore endpoint cannot prove a later required feedback state.",
+      "native_owners": [
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance",
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle",
+        "skills/implementaudit/SKILL.md: sole governor, evidence/authority separation and progressive reference routing"
+      ],
+      "original_receipt": "properties/safety.json",
+      "original_record_pointer": "/properties/52",
+      "original_record_sha256": "76fe8449984e6f92414c83fc35f199a1f7afc7f088aac1c14dfdfe0b5b6e6c86",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ESS-054",
+      "unit": "CSS-L3",
+      "receiving_disposition": "DOMAIN_BOUND_ONLY_NO_GENERAL_ADOPTION",
+      "reason": "Material transition configurations, altered assumptions, hold points, actual authority and exit criteria fit existing planning/recovery owners. Proven equivalent routine transitions remain reusable; no lifecycle bureaucracy by default.",
+      "native_owners": [
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance",
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle",
+        "skills/implementaudit/references/audit-playbook.md: conditional systems-security profile (protected consequence, unacceptable state, current authority, shared cause, recovery)"
+      ],
+      "original_receipt": "properties/safety.json",
+      "original_record_pointer": "/properties/53",
+      "original_record_sha256": "d3d0fb459ca241806c68fdda11b74f217fb0658d6b11f58f9436bebfb3d21a0b",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ESS-055",
+      "unit": "CSS-L3",
+      "receiving_disposition": "REJECT_UNIVERSAL_RETAIN_BOUNDED_USE",
+      "reason": "Reject ordinal risk-cell-as-objective-risk; preserve transparent coarse communication where fit and limitations/authority are explicit. No new scoring system.",
+      "native_owners": [
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle",
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance"
+      ],
+      "original_receipt": "properties/safety.json",
+      "original_record_pointer": "/properties/54",
+      "original_record_sha256": "85a01869eb97730c3af61cbb8d4dac026bac6e7b4e8d10c718a6dbc37e614b9a",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ESS-056",
+      "unit": "CSS-L3",
+      "receiving_disposition": "REJECT_UNIVERSAL_RETAIN_PROPORTIONALITY",
+      "reason": "Reject maximal assurance on every change; preserve existing consequence/impact depth, binding gates and adequate cheaper alternatives. Less work is not sufficient if it drops a real duty.",
+      "native_owners": [
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle",
+        "skills/implementaudit/references/lean-operating-discipline.md: authoritative consumer, total burden, retirement and preserved obligations"
+      ],
+      "original_receipt": "properties/safety.json",
+      "original_record_pointer": "/properties/55",
+      "original_record_sha256": "82c98c98ffb115f0f21f93f8c7fdd87a080fdc8cf18f3d2063c80a2a8ba17db2",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ESS-057",
+      "unit": "CSS-L3",
+      "receiving_disposition": "REJECT_SUFFICIENCY_RETAIN_BOUNDED_EVIDENCE",
+      "reason": "Certification/conformance is bounded evidence, not current total safety. Installed/source/package/public states stay separate; applicable domain duties remain.",
+      "native_owners": [
+        "skills/audit-implement/SKILL.md: exact subject/configuration/evidence currentness and bounded support without authority",
+        "skills/implementaudit/SKILL.md: sole governor, evidence/authority separation and progressive reference routing",
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance"
+      ],
+      "original_receipt": "properties/safety.json",
+      "original_record_pointer": "/properties/56",
+      "original_record_sha256": "9426dd5acbc551c678a53b9a6cf37183618be6813493d6bdd1d9a3988d514841",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ESS-058",
+      "unit": "CSS-L3",
+      "receiving_disposition": "SHARED_STATISTICAL_REFINEMENT_NO_SEPARATE_SAFETY_DELTA",
+      "reason": "Zero observed incidents require actual exposure, dependence and capture interpretation; no causal effectiveness or zero-risk inference. Root's empirical-units/dependence/signal refinement reinforces the existing statistical owner.",
+      "native_owners": [
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance",
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle"
+      ],
+      "original_receipt": "properties/safety.json",
+      "original_record_pointer": "/properties/57",
+      "original_record_sha256": "2c5e9a8e15331a0b336ddfa3622364f687df57bf167acaaa1f14f366ba1e90e0",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ESS-059",
+      "unit": "CSS-L3",
+      "receiving_disposition": "REJECT_TERMINAL_LABEL_RETAIN_CONTEXT",
+      "reason": "Human error or awareness loss cannot close causal/accountability duties by itself; actual individual agency may still be relevant. Existing causal reconstruction owner suffices.",
+      "native_owners": [
+        "skills/audit-andon/SKILL.md: facts before causal claims, local/systemic distinction and returned countermeasure/evidence obligations",
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance"
+      ],
+      "original_receipt": "properties/safety.json",
+      "original_record_pointer": "/properties/58",
+      "original_record_sha256": "49068b91d1e9edb52356607e4a7834e367814b13d236c62313fa3eb88b4c6be4",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ESS-060",
+      "unit": "CSS-L3",
+      "receiving_disposition": "REJECT_AUTOMATICITY_RETAIN_SCOPED_REDUNDANCY",
+      "reason": "More channels are not automatically safer; actual joint failure, voter and maintenance matter. Correlation need not eliminate value, and required separation remains binding. No new architecture is inferred.",
+      "native_owners": [
+        "skills/implementaudit/references/audit-playbook.md: conditional systems-security profile (protected consequence, unacceptable state, current authority, shared cause, recovery)",
+        "skills/implementaudit/references/child-agents.md: independence, bounded delegation and actual resource/authority contracts",
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle"
+      ],
+      "original_receipt": "properties/safety.json",
+      "original_record_pointer": "/properties/59",
+      "original_record_sha256": "943d7b719381ed6b8183df4cc451792f5e233ac2573f9c4c3ef8fc4ff6d24e0c",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ESS-061",
+      "unit": "CSS-L3",
+      "receiving_disposition": "SHARED_REFINEMENT_REJECT_COUNT_AS_ASSURANCE",
+      "reason": "Reviewer/citation/record counts do not establish independent information or strong assurance. Preserve required independent acceptance while allowing valid correlated observations to contribute under their actual dependence.",
+      "native_owners": [
+        "skills/implementaudit/references/child-agents.md: independence, bounded delegation and actual resource/authority contracts",
+        "skills/audit-assess/SKILL.md: immutable packet, proved fresh independence, claim-level findings without acceptance",
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance"
+      ],
+      "original_receipt": "properties/safety.json",
+      "original_record_pointer": "/properties/60",
+      "original_record_sha256": "6f6e75890b14de84260b696db3f6193a5e5638f180feeb4a846d1641315cde52",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ESS-062",
+      "unit": "CSS-L3",
+      "receiving_disposition": "REJECT_SUFFICIENCY_RETAIN_BOUNDED_ARGUMENT",
+      "reason": "A complete case or document cannot prove all hazards controlled. Native claim/evidence/currentness/unknown and authority ceilings already preserve that distinction.",
+      "native_owners": [
+        "skills/audit-implement/SKILL.md: exact subject/configuration/evidence currentness and bounded support without authority",
+        "skills/audit-assess/SKILL.md: immutable packet, proved fresh independence, claim-level findings without acceptance",
+        "skills/implementaudit/SKILL.md: sole governor, evidence/authority separation and progressive reference routing"
+      ],
+      "original_receipt": "properties/safety.json",
+      "original_record_pointer": "/properties/61",
+      "original_record_sha256": "7bf9e6ba67d7c731c0a5030800e7a1a73c573255e6ec0a26c08adcb8660afc2f",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ESS-063",
+      "unit": "CSS-L3",
+      "receiving_disposition": "REJECT_UNIVERSAL_RETAIN_FIT_METHOD",
+      "reason": "No single method universally covers every causal class. One adequate bounded method may nevertheless suffice; no compulsory plurality.",
+      "native_owners": [
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle",
+        "skills/implementaudit/references/terminology-integration.md: native parent and triggered method attachment; no glossary-only adoption",
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance"
+      ],
+      "original_receipt": "properties/safety.json",
+      "original_record_pointer": "/properties/62",
+      "original_record_sha256": "b6a308a4d89f995e60778b76eabf9e9f652673fc123cb44e62167c5b390417ee",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ESS-064",
+      "unit": "CSS-L3",
+      "receiving_disposition": "REJECT_UNIVERSAL_RETAIN_SPECIFIC_PROHIBITIONS",
+      "reason": "No absolute physical zero-risk target is imported. Specific unacceptable states and binding prohibitions may remain strict; finite invariant proof retains its own exact scope.",
+      "native_owners": [
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle",
+        "skills/implementaudit/references/audit-playbook.md: conditional systems-security profile (protected consequence, unacceptable state, current authority, shared cause, recovery)",
+        "skills/implementaudit/SKILL.md: sole governor, evidence/authority separation and progressive reference routing"
+      ],
+      "original_receipt": "properties/safety.json",
+      "original_record_pointer": "/properties/63",
+      "original_record_sha256": "e9fa421edd9e8dc47a2f9b8e6485fccd1973ef4f58a3ca3992568e8f294ac50e",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ESS-065",
+      "unit": "CSS-L3",
+      "receiving_disposition": "REJECT_DIRECT_PROXY_RETAIN_SCOPED_INQUIRY",
+      "reason": "A culture score is not direct causal control evidence. A targeted survey may inform an actual inquiry under construct/selection limits; no culture programme is added.",
+      "native_owners": [
+        "skills/audit-andon/SKILL.md: facts before causal claims, local/systemic distinction and returned countermeasure/evidence obligations",
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance",
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle"
+      ],
+      "original_receipt": "properties/safety.json",
+      "original_record_pointer": "/properties/64",
+      "original_record_sha256": "93ff19ac8dd12a207145635a6ab0aaa5e400f87dc7f021b28f802dc0adb03a11",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ESS-066",
+      "unit": "CSS-L3",
+      "receiving_disposition": "SUPERSEDED_METAPHOR_NATIVE_MECHANISM_RETAINED",
+      "reason": "Swiss-cheese communication may remain, but explicit causal/control/feedback and actual dependency owners carry mechanism claims. C07/C08 partial inputs do not establish total safety or novel runtime.",
+      "native_owners": [
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle",
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance",
+        "skills/implementaudit/references/audit-playbook.md: conditional systems-security profile (protected consequence, unacceptable state, current authority, shared cause, recovery)"
+      ],
+      "original_receipt": "properties/safety.json",
+      "original_record_pointer": "/properties/65",
+      "original_record_sha256": "e42f4e24b60de6cad215e4b4f7a1568177c8ee09f141f6d54bfab677448dddb8",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ESS-067",
+      "unit": "CSS-L3",
+      "receiving_disposition": "CONTESTED_UNIVERSAL_NO_AUTOMATIC_ADOPTION",
+      "reason": "STPA is retained where unsafe control/interaction search has a consumer; no universal replacement or mandatory diagram. Existing native mechanisms are adequate without new branding.",
+      "native_owners": [
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle",
+        "skills/implementaudit/references/terminology-integration.md: native parent and triggered method attachment; no glossary-only adoption",
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance"
+      ],
+      "original_receipt": "properties/safety.json",
+      "original_record_pointer": "/properties/66",
+      "original_record_sha256": "9905a163f9b2c58151ea0634380bf687d06b8be6dc81a02239b294e280d0c3f2",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    },
+    {
+      "property_id": "ESS-068",
+      "unit": "CSS-L3",
+      "receiving_disposition": "CONTESTED_GENERAL_CLAIM_NO_AUTOMATIC_ADOPTION",
+      "reason": "Only specific bounded adaptive/recovery mechanisms with actual hazard, feedback and authority are usable. Resilience terminology alone neither establishes efficacy nor supplies an operational grant.",
+      "native_owners": [
+        "skills/implementaudit/references/planning-depth.md: Material feedback, outcome and control choices; Engineering-value admission and control lifecycle",
+        "skills/implementaudit/references/phase-design.md: P4-3 actual recovery; P4-16 evaluator fitness; P4-17 triggered state-synthesis acceptance",
+        "skills/audit-andon/SKILL.md: facts before causal claims, local/systemic distinction and returned countermeasure/evidence obligations"
+      ],
+      "original_receipt": "properties/safety.json",
+      "original_record_pointer": "/properties/67",
+      "original_record_sha256": "dc211368c3549bf57419cf1f8f555b4d58b8c18c92f6d8bcd9c222d4bb79e14e",
+      "status_boundary": "source receiving against selected LAW baseline; not runtime verification or acceptance"
+    }
+  ]
+}

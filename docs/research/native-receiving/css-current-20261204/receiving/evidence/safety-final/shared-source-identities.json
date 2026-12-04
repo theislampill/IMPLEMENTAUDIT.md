@@ -1,0 +1,202 @@
+[
+  {
+    "pointer": "/records/5/record/r10_native_component_interfaces/0/source",
+    "value": "ECSE-18"
+  },
+  {
+    "pointer": "/records/5/record/r10_native_component_interfaces/1/source",
+    "value": "ECSE-19"
+  },
+  {
+    "pointer": "/records/5/record/r10_native_component_interfaces/2/source",
+    "value": "ECSE-23"
+  },
+  {
+    "pointer": "/records/5/record/r10_native_component_interfaces/3/source",
+    "value": "ECSE-24"
+  },
+  {
+    "pointer": "/records/5/record/r10_native_component_interfaces/4/source",
+    "value": "ECSE-25"
+  },
+  {
+    "pointer": "/records/5/record/r10_native_component_interfaces/5/source",
+    "value": "ECSE-60"
+  },
+  {
+    "pointer": "/records/5/record/r10_native_component_interfaces/6/source",
+    "value": "ECSE-61"
+  },
+  {
+    "pointer": "/records/6/record/r10_native_component_interfaces/0/source",
+    "value": "P026"
+  },
+  {
+    "pointer": "/records/6/record/r10_native_component_interfaces/1/source",
+    "value": "P061"
+  },
+  {
+    "pointer": "/records/6/record/r10_native_component_interfaces/2/source",
+    "value": "P062"
+  },
+  {
+    "pointer": "/records/6/record/r10_native_component_interfaces/3/source",
+    "value": "ECSE-01"
+  },
+  {
+    "pointer": "/records/6/record/r10_native_component_interfaces/4/source",
+    "value": "ECSE-02"
+  },
+  {
+    "pointer": "/records/6/record/r10_native_component_interfaces/5/source",
+    "value": "ECSE-03"
+  },
+  {
+    "pointer": "/records/6/record/r10_native_component_interfaces/6/source",
+    "value": "ECSE-04"
+  },
+  {
+    "pointer": "/records/6/record/r10_native_component_interfaces/7/source",
+    "value": "ECSE-05"
+  },
+  {
+    "pointer": "/records/6/record/r10_native_component_interfaces/8/source",
+    "value": "ECSE-06"
+  },
+  {
+    "pointer": "/records/6/record/r10_native_component_interfaces/9/source",
+    "value": "ECSE-07"
+  },
+  {
+    "pointer": "/records/6/record/r10_native_component_interfaces/10/source",
+    "value": "ECSE-08"
+  },
+  {
+    "pointer": "/records/6/record/r10_native_component_interfaces/11/source",
+    "value": "ECSE-09"
+  },
+  {
+    "pointer": "/records/6/record/r10_native_component_interfaces/12/source",
+    "value": "ECSE-10"
+  },
+  {
+    "pointer": "/records/6/record/r10_native_component_interfaces/13/source",
+    "value": "ECSE-11"
+  },
+  {
+    "pointer": "/records/6/record/r10_native_component_interfaces/14/source",
+    "value": "ECSE-13"
+  },
+  {
+    "pointer": "/records/6/record/r10_native_component_interfaces/15/source",
+    "value": "ECSE-14"
+  },
+  {
+    "pointer": "/records/6/record/r10_native_component_interfaces/16/source",
+    "value": "ECSE-18"
+  },
+  {
+    "pointer": "/records/6/record/r10_native_component_interfaces/17/source",
+    "value": "ECSE-20"
+  },
+  {
+    "pointer": "/records/6/record/r10_native_component_interfaces/18/source",
+    "value": "ECSE-21"
+  },
+  {
+    "pointer": "/records/6/record/r10_native_component_interfaces/19/source",
+    "value": "ECSE-23"
+  },
+  {
+    "pointer": "/records/6/record/r10_native_component_interfaces/20/source",
+    "value": "ECSE-24"
+  },
+  {
+    "pointer": "/records/6/record/r10_native_component_interfaces/21/source",
+    "value": "ECSE-25"
+  },
+  {
+    "pointer": "/records/6/record/r10_native_component_interfaces/22/source",
+    "value": "ECSE-28"
+  },
+  {
+    "pointer": "/records/6/record/r10_native_component_interfaces/23/source",
+    "value": "ECSE-30"
+  },
+  {
+    "pointer": "/records/6/record/r10_native_component_interfaces/24/source",
+    "value": "ECSE-31"
+  },
+  {
+    "pointer": "/records/6/record/r10_native_component_interfaces/25/source",
+    "value": "ECSE-33"
+  },
+  {
+    "pointer": "/records/6/record/r10_native_component_interfaces/26/source",
+    "value": "ECSE-36"
+  },
+  {
+    "pointer": "/records/6/record/r10_native_component_interfaces/27/source",
+    "value": "ECSE-37"
+  },
+  {
+    "pointer": "/records/6/record/r10_native_component_interfaces/28/source",
+    "value": "ECSE-38"
+  },
+  {
+    "pointer": "/records/6/record/r10_native_component_interfaces/29/source",
+    "value": "ECSE-41"
+  },
+  {
+    "pointer": "/records/6/record/r10_native_component_interfaces/30/source",
+    "value": "ECSE-54"
+  },
+  {
+    "pointer": "/records/6/record/r10_native_component_interfaces/31/source",
+    "value": "ECSE-61"
+  },
+  {
+    "pointer": "/records/6/record/r10_native_component_interfaces/32/source",
+    "value": "P061"
+  },
+  {
+    "pointer": "/records/6/record/r10_native_component_interfaces/33/source",
+    "value": "P062"
+  },
+  {
+    "pointer": "/records/7/record/r10_native_component_interfaces/0/source",
+    "value": "ECSE-02"
+  },
+  {
+    "pointer": "/records/7/record/r10_native_component_interfaces/1/source",
+    "value": "ECSE-19"
+  },
+  {
+    "pointer": "/records/7/record/r10_native_component_interfaces/2/source",
+    "value": "ECSE-21"
+  },
+  {
+    "pointer": "/records/7/record/r10_native_component_interfaces/3/source",
+    "value": "ECSE-28"
+  },
+  {
+    "pointer": "/records/7/record/r10_native_component_interfaces/4/source",
+    "value": "ECSE-34"
+  },
+  {
+    "pointer": "/records/7/record/r10_native_component_interfaces/5/source",
+    "value": "ECSE-35"
+  },
+  {
+    "pointer": "/records/7/record/r10_native_component_interfaces/6/source",
+    "value": "ECSE-38"
+  },
+  {
+    "pointer": "/records/7/record/r10_native_component_interfaces/7/source",
+    "value": "ECSE-41"
+  },
+  {
+    "pointer": "/records/7/record/r10_native_component_interfaces/8/source",
+    "value": "ECSE-60"
+  }
+]

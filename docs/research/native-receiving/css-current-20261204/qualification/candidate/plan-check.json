@@ -1,0 +1,20 @@
+{
+  "stage": "candidate",
+  "name": "plan-check",
+  "command": [
+    "bash",
+    "scripts/check-plan-quality-contract.sh"
+  ],
+  "cwd": "/tmp/css-trifecta-20261204",
+  "head": "c8ef64561885863b0ad0d596484fed6c1843ade0",
+  "committed_tree": "14f14edf6c8ab4aaff8f7dce2c96aa425525a8fd",
+  "started_at": "2026-12-04T15:56:32.105488+00:00",
+  "elapsed_seconds": 0.132,
+  "exit_code": 0,
+  "log_path": "/tmp/css-trifecta-qualification/candidate/plan-check.log",
+  "log_bytes": 32,
+  "log_sha256": "699ba74518a4874c832f6a385d473cb4a7dad15bc81b3c35cb2b05c9caa95870",
+  "dependency_environment": "/workspace/scratch/b7e5e22d13eb/release-venv (existing, read-only reuse)",
+  "scope": "Actual local command output; no installed-host or empirical inference",
+  "retained_log_relative": "qualification/candidate/plan-check.txt"
+}

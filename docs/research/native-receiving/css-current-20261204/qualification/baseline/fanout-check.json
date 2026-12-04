@@ -1,0 +1,20 @@
+{
+  "stage": "baseline",
+  "name": "fanout-check",
+  "command": [
+    "bash",
+    "scripts/check-fanout-coverage-contract.sh"
+  ],
+  "cwd": "/tmp/css-trifecta-20261204",
+  "head": "59cb0164d41cf37794e8930bdda833ff21689820",
+  "committed_tree": "c4754ad5e0162aab37f1e10a1ab347d2a5e444fc",
+  "started_at": "2026-12-04T15:51:46.119574+00:00",
+  "elapsed_seconds": 0.212,
+  "exit_code": 0,
+  "log_path": "/tmp/css-trifecta-qualification/baseline/fanout-check.log",
+  "log_bytes": 35,
+  "log_sha256": "6cacfb38a0689004b1ed24b24d9061c6c7fa019174eb43a5fa6bdbd2ee5d552b",
+  "dependency_environment": "/workspace/scratch/b7e5e22d13eb/release-venv (existing, read-only reuse)",
+  "scope": "Actual local command output; no installed-host or empirical inference",
+  "retained_log_relative": "qualification/baseline/fanout-check.txt"
+}

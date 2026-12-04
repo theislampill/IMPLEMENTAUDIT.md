@@ -1,0 +1,97 @@
+[
+  {
+    "id": "R43-A1",
+    "criterion": "Frozen packet identity is exact.",
+    "required_evidence": "Transport byte/hash, exact manifest hash, canonical self-hash, ordinary-member checks and integrity-scheme note."
+  },
+  {
+    "id": "R43-A2",
+    "criterion": "Complete denominator is preserved.",
+    "required_evidence": "Machine validation: 65 unique ordered rows, 65/65, 57 positive, 8 negative/superseded, 110 sources."
+  },
+  {
+    "id": "R43-A3",
+    "criterion": "Every required common and Statistical profile field exists.",
+    "required_evidence": "Schema check over all 65 rows; no empty required key."
+  },
+  {
+    "id": "R43-A4",
+    "criterion": "Sibling mappings use exact IDs and every Statistical outbound edge is reverse-adjudicated.",
+    "required_evidence": "ECSE/ESS existence check plus `338 = 102 reciprocal + 236 property-specific intentional asymmetry + 0 unadjudicated`; `30 = 16 reciprocal + 14 intentional asymmetry` for forward same/convergent edges; sibling input hashes bound."
+  },
+  {
+    "id": "R43-A5",
+    "criterion": "Law/SSD/DRF bridge is bounded.",
+    "required_evidence": "Exact qualified IDs; landed-main authority distinguished from comparative unmerged packets."
+  },
+  {
+    "id": "R43-A6",
+    "criterion": "Native-owner routing is evidence-backed.",
+    "required_evidence": "Full live issue read plus exact source/test owner paths; includes exact R0008/#81, R000B/#84, R0012/#91 and R0018/#98 body SHA-256 receipts and their bounded complementary roles; title similarity is not closure."
+  },
+  {
+    "id": "R43-A7",
+    "criterion": "Measurement fitness activates only when evidence governs.",
+    "required_evidence": "Positive, non-trigger and false-positive fixtures."
+  },
+  {
+    "id": "R43-A8",
+    "criterion": "Candidate/evaluator variation cannot self-confirm.",
+    "required_evidence": "Old/new matrix, unchanged-evaluator product repair, independent evaluator repair, coupled-change negative."
+  },
+  {
+    "id": "R43-A9",
+    "criterion": "Dependence and sample-count gaming fail.",
+    "required_evidence": "Independent-unit positive; correlated rerun/selection/denominator negatives."
+  },
+  {
+    "id": "R43-A10",
+    "criterion": "Sequential looks retain decision and error meaning.",
+    "required_evidence": "Planned stopping positive, opportunistic first-green negative, no-information-value stop."
+  },
+  {
+    "id": "R43-A11",
+    "criterion": "Assumption/domain limits remain explicit.",
+    "required_evidence": "Nine assumption-bound and four domain-bound rows retain their boundaries."
+  },
+  {
+    "id": "R43-A12",
+    "criterion": "Eight negative/superseded rows remain anti-adoption evidence.",
+    "required_evidence": "No runtime ceremony and all negative controls fail as intended."
+  },
+  {
+    "id": "R43-A13",
+    "criterion": "Cheap deterministic work stays cheap.",
+    "required_evidence": "Ordinary reversible deterministic cell produces no Statistical artefact or model call."
+  },
+  {
+    "id": "R43-A14",
+    "criterion": "Existing controls are not weakened.",
+    "required_evidence": "Focused R0006/R000C/R000D/R000F/R001D/R001E/R0020/R0022/R0023/R0024/R0028/R0029 regression gates."
+  },
+  {
+    "id": "R43-A15",
+    "criterion": "Package/reachability claim is exact.",
+    "required_evidence": "Source/package route tests only for this deterministic first implementation; no installed/model activation claim. Any later installed/model cell requires a reviewed issue amendment with prompt-independence controls."
+  },
+  {
+    "id": "R43-A16",
+    "criterion": "Public lineage is truthful and reachable.",
+    "required_evidence": "R001D topic census, source/generator checks, rendered route, reader-question fixtures and post-publication readback when authorised."
+  },
+  {
+    "id": "R43-A17",
+    "criterion": "Cross-repository claims remain absent or separately proved.",
+    "required_evidence": "Explicit `NO` or independent external cells with bounded proof level."
+  },
+  {
+    "id": "R43-A18",
+    "criterion": "Exact-tree independent review and CI pass.",
+    "required_evidence": "Fresh review of the final tree and hosted checks; no stale candidate evidence."
+  },
+  {
+    "id": "R43-A19",
+    "criterion": "Issue closes only after evidence comment/readback.",
+    "required_evidence": "Non-closing PR link, exact evidence receipt, independent issue readback, then manual closure."
+  }
+]

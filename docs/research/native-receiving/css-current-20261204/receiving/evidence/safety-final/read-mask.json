@@ -1,0 +1,278 @@
+{
+  "schema": "css-safety-receiving-read-mask.v1",
+  "base": "05756e7ecf781de05bdc1a75d61b590013ea3d49",
+  "role": "Read-only author-context receiving; no independent final review or acceptance",
+  "selected_source_files": {
+    "CSS-L3-properties.json": {
+      "sha256": "9c2be9541686abfa27c7b4d270e296ddef01ac94aa527ce2f5bbaa18b871afe3",
+      "bytes": 268076,
+      "expanded_semantic_sha256": "9a935ddcbb2c36743495ec12279e0b9c16f9c5fb597f8bef6db69946eef3c8e1"
+    },
+    "shared-records.json": {
+      "sha256": "fddb424b46f3175a3256aa75ca0eb732145692ef8b33923a3c9f6cdaaa9dafb3",
+      "bytes": 1524113,
+      "expanded_semantic_sha256": null
+    },
+    "ordered-directions.json": {
+      "sha256": "611699f25c4e23d971ff0e5cb2f51aa40b64caf3fd56554d5151b458ff14aedf",
+      "bytes": 9602367,
+      "expanded_semantic_sha256": "61565900c8b2100e4f892f8c288cec97a277f41f8c174cc0be37181dead7d137"
+    },
+    "relation_rule.json": {
+      "sha256": "695dbb4f4143b0b5e9f426e348f3debec730c27db68fe8267fba2fe158c7519a",
+      "bytes": 2823109,
+      "expanded_semantic_sha256": "36788278ae87f7c42e0eafbca0c9dc6e35f7910b74072426e0f5f7f81d633f3c"
+    },
+    "native_property_predicate.json": {
+      "sha256": "bba7941cb7933110175a632f938eacfab6259cd0c732b61ca1eb103c8f35c99d",
+      "bytes": 344652,
+      "expanded_semantic_sha256": "7200967aaccda1ce087c5cfe7a53b82ae7fc988100cc1c4c0de1e83c9897b41a"
+    },
+    "cumulative_directional_judgment.json": {
+      "sha256": "c300e43fc779c20b4a6b3469654c6058cc1339cd23484bbdc3c6f644d5f3cfb0",
+      "bytes": 9525876,
+      "expanded_semantic_sha256": "65df366272b8fa85cbf48340c4e47af8089637d0d5a31770745971976613cded"
+    },
+    "r12_native_direction.json": {
+      "sha256": "eca17a01713a7911cf9e0e69c5738741c332ed0de4b22c2b9cf0e094fd438912",
+      "bytes": 427972,
+      "expanded_semantic_sha256": "03d7ba6ce4dc85ca585b4bfbb1991ff868138dfb38e4fa8a3c08397db3600bc3"
+    },
+    "r12_native_frame.json": {
+      "sha256": "457f9982a95447fa078b905ccb77016ff12b5be29340c5f08fd95b2a8ae5590d",
+      "bytes": 102890,
+      "expanded_semantic_sha256": "a31d86a8e32e871302b864e217bc7b6bd1b42857941999ebf823cab0e282e5be"
+    },
+    "negative_block.json": {
+      "sha256": "4662e4261b263f681e796eb66b17de2148b5c8c8946546813fbcaf15b4bf9289",
+      "bytes": 2315647,
+      "expanded_semantic_sha256": "39d0cf4579d5dfa12e8ff4c9539feb8a125400bce48e009f8f991f7b702070b1"
+    },
+    "unresolved_direction.json": {
+      "sha256": "d897af5f49c8a11724c2c05b9f1224124da7e5b22e84bb0695774ffca1e91841",
+      "bytes": 2951,
+      "expanded_semantic_sha256": "5d86f0db131dd9ed64dc7a77e0f87a89f56bfcff99dbac27ec89246a97170c85"
+    },
+    "citation_identity.json": {
+      "sha256": "8d9e5dfe64b40064c3c853a8b669730a75d084f6eb8eb9ed9554b980835e5399",
+      "bytes": 874847,
+      "expanded_semantic_sha256": "1bd57281e8d0e2fbf40d02456d51169f2e28af095846c562f2db60b4682030d0"
+    },
+    "configuration.json": {
+      "sha256": "bf5b548e21c5d2dec5c33e70db716216f5d9c9618f8540495e7cf0dc7b9edf20",
+      "bytes": 347502,
+      "expanded_semantic_sha256": "62e73fe449bade00ecddf75e0fd2f592dce1624a1df680a9639f0b76fd823039"
+    },
+    "higher_order_finding.json": {
+      "sha256": "bd4164bc87df001eccad52e5206d8a46b93ec4929a230e27c304545fb4c48d22",
+      "bytes": 37754,
+      "expanded_semantic_sha256": "b8dff46d8715d3b2ef85d21446843b23ecc9935f9e378c24b3b8b33a14caedc4"
+    },
+    "novelty_assessment.json": {
+      "sha256": "e603688b47e47d3c15fcb16d62ab90e5741d6aa2f33d5848d6ea40831f538584",
+      "bytes": 51661,
+      "expanded_semantic_sha256": "ed710bb50f8c257369774f2d893850244f21bf3a91b3e336efc00dc41977b530"
+    }
+  },
+  "native_source_files": {
+    "skills/implementaudit/SKILL.md": {
+      "sha256": "f48feeb938a21516c7757915d59e313f49911acbbb587ce0b815fb14b5610bb7",
+      "bytes": 21248
+    },
+    "skills/audit-andon/SKILL.md": {
+      "sha256": "15beaf5a6209000d1f2dbfd23ba0aa29cce425cf01dcd7fd9b4804d4e0e7bd68",
+      "bytes": 2950
+    },
+    "skills/audit-assess/SKILL.md": {
+      "sha256": "6f5d5738b9efd5fa5d4c35868400220458a2f81179d4081fce508ef65c3f72e4",
+      "bytes": 2039
+    },
+    "skills/audit-implement/SKILL.md": {
+      "sha256": "434b8383f3b26b1740e396abbf9652e7ae2951270c2531bc90799f3c09d9d0be",
+      "bytes": 6072
+    },
+    "skills/audit-state/SKILL.md": {
+      "sha256": "14caf13c42a49b335197fb24a632a9fb3ebc51b26947f311cde4a7e5b6b05a8d",
+      "bytes": 3858
+    },
+    "skills/implementaudit/references/planning-depth.md": {
+      "sha256": "74823fcb52c2805a370d97ce760258beacee6f513b35face3565c3eb11ebe087",
+      "bytes": 25772
+    },
+    "skills/implementaudit/references/phase-design.md": {
+      "sha256": "48f16d9b9d2c71c55b3bacd3b9e6771f5af06fc6e6fcb4c4e8b087727d870cdb",
+      "bytes": 26011
+    },
+    "skills/implementaudit/references/child-agents.md": {
+      "sha256": "96180a6caaf9a70605fda6b4c7667fb3a28b95019bcf43955077e6ad67fd9080",
+      "bytes": 19241
+    },
+    "skills/implementaudit/references/lean-operating-discipline.md": {
+      "sha256": "8263fc06e6bc391e3e4affde3d3953dee4c2b24eb223f0d2cde8c807402591d2",
+      "bytes": 22779
+    },
+    "skills/implementaudit/references/audit-playbook.md": {
+      "sha256": "84cbcc6b332431c0b2b760a3d8406579379023c1acf47de212c85aa1f55c984a",
+      "bytes": 20815
+    },
+    "skills/implementaudit/references/terminology-integration.md": {
+      "sha256": "dc1022fa37731104bc094844c94d867095747f157c61046bbd4fc4c8f6afceb5",
+      "bytes": 4877
+    }
+  },
+  "issue_snapshots": {
+    "307-issue.json": {
+      "sha256": "0cb1bfa0cb0c02ba8b364f3a8b943ab615c91e59cbfde862ac97d01d36e89dbe",
+      "bytes": 29765
+    },
+    "307-comments.json": {
+      "sha256": "f917f5fd94bc5f907e76e9e22c84af294c76a2c20d6a9db264ce5a834d7a3355",
+      "bytes": 49774
+    },
+    "196-issue.json": {
+      "sha256": "6aa85d22ac28d6ca26be8594a6945cea0007066a3f72cd22655a2b49e629c8fb",
+      "bytes": 28627
+    },
+    "196-comments.json": {
+      "sha256": "9eb2e5f55fa6f5437764f78bc3e97a86add43df1e9a646165aa2bc427bb29643",
+      "bytes": 9272
+    }
+  },
+  "scientific_receiving": {
+    "properties": 68,
+    "current_safety_citation_records": 125,
+    "outward_directions": 8704,
+    "direction_states": {
+      "EXAMINED_MATERIAL_CONDITIONAL": 2567,
+      "BOUNDED_NO_MATERIAL": 6136,
+      "EXAMINED_UNRESOLVED": 1
+    },
+    "selected_record_counts": {
+      "relation_rule": 105,
+      "native_property_predicate": 196,
+      "cumulative_directional_judgment": 1274,
+      "r12_native_direction": 107,
+      "negative_block": 122,
+      "unresolved_direction": 1
+    },
+    "r12_native_frames": 41,
+    "configurations": 9,
+    "higher_order_findings": 6,
+    "novelty_assessments": 8
+  },
+  "substantive_read_credit": {
+    "properties": "All68 property records all semantic fields; exact repeated assessment paragraphs grouped once in full-property-reading.md. Narrative CSS-L3.md, RECEIVING.md, data/README.md and SOURCE_QUALIFICATION.json received.",
+    "outward_operative_long": "SV0000–SV2812 complete, exact unique sentences; each maps to original full value and all source field locators.",
+    "outward_operative_short": "SS0000–SS0772 complete. Pointer/native_view metadata not substantive prose.",
+    "additional_source_qualifiers": "additional-values.json indices0,1,7 read; remaining5 values are exact source pointers.",
+    "r12_frames": "All41 frames recursively expanded; prior exact text reused and F000–F072 additional unique sentences read.",
+    "citations": "CITE0000–CITE1551 complete native citation identity/bibliography/access-assessment strings, grouped exact repeats; source custody metadata retained mechanically.",
+    "shared_current": "All9/6/8 current records recursively expanded.2321 unique current/cumulative sentences:110 exact previously-read strings,1642 newly read prose/status strings,569 identity/reference strings retained mechanically. shared-current-prose.json indices0–1641 read completely.",
+    "historical_mask": "Nested prior_* configuration snapshots and r10_prior_current_source metadata excluded from fresh reading. Current rN reassessments and their adverse/superseded distinctions read. No blanket fresh reading of frozen r1–r11 archives or primary works is claimed.",
+    "native_owner_mask": "Governor and four children complete; planning-depth and phase-design substantive complete; child-agents independence/delegation/resource relevant sections; Lean retirement and cost relevant sections; audit-playbook full conditional systems-security profile; terminology owner guards. No full runtime script audit or native recovery attempt.",
+    "genealogy": "CSS-L3 GE01–GE20 all complete typed edge records read in safety-genealogy-reading.json; no primary-source or full historical archive reading inferred.",
+    "shared_component_sources": "All50 current r10_native_component_interfaces/source scalar IDs in C06,C07,C08 explicitly read; operative mappings previously read; shared-source-identities.json binds every occurrence."
+  },
+  "projection_artifacts": {
+    "operative-values.json": {
+      "path": "/tmp/css-safety-receiving/operative-values.json",
+      "sha256": "f9dfdc7b63ec33306a2d1f9d85b7660fc43328c204347dc8eca0cb6e0cba60e3",
+      "bytes": 1917138
+    },
+    "operative-sentences.json": {
+      "path": "/tmp/css-safety-receiving/operative-sentences.json",
+      "sha256": "43b1a8796a3ec6906518692374136b3e43c3c296bc095f1ea7e08396579264f6",
+      "bytes": 560645
+    },
+    "short-semantic-values.json": {
+      "path": "/tmp/css-safety-receiving/short-semantic-values.json",
+      "sha256": "825ead73ea0969d332f30e2fed3846ef7e1dc28a105ef65420095384d4957eff",
+      "bytes": 2902322
+    },
+    "additional-values.json": {
+      "path": "/tmp/css-safety-receiving/additional-values.json",
+      "sha256": "574710d3621e0d9a4370d56ad0b7d789006f7d514a8628def0f253436732335e",
+      "bytes": 29775
+    },
+    "r12-extra-values.json": {
+      "path": "/tmp/css-safety-receiving/r12-extra-values.json",
+      "sha256": "a097fe618b189d2a4c81949ba4b1d07157dfe00fb2859bb2d6edde14aafe8107",
+      "bytes": 19818
+    },
+    "citation-values.json": {
+      "path": "/tmp/css-safety-receiving/citation-values.json",
+      "sha256": "c96d05457d0b5f8639f095fb0bca55506deadcd48db1d7618e7b63dfc5159e42",
+      "bytes": 331554
+    },
+    "shared-current-sentences.json": {
+      "path": "/tmp/css-safety-receiving/shared-current-sentences.json",
+      "sha256": "55079f5c8a189e527f0f5ac520e65b5b03e150beac248256aa200b6646eb6709",
+      "bytes": 648122
+    },
+    "shared-current-prose.json": {
+      "path": "/tmp/css-safety-receiving/shared-current-prose.json",
+      "sha256": "89f93cee1b2490781fe9e9cea55acd19e13f989e111b30828ae3a57feaa3612b",
+      "bytes": 451026
+    },
+    "shared-current-read-mask.json": {
+      "path": "/tmp/css-safety-receiving/shared-current-read-mask.json",
+      "sha256": "37f5a6103a2b65464652471688bbe3b390ac3264a78667b162b21d1c757a787b",
+      "bytes": 8342
+    }
+  },
+  "limits": [
+    "Machine enumeration is not empirical testing or a mechanism/trial quota.",
+    "Exact text grouping preserves source locators; no paraphrase is substituted for read content.",
+    "No external primary work was freshly opened by this receiver.125 citation records are not125 independent studies.",
+    "No current product mutation, installed activation, package validation, hosted CI, independent final review, acceptance, issue closure or operational effect executed by this receiver.",
+    "Protected historical recovery UNKNOWN and named GHK residual remain unchanged."
+  ],
+  "comparison_and_delivery_subjects": {
+    "main_at_commission": "fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5",
+    "received_law_composed_baseline": "05756e7ecf781de05bdc1a75d61b590013ea3d49",
+    "distinction": "Main fd74 retained the older P4-3 rollback-proof framing. LAW05756 supplies the actual-state/effect recovery correction in existing owners. NO_SOURCE_DELTA is relative to received LAW, not proof of main incorporation.",
+    "delivery_status": "Existing LAW owner implementation and qualification are a genuine applicable dependency pending delivery in the composed CSS join. This receiver neither duplicated LAW recovery engineering nor established main incorporation."
+  },
+  "supplements": {
+    "common_synthesis": {
+      "path": "/tmp/safety-receiving/common-synthesis-read-mask.json",
+      "sha256": "b5a446a791aa3d1b2a80ee5090371a1d16f2c040922a7e56356d495f4862a2fd"
+    },
+    "genealogy": {
+      "path": "/tmp/safety-receiving/safety-genealogy-reading.json",
+      "sha256": "ec95a09883eccd9314e85116fbef4658256c62db509ea378e0bbe237f588d01a",
+      "records": 20,
+      "ids": [
+        "GE01",
+        "GE02",
+        "GE03",
+        "GE04",
+        "GE05",
+        "GE06",
+        "GE07",
+        "GE08",
+        "GE09",
+        "GE10",
+        "GE11",
+        "GE12",
+        "GE13",
+        "GE14",
+        "GE15",
+        "GE16",
+        "GE17",
+        "GE18",
+        "GE19",
+        "GE20"
+      ],
+      "actual_read_by": "/root/safety_receiving"
+    },
+    "shared_component_sources": {
+      "path": "/tmp/safety-receiving/shared-source-identities.json",
+      "sha256": "400955fb25d8ab0b7e88c5644cc92ee4bb5f8e4c7ad2303b894da1be27693ef5",
+      "occurrences": 50,
+      "unique_values": 36,
+      "actual_read_by": "/root/safety_receiving",
+      "scope": "All50 source ID values actually read after previous mechanical retention; their already-read operative interface mappings retain original locators. No new primary-source credit."
+    }
+  }
+}
