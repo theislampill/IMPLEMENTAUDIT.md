@@ -1,0 +1,167 @@
+{
+  "schema": "law-current-public-receiving-v1",
+  "scope": "PL2 conditional source receiving and exact limited qualification observations; whole candidate remains BLOCKED pending due gates",
+  "engineering_subject": {
+    "commit": "b82df51977a2b31f81e96a15e232b0ea82ae288e",
+    "tree": "d5762e0687b64e491de1d2c882e579cf1245a8ac"
+  },
+  "public_files": {
+    "CAPABILITY-BINDING-ADDENDUM.md": {
+      "bytes": 4268,
+      "sha256": "f36e752521c73f2446dae4925331e30bcb85124acf88eaef955c9a22cc589305"
+    },
+    "CAPABILITY-PLAN-PACKET.json": {
+      "bytes": 2072,
+      "sha256": "808c55ec3a8db6cbbd811a59efc277ea4f6a039c95d34c7b2e4b94afb82aa972"
+    },
+    "CAPABILITY-PLAN.md": {
+      "bytes": 15637,
+      "sha256": "189bcb2586450345486ab54c948402373160e2c3238ae0aec96abe0fb39896e1"
+    },
+    "CONTINUATION.md": {
+      "bytes": 19660,
+      "sha256": "72038680e2c156ce88dd2c779fb27d922d03132043da5ae8c7af453f1082c50b"
+    },
+    "CURRENT-RECEIVING.md": {
+      "bytes": 27423,
+      "sha256": "8403aba955501b3acd6d3f3fc984f099c0fc7adf26db2d8596092df9393fc330"
+    },
+    "INDEPENDENT-RECEIVING-RECEIPT.json": {
+      "bytes": 3261,
+      "sha256": "431bac347b62b3adcae3cac7dff1e7176bf492be342bc1a082b7d195ac06ab42"
+    },
+    "INDEPENDENT-RECEIVING.md": {
+      "bytes": 126275,
+      "sha256": "2fc6e515221b21597484e51a2f1a5411ba932920af633ff3673a1d62691cb0d0"
+    },
+    "MANIFEST.json": {
+      "bytes": 3061,
+      "sha256": "bf0cdd4e4270950e89e8fc6da789fb185f7d9d0fd48202369e5a971607554d8f"
+    },
+    "PACKET.json": {
+      "bytes": 3315,
+      "sha256": "1b6c5b5ed42d71b532ee687d72eae5b667f39466d355499a909687115afbb92f"
+    },
+    "PUBLICATION-SOURCE.json": {
+      "bytes": 2482,
+      "sha256": "2622f9219aff6a69bd2b7969ecb3ca7f84e37a7bcfcad2eea5371d3d49ef3ec8"
+    },
+    "QUALIFICATION-RECEIPTS.json": {
+      "bytes": 60233,
+      "sha256": "f11f5b76854e34c7559440e20ae618103a783125b43d1857388e6d5982e52560"
+    },
+    "README.md": {
+      "bytes": 5631,
+      "sha256": "0467802cc624f8343a0b85da81f7325280eb66085acb09e85d41b653fce42bf0"
+    },
+    "RECOVERY-WITNESS.md": {
+      "bytes": 1313,
+      "sha256": "a5aaef4c2d3d48faf26ff0f250102dc98a669c8dcae9a6033572692346caec18"
+    },
+    "REVISION6-RECEIPT.json": {
+      "bytes": 1783,
+      "sha256": "02822eac7be2152a9aec97b4643e07a1b1e30a4c78e6b69acd0acc9a19e70a85"
+    },
+    "agile-map.json": {
+      "bytes": 365758,
+      "sha256": "2284dc730879052d657062708dae0d23cb9874b173599cd2f87cb096b42a9623"
+    },
+    "independent-law-s-assessments.json": {
+      "bytes": 17151,
+      "sha256": "35350e1157641bbb38e30c14e9b6639fc5abbe52a1f1051f4ef918fddfec8ca1"
+    },
+    "independent-row-assessments.json": {
+      "bytes": 286325,
+      "sha256": "d3cd9b3a1ae1dc41d7f7cd64d28fc65c681c1cedb607bea4efc47f0a8c82eea3"
+    },
+    "law-s-applicability.json": {
+      "bytes": 16639,
+      "sha256": "c64fe74b8ec5e32a21d0052ec04e61b12f39a9cf43c96d492e27e4002d6df419"
+    },
+    "law-s-reading-receipt.json": {
+      "bytes": 98099,
+      "sha256": "4a38ec336fd9a7f453bf2dfdf034f1af77effa8366ae7ef76e54532982057c46"
+    },
+    "law-s-relationships.json": {
+      "bytes": 237912,
+      "sha256": "89a1b142b18f28a08458ba2d782e77b807e0590b87aa63840132b901a196825a"
+    },
+    "law-s-report.md": {
+      "bytes": 13900,
+      "sha256": "11b5c4912e435d517eb5bc0a33c7b994045bd1b2c3095b1448993a60ab1ce2ab"
+    },
+    "law-s-root-supplement.json": {
+      "bytes": 8945,
+      "sha256": "20ec1ce909f41b6edbed4044b5d275f9ff667140d1c617c5961bd1a87aaffd41"
+    },
+    "lean-map.json": {
+      "bytes": 884697,
+      "sha256": "9776111378a4222e3660654a46e17774a3a6bbfcfb6f4e762a2d0b43525d4d92"
+    },
+    "operative-rows.json": {
+      "bytes": 719935,
+      "sha256": "17c608f532dd1c4ba073cb51016fe8334c606a3142855a8536826e6823da4f68"
+    },
+    "recovery-discriminator-result.json": {
+      "bytes": 2357,
+      "sha256": "26d8dcb00731f925110b78a0a1fc7e9c226ae66b1940bfa027de7e3b1e46d2ea"
+    },
+    "recovery-discriminator.py": {
+      "bytes": 3739,
+      "sha256": "918fa3f7be2a2138e436cd8468ef777cbbe6873c4e59e4a753c843c0e79d6f2e"
+    },
+    "waterfall-map.json": {
+      "bytes": 864109,
+      "sha256": "e2cc7757873f131bd9db64139a0068dc6e4cd15085354ea3716c5e8b3dd662a2"
+    }
+  },
+  "original_author_maps_and_manifest": "Initial author labels and MANIFEST.json remain historical; current operative rows and independent receiving control the present source judgments. All636historicalcells retained.",
+  "normalization": [
+    {
+      "path": "docs/research/native-receiving/law-current-20261203/law-s-relationships.json",
+      "input_commit": "b82df51977a2b31f81e96a15e232b0ea82ae288e",
+      "input_sha256": "71cb4a77d49ad31fb6c3fee6f87a5dc2230d2ecabd526cabb0349a542efa7868",
+      "output_sha256": "89a1b142b18f28a08458ba2d782e77b807e0590b87aa63840132b901a196825a",
+      "replacements": 32,
+      "transformation": "Only fixed private handoff and executing-governor locator prefixes become retained-owner-evidence locators. No source assertion, context, guard, judgment or evidence hash changes. These locators are not files claimed to ship in this repository."
+    },
+    {
+      "path": "docs/research/native-receiving/law-current-20261203/law-s-reading-receipt.json",
+      "input_commit": "b82df51977a2b31f81e96a15e232b0ea82ae288e",
+      "input_sha256": "1cc60c579a013871794c8c2640bbc61a06d66595247b4c710707aebadb8f8d4f",
+      "output_sha256": "4a38ec336fd9a7f453bf2dfdf034f1af77effa8366ae7ef76e54532982057c46",
+      "replacements": 3,
+      "transformation": "Only fixed private handoff and executing-governor locator prefixes become retained-owner-evidence locators. No source assertion, context, guard, judgment or evidence hash changes. These locators are not files claimed to ship in this repository."
+    }
+  ],
+  "root_export_provenance": {
+    "scope": "prepared repo-only public projection; not yet copied, committed, published or independently received",
+    "source_subject": "b82df51977a2b31f81e96a15e232b0ea82ae288e",
+    "projections": [
+      {
+        "output": "operative-rows.json",
+        "sha256": "17c608f532dd1c4ba073cb51016fe8334c606a3142855a8536826e6823da4f68",
+        "bytes": 719935
+      },
+      {
+        "output": "independent-row-assessments.json",
+        "sha256": "d3cd9b3a1ae1dc41d7f7cd64d28fc65c681c1cedb607bea4efc47f0a8c82eea3",
+        "bytes": 286325
+      }
+    ],
+    "core_operative_rows_equal_after_locator_normalization": true,
+    "all_current_source_and_anchor_catalogues_equal_after_locator_normalization": true,
+    "all106_retained_route_names_resolve_in_embedded_catalog": true,
+    "non_source_additions": "provenance+embeddedoriginalroutecatalogue only"
+  },
+  "review_public_alias": {
+    "original_name": "INDEPENDENT-RECEIVING-b82-v2.md",
+    "public_name": "INDEPENDENT-RECEIVING.md",
+    "sha256": "2fc6e515221b21597484e51a2f1a5411ba932920af633ff3673a1d62691cb0d0",
+    "bytes_identical": true
+  },
+  "readme_history": "The complete b82 README is retained verbatim as a historical suffix.",
+  "self_identity": "This manifest excludes its own hash. The exact publication tree and external independent publication packet bind it.",
+  "package_gate": "pending rebase onto main after PR #258 merges (revision 6)",
+  "public_source_boundaries": "Only this repository evidence directory changes after b82. No packaged text, fixture, checker, budget or workflow changes. Remote commit metadata may differ while the prepared tree must match exactly."
+}

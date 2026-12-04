@@ -148,10 +148,22 @@ Ordinary prose stays cheap (public/release: R001D in `audit-playbook.md`).
 **Rule P4-3 — Brownfield safety-net before risky mutation.**
 Before any risky brownfield mutation — schema migration, public API change,
 deletion of actively-used code, filesystem restructuring — a characterization
-phase must run first. The characterization phase captures: current behavior
-snapshot, coverage baseline, known-failing test catalog, and rollback proof
-(`git stash pop` or `git checkout HEAD -- <paths>` tested dry). Only after that
-baseline is recorded may the mutation phase proceed.
+phase must run first. Capture current behavior, coverage, known failures and
+recovery evidence for the actual affected state and effects. Tested file
+restoration can suffice for a genuinely file-only reversible change; clean Git
+or a successful rollback command does not prove data or service restoration.
+For persistent state or external effects, name the baseline, required recovery
+result, relevant dependencies/concurrent changes, usable resources and access,
+responsible actor, authority and required response time. Use applicable current
+evidence or a representative isolated rehearsal to verify the needed data,
+function and timing; retain its limits and any unrecovered or irreversible
+effects. A stop or smaller isolated exposure can protect its own bounded scope
+without reversing prior effects. If full reversal is unavailable, assess an
+adequate authorized containment, compensation or roll-forward path and its
+residuals. Hold or redesign the affected mutation if no adequate permitted path
+is established. Proceed only after its baseline, response and residual decision
+are received by the entitled actor; do not add a rehearsal where existing
+evidence or direct file restoration already covers the actual consequence.
 
 **Rule P4-4 — Package and release phases must be separate.**
 Phases that *build* artifacts (compile, zip, sign) must not be merged with
