@@ -60,6 +60,7 @@ class OwnedStdioLoop:
         self._actual_initialized = None
         self._actual_start = None
         self._actual_resume = None
+        self._window_override = False
         self._actual_read = None
         self._live_producer = None
         self._retired_intervals = []
@@ -167,9 +168,10 @@ class OwnedStdioLoop:
         if method == "initialize":
             self._actual_initialize = {"sent": self._request, "reply": message}
         elif method == "thread/start":
-            self._actual_start = (copy.deepcopy(self._request["params"]), result, hashlib.sha256(raw).hexdigest())
+            self._actual_start = (copy.deepcopy(self._request["params"]), copy.deepcopy(result), hashlib.sha256(raw).hexdigest())
         elif method == "thread/resume":
-            self._actual_resume = result
+            self._actual_resume = copy.deepcopy(result)
+            self._window_resume_sha256 = hashlib.sha256(raw).hexdigest()
             if self._transfer_stage == "SELECTED_NEEDS_RESUME":
                 self._transfer_stage = "SELECTED_RESUMED"
             elif self._transfer_stage == "FRESH_NEEDS_RESUME":
@@ -228,6 +230,11 @@ class OwnedStdioLoop:
                     if method != "thread/read" or self._rotation_observation_fence is not None:
                         self.native_state.invalidate("outgoing request advanced rotation observation")
                 self.ledger.before_send(request)
+                if method == "turn/start" and self._actual_start is not None:
+                    turn = request["params"]
+                    if (set(turn) - {"model", "threadId", "input"}
+                            or "model" in turn and turn["model"] != self._actual_start[1].get("model")):
+                        self._window_override = True
                 self._request, self._reply, self._written = request, None, False
                 self._outgoing.put_nowait(raw)
                 while not self._written or reply and self._reply is None:
@@ -280,6 +287,48 @@ class OwnedStdioLoop:
                 raise ValueError("owned rotation observation requires a fresh state and the exact active turn")
             self.native_state = state
             self._usage_binding = (binding["thread_id"], binding["turn_id"])
+
+    @staticmethod
+    def window_config_digest_v2(config, canonical):
+        """R2 default collaboration profile. Used for acquisition and resume."""
+        common = {"activePermissionProfile", "approvalPolicy", "approvalsReviewer", "cwd",
+                  "disabledPluginIds", "instructionSources", "model", "modelProvider",
+                  "multiAgentMode", "reasoningEffort", "runtimeWorkspaceRoots", "sandbox", "serviceTier"}
+        if type(config) is not dict or set(config) - common:
+            raise ValueError("unknown effective window configuration")
+        return hashlib.sha256(canonical({"schema": "codex.window.default.v2", "common": config})).hexdigest()
+
+    def verify_selected_window_v2(self, params, binding, path, canonical):
+        """Match the held selection to both original and resumed physical replies."""
+        with self._state_lock, self.ledger._lock:
+            thread = self.ledger._thread
+            if (self._transfer_stage not in {"SELECTED_RESUMED", "FRESH_RESUMED"}
+                    or self._window_override or self._actual_start is None
+                    or self._actual_start[0].get("experimentalRawEvents") is not True
+                    or thread != binding["thread_id"] or type(params) is not dict
+                    or set(params) != {"model", "threadId", "input"}
+                    or params["threadId"] != thread or params["model"] != binding["host"]["model"]):
+                raise ValueError("window requires unchanged selected transport and model")
+            for reply in (self._actual_start[1], self._actual_resume):
+                if (type(reply) is not dict or type(reply.get("thread")) is not dict
+                        or reply["thread"].get("id") != thread or reply["thread"].get("path") != path
+                        or reply.get("model") != params["model"]
+                        or not {"modelProvider", "cwd", "sandbox", "approvalPolicy", "approvalsReviewer"} <= reply.keys()):
+                    raise ValueError("window thread or model changed")
+                config = {k:v for k,v in reply.items() if k != "thread"}
+                if reply is self._actual_resume:
+                    collaboration = config.pop("collaborationMode", None)
+                    approved = {"mode": "default", "settings": {"model": params["model"],
+                                "reasoning_effort": config.get("reasoningEffort"), "developer_instructions": None}}
+                    if (canonical(collaboration) != canonical(approved)
+                            or config.pop("initialTurnsPage", None) is not None):
+                        raise ValueError("unapproved resume collaboration or page")
+                    for key in ("turnsBackwardsCursor", "itemsBackwardsCursor"):
+                        cursor = config.pop(key, None)
+                        if cursor is not None and (type(cursor) is not str or not cursor):
+                            raise ValueError("unexpected resume cursor")
+                if self.window_config_digest_v2(config, canonical) != binding["host"]["effective_config_sha256"]:
+                    raise ValueError("window effective configuration changed")
 
     def arm_next_rotation_observation_v1(self, params, nomination, state_type):
         """Retain the exact next request without sending it or selecting a turn ID."""

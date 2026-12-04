@@ -27,6 +27,149 @@ spec.loader.exec_module(owner)
 
 
 class PreparationControls(unittest.TestCase):
+    def test_named_stage_distinct_grant(self):
+        driver = _preparation_fixture_load('stage_scope', OR_SOURCE_TEMPLATE.with_name('owned_stdio_or_start.py'))
+        repo = Path.cwd()
+        ctx = dict(repo=repo, controller='holder', claim_id='claim', run_root_identity='root')
+        holder = mock.Mock()
+        holder.native_process_identity_v1.return_value = 'process'
+        holder.git.return_value = b'hash'
+        grant = dict(operation='operation', owner_decision_locator='decision', operator='operator',
+                     runner_process='process', runner_template=None, subject=dict(repository=str(repo),
+                     controller='holder', claim_id='claim', run_root_identity='root'), candidate='hash',
+                     tree='hash', expected_old={}, receipt_token=None, binary=None, profile=None,
+                     profile_config=None, producer_pins=None, initialize={}, initial_guard_sha256='digest',
+                     expires_at_ms=123, maximum_seconds=10, thread_start=dict(cwd=str(repo), model='m',
+                     modelProvider='p', sandbox='read-only', approvalPolicy='never', experimentalRawEvents=True))
+        with mock.patch.object(driver, '_check_initial') as initial:
+            for schema in (driver._INITIAL_STAGE, driver._NAMED_INITIAL):
+                for named in (False, True):
+                    effect = 'ONE_' + ('NAMED_' if named else '') + 'OR_STARTUP_WITHOUT_MODEL_OR_ROTATION'
+                    current = dict(grant, schema=schema, effect=effect)
+                    if named == (schema == driver._NAMED_INITIAL):
+                        driver._validate_scope(holder, ctx, current)
+                    else:
+                        with self.assertRaisesRegex(ValueError, 'GRANT_SCOPE'):
+                            driver._validate_scope(holder, ctx, current)
+            self.assertEqual(initial.call_count, 2)
+
+    def test_named_stage_wait_uses_one_deadline(self):
+        driver = _preparation_fixture_load('stage_wait', OR_SOURCE_TEMPLATE.with_name('owned_stdio_or_start.py'))
+        loop = mock.MagicMock()
+        loop.ledger._startup_name = 'requested'
+        loop._budget.return_value = 0.5
+        def announce(remaining):
+            self.assertEqual(remaining, 0.5)
+            loop.ledger._startup_name = 'announced'
+        loop._condition.wait.side_effect = announce
+        driver._await_startup_name(loop, 17)
+        self.assertEqual(loop._budget.call_args_list, [mock.call(17), mock.call(17)])
+        loop.ledger._startup_name = 'requested'
+        loop._condition.wait.side_effect = None
+        loop._budget.side_effect = [0.25, TimeoutError('deadline')]
+        with self.assertRaises(TimeoutError):
+            driver._await_startup_name(loop, 18)
+        loop._check.side_effect = EOFError('closed')
+        with self.assertRaises(EOFError):
+            driver._await_startup_name(loop, 19)
+        loop.call.assert_not_called()
+
+    def test_named_stage_ledger(self):
+        import queue
+        source = _preparation_fixture_load('stage_name_source', OR_SOURCE_TEMPLATE)
+        name = 'DG18 owned startup'
+        def start():
+            ledger = source.OwnedStdioQuiescenceV1(queue.Queue())
+            ledger.before_send(dict(method='initialize', id=1, params={}))
+            ledger.after_record(dict(id=1, result={}))
+            ledger.before_send(dict(method='initialized'))
+            ledger.before_send(dict(method='thread/start', id=2, params={}))
+            ledger.after_record(dict(id=2, result=dict(thread=dict(id='T'))))
+            return ledger
+        request = dict(method='thread/name/set', id=3, params=dict(threadId='T', name=name))
+        notice = dict(method='thread/name/updated', params=dict(threadId='T', threadName=name))
+        read = dict(method='thread/read', id=4, params=dict(threadId='T', includeTurns=False))
+        for case in ('ok', 'unarmed', 'wrong', 'duplicate', 'foreign', 'changed', 'late', 'missing', 'reply', 'overlap'):
+            with self.subTest(case=case):
+                ledger = start()
+                if case != 'unarmed':
+                    ledger.arm_startup_name('T')
+                with (contextlib.nullcontext() if case == 'ok' else self.assertRaises(source.QuiescenceRefusal)):
+                    ledger.before_send(request if case != 'wrong' else dict(request, params=dict(threadId='T', name='other')))
+                    if case == 'overlap':
+                        ledger.before_send(read)
+                    ledger.after_record(dict(id=3, result={'extra':1} if case == 'reply' else {}))
+                    if case != 'missing':
+                        ledger.after_record(notice if case != 'foreign' else dict(notice, params=dict(threadId='U', threadName=name)))
+                    if case == 'duplicate':
+                        ledger.after_record(notice)
+                    ledger.before_send(read)
+                    ledger.after_record(dict(id=4, result=dict(thread=dict(id='T', name='other' if case == 'changed' else name))))
+                    if case == 'late':
+                        ledger.arm_startup_name('T')
+                    self.assertEqual(ledger._startup_name, 'verified')
+
+    def test_initial_stage_guard_profiles(self):
+        driver = _preparation_fixture_load('initial_native', OR_SOURCE_TEMPLATE.with_name('owned_stdio_or_start.py'))
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for case in ('valid', 'absent', 'crossed'):
+                prev = {}
+                for role in ('STATE', 'ROADMAP'):
+                    rows = ['## Current phase', '| Phase | ' + ('other' if case == 'crossed' else 'work') + ' |',
+                            '| Status | open |', '| Next action | read |']
+                    payload = dict(continuation=dict(value=dict(phase='work', status='open', next_action='read')))
+                    if case != 'absent':
+                        payload['native_guards'] = dict(owner=role+'.md', value=dict(
+                            schema_version='implementaudit.native-guard-profile.v1', lines=rows))
+                    body = dict(schema_version='implementaudit.canonical-pair.v2', role=role, pair_id='pair', payload=payload)
+                    raw = b'\n'*15 + b'```json\n' + owner.canonical(body).rstrip() + b'\n```\n'
+                    (root / (role+'.md')).write_bytes(raw)
+                    prev[role.lower()+'_sha256'] = hashlib.sha256(raw).hexdigest()
+                if case == 'valid':
+                    driver._initial_profiles(owner, dict(run_root=root), prev)
+                    with self.assertRaisesRegex(ValueError, 'GUARD_PAIR_CHANGED'):
+                        driver._initial_profiles(owner, dict(run_root=root), dict(prev, state_sha256='0'*64))
+                else:
+                    with self.assertRaisesRegex(Exception, 'PROFILE_UNSUPPORTED' if case == 'absent' else 'Current phase Phase'):
+                        driver._initial_profiles(owner, dict(run_root=root), prev)
+
+    def test_initial_stage_requires_selected_typed_preimage(self):
+        driver = _preparation_fixture_load('initial_pre_pointer', OR_SOURCE_TEMPLATE.with_name('owned_stdio_or_start.py'))
+        ctx = dict(controller='holder', controller_oid='a'*40, claim_id='b'*32,
+                   run_root_identity='.IMPLEMENTAUDIT/runs/test-Ab12Cd')
+        old = dict(controller=ctx['controller_oid'], pointer=None, marker=None, invalidation=None)
+        previous = dict(ctx, head='c'*40, tree='d'*40, receipt_ref='refs/test/G0001',
+                        receipt_oid='e'*40, receipt_schema='implementaudit.continuity-receipt.v2',
+                        pointer_oid=None, migration_marker_oid=None, invalidation_oid='none')
+        snapshot = dict(schema='implementaudit.pre-pointer-guard-read.v1', predecessor=previous,
+                        artifacts={'graph':'f'*64}, owner_map_sha256='a'*64)
+        grant = dict(expected_old=old, candidate=previous['head'], tree=previous['tree'],
+                     receipt_token=previous['receipt_ref']+'@'+previous['receipt_oid'],
+                     initial_guard_sha256=hashlib.sha256(owner.canonical(snapshot)).hexdigest())
+        profiles = mock.patch.object(driver, '_initial_profiles')
+        profiles.start()
+        self.addCleanup(profiles.stop)
+        holder = mock.Mock(canonical=owner.canonical)
+        holder.resolve_pre_pointer_guards.return_value = snapshot
+        holder.authorities.return_value = old
+        driver._check_initial(holder, ctx, grant)
+        for change in (dict(marker='a'*40), dict(pointer='a'*40), dict(invalidation='b'*40),
+                       dict(controller='c'*40)):
+            holder.authorities.side_effect = [old, dict(old, **change)]
+            with self.assertRaisesRegex(ValueError, 'INITIAL_BINDING_CHANGED'):
+                driver._check_initial(holder, ctx, grant)
+        holder.authorities.side_effect = None
+        for change in (dict(artifacts={}), dict(owner_map_sha256='b'*64),
+                       dict(predecessor=dict(previous, receipt_oid='f'*40))):
+            holder.resolve_pre_pointer_guards.return_value = dict(snapshot, **change)
+            with self.assertRaisesRegex(ValueError, 'INITIAL_BINDING_CHANGED'):
+                driver._check_initial(holder, ctx, grant)
+        holder.resolve_pre_pointer_guards.side_effect = RuntimeError('typed root refused')
+        with self.assertRaisesRegex(RuntimeError, 'typed root refused'):
+            driver._check_initial(holder, ctx, grant)
+        holder.require_current_generation_join_v1.assert_not_called()
+
     def test_or_stage_a_requires_fixed_grant_before_start(self):
         driver = _preparation_fixture_load('or_stage_a_startup', OR_SOURCE_TEMPLATE.with_name('owned_stdio_or_start.py'))
         with mock.patch.object(driver.subprocess, 'Popen') as start:
@@ -37,6 +180,11 @@ class PreparationControls(unittest.TestCase):
 
     @unittest.skipUnless(os.name == 'nt', 'Windows startup caller, inert host seam')
     def test_or_stage_a_holds_one_pipe_pair_and_refuses_replay(self):
+        for named in (False, True):
+            with self.subTest(named=named):
+                self._stage_interval(named)
+
+    def _stage_interval(self, named):
         driver = _preparation_fixture_load('or_stage_a_interval', OR_SOURCE_TEMPLATE.with_name('owned_stdio_or_start.py'))
         with tempfile.TemporaryDirectory(prefix='or-stage-a-inert-') as scratch:
             root = Path(scratch).resolve()
@@ -48,13 +196,25 @@ class PreparationControls(unittest.TestCase):
             sessions.mkdir()
             thread = '11111111-1111-1111-1111-111111111111'
             rollout = sessions / ('rollout-' + thread + '.jsonl')
-            rollout.touch()
+            if not named:
+                rollout.touch()
             source = mock.Mock(__file__=str(OR_SOURCE_TEMPLATE))
             producer = source.own_live_stdio_process_v1.return_value
-            binary = {'path': str(root / 'inert.exe'), 'bytes': driver.CLI_BYTES, 'sha256': driver.CLI_SHA256}
+            binary = {'path': str(root / 'inert.exe'), 'bytes': 123, 'sha256': '3' * 64}
             producer.process_identity = {'image': binary['path']}
             facts = {'source_path': str(rollout), 'thread_id': thread}
-            producer.loop.call.return_value = {'thread': {'id': thread}}
+            def host(method, params, deadline):
+                if method == 'thread/name/set':
+                    self.assertTrue(named)
+                    self.assertEqual(params, {'threadId': thread, 'name': 'DG18 owned startup'})
+                    producer.loop.ledger.arm_startup_name.assert_called_once_with(thread)
+                    self.assertFalse(rollout.exists())
+                    producer.loop._condition = threading.Condition()
+                    producer.loop.ledger._startup_name = 'announced'
+                    rollout.touch()
+                    return {}
+                return {'thread': {'id': thread, 'name': 'DG18 owned startup' if named else None}}
+            producer.loop.call.side_effect = host
             producer.loop.live_acquisition_facts_v1.return_value = facts
             claim = mock.Mock(__file__=str(SCRIPTS / 'claim-run-rotation.py'))
             predecessor = {'pointer': 'preimage', 'marker': 'marker'}
@@ -68,27 +228,38 @@ class PreparationControls(unittest.TestCase):
                          'claim': Path(claim.__file__)}.items()},
                      'initialize': {'clientInfo': {'name': 'inert'}}, 'thread_start': {'cwd': str(root / 'repo')},
                      'expires_at_ms': time.time_ns() // 1_000_000 + 10000, 'maximum_seconds': 9}
+            if named:
+                grant.update(schema=driver._NAMED_INITIAL, effect='ONE_NAMED_OR_STARTUP_WITHOUT_MODEL_OR_ROTATION')
             claim.decode_json.return_value = grant
+            claim.canonical.return_value = b'fixture'
             claim.PinnedFile.return_value.__enter__ = mock.Mock(return_value=mock.Mock())
             claim.PinnedFile.return_value.__exit__ = mock.Mock(return_value=False)
             claim.PinnedFile.return_value.__enter__.return_value.read.return_value = Path(driver.__file__).read_bytes()
             with mock.patch.object(driver, 'OR_STAGE_A_GRANT_PIN', {'fixture': True}), \
                     mock.patch.object(driver, '_runner_template', return_value=grant['runner_template']), \
                     mock.patch.object(driver, '_held_pin', return_value=(mock.Mock(), b'inert')), \
-                    mock.patch.object(driver, '_validate_scope'), \
+                    mock.patch.object(driver, '_current_release', return_value={}) as latest, \
+                    mock.patch.object(driver, '_check_initial'), mock.patch.object(driver, '_validate_scope'), \
                     mock.patch.object(driver.subprocess, 'Popen') as start:
+                latest.side_effect = ValueError('OR_STAGE_A_CLI_IDENTITY')
+                with self.assertRaisesRegex(ValueError, 'OR_STAGE_A_CLI_IDENTITY'):
+                    with driver.open_owned_or_stage_a_v1(claim, source, {'repo': root / 'repo'}, emit=mock.Mock()):
+                        self.fail('stale image launched')
+                start.assert_not_called()
+                self.assertFalse((profile / '.or-stage-a-start-fixture').exists())
+                latest.side_effect = None
                 with driver.open_owned_or_stage_a_v1(claim, source, {'repo': root / 'repo'}, emit=mock.Mock()) as live:
                     self.assertEqual(live, (producer, facts))
                     self.assertIs(source.own_live_stdio_process_v1.call_args.args[0], start.return_value)
                     argv, = start.call_args.args
                     self.assertEqual(argv, [binary['path'], 'app-server', '--listen', 'stdio://'])
                     self.assertEqual([call.args[0] for call in producer.loop.call.call_args_list],
-                                     ['initialize', 'thread/start', 'thread/read'])
+                                     ['initialize', 'thread/start'] + (['thread/name/set'] if named else []) + ['thread/read'])
                     producer.loop.notify.assert_called_once()
                     producer.loop.close.assert_not_called()
                 producer.loop.close.assert_called_once()
                 producer.finish.assert_called_once_with()
-                with self.assertRaises(FileExistsError):
+                with self.assertRaisesRegex(ValueError, 'OR_STAGE_A_ALREADY_ATTEMPTED'):
                     with driver.open_owned_or_stage_a_v1(claim, source, {'repo': root / 'repo'}, emit=mock.Mock()):
                         self.fail('Stage A reused the spent operation marker')
                 start.assert_called_once()
@@ -110,6 +281,20 @@ class PreparationControls(unittest.TestCase):
         fixture.stack = self.enterContext(contextlib.ExitStack())
         fixture.prepare_fixture(OR_SOURCE_TEMPLATE.read_bytes(), selected_source=OR_SOURCE_TEMPLATE)
         fixture.producer.source_owner = fixture.source
+        # The prospective template is R2. A historical selection must not admit it.
+        selected = fixture.claim._native_selection_v1(fixture.context)
+        with mock.patch.object(fixture.source, 'OWNED_STDIO_SELECTION_PIN', {'fixture': True}), \
+                mock.patch.object(fixture.source, '_np_selection', return_value=fixture.runtime[0]):
+            with self.assertRaisesRegex(fixture.claim.RotationError, 'differs from its selected dependency closure'):
+                fixture.source.prepare_owned_rotation_observation_v1(
+                    fixture.runtime, fixture.producer, fixture.claim, fixture.context)
+        selected['source_owner'] = 'codex-owned-stdio-canonical-episode-public-source-v1'
+        with mock.patch.object(fixture.source, 'OWNED_STDIO_SELECTION_PIN', {'fixture': True}), \
+                mock.patch.object(fixture.source, '_np_selection', return_value=fixture.runtime[0]):
+            with self.assertRaisesRegex(fixture.claim.RotationError, 'differs from its selected dependency closure'):
+                fixture.source.prepare_owned_rotation_observation_v1(
+                    fixture.runtime, fixture.producer, fixture.claim, fixture.context)
+        selected['source_owner'] = 'codex-owned-stdio-window-v2'
         with mock.patch.object(fixture.source, 'OWNED_STDIO_SELECTION_PIN', {'fixture': True}), \
                 mock.patch.object(fixture.source, '_np_selection', return_value=fixture.runtime[0]):
             with self.assertRaisesRegex(fixture.claim.RotationError, 'requires the existing live owned host'):
@@ -124,7 +309,7 @@ class PreparationControls(unittest.TestCase):
         helper = mock.Mock()
         helper.load_live_claim_v1.return_value = owner
         evidence = binding()
-        runtime = ({'root_thread_id': evidence['thread_id']},)
+        runtime = ({'root_thread_id': evidence['thread_id'], 'profile_id': source.OWNED_STDIO_PROFILE},)
         pins = dict.fromkeys(('helper', 'runner', 'loop', 'claim'))
         pins['source_owner'] = {'path': str(OR_SOURCE_TEMPLATE)}
         process = object()
@@ -582,6 +767,8 @@ class PortableFactoryLoaderControls(unittest.TestCase):
             'compaction-source-owner-codex-app.py':_preparation_fixture_pin(producer_path),
             'owned_stdio_loop.py':runner_pin}
         provider={'producer_dependencies':dependencies,'capture_producer_pin':runner_pin}
+        if selected_source == OR_SOURCE_TEMPLATE:
+            provider['profile_id'] = self.source.WINDOW_PROFILE_V2
         provider_path=self.root/'provider.json';provider_path.write_bytes(self.claim.canonical(provider))
         selected={'producer_sha256':_preparation_fixture_pin(self.source_path)['sha256']}
         self.context={'repo':self.root}

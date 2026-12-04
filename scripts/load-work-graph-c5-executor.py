@@ -538,7 +538,48 @@ R5_DG18_WINDOW_CLOCK_PHYSICAL_HISTORY=types.MappingProxyType({COMPILER:(
     'fixtures/work-graph-c5-inputs/r5-current-f-compiler-v29-v31.py.txt',
     '4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265')})
 
+R5_DG18_PRINCIPAL_SOURCE_REVISION='R5_HOSTED_UBUNTU24_DG18_PRINCIPAL_SOURCE_20261204_V33'
+R5_DG18_PRINCIPAL_BASE_SELECTION='fixtures/work-graph-c5-inputs/execution-r5-hosted-ubuntu24-dg18-principal-python312.json'
+R5_DG18_PRINCIPAL_EXECUTION_SELECTION='fixtures/work-graph-c5-inputs/genuine-r5-hosted-ubuntu24-dg18-principal-execution-profile.json'
+R5_DG18_PRINCIPAL_ORIGINS=types.MappingProxyType(dict(R5_ROUTE_REF_ORIGINS,base_actual_member=R5_DG18_PRINCIPAL_BASE_SELECTION))
+R5_DG18_PRINCIPAL_PINS=types.MappingProxyType({
+    **{n:h for n,h in R5_DG18_WINDOW_CLOCK_PINS.items() if n not in (R5_ROUTE_REF_BASE_SELECTION,R5_ROUTE_REF_EXECUTION_SELECTION)},
+    R5_DG18_PRINCIPAL_BASE_SELECTION:'4bd8533f356e847365be044125c8175f411eaba50cefffee503a4d98f5bda661',
+    R5_DG18_PRINCIPAL_EXECUTION_SELECTION:'5b89ce54c836db5a548bc813d137ade0b484b4853609fa00c6c40523fc7dc22d',
+    COMPILER:'ff2458f552e88c0220a9adaac441819521b36eafed7f660b4e7352caa300e8af',
+})
+
+R5_DG18_NAMED_SOURCE_REVISION='R5_HOSTED_UBUNTU24_DG18_NAMED_SOURCE_20261204_V34'
+R5_DG18_NAMED_BASE_SELECTION='fixtures/work-graph-c5-inputs/execution-r5-hosted-ubuntu24-dg18-named-python312.json'
+R5_DG18_NAMED_EXECUTION_SELECTION='fixtures/work-graph-c5-inputs/genuine-r5-hosted-ubuntu24-dg18-named-execution-profile.json'
+R5_DG18_NAMED_ORIGINS=types.MappingProxyType(dict(R5_ROUTE_REF_ORIGINS,base_actual_member=R5_DG18_NAMED_BASE_SELECTION))
+R5_DG18_NAMED_PINS=types.MappingProxyType({
+    **{n:h for n,h in R5_DG18_WINDOW_CLOCK_PINS.items() if n not in (R5_ROUTE_REF_BASE_SELECTION,R5_ROUTE_REF_EXECUTION_SELECTION)},
+    R5_DG18_NAMED_BASE_SELECTION:'679a8dbc698e1e642d701f1168871cc22c574913d6669c01a5e9fa702c36c677',
+    R5_DG18_NAMED_EXECUTION_SELECTION:'f0e72b7b0bda786d748e9870bd16824851a4936bc16c5a56d1ad981bb6029b00',
+    COMPILER:'4c1cbb6e45e6894824be5efb092470c9a39874ded35e7ff99abb2e9f1bd17d98',
+})
+
+# Exact compiler representation successor; V34 retains its original source tuple.
+R5_DG18_COMPILER_BOUND_SOURCE_REVISION='R5_HOSTED_UBUNTU24_DG18_COMPILER_BOUND_SOURCE_20261204_V35'
+R5_DG18_COMPILER_BOUND_PINS=types.MappingProxyType({
+    **R5_DG18_NAMED_PINS,
+    COMPILER:'a3f7f67b9fc0c72d9876e0bb0103ba6b5f6235072b60539cde466c6e468c4c67',
+})
+
 def _selection(profile,source_revision=None):
+    if source_revision == R5_DG18_COMPILER_BOUND_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('DG18 compiler-bound source requires the fixed R5 hosted source profile')
+        return R5_DG18_COMPILER_BOUND_PINS,R5_DG18_NAMED_BASE_SELECTION,R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,R5_DG18_NAMED_EXECUTION_SELECTION,R5_DG18_NAMED_ORIGINS
+    if source_revision == R5_DG18_NAMED_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('DG18 named source requires the fixed R5 hosted source profile')
+        return R5_DG18_NAMED_PINS,R5_DG18_NAMED_BASE_SELECTION,R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,R5_DG18_NAMED_EXECUTION_SELECTION,R5_DG18_NAMED_ORIGINS
+    if source_revision == R5_DG18_PRINCIPAL_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('DG18 principal source requires the fixed R5 hosted source profile')
+        return R5_DG18_PRINCIPAL_PINS,R5_DG18_PRINCIPAL_BASE_SELECTION,R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,R5_DG18_PRINCIPAL_EXECUTION_SELECTION,R5_DG18_PRINCIPAL_ORIGINS
     if source_revision == R5_DG18_WINDOW_CLOCK_SOURCE_REVISION:
         if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
             raise ValueError('DG18 window-clock source requires the fixed R5 hosted source profile')
@@ -805,6 +846,12 @@ def _read(name, profile=PROFILE,source_revision=None):
     retained = R5_RUNTIME_QUALIFIER_PHYSICAL_HISTORY.get(name)
     if retained is not None and pins.get(name) == retained[1]:
         physical = retained[0]
+    if name == COMPILER and pins.get(name) == 'ece3ee8ba6f6c40ced9dd46f100fed9850d28507f55829c5c50c032fe14275a2':
+        physical = 'fixtures/work-graph-c5-inputs/r5-dg18-compiler-v32.py.txt'
+    if name == COMPILER and pins.get(name) == 'ff2458f552e88c0220a9adaac441819521b36eafed7f660b4e7352caa300e8af':
+        physical = 'fixtures/work-graph-c5-inputs/r5-dg18-compiler-v33.py.txt'
+    if name == COMPILER and pins.get(name) == '4c1cbb6e45e6894824be5efb092470c9a39874ded35e7ff99abb2e9f1bd17d98':
+        physical = 'fixtures/work-graph-c5-inputs/r5-dg18-compiler-v34.py.txt'
     retained = R5_DG18_WINDOW_CLOCK_PHYSICAL_HISTORY.get(name)
     if retained is not None and pins.get(name) == retained[1]:
         physical = retained[0]
@@ -823,7 +870,7 @@ def _read(name, profile=PROFILE,source_revision=None):
                             R5_IMAGE23_CACHE02_ENTROPY_RUNTIME_SOURCE_REVISION) and name == EXECUTOR
             and pins.get(name) == R5_HOSTED_ENTROPY_EXECUTOR_SHA256):
         physical = R5_HOSTED_ENTROPY_EXECUTOR_MEMBER
-    if (source_revision in (R5_IMAGE23_ACL_NAMESPACE_RUNTIME_SOURCE_REVISION, R5_F_CURRENT_SOURCE_REVISION, R5_BUDGET6_SOURCE_REVISION, R5_ROUTE_REF_SOURCE_REVISION, R5_DG18_WINDOW_CLOCK_SOURCE_REVISION)
+    if (source_revision in (R5_IMAGE23_ACL_NAMESPACE_RUNTIME_SOURCE_REVISION, R5_F_CURRENT_SOURCE_REVISION, R5_BUDGET6_SOURCE_REVISION, R5_ROUTE_REF_SOURCE_REVISION, R5_DG18_WINDOW_CLOCK_SOURCE_REVISION, R5_DG18_PRINCIPAL_SOURCE_REVISION, R5_DG18_NAMED_SOURCE_REVISION, R5_DG18_COMPILER_BOUND_SOURCE_REVISION)
             and name == EXECUTOR
             and pins.get(name) == R5_HOSTED_ACL_NAMESPACE_EXECUTOR_SHA256):
         physical = R5_HOSTED_ACL_NAMESPACE_EXECUTOR_MEMBER
@@ -899,7 +946,7 @@ class _Engine:
                                     R5_IMAGE23_CACHE02_RUNTIME_SOURCE_REVISION,
                                     R5_IMAGE23_ENTROPY_RUNTIME_SOURCE_REVISION,
                                     R5_IMAGE23_CACHE02_ENTROPY_RUNTIME_SOURCE_REVISION,
-                                    R5_IMAGE23_ACL_NAMESPACE_RUNTIME_SOURCE_REVISION, R5_F_CURRENT_SOURCE_REVISION, R5_BUDGET6_SOURCE_REVISION, R5_ROUTE_REF_SOURCE_REVISION, R5_DG18_WINDOW_CLOCK_SOURCE_REVISION):
+                                    R5_IMAGE23_ACL_NAMESPACE_RUNTIME_SOURCE_REVISION, R5_F_CURRENT_SOURCE_REVISION, R5_BUDGET6_SOURCE_REVISION, R5_ROUTE_REF_SOURCE_REVISION, R5_DG18_WINDOW_CLOCK_SOURCE_REVISION, R5_DG18_PRINCIPAL_SOURCE_REVISION, R5_DG18_NAMED_SOURCE_REVISION, R5_DG18_COMPILER_BOUND_SOURCE_REVISION):
             validate_git_directory_selection_v1(selection)
         # The unchanged data reader names its historical logical fixture key.
         # This explicit map binds that key to the separately captured execution

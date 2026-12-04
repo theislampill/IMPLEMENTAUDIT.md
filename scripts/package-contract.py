@@ -48,10 +48,10 @@ C02_CORE_SCRIPTS = (
 )
 PROSPECTIVE_OR_PEERS = {
     "compaction-source-owner-codex-app.py": (
-        189440, "3d10e2cdedb66427b7dc20ac159aa493ac288f584499000515ef54adb2c3a6cd",
+        196900, "eca70c54c0a237f8a56c29cdeb6ca49e5c1814fff08bf96b75e05bb79b894a18",
     ),
     "owned_stdio_loop.py": (
-        18733, "6b69bf799489cbb73b575cb1c932e81a8431f3542bc5758bdf33b6a043a72ebf",
+        22390, "5635dde47a9ae35d933e449799f85574e41bb27616ebcab952aaaa85fcd2d55c",
     ),
 }
 EXPECTED_REQUIRED_SKILLS = [
