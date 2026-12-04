@@ -272,6 +272,7 @@ def _derive_selection(repo, expected_head, registry_sha256, ordinal_text):
     _need(max(selected) <= len(wrappers), "ordinal exceeds registry")
     return dict(schema="law-source-selection-v1", scope=SCOPE, repository=str(repo),
                 head=head, tree=tree, registry=dict(path=REGISTRY, **registry_receipt),
+                helper=dict(path=HELPER, **_relative_file(repo, HELPER, tracked)),
                 ordinal_text=ordinal_text, population=91,
                 rows=[wrappers[number - 1] for number in selected])
 
@@ -447,6 +448,7 @@ def _allocate(repo, selection, source):
     parent = _physical(os.environ.get("RUNNER_TEMP", ""), directory=True)
     _disjoint(repo, parent)
     root = Path(tempfile.mkdtemp(prefix="law-source-", dir=parent))
+    _sync_directory(parent)  # Persist the new owned-root directory entry.
     (root / "setup").mkdir(mode=0o700)
     (root / "tmp").mkdir(mode=0o700)
     info = root.lstat()
@@ -455,6 +457,7 @@ def _allocate(repo, selection, source):
                  uid=info.st_uid, selection=selection, source=source,
                  workflow=_workflow_identity())
     _store_json(root / "owner.json", owner, durable=True)
+    _store_json(root / "setup/owned-storage.json", owner, durable=True)
     _step_outputs({"owned": "true", "root": str(root), "setup": str(root / "setup"),
                    "qualification": str(root / "qualification")})
     return root, owner
@@ -617,12 +620,13 @@ def _observe_row(repo, selection, source, row, directory, scratch, measured):
                 result=result_receipt, window=window_receipt)
 
 
-def _refuse73(selection, row, measured, directory):
+def _refuse73(selection, source, row, measured, directory):
     directory.mkdir(mode=0o700)
+    _sync_directory(directory.parent)  # The refusal directory itself must survive.
     record = dict(scope=SCOPE, ordinal=73, state="NOT_RUN", process_started=False, window_opened=False,
                   reason="finite soft RLIMIT_NOFILE cannot hold 2197 new descriptors plus inherited descriptors",
                   required_new_descriptors=FD73_NEW, prerequisite_source=list(FD73_BASIS),
-                  head=selection["head"], tree=selection["tree"], registry=selection["registry"],
+                  head=selection["head"], tree=selection["tree"], source=source, registry=selection["registry"],
                   selection_sha256=_sha(_json_bytes(selection)), row=row, measurement=measured)
     receipt = _store_json(directory / "not-run.json", record, durable=True)
     _need(_file_receipt(directory / "not-run.json") == {key: receipt[key] for key in ("bytes", "sha256")},
@@ -644,7 +648,7 @@ def _observe_sequence(repo, selection, source, directory, scratch):
             soft = measured["nofile"]["soft"]
             if row["ordinal"] == 73 and 0 <= soft <= FD73_NEW:
                 # This sole continuation exception precedes any row process/window.
-                outcome = _refuse73(selection, row, measured, row_directory)
+                outcome = _refuse73(selection, source, row, measured, row_directory)
                 outcomes.append(outcome)
                 continue
             outcomes.append(_observe_row(repo, selection, source, row, row_directory, scratch, measured))
@@ -658,14 +662,17 @@ def _observe_sequence(repo, selection, source, directory, scratch):
         receipt = _store_json(directory / "aggregate.json", aggregate, durable=True)
         _store_bytes(directory / "aggregate.done", (receipt["sha256"] + "\n").encode(), durable=True)
         return 0 if passed else 1
-    except (Exception, KeyboardInterrupt) as exc:
+    except (Exception, KeyboardInterrupt, SystemExit) as exc:
         completed = {row["ordinal"] for row in outcomes}
         for row in selection["rows"]:
             if row["ordinal"] not in completed:
                 row_directory = directory / ("row-" + str(row["ordinal"]))
-                outcomes.append(dict(ordinal=row["ordinal"],
-                                     state="INCOMPLETE" if row_directory.exists() else "NOT_RUN",
-                                     reason="infrastructure/source/admission stop: " + type(exc).__name__))
+                outcome = dict(ordinal=row["ordinal"],
+                               state="INCOMPLETE" if row_directory.exists() else "NOT_RUN",
+                               reason="infrastructure/source/admission stop: " + type(exc).__name__)
+                if not row_directory.exists():
+                    outcome.update(process_started=False, window_opened=False)
+                outcomes.append(outcome)
         try:
             _store_json(directory / "aggregate.incomplete.json", dict(scope=SCOPE, state="INCOMPLETE",
                         selection=selection, workflow=_workflow_identity(), rows=outcomes,
@@ -683,6 +690,7 @@ def _observe(repo, root, owner):
     _need(marker == (summary["sha256"] + "\n").encode(), "setup completion binding differs")
     directory = root / "qualification"
     directory.mkdir(mode=0o700)  # Reuse is refused, even after an incomplete attempt.
+    _sync_directory(root)
     return _observe_sequence(repo, selection, owner["source"], directory, root / "tmp")
 
 
@@ -706,6 +714,13 @@ def _arguments(argv):
     parser.add_argument("--ordinals", required=True)
     parser.add_argument("--owned-root")
     arguments = parser.parse_args(argv)
+    expected_options = ["--head", "--registry-sha256", "--ordinals"]
+    if arguments.operation in ("observe", "finalize"):
+        expected_options.append("--owned-root")
+    _need(len(argv) == 1 + 2 * len(expected_options) and sorted(argv[1::2]) == sorted(expected_options),
+          "operation arguments must occur exactly once as separate option/value pairs")
+    _need(re.fullmatch(r"[0-9a-f]{40}", arguments.head) is not None, "invalid expected head")
+    _need(re.fullmatch(r"[0-9a-f]{64}", arguments.registry_sha256) is not None, "invalid registry digest")
     _ordinals(arguments.ordinals)
     _need(bool(arguments.owned_root) == (arguments.operation in ("observe", "finalize")), "owned-root is operation-specific")
     return arguments
