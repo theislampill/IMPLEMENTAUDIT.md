@@ -22,9 +22,9 @@ PROGRAM = "tests/installed-payload-self-contained.test.sh"
 CHECKER = "scripts/check-installed-payload-self-contained.sh"
 
 
-def literal_route_cases():
+def literal_route_cases(source):
     """Expand only the pinned wrapper's literal run rows; never execute a body."""
-    raw = (ROOT / PROGRAM).read_text(encoding="utf-8")
+    raw = (source / PROGRAM).read_text(encoding="utf-8")
     body = raw.split('<<\'PY\'\n', 1)[1].split('\nPY\n', 1)[0]
     tree, values, cases = ast.parse(body), {}, []
 
@@ -76,7 +76,7 @@ def literal_route_cases():
     return cases
 
 
-def private_population():
+def private_population(source):
     """Static path/byte inventory of pinned literals, not an original result."""
     files, directories = {}, set()
 
@@ -89,7 +89,7 @@ def private_population():
         files[str(path)] = len(raw)
         directory(PurePosixPath(path).parent)
 
-    for row in literal_route_cases():
+    for row in literal_route_cases(source):
         root = PurePosixPath("private/route-" + row["name"])
         skill = root / "skills/implementaudit"
         target = skill / row["member"]
@@ -98,7 +98,7 @@ def private_population():
         else:
             file(target, b"#!/usr/bin/env bash\ntrue\n")
         if row["name"] == "root-only":
-            file(root / CHECKER, (ROOT / CHECKER).read_bytes())
+            file(root / CHECKER, (source / CHECKER).read_bytes())
         owner = skill / ("references/repo-state-comparison.md" if row["source"] == "owner" else "SKILL.md")
         file(owner, (row["row"] + "\n").encode())
     hardlink = PurePosixPath("private/route-hardlink")
@@ -106,7 +106,7 @@ def private_population():
     file(hardlink / "skills/implementaudit/scripts/check-fixture.sh", b"true\n")
     file(hardlink / "skills/implementaudit/references/repo-state-comparison.md",
          ("helper-route: scripts/check-fixture.sh|S|diagnosis|R|-|none|not-auto\n").encode())
-    raw = (ROOT / PROGRAM).read_bytes()
+    raw = (source / PROGRAM).read_bytes()
     file("private/skills/implementaudit/SKILL.md", raw.split(b"<<'BAD'\n", 1)[1].split(b"\nBAD\n", 1)[0] + b"\n")
     file("private/backslash/skills/implementaudit/SKILL.md", b"Use skills\\implementaudit\\scripts\\repo-state.sh after install.\n")
     file("private/mixed/skills/implementaudit/SKILL.md", b"Use skills/implementaudit\\scripts/repo-state.sh after install.\n")
@@ -157,9 +157,9 @@ class InstalledFixture(shared.ProfileFixture):
 
 class AdmissionCases(InstalledFixture, unittest.TestCase):
     def test_all_persistent_private_routes_and_spools_fit_unchanged_capacity(self):
-        cases = literal_route_cases()
+        cases = literal_route_cases(self.source)
         self.assertEqual((len(cases), len({row["name"] for row in cases}), sum(row["expected"] for row in cases)), (21, 21, 3))
-        files, directories = private_population()
+        files, directories = private_population(self.source)
         self.assertEqual((len(files), len(directories)), (48, 121))
         self.assertIn("private/route-root-only/" + CHECKER, files)
         self.assertIn("private/route-directory/skills/implementaudit/scripts/check-fixture.sh", directories)
@@ -245,7 +245,7 @@ class AdmissionCases(InstalledFixture, unittest.TestCase):
             session.run()
         self.assertEqual(session.dispatch_count, 0)
         self.assertFalse((session.output / "objects").exists())
-        self.assertIn("private/route-hardlink/skills/implementaudit/scripts/check-fixture.sh", private_population()[0])
+        self.assertIn("private/route-hardlink/skills/implementaudit/scripts/check-fixture.sh", private_population(self.source)[0])
 
     def test_non_lf_and_full_invalid_declaration_output_are_reserved(self):
         before, _, _ = self.snapshot()
@@ -305,7 +305,7 @@ class LiveCases(InstalledFixture, shared.RetainedFixture, unittest.TestCase):
         session = self.session()
         first, stdout, stderr = self.actual(session)
         expected = "check-installed-payload-self-contained: ok\n"
-        expected += "".join("installed-payload-self-contained: " + row["name"] + " ok\n" for row in literal_route_cases())
+        expected += "".join("installed-payload-self-contained: " + row["name"] + " ok\n" for row in literal_route_cases(self.source))
         expected += "installed-payload-self-contained: hardlink refusal ok\ninstalled-payload-self-contained.test: ok\n"
         self.assertEqual((first["exit"], first["complete"], stdout, stderr), (0, True, expected.encode(), b""))
         second, _, _ = self.actual(session)
