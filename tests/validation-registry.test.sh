@@ -111,6 +111,7 @@ import importlib.util
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import signal
 import subprocess
@@ -175,8 +176,7 @@ def fixture_repo(name, bodies=None):
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes((ROOT / relative).read_bytes())
     workflow = ROOT / ".github/workflows/qualify-law-source.yml"
-    (repo / ".github/workflows/qualify-law-source.yml").write_bytes(
-        workflow.read_bytes() if workflow.exists() else b"# synthetic source fixture only\n")
+    (repo / ".github/workflows/qualify-law-source.yml").write_bytes(workflow.read_bytes())
     (repo / ".gitignore").write_text("ignored-*\n__pycache__/\n")
     (repo / "tracked.txt").write_text("original\n")
     git(repo, "init", "-q")
@@ -923,6 +923,117 @@ for failure in ("shared-api", "resource-error"):
     checked(bool(measured["errors"]) if failure == "resource-error" else not measured["apis"]["fork"],
             "resource error/measurement was not retained")
 print("validation-registry.test: LAW durable73 continuation, each persistence stop, parent entries and shared holds ok (%d assertions)" % checks)
+
+
+# The pre-checkout bootstrap is executable proof of the same admission policy.
+# No optional YAML dependency, setup command, action or hosted operation runs.
+workflow = (ROOT / ".github/workflows/qualify-law-source.yml").read_text()
+parts = re.split(r"(?m)^      - name: ", workflow)
+header, steps = parts[0], parts[1:]
+checked(len(steps) == 6, "workflow gained or lost an executable/action step")
+checked("name: LAW partial source qualification\n" in header and
+        re.search(r"on:\n  pull_request:\n    types: \[synchronize\]", header) is not None,
+        "workflow event/name boundary differs")
+checked(header.split("permissions:\n", 1)[1].split("\n\n", 1)[0].strip() == "contents: read",
+        "workflow permissions exceed contents read")
+checked(re.findall(r"(?m)^  ([a-z][a-z0-9-]+):", header.split("jobs:\n", 1)[1]) == ["law-source-observations"] and
+        "github.event.pull_request.number == 328 &&" in header and
+        "github.event.pull_request.head.repo.full_name == github.repository" in header and
+        "runs-on: ubuntu-24.04" in header, "workflow job/PR/repository/image boundary differs")
+checked(re.search(r"LAW_REGISTRY_SHA256: [0-9a-f]{64}\n", header) is not None and
+        'LAW_ORDINALS: "20,40,41,69,72,73,83,85,89,90"' in header, "workflow selection request is not closed")
+for forbidden in ("pull_request_target", "workflow_dispatch", "continue-on-error", "id-token:", "contents: write",
+                  "write-all", "secrets.", "verify-package.sh", "bash tests/", "sudo ", "unset "):
+    checked(forbidden not in workflow, "workflow broadened route: " + forbidden)
+checked("id: admission" in steps[0] and "uses:" not in steps[0] and
+        "shell: /usr/bin/python3.12 -I -S -B {0}" in steps[0], "first executable step is not isolated Python admission")
+checked("uses: actions/checkout@v4" in steps[1] and
+        "ref: ${{ github.event.pull_request.head.sha }}" in steps[1] and
+        "fetch-depth: 0" in steps[1] and "persist-credentials: false" in steps[1], "checkout is not exact PR head with full noncredential history")
+
+
+def run_block(step):
+    lines = step.splitlines()
+    start = lines.index("        run: |") + 1
+    result = []
+    for line in lines[start:]:
+        if line and not line.startswith("          "):
+            break
+        result.append(line[10:] if line else "")
+    return "\n".join(result) + "\n"
+
+
+bootstrap = run_block(steps[0])
+bootstrap_ast = ast.parse(bootstrap)
+def policy_ast(tree):
+    names = {"FORBIDDEN_PREFIXES", "FORBIDDEN_NAMES", "PYTHON_SUPPRESSION"}
+    return ast.dump(ast.Module(body=[node for node in tree.body
+                    if (isinstance(node, ast.Assign) and any(isinstance(target, ast.Name) and target.id in names
+                                                            for target in node.targets))
+                    or (isinstance(node, ast.FunctionDef) and node.name == "_admit_environment")], type_ignores=[]))
+checked(policy_ast(bootstrap_ast) == policy_ast(helper_ast), "bootstrap/helper policy or predicate diverged")
+bootstrap_gate = next(index for index, node in enumerate(bootstrap_ast.body)
+                      if isinstance(node, ast.Expr) and isinstance(node.value, ast.Call)
+                      and isinstance(node.value.func, ast.Name) and node.value.func.id == "_admit_environment")
+checked([alias.name for node in bootstrap_ast.body[:bootstrap_gate] if isinstance(node, ast.Import)
+         for alias in node.names] == ["os", "sys"] and
+        not any(isinstance(node, (ast.ImportFrom, ast.With)) for node in bootstrap_ast.body[:bootstrap_gate]),
+        "bootstrap performed other imports or output allocation before admission")
+bootstrap_output = WORK / "bootstrap-platform-output"
+bootstrap_output.touch()
+for name in names:
+    for value in ("", "LAW_POISON_VALUE_MUST_NOT_BE_PRINTED"):
+        environment = dict(CLEAN, GITHUB_OUTPUT=str(bootstrap_output))
+        environment[name] = value
+        result = subprocess.run(PYTHON + ["-c", bootstrap], env=environment,
+                                stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=False)
+        checked(result.returncode == 2 and result.stdout == b"" and
+                result.stderr == ("qualify-law-source: refused ambient names: " + name + "\n").encode(),
+                "bootstrap refused differently from helper: " + name)
+        checked(bootstrap_output.read_bytes() == b"", "refused bootstrap emitted admission")
+for suppression_present in (False, True):
+    environment = {"PATH": CLEAN["PATH"], "GITHUB_OUTPUT": str(bootstrap_output)}
+    if suppression_present:
+        environment.update(PYTHONDONTWRITEBYTECODE="1", PYTHONNOUSERSITE="1")
+    result = subprocess.run(PYTHON + ["-c", bootstrap], env=environment,
+                            stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=False)
+    checked(result.returncode == 0 and bootstrap_output.read_bytes() == b"admitted=true\n",
+            "clean synthetic bootstrap did not emit actual admission")
+    bootstrap_output.write_bytes(b"")
+
+# Execute only Python argument construction with execv privately intercepted.
+constructed = []
+request_environment = dict(LAW_EXPECTED_HEAD="a" * 40, LAW_REGISTRY_SHA256="b" * 64,
+                           LAW_ORDINALS=ordinal_text, LAW_OWNED_ROOT=str(WORK / "owned-request"))
+for step, operation in zip(steps[2:5], ("prepare", "observe", "finalize")):
+    checked("shell: /usr/bin/python3.12 -I -S -B {0}" in step, "helper invocation starts an unadmitted shell")
+    block = run_block(step)
+    checked("${{" not in block, "workflow expression interpolated into Python source")
+    calls = []
+    with mock.patch.dict(os.environ, request_environment), mock.patch.object(os, "execv", side_effect=lambda executable, argv: calls.append((executable, argv))):
+        exec(compile(block, "<synthetic-workflow-argv>", "exec"), {})
+    expected = ["/usr/bin/python3.12", "-I", "-S", "-B", "scripts/qualify-law-source.py", operation,
+                "--head", request_environment["LAW_EXPECTED_HEAD"], "--registry-sha256", request_environment["LAW_REGISTRY_SHA256"],
+                "--ordinals", ordinal_text]
+    if operation != "prepare": expected += ["--owned-root", request_environment["LAW_OWNED_ROOT"]]
+    checked(calls == [("/usr/bin/python3.12", expected)], "workflow helper argv is not closed")
+    constructed.append(calls[0][1][5])
+checked(constructed == ["prepare", "observe", "finalize"], "workflow does not observe exactly once")
+base_gate = "always() && steps.admission.outputs.admitted == 'true' && steps.preparation.outputs.owned == 'true'"
+checked("id: finalization" in steps[4] and "if: ${{ " + base_gate + " }}" in steps[4],
+        "finalizer lacks actual admission and ownership gates")
+checked("if: ${{ " + base_gate + " && steps.finalization.outputs.upload_admitted == 'true' }}" in steps[5] and
+        "uses: actions/upload-artifact@v4" in steps[5] and "if-no-files-found: error" in steps[5],
+        "upload lacks current admission/ownership or missing-file failure")
+checked("name: law-source-observations-${{ github.run_id }}-${{ github.run_attempt }}" in steps[5] and
+        "${{ steps.preparation.outputs.setup }}" in steps[5] and "${{ steps.preparation.outputs.qualification }}" in steps[5] and
+        "outputs.root" not in steps[5] and "tmp" not in steps[5], "upload includes unowned/general temporary evidence")
+with mock.patch.dict(os.environ, {"GITHUB_SHA": "1" * 40, "GITHUB_WORKFLOW_SHA": "2" * 40,
+                                  "GITHUB_WORKFLOW_REF": "fixture/workflow@refs/pull/328/merge"}):
+    identity = law._workflow_identity()
+checked(identity["GITHUB_SHA"] != identity["GITHUB_WORKFLOW_SHA"] and
+        identity["GITHUB_WORKFLOW_REF"].endswith("refs/pull/328/merge"), "event merge and executed workflow identities were conflated")
+print("validation-registry.test: LAW bootstrap parity and complete workflow contract ok (%d assertions)" % checks)
 '''
 
 # A deliberately constructed test envelope, never an ambient repair or hosted
