@@ -205,6 +205,15 @@ class SourceReceiving(unittest.TestCase):
   for name in sorted(members):
    target=root/name;target.parent.mkdir(parents=True,exist_ok=True)
    shutil.copyfile(ROOT/name,target);target.chmod((ROOT/name).stat().st_mode&0o777)
+  # These are genuine V29/V30/V31 populations, including their original compiler.
+  retained=(ROOT/'fixtures/work-graph-c5-inputs/r5-current-f-compiler-v29-v31.py.txt').read_bytes()
+  self.assertEqual((len(retained),sha(retained)),
+                   (261675,'4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265'))
+  (root/COMPILER).write_bytes(retained)
+  if route_ref:
+   self.assertEqual((len(V31_LOADER_BYTES),sha(V31_LOADER_BYTES)),
+                    (94468,'eb10c93b0921db32dd2bd5d9156bed566dbbde0fb470fb698042fa11013da595'))
+   (root/LOADER).write_bytes(V31_LOADER_BYTES)
   if budget6 and not route_ref:
    self.assertEqual(sha(V30_LOADER_BYTES),'d557ff47b0bc52027237d813ce97e3f0dc9455280f86cc51bb69206f6bd5dbcb')
    (root/LOADER).write_bytes(V30_LOADER_BYTES)
@@ -646,12 +655,179 @@ class SourceReceiving(unittest.TestCase):
      else:accepted+=1;self.assertEqual(literal(current._selection(profile,revision)),expected,(profile,revision))
    self.assertGreaterEqual(accepted,25)
 
+@unittest.skipUnless(os.name=='posix','C5 source custody needs POSIX descriptor/mode controls')
+class DG18CurrentCompilerReceiving(unittest.TestCase):
+ """R2 recovery controls for current admission and genuine frozen source tuples."""
+ OLD_COMPILER='4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265'
+ CURRENT_COMPILER='ece3ee8ba6f6c40ced9dd46f100fed9850d28507f55829c5c50c032fe14275a2'
+ RETAINED='fixtures/work-graph-c5-inputs/r5-current-f-compiler-v29-v31.py.txt'
+ HISTORY='fixtures/work-graph-c5-inputs/r5-dg18-window-clock-history.json'
+ REVISION='R5_HOSTED_UBUNTU24_DG18_WINDOW_CLOCK_SOURCE_20261203_V32'
+ OLD_REVISIONS=('R5_F_CURRENT_SOURCE_REVISION','R5_BUDGET6_SOURCE_REVISION','R5_ROUTE_REF_SOURCE_REVISION')
+
+ def setUp(self):
+  self.temp=tempfile.TemporaryDirectory(prefix='c5-dg18-source-only-')
+  self.addCleanup(self.temp.cleanup)
+  self.source=Path(self.temp.name)/'source'
+  declared=load(ROOT/LOADER,'dg18_fixture_source_loader')
+  members={LOADER,'scripts/qualify-work-graph-c5-setup.py',declared.R5_HOSTED_ACL_NAMESPACE_EXECUTOR_MEMBER}
+  for revision in self.OLD_REVISIONS:
+   members.update(declared._selection(declared.R5_HOSTED_PROFILE,getattr(declared,revision))[0])
+  for name in (self.RETAINED,self.HISTORY):
+   if (ROOT/name).is_file():members.add(name)
+  for name in sorted(members):
+   target=self.source/name;target.parent.mkdir(parents=True,exist_ok=True)
+   shutil.copyfile(ROOT/name,target);target.chmod((ROOT/name).stat().st_mode&0o777)
+  self.L=load(self.source/LOADER,'dg18_current_source_loader')
+  self.S=load(self.source/'scripts/qualify-work-graph-c5-setup.py','dg18_current_source_observer')
+
+ def engine(self,revision=None):
+  return self.L._Engine(self.L.R5_HOSTED_PROFILE,source_revision=self.REVISION if revision is None else revision)
+
+ def prior(self):
+  self.assertEqual((len(V31_LOADER_BYTES),sha(V31_LOADER_BYTES)),
+                   (94468,'eb10c93b0921db32dd2bd5d9156bed566dbbde0fb470fb698042fa11013da595'))
+  old=types.ModuleType('dg18_exact_v31_loader');old.__file__=str(self.source/LOADER)
+  exec(compile(V31_LOADER_BYTES,old.__file__,'exec'),old.__dict__)
+  return old
+
+ def test_hosted_owner_accepts_actual_current_compiler_without_dispatch(self):
+  # Catches stale outer-loader admission and stale inner compiler admission.
+  actual=self.S.hosted_current_owner(self.source)
+  self.assertEqual(sha(actual.Q.LOADED_COMPILER),self.CURRENT_COMPILER)
+  self.assertEqual(actual.Q.LOADED_COMPILER,(ROOT/COMPILER).read_bytes())
+  self.assertEqual(sha(actual.SOURCES[self.L.EXECUTOR][0]),
+                   '7fa9c0f0641b587cde4472bcf084d3cde5b63c16fc131d8f7d6a3e1648c6d182')
+  self.assertTrue(callable(actual.GenuineC5Session));actual.CHECK()
+
+ def test_all_prior_tables_and_selection_results_are_preserved(self):
+  # Catches rebinding an old selector, including formerly refused combinations.
+  old=self.prior()
+  declared=sorted(n for n in vars(old) if n.isupper() and n!='ROOT')
+  self.assertGreaterEqual(len(declared),219)
+  for name in declared:
+   self.assertEqual(literal(getattr(self.L,name)),literal(getattr(old,name)),name)
+  profiles=sorted({v for n,v in vars(old).items() if n.endswith('PROFILE') and type(v) is str})
+  revisions=[None]+sorted({v for n,v in vars(old).items() if n.endswith('SOURCE_REVISION') and type(v) is str})
+  accepted=0
+  for profile in profiles:
+   for revision in revisions:
+    with self.subTest(profile=profile,revision=revision):
+     try:expected=literal(old._selection(profile,revision))
+     except ValueError as error:
+      with self.assertRaises(ValueError) as refused:self.L._selection(profile,revision)
+      self.assertEqual(str(refused.exception),str(error))
+     else:
+      accepted+=1;self.assertEqual(literal(self.L._selection(profile,revision)),expected)
+  self.assertGreaterEqual(accepted,47)
+
+ def test_new_tuple_changes_only_current_compiler(self):
+  # Catches accidental policy, original-command, builder or provider expansion.
+  old=self.prior();prior=literal(old._selection(old.R5_HOSTED_PROFILE,old.R5_ROUTE_REF_SOURCE_REVISION))
+  current=literal(self.L._selection(self.L.R5_HOSTED_PROFILE,self.REVISION))
+  expected=dict(prior[0]);expected[COMPILER]=self.CURRENT_COMPILER
+  self.assertEqual(current,(expected,*prior[1:]))
+  selection=json.loads(self.engine().sources[current[3]][0])
+  self.assertEqual(selection['original_argv'],['bash','tests/reproducible-release-asset.test.sh'])
+
+ def test_old_revisions_capture_exact_retained_compiler(self):
+  # Catches current bytes replacing the historical physical source.
+  self.assertEqual(sha((self.source/self.RETAINED).read_bytes()),self.OLD_COMPILER)
+  for name in self.OLD_REVISIONS:
+   with self.subTest(revision=name):
+    actual=self.engine(getattr(self.L,name)).load()
+    self.assertEqual(sha(actual.Q.LOADED_COMPILER),self.OLD_COMPILER)
+    self.assertEqual(actual.SOURCES[COMPILER][0],(self.source/self.RETAINED).read_bytes())
+    actual.CHECK()
+  self.assertEqual(sha(self.engine().load().Q.LOADED_COMPILER),self.CURRENT_COMPILER)
+
+ def test_old_and_current_compilers_cannot_cross_members(self):
+  # Catches any current/historical hash union or adaptive fallback.
+  current=self.source/COMPILER;retained=self.source/self.RETAINED
+  now=current.read_bytes();old=retained.read_bytes()
+  current.write_bytes(old)
+  with self.assertRaisesRegex(ValueError,'Unsupported fixed C5 execution member: '+COMPILER):self.engine()
+  current.write_bytes(now);retained.write_bytes(now)
+  for revision in self.OLD_REVISIONS:
+   with self.subTest(revision=revision),self.assertRaisesRegex(ValueError,'Unsupported fixed C5 execution member: '+COMPILER):
+    self.engine(getattr(self.L,revision))
+  retained.write_bytes(old);self.engine().load().CHECK()
+
+ def test_missing_historical_preimage_never_falls_back(self):
+  # Catches silently resolving a missing retained source from the logical path.
+  (self.source/self.RETAINED).unlink()
+  for revision in self.OLD_REVISIONS:
+   with self.subTest(revision=revision),self.assertRaises(FileNotFoundError):self.engine(getattr(self.L,revision))
+  self.assertEqual(sha(self.engine().load().Q.LOADED_COMPILER),self.CURRENT_COMPILER)
+
+ def test_genuine_old_loader_accepts_old_and_refuses_current_compiler(self):
+  # The actual admitted V31 loader must not masquerade as the V32 reader.
+  self.prior();(self.source/LOADER).write_bytes(V31_LOADER_BYTES)
+  with self.assertRaisesRegex(ValueError,'Unsupported fixed C5 execution member: '+COMPILER):
+   self.S.hosted_current_owner(self.source)
+  (self.source/COMPILER).write_bytes((self.source/self.RETAINED).read_bytes())
+  actual=self.S.hosted_current_owner(self.source)
+  self.assertEqual(sha(actual.Q.LOADED_COMPILER),self.OLD_COMPILER);actual.CHECK()
+
+ def test_current_same_size_drift_refuses_captured_and_fresh(self):
+  # Catches dropping currentness checks or accepting a same-size compiler edit.
+  captured=self.engine().load();path=self.source/COMPILER;raw=path.read_bytes()
+  path.write_bytes(bytes([raw[0]^1])+raw[1:])
+  with self.assertRaisesRegex(ValueError,'Captured C5 execution source'):captured.CHECK()
+  with self.assertRaisesRegex(ValueError,'Unsupported fixed C5 execution member: '+COMPILER):self.engine()
+
+ def test_retained_same_size_drift_refuses_without_affecting_current(self):
+  # Catches a stale historical capture while keeping the new logical route distinct.
+  revision=self.L.R5_ROUTE_REF_SOURCE_REVISION;captured=self.engine(revision).load()
+  path=self.source/self.RETAINED;raw=path.read_bytes();path.write_bytes(bytes([raw[0]^1])+raw[1:])
+  with self.assertRaisesRegex(ValueError,'Captured C5 execution source'):captured.CHECK()
+  with self.assertRaisesRegex(ValueError,'Unsupported fixed C5 execution member: '+COMPILER):self.engine(revision)
+  self.assertEqual(sha(self.engine().load().Q.LOADED_COMPILER),self.CURRENT_COMPILER)
+
+ def test_foreign_unknown_and_nonordinary_selectors_refuse(self):
+  # Catches new revision names being treated as profile authority.
+  self.engine()
+  class StringSubclass(str):pass
+  for profile in (self.L.CURRENT_PROFILE,'foreign',None,True,StringSubclass(self.L.R5_HOSTED_PROFILE)):
+   with self.subTest(profile=profile),self.assertRaises(ValueError):self.L._selection(profile,self.REVISION)
+  for revision in (self.REVISION+'-unknown',StringSubclass(self.REVISION),True):
+   with self.subTest(revision=revision),self.assertRaises(ValueError):self.L._selection(self.L.R5_HOSTED_PROFILE,revision)
+
+ def test_changed_and_unknown_loader_buffers_refuse_before_import(self):
+  # Catches weakening exact held-buffer admission to size-only or name-only trust.
+  path=self.source/LOADER;raw=path.read_bytes()
+  for changed in (bytes([raw[0]^1])+raw[1:],raw+b'\n'):
+   with self.subTest(bytes=len(changed)):
+    path.write_bytes(changed)
+    with self.assertRaisesRegex(ValueError,'hosted current loader pin differs'):self.S.hosted_current_owner(self.source)
+  path.write_bytes(raw)
+
+ def test_acl_executor_uses_its_exact_physical_member(self):
+  # Catches omission of V32 from the existing ACL physical-mapping dispatch.
+  expected='7fa9c0f0641b587cde4472bcf084d3cde5b63c16fc131d8f7d6a3e1648c6d182'
+  self.assertEqual(sha(self.engine().sources[self.L.EXECUTOR][0]),expected)
+  (self.source/self.L.EXECUTOR).write_bytes(b'not the selected executor\n')
+  self.assertEqual(sha(self.engine().sources[self.L.EXECUTOR][0]),expected)
+  path=self.source/self.L.R5_HOSTED_ACL_NAMESPACE_EXECUTOR_MEMBER;raw=path.read_bytes()
+  path.write_bytes(bytes([raw[0]^1])+raw[1:])
+  with self.assertRaisesRegex(ValueError,'Unsupported fixed C5 execution member: '+self.L.EXECUTOR):self.engine()
+
+ def test_malformed_git_directory_selection_refuses_before_import(self):
+  # Catches omission of V32 from .load()'s real directory-validator dispatch.
+  engine=self.engine();sources=dict(engine.sources);raw,identity=sources[engine.execution_selection]
+  selection=json.loads(raw);selection['git_directories']=[]
+  sources[engine.execution_selection]=(json.dumps(selection).encode(),identity)
+  engine.sources=types.MappingProxyType(sources)
+  with self.assertRaisesRegex(ValueError,'C5 clone template declaration is contradictory'):engine.load()
+
+
 if __name__=='__main__':
  fixture=load(ROOT/'tests/c5-selected-source-fixture.py','pre_f_selected_fixture')
  V29_LOADER_BYTES=_history_reader['_git'](CHECKOUT,'show','b617af82eab872f05b0d49eca62273c7da1ca497:'+LOADER)
  v30='344dc83d3ac62f5501bf151e8ab5d5d5d8c1b04a:'
  V30_LOADER_BYTES=_history_reader['_git'](CHECKOUT,'show',v30+LOADER)
  V30_BUILDER_BYTES=_history_reader['_git'](CHECKOUT,'show',v30+BUILDER)
+ V31_LOADER_BYTES=_history_reader['_git'](CHECKOUT,'show','28fd0cdd16accef996e3d44dcbb3b07ffa2b206d:'+LOADER)
  PRE_F_MEMBERS=fixture.pre_f_members(CHECKOUT)
  prime_omitted_history(ROOT)
  if CHECKOUT != ROOT:

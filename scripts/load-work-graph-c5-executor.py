@@ -527,7 +527,22 @@ R5_ROUTE_REF_PINS=types.MappingProxyType({
     R5_ROUTE_REF_EXECUTION_SELECTION:'8b64f57e41dbcb0f506f0a0cc764eee46db96b5c734f6fa2e1d00f4c504c1d1e',
 })
 
+# DG18 advances only the compiler's window-clock source closure.
+# V29-V31 keep their exact compiler; runtime and provider selections stay fixed.
+R5_DG18_WINDOW_CLOCK_SOURCE_REVISION='R5_HOSTED_UBUNTU24_DG18_WINDOW_CLOCK_SOURCE_20261203_V32'
+R5_DG18_WINDOW_CLOCK_PINS=types.MappingProxyType({
+    **R5_ROUTE_REF_PINS,
+    COMPILER:'ece3ee8ba6f6c40ced9dd46f100fed9850d28507f55829c5c50c032fe14275a2',
+})
+R5_DG18_WINDOW_CLOCK_PHYSICAL_HISTORY=types.MappingProxyType({COMPILER:(
+    'fixtures/work-graph-c5-inputs/r5-current-f-compiler-v29-v31.py.txt',
+    '4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265')})
+
 def _selection(profile,source_revision=None):
+    if source_revision == R5_DG18_WINDOW_CLOCK_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('DG18 window-clock source requires the fixed R5 hosted source profile')
+        return R5_DG18_WINDOW_CLOCK_PINS,R5_ROUTE_REF_BASE_SELECTION,R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,R5_ROUTE_REF_EXECUTION_SELECTION,R5_ROUTE_REF_ORIGINS
     if source_revision == R5_ROUTE_REF_SOURCE_REVISION:
         if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
             raise ValueError('Route reference requires the fixed R5 hosted source profile')
@@ -790,6 +805,9 @@ def _read(name, profile=PROFILE,source_revision=None):
     retained = R5_RUNTIME_QUALIFIER_PHYSICAL_HISTORY.get(name)
     if retained is not None and pins.get(name) == retained[1]:
         physical = retained[0]
+    retained = R5_DG18_WINDOW_CLOCK_PHYSICAL_HISTORY.get(name)
+    if retained is not None and pins.get(name) == retained[1]:
+        physical = retained[0]
     if (source_revision in (R5_RUNTIME_DIRECTORY_MODE_SOURCE_REVISION, R5_DG17_COMPOSED_SOURCE_REVISION,
                             R5_BUDGET5_BUILDER_SOURCE_REVISION, R5_DG17_OWNER_TEMPORARY_SOURCE_REVISION,
                             R5_NATIVE_OWNER_PROFILE_SOURCE_REVISION, R5_SCAN_REPAIRED_SOURCE_REVISION,
@@ -805,7 +823,7 @@ def _read(name, profile=PROFILE,source_revision=None):
                             R5_IMAGE23_CACHE02_ENTROPY_RUNTIME_SOURCE_REVISION) and name == EXECUTOR
             and pins.get(name) == R5_HOSTED_ENTROPY_EXECUTOR_SHA256):
         physical = R5_HOSTED_ENTROPY_EXECUTOR_MEMBER
-    if (source_revision in (R5_IMAGE23_ACL_NAMESPACE_RUNTIME_SOURCE_REVISION, R5_F_CURRENT_SOURCE_REVISION, R5_BUDGET6_SOURCE_REVISION, R5_ROUTE_REF_SOURCE_REVISION)
+    if (source_revision in (R5_IMAGE23_ACL_NAMESPACE_RUNTIME_SOURCE_REVISION, R5_F_CURRENT_SOURCE_REVISION, R5_BUDGET6_SOURCE_REVISION, R5_ROUTE_REF_SOURCE_REVISION, R5_DG18_WINDOW_CLOCK_SOURCE_REVISION)
             and name == EXECUTOR
             and pins.get(name) == R5_HOSTED_ACL_NAMESPACE_EXECUTOR_SHA256):
         physical = R5_HOSTED_ACL_NAMESPACE_EXECUTOR_MEMBER
@@ -881,7 +899,7 @@ class _Engine:
                                     R5_IMAGE23_CACHE02_RUNTIME_SOURCE_REVISION,
                                     R5_IMAGE23_ENTROPY_RUNTIME_SOURCE_REVISION,
                                     R5_IMAGE23_CACHE02_ENTROPY_RUNTIME_SOURCE_REVISION,
-                                    R5_IMAGE23_ACL_NAMESPACE_RUNTIME_SOURCE_REVISION, R5_F_CURRENT_SOURCE_REVISION, R5_BUDGET6_SOURCE_REVISION, R5_ROUTE_REF_SOURCE_REVISION):
+                                    R5_IMAGE23_ACL_NAMESPACE_RUNTIME_SOURCE_REVISION, R5_F_CURRENT_SOURCE_REVISION, R5_BUDGET6_SOURCE_REVISION, R5_ROUTE_REF_SOURCE_REVISION, R5_DG18_WINDOW_CLOCK_SOURCE_REVISION):
             validate_git_directory_selection_v1(selection)
         # The unchanged data reader names its historical logical fixture key.
         # This explicit map binds that key to the separately captured execution
