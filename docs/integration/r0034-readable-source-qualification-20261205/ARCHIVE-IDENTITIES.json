@@ -1,0 +1,38 @@
+[
+  {
+    "path": "readable-source-v3.tar.gz",
+    "bytes": 1979983,
+    "sha256": "2bf5b633ccb5bd4f8e05a9f3b301cd59bcd9d3b76e5b3111740fc57711053251",
+    "original": "plain-carrier/checkpoint-v3.tar.gz"
+  },
+  {
+    "path": "c02-portability-v3a.tar.gz",
+    "bytes": 25390,
+    "sha256": "273ad779f0fad8dc56f2a09aa01f0d27114498dda57c10dfb8dd7ffab0cb3bef",
+    "original": "plain-carrier/c02-portability-v3a.tar.gz"
+  },
+  {
+    "path": "unadopted-consolidation-measurements.tar.gz",
+    "bytes": 611142,
+    "sha256": "144be1bea1da2974aca04fc0dd062cf9f7d6561f57e171329c4a40cb837920bc",
+    "original": "plain-carrier/narrow-consolidation-v4.tar.gz"
+  },
+  {
+    "path": "profile-and-instruction-census.tar.gz",
+    "bytes": 9927,
+    "sha256": "41d01c8eeaaeeca09043dca8ba6382bfd5df0966d833e0f760111742365e795d",
+    "original": "plain-carrier/profile-and-instruction-census-v5.tar.gz"
+  },
+  {
+    "path": "fixed-stdin-and-source-adverse.tar.gz",
+    "bytes": 773793,
+    "sha256": "d72441dbaebd5fd2b1076829e67ad72ba9bf80e974abb795510a86d484ef509e",
+    "original": "operational-interpreter/FIXED-STDIN-ENTRY-EVIDENCE.tar.gz"
+  },
+  {
+    "path": "independent-receiving-and-measurements.tar.gz",
+    "bytes": 58080,
+    "sha256": "bb44a0a3bbb59df87d78399622974a3df7f5ef4780e2011048e86fe190192468",
+    "declared_files": 21
+  }
+]
