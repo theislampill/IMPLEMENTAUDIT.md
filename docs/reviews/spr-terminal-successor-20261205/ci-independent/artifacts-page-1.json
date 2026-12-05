@@ -1,0 +1,23 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "Action completed."
+    }
+  ],
+  "structuredContent": {
+    "content": "{\"total_count\":0,\"artifacts\":[]}",
+    "title": "artifacts",
+    "modified_date": null,
+    "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/actions/runs/47559874588/artifacts?per_page=100&page=1",
+    "display_url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/actions/runs/47559874588/artifacts?per_page=100&page=1",
+    "display_title": "artifacts",
+    "structuredContent": {
+      "title": "artifacts",
+      "content": "{\"total_count\":0,\"artifacts\":[]}",
+      "display_url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/actions/runs/47559874588/artifacts?per_page=100&page=1"
+    }
+  },
+  "isError": false
+}
+

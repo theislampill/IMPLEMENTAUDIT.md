@@ -1,0 +1,28 @@
+{
+  "run_attempt": 1,
+  "previous_attempt_url": null,
+  "jobs_total": 1,
+  "jobs_returned": 1,
+  "steps_count": 13,
+  "all_steps_completed_success": true,
+  "workflow_blob_equal": true,
+  "workflow_content_equal": true,
+  "workflow_sha256": "5b104072ab75e582fbc50990651f22b22c151816dc4d0564d38a7a673a214330",
+  "workflow_bytes": 3268,
+  "canonical_workflow_run_line_count": 1,
+  "canonical_log_group_count": 1,
+  "canonical_terminal_marker_count": 1,
+  "verify_registry_received": true,
+  "canonical_log_start": "2026-12-05T19:30:25.3822355Z ##[group]Run bash scripts/verify-package.sh",
+  "canonical_log_terminal": "2026-12-05T21:19:49.0483362Z verify-package: ok",
+  "initial_complete_log_length": 709947,
+  "steps_common_fields_equal": true,
+  "step_common_fields": [
+    "conclusion",
+    "name",
+    "number",
+    "status"
+  ],
+  "steps_full_shape_equal": false,
+  "step_wrapper_limitation": "Dedicated step wrapper omits started_at/completed_at; full run/jobs payload supplies both. Common fields compared exactly."
+}

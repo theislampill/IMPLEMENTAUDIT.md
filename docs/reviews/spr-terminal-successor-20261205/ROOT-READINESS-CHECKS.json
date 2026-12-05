@@ -1,0 +1,1260 @@
+{
+  "observed_at_utc": "2026-12-05T21:36:07.220991+00:00",
+  "method": "Read-only exact identity, unchanged-owner and complete-log parsing; no project tests or qualification rerun.",
+  "candidate": "14e0a2ee387a482684011c270d3fbd62d2a24536",
+  "candidate_tree": "10add80dd026b95bb15c5c4931fca5d66cb3c10c",
+  "base": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+  "local_status": "",
+  "preserved_substantive_owners": [
+    {
+      "path": "skills/implementaudit/SKILL.md",
+      "candidate_sha256": "f48feeb938a21516c7757915d59e313f49911acbbb587ce0b815fb14b5610bb7",
+      "bytes": 21248,
+      "equals_original_qualified_implementation": true
+    },
+    {
+      "path": "skills/implementaudit/references/planning-depth.md",
+      "candidate_sha256": "4dafa19bedfec632b73f101532c05b0e06c2c8bf1db70cb8f918863f00a43062",
+      "bytes": 28581,
+      "equals_original_qualified_implementation": true
+    },
+    {
+      "path": "skills/implementaudit/references/phase-design.md",
+      "candidate_sha256": "74ec7ca108c442618f14a6c8496f54b3af90dfec67175eb53d199796a805aa44",
+      "bytes": 31583,
+      "equals_original_qualified_implementation": true
+    },
+    {
+      "path": "skills/implementaudit/references/audit-playbook.md",
+      "candidate_sha256": "747afd4eb6b5ecccd3060324e487668a4eab98c54175ec6f16d53b333d1f3c98",
+      "bytes": 21451,
+      "equals_original_qualified_implementation": true
+    },
+    {
+      "path": "skills/implementaudit/references/transcript-contract.md",
+      "candidate_sha256": "3a04edbf8033b589e1ffae431e3eea163125331fa7d9d248c95ce7b5f4bd446a",
+      "bytes": 37971,
+      "equals_original_qualified_implementation": true
+    },
+    {
+      "path": "skills/audit-assess/SKILL.md",
+      "candidate_sha256": "6f5d5738b9efd5fa5d4c35868400220458a2f81179d4081fce508ef65c3f72e4",
+      "bytes": 2039,
+      "equals_original_qualified_implementation": true
+    }
+  ],
+  "f06_to_14e0_paths": [
+    "docs/maintenance/R0035-PORTABLE-VERIFIER.md",
+    "docs/maintenance/rlgwo-registry/CURRENT.json",
+    "scripts/portal-event-capture.py",
+    "tests/work-graph-verifier-cases.py"
+  ],
+  "base_ancestor_of_candidate": true,
+  "original_whole_review": {
+    "bytes": 35402,
+    "sha256": "ef1bbab8f13a8f342a0d7e445c16d89723b4e5bc1ec57bf8c4bdc7ef3d1e8316",
+    "expected_sha256": "ef1bbab8f13a8f342a0d7e445c16d89723b4e5bc1ec57bf8c4bdc7ef3d1e8316"
+  },
+  "prior_criterion_dispositions": [
+    {
+      "order": "R-0046",
+      "criterion": "A0",
+      "disposition": "PASS",
+      "technical_review_subjudgment": "PASS"
+    },
+    {
+      "order": "R-0046",
+      "criterion": "A1",
+      "disposition": "PASS",
+      "technical_review_subjudgment": "PASS"
+    },
+    {
+      "order": "R-0046",
+      "criterion": "A2",
+      "disposition": "PASS",
+      "technical_review_subjudgment": "PASS"
+    },
+    {
+      "order": "R-0046",
+      "criterion": "A3",
+      "disposition": "PASS",
+      "technical_review_subjudgment": "PASS"
+    },
+    {
+      "order": "R-0046",
+      "criterion": "A4",
+      "disposition": "PASS",
+      "technical_review_subjudgment": "PASS"
+    },
+    {
+      "order": "R-0046",
+      "criterion": "A5",
+      "disposition": "PASS",
+      "technical_review_subjudgment": "PASS"
+    },
+    {
+      "order": "R-0046",
+      "criterion": "A6-H",
+      "disposition": "PASS",
+      "technical_review_subjudgment": "PASS"
+    },
+    {
+      "order": "R-0046",
+      "criterion": "A6-P",
+      "disposition": "PASS",
+      "technical_review_subjudgment": "PASS"
+    },
+    {
+      "order": "R-0046",
+      "criterion": "A7",
+      "disposition": "NONVERDICT",
+      "technical_review_subjudgment": "PASS"
+    },
+    {
+      "order": "R-0047",
+      "criterion": "A0",
+      "disposition": "PASS",
+      "technical_review_subjudgment": "PASS"
+    },
+    {
+      "order": "R-0047",
+      "criterion": "A1",
+      "disposition": "PASS",
+      "technical_review_subjudgment": "PASS"
+    },
+    {
+      "order": "R-0047",
+      "criterion": "A2",
+      "disposition": "PASS",
+      "technical_review_subjudgment": "PASS"
+    },
+    {
+      "order": "R-0047",
+      "criterion": "A3",
+      "disposition": "PASS",
+      "technical_review_subjudgment": "PASS"
+    },
+    {
+      "order": "R-0047",
+      "criterion": "A4",
+      "disposition": "PASS",
+      "technical_review_subjudgment": "PASS"
+    },
+    {
+      "order": "R-0047",
+      "criterion": "A5",
+      "disposition": "PASS",
+      "technical_review_subjudgment": "PASS"
+    },
+    {
+      "order": "R-0047",
+      "criterion": "A6-H",
+      "disposition": "PASS",
+      "technical_review_subjudgment": "PASS"
+    },
+    {
+      "order": "R-0047",
+      "criterion": "A6-P",
+      "disposition": "PASS",
+      "technical_review_subjudgment": "PASS"
+    },
+    {
+      "order": "R-0047",
+      "criterion": "A7",
+      "disposition": "NONVERDICT",
+      "technical_review_subjudgment": "PASS"
+    },
+    {
+      "order": "R-0048",
+      "criterion": "A0",
+      "disposition": "PASS",
+      "technical_review_subjudgment": "PASS"
+    },
+    {
+      "order": "R-0048",
+      "criterion": "A1",
+      "disposition": "PASS",
+      "technical_review_subjudgment": "PASS"
+    },
+    {
+      "order": "R-0048",
+      "criterion": "A2",
+      "disposition": "PASS",
+      "technical_review_subjudgment": "PASS"
+    },
+    {
+      "order": "R-0048",
+      "criterion": "A3",
+      "disposition": "PASS",
+      "technical_review_subjudgment": "PASS"
+    },
+    {
+      "order": "R-0048",
+      "criterion": "A4",
+      "disposition": "PASS",
+      "technical_review_subjudgment": "PASS"
+    },
+    {
+      "order": "R-0048",
+      "criterion": "A5",
+      "disposition": "PASS",
+      "technical_review_subjudgment": "PASS"
+    },
+    {
+      "order": "R-0048",
+      "criterion": "A6-H",
+      "disposition": "PASS",
+      "technical_review_subjudgment": "PASS"
+    },
+    {
+      "order": "R-0048",
+      "criterion": "A6-P",
+      "disposition": "PASS",
+      "technical_review_subjudgment": "PASS"
+    },
+    {
+      "order": "R-0048",
+      "criterion": "A7",
+      "disposition": "NONVERDICT",
+      "technical_review_subjudgment": "PASS"
+    }
+  ],
+  "log": {
+    "bytes": 709947,
+    "sha256": "f4c3b3f6f3fb092e6a44dd5bb4039d62b5819e4b7f792f6f5b8b530a3daf601d",
+    "lines": 7078,
+    "canonical_command_group_lines": [
+      351
+    ],
+    "terminal_marker_lines": [
+      7057
+    ],
+    "json_objects": [
+      {
+        "start_line": 224,
+        "end_line": 224,
+        "keys": [
+          "launcher",
+          "package",
+          "scope",
+          "target"
+        ],
+        "status": null,
+        "scope": "LINUX_LAUNCHER_PROVISION_ONLY_NO_C5_OR_NATIVE_ACCEPTANCE",
+        "authority": null,
+        "native_admission": null,
+        "source_receiving": null
+      },
+      {
+        "start_line": 226,
+        "end_line": 226,
+        "keys": [
+          "argument_sha256",
+          "arguments",
+          "argv",
+          "authority",
+          "classification",
+          "complete_custody",
+          "cwd",
+          "descriptor_restoration",
+          "elapsed_seconds",
+          "environment",
+          "eof",
+          "exit_code",
+          "launcher",
+          "native_admission",
+          "original19_started",
+          "overflow",
+          "owned_group_absent",
+          "parent_closing",
+          "parent_opening",
+          "pidfd_kill",
+          "provider_acquired",
+          "raw_wait_status",
+          "rusage",
+          "schema",
+          "seccomp_sha256",
+          "stderr",
+          "stdout",
+          "stream_bytes",
+          "timed_out",
+          "wait4_reaped"
+        ],
+        "status": null,
+        "scope": null,
+        "authority": "NONE",
+        "native_admission": false,
+        "source_receiving": null
+      },
+      {
+        "start_line": 232,
+        "end_line": 232,
+        "keys": [
+          "compiled_profiles",
+          "global_state_unchanged",
+          "loaded",
+          "opaque_proofs_sha256",
+          "parser",
+          "profile_sha256",
+          "receipt",
+          "resolved_opaque_count",
+          "scope"
+        ],
+        "status": null,
+        "scope": "EPHEMERAL_CI_BWRAP_POLICY_ONLY_NO_NATIVE_ACCEPTANCE",
+        "authority": null,
+        "native_admission": null,
+        "source_receiving": null
+      },
+      {
+        "start_line": 237,
+        "end_line": 237,
+        "keys": [
+          "authority",
+          "current_profile",
+          "deadline_exceeded",
+          "descriptor_restoration",
+          "disposable_source_root",
+          "expected_commit",
+          "host_inputs",
+          "loader",
+          "native_admission",
+          "original19_started",
+          "overall_admission",
+          "provider_acquired",
+          "provider_imports",
+          "schema",
+          "source_preparation",
+          "source_receiving"
+        ],
+        "status": null,
+        "scope": null,
+        "authority": "NONE",
+        "native_admission": false,
+        "source_receiving": {
+          "outcome": "REFUSED",
+          "reason": "source input byte/entry bound exceeded"
+        }
+      },
+      {
+        "start_line": 573,
+        "end_line": 573,
+        "keys": [
+          "case",
+          "guard_exit",
+          "observed_syscalls",
+          "recorded_protected_effects",
+          "stage_fsync_calls",
+          "status"
+        ],
+        "status": "UNKNOWN",
+        "scope": null,
+        "authority": null,
+        "native_admission": null,
+        "source_receiving": null
+      },
+      {
+        "start_line": 575,
+        "end_line": 575,
+        "keys": [
+          "case",
+          "guard_exit",
+          "observed_syscalls",
+          "recorded_protected_effects",
+          "stage_fsync_calls",
+          "status"
+        ],
+        "status": "UNKNOWN",
+        "scope": null,
+        "authority": null,
+        "native_admission": null,
+        "source_receiving": null
+      },
+      {
+        "start_line": 577,
+        "end_line": 577,
+        "keys": [
+          "case",
+          "guard_exit",
+          "observed_syscalls",
+          "recorded_protected_effects",
+          "stage_fsync_calls",
+          "status"
+        ],
+        "status": "UNKNOWN",
+        "scope": null,
+        "authority": null,
+        "native_admission": null,
+        "source_receiving": null
+      },
+      {
+        "start_line": 790,
+        "end_line": 790,
+        "keys": [
+          "cases",
+          "child_launch_attempts",
+          "failures",
+          "skipped",
+          "status"
+        ],
+        "status": "PASS",
+        "scope": null,
+        "authority": null,
+        "native_admission": null,
+        "source_receiving": null
+      },
+      {
+        "start_line": 1162,
+        "end_line": 1162,
+        "keys": [
+          "executed",
+          "scope",
+          "source_sha256",
+          "success"
+        ],
+        "status": null,
+        "scope": "CONSTRUCTED_SOURCE_CONTROLS_NO_NATIVE_CREDIT",
+        "authority": null,
+        "native_admission": null,
+        "source_receiving": null
+      },
+      {
+        "start_line": 1613,
+        "end_line": 1704,
+        "keys": [
+          "checks",
+          "status"
+        ],
+        "status": "PASS",
+        "scope": null,
+        "authority": null,
+        "native_admission": null,
+        "source_receiving": null
+      },
+      {
+        "start_line": 1738,
+        "end_line": 1738,
+        "keys": [
+          "controls",
+          "failed",
+          "results",
+          "scope"
+        ],
+        "status": null,
+        "scope": "PORTABLE_RESOLVER_SELECTION_ONLY",
+        "authority": null,
+        "native_admission": null,
+        "source_receiving": null
+      },
+      {
+        "start_line": 1741,
+        "end_line": 1741,
+        "keys": [
+          "controls",
+          "result",
+          "scope",
+          "source_sha256"
+        ],
+        "status": null,
+        "scope": "SOURCE_VALUE_FUNCTIONS_ONLY_NO_NATIVE_ADMISSION",
+        "authority": null,
+        "native_admission": null,
+        "source_receiving": null
+      },
+      {
+        "start_line": 1800,
+        "end_line": 1800,
+        "keys": [
+          "actual_child_result_consumer",
+          "authentic_physical_boundary",
+          "authority",
+          "canonical_currentness",
+          "control_names",
+          "controls",
+          "effect_authority",
+          "epoch_authority",
+          "evidence_dir",
+          "host_activation_proven",
+          "independent_children",
+          "limitations",
+          "materialization",
+          "native_JOIN_consumption",
+          "native_activation",
+          "native_lifecycle",
+          "native_producer_runtime_equivalence",
+          "process_count",
+          "recovery_authority",
+          "reservation_refusal_profile",
+          "result",
+          "same_failed_scope_retry",
+          "scope",
+          "source_file_count",
+          "source_sha256",
+          "source_unchanged"
+        ],
+        "status": null,
+        "scope": "PORTABLE_ACTUAL_OWNER_CLI_PROCESS_CRASH_ONLY",
+        "authority": "NONE",
+        "native_admission": null,
+        "source_receiving": null
+      },
+      {
+        "start_line": 1860,
+        "end_line": 1860,
+        "keys": [
+          "authority",
+          "controls",
+          "evidence_dir",
+          "failures",
+          "host_activation_proven",
+          "include_existing_counter_controls",
+          "native_JOIN_consumption",
+          "native_lifecycle",
+          "process_count",
+          "result",
+          "schema",
+          "selection",
+          "source_sha256",
+          "source_unchanged"
+        ],
+        "status": null,
+        "scope": null,
+        "authority": "NONE",
+        "native_admission": null,
+        "source_receiving": null
+      },
+      {
+        "start_line": 1886,
+        "end_line": 1886,
+        "keys": [
+          "controls",
+          "native_JOIN_consumption",
+          "native_activation",
+          "result",
+          "scope"
+        ],
+        "status": null,
+        "scope": "PORTABLE_COMPOSITION_ONLY",
+        "authority": null,
+        "native_admission": null,
+        "source_receiving": null
+      },
+      {
+        "start_line": 1887,
+        "end_line": 1887,
+        "keys": [
+          "controls",
+          "native_authority",
+          "scope"
+        ],
+        "status": null,
+        "scope": "ACTUAL_DELIVERY_CAPTURE_ONLY",
+        "authority": null,
+        "native_admission": null,
+        "source_receiving": null
+      },
+      {
+        "start_line": 2265,
+        "end_line": 2265,
+        "keys": [
+          "commands",
+          "current_source_gate",
+          "native_admission",
+          "scope",
+          "source_controls",
+          "sources",
+          "transport_sha256"
+        ],
+        "status": null,
+        "scope": "CURRENT_ENGINE_HISTORICAL_SIX_SOURCE_INPUTS",
+        "authority": null,
+        "native_admission": "NOT_ESTABLISHED",
+        "source_receiving": null
+      },
+      {
+        "start_line": 2304,
+        "end_line": 2304,
+        "keys": [
+          "elapsed_ms",
+          "exit",
+          "mapped_nodes",
+          "mode",
+          "registered_tests",
+          "registration_complete",
+          "stderr_sha256",
+          "stdout_sha256"
+        ],
+        "status": null,
+        "scope": null,
+        "authority": null,
+        "native_admission": null,
+        "source_receiving": null
+      },
+      {
+        "start_line": 2305,
+        "end_line": 2305,
+        "keys": [
+          "elapsed_ms",
+          "exit",
+          "mapped_nodes",
+          "mode",
+          "registered_tests",
+          "registration_complete",
+          "stderr_sha256",
+          "stdout_sha256"
+        ],
+        "status": null,
+        "scope": null,
+        "authority": null,
+        "native_admission": null,
+        "source_receiving": null
+      },
+      {
+        "start_line": 2306,
+        "end_line": 2306,
+        "keys": [
+          "authority",
+          "canonical_conversion",
+          "checks",
+          "dist_coverage",
+          "evidence_semantics",
+          "normalization",
+          "raw_observables_equal",
+          "record_coverage",
+          "repro_artifact_coverage",
+          "retirement",
+          "schema",
+          "stdin_coverage"
+        ],
+        "status": null,
+        "scope": null,
+        "authority": "NONE",
+        "native_admission": null,
+        "source_receiving": null
+      },
+      {
+        "start_line": 2307,
+        "end_line": 2307,
+        "keys": [
+          "elapsed_ms",
+          "exit",
+          "mapped_nodes",
+          "mode",
+          "registered_tests",
+          "registration_complete",
+          "stderr_sha256",
+          "stdout_sha256"
+        ],
+        "status": null,
+        "scope": null,
+        "authority": null,
+        "native_admission": null,
+        "source_receiving": null
+      },
+      {
+        "start_line": 2308,
+        "end_line": 2308,
+        "keys": [
+          "elapsed_ms",
+          "exit",
+          "mapped_nodes",
+          "mode",
+          "registered_tests",
+          "registration_complete",
+          "stderr_sha256",
+          "stdout_sha256"
+        ],
+        "status": null,
+        "scope": null,
+        "authority": null,
+        "native_admission": null,
+        "source_receiving": null
+      },
+      {
+        "start_line": 2309,
+        "end_line": 2309,
+        "keys": [
+          "authority",
+          "canonical_conversion",
+          "checks",
+          "dist_coverage",
+          "evidence_semantics",
+          "normalization",
+          "raw_observables_equal",
+          "record_coverage",
+          "repro_artifact_coverage",
+          "retirement",
+          "schema",
+          "stdin_coverage"
+        ],
+        "status": null,
+        "scope": null,
+        "authority": "NONE",
+        "native_admission": null,
+        "source_receiving": null
+      },
+      {
+        "start_line": 2312,
+        "end_line": 2312,
+        "keys": [
+          "elapsed_ms",
+          "exit",
+          "mapped_nodes",
+          "mode",
+          "registered_tests",
+          "registration_complete",
+          "stderr_sha256",
+          "stdout_sha256"
+        ],
+        "status": null,
+        "scope": null,
+        "authority": null,
+        "native_admission": null,
+        "source_receiving": null
+      },
+      {
+        "start_line": 2313,
+        "end_line": 2313,
+        "keys": [
+          "elapsed_ms",
+          "exit",
+          "mapped_nodes",
+          "mode",
+          "registered_tests",
+          "registration_complete",
+          "stderr_sha256",
+          "stdout_sha256"
+        ],
+        "status": null,
+        "scope": null,
+        "authority": null,
+        "native_admission": null,
+        "source_receiving": null
+      },
+      {
+        "start_line": 2314,
+        "end_line": 2314,
+        "keys": [
+          "authority",
+          "canonical_conversion",
+          "checks",
+          "dist_coverage",
+          "evidence_semantics",
+          "normalization",
+          "raw_observables_equal",
+          "record_coverage",
+          "repro_artifact_coverage",
+          "retirement",
+          "schema",
+          "stdin_coverage"
+        ],
+        "status": null,
+        "scope": null,
+        "authority": "NONE",
+        "native_admission": null,
+        "source_receiving": null
+      },
+      {
+        "start_line": 2315,
+        "end_line": 2315,
+        "keys": [
+          "elapsed_ms",
+          "exit",
+          "mapped_nodes",
+          "mode",
+          "registered_tests",
+          "registration_complete",
+          "stderr_sha256",
+          "stdout_sha256"
+        ],
+        "status": null,
+        "scope": null,
+        "authority": null,
+        "native_admission": null,
+        "source_receiving": null
+      },
+      {
+        "start_line": 2494,
+        "end_line": 2494,
+        "keys": [
+          "actual_exception",
+          "available_bytes",
+          "control",
+          "original_executions",
+          "required_bytes"
+        ],
+        "status": null,
+        "scope": null,
+        "authority": null,
+        "native_admission": null,
+        "source_receiving": null
+      },
+      {
+        "start_line": 2495,
+        "end_line": 2495,
+        "keys": [
+          "observations",
+          "scope"
+        ],
+        "status": null,
+        "scope": "CONSTRUCTED_LAUNCH_VECTOR_ONLY",
+        "authority": null,
+        "native_admission": null,
+        "source_receiving": null
+      },
+      {
+        "start_line": 5265,
+        "end_line": 5265,
+        "keys": [
+          "altered_code_executed",
+          "builder_reads",
+          "case",
+          "compiled_sha256",
+          "exit",
+          "stdout_stderr"
+        ],
+        "status": null,
+        "scope": null,
+        "authority": null,
+        "native_admission": null,
+        "source_receiving": null
+      },
+      {
+        "start_line": 5266,
+        "end_line": 5266,
+        "keys": [
+          "altered_code_executed",
+          "builder_reads",
+          "case",
+          "compiled_sha256",
+          "exit",
+          "stdout_stderr"
+        ],
+        "status": null,
+        "scope": null,
+        "authority": null,
+        "native_admission": null,
+        "source_receiving": null
+      },
+      {
+        "start_line": 5267,
+        "end_line": 5267,
+        "keys": [
+          "altered_code_executed",
+          "builder_reads",
+          "case",
+          "compiled_sha256",
+          "exit",
+          "stdout_stderr"
+        ],
+        "status": null,
+        "scope": null,
+        "authority": null,
+        "native_admission": null,
+        "source_receiving": null
+      },
+      {
+        "start_line": 5268,
+        "end_line": 5268,
+        "keys": [
+          "altered_code_executed",
+          "builder_reads",
+          "case",
+          "compiled_sha256",
+          "exit",
+          "stdout_stderr"
+        ],
+        "status": null,
+        "scope": null,
+        "authority": null,
+        "native_admission": null,
+        "source_receiving": null
+      },
+      {
+        "start_line": 5269,
+        "end_line": 5269,
+        "keys": [
+          "altered_code_executed",
+          "builder_reads",
+          "case",
+          "compiled_sha256",
+          "exit",
+          "stdout_stderr"
+        ],
+        "status": null,
+        "scope": null,
+        "authority": null,
+        "native_admission": null,
+        "source_receiving": null
+      },
+      {
+        "start_line": 5270,
+        "end_line": 5270,
+        "keys": [
+          "altered_code_executed",
+          "builder_reads",
+          "case",
+          "compiled_sha256",
+          "exit",
+          "stdout_stderr"
+        ],
+        "status": null,
+        "scope": null,
+        "authority": null,
+        "native_admission": null,
+        "source_receiving": null
+      },
+      {
+        "start_line": 5271,
+        "end_line": 5271,
+        "keys": [
+          "altered_code_executed",
+          "builder_reads",
+          "case",
+          "compiled_sha256",
+          "exit",
+          "stdout_stderr"
+        ],
+        "status": null,
+        "scope": null,
+        "authority": null,
+        "native_admission": null,
+        "source_receiving": null
+      },
+      {
+        "start_line": 5273,
+        "end_line": 5855,
+        "keys": [
+          "decisions",
+          "deleted_false_state_controls",
+          "failures",
+          "independent_semantic_evaluation",
+          "malformed_binding_controls",
+          "native_execution",
+          "old_26_46_admission_populations_executed",
+          "omitted_family_mapping_controls",
+          "oracle_removed_control",
+          "q14_rows",
+          "q14_variants",
+          "results",
+          "scope",
+          "semantic_receiver_execution"
+        ],
+        "status": null,
+        "scope": "STRUCTURAL_SYNTHETIC_FIXTURE_ONLY",
+        "authority": null,
+        "native_admission": null,
+        "source_receiving": null
+      },
+      {
+        "start_line": 6056,
+        "end_line": 6607,
+        "keys": [
+          "passed",
+          "results",
+          "total"
+        ],
+        "status": null,
+        "scope": null,
+        "authority": null,
+        "native_admission": null,
+        "source_receiving": null
+      },
+      {
+        "start_line": 6691,
+        "end_line": 6691,
+        "keys": [
+          "actual_pure_CLI_dispatches",
+          "argument_refusals",
+          "cases",
+          "helper_sha256",
+          "input_sha256",
+          "invalid_record_refusals",
+          "model_invoked",
+          "native_collection_invoked",
+          "owner_document_sha256",
+          "result",
+          "runtime_query_export_invoked",
+          "schema",
+          "schema_sha256",
+          "source_qualification"
+        ],
+        "status": null,
+        "scope": null,
+        "authority": null,
+        "native_admission": null,
+        "source_receiving": null
+      },
+      {
+        "start_line": 6786,
+        "end_line": 6786,
+        "keys": [
+          "errors",
+          "failures",
+          "metrics",
+          "scope",
+          "skipped",
+          "source_sha256",
+          "tests"
+        ],
+        "status": null,
+        "scope": "ACTUAL_WINDOWS_DISPOSABLE_ROOT_CONTROLS_NOT_NATIVE_ACCEPTANCE",
+        "authority": null,
+        "native_admission": null,
+        "source_receiving": null
+      },
+      {
+        "start_line": 6817,
+        "end_line": 6817,
+        "keys": [
+          "advance_allowed",
+          "decision",
+          "enforcement_available",
+          "error",
+          "schema",
+          "status"
+        ],
+        "status": "UNAVAILABLE",
+        "scope": null,
+        "authority": null,
+        "native_admission": null,
+        "source_receiving": null
+      },
+      {
+        "start_line": 6818,
+        "end_line": 6818,
+        "keys": [
+          "advance_allowed",
+          "decision",
+          "enforcement_available",
+          "error",
+          "schema",
+          "status"
+        ],
+        "status": "UNAVAILABLE",
+        "scope": null,
+        "authority": null,
+        "native_admission": null,
+        "source_receiving": null
+      },
+      {
+        "start_line": 6851,
+        "end_line": 6851,
+        "keys": [
+          "errors",
+          "failures",
+          "metrics",
+          "scope",
+          "source_sha256",
+          "tests"
+        ],
+        "status": null,
+        "scope": "CONSTRUCTED_REPOSITORY_CONTROLS_NOT_NATIVE_ACCEPTANCE_OR_BUDGET",
+        "authority": null,
+        "native_admission": null,
+        "source_receiving": null
+      },
+      {
+        "start_line": 6969,
+        "end_line": 6969,
+        "keys": [
+          "executed",
+          "registered",
+          "scope",
+          "skipped",
+          "source_sha256",
+          "success"
+        ],
+        "status": null,
+        "scope": "SOURCE_ONLY_NO_NATIVE_CREDIT",
+        "authority": null,
+        "native_admission": null,
+        "source_receiving": null
+      },
+      {
+        "start_line": 6990,
+        "end_line": 6990,
+        "keys": [
+          "canonical_claim_mutations",
+          "errors",
+          "failures",
+          "fixed_readonly_claim_calls",
+          "native_admission",
+          "operative_controls",
+          "passed",
+          "preconditions",
+          "scope",
+          "skip_reasons",
+          "skipped",
+          "sources",
+          "suite",
+          "suite_population",
+          "tests_run"
+        ],
+        "status": null,
+        "scope": "SOURCE_INTERFACE_AND_OWNED_STATIC_SECURITY_FIXTURES_WITH_INJECTED_CURRENTNESS",
+        "authority": null,
+        "native_admission": "NOT_ESTABLISHED",
+        "source_receiving": null
+      },
+      {
+        "start_line": 7007,
+        "end_line": 7007,
+        "keys": [
+          "canonical_claim_mutations",
+          "errors",
+          "failures",
+          "fixed_readonly_claim_calls",
+          "native_admission",
+          "operative_controls",
+          "passed",
+          "preconditions",
+          "scope",
+          "skip_reasons",
+          "skipped",
+          "sources",
+          "suite",
+          "suite_population",
+          "tests_run"
+        ],
+        "status": null,
+        "scope": "SOURCE_INTERFACE_AND_OWNED_STATIC_SECURITY_FIXTURES_WITH_INJECTED_CURRENTNESS",
+        "authority": null,
+        "native_admission": "NOT_ESTABLISHED",
+        "source_receiving": null
+      },
+      {
+        "start_line": 7017,
+        "end_line": 7017,
+        "keys": [
+          "canonical_claim_mutations",
+          "errors",
+          "failures",
+          "fixed_readonly_claim_calls",
+          "native_admission",
+          "operative_controls",
+          "passed",
+          "preconditions",
+          "scope",
+          "skip_reasons",
+          "skipped",
+          "sources",
+          "suite",
+          "suite_population",
+          "tests_run"
+        ],
+        "status": null,
+        "scope": "SOURCE_INTERFACE_AND_OWNED_STATIC_SECURITY_FIXTURES_WITH_INJECTED_CURRENTNESS",
+        "authority": null,
+        "native_admission": "NOT_ESTABLISHED",
+        "source_receiving": null
+      },
+      {
+        "start_line": 7024,
+        "end_line": 7024,
+        "keys": [
+          "canonical_claim_mutations",
+          "errors",
+          "failures",
+          "fixed_readonly_claim_calls",
+          "native_admission",
+          "operative_controls",
+          "passed",
+          "preconditions",
+          "scope",
+          "skip_reasons",
+          "skipped",
+          "sources",
+          "suite",
+          "suite_population",
+          "tests_run"
+        ],
+        "status": null,
+        "scope": "SOURCE_INTERFACE_AND_OWNED_STATIC_SECURITY_FIXTURES_WITH_INJECTED_CURRENTNESS",
+        "authority": null,
+        "native_admission": "NOT_ESTABLISHED",
+        "source_receiving": null
+      },
+      {
+        "start_line": 7031,
+        "end_line": 7031,
+        "keys": [
+          "canonical_claim_mutations",
+          "errors",
+          "failures",
+          "fixed_readonly_claim_calls",
+          "native_admission",
+          "operative_controls",
+          "passed",
+          "preconditions",
+          "scope",
+          "skip_reasons",
+          "skipped",
+          "sources",
+          "suite",
+          "suite_population",
+          "tests_run"
+        ],
+        "status": null,
+        "scope": "SOURCE_INTERFACE_AND_OWNED_STATIC_SECURITY_FIXTURES_WITH_INJECTED_CURRENTNESS",
+        "authority": null,
+        "native_admission": "NOT_ESTABLISHED",
+        "source_receiving": null
+      },
+      {
+        "start_line": 7062,
+        "end_line": 7062,
+        "keys": [
+          "kernel_policy_unloaded",
+          "loaded",
+          "observation_limit",
+          "profile_sha256",
+          "receipt_unlinked",
+          "retained_until",
+          "scope",
+          "status"
+        ],
+        "status": "ACTIVE_POLICY_AND_RECEIPT_RETAINED",
+        "scope": "EPHEMERAL_CI_BWRAP_POLICY_OBSERVATION_ONLY",
+        "authority": null,
+        "native_admission": null,
+        "source_receiving": null
+      }
+    ]
+  },
+  "json_dictionary_count": 50,
+  "current_issues": [
+    {
+      "issue": 337,
+      "state": "open",
+      "closed_at": null,
+      "title": "R-0046 \u2014 [SPR-L1] Evolved System Identification \u2014 Identify the needed query and preserve observation and composition limits",
+      "body_sha256": "8992dd2c49f28108cefc1a22896bc7c9823977ec1a3502280f0d4ccc5e328ac8",
+      "updated_at": "2026-12-05T18:48:25Z"
+    },
+    {
+      "issue": 338,
+      "state": "open",
+      "closed_at": null,
+      "title": "R-0047 \u2014 [SPR-L2] Evolved Programming Language Theory \u2014 Preserve query-specific semantics and qualified native composition",
+      "body_sha256": "92005669b0a3e4a2ff4fc72905e361d7c9fc62d7751d5290197d6fb7bf702707",
+      "updated_at": "2026-12-05T18:48:26Z"
+    },
+    {
+      "issue": 339,
+      "state": "open",
+      "closed_at": null,
+      "title": "R-0048 \u2014 [SPR-L3] Evolved Requirements Engineering \u2014 Preserve domain meaning, realizable responsibility and separate acceptance",
+      "body_sha256": "2c45508fa0bb26f30dea448b4627a3c3301867763c0ab1343e7dbad433e027bd",
+      "updated_at": "2026-12-05T19:41:15Z"
+    }
+  ],
+  "applicable_postmerge_qualification": "Existing validate workflow triggers on push to main and runs bash scripts/verify-package.sh once; bind actual merged identity and independently receive its terminal evidence.",
+  "new_tests_or_research_run": false,
+  "authority": "NO_ACCEPTANCE_INTEGRATION_OR_CLOSURE_AUTHORITY",
+  "single_line_dictionary_count": 47,
+  "multiline_dictionary_count": 3,
+  "independently_fetched_log_equal_to_receiver": true,
+  "receiving_method_correction": "The initial 47 count described single-line JSON dictionaries. Complete timestamp-stripped stream receiving also parses three multiline dictionaries, for50 total. No qualification was repeated or changed.",
+  "json_count_scope": "Standalone timestamp-stripped JSON dictionary records only; excludes embedded fixture JSON, whose applicable limits are retained separately in the terminal review."
+}

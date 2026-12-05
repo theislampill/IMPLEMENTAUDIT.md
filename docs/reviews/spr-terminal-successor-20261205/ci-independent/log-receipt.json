@@ -1,0 +1,30 @@
+{
+  "bytes": 709947,
+  "sha256": "f4c3b3f6f3fb092e6a44dd5bb4039d62b5819e4b7f792f6f5b8b530a3daf601d",
+  "lines": 7078,
+  "ends_with_newline": true,
+  "first_line": "\ufeff2026-12-05T19:29:28.5869359Z Current runner version: '2.338.2'",
+  "last_line": "2026-12-05T21:19:49.3999095Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/",
+  "tool": "mcp__codex_apps__github_fetch_workflow_job_logs",
+  "repository": "theislampill/IMPLEMENTAUDIT.md",
+  "job_id": 145798461301,
+  "run_id": 47559874588,
+  "run_attempt": 1,
+  "encoding_scope": "UTF-8 serialization of full decoded string received from dedicated GitHub job-log tool; no separate HTTP-byte/ZIP claim",
+  "tool_is_error": false,
+  "tool_top_level_keys": [
+    "content",
+    "isError",
+    "structuredContent"
+  ],
+  "tool_structured_content_keys": [
+    "content"
+  ],
+  "local_raw_tool_receipt": "job-logs.json",
+  "local_raw_tool_receipt_bytes": 730574,
+  "local_raw_tool_receipt_sha256": "de8c1d393d8d81113afe09e77b81db2e2013e5e98da84e16721bb1f126af3770",
+  "decoded_string_characters": 709849,
+  "utf8_bom_preserved": true,
+  "internal_nul_count": 1,
+  "wrapper_payload_reextracts_exactly": true
+}

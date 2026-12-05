@@ -1,0 +1,192 @@
+{
+  "schema": "spr.terminal-successor.checkpoint.v1",
+  "evidence_scope": "Pre-merge terminal/current-dependency receiving and three owner-reserved accepting recommendations",
+  "candidate": "14e0a2ee387a482684011c270d3fbd62d2a24536",
+  "candidate_tree": "10add80dd026b95bb15c5c4931fca5d66cb3c10c",
+  "main": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+  "canonical_run": 47559874588,
+  "canonical_attempt": 1,
+  "actual_checkout": "6532a3ef81fcade62d598387fd3be12811ea29a4",
+  "prior_evidence_commit": "64e045bb3d60b743ac17ca67cdcd93e55410a333",
+  "owner_reserved": [
+    "separate final acceptance of R-0046/#337",
+    "separate final acceptance of R-0047/#338",
+    "separate final acceptance of R-0048/#339",
+    "integration through PR340",
+    "manual closures"
+  ],
+  "payload_file_count": 27,
+  "payload_total_bytes": 1286000,
+  "manifest_excludes_itself": true,
+  "files": [
+    {
+      "path": "ci-independent/artifacts-page-1.json",
+      "bytes": 806,
+      "sha256": "b7d47d813b7cf96598df6b6ffaf4a4a73d03727965b4dc42d1f241bf7799618a",
+      "git_blob": "964cb82123c68c81deb12c340491a384c8155197"
+    },
+    {
+      "path": "ci-independent/base-git-commit.json",
+      "bytes": 8455,
+      "sha256": "5896834f913404841612e472ed313d8d7d4b4eb7b631e70b6b3f24aaebeb7f88",
+      "git_blob": "cc23b540d21c2e3681d2ab62244c735b538c92fd"
+    },
+    {
+      "path": "ci-independent/candidate-git-commit.json",
+      "bytes": 4335,
+      "sha256": "cb85db6d81fcda656d7f42d64503c8edf7d0d8bb658bb75085f5924042abd45f",
+      "git_blob": "4cf7a8c9f8dba2be6bd4180e9eecf217185f7a43"
+    },
+    {
+      "path": "ci-independent/checkout-git-commit.json",
+      "bytes": 6577,
+      "sha256": "46996dc20fba2bd78091342c3ebbe29dbf395b4a9b5158c1d334c38597cbc8df",
+      "git_blob": "9bf52aa8a69a9b94b29babdfbd5e403eb6efffd1"
+    },
+    {
+      "path": "ci-independent/job-145798461301.log",
+      "bytes": 709947,
+      "sha256": "f4c3b3f6f3fb092e6a44dd5bb4039d62b5819e4b7f792f6f5b8b530a3daf601d",
+      "git_blob": "71e586ef37ed3c4eccdec7d040bb972cee608e65"
+    },
+    {
+      "path": "ci-independent/job-steps.json",
+      "bytes": 2144,
+      "sha256": "e8cf3067041213f1c96453a685fc55c19c0b764a332a57202cc7f6945dd5e73a",
+      "git_blob": "7a8ec6b587abf936284c348cb7f2459d672afbfe"
+    },
+    {
+      "path": "ci-independent/jobs-page-1.json",
+      "bytes": 7921,
+      "sha256": "47078e4eb6d43b946212bfb2ca8bb7e631916aaa8fb6cb4c8c4ebfba090c974e",
+      "git_blob": "bac2d0f92bbb0daffdea006ed3cddcdf5faa9a2e"
+    },
+    {
+      "path": "ci-independent/log-receipt.json",
+      "bytes": 1365,
+      "sha256": "3abe4bc7432c0ca9702de96245f469fec860394b4c004c8509dc86295d4f9726",
+      "git_blob": "ad565605f0d9183789735dbe0763528ccb56b56f"
+    },
+    {
+      "path": "ci-independent/receiving-checks.json",
+      "bytes": 1024,
+      "sha256": "92a1586c38d799f84eb01354b00195195d15fcbdd484e4be558c9ba7789a4277",
+      "git_blob": "351c5db0e6bf951686abb7bfb88eb076cb4e3b5f"
+    },
+    {
+      "path": "ci-independent/skip-inventory.json",
+      "bytes": 16406,
+      "sha256": "5e61ef25a176261a4b6eb89e3338dde5b47a9eae46ec025020849896af6e5018",
+      "git_blob": "0e82369bfdc03fa35ddeaa7fc8a9fe6e16956bc4"
+    },
+    {
+      "path": "ci-independent/TERMINAL-CI-REVIEW.md",
+      "bytes": 25093,
+      "sha256": "1aabc8d4e9fb1fba93ecae83fa64ff860bbde3894089ee3d0446a0a28ca21752",
+      "git_blob": "1380647eeaeb301bf1f23fabf37e3c60c166954e"
+    },
+    {
+      "path": "ci-independent/workflow-checkout.json",
+      "bytes": 3790,
+      "sha256": "00c7177772b4a290926eb5d105245a6ee0b4ed8e822e0878d57941c4e9ede80f",
+      "git_blob": "bc25c1330640d06d3bf83e3cc52f85e96a053eee"
+    },
+    {
+      "path": "COMMISSION.md",
+      "bytes": 3006,
+      "sha256": "6e1882f4ae30ab5a44d64e0bedbc4ac6d1cfa865b79a6b5d3235e7baba85df48",
+      "git_blob": "fa53bcae6b478758b5503f5c98a0108d65003446"
+    },
+    {
+      "path": "dependencies/DECISION-PACKET-REVIEW.md",
+      "bytes": 9805,
+      "sha256": "d4e331c8bb580a9a0fabb1682128884c49cfd98e41c099a5c0a4f7c5f199da13",
+      "git_blob": "67e2c19f1971afead5a995e8355f7a4c0a9efbff"
+    },
+    {
+      "path": "dependencies/RECEIPT.json",
+      "bytes": 162993,
+      "sha256": "00e38079aade84278a860f7af13487ed917eb0c594525003e090c75ea37e1559",
+      "git_blob": "de553b744a03c5ecd883354189bb28f3e95f607d"
+    },
+    {
+      "path": "dependencies/REPORT.md",
+      "bytes": 11653,
+      "sha256": "f8352c0974c73bf786266c97f68a06b77c67164ef2b1b23b41518ff6110f4889",
+      "git_blob": "d53849796a5f609175f68cb5a7148d5966d7001e"
+    },
+    {
+      "path": "OWNER-DECISION-PACKET.md",
+      "bytes": 19192,
+      "sha256": "91bf74c4d058eb5c122eb42e883bf2d5b3fb15b0b5aedc6fd438febfa16a66d8",
+      "git_blob": "6ef78c9d979ee43cf96a534e4588346b5aeb921a"
+    },
+    {
+      "path": "packet-history/OWNER-DECISION-PACKET-before-json-precision.md",
+      "bytes": 19019,
+      "sha256": "34b3328120dbd43a78e5ba86502ff01f5e5e54dc83f377e8e690013480a08c76",
+      "git_blob": "e216a7afa724179d2859052abff360912b788408"
+    },
+    {
+      "path": "received/current_pr_raw.json",
+      "bytes": 31335,
+      "sha256": "ef5e090702658412e2fa4dc381d2820d8a7db5cf6bc2c1e408dc50713753b13d",
+      "git_blob": "afc86b66bdb59593e879aed3240cb3a8cbf2a9f8"
+    },
+    {
+      "path": "received/final-prepublication-state.json",
+      "bytes": 1037,
+      "sha256": "85d4dbc47e7ae574646e0ea56cac53c92c23ea65de66ad858a9af1e14805b01e",
+      "git_blob": "1e2e0682e38c0c2e1247556ae656a001b9df0b61"
+    },
+    {
+      "path": "received/issue337.json",
+      "bytes": 57231,
+      "sha256": "1e97f40b14b13f1ba4c84e41a81121192e6fdbb79c4fc9665f7d62185ee6d8c8",
+      "git_blob": "ba6d55b0bd9d6a69b6f8b208e7ba889f8e3e301e"
+    },
+    {
+      "path": "received/issue338.json",
+      "bytes": 61628,
+      "sha256": "edf233985c42b449cb844a27548aeada6e12c52b86c053180fe1b07f17315d3c",
+      "git_blob": "2c104aa43e46d80be4d4f2a6dde9356959ba90f2"
+    },
+    {
+      "path": "received/issue339.json",
+      "bytes": 66014,
+      "sha256": "2bd7eeeee3a7f4c1c5ea3f31dd8df0f73a6b405df62d39a90aed3cc5ae2708d6",
+      "git_blob": "f5248ab84c694a60f9101591459e8e15206bfa62"
+    },
+    {
+      "path": "received/mainref.json",
+      "bytes": 397,
+      "sha256": "392828ae3a68aa66090ffa89bd84cf86265b45c7de3e8f63bee6a91c266224f1",
+      "git_blob": "80329f9d19f843122a3625d6c7cc5bf984f8f52e"
+    },
+    {
+      "path": "received/run.json",
+      "bytes": 16136,
+      "sha256": "49d2567f897235be77bbb2576574936f56fa95a6e6143857d55caf3766d1db5a",
+      "git_blob": "ef607e3767a63a631e68e149e3af58f4d6d7fd8a"
+    },
+    {
+      "path": "ROOT-READINESS-CHECKS.json",
+      "bytes": 33220,
+      "sha256": "ff4f3a03712cc0fd4723c8e4f5c5c6527877330bfc8d46420bf7c7d383bf8e6f",
+      "git_blob": "8a10663aa90ea32708e868cd3f73705c6beecf21"
+    },
+    {
+      "path": "STATE.md",
+      "bytes": 5471,
+      "sha256": "f3475db621f9e7cf0eb952cd0d1e7f8487c8f0ac57cb72a07ae37c6285c9be32",
+      "git_blob": "df150ba7bc71473dfa8e08451a9a0745c7f5b39c"
+    }
+  ],
+  "retention_notes": [
+    "Complete exact decoded job log retained, including BOM, fixture NUL, ANSI sequences and final newline; no separately acquired original HTTP-byte archive asserted.",
+    "Independent CI and dependency reports are final; final decision packet review includes exact single-paragraph precision supplement.",
+    "Local duplicate tool wrappers and derived indexes are omitted; primary log, actual identity/step metadata, self-contained reports and source links are retained.",
+    "Prior source/research/filing records remain at their immutable cited commits. No unavailable original archive or historical payload is manufactured.",
+    "Evidence checkpoint is not an integration proposal; candidate and main remain unchanged."
+  ]
+}
