@@ -1,6 +1,13 @@
 # SSS current research incorporation — execution record
 
 SSS execution is in progress under the owner's 5 December 2026 commission.
+The [substantive incorporation report](../../../maintenance/sss-trifecta-incorporation-2026-12-05.md),
+[complete 235-identity dispositions](../../implementaudit/sss-current-incorporation/identity-dispositions.json),
+[complete synthesis incorporation](../../implementaudit/sss-current-incorporation/SYNTHESIS.md)
+and [full continuing research duties](../../implementaudit/sss-current-incorporation/CONTINUATION.md)
+record the consolidated source assessment. This entry remains a source-stage
+record; later qualification, integration and separate accepting acts are
+published in [PR #332](https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/332).
 The current obligations are [Architecture R-003C/#323](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/323),
 [Maintenance and Evolution R-003D/#324](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/324),
 and [Product Line Engineering R-003B/#322](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/322).
@@ -46,8 +53,13 @@ an inventory or a synopsis as full scientific reading.
 These original materials retain their existing custody and access restrictions.
 The [current public research entry](../../genealogy/current-programme/v1/families/sss/current/README.md)
 provides the authorized derived scientific accounts. Full original payloads,
-review reports and actual reading masks are separately received in this execution;
-counts above do not assert that those semantic reads are complete.
+review reports and actual reading masks are separately received in this execution.
+The three source lanes have completed all 235 constituent meanings, selected
+studies and both final reviews each; root has read the complete current synthesis
+report and both final synthesis scientific reviews. Their detailed exposure
+records distinguish exact text reuse, new substantive reads and custody checks.
+Counts above do not substitute for that semantic receipt or claim fresh primary
+source access, scientific replication or installed behavior.
 
 ## Native incorporation and shared writers
 
@@ -58,9 +70,11 @@ rejected and future-only research outcomes remain valid when substantiated.
 Only an evidenced consequential gap with an adequate discriminator warrants
 a native repair. There is no mechanism, test or model-trial quota per identity.
 
-Potential shared owners are phase-design, planning-depth, audit-playbook,
-plan-lifecycle and their existing consumers. Exact changed passages will be
-coordinated with DRF, SPR and DG18 before mutation. No sibling branch is imported
+Potential shared owners were phase-design, planning-depth, audit-playbook,
+plan-lifecycle and their existing consumers. No gap requiring a runtime change
+was established. The bounded README claim correction was disclosed before
+mutation in DG18 #329, CSS/DRF handoff #331 and SPR #308, with actual readback.
+No sibling branch is imported
 merely because its work is conceptually related. Protected DG18 native activity,
 release/tag/marketplace operations and real-home installation are outside scope.
 
@@ -72,15 +86,17 @@ their tests; and the validation-registry check (91 registered wrappers).
 Those are source/control observations, not native operation or instruction
 following. The full preceding canonical evidence is retained at its exact tree.
 
-Warranted changes will be consolidated before their expensive canonical gate.
-This documentation-only checkpoint deliberately does not request that gate;
-it does not waive the final integrated requirement. Independent review and
+The warranted claim correction and complete incorporation records are consolidated
+for the mandatory canonical gate. The initial receiving-only commit deferred
+that gate; the consolidated candidate retains the full integrated requirement. Independent review and
 receiving must precede integration and each separately entitled accepting act.
 Manual tracker closures and their actual post-state will be verified separately.
 
-Initial burn-down: three open RLGWOs; zero current closures; four outstanding
-accepting scopes (three constituents plus embedded synthesis). All 235 identities
-are accounted for; semantic receiving and current dispositions are in progress.
+Consolidated source burn-down: three open RLGWOs; zero current closures; four
+outstanding accepting scopes (three constituents plus embedded synthesis).
+All 235 identity dispositions are written: 149 adequate existing, 40 narrower,
+29 adverse guards, nine untriggered, two superseded identities, five research-only
+and one public-claim correction. No new runtime mechanism or behavior is claimed.
 The next standalone AMA commission covers #317/#318/#319 and will be prepared
 and independently reviewed alongside the completed SSS handback. AMA is not
 executed here.

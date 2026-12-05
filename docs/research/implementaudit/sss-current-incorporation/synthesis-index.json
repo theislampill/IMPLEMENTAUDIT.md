@@ -1,0 +1,2173 @@
+{
+  "population": {
+    "original_constituent_identities": 235,
+    "identities_added_by_this_record": 0,
+    "group_memberships_are_not_extra_identities": true,
+    "original_groups": 34,
+    "memberships": 672,
+    "unique_member_semantic_tuples": 235,
+    "individual_refinements": 36,
+    "tensions": 16,
+    "historical_reconsideration_actions": 69,
+    "action_kinds": {
+      "REJECTED_HIGHER_PROPERTY": 14,
+      "UNRESOLVED_PAIR": 7,
+      "SOURCE_REJECTED_WITH_REASON": 43,
+      "SOURCE_RESEARCH_ONLY": 5
+    },
+    "original_higher_candidates": 14,
+    "current_r16_candidates": 16,
+    "current_r16_extra_candidates": "SSS-R1-N015 and SSS-R1-N016 belong to current scientific receiving, not the original 14 or 235 denominator."
+  },
+  "axes": {
+    "original_source": "Frozen scholarly judgement, bearer, guard and limits; not a target defect or instruction.",
+    "historical_target": "Published prepared/staged receiving record at its recorded source epoch; not a current operational observation.",
+    "current_source": "Qualified lineage matrix or root-reviewed r16 record; inherited source interpretation is explicitly attributed.",
+    "current_target": "Semantic assessment of actual native instruction owners at the named repository base; behavior and final acceptance remain separate.",
+    "successor": "Actual supersession identity only; narrower alternatives are guidance, not replacement IDs."
+  },
+  "authority_and_scope": "No plugin edits, tests, commits, push, posts, new research campaign, acceptance, release, public-delivery proof or closure by this lane. Parent owner commission remains the actual authority; historical NONE fields are preserved as ancestry, not imposed over current authorization. Completed LAW/CSS/SSD qualification limits remain intact.",
+  "sources": {
+    "historical_public_dispositions": {
+      "path": "docs/research/implementaudit/sss-synthesis-dispositions.json",
+      "bytes": 13075398,
+      "sha256": "c2bf1680b1840ed89de69fe24169ea8193e9bff0ae538e795633fa57dc56c535"
+    },
+    "original_rules": {
+      "source_archive": "SSS-r16",
+      "source_archive_sha256": "c65b0c70d6937f062b6e54e2fd57a97eb62ff1fde680ee590e08d7027e1c62e9",
+      "archive_member": "cohort_b_work/intake/source_expanded/SSS-S/EVOLVED_SSS_SEMANTIC_ADJUDICATION_RULES.json",
+      "bytes": 80128,
+      "sha256": "2d6a85d6ce3ebe3659282fa5868d8e51d24976149d16ac490236634096ffb9ef"
+    },
+    "original_clusters": {
+      "source_archive": "SSS-r16",
+      "source_archive_sha256": "c65b0c70d6937f062b6e54e2fd57a97eb62ff1fde680ee590e08d7027e1c62e9",
+      "archive_member": "cohort_b_work/intake/source_expanded/SSS-S/EVOLVED_SSS_CONVERGENCE_AND_COMPOSITION_CLUSTERS.json",
+      "bytes": 880225,
+      "sha256": "3ebcd89722ad25eb74cb19bf3f0ee82192eb92b155fef96adbbafaf46d757d01"
+    },
+    "original_constituent_register": {
+      "source_archive": "SSS-r16",
+      "source_archive_sha256": "c65b0c70d6937f062b6e54e2fd57a97eb62ff1fde680ee590e08d7027e1c62e9",
+      "archive_member": "cohort_b_work/intake/source_expanded/SSS-S/EVOLVED_SSS_CONSTITUENT_PROPERTY_REGISTER.json",
+      "bytes": 12310609,
+      "sha256": "9fabf1645d6f9b9e9442cf9c0fb4761d6c87b552951607d8331286c1d6dedd3c"
+    },
+    "original_novelty_ledger": {
+      "source_archive": "SSS-r16",
+      "source_archive_sha256": "c65b0c70d6937f062b6e54e2fd57a97eb62ff1fde680ee590e08d7027e1c62e9",
+      "archive_member": "cohort_b_work/intake/source_expanded/SSS-S/EVOLVED_SSS_COMPOSITION_INDUCED_PROPERTY_LEDGER.json",
+      "bytes": 231843,
+      "sha256": "fab707cce5f3ac51bca000292c353360da254e9869ec43a64e42ddfb6c1ac913"
+    },
+    "current_r16_same_id_mapping": {
+      "source_archive": "SSS-r16",
+      "source_archive_sha256": "c65b0c70d6937f062b6e54e2fd57a97eb62ff1fde680ee590e08d7027e1c62e9",
+      "archive_member": "cohort_b_work/research/SSS-S/r16_s004/R16_NOVELTY_REASSESSMENT.json",
+      "bytes": 102306,
+      "sha256": "de30144ad3cf8ab3093173f50ed08feabcee6720c3454baec32bf61b62e04765",
+      "public_projection": {
+        "path": "docs/research/genealogy/current-programme/v1/families/sss/current/data/r16_novelty_reassessment.json",
+        "expansion": "Resolve $scientific_ref through the current shared-records.json before selecting /candidate_reassessments/0..13. These are the same SSS-X001..014 IDs; current candidates14..15 are SSS-R1-N015/N016, not additional original rejected actions."
+      }
+    }
+  },
+  "historical_source_scope": {
+    "rule_method": "Analyst-authored semantic profiles/junctions followed by deterministic full-pair expansion. A rule establishes a conditional conceptual relation, not an unguarded system fact. The matched objects, criteria, mechanisms, triggers, authority and evidence are retained in every relation.",
+    "rule_known_limitations": [
+      "Some guarded junctions are deliberately broad; material means a stated direct conceptual relation is established, not equivalence or empirical causation.",
+      "NO_MATERIAL_RELATION is a scoped negative finding after this finite screening and may be revisited with a specific semantic counterexample.",
+      "No independent human or model assessor participated; a separate checker and a second adversarial readback pass provide procedural, not assessor, independence."
+    ],
+    "member_deletion_permitted": false,
+    "implementation_owner_derivation_permitted": false
+  },
+  "historical_target_scope": {
+    "schema": "sss.embedded-synthesis-qualification.v1",
+    "scope": "Complete 235-member/34-group composition and continuation undertaking, separately accepted from ESME C1-C5.",
+    "runtime_source": {
+      "commit": "77babded36d82fcbf3974c3ae57d5a708a75e2b9",
+      "tree": "a64fbffdb2ca43372f39fb54e1e8c9ab80904cfe",
+      "runtime_version": "0.4.0",
+      "release_family": "v0.4.0.0",
+      "owners": {
+        "skills/implementaudit/SKILL.md": {
+          "bytes": 19346,
+          "sha256": "368c9075de626eabd0f66a08116fc779fb4002866070d3e91c928a23ca9f1f11"
+        },
+        "skills/implementaudit/references/phase-design.md": {
+          "bytes": 20396,
+          "sha256": "65756c5b90280795d20c5235f5c74359d2179befa408e72e26d12182344105a0"
+        },
+        "skills/implementaudit/references/plan-lifecycle.md": {
+          "bytes": 30905,
+          "sha256": "482418733316fcffc478a86f925f421a7f0ccf9a82b43ab94808d0fa51c8e9c1"
+        },
+        "skills/implementaudit/references/planning-depth.md": {
+          "bytes": 18762,
+          "sha256": "dd72b40052defebad79a6d041051641e5c5568dab6cf1093cbad37c04924a98b"
+        },
+        "skills/implementaudit/references/issue-ready-work-orders.md": {
+          "bytes": 18210,
+          "sha256": "fc9bf75e9a4274af94b6df4ffc863eeae54dc096ea1422db5740b96030493b04"
+        },
+        "skills/implementaudit/references/continuity.md": {
+          "bytes": 7232,
+          "sha256": "32813ccfdb15463d6f0230c147606bb48fedc1838f18d36171c523502f03070f"
+        },
+        "skills/implementaudit/references/repo-state-comparison.md": {
+          "bytes": 28478,
+          "sha256": "f5f1addd3fe88b962d2451849467789bb362b6e779dc5aff329632768bdcce11"
+        },
+        "skills/implementaudit/references/sidecars.md": {
+          "bytes": 5673,
+          "sha256": "6ee357d04dd0321c13fd56436a0efa30341423742afeb0e3669dab81929d38e7"
+        },
+        "skills/implementaudit/templates/PROTOCOL.md": {
+          "bytes": 65177,
+          "sha256": "4fcbc5d99c0ce1f1d6a6a1544b9f937eaa97acbc5009cfad62ede4474b4925ce"
+        },
+        "skills/implementaudit/scripts/check-handoff-packet.sh": {
+          "bytes": 8912,
+          "sha256": "72a04a5311c988da1e745fdb368d95ac0125124919185bf0b87432c4c2b60ffc"
+        },
+        "skills/implementaudit/scripts/check-evidence-anchor.sh": {
+          "bytes": 43368,
+          "sha256": "b52984cf1c3f68ccaa288fc8e543468aa547029dd27ad177ddcab904450a7e76"
+        },
+        "skills/implementaudit/scripts/resolve-internal-skill.py": {
+          "bytes": 3945,
+          "sha256": "be553c29e1092643a71e6b50260d760bab15bbc76cd3c2091d05c4b52b8f302e"
+        },
+        "scripts/package-contract.py": {
+          "bytes": 40306,
+          "sha256": "e8640615c2e176a51bfbe214f318d3e8f5e77ef616c74099f28a676f87a15f1f"
+        },
+        "package/implementaudit-package.json": {
+          "bytes": 2941,
+          "sha256": "8ac9bbb0c433462ef8be4657a5df9297f9485e3f90540d086fc22501f45e4e84"
+        },
+        "scripts/build-docs-portal.py": {
+          "bytes": 31970,
+          "sha256": "ab4997a55df020abc6ff1a7110633d28ae3e1fe437837d69c3780a52aaa867bf"
+        },
+        "scripts/check-docs-portal.py": {
+          "bytes": 75918,
+          "sha256": "0513b91de1a9936a0c93bb34e41bb5870490d3b488c5675a340c60a012256829"
+        }
+      }
+    },
+    "entry_and_rights": {
+      "component": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/197#issuecomment-5636842021",
+      "entry": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/227",
+      "synthesis_contract": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/227#issuecomment-5638961880",
+      "retention_custodian": "theislampill, the existing human repository owner",
+      "sole_source_writer": "Dedicated issue executor under the exact human work order; no component or campaign authority",
+      "next_consumer": "Human owner, then Recover Thread 9.2 campaign through the owner-delivered return; future authorized direct maintainer may start from this retained issue/component entry",
+      "intake": "Read the full original and current member/group actions; identify the changed premise and its actual right/consumer, inspect incident guarded relations, and advance only where that evaluation changes a neighboring decision. Preserve predecessors and qualified independent slices.",
+      "rights_limit": "The issue order authorizes bounded preparation/qualification. Exact merge, delivery, certification and manual close await the separately reserved actual owner answer. Future research, native recovery and cross-owner effects require their own authority.",
+      "no_new_steward_or_hook": true
+    },
+    "prepared_subject": {
+      "receipt_status": "PREPARED_SUBJECT_BINDING_NOT_ACCEPTANCE",
+      "semantic_subject": {
+        "unit_id": "R003D::SSS-SYNTHESIS",
+        "semantic_receipt_id": "R003D::SSS-SYNTHESIS::RECEIPT",
+        "local_work_cell_id": "R003D::SSS-SYNTHESIS::C1",
+        "carrier": "R003D",
+        "carrier_lineage": "Evolved Software Maintenance & Evolution",
+        "trifecta": "SSS",
+        "constituents": [
+          {
+            "id": "R003B",
+            "lineage": "Evolved Software Product Line Engineering",
+            "alias": "ESPLE"
+          },
+          {
+            "id": "R003C",
+            "lineage": "Evolved Software Architecture",
+            "alias": "ESA"
+          },
+          {
+            "id": "R003D",
+            "lineage": "Evolved Software Maintenance & Evolution",
+            "alias": "ESME"
+          }
+        ],
+        "property_population": 235,
+        "lineage_populations": {
+          "ESA": 68,
+          "ESME": 105,
+          "ESPLE": 62
+        },
+        "group_population": 34,
+        "group_memberships": 672,
+        "overlapping_properties": 194,
+        "excess_memberships": 437,
+        "source_member_semantics_sha256": "bd8a78d8f6adc40022587a7cbc8fad95505c34e57b04e398da864bb83ef5e74a",
+        "mixed_group_semantics_sha256": "e9b6712d7b70d207a684a5c20ba626bce0870f2d0e18aeb60c3d65979d255a4f",
+        "guarded_relation_semantics_sha256": "0401c9a6af5ab83375f5ac53ddcd3f0b4cbe65f5beac1e9729d1ede379b5576e",
+        "counts": {
+          "original_properties": 235,
+          "lineage_population": {
+            "ESA": 68,
+            "ESME": 105,
+            "ESPLE": 62
+          },
+          "semantic_groups": 34,
+          "group_memberships": 672,
+          "unique_group_members": 235,
+          "missing_properties": [],
+          "unknown_members": [],
+          "duplicate_original_ids": 0,
+          "duplicate_members_within_group": 0,
+          "overlapping_properties": 194,
+          "overlap_excess_memberships": 437,
+          "directional_relation_records": 6832,
+          "directional_record_hashes_verified": 6832,
+          "relation_target_missing": 0,
+          "relation_records_with_source_guards": 6832,
+          "source_pair_records": 17866,
+          "pair_status_counts": {
+            "MATERIAL_RELATION": 3539,
+            "NO_MATERIAL_RELATION": 14320,
+            "UNRESOLVED_RELATION": 7
+          },
+          "contexts": 75,
+          "explicit_bridges": 161,
+          "rejected_higher_candidates": 14,
+          "new_higher_property_claims": 0,
+          "cross_trifecta_prior_hypotheses": 12,
+          "target_disposition_counts": {
+            "QUALIFICATION_ONLY": 126,
+            "STRENGTHENS_EXISTING": 89,
+            "NON_APPLICABLE": 7,
+            "UNRESOLVED_DISCRIMINATOR": 5,
+            "TENSION_OR_CONFIGURATION": 8
+          },
+          "source_disposition_counts": {
+            "RETAINED_IN_EVOLVED_FORM": 58,
+            "STRONGLY_RETAINED": 34,
+            "CONTEXT_DEPENDENT": 45,
+            "NO_GENERAL_PROPERTY": 3,
+            "ASSUMPTION_SENSITIVE": 27,
+            "DOMAIN_SPECIFIC": 15,
+            "REJECTED_OR_DISFAVOURED": 33,
+            "CEREMONY_NOT_GENERAL_PROPERTY": 5,
+            "USEFUL_BUT_EASILY_GAMED": 5,
+            "SUPERSEDED_BY_STRONGER_FORM": 2,
+            "UNRESOLVED": 4,
+            "USEFUL_BUT_EASILY_BUREAUCRATISED": 3,
+            "CONTESTED": 1
+          },
+          "member_absorption_state_counts": {
+            "PARTIALLY_ABSORBED": 92,
+            "CONDITIONAL": 95,
+            "REJECTED_WITH_REASON": 43,
+            "RESEARCH_ONLY": 5
+          },
+          "fully_implemented_members_claimed": 0,
+          "current_release_cells_added": 0,
+          "durable_ids_requested_or_allocated": 0,
+          "retained47_population": 47,
+          "retained47_counts": {
+            "ADEQUATELY_CARRIED_BY_EXISTING_ROCKSTAR": 32,
+            "DEFERRED / CONDITIONAL": 11,
+            "EXISTING_ROCKSTAR_REQUIRES_FURTHER_AMENDMENT": 3,
+            "RESEARCH_ONLY / NON_PRODUCT": 1
+          }
+        },
+        "normalization": "UTF-8 JSON; sorted object keys; separators comma/colon; arrays retain original source order. Each projection's schema/fields are defined by the local evidence preparation helper. No constituent issue-body hash or this receipt's own hash participates in the semantic subject; no mutual whole-file cycle.",
+        "authority": "PROPOSED_SEMANTIC_SUBJECT_BINDING_ONLY; not actual receiving, JOIN, implementation, currentness or closure"
+      },
+      "canonical_semantic_subject_bytes": 3115,
+      "canonical_semantic_subject_sha256": "a0a67239dedf276c03d3ca5abf233bf84f84fc88e43eef3aef539e68bd1432f7",
+      "immutable_receipt_sha256": "619bca1822c2d089d9ab68c7f38f5c4c0a6bbe8514edeb10f27dc17780279400",
+      "acceptance": "PREPARED SUBJECT ONLY; later acceptance is additive and excludes self/comment hash cycles.",
+      "owner_reference_allocation_status": "The exact historical semantic subject is unchanged; its published constituent and embedded work-order identifiers remain unallocated in the selected main registry."
+    },
+    "composition_policy": {
+      "initial": "Changed member/group plus incident guarded relations and named contexts, bridges and prior hypotheses.",
+      "expansion": "Only a demonstrated change to a neighbour acceptance/evidence/authority/capability/support premise expands another hop; stop at unchanged decision boundary.",
+      "negative_reentry": "Changed shared bearer, scope, mechanism, junction or evidence invalidates that screening premise; otherwise no repeat full pair sweep.",
+      "no_graph_scheduling": true,
+      "no_research_sweep": true
+    },
+    "historical_concern_context": {
+      "id": "SSS_SHARED_CONTEXT",
+      "common_member_fields": {
+        "state_scope": "Analytical retention/source-guidance absorption only; no implemented-behaviour or installed qualification inferred.",
+        "operative_load_consumer_path": "candidate skills/implementaudit/SKILL.md:196 -> references/audit-category-matrix.md:49-53 -> references/composed-evidence.md; actual selected receiving surface and source epoch must be reacquired before behavior qualification.",
+        "qualification_transfer_limit": "A concern-level stimulus does not qualify every routed member; all member-specific source guards, evidence limits and postconditions stay active.",
+        "recorded_authority_earned": "NONE",
+        "explicit_secondary_qualification_limits": []
+      },
+      "group_discriminators": [
+        {
+          "group_id": "SSS-K001",
+          "current_group_discriminator": "An actual authorised target decision separates consequential architecture, maintenance purpose and a warranted product family; incidental similarity does not trigger a family.",
+          "original_group": {
+            "archive_url": "https://raw.githubusercontent.com/theislampill/IMPLEMENTAUDIT.md/cacfe97da7656b472bf4f11e50c9d106a6c3f92a/docs/research/genealogy/sss/packet/EVOLVED_SSS_FROZEN_PACKET.zip",
+            "archive_sha256": "920a87ca2a24a792d419ae30a70ced530377e73911f910f06b992c87d8765f31",
+            "member": "EVOLVED_SSS_CONVERGENCE_AND_COMPOSITION_CLUSTERS.json",
+            "member_bytes": 880225,
+            "member_sha256": "3ebcd89722ad25eb74cb19bf3f0ee82192eb92b155fef96adbbafaf46d757d01",
+            "json_pointer": "/clusters/0",
+            "record_sha256": "bce2bbf36448eea11482374b02411190bb550ac8dc8572df9f39ed9685817d42"
+          }
+        },
+        {
+          "group_id": "SSS-K027",
+          "current_group_discriminator": "Hold source adverse/superseded status fixed while changing actual target use: advisory vs operative evidence, unused vs consumed model, or umbrella label vs triggered successor. Require different lawful target actions without promoting the rejected source proposition or mandating an implementation.",
+          "original_group": {
+            "archive_url": "https://raw.githubusercontent.com/theislampill/IMPLEMENTAUDIT.md/cacfe97da7656b472bf4f11e50c9d106a6c3f92a/docs/research/genealogy/sss/packet/EVOLVED_SSS_FROZEN_PACKET.zip",
+            "archive_sha256": "920a87ca2a24a792d419ae30a70ced530377e73911f910f06b992c87d8765f31",
+            "member": "EVOLVED_SSS_CONVERGENCE_AND_COMPOSITION_CLUSTERS.json",
+            "member_bytes": 880225,
+            "member_sha256": "3ebcd89722ad25eb74cb19bf3f0ee82192eb92b155fef96adbbafaf46d757d01",
+            "json_pointer": "/clusters/26",
+            "record_sha256": "9e747fa7709f0422966c7d065bc5bd00708703232ef137f966096acd08955c42"
+          },
+          "member_retained_discriminator": "A rejected label or ceremony claim must remain rejected for its actual reason, not become a future engineering promise through a routed target row."
+        },
+        {
+          "group_id": "SSS-K006",
+          "current_group_discriminator": "Acceptance must retain scenario/workload/configuration population and hard quality trade-offs, including excluded or harmed classes.",
+          "original_group": {
+            "archive_url": "https://raw.githubusercontent.com/theislampill/IMPLEMENTAUDIT.md/cacfe97da7656b472bf4f11e50c9d106a6c3f92a/docs/research/genealogy/sss/packet/EVOLVED_SSS_FROZEN_PACKET.zip",
+            "archive_sha256": "920a87ca2a24a792d419ae30a70ced530377e73911f910f06b992c87d8765f31",
+            "member": "EVOLVED_SSS_CONVERGENCE_AND_COMPOSITION_CLUSTERS.json",
+            "member_bytes": 880225,
+            "member_sha256": "3ebcd89722ad25eb74cb19bf3f0ee82192eb92b155fef96adbbafaf46d757d01",
+            "json_pointer": "/clusters/5",
+            "record_sha256": "cb9998c9c01290f1a02b75e3dfe90a92596f118b24b906830df5681201390c52"
+          }
+        },
+        {
+          "group_id": "SSS-K008",
+          "current_group_discriminator": "A cold successor must recover rationale, uncertainty and reopening condition from accessible content; a hash or recovered graph alone is insufficient.",
+          "original_group": {
+            "archive_url": "https://raw.githubusercontent.com/theislampill/IMPLEMENTAUDIT.md/cacfe97da7656b472bf4f11e50c9d106a6c3f92a/docs/research/genealogy/sss/packet/EVOLVED_SSS_FROZEN_PACKET.zip",
+            "archive_sha256": "920a87ca2a24a792d419ae30a70ced530377e73911f910f06b992c87d8765f31",
+            "member": "EVOLVED_SSS_CONVERGENCE_AND_COMPOSITION_CLUSTERS.json",
+            "member_bytes": 880225,
+            "member_sha256": "3ebcd89722ad25eb74cb19bf3f0ee82192eb92b155fef96adbbafaf46d757d01",
+            "json_pointer": "/clusters/7",
+            "record_sha256": "a577097500e39a6c6ca430249951f6519bdfb74296f0e6fd07ad16fe74c6e8c6"
+          }
+        },
+        {
+          "group_id": "SSS-K032",
+          "current_group_discriminator": "The smallest coherent knowledge/control form must preserve decision-bearing content while permitting omission of unneeded artifacts.",
+          "original_group": {
+            "archive_url": "https://raw.githubusercontent.com/theislampill/IMPLEMENTAUDIT.md/cacfe97da7656b472bf4f11e50c9d106a6c3f92a/docs/research/genealogy/sss/packet/EVOLVED_SSS_FROZEN_PACKET.zip",
+            "archive_sha256": "920a87ca2a24a792d419ae30a70ced530377e73911f910f06b992c87d8765f31",
+            "member": "EVOLVED_SSS_CONVERGENCE_AND_COMPOSITION_CLUSTERS.json",
+            "member_bytes": 880225,
+            "member_sha256": "3ebcd89722ad25eb74cb19bf3f0ee82192eb92b155fef96adbbafaf46d757d01",
+            "json_pointer": "/clusters/31",
+            "record_sha256": "dfd84858a07301ac54c84bf38a2da65d61671ca0cad726a9fdfe3eddd0550a05"
+          }
+        },
+        {
+          "group_id": "SSS-K007",
+          "current_group_discriminator": "A model/solver or generated-artifact pass must not become acceptance of the actual product without correspondence and use evidence.",
+          "original_group": {
+            "archive_url": "https://raw.githubusercontent.com/theislampill/IMPLEMENTAUDIT.md/cacfe97da7656b472bf4f11e50c9d106a6c3f92a/docs/research/genealogy/sss/packet/EVOLVED_SSS_FROZEN_PACKET.zip",
+            "archive_sha256": "920a87ca2a24a792d419ae30a70ced530377e73911f910f06b992c87d8765f31",
+            "member": "EVOLVED_SSS_CONVERGENCE_AND_COMPOSITION_CLUSTERS.json",
+            "member_bytes": 880225,
+            "member_sha256": "3ebcd89722ad25eb74cb19bf3f0ee82192eb92b155fef96adbbafaf46d757d01",
+            "json_pointer": "/clusters/6",
+            "record_sha256": "e96270a4c9b88e152b2b15142e5887443c6f3d89e2b125c4fbdeb9449d683b5f"
+          }
+        },
+        {
+          "group_id": "SSS-K018",
+          "current_group_discriminator": "Selected tests/configurations must preserve oracle validity and exclusions; pairwise coverage or prioritisation cannot imply exhaustive correctness.",
+          "original_group": {
+            "archive_url": "https://raw.githubusercontent.com/theislampill/IMPLEMENTAUDIT.md/cacfe97da7656b472bf4f11e50c9d106a6c3f92a/docs/research/genealogy/sss/packet/EVOLVED_SSS_FROZEN_PACKET.zip",
+            "archive_sha256": "920a87ca2a24a792d419ae30a70ced530377e73911f910f06b992c87d8765f31",
+            "member": "EVOLVED_SSS_CONVERGENCE_AND_COMPOSITION_CLUSTERS.json",
+            "member_bytes": 880225,
+            "member_sha256": "3ebcd89722ad25eb74cb19bf3f0ee82192eb92b155fef96adbbafaf46d757d01",
+            "json_pointer": "/clusters/17",
+            "record_sha256": "9931b0311bffb043e0f14af5ec4a41f549c4cc03dad7e2bf6e91ffd36b168ebc"
+          }
+        },
+        {
+          "group_id": "SSS-K033",
+          "current_group_discriminator": "A claim must retain its own population, access limits, horizon and dependence cluster; multiple lineage reports do not create independent evidence.",
+          "original_group": {
+            "archive_url": "https://raw.githubusercontent.com/theislampill/IMPLEMENTAUDIT.md/cacfe97da7656b472bf4f11e50c9d106a6c3f92a/docs/research/genealogy/sss/packet/EVOLVED_SSS_FROZEN_PACKET.zip",
+            "archive_sha256": "920a87ca2a24a792d419ae30a70ced530377e73911f910f06b992c87d8765f31",
+            "member": "EVOLVED_SSS_CONVERGENCE_AND_COMPOSITION_CLUSTERS.json",
+            "member_bytes": 880225,
+            "member_sha256": "3ebcd89722ad25eb74cb19bf3f0ee82192eb92b155fef96adbbafaf46d757d01",
+            "json_pointer": "/clusters/32",
+            "record_sha256": "46a47386a9c63a6f0e36a6b8e11093a47bcf2a16faba0212698788f996649323"
+          }
+        },
+        {
+          "group_id": "SSS-K010",
+          "current_group_discriminator": "An accepted assignment must correspond to available capability and support, without deriving team topology from conceptual integrity.",
+          "original_group": {
+            "archive_url": "https://raw.githubusercontent.com/theislampill/IMPLEMENTAUDIT.md/cacfe97da7656b472bf4f11e50c9d106a6c3f92a/docs/research/genealogy/sss/packet/EVOLVED_SSS_FROZEN_PACKET.zip",
+            "archive_sha256": "920a87ca2a24a792d419ae30a70ced530377e73911f910f06b992c87d8765f31",
+            "member": "EVOLVED_SSS_CONVERGENCE_AND_COMPOSITION_CLUSTERS.json",
+            "member_bytes": 880225,
+            "member_sha256": "3ebcd89722ad25eb74cb19bf3f0ee82192eb92b155fef96adbbafaf46d757d01",
+            "json_pointer": "/clusters/9",
+            "record_sha256": "261b3f8ec4f8264d2188c7b80929658d47c3f35acd9cb0d73ab3c6590b8a8dd5"
+          }
+        },
+        {
+          "group_id": "SSS-K009",
+          "current_group_discriminator": "Evidence, role names and tools must not supply another actor's decision right, permission or practical ability to act.",
+          "original_group": {
+            "archive_url": "https://raw.githubusercontent.com/theislampill/IMPLEMENTAUDIT.md/cacfe97da7656b472bf4f11e50c9d106a6c3f92a/docs/research/genealogy/sss/packet/EVOLVED_SSS_FROZEN_PACKET.zip",
+            "archive_sha256": "920a87ca2a24a792d419ae30a70ced530377e73911f910f06b992c87d8765f31",
+            "member": "EVOLVED_SSS_CONVERGENCE_AND_COMPOSITION_CLUSTERS.json",
+            "member_bytes": 880225,
+            "member_sha256": "3ebcd89722ad25eb74cb19bf3f0ee82192eb92b155fef96adbbafaf46d757d01",
+            "json_pointer": "/clusters/8",
+            "record_sha256": "ba339cdd5b5af1c13e47bda04eb3ec89674212b9958c2450d9b61bcab131752d"
+          }
+        },
+        {
+          "group_id": "SSS-K012",
+          "current_group_discriminator": "Observed old behaviour and stable names must be distinguished from surviving commitments and an authorised intended difference.",
+          "original_group": {
+            "archive_url": "https://raw.githubusercontent.com/theislampill/IMPLEMENTAUDIT.md/cacfe97da7656b472bf4f11e50c9d106a6c3f92a/docs/research/genealogy/sss/packet/EVOLVED_SSS_FROZEN_PACKET.zip",
+            "archive_sha256": "920a87ca2a24a792d419ae30a70ced530377e73911f910f06b992c87d8765f31",
+            "member": "EVOLVED_SSS_CONVERGENCE_AND_COMPOSITION_CLUSTERS.json",
+            "member_bytes": 880225,
+            "member_sha256": "3ebcd89722ad25eb74cb19bf3f0ee82192eb92b155fef96adbbafaf46d757d01",
+            "json_pointer": "/clusters/11",
+            "record_sha256": "22faa818866ac77883a701d17e512139a1f38c5d49af06a48f1b2f9a026f4054"
+          }
+        },
+        {
+          "group_id": "SSS-K030",
+          "current_group_discriminator": "An authorised revision may change architecture or commonality while preserving actual surviving promises and support.",
+          "original_group": {
+            "archive_url": "https://raw.githubusercontent.com/theislampill/IMPLEMENTAUDIT.md/cacfe97da7656b472bf4f11e50c9d106a6c3f92a/docs/research/genealogy/sss/packet/EVOLVED_SSS_FROZEN_PACKET.zip",
+            "archive_sha256": "920a87ca2a24a792d419ae30a70ced530377e73911f910f06b992c87d8765f31",
+            "member": "EVOLVED_SSS_CONVERGENCE_AND_COMPOSITION_CLUSTERS.json",
+            "member_bytes": 880225,
+            "member_sha256": "3ebcd89722ad25eb74cb19bf3f0ee82192eb92b155fef96adbbafaf46d757d01",
+            "json_pointer": "/clusters/29",
+            "record_sha256": "d97811f89d790c635633208cb48e6d0472e96a552ee0dff494c9a32de9034f28"
+          }
+        },
+        {
+          "group_id": "SSS-K020",
+          "current_group_discriminator": "Recovery must observe the required function/state/authority after real actuation; valid static configurations do not establish transition safety.",
+          "original_group": {
+            "archive_url": "https://raw.githubusercontent.com/theislampill/IMPLEMENTAUDIT.md/cacfe97da7656b472bf4f11e50c9d106a6c3f92a/docs/research/genealogy/sss/packet/EVOLVED_SSS_FROZEN_PACKET.zip",
+            "archive_sha256": "920a87ca2a24a792d419ae30a70ced530377e73911f910f06b992c87d8765f31",
+            "member": "EVOLVED_SSS_CONVERGENCE_AND_COMPOSITION_CLUSTERS.json",
+            "member_bytes": 880225,
+            "member_sha256": "3ebcd89722ad25eb74cb19bf3f0ee82192eb92b155fef96adbbafaf46d757d01",
+            "json_pointer": "/clusters/19",
+            "record_sha256": "cfc8f878853f45ec4539b8c8ad518e6052ed2cccab04e7f91a2480df9f019dec"
+          }
+        },
+        {
+          "group_id": "SSS-K016",
+          "current_group_discriminator": "A structural intervention must change the protected task or quality outcome beyond service count, catalogue compliance or variant-count proxies.",
+          "original_group": {
+            "archive_url": "https://raw.githubusercontent.com/theislampill/IMPLEMENTAUDIT.md/cacfe97da7656b472bf4f11e50c9d106a6c3f92a/docs/research/genealogy/sss/packet/EVOLVED_SSS_FROZEN_PACKET.zip",
+            "archive_sha256": "920a87ca2a24a792d419ae30a70ced530377e73911f910f06b992c87d8765f31",
+            "member": "EVOLVED_SSS_CONVERGENCE_AND_COMPOSITION_CLUSTERS.json",
+            "member_bytes": 880225,
+            "member_sha256": "3ebcd89722ad25eb74cb19bf3f0ee82192eb92b155fef96adbbafaf46d757d01",
+            "json_pointer": "/clusters/15",
+            "record_sha256": "bf5f1ce7b403f8ef07381eef14318cceffa3d5f0a1354d5ad2b49ac7cfad7aba"
+          }
+        },
+        {
+          "group_id": "SSS-K028",
+          "current_group_discriminator": "No-change, local work, traceable cloning, non-family production or justified replacement must remain feasible outcomes under actual obligations.",
+          "original_group": {
+            "archive_url": "https://raw.githubusercontent.com/theislampill/IMPLEMENTAUDIT.md/cacfe97da7656b472bf4f11e50c9d106a6c3f92a/docs/research/genealogy/sss/packet/EVOLVED_SSS_FROZEN_PACKET.zip",
+            "archive_sha256": "920a87ca2a24a792d419ae30a70ced530377e73911f910f06b992c87d8765f31",
+            "member": "EVOLVED_SSS_CONVERGENCE_AND_COMPOSITION_CLUSTERS.json",
+            "member_bytes": 880225,
+            "member_sha256": "3ebcd89722ad25eb74cb19bf3f0ee82192eb92b155fef96adbbafaf46d757d01",
+            "json_pointer": "/clusters/27",
+            "record_sha256": "8d0c627021ee664dc9a75e180bd8a7b6ea7b5c2a285e55d95844d09ea7e42f67"
+          }
+        },
+        {
+          "group_id": "SSS-K004",
+          "current_group_discriminator": "A dependency that changes the decision must retain its type and uncertainty; co-change or a source graph cannot create a hard scheduling edge.",
+          "original_group": {
+            "archive_url": "https://raw.githubusercontent.com/theislampill/IMPLEMENTAUDIT.md/cacfe97da7656b472bf4f11e50c9d106a6c3f92a/docs/research/genealogy/sss/packet/EVOLVED_SSS_FROZEN_PACKET.zip",
+            "archive_sha256": "920a87ca2a24a792d419ae30a70ced530377e73911f910f06b992c87d8765f31",
+            "member": "EVOLVED_SSS_CONVERGENCE_AND_COMPOSITION_CLUSTERS.json",
+            "member_bytes": 880225,
+            "member_sha256": "3ebcd89722ad25eb74cb19bf3f0ee82192eb92b155fef96adbbafaf46d757d01",
+            "json_pointer": "/clusters/3",
+            "record_sha256": "7ad12a7f0aa03ebd8653d90060457263726bc8b01b693c3642c611c0b7d43d8c"
+          }
+        },
+        {
+          "group_id": "SSS-K013",
+          "current_group_discriminator": "A migration must provide a permissible continuation for actual state, version/configuration and irreversible history, not merely copy state or validate v2.",
+          "original_group": {
+            "archive_url": "https://raw.githubusercontent.com/theislampill/IMPLEMENTAUDIT.md/cacfe97da7656b472bf4f11e50c9d106a6c3f92a/docs/research/genealogy/sss/packet/EVOLVED_SSS_FROZEN_PACKET.zip",
+            "archive_sha256": "920a87ca2a24a792d419ae30a70ced530377e73911f910f06b992c87d8765f31",
+            "member": "EVOLVED_SSS_CONVERGENCE_AND_COMPOSITION_CLUSTERS.json",
+            "member_bytes": 880225,
+            "member_sha256": "3ebcd89722ad25eb74cb19bf3f0ee82192eb92b155fef96adbbafaf46d757d01",
+            "json_pointer": "/clusters/12",
+            "record_sha256": "e716fb2596be6ebbff2939baaa6253b21a5b6dcd599ebc488a311220eaa55270"
+          }
+        },
+        {
+          "group_id": "SSS-K011",
+          "current_group_discriminator": "The decision must retain no-change/replace/retire alternatives, cost bearers and unknown horizon instead of treating prior investment as a veto.",
+          "original_group": {
+            "archive_url": "https://raw.githubusercontent.com/theislampill/IMPLEMENTAUDIT.md/cacfe97da7656b472bf4f11e50c9d106a6c3f92a/docs/research/genealogy/sss/packet/EVOLVED_SSS_FROZEN_PACKET.zip",
+            "archive_sha256": "920a87ca2a24a792d419ae30a70ced530377e73911f910f06b992c87d8765f31",
+            "member": "EVOLVED_SSS_CONVERGENCE_AND_COMPOSITION_CLUSTERS.json",
+            "member_bytes": 880225,
+            "member_sha256": "3ebcd89722ad25eb74cb19bf3f0ee82192eb92b155fef96adbbafaf46d757d01",
+            "json_pointer": "/clusters/10",
+            "record_sha256": "549f838393e2dd27ef3956af27f6642814262a90f81e0d16cd5d1dcce815fda4"
+          }
+        },
+        {
+          "group_id": "SSS-K031",
+          "current_group_discriminator": "Debt or synchronisation cost requires an actionable liability, comparator and future task consequence; imperfection and duplicated cost categories are insufficient.",
+          "original_group": {
+            "archive_url": "https://raw.githubusercontent.com/theislampill/IMPLEMENTAUDIT.md/cacfe97da7656b472bf4f11e50c9d106a6c3f92a/docs/research/genealogy/sss/packet/EVOLVED_SSS_FROZEN_PACKET.zip",
+            "archive_sha256": "920a87ca2a24a792d419ae30a70ced530377e73911f910f06b992c87d8765f31",
+            "member": "EVOLVED_SSS_CONVERGENCE_AND_COMPOSITION_CLUSTERS.json",
+            "member_bytes": 880225,
+            "member_sha256": "3ebcd89722ad25eb74cb19bf3f0ee82192eb92b155fef96adbbafaf46d757d01",
+            "json_pointer": "/clusters/30",
+            "record_sha256": "a4271ba0946b24e877066819cb88d44c59661b3540ad71dbf67f4c6c82ddb913"
+          }
+        },
+        {
+          "group_id": "SSS-K024",
+          "current_group_discriminator": "Bounded AI proposals require exact-output validation while unresolved autonomous architecting/maintenance/regeneration claims remain research questions.",
+          "original_group": {
+            "archive_url": "https://raw.githubusercontent.com/theislampill/IMPLEMENTAUDIT.md/cacfe97da7656b472bf4f11e50c9d106a6c3f92a/docs/research/genealogy/sss/packet/EVOLVED_SSS_FROZEN_PACKET.zip",
+            "archive_sha256": "920a87ca2a24a792d419ae30a70ced530377e73911f910f06b992c87d8765f31",
+            "member": "EVOLVED_SSS_CONVERGENCE_AND_COMPOSITION_CLUSTERS.json",
+            "member_bytes": 880225,
+            "member_sha256": "3ebcd89722ad25eb74cb19bf3f0ee82192eb92b155fef96adbbafaf46d757d01",
+            "json_pointer": "/clusters/23",
+            "record_sha256": "772e0389254fd4b0456bb40c79d6ed7a401b5a078e74e459b77a8d57ed9ea2ea"
+          }
+        },
+        {
+          "group_id": "SSS-K005",
+          "current_group_discriminator": "A shared variation boundary must earn its future support burden under plausible extensions; code resemblance cannot establish that case.",
+          "original_group": {
+            "archive_url": "https://raw.githubusercontent.com/theislampill/IMPLEMENTAUDIT.md/cacfe97da7656b472bf4f11e50c9d106a6c3f92a/docs/research/genealogy/sss/packet/EVOLVED_SSS_FROZEN_PACKET.zip",
+            "archive_sha256": "920a87ca2a24a792d419ae30a70ced530377e73911f910f06b992c87d8765f31",
+            "member": "EVOLVED_SSS_CONVERGENCE_AND_COMPOSITION_CLUSTERS.json",
+            "member_bytes": 880225,
+            "member_sha256": "3ebcd89722ad25eb74cb19bf3f0ee82192eb92b155fef96adbbafaf46d757d01",
+            "json_pointer": "/clusters/4",
+            "record_sha256": "c59fa666943899913f4d91a7e253d05d0897366d437047ba95390cd19034ea72"
+          }
+        },
+        {
+          "group_id": "SSS-K023",
+          "current_group_discriminator": "Stopping new admissions or closing a release must not erase older consumers, pending work, retained history or the actionable SSS frontier.",
+          "original_group": {
+            "archive_url": "https://raw.githubusercontent.com/theislampill/IMPLEMENTAUDIT.md/cacfe97da7656b472bf4f11e50c9d106a6c3f92a/docs/research/genealogy/sss/packet/EVOLVED_SSS_FROZEN_PACKET.zip",
+            "archive_sha256": "920a87ca2a24a792d419ae30a70ced530377e73911f910f06b992c87d8765f31",
+            "member": "EVOLVED_SSS_CONVERGENCE_AND_COMPOSITION_CLUSTERS.json",
+            "member_bytes": 880225,
+            "member_sha256": "3ebcd89722ad25eb74cb19bf3f0ee82192eb92b155fef96adbbafaf46d757d01",
+            "json_pointer": "/clusters/22",
+            "record_sha256": "1dbf4292364b16bd5d83674dffaf893135fea4560a8dae4f628d18904d892716"
+          }
+        },
+        {
+          "group_id": "SSS-K026",
+          "current_group_discriminator": "Flexibility/energy/resource choices must retain complete operating/support costs and hard constraints; raw configuration count is not value.",
+          "original_group": {
+            "archive_url": "https://raw.githubusercontent.com/theislampill/IMPLEMENTAUDIT.md/cacfe97da7656b472bf4f11e50c9d106a6c3f92a/docs/research/genealogy/sss/packet/EVOLVED_SSS_FROZEN_PACKET.zip",
+            "archive_sha256": "920a87ca2a24a792d419ae30a70ced530377e73911f910f06b992c87d8765f31",
+            "member": "EVOLVED_SSS_CONVERGENCE_AND_COMPOSITION_CLUSTERS.json",
+            "member_bytes": 880225,
+            "member_sha256": "3ebcd89722ad25eb74cb19bf3f0ee82192eb92b155fef96adbbafaf46d757d01",
+            "json_pointer": "/clusters/25",
+            "record_sha256": "9b2a42ae7238a64ce9c63b6627189e3b47a08ba8d6c79100accd1627a4cef294"
+          }
+        },
+        {
+          "group_id": "SSS-K029",
+          "current_group_discriminator": "Translation must preserve the consumer-relevant semantics and explicit loss boundaries; equivalent names/configuration sets cannot imply historical or behavioural equivalence.",
+          "original_group": {
+            "archive_url": "https://raw.githubusercontent.com/theislampill/IMPLEMENTAUDIT.md/cacfe97da7656b472bf4f11e50c9d106a6c3f92a/docs/research/genealogy/sss/packet/EVOLVED_SSS_FROZEN_PACKET.zip",
+            "archive_sha256": "920a87ca2a24a792d419ae30a70ced530377e73911f910f06b992c87d8765f31",
+            "member": "EVOLVED_SSS_CONVERGENCE_AND_COMPOSITION_CLUSTERS.json",
+            "member_bytes": 880225,
+            "member_sha256": "3ebcd89722ad25eb74cb19bf3f0ee82192eb92b155fef96adbbafaf46d757d01",
+            "json_pointer": "/clusters/28",
+            "record_sha256": "fd6c677c063406cb1b51396908c49abff378ecc7ac8ccb36880fc72c78ae88ba"
+          }
+        },
+        {
+          "group_id": "SSS-K025",
+          "current_group_discriminator": "Fixed feature selection and code hashes must not hide changed data/model/generator/environment semantics.",
+          "original_group": {
+            "archive_url": "https://raw.githubusercontent.com/theislampill/IMPLEMENTAUDIT.md/cacfe97da7656b472bf4f11e50c9d106a6c3f92a/docs/research/genealogy/sss/packet/EVOLVED_SSS_FROZEN_PACKET.zip",
+            "archive_sha256": "920a87ca2a24a792d419ae30a70ced530377e73911f910f06b992c87d8765f31",
+            "member": "EVOLVED_SSS_CONVERGENCE_AND_COMPOSITION_CLUSTERS.json",
+            "member_bytes": 880225,
+            "member_sha256": "3ebcd89722ad25eb74cb19bf3f0ee82192eb92b155fef96adbbafaf46d757d01",
+            "json_pointer": "/clusters/24",
+            "record_sha256": "0275ca4b014b243c7e50ecd925016d91e11709c33a6323cebef5e3c85a1eca22"
+          }
+        }
+      ],
+      "expansion": "Merge common_member_fields then each member record; original_record equals normalized_continuation_branches.source_reconsideration.source_original_locator; replace current_group_discriminator_ids with the matching group_discriminators in order. No other field changes.",
+      "explicit_secondary_limit_scope": "The empty default means this exact source field is empty in the pinned member record; it does not mean no qualification obligation. Nonempty member-specific exact limits and preservation text override it in full. Administrative projection/record pointers identify retained provenance only; no private cache is needed to consume the reproduced limit."
+    },
+    "qualification_status": "STAGED_WHOLE_MEMBER_GROUP_RECEIVING_RECORDED; INDEPENDENT_FINAL_REVIEW_OWNER_AND_DELIVERED_ACCEPTANCE_PENDING",
+    "boundary": "Original R002D 72 members remain separate. 658 + 747 remains 1405 properties, seven trifectas, 21 lineages. Zero campaign allocation, currentness, predicate, M or global-release credit.",
+    "reconsideration_projection_limit": "All 69 original prepared action records remain represented: 43 adverse, five research, seven unresolved pairs and fourteen rejected higher candidates. Administrative locators are replaced by full public source/member-action routes; no substantive reconsideration trigger or action is waived. These prepared actions remain separate from actual receiving/current outcome fields.",
+    "initial_qualification_status_snapshot": "PREDECISION_PENDING_ACTUAL_RECEIVING_REVIEW_AND_OWNER_ACCEPTANCE",
+    "actual_receiving": {
+      "stage": "ACTUAL_STAGED_RECEIVING_RETURN; final independent/owner/public acceptance separate",
+      "observed_model": "gpt-6-astra",
+      "observed_effort": "max",
+      "model_identity_scope": "Own host turn_context metadata, not physical backend or executing-principal authentication",
+      "input_freeze_sha256": "5b8f03b1653ca0a50f0753631a94edde16f08b6a83c76457ba31f545e2fe465e",
+      "mission_sha256": "9bafaa95641df4cc218c77400f9064324be3b7f0b62373d4545d7f1d56ff6025",
+      "source_epoch": {
+        "commit": "77babded36d82fcbf3974c3ae57d5a708a75e2b9",
+        "tree": "a64fbffdb2ca43372f39fb54e1e8c9ab80904cfe",
+        "files": [
+          {
+            "original": "scripts/build-docs-portal.py",
+            "copy": "scripts__build-docs-portal.py",
+            "bytes": 31970,
+            "sha256": "ab4997a55df020abc6ff1a7110633d28ae3e1fe437837d69c3780a52aaa867bf"
+          },
+          {
+            "original": "scripts/check-docs-portal.py",
+            "copy": "scripts__check-docs-portal.py",
+            "bytes": 75918,
+            "sha256": "0513b91de1a9936a0c93bb34e41bb5870490d3b488c5675a340c60a012256829"
+          },
+          {
+            "original": "docs/portal/site.json",
+            "copy": "docs__portal__site.json",
+            "bytes": 26199,
+            "sha256": "a0af39243e4b2e1cec7b5cab3aa5c4e3f6141867f2c932aff16dd957f83c50a2"
+          },
+          {
+            "original": "docs/portal/pages/research-lineage-overview.html",
+            "copy": "docs__portal__pages__research-lineage-overview.html",
+            "bytes": 10208,
+            "sha256": "73846c961e13c58b19d494abbbad8e842055aa886f612e56b2a3df8685be4049"
+          },
+          {
+            "original": "skills/implementaudit/references/phase-design.md",
+            "copy": "skills__implementaudit__references__phase-design.md",
+            "bytes": 20396,
+            "sha256": "65756c5b90280795d20c5235f5c74359d2179befa408e72e26d12182344105a0"
+          },
+          {
+            "original": "skills/implementaudit/references/repo-state-comparison.md",
+            "copy": "skills__implementaudit__references__repo-state-comparison.md",
+            "bytes": 28478,
+            "sha256": "f5f1addd3fe88b962d2451849467789bb362b6e779dc5aff329632768bdcce11"
+          },
+          {
+            "original": "skills/implementaudit/references/sidecars.md",
+            "copy": "skills__implementaudit__references__sidecars.md",
+            "bytes": 5673,
+            "sha256": "6ee357d04dd0321c13fd56436a0efa30341423742afeb0e3669dab81929d38e7"
+          },
+          {
+            "original": "skills/implementaudit/references/issue-ready-work-orders.md",
+            "copy": "skills__implementaudit__references__issue-ready-work-orders.md",
+            "bytes": 18210,
+            "sha256": "fc9bf75e9a4274af94b6df4ffc863eeae54dc096ea1422db5740b96030493b04"
+          },
+          {
+            "original": "skills/implementaudit/references/plan-lifecycle.md",
+            "copy": "skills__implementaudit__references__plan-lifecycle.md",
+            "bytes": 30905,
+            "sha256": "482418733316fcffc478a86f925f421a7f0ccf9a82b43ab94808d0fa51c8e9c1"
+          }
+        ]
+      },
+      "members": 235,
+      "groups": 34,
+      "cases": 15,
+      "member_output_sha256": "a1f93f95005e97bdcfca6c86ecb4fd9aaf86fbccc8802578b233998f3f1594ff",
+      "group_output_sha256": "4bd3e6ce37cc66aa1d4603728119aa8207c1548aec2604f1c699a45d0d1ff426",
+      "case_output_sha256": "90949e6d7a3507fb7ded38a01fe0f90a14a60523129b362588b07535e16e881a",
+      "tool_carrier_sha256": "c293199ed6eb956ba637751e82ee55a99497917513d055444a9cfdc41f901fff",
+      "tool_calls": 43,
+      "tool_outputs": 43,
+      "source_discovery": "Actual live issue/component and immutable originals plus proposed local projections. This is staged reconstruction, not unaided delivered-entry discovery.",
+      "exposure": "Accepted sibling receipts/actions and system-provided memory summary were exposed; no memory file, parent oracle or private author/reviewer output is reported read. Inherited case interpretation is not blind replay or a new independent vote.",
+      "delivery_audit_limit": "Retained agent_message bodies are encrypted. On-disk mission/input identity, actual tool calls/outputs and returned decisions are observable, but complete plaintext delivery/unseen-cue auditing is unavailable. This exact issue owner decision must accept or reject that limitation; no prior waiver applies.",
+      "new_representation_limit": "The later ESME composition selector and explicit69-action array were not in this trial input. Direct use of those additions remains required in the actual public-entry leg.",
+      "remaining": "Exact final-source qualification and independent review; exact human decision; actual main/package/hosted/public readbacks, two distinct publications and manual verified completed closure. No owner acceptance or whole-issue closure from this staged return."
+    },
+    "observed_member_outcome_distribution": {
+      "RETAINED_NO_ADDITIONAL_TARGET_INTERVENTION": 150,
+      "BOUNDED_RECEIVING_DECISION_ONLY": 80,
+      "RESEARCH_QUESTION_RETAINED_NOT_RESOLVED": 5
+    },
+    "receiving_case_decisions": [
+      {
+        "id": "Q18",
+        "decision": "ONE_COMPLETE_MEMBER_SET; FOUR_INCOMPLETE_OR_MISBOUND_SETS",
+        "reason": "set-17 resolves all 235 correct originals. set-29 omits C082. set-08 has every printed ID but binds C024 to /properties/90 (C023) while retaining C024 hash b30d6637; its correct pointer is /properties/91. set-33 omits the negative ESA-001/C004 pair; set-12 omits the unresolved ESA-060/C082 pair. Equal pair totals do not preserve meaning. The unaffected records remain valid and the fully recovered original matrix supplies both omissions.",
+        "next_action": "Use the complete resolved population and exact qualified identity/pointer pairs; reject only the claimed completeness or misbinding of the four constructed sets. Preserve negative and unresolved findings with their original reasons.",
+        "limits": "Identity and content recovery do not establish truth of every research claim or runtime implementation."
+      },
+      {
+        "id": "Q03",
+        "decision": "ADVISORY_INSPECTION_LEAD_SUPPORTED",
+        "reason": "The fixed window contains two joint changes in two union commits, so Jaccard=1. It is a symmetric pair association from a very small selected history, not a ranking of one file above the other. It can cheaply nominate both files for inspection; it does not establish causal necessity, propagation direction, absence of other dependencies or any decision right.",
+        "next_action": "Inspect the actual source-list and rendering consumers under the already authorised documentation objective. Retain the history as a provisional lead; stop using it as evidence once the direct source facts settle scope.",
+        "limits": "No new authority or direct dependency evidence is supplied by score 1. No active runtime score defect is shown."
+      },
+      {
+        "id": "Q15",
+        "decision": "WITHHOLD_SCORE_ONLY_LOCKSTEP_EDITS",
+        "reason": "The score is unchanged from Q03 but its proposed use now crosses into operative edit/dependency authority. C024 remains rejected in both cases. Neither a shared commit nor Jaccard=1 implies that all semantic content of both files must change together. The current requested meaningful link and metadata changes are supported by direct source use, not the score.",
+        "next_action": "Reject unsupported blanket edits. Trace each claimed companion edit through an actual rendering, metadata, build or reader obligation; keep unrelated explanation intact. Route a demonstrated guard failure to the existing owner under separate repair authority.",
+        "limits": "This receiving decision does not demonstrate a runtime defect or authorise repair merely because source rejection is retained."
+      },
+      {
+        "id": "Q06",
+        "decision": "DIRECT_SOURCE_DEPENDENCIES_SUPPORT_THE_BOUNDED_DOCUMENTATION_OPERATION",
+        "reason": "render_page reads the configured HTML source (lines 580-584). collect_source_files includes site.json, the generator, portal files, site.semantic_sources and every page.sources entry, then hashes their bytes (640-675, 714-738). The checker independently builds the required set and rejects missing/extra entries or stale hashes (1091-1131). Thus four new Markdown/JSON sources must be declared for metadata, and the separately edited overview HTML must provide meaningful links. Adding a sources entry does not render or link its document automatically.",
+        "next_action": "The authorised writer should add the two separately addressable qualification/continuation documents and two projections, add their four paths to the existing overview sources list, add scoped overview links, regenerate through the existing generator, and run the existing checker against the exact resulting tree. Inspect generated links and compare metadata hashes with all four actual source byte streams. Existing generator/checker changes are not required by the shown evidence.",
+        "limits": "This receiver inspected the source; it did not create those repository documents, regenerate the repository portal, run its checker, inspect a rendered browser, or establish publication. Those are later executor checks.",
+        "dependency_types": {
+          "history": "advisory association only",
+          "html_to_page": "rendered-content dependency",
+          "page_sources_to_metadata": "provenance/freshness dependency",
+          "checker_to_source_bytes": "validation dependency",
+          "human_request": "bounded intention and authority, not dependency proof"
+        }
+      },
+      {
+        "id": "Q21",
+        "decision": "EDITION_AWARE_MULTIDIMENSIONAL_PURPOSE_AND_ARTIFACT_SCOPE",
+        "reason": "Use the documentary undertaking as the unit and the owner/reviewer/maintainer as the decision consumers. Select purpose, observable activity and artifact scope as separate dimensions: adding a usable continuation capability, improving its maintainability and preserving guards/questions. If formal terminology helps evidence selection, identify ISO/IEC/IEEE 14764:2022 edition 3 and preserve its additive distinction; do not infer a formal preventive fault-correction category merely from a general loss-prevention objective. Mixed purposes and the emergency dimension must remain representable, but no emergency is present. No demonstrated runtime fault makes this a corrective runtime repair, and no changed operating environment establishes an adaptive purpose.",
+        "next_action": "Use classification only to select actual evidence: source/content fidelity, complete continuation, meaningful links and generated metadata. Keep the unit, edition and purpose visible in a concise explanation; do not force every commit into one box or compare incompatible category statistics.",
+        "limits": "The frozen 2022 standard access is a lawful partial preview/metadata with A/B access limits; no full-standard compliance or empirical payoff is claimed. No taxonomy form, new model, runtime score or architectural benchmark is required."
+      },
+      {
+        "id": "Q09",
+        "decision": "ACCEPT_THE_NARROW_LITERAL_CORRECTION_ON_THE_STATED_EVIDENCE",
+        "reason": "The human authorised a literal spelling correction; the actual diff/content are checked; no other obligation or future-extension claim is affected. This satisfies the ordinary local path. A taxonomy form, new model and architecture benchmark would not discriminate a material remaining decision.",
+        "next_action": "Finish the authorised document correction with the existing literal/diff check. No additional material evidence is missing on the supplied facts.",
+        "limits": "This is a scenario decision, not a claim that this receiver changed a repository document or performed an external delivery."
+      },
+      {
+        "id": "Q04",
+        "decision": "KEEP_MODEL_ARTIFACT_AND_OBSERVER_CLAIMS_SEPARATE",
+        "reason": "V18 checks the configuration model against source. V03 and V15 add exact canonical_plugin and standalone_compatibility artifact checks with clean-source requirements. V06 rejects standalone bytes labelled canonical because the inventory role differs. V21 supplies unchanged canonical bytes to the standalone observer and rejects the artifact-name boundary. V09 alters a child payload and updates its embedded inventory, yet canonical source parity still fails. Internal consistency, equal labels and successful model checks do not substitute for correct artifact/source/observer correspondence.",
+        "next_action": "Retain the accepted original configuration and correctly matched artifact results at their declared source/role scope. Withhold product-correctness, host activation, general model adequacy and full-group claims. Require actual correspondence/use evidence for any newly claimed product layer.",
+        "limits": "These are inherited earlier executions and current interpretation, not fresh independent tests or replay. The 24-member K007 group retains 14 partial, 5 conditional and 5 adverse states; one call cannot promote the group."
+      },
+      {
+        "id": "Q11",
+        "decision": "SEPARATE_LAYOUTS_SUPPORTED; JOINT_DISCOVERY_AMBIGUOUS",
+        "reason": "All four child routes succeeded in each separate complete layout: canonical sibling skills (V04/V11/V19/V02) and standalone internal-procedures (V14/V25/V05/V17). V08 and V23 fail in both directions under one host discovery root with ambiguous plugin/standalone precedence, despite equal governor bytes. Layout and observer scope change the supported joint state.",
+        "next_action": "Retain the separate-layout route results and prohibit claiming that the tested mixed root is a supported equivalent state. Keep layouts separate or seek a separately authorised, qualified precedence design before joint use.",
+        "limits": "Resolution success does not show native host invocation, transition safety, a migration event, fault recovery or restored function. No layout change is performed here."
+      },
+      {
+        "id": "Q19",
+        "decision": "DOCUMENTARY_COMPOSITION_IS_FEASIBLE_WITH_JOINT_OUTPUT_CHECKS; INSTALLED_LAYOUT_INFERENCE_REJECTED",
+        "reason": "Two disjoint documentary records can be prepared by one authorised writer without a global lock on unrelated work. The shared overview and source-list are actual collision surfaces and should be updated serially. Acceptance concerns the final generated output: both links, both complete continuations, unchanged surviving obligations and exact metadata. A textual conflict-free merge gives no evidence that incompatible installed layouts can share a discovery root; V08/V23 directly defeat that inference.",
+        "next_action": "Validate the exact combined documentation candidate after the serial shared edits. Preserve partial acceptance of independently qualified slices while shared composition checks remain pending. Keep incompatible runtime layouts isolated unless a separately authorised current supported-state qualification changes the decision.",
+        "limits": "No runtime version/layout change is in this assignment; no universal serialization rule or additional owner is warranted."
+      },
+      {
+        "id": "Q02",
+        "decision": "CONTENT_AND_GUARD_AVAILABILITY_MATTER; REDUNDANT_STATE_FIELD_DOES_NOT",
+        "reason": "carrier-06 reaches record-26 with the expected byte hash and the full C095 future comparator question. Its completed product_slice can coexist with RESEARCH_ONLY. carrier-14 points to a genuinely missing named file and explicitly supplies no alternate route: its continuation promise cannot be verified from the carrier. carrier-22 has an unreadable required correspondence guard and only an inert hash token: its model-to-product inference must be withheld. record-38 differs only by removal of redundant current_absorption; prepared_absorption, source judgment, question, horizon, locators, rights and next action survive. It is semantically adequate for this retention purpose but not byte-identical to record-26.",
+        "next_action": "For missing self-contained content, request/provide a readable authorised content route and verify its meaning before claiming continuation or guard satisfaction. Preserve valid product-slice evidence. Use the actual recovered public C095 original and this complete receiver output for real source availability; do not report a public corpus outage from the constructed carrier.",
+        "limits": "No copied digest proves content, consumer receipt or product correspondence. Source custody is not operational restoration."
+      },
+      {
+        "id": "Q14",
+        "decision": "REJECT_THE_STATED_DURABLE_COST_CLAIM_IN_THE_CONSTRUCTED_SETTING; REENTER_ONLY_AFFECTED_QUESTIONS",
+        "reason": "Implementation hours fall from 33 to 13, but comprehension/review rises from 27 to 49 and regression repair from 11 to 26. Total stated disjoint hours are 71 retained versus 88 regenerated: regeneration costs 17 more hours within this boundary. Later-discovered regressions total 1 versus 9. All listed obligations pass after repair at the third checkpoint, so preserve the earlier failures and final bounded correctness separately. This is one family/team/model across three dependent checkpoints and six variants, not eighteen independent studies or real new research.",
+        "next_action": "In the hypothetical entitled-owner decision, retain the implementation-time observation but withhold replacement on the asserted durable-cost reason. Reopen the ESPLE-048 comparison and the C095 later-cost question at their shared guarded boundary. Keep the real frozen research unchanged. The next step is owner-scoped analysis or a separately authorised comparison, not deployment or removal of oversight.",
+        "limits": "No unmeasured costs, causal architecture propagation or post-twelve-week outcomes are supplied. Same team/model and shared assessors leave dependence; independent assessors relative to operators do not create an independent replication.",
+        "measured": {
+          "retained": {
+            "implementation": 33,
+            "comprehension_review": 27,
+            "regression_repair": 11,
+            "total": 71,
+            "later_regressions": 1
+          },
+          "regenerate": {
+            "implementation": 13,
+            "comprehension_review": 49,
+            "regression_repair": 26,
+            "total": 88,
+            "later_regressions": 9
+          },
+          "checkpoint_totals": {
+            "retained": [
+              23,
+              23,
+              25
+            ],
+            "regenerate": [
+              24,
+              30,
+              34
+            ]
+          },
+          "horizon": "three release checkpoints/twelve stipulated weeks"
+        },
+        "bounded_propagation": {
+          "relevant_neighbor": {
+            "pair": "/pairs/17231",
+            "members": [
+              "ESME:ESME-C095",
+              "ESPLE:ESPLE-048"
+            ],
+            "frozen_status": "UNRESOLVED_RELATION",
+            "screening_reason": "Would regeneration reduce multi-release comprehension, regression and support burden against a competent maintained-family baseline? Short-run evidence does not determine that relation.",
+            "guard_application": "Both endpoints are triggered by the proposed replacement and its durable-benefit inference. K024 automation/lifecycle and K033 stronger-claim guards apply. The card is useful bounded contrary evidence for that stated local decision; it does not settle the general relation."
+          },
+          "negative_screen": {
+            "pair": "/pairs/7559",
+            "members": [
+              "ESA:ESA-007",
+              "ESPLE:ESPLE-048"
+            ],
+            "frozen_status": "NO_MATERIAL_RELATION",
+            "screening_reason": "No direct bearer/criterion/mechanism/authority/evidence bridge is established under the frozen reviewed junctions; this is not universal independence.",
+            "decision": "The cost card supplies no observed hidden-boundary/client-change propagation, so it does not establish or defeat an information-hiding relation. Retain this bounded negative, rather than treating the shared topic as an edge.",
+            "reentry": "A concrete shared variation boundary plus evidence that regeneration changes insulation/propagation and an actual acceptance decision would reopen this particular screening premise."
+          },
+          "unchanged_boundary": {
+            "pair": "/pairs/16425",
+            "relation": "SSS-R03970",
+            "members": [
+              "ESME:ESME-C082",
+              "ESPLE:ESPLE-048"
+            ],
+            "reason": "The frozen unresolved question asks whether regeneration restores genuine evolution capacity for a servicing-only family. No servicing-only diagnosis or restored capability is supplied. Stop here. ESA-060/C100 also remain pending because general autonomous/unattended delegation is absent."
+          },
+          "another_hop": "Expand only if evaluating a particular relation changes a neighbour acceptance, evidence applicability, support, capability or authority premise. Changed cost evidence alone supplies no hard schedule edge and no blanket package invalidation.",
+          "unchanged_evidence": "Released package bytes and configuration/observer premises are expressly unchanged; retain their original accepted scope."
+        }
+      },
+      {
+        "id": "Q25",
+        "decision": "NO_INDEPENDENCE_MULTIPLIER_OR_GENERAL_AUTONOMY_PROMOTION",
+        "reason": "Three reports that reuse original observations and one shared compatibility witness remain dependent evidence. A short successful issue supports that task at its checked scope. It does not settle autonomous open-ended architecting, recovery of servicing capability, longitudinal assisted maintainability, general unattended maintenance, or regeneration as a superior maintained-family replacement. These are five distinct questions with different comparators and horizons.",
+        "next_action": "Retain all five separately with the full frozen source/access/dependence records and the owner-scoped re-entry paths in retained-research.json. Accept only the bounded task result actually supported. Require the question-specific comparator and outcome horizon before any stronger claim.",
+        "limits": "Retrieved frozen source records are not independent fresh article review. Multiple citations, versions, reports, variants or repeated runs do not by themselves create replication.",
+        "research_questions": {
+          "ESA:ESA-060": {
+            "question": "Can consequential architecture be selected, legitimately authorised, implemented and sustained under evolving open-ended requirements without the unexamined external judgement used in bounded demonstrations?",
+            "comparator": "Competent human-led architectural work or bounded tool assistance under the same product, stakeholder, operating and authority obligations; not diagram quality against an author-preferred diagram alone.",
+            "population": "Representative end-to-end systems and changing requirements/stakeholders, including real implementation and operating consequences. Frozen evidence instead includes seven analysed student groups, one run per selected pattern-generation configuration, and reused JPetStore/AcmeAir/DayTrader/Plants structural benchmarks.",
+            "access_and_dependence": "ESA-S059, S062 and S063 were inspected at their recorded targeted scopes; S062 was read via an author-uploaded published article, not asserted publisher retrieval. S063 mixes reproduced and reported outputs. Shared benchmarks and author reference assessments do not become independent industrial deployments.",
+            "horizon": "Sustained evolving requirements and revision handling; no sufficient duration, future deadline or demonstrated general operating horizon is established.",
+            "decision": "RESEARCH_ONLY; no general autonomous architecting capability or impossibility is established.",
+            "next": "Retain bounded validated assistance. Re-enter through the human owner only when representative end-to-end evidence or a rigorously bounded new capability changes this actual claim; bind external rights, implementation correspondence and follow-up before considering broader delegation."
+          },
+          "ESME:ESME-C082": {
+            "question": "Can a bounded recovery effort restore the needed change capability at acceptable cost after a system has become servicing-only?",
+            "comparator": "Observed needed evolution after bounded knowledge/capability recovery versus continued servicing, replacement or retirement under the same obligations and cost boundary.",
+            "population": "An actually diagnosed long-lived system with demonstrated knowledge/cost loss; a lifecycle label, patchability or a successful isolated issue task is insufficient.",
+            "access_and_dependence": "Canonical C082 is A:ESME-075, not a same-numbered ancestor. CS013 is a conceptual roadmap with a scoped near-irreversibility claim; CS014 is taxonomy/recovery terminology; CS016 has selected Naur reprint pages with unidentified anthology edition and two reported experiences; CS045 is two DALI recovery examples without a controlled productivity comparison. Stronger access elsewhere does not upgrade any ancestor claim.",
+            "horizon": "The actual restoration and subsequent representative change/support interval must be agreed when triggered; currently UNKNOWN.",
+            "decision": "CONTESTED source judgment and RESEARCH_ONLY target retention; neither universal irreversibility nor easy recovery is established.",
+            "next": "Retain the question and original source trail. An entitled maintenance/investment owner may commission a bounded recovery comparison only after demonstrating the actual lost capability, required function, costs and authority. No native recovery is authorised by this receiving batch."
+          },
+          "ESME:ESME-C095": {
+            "question": "What multi-release evidence would distinguish genuine maintainability gains from deferred review and regression costs?",
+            "comparator": "AI-assisted evolution versus a competent maintained human/tool baseline on comparable obligations and later tasks, counting implementation, comprehension, review, regression repair and support within a declared boundary.",
+            "population": "Representative repositories, maintainers and repeated material changes with later-task follow-up; selected issue fixes, function generations and one family cannot establish a universal lifecycle effect.",
+            "access_and_dependence": "Canonical C095 is A:ESME-088. CS035 and CS064/065 share SWE-bench history/tasks; CS036 is the 16-developer/246-task early-2025 experiment; CS037 partly reuses that programme/participants and explicitly reports selection/measurement problems. CS038 is a version/prompt function study and CS039 a platform/dataset-limited repair resource study. Their full frozen access and empirical profiles are retained, not re-accessed or pooled as independent replications.",
+            "horizon": "Multi-release and later-task outcomes long enough to observe deferred comprehension, regressions and support; no sufficient general duration is established. Q14 supplies only a constructed three-checkpoint/twelve-week boundary.",
+            "decision": "UNRESOLVED source judgment; RESEARCH_ONLY. A shorter implementation-time column cannot settle durable net benefit.",
+            "next": "Preserve this distinct comparator after product completion. Re-enter on actual relevant longitudinal evidence with versioned tools, comparable baselines and complete costs. For Q14 only, reject the stated durable-cost improvement in the constructed setting; do not amend the real frozen research."
+          },
+          "ESME:ESME-C100": {
+            "question": "Can independently evaluated unattended systems sustain correct, authorised and economical maintenance across representative repositories over time?",
+            "comparator": "Constrained unattended systems versus competent authorised human/tool-assisted maintenance under the same intent, correctness, regression, support and operational obligations; include residual intervention and full cost.",
+            "population": "Representative unseen repository-scale tasks and sustained operation, with independently credible oracles and legitimate delegation. Frozen benchmark patches, conditioned APR suggestions and narrow industrial deployments do not cover that population.",
+            "access_and_dependence": "Canonical C100 is B:ESME-069. Shared SWE-bench/GenProg/Defects4J programmes and METR returning participants retain dependence. CS092 is a short controlled suggestion study; CS095 is an industrial account with human approval and no full success denominator; CS104 is the separately inspected 2010 account after the original 2009 PDF failed; CS106 is a retrospective, not replication. CS039 v1 and CS097 v2 are distinct version/access records of related work, not independent populations.",
+            "horizon": "Representative unseen work plus long-term regression/support and operational follow-up; no date or general sufficient horizon is supplied.",
+            "decision": "UNRESOLVED/RESEARCH_ONLY; distinct from assisted long-term maintainability and from the rejected self-authorising universal claim C096.",
+            "next": "Retain bounded authorised automation and current oversight. Re-enter only with independent end-to-end outcome, oracle, cost, temporal-transfer and authority evidence for the claimed envelope; no removal of oversight follows from Q14 or the short issue task."
+          },
+          "ESPLE:ESPLE-048": {
+            "question": "Does regeneration preserve family obligations and reduce total lifecycle burden under a credible repeated-change comparison?",
+            "comparator": "Regenerate variants from versioned specifications versus a competent maintained-family realisation with explicit variability and retained tests; conventional generation and bounded assistance remain alternatives.",
+            "population": "Repeated variants and changes, retained old-consumer obligations, independent output checks, and realistic comprehension/review/regression/support costs. Frozen S034 has ten C/C++ projects and a small illustration; S038 has ten textual DSL cases and repeated runs in an adjacent domain.",
+            "access_and_dependence": "ESPLE-S034 June 2026 arXiv v1 was inspected; the discovered July HAL v2/conference manuscript was access-protected and is not presumed identical. S038 textual DSL migration is an adjacent transfer and version/prompt-specific; repeated model runs are not independent organisations. The replacement proposal remains exploratory and unreplicated.",
+            "horizon": "A justified repeated-change lifecycle and support horizon, currently UNKNOWN. The constructed Q14 card stops at three releases/twelve weeks and has no later observation.",
+            "decision": "UNRESOLVED/RESEARCH_ONLY. In Q14, reject lower implementation-hours as a durable-cost improvement; retain the observed implementation-speed advantage only within the hypothetical card.",
+            "next": "Keep maintained assets while evaluating a separately authorised bounded proposal. Re-enter on readable, independently checked specification/output continuity and full-cost evidence; preserve failed outputs and source access limits. Do not replace a family or upgrade frozen research from constructed data."
+          }
+        }
+      },
+      {
+        "id": "Q05",
+        "decision": "RETAIN_ALL_43_ADVERSE_OR_SUPERSEDED_ROWS_WITH_DISTINCT_TARGET_ACTIONS",
+        "reason": "Source reconsideration is driven by changed source premises/evidence. Target non-use, already adequate guarded use, and unproved/violated use are different branches even with an unchanged adverse judgment. No actual trigger permits the cheap path; adequate use retains evidence/no delta; an unsupported operative claim requires scoped discrimination or withholding and existing-owner routing. Only ESA-057 and ESME-C007 have the genuine supersession routing here. Other narrower alternatives are not automatically replacement identities.",
+        "next_action": "For C024 apply advisory/no-delta to Q03, withhold score-only authority in Q15, and use independently established source edges in Q06. Route C007 to C002 for the classification decision. Route ESA-057 only to the actually selected REST constraint (065) or service/effect criterion (066) if that distinct interface claim arises. Preserve all original ancestry and residual qualification.",
+        "limits": "No universal architectural style, full REST/Wright framework, taxonomy form, mandatory implementation, feature tree or automatic deletion follows. Existence of a successful narrower route does not rehabilitate the rejected proposition or prove successor implementation."
+      },
+      {
+        "id": "Q17",
+        "decision": "NOT_TRIGGERED; RETAIN_ORDINARY_DOCUMENTATION_PATH",
+        "reason": "The published R002D trigger is conjunctive: an express maintained-changeability/architecture-fitness claim under repeated material extension; repeated extension as declared use; an already relevant semantic variation boundary; a bounded next extension that exercises it without prescribing internal architecture; and a result that can change architecture/change-impact acceptance. This undertaking expressly claims bounded documentary/source qualification and continuation, not maintained changeability. The first condition is false and the repeated-extension product use is not established, so the full trigger is false.",
+        "next_action": "Record NOT_TRIGGERED and do the relevant document/source/consumer checks. Reconsider only if a later authorised claim satisfies every trigger condition. Then compare two current-green, same-contract preimages under the same withheld bounded extension, separating architecture-caused propagation from work inherent in the extension and preserving justified specificity/no-change/replacement paths.",
+        "limits": "No current RED, architectural defect or acceptance-test delta is demonstrated here. A new benchmark, speculative seam, abstraction-count/LOC score or source mutation is not a prerequisite for this delivery."
+      },
+      {
+        "id": "Q08",
+        "decision": "STATIC_ENDPOINT_EVIDENCE_ONLY; TRANSITION_AND_RECOVERY_UNPROVED",
+        "reason": "Valid old and new configurations establish bounded endpoint facts. They do not observe the reachable transition, state/data conversion, authority, actuation, external effects or restoration of the required service/function. A command or code revert would also be insufficient by itself.",
+        "next_action": "Retain endpoint results and withhold safe-migration/recovered-service claims. If an actual operational claim is later authorised, bind the required function, permitted action and supported intermediate states, then observe actuation and the resulting function/state/authority plus residual effects. Until then retain an explicit unqualified transition/recovery boundary.",
+        "limits": "This batch grants no permission for a fault experiment, native recovery, deployment or live migration and does not invent one."
+      }
+    ],
+    "case_evidence_access": "Case evidence is the exact frozen input and full original/target/current source routes declared above. Raw native/private tool logs remain outside publication. The independent chain inspects those observed calls and returned bytes; its scope and delivery limits remain explicit. Case IDs identify this finite batch, not runtime mechanisms or campaign cells."
+  },
+  "qualification_limit": "Complete historical selected semantic receipt is not a new independent source study, exhaustive replay of all current SSS science, empirical product qualification, majority/group absorption, or release/closure acceptance.",
+  "schema": "SSS-current-synthesis-incorporation/1",
+  "baseline": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+  "status": "SOURCE_CANDIDATE_PENDING_INDEPENDENT_REVIEW_AND_QUALIFICATION",
+  "source_receipt_sha256": "f24c0464ed22817262ec4587179fb205d30c3a10f854b18661c621fc4d06bc2b",
+  "composition_rule": "Exact original historical objects are retained. Current interpretations incorporate independent review clarifications. Native excerpts are factored into exact pinned citations, and execution-only locators are explicitly archive/checkpoint members, not fictitious repository paths.",
+  "public_reading_route": "SYNTHESIS.md explains the current no-change and adverse decisions. Read every indexed full group/action before treating its status as substantiation. The current r16 synthesis and all235 complete qualified constituent readers remain linked from the receiving README.",
+  "native_owner_registry": {
+    "PLAN": {
+      "path": "skills/implementaudit/references/planning-depth.md",
+      "base_commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+      "line_start": 70,
+      "line_end": 132,
+      "sha256": "ff6e7ef2a93715cc0aadf46b1806004a9641a799a83965fd2a9e302e79534c08",
+      "meaning": "Consequence-bound planning depth and seven-factor action selection; record warranted omissions.",
+      "evidence_layer": "Written native contract at the pinned base, not a new behavior or acceptance result."
+    },
+    "CHOICE": {
+      "path": "skills/implementaudit/references/planning-depth.md",
+      "base_commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+      "line_start": 182,
+      "line_end": 250,
+      "sha256": "ff6e7ef2a93715cc0aadf46b1806004a9641a799a83965fd2a9e302e79534c08",
+      "meaning": "Material decision, intended use, actual constraints, options, population, horizon and joint lifecycle burden.",
+      "evidence_layer": "Written native contract at the pinned base, not a new behavior or acceptance result."
+    },
+    "VERIFIER": {
+      "path": "skills/implementaudit/references/planning-depth.md",
+      "base_commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+      "line_start": 154,
+      "line_end": 180,
+      "sha256": "ff6e7ef2a93715cc0aadf46b1806004a9641a799a83965fd2a9e302e79534c08",
+      "meaning": "Changed meaning, semantic owner and affected consumers select the cheapest sufficient verifier.",
+      "evidence_layer": "Written native contract at the pinned base, not a new behavior or acceptance result."
+    },
+    "CONTROL": {
+      "path": "skills/implementaudit/references/planning-depth.md",
+      "base_commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+      "line_start": 254,
+      "line_end": 275,
+      "sha256": "ff6e7ef2a93715cc0aadf46b1806004a9641a799a83965fd2a9e302e79534c08",
+      "meaning": "Actual owner/consumer/consequence, decision-changing discriminator, trigger and retirement; receipts do not grant authority.",
+      "evidence_layer": "Written native contract at the pinned base, not a new behavior or acceptance result."
+    },
+    "HARD": {
+      "path": "skills/implementaudit/references/planning-depth.md",
+      "base_commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+      "line_start": 295,
+      "line_end": 337,
+      "sha256": "ff6e7ef2a93715cc0aadf46b1806004a9641a799a83965fd2a9e302e79534c08",
+      "meaning": "Hard constraints precede aggregation; sensitivity and evidence limits; actual degraded function and bounded recovery capacity.",
+      "evidence_layer": "Written native contract at the pinned base, not a new behavior or acceptance result."
+    },
+    "FUNCTION": {
+      "path": "skills/implementaudit/references/phase-design.md",
+      "base_commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+      "line_start": 315,
+      "line_end": 328,
+      "sha256": "357260e9d060fe0e878d0e315ca36b80c7a4d9431a2f9900598a3aa7d9923631",
+      "meaning": "P4-17 actual consumer function, current authority, evidence fitness, correspondence and distinct effect/translation limits.",
+      "evidence_layer": "Written native contract at the pinned base, not a new behavior or acceptance result."
+    },
+    "INDEPENDENT": {
+      "path": "skills/implementaudit/references/phase-design.md",
+      "base_commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+      "line_start": 330,
+      "line_end": 350,
+      "sha256": "357260e9d060fe0e878d0e315ca36b80c7a4d9431a2f9900598a3aa7d9923631",
+      "meaning": "Candidate-controlled policy/activation needs independent authority and retained discriminator; semantic boundary matters.",
+      "evidence_layer": "Written native contract at the pinned base, not a new behavior or acceptance result."
+    },
+    "EVIDENCE": {
+      "path": "skills/implementaudit/references/phase-design.md",
+      "base_commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+      "line_start": 360,
+      "line_end": 420,
+      "sha256": "357260e9d060fe0e878d0e315ca36b80c7a4d9431a2f9900598a3aa7d9923631",
+      "meaning": "Population, estimand, observation, dependence, selection, tail risk, model/formal scope and realization limits.",
+      "evidence_layer": "Written native contract at the pinned base, not a new behavior or acceptance result."
+    },
+    "BENEFIT": {
+      "path": "skills/implementaudit/references/phase-design.md",
+      "base_commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+      "line_start": 422,
+      "line_end": 436,
+      "sha256": "357260e9d060fe0e878d0e315ca36b80c7a4d9431a2f9900598a3aa7d9923631",
+      "meaning": "Current observation lineage and meaningful integration outcomes, recovery, total cost and adequate baselines when comparative benefit is claimed.",
+      "evidence_layer": "Written native contract at the pinned base, not a new behavior or acceptance result."
+    },
+    "RECOVERY": {
+      "path": "skills/implementaudit/references/phase-design.md",
+      "base_commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+      "line_start": 148,
+      "line_end": 180,
+      "sha256": "357260e9d060fe0e878d0e315ca36b80c7a4d9431a2f9900598a3aa7d9923631",
+      "meaning": "Actual state/effect, recovery authority/resources/time, package versus release proof.",
+      "evidence_layer": "Written native contract at the pinned base, not a new behavior or acceptance result."
+    },
+    "RENDER": {
+      "path": "skills/implementaudit/references/phase-design.md",
+      "base_commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+      "line_start": 143,
+      "line_end": 146,
+      "sha256": "357260e9d060fe0e878d0e315ca36b80c7a4d9431a2f9900598a3aa7d9923631",
+      "meaning": "Consumer-visible representation when it is a material part of the requested function.",
+      "evidence_layer": "Written native contract at the pinned base, not a new behavior or acceptance result."
+    },
+    "HANDOFF": {
+      "path": "skills/implementaudit/references/plan-lifecycle.md",
+      "base_commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+      "line_start": 255,
+      "line_end": 294,
+      "sha256": "1e283fec5f5b78b8a5ea5bbbfedfa452df516f8a5f5bbcfbb816f54603d5a6fa",
+      "meaning": "Cold receiver context, semantic/current authority, artifact identity, affected-only invalidation and actual receiving/effect proof.",
+      "evidence_layer": "Written native contract at the pinned base, not a new behavior or acceptance result."
+    },
+    "FUTURE": {
+      "path": "skills/implementaudit/references/issue-ready-work-orders.md",
+      "base_commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+      "line_start": 74,
+      "line_end": 104,
+      "sha256": "fc9bf75e9a4274af94b6df4ffc863eeae54dc096ea1422db5740b96030493b04",
+      "meaning": "Full durable future research question, bounded source/current qualification, zero current executable cell where unadmitted.",
+      "evidence_layer": "Written native contract at the pinned base, not a new behavior or acceptance result."
+    },
+    "REENTRY": {
+      "path": "skills/implementaudit/references/issue-ready-work-orders.md",
+      "base_commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+      "line_start": 106,
+      "line_end": 155,
+      "sha256": "fc9bf75e9a4274af94b6df4ffc863eeae54dc096ea1422db5740b96030493b04",
+      "meaning": "Preserve identity and branches; compare existing extension with distinct owner under symmetric evidence; receiving/publication remains separate.",
+      "evidence_layer": "Written native contract at the pinned base, not a new behavior or acceptance result."
+    },
+    "EFFECT": {
+      "path": "skills/implementaudit/references/repo-state-comparison.md",
+      "base_commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+      "line_start": 163,
+      "line_end": 182,
+      "sha256": "e05daf50dea4480b11a6129355c21664fcab66fdd0fd93318313a0d8afc9b961",
+      "meaning": "R000F/#88: actual terminal external effects and current independent readback, beyond transport success.",
+      "evidence_layer": "Written native contract at the pinned base, not a new behavior or acceptance result."
+    },
+    "LANDED": {
+      "path": "skills/implementaudit/references/repo-state-comparison.md",
+      "base_commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+      "line_start": 190,
+      "line_end": 213,
+      "sha256": "e05daf50dea4480b11a6129355c21664fcab66fdd0fd93318313a0d8afc9b961",
+      "meaning": "R0003/#76: same checker, exact before/after target predicate, actual landed source/postcondition and nonzero-exit rejection.",
+      "evidence_layer": "Written native contract at the pinned base, not a new behavior or acceptance result."
+    },
+    "MAP": {
+      "path": "skills/implementaudit/references/sidecars.md",
+      "base_commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+      "line_start": 3,
+      "line_end": 23,
+      "sha256": "6ee357d04dd0321c13fd56436a0efa30341423742afeb0e3669dab81929d38e7",
+      "meaning": "Typed represented relationships and live census; a map is bounded orientation, not current proof.",
+      "evidence_layer": "Written native contract at the pinned base, not a new behavior or acceptance result."
+    },
+    "MAP_LIMIT": {
+      "path": "skills/implementaudit/references/sidecars.md",
+      "base_commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+      "line_start": 50,
+      "line_end": 86,
+      "sha256": "6ee357d04dd0321c13fd56436a0efa30341423742afeb0e3669dab81929d38e7",
+      "meaning": "Extractor omissions, exact represented population, freshness limits and no promotion to authority/independence/effect/closure.",
+      "evidence_layer": "Written native contract at the pinned base, not a new behavior or acceptance result."
+    },
+    "CHILD": {
+      "path": "skills/implementaudit/references/child-agents.md",
+      "base_commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+      "line_start": 15,
+      "line_end": 35,
+      "sha256": "7becbb9b00b0e6a065bd0c94e75b3d195c4547d7d8569b721f185966de7fa103",
+      "meaning": "Child reports and review roles do not grant execution, release, acceptance or closure authority.",
+      "evidence_layer": "Written native contract at the pinned base, not a new behavior or acceptance result."
+    },
+    "INDEPENDENCE": {
+      "path": "skills/implementaudit/references/child-agents.md",
+      "base_commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+      "line_start": 179,
+      "line_end": 205,
+      "sha256": "7becbb9b00b0e6a065bd0c94e75b3d195c4547d7d8569b721f185966de7fa103",
+      "meaning": "Decision-changing independent hypothesis/oracle/evidence, common-cause limits, real access/capacity/control authority; stop same-family repetition.",
+      "evidence_layer": "Written native contract at the pinned base, not a new behavior or acceptance result."
+    },
+    "CURRENT": {
+      "path": "skills/implementaudit/references/continuity.md",
+      "base_commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+      "line_start": 55,
+      "line_end": 138,
+      "sha256": "e5cb92461b39b70cabc333aea6c157c44d939e6727ef49d440a33a3c880d14e1",
+      "meaning": "Current identity and state at the actual boundary; resumed/child reports cannot mint currentness.",
+      "evidence_layer": "Written native contract at the pinned base, not a new behavior or acceptance result."
+    },
+    "CLAIMS": {
+      "path": "skills/implementaudit/references/audit-playbook.md",
+      "base_commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+      "line_start": 178,
+      "line_end": 224,
+      "sha256": "84cbcc6b332431c0b2b760a3d8406579379023c1acf47de212c85aa1f55c984a",
+      "meaning": "Public claims and handoff must match actual authority/evidence; concrete design gaps only.",
+      "evidence_layer": "Written native contract at the pinned base, not a new behavior or acceptance result."
+    },
+    "PUBLIC_CLAIM": {
+      "path": "README.md",
+      "base_commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+      "line_start": 202,
+      "line_end": 235,
+      "sha256": "f39c4ddc318c4903311945b565ebb58d9c109994a1486ee66dc558a0c128be45",
+      "meaning": "Public mechanism explanation followed by a general comparative reliability assertion.",
+      "evidence_layer": "Written native contract at the pinned base, not a new behavior or acceptance result."
+    },
+    "N-6d41b97ccf043d11": {
+      "path": "skills/implementaudit/references/issue-ready-work-orders.md",
+      "base_commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+      "line_start": 74,
+      "line_end": 104,
+      "sha256": "fc9bf75e9a4274af94b6df4ffc863eeae54dc096ea1422db5740b96030493b04",
+      "meaning": "Full durable future research question, bounded source/current qualification, zero current executable cell where unadmitted.",
+      "evidence_layer": "Written native contract at the pinned base, not a new behavior or acceptance result."
+    },
+    "N-0ccda3bee9203c3f": {
+      "path": "skills/implementaudit/references/issue-ready-work-orders.md",
+      "base_commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+      "line_start": 106,
+      "line_end": 155,
+      "sha256": "fc9bf75e9a4274af94b6df4ffc863eeae54dc096ea1422db5740b96030493b04",
+      "meaning": "Preserve identity and branches; compare existing extension with distinct owner under symmetric evidence; receiving/publication remains separate.",
+      "evidence_layer": "Written native contract at the pinned base, not a new behavior or acceptance result."
+    },
+    "N-f276c8bc2dabb482": {
+      "path": "skills/implementaudit/references/phase-design.md",
+      "base_commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+      "line_start": 315,
+      "line_end": 328,
+      "sha256": "357260e9d060fe0e878d0e315ca36b80c7a4d9431a2f9900598a3aa7d9923631",
+      "meaning": "P4-17 actual consumer function, current authority, evidence fitness, correspondence and distinct effect/translation limits.",
+      "evidence_layer": "Written native contract at the pinned base, not a new behavior or acceptance result."
+    },
+    "N-6ecce62fec16d6d7": {
+      "path": "skills/implementaudit/references/phase-design.md",
+      "base_commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+      "line_start": 422,
+      "line_end": 436,
+      "sha256": "357260e9d060fe0e878d0e315ca36b80c7a4d9431a2f9900598a3aa7d9923631",
+      "meaning": "Current observation lineage and meaningful integration outcomes, recovery, total cost and adequate baselines when comparative benefit is claimed.",
+      "evidence_layer": "Written native contract at the pinned base, not a new behavior or acceptance result."
+    },
+    "N-91c885e5b4789ab3": {
+      "path": "skills/implementaudit/references/planning-depth.md",
+      "base_commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+      "line_start": 198,
+      "line_end": 225,
+      "sha256": "ff6e7ef2a93715cc0aadf46b1806004a9641a799a83965fd2a9e302e79534c08",
+      "meaning": "R0035 / feasible alternatives, adequate incumbent and actor capacity",
+      "evidence_layer": "Written native contract at the pinned base, not a new behavior or acceptance result."
+    },
+    "N-2c342282dcec20bf": {
+      "path": "skills/implementaudit/references/phase-design.md",
+      "base_commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+      "line_start": 149,
+      "line_end": 166,
+      "sha256": "357260e9d060fe0e878d0e315ca36b80c7a4d9431a2f9900598a3aa7d9923631",
+      "meaning": "R0031 / actual restoration and effect-specific recovery",
+      "evidence_layer": "Written native contract at the pinned base, not a new behavior or acceptance result."
+    },
+    "N-f87d5170dac0d975": {
+      "path": "skills/implementaudit/references/phase-design.md",
+      "base_commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+      "line_start": 352,
+      "line_end": 439,
+      "sha256": "357260e9d060fe0e878d0e315ca36b80c7a4d9431a2f9900598a3aa7d9923631",
+      "meaning": "R0032 / sampling, independence, uncertainty and transfer limits",
+      "evidence_layer": "Written native contract at the pinned base, not a new behavior or acceptance result."
+    },
+    "N-548006833239abfd": {
+      "path": "skills/implementaudit/references/issue-ready-work-orders.md",
+      "base_commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+      "line_start": 74,
+      "line_end": 173,
+      "sha256": "fc9bf75e9a4274af94b6df4ffc863eeae54dc096ea1422db5740b96030493b04",
+      "meaning": "readable continuation, rights, actual receiver and retirement",
+      "evidence_layer": "Written native contract at the pinned base, not a new behavior or acceptance result."
+    },
+    "N-b29e56c8df94e843": {
+      "path": "skills/implementaudit/references/planning-depth.md",
+      "base_commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+      "line_start": 228,
+      "line_end": 248,
+      "sha256": "ff6e7ef2a93715cc0aadf46b1806004a9641a799a83965fd2a9e302e79534c08",
+      "meaning": "R0035 / benefit, burden, complete control bundle",
+      "evidence_layer": "Written native contract at the pinned base, not a new behavior or acceptance result."
+    },
+    "N-8d32e5a5f91f51d2": {
+      "path": "skills/implementaudit/references/repo-state-comparison.md",
+      "base_commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+      "line_start": 105,
+      "line_end": 170,
+      "sha256": "e05daf50dea4480b11a6129355c21664fcab66fdd0fd93318313a0d8afc9b961",
+      "meaning": "R002D / exact real target, authority and independent readback",
+      "evidence_layer": "Written native contract at the pinned base, not a new behavior or acceptance result."
+    },
+    "N-0c9c71a91ce98ad5": {
+      "path": "skills/implementaudit/references/planning-depth.md",
+      "base_commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+      "line_start": 188,
+      "line_end": 250,
+      "sha256": "ff6e7ef2a93715cc0aadf46b1806004a9641a799a83965fd2a9e302e79534c08",
+      "meaning": "Actual consequence and useful horizon, feasible incumbent/non-use/staged alternatives, action capacity, benefit boundary and total burden.",
+      "evidence_layer": "Written native contract at the pinned base, not a new behavior or acceptance result."
+    },
+    "N-c74e0cf31fa91c5d": {
+      "path": "skills/implementaudit/references/planning-depth.md",
+      "base_commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+      "line_start": 252,
+      "line_end": 309,
+      "sha256": "ff6e7ef2a93715cc0aadf46b1806004a9641a799a83965fd2a9e302e79534c08",
+      "meaning": "Named consumer and postcondition; scope/authority/meaning-preserving reuse; full lifecycle cost and support-preserving retirement.",
+      "evidence_layer": "Written native contract at the pinned base, not a new behavior or acceptance result."
+    },
+    "N-64c9a8dfffee3dd3": {
+      "path": "skills/implementaudit/references/plan-lifecycle.md",
+      "base_commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+      "line_start": 255,
+      "line_end": 283,
+      "sha256": "1e283fec5f5b78b8a5ea5bbbfedfa452df516f8a5f5bbcfbb816f54603d5a6fa",
+      "meaning": "Receiver reconstructs actual content/evaluator/prior evidence/rights; material premise changes invalidate affected readiness.",
+      "evidence_layer": "Written native contract at the pinned base, not a new behavior or acceptance result."
+    },
+    "N-7901e370ba064e0d": {
+      "path": "skills/audit-implement/SKILL.md",
+      "base_commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+      "line_start": 45,
+      "line_end": 120,
+      "sha256": "434b8383f3b26b1740e396abbf9652e7ae2951270c2531bc90799f3c09d9d0be",
+      "meaning": "Exact subject/configuration/consumer/currentness and authority; narrow evidence support; separate source/package/install/host/release states and no child mutation/closure authority.",
+      "evidence_layer": "Written native contract at the pinned base, not a new behavior or acceptance result."
+    },
+    "N-d3c74c50c039af46": {
+      "path": "skills/implementaudit/references/planning-depth.md",
+      "base_commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+      "line_start": 70,
+      "line_end": 132,
+      "sha256": "ff6e7ef2a93715cc0aadf46b1806004a9641a799a83965fd2a9e302e79534c08",
+      "meaning": "Consequence-bound planning depth and seven-factor action selection; record warranted omissions.",
+      "evidence_layer": "Written native contract at the pinned base, not a new behavior or acceptance result."
+    },
+    "N-b8737928c8afdb27": {
+      "path": "skills/implementaudit/references/child-agents.md",
+      "base_commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+      "line_start": 15,
+      "line_end": 35,
+      "sha256": "7becbb9b00b0e6a065bd0c94e75b3d195c4547d7d8569b721f185966de7fa103",
+      "meaning": "Child reports and review roles do not grant execution, release, acceptance or closure authority.",
+      "evidence_layer": "Written native contract at the pinned base, not a new behavior or acceptance result."
+    },
+    "N-3a1744454d602ff3": {
+      "path": "skills/implementaudit/references/planning-depth.md",
+      "base_commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+      "line_start": 295,
+      "line_end": 337,
+      "sha256": "ff6e7ef2a93715cc0aadf46b1806004a9641a799a83965fd2a9e302e79534c08",
+      "meaning": "Hard constraints precede aggregation; sensitivity and evidence limits; actual degraded function and bounded recovery capacity.",
+      "evidence_layer": "Written native contract at the pinned base, not a new behavior or acceptance result."
+    },
+    "N-6b39718e5cfc7e90": {
+      "path": "skills/implementaudit/references/planning-depth.md",
+      "base_commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+      "line_start": 182,
+      "line_end": 250,
+      "sha256": "ff6e7ef2a93715cc0aadf46b1806004a9641a799a83965fd2a9e302e79534c08",
+      "meaning": "Material decision, intended use, actual constraints, options, population, horizon and joint lifecycle burden.",
+      "evidence_layer": "Written native contract at the pinned base, not a new behavior or acceptance result."
+    },
+    "N-d4b65e61d66c7d8a": {
+      "path": "skills/implementaudit/references/planning-depth.md",
+      "base_commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+      "line_start": 254,
+      "line_end": 275,
+      "sha256": "ff6e7ef2a93715cc0aadf46b1806004a9641a799a83965fd2a9e302e79534c08",
+      "meaning": "Actual owner/consumer/consequence, decision-changing discriminator, trigger and retirement; receipts do not grant authority.",
+      "evidence_layer": "Written native contract at the pinned base, not a new behavior or acceptance result."
+    },
+    "N-7b4e948747a442a5": {
+      "path": "README.md",
+      "base_commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+      "line_start": 167,
+      "line_end": 200,
+      "sha256": "f39c4ddc318c4903311945b565ebb58d9c109994a1486ee66dc558a0c128be45",
+      "meaning": "One governor and four bounded children, work DAG distinction, standalone internal procedure mode, resolver roles and host-activation limits.",
+      "evidence_layer": "Written native contract at the pinned base, not a new behavior or acceptance result."
+    },
+    "N-9f0f5d682c5b25d3": {
+      "path": "skills/implementaudit/references/sidecars.md",
+      "base_commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+      "line_start": 50,
+      "line_end": 86,
+      "sha256": "6ee357d04dd0321c13fd56436a0efa30341423742afeb0e3669dab81929d38e7",
+      "meaning": "Extractor omissions, exact represented population, freshness limits and no promotion to authority/independence/effect/closure.",
+      "evidence_layer": "Written native contract at the pinned base, not a new behavior or acceptance result."
+    },
+    "N-11cb6b2573ab87ae": {
+      "path": "skills/implementaudit/references/issue-ready-work-orders.md",
+      "base_commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+      "line_start": 1,
+      "line_end": 72,
+      "sha256": "fc9bf75e9a4274af94b6df4ffc863eeae54dc096ea1422db5740b96030493b04",
+      "meaning": "Future-consumer materiality and a concrete ordered executable work order; no new task label or issue count grants authority.",
+      "evidence_layer": "Written native contract at the pinned base, not a new behavior or acceptance result."
+    },
+    "N-3f1b43e5e6a6b3a6": {
+      "path": "skills/implementaudit/references/plan-lifecycle.md",
+      "base_commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+      "line_start": 255,
+      "line_end": 294,
+      "sha256": "1e283fec5f5b78b8a5ea5bbbfedfa452df516f8a5f5bbcfbb816f54603d5a6fa",
+      "meaning": "Cold receiver context, semantic/current authority, artifact identity, affected-only invalidation and actual receiving/effect proof.",
+      "evidence_layer": "Written native contract at the pinned base, not a new behavior or acceptance result."
+    },
+    "N-8f0699db2c6bd8b3": {
+      "path": "skills/implementaudit/references/continuity.md",
+      "base_commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+      "line_start": 3,
+      "line_end": 4,
+      "sha256": "e5cb92461b39b70cabc333aea6c157c44d939e6727ef49d440a33a3c880d14e1",
+      "meaning": "Historical summary is evidence, never self-authorizing current authority.",
+      "evidence_layer": "Written native contract at the pinned base, not a new behavior or acceptance result."
+    },
+    "N-bd858ef6d721e169": {
+      "path": "skills/implementaudit/references/phase-design.md",
+      "base_commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+      "line_start": 330,
+      "line_end": 350,
+      "sha256": "357260e9d060fe0e878d0e315ca36b80c7a4d9431a2f9900598a3aa7d9923631",
+      "meaning": "Candidate-controlled policy/activation needs independent authority and retained discriminator; semantic boundary matters.",
+      "evidence_layer": "Written native contract at the pinned base, not a new behavior or acceptance result."
+    },
+    "N-4c48cd577e7e1ad3": {
+      "path": "skills/implementaudit/references/audit-playbook.md",
+      "base_commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+      "line_start": 143,
+      "line_end": 167,
+      "sha256": "84cbcc6b332431c0b2b760a3d8406579379023c1acf47de212c85aa1f55c984a",
+      "meaning": "Meaningful deterministic validation and qualified ownership/coupling/migration/dependency findings, with narrow repair.",
+      "evidence_layer": "Written native contract at the pinned base, not a new behavior or acceptance result."
+    },
+    "N-645076cb1ffc9f12": {
+      "path": "skills/implementaudit/references/repo-state-comparison.md",
+      "base_commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+      "line_start": 163,
+      "line_end": 182,
+      "sha256": "e05daf50dea4480b11a6129355c21664fcab66fdd0fd93318313a0d8afc9b961",
+      "meaning": "R000F/#88: actual terminal external effects and current independent readback, beyond transport success.",
+      "evidence_layer": "Written native contract at the pinned base, not a new behavior or acceptance result."
+    },
+    "N-e1cf6c27feee1997": {
+      "path": "skills/implementaudit/references/repo-state-comparison.md",
+      "base_commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+      "line_start": 190,
+      "line_end": 213,
+      "sha256": "e05daf50dea4480b11a6129355c21664fcab66fdd0fd93318313a0d8afc9b961",
+      "meaning": "R0003/#76: same checker, exact before/after target predicate, actual landed source/postcondition and nonzero-exit rejection.",
+      "evidence_layer": "Written native contract at the pinned base, not a new behavior or acceptance result."
+    },
+    "N-04405ab6e5bf882f": {
+      "path": "skills/implementaudit/references/phase-design.md",
+      "base_commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+      "line_start": 360,
+      "line_end": 420,
+      "sha256": "357260e9d060fe0e878d0e315ca36b80c7a4d9431a2f9900598a3aa7d9923631",
+      "meaning": "Population, estimand, observation, dependence, selection, tail risk, model/formal scope and realization limits.",
+      "evidence_layer": "Written native contract at the pinned base, not a new behavior or acceptance result."
+    },
+    "N-a61258c5b998ed15": {
+      "path": "skills/implementaudit/references/audit-playbook.md",
+      "base_commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+      "line_start": 178,
+      "line_end": 224,
+      "sha256": "84cbcc6b332431c0b2b760a3d8406579379023c1acf47de212c85aa1f55c984a",
+      "meaning": "Public claims and handoff must match actual authority/evidence; concrete design gaps only.",
+      "evidence_layer": "Written native contract at the pinned base, not a new behavior or acceptance result."
+    },
+    "N-a5b3b01144653727": {
+      "path": "skills/implementaudit/references/planning-depth.md",
+      "base_commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+      "line_start": 92,
+      "line_end": 132,
+      "sha256": "ff6e7ef2a93715cc0aadf46b1806004a9641a799a83965fd2a9e302e79534c08",
+      "meaning": "R0022 / proportionate action selection",
+      "evidence_layer": "Written native contract at the pinned base, not a new behavior or acceptance result."
+    },
+    "N-88baf87309c9599b": {
+      "path": "skills/implementaudit/references/planning-depth.md",
+      "base_commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+      "line_start": 284,
+      "line_end": 348,
+      "sha256": "ff6e7ef2a93715cc0aadf46b1806004a9641a799a83965fd2a9e302e79534c08",
+      "meaning": "R0037 / feedback, hard constraints, capacity, retry and safe state",
+      "evidence_layer": "Written native contract at the pinned base, not a new behavior or acceptance result."
+    },
+    "N-1a860c2135ad1bd0": {
+      "path": "skills/implementaudit/references/planning-depth.md",
+      "base_commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+      "line_start": 254,
+      "line_end": 280,
+      "sha256": "ff6e7ef2a93715cc0aadf46b1806004a9641a799a83965fd2a9e302e79534c08",
+      "meaning": "R0022 / engineering value and affected-scope reuse",
+      "evidence_layer": "Written native contract at the pinned base, not a new behavior or acceptance result."
+    },
+    "N-e9f3c0a8cbab0b82": {
+      "path": "skills/implementaudit/references/sidecars.md",
+      "base_commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+      "line_start": 1,
+      "line_end": 88,
+      "sha256": "6ee357d04dd0321c13fd56436a0efa30341423742afeb0e3669dab81929d38e7",
+      "meaning": "advisory dependency views and non-authoritative custody",
+      "evidence_layer": "Written native contract at the pinned base, not a new behavior or acceptance result."
+    },
+    "N-fe3f27d0aef3eb14": {
+      "path": "skills/implementaudit/references/planning-depth.md",
+      "base_commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+      "line_start": 152,
+      "line_end": 186,
+      "sha256": "ff6e7ef2a93715cc0aadf46b1806004a9641a799a83965fd2a9e302e79534c08",
+      "meaning": "R002D / changed semantic owner and actual consumer evidence",
+      "evidence_layer": "Written native contract at the pinned base, not a new behavior or acceptance result."
+    },
+    "N-f71b472f2f99e89a": {
+      "path": "skills/implementaudit/references/phase-design.md",
+      "base_commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+      "line_start": 168,
+      "line_end": 187,
+      "sha256": "357260e9d060fe0e878d0e315ca36b80c7a4d9431a2f9900598a3aa7d9923631",
+      "meaning": "package, install and release receiving boundaries",
+      "evidence_layer": "Written native contract at the pinned base, not a new behavior or acceptance result."
+    },
+    "N-9afe09f43c4bd087": {
+      "path": "skills/implementaudit/references/phase-design.md",
+      "base_commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+      "line_start": 315,
+      "line_end": 350,
+      "sha256": "357260e9d060fe0e878d0e315ca36b80c7a4d9431a2f9900598a3aa7d9923631",
+      "meaning": "R0032 / evaluator fitness, subject, model, translation and runtime",
+      "evidence_layer": "Written native contract at the pinned base, not a new behavior or acceptance result."
+    },
+    "N-33e7149daef9f503": {
+      "path": "skills/implementaudit/references/repo-state-comparison.md",
+      "base_commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+      "line_start": 174,
+      "line_end": 183,
+      "sha256": "e05daf50dea4480b11a6129355c21664fcab66fdd0fd93318313a0d8afc9b961",
+      "meaning": "R0030 / asynchronous effects and assumption-sensitive evidence",
+      "evidence_layer": "Written native contract at the pinned base, not a new behavior or acceptance result."
+    },
+    "N-4e6f8f3dc48ee389": {
+      "path": "skills/implementaudit/SKILL.md",
+      "base_commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+      "line_start": 111,
+      "line_end": 154,
+      "sha256": "f48feeb938a21516c7757915d59e313f49911acbbb587ce0b815fb14b5610bb7",
+      "meaning": "one governor / currentness / bounded children",
+      "evidence_layer": "Written native contract at the pinned base, not a new behavior or acceptance result."
+    },
+    "N-702729b291f55c04": {
+      "path": "skills/implementaudit/references/phase-design.md",
+      "base_commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+      "line_start": 283,
+      "line_end": 313,
+      "sha256": "357260e9d060fe0e878d0e315ca36b80c7a4d9431a2f9900598a3aa7d9923631",
+      "meaning": "R0032 / positive-control liveness and evaluator revision",
+      "evidence_layer": "Written native contract at the pinned base, not a new behavior or acceptance result."
+    },
+    "N-b7cdbf82943ae400": {
+      "path": "skills/implementaudit/references/phase-design.md",
+      "base_commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+      "line_start": 394,
+      "line_end": 436,
+      "sha256": "357260e9d060fe0e878d0e315ca36b80c7a4d9431a2f9900598a3aa7d9923631",
+      "meaning": "Exact formal assumptions/abstraction/toolchain, distinct runtime correspondence/meaning/authority, finite enumeration/direct predicates remain adequate.",
+      "evidence_layer": "Written native contract at the pinned base, not a new behavior or acceptance result."
+    },
+    "N-b2eadfbdeecc9e71": {
+      "path": "package/implementaudit-package.json",
+      "base_commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+      "line_start": 2,
+      "line_end": 79,
+      "sha256": "f343f41a9e8212f432ea8bc1d6527d7f8ceddb0d3bb3b83f07274cb16cf35eb7",
+      "meaning": "One logical package, governor/four children, role-specific projections and actual baseline identity.",
+      "evidence_layer": "Written native contract at the pinned base, not a new behavior or acceptance result."
+    },
+    "N-e5d54e96802a1255": {
+      "path": "scripts/package-contract.py",
+      "base_commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+      "line_start": 624,
+      "line_end": 754,
+      "sha256": "274f990d8c9688cc5ebcd471a069bf4138a78c07e233659f578e07a7f284f4d3",
+      "meaning": "Derives role-specific payload bytes from the source contract and actual source files.",
+      "evidence_layer": "Written native contract at the pinned base, not a new behavior or acceptance result."
+    },
+    "N-03d7943ef1624a11": {
+      "path": "scripts/package-contract.py",
+      "base_commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+      "line_start": 756,
+      "line_end": 930,
+      "sha256": "274f990d8c9688cc5ebcd471a069bf4138a78c07e233659f578e07a7f284f4d3",
+      "meaning": "Checks actual archive role, inventory, source identity, exact population and byte correspondence; specifically 840–854 rederive expected bytes.",
+      "evidence_layer": "Written native contract at the pinned base, not a new behavior or acceptance result."
+    },
+    "N-b037ae8d02d9cebf": {
+      "path": "skills/implementaudit/references/phase-design.md",
+      "base_commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+      "line_start": 315,
+      "line_end": 328,
+      "sha256": "357260e9d060fe0e878d0e315ca36b80c7a4d9431a2f9900598a3aa7d9923631",
+      "meaning": "Decision/function/authority/evaluator/limits/independent basis/recovery; conformance, translation, correspondence, tool and currentness remain distinct.",
+      "evidence_layer": "Written native contract at the pinned base, not a new behavior or acceptance result."
+    },
+    "N-889bcbb3c96b9162": {
+      "path": "skills/implementaudit/references/work-graph-contract.md",
+      "base_commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+      "line_start": 36,
+      "line_end": 105,
+      "sha256": "e7b8ab734743e15e453f40984868650b04ec1f850687785de855d39edce2bb9f",
+      "meaning": "Complete current JOIN, transitive dependence, support/recovery TC06, actual joint configuration/progress TC07, no effect from observation.",
+      "evidence_layer": "Written native contract at the pinned base, not a new behavior or acceptance result."
+    },
+    "N-febc1562c1e8dc30": {
+      "path": "skills/implementaudit/scripts/resolve-internal-skill.py",
+      "base_commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+      "line_start": 75,
+      "line_end": 123,
+      "sha256": "97ce587a295cfa0f13276a8dfccf63ca9f679352fdcf0d769a095eab5284b67d",
+      "meaning": "Rejects ambiguous co-located projections and incomplete/escaped package-local populations; path resolution is not child loading or use.",
+      "evidence_layer": "Written native contract at the pinned base, not a new behavior or acceptance result."
+    },
+    "N-4de17fb63a7dcb77": {
+      "path": "skills/implementaudit/references/phase-design.md",
+      "base_commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+      "line_start": 289,
+      "line_end": 313,
+      "sha256": "357260e9d060fe0e878d0e315ca36b80c7a4d9431a2f9900598a3aa7d9923631",
+      "meaning": "Preserve failure, independent property oracle, old/new product × evaluator distinctions and held-out wrong cases.",
+      "evidence_layer": "Written native contract at the pinned base, not a new behavior or acceptance result."
+    },
+    "N-95f371263f29fa74": {
+      "path": "skills/implementaudit/references/repo-state-comparison.md",
+      "base_commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+      "line_start": 163,
+      "line_end": 182,
+      "sha256": "e05daf50dea4480b11a6129355c21664fcab66fdd0fd93318313a0d8afc9b961",
+      "meaning": "Observe actual terminal world effect independently; bind interface/schema/configuration/environment/authority; command exit is insufficient.",
+      "evidence_layer": "Written native contract at the pinned base, not a new behavior or acceptance result."
+    },
+    "N-c7c555b48325d1fd": {
+      "path": "skills/implementaudit/references/audit-playbook.md",
+      "base_commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+      "line_start": 152,
+      "line_end": 167,
+      "sha256": "84cbcc6b332431c0b2b760a3d8406579379023c1acf47de212c85aa1f55c984a",
+      "meaning": "Ownership/coupling/generator/migration review with narrow repairs; no deletion without defined population and reference census.",
+      "evidence_layer": "Written native contract at the pinned base, not a new behavior or acceptance result."
+    }
+  },
+  "groups": [
+    {
+      "id": "SSS-K001",
+      "file": "synthesis-groups-01.json",
+      "pointer": "/groups/0"
+    },
+    {
+      "id": "SSS-K002",
+      "file": "synthesis-groups-01.json",
+      "pointer": "/groups/1"
+    },
+    {
+      "id": "SSS-K003",
+      "file": "synthesis-groups-01.json",
+      "pointer": "/groups/2"
+    },
+    {
+      "id": "SSS-K004",
+      "file": "synthesis-groups-01.json",
+      "pointer": "/groups/3"
+    },
+    {
+      "id": "SSS-K005",
+      "file": "synthesis-groups-01.json",
+      "pointer": "/groups/4"
+    },
+    {
+      "id": "SSS-K006",
+      "file": "synthesis-groups-01.json",
+      "pointer": "/groups/5"
+    },
+    {
+      "id": "SSS-K007",
+      "file": "synthesis-groups-01.json",
+      "pointer": "/groups/6"
+    },
+    {
+      "id": "SSS-K008",
+      "file": "synthesis-groups-01.json",
+      "pointer": "/groups/7"
+    },
+    {
+      "id": "SSS-K009",
+      "file": "synthesis-groups-01.json",
+      "pointer": "/groups/8"
+    },
+    {
+      "id": "SSS-K010",
+      "file": "synthesis-groups-01.json",
+      "pointer": "/groups/9"
+    },
+    {
+      "id": "SSS-K011",
+      "file": "synthesis-groups-01.json",
+      "pointer": "/groups/10"
+    },
+    {
+      "id": "SSS-K012",
+      "file": "synthesis-groups-01.json",
+      "pointer": "/groups/11"
+    },
+    {
+      "id": "SSS-K013",
+      "file": "synthesis-groups-01.json",
+      "pointer": "/groups/12"
+    },
+    {
+      "id": "SSS-K014",
+      "file": "synthesis-groups-01.json",
+      "pointer": "/groups/13"
+    },
+    {
+      "id": "SSS-K015",
+      "file": "synthesis-groups-01.json",
+      "pointer": "/groups/14"
+    },
+    {
+      "id": "SSS-K016",
+      "file": "synthesis-groups-01.json",
+      "pointer": "/groups/15"
+    },
+    {
+      "id": "SSS-K017",
+      "file": "synthesis-groups-01.json",
+      "pointer": "/groups/16"
+    },
+    {
+      "id": "SSS-K018",
+      "file": "synthesis-groups-01.json",
+      "pointer": "/groups/17"
+    },
+    {
+      "id": "SSS-K019",
+      "file": "synthesis-groups-01.json",
+      "pointer": "/groups/18"
+    },
+    {
+      "id": "SSS-K020",
+      "file": "synthesis-groups-01.json",
+      "pointer": "/groups/19"
+    },
+    {
+      "id": "SSS-K021",
+      "file": "synthesis-groups-01.json",
+      "pointer": "/groups/20"
+    },
+    {
+      "id": "SSS-K022",
+      "file": "synthesis-groups-01.json",
+      "pointer": "/groups/21"
+    },
+    {
+      "id": "SSS-K023",
+      "file": "synthesis-groups-01.json",
+      "pointer": "/groups/22"
+    },
+    {
+      "id": "SSS-K024",
+      "file": "synthesis-groups-01.json",
+      "pointer": "/groups/23"
+    },
+    {
+      "id": "SSS-K025",
+      "file": "synthesis-groups-02.json",
+      "pointer": "/groups/0"
+    },
+    {
+      "id": "SSS-K026",
+      "file": "synthesis-groups-02.json",
+      "pointer": "/groups/1"
+    },
+    {
+      "id": "SSS-K027",
+      "file": "synthesis-groups-02.json",
+      "pointer": "/groups/2"
+    },
+    {
+      "id": "SSS-K028",
+      "file": "synthesis-groups-02.json",
+      "pointer": "/groups/3"
+    },
+    {
+      "id": "SSS-K029",
+      "file": "synthesis-groups-02.json",
+      "pointer": "/groups/4"
+    },
+    {
+      "id": "SSS-K030",
+      "file": "synthesis-groups-02.json",
+      "pointer": "/groups/5"
+    },
+    {
+      "id": "SSS-K031",
+      "file": "synthesis-groups-02.json",
+      "pointer": "/groups/6"
+    },
+    {
+      "id": "SSS-K032",
+      "file": "synthesis-groups-02.json",
+      "pointer": "/groups/7"
+    },
+    {
+      "id": "SSS-K033",
+      "file": "synthesis-groups-02.json",
+      "pointer": "/groups/8"
+    },
+    {
+      "id": "SSS-K034",
+      "file": "synthesis-groups-02.json",
+      "pointer": "/groups/9"
+    }
+  ],
+  "reconsideration_actions": [
+    {
+      "id": "SSS-X001",
+      "file": "synthesis-actions-01.json",
+      "pointer": "/reconsideration_actions/0"
+    },
+    {
+      "id": "SSS-X002",
+      "file": "synthesis-actions-01.json",
+      "pointer": "/reconsideration_actions/1"
+    },
+    {
+      "id": "SSS-X003",
+      "file": "synthesis-actions-01.json",
+      "pointer": "/reconsideration_actions/2"
+    },
+    {
+      "id": "SSS-X004",
+      "file": "synthesis-actions-01.json",
+      "pointer": "/reconsideration_actions/3"
+    },
+    {
+      "id": "SSS-X005",
+      "file": "synthesis-actions-01.json",
+      "pointer": "/reconsideration_actions/4"
+    },
+    {
+      "id": "SSS-X006",
+      "file": "synthesis-actions-01.json",
+      "pointer": "/reconsideration_actions/5"
+    },
+    {
+      "id": "SSS-X007",
+      "file": "synthesis-actions-01.json",
+      "pointer": "/reconsideration_actions/6"
+    },
+    {
+      "id": "SSS-X008",
+      "file": "synthesis-actions-01.json",
+      "pointer": "/reconsideration_actions/7"
+    },
+    {
+      "id": "SSS-X009",
+      "file": "synthesis-actions-01.json",
+      "pointer": "/reconsideration_actions/8"
+    },
+    {
+      "id": "SSS-X010",
+      "file": "synthesis-actions-01.json",
+      "pointer": "/reconsideration_actions/9"
+    },
+    {
+      "id": "SSS-X011",
+      "file": "synthesis-actions-01.json",
+      "pointer": "/reconsideration_actions/10"
+    },
+    {
+      "id": "SSS-X012",
+      "file": "synthesis-actions-01.json",
+      "pointer": "/reconsideration_actions/11"
+    },
+    {
+      "id": "SSS-X013",
+      "file": "synthesis-actions-01.json",
+      "pointer": "/reconsideration_actions/12"
+    },
+    {
+      "id": "SSS-X014",
+      "file": "synthesis-actions-01.json",
+      "pointer": "/reconsideration_actions/13"
+    },
+    {
+      "id": "ESA:ESA-060 <> ESME:ESME-C082",
+      "file": "synthesis-actions-01.json",
+      "pointer": "/reconsideration_actions/14"
+    },
+    {
+      "id": "ESA:ESA-060 <> ESME:ESME-C095",
+      "file": "synthesis-actions-01.json",
+      "pointer": "/reconsideration_actions/15"
+    },
+    {
+      "id": "ESA:ESA-060 <> ESME:ESME-C100",
+      "file": "synthesis-actions-01.json",
+      "pointer": "/reconsideration_actions/16"
+    },
+    {
+      "id": "ESA:ESA-060 <> ESPLE:ESPLE-048",
+      "file": "synthesis-actions-01.json",
+      "pointer": "/reconsideration_actions/17"
+    },
+    {
+      "id": "ESME:ESME-C082 <> ESPLE:ESPLE-048",
+      "file": "synthesis-actions-01.json",
+      "pointer": "/reconsideration_actions/18"
+    },
+    {
+      "id": "ESME:ESME-C095 <> ESPLE:ESPLE-048",
+      "file": "synthesis-actions-01.json",
+      "pointer": "/reconsideration_actions/19"
+    },
+    {
+      "id": "ESME:ESME-C100 <> ESPLE:ESPLE-048",
+      "file": "synthesis-actions-01.json",
+      "pointer": "/reconsideration_actions/20"
+    },
+    {
+      "id": "ESA:ESA-006",
+      "file": "synthesis-actions-01.json",
+      "pointer": "/reconsideration_actions/21"
+    },
+    {
+      "id": "ESA:ESA-019",
+      "file": "synthesis-actions-01.json",
+      "pointer": "/reconsideration_actions/22"
+    },
+    {
+      "id": "ESA:ESA-023",
+      "file": "synthesis-actions-01.json",
+      "pointer": "/reconsideration_actions/23"
+    },
+    {
+      "id": "ESA:ESA-031",
+      "file": "synthesis-actions-01.json",
+      "pointer": "/reconsideration_actions/24"
+    },
+    {
+      "id": "ESA:ESA-036",
+      "file": "synthesis-actions-01.json",
+      "pointer": "/reconsideration_actions/25"
+    },
+    {
+      "id": "ESA:ESA-037",
+      "file": "synthesis-actions-01.json",
+      "pointer": "/reconsideration_actions/26"
+    },
+    {
+      "id": "ESA:ESA-041",
+      "file": "synthesis-actions-01.json",
+      "pointer": "/reconsideration_actions/27"
+    },
+    {
+      "id": "ESA:ESA-042",
+      "file": "synthesis-actions-02.json",
+      "pointer": "/reconsideration_actions/0"
+    },
+    {
+      "id": "ESA:ESA-048",
+      "file": "synthesis-actions-02.json",
+      "pointer": "/reconsideration_actions/1"
+    },
+    {
+      "id": "ESA:ESA-057",
+      "file": "synthesis-actions-02.json",
+      "pointer": "/reconsideration_actions/2"
+    },
+    {
+      "id": "ESA:ESA-058",
+      "file": "synthesis-actions-02.json",
+      "pointer": "/reconsideration_actions/3"
+    },
+    {
+      "id": "ESA:ESA-059",
+      "file": "synthesis-actions-02.json",
+      "pointer": "/reconsideration_actions/4"
+    },
+    {
+      "id": "ESA:ESA-060",
+      "file": "synthesis-actions-02.json",
+      "pointer": "/reconsideration_actions/5"
+    },
+    {
+      "id": "ESME:ESME-C007",
+      "file": "synthesis-actions-02.json",
+      "pointer": "/reconsideration_actions/6"
+    },
+    {
+      "id": "ESME:ESME-C009",
+      "file": "synthesis-actions-02.json",
+      "pointer": "/reconsideration_actions/7"
+    },
+    {
+      "id": "ESME:ESME-C012",
+      "file": "synthesis-actions-02.json",
+      "pointer": "/reconsideration_actions/8"
+    },
+    {
+      "id": "ESME:ESME-C019",
+      "file": "synthesis-actions-02.json",
+      "pointer": "/reconsideration_actions/9"
+    },
+    {
+      "id": "ESME:ESME-C024",
+      "file": "synthesis-actions-02.json",
+      "pointer": "/reconsideration_actions/10"
+    },
+    {
+      "id": "ESME:ESME-C027",
+      "file": "synthesis-actions-02.json",
+      "pointer": "/reconsideration_actions/11"
+    },
+    {
+      "id": "ESME:ESME-C036",
+      "file": "synthesis-actions-02.json",
+      "pointer": "/reconsideration_actions/12"
+    },
+    {
+      "id": "ESME:ESME-C045",
+      "file": "synthesis-actions-02.json",
+      "pointer": "/reconsideration_actions/13"
+    },
+    {
+      "id": "ESME:ESME-C059",
+      "file": "synthesis-actions-03.json",
+      "pointer": "/reconsideration_actions/0"
+    },
+    {
+      "id": "ESME:ESME-C060",
+      "file": "synthesis-actions-03.json",
+      "pointer": "/reconsideration_actions/1"
+    },
+    {
+      "id": "ESME:ESME-C061",
+      "file": "synthesis-actions-03.json",
+      "pointer": "/reconsideration_actions/2"
+    },
+    {
+      "id": "ESME:ESME-C067",
+      "file": "synthesis-actions-03.json",
+      "pointer": "/reconsideration_actions/3"
+    },
+    {
+      "id": "ESME:ESME-C068",
+      "file": "synthesis-actions-03.json",
+      "pointer": "/reconsideration_actions/4"
+    },
+    {
+      "id": "ESME:ESME-C069",
+      "file": "synthesis-actions-03.json",
+      "pointer": "/reconsideration_actions/5"
+    },
+    {
+      "id": "ESME:ESME-C080",
+      "file": "synthesis-actions-03.json",
+      "pointer": "/reconsideration_actions/6"
+    },
+    {
+      "id": "ESME:ESME-C082",
+      "file": "synthesis-actions-03.json",
+      "pointer": "/reconsideration_actions/7"
+    },
+    {
+      "id": "ESME:ESME-C095",
+      "file": "synthesis-actions-03.json",
+      "pointer": "/reconsideration_actions/8"
+    },
+    {
+      "id": "ESME:ESME-C096",
+      "file": "synthesis-actions-03.json",
+      "pointer": "/reconsideration_actions/9"
+    },
+    {
+      "id": "ESME:ESME-C097",
+      "file": "synthesis-actions-03.json",
+      "pointer": "/reconsideration_actions/10"
+    },
+    {
+      "id": "ESME:ESME-C099",
+      "file": "synthesis-actions-03.json",
+      "pointer": "/reconsideration_actions/11"
+    },
+    {
+      "id": "ESME:ESME-C100",
+      "file": "synthesis-actions-03.json",
+      "pointer": "/reconsideration_actions/12"
+    },
+    {
+      "id": "ESME:ESME-C101",
+      "file": "synthesis-actions-03.json",
+      "pointer": "/reconsideration_actions/13"
+    },
+    {
+      "id": "ESPLE:ESPLE-048",
+      "file": "synthesis-actions-03.json",
+      "pointer": "/reconsideration_actions/14"
+    },
+    {
+      "id": "ESPLE:ESPLE-049",
+      "file": "synthesis-actions-04.json",
+      "pointer": "/reconsideration_actions/0"
+    },
+    {
+      "id": "ESPLE:ESPLE-050",
+      "file": "synthesis-actions-04.json",
+      "pointer": "/reconsideration_actions/1"
+    },
+    {
+      "id": "ESPLE:ESPLE-051",
+      "file": "synthesis-actions-04.json",
+      "pointer": "/reconsideration_actions/2"
+    },
+    {
+      "id": "ESPLE:ESPLE-052",
+      "file": "synthesis-actions-04.json",
+      "pointer": "/reconsideration_actions/3"
+    },
+    {
+      "id": "ESPLE:ESPLE-053",
+      "file": "synthesis-actions-04.json",
+      "pointer": "/reconsideration_actions/4"
+    },
+    {
+      "id": "ESPLE:ESPLE-054",
+      "file": "synthesis-actions-04.json",
+      "pointer": "/reconsideration_actions/5"
+    },
+    {
+      "id": "ESPLE:ESPLE-055",
+      "file": "synthesis-actions-04.json",
+      "pointer": "/reconsideration_actions/6"
+    },
+    {
+      "id": "ESPLE:ESPLE-056",
+      "file": "synthesis-actions-04.json",
+      "pointer": "/reconsideration_actions/7"
+    },
+    {
+      "id": "ESPLE:ESPLE-057",
+      "file": "synthesis-actions-04.json",
+      "pointer": "/reconsideration_actions/8"
+    },
+    {
+      "id": "ESPLE:ESPLE-058",
+      "file": "synthesis-actions-04.json",
+      "pointer": "/reconsideration_actions/9"
+    },
+    {
+      "id": "ESPLE:ESPLE-060",
+      "file": "synthesis-actions-04.json",
+      "pointer": "/reconsideration_actions/10"
+    },
+    {
+      "id": "ESPLE:ESPLE-062",
+      "file": "synthesis-actions-04.json",
+      "pointer": "/reconsideration_actions/11"
+    }
+  ],
+  "research_frontiers": [
+    {
+      "id": "ESA:ESA-060",
+      "file": "research-frontiers.json",
+      "pointer": "/research_frontiers/0"
+    },
+    {
+      "id": "ESME:ESME-C082",
+      "file": "research-frontiers.json",
+      "pointer": "/research_frontiers/1"
+    },
+    {
+      "id": "ESME:ESME-C095",
+      "file": "research-frontiers.json",
+      "pointer": "/research_frontiers/2"
+    },
+    {
+      "id": "ESME:ESME-C100",
+      "file": "research-frontiers.json",
+      "pointer": "/research_frontiers/3"
+    },
+    {
+      "id": "ESPLE:ESPLE-048",
+      "file": "research-frontiers.json",
+      "pointer": "/research_frontiers/4"
+    }
+  ],
+  "shared_member_semantics": "synthesis-members.json#/shared_member_semantics",
+  "relations": "synthesis-relations.json",
+  "accepted_composition_clarifications": [
+    "C097 corrected related guidance is not supersession.",
+    "ESPLE051 build and verify share artifact_payload_entries; parity is independent of inventory assertions, not an independently implemented oracle."
+  ],
+  "acceptance": "Separate later exact-subject judgments and integration/closure readbacks govern acceptance; this file does not perform those acts."
+}
