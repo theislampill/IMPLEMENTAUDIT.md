@@ -1,0 +1,404 @@
+{
+  "schema": "SSS-current-synthesis-incorporation-part/1",
+  "baseline": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+  "native_owner_registry": "synthesis-index.json#/native_owner_registry",
+  "scope": "Historical scientific/target bodies and current incorporation remain separate. No new runtime, scientific, behavioral or acceptance qualification is inferred.",
+  "research_frontiers": [
+    {
+      "id": "ESA:ESA-060",
+      "original_complete_discriminating_continuation": {
+        "question": "Can consequential architecture be selected, legitimately authorised, implemented and sustained under evolving open-ended requirements without the unexamined external judgement used in bounded demonstrations?",
+        "comparator": "Competent human-led architectural work or bounded tool assistance under the same product, stakeholder, operating and authority obligations; not diagram quality against an author-preferred diagram alone.",
+        "population": "Representative end-to-end systems and changing requirements/stakeholders, including real implementation and operating consequences. Frozen evidence instead includes seven analysed student groups, one run per selected pattern-generation configuration, and reused JPetStore/AcmeAir/DayTrader/Plants structural benchmarks.",
+        "access_and_dependence": "ESA-S059, S062 and S063 were inspected at their recorded targeted scopes; S062 was read via an author-uploaded published article, not asserted publisher retrieval. S063 mixes reproduced and reported outputs. Shared benchmarks and author reference assessments do not become independent industrial deployments.",
+        "horizon": "Sustained evolving requirements and revision handling; no sufficient duration, future deadline or demonstrated general operating horizon is established.",
+        "decision": "RESEARCH_ONLY; no general autonomous architecting capability or impossibility is established.",
+        "next": "Retain bounded validated assistance. Re-enter through the human owner only when representative end-to-end evidence or a rigorously bounded new capability changes this actual claim; bind external rights, implementation correspondence and follow-up before considering broader delegation."
+      },
+      "original_continuation_locator": {
+        "path": "docs/research/implementaudit/sss-synthesis-dispositions.json",
+        "bytes": 13075398,
+        "sha256": "c2bf1680b1840ed89de69fe24169ea8193e9bff0ae538e795633fa57dc56c535",
+        "json_pointer": "/receiving_case_decisions/11/research_questions/ESA:ESA-060"
+      },
+      "retention_custodian": "theislampill, the existing human repository owner",
+      "historical_next_consumer": "Human owner, then Recover Thread 9.2 campaign through the owner-delivered return; future authorized direct maintainer may start from this retained issue/component entry",
+      "current_next_consumer": "Root owner-authorized commission governor for delivery reconciliation; the human owner retains decisions about any future research/adoption.",
+      "custody_and_entry_locator": {
+        "path": "docs/research/implementaudit/sss-synthesis-dispositions.json",
+        "bytes": 13075398,
+        "sha256": "c2bf1680b1840ed89de69fe24169ea8193e9bff0ae538e795633fa57dc56c535",
+        "json_pointer": "/entry_and_rights"
+      },
+      "historical_entry_and_rights": {
+        "component": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/197#issuecomment-5636842021",
+        "entry": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/227",
+        "synthesis_contract": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/227#issuecomment-5638961880",
+        "retention_custodian": "theislampill, the existing human repository owner",
+        "sole_source_writer": "Dedicated issue executor under the exact human work order; no component or campaign authority",
+        "next_consumer": "Human owner, then Recover Thread 9.2 campaign through the owner-delivered return; future authorized direct maintainer may start from this retained issue/component entry",
+        "intake": "Read the full original and current member/group actions; identify the changed premise and its actual right/consumer, inspect incident guarded relations, and advance only where that evaluation changes a neighboring decision. Preserve predecessors and qualified independent slices.",
+        "rights_limit": "The issue order authorizes bounded preparation/qualification. Exact merge, delivery, certification and manual close await the separately reserved actual owner answer. Future research, native recovery and cross-owner effects require their own authority.",
+        "no_new_steward_or_hook": true
+      },
+      "current_release_cells": [],
+      "current_action": "RETAIN_FULL_QUESTION_NO_NEW_RESEARCH_CAMPAIGN",
+      "horizon_not_fabricated": true,
+      "current_lineage_axis": {
+        "source_lane_receipt": {
+          "evidence_checkpoint_member": "records/lanes/architecture-identity-matrix.json",
+          "receipt_scope": "Contributor provenance retained in the execution evidence; substantive meaning is carried here and in the linked public qualified reader.",
+          "bytes": 854898,
+          "sha256": "b05b21d7f47f29cd03b270aac858b2c21cfc799ac91c7cf1085c82f43e1407d6",
+          "json_pointer": "/rows/59"
+        },
+        "scientific_status": "UNRESOLVED",
+        "source_status_unchanged": true,
+        "action": "RESEARCH_FRONTIER_ZERO_CURRENT_EXECUTABLE_CELLS",
+        "rationale": "This is a research-only frontier with zero current executable cells, not a current runtime defect, impossibility result or permission for an autonomous mode. Bounded ESA-054 assistance survives. Current action is durable retention of the full discriminator and evidence limits, with reopening only on material new evidence and legitimate commission.",
+        "native_owner_refs": [
+          "N-6d41b97ccf043d11",
+          "N-0ccda3bee9203c3f",
+          "N-f276c8bc2dabb482",
+          "N-6ecce62fec16d6d7"
+        ],
+        "judgment_origin": "Architecture lane direct semantic receiving; same author, not independent evidence."
+      },
+      "current_next_lawful_action": "Retain bounded validated assistance or the adequate incumbent and the exact question-specific comparator, population, access/dependence and horizon. Re-enter through the entitled owner only when actual relevant new evidence or a newly authorized bounded comparison changes this question. No completed source-receiving task settles it.",
+      "public_current_identity_record": {
+        "file": "architecture.json",
+        "pointer": "/rows/59"
+      }
+    },
+    {
+      "id": "ESME:ESME-C082",
+      "original_complete_discriminating_continuation": {
+        "question": "Can a bounded recovery effort restore the needed change capability at acceptable cost after a system has become servicing-only?",
+        "comparator": "Observed needed evolution after bounded knowledge/capability recovery versus continued servicing, replacement or retirement under the same obligations and cost boundary.",
+        "population": "An actually diagnosed long-lived system with demonstrated knowledge/cost loss; a lifecycle label, patchability or a successful isolated issue task is insufficient.",
+        "access_and_dependence": "Canonical C082 is A:ESME-075, not a same-numbered ancestor. CS013 is a conceptual roadmap with a scoped near-irreversibility claim; CS014 is taxonomy/recovery terminology; CS016 has selected Naur reprint pages with unidentified anthology edition and two reported experiences; CS045 is two DALI recovery examples without a controlled productivity comparison. Stronger access elsewhere does not upgrade any ancestor claim.",
+        "horizon": "The actual restoration and subsequent representative change/support interval must be agreed when triggered; currently UNKNOWN.",
+        "decision": "CONTESTED source judgment and RESEARCH_ONLY target retention; neither universal irreversibility nor easy recovery is established.",
+        "next": "Retain the question and original source trail. An entitled maintenance/investment owner may commission a bounded recovery comparison only after demonstrating the actual lost capability, required function, costs and authority. No native recovery is authorised by this receiving batch."
+      },
+      "original_continuation_locator": {
+        "path": "docs/research/implementaudit/sss-synthesis-dispositions.json",
+        "bytes": 13075398,
+        "sha256": "c2bf1680b1840ed89de69fe24169ea8193e9bff0ae538e795633fa57dc56c535",
+        "json_pointer": "/receiving_case_decisions/11/research_questions/ESME:ESME-C082"
+      },
+      "retention_custodian": "theislampill, the existing human repository owner",
+      "historical_next_consumer": "Human owner, then Recover Thread 9.2 campaign through the owner-delivered return; future authorized direct maintainer may start from this retained issue/component entry",
+      "current_next_consumer": "Root owner-authorized commission governor for delivery reconciliation; the human owner retains decisions about any future research/adoption.",
+      "custody_and_entry_locator": {
+        "path": "docs/research/implementaudit/sss-synthesis-dispositions.json",
+        "bytes": 13075398,
+        "sha256": "c2bf1680b1840ed89de69fe24169ea8193e9bff0ae538e795633fa57dc56c535",
+        "json_pointer": "/entry_and_rights"
+      },
+      "historical_entry_and_rights": {
+        "component": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/197#issuecomment-5636842021",
+        "entry": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/227",
+        "synthesis_contract": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/227#issuecomment-5638961880",
+        "retention_custodian": "theislampill, the existing human repository owner",
+        "sole_source_writer": "Dedicated issue executor under the exact human work order; no component or campaign authority",
+        "next_consumer": "Human owner, then Recover Thread 9.2 campaign through the owner-delivered return; future authorized direct maintainer may start from this retained issue/component entry",
+        "intake": "Read the full original and current member/group actions; identify the changed premise and its actual right/consumer, inspect incident guarded relations, and advance only where that evaluation changes a neighboring decision. Preserve predecessors and qualified independent slices.",
+        "rights_limit": "The issue order authorizes bounded preparation/qualification. Exact merge, delivery, certification and manual close await the separately reserved actual owner answer. Future research, native recovery and cross-owner effects require their own authority.",
+        "no_new_steward_or_hook": true
+      },
+      "current_release_cells": [],
+      "current_action": "RETAIN_FULL_QUESTION_NO_NEW_RESEARCH_CAMPAIGN",
+      "horizon_not_fabricated": true,
+      "current_lineage_axis": {
+        "source_lane_receipt": {
+          "evidence_checkpoint_member": "records/lanes/maintenance-matrix.json",
+          "receipt_scope": "Contributor provenance retained in the execution evidence; substantive meaning is carried here and in the linked public qualified reader.",
+          "bytes": 2072481,
+          "sha256": "830afc388606666b830403bd6fd393e5bc23f3e7115f449c2f13e6b4f0227de3",
+          "json_pointer": "/rows/81"
+        },
+        "scientific_status": {
+          "disposition": "CONTESTED",
+          "examination_status": "EXAMINED_WITH_EVIDENCE_LIMIT",
+          "conditional_crosswalk_eligibility": false,
+          "adjudication": "RETAIN_NATIVE_DISPOSITION_WITH_EXPLICIT_SCOPE_AND_NEW_ACCESS_PARTITIONS",
+          "polarity_rule": "The selected criterion is evaluated under its stated guard and premises; ancestry can contain an opposite-polarity or narrower candidate with its own unchanged status.",
+          "qualification_locator": {
+            "source_archive": "SSS-L2",
+            "source_archive_sha256": "c438dd1e15d01686094b699aed27a15439c78fcf21729be20a09020462041397",
+            "archive_member": "cohort_b_work/research/SSS-L2/r4/CLAIM_QUALIFICATION.json",
+            "pointer": "/records/81"
+          },
+          "selected_native_locator": {
+            "source_archive": "SSS-L2",
+            "source_archive_sha256": "c438dd1e15d01686094b699aed27a15439c78fcf21729be20a09020462041397",
+            "archive_member": "cohort_b_work/research/SSS-L2/r4/selected/PROPERTY_LEDGER.json",
+            "pointer": "/properties/81",
+            "sha256": "ea758478a921e273bce44d2cceb3f940b318c575b9ba9a2c56fc02052d8062cc"
+          },
+          "no_target_inference": "Conditional crosswalk eligibility remains a research index. No target presence, adoption, operating capability or benefit is established."
+        },
+        "action": "KEEP_FULL_QUESTION_PREMISES_CUSTODIAN_AND_REOPENING_ROUTE",
+        "rationale": "Servicing irreversibility remains contested. A bounded restoration-of-changeability comparison needs demonstrated lost capability, representative required work, resources, authority and acceptable full cost; no stage label proves impossibility or economical revival.",
+        "native_owner_refs": [
+          "N-91c885e5b4789ab3",
+          "N-2c342282dcec20bf",
+          "N-f87d5170dac0d975",
+          "N-548006833239abfd"
+        ],
+        "successor_axis": {
+          "named_source_successor": [],
+          "rule": "A cheaper-path reference is guidance, not automatic supersession. The source status is independent of target guard repair."
+        },
+        "judgment_origin": "Inherited maintenance lane assessment; concise rationale semantically received here, original full lineage receipt belongs to that lane."
+      },
+      "current_next_lawful_action": "Retain bounded validated assistance or the adequate incumbent and the exact question-specific comparator, population, access/dependence and horizon. Re-enter through the entitled owner only when actual relevant new evidence or a newly authorized bounded comparison changes this question. No completed source-receiving task settles it.",
+      "public_current_identity_record": {
+        "file": "maintenance.json",
+        "pointer": "/rows/81"
+      }
+    },
+    {
+      "id": "ESME:ESME-C095",
+      "original_complete_discriminating_continuation": {
+        "question": "What multi-release evidence would distinguish genuine maintainability gains from deferred review and regression costs?",
+        "comparator": "AI-assisted evolution versus a competent maintained human/tool baseline on comparable obligations and later tasks, counting implementation, comprehension, review, regression repair and support within a declared boundary.",
+        "population": "Representative repositories, maintainers and repeated material changes with later-task follow-up; selected issue fixes, function generations and one family cannot establish a universal lifecycle effect.",
+        "access_and_dependence": "Canonical C095 is A:ESME-088. CS035 and CS064/065 share SWE-bench history/tasks; CS036 is the 16-developer/246-task early-2025 experiment; CS037 partly reuses that programme/participants and explicitly reports selection/measurement problems. CS038 is a version/prompt function study and CS039 a platform/dataset-limited repair resource study. Their full frozen access and empirical profiles are retained, not re-accessed or pooled as independent replications.",
+        "horizon": "Multi-release and later-task outcomes long enough to observe deferred comprehension, regressions and support; no sufficient general duration is established. Q14 supplies only a constructed three-checkpoint/twelve-week boundary.",
+        "decision": "UNRESOLVED source judgment; RESEARCH_ONLY. A shorter implementation-time column cannot settle durable net benefit.",
+        "next": "Preserve this distinct comparator after product completion. Re-enter on actual relevant longitudinal evidence with versioned tools, comparable baselines and complete costs. For Q14 only, reject the stated durable-cost improvement in the constructed setting; do not amend the real frozen research."
+      },
+      "original_continuation_locator": {
+        "path": "docs/research/implementaudit/sss-synthesis-dispositions.json",
+        "bytes": 13075398,
+        "sha256": "c2bf1680b1840ed89de69fe24169ea8193e9bff0ae538e795633fa57dc56c535",
+        "json_pointer": "/receiving_case_decisions/11/research_questions/ESME:ESME-C095"
+      },
+      "retention_custodian": "theislampill, the existing human repository owner",
+      "historical_next_consumer": "Human owner, then Recover Thread 9.2 campaign through the owner-delivered return; future authorized direct maintainer may start from this retained issue/component entry",
+      "current_next_consumer": "Root owner-authorized commission governor for delivery reconciliation; the human owner retains decisions about any future research/adoption.",
+      "custody_and_entry_locator": {
+        "path": "docs/research/implementaudit/sss-synthesis-dispositions.json",
+        "bytes": 13075398,
+        "sha256": "c2bf1680b1840ed89de69fe24169ea8193e9bff0ae538e795633fa57dc56c535",
+        "json_pointer": "/entry_and_rights"
+      },
+      "historical_entry_and_rights": {
+        "component": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/197#issuecomment-5636842021",
+        "entry": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/227",
+        "synthesis_contract": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/227#issuecomment-5638961880",
+        "retention_custodian": "theislampill, the existing human repository owner",
+        "sole_source_writer": "Dedicated issue executor under the exact human work order; no component or campaign authority",
+        "next_consumer": "Human owner, then Recover Thread 9.2 campaign through the owner-delivered return; future authorized direct maintainer may start from this retained issue/component entry",
+        "intake": "Read the full original and current member/group actions; identify the changed premise and its actual right/consumer, inspect incident guarded relations, and advance only where that evaluation changes a neighboring decision. Preserve predecessors and qualified independent slices.",
+        "rights_limit": "The issue order authorizes bounded preparation/qualification. Exact merge, delivery, certification and manual close await the separately reserved actual owner answer. Future research, native recovery and cross-owner effects require their own authority.",
+        "no_new_steward_or_hook": true
+      },
+      "current_release_cells": [],
+      "current_action": "RETAIN_FULL_QUESTION_NO_NEW_RESEARCH_CAMPAIGN",
+      "horizon_not_fabricated": true,
+      "current_lineage_axis": {
+        "source_lane_receipt": {
+          "evidence_checkpoint_member": "records/lanes/maintenance-matrix.json",
+          "receipt_scope": "Contributor provenance retained in the execution evidence; substantive meaning is carried here and in the linked public qualified reader.",
+          "bytes": 2072481,
+          "sha256": "830afc388606666b830403bd6fd393e5bc23f3e7115f449c2f13e6b4f0227de3",
+          "json_pointer": "/rows/94"
+        },
+        "scientific_status": {
+          "disposition": "UNRESOLVED",
+          "examination_status": "EXAMINED_WITH_EVIDENCE_LIMIT",
+          "conditional_crosswalk_eligibility": false,
+          "adjudication": "RETAIN_NATIVE_DISPOSITION_WITH_EXPLICIT_SCOPE_AND_NEW_ACCESS_PARTITIONS",
+          "polarity_rule": "The selected criterion is evaluated under its stated guard and premises; ancestry can contain an opposite-polarity or narrower candidate with its own unchanged status.",
+          "qualification_locator": {
+            "source_archive": "SSS-L2",
+            "source_archive_sha256": "c438dd1e15d01686094b699aed27a15439c78fcf21729be20a09020462041397",
+            "archive_member": "cohort_b_work/research/SSS-L2/r4/CLAIM_QUALIFICATION.json",
+            "pointer": "/records/94"
+          },
+          "selected_native_locator": {
+            "source_archive": "SSS-L2",
+            "source_archive_sha256": "c438dd1e15d01686094b699aed27a15439c78fcf21729be20a09020462041397",
+            "archive_member": "cohort_b_work/research/SSS-L2/r4/selected/PROPERTY_LEDGER.json",
+            "pointer": "/properties/94",
+            "sha256": "ea758478a921e273bce44d2cceb3f940b318c575b9ba9a2c56fc02052d8062cc"
+          },
+          "no_target_inference": "Conditional crosswalk eligibility remains a research index. No target presence, adoption, operating capability or benefit is established."
+        },
+        "action": "KEEP_FULL_QUESTION_PREMISES_CUSTODIAN_AND_REOPENING_ROUTE",
+        "rationale": "Longitudinal net maintainability remains unresolved. It needs multi-release later-task outcomes, credible comparators, versioned tools and full shifted costs; assisted benefit and unattended reliability are different questions.",
+        "native_owner_refs": [
+          "N-b29e56c8df94e843",
+          "N-f87d5170dac0d975",
+          "N-548006833239abfd"
+        ],
+        "successor_axis": {
+          "named_source_successor": [],
+          "rule": "A cheaper-path reference is guidance, not automatic supersession. The source status is independent of target guard repair."
+        },
+        "judgment_origin": "Inherited maintenance lane assessment; concise rationale semantically received here, original full lineage receipt belongs to that lane."
+      },
+      "current_next_lawful_action": "Retain bounded validated assistance or the adequate incumbent and the exact question-specific comparator, population, access/dependence and horizon. Re-enter through the entitled owner only when actual relevant new evidence or a newly authorized bounded comparison changes this question. No completed source-receiving task settles it.",
+      "public_current_identity_record": {
+        "file": "maintenance.json",
+        "pointer": "/rows/94"
+      }
+    },
+    {
+      "id": "ESME:ESME-C100",
+      "original_complete_discriminating_continuation": {
+        "question": "Can independently evaluated unattended systems sustain correct, authorised and economical maintenance across representative repositories over time?",
+        "comparator": "Constrained unattended systems versus competent authorised human/tool-assisted maintenance under the same intent, correctness, regression, support and operational obligations; include residual intervention and full cost.",
+        "population": "Representative unseen repository-scale tasks and sustained operation, with independently credible oracles and legitimate delegation. Frozen benchmark patches, conditioned APR suggestions and narrow industrial deployments do not cover that population.",
+        "access_and_dependence": "Canonical C100 is B:ESME-069. Shared SWE-bench/GenProg/Defects4J programmes and METR returning participants retain dependence. CS092 is a short controlled suggestion study; CS095 is an industrial account with human approval and no full success denominator; CS104 is the separately inspected 2010 account after the original 2009 PDF failed; CS106 is a retrospective, not replication. CS039 v1 and CS097 v2 are distinct version/access records of related work, not independent populations.",
+        "horizon": "Representative unseen work plus long-term regression/support and operational follow-up; no date or general sufficient horizon is supplied.",
+        "decision": "UNRESOLVED/RESEARCH_ONLY; distinct from assisted long-term maintainability and from the rejected self-authorising universal claim C096.",
+        "next": "Retain bounded authorised automation and current oversight. Re-enter only with independent end-to-end outcome, oracle, cost, temporal-transfer and authority evidence for the claimed envelope; no removal of oversight follows from Q14 or the short issue task."
+      },
+      "original_continuation_locator": {
+        "path": "docs/research/implementaudit/sss-synthesis-dispositions.json",
+        "bytes": 13075398,
+        "sha256": "c2bf1680b1840ed89de69fe24169ea8193e9bff0ae538e795633fa57dc56c535",
+        "json_pointer": "/receiving_case_decisions/11/research_questions/ESME:ESME-C100"
+      },
+      "retention_custodian": "theislampill, the existing human repository owner",
+      "historical_next_consumer": "Human owner, then Recover Thread 9.2 campaign through the owner-delivered return; future authorized direct maintainer may start from this retained issue/component entry",
+      "current_next_consumer": "Root owner-authorized commission governor for delivery reconciliation; the human owner retains decisions about any future research/adoption.",
+      "custody_and_entry_locator": {
+        "path": "docs/research/implementaudit/sss-synthesis-dispositions.json",
+        "bytes": 13075398,
+        "sha256": "c2bf1680b1840ed89de69fe24169ea8193e9bff0ae538e795633fa57dc56c535",
+        "json_pointer": "/entry_and_rights"
+      },
+      "historical_entry_and_rights": {
+        "component": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/197#issuecomment-5636842021",
+        "entry": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/227",
+        "synthesis_contract": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/227#issuecomment-5638961880",
+        "retention_custodian": "theislampill, the existing human repository owner",
+        "sole_source_writer": "Dedicated issue executor under the exact human work order; no component or campaign authority",
+        "next_consumer": "Human owner, then Recover Thread 9.2 campaign through the owner-delivered return; future authorized direct maintainer may start from this retained issue/component entry",
+        "intake": "Read the full original and current member/group actions; identify the changed premise and its actual right/consumer, inspect incident guarded relations, and advance only where that evaluation changes a neighboring decision. Preserve predecessors and qualified independent slices.",
+        "rights_limit": "The issue order authorizes bounded preparation/qualification. Exact merge, delivery, certification and manual close await the separately reserved actual owner answer. Future research, native recovery and cross-owner effects require their own authority.",
+        "no_new_steward_or_hook": true
+      },
+      "current_release_cells": [],
+      "current_action": "RETAIN_FULL_QUESTION_NO_NEW_RESEARCH_CAMPAIGN",
+      "horizon_not_fabricated": true,
+      "current_lineage_axis": {
+        "source_lane_receipt": {
+          "evidence_checkpoint_member": "records/lanes/maintenance-matrix.json",
+          "receipt_scope": "Contributor provenance retained in the execution evidence; substantive meaning is carried here and in the linked public qualified reader.",
+          "bytes": 2072481,
+          "sha256": "830afc388606666b830403bd6fd393e5bc23f3e7115f449c2f13e6b4f0227de3",
+          "json_pointer": "/rows/99"
+        },
+        "scientific_status": {
+          "disposition": "UNRESOLVED",
+          "examination_status": "EXAMINED_WITH_EVIDENCE_LIMIT",
+          "conditional_crosswalk_eligibility": false,
+          "adjudication": "RETAIN_NATIVE_DISPOSITION_WITH_EXPLICIT_SCOPE_AND_NEW_ACCESS_PARTITIONS",
+          "polarity_rule": "The selected criterion is evaluated under its stated guard and premises; ancestry can contain an opposite-polarity or narrower candidate with its own unchanged status.",
+          "qualification_locator": {
+            "source_archive": "SSS-L2",
+            "source_archive_sha256": "c438dd1e15d01686094b699aed27a15439c78fcf21729be20a09020462041397",
+            "archive_member": "cohort_b_work/research/SSS-L2/r4/CLAIM_QUALIFICATION.json",
+            "pointer": "/records/99"
+          },
+          "selected_native_locator": {
+            "source_archive": "SSS-L2",
+            "source_archive_sha256": "c438dd1e15d01686094b699aed27a15439c78fcf21729be20a09020462041397",
+            "archive_member": "cohort_b_work/research/SSS-L2/r4/selected/PROPERTY_LEDGER.json",
+            "pointer": "/properties/99",
+            "sha256": "ea758478a921e273bce44d2cceb3f940b318c575b9ba9a2c56fc02052d8062cc"
+          },
+          "no_target_inference": "Conditional crosswalk eligibility remains a research index. No target presence, adoption, operating capability or benefit is established."
+        },
+        "action": "KEEP_FULL_QUESTION_PREMISES_CUSTODIAN_AND_REOPENING_ROUTE",
+        "rationale": "General unattended reliability remains unresolved. Representative unseen tasks, independent oracles, sustained outcomes, complete cost and lawful delegation are needed; neither short task success nor a benchmark time horizon supplies them.",
+        "native_owner_refs": [
+          "N-f87d5170dac0d975",
+          "N-8d32e5a5f91f51d2",
+          "N-548006833239abfd"
+        ],
+        "successor_axis": {
+          "named_source_successor": [],
+          "rule": "A cheaper-path reference is guidance, not automatic supersession. The source status is independent of target guard repair."
+        },
+        "judgment_origin": "Inherited maintenance lane assessment; concise rationale semantically received here, original full lineage receipt belongs to that lane."
+      },
+      "current_next_lawful_action": "Retain bounded validated assistance or the adequate incumbent and the exact question-specific comparator, population, access/dependence and horizon. Re-enter through the entitled owner only when actual relevant new evidence or a newly authorized bounded comparison changes this question. No completed source-receiving task settles it.",
+      "public_current_identity_record": {
+        "file": "maintenance.json",
+        "pointer": "/rows/99"
+      }
+    },
+    {
+      "id": "ESPLE:ESPLE-048",
+      "original_complete_discriminating_continuation": {
+        "question": "Does regeneration preserve family obligations and reduce total lifecycle burden under a credible repeated-change comparison?",
+        "comparator": "Regenerate variants from versioned specifications versus a competent maintained-family realisation with explicit variability and retained tests; conventional generation and bounded assistance remain alternatives.",
+        "population": "Repeated variants and changes, retained old-consumer obligations, independent output checks, and realistic comprehension/review/regression/support costs. Frozen S034 has ten C/C++ projects and a small illustration; S038 has ten textual DSL cases and repeated runs in an adjacent domain.",
+        "access_and_dependence": "ESPLE-S034 June 2026 arXiv v1 was inspected; the discovered July HAL v2/conference manuscript was access-protected and is not presumed identical. S038 textual DSL migration is an adjacent transfer and version/prompt-specific; repeated model runs are not independent organisations. The replacement proposal remains exploratory and unreplicated.",
+        "horizon": "A justified repeated-change lifecycle and support horizon, currently UNKNOWN. The constructed Q14 card stops at three releases/twelve weeks and has no later observation.",
+        "decision": "UNRESOLVED/RESEARCH_ONLY. In Q14, reject lower implementation-hours as a durable-cost improvement; retain the observed implementation-speed advantage only within the hypothetical card.",
+        "next": "Keep maintained assets while evaluating a separately authorised bounded proposal. Re-enter on readable, independently checked specification/output continuity and full-cost evidence; preserve failed outputs and source access limits. Do not replace a family or upgrade frozen research from constructed data."
+      },
+      "original_continuation_locator": {
+        "path": "docs/research/implementaudit/sss-synthesis-dispositions.json",
+        "bytes": 13075398,
+        "sha256": "c2bf1680b1840ed89de69fe24169ea8193e9bff0ae538e795633fa57dc56c535",
+        "json_pointer": "/receiving_case_decisions/11/research_questions/ESPLE:ESPLE-048"
+      },
+      "retention_custodian": "theislampill, the existing human repository owner",
+      "historical_next_consumer": "Human owner, then Recover Thread 9.2 campaign through the owner-delivered return; future authorized direct maintainer may start from this retained issue/component entry",
+      "current_next_consumer": "Root owner-authorized commission governor for delivery reconciliation; the human owner retains decisions about any future research/adoption.",
+      "custody_and_entry_locator": {
+        "path": "docs/research/implementaudit/sss-synthesis-dispositions.json",
+        "bytes": 13075398,
+        "sha256": "c2bf1680b1840ed89de69fe24169ea8193e9bff0ae538e795633fa57dc56c535",
+        "json_pointer": "/entry_and_rights"
+      },
+      "historical_entry_and_rights": {
+        "component": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/197#issuecomment-5636842021",
+        "entry": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/227",
+        "synthesis_contract": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/227#issuecomment-5638961880",
+        "retention_custodian": "theislampill, the existing human repository owner",
+        "sole_source_writer": "Dedicated issue executor under the exact human work order; no component or campaign authority",
+        "next_consumer": "Human owner, then Recover Thread 9.2 campaign through the owner-delivered return; future authorized direct maintainer may start from this retained issue/component entry",
+        "intake": "Read the full original and current member/group actions; identify the changed premise and its actual right/consumer, inspect incident guarded relations, and advance only where that evaluation changes a neighboring decision. Preserve predecessors and qualified independent slices.",
+        "rights_limit": "The issue order authorizes bounded preparation/qualification. Exact merge, delivery, certification and manual close await the separately reserved actual owner answer. Future research, native recovery and cross-owner effects require their own authority.",
+        "no_new_steward_or_hook": true
+      },
+      "current_release_cells": [],
+      "current_action": "RETAIN_FULL_QUESTION_NO_NEW_RESEARCH_CAMPAIGN",
+      "horizon_not_fabricated": true,
+      "current_lineage_axis": {
+        "source_lane_receipt": {
+          "evidence_checkpoint_member": "records/lanes/product_line-identity-matrix.json",
+          "receipt_scope": "Contributor provenance retained in the execution evidence; substantive meaning is carried here and in the linked public qualified reader.",
+          "bytes": 653066,
+          "sha256": "205b8e65d4871a3beaeec0f9582505d308ddf16f4f454feeb3997290474b8b66",
+          "json_pointer": "/rows/47"
+        },
+        "scientific_status": "UNRESOLVED",
+        "action": "RESEARCH_ONLY",
+        "rationale": "The stronger regeneration-as-superior-replacement claim remains UNRESOLVED. Retain a competent maintained-family comparator under equal obligations over repeated variants/changes, full lifecycle costs/defects/reproducibility/support/latency, versioned tooling, independent outputs, source-access/dependence limits and unknown horizon. Custodian theislampill; next lawful direct-maintainer issue/component intake. No new runtime task.",
+        "native_owner_refs": [
+          "N-0c9c71a91ce98ad5",
+          "N-c74e0cf31fa91c5d",
+          "N-64c9a8dfffee3dd3",
+          "N-7901e370ba064e0d"
+        ],
+        "judgment_origin": "Inherited product-line lane assessment; concise rationale semantically received here, package evidence and original full lineage receipt belong to that lane."
+      },
+      "current_next_lawful_action": "Retain bounded validated assistance or the adequate incumbent and the exact question-specific comparator, population, access/dependence and horizon. Re-enter through the entitled owner only when actual relevant new evidence or a newly authorized bounded comparison changes this question. No completed source-receiving task settles it.",
+      "public_current_identity_record": {
+        "file": "product-line.json",
+        "pointer": "/rows/47"
+      }
+    }
+  ]
+}

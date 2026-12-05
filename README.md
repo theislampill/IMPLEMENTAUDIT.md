@@ -64,7 +64,7 @@ Each action requires separate explicit authorisation.
 - [Quick start](#quick-start)
 - [Runtime at a glance](#runtime-at-a-glance)
 - [Governor, specialised cognition, and work topology](#governor-specialised-cognition-and-work-topology)
-- [Why IMPLEMENTAUDIT is stronger than a bare `/goal`](#why-implementaudit-is-stronger-than-a-bare-goal)
+- [How IMPLEMENTAUDIT governs repository work inside `/goal`](#how-implementaudit-governs-repository-work-inside-goal)
 - [What it is](#what-it-is)
 - [Quick vocabulary, not authority](#quick-vocabulary-not-authority)
 - [How an audit input drives a run](#how-an-audit-input-drives-a-run)
@@ -199,7 +199,7 @@ missing, extra, or ambiguous population. Where a host does not independently
 discover `audit-andon`, a cord-pull enters through `/implementaudit`; package
 structure and routing checks do not by themselves prove host activation.
 
-## Why IMPLEMENTAUDIT is stronger than a bare `/goal`
+## How IMPLEMENTAUDIT governs repository work inside `/goal`
 
 A bare `/goal` carries an intended end state. 
 
@@ -231,8 +231,9 @@ IMPLEMENTAUDIT's advantage is that these disciplines are externalised, durable, 
 instead of being left for the model to remember or reinvent. 
 
 For non-trivial repository work,
-`/goal using /implementaudit ...` is therefore more reliable than a bare `/goal`: 
-`/goal` carries the destination; IMPLEMENTAUDIT governs and proves the route.
+`/goal using /implementaudit ...` combines the desired outcome with explicit
+planning, review, recovery, and closure checks. `/goal` carries the destination;
+IMPLEMENTAUDIT governs the route and records the evidence for its decisions.
 
 ## What it is
 
@@ -1555,6 +1556,10 @@ provides substantial individual accounts of all 24 constituent studies and eight
 qualified syntheses, with their predicates, guarded interactions, alternatives,
 negative and unresolved findings, exact scientific identities and evidence limits.
 The individual Pages explanations link to these deeper research accounts.
+The [SSS incorporation record](docs/maintenance/sss-trifecta-incorporation-2026-12-05.md)
+separately maps all 235 SSS identities to current native owners, bounded changes,
+adequate existing controls and continuing research questions. Its final
+qualification and accepting acts remain separately evidenced in the linked PR.
 The [repository genealogy corpus](docs/research/genealogy/README.md) is retained
 in the v0.4.0.0 source tree as exact research memory, remains excluded from both
 runtime package projections, and does not activate the deferred v0.4.1

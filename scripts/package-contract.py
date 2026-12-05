@@ -623,11 +623,17 @@ def write_archive(path: Path, entries: list[tuple[str, bytes, int]], zopfli_modu
 
 def source_skill_entries(root: Path) -> list[tuple[Path, bytes, int]]:
     skill_root = root / "skills/implementaudit"
+    if skill_root.is_symlink():
+        raise ContractError("package source root must not be a symlink: skills/implementaudit")
     tracked = set(
         git_output(root, "ls-files", "--", "skills/implementaudit").splitlines()
     )
     entries: list[tuple[Path, bytes, int]] = []
     for path in sorted(skill_root.rglob("*"), key=lambda value: value.as_posix()):
+        if path.is_symlink():
+            raise ContractError(
+                f"package source member must not be a symlink: {path.relative_to(root).as_posix()}"
+            )
         if not path.is_file():
             continue
         relative = PurePosixPath(path.relative_to(skill_root).as_posix())

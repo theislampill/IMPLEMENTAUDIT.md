@@ -370,6 +370,7 @@ for role, limit in (("canonical_plugin", 588584), ("standalone_compatibility", 5
 PY
 
 python fixtures/package-contract/installed_modes_test.py
+python fixtures/package-contract/source_boundary_test.py
 
 # Bounded compression reuse is a build-local optimization; fault and eviction
 # controls use a declared unit provider, so this contract gate needs no zopfli.
