@@ -19,11 +19,11 @@
   "next_unreserved_candidate": "R0049",
   "unallocated_gaps": [
     {
-      "identity": "R003E",
+      "unallocated_identity": "R003E",
       "reason": "No standalone SSS synthesis order; synthesis remains separately accountable within its actual constituent owner."
     },
     {
-      "identity": "R0042",
+      "unallocated_identity": "R0042",
       "reason": "Historical unallocated BWP container draft; no standalone issue or current owner."
     }
   ],
@@ -665,7 +665,7 @@
     }
   ],
   "title_convention": "R-XXXX — [TRIFECTA-LN] Evolved Discipline — Technical objective",
-  "publication_status": "All3 actual complete OPEN SPR filings received: R0046/#337,R0047/#338,R0048/#339. 70allocatedidentities, high-water72, preserved gapsR003E/R0042. Separate correction source not yet merged/installed; owner-deletion and final verification remain.",
+  "publication_status": "All three complete OPEN SPR filings received: R0046/#337, R0047/#338, R0048/#339. 70 allocated identities, high-water 72, preserved unallocated gaps R003E/R0042. Separate correction source not yet merged or installed; owner deletion and final verification remain. The owner reserves all three SPR accepting decisions, integration authorization and closures.",
   "title_receiving": "Corrected current titles received after owner title directive on5December2026; individual tracker updated_at values are preserved separately. No finer receive timestamp was captured.",
   "subsequent_verified_physical_filings": [
     {

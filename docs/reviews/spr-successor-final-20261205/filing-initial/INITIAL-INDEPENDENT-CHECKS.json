@@ -1,0 +1,359 @@
+{
+  "schema": "spr.independent.filing.review.checks.v1",
+  "reviewer": "/root/filing_review",
+  "role": "Independent non-author read-only receiver; no accepting, integration, closure or deletion authority",
+  "reviewed_filing_commit": "f0ea4d3bd11fa3cf8fe676d9a0373327ebfeb458",
+  "reviewed_filing_tree": "6dbb9629c48f57e417b1588493a91706d7a30c28",
+  "frozen_qualified_product": "99658af477e2e17206f9fa044edaa20f4aa21a3b",
+  "frozen_product_tree": "89b757ad045f5bd5c52c9b388f786b5fd4460ce2",
+  "fresh_issue_snapshot_cutoff": "2026-12-05T16:59:41Z",
+  "source_records": [
+    {
+      "comment_id": 7421841887,
+      "destination_path": "docs/reviews/spr-filing-correction-20261205/SPR-L1/historical-308/comment-7421841887.md",
+      "bytes": 60420,
+      "sha256": "7cf527239c3c2915d9e9ed2c1516348cccaf6ffb8cfdb58a2b230cf778782861",
+      "manifest_hash_length_match": true,
+      "live_body_exact": true,
+      "original_metadata_exact": true
+    },
+    {
+      "comment_id": 7421853731,
+      "destination_path": "docs/reviews/spr-filing-correction-20261205/SPR-L2/historical-308/comment-7421853731.md.json",
+      "bytes": 40771,
+      "sha256": "bcf15cad006bb74c544df34dcc0196e6f20d3c33f357288d73bda6e1353f52d5",
+      "manifest_hash_length_match": true,
+      "live_body_exact": true,
+      "original_metadata_exact": true
+    },
+    {
+      "comment_id": 7421854637,
+      "destination_path": "docs/reviews/spr-filing-correction-20261205/SPR-L1/historical-308/comment-7421854637.md",
+      "bytes": 38864,
+      "sha256": "e7eae17c00d39fff32710573fe603c27f4b21c4b226561ccbf7c0e6b4bbbe8c3",
+      "manifest_hash_length_match": true,
+      "live_body_exact": true,
+      "original_metadata_exact": true
+    },
+    {
+      "comment_id": 7421858487,
+      "destination_path": "docs/reviews/spr-filing-correction-20261205/SPR-L2/historical-308/comment-7421858487.md.json",
+      "bytes": 61292,
+      "sha256": "60034621d1d294100409e083728c159638882f5f28f4d2b6719e663271787a0d",
+      "manifest_hash_length_match": true,
+      "live_body_exact": true,
+      "original_metadata_exact": true
+    },
+    {
+      "comment_id": 7421859255,
+      "destination_path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7421859255.md",
+      "bytes": 58336,
+      "sha256": "7ccd272e3c13e86d32ee1e07600f85be43ac4f8cf5ab9cd6cc3fddbbb53a23d0",
+      "manifest_hash_length_match": true,
+      "live_body_exact": true,
+      "original_metadata_exact": true
+    },
+    {
+      "comment_id": 7421859992,
+      "destination_path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7421859992.md",
+      "bytes": 61949,
+      "sha256": "70a2aec379dd1cace6468e2d970206605ae8fba092f73bdd706e64456d31c327",
+      "manifest_hash_length_match": true,
+      "live_body_exact": true,
+      "original_metadata_exact": true
+    },
+    {
+      "comment_id": 7421863788,
+      "destination_path": "docs/reviews/spr-filing-correction-20261205/SPR-L1/historical-308/comment-7421863788.md.json",
+      "bytes": 51551,
+      "sha256": "ea8d304c8036c49a3977e5636710a88dbf2846a96fc464b75b3496fc492f77c1",
+      "manifest_hash_length_match": true,
+      "live_body_exact": true,
+      "original_metadata_exact": true
+    },
+    {
+      "comment_id": 7421864573,
+      "destination_path": "docs/reviews/spr-filing-correction-20261205/SPR-L2/historical-308/comment-7421864573.md.json",
+      "bytes": 61156,
+      "sha256": "33f3c676cdbb60491de61e99e8a7940cc52d67468a2b34406e283ae1c5e75e02",
+      "manifest_hash_length_match": true,
+      "live_body_exact": true,
+      "original_metadata_exact": true
+    },
+    {
+      "comment_id": 7421865427,
+      "destination_path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7421865427.md.json",
+      "bytes": 51346,
+      "sha256": "29d5e071b62215e6071f1e0db7417e3396e9bd038e574d48bf587f6b77ebdf94",
+      "manifest_hash_length_match": true,
+      "live_body_exact": true,
+      "original_metadata_exact": true
+    },
+    {
+      "comment_id": 7421877279,
+      "destination_path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7421877279.md",
+      "bytes": 16528,
+      "sha256": "1d84418a823c39bfa4577650b7de33179445bd62be4dac76e7157914f29b875f",
+      "manifest_hash_length_match": true,
+      "live_body_exact": true,
+      "original_metadata_exact": true
+    },
+    {
+      "comment_id": 7433178047,
+      "destination_path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7433178047.md",
+      "bytes": 3362,
+      "sha256": "7f815e293b777e403fbb5803bc9cf61811bca385b37db69746a6555ba6e55d48",
+      "manifest_hash_length_match": true,
+      "live_body_exact": true,
+      "original_metadata_exact": true
+    },
+    {
+      "comment_id": 7433338867,
+      "destination_path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7433338867.md",
+      "bytes": 1065,
+      "sha256": "3b3b81798e26b7695e6e8ea0cb2867801548740ea6a3d86c38c786fb4d320458",
+      "manifest_hash_length_match": true,
+      "live_body_exact": true,
+      "original_metadata_exact": true
+    },
+    {
+      "comment_id": 7433408328,
+      "destination_path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7433408328.md",
+      "bytes": 872,
+      "sha256": "1f373f5df8621d0497fbe1a028ea737963e29804e89f062cb906ba784e1a8a28",
+      "manifest_hash_length_match": true,
+      "live_body_exact": true,
+      "original_metadata_exact": true
+    },
+    {
+      "comment_id": 7433515569,
+      "destination_path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7433515569.md",
+      "bytes": 1789,
+      "sha256": "0f490bed5a8de8919e8c6967754a25be78b93f7a6bd3657478bd7fe29ea3c61e",
+      "manifest_hash_length_match": true,
+      "live_body_exact": true,
+      "original_metadata_exact": true
+    },
+    {
+      "comment_id": 7433668660,
+      "destination_path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7433668660.md",
+      "bytes": 2306,
+      "sha256": "4da4052ce872132763374514f7d0ac8b48aab10f4e40b0e405312716ec4f866d",
+      "manifest_hash_length_match": true,
+      "live_body_exact": true,
+      "original_metadata_exact": true
+    },
+    {
+      "comment_id": 7434443786,
+      "destination_path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7434443786.md",
+      "bytes": 8720,
+      "sha256": "77e5fdb0066734073208b5cec35c1100d1365d210295ab03f63e70c96191fd51",
+      "manifest_hash_length_match": true,
+      "live_body_exact": true,
+      "original_metadata_exact": true
+    },
+    {
+      "comment_id": 7434516646,
+      "destination_path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7434516646.md",
+      "bytes": 743,
+      "sha256": "4ca345b00715a000ca6b011561a385a86e2124f4c6022aa2516316e4e00c510b",
+      "manifest_hash_length_match": true,
+      "live_body_exact": true,
+      "original_metadata_exact": true
+    },
+    {
+      "comment_id": 7435562456,
+      "destination_path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7435562456.md",
+      "bytes": 5423,
+      "sha256": "0b6630412240e7a96256d3cab765f4c4d5f61af9140fb593da8fe6bf99884427",
+      "manifest_hash_length_match": true,
+      "live_body_exact": true,
+      "original_metadata_exact": true
+    },
+    {
+      "comment_id": 7437271484,
+      "destination_path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7437271484.md",
+      "bytes": 20535,
+      "sha256": "a7da9b1091f7be9bad0da6d6839f89e9ffdf69f829b15185c19c9175314de06f",
+      "manifest_hash_length_match": true,
+      "live_body_exact": true,
+      "original_metadata_exact": true
+    },
+    {
+      "comment_id": 7437458602,
+      "destination_path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7437458602.md",
+      "bytes": 50652,
+      "sha256": "c34dea61b17588cdb1f70aeaef08880161a68e3148527d11465eb921a00d08f1",
+      "manifest_hash_length_match": true,
+      "live_body_exact": true,
+      "original_metadata_exact": true
+    },
+    {
+      "comment_id": 7438055477,
+      "destination_path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7438055477.md",
+      "bytes": 20118,
+      "sha256": "2819bced13ebba5c00b78e3b4c0658010f87fa231dd06fd072eb3cc7254c2354",
+      "manifest_hash_length_match": true,
+      "live_body_exact": true,
+      "original_metadata_exact": true
+    },
+    {
+      "comment_id": 7438217770,
+      "destination_path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7438217770.md",
+      "bytes": 33949,
+      "sha256": "ef45f0223f2e94abf8b08d6bcf20dc57f9a2845a73eb778deef784fdd66bdb37",
+      "manifest_hash_length_match": true,
+      "live_body_exact": true,
+      "original_metadata_exact": true
+    },
+    {
+      "comment_id": 7308331336,
+      "destination_path": "docs/reviews/ssd-r002d-refiling-20261205/comment-7308331336.md.json",
+      "bytes": 58994,
+      "sha256": "6fe845f9d78d02380dd18f40b342b09cae18a90b90a29a7d4a55feff9afa5058",
+      "manifest_hash_length_match": true,
+      "live_body_exact": true,
+      "original_metadata_exact": true
+    },
+    {
+      "comment_id": 7308332712,
+      "destination_path": "docs/reviews/ssd-r002d-refiling-20261205/comment-7308332712.md.json",
+      "bytes": 58836,
+      "sha256": "bf79d24c0616bca2e44572a6d987c9f1a5ccd3a0de067fd021e07e17af938b4e",
+      "manifest_hash_length_match": true,
+      "live_body_exact": true,
+      "original_metadata_exact": true
+    },
+    {
+      "comment_id": 7308334039,
+      "destination_path": "docs/reviews/ssd-r002d-refiling-20261205/comment-7308334039.md.json",
+      "bytes": 59942,
+      "sha256": "2204344e676a9eea966f6686dc3ba7f5f4a402d64912358c7c2c8f68444f4030",
+      "manifest_hash_length_match": true,
+      "live_body_exact": true,
+      "original_metadata_exact": true
+    },
+    {
+      "comment_id": 7308335372,
+      "destination_path": "docs/reviews/ssd-r002d-refiling-20261205/comment-7308335372.md.json",
+      "bytes": 19815,
+      "sha256": "a42760f6c5a6cda8c31c9f1232604157c3bddbb08a253770ac6d0d7a969e7d3c",
+      "manifest_hash_length_match": true,
+      "live_body_exact": true,
+      "original_metadata_exact": true
+    },
+    {
+      "comment_id": 7417438945,
+      "destination_path": "docs/reviews/ssd-r002d-refiling-20261205/comment-7417438945.md.json",
+      "bytes": 4594,
+      "sha256": "50e3aaa45a97b499487c20398bfd271c852b008e51960bc9e9f87db21097a5fa",
+      "manifest_hash_length_match": true,
+      "live_body_exact": true,
+      "original_metadata_exact": true
+    }
+  ],
+  "all_27_source_comments_exact": true,
+  "original_issue_body": {
+    "bytes": 65217,
+    "sha256": "cb337d3f60c8aca5604bd59e7cbb029b5f54cdf3f014bd124187bc79a1bc048d",
+    "exact_archive": true
+  },
+  "original_combined_specification": {
+    "bytes": 321660,
+    "sha256": "58200fe222ac7a6e7055983a7262bcf8335ce0bf8de520fdf8f1fa341e49eac1"
+  },
+  "filing_snapshot_states": {
+    "308": {
+      "title": "R-002D — [SSD-L1] Evolved Systems Engineering — Current system coherence, canonical package architecture and bounded continuation",
+      "state": "open",
+      "state_reason": "reopened",
+      "created_at": "2026-12-01T10:31:55Z",
+      "updated_at": "2026-12-05T14:52:55Z",
+      "closed_at": null
+    },
+    "336": {
+      "title": "R-002D — [SSD-L1] Evolved Systems Engineering — Current system coherence, canonical package architecture and bounded continuation",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-12-05T15:50:10Z",
+      "updated_at": "2026-12-05T16:33:37Z",
+      "closed_at": "2026-12-05T16:33:36Z"
+    },
+    "337": {
+      "title": "R-0046 — [SPR-L1] Evolved System Identification — Identify the needed query and preserve observation and composition limits",
+      "state": "open",
+      "state_reason": null,
+      "created_at": "2026-12-05T16:19:58Z",
+      "updated_at": "2026-12-05T16:38:32Z",
+      "closed_at": null
+    },
+    "338": {
+      "title": "R-0047 — [SPR-L2] Evolved Programming Language Theory — Preserve query-specific semantics and qualified native composition",
+      "state": "open",
+      "state_reason": null,
+      "created_at": "2026-12-05T16:22:58Z",
+      "updated_at": "2026-12-05T16:38:35Z",
+      "closed_at": null
+    },
+    "339": {
+      "title": "R-0048 — [SPR-L3] Evolved Requirements Engineering — Preserve domain meaning, realizable responsibility and separate acceptance",
+      "state": "open",
+      "state_reason": null,
+      "created_at": "2026-12-05T16:25:05Z",
+      "updated_at": "2026-12-05T16:38:40Z",
+      "closed_at": null
+    }
+  },
+  "registry_at_reviewed_commit": {
+    "population": 70,
+    "unique_identifiers": 70,
+    "unique_ordinals": 70,
+    "unique_current_issues": 70,
+    "gaps": [
+      62,
+      66
+    ],
+    "R002D_carrier": [
+      336
+    ],
+    "SPR_allocations": {
+      "R-0046": 337,
+      "R-0047": 338,
+      "R-0048": 339
+    }
+  },
+  "report_assets": {
+    "binding-link-checks.json": {
+      "bytes": 36555,
+      "sha256": "3d5d5caeb31b3fe9ea3adeb43d156d5ed06d395bbcfef37720136bea1d4afac3"
+    },
+    "constituent-publication-deltas.json": {
+      "bytes": 28881,
+      "sha256": "e50640c29e3926dd7547f93e3282b95c3a74452cba11799a5ea24ea28cba3cc6"
+    },
+    "external-reference-readback.json": {
+      "bytes": 2137317,
+      "sha256": "aee2a99cfcee6b569e111ef6c4e78ada8037e98025acbd87a6fb8e58f51993a5"
+    },
+    "fresh-four-filings-and-original-readback.json": {
+      "bytes": 5088877,
+      "sha256": "276b60ea60f49f37269bc2bfe9a7899d8b42df24c745be0cda5a97e30ebe6a5a"
+    },
+    "main-and-historical-successor-readback.json": {
+      "bytes": 10057,
+      "sha256": "2933fdba3471fcb552b08a985d2403802a5cf6fa9b2caa9ef6053f444a572629"
+    },
+    "original-provenance-readback.json": {
+      "bytes": 8589,
+      "sha256": "175f0ee84943be456b0cf84b236cebf598e559ae0d181211eecb5598e64d72f8"
+    },
+    "published-archive-readback.json": {
+      "bytes": 118293,
+      "sha256": "a2467f2218687c33082c5557dc96fdc4cf019a12724606a52f8613efba49999e"
+    },
+    "ssd-publication-deltas.json": {
+      "bytes": 14533,
+      "sha256": "357921a6e6e798d05bfefdfec09766d79e9d37d7ffc9ea681906899df1a5a456"
+    }
+  }
+}

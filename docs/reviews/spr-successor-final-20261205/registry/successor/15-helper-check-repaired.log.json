@@ -1,0 +1,6 @@
+{
+  "original_relative_path": "successor/15-helper-check-repaired.log",
+  "utf8_bytes": 336,
+  "sha256": "fb01b4ab96e5ce0dc2ef51bbc78963eadc27bfd504ca465936a894defdf12a60",
+  "body": "HELPER_REACHABILITY=PASS population=31 examined=31 modes=27/27 enumeration=package-contract.artifact_payload_entries full_path_sets=equal projections=2 owner_commit=f0ea4d3bd11fa3cf8fe676d9a0373327ebfeb458 owner_blob=39a6e8dfd7cf53a74ecc92233c726a01339cf4f9 owner_sha256=b1084a674308790bf106419f43c330203f7e4d2e826458fc889eacbab61c666f\n"
+}

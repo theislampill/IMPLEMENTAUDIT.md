@@ -1,0 +1,6 @@
+{
+  "original_relative_path": "successor/04-skill-check.log",
+  "utf8_bytes": 162,
+  "sha256": "ac486e78737aac90a7c083939a7d5966bd292bc509e03a31ab756aa8ddf3f758",
+  "body": "bootstrap-route: verified source owner; semantic reserve 752 bytes >= 741\ncheck-skill-bootstrap-budget: ok (401 lines, 21248 bytes; budget 450 lines/22000 bytes)\n"
+}

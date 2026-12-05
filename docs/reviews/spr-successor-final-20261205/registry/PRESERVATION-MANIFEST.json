@@ -1,0 +1,310 @@
+[
+  {
+    "original_relative_path": "01-durable-identity-contract.test.sh.log",
+    "stored_relative_path": "01-durable-identity-contract.test.sh.log.json",
+    "utf8_bytes": 2824,
+    "sha256": "8ef7909d179d060537740fd883622334241cdc322f00b6a0926d3ee93f47614b",
+    "encoding": "JSON body UTF-8 without normalization"
+  },
+  {
+    "original_relative_path": "02-issue-ready-work-orders.test.sh.log",
+    "stored_relative_path": "02-issue-ready-work-orders.test.sh.log.json",
+    "utf8_bytes": 17386,
+    "sha256": "ce751ac140f5bf32919ecec0b79ad19e97aafa614b01714a2a867021f6c7e91e",
+    "encoding": "JSON body UTF-8 without normalization"
+  },
+  {
+    "original_relative_path": "FINAL-REVIEW.json",
+    "stored_relative_path": "FINAL-REVIEW.json",
+    "utf8_bytes": 3195,
+    "sha256": "d439859b73ba3161ca9e7f0ac0bfcead964032ba8e2d1d2da59cf407b8f32c6b",
+    "encoding": "exact bytes"
+  },
+  {
+    "original_relative_path": "REGISTRY-REVIEW.md",
+    "stored_relative_path": "REGISTRY-REVIEW.md",
+    "utf8_bytes": 15685,
+    "sha256": "37e77f18a811a2c16fc45203605a7cc9ad245368edf869538c43bc2089521c16",
+    "encoding": "exact bytes"
+  },
+  {
+    "original_relative_path": "focused-checks.json",
+    "stored_relative_path": "focused-checks.json",
+    "utf8_bytes": 1446,
+    "sha256": "9094f3d1e92b31b5e924abddf004eddc3eccd59f474c3c04d914c02f086eb0d1",
+    "encoding": "exact bytes"
+  },
+  {
+    "original_relative_path": "initial-assessment.json",
+    "stored_relative_path": "initial-assessment.json",
+    "utf8_bytes": 6080,
+    "sha256": "d3f61b626c46dc88bb1ba60a7137b958a23ab46a949c95f64b73d6f47d198a38",
+    "encoding": "exact bytes"
+  },
+  {
+    "original_relative_path": "successor/01-whitespace.json",
+    "stored_relative_path": "successor/01-whitespace.json",
+    "utf8_bytes": 366,
+    "sha256": "85a61ea349384f36a355899e2762aecacda590c1a4617295f9f85fe25ccf2f6d",
+    "encoding": "exact bytes"
+  },
+  {
+    "original_relative_path": "successor/01-whitespace.log",
+    "stored_relative_path": "successor/01-whitespace.log.json",
+    "utf8_bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "encoding": "JSON body UTF-8 without normalization"
+  },
+  {
+    "original_relative_path": "successor/02-agents-check.json",
+    "stored_relative_path": "successor/02-agents-check.json",
+    "utf8_bytes": 461,
+    "sha256": "e017fd0c72d1c9f4739606b844651c9a33fc54a2dd9f86f60fece4dc8e701622",
+    "encoding": "exact bytes"
+  },
+  {
+    "original_relative_path": "successor/02-agents-check.log",
+    "stored_relative_path": "successor/02-agents-check.log.json",
+    "utf8_bytes": 59,
+    "sha256": "c47e8d989e268a15722e91902f9a1b4c85d1f391f6fa5b8ee3af306dc0c46a72",
+    "encoding": "JSON body UTF-8 without normalization"
+  },
+  {
+    "original_relative_path": "successor/03-agents-test.json",
+    "stored_relative_path": "successor/03-agents-test.json",
+    "utf8_bytes": 496,
+    "sha256": "1ff6a3ddec2001fc0f45826c176e6f23497cd803e5bfdc7f38cc1fd2bd1bbd55",
+    "encoding": "exact bytes"
+  },
+  {
+    "original_relative_path": "successor/03-agents-test.log",
+    "stored_relative_path": "successor/03-agents-test.log.json",
+    "utf8_bytes": 92,
+    "sha256": "52559a72e7023b8c77aa3077690befb2d4b799ec3cbf5bc9bfc1293e77231b2a",
+    "encoding": "JSON body UTF-8 without normalization"
+  },
+  {
+    "original_relative_path": "successor/04-skill-check.json",
+    "stored_relative_path": "successor/04-skill-check.json",
+    "utf8_bytes": 569,
+    "sha256": "b6b98a138c4b46a6d08f263a552a9a55ba90c2ffe985e1b0875c5ed02debdb8b",
+    "encoding": "exact bytes"
+  },
+  {
+    "original_relative_path": "successor/04-skill-check.log",
+    "stored_relative_path": "successor/04-skill-check.log.json",
+    "utf8_bytes": 162,
+    "sha256": "ac486e78737aac90a7c083939a7d5966bd292bc509e03a31ab756aa8ddf3f758",
+    "encoding": "JSON body UTF-8 without normalization"
+  },
+  {
+    "original_relative_path": "successor/05-skill-test.json",
+    "stored_relative_path": "successor/05-skill-test.json",
+    "utf8_bytes": 515,
+    "sha256": "7f420029d9eb73fb12c53cb0b3719d9b848946fd0fb291cd7f14b7d06dd787f1",
+    "encoding": "exact bytes"
+  },
+  {
+    "original_relative_path": "successor/05-skill-test.log",
+    "stored_relative_path": "successor/05-skill-test.log.json",
+    "utf8_bytes": 793,
+    "sha256": "c0e4d78d98aacc041a87122dc247452c6bd7eb5a2ea6d788b756cd66fd363715",
+    "encoding": "JSON body UTF-8 without normalization"
+  },
+  {
+    "original_relative_path": "successor/06-dogfood-check.json",
+    "stored_relative_path": "successor/06-dogfood-check.json",
+    "utf8_bytes": 444,
+    "sha256": "fa65830d7b21ac06bc6d61575623eca81b0e2c571316cc647d9cfbeaf1d636f4",
+    "encoding": "exact bytes"
+  },
+  {
+    "original_relative_path": "successor/06-dogfood-check.log",
+    "stored_relative_path": "successor/06-dogfood-check.log.json",
+    "utf8_bytes": 37,
+    "sha256": "0a43a526728949dfcfca575ad03ddcde324d16bc923e7d8feb21303de46553db",
+    "encoding": "JSON body UTF-8 without normalization"
+  },
+  {
+    "original_relative_path": "successor/07-dogfood-test.json",
+    "stored_relative_path": "successor/07-dogfood-test.json",
+    "utf8_bytes": 563,
+    "sha256": "4ad423814fa8c2bbc21a5ea6c14342933e451c4d24755993fadc5776cf2abf02",
+    "encoding": "exact bytes"
+  },
+  {
+    "original_relative_path": "successor/07-dogfood-test.log",
+    "stored_relative_path": "successor/07-dogfood-test.log.json",
+    "utf8_bytes": 309,
+    "sha256": "5f5f1be79c6112bd1d5cd391e8865a69eeed8ad897454bc35a907b6b26626d2a",
+    "encoding": "JSON body UTF-8 without normalization"
+  },
+  {
+    "original_relative_path": "successor/08-validation-registry.json",
+    "stored_relative_path": "successor/08-validation-registry.json",
+    "utf8_bytes": 477,
+    "sha256": "e18eec6e26e5bd5c1b19a1f24d00490fc2825597f178eff130a94c417ecd2369",
+    "encoding": "exact bytes"
+  },
+  {
+    "original_relative_path": "successor/08-validation-registry.log",
+    "stored_relative_path": "successor/08-validation-registry.log.json",
+    "utf8_bytes": 65,
+    "sha256": "24b5f738dfcc8594600e8154b70fb855e15729848f497dc311413a02af59c88e",
+    "encoding": "JSON body UTF-8 without normalization"
+  },
+  {
+    "original_relative_path": "successor/09-durable-identity.json",
+    "stored_relative_path": "successor/09-durable-identity.json",
+    "utf8_bytes": 531,
+    "sha256": "5fe40ec856672773d8a196580a8074d17c93b4e46e7a2017efeadeae9d85d311",
+    "encoding": "exact bytes"
+  },
+  {
+    "original_relative_path": "successor/09-durable-identity.log",
+    "stored_relative_path": "successor/09-durable-identity.log.json",
+    "utf8_bytes": 2596,
+    "sha256": "55cccf3df0d2eeb6982827876e22f20df622d12a0ef1053083d38f0103d37d8e",
+    "encoding": "JSON body UTF-8 without normalization"
+  },
+  {
+    "original_relative_path": "successor/10-helper-check.json",
+    "stored_relative_path": "successor/10-helper-check.json",
+    "utf8_bytes": 616,
+    "sha256": "96c4cfacb357c7e0789c7787da5997436781d3d6ffaa47bbd5596b7db27f8738",
+    "encoding": "exact bytes"
+  },
+  {
+    "original_relative_path": "successor/10-helper-check.log",
+    "stored_relative_path": "successor/10-helper-check.log.json",
+    "utf8_bytes": 217,
+    "sha256": "440b091a8d6ec810f16d38b0093a8aaba2153fb40a01347bea608ea1ffeff3a3",
+    "encoding": "JSON body UTF-8 without normalization"
+  },
+  {
+    "original_relative_path": "successor/12-docs-portal.json",
+    "stored_relative_path": "successor/12-docs-portal.json",
+    "utf8_bytes": 484,
+    "sha256": "3d4099d5d0a6ab7ecf49fff495d2ec0a01d75893f1dc726dfe01efb6f7e213c1",
+    "encoding": "exact bytes"
+  },
+  {
+    "original_relative_path": "successor/12-docs-portal.log",
+    "stored_relative_path": "successor/12-docs-portal.log.json",
+    "utf8_bytes": 87,
+    "sha256": "dcae9a4081b328d6f2b7193e48a8512a610eb59512036db92520c641b2549d03",
+    "encoding": "JSON body UTF-8 without normalization"
+  },
+  {
+    "original_relative_path": "successor/13-helper-check-after-cleanup.json",
+    "stored_relative_path": "successor/13-helper-check-after-cleanup.json",
+    "utf8_bytes": 546,
+    "sha256": "cbcacc85faa237d688fa9036071ed797b9e401b4cbda6493852a36d38c9e4e88",
+    "encoding": "exact bytes"
+  },
+  {
+    "original_relative_path": "successor/13-helper-check-after-cleanup.log",
+    "stored_relative_path": "successor/13-helper-check-after-cleanup.log.json",
+    "utf8_bytes": 105,
+    "sha256": "23ee5f1f9ba0216100e81f9a9b092d6353cc2588ff059271b66cbcdfd36f3287",
+    "encoding": "JSON body UTF-8 without normalization"
+  },
+  {
+    "original_relative_path": "successor/15-helper-check-repaired.json",
+    "stored_relative_path": "successor/15-helper-check-repaired.json",
+    "utf8_bytes": 753,
+    "sha256": "f7e71712511ee3ba45bd501398d82088d1bd8fc31170eda0ccae9198f8ca2831",
+    "encoding": "exact bytes"
+  },
+  {
+    "original_relative_path": "successor/15-helper-check-repaired.log",
+    "stored_relative_path": "successor/15-helper-check-repaired.log.json",
+    "utf8_bytes": 336,
+    "sha256": "fb01b4ab96e5ce0dc2ef51bbc78963eadc27bfd504ca465936a894defdf12a60",
+    "encoding": "JSON body UTF-8 without normalization"
+  },
+  {
+    "original_relative_path": "successor/16-helper-test.json",
+    "stored_relative_path": "successor/16-helper-test.json",
+    "utf8_bytes": 2791,
+    "sha256": "1a61bce8872471ee4a0db6185d78b26f4dd00db3e37cd86fcd28598fb50f7c9e",
+    "encoding": "exact bytes"
+  },
+  {
+    "original_relative_path": "successor/16-helper-test.log",
+    "stored_relative_path": "successor/16-helper-test.log.json",
+    "utf8_bytes": 5559,
+    "sha256": "b0a830661cba16913fd63554796bb881d63a5cae28df87be65e2a9bc464e1c4c",
+    "encoding": "JSON body UTF-8 without normalization"
+  },
+  {
+    "original_relative_path": "successor/focused-checks.json",
+    "stored_relative_path": "successor/focused-checks.json",
+    "utf8_bytes": 10137,
+    "sha256": "ed3b09d8da54604fa8ae907693fcb24252c369479d2ab723c1c81b296bdca1c3",
+    "encoding": "exact bytes"
+  },
+  {
+    "original_relative_path": "successor/helper-repaired-results.json",
+    "stored_relative_path": "successor/helper-repaired-results.json",
+    "utf8_bytes": 7030,
+    "sha256": "73cb28aa2912eb8d6c242f00577af4920ff843d1c418873847d42d951559a918",
+    "encoding": "exact bytes"
+  },
+  {
+    "original_relative_path": "successor/helper-repaired-subject-after.json",
+    "stored_relative_path": "successor/helper-repaired-subject-after.json",
+    "utf8_bytes": 1565,
+    "sha256": "63ab5428531601ff36164fd338b34a8e012d024edfc0a66cd8d652e9fea3c8cb",
+    "encoding": "exact bytes"
+  },
+  {
+    "original_relative_path": "successor/helper-repaired-subject-before.json",
+    "stored_relative_path": "successor/helper-repaired-subject-before.json",
+    "utf8_bytes": 1565,
+    "sha256": "63ab5428531601ff36164fd338b34a8e012d024edfc0a66cd8d652e9fea3c8cb",
+    "encoding": "exact bytes"
+  },
+  {
+    "original_relative_path": "successor/helper-repaired-working-diff.patch",
+    "stored_relative_path": "successor/helper-repaired-working-diff.patch.json",
+    "utf8_bytes": 16340,
+    "sha256": "97c4462c90004b61dfc72df68c89057982aa7c6578f09840c1848a1a048fd7ad",
+    "encoding": "JSON body UTF-8 without normalization"
+  },
+  {
+    "original_relative_path": "successor/helper-successor.json",
+    "stored_relative_path": "successor/helper-successor.json",
+    "utf8_bytes": 1038,
+    "sha256": "f2527693bbee4a311fc165f20cabafce3e081e1c4a5617372aaa88fb8e9f8c8d",
+    "encoding": "exact bytes"
+  },
+  {
+    "original_relative_path": "successor/reviewed-working-diff.patch",
+    "stored_relative_path": "successor/reviewed-working-diff.patch.json",
+    "utf8_bytes": 14924,
+    "sha256": "8c5fc399c7afda11e1f09d54215ac0ed4efe98ac5988f1cb2d710e70a91515e9",
+    "encoding": "JSON body UTF-8 without normalization"
+  },
+  {
+    "original_relative_path": "successor/reviewer-bytecode-cleanup.json",
+    "stored_relative_path": "successor/reviewer-bytecode-cleanup.json",
+    "utf8_bytes": 372,
+    "sha256": "7aee0f7162145186d8f043c2e230c6c1d23e66c03c7c3f1c0d9bc7f95c0b661a",
+    "encoding": "exact bytes"
+  },
+  {
+    "original_relative_path": "successor/subject-after.json",
+    "stored_relative_path": "successor/subject-after.json",
+    "utf8_bytes": 1512,
+    "sha256": "bd67442af013962b9642a791d7f6e80c2e15876e713de2f5511de96884311ddd",
+    "encoding": "exact bytes"
+  },
+  {
+    "original_relative_path": "successor/subject-before.json",
+    "stored_relative_path": "successor/subject-before.json",
+    "utf8_bytes": 1512,
+    "sha256": "bd67442af013962b9642a791d7f6e80c2e15876e713de2f5511de96884311ddd",
+    "encoding": "exact bytes"
+  }
+]

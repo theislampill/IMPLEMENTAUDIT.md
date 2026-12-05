@@ -1,0 +1,235 @@
+{
+  "subject_before": {
+    "head": "f0ea4d3bd11fa3cf8fe676d9a0373327ebfeb458",
+    "head_tree": "6dbb9629c48f57e417b1588493a91706d7a30c28",
+    "tracked_diff_sha256": "8c5fc399c7afda11e1f09d54215ac0ed4efe98ac5988f1cb2d710e70a91515e9",
+    "paths": {
+      "docs/maintenance/rlgwo-registry/CURRENT.json": "1d80933cbcaafef7564df70a337a2e6ed954af548f5822d47013b9533d4cf47a",
+      "scripts/check-durable-identities.py": "4be445f6bca82fb9e5e77f559dbfadccd9cc11fbbf4dbdd41771956b1d16ee45",
+      "skills/implementaudit/references/identity-namespaces.json": "b278725f9c8525e1bd61b008c666eb1f922f2f6e7ff8255f34f1a65c60f756fb",
+      "skills/implementaudit/scripts/resolve-durable-identity.py": "dea440f5152e49edca9913956ad9705992b0e5ab24c72222526fb1aa01f6898c",
+      "tests/durable-identity-contract.test.sh": "5a44500ccfd4eef9ea98ba36894c65c52416518ecc18dd63872fa84512073e12",
+      "tests/issue-ready-work-orders.test.sh": "7a634ecb013b86b023135fa3f16a023c3c0ace5cce354c44e42b773e04673385",
+      "skills/implementaudit/references/issue-ready-work-orders.md": "fc9bf75e9a4274af94b6df4ffc863eeae54dc096ea1422db5740b96030493b04",
+      "docs/portal/pages/research-lineage-system-identification.html": "cf83415417e37eb4d646fc56bf2aa6aeba593467bc5e41d9c45ea8b5d7ddd5cf",
+      "docs/research/genealogy/current-programme/v1/families/spr/current/SOURCES.md": "f580924e363d4b505223ac15d34b61785130b51184ca7cf95ae3c00fc0a00879",
+      "docs/research/native-receiving/spr-current-20261205/README.md": "d3c88b4028a39c229e10077aec390535e0ff90faa8f648e1e2e3788d0ac829d4"
+    }
+  },
+  "subject_after": {
+    "head": "f0ea4d3bd11fa3cf8fe676d9a0373327ebfeb458",
+    "head_tree": "6dbb9629c48f57e417b1588493a91706d7a30c28",
+    "tracked_diff_sha256": "8c5fc399c7afda11e1f09d54215ac0ed4efe98ac5988f1cb2d710e70a91515e9",
+    "paths": {
+      "docs/maintenance/rlgwo-registry/CURRENT.json": "1d80933cbcaafef7564df70a337a2e6ed954af548f5822d47013b9533d4cf47a",
+      "scripts/check-durable-identities.py": "4be445f6bca82fb9e5e77f559dbfadccd9cc11fbbf4dbdd41771956b1d16ee45",
+      "skills/implementaudit/references/identity-namespaces.json": "b278725f9c8525e1bd61b008c666eb1f922f2f6e7ff8255f34f1a65c60f756fb",
+      "skills/implementaudit/scripts/resolve-durable-identity.py": "dea440f5152e49edca9913956ad9705992b0e5ab24c72222526fb1aa01f6898c",
+      "tests/durable-identity-contract.test.sh": "5a44500ccfd4eef9ea98ba36894c65c52416518ecc18dd63872fa84512073e12",
+      "tests/issue-ready-work-orders.test.sh": "7a634ecb013b86b023135fa3f16a023c3c0ace5cce354c44e42b773e04673385",
+      "skills/implementaudit/references/issue-ready-work-orders.md": "fc9bf75e9a4274af94b6df4ffc863eeae54dc096ea1422db5740b96030493b04",
+      "docs/portal/pages/research-lineage-system-identification.html": "cf83415417e37eb4d646fc56bf2aa6aeba593467bc5e41d9c45ea8b5d7ddd5cf",
+      "docs/research/genealogy/current-programme/v1/families/spr/current/SOURCES.md": "f580924e363d4b505223ac15d34b61785130b51184ca7cf95ae3c00fc0a00879",
+      "docs/research/native-receiving/spr-current-20261205/README.md": "d3c88b4028a39c229e10077aec390535e0ff90faa8f648e1e2e3788d0ac829d4"
+    }
+  },
+  "subject_unchanged": true,
+  "checks": [
+    {
+      "name": "01-whitespace",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "started_utc": "2026-12-05T17:01:11.608529+00:00",
+      "exit": 0,
+      "seconds": 0.015,
+      "log": "/tmp/spr-successor-20261205/reviews/registry/successor/01-whitespace.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tail": []
+    },
+    {
+      "name": "02-agents-check",
+      "command": [
+        "bash",
+        "scripts/check-agents-bootstrap-budget.sh"
+      ],
+      "started_utc": "2026-12-05T17:01:11.608867+00:00",
+      "exit": 0,
+      "seconds": 0.039,
+      "log": "/tmp/spr-successor-20261205/reviews/registry/successor/02-agents-check.log",
+      "bytes": 59,
+      "sha256": "c47e8d989e268a15722e91902f9a1b4c85d1f391f6fa5b8ee3af306dc0c46a72",
+      "tail": [
+        "check-agents-bootstrap-budget: ok (306 lines, 15140 bytes)"
+      ]
+    },
+    {
+      "name": "03-agents-test",
+      "command": [
+        "bash",
+        "tests/agents-bootstrap-budget.test.sh"
+      ],
+      "started_utc": "2026-12-05T17:01:11.609316+00:00",
+      "exit": 0,
+      "seconds": 0.157,
+      "log": "/tmp/spr-successor-20261205/reviews/registry/successor/03-agents-test.log",
+      "bytes": 92,
+      "sha256": "52559a72e7023b8c77aa3077690befb2d4b799ec3cbf5bc9bfc1293e77231b2a",
+      "tail": [
+        "check-agents-bootstrap-budget: ok (306 lines, 15140 bytes)",
+        "agents-bootstrap-budget.test: ok"
+      ]
+    },
+    {
+      "name": "04-skill-check",
+      "command": [
+        "bash",
+        "scripts/check-skill-bootstrap-budget.sh"
+      ],
+      "started_utc": "2026-12-05T17:01:11.623964+00:00",
+      "exit": 0,
+      "seconds": 0.093,
+      "log": "/tmp/spr-successor-20261205/reviews/registry/successor/04-skill-check.log",
+      "bytes": 162,
+      "sha256": "ac486e78737aac90a7c083939a7d5966bd292bc509e03a31ab756aa8ddf3f758",
+      "tail": [
+        "bootstrap-route: verified source owner; semantic reserve 752 bytes >= 741",
+        "check-skill-bootstrap-budget: ok (401 lines, 21248 bytes; budget 450 lines/22000 bytes)"
+      ]
+    },
+    {
+      "name": "05-skill-test",
+      "command": [
+        "bash",
+        "tests/skill-bootstrap-budget.test.sh"
+      ],
+      "started_utc": "2026-12-05T17:01:11.648271+00:00",
+      "exit": 0,
+      "seconds": 1.282,
+      "log": "/tmp/spr-successor-20261205/reviews/registry/successor/05-skill-test.log",
+      "bytes": 793,
+      "sha256": "c0e4d78d98aacc041a87122dc247452c6bd7eb5a2ea6d788b756cd66fd363715",
+      "tail": [
+        "bootstrap-control: mixed-owner",
+        "bootstrap-control: restored-complete-route",
+        "skill-bootstrap-budget.test: ok"
+      ]
+    },
+    {
+      "name": "06-dogfood-check",
+      "command": [
+        "bash",
+        "scripts/check-dogfood-bootstrap-contract.sh"
+      ],
+      "started_utc": "2026-12-05T17:01:11.717222+00:00",
+      "exit": 0,
+      "seconds": 0.052,
+      "log": "/tmp/spr-successor-20261205/reviews/registry/successor/06-dogfood-check.log",
+      "bytes": 37,
+      "sha256": "0a43a526728949dfcfca575ad03ddcde324d16bc923e7d8feb21303de46553db",
+      "tail": [
+        "check-dogfood-bootstrap-contract: ok"
+      ]
+    },
+    {
+      "name": "07-dogfood-test",
+      "command": [
+        "bash",
+        "tests/dogfood-bootstrap-contract.test.sh"
+      ],
+      "started_utc": "2026-12-05T17:01:11.766931+00:00",
+      "exit": 0,
+      "seconds": 4.932,
+      "log": "/tmp/spr-successor-20261205/reviews/registry/successor/07-dogfood-test.log",
+      "bytes": 309,
+      "sha256": "5f5f1be79c6112bd1d5cd391e8865a69eeed8ad897454bc35a907b6b26626d2a",
+      "tail": [
+        "check-dogfood-bootstrap-contract: typed self-dogfood ok",
+        "check-dogfood-bootstrap-contract: ordinary control ok",
+        "dogfood-bootstrap-contract.test: ok"
+      ]
+    },
+    {
+      "name": "08-validation-registry",
+      "command": [
+        "bash",
+        "scripts/check-validation-registry.sh"
+      ],
+      "started_utc": "2026-12-05T17:01:11.769221+00:00",
+      "exit": 0,
+      "seconds": 0.073,
+      "log": "/tmp/spr-successor-20261205/reviews/registry/successor/08-validation-registry.log",
+      "bytes": 65,
+      "sha256": "24b5f738dfcc8594600e8154b70fb855e15729848f497dc311413a02af59c88e",
+      "tail": [
+        "check-validation-registry: ok (91 tests; one canonical CI route)"
+      ]
+    },
+    {
+      "name": "09-durable-identity",
+      "command": [
+        "bash",
+        "tests/durable-identity-contract.test.sh"
+      ],
+      "started_utc": "2026-12-05T17:01:11.842543+00:00",
+      "exit": 0,
+      "seconds": 18.961,
+      "log": "/tmp/spr-successor-20261205/reviews/registry/successor/09-durable-identity.log",
+      "bytes": 2596,
+      "sha256": "55cccf3df0d2eeb6982827876e22f20df622d12a0ef1053083d38f0103d37d8e",
+      "tail": [
+        "documentary-identity: 46/46 cases passed",
+        "check-durable-identities: ok",
+        "durable-identity-contract.test: ok"
+      ]
+    },
+    {
+      "name": "10-helper-check",
+      "command": [
+        "bash",
+        "scripts/check-helper-reachability.sh"
+      ],
+      "started_utc": "2026-12-05T17:01:16.699255+00:00",
+      "exit": 1,
+      "seconds": 0.087,
+      "log": "/tmp/spr-successor-20261205/reviews/registry/successor/10-helper-check.log",
+      "bytes": 217,
+      "sha256": "440b091a8d6ec810f16d38b0093a8aaba2153fb40a01347bea608ea1ffeff3a3",
+      "tail": [
+        "check-helper-reachability: package population unavailable: canonical_plugin: untracked package member cannot bless its own inventory: skills/implementaudit/scripts/__pycache__/resolve-durable-identity.cpython-312.pyc"
+      ]
+    },
+    {
+      "name": "11-helper-test",
+      "status": "NOT_RUN_DEPENDENCY_FAILURE",
+      "reason": "Helper checker failure must be assessed before duplicating its positive setup."
+    },
+    {
+      "name": "12-docs-portal",
+      "command": [
+        "bash",
+        "scripts/verify-docs-portal.sh"
+      ],
+      "started_utc": "2026-12-05T17:01:12.930311+00:00",
+      "exit": 0,
+      "seconds": 15.046,
+      "log": "/tmp/spr-successor-20261205/reviews/registry/successor/12-docs-portal.log",
+      "bytes": 87,
+      "sha256": "dcae9a4081b328d6f2b7193e48a8512a610eb59512036db92520c641b2549d03",
+      "tail": [
+        "check-docs-portal: ok (67 pages, 67 html files, links resolved)",
+        "verify-docs-portal: ok"
+      ]
+    }
+  ],
+  "reuse": {
+    "test": "tests/issue-ready-work-orders.test.sh",
+    "result": "PASS",
+    "reason": "Canonical namespace registry, work-order owner, and test unchanged since the earlier successful focused occurrence; resolver final positive-list expansion and repo-only navigation do not alter those test inputs.",
+    "log": "/tmp/spr-successor-20261205/reviews/registry/02-issue-ready-work-orders.test.sh.log",
+    "sha256": "ce751ac140f5bf32919ecec0b79ad19e97aafa614b01714a2a867021f6c7e91e"
+  }
+}

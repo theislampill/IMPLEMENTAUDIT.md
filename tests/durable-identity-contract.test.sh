@@ -61,7 +61,7 @@ assert_eq R0037 --require-allocated R0037
 assert_eq R0038 --require-allocated R0038
 assert_eq R0039 --require-allocated R0039
 assert_eq R003A --require-allocated R003A
-for allocated in R003B R003C R003D R003F R0040 R0041 R0043 R0044 R0045; do
+for allocated in R003B R003C R003D R003F R0040 R0041 R0043 R0044 R0045 R0046 R0047 R0048; do
   assert_eq "$allocated" --require-allocated "$allocated"
 done
 for unallocated in R003E R0042 R0049; do

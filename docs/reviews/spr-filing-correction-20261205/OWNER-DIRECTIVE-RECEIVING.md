@@ -64,3 +64,19 @@ Once everything is ready, tell me explicitly that #308 is safe to delete. I will
 Then verify the final tracker state, including the absence of duplicate R-002D identifiers and broken maintained references.
 
 Receiving consequence: prepare and actually file the clean SSD replacement, establish its sole maintained R-002D mapping, preserve the original accepting act and documentary history, and verify all four destinations before a deletion-ready declaration. The owner will delete the polluted issue; the executor must verify the final external absence and uniqueness only after the owner reports that effect. No deletion has occurred or is claimed by preparation.
+
+## Controlling owner reservation and successor commission
+
+The [published owner amendment](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339#issuecomment-7441470625), received at 2026-12-05 16:38:15 UTC, supersedes the earlier executor accepting/closure delegation above:
+
+> I acknowledge and ratify #336's completed closure on the basis of the original SSD acceptance.
+>
+> Continue the remaining filing correction and deletion-safety verification.
+>
+> I reserve SPR's final acceptance, integration authorization and closure pending fresh independent whole-result review of R-0046, R-0047 and R-0048.
+>
+> Complete the handback accordingly.
+
+The commissioning user's successor final-convergence instruction appoints the current executor to recover the published work after connection interruption; complete filing, numbering, reference-integrity and deletion-safety duties; independently assess the complete implementation against the three operative orders; preserve unaffected qualification; and return the exact final candidate, independent judgment and integration recommendation. It again reserves all three SPR accepting decisions, integration authorization and closures to the owner. The user owns manual deletion of #308 after an explicit supported safety finding. No new owner decision or protected authority is inferred.
+
+The successor has independently reconciled the actual main, immutable implementation, filing branch, current issue states and preserved evidence under the standing ordinary-session operational deviation. No controller or native continuity receipt has been fabricated. The current three SPR records remain OPEN; #336 remains CLOSED/completed. Historical wording above records actual earlier directives and is not a current grant for the executor to accept or close SPR.

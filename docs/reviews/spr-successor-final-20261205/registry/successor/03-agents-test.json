@@ -1,0 +1,17 @@
+{
+  "name": "03-agents-test",
+  "command": [
+    "bash",
+    "tests/agents-bootstrap-budget.test.sh"
+  ],
+  "started_utc": "2026-12-05T17:01:11.609316+00:00",
+  "exit": 0,
+  "seconds": 0.157,
+  "log": "/tmp/spr-successor-20261205/reviews/registry/successor/03-agents-test.log",
+  "bytes": 92,
+  "sha256": "52559a72e7023b8c77aa3077690befb2d4b799ec3cbf5bc9bfc1293e77231b2a",
+  "tail": [
+    "check-agents-bootstrap-budget: ok (306 lines, 15140 bytes)",
+    "agents-bootstrap-budget.test: ok"
+  ]
+}
