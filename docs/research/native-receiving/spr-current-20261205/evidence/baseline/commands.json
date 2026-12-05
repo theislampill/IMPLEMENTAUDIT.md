@@ -1,0 +1,241 @@
+[
+  {
+    "ordinal": 1,
+    "command": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "start": "2026-12-05T06:10:08.146843+00:00",
+    "end": "2026-12-05T06:10:08.151132+00:00",
+    "elapsed_seconds": 0.004,
+    "exit_code": 0,
+    "log": "01-git.log",
+    "log_bytes": 0,
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "ordinal": 2,
+    "command": [
+      "bash",
+      "scripts/check-action-selection-contract.sh"
+    ],
+    "start": "2026-12-05T06:10:08.151291+00:00",
+    "end": "2026-12-05T06:10:08.491578+00:00",
+    "elapsed_seconds": 0.34,
+    "exit_code": 0,
+    "log": "02-check-action-selection-contract.sh.log",
+    "log_bytes": 133,
+    "log_sha256": "0c85fa31cf0db2a6bc835cb88a4a344de83273543f5644aabcb39cf42d6492f0"
+  },
+  {
+    "ordinal": 3,
+    "command": [
+      "bash",
+      "tests/action-selection-contract.test.sh"
+    ],
+    "start": "2026-12-05T06:10:08.491929+00:00",
+    "end": "2026-12-05T06:11:11.630435+00:00",
+    "elapsed_seconds": 63.139,
+    "exit_code": 0,
+    "log": "03-action-selection-contract.test.sh.log",
+    "log_bytes": 211,
+    "log_sha256": "86c356ac065169d9a487ce4bbfb413e271e4baf98cbc091da9eee6586d870152"
+  },
+  {
+    "ordinal": 4,
+    "command": [
+      "bash",
+      "scripts/check-acceptance-instrument-discipline.sh"
+    ],
+    "start": "2026-12-05T06:11:11.630884+00:00",
+    "end": "2026-12-05T06:11:11.664268+00:00",
+    "elapsed_seconds": 0.033,
+    "exit_code": 0,
+    "log": "04-check-acceptance-instrument-discipline.sh.log",
+    "log_bytes": 114,
+    "log_sha256": "705d1a87144327abf349ab9b1e431d67044d4f5c44892db2121158b642a00f61"
+  },
+  {
+    "ordinal": 5,
+    "command": [
+      "bash",
+      "tests/acceptance-instrument-discipline.test.sh"
+    ],
+    "start": "2026-12-05T06:11:11.664527+00:00",
+    "end": "2026-12-05T06:11:15.655151+00:00",
+    "elapsed_seconds": 3.991,
+    "exit_code": 0,
+    "log": "05-acceptance-instrument-discipline.test.sh.log",
+    "log_bytes": 164,
+    "log_sha256": "2f7546f5e747db76a7364de1bc344febc19cd6c8073e4777cd335cf842192af2"
+  },
+  {
+    "ordinal": 6,
+    "command": [
+      "bash",
+      "scripts/check-lean-discipline.sh"
+    ],
+    "start": "2026-12-05T06:11:15.658435+00:00",
+    "end": "2026-12-05T06:11:15.685145+00:00",
+    "elapsed_seconds": 0.027,
+    "exit_code": 0,
+    "log": "06-check-lean-discipline.sh.log",
+    "log_bytes": 26,
+    "log_sha256": "c00a4830a11a53df678e459e85d78a7888016f27628647331d139143d7a59294"
+  },
+  {
+    "ordinal": 7,
+    "command": [
+      "bash",
+      "tests/lean-discipline.test.sh"
+    ],
+    "start": "2026-12-05T06:11:15.685438+00:00",
+    "end": "2026-12-05T06:11:24.655323+00:00",
+    "elapsed_seconds": 8.97,
+    "exit_code": 0,
+    "log": "07-lean-discipline.test.sh.log",
+    "log_bytes": 33,
+    "log_sha256": "a68d5562a6eff6c4e98f13492fdecffb7f4e671bd61145e11cc96903c2ea42a1"
+  },
+  {
+    "ordinal": 8,
+    "command": [
+      "bash",
+      "fixtures/semantic-preservation/test-cases.sh"
+    ],
+    "start": "2026-12-05T06:11:24.655959+00:00",
+    "end": "2026-12-05T06:11:24.853713+00:00",
+    "elapsed_seconds": 0.198,
+    "exit_code": 0,
+    "log": "08-test-cases.sh.log",
+    "log_bytes": 2315,
+    "log_sha256": "3a61cb822719e89e3a3c85b689eb312f3e8a0d1ff3fd52eae8259d5473e9ff07"
+  },
+  {
+    "ordinal": 9,
+    "command": [
+      "bash",
+      "scripts/check-package-contract.sh"
+    ],
+    "start": "2026-12-05T06:11:24.854199+00:00",
+    "end": "2026-12-05T06:11:24.918533+00:00",
+    "elapsed_seconds": 0.064,
+    "exit_code": 0,
+    "log": "09-check-package-contract.sh.log",
+    "log_bytes": 21,
+    "log_sha256": "0ad162667b175ec4c22e51cd3510dd12d519bf29b7f1fb3cd9018eeeec07bb04"
+  },
+  {
+    "ordinal": 10,
+    "command": [
+      "bash",
+      "scripts/check-agents-bootstrap-budget.sh"
+    ],
+    "start": "2026-12-05T06:11:24.918902+00:00",
+    "end": "2026-12-05T06:11:24.947872+00:00",
+    "elapsed_seconds": 0.029,
+    "exit_code": 0,
+    "log": "10-check-agents-bootstrap-budget.sh.log",
+    "log_bytes": 59,
+    "log_sha256": "c47e8d989e268a15722e91902f9a1b4c85d1f391f6fa5b8ee3af306dc0c46a72"
+  },
+  {
+    "ordinal": 11,
+    "command": [
+      "bash",
+      "tests/agents-bootstrap-budget.test.sh"
+    ],
+    "start": "2026-12-05T06:11:24.948230+00:00",
+    "end": "2026-12-05T06:11:25.072889+00:00",
+    "elapsed_seconds": 0.125,
+    "exit_code": 0,
+    "log": "11-agents-bootstrap-budget.test.sh.log",
+    "log_bytes": 92,
+    "log_sha256": "52559a72e7023b8c77aa3077690befb2d4b799ec3cbf5bc9bfc1293e77231b2a"
+  },
+  {
+    "ordinal": 12,
+    "command": [
+      "bash",
+      "scripts/check-skill-bootstrap-budget.sh"
+    ],
+    "start": "2026-12-05T06:11:25.073262+00:00",
+    "end": "2026-12-05T06:11:25.149263+00:00",
+    "elapsed_seconds": 0.076,
+    "exit_code": 0,
+    "log": "12-check-skill-bootstrap-budget.sh.log",
+    "log_bytes": 162,
+    "log_sha256": "ac486e78737aac90a7c083939a7d5966bd292bc509e03a31ab756aa8ddf3f758"
+  },
+  {
+    "ordinal": 13,
+    "command": [
+      "bash",
+      "tests/skill-bootstrap-budget.test.sh"
+    ],
+    "start": "2026-12-05T06:11:25.149654+00:00",
+    "end": "2026-12-05T06:11:26.524536+00:00",
+    "elapsed_seconds": 1.375,
+    "exit_code": 0,
+    "log": "13-skill-bootstrap-budget.test.sh.log",
+    "log_bytes": 793,
+    "log_sha256": "c0e4d78d98aacc041a87122dc247452c6bd7eb5a2ea6d788b756cd66fd363715"
+  },
+  {
+    "ordinal": 14,
+    "command": [
+      "bash",
+      "scripts/check-dogfood-bootstrap-contract.sh"
+    ],
+    "start": "2026-12-05T06:11:26.525857+00:00",
+    "end": "2026-12-05T06:11:26.562205+00:00",
+    "elapsed_seconds": 0.036,
+    "exit_code": 0,
+    "log": "14-check-dogfood-bootstrap-contract.sh.log",
+    "log_bytes": 37,
+    "log_sha256": "0a43a526728949dfcfca575ad03ddcde324d16bc923e7d8feb21303de46553db"
+  },
+  {
+    "ordinal": 15,
+    "command": [
+      "bash",
+      "tests/dogfood-bootstrap-contract.test.sh"
+    ],
+    "start": "2026-12-05T06:11:26.562565+00:00",
+    "end": "2026-12-05T06:11:31.304990+00:00",
+    "elapsed_seconds": 4.742,
+    "exit_code": 0,
+    "log": "15-dogfood-bootstrap-contract.test.sh.log",
+    "log_bytes": 309,
+    "log_sha256": "5f5f1be79c6112bd1d5cd391e8865a69eeed8ad897454bc35a907b6b26626d2a"
+  },
+  {
+    "ordinal": 16,
+    "command": [
+      "bash",
+      "scripts/check-validation-registry.sh"
+    ],
+    "start": "2026-12-05T06:11:31.305423+00:00",
+    "end": "2026-12-05T06:11:31.373831+00:00",
+    "elapsed_seconds": 0.068,
+    "exit_code": 0,
+    "log": "16-check-validation-registry.sh.log",
+    "log_bytes": 65,
+    "log_sha256": "24b5f738dfcc8594600e8154b70fb855e15729848f497dc311413a02af59c88e"
+  },
+  {
+    "ordinal": 17,
+    "command": [
+      "bash",
+      "scripts/verify-package.sh"
+    ],
+    "start": "2026-12-05T06:11:31.374264+00:00",
+    "end": "2026-12-05T06:12:51.133482+00:00",
+    "elapsed_seconds": 79.759,
+    "exit_code": 1,
+    "log": "17-verify-package.sh.log",
+    "log_bytes": 1272,
+    "log_sha256": "2ad9349b3dc141d591d4c85f5eacaf40c1c9281e0c1f3ed7a8d665d0e3989a32"
+  }
+]

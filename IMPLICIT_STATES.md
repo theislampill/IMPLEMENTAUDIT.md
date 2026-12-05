@@ -518,6 +518,19 @@ limit. It cannot determine why an author edited packaged text.
   native qualification. Source controls and separate operating limits are in
   `tests/c5-current-source-receiving.py` and
   `docs/maintenance/R0034-ORDINARY-PRO-ROUTE.md`.
+- R0034 V38 separately binds the exact readable compiler and package builder,
+  its expected 77/75 archive populations, the three new governor sources and the
+  route peer/manifest inputs used by the existing builder. V37 and all earlier
+  tuples retain their source identities; its compiler, builder and loader are
+  physically retained in `test-support/r0034-readable-c5-history/`. The held
+  current loader selects V38 by exact length/hash. Wrong current/retained
+  compiler or builder, missing payload/peer members, extra governor sources,
+  unknown profiles and captured-source drift still refuse. The native JOIN
+  reader adds only that exact compiler identity; its host, continuity, worker,
+  RETURN, JOIN and custody guards are unchanged. These source-only controls
+  grant no native operation or host qualification. Canonical run 47570367371's
+  compiler refusal remains adverse evidence, including its continued workflow
+  step despite process exit 1; source repair does not relabel that observation.
 
 ## FINITE-REGISTRY-HISTORICAL-INPUTS
 

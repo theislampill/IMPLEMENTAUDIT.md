@@ -1,0 +1,18 @@
+{
+  "name": "07-dogfood-test",
+  "command": [
+    "bash",
+    "tests/dogfood-bootstrap-contract.test.sh"
+  ],
+  "started_utc": "2026-12-05T17:01:11.766931+00:00",
+  "exit": 0,
+  "seconds": 4.932,
+  "log": "/tmp/spr-successor-20261205/reviews/registry/successor/07-dogfood-test.log",
+  "bytes": 309,
+  "sha256": "5f5f1be79c6112bd1d5cd391e8865a69eeed8ad897454bc35a907b6b26626d2a",
+  "tail": [
+    "check-dogfood-bootstrap-contract: typed self-dogfood ok",
+    "check-dogfood-bootstrap-contract: ordinary control ok",
+    "dogfood-bootstrap-contract.test: ok"
+  ]
+}

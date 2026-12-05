@@ -896,9 +896,11 @@ if not census_only:
                                                        "resolve-durable-identity.py", "dispatch owner")[1])
             if allocation is None:
                 raise SystemExit("check-helper-reachability: Python route probe lacks allocation diagnostic")
-            for identity in ("R0038", "R0039", "R003A"):
+            for identity in ("R0038", "R0039", "R003A", "R0046", "R0047", "R0048"):
                 run_python(allocation, governor_dir, {"<identity>": identity}, True, identity)
-            for identity in ("R003B", "G0001"):  # unallocated/run-local refusal controls
+            projected_registry = json.loads((governor_dir / "references" / "identity-namespaces.json").read_text())
+            next_candidate = projected_registry["namespaces"]["R"]["next_unreserved_candidate"]
+            for identity in ("R003E", "R0042", next_candidate, "G0001"):  # unallocated gaps/future and run-local controls
                 run_python(allocation, governor_dir, {"<identity>": identity}, False)
     # The evaluated candidate supplies skills and fixtures, never the probe
     # program.  The checker invocation root is the authority for F10 behavior.

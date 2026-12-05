@@ -1006,7 +1006,7 @@ def portal_capture_cases(directory):
     assert record["schema"] == "implementaudit.verifier-run.v4"
     portal = record["portal_events"]
     assert portal["complete"] and portal["coverage"] == "FINITE_PORTAL_INVOCATIONS_COMPLETE"
-    assert portal["request"]["profile"] == "DOCS_PORTAL_TEST_V3"
+    assert portal["request"]["profile"] == "DOCS_PORTAL_TEST_V4"
     assert len(portal["events"]) == 49
     events = [json.loads((output / "portal-events" / name / "event.json").read_bytes())
               for name in portal["events"]]
@@ -1214,7 +1214,8 @@ def portal_capture_cases(directory):
 
     # Unsupported source and inherited capture requests refuse before dispatch.
     for relative in ("scripts/build-docs-portal.py", "scripts/check-docs-portal.py", "tests/docs-portal.test.sh",
-                     "scripts/check-public-claim-boundaries.sh", "scripts/check-evolved-programme-docs.py"):
+                     "scripts/verify-docs-portal.sh", "scripts/check-public-claim-boundaries.sh",
+                     "scripts/check-evolved-programme-docs.py"):
         producer = root / relative
         with changed_file(producer, producer.read_bytes() + b"\n# unreviewed source successor\n"):
             bad = directory / ("portal-stale-" + producer.name)

@@ -1,0 +1,17 @@
+{
+  "name": "12-docs-portal",
+  "command": [
+    "bash",
+    "scripts/verify-docs-portal.sh"
+  ],
+  "started_utc": "2026-12-05T17:01:12.930311+00:00",
+  "exit": 0,
+  "seconds": 15.046,
+  "log": "/tmp/spr-successor-20261205/reviews/registry/successor/12-docs-portal.log",
+  "bytes": 87,
+  "sha256": "dcae9a4081b328d6f2b7193e48a8512a610eb59512036db92520c641b2549d03",
+  "tail": [
+    "check-docs-portal: ok (67 pages, 67 html files, links resolved)",
+    "verify-docs-portal: ok"
+  ]
+}

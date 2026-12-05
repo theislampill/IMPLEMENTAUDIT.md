@@ -1,0 +1,34 @@
+{
+  "baseline": {
+    "skills/implementaudit/SKILL.md": "f48feeb938a21516c7757915d59e313f49911acbbb587ce0b815fb14b5610bb7",
+    "skills/audit-state/SKILL.md": "14caf13c42a49b335197fb24a632a9fb3ebc51b26947f311cde4a7e5b6b05a8d",
+    "skills/audit-assess/SKILL.md": "6f5d5738b9efd5fa5d4c35868400220458a2f81179d4081fce508ef65c3f72e4",
+    "skills/audit-implement/SKILL.md": "434b8383f3b26b1740e396abbf9652e7ae2951270c2531bc90799f3c09d9d0be",
+    "skills/audit-andon/SKILL.md": "15beaf5a6209000d1f2dbfd23ba0aa29cce425cf01dcd7fd9b4804d4e0e7bd68",
+    "skills/implementaudit/references/planning-depth.md": "ff6e7ef2a93715cc0aadf46b1806004a9641a799a83965fd2a9e302e79534c08",
+    "skills/implementaudit/references/phase-design.md": "357260e9d060fe0e878d0e315ca36b80c7a4d9431a2f9900598a3aa7d9923631",
+    "skills/implementaudit/references/audit-playbook.md": "84cbcc6b332431c0b2b760a3d8406579379023c1acf47de212c85aa1f55c984a",
+    "skills/implementaudit/references/transcript-contract.md": "4d45e59ec4296ecf96d9fba1ef9e1f02d9f52c1283bfad24ec416cfd91fb2566",
+    "skills/implementaudit/references/child-agents.md": "7becbb9b00b0e6a065bd0c94e75b3d195c4547d7d8569b721f185966de7fa103",
+    "skills/implementaudit/references/continuity.md": "e5cb92461b39b70cabc333aea6c157c44d939e6727ef49d440a33a3c880d14e1",
+    "skills/implementaudit/references/plan-lifecycle.md": "1e283fec5f5b78b8a5ea5bbbfedfa452df516f8a5f5bbcfbb816f54603d5a6fa",
+    "skills/implementaudit/references/routing.md": "3bcb44f11ec26370d4330f95d06a38c4267403a58757f818e69970cd9a026222",
+    "skills/implementaudit/references/repo-state-comparison.md": "e05daf50dea4480b11a6129355c21664fcab66fdd0fd93318313a0d8afc9b961"
+  },
+  "candidate_source": {
+    "skills/implementaudit/SKILL.md": "f48feeb938a21516c7757915d59e313f49911acbbb587ce0b815fb14b5610bb7",
+    "skills/audit-state/SKILL.md": "14caf13c42a49b335197fb24a632a9fb3ebc51b26947f311cde4a7e5b6b05a8d",
+    "skills/audit-assess/SKILL.md": "6f5d5738b9efd5fa5d4c35868400220458a2f81179d4081fce508ef65c3f72e4",
+    "skills/audit-implement/SKILL.md": "434b8383f3b26b1740e396abbf9652e7ae2951270c2531bc90799f3c09d9d0be",
+    "skills/audit-andon/SKILL.md": "15beaf5a6209000d1f2dbfd23ba0aa29cce425cf01dcd7fd9b4804d4e0e7bd68",
+    "skills/implementaudit/references/planning-depth.md": "f1d0e6c3fa880ce1ce2e0213df9b8f7ce1975fbb33f5a0bffcc8545a455eb24c",
+    "skills/implementaudit/references/phase-design.md": "008a67cf358f548c107d63fbe78d606f7d4ee0d6104ebf35f6dd12da3501e466",
+    "skills/implementaudit/references/audit-playbook.md": "1bee42bb7aeea74b348cbaf9f2f524f4156a5c23f6c7e0e0b44d7d6930ca597f",
+    "skills/implementaudit/references/transcript-contract.md": "3a04edbf8033b589e1ffae431e3eea163125331fa7d9d248c95ce7b5f4bd446a",
+    "skills/implementaudit/references/child-agents.md": "7becbb9b00b0e6a065bd0c94e75b3d195c4547d7d8569b721f185966de7fa103",
+    "skills/implementaudit/references/continuity.md": "e5cb92461b39b70cabc333aea6c157c44d939e6727ef49d440a33a3c880d14e1",
+    "skills/implementaudit/references/plan-lifecycle.md": "1e283fec5f5b78b8a5ea5bbbfedfa452df516f8a5f5bbcfbb816f54603d5a6fa",
+    "skills/implementaudit/references/routing.md": "3bcb44f11ec26370d4330f95d06a38c4267403a58757f818e69970cd9a026222",
+    "skills/implementaudit/references/repo-state-comparison.md": "e05daf50dea4480b11a6129355c21664fcab66fdd0fd93318313a0d8afc9b961"
+  }
+}

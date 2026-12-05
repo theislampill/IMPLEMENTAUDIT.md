@@ -98,7 +98,8 @@ class NativeJoinReader:
         # Exact source successors do not qualify a live native operation.
         require(digest(raw) in (
             '4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265',
-            'f38775639b47d60451236728ad6fd4620bfb1169ccf993db59bf79b08770102a'),
+            'f38775639b47d60451236728ad6fd4620bfb1169ccf993db59bf79b08770102a',
+            '873654f68ee074029df44b6bc04e1d296d40d3ec7ea25282e22c9ed4bd91d334'),
                 'unqualified native compiler')
         compiler = types.ModuleType('_native_join_compiler')
         compiler.__file__ = str(source)

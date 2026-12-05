@@ -1,0 +1,163 @@
+{
+  "version": "SPR-L2-2026-12-05-r5",
+  "status": "AUTHOR_FROZEN_FOR_NONAUTHOR_DOCUMENTARY_REVIEW",
+  "id": "R-0047",
+  "id_status": "Provisional until actual authoritative registry allocation/publication/readback",
+  "author": "/root/spr_l2_filing",
+  "lost_v4_core_sha256": "093bc31564905f6b7684223497fc7665b9b107819281d03552fc4bb61c6ae53a",
+  "lost_v4_manifest_sha256": "daf50688acf7f9f3d34d2af6e323144b16c7c4232077aaea754daabfa5584c47",
+  "exact_v4_core_recovery": false,
+  "current_r5_independent_review": "PENDING",
+  "scientific_region_exact_recovery": true,
+  "current_full69rows_unchanged": true,
+  "product_frozen_head": "99658af477e2e17206f9fa044edaa20f4aa21a3b",
+  "product_frozen_tree": "89b757ad045f5bd5c52c9b388f786b5fd4460ce2",
+  "current_ssd_destination": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/336",
+  "publication_parts": [
+    "SPR-L2-Specification-Part1.md",
+    "SPR-L2-Specification-Part2.md",
+    "SPR-L2-Scientific-Annex.md",
+    "SPR-L2-Current-Execution-Part1.md",
+    "SPR-L2-Current-Execution-Part2.md"
+  ],
+  "checks": {
+    "scientific_region_matches_original_digest": true,
+    "all69_original_rows_equal": true,
+    "all69_current_full_rows_equal_git_source": true,
+    "current_disposition_counts": {
+      "CONDITIONAL_SPECIALIST_METHOD_NO_NEW_IMPLEMENTATION": 21,
+      "IMPLEMENTED_SHARED_OWNER_CLARIFICATION": 22,
+      "PRESERVE_EXISTING_NATIVE_MECHANISM": 26
+    },
+    "incident24_display_set_exact": true,
+    "publication_part1_full_core_prefix": true,
+    "publication_part2_full_core_suffix": true,
+    "publication_parts_retained_link_definitions": true,
+    "execution_display69rows": true,
+    "all_publication_under60000chars": true,
+    "execution_splits_all69rows_exact": true
+  },
+  "files": [
+    {
+      "path": "SPR-L2-Specification.md",
+      "bytes": 84963,
+      "characters": 84723,
+      "sha256": "ea954656429c05933a9965eac49912e56d58ec8aa19492ce4287578efe20984f"
+    },
+    {
+      "path": "SPR-L2-Specification-Part1.md",
+      "bytes": 53705,
+      "characters": 53549,
+      "sha256": "c6f73cb4f8c218597f1757c6b9f11ac0f3be6f1b4bd99f184456bffda94cb60d"
+    },
+    {
+      "path": "SPR-L2-Specification-Part2.md",
+      "bytes": 32511,
+      "characters": 32425,
+      "sha256": "00877b89c2c10e6cf80d195ad1d6eed63e90aefa95ae0db14e228a61c0b40a2b"
+    },
+    {
+      "path": "SPR-L2-Scientific-Annex.md",
+      "bytes": 57638,
+      "characters": 57574,
+      "sha256": "880177c3ac2989e33f782851d0f4288c7b9c3b9aec956b1d478310fdd7b6733a"
+    },
+    {
+      "path": "SPR-L2-Current-Execution-Annex.md",
+      "bytes": 66657,
+      "characters": 66069,
+      "sha256": "ee12975fad45dd1df16f2756e0553bf505c4039a9d6605f2ce421a71a1977bb5"
+    },
+    {
+      "path": "SPR-L2-Depth-Comparison.md",
+      "bytes": 18802,
+      "characters": 18757,
+      "sha256": "73a7a8f332faae4afb66939de946f69524c3693f1adbb4457479961e30eca9a1"
+    },
+    {
+      "path": "L2-Current-Incorporation-Projection.json",
+      "bytes": 257477,
+      "characters": 257430,
+      "sha256": "a309a7747bb405b28c5a67238811884687815af2f7bc5410b03c6f3f6377d04d"
+    },
+    {
+      "path": "R5-RECONSTITUTION-CHECKS.json",
+      "bytes": 651,
+      "characters": 651,
+      "sha256": "3435699ba5c4b51ad214d9263989caea2cbd6d510d25623f5ea4f878ccefb849"
+    },
+    {
+      "path": "sources/L2-EXACT-SCIENTIFIC-SECTIONS.md",
+      "bytes": 55578,
+      "characters": 55516,
+      "sha256": "2b849187b62c4b1ea83b6b278c2b4a808522cf16514ca2f4a02d6169348c6497"
+    },
+    {
+      "path": "sources/ORIGINAL-L2-ANNEX-v5.md",
+      "bytes": 61292,
+      "characters": 61213,
+      "sha256": "60034621d1d294100409e083728c159638882f5f28f4d2b6719e663271787a0d"
+    },
+    {
+      "path": "reviews/L2-INDEPENDENT-v4-EXACT-RECOVERY.md",
+      "bytes": 37054,
+      "characters": 36972,
+      "sha256": "21a8267798830a18d4a9253644a863533222429738ffa36aff353317153010ff"
+    },
+    {
+      "path": "SPR-L2-Current-Execution-Part1.md",
+      "bytes": 42023,
+      "characters": 41661,
+      "sha256": "cce3a1804e5ce84500b50096ebfb77d9e86828cd1aa9d7b9100749e3093f35c7"
+    },
+    {
+      "path": "SPR-L2-Current-Execution-Part2.md",
+      "bytes": 26070,
+      "characters": 25842,
+      "sha256": "2b513251841f75e4794e009069856a3fe828b6c4540e241b7d2d890546c7e54d"
+    }
+  ],
+  "limits": [
+    "Oldv4 independent PASS is not automatically a verdict on r5.",
+    "Historical comparator/scientific facts are reused at explicit unchanged applicability; current r5 content needs actual documentary review.",
+    "No product/scientific/model/native qualification rerun is performed or asserted.",
+    "Actual SPR destinations and shared allocation links require publication/backfill/readback.",
+    "Separate entitled L2acceptance, completed closure, owner-reserved merge, user#308deletion and final external-state integrity remain distinct acts."
+  ],
+  "source_capture_repair": {
+    "source": "Decoded exact historical original body, archive commit9c7fc83b0d8e381610f29b7d6d872a07a1257ba0",
+    "original_bytes": 61292,
+    "original_sha256": "60034621d1d294100409e083728c159638882f5f28f4d2b6719e663271787a0d",
+    "prior_capture_extra_final_LF": true,
+    "prior_capture_preserved": "sources/ORIGINAL-L2-ANNEX-v5-INTAKE-CAPTURE-extraLF.md",
+    "scientific_region_unchanged": true,
+    "core_and_publication_unchanged": true
+  },
+  "documentary_revision": 3,
+  "bounded_repairs": [
+    {
+      "id": "L2-R5-F01",
+      "status": "AUTHOR_REPAIRED_PENDING_INDEPENDENT_RECHECK",
+      "source": "Exact shared original D[34]/D[35], SPR-B17-D09/D10, and AnnexS",
+      "prior_inaccuracy": "Incident table substituted temporal/monitoring semantics for capability/privacy access versus copy-use relation.",
+      "repair": "Replace the one erroneous consequence cell in core and Part1 with actual grant/read enforcement and independently stated no-read/no-linkage restriction, cached-copy/bypass/mediation limits and no authority transfer.",
+      "changed_files": [
+        "SPR-L2-Specification.md",
+        "SPR-L2-Specification-Part1.md"
+      ],
+      "product_science_and_other_publication_unchanged": true,
+      "preimages": "pre-r5-F01-repair/"
+    },
+    {
+      "id": "L2-R5-DIRECTION-RECEIVING",
+      "status": "EXACT_ORIGINAL_EXCERPTS_PENDING_REVIEW",
+      "reason": "Following actual F01, replace all12pair consequence summaries with exact24original forward/reverse AnnexS receiving statements to preserve distinct actual source contributions; B15 original identity/square control remains distinct from A2 raw/abstract control.",
+      "changed_files": [
+        "SPR-L2-Specification.md",
+        "SPR-L2-Specification-Part1.md"
+      ],
+      "preimages": "pre-r5-exact-incident-receiving/",
+      "science_product_and_other_publication_unchanged": true
+    }
+  ]
+}

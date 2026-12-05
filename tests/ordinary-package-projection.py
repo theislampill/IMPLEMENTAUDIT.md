@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import ast
 import contextlib
+import difflib
 import hashlib
 import importlib.util
 import inspect
@@ -30,6 +31,20 @@ def load(name, path):
     sys.modules[name] = module
     spec.loader.exec_module(module)
     return module
+
+
+def received_transcript_composition(before, spr, retained_r0034, candidate):
+    """Receive the exact integrated SPR insertion and retained R-0034 appendix."""
+    if not retained_r0034.startswith(before) or len(retained_r0034) <= len(before):
+        return False
+    changes = difflib.SequenceMatcher(
+        None, before.splitlines(keepends=True), spr.splitlines(keepends=True),
+        autojunk=False).get_opcodes()
+    # The received SPR subject adds one bounded block. Every earlier byte and
+    # its order remain; a deletion or replacement cannot become an insertion.
+    if [change[0] for change in changes] != ['equal', 'insert', 'equal']:
+        return False
+    return candidate == spr + retained_r0034[len(before):]
 
 
 def main():
@@ -113,7 +128,32 @@ def main():
         relative = 'skills/implementaudit/references/' + name
         before = subprocess.check_output(['git', '-C', str(ROOT), 'show', '94d3da1931bf042e110540564e73288015a80aa6:' + relative])
         after = (ROOT / relative).read_bytes()
-        check('all-prior-instruction-bytes-preserved-' + name, after.startswith(before) and len(after) > len(before))
+        if name == 'transcript-contract.md':
+            # SPR's actual integrated source inserts eight lines inside the old
+            # document. Receive that exact source and the already-published
+            # R-0034 appendix; neither contribution may be omitted or rewritten.
+            spr = subprocess.check_output(['git', '-C', str(ROOT), 'show',
+                'e8019e861e547e620f4ec81785692e51e8836d80:' + relative])
+            retained = subprocess.check_output(['git', '-C', str(ROOT), 'show',
+                '2ff3c94fe495a7ed2d399973f249eb06541c74be:' + relative])
+            check('all-prior-instruction-bytes-preserved-' + name,
+                  received_transcript_composition(before, spr, retained, after))
+            tail = retained[len(before):]
+            for label, incoming, candidate in (
+                ('lost-prior-byte', spr[:-1], spr[:-1] + tail),
+                ('replaced-prior-byte', b'!' + spr[1:], b'!' + spr[1:] + tail),
+                ('missing-spr-insertion', spr, retained),
+                ('missing-r0034-appendix', spr, spr),
+                ('truncated-r0034-appendix', spr, spr + tail[:-1]),
+                ('duplicated-spr', spr, spr + spr + tail),
+                ('reordered-r0034-appendix', spr, tail + spr),
+                ('changed-r0034-appendix', spr, spr + tail[:-1] + b'!'),
+            ):
+                check('instruction-composition-refuses-' + label,
+                      not received_transcript_composition(before, incoming, retained, candidate))
+        else:
+            check('all-prior-instruction-bytes-preserved-' + name,
+                  after.startswith(before) and len(after) > len(before))
     relative = 'source-peers/native-runtime/skills/implementaudit/references/route-obligations.md'
     before = subprocess.check_output(['git', '-C', str(ROOT), 'show', '94d3da1931bf042e110540564e73288015a80aa6:' + relative])
     check('full-repository-reference-preserved-with-additive-selector-guidance',

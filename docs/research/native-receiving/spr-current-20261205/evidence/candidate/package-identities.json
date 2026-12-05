@@ -1,0 +1,38 @@
+[
+  {
+    "occurrence": "baseline",
+    "file": "IMPLEMENTAUDIT.plugin.zip",
+    "bytes": 596631,
+    "sha256": "7c43a60d80894e011f8204fb33f154507163b029954dbd5b40448c4677298be4"
+  },
+  {
+    "occurrence": "baseline",
+    "file": "IMPLEMENTAUDIT.skill",
+    "bytes": 592031,
+    "sha256": "8cfe04acf01023319ab1849790572d35b51edf072d0674f58e0a9102d3ad11f6"
+  },
+  {
+    "occurrence": "candidate",
+    "file": "IMPLEMENTAUDIT.plugin.zip",
+    "bytes": 598444,
+    "sha256": "278325158bd22752d84ebfac449f481bebff74f3b226ebd0d539ede72f8618d1"
+  },
+  {
+    "occurrence": "candidate",
+    "file": "IMPLEMENTAUDIT.skill",
+    "bytes": 593849,
+    "sha256": "d768e3ff813468eca5e5bd79d689859b339f5127b204ec6ab7a82543d989de24"
+  },
+  {
+    "occurrence": "recovery",
+    "file": "IMPLEMENTAUDIT.plugin.zip",
+    "bytes": 596625,
+    "sha256": "826cb4188ab9f1952e8678f2085a311d1e43668a0c8fce16d102a41ee1a922de"
+  },
+  {
+    "occurrence": "recovery",
+    "file": "IMPLEMENTAUDIT.skill",
+    "bytes": 592028,
+    "sha256": "6e73b31fb865b480efbcfcf7a04cc0a9ee9de4cb0608dabe0c2d08536dc04cf1"
+  }
+]

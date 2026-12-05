@@ -95,10 +95,24 @@ class ProfileControls(unittest.TestCase):
         a, b = defs(full), defs(normal)
         public = {name for name in a if not name.startswith('_')}
         self.assertEqual(len(public),105)
+        self.assertEqual(len(public - {'materialize_c02_owner_revisions_v1'}),104)
         for name in public | {'_c02_read_correction_v1','_c02_retained_decisions_v1',
                 '_c02_admission_material_v1','_c02_validate_admission_record_v1','_read_generation_evidence_v1',
-                '_private_native_input_selection_v1','_native_selection_v1','_h0_mechanical_source_template_v1','_mkdir_safe'}:
-            if name == "git_environment" and arguments.role == "canonical_plugin":
+                '_private_native_input_selection_v1','_native_selection_v1','_h0_mechanical_source_template_v1','_mkdir_safe',
+                '_C02PublicationInputs','_c02_compose_live_inputs_v1'}:
+            if name == 'materialize_c02_owner_revisions_v1':
+                # Explicit exception: 104 public bodies remain exact under the
+                # existing role rules. This closed native effect keeps its ABI,
+                # documentation, Git scope and original initial live guard.
+                self.assertEqual(ast.dump(a[name].args),ast.dump(b[name].args))
+                self.assertEqual(ast.get_docstring(a[name]),ast.get_docstring(b[name]))
+                self.assertEqual([ast.dump(n) for n in a[name].decorator_list],
+                                 [ast.dump(n) for n in b[name].decorator_list])
+                self.assertEqual([ast.dump(n) for n in a[name].body[:2]],
+                                 [ast.dump(n) for n in b[name].body[:2]])
+                self.assertEqual(len(b[name].body),3)
+                self.assertIsInstance(b[name].body[-1],ast.Raise)
+            elif name == "git_environment" and arguments.role == "canonical_plugin":
                 # The separately received role delta replaces only its explicit
                 # Pro propagation branch; every default environment statement
                 # and the ordinary profile's remaining public bodies are exact.
@@ -136,25 +150,33 @@ class ProfileControls(unittest.TestCase):
             self.assertEqual(expected, actual)
         self.assertEqual(set(a)-set(b), {'_hold_native_input_image_v1','_native_preparation_source_v1',
             '_NativePreparationConsumerV1','_native_preparation_require_consumer_v1','_validate_native_revision_v1',
-            '_resolve_c02_materializer_capabilities_v1','_c02_withdraw_owned_revision_v1','_C02OwnedOperation'})
+            '_resolve_c02_materializer_capabilities_v1','_c02_withdraw_owned_revision_v1','_C02OwnedOperation',
+            '_resolve_c02_source_owner_v1'})
 
     def test_invalid_controller_refusal_is_unchanged(self):
         for value in (None, '', 'UPPER', 'a'*49):
             replies = [self.message(lambda m=m: m._resolve_native_input_state_v1(NATIVE,value)) for m in self.modules]
             self.assertEqual(replies,[('NativeInputError','NATIVE_INPUT_EXISTING_OWNER_SELECTION_ABSENT')]*2)
 
-    def test_closed_interval_selection_changes_only_its_private_body(self):
+    def test_closed_c02_selection_has_one_explicit_public_body_exception(self):
         before, after = (ast.parse(raw) for raw in (self.interval_predecessor, PROJECTED.read_bytes()))
         defs = lambda tree: {n.name:n for n in tree.body if isinstance(n,(ast.FunctionDef,ast.ClassDef))}
         old, new = defs(before), defs(after)
-        self.assertEqual(old.keys(), new.keys())
-        self.assertEqual([name for name in old if ast.dump(old[name]) != ast.dump(new[name])],
-                         ['_c02_project_owned_interval_v1'])
+        self.assertEqual(set(old)-set(new), {'_resolve_c02_source_owner_v1'})
+        self.assertEqual(set(new)-set(old), set())
+        selected = {'_c02_project_owned_interval_v1','_c02_source_census_v1',
+                    'materialize_c02_owner_revisions_v1'}
+        self.assertEqual({name for name in new if ast.dump(old[name]) != ast.dump(new[name])}, selected)
         self.assertEqual([ast.dump(n) for n in before.body if not isinstance(n,(ast.FunctionDef,ast.ClassDef))],
                          [ast.dump(n) for n in after.body if not isinstance(n,(ast.FunctionDef,ast.ClassDef))])
-        name = '_c02_project_owned_interval_v1'
-        self.assertEqual(ast.dump(old[name].args), ast.dump(new[name].args))
-        self.assertEqual(ast.get_docstring(old[name]), ast.get_docstring(new[name]))
+        for name in selected:
+            self.assertEqual(ast.dump(old[name].args), ast.dump(new[name].args))
+            self.assertEqual(ast.get_docstring(old[name]), ast.get_docstring(new[name]))
+            self.assertEqual([ast.dump(n) for n in old[name].decorator_list],
+                             [ast.dump(n) for n in new[name].decorator_list])
+        for name in ('_c02_source_census_v1','materialize_c02_owner_revisions_v1'):
+            self.assertEqual([ast.dump(n) for n in old[name].body[:2]],
+                             [ast.dump(n) for n in new[name].body[:2]])
 
     def test_materializer_initial_live_refusal_precedes_source_or_effect(self):
         results = []
@@ -192,6 +214,82 @@ class ProfileControls(unittest.TestCase):
             self.assertEqual(self.message(lambda: m._c02_project_owned_interval_v1(self.context(), {}, {})),
                              ('RotationError', 'C02 accepting effect requires the existing owned-stdio live operation'))
 
+    def test_census_and_preparation_preserve_arguments_refusal_and_scope_cleanup(self):
+        for entry in ('_c02_source_census_v1','prepare_c02_correction_v1'):
+            results=[]
+            for m in self.modules:
+                calls=[]
+                @contextlib.contextmanager
+                def scope(*args):
+                    calls.append('scope-open')
+                    try: yield
+                    finally: calls.append('scope-close')
+                def argument(name):
+                    calls.append(name)
+                    return object()
+                real_require=m._c02_require_live_operation_v1
+                def require(context):
+                    calls.append('live-guard')
+                    return real_require(context)
+                with contextlib.ExitStack() as patches:
+                    patches.enter_context(mock.patch.object(m._CUSTODY,'git_scope',side_effect=scope))
+                    patches.enter_context(mock.patch.object(m,'fixed_git',return_value='not-invoked'))
+                    patches.enter_context(mock.patch.object(m,'git_environment',return_value={}))
+                    patches.enter_context(mock.patch.object(m,'_c02_require_live_operation_v1',side_effect=require))
+                    for name in ('exact_authority_token','invalidation_record','_resolve_c02_source_owner_v1',
+                                 'managed','read_ref','read_blob','write_blob','update_refs'):
+                        patches.enter_context(mock.patch.object(m,name,create=True,
+                            side_effect=AssertionError('closed census crossed '+name)))
+                    result=self.message(lambda: getattr(m,entry)(self.context(),argument('token'),argument('decision')))
+                results.append((result,calls))
+            expected=['token','decision','live-guard']
+            if entry=='prepare_c02_correction_v1': expected=['token','decision','scope-open','live-guard','scope-close']
+            self.assertEqual(results[0],results[1])
+            self.assertEqual(results[1],(('RotationError','C02 accepting effect requires the existing owned-stdio live operation'),expected))
+
+    def test_fresh_admission_keeps_its_read_prefix_before_closed_census(self):
+        results=[]
+        for m in self.modules:
+            calls=[]
+            def read_correction(context,oid):
+                calls.append(('correction-read',oid))
+                return {'observation':{'invalidation_oid':'a'*40},'decision':{}}
+            real_require=m._c02_require_live_operation_v1
+            def require(context):
+                calls.append(('live-guard',context['controller']))
+                return real_require(context)
+            with mock.patch.object(m,'_c02_read_correction_v1',side_effect=read_correction), \
+                 mock.patch.object(m,'_c02_require_live_operation_v1',side_effect=require), \
+                 mock.patch.object(m,'_c02_admission_material_v1',side_effect=AssertionError('admission tail reached')):
+                result=self.message(lambda: m._c02_fresh_admission_v1(self.context(),'b'*40,{}))
+            results.append((result,calls))
+        self.assertEqual(results[0],results[1])
+        self.assertEqual(results[1],(('RotationError','C02 accepting effect requires the existing owned-stdio live operation'),
+            [('correction-read','b'*40),('live-guard','profile-control')]))
+
+    def test_selected_c02_entries_refuse_if_live_guard_unexpectedly_returns(self):
+        m=self.ordinary
+        for entry in ('_c02_project_owned_interval_v1','_c02_source_census_v1','materialize_c02_owner_revisions_v1'):
+            calls=[]
+            @contextlib.contextmanager
+            def scope(*args):
+                calls.append('scope-open')
+                try: yield
+                finally: calls.append('scope-close')
+            context=self.context()
+            with contextlib.ExitStack() as patches:
+                patches.enter_context(mock.patch.object(m._CUSTODY,'git_scope',side_effect=scope))
+                patches.enter_context(mock.patch.object(m,'fixed_git',return_value='not-invoked'))
+                patches.enter_context(mock.patch.object(m,'git_environment',return_value={}))
+                guard=patches.enter_context(mock.patch.object(m,'_c02_require_live_operation_v1',return_value=object()))
+                for name in ('exact_authority_token','invalidation_record','rotation_lease','native_resume_source',
+                             'read_ref','read_refs','read_blob','write_blob','update_refs'):
+                    patches.enter_context(mock.patch.object(m,name,side_effect=AssertionError('closed tail crossed '+name)))
+                result=self.message(lambda: getattr(m,entry)(context,object(),{}))
+                guard.assert_called_once_with(context)
+            self.assertEqual(result,('RotationError','C02 accepting effect requires the existing owned-stdio live operation'))
+            self.assertEqual(calls,['scope-open','scope-close'] if entry=='materialize_c02_owner_revisions_v1' else [])
+
     def test_interval_projection_rejects_new_setters_aliases_and_consumers(self):
         variants = {
             'setter': b'\n_C02_LIVE_OPERATION_V1.set(None)\n',
@@ -199,6 +297,11 @@ class ProfileControls(unittest.TestCase):
             'read': b'\nnew_operation_read = _C02_LIVE_OPERATION_V1.get()\n',
             'observer': b'\ndef new_interval_consumer(context, interval, original):\n    return _c02_project_owned_interval_v1(context, interval, original)\n',
             'indirect': b"\nnew_operation_name = '_C02_LIVE_OPERATION_V1'\n",
+            'census-consumer': b'\ndef new_census_consumer(context, token, decision):\n    return _c02_source_census_v1(context, token, decision)\n',
+            'resolver-consumer': b'\ndef new_resolver_consumer(context, request):\n    return _resolve_c02_source_owner_v1(context, request)\n',
+            'resolver-alias': b'\nresolver_alias = _resolve_c02_source_owner_v1\n',
+            'indirect-census': b"\nnew_census_name = '_c02_source_census_v1'\n",
+            'indirect-resolver': b"\nnew_resolver_name = '_resolve_c02_source_owner_v1'\n",
         }
         for name, addition in variants.items():
             with self.subTest(name=name), self.assertRaises(self.package.ContractError):
@@ -213,6 +316,14 @@ class ProfileControls(unittest.TestCase):
             self.assertEqual(self.interval_predecessor.count(old), 1)
             with self.assertRaises(self.package.ContractError):
                 self.package._ordinary_claim_interval_projection(self.interval_predecessor.replace(old, new, 1))
+        tree=ast.parse(self.interval_predecessor)
+        for name in ('_c02_source_census_v1','_resolve_c02_source_owner_v1',
+                     'prepare_c02_correction_v1','_c02_fresh_admission_v1','materialize_c02_owner_revisions_v1'):
+            node=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name==name)
+            lines=self.interval_predecessor.splitlines(keepends=True)
+            lines.insert(node.body[0].lineno-1,b'    # Changed source owner needs receiving.\n')
+            with self.subTest(owner=name),self.assertRaises(self.package.ContractError):
+                self.package._ordinary_claim_interval_projection(b''.join(lines))
 
     def test_absent_durable_source_refusal_is_unchanged(self):
         replies=[]

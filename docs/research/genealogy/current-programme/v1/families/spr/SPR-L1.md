@@ -2,7 +2,7 @@
 
 > **Current scientific edition — 13 November 2026.** Read the [substantive current research](current/SPR-L1.md) for the public scientific account, corrected predicates, guards, contrary findings and evidence limits. The record below is the earlier documentary cutoff. Its generic PENDING/private/no-public-body statements are dated history and do not describe the current edition. Historical scientific bodies and their original source identities remain unchanged.
 
-> **SPR-L1 source exception:** the original final certificate, final-subject/review join and both final reviews remain unavailable. The complete r4 candidate is also unavailable in current recovery; available selected ledgers and the earlier account do not replace that proof. See the [precise current limit](current/SOURCES.md#spr-l1).
+> **SPR-L1 source correction — 5 December 2026:** the complete r4 author candidate and all 6,265 declared payloads are recovered and hash-checked. The original final certificate, final-subject/review join and both final reviews remain unavailable. The earlier unavailable-candidate observation is superseded at this scope; author recovery does not replace final proof. See the [dated correction and precise limit](current/SOURCES.md#spr-l1).
 
 ## Earlier documentary record
 

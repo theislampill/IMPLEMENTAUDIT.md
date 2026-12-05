@@ -213,6 +213,24 @@ proof_exempt_prefixes = (
 )
 
 
+checksum_denial_pattern = re.compile(
+    r"(?<!\w)" + re.escape(
+        "checksums establish integrity; not signatures, provenance, marketplace "
+        "installation or universal host support"
+    ) + r"(?=\s*(?:[.|\"<]|$))",
+    re.IGNORECASE,
+)
+
+
+def mask_explicit_denials(line):
+    # Preserve exact historical wording without granting its negative context
+    # to another claim. A complete denial ends at a sentence/cell/value boundary;
+    # an extended affirmative statement must remain visible to the scanner.
+    if "checksums establish integrity;" not in line.lower():
+        return line
+    return checksum_denial_pattern.sub("checksum integrity limitation", line)
+
+
 scientific_example_patterns = tuple(
     re.compile(re.escape(clause), re.IGNORECASE)
     for clause in (
@@ -251,7 +269,7 @@ def check_proof_wording(path, text):
     for line_no, line in enumerate(text.splitlines(), start=1):
         if not proof_verdict_re.search(line):
             continue
-        claim_line = mask_scientific_examples(line)
+        claim_line = mask_scientific_examples(mask_explicit_denials(line))
         if not proof_verdict_re.search(claim_line):
             continue
         if proof_qualifier_re.search(claim_line):
@@ -329,7 +347,10 @@ for path in Path(".").rglob("*"):
     lowered = text.lower()
     # Reuse each exact residual line across claim classes. Large normalized
     # research files do not need the same example matching repeated per rule.
-    claim_lines = [mask_scientific_examples(line) for line in lowered.splitlines()]
+    claim_lines = [
+        mask_scientific_examples(mask_explicit_denials(line))
+        for line in lowered.splitlines()
+    ]
 
     if len(path.parts) >= 3 and path.parts[0] == "docs" and path.parts[1] == "portal":
         for phrase, reason in portal_public_phrases:

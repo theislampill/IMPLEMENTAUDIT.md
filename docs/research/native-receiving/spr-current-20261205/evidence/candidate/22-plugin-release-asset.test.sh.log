@@ -1,0 +1,6 @@
+write-release-checksums: check ok IMPLEMENTAUDIT.plugin.zip, IMPLEMENTAUDIT.skill
+write-release-checksums: check ok IMPLEMENTAUDIT.plugin.zip, IMPLEMENTAUDIT.skill
+package-contract: ok
+package-contract: ok
+write-release-checksums: check ok IMPLEMENTAUDIT.plugin.zip, IMPLEMENTAUDIT.skill
+plugin-release-asset.test: ok commit=f371d308a1d33fa7d40f1091f58dd8a2f8c9fcf6 tree=d5cdd5bd69c9df6a2900bfaf44094f81ce188ddf

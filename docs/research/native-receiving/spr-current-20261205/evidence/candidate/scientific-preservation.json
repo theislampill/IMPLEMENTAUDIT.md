@@ -1,0 +1,32 @@
+[
+  {
+    "path": "docs/research/genealogy/current-programme/v1/families/spr/current/SPR-L1-CURRENT-PROPERTIES.md",
+    "unchanged_body_marker": "| Scientific identity | Property |",
+    "body_bytes": 2148833,
+    "body_sha256": "913d5122c365d07de365fe891d57c7a40dfd8fd16e57f88420865cd48d556163"
+  },
+  {
+    "path": "docs/research/genealogy/current-programme/v1/families/spr/current/SPR-L1-HISTORICAL-PROPERTIES.md",
+    "unchanged_body_marker": "| Scientific identity | Property |",
+    "body_bytes": 2144118,
+    "body_sha256": "27fc1d9a1c6902fbc1f9a905e0d220f99e8b5394677cd8161b3f66ed086fa3a0"
+  },
+  {
+    "path": "docs/research/genealogy/current-programme/v1/families/spr/current/SPR-L1-RECORDED-REVIEW-HISTORY.json",
+    "only_changed_field": "interpretation_limits[2]",
+    "recorded_history_unchanged": true,
+    "canonical_history_sha256": "baa4514cc98afd5ac44780289e16d83f61966ea1c97718a42337262e3790058d"
+  },
+  {
+    "path": "docs/research/genealogy/current-programme/v1/families/spr/current/SPR-L1-CURRENT-PROPERTIES.json",
+    "entire_scientific_json_unchanged": true,
+    "bytes": 13713858,
+    "sha256": "186ba823479a760d2ce923b6cf97458ae46b63f229996a9bfb018b5ca5a7d395"
+  },
+  {
+    "path": "docs/research/genealogy/current-programme/v1/families/spr/current/SPR-L1-HISTORICAL-PROPERTIES.json",
+    "entire_scientific_json_unchanged": true,
+    "bytes": 13702361,
+    "sha256": "a2d79fac79bb8cbc7ae80723ae492dbe2dcf08db85d13831551eb843b276026f"
+  }
+]

@@ -6,6 +6,7 @@ import importlib.util
 from pathlib import Path
 import tempfile
 import unittest
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -19,6 +20,39 @@ def load(name, path):
 
 reader = load('reader', 'scripts/native-join-completion.py')
 fixture = load('fixture', 'tests/native-work-graph-cases.py')
+
+
+class SourceBindingCases(unittest.TestCase):
+    def test_exact_source_successors_and_changed_bytes_before_execution(self):
+        """Stop at module creation: no compiler execution, host read or JOIN."""
+        class ReceivedCompiler(Exception):
+            pass
+        names = (
+            'test-support/r0034-ordinary-caller-history/pre-r0034-source/skills/implementaudit/scripts/compile-work-graph.py',
+            'test-support/r0034-readable-c5-history/v37-source/skills/implementaudit/scripts/compile-work-graph.py',
+            'skills/implementaudit/scripts/compile-work-graph.py',
+        )
+        with tempfile.TemporaryDirectory(prefix='join-source-only-') as temporary:
+            root = Path(temporary).resolve()
+            source = root / 'skills/implementaudit/scripts/compile-work-graph.py'
+            source.parent.mkdir(parents=True)
+            def receive():
+                return reader.NativeJoinReader(None, None, None, join='', operands={},
+                    reconcile_node='', manifest_node='', manifest=None, session='', host_store=None)
+            with mock.patch.object(reader, '__file__', str(root / 'scripts/native-join-completion.py')):
+                for name in names:
+                    raw = (ROOT / name).read_bytes()
+                    source.write_bytes(raw)
+                    with self.subTest(source=name), mock.patch.object(reader.types, 'ModuleType',
+                            side_effect=ReceivedCompiler) as compiler:
+                        with self.assertRaises(ReceivedCompiler):
+                            receive()
+                        compiler.assert_called_once_with('_native_join_compiler')
+                    source.write_bytes(raw + b'\n')
+                    with self.subTest(drift=name), mock.patch.object(reader.types, 'ModuleType') as compiler:
+                        with self.assertRaisesRegex(ValueError, 'unqualified native compiler'):
+                            receive()
+                        compiler.assert_not_called()
 
 
 class OfflineReader(reader.NativeJoinReader):

@@ -21,6 +21,7 @@ if '--baseline-v10-loader' in sys.argv:
 LOADER='scripts/load-work-graph-c5-executor.py'
 COMPILER='skills/implementaudit/scripts/compile-work-graph.py'
 PRE_R0034='test-support/r0034-ordinary-caller-history/pre-r0034-source/'
+PRE_READABLE='test-support/r0034-readable-c5-history/v37-source/'
 OLD='0aa4572a03c7270c538b954d435569b882be59674c9d8275b002402cf9f8d78d'
 CURRENT='e65f13db74a29b4e8773997465361676d75a99de1c9fe0dca889e86353caece2'
 V20_COMPILER='b9c3fde1eab9b06266920064faa317bcc6897f9bcc4a2e143ff6f4175c745610'
@@ -223,6 +224,7 @@ class SourceReceiving(unittest.TestCase):
    shutil.copyfile(ROOT/name,target);target.chmod((ROOT/name).stat().st_mode&0o777)
   (root/LOADER).write_bytes((ROOT/(PRE_R0034+LOADER)).read_bytes())
   (root/COMPILER).write_bytes((ROOT/(PRE_R0034+COMPILER)).read_bytes())
+  (root/BUILDER).write_bytes((ROOT/(PRE_READABLE+BUILDER)).read_bytes())
   L=load(root/LOADER,'sss_package_source_loader')
   read=load(root/setup,'sss_package_source_receiver').hosted_current_owner
   calls=[];validate=L.validate_git_directory_selection_v1
@@ -232,7 +234,7 @@ class SourceReceiving(unittest.TestCase):
   current=L._Engine(L.R5_HOSTED_PROFILE,source_revision=L.R5_SSS_PACKAGE_SOURCE_REVISION).load()
   self.assertEqual(len(calls),1)
   self.assertEqual(current.SOURCES[L.EXECUTOR][0],(ROOT/L.R5_HOSTED_ACL_NAMESPACE_EXECUTOR_MEMBER).read_bytes())
-  self.assertEqual(current.B.SPEC['programs'][BUILDER],sha((ROOT/BUILDER).read_bytes()))
+  self.assertEqual(current.B.SPEC['programs'][BUILDER],sha((ROOT/(PRE_READABLE+BUILDER)).read_bytes()))
   self.assertEqual(read(root).B.SPEC,current.B.SPEC)
   current.B._producer_contract(self.actual_state(current,root));current.CHECK()
   original_builder=(root/BUILDER).read_bytes()
@@ -273,6 +275,9 @@ class SourceReceiving(unittest.TestCase):
   for name in sorted(members):
    target=root/name;target.parent.mkdir(parents=True,exist_ok=True)
    shutil.copyfile(ROOT/name,target);target.chmod((ROOT/name).stat().st_mode&0o777)
+  # Exercise the exact V37 source, not current bytes under its historical label.
+  for name in (LOADER,COMPILER,BUILDER):
+   (root/name).write_bytes((ROOT/(PRE_READABLE+name)).read_bytes())
   L=load(root/LOADER,'r0034_source_loader')
   calls=[];validate=L.validate_git_directory_selection_v1
   def observe(selection):
@@ -298,6 +303,125 @@ class SourceReceiving(unittest.TestCase):
    L._Engine(L.R5_HOSTED_PROFILE,source_revision=L.R5_SSS_PACKAGE_SOURCE_REVISION).load()
   (root/(PRE_R0034+COMPILER)).write_bytes(old)
   read(root).CHECK()
+
+ def readable_source(self):
+  L=load(ROOT/LOADER,'readable_source_declarations')
+  pins,base,*_=L._selection(L.R5_HOSTED_PROFILE,L.R5_R0034_READABLE_SOURCE_REVISION)
+  prior_pins=L._selection(L.R5_HOSTED_PROFILE,L.R5_R0034_ORDINARY_SOURCE_REVISION)[0]
+  selection=json.loads((ROOT/base).read_bytes())
+  root=self.parent/'r0034-readable-current';setup='scripts/qualify-work-graph-c5-setup.py'
+  members={LOADER,setup,L.R5_HOSTED_ACL_NAMESPACE_EXECUTOR_MEMBER,PRE_R0034+COMPILER,
+           PRE_READABLE+COMPILER,PRE_READABLE+LOADER,PRE_READABLE+BUILDER,
+           *pins,*prior_pins,*selection['programs'],*selection['payload_sources']}
+  for name in sorted(members):
+   target=root/name;target.parent.mkdir(parents=True,exist_ok=True)
+   shutil.copyfile(ROOT/name,target);target.chmod((ROOT/name).stat().st_mode&0o777)
+  return root,load(root/LOADER,'readable_source_loader'),load(root/setup,'readable_source_receiver').hosted_current_owner
+
+ def test_r0034_readable_source_binds_exact_current_inputs(self):
+  root,L,read=self.readable_source()
+  pins,base,provider,execution,origins=L._selection(L.R5_HOSTED_PROFILE,L.R5_R0034_READABLE_SOURCE_REVISION)
+  old_pins,old_base,old_provider,old_execution,old_origins=L._selection(L.R5_HOSTED_PROFILE,L.R5_R0034_ORDINARY_SOURCE_REVISION)
+  self.assertEqual(provider,old_provider)
+  self.assertEqual({n:p for n,p in pins.items() if n not in (COMPILER,base,execution)},
+                   {n:p for n,p in old_pins.items() if n not in (COMPILER,old_base,old_execution)})
+  self.assertEqual(dict(origins),dict(old_origins,base_actual_member=base))
+  before=json.loads((ROOT/old_base).read_bytes());after=json.loads((ROOT/base).read_bytes())
+  added={'skills/implementaudit/scripts/host-runtime-view.py','skills/implementaudit/scripts/route-ordinary.py',
+         'skills/implementaudit/scripts/route_request_policy.py','source-peers/route-graph/SOURCE_MANIFEST.json',
+         'source-peers/route-graph/skills/implementaudit/scripts/route-transaction.py',
+         'source-peers/route-graph/skills/implementaudit/scripts/route_request_policy.py'}
+  self.assertEqual(set(after['payload_sources']),set(before['payload_sources'])|added)
+  actual_governors={p.relative_to(ROOT).as_posix() for p in (ROOT/'skills/implementaudit').rglob('*') if p.is_file()}
+  self.assertEqual(actual_governors,{name for name in after['payload_sources'] if name.startswith('skills/implementaudit/')})
+  self.assertEqual(after['expected_archive_members'],{'canonical_plugin':77,'standalone_compatibility':75})
+  self.assertEqual({n:p for n,p in after['programs'].items() if n!=BUILDER},
+                   {n:p for n,p in before['programs'].items() if n!=BUILDER})
+  for name in before.keys()-{'authoring_observation','payload_sources','expected_archive_members','programs'}:
+   self.assertEqual(after[name],before[name],name)
+  before_execution=json.loads((ROOT/old_execution).read_bytes());after_execution=json.loads((ROOT/execution).read_bytes())
+  self.assertEqual({n:v for n,v in after_execution.items() if n not in ('authoring_observation','selection_origins')},
+                   {n:v for n,v in before_execution.items() if n not in ('authoring_observation','selection_origins')})
+  self.assertEqual(after_execution['selection_origins'],dict(before_execution['selection_origins'],base_actual_member=base))
+  calls=[];validate=L.validate_git_directory_selection_v1
+  def observe(selection):
+   calls.append(selection);return validate(selection)
+  L.validate_git_directory_selection_v1=observe
+  current=L._Engine(L.R5_HOSTED_PROFILE,source_revision=L.R5_R0034_READABLE_SOURCE_REVISION).load()
+  self.assertEqual(len(calls),1)
+  self.assertEqual(sha(current.Q.LOADED_COMPILER),sha((ROOT/COMPILER).read_bytes()))
+  self.assertEqual(current.SOURCES[L.EXECUTOR][0],(ROOT/L.R5_HOSTED_ACL_NAMESPACE_EXECUTOR_MEMBER).read_bytes())
+  self.assertEqual(current.B.SPEC['programs'][BUILDER],sha((ROOT/BUILDER).read_bytes()))
+  self.assertEqual(read(root).B.SPEC,current.B.SPEC)
+  current.B._producer_contract(self.actual_state(current,root));current.CHECK()
+  retained=L._Engine(L.R5_HOSTED_PROFILE,source_revision=L.R5_R0034_ORDINARY_SOURCE_REVISION).load()
+  self.assertEqual(sha(retained.Q.LOADED_COMPILER),old_pins[COMPILER])
+  with self.assertRaisesRegex(ValueError,'original producer source differs: '+BUILDER):
+   retained.B._producer_contract(self.actual_state(retained,root))
+  builder=(root/BUILDER).read_bytes()
+  (root/BUILDER).write_bytes((root/(PRE_READABLE+BUILDER)).read_bytes())
+  retained.B._producer_contract(self.actual_state(retained,root));retained.CHECK()
+  (root/BUILDER).write_bytes(builder)
+  current.B._producer_contract(self.actual_state(current,root));current.CHECK()
+  with self.assertRaisesRegex(ValueError,'fixed R5 hosted source profile'):
+   L._selection(L.CURRENT_PROFILE,L.R5_R0034_READABLE_SOURCE_REVISION)
+
+ def test_r0034_readable_preserves_all_v37_declarations_and_retained_members(self):
+  current=load(ROOT/LOADER,'current_readable_declarations')
+  prior=load(ROOT/(PRE_READABLE+LOADER),'frozen_v37_declarations')
+  for name in (n for n in vars(prior) if n.isupper() and n!='ROOT'):
+   self.assertEqual(literal(getattr(current,name)),literal(getattr(prior,name)),name)
+  profiles=sorted({v for n,v in vars(prior).items() if n.endswith('PROFILE') and type(v) is str})
+  revisions=[None]+sorted({v for n,v in vars(prior).items() if n.endswith('SOURCE_REVISION') and type(v) is str})
+  for profile in profiles:
+   for revision in revisions:
+    try:expected=literal(prior._selection(profile,revision))
+    except ValueError as error:
+     with self.assertRaises(ValueError) as refused:current._selection(profile,revision)
+     self.assertEqual(str(refused.exception),str(error),(profile,revision))
+    else:self.assertEqual(literal(current._selection(profile,revision)),expected,(profile,revision))
+  manifest=json.loads((ROOT/'test-support/r0034-readable-c5-history/MANIFEST.json').read_bytes())
+  self.assertEqual({row['source_path'] for row in manifest['members']},{LOADER,COMPILER,BUILDER})
+  for row in manifest['members']:
+   p=ROOT/row['path'];self.assertEqual(row['path'],PRE_READABLE+row['source_path'])
+   self.assertEqual((p.stat().st_size,sha(p.read_bytes()),format(p.stat().st_mode&0o777,'04o')),
+                    (row['bytes'],row['sha256'],row['mode']))
+
+ def test_r0034_readable_refuses_compiler_builder_payload_and_capture_drift(self):
+  root,L,read=self.readable_source();current=read(root)
+  original=(root/COMPILER).read_bytes()
+  for label,raw in [('V36',(root/(PRE_R0034+COMPILER)).read_bytes()),
+                    ('V37',(root/(PRE_READABLE+COMPILER)).read_bytes()),('drift',original+b'\n')]:
+   (root/COMPILER).write_bytes(raw)
+   with self.subTest(compiler=label),self.assertRaisesRegex(ValueError,'Unsupported fixed C5 execution member: '+COMPILER):
+    read(root)
+  (root/COMPILER).write_bytes(original)
+  current=read(root)
+  (root/COMPILER).write_bytes(original+b'\n')
+  with self.assertRaisesRegex(ValueError,'Captured C5 execution source or ancestor is no longer current'):current.CHECK()
+  (root/COMPILER).write_bytes(original)
+  retained=root/(PRE_READABLE+COMPILER);old=retained.read_bytes();retained.write_bytes(original)
+  with self.assertRaisesRegex(ValueError,'Unsupported fixed C5 execution member: '+COMPILER):
+   L._Engine(L.R5_HOSTED_PROFILE,source_revision=L.R5_R0034_ORDINARY_SOURCE_REVISION).load()
+  retained.write_bytes(old)
+  current=read(root);builder=(root/BUILDER).read_bytes()
+  (root/BUILDER).write_bytes((root/(PRE_READABLE+BUILDER)).read_bytes())
+  with self.assertRaisesRegex(ValueError,'original producer source differs: '+BUILDER):
+   current.B._producer_contract(self.actual_state(current,root))
+  (root/BUILDER).write_bytes(builder)
+  state=self.actual_state(current,root)
+  for name in current.B.SPEC['payload_sources']:
+   damaged={'files':{n:v for n,v in state['files'].items() if n!=name}}
+   diagnostic=('original producer source differs: '+name if name in current.B.SPEC['programs']
+               else 'actual package source selector population differs')
+   with self.subTest(missing=name),self.assertRaisesRegex(ValueError,diagnostic):current.B._producer_contract(damaged)
+  damaged={'files':dict(state['files'],**{'skills/implementaudit/scripts/undeclared.py':{'sha256':'0'*64}})}
+  with self.assertRaisesRegex(ValueError,'actual package source selector population differs'):current.B._producer_contract(damaged)
+  current.B._producer_contract(state);current.CHECK()
+  base=L.R5_R0034_READABLE_BASE_SELECTION;raw=(root/base).read_bytes()
+  (root/base).write_bytes(raw+b'\n')
+  with self.assertRaisesRegex(ValueError,'Unsupported fixed C5 execution member: '+base):read(root)
+  (root/base).write_bytes(raw);read(root).CHECK()
 
  def check_composed_source(self,L,pins,base,*,budget6,route_ref=False):
   root=self.parent/'composed'

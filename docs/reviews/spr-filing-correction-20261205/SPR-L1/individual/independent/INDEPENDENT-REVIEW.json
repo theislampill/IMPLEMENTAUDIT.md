@@ -1,0 +1,51 @@
+{
+  "version": "L1-reconstitution-current-independent-review-20261205",
+  "reviewer": "/root/spr_l2_filing",
+  "author": "/root/spr_l1_filing",
+  "verdict": "PASS",
+  "scope": "Actual reconstituted constituent specification/documentary fidelity, depth, native architecture, engineering executability and acceptance rigor; not product/native acceptance or external effect.",
+  "subject_manifest": {
+    "path": "/workspace/scratch/a0cb08a2044c/filing-recovery/L1/L1-RECONSTITUTION-MANIFEST-v4.json",
+    "bytes": 3771,
+    "sha256": "aebb8978d86b76ec87380af16a2f3004946b4e6b9cf5cfed2114235c08b72332"
+  },
+  "subject_core": {
+    "path": "/workspace/scratch/a0cb08a2044c/filing-recovery/L1/SPR-L1-SPECIFICATION-RECOVERY-v4.md",
+    "bytes": 85758,
+    "sha256": "24d776e38bd8ea58ea5c976267660025b387e81dbf61bfddbd52521d9af377fe"
+  },
+  "earlier_exact_review": {
+    "path": "/workspace/scratch/a0cb08a2044c/filing-recovery/L2/L1-INDEPENDENT.md",
+    "bytes": 42369,
+    "sha256": "b6fcfed250bbd9a59ea96d1535fc7d170253a5fa5447855e37fd88099cb396d8"
+  },
+  "current_report": {
+    "path": "/workspace/scratch/a0cb08a2044c/filing-recovery/L2/L1-RECONSTITUTION-INDEPENDENT.md",
+    "bytes": 21052,
+    "sha256": "db0849b042488b40e6e7fd57f1cedc0f99a898f4a6cd815b1e211ab8ce5549ae"
+  },
+  "independent_checks": {
+    "path": "/workspace/scratch/a0cb08a2044c/filing-recovery/L2/L1-RECONSTITUTION-REVIEW-CHECKS.json",
+    "bytes": 3398,
+    "sha256": "f0423f0c1ca6f7133e13d225b1e1c7e697b8d61bcfca7c63f95ee62fd855f704"
+  },
+  "complete_current_core_read": true,
+  "all83science_and_all83full_current_JSON_and_display_fields_exact": true,
+  "full7comparator_receiving_reused": "Actual complete prior corresponding individual bodies/operative companions and preserved independent report; no claim of new7-source investigation.",
+  "current_findings": [
+    {
+      "id": "L1-R4-P01",
+      "classification": "minor_presentation",
+      "description": "Blank lines broke U0/A0 GFM tables.",
+      "repair": "Exactly2LF removed in core/Part2; entire diff and hashes rechecked.",
+      "status": "RESOLVED"
+    }
+  ],
+  "unresolved_material_findings": [],
+  "independence_limits": [
+    "Source-exposed nonauthor review; reviewer authored L2 and supplied partial actually retained L1 excerpts for documentary recovery.",
+    "No blind/model trial or new product/science/native qualification.",
+    "Terminal independent report received as existing scoped evidence; no new canonical run analysis asserted."
+  ],
+  "actual_external_effects_asserted": []
+}

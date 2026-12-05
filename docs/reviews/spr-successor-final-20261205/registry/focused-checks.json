@@ -1,0 +1,38 @@
+[
+  {
+    "command": [
+      "bash",
+      "tests/durable-identity-contract.test.sh"
+    ],
+    "exit": 1,
+    "seconds": 18.938,
+    "log": "/tmp/spr-successor-20261205/reviews/registry/01-durable-identity-contract.test.sh.log",
+    "bytes": 2824,
+    "sha256": "8ef7909d179d060537740fd883622334241cdc322f00b6a0926d3ee93f47614b",
+    "tail": [
+      "documentary-identity: PASS unpaired-title-alias-refuses",
+      "documentary-identity: 46/46 cases passed",
+      "docs/maintenance/rlgwo-registry/CURRENT.json:22: unallocated Rockstar presented as current R003E",
+      "docs/maintenance/rlgwo-registry/CURRENT.json:26: unallocated Rockstar presented as current R0042",
+      "docs/maintenance/rlgwo-registry/CURRENT.json:668: unallocated Rockstar presented as current R0042"
+    ]
+  },
+  {
+    "command": [
+      "bash",
+      "tests/issue-ready-work-orders.test.sh"
+    ],
+    "exit": 0,
+    "seconds": 0.26,
+    "log": "/tmp/spr-successor-20261205/reviews/registry/02-issue-ready-work-orders.test.sh.log",
+    "bytes": 17386,
+    "sha256": "ce751ac140f5bf32919ecec0b79ad19e97aafa614b01714a2a867021f6c7e91e",
+    "tail": [
+      "}",
+      "fixture-census: ok (26/26 + 46/46 convergence controls)",
+      "admission-census: ok (six actions; genealogy, census, and dependency gated before route and allocation)",
+      "model-cell-contract: ok (4 findings, 6/6 pairs, prompt-independent)",
+      "issue-ready-work-orders.test: ok"
+    ]
+  }
+]

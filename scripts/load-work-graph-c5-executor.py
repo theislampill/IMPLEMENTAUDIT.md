@@ -552,7 +552,29 @@ R5_PRE_R0034_COMPILER_PHYSICAL_HISTORY=types.MappingProxyType({
               '4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265'),
 })
 
+# Exact readable-source successor. V37 and the SSS producer selectors stay frozen.
+R5_R0034_READABLE_SOURCE_REVISION='R5_HOSTED_UBUNTU24_R0034_READABLE_SOURCE_20261205_V38'
+R5_R0034_READABLE_BASE_SELECTION='fixtures/work-graph-c5-inputs/execution-r5-hosted-ubuntu24-r0034-readable-python312.json'
+R5_R0034_READABLE_EXECUTION_SELECTION='fixtures/work-graph-c5-inputs/genuine-r5-hosted-ubuntu24-r0034-readable-execution-profile.json'
+R5_R0034_READABLE_ORIGINS=types.MappingProxyType(dict(R5_SSS_PACKAGE_ORIGINS,
+    base_actual_member=R5_R0034_READABLE_BASE_SELECTION))
+R5_R0034_READABLE_PINS=types.MappingProxyType({
+    **{name:pin for name,pin in R5_R0034_ORDINARY_PINS.items()
+       if name not in (R5_SSS_PACKAGE_BASE_SELECTION,R5_SSS_PACKAGE_EXECUTION_SELECTION)},
+    COMPILER:'873654f68ee074029df44b6bc04e1d296d40d3ec7ea25282e22c9ed4bd91d334',
+    R5_R0034_READABLE_BASE_SELECTION:'6f9b84e780c41fa942626967d7a6a4416bcf9e8f90b2ee276baec76ec494c7e0',
+    R5_R0034_READABLE_EXECUTION_SELECTION:'ec52b36c8f3f56b2dd90ba962f63af141fffb0b8290bf16f3e5a5fc4bf26929f',
+})
+R5_R0034_ORDINARY_COMPILER_PHYSICAL_HISTORY=types.MappingProxyType({
+    COMPILER:('test-support/r0034-readable-c5-history/v37-source/'+COMPILER,
+              'f38775639b47d60451236728ad6fd4620bfb1169ccf993db59bf79b08770102a'),
+})
+
 def _selection(profile,source_revision=None):
+    if source_revision == R5_R0034_READABLE_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('R0034 readable source requires the fixed R5 hosted source profile')
+        return R5_R0034_READABLE_PINS,R5_R0034_READABLE_BASE_SELECTION,R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,R5_R0034_READABLE_EXECUTION_SELECTION,R5_R0034_READABLE_ORIGINS
     if source_revision == R5_R0034_ORDINARY_SOURCE_REVISION:
         if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
             raise ValueError('R0034 ordinary source requires the fixed R5 hosted source profile')
@@ -823,6 +845,9 @@ def _read(name, profile=PROFILE,source_revision=None):
     retained = R5_PRE_R0034_COMPILER_PHYSICAL_HISTORY.get(name)
     if retained is not None and pins.get(name) == retained[1]:
         physical = retained[0]
+    retained = R5_R0034_ORDINARY_COMPILER_PHYSICAL_HISTORY.get(name)
+    if retained is not None and pins.get(name) == retained[1]:
+        physical = retained[0]
     retained = R5_RUNTIME_QUALIFIER_PHYSICAL_HISTORY.get(name)
     if retained is not None and pins.get(name) == retained[1]:
         physical = retained[0]
@@ -841,7 +866,7 @@ def _read(name, profile=PROFILE,source_revision=None):
                             R5_IMAGE23_CACHE02_ENTROPY_RUNTIME_SOURCE_REVISION) and name == EXECUTOR
             and pins.get(name) == R5_HOSTED_ENTROPY_EXECUTOR_SHA256):
         physical = R5_HOSTED_ENTROPY_EXECUTOR_MEMBER
-    if (source_revision in (R5_IMAGE23_ACL_NAMESPACE_RUNTIME_SOURCE_REVISION, R5_F_CURRENT_SOURCE_REVISION, R5_BUDGET6_SOURCE_REVISION, R5_ROUTE_REF_SOURCE_REVISION, R5_SSS_PACKAGE_SOURCE_REVISION, R5_R0034_ORDINARY_SOURCE_REVISION)
+    if (source_revision in (R5_IMAGE23_ACL_NAMESPACE_RUNTIME_SOURCE_REVISION, R5_F_CURRENT_SOURCE_REVISION, R5_BUDGET6_SOURCE_REVISION, R5_ROUTE_REF_SOURCE_REVISION, R5_SSS_PACKAGE_SOURCE_REVISION, R5_R0034_ORDINARY_SOURCE_REVISION, R5_R0034_READABLE_SOURCE_REVISION)
             and name == EXECUTOR
             and pins.get(name) == R5_HOSTED_ACL_NAMESPACE_EXECUTOR_SHA256):
         physical = R5_HOSTED_ACL_NAMESPACE_EXECUTOR_MEMBER
@@ -917,7 +942,7 @@ class _Engine:
                                     R5_IMAGE23_CACHE02_RUNTIME_SOURCE_REVISION,
                                     R5_IMAGE23_ENTROPY_RUNTIME_SOURCE_REVISION,
                                     R5_IMAGE23_CACHE02_ENTROPY_RUNTIME_SOURCE_REVISION,
-                                    R5_IMAGE23_ACL_NAMESPACE_RUNTIME_SOURCE_REVISION, R5_F_CURRENT_SOURCE_REVISION, R5_BUDGET6_SOURCE_REVISION, R5_ROUTE_REF_SOURCE_REVISION, R5_SSS_PACKAGE_SOURCE_REVISION, R5_R0034_ORDINARY_SOURCE_REVISION):
+                                    R5_IMAGE23_ACL_NAMESPACE_RUNTIME_SOURCE_REVISION, R5_F_CURRENT_SOURCE_REVISION, R5_BUDGET6_SOURCE_REVISION, R5_ROUTE_REF_SOURCE_REVISION, R5_SSS_PACKAGE_SOURCE_REVISION, R5_R0034_ORDINARY_SOURCE_REVISION, R5_R0034_READABLE_SOURCE_REVISION):
             validate_git_directory_selection_v1(selection)
         # The unchanged data reader names its historical logical fixture key.
         # This explicit map binds that key to the separately captured execution

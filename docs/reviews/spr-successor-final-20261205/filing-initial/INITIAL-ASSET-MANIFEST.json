@@ -1,0 +1,56 @@
+{
+  "schema": "spr.independent.filing.review.assets.v1",
+  "review_scope": "Initial f0ea4d3b source and independent live snapshot receiving; no accepting/lifecycle effects",
+  "files": [
+    {
+      "path": "/tmp/spr-successor-20261205/reviews/filing/INITIAL-INDEPENDENT-CHECKS.json",
+      "bytes": 14396,
+      "sha256": "cab0cd42a1d84c5c2574136b50c3cf79fb24f0f7a97e8e5e6740e8e5457b79ab"
+    },
+    {
+      "path": "/tmp/spr-successor-20261205/reviews/filing/INITIAL-INDEPENDENT-REVIEW.md",
+      "bytes": 22743,
+      "sha256": "57d138a31549271b521128926d9c62d36e4804339f7bfae2b5e10aeafc26f353"
+    },
+    {
+      "path": "/tmp/spr-successor-20261205/reviews/filing/binding-link-checks.json",
+      "bytes": 36555,
+      "sha256": "3d5d5caeb31b3fe9ea3adeb43d156d5ed06d395bbcfef37720136bea1d4afac3"
+    },
+    {
+      "path": "/tmp/spr-successor-20261205/reviews/filing/constituent-publication-deltas.json",
+      "bytes": 28881,
+      "sha256": "e50640c29e3926dd7547f93e3282b95c3a74452cba11799a5ea24ea28cba3cc6"
+    },
+    {
+      "path": "/tmp/spr-successor-20261205/reviews/filing/external-reference-readback.json",
+      "bytes": 2137317,
+      "sha256": "aee2a99cfcee6b569e111ef6c4e78ada8037e98025acbd87a6fb8e58f51993a5"
+    },
+    {
+      "path": "/tmp/spr-successor-20261205/reviews/filing/fresh-four-filings-and-original-readback.json",
+      "bytes": 5088877,
+      "sha256": "276b60ea60f49f37269bc2bfe9a7899d8b42df24c745be0cda5a97e30ebe6a5a"
+    },
+    {
+      "path": "/tmp/spr-successor-20261205/reviews/filing/main-and-historical-successor-readback.json",
+      "bytes": 10057,
+      "sha256": "2933fdba3471fcb552b08a985d2403802a5cf6fa9b2caa9ef6053f444a572629"
+    },
+    {
+      "path": "/tmp/spr-successor-20261205/reviews/filing/original-provenance-readback.json",
+      "bytes": 8589,
+      "sha256": "175f0ee84943be456b0cf84b236cebf598e559ae0d181211eecb5598e64d72f8"
+    },
+    {
+      "path": "/tmp/spr-successor-20261205/reviews/filing/published-archive-readback.json",
+      "bytes": 118293,
+      "sha256": "a2467f2218687c33082c5557dc96fdc4cf019a12724606a52f8613efba49999e"
+    },
+    {
+      "path": "/tmp/spr-successor-20261205/reviews/filing/ssd-publication-deltas.json",
+      "bytes": 14533,
+      "sha256": "357921a6e6e798d05bfefdfec09766d79e9d37d7ffc9ea681906899df1a5a456"
+    }
+  ]
+}

@@ -10,7 +10,9 @@ Stable scientific identifiers, exact source hashes and bibliographic/claim locat
 
 [Scientific account](SPR-L1.md)
 
-Historical qualification is retained. **No original final proof set is available.** The recorded certificate metadata is SHA-256 `46fc5c46b37364c680d9fb143490cd076e0cb966792e54676236b5f66b40473b`, 8,148 bytes; this is a historical reference, not recovered certificate bytes. The final subject join and both final review objects remain unavailable. The recorded full r4 candidate metadata is SHA-256 `79d4948f842bad4064eae852a61d0380ec88f635f750a3a9ed8737fe4a5b17c9`, 1,199,123 bytes, and that complete supporting object is also unavailable in current recovery. Its metadata is not substituted for the missing final subject.
+**Current availability correction — 5 December 2026.** The complete r4 **author** candidate (SHA-256 `79d4948f842bad4064eae852a61d0380ec88f635f750a3a9ed8737fe4a5b17c9`, 1,199,123 bytes) and all 6,265 declared payloads were recovered and hash-checked during SPR formulation and received again for implementation. This supersedes the earlier complete-candidate availability observation under [preserved SPR v5 §5.3](https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/9c7fc83b0d8e381610f29b7d6d872a07a1257ba0/docs/reviews/spr-filing-correction-20261205/SPR-L1/historical-308/comment-7421841887.md). The original final certificate, final subject/review join and both final reviews remain unavailable. Author recovery does not reconstruct that proof or create a blanket product gate.
+
+Historical qualification is retained. **No original final proof set is available.** The recorded certificate metadata is SHA-256 `46fc5c46b37364c680d9fb143490cd076e0cb966792e54676236b5f66b40473b`, 8,148 bytes; this is a historical reference, not recovered certificate bytes. The final subject join and both final review objects remain unavailable. The complete r4 author candidate has SHA-256 `79d4948f842bad4064eae852a61d0380ec88f635f750a3a9ed8737fe4a5b17c9`, 1,199,123 bytes, and is now recovered at the dated occurrence above. Its bytes are not substituted for the missing final reviewed-subject join. The earlier edition described this candidate as unavailable at its then-current recovery scope.
 
 The available selected ledger and complete prepared derived account retain the r3 FR01 policy correction and r4 projection/locator refinements. Selection as a constituent by accepted SPR-S does not reconstruct the original SPR-L1 r4 certificate or review pair. The older documentary record’s account of recovery is retained as an earlier observation, with this current evidence limit explicit.
 
@@ -26,7 +28,7 @@ The available selected ledger and complete prepared derived account retain the r
 
 ### Conditions retained in this edition
 
-The historical qualified outcome is retained, but the original final certificate, final subject/review join and both final review objects remain missing. The complete r4 candidate is also unavailable in current recovery; available selected ledgers and the prepared account are published without substituting them for that proof. Fifteen rejected/disfavoured rows, ceremony, contested and unresolved findings remain visible; no new property is admitted.
+The historical qualified outcome is retained, but the original final certificate, final subject/review join and both final review objects remain missing. The complete r4 author candidate is now recovered; neither its bytes nor the selected ledgers and prepared account substitute for that proof. The earlier unavailable-candidate statement remains a historical recovery observation. Fifteen rejected/disfavoured rows, ceremony, contested and unresolved findings remain visible; no new property is admitted.
 
 
 Source identifiers, paper titles, section locators and predicates in the scientific records retain their original scope. Current/historical property readers share lineage identity while preserving separate body hashes and scientific revisions.
@@ -131,6 +133,6 @@ Source identifiers, paper titles, section locators and predicates in the scienti
 
 ## Family-wide limits
 
-SPR-L1 retains a historical qualified outcome, but its original final certificate, final subject/review join and two final receipts remain unavailable. The exact complete r4 candidate is additionally unavailable in current recovery. Available selected/historical ledgers do not replace these objects. SPR-S-B34-E01 remains an accepted nonmaterial erratum; all nineteen stronger hypotheses remain unresolved.
+SPR-L1 retains its historical qualified outcome. The complete r4 author candidate is recovered; its original final certificate, final subject/review join and both final reviews remain unavailable. Author bytes and available ledgers do not reconstruct those objects. SPR-S-B34-E01 remains an accepted nonmaterial erratum; all nineteen stronger hypotheses remain unresolved. See the [dated recovery correction](SOURCES.md#spr-l1).
 
 The current derived edition changes presentation and navigation. It does not rerun studies, turn selected passage access into whole-source reading, equate predecessor and successor review subjects, or prove deployment effectiveness.

@@ -466,6 +466,14 @@ their exact gaps. For multiple claims the conservative summary is `NOT_SUPPORTED
 if any claim has that state, otherwise `UNRESOLVED`, otherwise `CONDITIONAL`,
 otherwise `SUPPORTED`. This consistency rule does not prove the judgement.
 
+For material identification, semantic-transfer, requirement or joint-support
+judgments, use `phase-design.md` Conditional evidence distinctions within the
+admitted read boundary. Preserve known partial results and dependent gaps in
+the existing claim-level fields; do not promote the conservative summary into
+a whole-witness proof. Missing necessary packet evidence returns a precise gap
+to the governor, not permission to broaden the packet or act. The transport
+state rule above and ordinary mechanical bypass remain unchanged.
+
 The release result additionally preserves the exact `legacy_disposition`:
 
 | `legacy_disposition` | `support_state` and required meaning |

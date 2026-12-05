@@ -744,12 +744,14 @@ ORDINARY_CLAIM_HISTORY_READERS = {
 
 
 def ordinary_claim_projection(raw: bytes) -> bytes:
-    """Keep all public claim bodies; refuse three separately admitted acquisitions.
+    """Keep ordinary claim APIs; refuse three separately admitted acquisitions.
 
     The full normal source remains the admitted repository-composition owner.
     This ordinary archive profile keeps every custody/cancellation interface,
     inert planner, currentness and historical correction reader. It does not
-    acquire a live native input or C02 operation. No runtime loader is added.
+    acquire a live native input or C02 operation. The final C02 selection keeps
+    its public materializer's exact entry and refusal, not its unreachable
+    native effect body. No runtime loader is added.
     """
     tree = ast.parse(raw)
     nodes = list(tree.body)
@@ -906,11 +908,12 @@ def ordinary_claim_projection(raw: bytes) -> bytes:
 
 
 def _ordinary_claim_interval_projection(raw: bytes) -> bytes:
-    """Keep the live interval observer behind the already-closed C02 acquisition.
+    """Select C02 interval/census effects behind the already-closed acquisition.
 
     The public materializer first requires its operation-local live capability.
-    The ordinary acquisition cannot issue that capability. Retain all public,
-    historical and existing-effect bodies; select only this private observer.
+    The ordinary acquisition cannot issue that capability. Preserve 104 public
+    bodies; the materializer retains its signature, docstring, decorator, entry
+    and refusal. All full owners, history and existing-effect readers remain.
     """
     tree = ast.parse(raw)
     lines = raw.splitlines(keepends=True)
@@ -920,6 +923,10 @@ def _ordinary_claim_interval_projection(raw: bytes) -> bytes:
         "_c02_acquired_operation_v1": (684, "aac6482adc96619b93acfc32ccc278482986b883ed202075b66a7166b631e8b6"),
         "_c02_require_live_operation_v1": (297, "7ee99625eb3542f0d499c911ec8612443bef34a012823758d8bcae05422016f9"),
         "materialize_c02_owner_revisions_v1": (7063, "a3b967de2c7e39c7e13e3aebcdc5dc99df95c043027adb51aa1599cda643f4e1"),
+        "_c02_source_census_v1": (4634, "f2761f266b30a04292fbd66ff138bab1bef66ea195b8c9ff201658e42a04c92b"),
+        "_resolve_c02_source_owner_v1": (2863, "fd582563db44e3cbbc8c45b94587d43f83487691808d07ecf862e550165744f5"),
+        "prepare_c02_correction_v1": (3035, "63a1b26cdbaf2aa0d86567a8d3e1fea58021585ba5517069aa4245ad1d30447f"),
+        "_c02_fresh_admission_v1": (554, "4579e27d2abb6b891a89b382f2c7d21778052da7f5502c54f477979ceddb155b"),
     }
     for name, pin in pins.items():
         if name not in definitions:
@@ -952,24 +959,41 @@ def _ordinary_claim_interval_projection(raw: bytes) -> bytes:
                      for node in ast.walk(definitions[name]) if isinstance(node, ast.Name) and node.id == live]
     if len(reads) != 2 or {id(node) for node in reads} != {id(node) for node in allowed_reads}:
         raise ContractError("ordinary C02 live operation gained an unsupported consumer")
-    observer = "_c02_project_owned_interval_v1"
-    uses = [node for node in ast.walk(tree) if isinstance(node, ast.Name) and node.id == observer]
-    caller_uses = [node for node in ast.walk(definitions["materialize_c02_owner_revisions_v1"])
-                   if isinstance(node, ast.Name) and node.id == observer]
-    if len(uses) != 1 or uses != caller_uses:
-        raise ContractError("ordinary C02 interval observer gained an unsupported consumer")
+    consumers = {
+        "_c02_project_owned_interval_v1": ("materialize_c02_owner_revisions_v1",),
+        "_c02_source_census_v1": ("prepare_c02_correction_v1", "_c02_fresh_admission_v1"),
+        "_resolve_c02_source_owner_v1": ("_c02_source_census_v1",),
+    }
+    for name, callers in consumers.items():
+        uses = [node for node in ast.walk(tree) if isinstance(node, ast.Name) and node.id == name]
+        caller_uses = [node for caller in callers for node in ast.walk(definitions[caller])
+                       if isinstance(node, ast.Name) and node.id == name]
+        if len(uses) != len(callers) or {id(node) for node in uses} != {id(node) for node in caller_uses}:
+            raise ContractError("ordinary C02 observer gained an unsupported consumer: " + name)
     if any(isinstance(node, ast.Constant) and type(node.value) is str
-           and (live in node.value or observer in node.value) for node in ast.walk(tree)):
-        raise ContractError("ordinary C02 interval has an indirect consumer")
-    node = definitions[observer]
+           and any(name in node.value for name in (live, *consumers)) for node in ast.walk(tree)):
+        raise ContractError("ordinary C02 selection has an indirect consumer")
+    node = definitions["_c02_project_owned_interval_v1"]
     # Preserve the private signature and explanatory docstring. The same live
     # capability check supplies the original refusal; an unexpected return
     # remains closed rather than interpreting caller-supplied interval facts.
-    first = node.body[1].lineno-1
-    lines[first:node.end_lineno] = [
+    refusal = b"    raise RotationError('C02 accepting effect requires the existing owned-stdio live operation')\n"
+    edits = [(node.body[1].lineno-1, node.end_lineno, [
         b"    _c02_require_live_operation_v1(context)\n",
-        b"    raise RotationError('C02 accepting effect requires the existing owned-stdio live operation')\n",
-    ]
+        refusal,
+    ])]
+    # Both exact owners begin with a docstring and the actual live-operation
+    # guard. Keep those bytes, including the materializer's assignment and
+    # Git-scope decorator; neither native tail can run in this source profile.
+    for name in ("_c02_source_census_v1", "materialize_c02_owner_revisions_v1"):
+        node = definitions[name]
+        edits.append((node.body[2].lineno-1, node.end_lineno, [refusal]))
+    # The removed census tail was this private resolver's sole consumer. Its
+    # complete source and constructed repository controls remain authoritative.
+    node = definitions["_resolve_c02_source_owner_v1"]
+    edits.append((_projection_start(node)-1, node.end_lineno, []))
+    for first, end, replacement in sorted(edits, reverse=True):
+        lines[first:end] = replacement
     result = b"".join(lines)
     ast.parse(result)
     return result

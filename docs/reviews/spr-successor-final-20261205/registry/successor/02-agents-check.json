@@ -1,0 +1,16 @@
+{
+  "name": "02-agents-check",
+  "command": [
+    "bash",
+    "scripts/check-agents-bootstrap-budget.sh"
+  ],
+  "started_utc": "2026-12-05T17:01:11.608867+00:00",
+  "exit": 0,
+  "seconds": 0.039,
+  "log": "/tmp/spr-successor-20261205/reviews/registry/successor/02-agents-check.log",
+  "bytes": 59,
+  "sha256": "c47e8d989e268a15722e91902f9a1b4c85d1f391f6fa5b8ee3af306dc0c46a72",
+  "tail": [
+    "check-agents-bootstrap-budget: ok (306 lines, 15140 bytes)"
+  ]
+}

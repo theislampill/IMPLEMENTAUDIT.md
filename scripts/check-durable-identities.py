@@ -130,6 +130,7 @@ def main() -> int:
     try:
         registry = json.loads(registry_path.read_text(encoding="utf-8"))
         allocated_max = registry["namespaces"]["R"]["allocated_ordinal_max"]
+        unallocated_ordinals = set(registry["namespaces"]["R"]["unallocated_ordinals"])
     except (OSError, UnicodeError, json.JSONDecodeError, KeyError, TypeError) as exc:
         raise SystemExit(f"check-durable-identities: invalid registry: {exc}") from exc
 
@@ -154,7 +155,7 @@ def main() -> int:
             for match in CANONICAL_ROCKSTAR.finditer(line):
                 ordinal = int(match.group(1), 16)
                 if (
-                    ordinal > allocated_max
+                    (ordinal > allocated_max or ordinal in unallocated_ordinals)
                     and "unallocated" not in line.lower()
                     and "next" not in line.lower()
                     and not documentary_source_reference(normalized, line, match)

@@ -1,0 +1,15 @@
+{
+  "name": "01-whitespace",
+  "command": [
+    "git",
+    "diff",
+    "--check"
+  ],
+  "started_utc": "2026-12-05T17:01:11.608529+00:00",
+  "exit": 0,
+  "seconds": 0.015,
+  "log": "/tmp/spr-successor-20261205/reviews/registry/successor/01-whitespace.log",
+  "bytes": 0,
+  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "tail": []
+}
