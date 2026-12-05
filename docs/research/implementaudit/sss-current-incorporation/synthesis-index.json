@@ -172,25 +172,95 @@
     "prepared_subject": {
       "receipt_status": "PREPARED_SUBJECT_BINDING_NOT_ACCEPTANCE",
       "semantic_subject": {
-        "unit_id": "R003D::SSS-SYNTHESIS",
-        "semantic_receipt_id": "R003D::SSS-SYNTHESIS::RECEIPT",
-        "local_work_cell_id": "R003D::SSS-SYNTHESIS::C1",
-        "carrier": "R003D",
+        "unit_id": {
+          "unallocated_runtime_spelling": "R003D::SSS-SYNTHESIS",
+          "reference_kind": "historical documentary identifier",
+          "runtime_allocation": false,
+          "original_source": {
+            "path": "docs/research/implementaudit/sss-synthesis-dispositions.json",
+            "base_commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+            "sha256": "c2bf1680b1840ed89de69fe24169ea8193e9bff0ae538e795633fa57dc56c535",
+            "json_pointer": "/prepared_subject/semantic_subject/unit_id"
+          }
+        },
+        "semantic_receipt_id": {
+          "unallocated_runtime_spelling": "R003D::SSS-SYNTHESIS::RECEIPT",
+          "reference_kind": "historical documentary identifier",
+          "runtime_allocation": false,
+          "original_source": {
+            "path": "docs/research/implementaudit/sss-synthesis-dispositions.json",
+            "base_commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+            "sha256": "c2bf1680b1840ed89de69fe24169ea8193e9bff0ae538e795633fa57dc56c535",
+            "json_pointer": "/prepared_subject/semantic_subject/semantic_receipt_id"
+          }
+        },
+        "local_work_cell_id": {
+          "unallocated_runtime_spelling": "R003D::SSS-SYNTHESIS::C1",
+          "reference_kind": "historical documentary identifier",
+          "runtime_allocation": false,
+          "original_source": {
+            "path": "docs/research/implementaudit/sss-synthesis-dispositions.json",
+            "base_commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+            "sha256": "c2bf1680b1840ed89de69fe24169ea8193e9bff0ae538e795633fa57dc56c535",
+            "json_pointer": "/prepared_subject/semantic_subject/local_work_cell_id"
+          }
+        },
+        "carrier": {
+          "unallocated_runtime_spelling": "R003D",
+          "reference_kind": "historical documentary identifier",
+          "runtime_allocation": false,
+          "original_source": {
+            "path": "docs/research/implementaudit/sss-synthesis-dispositions.json",
+            "base_commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+            "sha256": "c2bf1680b1840ed89de69fe24169ea8193e9bff0ae538e795633fa57dc56c535",
+            "json_pointer": "/prepared_subject/semantic_subject/carrier"
+          }
+        },
         "carrier_lineage": "Evolved Software Maintenance & Evolution",
         "trifecta": "SSS",
         "constituents": [
           {
-            "id": "R003B",
+            "id": {
+              "unallocated_runtime_spelling": "R003B",
+              "reference_kind": "historical documentary identifier",
+              "runtime_allocation": false,
+              "original_source": {
+                "path": "docs/research/implementaudit/sss-synthesis-dispositions.json",
+                "base_commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+                "sha256": "c2bf1680b1840ed89de69fe24169ea8193e9bff0ae538e795633fa57dc56c535",
+                "json_pointer": "/prepared_subject/semantic_subject/constituents/0/id"
+              }
+            },
             "lineage": "Evolved Software Product Line Engineering",
             "alias": "ESPLE"
           },
           {
-            "id": "R003C",
+            "id": {
+              "unallocated_runtime_spelling": "R003C",
+              "reference_kind": "historical documentary identifier",
+              "runtime_allocation": false,
+              "original_source": {
+                "path": "docs/research/implementaudit/sss-synthesis-dispositions.json",
+                "base_commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+                "sha256": "c2bf1680b1840ed89de69fe24169ea8193e9bff0ae538e795633fa57dc56c535",
+                "json_pointer": "/prepared_subject/semantic_subject/constituents/1/id"
+              }
+            },
             "lineage": "Evolved Software Architecture",
             "alias": "ESA"
           },
           {
-            "id": "R003D",
+            "id": {
+              "unallocated_runtime_spelling": "R003D",
+              "reference_kind": "historical documentary identifier",
+              "runtime_allocation": false,
+              "original_source": {
+                "path": "docs/research/implementaudit/sss-synthesis-dispositions.json",
+                "base_commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+                "sha256": "c2bf1680b1840ed89de69fe24169ea8193e9bff0ae538e795633fa57dc56c535",
+                "json_pointer": "/prepared_subject/semantic_subject/constituents/2/id"
+              }
+            },
             "lineage": "Evolved Software Maintenance & Evolution",
             "alias": "ESME"
           }
@@ -2169,5 +2239,15 @@
     "C097 corrected related guidance is not supersession.",
     "ESPLE051 build and verify share artifact_payload_entries; parity is independent of inventory assertions, not an independently implemented oracle."
   ],
-  "acceptance": "Separate later exact-subject judgments and integration/closure readbacks govern acceptance; this file does not perform those acts."
+  "acceptance": "Separate later exact-subject judgments and integration/closure readbacks govern acceptance; this file does not perform those acts.",
+  "documentary_identity_representation": {
+    "scope": "Seven quoted historical documentary identifiers in the prepared subject. Exact spellings and source pointers are retained; they are not runtime allocations or current accepting authority.",
+    "current_work_orders": {
+      "architecture": "R-003C / #323",
+      "maintenance_and_embedded_synthesis": "R-003D / #324",
+      "product_line": "R-003B / #322"
+    },
+    "original_semantic_subject_reconstructs_exactly": true,
+    "validator_and_allocation_registry_changed": false
+  }
 }

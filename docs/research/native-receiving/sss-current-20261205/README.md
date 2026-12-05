@@ -1,6 +1,6 @@
 # SSS current research incorporation — execution record
 
-SSS execution is in progress under the owner's 5 December 2026 commission.
+This entry records the scientific receiving and consolidated source assessment under the owner's 5 December 2026 SSS commission.
 The [substantive incorporation report](../../../maintenance/sss-trifecta-incorporation-2026-12-05.md),
 [complete 235-identity dispositions](../../implementaudit/sss-current-incorporation/identity-dispositions.json),
 [complete synthesis incorporation](../../implementaudit/sss-current-incorporation/SYNTHESIS.md)
@@ -12,7 +12,7 @@ The current obligations are [Architecture R-003C/#323](https://github.com/theisl
 [Maintenance and Evolution R-003D/#324](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/324),
 and [Product Line Engineering R-003B/#322](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/322).
 The complete SSS synthesis has its own accepting boundary within #324.
-No current SSS acceptance or closure is claimed by this receiving checkpoint.
+This source-stage entry precedes the accepting and closure events; their actual outcomes and evidence will be recorded in the linked PR and issue decisions as they occur.
 
 ## Baseline and scope
 
@@ -86,13 +86,16 @@ their tests; and the validation-registry check (91 registered wrappers).
 Those are source/control observations, not native operation or instruction
 following. The full preceding canonical evidence is retained at its exact tree.
 
-The warranted claim correction and complete incorporation records are consolidated
-for the mandatory canonical gate. The initial receiving-only commit deferred
-that gate; the consolidated candidate retains the full integrated requirement. Independent review and
+The [operative qualification record](OPERATIVE-QUALIFICATION.md) adds two actual bounded consumers and exact existing-evidence applicability after the owner challenged source-only sufficiency. It also retains the first canonical failure, seven-field documentary correction and unchanged-validator results. The complete lossless inputs, outputs, contemporaneous reads and frozen judging material are linked there.
+
+The warranted claim and documentary corrections, complete incorporation records
+and bounded observations are consolidated for the mandatory canonical gate.
+The initial receiving-only commit deferred that gate; the consolidated candidate
+retains the full integrated requirement. Independent review and
 receiving must precede integration and each separately entitled accepting act.
 Manual tracker closures and their actual post-state will be verified separately.
 
-Consolidated source burn-down: three open RLGWOs; zero current closures; four
+Source-stage burn-down before the accepting acts: three open RLGWOs; zero closures; four
 outstanding accepting scopes (three constituents plus embedded synthesis).
 All 235 identity dispositions are written: 149 adequate existing, 40 narrower,
 29 adverse guards, nine untriggered, two superseded identities, five research-only
