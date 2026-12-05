@@ -1,0 +1,8 @@
+{
+  "command": "Exact existing docs-portal.test.sh public claim language Python block",
+  "exit_code": 0,
+  "duration_seconds": 12.908470630645752,
+  "program_sha256": "1c53cd4b690d3da9ba0949f4e20e59d90c537b401c078dd9c4f2b6c982a3c30b",
+  "log_bytes": 43,
+  "log_sha256": "fea4a6bd83b4f04c0b8dcaadbd7c93e567fbec91d8478a195f008f8afb005b5d"
+}

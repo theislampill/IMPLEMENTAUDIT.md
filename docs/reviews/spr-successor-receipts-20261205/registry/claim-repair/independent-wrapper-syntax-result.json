@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "bash",
+    "-n",
+    "tests/docs-portal.test.sh"
+  ],
+  "cwd": "/tmp/spr-successor-20261205/IMPLEMENTAUDIT.md",
+  "started_at": "2026-12-05T17:31:22.215515+00:00",
+  "completed_at": "2026-12-05T17:31:22.218294+00:00",
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "",
+  "output_bytes": 0,
+  "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "source_sha256": "93593ea76f6a9519eeb91c4e6895f89dd4fa72f63b2fcaa7e4ca1f1748eaa2fe",
+  "purpose": "Receive the previously unparsed second script from owner command bash -n script1 script2; no wrapper/test execution."
+}

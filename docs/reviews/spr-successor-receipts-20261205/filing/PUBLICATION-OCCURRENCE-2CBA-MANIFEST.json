@@ -1,0 +1,42 @@
+{
+  "schema": "spr.independent.publication-occurrence.v1",
+  "commit": "2cba21af9ea660143a6ffa2404bef046ad19eb5a",
+  "tree": "aa7c7f9492f4045d543f2363a98e5cd2a11e1fe0",
+  "publication_verdict": "PASS at exact commit/tree and received public-file scope",
+  "conservation_verdict": "PASS for current original308 body, all27 comments and exact provenance",
+  "canonical_occurrence": {
+    "run": 47547297965,
+    "attempt": 1,
+    "status": "completed",
+    "conclusion": "failure",
+    "scope": "Separate unresolved occurrence; no generic qualification success is claimed by exact publication"
+  },
+  "deletion_readiness": "PENDING actual final candidate/current-route receiving; parent requested deferral while genuine canonical failure and any necessary source correction are assessed. No deletion has occurred.",
+  "assets": [
+    {
+      "name": "FINAL-PUBLICATION-READBACK.json",
+      "bytes": 233151,
+      "sha256": "04c8a5623a4204e383756ba6680f45913bc3122154db83b14e0f58ec1904f22d"
+    },
+    {
+      "name": "FINAL-PUBLICATION-CHECKS.json",
+      "bytes": 4146,
+      "sha256": "b6d66fdd70d3a70d84e7679aaf722f56eebfb4550c10045a616214c866628095"
+    },
+    {
+      "name": "FINAL-ORIGINAL-READBACK.json",
+      "bytes": 936675,
+      "sha256": "b506b03e54f379c8c7f1eb4d1bf3fee4ff9e6311150264cfa7d3441ab3caaec1"
+    },
+    {
+      "name": "FINAL-ORIGINAL-CONSERVATION-CHECKS.json",
+      "bytes": 6785,
+      "sha256": "75f438fbcd70e43e43521beb20f9782d991037b6d0bf039082e071e0747639b4"
+    },
+    {
+      "name": "FINAL-PUBLICATION-BOUNDARIES.json",
+      "bytes": 36980,
+      "sha256": "8ba4a73a4e22bf578ffd16e73cdcd3b9cec485baa2350d101b8dec85f9ee54bd"
+    }
+  ]
+}

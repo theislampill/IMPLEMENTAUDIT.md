@@ -1,0 +1,9 @@
+{
+  "command": "bash scripts/check-public-claim-boundaries.sh",
+  "started_at": "2026-12-05T17:29:27.805441+00:00",
+  "exit_code": 0,
+  "duration_seconds": 51.681045055389404,
+  "log_bytes": 34,
+  "log_sha256": "c2f4404506f908c605db03dbac9adc967d355701e53be9b2764099991223c921",
+  "source_sha256": "6c3e4b4f01f7b902d70e1a17a2720aaee6c43933103f5d2b3eac9a3576cf25a5"
+}

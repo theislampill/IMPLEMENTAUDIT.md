@@ -1,0 +1,832 @@
+{
+  "subjects": [
+    "issue336",
+    "issue336comment7440784221",
+    "issue336comment7440784567",
+    "issue336comment7440784930",
+    "issue336comment7440785364",
+    "issue336comment7440785683",
+    "issue336comment7440820290",
+    "issue336comment7441401733",
+    "issue337",
+    "issue337comment7441218583",
+    "issue337comment7441218863",
+    "issue337comment7441219188",
+    "issue337comment7441219545",
+    "issue337comment7441219987",
+    "issue337comment7441220399",
+    "issue337comment7441220697",
+    "issue338",
+    "issue338comment7441265273",
+    "issue338comment7441265907",
+    "issue338comment7441266517",
+    "issue338comment7441267041",
+    "issue338comment7441267600",
+    "issue338comment7441268162",
+    "issue339",
+    "issue339comment7441298209",
+    "issue339comment7441299103",
+    "issue339comment7441299778",
+    "issue339comment7441300353",
+    "issue339comment7441300967",
+    "issue339comment7441301591",
+    "issue339comment7441302237",
+    "issue339comment7441302825",
+    "issue339comment7441327966",
+    "issue339comment7441470625"
+  ],
+  "all_urls": {
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/9c7fc83b0d8e381610f29b7d6d872a07a1257ba0/docs/reviews/ssd-r002d-refiling-20261205/comment-7417438945.md.json": [
+      "issue336",
+      "issue336comment7440785683"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/9c7fc83b0d8e381610f29b7d6d872a07a1257ba0/docs/reviews/ssd-r002d-refiling-20261205/CUSTODY-MANIFEST.json": [
+      "issue336"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/336#issuecomment-7441401733": [
+      "issue336"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/9c7fc83b0d8e381610f29b7d6d872a07a1257ba0/docs/reviews/ssd-r002d-refiling-20261205/ORIGINAL-SPECIFICATION.md.json": [
+      "issue336"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/197": [
+      "issue336",
+      "issue336",
+      "issue336",
+      "issue336comment7440784221",
+      "issue336comment7440784221",
+      "issue336comment7440784221",
+      "issue336comment7440785364",
+      "issue336comment7440785364"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/336#issuecomment-7440784221": [
+      "issue336",
+      "issue336",
+      "issue336",
+      "issue336",
+      "issue336",
+      "issue336",
+      "issue336",
+      "issue336",
+      "issue336comment7440784221",
+      "issue336comment7440784567",
+      "issue336comment7440784930",
+      "issue336comment7440785364"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/197#issuecomment-7282301779": [
+      "issue336",
+      "issue336",
+      "issue336comment7440785364"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/197#issuecomment-7279860905": [
+      "issue336",
+      "issue336",
+      "issue336",
+      "issue336comment7440785364"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/compare/6010eaf1b2237af41c762c13f0f337b3e995745c...a0c3542409e393461b164c90198c38b17c1c6a62": [
+      "issue336",
+      "issue336comment7440784221",
+      "issue336comment7440785364"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/a0c3542409e393461b164c90198c38b17c1c6a62/docs/research/genealogy/ssd/evolved-systems-engineering/corpus/EVOLVED_SYSTEMS_ENGINEERING_PROPERTY_LEDGER.json": [
+      "issue336",
+      "issue336",
+      "issue336comment7440784221",
+      "issue336comment7440784221"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/a0c3542409e393461b164c90198c38b17c1c6a62/docs/research/genealogy/ssd/evolved-systems-engineering/corpus/EVOLVED_SYSTEMS_ENGINEERING_SOURCE_TABLE.json": [
+      "issue336",
+      "issue336comment7440784221",
+      "issue336comment7440785364"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/a0c3542409e393461b164c90198c38b17c1c6a62/docs/research/genealogy/ssd/evolved-systems-engineering/corpus/EVOLVED_SYSTEMS_ENGINEERING_FROZEN_MANIFEST.json": [
+      "issue336",
+      "issue336comment7440784221"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/a0c3542409e393461b164c90198c38b17c1c6a62/docs/research/genealogy/ssd/evolved-systems-engineering/corpus/EVOLVED_SYSTEMS_ENGINEERING_AUDIT_INTAKE.md": [
+      "issue336",
+      "issue336comment7440784221"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/a0c3542409e393461b164c90198c38b17c1c6a62/docs/research/genealogy/ssd/evolved-systems-engineering/corpus/EVOLVED_SYSTEMS_ENGINEERING_FROZEN_REPORT.md": [
+      "issue336",
+      "issue336comment7440784221"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/a0c3542409e393461b164c90198c38b17c1c6a62/docs/research/genealogy/ssd/evolved-systems-engineering/corpus/EVOLVED_SYSTEMS_ENGINEERING_PUBLIC_DOCUMENTATION_INTAKE.md": [
+      "issue336",
+      "issue336comment7440784221"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/6010eaf1b2237af41c762c13f0f337b3e995745c/package/implementaudit-package.json": [
+      "issue336",
+      "issue336comment7440784221",
+      "issue336comment7440785364"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/a0c3542409e393461b164c90198c38b17c1c6a62/package/implementaudit-package.json": [
+      "issue336",
+      "issue336comment7440784221",
+      "issue336comment7440785364"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/194": [
+      "issue336"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/207": [
+      "issue336"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/208": [
+      "issue336"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/226": [
+      "issue336"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/228": [
+      "issue336"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/227": [
+      "issue336"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/197#issuecomment-5333816833": [
+      "issue336",
+      "issue336",
+      "issue336comment7440785364",
+      "issue336comment7440785364"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/197#issuecomment-5636842021": [
+      "issue336",
+      "issue336",
+      "issue336comment7440785364"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/197#issuecomment-5295310221": [
+      "issue336",
+      "issue336comment7440785364"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/197#issuecomment-5298047541": [
+      "issue336",
+      "issue336comment7440785364"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/197#issuecomment-5312878148": [
+      "issue336",
+      "issue336comment7440785364"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/9c7fc83b0d8e381610f29b7d6d872a07a1257ba0/docs/reviews/ssd-r002d-refiling-20261205/comment-7308331336.md.json": [
+      "issue336comment7440784221"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/336#issuecomment-7440784567": [
+      "issue336comment7440784221",
+      "issue336comment7440784567",
+      "issue336comment7440784930",
+      "issue336comment7440785364"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/336#issuecomment-7440784930": [
+      "issue336comment7440784221",
+      "issue336comment7440784567",
+      "issue336comment7440784930",
+      "issue336comment7440785364"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/336#issuecomment-7440785364": [
+      "issue336comment7440784221",
+      "issue336comment7440784567",
+      "issue336comment7440784930",
+      "issue336comment7440785364"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/336": [
+      "issue336comment7440784221",
+      "issue337",
+      "issue337",
+      "issue337comment7441218583",
+      "issue338",
+      "issue338",
+      "issue338comment7441268162",
+      "issue339",
+      "issue339",
+      "issue339comment7441298209",
+      "issue339comment7441327966"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/226#issuecomment-5641201608": [
+      "issue336comment7440784221"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/228#issuecomment-5641201614": [
+      "issue336comment7440784221"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/227#issuecomment-5641201610": [
+      "issue336comment7440784221"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/227#issuecomment-5641201841": [
+      "issue336comment7440784221"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/227#issuecomment-5641202075": [
+      "issue336comment7440784221"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/9c7fc83b0d8e381610f29b7d6d872a07a1257ba0/docs/reviews/ssd-r002d-refiling-20261205/comment-7308332712.md.json": [
+      "issue336comment7440784567"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/9c7fc83b0d8e381610f29b7d6d872a07a1257ba0/docs/reviews/ssd-r002d-refiling-20261205/comment-7308334039.md.json": [
+      "issue336comment7440784930"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/9c7fc83b0d8e381610f29b7d6d872a07a1257ba0/docs/reviews/ssd-r002d-refiling-20261205/comment-7308335372.md.json": [
+      "issue336comment7440785364"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/commit/1cf16e8336cfcbc97ecd7153c7a9c9dac449045a": [
+      "issue336comment7440785683"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/330": [
+      "issue336comment7440785683"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/1cf16e8336cfcbc97ecd7153c7a9c9dac449045a/docs/maintenance/ssd-trifecta-incorporation-2026-12-04.md": [
+      "issue336comment7440785683"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/1cf16e8336cfcbc97ecd7153c7a9c9dac449045a/docs/research/implementaudit/ssd-current-incorporation/identity-dispositions.json": [
+      "issue336comment7440785683"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/332": [
+      "issue336comment7440820290",
+      "issue336comment7440820290",
+      "issue336comment7440820290"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/334": [
+      "issue336comment7440820290"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/324": [
+      "issue336comment7440820290",
+      "issue336comment7441401733",
+      "issue338comment7441267600",
+      "issue338comment7441268162"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/323": [
+      "issue336comment7440820290"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/322": [
+      "issue336comment7440820290",
+      "issue339comment7441302237",
+      "issue339comment7441302825"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/0fd508bff44abfcbf1056b5bb717192c32768ece/docs/research/implementaudit/sss-current-incorporation/CONTINUATION.md": [
+      "issue336comment7440820290"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/336#issuecomment-7440785683": [
+      "issue336comment7441401733",
+      "issue337comment7441218583",
+      "issue338",
+      "issue339comment7441298209"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/336#issuecomment-7440820290": [
+      "issue336comment7441401733",
+      "issue337comment7441218583",
+      "issue338",
+      "issue339comment7441298209"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/337": [
+      "issue337",
+      "issue338",
+      "issue338",
+      "issue339",
+      "issue339comment7441327966",
+      "issue339comment7441470625"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/338": [
+      "issue337",
+      "issue338",
+      "issue339",
+      "issue339comment7441327966",
+      "issue339comment7441470625"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339": [
+      "issue337",
+      "issue338",
+      "issue338",
+      "issue339",
+      "issue339comment7441298209",
+      "issue339comment7441299103",
+      "issue339comment7441299778",
+      "issue339comment7441300353",
+      "issue339comment7441300967",
+      "issue339comment7441327966",
+      "issue339comment7441470625"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/5bff0fbe7b0f79bcfb9da06e3dfad86762898e56/docs/reviews/spr-filing-correction-20261205/INDIVIDUAL-PACKET-MANIFEST.json": [
+      "issue337",
+      "issue338",
+      "issue339",
+      "issue339comment7441327966"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/337#issuecomment-7441218583": [
+      "issue337"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/337#issuecomment-7441218863": [
+      "issue337"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/337#issuecomment-7441219188": [
+      "issue337"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/337#issuecomment-7441219545": [
+      "issue337"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/337#issuecomment-7441219987": [
+      "issue337"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/337#issuecomment-7441220399": [
+      "issue337"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/337#issuecomment-7441220697": [
+      "issue337"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339#issuecomment-7441327966": [
+      "issue337",
+      "issue338",
+      "issue338",
+      "issue339"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339#issuecomment-7441470625": [
+      "issue337",
+      "issue338",
+      "issue339"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/333": [
+      "issue337",
+      "issue338",
+      "issue338comment7441265273",
+      "issue339",
+      "issue339comment7441327966"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/tree/9c7fc83b0d8e381610f29b7d6d872a07a1257ba0/docs/reviews/spr-filing-correction-20261205": [
+      "issue337",
+      "issue338",
+      "issue338comment7441265273",
+      "issue339",
+      "issue339",
+      "issue339comment7441327966"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/99658af477e2e17206f9fa044edaa20f4aa21a3b/docs/research/native-receiving/spr-current-20261205/INCORPORATION-DECISIONS.json": [
+      "issue337",
+      "issue338",
+      "issue338comment7441265273",
+      "issue338comment7441266517",
+      "issue338comment7441267041",
+      "issue339comment7441299103",
+      "issue339comment7441299778"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/actions/runs/47519602657": [
+      "issue337comment7441218583",
+      "issue338",
+      "issue338comment7441265273",
+      "issue338comment7441268162",
+      "issue339",
+      "issue339comment7441298209"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/59420f289032c7ce3dfb136fcebe6d95d27bbcbb/docs/research/genealogy/current-programme/v1/families/spr/current/SPR-L1-CURRENT-PROPERTIES.json": [
+      "issue337comment7441218863"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/59420f289032c7ce3dfb136fcebe6d95d27bbcbb/docs/research/genealogy/current-programme/v1/families/spr/current/SPR-L1.md": [
+      "issue337comment7441218863"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/338#issuecomment-7441265273": [
+      "issue338"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/338#issuecomment-7441265907": [
+      "issue338",
+      "issue338"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/338#issuecomment-7441266517": [
+      "issue338"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/338#issuecomment-7441267041": [
+      "issue338"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/338#issuecomment-7441267600": [
+      "issue338"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/338#issuecomment-7441268162": [
+      "issue338"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339#issuecomment-7441301591": [
+      "issue338",
+      "issue339",
+      "issue339",
+      "issue339comment7441300353",
+      "issue339comment7441300967",
+      "issue339comment7441327966"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/9c7fc83b0d8e381610f29b7d6d872a07a1257ba0/docs/reviews/spr-filing-correction-20261205/qualification/TERMINAL-RECEIVING.md": [
+      "issue338",
+      "issue338comment7441265273",
+      "issue339comment7441298209"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/99658af477e2e17206f9fa044edaa20f4aa21a3b/docs/research/genealogy/current-programme/v1/families/spr/current/SPR-L2-CURRENT-PROPERTIES.json": [
+      "issue338",
+      "issue338comment7441265273"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/294": [
+      "issue338comment7441267600",
+      "issue338comment7441268162"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/294#issuecomment-7307894649": [
+      "issue338comment7441267600",
+      "issue338comment7441268162"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/299": [
+      "issue338comment7441267600",
+      "issue338comment7441268162"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/299#issuecomment-7307955994": [
+      "issue338comment7441267600",
+      "issue338comment7441268162"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/299#issuecomment-7416500050": [
+      "issue338comment7441267600",
+      "issue338comment7441268162"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/309": [
+      "issue338comment7441267600",
+      "issue338comment7441268162"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/309#issuecomment-7308362388": [
+      "issue338comment7441267600",
+      "issue338comment7441268162"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/283": [
+      "issue338comment7441267600",
+      "issue338comment7441268162"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/283#issuecomment-7307636191": [
+      "issue338comment7441267600",
+      "issue338comment7441268162"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/283#issuecomment-7434502813": [
+      "issue338comment7441267600",
+      "issue338comment7441268162"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/324#issuecomment-7308977498": [
+      "issue338comment7441267600",
+      "issue338comment7441268162"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/324#issuecomment-7308978666": [
+      "issue338comment7441267600",
+      "issue338comment7441268162"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/324#issuecomment-7434426979": [
+      "issue338comment7441267600"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/324#issuecomment-7435481529": [
+      "issue338comment7441267600"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/316": [
+      "issue338comment7441267600",
+      "issue338comment7441268162"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/316#issuecomment-7308500622": [
+      "issue338comment7441267600",
+      "issue338comment7441268162"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/318": [
+      "issue338comment7441267600",
+      "issue338comment7441268162"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/318#issuecomment-7308526582": [
+      "issue338comment7441267600",
+      "issue338comment7441268162"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339#issuecomment-7441298209": [
+      "issue339",
+      "issue339",
+      "issue339"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339#issuecomment-7441299103": [
+      "issue339",
+      "issue339"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339#issuecomment-7441299778": [
+      "issue339",
+      "issue339",
+      "issue339comment7441299103"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339#issuecomment-7441300353": [
+      "issue339",
+      "issue339",
+      "issue339comment7441300967",
+      "issue339comment7441327966"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339#issuecomment-7441300967": [
+      "issue339",
+      "issue339",
+      "issue339comment7441300353",
+      "issue339comment7441327966"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339#issuecomment-7441302237": [
+      "issue339",
+      "issue339"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339#issuecomment-7441302825": [
+      "issue339",
+      "issue339"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/9c7fc83b0d8e381610f29b7d6d872a07a1257ba0/docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7421859255.md": [
+      "issue339comment7441299103"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/9c7fc83b0d8e381610f29b7d6d872a07a1257ba0/docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7421859992.md": [
+      "issue339comment7441300353",
+      "issue339comment7441300967"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/295": [
+      "issue339comment7441302237",
+      "issue339comment7441302825"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/295#issuecomment-7307906227": [
+      "issue339comment7441302237"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/307": [
+      "issue339comment7441302237",
+      "issue339comment7441302825"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/307#issuecomment-7308319924": [
+      "issue339comment7441302237"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/307#issuecomment-7416500645": [
+      "issue339comment7441302237"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/310": [
+      "issue339comment7441302237",
+      "issue339comment7441302825"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/310#issuecomment-7308373889": [
+      "issue339comment7441302237"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/284": [
+      "issue339comment7441302237",
+      "issue339comment7441302825"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/284#issuecomment-7307648866": [
+      "issue339comment7441302237"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/284#issuecomment-7434503043": [
+      "issue339comment7441302237"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/322#issuecomment-7434427221": [
+      "issue339comment7441302237"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/322#issuecomment-7435481772": [
+      "issue339comment7441302237"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/315": [
+      "issue339comment7441302237",
+      "issue339comment7441302825"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/315#issuecomment-7308487470": [
+      "issue339comment7441302237"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/317": [
+      "issue339comment7441302237",
+      "issue339comment7441302825"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/9c7fc83b0d8e381610f29b7d6d872a07a1257ba0/docs/reviews/spr-filing-correction-20261205/RELOCATION-MANIFEST.json": [
+      "issue339comment7441327966"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/333#issuecomment-7440888408": [
+      "issue339comment7441327966"
+    ],
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/f0ea4d3bd11fa3cf8fe676d9a0373327ebfeb458/skills/implementaudit/references/identity-namespaces.json": [
+      "issue339comment7441327966"
+    ]
+  },
+  "checked": {
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/9c7fc83b0d8e381610f29b7d6d872a07a1257ba0/docs/reviews/ssd-r002d-refiling-20261205/comment-7417438945.md.json": {
+      "type": "local-git-object",
+      "exists": true
+    },
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/9c7fc83b0d8e381610f29b7d6d872a07a1257ba0/docs/reviews/ssd-r002d-refiling-20261205/CUSTODY-MANIFEST.json": {
+      "type": "local-git-object",
+      "exists": true
+    },
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/336#issuecomment-7441401733": {
+      "type": "actual-connector-comment-snapshot",
+      "exists": true
+    },
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/9c7fc83b0d8e381610f29b7d6d872a07a1257ba0/docs/reviews/ssd-r002d-refiling-20261205/ORIGINAL-SPECIFICATION.md.json": {
+      "type": "local-git-object",
+      "exists": true
+    },
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/336#issuecomment-7440784221": {
+      "type": "actual-connector-comment-snapshot",
+      "exists": true
+    },
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/a0c3542409e393461b164c90198c38b17c1c6a62/docs/research/genealogy/ssd/evolved-systems-engineering/corpus/EVOLVED_SYSTEMS_ENGINEERING_PROPERTY_LEDGER.json": {
+      "type": "local-git-object",
+      "exists": true
+    },
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/a0c3542409e393461b164c90198c38b17c1c6a62/docs/research/genealogy/ssd/evolved-systems-engineering/corpus/EVOLVED_SYSTEMS_ENGINEERING_SOURCE_TABLE.json": {
+      "type": "local-git-object",
+      "exists": true
+    },
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/a0c3542409e393461b164c90198c38b17c1c6a62/docs/research/genealogy/ssd/evolved-systems-engineering/corpus/EVOLVED_SYSTEMS_ENGINEERING_FROZEN_MANIFEST.json": {
+      "type": "local-git-object",
+      "exists": true
+    },
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/a0c3542409e393461b164c90198c38b17c1c6a62/docs/research/genealogy/ssd/evolved-systems-engineering/corpus/EVOLVED_SYSTEMS_ENGINEERING_AUDIT_INTAKE.md": {
+      "type": "local-git-object",
+      "exists": true
+    },
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/a0c3542409e393461b164c90198c38b17c1c6a62/docs/research/genealogy/ssd/evolved-systems-engineering/corpus/EVOLVED_SYSTEMS_ENGINEERING_FROZEN_REPORT.md": {
+      "type": "local-git-object",
+      "exists": true
+    },
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/a0c3542409e393461b164c90198c38b17c1c6a62/docs/research/genealogy/ssd/evolved-systems-engineering/corpus/EVOLVED_SYSTEMS_ENGINEERING_PUBLIC_DOCUMENTATION_INTAKE.md": {
+      "type": "local-git-object",
+      "exists": true
+    },
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/6010eaf1b2237af41c762c13f0f337b3e995745c/package/implementaudit-package.json": {
+      "type": "local-git-object",
+      "exists": true
+    },
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/a0c3542409e393461b164c90198c38b17c1c6a62/package/implementaudit-package.json": {
+      "type": "local-git-object",
+      "exists": true
+    },
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/9c7fc83b0d8e381610f29b7d6d872a07a1257ba0/docs/reviews/ssd-r002d-refiling-20261205/comment-7308331336.md.json": {
+      "type": "local-git-object",
+      "exists": true
+    },
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/336#issuecomment-7440784567": {
+      "type": "actual-connector-comment-snapshot",
+      "exists": true
+    },
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/336#issuecomment-7440784930": {
+      "type": "actual-connector-comment-snapshot",
+      "exists": true
+    },
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/336#issuecomment-7440785364": {
+      "type": "actual-connector-comment-snapshot",
+      "exists": true
+    },
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/9c7fc83b0d8e381610f29b7d6d872a07a1257ba0/docs/reviews/ssd-r002d-refiling-20261205/comment-7308332712.md.json": {
+      "type": "local-git-object",
+      "exists": true
+    },
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/9c7fc83b0d8e381610f29b7d6d872a07a1257ba0/docs/reviews/ssd-r002d-refiling-20261205/comment-7308334039.md.json": {
+      "type": "local-git-object",
+      "exists": true
+    },
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/9c7fc83b0d8e381610f29b7d6d872a07a1257ba0/docs/reviews/ssd-r002d-refiling-20261205/comment-7308335372.md.json": {
+      "type": "local-git-object",
+      "exists": true
+    },
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/1cf16e8336cfcbc97ecd7153c7a9c9dac449045a/docs/maintenance/ssd-trifecta-incorporation-2026-12-04.md": {
+      "type": "local-git-object",
+      "exists": true
+    },
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/1cf16e8336cfcbc97ecd7153c7a9c9dac449045a/docs/research/implementaudit/ssd-current-incorporation/identity-dispositions.json": {
+      "type": "local-git-object",
+      "exists": true
+    },
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/0fd508bff44abfcbf1056b5bb717192c32768ece/docs/research/implementaudit/sss-current-incorporation/CONTINUATION.md": {
+      "type": "local-git-object",
+      "exists": true
+    },
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/336#issuecomment-7440785683": {
+      "type": "actual-connector-comment-snapshot",
+      "exists": true
+    },
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/336#issuecomment-7440820290": {
+      "type": "actual-connector-comment-snapshot",
+      "exists": true
+    },
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/5bff0fbe7b0f79bcfb9da06e3dfad86762898e56/docs/reviews/spr-filing-correction-20261205/INDIVIDUAL-PACKET-MANIFEST.json": {
+      "type": "local-git-object",
+      "exists": true
+    },
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/337#issuecomment-7441218583": {
+      "type": "actual-connector-comment-snapshot",
+      "exists": true
+    },
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/337#issuecomment-7441218863": {
+      "type": "actual-connector-comment-snapshot",
+      "exists": true
+    },
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/337#issuecomment-7441219188": {
+      "type": "actual-connector-comment-snapshot",
+      "exists": true
+    },
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/337#issuecomment-7441219545": {
+      "type": "actual-connector-comment-snapshot",
+      "exists": true
+    },
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/337#issuecomment-7441219987": {
+      "type": "actual-connector-comment-snapshot",
+      "exists": true
+    },
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/337#issuecomment-7441220399": {
+      "type": "actual-connector-comment-snapshot",
+      "exists": true
+    },
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/337#issuecomment-7441220697": {
+      "type": "actual-connector-comment-snapshot",
+      "exists": true
+    },
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339#issuecomment-7441327966": {
+      "type": "actual-connector-comment-snapshot",
+      "exists": true
+    },
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339#issuecomment-7441470625": {
+      "type": "actual-connector-comment-snapshot",
+      "exists": true
+    },
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/tree/9c7fc83b0d8e381610f29b7d6d872a07a1257ba0/docs/reviews/spr-filing-correction-20261205": {
+      "type": "local-git-object",
+      "exists": true
+    },
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/99658af477e2e17206f9fa044edaa20f4aa21a3b/docs/research/native-receiving/spr-current-20261205/INCORPORATION-DECISIONS.json": {
+      "type": "local-git-object",
+      "exists": true
+    },
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/59420f289032c7ce3dfb136fcebe6d95d27bbcbb/docs/research/genealogy/current-programme/v1/families/spr/current/SPR-L1-CURRENT-PROPERTIES.json": {
+      "type": "local-git-object",
+      "exists": true
+    },
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/59420f289032c7ce3dfb136fcebe6d95d27bbcbb/docs/research/genealogy/current-programme/v1/families/spr/current/SPR-L1.md": {
+      "type": "local-git-object",
+      "exists": true
+    },
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/338#issuecomment-7441265273": {
+      "type": "actual-connector-comment-snapshot",
+      "exists": true
+    },
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/338#issuecomment-7441265907": {
+      "type": "actual-connector-comment-snapshot",
+      "exists": true
+    },
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/338#issuecomment-7441266517": {
+      "type": "actual-connector-comment-snapshot",
+      "exists": true
+    },
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/338#issuecomment-7441267041": {
+      "type": "actual-connector-comment-snapshot",
+      "exists": true
+    },
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/338#issuecomment-7441267600": {
+      "type": "actual-connector-comment-snapshot",
+      "exists": true
+    },
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/338#issuecomment-7441268162": {
+      "type": "actual-connector-comment-snapshot",
+      "exists": true
+    },
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339#issuecomment-7441301591": {
+      "type": "actual-connector-comment-snapshot",
+      "exists": true
+    },
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/9c7fc83b0d8e381610f29b7d6d872a07a1257ba0/docs/reviews/spr-filing-correction-20261205/qualification/TERMINAL-RECEIVING.md": {
+      "type": "local-git-object",
+      "exists": true
+    },
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/99658af477e2e17206f9fa044edaa20f4aa21a3b/docs/research/genealogy/current-programme/v1/families/spr/current/SPR-L2-CURRENT-PROPERTIES.json": {
+      "type": "local-git-object",
+      "exists": true
+    },
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339#issuecomment-7441298209": {
+      "type": "actual-connector-comment-snapshot",
+      "exists": true
+    },
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339#issuecomment-7441299103": {
+      "type": "actual-connector-comment-snapshot",
+      "exists": true
+    },
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339#issuecomment-7441299778": {
+      "type": "actual-connector-comment-snapshot",
+      "exists": true
+    },
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339#issuecomment-7441300353": {
+      "type": "actual-connector-comment-snapshot",
+      "exists": true
+    },
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339#issuecomment-7441300967": {
+      "type": "actual-connector-comment-snapshot",
+      "exists": true
+    },
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339#issuecomment-7441302237": {
+      "type": "actual-connector-comment-snapshot",
+      "exists": true
+    },
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339#issuecomment-7441302825": {
+      "type": "actual-connector-comment-snapshot",
+      "exists": true
+    },
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/9c7fc83b0d8e381610f29b7d6d872a07a1257ba0/docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7421859255.md": {
+      "type": "local-git-object",
+      "exists": true
+    },
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/9c7fc83b0d8e381610f29b7d6d872a07a1257ba0/docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7421859992.md": {
+      "type": "local-git-object",
+      "exists": true
+    },
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/9c7fc83b0d8e381610f29b7d6d872a07a1257ba0/docs/reviews/spr-filing-correction-20261205/RELOCATION-MANIFEST.json": {
+      "type": "local-git-object",
+      "exists": true
+    },
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/333#issuecomment-7440888408": {
+      "type": "actual-connector-comment-snapshot",
+      "exists": true
+    },
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/f0ea4d3bd11fa3cf8fe676d9a0373327ebfeb458/skills/implementaudit/references/identity-namespaces.json": {
+      "type": "local-git-object",
+      "exists": true
+    }
+  },
+  "errors": []
+}

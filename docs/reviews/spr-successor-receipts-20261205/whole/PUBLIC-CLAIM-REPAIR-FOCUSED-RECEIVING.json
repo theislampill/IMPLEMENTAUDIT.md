@@ -1,0 +1,108 @@
+{
+  "reviewer": "/root/whole_result_review",
+  "observed_at_utc": "2026-12-05T17:33:03.906669+00:00",
+  "authority": "NONE",
+  "verdict": "PASS_BOUNDED_REPAIR_AND_FOCUSED_QUALIFICATION",
+  "base_commit": "2cba21af9ea660143a6ffa2404bef046ad19eb5a",
+  "base_tree": "aa7c7f9492f4045d543f2363a98e5cd2a11e1fe0",
+  "reviewed_tree": "0aa988c712c2fe59303a69e74221e22e23400dc0",
+  "changed_paths": [
+    "scripts/check-public-claim-boundaries.sh",
+    "tests/docs-portal.test.sh"
+  ],
+  "source_files": [
+    {
+      "path": "scripts/check-public-claim-boundaries.sh",
+      "bytes": 17880,
+      "sha256": "6c3e4b4f01f7b902d70e1a17a2720aaee6c43933103f5d2b3eac9a3576cf25a5"
+    },
+    {
+      "path": "tests/docs-portal.test.sh",
+      "bytes": 61153,
+      "sha256": "93593ea76f6a9519eeb91c4e6895f89dd4fa72f63b2fcaa7e4ca1f1748eaa2fe"
+    }
+  ],
+  "immutable_tree_sources_equal_reviewed_and_tested_files": true,
+  "patch_bytes": 5388,
+  "patch_sha256": "b3bfa5b66027751f7383a5d6a3e6b28bbffe81eefcad7b1657ea0d2c5bbdbcfd",
+  "language_block": {
+    "first_line": 1146,
+    "last_line": 1310,
+    "bytes": 9256,
+    "sha256": "1c53cd4b690d3da9ba0949f4e20e59d90c537b401c078dd9c4f2b6c982a3c30b",
+    "exact_extract": true,
+    "controls_passed": 281,
+    "retained_controls": 233,
+    "added_controls": 48
+  },
+  "literal_log_receiving": [
+    {
+      "path": "/tmp/spr-successor-20261205/reviews/registry/claim-repair/language-controls.log",
+      "bytes": 43,
+      "sha256": "fea4a6bd83b4f04c0b8dcaadbd7c93e567fbec91d8478a195f008f8afb005b5d",
+      "literal": "public claim language controls: 281 passed\n",
+      "exit_code": 0
+    },
+    {
+      "path": "/tmp/spr-successor-20261205/reviews/registry/claim-repair/public-claim-check.log",
+      "bytes": 34,
+      "sha256": "c2f4404506f908c605db03dbac9adc967d355701e53be9b2764099991223c921",
+      "literal": "check-public-claim-boundaries: ok\n",
+      "exit_code": 0
+    },
+    {
+      "path": "/tmp/spr-successor-20261205/reviews/registry/claim-repair/independent-wrapper-syntax.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "literal": "",
+      "exit_code": 0
+    }
+  ],
+  "input_receipts": [
+    {
+      "path": "/tmp/spr-successor-20261205/reviews/registry/claim-repair/language-controls-result.json",
+      "bytes": 340,
+      "sha256": "0e3380efb81e149eebac2207fc34e6ebc15168796e8ec41de90d32719be1674d"
+    },
+    {
+      "path": "/tmp/spr-successor-20261205/reviews/registry/claim-repair/public-claim-check-result.json",
+      "bytes": 367,
+      "sha256": "c44b5c425c1ba957100299ac46b3a9cb332525a05b106776960b438783c9e5d8"
+    },
+    {
+      "path": "/tmp/spr-successor-20261205/reviews/registry/claim-repair/INDEPENDENT-SOURCE-RECEIVING.json",
+      "bytes": 1658,
+      "sha256": "d07620c5252b10ed6d616b3223068d9ca87b0d47a31abd0df86086760a22f67b"
+    },
+    {
+      "path": "/tmp/spr-successor-20261205/reviews/registry/claim-repair/syntax-whitespace-results.json",
+      "bytes": 622,
+      "sha256": "202937287736a7dfbf37ece06738cb93335292ebfb34adfb80e0e2e058b75fbc"
+    },
+    {
+      "path": "/tmp/spr-successor-20261205/reviews/registry/claim-repair/independent-wrapper-syntax-result.json",
+      "bytes": 616,
+      "sha256": "1a1afe62a8f9e31e48f76673062f241e12f457b4af7b62f41e7e7e104961f30c"
+    }
+  ],
+  "syntax_scope_correction": "Initial bash -n script1 script2 parses only the checker script; independent bash -n tests/docs-portal.test.sh completed the missing wrapper-only syntax check with unchanged source hash and zero exit. No wrapper execution repeated.",
+  "all_skill_sources_and_historical_issue_payloads_unchanged": true,
+  "tests_rerun_by_this_reviewer": false,
+  "static_findings": [],
+  "required_next_gate": "Actual canonical qualification for the published successor tree and independent terminal receiving; no additional broad focused wrapper.",
+  "failed_predecessor_run": 47547297965,
+  "failed_predecessor_disposition": "FAIL_A6_P_RETAINED",
+  "successor_canonical_disposition": "PENDING_NOT_INFERRED",
+  "substantive_applicability": {
+    "R0046": "PASS_RETAINED",
+    "R0047": "PASS_RETAINED",
+    "R0048": "PASS_RETAINED",
+    "whole_result": "PASS_RETAINED"
+  },
+  "owner_acceptance_integration_closure": "RESERVED_ALL_THREE",
+  "published_commit_as_received": "f06af074163b33ac5364de6e07f87b6e91266240",
+  "independently_verified_commit_tree": "0aa988c712c2fe59303a69e74221e22e23400dc0",
+  "independently_verified_sole_parent": "2cba21af9ea660143a6ffa2404bef046ad19eb5a",
+  "commit_binding_received_at_utc": "2026-12-05T17:33:27.576092+00:00",
+  "publication_receiving_scope": "Executor supplied publication receiving; reviewer independently verified immutable local Git identities and source bytes, without a new network fetch."
+}

@@ -1,0 +1,46 @@
+{
+  "independent_read_window_start": {
+    "current_time": "2026-12-05 17:25:40 UTC"
+  },
+  "independent_read_window_end": {
+    "current_time": "2026-12-05 17:25:40 UTC"
+  },
+  "full_job_log_received_by": {
+    "current_time": "2026-12-05 17:25:53 UTC"
+  },
+  "urls": [
+    {
+      "name": "published-commit",
+      "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/git/commits/2cba21af9ea660143a6ffa2404bef046ad19eb5a"
+    },
+    {
+      "name": "correction-branch",
+      "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/git/ref/heads/pro/spr-filing-correction-20261205"
+    },
+    {
+      "name": "main-ref",
+      "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/git/ref/heads/main"
+    },
+    {
+      "name": "pr340",
+      "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/pulls/340"
+    },
+    {
+      "name": "pr333",
+      "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/pulls/333"
+    },
+    {
+      "name": "run47547297965",
+      "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/actions/runs/47547297965"
+    },
+    {
+      "name": "run47547297965-jobs",
+      "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/actions/runs/47547297965/jobs?per_page=100&filter=latest"
+    },
+    {
+      "name": "synthetic-merge-commit",
+      "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/git/commits/e68fe67e0be09046ed469d5c6424e60e6b4bb0e9"
+    }
+  ],
+  "polling": "One metadata snapshot; one dependent already-terminal job-log GET. No retries or repeated polling."
+}

@@ -1,0 +1,28 @@
+{
+  "received_at": "2026-12-05T17:30:59.171532+00:00",
+  "results": [
+    {
+      "argv": [
+        "bash",
+        "-n",
+        "scripts/check-public-claim-boundaries.sh",
+        "tests/docs-portal.test.sh"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

@@ -1,0 +1,566 @@
+{
+  "schema": "spr.successor.complete-independent-receipts.v1",
+  "candidate_commit": "f06af074163b33ac5364de6e07f87b6e91266240",
+  "candidate_tree": "0aa988c712c2fe59303a69e74221e22e23400dc0",
+  "purpose": "Independent evidence custody only. This evidence branch is not the proposed integration candidate and does not change draft PR340 head.",
+  "file_count": 79,
+  "total_payload_bytes": 12985399,
+  "files": [
+    {
+      "path": "registry/claim-repair/CLAIM-REPAIR-REVIEW.json",
+      "bytes": 10259,
+      "sha256": "8e4f60804bc8fb978eade64ef680632c6bdb148260e86b1b49763f5f221ea042",
+      "git_blob_sha": "04e3d920feac49435c95fb879d277d8801364fbe",
+      "original_path": "/tmp/spr-successor-20261205/reviews/registry/claim-repair/CLAIM-REPAIR-REVIEW.json"
+    },
+    {
+      "path": "registry/claim-repair/CLAIM-REPAIR-REVIEW.md",
+      "bytes": 6055,
+      "sha256": "ebda6f2425d0e3e8541fd998b192635bcb8d4d73f9bd6e09dc9b5d985c1aa9f7",
+      "git_blob_sha": "f43c1b42ef127b7a2e7bf113b214bbd6b41c9bcb",
+      "original_path": "/tmp/spr-successor-20261205/reviews/registry/claim-repair/CLAIM-REPAIR-REVIEW.md"
+    },
+    {
+      "path": "registry/claim-repair/INDEPENDENT-SOURCE-RECEIVING.json",
+      "bytes": 1658,
+      "sha256": "d07620c5252b10ed6d616b3223068d9ca87b0d47a31abd0df86086760a22f67b",
+      "git_blob_sha": "49479cc46205fab7e2aa9eb7dda5e05a97b9615f",
+      "original_path": "/tmp/spr-successor-20261205/reviews/registry/claim-repair/INDEPENDENT-SOURCE-RECEIVING.json"
+    },
+    {
+      "path": "registry/claim-repair/independent-reviewed-source.diff",
+      "bytes": 5388,
+      "sha256": "b3bfa5b66027751f7383a5d6a3e6b28bbffe81eefcad7b1657ea0d2c5bbdbcfd",
+      "git_blob_sha": "2154f57fbda870ef313559e69055fd4b03f46a3a",
+      "original_path": "/tmp/spr-successor-20261205/reviews/registry/claim-repair/independent-reviewed-source.diff"
+    },
+    {
+      "path": "registry/claim-repair/independent-wrapper-syntax-result.json",
+      "bytes": 616,
+      "sha256": "1a1afe62a8f9e31e48f76673062f241e12f457b4af7b62f41e7e7e104961f30c",
+      "git_blob_sha": "0b8071d96822f2cbd5f318dfdbbf709a500a23ae",
+      "original_path": "/tmp/spr-successor-20261205/reviews/registry/claim-repair/independent-wrapper-syntax-result.json"
+    },
+    {
+      "path": "registry/claim-repair/independent-wrapper-syntax.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "original_path": "/tmp/spr-successor-20261205/reviews/registry/claim-repair/independent-wrapper-syntax.log"
+    },
+    {
+      "path": "registry/claim-repair/language-controls-extracted.py",
+      "bytes": 9256,
+      "sha256": "1c53cd4b690d3da9ba0949f4e20e59d90c537b401c078dd9c4f2b6c982a3c30b",
+      "git_blob_sha": "2ef62737cff0cff9e8e2922632348d7ff7763fd1",
+      "original_path": "/tmp/spr-successor-20261205/reviews/registry/claim-repair/language-controls-extracted.py"
+    },
+    {
+      "path": "registry/claim-repair/language-controls-result.json",
+      "bytes": 340,
+      "sha256": "0e3380efb81e149eebac2207fc34e6ebc15168796e8ec41de90d32719be1674d",
+      "git_blob_sha": "301ee286708c1c487ddc660a822d4d20c401618a",
+      "original_path": "/tmp/spr-successor-20261205/reviews/registry/claim-repair/language-controls-result.json"
+    },
+    {
+      "path": "registry/claim-repair/language-controls.log",
+      "bytes": 43,
+      "sha256": "fea4a6bd83b4f04c0b8dcaadbd7c93e567fbec91d8478a195f008f8afb005b5d",
+      "git_blob_sha": "7519791a79dded2d4a542d6d4420d3877d396dff",
+      "original_path": "/tmp/spr-successor-20261205/reviews/registry/claim-repair/language-controls.log"
+    },
+    {
+      "path": "registry/claim-repair/public-claim-check-result.json",
+      "bytes": 367,
+      "sha256": "c44b5c425c1ba957100299ac46b3a9cb332525a05b106776960b438783c9e5d8",
+      "git_blob_sha": "39fab751e8fc7fab111835ba9c7a31010f5d2b6f",
+      "original_path": "/tmp/spr-successor-20261205/reviews/registry/claim-repair/public-claim-check-result.json"
+    },
+    {
+      "path": "registry/claim-repair/public-claim-check.log",
+      "bytes": 34,
+      "sha256": "c2f4404506f908c605db03dbac9adc967d355701e53be9b2764099991223c921",
+      "git_blob_sha": "1f6b512c09f00e53b465e66e4bd12c6e4f64cce4",
+      "original_path": "/tmp/spr-successor-20261205/reviews/registry/claim-repair/public-claim-check.log"
+    },
+    {
+      "path": "registry/claim-repair/syntax-whitespace-results.json",
+      "bytes": 622,
+      "sha256": "202937287736a7dfbf37ece06738cb93335292ebfb34adfb80e0e2e058b75fbc",
+      "git_blob_sha": "5cd832b970e0cefa8f370817af808cff851fd219",
+      "original_path": "/tmp/spr-successor-20261205/reviews/registry/claim-repair/syntax-whitespace-results.json"
+    },
+    {
+      "path": "registry/publication-2cba/PUBLICATION-AND-FAILURE-READBACK.json",
+      "bytes": 67273,
+      "sha256": "f0935397e6c0fe5290c93e2416f8e65e78463ce4e3ff8085871b293ff9bc77f3",
+      "git_blob_sha": "4e5ba0f2a67cf5e2612accf4e70c04d55f088361",
+      "original_path": "/tmp/spr-successor-20261205/reviews/registry/publication-2cba/PUBLICATION-AND-FAILURE-READBACK.json"
+    },
+    {
+      "path": "registry/publication-2cba/PUBLICATION-AND-FAILURE-READBACK.md",
+      "bytes": 6864,
+      "sha256": "cef8d12789cdb87765312dfc1b4f2f1a65f4c4ffb4f522aef0970dbdc91b0aaa",
+      "git_blob_sha": "299a58fad2d4fae692dbac3c6f286f601cb80134",
+      "original_path": "/tmp/spr-successor-20261205/reviews/registry/publication-2cba/PUBLICATION-AND-FAILURE-READBACK.md"
+    },
+    {
+      "path": "registry/publication-2cba/RECEIVING-WINDOW.json",
+      "bytes": 1621,
+      "sha256": "67ab47af6206b69a2c777adabdce02ea77a3d9cc9fb240d370fe822e6f58e7fd",
+      "git_blob_sha": "19282d346fee69781674fb4d1361e124c42485dc",
+      "original_path": "/tmp/spr-successor-20261205/reviews/registry/publication-2cba/RECEIVING-WINDOW.json"
+    },
+    {
+      "path": "registry/publication-2cba/correction-branch.json",
+      "bytes": 461,
+      "sha256": "956680846579189b90607a08f07d979881279d6824a0ccfc966bed1ea629589d",
+      "git_blob_sha": "fcd26c09bae55cec7e26fdd18038f1d38fb80ed0",
+      "original_path": "/tmp/spr-successor-20261205/reviews/registry/publication-2cba/correction-branch.json"
+    },
+    {
+      "path": "registry/publication-2cba/job-145758691366.log",
+      "bytes": 74304,
+      "sha256": "ea0c1a5dba1bc68925912dd2784e038f81b69f8c86e03051dbc23df3995bece7",
+      "git_blob_sha": "a32cac031f0e8b22337fab2831b213902cb49eaa",
+      "original_path": "/tmp/spr-successor-20261205/reviews/registry/publication-2cba/job-145758691366.log"
+    },
+    {
+      "path": "registry/publication-2cba/main-ref.json",
+      "bytes": 358,
+      "sha256": "a820f708f9e05de72664d85c3c5894ff987997334d35601248337bff1aa8cabc",
+      "git_blob_sha": "55f392c45ad21f411a52c13a7cdf086055d1eb0c",
+      "original_path": "/tmp/spr-successor-20261205/reviews/registry/publication-2cba/main-ref.json"
+    },
+    {
+      "path": "registry/publication-2cba/pr333.json",
+      "bytes": 32837,
+      "sha256": "71a6b74221448c0dc552ea68a9929b8cd101f224584fa4e31c0c5b53abfaec64",
+      "git_blob_sha": "f10039b0c8ee95bc00bf0b88cea35a9a2efd71b1",
+      "original_path": "/tmp/spr-successor-20261205/reviews/registry/publication-2cba/pr333.json"
+    },
+    {
+      "path": "registry/publication-2cba/pr340.json",
+      "bytes": 23385,
+      "sha256": "1fb62e523ccc3fd48d353eeb6951ca495cff0802bb4072e1a5fa2c65f113f6a7",
+      "git_blob_sha": "1e1936fae359f4798e6fc2aba585e16f9db1d77e",
+      "original_path": "/tmp/spr-successor-20261205/reviews/registry/publication-2cba/pr340.json"
+    },
+    {
+      "path": "registry/publication-2cba/published-commit.json",
+      "bytes": 1921,
+      "sha256": "9ed1337a406e220a8b9539ca0337565682907f0b497cc1e28ef3b6511c560c9e",
+      "git_blob_sha": "bce08394a42ef670e50649aa75212a3e02b8e413",
+      "original_path": "/tmp/spr-successor-20261205/reviews/registry/publication-2cba/published-commit.json"
+    },
+    {
+      "path": "registry/publication-2cba/run47547297965-jobs.json",
+      "bytes": 3222,
+      "sha256": "37b5bc552eb59039c054710c2fc14ba4e8b5c45441ea40295f7ffe153b16ff82",
+      "git_blob_sha": "ba78a76b5dde63c8da68053769327fe18921734f",
+      "original_path": "/tmp/spr-successor-20261205/reviews/registry/publication-2cba/run47547297965-jobs.json"
+    },
+    {
+      "path": "registry/publication-2cba/run47547297965.json",
+      "bytes": 14844,
+      "sha256": "e1be64febf3455771b37101099ec4caf32fa2cee4393416e2c52da313d3538e7",
+      "git_blob_sha": "4ece98204ff0fd42e94bd5d84a3e2e106fba5d2f",
+      "original_path": "/tmp/spr-successor-20261205/reviews/registry/publication-2cba/run47547297965.json"
+    },
+    {
+      "path": "registry/publication-2cba/synthetic-merge-commit.json",
+      "bytes": 2751,
+      "sha256": "bcc5bfb52d00094790e231097256caeda047209eacb687c0f5558079b658304b",
+      "git_blob_sha": "6cf0a8f2b25bf960cfe1e458560d0968f97271a7",
+      "original_path": "/tmp/spr-successor-20261205/reviews/registry/publication-2cba/synthetic-merge-commit.json"
+    },
+    {
+      "path": "registry/publication-f06/RECEIVING-WINDOW.json",
+      "bytes": 1701,
+      "sha256": "48baca346352d425d11f44356d1017c94252dc4f7c21d2cecf43bf918d85f94e",
+      "git_blob_sha": "1f4def2565b71c8416624dc313ca126a6abd1480",
+      "original_path": "/tmp/spr-successor-20261205/reviews/registry/publication-f06/RECEIVING-WINDOW.json"
+    },
+    {
+      "path": "registry/publication-f06/SUCCESSOR-PUBLICATION-READBACK.json",
+      "bytes": 11961,
+      "sha256": "8526317fec0ac82683b7d8f1839d8df7d6ef15ef705b9f84a130a836715a470e",
+      "git_blob_sha": "9c5a434857ac0b5470a28cab855caf313d37d7a4",
+      "original_path": "/tmp/spr-successor-20261205/reviews/registry/publication-f06/SUCCESSOR-PUBLICATION-READBACK.json"
+    },
+    {
+      "path": "registry/publication-f06/SUCCESSOR-PUBLICATION-READBACK.md",
+      "bytes": 4151,
+      "sha256": "3349413df2aa84fd3f57a2c039b3c73c5c173f1ea58c8eda9ddc054c608187a2",
+      "git_blob_sha": "303f55dd92f507d91d0abf823d99dfa91b11eabc",
+      "original_path": "/tmp/spr-successor-20261205/reviews/registry/publication-f06/SUCCESSOR-PUBLICATION-READBACK.md"
+    },
+    {
+      "path": "registry/publication-f06/correction-branch.json",
+      "bytes": 461,
+      "sha256": "089f663a8c21e9f38fa76de0ae650b9b6e5d86ec91b25c4794c4e4d76322cc04",
+      "git_blob_sha": "728f4779b3c95c45470be0071823d176ffa68949",
+      "original_path": "/tmp/spr-successor-20261205/reviews/registry/publication-f06/correction-branch.json"
+    },
+    {
+      "path": "registry/publication-f06/main-ref.json",
+      "bytes": 358,
+      "sha256": "a820f708f9e05de72664d85c3c5894ff987997334d35601248337bff1aa8cabc",
+      "git_blob_sha": "55f392c45ad21f411a52c13a7cdf086055d1eb0c",
+      "original_path": "/tmp/spr-successor-20261205/reviews/registry/publication-f06/main-ref.json"
+    },
+    {
+      "path": "registry/publication-f06/pr333.json",
+      "bytes": 32837,
+      "sha256": "0fad66e682c74f13f9f6496ff6bcf969cfe2a4448ebcca682e3c7ef5f7a20e32",
+      "git_blob_sha": "a5beff3ef33c5ca31e12b71d693dc051bc06ad72",
+      "original_path": "/tmp/spr-successor-20261205/reviews/registry/publication-f06/pr333.json"
+    },
+    {
+      "path": "registry/publication-f06/pr340.json",
+      "bytes": 23385,
+      "sha256": "6e50d618523d5b3987c76f3633e8515f1e7c9b05484880359e87a30e241affa8",
+      "git_blob_sha": "b06da31fea6382a29248e7b325a212b2d37be7e0",
+      "original_path": "/tmp/spr-successor-20261205/reviews/registry/publication-f06/pr340.json"
+    },
+    {
+      "path": "registry/publication-f06/published-commit.json",
+      "bytes": 1711,
+      "sha256": "3435fbcea6cbe2cb637d63288c9a4311f01657ba129fcc1493b76568839632e7",
+      "git_blob_sha": "858065d7a2700d0347bf131084ffc9416eacad5b",
+      "original_path": "/tmp/spr-successor-20261205/reviews/registry/publication-f06/published-commit.json"
+    },
+    {
+      "path": "registry/publication-f06/run47548464672-jobs.json",
+      "bytes": 2940,
+      "sha256": "9bdb3c4a9bb79dc8824c854e8f81e9534da6ed2543d99347f8147a1644b33363",
+      "git_blob_sha": "6f90e91e1c38cebe62e59636f93cad0618fbc9bc",
+      "original_path": "/tmp/spr-successor-20261205/reviews/registry/publication-f06/run47548464672-jobs.json"
+    },
+    {
+      "path": "registry/publication-f06/successor-runs.json",
+      "bytes": 29335,
+      "sha256": "22feb7de210e23e0b0b61d7269ac259abd57691f7abfb00f740dbbf29ec96058",
+      "git_blob_sha": "303d5377d940f835a349527abd0107735a36c829",
+      "original_path": "/tmp/spr-successor-20261205/reviews/registry/publication-f06/successor-runs.json"
+    },
+    {
+      "path": "registry/publication-f06/synthetic-merge-commit.json",
+      "bytes": 2751,
+      "sha256": "4a3ebc4daa266b31c6d2019cc310ba85d31eeb59561c69cbdc205bf5f36e1b74",
+      "git_blob_sha": "8ccafdfa875a204116555b327455bb1c4df49712",
+      "original_path": "/tmp/spr-successor-20261205/reviews/registry/publication-f06/synthetic-merge-commit.json"
+    },
+    {
+      "path": "whole/FINAL-APPLICABILITY-CHECKS.json",
+      "bytes": 41608,
+      "sha256": "8a5542e58f39e5fa48953ccd308923c177ddbe641baafecd101c645eea397d9b",
+      "git_blob_sha": "5b9f01f022f90a9dc2b933e5e13cc44f09831358",
+      "original_path": "/tmp/spr-successor-20261205/reviews/whole/FINAL-APPLICABILITY-CHECKS.json"
+    },
+    {
+      "path": "whole/FINAL-APPLICABILITY-MANIFEST.json",
+      "bytes": 886,
+      "sha256": "adad4e887c1a7f28c3ce7fe31e527c41dd6a7eafc4b404f3b240b08902653581",
+      "git_blob_sha": "4c6d80e3f3dc64fe02b1ceaf19f0a4219693cd2b",
+      "original_path": "/tmp/spr-successor-20261205/reviews/whole/FINAL-APPLICABILITY-MANIFEST.json"
+    },
+    {
+      "path": "whole/FINAL-APPLICABILITY-SUPPLEMENT.md",
+      "bytes": 11832,
+      "sha256": "937275aeae0c6117055e1b7ac52149fe42ab505bfbf214e75fb69687eec24057",
+      "git_blob_sha": "48ada751f5c2a2eb24659cb8003aec9802e51ffd",
+      "original_path": "/tmp/spr-successor-20261205/reviews/whole/FINAL-APPLICABILITY-SUPPLEMENT.md"
+    },
+    {
+      "path": "whole/verify_final_applicability.py",
+      "bytes": 8529,
+      "sha256": "b3e2cb015d8bd395fec93dcb2a98944f4bce2f5ba8e75f8acd52d1df2b1842f1",
+      "git_blob_sha": "2d80a97ccfa090bba8feb38086b09f43543fe2b9",
+      "original_path": "/tmp/spr-successor-20261205/reviews/whole/verify_final_applicability.py"
+    },
+    {
+      "path": "whole/PUBLIC-CLAIM-REPAIR-FOCUSED-RECEIVING.json",
+      "bytes": 4786,
+      "sha256": "6f9c7b2dcc8ccecd8741615f2e59228675b900b1c55a10217d62f256276c349b",
+      "git_blob_sha": "ec47cc00529c6fa83ef4011a442ee992784cb82d",
+      "original_path": "/tmp/spr-successor-20261205/reviews/whole/PUBLIC-CLAIM-REPAIR-FOCUSED-RECEIVING.json"
+    },
+    {
+      "path": "whole/PUBLIC-CLAIM-REPAIR-FOCUSED-REVIEW.md",
+      "bytes": 6727,
+      "sha256": "95611563ee4e1b36b065bbb35f4bcf5301d18f1ab3d5aaaa5fe9662f3cd9fb3c",
+      "git_blob_sha": "44cc79b211209b3a24660a3ca0945822370e7877",
+      "original_path": "/tmp/spr-successor-20261205/reviews/whole/PUBLIC-CLAIM-REPAIR-FOCUSED-REVIEW.md"
+    },
+    {
+      "path": "whole/PUBLIC-CLAIM-REPAIR-MANIFEST.json",
+      "bytes": 964,
+      "sha256": "61fb1c3002d214a99a240fff6bcc2b6d69ebf5b6587886a33b4ef02264110f51",
+      "git_blob_sha": "d378804a199ba59fa6aff0bc4240b0f127e70e89",
+      "original_path": "/tmp/spr-successor-20261205/reviews/whole/PUBLIC-CLAIM-REPAIR-MANIFEST.json"
+    },
+    {
+      "path": "whole/PUBLIC-CLAIM-REPAIR-REVIEWED.patch",
+      "bytes": 5388,
+      "sha256": "b3bfa5b66027751f7383a5d6a3e6b28bbffe81eefcad7b1657ea0d2c5bbdbcfd",
+      "git_blob_sha": "2154f57fbda870ef313559e69055fd4b03f46a3a",
+      "original_path": "/tmp/spr-successor-20261205/reviews/whole/PUBLIC-CLAIM-REPAIR-REVIEWED.patch"
+    },
+    {
+      "path": "whole/PUBLIC-CLAIM-REPAIR-STATIC-REVIEW.json",
+      "bytes": 3419,
+      "sha256": "ef817f9ee8b8ec853413f3c6d48f57139ed46a66349c8dca7706b34fde48b35e",
+      "git_blob_sha": "f21d091b3407c831ff9663cf4eef4ffd1ea8cb5b",
+      "original_path": "/tmp/spr-successor-20261205/reviews/whole/PUBLIC-CLAIM-REPAIR-STATIC-REVIEW.json"
+    },
+    {
+      "path": "registry/SOURCE-FREEZE-CHECKS.json",
+      "bytes": 33604,
+      "sha256": "c5bfcb41f21c7a1060f43ec8ee9e9b2f0e3b08234f633cbb77d56f34932603c7",
+      "git_blob_sha": "d242fce49ea9fef8469594fbb16c61b1ae8e48ba",
+      "original_path": "/tmp/spr-successor-20261205/reviews/registry/SOURCE-FREEZE-CHECKS.json"
+    },
+    {
+      "path": "registry/SOURCE-FREEZE-SUPPLEMENT.md",
+      "bytes": 3891,
+      "sha256": "fb3630a830efe5f028ca2e7db703d637c2f636ca8cce2f8580f39d36ccbc2991",
+      "git_blob_sha": "f79d2d7a3a3fbd2b20f6d9be5f78c5af30cc568f",
+      "original_path": "/tmp/spr-successor-20261205/reviews/registry/SOURCE-FREEZE-SUPPLEMENT.md"
+    },
+    {
+      "path": "filing/SUCCESSOR-ASSET-MANIFEST.json",
+      "bytes": 1621,
+      "sha256": "9a0e06595a909cd8ca3a06d5f657c8b348acb2b3607432121949a0b08246353b",
+      "git_blob_sha": "e2e1259343ae84e0f1dbb94431e8f55e47897b34",
+      "original_path": "/tmp/spr-successor-20261205/reviews/filing/SUCCESSOR-ASSET-MANIFEST.json"
+    },
+    {
+      "path": "filing/SUCCESSOR-EXTERNAL-CHECKS.json",
+      "bytes": 1958,
+      "sha256": "1d40eddbf92549ecbe785db67cf8d3614bd28f05567c0378dda2ab7e840a42c8",
+      "git_blob_sha": "4265aed2762ca0555acaa1f579b5c5044d85a4d4",
+      "original_path": "/tmp/spr-successor-20261205/reviews/filing/SUCCESSOR-EXTERNAL-CHECKS.json"
+    },
+    {
+      "path": "filing/SUCCESSOR-EXTERNAL-LIVE-READBACK.json",
+      "bytes": 96296,
+      "sha256": "6a97fc17ffce3199389e10e08afb6dfd15b51222cbeac898fd68cc3421534c6d",
+      "git_blob_sha": "93815f214d6c51615500861d5d7ef8e23ce6e27e",
+      "original_path": "/tmp/spr-successor-20261205/reviews/filing/SUCCESSOR-EXTERNAL-LIVE-READBACK.json"
+    },
+    {
+      "path": "filing/SUCCESSOR-INDEPENDENT-REVIEW.md",
+      "bytes": 14142,
+      "sha256": "15d669196053e913c726012a5a874ba6fd2aee0006d8b6806fd66d9663c16f75",
+      "git_blob_sha": "2650d0618445db6bb68925834c1fd4746a9d0a89",
+      "original_path": "/tmp/spr-successor-20261205/reviews/filing/SUCCESSOR-INDEPENDENT-REVIEW.md"
+    },
+    {
+      "path": "filing/SUCCESSOR-PRESERVATION-AND-ROUTES.json",
+      "bytes": 11250,
+      "sha256": "8599d4b9a09a83430d438a454bbc2f22dcdbd35af71fd13b43021e41a0e52f2e",
+      "git_blob_sha": "af7aadb7261679053cd6bde0953fb53d420270b0",
+      "original_path": "/tmp/spr-successor-20261205/reviews/filing/SUCCESSOR-PRESERVATION-AND-ROUTES.json"
+    },
+    {
+      "path": "filing/SUCCESSOR-SUBJECT-MANIFEST.json",
+      "bytes": 2876,
+      "sha256": "127823d3f5eb9960db4483667950b8da7bd95c57f6591a357c1b260c61f5abe3",
+      "git_blob_sha": "332c9dce70721c1e402f8592016e2a59105efb99",
+      "original_path": "/tmp/spr-successor-20261205/reviews/filing/SUCCESSOR-SUBJECT-MANIFEST.json"
+    },
+    {
+      "path": "filing/FINAL-FILING-DELETION-SAFETY-CHECKS.json",
+      "bytes": 29383,
+      "sha256": "717c63d40a47e5ae0e277cc310c282320576cfcfe9e4bfe28cf40d73e6594a2a",
+      "git_blob_sha": "a6b67a4f7ec33326125e7a3e73e6a458dd479838",
+      "original_path": "/tmp/spr-successor-20261205/reviews/filing/FINAL-FILING-DELETION-SAFETY-CHECKS.json"
+    },
+    {
+      "path": "filing/FINAL-ORIGINAL-CONSERVATION-CHECKS.json",
+      "bytes": 6785,
+      "sha256": "75f438fbcd70e43e43521beb20f9782d991037b6d0bf039082e071e0747639b4",
+      "git_blob_sha": "df69f07d853e0e4b6a68f9e18bdf48354ebc2ba4",
+      "original_path": "/tmp/spr-successor-20261205/reviews/filing/FINAL-ORIGINAL-CONSERVATION-CHECKS.json"
+    },
+    {
+      "path": "filing/FINAL-ORIGINAL-READBACK.json",
+      "bytes": 936675,
+      "sha256": "b506b03e54f379c8c7f1eb4d1bf3fee4ff9e6311150264cfa7d3441ab3caaec1",
+      "git_blob_sha": "204f3c8c57ee0a3428d2e4d6ca4e1090067b92ff",
+      "original_path": "/tmp/spr-successor-20261205/reviews/filing/FINAL-ORIGINAL-READBACK.json"
+    },
+    {
+      "path": "filing/FINAL-PUBLICATION-BOUNDARIES.json",
+      "bytes": 36980,
+      "sha256": "8ba4a73a4e22bf578ffd16e73cdcd3b9cec485baa2350d101b8dec85f9ee54bd",
+      "git_blob_sha": "cdde1c4689614895f49c198137534666522349cf",
+      "original_path": "/tmp/spr-successor-20261205/reviews/filing/FINAL-PUBLICATION-BOUNDARIES.json"
+    },
+    {
+      "path": "filing/FINAL-PUBLICATION-CHECKS.json",
+      "bytes": 4146,
+      "sha256": "b6d66fdd70d3a70d84e7679aaf722f56eebfb4550c10045a616214c866628095",
+      "git_blob_sha": "4fb0fc96aab1c73666c27b87a0c6dbf861e3b07b",
+      "original_path": "/tmp/spr-successor-20261205/reviews/filing/FINAL-PUBLICATION-CHECKS.json"
+    },
+    {
+      "path": "filing/FINAL-PUBLICATION-READBACK.json",
+      "bytes": 233151,
+      "sha256": "04c8a5623a4204e383756ba6680f45913bc3122154db83b14e0f58ec1904f22d",
+      "git_blob_sha": "578143949c9c87252d5ca305b49592ce926eaefc",
+      "original_path": "/tmp/spr-successor-20261205/reviews/filing/FINAL-PUBLICATION-READBACK.json"
+    },
+    {
+      "path": "filing/PUBLICATION-OCCURRENCE-2CBA-MANIFEST.json",
+      "bytes": 1673,
+      "sha256": "ecb21f79c4da52017085e5555863a64e1d826adcca69de24baad2c5607146578",
+      "git_blob_sha": "3bd3e5209f4a3ddb186b9fbe4e5e12f7472024fc",
+      "original_path": "/tmp/spr-successor-20261205/reviews/filing/PUBLICATION-OCCURRENCE-2CBA-MANIFEST.json"
+    },
+    {
+      "path": "filing/F06-FILINGS-CONSERVATION-AND-EXTERNAL-READBACK.json",
+      "bytes": 2339741,
+      "sha256": "1883a3c803a3840c20934a2a6908ec392bd3cac59741d4de2b5adc0b3b68cb4d",
+      "git_blob_sha": "a054db217c537f196cdb5e885276b0b26bcb9a56",
+      "original_path": "/tmp/spr-successor-20261205/reviews/filing/F06-FILINGS-CONSERVATION-AND-EXTERNAL-READBACK.json"
+    },
+    {
+      "path": "filing/F06-PUBLICATION-AND-CURRENT-ROUTES-READBACK.json",
+      "bytes": 713072,
+      "sha256": "64ef634892c072583b89943f5e21cbae516bfb387f97a4c941e95bfb675fec40",
+      "git_blob_sha": "e5aaa0cbf6dbf404adfcda481b280cb731aec5f0",
+      "original_path": "/tmp/spr-successor-20261205/reviews/filing/F06-PUBLICATION-AND-CURRENT-ROUTES-READBACK.json"
+    },
+    {
+      "path": "filing/F06-PUBLISHED-COMMIT.json",
+      "bytes": 2116,
+      "sha256": "a4df6802f739a85aad1da5b96feccc2d356a2d9986af843d4d4f764225606622",
+      "git_blob_sha": "0668f9ed988e09ce1a6e5459e0e8dca4ea72ede1",
+      "original_path": "/tmp/spr-successor-20261205/reviews/filing/F06-PUBLISHED-COMMIT.json"
+    },
+    {
+      "path": "recovery/COMPLETE-BODY-CENSUS-MATCHES.json",
+      "bytes": 260685,
+      "sha256": "266cb9838e512b6650269ab886d3cfc53deddc26bd45b01d56d502200b47328b",
+      "git_blob_sha": "1d985d0440e09e8858370882aa83d44f6d3b60e0",
+      "original_path": "/tmp/spr-successor-20261205/recovery/COMPLETE-BODY-CENSUS-MATCHES.json"
+    },
+    {
+      "path": "filing/FINAL-BOUNDED-BODY-CENSUS-RECEIPT.json",
+      "bytes": 260685,
+      "sha256": "266cb9838e512b6650269ab886d3cfc53deddc26bd45b01d56d502200b47328b",
+      "git_blob_sha": "1d985d0440e09e8858370882aa83d44f6d3b60e0",
+      "original_path": "/tmp/spr-successor-20261205/reviews/filing/FINAL-BOUNDED-BODY-CENSUS-RECEIPT.json"
+    },
+    {
+      "path": "filing/FINAL-BOUNDED-CENSUS-CHECKS.json",
+      "bytes": 8938,
+      "sha256": "0f7896a374e09d619d9f0ea32fe0b2a47f23c6edd45c8185b5db0079ad8973e5",
+      "git_blob_sha": "93124a4b0fdccdf6d5b2cf6e3901bfc38d09a984",
+      "original_path": "/tmp/spr-successor-20261205/reviews/filing/FINAL-BOUNDED-CENSUS-CHECKS.json"
+    },
+    {
+      "path": "filing/FINAL-INDEPENDENT-FILING-DELETION-SAFETY-REVIEW.md",
+      "bytes": 24153,
+      "sha256": "f8bfc6b0b0513c492402ebfc14e59cd3e0c135e6a231da2e8969c27d4281d4a0",
+      "git_blob_sha": "92aeaf82571c9e0469d427a33f9fec9c291c006f",
+      "original_path": "/tmp/spr-successor-20261205/reviews/filing/FINAL-INDEPENDENT-FILING-DELETION-SAFETY-REVIEW.md"
+    },
+    {
+      "path": "filing/INITIAL-ASSET-MANIFEST.json",
+      "bytes": 2316,
+      "sha256": "bcb9e2da5e813b177a88b7a0045191b600601d67953ae4c8ddd462f2329fd2da",
+      "git_blob_sha": "44eb17482a7c3799a2a105ea61204e23610ebafa",
+      "original_path": "/tmp/spr-successor-20261205/reviews/filing/INITIAL-ASSET-MANIFEST.json"
+    },
+    {
+      "path": "filing/INITIAL-INDEPENDENT-CHECKS.json",
+      "bytes": 14396,
+      "sha256": "cab0cd42a1d84c5c2574136b50c3cf79fb24f0f7a97e8e5e6740e8e5457b79ab",
+      "git_blob_sha": "4adb7348ff0aaa62561bccf95deb9f3f390af64e",
+      "original_path": "/tmp/spr-successor-20261205/reviews/filing/INITIAL-INDEPENDENT-CHECKS.json"
+    },
+    {
+      "path": "filing/INITIAL-INDEPENDENT-REVIEW.md",
+      "bytes": 22743,
+      "sha256": "57d138a31549271b521128926d9c62d36e4804339f7bfae2b5e10aeafc26f353",
+      "git_blob_sha": "5ca608998927cdfe0591208035726971dc5ff702",
+      "original_path": "/tmp/spr-successor-20261205/reviews/filing/INITIAL-INDEPENDENT-REVIEW.md"
+    },
+    {
+      "path": "filing/binding-link-checks.json",
+      "bytes": 36555,
+      "sha256": "3d5d5caeb31b3fe9ea3adeb43d156d5ed06d395bbcfef37720136bea1d4afac3",
+      "git_blob_sha": "b82e7ce6edd2d0bd67007141bd606e01d8e29a57",
+      "original_path": "/tmp/spr-successor-20261205/reviews/filing/binding-link-checks.json"
+    },
+    {
+      "path": "filing/constituent-publication-deltas.json",
+      "bytes": 28881,
+      "sha256": "e50640c29e3926dd7547f93e3282b95c3a74452cba11799a5ea24ea28cba3cc6",
+      "git_blob_sha": "1f90966e100d380d654b27f99ab2371c8eb6f995",
+      "original_path": "/tmp/spr-successor-20261205/reviews/filing/constituent-publication-deltas.json"
+    },
+    {
+      "path": "filing/external-reference-readback.json",
+      "bytes": 2137317,
+      "sha256": "aee2a99cfcee6b569e111ef6c4e78ada8037e98025acbd87a6fb8e58f51993a5",
+      "git_blob_sha": "4538daa98910975903b33549ee3af4b8db9eb01c",
+      "original_path": "/tmp/spr-successor-20261205/reviews/filing/external-reference-readback.json"
+    },
+    {
+      "path": "filing/final_receiving_checks.py",
+      "bytes": 13148,
+      "sha256": "401cd8a393cb62b1cc70dc3f5777d5239de8f2b3daf11559a527b73590342168",
+      "git_blob_sha": "902c379d61bfbd9c83cfe222a1834d182f2ee92b",
+      "original_path": "/tmp/spr-successor-20261205/reviews/filing/final_receiving_checks.py"
+    },
+    {
+      "path": "filing/fresh-four-filings-and-original-readback.json",
+      "bytes": 5088877,
+      "sha256": "276b60ea60f49f37269bc2bfe9a7899d8b42df24c745be0cda5a97e30ebe6a5a",
+      "git_blob_sha": "341d8a3cc2fcd763a03b1acc328738a22d31f640",
+      "original_path": "/tmp/spr-successor-20261205/reviews/filing/fresh-four-filings-and-original-readback.json"
+    },
+    {
+      "path": "filing/main-and-historical-successor-readback.json",
+      "bytes": 10057,
+      "sha256": "2933fdba3471fcb552b08a985d2403802a5cf6fa9b2caa9ef6053f444a572629",
+      "git_blob_sha": "b0a36f708b4418744d8ee8756eb0b178a57af6d2",
+      "original_path": "/tmp/spr-successor-20261205/reviews/filing/main-and-historical-successor-readback.json"
+    },
+    {
+      "path": "filing/original-provenance-readback.json",
+      "bytes": 8589,
+      "sha256": "175f0ee84943be456b0cf84b236cebf598e559ae0d181211eecb5598e64d72f8",
+      "git_blob_sha": "e8925fbad89c5d931ccd93e6ca50555c9089aa00",
+      "original_path": "/tmp/spr-successor-20261205/reviews/filing/original-provenance-readback.json"
+    },
+    {
+      "path": "filing/published-archive-readback.json",
+      "bytes": 118293,
+      "sha256": "a2467f2218687c33082c5557dc96fdc4cf019a12724606a52f8613efba49999e",
+      "git_blob_sha": "46ba4e75b26f2c6a44edd911ddaf2f0a60e18d95",
+      "original_path": "/tmp/spr-successor-20261205/reviews/filing/published-archive-readback.json"
+    },
+    {
+      "path": "filing/ssd-publication-deltas.json",
+      "bytes": 14533,
+      "sha256": "357921a6e6e798d05bfefdfec09766d79e9d37d7ffc9ea681906899df1a5a456",
+      "git_blob_sha": "b32cc37278c393ece075a2a102f83e62754d0f37",
+      "original_path": "/tmp/spr-successor-20261205/reviews/filing/ssd-publication-deltas.json"
+    },
+    {
+      "path": "filing/FINAL-ASSET-MANIFEST.json",
+      "bytes": 5664,
+      "sha256": "7d94cd6997ab8272e4284b1f65b27df4533a3a43ef8d1748feb77adf7cb47ae1",
+      "git_blob_sha": "d8e9c059974c07c6c69b496e530da2ad4190ff9f",
+      "original_path": "/tmp/spr-successor-20261205/reviews/filing/FINAL-ASSET-MANIFEST.json"
+    }
+  ],
+  "authority": "All SPR final accepting decisions, integration authorization and closures remain owner reserved. #308 manual deletion safety PASS is separate; actual deletion and subsequent absence are unobserved in this packet.",
+  "canonical_status": "Predecessor47547297965 FAILED on2cba/treeaa7; successor47548464672 was IN_PROGRESS onf06 at last recorded receiving, with full terminal receiving outstanding.",
+  "prior_complete_evidence": "The unchanged base candidate also contains docs/reviews/spr-successor-final-20261205 and docs/reviews/spr-filing-correction-20261205, including the full whole-result review, criterion matrix, original evidence and complete historical custody."
+}

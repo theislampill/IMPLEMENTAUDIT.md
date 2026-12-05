@@ -1,0 +1,44 @@
+{
+  "review_kind": "static independent exact-source and extracted-control receiving; no test rerun",
+  "base_commit": "2cba21af9ea660143a6ffa2404bef046ad19eb5a",
+  "base_tree": "aa7c7f9492f4045d543f2363a98e5cd2a11e1fe0",
+  "head_at_read": "2cba21af9ea660143a6ffa2404bef046ad19eb5a",
+  "all_tracked_diff_paths": [
+    "scripts/check-public-claim-boundaries.sh",
+    "tests/docs-portal.test.sh"
+  ],
+  "source_files": [
+    {
+      "path": "scripts/check-public-claim-boundaries.sh",
+      "bytes": 17880,
+      "sha256": "6c3e4b4f01f7b902d70e1a17a2720aaee6c43933103f5d2b3eac9a3576cf25a5"
+    },
+    {
+      "path": "tests/docs-portal.test.sh",
+      "bytes": 61153,
+      "sha256": "93593ea76f6a9519eeb91c4e6895f89dd4fa72f63b2fcaa7e4ca1f1748eaa2fe"
+    }
+  ],
+  "complete_language_block": {
+    "first_line": 1146,
+    "last_line": 1310,
+    "bytes": 9256,
+    "sha256": "1c53cd4b690d3da9ba0949f4e20e59d90c537b401c078dd9c4f2b6c982a3c30b",
+    "extracted_file_exact_match": true,
+    "owner_recorded_result": {
+      "command": "Exact existing docs-portal.test.sh public claim language Python block",
+      "exit_code": 0,
+      "duration_seconds": 12.908470630645752,
+      "program_sha256": "1c53cd4b690d3da9ba0949f4e20e59d90c537b401c078dd9c4f2b6c982a3c30b",
+      "log_bytes": 43,
+      "log_sha256": "fea4a6bd83b4f04c0b8dcaadbd7c93e567fbec91d8478a195f008f8afb005b5d"
+    },
+    "observed_literal_log": "public claim language controls: 281 passed\n"
+  },
+  "diff": {
+    "path": "independent-reviewed-source.diff",
+    "bytes": 5388,
+    "sha256": "b3bfa5b66027751f7383a5d6a3e6b28bbffe81eefcad7b1657ea0d2c5bbdbcfd"
+  },
+  "archive_source_unchanged": true
+}

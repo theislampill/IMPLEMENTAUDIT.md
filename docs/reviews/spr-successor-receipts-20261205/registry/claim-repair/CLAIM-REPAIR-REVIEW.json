@@ -1,0 +1,236 @@
+{
+  "schema": "spr-independent-claim-denial-repair-review.v1",
+  "reviewer": "registry_qualification",
+  "received_at": "2026-12-05T17:32:23.276645+00:00",
+  "verdict": "PASS — bounded source freeze and affected focused qualification only",
+  "authority": "NONE; user reserves SPR acceptance, merge/integration authorization and closures",
+  "subject": {
+    "base_commit": "2cba21af9ea660143a6ffa2404bef046ad19eb5a",
+    "base_tree": "aa7c7f9492f4045d543f2363a98e5cd2a11e1fe0",
+    "successor_staged_tree": "0aa988c712c2fe59303a69e74221e22e23400dc0",
+    "successor_commit": "NOT_YET_RECEIVED",
+    "source_files": [
+      {
+        "path": "scripts/check-public-claim-boundaries.sh",
+        "bytes": 17880,
+        "sha256": "6c3e4b4f01f7b902d70e1a17a2720aaee6c43933103f5d2b3eac9a3576cf25a5"
+      },
+      {
+        "path": "tests/docs-portal.test.sh",
+        "bytes": 61153,
+        "sha256": "93593ea76f6a9519eeb91c4e6895f89dd4fa72f63b2fcaa7e4ca1f1748eaa2fe"
+      }
+    ],
+    "exact_diff_sha256": "b3bfa5b66027751f7383a5d6a3e6b28bbffe81eefcad7b1657ea0d2c5bbdbcfd"
+  },
+  "source_freeze_receiving": {
+    "source_freeze_index_equals_named_tree": {
+      "argv": [
+        "git",
+        "diff",
+        "--cached",
+        "0aa988c712c2fe59303a69e74221e22e23400dc0",
+        "--quiet"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "tracked_worktree_equals_index": {
+      "argv": [
+        "git",
+        "diff",
+        "--quiet"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "changed_paths": {
+      "argv": [
+        "git",
+        "diff",
+        "--cached",
+        "--name-only",
+        "2cba21af9ea660143a6ffa2404bef046ad19eb5a"
+      ],
+      "exit_code": 0,
+      "stdout": "scripts/check-public-claim-boundaries.sh\ntests/docs-portal.test.sh\n",
+      "stderr": ""
+    },
+    "object_type": {
+      "argv": [
+        "git",
+        "cat-file",
+        "-t",
+        "0aa988c712c2fe59303a69e74221e22e23400dc0"
+      ],
+      "exit_code": 0,
+      "stdout": "tree\n",
+      "stderr": ""
+    },
+    "prior_reviewed_source_hashes_match": true
+  },
+  "unchanged_evidence": "All prior tracked paths other than checker and existing test wrapper match2cba. Four archived Markdown documents, custody manifests, registry, helper resolver and product99658 bytes are unchanged.",
+  "source_analysis": {
+    "exact_denial": "Checksums establish integrity; not signatures, provenance, marketplace installation or universal host support",
+    "exact_mask_only": true,
+    "case_insensitive": true,
+    "start_and_end_boundary_controls": true,
+    "residual_line_scanning_preserved": true,
+    "unsupported_and_proof_consumers_both_receive_transform": true,
+    "global_negative_context_unchanged": true,
+    "scan_population_and_history_exemptions_unchanged": true,
+    "new_full_wrapper_or_registry_entry": false,
+    "native_model_or_scientific_runtime_change": false
+  },
+  "focused_receipts": {
+    "whole_repository_public_claim_checker": {
+      "command": "bash scripts/check-public-claim-boundaries.sh",
+      "started_at": "2026-12-05T17:29:27.805441+00:00",
+      "exit_code": 0,
+      "duration_seconds": 51.681045055389404,
+      "log_bytes": 34,
+      "log_sha256": "c2f4404506f908c605db03dbac9adc967d355701e53be9b2764099991223c921",
+      "source_sha256": "6c3e4b4f01f7b902d70e1a17a2720aaee6c43933103f5d2b3eac9a3576cf25a5"
+    },
+    "complete_real_checker_language_block": {
+      "command": "Exact existing docs-portal.test.sh public claim language Python block",
+      "exit_code": 0,
+      "duration_seconds": 12.908470630645752,
+      "program_sha256": "1c53cd4b690d3da9ba0949f4e20e59d90c537b401c078dd9c4f2b6c982a3c30b",
+      "log_bytes": 43,
+      "log_sha256": "fea4a6bd83b4f04c0b8dcaadbd7c93e567fbec91d8478a195f008f8afb005b5d",
+      "literal_output": "public claim language controls: 281 passed\n",
+      "all_controls": 281,
+      "new_controls": 48,
+      "unchanged_controls": 233,
+      "source_block_sha256": "1c53cd4b690d3da9ba0949f4e20e59d90c537b401c078dd9c4f2b6c982a3c30b",
+      "byte_exact_receiving": true,
+      "scope": "Complete existing embedded language block only; not the full docs-portal shell wrapper."
+    },
+    "owner_syntax_and_whitespace": {
+      "received_at": "2026-12-05T17:30:59.171532+00:00",
+      "results": [
+        {
+          "argv": [
+            "bash",
+            "-n",
+            "scripts/check-public-claim-boundaries.sh",
+            "tests/docs-portal.test.sh"
+          ],
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": "",
+          "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "argv": [
+            "git",
+            "diff",
+            "--check"
+          ],
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": "",
+          "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    "owner_syntax_limit": "bash -n file1 file2 parses file1 only. Corrected by independent missing-wrapper syntax check.",
+    "independent_missing_wrapper_syntax": {
+      "argv": [
+        "bash",
+        "-n",
+        "tests/docs-portal.test.sh"
+      ],
+      "cwd": "/tmp/spr-successor-20261205/IMPLEMENTAUDIT.md",
+      "started_at": "2026-12-05T17:31:22.215515+00:00",
+      "completed_at": "2026-12-05T17:31:22.218294+00:00",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "output_bytes": 0,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_sha256": "93593ea76f6a9519eeb91c4e6895f89dd4fa72f63b2fcaa7e4ca1f1748eaa2fe",
+      "purpose": "Receive the previously unparsed second script from owner command bash -n script1 script2; no wrapper/test execution."
+    }
+  },
+  "qualification_boundary": {
+    "failed_prior_run": 47547297965,
+    "failed_prior_job": 145758691366,
+    "failed_prior_commit": "2cba21af9ea660143a6ffa2404bef046ad19eb5a",
+    "failed_prior_tree": "aa7c7f9492f4045d543f2363a98e5cd2a11e1fe0",
+    "failed_prior_log_sha256": "ea0c1a5dba1bc68925912dd2784e038f81b69f8c86e03051dbc23df3995bece7",
+    "prior_failure_retained": true,
+    "successor_full_canonical": "NOT_YET_RUN_OR_RECEIVED_BY_THIS_REVIEW",
+    "full_wrapper_pass_claimed": false,
+    "full_candidate_qualification_claimed": false,
+    "original_product99658_qualification_preserved": true
+  },
+  "minimal_publication_route": [
+    "Publish exactly the received successor tree on existing correction branch and draft PR340; receive commit/parent/tree identity.",
+    "Allow one mandatory canonical validate occurrence for the successor; receive its terminal conclusion, full job/checkout identity, mandatory gates and inner limits.",
+    "Preserve failed run47547297965 and prior source/focused findings at their actual scopes.",
+    "Do not separately repeat full docs-portal or proof wrappers before canonical; existing complete language controls discriminate both affected consumers and canonical includes the registered wrappers.",
+    "Do not repeat unaffected product99658 scientific/model/native campaigns.",
+    "Keep PR333 frozen at99658; no user-reserved acceptance, merge/integration, closure or deletion decision is made here."
+  ],
+  "native_owner_basis": {
+    "AGENTS.md": "Lines154–155: direct docs-portal test invocation is a focused docs-portal check; package validation already invokes it and a second broad invocation is redundant.",
+    "CONTRIBUTING.md": "Lines77–78: narrowest discriminating check and widening in proportion to changed owners; lines136–139 require canonical after focus for package/runtime/release-bearing work."
+  },
+  "reviewer_actions": "Read and hash the actual two-file diff, exact extracted block and owner logs; compare stage/worktree with named tree; execute only one previously missing bash -n wrapper syntax check. No tests or checkers repeated; no tracked edits, commits, pushes, posts or campaigns.",
+  "evidence_files": [
+    {
+      "path": "/tmp/spr-successor-20261205/reviews/registry/claim-repair/INDEPENDENT-SOURCE-RECEIVING.json",
+      "bytes": 1658,
+      "sha256": "d07620c5252b10ed6d616b3223068d9ca87b0d47a31abd0df86086760a22f67b"
+    },
+    {
+      "path": "/tmp/spr-successor-20261205/reviews/registry/claim-repair/independent-reviewed-source.diff",
+      "bytes": 5388,
+      "sha256": "b3bfa5b66027751f7383a5d6a3e6b28bbffe81eefcad7b1657ea0d2c5bbdbcfd"
+    },
+    {
+      "path": "/tmp/spr-successor-20261205/reviews/registry/claim-repair/independent-wrapper-syntax-result.json",
+      "bytes": 616,
+      "sha256": "1a1afe62a8f9e31e48f76673062f241e12f457b4af7b62f41e7e7e104961f30c"
+    },
+    {
+      "path": "/tmp/spr-successor-20261205/reviews/registry/claim-repair/independent-wrapper-syntax.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/spr-successor-20261205/reviews/registry/claim-repair/language-controls-extracted.py",
+      "bytes": 9256,
+      "sha256": "1c53cd4b690d3da9ba0949f4e20e59d90c537b401c078dd9c4f2b6c982a3c30b"
+    },
+    {
+      "path": "/tmp/spr-successor-20261205/reviews/registry/claim-repair/language-controls-result.json",
+      "bytes": 340,
+      "sha256": "0e3380efb81e149eebac2207fc34e6ebc15168796e8ec41de90d32719be1674d"
+    },
+    {
+      "path": "/tmp/spr-successor-20261205/reviews/registry/claim-repair/language-controls.log",
+      "bytes": 43,
+      "sha256": "fea4a6bd83b4f04c0b8dcaadbd7c93e567fbec91d8478a195f008f8afb005b5d"
+    },
+    {
+      "path": "/tmp/spr-successor-20261205/reviews/registry/claim-repair/public-claim-check-result.json",
+      "bytes": 367,
+      "sha256": "c44b5c425c1ba957100299ac46b3a9cb332525a05b106776960b438783c9e5d8"
+    },
+    {
+      "path": "/tmp/spr-successor-20261205/reviews/registry/claim-repair/public-claim-check.log",
+      "bytes": 34,
+      "sha256": "c2f4404506f908c605db03dbac9adc967d355701e53be9b2764099991223c921"
+    },
+    {
+      "path": "/tmp/spr-successor-20261205/reviews/registry/claim-repair/syntax-whitespace-results.json",
+      "bytes": 622,
+      "sha256": "202937287736a7dfbf37ece06738cb93335292ebfb34adfb80e0e2e058b75fbc"
+    }
+  ]
+}

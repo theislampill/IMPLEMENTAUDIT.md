@@ -1,0 +1,743 @@
+{
+  "reviewer": "/root/registry_qualification",
+  "tree": "aa7c7f9492f4045d543f2363a98e5cd2a11e1fe0",
+  "base": "f0ea4d3bd11fa3cf8fe676d9a0373327ebfeb458",
+  "received_main": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+  "staged_index_equals_tree": true,
+  "tracked_worktree_equals_index": true,
+  "main_is_ancestor_of_filing_base": true,
+  "changed_paths": 77,
+  "deleted_paths": [],
+  "shipped_and_workflow_changes_since_reviewed_filing": [],
+  "reviewed_path_population": [
+    {
+      "path": "docs/maintenance/rlgwo-registry/CURRENT.json",
+      "sha256": "1d80933cbcaafef7564df70a337a2e6ed954af548f5822d47013b9533d4cf47a",
+      "same_as_focused": true
+    },
+    {
+      "path": "scripts/check-durable-identities.py",
+      "sha256": "4be445f6bca82fb9e5e77f559dbfadccd9cc11fbbf4dbdd41771956b1d16ee45",
+      "same_as_focused": true
+    },
+    {
+      "path": "skills/implementaudit/references/identity-namespaces.json",
+      "sha256": "b278725f9c8525e1bd61b008c666eb1f922f2f6e7ff8255f34f1a65c60f756fb",
+      "same_as_focused": true
+    },
+    {
+      "path": "skills/implementaudit/scripts/resolve-durable-identity.py",
+      "sha256": "dea440f5152e49edca9913956ad9705992b0e5ab24c72222526fb1aa01f6898c",
+      "same_as_focused": true
+    },
+    {
+      "path": "tests/durable-identity-contract.test.sh",
+      "sha256": "5a44500ccfd4eef9ea98ba36894c65c52416518ecc18dd63872fa84512073e12",
+      "same_as_focused": true
+    },
+    {
+      "path": "tests/issue-ready-work-orders.test.sh",
+      "sha256": "7a634ecb013b86b023135fa3f16a023c3c0ace5cce354c44e42b773e04673385",
+      "same_as_focused": true
+    },
+    {
+      "path": "skills/implementaudit/references/issue-ready-work-orders.md",
+      "sha256": "fc9bf75e9a4274af94b6df4ffc863eeae54dc096ea1422db5740b96030493b04",
+      "same_as_focused": true
+    },
+    {
+      "path": "docs/portal/pages/research-lineage-system-identification.html",
+      "sha256": "cf83415417e37eb4d646fc56bf2aa6aeba593467bc5e41d9c45ea8b5d7ddd5cf",
+      "same_as_focused": true
+    },
+    {
+      "path": "docs/research/genealogy/current-programme/v1/families/spr/current/SOURCES.md",
+      "sha256": "f580924e363d4b505223ac15d34b61785130b51184ca7cf95ae3c00fc0a00879",
+      "same_as_focused": true
+    },
+    {
+      "path": "docs/research/native-receiving/spr-current-20261205/README.md",
+      "sha256": "ce8c59b676d1f228465c332ec1b1e1b4c67bb0417db13c9be9e3923383fb53d8",
+      "same_as_focused": false
+    },
+    {
+      "path": "scripts/check-helper-reachability.sh",
+      "sha256": "870db517990377cc32524c168cf5a74db7d8111c7606c1dbbbd1c6628b8f8809",
+      "same_as_focused": true
+    }
+  ],
+  "README_change_is_current_routes_link": true,
+  "routes": {
+    "sha256": "b99c23219f93091a0a7ae34f1b56377800919640c2884bc752cc374ca95b0983",
+    "historical_comment_ids": 27,
+    "unique_comment_ids": 27,
+    "missing_original_ids": [],
+    "extra_ids": [],
+    "contains_live_original_issue_link": false,
+    "local_and_immutable_link_checks": [
+      {
+        "relative": "SPR-L3/historical-308/",
+        "resolved_path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308",
+        "git_object_type": "tree"
+      },
+      {
+        "relative": "RELOCATION-MANIFEST.json",
+        "resolved_path": "docs/reviews/spr-filing-correction-20261205/RELOCATION-MANIFEST.json",
+        "git_object_type": "blob"
+      },
+      {
+        "relative": "../ssd-r002d-refiling-20261205/CUSTODY-MANIFEST.json",
+        "resolved_path": "docs/reviews/ssd-r002d-refiling-20261205/CUSTODY-MANIFEST.json",
+        "git_object_type": "blob"
+      },
+      {
+        "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/9c7fc83b0d8e381610f29b7d6d872a07a1257ba0/docs/reviews/ssd-r002d-refiling-20261205/comment-7308331336.md.json",
+        "git_object_exists": true,
+        "sha256": "94f1779cdc015df861d62de2f64e2a32a83b9c054fe5b0a7a2dd63dc13e4ebf4"
+      },
+      {
+        "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/9c7fc83b0d8e381610f29b7d6d872a07a1257ba0/docs/reviews/ssd-r002d-refiling-20261205/comment-7308332712.md.json",
+        "git_object_exists": true,
+        "sha256": "9accf0b6c40ee5dadf34942e3845f105ae54c792feba3faae17851afab42cb25"
+      },
+      {
+        "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/9c7fc83b0d8e381610f29b7d6d872a07a1257ba0/docs/reviews/ssd-r002d-refiling-20261205/comment-7308334039.md.json",
+        "git_object_exists": true,
+        "sha256": "6f56dfe28ff645a217a8b62b974afaa033f6f7f29ba7c6e3f7bb8faee5f2f226"
+      },
+      {
+        "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/9c7fc83b0d8e381610f29b7d6d872a07a1257ba0/docs/reviews/ssd-r002d-refiling-20261205/comment-7308335372.md.json",
+        "git_object_exists": true,
+        "sha256": "00c90b15f20f0dfbc543126bcc92473a510afcba45194836bc3fe8ec4c35b2c8"
+      },
+      {
+        "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/9c7fc83b0d8e381610f29b7d6d872a07a1257ba0/docs/reviews/ssd-r002d-refiling-20261205/comment-7417438945.md.json",
+        "git_object_exists": true,
+        "sha256": "aafe631e29c65fc90b9ac521a068020cdba083ae270b0b94195477f39d11058a"
+      },
+      {
+        "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/9c7fc83b0d8e381610f29b7d6d872a07a1257ba0/docs/reviews/spr-filing-correction-20261205/SPR-L1/historical-308/comment-7421841887.md",
+        "git_object_exists": true,
+        "sha256": "7cf527239c3c2915d9e9ed2c1516348cccaf6ffb8cfdb58a2b230cf778782861"
+      },
+      {
+        "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/9c7fc83b0d8e381610f29b7d6d872a07a1257ba0/docs/reviews/spr-filing-correction-20261205/SPR-L2/historical-308/comment-7421853731.md.json",
+        "git_object_exists": true,
+        "sha256": "c643d1623c84d651997ab9699f650a1f4f9be9b3b15cf0277c41d8914a4f4c25"
+      },
+      {
+        "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/9c7fc83b0d8e381610f29b7d6d872a07a1257ba0/docs/reviews/spr-filing-correction-20261205/SPR-L1/historical-308/comment-7421854637.md",
+        "git_object_exists": true,
+        "sha256": "e7eae17c00d39fff32710573fe603c27f4b21c4b226561ccbf7c0e6b4bbbe8c3"
+      },
+      {
+        "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/9c7fc83b0d8e381610f29b7d6d872a07a1257ba0/docs/reviews/spr-filing-correction-20261205/SPR-L2/historical-308/comment-7421858487.md.json",
+        "git_object_exists": true,
+        "sha256": "c761aeec56be0bc7edebd0ad06f47ee757a6b78f62889f2c5ccb6266d11346b2"
+      },
+      {
+        "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/9c7fc83b0d8e381610f29b7d6d872a07a1257ba0/docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7421859255.md",
+        "git_object_exists": true,
+        "sha256": "7ccd272e3c13e86d32ee1e07600f85be43ac4f8cf5ab9cd6cc3fddbbb53a23d0"
+      },
+      {
+        "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/9c7fc83b0d8e381610f29b7d6d872a07a1257ba0/docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7421859992.md",
+        "git_object_exists": true,
+        "sha256": "70a2aec379dd1cace6468e2d970206605ae8fba092f73bdd706e64456d31c327"
+      },
+      {
+        "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/9c7fc83b0d8e381610f29b7d6d872a07a1257ba0/docs/reviews/spr-filing-correction-20261205/SPR-L1/historical-308/comment-7421863788.md.json",
+        "git_object_exists": true,
+        "sha256": "33f26b85cd9ecd4383e98532a8ace12abaa80f629f8c32e912083a94a027e675"
+      },
+      {
+        "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/9c7fc83b0d8e381610f29b7d6d872a07a1257ba0/docs/reviews/spr-filing-correction-20261205/SPR-L2/historical-308/comment-7421864573.md.json",
+        "git_object_exists": true,
+        "sha256": "b7433d3d8f23a6ca7298ef736ff76ac2c09448805331fcfe13083965cbb0f45f"
+      },
+      {
+        "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/9c7fc83b0d8e381610f29b7d6d872a07a1257ba0/docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7421865427.md.json",
+        "git_object_exists": true,
+        "sha256": "dabdf8b0c8fc991efd28d78dd921e47a48567707546f2514bfe80f293ee9a4a4"
+      },
+      {
+        "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/9c7fc83b0d8e381610f29b7d6d872a07a1257ba0/docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7421877279.md",
+        "git_object_exists": true,
+        "sha256": "1d84418a823c39bfa4577650b7de33179445bd62be4dac76e7157914f29b875f"
+      },
+      {
+        "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/9c7fc83b0d8e381610f29b7d6d872a07a1257ba0/docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7433178047.md",
+        "git_object_exists": true,
+        "sha256": "7f815e293b777e403fbb5803bc9cf61811bca385b37db69746a6555ba6e55d48"
+      },
+      {
+        "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/9c7fc83b0d8e381610f29b7d6d872a07a1257ba0/docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7433338867.md",
+        "git_object_exists": true,
+        "sha256": "3b3b81798e26b7695e6e8ea0cb2867801548740ea6a3d86c38c786fb4d320458"
+      },
+      {
+        "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/9c7fc83b0d8e381610f29b7d6d872a07a1257ba0/docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7433408328.md",
+        "git_object_exists": true,
+        "sha256": "1f373f5df8621d0497fbe1a028ea737963e29804e89f062cb906ba784e1a8a28"
+      },
+      {
+        "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/9c7fc83b0d8e381610f29b7d6d872a07a1257ba0/docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7433515569.md",
+        "git_object_exists": true,
+        "sha256": "0f490bed5a8de8919e8c6967754a25be78b93f7a6bd3657478bd7fe29ea3c61e"
+      },
+      {
+        "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/9c7fc83b0d8e381610f29b7d6d872a07a1257ba0/docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7433668660.md",
+        "git_object_exists": true,
+        "sha256": "4da4052ce872132763374514f7d0ac8b48aab10f4e40b0e405312716ec4f866d"
+      },
+      {
+        "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/9c7fc83b0d8e381610f29b7d6d872a07a1257ba0/docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7434443786.md",
+        "git_object_exists": true,
+        "sha256": "77e5fdb0066734073208b5cec35c1100d1365d210295ab03f63e70c96191fd51"
+      },
+      {
+        "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/9c7fc83b0d8e381610f29b7d6d872a07a1257ba0/docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7434516646.md",
+        "git_object_exists": true,
+        "sha256": "4ca345b00715a000ca6b011561a385a86e2124f4c6022aa2516316e4e00c510b"
+      },
+      {
+        "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/9c7fc83b0d8e381610f29b7d6d872a07a1257ba0/docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7435562456.md",
+        "git_object_exists": true,
+        "sha256": "0b6630412240e7a96256d3cab765f4c4d5f61af9140fb593da8fe6bf99884427"
+      },
+      {
+        "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/9c7fc83b0d8e381610f29b7d6d872a07a1257ba0/docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7437271484.md",
+        "git_object_exists": true,
+        "sha256": "a7da9b1091f7be9bad0da6d6839f89e9ffdf69f829b15185c19c9175314de06f"
+      },
+      {
+        "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/9c7fc83b0d8e381610f29b7d6d872a07a1257ba0/docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7437458602.md",
+        "git_object_exists": true,
+        "sha256": "c34dea61b17588cdb1f70aeaef08880161a68e3148527d11465eb921a00d08f1"
+      },
+      {
+        "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/9c7fc83b0d8e381610f29b7d6d872a07a1257ba0/docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7438055477.md",
+        "git_object_exists": true,
+        "sha256": "2819bced13ebba5c00b78e3b4c0658010f87fa231dd06fd072eb3cc7254c2354"
+      },
+      {
+        "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/9c7fc83b0d8e381610f29b7d6d872a07a1257ba0/docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7438217770.md",
+        "git_object_exists": true,
+        "sha256": "ef45f0223f2e94abf8b08d6bcf20dc57f9a2845a73eb778deef784fdd66bdb37"
+      }
+    ]
+  },
+  "registry_evidence": {
+    "manifest_sha256": "9cf5b361a8be4d8d9544c57c9afce79a37568b2399543139c30f716648fa580a",
+    "records": 44,
+    "all_original_bytes_preserved": true,
+    "checks": [
+      {
+        "original_relative_path": "01-durable-identity-contract.test.sh.log",
+        "stored_relative_path": "01-durable-identity-contract.test.sh.log.json",
+        "bytes": 2824,
+        "sha256": "8ef7909d179d060537740fd883622334241cdc322f00b6a0926d3ee93f47614b",
+        "length_matches": true,
+        "digest_matches": true,
+        "original_matches": true
+      },
+      {
+        "original_relative_path": "02-issue-ready-work-orders.test.sh.log",
+        "stored_relative_path": "02-issue-ready-work-orders.test.sh.log.json",
+        "bytes": 17386,
+        "sha256": "ce751ac140f5bf32919ecec0b79ad19e97aafa614b01714a2a867021f6c7e91e",
+        "length_matches": true,
+        "digest_matches": true,
+        "original_matches": true
+      },
+      {
+        "original_relative_path": "FINAL-REVIEW.json",
+        "stored_relative_path": "FINAL-REVIEW.json",
+        "bytes": 3195,
+        "sha256": "d439859b73ba3161ca9e7f0ac0bfcead964032ba8e2d1d2da59cf407b8f32c6b",
+        "length_matches": true,
+        "digest_matches": true,
+        "original_matches": true
+      },
+      {
+        "original_relative_path": "REGISTRY-REVIEW.md",
+        "stored_relative_path": "REGISTRY-REVIEW.md",
+        "bytes": 15685,
+        "sha256": "37e77f18a811a2c16fc45203605a7cc9ad245368edf869538c43bc2089521c16",
+        "length_matches": true,
+        "digest_matches": true,
+        "original_matches": true
+      },
+      {
+        "original_relative_path": "focused-checks.json",
+        "stored_relative_path": "focused-checks.json",
+        "bytes": 1446,
+        "sha256": "9094f3d1e92b31b5e924abddf004eddc3eccd59f474c3c04d914c02f086eb0d1",
+        "length_matches": true,
+        "digest_matches": true,
+        "original_matches": true
+      },
+      {
+        "original_relative_path": "initial-assessment.json",
+        "stored_relative_path": "initial-assessment.json",
+        "bytes": 6080,
+        "sha256": "d3f61b626c46dc88bb1ba60a7137b958a23ab46a949c95f64b73d6f47d198a38",
+        "length_matches": true,
+        "digest_matches": true,
+        "original_matches": true
+      },
+      {
+        "original_relative_path": "successor/01-whitespace.json",
+        "stored_relative_path": "successor/01-whitespace.json",
+        "bytes": 366,
+        "sha256": "85a61ea349384f36a355899e2762aecacda590c1a4617295f9f85fe25ccf2f6d",
+        "length_matches": true,
+        "digest_matches": true,
+        "original_matches": true
+      },
+      {
+        "original_relative_path": "successor/01-whitespace.log",
+        "stored_relative_path": "successor/01-whitespace.log.json",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "length_matches": true,
+        "digest_matches": true,
+        "original_matches": true
+      },
+      {
+        "original_relative_path": "successor/02-agents-check.json",
+        "stored_relative_path": "successor/02-agents-check.json",
+        "bytes": 461,
+        "sha256": "e017fd0c72d1c9f4739606b844651c9a33fc54a2dd9f86f60fece4dc8e701622",
+        "length_matches": true,
+        "digest_matches": true,
+        "original_matches": true
+      },
+      {
+        "original_relative_path": "successor/02-agents-check.log",
+        "stored_relative_path": "successor/02-agents-check.log.json",
+        "bytes": 59,
+        "sha256": "c47e8d989e268a15722e91902f9a1b4c85d1f391f6fa5b8ee3af306dc0c46a72",
+        "length_matches": true,
+        "digest_matches": true,
+        "original_matches": true
+      },
+      {
+        "original_relative_path": "successor/03-agents-test.json",
+        "stored_relative_path": "successor/03-agents-test.json",
+        "bytes": 496,
+        "sha256": "1ff6a3ddec2001fc0f45826c176e6f23497cd803e5bfdc7f38cc1fd2bd1bbd55",
+        "length_matches": true,
+        "digest_matches": true,
+        "original_matches": true
+      },
+      {
+        "original_relative_path": "successor/03-agents-test.log",
+        "stored_relative_path": "successor/03-agents-test.log.json",
+        "bytes": 92,
+        "sha256": "52559a72e7023b8c77aa3077690befb2d4b799ec3cbf5bc9bfc1293e77231b2a",
+        "length_matches": true,
+        "digest_matches": true,
+        "original_matches": true
+      },
+      {
+        "original_relative_path": "successor/04-skill-check.json",
+        "stored_relative_path": "successor/04-skill-check.json",
+        "bytes": 569,
+        "sha256": "b6b98a138c4b46a6d08f263a552a9a55ba90c2ffe985e1b0875c5ed02debdb8b",
+        "length_matches": true,
+        "digest_matches": true,
+        "original_matches": true
+      },
+      {
+        "original_relative_path": "successor/04-skill-check.log",
+        "stored_relative_path": "successor/04-skill-check.log.json",
+        "bytes": 162,
+        "sha256": "ac486e78737aac90a7c083939a7d5966bd292bc509e03a31ab756aa8ddf3f758",
+        "length_matches": true,
+        "digest_matches": true,
+        "original_matches": true
+      },
+      {
+        "original_relative_path": "successor/05-skill-test.json",
+        "stored_relative_path": "successor/05-skill-test.json",
+        "bytes": 515,
+        "sha256": "7f420029d9eb73fb12c53cb0b3719d9b848946fd0fb291cd7f14b7d06dd787f1",
+        "length_matches": true,
+        "digest_matches": true,
+        "original_matches": true
+      },
+      {
+        "original_relative_path": "successor/05-skill-test.log",
+        "stored_relative_path": "successor/05-skill-test.log.json",
+        "bytes": 793,
+        "sha256": "c0e4d78d98aacc041a87122dc247452c6bd7eb5a2ea6d788b756cd66fd363715",
+        "length_matches": true,
+        "digest_matches": true,
+        "original_matches": true
+      },
+      {
+        "original_relative_path": "successor/06-dogfood-check.json",
+        "stored_relative_path": "successor/06-dogfood-check.json",
+        "bytes": 444,
+        "sha256": "fa65830d7b21ac06bc6d61575623eca81b0e2c571316cc647d9cfbeaf1d636f4",
+        "length_matches": true,
+        "digest_matches": true,
+        "original_matches": true
+      },
+      {
+        "original_relative_path": "successor/06-dogfood-check.log",
+        "stored_relative_path": "successor/06-dogfood-check.log.json",
+        "bytes": 37,
+        "sha256": "0a43a526728949dfcfca575ad03ddcde324d16bc923e7d8feb21303de46553db",
+        "length_matches": true,
+        "digest_matches": true,
+        "original_matches": true
+      },
+      {
+        "original_relative_path": "successor/07-dogfood-test.json",
+        "stored_relative_path": "successor/07-dogfood-test.json",
+        "bytes": 563,
+        "sha256": "4ad423814fa8c2bbc21a5ea6c14342933e451c4d24755993fadc5776cf2abf02",
+        "length_matches": true,
+        "digest_matches": true,
+        "original_matches": true
+      },
+      {
+        "original_relative_path": "successor/07-dogfood-test.log",
+        "stored_relative_path": "successor/07-dogfood-test.log.json",
+        "bytes": 309,
+        "sha256": "5f5f1be79c6112bd1d5cd391e8865a69eeed8ad897454bc35a907b6b26626d2a",
+        "length_matches": true,
+        "digest_matches": true,
+        "original_matches": true
+      },
+      {
+        "original_relative_path": "successor/08-validation-registry.json",
+        "stored_relative_path": "successor/08-validation-registry.json",
+        "bytes": 477,
+        "sha256": "e18eec6e26e5bd5c1b19a1f24d00490fc2825597f178eff130a94c417ecd2369",
+        "length_matches": true,
+        "digest_matches": true,
+        "original_matches": true
+      },
+      {
+        "original_relative_path": "successor/08-validation-registry.log",
+        "stored_relative_path": "successor/08-validation-registry.log.json",
+        "bytes": 65,
+        "sha256": "24b5f738dfcc8594600e8154b70fb855e15729848f497dc311413a02af59c88e",
+        "length_matches": true,
+        "digest_matches": true,
+        "original_matches": true
+      },
+      {
+        "original_relative_path": "successor/09-durable-identity.json",
+        "stored_relative_path": "successor/09-durable-identity.json",
+        "bytes": 531,
+        "sha256": "5fe40ec856672773d8a196580a8074d17c93b4e46e7a2017efeadeae9d85d311",
+        "length_matches": true,
+        "digest_matches": true,
+        "original_matches": true
+      },
+      {
+        "original_relative_path": "successor/09-durable-identity.log",
+        "stored_relative_path": "successor/09-durable-identity.log.json",
+        "bytes": 2596,
+        "sha256": "55cccf3df0d2eeb6982827876e22f20df622d12a0ef1053083d38f0103d37d8e",
+        "length_matches": true,
+        "digest_matches": true,
+        "original_matches": true
+      },
+      {
+        "original_relative_path": "successor/10-helper-check.json",
+        "stored_relative_path": "successor/10-helper-check.json",
+        "bytes": 616,
+        "sha256": "96c4cfacb357c7e0789c7787da5997436781d3d6ffaa47bbd5596b7db27f8738",
+        "length_matches": true,
+        "digest_matches": true,
+        "original_matches": true
+      },
+      {
+        "original_relative_path": "successor/10-helper-check.log",
+        "stored_relative_path": "successor/10-helper-check.log.json",
+        "bytes": 217,
+        "sha256": "440b091a8d6ec810f16d38b0093a8aaba2153fb40a01347bea608ea1ffeff3a3",
+        "length_matches": true,
+        "digest_matches": true,
+        "original_matches": true
+      },
+      {
+        "original_relative_path": "successor/12-docs-portal.json",
+        "stored_relative_path": "successor/12-docs-portal.json",
+        "bytes": 484,
+        "sha256": "3d4099d5d0a6ab7ecf49fff495d2ec0a01d75893f1dc726dfe01efb6f7e213c1",
+        "length_matches": true,
+        "digest_matches": true,
+        "original_matches": true
+      },
+      {
+        "original_relative_path": "successor/12-docs-portal.log",
+        "stored_relative_path": "successor/12-docs-portal.log.json",
+        "bytes": 87,
+        "sha256": "dcae9a4081b328d6f2b7193e48a8512a610eb59512036db92520c641b2549d03",
+        "length_matches": true,
+        "digest_matches": true,
+        "original_matches": true
+      },
+      {
+        "original_relative_path": "successor/13-helper-check-after-cleanup.json",
+        "stored_relative_path": "successor/13-helper-check-after-cleanup.json",
+        "bytes": 546,
+        "sha256": "cbcacc85faa237d688fa9036071ed797b9e401b4cbda6493852a36d38c9e4e88",
+        "length_matches": true,
+        "digest_matches": true,
+        "original_matches": true
+      },
+      {
+        "original_relative_path": "successor/13-helper-check-after-cleanup.log",
+        "stored_relative_path": "successor/13-helper-check-after-cleanup.log.json",
+        "bytes": 105,
+        "sha256": "23ee5f1f9ba0216100e81f9a9b092d6353cc2588ff059271b66cbcdfd36f3287",
+        "length_matches": true,
+        "digest_matches": true,
+        "original_matches": true
+      },
+      {
+        "original_relative_path": "successor/15-helper-check-repaired.json",
+        "stored_relative_path": "successor/15-helper-check-repaired.json",
+        "bytes": 753,
+        "sha256": "f7e71712511ee3ba45bd501398d82088d1bd8fc31170eda0ccae9198f8ca2831",
+        "length_matches": true,
+        "digest_matches": true,
+        "original_matches": true
+      },
+      {
+        "original_relative_path": "successor/15-helper-check-repaired.log",
+        "stored_relative_path": "successor/15-helper-check-repaired.log.json",
+        "bytes": 336,
+        "sha256": "fb01b4ab96e5ce0dc2ef51bbc78963eadc27bfd504ca465936a894defdf12a60",
+        "length_matches": true,
+        "digest_matches": true,
+        "original_matches": true
+      },
+      {
+        "original_relative_path": "successor/16-helper-test.json",
+        "stored_relative_path": "successor/16-helper-test.json",
+        "bytes": 2791,
+        "sha256": "1a61bce8872471ee4a0db6185d78b26f4dd00db3e37cd86fcd28598fb50f7c9e",
+        "length_matches": true,
+        "digest_matches": true,
+        "original_matches": true
+      },
+      {
+        "original_relative_path": "successor/16-helper-test.log",
+        "stored_relative_path": "successor/16-helper-test.log.json",
+        "bytes": 5559,
+        "sha256": "b0a830661cba16913fd63554796bb881d63a5cae28df87be65e2a9bc464e1c4c",
+        "length_matches": true,
+        "digest_matches": true,
+        "original_matches": true
+      },
+      {
+        "original_relative_path": "successor/focused-checks.json",
+        "stored_relative_path": "successor/focused-checks.json",
+        "bytes": 10137,
+        "sha256": "ed3b09d8da54604fa8ae907693fcb24252c369479d2ab723c1c81b296bdca1c3",
+        "length_matches": true,
+        "digest_matches": true,
+        "original_matches": true
+      },
+      {
+        "original_relative_path": "successor/helper-repaired-results.json",
+        "stored_relative_path": "successor/helper-repaired-results.json",
+        "bytes": 7030,
+        "sha256": "73cb28aa2912eb8d6c242f00577af4920ff843d1c418873847d42d951559a918",
+        "length_matches": true,
+        "digest_matches": true,
+        "original_matches": true
+      },
+      {
+        "original_relative_path": "successor/helper-repaired-subject-after.json",
+        "stored_relative_path": "successor/helper-repaired-subject-after.json",
+        "bytes": 1565,
+        "sha256": "63ab5428531601ff36164fd338b34a8e012d024edfc0a66cd8d652e9fea3c8cb",
+        "length_matches": true,
+        "digest_matches": true,
+        "original_matches": true
+      },
+      {
+        "original_relative_path": "successor/helper-repaired-subject-before.json",
+        "stored_relative_path": "successor/helper-repaired-subject-before.json",
+        "bytes": 1565,
+        "sha256": "63ab5428531601ff36164fd338b34a8e012d024edfc0a66cd8d652e9fea3c8cb",
+        "length_matches": true,
+        "digest_matches": true,
+        "original_matches": true
+      },
+      {
+        "original_relative_path": "successor/helper-repaired-working-diff.patch",
+        "stored_relative_path": "successor/helper-repaired-working-diff.patch.json",
+        "bytes": 16340,
+        "sha256": "97c4462c90004b61dfc72df68c89057982aa7c6578f09840c1848a1a048fd7ad",
+        "length_matches": true,
+        "digest_matches": true,
+        "original_matches": true
+      },
+      {
+        "original_relative_path": "successor/helper-successor.json",
+        "stored_relative_path": "successor/helper-successor.json",
+        "bytes": 1038,
+        "sha256": "f2527693bbee4a311fc165f20cabafce3e081e1c4a5617372aaa88fb8e9f8c8d",
+        "length_matches": true,
+        "digest_matches": true,
+        "original_matches": true
+      },
+      {
+        "original_relative_path": "successor/reviewed-working-diff.patch",
+        "stored_relative_path": "successor/reviewed-working-diff.patch.json",
+        "bytes": 14924,
+        "sha256": "8c5fc399c7afda11e1f09d54215ac0ed4efe98ac5988f1cb2d710e70a91515e9",
+        "length_matches": true,
+        "digest_matches": true,
+        "original_matches": true
+      },
+      {
+        "original_relative_path": "successor/reviewer-bytecode-cleanup.json",
+        "stored_relative_path": "successor/reviewer-bytecode-cleanup.json",
+        "bytes": 372,
+        "sha256": "7aee0f7162145186d8f043c2e230c6c1d23e66c03c7c3f1c0d9bc7f95c0b661a",
+        "length_matches": true,
+        "digest_matches": true,
+        "original_matches": true
+      },
+      {
+        "original_relative_path": "successor/subject-after.json",
+        "stored_relative_path": "successor/subject-after.json",
+        "bytes": 1512,
+        "sha256": "bd67442af013962b9642a791d7f6e80c2e15876e713de2f5511de96884311ddd",
+        "length_matches": true,
+        "digest_matches": true,
+        "original_matches": true
+      },
+      {
+        "original_relative_path": "successor/subject-before.json",
+        "stored_relative_path": "successor/subject-before.json",
+        "bytes": 1512,
+        "sha256": "bd67442af013962b9642a791d7f6e80c2e15876e713de2f5511de96884311ddd",
+        "length_matches": true,
+        "digest_matches": true,
+        "original_matches": true
+      }
+    ]
+  },
+  "test_repetition": "NONE; unchanged focused checks reused; only source/evidence object comparisons performed.",
+  "README_exactly_only_navigation_substitution": true,
+  "other_review_preservation": {
+    "files": 14,
+    "all_match_manifests": true,
+    "checks": [
+      {
+        "path": "docs/reviews/spr-successor-final-20261205/filing-initial/INITIAL-INDEPENDENT-CHECKS.json",
+        "encoding": "exact bytes",
+        "bytes": 14396,
+        "sha256": "cab0cd42a1d84c5c2574136b50c3cf79fb24f0f7a97e8e5e6740e8e5457b79ab",
+        "manifest_matches": true
+      },
+      {
+        "path": "docs/reviews/spr-successor-final-20261205/filing-initial/INITIAL-INDEPENDENT-REVIEW.md",
+        "encoding": "JSON body",
+        "bytes": 22743,
+        "sha256": "57d138a31549271b521128926d9c62d36e4804339f7bfae2b5e10aeafc26f353",
+        "manifest_matches": true
+      },
+      {
+        "path": "docs/reviews/spr-successor-final-20261205/filing-initial/binding-link-checks.json",
+        "encoding": "exact bytes",
+        "bytes": 36555,
+        "sha256": "3d5d5caeb31b3fe9ea3adeb43d156d5ed06d395bbcfef37720136bea1d4afac3",
+        "manifest_matches": true
+      },
+      {
+        "path": "docs/reviews/spr-successor-final-20261205/filing-initial/constituent-publication-deltas.json",
+        "encoding": "exact bytes",
+        "bytes": 28881,
+        "sha256": "e50640c29e3926dd7547f93e3282b95c3a74452cba11799a5ea24ea28cba3cc6",
+        "manifest_matches": true
+      },
+      {
+        "path": "docs/reviews/spr-successor-final-20261205/filing-initial/external-reference-readback.json",
+        "encoding": "exact bytes",
+        "bytes": 2137317,
+        "sha256": "aee2a99cfcee6b569e111ef6c4e78ada8037e98025acbd87a6fb8e58f51993a5",
+        "manifest_matches": true
+      },
+      {
+        "path": "docs/reviews/spr-successor-final-20261205/filing-initial/fresh-four-filings-and-original-readback.json",
+        "encoding": "exact bytes",
+        "bytes": 5088877,
+        "sha256": "276b60ea60f49f37269bc2bfe9a7899d8b42df24c745be0cda5a97e30ebe6a5a",
+        "manifest_matches": true
+      },
+      {
+        "path": "docs/reviews/spr-successor-final-20261205/filing-initial/main-and-historical-successor-readback.json",
+        "encoding": "exact bytes",
+        "bytes": 10057,
+        "sha256": "2933fdba3471fcb552b08a985d2403802a5cf6fa9b2caa9ef6053f444a572629",
+        "manifest_matches": true
+      },
+      {
+        "path": "docs/reviews/spr-successor-final-20261205/filing-initial/original-provenance-readback.json",
+        "encoding": "exact bytes",
+        "bytes": 8589,
+        "sha256": "175f0ee84943be456b0cf84b236cebf598e559ae0d181211eecb5598e64d72f8",
+        "manifest_matches": true
+      },
+      {
+        "path": "docs/reviews/spr-successor-final-20261205/filing-initial/published-archive-readback.json",
+        "encoding": "exact bytes",
+        "bytes": 118293,
+        "sha256": "a2467f2218687c33082c5557dc96fdc4cf019a12724606a52f8613efba49999e",
+        "manifest_matches": true
+      },
+      {
+        "path": "docs/reviews/spr-successor-final-20261205/filing-initial/ssd-publication-deltas.json",
+        "encoding": "exact bytes",
+        "bytes": 14533,
+        "sha256": "357921a6e6e798d05bfefdfec09766d79e9d37d7ffc9ea681906899df1a5a456",
+        "manifest_matches": true
+      },
+      {
+        "path": "docs/reviews/spr-successor-final-20261205/whole-result/WHOLE-RESULT-REVIEW.md",
+        "encoding": "exact bytes",
+        "bytes": 35402,
+        "sha256": "ef1bbab8f13a8f342a0d7e445c16d89723b4e5bc1ec57bf8c4bdc7ef3d1e8316",
+        "manifest_matches": true
+      },
+      {
+        "path": "docs/reviews/spr-successor-final-20261205/whole-result/CRITERION-EVIDENCE-MATRIX.json",
+        "encoding": "exact bytes",
+        "bytes": 59243,
+        "sha256": "a07f95a020f7d348bbf21e3a1f1ba3a5c06262721314dccdae3b23a23677fdd4",
+        "manifest_matches": true
+      },
+      {
+        "path": "docs/reviews/spr-successor-final-20261205/whole-result/immutable-checks.json",
+        "encoding": "exact bytes",
+        "bytes": 481660,
+        "sha256": "cc1393a300a6f57704536e937b5ccc92cc3cc284007ee744bbcc4df02c056980",
+        "manifest_matches": true
+      },
+      {
+        "path": "docs/reviews/spr-successor-final-20261205/whole-result/verify_received.py",
+        "encoding": "exact bytes",
+        "bytes": 11815,
+        "sha256": "fd5cf05f55fc34d08f204435d1ca123d3df14d4e241200120f98655a8a7760e0",
+        "manifest_matches": true
+      }
+    ]
+  },
+  "owner_directive_original_prefix_exact": true,
+  "README_navigation_sha256": "ce8c59b676d1f228465c332ec1b1e1b4c67bb0417db13c9be9e3923383fb53d8",
+  "verdict": "PASS_SOURCE_FREEZE",
+  "authority": "No accepting decision, integration authorization, closure or deletion-safety verdict."
+}

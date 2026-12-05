@@ -1,0 +1,165 @@
+{
+  "schema": "independent-spr-filing-final-asset-manifest.v1",
+  "subject_commit": "f06af074163b33ac5364de6e07f87b6e91266240",
+  "subject_tree": "0aa988c712c2fe59303a69e74221e22e23400dc0",
+  "verdict": "PASS: #308 safe for owner manual deletion; no actual deletion or SPR accepting/integration/closure act performed",
+  "files": [
+    {
+      "name": "F06-FILINGS-CONSERVATION-AND-EXTERNAL-READBACK.json",
+      "bytes": 2339741,
+      "sha256": "1883a3c803a3840c20934a2a6908ec392bd3cac59741d4de2b5adc0b3b68cb4d"
+    },
+    {
+      "name": "F06-PUBLICATION-AND-CURRENT-ROUTES-READBACK.json",
+      "bytes": 713072,
+      "sha256": "64ef634892c072583b89943f5e21cbae516bfb387f97a4c941e95bfb675fec40"
+    },
+    {
+      "name": "F06-PUBLISHED-COMMIT.json",
+      "bytes": 2116,
+      "sha256": "a4df6802f739a85aad1da5b96feccc2d356a2d9986af843d4d4f764225606622"
+    },
+    {
+      "name": "FINAL-BOUNDED-BODY-CENSUS-RECEIPT.json",
+      "bytes": 260685,
+      "sha256": "266cb9838e512b6650269ab886d3cfc53deddc26bd45b01d56d502200b47328b"
+    },
+    {
+      "name": "FINAL-BOUNDED-CENSUS-CHECKS.json",
+      "bytes": 8938,
+      "sha256": "0f7896a374e09d619d9f0ea32fe0b2a47f23c6edd45c8185b5db0079ad8973e5"
+    },
+    {
+      "name": "FINAL-FILING-DELETION-SAFETY-CHECKS.json",
+      "bytes": 29383,
+      "sha256": "717c63d40a47e5ae0e277cc310c282320576cfcfe9e4bfe28cf40d73e6594a2a"
+    },
+    {
+      "name": "FINAL-INDEPENDENT-FILING-DELETION-SAFETY-REVIEW.md",
+      "bytes": 24153,
+      "sha256": "f8bfc6b0b0513c492402ebfc14e59cd3e0c135e6a231da2e8969c27d4281d4a0"
+    },
+    {
+      "name": "FINAL-ORIGINAL-CONSERVATION-CHECKS.json",
+      "bytes": 6785,
+      "sha256": "75f438fbcd70e43e43521beb20f9782d991037b6d0bf039082e071e0747639b4"
+    },
+    {
+      "name": "FINAL-ORIGINAL-READBACK.json",
+      "bytes": 936675,
+      "sha256": "b506b03e54f379c8c7f1eb4d1bf3fee4ff9e6311150264cfa7d3441ab3caaec1"
+    },
+    {
+      "name": "FINAL-PUBLICATION-BOUNDARIES.json",
+      "bytes": 36980,
+      "sha256": "8ba4a73a4e22bf578ffd16e73cdcd3b9cec485baa2350d101b8dec85f9ee54bd"
+    },
+    {
+      "name": "FINAL-PUBLICATION-CHECKS.json",
+      "bytes": 4146,
+      "sha256": "b6d66fdd70d3a70d84e7679aaf722f56eebfb4550c10045a616214c866628095"
+    },
+    {
+      "name": "FINAL-PUBLICATION-READBACK.json",
+      "bytes": 233151,
+      "sha256": "04c8a5623a4204e383756ba6680f45913bc3122154db83b14e0f58ec1904f22d"
+    },
+    {
+      "name": "INITIAL-ASSET-MANIFEST.json",
+      "bytes": 2316,
+      "sha256": "bcb9e2da5e813b177a88b7a0045191b600601d67953ae4c8ddd462f2329fd2da"
+    },
+    {
+      "name": "INITIAL-INDEPENDENT-CHECKS.json",
+      "bytes": 14396,
+      "sha256": "cab0cd42a1d84c5c2574136b50c3cf79fb24f0f7a97e8e5e6740e8e5457b79ab"
+    },
+    {
+      "name": "INITIAL-INDEPENDENT-REVIEW.md",
+      "bytes": 22743,
+      "sha256": "57d138a31549271b521128926d9c62d36e4804339f7bfae2b5e10aeafc26f353"
+    },
+    {
+      "name": "PUBLICATION-OCCURRENCE-2CBA-MANIFEST.json",
+      "bytes": 1673,
+      "sha256": "ecb21f79c4da52017085e5555863a64e1d826adcca69de24baad2c5607146578"
+    },
+    {
+      "name": "SUCCESSOR-ASSET-MANIFEST.json",
+      "bytes": 1621,
+      "sha256": "9a0e06595a909cd8ca3a06d5f657c8b348acb2b3607432121949a0b08246353b"
+    },
+    {
+      "name": "SUCCESSOR-EXTERNAL-CHECKS.json",
+      "bytes": 1958,
+      "sha256": "1d40eddbf92549ecbe785db67cf8d3614bd28f05567c0378dda2ab7e840a42c8"
+    },
+    {
+      "name": "SUCCESSOR-EXTERNAL-LIVE-READBACK.json",
+      "bytes": 96296,
+      "sha256": "6a97fc17ffce3199389e10e08afb6dfd15b51222cbeac898fd68cc3421534c6d"
+    },
+    {
+      "name": "SUCCESSOR-INDEPENDENT-REVIEW.md",
+      "bytes": 14142,
+      "sha256": "15d669196053e913c726012a5a874ba6fd2aee0006d8b6806fd66d9663c16f75"
+    },
+    {
+      "name": "SUCCESSOR-PRESERVATION-AND-ROUTES.json",
+      "bytes": 11250,
+      "sha256": "8599d4b9a09a83430d438a454bbc2f22dcdbd35af71fd13b43021e41a0e52f2e"
+    },
+    {
+      "name": "SUCCESSOR-SUBJECT-MANIFEST.json",
+      "bytes": 2876,
+      "sha256": "127823d3f5eb9960db4483667950b8da7bd95c57f6591a357c1b260c61f5abe3"
+    },
+    {
+      "name": "binding-link-checks.json",
+      "bytes": 36555,
+      "sha256": "3d5d5caeb31b3fe9ea3adeb43d156d5ed06d395bbcfef37720136bea1d4afac3"
+    },
+    {
+      "name": "constituent-publication-deltas.json",
+      "bytes": 28881,
+      "sha256": "e50640c29e3926dd7547f93e3282b95c3a74452cba11799a5ea24ea28cba3cc6"
+    },
+    {
+      "name": "external-reference-readback.json",
+      "bytes": 2137317,
+      "sha256": "aee2a99cfcee6b569e111ef6c4e78ada8037e98025acbd87a6fb8e58f51993a5"
+    },
+    {
+      "name": "final_receiving_checks.py",
+      "bytes": 13148,
+      "sha256": "401cd8a393cb62b1cc70dc3f5777d5239de8f2b3daf11559a527b73590342168"
+    },
+    {
+      "name": "fresh-four-filings-and-original-readback.json",
+      "bytes": 5088877,
+      "sha256": "276b60ea60f49f37269bc2bfe9a7899d8b42df24c745be0cda5a97e30ebe6a5a"
+    },
+    {
+      "name": "main-and-historical-successor-readback.json",
+      "bytes": 10057,
+      "sha256": "2933fdba3471fcb552b08a985d2403802a5cf6fa9b2caa9ef6053f444a572629"
+    },
+    {
+      "name": "original-provenance-readback.json",
+      "bytes": 8589,
+      "sha256": "175f0ee84943be456b0cf84b236cebf598e559ae0d181211eecb5598e64d72f8"
+    },
+    {
+      "name": "published-archive-readback.json",
+      "bytes": 118293,
+      "sha256": "a2467f2218687c33082c5557dc96fdc4cf019a12724606a52f8613efba49999e"
+    },
+    {
+      "name": "ssd-publication-deltas.json",
+      "bytes": 14533,
+      "sha256": "357921a6e6e798d05bfefdfec09766d79e9d37d7ffc9ea681906899df1a5a456"
+    }
+  ],
+  "file_count": 31,
+  "total_bytes": 12221346
+}

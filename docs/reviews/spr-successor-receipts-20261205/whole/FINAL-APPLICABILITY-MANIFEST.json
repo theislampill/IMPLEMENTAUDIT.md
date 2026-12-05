@@ -1,0 +1,25 @@
+{
+  "reviewer": "/root/whole_result_review",
+  "subject_tree": "aa7c7f9492f4045d543f2363a98e5cd2a11e1fe0",
+  "authority": "NONE",
+  "technical_applicability": "PASS_FOR_EACH_OF_THREE_ORDERS_AND_SUBSTANTIVE_WHOLE_RESULT",
+  "corrected_candidate_A6_P": "NONVERDICT_PENDING_ACTUAL_CANONICAL_QUALIFICATION",
+  "owner_acceptance_integration_closure": "RESERVED_ALL_THREE",
+  "files": [
+    {
+      "path": "FINAL-APPLICABILITY-SUPPLEMENT.md",
+      "bytes": 11832,
+      "sha256": "937275aeae0c6117055e1b7ac52149fe42ab505bfbf214e75fb69687eec24057"
+    },
+    {
+      "path": "FINAL-APPLICABILITY-CHECKS.json",
+      "bytes": 41608,
+      "sha256": "8a5542e58f39e5fa48953ccd308923c177ddbe641baafecd101c645eea397d9b"
+    },
+    {
+      "path": "verify_final_applicability.py",
+      "bytes": 8529,
+      "sha256": "b3e2cb015d8bd395fec93dcb2a98944f4bce2f5ba8e75f8acd52d1df2b1842f1"
+    }
+  ]
+}

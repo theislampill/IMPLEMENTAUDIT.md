@@ -1,0 +1,654 @@
+{
+  "schema": "spr-independent-publication-and-terminal-failure-readback.v1",
+  "reviewer": "registry_qualification",
+  "authority": "NONE; no SPR acceptance, merge/integration authorization, closure or deletion authority",
+  "observation_window": {
+    "independent_read_window_start": {
+      "current_time": "2026-12-05 17:25:40 UTC"
+    },
+    "independent_read_window_end": {
+      "current_time": "2026-12-05 17:25:40 UTC"
+    },
+    "full_job_log_received_by": {
+      "current_time": "2026-12-05 17:25:53 UTC"
+    },
+    "urls": [
+      {
+        "name": "published-commit",
+        "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/git/commits/2cba21af9ea660143a6ffa2404bef046ad19eb5a"
+      },
+      {
+        "name": "correction-branch",
+        "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/git/ref/heads/pro/spr-filing-correction-20261205"
+      },
+      {
+        "name": "main-ref",
+        "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/git/ref/heads/main"
+      },
+      {
+        "name": "pr340",
+        "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/pulls/340"
+      },
+      {
+        "name": "pr333",
+        "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/pulls/333"
+      },
+      {
+        "name": "run47547297965",
+        "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/actions/runs/47547297965"
+      },
+      {
+        "name": "run47547297965-jobs",
+        "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/actions/runs/47547297965/jobs?per_page=100&filter=latest"
+      },
+      {
+        "name": "synthetic-merge-commit",
+        "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/git/commits/e68fe67e0be09046ed469d5c6424e60e6b4bb0e9"
+      }
+    ],
+    "polling": "One metadata snapshot; one dependent already-terminal job-log GET. No retries or repeated polling."
+  },
+  "disposition": {
+    "publication_and_subject_identity": "PASS",
+    "source_and_prior_focused_checks": "PRIOR_SCOPED_PASS_PRESERVED",
+    "canonical_qualification": "FAILURE_ON_THIS_EXACT_CANDIDATE",
+    "whole_corrected_candidate": "NEEDS_REVISION; exact successor and terminal successful canonical receipt required"
+  },
+  "published_subject": {
+    "commit": "2cba21af9ea660143a6ffa2404bef046ad19eb5a",
+    "tree": "aa7c7f9492f4045d543f2363a98e5cd2a11e1fe0",
+    "ordered_parents": [
+      "f0ea4d3bd11fa3cf8fe676d9a0373327ebfeb458"
+    ],
+    "branch_ref": "2cba21af9ea660143a6ffa2404bef046ad19eb5a"
+  },
+  "pull_request_340": {
+    "number": 340,
+    "html_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/340",
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "updated_at": "2026-12-05T17:25:19Z",
+    "merge_commit_sha": "e68fe67e0be09046ed469d5c6424e60e6b4bb0e9",
+    "head_sha": "2cba21af9ea660143a6ffa2404bef046ad19eb5a",
+    "base_sha": "0fd508bff44abfcbf1056b5bb717192c32768ece"
+  },
+  "frozen_pull_request_333": {
+    "number": 333,
+    "html_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/333",
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "updated_at": "2026-12-05T17:25:15Z",
+    "head_sha": "99658af477e2e17206f9fa044edaa20f4aa21a3b",
+    "base_sha": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+    "prior_product_qualification_unchanged_by_this_failure": true
+  },
+  "main_ref": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+  "synthetic_merge_subject": {
+    "commit": "e68fe67e0be09046ed469d5c6424e60e6b4bb0e9",
+    "tree": "aa7c7f9492f4045d543f2363a98e5cd2a11e1fe0",
+    "ordered_parents": [
+      "0fd508bff44abfcbf1056b5bb717192c32768ece",
+      "2cba21af9ea660143a6ffa2404bef046ad19eb5a"
+    ]
+  },
+  "actual_runner_checkout": {
+    "commit": "e68fe67e0be09046ed469d5c6424e60e6b4bb0e9",
+    "evidence": [
+      {
+        "log_line": 137,
+        "literal": "2026-12-05T17:21:04.0232656Z [command]/usr/bin/git checkout --progress --force e68fe67e0be09046ed469d5c6424e60e6b4bb0e9"
+      },
+      {
+        "log_line": 198,
+        "literal": "2026-12-05T17:21:05.4872308Z HEAD is now at e68fe67e Merge 2cba21af9ea660143a6ffa2404bef046ad19eb5a into 0fd508bff44abfcbf1056b5bb717192c32768ece"
+      },
+      {
+        "log_line": 200,
+        "literal": "2026-12-05T17:21:05.4964870Z [command]/usr/bin/git log -1 --format=%H"
+      },
+      {
+        "log_line": 201,
+        "literal": "2026-12-05T17:21:05.4986376Z e68fe67e0be09046ed469d5c6424e60e6b4bb0e9"
+      },
+      {
+        "log_line": 229,
+        "literal": "2026-12-05T17:21:19.7582835Z {\"authority\":\"NONE\",\"current_profile\":\"FIXED_GENUINE_C5_SHARED_IMAGE_R5_HOSTED_UBUNTU24_SINGLE_COPY_20261105_V1\",\"deadline_exceeded\":false,\"descriptor_restoration\":true,\"disposable_source_root\":\"/tmp/implementaudit-c5-hosted-inputs-unh8dn_0\",\"expected_commit\":\"e68fe67e0be09046ed469d5c6424e60e6b4bb0e9\",\"host_inputs\":{\"absent\":{\"/bin/python._pth\":{\"aliases\":{\"/bin\":{\"identity\":[\"64512\",\"12\",41471,1,7,1713791283000000000,1795946662065525866],\"link\":\"usr/bin\"}},\"ancestors\":{\"/\":[\"64512\",\"2\",16877,0,0],\"/usr\":[\"64512\",\"1701\",16877,0,0],\"/usr/bin\":[\"64512\",\"1702\",16877,0,0]},\"kind\":\"MISSING\",\"missing\":[\"python._pth\"],\"nearest\":\"/usr/bin\"},\"/bin/python3.12._pth\":{\"aliases\":{\"/bin\":{\"identity\":[\"64512\",\"12\",41471,1,7,1713791283000000000,1795946662065525866],\"link\":\"usr/bin\"}},\"ancestors\":{\"/\":[\"64512\",\"2\",16877,0,0],\"/usr\":[\"64512\",\"1701\",16877,0,0],\"/usr/bin\":[\"64512\",\"1702\",16877,0,0]},\"kind\":\"MISSING\",\"missing\":[\"python3.12._pth\"],\"nearest\":\"/usr/bin\"},\"/bin/python3._pth\":{\"aliases\":{\"/bin\":{\"identity\":[\"64512\",\"12\",41471,1,7,1713791283000000000,1795946662065525866],\"link\":\"usr/bin\"}},\"ancestors\":{\"/\":[\"64512\",\"2\",16877,0,0],\"/usr\":[\"64512\",\"1701\",16877,0,0],\"/usr/bin\":[\"64512\",\"1702\",16877,0,0]},\"kind\":\"MISSING\",\"missing\":[\"python3._pth\"],\"nearest\":\"/usr/bin\"},\"/bin/pyvenv.cfg\":{\"aliases\":{\"/bin\":{\"identity\":[\"64512\",\"12\",41471,1,7,1713791283000000000,1795946662065525866],\"link\":\"usr/bin\"}},\"ancestors\":{\"/\":[\"64512\",\"2\",16877,0,0],\"/usr\":[\"64512\",\"1701\",16877,0,0],\"/usr/bin\":[\"64512\",\"1702\",16877,0,0]},\"kind\":\"MISSING\",\"missing\":[\"pyvenv.cfg\"],\"nearest\":\"/usr/bin\"},\"/etc/ld.so.preload\":{\"aliases\":{\"/etc\":{\"identity\":[\"64512\",\"42\",16877,137,12288,1796491154415094418,1796491154415094418],\"link\":null}},\"ancestors\":{\"/\":[\"64512\",\"2\",16877,0,0],\"/etc\":[\"64512\",\"42\",16877,0,0]},\"kind\":\"MISSING\",\"missing\":[\"ld.so.preload\"],\"nearest\":\"/etc\"},\"/pyvenv.cfg\":{\"aliases\":{},\"ancestors\":{\"/\":[\"64512\",\"2\",16877,0,0]},\"kind\":\"MISSING\",\"missing\":[\"pyvenv.cfg\"],\"nearest\":\"/\"},\"/usr/bin/python._pth\":{\"aliases\":{\"/usr\":{\"identity\":[\"64512\",\"1701\",16877,13,4096,1795987197256432996,1795987197256432996],\"link\":null},\"/usr/bin\":{\"identity\":[\"64512\",\"1702\",16877,2,69632,1796491265983799594,1796491265983799594],\"link\":null}},\"ancestors\":{\"/\":[\"64512\",\"2\",16877,0,0],\"/usr\":[\"64512\",\"1701\",16877,0,0],\"/usr/bin\":[\"64512\",\"1702\",16877,0,0]},\"kind\":\"MISSING\",\"missing\":[\"python._pth\"],\"nearest\":\"/usr/bin\"},\"/usr/bin/python3.12._pth\":{\"aliases\":{\"/usr\":{\"identity\":[\"64512\",\"1701\",16877,13,4096,1795987197256432996,1795987197256432996],\"link\":null},\"/usr/bin\":{\"identity\":[\"64512\",\"1702\",16877,2,69632,1796491265983799594,1796491265983799594],\"link\":null}},\"ancestors\":{\"/\":[\"64512\",\"2\",16877,0,0],\"/usr\":[\"64512\",\"1701\",16877,0,0],\"/usr/bin\":[\"64512\",\"1702\",16877,0,0]},\"kind\":\"MISSING\",\"missing\":[\"python3.12._pth\"],\"nearest\":\"/usr/bin\"},\"/usr/bin/python3._pth\":{\"aliases\":{\"/usr\":{\"identity\":[\"64512\",\"1701\",16877,13,4096,1795987197256432996,1795987197256432996],\"link\":null},\"/usr/bin\":{\"identity\":[\"64512\",\"1702\",16877,2,69632,1796491265983799594,1796491265983799594],\"link\":null}},\"ancestors\":{\"/\":[\"64512\",\"2\",16877,0,0],\"/usr\":[\"64512\",\"1701\",16877,0,0],\"/usr/bin\":[\"64512\",\"1702\",16877,0,0]},\"kind\":\"MISSING\",\"missing\":[\"python3._pth\"],\"nearest\":\"/usr/bin\"},\"/usr/bin/pyvenv.cfg\":{\"aliases\":{\"/usr\":{\"identity\":[\"64512\",\"1701\",16877,13,4096,1795987197256432996,1795987197256432996],\"link\":null},\"/usr/bin\":{\"identity\":[\"64512\",\"1702\",16877,2,69632,1796491265983799594,1796491265983799594],\"link\":null}},\"ancestors\":{\"/\":[\"64512\",\"2\",16877,0,0],\"/usr\":[\"64512\",\"1701\",16877,0,0],\"/usr/bin\":[\"64512\",\"1702\",16877,0,0]},\"kind\":\"MISSING\",\"missing\":[\"pyvenv.cfg\"],\"nearest\":\"/usr/bin\"},\"/usr/lib/implementaudit-c5-r5-hosted-python312-05-v1/bin/python._pth\":{\"aliases\":{\"/usr\":{\"identity\":[\"64512\",\"1701\",16877,13,4096,1795987197256432996,1795987197256432996],\"link\":null},\"/usr/lib\":{\"identity\":[\"64512\",\"4241\",16877,109,4096,1795988178303913256,1795988178303913256],\"link\":null}},\"ancestors\":{\"/\":[\"64512\",\"2\",16877,0,0],\"/usr\":[\"64512\",\"1701\",16877,0,0],\"/usr/lib\":[\"64512\",\"4241\",16877,0,0]},\"kind\":\"MISSING\",\"missing\":[\"implementaudit-c5-r5-hosted-python312-05-v1\",\"bin\",\"python._pth\"],\"nearest\":\"/usr/lib\"},\"/usr/lib/implementaudit-c5-r5-hosted-python312-05-v1/bin/python3.12._pth\":{\"aliases\":{\"/usr\":{\"identity\":[\"64512\",\"1701\",16877,13,4096,1795987197256432996,1795987197256432996],\"link\":null},\"/usr/lib\":{\"identity\":[\"64512\",\"4241\",16877,109,4096,1795988178303913256,1795988178303913256],\"link\":null}},\"ancestors\":{\"/\":[\"64512\",\"2\",16877,0,0],\"/usr\":[\"64512\",\"1701\",16877,0,0],\"/usr/lib\":[\"64512\",\"4241\",16877,0,0]},\"kind\":\"MISSING\",\"missing\":[\"implementaudit-c5-r5-hosted-python312-05-v1\",\"bin\",\"python3.12._pth\"],\"nearest\":\"/usr/lib\"},\"/usr/lib/implementaudit-c5-r5-hosted-python312-05-v1/bin/python3._pth\":{\"aliases\":{\"/usr\":{\"identity\":[\"64512\",\"1701\",16877,13,4096,1795987197256432996,1795987197256432996],\"link\":null},\"/usr/lib\":{\"identity\":[\"64512\",\"4241\",16877,109,4096,1795988178303913256,1795988178303913256],\"link\":null}},\"ancestors\":{\"/\":[\"64512\",\"2\",16877,0,0],\"/usr\":[\"64512\",\"1701\",16877,0,0],\"/usr/lib\":[\"64512\",\"4241\",16877,0,0]},\"kind\":\"MISSING\",\"missing\":[\"implementaudit-c5-r5-hosted-python312-05-v1\",\"bin\",\"python3._pth\"],\"nearest\":\"/usr/lib\"},\"/usr/lib/implementaudit-c5-r5-hosted-python312-05-v1/bin/pyvenv.cfg\":{\"aliases\":{\"/usr\":{\"identity\":[\"64512\",\"1701\",16877,13,4096,1795987197256432996,1795987197256432996],\"link\":null},\"/usr/lib\":{\"identity\":[\"64512\",\"4241\",16877,109,4096,1795988178303913256,1795988178303913256],\"link\":null}},\"ancestors\":{\"/\":[\"64512\",\"2\",16877,0,0],\"/usr\":[\"64512\",\"1701\",16877,0,0],\"/usr/lib\":[\"64512\",\"4241\",16877,0,0]},\"kind\":\"MISSING\",\"missing\":[\"implementaudit-c5-r5-hosted-python312-05-v1\",\"bin\",\"pyvenv.cfg\"],\"nearest\":\"/usr/lib\"},\"/usr/lib/python312.zip\":{\"aliases\":{\"/usr\":{\"identity\":[\"64512\",\"1701\",16877,13,4096,1795987197256432996,1795987197256432996],\"link\":null},\"/usr/lib\":{\"identity\":[\"64512\",\"4241\",16877,109,4096,1795988178303913256,1795988178303913256],\"link\":null}},\"ancestors\":{\"/\":[\"64512\",\"2\",16877,0,0],\"/usr\":[\"64512\",\"1701\",16877,0,0],\"/usr/lib\":[\"64512\",\"4241\",16877,0,0]},\"kind\":\"MISSING\",\"missing\":[\"python312.zip\"],\"nearest\":\"/usr/lib\"},\"/usr/pyvenv.cfg\":{\"aliases\":{\"/usr\":{\"identity\":[\"64512\",\"1701\",16877,13,4096,1795987197256432996,1795987197256432996],\"link\":null}},\"ancestors\":{\"/\":[\"64512\",\"2\",16877,0,0],\"/usr\":[\"64512\",\"1701\",16877,0,0]},\"kind\":\"MISSING\",\"missing\":[\"pyvenv.cfg\"],\"nearest\":\"/usr\"}},\"identity\":{\"egid\":0,\"euid\":0,\"gid\":0,\"uid\":0},\"native_admission\":false,\"nss\":{\"observation\":{\"files\":{\"/etc/nsswitch.conf\":{\"aliases\":{\"/etc\":{\"identity\":[\"64512\",\"42\",16877,137,12288,1796491154415094418,1796491154415094418],\"link\":null},\"/etc/nsswitch.conf\":{\"identity\":[\"64512\",\"418\",33188,1,526,1795946430327943578,1795946974463310827],\"link\":null}},\"ancestors\":{\"/\":[\"64512\",\"2\",16877,0,0],\"/etc\":[\"64512\",\"42\",16877,0,0]},\"bytes\":526,\"gid\":0,\"identity\":[\"64512\",\"418\",33188,1,526,1795946430327943578,1795946974463310827],\"kind\":\"FILE\",\"link\":null,\"mode\":420,\"resolved\":\"/etc/nsswitch.conf\",\"sha256\":\"b953df1d0016f515fc052ca6bb0ccd092b8d13c8789c51c4eaef2b0461574e57\",\"uid\":0},\"/etc/passwd\":{\"aliases\":{\"/etc\":{\"identity\":[\"64512\",\"42\",16877,137,12288,1796491154415094418,1796491154415094418],\"link\":null},\"/etc/passwd\":{\"identity\":[\"64512\",\"87466\",33188,1,2122,1795993841670117494,1795993841671533303],\"link\":null}},\"ancestors\":{\"/\":[\"64512\",\"2\",16877,0,0],\"/etc\":[\"64512\",\"42\",16877,0,0]},\"bytes\":2122,\"gid\":0,\"identity\":[\"64512\",\"87466\",33188,1,2122,1795993841670117494,1795993841671533303],\"kind\":\"FILE\",\"link\":null,\"mode\":420,\"resolved\":\"/etc/passwd\",\"sha256\":\"86951686373f0dfee9ac38c739c52d30c863d70ac5b31145aa24f066149dbbce\",\"uid\":0}},\"nscd\":{\"/etc/nscd.conf\":{\"aliases\":{\"/etc\":{\"identity\":[\"64512\",\"42\",16877,137,12288,1796491154415094418,1796491154415094418],\"link\":null}},\"ancestors\":{\"/\":[\"64512\",\"2\",16877,0,0],\"/etc\":[\"64512\",\"42\",16877,0,0]},\"kind\":\"MISSING\",\"missing\":[\"nscd.conf\"],\"nearest\":\"/etc\"},\"/run/nscd/passwd\":{\"aliases\":{\"/run\":{\"identity\":[\"28\",\"1\",16877,35,1040,1796491266202800908,1796491266202800908],\"link\":null}},\"ancestors\":{\"/\":[\"64512\",\"2\",16877,0,0],\"/run\":[\"28\",\"1\",16877,0,0]},\"kind\":\"MISSING\",\"missing\":[\"nscd\",\"passwd\"],\"nearest\":\"/run\"},\"/run/nscd/socket\":{\"aliases\":{\"/run\":{\"identity\":[\"28\",\"1\",16877,35,1040,1796491266202800908,1796491266202800908],\"link\":null}},\"ancestors\":{\"/\":[\"64512\",\"2\",16877,0,0],\"/run\":[\"28\",\"1\",16877,0,0]},\"kind\":\"MISSING\",\"missing\":[\"nscd\",\"socket\"],\"nearest\":\"/run\"},\"/var/db/nscd/passwd\":{\"aliases\":{\"/var\":{\"identity\":[\"64512\",\"81207\",16877,14,4096,1795988763302611319,1795988763302611319],\"link\":null}},\"ancestors\":{\"/\":[\"64512\",\"2\",16877,0,0],\"/var\":[\"64512\",\"81207\",16877,0,0]},\"kind\":\"MISSING\",\"missing\":[\"db\",\"nscd\",\"passwd\"],\"nearest\":\"/var\"},\"/var/run/nscd/socket\":{\"aliases\":{\"/var\":{\"identity\":[\"64512\",\"81207\",16877,14,4096,1795988763302611319,1795988763302611319],\"link\":null},\"/var/run\":{\"identity\":[\"64512\",\"84694\",41471,1,4,1795946410120892803,1795946671292549051],\"link\":\"/run\"}},\"ancestors\":{\"/\":[\"64512\",\"2\",16877,0,0],\"/run\":[\"28\",\"1\",16877,0,0]},\"kind\":\"MISSING\",\"missing\":[\"nscd\",\"socket\"],\"nearest\":\"/run\"}}},\"result\":{\"identity\":{\"egid\":0,\"euid\":0,\"gid\":0,\"uid\":0},\"match\":false,\"reason\":\"C5 provider actual passwd NSS is not files-only\"}},\"object_bytes\":13342062,\"object_count\":14,\"overall_admission\":\"UNQUALIFIED\",\"pins\":[{\"expected\":{\"bytes\":38836,\"link\":null,\"mode\":420,\"resolved\":\"/etc/ld.so.cache\",\"sha256\":\"b6068d0301c8b1c9b1cde616fe33aff858dd3fe4bd72ebf0d196a4b7be9312d3\"},\"match\":true,\"observed\":{\"aliases\":{\"/etc\":{\"identity\":[\"64512\",\"42\",16877,137,12288,1796491154415094418,1796491154415094418],\"link\":null},\"/etc/ld.so.cache\":{\"identity\":[\"64512\",\"2955\",33188,1,38836,1795993841894531157,1795993841896531138],\"link\":null}},\"ancestors\":{\"/\":[\"64512\",\"2\",16877,0,0],\"/etc\":[\"64512\",\"42\",16877,0,0]},\"bytes\":38836,\"gid\":0,\"identity\":[\"64512\",\"2955\",33188,1,38836,1795993841894531157,1795993841896531138],\"kind\":\"FILE\",\"link\":null,\"mode\":420,\"resolved\":\"/etc/ld.so.cache\",\"sha256\":\"b6068d0301c8b1c9b1cde616fe33aff858dd3fe4bd72ebf0d196a4b7be9312d3\",\"uid\":0},\"path\":\"/etc/ld.so.cache\"},{\"expected\":{\"bytes\":2129424,\"link\":null,\"mode\":493,\"resolved\":\"/usr/lib/x86_64-linux-gnu/libc.so.6\",\"sha256\":\"755a371e86cc9f564ab54f66140747700fb0a103f698f659f2060f707897e09a\"},\"match\":true,\"observed\":{\"aliases\":{\"/lib\":{\"identity\":[\"64512\",\"1683\",41471,1,7,1713791283000000000,1795946662231526283],\"link\":\"usr/lib\"},\"/lib/x86_64-linux-gnu\":{\"identity\":[\"64512\",\"5077\",16877,60,49152,1795993841832531754,1795993841832531754],\"link\":null},\"/lib/x86_64-linux-gnu/libc.so.6\":{\"identity\":[\"64512\",\"6455\",33261,1,2129424,1793899106000000000,1795946662756527602],\"link\":null}},\"ancestors\":{\"/\":[\"64512\",\"2\",16877,0,0],\"/usr\":[\"64512\",\"1701\",16877,0,0],\"/usr/lib\":[\"64512\",\"4241\",16877,0,0],\"/usr/lib/x86_64-linux-gnu\":[\"64512\",\"5077\",16877,0,0]},\"bytes\":2129424,\"gid\":0,\"identity\":[\"64512\",\"6455\",33261,1,2129424,1793899106000000000,1795946662756527602],\"kind\":\"FILE\",\"link\":null,\"mode\":493,\"resolved\":\"/usr/lib/x86_64-linux-gnu/libc.so.6\",\"sha256\":\"755a371e86cc9f564ab54f66140747700fb0a103f698f659f2060f707897e09a\",\"uid\":0},\"path\":\"/lib/x86_64-linux-gnu/libc.so.6\"},{\"expected\":{\"bytes\":236616,\"link\":\"../lib/x86_64-linux-gnu/ld-linux-x86-64.so.2\",\"mode\":493,\"resolved\":\"/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2\",\"sha256\":\"5fc0940888e9d2e1a00e66d6b1a559c36364ee867683652e1074fa576952cc3f\"},\"match\":true,\"observed\":{\"aliases\":{\"/lib64\":{\"identity\":[\"64512\",\"1685\",41471,1,9,1713791283000000000,1795946662232526285],\"link\":\"usr/lib64\"},\"/lib64/ld-linux-x86-64.so.2\":{\"identity\":[\"64512\",\"22788\",41471,1,44,1793899106000000000,1795946664424531793],\"link\":\"../lib/x86_64-linux-gnu/ld-linux-x86-64.so.2\"}},\"ancestors\":{\"/\":[\"64512\",\"2\",16877,0,0],\"/usr\":[\"64512\",\"1701\",16877,0,0],\"/usr/lib\":[\"64512\",\"4241\",16877,0,0],\"/usr/lib/x86_64-linux-gnu\":[\"64512\",\"5077\",16877,0,0]},\"bytes\":236616,\"gid\":0,\"identity\":[\"64512\",\"6452\",33261,1,236616,1793899106000000000,1795946662754527597],\"kind\":\"FILE\",\"link\":\"../lib/x86_64-linux-gnu/ld-linux-x86-64.so.2\",\"mode\":493,\"resolved\":\"/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2\",\"sha256\":\"5fc0940888e9d2e1a00e66d6b1a559c36364ee867683652e1074fa576952cc3f\",\"uid\":0},\"path\":\"/lib64/ld-linux-x86-64.so.2\"},{\"expected\":{\"bytes\":8020928,\"link\":null,\"mode\":493,\"resolved\":\"/usr/bin/python3.12\",\"sha256\":\"e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f\"},\"match\":true,\"observed\":{\"aliases\":{\"/usr\":{\"identity\":[\"64512\",\"1701\",16877,13,4096,1795987197256432996,1795987197256432996],\"link\":null},\"/usr/bin\":{\"identity\":[\"64512\",\"1702\",16877,2,69632,1796491265983799594,1796491265983799594],\"link\":null},\"/usr/bin/python3.12\":{\"identity\":[\"64512\",\"2110\",33261,1,8020928,1788171506000000000,1795946662293526439],\"link\":null}},\"ancestors\":{\"/\":[\"64512\",\"2\",16877,0,0],\"/usr\":[\"64512\",\"1701\",16877,0,0],\"/usr/bin\":[\"64512\",\"1702\",16877,0,0]},\"bytes\":8020928,\"gid\":0,\"identity\":[\"64512\",\"2110\",33261,1,8020928,1788171506000000000,1795946662293526439],\"kind\":\"FILE\",\"link\":null,\"mode\":493,\"resolved\":\"/usr/bin/python3.12\",\"sha256\":\"e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f\",\"uid\":0},\"path\":\"/usr/bin/python3.12\"},{\"expected\":{\"bytes\":49505,\"link\":\"_sysconfigdata__x86_64-linux-gnu.py\",\"mode\":420,\"resolved\":\"/usr/lib/python3.12/_sysconfigdata__x86_64-linux-gnu.py\",\"sha256\":\"ee5bb5493fa4575f7788e1b0e8a067b9c463f9705dcb36f5eb571d1c0812ea82\"},\"match\":true,\"observed\":{\"aliases\":{\"/usr\":{\"identity\":[\"64512\",\"1701\",16877,13,4096,1795987197256432996,1795987197256432996],\"link\":null},\"/usr/lib\":{\"identity\":[\"64512\",\"4241\",16877,109,4096,1795988178303913256,1795988178303913256],\"link\":null},\"/usr/lib/python3.12\":{\"identity\":[\"64512\",\"7813\",16877,34,4096,1795988517704618658,1795988517704618658],\"link\":null},\"/usr/lib/python3.12/_sysconfigdata__linux_x86_64-linux-gnu.py\":{\"identity\":[\"64512\",\"9098\",41471,1,35,1788171506000000000,1795946663094528451],\"link\":\"_sysconfigdata__x86_64-linux-gnu.py\"}},\"ancestors\":{\"/\":[\"64512\",\"2\",16877,0,0],\"/usr\":[\"64512\",\"1701\",16877,0,0],\"/usr/lib\":[\"64512\",\"4241\",16877,0,0],\"/usr/lib/python3.12\":[\"64512\",\"7813\",16877,0,0]},\"bytes\":49505,\"gid\":0,\"identity\":[\"64512\",\"8283\",33188,1,49505,1788171506000000000,1795946663035528303],\"kind\":\"FILE\",\"link\":\"_sysconfigdata__x86_64-linux-gnu.py\",\"mode\":420,\"resolved\":\"/usr/lib/python3.12/_sysconfigdata__x86_64-linux-gnu.py\",\"sha256\":\"ee5bb5493fa4575f7788e1b0e8a067b9c463f9705dcb36f5eb571d1c0812ea82\",\"uid\":0},\"path\":\"/usr/lib/python3.12/_sysconfigdata__linux_x86_64-linux-gnu.py\"},{\"expected\":{\"bytes\":17623,\"link\":null,\"mode\":420,\"resolved\":\"/usr/lib/python3.12/posixpath.py\",\"sha256\":\"c443d7b8afad1717e7060ce49b3e04423058de56cd4246ee6bcc1ac962eb5c2b\"},\"match\":true,\"observed\":{\"aliases\":{\"/usr\":{\"identity\":[\"64512\",\"1701\",16877,13,4096,1795987197256432996,1795987197256432996],\"link\":null},\"/usr/lib\":{\"identity\":[\"64512\",\"4241\",16877,109,4096,1795988178303913256,1795988178303913256],\"link\":null},\"/usr/lib/python3.12\":{\"identity\":[\"64512\",\"7813\",16877,34,4096,1795988517704618658,1795988517704618658],\"link\":null},\"/usr/lib/python3.12/posixpath.py\":{\"identity\":[\"64512\",\"8324\",33188,1,17623,1788171506000000000,1795946663038528311],\"link\":null}},\"ancestors\":{\"/\":[\"64512\",\"2\",16877,0,0],\"/usr\":[\"64512\",\"1701\",16877,0,0],\"/usr/lib\":[\"64512\",\"4241\",16877,0,0],\"/usr/lib/python3.12\":[\"64512\",\"7813\",16877,0,0]},\"bytes\":17623,\"gid\":0,\"identity\":[\"64512\",\"8324\",33188,1,17623,1788171506000000000,1795946663038528311],\"kind\":\"FILE\",\"link\":null,\"mode\":420,\"resolved\":\"/usr/lib/python3.12/posixpath.py\",\"sha256\":\"c443d7b8afad1717e7060ce49b3e04423058de56cd4246ee6bcc1ac962eb5c2b\",\"uid\":0},\"path\":\"/usr/lib/python3.12/posixpath.py\"},{\"expected\":{\"bytes\":23903,\"link\":null,\"mode\":420,\"resolved\":\"/usr/lib/python3.12/site.py\",\"sha256\":\"619436355cbe91c3b29681ab486ee63f5f2e0a7d6274dfae747bdb94e60bca55\"},\"match\":true,\"observed\":{\"aliases\":{\"/usr\":{\"identity\":[\"64512\",\"1701\",16877,13,4096,1795987197256432996,1795987197256432996],\"link\":null},\"/usr/lib\":{\"identity\":[\"64512\",\"4241\",16877,109,4096,1795988178303913256,1795988178303913256],\"link\":null},\"/usr/lib/python3.12\":{\"identity\":[\"64512\",\"7813\",16877,34,4096,1795988517704618658,1795988517704618658],\"link\":null},\"/usr/lib/python3.12/site.py\":{\"identity\":[\"64512\",\"8332\",33188,1,23903,1788171506000000000,1795946663039528313],\"link\":null}},\"ancestors\":{\"/\":[\"64512\",\"2\",16877,0,0],\"/usr\":[\"64512\",\"1701\",16877,0,0],\"/usr/lib\":[\"64512\",\"4241\",16877,0,0],\"/usr/lib/python3.12\":[\"64512\",\"7813\",16877,0,0]},\"bytes\":23903,\"gid\":0,\"identity\":[\"64512\",\"8332\",33188,1,23903,1788171506000000000,1795946663039528313],\"kind\":\"FILE\",\"link\":null,\"mode\":420,\"resolved\":\"/usr/lib/python3.12/site.py\",\"sha256\":\"619436355cbe91c3b29681ab486ee63f5f2e0a7d6274dfae747bdb94e60bca55\",\"uid\":0},\"path\":\"/usr/lib/python3.12/site.py\"},{\"expected\":{\"bytes\":155,\"link\":\"/etc/python3.12/sitecustomize.py\",\"mode\":420,\"resolved\":\"/etc/python3.12/sitecustomize.py\",\"sha256\":\"43d81125d92376b1a69d53a71126a041cc9a18d8080e92dea0a2ae23be138b1e\"},\"match\":true,\"observed\":{\"aliases\":{\"/usr\":{\"identity\":[\"64512\",\"1701\",16877,13,4096,1795987197256432996,1795987197256432996],\"link\":null},\"/usr/lib\":{\"identity\":[\"64512\",\"4241\",16877,109,4096,1795988178303913256,1795988178303913256],\"link\":null},\"/usr/lib/python3.12\":{\"identity\":[\"64512\",\"7813\",16877,34,4096,1795988517704618658,1795988517704618658],\"link\":null},\"/usr/lib/python3.12/sitecustomize.py\":{\"identity\":[\"64512\",\"8357\",41471,1,32,1788171506000000000,1795946663041528318],\"link\":\"/etc/python3.12/sitecustomize.py\"}},\"ancestors\":{\"/\":[\"64512\",\"2\",16877,0,0],\"/etc\":[\"64512\",\"42\",16877,0,0],\"/etc/python3.12\":[\"64512\",\"658\",16877,0,0]},\"bytes\":155,\"gid\":0,\"identity\":[\"64512\",\"659\",33188,1,155,1712727227000000000,1795946662164526115],\"kind\":\"FILE\",\"link\":\"/etc/python3.12/sitecustomize.py\",\"mode\":420,\"resolved\":\"/etc/python3.12/sitecustomize.py\",\"sha256\":\"43d81125d92376b1a69d53a71126a041cc9a18d8080e92dea0a2ae23be138b1e\",\"uid\":0},\"path\":\"/usr/lib/python3.12/sitecustomize.py\"},{\"expected\":{\"bytes\":32768,\"link\":null,\"mode\":420,\"resolved\":\"/usr/lib/python3.12/sysconfig.py\",\"sha256\":\"e21755a918f488db1bd21d23120ee36ad09382c553b79735a121ee1fbdbcc08d\"},\"match\":true,\"observed\":{\"aliases\":{\"/usr\":{\"identity\":[\"64512\",\"1701\",16877,13,4096,1795987197256432996,1795987197256432996],\"link\":null},\"/usr/lib\":{\"identity\":[\"64512\",\"4241\",16877,109,4096,1795988178303913256,1795988178303913256],\"link\":null},\"/usr/lib/python3.12\":{\"identity\":[\"64512\",\"7813\",16877,34,4096,1795988517704618658,1795988517704618658],\"link\":null},\"/usr/lib/python3.12/sysconfig.py\":{\"identity\":[\"64512\",\"8343\",33188,1,32768,1788171506000000000,1795946663039528313],\"link\":null}},\"ancestors\":{\"/\":[\"64512\",\"2\",16877,0,0],\"/usr\":[\"64512\",\"1701\",16877,0,0],\"/usr/lib\":[\"64512\",\"4241\",16877,0,0],\"/usr/lib/python3.12\":[\"64512\",\"7813\",16877,0,0]},\"bytes\":32768,\"gid\":0,\"identity\":[\"64512\",\"8343\",33188,1,32768,1788171506000000000,1795946663039528313],\"kind\":\"FILE\",\"link\":null,\"mode\":420,\"resolved\":\"/usr/lib/python3.12/sysconfig.py\",\"sha256\":\"e21755a918f488db1bd21d23120ee36ad09382c553b79735a121ee1fbdbcc08d\",\"uid\":0},\"path\":\"/usr/lib/python3.12/sysconfig.py\"},{\"expected\":{\"bytes\":183024,\"link\":null,\"mode\":420,\"resolved\":\"/usr/lib/x86_64-linux-gnu/libgcc_s.so.1\",\"sha256\":\"d93224d2b0dab4247598be683adca02f5cf00586f99c187579cd7e92058fb7cb\"},\"match\":true,\"observed\":{\"aliases\":{\"/lib\":{\"identity\":[\"64512\",\"1683\",41471,1,7,1713791283000000000,1795946662231526283],\"link\":\"usr/lib\"},\"/lib/x86_64-linux-gnu\":{\"identity\":[\"64512\",\"5077\",16877,60,49152,1795993841832531754,1795993841832531754],\"link\":null},\"/lib/x86_64-linux-gnu/libgcc_s.so.1\":{\"identity\":[\"64512\",\"6450\",33188,1,183024,1766093810000000000,1795946662753527595],\"link\":null}},\"ancestors\":{\"/\":[\"64512\",\"2\",16877,0,0],\"/usr\":[\"64512\",\"1701\",16877,0,0],\"/usr/lib\":[\"64512\",\"4241\",16877,0,0],\"/usr/lib/x86_64-linux-gnu\":[\"64512\",\"5077\",16877,0,0]},\"bytes\":183024,\"gid\":0,\"identity\":[\"64512\",\"6450\",33188,1,183024,1766093810000000000,1795946662753527595],\"kind\":\"FILE\",\"link\":null,\"mode\":420,\"resolved\":\"/usr/lib/x86_64-linux-gnu/libgcc_s.so.1\",\"sha256\":\"d93224d2b0dab4247598be683adca02f5cf00586f99c187579cd7e92058fb7cb\",\"uid\":0},\"path\":\"/lib/x86_64-linux-gnu/libgcc_s.so.1\"},{\"expected\":{\"bytes\":14408,\"link\":null,\"mode\":420,\"resolved\":\"/usr/lib/x86_64-linux-gnu/libpthread.so.0\",\"sha256\":\"cd34f895c9d2aa669d5d2654bed6b71210fc9003c3a1e96bb5311a40feb86039\"},\"match\":true,\"observed\":{\"aliases\":{\"/lib\":{\"identity\":[\"64512\",\"1683\",41471,1,7,1713791283000000000,1795946662231526283],\"link\":\"usr/lib\"},\"/lib/x86_64-linux-gnu\":{\"identity\":[\"64512\",\"5077\",16877,60,49152,1795993841832531754,1795993841832531754],\"link\":null},\"/lib/x86_64-linux-gnu/libpthread.so.0\":{\"identity\":[\"64512\",\"6467\",33188,1,14408,1793899106000000000,1795946662759527610],\"link\":null}},\"ancestors\":{\"/\":[\"64512\",\"2\",16877,0,0],\"/usr\":[\"64512\",\"1701\",16877,0,0],\"/usr/lib\":[\"64512\",\"4241\",16877,0,0],\"/usr/lib/x86_64-linux-gnu\":[\"64512\",\"5077\",16877,0,0]},\"bytes\":14408,\"gid\":0,\"identity\":[\"64512\",\"6467\",33188,1,14408,1793899106000000000,1795946662759527610],\"kind\":\"FILE\",\"link\":null,\"mode\":420,\"resolved\":\"/usr/lib/x86_64-linux-gnu/libpthread.so.0\",\"sha256\":\"cd34f895c9d2aa669d5d2654bed6b71210fc9003c3a1e96bb5311a40feb86039\",\"uid\":0},\"path\":\"/lib/x86_64-linux-gnu/libpthread.so.0\"},{\"expected\":{\"bytes\":2592224,\"link\":\"libstdc++.so.6.0.33\",\"mode\":420,\"resolved\":\"/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33\",\"sha256\":\"1fd75fe70354a416d75aef22bcae68c47bd25d20e2d0568c30b1a9838cf62f11\"},\"match\":true,\"observed\":{\"aliases\":{\"/lib\":{\"identity\":[\"64512\",\"1683\",41471,1,7,1713791283000000000,1795946662231526283],\"link\":\"usr/lib\"},\"/lib/x86_64-linux-gnu\":{\"identity\":[\"64512\",\"5077\",16877,60,49152,1795993841832531754,1795993841832531754],\"link\":null},\"/lib/x86_64-linux-gnu/libstdc++.so.6\":{\"identity\":[\"64512\",\"6451\",41471,1,19,1766093810000000000,1795946662753527595],\"link\":\"libstdc++.so.6.0.33\"}},\"ancestors\":{\"/\":[\"64512\",\"2\",16877,0,0],\"/usr\":[\"64512\",\"1701\",16877,0,0],\"/usr/lib\":[\"64512\",\"4241\",16877,0,0],\"/usr/lib/x86_64-linux-gnu\":[\"64512\",\"5077\",16877,0,0]},\"bytes\":2592224,\"gid\":0,\"identity\":[\"64512\",\"6449\",33188,1,2592224,1766093810000000000,1795946662753527595],\"kind\":\"FILE\",\"link\":\"libstdc++.so.6.0.33\",\"mode\":420,\"resolved\":\"/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33\",\"sha256\":\"1fd75fe70354a416d75aef22bcae68c47bd25d20e2d0568c30b1a9838cf62f11\",\"uid\":0},\"path\":\"/lib/x86_64-linux-gnu/libstdc++.so.6\"}],\"profile\":\"R5_HOSTED_UBUNTU24_SINGLE_COPY_PYTHON312_DATA_ONLY_20261105_V1\",\"provider_acquired\":false,\"provider_imports\":0,\"selected_bookends_equal\":true,\"system_aliases\":[{\"expected\":{\"mode\":493,\"resolved\":\"/usr/bin/python3.12\",\"sha256\":\"e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f\"},\"match\":true,\"observed\":{\"aliases\":{\"/usr\":{\"identity\":[\"64512\",\"1701\",16877,13,4096,1795987197256432996,1795987197256432996],\"link\":null},\"/usr/bin\":{\"identity\":[\"64512\",\"1702\",16877,2,69632,1796491265983799594,1796491265983799594],\"link\":null},\"/usr/bin/python\":{\"identity\":[\"64512\",\"7620\",41471,1,7,1686651443000000000,1795986978084860127],\"link\":\"python3\"}},\"ancestors\":{\"/\":[\"64512\",\"2\",16877,0,0],\"/usr\":[\"64512\",\"1701\",16877,0,0],\"/usr/bin\":[\"64512\",\"1702\",16877,0,0]},\"bytes\":8020928,\"gid\":0,\"identity\":[\"64512\",\"2110\",33261,1,8020928,1788171506000000000,1795946662293526439],\"kind\":\"FILE\",\"link\":\"python3\",\"mode\":493,\"resolved\":\"/usr/bin/python3.12\",\"sha256\":\"e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f\",\"uid\":0},\"path\":\"/usr/bin/python\"},{\"expected\":{\"mode\":493,\"resolved\":\"/usr/bin/python3.12\",\"sha256\":\"e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f\"},\"match\":true,\"observed\":{\"aliases\":{\"/usr\":{\"identity\":[\"64512\",\"1701\",16877,13,4096,1795987197256432996,1795987197256432996],\"link\":null},\"/usr/bin\":{\"identity\":[\"64512\",\"1702\",16877,2,69632,1796491265983799594,1796491265983799594],\"link\":null},\"/usr/bin/python3\":{\"identity\":[\"64512\",\"2065\",41471,1,10,1762949744000000000,1795946662280526406],\"link\":\"python3.12\"}},\"ancestors\":{\"/\":[\"64512\",\"2\",16877,0,0],\"/usr\":[\"64512\",\"1701\",16877,0,0],\"/usr/bin\":[\"64512\",\"1702\",16877,0,0]},\"bytes\":8020928,\"gid\":0,\"identity\":[\"64512\",\"2110\",33261,1,8020928,1788171506000000000,1795946662293526439],\"kind\":\"FILE\",\"link\":\"python3.12\",\"mode\":493,\"resolved\":\"/usr/bin/python3.12\",\"sha256\":\"e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f\",\"uid\":0},\"path\":\"/usr/bin/python3\"},{\"expected\":{\"mode\":493,\"resolved\":\"/usr/bin/python3.12\",\"sha256\":\"e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f\"},\"match\":true,\"observed\":{\"aliases\":{\"/bin\":{\"identity\":[\"64512\",\"12\",41471,1,7,1713791283000000000,1795946662065525866],\"link\":\"usr/bin\"},\"/bin/python\":{\"identity\":[\"64512\",\"7620\",41471,1,7,1686651443000000000,1795986978084860127],\"link\":\"python3\"}},\"ancestors\":{\"/\":[\"64512\",\"2\",16877,0,0],\"/usr\":[\"64512\",\"1701\",16877,0,0],\"/usr/bin\":[\"64512\",\"1702\",16877,0,0]},\"bytes\":8020928,\"gid\":0,\"identity\":[\"64512\",\"2110\",33261,1,8020928,1788171506000000000,1795946662293526439],\"kind\":\"FILE\",\"link\":\"python3\",\"mode\":493,\"resolved\":\"/usr/bin/python3.12\",\"sha256\":\"e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f\",\"uid\":0},\"path\":\"/bin/python\"},{\"expected\":{\"mode\":493,\"resolved\":\"/usr/bin/python3.12\",\"sha256\":\"e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f\"},\"match\":true,\"observed\":{\"aliases\":{\"/bin\":{\"identity\":[\"64512\",\"12\",41471,1,7,1713791283000000000,1795946662065525866],\"link\":\"usr/bin\"},\"/bin/python3\":{\"identity\":[\"64512\",\"2065\",41471,1,10,1762949744000000000,1795946662280526406],\"link\":\"python3.12\"}},\"ancestors\":{\"/\":[\"64512\",\"2\",16877,0,0],\"/usr\":[\"64512\",\"1701\",16877,0,0],\"/usr/bin\":[\"64512\",\"1702\",16877,0,0]},\"bytes\":8020928,\"gid\":0,\"identity\":[\"64512\",\"2110\",33261,1,8020928,1788171506000000000,1795946662293526439],\"kind\":\"FILE\",\"link\":\"python3.12\",\"mode\":493,\"resolved\":\"/usr/bin/python3.12\",\"sha256\":\"e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f\",\"uid\":0},\"path\":\"/bin/python3\"}],\"unchanged_owner_full_startup\":{\"match\":false,\"reason\":\"[Errno 2] No such file or directory: '/usr/lib/implementaudit-c5-r5-hosted-python312-05-v1/bin/python'\"}},\"loader\":{\"bytes\":95966,\"sha256\":\"bb1aebebc0497c1bde742c81d3a64197eb58eb91cd3be1c86ad86d04a8f1c790\"},\"native_admission\":false,\"original19_started\":false,\"overall_admission\":\"UNQUALIFIED\",\"provider_acquired\":false,\"provider_imports\":0,\"schema\":\"dg16.hosted-input-prerequisite.v1\",\"source_preparation\":{\"clean\":true,\"commands\":[{\"arguments\":[\"clone\",\"--no-local\",\"--no-hardlinks\",\"--no-checkout\",\"--\",\"https://github.com/theislampill/IMPLEMENTAUDIT.md.git\",\"/tmp/implementaudit-c5-hosted-inputs-unh8dn_0/source\"],\"cleanup_errors\":[],\"command_received\":true,\"descriptor_restoration\":true,\"elapsed_seconds\":6.181612421000011,\"environment\":{\"GIT_ASKPASS\":\"/bin/false\",\"GIT_CONFIG_GLOBAL\":\"/dev/null\",\"GIT_CONFIG_NOSYSTEM\":\"1\",\"GIT_TERMINAL_PROMPT\":\"0\",\"LANG\":\"C\",\"LC_ALL\":\"C\",\"PATH\":\"/usr/bin:/bin\",\"TZ\":\"UTC\"},\"eof\":{\"stderr\":true,\"stdout\":true},\"exception\":null,\"hashes_cover\":\"captured bytes\",\"output_overflow\":false,\"owned_group_absent\":true,\"pid\":2164,\"process_creation_outcome\":\"HANDLE_RETURNED\",\"process_handle_returned\":true,\"returncode\":0,\"stderr_excerpt\":\"Cloning into '/tmp/implementaudit-c5-hosted-inputs-unh8dn_0/source'...\\n\",\"stream_bytes\":{\"stderr\":71,\"stdout\":0},\"stream_sha256\":{\"stderr\":\"528428e468dd7deaa1aeb8d84c1183ad90bfad0486cb92eb9545976aea9390cc\",\"stdout\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"},\"timed_out\":false,\"wait_reaped\":true},{\"arguments\":[\"-C\",\"/tmp/implementaudit-c5-hosted-inputs-unh8dn_0/source\",\"symbolic-ref\",\"--short\",\"HEAD\"],\"cleanup_errors\":[],\"command_received\":true,\"descriptor_restoration\":true,\"elapsed_seconds\":0.0010983779999946819,\"environment\":{\"GIT_ASKPASS\":\"/bin/false\",\"GIT_CONFIG_GLOBAL\":\"/dev/null\",\"GIT_CONFIG_NOSYSTEM\":\"1\",\"GIT_TERMINAL_PROMPT\":\"0\",\"LANG\":\"C\",\"LC_ALL\":\"C\",\"PATH\":\"/usr/bin:/bin\",\"TZ\":\"UTC\"},\"eof\":{\"stderr\":true,\"stdout\":true},\"exception\":null,\"hashes_cover\":\"captured bytes\",\"output_overflow\":false,\"owned_group_absent\":true,\"pid\":2175,\"process_creation_outcome\":\"HANDLE_RETURNED\",\"process_handle_returned\":true,\"returncode\":0,\"stderr_excerpt\":\"\",\"stream_bytes\":{\"stderr\":0,\"stdout\":5},\"stream_sha256\":{\"stderr\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"stdout\":\"6403203dd5a0867eb14d104ee8a73730bd72dd9ad92e78d996a6dba0a5dcfc01\"},\"timed_out\":false,\"wait_reaped\":true},{\"arguments\":[\"-C\",\"/tmp/implementaudit-c5-hosted-inputs-unh8dn_0/source\",\"config\",\"--local\",\"--get-regexp\",\"^branch\\\\.\"],\"cleanup_errors\":[],\"command_received\":true,\"descriptor_restoration\":true,\"elapsed_seconds\":0.0014657220000060533,\"environment\":{\"GIT_ASKPASS\":\"/bin/false\",\"GIT_CONFIG_GLOBAL\":\"/dev/null\",\"GIT_CONFIG_NOSYSTEM\":\"1\",\"GIT_TERMINAL_PROMPT\":\"0\",\"LANG\":\"C\",\"LC_ALL\":\"C\",\"PATH\":\"/usr/bin:/bin\",\"TZ\":\"UTC\"},\"eof\":{\"stderr\":true,\"stdout\":true},\"exception\":null,\"hashes_cover\":\"captured bytes\",\"output_overflow\":false,\"owned_group_absent\":true,\"pid\":2176,\"process_creation_outcome\":\"HANDLE_RETURNED\",\"process_handle_returned\":true,\"returncode\":0,\"stderr_excerpt\":\"\",\"stream_bytes\":{\"stderr\":0,\"stdout\":60},\"stream_sha256\":{\"stderr\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"stdout\":\"da195ed93810531d2ef495c1ea5c31e43525396f82b6ed348d1c55d7de1d5061\"},\"timed_out\":false,\"wait_reaped\":true},{\"arguments\":[\"-C\",\"/tmp/implementaudit-c5-hosted-inputs-unh8dn_0/source\",\"config\",\"--local\",\"--remove-section\",\"branch.main\"],\"cleanup_errors\":[],\"command_received\":true,\"descriptor_restoration\":true,\"elapsed_seconds\":0.0008632429999977376,\"environment\":{\"GIT_ASKPASS\":\"/bin/false\",\"GIT_CONFIG_GLOBAL\":\"/dev/null\",\"GIT_CONFIG_NOSYSTEM\":\"1\",\"GIT_TERMINAL_PROMPT\":\"0\",\"LANG\":\"C\",\"LC_ALL\":\"C\",\"PATH\":\"/usr/bin:/bin\",\"TZ\":\"UTC\"},\"eof\":{\"stderr\":true,\"stdout\":true},\"exception\":null,\"hashes_cover\":\"captured bytes\",\"output_overflow\":false,\"owned_group_absent\":true,\"pid\":2177,\"process_creation_outcome\":\"HANDLE_RETURNED\",\"process_handle_returned\":true,\"returncode\":0,\"stderr_excerpt\":\"\",\"stream_bytes\":{\"stderr\":0,\"stdout\":0},\"stream_sha256\":{\"stderr\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"stdout\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"},\"timed_out\":false,\"wait_reaped\":true},{\"arguments\":[\"-C\",\"/tmp/implementaudit-c5-hosted-inputs-unh8dn_0/source\",\"fetch\",\"--no-tags\",\"--no-recurse-submodules\",\"origin\",\"e68fe67e0be09046ed469d5c6424e60e6b4bb0e9\"],\"cleanup_errors\":[],\"command_received\":true,\"descriptor_restoration\":true,\"elapsed_seconds\":0.22207391000000598,\"environment\":{\"GIT_ASKPASS\":\"/bin/false\",\"GIT_CONFIG_GLOBAL\":\"/dev/null\",\"GIT_CONFIG_NOSYSTEM\":\"1\",\"GIT_TERMINAL_PROMPT\":\"0\",\"LANG\":\"C\",\"LC_ALL\":\"C\",\"PATH\":\"/usr/bin:/bin\",\"TZ\":\"UTC\"},\"eof\":{\"stderr\":true,\"stdout\":true},\"exception\":null,\"hashes_cover\":\"captured bytes\",\"output_overflow\":false,\"owned_group_absent\":true,\"pid\":2178,\"process_creation_outcome\":\"HANDLE_RETURNED\",\"process_handle_returned\":true,\"returncode\":0,\"stderr_excerpt\":\"From https://github.com/theislampill/IMPLEMENTAUDIT.md\\n * branch              e68fe67e0be09046ed469d5c6424e60e6b4bb0e9 -> FETCH_HEAD\\n\",\"stream_bytes\":{\"stderr\":133,\"stdout\":0},\"stream_sha256\":{\"stderr\":\"f38b6c00c936a88d6190ddcd5f94935a06f5844dcf51ab02a54253cc21db6abf\",\"stdout\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"},\"timed_out\":false,\"wait_reaped\":true},{\"arguments\":[\"-C\",\"/tmp/implementaudit-c5-hosted-inputs-unh8dn_0/source\",\"checkout\",\"--detach\",\"e68fe67e0be09046ed469d5c6424e60e6b4bb0e9\"],\"cleanup_errors\":[],\"command_received\":true,\"descriptor_restoration\":true,\"elapsed_seconds\":1.478695584999997,\"environment\":{\"GIT_ASKPASS\":\"/bin/false\",\"GIT_CONFIG_GLOBAL\":\"/dev/null\",\"GIT_CONFIG_NOSYSTEM\":\"1\",\"GIT_TERMINAL_PROMPT\":\"0\",\"LANG\":\"C\",\"LC_ALL\":\"C\",\"PATH\":\"/usr/bin:/bin\",\"TZ\":\"UTC\"},\"eof\":{\"stderr\":true,\"stdout\":true},\"exception\":null,\"hashes_cover\":\"captured bytes\",\"output_overflow\":false,\"owned_group_absent\":true,\"pid\":2185,\"process_creation_outcome\":\"HANDLE_RETURNED\",\"process_handle_returned\":true,\"returncode\":0,\"stderr_excerpt\":\"HEAD is now at e68fe67e Merge 2cba21af9ea660143a6ffa2404bef046ad19eb5a into 0fd508bff44abfcbf1056b5bb717192c32768ece\\n\",\"stream_bytes\":{\"stderr\":117,\"stdout\":0},\"stream_sha256\":{\"stderr\":\"39484725d316d610029fea7cc9581403c84b9e696b6d748995f141f8b2cd20ab\",\"stdout\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"},\"timed_out\":false,\"wait_reaped\":true},{\"arguments\":[\"-C\",\"/tmp/implementaudit-c5-hosted-inputs-unh8dn_0/source\",\"show\",\"-s\",\"--format=%H%n%T%n%P\",\"HEAD\"],\"cleanup_errors\":[],\"command_received\":true,\"descriptor_restoration\":true,\"elapsed_seconds\":0.00209699199999136,\"environment\":{\"GIT_ASKPASS\":\"/bin/false\",\"GIT_CONFIG_GLOBAL\":\"/dev/null\",\"GIT_CONFIG_NOSYSTEM\":\"1\",\"GIT_TERMINAL_PROMPT\":\"0\",\"LANG\":\"C\",\"LC_ALL\":\"C\",\"PATH\":\"/usr/bin:/bin\",\"TZ\":\"UTC\"},\"eof\":{\"stderr\":true,\"stdout\":true},\"exception\":null,\"hashes_cover\":\"captured bytes\",\"output_overflow\":false,\"owned_group_absent\":true,\"pid\":2187,\"process_creation_outcome\":\"HANDLE_RETURNED\",\"process_handle_returned\":true,\"returncode\":0,\"stderr_excerpt\":\"\",\"stream_bytes\":{\"stderr\":0,\"stdout\":164},\"stream_sha256\":{\"stderr\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"stdout\":\"0c164d9533014a252bc327291977d8e332261392b5ca8001df160df4abf3cf1d\"},\"timed_out\":false,\"wait_reaped\":true},{\"arguments\":[\"-C\",\"/tmp/implementaudit-c5-hosted-inputs-unh8dn_0/source\",\"rev-parse\",\"--is-shallow-repository\"],\"cleanup_errors\":[],\"command_received\":true,\"descriptor_restoration\":true,\"elapsed_seconds\":0.000808994999999868,\"environment\":{\"GIT_ASKPASS\":\"/bin/false\",\"GIT_CONFIG_GLOBAL\":\"/dev/null\",\"GIT_CONFIG_NOSYSTEM\":\"1\",\"GIT_TERMINAL_PROMPT\":\"0\",\"LANG\":\"C\",\"LC_ALL\":\"C\",\"PATH\":\"/usr/bin:/bin\",\"TZ\":\"UTC\"},\"eof\":{\"stderr\":true,\"stdout\":true},\"exception\":null,\"hashes_cover\":\"captured bytes\",\"output_overflow\":false,\"owned_group_absent\":true,\"pid\":2188,\"process_creation_outcome\":\"HANDLE_RETURNED\",\"process_handle_returned\":true,\"returncode\":0,\"stderr_excerpt\":\"\",\"stream_bytes\":{\"stderr\":0,\"stdout\":6},\"stream_sha256\":{\"stderr\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"stdout\":\"2ed27c1421e6928dbe13dbfdb5c59e1045b30341fe7ebe05700006bc5ac572c0\"},\"timed_out\":false,\"wait_reaped\":true},{\"arguments\":[\"-C\",\"/tmp/implementaudit-c5-hosted-inputs-unh8dn_0/source\",\"status\",\"--porcelain=v1\",\"--untracked-files=all\",\"--ignored\"],\"cleanup_errors\":[],\"command_received\":true,\"descriptor_restoration\":true,\"elapsed_seconds\":0.6139635669999848,\"environment\":{\"GIT_ASKPASS\":\"/bin/false\",\"GIT_CONFIG_GLOBAL\":\"/dev/null\",\"GIT_CONFIG_NOSYSTEM\":\"1\",\"GIT_TERMINAL_PROMPT\":\"0\",\"LANG\":\"C\",\"LC_ALL\":\"C\",\"PATH\":\"/usr/bin:/bin\",\"TZ\":\"UTC\"},\"eof\":{\"stderr\":true,\"stdout\":true},\"exception\":null,\"hashes_cover\":\"captured bytes\",\"output_overflow\":false,\"owned_group_absent\":true,\"pid\":2189,\"process_creation_outcome\":\"HANDLE_RETURNED\",\"process_handle_returned\":true,\"returncode\":0,\"stderr_excerpt\":\"\",\"stream_bytes\":{\"stderr\":0,\"stdout\":0},\"stream_sha256\":{\"stderr\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"stdout\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"},\"timed_out\":false,\"wait_reaped\":true},{\"arguments\":[\"-C\",\"/tmp/implementaudit-c5-hosted-inputs-unh8dn_0/source\",\"fsck\",\"--strict\",\"--full\"],\"cleanup_errors\":[],\"command_received\":true,\"descriptor_restoration\":true,\"elapsed_seconds\":4.111255309000001,\"environment\":{\"GIT_ASKPASS\":\"/bin/false\",\"GIT_CONFIG_GLOBAL\":\"/dev/null\",\"GIT_CONFIG_NOSYSTEM\":\"1\",\"GIT_TERMINAL_PROMPT\":\"0\",\"LANG\":\"C\",\"LC_ALL\":\"C\",\"PATH\":\"/usr/bin:/bin\",\"TZ\":\"UTC\"},\"eof\":{\"stderr\":true,\"stdout\":true},\"exception\":null,\"hashes_cover\":\"captured bytes\",\"output_overflow\":false,\"owned_group_absent\":true,\"pid\":2200,\"process_creation_outcome\":\"HANDLE_RETURNED\",\"process_handle_returned\":true,\"returncode\":0,\"stderr_excerpt\":\"\",\"stream_bytes\":{\"stderr\":0,\"stdout\":0},\"stream_sha256\":{\"stderr\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"stdout\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"},\"timed_out\":false,\"wait_reaped\":true},{\"arguments\":[\"-C\",\"/tmp/implementaudit-c5-hosted-inputs-unh8dn_0/source\",\"rev-list\",\"--objects\",\"--all\",\"--missing=print\"],\"cleanup_errors\":[],\"command_received\":true,\"descriptor_restoration\":true,\"elapsed_seconds\":0.04023057399999175,\"environment\":{\"GIT_ASKPASS\":\"/bin/false\",\"GIT_CONFIG_GLOBAL\":\"/dev/null\",\"GIT_CONFIG_NOSYSTEM\":\"1\",\"GIT_TERMINAL_PROMPT\":\"0\",\"LANG\":\"C\",\"LC_ALL\":\"C\",\"PATH\":\"/usr/bin:/bin\",\"TZ\":\"UTC\"},\"eof\":{\"stderr\":true,\"stdout\":true},\"exception\":null,\"hashes_cover\":\"captured bytes\",\"output_overflow\":false,\"owned_group_absent\":true,\"pid\":2204,\"process_creation_outcome\":\"HANDLE_RETURNED\",\"process_handle_returned\":true,\"returncode\":0,\"stderr_excerpt\":\"\",\"stream_bytes\":{\"stderr\":0,\"stdout\":1873276},\"stream_sha256\":{\"stderr\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"stdout\":\"5b3562ebb4b4ad578e0708668c2326e95aed761de1648024a49029e067836118\"},\"timed_out\":false,\"wait_reaped\":true}],\"complete_objects\":true,\"credential_source\":\"NONE\",\"expected_commit\":\"e68fe67e0be09046ed469d5c6424e60e6b4bb0e9\",\"object_listing_sha256\":\"5b3562ebb4b4ad578e0708668c2326e95aed761de1648024a49029e067836118\",\"object_rows\":23468,\"ordered_parents\":[\"0fd508bff44abfcbf1056b5bb717192c32768ece\",\"2cba21af9ea660143a6ffa2404bef046ad19eb5a\"],\"path\":\"/tmp/implementaudit-c5-hosted-inputs-unh8dn_0/source\",\"repository\":\"https://github.com/theislampill/IMPLEMENTAUDIT.md.git\",\"source_commit\":\"e68fe67e0be09046ed469d5c6424e60e6b4bb0e9\",\"source_tree\":\"aa7c7f9492f4045d543f2363a98e5cd2a11e1fe0\"},\"source_receiving\":{\"outcome\":\"REFUSED\",\"reason\":\"source input byte/entry bound exceeded\"}}"
+      }
+    ],
+    "tree_receipt": {
+      "clean": true,
+      "complete_objects": true,
+      "credential_source": "NONE",
+      "expected_commit": "e68fe67e0be09046ed469d5c6424e60e6b4bb0e9",
+      "object_listing_sha256": "5b3562ebb4b4ad578e0708668c2326e95aed761de1648024a49029e067836118",
+      "object_rows": 23468,
+      "ordered_parents": [
+        "0fd508bff44abfcbf1056b5bb717192c32768ece",
+        "2cba21af9ea660143a6ffa2404bef046ad19eb5a"
+      ],
+      "path": "/tmp/implementaudit-c5-hosted-inputs-unh8dn_0/source",
+      "repository": "https://github.com/theislampill/IMPLEMENTAUDIT.md.git",
+      "source_commit": "e68fe67e0be09046ed469d5c6424e60e6b4bb0e9",
+      "source_tree": "aa7c7f9492f4045d543f2363a98e5cd2a11e1fe0"
+    },
+    "tree_receipt_log_line": 229
+  },
+  "run": {
+    "id": 47547297965,
+    "html_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/actions/runs/47547297965",
+    "run_attempt": 1,
+    "event": "pull_request",
+    "name": "validate",
+    "path": ".github/workflows/validate.yml",
+    "head_branch": "pro/spr-filing-correction-20261205",
+    "head_sha": "2cba21af9ea660143a6ffa2404bef046ad19eb5a",
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-12-05T17:20:49Z",
+    "run_started_at": "2026-12-05T17:20:49Z",
+    "updated_at": "2026-12-05T17:22:51Z"
+  },
+  "job": {
+    "id": 145758691366,
+    "html_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/actions/runs/47547297965/job/145758691366",
+    "name": "package",
+    "status": "completed",
+    "conclusion": "failure",
+    "started_at": "2026-12-05T17:20:52Z",
+    "completed_at": "2026-12-05T17:22:51Z",
+    "runner_name": "GitHub Actions 1000007493",
+    "runner_group_name": "GitHub Actions",
+    "labels": [
+      "ubuntu-24.04"
+    ],
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1,
+        "started_at": "2026-12-05T17:20:52Z",
+        "completed_at": "2026-12-05T17:20:54Z"
+      },
+      {
+        "name": "Check out repository",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2,
+        "started_at": "2026-12-05T17:20:54Z",
+        "completed_at": "2026-12-05T17:21:05Z"
+      },
+      {
+        "name": "Observe the C5 setup prerequisite",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3,
+        "started_at": "2026-12-05T17:21:05Z",
+        "completed_at": "2026-12-05T17:21:06Z"
+      },
+      {
+        "name": "Provision the scoped hosted bwrap AppArmor prerequisite",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4,
+        "started_at": "2026-12-05T17:21:06Z",
+        "completed_at": "2026-12-05T17:21:06Z"
+      },
+      {
+        "name": "Receive the C5 current input prerequisites",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5,
+        "started_at": "2026-12-05T17:21:06Z",
+        "completed_at": "2026-12-05T17:21:19Z"
+      },
+      {
+        "name": "Observe the ordinary continuity transport prerequisite",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-12-05T17:21:19Z",
+        "completed_at": "2026-12-05T17:21:20Z"
+      },
+      {
+        "name": "Install validation dependencies",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7,
+        "started_at": "2026-12-05T17:21:20Z",
+        "completed_at": "2026-12-05T17:21:49Z"
+      },
+      {
+        "name": "Validate whitespace",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8,
+        "started_at": "2026-12-05T17:21:49Z",
+        "completed_at": "2026-12-05T17:21:49Z"
+      },
+      {
+        "name": "Validate package-owner JSON",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9,
+        "started_at": "2026-12-05T17:21:49Z",
+        "completed_at": "2026-12-05T17:21:49Z"
+      },
+      {
+        "name": "Verify package contract",
+        "status": "completed",
+        "conclusion": "failure",
+        "number": 10,
+        "started_at": "2026-12-05T17:21:49Z",
+        "completed_at": "2026-12-05T17:22:47Z"
+      },
+      {
+        "name": "Observe retained job-owned bwrap AppArmor prerequisite",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 11,
+        "started_at": "2026-12-05T17:22:47Z",
+        "completed_at": "2026-12-05T17:22:47Z"
+      },
+      {
+        "name": "Post Check out repository",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 22,
+        "started_at": "2026-12-05T17:22:47Z",
+        "completed_at": "2026-12-05T17:22:48Z"
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 23,
+        "started_at": "2026-12-05T17:22:48Z",
+        "completed_at": "2026-12-05T17:22:48Z"
+      }
+    ]
+  },
+  "full_log": {
+    "path": "job-145758691366.log",
+    "bytes": 74304,
+    "sha256": "ea0c1a5dba1bc68925912dd2784e038f81b69f8c86e03051dbc23df3995bece7",
+    "lines": 389,
+    "utf8_bom_preserved": true
+  },
+  "failure": {
+    "owner": "scripts/check-public-claim-boundaries.sh",
+    "canonical_invocation": "bash scripts/verify-package.sh",
+    "failed_step_number": 10,
+    "failed_step_name": "Verify package contract",
+    "log_diagnostics": [
+      {
+        "log_line": 364,
+        "literal": "2026-12-05T17:22:47.7928086Z docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/issue-body-first-SPR-filing-exact.md:212: universal host support claim requires host evidence: universal host support"
+      },
+      {
+        "log_line": 365,
+        "literal": "2026-12-05T17:22:47.7929146Z docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/issue-body-before-correction.md:212: universal host support claim requires host evidence: universal host support"
+      },
+      {
+        "log_line": 366,
+        "literal": "2026-12-05T17:22:47.7930111Z docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/final-convergence-issue-body.md:212: universal host support claim requires host evidence: universal host support"
+      },
+      {
+        "log_line": 367,
+        "literal": "2026-12-05T17:22:47.7931054Z docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/pre-convergence-issue-body-exact.md:212: universal host support claim requires host evidence: universal host support"
+      }
+    ],
+    "exit_receipt": [
+      {
+        "log_line": 368,
+        "literal": "2026-12-05T17:22:47.8011079Z ##[error]Process completed with exit code 1."
+      }
+    ],
+    "affected_archive_rows": [
+      {
+        "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/issue-body-first-SPR-filing-exact.md",
+        "line": 212,
+        "literal_line": "| E / C07 — checks and public projection | Canonical validators/CI registration once, supported package shape, generator-owned docs, public language from actual behavior | Checksums establish integrity; not signatures, provenance, marketplace installation or universal host support |",
+        "bytes": 64626,
+        "sha256": "e575cd5662d7e9900a533920633c8bd4789799cb5a923f6cf641a42c7ed40362"
+      },
+      {
+        "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/issue-body-before-correction.md",
+        "line": 212,
+        "literal_line": "| E / C07 — checks and public projection | Canonical validators/CI registration once, supported package shape, generator-owned docs, public language from actual behavior | Checksums establish integrity; not signatures, provenance, marketplace installation or universal host support |",
+        "bytes": 65217,
+        "sha256": "cb337d3f60c8aca5604bd59e7cbb029b5f54cdf3f014bd124187bc79a1bc048d"
+      },
+      {
+        "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/final-convergence-issue-body.md",
+        "line": 212,
+        "literal_line": "| E / C07 — checks and public projection | Canonical validators/CI registration once, supported package shape, generator-owned docs, public language from actual behavior | Checksums establish integrity; not signatures, provenance, marketplace installation or universal host support |",
+        "bytes": 65265,
+        "sha256": "2dd47709d7e0da53ce0aa45a578eb1051e906465d0eee9207eaeef6077b6a16a"
+      },
+      {
+        "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/pre-convergence-issue-body-exact.md",
+        "line": 212,
+        "literal_line": "| E / C07 — checks and public projection | Canonical validators/CI registration once, supported package shape, generator-owned docs, public language from actual behavior | Checksums establish integrity; not signatures, provenance, marketplace installation or universal host support |",
+        "bytes": 65476,
+        "sha256": "48ab329c38b024436f35a116ad893e75437e80e9f2bec242301f53561a87edaa"
+      }
+    ],
+    "root_cause": "Unsupported-claim substring scanner does not recognize the exact explicit negative clause. It finds universal host support while the same-line negative-context list lacks this construction. These are byte-preserved historical denials, not positive current product claims.",
+    "canonical_remaining_gates": "Not reached/completed; no full wrapper success or full-candidate qualification receipt."
+  },
+  "host_observation_limits": {
+    "setup": {
+      "log_line": 218,
+      "timestamp": "2026-12-05T17:21:06.0539698Z",
+      "receipt": {
+        "argument_sha256": "202b2d3ebfb664398f158f302c22256000d200c24feceecbe1f3712dcd3c18f5",
+        "arguments": [
+          "--unshare-all",
+          "--unshare-user",
+          "--die-with-parent",
+          "--new-session",
+          "--clearenv",
+          "--cap-drop",
+          "ALL",
+          "--perms",
+          "0755",
+          "--dir",
+          "/proc",
+          "--perms",
+          "0755",
+          "--dir",
+          "/dev",
+          "--proc",
+          "/proc",
+          "--remount-ro",
+          "/proc",
+          "--symlink",
+          "/proc/self/fd",
+          "/dev/fd",
+          "--dev-bind",
+          "/dev/null",
+          "/dev/null",
+          "--remount-ro",
+          "/",
+          "--chdir",
+          "/",
+          "--seccomp",
+          "4"
+        ],
+        "argv": [
+          "/usr/bin/bwrap",
+          "--args",
+          "5",
+          "/__c5_proc_setup_intentionally_absent_target__"
+        ],
+        "authority": "NONE",
+        "classification": "SETUP_REACHED_ABSENT_TARGET",
+        "complete_custody": true,
+        "cwd": "/",
+        "descriptor_restoration": true,
+        "elapsed_seconds": 0.0231228950000002,
+        "environment": {
+          "LANG": "C",
+          "LC_ALL": "C",
+          "PATH": "/usr/bin:/bin",
+          "TZ": "UTC"
+        },
+        "eof": {
+          "stderr": true,
+          "stdout": true
+        },
+        "exit_code": 1,
+        "launcher": {
+          "bytes": 72160,
+          "closing": [
+            64512,
+            22517,
+            33261,
+            1,
+            72160,
+            1796491265983799594,
+            1796491265983799594,
+            0,
+            0
+          ],
+          "current": true,
+          "opening": [
+            64512,
+            22517,
+            33261,
+            1,
+            72160,
+            1796491265983799594,
+            1796491265983799594,
+            0,
+            0
+          ],
+          "sha256": "52231e1caf55bcbc667b269f49c63599a6f7db4767ae6a039580d0ff853db712"
+        },
+        "native_admission": false,
+        "original19_started": false,
+        "overflow": false,
+        "owned_group_absent": true,
+        "parent_closing": {
+          "namespaces": {
+            "mnt": "mnt:[4026531832]",
+            "net": "net:[4026531833]",
+            "pid": "pid:[4026531836]",
+            "user": "user:[4026531837]"
+          },
+          "pgid": 1913,
+          "pid": 2150,
+          "ppid": 2149,
+          "sid": 1913,
+          "status": {
+            "CapAmb": "0000000000000000",
+            "CapBnd": "000001ffffffffff",
+            "CapEff": "000001ffffffffff",
+            "CapInh": "0000000000000000",
+            "CapPrm": "000001ffffffffff",
+            "Gid": "0\t0\t0\t0",
+            "NSpid": "2150",
+            "NStgid": "2150",
+            "NoNewPrivs": "0",
+            "Seccomp": "0",
+            "Seccomp_filters": "0",
+            "Uid": "0\t0\t0\t0"
+          }
+        },
+        "parent_opening": {
+          "namespaces": {
+            "mnt": "mnt:[4026531832]",
+            "net": "net:[4026531833]",
+            "pid": "pid:[4026531836]",
+            "user": "user:[4026531837]"
+          },
+          "pgid": 1913,
+          "pid": 2150,
+          "ppid": 2149,
+          "sid": 1913,
+          "status": {
+            "CapAmb": "0000000000000000",
+            "CapBnd": "000001ffffffffff",
+            "CapEff": "000001ffffffffff",
+            "CapInh": "0000000000000000",
+            "CapPrm": "000001ffffffffff",
+            "Gid": "0\t0\t0\t0",
+            "NSpid": "2150",
+            "NStgid": "2150",
+            "NoNewPrivs": "0",
+            "Seccomp": "0",
+            "Seccomp_filters": "0",
+            "Uid": "0\t0\t0\t0"
+          }
+        },
+        "pidfd_kill": false,
+        "provider_acquired": false,
+        "raw_wait_status": 256,
+        "rusage": {
+          "maxrss_kib": 21076,
+          "system_seconds": 0.001524,
+          "user_seconds": 0.0
+        },
+        "schema": "dg16.ordinary-setup-capability.v1",
+        "seccomp_sha256": "df124088b9f6eabc9d06654bae67a6b8a09706936ccab78d358d0165a98fe4da",
+        "stderr": "bwrap: execvp /__c5_proc_setup_intentionally_absent_target__: No such file or directory\n",
+        "stdout": "",
+        "stream_bytes": {
+          "stderr": 88,
+          "stdout": 0
+        },
+        "timed_out": false,
+        "wait4_reaped": true
+      }
+    },
+    "c5": {
+      "log_line": 229,
+      "timestamp": "2026-12-05T17:21:19.7582835Z",
+      "receipt": {
+        "authority": "NONE",
+        "current_profile": "FIXED_GENUINE_C5_SHARED_IMAGE_R5_HOSTED_UBUNTU24_SINGLE_COPY_20261105_V1",
+        "deadline_exceeded": false,
+        "descriptor_restoration": true,
+        "disposable_source_root": "/tmp/implementaudit-c5-hosted-inputs-unh8dn_0",
+        "expected_commit": "e68fe67e0be09046ed469d5c6424e60e6b4bb0e9",
+        "loader": {
+          "bytes": 95966,
+          "sha256": "bb1aebebc0497c1bde742c81d3a64197eb58eb91cd3be1c86ad86d04a8f1c790"
+        },
+        "native_admission": false,
+        "original19_started": false,
+        "overall_admission": "UNQUALIFIED",
+        "provider_acquired": false,
+        "provider_imports": 0,
+        "schema": "dg16.hosted-input-prerequisite.v1",
+        "source_receiving": {
+          "outcome": "REFUSED",
+          "reason": "source input byte/entry bound exceeded"
+        }
+      }
+    },
+    "final_retained_policy": {
+      "log_line": 373,
+      "timestamp": "2026-12-05T17:22:47.9344321Z",
+      "receipt": {
+        "kernel_policy_unloaded": false,
+        "loaded": {
+          "implementaudit-c5-bwrap-v1": {
+            "attach": "<unknown>",
+            "mode": "enforce",
+            "sha256": "c7e6cf7fed403be06e8714dc9cde0ad2c8091d9b5f2808f24d409b880b9d9ff9"
+          },
+          "implementaudit-c5-unpriv-bwrap-v1": {
+            "attach": "implementaudit-c5-unpriv-bwrap-v1",
+            "mode": "enforce",
+            "sha256": "363a0c89250d404cf6f18b30f30a3d9fb7879754f9bb89520b8659098e327ed3"
+          }
+        },
+        "observation_limit": "SNAPSHOT_ONLY_NOT_LAUNCH_EXCLUSION",
+        "profile_sha256": "b3f303f76b8f2c097f92ca5e41b6e0126cd34a10df1d5d0e67b9e86e92e322af",
+        "receipt_unlinked": false,
+        "retained_until": "EPHEMERAL_VM_DISPOSAL",
+        "scope": "EPHEMERAL_CI_BWRAP_POLICY_OBSERVATION_ONLY",
+        "status": "ACTIVE_POLICY_AND_RECEIPT_RETAINED"
+      }
+    },
+    "later_vm_disposal_observed": false
+  },
+  "recommended_minimum_correction": {
+    "preserve": "All four archived Markdown files, their literal bytes, custody manifests and existing frozen product evidence. No directory exemption, suffix change or blanket negative-context relaxation.",
+    "checker": "Mask only the exact complete multi-object negative clause case-insensitively to neutral residual text; continue all applicable original claim scans over the remainder of the same line. Compose before existing exact scientific-clause masks.",
+    "focused_controls": [
+      "actual unchanged four historical Markdown files pass the public-claim checker",
+      "exact denial alone passes on Markdown and current applicable HTML/JSON consumer probes",
+      "independent affirmative universal-host claim before the denial fails",
+      "independent affirmative universal-host claim after the denial fails",
+      "affirmative or missing-not mutation fails",
+      "residual proof, signing, installation and attestation claims still fail"
+    ],
+    "native_focus": [
+      "bash scripts/check-public-claim-boundaries.sh",
+      "bash tests/docs-portal.test.sh (extend existing actual-checker mutation controls, without adding a canonical wrapper)",
+      "bash tests/claim-boundary-proof-levels.test.sh (existing affected proof consumer if the shared residual-line transform changes)"
+    ],
+    "publication": "New exact source commit/tree after independent focused receiving; preserve this failed occurrence and trigger one canonical validation for the successor on existing draft PR340. Receive terminal run/job/checkout-tree identity, all mandatory checks and inner limits before claiming full qualification. No unaffected scientific/model/native campaign reruns.",
+    "owner_authority": "Merge/integration/SPR acceptance/closures remain reserved to user; no merge performed or authorized by this report."
+  },
+  "published_gate_source_hashes": [
+    {
+      "path": "scripts/check-public-claim-boundaries.sh",
+      "bytes": 17129,
+      "sha256": "88dc668e9f645647bead9d85061b9a915a09be49f9f0eb0c758c8b39a191e4f2"
+    },
+    {
+      "path": "tests/docs-portal.test.sh",
+      "bytes": 59636,
+      "sha256": "b38b4de3ef03352f75c7c2094637471bf2bd05e45ca3f69a0c709dde6f5b91b3"
+    },
+    {
+      "path": "tests/claim-boundary-proof-levels.test.sh",
+      "bytes": 3865,
+      "sha256": "cfbe5425fb95a829f6630fe6ddc703b2fbb094100a2fc7ba32259052bbd10bd4"
+    },
+    {
+      "path": "scripts/verify-package.sh",
+      "bytes": 44184,
+      "sha256": "ea132140d64d2714f5a54356c4b79cd05dd2b32017c38cd2307115adc7ec6978"
+    }
+  ],
+  "raw_evidence_files": [
+    {
+      "path": "RECEIVING-WINDOW.json",
+      "bytes": 1621,
+      "sha256": "67ab47af6206b69a2c777adabdce02ea77a3d9cc9fb240d370fe822e6f58e7fd"
+    },
+    {
+      "path": "correction-branch.json",
+      "bytes": 461,
+      "sha256": "956680846579189b90607a08f07d979881279d6824a0ccfc966bed1ea629589d"
+    },
+    {
+      "path": "job-145758691366.log",
+      "bytes": 74304,
+      "sha256": "ea0c1a5dba1bc68925912dd2784e038f81b69f8c86e03051dbc23df3995bece7"
+    },
+    {
+      "path": "main-ref.json",
+      "bytes": 358,
+      "sha256": "a820f708f9e05de72664d85c3c5894ff987997334d35601248337bff1aa8cabc"
+    },
+    {
+      "path": "pr333.json",
+      "bytes": 32837,
+      "sha256": "71a6b74221448c0dc552ea68a9929b8cd101f224584fa4e31c0c5b53abfaec64"
+    },
+    {
+      "path": "pr340.json",
+      "bytes": 23385,
+      "sha256": "1fb62e523ccc3fd48d353eeb6951ca495cff0802bb4072e1a5fa2c65f113f6a7"
+    },
+    {
+      "path": "published-commit.json",
+      "bytes": 1921,
+      "sha256": "9ed1337a406e220a8b9539ca0337565682907f0b497cc1e28ef3b6511c560c9e"
+    },
+    {
+      "path": "run47547297965-jobs.json",
+      "bytes": 3222,
+      "sha256": "37b5bc552eb59039c054710c2fc14ba4e8b5c45441ea40295f7ffe153b16ff82"
+    },
+    {
+      "path": "run47547297965.json",
+      "bytes": 14844,
+      "sha256": "e1be64febf3455771b37101099ec4caf32fa2cee4393416e2c52da313d3538e7"
+    },
+    {
+      "path": "synthetic-merge-commit.json",
+      "bytes": 2751,
+      "sha256": "bcc5bfb52d00094790e231097256caeda047209eacb687c0f5558079b658304b"
+    }
+  ],
+  "reviewer_actions": "Read-only GitHub metadata snapshot and one full terminal job log GET; local immutable-object reads and outside-repository report writes. No polling loop, tests, reruns, source edits, commits, pushes or external mutations in this task."
+}

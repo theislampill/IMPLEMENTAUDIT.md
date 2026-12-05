@@ -1,0 +1,806 @@
+{
+  "schema": "independent-spr-final-filing-receiving.v1",
+  "reviewer": "/root/filing_review",
+  "scope": "Ordinary nonauthor read-only filing, preservation, routing and deletion-safety receiving; no lifecycle or native governor authority",
+  "subject": {
+    "commit": "f06af074163b33ac5364de6e07f87b6e91266240",
+    "tree": "0aa988c712c2fe59303a69e74221e22e23400dc0",
+    "parent": "2cba21af9ea660143a6ffa2404bef046ad19eb5a",
+    "main": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+    "frozen_implementation": "99658af477e2e17206f9fa044edaa20f4aa21a3b"
+  },
+  "route_readback_by": "2026-12-05 17:35:18 UTC",
+  "conservation_readback_by": "2026-12-05 17:35:52 UTC",
+  "publication": {
+    "public_commit_exact": true,
+    "git_object_exact": true,
+    "main_unchanged": true
+  },
+  "successor_changed_paths": [
+    "scripts/check-public-claim-boundaries.sh",
+    "tests/docs-portal.test.sh"
+  ],
+  "critical_source_blobs": [
+    {
+      "path": "docs/maintenance/rlgwo-registry/CURRENT.json",
+      "git_blob": "339dc3b78b14963f0503a398172c579121532472",
+      "bytes": 31744,
+      "sha256": "1d80933cbcaafef7564df70a337a2e6ed954af548f5822d47013b9533d4cf47a",
+      "exact_reviewed_source": true
+    },
+    {
+      "path": "docs/portal/pages/research-lineage-system-identification.html",
+      "git_blob": "8d942899b27535eb1f4b505b70dca293f0350d19",
+      "bytes": 11256,
+      "sha256": "cf83415417e37eb4d646fc56bf2aa6aeba593467bc5e41d9c45ea8b5d7ddd5cf",
+      "exact_reviewed_source": true
+    },
+    {
+      "path": "docs/research/genealogy/current-programme/v1/families/spr/current/SOURCES.md",
+      "git_blob": "8e5db4792bc48b866b4be217992bad2456ba38ee",
+      "bytes": 14339,
+      "sha256": "f580924e363d4b505223ac15d34b61785130b51184ca7cf95ae3c00fc0a00879",
+      "exact_reviewed_source": true
+    },
+    {
+      "path": "docs/research/native-receiving/spr-current-20261205/README.md",
+      "git_blob": "41b0ee48add7d0b79636d7b093b8298a2a27a30e",
+      "bytes": 5436,
+      "sha256": "ce8c59b676d1f228465c332ec1b1e1b4c67bb0417db13c9be9e3923383fb53d8",
+      "exact_reviewed_source": true
+    },
+    {
+      "path": "docs/reviews/spr-filing-correction-20261205/CURRENT-ROUTES.md",
+      "git_blob": "64ede883f385c8a7945edaed854d5f56da83842c",
+      "bytes": 12564,
+      "sha256": "b99c23219f93091a0a7ae34f1b56377800919640c2884bc752cc374ca95b0983",
+      "exact_reviewed_source": true
+    },
+    {
+      "path": "docs/reviews/spr-filing-correction-20261205/OWNER-DIRECTIVE-RECEIVING.md",
+      "git_blob": "8af6dea40946919aecee540481344c83595aeec8",
+      "bytes": 8786,
+      "sha256": "2df8df4ace9b6d31236849773647e8b03a0815c925e67debc5ab12150c54d061",
+      "exact_reviewed_source": true
+    },
+    {
+      "path": "docs/reviews/spr-successor-final-20261205/README.md",
+      "git_blob": "bead4b22d87c04b140de6d4acb7527db08b38148",
+      "bytes": 8752,
+      "sha256": "80faf436caed5fc71a7a5ac60b1c9f240b909d7dfab4f0744a77d89f3ea554da",
+      "exact_reviewed_source": true
+    },
+    {
+      "path": "scripts/check-helper-reachability.sh",
+      "git_blob": "ffebb4e87a6c998c2ecc69634eee7d6888ad99d9",
+      "bytes": 49158,
+      "sha256": "870db517990377cc32524c168cf5a74db7d8111c7606c1dbbbd1c6628b8f8809",
+      "exact_reviewed_source": true
+    },
+    {
+      "path": "tests/durable-identity-contract.test.sh",
+      "git_blob": "583bef973dd7b45492f6c72e21d8a6c95e8fe522",
+      "bytes": 11843,
+      "sha256": "5a44500ccfd4eef9ea98ba36894c65c52416518ecc18dd63872fa84512073e12",
+      "exact_reviewed_source": true
+    }
+  ],
+  "public_sources": [
+    {
+      "path": "docs/reviews/spr-filing-correction-20261205/CURRENT-ROUTES.md",
+      "bytes": 12564,
+      "sha256": "b99c23219f93091a0a7ae34f1b56377800919640c2884bc752cc374ca95b0983",
+      "public_exact_git": true
+    },
+    {
+      "path": "docs/research/native-receiving/spr-current-20261205/README.md",
+      "bytes": 5436,
+      "sha256": "ce8c59b676d1f228465c332ec1b1e1b4c67bb0417db13c9be9e3923383fb53d8",
+      "public_exact_git": true
+    },
+    {
+      "path": "docs/portal/pages/research-lineage-system-identification.html",
+      "bytes": 11256,
+      "sha256": "cf83415417e37eb4d646fc56bf2aa6aeba593467bc5e41d9c45ea8b5d7ddd5cf",
+      "public_exact_git": true
+    },
+    {
+      "path": "docs/research/genealogy/current-programme/v1/families/spr/current/SOURCES.md",
+      "bytes": 14339,
+      "sha256": "f580924e363d4b505223ac15d34b61785130b51184ca7cf95ae3c00fc0a00879",
+      "public_exact_git": true
+    }
+  ],
+  "map_original_population": {
+    "count": 27,
+    "exact_27_distinct_ids": true,
+    "unchanged_from_prior_verified_27_routes": true
+  },
+  "original_issue": {
+    "bytes": 65217,
+    "sha256": "cb337d3f60c8aca5604bd59e7cbb029b5f54cdf3f014bd124187bc79a1bc048d",
+    "state": "open",
+    "state_reason": "reopened",
+    "updated_at": "2026-12-05T14:52:55Z",
+    "comment_count": 27,
+    "exact_archive": true
+  },
+  "original_comment_population_exact": true,
+  "original_comments": [
+    {
+      "id": 7421841887,
+      "path": "docs/reviews/spr-filing-correction-20261205/SPR-L1/historical-308/comment-7421841887.md",
+      "bytes": 60420,
+      "sha256": "7cf527239c3c2915d9e9ed2c1516348cccaf6ffb8cfdb58a2b230cf778782861",
+      "body_exact_final_and_archive": true,
+      "declared_length_hash_exact": true,
+      "author_url_timestamps_exact": true
+    },
+    {
+      "id": 7421853731,
+      "path": "docs/reviews/spr-filing-correction-20261205/SPR-L2/historical-308/comment-7421853731.md.json",
+      "bytes": 40771,
+      "sha256": "bcf15cad006bb74c544df34dcc0196e6f20d3c33f357288d73bda6e1353f52d5",
+      "body_exact_final_and_archive": true,
+      "declared_length_hash_exact": true,
+      "author_url_timestamps_exact": true
+    },
+    {
+      "id": 7421854637,
+      "path": "docs/reviews/spr-filing-correction-20261205/SPR-L1/historical-308/comment-7421854637.md",
+      "bytes": 38864,
+      "sha256": "e7eae17c00d39fff32710573fe603c27f4b21c4b226561ccbf7c0e6b4bbbe8c3",
+      "body_exact_final_and_archive": true,
+      "declared_length_hash_exact": true,
+      "author_url_timestamps_exact": true
+    },
+    {
+      "id": 7421858487,
+      "path": "docs/reviews/spr-filing-correction-20261205/SPR-L2/historical-308/comment-7421858487.md.json",
+      "bytes": 61292,
+      "sha256": "60034621d1d294100409e083728c159638882f5f28f4d2b6719e663271787a0d",
+      "body_exact_final_and_archive": true,
+      "declared_length_hash_exact": true,
+      "author_url_timestamps_exact": true
+    },
+    {
+      "id": 7421859255,
+      "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7421859255.md",
+      "bytes": 58336,
+      "sha256": "7ccd272e3c13e86d32ee1e07600f85be43ac4f8cf5ab9cd6cc3fddbbb53a23d0",
+      "body_exact_final_and_archive": true,
+      "declared_length_hash_exact": true,
+      "author_url_timestamps_exact": true
+    },
+    {
+      "id": 7421859992,
+      "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7421859992.md",
+      "bytes": 61949,
+      "sha256": "70a2aec379dd1cace6468e2d970206605ae8fba092f73bdd706e64456d31c327",
+      "body_exact_final_and_archive": true,
+      "declared_length_hash_exact": true,
+      "author_url_timestamps_exact": true
+    },
+    {
+      "id": 7421863788,
+      "path": "docs/reviews/spr-filing-correction-20261205/SPR-L1/historical-308/comment-7421863788.md.json",
+      "bytes": 51551,
+      "sha256": "ea8d304c8036c49a3977e5636710a88dbf2846a96fc464b75b3496fc492f77c1",
+      "body_exact_final_and_archive": true,
+      "declared_length_hash_exact": true,
+      "author_url_timestamps_exact": true
+    },
+    {
+      "id": 7421864573,
+      "path": "docs/reviews/spr-filing-correction-20261205/SPR-L2/historical-308/comment-7421864573.md.json",
+      "bytes": 61156,
+      "sha256": "33f3c676cdbb60491de61e99e8a7940cc52d67468a2b34406e283ae1c5e75e02",
+      "body_exact_final_and_archive": true,
+      "declared_length_hash_exact": true,
+      "author_url_timestamps_exact": true
+    },
+    {
+      "id": 7421865427,
+      "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7421865427.md.json",
+      "bytes": 51346,
+      "sha256": "29d5e071b62215e6071f1e0db7417e3396e9bd038e574d48bf587f6b77ebdf94",
+      "body_exact_final_and_archive": true,
+      "declared_length_hash_exact": true,
+      "author_url_timestamps_exact": true
+    },
+    {
+      "id": 7421877279,
+      "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7421877279.md",
+      "bytes": 16528,
+      "sha256": "1d84418a823c39bfa4577650b7de33179445bd62be4dac76e7157914f29b875f",
+      "body_exact_final_and_archive": true,
+      "declared_length_hash_exact": true,
+      "author_url_timestamps_exact": true
+    },
+    {
+      "id": 7433178047,
+      "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7433178047.md",
+      "bytes": 3362,
+      "sha256": "7f815e293b777e403fbb5803bc9cf61811bca385b37db69746a6555ba6e55d48",
+      "body_exact_final_and_archive": true,
+      "declared_length_hash_exact": true,
+      "author_url_timestamps_exact": true
+    },
+    {
+      "id": 7433338867,
+      "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7433338867.md",
+      "bytes": 1065,
+      "sha256": "3b3b81798e26b7695e6e8ea0cb2867801548740ea6a3d86c38c786fb4d320458",
+      "body_exact_final_and_archive": true,
+      "declared_length_hash_exact": true,
+      "author_url_timestamps_exact": true
+    },
+    {
+      "id": 7433408328,
+      "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7433408328.md",
+      "bytes": 872,
+      "sha256": "1f373f5df8621d0497fbe1a028ea737963e29804e89f062cb906ba784e1a8a28",
+      "body_exact_final_and_archive": true,
+      "declared_length_hash_exact": true,
+      "author_url_timestamps_exact": true
+    },
+    {
+      "id": 7433515569,
+      "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7433515569.md",
+      "bytes": 1789,
+      "sha256": "0f490bed5a8de8919e8c6967754a25be78b93f7a6bd3657478bd7fe29ea3c61e",
+      "body_exact_final_and_archive": true,
+      "declared_length_hash_exact": true,
+      "author_url_timestamps_exact": true
+    },
+    {
+      "id": 7433668660,
+      "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7433668660.md",
+      "bytes": 2306,
+      "sha256": "4da4052ce872132763374514f7d0ac8b48aab10f4e40b0e405312716ec4f866d",
+      "body_exact_final_and_archive": true,
+      "declared_length_hash_exact": true,
+      "author_url_timestamps_exact": true
+    },
+    {
+      "id": 7434443786,
+      "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7434443786.md",
+      "bytes": 8720,
+      "sha256": "77e5fdb0066734073208b5cec35c1100d1365d210295ab03f63e70c96191fd51",
+      "body_exact_final_and_archive": true,
+      "declared_length_hash_exact": true,
+      "author_url_timestamps_exact": true
+    },
+    {
+      "id": 7434516646,
+      "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7434516646.md",
+      "bytes": 743,
+      "sha256": "4ca345b00715a000ca6b011561a385a86e2124f4c6022aa2516316e4e00c510b",
+      "body_exact_final_and_archive": true,
+      "declared_length_hash_exact": true,
+      "author_url_timestamps_exact": true
+    },
+    {
+      "id": 7435562456,
+      "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7435562456.md",
+      "bytes": 5423,
+      "sha256": "0b6630412240e7a96256d3cab765f4c4d5f61af9140fb593da8fe6bf99884427",
+      "body_exact_final_and_archive": true,
+      "declared_length_hash_exact": true,
+      "author_url_timestamps_exact": true
+    },
+    {
+      "id": 7437271484,
+      "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7437271484.md",
+      "bytes": 20535,
+      "sha256": "a7da9b1091f7be9bad0da6d6839f89e9ffdf69f829b15185c19c9175314de06f",
+      "body_exact_final_and_archive": true,
+      "declared_length_hash_exact": true,
+      "author_url_timestamps_exact": true
+    },
+    {
+      "id": 7437458602,
+      "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7437458602.md",
+      "bytes": 50652,
+      "sha256": "c34dea61b17588cdb1f70aeaef08880161a68e3148527d11465eb921a00d08f1",
+      "body_exact_final_and_archive": true,
+      "declared_length_hash_exact": true,
+      "author_url_timestamps_exact": true
+    },
+    {
+      "id": 7438055477,
+      "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7438055477.md",
+      "bytes": 20118,
+      "sha256": "2819bced13ebba5c00b78e3b4c0658010f87fa231dd06fd072eb3cc7254c2354",
+      "body_exact_final_and_archive": true,
+      "declared_length_hash_exact": true,
+      "author_url_timestamps_exact": true
+    },
+    {
+      "id": 7438217770,
+      "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7438217770.md",
+      "bytes": 33949,
+      "sha256": "ef45f0223f2e94abf8b08d6bcf20dc57f9a2845a73eb778deef784fdd66bdb37",
+      "body_exact_final_and_archive": true,
+      "declared_length_hash_exact": true,
+      "author_url_timestamps_exact": true
+    },
+    {
+      "id": 7308331336,
+      "path": "docs/reviews/ssd-r002d-refiling-20261205/comment-7308331336.md.json",
+      "bytes": 58994,
+      "sha256": "6fe845f9d78d02380dd18f40b342b09cae18a90b90a29a7d4a55feff9afa5058",
+      "body_exact_final_and_archive": true,
+      "declared_length_hash_exact": true,
+      "author_url_timestamps_exact": true
+    },
+    {
+      "id": 7308332712,
+      "path": "docs/reviews/ssd-r002d-refiling-20261205/comment-7308332712.md.json",
+      "bytes": 58836,
+      "sha256": "bf79d24c0616bca2e44572a6d987c9f1a5ccd3a0de067fd021e07e17af938b4e",
+      "body_exact_final_and_archive": true,
+      "declared_length_hash_exact": true,
+      "author_url_timestamps_exact": true
+    },
+    {
+      "id": 7308334039,
+      "path": "docs/reviews/ssd-r002d-refiling-20261205/comment-7308334039.md.json",
+      "bytes": 59942,
+      "sha256": "2204344e676a9eea966f6686dc3ba7f5f4a402d64912358c7c2c8f68444f4030",
+      "body_exact_final_and_archive": true,
+      "declared_length_hash_exact": true,
+      "author_url_timestamps_exact": true
+    },
+    {
+      "id": 7308335372,
+      "path": "docs/reviews/ssd-r002d-refiling-20261205/comment-7308335372.md.json",
+      "bytes": 19815,
+      "sha256": "a42760f6c5a6cda8c31c9f1232604157c3bddbb08a253770ac6d0d7a969e7d3c",
+      "body_exact_final_and_archive": true,
+      "declared_length_hash_exact": true,
+      "author_url_timestamps_exact": true
+    },
+    {
+      "id": 7417438945,
+      "path": "docs/reviews/ssd-r002d-refiling-20261205/comment-7417438945.md.json",
+      "bytes": 4594,
+      "sha256": "50e3aaa45a97b499487c20398bfd271c852b008e51960bc9e9f87db21097a5fa",
+      "body_exact_final_and_archive": true,
+      "declared_length_hash_exact": true,
+      "author_url_timestamps_exact": true
+    }
+  ],
+  "complete_original_specs": [
+    {
+      "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/SPR-RLGWO-Specification-20261204.md",
+      "bytes": 321660,
+      "sha256": "58200fe222ac7a6e7055983a7262bcf8335ce0bf8de520fdf8f1fa341e49eac1",
+      "exact": true
+    },
+    {
+      "path": "docs/reviews/ssd-r002d-refiling-20261205/ORIGINAL-SPECIFICATION.md.json",
+      "bytes": 60403,
+      "sha256": "49603d42cb0a4f3df903b580a7fbf3f0987341698d0fbfc7480dc61b0708d19f",
+      "exact": true
+    }
+  ],
+  "proper_filings": [
+    {
+      "issue": 336,
+      "state": "closed",
+      "state_reason": "completed",
+      "updated_at": "2026-12-05T16:33:37Z",
+      "bytes": 62880,
+      "sha256": "a622d27b22db904844912e9d3ec23d2be65f5df8a721cc14a62f4d0b60e54ab6",
+      "all_prior_comments": [
+        {
+          "id": 7440784221,
+          "bytes": 59723,
+          "sha256": "a5d283902135af1905605fa863a787d6e2d221d7b91e966c1c939444be7b720c",
+          "body_and_url_exact": true
+        },
+        {
+          "id": 7440784567,
+          "bytes": 59565,
+          "sha256": "ee97b7b565f0537ac1072237ebc93e4c7832b96449e444ce1413a3d96972f71e",
+          "body_and_url_exact": true
+        },
+        {
+          "id": 7440784930,
+          "bytes": 60671,
+          "sha256": "b6894dc0b2352a253c71aac0d5c7e5a869fa4476c91b63ca2516c294c75053ca",
+          "body_and_url_exact": true
+        },
+        {
+          "id": 7440785364,
+          "bytes": 20544,
+          "sha256": "0d793481a00d89dab1009bc313930d837eb8852ddca39925513b2a8f5f52e1a8",
+          "body_and_url_exact": true
+        },
+        {
+          "id": 7440785683,
+          "bytes": 5320,
+          "sha256": "b1d2700877bc85014c576877b58efc58aad19fc47f0882a88d04e88c2058cf51",
+          "body_and_url_exact": true
+        },
+        {
+          "id": 7440820290,
+          "bytes": 7480,
+          "sha256": "aceb0bde3cb168f9dfe70d9e2ed37454b4b3ed3fbb4311a3c1607f3afd835f22",
+          "body_and_url_exact": true
+        },
+        {
+          "id": 7441401733,
+          "bytes": 3510,
+          "sha256": "337e2ed900fedf86a98476785679be6cdf166b19e34eca97c19787baba6799cd",
+          "body_and_url_exact": true
+        }
+      ],
+      "additional_comment_ids": [],
+      "full_original_receiving_body_exact": true
+    },
+    {
+      "issue": 337,
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-12-05T17:34:27Z",
+      "bytes": 54692,
+      "sha256": "a1ba99dbce6c884c3486d12f1a8760e30bd66685927f2ed62919ac162cc52810",
+      "all_prior_comments": [
+        {
+          "id": 7441218583,
+          "bytes": 37058,
+          "sha256": "59b7fae141b9a87b87ef0e39d7a1b6ea6492c685195577414cc9663fb2a0c62f",
+          "body_and_url_exact": true
+        },
+        {
+          "id": 7441218863,
+          "bytes": 40350,
+          "sha256": "73dbcb800ffb0caed3685edca4269bf2b871acd5105e46e5a1d7db9555ffdf96",
+          "body_and_url_exact": true
+        },
+        {
+          "id": 7441219188,
+          "bytes": 53796,
+          "sha256": "bb0f116785b69702cf45da5cf52d8590923aba07c7940c84b1e627fa75cc3da3",
+          "body_and_url_exact": true
+        },
+        {
+          "id": 7441219545,
+          "bytes": 53910,
+          "sha256": "0dacffe32c9fd68e052e1cac900e1b2cc05f8ef19fb5fbdc12e91c77bd4deb87",
+          "body_and_url_exact": true
+        },
+        {
+          "id": 7441219987,
+          "bytes": 54559,
+          "sha256": "7cc2cb35f80e5774ca9a745ec70dd651d95209b342ec8ab2739027a013f6d469",
+          "body_and_url_exact": true
+        },
+        {
+          "id": 7441220399,
+          "bytes": 41661,
+          "sha256": "dceb59011d52ac3ac11292b187dc414fac803e3d13ff82e5f0bbe6f3a080b330",
+          "body_and_url_exact": true
+        },
+        {
+          "id": 7441220697,
+          "bytes": 21052,
+          "sha256": "db0849b042488b40e6e7fd57f1cedc0f99a898f4a6cd815b1e211ab8ce5549ae",
+          "body_and_url_exact": true
+        }
+      ],
+      "additional_comment_ids": [],
+      "original_complete_body_exact_suffix": true,
+      "new_prefix": {
+        "bytes": 1580,
+        "sha256": "cfdcde7a6235ee8e539cdaad1d81f465669a047c32bc90ef413dcd3922861ff1"
+      },
+      "current_route_exact": true
+    },
+    {
+      "issue": 338,
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-12-05T17:34:28Z",
+      "bytes": 59097,
+      "sha256": "cb7b931e619c6c3437442f6bd90fd095cc529758388aafb3f24fbb86ef2009fa",
+      "all_prior_comments": [
+        {
+          "id": 7441265273,
+          "bytes": 32801,
+          "sha256": "b3f2e76ce53ac5d3e3856066d4b6e39cf1ee67316d0edca627a19784b2ce90ef",
+          "body_and_url_exact": true
+        },
+        {
+          "id": 7441265907,
+          "bytes": 57925,
+          "sha256": "bbbc64f7a4f46be769d5209c28257ddea2470e713fff0d29db8948c3a002e992",
+          "body_and_url_exact": true
+        },
+        {
+          "id": 7441266517,
+          "bytes": 42317,
+          "sha256": "c10f070dae8adfe17efb6e400ba3ee6b18dc55cb0168c91ef31270bb5af2970c",
+          "body_and_url_exact": true
+        },
+        {
+          "id": 7441267041,
+          "bytes": 26364,
+          "sha256": "ae29cd66a3ac7cc318d5940745e5763773196ffde788893440ef317bcc78b0aa",
+          "body_and_url_exact": true
+        },
+        {
+          "id": 7441267600,
+          "bytes": 19089,
+          "sha256": "272a5eb9e22a086b1a525670af8b1dece021c9c2026d926771f7aeb69f3a489f",
+          "body_and_url_exact": true
+        },
+        {
+          "id": 7441268162,
+          "bytes": 33207,
+          "sha256": "15420eef34b2249243ebcf77e8a23b706e99154436016dbc409e5205e60475d8",
+          "body_and_url_exact": true
+        }
+      ],
+      "additional_comment_ids": [],
+      "original_complete_body_exact_suffix": true,
+      "new_prefix": {
+        "bytes": 1580,
+        "sha256": "cfdcde7a6235ee8e539cdaad1d81f465669a047c32bc90ef413dcd3922861ff1"
+      },
+      "current_route_exact": true
+    },
+    {
+      "issue": 339,
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-12-05T17:34:30Z",
+      "bytes": 63441,
+      "sha256": "f44198dfbf70d210492b90225d22bfc248800e8d2ded856f1b08cfed37cffa91",
+      "all_prior_comments": [
+        {
+          "id": 7441298209,
+          "bytes": 51042,
+          "sha256": "845dceb6af7c5afb1c0418dee7cf98a53abfe8cb4e23a8f9f466d1d65fc7a33b",
+          "body_and_url_exact": true
+        },
+        {
+          "id": 7441299103,
+          "bytes": 57779,
+          "sha256": "3d29b27862c92f7392a1106f711126a468379a130631946291b10ea3f382d96f",
+          "body_and_url_exact": true
+        },
+        {
+          "id": 7441299778,
+          "bytes": 41392,
+          "sha256": "9992ae48a481b2a82c86cc4b30b1bed60d97d30b668c149c64ae3601879766cc",
+          "body_and_url_exact": true
+        },
+        {
+          "id": 7441300353,
+          "bytes": 47338,
+          "sha256": "edc6d126c24a3f34834c82346c14af9f7a49f39625f2c00a1e6ee04a03152f65",
+          "body_and_url_exact": true
+        },
+        {
+          "id": 7441300967,
+          "bytes": 17665,
+          "sha256": "b05e5c6ff2b12862f8cbca30889c1664602519d2a9ac0a407c681ca9a72205d4",
+          "body_and_url_exact": true
+        },
+        {
+          "id": 7441301591,
+          "bytes": 20915,
+          "sha256": "b47cfda63e3fb00ad9d47af4bfb7db038df3f6dced7c2cb9dbb2566f43a617b8",
+          "body_and_url_exact": true
+        },
+        {
+          "id": 7441302237,
+          "bytes": 31474,
+          "sha256": "7b2b923516d9afe3a2cbb71f6b9efa8051fb2bc8ffa91a47e7467f6ebb5bcfe9",
+          "body_and_url_exact": true
+        },
+        {
+          "id": 7441302825,
+          "bytes": 39985,
+          "sha256": "c2daf38a1f54d2b124225cdd2b2a4eecfab5957a473284a44d2232736ec7b564",
+          "body_and_url_exact": true
+        },
+        {
+          "id": 7441327966,
+          "bytes": 5655,
+          "sha256": "6fa1f76a0fc47cade5bf15c61db721b8b2a2db38dc2d2f032f77c0a22d3e0aff",
+          "body_and_url_exact": true
+        },
+        {
+          "id": 7441470625,
+          "bytes": 2554,
+          "sha256": "c74a7ce8777d8eddb7820979644dd0f5f7ff847ec487ef89a3e7ddcd069b56a2",
+          "body_and_url_exact": true
+        }
+      ],
+      "additional_comment_ids": [
+        7442275159
+      ],
+      "original_complete_body_exact_suffix": true,
+      "new_prefix": {
+        "bytes": 1580,
+        "sha256": "cfdcde7a6235ee8e539cdaad1d81f465669a047c32bc90ef413dcd3922861ff1"
+      },
+      "current_route_exact": true
+    }
+  ],
+  "pr_routes": [
+    {
+      "number": 333,
+      "head": "99658af477e2e17206f9fa044edaa20f4aa21a3b",
+      "base": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+      "draft": true,
+      "state": "open",
+      "merged": false,
+      "updated_at": "2026-12-05T17:34:26Z",
+      "bytes": 16857,
+      "sha256": "6a7b5daeda29c215daeb0cc240c3ddef9bd7d90605da92069e76c58396c6469b",
+      "exact_head_base_and_reserved_lifecycle": true,
+      "actual_final_route": true,
+      "no_retiring_issue_url": true
+    },
+    {
+      "number": 340,
+      "head": "f06af074163b33ac5364de6e07f87b6e91266240",
+      "base": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+      "draft": true,
+      "state": "open",
+      "merged": false,
+      "updated_at": "2026-12-05T17:34:59Z",
+      "bytes": 7033,
+      "sha256": "f09ba77012ef32e793d0c055d5f18dadef53b433e8519208f7763940cb0be44c",
+      "exact_head_base_and_reserved_lifecycle": true,
+      "actual_final_route": true,
+      "no_retiring_issue_url": true
+    }
+  ],
+  "binding_current_comments": [
+    {
+      "kind": "handback",
+      "id": 7442275159,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339#issuecomment-7442275159",
+      "updated_at": "2026-12-05T17:33:34Z",
+      "bytes": 7167,
+      "sha256": "56ee768c9ddbf16100a8d699213cfc98a3afc42534cc2360d33abc5e414d22b1",
+      "exact_live_comment": true
+    },
+    {
+      "kind": "owner_reservation",
+      "id": 7441470625,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339#issuecomment-7441470625",
+      "updated_at": "2026-12-05T16:38:16Z",
+      "bytes": 2554,
+      "sha256": "c74a7ce8777d8eddb7820979644dd0f5f7ff847ec487ef89a3e7ddcd069b56a2",
+      "exact_live_comment": true
+    }
+  ],
+  "external_reference_postimages": [
+    {
+      "carrier": 197,
+      "kind": "comment",
+      "id": 7308348011,
+      "bytes": 1454,
+      "sha256": "31572c4dc98801ccb148bbf8e37e847422af9328cf391d948e0a8ff80bd2f55f",
+      "exact_previous_verified_postimage": true,
+      "no_retiring_url": true
+    },
+    {
+      "carrier": 329,
+      "kind": "comment",
+      "id": 7438108755,
+      "bytes": 3345,
+      "sha256": "32b5f537f15812333c53f50c7d64e0dc6523ac41a0b5aa13f75c715de2bef33f",
+      "exact_previous_verified_postimage": true,
+      "no_retiring_url": true
+    },
+    {
+      "carrier": 330,
+      "kind": "comment",
+      "id": 7432674593,
+      "bytes": 10371,
+      "sha256": "2612020ce183438faf0316a36f75f58199cdd551e74f1c9a567486c1babd72d7",
+      "exact_previous_verified_postimage": true,
+      "no_retiring_url": true
+    },
+    {
+      "carrier": 332,
+      "kind": "comment",
+      "id": 7438120390,
+      "bytes": 2749,
+      "sha256": "2a70f767916b50d86ef8007c3b5ccb6cb9310e2c97c61b95f8b8428cf45bfd4a",
+      "exact_previous_verified_postimage": true,
+      "no_retiring_url": true
+    },
+    {
+      "carrier": 334,
+      "kind": "comment",
+      "id": 7438120792,
+      "bytes": 2589,
+      "sha256": "3aad5b831dadbebb0108f9c0fd209af99314edb086d5ea64d1e73c6066b35e8e",
+      "exact_previous_verified_postimage": true,
+      "no_retiring_url": true
+    },
+    {
+      "carrier": 335,
+      "kind": "comment",
+      "id": 7438109031,
+      "bytes": 3383,
+      "sha256": "a8726bca760be8b4ef5876965626b140693c2a9b1dfd9259264141642a1adb82",
+      "exact_previous_verified_postimage": true,
+      "no_retiring_url": true
+    },
+    {
+      "carrier": 330,
+      "kind": "pr",
+      "id": 330,
+      "bytes": 14498,
+      "sha256": "c26af61b580c03175f8116e89c64ca6d5080b0368300fbaf1342a90f0108870f",
+      "exact_previous_verified_postimage": true,
+      "no_retiring_url": true
+    }
+  ],
+  "registry": {
+    "count": 70,
+    "distinct_identifiers": 70,
+    "distinct_ordinals": 70,
+    "distinct_maintained_issues": 70,
+    "gaps": [
+      {
+        "unallocated_identity": "R003E",
+        "reason": "No standalone SSS synthesis order; synthesis remains separately accountable within its actual constituent owner."
+      },
+      {
+        "unallocated_identity": "R0042",
+        "reason": "Historical unallocated BWP container draft; no standalone issue or current owner."
+      }
+    ],
+    "next_unreserved": "R0049",
+    "high_water": "R0048",
+    "relevant_mappings": {
+      "R-002D": 336,
+      "R-0046": 337,
+      "R-0047": 338,
+      "R-0048": 339
+    }
+  },
+  "contrary_main_navigation_check": [
+    {
+      "path": "docs/portal/pages/research-lineage-system-identification.html",
+      "bytes": 10508,
+      "sha256": "d4be7a11fc45dfc1b75101e2e3439ba692b15bad53ee011ed40d67a031d82b23",
+      "retiring_url_occurrences": 0,
+      "zero": true
+    },
+    {
+      "path": "docs/research/genealogy/current-programme/v1/families/spr/current/SOURCES.md",
+      "bytes": 13400,
+      "sha256": "aed0414c80822c46f0248864e49f80507a5ef29d2767d3a5288a57c11dcdffcd",
+      "retiring_url_occurrences": 0,
+      "zero": true
+    }
+  ],
+  "separate_canonical_occurrence": {
+    "run_id": 47548464672,
+    "head_sha": "f06af074163b33ac5364de6e07f87b6e91266240",
+    "status": "in_progress",
+    "conclusion": null,
+    "updated_at": "2026-12-05T17:32:50Z",
+    "judgment": "NONVERDICT; terminal qualification belongs to separate receiving and cannot be inferred from this filing PASS"
+  },
+  "errors": [],
+  "filing_publication_and_current_routes": "PASS",
+  "deletion_safety": "PASS: #308 is safe for the owner's manual deletion on the observed final publication and surviving current routes.",
+  "reserved_effects": [
+    "No deletion performed; actual absence and physical duplicate removal are not yet observed",
+    "All three SPR accepting decisions, integration authorization and closures remain owner-reserved",
+    "Candidate canonical qualification remains separate; this PASS does not authorize integration or waive gates"
+  ]
+}

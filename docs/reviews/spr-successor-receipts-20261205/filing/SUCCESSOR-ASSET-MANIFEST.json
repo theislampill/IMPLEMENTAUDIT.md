@@ -1,0 +1,37 @@
+{
+  "schema": "spr.independent.filing.successor.assets.v1",
+  "reviewed_tree": "aa7c7f9492f4045d543f2363a98e5cd2a11e1fe0",
+  "disposition": "PASS at staged-candidate and observed external-correction scope; deletion-safety provisional pending actual publication/current-route readback",
+  "files": [
+    {
+      "name": "SUCCESSOR-EXTERNAL-CHECKS.json",
+      "path": "/tmp/spr-successor-20261205/reviews/filing/SUCCESSOR-EXTERNAL-CHECKS.json",
+      "bytes": 1958,
+      "sha256": "1d40eddbf92549ecbe785db67cf8d3614bd28f05567c0378dda2ab7e840a42c8"
+    },
+    {
+      "name": "SUCCESSOR-EXTERNAL-LIVE-READBACK.json",
+      "path": "/tmp/spr-successor-20261205/reviews/filing/SUCCESSOR-EXTERNAL-LIVE-READBACK.json",
+      "bytes": 96296,
+      "sha256": "6a97fc17ffce3199389e10e08afb6dfd15b51222cbeac898fd68cc3421534c6d"
+    },
+    {
+      "name": "SUCCESSOR-INDEPENDENT-REVIEW.md",
+      "path": "/tmp/spr-successor-20261205/reviews/filing/SUCCESSOR-INDEPENDENT-REVIEW.md",
+      "bytes": 14142,
+      "sha256": "15d669196053e913c726012a5a874ba6fd2aee0006d8b6806fd66d9663c16f75"
+    },
+    {
+      "name": "SUCCESSOR-PRESERVATION-AND-ROUTES.json",
+      "path": "/tmp/spr-successor-20261205/reviews/filing/SUCCESSOR-PRESERVATION-AND-ROUTES.json",
+      "bytes": 11250,
+      "sha256": "8599d4b9a09a83430d438a454bbc2f22dcdbd35af71fd13b43021e41a0e52f2e"
+    },
+    {
+      "name": "SUCCESSOR-SUBJECT-MANIFEST.json",
+      "path": "/tmp/spr-successor-20261205/reviews/filing/SUCCESSOR-SUBJECT-MANIFEST.json",
+      "bytes": 2876,
+      "sha256": "127823d3f5eb9960db4483667950b8da7bd95c57f6591a357c1b260c61f5abe3"
+    }
+  ]
+}

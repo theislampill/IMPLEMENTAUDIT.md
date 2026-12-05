@@ -1,0 +1,109 @@
+diff --git a/scripts/check-public-claim-boundaries.sh b/scripts/check-public-claim-boundaries.sh
+index 654cee82..128751f0 100755
+--- a/scripts/check-public-claim-boundaries.sh
++++ b/scripts/check-public-claim-boundaries.sh
+@@ -213,6 +213,24 @@ proof_exempt_prefixes = (
+ )
+ 
+ 
++checksum_denial_pattern = re.compile(
++    r"(?<!\w)" + re.escape(
++        "checksums establish integrity; not signatures, provenance, marketplace "
++        "installation or universal host support"
++    ) + r"(?=\s*(?:[.|\"<]|$))",
++    re.IGNORECASE,
++)
++
++
++def mask_explicit_denials(line):
++    # Preserve exact historical wording without granting its negative context
++    # to another claim. A complete denial ends at a sentence/cell/value boundary;
++    # an extended affirmative statement must remain visible to the scanner.
++    if "checksums establish integrity;" not in line.lower():
++        return line
++    return checksum_denial_pattern.sub("checksum integrity limitation", line)
++
++
+ scientific_example_patterns = tuple(
+     re.compile(re.escape(clause), re.IGNORECASE)
+     for clause in (
+@@ -251,7 +269,7 @@ def check_proof_wording(path, text):
+     for line_no, line in enumerate(text.splitlines(), start=1):
+         if not proof_verdict_re.search(line):
+             continue
+-        claim_line = mask_scientific_examples(line)
++        claim_line = mask_scientific_examples(mask_explicit_denials(line))
+         if not proof_verdict_re.search(claim_line):
+             continue
+         if proof_qualifier_re.search(claim_line):
+@@ -329,7 +347,10 @@ for path in Path(".").rglob("*"):
+     lowered = text.lower()
+     # Reuse each exact residual line across claim classes. Large normalized
+     # research files do not need the same example matching repeated per rule.
+-    claim_lines = [mask_scientific_examples(line) for line in lowered.splitlines()]
++    claim_lines = [
++        mask_scientific_examples(mask_explicit_denials(line))
++        for line in lowered.splitlines()
++    ]
+ 
+     if len(path.parts) >= 3 and path.parts[0] == "docs" and path.parts[1] == "portal":
+         for phrase, reason in portal_public_phrases:
+diff --git a/tests/docs-portal.test.sh b/tests/docs-portal.test.sh
+index 3d7342b9..dc33aaa9 100644
+--- a/tests/docs-portal.test.sh
++++ b/tests/docs-portal.test.sh
+@@ -1219,6 +1219,32 @@ unsupported_classes = (
+     ("This package supports auto-" + "install.", "auto-" + "install claim"),
+     ("Attestation " + "generated.", "attestation claim"),
+ )
++
++# The preserved checksum statement explicitly denies stronger evidence. Only
++# that complete clause is permitted; separate or extended positive claims must
++# still fail, including in the Markdown archive form that exposed the defect.
++checksum_denial = (
++    "Checksums establish integrity; not signatures, provenance, marketplace "
++    "installation or universal " + "host support"
++)
++unsupported_host = "This package provides universal " + "host support."
++for kind in ("html", "json", "md"):
++    checks.extend([
++        (checksum_denial, True, "universal host", kind),
++        ("| Evidence | " + checksum_denial + " |", True, "universal host", kind),
++        (checksum_denial.upper(), True, "universal host", kind),
++        (unsupported_host, False, "universal host", kind),
++        (unsupported_host + " " + checksum_denial + ".", False, "universal host", kind),
++        (checksum_denial + ". " + unsupported_host, False, "universal host", kind),
++        (checksum_denial.replace("not signatures", "signatures"), False, "universal host", kind),
++        (checksum_denial + " is advertised.", False, "universal host", kind),
++    ])
++    for unsupported, reason in unsupported_classes:
++        checks.extend([
++            (unsupported + " " + checksum_denial + ".", False, reason, kind),
++            (checksum_denial + ". " + unsupported, False, reason, kind),
++        ])
++
+ for scientific_example in [*scientific_examples[13:], scientific_separation]:
+     for unsupported, reason in unsupported_classes:
+         for kind in ("html", "json"):
+@@ -1260,12 +1286,17 @@ with tempfile.TemporaryDirectory(prefix="claim-language-") as directory:
+     )
+     assert baseline.returncode == 0, ("unchanged source anchors", baseline.stdout, baseline.stderr)
+     for number, (text, allowed, reason, kind) in enumerate(checks, start=1):
+-        relative = ("docs/portal/pages/claim-language-case.html" if kind == "html"
+-                    else "docs/research/claim-language-case.json")
++        relative = {
++            "html": "docs/portal/pages/claim-language-case.html",
++            "json": "docs/research/claim-language-case.json",
++            "md": "docs/reviews/claim-language-case.md",
++        }[kind]
+         fixture = fixture_root / relative
+         fixture.parent.mkdir(parents=True, exist_ok=True)
+-        fixture.write_text("<p>" + text + "</p>\n" if kind == "html"
+-                           else json.dumps({"counterexample": text}) + "\n", encoding="utf-8")
++        payload = ("<p>" + text + "</p>\n" if kind == "html" else
++                   json.dumps({"counterexample": text}) + "\n" if kind == "json" else
++                   text + "\n")
++        fixture.write_text(payload, encoding="utf-8")
+         result = subprocess.run(
+             ["bash", "scripts/check-public-claim-boundaries.sh"],
+             cwd=fixture_root, capture_output=True, text=True,

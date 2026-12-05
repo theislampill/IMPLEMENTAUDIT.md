@@ -1,0 +1,1197 @@
+{
+  "reviewer": "/root/whole_result_review",
+  "observed_at_utc": "2026-12-05T17:17:51.712481+00:00",
+  "method": "Immutable Git tree/blob/mode and SHA-256 comparison; no research, behavior, project test or CI reruns.",
+  "subjects": {
+    "frozen_implementation": {
+      "object": "99658af477e2e17206f9fa044edaa20f4aa21a3b",
+      "type": "commit",
+      "tree": "89b757ad045f5bd5c52c9b388f786b5fd4460ce2"
+    },
+    "initial_filing": {
+      "object": "f0ea4d3bd11fa3cf8fe676d9a0373327ebfeb458",
+      "type": "commit",
+      "tree": "6dbb9629c48f57e417b1588493a91706d7a30c28"
+    },
+    "corrected_staged_tree": {
+      "object": "aa7c7f9492f4045d543f2363a98e5cd2a11e1fe0",
+      "type": "tree",
+      "tree": "aa7c7f9492f4045d543f2363a98e5cd2a11e1fe0"
+    },
+    "observed_main": {
+      "object": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+      "type": "commit",
+      "tree": "2717e0d0ef854e56d212edd61916b0469b9a36ff"
+    }
+  },
+  "skill_sources": {
+    "frozen_count": 70,
+    "initial_filing_count": 70,
+    "corrected_count": 70,
+    "filing_to_corrected_differences": [],
+    "frozen_to_corrected_differences": [
+      {
+        "path": "skills/implementaudit/references/identity-namespaces.json",
+        "before": {
+          "mode": "100644",
+          "type": "blob",
+          "oid": "4aaafbf4663b8bee799ed75097f87f8562c568c4"
+        },
+        "after": {
+          "mode": "100644",
+          "type": "blob",
+          "oid": "52361d3bcb7a907fe032b3463105605dbef2e84d"
+        }
+      },
+      {
+        "path": "skills/implementaudit/scripts/resolve-durable-identity.py",
+        "before": {
+          "mode": "100644",
+          "type": "blob",
+          "oid": "606cf1d6641397c76a6d820bfb939e772f3bbe2b"
+        },
+        "after": {
+          "mode": "100644",
+          "type": "blob",
+          "oid": "49ea963c5e28aa714485302a6473449326af8a3c"
+        }
+      }
+    ]
+  },
+  "all_filing_to_corrected_differences": [
+    {
+      "path": "docs/maintenance/rlgwo-registry/CURRENT.json",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "51acab2086c981ca0cdfe7fa50e512e7f500ec14"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "339dc3b78b14963f0503a398172c579121532472"
+      }
+    },
+    {
+      "path": "docs/portal/pages/research-lineage-system-identification.html",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "39518157a3f613e86aae60c67a4cff413c5c91e6"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "8d942899b27535eb1f4b505b70dca293f0350d19"
+      }
+    },
+    {
+      "path": "docs/research/genealogy/current-programme/v1/families/spr/current/SOURCES.md",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "d04285d3b294218afb0849a51c85b7cc3a617782"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "8e5db4792bc48b866b4be217992bad2456ba38ee"
+      }
+    },
+    {
+      "path": "docs/research/native-receiving/spr-current-20261205/README.md",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "04b03b3971d320e79859f41b8618453805972339"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "41b0ee48add7d0b79636d7b093b8298a2a27a30e"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-filing-correction-20261205/CURRENT-ROUTES.md",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "64ede883f385c8a7945edaed854d5f56da83842c"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-filing-correction-20261205/OWNER-DIRECTIVE-RECEIVING.md",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "bb466e1d0fff77a34d1cf52d3bba37efe11184bd"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "8af6dea40946919aecee540481344c83595aeec8"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-successor-final-20261205/ADDITIONAL-REFERENCE-PREIMAGES-AND-CORRECTIONS.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "0aadb381ebdcf16a7ba41e78e9f5deabfece2d72"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-successor-final-20261205/ADDITIONAL-REFERENCE-READBACK.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "5f30ee31ac2742d4f6329a0d0af67ea6811664aa"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-successor-final-20261205/EXTERNAL-REFERENCE-CORRECTION-DRAFTS.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "1bf925b56a07a4308b869333cc4556a9d3cd7739"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-successor-final-20261205/EXTERNAL-REFERENCE-CORRECTION-READBACK.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "29f16e6e4a1074a77ad026287c4d0ec56de5806a"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-successor-final-20261205/EXTERNAL-REFERENCE-PREIMAGES.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "1a209d302685a124828ec44310f4f38fa09e8bbf"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-successor-final-20261205/README.md",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "bead4b22d87c04b140de6d4acb7527db08b38148"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-successor-final-20261205/TRACKER-CENSUS-BEFORE-CORRECTION.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "c87e23006409c41d5b537d967328630bea348288"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-successor-final-20261205/filing-initial/INITIAL-ASSET-MANIFEST.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "44eb17482a7c3799a2a105ea61204e23610ebafa"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-successor-final-20261205/filing-initial/INITIAL-INDEPENDENT-CHECKS.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "4adb7348ff0aaa62561bccf95deb9f3f390af64e"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-successor-final-20261205/filing-initial/INITIAL-INDEPENDENT-REVIEW.md.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "991bfdff880aca81aef2e1d74c2b8ded55ef8108"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-successor-final-20261205/filing-initial/binding-link-checks.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "b82e7ce6edd2d0bd67007141bd606e01d8e29a57"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-successor-final-20261205/filing-initial/constituent-publication-deltas.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "1f90966e100d380d654b27f99ab2371c8eb6f995"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-successor-final-20261205/filing-initial/external-reference-readback.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "4538daa98910975903b33549ee3af4b8db9eb01c"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-successor-final-20261205/filing-initial/fresh-four-filings-and-original-readback.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "341d8a3cc2fcd763a03b1acc328738a22d31f640"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-successor-final-20261205/filing-initial/main-and-historical-successor-readback.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "b0a36f708b4418744d8ee8756eb0b178a57af6d2"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-successor-final-20261205/filing-initial/original-provenance-readback.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "e8925fbad89c5d931ccd93e6ca50555c9089aa00"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-successor-final-20261205/filing-initial/published-archive-readback.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "46ba4e75b26f2c6a44edd911ddaf2f0a60e18d95"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-successor-final-20261205/filing-initial/ssd-publication-deltas.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "b32cc37278c393ece075a2a102f83e62754d0f37"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-successor-final-20261205/registry/01-durable-identity-contract.test.sh.log.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "4855413ac4b0f4b58529d9bff346cb62ebafa9c3"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-successor-final-20261205/registry/02-issue-ready-work-orders.test.sh.log.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "4141f5156a9b642428edbf75f43228c6be434b8a"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-successor-final-20261205/registry/FINAL-REVIEW.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "247000a2a70c48e09851481fc706141dd04919c2"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-successor-final-20261205/registry/PRESERVATION-MANIFEST.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "3ac892afb82e4c14336300951093b48f07a6dcff"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-successor-final-20261205/registry/REGISTRY-REVIEW.md",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "1931dc798e8730b83c6cecb01495adc87743d22b"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-successor-final-20261205/registry/focused-checks.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "99d2d6789f28c689faed9b12bb6ec44f05c3f813"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-successor-final-20261205/registry/initial-assessment.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "0624f87fa1a8b87dad68b16ccf0cd0594421cf5e"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-successor-final-20261205/registry/successor/01-whitespace.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "b15f3ee66fa0887fab75392605ebadb962fc5a29"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-successor-final-20261205/registry/successor/01-whitespace.log.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "b4886386b36b66b1845db8f592eefdc2e47c61e4"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-successor-final-20261205/registry/successor/02-agents-check.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "d6dfa656ca352b3f88a916dd73dfa0cf6709b68a"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-successor-final-20261205/registry/successor/02-agents-check.log.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "15b6862b7508d789bd3e0ba7cd00fb5670b6fe92"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-successor-final-20261205/registry/successor/03-agents-test.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "a8466691be7e79527ed6c155e3239d003ac9f014"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-successor-final-20261205/registry/successor/03-agents-test.log.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "5c8838f7f22a3aa04e9741e3e599598cf2896d76"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-successor-final-20261205/registry/successor/04-skill-check.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "046d2436310785a5d4e19ecfd6b99f23cf472250"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-successor-final-20261205/registry/successor/04-skill-check.log.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "c64676c32c7ed4a9ffb6e96ae4ef7f3a175de8f0"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-successor-final-20261205/registry/successor/05-skill-test.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "6d85b58545610802f141b1fc042363a199bf8050"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-successor-final-20261205/registry/successor/05-skill-test.log.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "49a9eb3502d1d2f562bd248ac624abc273f29c69"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-successor-final-20261205/registry/successor/06-dogfood-check.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "34bee78fcca8cc78f00322ed0bbec4b69a89aff3"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-successor-final-20261205/registry/successor/06-dogfood-check.log.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "c6e4471fd29f63e86aff2eef44b23eaaf5f0fb5b"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-successor-final-20261205/registry/successor/07-dogfood-test.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "97e44d0c848573292d38bb53d6c3d912311b5de1"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-successor-final-20261205/registry/successor/07-dogfood-test.log.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "abaae3e1db6b3d1de231ecb6695ac11c6b8de29e"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-successor-final-20261205/registry/successor/08-validation-registry.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "b193d06b9a02c57d8e267c6bb03c6f3d7cd894fc"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-successor-final-20261205/registry/successor/08-validation-registry.log.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "164e65b74b47da307dd2a1d94759aff8da2e4564"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-successor-final-20261205/registry/successor/09-durable-identity.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "08c70feb7994a110eb5de93f23defa9aa99b31ec"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-successor-final-20261205/registry/successor/09-durable-identity.log.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "d721a5ae9dd1649d4f06ea7b22c88e0a5d764ae2"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-successor-final-20261205/registry/successor/10-helper-check.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "421faa5bb8eb0d39dd1d396e3ef248938554c58b"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-successor-final-20261205/registry/successor/10-helper-check.log.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "db87638ecb1ecde1e371b63bb9d9421a7a16e39e"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-successor-final-20261205/registry/successor/12-docs-portal.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "90c369b038948dc97df98c785392b14b6b66ceae"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-successor-final-20261205/registry/successor/12-docs-portal.log.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "bedf93cdf52f63403e47951e03e61076e67eca17"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-successor-final-20261205/registry/successor/13-helper-check-after-cleanup.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "e2defb2a536a3a3cc53ec4cec1c5682fa59b9e9c"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-successor-final-20261205/registry/successor/13-helper-check-after-cleanup.log.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "fa91559bd61ed279e3f959bc73fa1cf5bd0c7798"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-successor-final-20261205/registry/successor/15-helper-check-repaired.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "26812e15a8d3ee3488cd67edecb88888e1d74d1d"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-successor-final-20261205/registry/successor/15-helper-check-repaired.log.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "36003d4cabd4d3327d5b65d8e5196a0ffeb55591"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-successor-final-20261205/registry/successor/16-helper-test.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "8f73e1615973213289d8525d5f79cf466d7ceb64"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-successor-final-20261205/registry/successor/16-helper-test.log.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "1126b82919e24b4da4c9db51271631ee6be8ec62"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-successor-final-20261205/registry/successor/focused-checks.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "16391a6327fe399909882392a2b5cdd2bda14732"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-successor-final-20261205/registry/successor/helper-repaired-results.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "94c30aac2daeac4af7befafc883544c14911546c"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-successor-final-20261205/registry/successor/helper-repaired-subject-after.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "6159310c0ff8983e0b360a04aae56b1654c34420"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-successor-final-20261205/registry/successor/helper-repaired-subject-before.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "6159310c0ff8983e0b360a04aae56b1654c34420"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-successor-final-20261205/registry/successor/helper-repaired-working-diff.patch.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "168a0e35a53dab7d90199bc49a7b4d1fd8292340"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-successor-final-20261205/registry/successor/helper-successor.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "ece3f21b9da572aecb8792806dc43355c13cd410"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-successor-final-20261205/registry/successor/reviewed-working-diff.patch.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "9f93131486d8a34f7b04a5fe3a37502cdbb3b05b"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-successor-final-20261205/registry/successor/reviewer-bytecode-cleanup.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "6ba75311415f0fb2f22559a25c1230d9707733e1"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-successor-final-20261205/registry/successor/subject-after.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "6cd536a094b64a9255ab8eb698b627a73da3ec7d"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-successor-final-20261205/registry/successor/subject-before.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "6cd536a094b64a9255ab8eb698b627a73da3ec7d"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-successor-final-20261205/whole-result/CRITERION-EVIDENCE-MATRIX.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "53f87334767cf39277edd17b120f381cf1912f92"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-successor-final-20261205/whole-result/PR333-COMMENTS-AT-RECEIVING.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "c5d96a138c7795e8c50bf58ec23870cdb735ec05"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-successor-final-20261205/whole-result/REVIEW-MANIFEST.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "4813307d9dd5a0ab3fdda22b73664c66bf4e19af"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-successor-final-20261205/whole-result/WHOLE-RESULT-REVIEW.md",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "031e608941cd65486a5cb95f589062a8a7c02039"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-successor-final-20261205/whole-result/immutable-checks.json",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "6704deea76c2bd85cd3d717aa6ec236cce02db06"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-successor-final-20261205/whole-result/verify_received.py",
+      "before": null,
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "6cb70ec205da8a05255c2ba642c231acc9a02e08"
+      }
+    },
+    {
+      "path": "scripts/check-helper-reachability.sh",
+      "before": {
+        "mode": "100755",
+        "type": "blob",
+        "oid": "12c11b9a0ff1d2d1ee1e0a9c6ad71d97025f5987"
+      },
+      "after": {
+        "mode": "100755",
+        "type": "blob",
+        "oid": "ffebb4e87a6c998c2ecc69634eee7d6888ad99d9"
+      }
+    },
+    {
+      "path": "tests/durable-identity-contract.test.sh",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "4179f4a4dfd640279daffd3f7bc7879619ff483e"
+      },
+      "after": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "583bef973dd7b45492f6c72e21d8a6c95e8fe522"
+      }
+    }
+  ],
+  "retained_scientific_and_behavioral_scopes": {
+    "docs/research/genealogy/current-programme/v1/families/spr/current": {
+      "frozen_leaves": 21,
+      "corrected_leaves": 21,
+      "differences": [
+        {
+          "path": "docs/research/genealogy/current-programme/v1/families/spr/current/SOURCES.md",
+          "before": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "d04285d3b294218afb0849a51c85b7cc3a617782"
+          },
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "8e5db4792bc48b866b4be217992bad2456ba38ee"
+          }
+        }
+      ]
+    },
+    "docs/research/native-receiving/spr-current-20261205": {
+      "frozen_leaves": 86,
+      "corrected_leaves": 86,
+      "differences": [
+        {
+          "path": "docs/research/native-receiving/spr-current-20261205/README.md",
+          "before": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "04b03b3971d320e79859f41b8618453805972339"
+          },
+          "after": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "41b0ee48add7d0b79636d7b093b8298a2a27a30e"
+          }
+        }
+      ]
+    },
+    "docs/reviews/spr-current-20261205": {
+      "frozen_leaves": 15,
+      "corrected_leaves": 15,
+      "differences": []
+    },
+    ".github/workflows": {
+      "frozen_leaves": 3,
+      "corrected_leaves": 3,
+      "differences": []
+    }
+  },
+  "original_review_preservation": [
+    {
+      "file": "WHOLE-RESULT-REVIEW.md",
+      "bytes": 35402,
+      "sha256": "ef1bbab8f13a8f342a0d7e445c16d89723b4e5bc1ec57bf8c4bdc7ef3d1e8316",
+      "equals_final_independent_original": true
+    },
+    {
+      "file": "CRITERION-EVIDENCE-MATRIX.json",
+      "bytes": 59243,
+      "sha256": "a07f95a020f7d348bbf21e3a1f1ba3a5c06262721314dccdae3b23a23677fdd4",
+      "equals_final_independent_original": true
+    },
+    {
+      "file": "immutable-checks.json",
+      "bytes": 481660,
+      "sha256": "cc1393a300a6f57704536e937b5ccc92cc3cc284007ee744bbcc4df02c056980",
+      "equals_final_independent_original": true
+    },
+    {
+      "file": "REVIEW-MANIFEST.json",
+      "bytes": 751,
+      "sha256": "e4cdd51126fa34bd2ad4007ef21e286e86d63d096599fee08e3ea5b18e3595fa",
+      "equals_final_independent_original": true
+    },
+    {
+      "file": "verify_received.py",
+      "bytes": 11815,
+      "sha256": "fd5cf05f55fc34d08f204435d1ca123d3df14d4e241200120f98655a8a7760e0",
+      "equals_final_independent_original": true
+    }
+  ],
+  "registry_review_input_comparison": [
+    {
+      "path": "docs/maintenance/rlgwo-registry/CURRENT.json",
+      "expected_sha256": "1d80933cbcaafef7564df70a337a2e6ed954af548f5822d47013b9533d4cf47a",
+      "actual_sha256": "1d80933cbcaafef7564df70a337a2e6ed954af548f5822d47013b9533d4cf47a",
+      "equal": true,
+      "bytes": 31744
+    },
+    {
+      "path": "scripts/check-durable-identities.py",
+      "expected_sha256": "4be445f6bca82fb9e5e77f559dbfadccd9cc11fbbf4dbdd41771956b1d16ee45",
+      "actual_sha256": "4be445f6bca82fb9e5e77f559dbfadccd9cc11fbbf4dbdd41771956b1d16ee45",
+      "equal": true,
+      "bytes": 7964
+    },
+    {
+      "path": "skills/implementaudit/references/identity-namespaces.json",
+      "expected_sha256": "b278725f9c8525e1bd61b008c666eb1f922f2f6e7ff8255f34f1a65c60f756fb",
+      "actual_sha256": "b278725f9c8525e1bd61b008c666eb1f922f2f6e7ff8255f34f1a65c60f756fb",
+      "equal": true,
+      "bytes": 1358
+    },
+    {
+      "path": "skills/implementaudit/scripts/resolve-durable-identity.py",
+      "expected_sha256": "dea440f5152e49edca9913956ad9705992b0e5ab24c72222526fb1aa01f6898c",
+      "actual_sha256": "dea440f5152e49edca9913956ad9705992b0e5ab24c72222526fb1aa01f6898c",
+      "equal": true,
+      "bytes": 7389
+    },
+    {
+      "path": "tests/durable-identity-contract.test.sh",
+      "expected_sha256": "5a44500ccfd4eef9ea98ba36894c65c52416518ecc18dd63872fa84512073e12",
+      "actual_sha256": "5a44500ccfd4eef9ea98ba36894c65c52416518ecc18dd63872fa84512073e12",
+      "equal": true,
+      "bytes": 11843
+    },
+    {
+      "path": "tests/issue-ready-work-orders.test.sh",
+      "expected_sha256": "7a634ecb013b86b023135fa3f16a023c3c0ace5cce354c44e42b773e04673385",
+      "actual_sha256": "7a634ecb013b86b023135fa3f16a023c3c0ace5cce354c44e42b773e04673385",
+      "equal": true,
+      "bytes": 40232
+    },
+    {
+      "path": "skills/implementaudit/references/issue-ready-work-orders.md",
+      "expected_sha256": "fc9bf75e9a4274af94b6df4ffc863eeae54dc096ea1422db5740b96030493b04",
+      "actual_sha256": "fc9bf75e9a4274af94b6df4ffc863eeae54dc096ea1422db5740b96030493b04",
+      "equal": true,
+      "bytes": 18210
+    },
+    {
+      "path": "docs/portal/pages/research-lineage-system-identification.html",
+      "expected_sha256": "cf83415417e37eb4d646fc56bf2aa6aeba593467bc5e41d9c45ea8b5d7ddd5cf",
+      "actual_sha256": "cf83415417e37eb4d646fc56bf2aa6aeba593467bc5e41d9c45ea8b5d7ddd5cf",
+      "equal": true,
+      "bytes": 11256
+    },
+    {
+      "path": "docs/research/genealogy/current-programme/v1/families/spr/current/SOURCES.md",
+      "expected_sha256": "f580924e363d4b505223ac15d34b61785130b51184ca7cf95ae3c00fc0a00879",
+      "actual_sha256": "f580924e363d4b505223ac15d34b61785130b51184ca7cf95ae3c00fc0a00879",
+      "equal": true,
+      "bytes": 14339
+    },
+    {
+      "path": "docs/research/native-receiving/spr-current-20261205/README.md",
+      "expected_sha256": "d3c88b4028a39c229e10077aec390535e0ff90faa8f648e1e2e3788d0ac829d4",
+      "actual_sha256": "ce8c59b676d1f228465c332ec1b1e1b4c67bb0417db13c9be9e3923383fb53d8",
+      "equal": false,
+      "bytes": 5436
+    },
+    {
+      "path": "scripts/check-helper-reachability.sh",
+      "expected_sha256": "870db517990377cc32524c168cf5a74db7d8111c7606c1dbbbd1c6628b8f8809",
+      "actual_sha256": "870db517990377cc32524c168cf5a74db7d8111c7606c1dbbbd1c6628b8f8809",
+      "equal": true,
+      "bytes": 49158
+    }
+  ],
+  "actual_semantic_owners": [
+    {
+      "path": "skills/implementaudit/SKILL.md",
+      "bytes": 21248,
+      "sha256": "f48feeb938a21516c7757915d59e313f49911acbbb587ce0b815fb14b5610bb7",
+      "equal_to_frozen": true
+    },
+    {
+      "path": "skills/implementaudit/references/planning-depth.md",
+      "bytes": 28581,
+      "sha256": "4dafa19bedfec632b73f101532c05b0e06c2c8bf1db70cb8f918863f00a43062",
+      "equal_to_frozen": true
+    },
+    {
+      "path": "skills/implementaudit/references/phase-design.md",
+      "bytes": 31583,
+      "sha256": "74ec7ca108c442618f14a6c8496f54b3af90dfec67175eb53d199796a805aa44",
+      "equal_to_frozen": true
+    },
+    {
+      "path": "skills/implementaudit/references/audit-playbook.md",
+      "bytes": 21451,
+      "sha256": "747afd4eb6b5ecccd3060324e487668a4eab98c54175ec6f16d53b333d1f3c98",
+      "equal_to_frozen": true
+    },
+    {
+      "path": "skills/implementaudit/references/transcript-contract.md",
+      "bytes": 37971,
+      "sha256": "3a04edbf8033b589e1ffae431e3eea163125331fa7d9d248c95ce7b5f4bd446a",
+      "equal_to_frozen": true
+    },
+    {
+      "path": "skills/audit-assess/SKILL.md",
+      "bytes": 2039,
+      "sha256": "6f5d5738b9efd5fa5d4c35868400220458a2f81179d4081fce508ef65c3f72e4",
+      "equal_to_frozen": true
+    }
+  ],
+  "received_registry_review": {
+    "path": "docs/reviews/spr-successor-final-20261205/registry/FINAL-REVIEW.json",
+    "sha256": "d439859b73ba3161ca9e7f0ac0bfcead964032ba8e2d1d2da59cf407b8f32c6b",
+    "verdict": "PASS_BOUNDED_SOURCE_AND_FOCUSED_GATES",
+    "canonical_correction_qualification": "PENDING_ONE_FINAL_TREE_CANONICAL_OCCURRENCE",
+    "passed_new_focused_commands": 12,
+    "accepting_authority": "NONE"
+  },
+  "later_readme_delta": {
+    "path": "docs/research/native-receiving/spr-current-20261205/README.md",
+    "old_link": "[The relocation manifest](../../../reviews/spr-filing-correction-20261205/RELOCATION-MANIFEST.json) resolves",
+    "new_link": "[The current receiving routes and exact relocation map](../../../reviews/spr-filing-correction-20261205/CURRENT-ROUTES.md) resolve",
+    "reversing_exact_single_link_change_recovers_registry_reviewed_sha256": "d3c88b4028a39c229e10077aec390535e0ff90faa8f648e1e2e3788d0ac829d4",
+    "no_other_readme_change_after_registry_review": true
+  },
+  "current_routes": {
+    "path": "docs/reviews/spr-filing-correction-20261205/CURRENT-ROUTES.md",
+    "sha256": "b99c23219f93091a0a7ae34f1b56377800919640c2884bc752cc374ca95b0983",
+    "archive_payload_bindings": [
+      {
+        "archive_commit": "9c7fc83b0d8e381610f29b7d6d872a07a1257ba0",
+        "path": "docs/reviews/ssd-r002d-refiling-20261205/comment-7308331336.md.json",
+        "bytes": 59575,
+        "sha256": "94f1779cdc015df861d62de2f64e2a32a83b9c054fe5b0a7a2dd63dc13e4ebf4",
+        "equal_to_corrected_tree": true
+      },
+      {
+        "archive_commit": "9c7fc83b0d8e381610f29b7d6d872a07a1257ba0",
+        "path": "docs/reviews/ssd-r002d-refiling-20261205/comment-7308332712.md.json",
+        "bytes": 59433,
+        "sha256": "9accf0b6c40ee5dadf34942e3845f105ae54c792feba3faae17851afab42cb25",
+        "equal_to_corrected_tree": true
+      },
+      {
+        "archive_commit": "9c7fc83b0d8e381610f29b7d6d872a07a1257ba0",
+        "path": "docs/reviews/ssd-r002d-refiling-20261205/comment-7308334039.md.json",
+        "bytes": 60560,
+        "sha256": "6f56dfe28ff645a217a8b62b974afaa033f6f7f29ba7c6e3f7bb8faee5f2f226",
+        "equal_to_corrected_tree": true
+      },
+      {
+        "archive_commit": "9c7fc83b0d8e381610f29b7d6d872a07a1257ba0",
+        "path": "docs/reviews/ssd-r002d-refiling-20261205/comment-7308335372.md.json",
+        "bytes": 20049,
+        "sha256": "00c90b15f20f0dfbc543126bcc92473a510afcba45194836bc3fe8ec4c35b2c8",
+        "equal_to_corrected_tree": true
+      },
+      {
+        "archive_commit": "9c7fc83b0d8e381610f29b7d6d872a07a1257ba0",
+        "path": "docs/reviews/ssd-r002d-refiling-20261205/comment-7417438945.md.json",
+        "bytes": 4772,
+        "sha256": "aafe631e29c65fc90b9ac521a068020cdba083ae270b0b94195477f39d11058a",
+        "equal_to_corrected_tree": true
+      },
+      {
+        "archive_commit": "9c7fc83b0d8e381610f29b7d6d872a07a1257ba0",
+        "path": "docs/reviews/spr-filing-correction-20261205/SPR-L1/historical-308/comment-7421841887.md",
+        "bytes": 60420,
+        "sha256": "7cf527239c3c2915d9e9ed2c1516348cccaf6ffb8cfdb58a2b230cf778782861",
+        "equal_to_corrected_tree": true
+      },
+      {
+        "archive_commit": "9c7fc83b0d8e381610f29b7d6d872a07a1257ba0",
+        "path": "docs/reviews/spr-filing-correction-20261205/SPR-L2/historical-308/comment-7421853731.md.json",
+        "bytes": 41106,
+        "sha256": "c643d1623c84d651997ab9699f650a1f4f9be9b3b15cf0277c41d8914a4f4c25",
+        "equal_to_corrected_tree": true
+      },
+      {
+        "archive_commit": "9c7fc83b0d8e381610f29b7d6d872a07a1257ba0",
+        "path": "docs/reviews/spr-filing-correction-20261205/SPR-L1/historical-308/comment-7421854637.md",
+        "bytes": 38864,
+        "sha256": "e7eae17c00d39fff32710573fe603c27f4b21c4b226561ccbf7c0e6b4bbbe8c3",
+        "equal_to_corrected_tree": true
+      },
+      {
+        "archive_commit": "9c7fc83b0d8e381610f29b7d6d872a07a1257ba0",
+        "path": "docs/reviews/spr-filing-correction-20261205/SPR-L2/historical-308/comment-7421858487.md.json",
+        "bytes": 61568,
+        "sha256": "c761aeec56be0bc7edebd0ad06f47ee757a6b78f62889f2c5ccb6266d11346b2",
+        "equal_to_corrected_tree": true
+      },
+      {
+        "archive_commit": "9c7fc83b0d8e381610f29b7d6d872a07a1257ba0",
+        "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7421859255.md",
+        "bytes": 58336,
+        "sha256": "7ccd272e3c13e86d32ee1e07600f85be43ac4f8cf5ab9cd6cc3fddbbb53a23d0",
+        "equal_to_corrected_tree": true
+      },
+      {
+        "archive_commit": "9c7fc83b0d8e381610f29b7d6d872a07a1257ba0",
+        "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7421859992.md",
+        "bytes": 61949,
+        "sha256": "70a2aec379dd1cace6468e2d970206605ae8fba092f73bdd706e64456d31c327",
+        "equal_to_corrected_tree": true
+      },
+      {
+        "archive_commit": "9c7fc83b0d8e381610f29b7d6d872a07a1257ba0",
+        "path": "docs/reviews/spr-filing-correction-20261205/SPR-L1/historical-308/comment-7421863788.md.json",
+        "bytes": 52069,
+        "sha256": "33f26b85cd9ecd4383e98532a8ace12abaa80f629f8c32e912083a94a027e675",
+        "equal_to_corrected_tree": true
+      },
+      {
+        "archive_commit": "9c7fc83b0d8e381610f29b7d6d872a07a1257ba0",
+        "path": "docs/reviews/spr-filing-correction-20261205/SPR-L2/historical-308/comment-7421864573.md.json",
+        "bytes": 61701,
+        "sha256": "b7433d3d8f23a6ca7298ef736ff76ac2c09448805331fcfe13083965cbb0f45f",
+        "equal_to_corrected_tree": true
+      },
+      {
+        "archive_commit": "9c7fc83b0d8e381610f29b7d6d872a07a1257ba0",
+        "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7421865427.md.json",
+        "bytes": 51900,
+        "sha256": "dabdf8b0c8fc991efd28d78dd921e47a48567707546f2514bfe80f293ee9a4a4",
+        "equal_to_corrected_tree": true
+      },
+      {
+        "archive_commit": "9c7fc83b0d8e381610f29b7d6d872a07a1257ba0",
+        "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7421877279.md",
+        "bytes": 16528,
+        "sha256": "1d84418a823c39bfa4577650b7de33179445bd62be4dac76e7157914f29b875f",
+        "equal_to_corrected_tree": true
+      },
+      {
+        "archive_commit": "9c7fc83b0d8e381610f29b7d6d872a07a1257ba0",
+        "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7433178047.md",
+        "bytes": 3362,
+        "sha256": "7f815e293b777e403fbb5803bc9cf61811bca385b37db69746a6555ba6e55d48",
+        "equal_to_corrected_tree": true
+      },
+      {
+        "archive_commit": "9c7fc83b0d8e381610f29b7d6d872a07a1257ba0",
+        "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7433338867.md",
+        "bytes": 1065,
+        "sha256": "3b3b81798e26b7695e6e8ea0cb2867801548740ea6a3d86c38c786fb4d320458",
+        "equal_to_corrected_tree": true
+      },
+      {
+        "archive_commit": "9c7fc83b0d8e381610f29b7d6d872a07a1257ba0",
+        "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7433408328.md",
+        "bytes": 872,
+        "sha256": "1f373f5df8621d0497fbe1a028ea737963e29804e89f062cb906ba784e1a8a28",
+        "equal_to_corrected_tree": true
+      },
+      {
+        "archive_commit": "9c7fc83b0d8e381610f29b7d6d872a07a1257ba0",
+        "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7433515569.md",
+        "bytes": 1789,
+        "sha256": "0f490bed5a8de8919e8c6967754a25be78b93f7a6bd3657478bd7fe29ea3c61e",
+        "equal_to_corrected_tree": true
+      },
+      {
+        "archive_commit": "9c7fc83b0d8e381610f29b7d6d872a07a1257ba0",
+        "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7433668660.md",
+        "bytes": 2306,
+        "sha256": "4da4052ce872132763374514f7d0ac8b48aab10f4e40b0e405312716ec4f866d",
+        "equal_to_corrected_tree": true
+      },
+      {
+        "archive_commit": "9c7fc83b0d8e381610f29b7d6d872a07a1257ba0",
+        "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7434443786.md",
+        "bytes": 8720,
+        "sha256": "77e5fdb0066734073208b5cec35c1100d1365d210295ab03f63e70c96191fd51",
+        "equal_to_corrected_tree": true
+      },
+      {
+        "archive_commit": "9c7fc83b0d8e381610f29b7d6d872a07a1257ba0",
+        "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7434516646.md",
+        "bytes": 743,
+        "sha256": "4ca345b00715a000ca6b011561a385a86e2124f4c6022aa2516316e4e00c510b",
+        "equal_to_corrected_tree": true
+      },
+      {
+        "archive_commit": "9c7fc83b0d8e381610f29b7d6d872a07a1257ba0",
+        "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7435562456.md",
+        "bytes": 5423,
+        "sha256": "0b6630412240e7a96256d3cab765f4c4d5f61af9140fb593da8fe6bf99884427",
+        "equal_to_corrected_tree": true
+      },
+      {
+        "archive_commit": "9c7fc83b0d8e381610f29b7d6d872a07a1257ba0",
+        "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7437271484.md",
+        "bytes": 20535,
+        "sha256": "a7da9b1091f7be9bad0da6d6839f89e9ffdf69f829b15185c19c9175314de06f",
+        "equal_to_corrected_tree": true
+      },
+      {
+        "archive_commit": "9c7fc83b0d8e381610f29b7d6d872a07a1257ba0",
+        "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7437458602.md",
+        "bytes": 50652,
+        "sha256": "c34dea61b17588cdb1f70aeaef08880161a68e3148527d11465eb921a00d08f1",
+        "equal_to_corrected_tree": true
+      },
+      {
+        "archive_commit": "9c7fc83b0d8e381610f29b7d6d872a07a1257ba0",
+        "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7438055477.md",
+        "bytes": 20118,
+        "sha256": "2819bced13ebba5c00b78e3b4c0658010f87fa231dd06fd072eb3cc7254c2354",
+        "equal_to_corrected_tree": true
+      },
+      {
+        "archive_commit": "9c7fc83b0d8e381610f29b7d6d872a07a1257ba0",
+        "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7438217770.md",
+        "bytes": 33949,
+        "sha256": "ef45f0223f2e94abf8b08d6bcf20dc57f9a2845a73eb778deef784fdd66bdb37",
+        "equal_to_corrected_tree": true
+      }
+    ]
+  },
+  "all_assertions_passed": true,
+  "receiving_errors": [
+    "First reviewer comparison invocation supplied an empty Git pathspec for the whole-tree inventory and exited before producing a result. The read-only comparator now uses the valid dot pathspec. A later reverse-link comparison initially omitted the accompanying resolves/resolve grammar change and correctly refused its equality assertion; the exact quoted link plus verb reproduces the reviewed hash. These were reviewer receiving errors, not repository source or project behavior failures. No project source changed."
+  ]
+}

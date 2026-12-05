@@ -1,0 +1,73 @@
+{
+  "reviewer": "/root/whole_result_review",
+  "observed_at_utc": "2026-12-05T17:30:10.550343+00:00",
+  "authority": "NONE",
+  "verdict": "PASS_BOUNDED_STATIC_REPAIR_REVIEW",
+  "base_commit": "2cba21af9ea660143a6ffa2404bef046ad19eb5a",
+  "base_tree": "aa7c7f9492f4045d543f2363a98e5cd2a11e1fe0",
+  "patch_sha256": "b3bfa5b66027751f7383a5d6a3e6b28bbffe81eefcad7b1657ea0d2c5bbdbcfd",
+  "patch_bytes": 5388,
+  "paths": [
+    {
+      "path": "scripts/check-public-claim-boundaries.sh",
+      "bytes": 17880,
+      "sha256": "6c3e4b4f01f7b902d70e1a17a2720aaee6c43933103f5d2b3eac9a3576cf25a5"
+    },
+    {
+      "path": "tests/docs-portal.test.sh",
+      "bytes": 61153,
+      "sha256": "93593ea76f6a9519eeb91c4e6895f89dd4fa72f63b2fcaa7e4ca1f1748eaa2fe"
+    }
+  ],
+  "working_source_unchanged_during_receiving": true,
+  "only_changed_paths_are_the_two_reviewed_files": true,
+  "all_skill_sources_unchanged": true,
+  "four_historical_archive_payloads": [
+    {
+      "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/issue-body-first-SPR-filing-exact.md",
+      "bytes": 64626,
+      "sha256": "e575cd5662d7e9900a533920633c8bd4789799cb5a923f6cf641a42c7ed40362",
+      "unchanged_from_failed_canonical_subject": true
+    },
+    {
+      "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/issue-body-before-correction.md",
+      "bytes": 65217,
+      "sha256": "cb337d3f60c8aca5604bd59e7cbb029b5f54cdf3f014bd124187bc79a1bc048d",
+      "unchanged_from_failed_canonical_subject": true
+    },
+    {
+      "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/final-convergence-issue-body.md",
+      "bytes": 65265,
+      "sha256": "2dd47709d7e0da53ce0aa45a578eb1051e906465d0eee9207eaeef6077b6a16a",
+      "unchanged_from_failed_canonical_subject": true
+    },
+    {
+      "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/pre-convergence-issue-body-exact.md",
+      "bytes": 65476,
+      "sha256": "48ab329c38b024436f35a116ad893e75437e80e9f2bec242301f53561a87edaa",
+      "unchanged_from_failed_canonical_subject": true
+    }
+  ],
+  "static_findings": [],
+  "static_reasoning": [
+    "The exact denial is replaced only at the declared word and sentence/cell/value boundaries, preserving every residual character outside the clause.",
+    "Both public unsupported-claim and proof-wording paths invoke the denial mask before scientific-example masking; the existing scientific fast return cannot bypass it.",
+    "No scan population, archive exception, negative-context rule, unsupported-claim class or scientific/native/authority contract changes.",
+    "48 new controls cover three carrier formats, table form/case, unsupported host positive, removed-not/affirmative extension and both orders of four other unsupported claim classes; existing controls remain."
+  ],
+  "focused_result": "PENDING_RECEIVING_FROM_EXECUTOR",
+  "successor_canonical_qualification": "PENDING_ACTUAL_NEW_OCCURRENCE",
+  "failed_canonical_occurrence": {
+    "run": 47547297965,
+    "job": 145758691366,
+    "actual_subject": "2cba21af9ea660143a6ffa2404bef046ad19eb5a",
+    "result": "FAIL_A6_P_PUBLIC_CLAIM_FALSE_POSITIVE"
+  },
+  "substantive_review_applicability": {
+    "R0046": "PASS_RETAINED",
+    "R0047": "PASS_RETAINED",
+    "R0048": "PASS_RETAINED",
+    "whole_result": "PASS_RETAINED"
+  },
+  "owner_acceptance_integration_closure": "RESERVED_ALL_THREE"
+}

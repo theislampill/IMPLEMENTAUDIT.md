@@ -1,0 +1,71 @@
+{
+  "source": "Parent-executed raw REST collection pass, independently inspected retained reduced receipt",
+  "observed_page_counts": [
+    100,
+    100,
+    100,
+    38
+  ],
+  "observed_record_count": 338,
+  "observation_window": "After external reference corrections at17:07 UTC and before PR340 creation at17:20 UTC on2026-12-05; exact per-page received times were not retained in this reduced pass.",
+  "not_retained": "Unmatched full bodies and exact per-page receiving times; this is not a complete raw338-body archive or a comment-wide census.",
+  "source_receipt": {
+    "bytes": 260685,
+    "sha256": "266cb9838e512b6650269ab886d3cfc53deddc26bd45b01d56d502200b47328b"
+  },
+  "matches": [
+    {
+      "number": 308,
+      "bytes": 65217,
+      "sha256": "cb337d3f60c8aca5604bd59e7cbb029b5f54cdf3f014bd124187bc79a1bc048d",
+      "direct_retiring_urls": 22,
+      "literal_context_lines": [
+        "original polluted carrier; body is otherwise conserved exactly"
+      ]
+    },
+    {
+      "number": 334,
+      "bytes": 4704,
+      "sha256": "275086ce7976f14a03b25da7f23a9bdd91a6b166855977e10974d1ea0e80b330",
+      "direct_retiring_urls": 0,
+      "literal_context_lines": [
+        "The base includes completed LAW, CSS and SSD. Exact shared-source notices are posted on SSS #323, SPR #308, DG18 PR329 and PR327. Integration must preserve current semantic spans, especially PR327's broad rewrapping and the already accepted LAW insertion. Main and active overlap subjects will be refreshed before integration."
+      ]
+    },
+    {
+      "number": 337,
+      "bytes": 53112,
+      "sha256": "c98ec3f503dc1f449667143c11d14084fe82cade665e86e91c5b0198d81d3d41",
+      "direct_retiring_urls": 0,
+      "literal_context_lines": [
+        "**Current execution status:** existing combined implementation and current canonical source/package qualification are complete on PR #333 head `99658af477e2e17206f9fa044edaa20f4aa21a3b`, tree `89b757ad045f5bd5c52c9b388f786b5fd4460ce2`, with their declared limits. The current constituent specification review is PASS on manifest `aebb8978d86b76ec87380af16a2f3004946b4e6b9cf5cfed2114235c08b72332`. Separate entitled constituent acceptance and manual completed closure are subsequent actual acts; neither filing nor CI fabricates them. Owner-reserved main merge and #308 deletion remain separate.",
+        "R-002D, R-002E and R-002F are SSD identifiers. R-002D remains the legitimate SSD-L1 undertaking with its actual acceptance history; its clean current replacement is [#336](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/336), not a new R allocation. The misplaced combined SPR amendment formerly on #308 is superseded for current SPR accountability by the three complete proper records R-0046/SPR-L1, R-0047/SPR-L2 and R-0048/SPR-L3 once their actual filing is received. R-002D itself is not superseded or merely historical. The filing error and supersession belong in SPR's own records/evidence custody; the clean SSD record has no SPR successor pointers or residual SPR duties.",
+        "The complete qualified starting formulation, SPR-2026-12-04-v5, is321660UTF-8bytes/SHA256 `58200fe222ac7a6e7055983a7262bcf8335ce0bf8de520fdf8f1fa341e49eac1`. Both governing parts, all four binding annexes, actual technical/depth/recipient verdicts, final filing/readback and entitled later commissions remain the authoritative substantive history. The [pinned preservation archive](https://github.com/theislampill/IMPLEMENTAUDIT.md/tree/9c7fc83b0d8e381610f29b7d6d872a07a1257ba0/docs/reviews/spr-filing-correction-20261205) retains their complete exact contents and original provenance. Historical #308 locators are preserved observations; maintained receiving must resolve through the new correct destinations and archive after the owner's deletion."
+      ]
+    },
+    {
+      "number": 338,
+      "bytes": 57517,
+      "sha256": "cf9bc4cf87eae9b45711203e34cbf4f81cb1ae89fe1823207807d09f8fcabe9c",
+      "direct_retiring_urls": 0,
+      "literal_context_lines": [
+        "**Current execution status:** existing combined implementation and current canonical source/package qualification are complete on PR #333 head `99658af477e2e17206f9fa044edaa20f4aa21a3b`, tree `89b757ad045f5bd5c52c9b388f786b5fd4460ce2`, with their declared limits. The current constituent specification review is PASS on manifest `d0f0340efc4c30e0f19c1283c9a0ad442b331d5cee11cbadacb9c871dbe5c980`. Separate entitled constituent acceptance and manual completed closure are subsequent actual acts; neither filing nor CI fabricates them. Owner-reserved main merge and #308 deletion remain separate.",
+        "The complete combined governing subject was SPR-2026-12-04-v5: **321,660 UTF-8 bytes**, SHA-256 `58200fe222ac7a6e7055983a7262bcf8335ce0bf8de520fdf8f1fa341e49eac1`. It consisted of both governing parts and all four binding annexes, with actual independent technical/depth/recipient verdicts and final filing/readback. It was incorrectly carried under SSD's R-002D/#308. This constituent, [SPR-L1](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/337) and [SPR-L3](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339) restore proper SPR accountability. The original records, provenance, amendments, adverse results, reviews, implementation and qualification are retained in [exact historical custody][archive]. The combined undertaking's original scope is preserved; its misplaced filing is superseded within the new SPR records. R-002D remains SSD-L1, never a SPR identifier or a superseded SSD undertaking.",
+        "| Delete polluted #308 | User manually, only after complete independent all-destination lossless/reference receiving | Executor reports deletion readiness, then verifies actual absence/uniqueness/reference state after the user effect; preparation is not deletion. |",
+        "The latest controlling filing instruction requires an **actually filed clean replacement R-002D/SSD-L1**, not an in-place comment-cleanup fallback. Preserve the corrected SSD-L1 title, complete original legitimate specification, documentary records, non-SPR portions of mixed records and actual acceptance chronology. The clean record contains no SPR successor clutter or residual duties. All three proper SPR records and the clean SSD replacement, with evidence custody and maintained mappings, must be independently verified before declaring #308 safe for user deletion. Root's implementation commission authorizes the documentary work; no extra permission is required for already granted reversible work. Actual user deletion and the subsequent external-state verification remain distinct effects."
+      ]
+    },
+    {
+      "number": 339,
+      "bytes": 61861,
+      "sha256": "1bfda65e52017c58122d3a9e7edb407ea0ad1194d6b8939039ae372341b4fa00",
+      "direct_retiring_urls": 0,
+      "literal_context_lines": [
+        "**Current execution status:** existing combined implementation and current canonical source/package qualification are complete on PR #333 head `99658af477e2e17206f9fa044edaa20f4aa21a3b`, tree `89b757ad045f5bd5c52c9b388f786b5fd4460ce2`, with their declared limits. The current constituent specification review is PASS on manifest `0b8f3d75a31ba110489789cdb5eb3a6d8a497feb0587658ff4d776add42d10df`. Separate entitled constituent acceptance and manual completed closure are subsequent actual acts; neither filing nor CI fabricates them. Owner-reserved main merge and #308 deletion remain separate.",
+        "| Present remaining work | Complete new individual specification review and actual filing/readback; preserve all historical/evidence custody; bind the three actual accepting decisions and whole-result readiness; perform authorized proper-issue closure when its conditions hold; receive owner deletion of polluted #308 and verify final tracker/reference state separately |",
+        "The original combined record was misfiled under SSD's R-002D/#308. This error is preserved in SPR's historical evidence and supersession record. It does not make SSD's identifier historical or superseded. The current owner directive selects a clean replacement because connector comment deletion is unavailable: file the clean SSD record and all three SPR issues; independently verify complete lossless receiving and maintained references; then explicitly state whether #308 is safe for the user to delete. The user performs deletion. The executor subsequently verifies actual absence, unique R-002D mapping and no broken maintained references. Preparation is not a deletion event, and a permanent SPR pointer in clean SSD is not the required result."
+      ]
+    }
+  ],
+  "assessment": "No new maintained navigation defect found in the retained matches. #334 is dated DRF source-history context and refers to then-posted shared notices; its current coordination comment was separately corrected. Final PR333/340 and proper-body changes are covered by independent live readbacks."
+}

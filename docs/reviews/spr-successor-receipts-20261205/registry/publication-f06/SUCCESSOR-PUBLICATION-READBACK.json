@@ -1,0 +1,326 @@
+{
+  "schema": "spr-independent-successor-publication-receiving.v1",
+  "reviewer": "registry_qualification",
+  "generated_at": "2026-12-05T17:35:00.083374+00:00",
+  "authority": "NONE; no accepting, merge/integration, closure or deletion authority",
+  "observation_window": {
+    "metadata_start": {
+      "current_time": "2026-12-05 17:33:33 UTC"
+    },
+    "metadata_end": {
+      "current_time": "2026-12-05 17:33:34 UTC"
+    },
+    "dependent_jobs_and_merge_end": {
+      "current_time": "2026-12-05 17:33:47 UTC"
+    },
+    "method": "One metadata snapshot; one dependent jobs and immutable merge-object read. No repeated polling; no logs requested from in-progress job.",
+    "urls": [
+      {
+        "name": "published-commit",
+        "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/git/commits/f06af074163b33ac5364de6e07f87b6e91266240"
+      },
+      {
+        "name": "correction-branch",
+        "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/git/ref/heads/pro/spr-filing-correction-20261205"
+      },
+      {
+        "name": "main-ref",
+        "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/git/ref/heads/main"
+      },
+      {
+        "name": "pr340",
+        "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/pulls/340"
+      },
+      {
+        "name": "pr333",
+        "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/pulls/333"
+      },
+      {
+        "name": "successor-runs",
+        "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/actions/runs?head_sha=f06af074163b33ac5364de6e07f87b6e91266240&event=pull_request&per_page=100"
+      },
+      {
+        "name": "run47548464672-jobs",
+        "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/actions/runs/47548464672/jobs?per_page=100&filter=latest"
+      },
+      {
+        "name": "synthetic-merge-commit",
+        "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/git/commits/39bdde53f0dfb53b5d6a787573412deaa0ef0a80"
+      }
+    ]
+  },
+  "verdict": {
+    "publication_identity": "PASS",
+    "prior_source_and_focused_qualification": "PASS for exactly tree0aa988; see claim-repair report",
+    "canonical_qualification": "PENDING; run and package job in_progress, conclusion null",
+    "whole_candidate_fully_qualified": false
+  },
+  "checks": {
+    "public_commit_matches": true,
+    "reviewed_tree_matches": true,
+    "single_expected_parent": true,
+    "branch_matches": true,
+    "main_frozen": true,
+    "pr340_subject": true,
+    "pr340_draft_open_unmerged": true,
+    "pr333_frozen_subject": true,
+    "pr333_draft_open_unmerged": true,
+    "run_head_and_event": true,
+    "single_validate_occurrence_in_snapshot": true,
+    "job_binds_run_head": true,
+    "synthetic_metadata_matches_tree_and_parents": true
+  },
+  "published_subject": {
+    "commit": "f06af074163b33ac5364de6e07f87b6e91266240",
+    "tree": "0aa988c712c2fe59303a69e74221e22e23400dc0",
+    "ordered_parents": [
+      "2cba21af9ea660143a6ffa2404bef046ad19eb5a"
+    ],
+    "branch": "pro/spr-filing-correction-20261205"
+  },
+  "main_ref": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+  "pr340": {
+    "number": 340,
+    "html_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/340",
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "updated_at": "2026-12-05T17:32:43Z",
+    "merge_commit_sha": "39bdde53f0dfb53b5d6a787573412deaa0ef0a80",
+    "head_sha": "f06af074163b33ac5364de6e07f87b6e91266240",
+    "base_sha": "0fd508bff44abfcbf1056b5bb717192c32768ece"
+  },
+  "pr333": {
+    "number": 333,
+    "html_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/333",
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "updated_at": "2026-12-05T17:26:27Z",
+    "head_sha": "99658af477e2e17206f9fa044edaa20f4aa21a3b",
+    "base_sha": "0fd508bff44abfcbf1056b5bb717192c32768ece"
+  },
+  "canonical_run": {
+    "id": 47548464672,
+    "html_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/actions/runs/47548464672",
+    "name": "validate",
+    "path": ".github/workflows/validate.yml",
+    "event": "pull_request",
+    "head_sha": "f06af074163b33ac5364de6e07f87b6e91266240",
+    "head_branch": "pro/spr-filing-correction-20261205",
+    "run_attempt": 1,
+    "run_number": 796,
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-05T17:32:47Z",
+    "updated_at": "2026-12-05T17:32:50Z",
+    "run_started_at": "2026-12-05T17:32:47Z"
+  },
+  "job": {
+    "id": 145762396625,
+    "html_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/actions/runs/47548464672/job/145762396625",
+    "run_id": 47548464672,
+    "name": "package",
+    "head_sha": "f06af074163b33ac5364de6e07f87b6e91266240",
+    "status": "in_progress",
+    "conclusion": null,
+    "started_at": "2026-12-05T17:32:49Z",
+    "completed_at": null,
+    "runner_name": "GitHub Actions 1000007494",
+    "runner_group_name": "GitHub Actions",
+    "labels": [
+      "ubuntu-24.04"
+    ],
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1,
+        "started_at": "2026-12-05T17:32:50Z",
+        "completed_at": "2026-12-05T17:32:51Z"
+      },
+      {
+        "name": "Check out repository",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2,
+        "started_at": "2026-12-05T17:32:51Z",
+        "completed_at": "2026-12-05T17:33:00Z"
+      },
+      {
+        "name": "Observe the C5 setup prerequisite",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3,
+        "started_at": "2026-12-05T17:33:00Z",
+        "completed_at": "2026-12-05T17:33:00Z"
+      },
+      {
+        "name": "Provision the scoped hosted bwrap AppArmor prerequisite",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4,
+        "started_at": "2026-12-05T17:33:00Z",
+        "completed_at": "2026-12-05T17:33:00Z"
+      },
+      {
+        "name": "Receive the C5 current input prerequisites",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5,
+        "started_at": "2026-12-05T17:33:00Z",
+        "completed_at": "2026-12-05T17:33:12Z"
+      },
+      {
+        "name": "Observe the ordinary continuity transport prerequisite",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-12-05T17:33:12Z",
+        "completed_at": "2026-12-05T17:33:13Z"
+      },
+      {
+        "name": "Install validation dependencies",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7,
+        "started_at": "2026-12-05T17:33:13Z",
+        "completed_at": "2026-12-05T17:33:27Z"
+      },
+      {
+        "name": "Validate whitespace",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8,
+        "started_at": "2026-12-05T17:33:27Z",
+        "completed_at": "2026-12-05T17:33:27Z"
+      },
+      {
+        "name": "Validate package-owner JSON",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9,
+        "started_at": "2026-12-05T17:33:27Z",
+        "completed_at": "2026-12-05T17:33:27Z"
+      },
+      {
+        "name": "Verify package contract",
+        "status": "in_progress",
+        "conclusion": null,
+        "number": 10,
+        "started_at": "2026-12-05T17:33:27Z",
+        "completed_at": null
+      },
+      {
+        "name": "Observe retained job-owned bwrap AppArmor prerequisite",
+        "status": "pending",
+        "conclusion": null,
+        "number": 11,
+        "started_at": null,
+        "completed_at": null
+      },
+      {
+        "name": "Post Check out repository",
+        "status": "pending",
+        "conclusion": null,
+        "number": 22,
+        "started_at": null,
+        "completed_at": null
+      }
+    ]
+  },
+  "other_workflows_observed": [
+    {
+      "id": 47548464629,
+      "path": ".github/workflows/qualify-law-source.yml",
+      "event": "pull_request",
+      "head_sha": "f06af074163b33ac5364de6e07f87b6e91266240",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_attempt": 1
+    }
+  ],
+  "synthetic_merge_metadata": {
+    "commit": "39bdde53f0dfb53b5d6a787573412deaa0ef0a80",
+    "tree": "0aa988c712c2fe59303a69e74221e22e23400dc0",
+    "ordered_parents": [
+      "0fd508bff44abfcbf1056b5bb717192c32768ece",
+      "f06af074163b33ac5364de6e07f87b6e91266240"
+    ],
+    "evidence_type": "PR metadata and immutable Git commit-object GET only; not actual runner checkout evidence"
+  },
+  "actual_runner_checkout": {
+    "status": "NOT_OBSERVED",
+    "job_logs_requested": false,
+    "job_logs_received": false,
+    "reason": "In-progress job snapshot shows successful checkout step but no checkout SHA/tree output. API run/job head identifies PR head; mutable PR merge-ref and immutable merge object do not independently establish actual runner checkout."
+  },
+  "preserved_boundaries": {
+    "prior_failed_run": 47547297965,
+    "prior_failed_job": 145758691366,
+    "prior_failed_subject": "2cba21af9ea660143a6ffa2404bef046ad19eb5a",
+    "prior_failed_tree": "aa7c7f9492f4045d543f2363a98e5cd2a11e1fe0",
+    "prior_failed_full_log_sha256": "ea0c1a5dba1bc68925912dd2784e038f81b69f8c86e03051dbc23df3995bece7",
+    "repair_review_md_sha256": "ebda6f2425d0e3e8541fd998b192635bcb8d4d73f9bd6e09dc9b5d985c1aa9f7",
+    "repair_review_json_sha256": "8e4f60804bc8fb978eade64ef680632c6bdb148260e86b1b49763f5f221ea042",
+    "prior_product99658_qualification_unchanged": true,
+    "C5_or_native_admission_inferred_from_step_success": false,
+    "final_retained_policy_or_VM_disposal_observed_for_this_run": false
+  },
+  "remaining_receipt_obligations": [
+    "Terminal run/job conclusion for this exact occurrence/attempt; retain all adverse outcomes.",
+    "Complete job log identifying actual runner checkout commit/tree and exact package-validator occurrence.",
+    "Mandatory full-canonical completion, registered test-wrapper outcomes and applicable inner C5/authority/retained-policy limits.",
+    "Recheck head/base/subject applicability if identity moves before the terminal receipt.",
+    "Explicit user accepting and merge/integration decisions remain separate."
+  ],
+  "reviewer_actions": "One metadata snapshot plus one dependent job-list and immutable merge-object read; no polling, log requests, test runs, reruns, source changes or external mutations. Report and raw evidence saved outside candidate source.",
+  "raw_evidence_files": [
+    {
+      "path": "RECEIVING-WINDOW.json",
+      "bytes": 1701,
+      "sha256": "48baca346352d425d11f44356d1017c94252dc4f7c21d2cecf43bf918d85f94e"
+    },
+    {
+      "path": "correction-branch.json",
+      "bytes": 461,
+      "sha256": "089f663a8c21e9f38fa76de0ae650b9b6e5d86ec91b25c4794c4e4d76322cc04"
+    },
+    {
+      "path": "main-ref.json",
+      "bytes": 358,
+      "sha256": "a820f708f9e05de72664d85c3c5894ff987997334d35601248337bff1aa8cabc"
+    },
+    {
+      "path": "pr333.json",
+      "bytes": 32837,
+      "sha256": "0fad66e682c74f13f9f6496ff6bcf969cfe2a4448ebcca682e3c7ef5f7a20e32"
+    },
+    {
+      "path": "pr340.json",
+      "bytes": 23385,
+      "sha256": "6e50d618523d5b3987c76f3633e8515f1e7c9b05484880359e87a30e241affa8"
+    },
+    {
+      "path": "published-commit.json",
+      "bytes": 1711,
+      "sha256": "3435fbcea6cbe2cb637d63288c9a4311f01657ba129fcc1493b76568839632e7"
+    },
+    {
+      "path": "run47548464672-jobs.json",
+      "bytes": 2940,
+      "sha256": "9bdb3c4a9bb79dc8824c854e8f81e9534da6ed2543d99347f8147a1644b33363"
+    },
+    {
+      "path": "successor-runs.json",
+      "bytes": 29335,
+      "sha256": "22feb7de210e23e0b0b61d7269ac259abd57691f7abfb00f740dbbf29ec96058"
+    },
+    {
+      "path": "synthetic-merge-commit.json",
+      "bytes": 2751,
+      "sha256": "4a3ebc4daa266b31c6d2019cc310ba85d31eeb59561c69cbdc205bf5f36e1b74"
+    }
+  ]
+}

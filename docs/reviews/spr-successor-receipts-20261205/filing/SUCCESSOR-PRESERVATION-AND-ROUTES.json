@@ -1,0 +1,338 @@
+{
+  "initial_evidence_conserved": [
+    {
+      "name": "INITIAL-INDEPENDENT-CHECKS.json",
+      "target": "docs/reviews/spr-successor-final-20261205/filing-initial/INITIAL-INDEPENDENT-CHECKS.json",
+      "exact_original": true
+    },
+    {
+      "name": "INITIAL-INDEPENDENT-REVIEW.md",
+      "target": "docs/reviews/spr-successor-final-20261205/filing-initial/INITIAL-INDEPENDENT-REVIEW.md.json",
+      "exact_original": true
+    },
+    {
+      "name": "binding-link-checks.json",
+      "target": "docs/reviews/spr-successor-final-20261205/filing-initial/binding-link-checks.json",
+      "exact_original": true
+    },
+    {
+      "name": "constituent-publication-deltas.json",
+      "target": "docs/reviews/spr-successor-final-20261205/filing-initial/constituent-publication-deltas.json",
+      "exact_original": true
+    },
+    {
+      "name": "external-reference-readback.json",
+      "target": "docs/reviews/spr-successor-final-20261205/filing-initial/external-reference-readback.json",
+      "exact_original": true
+    },
+    {
+      "name": "fresh-four-filings-and-original-readback.json",
+      "target": "docs/reviews/spr-successor-final-20261205/filing-initial/fresh-four-filings-and-original-readback.json",
+      "exact_original": true
+    },
+    {
+      "name": "main-and-historical-successor-readback.json",
+      "target": "docs/reviews/spr-successor-final-20261205/filing-initial/main-and-historical-successor-readback.json",
+      "exact_original": true
+    },
+    {
+      "name": "original-provenance-readback.json",
+      "target": "docs/reviews/spr-successor-final-20261205/filing-initial/original-provenance-readback.json",
+      "exact_original": true
+    },
+    {
+      "name": "published-archive-readback.json",
+      "target": "docs/reviews/spr-successor-final-20261205/filing-initial/published-archive-readback.json",
+      "exact_original": true
+    },
+    {
+      "name": "ssd-publication-deltas.json",
+      "target": "docs/reviews/spr-successor-final-20261205/filing-initial/ssd-publication-deltas.json",
+      "exact_original": true
+    },
+    {
+      "name": "INITIAL-ASSET-MANIFEST.json",
+      "target": "docs/reviews/spr-successor-final-20261205/filing-initial/INITIAL-ASSET-MANIFEST.json",
+      "exact_original": true
+    }
+  ],
+  "map_rows": [
+    {
+      "id": 7308331336,
+      "exact_archive_link": true,
+      "correct_current_route": true
+    },
+    {
+      "id": 7308332712,
+      "exact_archive_link": true,
+      "correct_current_route": true
+    },
+    {
+      "id": 7308334039,
+      "exact_archive_link": true,
+      "correct_current_route": true
+    },
+    {
+      "id": 7308335372,
+      "exact_archive_link": true,
+      "correct_current_route": true
+    },
+    {
+      "id": 7417438945,
+      "exact_archive_link": true,
+      "correct_current_route": true
+    },
+    {
+      "id": 7421841887,
+      "exact_archive_link": true,
+      "correct_current_route": true
+    },
+    {
+      "id": 7421853731,
+      "exact_archive_link": true,
+      "correct_current_route": true
+    },
+    {
+      "id": 7421854637,
+      "exact_archive_link": true,
+      "correct_current_route": true
+    },
+    {
+      "id": 7421858487,
+      "exact_archive_link": true,
+      "correct_current_route": true
+    },
+    {
+      "id": 7421859255,
+      "exact_archive_link": true,
+      "correct_current_route": true
+    },
+    {
+      "id": 7421859992,
+      "exact_archive_link": true,
+      "correct_current_route": true
+    },
+    {
+      "id": 7421863788,
+      "exact_archive_link": true,
+      "correct_current_route": true
+    },
+    {
+      "id": 7421864573,
+      "exact_archive_link": true,
+      "correct_current_route": true
+    },
+    {
+      "id": 7421865427,
+      "exact_archive_link": true,
+      "correct_current_route": true
+    },
+    {
+      "id": 7421877279,
+      "exact_archive_link": true,
+      "correct_current_route": true
+    },
+    {
+      "id": 7433178047,
+      "exact_archive_link": true,
+      "correct_current_route": true
+    },
+    {
+      "id": 7433338867,
+      "exact_archive_link": true,
+      "correct_current_route": true
+    },
+    {
+      "id": 7433408328,
+      "exact_archive_link": true,
+      "correct_current_route": true
+    },
+    {
+      "id": 7433515569,
+      "exact_archive_link": true,
+      "correct_current_route": true
+    },
+    {
+      "id": 7433668660,
+      "exact_archive_link": true,
+      "correct_current_route": true
+    },
+    {
+      "id": 7434443786,
+      "exact_archive_link": true,
+      "correct_current_route": true
+    },
+    {
+      "id": 7434516646,
+      "exact_archive_link": true,
+      "correct_current_route": true
+    },
+    {
+      "id": 7435562456,
+      "exact_archive_link": true,
+      "correct_current_route": true
+    },
+    {
+      "id": 7437271484,
+      "exact_archive_link": true,
+      "correct_current_route": true
+    },
+    {
+      "id": 7437458602,
+      "exact_archive_link": true,
+      "correct_current_route": true
+    },
+    {
+      "id": 7438055477,
+      "exact_archive_link": true,
+      "correct_current_route": true
+    },
+    {
+      "id": 7438217770,
+      "exact_archive_link": true,
+      "correct_current_route": true
+    }
+  ],
+  "map_id_population_exact": true,
+  "new_relative_routes": [
+    {
+      "file": "docs/reviews/spr-filing-correction-20261205/CURRENT-ROUTES.md",
+      "relative": "SPR-L3/historical-308/",
+      "resolved": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308",
+      "exists": true
+    },
+    {
+      "file": "docs/reviews/spr-filing-correction-20261205/CURRENT-ROUTES.md",
+      "relative": "RELOCATION-MANIFEST.json",
+      "resolved": "docs/reviews/spr-filing-correction-20261205/RELOCATION-MANIFEST.json",
+      "exists": true
+    },
+    {
+      "file": "docs/reviews/spr-filing-correction-20261205/CURRENT-ROUTES.md",
+      "relative": "../ssd-r002d-refiling-20261205/CUSTODY-MANIFEST.json",
+      "resolved": "docs/reviews/ssd-r002d-refiling-20261205/CUSTODY-MANIFEST.json",
+      "exists": true
+    },
+    {
+      "file": "docs/research/native-receiving/spr-current-20261205/README.md",
+      "relative": "INCORPORATION.md",
+      "resolved": "docs/research/native-receiving/spr-current-20261205/INCORPORATION.md",
+      "exists": true
+    },
+    {
+      "file": "docs/research/native-receiving/spr-current-20261205/README.md",
+      "relative": "INCORPORATION-DECISIONS.json",
+      "resolved": "docs/research/native-receiving/spr-current-20261205/INCORPORATION-DECISIONS.json",
+      "exists": true
+    },
+    {
+      "file": "docs/research/native-receiving/spr-current-20261205/README.md",
+      "relative": "SYNTHESIS-INCORPORATION.json",
+      "resolved": "docs/research/native-receiving/spr-current-20261205/SYNTHESIS-INCORPORATION.json",
+      "exists": true
+    },
+    {
+      "file": "docs/research/native-receiving/spr-current-20261205/README.md",
+      "relative": "QUALIFICATION.md",
+      "resolved": "docs/research/native-receiving/spr-current-20261205/QUALIFICATION.md",
+      "exists": true
+    },
+    {
+      "file": "docs/research/native-receiving/spr-current-20261205/README.md",
+      "relative": "EXECUTION-DESIGN.md",
+      "resolved": "docs/research/native-receiving/spr-current-20261205/EXECUTION-DESIGN.md",
+      "exists": true
+    },
+    {
+      "file": "docs/research/native-receiving/spr-current-20261205/README.md",
+      "relative": "evidence/design-review.md",
+      "resolved": "docs/research/native-receiving/spr-current-20261205/evidence/design-review.md",
+      "exists": true
+    },
+    {
+      "file": "docs/research/native-receiving/spr-current-20261205/README.md",
+      "relative": "evidence/source-receipt.json",
+      "resolved": "docs/research/native-receiving/spr-current-20261205/evidence/source-receipt.json",
+      "exists": true
+    },
+    {
+      "file": "docs/research/native-receiving/spr-current-20261205/README.md",
+      "relative": "OPERATIONAL-DEVIATION.md",
+      "resolved": "docs/research/native-receiving/spr-current-20261205/OPERATIONAL-DEVIATION.md",
+      "exists": true
+    },
+    {
+      "file": "docs/research/native-receiving/spr-current-20261205/README.md",
+      "relative": "../../../reviews/spr-filing-correction-20261205/CURRENT-ROUTES.md",
+      "resolved": "docs/reviews/spr-filing-correction-20261205/CURRENT-ROUTES.md",
+      "exists": true
+    },
+    {
+      "file": "docs/research/native-receiving/spr-current-20261205/README.md",
+      "relative": "../../../reviews/spr-current-20261205/observations",
+      "resolved": "docs/reviews/spr-current-20261205/observations",
+      "exists": true
+    },
+    {
+      "file": "docs/research/native-receiving/spr-current-20261205/README.md",
+      "relative": "EVIDENCE-CUSTODY-REPAIR.md",
+      "resolved": "docs/research/native-receiving/spr-current-20261205/EVIDENCE-CUSTODY-REPAIR.md",
+      "exists": true
+    },
+    {
+      "file": "docs/reviews/spr-successor-final-20261205/README.md",
+      "relative": "whole-result/WHOLE-RESULT-REVIEW.md",
+      "resolved": "docs/reviews/spr-successor-final-20261205/whole-result/WHOLE-RESULT-REVIEW.md",
+      "exists": true
+    },
+    {
+      "file": "docs/reviews/spr-successor-final-20261205/README.md",
+      "relative": "whole-result/CRITERION-EVIDENCE-MATRIX.json",
+      "resolved": "docs/reviews/spr-successor-final-20261205/whole-result/CRITERION-EVIDENCE-MATRIX.json",
+      "exists": true
+    },
+    {
+      "file": "docs/reviews/spr-successor-final-20261205/README.md",
+      "relative": "filing-initial/INITIAL-INDEPENDENT-REVIEW.md.json",
+      "resolved": "docs/reviews/spr-successor-final-20261205/filing-initial/INITIAL-INDEPENDENT-REVIEW.md.json",
+      "exists": true
+    },
+    {
+      "file": "docs/reviews/spr-successor-final-20261205/README.md",
+      "relative": "registry/REGISTRY-REVIEW.md",
+      "resolved": "docs/reviews/spr-successor-final-20261205/registry/REGISTRY-REVIEW.md",
+      "exists": true
+    },
+    {
+      "file": "docs/reviews/spr-successor-final-20261205/README.md",
+      "relative": "../spr-filing-correction-20261205/CURRENT-ROUTES.md",
+      "resolved": "docs/reviews/spr-filing-correction-20261205/CURRENT-ROUTES.md",
+      "exists": true
+    },
+    {
+      "file": "docs/reviews/spr-successor-final-20261205/README.md",
+      "relative": "registry/PRESERVATION-MANIFEST.json",
+      "resolved": "docs/reviews/spr-successor-final-20261205/registry/PRESERVATION-MANIFEST.json",
+      "exists": true
+    }
+  ],
+  "availability_routes": [
+    {
+      "path": "docs/portal/pages/research-lineage-system-identification.html",
+      "main_sha256": "d4be7a11fc45dfc1b75101e2e3439ba692b15bad53ee011ed40d67a031d82b23",
+      "main_308_urls": 0,
+      "frozen_308_urls": 1,
+      "successor_308_urls": 0,
+      "successor_sha256": "cf83415417e37eb4d646fc56bf2aa6aeba593467bc5e41d9c45ea8b5d7ddd5cf"
+    },
+    {
+      "path": "docs/research/genealogy/current-programme/v1/families/spr/current/SOURCES.md",
+      "main_sha256": "aed0414c80822c46f0248864e49f80507a5ef29d2767d3a5288a57c11dcdffcd",
+      "main_308_urls": 0,
+      "frozen_308_urls": 1,
+      "successor_308_urls": 0,
+      "successor_sha256": "f580924e363d4b505223ac15d34b61785130b51184ca7cf95ae3c00fc0a00879"
+    }
+  ],
+  "staged_tree": "aa7c7f9492f4045d543f2363a98e5cd2a11e1fe0"
+}
