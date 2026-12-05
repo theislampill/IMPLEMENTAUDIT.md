@@ -1,0 +1,226 @@
+{
+  "omissions": [
+    {
+      "bytes": 4605709,
+      "bytes_in_archive": false,
+      "hash_verified_this_assembly": true,
+      "original_absolute_path": "/workspace/scratch/9327e3bc3320/upload/R0034-REVIEW-DELIVERY.zip",
+      "reason": "Container bytes omitted; all substantive records extracted below. Duplicate package binaries and source patch have verified manifest identities.",
+      "sha256": "18d8badd81f4482dce09035d308c591b7e131107d8b918bc71fbac0b9bb8bf02"
+    },
+    {
+      "bytes": 2927539,
+      "bytes_in_archive": false,
+      "hash_verified_this_assembly": false,
+      "original_absolute_path": "/tmp/r0034-convergence-20261205/analysis/initializer/r18-capsule/archive.bin",
+      "reason": "External capsule container omitted; its manifest and receipt remain context and do not qualify a new R0034 observation.",
+      "sha256": "8e2976c8b5424c17dd435eab23dd651ea3247fd0a6a35a5410ec2b00c0c0f7b6"
+    },
+    {
+      "bytes": 91684,
+      "bytes_in_archive": false,
+      "hash_verified_this_assembly": true,
+      "original_absolute_path": "/tmp/r0034-convergence-20261205/receiving/c5-v29-loader.py",
+      "reason": "Copied historical product source; source history is separate.",
+      "sha256": "68fbb5db2e73d33b02550b0a298ce028a537ba703eb6d0cd866cf1e66dc1bf6c"
+    },
+    {
+      "bytes": 603846,
+      "bytes_in_archive": false,
+      "hash_verified_this_assembly": true,
+      "original_absolute_path": "/tmp/r0034-convergence-20261205/analysis/deployment-receiving/normal-artifacts/IMPLEMENTAUDIT.plugin.zip",
+      "reason": "Normal package bytes omitted; exact checksums, selected manifests, installer commands and separate source history are retained.",
+      "sha256": "7ac62b522e017e26a874241012f03472342ce94b751cbe7012aea1a893256708"
+    },
+    {
+      "bytes": 599252,
+      "bytes_in_archive": false,
+      "hash_verified_this_assembly": true,
+      "original_absolute_path": "/tmp/r0034-convergence-20261205/analysis/deployment-receiving/normal-artifacts/IMPLEMENTAUDIT.skill",
+      "reason": "Normal package bytes omitted; exact checksums, selected manifests, installer commands and separate source history are retained.",
+      "sha256": "1d3c8ba67b5569c3301a612ea6101965d4067e58141d1bc66cf5ac1a289383b2"
+    },
+    {
+      "bytes": 702698,
+      "bytes_in_archive": false,
+      "hash_verified_this_assembly": true,
+      "original_absolute_path": "/tmp/r0034-convergence-20261205/analysis/ci-closure/final-size-released/first/IMPLEMENTAUDIT.plugin.zip",
+      "reason": "Diagnostic expanded package bytes omitted; verified first/repeat identity and unchanged-cap refusal remain in measurement and receipts.",
+      "sha256": "6fbea9af2413d67e06c7d03c87ec9756b49a1136d800576292673b6caad62bbf"
+    },
+    {
+      "bytes": 697957,
+      "bytes_in_archive": false,
+      "hash_verified_this_assembly": true,
+      "original_absolute_path": "/tmp/r0034-convergence-20261205/analysis/ci-closure/final-size-released/first/IMPLEMENTAUDIT.skill",
+      "reason": "Diagnostic expanded package bytes omitted; verified first/repeat identity and unchanged-cap refusal remain in measurement and receipts.",
+      "sha256": "26fb4fb59897cba63aaa17662163ed455b6bd04e4d77ec2f58759799220f0e6e"
+    },
+    {
+      "bytes": 702698,
+      "bytes_in_archive": false,
+      "hash_verified_this_assembly": true,
+      "original_absolute_path": "/tmp/r0034-convergence-20261205/analysis/ci-closure/final-size-released/repeat/IMPLEMENTAUDIT.plugin.zip",
+      "reason": "Diagnostic expanded package bytes omitted; verified first/repeat identity and unchanged-cap refusal remain in measurement and receipts.",
+      "sha256": "6fbea9af2413d67e06c7d03c87ec9756b49a1136d800576292673b6caad62bbf"
+    },
+    {
+      "bytes": 697957,
+      "bytes_in_archive": false,
+      "hash_verified_this_assembly": true,
+      "original_absolute_path": "/tmp/r0034-convergence-20261205/analysis/ci-closure/final-size-released/repeat/IMPLEMENTAUDIT.skill",
+      "reason": "Diagnostic expanded package bytes omitted; verified first/repeat identity and unchanged-cap refusal remain in measurement and receipts.",
+      "sha256": "26fb4fb59897cba63aaa17662163ed455b6bd04e4d77ec2f58759799220f0e6e"
+    },
+    {
+      "bytes": 90184200,
+      "bytes_in_archive": false,
+      "hash_verified_this_assembly": false,
+      "original_absolute_path": "/tmp/r0034-convergence-20261205/analysis/child/generic-lab-docs-preserved.tar.gz",
+      "reason": "90 MB preserved generic-lab documentation archive omitted; full retention manifest retained. It is copied documentation, not trial output.",
+      "sha256": "d6690069d5267dfc4daa6c4f0b3603a3ceaeebdbea0e3b7261e0f125d1308c59"
+    },
+    {
+      "bytes": 495647,
+      "bytes_in_archive": false,
+      "hash_verified_this_assembly": true,
+      "original_absolute_path": "/workspace/scratch/9327e3bc3320/upload/R0034-REVIEW-DELIVERY.zip",
+      "reason": "Duplicate container/package/source patch bytes omitted; verified exact member identity retained. Source is separately preserved.",
+      "sha256": "4018610a0c3a6603d757da374a328a955c210db63a4199be2b9badd6a34461f4",
+      "source_member": "R0034-SOURCE.patch"
+    },
+    {
+      "bytes": 596631,
+      "bytes_in_archive": false,
+      "hash_verified_this_assembly": true,
+      "original_absolute_path": "/workspace/scratch/9327e3bc3320/upload/R0034-REVIEW-DELIVERY.zip",
+      "reason": "Duplicate container/package/source patch bytes omitted; verified exact member identity retained. Source is separately preserved.",
+      "sha256": "7c43a60d80894e011f8204fb33f154507163b029954dbd5b40448c4677298be4",
+      "source_member": "artifacts/baseline-c7fe463/IMPLEMENTAUDIT.plugin.zip"
+    },
+    {
+      "bytes": 592031,
+      "bytes_in_archive": false,
+      "hash_verified_this_assembly": true,
+      "original_absolute_path": "/workspace/scratch/9327e3bc3320/upload/R0034-REVIEW-DELIVERY.zip",
+      "reason": "Duplicate container/package/source patch bytes omitted; verified exact member identity retained. Source is separately preserved.",
+      "sha256": "8cfe04acf01023319ab1849790572d35b51edf072d0674f58e0a9102d3ad11f6",
+      "source_member": "artifacts/baseline-c7fe463/IMPLEMENTAUDIT.skill"
+    },
+    {
+      "bytes": 602382,
+      "bytes_in_archive": false,
+      "hash_verified_this_assembly": true,
+      "original_absolute_path": "/workspace/scratch/9327e3bc3320/upload/R0034-REVIEW-DELIVERY.zip",
+      "reason": "Duplicate container/package/source patch bytes omitted; verified exact member identity retained. Source is separately preserved.",
+      "sha256": "ab021a94b7c3b9e1bbb9156ec69cf9139997009359282636e8dd4afc5cff94e3",
+      "source_member": "artifacts/final-bb799386/IMPLEMENTAUDIT.plugin.zip"
+    },
+    {
+      "bytes": 597788,
+      "bytes_in_archive": false,
+      "hash_verified_this_assembly": true,
+      "original_absolute_path": "/workspace/scratch/9327e3bc3320/upload/R0034-REVIEW-DELIVERY.zip",
+      "reason": "Duplicate container/package/source patch bytes omitted; verified exact member identity retained. Source is separately preserved.",
+      "sha256": "d06db5501020f657ffd851064d0df5015e7c20b22801f1c1bb82e0115ce4cbdf",
+      "source_member": "artifacts/final-bb799386/IMPLEMENTAUDIT.skill"
+    },
+    {
+      "bytes": 602379,
+      "bytes_in_archive": false,
+      "hash_verified_this_assembly": true,
+      "original_absolute_path": "/workspace/scratch/9327e3bc3320/upload/R0034-REVIEW-DELIVERY.zip",
+      "reason": "Duplicate container/package/source patch bytes omitted; verified exact member identity retained. Source is separately preserved.",
+      "sha256": "5c4182de43756ec68a66e3ff1f7eeb85e5dc7d2f7d55d98a589d382e3167be4f",
+      "source_member": "artifacts/prior-2d41b001/IMPLEMENTAUDIT.plugin.zip"
+    },
+    {
+      "bytes": 597776,
+      "bytes_in_archive": false,
+      "hash_verified_this_assembly": true,
+      "original_absolute_path": "/workspace/scratch/9327e3bc3320/upload/R0034-REVIEW-DELIVERY.zip",
+      "reason": "Duplicate container/package/source patch bytes omitted; verified exact member identity retained. Source is separately preserved.",
+      "sha256": "f57f20f9604ebe7a0518a5f502ddcb94260c8466c16b553f6ce09be5026491bd",
+      "source_member": "artifacts/prior-2d41b001/IMPLEMENTAUDIT.skill"
+    },
+    {
+      "bytes": 281005,
+      "bytes_in_archive": false,
+      "hash_verified_this_assembly": true,
+      "original_absolute_path": "/workspace/scratch/9327e3bc3320/upload/R0034-REVIEW-DELIVERY.zip",
+      "reason": "Duplicate container/package/source patch bytes omitted; verified exact member identity retained. Source is separately preserved.",
+      "sha256": "7b2eaf2e74667f1fe7fa6811004ee6a4453895c0fefa4e423ee433661ca175a8",
+      "source_member": "source-evidence/attempts.zip"
+    },
+    {
+      "bytes": 332771,
+      "bytes_in_archive": false,
+      "hash_verified_this_assembly": true,
+      "original_absolute_path": "/home/agent/r0034-session/implementaudit/docs/integration/r0034-successor-20261205/recovered-source.bundle",
+      "preserved_delivery_path": "docs/integration/r0034-successor-20261205/recovered-source.bundle",
+      "reason": "Source history is already preserved as the separate recovered-source.bundle delivery; do not duplicate it or source checkouts in this raw evidence archive.",
+      "sha256": "14986a8b18c297b5bfc4835d2ff7aeac52516fb27523f19ce3dfbd8f479ddf3a"
+    },
+    {
+      "bytes_in_archive": false,
+      "hash_verified_this_assembly": false,
+      "original_absolute_path": "/home/agent/r0034-session/implementaudit",
+      "reason": "Product source repository and Git database excluded; separate source bundle applies."
+    },
+    {
+      "bytes_in_archive": false,
+      "hash_verified_this_assembly": false,
+      "original_absolute_path": "/home/agent/r0034-session/alias-delivery/tools",
+      "reason": "Copied physical tool binaries excluded; sealed identities remain in handoff records."
+    },
+    {
+      "bytes_in_archive": false,
+      "hash_verified_this_assembly": false,
+      "original_absolute_path": "/home/agent/r0034-session/alias-delivery/producer/payload",
+      "reason": "Copied candidate payload excluded; producer inventory and separate source bundle remain."
+    },
+    {
+      "bytes_in_archive": false,
+      "hash_verified_this_assembly": false,
+      "original_absolute_path": "/home/agent/r0034-session/alias-delivery/trials/required/host",
+      "reason": "Copied synthetic host installation excluded; selected inventory and handoff are retained."
+    },
+    {
+      "bytes_in_archive": false,
+      "hash_verified_this_assembly": false,
+      "original_absolute_path": "/home/agent/r0034-session/alias-delivery/trials/required/store",
+      "reason": "Synthetic host capability store excluded; do not transfer reusable session state."
+    },
+    {
+      "bytes_in_archive": false,
+      "hash_verified_this_assembly": false,
+      "original_absolute_path": "/tmp/r0034-convergence-20261205/candidate",
+      "reason": "Recovered product checkout excluded; separate source bundle applies."
+    },
+    {
+      "bytes_in_archive": false,
+      "hash_verified_this_assembly": false,
+      "original_absolute_path": "/tmp/r0034-convergence-20261205/analysis/caller-review/reviewed-v1",
+      "reason": "Copied source snapshots excluded; review hashes and controls retained."
+    },
+    {
+      "bytes_in_archive": false,
+      "hash_verified_this_assembly": false,
+      "original_absolute_path": "/tmp/r0034-convergence-20261205/analysis/caller-review/pin-closure",
+      "reason": "Nested base/captured/disposable/load source trees excluded; shallow audits retained."
+    },
+    {
+      "bytes_in_archive": false,
+      "hash_verified_this_assembly": false,
+      "original_absolute_path": "/tmp/r0034-convergence-20261205/analysis/deployment-receiving",
+      "reason": "Copied installations and package binaries excluded; finite command records and manifests retained."
+    },
+    {
+      "bytes_in_archive": false,
+      "hash_verified_this_assembly": false,
+      "original_absolute_path": "/tmp/r0034-convergence-20261205/analysis",
+      "reason": "Unselected source copies, tool copies, Git databases, and unrelated private/external state excluded. Only explicitly selected evidence is present; this archive is not a complete filesystem backup."
+    }
+  ],
+  "schema": "r0034.raw-evidence-omissions.v1"
+}

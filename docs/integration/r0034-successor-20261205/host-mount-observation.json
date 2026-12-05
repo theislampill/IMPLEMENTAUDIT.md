@@ -1,0 +1,66 @@
+{
+  "observed_utc": "2026-12-05T12:56:15.927940+00:00",
+  "executor_uid": 1000,
+  "source": "/proc/self/mountinfo plus stat/statvfs/access",
+  "source_mountinfo_sha256": "f5acc0c5f6c5966c44346cf3d911f72d73cf9931229f67c8759138f719afd580",
+  "no_write_probe": true,
+  "no_mutation_or_trust_change": true,
+  "limitations": "Read-only mount and access observations do not establish host principal, topology control, immutable imports, runtime eligibility or current product admission. The existing UID0 predicates still refuse.",
+  "paths": [
+    {
+      "path": "/",
+      "uid": 1000,
+      "mode": "0o755",
+      "mountpoint": "/",
+      "filesystem": "tmpfs",
+      "mount_readonly": false,
+      "superblock_readonly": false,
+      "statvfs_readonly": false,
+      "access_w_ok_observation_only": true
+    },
+    {
+      "path": "/usr/bin/python3.13",
+      "uid": 65534,
+      "mode": "0o755",
+      "mountpoint": "/usr",
+      "filesystem": "overlay",
+      "mount_readonly": true,
+      "superblock_readonly": false,
+      "statvfs_readonly": true,
+      "access_w_ok_observation_only": false
+    },
+    {
+      "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+      "uid": 65534,
+      "mode": "0o755",
+      "mountpoint": "/opt",
+      "filesystem": "overlay",
+      "mount_readonly": true,
+      "superblock_readonly": false,
+      "statvfs_readonly": true,
+      "access_w_ok_observation_only": false
+    },
+    {
+      "path": "/usr/bin/bash",
+      "uid": 65534,
+      "mode": "0o755",
+      "mountpoint": "/usr",
+      "filesystem": "overlay",
+      "mount_readonly": true,
+      "superblock_readonly": false,
+      "statvfs_readonly": true,
+      "access_w_ok_observation_only": false
+    },
+    {
+      "path": "/usr/bin/git",
+      "uid": 65534,
+      "mode": "0o755",
+      "mountpoint": "/usr",
+      "filesystem": "overlay",
+      "mount_readonly": true,
+      "superblock_readonly": false,
+      "statvfs_readonly": true,
+      "access_w_ok_observation_only": false
+    }
+  ]
+}

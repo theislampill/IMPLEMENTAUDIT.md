@@ -272,9 +272,9 @@ content refuses those actions. Verify selected-source/package/inventory identity
 before using the progressive owner. Untriggered work stays on the Execution
 Spine without a new reference read, model call, graph, or worksheet.
 
-Run `scripts/claim-run.sh <task>`, initialize from canonical templates, then
+For continuation-dependent work, first follow `references/continuity.md`.
+Otherwise run `scripts/claim-run.sh <task>`; initialize canonical templates, then
 `scripts/validate-run-root.sh <root>`; invalid roots are Andon, not dispatchable.
-For `--controller`, follow pending activation in `references/continuity.md`.
 
 ---
 

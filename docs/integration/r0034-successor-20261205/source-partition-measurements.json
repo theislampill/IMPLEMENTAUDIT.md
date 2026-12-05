@@ -1,0 +1,884 @@
+{
+  "purpose": "Read-only architectural measurements; never emits executable projections.\n\nStatic Name reachability and byte-preserved top-level sections are sizing\ndiscriminators only. They are not runnable modules, admissible source closure,\nsemantic-preservation proof, or a product/package modification.\n",
+  "source_before": {
+    "head": "7d7345e9e6e1fbeed8d203fd99ec7d837ac53a56",
+    "tree": "dc07fc6698496603bc4dd0120a3cfbd44cf6820b",
+    "status": ""
+  },
+  "zopfli_version": "0.2.3.post1",
+  "sources": [
+    {
+      "path": "/tmp/r0034-convergence-20261205/candidate/source-peers/route-graph/skills/implementaudit/scripts/route-transaction.py",
+      "bytes": 426300,
+      "sha256": "8f40c1338a1a363e11e79f400474f1c626d0e9a57ccb767ea33a3a0b1f97a1cd"
+    },
+    {
+      "path": "/tmp/r0034-convergence-20261205/candidate/skills/implementaudit/scripts/compile-work-graph.py",
+      "bytes": 261835,
+      "sha256": "f38775639b47d60451236728ad6fd4620bfb1169ccf993db59bf79b08770102a"
+    },
+    {
+      "path": "/tmp/r0034-convergence-20261205/candidate/scripts/package-contract.py",
+      "bytes": 53998,
+      "sha256": "b1084a674308790bf106419f43c330203f7e4d2e826458fc889eacbab61c666f"
+    }
+  ],
+  "archive": {
+    "path": "/tmp/r0034-convergence-20261205/analysis/ci-closure/final-size-released/first/IMPLEMENTAUDIT.plugin.zip",
+    "bytes": 702698,
+    "sha256": "6fbea9af2413d67e06c7d03c87ec9756b49a1136d800576292673b6caad62bbf",
+    "member_count": 78,
+    "members": [
+      {
+        "path": ".claude-plugin/marketplace.json",
+        "raw": 351,
+        "compressed": 162,
+        "sha256": "baa07799a3061c8b99d286472e43ce1263655f4064447c07141d9503ab24b544"
+      },
+      {
+        "path": ".claude-plugin/plugin.json",
+        "raw": 217,
+        "compressed": 149,
+        "sha256": "858a0c4751581c08964d52bcd47bd04cc805e91abf672a6711a58acda34aaf70"
+      },
+      {
+        "path": ".codex-plugin/plugin.json",
+        "raw": 922,
+        "compressed": 431,
+        "sha256": "4c527c0d567d74bd6d61294e6ce81db8c7cd8b674141d40ff069d4e3d82d664d"
+      },
+      {
+        "path": "IMPLEMENTAUDIT_INVENTORY.json",
+        "raw": 15167,
+        "compressed": 4499,
+        "sha256": "cc8db655ba2943557812b7d9328f05e0cf810a3fda6d5ed252f39b347299bf60"
+      },
+      {
+        "path": "IMPLEMENTAUDIT_PACKAGE.json",
+        "raw": 6206,
+        "compressed": 1205,
+        "sha256": "f343f41a9e8212f432ea8bc1d6527d7f8ceddb0d3bb3b83f07274cb16cf35eb7"
+      },
+      {
+        "path": "skills/audit-andon/SKILL.md",
+        "raw": 2950,
+        "compressed": 1417,
+        "sha256": "15beaf5a6209000d1f2dbfd23ba0aa29cce425cf01dcd7fd9b4804d4e0e7bd68"
+      },
+      {
+        "path": "skills/audit-assess/SKILL.md",
+        "raw": 2039,
+        "compressed": 1047,
+        "sha256": "6f5d5738b9efd5fa5d4c35868400220458a2f81179d4081fce508ef65c3f72e4"
+      },
+      {
+        "path": "skills/audit-implement/SKILL.md",
+        "raw": 6072,
+        "compressed": 2683,
+        "sha256": "434b8383f3b26b1740e396abbf9652e7ae2951270c2531bc90799f3c09d9d0be"
+      },
+      {
+        "path": "skills/audit-state/SKILL.md",
+        "raw": 3858,
+        "compressed": 1784,
+        "sha256": "14caf13c42a49b335197fb24a632a9fb3ebc51b26947f311cde4a7e5b6b05a8d"
+      },
+      {
+        "path": "skills/implementaudit/SKILL.md",
+        "raw": 21249,
+        "compressed": 8367,
+        "sha256": "dc24e2dfb9df09fe1ec304cf914706aad7a9082fb2a22010366057d84e962710"
+      },
+      {
+        "path": "skills/implementaudit/references/audit-category-matrix.md",
+        "raw": 14156,
+        "compressed": 5406,
+        "sha256": "d67a3ef3fb6a484c8360b4c031da40b5329030b6bc0c3a5b99e56cc58b1bcf79"
+      },
+      {
+        "path": "skills/implementaudit/references/audit-playbook.md",
+        "raw": 20942,
+        "compressed": 8626,
+        "sha256": "bda7234a0c1e79b8b3f479904fcafbd72e83ed2f2a29c3936cca2faeef909a74"
+      },
+      {
+        "path": "skills/implementaudit/references/canonical-state-ref-namespaces.json",
+        "raw": 3844,
+        "compressed": 812,
+        "sha256": "c03764f0043240cc742ff5f6fce60ccdaceda5ee774e39750693fa6601c3d390"
+      },
+      {
+        "path": "skills/implementaudit/references/canonical-state-rotation.md",
+        "raw": 25561,
+        "compressed": 9572,
+        "sha256": "db72ee6b5cb7550ce02b232a29e2c8c72f8d6bf0d312e475ba4c0efaa01f2f6a"
+      },
+      {
+        "path": "skills/implementaudit/references/child-agents.md",
+        "raw": 19535,
+        "compressed": 7836,
+        "sha256": "7becbb9b00b0e6a065bd0c94e75b3d195c4547d7d8569b721f185966de7fa103"
+      },
+      {
+        "path": "skills/implementaudit/references/continuity.md",
+        "raw": 21266,
+        "compressed": 8048,
+        "sha256": "e5cb92461b39b70cabc333aea6c157c44d939e6727ef49d440a33a3c880d14e1"
+      },
+      {
+        "path": "skills/implementaudit/references/convergence-mode.md",
+        "raw": 8668,
+        "compressed": 3509,
+        "sha256": "ecef97598b378e0b34efe988da5237b15fd2af9052cd90d8b0ab857903088f69"
+      },
+      {
+        "path": "skills/implementaudit/references/goal-format.md",
+        "raw": 6895,
+        "compressed": 2880,
+        "sha256": "193d29e93bc590d355b5a2f28e8c12a1b9bc27689fb64e1a80c14cfda1190ef9"
+      },
+      {
+        "path": "skills/implementaudit/references/host-session-binding.md",
+        "raw": 11544,
+        "compressed": 4886,
+        "sha256": "04ee47ba3f177428468f8971fff339b2d3adc38157c0b730b5c508f7f0197ab5"
+      },
+      {
+        "path": "skills/implementaudit/references/identity-namespaces.json",
+        "raw": 1265,
+        "compressed": 495,
+        "sha256": "d47300b2a29d8b5018619faa39076c662f5a639c608b5c3e63b36edcaacec5cb"
+      },
+      {
+        "path": "skills/implementaudit/references/issue-ready-work-orders.md",
+        "raw": 18210,
+        "compressed": 6923,
+        "sha256": "fc9bf75e9a4274af94b6df4ffc863eeae54dc096ea1422db5740b96030493b04"
+      },
+      {
+        "path": "skills/implementaudit/references/lean-operating-discipline.md",
+        "raw": 22779,
+        "compressed": 8827,
+        "sha256": "8263fc06e6bc391e3e4affde3d3953dee4c2b24eb223f0d2cde8c807402591d2"
+      },
+      {
+        "path": "skills/implementaudit/references/phase-design.md",
+        "raw": 27636,
+        "compressed": 10941,
+        "sha256": "28502d47f27007493bd7fbe8c4ed0b7d0dff1a078c785e17a9a9d58b604717d6"
+      },
+      {
+        "path": "skills/implementaudit/references/plan-lifecycle.md",
+        "raw": 32365,
+        "compressed": 11946,
+        "sha256": "1e283fec5f5b78b8a5ea5bbbfedfa452df516f8a5f5bbcfbb816f54603d5a6fa"
+      },
+      {
+        "path": "skills/implementaudit/references/planning-depth.md",
+        "raw": 28295,
+        "compressed": 10468,
+        "sha256": "d6602eb23dad1f5be7eaa81663cf2df7068d1f3fbf2a0ce0aae50d0f92fb7158"
+      },
+      {
+        "path": "skills/implementaudit/references/repo-state-comparison.md",
+        "raw": 51601,
+        "compressed": 17041,
+        "sha256": "96542333cf84e7bdbc076481781ba7bb77a84b447644708cc813a2a4dbf234dd"
+      },
+      {
+        "path": "skills/implementaudit/references/route-obligations.md",
+        "raw": 27103,
+        "compressed": 9931,
+        "sha256": "f9f8e6ee77a16b1172d6f262cc3517aea7449fd211b41d2155ff91115e12a1cd"
+      },
+      {
+        "path": "skills/implementaudit/references/routing.md",
+        "raw": 26811,
+        "compressed": 9976,
+        "sha256": "bc698fc0eb76fa1a9abb2684d0b0c5b6558820110fd57a3e10d6ccdcc9f7a34e"
+      },
+      {
+        "path": "skills/implementaudit/references/sidecars.md",
+        "raw": 5673,
+        "compressed": 2773,
+        "sha256": "6ee357d04dd0321c13fd56436a0efa30341423742afeb0e3669dab81929d38e7"
+      },
+      {
+        "path": "skills/implementaudit/references/terminology-integration.md",
+        "raw": 4877,
+        "compressed": 2093,
+        "sha256": "dc1022fa37731104bc094844c94d867095747f157c61046bbd4fc4c8f6afceb5"
+      },
+      {
+        "path": "skills/implementaudit/references/transcript-contract.md",
+        "raw": 37439,
+        "compressed": 13544,
+        "sha256": "4d45e59ec4296ecf96d9fba1ef9e1f02d9f52c1283bfad24ec416cfd91fb2566"
+      },
+      {
+        "path": "skills/implementaudit/references/work-graph-contract.md",
+        "raw": 7038,
+        "compressed": 3274,
+        "sha256": "e7b8ab734743e15e453f40984868650b04ec1f850687785de855d39edce2bb9f"
+      },
+      {
+        "path": "skills/implementaudit/scripts/apply-observed-mutation.sh",
+        "raw": 115042,
+        "compressed": 23797,
+        "sha256": "0e893c6218c8105eb575630fa8fdad10ae3238b31f4fc08845b7ed540d67e590"
+      },
+      {
+        "path": "skills/implementaudit/scripts/canonical_custody.py",
+        "raw": 36367,
+        "compressed": 8963,
+        "sha256": "d52369e56c9e06d0b10b43ddffbae8f353c37b53aac8f7642bbaea356c31a389"
+      },
+      {
+        "path": "skills/implementaudit/scripts/canonical_hot_projection.py",
+        "raw": 94767,
+        "compressed": 21702,
+        "sha256": "6ff0fe3414f1f5af67f5cdb099062985852adabb81669acff864a625727d6254"
+      },
+      {
+        "path": "skills/implementaudit/scripts/canonical_rotation_inputs.py",
+        "raw": 27931,
+        "compressed": 7905,
+        "sha256": "33c9ae520aa7c9695a03a6849e8eb8a919449f2c6af36ac0bf757eb901ba91e3"
+      },
+      {
+        "path": "skills/implementaudit/scripts/check-authorization-binding.sh",
+        "raw": 17837,
+        "compressed": 6109,
+        "sha256": "ce41e7306b7b11f5dde4844fd753ec77965ec04f15f0d8dfef4e9684a7c9d2e3"
+      },
+      {
+        "path": "skills/implementaudit/scripts/check-closure-surface.sh",
+        "raw": 96833,
+        "compressed": 22389,
+        "sha256": "4087a8bcdbda3049a5907ae8c1d113c993261bfce6ff7a321660ec0996d02dd9"
+      },
+      {
+        "path": "skills/implementaudit/scripts/check-duplication-parity.sh",
+        "raw": 5208,
+        "compressed": 1755,
+        "sha256": "b76e8f851f7849c28f631dbc00f400beb749c2ee13d73612b4bef15e246da9b7"
+      },
+      {
+        "path": "skills/implementaudit/scripts/check-evidence-anchor.sh",
+        "raw": 44602,
+        "compressed": 10362,
+        "sha256": "960d23f288d02ebd9f6a78c69a63e9db7c87d655178cf415d14a08f519dab735"
+      },
+      {
+        "path": "skills/implementaudit/scripts/check-handoff-packet.sh",
+        "raw": 18913,
+        "compressed": 6112,
+        "sha256": "0b7d67fa3529cf7f53417ef1acd54b7d29228139cabeef8717dc39c28abd6120"
+      },
+      {
+        "path": "skills/implementaudit/scripts/check-lesson-lift.sh",
+        "raw": 11417,
+        "compressed": 3620,
+        "sha256": "d73a873b63fe4efc7a5dadcc7b45043b68242c0afedbae6b5eb6cdf6a2630e9a"
+      },
+      {
+        "path": "skills/implementaudit/scripts/check-respec-impact-set.sh",
+        "raw": 6560,
+        "compressed": 2129,
+        "sha256": "313e8e4173139a10c79822f6a2cd6cb59925fd45a36c66c06649cc89566d9a38"
+      },
+      {
+        "path": "skills/implementaudit/scripts/claim-run-rotation.py",
+        "raw": 292218,
+        "compressed": 59805,
+        "sha256": "d7595f6f6c8f8fdad76c202b188c68ed8ccba60d49fb3ab8085650de629150f7"
+      },
+      {
+        "path": "skills/implementaudit/scripts/claim-run.sh",
+        "raw": 32834,
+        "compressed": 9869,
+        "sha256": "44ef36feb700bbd84fe0fcd0f14c8f63fd83294141340955cb1c9027d06d393e"
+      },
+      {
+        "path": "skills/implementaudit/scripts/compile-work-graph.py",
+        "raw": 261835,
+        "compressed": 56136,
+        "sha256": "f38775639b47d60451236728ad6fd4620bfb1169ccf993db59bf79b08770102a"
+      },
+      {
+        "path": "skills/implementaudit/scripts/custody-append.sh",
+        "raw": 5668,
+        "compressed": 2042,
+        "sha256": "8cddcbd9891e29b368c928615915bf70a308be7ffb2515673419c30f163cc762"
+      },
+      {
+        "path": "skills/implementaudit/scripts/detect-env.sh",
+        "raw": 7221,
+        "compressed": 2563,
+        "sha256": "637f1141836e19dc610d45a3f97f8c7c31e263cc57e269811f8a81a6f4ddf516"
+      },
+      {
+        "path": "skills/implementaudit/scripts/detect-stack.sh",
+        "raw": 3601,
+        "compressed": 1369,
+        "sha256": "2cc0ec03f7c07272bd90ca437a0efd91e13852ca82ad2dabfe9c482f7f6b86f2"
+      },
+      {
+        "path": "skills/implementaudit/scripts/host-session-binding.py",
+        "raw": 65831,
+        "compressed": 12791,
+        "sha256": "f37015a4256d5d8eb45938b6b5ccf2a55a21750ae0f96010b100d4b23f6a1cdf"
+      },
+      {
+        "path": "skills/implementaudit/scripts/host-stop-interlock.py",
+        "raw": 35420,
+        "compressed": 9085,
+        "sha256": "75e4cf425d2261241b0546fd3d2f5901d8e76dcc0b25571e5071e50e64be695c"
+      },
+      {
+        "path": "skills/implementaudit/scripts/lane-survivor-inventory.sh",
+        "raw": 2459,
+        "compressed": 972,
+        "sha256": "20386cd717f502c237abd47554dcf81bc91d968ae5789d9beb0349c2f3300d45"
+      },
+      {
+        "path": "skills/implementaudit/scripts/map-pin-chain.sh",
+        "raw": 2615,
+        "compressed": 1126,
+        "sha256": "d45838f0bc81ff43cf0d8b0728a02f88791bd9bcee92825da86d9ce2a2e4ea74"
+      },
+      {
+        "path": "skills/implementaudit/scripts/read-canonical-pair.py",
+        "raw": 27024,
+        "compressed": 7681,
+        "sha256": "733964e51ed4d65ebf8bdfba0e63cae1942e3697cab6a5cb95825d1a62f97b8c"
+      },
+      {
+        "path": "skills/implementaudit/scripts/repo-state.sh",
+        "raw": 24515,
+        "compressed": 6332,
+        "sha256": "12ff66dc1a71becd866ecba70cc53c6ebd6e7f666ddd6f1cee1df53119bcc021"
+      },
+      {
+        "path": "skills/implementaudit/scripts/resolve-durable-identity.py",
+        "raw": 6787,
+        "compressed": 1999,
+        "sha256": "cc61d49eb06af30db10ec34c586acc505d559b347fe63123ba17da7e079dd203"
+      },
+      {
+        "path": "skills/implementaudit/scripts/resolve-internal-skill.py",
+        "raw": 18010,
+        "compressed": 4855,
+        "sha256": "46495553f3871001f8809fab2edc437f764ac42b25aa11299cbcf27b47f761aa"
+      },
+      {
+        "path": "skills/implementaudit/scripts/rotate-canonical-state.py",
+        "raw": 127141,
+        "compressed": 27459,
+        "sha256": "008d63f41e647c85fa0b2d7ce3d8ceb02e5d4a587dd5a6213969446fb62a9a08"
+      },
+      {
+        "path": "skills/implementaudit/scripts/route-transaction.py",
+        "raw": 426300,
+        "compressed": 84704,
+        "sha256": "8f40c1338a1a363e11e79f400474f1c626d0e9a57ccb767ea33a3a0b1f97a1cd"
+      },
+      {
+        "path": "skills/implementaudit/scripts/route_request_policy.py",
+        "raw": 5191,
+        "compressed": 1730,
+        "sha256": "ea69123930803e428630b51565b6c7f58d079262f3feda34d95c31f0fdd6375f"
+      },
+      {
+        "path": "skills/implementaudit/scripts/summarize-repo.sh",
+        "raw": 7281,
+        "compressed": 2720,
+        "sha256": "4a0a70ed4c587bce6dde7de3f4094a35b5b69553f3250291850c0e824ecf241c"
+      },
+      {
+        "path": "skills/implementaudit/scripts/validate-audit-implement-return.py",
+        "raw": 13460,
+        "compressed": 4058,
+        "sha256": "170699fc3571640f67223f2a80fd9ba42ecc79b498f1f14c0292c53e5b599301"
+      },
+      {
+        "path": "skills/implementaudit/scripts/validate-audit-spec.sh",
+        "raw": 1673,
+        "compressed": 689,
+        "sha256": "f0b88b4b2d2745eb2df1f339b5daaa1bf7d20a148b4ecccb3de7d9c0de0074d7"
+      },
+      {
+        "path": "skills/implementaudit/scripts/validate-phase.sh",
+        "raw": 44223,
+        "compressed": 11910,
+        "sha256": "ce9a299f6259834a4e77c2e92d59dfdad3317d0b8861f044cd080c7456e3f4b3"
+      },
+      {
+        "path": "skills/implementaudit/scripts/validate-run-root.sh",
+        "raw": 126687,
+        "compressed": 34387,
+        "sha256": "14dd009ba3a28fbb63449a50e48b7b81debb057d0d9af1e4b44e985f1ab82961"
+      },
+      {
+        "path": "skills/implementaudit/templates/PROTOCOL.md",
+        "raw": 74549,
+        "compressed": 26617,
+        "sha256": "ecb9b576227d334d3abf6a0a72dab9bfaa73647c872cde19000cf0b0ad65b767"
+      },
+      {
+        "path": "skills/implementaudit/templates/ROADMAP.md",
+        "raw": 3512,
+        "compressed": 1595,
+        "sha256": "abdaec32627231b55b545849cbac3176f499f74359aeece9af0a2a866ad2543a"
+      },
+      {
+        "path": "skills/implementaudit/templates/STATE.md",
+        "raw": 10089,
+        "compressed": 4294,
+        "sha256": "ac756ae16ff6e6c9e4ca9ae467d13746f7ca76f33896c47f6f3f636e59d0543b"
+      },
+      {
+        "path": "skills/implementaudit/templates/THINKING.md",
+        "raw": 6380,
+        "compressed": 2969,
+        "sha256": "a3b8ebfdbecacab5d0c24effa565fd799a4eaaeaf5376fe45676132c455326ba"
+      },
+      {
+        "path": "skills/implementaudit/templates/child-agent-report.md",
+        "raw": 4461,
+        "compressed": 1816,
+        "sha256": "636112c2b68e6b20849df47afee20b55ee7d706a6074265dc23bb2e8f1344ff4"
+      },
+      {
+        "path": "skills/implementaudit/templates/context.md",
+        "raw": 740,
+        "compressed": 458,
+        "sha256": "19e78a3e6a2e0961fa05d473dca64b723fff7a8fd55cb29080779450cd170f8a"
+      },
+      {
+        "path": "skills/implementaudit/templates/final-report.md",
+        "raw": 4250,
+        "compressed": 2018,
+        "sha256": "16fcf56ee68d88b710385dfa4ea57b47fa0f7061dfb812b51f4b9836d28648a9"
+      },
+      {
+        "path": "skills/implementaudit/templates/host-notes.md",
+        "raw": 785,
+        "compressed": 477,
+        "sha256": "294b7b1b8e3e0d24e07dd78fc290f6deade54a4eb5078fd8b0d3cd37b6ab28b8"
+      },
+      {
+        "path": "skills/implementaudit/templates/phase-goal.txt",
+        "raw": 12501,
+        "compressed": 5201,
+        "sha256": "1b42247b1aa5cf0fbb2a2de91d3a3d6552087ed178503f3c230d9124f026fe49"
+      },
+      {
+        "path": "skills/implementaudit/templates/read-only-plan.md",
+        "raw": 3188,
+        "compressed": 1528,
+        "sha256": "755a122aea31e6118f148839771eeb4d53096b7806095d5b6b2e5086c53670a2"
+      },
+      {
+        "path": "skills/implementaudit/templates/respec-impact-set.md",
+        "raw": 1129,
+        "compressed": 570,
+        "sha256": "e74faf421a4a6e9544669b25f4e3f503179e171ddb0d75aebbd1473e073f4e40"
+      },
+      {
+        "path": "skills/implementaudit/templates/sidecars.md",
+        "raw": 763,
+        "compressed": 469,
+        "sha256": "6ad96c4a0638e62559d20d455d8f27404b3ea504bd68b49d1586440d7695e332"
+      },
+      {
+        "path": "skills/implementaudit/templates/tools.md",
+        "raw": 997,
+        "compressed": 546,
+        "sha256": "904eeefc04ec64b865e6f42fecf8ad4f75077d35eef25279dbfd5d22ec2d046a"
+      }
+    ],
+    "identical_member_groups": []
+  },
+  "exact_definition_body_duplicates": [
+    [
+      {
+        "path": "skills/implementaudit/scripts/rotate-canonical-state.py",
+        "definition": "_windows_custody",
+        "raw_bytes": 1374
+      },
+      {
+        "path": "skills/implementaudit/scripts/read-canonical-pair.py",
+        "definition": "_windows_custody",
+        "raw_bytes": 1374
+      }
+    ]
+  ],
+  "analytical_partitions": {
+    "route_ordinary_cli_unpruned": {
+      "roots": [
+        "command_admit_current",
+        "command_admit_transaction",
+        "command_check",
+        "command_complete",
+        "command_consume",
+        "command_decide",
+        "command_observe_current",
+        "command_open",
+        "command_provision_andon_receiver",
+        "command_replay",
+        "command_return"
+      ],
+      "cuts": [],
+      "definition_count": 168,
+      "retained_top_level_section_bytes": 342430,
+      "retained_section_sha256": "e896bcd3b76c7fe20a008e1fcffbbbff0ebd7933755f481f3a822e9a68a3d4cf",
+      "zlib9_bytes": 72969,
+      "canonical_deflate_bytes": 68403,
+      "cross_cut_references": {},
+      "omitted_definitions": [
+        "_CurrentRouteReadV1",
+        "_episode_from_read_v1",
+        "_load_route_request_policy",
+        "_observe_current_route_from_owner_v1",
+        "_open_pure_route_read_v1",
+        "_ordinary_attempt_v2",
+        "_ordinary_execution_from_read_v1",
+        "_ordinary_execution_record_v1",
+        "_ordinary_execution_ref_v1",
+        "_ordinary_fixed_source_owner_v2",
+        "_ordinary_publish_v2",
+        "_ordinary_receiver_binding_from_read_v1",
+        "_ordinary_result_from_read_v1",
+        "_pure_route_final_ref_fence",
+        "_pure_route_semantics_v1",
+        "_route_observation_lifetime_v1",
+        "_scope_from_read_v1",
+        "abnormality_route",
+        "apply_recovery_abandonment_v1",
+        "binding_args",
+        "command_abandon_recovery_v1",
+        "command_decide_transaction",
+        "command_observe_recovery_custody",
+        "command_prepare_recovery_capsule_v3",
+        "common_args",
+        "current_route_observation_v1",
+        "exact_generation_successor",
+        "execute_current_ordinary_receiver_v2",
+        "main",
+        "parse_args",
+        "read_abandonment_recovery_input_v1",
+        "read_applicable_ordinary_result_v1",
+        "read_current_episode_binding_v1",
+        "read_current_ordinary_execution_v1",
+        "read_current_ordinary_result_v1",
+        "read_current_route_scope_v1",
+        "read_terminal_recovery_v1",
+        "reconcile_retained_recovery_input_v1",
+        "record_current_ordinary_execution_v1",
+        "recovery_observer_args_v1",
+        "recovery_refusal_record_v1",
+        "retained_disposition_locator_v1",
+        "revalidate_preserved_recovery_sources_v1",
+        "transaction_child_admission",
+        "transaction_route_ref_oid",
+        "validate_pure_current_route"
+      ],
+      "limitation": "Not an executable module or safe projection; globals are over-retained and a parser/dispatch/import closure is absent. Static references do not prove branch eligibility or dynamic dependency completeness."
+    },
+    "route_ordinary_cli_explicit_native_cuts": {
+      "roots": [
+        "command_admit_current",
+        "command_admit_transaction",
+        "command_check",
+        "command_complete",
+        "command_consume",
+        "command_decide",
+        "command_observe_current",
+        "command_open",
+        "command_provision_andon_receiver",
+        "command_replay",
+        "command_return"
+      ],
+      "cuts": [
+        "_r0039_original14_current_view_v1",
+        "command_recovery_transaction_v1",
+        "original14_retained_predecessor_v1",
+        "read_abandonment_recovery_input_v1",
+        "read_terminal_recovery_v1",
+        "recovery_binding_v3",
+        "validate_recovery_abandonment_v1",
+        "validate_terminal_continuity_chain",
+        "validated_v3_predecessor"
+      ],
+      "definition_count": 143,
+      "retained_top_level_section_bytes": 281901,
+      "retained_section_sha256": "74e8a3d129b170eb7155faa1b2a1a37d4d8c0159201cfbdf958f11c1c542a34f",
+      "zlib9_bytes": 60107,
+      "canonical_deflate_bytes": 56208,
+      "cross_cut_references": {
+        "_current_controller_from_owner_read_v1": [
+          "_r0039_original14_current_view_v1"
+        ],
+        "command_complete": [
+          "command_recovery_transaction_v1"
+        ],
+        "command_decide": [
+          "validate_terminal_continuity_chain"
+        ],
+        "command_open": [
+          "command_recovery_transaction_v1"
+        ],
+        "command_return": [
+          "command_recovery_transaction_v1"
+        ],
+        "require_active_route_recovery": [
+          "validate_terminal_continuity_chain"
+        ],
+        "require_terminal_route_reentry": [
+          "validate_terminal_continuity_chain"
+        ],
+        "validate_route_record_local": [
+          "validate_recovery_abandonment_v1"
+        ],
+        "validate_stale_unsatisfied_custody": [
+          "validate_terminal_continuity_chain"
+        ]
+      },
+      "omitted_definitions": [
+        "_CurrentRouteReadV1",
+        "_episode_from_read_v1",
+        "_load_route_request_policy",
+        "_observe_current_route_from_owner_v1",
+        "_open_pure_route_read_v1",
+        "_ordinary_attempt_v2",
+        "_ordinary_execution_from_read_v1",
+        "_ordinary_execution_record_v1",
+        "_ordinary_execution_ref_v1",
+        "_ordinary_fixed_source_owner_v2",
+        "_ordinary_publish_v2",
+        "_ordinary_receiver_binding_from_read_v1",
+        "_ordinary_result_from_read_v1",
+        "_pure_route_final_ref_fence",
+        "_pure_route_semantics_v1",
+        "_r0039_original14_current_view_v1",
+        "_retained_native_json_v1",
+        "_route_observation_lifetime_v1",
+        "_scope_from_read_v1",
+        "abnormality_route",
+        "apply_recovery_abandonment_v1",
+        "binding_args",
+        "canonical_ref_oid",
+        "command_abandon_recovery_v1",
+        "command_decide_transaction",
+        "command_observe_recovery_custody",
+        "command_prepare_recovery_capsule_v3",
+        "command_recovery_transaction_v1",
+        "common_args",
+        "continuity_receipt_ref",
+        "create_recovery_native_observer_v1",
+        "current_route_observation_v1",
+        "exact_generation_successor",
+        "execute_current_ordinary_receiver_v2",
+        "main",
+        "native_session_custody_v1",
+        "observe_recovery_attempt_v1",
+        "observe_recovery_custody_v1",
+        "original14_retained_predecessor_v1",
+        "parse_args",
+        "parse_retained_recovery_row_v1",
+        "prepare_recovery_capsule_v3",
+        "read_abandonment_recovery_input_v1",
+        "read_applicable_ordinary_result_v1",
+        "read_current_episode_binding_v1",
+        "read_current_ordinary_execution_v1",
+        "read_current_ordinary_result_v1",
+        "read_current_route_scope_v1",
+        "read_recovery_capsule_v3",
+        "read_retained_recovery_input_v1",
+        "read_terminal_recovery_v1",
+        "reconcile_retained_recovery_input_v1",
+        "record_current_ordinary_execution_v1",
+        "recovery_abandon_base_v1",
+        "recovery_binding_v3",
+        "recovery_capsule_use_v3",
+        "recovery_observer_args_v1",
+        "recovery_observer_from_args_v1",
+        "recovery_refusal_record_v1",
+        "require_recovery_native_proof_v1",
+        "retained_disposition_locator_v1",
+        "revalidate_preserved_recovery_sources_v1",
+        "revalidate_recovery_custody_v1",
+        "select_retained_recovery_input_v1",
+        "split_continuity_token",
+        "transaction_child_admission",
+        "transaction_route_ref_oid",
+        "validate_pure_current_route",
+        "validate_recovery_abandonment_v1",
+        "validate_terminal_continuity_chain",
+        "validated_v3_predecessor"
+      ],
+      "limitation": "Not an executable module or safe projection; globals are over-retained and a parser/dispatch/import closure is absent. Static references do not prove branch eligibility or dynamic dependency completeness."
+    },
+    "compiler_frontier_and_proximal": {
+      "roots": [
+        "compile_frontier_projection",
+        "compile_proximal_action_selection_v1",
+        "compile_proximal_schedule_v1",
+        "issue_proximal_advance_v1",
+        "reconcile_proximal_results_v1",
+        "validate_preparation_activation_v1",
+        "validate_product_authority_cli_path_v1"
+      ],
+      "cuts": [],
+      "definition_count": 48,
+      "retained_top_level_section_bytes": 102010,
+      "retained_section_sha256": "aadb36322f9f8c7b85b0bf28b1d61e90121dda243738176cc9e7361a8baf8b03",
+      "zlib9_bytes": 22514,
+      "canonical_deflate_bytes": 20784,
+      "cross_cut_references": {},
+      "omitted_definitions": [
+        "_RouteScopeObservation",
+        "_acquire_constructed_read_set_v1",
+        "_acquire_native_read_set",
+        "_bounded_selection_v1",
+        "_check_graph_seal",
+        "_compile_native_documents_v1",
+        "_constructed_source_snapshot_v1",
+        "_graph_hash",
+        "_join_native_results_v1",
+        "_native_check_canonical_declaration_v1",
+        "_native_claim_call_v1",
+        "_native_continuity",
+        "_native_continuity_host_v1",
+        "_native_current_source_reader_v1",
+        "_native_document",
+        "_native_enum",
+        "_native_equivalent_receipt_domain_v1",
+        "_native_fixed_receiver_matches_v1",
+        "_native_input_policy_v1",
+        "_native_int",
+        "_native_name",
+        "_native_operation_output_v1",
+        "_native_receiver_binding_v1",
+        "_native_route_block",
+        "_native_route_relation_v1",
+        "_native_route_scope_module_v1",
+        "_native_semantics",
+        "_native_six_source_transport_v1",
+        "_native_source_snapshot",
+        "_native_static_directory_v1",
+        "_native_static_file_v1",
+        "_native_static_owner_module_v1",
+        "_native_strings",
+        "_native_validate_binding",
+        "_native_validate_context",
+        "_native_validate_node",
+        "_native_validate_route_scope_v1",
+        "_native_windows_directory_rows_v1",
+        "_observe_native_run_current_sources_v1",
+        "_observe_native_sources_v2",
+        "_recursive_context_v1",
+        "_replay_native_graph_v1",
+        "_route_observation_value",
+        "_seal_graph",
+        "_select_native_frontier_v1",
+        "_semantic_overlap",
+        "bind_native_route_relation_v1",
+        "cheap_path_v1",
+        "check_recursive_execution_v1",
+        "compile_native_a_g_v1",
+        "compile_recursive_transition_v1",
+        "compile_verifier_graph_v1",
+        "compile_verifier_reuse_v1",
+        "derive_completion_frontier_v1",
+        "diff_native_graphs_v1",
+        "export_native_route_relation_v1",
+        "main",
+        "observe_native_run_episode_sources_v1",
+        "observe_native_run_episode_sources_v2",
+        "observe_native_run_sources_v1",
+        "observe_native_run_sources_v2",
+        "observe_native_run_v1",
+        "read_native_run_v1",
+        "reconcile_native_results_v1",
+        "select_native_frontier_v1",
+        "validate_native_route_relation_v1",
+        "verifier_command_stream_v1",
+        "verifier_registered_tests_v1"
+      ],
+      "limitation": "Not an executable module or safe projection; globals are over-retained and a parser/dispatch/import closure is absent. Static references do not prove branch eligibility or dynamic dependency completeness."
+    },
+    "compiler_frontier_proximal_verifier": {
+      "roots": [
+        "compile_frontier_projection",
+        "compile_proximal_action_selection_v1",
+        "compile_proximal_schedule_v1",
+        "compile_verifier_graph_v1",
+        "compile_verifier_reuse_v1",
+        "issue_proximal_advance_v1",
+        "reconcile_proximal_results_v1",
+        "validate_preparation_activation_v1",
+        "validate_product_authority_cli_path_v1",
+        "verifier_command_stream_v1"
+      ],
+      "cuts": [],
+      "definition_count": 74,
+      "retained_top_level_section_bytes": 151970,
+      "retained_section_sha256": "430195b3ce3f8e9c1d1c3c0296f5ca9b9d296c6b2c595d29bd4534e92b268907",
+      "zlib9_bytes": 34518,
+      "canonical_deflate_bytes": 32296,
+      "cross_cut_references": {},
+      "omitted_definitions": [
+        "_acquire_constructed_read_set_v1",
+        "_acquire_native_read_set",
+        "_bounded_selection_v1",
+        "_constructed_source_snapshot_v1",
+        "_join_native_results_v1",
+        "_native_claim_call_v1",
+        "_native_continuity",
+        "_native_continuity_host_v1",
+        "_native_current_source_reader_v1",
+        "_native_equivalent_receipt_domain_v1",
+        "_native_input_policy_v1",
+        "_native_operation_output_v1",
+        "_native_route_scope_module_v1",
+        "_native_six_source_transport_v1",
+        "_native_source_snapshot",
+        "_native_static_directory_v1",
+        "_native_static_file_v1",
+        "_native_static_owner_module_v1",
+        "_native_windows_directory_rows_v1",
+        "_observe_native_run_current_sources_v1",
+        "_observe_native_sources_v2",
+        "_recursive_context_v1",
+        "_select_native_frontier_v1",
+        "_semantic_overlap",
+        "bind_native_route_relation_v1",
+        "cheap_path_v1",
+        "check_recursive_execution_v1",
+        "compile_native_a_g_v1",
+        "compile_recursive_transition_v1",
+        "derive_completion_frontier_v1",
+        "diff_native_graphs_v1",
+        "export_native_route_relation_v1",
+        "main",
+        "observe_native_run_episode_sources_v1",
+        "observe_native_run_episode_sources_v2",
+        "observe_native_run_sources_v1",
+        "observe_native_run_sources_v2",
+        "observe_native_run_v1",
+        "read_native_run_v1",
+        "reconcile_native_results_v1",
+        "select_native_frontier_v1",
+        "validate_native_route_relation_v1"
+      ],
+      "limitation": "Not an executable module or safe projection; globals are over-retained and a parser/dispatch/import closure is absent. Static references do not prove branch eligibility or dynamic dependency completeness."
+    }
+  },
+  "source_after": {
+    "head": "7d7345e9e6e1fbeed8d203fd99ec7d837ac53a56",
+    "tree": "dc07fc6698496603bc4dd0120a3cfbd44cf6820b",
+    "status": ""
+  }
+}
