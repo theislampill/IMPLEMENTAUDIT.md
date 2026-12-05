@@ -1,0 +1,108 @@
+{
+  "run_id": "47519602657",
+  "job_id": "145672746916",
+  "log_bytes": 708874,
+  "log_sha256": "6761b327a6968c420d429a3809571dbc1dfa7ef6f599198740f953b08c72f831",
+  "log_lines": 7069,
+  "bom_preserved": true,
+  "decisive_lines": [
+    {
+      "line": 198,
+      "text": "2026-12-05T12:26:00.1390727Z HEAD is now at 9f2e21f3 Merge 99658af477e2e17206f9fa044edaa20f4aa21a3b into 0fd508bff44abfcbf1056b5bb717192c32768ece"
+    },
+    {
+      "line": 200,
+      "text": "2026-12-05T12:26:00.1538773Z [command]/usr/bin/git log -1 --format=%H"
+    },
+    {
+      "line": 234,
+      "text": "2026-12-05T12:26:13.5328694Z continuity transport host disposition: SUPPORTED_CONSTRUCTED_TRANSPORT"
+    },
+    {
+      "line": 2212,
+      "text": "2026-12-05T13:13:58.3539418Z continuity transport host disposition: SUPPORTED_CONSTRUCTED_TRANSPORT"
+    },
+    {
+      "line": 2302,
+      "text": "2026-12-05T13:20:00.2797989Z verifier obligation read populations: actual checkout EXCEEDED_BOUND grep-tree:d59aa22daa309f61, grep-tree:e30a90d3ca35abbd; completeness INCOMPLETE_UNVERIFIED_READ_SCOPE"
+    },
+    {
+      "line": 7048,
+      "text": "2026-12-05T14:30:19.0979066Z verify-package: ok"
+    }
+  ],
+  "source_receiving": [
+    {
+      "line": 229,
+      "expected_commit": "9f2e21f3d864f5c6d7a8706095b7da05c01bc702",
+      "source_receiving": {
+        "outcome": "REFUSED",
+        "reason": "source input byte/entry bound exceeded"
+      },
+      "overall_admission": "UNQUALIFIED",
+      "native_admission": false,
+      "provider_acquired": false,
+      "original19_started": false,
+      "source_preparation": {
+        "source_commit": "9f2e21f3d864f5c6d7a8706095b7da05c01bc702",
+        "source_tree": "89b757ad045f5bd5c52c9b388f786b5fd4460ce2",
+        "ordered_parents": [
+          "0fd508bff44abfcbf1056b5bb717192c32768ece",
+          "99658af477e2e17206f9fa044edaa20f4aa21a3b"
+        ],
+        "repository": "https://github.com/theislampill/IMPLEMENTAUDIT.md.git",
+        "complete_objects": true,
+        "object_rows": 23063,
+        "clean": true
+      }
+    }
+  ],
+  "setup": [
+    {
+      "classification": "SETUP_REACHED_ABSENT_TARGET",
+      "exit_code": 1,
+      "authority": "NONE",
+      "native_admission": false,
+      "provider_acquired": false,
+      "original19_started": false,
+      "complete_custody": true
+    }
+  ],
+  "final_policy_observation": [
+    {
+      "line": 7053,
+      "timestamp": "2026-12-05T14:30:19.2760520Z",
+      "value": {
+        "kernel_policy_unloaded": false,
+        "loaded": {
+          "implementaudit-c5-bwrap-v1": {
+            "attach": "<unknown>",
+            "mode": "enforce",
+            "sha256": "c7e6cf7fed403be06e8714dc9cde0ad2c8091d9b5f2808f24d409b880b9d9ff9"
+          },
+          "implementaudit-c5-unpriv-bwrap-v1": {
+            "attach": "implementaudit-c5-unpriv-bwrap-v1",
+            "mode": "enforce",
+            "sha256": "363a0c89250d404cf6f18b30f30a3d9fb7879754f9bb89520b8659098e327ed3"
+          }
+        },
+        "observation_limit": "SNAPSHOT_ONLY_NOT_LAUNCH_EXCLUSION",
+        "profile_sha256": "b3f303f76b8f2c097f92ca5e41b6e0126cd34a10df1d5d0e67b9e86e92e322af",
+        "receipt_unlinked": false,
+        "retained_until": "EPHEMERAL_VM_DISPOSAL",
+        "scope": "EPHEMERAL_CI_BWRAP_POLICY_OBSERVATION_ONLY",
+        "status": "ACTIVE_POLICY_AND_RECEIPT_RETAINED"
+      }
+    }
+  ],
+  "metadata": {
+    "status": "completed",
+    "conclusion": "success",
+    "head_sha": "99658af477e2e17206f9fa044edaa20f4aa21a3b",
+    "run_attempt": 1,
+    "created_at": "2026-12-05T12:25:49Z",
+    "updated_at": "2026-12-05T14:30:21Z"
+  },
+  "skip_string_line_count": 101,
+  "skip_count_limit": "Text matches only; not a count of independent skipped qualification cases."
+}

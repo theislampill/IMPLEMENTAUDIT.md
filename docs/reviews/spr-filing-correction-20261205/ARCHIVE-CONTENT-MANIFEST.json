@@ -1,0 +1,236 @@
+{
+  "schema": "spr.archive-content.v1",
+  "classification": "historical source and actual evidence, not current owner allocation or acceptance",
+  "files": [
+    {
+      "path": "docs/reviews/spr-filing-correction-20261205/OWNER-DIRECTIVE-RECEIVING.md",
+      "bytes": 6974,
+      "sha256": "d31df551c57f4e51791a2eeeb4dc6a46a18582c1608ee08b2cd84d74bfa21b24"
+    },
+    {
+      "path": "docs/reviews/spr-filing-correction-20261205/README.md",
+      "bytes": 3470,
+      "sha256": "4e55724804c96e1f4a53415440b5f4c928b34af14cd7462fc44ebc993561a5df"
+    },
+    {
+      "path": "docs/reviews/spr-filing-correction-20261205/RELOCATION-MANIFEST.json",
+      "bytes": 21530,
+      "sha256": "a6cbf5d7f0a5f460f6ed4d997e65a397882bc2d53a1ea2b53e973664020b8be9"
+    },
+    {
+      "path": "docs/reviews/spr-filing-correction-20261205/SPR-L1/historical-308/comment-7421841887.md",
+      "bytes": 60420,
+      "sha256": "7cf527239c3c2915d9e9ed2c1516348cccaf6ffb8cfdb58a2b230cf778782861"
+    },
+    {
+      "path": "docs/reviews/spr-filing-correction-20261205/SPR-L1/historical-308/comment-7421854637.md",
+      "bytes": 38864,
+      "sha256": "e7eae17c00d39fff32710573fe603c27f4b21c4b226561ccbf7c0e6b4bbbe8c3"
+    },
+    {
+      "path": "docs/reviews/spr-filing-correction-20261205/SPR-L1/historical-308/comment-7421863788.md.json",
+      "bytes": 52069,
+      "sha256": "33f26b85cd9ecd4383e98532a8ace12abaa80f629f8c32e912083a94a027e675"
+    },
+    {
+      "path": "docs/reviews/spr-filing-correction-20261205/SPR-L2/historical-308/comment-7421853731.md.json",
+      "bytes": 41106,
+      "sha256": "c643d1623c84d651997ab9699f650a1f4f9be9b3b15cf0277c41d8914a4f4c25"
+    },
+    {
+      "path": "docs/reviews/spr-filing-correction-20261205/SPR-L2/historical-308/comment-7421858487.md.json",
+      "bytes": 61568,
+      "sha256": "c761aeec56be0bc7edebd0ad06f47ee757a6b78f62889f2c5ccb6266d11346b2"
+    },
+    {
+      "path": "docs/reviews/spr-filing-correction-20261205/SPR-L2/historical-308/comment-7421864573.md.json",
+      "bytes": 61701,
+      "sha256": "b7433d3d8f23a6ca7298ef736ff76ac2c09448805331fcfe13083965cbb0f45f"
+    },
+    {
+      "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/PR333-BODY-PRE-REFILING.md.json",
+      "bytes": 12296,
+      "sha256": "9bf7c6e0096fda1482380bd58646de8396eee8e6a9ae0afaa01a6b5e63e15a30"
+    },
+    {
+      "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/SPR-RLGWO-Specification-20261204.md",
+      "bytes": 321660,
+      "sha256": "58200fe222ac7a6e7055983a7262bcf8335ce0bf8de520fdf8f1fa341e49eac1"
+    },
+    {
+      "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/SPR-Research-to-Capability-Assessment.csv",
+      "bytes": 205425,
+      "sha256": "b68615e41732e4b46e2a150e471461c4046489fcda2f4382c956915045bd420a"
+    },
+    {
+      "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7421859255.md",
+      "bytes": 58336,
+      "sha256": "7ccd272e3c13e86d32ee1e07600f85be43ac4f8cf5ab9cd6cc3fddbbb53a23d0"
+    },
+    {
+      "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7421859992.md",
+      "bytes": 61949,
+      "sha256": "70a2aec379dd1cace6468e2d970206605ae8fba092f73bdd706e64456d31c327"
+    },
+    {
+      "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7421865427.md.json",
+      "bytes": 51900,
+      "sha256": "dabdf8b0c8fc991efd28d78dd921e47a48567707546f2514bfe80f293ee9a4a4"
+    },
+    {
+      "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7421877279.md",
+      "bytes": 16528,
+      "sha256": "1d84418a823c39bfa4577650b7de33179445bd62be4dac76e7157914f29b875f"
+    },
+    {
+      "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7433178047.md",
+      "bytes": 3362,
+      "sha256": "7f815e293b777e403fbb5803bc9cf61811bca385b37db69746a6555ba6e55d48"
+    },
+    {
+      "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7433338867.md",
+      "bytes": 1065,
+      "sha256": "3b3b81798e26b7695e6e8ea0cb2867801548740ea6a3d86c38c786fb4d320458"
+    },
+    {
+      "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7433408328.md",
+      "bytes": 872,
+      "sha256": "1f373f5df8621d0497fbe1a028ea737963e29804e89f062cb906ba784e1a8a28"
+    },
+    {
+      "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7433515569.md",
+      "bytes": 1789,
+      "sha256": "0f490bed5a8de8919e8c6967754a25be78b93f7a6bd3657478bd7fe29ea3c61e"
+    },
+    {
+      "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7433668660.md",
+      "bytes": 2306,
+      "sha256": "4da4052ce872132763374514f7d0ac8b48aab10f4e40b0e405312716ec4f866d"
+    },
+    {
+      "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7434443786.md",
+      "bytes": 8720,
+      "sha256": "77e5fdb0066734073208b5cec35c1100d1365d210295ab03f63e70c96191fd51"
+    },
+    {
+      "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7434516646.md",
+      "bytes": 743,
+      "sha256": "4ca345b00715a000ca6b011561a385a86e2124f4c6022aa2516316e4e00c510b"
+    },
+    {
+      "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7435562456.md",
+      "bytes": 5423,
+      "sha256": "0b6630412240e7a96256d3cab765f4c4d5f61af9140fb593da8fe6bf99884427"
+    },
+    {
+      "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7437271484.md",
+      "bytes": 20535,
+      "sha256": "a7da9b1091f7be9bad0da6d6839f89e9ffdf69f829b15185c19c9175314de06f"
+    },
+    {
+      "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7437458602.md",
+      "bytes": 50652,
+      "sha256": "c34dea61b17588cdb1f70aeaef08880161a68e3148527d11465eb921a00d08f1"
+    },
+    {
+      "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7438055477.md",
+      "bytes": 20118,
+      "sha256": "2819bced13ebba5c00b78e3b4c0658010f87fa231dd06fd072eb3cc7254c2354"
+    },
+    {
+      "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7438217770.md",
+      "bytes": 33949,
+      "sha256": "ef45f0223f2e94abf8b08d6bcf20dc57f9a2845a73eb778deef784fdd66bdb37"
+    },
+    {
+      "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/final-convergence-issue-body.md",
+      "bytes": 65265,
+      "sha256": "2dd47709d7e0da53ce0aa45a578eb1051e906465d0eee9207eaeef6077b6a16a"
+    },
+    {
+      "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/issue-body-before-correction.md",
+      "bytes": 65217,
+      "sha256": "cb337d3f60c8aca5604bd59e7cbb029b5f54cdf3f014bd124187bc79a1bc048d"
+    },
+    {
+      "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/issue-body-first-SPR-filing-exact.md",
+      "bytes": 64626,
+      "sha256": "e575cd5662d7e9900a533920633c8bd4789799cb5a923f6cf641a42c7ed40362"
+    },
+    {
+      "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/issue308-events-exact.json",
+      "bytes": 11355,
+      "sha256": "273d0fe121433ae8e3190b6dd59fb4f94397e81b53e4b536a0e0c31047620ee8"
+    },
+    {
+      "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/issue308-live-metadata.json",
+      "bytes": 70719,
+      "sha256": "3da949e69cc666b834dadc2d70cf56ec46f428c2fbd0322b1b03f6dd56a6c09a"
+    },
+    {
+      "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/issue308-preimage.json",
+      "bytes": 70726,
+      "sha256": "eb16b248eda580456352029f23562ddf5fe91558ea6af0ad13f2b9e58b0988ca"
+    },
+    {
+      "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/owner-pause-issue-body.md.json",
+      "bytes": 66006,
+      "sha256": "76549bf325e18e205f9809d19e6135edeb67b7abef49fdc2971795fc8cd47370"
+    },
+    {
+      "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/pre-convergence-issue-body-exact.md",
+      "bytes": 65476,
+      "sha256": "48ab329c38b024436f35a116ad893e75437e80e9f2bec242301f53561a87edaa"
+    },
+    {
+      "path": "docs/reviews/spr-filing-correction-20261205/qualification/47513282963/job-145653154689.log.json",
+      "bytes": 728441,
+      "sha256": "7ec2344343191124faaebb0ba569db63e41dd5bbf1bc87abbbc5d4ed4b4c5b0c"
+    },
+    {
+      "path": "docs/reviews/spr-filing-correction-20261205/qualification/47513282963/jobs-47513282963.json",
+      "bytes": 4616,
+      "sha256": "5f6ff6a87355db0195dcda5d72ddf4616dace635b6dc26523f0e23f944b500f5"
+    },
+    {
+      "path": "docs/reviews/spr-filing-correction-20261205/qualification/47513282963/run-47513282963.json",
+      "bytes": 16028,
+      "sha256": "8b9eb225315ab58d07e18ce7c1e9db3c792deaedcaa8ed30b913dbf3bf15b387"
+    },
+    {
+      "path": "docs/reviews/spr-filing-correction-20261205/qualification/47513282963/terminal-47513282963.json",
+      "bytes": 3751,
+      "sha256": "5a07c99a5d89122c84439cbeb2919ff430e916aee5402b14380ae3420c2889c1"
+    },
+    {
+      "path": "docs/reviews/spr-filing-correction-20261205/qualification/47519602657/job-145672746916.log.json",
+      "bytes": 729527,
+      "sha256": "437515aff8e239825266aa1a5c2a698103e6f0fecc691b5838d9f9be119f88cc"
+    },
+    {
+      "path": "docs/reviews/spr-filing-correction-20261205/qualification/47519602657/jobs-47519602657.json",
+      "bytes": 4616,
+      "sha256": "1d37c60e1f8f917b0d15f027eb7996bf3e4af9b00b7131728f19831c46d9e50e"
+    },
+    {
+      "path": "docs/reviews/spr-filing-correction-20261205/qualification/47519602657/run-47519602657.json",
+      "bytes": 16085,
+      "sha256": "4e6b3fbc710b52e2c2631ed2a10268acd3cd25278766d548edccfcfceb715827"
+    },
+    {
+      "path": "docs/reviews/spr-filing-correction-20261205/qualification/47519602657/terminal-47519602657.json",
+      "bytes": 3751,
+      "sha256": "f3eefe38c0a29acce833aa04b316c697b68541d687509c0b3891fa41ddbfff51"
+    },
+    {
+      "path": "docs/reviews/spr-filing-correction-20261205/qualification/TERMINAL-RECEIVING.json",
+      "bytes": 8496,
+      "sha256": "1b80423330bcc6cc668f964a8a676e02c1ecb38cb87e7be788dbea4a37f55e2b"
+    },
+    {
+      "path": "docs/reviews/spr-filing-correction-20261205/qualification/TERMINAL-RECEIVING.md",
+      "bytes": 3817,
+      "sha256": "b68d573fd4f8333faaf059b67858b6a82c734d11e35f590dd20603a0bfd59ae9"
+    }
+  ]
+}

@@ -13,8 +13,10 @@
       "meaning": "durable governed-work identity",
       "allocation_owner": "R0004",
       "allocated_ordinal_min": 1,
-      "allocated_ordinal_max": 58,
-      "next_unreserved_candidate": "R003B",
+      "allocated_ordinal_max": 69,
+      "unallocated_ordinals": [62, 66],
+      "allocated_count": 67,
+      "next_unreserved_candidate": "R0046",
       "legacy": {
         "prefix": "R",
         "radix": 10,
