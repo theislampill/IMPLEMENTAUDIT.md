@@ -1,0 +1,3 @@
+# Recovered prior draft reviews
+
+These two reports were recovered byte-for-byte after the environment reset cleared temporary drafts. L1 report42369B SHA256b6fcfed250bbd9a59ea96d1535fc7d170253a5fa5447855e37fd88099cb396d8; L2 report37054B SHA25621a8267798830a18d4a9253644a863533222429738ffa36aff353317153010ff. Their comparison findings and original exact-subject verdicts remain historical evidence. The lost complete draft preimages have not been recovered byte-for-byte. Newly reconstituted specifications have new versions/hashes and require an actual documentary receiving review; these prior PASS verdicts are not silently assigned to the new text. Scientific sources, frozen product and qualification evidence survive unchanged.

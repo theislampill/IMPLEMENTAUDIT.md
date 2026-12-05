@@ -10,7 +10,8 @@
       100,
       100,
       34
-    ]
+    ],
+    "scope": "Original complete334record snapshot; subsequent verified physical filings are accounted separately below."
   },
   "canonical_namespace_owner": "skills/implementaudit/references/identity-namespaces.json",
   "current_issue_count": 67,
@@ -426,11 +427,13 @@
     {
       "identifier": "R-002D",
       "ordinal": 45,
-      "issue": 308,
-      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308",
+      "issue": 336,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/336",
       "title": "R-002D — [SSD-L1] Evolved Systems Engineering — Current system coherence, canonical package architecture and bounded continuation",
       "state_at_receiving": "open",
-      "body_sha256": "cb337d3f60c8aca5604bd59e7cbb029b5f54cdf3f014bd124187bc79a1bc048d"
+      "body_sha256": "54060b5379de3fab3a119c5e1e0348689875cd28a3d293dba5596a7eb8aa1bc9",
+      "previous_physical_issue": 308,
+      "allocation_effect": "Existing identity retained; physical carrier corrected"
     },
     {
       "identifier": "R-002E",
@@ -493,7 +496,7 @@
       "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/281",
       "title": "R-0034 — One atomic IMPLEMENTAUDIT plugin, two host projections and one generated standalone compatibility artifact",
       "state_at_receiving": "open",
-      "body_sha256": "2984d12fbb0bfb993ec7e5a568fafcca566e1ee2c5cbbee3bad760726d597914"
+      "body_sha256": "b9f66998aee50c09bf245c1f658b292bc1f23aa4b84a8c41c2839ceec029a83d"
     },
     {
       "identifier": "R-0035",
@@ -632,6 +635,23 @@
     }
   ],
   "title_convention": "R-XXXX — [TRIFECTA-LN] Evolved Discipline — Technical objective",
-  "publication_status": "Prepared correction branch; main remains0fd and frozen SPR remains99658. This register does not claim main already reconciled.",
-  "title_receiving": "Corrected current titles received after owner title directive on5December2026; individual tracker updated_at values are preserved separately. No finer receive timestamp was captured."
+  "publication_status": "Separate correction branch rooted in frozen99658; main0fd is unchanged.67 allocated identities, not68: the clean SSD physical replacement is not a new identifier. Three proposed SPR successors remain unallocated.",
+  "title_receiving": "Corrected current titles received after owner title directive on5December2026; individual tracker updated_at values are preserved separately. No finer receive timestamp was captured.",
+  "subsequent_verified_physical_filings": [
+    {
+      "issue": 336,
+      "identifier": "R-002D",
+      "effect": "Clean replacement of the existing SSD-L1 identity, not a new allocation",
+      "created_at": "2026-12-05T15:50:10Z"
+    }
+  ],
+  "pending_owner_deletions": [
+    {
+      "issue": 308,
+      "replaced_by": 336,
+      "identifier": "R-002D",
+      "state": "Owner manual deletion not yet safe or performed; full relocation/reference verification pending",
+      "sole_current_maintained_identity_carrier": 336
+    }
+  ]
 }
