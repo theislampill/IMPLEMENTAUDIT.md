@@ -24,8 +24,9 @@ import zlib
 ENV = "IMPLEMENTAUDIT_PORTAL_CAPTURE"
 PROFILE = "DOCS_PORTAL_TEST_V1"
 COMPOSED_PROFILE = "DOCS_PORTAL_TEST_V2"
-CURRENT_PROFILE = "DOCS_PORTAL_TEST_V3"
-PACKED_PROFILES = (COMPOSED_PROFILE, CURRENT_PROFILE)
+PRIOR_PROFILE = "DOCS_PORTAL_TEST_V3"
+CURRENT_PROFILE = "DOCS_PORTAL_TEST_V4"
+PACKED_PROFILES = (COMPOSED_PROFILE, PRIOR_PROFILE, CURRENT_PROFILE)
 NODE = "COMMAND:tests/docs-portal.test.sh:0"
 SOURCES = ("scripts/build-docs-portal.py", "scripts/check-docs-portal.py",
            "tests/docs-portal.test.sh", "scripts/verify-docs-portal.sh")
@@ -36,11 +37,18 @@ COMPOSED_SOURCE_PINS = SOURCE_PINS | {
     'scripts/check-evolved-programme-docs.py': 'f3165fd939d63f78eb53de3fc53cf9bed461a4f3055d3e01262da4506c81ec33',
     'scripts/check-public-claim-boundaries.sh': '88dc668e9f645647bead9d85061b9a915a09be49f9f0eb0c758c8b39a191e4f2',
 }
+PRIOR_SOURCE_PINS = COMPOSED_SOURCE_PINS | {
+    'scripts/check-docs-portal.py': '77003039623b1d1bea12eb85206f17ebbd115e36dd5323f3eac73bf1dc016c50',
+}
 SOURCE_CONTRACTS = {
     PROFILE: SOURCE_PINS,
     COMPOSED_PROFILE: COMPOSED_SOURCE_PINS,
-    CURRENT_PROFILE: COMPOSED_SOURCE_PINS | {
-        'scripts/check-docs-portal.py': '77003039623b1d1bea12eb85206f17ebbd115e36dd5323f3eac73bf1dc016c50',
+    PRIOR_PROFILE: PRIOR_SOURCE_PINS,
+    # V4 changes the claim-language controls, not the finite portal event plan.
+    # Keep V1–V3 bindings intact so their retained requests remain receivable.
+    CURRENT_PROFILE: PRIOR_SOURCE_PINS | {
+        'tests/docs-portal.test.sh': '93593ea76f6a9519eeb91c4e6895f89dd4fa72f63b2fcaa7e4ca1f1748eaa2fe',
+        'scripts/check-public-claim-boundaries.sh': '6c3e4b4f01f7b902d70e1a17a2720aaee6c43933103f5d2b3eac9a3576cf25a5',
     },
 }
 LIMITS = dict(events=64, entries=4096, depth=32, file_bytes=16 * 1024 * 1024,
