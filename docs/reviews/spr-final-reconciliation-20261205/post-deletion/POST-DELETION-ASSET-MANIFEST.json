@@ -1,0 +1,65 @@
+{
+  "schema": "independent-spr-post-deletion-assets.v1",
+  "subject_commit": "f06af074163b33ac5364de6e07f87b6e91266240",
+  "actual_deletion_numbering_conservation_reference_verdict": "PASS",
+  "current_lifecycle_summaries": "NEEDS_REVISION: six pending-status statements require dated post-deletion receiving",
+  "files": [
+    {
+      "name": "ARCHIVE-TREE-AND-SOURCE-REFERENCE-READBACK.json",
+      "bytes": 1917888,
+      "sha256": "4153f72b2691a5c6a5d47128c47cd3ddbd724a3840cf9e5d7fdcc2cb6cb2ba2b"
+    },
+    {
+      "name": "CENSUS-PAGE-1.json",
+      "bytes": 1496722,
+      "sha256": "e8a7f3014df838bb52fa08040154c0f6935ad95d34069e8eeb713377f6412c18"
+    },
+    {
+      "name": "CENSUS-PAGE-2.json",
+      "bytes": 1291694,
+      "sha256": "4993f40ef152be9b40c016eb13b89281d50f6977fcf49be9eb51442bbbcb35ec"
+    },
+    {
+      "name": "CENSUS-PAGE-3.json",
+      "bytes": 3133876,
+      "sha256": "75361399727dd4fe658ea664fd7b6111cbfbaefb725058180776fc14860c1e9a"
+    },
+    {
+      "name": "CENSUS-PAGE-4.json",
+      "bytes": 1641967,
+      "sha256": "30e134a6b47fee82e27772545557c39b2d807ead9f6dd131b059f9a5bf0ab86c"
+    },
+    {
+      "name": "CENSUS-RECEIVING-METADATA.json",
+      "bytes": 1766,
+      "sha256": "0661fca83e1b092fb43d285165c59b56c590d71f653e70cf7ffbf731a15ff53a"
+    },
+    {
+      "name": "INITIAL-ABSENCE-AND-SUBJECT-READBACK.json",
+      "bytes": 29900,
+      "sha256": "94df66f4bed12b29065470e8cacfc993b9e09623c5a3200e1c1c3c437778f3c0"
+    },
+    {
+      "name": "POST-DELETION-CHECKS.json",
+      "bytes": 60316,
+      "sha256": "24cfce849e6458c3472441b24855a73906516238082b722b7c6388d5a5c0f89a"
+    },
+    {
+      "name": "POST-DELETION-REVIEW.md",
+      "bytes": 17637,
+      "sha256": "50dae93db5e7a57c451776f2977ccb359b288c4f024382aff66adffb181f7782"
+    },
+    {
+      "name": "SURVIVING-FILINGS-REFERENCES-AND-ARCHIVE-READBACK.json",
+      "bytes": 1504516,
+      "sha256": "9a4d23ffe0d381d9ec45b9c45a01ebc0fa3c23e9ee691bfa50ae95751d488cc5"
+    },
+    {
+      "name": "post_deletion_checks.py",
+      "bytes": 13134,
+      "sha256": "6dd9109666704618f4f8b066c9f589da6b8e0dc5a6e6837269a71e8f65924393"
+    }
+  ],
+  "file_count": 11,
+  "total_bytes": 11109416
+}

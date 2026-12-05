@@ -1,0 +1,144 @@
+{
+  "schema": "spr.final-reconciliation-evidence.v1",
+  "integration_candidate": false,
+  "parent_evidence_commit": "ce7cd7dc8b8bab65224af265c95ec3612be43641",
+  "subjects": {
+    "post_deletion": "owner-reported deletion independently observed 2026-12-05T18:31:47Z; full338-record census",
+    "failed_candidate": "f06af074163b33ac5364de6e07f87b6e91266240",
+    "run": 47548464672
+  },
+  "files": [
+    {
+      "path": "docs/reviews/spr-final-reconciliation-20261205/post-deletion/ARCHIVE-TREE-AND-SOURCE-REFERENCE-READBACK.json",
+      "bytes": 1917888,
+      "sha256": "4153f72b2691a5c6a5d47128c47cd3ddbd724a3840cf9e5d7fdcc2cb6cb2ba2b",
+      "git_blob_sha": "bf3f3d0ff2bde3ea8400e8da158297a044583e60"
+    },
+    {
+      "path": "docs/reviews/spr-final-reconciliation-20261205/post-deletion/CENSUS-PAGE-1.json",
+      "bytes": 1496722,
+      "sha256": "e8a7f3014df838bb52fa08040154c0f6935ad95d34069e8eeb713377f6412c18",
+      "git_blob_sha": "be7a8bf79761af40cecc28552e7d79734860d2dd"
+    },
+    {
+      "path": "docs/reviews/spr-final-reconciliation-20261205/post-deletion/CENSUS-PAGE-2.json",
+      "bytes": 1291694,
+      "sha256": "4993f40ef152be9b40c016eb13b89281d50f6977fcf49be9eb51442bbbcb35ec",
+      "git_blob_sha": "72d8d2d11260cd0a22847187598ed7617864a026"
+    },
+    {
+      "path": "docs/reviews/spr-final-reconciliation-20261205/post-deletion/CENSUS-PAGE-3.json",
+      "bytes": 3133876,
+      "sha256": "75361399727dd4fe658ea664fd7b6111cbfbaefb725058180776fc14860c1e9a",
+      "git_blob_sha": "a224992b3ea306b471ff24b6b22ea85cda1ba837"
+    },
+    {
+      "path": "docs/reviews/spr-final-reconciliation-20261205/post-deletion/CENSUS-PAGE-4.json",
+      "bytes": 1641967,
+      "sha256": "30e134a6b47fee82e27772545557c39b2d807ead9f6dd131b059f9a5bf0ab86c",
+      "git_blob_sha": "9b3b2ac8c21b21dbca812412accd99978bdacd0a"
+    },
+    {
+      "path": "docs/reviews/spr-final-reconciliation-20261205/post-deletion/CENSUS-RECEIVING-METADATA.json",
+      "bytes": 1766,
+      "sha256": "0661fca83e1b092fb43d285165c59b56c590d71f653e70cf7ffbf731a15ff53a",
+      "git_blob_sha": "852952c99011819e30069035343c0bcfaa930d4d"
+    },
+    {
+      "path": "docs/reviews/spr-final-reconciliation-20261205/post-deletion/INITIAL-ABSENCE-AND-SUBJECT-READBACK.json",
+      "bytes": 29900,
+      "sha256": "94df66f4bed12b29065470e8cacfc993b9e09623c5a3200e1c1c3c437778f3c0",
+      "git_blob_sha": "efef53e2548bd53cf68d76b2bb2f2706ccba30e0"
+    },
+    {
+      "path": "docs/reviews/spr-final-reconciliation-20261205/post-deletion/POST-DELETION-ASSET-MANIFEST.json",
+      "bytes": 2198,
+      "sha256": "4b5dbece0ce960bc872e37dde955629d759a413b27d3ad9a736ed3c9b8b059b6",
+      "git_blob_sha": "e9efd551b80700e1cf9c74a005f199b64a35e7ad"
+    },
+    {
+      "path": "docs/reviews/spr-final-reconciliation-20261205/post-deletion/POST-DELETION-CHECKS.json",
+      "bytes": 60316,
+      "sha256": "24cfce849e6458c3472441b24855a73906516238082b722b7c6388d5a5c0f89a",
+      "git_blob_sha": "5854007ae81d755a988bf7495e6939f6ae43299b"
+    },
+    {
+      "path": "docs/reviews/spr-final-reconciliation-20261205/post-deletion/POST-DELETION-REVIEW.md",
+      "bytes": 17637,
+      "sha256": "50dae93db5e7a57c451776f2977ccb359b288c4f024382aff66adffb181f7782",
+      "git_blob_sha": "dfbb18c702a901cc89a0aa22541aa6173c02f0c7"
+    },
+    {
+      "path": "docs/reviews/spr-final-reconciliation-20261205/post-deletion/SURVIVING-FILINGS-REFERENCES-AND-ARCHIVE-READBACK.json",
+      "bytes": 1504516,
+      "sha256": "9a4d23ffe0d381d9ec45b9c45a01ebc0fa3c23e9ee691bfa50ae95751d488cc5",
+      "git_blob_sha": "6e64be3178b9b54031245c955ad448edd996f210"
+    },
+    {
+      "path": "docs/reviews/spr-final-reconciliation-20261205/post-deletion/post_deletion_checks.py",
+      "bytes": 13134,
+      "sha256": "6dd9109666704618f4f8b066c9f589da6b8e0dc5a6e6837269a71e8f65924393",
+      "git_blob_sha": "fb6380690282c577ce9e4371327ba617660b8fe2"
+    },
+    {
+      "path": "docs/reviews/spr-final-reconciliation-20261205/terminal-f06/RECEIVING-WINDOW.json",
+      "bytes": 697,
+      "sha256": "39fd04973312b8f95b79c1dc38298db15db99a1638b303b6edc94d915932055a",
+      "git_blob_sha": "62551d550590ab1cce8833241eb780fc3d238e38"
+    },
+    {
+      "path": "docs/reviews/spr-final-reconciliation-20261205/terminal-f06/SOURCE-CONTRACT-DIAGNOSIS.json",
+      "bytes": 7993,
+      "sha256": "959ce92efd31dff9fd52d76338248e0f43c0157fb876e0b4aab99d67055dc5e7",
+      "git_blob_sha": "fee62774d155a0d8655466e41d7299c35101f2a6"
+    },
+    {
+      "path": "docs/reviews/spr-final-reconciliation-20261205/terminal-f06/TERMINAL-F06-REVIEW.json",
+      "bytes": 30773,
+      "sha256": "b4e4ff5882a3ce11a364e2c40e9b9dd74e0b9d3a02b128c36268a2cc01a4bd22",
+      "git_blob_sha": "719244dda126d4e7c172b65263dcbd91014ee86b"
+    },
+    {
+      "path": "docs/reviews/spr-final-reconciliation-20261205/terminal-f06/TERMINAL-F06-REVIEW.md",
+      "bytes": 8831,
+      "sha256": "ee06409a9124f52ff5feaf6a8ba76372eea3b7057df936ad8435764fce6ce876",
+      "git_blob_sha": "4f704abdd499a6d6566f59bc0e142d362fc1baaa"
+    },
+    {
+      "path": "docs/reviews/spr-final-reconciliation-20261205/terminal-f06/job-145762396625.log",
+      "bytes": 347421,
+      "sha256": "e5e26910ffd6ea55dca432720991769928c80f890bde5ceea328e0ab83bacda5",
+      "git_blob_sha": "711e9bf8b6316d8e51fd60070d8d8f912b33b7d9"
+    },
+    {
+      "path": "docs/reviews/spr-final-reconciliation-20261205/terminal-f06/parsed-json-receipts.json",
+      "bytes": 164395,
+      "sha256": "d22743183e28f5b91dc2cb6f11ea589b7573b8ff9313353529fb1c20dfa7d29e",
+      "git_blob_sha": "b7507b09bb59ac3b6092bc1fc6576d7b69499903"
+    },
+    {
+      "path": "docs/reviews/spr-final-reconciliation-20261205/terminal-f06/prior-publication-published-commit.json",
+      "bytes": 1711,
+      "sha256": "3435fbcea6cbe2cb637d63288c9a4311f01657ba129fcc1493b76568839632e7",
+      "git_blob_sha": "858065d7a2700d0347bf131084ffc9416eacad5b"
+    },
+    {
+      "path": "docs/reviews/spr-final-reconciliation-20261205/terminal-f06/prior-publication-synthetic-merge-commit.json",
+      "bytes": 2751,
+      "sha256": "4a3ebc4daa266b31c6d2019cc310ba85d31eeb59561c69cbdc205bf5f36e1b74",
+      "git_blob_sha": "8ccafdfa875a204116555b327455bb1c4df49712"
+    },
+    {
+      "path": "docs/reviews/spr-final-reconciliation-20261205/terminal-f06/run47548464672-jobs.json",
+      "bytes": 3222,
+      "sha256": "046ee98931f25f7da02c18d4140cfd9d2c7a893e020836e2ed1fbaa6a4825c02",
+      "git_blob_sha": "96db39064124cfad5ad0b220b901a0bf2c3caffa"
+    },
+    {
+      "path": "docs/reviews/spr-final-reconciliation-20261205/terminal-f06/run47548464672.json",
+      "bytes": 14634,
+      "sha256": "8b89872d66fee612ad004e3224ecc18bf1b4abaa7d3193d8f3d6f641f1e59583",
+      "git_blob_sha": "07ebe7ca6c8bb673d40b9b827e617938533e0eff"
+    }
+  ]
+}

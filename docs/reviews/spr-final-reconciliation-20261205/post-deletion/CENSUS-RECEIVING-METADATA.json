@@ -1,0 +1,50 @@
+{
+  "schema": "post-deletion.complete-issue-body-census.v1",
+  "scope": "Full raw REST issue/PR bodies; state=all, created ascending, per_page100. Every returned body retained.",
+  "pages": [
+    {
+      "page": 1,
+      "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/issues?state=all&sort=created&direction=asc&per_page=100&page=1",
+      "observed_start": "2026-12-05 18:32:13 UTC",
+      "observed_end": "2026-12-05 18:32:15 UTC",
+      "count": 100,
+      "first": 1,
+      "last": 100,
+      "file": "CENSUS-PAGE-1.json",
+      "characters": 1488963
+    },
+    {
+      "page": 2,
+      "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/issues?state=all&sort=created&direction=asc&per_page=100&page=2",
+      "observed_start": "2026-12-05 18:32:13 UTC",
+      "observed_end": "2026-12-05 18:32:15 UTC",
+      "count": 100,
+      "first": 101,
+      "last": 200,
+      "file": "CENSUS-PAGE-2.json",
+      "characters": 1290319
+    },
+    {
+      "page": 3,
+      "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/issues?state=all&sort=created&direction=asc&per_page=100&page=3",
+      "observed_start": "2026-12-05 18:32:13 UTC",
+      "observed_end": "2026-12-05 18:32:15 UTC",
+      "count": 100,
+      "first": 201,
+      "last": 301,
+      "file": "CENSUS-PAGE-3.json",
+      "characters": 3128768
+    },
+    {
+      "page": 4,
+      "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/issues?state=all&sort=created&direction=asc&per_page=100&page=4",
+      "observed_start": "2026-12-05 18:32:13 UTC",
+      "observed_end": "2026-12-05 18:32:14 UTC",
+      "count": 38,
+      "first": 302,
+      "last": 340,
+      "file": "CENSUS-PAGE-4.json",
+      "characters": 1640130
+    }
+  ]
+}

@@ -1,0 +1,1351 @@
+{
+  "schema": "independent-spr-post-deletion-receiving.v1",
+  "reviewer": "/root/filing_review",
+  "scope": "Actual tracker deletion, complete physical identity census, unchanged surviving filings and maintained archive/reference receiving only. No source, GitHub or lifecycle mutation and no repeated science/qualification.",
+  "source_commit": "f06af074163b33ac5364de6e07f87b6e91266240",
+  "source_tree": "0aa988c712c2fe59303a69e74221e22e23400dc0",
+  "archive_commit": "9c7fc83b0d8e381610f29b7d6d872a07a1257ba0",
+  "evidence_commit": "ce7cd7dc8b8bab65224af265c95ec3612be43641",
+  "observed_windows": {
+    "absence": "2026-12-05 18:31:47 UTC",
+    "census": [
+      "2026-12-05 18:32:13 UTC / 2026-12-05 18:32:15 UTC",
+      "2026-12-05 18:32:13 UTC / 2026-12-05 18:32:15 UTC",
+      "2026-12-05 18:32:13 UTC / 2026-12-05 18:32:15 UTC",
+      "2026-12-05 18:32:13 UTC / 2026-12-05 18:32:14 UTC"
+    ],
+    "filings_and_archives": "2026-12-05 18:32:46 UTC",
+    "archive_tree_and_source": "2026-12-05 18:33:37 UTC"
+  },
+  "deletion": {
+    "error_response": {
+      "error": "GitHub API error 410: {\"message\":\"This issue was deleted\",\"documentation_url\":\"https://docs.github.com/rest/issues/issues#get-an-issue\",\"status\":\"410\"}",
+      "error_code": "UNKNOWN",
+      "error_data": {
+        "message": "This issue was deleted",
+        "documentation_url": "https://docs.github.com/rest/issues/issues#get-an-issue",
+        "status": "410"
+      }
+    },
+    "explicit_http_410_deleted": true,
+    "same_connection_successful_reads": [
+      "PR333",
+      "PR340",
+      "main"
+    ],
+    "absent_from_complete_census": true,
+    "deletion_timestamp": "Not inferred; only owner report plus actual independent observation cutoff supplied."
+  },
+  "census": {
+    "pages": [
+      100,
+      100,
+      100,
+      38
+    ],
+    "records": 338,
+    "unique_record_numbers": 338,
+    "issues": 172,
+    "pull_requests": 166,
+    "terminal_short_page": true,
+    "all_full_bodies_retained": true,
+    "page_files": [
+      {
+        "name": "CENSUS-PAGE-1.json",
+        "bytes": 1496722,
+        "sha256": "e8a7f3014df838bb52fa08040154c0f6935ad95d34069e8eeb713377f6412c18"
+      },
+      {
+        "name": "CENSUS-PAGE-2.json",
+        "bytes": 1291694,
+        "sha256": "4993f40ef152be9b40c016eb13b89281d50f6977fcf49be9eb51442bbbcb35ec"
+      },
+      {
+        "name": "CENSUS-PAGE-3.json",
+        "bytes": 3133876,
+        "sha256": "75361399727dd4fe658ea664fd7b6111cbfbaefb725058180776fc14860c1e9a"
+      },
+      {
+        "name": "CENSUS-PAGE-4.json",
+        "bytes": 1641967,
+        "sha256": "30e134a6b47fee82e27772545557c39b2d807ead9f6dd131b059f9a5bf0ab86c"
+      }
+    ]
+  },
+  "numbering": {
+    "standalone_normalized_issues": 70,
+    "distinct_identifiers": 70,
+    "distinct_ordinals": 70,
+    "sole_physical_R002D": [
+      336
+    ],
+    "complete_registry_mapping_exact": true,
+    "high_water_ordinal": 72,
+    "high_water_identifier": "R-0048",
+    "gaps": [
+      "R-003E",
+      "R-0042"
+    ],
+    "next_unreserved_candidate": "R-0049",
+    "PR_title_hits_excluded": [
+      {
+        "identifier": "R-0034",
+        "ordinal": 52,
+        "issue_or_pr": 335,
+        "state": "open",
+        "state_reason": null,
+        "title": "R-0034: proportionate ordinary Pro completion"
+      }
+    ],
+    "records": [
+      {
+        "identifier": "R-0001",
+        "ordinal": 1,
+        "issue_or_pr": 259,
+        "state": "closed",
+        "state_reason": "completed",
+        "title": "R-0001 \u2014 Lossless verification-evidence capture: whole-capture idiom, exit-status integrity, and `coverage` as a declared evidence property"
+      },
+      {
+        "identifier": "R-0002",
+        "ordinal": 2,
+        "issue_or_pr": 260,
+        "state": "open",
+        "state_reason": null,
+        "title": "R-0002 \u2014 Preserve verification validity throughout the declared read window"
+      },
+      {
+        "identifier": "R-0003",
+        "ordinal": 3,
+        "issue_or_pr": 261,
+        "state": "open",
+        "state_reason": null,
+        "title": "R-0003 \u2014 Observe landed mutations, detect generated owners, preserve declared duplicates, and reconcile pin chains"
+      },
+      {
+        "identifier": "R-0004",
+        "ordinal": 4,
+        "issue_or_pr": 262,
+        "state": "open",
+        "state_reason": null,
+        "title": "R-0004 \u2014 Complete a named specification change across its carriers and preserve replacement invariants"
+      },
+      {
+        "identifier": "R-0005",
+        "ordinal": 5,
+        "issue_or_pr": 263,
+        "state": "open",
+        "state_reason": null,
+        "title": "R-0005 \u2014 Deferral, blocker, and supersession surfacing: make deferral a write, retire superseded plans and steers, and carry non-verdicts forward"
+      },
+      {
+        "identifier": "R-0006",
+        "ordinal": 6,
+        "issue_or_pr": 264,
+        "state": "closed",
+        "state_reason": "completed",
+        "title": "R-0006 \u2014 Census discipline: denominators on completeness claims, parity-vs-coverage, a discrimination witness for N-of-N, two-method dead-file census, and dismissed observations"
+      },
+      {
+        "identifier": "R-0007",
+        "ordinal": 7,
+        "issue_or_pr": 265,
+        "state": "open",
+        "state_reason": null,
+        "title": "R-0007 \u2014 Environment-quirk memoization: activate the existing lesson-lift decision at genuine recurrence"
+      },
+      {
+        "identifier": "R-0008",
+        "ordinal": 8,
+        "issue_or_pr": 266,
+        "state": "open",
+        "state_reason": null,
+        "title": "R-0008 \u2014 Bound background supervision, preserve truthful quota and transport decisions, and abort only owned processes"
+      },
+      {
+        "identifier": "R-0009",
+        "ordinal": 9,
+        "issue_or_pr": 267,
+        "state": "open",
+        "state_reason": null,
+        "title": "R-0009 \u2014 Preserve interrupted work, recover the lawful next action, and keep survivor custody separate from verdicts"
+      },
+      {
+        "identifier": "R-000A",
+        "ordinal": 10,
+        "issue_or_pr": 268,
+        "state": "open",
+        "state_reason": null,
+        "title": "R-000A \u2014 Unit independence, batch sizing, and ceremony proportionality"
+      },
+      {
+        "identifier": "R-000B",
+        "ordinal": 11,
+        "issue_or_pr": 269,
+        "state": "open",
+        "state_reason": null,
+        "title": "R-000B \u2014 Scarce-resource launch rehearsal: exercise the real launch path with a bounded producer stub"
+      },
+      {
+        "identifier": "R-000C",
+        "ordinal": 12,
+        "issue_or_pr": 270,
+        "state": "open",
+        "state_reason": null,
+        "title": "R-000C \u2014 Acceptance-predicate and instrument discipline"
+      },
+      {
+        "identifier": "R-000D",
+        "ordinal": 13,
+        "issue_or_pr": 271,
+        "state": "open",
+        "state_reason": null,
+        "title": "R-000D \u2014 Reviewer integrity, origin-aware transport and durable non-verdicts"
+      },
+      {
+        "identifier": "R-000E",
+        "ordinal": 14,
+        "issue_or_pr": 272,
+        "state": "open",
+        "state_reason": null,
+        "title": "R-000E \u2014 Bind evidence to the actual executor and relevant surfaces, reconcile closure changes, and disclose equivalent attempts"
+      },
+      {
+        "identifier": "R-000F",
+        "ordinal": 15,
+        "issue_or_pr": 273,
+        "state": "open",
+        "state_reason": null,
+        "title": "R-000F \u2014 External state, claim carriers, artifact identity and evidence freshness"
+      },
+      {
+        "identifier": "R-0010",
+        "ordinal": 16,
+        "issue_or_pr": 274,
+        "state": "open",
+        "state_reason": null,
+        "title": "R-0010 \u2014 Package and release identity across publication, correction and withdrawal"
+      },
+      {
+        "identifier": "R-0011",
+        "ordinal": 17,
+        "issue_or_pr": 275,
+        "state": "open",
+        "state_reason": null,
+        "title": "R-0011 \u2014 Run-root self-enforcement, micro-run mode and the Codex compact currentness actuator"
+      },
+      {
+        "identifier": "R-0012",
+        "ordinal": 18,
+        "issue_or_pr": 276,
+        "state": "closed",
+        "state_reason": "completed",
+        "title": "R-0012 \u2014 Mechanical second-order recurrence trigger"
+      },
+      {
+        "identifier": "R-0013",
+        "ordinal": 19,
+        "issue_or_pr": 277,
+        "state": "open",
+        "state_reason": null,
+        "title": "R-0013 \u2014 Declare a countermeasure's actual reach and justify repeat verification by the risk it retires"
+      },
+      {
+        "identifier": "R-0014",
+        "ordinal": 20,
+        "issue_or_pr": 278,
+        "state": "open",
+        "state_reason": null,
+        "title": "R-0014 \u2014 Governed retrospective and transcript-corpus audits"
+      },
+      {
+        "identifier": "R-0015",
+        "ordinal": 21,
+        "issue_or_pr": 279,
+        "state": "open",
+        "state_reason": null,
+        "title": "R-0015 \u2014 Governed publication from exact authority to independently received effect"
+      },
+      {
+        "identifier": "R-0033",
+        "ordinal": 51,
+        "issue_or_pr": 280,
+        "state": "open",
+        "state_reason": null,
+        "title": "R-0033 \u2014 Four bounded cognitive children under one governor, with explicit route evidence and compaction custody"
+      },
+      {
+        "identifier": "R-0034",
+        "ordinal": 52,
+        "issue_or_pr": 281,
+        "state": "open",
+        "state_reason": null,
+        "title": "R-0034 \u2014 One atomic IMPLEMENTAUDIT plugin, two host projections and one generated standalone compatibility artifact"
+      },
+      {
+        "identifier": "R-0030",
+        "ordinal": 48,
+        "issue_or_pr": 282,
+        "state": "closed",
+        "state_reason": "completed",
+        "title": "R-0030 \u2014 [DRF-L1] Evolved Distributed Systems Engineering"
+      },
+      {
+        "identifier": "R-0031",
+        "ordinal": 49,
+        "issue_or_pr": 283,
+        "state": "closed",
+        "state_reason": "completed",
+        "title": "R-0031 \u2014 [DRF-L2] Evolved Reliability & Maintainability Engineering"
+      },
+      {
+        "identifier": "R-0032",
+        "ordinal": 50,
+        "issue_or_pr": 284,
+        "state": "closed",
+        "state_reason": "completed",
+        "title": "R-0032 \u2014 [DRF-L3] Evolved Formal Methods and Verification Engineering \u2014 Formal evidence that supports the decision actually being made"
+      },
+      {
+        "identifier": "R-0036",
+        "ordinal": 54,
+        "issue_or_pr": 285,
+        "state": "open",
+        "state_reason": null,
+        "title": "R-0036 \u2014 Bounded specialist lanes with complete coverage, parent custody and serial fresh-context fallback"
+      },
+      {
+        "identifier": "R-0035",
+        "ordinal": 53,
+        "issue_or_pr": 286,
+        "state": "closed",
+        "state_reason": "duplicate",
+        "title": "R-0035 \u2014 Dependency-correct, work-conserving DAG execution"
+      },
+      {
+        "identifier": "R-0037",
+        "ordinal": 55,
+        "issue_or_pr": 287,
+        "state": "closed",
+        "state_reason": "duplicate",
+        "title": "R-0037 \u2014 Nested L1\u2013L5 control integration"
+      },
+      {
+        "identifier": "R-0016",
+        "ordinal": 22,
+        "issue_or_pr": 288,
+        "state": "open",
+        "state_reason": null,
+        "title": "R-0016 \u2014 Govern retrospective audits without creating an audit hierarchy"
+      },
+      {
+        "identifier": "R-0017",
+        "ordinal": 23,
+        "issue_or_pr": 289,
+        "state": "open",
+        "state_reason": null,
+        "title": "R-0017 \u2014 Complete the historical corrected v0.3.2.0 release record"
+      },
+      {
+        "identifier": "R-0018",
+        "ordinal": 24,
+        "issue_or_pr": 290,
+        "state": "open",
+        "state_reason": null,
+        "title": "R-0018 \u2014 Commit-message information contract: preserve what changed, why and its anchor"
+      },
+      {
+        "identifier": "R-0019",
+        "ordinal": 25,
+        "issue_or_pr": 291,
+        "state": "open",
+        "state_reason": null,
+        "title": "R-0019 \u2014 Code-hygiene audit arm: bounded type strength, honest failure and qualified census instruments"
+      },
+      {
+        "identifier": "R-001A",
+        "ordinal": 26,
+        "issue_or_pr": 292,
+        "state": "closed",
+        "state_reason": "completed",
+        "title": "R-001A \u2014 Preserve the completed one-time eval-harness error-policy census and its bounded repair contract"
+      },
+      {
+        "identifier": "R-001B",
+        "ordinal": 27,
+        "issue_or_pr": 293,
+        "state": "open",
+        "state_reason": null,
+        "title": "R-001B \u2014 Bound optional sidecars to represented evidence, actual freshness and legitimate authority"
+      },
+      {
+        "identifier": "R-0026",
+        "ordinal": 38,
+        "issue_or_pr": 294,
+        "state": "closed",
+        "state_reason": "completed",
+        "title": "R-0026 \u2014 [LAW-L2] Evolved Agile \u2014 Preserve the Evolved-Agile property crosswalk and its bounded native integration"
+      },
+      {
+        "identifier": "R-0027",
+        "ordinal": 39,
+        "issue_or_pr": 295,
+        "state": "closed",
+        "state_reason": "completed",
+        "title": "R-0027 \u2014 [LAW-L3] Evolved Waterfall \u2014 Preserve the Evolved-Waterfall property crosswalk and its bounded native integration"
+      },
+      {
+        "identifier": "R-0028",
+        "ordinal": 40,
+        "issue_or_pr": 296,
+        "state": "open",
+        "state_reason": null,
+        "title": "R-0028 \u2014 Keep a planner from implementing and accepting its own contested decision"
+      },
+      {
+        "identifier": "R-0029",
+        "ordinal": 41,
+        "issue_or_pr": 297,
+        "state": "open",
+        "state_reason": null,
+        "title": "R-0029 \u2014 Choose a capable executor and carry forward the reasoning it needs"
+      },
+      {
+        "identifier": "R-002A",
+        "ordinal": 42,
+        "issue_or_pr": 298,
+        "state": "closed",
+        "state_reason": "completed",
+        "title": "R-002A \u2014 [CSS-L1] Evolved Cognitive Systems Engineering \u2014 Consequential joint work and the limits of cognitive authority"
+      },
+      {
+        "identifier": "R-002B",
+        "ordinal": 43,
+        "issue_or_pr": 299,
+        "state": "closed",
+        "state_reason": "completed",
+        "title": "R-002B \u2014 [CSS-L2] Evolved Statistical Engineering \u2014 When statistical evidence may govern an engineering decision"
+      },
+      {
+        "identifier": "R-0038",
+        "ordinal": 56,
+        "issue_or_pr": 300,
+        "state": "open",
+        "state_reason": null,
+        "title": "R-0038 \u2014 Deterministic operational evidence with explicit currentness and authority limits"
+      },
+      {
+        "identifier": "R-001C",
+        "ordinal": 28,
+        "issue_or_pr": 301,
+        "state": "open",
+        "state_reason": null,
+        "title": "R-001C \u2014 Preserve deterministic observability intent through the R-0038 successor"
+      },
+      {
+        "identifier": "R-001D",
+        "ordinal": 29,
+        "issue_or_pr": 302,
+        "state": "open",
+        "state_reason": null,
+        "title": "R-001D \u2014 Public capability projection, audience fitness and truthful research-custody claims"
+      },
+      {
+        "identifier": "R-001E",
+        "ordinal": 30,
+        "issue_or_pr": 303,
+        "state": "open",
+        "state_reason": null,
+        "title": "R-001E \u2014 Shipped-helper applicability, executable-set equality and trustworthy dispatch"
+      },
+      {
+        "identifier": "R-001F",
+        "ordinal": 31,
+        "issue_or_pr": 304,
+        "state": "open",
+        "state_reason": null,
+        "title": "R-001F \u2014 Executor-ready issue work orders: preserve material intent, reconcile owners and retain lawful continuation"
+      },
+      {
+        "identifier": "R-0020",
+        "ordinal": 32,
+        "issue_or_pr": 305,
+        "state": "open",
+        "state_reason": null,
+        "title": "R-0020 \u2014 State-space convergence after repeated same-family false passes"
+      },
+      {
+        "identifier": "R-0021",
+        "ordinal": 33,
+        "issue_or_pr": 306,
+        "state": "open",
+        "state_reason": null,
+        "title": "R-0021 \u2014 Preserve governed behavior through package optimization, progressive moves and evidence rebinding"
+      },
+      {
+        "identifier": "R-002C",
+        "ordinal": 44,
+        "issue_or_pr": 307,
+        "state": "closed",
+        "state_reason": "completed",
+        "title": "R-002C \u2014 [CSS-L3] Evolved Systems Safety \u2014 Governing consequential action, containment and recovery"
+      },
+      {
+        "identifier": "R-002E",
+        "ordinal": 46,
+        "issue_or_pr": 309,
+        "state": "closed",
+        "state_reason": "completed",
+        "title": "R-002E \u2014 [SSD-L2] Evolved Systems Security Engineering \u2014 Security consequences, legitimate authority and trust restoration"
+      },
+      {
+        "identifier": "R-002F",
+        "ordinal": 47,
+        "issue_or_pr": 310,
+        "state": "closed",
+        "state_reason": "completed",
+        "title": "R-002F \u2014 [SSD-L3] Evolved Decision and Operations Engineering \u2014 Decide when models, capacity and further information should change an authorized action"
+      },
+      {
+        "identifier": "R-0022",
+        "ordinal": 34,
+        "issue_or_pr": 311,
+        "state": "open",
+        "state_reason": null,
+        "title": "R-0022 \u2014 Admit worthwhile engineering controls, retire discharged work, and keep verification and scheduling consequence-driven"
+      },
+      {
+        "identifier": "R-0023",
+        "ordinal": 35,
+        "issue_or_pr": 312,
+        "state": "open",
+        "state_reason": null,
+        "title": "R-0023 \u2014 Preserve evaluator independence, the underlying property and honest acceptance"
+      },
+      {
+        "identifier": "R-0024",
+        "ordinal": 36,
+        "issue_or_pr": 313,
+        "state": "open",
+        "state_reason": null,
+        "title": "R-0024 \u2014 Bind destructive mutation to established state, exact authority and recoverable effects"
+      },
+      {
+        "identifier": "R-0025",
+        "ordinal": 37,
+        "issue_or_pr": 314,
+        "state": "closed",
+        "state_reason": "completed",
+        "title": "R-0025 \u2014 [LAW-L1] Evolved Lean \u2014 Preserve the Evolved-Lean property crosswalk and its bounded native integration"
+      },
+      {
+        "identifier": "R-0040",
+        "ordinal": 64,
+        "issue_or_pr": 315,
+        "state": "open",
+        "state_reason": null,
+        "title": "R-0040 \u2014 [BWP-L3] Evolved Process Mining \u2014 Preserve event meaning and qualify the claim supported by process evidence"
+      },
+      {
+        "identifier": "R-0041",
+        "ordinal": 65,
+        "issue_or_pr": 316,
+        "state": "open",
+        "state_reason": null,
+        "title": "R-0041 \u2014 [BWP-L2] Evolved Workflow Management \u2014 Preserve valid state, lawful futures and receiving obligations when workflow definitions change"
+      },
+      {
+        "identifier": "R-0043",
+        "ordinal": 67,
+        "issue_or_pr": 317,
+        "state": "open",
+        "state_reason": null,
+        "title": "R-0043 \u2014 [AMA-L3] Evolved Agent-Oriented Software Engineering \u2014 Make responsibility and affected-party acceptance explicit, and retain the complete AMA continuation"
+      },
+      {
+        "identifier": "R-0044",
+        "ordinal": 68,
+        "issue_or_pr": 318,
+        "state": "open",
+        "state_reason": null,
+        "title": "R-0044 \u2014 [AMA-L2] Evolved Multi-Agent Systems \u2014 Justify collective work through fair comparison, accepted contribution and complete lineage receiving"
+      },
+      {
+        "identifier": "R-0045",
+        "ordinal": 69,
+        "issue_or_pr": 319,
+        "state": "open",
+        "state_reason": null,
+        "title": "R-0045 \u2014 [AMA-L1] Evolved Autonomous Agents \u2014 Attribute actual action and preserve the scope of evidence when boundaries change"
+      },
+      {
+        "identifier": "R-0039",
+        "ordinal": 57,
+        "issue_or_pr": 320,
+        "state": "closed",
+        "state_reason": "duplicate",
+        "title": "R-0039 \u2014 Rotate canonical current state without losing authority, obligations or evidence"
+      },
+      {
+        "identifier": "R-003A",
+        "ordinal": 58,
+        "issue_or_pr": 321,
+        "state": "open",
+        "state_reason": null,
+        "title": "R-003A \u2014 Bind the exact host session while refusing unsupported native effects"
+      },
+      {
+        "identifier": "R-003B",
+        "ordinal": 59,
+        "issue_or_pr": 322,
+        "state": "closed",
+        "state_reason": "completed",
+        "title": "R-003B \u2014 [SSS-L3] Evolved Software Product Line Engineering \u2014 Qualify configuration consumers and preserve product-family obligations"
+      },
+      {
+        "identifier": "R-003C",
+        "ordinal": 60,
+        "issue_or_pr": 323,
+        "state": "closed",
+        "state_reason": "completed",
+        "title": "R-003C \u2014 [SSS-L1] Evolved Software Architecture \u2014 Qualify the architecture claim at the actual receiving interface"
+      },
+      {
+        "identifier": "R-003D",
+        "ordinal": 61,
+        "issue_or_pr": 324,
+        "state": "closed",
+        "state_reason": "completed",
+        "title": "R-003D \u2014 [SSS-L2] Evolved Software Maintenance and Evolution \u2014 Qualify maintenance decisions and preserve the complete SSS continuation undertaking"
+      },
+      {
+        "identifier": "R-003F",
+        "ordinal": 63,
+        "issue_or_pr": 325,
+        "state": "open",
+        "state_reason": null,
+        "title": "R-003F \u2014 [BWP-L1] Evolved Business Process Management \u2014 Govern process-change authority and receive the complete EBPM and BWP continuation"
+      },
+      {
+        "identifier": "R-002D",
+        "ordinal": 45,
+        "issue_or_pr": 336,
+        "state": "closed",
+        "state_reason": "completed",
+        "title": "R-002D \u2014 [SSD-L1] Evolved Systems Engineering \u2014 Current system coherence, canonical package architecture and bounded continuation"
+      },
+      {
+        "identifier": "R-0046",
+        "ordinal": 70,
+        "issue_or_pr": 337,
+        "state": "open",
+        "state_reason": null,
+        "title": "R-0046 \u2014 [SPR-L1] Evolved System Identification \u2014 Identify the needed query and preserve observation and composition limits"
+      },
+      {
+        "identifier": "R-0047",
+        "ordinal": 71,
+        "issue_or_pr": 338,
+        "state": "open",
+        "state_reason": null,
+        "title": "R-0047 \u2014 [SPR-L2] Evolved Programming Language Theory \u2014 Preserve query-specific semantics and qualified native composition"
+      },
+      {
+        "identifier": "R-0048",
+        "ordinal": 72,
+        "issue_or_pr": 339,
+        "state": "open",
+        "state_reason": null,
+        "title": "R-0048 \u2014 [SPR-L3] Evolved Requirements Engineering \u2014 Preserve domain meaning, realizable responsibility and separate acceptance"
+      }
+    ],
+    "missing": [],
+    "extra": [],
+    "mismatches": []
+  },
+  "proper_filings": [
+    {
+      "issue": 336,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/336",
+      "state": "closed",
+      "state_reason": "completed",
+      "updated_at": "2026-12-05T16:33:37Z",
+      "bytes": 62880,
+      "sha256": "a622d27b22db904844912e9d3ec23d2be65f5df8a721cc14a62f4d0b60e54ab6",
+      "full_previously_reviewed_body_exact": true,
+      "current_comment_count": 7,
+      "prior_comments": [
+        {
+          "id": 7440784221,
+          "bytes": 59723,
+          "sha256": "a5d283902135af1905605fa863a787d6e2d221d7b91e966c1c939444be7b720c",
+          "unchanged": true
+        },
+        {
+          "id": 7440784567,
+          "bytes": 59565,
+          "sha256": "ee97b7b565f0537ac1072237ebc93e4c7832b96449e444ce1413a3d96972f71e",
+          "unchanged": true
+        },
+        {
+          "id": 7440784930,
+          "bytes": 60671,
+          "sha256": "b6894dc0b2352a253c71aac0d5c7e5a869fa4476c91b63ca2516c294c75053ca",
+          "unchanged": true
+        },
+        {
+          "id": 7440785364,
+          "bytes": 20544,
+          "sha256": "0d793481a00d89dab1009bc313930d837eb8852ddca39925513b2a8f5f52e1a8",
+          "unchanged": true
+        },
+        {
+          "id": 7440785683,
+          "bytes": 5320,
+          "sha256": "b1d2700877bc85014c576877b58efc58aad19fc47f0882a88d04e88c2058cf51",
+          "unchanged": true
+        },
+        {
+          "id": 7440820290,
+          "bytes": 7480,
+          "sha256": "aceb0bde3cb168f9dfe70d9e2ed37454b4b3ed3fbb4311a3c1607f3afd835f22",
+          "unchanged": true
+        },
+        {
+          "id": 7441401733,
+          "bytes": 3510,
+          "sha256": "337e2ed900fedf86a98476785679be6cdf166b19e34eca97c19787baba6799cd",
+          "unchanged": true
+        }
+      ],
+      "additional_comment_ids": []
+    },
+    {
+      "issue": 337,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/337",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-12-05T17:44:24Z",
+      "bytes": 54816,
+      "sha256": "b02b61e57a271e31c10b12daeec54d22b442a435d391ff0ccb69a5a6a2e185b8",
+      "full_previously_reviewed_body_exact": true,
+      "current_comment_count": 7,
+      "prior_comments": [
+        {
+          "id": 7441218583,
+          "bytes": 37058,
+          "sha256": "59b7fae141b9a87b87ef0e39d7a1b6ea6492c685195577414cc9663fb2a0c62f",
+          "unchanged": true
+        },
+        {
+          "id": 7441218863,
+          "bytes": 40350,
+          "sha256": "73dbcb800ffb0caed3685edca4269bf2b871acd5105e46e5a1d7db9555ffdf96",
+          "unchanged": true
+        },
+        {
+          "id": 7441219188,
+          "bytes": 53796,
+          "sha256": "bb0f116785b69702cf45da5cf52d8590923aba07c7940c84b1e627fa75cc3da3",
+          "unchanged": true
+        },
+        {
+          "id": 7441219545,
+          "bytes": 53910,
+          "sha256": "0dacffe32c9fd68e052e1cac900e1b2cc05f8ef19fb5fbdc12e91c77bd4deb87",
+          "unchanged": true
+        },
+        {
+          "id": 7441219987,
+          "bytes": 54559,
+          "sha256": "7cc2cb35f80e5774ca9a745ec70dd651d95209b342ec8ab2739027a013f6d469",
+          "unchanged": true
+        },
+        {
+          "id": 7441220399,
+          "bytes": 41661,
+          "sha256": "dceb59011d52ac3ac11292b187dc414fac803e3d13ff82e5f0bbe6f3a080b330",
+          "unchanged": true
+        },
+        {
+          "id": 7441220697,
+          "bytes": 21052,
+          "sha256": "db0849b042488b40e6e7fd57f1cedc0f99a898f4a6cd815b1e211ab8ce5549ae",
+          "unchanged": true
+        }
+      ],
+      "additional_comment_ids": []
+    },
+    {
+      "issue": 338,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/338",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-12-05T17:44:26Z",
+      "bytes": 59221,
+      "sha256": "99be357e1ada832a3d0605170e792cb4514a7e893edfc0b74303592c3aeb3fd6",
+      "full_previously_reviewed_body_exact": true,
+      "current_comment_count": 6,
+      "prior_comments": [
+        {
+          "id": 7441265273,
+          "bytes": 32801,
+          "sha256": "b3f2e76ce53ac5d3e3856066d4b6e39cf1ee67316d0edca627a19784b2ce90ef",
+          "unchanged": true
+        },
+        {
+          "id": 7441265907,
+          "bytes": 57925,
+          "sha256": "bbbc64f7a4f46be769d5209c28257ddea2470e713fff0d29db8948c3a002e992",
+          "unchanged": true
+        },
+        {
+          "id": 7441266517,
+          "bytes": 42317,
+          "sha256": "c10f070dae8adfe17efb6e400ba3ee6b18dc55cb0168c91ef31270bb5af2970c",
+          "unchanged": true
+        },
+        {
+          "id": 7441267041,
+          "bytes": 26364,
+          "sha256": "ae29cd66a3ac7cc318d5940745e5763773196ffde788893440ef317bcc78b0aa",
+          "unchanged": true
+        },
+        {
+          "id": 7441267600,
+          "bytes": 19089,
+          "sha256": "272a5eb9e22a086b1a525670af8b1dece021c9c2026d926771f7aeb69f3a489f",
+          "unchanged": true
+        },
+        {
+          "id": 7441268162,
+          "bytes": 33207,
+          "sha256": "15420eef34b2249243ebcf77e8a23b706e99154436016dbc409e5205e60475d8",
+          "unchanged": true
+        }
+      ],
+      "additional_comment_ids": []
+    },
+    {
+      "issue": 339,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339",
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-12-05T17:44:27Z",
+      "bytes": 63565,
+      "sha256": "f28488991775d0de5233d7bd43bb3ea15d89810141526fc04f6ca3aaccd70ba7",
+      "full_previously_reviewed_body_exact": true,
+      "current_comment_count": 11,
+      "prior_comments": [
+        {
+          "id": 7441298209,
+          "bytes": 51042,
+          "sha256": "845dceb6af7c5afb1c0418dee7cf98a53abfe8cb4e23a8f9f466d1d65fc7a33b",
+          "unchanged": true
+        },
+        {
+          "id": 7441299103,
+          "bytes": 57779,
+          "sha256": "3d29b27862c92f7392a1106f711126a468379a130631946291b10ea3f382d96f",
+          "unchanged": true
+        },
+        {
+          "id": 7441299778,
+          "bytes": 41392,
+          "sha256": "9992ae48a481b2a82c86cc4b30b1bed60d97d30b668c149c64ae3601879766cc",
+          "unchanged": true
+        },
+        {
+          "id": 7441300353,
+          "bytes": 47338,
+          "sha256": "edc6d126c24a3f34834c82346c14af9f7a49f39625f2c00a1e6ee04a03152f65",
+          "unchanged": true
+        },
+        {
+          "id": 7441300967,
+          "bytes": 17665,
+          "sha256": "b05e5c6ff2b12862f8cbca30889c1664602519d2a9ac0a407c681ca9a72205d4",
+          "unchanged": true
+        },
+        {
+          "id": 7441301591,
+          "bytes": 20915,
+          "sha256": "b47cfda63e3fb00ad9d47af4bfb7db038df3f6dced7c2cb9dbb2566f43a617b8",
+          "unchanged": true
+        },
+        {
+          "id": 7441302237,
+          "bytes": 31474,
+          "sha256": "7b2b923516d9afe3a2cbb71f6b9efa8051fb2bc8ffa91a47e7467f6ebb5bcfe9",
+          "unchanged": true
+        },
+        {
+          "id": 7441302825,
+          "bytes": 39985,
+          "sha256": "c2daf38a1f54d2b124225cdd2b2a4eecfab5957a473284a44d2232736ec7b564",
+          "unchanged": true
+        },
+        {
+          "id": 7441327966,
+          "bytes": 5655,
+          "sha256": "6fa1f76a0fc47cade5bf15c61db721b8b2a2db38dc2d2f032f77c0a22d3e0aff",
+          "unchanged": true
+        },
+        {
+          "id": 7441470625,
+          "bytes": 2554,
+          "sha256": "c74a7ce8777d8eddb7820979644dd0f5f7ff847ec487ef89a3e7ddcd069b56a2",
+          "unchanged": true
+        }
+      ],
+      "additional_comment_ids": [
+        7442275159
+      ]
+    }
+  ],
+  "current_body_retiring_url_hits": [],
+  "literal_308_body_contexts": [
+    {
+      "number": 333,
+      "lines": [
+        "The clean SSD-L1 receiving owner is #336. **Independent PASS: [#308 is safe for the owner's manual deletion](https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/340#issuecomment-7442418747).** Actual deletion is unobserved; absence and physical R-002D uniqueness must be verified afterward. The qualified implementation and its complete evidence history below retain their original subject.",
+        "The clean SSD-L1 [#336](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/336) retains the [actual historical accepting record](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/336#issuecomment-7440785683) and [readable legitimate SSS continuation custody](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/336#issuecomment-7440820290). The owner will manually delete the polluted former carrier only after complete independent lossless relocation and reference/numbering verification. The complete independent final review now declares #308 safe for owner manual deletion; the actual deletion effect has not been observed. The final tracker absence/uniqueness check must follow the owner's actual deletion."
+      ]
+    },
+    {
+      "number": 334,
+      "lines": [
+        "The base includes completed LAW, CSS and SSD. Exact shared-source notices are posted on SSS #323, SPR #308, DG18 PR329 and PR327. Integration must preserve current semantic spans, especially PR327's broad rewrapping and the already accepted LAW insertion. Main and active overlap subjects will be refreshed before integration."
+      ]
+    },
+    {
+      "number": 337,
+      "lines": [
+        "The clean SSD-L1 receiving owner is #336. **Independent PASS: [#308 is safe for the owner's manual deletion](https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/340#issuecomment-7442418747).** Actual deletion is unobserved; absence and physical R-002D uniqueness must be verified afterward. The complete governing text, binding index and historical formulation below remain unchanged.",
+        "**Current execution status:** existing combined implementation and current canonical source/package qualification are complete on PR #333 head `99658af477e2e17206f9fa044edaa20f4aa21a3b`, tree `89b757ad045f5bd5c52c9b388f786b5fd4460ce2`, with their declared limits. The current constituent specification review is PASS on manifest `aebb8978d86b76ec87380af16a2f3004946b4e6b9cf5cfed2114235c08b72332`. Separate entitled constituent acceptance and manual completed closure are subsequent actual acts; neither filing nor CI fabricates them. Owner-reserved main merge and #308 deletion remain separate.",
+        "R-002D, R-002E and R-002F are SSD identifiers. R-002D remains the legitimate SSD-L1 undertaking with its actual acceptance history; its clean current replacement is [#336](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/336), not a new R allocation. The misplaced combined SPR amendment formerly on #308 is superseded for current SPR accountability by the three complete proper records R-0046/SPR-L1, R-0047/SPR-L2 and R-0048/SPR-L3 once their actual filing is received. R-002D itself is not superseded or merely historical. The filing error and supersession belong in SPR's own records/evidence custody; the clean SSD record has no SPR successor pointers or residual SPR duties.",
+        "The complete qualified starting formulation, SPR-2026-12-04-v5, is321660UTF-8bytes/SHA256 `58200fe222ac7a6e7055983a7262bcf8335ce0bf8de520fdf8f1fa341e49eac1`. Both governing parts, all four binding annexes, actual technical/depth/recipient verdicts, final filing/readback and entitled later commissions remain the authoritative substantive history. The [pinned preservation archive](https://github.com/theislampill/IMPLEMENTAUDIT.md/tree/9c7fc83b0d8e381610f29b7d6d872a07a1257ba0/docs/reviews/spr-filing-correction-20261205) retains their complete exact contents and original provenance. Historical #308 locators are preserved observations; maintained receiving must resolve through the new correct destinations and archive after the owner's deletion.",
+        "| Polluted#308 deletion | Owner manually after independently verified complete relocation/reference integrity and a safe-to-delete declaration | Clean#336 and three SPR filings proceed. Final absence/uniqueness is not claimed until actual deletion/readback. |"
+      ]
+    },
+    {
+      "number": 338,
+      "lines": [
+        "The clean SSD-L1 receiving owner is #336. **Independent PASS: [#308 is safe for the owner's manual deletion](https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/340#issuecomment-7442418747).** Actual deletion is unobserved; absence and physical R-002D uniqueness must be verified afterward. The complete governing text, binding index and historical formulation below remain unchanged.",
+        "**Current execution status:** existing combined implementation and current canonical source/package qualification are complete on PR #333 head `99658af477e2e17206f9fa044edaa20f4aa21a3b`, tree `89b757ad045f5bd5c52c9b388f786b5fd4460ce2`, with their declared limits. The current constituent specification review is PASS on manifest `d0f0340efc4c30e0f19c1283c9a0ad442b331d5cee11cbadacb9c871dbe5c980`. Separate entitled constituent acceptance and manual completed closure are subsequent actual acts; neither filing nor CI fabricates them. Owner-reserved main merge and #308 deletion remain separate.",
+        "The complete combined governing subject was SPR-2026-12-04-v5: **321,660 UTF-8 bytes**, SHA-256 `58200fe222ac7a6e7055983a7262bcf8335ce0bf8de520fdf8f1fa341e49eac1`. It consisted of both governing parts and all four binding annexes, with actual independent technical/depth/recipient verdicts and final filing/readback. It was incorrectly carried under SSD's R-002D/#308. This constituent, [SPR-L1](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/337) and [SPR-L3](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339) restore proper SPR accountability. The original records, provenance, amendments, adverse results, reviews, implementation and qualification are retained in [exact historical custody][archive]. The combined undertaking's original scope is preserved; its misplaced filing is superseded within the new SPR records. R-002D remains SSD-L1, never a SPR identifier or a superseded SSD undertaking.",
+        "| Delete polluted #308 | User manually, only after complete independent all-destination lossless/reference receiving | Executor reports deletion readiness, then verifies actual absence/uniqueness/reference state after the user effect; preparation is not deletion. |",
+        "The latest controlling filing instruction requires an **actually filed clean replacement R-002D/SSD-L1**, not an in-place comment-cleanup fallback. Preserve the corrected SSD-L1 title, complete original legitimate specification, documentary records, non-SPR portions of mixed records and actual acceptance chronology. The clean record contains no SPR successor clutter or residual duties. All three proper SPR records and the clean SSD replacement, with evidence custody and maintained mappings, must be independently verified before declaring #308 safe for user deletion. Root's implementation commission authorizes the documentary work; no extra permission is required for already granted reversible work. Actual user deletion and the subsequent external-state verification remain distinct effects."
+      ]
+    },
+    {
+      "number": 339,
+      "lines": [
+        "The clean SSD-L1 receiving owner is #336. **Independent PASS: [#308 is safe for the owner's manual deletion](https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/340#issuecomment-7442418747).** Actual deletion is unobserved; absence and physical R-002D uniqueness must be verified afterward. The complete governing text, binding index and historical formulation below remain unchanged.",
+        "**Current execution status:** existing combined implementation and current canonical source/package qualification are complete on PR #333 head `99658af477e2e17206f9fa044edaa20f4aa21a3b`, tree `89b757ad045f5bd5c52c9b388f786b5fd4460ce2`, with their declared limits. The current constituent specification review is PASS on manifest `0b8f3d75a31ba110489789cdb5eb3a6d8a497feb0587658ff4d776add42d10df`. Separate entitled constituent acceptance and manual completed closure are subsequent actual acts; neither filing nor CI fabricates them. Owner-reserved main merge and #308 deletion remain separate.",
+        "| Present remaining work | Complete new individual specification review and actual filing/readback; preserve all historical/evidence custody; bind the three actual accepting decisions and whole-result readiness; perform authorized proper-issue closure when its conditions hold; receive owner deletion of polluted #308 and verify final tracker/reference state separately |",
+        "The original combined record was misfiled under SSD's R-002D/#308. This error is preserved in SPR's historical evidence and supersession record. It does not make SSD's identifier historical or superseded. The current owner directive selects a clean replacement because connector comment deletion is unavailable: file the clean SSD record and all three SPR issues; independently verify complete lossless receiving and maintained references; then explicitly state whether #308 is safe for the user to delete. The user performs deletion. The executor subsequently verifies actual absence, unique R-002D mapping and no broken maintained references. Preparation is not a deletion event, and a permanent SPR pointer in clean SSD is not the required result."
+      ]
+    },
+    {
+      "number": 340,
+      "lines": [
+        "**Independent final PASS: #308 is safe for the owner's manual deletion.** The [complete independent deletion-safety review, checks and manifest](https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/340#issuecomment-7442418747) receives complete custody, numbering, surviving current references and actual publication. No main merge or PR333-head change is needed for deletion. The owner performs deletion; actual absence and physical identity uniqueness remain unobserved until that effect and must then be checked."
+      ]
+    }
+  ],
+  "current_comment_retiring_url_hits": [],
+  "maintained_external_postimages": [
+    {
+      "id": 7438108755,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/329#issuecomment-7438108755",
+      "bytes": 3345,
+      "sha256": "32b5f537f15812333c53f50c7d64e0dc6523ac41a0b5aa13f75c715de2bef33f",
+      "exact_prior_postimage": true,
+      "no_retiring_URL": true
+    },
+    {
+      "id": 7438109031,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/335#issuecomment-7438109031",
+      "bytes": 3383,
+      "sha256": "a8726bca760be8b4ef5876965626b140693c2a9b1dfd9259264141642a1adb82",
+      "exact_prior_postimage": true,
+      "no_retiring_URL": true
+    },
+    {
+      "id": 7438120390,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/332#issuecomment-7438120390",
+      "bytes": 2749,
+      "sha256": "2a70f767916b50d86ef8007c3b5ccb6cb9310e2c97c61b95f8b8428cf45bfd4a",
+      "exact_prior_postimage": true,
+      "no_retiring_URL": true
+    },
+    {
+      "id": 7438120792,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/334#issuecomment-7438120792",
+      "bytes": 2589,
+      "sha256": "3aad5b831dadbebb0108f9c0fd209af99314edb086d5ea64d1e73c6066b35e8e",
+      "exact_prior_postimage": true,
+      "no_retiring_URL": true
+    },
+    {
+      "id": 7432674593,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/330#issuecomment-7432674593",
+      "bytes": 10371,
+      "sha256": "2612020ce183438faf0316a36f75f58199cdd551e74f1c9a567486c1babd72d7",
+      "exact_prior_postimage": true,
+      "no_retiring_URL": true
+    },
+    {
+      "id": 7308348011,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/197#issuecomment-7308348011",
+      "bytes": 1454,
+      "sha256": "31572c4dc98801ccb148bbf8e37e847422af9328cf391d948e0a8ff80bd2f55f",
+      "exact_prior_postimage": true,
+      "no_retiring_URL": true
+    }
+  ],
+  "pr330_current_body": {
+    "bytes": 14498,
+    "sha256": "c26af61b580c03175f8116e89c64ca6d5080b0368300fbaf1342a90f0108870f",
+    "exact_prior_postimage": true
+  },
+  "current_pr_subjects": [
+    {
+      "number": 333,
+      "head": "99658af477e2e17206f9fa044edaa20f4aa21a3b",
+      "base": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "current_body": {
+        "bytes": 17354,
+        "sha256": "b3898cc286d3e39960ed97678087a681acf67d9748caf3ee7ee346de01858dc3"
+      },
+      "exact_received_head": true
+    },
+    {
+      "number": 340,
+      "head": "f06af074163b33ac5364de6e07f87b6e91266240",
+      "base": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "current_body": {
+        "bytes": 7533,
+        "sha256": "cc8ba4c64898acfb260202705872489d472aed8903e1a97bbeb7bebc13971403"
+      },
+      "exact_received_head": true
+    }
+  ],
+  "main_unchanged": true,
+  "surviving_public_archive_and_map": [
+    {
+      "kind": "current-map",
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/f06af074163b33ac5364de6e07f87b6e91266240/docs/reviews/spr-filing-correction-20261205/CURRENT-ROUTES.md",
+      "bytes": 12564,
+      "sha256": "b99c23219f93091a0a7ae34f1b56377800919640c2884bc752cc374ca95b0983",
+      "exact_pinned_git": true
+    },
+    {
+      "kind": "relocation-manifest",
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/9c7fc83b0d8e381610f29b7d6d872a07a1257ba0/docs/reviews/spr-filing-correction-20261205/RELOCATION-MANIFEST.json",
+      "bytes": 21530,
+      "sha256": "a6cbf5d7f0a5f460f6ed4d997e65a397882bc2d53a1ea2b53e973664020b8be9",
+      "exact_pinned_git": true
+    },
+    {
+      "kind": "original-issue",
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/9c7fc83b0d8e381610f29b7d6d872a07a1257ba0/docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/issue-body-before-correction.md",
+      "bytes": 65217,
+      "sha256": "cb337d3f60c8aca5604bd59e7cbb029b5f54cdf3f014bd124187bc79a1bc048d",
+      "exact_pinned_git": true
+    },
+    {
+      "kind": "original-availability",
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/9c7fc83b0d8e381610f29b7d6d872a07a1257ba0/docs/reviews/spr-filing-correction-20261205/SPR-L1/historical-308/comment-7421841887.md",
+      "bytes": 60420,
+      "sha256": "7cf527239c3c2915d9e9ed2c1516348cccaf6ffb8cfdb58a2b230cf778782861",
+      "exact_pinned_git": true
+    },
+    {
+      "kind": "ssd-specification",
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/9c7fc83b0d8e381610f29b7d6d872a07a1257ba0/docs/reviews/ssd-r002d-refiling-20261205/ORIGINAL-SPECIFICATION.md.json",
+      "bytes": 60900,
+      "sha256": "a17fa432e1615740d1fa849e258269b4344a00f5c0af1e5885f9901fbf5989e4",
+      "exact_pinned_git": true
+    }
+  ],
+  "published_pre_deletion_receiving_manifest": {
+    "bytes": 5664,
+    "sha256": "7d94cd6997ab8272e4284b1f65b27df4533a3a43ef8d1748feb77adf7cb47ae1",
+    "exact_reviewed_manifest": true,
+    "evidence_commit": "ce7cd7dc8b8bab65224af265c95ec3612be43641"
+  },
+  "all_27_archived_comment_objects": [
+    {
+      "id": 7421841887,
+      "path": "docs/reviews/spr-filing-correction-20261205/SPR-L1/historical-308/comment-7421841887.md",
+      "expected_git_blob": "2f7579cec3792ec23d6547c0364d25f5c2b9b8a0",
+      "public_object_exact": true
+    },
+    {
+      "id": 7421853731,
+      "path": "docs/reviews/spr-filing-correction-20261205/SPR-L2/historical-308/comment-7421853731.md.json",
+      "expected_git_blob": "8eed1c450dae8113bd77c3d0a2d9505dc3232a80",
+      "public_object_exact": true
+    },
+    {
+      "id": 7421854637,
+      "path": "docs/reviews/spr-filing-correction-20261205/SPR-L1/historical-308/comment-7421854637.md",
+      "expected_git_blob": "4c112389107d16836cff243b3001e3093e3ca6ae",
+      "public_object_exact": true
+    },
+    {
+      "id": 7421858487,
+      "path": "docs/reviews/spr-filing-correction-20261205/SPR-L2/historical-308/comment-7421858487.md.json",
+      "expected_git_blob": "b42c001109de16600e7c7dd0ca8896457472d3ae",
+      "public_object_exact": true
+    },
+    {
+      "id": 7421859255,
+      "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7421859255.md",
+      "expected_git_blob": "e14a600444500a1f926cd0df16b1487a40af54cb",
+      "public_object_exact": true
+    },
+    {
+      "id": 7421859992,
+      "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7421859992.md",
+      "expected_git_blob": "d54d8eea0f7a41ac0e784e9dc1f48a49dc3c0821",
+      "public_object_exact": true
+    },
+    {
+      "id": 7421863788,
+      "path": "docs/reviews/spr-filing-correction-20261205/SPR-L1/historical-308/comment-7421863788.md.json",
+      "expected_git_blob": "b79416d3eaba0870aa33ec42a6aad3ad0aaab7fa",
+      "public_object_exact": true
+    },
+    {
+      "id": 7421864573,
+      "path": "docs/reviews/spr-filing-correction-20261205/SPR-L2/historical-308/comment-7421864573.md.json",
+      "expected_git_blob": "9caa72b71b6d80195d4b523e10d8395f1f224914",
+      "public_object_exact": true
+    },
+    {
+      "id": 7421865427,
+      "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7421865427.md.json",
+      "expected_git_blob": "d68cba51b90f6559b030afd1e8f3a682fe41d659",
+      "public_object_exact": true
+    },
+    {
+      "id": 7421877279,
+      "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7421877279.md",
+      "expected_git_blob": "ecec5034fbde78bbd1c3662fa3a9e2c79ea92455",
+      "public_object_exact": true
+    },
+    {
+      "id": 7433178047,
+      "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7433178047.md",
+      "expected_git_blob": "151c62ad6481153e91e6b4ffd6bf3c6e6f6832a4",
+      "public_object_exact": true
+    },
+    {
+      "id": 7433338867,
+      "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7433338867.md",
+      "expected_git_blob": "30ce2b3b4eb86db6f729506bc167f2f26eb8eccb",
+      "public_object_exact": true
+    },
+    {
+      "id": 7433408328,
+      "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7433408328.md",
+      "expected_git_blob": "eafe0da4204e4a5b07e7dfeb267aba362b197dde",
+      "public_object_exact": true
+    },
+    {
+      "id": 7433515569,
+      "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7433515569.md",
+      "expected_git_blob": "37703156493fe788f2a84b15a0e5f71bac6ac61c",
+      "public_object_exact": true
+    },
+    {
+      "id": 7433668660,
+      "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7433668660.md",
+      "expected_git_blob": "35432896a1dc50a60c46730a67ea0b06f99e27f2",
+      "public_object_exact": true
+    },
+    {
+      "id": 7434443786,
+      "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7434443786.md",
+      "expected_git_blob": "e348214417666b407ce1c36736a16d93da43e3e5",
+      "public_object_exact": true
+    },
+    {
+      "id": 7434516646,
+      "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7434516646.md",
+      "expected_git_blob": "c120e6ace0d36505bc13a43c386d314aa218a0b6",
+      "public_object_exact": true
+    },
+    {
+      "id": 7435562456,
+      "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7435562456.md",
+      "expected_git_blob": "c437ac1fc1fa9918d3c030746a363df44b8877af",
+      "public_object_exact": true
+    },
+    {
+      "id": 7437271484,
+      "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7437271484.md",
+      "expected_git_blob": "86323fa1f3fecc9fa1011037f58540f280b68cb9",
+      "public_object_exact": true
+    },
+    {
+      "id": 7437458602,
+      "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7437458602.md",
+      "expected_git_blob": "eb8906cf44892b2ad7530f204f5b52fdc6d67f42",
+      "public_object_exact": true
+    },
+    {
+      "id": 7438055477,
+      "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7438055477.md",
+      "expected_git_blob": "eb957dd7c6d2be3e41f617f7228009cf1519782a",
+      "public_object_exact": true
+    },
+    {
+      "id": 7438217770,
+      "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7438217770.md",
+      "expected_git_blob": "6ffcee3aec195ae894c34b66364afb2f40afe457",
+      "public_object_exact": true
+    },
+    {
+      "id": 7308331336,
+      "path": "docs/reviews/ssd-r002d-refiling-20261205/comment-7308331336.md.json",
+      "expected_git_blob": "ecd1b2097a487f93d584d596f14d4b54757be755",
+      "public_object_exact": true
+    },
+    {
+      "id": 7308332712,
+      "path": "docs/reviews/ssd-r002d-refiling-20261205/comment-7308332712.md.json",
+      "expected_git_blob": "f34617544d2f6f4ff3cbc4e117b33047b9f361fb",
+      "public_object_exact": true
+    },
+    {
+      "id": 7308334039,
+      "path": "docs/reviews/ssd-r002d-refiling-20261205/comment-7308334039.md.json",
+      "expected_git_blob": "5ffb40947e420e1e529a6d4cf260bff27010abe7",
+      "public_object_exact": true
+    },
+    {
+      "id": 7308335372,
+      "path": "docs/reviews/ssd-r002d-refiling-20261205/comment-7308335372.md.json",
+      "expected_git_blob": "ceb03c68df0361ff7b84a55076d28b2db77ac891",
+      "public_object_exact": true
+    },
+    {
+      "id": 7417438945,
+      "path": "docs/reviews/ssd-r002d-refiling-20261205/comment-7417438945.md.json",
+      "expected_git_blob": "ae5e79177a35533c72ee0ba5fb6d5aed571ccbd6",
+      "public_object_exact": true
+    }
+  ],
+  "map_27_exact": true,
+  "public_source_routes": [
+    {
+      "path": "docs/portal/pages/research-lineage-system-identification.html",
+      "bytes": 11256,
+      "sha256": "cf83415417e37eb4d646fc56bf2aa6aeba593467bc5e41d9c45ea8b5d7ddd5cf",
+      "exact_f06_git": true,
+      "surviving_availability_route": true
+    },
+    {
+      "path": "docs/research/genealogy/current-programme/v1/families/spr/current/SOURCES.md",
+      "bytes": 14339,
+      "sha256": "f580924e363d4b505223ac15d34b61785130b51184ca7cf95ae3c00fc0a00879",
+      "exact_f06_git": true,
+      "surviving_availability_route": true
+    }
+  ],
+  "current_status_refresh_required": [
+    {
+      "carrier": "PR333",
+      "preimage": {
+        "bytes": 17354,
+        "sha256": "b3898cc286d3e39960ed97678087a681acf67d9748caf3ee7ee346de01858dc3"
+      },
+      "lines": [
+        "The clean SSD-L1 receiving owner is #336. **Independent PASS: [#308 is safe for the owner's manual deletion](https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/340#issuecomment-7442418747).** Actual deletion is unobserved; absence and physical R-002D uniqueness must be verified afterward. The qualified implementation and its complete evidence history below retain their original subject.",
+        "The clean SSD-L1 [#336](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/336) retains the [actual historical accepting record](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/336#issuecomment-7440785683) and [readable legitimate SSS continuation custody](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/336#issuecomment-7440820290). The owner will manually delete the polluted former carrier only after complete independent lossless relocation and reference/numbering verification. The complete independent final review now declares #308 safe for owner manual deletion; the actual deletion effect has not been observed. The final tracker absence/uniqueness check must follow the owner's actual deletion."
+      ]
+    },
+    {
+      "carrier": "issue337",
+      "preimage": {
+        "bytes": 54816,
+        "sha256": "b02b61e57a271e31c10b12daeec54d22b442a435d391ff0ccb69a5a6a2e185b8"
+      },
+      "lines": [
+        "The clean SSD-L1 receiving owner is #336. **Independent PASS: [#308 is safe for the owner's manual deletion](https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/340#issuecomment-7442418747).** Actual deletion is unobserved; absence and physical R-002D uniqueness must be verified afterward. The complete governing text, binding index and historical formulation below remain unchanged."
+      ]
+    },
+    {
+      "carrier": "issue338",
+      "preimage": {
+        "bytes": 59221,
+        "sha256": "99be357e1ada832a3d0605170e792cb4514a7e893edfc0b74303592c3aeb3fd6"
+      },
+      "lines": [
+        "The clean SSD-L1 receiving owner is #336. **Independent PASS: [#308 is safe for the owner's manual deletion](https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/340#issuecomment-7442418747).** Actual deletion is unobserved; absence and physical R-002D uniqueness must be verified afterward. The complete governing text, binding index and historical formulation below remain unchanged."
+      ]
+    },
+    {
+      "carrier": "issue339",
+      "preimage": {
+        "bytes": 63565,
+        "sha256": "f28488991775d0de5233d7bd43bb3ea15d89810141526fc04f6ca3aaccd70ba7"
+      },
+      "lines": [
+        "The clean SSD-L1 receiving owner is #336. **Independent PASS: [#308 is safe for the owner's manual deletion](https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/340#issuecomment-7442418747).** Actual deletion is unobserved; absence and physical R-002D uniqueness must be verified afterward. The complete governing text, binding index and historical formulation below remain unchanged."
+      ]
+    },
+    {
+      "carrier": "PR340",
+      "preimage": {
+        "bytes": 7533,
+        "sha256": "cc8ba4c64898acfb260202705872489d472aed8903e1a97bbeb7bebc13971403"
+      },
+      "lines": [
+        "**Independent final PASS: #308 is safe for the owner's manual deletion.** The [complete independent deletion-safety review, checks and manifest](https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/340#issuecomment-7442418747) receives complete custody, numbering, surviving current references and actual publication. No main merge or PR333-head change is needed for deletion. The owner performs deletion; actual absence and physical identity uniqueness remain unobserved until that effect and must then be checked."
+      ]
+    },
+    {
+      "carrier": "issue339/comment7442275159",
+      "preimage": {
+        "bytes": 8118,
+        "sha256": "4bb9872922e6e470902ce5174df083bc8ae4c91ffc8433c665c7cc7019e360ac"
+      },
+      "lines": [
+        "**PASS \u2014 #308 is safe for the owner's manual deletion.** The [complete independent deletion-safety review, checks and manifest](https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/340#issuecomment-7442418747) confirms actual publication, complete conservation, numbering and surviving current routes at f06/tree0aa. Deletion safety requires neither merging main nor changing PR333's frozen head. **Actual deletion has not been observed.** Tracker absence, removal of the extra physical R-002D carrier and maintained-route integrity must be received after the owner performs deletion."
+      ]
+    }
+  ],
+  "frozen_registry_pre_effect_annotation": {
+    "observed_at": "2026-12-05T14:44:11Z",
+    "publication_status": "All three complete OPEN SPR filings received: R0046/#337, R0047/#338, R0048/#339. 70 allocated identities, high-water 72, preserved unallocated gaps R003E/R0042. Separate correction source not yet merged or installed; owner deletion and final verification remain. The owner reserves all three SPR accepting decisions, integration authorization and closures.",
+    "pending_owner_deletions": [
+      {
+        "issue": 308,
+        "replaced_by": 336,
+        "identifier": "R-002D",
+        "state": "Owner manual deletion not yet safe or performed; full relocation/reference verification pending",
+        "sole_current_maintained_identity_carrier": 336
+      }
+    ],
+    "disposition": "Retain immutable f06 snapshot as its prior occurrence; supersede pending308 statement through the dated post-deletion reconciliation. Current allocation mappings are correct; no new allocation or semantic identity repair follows."
+  },
+  "errors": [],
+  "actual_deletion_identity_content_and_reference_verdict": "PASS",
+  "current_mutable_lifecycle_summary_verdict": "NEEDS_REVISION: refresh the six current summaries with actual post-deletion receiving",
+  "reserved_and_excluded": [
+    "No SPR acceptance, integration authorization or closure",
+    "PR333 is observed open/draft/unmerged; requested superseded retirement is not performed by this reviewer",
+    "Run47548464672 failure and portal source repair are handled in the separate qualification lane; no run polling or product/science rerun here"
+  ]
+}

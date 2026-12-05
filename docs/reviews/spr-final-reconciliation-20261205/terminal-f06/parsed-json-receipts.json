@@ -1,0 +1,5108 @@
+[
+  {
+    "log_line": 220,
+    "timestamp": "2026-12-05T17:33:00.3343261Z",
+    "record": {
+      "launcher": {
+        "bytes": 72160,
+        "closing": [
+          66305,
+          4919,
+          33261,
+          1,
+          72160,
+          1796491980311701422,
+          1796491980311701422,
+          0,
+          0
+        ],
+        "exclusive_creation": true,
+        "mode": "0755",
+        "opening": [
+          66305,
+          4919,
+          33261,
+          1,
+          72160,
+          1796491980311701422,
+          1796491980311701422,
+          0,
+          0
+        ],
+        "sha256": "52231e1caf55bcbc667b269f49c63599a6f7db4767ae6a039580d0ff853db712"
+      },
+      "package": {
+        "bytes": 50178,
+        "path": "test-support/vendor/bubblewrap/bubblewrap_0.9.0-1ubuntu0.1_amd64.deb",
+        "sha256": "1b506492bd9c7fd0cdb4f02ac822f1d3e336b0aead5113c1239baf8db5db562a"
+      },
+      "scope": "LINUX_LAUNCHER_PROVISION_ONLY_NO_C5_OR_NATIVE_ACCEPTANCE",
+      "target": "/usr/bin/bwrap"
+    }
+  },
+  {
+    "log_line": 222,
+    "timestamp": "2026-12-05T17:33:00.4062855Z",
+    "record": {
+      "argument_sha256": "202b2d3ebfb664398f158f302c22256000d200c24feceecbe1f3712dcd3c18f5",
+      "arguments": [
+        "--unshare-all",
+        "--unshare-user",
+        "--die-with-parent",
+        "--new-session",
+        "--clearenv",
+        "--cap-drop",
+        "ALL",
+        "--perms",
+        "0755",
+        "--dir",
+        "/proc",
+        "--perms",
+        "0755",
+        "--dir",
+        "/dev",
+        "--proc",
+        "/proc",
+        "--remount-ro",
+        "/proc",
+        "--symlink",
+        "/proc/self/fd",
+        "/dev/fd",
+        "--dev-bind",
+        "/dev/null",
+        "/dev/null",
+        "--remount-ro",
+        "/",
+        "--chdir",
+        "/",
+        "--seccomp",
+        "4"
+      ],
+      "argv": [
+        "/usr/bin/bwrap",
+        "--args",
+        "5",
+        "/__c5_proc_setup_intentionally_absent_target__"
+      ],
+      "authority": "NONE",
+      "classification": "SETUP_REACHED_ABSENT_TARGET",
+      "complete_custody": true,
+      "cwd": "/",
+      "descriptor_restoration": true,
+      "elapsed_seconds": 0.02417235899999781,
+      "environment": {
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PATH": "/usr/bin:/bin",
+        "TZ": "UTC"
+      },
+      "eof": {
+        "stderr": true,
+        "stdout": true
+      },
+      "exit_code": 1,
+      "launcher": {
+        "bytes": 72160,
+        "closing": [
+          66305,
+          4919,
+          33261,
+          1,
+          72160,
+          1796491980311701422,
+          1796491980311701422,
+          0,
+          0
+        ],
+        "current": true,
+        "opening": [
+          66305,
+          4919,
+          33261,
+          1,
+          72160,
+          1796491980311701422,
+          1796491980311701422,
+          0,
+          0
+        ],
+        "sha256": "52231e1caf55bcbc667b269f49c63599a6f7db4767ae6a039580d0ff853db712"
+      },
+      "native_admission": false,
+      "original19_started": false,
+      "overflow": false,
+      "owned_group_absent": true,
+      "parent_closing": {
+        "namespaces": {
+          "mnt": "mnt:[4026531832]",
+          "net": "net:[4026531833]",
+          "pid": "pid:[4026531836]",
+          "user": "user:[4026531837]"
+        },
+        "pgid": 1888,
+        "pid": 2132,
+        "ppid": 2131,
+        "sid": 1888,
+        "status": {
+          "CapAmb": "0000000000000000",
+          "CapBnd": "000001ffffffffff",
+          "CapEff": "000001ffffffffff",
+          "CapInh": "0000000000000000",
+          "CapPrm": "000001ffffffffff",
+          "Gid": "0\t0\t0\t0",
+          "NSpid": "2132",
+          "NStgid": "2132",
+          "NoNewPrivs": "0",
+          "Seccomp": "0",
+          "Seccomp_filters": "0",
+          "Uid": "0\t0\t0\t0"
+        }
+      },
+      "parent_opening": {
+        "namespaces": {
+          "mnt": "mnt:[4026531832]",
+          "net": "net:[4026531833]",
+          "pid": "pid:[4026531836]",
+          "user": "user:[4026531837]"
+        },
+        "pgid": 1888,
+        "pid": 2132,
+        "ppid": 2131,
+        "sid": 1888,
+        "status": {
+          "CapAmb": "0000000000000000",
+          "CapBnd": "000001ffffffffff",
+          "CapEff": "000001ffffffffff",
+          "CapInh": "0000000000000000",
+          "CapPrm": "000001ffffffffff",
+          "Gid": "0\t0\t0\t0",
+          "NSpid": "2132",
+          "NStgid": "2132",
+          "NoNewPrivs": "0",
+          "Seccomp": "0",
+          "Seccomp_filters": "0",
+          "Uid": "0\t0\t0\t0"
+        }
+      },
+      "pidfd_kill": false,
+      "provider_acquired": false,
+      "raw_wait_status": 256,
+      "rusage": {
+        "maxrss_kib": 21192,
+        "system_seconds": 0.000975,
+        "user_seconds": 0.000975
+      },
+      "schema": "dg16.ordinary-setup-capability.v1",
+      "seccomp_sha256": "df124088b9f6eabc9d06654bae67a6b8a09706936ccab78d358d0165a98fe4da",
+      "stderr": "bwrap: execvp /__c5_proc_setup_intentionally_absent_target__: No such file or directory\n",
+      "stdout": "",
+      "stream_bytes": {
+        "stderr": 88,
+        "stdout": 0
+      },
+      "timed_out": false,
+      "wait4_reaped": true
+    }
+  },
+  {
+    "log_line": 228,
+    "timestamp": "2026-12-05T17:33:00.7349461Z",
+    "record": {
+      "compiled_profiles": {
+        "implementaudit-c5-bwrap-v1": "c7e6cf7fed403be06e8714dc9cde0ad2c8091d9b5f2808f24d409b880b9d9ff9",
+        "implementaudit-c5-unpriv-bwrap-v1": "363a0c89250d404cf6f18b30f30a3d9fb7879754f9bb89520b8659098e327ed3"
+      },
+      "global_state_unchanged": true,
+      "loaded": {
+        "implementaudit-c5-bwrap-v1": {
+          "attach": "<unknown>",
+          "mode": "enforce",
+          "sha256": "c7e6cf7fed403be06e8714dc9cde0ad2c8091d9b5f2808f24d409b880b9d9ff9"
+        },
+        "implementaudit-c5-unpriv-bwrap-v1": {
+          "attach": "implementaudit-c5-unpriv-bwrap-v1",
+          "mode": "enforce",
+          "sha256": "363a0c89250d404cf6f18b30f30a3d9fb7879754f9bb89520b8659098e327ed3"
+        }
+      },
+      "opaque_proofs_sha256": "7e157fba5bef6f6157608a0e461475f41bab391d285b518baf7086f1773bd55a",
+      "parser": {
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": ""
+      },
+      "profile_sha256": "b3f303f76b8f2c097f92ca5e41b6e0126cd34a10df1d5d0e67b9e86e92e322af",
+      "receipt": "/run/implementaudit-c5-bwrap-v1.json",
+      "resolved_opaque_count": 100,
+      "scope": "EPHEMERAL_CI_BWRAP_POLICY_ONLY_NO_NATIVE_ACCEPTANCE"
+    }
+  },
+  {
+    "log_line": 233,
+    "timestamp": "2026-12-05T17:33:12.8631390Z",
+    "record": {
+      "authority": "NONE",
+      "current_profile": "FIXED_GENUINE_C5_SHARED_IMAGE_R5_HOSTED_UBUNTU24_SINGLE_COPY_20261105_V1",
+      "deadline_exceeded": false,
+      "descriptor_restoration": true,
+      "disposable_source_root": "/tmp/implementaudit-c5-hosted-inputs-jj2ctn3d",
+      "expected_commit": "39bdde53f0dfb53b5d6a787573412deaa0ef0a80",
+      "host_inputs": {
+        "absent": {
+          "/bin/python._pth": {
+            "aliases": {
+              "/bin": {
+                "identity": [
+                  "66305",
+                  "12",
+                  41471,
+                  1,
+                  7,
+                  1713791283000000000,
+                  1794942632025734471
+                ],
+                "link": "usr/bin"
+              }
+            },
+            "ancestors": {
+              "/": [
+                "66305",
+                "2",
+                16877,
+                0,
+                0
+              ],
+              "/usr": [
+                "66305",
+                "1701",
+                16877,
+                0,
+                0
+              ],
+              "/usr/bin": [
+                "66305",
+                "1702",
+                16877,
+                0,
+                0
+              ]
+            },
+            "kind": "MISSING",
+            "missing": [
+              "python._pth"
+            ],
+            "nearest": "/usr/bin"
+          },
+          "/bin/python3.12._pth": {
+            "aliases": {
+              "/bin": {
+                "identity": [
+                  "66305",
+                  "12",
+                  41471,
+                  1,
+                  7,
+                  1713791283000000000,
+                  1794942632025734471
+                ],
+                "link": "usr/bin"
+              }
+            },
+            "ancestors": {
+              "/": [
+                "66305",
+                "2",
+                16877,
+                0,
+                0
+              ],
+              "/usr": [
+                "66305",
+                "1701",
+                16877,
+                0,
+                0
+              ],
+              "/usr/bin": [
+                "66305",
+                "1702",
+                16877,
+                0,
+                0
+              ]
+            },
+            "kind": "MISSING",
+            "missing": [
+              "python3.12._pth"
+            ],
+            "nearest": "/usr/bin"
+          },
+          "/bin/python3._pth": {
+            "aliases": {
+              "/bin": {
+                "identity": [
+                  "66305",
+                  "12",
+                  41471,
+                  1,
+                  7,
+                  1713791283000000000,
+                  1794942632025734471
+                ],
+                "link": "usr/bin"
+              }
+            },
+            "ancestors": {
+              "/": [
+                "66305",
+                "2",
+                16877,
+                0,
+                0
+              ],
+              "/usr": [
+                "66305",
+                "1701",
+                16877,
+                0,
+                0
+              ],
+              "/usr/bin": [
+                "66305",
+                "1702",
+                16877,
+                0,
+                0
+              ]
+            },
+            "kind": "MISSING",
+            "missing": [
+              "python3._pth"
+            ],
+            "nearest": "/usr/bin"
+          },
+          "/bin/pyvenv.cfg": {
+            "aliases": {
+              "/bin": {
+                "identity": [
+                  "66305",
+                  "12",
+                  41471,
+                  1,
+                  7,
+                  1713791283000000000,
+                  1794942632025734471
+                ],
+                "link": "usr/bin"
+              }
+            },
+            "ancestors": {
+              "/": [
+                "66305",
+                "2",
+                16877,
+                0,
+                0
+              ],
+              "/usr": [
+                "66305",
+                "1701",
+                16877,
+                0,
+                0
+              ],
+              "/usr/bin": [
+                "66305",
+                "1702",
+                16877,
+                0,
+                0
+              ]
+            },
+            "kind": "MISSING",
+            "missing": [
+              "pyvenv.cfg"
+            ],
+            "nearest": "/usr/bin"
+          },
+          "/etc/ld.so.preload": {
+            "aliases": {
+              "/etc": {
+                "identity": [
+                  "66305",
+                  "42",
+                  16877,
+                  140,
+                  12288,
+                  1796491964017168350,
+                  1796491964017168350
+                ],
+                "link": null
+              }
+            },
+            "ancestors": {
+              "/": [
+                "66305",
+                "2",
+                16877,
+                0,
+                0
+              ],
+              "/etc": [
+                "66305",
+                "42",
+                16877,
+                0,
+                0
+              ]
+            },
+            "kind": "MISSING",
+            "missing": [
+              "ld.so.preload"
+            ],
+            "nearest": "/etc"
+          },
+          "/pyvenv.cfg": {
+            "aliases": {},
+            "ancestors": {
+              "/": [
+                "66305",
+                "2",
+                16877,
+                0,
+                0
+              ]
+            },
+            "kind": "MISSING",
+            "missing": [
+              "pyvenv.cfg"
+            ],
+            "nearest": "/"
+          },
+          "/usr/bin/python._pth": {
+            "aliases": {
+              "/usr": {
+                "identity": [
+                  "66305",
+                  "1701",
+                  16877,
+                  13,
+                  4096,
+                  1795987370637422626,
+                  1795987370637422626
+                ],
+                "link": null
+              },
+              "/usr/bin": {
+                "identity": [
+                  "66305",
+                  "1702",
+                  16877,
+                  2,
+                  69632,
+                  1796491980311701422,
+                  1796491980311701422
+                ],
+                "link": null
+              }
+            },
+            "ancestors": {
+              "/": [
+                "66305",
+                "2",
+                16877,
+                0,
+                0
+              ],
+              "/usr": [
+                "66305",
+                "1701",
+                16877,
+                0,
+                0
+              ],
+              "/usr/bin": [
+                "66305",
+                "1702",
+                16877,
+                0,
+                0
+              ]
+            },
+            "kind": "MISSING",
+            "missing": [
+              "python._pth"
+            ],
+            "nearest": "/usr/bin"
+          },
+          "/usr/bin/python3.12._pth": {
+            "aliases": {
+              "/usr": {
+                "identity": [
+                  "66305",
+                  "1701",
+                  16877,
+                  13,
+                  4096,
+                  1795987370637422626,
+                  1795987370637422626
+                ],
+                "link": null
+              },
+              "/usr/bin": {
+                "identity": [
+                  "66305",
+                  "1702",
+                  16877,
+                  2,
+                  69632,
+                  1796491980311701422,
+                  1796491980311701422
+                ],
+                "link": null
+              }
+            },
+            "ancestors": {
+              "/": [
+                "66305",
+                "2",
+                16877,
+                0,
+                0
+              ],
+              "/usr": [
+                "66305",
+                "1701",
+                16877,
+                0,
+                0
+              ],
+              "/usr/bin": [
+                "66305",
+                "1702",
+                16877,
+                0,
+                0
+              ]
+            },
+            "kind": "MISSING",
+            "missing": [
+              "python3.12._pth"
+            ],
+            "nearest": "/usr/bin"
+          },
+          "/usr/bin/python3._pth": {
+            "aliases": {
+              "/usr": {
+                "identity": [
+                  "66305",
+                  "1701",
+                  16877,
+                  13,
+                  4096,
+                  1795987370637422626,
+                  1795987370637422626
+                ],
+                "link": null
+              },
+              "/usr/bin": {
+                "identity": [
+                  "66305",
+                  "1702",
+                  16877,
+                  2,
+                  69632,
+                  1796491980311701422,
+                  1796491980311701422
+                ],
+                "link": null
+              }
+            },
+            "ancestors": {
+              "/": [
+                "66305",
+                "2",
+                16877,
+                0,
+                0
+              ],
+              "/usr": [
+                "66305",
+                "1701",
+                16877,
+                0,
+                0
+              ],
+              "/usr/bin": [
+                "66305",
+                "1702",
+                16877,
+                0,
+                0
+              ]
+            },
+            "kind": "MISSING",
+            "missing": [
+              "python3._pth"
+            ],
+            "nearest": "/usr/bin"
+          },
+          "/usr/bin/pyvenv.cfg": {
+            "aliases": {
+              "/usr": {
+                "identity": [
+                  "66305",
+                  "1701",
+                  16877,
+                  13,
+                  4096,
+                  1795987370637422626,
+                  1795987370637422626
+                ],
+                "link": null
+              },
+              "/usr/bin": {
+                "identity": [
+                  "66305",
+                  "1702",
+                  16877,
+                  2,
+                  69632,
+                  1796491980311701422,
+                  1796491980311701422
+                ],
+                "link": null
+              }
+            },
+            "ancestors": {
+              "/": [
+                "66305",
+                "2",
+                16877,
+                0,
+                0
+              ],
+              "/usr": [
+                "66305",
+                "1701",
+                16877,
+                0,
+                0
+              ],
+              "/usr/bin": [
+                "66305",
+                "1702",
+                16877,
+                0,
+                0
+              ]
+            },
+            "kind": "MISSING",
+            "missing": [
+              "pyvenv.cfg"
+            ],
+            "nearest": "/usr/bin"
+          },
+          "/usr/lib/implementaudit-c5-r5-hosted-python312-05-v1/bin/python._pth": {
+            "aliases": {
+              "/usr": {
+                "identity": [
+                  "66305",
+                  "1701",
+                  16877,
+                  13,
+                  4096,
+                  1795987370637422626,
+                  1795987370637422626
+                ],
+                "link": null
+              },
+              "/usr/lib": {
+                "identity": [
+                  "66305",
+                  "4241",
+                  16877,
+                  107,
+                  4096,
+                  1795988459360076528,
+                  1795988459360076528
+                ],
+                "link": null
+              }
+            },
+            "ancestors": {
+              "/": [
+                "66305",
+                "2",
+                16877,
+                0,
+                0
+              ],
+              "/usr": [
+                "66305",
+                "1701",
+                16877,
+                0,
+                0
+              ],
+              "/usr/lib": [
+                "66305",
+                "4241",
+                16877,
+                0,
+                0
+              ]
+            },
+            "kind": "MISSING",
+            "missing": [
+              "implementaudit-c5-r5-hosted-python312-05-v1",
+              "bin",
+              "python._pth"
+            ],
+            "nearest": "/usr/lib"
+          },
+          "/usr/lib/implementaudit-c5-r5-hosted-python312-05-v1/bin/python3.12._pth": {
+            "aliases": {
+              "/usr": {
+                "identity": [
+                  "66305",
+                  "1701",
+                  16877,
+                  13,
+                  4096,
+                  1795987370637422626,
+                  1795987370637422626
+                ],
+                "link": null
+              },
+              "/usr/lib": {
+                "identity": [
+                  "66305",
+                  "4241",
+                  16877,
+                  107,
+                  4096,
+                  1795988459360076528,
+                  1795988459360076528
+                ],
+                "link": null
+              }
+            },
+            "ancestors": {
+              "/": [
+                "66305",
+                "2",
+                16877,
+                0,
+                0
+              ],
+              "/usr": [
+                "66305",
+                "1701",
+                16877,
+                0,
+                0
+              ],
+              "/usr/lib": [
+                "66305",
+                "4241",
+                16877,
+                0,
+                0
+              ]
+            },
+            "kind": "MISSING",
+            "missing": [
+              "implementaudit-c5-r5-hosted-python312-05-v1",
+              "bin",
+              "python3.12._pth"
+            ],
+            "nearest": "/usr/lib"
+          },
+          "/usr/lib/implementaudit-c5-r5-hosted-python312-05-v1/bin/python3._pth": {
+            "aliases": {
+              "/usr": {
+                "identity": [
+                  "66305",
+                  "1701",
+                  16877,
+                  13,
+                  4096,
+                  1795987370637422626,
+                  1795987370637422626
+                ],
+                "link": null
+              },
+              "/usr/lib": {
+                "identity": [
+                  "66305",
+                  "4241",
+                  16877,
+                  107,
+                  4096,
+                  1795988459360076528,
+                  1795988459360076528
+                ],
+                "link": null
+              }
+            },
+            "ancestors": {
+              "/": [
+                "66305",
+                "2",
+                16877,
+                0,
+                0
+              ],
+              "/usr": [
+                "66305",
+                "1701",
+                16877,
+                0,
+                0
+              ],
+              "/usr/lib": [
+                "66305",
+                "4241",
+                16877,
+                0,
+                0
+              ]
+            },
+            "kind": "MISSING",
+            "missing": [
+              "implementaudit-c5-r5-hosted-python312-05-v1",
+              "bin",
+              "python3._pth"
+            ],
+            "nearest": "/usr/lib"
+          },
+          "/usr/lib/implementaudit-c5-r5-hosted-python312-05-v1/bin/pyvenv.cfg": {
+            "aliases": {
+              "/usr": {
+                "identity": [
+                  "66305",
+                  "1701",
+                  16877,
+                  13,
+                  4096,
+                  1795987370637422626,
+                  1795987370637422626
+                ],
+                "link": null
+              },
+              "/usr/lib": {
+                "identity": [
+                  "66305",
+                  "4241",
+                  16877,
+                  107,
+                  4096,
+                  1795988459360076528,
+                  1795988459360076528
+                ],
+                "link": null
+              }
+            },
+            "ancestors": {
+              "/": [
+                "66305",
+                "2",
+                16877,
+                0,
+                0
+              ],
+              "/usr": [
+                "66305",
+                "1701",
+                16877,
+                0,
+                0
+              ],
+              "/usr/lib": [
+                "66305",
+                "4241",
+                16877,
+                0,
+                0
+              ]
+            },
+            "kind": "MISSING",
+            "missing": [
+              "implementaudit-c5-r5-hosted-python312-05-v1",
+              "bin",
+              "pyvenv.cfg"
+            ],
+            "nearest": "/usr/lib"
+          },
+          "/usr/lib/python312.zip": {
+            "aliases": {
+              "/usr": {
+                "identity": [
+                  "66305",
+                  "1701",
+                  16877,
+                  13,
+                  4096,
+                  1795987370637422626,
+                  1795987370637422626
+                ],
+                "link": null
+              },
+              "/usr/lib": {
+                "identity": [
+                  "66305",
+                  "4241",
+                  16877,
+                  107,
+                  4096,
+                  1795988459360076528,
+                  1795988459360076528
+                ],
+                "link": null
+              }
+            },
+            "ancestors": {
+              "/": [
+                "66305",
+                "2",
+                16877,
+                0,
+                0
+              ],
+              "/usr": [
+                "66305",
+                "1701",
+                16877,
+                0,
+                0
+              ],
+              "/usr/lib": [
+                "66305",
+                "4241",
+                16877,
+                0,
+                0
+              ]
+            },
+            "kind": "MISSING",
+            "missing": [
+              "python312.zip"
+            ],
+            "nearest": "/usr/lib"
+          },
+          "/usr/pyvenv.cfg": {
+            "aliases": {
+              "/usr": {
+                "identity": [
+                  "66305",
+                  "1701",
+                  16877,
+                  13,
+                  4096,
+                  1795987370637422626,
+                  1795987370637422626
+                ],
+                "link": null
+              }
+            },
+            "ancestors": {
+              "/": [
+                "66305",
+                "2",
+                16877,
+                0,
+                0
+              ],
+              "/usr": [
+                "66305",
+                "1701",
+                16877,
+                0,
+                0
+              ]
+            },
+            "kind": "MISSING",
+            "missing": [
+              "pyvenv.cfg"
+            ],
+            "nearest": "/usr"
+          }
+        },
+        "identity": {
+          "egid": 0,
+          "euid": 0,
+          "gid": 0,
+          "uid": 0
+        },
+        "native_admission": false,
+        "nss": {
+          "observation": {
+            "files": {
+              "/etc/nsswitch.conf": {
+                "aliases": {
+                  "/etc": {
+                    "identity": [
+                      "66305",
+                      "42",
+                      16877,
+                      140,
+                      12288,
+                      1796491964017168350,
+                      1796491964017168350
+                    ],
+                    "link": null
+                  },
+                  "/etc/nsswitch.conf": {
+                    "identity": [
+                      "66305",
+                      "19",
+                      33188,
+                      1,
+                      526,
+                      1794942358303163552,
+                      1794942933397461067
+                    ],
+                    "link": null
+                  }
+                },
+                "ancestors": {
+                  "/": [
+                    "66305",
+                    "2",
+                    16877,
+                    0,
+                    0
+                  ],
+                  "/etc": [
+                    "66305",
+                    "42",
+                    16877,
+                    0,
+                    0
+                  ]
+                },
+                "bytes": 526,
+                "gid": 0,
+                "identity": [
+                  "66305",
+                  "19",
+                  33188,
+                  1,
+                  526,
+                  1794942358303163552,
+                  1794942933397461067
+                ],
+                "kind": "FILE",
+                "link": null,
+                "mode": 420,
+                "resolved": "/etc/nsswitch.conf",
+                "sha256": "b953df1d0016f515fc052ca6bb0ccd092b8d13c8789c51c4eaef2b0461574e57",
+                "uid": 0
+              },
+              "/etc/passwd": {
+                "aliases": {
+                  "/etc": {
+                    "identity": [
+                      "66305",
+                      "42",
+                      16877,
+                      140,
+                      12288,
+                      1796491964017168350,
+                      1796491964017168350
+                    ],
+                    "link": null
+                  },
+                  "/etc/passwd": {
+                    "identity": [
+                      "66305",
+                      "4270",
+                      33188,
+                      1,
+                      2122,
+                      1795990782241109718,
+                      1795990782241109718
+                    ],
+                    "link": null
+                  }
+                },
+                "ancestors": {
+                  "/": [
+                    "66305",
+                    "2",
+                    16877,
+                    0,
+                    0
+                  ],
+                  "/etc": [
+                    "66305",
+                    "42",
+                    16877,
+                    0,
+                    0
+                  ]
+                },
+                "bytes": 2122,
+                "gid": 0,
+                "identity": [
+                  "66305",
+                  "4270",
+                  33188,
+                  1,
+                  2122,
+                  1795990782241109718,
+                  1795990782241109718
+                ],
+                "kind": "FILE",
+                "link": null,
+                "mode": 420,
+                "resolved": "/etc/passwd",
+                "sha256": "b29cfe4dddfdef49437036a1c1d0bf7fd20c5f8f5d1c4dff15db0056b99f6eff",
+                "uid": 0
+              }
+            },
+            "nscd": {
+              "/etc/nscd.conf": {
+                "aliases": {
+                  "/etc": {
+                    "identity": [
+                      "66305",
+                      "42",
+                      16877,
+                      140,
+                      12288,
+                      1796491964017168350,
+                      1796491964017168350
+                    ],
+                    "link": null
+                  }
+                },
+                "ancestors": {
+                  "/": [
+                    "66305",
+                    "2",
+                    16877,
+                    0,
+                    0
+                  ],
+                  "/etc": [
+                    "66305",
+                    "42",
+                    16877,
+                    0,
+                    0
+                  ]
+                },
+                "kind": "MISSING",
+                "missing": [
+                  "nscd.conf"
+                ],
+                "nearest": "/etc"
+              },
+              "/run/nscd/passwd": {
+                "aliases": {
+                  "/run": {
+                    "identity": [
+                      "29",
+                      "1",
+                      16877,
+                      32,
+                      980,
+                      1796491980609700444,
+                      1796491980609700444
+                    ],
+                    "link": null
+                  }
+                },
+                "ancestors": {
+                  "/": [
+                    "66305",
+                    "2",
+                    16877,
+                    0,
+                    0
+                  ],
+                  "/run": [
+                    "29",
+                    "1",
+                    16877,
+                    0,
+                    0
+                  ]
+                },
+                "kind": "MISSING",
+                "missing": [
+                  "nscd",
+                  "passwd"
+                ],
+                "nearest": "/run"
+              },
+              "/run/nscd/socket": {
+                "aliases": {
+                  "/run": {
+                    "identity": [
+                      "29",
+                      "1",
+                      16877,
+                      32,
+                      980,
+                      1796491980609700444,
+                      1796491980609700444
+                    ],
+                    "link": null
+                  }
+                },
+                "ancestors": {
+                  "/": [
+                    "66305",
+                    "2",
+                    16877,
+                    0,
+                    0
+                  ],
+                  "/run": [
+                    "29",
+                    "1",
+                    16877,
+                    0,
+                    0
+                  ]
+                },
+                "kind": "MISSING",
+                "missing": [
+                  "nscd",
+                  "socket"
+                ],
+                "nearest": "/run"
+              },
+              "/var/db/nscd/passwd": {
+                "aliases": {
+                  "/var": {
+                    "identity": [
+                      "66305",
+                      "81211",
+                      16877,
+                      14,
+                      4096,
+                      1795989126553055688,
+                      1795989126553055688
+                    ],
+                    "link": null
+                  }
+                },
+                "ancestors": {
+                  "/": [
+                    "66305",
+                    "2",
+                    16877,
+                    0,
+                    0
+                  ],
+                  "/var": [
+                    "66305",
+                    "81211",
+                    16877,
+                    0,
+                    0
+                  ]
+                },
+                "kind": "MISSING",
+                "missing": [
+                  "db",
+                  "nscd",
+                  "passwd"
+                ],
+                "nearest": "/var"
+              },
+              "/var/run/nscd/socket": {
+                "aliases": {
+                  "/var": {
+                    "identity": [
+                      "66305",
+                      "81211",
+                      16877,
+                      14,
+                      4096,
+                      1795989126553055688,
+                      1795989126553055688
+                    ],
+                    "link": null
+                  },
+                  "/var/run": {
+                    "identity": [
+                      "66305",
+                      "84698",
+                      41471,
+                      1,
+                      4,
+                      1794942330041000073,
+                      1794942651962848699
+                    ],
+                    "link": "/run"
+                  }
+                },
+                "ancestors": {
+                  "/": [
+                    "66305",
+                    "2",
+                    16877,
+                    0,
+                    0
+                  ],
+                  "/run": [
+                    "29",
+                    "1",
+                    16877,
+                    0,
+                    0
+                  ]
+                },
+                "kind": "MISSING",
+                "missing": [
+                  "nscd",
+                  "socket"
+                ],
+                "nearest": "/run"
+              }
+            }
+          },
+          "result": {
+            "identity": {
+              "egid": 0,
+              "euid": 0,
+              "gid": 0,
+              "uid": 0
+            },
+            "match": false,
+            "reason": "C5 provider actual passwd NSS is not files-only"
+          }
+        },
+        "object_bytes": 13341622,
+        "object_count": 14,
+        "overall_admission": "UNQUALIFIED",
+        "pins": [
+          {
+            "expected": {
+              "bytes": 38836,
+              "link": null,
+              "mode": 420,
+              "resolved": "/etc/ld.so.cache",
+              "sha256": "b6068d0301c8b1c9b1cde616fe33aff858dd3fe4bd72ebf0d196a4b7be9312d3"
+            },
+            "match": false,
+            "observed": {
+              "aliases": {
+                "/etc": {
+                  "identity": [
+                    "66305",
+                    "42",
+                    16877,
+                    140,
+                    12288,
+                    1796491964017168350,
+                    1796491964017168350
+                  ],
+                  "link": null
+                },
+                "/etc/ld.so.cache": {
+                  "identity": [
+                    "66305",
+                    "5377",
+                    33188,
+                    1,
+                    38396,
+                    1795989089242252065,
+                    1795989089248252065
+                  ],
+                  "link": null
+                }
+              },
+              "ancestors": {
+                "/": [
+                  "66305",
+                  "2",
+                  16877,
+                  0,
+                  0
+                ],
+                "/etc": [
+                  "66305",
+                  "42",
+                  16877,
+                  0,
+                  0
+                ]
+              },
+              "bytes": 38396,
+              "gid": 0,
+              "identity": [
+                "66305",
+                "5377",
+                33188,
+                1,
+                38396,
+                1795989089242252065,
+                1795989089248252065
+              ],
+              "kind": "FILE",
+              "link": null,
+              "mode": 420,
+              "resolved": "/etc/ld.so.cache",
+              "sha256": "e70987876889374de327e050a0fa554e5db6110271af39d19c84c1d4ce5e1f0b",
+              "uid": 0
+            },
+            "path": "/etc/ld.so.cache"
+          },
+          {
+            "expected": {
+              "bytes": 2129424,
+              "link": null,
+              "mode": 493,
+              "resolved": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+              "sha256": "755a371e86cc9f564ab54f66140747700fb0a103f698f659f2060f707897e09a"
+            },
+            "match": true,
+            "observed": {
+              "aliases": {
+                "/lib": {
+                  "identity": [
+                    "66305",
+                    "1683",
+                    41471,
+                    1,
+                    7,
+                    1713791283000000000,
+                    1794942632195735444
+                  ],
+                  "link": "usr/lib"
+                },
+                "/lib/x86_64-linux-gnu": {
+                  "identity": [
+                    "66305",
+                    "5077",
+                    16877,
+                    59,
+                    49152,
+                    1795988823974255067,
+                    1795988823974255067
+                  ],
+                  "link": null
+                },
+                "/lib/x86_64-linux-gnu/libc.so.6": {
+                  "identity": [
+                    "66305",
+                    "6455",
+                    33261,
+                    1,
+                    2129424,
+                    1793899106000000000,
+                    1794942632844739162
+                  ],
+                  "link": null
+                }
+              },
+              "ancestors": {
+                "/": [
+                  "66305",
+                  "2",
+                  16877,
+                  0,
+                  0
+                ],
+                "/usr": [
+                  "66305",
+                  "1701",
+                  16877,
+                  0,
+                  0
+                ],
+                "/usr/lib": [
+                  "66305",
+                  "4241",
+                  16877,
+                  0,
+                  0
+                ],
+                "/usr/lib/x86_64-linux-gnu": [
+                  "66305",
+                  "5077",
+                  16877,
+                  0,
+                  0
+                ]
+              },
+              "bytes": 2129424,
+              "gid": 0,
+              "identity": [
+                "66305",
+                "6455",
+                33261,
+                1,
+                2129424,
+                1793899106000000000,
+                1794942632844739162
+              ],
+              "kind": "FILE",
+              "link": null,
+              "mode": 493,
+              "resolved": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+              "sha256": "755a371e86cc9f564ab54f66140747700fb0a103f698f659f2060f707897e09a",
+              "uid": 0
+            },
+            "path": "/lib/x86_64-linux-gnu/libc.so.6"
+          },
+          {
+            "expected": {
+              "bytes": 236616,
+              "link": "../lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+              "mode": 493,
+              "resolved": "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+              "sha256": "5fc0940888e9d2e1a00e66d6b1a559c36364ee867683652e1074fa576952cc3f"
+            },
+            "match": true,
+            "observed": {
+              "aliases": {
+                "/lib64": {
+                  "identity": [
+                    "66305",
+                    "1685",
+                    41471,
+                    1,
+                    9,
+                    1713791283000000000,
+                    1794942632195735444
+                  ],
+                  "link": "usr/lib64"
+                },
+                "/lib64/ld-linux-x86-64.so.2": {
+                  "identity": [
+                    "66305",
+                    "22788",
+                    41471,
+                    1,
+                    44,
+                    1793899106000000000,
+                    1794942634664749590
+                  ],
+                  "link": "../lib/x86_64-linux-gnu/ld-linux-x86-64.so.2"
+                }
+              },
+              "ancestors": {
+                "/": [
+                  "66305",
+                  "2",
+                  16877,
+                  0,
+                  0
+                ],
+                "/usr": [
+                  "66305",
+                  "1701",
+                  16877,
+                  0,
+                  0
+                ],
+                "/usr/lib": [
+                  "66305",
+                  "4241",
+                  16877,
+                  0,
+                  0
+                ],
+                "/usr/lib/x86_64-linux-gnu": [
+                  "66305",
+                  "5077",
+                  16877,
+                  0,
+                  0
+                ]
+              },
+              "bytes": 236616,
+              "gid": 0,
+              "identity": [
+                "66305",
+                "6452",
+                33261,
+                1,
+                236616,
+                1793899106000000000,
+                1794942632841739145
+              ],
+              "kind": "FILE",
+              "link": "../lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+              "mode": 493,
+              "resolved": "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+              "sha256": "5fc0940888e9d2e1a00e66d6b1a559c36364ee867683652e1074fa576952cc3f",
+              "uid": 0
+            },
+            "path": "/lib64/ld-linux-x86-64.so.2"
+          },
+          {
+            "expected": {
+              "bytes": 8020928,
+              "link": null,
+              "mode": 493,
+              "resolved": "/usr/bin/python3.12",
+              "sha256": "e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f"
+            },
+            "match": true,
+            "observed": {
+              "aliases": {
+                "/usr": {
+                  "identity": [
+                    "66305",
+                    "1701",
+                    16877,
+                    13,
+                    4096,
+                    1795987370637422626,
+                    1795987370637422626
+                  ],
+                  "link": null
+                },
+                "/usr/bin": {
+                  "identity": [
+                    "66305",
+                    "1702",
+                    16877,
+                    2,
+                    69632,
+                    1796491980311701422,
+                    1796491980311701422
+                  ],
+                  "link": null
+                },
+                "/usr/bin/python3.12": {
+                  "identity": [
+                    "66305",
+                    "2110",
+                    33261,
+                    1,
+                    8020928,
+                    1788171506000000000,
+                    1794942632349736328
+                  ],
+                  "link": null
+                }
+              },
+              "ancestors": {
+                "/": [
+                  "66305",
+                  "2",
+                  16877,
+                  0,
+                  0
+                ],
+                "/usr": [
+                  "66305",
+                  "1701",
+                  16877,
+                  0,
+                  0
+                ],
+                "/usr/bin": [
+                  "66305",
+                  "1702",
+                  16877,
+                  0,
+                  0
+                ]
+              },
+              "bytes": 8020928,
+              "gid": 0,
+              "identity": [
+                "66305",
+                "2110",
+                33261,
+                1,
+                8020928,
+                1788171506000000000,
+                1794942632349736328
+              ],
+              "kind": "FILE",
+              "link": null,
+              "mode": 493,
+              "resolved": "/usr/bin/python3.12",
+              "sha256": "e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f",
+              "uid": 0
+            },
+            "path": "/usr/bin/python3.12"
+          },
+          {
+            "expected": {
+              "bytes": 49505,
+              "link": "_sysconfigdata__x86_64-linux-gnu.py",
+              "mode": 420,
+              "resolved": "/usr/lib/python3.12/_sysconfigdata__x86_64-linux-gnu.py",
+              "sha256": "ee5bb5493fa4575f7788e1b0e8a067b9c463f9705dcb36f5eb571d1c0812ea82"
+            },
+            "match": true,
+            "observed": {
+              "aliases": {
+                "/usr": {
+                  "identity": [
+                    "66305",
+                    "1701",
+                    16877,
+                    13,
+                    4096,
+                    1795987370637422626,
+                    1795987370637422626
+                  ],
+                  "link": null
+                },
+                "/usr/lib": {
+                  "identity": [
+                    "66305",
+                    "4241",
+                    16877,
+                    107,
+                    4096,
+                    1795988459360076528,
+                    1795988459360076528
+                  ],
+                  "link": null
+                },
+                "/usr/lib/python3.12": {
+                  "identity": [
+                    "66305",
+                    "7813",
+                    16877,
+                    34,
+                    4096,
+                    1795988810281286484,
+                    1795988810281286484
+                  ],
+                  "link": null
+                },
+                "/usr/lib/python3.12/_sysconfigdata__linux_x86_64-linux-gnu.py": {
+                  "identity": [
+                    "66305",
+                    "9098",
+                    41471,
+                    1,
+                    35,
+                    1788171506000000000,
+                    1794942633382742245
+                  ],
+                  "link": "_sysconfigdata__x86_64-linux-gnu.py"
+                }
+              },
+              "ancestors": {
+                "/": [
+                  "66305",
+                  "2",
+                  16877,
+                  0,
+                  0
+                ],
+                "/usr": [
+                  "66305",
+                  "1701",
+                  16877,
+                  0,
+                  0
+                ],
+                "/usr/lib": [
+                  "66305",
+                  "4241",
+                  16877,
+                  0,
+                  0
+                ],
+                "/usr/lib/python3.12": [
+                  "66305",
+                  "7813",
+                  16877,
+                  0,
+                  0
+                ]
+              },
+              "bytes": 49505,
+              "gid": 0,
+              "identity": [
+                "66305",
+                "8283",
+                33188,
+                1,
+                49505,
+                1788171506000000000,
+                1794942633324741913
+              ],
+              "kind": "FILE",
+              "link": "_sysconfigdata__x86_64-linux-gnu.py",
+              "mode": 420,
+              "resolved": "/usr/lib/python3.12/_sysconfigdata__x86_64-linux-gnu.py",
+              "sha256": "ee5bb5493fa4575f7788e1b0e8a067b9c463f9705dcb36f5eb571d1c0812ea82",
+              "uid": 0
+            },
+            "path": "/usr/lib/python3.12/_sysconfigdata__linux_x86_64-linux-gnu.py"
+          },
+          {
+            "expected": {
+              "bytes": 17623,
+              "link": null,
+              "mode": 420,
+              "resolved": "/usr/lib/python3.12/posixpath.py",
+              "sha256": "c443d7b8afad1717e7060ce49b3e04423058de56cd4246ee6bcc1ac962eb5c2b"
+            },
+            "match": true,
+            "observed": {
+              "aliases": {
+                "/usr": {
+                  "identity": [
+                    "66305",
+                    "1701",
+                    16877,
+                    13,
+                    4096,
+                    1795987370637422626,
+                    1795987370637422626
+                  ],
+                  "link": null
+                },
+                "/usr/lib": {
+                  "identity": [
+                    "66305",
+                    "4241",
+                    16877,
+                    107,
+                    4096,
+                    1795988459360076528,
+                    1795988459360076528
+                  ],
+                  "link": null
+                },
+                "/usr/lib/python3.12": {
+                  "identity": [
+                    "66305",
+                    "7813",
+                    16877,
+                    34,
+                    4096,
+                    1795988810281286484,
+                    1795988810281286484
+                  ],
+                  "link": null
+                },
+                "/usr/lib/python3.12/posixpath.py": {
+                  "identity": [
+                    "66305",
+                    "8324",
+                    33188,
+                    1,
+                    17623,
+                    1788171506000000000,
+                    1794942633328741935
+                  ],
+                  "link": null
+                }
+              },
+              "ancestors": {
+                "/": [
+                  "66305",
+                  "2",
+                  16877,
+                  0,
+                  0
+                ],
+                "/usr": [
+                  "66305",
+                  "1701",
+                  16877,
+                  0,
+                  0
+                ],
+                "/usr/lib": [
+                  "66305",
+                  "4241",
+                  16877,
+                  0,
+                  0
+                ],
+                "/usr/lib/python3.12": [
+                  "66305",
+                  "7813",
+                  16877,
+                  0,
+                  0
+                ]
+              },
+              "bytes": 17623,
+              "gid": 0,
+              "identity": [
+                "66305",
+                "8324",
+                33188,
+                1,
+                17623,
+                1788171506000000000,
+                1794942633328741935
+              ],
+              "kind": "FILE",
+              "link": null,
+              "mode": 420,
+              "resolved": "/usr/lib/python3.12/posixpath.py",
+              "sha256": "c443d7b8afad1717e7060ce49b3e04423058de56cd4246ee6bcc1ac962eb5c2b",
+              "uid": 0
+            },
+            "path": "/usr/lib/python3.12/posixpath.py"
+          },
+          {
+            "expected": {
+              "bytes": 23903,
+              "link": null,
+              "mode": 420,
+              "resolved": "/usr/lib/python3.12/site.py",
+              "sha256": "619436355cbe91c3b29681ab486ee63f5f2e0a7d6274dfae747bdb94e60bca55"
+            },
+            "match": true,
+            "observed": {
+              "aliases": {
+                "/usr": {
+                  "identity": [
+                    "66305",
+                    "1701",
+                    16877,
+                    13,
+                    4096,
+                    1795987370637422626,
+                    1795987370637422626
+                  ],
+                  "link": null
+                },
+                "/usr/lib": {
+                  "identity": [
+                    "66305",
+                    "4241",
+                    16877,
+                    107,
+                    4096,
+                    1795988459360076528,
+                    1795988459360076528
+                  ],
+                  "link": null
+                },
+                "/usr/lib/python3.12": {
+                  "identity": [
+                    "66305",
+                    "7813",
+                    16877,
+                    34,
+                    4096,
+                    1795988810281286484,
+                    1795988810281286484
+                  ],
+                  "link": null
+                },
+                "/usr/lib/python3.12/site.py": {
+                  "identity": [
+                    "66305",
+                    "8332",
+                    33188,
+                    1,
+                    23903,
+                    1788171506000000000,
+                    1794942633328741935
+                  ],
+                  "link": null
+                }
+              },
+              "ancestors": {
+                "/": [
+                  "66305",
+                  "2",
+                  16877,
+                  0,
+                  0
+                ],
+                "/usr": [
+                  "66305",
+                  "1701",
+                  16877,
+                  0,
+                  0
+                ],
+                "/usr/lib": [
+                  "66305",
+                  "4241",
+                  16877,
+                  0,
+                  0
+                ],
+                "/usr/lib/python3.12": [
+                  "66305",
+                  "7813",
+                  16877,
+                  0,
+                  0
+                ]
+              },
+              "bytes": 23903,
+              "gid": 0,
+              "identity": [
+                "66305",
+                "8332",
+                33188,
+                1,
+                23903,
+                1788171506000000000,
+                1794942633328741935
+              ],
+              "kind": "FILE",
+              "link": null,
+              "mode": 420,
+              "resolved": "/usr/lib/python3.12/site.py",
+              "sha256": "619436355cbe91c3b29681ab486ee63f5f2e0a7d6274dfae747bdb94e60bca55",
+              "uid": 0
+            },
+            "path": "/usr/lib/python3.12/site.py"
+          },
+          {
+            "expected": {
+              "bytes": 155,
+              "link": "/etc/python3.12/sitecustomize.py",
+              "mode": 420,
+              "resolved": "/etc/python3.12/sitecustomize.py",
+              "sha256": "43d81125d92376b1a69d53a71126a041cc9a18d8080e92dea0a2ae23be138b1e"
+            },
+            "match": true,
+            "observed": {
+              "aliases": {
+                "/usr": {
+                  "identity": [
+                    "66305",
+                    "1701",
+                    16877,
+                    13,
+                    4096,
+                    1795987370637422626,
+                    1795987370637422626
+                  ],
+                  "link": null
+                },
+                "/usr/lib": {
+                  "identity": [
+                    "66305",
+                    "4241",
+                    16877,
+                    107,
+                    4096,
+                    1795988459360076528,
+                    1795988459360076528
+                  ],
+                  "link": null
+                },
+                "/usr/lib/python3.12": {
+                  "identity": [
+                    "66305",
+                    "7813",
+                    16877,
+                    34,
+                    4096,
+                    1795988810281286484,
+                    1795988810281286484
+                  ],
+                  "link": null
+                },
+                "/usr/lib/python3.12/sitecustomize.py": {
+                  "identity": [
+                    "66305",
+                    "8357",
+                    41471,
+                    1,
+                    32,
+                    1788171506000000000,
+                    1794942633330741947
+                  ],
+                  "link": "/etc/python3.12/sitecustomize.py"
+                }
+              },
+              "ancestors": {
+                "/": [
+                  "66305",
+                  "2",
+                  16877,
+                  0,
+                  0
+                ],
+                "/etc": [
+                  "66305",
+                  "42",
+                  16877,
+                  0,
+                  0
+                ],
+                "/etc/python3.12": [
+                  "66305",
+                  "658",
+                  16877,
+                  0,
+                  0
+                ]
+              },
+              "bytes": 155,
+              "gid": 0,
+              "identity": [
+                "66305",
+                "659",
+                33188,
+                1,
+                155,
+                1712727227000000000,
+                1794942632127735055
+              ],
+              "kind": "FILE",
+              "link": "/etc/python3.12/sitecustomize.py",
+              "mode": 420,
+              "resolved": "/etc/python3.12/sitecustomize.py",
+              "sha256": "43d81125d92376b1a69d53a71126a041cc9a18d8080e92dea0a2ae23be138b1e",
+              "uid": 0
+            },
+            "path": "/usr/lib/python3.12/sitecustomize.py"
+          },
+          {
+            "expected": {
+              "bytes": 32768,
+              "link": null,
+              "mode": 420,
+              "resolved": "/usr/lib/python3.12/sysconfig.py",
+              "sha256": "e21755a918f488db1bd21d23120ee36ad09382c553b79735a121ee1fbdbcc08d"
+            },
+            "match": true,
+            "observed": {
+              "aliases": {
+                "/usr": {
+                  "identity": [
+                    "66305",
+                    "1701",
+                    16877,
+                    13,
+                    4096,
+                    1795987370637422626,
+                    1795987370637422626
+                  ],
+                  "link": null
+                },
+                "/usr/lib": {
+                  "identity": [
+                    "66305",
+                    "4241",
+                    16877,
+                    107,
+                    4096,
+                    1795988459360076528,
+                    1795988459360076528
+                  ],
+                  "link": null
+                },
+                "/usr/lib/python3.12": {
+                  "identity": [
+                    "66305",
+                    "7813",
+                    16877,
+                    34,
+                    4096,
+                    1795988810281286484,
+                    1795988810281286484
+                  ],
+                  "link": null
+                },
+                "/usr/lib/python3.12/sysconfig.py": {
+                  "identity": [
+                    "66305",
+                    "8343",
+                    33188,
+                    1,
+                    32768,
+                    1788171506000000000,
+                    1794942633329741941
+                  ],
+                  "link": null
+                }
+              },
+              "ancestors": {
+                "/": [
+                  "66305",
+                  "2",
+                  16877,
+                  0,
+                  0
+                ],
+                "/usr": [
+                  "66305",
+                  "1701",
+                  16877,
+                  0,
+                  0
+                ],
+                "/usr/lib": [
+                  "66305",
+                  "4241",
+                  16877,
+                  0,
+                  0
+                ],
+                "/usr/lib/python3.12": [
+                  "66305",
+                  "7813",
+                  16877,
+                  0,
+                  0
+                ]
+              },
+              "bytes": 32768,
+              "gid": 0,
+              "identity": [
+                "66305",
+                "8343",
+                33188,
+                1,
+                32768,
+                1788171506000000000,
+                1794942633329741941
+              ],
+              "kind": "FILE",
+              "link": null,
+              "mode": 420,
+              "resolved": "/usr/lib/python3.12/sysconfig.py",
+              "sha256": "e21755a918f488db1bd21d23120ee36ad09382c553b79735a121ee1fbdbcc08d",
+              "uid": 0
+            },
+            "path": "/usr/lib/python3.12/sysconfig.py"
+          },
+          {
+            "expected": {
+              "bytes": 183024,
+              "link": null,
+              "mode": 420,
+              "resolved": "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+              "sha256": "d93224d2b0dab4247598be683adca02f5cf00586f99c187579cd7e92058fb7cb"
+            },
+            "match": true,
+            "observed": {
+              "aliases": {
+                "/lib": {
+                  "identity": [
+                    "66305",
+                    "1683",
+                    41471,
+                    1,
+                    7,
+                    1713791283000000000,
+                    1794942632195735444
+                  ],
+                  "link": "usr/lib"
+                },
+                "/lib/x86_64-linux-gnu": {
+                  "identity": [
+                    "66305",
+                    "5077",
+                    16877,
+                    59,
+                    49152,
+                    1795988823974255067,
+                    1795988823974255067
+                  ],
+                  "link": null
+                },
+                "/lib/x86_64-linux-gnu/libgcc_s.so.1": {
+                  "identity": [
+                    "66305",
+                    "6450",
+                    33188,
+                    1,
+                    183024,
+                    1766093810000000000,
+                    1794942632841739145
+                  ],
+                  "link": null
+                }
+              },
+              "ancestors": {
+                "/": [
+                  "66305",
+                  "2",
+                  16877,
+                  0,
+                  0
+                ],
+                "/usr": [
+                  "66305",
+                  "1701",
+                  16877,
+                  0,
+                  0
+                ],
+                "/usr/lib": [
+                  "66305",
+                  "4241",
+                  16877,
+                  0,
+                  0
+                ],
+                "/usr/lib/x86_64-linux-gnu": [
+                  "66305",
+                  "5077",
+                  16877,
+                  0,
+                  0
+                ]
+              },
+              "bytes": 183024,
+              "gid": 0,
+              "identity": [
+                "66305",
+                "6450",
+                33188,
+                1,
+                183024,
+                1766093810000000000,
+                1794942632841739145
+              ],
+              "kind": "FILE",
+              "link": null,
+              "mode": 420,
+              "resolved": "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+              "sha256": "d93224d2b0dab4247598be683adca02f5cf00586f99c187579cd7e92058fb7cb",
+              "uid": 0
+            },
+            "path": "/lib/x86_64-linux-gnu/libgcc_s.so.1"
+          },
+          {
+            "expected": {
+              "bytes": 14408,
+              "link": null,
+              "mode": 420,
+              "resolved": "/usr/lib/x86_64-linux-gnu/libpthread.so.0",
+              "sha256": "cd34f895c9d2aa669d5d2654bed6b71210fc9003c3a1e96bb5311a40feb86039"
+            },
+            "match": true,
+            "observed": {
+              "aliases": {
+                "/lib": {
+                  "identity": [
+                    "66305",
+                    "1683",
+                    41471,
+                    1,
+                    7,
+                    1713791283000000000,
+                    1794942632195735444
+                  ],
+                  "link": "usr/lib"
+                },
+                "/lib/x86_64-linux-gnu": {
+                  "identity": [
+                    "66305",
+                    "5077",
+                    16877,
+                    59,
+                    49152,
+                    1795988823974255067,
+                    1795988823974255067
+                  ],
+                  "link": null
+                },
+                "/lib/x86_64-linux-gnu/libpthread.so.0": {
+                  "identity": [
+                    "66305",
+                    "6467",
+                    33188,
+                    1,
+                    14408,
+                    1793899106000000000,
+                    1794942632848739185
+                  ],
+                  "link": null
+                }
+              },
+              "ancestors": {
+                "/": [
+                  "66305",
+                  "2",
+                  16877,
+                  0,
+                  0
+                ],
+                "/usr": [
+                  "66305",
+                  "1701",
+                  16877,
+                  0,
+                  0
+                ],
+                "/usr/lib": [
+                  "66305",
+                  "4241",
+                  16877,
+                  0,
+                  0
+                ],
+                "/usr/lib/x86_64-linux-gnu": [
+                  "66305",
+                  "5077",
+                  16877,
+                  0,
+                  0
+                ]
+              },
+              "bytes": 14408,
+              "gid": 0,
+              "identity": [
+                "66305",
+                "6467",
+                33188,
+                1,
+                14408,
+                1793899106000000000,
+                1794942632848739185
+              ],
+              "kind": "FILE",
+              "link": null,
+              "mode": 420,
+              "resolved": "/usr/lib/x86_64-linux-gnu/libpthread.so.0",
+              "sha256": "cd34f895c9d2aa669d5d2654bed6b71210fc9003c3a1e96bb5311a40feb86039",
+              "uid": 0
+            },
+            "path": "/lib/x86_64-linux-gnu/libpthread.so.0"
+          },
+          {
+            "expected": {
+              "bytes": 2592224,
+              "link": "libstdc++.so.6.0.33",
+              "mode": 420,
+              "resolved": "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33",
+              "sha256": "1fd75fe70354a416d75aef22bcae68c47bd25d20e2d0568c30b1a9838cf62f11"
+            },
+            "match": true,
+            "observed": {
+              "aliases": {
+                "/lib": {
+                  "identity": [
+                    "66305",
+                    "1683",
+                    41471,
+                    1,
+                    7,
+                    1713791283000000000,
+                    1794942632195735444
+                  ],
+                  "link": "usr/lib"
+                },
+                "/lib/x86_64-linux-gnu": {
+                  "identity": [
+                    "66305",
+                    "5077",
+                    16877,
+                    59,
+                    49152,
+                    1795988823974255067,
+                    1795988823974255067
+                  ],
+                  "link": null
+                },
+                "/lib/x86_64-linux-gnu/libstdc++.so.6": {
+                  "identity": [
+                    "66305",
+                    "6451",
+                    41471,
+                    1,
+                    19,
+                    1766093810000000000,
+                    1794942632841739145
+                  ],
+                  "link": "libstdc++.so.6.0.33"
+                }
+              },
+              "ancestors": {
+                "/": [
+                  "66305",
+                  "2",
+                  16877,
+                  0,
+                  0
+                ],
+                "/usr": [
+                  "66305",
+                  "1701",
+                  16877,
+                  0,
+                  0
+                ],
+                "/usr/lib": [
+                  "66305",
+                  "4241",
+                  16877,
+                  0,
+                  0
+                ],
+                "/usr/lib/x86_64-linux-gnu": [
+                  "66305",
+                  "5077",
+                  16877,
+                  0,
+                  0
+                ]
+              },
+              "bytes": 2592224,
+              "gid": 0,
+              "identity": [
+                "66305",
+                "6449",
+                33188,
+                1,
+                2592224,
+                1766093810000000000,
+                1794942632841739145
+              ],
+              "kind": "FILE",
+              "link": "libstdc++.so.6.0.33",
+              "mode": 420,
+              "resolved": "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33",
+              "sha256": "1fd75fe70354a416d75aef22bcae68c47bd25d20e2d0568c30b1a9838cf62f11",
+              "uid": 0
+            },
+            "path": "/lib/x86_64-linux-gnu/libstdc++.so.6"
+          }
+        ],
+        "profile": "R5_HOSTED_UBUNTU24_SINGLE_COPY_PYTHON312_DATA_ONLY_20261105_V1",
+        "provider_acquired": false,
+        "provider_imports": 0,
+        "selected_bookends_equal": true,
+        "system_aliases": [
+          {
+            "expected": {
+              "mode": 493,
+              "resolved": "/usr/bin/python3.12",
+              "sha256": "e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f"
+            },
+            "match": true,
+            "observed": {
+              "aliases": {
+                "/usr": {
+                  "identity": [
+                    "66305",
+                    "1701",
+                    16877,
+                    13,
+                    4096,
+                    1795987370637422626,
+                    1795987370637422626
+                  ],
+                  "link": null
+                },
+                "/usr/bin": {
+                  "identity": [
+                    "66305",
+                    "1702",
+                    16877,
+                    2,
+                    69632,
+                    1796491980311701422,
+                    1796491980311701422
+                  ],
+                  "link": null
+                },
+                "/usr/bin/python": {
+                  "identity": [
+                    "66305",
+                    "91370",
+                    41471,
+                    1,
+                    7,
+                    1686651443000000000,
+                    1795987125218386205
+                  ],
+                  "link": "python3"
+                }
+              },
+              "ancestors": {
+                "/": [
+                  "66305",
+                  "2",
+                  16877,
+                  0,
+                  0
+                ],
+                "/usr": [
+                  "66305",
+                  "1701",
+                  16877,
+                  0,
+                  0
+                ],
+                "/usr/bin": [
+                  "66305",
+                  "1702",
+                  16877,
+                  0,
+                  0
+                ]
+              },
+              "bytes": 8020928,
+              "gid": 0,
+              "identity": [
+                "66305",
+                "2110",
+                33261,
+                1,
+                8020928,
+                1788171506000000000,
+                1794942632349736328
+              ],
+              "kind": "FILE",
+              "link": "python3",
+              "mode": 493,
+              "resolved": "/usr/bin/python3.12",
+              "sha256": "e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f",
+              "uid": 0
+            },
+            "path": "/usr/bin/python"
+          },
+          {
+            "expected": {
+              "mode": 493,
+              "resolved": "/usr/bin/python3.12",
+              "sha256": "e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f"
+            },
+            "match": true,
+            "observed": {
+              "aliases": {
+                "/usr": {
+                  "identity": [
+                    "66305",
+                    "1701",
+                    16877,
+                    13,
+                    4096,
+                    1795987370637422626,
+                    1795987370637422626
+                  ],
+                  "link": null
+                },
+                "/usr/bin": {
+                  "identity": [
+                    "66305",
+                    "1702",
+                    16877,
+                    2,
+                    69632,
+                    1796491980311701422,
+                    1796491980311701422
+                  ],
+                  "link": null
+                },
+                "/usr/bin/python3": {
+                  "identity": [
+                    "66305",
+                    "2065",
+                    41471,
+                    1,
+                    10,
+                    1762949744000000000,
+                    1794942632248735747
+                  ],
+                  "link": "python3.12"
+                }
+              },
+              "ancestors": {
+                "/": [
+                  "66305",
+                  "2",
+                  16877,
+                  0,
+                  0
+                ],
+                "/usr": [
+                  "66305",
+                  "1701",
+                  16877,
+                  0,
+                  0
+                ],
+                "/usr/bin": [
+                  "66305",
+                  "1702",
+                  16877,
+                  0,
+                  0
+                ]
+              },
+              "bytes": 8020928,
+              "gid": 0,
+              "identity": [
+                "66305",
+                "2110",
+                33261,
+                1,
+                8020928,
+                1788171506000000000,
+                1794942632349736328
+              ],
+              "kind": "FILE",
+              "link": "python3.12",
+              "mode": 493,
+              "resolved": "/usr/bin/python3.12",
+              "sha256": "e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f",
+              "uid": 0
+            },
+            "path": "/usr/bin/python3"
+          },
+          {
+            "expected": {
+              "mode": 493,
+              "resolved": "/usr/bin/python3.12",
+              "sha256": "e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f"
+            },
+            "match": true,
+            "observed": {
+              "aliases": {
+                "/bin": {
+                  "identity": [
+                    "66305",
+                    "12",
+                    41471,
+                    1,
+                    7,
+                    1713791283000000000,
+                    1794942632025734471
+                  ],
+                  "link": "usr/bin"
+                },
+                "/bin/python": {
+                  "identity": [
+                    "66305",
+                    "91370",
+                    41471,
+                    1,
+                    7,
+                    1686651443000000000,
+                    1795987125218386205
+                  ],
+                  "link": "python3"
+                }
+              },
+              "ancestors": {
+                "/": [
+                  "66305",
+                  "2",
+                  16877,
+                  0,
+                  0
+                ],
+                "/usr": [
+                  "66305",
+                  "1701",
+                  16877,
+                  0,
+                  0
+                ],
+                "/usr/bin": [
+                  "66305",
+                  "1702",
+                  16877,
+                  0,
+                  0
+                ]
+              },
+              "bytes": 8020928,
+              "gid": 0,
+              "identity": [
+                "66305",
+                "2110",
+                33261,
+                1,
+                8020928,
+                1788171506000000000,
+                1794942632349736328
+              ],
+              "kind": "FILE",
+              "link": "python3",
+              "mode": 493,
+              "resolved": "/usr/bin/python3.12",
+              "sha256": "e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f",
+              "uid": 0
+            },
+            "path": "/bin/python"
+          },
+          {
+            "expected": {
+              "mode": 493,
+              "resolved": "/usr/bin/python3.12",
+              "sha256": "e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f"
+            },
+            "match": true,
+            "observed": {
+              "aliases": {
+                "/bin": {
+                  "identity": [
+                    "66305",
+                    "12",
+                    41471,
+                    1,
+                    7,
+                    1713791283000000000,
+                    1794942632025734471
+                  ],
+                  "link": "usr/bin"
+                },
+                "/bin/python3": {
+                  "identity": [
+                    "66305",
+                    "2065",
+                    41471,
+                    1,
+                    10,
+                    1762949744000000000,
+                    1794942632248735747
+                  ],
+                  "link": "python3.12"
+                }
+              },
+              "ancestors": {
+                "/": [
+                  "66305",
+                  "2",
+                  16877,
+                  0,
+                  0
+                ],
+                "/usr": [
+                  "66305",
+                  "1701",
+                  16877,
+                  0,
+                  0
+                ],
+                "/usr/bin": [
+                  "66305",
+                  "1702",
+                  16877,
+                  0,
+                  0
+                ]
+              },
+              "bytes": 8020928,
+              "gid": 0,
+              "identity": [
+                "66305",
+                "2110",
+                33261,
+                1,
+                8020928,
+                1788171506000000000,
+                1794942632349736328
+              ],
+              "kind": "FILE",
+              "link": "python3.12",
+              "mode": 493,
+              "resolved": "/usr/bin/python3.12",
+              "sha256": "e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f",
+              "uid": 0
+            },
+            "path": "/bin/python3"
+          }
+        ],
+        "unchanged_owner_full_startup": {
+          "match": false,
+          "reason": "C5 provider startup/native pin changed: /etc/ld.so.cache"
+        }
+      },
+      "loader": {
+        "bytes": 95966,
+        "sha256": "bb1aebebc0497c1bde742c81d3a64197eb58eb91cd3be1c86ad86d04a8f1c790"
+      },
+      "native_admission": false,
+      "original19_started": false,
+      "overall_admission": "UNQUALIFIED",
+      "provider_acquired": false,
+      "provider_imports": 0,
+      "schema": "dg16.hosted-input-prerequisite.v1",
+      "source_preparation": {
+        "clean": true,
+        "commands": [
+          {
+            "arguments": [
+              "clone",
+              "--no-local",
+              "--no-hardlinks",
+              "--no-checkout",
+              "--",
+              "https://github.com/theislampill/IMPLEMENTAUDIT.md.git",
+              "/tmp/implementaudit-c5-hosted-inputs-jj2ctn3d/source"
+            ],
+            "cleanup_errors": [],
+            "command_received": true,
+            "descriptor_restoration": true,
+            "elapsed_seconds": 5.267867733000003,
+            "environment": {
+              "GIT_ASKPASS": "/bin/false",
+              "GIT_CONFIG_GLOBAL": "/dev/null",
+              "GIT_CONFIG_NOSYSTEM": "1",
+              "GIT_TERMINAL_PROMPT": "0",
+              "LANG": "C",
+              "LC_ALL": "C",
+              "PATH": "/usr/bin:/bin",
+              "TZ": "UTC"
+            },
+            "eof": {
+              "stderr": true,
+              "stdout": true
+            },
+            "exception": null,
+            "hashes_cover": "captured bytes",
+            "output_overflow": false,
+            "owned_group_absent": true,
+            "pid": 2146,
+            "process_creation_outcome": "HANDLE_RETURNED",
+            "process_handle_returned": true,
+            "returncode": 0,
+            "stderr_excerpt": "Cloning into '/tmp/implementaudit-c5-hosted-inputs-jj2ctn3d/source'...\n",
+            "stream_bytes": {
+              "stderr": 71,
+              "stdout": 0
+            },
+            "stream_sha256": {
+              "stderr": "b7ed3b2b49905d70a67549761654bfc3ed0c44d1e04070fdcef9e7ed7caa5917",
+              "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "timed_out": false,
+            "wait_reaped": true
+          },
+          {
+            "arguments": [
+              "-C",
+              "/tmp/implementaudit-c5-hosted-inputs-jj2ctn3d/source",
+              "symbolic-ref",
+              "--short",
+              "HEAD"
+            ],
+            "cleanup_errors": [],
+            "command_received": true,
+            "descriptor_restoration": true,
+            "elapsed_seconds": 0.0014099380000018868,
+            "environment": {
+              "GIT_ASKPASS": "/bin/false",
+              "GIT_CONFIG_GLOBAL": "/dev/null",
+              "GIT_CONFIG_NOSYSTEM": "1",
+              "GIT_TERMINAL_PROMPT": "0",
+              "LANG": "C",
+              "LC_ALL": "C",
+              "PATH": "/usr/bin:/bin",
+              "TZ": "UTC"
+            },
+            "eof": {
+              "stderr": true,
+              "stdout": true
+            },
+            "exception": null,
+            "hashes_cover": "captured bytes",
+            "output_overflow": false,
+            "owned_group_absent": true,
+            "pid": 2159,
+            "process_creation_outcome": "HANDLE_RETURNED",
+            "process_handle_returned": true,
+            "returncode": 0,
+            "stderr_excerpt": "",
+            "stream_bytes": {
+              "stderr": 0,
+              "stdout": 5
+            },
+            "stream_sha256": {
+              "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "stdout": "6403203dd5a0867eb14d104ee8a73730bd72dd9ad92e78d996a6dba0a5dcfc01"
+            },
+            "timed_out": false,
+            "wait_reaped": true
+          },
+          {
+            "arguments": [
+              "-C",
+              "/tmp/implementaudit-c5-hosted-inputs-jj2ctn3d/source",
+              "config",
+              "--local",
+              "--get-regexp",
+              "^branch\\."
+            ],
+            "cleanup_errors": [],
+            "command_received": true,
+            "descriptor_restoration": true,
+            "elapsed_seconds": 0.0014484639999992055,
+            "environment": {
+              "GIT_ASKPASS": "/bin/false",
+              "GIT_CONFIG_GLOBAL": "/dev/null",
+              "GIT_CONFIG_NOSYSTEM": "1",
+              "GIT_TERMINAL_PROMPT": "0",
+              "LANG": "C",
+              "LC_ALL": "C",
+              "PATH": "/usr/bin:/bin",
+              "TZ": "UTC"
+            },
+            "eof": {
+              "stderr": true,
+              "stdout": true
+            },
+            "exception": null,
+            "hashes_cover": "captured bytes",
+            "output_overflow": false,
+            "owned_group_absent": true,
+            "pid": 2160,
+            "process_creation_outcome": "HANDLE_RETURNED",
+            "process_handle_returned": true,
+            "returncode": 0,
+            "stderr_excerpt": "",
+            "stream_bytes": {
+              "stderr": 0,
+              "stdout": 60
+            },
+            "stream_sha256": {
+              "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "stdout": "da195ed93810531d2ef495c1ea5c31e43525396f82b6ed348d1c55d7de1d5061"
+            },
+            "timed_out": false,
+            "wait_reaped": true
+          },
+          {
+            "arguments": [
+              "-C",
+              "/tmp/implementaudit-c5-hosted-inputs-jj2ctn3d/source",
+              "config",
+              "--local",
+              "--remove-section",
+              "branch.main"
+            ],
+            "cleanup_errors": [],
+            "command_received": true,
+            "descriptor_restoration": true,
+            "elapsed_seconds": 0.0013706300000002614,
+            "environment": {
+              "GIT_ASKPASS": "/bin/false",
+              "GIT_CONFIG_GLOBAL": "/dev/null",
+              "GIT_CONFIG_NOSYSTEM": "1",
+              "GIT_TERMINAL_PROMPT": "0",
+              "LANG": "C",
+              "LC_ALL": "C",
+              "PATH": "/usr/bin:/bin",
+              "TZ": "UTC"
+            },
+            "eof": {
+              "stderr": true,
+              "stdout": true
+            },
+            "exception": null,
+            "hashes_cover": "captured bytes",
+            "output_overflow": false,
+            "owned_group_absent": true,
+            "pid": 2161,
+            "process_creation_outcome": "HANDLE_RETURNED",
+            "process_handle_returned": true,
+            "returncode": 0,
+            "stderr_excerpt": "",
+            "stream_bytes": {
+              "stderr": 0,
+              "stdout": 0
+            },
+            "stream_sha256": {
+              "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "timed_out": false,
+            "wait_reaped": true
+          },
+          {
+            "arguments": [
+              "-C",
+              "/tmp/implementaudit-c5-hosted-inputs-jj2ctn3d/source",
+              "fetch",
+              "--no-tags",
+              "--no-recurse-submodules",
+              "origin",
+              "39bdde53f0dfb53b5d6a787573412deaa0ef0a80"
+            ],
+            "cleanup_errors": [],
+            "command_received": true,
+            "descriptor_restoration": true,
+            "elapsed_seconds": 0.18387204999999796,
+            "environment": {
+              "GIT_ASKPASS": "/bin/false",
+              "GIT_CONFIG_GLOBAL": "/dev/null",
+              "GIT_CONFIG_NOSYSTEM": "1",
+              "GIT_TERMINAL_PROMPT": "0",
+              "LANG": "C",
+              "LC_ALL": "C",
+              "PATH": "/usr/bin:/bin",
+              "TZ": "UTC"
+            },
+            "eof": {
+              "stderr": true,
+              "stdout": true
+            },
+            "exception": null,
+            "hashes_cover": "captured bytes",
+            "output_overflow": false,
+            "owned_group_absent": true,
+            "pid": 2162,
+            "process_creation_outcome": "HANDLE_RETURNED",
+            "process_handle_returned": true,
+            "returncode": 0,
+            "stderr_excerpt": "From https://github.com/theislampill/IMPLEMENTAUDIT.md\n * branch              39bdde53f0dfb53b5d6a787573412deaa0ef0a80 -> FETCH_HEAD\n",
+            "stream_bytes": {
+              "stderr": 133,
+              "stdout": 0
+            },
+            "stream_sha256": {
+              "stderr": "c8dd54544cb25e0466057bcc747e61d568259adc4aec1abd9ed9ef3cb75d8af9",
+              "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "timed_out": false,
+            "wait_reaped": true
+          },
+          {
+            "arguments": [
+              "-C",
+              "/tmp/implementaudit-c5-hosted-inputs-jj2ctn3d/source",
+              "checkout",
+              "--detach",
+              "39bdde53f0dfb53b5d6a787573412deaa0ef0a80"
+            ],
+            "cleanup_errors": [],
+            "command_received": true,
+            "descriptor_restoration": true,
+            "elapsed_seconds": 1.5286622429999994,
+            "environment": {
+              "GIT_ASKPASS": "/bin/false",
+              "GIT_CONFIG_GLOBAL": "/dev/null",
+              "GIT_CONFIG_NOSYSTEM": "1",
+              "GIT_TERMINAL_PROMPT": "0",
+              "LANG": "C",
+              "LC_ALL": "C",
+              "PATH": "/usr/bin:/bin",
+              "TZ": "UTC"
+            },
+            "eof": {
+              "stderr": true,
+              "stdout": true
+            },
+            "exception": null,
+            "hashes_cover": "captured bytes",
+            "output_overflow": false,
+            "owned_group_absent": true,
+            "pid": 2169,
+            "process_creation_outcome": "HANDLE_RETURNED",
+            "process_handle_returned": true,
+            "returncode": 0,
+            "stderr_excerpt": "HEAD is now at 39bdde53 Merge f06af074163b33ac5364de6e07f87b6e91266240 into 0fd508bff44abfcbf1056b5bb717192c32768ece\n",
+            "stream_bytes": {
+              "stderr": 117,
+              "stdout": 0
+            },
+            "stream_sha256": {
+              "stderr": "fc07ef1a81bec6b8882989610e105d8497352ef15d3b598699886657d7e729d8",
+              "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "timed_out": false,
+            "wait_reaped": true
+          },
+          {
+            "arguments": [
+              "-C",
+              "/tmp/implementaudit-c5-hosted-inputs-jj2ctn3d/source",
+              "show",
+              "-s",
+              "--format=%H%n%T%n%P",
+              "HEAD"
+            ],
+            "cleanup_errors": [],
+            "command_received": true,
+            "descriptor_restoration": true,
+            "elapsed_seconds": 0.0027204180000026668,
+            "environment": {
+              "GIT_ASKPASS": "/bin/false",
+              "GIT_CONFIG_GLOBAL": "/dev/null",
+              "GIT_CONFIG_NOSYSTEM": "1",
+              "GIT_TERMINAL_PROMPT": "0",
+              "LANG": "C",
+              "LC_ALL": "C",
+              "PATH": "/usr/bin:/bin",
+              "TZ": "UTC"
+            },
+            "eof": {
+              "stderr": true,
+              "stdout": true
+            },
+            "exception": null,
+            "hashes_cover": "captured bytes",
+            "output_overflow": false,
+            "owned_group_absent": true,
+            "pid": 2172,
+            "process_creation_outcome": "HANDLE_RETURNED",
+            "process_handle_returned": true,
+            "returncode": 0,
+            "stderr_excerpt": "",
+            "stream_bytes": {
+              "stderr": 0,
+              "stdout": 164
+            },
+            "stream_sha256": {
+              "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "stdout": "a9ff0f2177734fc522203764a092ba5c9014a21a0f91c566ecbaa3eba8643605"
+            },
+            "timed_out": false,
+            "wait_reaped": true
+          },
+          {
+            "arguments": [
+              "-C",
+              "/tmp/implementaudit-c5-hosted-inputs-jj2ctn3d/source",
+              "rev-parse",
+              "--is-shallow-repository"
+            ],
+            "cleanup_errors": [],
+            "command_received": true,
+            "descriptor_restoration": true,
+            "elapsed_seconds": 0.0010786469999999326,
+            "environment": {
+              "GIT_ASKPASS": "/bin/false",
+              "GIT_CONFIG_GLOBAL": "/dev/null",
+              "GIT_CONFIG_NOSYSTEM": "1",
+              "GIT_TERMINAL_PROMPT": "0",
+              "LANG": "C",
+              "LC_ALL": "C",
+              "PATH": "/usr/bin:/bin",
+              "TZ": "UTC"
+            },
+            "eof": {
+              "stderr": true,
+              "stdout": true
+            },
+            "exception": null,
+            "hashes_cover": "captured bytes",
+            "output_overflow": false,
+            "owned_group_absent": true,
+            "pid": 2173,
+            "process_creation_outcome": "HANDLE_RETURNED",
+            "process_handle_returned": true,
+            "returncode": 0,
+            "stderr_excerpt": "",
+            "stream_bytes": {
+              "stderr": 0,
+              "stdout": 6
+            },
+            "stream_sha256": {
+              "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "stdout": "2ed27c1421e6928dbe13dbfdb5c59e1045b30341fe7ebe05700006bc5ac572c0"
+            },
+            "timed_out": false,
+            "wait_reaped": true
+          },
+          {
+            "arguments": [
+              "-C",
+              "/tmp/implementaudit-c5-hosted-inputs-jj2ctn3d/source",
+              "status",
+              "--porcelain=v1",
+              "--untracked-files=all",
+              "--ignored"
+            ],
+            "cleanup_errors": [],
+            "command_received": true,
+            "descriptor_restoration": true,
+            "elapsed_seconds": 0.15682407899999617,
+            "environment": {
+              "GIT_ASKPASS": "/bin/false",
+              "GIT_CONFIG_GLOBAL": "/dev/null",
+              "GIT_CONFIG_NOSYSTEM": "1",
+              "GIT_TERMINAL_PROMPT": "0",
+              "LANG": "C",
+              "LC_ALL": "C",
+              "PATH": "/usr/bin:/bin",
+              "TZ": "UTC"
+            },
+            "eof": {
+              "stderr": true,
+              "stdout": true
+            },
+            "exception": null,
+            "hashes_cover": "captured bytes",
+            "output_overflow": false,
+            "owned_group_absent": true,
+            "pid": 2174,
+            "process_creation_outcome": "HANDLE_RETURNED",
+            "process_handle_returned": true,
+            "returncode": 0,
+            "stderr_excerpt": "",
+            "stream_bytes": {
+              "stderr": 0,
+              "stdout": 0
+            },
+            "stream_sha256": {
+              "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "timed_out": false,
+            "wait_reaped": true
+          },
+          {
+            "arguments": [
+              "-C",
+              "/tmp/implementaudit-c5-hosted-inputs-jj2ctn3d/source",
+              "fsck",
+              "--strict",
+              "--full"
+            ],
+            "cleanup_errors": [],
+            "command_received": true,
+            "descriptor_restoration": true,
+            "elapsed_seconds": 4.178319753000004,
+            "environment": {
+              "GIT_ASKPASS": "/bin/false",
+              "GIT_CONFIG_GLOBAL": "/dev/null",
+              "GIT_CONFIG_NOSYSTEM": "1",
+              "GIT_TERMINAL_PROMPT": "0",
+              "LANG": "C",
+              "LC_ALL": "C",
+              "PATH": "/usr/bin:/bin",
+              "TZ": "UTC"
+            },
+            "eof": {
+              "stderr": true,
+              "stdout": true
+            },
+            "exception": null,
+            "hashes_cover": "captured bytes",
+            "output_overflow": false,
+            "owned_group_absent": true,
+            "pid": 2185,
+            "process_creation_outcome": "HANDLE_RETURNED",
+            "process_handle_returned": true,
+            "returncode": 0,
+            "stderr_excerpt": "",
+            "stream_bytes": {
+              "stderr": 0,
+              "stdout": 0
+            },
+            "stream_sha256": {
+              "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "timed_out": false,
+            "wait_reaped": true
+          },
+          {
+            "arguments": [
+              "-C",
+              "/tmp/implementaudit-c5-hosted-inputs-jj2ctn3d/source",
+              "rev-list",
+              "--objects",
+              "--all",
+              "--missing=print"
+            ],
+            "cleanup_errors": [],
+            "command_received": true,
+            "descriptor_restoration": true,
+            "elapsed_seconds": 0.045899833,
+            "environment": {
+              "GIT_ASKPASS": "/bin/false",
+              "GIT_CONFIG_GLOBAL": "/dev/null",
+              "GIT_CONFIG_NOSYSTEM": "1",
+              "GIT_TERMINAL_PROMPT": "0",
+              "LANG": "C",
+              "LC_ALL": "C",
+              "PATH": "/usr/bin:/bin",
+              "TZ": "UTC"
+            },
+            "eof": {
+              "stderr": true,
+              "stdout": true
+            },
+            "exception": null,
+            "hashes_cover": "captured bytes",
+            "output_overflow": false,
+            "owned_group_absent": true,
+            "pid": 2191,
+            "process_creation_outcome": "HANDLE_RETURNED",
+            "process_handle_returned": true,
+            "returncode": 0,
+            "stderr_excerpt": "",
+            "stream_bytes": {
+              "stderr": 0,
+              "stdout": 1873604
+            },
+            "stream_sha256": {
+              "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "stdout": "51f798a3ad939f455ba6a224d8163a5ada585cca5da19638c55e21e173707185"
+            },
+            "timed_out": false,
+            "wait_reaped": true
+          }
+        ],
+        "complete_objects": true,
+        "credential_source": "NONE",
+        "expected_commit": "39bdde53f0dfb53b5d6a787573412deaa0ef0a80",
+        "object_listing_sha256": "51f798a3ad939f455ba6a224d8163a5ada585cca5da19638c55e21e173707185",
+        "object_rows": 23474,
+        "ordered_parents": [
+          "0fd508bff44abfcbf1056b5bb717192c32768ece",
+          "f06af074163b33ac5364de6e07f87b6e91266240"
+        ],
+        "path": "/tmp/implementaudit-c5-hosted-inputs-jj2ctn3d/source",
+        "repository": "https://github.com/theislampill/IMPLEMENTAUDIT.md.git",
+        "source_commit": "39bdde53f0dfb53b5d6a787573412deaa0ef0a80",
+        "source_tree": "0aa988c712c2fe59303a69e74221e22e23400dc0"
+      },
+      "source_receiving": {
+        "outcome": "REFUSED",
+        "reason": "source input byte/entry bound exceeded"
+      }
+    }
+  },
+  {
+    "log_line": 569,
+    "timestamp": "2026-12-05T17:41:03.8678767Z",
+    "record": {
+      "case": "after-displacement",
+      "guard_exit": -9,
+      "observed_syscalls": [
+        {
+          "effect": "replace",
+          "guard_alive": true,
+          "path": "source"
+        }
+      ],
+      "recorded_protected_effects": [
+        [
+          "source",
+          "replace"
+        ],
+        [
+          "backup",
+          "replace"
+        ]
+      ],
+      "stage_fsync_calls": 0,
+      "status": "UNKNOWN"
+    }
+  },
+  {
+    "log_line": 571,
+    "timestamp": "2026-12-05T17:41:08.5062642Z",
+    "record": {
+      "case": "after-stage-create",
+      "guard_exit": -9,
+      "observed_syscalls": [
+        {
+          "effect": "replace",
+          "guard_alive": true,
+          "path": "source"
+        },
+        {
+          "effect": "create",
+          "guard_alive": true,
+          "path": "stage"
+        }
+      ],
+      "recorded_protected_effects": [
+        [
+          "source",
+          "replace"
+        ],
+        [
+          "backup",
+          "replace"
+        ],
+        [
+          "stage",
+          "create"
+        ]
+      ],
+      "stage_fsync_calls": 0,
+      "status": "UNKNOWN"
+    }
+  },
+  {
+    "log_line": 573,
+    "timestamp": "2026-12-05T17:41:12.9947034Z",
+    "record": {
+      "case": "after-stage-write",
+      "guard_exit": -9,
+      "observed_syscalls": [
+        {
+          "effect": "replace",
+          "guard_alive": true,
+          "path": "source"
+        },
+        {
+          "effect": "create",
+          "guard_alive": true,
+          "path": "stage"
+        },
+        {
+          "effect": "write",
+          "guard_alive": true,
+          "path": "stage"
+        }
+      ],
+      "recorded_protected_effects": [
+        [
+          "source",
+          "replace"
+        ],
+        [
+          "backup",
+          "replace"
+        ],
+        [
+          "stage",
+          "create"
+        ],
+        [
+          "stage",
+          "write"
+        ]
+      ],
+      "stage_fsync_calls": 0,
+      "status": "UNKNOWN"
+    }
+  },
+  {
+    "log_line": 582,
+    "timestamp": "2026-12-05T17:41:52.8465202Z",
+    "record": {
+      "stdout_status": "ROLLBACK_FAILED_WITH_RESIDUE",
+      "stdout_reason": "RESULT_PERSISTENCE_FAILURE",
+      "retained_result_status": "COMMITTED",
+      "retained_guard": "RELEASED",
+      "journal_exists": false,
+      "result_tmp_exists": false,
+      "observed_effect_count": 97,
+      "serialized_effect_count": 92,
+      "final_directory_fsync_confirmed": false,
+      "terminal_marker_emitted": false
+    }
+  },
+  {
+    "log_line": 786,
+    "timestamp": "2026-12-05T17:45:04.2695271Z",
+    "record": {
+      "cases": 47,
+      "child_launch_attempts": 0,
+      "failures": [],
+      "skipped": [],
+      "status": "PASS"
+    }
+  },
+  {
+    "log_line": 1158,
+    "timestamp": "2026-12-05T18:07:31.9415904Z",
+    "record": {
+      "executed": 23,
+      "scope": "CONSTRUCTED_SOURCE_CONTROLS_NO_NATIVE_CREDIT",
+      "source_sha256": {
+        "bounded_file_custody.py": "0b3d1f461be76f67e9eab96b102879074971530a1dcfb69410cd47522b05ebde",
+        "bounded_native_reader.py": "1f72979eb39138d999843c127893c8dbeba97cc8c5546b19c3725758011df5a6",
+        "bounded_source_owner.py": "230b65727cb27f51971ee42d37efd3ff5f7514d299208d1b74d2cd04494ce688",
+        "codex-recovery-native-reader.py": "a6cb50e4926b106400864755599c096ab0b7236e7d5368184dbde9117fb35d06",
+        "compaction-audit-pending.py": "729f7eb108b30647bf62e19d71be4cd10e41486af020a6dc69b8aa6295d8aee5",
+        "compaction-result-observation.py": "a68145e62a0a81dfb02fc48f72cefaf3740e499bf6b85bd70f5d30cc64a038c1",
+        "compaction-source-owner-codex-app.py": "5bb21eed89945a8da97857f980b1f85a06dc07df47b25475b9173f23e82ce8f8",
+        "host-session-binding.py": "f024cd50b4e5cdd3b93f16fe1d0489952a534a0a5f880c842c14afc897ac2bc7",
+        "route-transaction.py": "fb8ccdc8b3304d20ea0c6646b18646866bca056ae3d6e1abaa1017a894357182",
+        "skills/audit-state/SKILL.md": "14caf13c42a49b335197fb24a632a9fb3ebc51b26947f311cde4a7e5b6b05a8d",
+        "skills/implementaudit/SKILL.md": "f48feeb938a21516c7757915d59e313f49911acbbb587ce0b815fb14b5610bb7",
+        "skills/implementaudit/references/child-agents.md": "7becbb9b00b0e6a065bd0c94e75b3d195c4547d7d8569b721f185966de7fa103",
+        "skills/implementaudit/references/continuity.md": "e5cb92461b39b70cabc333aea6c157c44d939e6727ef49d440a33a3c880d14e1"
+      },
+      "success": true
+    }
+  },
+  {
+    "log_line": 1734,
+    "timestamp": "2026-12-05T18:15:07.8329400Z",
+    "record": {
+      "controls": 20,
+      "failed": 0,
+      "results": [
+        {
+          "case": "canonical-audit-state",
+          "exit": 0,
+          "expected": "RESOLVE",
+          "passed": true,
+          "stderr": ""
+        },
+        {
+          "case": "standalone-audit-state",
+          "exit": 0,
+          "expected": "RESOLVE",
+          "passed": true,
+          "stderr": ""
+        },
+        {
+          "case": "canonical-audit-assess",
+          "exit": 0,
+          "expected": "RESOLVE",
+          "passed": true,
+          "stderr": ""
+        },
+        {
+          "case": "standalone-audit-assess",
+          "exit": 0,
+          "expected": "RESOLVE",
+          "passed": true,
+          "stderr": ""
+        },
+        {
+          "case": "canonical-audit-implement",
+          "exit": 0,
+          "expected": "RESOLVE",
+          "passed": true,
+          "stderr": ""
+        },
+        {
+          "case": "standalone-audit-implement",
+          "exit": 0,
+          "expected": "RESOLVE",
+          "passed": true,
+          "stderr": ""
+        },
+        {
+          "case": "canonical-audit-andon",
+          "exit": 0,
+          "expected": "RESOLVE",
+          "passed": true,
+          "stderr": ""
+        },
+        {
+          "case": "standalone-audit-andon",
+          "exit": 0,
+          "expected": "RESOLVE",
+          "passed": true,
+          "stderr": ""
+        },
+        {
+          "case": "standalone-keeps-unrelated-user-siblings",
+          "exit": 0,
+          "expected": "RESOLVE",
+          "passed": true,
+          "stderr": ""
+        },
+        {
+          "case": "mixed-standalone-canonical-1",
+          "exit": 1,
+          "expected": "REFUSE",
+          "passed": true,
+          "stderr": "resolve-internal-skill: ambiguous canonical/standalone child populations"
+        },
+        {
+          "case": "mixed-standalone-canonical-4",
+          "exit": 1,
+          "expected": "REFUSE",
+          "passed": true,
+          "stderr": "resolve-internal-skill: ambiguous canonical/standalone child populations"
+        },
+        {
+          "case": "linked-atomic-member-audit-state",
+          "exit": 1,
+          "expected": "REFUSE",
+          "passed": true,
+          "stderr": "resolve-internal-skill: canonical child directory must not be a symlink: audit-state"
+        },
+        {
+          "case": "linked-atomic-member-audit-assess",
+          "exit": 1,
+          "expected": "REFUSE",
+          "passed": true,
+          "stderr": "resolve-internal-skill: canonical child directory must not be a symlink: audit-assess"
+        },
+        {
+          "case": "linked-governor-directory",
+          "exit": 1,
+          "expected": "REFUSE",
+          "passed": true,
+          "stderr": "resolve-internal-skill: governor and its directory must not be symlinks"
+        },
+        {
+          "case": "linked-skills-directory",
+          "exit": 1,
+          "expected": "REFUSE",
+          "passed": true,
+          "stderr": "resolve-internal-skill: package skills directory must not be a symlink"
+        },
+        {
+          "case": "extra-linked-child-canonical",
+          "exit": 1,
+          "expected": "REFUSE",
+          "passed": true,
+          "stderr": "resolve-internal-skill: canonical child entry must not be a symlink: audit-extra"
+        },
+        {
+          "case": "extra-linked-child-canonical-dangling",
+          "exit": 1,
+          "expected": "REFUSE",
+          "passed": true,
+          "stderr": "resolve-internal-skill: canonical child entry must not be a symlink: audit-extra"
+        },
+        {
+          "case": "extra-linked-child-standalone",
+          "exit": 1,
+          "expected": "REFUSE",
+          "passed": true,
+          "stderr": "resolve-internal-skill: standalone child entry must not be a symlink: audit-extra.md"
+        },
+        {
+          "case": "extra-linked-child-standalone-dangling",
+          "exit": 1,
+          "expected": "REFUSE",
+          "passed": true,
+          "stderr": "resolve-internal-skill: standalone child entry must not be a symlink: audit-extra.md"
+        },
+        {
+          "case": "dangling-standalone-alternate",
+          "exit": 1,
+          "expected": "REFUSE",
+          "passed": true,
+          "stderr": "resolve-internal-skill: standalone child population is not exact: expected=['audit-state', 'audit-assess', 'audit-implement', 'audit-andon'] observed=[]"
+        }
+      ],
+      "scope": "PORTABLE_RESOLVER_SELECTION_ONLY"
+    }
+  },
+  {
+    "log_line": 1737,
+    "timestamp": "2026-12-05T18:15:08.1072926Z",
+    "record": {
+      "controls": 16,
+      "result": "PASS",
+      "scope": "SOURCE_VALUE_FUNCTIONS_ONLY_NO_NATIVE_ADMISSION",
+      "source_sha256": "729f7eb108b30647bf62e19d71be4cd10e41486af020a6dc69b8aa6295d8aee5"
+    }
+  },
+  {
+    "log_line": 1796,
+    "timestamp": "2026-12-05T18:15:16.0490238Z",
+    "record": {
+      "actual_child_result_consumer": "UNQUALIFIED",
+      "authentic_physical_boundary": "UNPROVED",
+      "authority": "NONE",
+      "canonical_currentness": false,
+      "control_names": [
+        "constructed-attribution-remains-host-unproved",
+        "empty-status-three-reads-zero-observations-zero-writes",
+        "unresolved-currentness-or-absent-epoch-retains-durable-obligation",
+        "repeated-resume-versions-one-unresolved-identity",
+        "pending-status-four-reads-zero-observations-zero-writes",
+        "crash-before-replace-retains-original-and-releases-writer-lock",
+        "crash-after-replace-reloads-coherent-unconsumed-successor",
+        "source-registration-requires-unmodified-selected-native-profile",
+        "native-profile-absence-refuses-reservation",
+        "unreserved-return-refuses-without-state-change",
+        "unreserved-JOIN-refuses-without-state-change",
+        "foreign-owner-cannot-modify-pending",
+        "unknown-child-cannot-observe-pending",
+        "status-rejects-observation-payload",
+        "malformed-resume-retains-pending",
+        "nonobject-request-retains-pending",
+        "duplicate-request-key-retains-pending",
+        "path-custody-regular-pending-reloads-read-only",
+        "path-custody-genuine-absence-remains-read-only",
+        "path-custody-dangling-file-refuses-status",
+        "path-custody-dangling-file-refuses-resume",
+        "path-custody-dangling-ancestor-refuses-status",
+        "path-custody-dangling-ancestor-refuses-resume",
+        "path-custody-fifo-refuses-status",
+        "path-custody-original-pending-restored-exactly",
+        "stored-json-unique-keys-remain-held-and-nonobserving",
+        "stored-json-duplicate-observations-refuses-status",
+        "stored-json-duplicate-observations-refuses-resume",
+        "stored-json-duplicate-consumed-version-refuses-status",
+        "stored-json-duplicate-consumed-version-refuses-resume",
+        "stored-json-utf16-refuses-status",
+        "stored-json-utf8-bom-refuses-status",
+        "stored-json-preopen-nonregular-replacement-refuses",
+        "stored-counter-genuine-integers-held-four-reads-zero-observations-zero-writes",
+        "stored-counter-absence-three-reads-zero-observations-zero-writes",
+        "stored-counter-value-only-two-1",
+        "stored-counter-value-only-two-2",
+        "stored-counter-genuine-resume-preserves-integer-successor",
+        "stored-counter-version-nan-refuses-status",
+        "stored-counter-version-nan-refuses-resume",
+        "stored-counter-version-boolean-refuses-status",
+        "stored-counter-version-boolean-refuses-resume",
+        "stored-counter-version-float-refuses-status",
+        "stored-counter-version-float-refuses-resume",
+        "stored-counter-version-zero-refuses-status",
+        "stored-counter-version-zero-refuses-resume",
+        "stored-counter-version-negative-refuses-status",
+        "stored-counter-version-negative-refuses-resume",
+        "stored-counter-consumed-nan-refuses-status",
+        "stored-counter-consumed-nan-refuses-resume",
+        "stored-counter-consumed-boolean-refuses-status",
+        "stored-counter-consumed-boolean-refuses-resume",
+        "stored-counter-consumed-float-refuses-status",
+        "stored-counter-consumed-float-refuses-resume",
+        "stored-counter-consumed-negative-refuses-status",
+        "stored-counter-consumed-negative-refuses-resume",
+        "stored-counter-consumed-future-refuses-status",
+        "stored-counter-consumed-future-refuses-resume"
+      ],
+      "controls": 58,
+      "effect_authority": false,
+      "epoch_authority": false,
+      "evidence_dir": "/tmp/cognition-pending-durability-2955xbya",
+      "host_activation_proven": false,
+      "independent_children": "UNCHANGED",
+      "limitations": [
+        "Constructed H0 attribution only; host_activation_proven=false.",
+        "Unresolved explicit resume deliveries are not physical occurrence proof.",
+        "Private native selection remains absent; no reservation or accepted native JOIN is proved.",
+        "Only process interruption/reload is tested, not power loss or directory-fsync durability."
+      ],
+      "materialization": {
+        "frozen_commit": "39bdde53f0dfb53b5d6a787573412deaa0ef0a80",
+        "native_admission": "NOT_ESTABLISHED",
+        "scope": "SOURCE_ONLY_PRE_SELECTION_REFUSAL",
+        "selected_file_count": 22
+      },
+      "native_JOIN_consumption": "UNPROVED",
+      "native_activation": "UNPROVED",
+      "native_lifecycle": "NOT_CLAIMED",
+      "native_producer_runtime_equivalence": "UNVERIFIED",
+      "process_count": 88,
+      "recovery_authority": false,
+      "reservation_refusal_profile": {
+        "expected_reason": "NONPROTECTED_PROJECTION_PROFILE_REQUIRED",
+        "nonfinite_counter_refusal": "PENDING_STATE_JSON_CONSTANT",
+        "qualified_checkpoint": "source-sha256:5bb21eed89945a8da97857f980b1f85a06dc07df47b25475b9173f23e82ce8f8",
+        "stored_json_refusal": "PENDING_STATE_JSON"
+      },
+      "result": "PASS",
+      "same_failed_scope_retry": "CONDITIONAL_UNQUALIFIED",
+      "scope": "PORTABLE_ACTUAL_OWNER_CLI_PROCESS_CRASH_ONLY",
+      "source_file_count": 4,
+      "source_sha256": {
+        "source-peers/native-runtime/skills/implementaudit/scripts/compaction-audit-pending.py": "729f7eb108b30647bf62e19d71be4cd10e41486af020a6dc69b8aa6295d8aee5",
+        "source-peers/native-runtime/skills/implementaudit/scripts/compaction-result-observation.py": "a68145e62a0a81dfb02fc48f72cefaf3740e499bf6b85bd70f5d30cc64a038c1",
+        "source-peers/native-runtime/skills/implementaudit/scripts/compaction-source-owner-codex-app.py": "5bb21eed89945a8da97857f980b1f85a06dc07df47b25475b9173f23e82ce8f8",
+        "source-peers/native-runtime/skills/implementaudit/scripts/host-session-binding.py": "f024cd50b4e5cdd3b93f16fe1d0489952a534a0a5f880c842c14afc897ac2bc7"
+      },
+      "source_unchanged": true
+    }
+  },
+  {
+    "log_line": 1856,
+    "timestamp": "2026-12-05T18:15:24.3806460Z",
+    "record": {
+      "authority": "NONE",
+      "controls": [
+        "constructed-attribution-host-activation-false",
+        "absent-status-original-three-file-read-guard",
+        "finite-status-original-four-file-read-guard",
+        "top-counter-empty-zero-status",
+        "top-counter-empty-negative-refuses-status",
+        "top-counter-revision-integer-0-held",
+        "top-counter-revision-integer-1-held",
+        "top-counter-revision-negative-refuses-status",
+        "top-counter-revision-negative-refuses-resume",
+        "top-counter-revision-boolean-refuses-status",
+        "top-counter-revision-boolean-refuses-resume",
+        "top-counter-revision-fraction-refuses-status",
+        "top-counter-revision-fraction-refuses-resume",
+        "top-counter-revision-string-refuses-status",
+        "top-counter-revision-string-refuses-resume",
+        "top-counter-revision-null-refuses-status",
+        "top-counter-revision-null-refuses-resume",
+        "top-counter-revision-nan-refuses-status",
+        "top-counter-revision-nan-refuses-resume",
+        "top-counter-revision-overflow-refuses-status",
+        "top-counter-revision-overflow-refuses-resume",
+        "top-counter-signals-integer-0-held",
+        "top-counter-signals-integer-1-held",
+        "top-counter-signals-negative-refuses-status",
+        "top-counter-signals-negative-refuses-resume",
+        "top-counter-signals-boolean-refuses-status",
+        "top-counter-signals-boolean-refuses-resume",
+        "top-counter-signals-fraction-refuses-status",
+        "top-counter-signals-fraction-refuses-resume",
+        "top-counter-signals-string-refuses-status",
+        "top-counter-signals-string-refuses-resume",
+        "top-counter-signals-null-refuses-status",
+        "top-counter-signals-null-refuses-resume",
+        "top-counter-signals-nan-refuses-status",
+        "top-counter-signals-nan-refuses-resume",
+        "top-counter-signals-overflow-refuses-status",
+        "top-counter-signals-overflow-refuses-resume",
+        "top-counter-unresolved_signal_version-integer-0-held",
+        "top-counter-unresolved_signal_version-integer-1-held",
+        "top-counter-unresolved_signal_version-negative-refuses-status",
+        "top-counter-unresolved_signal_version-negative-refuses-resume",
+        "top-counter-unresolved_signal_version-boolean-refuses-status",
+        "top-counter-unresolved_signal_version-boolean-refuses-resume",
+        "top-counter-unresolved_signal_version-fraction-refuses-status",
+        "top-counter-unresolved_signal_version-fraction-refuses-resume",
+        "top-counter-unresolved_signal_version-string-refuses-status",
+        "top-counter-unresolved_signal_version-string-refuses-resume",
+        "top-counter-unresolved_signal_version-null-refuses-status",
+        "top-counter-unresolved_signal_version-null-refuses-resume",
+        "top-counter-unresolved_signal_version-nan-refuses-status",
+        "top-counter-unresolved_signal_version-nan-refuses-resume",
+        "top-counter-unresolved_signal_version-overflow-refuses-status",
+        "top-counter-unresolved_signal_version-overflow-refuses-resume",
+        "top-counter-original-unresolved-state-retained"
+      ],
+      "evidence_dir": "/tmp/pending-loader-0xddoh0q",
+      "failures": [],
+      "host_activation_proven": false,
+      "include_existing_counter_controls": false,
+      "native_JOIN_consumption": "UNPROVED",
+      "native_lifecycle": "NOT_CLAIMED",
+      "process_count": 56,
+      "result": "PASS",
+      "schema": "constructed.pending-stored-loader-qualification.v1",
+      "selection": "top-level-counter-controls-only",
+      "source_sha256": {
+        "source-peers/native-runtime/skills/implementaudit/scripts/compaction-audit-pending.py": "729f7eb108b30647bf62e19d71be4cd10e41486af020a6dc69b8aa6295d8aee5",
+        "source-peers/native-runtime/skills/implementaudit/scripts/compaction-result-observation.py": "a68145e62a0a81dfb02fc48f72cefaf3740e499bf6b85bd70f5d30cc64a038c1",
+        "source-peers/native-runtime/skills/implementaudit/scripts/compaction-source-owner-codex-app.py": "5bb21eed89945a8da97857f980b1f85a06dc07df47b25475b9173f23e82ce8f8",
+        "source-peers/native-runtime/skills/implementaudit/scripts/host-session-binding.py": "f024cd50b4e5cdd3b93f16fe1d0489952a534a0a5f880c842c14afc897ac2bc7"
+      },
+      "source_unchanged": true
+    }
+  },
+  {
+    "log_line": 1882,
+    "timestamp": "2026-12-05T18:15:26.0435350Z",
+    "record": {
+      "controls": 23,
+      "native_JOIN_consumption": "UNPROVED",
+      "native_activation": "UNPROVED",
+      "result": "PASS",
+      "scope": "PORTABLE_COMPOSITION_ONLY"
+    }
+  },
+  {
+    "log_line": 1883,
+    "timestamp": "2026-12-05T18:15:26.6411195Z",
+    "record": {
+      "controls": [
+        {
+          "case": "stable",
+          "exit": 0
+        },
+        {
+          "case": "stable-default",
+          "exit": 0
+        },
+        {
+          "case": "bound-exact",
+          "exit": 0
+        },
+        {
+          "case": "over-bound",
+          "exit": 2
+        },
+        {
+          "case": "fifo-after-lstat",
+          "exit": 2
+        }
+      ],
+      "native_authority": false,
+      "scope": "ACTUAL_DELIVERY_CAPTURE_ONLY"
+    }
+  },
+  {
+    "log_line": 1930,
+    "timestamp": "2026-12-05T18:15:46.7530188Z",
+    "record": {
+      "case": "valid-member",
+      "exit": 0,
+      "expected": true,
+      "stderr": "",
+      "stdout": "check-installed-payload-self-contained: ok\n"
+    }
+  },
+  {
+    "log_line": 1931,
+    "timestamp": "2026-12-05T18:15:46.7531338Z",
+    "record": {
+      "case": "compact-valid-member",
+      "exit": 0,
+      "expected": true,
+      "stderr": "",
+      "stdout": "check-installed-payload-self-contained: ok\n"
+    }
+  },
+  {
+    "log_line": 1932,
+    "timestamp": "2026-12-05T18:15:46.7532510Z",
+    "record": {
+      "case": "escaped-path-key",
+      "exit": 0,
+      "expected": true,
+      "stderr": "",
+      "stdout": "check-installed-payload-self-contained: ok\n"
+    }
+  },
+  {
+    "log_line": 1933,
+    "timestamp": "2026-12-05T18:15:46.7533331Z",
+    "record": {
+      "case": "source-repo-labelled-other-field",
+      "exit": 0,
+      "expected": true,
+      "stderr": "",
+      "stdout": "check-installed-payload-self-contained: ok\n"
+    }
+  },
+  {
+    "log_line": 1934,
+    "timestamp": "2026-12-05T18:15:46.7535028Z",
+    "record": {
+      "case": "malformed-json",
+      "exit": 1,
+      "expected": false,
+      "stderr": "/tmp/tmp.uFXqQUTAKo/inventory-malformed-json/skills/implementaudit/IMPLEMENTAUDIT_INVENTORY.json: invalid packaged inventory: Expecting ',' delimiter: line 59 column 1 (char 1470)\n/tmp/tmp.uFXqQUTAKo/inventory-malformed-json/skills/implementaudit/IMPLEMENTAUDIT_INVENTORY.json:38: repo-only path reference without 'source repo' label: \"path\": \"scripts/check-fixture.sh\",\n",
+      "stdout": ""
+    }
+  },
+  {
+    "log_line": 1935,
+    "timestamp": "2026-12-05T18:15:46.7537589Z",
+    "record": {
+      "case": "duplicate-json-key",
+      "exit": 1,
+      "expected": false,
+      "stderr": "/tmp/tmp.uFXqQUTAKo/inventory-duplicate-json-key/skills/implementaudit/IMPLEMENTAUDIT_INVENTORY.json: invalid packaged inventory: duplicate JSON key\n/tmp/tmp.uFXqQUTAKo/inventory-duplicate-json-key/skills/implementaudit/IMPLEMENTAUDIT_INVENTORY.json:38: repo-only path reference without 'source repo' label: \"path\": \"scripts/check-fixture.sh\",\n",
+      "stdout": ""
+    }
+  },
+  {
+    "log_line": 1936,
+    "timestamp": "2026-12-05T18:15:46.7539947Z",
+    "record": {
+      "case": "non-json-number",
+      "exit": 1,
+      "expected": false,
+      "stderr": "/tmp/tmp.uFXqQUTAKo/inventory-non-json-number/skills/implementaudit/IMPLEMENTAUDIT_INVENTORY.json: invalid packaged inventory: non-JSON numeric constant\n/tmp/tmp.uFXqQUTAKo/inventory-non-json-number/skills/implementaudit/IMPLEMENTAUDIT_INVENTORY.json:38: repo-only path reference without 'source repo' label: \"path\": \"scripts/check-fixture.sh\",\n",
+      "stdout": ""
+    }
+  },
+  {
+    "log_line": 1937,
+    "timestamp": "2026-12-05T18:15:46.7543093Z",
+    "record": {
+      "case": "duplicate-member",
+      "exit": 1,
+      "expected": false,
+      "stderr": "/tmp/tmp.uFXqQUTAKo/inventory-duplicate-member/skills/implementaudit/IMPLEMENTAUDIT_INVENTORY.json: invalid packaged inventory: duplicate or self-referential inventory member\n/tmp/tmp.uFXqQUTAKo/inventory-duplicate-member/skills/implementaudit/IMPLEMENTAUDIT_INVENTORY.json:38: repo-only path reference without 'source repo' label: \"path\": \"scripts/check-fixture.sh\",\n/tmp/tmp.uFXqQUTAKo/inventory-duplicate-member/skills/implementaudit/IMPLEMENTAUDIT_INVENTORY.json:43: repo-only path reference without 'source repo' label: \"path\": \"scripts/check-fixture.sh\",\n",
+      "stdout": ""
+    }
+  },
+  {
+    "log_line": 1938,
+    "timestamp": "2026-12-05T18:15:46.7546196Z",
+    "record": {
+      "case": "wrong-schema",
+      "exit": 1,
+      "expected": false,
+      "stderr": "/tmp/tmp.uFXqQUTAKo/inventory-wrong-schema/skills/implementaudit/IMPLEMENTAUDIT_INVENTORY.json: invalid packaged inventory: foreign inventory identity\n/tmp/tmp.uFXqQUTAKo/inventory-wrong-schema/skills/implementaudit/IMPLEMENTAUDIT_INVENTORY.json:38: repo-only path reference without 'source repo' label: \"path\": \"scripts/check-fixture.sh\",\n",
+      "stdout": ""
+    }
+  },
+  {
+    "log_line": 1939,
+    "timestamp": "2026-12-05T18:15:46.7548514Z",
+    "record": {
+      "case": "wrong-role",
+      "exit": 1,
+      "expected": false,
+      "stderr": "/tmp/tmp.uFXqQUTAKo/inventory-wrong-role/skills/implementaudit/IMPLEMENTAUDIT_INVENTORY.json: invalid packaged inventory: foreign inventory identity\n/tmp/tmp.uFXqQUTAKo/inventory-wrong-role/skills/implementaudit/IMPLEMENTAUDIT_INVENTORY.json:38: repo-only path reference without 'source repo' label: \"path\": \"scripts/check-fixture.sh\",\n",
+      "stdout": ""
+    }
+  },
+  {
+    "log_line": 1940,
+    "timestamp": "2026-12-05T18:15:46.7550850Z",
+    "record": {
+      "case": "wrong-package",
+      "exit": 1,
+      "expected": false,
+      "stderr": "/tmp/tmp.uFXqQUTAKo/inventory-wrong-package/skills/implementaudit/IMPLEMENTAUDIT_INVENTORY.json: invalid packaged inventory: foreign inventory identity\n/tmp/tmp.uFXqQUTAKo/inventory-wrong-package/skills/implementaudit/IMPLEMENTAUDIT_INVENTORY.json:38: repo-only path reference without 'source repo' label: \"path\": \"scripts/check-fixture.sh\",\n",
+      "stdout": ""
+    }
+  },
+  {
+    "log_line": 1941,
+    "timestamp": "2026-12-05T18:15:46.7553669Z",
+    "record": {
+      "case": "foreign-embedded-package",
+      "exit": 1,
+      "expected": false,
+      "stderr": "/tmp/tmp.uFXqQUTAKo/inventory-foreign-embedded-package/skills/implementaudit/IMPLEMENTAUDIT_INVENTORY.json: invalid packaged inventory: inventory and embedded package identity disagree\n/tmp/tmp.uFXqQUTAKo/inventory-foreign-embedded-package/skills/implementaudit/IMPLEMENTAUDIT_INVENTORY.json:38: repo-only path reference without 'source repo' label: \"path\": \"scripts/check-fixture.sh\",\n",
+      "stdout": ""
+    }
+  },
+  {
+    "log_line": 1942,
+    "timestamp": "2026-12-05T18:15:46.7556257Z",
+    "record": {
+      "case": "missing-embedded-package",
+      "exit": 1,
+      "expected": false,
+      "stderr": "/tmp/tmp.uFXqQUTAKo/inventory-missing-embedded-package/skills/implementaudit/IMPLEMENTAUDIT_INVENTORY.json: invalid packaged inventory: embedded package identity is missing\n/tmp/tmp.uFXqQUTAKo/inventory-missing-embedded-package/skills/implementaudit/IMPLEMENTAUDIT_INVENTORY.json:33: repo-only path reference without 'source repo' label: \"path\": \"scripts/check-fixture.sh\",\n",
+      "stdout": ""
+    }
+  },
+  {
+    "log_line": 1943,
+    "timestamp": "2026-12-05T18:15:46.7558673Z",
+    "record": {
+      "case": "wrong-source",
+      "exit": 1,
+      "expected": false,
+      "stderr": "/tmp/tmp.uFXqQUTAKo/inventory-wrong-source/skills/implementaudit/IMPLEMENTAUDIT_INVENTORY.json: invalid packaged inventory: invalid inventory source binding\n/tmp/tmp.uFXqQUTAKo/inventory-wrong-source/skills/implementaudit/IMPLEMENTAUDIT_INVENTORY.json:38: repo-only path reference without 'source repo' label: \"path\": \"scripts/check-fixture.sh\",\n",
+      "stdout": ""
+    }
+  },
+  {
+    "log_line": 1944,
+    "timestamp": "2026-12-05T18:15:46.7560545Z",
+    "record": {
+      "case": "wrong-owner",
+      "exit": 1,
+      "expected": false,
+      "stderr": "/tmp/tmp.uFXqQUTAKo/inventory-wrong-owner/skills/implementaudit/OTHER_INVENTORY.json:38: repo-only path reference without 'source repo' label: \"path\": \"scripts/check-fixture.sh\",\n",
+      "stdout": ""
+    }
+  },
+  {
+    "log_line": 1945,
+    "timestamp": "2026-12-05T18:15:46.7562199Z",
+    "record": {
+      "case": "other-field-repeat",
+      "exit": 1,
+      "expected": false,
+      "stderr": "/tmp/tmp.uFXqQUTAKo/inventory-other-field-repeat/skills/implementaudit/IMPLEMENTAUDIT_INVENTORY.json:42: repo-only path reference without 'source repo' label: \"note\": \"scripts/check-fixture.sh\",\n",
+      "stdout": ""
+    }
+  },
+  {
+    "log_line": 1946,
+    "timestamp": "2026-12-05T18:15:46.7564005Z",
+    "record": {
+      "case": "same-line-other-field",
+      "exit": 1,
+      "expected": false,
+      "stderr": "/tmp/tmp.uFXqQUTAKo/inventory-same-line-other-field/skills/implementaudit/IMPLEMENTAUDIT_INVENTORY.json:1: repo-only path reference without 'source repo' label: {\"artifact_role\":\"standalone_compatibility\",\"internal_skills\":[{\"directly_invocable\":false,\"maintainer_only\":false,\"name\n",
+      "stdout": ""
+    }
+  },
+  {
+    "log_line": 1947,
+    "timestamp": "2026-12-05T18:15:46.7565890Z",
+    "record": {
+      "case": "other-path-field",
+      "exit": 1,
+      "expected": false,
+      "stderr": "/tmp/tmp.uFXqQUTAKo/inventory-other-path-field/skills/implementaudit/IMPLEMENTAUDIT_INVENTORY.json:4: repo-only path reference without 'source repo' label: \"path\": \"scripts/check-fixture.sh\"\n",
+      "stdout": ""
+    }
+  },
+  {
+    "log_line": 1948,
+    "timestamp": "2026-12-05T18:15:46.7567434Z",
+    "record": {
+      "case": "other-key",
+      "exit": 1,
+      "expected": false,
+      "stderr": "/tmp/tmp.uFXqQUTAKo/inventory-other-key/skills/implementaudit/IMPLEMENTAUDIT_INVENTORY.json:54: repo-only path reference without 'source repo' label: \"scripts/check-fixture.sh\": \"ordinary value\",\n",
+      "stdout": ""
+    }
+  },
+  {
+    "log_line": 1949,
+    "timestamp": "2026-12-05T18:15:46.7569002Z",
+    "record": {
+      "case": "ordinary-payload-reference",
+      "exit": 1,
+      "expected": false,
+      "stderr": "/tmp/tmp.uFXqQUTAKo/inventory-ordinary-payload-reference/skills/implementaudit/SKILL.md:1: repo-only path reference without 'source repo' label: Use scripts/check-fixture.sh during installed use.\n",
+      "stdout": ""
+    }
+  },
+  {
+    "log_line": 1950,
+    "timestamp": "2026-12-05T18:15:46.7571036Z",
+    "record": {
+      "case": "absolute",
+      "exit": 1,
+      "expected": false,
+      "stderr": "/tmp/tmp.uFXqQUTAKo/inventory-absolute/skills/implementaudit/IMPLEMENTAUDIT_INVENTORY.json: invalid packaged inventory: unsafe member path\n/tmp/tmp.uFXqQUTAKo/inventory-absolute/skills/implementaudit/IMPLEMENTAUDIT_INVENTORY.json:38: repo-only path reference without 'source repo' label: \"path\": \"/scripts/check-fixture.sh\",\n",
+      "stdout": ""
+    }
+  },
+  {
+    "log_line": 1951,
+    "timestamp": "2026-12-05T18:15:47.3469374Z",
+    "record": {
+      "case": "traversal",
+      "exit": 1,
+      "expected": false,
+      "stderr": "/tmp/tmp.uFXqQUTAKo/inventory-traversal/skills/implementaudit/IMPLEMENTAUDIT_INVENTORY.json: invalid packaged inventory: unsafe member path\n",
+      "stdout": ""
+    }
+  },
+  {
+    "log_line": 1952,
+    "timestamp": "2026-12-05T18:15:47.3471854Z",
+    "record": {
+      "case": "backslash",
+      "exit": 1,
+      "expected": false,
+      "stderr": "/tmp/tmp.uFXqQUTAKo/inventory-backslash/skills/implementaudit/IMPLEMENTAUDIT_INVENTORY.json: invalid packaged inventory: unsafe member path\n",
+      "stdout": ""
+    }
+  },
+  {
+    "log_line": 1953,
+    "timestamp": "2026-12-05T18:15:47.3474097Z",
+    "record": {
+      "case": "mixed",
+      "exit": 1,
+      "expected": false,
+      "stderr": "/tmp/tmp.uFXqQUTAKo/inventory-mixed/skills/implementaudit/IMPLEMENTAUDIT_INVENTORY.json: invalid packaged inventory: unsafe member path\n",
+      "stdout": ""
+    }
+  },
+  {
+    "log_line": 1954,
+    "timestamp": "2026-12-05T18:15:47.3475955Z",
+    "record": {
+      "case": "dot-alias",
+      "exit": 1,
+      "expected": false,
+      "stderr": "/tmp/tmp.uFXqQUTAKo/inventory-dot-alias/skills/implementaudit/IMPLEMENTAUDIT_INVENTORY.json: invalid packaged inventory: unsafe member path\n",
+      "stdout": ""
+    }
+  },
+  {
+    "log_line": 1955,
+    "timestamp": "2026-12-05T18:15:47.3477430Z",
+    "record": {
+      "case": "double-slash",
+      "exit": 1,
+      "expected": false,
+      "stderr": "/tmp/tmp.uFXqQUTAKo/inventory-double-slash/skills/implementaudit/IMPLEMENTAUDIT_INVENTORY.json: invalid packaged inventory: unsafe member path\n",
+      "stdout": ""
+    }
+  },
+  {
+    "log_line": 1956,
+    "timestamp": "2026-12-05T18:15:47.3479319Z",
+    "record": {
+      "case": "surrounding-space",
+      "exit": 1,
+      "expected": false,
+      "stderr": "/tmp/tmp.uFXqQUTAKo/inventory-surrounding-space/skills/implementaudit/IMPLEMENTAUDIT_INVENTORY.json: invalid packaged inventory: unsafe member path\n/tmp/tmp.uFXqQUTAKo/inventory-surrounding-space/skills/implementaudit/IMPLEMENTAUDIT_INVENTORY.json:38: repo-only path reference without 'source repo' label: \"path\": \" scripts/check-fixture.sh\",\n",
+      "stdout": ""
+    }
+  },
+  {
+    "log_line": 1957,
+    "timestamp": "2026-12-05T18:15:47.3481976Z",
+    "record": {
+      "case": "control-character",
+      "exit": 1,
+      "expected": false,
+      "stderr": "/tmp/tmp.uFXqQUTAKo/inventory-control-character/skills/implementaudit/IMPLEMENTAUDIT_INVENTORY.json: invalid packaged inventory: unsafe member path\n/tmp/tmp.uFXqQUTAKo/inventory-control-character/skills/implementaudit/IMPLEMENTAUDIT_INVENTORY.json:38: repo-only path reference without 'source repo' label: \"path\": \"scripts/check-fixture\\n.sh\",\n",
+      "stdout": ""
+    }
+  },
+  {
+    "log_line": 1958,
+    "timestamp": "2026-12-05T18:15:47.3484745Z",
+    "record": {
+      "case": "foreign-source-layout",
+      "exit": 1,
+      "expected": false,
+      "stderr": "/tmp/tmp.uFXqQUTAKo/inventory-foreign-source-layout/skills/implementaudit/IMPLEMENTAUDIT_INVENTORY.json: invalid packaged inventory: foreign standalone member path\n/tmp/tmp.uFXqQUTAKo/inventory-foreign-source-layout/skills/implementaudit/IMPLEMENTAUDIT_INVENTORY.json:38: repo-only path reference without 'source repo' label: \"path\": \"skills/implementaudit/scripts/check-fixture.sh\",\n",
+      "stdout": ""
+    }
+  },
+  {
+    "log_line": 1959,
+    "timestamp": "2026-12-05T18:15:47.3487272Z",
+    "record": {
+      "case": "foreign-tests-layout",
+      "exit": 1,
+      "expected": false,
+      "stderr": "/tmp/tmp.uFXqQUTAKo/inventory-foreign-tests-layout/skills/implementaudit/IMPLEMENTAUDIT_INVENTORY.json: invalid packaged inventory: foreign standalone member path\n/tmp/tmp.uFXqQUTAKo/inventory-foreign-tests-layout/skills/implementaudit/IMPLEMENTAUDIT_INVENTORY.json:38: repo-only path reference without 'source repo' label: \"path\": \"tests/check-fixture.sh\",\n",
+      "stdout": ""
+    }
+  },
+  {
+    "log_line": 1960,
+    "timestamp": "2026-12-05T18:15:47.3489643Z",
+    "record": {
+      "case": "wrong-size",
+      "exit": 1,
+      "expected": false,
+      "stderr": "/tmp/tmp.uFXqQUTAKo/inventory-wrong-size/skills/implementaudit/IMPLEMENTAUDIT_INVENTORY.json: invalid packaged inventory: inventory member identity mismatch\n/tmp/tmp.uFXqQUTAKo/inventory-wrong-size/skills/implementaudit/IMPLEMENTAUDIT_INVENTORY.json:38: repo-only path reference without 'source repo' label: \"path\": \"scripts/check-fixture.sh\",\n",
+      "stdout": ""
+    }
+  },
+  {
+    "log_line": 1961,
+    "timestamp": "2026-12-05T18:15:47.3492221Z",
+    "record": {
+      "case": "bool-size",
+      "exit": 1,
+      "expected": false,
+      "stderr": "/tmp/tmp.uFXqQUTAKo/inventory-bool-size/skills/implementaudit/IMPLEMENTAUDIT_INVENTORY.json: invalid packaged inventory: invalid inventory member shape\n/tmp/tmp.uFXqQUTAKo/inventory-bool-size/skills/implementaudit/IMPLEMENTAUDIT_INVENTORY.json:38: repo-only path reference without 'source repo' label: \"path\": \"scripts/check-fixture.sh\",\n",
+      "stdout": ""
+    }
+  },
+  {
+    "log_line": 1962,
+    "timestamp": "2026-12-05T18:15:47.3494549Z",
+    "record": {
+      "case": "wrong-hash",
+      "exit": 1,
+      "expected": false,
+      "stderr": "/tmp/tmp.uFXqQUTAKo/inventory-wrong-hash/skills/implementaudit/IMPLEMENTAUDIT_INVENTORY.json: invalid packaged inventory: inventory member identity mismatch\n/tmp/tmp.uFXqQUTAKo/inventory-wrong-hash/skills/implementaudit/IMPLEMENTAUDIT_INVENTORY.json:38: repo-only path reference without 'source repo' label: \"path\": \"scripts/check-fixture.sh\",\n",
+      "stdout": ""
+    }
+  },
+  {
+    "log_line": 1963,
+    "timestamp": "2026-12-05T18:15:47.3496836Z",
+    "record": {
+      "case": "invalid-hash",
+      "exit": 1,
+      "expected": false,
+      "stderr": "/tmp/tmp.uFXqQUTAKo/inventory-invalid-hash/skills/implementaudit/IMPLEMENTAUDIT_INVENTORY.json: invalid packaged inventory: invalid inventory member shape\n/tmp/tmp.uFXqQUTAKo/inventory-invalid-hash/skills/implementaudit/IMPLEMENTAUDIT_INVENTORY.json:38: repo-only path reference without 'source repo' label: \"path\": \"scripts/check-fixture.sh\",\n",
+      "stdout": ""
+    }
+  },
+  {
+    "log_line": 1964,
+    "timestamp": "2026-12-05T18:15:47.3499166Z",
+    "record": {
+      "case": "extra-member-field",
+      "exit": 1,
+      "expected": false,
+      "stderr": "/tmp/tmp.uFXqQUTAKo/inventory-extra-member-field/skills/implementaudit/IMPLEMENTAUDIT_INVENTORY.json: invalid packaged inventory: invalid inventory member shape\n/tmp/tmp.uFXqQUTAKo/inventory-extra-member-field/skills/implementaudit/IMPLEMENTAUDIT_INVENTORY.json:39: repo-only path reference without 'source repo' label: \"path\": \"scripts/check-fixture.sh\",\n",
+      "stdout": ""
+    }
+  },
+  {
+    "log_line": 1965,
+    "timestamp": "2026-12-05T18:15:47.3502002Z",
+    "record": {
+      "case": "missing-member",
+      "exit": 1,
+      "expected": false,
+      "stderr": "/tmp/tmp.uFXqQUTAKo/inventory-missing-member/skills/implementaudit/IMPLEMENTAUDIT_INVENTORY.json: invalid packaged inventory: [Errno 2] No such file or directory: '/tmp/tmp.uFXqQUTAKo/inventory-missing-member/skills/implementaudit/scripts/check-fixture.sh'\n/tmp/tmp.uFXqQUTAKo/inventory-missing-member/skills/implementaudit/IMPLEMENTAUDIT_INVENTORY.json:38: repo-only path reference without 'source repo' label: \"path\": \"scripts/check-fixture.sh\",\n",
+      "stdout": ""
+    }
+  },
+  {
+    "log_line": 1966,
+    "timestamp": "2026-12-05T18:15:47.3504972Z",
+    "record": {
+      "case": "root-only-member",
+      "exit": 1,
+      "expected": false,
+      "stderr": "/tmp/tmp.uFXqQUTAKo/inventory-root-only-member/skills/implementaudit/IMPLEMENTAUDIT_INVENTORY.json: invalid packaged inventory: [Errno 2] No such file or directory: '/tmp/tmp.uFXqQUTAKo/inventory-root-only-member/skills/implementaudit/scripts/check-fixture.sh'\n/tmp/tmp.uFXqQUTAKo/inventory-root-only-member/skills/implementaudit/IMPLEMENTAUDIT_INVENTORY.json:38: repo-only path reference without 'source repo' label: \"path\": \"scripts/check-fixture.sh\",\n",
+      "stdout": ""
+    }
+  },
+  {
+    "log_line": 1967,
+    "timestamp": "2026-12-05T18:15:47.3508176Z",
+    "record": {
+      "case": "unlisted-member",
+      "exit": 1,
+      "expected": false,
+      "stderr": "/tmp/tmp.uFXqQUTAKo/inventory-unlisted-member/skills/implementaudit/IMPLEMENTAUDIT_INVENTORY.json: invalid packaged inventory: inventory member population mismatch\n/tmp/tmp.uFXqQUTAKo/inventory-unlisted-member/skills/implementaudit/IMPLEMENTAUDIT_INVENTORY.json:38: repo-only path reference without 'source repo' label: \"path\": \"scripts/check-fixture.sh\",\n",
+      "stdout": ""
+    }
+  },
+  {
+    "log_line": 1968,
+    "timestamp": "2026-12-05T18:15:47.3510558Z",
+    "record": {
+      "case": "changed-member",
+      "exit": 1,
+      "expected": false,
+      "stderr": "/tmp/tmp.uFXqQUTAKo/inventory-changed-member/skills/implementaudit/IMPLEMENTAUDIT_INVENTORY.json: invalid packaged inventory: inventory member identity mismatch\n/tmp/tmp.uFXqQUTAKo/inventory-changed-member/skills/implementaudit/IMPLEMENTAUDIT_INVENTORY.json:38: repo-only path reference without 'source repo' label: \"path\": \"scripts/check-fixture.sh\",\n",
+      "stdout": ""
+    }
+  },
+  {
+    "log_line": 1969,
+    "timestamp": "2026-12-05T18:15:47.3513269Z",
+    "record": {
+      "case": "member-directory",
+      "exit": 1,
+      "expected": false,
+      "stderr": "/tmp/tmp.uFXqQUTAKo/inventory-member-directory/skills/implementaudit/IMPLEMENTAUDIT_INVENTORY.json: invalid packaged inventory: member is not a contained single-link ordinary file\n/tmp/tmp.uFXqQUTAKo/inventory-member-directory/skills/implementaudit/IMPLEMENTAUDIT_INVENTORY.json:38: repo-only path reference without 'source repo' label: \"path\": \"scripts/check-fixture.sh\",\n",
+      "stdout": ""
+    }
+  },
+  {
+    "log_line": 1970,
+    "timestamp": "2026-12-05T18:15:47.5020043Z",
+    "record": {
+      "case": "member-hardlink",
+      "exit": 1,
+      "expected": false,
+      "stderr": "/tmp/tmp.uFXqQUTAKo/inventory-member-hardlink/skills/implementaudit/IMPLEMENTAUDIT_INVENTORY.json: invalid packaged inventory: member is not a contained single-link ordinary file\n/tmp/tmp.uFXqQUTAKo/inventory-member-hardlink/skills/implementaudit/IMPLEMENTAUDIT_INVENTORY.json:38: repo-only path reference without 'source repo' label: \"path\": \"scripts/check-fixture.sh\",\n",
+      "stdout": ""
+    }
+  },
+  {
+    "log_line": 1971,
+    "timestamp": "2026-12-05T18:15:47.5024247Z",
+    "record": {
+      "case": "member-symlink",
+      "exit": 1,
+      "expected": false,
+      "stderr": "/tmp/tmp.uFXqQUTAKo/inventory-member-symlink/skills/implementaudit/IMPLEMENTAUDIT_INVENTORY.json: invalid packaged inventory: member physical ancestor is not an ordinary directory\n/tmp/tmp.uFXqQUTAKo/inventory-member-symlink/skills/implementaudit/IMPLEMENTAUDIT_INVENTORY.json:38: repo-only path reference without 'source repo' label: \"path\": \"scripts/check-fixture.sh\",\n",
+      "stdout": ""
+    }
+  },
+  {
+    "log_line": 1972,
+    "timestamp": "2026-12-05T18:15:47.5028122Z",
+    "record": {
+      "case": "ancestor-symlink",
+      "exit": 1,
+      "expected": false,
+      "stderr": "/tmp/tmp.uFXqQUTAKo/inventory-ancestor-symlink/skills/implementaudit/IMPLEMENTAUDIT_INVENTORY.json: invalid packaged inventory: member physical ancestor is not an ordinary directory\n/tmp/tmp.uFXqQUTAKo/inventory-ancestor-symlink/skills/implementaudit/IMPLEMENTAUDIT_INVENTORY.json:38: repo-only path reference without 'source repo' label: \"path\": \"scripts/check-fixture.sh\",\n",
+      "stdout": ""
+    }
+  },
+  {
+    "log_line": 1973,
+    "timestamp": "2026-12-05T18:15:47.5032372Z",
+    "record": {
+      "case": "inventory-hardlink",
+      "exit": 1,
+      "expected": false,
+      "stderr": "/tmp/tmp.uFXqQUTAKo/inventory-inventory-hardlink/skills/implementaudit/IMPLEMENTAUDIT_INVENTORY.json: invalid packaged inventory: member is not a contained single-link ordinary file\n/tmp/tmp.uFXqQUTAKo/inventory-inventory-hardlink/skills/implementaudit/IMPLEMENTAUDIT_INVENTORY.json:38: repo-only path reference without 'source repo' label: \"path\": \"scripts/check-fixture.sh\",\n",
+      "stdout": ""
+    }
+  },
+  {
+    "log_line": 1974,
+    "timestamp": "2026-12-05T18:15:47.5036809Z",
+    "record": {
+      "case": "inventory-symlink",
+      "exit": 1,
+      "expected": false,
+      "stderr": "/tmp/tmp.uFXqQUTAKo/inventory-inventory-symlink/skills/implementaudit/IMPLEMENTAUDIT_INVENTORY.json: invalid packaged inventory: member physical ancestor is not an ordinary directory\n/tmp/tmp.uFXqQUTAKo/inventory-inventory-symlink/skills/implementaudit/IMPLEMENTAUDIT_INVENTORY.json:38: repo-only path reference without 'source repo' label: \"path\": \"scripts/check-fixture.sh\",\n",
+      "stdout": ""
+    }
+  },
+  {
+    "log_line": 1975,
+    "timestamp": "2026-12-05T18:15:47.5040258Z",
+    "record": {
+      "case": "inventory-directory",
+      "exit": 1,
+      "expected": false,
+      "stderr": "/tmp/tmp.uFXqQUTAKo/inventory-inventory-directory/skills/implementaudit/IMPLEMENTAUDIT_INVENTORY.json: invalid packaged inventory: member is not a contained single-link ordinary file\n",
+      "stdout": ""
+    }
+  },
+  {
+    "log_line": 2031,
+    "timestamp": "2026-12-05T18:17:47.5244605Z",
+    "record": {
+      "captured_completed_count": 63,
+      "captured_serialized_count": 63,
+      "completed_partial_publication": 2,
+      "exit": 75,
+      "fault": "direct-result-fsync",
+      "final_saved_effects": 63,
+      "live_effects": 65,
+      "status": "ROLLBACK_FAILED_WITH_RESIDUE"
+    }
+  },
+  {
+    "log_line": 2033,
+    "timestamp": "2026-12-05T18:17:51.1903581Z",
+    "record": {
+      "captured_completed_count": 69,
+      "captured_serialized_count": 69,
+      "completed_partial_publication": 5,
+      "exit": 75,
+      "fault": "final-result-dir-sync",
+      "final_saved_effects": 69,
+      "live_effects": 74,
+      "status": "ROLLBACK_FAILED_WITH_RESIDUE"
+    }
+  },
+  {
+    "log_line": 2035,
+    "timestamp": "2026-12-05T18:17:54.6986985Z",
+    "record": {
+      "captured_completed_count": 47,
+      "captured_serialized_count": 47,
+      "completed_partial_publication": 5,
+      "exit": 71,
+      "fault": "journal-dir-sync",
+      "final_saved_effects": 72,
+      "live_effects": 78,
+      "status": "MUTATION_FAILED_ROLLED_BACK"
+    }
+  },
+  {
+    "log_line": 2261,
+    "timestamp": "2026-12-05T18:26:20.8232904Z",
+    "record": {
+      "commands": [
+        {
+          "closure": {
+            "members": [
+              {
+                "bytes": 17368,
+                "links": 1,
+                "mode": 420,
+                "name": "claim-run.sh",
+                "path": "/tmp/historical-continuity-engine-vnlafaxr/skills/implementaudit/scripts/claim-run.sh",
+                "readonly": true,
+                "seals": 15,
+                "sha256": "50e2417a05007b34f38417fb891c8e6f806c7df25d008659939f2dc08b2a0383"
+              },
+              {
+                "bytes": 61001,
+                "links": 1,
+                "mode": 420,
+                "name": "validate-run-root.sh",
+                "path": "/tmp/historical-continuity-engine-vnlafaxr/skills/implementaudit/scripts/validate-run-root.sh",
+                "readonly": true,
+                "seals": 15,
+                "sha256": "d8b046b5417dce13ed66a5ac5fffaf3d18fae40c97d42aef8b38470500d575a6"
+              },
+              {
+                "bytes": 103754,
+                "links": 1,
+                "mode": 420,
+                "name": "claim-run-rotation.py",
+                "path": "/tmp/historical-continuity-engine-vnlafaxr/skills/implementaudit/scripts/claim-run-rotation.py",
+                "readonly": true,
+                "seals": 15,
+                "sha256": "6f62f57d3a5873570161022e2ccc04cdb061655fa338bcb2c5ea1624b80454ca"
+              },
+              {
+                "bytes": 92941,
+                "links": 1,
+                "mode": 493,
+                "name": "rotate-canonical-state.py",
+                "path": "/tmp/historical-continuity-engine-vnlafaxr/skills/implementaudit/scripts/rotate-canonical-state.py",
+                "readonly": true,
+                "seals": 15,
+                "sha256": "7989a08128fedabe531fc92114baff755e77e08aebea547253793b625496bb26"
+              },
+              {
+                "bytes": 57891,
+                "links": 1,
+                "mode": 493,
+                "name": "canonical_hot_projection.py",
+                "path": "/tmp/historical-continuity-engine-vnlafaxr/skills/implementaudit/scripts/canonical_hot_projection.py",
+                "readonly": true,
+                "seals": 15,
+                "sha256": "fe733b91dff4f031ed3ab80761d669de59c0270cd7f85325a14a2d47f9ba5276"
+              },
+              {
+                "bytes": 33629,
+                "links": 1,
+                "mode": 493,
+                "name": "canonical_custody.py",
+                "path": "/tmp/historical-continuity-engine-vnlafaxr/skills/implementaudit/scripts/canonical_custody.py",
+                "readonly": true,
+                "seals": 15,
+                "sha256": "bfa07f0088f2df7b8c1196ccd149ebf8c6874337b35ac9a9c91ac51367a7fb1f"
+              }
+            ],
+            "repository": "/tmp/work-graph-composition-xkcxz8bv/repository",
+            "schema": "implementaudit.continuity-source-closure.v2",
+            "startup": {
+              "dont_write_bytecode": true,
+              "isolated": true,
+              "no_site": true,
+              "profile": "ISOLATED_CPYTHON_V1"
+            }
+          },
+          "command": "--current-controller",
+          "status": "PASS"
+        },
+        {
+          "closure": {
+            "members": [
+              {
+                "bytes": 17368,
+                "links": 1,
+                "mode": 420,
+                "name": "claim-run.sh",
+                "path": "/tmp/historical-continuity-engine-vnlafaxr/skills/implementaudit/scripts/claim-run.sh",
+                "readonly": true,
+                "seals": 15,
+                "sha256": "50e2417a05007b34f38417fb891c8e6f806c7df25d008659939f2dc08b2a0383"
+              },
+              {
+                "bytes": 61001,
+                "links": 1,
+                "mode": 420,
+                "name": "validate-run-root.sh",
+                "path": "/tmp/historical-continuity-engine-vnlafaxr/skills/implementaudit/scripts/validate-run-root.sh",
+                "readonly": true,
+                "seals": 15,
+                "sha256": "d8b046b5417dce13ed66a5ac5fffaf3d18fae40c97d42aef8b38470500d575a6"
+              },
+              {
+                "bytes": 103754,
+                "links": 1,
+                "mode": 420,
+                "name": "claim-run-rotation.py",
+                "path": "/tmp/historical-continuity-engine-vnlafaxr/skills/implementaudit/scripts/claim-run-rotation.py",
+                "readonly": true,
+                "seals": 15,
+                "sha256": "6f62f57d3a5873570161022e2ccc04cdb061655fa338bcb2c5ea1624b80454ca"
+              },
+              {
+                "bytes": 92941,
+                "links": 1,
+                "mode": 493,
+                "name": "rotate-canonical-state.py",
+                "path": "/tmp/historical-continuity-engine-vnlafaxr/skills/implementaudit/scripts/rotate-canonical-state.py",
+                "readonly": true,
+                "seals": 15,
+                "sha256": "7989a08128fedabe531fc92114baff755e77e08aebea547253793b625496bb26"
+              },
+              {
+                "bytes": 57891,
+                "links": 1,
+                "mode": 493,
+                "name": "canonical_hot_projection.py",
+                "path": "/tmp/historical-continuity-engine-vnlafaxr/skills/implementaudit/scripts/canonical_hot_projection.py",
+                "readonly": true,
+                "seals": 15,
+                "sha256": "fe733b91dff4f031ed3ab80761d669de59c0270cd7f85325a14a2d47f9ba5276"
+              },
+              {
+                "bytes": 33629,
+                "links": 1,
+                "mode": 493,
+                "name": "canonical_custody.py",
+                "path": "/tmp/historical-continuity-engine-vnlafaxr/skills/implementaudit/scripts/canonical_custody.py",
+                "readonly": true,
+                "seals": 15,
+                "sha256": "bfa07f0088f2df7b8c1196ccd149ebf8c6874337b35ac9a9c91ac51367a7fb1f"
+              }
+            ],
+            "repository": "/tmp/work-graph-composition-xkcxz8bv/repository",
+            "schema": "implementaudit.continuity-source-closure.v2",
+            "startup": {
+              "dont_write_bytecode": true,
+              "isolated": true,
+              "no_site": true,
+              "profile": "ISOLATED_CPYTHON_V1"
+            }
+          },
+          "command": "--require-current-continuity",
+          "status": "PASS"
+        },
+        {
+          "closure": {
+            "members": [
+              {
+                "bytes": 17368,
+                "links": 1,
+                "mode": 420,
+                "name": "claim-run.sh",
+                "path": "/tmp/historical-continuity-engine-vnlafaxr/skills/implementaudit/scripts/claim-run.sh",
+                "readonly": true,
+                "seals": 15,
+                "sha256": "50e2417a05007b34f38417fb891c8e6f806c7df25d008659939f2dc08b2a0383"
+              },
+              {
+                "bytes": 61001,
+                "links": 1,
+                "mode": 420,
+                "name": "validate-run-root.sh",
+                "path": "/tmp/historical-continuity-engine-vnlafaxr/skills/implementaudit/scripts/validate-run-root.sh",
+                "readonly": true,
+                "seals": 15,
+                "sha256": "d8b046b5417dce13ed66a5ac5fffaf3d18fae40c97d42aef8b38470500d575a6"
+              },
+              {
+                "bytes": 103754,
+                "links": 1,
+                "mode": 420,
+                "name": "claim-run-rotation.py",
+                "path": "/tmp/historical-continuity-engine-vnlafaxr/skills/implementaudit/scripts/claim-run-rotation.py",
+                "readonly": true,
+                "seals": 15,
+                "sha256": "6f62f57d3a5873570161022e2ccc04cdb061655fa338bcb2c5ea1624b80454ca"
+              },
+              {
+                "bytes": 92941,
+                "links": 1,
+                "mode": 493,
+                "name": "rotate-canonical-state.py",
+                "path": "/tmp/historical-continuity-engine-vnlafaxr/skills/implementaudit/scripts/rotate-canonical-state.py",
+                "readonly": true,
+                "seals": 15,
+                "sha256": "7989a08128fedabe531fc92114baff755e77e08aebea547253793b625496bb26"
+              },
+              {
+                "bytes": 57891,
+                "links": 1,
+                "mode": 493,
+                "name": "canonical_hot_projection.py",
+                "path": "/tmp/historical-continuity-engine-vnlafaxr/skills/implementaudit/scripts/canonical_hot_projection.py",
+                "readonly": true,
+                "seals": 15,
+                "sha256": "fe733b91dff4f031ed3ab80761d669de59c0270cd7f85325a14a2d47f9ba5276"
+              },
+              {
+                "bytes": 33629,
+                "links": 1,
+                "mode": 493,
+                "name": "canonical_custody.py",
+                "path": "/tmp/historical-continuity-engine-vnlafaxr/skills/implementaudit/scripts/canonical_custody.py",
+                "readonly": true,
+                "seals": 15,
+                "sha256": "bfa07f0088f2df7b8c1196ccd149ebf8c6874337b35ac9a9c91ac51367a7fb1f"
+              }
+            ],
+            "repository": "/tmp/work-graph-composition-xkcxz8bv/repository",
+            "schema": "implementaudit.continuity-source-closure.v2",
+            "startup": {
+              "dont_write_bytecode": true,
+              "isolated": true,
+              "no_site": true,
+              "profile": "ISOLATED_CPYTHON_V1"
+            }
+          },
+          "command": "--verify-resume-receipt",
+          "status": "PASS"
+        }
+      ],
+      "current_source_gate": "EXACT_CURRENT_CORE_POSIX_SOURCE_SELECTED",
+      "native_admission": "NOT_ESTABLISHED",
+      "scope": "CURRENT_ENGINE_HISTORICAL_SIX_SOURCE_INPUTS",
+      "source_controls": [
+        "omitted-member",
+        "extra-member",
+        "reordered-members",
+        "changed-buffer",
+        "mutable-population",
+        "foreign-path"
+      ],
+      "sources": [
+        [
+          "claim-run.sh",
+          17368,
+          "50e2417a05007b34f38417fb891c8e6f806c7df25d008659939f2dc08b2a0383",
+          420
+        ],
+        [
+          "validate-run-root.sh",
+          61001,
+          "d8b046b5417dce13ed66a5ac5fffaf3d18fae40c97d42aef8b38470500d575a6",
+          420
+        ],
+        [
+          "claim-run-rotation.py",
+          103754,
+          "6f62f57d3a5873570161022e2ccc04cdb061655fa338bcb2c5ea1624b80454ca",
+          420
+        ],
+        [
+          "rotate-canonical-state.py",
+          92941,
+          "7989a08128fedabe531fc92114baff755e77e08aebea547253793b625496bb26",
+          493
+        ],
+        [
+          "canonical_hot_projection.py",
+          57891,
+          "fe733b91dff4f031ed3ab80761d669de59c0270cd7f85325a14a2d47f9ba5276",
+          493
+        ],
+        [
+          "canonical_custody.py",
+          33629,
+          "bfa07f0088f2df7b8c1196ccd149ebf8c6874337b35ac9a9c91ac51367a7fb1f",
+          493
+        ]
+      ],
+      "transport_sha256": "45db9d8813e6c75ef3a9c71ac82b7fdbbc5464d26af6842479c5e985e99222c0"
+    }
+  },
+  {
+    "log_line": 2300,
+    "timestamp": "2026-12-05T18:27:13.6006629Z",
+    "record": {
+      "elapsed_ms": 148,
+      "exit": -15,
+      "mapped_nodes": 5,
+      "mode": "dag",
+      "registered_tests": 1,
+      "registration_complete": true,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "a3eabcead1e7d806ad5228ed078c37d4c471332557187a726c825d9c20c3e75a"
+    }
+  },
+  {
+    "log_line": 2301,
+    "timestamp": "2026-12-05T18:27:13.6008172Z",
+    "record": {
+      "elapsed_ms": 112,
+      "exit": -15,
+      "mapped_nodes": 5,
+      "mode": "legacy",
+      "registered_tests": 1,
+      "registration_complete": true,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "a3eabcead1e7d806ad5228ed078c37d4c471332557187a726c825d9c20c3e75a"
+    }
+  },
+  {
+    "log_line": 2302,
+    "timestamp": "2026-12-05T18:27:13.6011575Z",
+    "record": {
+      "authority": "NONE",
+      "canonical_conversion": "NOT_PERFORMED",
+      "checks": {
+        "route_pair": true,
+        "same_child_environment": true,
+        "same_compiled_stream": true,
+        "same_declared_repro_artifacts": true,
+        "same_dist_namespace": true,
+        "same_engine": true,
+        "same_environment": true,
+        "same_execution_cwd": true,
+        "same_exit": true,
+        "same_record_schema": true,
+        "same_registry": true,
+        "same_source": true,
+        "same_stderr": true,
+        "same_stdin": true,
+        "same_stdout": true
+      },
+      "dist_coverage": [
+        "UNACQUIRED",
+        "UNACQUIRED"
+      ],
+      "evidence_semantics": "NODE_AND_WHOLE_PROCESS_ONLY; TRANSITIVE_OUTPUT_ARTIFACT_SEMANTICS_UNQUALIFIED; EXPLICIT_DECLARED_INPUT_OUTPUT_OBSERVATIONS_ONLY; NO_INTERNAL_EVENT_CUSTODY",
+      "normalization": "NONE_RAW_BYTES",
+      "raw_observables_equal": true,
+      "record_coverage": [
+        "DECLARED_INPUT_OUTPUT_OBSERVATIONS_V3",
+        "DECLARED_INPUT_OUTPUT_OBSERVATIONS_V3"
+      ],
+      "repro_artifact_coverage": [
+        "NOT_REQUESTED",
+        "NOT_REQUESTED"
+      ],
+      "retirement": "NOT_PERFORMED",
+      "schema": "implementaudit.verifier-correspondence.v1",
+      "stdin_coverage": [
+        "EMPTY_PIPE",
+        "EMPTY_PIPE"
+      ]
+    }
+  },
+  {
+    "log_line": 2303,
+    "timestamp": "2026-12-05T18:27:13.6014969Z",
+    "record": {
+      "elapsed_ms": 456,
+      "exit": -15,
+      "mapped_nodes": 5,
+      "mode": "dag",
+      "registered_tests": 1,
+      "registration_complete": true,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "a3eabcead1e7d806ad5228ed078c37d4c471332557187a726c825d9c20c3e75a"
+    }
+  },
+  {
+    "log_line": 2304,
+    "timestamp": "2026-12-05T18:27:13.6016348Z",
+    "record": {
+      "elapsed_ms": 425,
+      "exit": -15,
+      "mapped_nodes": 5,
+      "mode": "legacy",
+      "registered_tests": 1,
+      "registration_complete": true,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "a3eabcead1e7d806ad5228ed078c37d4c471332557187a726c825d9c20c3e75a"
+    }
+  },
+  {
+    "log_line": 2305,
+    "timestamp": "2026-12-05T18:27:13.6019774Z",
+    "record": {
+      "authority": "NONE",
+      "canonical_conversion": "NOT_PERFORMED",
+      "checks": {
+        "route_pair": true,
+        "same_child_environment": true,
+        "same_compiled_stream": true,
+        "same_declared_repro_artifacts": true,
+        "same_dist_namespace": true,
+        "same_engine": true,
+        "same_environment": true,
+        "same_execution_cwd": true,
+        "same_exit": true,
+        "same_record_schema": true,
+        "same_registry": true,
+        "same_source": true,
+        "same_stderr": true,
+        "same_stdin": true,
+        "same_stdout": true
+      },
+      "dist_coverage": [
+        "UNACQUIRED",
+        "UNACQUIRED"
+      ],
+      "evidence_semantics": "NODE_AND_WHOLE_PROCESS_ONLY; TRANSITIVE_OUTPUT_ARTIFACT_SEMANTICS_UNQUALIFIED; EXPLICIT_DECLARED_INPUT_OUTPUT_OBSERVATIONS_ONLY; NO_INTERNAL_EVENT_CUSTODY",
+      "normalization": "NONE_RAW_BYTES",
+      "raw_observables_equal": true,
+      "record_coverage": [
+        "DECLARED_INPUT_OUTPUT_OBSERVATIONS_V3",
+        "DECLARED_INPUT_OUTPUT_OBSERVATIONS_V3"
+      ],
+      "repro_artifact_coverage": [
+        "NOT_REQUESTED",
+        "NOT_REQUESTED"
+      ],
+      "retirement": "NOT_PERFORMED",
+      "schema": "implementaudit.verifier-correspondence.v1",
+      "stdin_coverage": [
+        "EMPTY_PIPE",
+        "EMPTY_PIPE"
+      ]
+    }
+  },
+  {
+    "log_line": 2308,
+    "timestamp": "2026-12-05T18:27:13.6024447Z",
+    "record": {
+      "elapsed_ms": 172,
+      "exit": 0,
+      "mapped_nodes": 6,
+      "mode": "dag",
+      "registered_tests": 1,
+      "registration_complete": true,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "aced63575acf8832aed11292b6a3f95f0256f5d3ef5798f3b291fb56928460cd"
+    }
+  },
+  {
+    "log_line": 2309,
+    "timestamp": "2026-12-05T18:27:13.6025990Z",
+    "record": {
+      "elapsed_ms": 144,
+      "exit": 0,
+      "mapped_nodes": 6,
+      "mode": "legacy",
+      "registered_tests": 1,
+      "registration_complete": true,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "aced63575acf8832aed11292b6a3f95f0256f5d3ef5798f3b291fb56928460cd"
+    }
+  },
+  {
+    "log_line": 2310,
+    "timestamp": "2026-12-05T18:27:13.6029137Z",
+    "record": {
+      "authority": "NONE",
+      "canonical_conversion": "NOT_PERFORMED",
+      "checks": {
+        "route_pair": true,
+        "same_child_environment": true,
+        "same_compiled_stream": true,
+        "same_declared_repro_artifacts": true,
+        "same_dist_namespace": true,
+        "same_engine": true,
+        "same_environment": true,
+        "same_execution_cwd": true,
+        "same_exit": true,
+        "same_record_schema": true,
+        "same_registry": true,
+        "same_source": true,
+        "same_stderr": true,
+        "same_stdin": true,
+        "same_stdout": true
+      },
+      "dist_coverage": [
+        "UNACQUIRED",
+        "UNACQUIRED"
+      ],
+      "evidence_semantics": "NODE_AND_WHOLE_PROCESS_ONLY; TRANSITIVE_OUTPUT_ARTIFACT_SEMANTICS_UNQUALIFIED; EXPLICIT_DECLARED_INPUT_OUTPUT_OBSERVATIONS_ONLY; NO_INTERNAL_EVENT_CUSTODY",
+      "normalization": "NONE_RAW_BYTES",
+      "raw_observables_equal": true,
+      "record_coverage": [
+        "DECLARED_INPUT_OUTPUT_OBSERVATIONS_V3",
+        "DECLARED_INPUT_OUTPUT_OBSERVATIONS_V3"
+      ],
+      "repro_artifact_coverage": [
+        "NOT_REQUESTED",
+        "NOT_REQUESTED"
+      ],
+      "retirement": "NOT_PERFORMED",
+      "schema": "implementaudit.verifier-correspondence.v1",
+      "stdin_coverage": [
+        "EMPTY_PIPE",
+        "EMPTY_PIPE"
+      ]
+    }
+  },
+  {
+    "log_line": 2311,
+    "timestamp": "2026-12-05T18:27:13.6032562Z",
+    "record": {
+      "elapsed_ms": 169,
+      "exit": 1,
+      "mapped_nodes": 6,
+      "mode": "dag",
+      "registered_tests": 1,
+      "registration_complete": true,
+      "stderr_sha256": "5fad047c480ceb523f1a49ea4d11fc0d01ff6b42a5d9d96cfcd5165687ae9e3d",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  {
+    "log_line": 2335,
+    "timestamp": "2026-12-05T18:28:01.8187721Z",
+    "record": {
+      "kernel_policy_unloaded": false,
+      "loaded": {
+        "implementaudit-c5-bwrap-v1": {
+          "attach": "<unknown>",
+          "mode": "enforce",
+          "sha256": "c7e6cf7fed403be06e8714dc9cde0ad2c8091d9b5f2808f24d409b880b9d9ff9"
+        },
+        "implementaudit-c5-unpriv-bwrap-v1": {
+          "attach": "implementaudit-c5-unpriv-bwrap-v1",
+          "mode": "enforce",
+          "sha256": "363a0c89250d404cf6f18b30f30a3d9fb7879754f9bb89520b8659098e327ed3"
+        }
+      },
+      "observation_limit": "SNAPSHOT_ONLY_NOT_LAUNCH_EXCLUSION",
+      "profile_sha256": "b3f303f76b8f2c097f92ca5e41b6e0126cd34a10df1d5d0e67b9e86e92e322af",
+      "receipt_unlinked": false,
+      "retained_until": "EPHEMERAL_VM_DISPOSAL",
+      "scope": "EPHEMERAL_CI_BWRAP_POLICY_OBSERVATION_ONLY",
+      "status": "ACTIVE_POLICY_AND_RECEIPT_RETAINED"
+    }
+  }
+]

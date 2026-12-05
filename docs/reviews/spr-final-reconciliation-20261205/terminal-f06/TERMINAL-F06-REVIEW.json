@@ -1,0 +1,792 @@
+{
+  "schema": "spr-independent-terminal-portal-source-contract-failure.v1",
+  "reviewer": "registry_qualification",
+  "generated_at": "2026-12-05T18:38:32.358059+00:00",
+  "authority": "NONE; no SPR acceptance, integration, closure or deletion authority",
+  "observation_window": {
+    "start": {
+      "current_time": "2026-12-05 18:31:53 UTC"
+    },
+    "end": {
+      "current_time": "2026-12-05 18:31:54 UTC"
+    },
+    "method": "One independent terminal metadata snapshot and one full job-log GET; no rerun or repeated polling.",
+    "urls": [
+      {
+        "name": "run47548464672",
+        "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/actions/runs/47548464672"
+      },
+      {
+        "name": "run47548464672-jobs",
+        "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/actions/runs/47548464672/jobs?per_page=100&filter=latest"
+      }
+    ],
+    "job_log_url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/actions/jobs/145762396625/logs"
+  },
+  "disposition": "NEEDS_REVISION for full corrected-candidate canonical qualification; exact publication identity PASS and prior bounded source/focused findings retain their stated scope",
+  "subject": {
+    "commit": "f06af074163b33ac5364de6e07f87b6e91266240",
+    "tree": "0aa988c712c2fe59303a69e74221e22e23400dc0",
+    "ordered_parents": [
+      "2cba21af9ea660143a6ffa2404bef046ad19eb5a"
+    ],
+    "actual_runner_checkout": "39bdde53f0dfb53b5d6a787573412deaa0ef0a80",
+    "checkout_tree": "0aa988c712c2fe59303a69e74221e22e23400dc0",
+    "checkout_ordered_parents": [
+      "0fd508bff44abfcbf1056b5bb717192c32768ece",
+      "f06af074163b33ac5364de6e07f87b6e91266240"
+    ],
+    "identity_observed_in_runner_log": [
+      {
+        "log_line": 137,
+        "literal": "2026-12-05T17:32:58.7029625Z [command]/usr/bin/git checkout --progress --force 39bdde53f0dfb53b5d6a787573412deaa0ef0a80"
+      },
+      {
+        "log_line": 202,
+        "literal": "2026-12-05T17:33:00.2034233Z HEAD is now at 39bdde53 Merge f06af074163b33ac5364de6e07f87b6e91266240 into 0fd508bff44abfcbf1056b5bb717192c32768ece"
+      },
+      {
+        "log_line": 204,
+        "literal": "2026-12-05T17:33:00.2184197Z [command]/usr/bin/git log -1 --format=%H"
+      },
+      {
+        "log_line": 205,
+        "literal": "2026-12-05T17:33:00.2221663Z 39bdde53f0dfb53b5d6a787573412deaa0ef0a80"
+      }
+    ],
+    "independent_prepared_source_receipt": {
+      "clean": true,
+      "complete_objects": true,
+      "credential_source": "NONE",
+      "expected_commit": "39bdde53f0dfb53b5d6a787573412deaa0ef0a80",
+      "object_listing_sha256": "51f798a3ad939f455ba6a224d8163a5ada585cca5da19638c55e21e173707185",
+      "object_rows": 23474,
+      "ordered_parents": [
+        "0fd508bff44abfcbf1056b5bb717192c32768ece",
+        "f06af074163b33ac5364de6e07f87b6e91266240"
+      ],
+      "path": "/tmp/implementaudit-c5-hosted-inputs-jj2ctn3d/source",
+      "repository": "https://github.com/theislampill/IMPLEMENTAUDIT.md.git",
+      "source_commit": "39bdde53f0dfb53b5d6a787573412deaa0ef0a80",
+      "source_tree": "0aa988c712c2fe59303a69e74221e22e23400dc0"
+    },
+    "prepared_source_receipt_log_line": 233,
+    "published_subject_evidence": "Prior independently received immutable commit-object JSON copied byte-for-byte; terminal runner evidence received fresh in this task."
+  },
+  "run": {
+    "id": 47548464672,
+    "html_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/actions/runs/47548464672",
+    "event": "pull_request",
+    "name": "validate",
+    "path": ".github/workflows/validate.yml",
+    "head_sha": "f06af074163b33ac5364de6e07f87b6e91266240",
+    "head_branch": "pro/spr-filing-correction-20261205",
+    "run_attempt": 1,
+    "run_number": 796,
+    "status": "completed",
+    "conclusion": "failure",
+    "created_at": "2026-12-05T17:32:47Z",
+    "run_started_at": "2026-12-05T17:32:47Z",
+    "updated_at": "2026-12-05T18:28:05Z"
+  },
+  "job": {
+    "id": 145762396625,
+    "html_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/actions/runs/47548464672/job/145762396625",
+    "run_id": 47548464672,
+    "head_sha": "f06af074163b33ac5364de6e07f87b6e91266240",
+    "name": "package",
+    "status": "completed",
+    "conclusion": "failure",
+    "started_at": "2026-12-05T17:32:49Z",
+    "completed_at": "2026-12-05T18:28:05Z",
+    "runner_name": "GitHub Actions 1000007494",
+    "runner_group_name": "GitHub Actions",
+    "labels": [
+      "ubuntu-24.04"
+    ],
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1,
+        "started_at": "2026-12-05T17:32:50Z",
+        "completed_at": "2026-12-05T17:32:51Z"
+      },
+      {
+        "name": "Check out repository",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2,
+        "started_at": "2026-12-05T17:32:51Z",
+        "completed_at": "2026-12-05T17:33:00Z"
+      },
+      {
+        "name": "Observe the C5 setup prerequisite",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3,
+        "started_at": "2026-12-05T17:33:00Z",
+        "completed_at": "2026-12-05T17:33:00Z"
+      },
+      {
+        "name": "Provision the scoped hosted bwrap AppArmor prerequisite",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4,
+        "started_at": "2026-12-05T17:33:00Z",
+        "completed_at": "2026-12-05T17:33:00Z"
+      },
+      {
+        "name": "Receive the C5 current input prerequisites",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5,
+        "started_at": "2026-12-05T17:33:00Z",
+        "completed_at": "2026-12-05T17:33:12Z"
+      },
+      {
+        "name": "Observe the ordinary continuity transport prerequisite",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-12-05T17:33:12Z",
+        "completed_at": "2026-12-05T17:33:13Z"
+      },
+      {
+        "name": "Install validation dependencies",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7,
+        "started_at": "2026-12-05T17:33:13Z",
+        "completed_at": "2026-12-05T17:33:27Z"
+      },
+      {
+        "name": "Validate whitespace",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8,
+        "started_at": "2026-12-05T17:33:27Z",
+        "completed_at": "2026-12-05T17:33:27Z"
+      },
+      {
+        "name": "Validate package-owner JSON",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9,
+        "started_at": "2026-12-05T17:33:27Z",
+        "completed_at": "2026-12-05T17:33:27Z"
+      },
+      {
+        "name": "Verify package contract",
+        "status": "completed",
+        "conclusion": "failure",
+        "number": 10,
+        "started_at": "2026-12-05T17:33:27Z",
+        "completed_at": "2026-12-05T18:28:01Z"
+      },
+      {
+        "name": "Observe retained job-owned bwrap AppArmor prerequisite",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 11,
+        "started_at": "2026-12-05T18:28:01Z",
+        "completed_at": "2026-12-05T18:28:01Z"
+      },
+      {
+        "name": "Post Check out repository",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 22,
+        "started_at": "2026-12-05T18:28:01Z",
+        "completed_at": "2026-12-05T18:28:02Z"
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 23,
+        "started_at": "2026-12-05T18:28:02Z",
+        "completed_at": "2026-12-05T18:28:02Z"
+      }
+    ]
+  },
+  "full_log": {
+    "path": "job-145762396625.log",
+    "bytes": 347421,
+    "lines": 2351,
+    "sha256": "e5e26910ffd6ea55dca432720991769928c80f890bde5ceea328e0ab83bacda5",
+    "bom_preserved": true,
+    "trailing_lf_preserved": true,
+    "full_log_get_count": 1
+  },
+  "failure": {
+    "step": 10,
+    "step_name": "Verify package contract",
+    "canonical_command": "bash scripts/verify-package.sh",
+    "canonical_started": "2026-12-05T17:33:27Z",
+    "canonical_failed": "2026-12-05T18:28:01Z",
+    "traceback": [
+      {
+        "log_line": 2321,
+        "literal": "2026-12-05T18:28:01.6189327Z Traceback (most recent call last):"
+      },
+      {
+        "log_line": 2322,
+        "literal": "2026-12-05T18:28:01.6190163Z   File \"/home/runner/work/IMPLEMENTAUDIT.md/IMPLEMENTAUDIT.md/tests/work-graph-verifier-cases.py\", line 2856, in <module>"
+      },
+      {
+        "log_line": 2323,
+        "literal": "2026-12-05T18:28:01.6192966Z     main()"
+      },
+      {
+        "log_line": 2324,
+        "literal": "2026-12-05T18:28:01.6193372Z   File \"/home/runner/work/IMPLEMENTAUDIT.md/IMPLEMENTAUDIT.md/tests/work-graph-verifier-cases.py\", line 2827, in main"
+      },
+      {
+        "log_line": 2325,
+        "literal": "2026-12-05T18:28:01.6196491Z     portal_capture_cases(Path(td))"
+      },
+      {
+        "log_line": 2326,
+        "literal": "2026-12-05T18:28:01.6197035Z   File \"/home/runner/work/IMPLEMENTAUDIT.md/IMPLEMENTAUDIT.md/tests/work-graph-verifier-cases.py\", line 1004, in portal_capture_cases"
+      },
+      {
+        "log_line": 2327,
+        "literal": "2026-12-05T18:28:01.6198440Z     assert process.returncode == 0, (\"portal capture\", process.stdout, process.stderr)"
+      },
+      {
+        "log_line": 2328,
+        "literal": "2026-12-05T18:28:01.6198774Z            ^^^^^^^^^^^^^^^^^^^^^^^"
+      },
+      {
+        "log_line": 2329,
+        "literal": "2026-12-05T18:28:01.6199263Z AssertionError: ('portal capture', b'', b'work-graph-verifier: portal acquisition refusal: unsupported portal source contract: tests/docs-portal.test.sh\\n')"
+      },
+      {
+        "log_line": 2330,
+        "literal": "2026-12-05T18:28:01.6500941Z ##[error]Process completed with exit code 1."
+      }
+    ],
+    "message": "work-graph-verifier: portal acquisition refusal: unsupported portal source contract: tests/docs-portal.test.sh",
+    "call_chain": [
+      "scripts/verify-package.sh:769 -> bash tests/work-graph-verifier.test.sh",
+      "tests/work-graph-verifier.test.sh:16 -> first program tests/work-graph-verifier-cases.py",
+      "tests/work-graph-verifier-cases.py:2827 -> portal_capture_cases(Path(td))",
+      "tests/work-graph-verifier-cases.py:1004 -> positive portal capture subprocess returned nonzero",
+      "scripts/portal-event-capture.py:434 -> test-wrapper digest matches no explicit supported source contract"
+    ],
+    "root_cause": "f06 correctly changed the complete claim checker and existing docs-portal language-control wrapper, while the explicit portal acquisition source contract retained their old hashes. The first wrapper mismatch blocks dispatch. The public-claim checker itself already passed in this occurrence.",
+    "contract_comparison": [
+      {
+        "path": "scripts/build-docs-portal.py",
+        "v3_pin": "e7d38cd1a44b7a435e67de6e5bfae2f96c1be5968b7237e2deaf8681935cfd9a",
+        "f06_sha256": "e7d38cd1a44b7a435e67de6e5bfae2f96c1be5968b7237e2deaf8681935cfd9a",
+        "f06_bytes": 32530,
+        "f06_matches": true,
+        "qualified99658_sha256": "e7d38cd1a44b7a435e67de6e5bfae2f96c1be5968b7237e2deaf8681935cfd9a",
+        "prior2cba_sha256": "e7d38cd1a44b7a435e67de6e5bfae2f96c1be5968b7237e2deaf8681935cfd9a"
+      },
+      {
+        "path": "scripts/check-docs-portal.py",
+        "v3_pin": "77003039623b1d1bea12eb85206f17ebbd115e36dd5323f3eac73bf1dc016c50",
+        "f06_sha256": "77003039623b1d1bea12eb85206f17ebbd115e36dd5323f3eac73bf1dc016c50",
+        "f06_bytes": 77451,
+        "f06_matches": true,
+        "qualified99658_sha256": "77003039623b1d1bea12eb85206f17ebbd115e36dd5323f3eac73bf1dc016c50",
+        "prior2cba_sha256": "77003039623b1d1bea12eb85206f17ebbd115e36dd5323f3eac73bf1dc016c50"
+      },
+      {
+        "path": "tests/docs-portal.test.sh",
+        "v3_pin": "b38b4de3ef03352f75c7c2094637471bf2bd05e45ca3f69a0c709dde6f5b91b3",
+        "f06_sha256": "93593ea76f6a9519eeb91c4e6895f89dd4fa72f63b2fcaa7e4ca1f1748eaa2fe",
+        "f06_bytes": 61153,
+        "f06_matches": false,
+        "qualified99658_sha256": "b38b4de3ef03352f75c7c2094637471bf2bd05e45ca3f69a0c709dde6f5b91b3",
+        "prior2cba_sha256": "b38b4de3ef03352f75c7c2094637471bf2bd05e45ca3f69a0c709dde6f5b91b3"
+      },
+      {
+        "path": "scripts/verify-docs-portal.sh",
+        "v3_pin": "8dee1bbb3aeab177c261fa6fcfe1f79b6a2d9b277068a11eddf9b144540b3ecb",
+        "f06_sha256": "8dee1bbb3aeab177c261fa6fcfe1f79b6a2d9b277068a11eddf9b144540b3ecb",
+        "f06_bytes": 646,
+        "f06_matches": true,
+        "qualified99658_sha256": "8dee1bbb3aeab177c261fa6fcfe1f79b6a2d9b277068a11eddf9b144540b3ecb",
+        "prior2cba_sha256": "8dee1bbb3aeab177c261fa6fcfe1f79b6a2d9b277068a11eddf9b144540b3ecb"
+      },
+      {
+        "path": "scripts/check-evolved-programme-docs.py",
+        "v3_pin": "f3165fd939d63f78eb53de3fc53cf9bed461a4f3055d3e01262da4506c81ec33",
+        "f06_sha256": "f3165fd939d63f78eb53de3fc53cf9bed461a4f3055d3e01262da4506c81ec33",
+        "f06_bytes": 19103,
+        "f06_matches": true,
+        "qualified99658_sha256": "f3165fd939d63f78eb53de3fc53cf9bed461a4f3055d3e01262da4506c81ec33",
+        "prior2cba_sha256": "f3165fd939d63f78eb53de3fc53cf9bed461a4f3055d3e01262da4506c81ec33"
+      },
+      {
+        "path": "scripts/check-public-claim-boundaries.sh",
+        "v3_pin": "88dc668e9f645647bead9d85061b9a915a09be49f9f0eb0c758c8b39a191e4f2",
+        "f06_sha256": "6c3e4b4f01f7b902d70e1a17a2720aaee6c43933103f5d2b3eac9a3576cf25a5",
+        "f06_bytes": 17880,
+        "f06_matches": false,
+        "qualified99658_sha256": "88dc668e9f645647bead9d85061b9a915a09be49f9f0eb0c758c8b39a191e4f2",
+        "prior2cba_sha256": "88dc668e9f645647bead9d85061b9a915a09be49f9f0eb0c758c8b39a191e4f2"
+      }
+    ],
+    "prior_success_rows": [
+      {
+        "log_line": 368,
+        "literal": "2026-12-05T17:34:29.4471220Z check-public-claim-boundaries: ok"
+      },
+      {
+        "log_line": 2320,
+        "literal": "2026-12-05T18:28:01.5888474Z work-graph-verifier: explicit v3 partial artifacts, child environment and retained stdin consumed"
+      }
+    ],
+    "uncompleted_scope": "First Python program inside work-graph-verifier wrapper aborted. Remaining work-graph programs and downstream canonical proof/helper/docs-portal/validation-registry/package-build gates did not complete. No full wrapper or full canonical PASS."
+  },
+  "source_contract_owner_analysis": {
+    "diagnosis_file": "SOURCE-CONTRACT-DIAGNOSIS.json",
+    "guard_behavior": "Existing exact-pin refusal acted as specified; reviewed successor support is absent. Do not relax or remove the refusal.",
+    "old_v3_override_rejected": true,
+    "reason": "Current receiving helper validates retained original producer requests through verify()->validate_request(), requiring exact SOURCE_CONTRACTS[request.profile] hashes; replacing V3 breaks valid retained V3 captures.",
+    "current_historical_receiving_owner": "tests/work-graph-verifier-cases.py:778-819 (portal_receiving_cases)",
+    "minimum_sound_correction": [
+      "Preserve explicit V1, V2 and V3 contracts and profile limits unchanged.",
+      "Add explicit V4 derived from V3, overriding only tests/docs-portal.test.sh to93593ea76f6a9519eeb91c4e6895f89dd4fa72f63b2fcaa7e4ca1f1748eaa2fe and scripts/check-public-claim-boundaries.sh to6c3e4b4f01f7b902d70e1a17a2720aaee6c43933103f5d2b3eac9a3576cf25a5.",
+      "Include V4 in packed profiles using identical finite49-event operation plan and unchanged declared limits.",
+      "Update fresh-current positive profile expectation to V4, preserving exact historical expectations.",
+      "Retain all observed_sources/validate_request/no-follow acquisition/loaded-helper equality/source-binding/before-after currentness/actual-child execution/retained-artifact checks."
+    ],
+    "no_dynamic_pin_acceptance": true,
+    "no_historical_capture_rewriting": true,
+    "initial_recommendation_correction": "The initial suggestion to override V3 itself is withdrawn following inspection of supported current historical receiving. No source edit was made by this reviewer."
+  },
+  "minimum_focused_receiving": [
+    "Existing python3 -B tests/work-graph-verifier-cases.py --portal-only --retain-fixtures <fresh outside-source path>: actual registered docs wrapper,49 portal events, retained-record/currentness and five unreviewed-source refusal controls.",
+    "Prove V1-V3 maps/limits unchanged and actual source digests match only the new V4 tuple; reject one-byte successors.",
+    "Where an intact retained V3 capture already exists, use existing --portal-receiving <capture> with the new receiver. Do not create a fresh historical/native campaign merely to recover compatibility.",
+    "No separate broad docs-portal/work-graph wrapper before the eventual canonical is needed for this owner-local source-contract change.",
+    "After independent source/focused receiving, publish a new exact successor and receive one complete canonical terminal occurrence. Do not recast this failed f06 run as success."
+  ],
+  "inner_qualification_boundaries": {
+    "all_77_json_receipts_file": "parsed-json-receipts.json",
+    "bounded_inventory": [
+      {
+        "log_line": 220,
+        "timestamp": "2026-12-05T17:33:00.3343261Z",
+        "values": {
+          "scope": "LINUX_LAUNCHER_PROVISION_ONLY_NO_C5_OR_NATIVE_ACCEPTANCE"
+        }
+      },
+      {
+        "log_line": 222,
+        "timestamp": "2026-12-05T17:33:00.4062855Z",
+        "values": {
+          "schema": "dg16.ordinary-setup-capability.v1",
+          "authority": "NONE",
+          "classification": "SETUP_REACHED_ABSENT_TARGET",
+          "native_admission": false,
+          "provider_acquired": false,
+          "original19_started": false
+        }
+      },
+      {
+        "log_line": 228,
+        "timestamp": "2026-12-05T17:33:00.7349461Z",
+        "values": {
+          "scope": "EPHEMERAL_CI_BWRAP_POLICY_ONLY_NO_NATIVE_ACCEPTANCE"
+        }
+      },
+      {
+        "log_line": 233,
+        "timestamp": "2026-12-05T17:33:12.8631390Z",
+        "values": {
+          "schema": "dg16.hosted-input-prerequisite.v1",
+          "authority": "NONE",
+          "overall_admission": "UNQUALIFIED",
+          "native_admission": false,
+          "provider_acquired": false,
+          "original19_started": false,
+          "provider_imports": 0
+        }
+      },
+      {
+        "log_line": 1158,
+        "timestamp": "2026-12-05T18:07:31.9415904Z",
+        "values": {
+          "scope": "CONSTRUCTED_SOURCE_CONTROLS_NO_NATIVE_CREDIT"
+        }
+      },
+      {
+        "log_line": 1734,
+        "timestamp": "2026-12-05T18:15:07.8329400Z",
+        "values": {
+          "scope": "PORTABLE_RESOLVER_SELECTION_ONLY"
+        }
+      },
+      {
+        "log_line": 1737,
+        "timestamp": "2026-12-05T18:15:08.1072926Z",
+        "values": {
+          "scope": "SOURCE_VALUE_FUNCTIONS_ONLY_NO_NATIVE_ADMISSION",
+          "result": "PASS"
+        }
+      },
+      {
+        "log_line": 1796,
+        "timestamp": "2026-12-05T18:15:16.0490238Z",
+        "values": {
+          "scope": "PORTABLE_ACTUAL_OWNER_CLI_PROCESS_CRASH_ONLY",
+          "authority": "NONE",
+          "result": "PASS",
+          "native_lifecycle": "NOT_CLAIMED",
+          "native_activation": "UNPROVED",
+          "native_JOIN_consumption": "UNPROVED",
+          "actual_child_result_consumer": "UNQUALIFIED",
+          "native_producer_runtime_equivalence": "UNVERIFIED",
+          "host_activation_proven": false,
+          "canonical_currentness": false
+        }
+      },
+      {
+        "log_line": 1856,
+        "timestamp": "2026-12-05T18:15:24.3806460Z",
+        "values": {
+          "schema": "constructed.pending-stored-loader-qualification.v1",
+          "authority": "NONE",
+          "result": "PASS",
+          "native_lifecycle": "NOT_CLAIMED",
+          "native_JOIN_consumption": "UNPROVED",
+          "host_activation_proven": false
+        }
+      },
+      {
+        "log_line": 1882,
+        "timestamp": "2026-12-05T18:15:26.0435350Z",
+        "values": {
+          "scope": "PORTABLE_COMPOSITION_ONLY",
+          "result": "PASS",
+          "native_activation": "UNPROVED",
+          "native_JOIN_consumption": "UNPROVED"
+        }
+      },
+      {
+        "log_line": 1883,
+        "timestamp": "2026-12-05T18:15:26.6411195Z",
+        "values": {
+          "scope": "ACTUAL_DELIVERY_CAPTURE_ONLY",
+          "native_authority": false
+        }
+      },
+      {
+        "log_line": 2261,
+        "timestamp": "2026-12-05T18:26:20.8232904Z",
+        "values": {
+          "scope": "CURRENT_ENGINE_HISTORICAL_SIX_SOURCE_INPUTS",
+          "native_admission": "NOT_ESTABLISHED"
+        }
+      },
+      {
+        "log_line": 2302,
+        "timestamp": "2026-12-05T18:27:13.6011575Z",
+        "values": {
+          "schema": "implementaudit.verifier-correspondence.v1",
+          "authority": "NONE"
+        }
+      },
+      {
+        "log_line": 2305,
+        "timestamp": "2026-12-05T18:27:13.6019774Z",
+        "values": {
+          "schema": "implementaudit.verifier-correspondence.v1",
+          "authority": "NONE"
+        }
+      },
+      {
+        "log_line": 2310,
+        "timestamp": "2026-12-05T18:27:13.6029137Z",
+        "values": {
+          "schema": "implementaudit.verifier-correspondence.v1",
+          "authority": "NONE"
+        }
+      },
+      {
+        "log_line": 2335,
+        "timestamp": "2026-12-05T18:28:01.8187721Z",
+        "values": {
+          "scope": "EPHEMERAL_CI_BWRAP_POLICY_OBSERVATION_ONLY",
+          "status": "ACTIVE_POLICY_AND_RECEIPT_RETAINED",
+          "observation_limit": "SNAPSHOT_ONLY_NOT_LAUNCH_EXCLUSION",
+          "retained_until": "EPHEMERAL_VM_DISPOSAL",
+          "kernel_policy_unloaded": false,
+          "receipt_unlinked": false
+        }
+      }
+    ],
+    "setup": {
+      "log_line": 222,
+      "timestamp": "2026-12-05T17:33:00.4062855Z",
+      "record": {
+        "argument_sha256": "202b2d3ebfb664398f158f302c22256000d200c24feceecbe1f3712dcd3c18f5",
+        "arguments": [
+          "--unshare-all",
+          "--unshare-user",
+          "--die-with-parent",
+          "--new-session",
+          "--clearenv",
+          "--cap-drop",
+          "ALL",
+          "--perms",
+          "0755",
+          "--dir",
+          "/proc",
+          "--perms",
+          "0755",
+          "--dir",
+          "/dev",
+          "--proc",
+          "/proc",
+          "--remount-ro",
+          "/proc",
+          "--symlink",
+          "/proc/self/fd",
+          "/dev/fd",
+          "--dev-bind",
+          "/dev/null",
+          "/dev/null",
+          "--remount-ro",
+          "/",
+          "--chdir",
+          "/",
+          "--seccomp",
+          "4"
+        ],
+        "argv": [
+          "/usr/bin/bwrap",
+          "--args",
+          "5",
+          "/__c5_proc_setup_intentionally_absent_target__"
+        ],
+        "authority": "NONE",
+        "classification": "SETUP_REACHED_ABSENT_TARGET",
+        "complete_custody": true,
+        "cwd": "/",
+        "descriptor_restoration": true,
+        "elapsed_seconds": 0.02417235899999781,
+        "environment": {
+          "LANG": "C",
+          "LC_ALL": "C",
+          "PATH": "/usr/bin:/bin",
+          "TZ": "UTC"
+        },
+        "eof": {
+          "stderr": true,
+          "stdout": true
+        },
+        "exit_code": 1,
+        "launcher": {
+          "bytes": 72160,
+          "closing": [
+            66305,
+            4919,
+            33261,
+            1,
+            72160,
+            1796491980311701422,
+            1796491980311701422,
+            0,
+            0
+          ],
+          "current": true,
+          "opening": [
+            66305,
+            4919,
+            33261,
+            1,
+            72160,
+            1796491980311701422,
+            1796491980311701422,
+            0,
+            0
+          ],
+          "sha256": "52231e1caf55bcbc667b269f49c63599a6f7db4767ae6a039580d0ff853db712"
+        },
+        "native_admission": false,
+        "original19_started": false,
+        "overflow": false,
+        "owned_group_absent": true,
+        "parent_closing": {
+          "namespaces": {
+            "mnt": "mnt:[4026531832]",
+            "net": "net:[4026531833]",
+            "pid": "pid:[4026531836]",
+            "user": "user:[4026531837]"
+          },
+          "pgid": 1888,
+          "pid": 2132,
+          "ppid": 2131,
+          "sid": 1888,
+          "status": {
+            "CapAmb": "0000000000000000",
+            "CapBnd": "000001ffffffffff",
+            "CapEff": "000001ffffffffff",
+            "CapInh": "0000000000000000",
+            "CapPrm": "000001ffffffffff",
+            "Gid": "0\t0\t0\t0",
+            "NSpid": "2132",
+            "NStgid": "2132",
+            "NoNewPrivs": "0",
+            "Seccomp": "0",
+            "Seccomp_filters": "0",
+            "Uid": "0\t0\t0\t0"
+          }
+        },
+        "parent_opening": {
+          "namespaces": {
+            "mnt": "mnt:[4026531832]",
+            "net": "net:[4026531833]",
+            "pid": "pid:[4026531836]",
+            "user": "user:[4026531837]"
+          },
+          "pgid": 1888,
+          "pid": 2132,
+          "ppid": 2131,
+          "sid": 1888,
+          "status": {
+            "CapAmb": "0000000000000000",
+            "CapBnd": "000001ffffffffff",
+            "CapEff": "000001ffffffffff",
+            "CapInh": "0000000000000000",
+            "CapPrm": "000001ffffffffff",
+            "Gid": "0\t0\t0\t0",
+            "NSpid": "2132",
+            "NStgid": "2132",
+            "NoNewPrivs": "0",
+            "Seccomp": "0",
+            "Seccomp_filters": "0",
+            "Uid": "0\t0\t0\t0"
+          }
+        },
+        "pidfd_kill": false,
+        "provider_acquired": false,
+        "raw_wait_status": 256,
+        "rusage": {
+          "maxrss_kib": 21192,
+          "system_seconds": 0.000975,
+          "user_seconds": 0.000975
+        },
+        "schema": "dg16.ordinary-setup-capability.v1",
+        "seccomp_sha256": "df124088b9f6eabc9d06654bae67a6b8a09706936ccab78d358d0165a98fe4da",
+        "stderr": "bwrap: execvp /__c5_proc_setup_intentionally_absent_target__: No such file or directory\n",
+        "stdout": "",
+        "stream_bytes": {
+          "stderr": 88,
+          "stdout": 0
+        },
+        "timed_out": false,
+        "wait4_reaped": true
+      }
+    },
+    "c5_input_status": {
+      "authority": "NONE",
+      "current_profile": "FIXED_GENUINE_C5_SHARED_IMAGE_R5_HOSTED_UBUNTU24_SINGLE_COPY_20261105_V1",
+      "deadline_exceeded": false,
+      "descriptor_restoration": true,
+      "disposable_source_root": "/tmp/implementaudit-c5-hosted-inputs-jj2ctn3d",
+      "expected_commit": "39bdde53f0dfb53b5d6a787573412deaa0ef0a80",
+      "loader": {
+        "bytes": 95966,
+        "sha256": "bb1aebebc0497c1bde742c81d3a64197eb58eb91cd3be1c86ad86d04a8f1c790"
+      },
+      "native_admission": false,
+      "original19_started": false,
+      "overall_admission": "UNQUALIFIED",
+      "provider_acquired": false,
+      "provider_imports": 0,
+      "schema": "dg16.hosted-input-prerequisite.v1",
+      "source_receiving": {
+        "outcome": "REFUSED",
+        "reason": "source input byte/entry bound exceeded"
+      }
+    },
+    "source_receiving_limit_already_present_at_2cba": {
+      "overall_admission": "UNQUALIFIED",
+      "source_receiving": {
+        "outcome": "REFUSED",
+        "reason": "source input byte/entry bound exceeded"
+      }
+    },
+    "final_retained_policy": {
+      "log_line": 2335,
+      "timestamp": "2026-12-05T18:28:01.8187721Z",
+      "record": {
+        "kernel_policy_unloaded": false,
+        "loaded": {
+          "implementaudit-c5-bwrap-v1": {
+            "attach": "<unknown>",
+            "mode": "enforce",
+            "sha256": "c7e6cf7fed403be06e8714dc9cde0ad2c8091d9b5f2808f24d409b880b9d9ff9"
+          },
+          "implementaudit-c5-unpriv-bwrap-v1": {
+            "attach": "implementaudit-c5-unpriv-bwrap-v1",
+            "mode": "enforce",
+            "sha256": "363a0c89250d404cf6f18b30f30a3d9fb7879754f9bb89520b8659098e327ed3"
+          }
+        },
+        "observation_limit": "SNAPSHOT_ONLY_NOT_LAUNCH_EXCLUSION",
+        "profile_sha256": "b3f303f76b8f2c097f92ca5e41b6e0126cd34a10df1d5d0e67b9e86e92e322af",
+        "receipt_unlinked": false,
+        "retained_until": "EPHEMERAL_VM_DISPOSAL",
+        "scope": "EPHEMERAL_CI_BWRAP_POLICY_OBSERVATION_ONLY",
+        "status": "ACTIVE_POLICY_AND_RECEIPT_RETAINED"
+      }
+    },
+    "later_vm_disposal_observed": false,
+    "expected_adverse_controls": "UNKNOWN and rollback-failure fixture observations remain their recorded test-control outcomes; the decisive unhandled failure is the portal source-contract traceback, not those intentionally adverse controls."
+  },
+  "unchanged_findings": "Prior registry/filing/scientific bounded findings and product99658 qualification remain tied to their original subjects. f06 full-candidate qualification is failed; no user-reserved accepting/integration/closure/deletion decision is supplied.",
+  "reviewer_actions": "One terminal run/jobs snapshot and one complete job-log GET. Read immutable source blobs and existing logs; write only outside-source evidence. No source edits, external mutations, tests, canonical runs, reruns or new campaigns.",
+  "evidence_files": [
+    {
+      "path": "RECEIVING-WINDOW.json",
+      "bytes": 697,
+      "sha256": "39fd04973312b8f95b79c1dc38298db15db99a1638b303b6edc94d915932055a"
+    },
+    {
+      "path": "SOURCE-CONTRACT-DIAGNOSIS.json",
+      "bytes": 7993,
+      "sha256": "959ce92efd31dff9fd52d76338248e0f43c0157fb876e0b4aab99d67055dc5e7"
+    },
+    {
+      "path": "job-145762396625.log",
+      "bytes": 347421,
+      "sha256": "e5e26910ffd6ea55dca432720991769928c80f890bde5ceea328e0ab83bacda5"
+    },
+    {
+      "path": "parsed-json-receipts.json",
+      "bytes": 164395,
+      "sha256": "d22743183e28f5b91dc2cb6f11ea589b7573b8ff9313353529fb1c20dfa7d29e"
+    },
+    {
+      "path": "prior-publication-published-commit.json",
+      "bytes": 1711,
+      "sha256": "3435fbcea6cbe2cb637d63288c9a4311f01657ba129fcc1493b76568839632e7"
+    },
+    {
+      "path": "prior-publication-synthetic-merge-commit.json",
+      "bytes": 2751,
+      "sha256": "4a3ebc4daa266b31c6d2019cc310ba85d31eeb59561c69cbdc205bf5f36e1b74"
+    },
+    {
+      "path": "run47548464672-jobs.json",
+      "bytes": 3222,
+      "sha256": "046ee98931f25f7da02c18d4140cfd9d2c7a893e020836e2ed1fbaa6a4825c02"
+    },
+    {
+      "path": "run47548464672.json",
+      "bytes": 14634,
+      "sha256": "8b89872d66fee612ad004e3224ecc18bf1b4abaa7d3193d8f3d6f641f1e59583"
+    }
+  ]
+}

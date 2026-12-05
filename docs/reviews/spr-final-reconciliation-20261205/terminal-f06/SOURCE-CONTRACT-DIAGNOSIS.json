@@ -1,0 +1,140 @@
+{
+  "subject_commit": "f06af074163b33ac5364de6e07f87b6e91266240",
+  "subject_tree": "0aa988c712c2fe59303a69e74221e22e23400dc0",
+  "method": "Read immutable Git blobs; parse literal contract assignments with a restricted AST evaluator. No import, execution, tests or code modifications.",
+  "contracts": {
+    "PROFILE": "DOCS_PORTAL_TEST_V1",
+    "COMPOSED_PROFILE": "DOCS_PORTAL_TEST_V2",
+    "CURRENT_PROFILE": "DOCS_PORTAL_TEST_V3",
+    "PACKED_PROFILES": [
+      "DOCS_PORTAL_TEST_V2",
+      "DOCS_PORTAL_TEST_V3"
+    ],
+    "SOURCE_PINS": {
+      "scripts/build-docs-portal.py": "e7d38cd1a44b7a435e67de6e5bfae2f96c1be5968b7237e2deaf8681935cfd9a",
+      "scripts/check-docs-portal.py": "83fc7248cba28f6c2e0db63da6ea453c8ada628e3ab371b78d9be1b209aeaf84",
+      "tests/docs-portal.test.sh": "e4e2bdcf01a0e9a64bd18e4abcdbd0d6b48806f014c6750824a437fa371908d7",
+      "scripts/verify-docs-portal.sh": "8dee1bbb3aeab177c261fa6fcfe1f79b6a2d9b277068a11eddf9b144540b3ecb"
+    },
+    "COMPOSED_SOURCE_PINS": {
+      "scripts/build-docs-portal.py": "e7d38cd1a44b7a435e67de6e5bfae2f96c1be5968b7237e2deaf8681935cfd9a",
+      "scripts/check-docs-portal.py": "83fc7248cba28f6c2e0db63da6ea453c8ada628e3ab371b78d9be1b209aeaf84",
+      "tests/docs-portal.test.sh": "b38b4de3ef03352f75c7c2094637471bf2bd05e45ca3f69a0c709dde6f5b91b3",
+      "scripts/verify-docs-portal.sh": "8dee1bbb3aeab177c261fa6fcfe1f79b6a2d9b277068a11eddf9b144540b3ecb",
+      "scripts/check-evolved-programme-docs.py": "f3165fd939d63f78eb53de3fc53cf9bed461a4f3055d3e01262da4506c81ec33",
+      "scripts/check-public-claim-boundaries.sh": "88dc668e9f645647bead9d85061b9a915a09be49f9f0eb0c758c8b39a191e4f2"
+    },
+    "SOURCE_CONTRACTS": {
+      "DOCS_PORTAL_TEST_V1": {
+        "scripts/build-docs-portal.py": "e7d38cd1a44b7a435e67de6e5bfae2f96c1be5968b7237e2deaf8681935cfd9a",
+        "scripts/check-docs-portal.py": "83fc7248cba28f6c2e0db63da6ea453c8ada628e3ab371b78d9be1b209aeaf84",
+        "tests/docs-portal.test.sh": "e4e2bdcf01a0e9a64bd18e4abcdbd0d6b48806f014c6750824a437fa371908d7",
+        "scripts/verify-docs-portal.sh": "8dee1bbb3aeab177c261fa6fcfe1f79b6a2d9b277068a11eddf9b144540b3ecb"
+      },
+      "DOCS_PORTAL_TEST_V2": {
+        "scripts/build-docs-portal.py": "e7d38cd1a44b7a435e67de6e5bfae2f96c1be5968b7237e2deaf8681935cfd9a",
+        "scripts/check-docs-portal.py": "83fc7248cba28f6c2e0db63da6ea453c8ada628e3ab371b78d9be1b209aeaf84",
+        "tests/docs-portal.test.sh": "b38b4de3ef03352f75c7c2094637471bf2bd05e45ca3f69a0c709dde6f5b91b3",
+        "scripts/verify-docs-portal.sh": "8dee1bbb3aeab177c261fa6fcfe1f79b6a2d9b277068a11eddf9b144540b3ecb",
+        "scripts/check-evolved-programme-docs.py": "f3165fd939d63f78eb53de3fc53cf9bed461a4f3055d3e01262da4506c81ec33",
+        "scripts/check-public-claim-boundaries.sh": "88dc668e9f645647bead9d85061b9a915a09be49f9f0eb0c758c8b39a191e4f2"
+      },
+      "DOCS_PORTAL_TEST_V3": {
+        "scripts/build-docs-portal.py": "e7d38cd1a44b7a435e67de6e5bfae2f96c1be5968b7237e2deaf8681935cfd9a",
+        "scripts/check-docs-portal.py": "77003039623b1d1bea12eb85206f17ebbd115e36dd5323f3eac73bf1dc016c50",
+        "tests/docs-portal.test.sh": "b38b4de3ef03352f75c7c2094637471bf2bd05e45ca3f69a0c709dde6f5b91b3",
+        "scripts/verify-docs-portal.sh": "8dee1bbb3aeab177c261fa6fcfe1f79b6a2d9b277068a11eddf9b144540b3ecb",
+        "scripts/check-evolved-programme-docs.py": "f3165fd939d63f78eb53de3fc53cf9bed461a4f3055d3e01262da4506c81ec33",
+        "scripts/check-public-claim-boundaries.sh": "88dc668e9f645647bead9d85061b9a915a09be49f9f0eb0c758c8b39a191e4f2"
+      }
+    }
+  },
+  "source_pin_comparison": [
+    {
+      "path": "scripts/build-docs-portal.py",
+      "v3_pin": "e7d38cd1a44b7a435e67de6e5bfae2f96c1be5968b7237e2deaf8681935cfd9a",
+      "f06_sha256": "e7d38cd1a44b7a435e67de6e5bfae2f96c1be5968b7237e2deaf8681935cfd9a",
+      "f06_bytes": 32530,
+      "f06_matches": true,
+      "qualified99658_sha256": "e7d38cd1a44b7a435e67de6e5bfae2f96c1be5968b7237e2deaf8681935cfd9a",
+      "prior2cba_sha256": "e7d38cd1a44b7a435e67de6e5bfae2f96c1be5968b7237e2deaf8681935cfd9a"
+    },
+    {
+      "path": "scripts/check-docs-portal.py",
+      "v3_pin": "77003039623b1d1bea12eb85206f17ebbd115e36dd5323f3eac73bf1dc016c50",
+      "f06_sha256": "77003039623b1d1bea12eb85206f17ebbd115e36dd5323f3eac73bf1dc016c50",
+      "f06_bytes": 77451,
+      "f06_matches": true,
+      "qualified99658_sha256": "77003039623b1d1bea12eb85206f17ebbd115e36dd5323f3eac73bf1dc016c50",
+      "prior2cba_sha256": "77003039623b1d1bea12eb85206f17ebbd115e36dd5323f3eac73bf1dc016c50"
+    },
+    {
+      "path": "tests/docs-portal.test.sh",
+      "v3_pin": "b38b4de3ef03352f75c7c2094637471bf2bd05e45ca3f69a0c709dde6f5b91b3",
+      "f06_sha256": "93593ea76f6a9519eeb91c4e6895f89dd4fa72f63b2fcaa7e4ca1f1748eaa2fe",
+      "f06_bytes": 61153,
+      "f06_matches": false,
+      "qualified99658_sha256": "b38b4de3ef03352f75c7c2094637471bf2bd05e45ca3f69a0c709dde6f5b91b3",
+      "prior2cba_sha256": "b38b4de3ef03352f75c7c2094637471bf2bd05e45ca3f69a0c709dde6f5b91b3"
+    },
+    {
+      "path": "scripts/verify-docs-portal.sh",
+      "v3_pin": "8dee1bbb3aeab177c261fa6fcfe1f79b6a2d9b277068a11eddf9b144540b3ecb",
+      "f06_sha256": "8dee1bbb3aeab177c261fa6fcfe1f79b6a2d9b277068a11eddf9b144540b3ecb",
+      "f06_bytes": 646,
+      "f06_matches": true,
+      "qualified99658_sha256": "8dee1bbb3aeab177c261fa6fcfe1f79b6a2d9b277068a11eddf9b144540b3ecb",
+      "prior2cba_sha256": "8dee1bbb3aeab177c261fa6fcfe1f79b6a2d9b277068a11eddf9b144540b3ecb"
+    },
+    {
+      "path": "scripts/check-evolved-programme-docs.py",
+      "v3_pin": "f3165fd939d63f78eb53de3fc53cf9bed461a4f3055d3e01262da4506c81ec33",
+      "f06_sha256": "f3165fd939d63f78eb53de3fc53cf9bed461a4f3055d3e01262da4506c81ec33",
+      "f06_bytes": 19103,
+      "f06_matches": true,
+      "qualified99658_sha256": "f3165fd939d63f78eb53de3fc53cf9bed461a4f3055d3e01262da4506c81ec33",
+      "prior2cba_sha256": "f3165fd939d63f78eb53de3fc53cf9bed461a4f3055d3e01262da4506c81ec33"
+    },
+    {
+      "path": "scripts/check-public-claim-boundaries.sh",
+      "v3_pin": "88dc668e9f645647bead9d85061b9a915a09be49f9f0eb0c758c8b39a191e4f2",
+      "f06_sha256": "6c3e4b4f01f7b902d70e1a17a2720aaee6c43933103f5d2b3eac9a3576cf25a5",
+      "f06_bytes": 17880,
+      "f06_matches": false,
+      "qualified99658_sha256": "88dc668e9f645647bead9d85061b9a915a09be49f9f0eb0c758c8b39a191e4f2",
+      "prior2cba_sha256": "88dc668e9f645647bead9d85061b9a915a09be49f9f0eb0c758c8b39a191e4f2"
+    }
+  ],
+  "source_owners": [
+    {
+      "path": "scripts/portal-event-capture.py",
+      "sha256": "efe7e5372656743b79f7e260b2ed3a8bfe3c4265bdc131e1fb50c97f863dcb65",
+      "bytes": 59797,
+      "git_blob": "6688607590b54e992bc93508d357fbd9c21b5aa1"
+    },
+    {
+      "path": "tests/work-graph-verifier-cases.py",
+      "sha256": "a4602c68f70572a94d5a3c1a556b9ab1b4f561053e79402469a47713375fa711",
+      "bytes": 173891,
+      "git_blob": "1da59902c3b4b0e02bee95b5a01517a3ff147a35"
+    },
+    {
+      "path": "scripts/qualify-work-graph-verifier.py",
+      "sha256": "b5a3fb17b1be72ead4168d965403d93a1127c2367a7c54876cc89bebe6c760e0",
+      "bytes": 279440,
+      "git_blob": "5e0dd03cada93b709a3691dcfee9f24aed5e2d5b"
+    },
+    {
+      "path": "scripts/verify-package.sh",
+      "sha256": "ea132140d64d2714f5a54356c4b79cd05dd2b32017c38cd2307115adc7ec6978",
+      "bytes": 44184,
+      "git_blob": "cc4d076f4874e93f478db97675555cc373929540"
+    }
+  ],
+  "mismatches": [
+    "tests/docs-portal.test.sh",
+    "scripts/check-public-claim-boundaries.sh"
+  ],
+  "recommended_contract": "Preserve V1/V2/V3 exact mapping and add V4 inherited from V3 with the two reviewed f06 digests; same plan, limits, strict acquisition/currentness/execution/receiving checks.",
+  "superseded_initial_recommendation": "Updating V3 itself would break supported current receiving of retained V3 requests because verify->validate_request checks exact profile digests. That initial recommendation is explicitly withdrawn."
+}
