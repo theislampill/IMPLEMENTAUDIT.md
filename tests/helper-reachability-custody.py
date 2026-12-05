@@ -48,7 +48,7 @@ def case(kind,success,diagnostic=''):
                         elif kind=='classification-projection-divergence':
                             value=[(p,d.replace(b'|S|stack-diagnosis|',b'|R|stack-diagnosis|') if p=='references/repo-state-comparison.md' else d,m) for p,d,m in value]
                         elif kind=='governor-command-projection-divergence':
-                            value=[(p,d.replace(b'`python scripts/resolve-internal-skill.py',b'`echo python scripts/resolve-internal-skill.py') if p=='SKILL.md' else d,m) for p,d,m in value]
+                            value=[(p,d.replace(b'python -I -B scripts/resolve-internal-skill.py',b'echo python -I -B scripts/resolve-internal-skill.py') if p=='references/routing.md' else d,m) for p,d,m in value]
                     return value
                 scope['artifact_payload_entries']=entries
                 return

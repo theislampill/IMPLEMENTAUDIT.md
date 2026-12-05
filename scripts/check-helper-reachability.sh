@@ -554,6 +554,7 @@ for helper, mode in mode_rows:
             raise SystemExit(f"check-helper-reachability: mode caller does not invoke exact mode: {helper} {mode}")
 
 governor_command = None
+alias_command = None
 diagnostic_command = None
 for helper in helpers:
     row = rows[helper]
@@ -575,13 +576,20 @@ for helper in helpers:
     if helper == "resolve-internal-skill.py" and applicability == "internal-library":
         expected_owner = "S#governor-routed-internal-cognition"
         expected_arguments = "--governor SKILL.md --child <child>"
-        command = python_command(helper, row["arguments"], owner_content)
+        guide = "references/routing.md#executing-package-selection-and-physical-host-aliases"
+        _guide_path, guide_content = selected_owner(guide, helper, "governor command owner")
+        command = python_command(helper, row["arguments"], guide_content)
+        alias_arguments = ("--governor <skill-dir>/SKILL.md --child <child> "
+                           "--expected-inventory-sha256 <independently-received-inventory-sha256>")
+        alias_command = python_command(helper, alias_arguments, guide_content)
         if (row["owner"] != expected_owner or row["caller"] != expected_owner
                 or row["arguments"] != expected_arguments or command is None
+                or alias_command is None or not {"-I", "-B"} <= set(alias_command[0])
                 or row["trigger"] != "child-resolution" or row["boundary"] != "no-load-credit"
                 or not all(token in owner_content for token in
                     ("Before loading one child", "The resolver refuses missing/extra children",
-                     "governor re-derives current state", "source/canonical layouts load"))):
+                     "governor re-derives current state", "source/canonical layouts load",
+                     "Resolve via\n`references/routing.md`: canonical CLI, or independently pinned standalone alias:"))):
             raise SystemExit("check-helper-reachability: governor resolver command/trigger/consequence absent")
         governor_command = command
         continue
@@ -645,7 +653,7 @@ if not census_only:
     # These bounded source probes execute the documented Python commands from
     # the actual projected owner. They do not claim an installed agent event,
     # child LOAD/USE, native admission, or that Markdown dispatches itself.
-    if governor_command is None or diagnostic_command is None:
+    if governor_command is None or alias_command is None or diagnostic_command is None:
         raise SystemExit("check-helper-reachability: Python route probe lacks supported owner commands")
     def run_python(command, governor_dir, values, expected_success, expected_output=None):
         options, operand, arguments, member = command
@@ -744,6 +752,26 @@ if not census_only:
                 child_path = (projected / "skills" / child / "SKILL.md" if prefix else
                               governor_dir / "internal-procedures" / (child + ".md"))
                 run_python(governor_command, governor_dir, {"<child>": child}, True, str(child_path.resolve()))
+            if role == "standalone_compatibility":
+                # Freeze the generated source inventory before creating this
+                # complete host-depth candidate. This proves the extracted
+                # documented command, never actual host selection or LOAD.
+                inventory = package_owner.inventory_bytes(
+                    role, package, package_owner.source_identity(root), projection_entries[role])
+                expected_pin = hashlib.sha256(inventory).hexdigest()
+                alias_dir = Path(temporary) / "alias-host/skills/remote-skills/skill-selected"
+                for member, data, _mode in projection_entries[role]:
+                    target = alias_dir / member
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    target.write_bytes(data)
+                (alias_dir / "IMPLEMENTAUDIT_INVENTORY.json").write_bytes(inventory)
+                for alias_child in package["required_skills"][1:]:
+                    values = {"<child>": alias_child,
+                              "<independently-received-inventory-sha256>": expected_pin}
+                    expected = alias_dir / "internal-procedures" / (alias_child + ".md")
+                    run_python(alias_command, alias_dir, values, True, str(expected.resolve()))
+                values["<independently-received-inventory-sha256>"] = "0" * 64
+                run_python(alias_command, alias_dir, values, False)
             child_path.unlink()  # fixture-only missing-child boundary
             run_python(governor_command, governor_dir, {"<child>": child}, False)
             run_python(diagnostic_command, governor_dir, {"<identity>": "R30"}, True, "R001E")  # legacy alias control

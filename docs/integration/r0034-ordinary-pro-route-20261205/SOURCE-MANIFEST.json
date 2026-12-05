@@ -1,0 +1,79 @@
+{
+  "schema": "r0034.changed-source.v1",
+  "base_commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+  "base_tree": "02462b2e247ccd3323c92d0244ef184c68098ad6",
+  "methodology_commit": "9aae07cb790ad61d95d543453417070c5363682d",
+  "branch": "pro/r0034-ordinary-route-20261205",
+  "source_files": [
+    {
+      "path": "fixtures/semantic-preservation/cases.json",
+      "bytes": 29580,
+      "sha256": "0ba4f14cb0714fb7434196364aa799aaf4021c4d7f9f43f305773beed3f7a95f",
+      "base_sha256": "32ff76038d42bee5b51352da760708c8fb6789960eec8e3552f1290d91814b46"
+    },
+    {
+      "path": "scripts/check-helper-reachability.sh",
+      "bytes": 51038,
+      "sha256": "e7726f5acde8d5ab110d4e85d4a0878c2ced1aed51a272f7cdf1a345f2721841",
+      "base_sha256": "95129a86710820c01d022d4460da27c9492549a75a91314c494e9121f9100354"
+    },
+    {
+      "path": "skills/implementaudit/SKILL.md",
+      "bytes": 21249,
+      "sha256": "dc24e2dfb9df09fe1ec304cf914706aad7a9082fb2a22010366057d84e962710",
+      "base_sha256": "f48feeb938a21516c7757915d59e313f49911acbbb587ce0b815fb14b5610bb7"
+    },
+    {
+      "path": "skills/implementaudit/references/routing.md",
+      "bytes": 21056,
+      "sha256": "d66ecf7311a4c8fb9a3e965c7340e69ad48389d45b9c247f5d1d077a8e95c40e",
+      "base_sha256": "3bcb44f11ec26370d4330f95d06a38c4267403a58757f818e69970cd9a026222"
+    },
+    {
+      "path": "skills/implementaudit/scripts/resolve-internal-skill.py",
+      "bytes": 17715,
+      "sha256": "565ff82248e78271ea20b9685b55e2124d95e798fdfa9b4a7877fe246402887c",
+      "base_sha256": "97ce587a295cfa0f13276a8dfccf63ca9f679352fdcf0d769a095eab5284b67d"
+    },
+    {
+      "path": "tests/helper-reachability-custody.py",
+      "bytes": 4945,
+      "sha256": "61e7a0240543c5865d16c1800462cf009a17deb19ef5f8a79d0b42cd5cccc076",
+      "base_sha256": "127b0c1ac83bcc31733ebfd2ca0c8d83b2edeb61fa2fd5c7ced1415b72955012"
+    },
+    {
+      "path": "tests/helper-reachability-successor.py",
+      "bytes": 13268,
+      "sha256": "7e306a21effe341a12832a9e2ada1e2d8e0c6c90fa0f02762f0114df4d194df9",
+      "base_sha256": "f6a40ad00c88b3213e7787a6a187786f7406a339fd0ee81d67c18a287c41b2dd"
+    },
+    {
+      "path": "tests/internal-skill-routing.test.sh",
+      "bytes": 35293,
+      "sha256": "6d1c93bfa20c27a60acb738729d77653fa9abc25688fb2da9e4e74a4e337548d",
+      "base_sha256": "35f75fc3b61d1aeb46ae4a39cbc98348826678f26e6201c1db013dab5c02adc3"
+    },
+    {
+      "path": "tests/internal-skill-standalone-alias.py",
+      "bytes": 17747,
+      "sha256": "dcae53d2856556e0e8123a4ed4e6a4e9d21df0c708a03f27b5df1506a6f16988",
+      "base_sha256": null
+    }
+  ],
+  "unchanged_protected_owner_paths": [
+    "skills/implementaudit/scripts/claim-run.sh",
+    "skills/implementaudit/scripts/claim-run-rotation.py",
+    "skills/implementaudit/references/continuity.md",
+    "skills/audit-state/SKILL.md",
+    "skills/audit-assess/SKILL.md",
+    "skills/audit-implement/SKILL.md",
+    "skills/audit-andon/SKILL.md",
+    "source-peers",
+    "scripts/package-contract.py",
+    "scripts/install-codex-from-release.sh",
+    "scripts/install-plugin-from-release.sh",
+    "package/implementaudit-package.json"
+  ],
+  "protected_comparison": "exact git diff empty against base; not native runtime qualification",
+  "final_commit_binding": "Draft PR and publication receipt bind the enclosing committed source and clean artifacts."
+}

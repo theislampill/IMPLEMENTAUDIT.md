@@ -1,0 +1,355 @@
+{
+  "scope": "partial implementation; complete Pro route INCOMPLETE",
+  "baseline": {
+    "actual_installed_resolution": "FAIL",
+    "current_canonical_resolution": "PASS",
+    "current_cheap_allocation": "PASS_COMPONENT_ONLY",
+    "current_controller_initialization": "FAIL_WITH_RETAINED_PARTIAL_EFFECTS"
+  },
+  "aliases": {
+    "initial_controls": 46,
+    "initial_failed": 0,
+    "final_controls": 62,
+    "final_failed": 0,
+    "independent_component_controls": 13,
+    "independent_component_failed": 0
+  },
+  "full_local_gate": {
+    "name": "verify-package-final",
+    "argv": [
+      "bash",
+      "scripts/verify-package.sh"
+    ],
+    "exit": 1,
+    "log": "verify-package-final.log"
+  },
+  "full_local_terminal": "continuity-contract.test: initial controller claim failed",
+  "inner_diagnosis_source": "Separate direct baseline B04; full wrapper suppresses inner diagnosis. No replay to obtain it.",
+  "bootstrap": {
+    "lines": 401,
+    "bytes": 21249,
+    "byte_cap": 22000,
+    "semantic_reserve_bytes": 751,
+    "minimum_semantic_reserve_bytes": 741
+  },
+  "semantic_binding_refresh": {
+    "scope": "current WORKTREE source binding refresh only",
+    "baseline": "semantic-baseline-complete.log:21/21",
+    "old_sha256": "f48feeb938a21516c7757915d59e313f49911acbbb587ce0b815fb14b5610bb7",
+    "new_sha256": "dc24e2dfb9df09fe1ec304cf914706aad7a9082fb2a22010366057d84e962710",
+    "changed_references": [
+      "$.exact_literal_evidence.canonical-event-token.owner",
+      "$.evidence_profiles.lean-current.consumers[0]",
+      "$.evidence_profiles.lean-same-owner-equivalent.consumers[0]",
+      "$.evidence_profiles.lean-lost.after",
+      "$.evidence_profiles.unshipped-owner.consumers[0]",
+      "$.evidence_profiles.nonexistent-owner.consumers[0]",
+      "$.evidence_profiles.broken-consumer.consumers[0]",
+      "$.evidence_profiles.safe-progressive.before",
+      "$.evidence_profiles.safe-progressive.consumers[0]",
+      "$.evidence_profiles.exact-marker-changed.before",
+      "$.evidence_profiles.exact-marker-broken-consumer.before",
+      "$.evidence_profiles.exact-marker-broken-consumer.after",
+      "$.evidence_profiles.held-out-fails.consumers[0]",
+      "$.evidence_profiles.optional-only.consumers[0]"
+    ],
+    "evaluator_changed": false,
+    "expected_dispositions_changed": false,
+    "governed_anchors_changed": false
+  },
+  "criteria": {
+    "A1": "INCOMPLETE",
+    "A2": "INCOMPLETE",
+    "A3": "INCOMPLETE",
+    "A4": "INCOMPLETE",
+    "A5": "INCOMPLETE",
+    "A6": "INCOMPLETE",
+    "A7": "INCOMPLETE",
+    "A8": "INCOMPLETE",
+    "A9": "INCOMPLETE",
+    "A10": "INCOMPLETE",
+    "A11": "INCOMPLETE",
+    "A12": "INCOMPLETE"
+  },
+  "native_qualification": false,
+  "owner_acceptance": false,
+  "attempt_groups": {
+    "focused": {
+      "results.json": [
+        {
+          "name": "diff-check",
+          "argv": [
+            "git",
+            "diff",
+            "--check"
+          ],
+          "exit": 0,
+          "log": "/workspace/scratch/87798bd8c04f/receiving/focused/diff-check.log"
+        },
+        {
+          "name": "agents-budget",
+          "argv": [
+            "bash",
+            "scripts/check-agents-bootstrap-budget.sh"
+          ],
+          "exit": 0,
+          "log": "/workspace/scratch/87798bd8c04f/receiving/focused/agents-budget.log"
+        },
+        {
+          "name": "agents-budget-tests",
+          "argv": [
+            "bash",
+            "tests/agents-bootstrap-budget.test.sh"
+          ],
+          "exit": 0,
+          "log": "/workspace/scratch/87798bd8c04f/receiving/focused/agents-budget-tests.log"
+        },
+        {
+          "name": "skill-budget",
+          "argv": [
+            "bash",
+            "scripts/check-skill-bootstrap-budget.sh"
+          ],
+          "exit": 0,
+          "log": "/workspace/scratch/87798bd8c04f/receiving/focused/skill-budget.log"
+        },
+        {
+          "name": "skill-budget-tests",
+          "argv": [
+            "bash",
+            "tests/skill-bootstrap-budget.test.sh"
+          ],
+          "exit": 0,
+          "log": "/workspace/scratch/87798bd8c04f/receiving/focused/skill-budget-tests.log"
+        },
+        {
+          "name": "dogfood-contract",
+          "argv": [
+            "bash",
+            "scripts/check-dogfood-bootstrap-contract.sh"
+          ],
+          "exit": 0,
+          "log": "/workspace/scratch/87798bd8c04f/receiving/focused/dogfood-contract.log"
+        },
+        {
+          "name": "dogfood-contract-tests",
+          "argv": [
+            "bash",
+            "tests/dogfood-bootstrap-contract.test.sh"
+          ],
+          "exit": 0,
+          "log": "/workspace/scratch/87798bd8c04f/receiving/focused/dogfood-contract-tests.log"
+        },
+        {
+          "name": "validation-registry",
+          "argv": [
+            "bash",
+            "scripts/check-validation-registry.sh"
+          ],
+          "exit": 0,
+          "log": "/workspace/scratch/87798bd8c04f/receiving/focused/validation-registry.log"
+        },
+        {
+          "name": "skill-layout",
+          "argv": [
+            "bash",
+            "tests/skill-layout-contract.test.sh"
+          ],
+          "exit": 0,
+          "log": "/workspace/scratch/87798bd8c04f/receiving/focused/skill-layout.log"
+        },
+        {
+          "name": "helper-reachability",
+          "argv": [
+            "bash",
+            "tests/helper-reachability.test.sh"
+          ],
+          "exit": 0,
+          "log": "/workspace/scratch/87798bd8c04f/receiving/focused/helper-reachability.log"
+        },
+        {
+          "name": "installed-self-contained",
+          "argv": [
+            "bash",
+            "scripts/check-installed-payload-self-contained.sh"
+          ],
+          "exit": 0,
+          "log": "/workspace/scratch/87798bd8c04f/receiving/focused/installed-self-contained.log"
+        },
+        {
+          "name": "internal-routing",
+          "argv": [
+            "bash",
+            "tests/internal-skill-routing.test.sh"
+          ],
+          "exit": 0,
+          "log": "/workspace/scratch/87798bd8c04f/receiving/focused/internal-routing.log"
+        }
+      ]
+    },
+    "final-gates": {
+      "focused-results.json": [
+        {
+          "name": "diff-check",
+          "argv": [
+            "git",
+            "diff",
+            "--check"
+          ],
+          "exit": 0,
+          "log": "diff-check.log"
+        },
+        {
+          "name": "skill-budget",
+          "argv": [
+            "bash",
+            "scripts/check-skill-bootstrap-budget.sh"
+          ],
+          "exit": 0,
+          "log": "skill-budget.log"
+        },
+        {
+          "name": "skill-budget-tests",
+          "argv": [
+            "bash",
+            "tests/skill-bootstrap-budget.test.sh"
+          ],
+          "exit": 0,
+          "log": "skill-budget-tests.log"
+        },
+        {
+          "name": "dogfood-contract",
+          "argv": [
+            "bash",
+            "tests/dogfood-bootstrap-contract.test.sh"
+          ],
+          "exit": 0,
+          "log": "dogfood-contract.log"
+        },
+        {
+          "name": "validation-registry",
+          "argv": [
+            "bash",
+            "scripts/check-validation-registry.sh"
+          ],
+          "exit": 0,
+          "log": "validation-registry.log"
+        },
+        {
+          "name": "helper-reachability",
+          "argv": [
+            "bash",
+            "tests/helper-reachability.test.sh"
+          ],
+          "exit": 1,
+          "log": "helper-reachability.log"
+        },
+        {
+          "name": "internal-routing",
+          "argv": [
+            "bash",
+            "tests/internal-skill-routing.test.sh"
+          ],
+          "exit": 0,
+          "log": "internal-routing.log"
+        }
+      ]
+    },
+    "caller-join-gates": {
+      "added-lines-corrected-result.json": {
+        "name": "added-lines-corrected",
+        "argv": [
+          "bash",
+          "scripts/check-added-lines-clean.sh",
+          "HEAD"
+        ],
+        "exit": 0,
+        "log": "added-lines-corrected.log"
+      },
+      "helper-reachability-revised-result.json": {
+        "name": "helper-reachability-revised",
+        "argv": [
+          "bash",
+          "tests/helper-reachability.test.sh"
+        ],
+        "exit": 0,
+        "log": "helper-reachability-revised.log"
+      },
+      "results.json": [
+        {
+          "name": "diff-check",
+          "argv": [
+            "git",
+            "diff",
+            "--check"
+          ],
+          "exit": 0,
+          "log": "diff-check.log"
+        },
+        {
+          "name": "skill-budget",
+          "argv": [
+            "bash",
+            "scripts/check-skill-bootstrap-budget.sh"
+          ],
+          "exit": 0,
+          "log": "skill-budget.log"
+        },
+        {
+          "name": "helper-reachability",
+          "argv": [
+            "bash",
+            "tests/helper-reachability.test.sh"
+          ],
+          "exit": 1,
+          "log": "helper-reachability.log"
+        },
+        {
+          "name": "internal-routing",
+          "argv": [
+            "bash",
+            "tests/internal-skill-routing.test.sh"
+          ],
+          "exit": 0,
+          "log": "internal-routing.log"
+        }
+      ],
+      "semantic-refreshed-result.json": {
+        "name": "semantic-refreshed",
+        "argv": [
+          "bash",
+          "fixtures/semantic-preservation/test-cases.sh"
+        ],
+        "exit": 0,
+        "log": "semantic-refreshed.log"
+      },
+      "verify-package-corrected-result.json": {
+        "name": "verify-package-corrected",
+        "argv": [
+          "bash",
+          "scripts/verify-package.sh"
+        ],
+        "exit": 1,
+        "log": "verify-package-corrected.log"
+      },
+      "verify-package-final-result.json": {
+        "name": "verify-package-final",
+        "argv": [
+          "bash",
+          "scripts/verify-package.sh"
+        ],
+        "exit": 1,
+        "log": "verify-package-final.log"
+      },
+      "verify-package-result.json": {
+        "name": "verify-package",
+        "argv": [
+          "bash",
+          "scripts/verify-package.sh"
+        ],
+        "exit": 1,
+        "log": "verify-package.log"
+      }
+    }
+  }
+}
