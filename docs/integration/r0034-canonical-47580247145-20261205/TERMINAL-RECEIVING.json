@@ -1,0 +1,89 @@
+{
+  "schema": "r0034-canonical-terminal-receiving-v1",
+  "received_at_utc": "2026-12-05T23:14:16.301Z",
+  "repository": "theislampill/IMPLEMENTAUDIT.md",
+  "run_id": 47580247145,
+  "run_number": 800,
+  "attempt": 1,
+  "job_id": 145862811915,
+  "status": "completed",
+  "conclusion": "failure",
+  "event": "pull_request",
+  "source_head": "b73e435dbe4ef0cc1325c44e088ff217dc17ffe7",
+  "actual_checkout": "e59c4ec33efb1c9cff3b2a2c130ea8c3af592ce0",
+  "actual_tree": "e4eb19cf873d9e2204c40fe03112fdddb232e5af",
+  "actual_checkout_received_from": "complete raw checkout ref, git checkout and git log -1 --format=%H; independently received merge object",
+  "log": {
+    "bytes": 89053,
+    "sha256": "a5b116ef3e763308b85c35c92c091de1bab51899b465b046aae00fca11ef1d56",
+    "git_blob": "78cceb94d048df12960839e997375071985664bf",
+    "lines": 506,
+    "complete": true,
+    "encoding": "UTF-8; provider-decoded log preserves leading BOM"
+  },
+  "artifacts": 0,
+  "actual_top_level_failure": {
+    "command": "bash scripts/verify-package.sh",
+    "exit_code": 1,
+    "at": "2026-12-05T23:07:37.8201821Z",
+    "test": "tests/R000B-R001E-review-heldouts.test.sh",
+    "labels": [
+      "dead-static-invocation-with-copied-terminal-diagnostic-lost",
+      "stalled-authority-process-tree-diagnostic-lost",
+      "stalled-authority-process-tree-child-cleanup-unverified",
+      "inert-lambda-generator-empty-listcomp-rejects-live-route"
+    ]
+  },
+  "finite_receiving": {
+    "continuity_description_actual": "PASS",
+    "continuity_negative_controls": 22,
+    "full_continuity_contract_test": "PASS in this exact canonical log at 23:05:37.1439411Z",
+    "continuity_transport": "SUPPORTED_CONSTRUCTED_TRANSPORT; not authentic host-event evidence",
+    "c5_current_execution_binding": "Previous unsupported compiler-member refusal passed; observation advanced to host/source receiving",
+    "c5_overall_admission": "UNQUALIFIED",
+    "c5_native_admission": false,
+    "c5_provider_acquired": false,
+    "c5_provider_imports": 0,
+    "c5_original19_started": false,
+    "c5_source_receiving": {
+      "outcome": "REFUSED",
+      "reason": "source input byte/entry bound exceeded"
+    },
+    "c5_nss": {
+      "identity": {
+        "egid": 0,
+        "euid": 0,
+        "gid": 0,
+        "uid": 0
+      },
+      "match": false,
+      "reason": "C5 provider actual passwd NSS is not files-only"
+    },
+    "c5_full_startup": {
+      "match": false,
+      "reason": "C5 provider startup/native pin changed: /etc/ld.so.cache"
+    }
+  },
+  "scope": {
+    "c5_bounds_and_nss": "Identical source-bound refusal and NSS files-only refusal present in successful SPR canonical47559874588; inherited native-scope nonqualification, no bound inflation or host repinning authorized",
+    "c5_startup": "Unqualified in both subjects; SPR missing pinned hosted-Python path, current /etc/ld.so.cache mismatch",
+    "setup_absent_target": "The intentional absent-target setup child exit1 is separately classified SETUP_REACHED_ABSENT_TARGET with instrument exit0; not a top-level verifier failure",
+    "remaining_registry": "Not run after this failure",
+    "ordinary_and_installed_route": "INCOMPLETE",
+    "authentic_host_event": "OPEN"
+  },
+  "repair_state": {
+    "candidate_seed_omission": "source-peers/route-graph/SOURCE_MANIFEST.json plus exact route-transaction.py and route_request_policy.py",
+    "unchanged_reproducer": "Missing required JSON file preempts intended R001E guards and prevents timeout child creation",
+    "consolidation": "Narrow fixture repair and consequential dependency census in progress; no next campaign launched"
+  },
+  "authority": {
+    "account_installation": false,
+    "ordinary_operation": false,
+    "merge": false,
+    "release": false,
+    "acceptance": false,
+    "initialization_repeated": false,
+    "codex_inference_calls": 0
+  }
+}

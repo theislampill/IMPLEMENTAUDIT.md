@@ -1,0 +1,506 @@
+﻿2026-12-05T23:02:49.9956517Z Current runner version: '2.338.2'
+2026-12-05T23:02:49.9984146Z ##[group]Runner Image Provisioner
+2026-12-05T23:02:49.9985005Z Hosted Compute Agent
+2026-12-05T23:02:49.9986094Z Version: 20261111.635
+2026-12-05T23:02:49.9986775Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-05T23:02:49.9987584Z Build Date: 2026-11-11T01:49:01Z
+2026-12-05T23:02:49.9988316Z Worker ID: {deca1361-1edc-4258-aefe-9a10c9118d28}
+2026-12-05T23:02:49.9989069Z Region: centralus
+2026-12-05T23:02:49.9989806Z Cloud: Azure
+2026-12-05T23:02:49.9990661Z ##[endgroup]
+2026-12-05T23:02:49.9992486Z ##[group]Operating System
+2026-12-05T23:02:49.9993207Z Ubuntu
+2026-12-05T23:02:49.9993756Z 24.04.5
+2026-12-05T23:02:49.9994387Z LTS
+2026-12-05T23:02:49.9994933Z ##[endgroup]
+2026-12-05T23:02:49.9995836Z ##[group]Runner Image
+2026-12-05T23:02:49.9996577Z Image: ubuntu-24.04
+2026-12-05T23:02:49.9997178Z Version: 20261129.29.1
+2026-12-05T23:02:49.9998597Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-05T23:02:50.0000136Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-05T23:02:50.0001199Z ##[endgroup]
+2026-12-05T23:02:50.0002484Z ##[group]GITHUB_TOKEN Permissions
+2026-12-05T23:02:50.0004813Z Contents: read
+2026-12-05T23:02:50.0005653Z Metadata: read
+2026-12-05T23:02:50.0006339Z Packages: read
+2026-12-05T23:02:50.0006925Z ##[endgroup]
+2026-12-05T23:02:50.0009187Z Secret source: Actions
+2026-12-05T23:02:50.0010277Z Cache mode: write
+2026-12-05T23:02:50.0011272Z Prepare workflow directory
+2026-12-05T23:02:50.0371920Z Prepare all required actions
+2026-12-05T23:02:50.0447735Z Getting action download info
+2026-12-05T23:02:50.3230644Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-05T23:02:50.5804267Z Complete job name: package
+2026-12-05T23:02:50.6762026Z ##[group]Run actions/checkout@v4
+2026-12-05T23:02:50.6762931Z with:
+2026-12-05T23:02:50.6763379Z   fetch-depth: 0
+2026-12-05T23:02:50.6763910Z   ref: e59c4ec33efb1c9cff3b2a2c130ea8c3af592ce0
+2026-12-05T23:02:50.6764569Z   repository: theislampill/IMPLEMENTAUDIT.md
+2026-12-05T23:02:50.6768467Z   token: ***
+2026-12-05T23:02:50.6768915Z   ssh-strict: true
+2026-12-05T23:02:50.6769369Z   ssh-user: git
+2026-12-05T23:02:50.6769825Z   persist-credentials: true
+2026-12-05T23:02:50.6770324Z   clean: true
+2026-12-05T23:02:50.6770781Z   sparse-checkout-cone-mode: true
+2026-12-05T23:02:50.6771313Z   fetch-tags: false
+2026-12-05T23:02:50.6771766Z   show-progress: true
+2026-12-05T23:02:50.6772216Z   lfs: false
+2026-12-05T23:02:50.6772643Z   submodules: false
+2026-12-05T23:02:50.6773097Z   set-safe-directory: true
+2026-12-05T23:02:50.6773608Z   allow-unsafe-pr-checkout: false
+2026-12-05T23:02:50.6774398Z ##[endgroup]
+2026-12-05T23:02:50.9968314Z Syncing repository: theislampill/IMPLEMENTAUDIT.md
+2026-12-05T23:02:50.9970872Z ##[group]Getting Git version info
+2026-12-05T23:02:50.9972525Z Working directory is '/home/runner/work/IMPLEMENTAUDIT.md/IMPLEMENTAUDIT.md'
+2026-12-05T23:02:50.9973898Z [command]/usr/bin/git version
+2026-12-05T23:02:51.0086741Z git version 2.56.1
+2026-12-05T23:02:51.0108732Z ##[endgroup]
+2026-12-05T23:02:51.0136834Z Temporarily overriding HOME='/home/runner/work/_temp/1f41e539-0f4d-4ba0-aa9b-7060020fd908' before making global git config changes
+2026-12-05T23:02:51.0140576Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T23:02:51.0149293Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/IMPLEMENTAUDIT.md/IMPLEMENTAUDIT.md
+2026-12-05T23:02:51.0215092Z Deleting the contents of '/home/runner/work/IMPLEMENTAUDIT.md/IMPLEMENTAUDIT.md'
+2026-12-05T23:02:51.0223175Z ##[group]Initializing the repository
+2026-12-05T23:02:51.0229698Z [command]/usr/bin/git init /home/runner/work/IMPLEMENTAUDIT.md/IMPLEMENTAUDIT.md
+2026-12-05T23:02:51.0398363Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-05T23:02:51.0400578Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-05T23:02:51.0407062Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-05T23:02:51.0442065Z hint: call:
+2026-12-05T23:02:51.0472837Z hint:
+2026-12-05T23:02:51.0474417Z hint: 	git config --global init.defaultBranch <name>
+2026-12-05T23:02:51.0490374Z hint:
+2026-12-05T23:02:51.0492148Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-05T23:02:51.0494922Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-05T23:02:51.0496880Z hint:
+2026-12-05T23:02:51.0497724Z hint: 	git branch -m <name>
+2026-12-05T23:02:51.0498443Z hint:
+2026-12-05T23:02:51.0499357Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-05T23:02:51.0501747Z Initialized empty Git repository in /home/runner/work/IMPLEMENTAUDIT.md/IMPLEMENTAUDIT.md/.git/
+2026-12-05T23:02:51.0506350Z [command]/usr/bin/git remote add origin https://github.com/theislampill/IMPLEMENTAUDIT.md
+2026-12-05T23:02:51.0536382Z ##[endgroup]
+2026-12-05T23:02:51.0538531Z ##[group]Disabling automatic garbage collection
+2026-12-05T23:02:51.0543390Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-05T23:02:51.0594275Z ##[endgroup]
+2026-12-05T23:02:51.0596753Z ##[group]Setting up auth
+2026-12-05T23:02:51.0605187Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T23:02:51.0674745Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T23:02:51.1161006Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T23:02:51.1220275Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T23:02:51.1489145Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T23:02:51.1537806Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T23:02:51.1792548Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-05T23:02:51.1849080Z ##[endgroup]
+2026-12-05T23:02:51.1850795Z ##[group]Fetching the repository
+2026-12-05T23:02:51.1874478Z [command]/usr/bin/git -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+2026-12-05T23:02:59.8820135Z From https://github.com/theislampill/IMPLEMENTAUDIT.md
+2026-12-05T23:02:59.8822038Z  * [new branch]        closure/dg16-18 -> origin/closure/dg16-18
+2026-12-05T23:02:59.8823863Z  * [new branch]        codex/dg18-principal-checkpoint-20261204 -> origin/codex/dg18-principal-checkpoint-20261204
+2026-12-05T23:02:59.8826424Z  * [new branch]        evidence/spr-terminal-successor-20261205 -> origin/evidence/spr-terminal-successor-20261205
+2026-12-05T23:02:59.8828844Z  * [new branch]        main            -> origin/main
+2026-12-05T23:02:59.8831494Z  * [new branch]        pro/ama-current-incorporation-20261205 -> origin/pro/ama-current-incorporation-20261205
+2026-12-05T23:02:59.8834532Z  * [new branch]        pro/dg18-harness-qualification-20261203 -> origin/pro/dg18-harness-qualification-20261203
+2026-12-05T23:02:59.8837002Z  * [new branch]        pro/law-recovery-20261203 -> origin/pro/law-recovery-20261203
+2026-12-05T23:02:59.8839257Z  * [new branch]        pro/r0001-r0006-current-qualification-20261201 -> origin/pro/r0001-r0006-current-qualification-20261201
+2026-12-05T23:02:59.8842334Z  * [new branch]        pro/r000c-r0023-current-qualification-20261201 -> origin/pro/r000c-r0023-current-qualification-20261201
+2026-12-05T23:02:59.8845814Z  * [new branch]        pro/r0034-convergence-evidence-20261205 -> origin/pro/r0034-convergence-evidence-20261205
+2026-12-05T23:02:59.8850267Z  * [new branch]        pro/r0034-ordinary-route-20261205 -> origin/pro/r0034-ordinary-route-20261205
+2026-12-05T23:02:59.8854674Z  * [new branch]        pro/r0034-recovery-after-outage-20261205 -> origin/pro/r0034-recovery-after-outage-20261205
+2026-12-05T23:02:59.8859788Z  * [new branch]        pro/r0034-resumed-plaintext-20261205 -> origin/pro/r0034-resumed-plaintext-20261205
+2026-12-05T23:02:59.8864407Z  * [new branch]        pro/r0034-spr-convergence-20261205 -> origin/pro/r0034-spr-convergence-20261205
+2026-12-05T23:02:59.8867973Z  * [new branch]        pro/spr-filing-correction-20261205 -> origin/pro/spr-filing-correction-20261205
+2026-12-05T23:02:59.8870587Z  * [new branch]        pro/spr-integration-20261205 -> origin/pro/spr-integration-20261205
+2026-12-05T23:02:59.8873232Z  * [new branch]        pro/spr-successor-evidence-20261205 -> origin/pro/spr-successor-evidence-20261205
+2026-12-05T23:02:59.8875976Z  * [new branch]        pro/sss-trifecta-20261205 -> origin/pro/sss-trifecta-20261205
+2026-12-05T23:02:59.8879233Z  * [new branch]        pro/trifecta-a-css-20261204 -> origin/pro/trifecta-a-css-20261204
+2026-12-05T23:02:59.8881448Z  * [new branch]        pro/trifecta-b-ssd-20261204 -> origin/pro/trifecta-b-ssd-20261204
+2026-12-05T23:02:59.8883591Z  * [new branch]        pro/trifecta-drf-20261205 -> origin/pro/trifecta-drf-20261205
+2026-12-05T23:02:59.8885898Z  * [new tag]           v0.1.0.0        -> v0.1.0.0
+2026-12-05T23:02:59.8887325Z  * [new tag]           v0.2.0.0        -> v0.2.0.0
+2026-12-05T23:02:59.8888701Z  * [new tag]           v0.2.1.0        -> v0.2.1.0
+2026-12-05T23:02:59.8890441Z  * [new tag]           v0.2.2.0        -> v0.2.2.0
+2026-12-05T23:02:59.8892739Z  * [new tag]           v0.2.3.0        -> v0.2.3.0
+2026-12-05T23:02:59.8895563Z  * [new tag]           v0.2.4.0        -> v0.2.4.0
+2026-12-05T23:02:59.8897819Z  * [new tag]           v0.2.4.5        -> v0.2.4.5
+2026-12-05T23:02:59.8900050Z  * [new tag]           v0.2.5.0        -> v0.2.5.0
+2026-12-05T23:02:59.8902498Z  * [new tag]           v0.2.6.0        -> v0.2.6.0
+2026-12-05T23:02:59.8904662Z  * [new tag]           v0.2.7.0        -> v0.2.7.0
+2026-12-05T23:02:59.8907279Z  * [new tag]           v0.2.8.0        -> v0.2.8.0
+2026-12-05T23:02:59.8909504Z  * [new tag]           v0.2.9.0        -> v0.2.9.0
+2026-12-05T23:02:59.8911622Z  * [new tag]           v0.3.0.0        -> v0.3.0.0
+2026-12-05T23:02:59.8913661Z  * [new tag]           v0.3.1.0        -> v0.3.1.0
+2026-12-05T23:02:59.8915863Z  * [new tag]           v0.3.2.0        -> v0.3.2.0
+2026-12-05T23:02:59.8918224Z  * [new tag]           v0.3.3.0        -> v0.3.3.0
+2026-12-05T23:02:59.8919659Z  * [new tag]           v0.3.3.3        -> v0.3.3.3
+2026-12-05T23:02:59.8921038Z  * [new tag]           v0.4.0.0        -> v0.4.0.0
+2026-12-05T23:02:59.8924935Z [command]/usr/bin/git rev-parse --verify --quiet e59c4ec33efb1c9cff3b2a2c130ea8c3af592ce0^{object}
+2026-12-05T23:02:59.8930399Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules origin e59c4ec33efb1c9cff3b2a2c130ea8c3af592ce0
+2026-12-05T23:03:00.1507578Z From https://github.com/theislampill/IMPLEMENTAUDIT.md
+2026-12-05T23:03:00.1510246Z  * branch              e59c4ec33efb1c9cff3b2a2c130ea8c3af592ce0 -> FETCH_HEAD
+2026-12-05T23:03:00.1515858Z ##[endgroup]
+2026-12-05T23:03:00.1518208Z ##[group]Determining the checkout info
+2026-12-05T23:03:00.1520658Z ##[endgroup]
+2026-12-05T23:03:00.1522003Z [command]/usr/bin/git sparse-checkout disable
+2026-12-05T23:03:00.1599848Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-05T23:03:00.1645542Z ##[group]Checking out the ref
+2026-12-05T23:03:00.1648536Z [command]/usr/bin/git checkout --progress --force e59c4ec33efb1c9cff3b2a2c130ea8c3af592ce0
+2026-12-05T23:03:01.2297136Z Updating files:  47% (2633/5497)
+2026-12-05T23:03:01.3035086Z Updating files:  48% (2639/5497)
+2026-12-05T23:03:01.3688718Z Updating files:  49% (2694/5497)
+2026-12-05T23:03:01.3738711Z Updating files:  50% (2749/5497)
+2026-12-05T23:03:01.3792734Z Updating files:  51% (2804/5497)
+2026-12-05T23:03:01.3851564Z Updating files:  52% (2859/5497)
+2026-12-05T23:03:01.3909524Z Updating files:  53% (2914/5497)
+2026-12-05T23:03:01.3998504Z Updating files:  54% (2969/5497)
+2026-12-05T23:03:01.4051122Z Updating files:  55% (3024/5497)
+2026-12-05T23:03:01.4144296Z Updating files:  56% (3079/5497)
+2026-12-05T23:03:01.4215624Z Updating files:  57% (3134/5497)
+2026-12-05T23:03:01.4262111Z Updating files:  58% (3189/5497)
+2026-12-05T23:03:01.4450016Z Updating files:  59% (3244/5497)
+2026-12-05T23:03:01.4742897Z Updating files:  60% (3299/5497)
+2026-12-05T23:03:01.6672064Z Updating files:  61% (3354/5497)
+2026-12-05T23:03:01.7241603Z Updating files:  62% (3409/5497)
+2026-12-05T23:03:01.7263367Z Updating files:  63% (3464/5497)
+2026-12-05T23:03:01.7372121Z Updating files:  64% (3519/5497)
+2026-12-05T23:03:01.7484455Z Updating files:  65% (3574/5497)
+2026-12-05T23:03:01.7613765Z Updating files:  66% (3629/5497)
+2026-12-05T23:03:01.7638976Z Updating files:  67% (3683/5497)
+2026-12-05T23:03:01.7738738Z Updating files:  68% (3738/5497)
+2026-12-05T23:03:01.7847586Z Updating files:  69% (3793/5497)
+2026-12-05T23:03:01.8229217Z Updating files:  70% (3848/5497)
+2026-12-05T23:03:01.8300769Z Updating files:  71% (3903/5497)
+2026-12-05T23:03:01.8374580Z Updating files:  72% (3958/5497)
+2026-12-05T23:03:01.8403094Z Updating files:  73% (4013/5497)
+2026-12-05T23:03:01.8430471Z Updating files:  74% (4068/5497)
+2026-12-05T23:03:01.8458509Z Updating files:  75% (4123/5497)
+2026-12-05T23:03:01.8541419Z Updating files:  76% (4178/5497)
+2026-12-05T23:03:01.8571221Z Updating files:  77% (4233/5497)
+2026-12-05T23:03:01.8608533Z Updating files:  78% (4288/5497)
+2026-12-05T23:03:01.8646685Z Updating files:  79% (4343/5497)
+2026-12-05T23:03:01.8666421Z Updating files:  80% (4398/5497)
+2026-12-05T23:03:01.8691036Z Updating files:  81% (4453/5497)
+2026-12-05T23:03:01.8721185Z Updating files:  82% (4508/5497)
+2026-12-05T23:03:01.8750155Z Updating files:  83% (4563/5497)
+2026-12-05T23:03:01.8791499Z Updating files:  84% (4618/5497)
+2026-12-05T23:03:01.8827321Z Updating files:  85% (4673/5497)
+2026-12-05T23:03:01.8866779Z Updating files:  86% (4728/5497)
+2026-12-05T23:03:01.8900816Z Updating files:  87% (4783/5497)
+2026-12-05T23:03:01.8930660Z Updating files:  88% (4838/5497)
+2026-12-05T23:03:01.8995950Z Updating files:  89% (4893/5497)
+2026-12-05T23:03:01.9107883Z Updating files:  90% (4948/5497)
+2026-12-05T23:03:01.9201701Z Updating files:  91% (5003/5497)
+2026-12-05T23:03:01.9294072Z Updating files:  92% (5058/5497)
+2026-12-05T23:03:01.9485459Z Updating files:  93% (5113/5497)
+2026-12-05T23:03:01.9582964Z Updating files:  94% (5168/5497)
+2026-12-05T23:03:01.9663500Z Updating files:  95% (5223/5497)
+2026-12-05T23:03:01.9718816Z Updating files:  96% (5278/5497)
+2026-12-05T23:03:01.9776919Z Updating files:  97% (5333/5497)
+2026-12-05T23:03:01.9851817Z Updating files:  98% (5388/5497)
+2026-12-05T23:03:01.9923269Z Updating files:  99% (5443/5497)
+2026-12-05T23:03:01.9923999Z Updating files: 100% (5497/5497)
+2026-12-05T23:03:01.9924690Z Updating files: 100% (5497/5497), done.
+2026-12-05T23:03:01.9987787Z Note: switching to 'e59c4ec33efb1c9cff3b2a2c130ea8c3af592ce0'.
+2026-12-05T23:03:01.9988271Z 
+2026-12-05T23:03:01.9988661Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-05T23:03:01.9989540Z changes and commit them, and you can discard any commits you make in this
+2026-12-05T23:03:01.9990620Z state without impacting any branches by switching back to a branch.
+2026-12-05T23:03:01.9991154Z 
+2026-12-05T23:03:01.9991500Z If you want to create a new branch to retain commits you create, you may
+2026-12-05T23:03:02.0077117Z do so (now or later) by using -c with the switch command. Example:
+2026-12-05T23:03:02.0077726Z 
+2026-12-05T23:03:02.0077863Z   git switch -c <new-branch-name>
+2026-12-05T23:03:02.0078105Z 
+2026-12-05T23:03:02.0078218Z Or undo this operation with:
+2026-12-05T23:03:02.0078398Z 
+2026-12-05T23:03:02.0078507Z   git switch -
+2026-12-05T23:03:02.0079023Z 
+2026-12-05T23:03:02.0079263Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-05T23:03:02.0079611Z 
+2026-12-05T23:03:02.0079982Z HEAD is now at e59c4ec3 Merge b73e435dbe4ef0cc1325c44e088ff217dc17ffe7 into e8019e861e547e620f4ec81785692e51e8836d80
+2026-12-05T23:03:02.0108393Z ##[endgroup]
+2026-12-05T23:03:02.0167568Z [command]/usr/bin/git log -1 --format=%H
+2026-12-05T23:03:02.0202890Z e59c4ec33efb1c9cff3b2a2c130ea8c3af592ce0
+2026-12-05T23:03:02.0441391Z ##[group]Run set +e
+2026-12-05T23:03:02.0441747Z [36;1mset +e[0m
+2026-12-05T23:03:02.0442286Z [36;1msudo /usr/bin/python3.12 -I -S -B scripts/qualify-work-graph-c5-setup.py --provision-hosted-launcher --offline[0m
+2026-12-05T23:03:02.0442867Z [36;1mprovision_status=$?[0m
+2026-12-05T23:03:02.0443220Z [36;1mprintf 'C5 launcher provision exit: %s\n' "$provision_status"[0m
+2026-12-05T23:03:02.0443630Z [36;1mif [ "$provision_status" -ne 0 ]; then[0m
+2026-12-05T23:03:02.0443946Z [36;1m  exit "$provision_status"[0m
+2026-12-05T23:03:02.0444223Z [36;1mfi[0m
+2026-12-05T23:03:02.0444573Z [36;1msudo /usr/bin/python3.12 -I -S -B scripts/qualify-work-graph-c5-setup.py[0m
+2026-12-05T23:03:02.0445006Z [36;1msetup_status=$?[0m
+2026-12-05T23:03:02.0445542Z [36;1mprintf 'C5 setup observation instrument exit: %s\n' "$setup_status"[0m
+2026-12-05T23:03:02.0445943Z [36;1mexit "$setup_status"[0m
+2026-12-05T23:03:02.0493050Z shell: /usr/bin/bash -e {0}
+2026-12-05T23:03:02.0493375Z ##[endgroup]
+2026-12-05T23:03:02.1288838Z {"launcher":{"bytes":72160,"closing":[2049,4919,33261,1,72160,1796511782123156382,1796511782123156382,0,0],"exclusive_creation":true,"mode":"0755","opening":[2049,4919,33261,1,72160,1796511782123156382,1796511782123156382,0,0],"sha256":"52231e1caf55bcbc667b269f49c63599a6f7db4767ae6a039580d0ff853db712"},"package":{"bytes":50178,"path":"test-support/vendor/bubblewrap/bubblewrap_0.9.0-1ubuntu0.1_amd64.deb","sha256":"1b506492bd9c7fd0cdb4f02ac822f1d3e336b0aead5113c1239baf8db5db562a"},"scope":"LINUX_LAUNCHER_PROVISION_ONLY_NO_C5_OR_NATIVE_ACCEPTANCE","target":"/usr/bin/bwrap"}
+2026-12-05T23:03:02.1372466Z C5 launcher provision exit: 0
+2026-12-05T23:03:02.2139280Z {"argument_sha256":"202b2d3ebfb664398f158f302c22256000d200c24feceecbe1f3712dcd3c18f5","arguments":["--unshare-all","--unshare-user","--die-with-parent","--new-session","--clearenv","--cap-drop","ALL","--perms","0755","--dir","/proc","--perms","0755","--dir","/dev","--proc","/proc","--remount-ro","/proc","--symlink","/proc/self/fd","/dev/fd","--dev-bind","/dev/null","/dev/null","--remount-ro","/","--chdir","/","--seccomp","4"],"argv":["/usr/bin/bwrap","--args","5","/__c5_proc_setup_intentionally_absent_target__"],"authority":"NONE","classification":"SETUP_REACHED_ABSENT_TARGET","complete_custody":true,"cwd":"/","descriptor_restoration":true,"elapsed_seconds":0.024761537999999916,"environment":{"LANG":"C","LC_ALL":"C","PATH":"/usr/bin:/bin","TZ":"UTC"},"eof":{"stderr":true,"stdout":true},"exit_code":1,"launcher":{"bytes":72160,"closing":[2049,4919,33261,1,72160,1796511782123156382,1796511782123156382,0,0],"current":true,"opening":[2049,4919,33261,1,72160,1796511782123156382,1796511782123156382,0,0],"sha256":"52231e1caf55bcbc667b269f49c63599a6f7db4767ae6a039580d0ff853db712"},"native_admission":false,"original19_started":false,"overflow":false,"owned_group_absent":true,"parent_closing":{"namespaces":{"mnt":"mnt:[4026531832]","net":"net:[4026531833]","pid":"pid:[4026531836]","user":"user:[4026531837]"},"pgid":2085,"pid":2365,"ppid":2364,"sid":2085,"status":{"CapAmb":"0000000000000000","CapBnd":"000001ffffffffff","CapEff":"000001ffffffffff","CapInh":"0000000000000000","CapPrm":"000001ffffffffff","Gid":"0\t0\t0\t0","NSpid":"2365","NStgid":"2365","NoNewPrivs":"0","Seccomp":"0","Seccomp_filters":"0","Uid":"0\t0\t0\t0"}},"parent_opening":{"namespaces":{"mnt":"mnt:[4026531832]","net":"net:[4026531833]","pid":"pid:[4026531836]","user":"user:[4026531837]"},"pgid":2085,"pid":2365,"ppid":2364,"sid":2085,"status":{"CapAmb":"0000000000000000","CapBnd":"000001ffffffffff","CapEff":"000001ffffffffff","CapInh":"0000000000000000","CapPrm":"000001ffffffffff","Gid":"0\t0\t0\t0","NSpid":"2365","NStgid":"2365","NoNewPrivs":"0","Seccomp":"0","Seccomp_filters":"0","Uid":"0\t0\t0\t0"}},"pidfd_kill":false,"provider_acquired":false,"raw_wait_status":256,"rusage":{"maxrss_kib":21252,"system_seconds":0.002165,"user_seconds":0.0},"schema":"dg16.ordinary-setup-capability.v1","seccomp_sha256":"df124088b9f6eabc9d06654bae67a6b8a09706936ccab78d358d0165a98fe4da","stderr":"bwrap: execvp /__c5_proc_setup_intentionally_absent_target__: No such file or directory\n","stdout":"","stream_bytes":{"stderr":88,"stdout":0},"timed_out":false,"wait4_reaped":true}
+2026-12-05T23:03:02.2197747Z C5 setup observation instrument exit: 0
+2026-12-05T23:03:02.2246601Z ##[group]Run sudo --preserve-env=GITHUB_ACTIONS,RUNNER_ENVIRONMENT /usr/bin/python3.12 -I -S -B scripts/qualify-work-graph-c5-setup.py --provision-hosted-bwrap-policy
+2026-12-05T23:03:02.2247922Z [36;1msudo --preserve-env=GITHUB_ACTIONS,RUNNER_ENVIRONMENT /usr/bin/python3.12 -I -S -B scripts/qualify-work-graph-c5-setup.py --provision-hosted-bwrap-policy[0m
+2026-12-05T23:03:02.2291708Z shell: /usr/bin/bash -e {0}
+2026-12-05T23:03:02.2291989Z ##[endgroup]
+2026-12-05T23:03:02.6293057Z {"compiled_profiles": {"implementaudit-c5-bwrap-v1": "c7e6cf7fed403be06e8714dc9cde0ad2c8091d9b5f2808f24d409b880b9d9ff9", "implementaudit-c5-unpriv-bwrap-v1": "363a0c89250d404cf6f18b30f30a3d9fb7879754f9bb89520b8659098e327ed3"}, "global_state_unchanged": true, "loaded": {"implementaudit-c5-bwrap-v1": {"attach": "<unknown>", "mode": "enforce", "sha256": "c7e6cf7fed403be06e8714dc9cde0ad2c8091d9b5f2808f24d409b880b9d9ff9"}, "implementaudit-c5-unpriv-bwrap-v1": {"attach": "implementaudit-c5-unpriv-bwrap-v1", "mode": "enforce", "sha256": "363a0c89250d404cf6f18b30f30a3d9fb7879754f9bb89520b8659098e327ed3"}}, "opaque_proofs_sha256": "7e157fba5bef6f6157608a0e461475f41bab391d285b518baf7086f1773bd55a", "parser": {"exit_code": 0, "stderr": "", "stdout": ""}, "profile_sha256": "b3f303f76b8f2c097f92ca5e41b6e0126cd34a10df1d5d0e67b9e86e92e322af", "receipt": "/run/implementaudit-c5-bwrap-v1.json", "resolved_opaque_count": 100, "scope": "EPHEMERAL_CI_BWRAP_POLICY_ONLY_NO_NATIVE_ACCEPTANCE"}
+2026-12-05T23:03:02.6411500Z ##[group]Run sudo /usr/bin/python3.12 -I -S -B scripts/qualify-work-graph-c5-setup.py --receive-hosted-prerequisites "$(git rev-parse HEAD)"
+2026-12-05T23:03:02.6412544Z [36;1msudo /usr/bin/python3.12 -I -S -B scripts/qualify-work-graph-c5-setup.py --receive-hosted-prerequisites "$(git rev-parse HEAD)"[0m
+2026-12-05T23:03:02.6456035Z shell: /usr/bin/bash -e {0}
+2026-12-05T23:03:02.6456304Z ##[endgroup]
+2026-12-05T23:03:19.5320713Z {"authority":"NONE","current_profile":"FIXED_GENUINE_C5_SHARED_IMAGE_R5_HOSTED_UBUNTU24_SINGLE_COPY_20261105_V1","deadline_exceeded":false,"descriptor_restoration":true,"disposable_source_root":"/tmp/implementaudit-c5-hosted-inputs-a329jf1w","expected_commit":"e59c4ec33efb1c9cff3b2a2c130ea8c3af592ce0","host_inputs":{"absent":{"/bin/python._pth":{"aliases":{"/bin":{"identity":["2049","12",41471,1,7,1713791283000000000,1794942632025734471],"link":"usr/bin"}},"ancestors":{"/":["2049","2",16877,0,0],"/usr":["2049","1701",16877,0,0],"/usr/bin":["2049","1702",16877,0,0]},"kind":"MISSING","missing":["python._pth"],"nearest":"/usr/bin"},"/bin/python3.12._pth":{"aliases":{"/bin":{"identity":["2049","12",41471,1,7,1713791283000000000,1794942632025734471],"link":"usr/bin"}},"ancestors":{"/":["2049","2",16877,0,0],"/usr":["2049","1701",16877,0,0],"/usr/bin":["2049","1702",16877,0,0]},"kind":"MISSING","missing":["python3.12._pth"],"nearest":"/usr/bin"},"/bin/python3._pth":{"aliases":{"/bin":{"identity":["2049","12",41471,1,7,1713791283000000000,1794942632025734471],"link":"usr/bin"}},"ancestors":{"/":["2049","2",16877,0,0],"/usr":["2049","1701",16877,0,0],"/usr/bin":["2049","1702",16877,0,0]},"kind":"MISSING","missing":["python3._pth"],"nearest":"/usr/bin"},"/bin/pyvenv.cfg":{"aliases":{"/bin":{"identity":["2049","12",41471,1,7,1713791283000000000,1794942632025734471],"link":"usr/bin"}},"ancestors":{"/":["2049","2",16877,0,0],"/usr":["2049","1701",16877,0,0],"/usr/bin":["2049","1702",16877,0,0]},"kind":"MISSING","missing":["pyvenv.cfg"],"nearest":"/usr/bin"},"/etc/ld.so.preload":{"aliases":{"/etc":{"identity":["2049","42",16877,140,12288,1796511748724915708,1796511748724915708],"link":null}},"ancestors":{"/":["2049","2",16877,0,0],"/etc":["2049","42",16877,0,0]},"kind":"MISSING","missing":["ld.so.preload"],"nearest":"/etc"},"/pyvenv.cfg":{"aliases":{},"ancestors":{"/":["2049","2",16877,0,0]},"kind":"MISSING","missing":["pyvenv.cfg"],"nearest":"/"},"/usr/bin/python._pth":{"aliases":{"/usr":{"identity":["2049","1701",16877,13,4096,1795987370637422626,1795987370637422626],"link":null},"/usr/bin":{"identity":["2049","1702",16877,2,69632,1796511782123156382,1796511782123156382],"link":null}},"ancestors":{"/":["2049","2",16877,0,0],"/usr":["2049","1701",16877,0,0],"/usr/bin":["2049","1702",16877,0,0]},"kind":"MISSING","missing":["python._pth"],"nearest":"/usr/bin"},"/usr/bin/python3.12._pth":{"aliases":{"/usr":{"identity":["2049","1701",16877,13,4096,1795987370637422626,1795987370637422626],"link":null},"/usr/bin":{"identity":["2049","1702",16877,2,69632,1796511782123156382,1796511782123156382],"link":null}},"ancestors":{"/":["2049","2",16877,0,0],"/usr":["2049","1701",16877,0,0],"/usr/bin":["2049","1702",16877,0,0]},"kind":"MISSING","missing":["python3.12._pth"],"nearest":"/usr/bin"},"/usr/bin/python3._pth":{"aliases":{"/usr":{"identity":["2049","1701",16877,13,4096,1795987370637422626,1795987370637422626],"link":null},"/usr/bin":{"identity":["2049","1702",16877,2,69632,1796511782123156382,1796511782123156382],"link":null}},"ancestors":{"/":["2049","2",16877,0,0],"/usr":["2049","1701",16877,0,0],"/usr/bin":["2049","1702",16877,0,0]},"kind":"MISSING","missing":["python3._pth"],"nearest":"/usr/bin"},"/usr/bin/pyvenv.cfg":{"aliases":{"/usr":{"identity":["2049","1701",16877,13,4096,1795987370637422626,1795987370637422626],"link":null},"/usr/bin":{"identity":["2049","1702",16877,2,69632,1796511782123156382,1796511782123156382],"link":null}},"ancestors":{"/":["2049","2",16877,0,0],"/usr":["2049","1701",16877,0,0],"/usr/bin":["2049","1702",16877,0,0]},"kind":"MISSING","missing":["pyvenv.cfg"],"nearest":"/usr/bin"},"/usr/lib/implementaudit-c5-r5-hosted-python312-05-v1/bin/python._pth":{"aliases":{"/usr":{"identity":["2049","1701",16877,13,4096,1795987370637422626,1795987370637422626],"link":null},"/usr/lib":{"identity":["2049","4241",16877,107,4096,1795988459360076528,1795988459360076528],"link":null}},"ancestors":{"/":["2049","2",16877,0,0],"/usr":["2049","1701",16877,0,0],"/usr/lib":["2049","4241",16877,0,0]},"kind":"MISSING","missing":["implementaudit-c5-r5-hosted-python312-05-v1","bin","python._pth"],"nearest":"/usr/lib"},"/usr/lib/implementaudit-c5-r5-hosted-python312-05-v1/bin/python3.12._pth":{"aliases":{"/usr":{"identity":["2049","1701",16877,13,4096,1795987370637422626,1795987370637422626],"link":null},"/usr/lib":{"identity":["2049","4241",16877,107,4096,1795988459360076528,1795988459360076528],"link":null}},"ancestors":{"/":["2049","2",16877,0,0],"/usr":["2049","1701",16877,0,0],"/usr/lib":["2049","4241",16877,0,0]},"kind":"MISSING","missing":["implementaudit-c5-r5-hosted-python312-05-v1","bin","python3.12._pth"],"nearest":"/usr/lib"},"/usr/lib/implementaudit-c5-r5-hosted-python312-05-v1/bin/python3._pth":{"aliases":{"/usr":{"identity":["2049","1701",16877,13,4096,1795987370637422626,1795987370637422626],"link":null},"/usr/lib":{"identity":["2049","4241",16877,107,4096,1795988459360076528,1795988459360076528],"link":null}},"ancestors":{"/":["2049","2",16877,0,0],"/usr":["2049","1701",16877,0,0],"/usr/lib":["2049","4241",16877,0,0]},"kind":"MISSING","missing":["implementaudit-c5-r5-hosted-python312-05-v1","bin","python3._pth"],"nearest":"/usr/lib"},"/usr/lib/implementaudit-c5-r5-hosted-python312-05-v1/bin/pyvenv.cfg":{"aliases":{"/usr":{"identity":["2049","1701",16877,13,4096,1795987370637422626,1795987370637422626],"link":null},"/usr/lib":{"identity":["2049","4241",16877,107,4096,1795988459360076528,1795988459360076528],"link":null}},"ancestors":{"/":["2049","2",16877,0,0],"/usr":["2049","1701",16877,0,0],"/usr/lib":["2049","4241",16877,0,0]},"kind":"MISSING","missing":["implementaudit-c5-r5-hosted-python312-05-v1","bin","pyvenv.cfg"],"nearest":"/usr/lib"},"/usr/lib/python312.zip":{"aliases":{"/usr":{"identity":["2049","1701",16877,13,4096,1795987370637422626,1795987370637422626],"link":null},"/usr/lib":{"identity":["2049","4241",16877,107,4096,1795988459360076528,1795988459360076528],"link":null}},"ancestors":{"/":["2049","2",16877,0,0],"/usr":["2049","1701",16877,0,0],"/usr/lib":["2049","4241",16877,0,0]},"kind":"MISSING","missing":["python312.zip"],"nearest":"/usr/lib"},"/usr/pyvenv.cfg":{"aliases":{"/usr":{"identity":["2049","1701",16877,13,4096,1795987370637422626,1795987370637422626],"link":null}},"ancestors":{"/":["2049","2",16877,0,0],"/usr":["2049","1701",16877,0,0]},"kind":"MISSING","missing":["pyvenv.cfg"],"nearest":"/usr"}},"identity":{"egid":0,"euid":0,"gid":0,"uid":0},"native_admission":false,"nss":{"observation":{"files":{"/etc/nsswitch.conf":{"aliases":{"/etc":{"identity":["2049","42",16877,140,12288,1796511748724915708,1796511748724915708],"link":null},"/etc/nsswitch.conf":{"identity":["2049","19",33188,1,526,1794942358303163552,1794942933397461067],"link":null}},"ancestors":{"/":["2049","2",16877,0,0],"/etc":["2049","42",16877,0,0]},"bytes":526,"gid":0,"identity":["2049","19",33188,1,526,1794942358303163552,1794942933397461067],"kind":"FILE","link":null,"mode":420,"resolved":"/etc/nsswitch.conf","sha256":"b953df1d0016f515fc052ca6bb0ccd092b8d13c8789c51c4eaef2b0461574e57","uid":0},"/etc/passwd":{"aliases":{"/etc":{"identity":["2049","42",16877,140,12288,1796511748724915708,1796511748724915708],"link":null},"/etc/passwd":{"identity":["2049","4270",33188,1,2122,1795990782241109718,1795990782241109718],"link":null}},"ancestors":{"/":["2049","2",16877,0,0],"/etc":["2049","42",16877,0,0]},"bytes":2122,"gid":0,"identity":["2049","4270",33188,1,2122,1795990782241109718,1795990782241109718],"kind":"FILE","link":null,"mode":420,"resolved":"/etc/passwd","sha256":"b29cfe4dddfdef49437036a1c1d0bf7fd20c5f8f5d1c4dff15db0056b99f6eff","uid":0}},"nscd":{"/etc/nscd.conf":{"aliases":{"/etc":{"identity":["2049","42",16877,140,12288,1796511748724915708,1796511748724915708],"link":null}},"ancestors":{"/":["2049","2",16877,0,0],"/etc":["2049","42",16877,0,0]},"kind":"MISSING","missing":["nscd.conf"],"nearest":"/etc"},"/run/nscd/passwd":{"aliases":{"/run":{"identity":["29","1",16877,33,1000,1796511782469155246,1796511782469155246],"link":null}},"ancestors":{"/":["2049","2",16877,0,0],"/run":["29","1",16877,0,0]},"kind":"MISSING","missing":["nscd","passwd"],"nearest":"/run"},"/run/nscd/socket":{"aliases":{"/run":{"identity":["29","1",16877,33,1000,1796511782469155246,1796511782469155246],"link":null}},"ancestors":{"/":["2049","2",16877,0,0],"/run":["29","1",16877,0,0]},"kind":"MISSING","missing":["nscd","socket"],"nearest":"/run"},"/var/db/nscd/passwd":{"aliases":{"/var":{"identity":["2049","81211",16877,14,4096,1795989126553055688,1795989126553055688],"link":null}},"ancestors":{"/":["2049","2",16877,0,0],"/var":["2049","81211",16877,0,0]},"kind":"MISSING","missing":["db","nscd","passwd"],"nearest":"/var"},"/var/run/nscd/socket":{"aliases":{"/var":{"identity":["2049","81211",16877,14,4096,1795989126553055688,1795989126553055688],"link":null},"/var/run":{"identity":["2049","84698",41471,1,4,1794942330041000073,1794942651962848699],"link":"/run"}},"ancestors":{"/":["2049","2",16877,0,0],"/run":["29","1",16877,0,0]},"kind":"MISSING","missing":["nscd","socket"],"nearest":"/run"}}},"result":{"identity":{"egid":0,"euid":0,"gid":0,"uid":0},"match":false,"reason":"C5 provider actual passwd NSS is not files-only"}},"object_bytes":13341622,"object_count":14,"overall_admission":"UNQUALIFIED","pins":[{"expected":{"bytes":38836,"link":null,"mode":420,"resolved":"/etc/ld.so.cache","sha256":"b6068d0301c8b1c9b1cde616fe33aff858dd3fe4bd72ebf0d196a4b7be9312d3"},"match":false,"observed":{"aliases":{"/etc":{"identity":["2049","42",16877,140,12288,1796511748724915708,1796511748724915708],"link":null},"/etc/ld.so.cache":{"identity":["2049","5377",33188,1,38396,1795989089242252065,1795989089248252065],"link":null}},"ancestors":{"/":["2049","2",16877,0,0],"/etc":["2049","42",16877,0,0]},"bytes":38396,"gid":0,"identity":["2049","5377",33188,1,38396,1795989089242252065,1795989089248252065],"kind":"FILE","link":null,"mode":420,"resolved":"/etc/ld.so.cache","sha256":"e70987876889374de327e050a0fa554e5db6110271af39d19c84c1d4ce5e1f0b","uid":0},"path":"/etc/ld.so.cache"},{"expected":{"bytes":2129424,"link":null,"mode":493,"resolved":"/usr/lib/x86_64-linux-gnu/libc.so.6","sha256":"755a371e86cc9f564ab54f66140747700fb0a103f698f659f2060f707897e09a"},"match":true,"observed":{"aliases":{"/lib":{"identity":["2049","1683",41471,1,7,1713791283000000000,1794942632195735444],"link":"usr/lib"},"/lib/x86_64-linux-gnu":{"identity":["2049","5077",16877,59,49152,1795988823974255067,1795988823974255067],"link":null},"/lib/x86_64-linux-gnu/libc.so.6":{"identity":["2049","6455",33261,1,2129424,1793899106000000000,1794942632844739162],"link":null}},"ancestors":{"/":["2049","2",16877,0,0],"/usr":["2049","1701",16877,0,0],"/usr/lib":["2049","4241",16877,0,0],"/usr/lib/x86_64-linux-gnu":["2049","5077",16877,0,0]},"bytes":2129424,"gid":0,"identity":["2049","6455",33261,1,2129424,1793899106000000000,1794942632844739162],"kind":"FILE","link":null,"mode":493,"resolved":"/usr/lib/x86_64-linux-gnu/libc.so.6","sha256":"755a371e86cc9f564ab54f66140747700fb0a103f698f659f2060f707897e09a","uid":0},"path":"/lib/x86_64-linux-gnu/libc.so.6"},{"expected":{"bytes":236616,"link":"../lib/x86_64-linux-gnu/ld-linux-x86-64.so.2","mode":493,"resolved":"/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2","sha256":"5fc0940888e9d2e1a00e66d6b1a559c36364ee867683652e1074fa576952cc3f"},"match":true,"observed":{"aliases":{"/lib64":{"identity":["2049","1685",41471,1,9,1713791283000000000,1794942632195735444],"link":"usr/lib64"},"/lib64/ld-linux-x86-64.so.2":{"identity":["2049","22788",41471,1,44,1793899106000000000,1794942634664749590],"link":"../lib/x86_64-linux-gnu/ld-linux-x86-64.so.2"}},"ancestors":{"/":["2049","2",16877,0,0],"/usr":["2049","1701",16877,0,0],"/usr/lib":["2049","4241",16877,0,0],"/usr/lib/x86_64-linux-gnu":["2049","5077",16877,0,0]},"bytes":236616,"gid":0,"identity":["2049","6452",33261,1,236616,1793899106000000000,1794942632841739145],"kind":"FILE","link":"../lib/x86_64-linux-gnu/ld-linux-x86-64.so.2","mode":493,"resolved":"/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2","sha256":"5fc0940888e9d2e1a00e66d6b1a559c36364ee867683652e1074fa576952cc3f","uid":0},"path":"/lib64/ld-linux-x86-64.so.2"},{"expected":{"bytes":8020928,"link":null,"mode":493,"resolved":"/usr/bin/python3.12","sha256":"e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f"},"match":true,"observed":{"aliases":{"/usr":{"identity":["2049","1701",16877,13,4096,1795987370637422626,1795987370637422626],"link":null},"/usr/bin":{"identity":["2049","1702",16877,2,69632,1796511782123156382,1796511782123156382],"link":null},"/usr/bin/python3.12":{"identity":["2049","2110",33261,1,8020928,1788171506000000000,1794942632349736328],"link":null}},"ancestors":{"/":["2049","2",16877,0,0],"/usr":["2049","1701",16877,0,0],"/usr/bin":["2049","1702",16877,0,0]},"bytes":8020928,"gid":0,"identity":["2049","2110",33261,1,8020928,1788171506000000000,1794942632349736328],"kind":"FILE","link":null,"mode":493,"resolved":"/usr/bin/python3.12","sha256":"e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f","uid":0},"path":"/usr/bin/python3.12"},{"expected":{"bytes":49505,"link":"_sysconfigdata__x86_64-linux-gnu.py","mode":420,"resolved":"/usr/lib/python3.12/_sysconfigdata__x86_64-linux-gnu.py","sha256":"ee5bb5493fa4575f7788e1b0e8a067b9c463f9705dcb36f5eb571d1c0812ea82"},"match":true,"observed":{"aliases":{"/usr":{"identity":["2049","1701",16877,13,4096,1795987370637422626,1795987370637422626],"link":null},"/usr/lib":{"identity":["2049","4241",16877,107,4096,1795988459360076528,1795988459360076528],"link":null},"/usr/lib/python3.12":{"identity":["2049","7813",16877,34,4096,1795988810281286484,1795988810281286484],"link":null},"/usr/lib/python3.12/_sysconfigdata__linux_x86_64-linux-gnu.py":{"identity":["2049","9098",41471,1,35,1788171506000000000,1794942633382742245],"link":"_sysconfigdata__x86_64-linux-gnu.py"}},"ancestors":{"/":["2049","2",16877,0,0],"/usr":["2049","1701",16877,0,0],"/usr/lib":["2049","4241",16877,0,0],"/usr/lib/python3.12":["2049","7813",16877,0,0]},"bytes":49505,"gid":0,"identity":["2049","8283",33188,1,49505,1788171506000000000,1794942633324741913],"kind":"FILE","link":"_sysconfigdata__x86_64-linux-gnu.py","mode":420,"resolved":"/usr/lib/python3.12/_sysconfigdata__x86_64-linux-gnu.py","sha256":"ee5bb5493fa4575f7788e1b0e8a067b9c463f9705dcb36f5eb571d1c0812ea82","uid":0},"path":"/usr/lib/python3.12/_sysconfigdata__linux_x86_64-linux-gnu.py"},{"expected":{"bytes":17623,"link":null,"mode":420,"resolved":"/usr/lib/python3.12/posixpath.py","sha256":"c443d7b8afad1717e7060ce49b3e04423058de56cd4246ee6bcc1ac962eb5c2b"},"match":true,"observed":{"aliases":{"/usr":{"identity":["2049","1701",16877,13,4096,1795987370637422626,1795987370637422626],"link":null},"/usr/lib":{"identity":["2049","4241",16877,107,4096,1795988459360076528,1795988459360076528],"link":null},"/usr/lib/python3.12":{"identity":["2049","7813",16877,34,4096,1795988810281286484,1795988810281286484],"link":null},"/usr/lib/python3.12/posixpath.py":{"identity":["2049","8324",33188,1,17623,1788171506000000000,1794942633328741935],"link":null}},"ancestors":{"/":["2049","2",16877,0,0],"/usr":["2049","1701",16877,0,0],"/usr/lib":["2049","4241",16877,0,0],"/usr/lib/python3.12":["2049","7813",16877,0,0]},"bytes":17623,"gid":0,"identity":["2049","8324",33188,1,17623,1788171506000000000,1794942633328741935],"kind":"FILE","link":null,"mode":420,"resolved":"/usr/lib/python3.12/posixpath.py","sha256":"c443d7b8afad1717e7060ce49b3e04423058de56cd4246ee6bcc1ac962eb5c2b","uid":0},"path":"/usr/lib/python3.12/posixpath.py"},{"expected":{"bytes":23903,"link":null,"mode":420,"resolved":"/usr/lib/python3.12/site.py","sha256":"619436355cbe91c3b29681ab486ee63f5f2e0a7d6274dfae747bdb94e60bca55"},"match":true,"observed":{"aliases":{"/usr":{"identity":["2049","1701",16877,13,4096,1795987370637422626,1795987370637422626],"link":null},"/usr/lib":{"identity":["2049","4241",16877,107,4096,1795988459360076528,1795988459360076528],"link":null},"/usr/lib/python3.12":{"identity":["2049","7813",16877,34,4096,1795988810281286484,1795988810281286484],"link":null},"/usr/lib/python3.12/site.py":{"identity":["2049","8332",33188,1,23903,1788171506000000000,1794942633328741935],"link":null}},"ancestors":{"/":["2049","2",16877,0,0],"/usr":["2049","1701",16877,0,0],"/usr/lib":["2049","4241",16877,0,0],"/usr/lib/python3.12":["2049","7813",16877,0,0]},"bytes":23903,"gid":0,"identity":["2049","8332",33188,1,23903,1788171506000000000,1794942633328741935],"kind":"FILE","link":null,"mode":420,"resolved":"/usr/lib/python3.12/site.py","sha256":"619436355cbe91c3b29681ab486ee63f5f2e0a7d6274dfae747bdb94e60bca55","uid":0},"path":"/usr/lib/python3.12/site.py"},{"expected":{"bytes":155,"link":"/etc/python3.12/sitecustomize.py","mode":420,"resolved":"/etc/python3.12/sitecustomize.py","sha256":"43d81125d92376b1a69d53a71126a041cc9a18d8080e92dea0a2ae23be138b1e"},"match":true,"observed":{"aliases":{"/usr":{"identity":["2049","1701",16877,13,4096,1795987370637422626,1795987370637422626],"link":null},"/usr/lib":{"identity":["2049","4241",16877,107,4096,1795988459360076528,1795988459360076528],"link":null},"/usr/lib/python3.12":{"identity":["2049","7813",16877,34,4096,1795988810281286484,1795988810281286484],"link":null},"/usr/lib/python3.12/sitecustomize.py":{"identity":["2049","8357",41471,1,32,1788171506000000000,1794942633330741947],"link":"/etc/python3.12/sitecustomize.py"}},"ancestors":{"/":["2049","2",16877,0,0],"/etc":["2049","42",16877,0,0],"/etc/python3.12":["2049","658",16877,0,0]},"bytes":155,"gid":0,"identity":["2049","659",33188,1,155,1712727227000000000,1794942632127735055],"kind":"FILE","link":"/etc/python3.12/sitecustomize.py","mode":420,"resolved":"/etc/python3.12/sitecustomize.py","sha256":"43d81125d92376b1a69d53a71126a041cc9a18d8080e92dea0a2ae23be138b1e","uid":0},"path":"/usr/lib/python3.12/sitecustomize.py"},{"expected":{"bytes":32768,"link":null,"mode":420,"resolved":"/usr/lib/python3.12/sysconfig.py","sha256":"e21755a918f488db1bd21d23120ee36ad09382c553b79735a121ee1fbdbcc08d"},"match":true,"observed":{"aliases":{"/usr":{"identity":["2049","1701",16877,13,4096,1795987370637422626,1795987370637422626],"link":null},"/usr/lib":{"identity":["2049","4241",16877,107,4096,1795988459360076528,1795988459360076528],"link":null},"/usr/lib/python3.12":{"identity":["2049","7813",16877,34,4096,1795988810281286484,1795988810281286484],"link":null},"/usr/lib/python3.12/sysconfig.py":{"identity":["2049","8343",33188,1,32768,1788171506000000000,1794942633329741941],"link":null}},"ancestors":{"/":["2049","2",16877,0,0],"/usr":["2049","1701",16877,0,0],"/usr/lib":["2049","4241",16877,0,0],"/usr/lib/python3.12":["2049","7813",16877,0,0]},"bytes":32768,"gid":0,"identity":["2049","8343",33188,1,32768,1788171506000000000,1794942633329741941],"kind":"FILE","link":null,"mode":420,"resolved":"/usr/lib/python3.12/sysconfig.py","sha256":"e21755a918f488db1bd21d23120ee36ad09382c553b79735a121ee1fbdbcc08d","uid":0},"path":"/usr/lib/python3.12/sysconfig.py"},{"expected":{"bytes":183024,"link":null,"mode":420,"resolved":"/usr/lib/x86_64-linux-gnu/libgcc_s.so.1","sha256":"d93224d2b0dab4247598be683adca02f5cf00586f99c187579cd7e92058fb7cb"},"match":true,"observed":{"aliases":{"/lib":{"identity":["2049","1683",41471,1,7,1713791283000000000,1794942632195735444],"link":"usr/lib"},"/lib/x86_64-linux-gnu":{"identity":["2049","5077",16877,59,49152,1795988823974255067,1795988823974255067],"link":null},"/lib/x86_64-linux-gnu/libgcc_s.so.1":{"identity":["2049","6450",33188,1,183024,1766093810000000000,1794942632841739145],"link":null}},"ancestors":{"/":["2049","2",16877,0,0],"/usr":["2049","1701",16877,0,0],"/usr/lib":["2049","4241",16877,0,0],"/usr/lib/x86_64-linux-gnu":["2049","5077",16877,0,0]},"bytes":183024,"gid":0,"identity":["2049","6450",33188,1,183024,1766093810000000000,1794942632841739145],"kind":"FILE","link":null,"mode":420,"resolved":"/usr/lib/x86_64-linux-gnu/libgcc_s.so.1","sha256":"d93224d2b0dab4247598be683adca02f5cf00586f99c187579cd7e92058fb7cb","uid":0},"path":"/lib/x86_64-linux-gnu/libgcc_s.so.1"},{"expected":{"bytes":14408,"link":null,"mode":420,"resolved":"/usr/lib/x86_64-linux-gnu/libpthread.so.0","sha256":"cd34f895c9d2aa669d5d2654bed6b71210fc9003c3a1e96bb5311a40feb86039"},"match":true,"observed":{"aliases":{"/lib":{"identity":["2049","1683",41471,1,7,1713791283000000000,1794942632195735444],"link":"usr/lib"},"/lib/x86_64-linux-gnu":{"identity":["2049","5077",16877,59,49152,1795988823974255067,1795988823974255067],"link":null},"/lib/x86_64-linux-gnu/libpthread.so.0":{"identity":["2049","6467",33188,1,14408,1793899106000000000,1794942632848739185],"link":null}},"ancestors":{"/":["2049","2",16877,0,0],"/usr":["2049","1701",16877,0,0],"/usr/lib":["2049","4241",16877,0,0],"/usr/lib/x86_64-linux-gnu":["2049","5077",16877,0,0]},"bytes":14408,"gid":0,"identity":["2049","6467",33188,1,14408,1793899106000000000,1794942632848739185],"kind":"FILE","link":null,"mode":420,"resolved":"/usr/lib/x86_64-linux-gnu/libpthread.so.0","sha256":"cd34f895c9d2aa669d5d2654bed6b71210fc9003c3a1e96bb5311a40feb86039","uid":0},"path":"/lib/x86_64-linux-gnu/libpthread.so.0"},{"expected":{"bytes":2592224,"link":"libstdc++.so.6.0.33","mode":420,"resolved":"/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33","sha256":"1fd75fe70354a416d75aef22bcae68c47bd25d20e2d0568c30b1a9838cf62f11"},"match":true,"observed":{"aliases":{"/lib":{"identity":["2049","1683",41471,1,7,1713791283000000000,1794942632195735444],"link":"usr/lib"},"/lib/x86_64-linux-gnu":{"identity":["2049","5077",16877,59,49152,1795988823974255067,1795988823974255067],"link":null},"/lib/x86_64-linux-gnu/libstdc++.so.6":{"identity":["2049","6451",41471,1,19,1766093810000000000,1794942632841739145],"link":"libstdc++.so.6.0.33"}},"ancestors":{"/":["2049","2",16877,0,0],"/usr":["2049","1701",16877,0,0],"/usr/lib":["2049","4241",16877,0,0],"/usr/lib/x86_64-linux-gnu":["2049","5077",16877,0,0]},"bytes":2592224,"gid":0,"identity":["2049","6449",33188,1,2592224,1766093810000000000,1794942632841739145],"kind":"FILE","link":"libstdc++.so.6.0.33","mode":420,"resolved":"/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33","sha256":"1fd75fe70354a416d75aef22bcae68c47bd25d20e2d0568c30b1a9838cf62f11","uid":0},"path":"/lib/x86_64-linux-gnu/libstdc++.so.6"}],"profile":"R5_HOSTED_UBUNTU24_SINGLE_COPY_PYTHON312_DATA_ONLY_20261105_V1","provider_acquired":false,"provider_imports":0,"selected_bookends_equal":true,"system_aliases":[{"expected":{"mode":493,"resolved":"/usr/bin/python3.12","sha256":"e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f"},"match":true,"observed":{"aliases":{"/usr":{"identity":["2049","1701",16877,13,4096,1795987370637422626,1795987370637422626],"link":null},"/usr/bin":{"identity":["2049","1702",16877,2,69632,1796511782123156382,1796511782123156382],"link":null},"/usr/bin/python":{"identity":["2049","91370",41471,1,7,1686651443000000000,1795987125218386205],"link":"python3"}},"ancestors":{"/":["2049","2",16877,0,0],"/usr":["2049","1701",16877,0,0],"/usr/bin":["2049","1702",16877,0,0]},"bytes":8020928,"gid":0,"identity":["2049","2110",33261,1,8020928,1788171506000000000,1794942632349736328],"kind":"FILE","link":"python3","mode":493,"resolved":"/usr/bin/python3.12","sha256":"e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f","uid":0},"path":"/usr/bin/python"},{"expected":{"mode":493,"resolved":"/usr/bin/python3.12","sha256":"e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f"},"match":true,"observed":{"aliases":{"/usr":{"identity":["2049","1701",16877,13,4096,1795987370637422626,1795987370637422626],"link":null},"/usr/bin":{"identity":["2049","1702",16877,2,69632,1796511782123156382,1796511782123156382],"link":null},"/usr/bin/python3":{"identity":["2049","2065",41471,1,10,1762949744000000000,1794942632248735747],"link":"python3.12"}},"ancestors":{"/":["2049","2",16877,0,0],"/usr":["2049","1701",16877,0,0],"/usr/bin":["2049","1702",16877,0,0]},"bytes":8020928,"gid":0,"identity":["2049","2110",33261,1,8020928,1788171506000000000,1794942632349736328],"kind":"FILE","link":"python3.12","mode":493,"resolved":"/usr/bin/python3.12","sha256":"e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f","uid":0},"path":"/usr/bin/python3"},{"expected":{"mode":493,"resolved":"/usr/bin/python3.12","sha256":"e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f"},"match":true,"observed":{"aliases":{"/bin":{"identity":["2049","12",41471,1,7,1713791283000000000,1794942632025734471],"link":"usr/bin"},"/bin/python":{"identity":["2049","91370",41471,1,7,1686651443000000000,1795987125218386205],"link":"python3"}},"ancestors":{"/":["2049","2",16877,0,0],"/usr":["2049","1701",16877,0,0],"/usr/bin":["2049","1702",16877,0,0]},"bytes":8020928,"gid":0,"identity":["2049","2110",33261,1,8020928,1788171506000000000,1794942632349736328],"kind":"FILE","link":"python3","mode":493,"resolved":"/usr/bin/python3.12","sha256":"e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f","uid":0},"path":"/bin/python"},{"expected":{"mode":493,"resolved":"/usr/bin/python3.12","sha256":"e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f"},"match":true,"observed":{"aliases":{"/bin":{"identity":["2049","12",41471,1,7,1713791283000000000,1794942632025734471],"link":"usr/bin"},"/bin/python3":{"identity":["2049","2065",41471,1,10,1762949744000000000,1794942632248735747],"link":"python3.12"}},"ancestors":{"/":["2049","2",16877,0,0],"/usr":["2049","1701",16877,0,0],"/usr/bin":["2049","1702",16877,0,0]},"bytes":8020928,"gid":0,"identity":["2049","2110",33261,1,8020928,1788171506000000000,1794942632349736328],"kind":"FILE","link":"python3.12","mode":493,"resolved":"/usr/bin/python3.12","sha256":"e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f","uid":0},"path":"/bin/python3"}],"unchanged_owner_full_startup":{"match":false,"reason":"C5 provider startup/native pin changed: /etc/ld.so.cache"}},"loader":{"bytes":99150,"sha256":"87a2f528ea03b359c8f20eaa1bca12bb12b414dcb5e6f80c6b6e21d38a04d033"},"native_admission":false,"original19_started":false,"overall_admission":"UNQUALIFIED","provider_acquired":false,"provider_imports":0,"schema":"dg16.hosted-input-prerequisite.v1","source_preparation":{"clean":true,"commands":[{"arguments":["clone","--no-local","--no-hardlinks","--no-checkout","--","https://github.com/theislampill/IMPLEMENTAUDIT.md.git","/tmp/implementaudit-c5-hosted-inputs-a329jf1w/source"],"cleanup_errors":[],"command_received":true,"descriptor_restoration":true,"elapsed_seconds":8.283361213,"environment":{"GIT_ASKPASS":"/bin/false","GIT_CONFIG_GLOBAL":"/dev/null","GIT_CONFIG_NOSYSTEM":"1","GIT_TERMINAL_PROMPT":"0","LANG":"C","LC_ALL":"C","PATH":"/usr/bin:/bin","TZ":"UTC"},"eof":{"stderr":true,"stdout":true},"exception":null,"hashes_cover":"captured bytes","output_overflow":false,"owned_group_absent":true,"pid":2379,"process_creation_outcome":"HANDLE_RETURNED","process_handle_returned":true,"returncode":0,"stderr_excerpt":"Cloning into '/tmp/implementaudit-c5-hosted-inputs-a329jf1w/source'...\n","stream_bytes":{"stderr":71,"stdout":0},"stream_sha256":{"stderr":"c4772874cb21ce1b216ab57a3ab62abe7b53f10a56319cd78ce34e52c9fa034a","stdout":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},"timed_out":false,"wait_reaped":true},{"arguments":["-C","/tmp/implementaudit-c5-hosted-inputs-a329jf1w/source","symbolic-ref","--short","HEAD"],"cleanup_errors":[],"command_received":true,"descriptor_restoration":true,"elapsed_seconds":0.0014148409999990008,"environment":{"GIT_ASKPASS":"/bin/false","GIT_CONFIG_GLOBAL":"/dev/null","GIT_CONFIG_NOSYSTEM":"1","GIT_TERMINAL_PROMPT":"0","LANG":"C","LC_ALL":"C","PATH":"/usr/bin:/bin","TZ":"UTC"},"eof":{"stderr":true,"stdout":true},"exception":null,"hashes_cover":"captured bytes","output_overflow":false,"owned_group_absent":true,"pid":2391,"process_creation_outcome":"HANDLE_RETURNED","process_handle_returned":true,"returncode":0,"stderr_excerpt":"","stream_bytes":{"stderr":0,"stdout":5},"stream_sha256":{"stderr":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","stdout":"6403203dd5a0867eb14d104ee8a73730bd72dd9ad92e78d996a6dba0a5dcfc01"},"timed_out":false,"wait_reaped":true},{"arguments":["-C","/tmp/implementaudit-c5-hosted-inputs-a329jf1w/source","config","--local","--get-regexp","^branch\\."],"cleanup_errors":[],"command_received":true,"descriptor_restoration":true,"elapsed_seconds":0.0021464029999975764,"environment":{"GIT_ASKPASS":"/bin/false","GIT_CONFIG_GLOBAL":"/dev/null","GIT_CONFIG_NOSYSTEM":"1","GIT_TERMINAL_PROMPT":"0","LANG":"C","LC_ALL":"C","PATH":"/usr/bin:/bin","TZ":"UTC"},"eof":{"stderr":true,"stdout":true},"exception":null,"hashes_cover":"captured bytes","output_overflow":false,"owned_group_absent":true,"pid":2392,"process_creation_outcome":"HANDLE_RETURNED","process_handle_returned":true,"returncode":0,"stderr_excerpt":"","stream_bytes":{"stderr":0,"stdout":60},"stream_sha256":{"stderr":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","stdout":"da195ed93810531d2ef495c1ea5c31e43525396f82b6ed348d1c55d7de1d5061"},"timed_out":false,"wait_reaped":true},{"arguments":["-C","/tmp/implementaudit-c5-hosted-inputs-a329jf1w/source","config","--local","--remove-section","branch.main"],"cleanup_errors":[],"command_received":true,"descriptor_restoration":true,"elapsed_seconds":0.001471185999996294,"environment":{"GIT_ASKPASS":"/bin/false","GIT_CONFIG_GLOBAL":"/dev/null","GIT_CONFIG_NOSYSTEM":"1","GIT_TERMINAL_PROMPT":"0","LANG":"C","LC_ALL":"C","PATH":"/usr/bin:/bin","TZ":"UTC"},"eof":{"stderr":true,"stdout":true},"exception":null,"hashes_cover":"captured bytes","output_overflow":false,"owned_group_absent":true,"pid":2393,"process_creation_outcome":"HANDLE_RETURNED","process_handle_returned":true,"returncode":0,"stderr_excerpt":"","stream_bytes":{"stderr":0,"stdout":0},"stream_sha256":{"stderr":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","stdout":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},"timed_out":false,"wait_reaped":true},{"arguments":["-C","/tmp/implementaudit-c5-hosted-inputs-a329jf1w/source","fetch","--no-tags","--no-recurse-submodules","origin","e59c4ec33efb1c9cff3b2a2c130ea8c3af592ce0"],"cleanup_errors":[],"command_received":true,"descriptor_restoration":true,"elapsed_seconds":0.200350573999998,"environment":{"GIT_ASKPASS":"/bin/false","GIT_CONFIG_GLOBAL":"/dev/null","GIT_CONFIG_NOSYSTEM":"1","GIT_TERMINAL_PROMPT":"0","LANG":"C","LC_ALL":"C","PATH":"/usr/bin:/bin","TZ":"UTC"},"eof":{"stderr":true,"stdout":true},"exception":null,"hashes_cover":"captured bytes","output_overflow":false,"owned_group_absent":true,"pid":2394,"process_creation_outcome":"HANDLE_RETURNED","process_handle_returned":true,"returncode":0,"stderr_excerpt":"From https://github.com/theislampill/IMPLEMENTAUDIT.md\n * branch              e59c4ec33efb1c9cff3b2a2c130ea8c3af592ce0 -> FETCH_HEAD\n","stream_bytes":{"stderr":133,"stdout":0},"stream_sha256":{"stderr":"c979c860c7bcfa9f10f95d0903db9f2d7e8c1fc87433e5f5f980c298d98bdadf","stdout":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},"timed_out":false,"wait_reaped":true},{"arguments":["-C","/tmp/implementaudit-c5-hosted-inputs-a329jf1w/source","checkout","--detach","e59c4ec33efb1c9cff3b2a2c130ea8c3af592ce0"],"cleanup_errors":[],"command_received":true,"descriptor_restoration":true,"elapsed_seconds":1.8369970860000038,"environment":{"GIT_ASKPASS":"/bin/false","GIT_CONFIG_GLOBAL":"/dev/null","GIT_CONFIG_NOSYSTEM":"1","GIT_TERMINAL_PROMPT":"0","LANG":"C","LC_ALL":"C","PATH":"/usr/bin:/bin","TZ":"UTC"},"eof":{"stderr":true,"stdout":true},"exception":null,"hashes_cover":"captured bytes","output_overflow":false,"owned_group_absent":true,"pid":2401,"process_creation_outcome":"HANDLE_RETURNED","process_handle_returned":true,"returncode":0,"stderr_excerpt":"HEAD is now at e59c4ec3 Merge b73e435dbe4ef0cc1325c44e088ff217dc17ffe7 into e8019e861e547e620f4ec81785692e51e8836d80\n","stream_bytes":{"stderr":117,"stdout":0},"stream_sha256":{"stderr":"f76d9c630bf92e1382da150604adfa5825080774364b4ebcc4b98a45723a2669","stdout":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},"timed_out":false,"wait_reaped":true},{"arguments":["-C","/tmp/implementaudit-c5-hosted-inputs-a329jf1w/source","show","-s","--format=%H%n%T%n%P","HEAD"],"cleanup_errors":[],"command_received":true,"descriptor_restoration":true,"elapsed_seconds":0.0027446929999968006,"environment":{"GIT_ASKPASS":"/bin/false","GIT_CONFIG_GLOBAL":"/dev/null","GIT_CONFIG_NOSYSTEM":"1","GIT_TERMINAL_PROMPT":"0","LANG":"C","LC_ALL":"C","PATH":"/usr/bin:/bin","TZ":"UTC"},"eof":{"stderr":true,"stdout":true},"exception":null,"hashes_cover":"captured bytes","output_overflow":false,"owned_group_absent":true,"pid":2402,"process_creation_outcome":"HANDLE_RETURNED","process_handle_returned":true,"returncode":0,"stderr_excerpt":"","stream_bytes":{"stderr":0,"stdout":164},"stream_sha256":{"stderr":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","stdout":"8865916e3b5ae4897c157c758f04bc8945740d670c3e1847156458d1961d6217"},"timed_out":false,"wait_reaped":true},{"arguments":["-C","/tmp/implementaudit-c5-hosted-inputs-a329jf1w/source","rev-parse","--is-shallow-repository"],"cleanup_errors":[],"command_received":true,"descriptor_restoration":true,"elapsed_seconds":0.0013061679999992748,"environment":{"GIT_ASKPASS":"/bin/false","GIT_CONFIG_GLOBAL":"/dev/null","GIT_CONFIG_NOSYSTEM":"1","GIT_TERMINAL_PROMPT":"0","LANG":"C","LC_ALL":"C","PATH":"/usr/bin:/bin","TZ":"UTC"},"eof":{"stderr":true,"stdout":true},"exception":null,"hashes_cover":"captured bytes","output_overflow":false,"owned_group_absent":true,"pid":2403,"process_creation_outcome":"HANDLE_RETURNED","process_handle_returned":true,"returncode":0,"stderr_excerpt":"","stream_bytes":{"stderr":0,"stdout":6},"stream_sha256":{"stderr":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","stdout":"2ed27c1421e6928dbe13dbfdb5c59e1045b30341fe7ebe05700006bc5ac572c0"},"timed_out":false,"wait_reaped":true},{"arguments":["-C","/tmp/implementaudit-c5-hosted-inputs-a329jf1w/source","status","--porcelain=v1","--untracked-files=all","--ignored"],"cleanup_errors":[],"command_received":true,"descriptor_restoration":true,"elapsed_seconds":0.4906551400000012,"environment":{"GIT_ASKPASS":"/bin/false","GIT_CONFIG_GLOBAL":"/dev/null","GIT_CONFIG_NOSYSTEM":"1","GIT_TERMINAL_PROMPT":"0","LANG":"C","LC_ALL":"C","PATH":"/usr/bin:/bin","TZ":"UTC"},"eof":{"stderr":true,"stdout":true},"exception":null,"hashes_cover":"captured bytes","output_overflow":false,"owned_group_absent":true,"pid":2404,"process_creation_outcome":"HANDLE_RETURNED","process_handle_returned":true,"returncode":0,"stderr_excerpt":"","stream_bytes":{"stderr":0,"stdout":0},"stream_sha256":{"stderr":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","stdout":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},"timed_out":false,"wait_reaped":true},{"arguments":["-C","/tmp/implementaudit-c5-hosted-inputs-a329jf1w/source","fsck","--strict","--full"],"cleanup_errors":[],"command_received":true,"descriptor_restoration":true,"elapsed_seconds":5.4225945569999965,"environment":{"GIT_ASKPASS":"/bin/false","GIT_CONFIG_GLOBAL":"/dev/null","GIT_CONFIG_NOSYSTEM":"1","GIT_TERMINAL_PROMPT":"0","LANG":"C","LC_ALL":"C","PATH":"/usr/bin:/bin","TZ":"UTC"},"eof":{"stderr":true,"stdout":true},"exception":null,"hashes_cover":"captured bytes","output_overflow":false,"owned_group_absent":true,"pid":2415,"process_creation_outcome":"HANDLE_RETURNED","process_handle_returned":true,"returncode":0,"stderr_excerpt":"","stream_bytes":{"stderr":0,"stdout":0},"stream_sha256":{"stderr":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","stdout":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},"timed_out":false,"wait_reaped":true},{"arguments":["-C","/tmp/implementaudit-c5-hosted-inputs-a329jf1w/source","rev-list","--objects","--all","--missing=print"],"cleanup_errors":[],"command_received":true,"descriptor_restoration":true,"elapsed_seconds":0.06006549399999983,"environment":{"GIT_ASKPASS":"/bin/false","GIT_CONFIG_GLOBAL":"/dev/null","GIT_CONFIG_NOSYSTEM":"1","GIT_TERMINAL_PROMPT":"0","LANG":"C","LC_ALL":"C","PATH":"/usr/bin:/bin","TZ":"UTC"},"eof":{"stderr":true,"stdout":true},"exception":null,"hashes_cover":"captured bytes","output_overflow":false,"owned_group_absent":true,"pid":2421,"process_creation_outcome":"HANDLE_RETURNED","process_handle_returned":true,"returncode":0,"stderr_excerpt":"","stream_bytes":{"stderr":0,"stdout":1935865},"stream_sha256":{"stderr":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","stdout":"0069aac3855b5fecd98c461eba6871e7f843bb6044977cefa498199fca7b771a"},"timed_out":false,"wait_reaped":true}],"complete_objects":true,"credential_source":"NONE","expected_commit":"e59c4ec33efb1c9cff3b2a2c130ea8c3af592ce0","object_listing_sha256":"0069aac3855b5fecd98c461eba6871e7f843bb6044977cefa498199fca7b771a","object_rows":24066,"ordered_parents":["e8019e861e547e620f4ec81785692e51e8836d80","b73e435dbe4ef0cc1325c44e088ff217dc17ffe7"],"path":"/tmp/implementaudit-c5-hosted-inputs-a329jf1w/source","repository":"https://github.com/theislampill/IMPLEMENTAUDIT.md.git","source_commit":"e59c4ec33efb1c9cff3b2a2c130ea8c3af592ce0","source_tree":"e4eb19cf873d9e2204c40fe03112fdddb232e5af"},"source_receiving":{"outcome":"REFUSED","reason":"source input byte/entry bound exceeded"}}
+2026-12-05T23:03:19.5743035Z ##[group]Run /usr/bin/python3.12 -I -S -B -c 'import runpy; probe=runpy.run_path("tests/work-graph-continuity-cases.py"); probe["require_host"]()' --require-supported-host
+2026-12-05T23:03:19.5744449Z [36;1m/usr/bin/python3.12 -I -S -B -c 'import runpy; probe=runpy.run_path("tests/work-graph-continuity-cases.py"); probe["require_host"]()' --require-supported-host[0m
+2026-12-05T23:03:19.5789960Z shell: /usr/bin/bash -e {0}
+2026-12-05T23:03:19.5790251Z ##[endgroup]
+2026-12-05T23:03:20.5778576Z continuity transport host disposition: SUPPORTED_CONSTRUCTED_TRANSPORT
+2026-12-05T23:03:20.6230845Z ##[group]Run sudo apt-get update
+2026-12-05T23:03:20.6231341Z [36;1msudo apt-get update[0m
+2026-12-05T23:03:20.6231626Z [36;1msudo apt-get install --yes ripgrep[0m
+2026-12-05T23:03:20.6232197Z [36;1mpython -m pip install --disable-pip-version-check --no-deps --requirement requirements-release.txt[0m
+2026-12-05T23:03:20.6232729Z [36;1mrg --version[0m
+2026-12-05T23:03:20.6275199Z shell: /usr/bin/bash -e {0}
+2026-12-05T23:03:20.6275587Z ##[endgroup]
+2026-12-05T23:03:21.7745150Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2026-12-05T23:03:21.8114400Z Hit:2 http://azure.archive.ubuntu.com/ubuntu noble InRelease
+2026-12-05T23:03:21.8115944Z Get:6 https://packages.microsoft.com/ubuntu/24.04/prod noble InRelease [3600 B]
+2026-12-05T23:03:21.8129493Z Get:3 http://azure.archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+2026-12-05T23:03:21.8166526Z Get:4 http://azure.archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB]
+2026-12-05T23:03:21.8183073Z Get:5 http://azure.archive.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+2026-12-05T23:03:21.9246238Z Get:7 https://packages.microsoft.com/ubuntu/24.04/prod noble/main arm64 Packages [825 kB]
+2026-12-05T23:03:21.9417949Z Get:8 https://packages.microsoft.com/ubuntu/24.04/prod noble/main amd64 Packages [903 kB]
+2026-12-05T23:03:21.9781710Z Get:9 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1540 kB]
+2026-12-05T23:03:21.9864375Z Get:10 http://azure.archive.ubuntu.com/ubuntu noble-updates/main Translation-en [326 kB]
+2026-12-05T23:03:21.9888527Z Get:11 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [1730 kB]
+2026-12-05T23:03:21.9976775Z Get:12 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe Translation-en [348 kB]
+2026-12-05T23:03:21.9996689Z Get:13 http://azure.archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages [2069 kB]
+2026-12-05T23:03:22.0087109Z Get:14 http://azure.archive.ubuntu.com/ubuntu noble-updates/restricted Translation-en [470 kB]
+2026-12-05T23:03:22.0113268Z Get:15 http://azure.archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Packages [59.6 kB]
+2026-12-05T23:03:22.0124227Z Get:16 http://azure.archive.ubuntu.com/ubuntu noble-updates/multiverse Translation-en [15.1 kB]
+2026-12-05T23:03:22.0389983Z Get:17 http://azure.archive.ubuntu.com/ubuntu noble-backports/universe amd64 Packages [31.2 kB]
+2026-12-05T23:03:22.0946669Z Get:18 http://azure.archive.ubuntu.com/ubuntu noble-security/main amd64 Packages [1264 kB]
+2026-12-05T23:03:22.1448753Z Get:19 http://azure.archive.ubuntu.com/ubuntu noble-security/main Translation-en [250 kB]
+2026-12-05T23:03:22.1467765Z Get:20 http://azure.archive.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1258 kB]
+2026-12-05T23:03:22.1526352Z Get:21 http://azure.archive.ubuntu.com/ubuntu noble-security/universe Translation-en [257 kB]
+2026-12-05T23:03:22.1545209Z Get:22 http://azure.archive.ubuntu.com/ubuntu noble-security/restricted amd64 Packages [1916 kB]
+2026-12-05T23:03:22.1635145Z Get:23 http://azure.archive.ubuntu.com/ubuntu noble-security/restricted Translation-en [435 kB]
+2026-12-05T23:03:22.1657696Z Get:24 http://azure.archive.ubuntu.com/ubuntu noble-security/multiverse amd64 Packages [54.3 kB]
+2026-12-05T23:03:22.1666201Z Get:25 http://azure.archive.ubuntu.com/ubuntu noble-security/multiverse Translation-en [13.2 kB]
+2026-12-05T23:03:27.0203770Z Fetched 14.1 MB in 1s (9490 kB/s)
+2026-12-05T23:03:28.4944558Z Reading package lists...
+2026-12-05T23:03:28.5330120Z Reading package lists...
+2026-12-05T23:03:28.7843975Z Building dependency tree...
+2026-12-05T23:03:28.7851506Z Reading state information...
+2026-12-05T23:03:28.9422848Z The following NEW packages will be installed:
+2026-12-05T23:03:28.9423221Z   ripgrep
+2026-12-05T23:03:28.9620869Z 0 upgraded, 1 newly installed, 0 to remove and 57 not upgraded.
+2026-12-05T23:03:28.9621314Z Need to get 1551 kB of archives.
+2026-12-05T23:03:28.9621687Z After this operation, 5335 kB of additional disk space will be used.
+2026-12-05T23:03:28.9622880Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2026-12-05T23:03:28.9814897Z Get:2 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 ripgrep amd64 14.1.0-1 [1551 kB]
+2026-12-05T23:03:29.2582883Z Fetched 1551 kB in 0s (37.2 MB/s)
+2026-12-05T23:03:29.2813471Z Selecting previously unselected package ripgrep.
+2026-12-05T23:03:29.3179269Z (Reading database ... 
+2026-12-05T23:03:29.3179965Z (Reading database ... 5%
+2026-12-05T23:03:29.3180275Z (Reading database ... 10%
+2026-12-05T23:03:29.3180523Z (Reading database ... 15%
+2026-12-05T23:03:29.3180764Z (Reading database ... 20%
+2026-12-05T23:03:29.3180983Z (Reading database ... 25%
+2026-12-05T23:03:29.3181197Z (Reading database ... 30%
+2026-12-05T23:03:29.3181588Z (Reading database ... 35%
+2026-12-05T23:03:29.3181963Z (Reading database ... 40%
+2026-12-05T23:03:29.3182334Z (Reading database ... 45%
+2026-12-05T23:03:29.3182710Z (Reading database ... 50%
+2026-12-05T23:03:29.3242207Z (Reading database ... 55%
+2026-12-05T23:03:29.4768277Z (Reading database ... 60%
+2026-12-05T23:03:29.5715817Z (Reading database ... 65%
+2026-12-05T23:03:29.6701466Z (Reading database ... 70%
+2026-12-05T23:03:29.8776694Z (Reading database ... 75%
+2026-12-05T23:03:30.0226404Z (Reading database ... 80%
+2026-12-05T23:03:30.2223040Z (Reading database ... 85%
+2026-12-05T23:03:30.4224505Z (Reading database ... 90%
+2026-12-05T23:03:30.5734365Z (Reading database ... 95%
+2026-12-05T23:03:30.5734749Z (Reading database ... 100%
+2026-12-05T23:03:30.5735202Z (Reading database ... 217194 files and directories currently installed.)
+2026-12-05T23:03:30.5775952Z Preparing to unpack .../ripgrep_14.1.0-1_amd64.deb ...
+2026-12-05T23:03:30.5811994Z Unpacking ripgrep (14.1.0-1) ...
+2026-12-05T23:03:30.6519104Z Setting up ripgrep (14.1.0-1) ...
+2026-12-05T23:03:30.6543376Z Processing triggers for man-db (2.12.0-4build2) ...
+2026-12-05T23:03:30.6567458Z Not building database; man-db/auto-update is not 'true'.
+2026-12-05T23:03:31.3476741Z 
+2026-12-05T23:03:31.3477290Z Running kernel seems to be up-to-date.
+2026-12-05T23:03:31.3477670Z 
+2026-12-05T23:03:31.3477845Z No services need to be restarted.
+2026-12-05T23:03:31.3478143Z 
+2026-12-05T23:03:31.3478302Z No containers need to be restarted.
+2026-12-05T23:03:31.3478589Z 
+2026-12-05T23:03:31.3478775Z No user sessions are running outdated binaries.
+2026-12-05T23:03:31.3479110Z 
+2026-12-05T23:03:31.3479414Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+2026-12-05T23:03:33.5739502Z Defaulting to user installation because normal site-packages is not writeable
+2026-12-05T23:03:34.4460144Z Collecting zopfli==0.2.3.post1 (from -r requirements-release.txt (line 1))
+2026-12-05T23:03:34.5056940Z   Downloading zopfli-0.2.3.post1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (2.9 kB)
+2026-12-05T23:03:34.5229855Z Downloading zopfli-0.2.3.post1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (851 kB)
+2026-12-05T23:03:34.5769195Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 851.1/851.1 kB 17.0 MB/s eta 0:00:00
+2026-12-05T23:03:34.5837126Z Installing collected packages: zopfli
+2026-12-05T23:03:34.6030409Z Successfully installed zopfli-0.2.3.post1
+2026-12-05T23:03:34.6672051Z ripgrep 14.1.0
+2026-12-05T23:03:34.6672251Z 
+2026-12-05T23:03:34.6672410Z features:-simd-accel,+pcre2
+2026-12-05T23:03:34.6672701Z simd(compile):+SSE2,-SSSE3,-AVX2
+2026-12-05T23:03:34.6673086Z simd(runtime):+SSE2,+SSSE3,+AVX2
+2026-12-05T23:03:34.6673397Z 
+2026-12-05T23:03:34.6673581Z PCRE2 10.42 is available (JIT is available)
+2026-12-05T23:03:34.6712633Z ##[group]Run git diff --check HEAD^ HEAD
+2026-12-05T23:03:34.6712989Z [36;1mgit diff --check HEAD^ HEAD[0m
+2026-12-05T23:03:34.6755637Z shell: /usr/bin/bash -e {0}
+2026-12-05T23:03:34.6755986Z ##[endgroup]
+2026-12-05T23:03:34.7412819Z ##[group]Run python -m json.tool .codex-plugin/plugin.json >/dev/null
+2026-12-05T23:03:34.7413382Z [36;1mpython -m json.tool .codex-plugin/plugin.json >/dev/null[0m
+2026-12-05T23:03:34.7413855Z [36;1mpython -m json.tool .claude-plugin/plugin.json >/dev/null[0m
+2026-12-05T23:03:34.7414493Z [36;1mpython -m json.tool .claude-plugin/marketplace.json >/dev/null[0m
+2026-12-05T23:03:34.7415001Z [36;1mpython -m json.tool package/implementaudit-package.json >/dev/null[0m
+2026-12-05T23:03:34.7456281Z shell: /usr/bin/bash -e {0}
+2026-12-05T23:03:34.7456562Z ##[endgroup]
+2026-12-05T23:03:34.8920785Z ##[group]Run bash scripts/verify-package.sh
+2026-12-05T23:03:34.8921159Z [36;1mbash scripts/verify-package.sh[0m
+2026-12-05T23:03:34.8962292Z shell: /usr/bin/bash -e {0}
+2026-12-05T23:03:34.8962562Z ##[endgroup]
+2026-12-05T23:03:35.3144912Z check-installed-payload-self-contained: ok
+2026-12-05T23:03:37.1203005Z generate-readme-diagrams: check ok
+2026-12-05T23:03:37.1555765Z generate-readme-diagrams: check ok
+2026-12-05T23:03:37.1732418Z verify-readme-diagrams-rendered: NOT_APPLICABLE (no diagram projection change)
+2026-12-05T23:03:37.2011609Z check-readme-toc: ok
+2026-12-05T23:03:48.0677265Z check-audit-retention: ok
+2026-12-05T23:03:48.1085886Z check-agents-bootstrap-budget: ok (306 lines, 15140 bytes)
+2026-12-05T23:03:48.3080599Z check-planner-stages: ok
+2026-12-05T23:03:48.3339762Z check-marker-order: ok
+2026-12-05T23:03:48.3713614Z check-routing: ok
+2026-12-05T23:03:48.9081413Z check-audit-object-routing-contract: ok
+2026-12-05T23:03:48.9372216Z check-capability-parity-contract: ok
+2026-12-05T23:03:48.9839631Z check-dogfood-bootstrap-contract: ok
+2026-12-05T23:03:49.0886490Z check-installed-payload-self-contained: ok
+2026-12-05T23:03:49.6708932Z check-safeguard-restoration: ok
+2026-12-05T23:03:53.1119234Z check-native-integration: ok
+2026-12-05T23:03:53.3707017Z check-sidecar-boundaries: ok
+2026-12-05T23:04:53.3174948Z check-public-claim-boundaries: ok
+2026-12-05T23:04:56.4440729Z check-package-shape-claims: ok
+2026-12-05T23:04:56.5319826Z package-contract: ok
+2026-12-05T23:04:56.5729048Z check-plan-quality-contract: ok
+2026-12-05T23:04:56.8123881Z check-skill-layout-contract: ok
+2026-12-05T23:04:56.9013550Z payload path hygiene: ok
+2026-12-05T23:04:56.9847738Z bootstrap-route: verified source owner; semantic reserve 749 bytes >= 741
+2026-12-05T23:04:56.9939990Z check-skill-bootstrap-budget: ok (401 lines, 21251 bytes; budget 450 lines/22000 bytes)
+2026-12-05T23:04:57.0343529Z check-lean-discipline: ok
+2026-12-05T23:04:57.2150273Z check-terminology-integration: ok
+2026-12-05T23:04:58.3151614Z check-added-lines-clean: ok
+2026-12-05T23:05:09.4800973Z lean-discipline.test: ok (17/17)
+2026-12-05T23:05:09.5063483Z andon-class-contract: ok (13 classes, 3 files consistent, 7 boundary fixtures)
+2026-12-05T23:05:09.7169138Z andon-class-contract: negative controls ok (3 mutations rejected)
+2026-12-05T23:05:09.8326067Z continuity-discovery: {"case": "actual-description", "result": "PASS"}
+2026-12-05T23:05:09.8327519Z continuity-discovery: {"case": "missing-current-controller", "result": "REFUSED", "reason": "missing required description clause: --current-controller"}
+2026-12-05T23:05:09.8329558Z continuity-discovery: {"case": "missing-invalidate-continuity", "result": "REFUSED", "reason": "missing required description clause: --invalidate-continuity [controller]"}
+2026-12-05T23:05:09.8332133Z continuity-discovery: {"case": "missing-resume-controller", "result": "REFUSED", "reason": "missing required description clause: --resume-controller [controller] --boundary host-reported-compaction --epoch [next-epoch]"}
+2026-12-05T23:05:09.8334397Z continuity-discovery: {"case": "missing-verify-resume-receipt", "result": "REFUSED", "reason": "missing required description clause: --verify-resume-receipt [receipt]"}
+2026-12-05T23:05:09.8336742Z continuity-discovery: {"case": "missing-require-current-continuity", "result": "REFUSED", "reason": "missing required description clause: --require-current-continuity [controller]"}
+2026-12-05T23:05:09.8338944Z continuity-discovery: {"case": "wrong-controller-binding", "result": "REFUSED", "reason": "missing required description clause: --invalidate-continuity [controller]"}
+2026-12-05T23:05:09.8340914Z continuity-discovery: {"case": "wrong-opaque-event-binding", "result": "REFUSED", "reason": "missing required description clause: --event [opaque-event]"}
+2026-12-05T23:05:09.8343886Z continuity-discovery: {"case": "wrong-next-epoch-binding", "result": "REFUSED", "reason": "missing required description clause: --resume-controller [controller] --boundary host-reported-compaction --epoch [next-epoch]"}
+2026-12-05T23:05:09.8346381Z continuity-discovery: {"case": "wrong-receipt-binding", "result": "REFUSED", "reason": "missing required description clause: --verify-resume-receipt [receipt]"}
+2026-12-05T23:05:09.8348778Z continuity-discovery: {"case": "wrong-invalidation-boundary", "result": "REFUSED", "reason": "missing ordered description clause: --invalidate-continuity [controller] --boundary host-reported-compaction --event [opaque-event]"}
+2026-12-05T23:05:09.8351147Z continuity-discovery: {"case": "roadmap-before-state", "result": "REFUSED", "reason": "missing required description clause: state.md then roadmap.md"}
+2026-12-05T23:05:09.8352937Z continuity-discovery: {"case": "resume-before-invalidation", "result": "REFUSED", "reason": "unexpected, duplicate or reordered continuity command"}
+2026-12-05T23:05:09.8354816Z continuity-discovery: {"case": "currentness-before-verification", "result": "REFUSED", "reason": "unexpected, duplicate or reordered continuity command"}
+2026-12-05T23:05:09.8356737Z continuity-discovery: {"case": "response-before-verification", "result": "REFUSED", "reason": "pre-load continuity steps are out of order"}
+2026-12-05T23:05:09.8358705Z continuity-discovery: {"case": "response-without-verified-receipt", "result": "REFUSED", "reason": "missing required description clause: no response until the verified receipt"}
+2026-12-05T23:05:09.8360818Z continuity-discovery: {"case": "ordinary-activation-first", "result": "REFUSED", "reason": "compaction stop is not the first catalog-visible instruction"}
+2026-12-05T23:05:09.8362753Z continuity-discovery: {"case": "unbounded-skill-path", "result": "REFUSED", "reason": "missing required description clause: use only the host-supplied skill path"}
+2026-12-05T23:05:09.8364691Z continuity-discovery: {"case": "target-inspection-first", "result": "REFUSED", "reason": "missing required description clause: do not search or inspect the target first"}
+2026-12-05T23:05:09.8366682Z continuity-discovery: {"case": "duplicate-resume", "result": "REFUSED", "reason": "unexpected, duplicate or reordered continuity command"}
+2026-12-05T23:05:09.8368278Z continuity-discovery: {"case": "provider-incompatible-placeholders", "result": "REFUSED", "reason": "provider-incompatible angle brackets in description"}
+2026-12-05T23:05:09.8370297Z continuity-discovery: {"case": "currentness-only-in-other-frontmatter", "result": "REFUSED", "reason": "missing required description clause: --require-current-continuity [controller]"}
+2026-12-05T23:05:09.8372353Z continuity-discovery: {"case": "currentness-only-in-body", "result": "REFUSED", "reason": "missing required description clause: --require-current-continuity [controller]"}
+2026-12-05T23:05:30.4407825Z claim-run: note: .IMPLEMENTAUDIT/runs is not gitignored here; consider adding ".IMPLEMENTAUDIT/" to .git/info/exclude (local-only) so run artifacts stay out of commits and evidence
+2026-12-05T23:05:31.3697110Z claim-run: note: .IMPLEMENTAUDIT/runs is not gitignored here; consider adding ".IMPLEMENTAUDIT/" to .git/info/exclude (local-only) so run artifacts stay out of commits and evidence
+2026-12-05T23:05:37.1439411Z continuity-contract.test: ok (surfaces + validator: legacy pass, honest-provenance, kind/status tokens, terminal-status evidence)
+2026-12-05T23:05:37.3741292Z interruption-durability.test: ok
+2026-12-05T23:05:38.8273863Z lesson-lift-contract: ok (contract + enforcement-state + 5 adversarial + #80 F1-F6)
+2026-12-05T23:05:42.5941320Z handoff-file-reference current PASS
+2026-12-05T23:05:42.7856519Z handoff-file-reference stale PASS
+2026-12-05T23:05:42.9851274Z handoff-file-reference rebound PASS
+2026-12-05T23:05:43.1802742Z handoff-file-reference missing PASS
+2026-12-05T23:05:43.3708440Z handoff-file-reference directory PASS
+2026-12-05T23:05:43.5614415Z handoff-file-reference traversal PASS
+2026-12-05T23:05:43.7537230Z handoff-file-reference backslash PASS
+2026-12-05T23:05:43.9495230Z handoff-file-reference absolute PASS
+2026-12-05T23:05:44.1454966Z handoff-file-reference absolute-intermediate-component PASS
+2026-12-05T23:05:44.3532846Z handoff-file-reference cwd-module-shadow PASS
+2026-12-05T23:05:44.3551859Z handoff-file-reference: 10/10 PASS
+2026-12-05T23:05:52.4028750Z handoff-packet-contract: claim-flag controls ok (four contradictory fields + matching claims)
+2026-12-05T23:05:53.1599083Z handoff-packet-contract: observation controls ok (valid clean + failed clean + empty + repository/branch/tree unavailable)
+2026-12-05T23:05:53.1602264Z handoff-packet-contract: ok (contract + digest-bound receiver references/currentness + receiver-current/complete/incomplete/cheap-path + contradicted/matching/owner/no-claims + minimal-fields + 4 Fable adversarial)
+2026-12-05T23:06:12.6529490Z closure-surface-contract: ok (contract + quota, kill-authority, #88 external-state, #78 deferral, and #138 automatic-effect controls)
+2026-12-05T23:06:13.7178432Z authorization-binding-contract: ok (intake 6 + match/drift + no-binds + 3 Fable adversarial + 3 R002E receiving + enum membership + exact numeric-range syntax)
+2026-12-05T23:06:13.9634197Z test_checked_json_read_refuses_alias_replacement (__main__.BindingHardening.test_checked_json_read_refuses_alias_replacement) ... ok
+2026-12-05T23:06:14.1040167Z test_checked_json_read_refuses_same_size_in_place_drift (__main__.BindingHardening.test_checked_json_read_refuses_same_size_in_place_drift) ... ok
+2026-12-05T23:06:14.1088080Z test_concurrent_initialisers_cannot_both_establish_different_owners (__main__.BindingHardening.test_concurrent_initialisers_cannot_both_establish_different_owners) ... ok
+2026-12-05T23:06:14.3172013Z test_concurrent_rebind_has_one_generation_winner (__main__.BindingHardening.test_concurrent_rebind_has_one_generation_winner) ... ok
+2026-12-05T23:06:14.5128343Z test_duplicate_owner_policy_members_are_unavailable (__main__.BindingHardening.test_duplicate_owner_policy_members_are_unavailable) ... ok
+2026-12-05T23:06:14.7112844Z test_empty_owner_identity_is_unavailable (__main__.BindingHardening.test_empty_owner_identity_is_unavailable) ... ok
+2026-12-05T23:06:15.0397827Z test_failed_attempt_refuses_foreign_host_without_poisoning_owner_retry (__main__.BindingHardening.test_failed_attempt_refuses_foreign_host_without_poisoning_owner_retry) ... ok
+2026-12-05T23:06:15.3462245Z test_failed_bind_before_safe_admission_does_not_write_attempt (__main__.BindingHardening.test_failed_bind_before_safe_admission_does_not_write_attempt) ... ok
+2026-12-05T23:06:15.6175872Z test_failed_first_bind_remains_unavailable_until_valid_owner_retry (__main__.BindingHardening.test_failed_first_bind_remains_unavailable_until_valid_owner_retry) ... ok
+2026-12-05T23:06:16.0098713Z test_failed_rebind_and_cas_do_not_poison_complete_pair (__main__.BindingHardening.test_failed_rebind_and_cas_do_not_poison_complete_pair) ... ok
+2026-12-05T23:06:16.2687690Z test_interrupted_attempt_completion_remains_unavailable_and_allows_exact_retry (__main__.BindingHardening.test_interrupted_attempt_completion_remains_unavailable_and_allows_exact_retry) ... ok
+2026-12-05T23:06:16.5217768Z test_interrupted_binding_attempt_keeps_unavailable_partial_pair (__main__.BindingHardening.test_interrupted_binding_attempt_keeps_unavailable_partial_pair) ... ok
+2026-12-05T23:06:16.7726645Z test_legacy_complete_pair_without_attempt_marker_remains_valid (__main__.BindingHardening.test_legacy_complete_pair_without_attempt_marker_remains_valid) ... ok
+2026-12-05T23:06:16.9611079Z test_legacy_opaque_owner_inputs_remain_supported (__main__.BindingHardening.test_legacy_opaque_owner_inputs_remain_supported) ... ok
+2026-12-05T23:06:17.7111104Z test_lineage_checks_and_sparse_gc_history (__main__.BindingHardening.test_lineage_checks_and_sparse_gc_history) ... ok
+2026-12-05T23:06:18.4256652Z test_malformed_or_foreign_attempt_is_not_recreated (__main__.BindingHardening.test_malformed_or_foreign_attempt_is_not_recreated) ... ok
+2026-12-05T23:06:18.7903543Z test_malformed_proximal_typed_fields_are_structured_unavailable (__main__.BindingHardening.test_malformed_proximal_typed_fields_are_structured_unavailable) ... ok
+2026-12-05T23:06:19.2852716Z test_malformed_typed_binding_fields_are_structured_unavailable (__main__.BindingHardening.test_malformed_typed_binding_fields_are_structured_unavailable) ... ok
+2026-12-05T23:06:19.2863849Z test_ordinary_unbound_path_does_not_scan_or_create (__main__.BindingHardening.test_ordinary_unbound_path_does_not_scan_or_create) ... ok
+2026-12-05T23:06:19.5315174Z test_partial_attempt_creation_is_not_replaced (__main__.BindingHardening.test_partial_attempt_creation_is_not_replaced) ... ok
+2026-12-05T23:06:20.2483408Z test_selected_stop_receives_proven_refusal_but_not_interrupted_attempt (__main__.BindingHardening.test_selected_stop_receives_proven_refusal_but_not_interrupted_attempt) ... ok
+2026-12-05T23:06:20.4401527Z test_selected_stop_refuses_first_activation_with_custody_drift (__main__.BindingHardening.test_selected_stop_refuses_first_activation_with_custody_drift) ... ok
+2026-12-05T23:06:21.0704991Z test_store_and_file_write_permissions_are_checked (__main__.BindingHardening.test_store_and_file_write_permissions_are_checked) ... ok
+2026-12-05T23:06:21.3305518Z test_tombstone_and_gc_preserve_governed_evidence (__main__.BindingHardening.test_tombstone_and_gc_preserve_governed_evidence) ... ok
+2026-12-05T23:06:21.8144810Z test_two_actual_git_worktrees_and_sessions_remain_isolated (__main__.BindingHardening.test_two_actual_git_worktrees_and_sessions_remain_isolated) ... ok
+2026-12-05T23:06:21.9382626Z test_uncertain_owner_creation_is_not_replaced (__main__.BindingHardening.test_uncertain_owner_creation_is_not_replaced) ... ok
+2026-12-05T23:06:22.2691994Z test_uncertain_rebind_keeps_consumed_generation (__main__.BindingHardening.test_uncertain_rebind_keeps_consumed_generation) ... ok
+2026-12-05T23:06:22.4036704Z test_waiting_writer_rechecks_disabled_owner (__main__.BindingHardening.test_waiting_writer_rechecks_disabled_owner) ... ok
+2026-12-05T23:06:22.4674973Z test_waiting_writer_refuses_replaced_lock_identity (__main__.BindingHardening.test_waiting_writer_refuses_replaced_lock_identity) ... ok
+2026-12-05T23:06:22.4677482Z test_windows_initial_binding_lookups_preserve_the_store (__main__.BindingHardening.test_windows_initial_binding_lookups_preserve_the_store) ... skipped 'Windows typed-store read-only control'
+2026-12-05T23:06:22.4678712Z 
+2026-12-05T23:06:22.4678961Z ----------------------------------------------------------------------
+2026-12-05T23:06:22.4679506Z Ran 30 tests in 8.646s
+2026-12-05T23:06:22.4679721Z 
+2026-12-05T23:06:22.4679840Z OK (skipped=1)
+2026-12-05T23:06:29.0525666Z host-session-binding.test: ok (15/15 R003A + 14/14 R0035 custody cases)
+2026-12-05T23:06:32.8303908Z ...............................s
+2026-12-05T23:06:32.8304527Z ----------------------------------------------------------------------
+2026-12-05T23:06:32.8305077Z Ran 32 tests in 3.678s
+2026-12-05T23:06:32.8305228Z 
+2026-12-05T23:06:32.8305516Z OK (skipped=1)
+2026-12-05T23:06:52.9896684Z scarce-resource-rehearsal-contract: ok (F1-F10; zero metered calls)
+2026-12-05T23:07:08.0793172Z child PID was never recorded; child cleanup is UNVERIFIED
+2026-12-05T23:07:37.7097362Z r11-r30-review-heldouts: GAP-REVISE reproduced: dead-static-invocation-with-copied-terminal-diagnostic-lost stalled-authority-process-tree-diagnostic-lost stalled-authority-process-tree-child-cleanup-unverified inert-lambda-generator-empty-listcomp-rejects-live-route
+2026-12-05T23:07:37.8201821Z ##[error]Process completed with exit code 1.
+2026-12-05T23:07:37.8260959Z ##[group]Run sudo --preserve-env=GITHUB_ACTIONS,RUNNER_ENVIRONMENT /usr/bin/python3.12 -I -S -B scripts/qualify-work-graph-c5-setup.py --finalize-hosted-bwrap-policy
+2026-12-05T23:07:37.8262227Z [36;1msudo --preserve-env=GITHUB_ACTIONS,RUNNER_ENVIRONMENT /usr/bin/python3.12 -I -S -B scripts/qualify-work-graph-c5-setup.py --finalize-hosted-bwrap-policy[0m
+2026-12-05T23:07:37.8306362Z shell: /usr/bin/bash -e {0}
+2026-12-05T23:07:37.8306636Z ##[endgroup]
+2026-12-05T23:07:38.0609800Z {"kernel_policy_unloaded": false, "loaded": {"implementaudit-c5-bwrap-v1": {"attach": "<unknown>", "mode": "enforce", "sha256": "c7e6cf7fed403be06e8714dc9cde0ad2c8091d9b5f2808f24d409b880b9d9ff9"}, "implementaudit-c5-unpriv-bwrap-v1": {"attach": "implementaudit-c5-unpriv-bwrap-v1", "mode": "enforce", "sha256": "363a0c89250d404cf6f18b30f30a3d9fb7879754f9bb89520b8659098e327ed3"}}, "observation_limit": "SNAPSHOT_ONLY_NOT_LAUNCH_EXCLUSION", "profile_sha256": "b3f303f76b8f2c097f92ca5e41b6e0126cd34a10df1d5d0e67b9e86e92e322af", "receipt_unlinked": false, "retained_until": "EPHEMERAL_VM_DISPOSAL", "scope": "EPHEMERAL_CI_BWRAP_POLICY_OBSERVATION_ONLY", "status": "ACTIVE_POLICY_AND_RECEIPT_RETAINED"}
+2026-12-05T23:07:38.0806497Z Post job cleanup.
+2026-12-05T23:07:38.1732532Z [command]/usr/bin/git version
+2026-12-05T23:07:38.1785851Z git version 2.56.1
+2026-12-05T23:07:38.1832334Z Temporarily overriding HOME='/home/runner/work/_temp/c185b5a0-28fb-4421-88ea-6cfebbc68f2b' before making global git config changes
+2026-12-05T23:07:38.1833657Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T23:07:38.1838786Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/IMPLEMENTAUDIT.md/IMPLEMENTAUDIT.md
+2026-12-05T23:07:38.1883698Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T23:07:38.1924169Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T23:07:38.2221891Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T23:07:38.2272911Z http.https://github.com/.extraheader
+2026-12-05T23:07:38.2298444Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-05T23:07:38.2350275Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T23:07:38.2667622Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T23:07:38.2734610Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T23:07:38.3326933Z Cleaning up orphan processes
+2026-12-05T23:07:38.3845013Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
