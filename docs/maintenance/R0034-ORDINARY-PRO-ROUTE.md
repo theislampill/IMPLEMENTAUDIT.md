@@ -31,10 +31,13 @@ established as the smallest sufficient design. Both measured experimental roles
 exceed revision 6, whose 655,360-byte cap and 2,000-byte reserve remain unchanged.
 No budget increase, instruction shortening, checkout fallback or supplementary
 unverified resource is selected. The next package design must follow the actual
-supported ordinary execution and boundary-carrier requirements. The binding
-R0033 instrumented satisfaction clauses remain in force until an applicable
-owner amendment; a normal resolver/read or cognitive return cannot silently
-replace their stronger receipts. See the [boundary judgment](../integration/r0034-successor-20261205/BOUNDARY-JUDGMENT.md)
+supported ordinary execution and boundary-carrier requirements. The owner has
+rejected the proposed weaker ordinary evidence class. The existing R0033
+child-delivery, transaction, currentness, authority, atomic completion and
+one-shot requirements remain binding. A normal resolver/read or cognitive
+return cannot replace their receipts. Engineering must provide the smallest
+equivalent supported carrier through the existing owners. See the historical
+[boundary judgment](../integration/r0034-successor-20261205/BOUNDARY-JUDGMENT.md)
 and the earlier, separately scoped [size/dependency assessment](../integration/r0034-successor-20261205/ARCHITECTURE.md).
 
 The observed Pro personal-skill mechanism reconciles a committed/pushed change
@@ -117,9 +120,9 @@ do not instruct an installed user to invoke that absent command.
 
 R0033 separately specifies stronger instrumented satisfaction: trusted binding,
 canonical obligation, full tool-result delivery, correlated live return and a
-new machine-committed governor decision. The smallest lawful ordinary carrier
-and any necessary scoped owner amendment are explicit unresolved questions.
-No proposed amendment is adopted by this guide. Do not treat a plain read,
+new machine-committed governor decision. The owner has settled the direction:
+retain those guarantees and implement a proportionate equivalent carrier.
+The rejected amendment is retained only as history. Do not treat a plain read,
 copied instructions or uncorrelated child invocation as canonical satisfaction.
 
 The following observations concern the already-run repository diagnostic only.

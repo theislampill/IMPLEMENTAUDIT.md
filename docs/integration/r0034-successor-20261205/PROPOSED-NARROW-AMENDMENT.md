@@ -1,6 +1,8 @@
 # Proposed owner amendment — ordinary Pro child delivery
 
-**DRAFT FOR OWNER DECISION. NOT APPLIED, NOT FILED, NOT ACCEPTED.** This proposal changes the prospective interpretation of a narrowly identified contract. It is not an assertion that the present contract already allows the proposed result, or that any existing observation satisfies it.
+**REJECTED BY THE OWNER on 5 December 2026. HISTORICAL PROPOSAL ONLY.** The owner directed R0034 to preserve the existing R0033 child-delivery, transaction, currentness, authority, atomic completion and one-shot enforcement requirements. This text was not filed as a governing amendment and must not be implemented. The original proposal below is retained as decision history; its recommendations have no operative force. Engineering continues on the smallest equivalent supported carrier under the existing owners.
+
+Original proposal status: draft for owner decision; not applied, filed or accepted. It proposed a change to the prospective interpretation of a narrowly identified contract, not an assertion that the former contract already allowed the proposed result or that any existing observation satisfied it.
 
 ## Affected specification and decision
 

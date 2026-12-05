@@ -1,5 +1,13 @@
 # R-0034 successor: explicitly incomplete implementation handback
 
+> **Superseded checkpoint, 5 December 2026:** the owner received these completed
+> repairs and evidence, rejected the proposed R0033 amendment, and renewed
+> implementation of the complete ordinary Pro route with all existing guarantees.
+> The proposal is historical and nonoperative. Work continues on PR335 toward
+> the smallest equivalent carrier, operational interpreter eligibility and actual
+> supported package selection. The results below retain their exact original scope;
+> this checkpoint is not a new stopping condition or permission to weaken a contract.
+
 ## Decision and delivery
 
 **Reject wholesale promotion of the repository route engine into either normal
