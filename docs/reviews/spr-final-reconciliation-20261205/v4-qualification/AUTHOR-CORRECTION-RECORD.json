@@ -1,0 +1,36 @@
+{
+  "schema": "spr.portal-contract-correction-author-record.v1",
+  "recorded_at": "2026-12-05T18:49:04.540765+00:00",
+  "owner_authorization": "Correct affected source-contract dependency, qualify a forward successor and complete tracker reconciliation; all SPR acceptance/integration/closures remain reserved. Retire PR333 without merge.",
+  "baseline_commit": "f06af074163b33ac5364de6e07f87b6e91266240",
+  "baseline_failure_run": 47548464672,
+  "diagnosis": "Whole-file portal source admission retained predecessor docs-test and claim-checker digests after the already reviewed denial-language correction. It refused before dispatch as designed.",
+  "pre_edit_discriminator": "BASELINE-SOURCE-CONTRACT-REFUSAL.json records actual observed_sources refusal on f06 and all source digests.",
+  "changes": [
+    "Add only V4 with exact reviewed pair; retain V1\u2013V3 source bindings, packed limits and 49-slot plan.",
+    "Expect V4 in actual current fixture and exercise source-drift refusal for all six pinned members.",
+    "Clarify current companion profile, unchanged historical bounds and source-pin dependency reconciliation.",
+    "Refresh tracker receiving metadata from actual post-deletion census and exact current summaries; preserve all70 allocations and frozen f06 history."
+  ],
+  "unaffected_scope": "All SPR scientific investigations, stronger-hypothesis dispositions, skill incorporation and substantive independent findings remain unchanged; no replay.",
+  "qualification": [
+    "Independent exact-source/AST/old-new-mixed pair and request compatibility receiving",
+    "Existing retained --portal-only actual route; source contract scope, not whole-canonical equivalence",
+    "One complete canonical occurrence on exact published successor; independent actual checkout and complete terminal receiving"
+  ],
+  "rollback": "Revert successor source changes if required; preserve all actual adverse and passing evidence and restored historical contracts. Do not relabel f06 as passing. No main integration without owner authorization.",
+  "owned_cleanup": {
+    "path": "scripts/__pycache__/portal-event-capture.cpython-312.pyc",
+    "sha256": "1b4835f0f15eb5b3b7f3046151926333843de67ed70e4991144ed9fc058438aa",
+    "effect": "Removed only the baseline import byproduct after exact digest verification; removed its then-empty parent."
+  },
+  "external_evidence_commit": "8bdee48b8d722c76012e871d21164f6283ec89e1",
+  "external_evidence_verification": {
+    "files": 23,
+    "bytes": 11700845,
+    "tree": "a4d6d4a1afd70fccb04cebeb762bea0c916302b1",
+    "recursive_tree_entries": 6138,
+    "truncated": false,
+    "all_blob_ids_and_lengths_match": true
+  }
+}

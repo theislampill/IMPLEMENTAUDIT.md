@@ -1,0 +1,100 @@
+diff --git a/docs/maintenance/R0035-PORTABLE-VERIFIER.md b/docs/maintenance/R0035-PORTABLE-VERIFIER.md
+index c6b0b457..ef2ace81 100644
+--- a/docs/maintenance/R0035-PORTABLE-VERIFIER.md
++++ b/docs/maintenance/R0035-PORTABLE-VERIFIER.md
+@@ -566,11 +566,17 @@ registered as another verifier family, or used by the compiler or runner.
+ 
+ ### Exact supported invocation population
+ 
+-The supported profile is `DOCS_PORTAL_TEST_V1`, bound to the exact inspected
+-builder, checker, docs test and nested verifier source hashes in `SOURCE_PINS`.
++The current profile is `DOCS_PORTAL_TEST_V4`, bound to the exact inspected
++builder, checker, docs test, nested verifier, evolved-programme checker and
++public-claim checker source hashes in `SOURCE_CONTRACTS`. V4 admits the reviewed
++claim-language controls without changing the portal invocation population.
++The V1–V3 source contracts and their limits remain available with their original
++bindings so retained requests continue to receive the same checks.
+ It requires the existing zero-argument mapped node
+ `COMMAND:tests/docs-portal.test.sh:0`. Changed executable/test source refuses
+-until that finite contract is reviewed and updated. Source data still follows
++until a reviewed successor contract binds the exact changed bytes. Changes to
++the test or a checker it invokes must reconcile this contract and its focused
++portal capture before canonical qualification. Source data still follows
+ the real builder and checker; their verdicts are not replaced.
+ 
+ The current successful profile has **49 actual invocations: 17 builds and 32
+@@ -649,9 +655,11 @@ place without issuing a successful handoff.
+ 
+ The profile requires Linux process observations, POSIX fork and no-follow
+ directory descriptors. Artifact snapshots are limited to 4,096 entries, depth
+-32, 16 MiB per file and 64 MiB per tree. Raw streams are limited to 8 MiB each;
+-declared portal source observations also have a 64 MiB aggregate byte bound;
+-the executable observation is limited to 128 MiB. A child has a 120-second wall
++32, 16 MiB per file and 64 MiB per tree. Raw streams are limited to 8 MiB each.
++Declared portal source observations have a 64 MiB aggregate byte bound for V1
++and the existing 128 MiB aggregate byte bound for packed profiles V2–V4;
++artifact tree bounds remain 64 MiB. The executable observation is limited to
++128 MiB. A child has a 120-second wall
+ limit. The session has a 512 MiB retained-artifact/stream bound and at most 64
+ event slots; the required current profile is the smaller exact 49-slot set.
+ Concurrent writers to one capture refuse. Exclusive creation prevents silent
+diff --git a/scripts/portal-event-capture.py b/scripts/portal-event-capture.py
+index 66886075..606ffd41 100644
+--- a/scripts/portal-event-capture.py
++++ b/scripts/portal-event-capture.py
+@@ -24,8 +24,9 @@ import zlib
+ ENV = "IMPLEMENTAUDIT_PORTAL_CAPTURE"
+ PROFILE = "DOCS_PORTAL_TEST_V1"
+ COMPOSED_PROFILE = "DOCS_PORTAL_TEST_V2"
+-CURRENT_PROFILE = "DOCS_PORTAL_TEST_V3"
+-PACKED_PROFILES = (COMPOSED_PROFILE, CURRENT_PROFILE)
++PRIOR_PROFILE = "DOCS_PORTAL_TEST_V3"
++CURRENT_PROFILE = "DOCS_PORTAL_TEST_V4"
++PACKED_PROFILES = (COMPOSED_PROFILE, PRIOR_PROFILE, CURRENT_PROFILE)
+ NODE = "COMMAND:tests/docs-portal.test.sh:0"
+ SOURCES = ("scripts/build-docs-portal.py", "scripts/check-docs-portal.py",
+            "tests/docs-portal.test.sh", "scripts/verify-docs-portal.sh")
+@@ -36,11 +37,18 @@ COMPOSED_SOURCE_PINS = SOURCE_PINS | {
+     'scripts/check-evolved-programme-docs.py': 'f3165fd939d63f78eb53de3fc53cf9bed461a4f3055d3e01262da4506c81ec33',
+     'scripts/check-public-claim-boundaries.sh': '88dc668e9f645647bead9d85061b9a915a09be49f9f0eb0c758c8b39a191e4f2',
+ }
++PRIOR_SOURCE_PINS = COMPOSED_SOURCE_PINS | {
++    'scripts/check-docs-portal.py': '77003039623b1d1bea12eb85206f17ebbd115e36dd5323f3eac73bf1dc016c50',
++}
+ SOURCE_CONTRACTS = {
+     PROFILE: SOURCE_PINS,
+     COMPOSED_PROFILE: COMPOSED_SOURCE_PINS,
+-    CURRENT_PROFILE: COMPOSED_SOURCE_PINS | {
+-        'scripts/check-docs-portal.py': '77003039623b1d1bea12eb85206f17ebbd115e36dd5323f3eac73bf1dc016c50',
++    PRIOR_PROFILE: PRIOR_SOURCE_PINS,
++    # V4 changes the claim-language controls, not the finite portal event plan.
++    # Keep V1–V3 bindings intact so their retained requests remain receivable.
++    CURRENT_PROFILE: PRIOR_SOURCE_PINS | {
++        'tests/docs-portal.test.sh': '93593ea76f6a9519eeb91c4e6895f89dd4fa72f63b2fcaa7e4ca1f1748eaa2fe',
++        'scripts/check-public-claim-boundaries.sh': '6c3e4b4f01f7b902d70e1a17a2720aaee6c43933103f5d2b3eac9a3576cf25a5',
+     },
+ }
+ LIMITS = dict(events=64, entries=4096, depth=32, file_bytes=16 * 1024 * 1024,
+diff --git a/tests/work-graph-verifier-cases.py b/tests/work-graph-verifier-cases.py
+index 1da59902..a363b4cb 100644
+--- a/tests/work-graph-verifier-cases.py
++++ b/tests/work-graph-verifier-cases.py
+@@ -1006,7 +1006,7 @@ def portal_capture_cases(directory):
+     assert record["schema"] == "implementaudit.verifier-run.v4"
+     portal = record["portal_events"]
+     assert portal["complete"] and portal["coverage"] == "FINITE_PORTAL_INVOCATIONS_COMPLETE"
+-    assert portal["request"]["profile"] == "DOCS_PORTAL_TEST_V3"
++    assert portal["request"]["profile"] == "DOCS_PORTAL_TEST_V4"
+     assert len(portal["events"]) == 49
+     events = [json.loads((output / "portal-events" / name / "event.json").read_bytes())
+               for name in portal["events"]]
+@@ -1214,7 +1214,8 @@ def portal_capture_cases(directory):
+ 
+     # Unsupported source and inherited capture requests refuse before dispatch.
+     for relative in ("scripts/build-docs-portal.py", "scripts/check-docs-portal.py", "tests/docs-portal.test.sh",
+-                     "scripts/check-public-claim-boundaries.sh", "scripts/check-evolved-programme-docs.py"):
++                     "scripts/verify-docs-portal.sh", "scripts/check-public-claim-boundaries.sh",
++                     "scripts/check-evolved-programme-docs.py"):
+         producer = root / relative
+         with changed_file(producer, producer.read_bytes() + b"\n# unreviewed source successor\n"):
+             bad = directory / ("portal-stale-" + producer.name)

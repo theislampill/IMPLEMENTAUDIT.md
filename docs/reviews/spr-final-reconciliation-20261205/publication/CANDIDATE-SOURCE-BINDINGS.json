@@ -1,0 +1,38 @@
+{
+  "parent": "f06af074163b33ac5364de6e07f87b6e91266240",
+  "expected_tree": "10add80dd026b95bb15c5c4931fca5d66cb3c10c",
+  "files": [
+    {
+      "path": "docs/maintenance/R0035-PORTABLE-VERIFIER.md",
+      "local_path": "/tmp/spr-successor-20261205/IMPLEMENTAUDIT.md/docs/maintenance/R0035-PORTABLE-VERIFIER.md",
+      "bytes": 51346,
+      "sha256": "0bea02eb52764d764bc6efad2f644aaeb5801f95f99d501a4cfaabdefe933317",
+      "git_blob_sha": "cc1344c53ace8c9758a7d0ceffc3918acae70e43",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/maintenance/rlgwo-registry/CURRENT.json",
+      "local_path": "/tmp/spr-successor-20261205/IMPLEMENTAUDIT.md/docs/maintenance/rlgwo-registry/CURRENT.json",
+      "bytes": 36367,
+      "sha256": "40615fc46286381b6de2e413a18ebbdc5a50d2ccf1720a4f2df5d126d3acd89a",
+      "git_blob_sha": "3691b777f7fbf30ae6c20d165306b0e98e4b96b1",
+      "mode": "100644"
+    },
+    {
+      "path": "scripts/portal-event-capture.py",
+      "local_path": "/tmp/spr-successor-20261205/IMPLEMENTAUDIT.md/scripts/portal-event-capture.py",
+      "bytes": 60314,
+      "sha256": "12dd448bd2dff0d6226ae229e416b2dcad48f4af60da7ef0bfcc8123d11496c7",
+      "git_blob_sha": "606ffd413cb7502bdf5f2e9edfa2965b02dbf32b",
+      "mode": "100644"
+    },
+    {
+      "path": "tests/work-graph-verifier-cases.py",
+      "local_path": "/tmp/spr-successor-20261205/IMPLEMENTAUDIT.md/tests/work-graph-verifier-cases.py",
+      "bytes": 173945,
+      "sha256": "ac29d2a2d177a1e42b3754b5a43da27083a23a154643d6b992df16c3d5589cd9",
+      "git_blob_sha": "a363b4cb9e6b5048070661b4ab582399d2013d91",
+      "mode": "100644"
+    }
+  ]
+}

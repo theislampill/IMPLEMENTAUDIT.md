@@ -1,0 +1,17 @@
+{
+  "status": "Expected postimages only; require actual complete readback equality before registry binding",
+  "expected": {
+    "337": {
+      "bytes": 55534,
+      "sha256": "8992dd2c49f28108cefc1a22896bc7c9823977ec1a3502280f0d4ccc5e328ac8"
+    },
+    "338": {
+      "bytes": 59939,
+      "sha256": "92005669b0a3e4a2ff4fc72905e361d7c9fc62d7751d5290197d6fb7bf702707"
+    },
+    "339": {
+      "bytes": 64283,
+      "sha256": "2c45508fa0bb26f30dea448b4627a3c3301867763c0ab1343e7dbad433e027bd"
+    }
+  }
+}

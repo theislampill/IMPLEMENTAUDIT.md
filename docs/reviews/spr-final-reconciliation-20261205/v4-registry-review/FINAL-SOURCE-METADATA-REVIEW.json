@@ -1,0 +1,256 @@
+{
+  "schema": "spr-independent-final-four-file-source-metadata-receiving.v1",
+  "reviewer": "registry_qualification",
+  "received_at": "2026-12-05T18:52:27.252213+00:00",
+  "verdict": "PASS — exact staged source and documentary metadata receiving; actual focused portal route still running and not received",
+  "authority": "NONE; no accepting, integration, closure or deletion authority",
+  "subject": {
+    "base_commit": "f06af074163b33ac5364de6e07f87b6e91266240",
+    "base_tree": "0aa988c712c2fe59303a69e74221e22e23400dc0",
+    "staged_tree": "10add80dd026b95bb15c5c4931fca5d66cb3c10c",
+    "files": [
+      {
+        "path": "docs/maintenance/R0035-PORTABLE-VERIFIER.md",
+        "bytes": 51346,
+        "sha256": "0bea02eb52764d764bc6efad2f644aaeb5801f95f99d501a4cfaabdefe933317"
+      },
+      {
+        "path": "docs/maintenance/rlgwo-registry/CURRENT.json",
+        "bytes": 36367,
+        "sha256": "40615fc46286381b6de2e413a18ebbdc5a50d2ccf1720a4f2df5d126d3acd89a"
+      },
+      {
+        "path": "scripts/portal-event-capture.py",
+        "bytes": 60314,
+        "sha256": "12dd448bd2dff0d6226ae229e416b2dcad48f4af60da7ef0bfcc8123d11496c7"
+      },
+      {
+        "path": "tests/work-graph-verifier-cases.py",
+        "bytes": 173945,
+        "sha256": "ac29d2a2d177a1e42b3754b5a43da27083a23a154643d6b992df16c3d5589cd9"
+      }
+    ],
+    "diff_sha256": "e5b07ab152a150cc895c1be15e03f66d5648e35d4383ad266e12283efb5af1eb"
+  },
+  "checks": {
+    "index_equals_named_staged_tree": true,
+    "tracked_worktree_equals_index": true,
+    "exact_four_changed_paths": true,
+    "operative_helper_and_case_sources_unchanged_since_initial_review": true,
+    "namespace_bytes_unchanged": true,
+    "all_allocation_fields_unchanged": true,
+    "all70_mapping_tuples_equal": true,
+    "all_other_record_fields_unchanged": true,
+    "exact_seven_metadata_records_changed": true,
+    "all70_current_states_and_body_hashes_bind_supplied_actual_readbacks": true,
+    "current_census338_counts_bind_complete_saved_pages": true,
+    "deleted308_absent_from_census_and_actual410": true,
+    "deletion_event_time_not_invented": true,
+    "original_registry_history_exact": true,
+    "three_current_SPR_issues_remain_open": true
+  },
+  "read_only_git_comparisons": {
+    "index": {
+      "argv": [
+        "git",
+        "diff",
+        "--cached",
+        "10add80dd026b95bb15c5c4931fca5d66cb3c10c",
+        "--quiet"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "worktree": {
+      "argv": [
+        "git",
+        "diff",
+        "--quiet"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "changed_paths": {
+      "argv": [
+        "git",
+        "diff",
+        "--name-only",
+        "f06af074163b33ac5364de6e07f87b6e91266240"
+      ],
+      "exit_code": 0,
+      "stdout": "docs/maintenance/R0035-PORTABLE-VERIFIER.md\ndocs/maintenance/rlgwo-registry/CURRENT.json\nscripts/portal-event-capture.py\ntests/work-graph-verifier-cases.py\n",
+      "stderr": ""
+    }
+  },
+  "namespace": {
+    "path": "skills/implementaudit/references/identity-namespaces.json",
+    "bytes": 1358,
+    "sha256": "b278725f9c8525e1bd61b008c666eb1f922f2f6e7ff8255f34f1a65c60f756fb"
+  },
+  "registry": {
+    "preimage": {
+      "bytes": 31744,
+      "sha256": "1d80933cbcaafef7564df70a337a2e6ed954af548f5822d47013b9533d4cf47a"
+    },
+    "postimage": {
+      "bytes": 36367,
+      "sha256": "40615fc46286381b6de2e413a18ebbdc5a50d2ccf1720a4f2df5d126d3acd89a"
+    },
+    "unchanged_fields": {
+      "schema": true,
+      "canonical_namespace_owner": true,
+      "current_issue_count": true,
+      "high_water": true,
+      "next_unreserved_candidate": true,
+      "unallocated_gaps": true,
+      "title_convention": true
+    },
+    "changed_records": [
+      {
+        "identifier": "R-002D",
+        "issue": 336,
+        "fields": {
+          "body_sha256": {
+            "before": "54060b5379de3fab3a119c5e1e0348689875cd28a3d293dba5596a7eb8aa1bc9",
+            "after": "a622d27b22db904844912e9d3ec23d2be65f5df8a721cc14a62f4d0b60e54ab6"
+          },
+          "state_at_receiving": {
+            "before": "open",
+            "after": "closed"
+          }
+        }
+      },
+      {
+        "identifier": "R-003B",
+        "issue": 322,
+        "fields": {
+          "state_at_receiving": {
+            "before": "open",
+            "after": "closed"
+          }
+        }
+      },
+      {
+        "identifier": "R-003C",
+        "issue": 323,
+        "fields": {
+          "state_at_receiving": {
+            "before": "open",
+            "after": "closed"
+          }
+        }
+      },
+      {
+        "identifier": "R-003D",
+        "issue": 324,
+        "fields": {
+          "state_at_receiving": {
+            "before": "open",
+            "after": "closed"
+          }
+        }
+      },
+      {
+        "identifier": "R-0046",
+        "issue": 337,
+        "fields": {
+          "body_sha256": {
+            "before": "97d37aed84499b82b5ecd5ba64c909acd38a73332527107ed0c84e53855eeff2",
+            "after": "8992dd2c49f28108cefc1a22896bc7c9823977ec1a3502280f0d4ccc5e328ac8"
+          }
+        }
+      },
+      {
+        "identifier": "R-0047",
+        "issue": 338,
+        "fields": {
+          "body_sha256": {
+            "before": "43ac2de592abee2cc5a7fa11f14fadd7cb69a4a5b2a67f1b2ae5ea324b6ee81e",
+            "after": "92005669b0a3e4a2ff4fc72905e361d7c9fc62d7751d5290197d6fb7bf702707"
+          }
+        }
+      },
+      {
+        "identifier": "R-0048",
+        "issue": 339,
+        "fields": {
+          "body_sha256": {
+            "before": "383e005e74abcaf7a8b7e5fe181454b88c15df861d23e95678736b45c09a8d89",
+            "after": "2c45508fa0bb26f30dea448b4627a3c3301867763c0ab1343e7dbad433e027bd"
+          }
+        }
+      }
+    ],
+    "actual_census_counts": {
+      "complete_records": 338,
+      "issues": 172,
+      "pull_requests": 166,
+      "pages": [
+        100,
+        100,
+        100,
+        38
+      ]
+    },
+    "current_summary_received_by": "2026-12-05 18:48:54 UTC",
+    "all70_actual_metadata_discrepancies": [],
+    "history_preservation": "Original observed_at,334-record census,status/title annotations,subsequent filings and pending deletion fields retained exactly, plus immutable full f06 source URI/bytes/hash; no old body-hash or state observation is destroyed.",
+    "deletion_receipt_scope": "Actual supplied HTTP410 and absent complete-census record; deletion event time remains null. Reviewer did not delete or requery anything."
+  },
+  "operative_source_scope": "Current helper and test-case hashes exactly match the previously reviewed additive V4 source. All44 helper functions/classes and original maps/limits guarantees retain that source review. Only documentation wording and documentary registry metadata changed since initial receiving.",
+  "focused_vs_final_scope": {
+    "root_actual_focus_started_at": "2026-12-05T18:44:41Z",
+    "actual_focus_result_received": false,
+    "actual_focus_subject": "Disposable finite portal fixture created by the existing test harness. Based on the reported18:44 start and later documentary metadata refresh, it is expected to precede the final registry postimage; its exact commit/tree and registry bytes remain to be received after completion.",
+    "final_candidate_tree": "10add80dd026b95bb15c5c4931fca5d66cb3c10c",
+    "applicability": "Operative helper/test-case source and all six V4 pinned programs are unchanged. The added CURRENT metadata affects documentary receiving only; do not relabel a focused fixture receipt as final-tree canonical evidence.",
+    "remaining": "Receive actual focus completion and retained evidence; then receive one terminal canonical occurrence for exact published successor tree. Root is separately running the existing durable-identity scanner for the metadata delta.",
+    "fixture_commit_tree": "NOT_YET_RECEIVED"
+  },
+  "qualification_preservation": "Full f06 canonical remains failed. Prior bounded V4 source PASS is preserved; actual focused result and full final-tree canonical qualification are pending. Original product99658 and filing/substantive evidence keep their scopes.",
+  "raw_receiving_sources": [
+    {
+      "path": "/tmp/spr-successor-20261205/post-deletion-20261205/review/CENSUS-PAGE-1.json",
+      "bytes": 1496722,
+      "sha256": "e8a7f3014df838bb52fa08040154c0f6935ad95d34069e8eeb713377f6412c18"
+    },
+    {
+      "path": "/tmp/spr-successor-20261205/post-deletion-20261205/review/CENSUS-PAGE-2.json",
+      "bytes": 1291694,
+      "sha256": "4993f40ef152be9b40c016eb13b89281d50f6977fcf49be9eb51442bbbcb35ec"
+    },
+    {
+      "path": "/tmp/spr-successor-20261205/post-deletion-20261205/review/CENSUS-PAGE-3.json",
+      "bytes": 3133876,
+      "sha256": "75361399727dd4fe658ea664fd7b6111cbfbaefb725058180776fc14860c1e9a"
+    },
+    {
+      "path": "/tmp/spr-successor-20261205/post-deletion-20261205/review/CENSUS-PAGE-4.json",
+      "bytes": 1641967,
+      "sha256": "30e134a6b47fee82e27772545557c39b2d807ead9f6dd131b059f9a5bf0ab86c"
+    },
+    {
+      "path": "/tmp/spr-successor-20261205/post-deletion-20261205/review/CENSUS-RECEIVING-METADATA.json",
+      "bytes": 1766,
+      "sha256": "0661fca83e1b092fb43d285165c59b56c590d71f653e70cf7ffbf731a15ff53a"
+    },
+    {
+      "path": "/tmp/spr-successor-20261205/post-deletion-20261205/review/INITIAL-ABSENCE-AND-SUBJECT-READBACK.json",
+      "bytes": 29900,
+      "sha256": "94df66f4bed12b29065470e8cacfc993b9e09623c5a3200e1c1c3c437778f3c0"
+    },
+    {
+      "path": "/tmp/spr-successor-20261205/post-deletion-20261205/review/proposed-refresh/bound/ISSUE-SUMMARY-LIVE-READBACK.json",
+      "bytes": 181523,
+      "sha256": "0f6987a70bfbc2e7c5fcb2bf0030375c9d3911fd3d81ebacccba27e76c86287d"
+    },
+    {
+      "path": "/tmp/spr-successor-20261205/post-deletion-20261205/review/proposed-refresh/bound/BOUND-METADATA-CHECKS.json",
+      "bytes": 4301,
+      "sha256": "15231dd4167218a3b0a968c4c9ddf9e6ddcf2ce7d6b7ef73344d894e24b2de77"
+    }
+  ],
+  "reviewer_actions": "Read exact staged/current and immutable f06 bytes; locally reconcile supplied complete raw census and three actual issue-body readbacks. No API calls, repeated census, process/workflow polling, tests or source/external mutations."
+}

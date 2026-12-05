@@ -1,0 +1,765 @@
+{
+  "schema": "implementaudit.rlgwo-tracker-register.v1",
+  "observed_at": "{{CURRENT_SUMMARY_READBACK_AT_UTC}}",
+  "source_census": {
+    "complete_records": 338,
+    "issues": 172,
+    "pull_requests": 166,
+    "pages": [
+      100,
+      100,
+      100,
+      38
+    ],
+    "observed_from": "2026-12-05T18:32:13Z",
+    "observed_through": "2026-12-05T18:32:15Z",
+    "scope": "Complete post-deletion raw REST collection; every issue/PR body and each page receiving window retained. Polluted issue308 is absent. All70 standalone normalized issues match the retained allocation mapping; PR335's R-0034 title is a PR reference, not an extra work-order allocation.",
+    "post_deletion_report_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/8bdee48b8d722c76012e871d21164f6283ec89e1/docs/reviews/spr-final-reconciliation-20261205/post-deletion/POST-DELETION-REVIEW.md",
+    "report_bytes": 17637,
+    "report_sha256": "50dae93db5e7a57c451776f2977ccb359b288c4f024382aff66adffb181f7782"
+  },
+  "canonical_namespace_owner": "skills/implementaudit/references/identity-namespaces.json",
+  "current_issue_count": 70,
+  "high_water": "R0048",
+  "next_unreserved_candidate": "R0049",
+  "unallocated_gaps": [
+    {
+      "unallocated_identity": "R003E",
+      "reason": "No standalone SSS synthesis order; synthesis remains separately accountable within its actual constituent owner."
+    },
+    {
+      "unallocated_identity": "R0042",
+      "reason": "Historical unallocated BWP container draft; no standalone issue or current owner."
+    }
+  ],
+  "records": [
+    {
+      "identifier": "R-0001",
+      "ordinal": 1,
+      "issue": 259,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/259",
+      "title": "R-0001 — Lossless verification-evidence capture: whole-capture idiom, exit-status integrity, and `coverage` as a declared evidence property",
+      "state_at_receiving": "closed",
+      "body_sha256": "c1ed528e6d6c312716aea6de3875e3f6507c5dfb453e557c70f0198f56da967d"
+    },
+    {
+      "identifier": "R-0002",
+      "ordinal": 2,
+      "issue": 260,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/260",
+      "title": "R-0002 — Preserve verification validity throughout the declared read window",
+      "state_at_receiving": "open",
+      "body_sha256": "9dbc48a548af1cc3fcb0aec9330826af9618fb8fa312f7c2947837f3970754da"
+    },
+    {
+      "identifier": "R-0003",
+      "ordinal": 3,
+      "issue": 261,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/261",
+      "title": "R-0003 — Observe landed mutations, detect generated owners, preserve declared duplicates, and reconcile pin chains",
+      "state_at_receiving": "open",
+      "body_sha256": "b4ffd9ee521666d5c2a9c26c15dbfdd30d2695e069e434c969c475a126fe37f0"
+    },
+    {
+      "identifier": "R-0004",
+      "ordinal": 4,
+      "issue": 262,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/262",
+      "title": "R-0004 — Complete a named specification change across its carriers and preserve replacement invariants",
+      "state_at_receiving": "open",
+      "body_sha256": "84fd8d37b59c4ad9b98bc1f9d7c640d42f14060c94b671dd95ab62b2cbdd033c"
+    },
+    {
+      "identifier": "R-0005",
+      "ordinal": 5,
+      "issue": 263,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/263",
+      "title": "R-0005 — Deferral, blocker, and supersession surfacing: make deferral a write, retire superseded plans and steers, and carry non-verdicts forward",
+      "state_at_receiving": "open",
+      "body_sha256": "c8cb8402a2dfe28054f35c1b5f17a8300b369f7532b237d1fa3c44d6087a4c24"
+    },
+    {
+      "identifier": "R-0006",
+      "ordinal": 6,
+      "issue": 264,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/264",
+      "title": "R-0006 — Census discipline: denominators on completeness claims, parity-vs-coverage, a discrimination witness for N-of-N, two-method dead-file census, and dismissed observations",
+      "state_at_receiving": "closed",
+      "body_sha256": "0cc81b3e3397a10983d0c586d7d9412ab39c0cc0169c726d414dcfbcb834953d"
+    },
+    {
+      "identifier": "R-0007",
+      "ordinal": 7,
+      "issue": 265,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/265",
+      "title": "R-0007 — Environment-quirk memoization: activate the existing lesson-lift decision at genuine recurrence",
+      "state_at_receiving": "open",
+      "body_sha256": "2854f92358c65da3266d5c2d33942493e33de2197c1ec6ccb28abe02c90132a5"
+    },
+    {
+      "identifier": "R-0008",
+      "ordinal": 8,
+      "issue": 266,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/266",
+      "title": "R-0008 — Bound background supervision, preserve truthful quota and transport decisions, and abort only owned processes",
+      "state_at_receiving": "open",
+      "body_sha256": "56ff4d85fbc68dfcfd9ab99fb09837d118a40428397992cca85ea331c57c6661"
+    },
+    {
+      "identifier": "R-0009",
+      "ordinal": 9,
+      "issue": 267,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/267",
+      "title": "R-0009 — Preserve interrupted work, recover the lawful next action, and keep survivor custody separate from verdicts",
+      "state_at_receiving": "open",
+      "body_sha256": "043b0e0b6966cce4471c210878ced8da335589f2591d9315e40796ebda1a4868"
+    },
+    {
+      "identifier": "R-000A",
+      "ordinal": 10,
+      "issue": 268,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/268",
+      "title": "R-000A — Unit independence, batch sizing, and ceremony proportionality",
+      "state_at_receiving": "open",
+      "body_sha256": "7974682c8f49bd079e34141f50bcdb05df7c90c4920fd051732ff94dc74a2b63"
+    },
+    {
+      "identifier": "R-000B",
+      "ordinal": 11,
+      "issue": 269,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/269",
+      "title": "R-000B — Scarce-resource launch rehearsal: exercise the real launch path with a bounded producer stub",
+      "state_at_receiving": "open",
+      "body_sha256": "59545cc109a45a7a1810c99a877d80af4289cfb9d00fd30eaff93ee7bfd48687"
+    },
+    {
+      "identifier": "R-000C",
+      "ordinal": 12,
+      "issue": 270,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/270",
+      "title": "R-000C — Acceptance-predicate and instrument discipline",
+      "state_at_receiving": "open",
+      "body_sha256": "66c099261c14492fe5dfb33e1f30016239b96aae7d2e156a287112ec3c373443"
+    },
+    {
+      "identifier": "R-000D",
+      "ordinal": 13,
+      "issue": 271,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/271",
+      "title": "R-000D — Reviewer integrity, origin-aware transport and durable non-verdicts",
+      "state_at_receiving": "open",
+      "body_sha256": "0880ec3d16e4367074b8e732357461d134006168078dd1bc422b2ed1cba7dc16"
+    },
+    {
+      "identifier": "R-000E",
+      "ordinal": 14,
+      "issue": 272,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/272",
+      "title": "R-000E — Bind evidence to the actual executor and relevant surfaces, reconcile closure changes, and disclose equivalent attempts",
+      "state_at_receiving": "open",
+      "body_sha256": "00197710029cb1d6fa96dffb466f2fd8d13fec23afa4407e43924057e725f72d"
+    },
+    {
+      "identifier": "R-000F",
+      "ordinal": 15,
+      "issue": 273,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/273",
+      "title": "R-000F — External state, claim carriers, artifact identity and evidence freshness",
+      "state_at_receiving": "open",
+      "body_sha256": "48fbc62952315ad5f96eb4772ea3938cdc64e4703887bc466c90e8ce569bafb0"
+    },
+    {
+      "identifier": "R-0010",
+      "ordinal": 16,
+      "issue": 274,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/274",
+      "title": "R-0010 — Package and release identity across publication, correction and withdrawal",
+      "state_at_receiving": "open",
+      "body_sha256": "42f5dd1886833545ca007d54710dfc5081efe6d13084f9b289130ab09bd817a0"
+    },
+    {
+      "identifier": "R-0011",
+      "ordinal": 17,
+      "issue": 275,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/275",
+      "title": "R-0011 — Run-root self-enforcement, micro-run mode and the Codex compact currentness actuator",
+      "state_at_receiving": "open",
+      "body_sha256": "50d8c55c776c0ea01b7db8ca81de1e9d71f6dfae70acf7cb69c86ca3663ef5c9"
+    },
+    {
+      "identifier": "R-0012",
+      "ordinal": 18,
+      "issue": 276,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/276",
+      "title": "R-0012 — Mechanical second-order recurrence trigger",
+      "state_at_receiving": "closed",
+      "body_sha256": "25bd8506cdb9ee1c4aeec07c5f4fbdd65d513efdd12f0c3ab4d274354fc93e7e"
+    },
+    {
+      "identifier": "R-0013",
+      "ordinal": 19,
+      "issue": 277,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/277",
+      "title": "R-0013 — Declare a countermeasure's actual reach and justify repeat verification by the risk it retires",
+      "state_at_receiving": "open",
+      "body_sha256": "d6e56133b4c1d256e5d1feb616ff2a3710401913104f9f0685d9710edd62a3e8"
+    },
+    {
+      "identifier": "R-0014",
+      "ordinal": 20,
+      "issue": 278,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/278",
+      "title": "R-0014 — Governed retrospective and transcript-corpus audits",
+      "state_at_receiving": "open",
+      "body_sha256": "26258f43aa6cbbc300d2bd84b872ab7d517c10ee507e11968d5960a762890326"
+    },
+    {
+      "identifier": "R-0015",
+      "ordinal": 21,
+      "issue": 279,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/279",
+      "title": "R-0015 — Governed publication from exact authority to independently received effect",
+      "state_at_receiving": "open",
+      "body_sha256": "05546fd1f9e60997b57ce98652f8c41d58e325695f94ab46c5ca2a6fe3fdb9d5"
+    },
+    {
+      "identifier": "R-0016",
+      "ordinal": 22,
+      "issue": 288,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/288",
+      "title": "R-0016 — Govern retrospective audits without creating an audit hierarchy",
+      "state_at_receiving": "open",
+      "body_sha256": "28ad414e9ca68e20c0460486c316bd665b81d4af6ee608b94c65294b6debec14"
+    },
+    {
+      "identifier": "R-0017",
+      "ordinal": 23,
+      "issue": 289,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/289",
+      "title": "R-0017 — Complete the historical corrected v0.3.2.0 release record",
+      "state_at_receiving": "open",
+      "body_sha256": "5f05f0816a3a888cae4544ee2ce5f7bfce8ae976b9f966fe608b7ab90bfe9532"
+    },
+    {
+      "identifier": "R-0018",
+      "ordinal": 24,
+      "issue": 290,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/290",
+      "title": "R-0018 — Commit-message information contract: preserve what changed, why and its anchor",
+      "state_at_receiving": "open",
+      "body_sha256": "0175fa64db92c6d9a3796cdad5b6bca32c75dadf8567a9aa1ecbe592b85a5a10"
+    },
+    {
+      "identifier": "R-0019",
+      "ordinal": 25,
+      "issue": 291,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/291",
+      "title": "R-0019 — Code-hygiene audit arm: bounded type strength, honest failure and qualified census instruments",
+      "state_at_receiving": "open",
+      "body_sha256": "650359958dfbe414d06003e3c41c012b6c70d1298f425e638ab012be48ef5b92"
+    },
+    {
+      "identifier": "R-001A",
+      "ordinal": 26,
+      "issue": 292,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/292",
+      "title": "R-001A — Preserve the completed one-time eval-harness error-policy census and its bounded repair contract",
+      "state_at_receiving": "closed",
+      "body_sha256": "2d0080e935d270f9cc417ef81ff653179ef892311e7fc2b83cb419d03be62dca"
+    },
+    {
+      "identifier": "R-001B",
+      "ordinal": 27,
+      "issue": 293,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/293",
+      "title": "R-001B — Bound optional sidecars to represented evidence, actual freshness and legitimate authority",
+      "state_at_receiving": "open",
+      "body_sha256": "91f153978de1cfe90c2ae82c4f48c6b753cab874c4c1f2454fcea28b407d7800"
+    },
+    {
+      "identifier": "R-001C",
+      "ordinal": 28,
+      "issue": 301,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/301",
+      "title": "R-001C — Preserve deterministic observability intent through the R-0038 successor",
+      "state_at_receiving": "open",
+      "body_sha256": "064f5ffb96bddcf0f5f972080082504aaad43b4350171cdfe6c1896e95b120f9"
+    },
+    {
+      "identifier": "R-001D",
+      "ordinal": 29,
+      "issue": 302,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/302",
+      "title": "R-001D — Public capability projection, audience fitness and truthful research-custody claims",
+      "state_at_receiving": "open",
+      "body_sha256": "7fe00ea3283a4c83a42712409ce6e254ac7b413cdb2ebf8296a877250668dac6"
+    },
+    {
+      "identifier": "R-001E",
+      "ordinal": 30,
+      "issue": 303,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/303",
+      "title": "R-001E — Shipped-helper applicability, executable-set equality and trustworthy dispatch",
+      "state_at_receiving": "open",
+      "body_sha256": "92ac09b43c6c25607321038118f75a7209778e1178ada40140650155f986ca59"
+    },
+    {
+      "identifier": "R-001F",
+      "ordinal": 31,
+      "issue": 304,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/304",
+      "title": "R-001F — Executor-ready issue work orders: preserve material intent, reconcile owners and retain lawful continuation",
+      "state_at_receiving": "open",
+      "body_sha256": "d736f6e51bf64e4637463827f9f52aef65628f7e8a0037fea95484627ad34958"
+    },
+    {
+      "identifier": "R-0020",
+      "ordinal": 32,
+      "issue": 305,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/305",
+      "title": "R-0020 — State-space convergence after repeated same-family false passes",
+      "state_at_receiving": "open",
+      "body_sha256": "6af22fdeda44e095bbe2b9d8966a166d91459eab3a4a615a50aa5cf1207da227"
+    },
+    {
+      "identifier": "R-0021",
+      "ordinal": 33,
+      "issue": 306,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/306",
+      "title": "R-0021 — Preserve governed behavior through package optimization, progressive moves and evidence rebinding",
+      "state_at_receiving": "open",
+      "body_sha256": "4708a0f437c9a92feab56e1eb632c13893e2512e4a5c64566c5e9b07014f8bdd"
+    },
+    {
+      "identifier": "R-0022",
+      "ordinal": 34,
+      "issue": 311,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/311",
+      "title": "R-0022 — Admit worthwhile engineering controls, retire discharged work, and keep verification and scheduling consequence-driven",
+      "state_at_receiving": "open",
+      "body_sha256": "2e903a3343f512df3c9cf4808a6e513b2475d735b9f9d3ee936a889a8313b210"
+    },
+    {
+      "identifier": "R-0023",
+      "ordinal": 35,
+      "issue": 312,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/312",
+      "title": "R-0023 — Preserve evaluator independence, the underlying property and honest acceptance",
+      "state_at_receiving": "open",
+      "body_sha256": "449726b727c2720c81f4133307f618e697f98c6cc8a172607bee27ed3f785534"
+    },
+    {
+      "identifier": "R-0024",
+      "ordinal": 36,
+      "issue": 313,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/313",
+      "title": "R-0024 — Bind destructive mutation to established state, exact authority and recoverable effects",
+      "state_at_receiving": "open",
+      "body_sha256": "3ed5f8f47ea1eb7c912ee2b8c4adf11b59f9ee9bf32693faebd813e2c4e3b5a8"
+    },
+    {
+      "identifier": "R-0025",
+      "ordinal": 37,
+      "issue": 314,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/314",
+      "title": "R-0025 — [LAW-L1] Evolved Lean — Preserve the Evolved-Lean property crosswalk and its bounded native integration",
+      "state_at_receiving": "closed",
+      "body_sha256": "c6abe0f455788b1acd7b3e8942f49f2a3f0da9f6813b5db86fb0cc1e33526b70"
+    },
+    {
+      "identifier": "R-0026",
+      "ordinal": 38,
+      "issue": 294,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/294",
+      "title": "R-0026 — [LAW-L2] Evolved Agile — Preserve the Evolved-Agile property crosswalk and its bounded native integration",
+      "state_at_receiving": "closed",
+      "body_sha256": "873cf159002e9db349d3c2ef3c82a935403395358bcf3bb25f95e14b8180070b"
+    },
+    {
+      "identifier": "R-0027",
+      "ordinal": 39,
+      "issue": 295,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/295",
+      "title": "R-0027 — [LAW-L3] Evolved Waterfall — Preserve the Evolved-Waterfall property crosswalk and its bounded native integration",
+      "state_at_receiving": "closed",
+      "body_sha256": "ea4a638f4ffb662e39c4852dc037d6848146a5862f8e52b4f813968b0f98ff46"
+    },
+    {
+      "identifier": "R-0028",
+      "ordinal": 40,
+      "issue": 296,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/296",
+      "title": "R-0028 — Keep a planner from implementing and accepting its own contested decision",
+      "state_at_receiving": "open",
+      "body_sha256": "c9cac3a43a9d8e74078d60d00c9cec03d16d52728bc52db75cbcb5d7ddf96c0d"
+    },
+    {
+      "identifier": "R-0029",
+      "ordinal": 41,
+      "issue": 297,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/297",
+      "title": "R-0029 — Choose a capable executor and carry forward the reasoning it needs",
+      "state_at_receiving": "open",
+      "body_sha256": "4cf998a2e8643f21027f2175851cb1482033dac97e3d3f14562969b8b7d5ec34"
+    },
+    {
+      "identifier": "R-002A",
+      "ordinal": 42,
+      "issue": 298,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/298",
+      "title": "R-002A — [CSS-L1] Evolved Cognitive Systems Engineering — Consequential joint work and the limits of cognitive authority",
+      "state_at_receiving": "closed",
+      "body_sha256": "983388de1fe5396654d9e844fb44ab9705a1a7a1dd850b493992450e2aba1a4d"
+    },
+    {
+      "identifier": "R-002B",
+      "ordinal": 43,
+      "issue": 299,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/299",
+      "title": "R-002B — [CSS-L2] Evolved Statistical Engineering — When statistical evidence may govern an engineering decision",
+      "state_at_receiving": "closed",
+      "body_sha256": "286ddebfc9d9a613714ce3b7c6b138f635d5aaa9d82389730ae23e709b462dd0"
+    },
+    {
+      "identifier": "R-002C",
+      "ordinal": 44,
+      "issue": 307,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/307",
+      "title": "R-002C — [CSS-L3] Evolved Systems Safety — Governing consequential action, containment and recovery",
+      "state_at_receiving": "closed",
+      "body_sha256": "93e8f3d1467dc43f5f9fc8b9c28fcb81fcaeddfe29aa1270365227dc6ba5ff62"
+    },
+    {
+      "identifier": "R-002D",
+      "ordinal": 45,
+      "issue": 336,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/336",
+      "title": "R-002D — [SSD-L1] Evolved Systems Engineering — Current system coherence, canonical package architecture and bounded continuation",
+      "state_at_receiving": "closed",
+      "body_sha256": "a622d27b22db904844912e9d3ec23d2be65f5df8a721cc14a62f4d0b60e54ab6",
+      "previous_physical_issue": 308,
+      "allocation_effect": "Existing identity retained; physical carrier corrected"
+    },
+    {
+      "identifier": "R-002E",
+      "ordinal": 46,
+      "issue": 309,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/309",
+      "title": "R-002E — [SSD-L2] Evolved Systems Security Engineering — Security consequences, legitimate authority and trust restoration",
+      "state_at_receiving": "closed",
+      "body_sha256": "2046056d2583221fdc19e0dcaf7437c99c8faa851df652c1b9e43f9f2333ca8c"
+    },
+    {
+      "identifier": "R-002F",
+      "ordinal": 47,
+      "issue": 310,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/310",
+      "title": "R-002F — [SSD-L3] Evolved Decision and Operations Engineering — Decide when models, capacity and further information should change an authorized action",
+      "state_at_receiving": "closed",
+      "body_sha256": "2cf9742034c010c0014c063f7a7416c7e578689c124121ff0f763e2545b8eeea"
+    },
+    {
+      "identifier": "R-0030",
+      "ordinal": 48,
+      "issue": 282,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/282",
+      "title": "R-0030 — [DRF-L1] Evolved Distributed Systems Engineering",
+      "state_at_receiving": "closed",
+      "body_sha256": "f5f854e2c30a5deb74ecba2ca68efabe4f60e42332ee68625cdc9efda33e1f70"
+    },
+    {
+      "identifier": "R-0031",
+      "ordinal": 49,
+      "issue": 283,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/283",
+      "title": "R-0031 — [DRF-L2] Evolved Reliability & Maintainability Engineering",
+      "state_at_receiving": "closed",
+      "body_sha256": "34af16f56bf7307254de671d26bd810a504a1504587e5eb259dcb1bbaa5088f6"
+    },
+    {
+      "identifier": "R-0032",
+      "ordinal": 50,
+      "issue": 284,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/284",
+      "title": "R-0032 — [DRF-L3] Evolved Formal Methods and Verification Engineering — Formal evidence that supports the decision actually being made",
+      "state_at_receiving": "closed",
+      "body_sha256": "7127c44f5335988cb56c1488e8a2ba921cff92c1a113d041b3e4b8d1353b8f16"
+    },
+    {
+      "identifier": "R-0033",
+      "ordinal": 51,
+      "issue": 280,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/280",
+      "title": "R-0033 — Four bounded cognitive children under one governor, with explicit route evidence and compaction custody",
+      "state_at_receiving": "open",
+      "body_sha256": "dc9865fc0dd48e7539e019f4c7c841058d80629013c8ec228cbf6a1124c673ee"
+    },
+    {
+      "identifier": "R-0034",
+      "ordinal": 52,
+      "issue": 281,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/281",
+      "title": "R-0034 — One atomic IMPLEMENTAUDIT plugin, two host projections and one generated standalone compatibility artifact",
+      "state_at_receiving": "open",
+      "body_sha256": "b9f66998aee50c09bf245c1f658b292bc1f23aa4b84a8c41c2839ceec029a83d"
+    },
+    {
+      "identifier": "R-0035",
+      "ordinal": 53,
+      "issue": 286,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/286",
+      "title": "R-0035 — Dependency-correct, work-conserving DAG execution",
+      "state_at_receiving": "closed",
+      "body_sha256": "4f93b6ac321e9dd3672fb53c71441ecb3d87c0d32c664ea95c66078b7ae62100"
+    },
+    {
+      "identifier": "R-0036",
+      "ordinal": 54,
+      "issue": 285,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/285",
+      "title": "R-0036 — Bounded specialist lanes with complete coverage, parent custody and serial fresh-context fallback",
+      "state_at_receiving": "open",
+      "body_sha256": "89cd294efc99791da53fad360b32e061f29ea908530f1a165f9a7ea33a43c2ba"
+    },
+    {
+      "identifier": "R-0037",
+      "ordinal": 55,
+      "issue": 287,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/287",
+      "title": "R-0037 — Nested L1–L5 control integration",
+      "state_at_receiving": "closed",
+      "body_sha256": "67d15cd511aaa3e139498a4cb3bc63def6b3ab3bfdf3bafa8cc801bce4af5a51"
+    },
+    {
+      "identifier": "R-0038",
+      "ordinal": 56,
+      "issue": 300,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/300",
+      "title": "R-0038 — Deterministic operational evidence with explicit currentness and authority limits",
+      "state_at_receiving": "open",
+      "body_sha256": "6e33875a894f835fa7577a6851f3c2bf420fb234ddbb862f05cc035aaecced14"
+    },
+    {
+      "identifier": "R-0039",
+      "ordinal": 57,
+      "issue": 320,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/320",
+      "title": "R-0039 — Rotate canonical current state without losing authority, obligations or evidence",
+      "state_at_receiving": "closed",
+      "body_sha256": "f891c8b78dfd9d495722ab98f06e6c828928dd0cd744c79d086e05068f301aad"
+    },
+    {
+      "identifier": "R-003A",
+      "ordinal": 58,
+      "issue": 321,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/321",
+      "title": "R-003A — Bind the exact host session while refusing unsupported native effects",
+      "state_at_receiving": "open",
+      "body_sha256": "4102466ddadac8b98eb5f2bc97192b7e53c91201c5ce05f3d4ecb3bce183ecb4"
+    },
+    {
+      "identifier": "R-003B",
+      "ordinal": 59,
+      "issue": 322,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/322",
+      "title": "R-003B — [SSS-L3] Evolved Software Product Line Engineering — Qualify configuration consumers and preserve product-family obligations",
+      "state_at_receiving": "closed",
+      "body_sha256": "62d85b877a433534841c6dc622b1c4e79cd030255749b0a63a272537a4b8160b"
+    },
+    {
+      "identifier": "R-003C",
+      "ordinal": 60,
+      "issue": 323,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/323",
+      "title": "R-003C — [SSS-L1] Evolved Software Architecture — Qualify the architecture claim at the actual receiving interface",
+      "state_at_receiving": "closed",
+      "body_sha256": "61ad52ff339ee3d964ddf4cb0c606b6471c21086d9607c191d90e800d55c85fc"
+    },
+    {
+      "identifier": "R-003D",
+      "ordinal": 61,
+      "issue": 324,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/324",
+      "title": "R-003D — [SSS-L2] Evolved Software Maintenance and Evolution — Qualify maintenance decisions and preserve the complete SSS continuation undertaking",
+      "state_at_receiving": "closed",
+      "body_sha256": "9b51da338887a57fabdaa05ba133e32b6aa8efe3bfd7deab761b7cb78aff3a57"
+    },
+    {
+      "identifier": "R-003F",
+      "ordinal": 63,
+      "issue": 325,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/325",
+      "title": "R-003F — [BWP-L1] Evolved Business Process Management — Govern process-change authority and receive the complete EBPM and BWP continuation",
+      "state_at_receiving": "open",
+      "body_sha256": "e728d637e8c2c3703384c24fe65a7e47d0cb3ff0befabbd916357a49642a9845"
+    },
+    {
+      "identifier": "R-0040",
+      "ordinal": 64,
+      "issue": 315,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/315",
+      "title": "R-0040 — [BWP-L3] Evolved Process Mining — Preserve event meaning and qualify the claim supported by process evidence",
+      "state_at_receiving": "open",
+      "body_sha256": "d92b45ff2b37d0c89cd4624b42ec213324a1af2a543bc38418d73c16037c1085"
+    },
+    {
+      "identifier": "R-0041",
+      "ordinal": 65,
+      "issue": 316,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/316",
+      "title": "R-0041 — [BWP-L2] Evolved Workflow Management — Preserve valid state, lawful futures and receiving obligations when workflow definitions change",
+      "state_at_receiving": "open",
+      "body_sha256": "6e2c88d3b3a76c5142766af3416d4b2ab9be238b3a37072ec4cb763211b80212"
+    },
+    {
+      "identifier": "R-0043",
+      "ordinal": 67,
+      "issue": 317,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/317",
+      "title": "R-0043 — [AMA-L3] Evolved Agent-Oriented Software Engineering — Make responsibility and affected-party acceptance explicit, and retain the complete AMA continuation",
+      "state_at_receiving": "open",
+      "body_sha256": "34a0a182d39eee3ac07112ae4b3f36eab60e622189803642edcf924c605149e2"
+    },
+    {
+      "identifier": "R-0044",
+      "ordinal": 68,
+      "issue": 318,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/318",
+      "title": "R-0044 — [AMA-L2] Evolved Multi-Agent Systems — Justify collective work through fair comparison, accepted contribution and complete lineage receiving",
+      "state_at_receiving": "open",
+      "body_sha256": "cdf7c1b8b03bbdd821c35e9aad99dd4a23ce0796d924510df96511a89aac2918"
+    },
+    {
+      "identifier": "R-0045",
+      "ordinal": 69,
+      "issue": 319,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/319",
+      "title": "R-0045 — [AMA-L1] Evolved Autonomous Agents — Attribute actual action and preserve the scope of evidence when boundaries change",
+      "state_at_receiving": "open",
+      "body_sha256": "cda40d9a3d2f21cc3b3296317bfa6a37ae3fbb9ea0607e50b0f39e0996766355"
+    },
+    {
+      "identifier": "R-0046",
+      "ordinal": 70,
+      "issue": 337,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/337",
+      "title": "R-0046 — [SPR-L1] Evolved System Identification — Identify the needed query and preserve observation and composition limits",
+      "state_at_receiving": "open",
+      "created_at": "2026-12-05T16:19:58Z",
+      "body_sha256": "{{ISSUE_337_BODY_SHA256}}"
+    },
+    {
+      "identifier": "R-0047",
+      "ordinal": 71,
+      "issue": 338,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/338",
+      "title": "R-0047 — [SPR-L2] Evolved Programming Language Theory — Preserve query-specific semantics and qualified native composition",
+      "state_at_receiving": "open",
+      "created_at": "2026-12-05T16:22:58Z",
+      "body_sha256": "{{ISSUE_338_BODY_SHA256}}"
+    },
+    {
+      "identifier": "R-0048",
+      "ordinal": 72,
+      "issue": 339,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339",
+      "title": "R-0048 — [SPR-L3] Evolved Requirements Engineering — Preserve domain meaning, realizable responsibility and separate acceptance",
+      "state_at_receiving": "open",
+      "created_at": "2026-12-05T16:25:05Z",
+      "body_sha256": "{{ISSUE_339_BODY_SHA256}}"
+    }
+  ],
+  "title_convention": "R-XXXX — [TRIFECTA-LN] Evolved Discipline — Technical objective",
+  "publication_status": "All three complete OPEN SPR filings received: R0046/#337, R0047/#338, R0048/#339. 70 allocated identities, high-water72, preserved unallocated gapsR003E/R0042; next unreserved candidateR0049. The owner manually deleted polluted issue308; independent HTTP410 receiving and the complete post-deletion census confirm absence, sole physical normalized R002D/#336 CLOSED/completed, intact proper filings/custody and surviving current references. Separate correction source is not merged or installed. All three SPR accepting decisions, integration authorization and closures remain owner-reserved.",
+  "title_receiving": "All70 current standalone normalized issue titles and their identifier/ordinal/carrier mappings were verified against the complete post-deletion census received2026-12-05T18:32:13Z through18:32:15Z. Later current-summary receiving is separately bound below.",
+  "subsequent_verified_physical_filings": [],
+  "pending_owner_deletions": [],
+  "completed_owner_deletions": [
+    {
+      "issue": 308,
+      "replaced_by": 336,
+      "identifier": "R-002D",
+      "actor": "Commissioning owner; manual deletion reported",
+      "state": "Deleted; independently observed",
+      "independently_observed_at": "2026-12-05T18:31:47Z",
+      "http_status": 410,
+      "response_message": "This issue was deleted",
+      "deletion_event_timestamp": null,
+      "timestamp_scope": "The actual deletion-event timestamp was not supplied; this is the independent observation time.",
+      "census_absence_received_by": "2026-12-05T18:32:15Z",
+      "sole_current_maintained_identity_carrier": 336,
+      "post_deletion_report_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/8bdee48b8d722c76012e871d21164f6283ec89e1/docs/reviews/spr-final-reconciliation-20261205/post-deletion/POST-DELETION-REVIEW.md",
+      "post_deletion_report_sha256": "50dae93db5e7a57c451776f2977ccb359b288c4f024382aff66adffb181f7782"
+    }
+  ],
+  "current_summary_receiving": {
+    "received_at": "{{CURRENT_SUMMARY_READBACK_AT_UTC}}",
+    "scope": "Only current lifecycle summaries were refreshed after the complete census. Original governing bodies and binding history remain unchanged. The body_sha256 values for issues337/338/339 bind their actual postimages after exact readback; other record metadata is from the retained complete census.",
+    "post_deletion_report_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/8bdee48b8d722c76012e871d21164f6283ec89e1/docs/reviews/spr-final-reconciliation-20261205/post-deletion/POST-DELETION-REVIEW.md",
+    "issue_body_sha256": {
+      "337": "{{ISSUE_337_BODY_SHA256}}",
+      "338": "{{ISSUE_338_BODY_SHA256}}",
+      "339": "{{ISSUE_339_BODY_SHA256}}"
+    }
+  },
+  "historical_receivings": [
+    {
+      "scope": "Immutable pre-deletion registry occurrence; this historical source census and pending annotation are superseded for current tracker state by the post-deletion receiving above.",
+      "source_commit": "f06af074163b33ac5364de6e07f87b6e91266240",
+      "source_path": "docs/maintenance/rlgwo-registry/CURRENT.json",
+      "source_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/f06af074163b33ac5364de6e07f87b6e91266240/docs/maintenance/rlgwo-registry/CURRENT.json",
+      "bytes": 31744,
+      "sha256": "1d80933cbcaafef7564df70a337a2e6ed954af548f5822d47013b9533d4cf47a",
+      "observed_at": "2026-12-05T14:44:11Z",
+      "source_census": {
+        "complete_records": 334,
+        "issues": 169,
+        "pull_requests": 165,
+        "pages": [
+          100,
+          100,
+          100,
+          34
+        ],
+        "scope": "Original complete334record snapshot; subsequent verified physical filings are accounted separately below."
+      },
+      "publication_status": "All three complete OPEN SPR filings received: R0046/#337, R0047/#338, R0048/#339. 70 allocated identities, high-water 72, preserved unallocated gaps R003E/R0042. Separate correction source not yet merged or installed; owner deletion and final verification remain. The owner reserves all three SPR accepting decisions, integration authorization and closures.",
+      "title_receiving": "Corrected current titles received after owner title directive on5December2026; individual tracker updated_at values are preserved separately. No finer receive timestamp was captured.",
+      "subsequent_verified_physical_filings": [
+        {
+          "issue": 336,
+          "identifier": "R-002D",
+          "effect": "Clean replacement of the existing SSD-L1 identity, not a new allocation",
+          "created_at": "2026-12-05T15:50:10Z"
+        },
+        {
+          "issue": 337,
+          "identifier": "R-0046",
+          "created_at": "2026-12-05T16:19:58Z",
+          "effect": "New separately accountable SPR-L1 allocation"
+        },
+        {
+          "issue": 338,
+          "identifier": "R-0047",
+          "created_at": "2026-12-05T16:22:58Z",
+          "effect": "New separately accountable SPR-L2 allocation"
+        },
+        {
+          "issue": 339,
+          "identifier": "R-0048",
+          "created_at": "2026-12-05T16:25:05Z",
+          "effect": "New separately accountable SPR-L3 allocation; shared synthesis custody included, no fourth order"
+        }
+      ],
+      "pending_owner_deletions": [
+        {
+          "issue": 308,
+          "replaced_by": 336,
+          "identifier": "R-002D",
+          "state": "Owner manual deletion not yet safe or performed; full relocation/reference verification pending",
+          "sole_current_maintained_identity_carrier": 336
+        }
+      ]
+    }
+  ]
+}

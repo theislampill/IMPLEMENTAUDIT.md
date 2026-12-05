@@ -1,0 +1,185 @@
+{
+  "schema": "spr.post-deletion-summary-replacements.v1",
+  "status": "PROPOSAL_ONLY; no GitHub mutation performed",
+  "preimage_source": "Complete retained post-deletion census and independent comment receiving",
+  "required_binding": {
+    "POST_DELETION_REPORT_URL": "Actual published complete post-deletion report URL; resolve before any external write. Do not publish the token."
+  },
+  "apply_rule": "Freshly read each carrier and require the exact preimage byte length and SHA-256, then require each exact find string once; resolve the URL and apply only these replacements. Preserve and read back each full postimage. If a guard differs, review its real intervening delta instead of overwriting.",
+  "records": [
+    {
+      "carrier": "pull_request",
+      "number": 333,
+      "expected_preimage": {
+        "bytes": 17354,
+        "sha256": "b3898cc286d3e39960ed97678087a681acf67d9748caf3ee7ee346de01858dc3"
+      },
+      "replacements": [
+        {
+          "find": "The clean SSD-L1 receiving owner is #336. **Independent PASS: [#308 is safe for the owner's manual deletion](https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/340#issuecomment-7442418747).** Actual deletion is unobserved; absence and physical R-002D uniqueness must be verified afterward. The qualified implementation and its complete evidence history below retain their original subject.",
+          "replace": "The clean SSD-L1 receiving owner is #336. **Post-deletion receiving PASS:** the owner deleted #308; independent GitHub receiving returned **HTTP 410 — “This issue was deleted”** at **2026-12-05 18:31:47 UTC**. The complete census received by **18:32:15 UTC** confirms absence, sole normalized R-002D/#336 (CLOSED/completed), all 70 allocations and the three complete OPEN SPR filings; current references and immutable custody survive. [Complete post-deletion receipt]({{POST_DELETION_REPORT_URL}}) · [Preserved earlier deletion-safety review](https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/340#issuecomment-7442418747). The qualified implementation and its complete evidence history below retain their original subject.",
+          "expected_occurrences": 1
+        },
+        {
+          "find": "The clean SSD-L1 [#336](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/336) retains the [actual historical accepting record](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/336#issuecomment-7440785683) and [readable legitimate SSS continuation custody](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/336#issuecomment-7440820290). The owner will manually delete the polluted former carrier only after complete independent lossless relocation and reference/numbering verification. The complete independent final review now declares #308 safe for owner manual deletion; the actual deletion effect has not been observed. The final tracker absence/uniqueness check must follow the owner's actual deletion.",
+          "replace": "The clean SSD-L1 [#336](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/336) retains the [actual historical accepting record](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/336#issuecomment-7440785683) and [readable legitimate SSS continuation custody](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/336#issuecomment-7440820290). The owner has deleted the polluted former carrier. [Independent post-deletion receiving]({{POST_DELETION_REPORT_URL}}) confirms explicit HTTP 410, complete census absence, sole normalized R-002D/#336, intact proper filings/custody and surviving maintained references. The [prior safe-to-delete review](https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/340#issuecomment-7442418747) retains its distinct earlier cutoff. This current receipt supersedes the earlier pending-deletion instructions; it changes no original SSD accepting act and supplies no SPR accepting, integration or closure authority.",
+          "expected_occurrences": 1
+        }
+      ],
+      "postimage_template_file": "pull_request-333.body.md.template",
+      "postimage_template": {
+        "bytes": 17928,
+        "sha256": "edec8bf45f2dff75bfe6a623416e2613e6800e42e1d4270cf933425d977c6563"
+      },
+      "report_url_occurrences": 2,
+      "postimage_bytes_with_256_byte_report_url": 18384,
+      "preservation": "Only listed current lifecycle paragraphs change; all other body bytes remain exact."
+    },
+    {
+      "carrier": "issue",
+      "number": 337,
+      "expected_preimage": {
+        "bytes": 54816,
+        "sha256": "b02b61e57a271e31c10b12daeec54d22b442a435d391ff0ccb69a5a6a2e185b8"
+      },
+      "replacements": [
+        {
+          "find": "The clean SSD-L1 receiving owner is #336. **Independent PASS: [#308 is safe for the owner's manual deletion](https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/340#issuecomment-7442418747).** Actual deletion is unobserved; absence and physical R-002D uniqueness must be verified afterward. The complete governing text, binding index and historical formulation below remain unchanged.",
+          "replace": "The clean SSD-L1 receiving owner is #336. **Post-deletion receiving PASS:** the owner deleted #308; independent GitHub receiving returned **HTTP 410 — “This issue was deleted”** at **2026-12-05 18:31:47 UTC**. The complete census received by **18:32:15 UTC** confirms absence, sole normalized R-002D/#336 (CLOSED/completed), all 70 allocations and the three complete OPEN SPR filings; current references and immutable custody survive. [Complete post-deletion receipt]({{POST_DELETION_REPORT_URL}}) · [Preserved earlier deletion-safety review](https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/340#issuecomment-7442418747). The complete governing text, binding index and historical formulation below remain unchanged.",
+          "expected_occurrences": 1
+        },
+        {
+          "find": "**Sole current integration proposal: [draft PR #340](https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/340), commit `f06af074163b33ac5364de6e07f87b6e91266240`, tree `0aa988c712c2fe59303a69e74221e22e23400dc0`.** PR #333 remains frozen implementation/qualification history at `99658af`; standalone integration of its old head is superseded.",
+          "replace": "**Sole current integration proposal: [draft PR #340](https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/340).** Its current head and current qualification handback bind the actual successor. **Preserved historical baseline:** `f06af074163b33ac5364de6e07f87b6e91266240`, tree `0aa988c712c2fe59303a69e74221e22e23400dc0`; its canonical attempt failed and does not qualify a successor. PR #333 remains frozen implementation/qualification history at `99658af`; standalone integration of its old head is superseded.",
+          "expected_occurrences": 1
+        },
+        {
+          "find": "Fresh independent review gives separate technical PASS to R-0046, R-0047 and R-0048 and their combined SPR implementation. The first correction's canonical failure is preserved; its narrow checker repair passed affected review and 281 language controls. Successor [canonical run 47548464672](https://github.com/theislampill/IMPLEMENTAUDIT.md/actions/runs/47548464672) remains a separate terminal qualification obligation. **All three accepting decisions, integration authorization and closures remain reserved to the owner. This order stays OPEN.**",
+          "replace": "Fresh independent review gives separate technical PASS to R-0046, R-0047 and R-0048 and their combined SPR implementation. The historical correction runs [47547297965](https://github.com/theislampill/IMPLEMENTAUDIT.md/actions/runs/47547297965) and [47548464672](https://github.com/theislampill/IMPLEMENTAUDIT.md/actions/runs/47548464672) completed/failure and remain preserved at their actual subjects. PR #340's actual successor requires its own terminal canonical receiving. **All three accepting decisions, integration authorization and closures remain reserved to the owner. This order stays OPEN.**",
+          "expected_occurrences": 1
+        }
+      ],
+      "postimage_template_file": "issue-337.body.md.template",
+      "postimage_template": {
+        "bytes": 55382,
+        "sha256": "c1abedbd2912b1cdce503e5d57162c4c3a8380f96636b64142340f5ccff1ab10"
+      },
+      "report_url_occurrences": 1,
+      "postimage_bytes_with_256_byte_report_url": 55610,
+      "preservation": "Only listed current lifecycle paragraphs change; all other body bytes remain exact."
+    },
+    {
+      "carrier": "issue",
+      "number": 338,
+      "expected_preimage": {
+        "bytes": 59221,
+        "sha256": "99be357e1ada832a3d0605170e792cb4514a7e893edfc0b74303592c3aeb3fd6"
+      },
+      "replacements": [
+        {
+          "find": "The clean SSD-L1 receiving owner is #336. **Independent PASS: [#308 is safe for the owner's manual deletion](https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/340#issuecomment-7442418747).** Actual deletion is unobserved; absence and physical R-002D uniqueness must be verified afterward. The complete governing text, binding index and historical formulation below remain unchanged.",
+          "replace": "The clean SSD-L1 receiving owner is #336. **Post-deletion receiving PASS:** the owner deleted #308; independent GitHub receiving returned **HTTP 410 — “This issue was deleted”** at **2026-12-05 18:31:47 UTC**. The complete census received by **18:32:15 UTC** confirms absence, sole normalized R-002D/#336 (CLOSED/completed), all 70 allocations and the three complete OPEN SPR filings; current references and immutable custody survive. [Complete post-deletion receipt]({{POST_DELETION_REPORT_URL}}) · [Preserved earlier deletion-safety review](https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/340#issuecomment-7442418747). The complete governing text, binding index and historical formulation below remain unchanged.",
+          "expected_occurrences": 1
+        },
+        {
+          "find": "**Sole current integration proposal: [draft PR #340](https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/340), commit `f06af074163b33ac5364de6e07f87b6e91266240`, tree `0aa988c712c2fe59303a69e74221e22e23400dc0`.** PR #333 remains frozen implementation/qualification history at `99658af`; standalone integration of its old head is superseded.",
+          "replace": "**Sole current integration proposal: [draft PR #340](https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/340).** Its current head and current qualification handback bind the actual successor. **Preserved historical baseline:** `f06af074163b33ac5364de6e07f87b6e91266240`, tree `0aa988c712c2fe59303a69e74221e22e23400dc0`; its canonical attempt failed and does not qualify a successor. PR #333 remains frozen implementation/qualification history at `99658af`; standalone integration of its old head is superseded.",
+          "expected_occurrences": 1
+        },
+        {
+          "find": "Fresh independent review gives separate technical PASS to R-0046, R-0047 and R-0048 and their combined SPR implementation. The first correction's canonical failure is preserved; its narrow checker repair passed affected review and 281 language controls. Successor [canonical run 47548464672](https://github.com/theislampill/IMPLEMENTAUDIT.md/actions/runs/47548464672) remains a separate terminal qualification obligation. **All three accepting decisions, integration authorization and closures remain reserved to the owner. This order stays OPEN.**",
+          "replace": "Fresh independent review gives separate technical PASS to R-0046, R-0047 and R-0048 and their combined SPR implementation. The historical correction runs [47547297965](https://github.com/theislampill/IMPLEMENTAUDIT.md/actions/runs/47547297965) and [47548464672](https://github.com/theislampill/IMPLEMENTAUDIT.md/actions/runs/47548464672) completed/failure and remain preserved at their actual subjects. PR #340's actual successor requires its own terminal canonical receiving. **All three accepting decisions, integration authorization and closures remain reserved to the owner. This order stays OPEN.**",
+          "expected_occurrences": 1
+        }
+      ],
+      "postimage_template_file": "issue-338.body.md.template",
+      "postimage_template": {
+        "bytes": 59787,
+        "sha256": "1b88801115be78d6b096325fb0cc8b324fafe41461f845b3155aed4b1881c9d3"
+      },
+      "report_url_occurrences": 1,
+      "postimage_bytes_with_256_byte_report_url": 60015,
+      "preservation": "Only listed current lifecycle paragraphs change; all other body bytes remain exact."
+    },
+    {
+      "carrier": "issue",
+      "number": 339,
+      "expected_preimage": {
+        "bytes": 63565,
+        "sha256": "f28488991775d0de5233d7bd43bb3ea15d89810141526fc04f6ca3aaccd70ba7"
+      },
+      "replacements": [
+        {
+          "find": "The clean SSD-L1 receiving owner is #336. **Independent PASS: [#308 is safe for the owner's manual deletion](https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/340#issuecomment-7442418747).** Actual deletion is unobserved; absence and physical R-002D uniqueness must be verified afterward. The complete governing text, binding index and historical formulation below remain unchanged.",
+          "replace": "The clean SSD-L1 receiving owner is #336. **Post-deletion receiving PASS:** the owner deleted #308; independent GitHub receiving returned **HTTP 410 — “This issue was deleted”** at **2026-12-05 18:31:47 UTC**. The complete census received by **18:32:15 UTC** confirms absence, sole normalized R-002D/#336 (CLOSED/completed), all 70 allocations and the three complete OPEN SPR filings; current references and immutable custody survive. [Complete post-deletion receipt]({{POST_DELETION_REPORT_URL}}) · [Preserved earlier deletion-safety review](https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/340#issuecomment-7442418747). The complete governing text, binding index and historical formulation below remain unchanged.",
+          "expected_occurrences": 1
+        },
+        {
+          "find": "**Sole current integration proposal: [draft PR #340](https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/340), commit `f06af074163b33ac5364de6e07f87b6e91266240`, tree `0aa988c712c2fe59303a69e74221e22e23400dc0`.** PR #333 remains frozen implementation/qualification history at `99658af`; standalone integration of its old head is superseded.",
+          "replace": "**Sole current integration proposal: [draft PR #340](https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/340).** Its current head and current qualification handback bind the actual successor. **Preserved historical baseline:** `f06af074163b33ac5364de6e07f87b6e91266240`, tree `0aa988c712c2fe59303a69e74221e22e23400dc0`; its canonical attempt failed and does not qualify a successor. PR #333 remains frozen implementation/qualification history at `99658af`; standalone integration of its old head is superseded.",
+          "expected_occurrences": 1
+        },
+        {
+          "find": "Fresh independent review gives separate technical PASS to R-0046, R-0047 and R-0048 and their combined SPR implementation. The first correction's canonical failure is preserved; its narrow checker repair passed affected review and 281 language controls. Successor [canonical run 47548464672](https://github.com/theislampill/IMPLEMENTAUDIT.md/actions/runs/47548464672) remains a separate terminal qualification obligation. **All three accepting decisions, integration authorization and closures remain reserved to the owner. This order stays OPEN.**",
+          "replace": "Fresh independent review gives separate technical PASS to R-0046, R-0047 and R-0048 and their combined SPR implementation. The historical correction runs [47547297965](https://github.com/theislampill/IMPLEMENTAUDIT.md/actions/runs/47547297965) and [47548464672](https://github.com/theislampill/IMPLEMENTAUDIT.md/actions/runs/47548464672) completed/failure and remain preserved at their actual subjects. PR #340's actual successor requires its own terminal canonical receiving. **All three accepting decisions, integration authorization and closures remain reserved to the owner. This order stays OPEN.**",
+          "expected_occurrences": 1
+        }
+      ],
+      "postimage_template_file": "issue-339.body.md.template",
+      "postimage_template": {
+        "bytes": 64131,
+        "sha256": "f3162b20af094c3b88fd9be23d17a3b8c418e4e5cdd46c1536a7e557b487d95d"
+      },
+      "report_url_occurrences": 1,
+      "postimage_bytes_with_256_byte_report_url": 64359,
+      "preservation": "Only listed current lifecycle paragraphs change; all other body bytes remain exact."
+    },
+    {
+      "carrier": "pull_request",
+      "number": 340,
+      "expected_preimage": {
+        "bytes": 7533,
+        "sha256": "cc8ba4c64898acfb260202705872489d472aed8903e1a97bbeb7bebc13971403"
+      },
+      "replacements": [
+        {
+          "find": "**Independent final PASS: #308 is safe for the owner's manual deletion.** The [complete independent deletion-safety review, checks and manifest](https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/340#issuecomment-7442418747) receives complete custody, numbering, surviving current references and actual publication. No main merge or PR333-head change is needed for deletion. The owner performs deletion; actual absence and physical identity uniqueness remain unobserved until that effect and must then be checked.",
+          "replace": "**Post-deletion receiving PASS: the owner has deleted #308.** Independent GitHub receiving returned **HTTP 410 — “This issue was deleted”** at **2026-12-05 18:31:47 UTC**. The complete 338-record census received by **18:32:15 UTC** confirms absence, #336 as the sole normalized R-002D issue (CLOSED/completed), all 70 allocations, the three complete OPEN SPR filings and surviving current references and archives. [Complete independent post-deletion receipt]({{POST_DELETION_REPORT_URL}}) · [Preserved pre-deletion safety review](https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/340#issuecomment-7442418747). These tracker/custody observations do not accept, integrate or close SPR, and neither main merge nor a change to PR333's frozen head was required for the deletion.",
+          "expected_occurrences": 1
+        }
+      ],
+      "postimage_template_file": "pull_request-340.body.md.template",
+      "postimage_template": {
+        "bytes": 7801,
+        "sha256": "ad040c2f3934a88fe9a61aafcf28d8e828194b8c41a9c3ce6fef945985d243eb"
+      },
+      "report_url_occurrences": 1,
+      "postimage_bytes_with_256_byte_report_url": 8029,
+      "preservation": "Only listed current lifecycle paragraphs change; all other body bytes remain exact."
+    },
+    {
+      "carrier": "issue_comment",
+      "number": 339,
+      "comment_id": 7442275159,
+      "expected_preimage": {
+        "bytes": 8118,
+        "sha256": "4bb9872922e6e470902ce5174df083bc8ae4c91ffc8433c665c7cc7019e360ac"
+      },
+      "replacements": [
+        {
+          "find": "**PASS — #308 is safe for the owner's manual deletion.** The [complete independent deletion-safety review, checks and manifest](https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/340#issuecomment-7442418747) confirms actual publication, complete conservation, numbering and surviving current routes at f06/tree0aa. Deletion safety requires neither merging main nor changing PR333's frozen head. **Actual deletion has not been observed.** Tracker absence, removal of the extra physical R-002D carrier and maintained-route integrity must be received after the owner performs deletion.",
+          "replace": "**Post-deletion receiving PASS — the owner has deleted #308.** Independent GitHub GET returned **HTTP 410 — “This issue was deleted”** at **2026-12-05 18:31:47 UTC**. The complete census received by **18:32:15 UTC** contains 338 distinct records (172 issues and 166 PRs), excludes #308, and verifies #336 as the sole physical normalized R-002D issue, CLOSED/completed. All 70 allocations, the three complete OPEN SPR filings, preserved original custody and maintained references pass. [Complete independent post-deletion report, checks and raw receipts]({{POST_DELETION_REPORT_URL}}) · [Preserved earlier safe-to-delete review](https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/340#issuecomment-7442418747). The actual deletion observation supersedes the former pending308 annotation; all SPR accepting decisions, integration authorization and closures remain owner-reserved.",
+          "expected_occurrences": 1
+        }
+      ],
+      "postimage_template_file": "issue_comment-339-7442275159.body.md.template",
+      "postimage_template": {
+        "bytes": 8419,
+        "sha256": "9462164db2aa38ece7f1e039587df225263c5e11debaa0a04f8a647c93613f98"
+      },
+      "report_url_occurrences": 1,
+      "postimage_bytes_with_256_byte_report_url": 8647,
+      "preservation": "Only listed current lifecycle paragraphs change; all other body bytes remain exact."
+    }
+  ]
+}

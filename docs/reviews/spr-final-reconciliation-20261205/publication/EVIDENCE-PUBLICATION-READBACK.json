@@ -1,0 +1,335 @@
+{
+  "schema": "spr.final-reconciliation-publication-receiving.v1",
+  "received_at": "2026-12-05 18:50:31 UTC",
+  "branch": "pro/spr-successor-evidence-20261205",
+  "commit": "8bdee48b8d722c76012e871d21164f6283ec89e1",
+  "parent": "ce7cd7dc8b8bab65224af265c95ec3612be43641",
+  "tree": "a4d6d4a1afd70fccb04cebeb762bea0c916302b1",
+  "truncated": false,
+  "tree_entries": 6138,
+  "files": [
+    {
+      "path": "docs/reviews/spr-final-reconciliation-20261205/post-deletion/ARCHIVE-TREE-AND-SOURCE-REFERENCE-READBACK.json",
+      "bytes": 1917888,
+      "sha256": "4153f72b2691a5c6a5d47128c47cd3ddbd724a3840cf9e5d7fdcc2cb6cb2ba2b",
+      "expected_git_blob_sha": "bf3f3d0ff2bde3ea8400e8da158297a044583e60",
+      "actual": {
+        "path": "docs/reviews/spr-final-reconciliation-20261205/post-deletion/ARCHIVE-TREE-AND-SOURCE-REFERENCE-READBACK.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "bf3f3d0ff2bde3ea8400e8da158297a044583e60",
+        "size": 1917888,
+        "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/git/blobs/bf3f3d0ff2bde3ea8400e8da158297a044583e60"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-final-reconciliation-20261205/post-deletion/CENSUS-PAGE-1.json",
+      "bytes": 1496722,
+      "sha256": "e8a7f3014df838bb52fa08040154c0f6935ad95d34069e8eeb713377f6412c18",
+      "expected_git_blob_sha": "be7a8bf79761af40cecc28552e7d79734860d2dd",
+      "actual": {
+        "path": "docs/reviews/spr-final-reconciliation-20261205/post-deletion/CENSUS-PAGE-1.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "be7a8bf79761af40cecc28552e7d79734860d2dd",
+        "size": 1496722,
+        "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/git/blobs/be7a8bf79761af40cecc28552e7d79734860d2dd"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-final-reconciliation-20261205/post-deletion/CENSUS-PAGE-2.json",
+      "bytes": 1291694,
+      "sha256": "4993f40ef152be9b40c016eb13b89281d50f6977fcf49be9eb51442bbbcb35ec",
+      "expected_git_blob_sha": "72d8d2d11260cd0a22847187598ed7617864a026",
+      "actual": {
+        "path": "docs/reviews/spr-final-reconciliation-20261205/post-deletion/CENSUS-PAGE-2.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "72d8d2d11260cd0a22847187598ed7617864a026",
+        "size": 1291694,
+        "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/git/blobs/72d8d2d11260cd0a22847187598ed7617864a026"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-final-reconciliation-20261205/post-deletion/CENSUS-PAGE-3.json",
+      "bytes": 3133876,
+      "sha256": "75361399727dd4fe658ea664fd7b6111cbfbaefb725058180776fc14860c1e9a",
+      "expected_git_blob_sha": "a224992b3ea306b471ff24b6b22ea85cda1ba837",
+      "actual": {
+        "path": "docs/reviews/spr-final-reconciliation-20261205/post-deletion/CENSUS-PAGE-3.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a224992b3ea306b471ff24b6b22ea85cda1ba837",
+        "size": 3133876,
+        "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/git/blobs/a224992b3ea306b471ff24b6b22ea85cda1ba837"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-final-reconciliation-20261205/post-deletion/CENSUS-PAGE-4.json",
+      "bytes": 1641967,
+      "sha256": "30e134a6b47fee82e27772545557c39b2d807ead9f6dd131b059f9a5bf0ab86c",
+      "expected_git_blob_sha": "9b3b2ac8c21b21dbca812412accd99978bdacd0a",
+      "actual": {
+        "path": "docs/reviews/spr-final-reconciliation-20261205/post-deletion/CENSUS-PAGE-4.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9b3b2ac8c21b21dbca812412accd99978bdacd0a",
+        "size": 1641967,
+        "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/git/blobs/9b3b2ac8c21b21dbca812412accd99978bdacd0a"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-final-reconciliation-20261205/post-deletion/CENSUS-RECEIVING-METADATA.json",
+      "bytes": 1766,
+      "sha256": "0661fca83e1b092fb43d285165c59b56c590d71f653e70cf7ffbf731a15ff53a",
+      "expected_git_blob_sha": "852952c99011819e30069035343c0bcfaa930d4d",
+      "actual": {
+        "path": "docs/reviews/spr-final-reconciliation-20261205/post-deletion/CENSUS-RECEIVING-METADATA.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "852952c99011819e30069035343c0bcfaa930d4d",
+        "size": 1766,
+        "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/git/blobs/852952c99011819e30069035343c0bcfaa930d4d"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-final-reconciliation-20261205/post-deletion/INITIAL-ABSENCE-AND-SUBJECT-READBACK.json",
+      "bytes": 29900,
+      "sha256": "94df66f4bed12b29065470e8cacfc993b9e09623c5a3200e1c1c3c437778f3c0",
+      "expected_git_blob_sha": "efef53e2548bd53cf68d76b2bb2f2706ccba30e0",
+      "actual": {
+        "path": "docs/reviews/spr-final-reconciliation-20261205/post-deletion/INITIAL-ABSENCE-AND-SUBJECT-READBACK.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "efef53e2548bd53cf68d76b2bb2f2706ccba30e0",
+        "size": 29900,
+        "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/git/blobs/efef53e2548bd53cf68d76b2bb2f2706ccba30e0"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-final-reconciliation-20261205/post-deletion/POST-DELETION-ASSET-MANIFEST.json",
+      "bytes": 2198,
+      "sha256": "4b5dbece0ce960bc872e37dde955629d759a413b27d3ad9a736ed3c9b8b059b6",
+      "expected_git_blob_sha": "e9efd551b80700e1cf9c74a005f199b64a35e7ad",
+      "actual": {
+        "path": "docs/reviews/spr-final-reconciliation-20261205/post-deletion/POST-DELETION-ASSET-MANIFEST.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e9efd551b80700e1cf9c74a005f199b64a35e7ad",
+        "size": 2198,
+        "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/git/blobs/e9efd551b80700e1cf9c74a005f199b64a35e7ad"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-final-reconciliation-20261205/post-deletion/POST-DELETION-CHECKS.json",
+      "bytes": 60316,
+      "sha256": "24cfce849e6458c3472441b24855a73906516238082b722b7c6388d5a5c0f89a",
+      "expected_git_blob_sha": "5854007ae81d755a988bf7495e6939f6ae43299b",
+      "actual": {
+        "path": "docs/reviews/spr-final-reconciliation-20261205/post-deletion/POST-DELETION-CHECKS.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "5854007ae81d755a988bf7495e6939f6ae43299b",
+        "size": 60316,
+        "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/git/blobs/5854007ae81d755a988bf7495e6939f6ae43299b"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-final-reconciliation-20261205/post-deletion/POST-DELETION-REVIEW.md",
+      "bytes": 17637,
+      "sha256": "50dae93db5e7a57c451776f2977ccb359b288c4f024382aff66adffb181f7782",
+      "expected_git_blob_sha": "dfbb18c702a901cc89a0aa22541aa6173c02f0c7",
+      "actual": {
+        "path": "docs/reviews/spr-final-reconciliation-20261205/post-deletion/POST-DELETION-REVIEW.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "dfbb18c702a901cc89a0aa22541aa6173c02f0c7",
+        "size": 17637,
+        "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/git/blobs/dfbb18c702a901cc89a0aa22541aa6173c02f0c7"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-final-reconciliation-20261205/post-deletion/SURVIVING-FILINGS-REFERENCES-AND-ARCHIVE-READBACK.json",
+      "bytes": 1504516,
+      "sha256": "9a4d23ffe0d381d9ec45b9c45a01ebc0fa3c23e9ee691bfa50ae95751d488cc5",
+      "expected_git_blob_sha": "6e64be3178b9b54031245c955ad448edd996f210",
+      "actual": {
+        "path": "docs/reviews/spr-final-reconciliation-20261205/post-deletion/SURVIVING-FILINGS-REFERENCES-AND-ARCHIVE-READBACK.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6e64be3178b9b54031245c955ad448edd996f210",
+        "size": 1504516,
+        "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/git/blobs/6e64be3178b9b54031245c955ad448edd996f210"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-final-reconciliation-20261205/post-deletion/post_deletion_checks.py",
+      "bytes": 13134,
+      "sha256": "6dd9109666704618f4f8b066c9f589da6b8e0dc5a6e6837269a71e8f65924393",
+      "expected_git_blob_sha": "fb6380690282c577ce9e4371327ba617660b8fe2",
+      "actual": {
+        "path": "docs/reviews/spr-final-reconciliation-20261205/post-deletion/post_deletion_checks.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "fb6380690282c577ce9e4371327ba617660b8fe2",
+        "size": 13134,
+        "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/git/blobs/fb6380690282c577ce9e4371327ba617660b8fe2"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-final-reconciliation-20261205/terminal-f06/RECEIVING-WINDOW.json",
+      "bytes": 697,
+      "sha256": "39fd04973312b8f95b79c1dc38298db15db99a1638b303b6edc94d915932055a",
+      "expected_git_blob_sha": "62551d550590ab1cce8833241eb780fc3d238e38",
+      "actual": {
+        "path": "docs/reviews/spr-final-reconciliation-20261205/terminal-f06/RECEIVING-WINDOW.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "62551d550590ab1cce8833241eb780fc3d238e38",
+        "size": 697,
+        "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/git/blobs/62551d550590ab1cce8833241eb780fc3d238e38"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-final-reconciliation-20261205/terminal-f06/SOURCE-CONTRACT-DIAGNOSIS.json",
+      "bytes": 7993,
+      "sha256": "959ce92efd31dff9fd52d76338248e0f43c0157fb876e0b4aab99d67055dc5e7",
+      "expected_git_blob_sha": "fee62774d155a0d8655466e41d7299c35101f2a6",
+      "actual": {
+        "path": "docs/reviews/spr-final-reconciliation-20261205/terminal-f06/SOURCE-CONTRACT-DIAGNOSIS.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "fee62774d155a0d8655466e41d7299c35101f2a6",
+        "size": 7993,
+        "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/git/blobs/fee62774d155a0d8655466e41d7299c35101f2a6"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-final-reconciliation-20261205/terminal-f06/TERMINAL-F06-REVIEW.json",
+      "bytes": 30773,
+      "sha256": "b4e4ff5882a3ce11a364e2c40e9b9dd74e0b9d3a02b128c36268a2cc01a4bd22",
+      "expected_git_blob_sha": "719244dda126d4e7c172b65263dcbd91014ee86b",
+      "actual": {
+        "path": "docs/reviews/spr-final-reconciliation-20261205/terminal-f06/TERMINAL-F06-REVIEW.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "719244dda126d4e7c172b65263dcbd91014ee86b",
+        "size": 30773,
+        "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/git/blobs/719244dda126d4e7c172b65263dcbd91014ee86b"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-final-reconciliation-20261205/terminal-f06/TERMINAL-F06-REVIEW.md",
+      "bytes": 8831,
+      "sha256": "ee06409a9124f52ff5feaf6a8ba76372eea3b7057df936ad8435764fce6ce876",
+      "expected_git_blob_sha": "4f704abdd499a6d6566f59bc0e142d362fc1baaa",
+      "actual": {
+        "path": "docs/reviews/spr-final-reconciliation-20261205/terminal-f06/TERMINAL-F06-REVIEW.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4f704abdd499a6d6566f59bc0e142d362fc1baaa",
+        "size": 8831,
+        "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/git/blobs/4f704abdd499a6d6566f59bc0e142d362fc1baaa"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-final-reconciliation-20261205/terminal-f06/job-145762396625.log",
+      "bytes": 347421,
+      "sha256": "e5e26910ffd6ea55dca432720991769928c80f890bde5ceea328e0ab83bacda5",
+      "expected_git_blob_sha": "711e9bf8b6316d8e51fd60070d8d8f912b33b7d9",
+      "actual": {
+        "path": "docs/reviews/spr-final-reconciliation-20261205/terminal-f06/job-145762396625.log",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "711e9bf8b6316d8e51fd60070d8d8f912b33b7d9",
+        "size": 347421,
+        "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/git/blobs/711e9bf8b6316d8e51fd60070d8d8f912b33b7d9"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-final-reconciliation-20261205/terminal-f06/parsed-json-receipts.json",
+      "bytes": 164395,
+      "sha256": "d22743183e28f5b91dc2cb6f11ea589b7573b8ff9313353529fb1c20dfa7d29e",
+      "expected_git_blob_sha": "b7507b09bb59ac3b6092bc1fc6576d7b69499903",
+      "actual": {
+        "path": "docs/reviews/spr-final-reconciliation-20261205/terminal-f06/parsed-json-receipts.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "b7507b09bb59ac3b6092bc1fc6576d7b69499903",
+        "size": 164395,
+        "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/git/blobs/b7507b09bb59ac3b6092bc1fc6576d7b69499903"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-final-reconciliation-20261205/terminal-f06/prior-publication-published-commit.json",
+      "bytes": 1711,
+      "sha256": "3435fbcea6cbe2cb637d63288c9a4311f01657ba129fcc1493b76568839632e7",
+      "expected_git_blob_sha": "858065d7a2700d0347bf131084ffc9416eacad5b",
+      "actual": {
+        "path": "docs/reviews/spr-final-reconciliation-20261205/terminal-f06/prior-publication-published-commit.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "858065d7a2700d0347bf131084ffc9416eacad5b",
+        "size": 1711,
+        "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/git/blobs/858065d7a2700d0347bf131084ffc9416eacad5b"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-final-reconciliation-20261205/terminal-f06/prior-publication-synthetic-merge-commit.json",
+      "bytes": 2751,
+      "sha256": "4a3ebc4daa266b31c6d2019cc310ba85d31eeb59561c69cbdc205bf5f36e1b74",
+      "expected_git_blob_sha": "8ccafdfa875a204116555b327455bb1c4df49712",
+      "actual": {
+        "path": "docs/reviews/spr-final-reconciliation-20261205/terminal-f06/prior-publication-synthetic-merge-commit.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8ccafdfa875a204116555b327455bb1c4df49712",
+        "size": 2751,
+        "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/git/blobs/8ccafdfa875a204116555b327455bb1c4df49712"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-final-reconciliation-20261205/terminal-f06/run47548464672-jobs.json",
+      "bytes": 3222,
+      "sha256": "046ee98931f25f7da02c18d4140cfd9d2c7a893e020836e2ed1fbaa6a4825c02",
+      "expected_git_blob_sha": "96db39064124cfad5ad0b220b901a0bf2c3caffa",
+      "actual": {
+        "path": "docs/reviews/spr-final-reconciliation-20261205/terminal-f06/run47548464672-jobs.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "96db39064124cfad5ad0b220b901a0bf2c3caffa",
+        "size": 3222,
+        "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/git/blobs/96db39064124cfad5ad0b220b901a0bf2c3caffa"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-final-reconciliation-20261205/terminal-f06/run47548464672.json",
+      "bytes": 14634,
+      "sha256": "8b89872d66fee612ad004e3224ecc18bf1b4abaa7d3193d8f3d6f641f1e59583",
+      "expected_git_blob_sha": "07ebe7ca6c8bb673d40b9b827e617938533e0eff",
+      "actual": {
+        "path": "docs/reviews/spr-final-reconciliation-20261205/terminal-f06/run47548464672.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "07ebe7ca6c8bb673d40b9b827e617938533e0eff",
+        "size": 14634,
+        "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/git/blobs/07ebe7ca6c8bb673d40b9b827e617938533e0eff"
+      }
+    },
+    {
+      "path": "docs/reviews/spr-final-reconciliation-20261205/MANIFEST.json",
+      "bytes": 6803,
+      "sha256": "7ae0f08da259209dd1b15421b7e4a2f158a2bf70514de9c6e5d63bbec96fc921",
+      "expected_git_blob_sha": "9088b8584493c99dd6695d596f1a065492dc7f32",
+      "actual": {
+        "path": "docs/reviews/spr-final-reconciliation-20261205/MANIFEST.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9088b8584493c99dd6695d596f1a065492dc7f32",
+        "size": 6803,
+        "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/git/blobs/9088b8584493c99dd6695d596f1a065492dc7f32"
+      }
+    }
+  ],
+  "integration_candidate": false
+}

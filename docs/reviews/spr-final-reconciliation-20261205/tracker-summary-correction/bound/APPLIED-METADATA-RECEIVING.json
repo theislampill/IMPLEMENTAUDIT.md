@@ -1,0 +1,31 @@
+{
+  "scope": "Exact applied documentary metadata receiving; source proof uses supplied complete staged tree. No qualification or lifecycle act inferred.",
+  "base": "f06af074163b33ac5364de6e07f87b6e91266240",
+  "staged_tree": "10add80dd026b95bb15c5c4931fca5d66cb3c10c",
+  "changed_paths": [
+    "docs/maintenance/R0035-PORTABLE-VERIFIER.md",
+    "docs/maintenance/rlgwo-registry/CURRENT.json",
+    "scripts/portal-event-capture.py",
+    "tests/work-graph-verifier-cases.py"
+  ],
+  "current_registry": {
+    "bytes": 36367,
+    "sha256": "40615fc46286381b6de2e413a18ebbdc5a50d2ccf1720a4f2df5d126d3acd89a"
+  },
+  "exact_bound_receiving_metadata": true,
+  "all70_identity_tuples_exact": true,
+  "namespace_before": {
+    "bytes": 1358,
+    "sha256": "b278725f9c8525e1bd61b008c666eb1f922f2f6e7ff8255f34f1a65c60f756fb"
+  },
+  "namespace_after": {
+    "bytes": 1358,
+    "sha256": "b278725f9c8525e1bd61b008c666eb1f922f2f6e7ff8255f34f1a65c60f756fb"
+  },
+  "namespace_exact": true,
+  "count_highwater_gaps_next_exact": true,
+  "complete_raw_issue_readback_file": "ISSUE-SUMMARY-LIVE-READBACK.json",
+  "metadata_checks_file": "BOUND-METADATA-CHECKS.json",
+  "errors": [],
+  "remaining_current_tracker_presentation": "PR333/340 and339 current handback deferred for actual publication/run/retirement; later focused receiving only."
+}

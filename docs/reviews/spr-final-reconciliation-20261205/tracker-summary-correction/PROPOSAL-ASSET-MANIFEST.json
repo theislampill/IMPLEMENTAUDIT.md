@@ -1,0 +1,178 @@
+{
+  "schema": "spr.post-deletion-refresh-proposal-assets.v1",
+  "status": "Three actual proper-issue summaries independently received; final registry metadata bound and exactly received at stagedtree10add80. Three remaining current PR/comment templates await actual candidate/run bindings and PR333 retirement; no external mutation by this reviewer.",
+  "file_count": 34,
+  "total_bytes": 912414,
+  "files": [
+    {
+      "name": "CURRENT-METADATA-OPERATIONS.json",
+      "bytes": 8476,
+      "sha256": "1ebfcc970813de64e9a452540135a9ad410d177bd3b5ec89ad01565bf16ad6f5"
+    },
+    {
+      "name": "CURRENT.json.patch.template",
+      "bytes": 11776,
+      "sha256": "4267e817e479ddec4ba81d6ffdbc6af76f3cd9f216fb1f20e7d45c34a1852225"
+    },
+    {
+      "name": "CURRENT.json.template",
+      "bytes": 35707,
+      "sha256": "64c5b065047a70d599d4d6be3e7024f8d7c8bb4f2fb0f684647c328449a9de2b"
+    },
+    {
+      "name": "PROPOSAL-CHECKS.json",
+      "bytes": 3509,
+      "sha256": "d61e90f4c9357df93896b07c8711ac7399b37220f0b6dcd203a2544ca71cbf0d"
+    },
+    {
+      "name": "PROPOSAL.md",
+      "bytes": 8224,
+      "sha256": "8d24f78d204cd74a8220c280851465fe1d4ce6c8af817b3ee5da93c1dfaaf270"
+    },
+    {
+      "name": "PUBLISHED-REPORT-READBACK.json",
+      "bytes": 19612,
+      "sha256": "aef07b89a3385391d30c724bb8a51f62c4b792be9f49ac348d0e74a9bf85091c"
+    },
+    {
+      "name": "SUMMARY-REPLACEMENTS.json",
+      "bytes": 21023,
+      "sha256": "39f6d4c0d35c69fa1fb6374a45fae0979900db1746515912ba13986387061aeb"
+    },
+    {
+      "name": "bind_registry_from_received_summaries.py",
+      "bytes": 5040,
+      "sha256": "60509d15ab0a78ee974b53dee20fb61db5cb1441d7a4071ce174552f4256e524"
+    },
+    {
+      "name": "bound/APPLIED-METADATA-RECEIVING.json",
+      "bytes": 1323,
+      "sha256": "28201331544b66e536cba52bafd6766d3ba54da6b4f661472ceda404e8108e6d"
+    },
+    {
+      "name": "bound/BOUND-METADATA-CHECKS.json",
+      "bytes": 4301,
+      "sha256": "15231dd4167218a3b0a968c4c9ddf9e6ddcf2ce7d6b7ef73344d894e24b2de77"
+    },
+    {
+      "name": "bound/CURRENT.json",
+      "bytes": 36367,
+      "sha256": "40615fc46286381b6de2e413a18ebbdc5a50d2ccf1720a4f2df5d126d3acd89a"
+    },
+    {
+      "name": "bound/CURRENT.json.awaiting-readback.template",
+      "bytes": 36163,
+      "sha256": "49dd8886ffa1e97dedc5c378664bec1414438aa27f0763aa0d005ea745d0ec93"
+    },
+    {
+      "name": "bound/CURRENT.json.patch",
+      "bytes": 12436,
+      "sha256": "ac34518568404793c16a27ba35e7756812ccac85cc475e539eb2f8df4a6fa2de"
+    },
+    {
+      "name": "bound/EXPECTED-ISSUE-BODY-HASHES.json",
+      "bytes": 505,
+      "sha256": "08dd37a0db0da1e9598483ec3bcd00690ef144d5b68b80b2c7fdb685c075b778"
+    },
+    {
+      "name": "bound/ISSUE-SUMMARY-LIVE-READBACK.json",
+      "bytes": 181523,
+      "sha256": "0f6987a70bfbc2e7c5fcb2bf0030375c9d3911fd3d81ebacccba27e76c86287d"
+    },
+    {
+      "name": "bound/SUMMARY-REPLACEMENTS-BOUND.json",
+      "bytes": 22158,
+      "sha256": "83702fe3d74a26ec54f5a36150ccd0440b44aaacedab2e7260e1c02595e1d565"
+    },
+    {
+      "name": "bound/issue-337.body.md",
+      "bytes": 55534,
+      "sha256": "8992dd2c49f28108cefc1a22896bc7c9823977ec1a3502280f0d4ccc5e328ac8"
+    },
+    {
+      "name": "bound/issue-338.body.md",
+      "bytes": 59939,
+      "sha256": "92005669b0a3e4a2ff4fc72905e361d7c9fc62d7751d5290197d6fb7bf702707"
+    },
+    {
+      "name": "bound/issue-339.body.md",
+      "bytes": 64283,
+      "sha256": "2c45508fa0bb26f30dea448b4627a3c3301867763c0ab1343e7dbad433e027bd"
+    },
+    {
+      "name": "bound/issue_comment-339-7442275159.body.md",
+      "bytes": 8571,
+      "sha256": "a4befdbd7f95cd6e60ed5da674a78acf47218900d8b08a25c4cc0218e58931e8"
+    },
+    {
+      "name": "bound/pull_request-333.body.md",
+      "bytes": 18232,
+      "sha256": "663233b0905e8bb2973d81a08ee8a7bae28da7199249c95751fff7acee1ca573"
+    },
+    {
+      "name": "bound/pull_request-340.body.md",
+      "bytes": 7953,
+      "sha256": "7d397b3d775f349829ba8933a8abb940598e4e423fade96d6deae89d0246217d"
+    },
+    {
+      "name": "deferred/DEFERRED-REPLACEMENTS.json",
+      "bytes": 6523,
+      "sha256": "2d7182dbdf3614400a4dae5816a1f7c4e0a1c42ac06fdc8aa96926770fbd21b2"
+    },
+    {
+      "name": "deferred/issue_comment-339-7442275159.body.md.template",
+      "bytes": 8417,
+      "sha256": "40b67fc5f18af84b7a26aa85bc848180be6bcef1c000b1c7a4719498cf1881c3"
+    },
+    {
+      "name": "deferred/pull_request-333.body.md.template",
+      "bytes": 18736,
+      "sha256": "9bdd58ff759231fd646c8e904c3a98296a4c3791cc3a11a1af998e110deb5ac7"
+    },
+    {
+      "name": "deferred/pull_request-340.body.md.template",
+      "bytes": 9235,
+      "sha256": "d0b350e32a9467259ccc415be4fcffc60fbdd48b819dec4a55618d73ff80bd54"
+    },
+    {
+      "name": "issue-337.body.md.template",
+      "bytes": 55382,
+      "sha256": "c1abedbd2912b1cdce503e5d57162c4c3a8380f96636b64142340f5ccff1ab10"
+    },
+    {
+      "name": "issue-338.body.md.template",
+      "bytes": 59787,
+      "sha256": "1b88801115be78d6b096325fb0cc8b324fafe41461f845b3155aed4b1881c9d3"
+    },
+    {
+      "name": "issue-339.body.md.template",
+      "bytes": 64131,
+      "sha256": "f3162b20af094c3b88fd9be23d17a3b8c418e4e5cdd46c1536a7e557b487d95d"
+    },
+    {
+      "name": "issue_comment-339-7442275159.body.md.template",
+      "bytes": 8419,
+      "sha256": "9462164db2aa38ece7f1e039587df225263c5e11debaa0a04f8a647c93613f98"
+    },
+    {
+      "name": "prepare_deferred_presentations.py",
+      "bytes": 16828,
+      "sha256": "a01d8abd25304903977d3ae18a0e0b7818e380b5cb95e8ec7971f663dc84e9c9"
+    },
+    {
+      "name": "prepare_refresh_proposal.py",
+      "bytes": 16572,
+      "sha256": "18059dc8211140e9930e6bb0507409b432008603fbefe4e2446693d5d791b9af"
+    },
+    {
+      "name": "pull_request-333.body.md.template",
+      "bytes": 17928,
+      "sha256": "edec8bf45f2dff75bfe6a623416e2613e6800e42e1d4270cf933425d977c6563"
+    },
+    {
+      "name": "pull_request-340.body.md.template",
+      "bytes": 7801,
+      "sha256": "ad040c2f3934a88fe9a61aafcf28d8e828194b8c41a9c3ce6fef945985d243eb"
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "reviewer": "/root/whole_result_review",
+  "received_at_utc": "2026-12-05T18:52:00.148763+00:00",
+  "authority": "NONE",
+  "verdict": "PASS_FINAL_STAGED_SOURCE_SCOPE_AND_APPLICABILITY",
+  "base_commit": "f06af074163b33ac5364de6e07f87b6e91266240",
+  "staged_tree": "10add80dd026b95bb15c5c4931fca5d66cb3c10c",
+  "changed_paths": [
+    {
+      "path": "docs/maintenance/R0035-PORTABLE-VERIFIER.md",
+      "bytes": 51346,
+      "sha256": "0bea02eb52764d764bc6efad2f644aaeb5801f95f99d501a4cfaabdefe933317"
+    },
+    {
+      "path": "docs/maintenance/rlgwo-registry/CURRENT.json",
+      "bytes": 36367,
+      "sha256": "40615fc46286381b6de2e413a18ebbdc5a50d2ccf1720a4f2df5d126d3acd89a"
+    },
+    {
+      "path": "scripts/portal-event-capture.py",
+      "bytes": 60314,
+      "sha256": "12dd448bd2dff0d6226ae229e416b2dcad48f4af60da7ef0bfcc8123d11496c7"
+    },
+    {
+      "path": "tests/work-graph-verifier-cases.py",
+      "bytes": 173945,
+      "sha256": "ac29d2a2d177a1e42b3754b5a43da27083a23a154643d6b992df16c3d5589cd9"
+    }
+  ],
+  "complete_delta_sha256": "e5b07ab152a150cc895c1be15e03f66d5648e35d4383ad266e12283efb5af1eb",
+  "complete_delta_bytes": 19055,
+  "unchanged_skill_files": 70,
+  "allocation_count": 70,
+  "normalized_allocation_fields_sha256": "83d37b932bdb20833d0377055fa931190086d828f915f17874be2c5c763ac7a6",
+  "all_allocation_fields_unchanged": true,
+  "seven_record_metadata_deltas": [
+    {
+      "identifier": "R-002D",
+      "changes": {
+        "body_sha256": [
+          "54060b5379de3fab3a119c5e1e0348689875cd28a3d293dba5596a7eb8aa1bc9",
+          "a622d27b22db904844912e9d3ec23d2be65f5df8a721cc14a62f4d0b60e54ab6"
+        ],
+        "state_at_receiving": [
+          "open",
+          "closed"
+        ]
+      }
+    },
+    {
+      "identifier": "R-003B",
+      "changes": {
+        "state_at_receiving": [
+          "open",
+          "closed"
+        ]
+      }
+    },
+    {
+      "identifier": "R-003C",
+      "changes": {
+        "state_at_receiving": [
+          "open",
+          "closed"
+        ]
+      }
+    },
+    {
+      "identifier": "R-003D",
+      "changes": {
+        "state_at_receiving": [
+          "open",
+          "closed"
+        ]
+      }
+    },
+    {
+      "identifier": "R-0046",
+      "changes": {
+        "body_sha256": [
+          "97d37aed84499b82b5ecd5ba64c909acd38a73332527107ed0c84e53855eeff2",
+          "8992dd2c49f28108cefc1a22896bc7c9823977ec1a3502280f0d4ccc5e328ac8"
+        ]
+      }
+    },
+    {
+      "identifier": "R-0047",
+      "changes": {
+        "body_sha256": [
+          "43ac2de592abee2cc5a7fa11f14fadd7cb69a4a5b2a67f1b2ae5ea324b6ee81e",
+          "92005669b0a3e4a2ff4fc72905e361d7c9fc62d7751d5290197d6fb7bf702707"
+        ]
+      }
+    },
+    {
+      "identifier": "R-0048",
+      "changes": {
+        "body_sha256": [
+          "383e005e74abcaf7a8b7e5fe181454b88c15df861d23e95678736b45c09a8d89",
+          "2c45508fa0bb26f30dea448b4627a3c3301867763c0ab1343e7dbad433e027bd"
+        ]
+      }
+    }
+  ],
+  "population_highwater_gaps_next_unchanged": true,
+  "owner_reserved_spr_issues_open": true,
+  "earlier_compatibility_source_unchanged": true,
+  "compatibility_checks_repeated": false,
+  "companion_only_change_since_compatibility_review": "current successful profile has -> current profile requires",
+  "post_deletion_report": {
+    "bytes": 17637,
+    "sha256": "50dae93db5e7a57c451776f2977ccb359b288c4f024382aff66adffb181f7782"
+  },
+  "bound_metadata_receipt": {
+    "path": "/tmp/spr-successor-20261205/post-deletion-20261205/review/proposed-refresh/bound/BOUND-METADATA-CHECKS.json",
+    "sha256": "15231dd4167218a3b0a968c4c9ddf9e6ddcf2ce7d6b7ef73344d894e24b2de77"
+  },
+  "staged_registry_equals_bound_postimage_file": true,
+  "historical_registry_sha256": "1d80933cbcaafef7564df70a337a2e6ed954af548f5822d47013b9533d4cf47a",
+  "fresh_network_observation_by_this_review": false,
+  "actual_portal_capture_qualification": "PENDING_RECEIVING",
+  "complete_canonical_qualification": "PENDING",
+  "substantive_applicability": {
+    "R0046": "PASS_RETAINED",
+    "R0047": "PASS_RETAINED",
+    "R0048": "PASS_RETAINED",
+    "whole_result": "PASS_RETAINED"
+  },
+  "owner_acceptance_integration_closure": "RESERVED_ALL_THREE"
+}

@@ -1,0 +1,139 @@
+{
+  "schema": "spr.current-tracker-metadata-bound-receiving.v1",
+  "scope": "Exact actual postimage receiving and documentary metadata conservation. This lane authored proposed wording; independent source review is a separate judgment.",
+  "source_preimage_commit": "f06af074163b33ac5364de6e07f87b6e91266240",
+  "source_preimage": {
+    "bytes": 31744,
+    "sha256": "1d80933cbcaafef7564df70a337a2e6ed954af548f5822d47013b9533d4cf47a"
+  },
+  "actual_summary_receiving_at": "2026-12-05T18:48:54Z",
+  "summary_postimages": [
+    {
+      "carrier": "issue",
+      "number": 337,
+      "comment_id": null,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/337",
+      "updated_at": "2026-12-05T18:48:25Z",
+      "bytes": 55534,
+      "sha256": "8992dd2c49f28108cefc1a22896bc7c9823977ec1a3502280f0d4ccc5e328ac8",
+      "complete_body_exact": true
+    },
+    {
+      "carrier": "issue",
+      "number": 338,
+      "comment_id": null,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/338",
+      "updated_at": "2026-12-05T18:48:26Z",
+      "bytes": 59939,
+      "sha256": "92005669b0a3e4a2ff4fc72905e361d7c9fc62d7751d5290197d6fb7bf702707",
+      "complete_body_exact": true
+    },
+    {
+      "carrier": "issue",
+      "number": 339,
+      "comment_id": null,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339",
+      "updated_at": "2026-12-05T18:48:28Z",
+      "bytes": 64283,
+      "sha256": "2c45508fa0bb26f30dea448b4627a3c3301867763c0ab1343e7dbad433e027bd",
+      "complete_body_exact": true
+    }
+  ],
+  "namespace_path": "skills/implementaudit/references/identity-namespaces.json",
+  "namespace_before": {
+    "bytes": 1358,
+    "sha256": "b278725f9c8525e1bd61b008c666eb1f922f2f6e7ff8255f34f1a65c60f756fb"
+  },
+  "namespace_after": {
+    "bytes": 1358,
+    "sha256": "b278725f9c8525e1bd61b008c666eb1f922f2f6e7ff8255f34f1a65c60f756fb"
+  },
+  "namespace_unchanged": true,
+  "all70_identifier_ordinal_carrier_url_title_tuples_exact": true,
+  "all_record_fields_except_receiving_state_and_body_hash_exact": true,
+  "population_highwater_gaps_next_exact": true,
+  "historical_receiving_fields_exact": true,
+  "current_completed_deletion_http410": true,
+  "actual_deletion_event_time_not_inferred": true,
+  "seven_record_metadata_changes": [
+    {
+      "identifier": "R-002D",
+      "issue": 336,
+      "fields": {
+        "state_at_receiving": {
+          "before": "open",
+          "after": "closed"
+        },
+        "body_sha256": {
+          "before": "54060b5379de3fab3a119c5e1e0348689875cd28a3d293dba5596a7eb8aa1bc9",
+          "after": "a622d27b22db904844912e9d3ec23d2be65f5df8a721cc14a62f4d0b60e54ab6"
+        }
+      }
+    },
+    {
+      "identifier": "R-003B",
+      "issue": 322,
+      "fields": {
+        "state_at_receiving": {
+          "before": "open",
+          "after": "closed"
+        }
+      }
+    },
+    {
+      "identifier": "R-003C",
+      "issue": 323,
+      "fields": {
+        "state_at_receiving": {
+          "before": "open",
+          "after": "closed"
+        }
+      }
+    },
+    {
+      "identifier": "R-003D",
+      "issue": 324,
+      "fields": {
+        "state_at_receiving": {
+          "before": "open",
+          "after": "closed"
+        }
+      }
+    },
+    {
+      "identifier": "R-0046",
+      "issue": 337,
+      "fields": {
+        "body_sha256": {
+          "before": "97d37aed84499b82b5ecd5ba64c909acd38a73332527107ed0c84e53855eeff2",
+          "after": "8992dd2c49f28108cefc1a22896bc7c9823977ec1a3502280f0d4ccc5e328ac8"
+        }
+      }
+    },
+    {
+      "identifier": "R-0047",
+      "issue": 338,
+      "fields": {
+        "body_sha256": {
+          "before": "43ac2de592abee2cc5a7fa11f14fadd7cb69a4a5b2a67f1b2ae5ea324b6ee81e",
+          "after": "92005669b0a3e4a2ff4fc72905e361d7c9fc62d7751d5290197d6fb7bf702707"
+        }
+      }
+    },
+    {
+      "identifier": "R-0048",
+      "issue": 339,
+      "fields": {
+        "body_sha256": {
+          "before": "383e005e74abcaf7a8b7e5fe181454b88c15df861d23e95678736b45c09a8d89",
+          "after": "2c45508fa0bb26f30dea448b4627a3c3301867763c0ab1343e7dbad433e027bd"
+        }
+      }
+    }
+  ],
+  "new_registry": {
+    "bytes": 36367,
+    "sha256": "40615fc46286381b6de2e413a18ebbdc5a50d2ccf1720a4f2df5d126d3acd89a"
+  },
+  "errors": []
+}

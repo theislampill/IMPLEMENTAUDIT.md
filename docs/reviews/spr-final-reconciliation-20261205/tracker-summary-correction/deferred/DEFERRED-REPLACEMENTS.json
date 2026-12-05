@@ -1,0 +1,131 @@
+{
+  "schema": "spr.deferred-current-presentation.v1",
+  "status": "PROPOSAL_ONLY; root binds actual publication/run/receiving values. No mutation performed.",
+  "repository": "theislampill/IMPLEMENTAUDIT.md",
+  "required_bindings": {
+    "SUCCESSOR_SHA": "Actual published candidate commit; verify PR340 head matches.",
+    "SUCCESSOR_TREE": "Actual complete published tree, independently received.",
+    "SUCCESSOR_PARENT_SHA": "Actual published parent; preserve failed f06 occurrence.",
+    "SUCCESSOR_CANONICAL_RUN_ID": "Actual existing successor workflow run ID; no invented ID.",
+    "SUCCESSOR_CANONICAL_ATTEMPT": "Actual run attempt.",
+    "SUCCESSOR_CANONICAL_OBSERVED_STATUS": "Actual observed status/conclusion, e.g. in_progress or completed/success; no projected result.",
+    "SUCCESSOR_CANONICAL_OBSERVED_AT_UTC": "Actual receiving time for that observation.",
+    "CANONICAL_RECEIVING_DISPOSITION": "Exact current A6-P/terminal receiving disposition and limits. Keep pending when no terminal receiving exists; a workflow status alone is not accepting authority.",
+    "PORTAL_FOCUSED_RECEIVING_TEXT": "Actual bounded source/portal-only qualification result and material limits; obtain from its received evidence, not an expectation.",
+    "SUCCESSOR_SOURCE_AND_FOCUSED_REVIEW_URL": "Actual accessible complete independent source/focused receipt."
+  },
+  "sequence": [
+    "Verify actual candidate/tree/parent, unchanged main/base and actual canonical occurrence; bind only observed evidence values.",
+    "Freshly verify PR333 complete body preimage, open/unmerged state and exact99658 head. In one update_pull_request call set body and state=closed; do not change head/base/title or delete the branch.",
+    "Read back PR333 full body and actual closed/unmerged/frozen-head result. Preserve actual closed_at; do not invent it.",
+    "Freshly guard PR340 body preimage and actual new head/base; update only body and verify full readback/open/draft/unmerged state.",
+    "Freshly guard and update339/comment7442275159 only after those actual results; read back full comment. All3 proper issue bodies stay unchanged and OPEN.",
+    "Receive the three current presentation changes and retirement separately; do not repeat the complete census or touch the registry's three issue-body hashes."
+  ],
+  "records": [
+    {
+      "carrier": "pull_request",
+      "number": 333,
+      "expected_preimage": {
+        "bytes": 17354,
+        "sha256": "b3898cc286d3e39960ed97678087a681acf67d9748caf3ee7ee346de01858dc3"
+      },
+      "required_state_before": "open",
+      "required_head_before": "99658af477e2e17206f9fa044edaa20f4aa21a3b",
+      "required_base_before": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+      "required_merged_before": false,
+      "mutation_fields": {
+        "state": "closed",
+        "body_template_file": "pull_request-333.body.md.template"
+      },
+      "required_after": {
+        "state": "closed",
+        "merged": false,
+        "head_sha": "99658af477e2e17206f9fa044edaa20f4aa21a3b"
+      },
+      "template_identity": {
+        "bytes": 18736,
+        "sha256": "9bdd58ff759231fd646c8e904c3a98296a4c3791cc3a11a1af998e110deb5ac7"
+      },
+      "required_bindings": [
+        "CANONICAL_RECEIVING_DISPOSITION",
+        "SUCCESSOR_CANONICAL_ATTEMPT",
+        "SUCCESSOR_CANONICAL_OBSERVED_AT_UTC",
+        "SUCCESSOR_CANONICAL_OBSERVED_STATUS",
+        "SUCCESSOR_CANONICAL_RUN_ID",
+        "SUCCESSOR_SHA",
+        "SUCCESSOR_TREE"
+      ],
+      "postimage_maximum_rule": "After actual binding, require less than65536UTF8bytes and no unresolved tokens; read back complete body exactly."
+    },
+    {
+      "carrier": "pull_request",
+      "number": 340,
+      "expected_preimage": {
+        "bytes": 7533,
+        "sha256": "cc8ba4c64898acfb260202705872489d472aed8903e1a97bbeb7bebc13971403"
+      },
+      "required_state_before": "open",
+      "required_head_before": "{{SUCCESSOR_SHA}}",
+      "required_base_before": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+      "required_merged_before": false,
+      "mutation_fields": {
+        "body_template_file": "pull_request-340.body.md.template"
+      },
+      "required_after": {
+        "state": "open",
+        "draft": true,
+        "merged": false,
+        "head_sha": "{{SUCCESSOR_SHA}}"
+      },
+      "template_identity": {
+        "bytes": 9235,
+        "sha256": "d0b350e32a9467259ccc415be4fcffc60fbdd48b819dec4a55618d73ff80bd54"
+      },
+      "required_bindings": [
+        "CANONICAL_RECEIVING_DISPOSITION",
+        "PORTAL_FOCUSED_RECEIVING_TEXT",
+        "SUCCESSOR_CANONICAL_ATTEMPT",
+        "SUCCESSOR_CANONICAL_OBSERVED_AT_UTC",
+        "SUCCESSOR_CANONICAL_OBSERVED_STATUS",
+        "SUCCESSOR_CANONICAL_RUN_ID",
+        "SUCCESSOR_PARENT_SHA",
+        "SUCCESSOR_SHA",
+        "SUCCESSOR_SOURCE_AND_FOCUSED_REVIEW_URL",
+        "SUCCESSOR_TREE"
+      ],
+      "postimage_maximum_rule": "After actual binding, require less than65536UTF8bytes and no unresolved tokens; read back complete body exactly."
+    },
+    {
+      "carrier": "issue_comment",
+      "number": 339,
+      "comment_id": 7442275159,
+      "expected_preimage": {
+        "bytes": 8118,
+        "sha256": "4bb9872922e6e470902ce5174df083bc8ae4c91ffc8433c665c7cc7019e360ac"
+      },
+      "mutation_fields": {
+        "body_template_file": "issue_comment-339-7442275159.body.md.template"
+      },
+      "required_before": "Both PR body updates and PR333 closed/unmerged readback completed; all three SPR issues remain open",
+      "template_identity": {
+        "bytes": 8417,
+        "sha256": "40b67fc5f18af84b7a26aa85bc848180be6bcef1c000b1c7a4719498cf1881c3"
+      },
+      "required_bindings": [
+        "CANONICAL_RECEIVING_DISPOSITION",
+        "PORTAL_FOCUSED_RECEIVING_TEXT",
+        "SUCCESSOR_CANONICAL_ATTEMPT",
+        "SUCCESSOR_CANONICAL_OBSERVED_AT_UTC",
+        "SUCCESSOR_CANONICAL_OBSERVED_STATUS",
+        "SUCCESSOR_CANONICAL_RUN_ID",
+        "SUCCESSOR_PARENT_SHA",
+        "SUCCESSOR_SHA",
+        "SUCCESSOR_SOURCE_AND_FOCUSED_REVIEW_URL",
+        "SUCCESSOR_TREE"
+      ],
+      "postimage_maximum_rule": "After actual binding, require less than65536UTF8bytes and no unresolved tokens; read back complete body exactly."
+    }
+  ],
+  "scope_boundary": "The three proper issue current bodies and final documentary registry are already independently received. These deferred PR/comment updates do not feed back into their body hashes. All SPR accepting decisions/integration/proper-issue closures remain owner-reserved."
+}

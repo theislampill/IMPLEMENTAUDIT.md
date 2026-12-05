@@ -1,0 +1,117 @@
+{
+  "source": "f06af074163b33ac5364de6e07f87b6e91266240",
+  "source_file": "docs/maintenance/rlgwo-registry/CURRENT.json",
+  "source_preimage": {
+    "bytes": 31744,
+    "sha256": "1d80933cbcaafef7564df70a337a2e6ed954af548f5822d47013b9533d4cf47a"
+  },
+  "proposed_template": {
+    "bytes": 35707,
+    "sha256": "64c5b065047a70d599d4d6be3e7024f8d7c8bb4f2fb0f684647c328449a9de2b"
+  },
+  "schema_unchanged": true,
+  "all70_mapping_and_title_tuples_unchanged": true,
+  "all_record_fields_except_observed_state_and_body_hash_unchanged": true,
+  "allocation_count_highwater_gaps_next_unchanged": true,
+  "original_source_census_preserved_exact": true,
+  "original_source_blob_preserved_by_exact_f06_reference": true,
+  "historical_pending_entry_preserved_exact": true,
+  "current_pending_deletions_empty": true,
+  "state_metadata_changes_from_census": [
+    {
+      "identifier": "R-002D",
+      "issue": 336,
+      "metadata_changes": {
+        "state_at_receiving": {
+          "before": "open",
+          "after": "closed"
+        },
+        "body_sha256": {
+          "before": "54060b5379de3fab3a119c5e1e0348689875cd28a3d293dba5596a7eb8aa1bc9",
+          "after": "a622d27b22db904844912e9d3ec23d2be65f5df8a721cc14a62f4d0b60e54ab6"
+        }
+      }
+    },
+    {
+      "identifier": "R-003B",
+      "issue": 322,
+      "metadata_changes": {
+        "state_at_receiving": {
+          "before": "open",
+          "after": "closed"
+        }
+      }
+    },
+    {
+      "identifier": "R-003C",
+      "issue": 323,
+      "metadata_changes": {
+        "state_at_receiving": {
+          "before": "open",
+          "after": "closed"
+        }
+      }
+    },
+    {
+      "identifier": "R-003D",
+      "issue": 324,
+      "metadata_changes": {
+        "state_at_receiving": {
+          "before": "open",
+          "after": "closed"
+        }
+      }
+    },
+    {
+      "identifier": "R-0046",
+      "issue": 337,
+      "metadata_changes": {
+        "body_sha256": {
+          "before": "97d37aed84499b82b5ecd5ba64c909acd38a73332527107ed0c84e53855eeff2",
+          "after": "{{ISSUE_337_BODY_SHA256}}"
+        }
+      }
+    },
+    {
+      "identifier": "R-0047",
+      "issue": 338,
+      "metadata_changes": {
+        "body_sha256": {
+          "before": "43ac2de592abee2cc5a7fa11f14fadd7cb69a4a5b2a67f1b2ae5ea324b6ee81e",
+          "after": "{{ISSUE_338_BODY_SHA256}}"
+        }
+      }
+    },
+    {
+      "identifier": "R-0048",
+      "issue": 339,
+      "metadata_changes": {
+        "body_sha256": {
+          "before": "383e005e74abcaf7a8b7e5fe181454b88c15df861d23e95678736b45c09a8d89",
+          "after": "{{ISSUE_339_BODY_SHA256}}"
+        }
+      }
+    }
+  ],
+  "top_level_keys_changed": [
+    "observed_at",
+    "source_census",
+    "records",
+    "publication_status",
+    "title_receiving",
+    "subsequent_verified_physical_filings",
+    "pending_owner_deletions",
+    "completed_owner_deletions",
+    "current_summary_receiving",
+    "historical_receivings"
+  ],
+  "mutable_summary_carriers": 6,
+  "all_exact_replacement_occurrences_verified": true,
+  "all3_full_governing_bodies_preserved": true,
+  "all6_proposed_bodies_fit_65536_bytes_even_with_256_byte_report_URL": true,
+  "final_report_unchanged": {
+    "bytes": 17637,
+    "sha256": "50dae93db5e7a57c451776f2977ccb359b288c4f024382aff66adffb181f7782"
+  },
+  "not_claimed": "These are proposed bytes with explicit unresolved evidence bindings, not actual GitHub postimages or a new independent nonauthor review of wording authored in this proposal."
+}

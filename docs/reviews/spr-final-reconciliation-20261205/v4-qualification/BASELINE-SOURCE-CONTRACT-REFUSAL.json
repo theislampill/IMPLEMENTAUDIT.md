@@ -1,0 +1,118 @@
+{
+  "received_at": "2026-12-05T18:32:57.089565+00:00",
+  "subject_commit": "f06af074163b33ac5364de6e07f87b6e91266240",
+  "helper_sha256": "efe7e5372656743b79f7e260b2ed3a8bfe3c4265bdc131e1fb50c97f863dcb65",
+  "observed_sources": {
+    "exit_code": 2,
+    "error": "unsupported portal source contract: tests/docs-portal.test.sh"
+  },
+  "contracts": {
+    "DOCS_PORTAL_TEST_V1": {
+      "scripts/build-docs-portal.py": "e7d38cd1a44b7a435e67de6e5bfae2f96c1be5968b7237e2deaf8681935cfd9a",
+      "scripts/check-docs-portal.py": "83fc7248cba28f6c2e0db63da6ea453c8ada628e3ab371b78d9be1b209aeaf84",
+      "tests/docs-portal.test.sh": "e4e2bdcf01a0e9a64bd18e4abcdbd0d6b48806f014c6750824a437fa371908d7",
+      "scripts/verify-docs-portal.sh": "8dee1bbb3aeab177c261fa6fcfe1f79b6a2d9b277068a11eddf9b144540b3ecb"
+    },
+    "DOCS_PORTAL_TEST_V2": {
+      "scripts/build-docs-portal.py": "e7d38cd1a44b7a435e67de6e5bfae2f96c1be5968b7237e2deaf8681935cfd9a",
+      "scripts/check-docs-portal.py": "83fc7248cba28f6c2e0db63da6ea453c8ada628e3ab371b78d9be1b209aeaf84",
+      "tests/docs-portal.test.sh": "b38b4de3ef03352f75c7c2094637471bf2bd05e45ca3f69a0c709dde6f5b91b3",
+      "scripts/verify-docs-portal.sh": "8dee1bbb3aeab177c261fa6fcfe1f79b6a2d9b277068a11eddf9b144540b3ecb",
+      "scripts/check-evolved-programme-docs.py": "f3165fd939d63f78eb53de3fc53cf9bed461a4f3055d3e01262da4506c81ec33",
+      "scripts/check-public-claim-boundaries.sh": "88dc668e9f645647bead9d85061b9a915a09be49f9f0eb0c758c8b39a191e4f2"
+    },
+    "DOCS_PORTAL_TEST_V3": {
+      "scripts/build-docs-portal.py": "e7d38cd1a44b7a435e67de6e5bfae2f96c1be5968b7237e2deaf8681935cfd9a",
+      "scripts/check-docs-portal.py": "77003039623b1d1bea12eb85206f17ebbd115e36dd5323f3eac73bf1dc016c50",
+      "tests/docs-portal.test.sh": "b38b4de3ef03352f75c7c2094637471bf2bd05e45ca3f69a0c709dde6f5b91b3",
+      "scripts/verify-docs-portal.sh": "8dee1bbb3aeab177c261fa6fcfe1f79b6a2d9b277068a11eddf9b144540b3ecb",
+      "scripts/check-evolved-programme-docs.py": "f3165fd939d63f78eb53de3fc53cf9bed461a4f3055d3e01262da4506c81ec33",
+      "scripts/check-public-claim-boundaries.sh": "88dc668e9f645647bead9d85061b9a915a09be49f9f0eb0c758c8b39a191e4f2"
+    }
+  },
+  "profiles": {
+    "initial": "DOCS_PORTAL_TEST_V1",
+    "composed": "DOCS_PORTAL_TEST_V2",
+    "current": "DOCS_PORTAL_TEST_V3"
+  },
+  "pins_by_commit": {
+    "99658af477e2e17206f9fa044edaa20f4aa21a3b": {
+      "scripts/build-docs-portal.py": {
+        "bytes": 32530,
+        "sha256": "e7d38cd1a44b7a435e67de6e5bfae2f96c1be5968b7237e2deaf8681935cfd9a"
+      },
+      "scripts/check-docs-portal.py": {
+        "bytes": 77451,
+        "sha256": "77003039623b1d1bea12eb85206f17ebbd115e36dd5323f3eac73bf1dc016c50"
+      },
+      "tests/docs-portal.test.sh": {
+        "bytes": 59636,
+        "sha256": "b38b4de3ef03352f75c7c2094637471bf2bd05e45ca3f69a0c709dde6f5b91b3"
+      },
+      "scripts/verify-docs-portal.sh": {
+        "bytes": 646,
+        "sha256": "8dee1bbb3aeab177c261fa6fcfe1f79b6a2d9b277068a11eddf9b144540b3ecb"
+      },
+      "scripts/check-evolved-programme-docs.py": {
+        "bytes": 19103,
+        "sha256": "f3165fd939d63f78eb53de3fc53cf9bed461a4f3055d3e01262da4506c81ec33"
+      },
+      "scripts/check-public-claim-boundaries.sh": {
+        "bytes": 17129,
+        "sha256": "88dc668e9f645647bead9d85061b9a915a09be49f9f0eb0c758c8b39a191e4f2"
+      }
+    },
+    "2cba21af9ea660143a6ffa2404bef046ad19eb5a": {
+      "scripts/build-docs-portal.py": {
+        "bytes": 32530,
+        "sha256": "e7d38cd1a44b7a435e67de6e5bfae2f96c1be5968b7237e2deaf8681935cfd9a"
+      },
+      "scripts/check-docs-portal.py": {
+        "bytes": 77451,
+        "sha256": "77003039623b1d1bea12eb85206f17ebbd115e36dd5323f3eac73bf1dc016c50"
+      },
+      "tests/docs-portal.test.sh": {
+        "bytes": 59636,
+        "sha256": "b38b4de3ef03352f75c7c2094637471bf2bd05e45ca3f69a0c709dde6f5b91b3"
+      },
+      "scripts/verify-docs-portal.sh": {
+        "bytes": 646,
+        "sha256": "8dee1bbb3aeab177c261fa6fcfe1f79b6a2d9b277068a11eddf9b144540b3ecb"
+      },
+      "scripts/check-evolved-programme-docs.py": {
+        "bytes": 19103,
+        "sha256": "f3165fd939d63f78eb53de3fc53cf9bed461a4f3055d3e01262da4506c81ec33"
+      },
+      "scripts/check-public-claim-boundaries.sh": {
+        "bytes": 17129,
+        "sha256": "88dc668e9f645647bead9d85061b9a915a09be49f9f0eb0c758c8b39a191e4f2"
+      }
+    },
+    "f06af074163b33ac5364de6e07f87b6e91266240": {
+      "scripts/build-docs-portal.py": {
+        "bytes": 32530,
+        "sha256": "e7d38cd1a44b7a435e67de6e5bfae2f96c1be5968b7237e2deaf8681935cfd9a"
+      },
+      "scripts/check-docs-portal.py": {
+        "bytes": 77451,
+        "sha256": "77003039623b1d1bea12eb85206f17ebbd115e36dd5323f3eac73bf1dc016c50"
+      },
+      "tests/docs-portal.test.sh": {
+        "bytes": 61153,
+        "sha256": "93593ea76f6a9519eeb91c4e6895f89dd4fa72f63b2fcaa7e4ca1f1748eaa2fe"
+      },
+      "scripts/verify-docs-portal.sh": {
+        "bytes": 646,
+        "sha256": "8dee1bbb3aeab177c261fa6fcfe1f79b6a2d9b277068a11eddf9b144540b3ecb"
+      },
+      "scripts/check-evolved-programme-docs.py": {
+        "bytes": 19103,
+        "sha256": "f3165fd939d63f78eb53de3fc53cf9bed461a4f3055d3e01262da4506c81ec33"
+      },
+      "scripts/check-public-claim-boundaries.sh": {
+        "bytes": 17880,
+        "sha256": "6c3e4b4f01f7b902d70e1a17a2720aaee6c43933103f5d2b3eac9a3576cf25a5"
+      }
+    }
+  }
+}

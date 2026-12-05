@@ -1,0 +1,83 @@
+{
+  "schema": "spr-independent-v4-initial-source-review.v1",
+  "reviewer": "registry_qualification",
+  "received_at": "2026-12-05T18:40:49.198028+00:00",
+  "base_commit": "f06af074163b33ac5364de6e07f87b6e91266240",
+  "scope": "Initial operative three-file patch; any forthcoming generated registry metadata refresh or final source tree requires separate receiving. No focused execution or canonical qualification claimed.",
+  "verdict": "PASS at this bounded source scope",
+  "authority": "NONE; no accepting or integration authority",
+  "checks": {
+    "all_legacy_contracts_unchanged": true,
+    "only_new_contract_is_V4": true,
+    "V4_exact_two_override_successor": true,
+    "all_functions_and_classes_unchanged": true,
+    "limit_expressions_unchanged": true,
+    "old_packed_profiles_retained": true,
+    "all_actual_source_pins_match_V4": true
+  },
+  "legacy_contract_equality": {
+    "DOCS_PORTAL_TEST_V1": true,
+    "DOCS_PORTAL_TEST_V2": true,
+    "DOCS_PORTAL_TEST_V3": true
+  },
+  "actual_v4_source_hashes": [
+    {
+      "path": "scripts/build-docs-portal.py",
+      "expected": "e7d38cd1a44b7a435e67de6e5bfae2f96c1be5968b7237e2deaf8681935cfd9a",
+      "actual": "e7d38cd1a44b7a435e67de6e5bfae2f96c1be5968b7237e2deaf8681935cfd9a"
+    },
+    {
+      "path": "scripts/check-docs-portal.py",
+      "expected": "77003039623b1d1bea12eb85206f17ebbd115e36dd5323f3eac73bf1dc016c50",
+      "actual": "77003039623b1d1bea12eb85206f17ebbd115e36dd5323f3eac73bf1dc016c50"
+    },
+    {
+      "path": "tests/docs-portal.test.sh",
+      "expected": "93593ea76f6a9519eeb91c4e6895f89dd4fa72f63b2fcaa7e4ca1f1748eaa2fe",
+      "actual": "93593ea76f6a9519eeb91c4e6895f89dd4fa72f63b2fcaa7e4ca1f1748eaa2fe"
+    },
+    {
+      "path": "scripts/verify-docs-portal.sh",
+      "expected": "8dee1bbb3aeab177c261fa6fcfe1f79b6a2d9b277068a11eddf9b144540b3ecb",
+      "actual": "8dee1bbb3aeab177c261fa6fcfe1f79b6a2d9b277068a11eddf9b144540b3ecb"
+    },
+    {
+      "path": "scripts/check-evolved-programme-docs.py",
+      "expected": "f3165fd939d63f78eb53de3fc53cf9bed461a4f3055d3e01262da4506c81ec33",
+      "actual": "f3165fd939d63f78eb53de3fc53cf9bed461a4f3055d3e01262da4506c81ec33"
+    },
+    {
+      "path": "scripts/check-public-claim-boundaries.sh",
+      "expected": "6c3e4b4f01f7b902d70e1a17a2720aaee6c43933103f5d2b3eac9a3576cf25a5",
+      "actual": "6c3e4b4f01f7b902d70e1a17a2720aaee6c43933103f5d2b3eac9a3576cf25a5"
+    }
+  ],
+  "files": [
+    {
+      "path": "scripts/portal-event-capture.py",
+      "bytes": 60314,
+      "sha256": "12dd448bd2dff0d6226ae229e416b2dcad48f4af60da7ef0bfcc8123d11496c7"
+    },
+    {
+      "path": "tests/work-graph-verifier-cases.py",
+      "bytes": 173945,
+      "sha256": "ac29d2a2d177a1e42b3754b5a43da27083a23a154643d6b992df16c3d5589cd9"
+    },
+    {
+      "path": "docs/maintenance/R0035-PORTABLE-VERIFIER.md",
+      "bytes": 51352,
+      "sha256": "13e18963f5d53395f9d7ca255f561e0969f025f45d12dd19c175d365d3bc2fb5"
+    }
+  ],
+  "all_helper_function_class_count": 44,
+  "exact_diff": {
+    "path": "v4-initial-reviewed.diff",
+    "bytes": 6165,
+    "sha256": "7f51316177139af5f7f30cd32b232c619ffc21cc59219681285641594951f712"
+  },
+  "test_changes": "Fresh profile expectation V3 -> V4; missing verify-docs-portal.sh unreviewed-successor refusal added, covering all six pinned sources. No gate removed.",
+  "documentation": "Current V4 six-source dependency and V1 versus packed-profile source-byte limits clarified. Current-profile success wording should describe the requirement until actual route completes.",
+  "compatibility_analysis": "Current receiving uses original producer requests with new receiver. All old maps and limits are preserved; V4 is additive. Existing exact hashes, loaded helper/currentness/actual execution/retained record logic are unchanged.",
+  "other_reviewer_scope": "Whole reviewer handles old/new/mixed source-pair and retained-request controls; root executes existing portal-only actual route once after bounded receiving.",
+  "reviewer_actions": "Immutable base reads, current source reads, restricted literal AST interpretation and structural comparisons; no imported code execution, tests, source changes or external mutations."
+}

@@ -1,0 +1,326 @@
+diff --git a/docs/maintenance/R0035-PORTABLE-VERIFIER.md b/docs/maintenance/R0035-PORTABLE-VERIFIER.md
+index c6b0b457..cc1344c5 100644
+--- a/docs/maintenance/R0035-PORTABLE-VERIFIER.md
++++ b/docs/maintenance/R0035-PORTABLE-VERIFIER.md
+@@ -566,14 +566,20 @@ registered as another verifier family, or used by the compiler or runner.
+ 
+ ### Exact supported invocation population
+ 
+-The supported profile is `DOCS_PORTAL_TEST_V1`, bound to the exact inspected
+-builder, checker, docs test and nested verifier source hashes in `SOURCE_PINS`.
++The current profile is `DOCS_PORTAL_TEST_V4`, bound to the exact inspected
++builder, checker, docs test, nested verifier, evolved-programme checker and
++public-claim checker source hashes in `SOURCE_CONTRACTS`. V4 admits the reviewed
++claim-language controls without changing the portal invocation population.
++The V1–V3 source contracts and their limits remain available with their original
++bindings so retained requests continue to receive the same checks.
+ It requires the existing zero-argument mapped node
+ `COMMAND:tests/docs-portal.test.sh:0`. Changed executable/test source refuses
+-until that finite contract is reviewed and updated. Source data still follows
++until a reviewed successor contract binds the exact changed bytes. Changes to
++the test or a checker it invokes must reconcile this contract and its focused
++portal capture before canonical qualification. Source data still follows
+ the real builder and checker; their verdicts are not replaced.
+ 
+-The current successful profile has **49 actual invocations: 17 builds and 32
++The current profile requires **49 actual invocations: 17 builds and 32
+ checker calls**. Eight builds and seven checkers exit zero. Nine builds and 25
+ checkers intentionally exit one. Each slot independently declares its operation,
+ expected exit, canonical/fixture/nested source context and original output class.
+@@ -649,9 +655,11 @@ place without issuing a successful handoff.
+ 
+ The profile requires Linux process observations, POSIX fork and no-follow
+ directory descriptors. Artifact snapshots are limited to 4,096 entries, depth
+-32, 16 MiB per file and 64 MiB per tree. Raw streams are limited to 8 MiB each;
+-declared portal source observations also have a 64 MiB aggregate byte bound;
+-the executable observation is limited to 128 MiB. A child has a 120-second wall
++32, 16 MiB per file and 64 MiB per tree. Raw streams are limited to 8 MiB each.
++Declared portal source observations have a 64 MiB aggregate byte bound for V1
++and the existing 128 MiB aggregate byte bound for packed profiles V2–V4;
++artifact tree bounds remain 64 MiB. The executable observation is limited to
++128 MiB. A child has a 120-second wall
+ limit. The session has a 512 MiB retained-artifact/stream bound and at most 64
+ event slots; the required current profile is the smaller exact 49-slot set.
+ Concurrent writers to one capture refuse. Exclusive creation prevents silent
+diff --git a/docs/maintenance/rlgwo-registry/CURRENT.json b/docs/maintenance/rlgwo-registry/CURRENT.json
+index 339dc3b7..3691b777 100644
+--- a/docs/maintenance/rlgwo-registry/CURRENT.json
++++ b/docs/maintenance/rlgwo-registry/CURRENT.json
+@@ -1,17 +1,22 @@
+ {
+   "schema": "implementaudit.rlgwo-tracker-register.v1",
+-  "observed_at": "2026-12-05T14:44:11Z",
++  "observed_at": "2026-12-05T18:48:54Z",
+   "source_census": {
+-    "complete_records": 334,
+-    "issues": 169,
+-    "pull_requests": 165,
++    "complete_records": 338,
++    "issues": 172,
++    "pull_requests": 166,
+     "pages": [
+       100,
+       100,
+       100,
+-      34
++      38
+     ],
+-    "scope": "Original complete334record snapshot; subsequent verified physical filings are accounted separately below."
++    "observed_from": "2026-12-05T18:32:13Z",
++    "observed_through": "2026-12-05T18:32:15Z",
++    "scope": "Complete post-deletion raw REST collection; every issue/PR body and each page receiving window retained. Polluted issue308 is absent. All70 standalone normalized issues match the retained allocation mapping; PR335's R-0034 title is a PR reference, not an extra work-order allocation.",
++    "post_deletion_report_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/8bdee48b8d722c76012e871d21164f6283ec89e1/docs/reviews/spr-final-reconciliation-20261205/post-deletion/POST-DELETION-REVIEW.md",
++    "report_bytes": 17637,
++    "report_sha256": "50dae93db5e7a57c451776f2977ccb359b288c4f024382aff66adffb181f7782"
+   },
+   "canonical_namespace_owner": "skills/implementaudit/references/identity-namespaces.json",
+   "current_issue_count": 70,
+@@ -430,8 +435,8 @@
+       "issue": 336,
+       "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/336",
+       "title": "R-002D — [SSD-L1] Evolved Systems Engineering — Current system coherence, canonical package architecture and bounded continuation",
+-      "state_at_receiving": "open",
+-      "body_sha256": "54060b5379de3fab3a119c5e1e0348689875cd28a3d293dba5596a7eb8aa1bc9",
++      "state_at_receiving": "closed",
++      "body_sha256": "a622d27b22db904844912e9d3ec23d2be65f5df8a721cc14a62f4d0b60e54ab6",
+       "previous_physical_issue": 308,
+       "allocation_effect": "Existing identity retained; physical carrier corrected"
+     },
+@@ -558,7 +563,7 @@
+       "issue": 322,
+       "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/322",
+       "title": "R-003B — [SSS-L3] Evolved Software Product Line Engineering — Qualify configuration consumers and preserve product-family obligations",
+-      "state_at_receiving": "open",
++      "state_at_receiving": "closed",
+       "body_sha256": "62d85b877a433534841c6dc622b1c4e79cd030255749b0a63a272537a4b8160b"
+     },
+     {
+@@ -567,7 +572,7 @@
+       "issue": 323,
+       "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/323",
+       "title": "R-003C — [SSS-L1] Evolved Software Architecture — Qualify the architecture claim at the actual receiving interface",
+-      "state_at_receiving": "open",
++      "state_at_receiving": "closed",
+       "body_sha256": "61ad52ff339ee3d964ddf4cb0c606b6471c21086d9607c191d90e800d55c85fc"
+     },
+     {
+@@ -576,7 +581,7 @@
+       "issue": 324,
+       "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/324",
+       "title": "R-003D — [SSS-L2] Evolved Software Maintenance and Evolution — Qualify maintenance decisions and preserve the complete SSS continuation undertaking",
+-      "state_at_receiving": "open",
++      "state_at_receiving": "closed",
+       "body_sha256": "9b51da338887a57fabdaa05ba133e32b6aa8efe3bfd7deab761b7cb78aff3a57"
+     },
+     {
+@@ -641,7 +646,7 @@
+       "title": "R-0046 — [SPR-L1] Evolved System Identification — Identify the needed query and preserve observation and composition limits",
+       "state_at_receiving": "open",
+       "created_at": "2026-12-05T16:19:58Z",
+-      "body_sha256": "97d37aed84499b82b5ecd5ba64c909acd38a73332527107ed0c84e53855eeff2"
++      "body_sha256": "8992dd2c49f28108cefc1a22896bc7c9823977ec1a3502280f0d4ccc5e328ac8"
+     },
+     {
+       "identifier": "R-0047",
+@@ -651,7 +656,7 @@
+       "title": "R-0047 — [SPR-L2] Evolved Programming Language Theory — Preserve query-specific semantics and qualified native composition",
+       "state_at_receiving": "open",
+       "created_at": "2026-12-05T16:22:58Z",
+-      "body_sha256": "43ac2de592abee2cc5a7fa11f14fadd7cb69a4a5b2a67f1b2ae5ea324b6ee81e"
++      "body_sha256": "92005669b0a3e4a2ff4fc72905e361d7c9fc62d7751d5290197d6fb7bf702707"
+     },
+     {
+       "identifier": "R-0048",
+@@ -661,45 +666,100 @@
+       "title": "R-0048 — [SPR-L3] Evolved Requirements Engineering — Preserve domain meaning, realizable responsibility and separate acceptance",
+       "state_at_receiving": "open",
+       "created_at": "2026-12-05T16:25:05Z",
+-      "body_sha256": "383e005e74abcaf7a8b7e5fe181454b88c15df861d23e95678736b45c09a8d89"
++      "body_sha256": "2c45508fa0bb26f30dea448b4627a3c3301867763c0ab1343e7dbad433e027bd"
+     }
+   ],
+   "title_convention": "R-XXXX — [TRIFECTA-LN] Evolved Discipline — Technical objective",
+-  "publication_status": "All three complete OPEN SPR filings received: R0046/#337, R0047/#338, R0048/#339. 70 allocated identities, high-water 72, preserved unallocated gaps R003E/R0042. Separate correction source not yet merged or installed; owner deletion and final verification remain. The owner reserves all three SPR accepting decisions, integration authorization and closures.",
+-  "title_receiving": "Corrected current titles received after owner title directive on5December2026; individual tracker updated_at values are preserved separately. No finer receive timestamp was captured.",
+-  "subsequent_verified_physical_filings": [
+-    {
+-      "issue": 336,
+-      "identifier": "R-002D",
+-      "effect": "Clean replacement of the existing SSD-L1 identity, not a new allocation",
+-      "created_at": "2026-12-05T15:50:10Z"
+-    },
+-    {
+-      "issue": 337,
+-      "identifier": "R-0046",
+-      "created_at": "2026-12-05T16:19:58Z",
+-      "effect": "New separately accountable SPR-L1 allocation"
+-    },
+-    {
+-      "issue": 338,
+-      "identifier": "R-0047",
+-      "created_at": "2026-12-05T16:22:58Z",
+-      "effect": "New separately accountable SPR-L2 allocation"
+-    },
+-    {
+-      "issue": 339,
+-      "identifier": "R-0048",
+-      "created_at": "2026-12-05T16:25:05Z",
+-      "effect": "New separately accountable SPR-L3 allocation; shared synthesis custody included, no fourth order"
+-    }
+-  ],
+-  "pending_owner_deletions": [
++  "publication_status": "All three complete OPEN SPR filings received: R0046/#337, R0047/#338, R0048/#339. 70 allocated identities, high-water72, preserved unallocated gapsR003E/R0042; next unreserved candidateR0049. The owner manually deleted polluted issue308; independent HTTP410 receiving and the complete post-deletion census confirm absence, sole physical normalized R002D/#336 CLOSED/completed, intact proper filings/custody and surviving current references. Separate correction source is not merged or installed. All three SPR accepting decisions, integration authorization and closures remain owner-reserved.",
++  "title_receiving": "All70 current standalone normalized issue titles and their identifier/ordinal/carrier mappings were verified against the complete post-deletion census received2026-12-05T18:32:13Z through18:32:15Z. Later current-summary receiving is separately bound below.",
++  "subsequent_verified_physical_filings": [],
++  "pending_owner_deletions": [],
++  "completed_owner_deletions": [
+     {
+       "issue": 308,
+       "replaced_by": 336,
+       "identifier": "R-002D",
+-      "state": "Owner manual deletion not yet safe or performed; full relocation/reference verification pending",
+-      "sole_current_maintained_identity_carrier": 336
++      "actor": "Commissioning owner; manual deletion reported",
++      "state": "Deleted; independently observed",
++      "independently_observed_at": "2026-12-05T18:31:47Z",
++      "http_status": 410,
++      "response_message": "This issue was deleted",
++      "deletion_event_timestamp": null,
++      "timestamp_scope": "The actual deletion-event timestamp was not supplied; this is the independent observation time.",
++      "census_absence_received_by": "2026-12-05T18:32:15Z",
++      "sole_current_maintained_identity_carrier": 336,
++      "post_deletion_report_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/8bdee48b8d722c76012e871d21164f6283ec89e1/docs/reviews/spr-final-reconciliation-20261205/post-deletion/POST-DELETION-REVIEW.md",
++      "post_deletion_report_sha256": "50dae93db5e7a57c451776f2977ccb359b288c4f024382aff66adffb181f7782"
++    }
++  ],
++  "current_summary_receiving": {
++    "received_at": "2026-12-05T18:48:54Z",
++    "scope": "Only current lifecycle summaries were refreshed after the complete census. Original governing bodies and binding history remain unchanged. The body_sha256 values for issues337/338/339 bind their actual postimages after exact readback; other record metadata is from the retained complete census.",
++    "post_deletion_report_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/8bdee48b8d722c76012e871d21164f6283ec89e1/docs/reviews/spr-final-reconciliation-20261205/post-deletion/POST-DELETION-REVIEW.md",
++    "issue_body_sha256": {
++      "337": "8992dd2c49f28108cefc1a22896bc7c9823977ec1a3502280f0d4ccc5e328ac8",
++      "338": "92005669b0a3e4a2ff4fc72905e361d7c9fc62d7751d5290197d6fb7bf702707",
++      "339": "2c45508fa0bb26f30dea448b4627a3c3301867763c0ab1343e7dbad433e027bd"
++    }
++  },
++  "historical_receivings": [
++    {
++      "scope": "Immutable pre-deletion registry occurrence; this historical source census and pending annotation are superseded for current tracker state by the post-deletion receiving above.",
++      "source_commit": "f06af074163b33ac5364de6e07f87b6e91266240",
++      "source_path": "docs/maintenance/rlgwo-registry/CURRENT.json",
++      "source_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/f06af074163b33ac5364de6e07f87b6e91266240/docs/maintenance/rlgwo-registry/CURRENT.json",
++      "bytes": 31744,
++      "sha256": "1d80933cbcaafef7564df70a337a2e6ed954af548f5822d47013b9533d4cf47a",
++      "observed_at": "2026-12-05T14:44:11Z",
++      "source_census": {
++        "complete_records": 334,
++        "issues": 169,
++        "pull_requests": 165,
++        "pages": [
++          100,
++          100,
++          100,
++          34
++        ],
++        "scope": "Original complete334record snapshot; subsequent verified physical filings are accounted separately below."
++      },
++      "publication_status": "All three complete OPEN SPR filings received: R0046/#337, R0047/#338, R0048/#339. 70 allocated identities, high-water 72, preserved unallocated gaps R003E/R0042. Separate correction source not yet merged or installed; owner deletion and final verification remain. The owner reserves all three SPR accepting decisions, integration authorization and closures.",
++      "title_receiving": "Corrected current titles received after owner title directive on5December2026; individual tracker updated_at values are preserved separately. No finer receive timestamp was captured.",
++      "subsequent_verified_physical_filings": [
++        {
++          "issue": 336,
++          "identifier": "R-002D",
++          "effect": "Clean replacement of the existing SSD-L1 identity, not a new allocation",
++          "created_at": "2026-12-05T15:50:10Z"
++        },
++        {
++          "issue": 337,
++          "identifier": "R-0046",
++          "created_at": "2026-12-05T16:19:58Z",
++          "effect": "New separately accountable SPR-L1 allocation"
++        },
++        {
++          "issue": 338,
++          "identifier": "R-0047",
++          "created_at": "2026-12-05T16:22:58Z",
++          "effect": "New separately accountable SPR-L2 allocation"
++        },
++        {
++          "issue": 339,
++          "identifier": "R-0048",
++          "created_at": "2026-12-05T16:25:05Z",
++          "effect": "New separately accountable SPR-L3 allocation; shared synthesis custody included, no fourth order"
++        }
++      ],
++      "pending_owner_deletions": [
++        {
++          "issue": 308,
++          "replaced_by": 336,
++          "identifier": "R-002D",
++          "state": "Owner manual deletion not yet safe or performed; full relocation/reference verification pending",
++          "sole_current_maintained_identity_carrier": 336
++        }
++      ]
+     }
+   ]
+ }
+diff --git a/scripts/portal-event-capture.py b/scripts/portal-event-capture.py
+index 66886075..606ffd41 100644
+--- a/scripts/portal-event-capture.py
++++ b/scripts/portal-event-capture.py
+@@ -24,8 +24,9 @@ import zlib
+ ENV = "IMPLEMENTAUDIT_PORTAL_CAPTURE"
+ PROFILE = "DOCS_PORTAL_TEST_V1"
+ COMPOSED_PROFILE = "DOCS_PORTAL_TEST_V2"
+-CURRENT_PROFILE = "DOCS_PORTAL_TEST_V3"
+-PACKED_PROFILES = (COMPOSED_PROFILE, CURRENT_PROFILE)
++PRIOR_PROFILE = "DOCS_PORTAL_TEST_V3"
++CURRENT_PROFILE = "DOCS_PORTAL_TEST_V4"
++PACKED_PROFILES = (COMPOSED_PROFILE, PRIOR_PROFILE, CURRENT_PROFILE)
+ NODE = "COMMAND:tests/docs-portal.test.sh:0"
+ SOURCES = ("scripts/build-docs-portal.py", "scripts/check-docs-portal.py",
+            "tests/docs-portal.test.sh", "scripts/verify-docs-portal.sh")
+@@ -36,11 +37,18 @@ COMPOSED_SOURCE_PINS = SOURCE_PINS | {
+     'scripts/check-evolved-programme-docs.py': 'f3165fd939d63f78eb53de3fc53cf9bed461a4f3055d3e01262da4506c81ec33',
+     'scripts/check-public-claim-boundaries.sh': '88dc668e9f645647bead9d85061b9a915a09be49f9f0eb0c758c8b39a191e4f2',
+ }
++PRIOR_SOURCE_PINS = COMPOSED_SOURCE_PINS | {
++    'scripts/check-docs-portal.py': '77003039623b1d1bea12eb85206f17ebbd115e36dd5323f3eac73bf1dc016c50',
++}
+ SOURCE_CONTRACTS = {
+     PROFILE: SOURCE_PINS,
+     COMPOSED_PROFILE: COMPOSED_SOURCE_PINS,
+-    CURRENT_PROFILE: COMPOSED_SOURCE_PINS | {
+-        'scripts/check-docs-portal.py': '77003039623b1d1bea12eb85206f17ebbd115e36dd5323f3eac73bf1dc016c50',
++    PRIOR_PROFILE: PRIOR_SOURCE_PINS,
++    # V4 changes the claim-language controls, not the finite portal event plan.
++    # Keep V1–V3 bindings intact so their retained requests remain receivable.
++    CURRENT_PROFILE: PRIOR_SOURCE_PINS | {
++        'tests/docs-portal.test.sh': '93593ea76f6a9519eeb91c4e6895f89dd4fa72f63b2fcaa7e4ca1f1748eaa2fe',
++        'scripts/check-public-claim-boundaries.sh': '6c3e4b4f01f7b902d70e1a17a2720aaee6c43933103f5d2b3eac9a3576cf25a5',
+     },
+ }
+ LIMITS = dict(events=64, entries=4096, depth=32, file_bytes=16 * 1024 * 1024,
+diff --git a/tests/work-graph-verifier-cases.py b/tests/work-graph-verifier-cases.py
+index 1da59902..a363b4cb 100644
+--- a/tests/work-graph-verifier-cases.py
++++ b/tests/work-graph-verifier-cases.py
+@@ -1006,7 +1006,7 @@ def portal_capture_cases(directory):
+     assert record["schema"] == "implementaudit.verifier-run.v4"
+     portal = record["portal_events"]
+     assert portal["complete"] and portal["coverage"] == "FINITE_PORTAL_INVOCATIONS_COMPLETE"
+-    assert portal["request"]["profile"] == "DOCS_PORTAL_TEST_V3"
++    assert portal["request"]["profile"] == "DOCS_PORTAL_TEST_V4"
+     assert len(portal["events"]) == 49
+     events = [json.loads((output / "portal-events" / name / "event.json").read_bytes())
+               for name in portal["events"]]
+@@ -1214,7 +1214,8 @@ def portal_capture_cases(directory):
+ 
+     # Unsupported source and inherited capture requests refuse before dispatch.
+     for relative in ("scripts/build-docs-portal.py", "scripts/check-docs-portal.py", "tests/docs-portal.test.sh",
+-                     "scripts/check-public-claim-boundaries.sh", "scripts/check-evolved-programme-docs.py"):
++                     "scripts/verify-docs-portal.sh", "scripts/check-public-claim-boundaries.sh",
++                     "scripts/check-evolved-programme-docs.py"):
+         producer = root / relative
+         with changed_file(producer, producer.read_bytes() + b"\n# unreviewed source successor\n"):
+             bad = directory / ("portal-stale-" + producer.name)

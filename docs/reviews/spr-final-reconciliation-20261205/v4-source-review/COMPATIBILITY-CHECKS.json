@@ -1,0 +1,305 @@
+{
+  "reviewer": "/root/whole_result_review",
+  "observed_at_utc": "2026-12-05T18:41:11.832152+00:00",
+  "scope": "Independent bounded contract compatibility and source acquisition only; no portal build/check, historical full-capture replay, scientific campaign or canonical execution.",
+  "authority": "NONE",
+  "verdict": "PASS_BOUNDED_COMPATIBILITY",
+  "base_commit": "f06af074163b33ac5364de6e07f87b6e91266240",
+  "base_tree": "0aa988c712c2fe59303a69e74221e22e23400dc0",
+  "legacy_source_specimen_commit": "2cba21af9ea660143a6ffa2404bef046ad19eb5a",
+  "tracked_patch_bytes": 6165,
+  "tracked_patch_sha256": "7f51316177139af5f7f30cd32b232c619ffc21cc59219681285641594951f712",
+  "changed_paths": [
+    "docs/maintenance/R0035-PORTABLE-VERIFIER.md",
+    "scripts/portal-event-capture.py",
+    "tests/work-graph-verifier-cases.py"
+  ],
+  "source_files": [
+    {
+      "path": "scripts/portal-event-capture.py",
+      "bytes": 60314,
+      "sha256": "12dd448bd2dff0d6226ae229e416b2dcad48f4af60da7ef0bfcc8123d11496c7"
+    },
+    {
+      "path": "tests/work-graph-verifier-cases.py",
+      "bytes": 173945,
+      "sha256": "ac29d2a2d177a1e42b3754b5a43da27083a23a154643d6b992df16c3d5589cd9"
+    },
+    {
+      "path": "docs/maintenance/R0035-PORTABLE-VERIFIER.md",
+      "bytes": 51352,
+      "sha256": "13e18963f5d53395f9d7ca255f561e0969f025f45d12dd19c175d365d3bc2fb5"
+    }
+  ],
+  "function_and_class_ast_count": 44,
+  "all_function_and_class_asts_equal": true,
+  "function_and_class_names": [
+    "CaptureError",
+    "absolute",
+    "begin_node",
+    "bounded_integer",
+    "bounded_names",
+    "bounded_text",
+    "capture",
+    "declared_digest",
+    "declared_relative_path",
+    "digest",
+    "directory",
+    "encode",
+    "event_names",
+    "execute",
+    "exit_result",
+    "finish_node",
+    "identity",
+    "invocation",
+    "lineage",
+    "live_request",
+    "load",
+    "main",
+    "observed_sources",
+    "prepare",
+    "process_identity",
+    "profile",
+    "read",
+    "register_fixture",
+    "registered_node",
+    "runtime_observation",
+    "source_context",
+    "strict_json",
+    "tree",
+    "validate_file_observation",
+    "validate_input_stamps",
+    "validate_lineage",
+    "validate_process",
+    "validate_request",
+    "validate_runtime_observation",
+    "validate_source_context",
+    "validate_tree_observation",
+    "verify",
+    "write",
+    "write_json"
+  ],
+  "historical_contracts_and_limits_exact": {
+    "DOCS_PORTAL_TEST_V1": {
+      "source_contract": {
+        "scripts/build-docs-portal.py": "e7d38cd1a44b7a435e67de6e5bfae2f96c1be5968b7237e2deaf8681935cfd9a",
+        "scripts/check-docs-portal.py": "83fc7248cba28f6c2e0db63da6ea453c8ada628e3ab371b78d9be1b209aeaf84",
+        "tests/docs-portal.test.sh": "e4e2bdcf01a0e9a64bd18e4abcdbd0d6b48806f014c6750824a437fa371908d7",
+        "scripts/verify-docs-portal.sh": "8dee1bbb3aeab177c261fa6fcfe1f79b6a2d9b277068a11eddf9b144540b3ecb"
+      },
+      "limits": {
+        "events": 64,
+        "entries": 4096,
+        "depth": 32,
+        "file_bytes": 16777216,
+        "tree_bytes": 67108864,
+        "stream_bytes": 8388608,
+        "session_bytes": 536870912,
+        "runtime_bytes": 134217728,
+        "wall_seconds": 120
+      },
+      "packed": false
+    },
+    "DOCS_PORTAL_TEST_V2": {
+      "source_contract": {
+        "scripts/build-docs-portal.py": "e7d38cd1a44b7a435e67de6e5bfae2f96c1be5968b7237e2deaf8681935cfd9a",
+        "scripts/check-docs-portal.py": "83fc7248cba28f6c2e0db63da6ea453c8ada628e3ab371b78d9be1b209aeaf84",
+        "tests/docs-portal.test.sh": "b38b4de3ef03352f75c7c2094637471bf2bd05e45ca3f69a0c709dde6f5b91b3",
+        "scripts/verify-docs-portal.sh": "8dee1bbb3aeab177c261fa6fcfe1f79b6a2d9b277068a11eddf9b144540b3ecb",
+        "scripts/check-evolved-programme-docs.py": "f3165fd939d63f78eb53de3fc53cf9bed461a4f3055d3e01262da4506c81ec33",
+        "scripts/check-public-claim-boundaries.sh": "88dc668e9f645647bead9d85061b9a915a09be49f9f0eb0c758c8b39a191e4f2"
+      },
+      "limits": {
+        "events": 64,
+        "entries": 4096,
+        "depth": 32,
+        "file_bytes": 16777216,
+        "tree_bytes": 67108864,
+        "stream_bytes": 8388608,
+        "session_bytes": 536870912,
+        "runtime_bytes": 134217728,
+        "wall_seconds": 120,
+        "source_bytes": 134217728
+      },
+      "packed": true
+    },
+    "DOCS_PORTAL_TEST_V3": {
+      "source_contract": {
+        "scripts/build-docs-portal.py": "e7d38cd1a44b7a435e67de6e5bfae2f96c1be5968b7237e2deaf8681935cfd9a",
+        "scripts/check-docs-portal.py": "77003039623b1d1bea12eb85206f17ebbd115e36dd5323f3eac73bf1dc016c50",
+        "tests/docs-portal.test.sh": "b38b4de3ef03352f75c7c2094637471bf2bd05e45ca3f69a0c709dde6f5b91b3",
+        "scripts/verify-docs-portal.sh": "8dee1bbb3aeab177c261fa6fcfe1f79b6a2d9b277068a11eddf9b144540b3ecb",
+        "scripts/check-evolved-programme-docs.py": "f3165fd939d63f78eb53de3fc53cf9bed461a4f3055d3e01262da4506c81ec33",
+        "scripts/check-public-claim-boundaries.sh": "88dc668e9f645647bead9d85061b9a915a09be49f9f0eb0c758c8b39a191e4f2"
+      },
+      "limits": {
+        "events": 64,
+        "entries": 4096,
+        "depth": 32,
+        "file_bytes": 16777216,
+        "tree_bytes": 67108864,
+        "stream_bytes": 8388608,
+        "session_bytes": 536870912,
+        "runtime_bytes": 134217728,
+        "wall_seconds": 120,
+        "source_bytes": 134217728
+      },
+      "packed": true
+    }
+  },
+  "new_profile": "DOCS_PORTAL_TEST_V4",
+  "new_profile_source_contract": {
+    "scripts/build-docs-portal.py": "e7d38cd1a44b7a435e67de6e5bfae2f96c1be5968b7237e2deaf8681935cfd9a",
+    "scripts/check-docs-portal.py": "77003039623b1d1bea12eb85206f17ebbd115e36dd5323f3eac73bf1dc016c50",
+    "tests/docs-portal.test.sh": "93593ea76f6a9519eeb91c4e6895f89dd4fa72f63b2fcaa7e4ca1f1748eaa2fe",
+    "scripts/verify-docs-portal.sh": "8dee1bbb3aeab177c261fa6fcfe1f79b6a2d9b277068a11eddf9b144540b3ecb",
+    "scripts/check-evolved-programme-docs.py": "f3165fd939d63f78eb53de3fc53cf9bed461a4f3055d3e01262da4506c81ec33",
+    "scripts/check-public-claim-boundaries.sh": "6c3e4b4f01f7b902d70e1a17a2720aaee6c43933103f5d2b3eac9a3576cf25a5"
+  },
+  "new_profile_limits_equal_v3": true,
+  "changed_pins_only": [
+    "tests/docs-portal.test.sh",
+    "scripts/check-public-claim-boundaries.sh"
+  ],
+  "plan_equal": true,
+  "plan_slots": 49,
+  "plan_sha256": "882913ae2937e0b521b53f1c867b00adfef42d4c0606088fbbaa943cccea31d4",
+  "acquisition_cases": [
+    {
+      "case": "legacy_pair",
+      "expected": "DOCS_PORTAL_TEST_V3",
+      "observed": "DOCS_PORTAL_TEST_V3",
+      "sources": {
+        "tests/docs-portal.test.sh": {
+          "mode": 420,
+          "bytes": 59636,
+          "sha256": "b38b4de3ef03352f75c7c2094637471bf2bd05e45ca3f69a0c709dde6f5b91b3"
+        },
+        "scripts/check-docs-portal.py": {
+          "mode": 420,
+          "bytes": 77451,
+          "sha256": "77003039623b1d1bea12eb85206f17ebbd115e36dd5323f3eac73bf1dc016c50"
+        },
+        "scripts/build-docs-portal.py": {
+          "mode": 420,
+          "bytes": 32530,
+          "sha256": "e7d38cd1a44b7a435e67de6e5bfae2f96c1be5968b7237e2deaf8681935cfd9a"
+        },
+        "scripts/verify-docs-portal.sh": {
+          "mode": 420,
+          "bytes": 646,
+          "sha256": "8dee1bbb3aeab177c261fa6fcfe1f79b6a2d9b277068a11eddf9b144540b3ecb"
+        },
+        "scripts/check-evolved-programme-docs.py": {
+          "mode": 420,
+          "bytes": 19103,
+          "sha256": "f3165fd939d63f78eb53de3fc53cf9bed461a4f3055d3e01262da4506c81ec33"
+        },
+        "scripts/check-public-claim-boundaries.sh": {
+          "mode": 493,
+          "bytes": 17129,
+          "sha256": "88dc668e9f645647bead9d85061b9a915a09be49f9f0eb0c758c8b39a191e4f2"
+        },
+        "scripts/portal-event-capture.py": {
+          "mode": 420,
+          "bytes": 60314,
+          "sha256": "12dd448bd2dff0d6226ae229e416b2dcad48f4af60da7ef0bfcc8123d11496c7"
+        }
+      }
+    },
+    {
+      "case": "reviewed_current_pair",
+      "expected": "DOCS_PORTAL_TEST_V4",
+      "observed": "DOCS_PORTAL_TEST_V4",
+      "sources": {
+        "tests/docs-portal.test.sh": {
+          "mode": 420,
+          "bytes": 61153,
+          "sha256": "93593ea76f6a9519eeb91c4e6895f89dd4fa72f63b2fcaa7e4ca1f1748eaa2fe"
+        },
+        "scripts/check-docs-portal.py": {
+          "mode": 420,
+          "bytes": 77451,
+          "sha256": "77003039623b1d1bea12eb85206f17ebbd115e36dd5323f3eac73bf1dc016c50"
+        },
+        "scripts/build-docs-portal.py": {
+          "mode": 420,
+          "bytes": 32530,
+          "sha256": "e7d38cd1a44b7a435e67de6e5bfae2f96c1be5968b7237e2deaf8681935cfd9a"
+        },
+        "scripts/verify-docs-portal.sh": {
+          "mode": 420,
+          "bytes": 646,
+          "sha256": "8dee1bbb3aeab177c261fa6fcfe1f79b6a2d9b277068a11eddf9b144540b3ecb"
+        },
+        "scripts/check-evolved-programme-docs.py": {
+          "mode": 420,
+          "bytes": 19103,
+          "sha256": "f3165fd939d63f78eb53de3fc53cf9bed461a4f3055d3e01262da4506c81ec33"
+        },
+        "scripts/check-public-claim-boundaries.sh": {
+          "mode": 493,
+          "bytes": 17880,
+          "sha256": "6c3e4b4f01f7b902d70e1a17a2720aaee6c43933103f5d2b3eac9a3576cf25a5"
+        },
+        "scripts/portal-event-capture.py": {
+          "mode": 420,
+          "bytes": 60314,
+          "sha256": "12dd448bd2dff0d6226ae229e416b2dcad48f4af60da7ef0bfcc8123d11496c7"
+        }
+      }
+    },
+    {
+      "case": "legacy_test_current_claim_checker",
+      "expected": "REFUSE",
+      "observed": "REFUSE",
+      "diagnostic": "unsupported portal source contract: scripts/check-public-claim-boundaries.sh",
+      "test_sha256": "b38b4de3ef03352f75c7c2094637471bf2bd05e45ca3f69a0c709dde6f5b91b3",
+      "claim_checker_sha256": "6c3e4b4f01f7b902d70e1a17a2720aaee6c43933103f5d2b3eac9a3576cf25a5"
+    },
+    {
+      "case": "current_test_legacy_claim_checker",
+      "expected": "REFUSE",
+      "observed": "REFUSE",
+      "diagnostic": "unsupported portal source contract: scripts/check-public-claim-boundaries.sh",
+      "test_sha256": "93593ea76f6a9519eeb91c4e6895f89dd4fa72f63b2fcaa7e4ca1f1748eaa2fe",
+      "claim_checker_sha256": "88dc668e9f645647bead9d85061b9a915a09be49f9f0eb0c758c8b39a191e4f2"
+    }
+  ],
+  "request_compatibility_scope": "Fresh prepare/validate_request tests using actual old/new source bytes and explicitly constructed zero-digest qualifier/mapping metadata. No claim of actual historical campaign, full retained-record acceptance, source currentness beyond these fixtures, native admission or execution credentials.",
+  "request_cases": [
+    {
+      "case": "pre_repair_v3_prepared_request",
+      "baseline_validator": "PASS",
+      "successor_validator": "PASS",
+      "bytes_unchanged": true,
+      "request_sha256": "54f88905e1b1e3f416b5bed1916c1f0611693bff35028bebba65e1cbab018c35"
+    },
+    {
+      "case": "successor_v4_prepared_request",
+      "successor_validator": "PASS",
+      "request_sha256": "12f892dda1e2e6f62e2271a874691fa2caa92245e31049d26d3f0705a42006b4"
+    },
+    {
+      "case": "legacy_request_relabelled_v4",
+      "successor_validator": "REFUSE",
+      "diagnostic": "stale portal producer/checker/test contract"
+    },
+    {
+      "case": "current_request_relabelled_v3",
+      "successor_validator": "REFUSE",
+      "diagnostic": "stale portal producer/checker/test contract"
+    }
+  ],
+  "temporary_fixture_trees_removed": true,
+  "sources_and_patch_unchanged_during_check": true,
+  "all_skill_sources_unchanged": true,
+  "remaining_gate": "Existing --portal-only actual-capture and receiving controls, then actual final canonical qualification and independent terminal receiving.",
+  "substantive_applicability": {
+    "R0046": "PASS_RETAINED",
+    "R0047": "PASS_RETAINED",
+    "R0048": "PASS_RETAINED",
+    "whole_result": "PASS_RETAINED"
+  },
+  "owner_acceptance_integration_closure": "RESERVED_ALL_THREE"
+}

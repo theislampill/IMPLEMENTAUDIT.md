@@ -1,0 +1,22 @@
+{
+  "reviewer": "/root/whole_result_review",
+  "subject_tree": "10add80dd026b95bb15c5c4931fca5d66cb3c10c",
+  "authority": "NONE",
+  "files": [
+    {
+      "path": "FINAL-STAGED-APPLICABILITY.md",
+      "bytes": 5699,
+      "sha256": "dc84f4d90e49df224ec2f086c542ed5f750cfb34e91a00033a1721cc559c15e0"
+    },
+    {
+      "path": "FINAL-STAGED-CHECKS.json",
+      "bytes": 4201,
+      "sha256": "cf830cc48c98ee721f254aca0c29244163e9b9a1af0d7832ebe74490a50ecbd2"
+    },
+    {
+      "path": "FINAL-STAGED-DELTA.patch",
+      "bytes": 19055,
+      "sha256": "e5b07ab152a150cc895c1be15e03f66d5648e35d4383ad266e12283efb5af1eb"
+    }
+  ]
+}

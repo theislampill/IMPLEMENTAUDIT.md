@@ -1,0 +1,41 @@
+{
+  "reviewer": "/root/whole_result_review",
+  "base_commit": "f06af074163b33ac5364de6e07f87b6e91266240",
+  "patch_sha256": "7f51316177139af5f7f30cd32b232c619ffc21cc59219681285641594951f712",
+  "authority": "NONE",
+  "verdict": "PASS_BOUNDED_DEPENDENCY_REPAIR_AND_COMPATIBILITY",
+  "actual_portal_capture_qualification": "PENDING",
+  "successor_canonical_qualification": "PENDING",
+  "files": [
+    {
+      "path": "PORTAL-CONTRACT-REVIEW.md",
+      "bytes": 7763,
+      "sha256": "3379cfe7b0bfd877f0a734679386789715650f775005841c02dc171b6b270fbe"
+    },
+    {
+      "path": "COMPATIBILITY-CHECKS.json",
+      "bytes": 11923,
+      "sha256": "fbfaf986c47b36a0cf567ac98f15c28a08e785c4c97a9e02fea87d7516383527"
+    },
+    {
+      "path": "verify_compatibility.py",
+      "bytes": 11136,
+      "sha256": "c5dbe0cfb86a4f68cb2133db80b068d28ca51c232e56591e3ed4955384b2d50b"
+    },
+    {
+      "path": "REVIEWED-PORTAL-CONTRACT.patch",
+      "bytes": 6165,
+      "sha256": "7f51316177139af5f7f30cd32b232c619ffc21cc59219681285641594951f712"
+    },
+    {
+      "path": "PRE-REPAIR-V3-CONSTRUCTED-REQUEST.json",
+      "bytes": 6213,
+      "sha256": "54f88905e1b1e3f416b5bed1916c1f0611693bff35028bebba65e1cbab018c35"
+    },
+    {
+      "path": "SUCCESSOR-V4-CONSTRUCTED-REQUEST.json",
+      "bytes": 6211,
+      "sha256": "12f892dda1e2e6f62e2271a874691fa2caa92245e31049d26d3f0705a42006b4"
+    }
+  ]
+}
