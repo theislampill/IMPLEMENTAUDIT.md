@@ -1,0 +1,33 @@
+{
+  "argv": [
+    "/workspace/scratch/87798bd8c04f/diagnostics/build-venv/bin/python",
+    "-I",
+    "-B",
+    "scripts/package-contract.py",
+    "--build",
+    "/workspace/scratch/34f8ffa007da/recovery-after-outage/api-publication/artifacts"
+  ],
+  "before": {
+    "commit": "2ff3c94fe495a7ed2d399973f249eb06541c74be",
+    "tree": "01ac1ebb3c96f9cf4be177eda5db40c6368eab9d",
+    "status": ""
+  },
+  "started_utc": "2026-12-05T21:05:27.346964+00:00",
+  "pid": 18,
+  "returncode": 0,
+  "seconds": 18.871,
+  "after": {
+    "commit": "2ff3c94fe495a7ed2d399973f249eb06541c74be",
+    "tree": "01ac1ebb3c96f9cf4be177eda5db40c6368eab9d",
+    "status": ""
+  },
+  "source_unchanged": true,
+  "stdout": {
+    "bytes": 276,
+    "sha256": "9d11418504d7eabb253b98131efd4291342f08d9bf384ea5ec968f63fe3a7275"
+  },
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "scope": "Read-only target reconciliation after workspace restart; preparation only",
+  "received_utc": "2026-12-05T22:46:06.312077+00:00",
+  "same_account_commit_and_tree_as_preserved_plan": true,
+  "clean": true,
+  "target_five_skills_files": 66,
+  "unrelated_skill_files_excluded_from_replacement": 18,
+  "private_receipt_bytes": 27927,
+  "private_receipt_sha256": "96f45060f02b0c37365a1363ac4ad761343dbf789535f4641ea24e18a36f5da0",
+  "account_write_count": 0,
+  "grant_received": false,
+  "private_material_in_public_record": false,
+  "fresh_receiving_required_immediately_before_any_approved_replacement": true
+}

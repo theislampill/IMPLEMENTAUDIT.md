@@ -1,0 +1,23 @@
+{
+  "approved_tree": "01ac1ebb3c96f9cf4be177eda5db40c6368eab9d",
+  "original_approved_commit": "1de9ced29e9e61ab150ad0000392a53baa10ef02",
+  "published_commit": "2ff3c94fe495a7ed2d399973f249eb06541c74be",
+  "publication_method": "connected GitHub app; identical source tree with API-assigned commit metadata",
+  "user_approval_question": "Which route should finish PR #335 publication? The connected GitHub app can create a commit with exactly the reviewed tree 01ac1ebb3c96f9cf4be177eda5db40c6368eab9d, but its commit ID will differ from 1de9ced because the tool sets commit metadata. I would receive that identity, rebuild and verify the artifact bindings, then advance the draft PR. Keeping the exact 1de9ced ID requires authenticated Git transport.",
+  "user_answer": "Approve identical-tree app publication (Recommended)",
+  "authorized": [
+    "publish identical-tree candidate and its reviewed verification checkpoint",
+    "rebuild and receive current artifact bindings",
+    "advance existing draft PR #335 and canonical CI"
+  ],
+  "not_authorized": [
+    "account installation or replacement",
+    "ordinary or protected operational use",
+    "merge",
+    "release",
+    "acceptance",
+    "R-0034 closure"
+  ],
+  "prior_isolated_initialization": "r0034-pro-init-20261205a completed; grant spent; not repeated"
+}
+

@@ -1,0 +1,16 @@
+{
+  "commit": "b73e435dbe4ef0cc1325c44e088ff217dc17ffe7",
+  "tree": "e4eb19cf873d9e2204c40fe03112fdddb232e5af",
+  "status": "",
+  "parents": [
+    "2ff3c94fe495a7ed2d399973f249eb06541c74be",
+    "e8019e861e547e620f4ec81785692e51e8836d80"
+  ],
+  "local_reviewed_commit": "05e67bb8ee1e4c080c6c0310ac5d7491c037f5da",
+  "qualification_output": "api-publication",
+  "exact_tree_equivalence": true,
+  "complete_entries": 5497,
+  "git_commit_and_tree_object_ids_recomputed": true,
+  "source_branch": "pro/r0034-spr-convergence-20261205",
+  "pr_advanced": false
+}

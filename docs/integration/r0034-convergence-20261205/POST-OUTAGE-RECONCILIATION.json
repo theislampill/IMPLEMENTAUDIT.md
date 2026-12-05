@@ -1,0 +1,73 @@
+{
+  "schema": "r0034.post-outage-reconciliation.v1",
+  "observed_before_outage": {
+    "source_commit": "eb26c363f3c30515b7e1a093169911297cc19f71",
+    "source_tree": "eadde7683b23bf84f0b12e5dce02bedb30fa1734",
+    "clean": true,
+    "published": false,
+    "plugin": {
+      "bytes": 652492,
+      "sha256": "61ef4eae2c94b71f06821c436adb027ba231724aa754088162a3a63764175db5",
+      "members": 77,
+      "reserve_margin": 868
+    },
+    "standalone": {
+      "bytes": 652889,
+      "sha256": "592c4d63b7ae270a5b19d24fbb92bc166be58023afb5d5e0badcd6cf99505996",
+      "members": 75,
+      "reserve_margin": 471
+    },
+    "build": {
+      "exit": 0,
+      "seconds": 20.81,
+      "source_unchanged": true
+    },
+    "package_wrapper": {
+      "exit": 0,
+      "seconds": 114.56,
+      "source_unchanged": true,
+      "stdout_recorded_bytes": 31699,
+      "stdout_recorded_sha256": "5b36ba6b2656d8d949b9175a459b88b333e3b6dc58514249cf2be45cce438341",
+      "stderr_recorded_bytes": 9116,
+      "stderr_recorded_sha256": "46337777b28de1e977e11518efc2978857dfd0ad1cfbbb59fdb129c6f5661109"
+    },
+    "preflight": {
+      "passed": 8,
+      "failed": 0,
+      "source_unchanged": true
+    },
+    "reproducibility": "two complete builds byte identical",
+    "helper_wrapper": {
+      "terminal_result": "UNKNOWN",
+      "last_received_stdout": "R30 and successor controls through alias-without-isolation",
+      "raw_logs_not_currently_available": true
+    },
+    "staging": {
+      "members_exact": 75,
+      "quick_validate_exit": 0,
+      "quick_validate_stdout": "Skill is valid!\\n",
+      "account_writes": 0
+    }
+  },
+  "provenance": "Transcribed from successfully received tool results and reviewers' pre-outage chat reports; not a recreation of missing raw logs or artifacts.",
+  "outage": {
+    "exec_recovery": "transport disconnected; recovery timed out after45s",
+    "followup_read": "502 Bad Gateway",
+    "after_reattach": "/home/agent source, evidence and staging directories absent; /workspace review receipts, received source copies and public recovery bundles retained"
+  },
+  "authority": {
+    "repair_exception": "bounded source/state/authority/effect reconciliation",
+    "account_or_operation_grant": false,
+    "prior_init_replayed": false,
+    "codex_inference_calls": 0,
+    "publication": "Automatic approval review rejected two earlier pushes; explicit user publication request pending"
+  },
+  "remote_received": {
+    "pr": 335,
+    "state": "open",
+    "draft": true,
+    "head": "449fdfdf09950321df268ae60fcb03e67824a34e",
+    "base": "0fd508bff44abfcbf1056b5bb717192c32768ece"
+  },
+  "recovery": "Restore exact preserved source bytes where possible; changed or reconstructed subjects get fresh identities and required receiving. Do not infer source, result or effects from old hashes alone."
+}

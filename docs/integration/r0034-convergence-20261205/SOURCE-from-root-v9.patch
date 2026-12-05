@@ -1,0 +1,1742 @@
+diff --git a/docs/maintenance/R0034-ORDINARY-PRO-ROUTE.md b/docs/maintenance/R0034-ORDINARY-PRO-ROUTE.md
+index 0c21229954d1f7d40c2d18a6e757c8d94f2ba0a7..7d32768bd62d7499f78c3165f97f2f174f4459fa 100644
+--- a/docs/maintenance/R0034-ORDINARY-PRO-ROUTE.md
++++ b/docs/maintenance/R0034-ORDINARY-PRO-ROUTE.md
+@@ -1,6 +1,6 @@
+ # R-0034 ordinary Pro route: operating and recovery contract
+ 
+-This is behavior-backed guidance for the prospective R-0034 source correction.
++This is behavior-backed guidance for the derived R-0034 ordinary source carrier.
+ The actual registered Pro package, operational interpreter profile and complete
+ installed route remain unqualified. The filed [amendment](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/281#issuecomment-7434751380)
+ and current owner commission govern acceptance. A successful disposable test,
+@@ -16,29 +16,60 @@ alias is allowed only through the complete standalone verification contract;
+ no historical helper, separately registered child or checkout fallback repairs
+ an incomplete selected package.
+ 
+-The normal artifacts contain the shipped governor, resolver, four child
+-contracts and continuity owners. The separate repository route CLI additionally
+-depends on its request policy and route-obligations reference. Those resources
+-remain in `source-peers/route-graph` and `source-peers/native-runtime`, outside
+-normal artifacts by design. Their absence does not by itself make the ordinary
+-package incoherent. Choosing that CLI as an ordinary carrier would create a new
+-packaging obligation; its file dependency closure does not establish that choice.
+-
+-The three-member expansion is a preserved, rejected-as-unjustified experiment;
+-the owner's subsequent correction expressly prohibits wholesale engine promotion.
+-Independent reassessment found that its mixed ordinary/native engine is not
+-established as the smallest sufficient design. Both measured experimental roles
+-exceed revision 6, whose 655,360-byte cap and 2,000-byte reserve remain unchanged.
+-No budget increase, instruction shortening, checkout fallback or supplementary
+-unverified resource is selected. The next package design must follow the actual
+-supported ordinary execution and boundary-carrier requirements. The owner has
+-rejected the proposed weaker ordinary evidence class. The existing R0033
+-child-delivery, transaction, currentness, authority, atomic completion and
+-one-shot requirements remain binding. A normal resolver/read or cognitive
+-return cannot replace their receipts. Engineering must provide the smallest
+-equivalent supported carrier through the existing owners. See the historical
+-[boundary judgment](../integration/r0034-successor-20261205/BOUNDARY-JUDGMENT.md)
+-and the earlier, separately scoped [size/dependency assessment](../integration/r0034-successor-20261205/ARCHITECTURE.md).
++The normal artifacts contain the governor, resolver, four complete internal
++child contracts, continuity owners, and the derived ordinary `route-ordinary.py`
++with its exact `route_request_policy.py` sibling. The route is selected from the
++existing full source owner through the package builder. Its actual shell and
++companion identities are bound separately for each package role. Full source
++and Git retain the complete native/repository owners and their separate source
++peer relationships. An artifact's derived pair is not the full Git source pair.
++
++The standalone role additionally contains the existing `host-runtime-view.py`
++constructor and its exact typed inspection/capture procedure. The canonical
++plugin does not contain that constructor or select the Pro inspection profile.
++The helper census receives the actual role-specific helper population, captured
++shell/companion launcher, policy load and typed procedures without executing the
++constructor. A passing census is source-shape evidence, not a successful view,
++account installation, operational trust decision or protected native mode.
++
++The earlier wholesale three-member engine expansion remains rejected history.
++The selected ordinary carrier uses the existing owners and explicit unavailable
++native acquisition seams. No executable codec, new installed loader, complete
++repository-engine promotion, checkout fallback or supplementary unverified
++resource is selected. Revision 6 retains its 655,360-byte cap and 2,000-byte
++reserve for each complete artifact. Final clean source identities and complete
++archive measurements must satisfy that threshold; an earlier fitting build or
++member-size estimate cannot qualify a changed artifact.
++
++The ordinary claim selection preserves public and historical interfaces,
++admission readers, inert planning, publication-input composition and existing-
++effect reconciliation. Its private owned-interval observation is behind the
++public materializer's existing live-operation requirement. The ordinary profile
++cannot issue that operation. The builder pins that boundary and rejects new
++setters, aliases or consumers; it does not delete the full source implementation
++or supply an alternate public capability. The ordinary compiler similarly
++preserves constructed observation and public entry points while selecting only
++the unreachable private native-envelope tail behind the existing closed
++continuity acquisition. Initial refusals, argument evaluation, actual context
++entry and lazy context-manager behavior remain required. Reopening either
++boundary requires fresh source and behavior receiving, not only new hash pins.
++
++The owner's rejected weaker ordinary evidence class remains rejected. Existing
++R0033 child-delivery, transaction, currentness, authority, atomic completion and
++one-shot requirements remain binding. A resolver/read or cognitive return cannot
++replace their receipts. The earlier [boundary judgment](../integration/r0034-successor-20261205/BOUNDARY-JUDGMENT.md)
++and [size/dependency assessment](../integration/r0034-successor-20261205/ARCHITECTURE.md)
++remain historical scoped evidence rather than current artifact descriptions.
++
++Actual source selection authority must precede capture. The reviewed captured
++caller retains the independent original source bytes and immutable physical
++source tuple, executes those captured bytes under the qualified existing owner,
++and performs exception-safe closing before releasing public output. The route
++checks the executing code/source relationship before policy entry and at
++closing. A fresh disk tuple cannot relabel already executing code. Bare filename
++loading does not establish prelaunch exact comment-byte identity. These source
++checks are consistency predicates, not an authority grant or an atomic lease
++against every change-and-restore interval.
+ 
+ The observed Pro personal-skill mechanism reconciles a committed/pushed change
+ to the existing generated skill directory through its account skill repository.
+@@ -74,22 +105,36 @@ A structural validation result or manually written recovery record is not
+ currentness. Use the exact current CLI schema and owners in
+ [`continuity.md`](../../skills/implementaudit/references/continuity.md).
+ 
+-The current POSIX interpreter predicate is unchanged. An explicit Python path
+-is not a trust override. The observed host's ownership mismatch still refuses.
+-Its system/runtime executables are on read-only mounts; nonzero ownership alone
+-does not prove those bytes mutable. The current predicate nevertheless requires
+-UID0 ancestry, and the caller has its own Bash/tool custody checks. Read-only
+-mount flags alone do not establish topology control, import closure, principal
+-identity or admission under that contract.
+-
+-A copied-tool namespace demonstrates constructed ordinary behavior, but its
+-namespace UID0 maps to the executor and its outer backing files remain mutable.
+-It is not an admitted operational runtime. Receive an existing eligible runtime,
+-or separately qualify the actual host mount/principal/custody profile before any
+-decision to recognize it operationally. A new launcher or supervisor is not
+-presumed necessary. Neither a laboratory success nor this guide changes the
+-interpreter policy; no account installation should be proposed as a complete
+-repair while runtime eligibility and the required package closure remain open.
++The default POSIX interpreter predicate and its caller-side Bash/tool custody
++checks remain unchanged. An explicit Python path is not a trust override. The
++observed mapped-ownership host refuses that default predicate. Read-only mounts
++are relevant evidence, but do not alone establish topology control, import
++closure, principal identity or admission under the default contract.
++
++The standalone source contains the reviewed `chatgpt-pro-private-root-v1`
++equivalent-trust construction through the existing constructor. Its presence,
++name or successful inspection does not approve its operational use. The exact
++selected source, runtime images, mount/principal facts, captured caller, target,
++writable roots, operation and closing predicates must be independently received
++and bound to a specific owner decision. The provider-created outer process is
++an explicit bootstrap premise in that decision. The canonical plugin does not
++acquire this role-specific profile by sharing the ordinary route source.
++
++A copied-tool namespace remains a constructed control: its namespace UID0 maps
++to the executor and outer backing files can remain mutable. It is not an
++admitted operational runtime. Do not infer operational custody from a laboratory
++success or an account save. No new launcher or supervisor is presumed necessary;
++the qualified existing caller must satisfy the unchanged capture, trust and
++closing requirements for its exact operation.
++
++The separately approved isolated initialization for
++`r0034-pro-init-20261205a` already completed at its recorded subject. Its
++preparation, truthful authoring, validation, activation and discovery are
++historical bounded evidence. Activation gave eligibility for normal currentness
++only. That grant does not authorize replay, account replacement, a different
++controller, ordinary route effects or protected/native operations. If the old
++physical target is unavailable, preserve the historical result without
++reconstructing live custody from its recorded hashes.
+ 
+ ## Preserve the inexpensive ordinary path
+ 
+@@ -98,7 +143,7 @@ path, including when an explicitly configured Python is unavailable. Pending,
+ failed, aliased or uninspectable custody is not absence. Multiple controllers
+ require a legitimate exact selection; do not select the first match.
+ 
+-In the separate repository instrumented diagnostic, the initial decision receives
++In the existing ordinary route, the initial decision receives
+ `--expected-inventory-sha256` from the independently received producer artifact.
+ Later checks, exact retries, child return/completion and cheap consumption use
+ the expectation retained in canonical package source inputs. A conflicting
+@@ -110,20 +155,29 @@ precedence without resolving or delivering a child. A newly due duty still
+ requires its mapped child. File/namespace closing checks are finite observations,
+ not an atomic lease or a guarantee against every change-and-restore interval.
+ 
+-## Child delivery and the unresolved carrier boundary
++## Child delivery through the existing ordinary carrier
+ 
+ The shipped governor selects exactly one child through the package resolver,
+ requires the applicable currentness and independence checks, receives bounded
+-cognition and independently re-derives the next decision. That is the existing
+-cognitive owner. The normal package does not expose the repository route CLI;
+-do not instruct an installed user to invoke that absent command.
+-
+-R0033 separately specifies stronger instrumented satisfaction: trusted binding,
+-canonical obligation, full tool-result delivery, correlated live return and a
+-new machine-committed governor decision. The owner has settled the direction:
+-retain those guarantees and implement a proportionate equivalent carrier.
+-The rejected amendment is retained only as history. Do not treat a plain read,
+-copied instructions or uncorrelated child invocation as canonical satisfaction.
++cognition and independently re-derives the next decision. The derived ordinary
++route and exact policy are now included in each normal role. Their inclusion
++makes the source carrier available; it does not establish installed selection
++or a completed operational sequence on the actual host.
++
++R0033 requires trusted binding, canonical obligation, full tool-result delivery,
++correlated live return and a new machine-committed governor decision. Use the
++existing ordinary transaction owners under the exact qualified source and
++applicable operation grant. Do not treat a plain read, copied instructions,
++uncorrelated child invocation or prewritten result as canonical satisfaction.
++The rejected amendment supplies no alternative completion class.
++
++The required actual sequence remains a fresh decision, OPEN, full delivery over
++the actual Pro collaboration channel, live correlated return, fresh currentness
++and effect reconciliation, then a new governor decision and atomic one-shot
++completion. OPEN is not permission to claim a delivery that the receiving child
++did not actually receive. A child supplies bounded evidence; the governor must
++reason independently before advancement. The cheap nontrigger path and the
++child-trigger path require separate receiving at their actual subjects.
+ 
+ The following observations concern the already-run repository diagnostic only.
+ Its existing CLI used exact request, binding, controller and expected-record
+diff --git a/fixtures/package-contract/source_boundary_test.py b/fixtures/package-contract/source_boundary_test.py
+index 2b07ad533be2ab4a388c98a52af51175484fffca..9fcfd37dd8af79a57dfe9da0dcc2ee150ba9723b 100644
+--- a/fixtures/package-contract/source_boundary_test.py
++++ b/fixtures/package-contract/source_boundary_test.py
+@@ -1,9 +1,10 @@
+ #!/usr/bin/env python3
+ """Exercise source custody and the actual standalone install admission boundary.
+ 
+-These disposable Git fixtures use real source identities and standard DEFLATE
+-transport. Canonical compression and full release qualification remain in the
+-existing release-asset tests; no identity or verifier seam is used here.
++These disposable Git fixtures use real source identities and pinned canonical
++DEFLATE transport through the package owner's bounded compression provider.
++Full release qualification remains in the existing release-asset tests; no
++identity, budget or verifier seam is used here.
+ """
+ 
+ import hashlib
+@@ -42,6 +43,8 @@ def snapshot(root):
+ 
+ 
+ class SourceBoundaryCases(unittest.TestCase):
++    compression = None
++
+     def setUp(self):
+         temporary = tempfile.TemporaryDirectory(prefix="implementaudit-source-boundary-")
+         self.addCleanup(temporary.cleanup)
+@@ -54,6 +57,12 @@ class SourceBoundaryCases(unittest.TestCase):
+             ".claude-plugin/plugin.json", ".claude-plugin/marketplace.json",
+             "scripts/package-contract.py", "scripts/check-package-contract.sh",
+             "scripts/install-codex-from-release.sh", "scripts/install-claude-from-release.sh",
++            # The package owner derives its ordinary route from exactly these
++            # received source peers. Populate them before testing link custody
++            # and install admission, without importing unrelated native peers.
++            "source-peers/route-graph/SOURCE_MANIFEST.json",
++            "source-peers/route-graph/skills/implementaudit/scripts/route-transaction.py",
++            "source-peers/route-graph/skills/implementaudit/scripts/route_request_policy.py",
+         ]
+         for relative in members:
+             destination = self.repo / relative
+@@ -79,6 +88,12 @@ class SourceBoundaryCases(unittest.TestCase):
+     def artifacts(self, label):
+         output = self.work / label
+         output.mkdir()
++        if type(self).compression is None:
++            # Keep the real build owner's bounded byte-keyed reuse within this
++            # finite fixture process; all archives still use canonical options
++            # and pass the unchanged source, inventory and budget verifier.
++            type(self).compression = self.owner._BuildLocalZopfli(self.owner.require_zopfli())
++            type(self).addClassCleanup(type(self).compression.clear)
+         identity = self.owner.source_identity(self.repo)
+         result = {}
+         for role in ROLES:
+@@ -86,11 +101,7 @@ class SourceBoundaryCases(unittest.TestCase):
+             entries.append((self.owner.INVENTORY_NAME,
+                             self.owner.inventory_bytes(role, self.contract, identity, entries), 0o644))
+             asset = output / self.contract["generated_projections"][role]["artifact"]
+-            with zipfile.ZipFile(asset, "w", compression=zipfile.ZIP_DEFLATED,
+-                                 compresslevel=9) as archive:
+-                for name, data, mode in sorted(entries):
+-                    archive.writestr(self.owner.zip_info(name, mode, (1980, 1, 1, 0, 0, 0)),
+-                                     data, compresslevel=9)
++            self.owner.write_archive(asset, entries, type(self).compression)
+             self.owner.verify_artifact(self.repo, role, asset, self.contract)
+             result[role] = asset
+         return result
+@@ -161,10 +172,10 @@ class SourceBoundaryCases(unittest.TestCase):
+         except (OSError, NotImplementedError) as error:
+             self.skipTest(f"filesystem symlink creation unavailable: {error}")
+ 
+-    def assert_source_link_refused(self):
++    def assert_source_link_refused(self, diagnostic="symlink"):
+         for role in ROLES:
+             with self.subTest(role=role):
+-                with self.assertRaisesRegex(self.owner.ContractError, "symlink"):
++                with self.assertRaisesRegex(self.owner.ContractError, diagnostic):
+                     self.owner.artifact_payload_entries(self.repo, role, self.contract)
+ 
+     def test_committed_file_link_cannot_import_external_bytes(self):
+@@ -195,12 +206,16 @@ class SourceBoundaryCases(unittest.TestCase):
+         self.assert_source_link_refused()
+ 
+     def test_governor_root_alias_refuses_at_collection(self):
++        # The regular collection comparator distinguishes this physical-root
++        # alias guard from missing inputs or an unrelated projection refusal.
++        for role in ROLES:
++            self.assertTrue(self.owner.artifact_payload_entries(self.repo, role, self.contract))
+         source = self.repo / "skills/implementaudit"
+         external = self.work / "external-governor"
+         source.rename(external)
+         self.link(source, external, directory=True)
+         self.assertEqual(self.owner.source_identity(self.repo)["worktree_state"], "dirty")
+-        self.assert_source_link_refused()
++        self.assert_source_link_refused("ordinary generated source directory traverses an alias")
+ 
+ 
+ if __name__ == "__main__":
+diff --git a/fixtures/semantic-preservation/cases.json b/fixtures/semantic-preservation/cases.json
+index 24cd89c5ce544506891e31cafcafc893d9b2faa6..592421ad9add89548afa501a7ac4b3d586a1bc9e 100644
+--- a/fixtures/semantic-preservation/cases.json
++++ b/fixtures/semantic-preservation/cases.json
+@@ -2,7 +2,7 @@
+   "schema_version": 2,
+   "package_evidence": {
+     "builder_path": "scripts/package-contract.py",
+-    "builder_sha256": "6dfc4a85df7b0e0609988fe73d54b1943de3864554a159541fe29086a778179f",
++    "builder_sha256": "1aa2b540adaa30bea96e7918e05737f7e61192b4e6aea7b33cb448bc1fe06ff4",
+     "repo_only_instrumentation": [
+       "fixtures/semantic-preservation/cases.json",
+       "fixtures/semantic-preservation/evaluate.py",
+diff --git a/scripts/check-helper-reachability.sh b/scripts/check-helper-reachability.sh
+index d847e39cd73de91304d1ff5c470ed315f420a935..0b1fab3432f00b9ab4e810d2057b4b2468e96bee 100755
+--- a/scripts/check-helper-reachability.sh
++++ b/scripts/check-helper-reachability.sh
+@@ -136,10 +136,16 @@ for role, prefix in projection_prefixes.items():
+                                 if path.startswith(prefix + "scripts/") and mode & 0o111}
+ canonical_relative = {path.removeprefix("skills/implementaudit/")
+                       for path in projection_members["canonical_plugin"]}
+-if canonical_relative != projection_members["standalone_compatibility"]:
++# Exactly one declared host adapter differs. Missing/extra paths, canonical
++# leakage, executable-mode differences and every undeclared role delta refuse.
++standalone_only = {"scripts/host-runtime-view.py"}
++if (canonical_relative & standalone_only
++        or canonical_relative | standalone_only != projection_members["standalone_compatibility"]):
+     raise SystemExit("check-helper-reachability: executable projection parity differs")
+-archive_entries = set(projection_payloads["standalone_compatibility"])
+-helpers = sorted(path.removeprefix("scripts/") for path in canonical_relative)
++role_helpers = {role: {path.removeprefix(prefix + "scripts/") for path in projection_members[role]}
++                for role, prefix in projection_prefixes.items()}
++helpers = sorted(role_helpers["standalone_compatibility"])
++selected_projection = "standalone_compatibility"
+ for helper in helpers:
+     if PurePosixPath(helper).suffix not in {".sh", ".py"}:
+         raise SystemExit(f"check-helper-reachability: UNKNOWN_EXECUTABLE_TYPE: scripts/{helper}")
+@@ -179,9 +185,12 @@ projected_rows = {}
+ for role, prefix in projection_prefixes.items():
+     text = projection_payloads[role][prefix + "references/repo-state-comparison.md"].decode("utf-8")
+     projected_rows[role] = read_rows(text)
+-if projected_rows["canonical_plugin"] != projected_rows["standalone_compatibility"]:
++canonical_rows, canonical_modes = projected_rows["canonical_plugin"]
++standalone_rows, standalone_modes = projected_rows["standalone_compatibility"]
++if (canonical_modes != standalone_modes or "host-runtime-view.py" not in standalone_rows
++        or canonical_rows != {name: row for name, row in standalone_rows.items() if name != "host-runtime-view.py"}):
+     raise SystemExit("check-helper-reachability: classification projection parity differs")
+-rows, mode_rows = projected_rows["canonical_plugin"]
++rows, mode_rows = standalone_rows, standalone_modes
+ contract_text = projection_payloads["standalone_compatibility"]["references/repo-state-comparison.md"].decode("utf-8")
+ 
+ missing, extra = sorted(set(helpers) - set(rows)), sorted(set(rows) - set(helpers))
+@@ -254,11 +263,21 @@ def selected_owner(raw, helper, role):
+     base, _mark, fragment = raw.partition("#")
+     base = owner_aliases.get(base, base)
+     packaged_path(base, helper, role)
+-    canonical = projection_payloads["canonical_plugin"]["skills/implementaudit/" + base]
+-    standalone = projection_payloads["standalone_compatibility"][base]
+-    if canonical != standalone:
++    canonical = projection_payloads["canonical_plugin"].get("skills/implementaudit/" + base)
++    standalone = projection_payloads["standalone_compatibility"].get(base)
++    compared = standalone
++    if base == "references/repo-state-comparison.md" and compared is not None:
++        compared = b"".join(line for line in compared.splitlines(keepends=True)
++                            if not line.startswith(b"helper-route: scripts/host-runtime-view.py|"))
++    # Only the reviewed role-specific runtime callers can differ. Every shared
++    # instruction owner keeps byte parity apart from that one inapplicable row.
++    if canonical != compared and base not in {
++            "scripts/claim-run.sh", "scripts/claim-run-rotation.py", "scripts/route-ordinary.py"}:
+         raise SystemExit(f"check-helper-reachability: route owner projection parity differs: {base}")
+-    content = canonical.decode("utf-8")
++    selected = projection_payloads[selected_projection].get(projection_prefixes[selected_projection] + base)
++    if selected is None:
++        raise SystemExit(f"check-helper-reachability: unshipped {role}: {helper}: {base}")
++    content = selected.decode("utf-8")
+     if fragment:
+         lines = content.splitlines()
+         def slug(line):
+@@ -318,6 +337,42 @@ def captured_python_library(helper, content):
+         return False
+     constants = {target.id: node.value.value for node in tree.body if isinstance(node, ast.Assign)
+                  and isinstance(node.value, ast.Constant) for target in node.targets if isinstance(target, ast.Name)}
++    if helper == "route_request_policy.py":
++        # This new edge has one independently received capture owner. Token
++        # presence cannot prove its order or guards: dead calls, inverted
++        # conditions and buffer/path substitutions used to pass the census.
++        # Pin the reviewed function and its immediate top-level invocation;
++        # receive the actual per-role policy identity separately.
++        loaders = [(index, node) for index, node in enumerate(tree.body)
++                   if isinstance(node, ast.FunctionDef) and node.name == "_load_route_request_policy"]
++        calls = [node for node in ast.walk(tree) if isinstance(node, ast.Call)
++                 and isinstance(node.func, ast.Name) and node.func.id == "_load_route_request_policy"]
++        if len(loaders) != 1 or len(calls) != 1:
++            return False
++        index, function = loaders[0]
++        invocation = ast.parse("_route_request_policy = _load_route_request_policy()").body[0]
++        raw = projection_payloads[selected_projection][projection_prefixes[selected_projection] + "scripts/" + helper]
++        identities = ast.parse("_ROUTE_REQUEST_POLICY_SHA256 = " + repr(hashlib.sha256(raw).hexdigest())
++                               + "\n_ROUTE_REQUEST_POLICY_BYTES = " + str(len(raw))).body
++        identity_writes = [node for node in ast.walk(tree) if isinstance(node, ast.Name)
++                           and node.id in {"_ROUTE_REQUEST_POLICY_BYTES", "_ROUTE_REQUEST_POLICY_SHA256"}
++                           and isinstance(node.ctx, ast.Store)]
++        if (function.decorator_list or index < 2 or index + 1 >= len(tree.body)
++                or len(identity_writes) != 2
++                or [ast.dump(node) for node in tree.body[index - 2:index]]
++                   != [ast.dump(node) for node in identities]
++                or ast.dump(tree.body[index + 1]) != ast.dump(invocation)):
++            return False
++        code = ast.get_source_segment(content, function) + "\n"
++        ignored = {tokenize.COMMENT, tokenize.NL, tokenize.ENDMARKER}
++        tokens = [(tokenize.tok_name[token.type], "" if token.type in (tokenize.INDENT, tokenize.DEDENT)
++                   else "\n" if token.type == tokenize.NEWLINE else token.string)
++                  for token in tokenize.generate_tokens(io.StringIO(code).readline)
++                  if token.type not in ignored]
++        return (constants.get("_ROUTE_REQUEST_POLICY_BYTES") == len(raw)
++                and constants.get("_ROUTE_REQUEST_POLICY_SHA256") == hashlib.sha256(raw).hexdigest()
++                and hashlib.sha256(json.dumps(tokens, separators=(",", ":")).encode()).hexdigest()
++                == "80ae7e2599fe5aba305a23175c71d2980be91fcf036dcc14608d6bdaa6fe3883")
+     for function in (node for node in tree.body if isinstance(node, ast.FunctionDef)):
+         nodes = list(ast.walk(function))
+         calls = [node for node in nodes if isinstance(node, ast.Call)]
+@@ -355,7 +410,7 @@ def captured_python_library(helper, content):
+         if not (captured and executed and invoked and sibling):
+             continue
+         if helper == "canonical_hot_projection.py":
+-            raw = projection_payloads["standalone_compatibility"]["scripts/" + helper]
++            raw = projection_payloads[selected_projection][projection_prefixes[selected_projection] + "scripts/" + helper]
+             if (constants.get("_HOT_PROJECTION_MODULE_BYTES") != len(raw)
+                     or constants.get("_HOT_PROJECTION_MODULE_SHA256") != hashlib.sha256(raw).hexdigest()):
+                 return False
+@@ -366,7 +421,7 @@ def captured_python_library(helper, content):
+                        for guard in guards):
+                 return False
+         if helper == "canonical_rotation_inputs.py":
+-            raw = projection_payloads["standalone_compatibility"]["scripts/" + helper]
++            raw = projection_payloads[selected_projection][projection_prefixes[selected_projection] + "scripts/" + helper]
+             if (constants.get("NATIVE_INPUT_MODULE_BYTES") != len(raw)
+                     or constants.get("NATIVE_INPUT_MODULE_SHA256") != hashlib.sha256(raw).hexdigest()):
+                 return False
+@@ -386,12 +441,19 @@ def captured_shell_companion(helper, content):
+     # reachability evidence, not runtime custody or native admission.
+     if helper != "claim-run-rotation.py":
+         return False
+-    match = re.search(r'(?ms)^  (?:"\$\{rotation_py\[@\]\}"|"\$rotation_py") -B -c \'\n(.*?)^\' "\$\(dirname "\$0"\)/claim-run-rotation.py" "\$@"$', content)
++    match = re.search(r'(?ms)^  (?:"\$\{rotation_py\[@\]\}"|"\$rotation_py"|run_claim_python "\$rotation_py") -B -c \'\n(.*?)^\' "\$\(dirname "\$0"\)/claim-run-rotation.py" "\$@"$', content)
+     legacy_selector = re.search(r'rotation_py=\((?:python3?|py -3)\)', content)
+     physical_selector = (re.search(r'(?m)^select_claim_python\(\) \{$', content)
+                          and re.search(r'(?m)^  rotation_py="\$\(select_claim_python\)" \|\| \{$', content))
+     if match is None or not (legacy_selector or physical_selector):
+         return False
++    if match.group(0).startswith('  run_claim_python '):
++        wrapper = re.search(r'(?ms)^run_claim_python\(\) \{\n.*?^\}\n', content)
++        # These exact reviewed adapter bodies retain default selection; a
++        # same-named arbitrary -c relay is not a typed captured-source caller.
++        expected_wrappers = {'canonical_plugin': 'run_claim_python() {\n  local selected="$1"; shift\n  [ "${IMPLEMENTAUDIT_PYTHON_PROFILE+x}" != x ] || return 1\n  "$selected" "$@"\n}\n', 'standalone_compatibility': 'run_claim_python() {\n  local selected="$1"; shift\n  if [ "${IMPLEMENTAUDIT_PYTHON_PROFILE+x}" = x ]; then\n    claim_readonly_usr_profile "$selected" || return 1\n    claim_readonly_usr_python "$@"\n  else\n    "$selected" "$@"\n  fi\n}\n'}
++        if wrapper is None or wrapper.group(0) != expected_wrappers[selected_projection]:
++            return False
+     try:
+         code = match.group(1)
+         tree = ast.parse(code)
+@@ -419,15 +481,15 @@ def captured_shell_companion(helper, content):
+                else "\n" if token.type == tokenize.NEWLINE else token.string)
+               for token in tokenize.generate_tokens(io.StringIO(code).readline)
+               if token.type not in ignored]
+-    raw = projection_payloads["standalone_compatibility"]["scripts/" + helper]
++    raw = projection_payloads[selected_projection][projection_prefixes[selected_projection] + "scripts/" + helper]
+     return (constants == {"expected_bytes": len(raw), "expected_sha256": hashlib.sha256(raw).hexdigest()}
+             and hashlib.sha256(json.dumps(tokens, separators=(",", ":")).encode()).hexdigest()
+             == "1c84dae644ae6f186ca918da11d98a8230a9051450d505891a97f3b438038464")
+ 
+ 
+ def caller_invokes(helper, content):
+-    if captured_shell_companion(helper, content):
+-        return True
++    if helper == "claim-run-rotation.py":
++        return captured_shell_companion(helper, content)
+     content = shell_code(content)
+     if python_array_invokes(helper, content):
+         return True
+@@ -454,7 +516,7 @@ def packaged_path(raw, helper, role):
+     rel = Path(raw)
+     if rel.is_absolute() or ".." in rel.parts:
+         raise SystemExit(f"check-helper-reachability: invalid {role}: {helper}: {raw}")
+-    if rel.as_posix() not in archive_entries:
++    if projection_prefixes[selected_projection] + rel.as_posix() not in projection_payloads[selected_projection]:
+         raise SystemExit(f"check-helper-reachability: unshipped {role}: {helper}: {raw}")
+     path = skill_root / rel
+     try:
+@@ -501,153 +563,205 @@ def replacement_preflight_modes(content):
+     return modes
+ 
+ 
+-implemented_mode_sets = {}
+-implemented_mode_sets["claim-run.sh"] = claim_public_modes((skill_root / "scripts/claim-run.sh").read_text(encoding="utf-8"))
+-implemented_mode_sets["apply-observed-mutation.sh"] = replacement_preflight_modes(
+-    (skill_root / "scripts/apply-observed-mutation.sh").read_text(encoding="utf-8"))
+-graph_helper = "validate-run-root.sh"
+-graph_text = (skill_root / "scripts" / graph_helper).read_text(encoding="utf-8")
+-implemented_mode_sets[graph_helper] = sorted(set(re.findall(r"--graph-[a-z0-9-]+", graph_text)))
+-# The additive record mode is dispatched by the ordinary argument parser,
+-# outside the graph case. Require that actual parser branch, not a prose token.
+-if re.search(r'^elif \[ "\$\{1:-\}" = "--nonterminal-yield" \]; then$', graph_text, re.M):
+-    implemented_mode_sets[graph_helper].append("--nonterminal-yield")
+-if re.search(r'^if \[ "\$\{1:-\}" = "--turn-disposition" \]; then$', graph_text, re.M):
+-    implemented_mode_sets[graph_helper].append("--turn-disposition")
+-
+-rehearsal_helper, rehearsal_mode = "check-authorization-binding.sh", "--phase --rehearsal --launch"
+-# R0020: static census records the declared mode; candidate-bound F10 below is
+-# the only execution authority for its parser, mediator, wrapper, and stub.
+-implemented_mode_sets[rehearsal_helper] = [rehearsal_mode]
+-implemented_mode_sets["check-evidence-anchor.sh"] = ["--window-transition"]
+-
+-for helper, mode in mode_rows:
+-    if helper not in helpers or mode not in implemented_mode_sets.get(helper, []):
+-        raise SystemExit(f"check-helper-reachability: mode applicability not implemented: {helper} {mode}")
+-for helper, implemented_modes in implemented_mode_sets.items():
+-    declared_modes = sorted(mode for row_helper, mode in mode_rows if row_helper == helper)
+-    missing_modes = sorted(set(implemented_modes) - set(declared_modes))
+-    if missing_modes:
+-        raise SystemExit("check-helper-reachability: missing mode applicability rows: " + ", ".join(
+-            f"{helper} {mode}" for mode in missing_modes))
++for selected_projection in projection_prefixes:
++    implemented_mode_sets = {}
++    implemented_mode_sets["claim-run.sh"] = claim_public_modes(projection_payloads[selected_projection][projection_prefixes[selected_projection] + "scripts/claim-run.sh"].decode("utf-8"))
++    implemented_mode_sets["apply-observed-mutation.sh"] = replacement_preflight_modes(
++        projection_payloads[selected_projection][projection_prefixes[selected_projection] + "scripts/apply-observed-mutation.sh"].decode("utf-8"))
++    graph_helper = "validate-run-root.sh"
++    graph_text = projection_payloads[selected_projection][projection_prefixes[selected_projection] + "scripts/" + graph_helper].decode("utf-8")
++    implemented_mode_sets[graph_helper] = sorted(set(re.findall(r"--graph-[a-z0-9-]+", graph_text)))
++    # The additive record mode is dispatched by the ordinary argument parser,
++    # outside the graph case. Require that actual parser branch, not a prose token.
++    if re.search(r'^elif \[ "\$\{1:-\}" = "--nonterminal-yield" \]; then$', graph_text, re.M):
++        implemented_mode_sets[graph_helper].append("--nonterminal-yield")
++    if re.search(r'^if \[ "\$\{1:-\}" = "--turn-disposition" \]; then$', graph_text, re.M):
++        implemented_mode_sets[graph_helper].append("--turn-disposition")
++
++    rehearsal_helper, rehearsal_mode = "check-authorization-binding.sh", "--phase --rehearsal --launch"
++    # R0020: static census records the declared mode; candidate-bound F10 below is
++    # the only execution authority for its parser, mediator, wrapper, and stub.
++    implemented_mode_sets[rehearsal_helper] = [rehearsal_mode]
++    implemented_mode_sets["check-evidence-anchor.sh"] = ["--window-transition"]
++
++    for helper, mode in mode_rows:
++        if helper not in helpers or mode not in implemented_mode_sets.get(helper, []):
++            raise SystemExit(f"check-helper-reachability: mode applicability not implemented: {helper} {mode}")
++    for helper, implemented_modes in implemented_mode_sets.items():
++        declared_modes = sorted(mode for row_helper, mode in mode_rows if row_helper == helper)
++        missing_modes = sorted(set(implemented_modes) - set(declared_modes))
++        if missing_modes:
++            raise SystemExit("check-helper-reachability: missing mode applicability rows: " + ", ".join(
++                f"{helper} {mode}" for mode in missing_modes))
+ 
+ mode_owner = "\n".join(line for line in contract_text.splitlines()
+                        if not line.startswith(("helper-route: ", "helper-mode: ")))
+-for helper, mode in mode_rows:
+-    row = mode_rows[(helper, mode)]
+-    mode_flags, mode_args = mode.split(), row["arguments"].split()
+-    mode_command = f"{mode} {row['arguments']}"
+-    if len(mode_flags) > 1:
+-        if len(mode_flags) != len(mode_args):
+-            raise SystemExit(f"check-helper-reachability: mode argument arity mismatch: {helper} {mode}")
+-        mode_command = " ".join(f"{flag} {argument}" for flag, argument in zip(mode_flags, mode_args))
+-    if not arguments_are_anchored(mode_command, helper, mode_owner):
+-        raise SystemExit(f"check-helper-reachability: mode arguments absent: {helper} {mode}")
+-    if not field_is_anchored(row["boundary"], mode_owner.lower()):
+-        raise SystemExit(f"check-helper-reachability: mode boundary absent: {helper} {mode}")
+-    if row["caller"] != "-":
+-        caller_content = shell_code(selected_owner(row["caller"], helper, "mode caller")[1])
+-        if not caller_invokes(helper, caller_content):
+-            raise SystemExit(f"check-helper-reachability: mode caller does not invoke {helper}: {row['caller']}")
+-        flags = r"\s+" + r"\s+".join(re.escape(flag) + r"\s+[^\s]+" for flag in mode.split())
+-        if not re.search(re.escape(helper) + r"[\"']?" + flags, caller_content):
+-            raise SystemExit(f"check-helper-reachability: mode caller does not invoke exact mode: {helper} {mode}")
++for selected_projection in projection_prefixes:
++    for helper, mode in mode_rows:
++        row = mode_rows[(helper, mode)]
++        mode_flags, mode_args = mode.split(), row["arguments"].split()
++        mode_command = f"{mode} {row['arguments']}"
++        if len(mode_flags) > 1:
++            if len(mode_flags) != len(mode_args):
++                raise SystemExit(f"check-helper-reachability: mode argument arity mismatch: {helper} {mode}")
++            mode_command = " ".join(f"{flag} {argument}" for flag, argument in zip(mode_flags, mode_args))
++        if not arguments_are_anchored(mode_command, helper, mode_owner):
++            raise SystemExit(f"check-helper-reachability: mode arguments absent: {helper} {mode}")
++        if not field_is_anchored(row["boundary"], mode_owner.lower()):
++            raise SystemExit(f"check-helper-reachability: mode boundary absent: {helper} {mode}")
++        if row["caller"] != "-":
++            caller_content = shell_code(selected_owner(row["caller"], helper, "mode caller")[1])
++            if not caller_invokes(helper, caller_content):
++                raise SystemExit(f"check-helper-reachability: mode caller does not invoke {helper}: {row['caller']}")
++            flags = r"\s+" + r"\s+".join(re.escape(flag) + r"\s+[^\s]+" for flag in mode.split())
++            if not re.search(re.escape(helper) + r"[\"']?" + flags, caller_content):
++                raise SystemExit(f"check-helper-reachability: mode caller does not invoke exact mode: {helper} {mode}")
++
++def captured_procedure(helper, row, content):
++    # Parse a precisely received external R procedure. This never invokes the
++    # constructor/operation and grants no runtime, installed or native credit.
++    specifications = {
++        "route-ordinary.py": ("ordinary-route", "<command> <binding-arguments>", "current-source", '21bf410f544fb48c0142dccaae1f3b64eac95148cf081d35844dda2370083757'),
++        "host-runtime-view.py": ("granted-pro-profile", "<command> <source-roots> <data-roots> <repo>", "no-runtime-grant", 'd328d53b78285dd5bbcff68189f39d66dd2468c7636a1508b03fa23c37ee84a9'),
++    }
++    trigger, arguments, boundary, expected = specifications[helper]
++    if (row["class"] != "R" or row["trigger"] != trigger or row["arguments"] != arguments
++            or row["boundary"] != boundary or row["caller"] != "-"
++            or row["owner"] != "references/routing.md#captured-ordinary-procedures"):
++        return False
++    matches = []
++    fence = chr(96) * 3
++    procedures = re.findall(fence + "python\n(.*?)" + fence, content, re.S)
++    if len(procedures) != 2:
++        return False
++    for code in procedures:
++        try:
++            ast.parse(code)
++            ignored = {tokenize.COMMENT, tokenize.NL, tokenize.ENDMARKER}
++            tokens = [(tokenize.tok_name[token.type], "" if token.type in (tokenize.INDENT, tokenize.DEDENT)
++                       else "\n" if token.type == tokenize.NEWLINE else token.string)
++                      for token in tokenize.generate_tokens(io.StringIO(code).readline)
++                      if token.type not in ignored]
++        except (SyntaxError, tokenize.TokenError):
++            return False
++        if hashlib.sha256(json.dumps(tokens, separators=(",", ":")).encode()).hexdigest() == expected:
++            matches.append(code)
++    if len(matches) != 1:
++        return False
++    if not all(text in content for text in ("fixed by independent receiving before launch", "original capture",
++                "withhold", "until context exit", "every original source capture closes unchanged",
++                "no-runtime-grant", "Reachability/census checks")):
++        return False
++    raw = projection_payloads[selected_projection][projection_prefixes[selected_projection] + "scripts/" + helper]
++    if helper == "host-runtime-view.py":
++        return (selected_projection == "standalone_compatibility"
++                and (len(raw), hashlib.sha256(raw).hexdigest()) == (6732,
++                    "13e5ab47d5ad2fbb75e0efe4a41848b2502d93b3aad0dd13ac19c922497a650e"))
++    tree = ast.parse(raw)
++    functions = {node.name for node in tree.body if isinstance(node, ast.FunctionDef)}
++    return {"_capture_route_load_identity_v1", "_route_own_source_digest_v1", "parse_args", "main"} <= functions
++
+ 
+ governor_command = None
+ alias_command = None
+ diagnostic_command = None
+-for helper in helpers:
+-    row = rows[helper]
+-    if row["class"] not in class_names:
+-        raise SystemExit(f"check-helper-reachability: invalid applicability class {row['class']} for {helper}")
+-    applicability = class_names[row["class"]]
+-    for field in ("trigger", "arguments", "boundary"):
+-        if not row[field] or row[field] == "-":
+-            raise SystemExit(f"check-helper-reachability: empty {field} for {helper}")
+-    owner_text, owner_source = selected_owner(row["owner"], helper, "dispatch owner")
+-    if Path(owner_text) == Path("scripts") / helper:
+-        raise SystemExit(f"check-helper-reachability: dispatch owner cannot be the helper itself: {helper}")
+-    owner_lines = owner_source.splitlines()
+-    non_route_lines = [line for line in owner_lines if not line.startswith(("helper-route: ", "helper-mode: "))]
+-    owner_content = "\n".join(non_route_lines)
+-    helper_lines = [index for index, line in enumerate(non_route_lines) if helper in line]
+-    if not helper_lines:
+-        raise SystemExit(f"check-helper-reachability: dispatch owner does not name helper {helper}: {owner_text}")
+-    if helper == "resolve-internal-skill.py" and applicability == "internal-library":
+-        expected_owner = "S#governor-routed-internal-cognition"
+-        expected_arguments = "--governor SKILL.md --child <child>"
+-        guide = "references/routing.md#executing-package-selection-and-physical-host-aliases"
+-        _guide_path, guide_content = selected_owner(guide, helper, "governor command owner")
+-        command = python_command(helper, row["arguments"], guide_content)
+-        alias_arguments = ("--governor <skill-dir>/SKILL.md --child <child> "
+-                           "--expected-inventory-sha256 <independently-received-inventory-sha256>")
+-        alias_command = python_command(helper, alias_arguments, guide_content)
+-        if (row["owner"] != expected_owner or row["caller"] != expected_owner
+-                or row["arguments"] != expected_arguments or command is None
+-                or alias_command is None or not {"-I", "-B"} <= set(alias_command[0])
+-                or row["trigger"] != "child-resolution" or row["boundary"] != "no-load-credit"
+-                or not all(token in owner_content for token in
+-                    ("Before loading one child", "The resolver refuses missing/extra children",
+-                     "governor re-derives current state", "source/canonical layouts load",
+-                     "Resolve via\n`references/routing.md`: canonical CLI, or independently pinned standalone alias:"))):
+-            raise SystemExit("check-helper-reachability: governor resolver command/trigger/consequence absent")
+-        governor_command = command
+-        continue
+-    if applicability == "required-procedural":
+-        action = r"(?:bash|run|supply|dispatch(?:es)?|invoke|enforce|requires?|claim(?: it)? with)"
+-        contexts = ["\n".join(non_route_lines[max(0, i - 4):i + 5]) for i in helper_lines]
+-        procedural = [context for context in contexts if re.search(
+-            rf"(?:{action}.{{0,120}}{re.escape(helper)}|{re.escape(helper)}.{{0,120}}{action})", context, re.I | re.S)]
+-        if not procedural:
+-            raise SystemExit(f"check-helper-reachability: procedural route absent: {helper}")
+-        field_contexts = [context.lower().replace("artefact", "artifact").replace(helper.lower(), "") for context in procedural]
+-        for field in ("trigger", "boundary"):
+-            if not any(field_is_anchored(row[field], context) for context in field_contexts):
+-                raise SystemExit(f"check-helper-reachability: unanchored {field}: {helper}: {row[field]}")
+-        if not any(arguments_are_anchored(row["arguments"], helper, context) for context in procedural):
+-            raise SystemExit(f"check-helper-reachability: unanchored arguments: {helper}: {row['arguments']}")
+-        if not any(field_is_anchored(row["trigger"], context.lower().replace("artefact", "artifact").replace(helper.lower(), ""))
+-                   and field_is_anchored(row["boundary"], context.lower().replace("artefact", "artifact").replace(helper.lower(), ""))
+-                   and arguments_are_anchored(row["arguments"], helper, context) for context in procedural):
+-            raise SystemExit(f"check-helper-reachability: route fields do not co-occur: {helper}")
+-        if helper.endswith(".py") and not any(
+-                python_command(helper, row["arguments"], context) is not None
+-                and all(field_is_anchored(row[field], context.lower().replace(helper.lower(), ""))
+-                        for field in ("trigger", "boundary")) for context in procedural):
+-            raise SystemExit(f"check-helper-reachability: Python procedural invocation absent: {helper}")
+-    if applicability in {"optional-advisory", "standalone-diagnostic"}:
+-        advisory = " ".join((row["trigger"], row["arguments"], row["boundary"]))
+-        if mandatory_re.search(advisory):
+-            raise SystemExit(f"check-helper-reachability: advisory/standalone row implies mandatory enforcement: {helper}")
+-        if any(mandatory_re.search(" ".join(non_route_lines[max(0, i - 1):i + 2])) for i in helper_lines):
+-            raise SystemExit(f"check-helper-reachability: advisory owner overclaim: {helper}")
+-        if helper.endswith(".py"):
++for selected_projection in projection_prefixes:
++    for helper in sorted(role_helpers[selected_projection]):
++        row = projected_rows[selected_projection][0][helper]
++        if row["class"] not in class_names:
++            raise SystemExit(f"check-helper-reachability: invalid applicability class {row['class']} for {helper}")
++        applicability = class_names[row["class"]]
++        for field in ("trigger", "arguments", "boundary"):
++            if not row[field] or row[field] == "-":
++                raise SystemExit(f"check-helper-reachability: empty {field} for {helper}")
++        owner_text, owner_source = selected_owner(row["owner"], helper, "dispatch owner")
++        if Path(owner_text) == Path("scripts") / helper:
++            raise SystemExit(f"check-helper-reachability: dispatch owner cannot be the helper itself: {helper}")
++        owner_lines = owner_source.splitlines()
++        non_route_lines = [line for line in owner_lines if not line.startswith(("helper-route: ", "helper-mode: "))]
++        owner_content = "\n".join(non_route_lines)
++        helper_lines = [index for index, line in enumerate(non_route_lines) if helper in line]
++        if not helper_lines:
++            raise SystemExit(f"check-helper-reachability: dispatch owner does not name helper {helper}: {owner_text}")
++        if helper == "resolve-internal-skill.py" and applicability == "internal-library":
++            expected_owner = "S#governor-routed-internal-cognition"
++            expected_arguments = "--governor SKILL.md --child <child>"
++            guide = "references/routing.md#executing-package-selection-and-physical-host-aliases"
++            _guide_path, guide_content = selected_owner(guide, helper, "governor command owner")
++            command = python_command(helper, row["arguments"], guide_content)
++            alias_arguments = ("--governor <skill-dir>/SKILL.md --child <child> "
++                               "--expected-inventory-sha256 <independently-received-inventory-sha256>")
++            alias_command = python_command(helper, alias_arguments, guide_content)
++            if (row["owner"] != expected_owner or row["caller"] != expected_owner
++                    or row["arguments"] != expected_arguments or command is None
++                    or alias_command is None or not {"-I", "-B"} <= set(alias_command[0])
++                    or row["trigger"] != "child-resolution" or row["boundary"] != "no-load-credit"
++                    or not all(token in owner_content for token in
++                        ("Before loading one child", "The resolver refuses missing/extra children",
++                         "governor re-derives current state", "source/canonical layouts load",
++                         "Resolve via\n`references/routing.md`: canonical CLI, or independently pinned standalone alias:"))):
++                raise SystemExit("check-helper-reachability: governor resolver command/trigger/consequence absent")
++            governor_command = command
++            continue
++        if helper in {"route-ordinary.py", "host-runtime-view.py"}:
++            if not captured_procedure(helper, row, owner_content):
++                raise SystemExit(f"check-helper-reachability: captured procedural edge absent: {helper}")
++            continue
++        if applicability == "required-procedural":
++            action = r"(?:bash|run|supply|dispatch(?:es)?|invoke|enforce|requires?|claim(?: it)? with)"
+             contexts = ["\n".join(non_route_lines[max(0, i - 4):i + 5]) for i in helper_lines]
+-            commands = [python_command(helper, row["arguments"], context) for context in contexts
+-                        if applicability in context and field_is_anchored(row["boundary"], context.lower())]
+-            command = next((value for value in commands if value is not None), None)
+-            if command is None:
+-                raise SystemExit(f"check-helper-reachability: advisory/standalone role or exact invocation absent: {helper}")
+-            if helper == "resolve-durable-identity.py":
+-                if (row["arguments"] != "--canonical <identity>" or row["boundary"] != "no-allocation"
+-                        or "no allocation" not in owner_content.lower()):
+-                    raise SystemExit("check-helper-reachability: advisory/standalone durable boundary absent")
+-                diagnostic_command = command
+-    caller_rel = owner_aliases.get(row["caller"], row["caller"])
+-    if applicability in {"automatic", "internal-library"}:
+-        if caller_rel == "-":
+-            raise SystemExit(f"check-helper-reachability: {applicability} helper lacks caller: {helper}")
+-        caller_path = packaged_path(caller_rel, helper, "caller")
+-        if not Path(caller_rel).as_posix().startswith("scripts/"):
+-            raise SystemExit(f"check-helper-reachability: caller is not a shipped script: {helper}: {caller_rel}")
+-        caller_source = selected_owner(row["caller"], helper, "caller")[1]
+-        if applicability == "internal-library" and Path(caller_rel).suffix == ".py":
+-            if not captured_python_library(helper, caller_source):
+-                raise SystemExit(f"check-helper-reachability: caller does not capture/load {helper}: {caller_rel}")
+-        elif Path(caller_rel).suffix != ".sh" or not caller_invokes(helper, caller_source):
+-            raise SystemExit(f"check-helper-reachability: caller does not invoke {helper}: {caller_rel}")
+-    elif caller_rel != "-":
+-        raise SystemExit(f"check-helper-reachability: nonautomatic helper declares caller: {helper}")
++            procedural = [context for context in contexts if re.search(
++                rf"(?:{action}.{{0,120}}{re.escape(helper)}|{re.escape(helper)}.{{0,120}}{action})", context, re.I | re.S)]
++            if not procedural:
++                raise SystemExit(f"check-helper-reachability: procedural route absent: {helper}")
++            field_contexts = [context.lower().replace("artefact", "artifact").replace(helper.lower(), "") for context in procedural]
++            for field in ("trigger", "boundary"):
++                if not any(field_is_anchored(row[field], context) for context in field_contexts):
++                    raise SystemExit(f"check-helper-reachability: unanchored {field}: {helper}: {row[field]}")
++            if not any(arguments_are_anchored(row["arguments"], helper, context) for context in procedural):
++                raise SystemExit(f"check-helper-reachability: unanchored arguments: {helper}: {row['arguments']}")
++            if not any(field_is_anchored(row["trigger"], context.lower().replace("artefact", "artifact").replace(helper.lower(), ""))
++                       and field_is_anchored(row["boundary"], context.lower().replace("artefact", "artifact").replace(helper.lower(), ""))
++                       and arguments_are_anchored(row["arguments"], helper, context) for context in procedural):
++                raise SystemExit(f"check-helper-reachability: route fields do not co-occur: {helper}")
++            if helper.endswith(".py") and not any(
++                    python_command(helper, row["arguments"], context) is not None
++                    and all(field_is_anchored(row[field], context.lower().replace(helper.lower(), ""))
++                            for field in ("trigger", "boundary")) for context in procedural):
++                raise SystemExit(f"check-helper-reachability: Python procedural invocation absent: {helper}")
++        if applicability in {"optional-advisory", "standalone-diagnostic"}:
++            advisory = " ".join((row["trigger"], row["arguments"], row["boundary"]))
++            if mandatory_re.search(advisory):
++                raise SystemExit(f"check-helper-reachability: advisory/standalone row implies mandatory enforcement: {helper}")
++            if any(mandatory_re.search(" ".join(non_route_lines[max(0, i - 1):i + 2])) for i in helper_lines):
++                raise SystemExit(f"check-helper-reachability: advisory owner overclaim: {helper}")
++            if helper.endswith(".py"):
++                contexts = ["\n".join(non_route_lines[max(0, i - 4):i + 5]) for i in helper_lines]
++                commands = [python_command(helper, row["arguments"], context) for context in contexts
++                            if applicability in context and field_is_anchored(row["boundary"], context.lower())]
++                command = next((value for value in commands if value is not None), None)
++                if command is None:
++                    raise SystemExit(f"check-helper-reachability: advisory/standalone role or exact invocation absent: {helper}")
++                if helper == "resolve-durable-identity.py":
++                    if (row["arguments"] != "--canonical <identity>" or row["boundary"] != "no-allocation"
++                            or "no allocation" not in owner_content.lower()):
++                        raise SystemExit("check-helper-reachability: advisory/standalone durable boundary absent")
++                    diagnostic_command = command
++        caller_rel = owner_aliases.get(row["caller"], row["caller"])
++        if applicability in {"automatic", "internal-library"}:
++            if caller_rel == "-":
++                raise SystemExit(f"check-helper-reachability: {applicability} helper lacks caller: {helper}")
++            caller_path = packaged_path(caller_rel, helper, "caller")
++            if not Path(caller_rel).as_posix().startswith("scripts/"):
++                raise SystemExit(f"check-helper-reachability: caller is not a shipped script: {helper}: {caller_rel}")
++            caller_source = selected_owner(row["caller"], helper, "caller")[1]
++            if applicability == "internal-library" and Path(caller_rel).suffix == ".py":
++                if not captured_python_library(helper, caller_source):
++                    raise SystemExit(f"check-helper-reachability: caller does not capture/load {helper}: {caller_rel}")
++            elif Path(caller_rel).suffix != ".sh" or not caller_invokes(helper, caller_source):
++                raise SystemExit(f"check-helper-reachability: caller does not invoke {helper}: {caller_rel}")
++        elif caller_rel != "-":
++            raise SystemExit(f"check-helper-reachability: nonautomatic helper declares caller: {helper}")
+ 
+ if not census_only:
+     # These bounded source probes execute the documented Python commands from
+@@ -850,5 +964,6 @@ print(("HELPER_REACHABILITY_CENSUS=PASS " if census_only else "HELPER_REACHABILI
+       f"modes={len(mode_rows)}/{sum(len(modes) for modes in implemented_mode_sets.values())} "
+       "enumeration=package-contract.artifact_payload_entries full_path_sets=equal projections=2 " +
+       f"owner_commit={authority_commit} owner_blob={owner_blob} " +
+-      f"owner_sha256={hashlib.sha256(builder_buffer).hexdigest()}")
++      f"owner_sha256={hashlib.sha256(builder_buffer).hexdigest()} "
++      "role_exception=standalone-host-runtime-view source_procedures=2 no_profile_activation=true")
+ PY
+diff --git a/scripts/package-contract.py b/scripts/package-contract.py
+index 85634ae0fa36f465609df6b492873ecebd2547dc..6b96a9a85cee5c302fb7bc4310931de7e013a9cb 100755
+--- a/scripts/package-contract.py
++++ b/scripts/package-contract.py
+@@ -902,6 +902,76 @@ def ordinary_claim_projection(raw: bytes) -> bytes:
+         if (name not in generated_definitions
+                 or ast.dump(generated_definitions[name]) != ast.dump(nodes[indices[name]])):
+             raise ContractError("ordinary claim changed a retained public/history body: " + name)
++    return _ordinary_claim_interval_projection(result)
++
++
++def _ordinary_claim_interval_projection(raw: bytes) -> bytes:
++    """Keep the live interval observer behind the already-closed C02 acquisition.
++
++    The public materializer first requires its operation-local live capability.
++    The ordinary acquisition cannot issue that capability. Retain all public,
++    historical and existing-effect bodies; select only this private observer.
++    """
++    tree = ast.parse(raw)
++    lines = raw.splitlines(keepends=True)
++    definitions = {node.name: node for node in tree.body if isinstance(node, ast.FunctionDef)}
++    pins = {
++        "_c02_project_owned_interval_v1": (4531, "3a7ffba1c823d3d4bd5a58f098446553cd5c69ddc49e518794029baaf248c7ff"),
++        "_c02_acquired_operation_v1": (684, "aac6482adc96619b93acfc32ccc278482986b883ed202075b66a7166b631e8b6"),
++        "_c02_require_live_operation_v1": (297, "7ee99625eb3542f0d499c911ec8612443bef34a012823758d8bcae05422016f9"),
++        "materialize_c02_owner_revisions_v1": (7063, "a3b967de2c7e39c7e13e3aebcdc5dc99df95c043027adb51aa1599cda643f4e1"),
++    }
++    for name, pin in pins.items():
++        if name not in definitions:
++            raise ContractError("ordinary C02 interval source owner is absent")
++        node = definitions[name]
++        part = b"".join(lines[_projection_start(node)-1:node.end_lineno])
++        require_equal("ordinary C02 interval exact source: " + name,
++                      (len(part), hashlib.sha256(part).hexdigest()), pin)
++    live = "_C02_LIVE_OPERATION_V1"
++    declarations = [node for node in tree.body if isinstance(node, ast.Assign)
++                    and _projection_targets(node) == {live}]
++    expected = ast.parse(live + " = _c02_contextvars.ContextVar('claim_owned_c02_operation', default=None)").body[0]
++    if len(declarations) != 1 or ast.dump(declarations[0]) != ast.dump(expected):
++        raise ContractError("ordinary C02 live-operation initialization changed")
++    parents = {id(child): node for node in ast.walk(tree) for child in ast.iter_child_nodes(node)}
++    reads = []
++    for node in ast.walk(tree):
++        if not isinstance(node, ast.Name) or node.id != live:
++            continue
++        if node is declarations[0].targets[0]:
++            continue
++        parent = parents.get(id(node))
++        call = parents.get(id(parent))
++        if (not isinstance(node.ctx, ast.Load) or not isinstance(parent, ast.Attribute)
++                or parent.attr != "get" or not isinstance(call, ast.Call)
++                or call.func is not parent or call.args or call.keywords):
++            raise ContractError("ordinary C02 live operation regained a setter or alias")
++        reads.append(node)
++    allowed_reads = [node for name in ("_c02_acquired_operation_v1", "_c02_require_live_operation_v1")
++                     for node in ast.walk(definitions[name]) if isinstance(node, ast.Name) and node.id == live]
++    if len(reads) != 2 or {id(node) for node in reads} != {id(node) for node in allowed_reads}:
++        raise ContractError("ordinary C02 live operation gained an unsupported consumer")
++    observer = "_c02_project_owned_interval_v1"
++    uses = [node for node in ast.walk(tree) if isinstance(node, ast.Name) and node.id == observer]
++    caller_uses = [node for node in ast.walk(definitions["materialize_c02_owner_revisions_v1"])
++                   if isinstance(node, ast.Name) and node.id == observer]
++    if len(uses) != 1 or uses != caller_uses:
++        raise ContractError("ordinary C02 interval observer gained an unsupported consumer")
++    if any(isinstance(node, ast.Constant) and type(node.value) is str
++           and (live in node.value or observer in node.value) for node in ast.walk(tree)):
++        raise ContractError("ordinary C02 interval has an indirect consumer")
++    node = definitions[observer]
++    # Preserve the private signature and explanatory docstring. The same live
++    # capability check supplies the original refusal; an unexpected return
++    # remains closed rather than interpreting caller-supplied interval facts.
++    first = node.body[1].lineno-1
++    lines[first:node.end_lineno] = [
++        b"    _c02_require_live_operation_v1(context)\n",
++        b"    raise RotationError('C02 accepting effect requires the existing owned-stdio live operation')\n",
++    ]
++    result = b"".join(lines)
++    ast.parse(result)
+     return result
+ 
+ 
+@@ -1290,6 +1360,7 @@ def ordinary_compiler_projection(raw: bytes) -> bytes:
+     result = b"".join(chunks)
+     ast.parse(result)
+     result = _ordinary_compiler_observation_projection(result)
++    result = _ordinary_compiler_envelope_projection(result)
+     # The five unavailable acquisitions were the sole subprocess consumers.
+     # Keep the full compiler import in its repository/source owner.
+     generated = ast.parse(result)
+@@ -1301,6 +1372,67 @@ def ordinary_compiler_projection(raw: bytes) -> bytes:
+     return result.replace(b"import subprocess\n", b"", 1)
+ 
+ 
++def _ordinary_compiler_envelope_projection(raw: bytes) -> bytes:
++    """Retain lazy native envelope entry; its closed acquisition never yields."""
++    tree = ast.parse(raw)
++    lines = raw.splitlines(keepends=True)
++    definitions = {node.name: node for node in tree.body if isinstance(node, ast.FunctionDef)}
++    pins = {
++        "_observe_native_sources_v2": (2426, "3bb1a7946a27c0a267628ba1452955e3304eed493990c30dd799d440ae0033ec"),
++        "observe_native_run_v1": (641, "3b292fa86644d16ceb30163f52ca48622a3e65221146b7e38c223f8ec9828b08"),
++    }
++    for name, pin in pins.items():
++        if name not in definitions:
++            raise ContractError("ordinary compiler envelope owner is absent")
++        node = definitions[name]
++        part = b"".join(lines[_projection_start(node)-1:node.end_lineno])
++        require_equal("ordinary compiler envelope exact source: " + name,
++                      (len(part), hashlib.sha256(part).hexdigest()), pin)
++    continuity = definitions.get("_native_continuity")
++    if (continuity is None or not isinstance(continuity.body[-1], ast.Raise)
++            or any(isinstance(node, (ast.Return, ast.Yield, ast.YieldFrom))
++                   for node in ast.walk(continuity))):
++        raise ContractError("ordinary compiler envelope acquisition is no longer closed")
++    node = definitions["_observe_native_sources_v2"]
++    entries = [item for item in node.body if isinstance(item, ast.With)]
++    if len(entries) != 1:
++        raise ContractError("ordinary compiler envelope entry changed")
++    # Keep the None guard, private list creation, argument evaluation and actual
++    # context entry. Its body and closing envelope checks cannot be reached.
++    first = entries[0].body[0].lineno-1
++    lines[first:node.end_lineno] = [
++        b"        yield raw  # Existing acquisition above never yields in this package profile.\n",
++    ]
++    result = b"".join(lines)
++    generated = ast.parse(result)
++    generated_lines = result.splitlines(keepends=True)
++    closed_profiles = {
++        "_NATIVE_REQUIRE_VERIFICATION_EQUIVALENCE": (189, "d329f9d48c57a99591ac4ee9bfdb9a746f0804c32c93e18413d5e71b94f95c13"),
++        "_NATIVE_COMBINED_CURRENT_PAIR_V1": (181, "aa0f9b15870492e5e3b0c36243e26477069c1b73f22b98fc38fae6fd3906cad1"),
++    }
++    declarations = [node for node in generated.body if isinstance(node, ast.Assign)
++                    and _projection_targets(node) & closed_profiles.keys()]
++    if len(declarations) != len(closed_profiles):
++        raise ContractError("ordinary compiler envelope profile declarations changed")
++    targets = {id(target) for node in declarations for target in node.targets}
++    if any((isinstance(node, ast.Name) and node.id in closed_profiles and id(node) not in targets)
++           or (isinstance(node, ast.Constant) and type(node.value) is str
++               and any(name in node.value for name in closed_profiles)) for node in ast.walk(generated)):
++        raise ContractError("ordinary compiler envelope profile regained a consumer")
++    for node in sorted(declarations, key=lambda item: item.lineno, reverse=True):
++        names = _projection_targets(node)
++        if len(names) != 1:
++            raise ContractError("ordinary compiler envelope profile shares an assignment")
++        name = next(iter(names))
++        part = b"".join(generated_lines[node.lineno-1:node.end_lineno])
++        require_equal("ordinary compiler envelope exact profile: " + name,
++                      (len(part), hashlib.sha256(part).hexdigest()), closed_profiles[name])
++        del generated_lines[node.lineno-1:node.end_lineno]
++    result = b"".join(generated_lines)
++    ast.parse(result)
++    return result
++
++
+ def ordinary_source_projections(root: Path, *, write: bool = False) -> None:
+     """Check the actual source/Git discovery population, or explicitly regenerate it."""
+     generated = {
+@@ -1408,6 +1540,13 @@ def artifact_payload_entries(
+         name = path.as_posix()
+         if name == "scripts/host-runtime-view.py" and role == "canonical_plugin":
+             continue
++        if name == "references/repo-state-comparison.md" and role == "canonical_plugin":
++            # This new constructor row applies only to the source/Git and
++            # standalone populations; canonical has neither row nor executable.
++            row = b'helper-route: scripts/host-runtime-view.py|R|granted-pro-profile|references/routing.md#captured-ordinary-procedures|-|<command> <source-roots> <data-roots> <repo>|no-runtime-grant\n'
++            if data.count(row) != 1:
++                raise ContractError("standalone constructor applicability row changed")
++            data = data.replace(row, b"", 1)
+         if name == "scripts/compile-work-graph.py":
+             data = ordinary_compiler_projection(data)
+         elif name == "scripts/route-ordinary.py":
+@@ -1935,7 +2074,8 @@ def main(argv: list[str]) -> int:
+     root = Path(args.repo_root).resolve()
+     try:
+         contract = validate_contract(root)
+-        ordinary_source_projections(root, write=args.write_ordinary_projections)
++        if args.write_ordinary_projections:
++            ordinary_source_projections(root, write=True)
+         if args.build:
+             paths = build_artifacts(root, Path(args.build).resolve(), contract)
+             for path in paths:
+diff --git a/skills/implementaudit/references/repo-state-comparison.md b/skills/implementaudit/references/repo-state-comparison.md
+index 2c2ed7f53c6082d20893dcbc40fdbc0c176703e8..7a350d0f893869ff7e35922ab11d80c1c071548c 100644
+--- a/skills/implementaudit/references/repo-state-comparison.md
++++ b/skills/implementaudit/references/repo-state-comparison.md
+@@ -790,3 +790,7 @@ The checks use the shell host's `readlink`, `od`, `tr`, `cmp`, Linux `stat` and
+ utilities. They install nothing and do not authenticate native host effects or
+ defend against arbitrary same-principal replacement of trusted host executables
+ or their installation registrations.
++
++helper-route: scripts/route-ordinary.py|R|ordinary-route|references/routing.md#captured-ordinary-procedures|-|<command> <binding-arguments>|current-source
++helper-route: scripts/route_request_policy.py|I|route-request|references/routing.md#inputs-and-command-discipline|scripts/route-ordinary.py|none|no-authority
++helper-route: scripts/host-runtime-view.py|R|granted-pro-profile|references/routing.md#captured-ordinary-procedures|-|<command> <source-roots> <data-roots> <repo>|no-runtime-grant
+diff --git a/skills/implementaudit/references/routing.md b/skills/implementaudit/references/routing.md
+index 8dd941dc298393bd12948b7ef7b61c215bb206c6..1f3152c5f183cdc37280b53036ae148b2ad7d85a 100644
+--- a/skills/implementaudit/references/routing.md
++++ b/skills/implementaudit/references/routing.md
+@@ -550,3 +550,47 @@ those duties arise. Source reads, protocol completion and local construction do
+ not establish installation, host activation, native lifecycle, READY/JOIN,
+ whole-run completion or acceptance. Preserve each historical result at its
+ original subject during package change or rollback.
++
++### Captured ordinary procedures
++
++For an ordinary-route command, run the source-authorized stdin bridge for
++scripts/route-ordinary.py below. Its path, expected_bytes, expected_sha256,
++original seven-field identity and command arguments are
++fixed by independent receiving before launch; stdin supplies only source bytes.
++Keep the original capture and current-source closing checks described above.
++--help is a separate non-authorizing diagnostic, never proof of owned effects.
++
++```python
++import hashlib, sys, types
++raw = sys.stdin.buffer.read(expected_bytes + 1)
++if len(raw) != expected_bytes or hashlib.sha256(raw).hexdigest() != expected_sha256:
++    raise SystemExit("selected route source differs")
++module = types.ModuleType("__main__")
++module.__file__ = path
++module.__package__ = None
++module.__spec__ = None
++module._R0033_RECEIVED_SOURCE_V1 = (path, raw, identity)
++sys.modules["__main__"] = module
++sys.argv = [path, *arguments]
++exec(compile(raw, path, "exec", dont_inherit=True, optimize=sys.flags.optimize), module.__dict__)
++```
++
++For a separately granted-pro-profile procedure, scripts/host-runtime-view.py
++is a standalone-only R helper with an external governed API caller. Capture and
++authorize that constructor as host_view; its selected source and actual
++operation grant fix command, source_roots, data_roots and absolute repo string.
++Use its context-managed API, join the child, then withhold output, error and
++status until context exit and every original source capture closes unchanged:
++
++```python
++with host_view.prepare(command, readonly_roots=source_roots,
++        writable_roots=data_roots, cwd=repo, profile="chatgpt-pro-private-root-v1") as view:
++    process = view["spawn"]()
++    output, error = process.communicate(input=received_stdin)
++    status = process.returncode
++```
++
++This supplies no-runtime-grant. Missing or uncertain return holds effect
++reconciliation; neither an automatic retry nor a fabricated completion is
++permitted. The canonical role has no constructor. Reachability/census checks
++parse these procedures; they never activate a profile or invoke this API.
+diff --git a/tests/helper-reachability-custody.py b/tests/helper-reachability-custody.py
+index 45cc484acd3a598c020aab8c6b2a6496ff9255f7..ef6ad28f1184add84493cd388233767df2c8a873 100644
+--- a/tests/helper-reachability-custody.py
++++ b/tests/helper-reachability-custody.py
+@@ -3,7 +3,7 @@
+ Hooks replace bounded I/O/result boundaries only; the checked program and its
+ committed package owner remain unchanged. No native policy or worker is used.
+ """
+-import builtins, contextlib, hashlib, io, json, sys, tempfile
++import builtins, contextlib, hashlib, io, json, re, subprocess, sys, tempfile
+ from pathlib import Path
+ from unittest.mock import patch
+ 
+@@ -15,9 +15,13 @@ program=compile(source,str(checker),'exec')
+ builder=(repo/'scripts/package-contract.py').resolve()
+ expected=builder.read_bytes()
+ real_read=Path.read_bytes; real_compile=builtins.compile; real_exec=builtins.exec
++real_popen=subprocess.Popen
+ results=[]
++failures=[]
++collected={}
++roles=('canonical_plugin','standalone_compatibility')
+ 
+-def case(kind,success,diagnostic=''):
++def case(kind,success,diagnostic='',projection=None):
+     reads=0; compiled=[]
+     with tempfile.TemporaryDirectory(prefix='r001e-byte-witness-') as raw:
+         witness=Path(raw)/'altered-code-executed.txt'
+@@ -39,7 +43,12 @@ def case(kind,success,diagnostic=''):
+                 real_exec(code,scope,locals_scope,**kwargs)
+                 original=scope['artifact_payload_entries']
+                 def entries(root,role,contract):
+-                    value=original(root,role,contract)
++                    # Freeze the real collector's immutable result once in
++                    # this census process, then copy its list for each control.
++                    # Every case still authenticates and compiles the owner.
++                    if role not in collected:
++                        collected[role]=tuple(original(root,role,contract))
++                    value=list(collected[role])
+                     if role=='standalone_compatibility':
+                         if kind=='executable-projection-divergence':
+                             value.append(('scripts/unclassified.opaque',b'unknown executable\n',0o755))
+@@ -49,26 +58,59 @@ def case(kind,success,diagnostic=''):
+                             value=[(p,d.replace(b'|S|stack-diagnosis|',b'|R|stack-diagnosis|') if p=='references/repo-state-comparison.md' else d,m) for p,d,m in value]
+                         elif kind=='governor-command-projection-divergence':
+                             value=[(p,d.replace(b'python -I -B scripts/resolve-internal-skill.py',b'echo python -I -B scripts/resolve-internal-skill.py') if p=='references/routing.md' else d,m) for p,d,m in value]
+-                    return value
++                    return projection(role,value) if projection is not None else value
+                 scope['artifact_payload_entries']=entries
+                 return
+             return real_exec(code,scope,locals_scope,**kwargs)
++        def popen(argv,*args,**kwargs):
++            # These controls parse projected sources only. Any constructor,
++            # helper, worker or other non-Git subprocess is an unexpected effect.
++            assert isinstance(argv,(list,tuple)) and argv and argv[0]=='git',argv
++            return real_popen(argv,*args,**kwargs)
+         out=io.StringIO(); err=io.StringIO(); code=0
+         argv=['checker-python',str(repo),str(repo),bash,'1']
+-        with patch.object(sys,'argv',argv),patch.object(Path,'read_bytes',read),patch.object(builtins,'compile',compile_buffer),patch.object(builtins,'exec',execute),contextlib.redirect_stdout(out),contextlib.redirect_stderr(err):
++        with patch.object(sys,'argv',argv),patch.object(Path,'read_bytes',read),patch.object(builtins,'compile',compile_buffer),patch.object(builtins,'exec',execute),patch.object(subprocess,'Popen',popen),contextlib.redirect_stdout(out),contextlib.redirect_stderr(err):
+             try: real_exec(program,{'__name__':'__main__'})
+             except SystemExit as exc:
+                 code=exc.code if isinstance(exc.code,int) else 1
+                 if isinstance(exc.code,str): err.write(exc.code)
+         output=out.getvalue()+err.getvalue()
+-        record={'case':kind,'exit':code,'builder_reads':reads,'compiled_sha256':compiled,'altered_code_executed':witness.exists(),'stdout_stderr':output}
++        observed=(code==0)==success and diagnostic in output
++        record={'case':kind,'exit':code,'expected_success':success,'expected_diagnostic':diagnostic,
++                'discriminator_observed':observed,'builder_reads':reads,'compiled_sha256':compiled,
++                'altered_code_executed':witness.exists(),'stdout_stderr':output}
+         results.append(record)
+-        assert (code==0)==success and diagnostic in output,record
++        if not observed:failures.append(kind)
+         assert not witness.exists(),record
+         if kind.endswith('read-substitution'): assert compiled==[],record
+         else: assert compiled==[hashlib.sha256(expected).hexdigest()],record
+         print(json.dumps(record),flush=True)
+ 
++
++def changed_once(raw,before,after):
++    assert before != after and raw.count(before)==1,(before,raw.count(before))
++    return raw.replace(before,after,1)
++
++
++def projected_member_case(kind,roles,member,mutate,diagnostic):
++    """Change only collector-result bytes, after real source-pair receiving.
++
++    No source owner, builder, checker or expected companion identity is
++    repinned. Both roles remain actual builder products outside the explicit
++    mutation. Census-only execution does not activate a constructor or route.
++    """
++    changed=[]
++    def projection(role,entries):
++        if role not in roles:
++            return entries
++        path=('skills/implementaudit/' if role=='canonical_plugin' else '')+member
++        assert sum(name==path for name,_raw,_mode in entries)==1,path
++        changed.append(role)
++        return [(name,mutate(raw) if name==path else raw,mode) for name,raw,mode in entries]
++    case(kind,False,diagnostic,projection)
++    assert sorted(changed)==sorted(roles),(kind,changed,roles)
++
++
+ case('exact-owner-positive',True,'full_path_sets=equal projections=2')
+ case('authority-read-substitution',False,'not its committed authority')
+ case('post-preflight-read-substitution',False,'package owner differs')
+@@ -76,4 +118,144 @@ case('executable-projection-divergence',False,'executable projection parity diff
+ case('mode-projection-divergence',False,'executable projection parity differs')
+ case('classification-projection-divergence',False,'classification projection parity differs')
+ case('governor-command-projection-divergence',False,'route owner projection parity differs')
+-print('custody/projection controls: 7/7; synthetic maintained-consumer scope only')
++
++# These four retained negatives originally changed the full source shell. The
++# package owner's full-owner join now refuses that source before the capture
++# checker. Apply the identical defects to the actual derived per-role shell so
++# each original caller predicate still receives its intended negative input.
++for role in roles:
++    for mutation in ('wrong-buffer','missing-digest','wrong-owner','broken-statement'):
++        def mutate(raw,mutation=mutation):
++            if mutation=='wrong-owner':
++                before=re.search(rb'(?m)^expected_bytes = [0-9]+$',raw).group()
++                after=b'expected_bytes = '+str(int(before.split(b' = ')[1])+1).encode()
++            else:
++                before,after={
++                    'wrong-buffer':(b'exec(compile(raw, str(path), "exec",',b'exec(compile(b"", str(path), "exec",'),
++                    'missing-digest':(b'hashlib.sha256(raw).hexdigest() != expected_sha256',b'False'),
++                    'broken-statement':(b'exec(compile(raw, str(path), "exec",',b'exec\n(compile(raw, str(path), "exec",'),
++                }[mutation]
++            return changed_once(raw,before,after)
++        projected_member_case('shell-capture-'+mutation+'-'+role,(role,),
++                              'scripts/claim-run.sh',mutate,
++                              'caller does not invoke claim-run-rotation.py: scripts/claim-run.sh')
++
++# Retain the historical-mode discriminator at the same downstream seam. Its
++# source mutation is otherwise preempted by the full-owner source-pair guard.
++def missing_history(raw):
++    before=b'--resolve-retained-continuity-predecessor'
++    assert before in raw
++    return raw.replace(before,b'--not-retained-history')
++projected_member_case('R39-HISTORY-FALSE',roles,'scripts/claim-run.sh',missing_history,
++                      'mode applicability not implemented: claim-run.sh --resolve-retained-continuity-predecessor')
++
++# Receive exactly one standalone-only constructor and its declaration. The
++# existing executable/mode/classification divergence controls above retain the
++# separate guard against unrelated role deltas.
++constructor='scripts/host-runtime-view.py'
++constructor_row=(b'helper-route: scripts/host-runtime-view.py|R|granted-pro-profile|'
++                 b'references/routing.md#captured-ordinary-procedures|-|'
++                 b'<command> <source-roots> <data-roots> <repo>|no-runtime-grant\n')
++for mutation in ('missing','nonexecutable','canonical-leakage'):
++    changed=[]
++    def projection(role,entries,mutation=mutation):
++        expected_role='canonical_plugin' if mutation=='canonical-leakage' else 'standalone_compatibility'
++        if role!=expected_role:
++            return entries
++        changed.append(role)
++        if mutation=='canonical-leakage':
++            raw=next(data for path,data,_mode in collected['standalone_compatibility'] if path==constructor)
++            return entries+[('skills/implementaudit/'+constructor,raw,0o755)]
++        assert sum(path==constructor for path,_raw,_mode in entries)==1
++        if mutation=='missing':
++            return [item for item in entries if item[0]!=constructor]
++        return [(path,data,0o644 if path==constructor else mode) for path,data,mode in entries]
++    case('constructor-'+mutation,False,'executable projection parity differs',projection)
++    assert len(changed)==1,(mutation,changed)
++
++projected_member_case('constructor-row-canonical-leakage',('canonical_plugin',),
++                      'references/repo-state-comparison.md',lambda raw:raw+constructor_row,
++                      'classification projection parity differs')
++for mutation,replacement,diagnostic in (
++        ('missing',b'','classification projection parity differs'),
++        ('wrong-class',constructor_row.replace(b'|R|',b'|S|'),
++         'captured procedural edge absent: host-runtime-view.py')):
++    projected_member_case('constructor-row-'+mutation,('standalone_compatibility',),
++                          'references/repo-state-comparison.md',
++                          lambda raw,replacement=replacement:changed_once(raw,constructor_row,replacement),diagnostic)
++projected_member_case('constructor-byte-drift',('standalone_compatibility',),constructor,
++                      lambda raw:raw+b'\n# constructed byte drift\n',
++                      'captured procedural edge absent: host-runtime-view.py')
++
++# Shared guidance changes in both roles reach the typed procedure receiver;
++# single-role changes retain the earlier independent owner-parity predicate.
++projected_member_case('shared-instruction-owner-divergence',('standalone_compatibility',),
++                      'references/routing.md',lambda raw:raw+b'\nFixture-only owner divergence.\n',
++                      'route owner projection parity differs: references/routing.md')
++constructor_procedure=(b'with host_view.prepare(command, readonly_roots=source_roots,\n'
++                       b'        writable_roots=data_roots, cwd=repo, profile="chatgpt-pro-private-root-v1") as view:\n'
++                       b'    process = view["spawn"]()\n'
++                       b'    output, error = process.communicate(input=received_stdin)\n'
++                       b'    status = process.returncode')
++without_context=(b'view = host_view.prepare(command, readonly_roots=source_roots,\n'
++                 b'        writable_roots=data_roots, cwd=repo, profile="chatgpt-pro-private-root-v1")\n'
++                 b'process = view["spawn"]()\n'
++                 b'output, error = process.communicate(input=received_stdin)\n'
++                 b'status = process.returncode')
++for name,before,after,helper in (
++        ('route-procedure-wrong-buffer',b'exec(compile(raw, path, "exec",',b'exec(compile(b"", path, "exec",','route-ordinary.py'),
++        ('route-procedure-missing-digest',b'len(raw) != expected_bytes or hashlib.sha256(raw).hexdigest() != expected_sha256',b'len(raw) != expected_bytes','route-ordinary.py'),
++        ('route-procedure-wrong-original-tuple',b'module._R0033_RECEIVED_SOURCE_V1 = (path, raw, identity)',b'module._R0033_RECEIVED_SOURCE_V1 = (path, raw, tuple())','route-ordinary.py'),
++        ('constructor-procedure-wrong-custody',b'writable_roots=data_roots, cwd=repo, profile=',b'writable_roots=source_roots, cwd=repo, profile=','host-runtime-view.py'),
++        ('constructor-procedure-no-context',constructor_procedure,without_context,'host-runtime-view.py'),
++        ('constructor-procedure-no-spawn',b'process = view["spawn"]()',b'process = preexisting_process','host-runtime-view.py'),
++        ('constructor-procedure-no-join',b'output, error = process.communicate(input=received_stdin)',b'output, error = "", ""','host-runtime-view.py'),
++        ('procedure-loses-output-withholding',b'join the child, then withhold output, error and',b'join the child, then publish output, error and','route-ordinary.py'),
++        ('procedure-loses-original-closing',b'every original source capture closes unchanged',b'one current source read closes unchanged','route-ordinary.py')):
++    projected_member_case(name,roles,'references/routing.md',
++                          lambda raw,before=before,after=after:changed_once(raw,before,after),
++                          'captured procedural edge absent: '+helper)
++
++shell_call=re.compile(rb'(?ms)^  run_claim_python "\$rotation_py" -B -c \'\n(.*?)^\' "\$\(dirname "\$0"\)/claim-run-rotation.py" "\$@"$')
++def direct_help(raw):
++    matches=list(shell_call.finditer(raw));assert len(matches)==1
++    match=matches[0]
++    return (raw[:match.start()]+b'  rotation_py=(python)\n  "${rotation_py[@]}" "$(dirname "$0")/claim-run-rotation.py" --help'+raw[match.end():])
++for role in roles:
++    for mutation,change in (
++            ('wrong-wrapper',lambda raw:changed_once(raw,b'  local selected="$1"; shift',b'  local selected="$1"; shift; true')),
++            ('direct-help-substitutes-capture',direct_help)):
++        projected_member_case('shell-'+mutation+'-'+role,(role,),'scripts/claim-run.sh',change,
++                              'caller does not invoke claim-run-rotation.py: scripts/claim-run.sh')
++    projected_member_case('companion-byte-drift-'+role,(role,),'scripts/claim-run-rotation.py',
++                          lambda raw:raw+b'\n# constructed companion drift\n',
++                          'caller does not invoke claim-run-rotation.py: scripts/claim-run.sh')
++
++policy_guard=b'if len(_source) != _ROUTE_REQUEST_POLICY_BYTES or _hashlib.sha256(_source).hexdigest() != _ROUTE_REQUEST_POLICY_SHA256:'
++policy_path=b"_path = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'route_request_policy.py')"
++policy_module=b'    _module = _types.ModuleType(__name__ + ".route_request_policy")'
++policy_invocation=b'_route_request_policy = _load_route_request_policy()'
++def wrong_policy_identity(raw,name):
++    before=re.search(rb'(?m)^'+name+rb' = .+$',raw).group()
++    after=name+(b' = 0' if name.endswith(b'_BYTES') else b" = '"+b'0'*64+b"'")
++    return changed_once(raw,before,after)
++for role in roles:
++    for mutation,change in (
++            ('wrong-size',lambda raw:wrong_policy_identity(raw,b'_ROUTE_REQUEST_POLICY_BYTES')),
++            ('wrong-digest',lambda raw:wrong_policy_identity(raw,b'_ROUTE_REQUEST_POLICY_SHA256')),
++            ('uncaptured-buffer',lambda raw:changed_once(raw,b'exec(compile(_source, _path, "exec"),',b'exec(compile(b"", _path, "exec"),')),
++            ('wrong-sibling',lambda raw:changed_once(raw,policy_path,policy_path.replace(b'route_request_policy.py',b'other_policy.py'))),
++            ('guard-disabled',lambda raw:changed_once(raw,policy_guard,b'if False and ('+policy_guard[3:-1]+b'):')),
++            ('guard-inverted',lambda raw:changed_once(raw,policy_guard,policy_guard.replace(b' != ',b' == '))),
++            ('buffer-overwritten-after-capture',lambda raw:changed_once(raw,policy_module,b'    _source = b""\n'+policy_module)),
++            ('sibling-overwritten-before-open',lambda raw:changed_once(raw,policy_path,policy_path+b"\n    _path = '/outside-package/route_request_policy.py'")),
++            ('loader-never-invoked',lambda raw:changed_once(raw,policy_invocation,b'_route_request_policy = None')),
++            ('loader-dead-invocation',lambda raw:changed_once(raw,policy_invocation,b'if False:\n    '+policy_invocation)),
++            ('identity-reassigned-after-call',lambda raw:changed_once(raw,policy_invocation,policy_invocation+b'\n_ROUTE_REQUEST_POLICY_BYTES = 0'))):
++        projected_member_case('policy-'+mutation+'-'+role,(role,),'scripts/route-ordinary.py',change,
++                              'caller does not capture/load route_request_policy.py: scripts/route-ordinary.py')
++    projected_member_case('policy-byte-drift-'+role,(role,),'scripts/route_request_policy.py',
++                          lambda raw:raw+b'\n# constructed policy drift\n',
++                          'caller does not capture/load route_request_policy.py: scripts/route-ordinary.py')
++print('custody/projection controls: '+str(len(results)-len(failures))+'/'+str(len(results))+'; synthetic maintained-consumer scope only')
++assert not failures,'intended discriminators absent: '+', '.join(failures)
+diff --git a/tests/helper-reachability-successor.py b/tests/helper-reachability-successor.py
+index 13711233412715f6323047b0611d22caff8e643a..ec43a2992f2fde205ff3f78078ca7075f33fd6f5 100644
+--- a/tests/helper-reachability-successor.py
++++ b/tests/helper-reachability-successor.py
+@@ -29,6 +29,10 @@ def make(name):
+         shutil.copytree(repo/directory,root/directory)
+     for name in ('scripts/package-contract.py','scripts/check-helper-reachability.sh','tests/scarce-resource-rehearsal-contract.test.sh','fixtures/scarce-resource-rehearsal/cases.json','fixtures/run-root-example/phases/phase-1.md'):
+         path=root/name; path.parent.mkdir(parents=True,exist_ok=True); shutil.copyfile(repo/name,path)
++    for name in ('SOURCE_MANIFEST.json','skills/implementaudit/scripts/route-transaction.py',
++                 'skills/implementaudit/scripts/route_request_policy.py'):
++        relative='source-peers/route-graph/'+name
++        path=root/relative;path.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(repo/relative,path)
+     subprocess.run(['git','init','--quiet',str(root)],check=True,capture_output=True)
+     return root
+ 
+@@ -41,7 +45,7 @@ def replace(path,old,new):
+ 
+ def append(root,text): write(owner(root),owner(root).read_text(encoding='utf-8')+'\n'+text+'\n')
+ 
+-def run(name,root,success,pattern='',full=False,program=None):
++def run(name,root,success,pattern='',full=False,program=None,resolver_source=None):
+     stage(root)
+     if full:
+         # The full probe now builds a source-bound inventory. Commit only this
+@@ -51,10 +55,17 @@ def run(name,root,success,pattern='',full=False,program=None):
+                         '-c','user.email=route-fixture@example.invalid','commit',
+                         '--quiet','--allow-empty','-m','Constructed helper route fixture'],
+                        check=True,capture_output=True)
+-    args=[bash,str(program or checker)]+([] if full else ['--census-only'])+['--repo-root',str(root)]
+-    result=subprocess.run(args,cwd=repo,env=env,capture_output=True,text=True,timeout=60)
++    if resolver_source is None:
++        args=[bash,str(program or checker)]+([] if full else ['--census-only'])+['--repo-root',str(root)]
++    else:
++        assert full and program is None
++        args=[sys.executable,'-I','-B',str(Path(__file__).resolve()),str(repo),bash,
++              '--projected-resolver',str(root)]
++    result=subprocess.run(args,cwd=repo,env=env,input=resolver_source,capture_output=True,text=True,timeout=60)
+     output=result.stdout+result.stderr
+     record={'case':name,'expected_success':success,'exit':result.returncode,'output':output}
++    if resolver_source is not None:
++        record['projected_resolver_sha256']=hashlib.sha256(resolver_source.encode()).hexdigest()
+     results.append(record)
+     if (result.returncode==0)!=success or pattern not in output:
+         print(json.dumps(record),flush=True)
+@@ -68,6 +79,49 @@ def diagnostic(root,name='fixture-diagnostic.py'):
+         '`python -B <skill-dir>/scripts/'+name+'`. It is not automatic.\n'
+         'helper-route: scripts/'+name+'|S|fixture-diagnosis|R|-|none|not-auto')
+ 
++
++def projected_resolver_probe(root,source):
++    """Retain actual bounded resolver probes after the full-source pin join.
++
++    The checker and its authenticated owner run unchanged. Only each real
++    collector result's resolver bytes are replaced; full source inputs and
++    their pins stay intact. The checker then executes that finite resolver
++    fixture through its normal output/time/process-tree bounds.
++    """
++    import builtins
++    from unittest.mock import patch
++    real_exec=builtins.exec
++    builder=repo/'scripts/package-contract.py'
++    code=checker.read_text(encoding='utf-8').split("<<'PY'\n",1)[1].rsplit('\nPY',1)[0]
++    program=compile(code,str(checker),'exec')
++    changed=[]
++    def execute(code,scope=None,locals_scope=None,**kwargs):
++        if getattr(code,'co_filename',None)==str(builder):
++            real_exec(code,scope,locals_scope,**kwargs)
++            original=scope['artifact_payload_entries']
++            def entries(candidate,role,contract):
++                value=original(candidate,role,contract)
++                member=('skills/implementaudit/' if role=='canonical_plugin' else '')+'scripts/resolve-internal-skill.py'
++                assert sum(path==member for path,_data,_mode in value)==1,member
++                assert next(data for path,data,_mode in value if path==member)!=source
++                changed.append(role)
++                return [(path,source if path==member else data,mode) for path,data,mode in value]
++            scope['artifact_payload_entries']=entries
++            return
++        return real_exec(code,scope,locals_scope,**kwargs)
++    argv=['checker-python',str(root),str(repo),bash,'0']
++    with patch.object(sys,'argv',argv),patch.object(builtins,'exec',execute):
++        try:
++            real_exec(program,{'__name__':'__main__'})
++        finally:
++            if changed:
++                assert changed==['canonical_plugin','standalone_compatibility'],changed
++
++
++if len(sys.argv)==5 and sys.argv[3]=='--projected-resolver':
++    projected_resolver_probe(Path(sys.argv[4]).resolve(),sys.stdin.buffer.read())
++    raise SystemExit(0)
++
+ with tempfile.TemporaryDirectory(prefix='r001e-successor-') as raw:
+     temporary=Path(raw).resolve()
+     p=make('unrouted-python');write(p/'skills/implementaudit/scripts/unrouted-control.py','print(1)\n')
+@@ -166,21 +220,20 @@ with tempfile.TemporaryDirectory(prefix='r001e-successor-') as raw:
+         replace(path,command,command.replace(old,new))
+         run('governor-resolver-'+case,p,False,'governor resolver')
+     p=make('resolver-false-positive')
+-    write(p/'skills/implementaudit/scripts/resolve-internal-skill.py','#!/usr/bin/env python3\nprint("unowned-child.md")\n')
+-    run('resolver-executed-result',p,False,'Python route probe',full=True)
++    run('resolver-executed-result',p,False,'Python route probe',full=True,
++        resolver_source='#!/usr/bin/env python3\nprint("unowned-child.md")\n')
+     p=make('diagnostic-allocates')
+     write(p/'skills/implementaudit/scripts/resolve-durable-identity.py','#!/usr/bin/env python3\nprint("R001E")\n')
+     run('diagnostic-allocation-refusal',p,False,'Python route probe',full=True)
+     p=make('python-output-bound')
+-    write(p/'skills/implementaudit/scripts/resolve-internal-skill.py','import sys\nsys.stdout.write("x"*131072)\nsys.stdout.flush()\n')
+-    run('python-output-bound',p,False,'output limit exceeded',full=True)
++    run('python-output-bound',p,False,'output limit exceeded',full=True,
++        resolver_source='import sys\nsys.stdout.write("x"*131072)\nsys.stdout.flush()\n')
+     p=make('python-timeout-child');pidfile=p/'owned-child.pid'
+     body=('import subprocess,sys,time\nfrom pathlib import Path\n'
+           'child=subprocess.Popen([sys.executable,"-c","import time; time.sleep(45)"],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)\n'
+           'Path('+repr(str(pidfile))+').write_text(str(child.pid))\n'
+           'print("python-route-timeout-control",file=sys.stderr,flush=True)\ntime.sleep(45)\n')
+-    write(p/'skills/implementaudit/scripts/resolve-internal-skill.py',body)
+-    run('python-timeout-child',p,False,'python-route-timeout-control',full=True)
++    run('python-timeout-child',p,False,'python-route-timeout-control',full=True,resolver_source=body)
+     pid=int(pidfile.read_text(encoding='utf-8'))
+     if os.name=='nt':
+         listed=subprocess.run(['tasklist','/FI','PID eq '+str(pid),'/FO','CSV','/NH'],capture_output=True,text=True,check=True)
+diff --git a/tests/helper-reachability.test.sh b/tests/helper-reachability.test.sh
+index d9ad00f1b5d0a79208e162d53819aae9102c1bf5..aad719634ee114d3fa1c270261be238e17061cd3 100755
+--- a/tests/helper-reachability.test.sh
++++ b/tests/helper-reachability.test.sh
+@@ -20,6 +20,13 @@ make_candidate() {
+     "$candidate/fixtures/run-root-example/phases"
+   cp -R "$repo_root/skills" "$candidate/skills"
+   cp "$repo_root/scripts/package-contract.py" "$candidate/scripts/package-contract.py"
++  # Receive exactly the two source peers used by ordinary artifact generation,
++  # not the unrelated native composition population.
++  local peer="source-peers/route-graph" source_member
++  for source_member in SOURCE_MANIFEST.json skills/implementaudit/scripts/route-transaction.py skills/implementaudit/scripts/route_request_policy.py; do
++    mkdir -p "$candidate/$peer/$(dirname "$source_member")"
++    cp "$repo_root/$peer/$source_member" "$candidate/$peer/$source_member"
++  done
+   cp "$repo_root/package/implementaudit-package.json" "$candidate/package/implementaudit-package.json"
+   cp "$repo_root/tests/scarce-resource-rehearsal-contract.test.sh" "$candidate/tests/"
+   cp "$repo_root/fixtures/scarce-resource-rehearsal/cases.json" \
+@@ -156,26 +163,9 @@ grep -Eq 'HELPER_REACHABILITY_CENSUS=PASS population=([0-9]+) examined=\1 modes=
+     exit 1
+   }
+ 
+-for mutation in wrong-buffer missing-digest wrong-owner broken-statement; do
+-  shell_capture="$(make_candidate "shell-capture-$mutation")"
+-  python - "$shell_capture/skills/implementaudit/scripts/claim-run.sh" "$mutation" <<'PYSHELL'
+-from pathlib import Path
+-import sys
+-path, mutation = Path(sys.argv[1]), sys.argv[2]
+-text = path.read_text()
+-old, new = {
+-    "wrong-buffer": ('exec(compile(raw, str(path), "exec",', 'exec(compile(b"", str(path), "exec",'),
+-    "missing-digest": ('hashlib.sha256(raw).hexdigest() != expected_sha256', 'False'),
+-    "wrong-owner": (
+-        'expected_bytes = ' + str(len(path.with_name('claim-run-rotation.py').read_bytes())),
+-        'expected_bytes = ' + str(len(path.with_name('claim-run-rotation.py').read_bytes()) + 1)),
+-    "broken-statement": ('exec(compile(raw, str(path), "exec",', 'exec\n(compile(raw, str(path), "exec",'),
+-}[mutation]
+-assert text.count(old) == 1
+-path.write_text(text.replace(old, new))
+-PYSHELL
+-  expect_fail "shell-capture-$mutation" 'caller does not invoke claim-run-rotation.py: scripts/claim-run.sh' "$shell_capture"
+-done
++# The four shell-capture defects are exercised for both actual artifact roles
++# by helper-reachability-custody.py below. Its collector-result seam preserves
++# their original caller discriminator after the package's full-owner join.
+ 
+ ordered_replacement_modes
+ 
+@@ -520,17 +510,10 @@ p.write_text("\n".join(line for line in text.splitlines() if not line.startswith
+ PYMODE
+ expect_fail R39-HISTORY-MISSING 'missing mode applicability rows: claim-run.sh --resolve-retained-continuity-predecessor' "$missing_history_mode"
+ 
+-false_history_mode="$(make_candidate false-history-mode)"
+-python - "$false_history_mode" <<'PYMODE'
+-from pathlib import Path
+-import sys
+-p=Path(sys.argv[1])/"skills/implementaudit/scripts/claim-run.sh"
+-text=p.read_text(); assert "--resolve-retained-continuity-predecessor" in text
+-p.write_text(text.replace("--resolve-retained-continuity-predecessor", "--not-retained-history"))
+-PYMODE
+-expect_fail R39-HISTORY-FALSE 'mode applicability not implemented: claim-run.sh --resolve-retained-continuity-predecessor' "$false_history_mode"
+-
+-printf 'helper-reachability.test: retained controls passed (dynamic full-path census + modes 27/27 + native-input, nonterminal-yield, ordered-replacement and historical-link controls)\n'
++# R39-HISTORY-FALSE retains its original missing-dispatch predicate through
++# the actual per-role collector-result seam in helper-reachability-custody.py.
+ 
+ python -I -B "$repo_root/tests/helper-reachability-successor.py" "$repo_root" "$BASH"
+ python -I -B "$repo_root/tests/helper-reachability-custody.py" "$repo_root" "$BASH"
++
++printf 'helper-reachability.test: retained controls passed (dynamic full-path census + modes 27/27 + native-input, nonterminal-yield, ordered-replacement and historical-link controls)\n'
+diff --git a/tests/ordinary-claim-profile.py b/tests/ordinary-claim-profile.py
+index fa62960fb7c63dfe8b524cd2a7f0ee4e95d54f63..b5cb0e5e5569c81ef28a2e59d4a36bc5824bc344 100644
+--- a/tests/ordinary-claim-profile.py
++++ b/tests/ordinary-claim-profile.py
+@@ -5,6 +5,7 @@ import ast
+ import contextlib
+ import copy
+ import hashlib
++import importlib.util
+ import json
+ from pathlib import Path
+ import shutil
+@@ -52,6 +53,10 @@ class ProfileControls(unittest.TestCase):
+             exec(compile(target.read_bytes(), str(target), 'exec', dont_inherit=True), module.__dict__)
+             cls.modules.append(module)
+         cls.full, cls.ordinary = cls.modules
++        spec = importlib.util.spec_from_file_location('ordinary_claim_package_owner', ROOT / 'scripts/package-contract.py')
++        cls.package = importlib.util.module_from_spec(spec); spec.loader.exec_module(cls.package)
++        with mock.patch.object(cls.package, '_ordinary_claim_interval_projection', side_effect=lambda raw: raw):
++            cls.interval_predecessor = cls.package.ordinary_claim_pair(ROOT, arguments.role)['claim-run-rotation.py']
+ 
+     @classmethod
+     def tearDownClass(cls):
+@@ -138,6 +143,77 @@ class ProfileControls(unittest.TestCase):
+             replies = [self.message(lambda m=m: m._resolve_native_input_state_v1(NATIVE,value)) for m in self.modules]
+             self.assertEqual(replies,[('NativeInputError','NATIVE_INPUT_EXISTING_OWNER_SELECTION_ABSENT')]*2)
+ 
++    def test_closed_interval_selection_changes_only_its_private_body(self):
++        before, after = (ast.parse(raw) for raw in (self.interval_predecessor, PROJECTED.read_bytes()))
++        defs = lambda tree: {n.name:n for n in tree.body if isinstance(n,(ast.FunctionDef,ast.ClassDef))}
++        old, new = defs(before), defs(after)
++        self.assertEqual(old.keys(), new.keys())
++        self.assertEqual([name for name in old if ast.dump(old[name]) != ast.dump(new[name])],
++                         ['_c02_project_owned_interval_v1'])
++        self.assertEqual([ast.dump(n) for n in before.body if not isinstance(n,(ast.FunctionDef,ast.ClassDef))],
++                         [ast.dump(n) for n in after.body if not isinstance(n,(ast.FunctionDef,ast.ClassDef))])
++        name = '_c02_project_owned_interval_v1'
++        self.assertEqual(ast.dump(old[name].args), ast.dump(new[name].args))
++        self.assertEqual(ast.get_docstring(old[name]), ast.get_docstring(new[name]))
++
++    def test_materializer_initial_live_refusal_precedes_source_or_effect(self):
++        results = []
++        for m in self.modules:
++            calls = []
++            @contextlib.contextmanager
++            def scope(*args):
++                calls.append('git-scope-open')
++                try: yield
++                finally: calls.append('git-scope-close')
++            real_require = m._c02_require_live_operation_v1
++            def require(context):
++                calls.append('live-operation-check')
++                return real_require(context)
++            with contextlib.ExitStack() as patches:
++                patches.enter_context(mock.patch.object(m._CUSTODY, 'git_scope', side_effect=scope))
++                patches.enter_context(mock.patch.object(m, 'fixed_git', return_value='constructed-git-not-invoked'))
++                patches.enter_context(mock.patch.object(m, 'git_environment', return_value={}))
++                patches.enter_context(mock.patch.object(m, '_c02_require_live_operation_v1', side_effect=require))
++                for name in ('rotation_lease', 'native_resume_source', '_c02_project_owned_interval_v1',
++                             'write_blob', 'update_refs'):
++                    patches.enter_context(mock.patch.object(m, name, side_effect=AssertionError('unavailable C02 crossed ' + name)))
++                result = self.message(lambda: m.materialize_c02_owner_revisions_v1(self.context(), 'untrusted-token', {}))
++            results.append((result, calls))
++        self.assertEqual(results[0], results[1])
++        self.assertEqual(results[1], (('RotationError', 'C02 accepting effect requires the existing owned-stdio live operation'),
++                                     ['git-scope-open', 'live-operation-check', 'git-scope-close']))
++
++    def test_selected_interval_refuses_before_any_owner_or_history_read(self):
++        m = self.ordinary
++        with contextlib.ExitStack() as patches:
++            for name in ('_c02_materializer_selection_v1', 'invalidation_record', 'require_anchor',
++                         '_c02_read_correction_v1', '_c02_retained_decisions_v1'):
++                patches.enter_context(mock.patch.object(m, name, side_effect=AssertionError('unavailable interval crossed ' + name)))
++            self.assertEqual(self.message(lambda: m._c02_project_owned_interval_v1(self.context(), {}, {})),
++                             ('RotationError', 'C02 accepting effect requires the existing owned-stdio live operation'))
++
++    def test_interval_projection_rejects_new_setters_aliases_and_consumers(self):
++        variants = {
++            'setter': b'\n_C02_LIVE_OPERATION_V1.set(None)\n',
++            'alias': b'\nnew_operation_alias = _C02_LIVE_OPERATION_V1\n',
++            'read': b'\nnew_operation_read = _C02_LIVE_OPERATION_V1.get()\n',
++            'observer': b'\ndef new_interval_consumer(context, interval, original):\n    return _c02_project_owned_interval_v1(context, interval, original)\n',
++            'indirect': b"\nnew_operation_name = '_C02_LIVE_OPERATION_V1'\n",
++        }
++        for name, addition in variants.items():
++            with self.subTest(name=name), self.assertRaises(self.package.ContractError):
++                self.package._ordinary_claim_interval_projection(self.interval_predecessor + addition)
++        for old, new in (
++            (b"ContextVar('claim_owned_c02_operation', default=None)", b"ContextVar('claim_owned_c02_operation', default=object())"),
++            (b'    operation = _c02_require_live_operation_v1(context)\n    if operation.token',
++             b'    operation = None\n    if operation.token'),
++            (b'    keys = {\'schema\', \'source_owner\', \'source_cutoff\', \'subject\', \'interval_start\', \'interval_end\',',
++             b'    # changed interval owner\n    keys = {\'schema\', \'source_owner\', \'source_cutoff\', \'subject\', \'interval_start\', \'interval_end\','),
++        ):
++            self.assertEqual(self.interval_predecessor.count(old), 1)
++            with self.assertRaises(self.package.ContractError):
++                self.package._ordinary_claim_interval_projection(self.interval_predecessor.replace(old, new, 1))
++
+     def test_absent_durable_source_refusal_is_unchanged(self):
+         replies=[]
+         for m in self.modules:
+diff --git a/tests/ordinary-compiler-observation.py b/tests/ordinary-compiler-observation.py
+index 6ef4aa0bbe6c5f40a55c1eee58f90e512e7f1a5c..4dd30f0e95a3e267bdd8db9922fc29366e51cbc5 100644
+--- a/tests/ordinary-compiler-observation.py
++++ b/tests/ordinary-compiler-observation.py
+@@ -23,6 +23,7 @@ class ObservationControls(unittest.TestCase):
+         cls.scratch=tempfile.TemporaryDirectory(prefix='ordinary-compiler-observation-')
+         HERE=Path(cls.scratch.name)
+         package=load('compiler_projection_package',ROOT/'scripts/package-contract.py')
++        cls.package=package
+         full=(ROOT/'skills/implementaudit/scripts/compile-work-graph.py').read_bytes()
+         # Construct the already received five-acquisition-boundary predecessor
+         # from the current full owner, without the new one-helper selection.
+@@ -32,6 +33,10 @@ class ObservationControls(unittest.TestCase):
+         PATHS=[HERE/'compile-baseline.py',HERE/'compile-selected.py']
+         PATHS[0].write_bytes(baseline);PATHS[1].write_bytes(SELECTED.read_bytes())
+         cls.modules=[load('baseline_compiler',PATHS[0]),load('specialized_compiler',PATHS[1])]
++        with mock.patch.object(package,'_ordinary_compiler_envelope_projection',side_effect=lambda raw:raw):
++            cls.envelope_predecessor=package.ordinary_compiler_projection(full)
++        envelope_path=HERE/'compile-envelope-predecessor.py';envelope_path.write_bytes(cls.envelope_predecessor)
++        cls.envelope_modules=[load('envelope_predecessor',envelope_path),cls.modules[1]]
+         cls.fixture=load('existing_constructed_fixtures',ROOT/'tests/native-work-graph-cases.py')
+         cls.root=Path(cls.scratch.name)/'run';cls.root.mkdir()
+         cls.fixture.write_run(cls.root,*cls.fixture.fixture())
+@@ -77,6 +82,72 @@ class ObservationControls(unittest.TestCase):
+         self.assertEqual(b[0][0],'OK');self.assertEqual(b[1],['sources','compile:preliminary','inputs','compile:complete','yield','sources','inputs'])
+         self.assertEqual([m.read_native_run_v1(self.root) for m in self.modules],[b[0][1]]*2)
+ 
++    def test_closed_envelope_selection_has_exact_private_scope(self):
++        before,after=[ast.parse(raw) for raw in (self.envelope_predecessor,SELECTED.read_bytes())]
++        defs=lambda tree:{n.name:n for n in tree.body if isinstance(n,(ast.FunctionDef,ast.ClassDef))}
++        old,new=defs(before),defs(after);self.assertEqual(old.keys(),new.keys())
++        self.assertEqual([name for name in old if ast.dump(old[name])!=ast.dump(new[name])],['_observe_native_sources_v2'])
++        closed={'_NATIVE_REQUIRE_VERIFICATION_EQUIVALENCE','_NATIVE_COMBINED_CURRENT_PAIR_V1'}
++        def retained(node):
++            return not isinstance(node,(ast.FunctionDef,ast.ClassDef)) and not (
++                isinstance(node,ast.Assign) and any(isinstance(t,ast.Name) and t.id in closed for t in node.targets))
++        self.assertEqual([ast.dump(n) for n in before.body if retained(n)],
++                         [ast.dump(n) for n in after.body if retained(n)])
++        name='_observe_native_sources_v2'
++        self.assertEqual(ast.dump(old[name].args),ast.dump(new[name].args))
++        self.assertEqual(ast.get_docstring(old[name]),ast.get_docstring(new[name]))
++
++    def test_all_native_envelopes_refuse_lazily_before_filesystem_observation(self):
++        names=('observe_native_run_sources_v1','observe_native_run_sources_v2',
++               'observe_native_run_episode_sources_v1','observe_native_run_episode_sources_v2')
++        for name in names:
++            for repository in (None,self.root):
++                replies=[]
++                for m in self.envelope_modules:
++                    with contextlib.ExitStack() as patches:
++                        for leaf in ('_constructed_source_snapshot_v1','_acquire_constructed_read_set_v1',
++                                     '_compile_native_documents_v1'):
++                            patches.enter_context(mock.patch.object(m,leaf,side_effect=AssertionError('unavailable envelope crossed '+leaf)))
++                        manager=getattr(m,name)(self.root,repository)
++                        try:
++                            with manager:self.fail('unavailable envelope yielded')
++                        except m.WorkGraphError as exc:replies.append(str(exc))
++                expected=('native source observation requires actual repository continuity' if repository is None
++                          else 'native static source owner is unavailable or changed')
++                self.assertEqual(replies,[expected,expected],name)
++
++    def test_native_envelope_preserves_argument_evaluation_before_closed_entry(self):
++        outcomes=[]
++        for m in self.envelope_modules:
++            trace=[]
++            class Episode:
++                def __bool__(self):trace.append('episode-truth');return True
++            class Version:
++                def __eq__(self,other):trace.append(('version-equality',other));return True
++            manager=m._observe_native_sources_v2(self.root,self.root,None,None,version=Version(),episode=Episode())
++            self.assertEqual(trace,[],'context-manager construction must remain lazy')
++            try:
++                with manager:self.fail('unavailable envelope yielded')
++            except m.WorkGraphError as exc:result=str(exc)
++            outcomes.append((result,trace))
++        self.assertEqual(outcomes[0],outcomes[1])
++        self.assertEqual(outcomes[1],('native static source owner is unavailable or changed',
++                                     ['episode-truth',('version-equality',2)]))
++
++    def test_envelope_projection_rejects_reopened_acquisition_and_profile_uses(self):
++        raw=self.envelope_predecessor
++        variants=[raw+b'\nnew_profile_use = _NATIVE_REQUIRE_VERIFICATION_EQUIVALENCE\n',
++                  raw+b"\nnew_profile_name = '_NATIVE_COMBINED_CURRENT_PAIR_V1'\n",
++                  raw.replace(b'    sources, episodes, closures = [], [], []\n',
++                              b'    sources, episodes, closures = [], [], []  # owner drift\n',1)]
++        tree=ast.parse(raw);node=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='_native_continuity')
++        lines=raw.splitlines(keepends=True);lines[node.body[-1].lineno-1:node.body[-1].end_lineno]=[b'    return {}\n']
++        variants.append(b''.join(lines))
++        for index,value in enumerate(variants):
++            self.assertNotEqual(value,raw)
++            with self.subTest(index=index),self.assertRaises(self.package.ContractError):
++                self.package._ordinary_compiler_envelope_projection(value)
++
+     def test_optional_episode_outputs_none_and_no_continuity_outputs(self):
+         a,b=[self.observed(m,episode=True) for m in self.modules];self.assertEqual(a,b)
+         self.assertEqual(b[2:],([None],[],[]))
+diff --git a/tests/ordinary-package-projection.py b/tests/ordinary-package-projection.py
+index 472eddb5b062a4f2da4fe8469c269f3fad0086e5..98ba4ddbdf41efbfb1efa94b1f581c769102e47e 100644
+--- a/tests/ordinary-package-projection.py
++++ b/tests/ordinary-package-projection.py
+@@ -210,7 +210,14 @@ def main():
+         check('compiler-all-retained-nonboundary-bodies-exact', all(
+             ast.dump(node, include_attributes=False) == ast.dump(full_definitions[name], include_attributes=False)
+             for name, node in reduced_definitions.items()
+-            if name not in package.ORDINARY_COMPILER_BOUNDARIES | {'_observe_native_run_current_sources_v1'}))
++            if name not in package.ORDINARY_COMPILER_BOUNDARIES | {
++                '_observe_native_run_current_sources_v1', '_observe_native_sources_v2'}))
++        # Actual entry/refusal and source-drift controls are in the focused
++        # tests/ordinary-compiler-observation.py bank for these two selections.
++        name = '_observe_native_sources_v2'
++        check('compiler-native-envelope-retains-exact-context-entry',
++              [ast.dump(node.items[0]) for node in full_definitions[name].body if isinstance(node, ast.With)]
++              == [ast.dump(node.items[0]) for node in reduced_definitions[name].body if isinstance(node, ast.With)])
+         for name in sorted(package.ORDINARY_COMPILER_BOUNDARIES):
+             function = getattr(compiler, name)
+             arguments = {key: None for key, parameter in inspect.signature(function).parameters.items()

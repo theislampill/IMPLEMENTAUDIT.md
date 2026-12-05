@@ -1,0 +1,73 @@
+{
+  "original_commit": "eb26c363f3c30515b7e1a093169911297cc19f71",
+  "original_tree": "eadde7683b23bf84f0b12e5dce02bedb30fa1734",
+  "rows": [
+    {
+      "path": "docs/maintenance/R0034-ORDINARY-PRO-ROUTE.md",
+      "bytes": 15442,
+      "sha256": "f938250f830ed884483d6bdcfa4de98d0f0b54b3a37c10b912eaf67a0bde71f0",
+      "matches_pre_outage": false
+    },
+    {
+      "path": "fixtures/package-contract/source_boundary_test.py",
+      "bytes": 10886,
+      "sha256": "0fc48fc327a4ed2b8e2e7f6813c32858652438b5b566c5fef11566e51dd3cfdd",
+      "matches_pre_outage": true
+    },
+    {
+      "path": "fixtures/semantic-preservation/cases.json",
+      "bytes": 29582,
+      "sha256": "29541ce8053a3b9a9a8825208525ef67c2aa1c7062ab6d35569e02a3f0df6b83",
+      "matches_pre_outage": true
+    },
+    {
+      "path": "scripts/check-helper-reachability.sh",
+      "bytes": 60368,
+      "sha256": "b80944815930ce1312a42b614d949bdc19b235253628a4494657b5816385e86c",
+      "matches_pre_outage": true
+    },
+    {
+      "path": "scripts/package-contract.py",
+      "bytes": 104228,
+      "sha256": "1aa2b540adaa30bea96e7918e05737f7e61192b4e6aea7b33cb448bc1fe06ff4",
+      "matches_pre_outage": true
+    },
+    {
+      "path": "tests/helper-reachability-custody.py",
+      "bytes": 18043,
+      "sha256": "d1b829f0fdbafe0a9faf11a23314a6777ac3d90028115eb1791f888cfff33707",
+      "matches_pre_outage": true
+    },
+    {
+      "path": "tests/helper-reachability-successor.py",
+      "bytes": 15938,
+      "sha256": "941d916cf9fa0385b2f340fe0a24d756c75aa91fa976bd263003fcc9eb9e2f5b",
+      "matches_pre_outage": true
+    },
+    {
+      "path": "tests/helper-reachability.test.sh",
+      "bytes": 24689,
+      "sha256": "11ce606e0df0328eede678eff22227e78d973de6e09b2c4857d19a1a1de9b6b0",
+      "matches_pre_outage": true
+    },
+    {
+      "path": "tests/ordinary-claim-profile.py",
+      "bytes": 24078,
+      "sha256": "93efbb1893d7ede05199c9ec37e37fb34c99136af751a6b3151fa54bfc264b63",
+      "matches_pre_outage": true
+    },
+    {
+      "path": "tests/ordinary-compiler-observation.py",
+      "bytes": 14634,
+      "sha256": "1b4d4ab313f5735e52cce0cc7125ee480b78a59a014d1ad67bb313b7aab3e545",
+      "matches_pre_outage": true
+    },
+    {
+      "path": "tests/ordinary-package-projection.py",
+      "bytes": 17054,
+      "sha256": "c41a47280f9eeb250b61805379db970cb0bb2e6aefca99c9ee927ef8d8f16f7f",
+      "matches_pre_outage": true
+    }
+  ],
+  "scope": "ten changed source/test/pin files exact; operating guide newly authored and requiring fresh receiving; old commit object unavailable"
+}

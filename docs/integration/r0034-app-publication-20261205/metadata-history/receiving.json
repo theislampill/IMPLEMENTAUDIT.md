@@ -1,0 +1,98 @@
+{
+  "state": "FINAL",
+  "disposition": "SCOPED_PASS_METADATA_AND_HISTORY_RECEIVING",
+  "observed_date": "2026-12-05",
+  "original_test_subject": {
+    "commit": "1de9ced29e9e61ab150ad0000392a53baa10ef02",
+    "tree": "01ac1ebb3c96f9cf4be177eda5db40c6368eab9d"
+  },
+  "actual_published_commit": {
+    "sha": "2ff3c94fe495a7ed2d399973f249eb06541c74be",
+    "tree": "01ac1ebb3c96f9cf4be177eda5db40c6368eab9d",
+    "parents": [
+      "b627ef29dceb92b506a9f2c2628d8b1b195e9238"
+    ],
+    "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/git/commits/2ff3c94fe495a7ed2d399973f249eb06541c74be",
+    "html_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/commit/2ff3c94fe495a7ed2d399973f249eb06541c74be"
+  },
+  "actual_local_readback": {
+    "path": "/home/agent/r0034-recovered/api-source",
+    "head": "2ff3c94fe495a7ed2d399973f249eb06541c74be",
+    "tree": "01ac1ebb3c96f9cf4be177eda5db40c6368eab9d",
+    "parents": [
+      "b627ef29dceb92b506a9f2c2628d8b1b195e9238"
+    ],
+    "status": "",
+    "shallow": "true",
+    "selected_source_hashes": {
+      "scripts/package-contract.py": {
+        "bytes": 104228,
+        "sha256": "1aa2b540adaa30bea96e7918e05737f7e61192b4e6aea7b33cb448bc1fe06ff4"
+      },
+      "scripts/check-helper-reachability.sh": {
+        "bytes": 60368,
+        "sha256": "b80944815930ce1312a42b614d949bdc19b235253628a4494657b5816385e86c"
+      },
+      "docs/maintenance/R0034-ORDINARY-PRO-ROUTE.md": {
+        "bytes": 15442,
+        "sha256": "f938250f830ed884483d6bdcfa4de98d0f0b54b3a37c10b912eaf67a0bde71f0"
+      }
+    }
+  },
+  "historical_fixture_commit": {
+    "sha": "94d3da1931bf042e110540564e73288015a80aa6",
+    "tree": "944d5d24710fbeea590ddaac715d8ae1627b763d",
+    "parents": [
+      "9353d04fd707fd83fb0238eac79baffe4dc0743d"
+    ],
+    "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/git/commits/94d3da1931bf042e110540564e73288015a80aa6",
+    "html_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/commit/94d3da1931bf042e110540564e73288015a80aa6"
+  },
+  "remote_compare": {
+    "tool": "github.compare_commits",
+    "repository_full_name": "theislampill/IMPLEMENTAUDIT.md",
+    "base": "94d3da1931bf042e110540564e73288015a80aa6",
+    "head": "b627ef29dceb92b506a9f2c2628d8b1b195e9238",
+    "status": "ahead",
+    "ahead_by": 3,
+    "behind_by": 0,
+    "total_commits": 3,
+    "merge_base_commit": "94d3da1931bf042e110540564e73288015a80aa6"
+  },
+  "original_bundle_head": {
+    "bundle": "recovery/docs/integration/r0034-successor-handoff-20261205/helper-join-v10-frozen/candidate-540a.bundle",
+    "head": "540a34ad32198e8149f68bd5cd1dc69f98a289cb",
+    "advertised_ref": "HEAD",
+    "remote_git_commit_lookup": "404"
+  },
+  "correction": "Earlier local merge-base/ref-containment results were incomplete because the checkout is shallow. They did not establish remote non-ancestry. GitHub authoritative comparison establishes that b627 descends from 94d3 by three commits.",
+  "fixture_dependency": {
+    "path": "tests/ordinary-package-projection.py",
+    "revision": "94d3da1931bf042e110540564e73288015a80aa6",
+    "historical_files": 5,
+    "mandatory_reads": true,
+    "workflow": "validate",
+    "fetch_depth": 0,
+    "resolved_by_existing_first_parent": true
+  },
+  "semantic_fixture_revision_values": [
+    "WORKTREE"
+  ],
+  "literal_1de_or_5a_dependence_in_inspected_source_and_fixtures": false,
+  "additional_parent_needed": false,
+  "source_change_needed_for_metadata_only_recommit": false,
+  "repeat_local_wrappers_needed_solely_for_metadata_change": false,
+  "local_test_execution_claim": "Actual completed local build/preflight/package/helper execution remains at 1de9ced; it is not relabeled as execution at 2ff3c94.",
+  "new_artifact_receiving": "Separate actual build/rebind/receiving at 2ff3c94; not yet credited by this review.",
+  "canonical_ci": "Pending; qualify its actual checked-out commit separately.",
+  "authority_limits": [
+    "No currentness inheritance",
+    "No prior initialization grant inheritance",
+    "No account installation or operational authority",
+    "No native qualification, merge, release, acceptance or R0034 closure"
+  ],
+  "new_tests_run": false,
+  "source_edits": false,
+  "external_writes": false,
+  "owned_processes": "none active; bounded read-only Git process 35819 completed with exit 128 after missing 540a lazy-fetch attempts"
+}

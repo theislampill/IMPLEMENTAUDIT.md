@@ -1,0 +1,118 @@
+{
+  "received_at_utc": "2026-12-05T22:41:20.333572+00:00",
+  "requested_model": null,
+  "actual_model": "unexposed",
+  "disposition": "SCOPED PASS - publication identity and locally rebuilt artifact receiving",
+  "commit": "b73e435dbe4ef0cc1325c44e088ff217dc17ffe7",
+  "tree": "e4eb19cf873d9e2204c40fe03112fdddb232e5af",
+  "parents": [
+    "2ff3c94fe495a7ed2d399973f249eb06541c74be",
+    "e8019e861e547e620f4ec81785692e51e8836d80"
+  ],
+  "source_branch": "pro/r0034-spr-convergence-20261205",
+  "reviewed_equivalent_commit": "05e67bb8ee1e4c080c6c0310ac5d7491c037f5da",
+  "clean_before_after": true,
+  "source_files": 5497,
+  "all_source_bytes_and_modes_exact_reviewed_05": true,
+  "git_objects": [
+    {
+      "kind": "commit",
+      "path": "api-publication/SOURCE-COMMIT.raw",
+      "git_object": "b73e435dbe4ef0cc1325c44e088ff217dc17ffe7",
+      "bytes": 904,
+      "sha256": "bcc5b8244ec55f5671c5f4e32d37f5702599dee9f80bcfbc3676e94c5547ad95",
+      "git_object_id_independently_recomputed": true
+    },
+    {
+      "kind": "tree",
+      "path": "api-publication/SOURCE-ROOT-TREE.raw",
+      "git_object": "e4eb19cf873d9e2204c40fe03112fdddb232e5af",
+      "bytes": 910,
+      "sha256": "04600dabeaa4b97078e73372df35be152eafcd0166e613f1df64c57925697cb0",
+      "git_object_id_independently_recomputed": true
+    }
+  ],
+  "published_API_readback": {
+    "path": "PUBLISHED-SOURCE-READBACK.json",
+    "bytes": 2967,
+    "sha256": "8dbee19d7121b4d884f93dbab71a2f34a4ae289bcc3243cad39d2cb6db485562",
+    "commit_tree_parents_branch_match_fetched_objects": true,
+    "reviewer_made_network_calls": false
+  },
+  "archives": [
+    {
+      "role": "canonical_plugin",
+      "path": "/workspace/scratch/34f8ffa007da/r0034-convergence-47570367371/api-publication/artifacts/IMPLEMENTAUDIT.plugin.zip",
+      "bytes": 652301,
+      "sha256": "a6572af5f9ae57ba10953f097c94763e7caa8dab2d76994a9bd1a4f405b1409e",
+      "members": 77,
+      "inventory": {
+        "bytes": 14975,
+        "sha256": "871da525971134ded30d226fae25d1c131f392d6b8665147127b321fc3c98305"
+      },
+      "source": {
+        "commit": "b73e435dbe4ef0cc1325c44e088ff217dc17ffe7",
+        "tree": "e4eb19cf873d9e2204c40fe03112fdddb232e5af",
+        "worktree_state": "clean"
+      },
+      "unchanged_payload_members": 76,
+      "cap_bytes": 655360,
+      "reserve_bytes": 2000,
+      "additional_margin_bytes": 1059
+    },
+    {
+      "role": "standalone_compatibility",
+      "path": "/workspace/scratch/34f8ffa007da/r0034-convergence-47570367371/api-publication/artifacts/IMPLEMENTAUDIT.skill",
+      "bytes": 652721,
+      "sha256": "f97381781542084396779aabc4adfea6e4a93517a471158d841c1f37774e4c8e",
+      "members": 75,
+      "inventory": {
+        "bytes": 13194,
+        "sha256": "178294339ef3a0772a2c5ccbd5533868601756a948852ed8648017d33d7ed499"
+      },
+      "source": {
+        "commit": "b73e435dbe4ef0cc1325c44e088ff217dc17ffe7",
+        "tree": "e4eb19cf873d9e2204c40fe03112fdddb232e5af",
+        "worktree_state": "clean"
+      },
+      "unchanged_payload_members": 74,
+      "cap_bytes": 655360,
+      "reserve_bytes": 2000,
+      "additional_margin_bytes": 639
+    }
+  ],
+  "actual_members_received": 152,
+  "unchanged_payload_members": 150,
+  "inventory_commit_only_substitutions": 2,
+  "tree_binding_unchanged": true,
+  "local_rebuild": {
+    "record": "api-publication/build/build.json",
+    "bytes": 943,
+    "sha256": "4586e1b7bc02dbb2de95325a6f841b120efc22fc3715f6055e2c8ab4331ce570",
+    "returncode": 0,
+    "seconds": 19.534,
+    "source_clean_unchanged": true,
+    "streams": {
+      "stdout": {
+        "path": "api-publication/build/build.stdout",
+        "bytes": 292,
+        "sha256": "25e4aa6cca111682a181d0371fb63f983fda91aac63e10bb108dcd29be0de568"
+      },
+      "stderr": {
+        "path": "api-publication/build/build.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  },
+  "prior_final_review_unchanged": true,
+  "prior_evidence_index_unchanged": true,
+  "behavior_or_wrapper_replays": 0,
+  "reviewer_product_edits_commits_account_operations": 0,
+  "reviewer_native_controller_operations": 0,
+  "historical_initialization_replays": 0,
+  "prior_failures_skips_unknowns_and_proof_limits_preserved": true,
+  "canonical_full_continuity_installed_native_qualification": "NOT_RECEIVED_NOT_GRANTED",
+  "overall_R0034_acceptance": false,
+  "PR_merge_release_permission": false
+}
