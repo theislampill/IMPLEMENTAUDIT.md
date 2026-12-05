@@ -1,0 +1,32 @@
+{
+  "schema": "spr.portal-contract-focused-execution.v1",
+  "baseline_commit": "f06af074163b33ac5364de6e07f87b6e91266240",
+  "scope": "Existing finite actual portal route; no full-canonical equivalence or native acceptance",
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-B",
+    "tests/work-graph-verifier-cases.py",
+    "--portal-only",
+    "--retain-fixtures",
+    "/tmp/spr-successor-20261205/portal-contract-repair-20261205/focused-portal-v4"
+  ],
+  "cwd": "/tmp/spr-successor-20261205/IMPLEMENTAUDIT.md",
+  "environment_override": {
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "sources_before": {
+    "scripts/portal-event-capture.py": {
+      "bytes": 60314,
+      "sha256": "12dd448bd2dff0d6226ae229e416b2dcad48f4af60da7ef0bfcc8123d11496c7"
+    },
+    "tests/work-graph-verifier-cases.py": {
+      "bytes": 173945,
+      "sha256": "ac29d2a2d177a1e42b3754b5a43da27083a23a154643d6b992df16c3d5589cd9"
+    },
+    "docs/maintenance/R0035-PORTABLE-VERIFIER.md": {
+      "bytes": 51346,
+      "sha256": "0bea02eb52764d764bc6efad2f644aaeb5801f95f99d501a4cfaabdefe933317"
+    }
+  },
+  "started_at": "2026-12-05T18:44:41.847639+00:00"
+}

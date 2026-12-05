@@ -1,0 +1,91 @@
+{
+  "recorded_at": "2026-12-05T19:24:01.475460+00:00",
+  "scope": "Completed local focused gates; canonical pending",
+  "prepared_candidate": "14e0a2ee387a482684011c270d3fbd62d2a24536",
+  "tree": "10add80dd026b95bb15c5c4931fca5d66cb3c10c",
+  "gates": [
+    {
+      "command": [
+        "python",
+        "-B",
+        "scripts/check-durable-identities.py"
+      ],
+      "exit": 0,
+      "stdout": "check-durable-identities: ok\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--cached",
+        "--check"
+      ],
+      "exit": 0
+    },
+    {
+      "check": "compile both changed Python source buffers without writing pycache",
+      "result": "PASS"
+    }
+  ],
+  "focused_terminal": {
+    "schema": "spr.portal-contract-focused-execution.v1",
+    "baseline_commit": "f06af074163b33ac5364de6e07f87b6e91266240",
+    "scope": "Existing finite actual portal route; no full-canonical equivalence or native acceptance",
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-B",
+      "tests/work-graph-verifier-cases.py",
+      "--portal-only",
+      "--retain-fixtures",
+      "/tmp/spr-successor-20261205/portal-contract-repair-20261205/focused-portal-v4"
+    ],
+    "cwd": "/tmp/spr-successor-20261205/IMPLEMENTAUDIT.md",
+    "environment_override": {
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "sources_before": {
+      "scripts/portal-event-capture.py": {
+        "bytes": 60314,
+        "sha256": "12dd448bd2dff0d6226ae229e416b2dcad48f4af60da7ef0bfcc8123d11496c7"
+      },
+      "tests/work-graph-verifier-cases.py": {
+        "bytes": 173945,
+        "sha256": "ac29d2a2d177a1e42b3754b5a43da27083a23a154643d6b992df16c3d5589cd9"
+      },
+      "docs/maintenance/R0035-PORTABLE-VERIFIER.md": {
+        "bytes": 51346,
+        "sha256": "0bea02eb52764d764bc6efad2f644aaeb5801f95f99d501a4cfaabdefe933317"
+      }
+    },
+    "started_at": "2026-12-05T18:44:41.847639+00:00",
+    "exit_code": 0,
+    "completed_at": "2026-12-05T19:22:23.169568+00:00",
+    "sources_after": {
+      "scripts/portal-event-capture.py": {
+        "bytes": 60314,
+        "sha256": "12dd448bd2dff0d6226ae229e416b2dcad48f4af60da7ef0bfcc8123d11496c7"
+      },
+      "tests/work-graph-verifier-cases.py": {
+        "bytes": 173945,
+        "sha256": "ac29d2a2d177a1e42b3754b5a43da27083a23a154643d6b992df16c3d5589cd9"
+      },
+      "docs/maintenance/R0035-PORTABLE-VERIFIER.md": {
+        "bytes": 51346,
+        "sha256": "0bea02eb52764d764bc6efad2f644aaeb5801f95f99d501a4cfaabdefe933317"
+      }
+    },
+    "reviewed_sources_unchanged": true,
+    "streams": {
+      "focused-portal.stdout.log": {
+        "bytes": 66,
+        "sha256": "76651b123cee7fea7cacdc9670d8c89d0fe92231c9429a0a90e5dc4f1bd63748"
+      },
+      "focused-portal.stderr.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  },
+  "scope_limit": "The copied finite fixture is a distinct source occurrence; the final registry metadata was independently received and will be included in full final canonical qualification."
+}

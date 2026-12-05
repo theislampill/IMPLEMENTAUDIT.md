@@ -1,0 +1,70 @@
+{
+  "schema": "spr.independent.portal-v4-terminal-review-inputs.v1",
+  "authority": "NONE",
+  "candidate_commit": "14e0a2ee387a482684011c270d3fbd62d2a24536",
+  "candidate_tree": "10add80dd026b95bb15c5c4931fca5d66cb3c10c",
+  "verdict": "PASS_BOUNDED_AFFECTED_QUALIFICATION",
+  "full_canonical": "NOT_RECEIVED",
+  "files": [
+    {
+      "path": "reviews/registry/FOCUSED-TERMINAL-REVIEW.md",
+      "bytes": 8721,
+      "sha256": "c5ca7bd06a1ab3356eadf972711ca95dd03f608b3b22374c5db6c610bbf08115"
+    },
+    {
+      "path": "reviews/registry/FOCUSED-INDEPENDENT-CHECKS.json",
+      "bytes": 242585,
+      "sha256": "b218df8726693af52816800fabf5c3d72913532027cc394280b2e91220c2e897"
+    },
+    {
+      "path": "reviews/registry/FOCUSED-RETAINED-FILE-MANIFEST.jsonl",
+      "bytes": 4884222,
+      "sha256": "e9668074b8e8b69782f66ae79b11d221e1efe0b1996801b87f229a791936b9f2"
+    },
+    {
+      "path": "reviews/registry/FOCUSED-INITIAL-INVENTORY-CHECK.json",
+      "bytes": 206196,
+      "sha256": "09427c42021d1ce06a7b3590d1e27129b4f262ad55b9a6398d1dff05e83ff37c"
+    },
+    {
+      "path": "FOCUSED-PORTAL-RESULT.json",
+      "bytes": 2100,
+      "sha256": "2626e21aba90ce9f95b65ed8e0d1f2793858001fb9911a75ce3386209988d8a1"
+    },
+    {
+      "path": "focused-portal.stdout.log",
+      "bytes": 66,
+      "sha256": "76651b123cee7fea7cacdc9670d8c89d0fe92231c9429a0a90e5dc4f1bd63748"
+    },
+    {
+      "path": "focused-portal.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "durable-identities.stdout.log",
+      "bytes": 29,
+      "sha256": "9819af5ed9ca56305d24f30928d8a3dca0e6bfadcb3b1ac7e9823217ce8d0c64"
+    },
+    {
+      "path": "durable-identities.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "reviews/registry/FINAL-SOURCE-METADATA-REVIEW.json",
+      "bytes": 10264,
+      "sha256": "ea6a9a19e744c594c6f695a942dd6e01e01f57a6db8235f34ebcf079d383a313"
+    },
+    {
+      "path": "review/COMPATIBILITY-CHECKS.json",
+      "bytes": 11923,
+      "sha256": "fbfaf986c47b36a0cf567ac98f15c28a08e785c4c97a9e02fea87d7516383527"
+    },
+    {
+      "path": "review/FINAL-STAGED-CHECKS.json",
+      "bytes": 4201,
+      "sha256": "cf830cc48c98ee721f254aca0c29244163e9b9a1af0d7832ebe74490a50ecbd2"
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "schema": "spr.completed-focused-receiving-publication.v1",
+  "candidate": "14e0a2ee387a482684011c270d3fbd62d2a24536",
+  "tree": "10add80dd026b95bb15c5c4931fca5d66cb3c10c",
+  "focused": "PASS; actual finite route and complete independent terminal receiving",
+  "canonical": {
+    "run_id": 47559874588,
+    "attempt": 1,
+    "received_status": "in_progress",
+    "terminal_qualification": "UNOBSERVED",
+    "actual_runner_checkout": "UNOBSERVED"
+  },
+  "full_retained_archive": "Separately preserved and undergoing durable publication; not part of the candidate source tree",
+  "files": [
+    {
+      "path": "docs/reviews/spr-final-reconciliation-20261205/v4-qualification/FOCUSED-PORTAL-RESULT.json",
+      "bytes": 2100,
+      "sha256": "2626e21aba90ce9f95b65ed8e0d1f2793858001fb9911a75ce3386209988d8a1",
+      "git_blob_sha": "2efe9d18f4a5cb1eae17464301fb7504215113f0",
+      "sha": "2efe9d18f4a5cb1eae17464301fb7504215113f0"
+    },
+    {
+      "path": "docs/reviews/spr-final-reconciliation-20261205/v4-qualification/FOCUSED-PORTAL-START.json",
+      "bytes": 1184,
+      "sha256": "01ca96dd4c3b00d4e480ce186b48bfa72ec36be567c916ff0131bef54124225c",
+      "git_blob_sha": "e214e727a5bfcc5eba6cdc52167626d4f94bfed4",
+      "sha": "e214e727a5bfcc5eba6cdc52167626d4f94bfed4"
+    },
+    {
+      "path": "docs/reviews/spr-final-reconciliation-20261205/v4-qualification/focused-portal.stdout.log",
+      "bytes": 66,
+      "sha256": "76651b123cee7fea7cacdc9670d8c89d0fe92231c9429a0a90e5dc4f1bd63748",
+      "git_blob_sha": "3fb106c0b258dfe741071f95d96b7286460cf133",
+      "sha": "3fb106c0b258dfe741071f95d96b7286460cf133"
+    },
+    {
+      "path": "docs/reviews/spr-final-reconciliation-20261205/v4-qualification/focused-portal.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "docs/reviews/spr-final-reconciliation-20261205/v4-qualification/LOCAL-GATE-RECEIPT.json",
+      "bytes": 3143,
+      "sha256": "85d7eab47bff2f2984e0d5b14d9e5b557bcdb5ab9a900e2161a38cabf657b11f",
+      "git_blob_sha": "b34e04cba5fd436d1f6fe7153de2046ee942d0be",
+      "sha": "b34e04cba5fd436d1f6fe7153de2046ee942d0be"
+    },
+    {
+      "path": "docs/reviews/spr-final-reconciliation-20261205/v4-qualification/PREPARED-CANDIDATE-COMMIT.json",
+      "bytes": 2080,
+      "sha256": "657f1ff3515e22f052ac182fcce74e5186e790bc108110290cb7492161b26e69",
+      "git_blob_sha": "943e086ff79efa280b5fd391da4d6e78b4911b70",
+      "sha": "943e086ff79efa280b5fd391da4d6e78b4911b70"
+    },
+    {
+      "path": "docs/reviews/spr-final-reconciliation-20261205/v4-qualification/PREPUBLICATION-LIVE-READBACK.json",
+      "bytes": 79901,
+      "sha256": "3928c9e6d0e6b1e212d83ea61cf0f4d0525680eb13a5f9b33a7b2016893c17b0",
+      "git_blob_sha": "16ff0a74b2acde6130bb53a43d5ce3591866aa8e",
+      "sha": "16ff0a74b2acde6130bb53a43d5ce3591866aa8e"
+    },
+    {
+      "path": "docs/reviews/spr-final-reconciliation-20261205/v4-focused-review/FOCUSED-INDEPENDENT-CHECKS.json",
+      "bytes": 242585,
+      "sha256": "b218df8726693af52816800fabf5c3d72913532027cc394280b2e91220c2e897",
+      "git_blob_sha": "e30a806d7fe757fd765d35d2bfdcefa145970bca",
+      "sha": "e30a806d7fe757fd765d35d2bfdcefa145970bca"
+    },
+    {
+      "path": "docs/reviews/spr-final-reconciliation-20261205/v4-focused-review/FOCUSED-INITIAL-INVENTORY-CHECK.json",
+      "bytes": 206196,
+      "sha256": "09427c42021d1ce06a7b3590d1e27129b4f262ad55b9a6398d1dff05e83ff37c",
+      "git_blob_sha": "7d820ac9d3061a6cb8c120798b056dff4765a4af",
+      "sha": "7d820ac9d3061a6cb8c120798b056dff4765a4af"
+    },
+    {
+      "path": "docs/reviews/spr-final-reconciliation-20261205/v4-focused-review/FOCUSED-RETAINED-FILE-MANIFEST.jsonl",
+      "bytes": 4884222,
+      "sha256": "e9668074b8e8b69782f66ae79b11d221e1efe0b1996801b87f229a791936b9f2",
+      "git_blob_sha": "e5cc94481c2af82a41506d956a0cef342e7a4c13",
+      "sha": "e5cc94481c2af82a41506d956a0cef342e7a4c13"
+    },
+    {
+      "path": "docs/reviews/spr-final-reconciliation-20261205/v4-focused-review/FOCUSED-REVIEW-MANIFEST.json",
+      "bytes": 2391,
+      "sha256": "fc9f7b434ad4c6a8fcb0f5fb1aeecd136148b711a75135c4ba72706f8e0a1603",
+      "git_blob_sha": "76537b4986ee0116457a42a5b6416027ced07cec",
+      "sha": "76537b4986ee0116457a42a5b6416027ced07cec"
+    },
+    {
+      "path": "docs/reviews/spr-final-reconciliation-20261205/v4-focused-review/FOCUSED-TERMINAL-REVIEW.md",
+      "bytes": 8721,
+      "sha256": "c5ca7bd06a1ab3356eadf972711ca95dd03f608b3b22374c5db6c610bbf08115",
+      "git_blob_sha": "6d5a8e1875f7dc7f8272a2e1c5c2a94f03fab995",
+      "sha": "6d5a8e1875f7dc7f8272a2e1c5c2a94f03fab995"
+    },
+    {
+      "path": "docs/reviews/spr-final-reconciliation-20261205/v4-qualification/PUBLICATION-AND-CANONICAL-START.json",
+      "bytes": 64909,
+      "sha256": "adc37a6af82304e99417ac8a8243dc7122fff4752aeb255e8af844684d0be576",
+      "git_blob_sha": "378cf5e7d748790612bc63ea692691acf4d0b8ba",
+      "sha": "378cf5e7d748790612bc63ea692691acf4d0b8ba"
+    }
+  ]
+}
