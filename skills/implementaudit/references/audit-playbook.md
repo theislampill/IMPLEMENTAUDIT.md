@@ -149,6 +149,14 @@ assertions, opaque snapshots and self-testing mocks. Establish a one-command
 baseline before risky work. Missing layers include untested API boundaries.
 Prefer focused tests that catch the same defect.
 
+When a material audit judgment depends on identification, semantic transfer,
+domain-to-requirement meaning or a whole-result inference, read the applicable
+`phase-design.md` Conditional evidence distinctions even without a planning
+phase. Keep an immutable packet's admitted evidence/read boundary: if a needed
+source is unavailable within it, return the precise gap for governor
+reconciliation rather than silently widening the packet. Ordinary direct
+authoritative checks retain their existing cheap path.
+
 ## Architecture / Tech Debt
 
 Inspect ownership, coupling, generators, duplication and migration risk.
