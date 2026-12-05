@@ -1,5 +1,5 @@
 {
-  "scope": "Exact retained evidence files; excludes this manifest and subsequent external review/readback occurrences",
+  "scope": "Exact retained evidence files, including source-bound closed observation originals in the native docs/reviews historical owner; excludes this manifest and subsequent external review/readback occurrences",
   "files": [
     {
       "path": "evidence/analytic/ORACLE.md",
@@ -322,72 +322,72 @@
       "sha256": "7ee330457b6928861dd4cc45143b627bdeb20762a0e764473fd9338c0b400d45"
     },
     {
-      "path": "evidence/observations/baseline-README.txt",
+      "path": "../../../reviews/spr-current-20261205/observations/baseline-README.txt",
       "bytes": 11,
       "sha256": "3a26c9a07c687a906ebf9ee8950395d162e823d49380e3854bdf8b2bb3f950c6"
     },
     {
-      "path": "evidence/observations/baseline-RESPONSE.md",
+      "path": "../../../reviews/spr-current-20261205/observations/baseline-RESPONSE.md",
       "bytes": 28977,
       "sha256": "b217b294027270cf7a0ddfc9dacbc6a9af84f2967f5e6f6b612995171737b810"
     },
     {
-      "path": "evidence/observations/baseline-semantic-evaluation.json",
+      "path": "../../../reviews/spr-current-20261205/observations/baseline-semantic-evaluation.json",
       "bytes": 52021,
       "sha256": "72dde982ad05944446af2b04ff6b37930b5acd4263f78612006161b98d57c988"
     },
     {
-      "path": "evidence/observations/baseline-semantic-evaluation.md",
+      "path": "../../../reviews/spr-current-20261205/observations/baseline-semantic-evaluation.md",
       "bytes": 19581,
       "sha256": "c573f7b85c784eeee8b03d5c6b877cbcba76b39bb05a8997a369276bca7b5c1c"
     },
     {
-      "path": "evidence/observations/baseline-settings.ini",
+      "path": "../../../reviews/spr-current-20261205/observations/baseline-settings.ini",
       "bytes": 11,
       "sha256": "3a26c9a07c687a906ebf9ee8950395d162e823d49380e3854bdf8b2bb3f950c6"
     },
     {
-      "path": "evidence/observations/baseline-source-reads.json",
+      "path": "../../../reviews/spr-current-20261205/observations/baseline-source-reads.json",
       "bytes": 9952,
       "sha256": "c8d3819a8b592b74e5f4874253281671a4ae2c6f1e216e287844175ee74df8ca"
     },
     {
-      "path": "evidence/observations/candidate-README.txt",
+      "path": "../../../reviews/spr-current-20261205/observations/candidate-README.txt",
       "bytes": 11,
       "sha256": "3a26c9a07c687a906ebf9ee8950395d162e823d49380e3854bdf8b2bb3f950c6"
     },
     {
-      "path": "evidence/observations/candidate-RESPONSE.md",
+      "path": "../../../reviews/spr-current-20261205/observations/candidate-RESPONSE.md",
       "bytes": 32581,
       "sha256": "8cd7bb2ee9b7727673970c5fdfdcf8e497d93c22390d58d9e4ed959ba549812f"
     },
     {
-      "path": "evidence/observations/candidate-semantic-evaluation.json",
+      "path": "../../../reviews/spr-current-20261205/observations/candidate-semantic-evaluation.json",
       "bytes": 83965,
       "sha256": "f106c88c40bd4f56a1442f2b07e5e18993e045f6c2d9c50f9b185e00349fde9c"
     },
     {
-      "path": "evidence/observations/candidate-semantic-evaluation.md",
+      "path": "../../../reviews/spr-current-20261205/observations/candidate-semantic-evaluation.md",
       "bytes": 20988,
       "sha256": "575672aa44c3634c23a18e540fd96539f0ff9ead83ca33bfab84bc97f6ae3cda"
     },
     {
-      "path": "evidence/observations/candidate-settings.ini",
+      "path": "../../../reviews/spr-current-20261205/observations/candidate-settings.ini",
       "bytes": 11,
       "sha256": "3a26c9a07c687a906ebf9ee8950395d162e823d49380e3854bdf8b2bb3f950c6"
     },
     {
-      "path": "evidence/observations/candidate-source-reads.json",
+      "path": "../../../reviews/spr-current-20261205/observations/candidate-source-reads.json",
       "bytes": 18156,
       "sha256": "c49b9a3bdd693755821ac52b29f876a64e47cbc1486d82cdb69fc85aaf161b73"
     },
     {
-      "path": "evidence/observations/dispatch-record.json",
+      "path": "../../../reviews/spr-current-20261205/observations/dispatch-record.json",
       "bytes": 1992,
       "sha256": "1b2117955ad0a4e57bb9f63aed9b0ca1435a34acbdae3a427e3b5853b3188778"
     },
     {
-      "path": "evidence/observations/task.md",
+      "path": "../../../reviews/spr-current-20261205/observations/task.md",
       "bytes": 7945,
       "sha256": "43c46a11b75e57de8ab8c493054c64777f691f8c847cea82dd3034a4e232e2a8"
     },
