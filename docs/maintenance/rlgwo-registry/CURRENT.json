@@ -14,9 +14,9 @@
     "scope": "Original complete334record snapshot; subsequent verified physical filings are accounted separately below."
   },
   "canonical_namespace_owner": "skills/implementaudit/references/identity-namespaces.json",
-  "current_issue_count": 67,
-  "high_water": "R0045",
-  "next_unreserved_candidate": "R0046",
+  "current_issue_count": 68,
+  "high_water": "R0046",
+  "next_unreserved_candidate": "R0047",
   "unallocated_gaps": [
     {
       "identity": "R003E",
@@ -632,10 +632,20 @@
       "title": "R-0045 — [AMA-L1] Evolved Autonomous Agents — Attribute actual action and preserve the scope of evidence when boundaries change",
       "state_at_receiving": "open",
       "body_sha256": "cda40d9a3d2f21cc3b3296317bfa6a37ae3fbb9ea0607e50b0f39e0996766355"
+    },
+    {
+      "identifier": "R-0046",
+      "ordinal": 70,
+      "issue": 337,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/337",
+      "title": "R-0046 — [SPR-L1] Evolved System Identification — Identify the needed query and preserve observation and composition limits",
+      "state_at_receiving": "open",
+      "created_at": "2026-12-05T16:19:58Z",
+      "body_sha256": "97d37aed84499b82b5ecd5ba64c909acd38a73332527107ed0c84e53855eeff2"
     }
   ],
   "title_convention": "R-XXXX — [TRIFECTA-LN] Evolved Discipline — Technical objective",
-  "publication_status": "Separate correction branch rooted in frozen99658; main0fd is unchanged.67 allocated identities, not68: the clean SSD physical replacement is not a new identifier. Three proposed SPR successors remain unallocated.",
+  "publication_status": "R0046/SPR-L1 actually filed OPEN as337 and complete body/7comments read back. R0047/R0048 remain proposed until their sequential actual filing. Separate correction source, not yet merged or installed.",
   "title_receiving": "Corrected current titles received after owner title directive on5December2026; individual tracker updated_at values are preserved separately. No finer receive timestamp was captured.",
   "subsequent_verified_physical_filings": [
     {
@@ -643,6 +653,12 @@
       "identifier": "R-002D",
       "effect": "Clean replacement of the existing SSD-L1 identity, not a new allocation",
       "created_at": "2026-12-05T15:50:10Z"
+    },
+    {
+      "issue": 337,
+      "identifier": "R-0046",
+      "created_at": "2026-12-05T16:19:58Z",
+      "effect": "New separately accountable SPR-L1 allocation"
     }
   ],
   "pending_owner_deletions": [
