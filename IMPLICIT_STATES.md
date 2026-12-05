@@ -502,6 +502,14 @@ limit. It cannot determine why an author edited packaged text.
   checks adjacent builder substitutions. A valid fingerprint supplies no
   host activation, obligation satisfaction or execution authority.
 
+- SSS V36 derives from V31 and binds the package source-link correction through
+  its own base/execution selectors and exact held-loader pair. It preserves
+  V31 and earlier tuples, runtime/provider policies and native constraints.
+  The source-only test receives immutable V31 loader/builder bytes and refuses
+  current/frozen builder substitution in both directions. V32–V35 belong to
+  concurrent DG18 work and are not imported by this SSS tuple. Later composition
+  must bind its actual combined bytes; source receiving grants no C5 execution.
+
 ## FINITE-REGISTRY-HISTORICAL-INPUTS
 
 - Sources: `tests/work-graph-historical-fixture.py`,

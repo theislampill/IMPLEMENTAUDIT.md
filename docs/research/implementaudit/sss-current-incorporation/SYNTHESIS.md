@@ -1,5 +1,13 @@
 # SSS synthesis: current native incorporation
 
+The later owner-directed [adversarial hardening review](../../native-receiving/sss-current-20261205/ARCHITECTURAL-HARDENING.md)
+selectively updates the current package incident claims under K002/K004/K007.
+The [dated reentry](adversarial-reentry.json) records two executable corrections
+consumed by eight constituent target actions. The original 235 source meanings,
+full group/member/action bodies and initial baseline assessments below remain
+retained; a matching source contract alone does not establish every executing
+consumer's adequacy. The two bounded advice observations remain scoped evidence.
+
 This record receives the complete historical group/action population and explains the current guarded no-change decisions. The current r16 scientific account, native predicate comparison and five independent forwards/one separate return are covered in the [incorporation report](../../../maintenance/sss-trifecta-incorporation-2026-12-05.md#synthesis-faithful-consumption-not-a-control-label). Source review, integrated qualification and the later accepting act remain separate.
 
 The [synthesis index](synthesis-index.json) resolves every one of **34 groups, 69 reconsideration actions and five full research frontiers** to a complete public JSON record. Group members resolve through [235 shared semantic tuples](synthesis-members.json); the [36 refinements and 16 tensions](synthesis-relations.json) retain their own ordered meanings. All original historical group and prepared-action bodies are preserved exactly. Current interpretations use the reviewed native-owner evidence; shared package derivation is explicitly not an independently implemented oracle, and corrected C097 guidance is not supersession.

@@ -2539,9 +2539,9 @@
         "source_access_limit_ids": [],
         "source_successor_or_duplicate_links": []
       },
-      "current_action": "ADEQUATE_EXISTING",
+      "current_action": "OPERATIVE_PACKAGE_REPAIR",
       "lane_action": "ADEQUATE_NO_CHANGE",
-      "reason": "Runtime/release-family, role, actual source commit/tree/worktree and payload inventory are bound separately. The child distinguishes generated, packaged, installed, hosted and released identities. A requested label cannot substitute for the realised baseline.",
+      "reason": "The shared collector and verifier could accept external target bytes under one unchanged clean Git identity. The existing collector now rejects a linked governor root and visited symlinks before file filtering. Original scientific judgments and adequate instruction-level guards remain at their stated scopes; this is the affected executable package boundary.",
       "native_owner_refs": [
         "a381b47eef740e1d",
         "194daa25d0a83343",
@@ -2560,8 +2560,29 @@
         },
         "historical_status_is_not_current_behavior_or_acceptance": true
       },
-      "current_evidence_scope": "Complete qualified source meaning received and actual native source/code compared. This matrix is not an installed behavior result or an accepting act. Prior applicable evidence remains at its exact subject and limitations.",
-      "reentry": "Reopen only the changed source/use premise and its consequential guarded incident relations; absence of a new trigger retains adequate simpler work and unaffected evidence. An independently binding duty is not retired merely because another control shares evidence."
+      "current_evidence_scope": "Original source-stage assessment is retained in baseline_target_assessment. Fresh independent diagnosis, actual-Git source controls and real disposable copy consumers support the bounded executable correction; see adversarial-reentry.json and ARCHITECTURAL-HARDENING.md. No native host or general efficacy claim.",
+      "reentry": "Reopen only the changed source/use premise and its consequential guarded incident relations; absence of a new trigger retains adequate simpler work and unaffected evidence. An independently binding duty is not retired merely because another control shares evidence.",
+      "baseline_target_assessment": {
+        "source_commit": "16170e22f793bc2cecfcc04de94b21249f480881",
+        "values": {
+          "current_action": "ADEQUATE_EXISTING",
+          "reason": "Runtime/release-family, role, actual source commit/tree/worktree and payload inventory are bound separately. The child distinguishes generated, packaged, installed, hosted and released identities. A requested label cannot substitute for the realised baseline.",
+          "current_evidence_scope": "Complete qualified source meaning received and actual native source/code compared. This matrix is not an installed behavior result or an accepting act. Prior applicable evidence remains at its exact subject and limitations.",
+          "runtime_source_changed": false
+        }
+      },
+      "adversarial_reentry": {
+        "date": "2026-12-05",
+        "incident_claims": [
+          "SOURCE_LINK"
+        ],
+        "record": {
+          "file": "adversarial-reentry.json",
+          "pointer": "/affected_target_claims"
+        },
+        "repo_only_executable_source_changed": true,
+        "qualification": "Independent source/focused review complete; immutable successor integrated gate and accepting acts remain separate."
+      }
     },
     {
       "identity": "ESPLE-022",
@@ -3379,9 +3400,9 @@
         "source_access_limit_ids": [],
         "source_successor_or_duplicate_links": []
       },
-      "current_action": "ADEQUATE_EXISTING",
+      "current_action": "OPERATIVE_PACKAGE_REPAIR",
       "lane_action": "ADEQUATE_NO_CHANGE",
-      "reason": "The actual archive is compared to its source-derived bytes; claims bind the realised subject and applicable evidence. Final adversarial AF02 reads relation R015 with this property: applicable family evidence may justify a derived product. An unconditional fresh per-product test requirement would overstate the source.",
+      "reason": "The two actual standalone callers omitted the existing clean-source install predicate; matching dirty-source artifacts could install into absent disposable targets. Both callers now select the existing strict option. Original scientific judgments and adequate instruction-level guards remain at their stated scopes; this is the affected executable package boundary.",
       "native_owner_refs": [
         "194daa25d0a83343",
         "bf2bce8ea86abc88",
@@ -3400,8 +3421,29 @@
         },
         "historical_status_is_not_current_behavior_or_acceptance": true
       },
-      "current_evidence_scope": "Complete qualified source meaning received and actual native source/code compared. This matrix is not an installed behavior result or an accepting act. Prior applicable evidence remains at its exact subject and limitations.",
-      "reentry": "Reopen only the changed source/use premise and its consequential guarded incident relations; absence of a new trigger retains adequate simpler work and unaffected evidence. An independently binding duty is not retired merely because another control shares evidence."
+      "current_evidence_scope": "Original source-stage assessment is retained in baseline_target_assessment. Fresh independent diagnosis, actual-Git source controls and real disposable copy consumers support the bounded executable correction; see adversarial-reentry.json and ARCHITECTURAL-HARDENING.md. No native host or general efficacy claim.",
+      "reentry": "Reopen only the changed source/use premise and its consequential guarded incident relations; absence of a new trigger retains adequate simpler work and unaffected evidence. An independently binding duty is not retired merely because another control shares evidence.",
+      "baseline_target_assessment": {
+        "source_commit": "16170e22f793bc2cecfcc04de94b21249f480881",
+        "values": {
+          "current_action": "ADEQUATE_EXISTING",
+          "reason": "The actual archive is compared to its source-derived bytes; claims bind the realised subject and applicable evidence. Final adversarial AF02 reads relation R015 with this property: applicable family evidence may justify a derived product. An unconditional fresh per-product test requirement would overstate the source.",
+          "current_evidence_scope": "Complete qualified source meaning received and actual native source/code compared. This matrix is not an installed behavior result or an accepting act. Prior applicable evidence remains at its exact subject and limitations.",
+          "runtime_source_changed": false
+        }
+      },
+      "adversarial_reentry": {
+        "date": "2026-12-05",
+        "incident_claims": [
+          "INSTALL_PREDICATE"
+        ],
+        "record": {
+          "file": "adversarial-reentry.json",
+          "pointer": "/affected_target_claims"
+        },
+        "repo_only_executable_source_changed": true,
+        "qualification": "Independent source/focused review complete; immutable successor integrated gate and accepting acts remain separate."
+      }
     },
     {
       "identity": "ESPLE-029",
@@ -3491,9 +3533,9 @@
         "source_access_limit_ids": [],
         "source_successor_or_duplicate_links": []
       },
-      "current_action": "ADEQUATE_EXISTING",
+      "current_action": "OPERATIVE_PACKAGE_REPAIR",
       "lane_action": "ADEQUATE_NO_CHANGE",
-      "reason": "Both canonical and flattened compatibility transformations, child frontmatter/resource rebasing and concrete install populations are treated as distinct layers. One layer’s green result cannot silently qualify another. No unrelated macro/configuration stack needs inventing.",
+      "reason": "The shared collector and verifier could accept external target bytes under one unchanged clean Git identity. The existing collector now rejects a linked governor root and visited symlinks before file filtering. Original scientific judgments and adequate instruction-level guards remain at their stated scopes; this is the affected executable package boundary.",
       "native_owner_refs": [
         "d6ee7b223b5005a7",
         "194daa25d0a83343",
@@ -3512,8 +3554,29 @@
         },
         "historical_status_is_not_current_behavior_or_acceptance": true
       },
-      "current_evidence_scope": "Complete qualified source meaning received and actual native source/code compared. This matrix is not an installed behavior result or an accepting act. Prior applicable evidence remains at its exact subject and limitations.",
-      "reentry": "Reopen only the changed source/use premise and its consequential guarded incident relations; absence of a new trigger retains adequate simpler work and unaffected evidence. An independently binding duty is not retired merely because another control shares evidence."
+      "current_evidence_scope": "Original source-stage assessment is retained in baseline_target_assessment. Fresh independent diagnosis, actual-Git source controls and real disposable copy consumers support the bounded executable correction; see adversarial-reentry.json and ARCHITECTURAL-HARDENING.md. No native host or general efficacy claim.",
+      "reentry": "Reopen only the changed source/use premise and its consequential guarded incident relations; absence of a new trigger retains adequate simpler work and unaffected evidence. An independently binding duty is not retired merely because another control shares evidence.",
+      "baseline_target_assessment": {
+        "source_commit": "16170e22f793bc2cecfcc04de94b21249f480881",
+        "values": {
+          "current_action": "ADEQUATE_EXISTING",
+          "reason": "Both canonical and flattened compatibility transformations, child frontmatter/resource rebasing and concrete install populations are treated as distinct layers. One layer’s green result cannot silently qualify another. No unrelated macro/configuration stack needs inventing.",
+          "current_evidence_scope": "Complete qualified source meaning received and actual native source/code compared. This matrix is not an installed behavior result or an accepting act. Prior applicable evidence remains at its exact subject and limitations.",
+          "runtime_source_changed": false
+        }
+      },
+      "adversarial_reentry": {
+        "date": "2026-12-05",
+        "incident_claims": [
+          "SOURCE_LINK"
+        ],
+        "record": {
+          "file": "adversarial-reentry.json",
+          "pointer": "/affected_target_claims"
+        },
+        "repo_only_executable_source_changed": true,
+        "qualification": "Independent source/focused review complete; immutable successor integrated gate and accepting acts remain separate."
+      }
     },
     {
       "identity": "ESPLE-030",
@@ -7185,5 +7248,6 @@
       "current_evidence_scope": "Complete qualified source meaning received and actual native source/code compared. This matrix is not an installed behavior result or an accepting act. Prior applicable evidence remains at its exact subject and limitations.",
       "reentry": "Reopen only the changed source/use premise and its consequential guarded incident relations; absence of a new trigger retains adequate simpler work and unaffected evidence. An independently binding duty is not retired merely because another control shares evidence."
     }
-  ]
+  ],
+  "adversarial_reentry_note": "The baseline source/owner comparison remains bound to c7fe. Eight incident target claims across the three units are selectively updated through two shared executable repairs; original scientific judgments/guards and unaffected rows remain unchanged."
 }

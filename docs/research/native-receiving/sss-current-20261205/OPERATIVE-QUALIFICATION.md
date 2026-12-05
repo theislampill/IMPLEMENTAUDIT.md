@@ -1,5 +1,12 @@
 # SSS operative adequacy and documentary correction
 
+This retains the earlier bounded qualification and its actual limitations.
+The later [fresh adversarial architectural review](ARCHITECTURAL-HARDENING.md)
+established two executable package-boundary defects, narrowed the architectural
+inference from Harbor/Quarry, and independently reviewed the affected corrections.
+Its selective current dispositions supersede a general no-operative-change
+inference while preserving the original observations and documentary repair.
+
 This is the bounded qualification record for the resumed SSS commission, before
 the revised candidate's mandatory integrated gate and separate accepting acts.
 Their actual candidate, qualification-checkout, integration and tracker identities

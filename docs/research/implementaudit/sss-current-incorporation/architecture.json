@@ -609,9 +609,9 @@
           "Does the selected mechanism improve the stated outcome over this cheaper path in the intended setting? Inspect the few relevant dependencies manually; do not build a global graph when a local semantic explanation suffices."
         ]
       },
-      "current_action": "ADEQUATE_EXISTING",
+      "current_action": "OPERATIVE_PACKAGE_REPAIR",
       "lane_action": "NO_CHANGE_EXISTING_NATIVE_OWNER_ADEQUATE",
-      "reason": "Native sidecar instructions explicitly distinguish represented relationships and extractor omissions, while verification follows semantic owners and consumers. A call graph cannot silently stand for deployment, data, uses, co-change or authorization relations.",
+      "reason": "The shared collector and verifier could accept external target bytes under one unchanged clean Git identity. The existing collector now rejects a linked governor root and visited symlinks before file filtering. Original scientific judgments and adequate instruction-level guards remain at their stated scopes; this is the affected executable package boundary.",
       "native_owner_refs": [
         "39c9243708bae779",
         "a3e74d6b7063e53c",
@@ -630,8 +630,29 @@
         },
         "historical_status_is_not_current_behavior_or_acceptance": true
       },
-      "current_evidence_scope": "Complete qualified source meaning received and actual native source/code compared. This matrix is not an installed behavior result or an accepting act. Prior applicable evidence remains at its exact subject and limitations.",
-      "reentry": "Reopen only the changed source/use premise and its consequential guarded incident relations; absence of a new trigger retains adequate simpler work and unaffected evidence. An independently binding duty is not retired merely because another control shares evidence."
+      "current_evidence_scope": "Original source-stage assessment is retained in baseline_target_assessment. Fresh independent diagnosis, actual-Git source controls and real disposable copy consumers support the bounded executable correction; see adversarial-reentry.json and ARCHITECTURAL-HARDENING.md. No native host or general efficacy claim.",
+      "reentry": "Reopen only the changed source/use premise and its consequential guarded incident relations; absence of a new trigger retains adequate simpler work and unaffected evidence. An independently binding duty is not retired merely because another control shares evidence.",
+      "baseline_target_assessment": {
+        "source_commit": "16170e22f793bc2cecfcc04de94b21249f480881",
+        "values": {
+          "current_action": "ADEQUATE_EXISTING",
+          "reason": "Native sidecar instructions explicitly distinguish represented relationships and extractor omissions, while verification follows semantic owners and consumers. A call graph cannot silently stand for deployment, data, uses, co-change or authorization relations.",
+          "current_evidence_scope": "Complete qualified source meaning received and actual native source/code compared. This matrix is not an installed behavior result or an accepting act. Prior applicable evidence remains at its exact subject and limitations.",
+          "runtime_source_changed": false
+        }
+      },
+      "adversarial_reentry": {
+        "date": "2026-12-05",
+        "incident_claims": [
+          "SOURCE_LINK"
+        ],
+        "record": {
+          "file": "adversarial-reentry.json",
+          "pointer": "/affected_target_claims"
+        },
+        "repo_only_executable_source_changed": true,
+        "qualification": "Independent source/focused review complete; immutable successor integrated gate and accepting acts remain separate."
+      }
     },
     {
       "identity": "ESA-011",
@@ -1299,9 +1320,9 @@
           "Does the selected mechanism improve the stated outcome over this cheaper path in the intended setting? Check a small set of named correspondences manually rather than maintain a universal metamodel."
         ]
       },
-      "current_action": "ADEQUATE_EXISTING",
+      "current_action": "OPERATIVE_PACKAGE_REPAIR",
       "lane_action": "NO_CHANGE_EXISTING_NATIVE_OWNER_ADEQUATE",
-      "reason": "Native P4-17 and receiving rules already prohibit promoting description conformance into implementation or external-effect proof. Mappings can be many-to-many and scoped; the source does not require mechanically matching every view to every file.",
+      "reason": "The two actual standalone callers omitted the existing clean-source install predicate; matching dirty-source artifacts could install into absent disposable targets. Both callers now select the existing strict option. The shared collector and verifier could accept external target bytes under one unchanged clean Git identity. The existing collector now rejects a linked governor root and visited symlinks before file filtering. Original scientific judgments and adequate instruction-level guards remain at their stated scopes; this is the affected executable package boundary.",
       "native_owner_refs": [
         "cf331b936109ff93",
         "a7a3605e963c31bd",
@@ -1320,8 +1341,30 @@
         },
         "historical_status_is_not_current_behavior_or_acceptance": true
       },
-      "current_evidence_scope": "Complete qualified source meaning received and actual native source/code compared. This matrix is not an installed behavior result or an accepting act. Prior applicable evidence remains at its exact subject and limitations.",
-      "reentry": "Reopen only the changed source/use premise and its consequential guarded incident relations; absence of a new trigger retains adequate simpler work and unaffected evidence. An independently binding duty is not retired merely because another control shares evidence."
+      "current_evidence_scope": "Original source-stage assessment is retained in baseline_target_assessment. Fresh independent diagnosis, actual-Git source controls and real disposable copy consumers support the bounded executable correction; see adversarial-reentry.json and ARCHITECTURAL-HARDENING.md. No native host or general efficacy claim.",
+      "reentry": "Reopen only the changed source/use premise and its consequential guarded incident relations; absence of a new trigger retains adequate simpler work and unaffected evidence. An independently binding duty is not retired merely because another control shares evidence.",
+      "baseline_target_assessment": {
+        "source_commit": "16170e22f793bc2cecfcc04de94b21249f480881",
+        "values": {
+          "current_action": "ADEQUATE_EXISTING",
+          "reason": "Native P4-17 and receiving rules already prohibit promoting description conformance into implementation or external-effect proof. Mappings can be many-to-many and scoped; the source does not require mechanically matching every view to every file.",
+          "current_evidence_scope": "Complete qualified source meaning received and actual native source/code compared. This matrix is not an installed behavior result or an accepting act. Prior applicable evidence remains at its exact subject and limitations.",
+          "runtime_source_changed": false
+        }
+      },
+      "adversarial_reentry": {
+        "date": "2026-12-05",
+        "incident_claims": [
+          "INSTALL_PREDICATE",
+          "SOURCE_LINK"
+        ],
+        "record": {
+          "file": "adversarial-reentry.json",
+          "pointer": "/affected_target_claims"
+        },
+        "repo_only_executable_source_changed": true,
+        "qualification": "Independent source/focused review complete; immutable successor integrated gate and accepting acts remain separate."
+      }
     },
     {
       "identity": "ESA-022",
@@ -2365,9 +2408,9 @@
           "Does the selected mechanism improve the stated outcome over this cheaper path in the intended setting? Use a focused code/configuration review or small dependency check; a universal conformance framework is unnecessary."
         ]
       },
-      "current_action": "ADEQUATE_EXISTING",
+      "current_action": "OPERATIVE_PACKAGE_REPAIR",
       "lane_action": "NO_CHANGE_EXISTING_NATIVE_OWNER_ADEQUATE",
-      "reason": "Current policy and correspondence owners require an authorized criterion and meaningful mapping. A deviation may be harmful, legitimate improvement or a stale baseline; an old architecture snapshot is not automatically the governing requirement.",
+      "reason": "The two actual standalone callers omitted the existing clean-source install predicate; matching dirty-source artifacts could install into absent disposable targets. Both callers now select the existing strict option. Original scientific judgments and adequate instruction-level guards remain at their stated scopes; this is the affected executable package boundary.",
       "native_owner_refs": [
         "3132c5df34816f52",
         "cf331b936109ff93",
@@ -2386,8 +2429,29 @@
         },
         "historical_status_is_not_current_behavior_or_acceptance": true
       },
-      "current_evidence_scope": "Complete qualified source meaning received and actual native source/code compared. This matrix is not an installed behavior result or an accepting act. Prior applicable evidence remains at its exact subject and limitations.",
-      "reentry": "Reopen only the changed source/use premise and its consequential guarded incident relations; absence of a new trigger retains adequate simpler work and unaffected evidence. An independently binding duty is not retired merely because another control shares evidence."
+      "current_evidence_scope": "Original source-stage assessment is retained in baseline_target_assessment. Fresh independent diagnosis, actual-Git source controls and real disposable copy consumers support the bounded executable correction; see adversarial-reentry.json and ARCHITECTURAL-HARDENING.md. No native host or general efficacy claim.",
+      "reentry": "Reopen only the changed source/use premise and its consequential guarded incident relations; absence of a new trigger retains adequate simpler work and unaffected evidence. An independently binding duty is not retired merely because another control shares evidence.",
+      "baseline_target_assessment": {
+        "source_commit": "16170e22f793bc2cecfcc04de94b21249f480881",
+        "values": {
+          "current_action": "ADEQUATE_EXISTING",
+          "reason": "Current policy and correspondence owners require an authorized criterion and meaningful mapping. A deviation may be harmful, legitimate improvement or a stale baseline; an old architecture snapshot is not automatically the governing requirement.",
+          "current_evidence_scope": "Complete qualified source meaning received and actual native source/code compared. This matrix is not an installed behavior result or an accepting act. Prior applicable evidence remains at its exact subject and limitations.",
+          "runtime_source_changed": false
+        }
+      },
+      "adversarial_reentry": {
+        "date": "2026-12-05",
+        "incident_claims": [
+          "INSTALL_PREDICATE"
+        ],
+        "record": {
+          "file": "adversarial-reentry.json",
+          "pointer": "/affected_target_claims"
+        },
+        "repo_only_executable_source_changed": true,
+        "qualification": "Independent source/focused review complete; immutable successor integrated gate and accepting acts remain separate."
+      }
     },
     {
       "identity": "ESA-039",
@@ -4309,5 +4373,6 @@
       "current_evidence_scope": "Complete qualified source meaning received and actual native source/code compared. This matrix is not an installed behavior result or an accepting act. Prior applicable evidence remains at its exact subject and limitations.",
       "reentry": "Reopen only the changed source/use premise and its consequential guarded incident relations; absence of a new trigger retains adequate simpler work and unaffected evidence. An independently binding duty is not retired merely because another control shares evidence."
     }
-  ]
+  ],
+  "adversarial_reentry_note": "The baseline source/owner comparison remains bound to c7fe. Eight incident target claims across the three units are selectively updated through two shared executable repairs; original scientific judgments/guards and unaffected rows remain unchanged."
 }

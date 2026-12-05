@@ -70,9 +70,13 @@ rejected and future-only research outcomes remain valid when substantiated.
 Only an evidenced consequential gap with an adequate discriminator warrants
 a native repair. There is no mechanism, test or model-trial quota per identity.
 
-Potential shared owners were phase-design, planning-depth, audit-playbook,
-plan-lifecycle and their existing consumers. No gap requiring a runtime change
-was established. The bounded README claim correction was disclosed before
+Initial shared-owner analysis covered phase-design, planning-depth, audit-playbook,
+plan-lifecycle and their existing consumers. The fresh owner-directed
+[adversarial architectural challenge](ARCHITECTURAL-HARDENING.md) subsequently
+established two executable package-boundary defects and their bounded corrections:
+strict clean-source admission at both standalone callers and source-link refusal
+at the shared collector. Existing governor/child instructions remain unchanged.
+The bounded README claim correction was disclosed before
 mutation in DG18 #329, CSS/DRF handoff #331 and SPR #308, with actual readback.
 No sibling branch is imported
 merely because its work is conceptually related. Protected DG18 native activity,
@@ -97,9 +101,13 @@ Manual tracker closures and their actual post-state will be verified separately.
 
 Source-stage burn-down before the accepting acts: three open RLGWOs; zero closures; four
 outstanding accepting scopes (three constituents plus embedded synthesis).
-All 235 identity dispositions are written: 149 adequate existing, 40 narrower,
-29 adverse guards, nine untriggered, two superseded identities, five research-only
-and one public-claim correction. No new runtime mechanism or behavior is claimed.
+All 235 identity dispositions are written. The current selective reentry records
+141 adequate existing, eight operative package repairs consuming two shared
+corrections, 40 narrower, 29 adverse guards, nine untriggered, two superseded
+identities, five research-only and one public-claim correction. The original
+149-adequate source-stage assessment is retained at its baseline. Actual
+temporary-copy and source-consumer observations support the affected repairs;
+no native host or general behavioral efficacy claim follows.
 The next standalone AMA commission covers #317/#318/#319 and will be prepared
 and independently reviewed alongside the completed SSS handback. AMA is not
 executed here.

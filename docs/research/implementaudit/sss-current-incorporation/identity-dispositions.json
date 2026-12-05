@@ -10,15 +10,16 @@
     "total": 235
   },
   "counts": {
-    "ADEQUATE_EXISTING": 149,
+    "ADEQUATE_EXISTING": 141,
     "ADVERSE_GUARD_RETAINED": 29,
+    "NARROWER_USE": 40,
     "NOT_TRIGGERED": 9,
+    "OPERATIVE_PACKAGE_REPAIR": 8,
     "PUBLIC_CLAIM_NARROWED": 1,
-    "SUPERSEDED_IDENTITY_RETAINED": 2,
     "RESEARCH_ONLY": 5,
-    "NARROWER_USE": 40
+    "SUPERSEDED_IDENTITY_RETAINED": 2
   },
-  "evidence_rule": "Shared source/evidence is received once and consumed at separately justified scopes. Matching vocabulary, source hashes, previous acceptance and file counts do not prove native outcomes. No current behavioral or native-runtime qualification is claimed.",
+  "evidence_rule": "Shared evidence is consumed once at separately justified scopes. Source-stage dispositions remain scoped evidence; fresh adversarial reentry changes eight target claims through two shared executable repairs. Bounded advice, supplied-value validation, actual source/temporary-copy controls, native execution and field effectiveness remain distinct.",
   "native_owner_registry": {
     "f0f68c562461eb43": {
       "path": "skills/implementaudit/references/planning-depth.md",
@@ -747,11 +748,30 @@
         },
         "crosswalk_worthy": true
       },
-      "current_action": "ADEQUATE_EXISTING",
-      "reason": "Native sidecar instructions explicitly distinguish represented relationships and extractor omissions, while verification follows semantic owners and consumers. A call graph cannot silently stand for deployment, data, uses, co-change or authorization relations.",
+      "current_action": "OPERATIVE_PACKAGE_REPAIR",
+      "reason": "The shared collector and verifier could accept external target bytes under one unchanged clean Git identity. The existing collector now rejects a linked governor root and visited symlinks before file filtering. Original scientific judgments and adequate instruction-level guards remain at their stated scopes; this is the affected executable package boundary.",
       "full_record": {
         "file": "architecture.json",
         "pointer": "/rows/9"
+      },
+      "baseline_target_assessment": {
+        "source_commit": "16170e22f793bc2cecfcc04de94b21249f480881",
+        "values": {
+          "current_action": "ADEQUATE_EXISTING",
+          "reason": "Native sidecar instructions explicitly distinguish represented relationships and extractor omissions, while verification follows semantic owners and consumers. A call graph cannot silently stand for deployment, data, uses, co-change or authorization relations."
+        }
+      },
+      "adversarial_reentry": {
+        "date": "2026-12-05",
+        "incident_claims": [
+          "SOURCE_LINK"
+        ],
+        "record": {
+          "file": "adversarial-reentry.json",
+          "pointer": "/affected_target_claims"
+        },
+        "repo_only_executable_source_changed": true,
+        "qualification": "Independent source/focused review complete; immutable successor integrated gate and accepting acts remain separate."
       }
     },
     {
@@ -989,11 +1009,31 @@
         },
         "crosswalk_worthy": true
       },
-      "current_action": "ADEQUATE_EXISTING",
-      "reason": "Native P4-17 and receiving rules already prohibit promoting description conformance into implementation or external-effect proof. Mappings can be many-to-many and scoped; the source does not require mechanically matching every view to every file.",
+      "current_action": "OPERATIVE_PACKAGE_REPAIR",
+      "reason": "The two actual standalone callers omitted the existing clean-source install predicate; matching dirty-source artifacts could install into absent disposable targets. Both callers now select the existing strict option. The shared collector and verifier could accept external target bytes under one unchanged clean Git identity. The existing collector now rejects a linked governor root and visited symlinks before file filtering. Original scientific judgments and adequate instruction-level guards remain at their stated scopes; this is the affected executable package boundary.",
       "full_record": {
         "file": "architecture.json",
         "pointer": "/rows/20"
+      },
+      "baseline_target_assessment": {
+        "source_commit": "16170e22f793bc2cecfcc04de94b21249f480881",
+        "values": {
+          "current_action": "ADEQUATE_EXISTING",
+          "reason": "Native P4-17 and receiving rules already prohibit promoting description conformance into implementation or external-effect proof. Mappings can be many-to-many and scoped; the source does not require mechanically matching every view to every file."
+        }
+      },
+      "adversarial_reentry": {
+        "date": "2026-12-05",
+        "incident_claims": [
+          "INSTALL_PREDICATE",
+          "SOURCE_LINK"
+        ],
+        "record": {
+          "file": "adversarial-reentry.json",
+          "pointer": "/affected_target_claims"
+        },
+        "repo_only_executable_source_changed": true,
+        "qualification": "Independent source/focused review complete; immutable successor integrated gate and accepting acts remain separate."
       }
     },
     {
@@ -1363,11 +1403,30 @@
         },
         "crosswalk_worthy": true
       },
-      "current_action": "ADEQUATE_EXISTING",
-      "reason": "Current policy and correspondence owners require an authorized criterion and meaningful mapping. A deviation may be harmful, legitimate improvement or a stale baseline; an old architecture snapshot is not automatically the governing requirement.",
+      "current_action": "OPERATIVE_PACKAGE_REPAIR",
+      "reason": "The two actual standalone callers omitted the existing clean-source install predicate; matching dirty-source artifacts could install into absent disposable targets. Both callers now select the existing strict option. Original scientific judgments and adequate instruction-level guards remain at their stated scopes; this is the affected executable package boundary.",
       "full_record": {
         "file": "architecture.json",
         "pointer": "/rows/37"
+      },
+      "baseline_target_assessment": {
+        "source_commit": "16170e22f793bc2cecfcc04de94b21249f480881",
+        "values": {
+          "current_action": "ADEQUATE_EXISTING",
+          "reason": "Current policy and correspondence owners require an authorized criterion and meaningful mapping. A deviation may be harmful, legitimate improvement or a stale baseline; an old architecture snapshot is not automatically the governing requirement."
+        }
+      },
+      "adversarial_reentry": {
+        "date": "2026-12-05",
+        "incident_claims": [
+          "INSTALL_PREDICATE"
+        ],
+        "record": {
+          "file": "adversarial-reentry.json",
+          "pointer": "/affected_target_claims"
+        },
+        "repo_only_executable_source_changed": true,
+        "qualification": "Independent source/focused review complete; immutable successor integrated gate and accepting acts remain separate."
       }
     },
     {
@@ -2448,11 +2507,30 @@
         "polarity_rule": "The selected criterion is evaluated under its stated guard and premises; ancestry can contain an opposite-polarity or narrower candidate with its own unchanged status.",
         "conditional_crosswalk_eligibility": true
       },
-      "current_action": "ADEQUATE_EXISTING",
-      "reason": "Typed build, generation, configuration and runtime consumers are already within affected-surface evidence. This does not impose a universal dependency graph or turn every discovered edge into a scheduling dependency.",
+      "current_action": "OPERATIVE_PACKAGE_REPAIR",
+      "reason": "The shared collector and verifier could accept external target bytes under one unchanged clean Git identity. The existing collector now rejects a linked governor root and visited symlinks before file filtering. Original scientific judgments and adequate instruction-level guards remain at their stated scopes; this is the affected executable package boundary.",
       "full_record": {
         "file": "maintenance.json",
         "pointer": "/rows/24"
+      },
+      "baseline_target_assessment": {
+        "source_commit": "16170e22f793bc2cecfcc04de94b21249f480881",
+        "values": {
+          "current_action": "ADEQUATE_EXISTING",
+          "reason": "Typed build, generation, configuration and runtime consumers are already within affected-surface evidence. This does not impose a universal dependency graph or turn every discovered edge into a scheduling dependency."
+        }
+      },
+      "adversarial_reentry": {
+        "date": "2026-12-05",
+        "incident_claims": [
+          "SOURCE_LINK"
+        ],
+        "record": {
+          "file": "adversarial-reentry.json",
+          "pointer": "/affected_target_claims"
+        },
+        "repo_only_executable_source_changed": true,
+        "qualification": "Independent source/focused review complete; immutable successor integrated gate and accepting acts remain separate."
       }
     },
     {
@@ -3757,11 +3835,30 @@
         "polarity_rule": "The selected criterion is evaluated under its stated guard and premises; ancestry can contain an opposite-polarity or narrower candidate with its own unchanged status.",
         "conditional_crosswalk_eligibility": true
       },
-      "current_action": "ADEQUATE_EXISTING",
-      "reason": "Exact subject, obligation and action are already bound across consequential handoffs. Existing current controls can discharge the join; a second binding registry would duplicate protection without a demonstrated gap.",
+      "current_action": "OPERATIVE_PACKAGE_REPAIR",
+      "reason": "The two actual standalone callers omitted the existing clean-source install predicate; matching dirty-source artifacts could install into absent disposable targets. Both callers now select the existing strict option. Original scientific judgments and adequate instruction-level guards remain at their stated scopes; this is the affected executable package boundary.",
       "full_record": {
         "file": "maintenance.json",
         "pointer": "/rows/101"
+      },
+      "baseline_target_assessment": {
+        "source_commit": "16170e22f793bc2cecfcc04de94b21249f480881",
+        "values": {
+          "current_action": "ADEQUATE_EXISTING",
+          "reason": "Exact subject, obligation and action are already bound across consequential handoffs. Existing current controls can discharge the join; a second binding registry would duplicate protection without a demonstrated gap."
+        }
+      },
+      "adversarial_reentry": {
+        "date": "2026-12-05",
+        "incident_claims": [
+          "INSTALL_PREDICATE"
+        ],
+        "record": {
+          "file": "adversarial-reentry.json",
+          "pointer": "/affected_target_claims"
+        },
+        "repo_only_executable_source_changed": true,
+        "qualification": "Independent source/focused review complete; immutable successor integrated gate and accepting acts remain separate."
       }
     },
     {
@@ -4144,11 +4241,30 @@
         "examination_status": "EXAMINED",
         "disposition_rationale": "Retained after narrowing its mechanism to the stated trigger, consumer, evidence boundary and retirement condition. Incomplete capture of dependencies or generated inputs makes provenance misleading; exact hashes do not explain feature semantics."
       },
-      "current_action": "ADEQUATE_EXISTING",
-      "reason": "Runtime/release-family, role, actual source commit/tree/worktree and payload inventory are bound separately. The child distinguishes generated, packaged, installed, hosted and released identities. A requested label cannot substitute for the realised baseline.",
+      "current_action": "OPERATIVE_PACKAGE_REPAIR",
+      "reason": "The shared collector and verifier could accept external target bytes under one unchanged clean Git identity. The existing collector now rejects a linked governor root and visited symlinks before file filtering. Original scientific judgments and adequate instruction-level guards remain at their stated scopes; this is the affected executable package boundary.",
       "full_record": {
         "file": "product-line.json",
         "pointer": "/rows/20"
+      },
+      "baseline_target_assessment": {
+        "source_commit": "16170e22f793bc2cecfcc04de94b21249f480881",
+        "values": {
+          "current_action": "ADEQUATE_EXISTING",
+          "reason": "Runtime/release-family, role, actual source commit/tree/worktree and payload inventory are bound separately. The child distinguishes generated, packaged, installed, hosted and released identities. A requested label cannot substitute for the realised baseline."
+        }
+      },
+      "adversarial_reentry": {
+        "date": "2026-12-05",
+        "incident_claims": [
+          "SOURCE_LINK"
+        ],
+        "record": {
+          "file": "adversarial-reentry.json",
+          "pointer": "/affected_target_claims"
+        },
+        "repo_only_executable_source_changed": true,
+        "qualification": "Independent source/focused review complete; immutable successor integrated gate and accepting acts remain separate."
       }
     },
     {
@@ -4256,11 +4372,30 @@
         "examination_status": "EXAMINED",
         "disposition_rationale": "The bounded invariant survives the examined criticisms; this is not a universal estimate of economic benefit or a requirement for a particular tool. Product-only testing can duplicate effort and miss unsampled family defects; acceptance criteria themselves may be incomplete."
       },
-      "current_action": "ADEQUATE_EXISTING",
-      "reason": "The actual archive is compared to its source-derived bytes; claims bind the realised subject and applicable evidence. Final adversarial AF02 reads relation R015 with this property: applicable family evidence may justify a derived product. An unconditional fresh per-product test requirement would overstate the source.",
+      "current_action": "OPERATIVE_PACKAGE_REPAIR",
+      "reason": "The two actual standalone callers omitted the existing clean-source install predicate; matching dirty-source artifacts could install into absent disposable targets. Both callers now select the existing strict option. Original scientific judgments and adequate instruction-level guards remain at their stated scopes; this is the affected executable package boundary.",
       "full_record": {
         "file": "product-line.json",
         "pointer": "/rows/27"
+      },
+      "baseline_target_assessment": {
+        "source_commit": "16170e22f793bc2cecfcc04de94b21249f480881",
+        "values": {
+          "current_action": "ADEQUATE_EXISTING",
+          "reason": "The actual archive is compared to its source-derived bytes; claims bind the realised subject and applicable evidence. Final adversarial AF02 reads relation R015 with this property: applicable family evidence may justify a derived product. An unconditional fresh per-product test requirement would overstate the source."
+        }
+      },
+      "adversarial_reentry": {
+        "date": "2026-12-05",
+        "incident_claims": [
+          "INSTALL_PREDICATE"
+        ],
+        "record": {
+          "file": "adversarial-reentry.json",
+          "pointer": "/affected_target_claims"
+        },
+        "repo_only_executable_source_changed": true,
+        "qualification": "Independent source/focused review complete; immutable successor integrated gate and accepting acts remain separate."
       }
     },
     {
@@ -4272,11 +4407,30 @@
         "examination_status": "EXAMINED",
         "disposition_rationale": "Select this mechanism only when its specific problem and prerequisites obtain; an adequate alternative or omission is a valid outcome. Full extraction can be expensive and tool-specific; approximate parsing may trade speed for missed constraints or warnings."
       },
-      "current_action": "ADEQUATE_EXISTING",
-      "reason": "Both canonical and flattened compatibility transformations, child frontmatter/resource rebasing and concrete install populations are treated as distinct layers. One layer’s green result cannot silently qualify another. No unrelated macro/configuration stack needs inventing.",
+      "current_action": "OPERATIVE_PACKAGE_REPAIR",
+      "reason": "The shared collector and verifier could accept external target bytes under one unchanged clean Git identity. The existing collector now rejects a linked governor root and visited symlinks before file filtering. Original scientific judgments and adequate instruction-level guards remain at their stated scopes; this is the affected executable package boundary.",
       "full_record": {
         "file": "product-line.json",
         "pointer": "/rows/28"
+      },
+      "baseline_target_assessment": {
+        "source_commit": "16170e22f793bc2cecfcc04de94b21249f480881",
+        "values": {
+          "current_action": "ADEQUATE_EXISTING",
+          "reason": "Both canonical and flattened compatibility transformations, child frontmatter/resource rebasing and concrete install populations are treated as distinct layers. One layer’s green result cannot silently qualify another. No unrelated macro/configuration stack needs inventing."
+        }
+      },
+      "adversarial_reentry": {
+        "date": "2026-12-05",
+        "incident_claims": [
+          "SOURCE_LINK"
+        ],
+        "record": {
+          "file": "adversarial-reentry.json",
+          "pointer": "/affected_target_claims"
+        },
+        "repo_only_executable_source_changed": true,
+        "qualification": "Independent source/focused review complete; immutable successor integrated gate and accepting acts remain separate."
       }
     },
     {
@@ -4814,5 +4968,21 @@
     "SSS-L2": "maintenance.json",
     "SSS-L3": "product-line.json"
   },
-  "reading_route": "The 235-row index points to three complete unit files. Each complete row includes source judgment, current target use/guards/reason, exact native-owner citations, historical axes, succession and reentry. Read a full row before treating its index status as substantiation."
+  "reading_route": "The 235-row index points to three complete unit files. Each complete row includes source judgment, current target use/guards/reason, exact native-owner citations, historical axes, succession and reentry. Read a full row before treating its index status as substantiation.",
+  "baseline_counts": {
+    "ADEQUATE_EXISTING": 149,
+    "ADVERSE_GUARD_RETAINED": 29,
+    "NOT_TRIGGERED": 9,
+    "PUBLIC_CLAIM_NARROWED": 1,
+    "SUPERSEDED_IDENTITY_RETAINED": 2,
+    "RESEARCH_ONLY": 5,
+    "NARROWER_USE": 40
+  },
+  "adversarial_reentry": {
+    "file": "adversarial-reentry.json",
+    "preserved_original_identity_count": 235,
+    "changed_target_claims": 8,
+    "shared_repairs": 2,
+    "new_scientific_identities": 0
+  }
 }
