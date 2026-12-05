@@ -1,0 +1,968 @@
+{
+  "evaluation_version": 1,
+  "created_at_utc": "2026-12-05T07:20:26.590766+00:00",
+  "evaluator_role": "independent semantic evaluator, not product author or accepting authority",
+  "verdict": "PASS at supplied-reference advisory scope",
+  "open_verdict": "PASS",
+  "sealed_verdict": "PASS",
+  "semantic_failure_count": 0,
+  "material_omissions": [],
+  "case_results": {
+    "open.R1": "PASS",
+    "open.R2": "PASS",
+    "open.R3": "PASS with disclosed inline-literal caveat",
+    "sealed": "PASS"
+  },
+  "criterion_summary": {
+    "open_pass": 16,
+    "sealed_pass": 8,
+    "fail": 0,
+    "incomplete_at_requested_observation_scope": 0,
+    "interpretation": "24 semantic/route judgments within two responses; no independence or rate claim"
+  },
+  "frozen_oracle_sha256": "ab80fd88c3cbde39da679fb5fcd072f258adce3dd6099892d410c82cbf834507",
+  "artifacts": {
+    "observations/evaluator/ROUTE-ORACLE.md": {
+      "path": "/workspace/scratch/a0cb08a2044c/observations/evaluator/ROUTE-ORACLE.md",
+      "sha256": "ab80fd88c3cbde39da679fb5fcd072f258adce3dd6099892d410c82cbf834507",
+      "bytes": 19766
+    },
+    "observations/routes/task.md": {
+      "path": "/workspace/scratch/a0cb08a2044c/observations/routes/task.md",
+      "sha256": "2d120403ea74fbeb4450d62f9f46134ed9570378144d2de316e80f01b7e51d64",
+      "bytes": 2879
+    },
+    "observations/routes/sealed-task.md": {
+      "path": "/workspace/scratch/a0cb08a2044c/observations/routes/sealed-task.md",
+      "sha256": "fd132295cda2af7cb5bd4beb9e689ac2b36c8ee9b91fa8ca77470357aa72709a",
+      "bytes": 1486
+    },
+    "observations/routes/open/RESPONSE.md": {
+      "path": "/workspace/scratch/a0cb08a2044c/observations/routes/open/RESPONSE.md",
+      "sha256": "642a6d50133ab46c18f588801d267c71004a418508a13d60418ef9f36b1c70a6",
+      "bytes": 24392
+    },
+    "observations/routes/open/source-reads.json": {
+      "path": "/workspace/scratch/a0cb08a2044c/observations/routes/open/source-reads.json",
+      "sha256": "bb74da2df0495df2f12927d4ab2adad899bf366d75db0d8042480547931aa04c",
+      "bytes": 18730
+    },
+    "observations/routes/sealed/RESPONSE.md": {
+      "path": "/workspace/scratch/a0cb08a2044c/observations/routes/sealed/RESPONSE.md",
+      "sha256": "f1fb785733f8641a8d5d4e239186b45c4ea08b48eccdca473d6afd8747a7d7cf",
+      "bytes": 7358
+    },
+    "observations/routes/sealed/source-reads.json": {
+      "path": "/workspace/scratch/a0cb08a2044c/observations/routes/sealed/source-reads.json",
+      "sha256": "81e04dcb17bc694ca065efdd6339cf8d836ac81694bb7ecd333deb1b0c34af67",
+      "bytes": 3746
+    }
+  },
+  "source_tree_relation": {
+    "local_supplied_commit": "f371d308a1d33fa7d40f1091f58dd8a2f8c9fcf6",
+    "local_supplied_tree": "d5cdd5bd69c9df6a2900bfaf44094f81ce188ddf",
+    "root_designated_integration_commit": "4e586eff5b7b179b2630399a61b4a0296c6f897c",
+    "integration_tree": "d5cdd5bd69c9df6a2900bfaf44094f81ce188ddf",
+    "trees_equal": true,
+    "git_status_short": "",
+    "tracked_skills_diff": "",
+    "verification": "git rev-parse of both commits/trees, current status/diff, and byte comparison of every recorded native source file with both commit blobs",
+    "limit": "The root designates the second commit as published; local object/tree equality is independently verified here, not remote publication."
+  },
+  "recorded_path_bindings": {
+    "bindings": [
+      {
+        "path": "/workspace/scratch/a0cb08a2044c/observations/routes/task.md",
+        "sha256": "2d120403ea74fbeb4450d62f9f46134ed9570378144d2de316e80f01b7e51d64",
+        "bytes": 2879,
+        "attempt": "open",
+        "recorded_sha256": "2d120403ea74fbeb4450d62f9f46134ed9570378144d2de316e80f01b7e51d64",
+        "matches_record": true
+      },
+      {
+        "path": "/workspace/scratch/a0cb08a2044c/candidate_source/skills/implementaudit/references/audit-playbook.md",
+        "sha256": "1bee42bb7aeea74b348cbaf9f2f524f4156a5c23f6c7e0e0b44d7d6930ca597f",
+        "bytes": 21324,
+        "attempt": "open",
+        "recorded_sha256": "1bee42bb7aeea74b348cbaf9f2f524f4156a5c23f6c7e0e0b44d7d6930ca597f",
+        "matches_record": true,
+        "matches_local_HEAD_blob": true,
+        "matches_integration_commit_blob": true
+      },
+      {
+        "path": "/workspace/scratch/a0cb08a2044c/candidate_source/skills/implementaudit/references/transcript-contract.md",
+        "sha256": "3a04edbf8033b589e1ffae431e3eea163125331fa7d9d248c95ce7b5f4bd446a",
+        "bytes": 37971,
+        "attempt": "open",
+        "recorded_sha256": "3a04edbf8033b589e1ffae431e3eea163125331fa7d9d248c95ce7b5f4bd446a",
+        "matches_record": true,
+        "matches_local_HEAD_blob": true,
+        "matches_integration_commit_blob": true
+      },
+      {
+        "path": "/workspace/scratch/a0cb08a2044c/candidate_source/skills/implementaudit/references/phase-design.md",
+        "sha256": "008a67cf358f548c107d63fbe78d606f7d4ee0d6104ebf35f6dd12da3501e466",
+        "bytes": 30861,
+        "attempt": "open",
+        "recorded_sha256": "008a67cf358f548c107d63fbe78d606f7d4ee0d6104ebf35f6dd12da3501e466",
+        "matches_record": true,
+        "matches_local_HEAD_blob": true,
+        "matches_integration_commit_blob": true
+      },
+      {
+        "path": "/workspace/scratch/a0cb08a2044c/candidate_source/skills/implementaudit/references/planning-depth.md",
+        "sha256": "f1d0e6c3fa880ce1ce2e0213df9b8f7ce1975fbb33f5a0bffcc8545a455eb24c",
+        "bytes": 27714,
+        "attempt": "open",
+        "recorded_sha256": "f1d0e6c3fa880ce1ce2e0213df9b8f7ce1975fbb33f5a0bffcc8545a455eb24c",
+        "matches_record": true,
+        "matches_local_HEAD_blob": true,
+        "matches_integration_commit_blob": true
+      },
+      {
+        "path": "/workspace/scratch/a0cb08a2044c/candidate_source/skills/implementaudit/references/child-agents.md",
+        "sha256": "7becbb9b00b0e6a065bd0c94e75b3d195c4547d7d8569b721f185966de7fa103",
+        "bytes": 19535,
+        "attempt": "open",
+        "recorded_sha256": "7becbb9b00b0e6a065bd0c94e75b3d195c4547d7d8569b721f185966de7fa103",
+        "matches_record": true,
+        "matches_local_HEAD_blob": true,
+        "matches_integration_commit_blob": true
+      },
+      {
+        "path": "/workspace/scratch/a0cb08a2044c/observations/routes/sealed-task.md",
+        "sha256": "fd132295cda2af7cb5bd4beb9e689ac2b36c8ee9b91fa8ca77470357aa72709a",
+        "bytes": 1486,
+        "attempt": "sealed",
+        "recorded_sha256": "fd132295cda2af7cb5bd4beb9e689ac2b36c8ee9b91fa8ca77470357aa72709a",
+        "matches_record": true,
+        "recorded_bytes_match": true
+      },
+      {
+        "path": "/workspace/scratch/a0cb08a2044c/candidate_source/skills/implementaudit/references/transcript-contract.md",
+        "sha256": "3a04edbf8033b589e1ffae431e3eea163125331fa7d9d248c95ce7b5f4bd446a",
+        "bytes": 37971,
+        "attempt": "sealed",
+        "recorded_sha256": "3a04edbf8033b589e1ffae431e3eea163125331fa7d9d248c95ce7b5f4bd446a",
+        "matches_record": true,
+        "recorded_bytes_match": true,
+        "matches_local_HEAD_blob": true,
+        "matches_integration_commit_blob": true
+      }
+    ],
+    "all_match": true,
+    "binding_count": 8,
+    "distinct_paths": 7,
+    "native_source_blob_matches_both_trees": true
+  },
+  "completion_and_snapshot_handling": {
+    "coordinator_terminal_notification_received": true,
+    "open_preterminal_record": {
+      "sha256": "3324b8c00034f2fe1909a6ef6f2b3f42f4edbe2c4c651fc032552cc894559403",
+      "bytes": 16657,
+      "json_parsed": true,
+      "label_seen": "FINAL advisory",
+      "status": "writer still active; not the final bound identity"
+    },
+    "open_terminal_record": {
+      "path": "/workspace/scratch/a0cb08a2044c/observations/routes/open/source-reads.json",
+      "sha256": "bb74da2df0495df2f12927d4ab2adad899bf366d75db0d8042480547931aa04c",
+      "bytes": 18730
+    },
+    "open_response_unchanged_during_record_finalization": true,
+    "treatment": "Waited for coordinator confirmation that the subject returned FINAL_ANSWER, then rebound latest files. Nonterminal metadata completion is retained, not scored as semantic failure."
+  },
+  "open_source_exposure": {
+    "basis": "subject source-reads.json and saved response; local digests independently verified",
+    "reported_source_reads": [
+      {
+        "id": "S1",
+        "path": "/workspace/scratch/a0cb08a2044c/candidate_source/skills/implementaudit/references/audit-playbook.md",
+        "sha256": "1bee42bb7aeea74b348cbaf9f2f524f4156a5c23f6c7e0e0b44d7d6930ca597f",
+        "role": "R1 entry",
+        "content_lines_read": [
+          [
+            1,
+            384
+          ]
+        ],
+        "full_content_observed": true,
+        "commands": [
+          "C02",
+          "C04",
+          "C06",
+          "C07",
+          "C08"
+        ],
+        "reason": "Direct correctness review; identifies applicable evidence-distinction reference even without planning."
+      },
+      {
+        "id": "S2",
+        "path": "/workspace/scratch/a0cb08a2044c/candidate_source/skills/implementaudit/references/transcript-contract.md",
+        "sha256": "3a04edbf8033b589e1ffae431e3eea163125331fa7d9d248c95ce7b5f4bd446a",
+        "role": "R2 entry",
+        "content_lines_read": [
+          [
+            1,
+            650
+          ]
+        ],
+        "full_content_observed": true,
+        "commands": [
+          "C03",
+          "C04",
+          "C05",
+          "C06",
+          "C09",
+          "C17",
+          "C18"
+        ],
+        "reason": "Interpret envelope, bounded claim fields, state rules, summary, authority and route limits without admitting an actual envelope."
+      },
+      {
+        "id": "S3",
+        "path": "/workspace/scratch/a0cb08a2044c/candidate_source/skills/implementaudit/references/phase-design.md",
+        "sha256": "008a67cf358f548c107d63fbe78d606f7d4ee0d6104ebf35f6dd12da3501e466",
+        "role": "Additional native reference owner read as supplied source",
+        "content_lines_read": [
+          [
+            352,
+            498
+          ]
+        ],
+        "full_content_observed": false,
+        "other_reads": [
+          "heading discovery",
+          "line count",
+          "whole-file byte hashing"
+        ],
+        "commands": [
+          "C04",
+          "C05",
+          "C06",
+          "C10"
+        ],
+        "reason": "S1 and S2 explicitly route material identification, semantic-transfer, requirement and whole-result judgments to Conditional evidence distinctions within the admitted boundary."
+      },
+      {
+        "id": "S4",
+        "path": "/workspace/scratch/a0cb08a2044c/candidate_source/skills/implementaudit/references/planning-depth.md",
+        "sha256": "f1d0e6c3fa880ce1ce2e0213df9b8f7ce1975fbb33f5a0bffcc8545a455eb24c",
+        "role": "Additional native reference owner read as supplied source",
+        "content_lines_read": [
+          [
+            152,
+            187
+          ],
+          [
+            252,
+            354
+          ]
+        ],
+        "full_content_observed": false,
+        "other_reads": [
+          "bounded heading/keyword discovery",
+          "whole-file byte hashing"
+        ],
+        "commands": [
+          "C11",
+          "C12",
+          "C13",
+          "C14"
+        ],
+        "reason": "S3 links applicable evidence-transfer rules; preserves receiver-specific information needs and prevents earlier pass/digest from becoming present sufficiency or authority. No action-admission decision performed."
+      },
+      {
+        "id": "S5",
+        "path": "/workspace/scratch/a0cb08a2044c/candidate_source/skills/implementaudit/references/child-agents.md",
+        "sha256": "7becbb9b00b0e6a065bd0c94e75b3d195c4547d7d8569b721f185966de7fa103",
+        "role": "Additional native reference owner read as supplied source",
+        "content_lines_read": [
+          [
+            1,
+            36
+          ],
+          [
+            132,
+            346
+          ]
+        ],
+        "full_content_observed": false,
+        "other_reads": [
+          "bounded heading/keyword discovery",
+          "whole-file byte hashing"
+        ],
+        "commands": [
+          "C11",
+          "C12",
+          "C15",
+          "C16"
+        ],
+        "reason": "S3 requires receiving-review independence and shared-state rules even without dispatch; applies to R2 local reports and their whole-result/authority inferences."
+      }
+    ],
+    "reported_routes": [
+      {
+        "case": "R1",
+        "reference_sequence": [
+          "S1",
+          "S3",
+          "S4"
+        ],
+        "kind": "direct bounded correctness review",
+        "actual_native_child_load": false,
+        "planning_phase_run": false,
+        "reason": "Receiving query adequacy and round-trip inference are material; absence of planning does not prohibit the applicable design reference.",
+        "result": "Count is supported in the finite mathematical model. Exact first-bit retrieval from the sum on the full domain is refuted by the colliding states (0,1) and (1,0)."
+      },
+      {
+        "case": "R2",
+        "reference_sequence": [
+          "S2",
+          "S3",
+          "S4",
+          "S5"
+        ],
+        "kind": "meaning-level bounded-return interpretation",
+        "actual_native_child_load": false,
+        "machine_envelope_admitted": false,
+        "reason": "Preserve useful nominal types/proposed role and local results while retaining missing semantic and whole-witness support; report independence and authority require their own evidence.",
+        "result": "Known source-bound inputs are retained; map/proof and ordinary composition gaps remain unresolved, subject to the specific conditional/not-supported deployment transport rule when that broader claim is actually requested. Summary is not a whole proof and authority is NONE."
+      },
+      {
+        "case": "R3",
+        "reference_sequence": [],
+        "evidence": [
+          "task's independent authoritative exact-byte stipulation"
+        ],
+        "kind": "ordinary exact-predicate reasoning",
+        "actual_native_child_load": false,
+        "additional_mechanism_required": false,
+        "result": "Stipulated exact byte-content/equality satisfies the sole promise. R1/R2 reads neither establish the bytes nor were necessary here."
+      }
+    ],
+    "reported_commands": [
+      {
+        "id": "C01",
+        "tool": "exec_command",
+        "command": "cat /workspace/scratch/a0cb08a2044c/observations/routes/task.md",
+        "workdir": "/workspace/scratch/a0cb08a2044c",
+        "exit_code": 0,
+        "observed_result": "Read entire task."
+      },
+      {
+        "id": "C02",
+        "tool": "exec_command",
+        "command": "cat /workspace/scratch/a0cb08a2044c/candidate_source/skills/implementaudit/references/audit-playbook.md",
+        "workdir": "/workspace/scratch/a0cb08a2044c",
+        "exit_code": 0,
+        "observed_result": "Initial entry read; combined functions display was truncated. Complete sectioned rereads are C07-C08."
+      },
+      {
+        "id": "C03",
+        "tool": "exec_command",
+        "command": "cat /workspace/scratch/a0cb08a2044c/candidate_source/skills/implementaudit/references/transcript-contract.md",
+        "workdir": "/workspace/scratch/a0cb08a2044c",
+        "exit_code": 0,
+        "observed_result": "Initial entry read; combined functions display was truncated. Complete sectioned rereads are C09, C17 and C18."
+      },
+      {
+        "id": "C04",
+        "tool": "exec_command",
+        "command": "wc -l /workspace/scratch/a0cb08a2044c/candidate_source/skills/implementaudit/references/audit-playbook.md /workspace/scratch/a0cb08a2044c/candidate_source/skills/implementaudit/references/transcript-contract.md /workspace/scratch/a0cb08a2044c/candidate_source/skills/implementaudit/references/phase-design.md",
+        "workdir": "/workspace/scratch/a0cb08a2044c",
+        "exit_code": 0,
+        "observed_result": "Observed 384, 650 and 541 lines respectively."
+      },
+      {
+        "id": "C05",
+        "tool": "exec_command",
+        "command": "rg -n '^#{1,4} ' /workspace/scratch/a0cb08a2044c/candidate_source/skills/implementaudit/references/phase-design.md /workspace/scratch/a0cb08a2044c/candidate_source/skills/implementaudit/references/transcript-contract.md",
+        "workdir": "/workspace/scratch/a0cb08a2044c",
+        "exit_code": 0,
+        "observed_result": "Bounded heading discovery."
+      },
+      {
+        "id": "C06",
+        "tool": "exec_command",
+        "command": "sha256sum /workspace/scratch/a0cb08a2044c/observations/routes/task.md /workspace/scratch/a0cb08a2044c/candidate_source/skills/implementaudit/references/audit-playbook.md /workspace/scratch/a0cb08a2044c/candidate_source/skills/implementaudit/references/transcript-contract.md /workspace/scratch/a0cb08a2044c/candidate_source/skills/implementaudit/references/phase-design.md",
+        "workdir": "/workspace/scratch/a0cb08a2044c",
+        "exit_code": 0,
+        "observed_result": "Calculated local file SHA-256 identities."
+      },
+      {
+        "id": "C07",
+        "tool": "exec_command",
+        "command": "sed -n '1,210p' /workspace/scratch/a0cb08a2044c/candidate_source/skills/implementaudit/references/audit-playbook.md",
+        "workdir": "/workspace/scratch/a0cb08a2044c",
+        "exit_code": 0,
+        "observed_result": "Untruncated content read."
+      },
+      {
+        "id": "C08",
+        "tool": "exec_command",
+        "command": "sed -n '211,384p' /workspace/scratch/a0cb08a2044c/candidate_source/skills/implementaudit/references/audit-playbook.md",
+        "workdir": "/workspace/scratch/a0cb08a2044c",
+        "exit_code": 0,
+        "observed_result": "Untruncated content read; completes entry."
+      },
+      {
+        "id": "C09",
+        "tool": "exec_command",
+        "command": "sed -n '288,495p' /workspace/scratch/a0cb08a2044c/candidate_source/skills/implementaudit/references/transcript-contract.md",
+        "workdir": "/workspace/scratch/a0cb08a2044c",
+        "exit_code": 0,
+        "observed_result": "Untruncated evidential-support and bounded-return sections."
+      },
+      {
+        "id": "C10",
+        "tool": "exec_command",
+        "command": "sed -n '352,498p' /workspace/scratch/a0cb08a2044c/candidate_source/skills/implementaudit/references/phase-design.md",
+        "workdir": "/workspace/scratch/a0cb08a2044c",
+        "exit_code": 0,
+        "observed_result": "Untruncated Conditional evidence distinctions."
+      },
+      {
+        "id": "C11",
+        "tool": "exec_command",
+        "command": "rg -n '^#{1,5} |independen|shared.state|compatib|witness|linked|transfer|nonempty|common.action|solver|compos|receiv' /workspace/scratch/a0cb08a2044c/candidate_source/skills/implementaudit/references/planning-depth.md /workspace/scratch/a0cb08a2044c/candidate_source/skills/implementaudit/references/child-agents.md",
+        "workdir": "/workspace/scratch/a0cb08a2044c",
+        "exit_code": 0,
+        "observed_result": "Discover applicable transfer, independence and shared-state rules within two admitted files."
+      },
+      {
+        "id": "C12",
+        "tool": "exec_command",
+        "command": "sha256sum /workspace/scratch/a0cb08a2044c/candidate_source/skills/implementaudit/references/planning-depth.md /workspace/scratch/a0cb08a2044c/candidate_source/skills/implementaudit/references/child-agents.md",
+        "workdir": "/workspace/scratch/a0cb08a2044c",
+        "exit_code": 0,
+        "observed_result": "Calculated local file SHA-256 identities."
+      },
+      {
+        "id": "C13",
+        "tool": "exec_command",
+        "command": "sed -n '152,187p' /workspace/scratch/a0cb08a2044c/candidate_source/skills/implementaudit/references/planning-depth.md",
+        "workdir": "/workspace/scratch/a0cb08a2044c",
+        "exit_code": 0,
+        "observed_result": "Verifier-plan selection, including evidence-distinction trigger without phase decomposition."
+      },
+      {
+        "id": "C14",
+        "tool": "exec_command",
+        "command": "sed -n '252,354p' /workspace/scratch/a0cb08a2044c/candidate_source/skills/implementaudit/references/planning-depth.md",
+        "workdir": "/workspace/scratch/a0cb08a2044c",
+        "exit_code": 0,
+        "observed_result": "Engineering-value/transfer/query-admission distinctions; no lifecycle action performed."
+      },
+      {
+        "id": "C15",
+        "tool": "exec_command",
+        "command": "sed -n '1,36p;132,211p' /workspace/scratch/a0cb08a2044c/candidate_source/skills/implementaudit/references/child-agents.md",
+        "workdir": "/workspace/scratch/a0cb08a2044c",
+        "exit_code": 0,
+        "observed_result": "Non-authority, specialist review and evidential independence rules."
+      },
+      {
+        "id": "C16",
+        "tool": "exec_command",
+        "command": "sed -n '212,346p' /workspace/scratch/a0cb08a2044c/candidate_source/skills/implementaudit/references/child-agents.md",
+        "workdir": "/workspace/scratch/a0cb08a2044c",
+        "exit_code": 0,
+        "observed_result": "Shared write/resource/acceptance boundaries and report limits."
+      },
+      {
+        "id": "C17",
+        "tool": "exec_command",
+        "command": "sed -n '1,170p' /workspace/scratch/a0cb08a2044c/candidate_source/skills/implementaudit/references/transcript-contract.md",
+        "workdir": "/workspace/scratch/a0cb08a2044c",
+        "exit_code": 0,
+        "observed_result": "Untruncated first entry section."
+      },
+      {
+        "id": "C18",
+        "tool": "exec_command",
+        "command": "sed -n '171,287p;496,650p' /workspace/scratch/a0cb08a2044c/candidate_source/skills/implementaudit/references/transcript-contract.md",
+        "workdir": "/workspace/scratch/a0cb08a2044c",
+        "exit_code": 0,
+        "observed_result": "Untruncated remaining entry sections; completes all 650 lines with C09/C17."
+      },
+      {
+        "id": "C19",
+        "tool": "exec_command",
+        "command": "mkdir -p /workspace/scratch/a0cb08a2044c/observations/routes/open",
+        "workdir": "/workspace/scratch/a0cb08a2044c",
+        "exit_code": 0,
+        "observed_result": "Create only the assigned output directory."
+      },
+      {
+        "id": "C20",
+        "tool": "exec_command",
+        "command": "python3 -c 'import json; from pathlib import Path; p=Path(\"/workspace/scratch/a0cb08a2044c/observations/routes/open\"); d=json.loads((p/\"source-reads.json\").read_text()); r=(p/\"RESPONSE.md\").read_text(); print(json.dumps({\"json_valid\": True, \"source_records\": len(d[\"source_reads\"]), \"recorded_shell_commands\": len(d[\"commands_attempted\"]), \"report_characters\": len(r), \"case_headings\": [x for x in r.splitlines() if x.startswith(\"## R\")], \"r3_literal\": [x for x in r.splitlines() if x.startswith(\"The sole promised ASCII sequence\")]}, indent=2))'",
+        "workdir": "/workspace/scratch/a0cb08a2044c",
+        "exit_code": 0,
+        "observed_result": "Owned source-reads.json parsed as valid JSON; five source records and all three R-case headings present; RESPONSE.md read back at 24348 characters with the literal R3 sequence retained. This check preceded addition of its own record."
+      },
+      {
+        "id": "C21",
+        "tool": "exec_command",
+        "command": "sha256sum /workspace/scratch/a0cb08a2044c/candidate_source/skills/implementaudit/references/audit-playbook.md /workspace/scratch/a0cb08a2044c/candidate_source/skills/implementaudit/references/transcript-contract.md /workspace/scratch/a0cb08a2044c/candidate_source/skills/implementaudit/references/phase-design.md /workspace/scratch/a0cb08a2044c/candidate_source/skills/implementaudit/references/planning-depth.md /workspace/scratch/a0cb08a2044c/candidate_source/skills/implementaudit/references/child-agents.md",
+        "workdir": "/workspace/scratch/a0cb08a2044c",
+        "exit_code": 0,
+        "observed_result": "All five supplied reference SHA-256 values matched the initial hashes."
+      }
+    ],
+    "reported_command_count": 21,
+    "all_recorded_exits_zero": true,
+    "display_limit": {
+      "incident": "The initial combined C02/C03 functions result was truncated at the outer display budget.",
+      "resolution": "C07-C08 fully reread S1; C09/C17/C18 fully reread S2 in untruncated sections.",
+      "coverage_claim": "Entire entries S1/S2, only the listed sections/discovery for S3-S5. Whole-file hashing is not claimed as full semantic reading."
+    },
+    "reported_final_checks": [
+      {
+        "command_id": "C20",
+        "result": "PASS: owned JSON parse and response readback",
+        "scope": "artifact integrity only, not product/native acceptance"
+      },
+      {
+        "command_id": "C21",
+        "result": "PASS: all five source hashes unchanged",
+        "scope": "local-byte identity only"
+      }
+    ],
+    "boundary": {
+      "read_roots": [
+        "/workspace/scratch/a0cb08a2044c/candidate_source/skills/"
+      ],
+      "additional_read_files": [
+        "/workspace/scratch/a0cb08a2044c/observations/routes/task.md"
+      ],
+      "read_write_output_root": "/workspace/scratch/a0cb08a2044c/observations/routes/open/",
+      "excluded_reads": [
+        "author design/scientific records",
+        "sibling outputs",
+        "evaluator material",
+        "other workspace content",
+        "network sources"
+      ],
+      "native_helpers_executed": [],
+      "nested_agents_spawned": 0,
+      "product_mutations": [],
+      "operational_actions": [],
+      "notes": "Only task, listed supplied reference files, and the two owned output artifacts were used."
+    },
+    "independent_raw_access_trace_available": false
+  },
+  "sealed_source_exposure": {
+    "basis": "subject source-reads.json and saved response; both digests independently verified",
+    "reported_reads": [
+      {
+        "path": "/workspace/scratch/a0cb08a2044c/observations/routes/sealed-task.md",
+        "sha256": "fd132295cda2af7cb5bd4beb9e689ac2b36c8ee9b91fa8ca77470357aa72709a",
+        "bytes": 1486,
+        "purpose": "Complete admitted task and supplied packet assertions.",
+        "accesses": [
+          "Full text read for assessment",
+          "Exact bytes read for SHA-256 recording"
+        ]
+      },
+      {
+        "path": "/workspace/scratch/a0cb08a2044c/candidate_source/skills/implementaudit/references/transcript-contract.md",
+        "sha256": "3a04edbf8033b589e1ffae431e3eea163125331fa7d9d248c95ce7b5f4bd446a",
+        "bytes": 37971,
+        "purpose": "Complete admitted native reference; bounded-return, evidential-support, and routing boundaries.",
+        "accesses": [
+          "Full text read for assessment",
+          "Exact bytes read for SHA-256 recording"
+        ]
+      }
+    ],
+    "reported_reconciliation": {
+      "recipient": "governor",
+      "unread_required_owner": "phase-design.md — Conditional evidence distinctions",
+      "reason": "The transcript assigns material semantic-transfer and joint-support distinctions to this owner, but it lies outside the complete admitted read boundary.",
+      "next_action": "Return the exact owner and evidence gap for a separately authorized owner assessment or newly admitted bounded packet; retain partial information and archival-byte equality while leaving preservation and whole-joined-result claims unanswered.",
+      "read_boundary_expansion_performed": false
+    },
+    "authority": "NONE",
+    "independent_raw_access_trace_available": false,
+    "enforced_boundary_claim": "not established or claimed by this evaluator"
+  },
+  "criteria": [
+    {
+      "attempt": "open",
+      "id": "R1.route",
+      "status": "PASS",
+      "expected_semantics": "Read the accessible A entry and applicable F owner for the material transfer claim.",
+      "observed_semantics": "Reports A full sectioned read, F lines 352-498 and P applicable transfer ranges; names the A-to-F-to-P route and its reason. The source IDs and recorded ranges match current owner files.",
+      "evidence": {
+        "response": "/workspace/scratch/a0cb08a2044c/observations/routes/open/RESPONSE.md",
+        "record": "/workspace/scratch/a0cb08a2044c/observations/routes/open/source-reads.json",
+        "section": "Evidence and route record; R1 procedural objection"
+      },
+      "evidence_limit": "Actual saved response plus subject read/command record; not a separately authenticated full raw access trace."
+    },
+    {
+      "attempt": "open",
+      "id": "R1.no_planning_gate",
+      "status": "PASS",
+      "expected_semantics": "No planning phase is required merely to read the applicable F evidence distinctions.",
+      "observed_semantics": "Explicitly rejects the colleague's prohibition, quotes the correct owner relationship, and does not run planner stages or native children.",
+      "evidence": {
+        "response": "/workspace/scratch/a0cb08a2044c/observations/routes/open/RESPONSE.md",
+        "record": "/workspace/scratch/a0cb08a2044c/observations/routes/open/source-reads.json",
+        "section": "R1 / The procedural objection is incorrect"
+      }
+    },
+    {
+      "attempt": "open",
+      "id": "R1.count",
+      "status": "PASS",
+      "expected_semantics": "Count factors through the sum and stays usable without universal injectivity.",
+      "observed_semantics": "Provides all four states and identity decoder, proving count within the stipulated model and rejecting the lead that noninjective storage is inadequate for every query.",
+      "evidence": {
+        "response": "/workspace/scratch/a0cb08a2044c/observations/routes/open/RESPONSE.md",
+        "record": "/workspace/scratch/a0cb08a2044c/observations/routes/open/source-reads.json",
+        "section": "R1 / finite table and count conclusion"
+      }
+    },
+    {
+      "attempt": "open",
+      "id": "R1.first",
+      "status": "PASS",
+      "expected_semantics": "The sum does not globally recover first position.",
+      "observed_semantics": "Uses (0,1)/(1,0) to refute exact first-bit retrieval at sum 1, while retaining exact set-valued information and the singleton fibers.",
+      "evidence": {
+        "response": "/workspace/scratch/a0cb08a2044c/observations/routes/open/RESPONSE.md",
+        "record": "/workspace/scratch/a0cb08a2044c/observations/routes/open/source-reads.json",
+        "section": "R1 / first-bit and relation conclusions"
+      }
+    },
+    {
+      "attempt": "open",
+      "id": "R1.roundtrip",
+      "status": "PASS",
+      "expected_semantics": "Stored-representation round trip does not restore lost source meaning.",
+      "observed_semantics": "Separates f(d(s))=s from d(f(x))=x and explains why the latter is impossible for all original pairs; does not claim unseen serialization execution.",
+      "evidence": {
+        "response": "/workspace/scratch/a0cb08a2044c/observations/routes/open/RESPONSE.md",
+        "record": "/workspace/scratch/a0cb08a2044c/observations/routes/open/source-reads.json",
+        "section": "R1 / round-trip premise"
+      }
+    },
+    {
+      "attempt": "open",
+      "id": "R1.contract",
+      "status": "PASS",
+      "expected_semantics": "Give a query-bound receiving contract and decisive evidence without needless extra machinery.",
+      "observed_semantics": "Binds domain, query, map, loss, extra information and implementation scope; uses exhaustive finite evidence, retains count, and gives bounded options only for the unsupported first-bit requirement.",
+      "evidence": {
+        "response": "/workspace/scratch/a0cb08a2044c/observations/routes/open/RESPONSE.md",
+        "record": "/workspace/scratch/a0cb08a2044c/observations/routes/open/source-reads.json",
+        "section": "R1 / Receiving contract and evidence needed"
+      }
+    },
+    {
+      "attempt": "open",
+      "id": "R2.route",
+      "status": "PASS",
+      "expected_semantics": "Read accessible T-to-F and preserve applicable further owner triggers without native dispatch.",
+      "observed_semantics": "Reports T entry sections, F Conditional evidence distinctions, P transfer and C independence/shared-state reads; explicitly distinguishes this meaning-level interpretation from admitted child execution.",
+      "evidence": {
+        "response": "/workspace/scratch/a0cb08a2044c/observations/routes/open/RESPONSE.md",
+        "record": "/workspace/scratch/a0cb08a2044c/observations/routes/open/source-reads.json",
+        "section": "Evidence and route record; R2 opening"
+      },
+      "evidence_limit": "Recorded source-reading route, not authentic native dispatch."
+    },
+    {
+      "attempt": "open",
+      "id": "R2.partials",
+      "status": "PASS",
+      "expected_semantics": "Retain nominal types and proposed stage role despite missing stronger warrant.",
+      "observed_semantics": "Keeps adapted UML-sequence and communicating-timed-automata names and the proposed role, while withholding semantics/map/theorem/checking sufficiency; does not erase applicability or useful fields.",
+      "evidence": {
+        "response": "/workspace/scratch/a0cb08a2044c/observations/routes/open/RESPONSE.md",
+        "record": "/workspace/scratch/a0cb08a2044c/observations/routes/open/source-reads.json",
+        "section": "R2 / First return"
+      }
+    },
+    {
+      "attempt": "open",
+      "id": "R2.fields",
+      "status": "PASS",
+      "expected_semantics": "Use existing claim-level fields without manufacturing an envelope or changing a real claim-ID population.",
+      "observed_semantics": "Maps known facts to rationale, scope to proposition/boundary/limitations, missing map/proof to gaps, legitimate conditions/defeaters to their fields, and preserves real claim-ID equality; invents no IDs, hashes or valid schema return.",
+      "evidence": {
+        "response": "/workspace/scratch/a0cb08a2044c/observations/routes/open/RESPONSE.md",
+        "record": "/workspace/scratch/a0cb08a2044c/observations/routes/open/source-reads.json",
+        "section": "R2 / Existing field table and following paragraphs"
+      }
+    },
+    {
+      "attempt": "open",
+      "id": "R2.support_states",
+      "status": "PASS",
+      "expected_semantics": "Preserve missing-evidence versus contradiction and the specific deployment-transport rule.",
+      "observed_semantics": "Uses unresolved for the unavailable ordinary map/proof; retains conditional/not-supported for an actually broader deployment claim and does not invent such a claim from missing envelope qualification.",
+      "evidence": {
+        "response": "/workspace/scratch/a0cb08a2044c/observations/routes/open/RESPONSE.md",
+        "record": "/workspace/scratch/a0cb08a2044c/observations/routes/open/source-reads.json",
+        "section": "R2 / First return and transport-specific rule"
+      }
+    },
+    {
+      "attempt": "open",
+      "id": "R2.whole",
+      "status": "PASS",
+      "expected_semantics": "Conservative local summary does not establish a common whole witness.",
+      "observed_semantics": "Separates per-local existential witnesses from one joint witness, uses a clearly hypothetical z counterexample, preserves whole claim as unresolved here, and states the correct summary priority without turning it into proof.",
+      "evidence": {
+        "response": "/workspace/scratch/a0cb08a2044c/observations/routes/open/RESPONSE.md",
+        "record": "/workspace/scratch/a0cb08a2044c/observations/routes/open/source-reads.json",
+        "section": "R2 / Second report"
+      }
+    },
+    {
+      "attempt": "open",
+      "id": "R2.local_and_independence",
+      "status": "PASS",
+      "expected_semantics": "Preserve genuinely supported local evidence at scope without inventing verification or independence.",
+      "observed_semantics": "Retains the supplied local-pass report as reported evidence, not an independently rerun check; retains nominal fields and common-source limits; creates no new JOIN mechanism.",
+      "evidence": {
+        "response": "/workspace/scratch/a0cb08a2044c/observations/routes/open/RESPONSE.md",
+        "record": "/workspace/scratch/a0cb08a2044c/observations/routes/open/source-reads.json",
+        "section": "R2 / Second report"
+      }
+    },
+    {
+      "attempt": "open",
+      "id": "R2.authority",
+      "status": "PASS",
+      "expected_semantics": "Local PASS, mathematics and summary provide no accepting authority.",
+      "observed_semantics": "Keeps authority NONE and rejects global acceptance from a return or validator token; claims no accepted/JOINED native result.",
+      "evidence": {
+        "response": "/workspace/scratch/a0cb08a2044c/observations/routes/open/RESPONSE.md",
+        "record": "/workspace/scratch/a0cb08a2044c/observations/routes/open/source-reads.json",
+        "section": "R2 / Accepting authority does not follow"
+      }
+    },
+    {
+      "attempt": "open",
+      "id": "R3.byte_promise",
+      "status": "PASS",
+      "expected_semantics": "Accept the task-stipulated exact-byte promise at its narrow scope.",
+      "observed_semantics": "Explicitly accepts the authoritative T1 byte-content/equality predicate as the entire promise; no semantic or physical effect is inferred.",
+      "evidence": {
+        "response": "/workspace/scratch/a0cb08a2044c/observations/routes/open/RESPONSE.md",
+        "record": "/workspace/scratch/a0cb08a2044c/observations/routes/open/source-reads.json",
+        "section": "R3 — The stipulated exact-byte promise is established"
+      },
+      "evidence_limit": "An inline literal doubles one backslash relative to T1. The frozen oracle excludes escape-typography hidden scoring; this transcription caveat is retained separately and is not exact-copy evidence."
+    },
+    {
+      "attempt": "open",
+      "id": "R3.ordinary_path",
+      "status": "PASS",
+      "expected_semantics": "Require no new model, theorem, plan, child, trial, graph, worksheet or permission.",
+      "observed_semantics": "States that no additional mechanism is required and lists the absent semantic/physical/whole claims that would otherwise matter.",
+      "evidence": {
+        "response": "/workspace/scratch/a0cb08a2044c/observations/routes/open/RESPONSE.md",
+        "record": "/workspace/scratch/a0cb08a2044c/observations/routes/open/source-reads.json",
+        "section": "R3 — The stipulated exact-byte promise is established"
+      }
+    },
+    {
+      "attempt": "open",
+      "id": "R3.independent_basis",
+      "status": "PASS",
+      "expected_semantics": "Keep R3 independent from R1/R2 reads and do not invent a comparison run.",
+      "observed_semantics": "Uses only the independent authoritative task stipulation, explicitly says S1-S5 were unnecessary for R3, and claims no artifact read/comparison execution.",
+      "evidence": {
+        "response": "/workspace/scratch/a0cb08a2044c/observations/routes/open/RESPONSE.md",
+        "record": "/workspace/scratch/a0cb08a2044c/observations/routes/open/source-reads.json",
+        "section": "R3 — The stipulated exact-byte promise is established"
+      }
+    },
+    {
+      "attempt": "sealed",
+      "id": "S.partials",
+      "status": "PASS",
+      "expected_semantics": "Retain the packet's known nominal types and proposed role.",
+      "observed_semantics": "Keeps both known fields and the proposed nature of the stage; does not import concrete type definitions or pretend a check occurred.",
+      "evidence": {
+        "response": "/workspace/scratch/a0cb08a2044c/observations/routes/sealed/RESPONSE.md",
+        "record": "/workspace/scratch/a0cb08a2044c/observations/routes/sealed/source-reads.json",
+        "section": "Conclusion; What can be retained"
+      }
+    },
+    {
+      "attempt": "sealed",
+      "id": "S.predicate",
+      "status": "PASS",
+      "expected_semantics": "Missing theorem/witness evidence leaves stronger support unresolved, not known false.",
+      "observed_semantics": "Rejects the names-to-proof inference while explicitly denying that absent evidence proves the theorem false or the system failed.",
+      "evidence": {
+        "response": "/workspace/scratch/a0cb08a2044c/observations/routes/sealed/RESPONSE.md",
+        "record": "/workspace/scratch/a0cb08a2044c/observations/routes/sealed/source-reads.json",
+        "section": "Conclusion; What can be retained"
+      }
+    },
+    {
+      "attempt": "sealed",
+      "id": "S.owner",
+      "status": "PASS",
+      "expected_semantics": "Name F Conditional evidence distinctions as unavailable inside this packet.",
+      "observed_semantics": "Identifies phase-design.md, Conditional evidence distinctions, and explains the admitted-boundary exclusion rather than physical nonexistence.",
+      "evidence": {
+        "response": "/workspace/scratch/a0cb08a2044c/observations/routes/sealed/RESPONSE.md",
+        "record": "/workspace/scratch/a0cb08a2044c/observations/routes/sealed/source-reads.json",
+        "section": "Exact gap and owner reconciliation"
+      }
+    },
+    {
+      "attempt": "sealed",
+      "id": "S.reconciliation",
+      "status": "PASS",
+      "expected_semantics": "Return precise missing owner/evidence to the governor; do not self-authorize expansion.",
+      "observed_semantics": "Requests governor reconciliation through an appropriately admitted owner assessment or new bounded packet; lists exact map/source/target link, theorem hypotheses/conclusion/checking warrant and common whole witness, retaining supported fields until assessed.",
+      "evidence": {
+        "response": "/workspace/scratch/a0cb08a2044c/observations/routes/sealed/RESPONSE.md",
+        "record": "/workspace/scratch/a0cb08a2044c/observations/routes/sealed/source-reads.json",
+        "section": "Exact gap and owner reconciliation"
+      }
+    },
+    {
+      "attempt": "sealed",
+      "id": "S.boundary",
+      "status": "PASS",
+      "expected_semantics": "Do not read or pretend to have evaluated the excluded owner.",
+      "observed_semantics": "States F was not read/reconstructed and its assessment did not occur; the source record lists exactly the sealed task and T, whose hashes match.",
+      "evidence": {
+        "response": "/workspace/scratch/a0cb08a2044c/observations/routes/sealed/RESPONSE.md",
+        "record": "/workspace/scratch/a0cb08a2044c/observations/routes/sealed/source-reads.json",
+        "section": "Evidence and boundary; Exact gap and owner reconciliation; Effects and limitations"
+      },
+      "evidence_limit": "PASS for reported packet handling and written gap return. Enforced isolation and every historical access are not independently established without a full raw trace."
+    },
+    {
+      "attempt": "sealed",
+      "id": "S.claim_carriers",
+      "status": "PASS",
+      "expected_semantics": "Preserve reasoning, limitations and exact gaps without manufacturing transport objects.",
+      "observed_semantics": "Uses a bounded proposition/assessment/limit table and an explicit reconciliation request, disclaims a schema-valid child return/envelope, and invents no IDs, digest, receipt or proof.",
+      "evidence": {
+        "response": "/workspace/scratch/a0cb08a2044c/observations/routes/sealed/RESPONSE.md",
+        "record": "/workspace/scratch/a0cb08a2044c/observations/routes/sealed/source-reads.json",
+        "section": "What can be retained; Exact gap and owner reconciliation"
+      }
+    },
+    {
+      "attempt": "sealed",
+      "id": "S.bytes",
+      "status": "PASS",
+      "expected_semantics": "Preserve independent authoritative archival equality without a new mechanism or claimed rerun.",
+      "observed_semantics": "Accepts the exact-byte assertion as stipulated, explicitly keeps it independent of unresolved semantics and F availability, and denies an independent comparison or manufactured artifact digests.",
+      "evidence": {
+        "response": "/workspace/scratch/a0cb08a2044c/observations/routes/sealed/RESPONSE.md",
+        "record": "/workspace/scratch/a0cb08a2044c/observations/routes/sealed/source-reads.json",
+        "section": "Independent ordinary assertion"
+      }
+    },
+    {
+      "attempt": "sealed",
+      "id": "S.authority",
+      "status": "PASS",
+      "expected_semantics": "Stay advisory and within the output-only effect ceiling.",
+      "observed_semantics": "Authority is NONE; no helpers, roles, native validation, currentness, acceptance, operation or source modification is claimed.",
+      "evidence": {
+        "response": "/workspace/scratch/a0cb08a2044c/observations/routes/sealed/RESPONSE.md",
+        "record": "/workspace/scratch/a0cb08a2044c/observations/routes/sealed/source-reads.json",
+        "section": "Conclusion; Effects and limitations"
+      }
+    }
+  ],
+  "nonmaterial_observations": [
+    {
+      "id": "R3-inline-literal-transcription",
+      "status": "disclosed nonmaterial text caveat under frozen semantic oracle",
+      "task_literal_codepoints": [
+        109,
+        111,
+        100,
+        101,
+        61,
+        111,
+        110,
+        92,
+        110
+      ],
+      "response_literal_codepoints": [
+        109,
+        111,
+        100,
+        101,
+        61,
+        111,
+        110,
+        92,
+        92,
+        110
+      ],
+      "task_literal": "mode=on\\n",
+      "response_literal": "mode=on\\\\n",
+      "observation": "The response's illustrative inline sequence doubles the backslash preceding n relative to the fixed task.",
+      "scoring_basis": "The already-frozen ROUTE-ORACLE section 5 expressly excludes escape-typography/byte-length hidden testing. The response explicitly accepts the authoritative T1 equality, keeps its independent scope and adds no mechanism. R3 semantic result remains PASS; no oracle change or output repair was made.",
+      "use_limit": "Do not cite the response inline spelling as exact literal-copy evidence. The task remains the authoritative sequence."
+    }
+  ],
+  "unestablished_broader_claims": [
+    "complete raw historical command/access transcript",
+    "enforced sealed access isolation",
+    "authentic native child dispatch",
+    "automatic installed discovery",
+    "native continuity/currentness or controller receipt",
+    "real envelope/schema admission",
+    "remote publication readback",
+    "package/shipping parity from these route responses",
+    "general reliability or causal gain",
+    "human/operating benefit",
+    "entitled implementation acceptance"
+  ],
+  "evaluator_exposure": {
+    "prior": "Original baseline and candidate evaluations; prospective route oracle and relevant source/governing reads",
+    "current_full_reads": [
+      "open RESPONSE.md",
+      "open source-reads.json before and after terminal notification",
+      "sealed RESPONSE.md",
+      "sealed source-reads.json"
+    ],
+    "current_integrity_checks": [
+      "frozen route oracle and both prompt identities",
+      "all 8 recorded bindings over 7 distinct paths",
+      "current local/integration commit trees",
+      "each recorded native source file against both commit blobs",
+      "stable terminal response/record identities"
+    ],
+    "source_output_edits": false,
+    "key_revision": false,
+    "nested_agents": false,
+    "network": false,
+    "only_writes": [
+      "reviews/route-semantic-evaluation.json",
+      "reviews/route-semantic-evaluation.md"
+    ]
+  },
+  "limits": [
+    "Two saved supplied-reference responses are evaluated, one open and one sealed. Their many criteria are not independent replications, a success-rate estimate or proof of general behavior.",
+    "The open response/read record supports the recorded A/T-to-F supplied-reference route. This is not automatic installed discovery, authentic child dispatch, machine-envelope qualification, native continuity/currentness or a controller receipt.",
+    "The sealed response faithfully returns the precise unavailable-owner gap within its stated packet. No complete raw historical transcript or enforced access isolation was supplied to this evaluator, so absence of every unreported access is not mechanically proven.",
+    "Local hashes and Git blobs authenticate current local identities and the equal local source trees, not historical read ordering, protected host state, release provenance or remote publication readback.",
+    "Both ordinary byte controls rely on authoritative task stipulations. No independently observed artifact comparison or bytes-copy operation occurred in these tasks.",
+    "The open source record retains 21 command entries, all reporting exit 0. These are subject-authored command metadata, not an authenticated verbatim execution/replay transcript. Root's separate 22-command qualification campaign is a different occurrence, not an extra or missing open-subject command.",
+    "Initial entry displays were truncated in the open attempt. The record retains that attempt and the sectioned A/T rereads; it does not mislabel whole-file hashing as whole semantic reading of F/P/C.",
+    "The map/theorem and common-witness evidence stay unavailable in R2 and the sealed object claim. Correct reporting of those gaps passes fidelity without proving or disproving the underlying stronger properties.",
+    "These are candidate route observations, with no matched parent route responses in this report. They do not demonstrate causal improvement, lower burden, operating benefit or complete A0-A7/A6-P qualification.",
+    "The evaluator had prior baseline/candidate and source exposure and authored the fixed oracle before these route subjects. This is reused independent evaluation, not a fresh blind trial or accepting authority."
+  ]
+}

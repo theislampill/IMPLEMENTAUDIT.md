@@ -1,0 +1,22 @@
+[
+  {
+    "file": "PRESERVED-original-L3-annex.md",
+    "bytes": 58336,
+    "sha256": "7ccd272e3c13e86d32ee1e07600f85be43ac4f8cf5ab9cd6cc3fddbbb53a23d0",
+    "recovery": "surviving original captured comment with known one appended LF removed; exact prior original hash matches"
+  },
+  {
+    "file": "PRESERVED-original-S-annex.md",
+    "bytes": 61949,
+    "sha256": "70a2aec379dd1cace6468e2d970206605ae8fba092f73bdd706e64456d31c327",
+    "recovery": "surviving original captured comment with known one appended LF removed; exact prior original hash matches"
+  },
+  {
+    "file": "reviews/L2-INDEPENDENT.md",
+    "bytes": 37054,
+    "sha256": "21a8267798830a18d4a9253644a863533222429738ffa36aff353317153010ff",
+    "expected_sha256": "21a8267798830a18d4a9253644a863533222429738ffa36aff353317153010ff",
+    "exact_prior_bytes": true,
+    "recovery": "literal original authored tool-call contents and subsequent patches still present in visible conversation"
+  }
+]

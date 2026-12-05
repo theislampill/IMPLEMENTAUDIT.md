@@ -44,13 +44,24 @@ def load_registry() -> dict:
         die("registry must define exactly R and G")
     r = namespaces["R"]
     g = namespaces["G"]
+    high_water = r.get("allocated_ordinal_max")
+    gaps = r.get("unallocated_ordinals")
+    if (
+        type(high_water) is not int
+        or not 58 <= high_water < canonical["ordinal_max"]
+        or not isinstance(gaps, list)
+        or any(type(ordinal) is not int or not 58 < ordinal <= high_water for ordinal in gaps)
+        or gaps != sorted(set(gaps))
+        or type(r.get("allocated_count")) is not int
+        or r["allocated_count"] != high_water - len(gaps)
+        or r.get("next_unreserved_candidate") != f"R{high_water + 1:04X}"
+    ):
+        die("Rockstar allocation population or successor mismatch")
     if (
         r.get("semantic_name") != "Rockstar"
         or r.get("meaning") != "durable governed-work identity"
         or r.get("allocation_owner") != "R0004"
         or r.get("allocated_ordinal_min") != 1
-        or r.get("allocated_ordinal_max") != 58
-        or r.get("next_unreserved_candidate") != "R003B"
         or r.get("legacy")
         != {
             "prefix": "R",
@@ -133,7 +144,10 @@ def require_allocated(value: str, registry: dict) -> str:
     canonical = format_identity(prefix, ordinal, registry)
     if prefix == "R":
         namespace = registry["namespaces"]["R"]
-        if not namespace["allocated_ordinal_min"] <= ordinal <= namespace["allocated_ordinal_max"]:
+        if (
+            not namespace["allocated_ordinal_min"] <= ordinal <= namespace["allocated_ordinal_max"]
+            or ordinal in namespace["unallocated_ordinals"]
+        ):
             die(f"Rockstar is not allocated: {canonical}")
     else:
         die("continuity allocation is run-local and cannot be asserted by the namespace resolver")

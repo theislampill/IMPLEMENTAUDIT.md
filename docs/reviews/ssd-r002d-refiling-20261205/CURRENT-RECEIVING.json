@@ -1,0 +1,64 @@
+{
+  "schema": "ssd.clean-filing-receiving.v1",
+  "issue": {
+    "number": 336,
+    "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/336",
+    "title": "R-002D — [SSD-L1] Evolved Systems Engineering — Current system coherence, canonical package architecture and bounded continuation",
+    "created_at": "2026-12-05T15:50:10Z",
+    "state_at_receiving": "open",
+    "body_sha256": "54060b5379de3fab3a119c5e1e0348689875cd28a3d293dba5596a7eb8aa1bc9"
+  },
+  "comments": [
+    {
+      "id": 7440784221,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/336#issuecomment-7440784221",
+      "created_at": "2026-12-05T15:50:32Z",
+      "updated_at": "2026-12-05T15:51:20Z",
+      "utf8_bytes": 59723,
+      "sha256": "394206bbca991332a099f0b25ad3528fdfae21fdc919edbea45203dc5601cf0f"
+    },
+    {
+      "id": 7440784567,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/336#issuecomment-7440784567",
+      "created_at": "2026-12-05T15:50:33Z",
+      "updated_at": "2026-12-05T15:51:22Z",
+      "utf8_bytes": 59565,
+      "sha256": "ee97b7b565f0537ac1072237ebc93e4c7832b96449e444ce1413a3d96972f71e"
+    },
+    {
+      "id": 7440784930,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/336#issuecomment-7440784930",
+      "created_at": "2026-12-05T15:50:35Z",
+      "updated_at": "2026-12-05T15:51:24Z",
+      "utf8_bytes": 60671,
+      "sha256": "b6894dc0b2352a253c71aac0d5c7e5a869fa4476c91b63ca2516c294c75053ca"
+    },
+    {
+      "id": 7440785364,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/336#issuecomment-7440785364",
+      "created_at": "2026-12-05T15:50:36Z",
+      "updated_at": "2026-12-05T15:51:25Z",
+      "utf8_bytes": 20544,
+      "sha256": "0d793481a00d89dab1009bc313930d837eb8852ddca39925513b2a8f5f52e1a8"
+    },
+    {
+      "id": 7440785683,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/336#issuecomment-7440785683",
+      "created_at": "2026-12-05T15:50:38Z",
+      "updated_at": "2026-12-05T15:51:27Z",
+      "utf8_bytes": 5320,
+      "sha256": "b1d2700877bc85014c576877b58efc58aad19fc47f0882a88d04e88c2058cf51"
+    },
+    {
+      "id": 7440820290,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/336#issuecomment-7440820290",
+      "created_at": "2026-12-05T15:53:02Z",
+      "updated_at": "2026-12-05T15:53:02Z",
+      "utf8_bytes": 7480,
+      "sha256": "aceb0bde3cb168f9dfe70d9e2ed37454b4b3ed3fbb4311a3c1607f3afd835f22"
+    }
+  ],
+  "original_body_exact_sha256": "49603d42cb0a4f3df903b580a7fbf3f0987341698d0fbfc7480dc61b0708d19f",
+  "transformations": "Original governing text preserved in full; documentary wrapper and companion URLs repaired. Exact historical bodies remain in committed JSON envelopes. Four SSS/DRF later records preserve complete SSS bodies and SSD-relevant DRF extracts with declared omissions. No new acceptance or deletion claimed.",
+  "root_readback": "Complete issue and6comments matched authored bodies; independent review pending"
+}

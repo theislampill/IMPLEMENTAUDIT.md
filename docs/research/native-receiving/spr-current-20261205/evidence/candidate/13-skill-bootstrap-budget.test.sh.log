@@ -1,0 +1,17 @@
+bootstrap-route: verified source owner; semantic reserve 752 bytes >= 741
+check-skill-bootstrap-budget: ok (401 lines, 21248 bytes; budget 450 lines/22000 bytes)
+bootstrap-control: under-ceiling-one-byte-reserve
+bootstrap-control: complete-progressive-route
+bootstrap-control: route-fixture-neutral-spacing
+bootstrap-control: missing-trigger-reference-still-present
+bootstrap-control: commented-trigger
+bootstrap-control: quoted-trigger
+bootstrap-control: inert-trigger
+bootstrap-control: wrong-owner-route
+bootstrap-control: inert-run-root-edge-with-stage-owner-retained
+bootstrap-control: equivalent-route-reflow
+bootstrap-control: missing-owner
+bootstrap-control: wrong-version-owner
+bootstrap-control: mixed-owner
+bootstrap-control: restored-complete-route
+skill-bootstrap-budget.test: ok

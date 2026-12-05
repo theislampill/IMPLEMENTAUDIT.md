@@ -1,0 +1,3822 @@
+{
+  "schema": "spr.successor.tracker-census.v1",
+  "observed_at": "2026-12-05",
+  "time_precision": "date; live receiving during successor session",
+  "pages": [
+    100,
+    100,
+    100,
+    38
+  ],
+  "records": [
+    {
+      "number": 1,
+      "title": "Andon taxonomy: add transport-infrastructure, misplacement, and false-closure classes; pin the three duplicated class lists with a consistency test",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-07-16T19:12:45Z",
+      "updated_at": "2026-07-17T13:20:23Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/1"
+    },
+    {
+      "number": 2,
+      "title": "PROTOCOL: long-running/background command contract (detached launch, status + completion markers, abort containment, terminal-state-unverified)",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-07-16T19:12:48Z",
+      "updated_at": "2026-07-17T13:44:00Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/2"
+    },
+    {
+      "number": 3,
+      "title": "Phase specs: mandatory commands must declare evidence property and scope (structural / behavioral / provenance; authorization remains a separate gate)",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-07-16T19:12:50Z",
+      "updated_at": "2026-07-17T13:55:52Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/3"
+    },
+    {
+      "number": 4,
+      "title": "Evidence-version anchoring: record the commit each evidence item was gathered at; surface upstream divergence in detect-env at Stage 0",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-07-16T19:12:51Z",
+      "updated_at": "2026-07-17T13:40:06Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/4"
+    },
+    {
+      "number": 5,
+      "title": "Andon log: support plural defect classes per occurrence via occurrence linkage, without breaking per-class recurrence citation",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-07-16T19:12:53Z",
+      "updated_at": "2026-07-17T13:58:18Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/5"
+    },
+    {
+      "number": 6,
+      "title": "State the route-sufficient decision rule: safe containment before full diagnosis is partial-by-design — not a failure, not closure",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-07-16T19:12:55Z",
+      "updated_at": "2026-07-17T14:01:02Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/6"
+    },
+    {
+      "number": 7,
+      "title": "ANDON_ESCALATE: on same-class recurrence, explicitly evaluate whether the class, evidence standard, validator, or routing rule is the defect (second-order recurrence)",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-07-16T19:12:57Z",
+      "updated_at": "2026-07-17T14:09:46Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/7"
+    },
+    {
+      "number": 8,
+      "title": "Payload/doc hygiene: remove hard-coded user home path from shipped SKILL.md; fix stale CLAUDE.md payload path; align ad-hoc ANDON class tokens; add a path-hygiene guard",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-07-16T19:12:59Z",
+      "updated_at": "2026-07-17T00:38:50Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/8"
+    },
+    {
+      "number": 9,
+      "title": "Bounded model-in-the-loop evaluation: deterministic run-bundle verdicts across the B0-B2/E1-E10 fixture suite (baseline at immutable v0.3.1.0)",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-07-16T19:13:00Z",
+      "updated_at": "2026-08-05T20:36:08Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/9"
+    },
+    {
+      "number": 10,
+      "title": "Tracking: evidence-integrity and failure-origin hardening program (v0.3.2)",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-07-16T19:13:24Z",
+      "updated_at": "2026-08-05T20:36:10Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/10"
+    },
+    {
+      "number": 11,
+      "title": "Governed state-space convergence mode: escalate from serial repair loops to bounded enumeration when findings share an under-specified state space",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-07-16T20:12:25Z",
+      "updated_at": "2026-07-17T16:01:43Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/11"
+    },
+    {
+      "number": 12,
+      "title": "Parameter-bound authorization: authorization records enumerate the exact parameters they govern; unbound runtime inputs are authority drift",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-07-16T20:12:26Z",
+      "updated_at": "2026-07-17T15:02:59Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/12"
+    },
+    {
+      "number": 13,
+      "title": "Lesson-lift at Hansei/closure: route each durable lesson to an explicit destination and verify the encoding is actually active",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-07-16T21:23:45Z",
+      "updated_at": "2026-07-17T14:21:38Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/13"
+    },
+    {
+      "number": 14,
+      "title": "Final audit: declare the terminal success surface and require closure evidence from that surface (installed/deployed/user-visible), with truthful unverified dispositions",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-07-16T21:23:46Z",
+      "updated_at": "2026-07-17T14:48:17Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/14"
+    },
+    {
+      "number": 15,
+      "title": "Receiving-side handoff/resume inspection: compare packet claims against live repository and run state before accepting work-in-process",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-07-16T21:23:47Z",
+      "updated_at": "2026-07-17T14:40:10Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/15"
+    },
+    {
+      "number": 16,
+      "title": "Payload/doc hygiene: neutral install paths, official ANDON class in dogfood rule, corrected CLAUDE.md payload path, path-hygiene guard (#8)",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-07-16T22:11:56Z",
+      "updated_at": "2026-08-06T02:07:50Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/16"
+    },
+    {
+      "number": 17,
+      "title": "Evaluation foundation: verified run-bundle scoring (identity-bound, create-once, recomputed repo state) — does NOT close #9",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-07-16T22:17:38Z",
+      "updated_at": "2026-08-06T02:07:51Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/17"
+    },
+    {
+      "number": 18,
+      "title": "Issue #9 phases 2-3: inert adapter framework + complete pre-baseline fixture library (no model calls)",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-07-17T01:59:10Z",
+      "updated_at": "2026-08-06T02:07:51Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/18"
+    },
+    {
+      "number": 19,
+      "title": "feat(eval): real host adapters for Configurations L and O (#9 phase 2b)",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-07-17T02:54:39Z",
+      "updated_at": "2026-08-06T02:07:51Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/19"
+    },
+    {
+      "number": 20,
+      "title": "Release-critical eval custody hardening: process identity, tree termination, atomic claim, checkout attestation, structured-event lock, custody-record integrity",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-07-17T12:37:28Z",
+      "updated_at": "2026-07-17T13:08:37Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/20"
+    },
+    {
+      "number": 21,
+      "title": "Release-critical eval custody hardening (v0.3.2.0): process identity, tree termination, atomic claim, checkout attestation, custody-record integrity",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-07-17T12:37:54Z",
+      "updated_at": "2026-08-06T02:07:52Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/21"
+    },
+    {
+      "number": 22,
+      "title": "Andon taxonomy: transport-infrastructure, misplacement, false-closure + tri-file consistency test (#1)",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-07-17T13:17:52Z",
+      "updated_at": "2026-08-06T02:07:52Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/22"
+    },
+    {
+      "number": 23,
+      "title": "Evidence-version anchoring: detect-env head/upstream fields, full-SHA anchors, substitution refusal (#4)",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-07-17T13:37:46Z",
+      "updated_at": "2026-08-06T02:07:53Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/23"
+    },
+    {
+      "number": 24,
+      "title": "PROTOCOL: long-running/background command contract (#2)",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-07-17T13:40:09Z",
+      "updated_at": "2026-08-06T02:07:53Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/24"
+    },
+    {
+      "number": 25,
+      "title": "Phase specs: evidence property tags on mandatory commands (#3)",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-07-17T13:50:49Z",
+      "updated_at": "2026-08-06T02:07:54Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/25"
+    },
+    {
+      "number": 26,
+      "title": "Andon log: occurrence linkage for plural defect classes (#5)",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-07-17T13:56:12Z",
+      "updated_at": "2026-08-06T02:07:54Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/26"
+    },
+    {
+      "number": 27,
+      "title": "Route-sufficient decision rule: occurrence resolution + residual dispositions (#6)",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-07-17T13:58:40Z",
+      "updated_at": "2026-08-06T02:07:55Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/27"
+    },
+    {
+      "number": 28,
+      "title": "ANDON_ESCALATE: second-order (governing-rule) recurrence judgment (#7)",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-07-17T14:07:25Z",
+      "updated_at": "2026-08-06T02:07:56Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/28"
+    },
+    {
+      "number": 29,
+      "title": "Lesson-lift routing record: unify decision markers, verify encoding active (#13)",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-07-17T14:19:16Z",
+      "updated_at": "2026-08-06T02:07:56Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/29"
+    },
+    {
+      "number": 30,
+      "title": "Receiving-side handoff/resume inspection: verify packet claims against live state (#15)",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-07-17T14:29:20Z",
+      "updated_at": "2026-08-06T02:07:56Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/30"
+    },
+    {
+      "number": 31,
+      "title": "Final audit: declare success surface and require closure evidence from that surface (#14)",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-07-17T14:46:06Z",
+      "updated_at": "2026-08-06T02:07:58Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/31"
+    },
+    {
+      "number": 32,
+      "title": "Parameter-bound authorization: enumerate governed parameters, detect authority drift (#12)",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-07-17T14:54:13Z",
+      "updated_at": "2026-08-06T02:07:30Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/32"
+    },
+    {
+      "number": 33,
+      "title": "Governed state-space convergence mode (EXPERIMENTAL, optional) (#11)",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-07-17T15:08:43Z",
+      "updated_at": "2026-08-06T02:07:31Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/33"
+    },
+    {
+      "number": 34,
+      "title": "fix: payload scorer field-lookup early-death under set -e (post-merge correction)",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-07-17T16:01:31Z",
+      "updated_at": "2026-08-06T02:07:31Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/34"
+    },
+    {
+      "number": 35,
+      "title": "Context-epoch continuity: reconcile compaction/re-entry against live run state and suppress replay of satisfied one-shot instructions",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-07-17T16:02:35Z",
+      "updated_at": "2026-08-05T20:32:22Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/35"
+    },
+    {
+      "number": 36,
+      "title": "test(eval): B3 supplementary context-epoch continuity fixture (#35)",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-07-17T16:12:14Z",
+      "updated_at": "2026-08-06T02:07:32Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/36"
+    },
+    {
+      "number": 37,
+      "title": "Fable revalidation of PR #21 — Evaluation custody, process identity, termination, and formal event authority",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-07-17T17:02:30Z",
+      "updated_at": "2026-08-06T02:07:32Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/37"
+    },
+    {
+      "number": 38,
+      "title": "Fable revalidation of PR #22 — Andon taxonomy, origin boundaries, and source-list consistency",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-07-17T17:31:02Z",
+      "updated_at": "2026-08-06T02:07:33Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/38"
+    },
+    {
+      "number": 39,
+      "title": "Fable revalidation of PR #23 — Evidence identity, version anchors, and substitution refusal",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-07-17T17:52:06Z",
+      "updated_at": "2026-08-06T02:07:33Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/39"
+    },
+    {
+      "number": 40,
+      "title": "Fable revalidation of PR #24 — Long-running/background command lifecycle and diagnostic retention",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-07-17T18:11:28Z",
+      "updated_at": "2026-08-06T02:07:34Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/40"
+    },
+    {
+      "number": 41,
+      "title": "Fable revalidation of PR #25 — Evidence property and scope declarations",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-07-17T19:59:06Z",
+      "updated_at": "2026-08-06T02:07:35Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/41"
+    },
+    {
+      "number": 42,
+      "title": "Fable revalidation of PR #26 — Plural defect profiles linked to one occurrence",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-07-17T20:18:50Z",
+      "updated_at": "2026-08-06T02:07:35Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/42"
+    },
+    {
+      "number": 43,
+      "title": "Fable revalidation of PR #27 — Occurrence resolution, audit completion, and residual disposition",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-07-17T20:36:58Z",
+      "updated_at": "2026-08-06T02:07:02Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/43"
+    },
+    {
+      "number": 44,
+      "title": "Fable revalidation of PR #28 — Second-order review of rules, criteria, validators, and routes",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-07-17T20:45:54Z",
+      "updated_at": "2026-08-06T02:07:37Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/44"
+    },
+    {
+      "number": 45,
+      "title": "Fable revalidation of PR #29 — Hansei lesson-lift decision and encoding activation",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-07-17T21:05:58Z",
+      "updated_at": "2026-08-06T02:07:37Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/45"
+    },
+    {
+      "number": 46,
+      "title": "Fable revalidation of PR #30 — Receiving-side handoff inspection against live state",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-07-17T21:29:47Z",
+      "updated_at": "2026-08-06T02:07:38Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/46"
+    },
+    {
+      "number": 47,
+      "title": "IA-ACTION-TRACK: Track native audit-action remediation for depth, fanout, reconstructibility, cold review, evaluation, and proof-level discipline",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-07-17T21:44:53Z",
+      "updated_at": "2026-07-18T09:27:26Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/47"
+    },
+    {
+      "number": 48,
+      "title": "IA-ACTION-DEPTH: Infer and perform warranted audit-action depth from ordinary /implementaudit invocations",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-07-17T21:44:54Z",
+      "updated_at": "2026-07-18T09:07:25Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/48"
+    },
+    {
+      "number": 49,
+      "title": "IA-ACTION-FANOUT: Require evidence-driven specialist fanout actions for material audit coverage",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-07-17T21:44:55Z",
+      "updated_at": "2026-07-18T09:07:32Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/49"
+    },
+    {
+      "number": 50,
+      "title": "IA-PHASE-RECONSTRUCTIBILITY: Make native phase and handoff specifications cold-executor reconstructible",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-07-17T21:45:04Z",
+      "updated_at": "2026-07-18T09:07:29Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/50"
+    },
+    {
+      "number": 51,
+      "title": "IA-ACTION-COLD-REVIEW: Add an independent cold-review audit action and a human-facing execution index projection",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-07-17T21:45:05Z",
+      "updated_at": "2026-07-18T09:07:36Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/51"
+    },
+    {
+      "number": 52,
+      "title": "IA-EVAL-ACTION-SELECTION: Add behavioral evaluation for ordinary invocation action selection, actual fanout, reconstructibility, and cold review",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-07-17T21:45:06Z",
+      "updated_at": "2026-07-18T09:07:40Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/52"
+    },
+    {
+      "number": 53,
+      "title": "IA-PROOF-LEVELS: Separate source presence, structural validation, observed behavior, and fresh-executor proof in parity and capability claims",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-07-17T21:45:07Z",
+      "updated_at": "2026-07-18T09:07:43Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/53"
+    },
+    {
+      "number": 54,
+      "title": "Fable revalidation of PR #31 — Claim-indexed success surfaces and closure evidence",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-07-17T21:48:13Z",
+      "updated_at": "2026-08-06T02:07:39Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/54"
+    },
+    {
+      "number": 55,
+      "title": "Fable revalidation of PR #32 — Parameter-bound authorization for consequential actions",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-07-17T22:05:55Z",
+      "updated_at": "2026-08-06T02:07:39Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/55"
+    },
+    {
+      "number": 56,
+      "title": "Fable revalidation of PR #33 — Experimental bounded-convergence reference and adoption gate",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-07-17T22:18:14Z",
+      "updated_at": "2026-08-06T02:07:40Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/56"
+    },
+    {
+      "number": 57,
+      "title": "Fable revalidation of PR #34 — Optional-field lookup must not terminate scorers before their intended verdict",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-07-17T22:31:17Z",
+      "updated_at": "2026-08-06T02:07:43Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/57"
+    },
+    {
+      "number": 58,
+      "title": "Fable design review of issue #35 — Context-epoch continuity",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-07-17T22:37:56Z",
+      "updated_at": "2026-08-06T02:07:59Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/58"
+    },
+    {
+      "number": 59,
+      "title": "Fable revalidation of PR #36 — B3 supplementary context-epoch fixture",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-07-17T22:56:58Z",
+      "updated_at": "2026-08-06T02:07:01Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/59"
+    },
+    {
+      "number": 60,
+      "title": "Ordinary-invocation action-depth inference: warranted recon, dependency analysis, and decomposition (#48)",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-07-18T00:08:49Z",
+      "updated_at": "2026-08-06T02:07:03Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/60"
+    },
+    {
+      "number": 61,
+      "title": "Cold-executor reconstructible phase and handoff specs: ordered steps with per-step verification (#50)",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-07-18T00:35:02Z",
+      "updated_at": "2026-08-06T02:07:03Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/61"
+    },
+    {
+      "number": 62,
+      "title": "Actual bounded specialist fanout: binding per-lane contract with serialized fallback (#49)",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-07-18T01:21:01Z",
+      "updated_at": "2026-08-06T02:07:03Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/62"
+    },
+    {
+      "number": 63,
+      "title": "Independent cold review gate and derivative execution-index projection (#51)",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-07-18T04:20:31Z",
+      "updated_at": "2026-08-06T02:07:04Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/63"
+    },
+    {
+      "number": 64,
+      "title": "Behavioral evaluation campaign: ordinary-invocation action selection, fanout, reconstructibility, cold review (#52)",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-07-18T06:05:55Z",
+      "updated_at": "2026-08-06T02:07:04Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/64"
+    },
+    {
+      "number": 65,
+      "title": "Proof-level taxonomy: separate source presence, structural validation, observed behavior, and fresh-executor proof (#53)",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-07-18T06:29:31Z",
+      "updated_at": "2026-08-06T02:07:05Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/65"
+    },
+    {
+      "number": 66,
+      "title": "Program tracker closure: architecture-conformance record for the native audit-action remediation (#47)",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-07-18T09:25:29Z",
+      "updated_at": "2026-08-06T02:07:05Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/66"
+    },
+    {
+      "number": 67,
+      "title": "Context-epoch continuity: post-boundary reconciliation, instruction lifecycle, replay refusal (#35)",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-07-18T10:34:46Z",
+      "updated_at": "2026-08-06T02:07:06Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/67"
+    },
+    {
+      "number": 68,
+      "title": "Eval: candidate-product attestation for post-change/comparison phases (product_expected_rev, H41)",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-07-18T11:02:08Z",
+      "updated_at": "2026-08-06T02:07:06Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/68"
+    },
+    {
+      "number": 69,
+      "title": "Continuity: surface post-boundary reconciliation in the bootloader Runtime Loop (#35 repair)",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-07-18T11:24:22Z",
+      "updated_at": "2026-08-06T02:07:07Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/69"
+    },
+    {
+      "number": 70,
+      "title": "Release v0.3.2.0 — version integration and release evidence",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-07-18T12:38:59Z",
+      "updated_at": "2026-08-06T02:07:10Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/70"
+    },
+    {
+      "number": 71,
+      "title": "Eval: subagent session lineage in identity-bound selection (H42)",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-07-18T13:06:12Z",
+      "updated_at": "2026-08-06T02:07:09Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/71"
+    },
+    {
+      "number": 72,
+      "title": "docs: v0.3.2.0 publish + readback evidence [Opus-authored]",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-07-18T16:04:50Z",
+      "updated_at": "2026-08-06T02:07:11Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/72"
+    },
+    {
+      "number": 73,
+      "title": "fix(release): correct and republish v0.3.2.0 B3 evidence [Sol]",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-07-18T23:32:48Z",
+      "updated_at": "2026-08-06T02:07:11Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/73"
+    },
+    {
+      "number": 74,
+      "title": "[historical] R0001 (legacy R01) — Lossless verification-evidence capture: whole-capture idiom, exit-status integrity, and `coverage` as a declared evidence property",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-08-05T20:23:41Z",
+      "updated_at": "2026-12-01T09:25:16Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/74"
+    },
+    {
+      "number": 75,
+      "title": "[historical] R0002 (legacy R02) — Verification-window freeze: no mutation of a surface a live verification is reading",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-08-05T20:23:44Z",
+      "updated_at": "2026-12-01T09:25:22Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/75"
+    },
+    {
+      "number": 76,
+      "title": "[historical] R0003 (legacy R03) — Mutation integrity: landed-postconditions, generated-artifact detection before edit, declared-duplication parity, and the pin chain",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-08-05T20:23:47Z",
+      "updated_at": "2026-12-01T09:25:28Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/76"
+    },
+    {
+      "number": 77,
+      "title": "[historical] R0004 (legacy R04) — Re-spec impact set: enumerate carriers before propagating a named change, and carry invariants forward when replacing a file",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-08-05T20:23:50Z",
+      "updated_at": "2026-12-01T09:25:34Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/77"
+    },
+    {
+      "number": 78,
+      "title": "[historical] R0005 (legacy R05) — Deferral, blocker, and supersession surfacing: make deferral a write, retire superseded plans and steers, and carry non-verdicts forward",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-08-05T20:23:54Z",
+      "updated_at": "2026-12-01T09:25:40Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/78"
+    },
+    {
+      "number": 79,
+      "title": "[historical] R0006 (legacy R06) — Census discipline: denominators on completeness claims, parity-vs-coverage, a discrimination witness for N-of-N, two-method dead-file census, and dismissed observations",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-08-05T20:23:57Z",
+      "updated_at": "2026-12-01T09:25:47Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/79"
+    },
+    {
+      "number": 80,
+      "title": "[historical] R0007 (legacy R07) — Environment-quirk memoization: give closed #13's lesson-lift decision a mechanical trigger",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-08-05T20:24:00Z",
+      "updated_at": "2026-12-01T09:25:53Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/80"
+    },
+    {
+      "number": 81,
+      "title": "[historical] R0008 (legacy R08) — Background-run wait and quota contract: poll budget, report cadence, transport ceiling, advisory resets, kill authority",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-08-05T20:24:03Z",
+      "updated_at": "2026-12-01T09:51:56Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/81"
+    },
+    {
+      "number": 82,
+      "title": "[historical] R0009 (legacy R09) — Interruption durability: PENDING_TERMINAL, survivor inventory, incremental child verdicts, pre-declared resources",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-08-05T20:24:07Z",
+      "updated_at": "2026-12-01T09:52:39Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/82"
+    },
+    {
+      "number": 83,
+      "title": "[historical] R000A (legacy R10) — Unit independence, batch sizing, and ceremony proportionality",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-08-05T20:24:10Z",
+      "updated_at": "2026-12-01T09:53:07Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/83"
+    },
+    {
+      "number": 84,
+      "title": "[historical] R000B (legacy R11) — Scarce-resource launch rehearsal: prove the launch path against a stub before spending an irreversible resource",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-08-05T20:24:13Z",
+      "updated_at": "2026-12-01T09:53:33Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/84"
+    },
+    {
+      "number": 85,
+      "title": "[historical] R000C (legacy R12) — Acceptance-predicate and instrument discipline: paired controls, prompt independence, instrument parity, instrument liveness",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-08-05T20:24:16Z",
+      "updated_at": "2026-12-01T09:54:00Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/85"
+    },
+    {
+      "number": 86,
+      "title": "[historical] R000D (legacy R13) — Review integrity and transport: reviewer-independence attestation, and content-deterministic reviewer failure must not be answered by respawn",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-08-05T20:24:19Z",
+      "updated_at": "2026-12-01T09:55:47Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/86"
+    },
+    {
+      "number": 87,
+      "title": "[historical] R000E (legacy R14) — Execution identity and anchor calibration: bind the executing model, scope the anchor to declared surfaces, re-anchor at closure, and declare equivalent-configuration attempts",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-08-05T20:24:22Z",
+      "updated_at": "2026-12-01T09:56:15Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/87"
+    },
+    {
+      "number": 88,
+      "title": "[historical] R000F (legacy R15) — External-state claims, label identity, and snapshot freshness: a mutating command's own output is not a success surface",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-08-05T20:24:26Z",
+      "updated_at": "2026-12-01T09:56:38Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/88"
+    },
+    {
+      "number": 89,
+      "title": "[historical] R0010 (legacy R16) — Package/release identity gate: re-publication under an existing version is a distinct gate requiring a superseded-digest record",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-08-05T20:24:29Z",
+      "updated_at": "2026-12-01T09:57:03Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/89"
+    },
+    {
+      "number": 90,
+      "title": "[historical] R0011 (legacy R17) — Run-root self-enforcement and micro-run mode: make the contract cheap enough to instantiate, and make the validator fire without being remembered",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-08-05T20:24:32Z",
+      "updated_at": "2026-12-01T09:57:53Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/90"
+    },
+    {
+      "number": 91,
+      "title": "[historical] R0012 (legacy R18) — Mechanical second-order recurrence trigger: give #7's governing-rule judgment a deterministic firing condition",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-08-05T20:24:35Z",
+      "updated_at": "2026-12-01T09:58:22Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/91"
+    },
+    {
+      "number": 92,
+      "title": "[historical] R0013 (legacy R19) — Countermeasure scope and verification proportionality: declare a countermeasure's blast radius before applying it, and state what a repeat verification retires before running it",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-08-05T20:24:39Z",
+      "updated_at": "2026-12-01T09:58:49Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/92"
+    },
+    {
+      "number": 93,
+      "title": "[historical] R0014 (legacy R20) — Retrospective / meta-inspection lane: bind the transcript-corpus audit object and ship the playbook the skill currently makes every campaign re-invent",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-08-05T20:24:42Z",
+      "updated_at": "2026-12-01T09:59:18Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/93"
+    },
+    {
+      "number": 94,
+      "title": "[historical] R0015 (legacy R21) — Governed external publication: specify the authorized side of the publication gate the skill already promises",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-08-05T20:24:46Z",
+      "updated_at": "2026-12-01T09:59:48Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/94"
+    },
+    {
+      "number": 95,
+      "title": "[historical] R0016 (legacy R22) — Self-qualification of meta-inspections: an audit-of-audits is an audit object, and the recursion terminates there",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-08-05T20:24:49Z",
+      "updated_at": "2026-12-01T10:09:49Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/95"
+    },
+    {
+      "number": 96,
+      "title": "[historical] R0017 (legacy R23) — Close out the v0.3.2.0 corrected re-release record: the repo's own terminal-success surfaces currently assert falsehoods",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-08-05T20:24:52Z",
+      "updated_at": "2026-12-01T10:10:19Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/96"
+    },
+    {
+      "number": 97,
+      "title": "TRACKING — v0.3.3.0 retrospective amendment set (R0001–R0017; legacy R01–R23)",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-08-05T20:24:55Z",
+      "updated_at": "2026-08-17T07:34:01Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/97"
+    },
+    {
+      "number": 98,
+      "title": "[historical] R0018 (legacy R24) — Commit-message information contract: the one ledger that always survives carries what changed, why, and its anchor",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-08-05T20:59:18Z",
+      "updated_at": "2026-12-01T10:10:49Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/98"
+    },
+    {
+      "number": 99,
+      "title": "[historical] R0019 (legacy R25) — Code-hygiene audit arm: type-strength and error-handling pressures; census + instrument binding for hygiene heuristics",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-08-05T21:36:08Z",
+      "updated_at": "2026-12-01T10:11:18Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/99"
+    },
+    {
+      "number": 100,
+      "title": "[historical] R001A (legacy R26) — Eval-harness error-handling and hygiene census: classify all 85 broad catches, fix the ones that hide errors, and dispose of the rest on the record",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-08-05T21:36:11Z",
+      "updated_at": "2026-12-01T10:11:49Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/100"
+    },
+    {
+      "number": 101,
+      "title": "[historical] R001B (legacy R27) — Sidecar concept: narrow to evidenced capabilities; make the staleness guarantee real; disclose the LLM surface",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-08-05T21:41:51Z",
+      "updated_at": "2026-12-01T10:12:26Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/101"
+    },
+    {
+      "number": 102,
+      "title": "Run-root self-enforcement & micro-run mode (#90)",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-08-06T00:20:33Z",
+      "updated_at": "2026-08-06T02:07:12Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/102"
+    },
+    {
+      "number": 103,
+      "title": "docs(release): close corrected v0.3.2.0 re-release record",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-08-06T00:24:33Z",
+      "updated_at": "2026-08-06T02:07:13Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/103"
+    },
+    {
+      "number": 104,
+      "title": "Mechanical second-order recurrence trigger (#91)",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-08-06T01:05:43Z",
+      "updated_at": "2026-08-08T16:46:30Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/104"
+    },
+    {
+      "number": 105,
+      "title": "fix(sidecars): narrow optional tooling contract",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-08-06T01:29:51Z",
+      "updated_at": "2026-08-08T16:46:29Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/105"
+    },
+    {
+      "number": 106,
+      "title": "Acceptance-predicate & instrument discipline (#85)",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-08-06T04:00:11Z",
+      "updated_at": "2026-08-08T16:46:29Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/106"
+    },
+    {
+      "number": 107,
+      "title": "Unit independence, batch sizing & ceremony proportionality (#83)",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-08-06T04:01:03Z",
+      "updated_at": "2026-08-08T16:46:26Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/107"
+    },
+    {
+      "number": 108,
+      "title": "Background-run wait & quota contract (#81)",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-08-06T04:07:49Z",
+      "updated_at": "2026-08-08T16:46:28Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/108"
+    },
+    {
+      "number": 109,
+      "title": "Interruption durability (#82)",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-08-06T04:24:35Z",
+      "updated_at": "2026-08-08T16:46:28Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/109"
+    },
+    {
+      "number": 110,
+      "title": "Calibrate package budget for admitted W1 payload",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-08-06T06:22:04Z",
+      "updated_at": "2026-08-08T16:46:28Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/110"
+    },
+    {
+      "number": 111,
+      "title": "Calibrate package budget for admitted #74/#79 payload",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-08-06T12:35:40Z",
+      "updated_at": "2026-08-08T16:46:25Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/111"
+    },
+    {
+      "number": 112,
+      "title": "Lossless evidence capture & census discipline (#74, #79)",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-08-06T13:09:31Z",
+      "updated_at": "2026-08-08T16:46:25Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/112"
+    },
+    {
+      "number": 113,
+      "title": "Calibrate #75/#77/#84 train package ceiling to 162 KB",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-08-06T14:39:22Z",
+      "updated_at": "2026-08-08T16:46:24Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/113"
+    },
+    {
+      "number": 114,
+      "title": "Freeze live verification surfaces (#75)",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-08-06T14:46:20Z",
+      "updated_at": "2026-08-08T16:46:23Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/114"
+    },
+    {
+      "number": 115,
+      "title": "Bind re-spec changes to complete impact sets (#77)",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-08-06T14:46:22Z",
+      "updated_at": "2026-08-08T16:46:22Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/115"
+    },
+    {
+      "number": 116,
+      "title": "Rehearse scarce-resource launch identity (#84)",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-08-06T14:46:23Z",
+      "updated_at": "2026-08-08T16:46:21Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/116"
+    },
+    {
+      "number": 117,
+      "title": "[historical] R001C (legacy R28) — Optional local audit observability sidecar: deterministic live projection of the audit object",
+      "state": "closed",
+      "state_reason": "not_planned",
+      "created_at": "2026-08-06T17:06:59Z",
+      "updated_at": "2026-12-01T10:27:35Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/117"
+    },
+    {
+      "number": 118,
+      "title": "Calibrate package budget for the N04 identity/integrity train",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-08-07T08:11:32Z",
+      "updated_at": "2026-08-08T16:46:20Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/118"
+    },
+    {
+      "number": 119,
+      "title": "#88: External-state claims, label identity, and snapshot freshness",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-08-07T09:34:36Z",
+      "updated_at": "2026-08-08T16:46:03Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/119"
+    },
+    {
+      "number": 120,
+      "title": "#78: Deferral, blocker, and supersession surfacing",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-08-07T09:34:37Z",
+      "updated_at": "2026-08-08T16:46:19Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/120"
+    },
+    {
+      "number": 121,
+      "title": "#76: Mutation integrity and the pin chain",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-08-07T09:34:39Z",
+      "updated_at": "2026-08-08T16:46:03Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/121"
+    },
+    {
+      "number": 122,
+      "title": "#87: Execution identity and anchor calibration",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-08-07T09:34:41Z",
+      "updated_at": "2026-08-08T16:46:01Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/122"
+    },
+    {
+      "number": 123,
+      "title": "#86: Review integrity and deterministic transport failure",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-08-07T09:34:44Z",
+      "updated_at": "2026-08-08T16:46:01Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/123"
+    },
+    {
+      "number": 124,
+      "title": "#89: Package and release identity gate",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-08-07T09:34:46Z",
+      "updated_at": "2026-08-08T16:46:00Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/124"
+    },
+    {
+      "number": 125,
+      "title": "#98: Commit-message information contract",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-08-07T09:34:47Z",
+      "updated_at": "2026-08-08T16:45:58Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/125"
+    },
+    {
+      "number": 126,
+      "title": "#92: Countermeasure scope and verification proportionality",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-08-07T09:34:49Z",
+      "updated_at": "2026-08-08T16:45:59Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/126"
+    },
+    {
+      "number": 127,
+      "title": "#80: Environment-quirk memoization",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-08-07T09:34:51Z",
+      "updated_at": "2026-08-08T16:46:02Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/127"
+    },
+    {
+      "number": 128,
+      "title": "Calibrate N05 package budget to 207,000 bytes",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-08-07T16:08:33Z",
+      "updated_at": "2026-08-08T16:45:57Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/128"
+    },
+    {
+      "number": 129,
+      "title": "N05 #93: Add governed retrospective transcript-corpus lane",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-08-07T18:37:05Z",
+      "updated_at": "2026-08-08T16:45:55Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/129"
+    },
+    {
+      "number": 130,
+      "title": "N05 #95: Govern retrospective self-qualification",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-08-07T18:37:07Z",
+      "updated_at": "2026-08-08T16:45:56Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/130"
+    },
+    {
+      "number": 131,
+      "title": "N05 #99: Bind code-hygiene audit pressure and census",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-08-07T18:37:08Z",
+      "updated_at": "2026-08-08T16:45:57Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/131"
+    },
+    {
+      "number": 132,
+      "title": "N05 #94: Specify governed authorized publication",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-08-07T18:37:10Z",
+      "updated_at": "2026-08-08T16:45:56Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/132"
+    },
+    {
+      "number": 133,
+      "title": "N05 #100: Close eval-harness hygiene gaps",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-08-07T18:37:12Z",
+      "updated_at": "2026-08-08T16:45:54Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/133"
+    },
+    {
+      "number": 134,
+      "title": "Linux junction-fixture cleanup defect keeps the validate workflow red on every main push — release blocker for v0.3.3.0",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-08-07T19:42:31Z",
+      "updated_at": "2026-08-07T22:07:22Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/134"
+    },
+    {
+      "number": 135,
+      "title": "Validation-chain hygiene: false exemption rationale in check-validation-registry.sh; brittle exact-count assertions in the eval harness",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-08-07T19:42:50Z",
+      "updated_at": "2026-08-08T04:36:17Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/135"
+    },
+    {
+      "number": 136,
+      "title": "Package-budget policy: encode the owner's outer bound, a headroom floor, and calibration authority instead of a trailing per-breach ratchet",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-08-07T19:42:51Z",
+      "updated_at": "2026-08-07T22:58:51Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/136"
+    },
+    {
+      "number": 137,
+      "title": "Authorization intake: materialize owner grants into the run root at plan time",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-08-07T19:42:53Z",
+      "updated_at": "2026-08-08T04:36:18Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/137"
+    },
+    {
+      "number": 138,
+      "title": "Effect-closure preflight: enumerate push-triggered automatic effects before authorized GitHub mutations",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-08-07T19:42:54Z",
+      "updated_at": "2026-08-08T04:36:21Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/138"
+    },
+    {
+      "number": 139,
+      "title": "validate-run-root: evidence captures declared by phase specs must exist before phase closure",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-08-07T19:42:55Z",
+      "updated_at": "2026-08-08T04:36:20Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/139"
+    },
+    {
+      "number": 140,
+      "title": "Residual routing: a standing repo defect re-encountered across runs must acquire a durable owner",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-08-07T19:42:57Z",
+      "updated_at": "2026-08-08T04:36:19Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/140"
+    },
+    {
+      "number": 141,
+      "title": "Issue-closure discipline: PR bodies must not auto-close tracked issues ahead of their evidence comments",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-08-07T19:42:58Z",
+      "updated_at": "2026-08-08T04:36:22Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/141"
+    },
+    {
+      "number": 142,
+      "title": "Lift the integration merge-safety contract and require declared train topology for multi-issue campaigns",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-08-07T19:42:59Z",
+      "updated_at": "2026-08-08T04:36:23Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/142"
+    },
+    {
+      "number": 143,
+      "title": "fix: use platform-correct alias cleanup (#134)",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-08-07T21:15:12Z",
+      "updated_at": "2026-08-08T16:46:10Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/143"
+    },
+    {
+      "number": 144,
+      "title": "Retrospective: scoped Graphify catalog and scope-bound freshness",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-08-07T21:17:56Z",
+      "updated_at": "2026-08-12T22:36:59Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/144"
+    },
+    {
+      "number": 145,
+      "title": "test: encode durable package budget authority (#136)",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-08-07T22:35:54Z",
+      "updated_at": "2026-08-08T16:46:10Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/145"
+    },
+    {
+      "number": 146,
+      "title": "#135: close validation registry exemption",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-08-07T23:19:12Z",
+      "updated_at": "2026-08-08T16:46:09Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/146"
+    },
+    {
+      "number": 147,
+      "title": "#137: materialize owner grants at intake",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-08-07T23:43:10Z",
+      "updated_at": "2026-08-08T16:46:06Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/147"
+    },
+    {
+      "number": 148,
+      "title": "#140: route repeated residuals durably",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-08-07T23:48:04Z",
+      "updated_at": "2026-08-08T16:45:51Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/148"
+    },
+    {
+      "number": 149,
+      "title": "Enforce DONE phase evidence resolution",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-08-08T00:34:21Z",
+      "updated_at": "2026-08-08T16:45:50Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/149"
+    },
+    {
+      "number": 150,
+      "title": "Bind configured effects to authorized mutations (#138)",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-08-08T01:29:32Z",
+      "updated_at": "2026-08-08T16:45:49Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/150"
+    },
+    {
+      "number": 151,
+      "title": "Guard evidence-first issue closure (#141)",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-08-08T01:42:57Z",
+      "updated_at": "2026-08-08T16:46:08Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/151"
+    },
+    {
+      "number": 152,
+      "title": "Declare campaign integration topology and canonical Stage 6 substages",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-08-08T02:52:47Z",
+      "updated_at": "2026-08-08T16:45:49Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/152"
+    },
+    {
+      "number": 153,
+      "title": "Release v0.3.3.0",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-08-08T14:35:47Z",
+      "updated_at": "2026-08-08T16:46:51Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/153"
+    },
+    {
+      "number": 154,
+      "title": "Correct v0.3.3.0 publication owners",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-08-08T21:26:29Z",
+      "updated_at": "2026-08-12T21:01:01Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/154"
+    },
+    {
+      "number": 155,
+      "title": "[historical] R001D (legacy R29) — Public capability-projection completeness - release dogfood must derive and disposition material README/docs topics, not merely prove parity or reject stale claims",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-08-08T21:52:43Z",
+      "updated_at": "2026-12-01T10:28:04Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/155"
+    },
+    {
+      "number": 156,
+      "title": "Complete v0.3.3.0 release accounting",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-08-08T22:11:11Z",
+      "updated_at": "2026-08-12T21:01:02Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/156"
+    },
+    {
+      "number": 157,
+      "title": "[historical] R001E (legacy R30) — Shipped-helper reachability and applicability - every packaged checker must have a tested dispatch path or an explicit advisory boundary",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-08-08T22:31:33Z",
+      "updated_at": "2026-12-01T10:28:33Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/157"
+    },
+    {
+      "number": 158,
+      "title": "[historical] R001F (legacy R31) — Executor-ready issue work orders - ship the material-finding and multi-issue reconciliation method currently stranded in R-series tracker precedent",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-08-08T22:33:30Z",
+      "updated_at": "2026-12-01T10:29:13Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/158"
+    },
+    {
+      "number": 159,
+      "title": "feat: enforce shipped helper reachability (#157)",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-08-09T03:34:05Z",
+      "updated_at": "2026-08-12T21:01:03Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/159"
+    },
+    {
+      "number": 160,
+      "title": "[historical] R0020 (legacy R32) — State-space convergence after repeated same-family false passes: repair the model before patching another example",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-08-09T15:03:33Z",
+      "updated_at": "2026-12-01T10:29:42Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/160"
+    },
+    {
+      "number": 161,
+      "title": "[historical] R0021 (legacy R33) — Semantic-preservation closure for package-budget optimisation: byte savings must not erase governed behaviour",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-08-09T15:03:34Z",
+      "updated_at": "2026-12-01T10:30:21Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/161"
+    },
+    {
+      "number": 162,
+      "title": "feat(sidecars): add scoped Graphify catalogue",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-08-09T15:23:06Z",
+      "updated_at": "2026-08-12T21:00:49Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/162"
+    },
+    {
+      "number": 163,
+      "title": "[historical] R0022 (legacy R34) — Engineering-value admission and control retirement: preserve warranted gates while omitting zero-payoff process work",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-08-09T16:32:24Z",
+      "updated_at": "2026-12-01T10:36:04Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/163"
+    },
+    {
+      "number": 164,
+      "title": "[historical] R0023 (legacy R35) — Proxy resistance for evaluator mutation: measurement changes require independent justification against the underlying property",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-08-09T16:32:47Z",
+      "updated_at": "2026-12-01T10:37:00Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/164"
+    },
+    {
+      "number": 165,
+      "title": "feat(issues): add executor-ready work-order method",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-08-09T17:33:19Z",
+      "updated_at": "2026-08-12T21:00:49Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/165"
+    },
+    {
+      "number": 166,
+      "title": "feat(audit): govern engineering-value controls",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-08-09T20:02:31Z",
+      "updated_at": "2026-08-12T21:00:50Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/166"
+    },
+    {
+      "number": 167,
+      "title": "[historical] R0024 (legacy R36) — Observation-bound mutation integrity - partial or stale observations must not authorise destructive writes beyond established state",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-08-09T20:04:39Z",
+      "updated_at": "2026-12-01T10:37:39Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/167"
+    },
+    {
+      "number": 168,
+      "title": "feat(audit): resist evaluator and policy proxy mutation",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-08-09T20:55:46Z",
+      "updated_at": "2026-08-12T21:00:50Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/168"
+    },
+    {
+      "number": 169,
+      "title": "R32/R33: converge failure families and preserve package semantics",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-08-09T22:39:55Z",
+      "updated_at": "2026-08-12T21:00:51Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/169"
+    },
+    {
+      "number": 170,
+      "title": "R29: close positive public capability projection",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-08-10T01:43:08Z",
+      "updated_at": "2026-08-12T21:00:52Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/170"
+    },
+    {
+      "number": 171,
+      "title": "Support v0.3.3.3 family-forward release identity",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-08-11T02:18:02Z",
+      "updated_at": "2026-08-12T21:00:52Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/171"
+    },
+    {
+      "number": 172,
+      "title": "docs(release): prepare v0.3.3.3 publication",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-08-11T03:28:53Z",
+      "updated_at": "2026-08-12T21:00:55Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/172"
+    },
+    {
+      "number": 173,
+      "title": "fix(r29): align public information architecture",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-08-11T07:51:58Z",
+      "updated_at": "2026-08-12T21:00:57Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/173"
+    },
+    {
+      "number": 174,
+      "title": "fix(r29): preserve rendered public diagrams",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-08-11T12:54:39Z",
+      "updated_at": "2026-08-12T21:27:01Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/174"
+    },
+    {
+      "number": 175,
+      "title": "fix(release): qualify same-tag merge identity",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-08-11T13:23:55Z",
+      "updated_at": "2026-08-12T21:27:00Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/175"
+    },
+    {
+      "number": 176,
+      "title": "docs(release): record final v0.3.3.3 readback",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-08-11T14:11:40Z",
+      "updated_at": "2026-08-11T14:24:57Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/176"
+    },
+    {
+      "number": 177,
+      "title": "docs(release): bind final body readback",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-08-11T14:31:01Z",
+      "updated_at": "2026-08-11T14:43:09Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/177"
+    },
+    {
+      "number": 178,
+      "title": "Fix same-tag correction maintainer policy",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-08-11T15:34:46Z",
+      "updated_at": "2026-08-12T21:26:59Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/178"
+    },
+    {
+      "number": 179,
+      "title": "R33: restore package headroom with canonical DEFLATE",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-08-11T16:22:09Z",
+      "updated_at": "2026-08-11T16:34:57Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/179"
+    },
+    {
+      "number": 180,
+      "title": "R02: bind verification windows to complete declared surfaces",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-08-11T16:56:35Z",
+      "updated_at": "2026-08-11T17:09:19Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/180"
+    },
+    {
+      "number": 181,
+      "title": "Repair ActiveGraph evidence-boundary enforcement",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-08-11T18:08:16Z",
+      "updated_at": "2026-08-12T21:26:58Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/181"
+    },
+    {
+      "number": 182,
+      "title": "R27: add bounded TokenSave code navigation",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-08-11T20:11:13Z",
+      "updated_at": "2026-08-12T21:26:59Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/182"
+    },
+    {
+      "number": 183,
+      "title": "Repair R11 rehearsal execution and R30 reachability",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-08-11T20:21:03Z",
+      "updated_at": "2026-08-12T21:27:02Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/183"
+    },
+    {
+      "number": 184,
+      "title": "fix: bind R35 repository evidence identities",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-08-11T21:34:40Z",
+      "updated_at": "2026-08-12T21:27:03Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/184"
+    },
+    {
+      "number": 185,
+      "title": "fix: bind repeated v0.3.3.3 correction identity",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-08-11T21:53:38Z",
+      "updated_at": "2026-08-12T21:27:12Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/185"
+    },
+    {
+      "number": 186,
+      "title": "[historical] R0025 (legacy R37) — Evolved-Lean property integration — crosswalk surviving Lean/TPS engineering properties into native IMPLEMENTAUDIT controls without importing ceremony",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-08-12T00:04:47Z",
+      "updated_at": "2026-12-01T10:38:08Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/186"
+    },
+    {
+      "number": 187,
+      "title": "[historical] R0026 (legacy R38) — Evolved-Agile property integration — crosswalk surviving adaptive/iterative engineering properties into native IMPLEMENTAUDIT controls without importing ceremony",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-08-12T00:04:48Z",
+      "updated_at": "2026-12-01T10:15:09Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/187"
+    },
+    {
+      "number": 188,
+      "title": "[historical] R0027 (legacy R39) — Evolved-Waterfall property integration — crosswalk surviving plan-driven/systems-assurance properties into native IMPLEMENTAUDIT controls without importing ceremony",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-08-12T00:04:49Z",
+      "updated_at": "2026-12-01T10:15:35Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/188"
+    },
+    {
+      "number": 189,
+      "title": "[historical] R0028 (legacy R40) — Conditional planner/executor epistemic separation — freeze adjudication when same-root mutation makes self-confirmation unsafe",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-08-12T05:56:30Z",
+      "updated_at": "2026-12-01T10:16:01Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/189"
+    },
+    {
+      "number": 190,
+      "title": "[historical] R0029 (legacy R41) — Capability-fit delegation and scarce-reasoning amortisation — compile judgment into durable executable work without degrading correctness",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-08-12T05:58:13Z",
+      "updated_at": "2026-12-01T10:16:29Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/190"
+    },
+    {
+      "number": 191,
+      "title": "R34/R40/R41: close /improve dominance gaps natively",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-08-12T06:54:16Z",
+      "updated_at": "2026-08-12T21:27:16Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/191"
+    },
+    {
+      "number": 192,
+      "title": "release: final v0.3.3.3 composed correction",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-08-12T11:47:44Z",
+      "updated_at": "2026-08-12T21:57:05Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/192"
+    },
+    {
+      "number": 193,
+      "title": "Fix post-compaction controller currentness",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-08-12T16:45:22Z",
+      "updated_at": "2026-08-12T21:57:05Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/193"
+    },
+    {
+      "number": 194,
+      "title": "[historical] R002A (legacy R42) — Evolved Cognitive Systems Engineering — joint cognitive work, decision-state legibility, authority/capability alignment, handoff/re-entry, attention, coordination, adaptation and cognitive fit",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-08-13T06:35:51Z",
+      "updated_at": "2026-12-01T10:17:06Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/194"
+    },
+    {
+      "number": 195,
+      "title": "[historical] R002B (legacy R43) — Evolved Statistical Engineering — measurement fitness, variation and discrimination, experimentation/stopping discipline, evaluator validity, proxy resistance and evidence-efficient decisions",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-08-13T06:37:38Z",
+      "updated_at": "2026-12-01T10:17:33Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/195"
+    },
+    {
+      "number": 196,
+      "title": "[historical] R002C (legacy R44) — Evolved Systems Safety — unacceptable-loss reasoning, hazardous-state and control constraints, assurance, containment, recovery, and consequence-proportional engineering",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-08-13T06:38:17Z",
+      "updated_at": "2026-12-01T10:31:48Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/196"
+    },
+    {
+      "number": 197,
+      "title": "[historical] R002D (legacy R45) — Evolved Systems Engineering — current intent, architecture, interfaces, configuration, integration, V&V, model credibility and lifecycle coherence",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-08-13T06:38:22Z",
+      "updated_at": "2026-12-05T15:56:50Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/197"
+    },
+    {
+      "number": 198,
+      "title": "[historical] R002E (legacy R46) — Evolved Systems Security Engineering — trust boundaries, adversarial resilience, secure architecture, assurance, recovery, and lifecycle trustworthiness",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-08-13T06:38:27Z",
+      "updated_at": "2026-12-01T10:33:32Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/198"
+    },
+    {
+      "number": 199,
+      "title": "[historical] R002F (legacy R47) — Evolved Decision & Operations Engineering — decision framing, alternatives, constrained resources, capacity and backpressure, uncertainty, scheduling, value of information, robustness, and adaptive decisions",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-08-13T06:38:31Z",
+      "updated_at": "2026-12-01T10:34:00Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/199"
+    },
+    {
+      "number": 200,
+      "title": "[historical] R0030 (legacy R48) — Evolved Distributed Systems Engineering — bounded partial-failure, fenced effects, admission and recovery closure",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-08-13T06:38:36Z",
+      "updated_at": "2026-12-01T10:04:35Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/200"
+    },
+    {
+      "number": 201,
+      "title": "[historical] R0031 (legacy R49) — Evolved Reliability & Maintainability Engineering — required function, failure propagation, common cause, diagnostic coverage, graceful degradation, repair, restoration, maintainability, and configuration-bound evidence",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-08-13T06:38:39Z",
+      "updated_at": "2026-12-01T10:05:06Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/201"
+    },
+    {
+      "number": 202,
+      "title": "[historical] R0032 (legacy R50) — Evolved Formal Methods and Verification Engineering — precise specifications, invariants and temporal properties, abstraction/refinement, compositional contracts, mechanical checking, proof/toolchain trust and proof currentness",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-08-13T06:38:45Z",
+      "updated_at": "2026-12-01T10:05:35Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/202"
+    },
+    {
+      "number": 203,
+      "title": "S³E: synthesize triggered acceptance state (CSS fold-in)",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-08-13T07:47:57Z",
+      "updated_at": "2026-08-13T08:07:38Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/203"
+    },
+    {
+      "number": 204,
+      "title": "S³E: fence controller-governed mutation (SSD fold-in)",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-08-13T09:06:03Z",
+      "updated_at": "2026-08-13T09:59:05Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/204"
+    },
+    {
+      "number": 205,
+      "title": "S³E: compose consequence-aware state controls (DRF fold-in)",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-08-13T10:58:19Z",
+      "updated_at": "2026-08-13T11:52:25Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/205"
+    },
+    {
+      "number": 206,
+      "title": "v0.4.0.0 final composition: State Synthesis Substrate Engineering",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-08-13T15:21:57Z",
+      "updated_at": "2026-08-16T18:26:26Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/206"
+    },
+    {
+      "number": 207,
+      "title": "[historical] R0033 (legacy R51) — Governed composable internal cognition — four-child population and state-derived progressive disclosure",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-08-15T07:21:56Z",
+      "updated_at": "2026-12-01T10:01:26Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/207"
+    },
+    {
+      "number": 208,
+      "title": "[historical] R0034 (legacy R52) — Atomic composed IMPLEMENTAUDIT plugin — one dual-host product and generated standalone compatibility projection",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-08-15T12:51:17Z",
+      "updated_at": "2026-12-01T10:33:05Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/208"
+    },
+    {
+      "number": 209,
+      "title": "[historical] R0035 (legacy R53) — Dependency-correct work-conserving DAG execution — closed frontier, required JOIN, currentness and single-writer authority",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-08-15T12:51:25Z",
+      "updated_at": "2026-12-04T04:34:21Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/209"
+    },
+    {
+      "number": 210,
+      "title": "[historical] R0036 (legacy R54) — Governed bounded specialist-agent orchestration — scoped lanes, parent custody, complete coverage, normalization and serial fresh-context fallback",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-08-15T13:36:13Z",
+      "updated_at": "2026-12-01T10:06:05Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/210"
+    },
+    {
+      "number": 211,
+      "title": "[historical] R0037 (legacy R55) — Nested L1-L5 control integration — planner, run, phase, Andon and audit-fix convergence across v0.4 composition",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-08-15T13:36:23Z",
+      "updated_at": "2026-12-04T04:34:22Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/211"
+    },
+    {
+      "number": 212,
+      "title": "docs(v0.4): refine README introduction and public state",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-08-16T19:45:53Z",
+      "updated_at": "2026-11-30T15:16:50Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/212"
+    },
+    {
+      "number": 213,
+      "title": "feat(v0.4): enable Codex marketplace installation",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-08-16T22:48:05Z",
+      "updated_at": "2026-11-30T15:16:50Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/213"
+    },
+    {
+      "number": 214,
+      "title": "[historical] R0038 — Deterministic operational evidence substrate: current-state compilation and zero-token CODE, OWNERSHIP, EXECUTION, EVIDENCE, FAILURE and RELEASE projections",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-08-17T07:27:59Z",
+      "updated_at": "2026-12-01T10:27:07Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/214"
+    },
+    {
+      "number": 215,
+      "title": "[historical] R0039 — Deterministic canonical current-state rotation with lossless archival and rehydration equivalence",
+      "state": "open",
+      "state_reason": "reopened",
+      "created_at": "2026-08-17T09:39:11Z",
+      "updated_at": "2026-12-04T04:47:24Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/215"
+    },
+    {
+      "number": 216,
+      "title": "[historical] R003A — Host-session to governed-object binding — exact session/controller/claim/run attribution, generation fencing, correlation, isolation and retirement",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-08-19T23:19:07Z",
+      "updated_at": "2026-12-01T10:46:11Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/216"
+    },
+    {
+      "number": 217,
+      "title": "HC-H8: repair finite retry-cap detection",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-08-20T07:35:20Z",
+      "updated_at": "2026-11-30T15:17:01Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/217"
+    },
+    {
+      "number": 218,
+      "title": "CAM-ID1: sync live R0038-R003A identity allocation",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-08-20T10:24:57Z",
+      "updated_at": "2026-11-30T15:17:01Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/218"
+    },
+    {
+      "number": 219,
+      "title": "Add R0022 verifier-plan contract",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-08-20T10:50:02Z",
+      "updated_at": "2026-11-30T15:17:00Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/219"
+    },
+    {
+      "number": 220,
+      "title": "feat: add strict operational-evidence contract (R38-C01)",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-08-20T10:51:48Z",
+      "updated_at": "2026-11-30T15:17:01Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/220"
+    },
+    {
+      "number": 221,
+      "title": "R001F: make Rockstar admission evidence-bound",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-08-20T10:57:05Z",
+      "updated_at": "2026-11-30T15:17:00Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/221"
+    },
+    {
+      "number": 222,
+      "title": "Bind host sessions to governed objects",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-08-20T11:39:56Z",
+      "updated_at": "2026-11-30T15:17:00Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/222"
+    },
+    {
+      "number": 223,
+      "title": "Integrate SSS, BWP and AMA evidence guidance and frozen crosswalk",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-09-08T05:45:04Z",
+      "updated_at": "2026-11-30T15:17:03Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/223"
+    },
+    {
+      "number": 224,
+      "title": "Checkpoint unreleased IMPLEMENTAUDIT source and preserve research custody",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-09-09T18:51:41Z",
+      "updated_at": "2026-11-30T15:16:59Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/224"
+    },
+    {
+      "number": 228,
+      "title": "[historical] R003C — Evolved Software Architecture — qualify selected architecture and receiver interaction obligations",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-09-11T18:22:16Z",
+      "updated_at": "2026-12-01T10:55:22Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/228"
+    },
+    {
+      "number": 227,
+      "title": "[historical] R003D — Evolved Software Maintenance & Evolution — qualify maintenance purpose, change impact and evidence-bound dependency authority",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-09-11T18:22:16Z",
+      "updated_at": "2026-12-01T10:58:21Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/227"
+    },
+    {
+      "number": 226,
+      "title": "[historical] R003B — Evolved Software Product Line Engineering — qualify variability, configuration consumers and retained product promises",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-09-11T18:22:16Z",
+      "updated_at": "2026-12-01T10:46:53Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/226"
+    },
+    {
+      "number": 225,
+      "title": "[historical] R003F — Evolved Business Process Management — authority-constrained process change and claim-specific benefit qualification",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-09-11T18:22:16Z",
+      "updated_at": "2026-12-01T10:59:14Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/225"
+    },
+    {
+      "number": 232,
+      "title": "[historical] R0043 — Evolved Agent-Oriented Software Engineering — qualify explicit cross-level responsibility and affected-party acceptance in native controls",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-09-11T18:22:17Z",
+      "updated_at": "2026-12-01T10:39:44Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/232"
+    },
+    {
+      "number": 231,
+      "title": "[historical] R0044 — Evolved Multi-Agent Systems — qualify interdependence, accepted contribution and total-cost comparison through existing native controls",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-09-11T18:22:17Z",
+      "updated_at": "2026-12-01T10:40:16Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/231"
+    },
+    {
+      "number": 230,
+      "title": "[historical] R0041 — Evolved Workflow Management — state-sensitive migration, pending interactions and receiving qualification",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-09-11T18:22:17Z",
+      "updated_at": "2026-12-01T10:39:11Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/230"
+    },
+    {
+      "number": 229,
+      "title": "[historical] R0040 — Evolved Process Mining — event-meaning, evidence-applicability and causal-claim qualification",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-09-11T18:22:17Z",
+      "updated_at": "2026-12-01T10:38:40Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/229"
+    },
+    {
+      "number": 233,
+      "title": "[historical] R0045 — Evolved Autonomous Agents — qualify action attribution and preserve claim-specific evidence through changed boundaries",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-09-11T18:22:18Z",
+      "updated_at": "2026-12-01T10:40:50Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/233"
+    },
+    {
+      "number": 234,
+      "title": "Validate dfe8 source-custody candidate against main (draft)",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-09-23T07:39:55Z",
+      "updated_at": "2026-11-30T15:17:00Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/234"
+    },
+    {
+      "number": 235,
+      "title": "Bind R0022 verifier plans to affected consumers and preserve support obligations",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-10-14T20:43:15Z",
+      "updated_at": "2026-11-30T13:35:52Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/235"
+    },
+    {
+      "number": 236,
+      "title": "R001F: preserve material continuation and reconcile work admission",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-10-15T00:52:31Z",
+      "updated_at": "2026-11-30T13:35:51Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/236"
+    },
+    {
+      "number": 237,
+      "title": "fix: qualify every packaged executable helper route (#157)",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-10-15T12:54:15Z",
+      "updated_at": "2026-11-30T13:35:52Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/237"
+    },
+    {
+      "number": 238,
+      "title": "Preserve planner behavior while restoring governor reserve (#161)",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-10-15T18:26:03Z",
+      "updated_at": "2026-11-30T13:35:50Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/238"
+    },
+    {
+      "number": 239,
+      "title": "Qualify R0045 attribution and preserve all 70 EAA dispositions",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-10-15T22:06:28Z",
+      "updated_at": "2026-11-30T13:35:51Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/239"
+    },
+    {
+      "number": 240,
+      "title": "Qualify EPM event meaning and preserve complete continuation",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-10-16T02:08:29Z",
+      "updated_at": "2026-11-30T13:35:51Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/240"
+    },
+    {
+      "number": 241,
+      "title": "Qualify configuration consumers and retain ESPLE continuation",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-10-16T05:08:16Z",
+      "updated_at": "2026-11-30T13:35:50Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/241"
+    },
+    {
+      "number": 242,
+      "title": "Qualify selected ESA interactions and retain full continuation",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-10-16T14:19:38Z",
+      "updated_at": "2026-11-30T13:35:51Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/242"
+    },
+    {
+      "number": 243,
+      "title": "Qualify ESME maintenance and SSS continuation",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-10-16T22:46:46Z",
+      "updated_at": "2026-11-30T13:35:51Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/243"
+    },
+    {
+      "number": 244,
+      "title": "Complete EMAS target disposition and continuation",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-10-17T10:49:05Z",
+      "updated_at": "2026-11-30T13:35:52Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/244"
+    },
+    {
+      "number": 245,
+      "title": "R0038: qualify repository-only operational evidence",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-10-17T10:52:59Z",
+      "updated_at": "2026-11-30T15:16:58Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/245"
+    },
+    {
+      "number": 246,
+      "title": "[R0035] Portable work graph successor and execution controls",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-10-17T10:55:25Z",
+      "updated_at": "2026-11-30T14:04:04Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/246"
+    },
+    {
+      "number": 247,
+      "title": "[R003A] Integrate session attribution and unsupported host terminal",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-10-18T13:41:13Z",
+      "updated_at": "2026-11-30T15:16:59Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/247"
+    },
+    {
+      "number": 248,
+      "title": "R0043: qualify EAOSE responsibility and AMA continuation",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-10-19T01:00:36Z",
+      "updated_at": "2026-11-30T15:16:59Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/248"
+    },
+    {
+      "number": 249,
+      "title": "[R0039] Integrate canonical rotation and Windows current-state custody",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-10-19T02:52:27Z",
+      "updated_at": "2026-11-30T13:35:52Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/249"
+    },
+    {
+      "number": 251,
+      "title": "Integrate R002C, R002D, R002E and R0030 through existing owners",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-10-23T11:18:34Z",
+      "updated_at": "2026-11-30T14:04:03Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/251"
+    },
+    {
+      "number": 252,
+      "title": "R0039: continue original rotation and continuity acceptance (#215)",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-10-23T11:30:16Z",
+      "updated_at": "2026-11-30T15:16:59Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/252"
+    },
+    {
+      "number": 253,
+      "title": "R0033 + R0037: compose governed cognition and nested lifecycle controls",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-10-23T21:55:20Z",
+      "updated_at": "2026-11-30T14:04:04Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/253"
+    },
+    {
+      "number": 254,
+      "title": "R003F + R0041: qualify original EBPM, EWM and embedded BWP continuation",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-10-25T00:39:05Z",
+      "updated_at": "2026-11-30T15:16:59Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/254"
+    },
+    {
+      "number": 255,
+      "title": "Combine active RLGWO source with custody and lifecycle repairs (draft)",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-10-25T05:50:32Z",
+      "updated_at": "2026-12-02T09:56:07Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/255"
+    },
+    {
+      "number": 256,
+      "title": "fix(dg16): harden verifier and C5 test portability, LF endings, and stamp determinism",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-11-11T16:14:20Z",
+      "updated_at": "2026-11-30T15:15:27Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/256"
+    },
+    {
+      "number": 257,
+      "title": "docs: publish the complete 32-unit Evolved scientific corpus",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-11-14T02:38:20Z",
+      "updated_at": "2026-11-30T13:35:50Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/257"
+    },
+    {
+      "number": 258,
+      "title": "Integrate candidate F for DG16–DG18",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-11-30T23:27:39Z",
+      "updated_at": "2026-12-04T06:04:26Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/258"
+    },
+    {
+      "number": 259,
+      "title": "R-0001 — Lossless verification-evidence capture: whole-capture idiom, exit-status integrity, and `coverage` as a declared evidence property",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-12-01T09:20:37Z",
+      "updated_at": "2026-12-02T00:50:50Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/259"
+    },
+    {
+      "number": 260,
+      "title": "R-0002 — Preserve verification validity throughout the declared read window",
+      "state": "open",
+      "state_reason": null,
+      "created_at": "2026-12-01T09:21:06Z",
+      "updated_at": "2026-12-01T09:23:24Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/260"
+    },
+    {
+      "number": 261,
+      "title": "R-0003 — Observe landed mutations, detect generated owners, preserve declared duplicates, and reconcile pin chains",
+      "state": "open",
+      "state_reason": null,
+      "created_at": "2026-12-01T09:21:09Z",
+      "updated_at": "2026-12-01T09:23:29Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/261"
+    },
+    {
+      "number": 262,
+      "title": "R-0004 — Complete a named specification change across its carriers and preserve replacement invariants",
+      "state": "open",
+      "state_reason": null,
+      "created_at": "2026-12-01T09:21:12Z",
+      "updated_at": "2026-12-01T09:23:33Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/262"
+    },
+    {
+      "number": 263,
+      "title": "R-0005 — Deferral, blocker, and supersession surfacing: make deferral a write, retire superseded plans and steers, and carry non-verdicts forward",
+      "state": "open",
+      "state_reason": null,
+      "created_at": "2026-12-01T09:21:15Z",
+      "updated_at": "2026-12-01T09:23:37Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/263"
+    },
+    {
+      "number": 264,
+      "title": "R-0006 — Census discipline: denominators on completeness claims, parity-vs-coverage, a discrimination witness for N-of-N, two-method dead-file census, and dismissed observations",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-12-01T09:21:18Z",
+      "updated_at": "2026-12-02T00:50:55Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/264"
+    },
+    {
+      "number": 265,
+      "title": "R-0007 — Environment-quirk memoization: activate the existing lesson-lift decision at genuine recurrence",
+      "state": "open",
+      "state_reason": null,
+      "created_at": "2026-12-01T09:21:21Z",
+      "updated_at": "2026-12-01T09:23:45Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/265"
+    },
+    {
+      "number": 266,
+      "title": "R-0008 — Bound background supervision, preserve truthful quota and transport decisions, and abort only owned processes",
+      "state": "open",
+      "state_reason": null,
+      "created_at": "2026-12-01T09:51:34Z",
+      "updated_at": "2026-12-01T09:51:46Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/266"
+    },
+    {
+      "number": 267,
+      "title": "R-0009 — Preserve interrupted work, recover the lawful next action, and keep survivor custody separate from verdicts",
+      "state": "open",
+      "state_reason": null,
+      "created_at": "2026-12-01T09:52:19Z",
+      "updated_at": "2026-12-01T09:52:30Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/267"
+    },
+    {
+      "number": 268,
+      "title": "R-000A — Unit independence, batch sizing, and ceremony proportionality",
+      "state": "open",
+      "state_reason": null,
+      "created_at": "2026-12-01T09:52:45Z",
+      "updated_at": "2026-12-01T09:52:57Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/268"
+    },
+    {
+      "number": 269,
+      "title": "R-000B — Scarce-resource launch rehearsal: exercise the real launch path with a bounded producer stub",
+      "state": "open",
+      "state_reason": null,
+      "created_at": "2026-12-01T09:53:12Z",
+      "updated_at": "2026-12-01T09:53:23Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/269"
+    },
+    {
+      "number": 270,
+      "title": "R-000C — Acceptance-predicate and instrument discipline",
+      "state": "open",
+      "state_reason": null,
+      "created_at": "2026-12-01T09:53:39Z",
+      "updated_at": "2026-12-02T13:50:16Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/270"
+    },
+    {
+      "number": 271,
+      "title": "R-000D — Reviewer integrity, origin-aware transport and durable non-verdicts",
+      "state": "open",
+      "state_reason": null,
+      "created_at": "2026-12-01T09:55:26Z",
+      "updated_at": "2026-12-01T09:55:38Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/271"
+    },
+    {
+      "number": 272,
+      "title": "R-000E — Bind evidence to the actual executor and relevant surfaces, reconcile closure changes, and disclose equivalent attempts",
+      "state": "open",
+      "state_reason": null,
+      "created_at": "2026-12-01T09:55:53Z",
+      "updated_at": "2026-12-01T09:56:05Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/272"
+    },
+    {
+      "number": 273,
+      "title": "R-000F — External state, claim carriers, artifact identity and evidence freshness",
+      "state": "open",
+      "state_reason": null,
+      "created_at": "2026-12-01T09:56:20Z",
+      "updated_at": "2026-12-01T09:56:28Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/273"
+    },
+    {
+      "number": 274,
+      "title": "R-0010 — Package and release identity across publication, correction and withdrawal",
+      "state": "open",
+      "state_reason": null,
+      "created_at": "2026-12-01T09:56:45Z",
+      "updated_at": "2026-12-01T09:56:50Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/274"
+    },
+    {
+      "number": 275,
+      "title": "R-0011 — Run-root self-enforcement, micro-run mode and the Codex compact currentness actuator",
+      "state": "open",
+      "state_reason": null,
+      "created_at": "2026-12-01T09:57:32Z",
+      "updated_at": "2026-12-05T09:37:38Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/275"
+    },
+    {
+      "number": 276,
+      "title": "R-0012 — Mechanical second-order recurrence trigger",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-12-01T09:57:59Z",
+      "updated_at": "2026-12-03T11:04:08Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/276"
+    },
+    {
+      "number": 277,
+      "title": "R-0013 — Declare a countermeasure's actual reach and justify repeat verification by the risk it retires",
+      "state": "open",
+      "state_reason": null,
+      "created_at": "2026-12-01T09:58:27Z",
+      "updated_at": "2026-12-01T09:58:39Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/277"
+    },
+    {
+      "number": 278,
+      "title": "R-0014 — Governed retrospective and transcript-corpus audits",
+      "state": "open",
+      "state_reason": null,
+      "created_at": "2026-12-01T09:58:55Z",
+      "updated_at": "2026-12-01T09:59:07Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/278"
+    },
+    {
+      "number": 279,
+      "title": "R-0015 — Governed publication from exact authority to independently received effect",
+      "state": "open",
+      "state_reason": null,
+      "created_at": "2026-12-01T09:59:23Z",
+      "updated_at": "2026-12-01T09:59:35Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/279"
+    },
+    {
+      "number": 280,
+      "title": "R-0033 — Four bounded cognitive children under one governor, with explicit route evidence and compaction custody",
+      "state": "open",
+      "state_reason": null,
+      "created_at": "2026-12-01T10:00:50Z",
+      "updated_at": "2026-12-05T09:37:40Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/280"
+    },
+    {
+      "number": 281,
+      "title": "R-0034 — One atomic IMPLEMENTAUDIT plugin, two host projections and one generated standalone compatibility artifact",
+      "state": "open",
+      "state_reason": null,
+      "created_at": "2026-12-01T10:01:32Z",
+      "updated_at": "2026-12-05T15:56:49Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/281"
+    },
+    {
+      "number": 282,
+      "title": "R-0030 — [DRF-L1] Evolved Distributed Systems Engineering",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-12-01T10:04:10Z",
+      "updated_at": "2026-12-05T14:53:03Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/282"
+    },
+    {
+      "number": 283,
+      "title": "R-0031 — [DRF-L2] Evolved Reliability & Maintainability Engineering",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-12-01T10:04:41Z",
+      "updated_at": "2026-12-05T14:53:06Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/283"
+    },
+    {
+      "number": 284,
+      "title": "R-0032 — [DRF-L3] Evolved Formal Methods and Verification Engineering — Formal evidence that supports the decision actually being made",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-12-01T10:05:12Z",
+      "updated_at": "2026-12-05T14:53:08Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/284"
+    },
+    {
+      "number": 285,
+      "title": "R-0036 — Bounded specialist lanes with complete coverage, parent custody and serial fresh-context fallback",
+      "state": "open",
+      "state_reason": null,
+      "created_at": "2026-12-01T10:05:41Z",
+      "updated_at": "2026-12-01T10:43:17Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/285"
+    },
+    {
+      "number": 286,
+      "title": "R-0035 — Dependency-correct, work-conserving DAG execution",
+      "state": "closed",
+      "state_reason": "duplicate",
+      "created_at": "2026-12-01T10:06:24Z",
+      "updated_at": "2026-12-02T10:01:00Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/286"
+    },
+    {
+      "number": 287,
+      "title": "R-0037 — Nested L1–L5 control integration",
+      "state": "closed",
+      "state_reason": "duplicate",
+      "created_at": "2026-12-01T10:07:37Z",
+      "updated_at": "2026-12-02T10:01:03Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/287"
+    },
+    {
+      "number": 288,
+      "title": "R-0016 — Govern retrospective audits without creating an audit hierarchy",
+      "state": "open",
+      "state_reason": null,
+      "created_at": "2026-12-01T10:09:26Z",
+      "updated_at": "2026-12-01T10:09:37Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/288"
+    },
+    {
+      "number": 289,
+      "title": "R-0017 — Complete the historical corrected v0.3.2.0 release record",
+      "state": "open",
+      "state_reason": null,
+      "created_at": "2026-12-01T10:09:55Z",
+      "updated_at": "2026-12-01T10:10:07Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/289"
+    },
+    {
+      "number": 290,
+      "title": "R-0018 — Commit-message information contract: preserve what changed, why and its anchor",
+      "state": "open",
+      "state_reason": null,
+      "created_at": "2026-12-01T10:10:25Z",
+      "updated_at": "2026-12-01T10:10:37Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/290"
+    },
+    {
+      "number": 291,
+      "title": "R-0019 — Code-hygiene audit arm: bounded type strength, honest failure and qualified census instruments",
+      "state": "open",
+      "state_reason": null,
+      "created_at": "2026-12-01T10:10:55Z",
+      "updated_at": "2026-12-01T10:11:07Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/291"
+    },
+    {
+      "number": 292,
+      "title": "R-001A — Preserve the completed one-time eval-harness error-policy census and its bounded repair contract",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-12-01T10:11:25Z",
+      "updated_at": "2026-12-03T14:42:10Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/292"
+    },
+    {
+      "number": 293,
+      "title": "R-001B — Bound optional sidecars to represented evidence, actual freshness and legitimate authority",
+      "state": "open",
+      "state_reason": null,
+      "created_at": "2026-12-01T10:11:56Z",
+      "updated_at": "2026-12-01T10:12:14Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/293"
+    },
+    {
+      "number": 294,
+      "title": "R-0026 — [LAW-L2] Evolved Agile — Preserve the Evolved-Agile property crosswalk and its bounded native integration",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-12-01T10:14:49Z",
+      "updated_at": "2026-12-05T14:52:31Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/294"
+    },
+    {
+      "number": 295,
+      "title": "R-0027 — [LAW-L3] Evolved Waterfall — Preserve the Evolved-Waterfall property crosswalk and its bounded native integration",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-12-01T10:15:15Z",
+      "updated_at": "2026-12-05T14:52:34Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/295"
+    },
+    {
+      "number": 296,
+      "title": "R-0028 — Keep a planner from implementing and accepting its own contested decision",
+      "state": "open",
+      "state_reason": null,
+      "created_at": "2026-12-01T10:15:42Z",
+      "updated_at": "2026-12-01T10:15:50Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/296"
+    },
+    {
+      "number": 297,
+      "title": "R-0029 — Choose a capable executor and carry forward the reasoning it needs",
+      "state": "open",
+      "state_reason": null,
+      "created_at": "2026-12-01T10:16:08Z",
+      "updated_at": "2026-12-01T10:16:18Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/297"
+    },
+    {
+      "number": 298,
+      "title": "R-002A — [CSS-L1] Evolved Cognitive Systems Engineering — Consequential joint work and the limits of cognitive authority",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-12-01T10:16:36Z",
+      "updated_at": "2026-12-05T14:52:37Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/298"
+    },
+    {
+      "number": 299,
+      "title": "R-002B — [CSS-L2] Evolved Statistical Engineering — When statistical evidence may govern an engineering decision",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-12-01T10:17:13Z",
+      "updated_at": "2026-12-05T14:52:40Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/299"
+    },
+    {
+      "number": 300,
+      "title": "R-0038 — Deterministic operational evidence with explicit currentness and authority limits",
+      "state": "open",
+      "state_reason": null,
+      "created_at": "2026-12-01T10:26:35Z",
+      "updated_at": "2026-12-01T10:43:59Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/300"
+    },
+    {
+      "number": 301,
+      "title": "R-001C — Preserve deterministic observability intent through the R-0038 successor",
+      "state": "open",
+      "state_reason": null,
+      "created_at": "2026-12-01T10:27:15Z",
+      "updated_at": "2026-12-01T10:27:24Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/301"
+    },
+    {
+      "number": 302,
+      "title": "R-001D — Public capability projection, audience fitness and truthful research-custody claims",
+      "state": "open",
+      "state_reason": null,
+      "created_at": "2026-12-01T10:27:42Z",
+      "updated_at": "2026-12-01T10:27:51Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/302"
+    },
+    {
+      "number": 303,
+      "title": "R-001E — Shipped-helper applicability, executable-set equality and trustworthy dispatch",
+      "state": "open",
+      "state_reason": null,
+      "created_at": "2026-12-01T10:28:11Z",
+      "updated_at": "2026-12-05T09:37:36Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/303"
+    },
+    {
+      "number": 304,
+      "title": "R-001F — Executor-ready issue work orders: preserve material intent, reconcile owners and retain lawful continuation",
+      "state": "open",
+      "state_reason": null,
+      "created_at": "2026-12-01T10:28:40Z",
+      "updated_at": "2026-12-01T10:29:00Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/304"
+    },
+    {
+      "number": 305,
+      "title": "R-0020 — State-space convergence after repeated same-family false passes",
+      "state": "open",
+      "state_reason": null,
+      "created_at": "2026-12-01T10:29:20Z",
+      "updated_at": "2026-12-01T10:29:29Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/305"
+    },
+    {
+      "number": 306,
+      "title": "R-0021 — Preserve governed behavior through package optimization, progressive moves and evidence rebinding",
+      "state": "open",
+      "state_reason": null,
+      "created_at": "2026-12-01T10:29:49Z",
+      "updated_at": "2026-12-02T12:46:48Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/306"
+    },
+    {
+      "number": 307,
+      "title": "R-002C — [CSS-L3] Evolved Systems Safety — Governing consequential action, containment and recovery",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-12-01T10:31:28Z",
+      "updated_at": "2026-12-05T14:52:43Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/307"
+    },
+    {
+      "number": 308,
+      "title": "R-002D — [SSD-L1] Evolved Systems Engineering — Current system coherence, canonical package architecture and bounded continuation",
+      "state": "open",
+      "state_reason": "reopened",
+      "created_at": "2026-12-01T10:31:55Z",
+      "updated_at": "2026-12-05T14:52:55Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308"
+    },
+    {
+      "number": 309,
+      "title": "R-002E — [SSD-L2] Evolved Systems Security Engineering — Security consequences, legitimate authority and trust restoration",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-12-01T10:33:12Z",
+      "updated_at": "2026-12-05T14:52:57Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/309"
+    },
+    {
+      "number": 310,
+      "title": "R-002F — [SSD-L3] Evolved Decision and Operations Engineering — Decide when models, capacity and further information should change an authorized action",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-12-01T10:33:40Z",
+      "updated_at": "2026-12-05T14:53:00Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/310"
+    },
+    {
+      "number": 311,
+      "title": "R-0022 — Admit worthwhile engineering controls, retire discharged work, and keep verification and scheduling consequence-driven",
+      "state": "open",
+      "state_reason": null,
+      "created_at": "2026-12-01T10:35:16Z",
+      "updated_at": "2026-12-01T10:35:51Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/311"
+    },
+    {
+      "number": 312,
+      "title": "R-0023 — Preserve evaluator independence, the underlying property and honest acceptance",
+      "state": "open",
+      "state_reason": null,
+      "created_at": "2026-12-01T10:36:12Z",
+      "updated_at": "2026-12-02T01:31:59Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/312"
+    },
+    {
+      "number": 313,
+      "title": "R-0024 — Bind destructive mutation to established state, exact authority and recoverable effects",
+      "state": "open",
+      "state_reason": null,
+      "created_at": "2026-12-01T10:37:07Z",
+      "updated_at": "2026-12-01T10:37:27Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/313"
+    },
+    {
+      "number": 314,
+      "title": "R-0025 — [LAW-L1] Evolved Lean — Preserve the Evolved-Lean property crosswalk and its bounded native integration",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-12-01T10:37:46Z",
+      "updated_at": "2026-12-05T14:52:20Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/314"
+    },
+    {
+      "number": 315,
+      "title": "R-0040 — [BWP-L3] Evolved Process Mining — Preserve event meaning and qualify the claim supported by process evidence",
+      "state": "open",
+      "state_reason": null,
+      "created_at": "2026-12-01T10:38:15Z",
+      "updated_at": "2026-12-05T14:53:33Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/315"
+    },
+    {
+      "number": 316,
+      "title": "R-0041 — [BWP-L2] Evolved Workflow Management — Preserve valid state, lawful futures and receiving obligations when workflow definitions change",
+      "state": "open",
+      "state_reason": null,
+      "created_at": "2026-12-01T10:38:47Z",
+      "updated_at": "2026-12-05T14:53:30Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/316"
+    },
+    {
+      "number": 317,
+      "title": "R-0043 — [AMA-L3] Evolved Agent-Oriented Software Engineering — Make responsibility and affected-party acceptance explicit, and retain the complete AMA continuation",
+      "state": "open",
+      "state_reason": null,
+      "created_at": "2026-12-01T10:39:18Z",
+      "updated_at": "2026-12-05T14:53:48Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/317"
+    },
+    {
+      "number": 318,
+      "title": "R-0044 — [AMA-L2] Evolved Multi-Agent Systems — Justify collective work through fair comparison, accepted contribution and complete lineage receiving",
+      "state": "open",
+      "state_reason": null,
+      "created_at": "2026-12-01T10:39:51Z",
+      "updated_at": "2026-12-05T14:53:45Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/318"
+    },
+    {
+      "number": 319,
+      "title": "R-0045 — [AMA-L1] Evolved Autonomous Agents — Attribute actual action and preserve the scope of evidence when boundaries change",
+      "state": "open",
+      "state_reason": null,
+      "created_at": "2026-12-01T10:40:23Z",
+      "updated_at": "2026-12-05T14:53:42Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/319"
+    },
+    {
+      "number": 320,
+      "title": "R-0039 — Rotate canonical current state without losing authority, obligations or evidence",
+      "state": "closed",
+      "state_reason": "duplicate",
+      "created_at": "2026-12-01T10:44:23Z",
+      "updated_at": "2026-12-02T10:01:07Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/320"
+    },
+    {
+      "number": 321,
+      "title": "R-003A — Bind the exact host session while refusing unsupported native effects",
+      "state": "open",
+      "state_reason": null,
+      "created_at": "2026-12-01T10:45:37Z",
+      "updated_at": "2026-12-01T10:45:58Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/321"
+    },
+    {
+      "number": 322,
+      "title": "R-003B — [SSS-L3] Evolved Software Product Line Engineering — Qualify configuration consumers and preserve product-family obligations",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-12-01T10:46:19Z",
+      "updated_at": "2026-12-05T16:33:05Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/322"
+    },
+    {
+      "number": 323,
+      "title": "R-003C — [SSS-L1] Evolved Software Architecture — Qualify the architecture claim at the actual receiving interface",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-12-01T10:47:01Z",
+      "updated_at": "2026-12-05T16:33:02Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/323"
+    },
+    {
+      "number": 324,
+      "title": "R-003D — [SSS-L2] Evolved Software Maintenance and Evolution — Qualify maintenance decisions and preserve the complete SSS continuation undertaking",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-12-01T10:57:51Z",
+      "updated_at": "2026-12-05T16:33:08Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/324"
+    },
+    {
+      "number": 325,
+      "title": "R-003F — [BWP-L1] Evolved Business Process Management — Govern process-change authority and receive the complete EBPM and BWP continuation",
+      "state": "open",
+      "state_reason": null,
+      "created_at": "2026-12-01T10:58:44Z",
+      "updated_at": "2026-12-05T14:53:28Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/325"
+    },
+    {
+      "number": 326,
+      "title": "Repair R-0001 capture and R-0006 census evidence checks",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-12-01T13:43:36Z",
+      "updated_at": "2026-12-02T00:52:47Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/326"
+    },
+    {
+      "number": 327,
+      "title": "Qualify R-000C and R-0023 acceptance instruments and conditional rules",
+      "state": "open",
+      "state_reason": null,
+      "created_at": "2026-12-02T03:09:33Z",
+      "updated_at": "2026-12-05T10:59:11Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/327"
+    },
+    {
+      "number": 328,
+      "title": "Harden LAW-informed decisions and receive all 106 identities",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-12-03T16:59:55Z",
+      "updated_at": "2026-12-04T17:03:34Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/328"
+    },
+    {
+      "number": 329,
+      "title": "DG18: parallel harness qualification and future-window receipt repair",
+      "state": "open",
+      "state_reason": null,
+      "created_at": "2026-12-03T18:42:12Z",
+      "updated_at": "2026-12-05T16:44:23Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/329"
+    },
+    {
+      "number": 330,
+      "title": "SSD: receive current trifecta and clarify material choices",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-12-04T16:14:32Z",
+      "updated_at": "2026-12-05T15:56:46Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/330"
+    },
+    {
+      "number": 331,
+      "title": "Receive CSS trifecta research and refine native evidence decisions",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-12-04T16:14:33Z",
+      "updated_at": "2026-12-05T06:30:57Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/331"
+    },
+    {
+      "number": 332,
+      "title": "SSS: harden package source boundaries and incorporate current research",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-12-05T06:24:54Z",
+      "updated_at": "2026-12-05T16:43:57Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/332"
+    },
+    {
+      "number": 333,
+      "title": "SPR: preserve query-relative evidence and bounded receiving",
+      "state": "open",
+      "state_reason": null,
+      "created_at": "2026-12-05T06:58:55Z",
+      "updated_at": "2026-12-05T16:44:21Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/333"
+    },
+    {
+      "number": 334,
+      "title": "Refine retry, rescue and formal evidence boundaries from DRF",
+      "state": "closed",
+      "state_reason": null,
+      "created_at": "2026-12-05T07:53:36Z",
+      "updated_at": "2026-12-05T14:24:15Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/334"
+    },
+    {
+      "number": 335,
+      "title": "R-0034: proportionate ordinary Pro completion",
+      "state": "open",
+      "state_reason": null,
+      "created_at": "2026-12-05T09:15:53Z",
+      "updated_at": "2026-12-05T16:46:49Z",
+      "is_pr": true,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/335"
+    },
+    {
+      "number": 336,
+      "title": "R-002D — [SSD-L1] Evolved Systems Engineering — Current system coherence, canonical package architecture and bounded continuation",
+      "state": "closed",
+      "state_reason": "completed",
+      "created_at": "2026-12-05T15:50:10Z",
+      "updated_at": "2026-12-05T16:33:37Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/336"
+    },
+    {
+      "number": 337,
+      "title": "R-0046 — [SPR-L1] Evolved System Identification — Identify the needed query and preserve observation and composition limits",
+      "state": "open",
+      "state_reason": null,
+      "created_at": "2026-12-05T16:19:58Z",
+      "updated_at": "2026-12-05T16:38:32Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/337"
+    },
+    {
+      "number": 338,
+      "title": "R-0047 — [SPR-L2] Evolved Programming Language Theory — Preserve query-specific semantics and qualified native composition",
+      "state": "open",
+      "state_reason": null,
+      "created_at": "2026-12-05T16:22:58Z",
+      "updated_at": "2026-12-05T16:38:35Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/338"
+    },
+    {
+      "number": 339,
+      "title": "R-0048 — [SPR-L3] Evolved Requirements Engineering — Preserve domain meaning, realizable responsibility and separate acceptance",
+      "state": "open",
+      "state_reason": null,
+      "created_at": "2026-12-05T16:25:05Z",
+      "updated_at": "2026-12-05T16:38:40Z",
+      "is_pr": false,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339"
+    }
+  ],
+  "issue_identities": [
+    {
+      "number": 259,
+      "title": "R-0001 — Lossless verification-evidence capture: whole-capture idiom, exit-status integrity, and `coverage` as a declared evidence property",
+      "state": "closed",
+      "state_reason": "completed"
+    },
+    {
+      "number": 260,
+      "title": "R-0002 — Preserve verification validity throughout the declared read window",
+      "state": "open",
+      "state_reason": null
+    },
+    {
+      "number": 261,
+      "title": "R-0003 — Observe landed mutations, detect generated owners, preserve declared duplicates, and reconcile pin chains",
+      "state": "open",
+      "state_reason": null
+    },
+    {
+      "number": 262,
+      "title": "R-0004 — Complete a named specification change across its carriers and preserve replacement invariants",
+      "state": "open",
+      "state_reason": null
+    },
+    {
+      "number": 263,
+      "title": "R-0005 — Deferral, blocker, and supersession surfacing: make deferral a write, retire superseded plans and steers, and carry non-verdicts forward",
+      "state": "open",
+      "state_reason": null
+    },
+    {
+      "number": 264,
+      "title": "R-0006 — Census discipline: denominators on completeness claims, parity-vs-coverage, a discrimination witness for N-of-N, two-method dead-file census, and dismissed observations",
+      "state": "closed",
+      "state_reason": "completed"
+    },
+    {
+      "number": 265,
+      "title": "R-0007 — Environment-quirk memoization: activate the existing lesson-lift decision at genuine recurrence",
+      "state": "open",
+      "state_reason": null
+    },
+    {
+      "number": 266,
+      "title": "R-0008 — Bound background supervision, preserve truthful quota and transport decisions, and abort only owned processes",
+      "state": "open",
+      "state_reason": null
+    },
+    {
+      "number": 267,
+      "title": "R-0009 — Preserve interrupted work, recover the lawful next action, and keep survivor custody separate from verdicts",
+      "state": "open",
+      "state_reason": null
+    },
+    {
+      "number": 268,
+      "title": "R-000A — Unit independence, batch sizing, and ceremony proportionality",
+      "state": "open",
+      "state_reason": null
+    },
+    {
+      "number": 269,
+      "title": "R-000B — Scarce-resource launch rehearsal: exercise the real launch path with a bounded producer stub",
+      "state": "open",
+      "state_reason": null
+    },
+    {
+      "number": 270,
+      "title": "R-000C — Acceptance-predicate and instrument discipline",
+      "state": "open",
+      "state_reason": null
+    },
+    {
+      "number": 271,
+      "title": "R-000D — Reviewer integrity, origin-aware transport and durable non-verdicts",
+      "state": "open",
+      "state_reason": null
+    },
+    {
+      "number": 272,
+      "title": "R-000E — Bind evidence to the actual executor and relevant surfaces, reconcile closure changes, and disclose equivalent attempts",
+      "state": "open",
+      "state_reason": null
+    },
+    {
+      "number": 273,
+      "title": "R-000F — External state, claim carriers, artifact identity and evidence freshness",
+      "state": "open",
+      "state_reason": null
+    },
+    {
+      "number": 274,
+      "title": "R-0010 — Package and release identity across publication, correction and withdrawal",
+      "state": "open",
+      "state_reason": null
+    },
+    {
+      "number": 275,
+      "title": "R-0011 — Run-root self-enforcement, micro-run mode and the Codex compact currentness actuator",
+      "state": "open",
+      "state_reason": null
+    },
+    {
+      "number": 276,
+      "title": "R-0012 — Mechanical second-order recurrence trigger",
+      "state": "closed",
+      "state_reason": "completed"
+    },
+    {
+      "number": 277,
+      "title": "R-0013 — Declare a countermeasure's actual reach and justify repeat verification by the risk it retires",
+      "state": "open",
+      "state_reason": null
+    },
+    {
+      "number": 278,
+      "title": "R-0014 — Governed retrospective and transcript-corpus audits",
+      "state": "open",
+      "state_reason": null
+    },
+    {
+      "number": 279,
+      "title": "R-0015 — Governed publication from exact authority to independently received effect",
+      "state": "open",
+      "state_reason": null
+    },
+    {
+      "number": 280,
+      "title": "R-0033 — Four bounded cognitive children under one governor, with explicit route evidence and compaction custody",
+      "state": "open",
+      "state_reason": null
+    },
+    {
+      "number": 281,
+      "title": "R-0034 — One atomic IMPLEMENTAUDIT plugin, two host projections and one generated standalone compatibility artifact",
+      "state": "open",
+      "state_reason": null
+    },
+    {
+      "number": 282,
+      "title": "R-0030 — [DRF-L1] Evolved Distributed Systems Engineering",
+      "state": "closed",
+      "state_reason": "completed"
+    },
+    {
+      "number": 283,
+      "title": "R-0031 — [DRF-L2] Evolved Reliability & Maintainability Engineering",
+      "state": "closed",
+      "state_reason": "completed"
+    },
+    {
+      "number": 284,
+      "title": "R-0032 — [DRF-L3] Evolved Formal Methods and Verification Engineering — Formal evidence that supports the decision actually being made",
+      "state": "closed",
+      "state_reason": "completed"
+    },
+    {
+      "number": 285,
+      "title": "R-0036 — Bounded specialist lanes with complete coverage, parent custody and serial fresh-context fallback",
+      "state": "open",
+      "state_reason": null
+    },
+    {
+      "number": 286,
+      "title": "R-0035 — Dependency-correct, work-conserving DAG execution",
+      "state": "closed",
+      "state_reason": "duplicate"
+    },
+    {
+      "number": 287,
+      "title": "R-0037 — Nested L1–L5 control integration",
+      "state": "closed",
+      "state_reason": "duplicate"
+    },
+    {
+      "number": 288,
+      "title": "R-0016 — Govern retrospective audits without creating an audit hierarchy",
+      "state": "open",
+      "state_reason": null
+    },
+    {
+      "number": 289,
+      "title": "R-0017 — Complete the historical corrected v0.3.2.0 release record",
+      "state": "open",
+      "state_reason": null
+    },
+    {
+      "number": 290,
+      "title": "R-0018 — Commit-message information contract: preserve what changed, why and its anchor",
+      "state": "open",
+      "state_reason": null
+    },
+    {
+      "number": 291,
+      "title": "R-0019 — Code-hygiene audit arm: bounded type strength, honest failure and qualified census instruments",
+      "state": "open",
+      "state_reason": null
+    },
+    {
+      "number": 292,
+      "title": "R-001A — Preserve the completed one-time eval-harness error-policy census and its bounded repair contract",
+      "state": "closed",
+      "state_reason": "completed"
+    },
+    {
+      "number": 293,
+      "title": "R-001B — Bound optional sidecars to represented evidence, actual freshness and legitimate authority",
+      "state": "open",
+      "state_reason": null
+    },
+    {
+      "number": 294,
+      "title": "R-0026 — [LAW-L2] Evolved Agile — Preserve the Evolved-Agile property crosswalk and its bounded native integration",
+      "state": "closed",
+      "state_reason": "completed"
+    },
+    {
+      "number": 295,
+      "title": "R-0027 — [LAW-L3] Evolved Waterfall — Preserve the Evolved-Waterfall property crosswalk and its bounded native integration",
+      "state": "closed",
+      "state_reason": "completed"
+    },
+    {
+      "number": 296,
+      "title": "R-0028 — Keep a planner from implementing and accepting its own contested decision",
+      "state": "open",
+      "state_reason": null
+    },
+    {
+      "number": 297,
+      "title": "R-0029 — Choose a capable executor and carry forward the reasoning it needs",
+      "state": "open",
+      "state_reason": null
+    },
+    {
+      "number": 298,
+      "title": "R-002A — [CSS-L1] Evolved Cognitive Systems Engineering — Consequential joint work and the limits of cognitive authority",
+      "state": "closed",
+      "state_reason": "completed"
+    },
+    {
+      "number": 299,
+      "title": "R-002B — [CSS-L2] Evolved Statistical Engineering — When statistical evidence may govern an engineering decision",
+      "state": "closed",
+      "state_reason": "completed"
+    },
+    {
+      "number": 300,
+      "title": "R-0038 — Deterministic operational evidence with explicit currentness and authority limits",
+      "state": "open",
+      "state_reason": null
+    },
+    {
+      "number": 301,
+      "title": "R-001C — Preserve deterministic observability intent through the R-0038 successor",
+      "state": "open",
+      "state_reason": null
+    },
+    {
+      "number": 302,
+      "title": "R-001D — Public capability projection, audience fitness and truthful research-custody claims",
+      "state": "open",
+      "state_reason": null
+    },
+    {
+      "number": 303,
+      "title": "R-001E — Shipped-helper applicability, executable-set equality and trustworthy dispatch",
+      "state": "open",
+      "state_reason": null
+    },
+    {
+      "number": 304,
+      "title": "R-001F — Executor-ready issue work orders: preserve material intent, reconcile owners and retain lawful continuation",
+      "state": "open",
+      "state_reason": null
+    },
+    {
+      "number": 305,
+      "title": "R-0020 — State-space convergence after repeated same-family false passes",
+      "state": "open",
+      "state_reason": null
+    },
+    {
+      "number": 306,
+      "title": "R-0021 — Preserve governed behavior through package optimization, progressive moves and evidence rebinding",
+      "state": "open",
+      "state_reason": null
+    },
+    {
+      "number": 307,
+      "title": "R-002C — [CSS-L3] Evolved Systems Safety — Governing consequential action, containment and recovery",
+      "state": "closed",
+      "state_reason": "completed"
+    },
+    {
+      "number": 308,
+      "title": "R-002D — [SSD-L1] Evolved Systems Engineering — Current system coherence, canonical package architecture and bounded continuation",
+      "state": "open",
+      "state_reason": "reopened"
+    },
+    {
+      "number": 309,
+      "title": "R-002E — [SSD-L2] Evolved Systems Security Engineering — Security consequences, legitimate authority and trust restoration",
+      "state": "closed",
+      "state_reason": "completed"
+    },
+    {
+      "number": 310,
+      "title": "R-002F — [SSD-L3] Evolved Decision and Operations Engineering — Decide when models, capacity and further information should change an authorized action",
+      "state": "closed",
+      "state_reason": "completed"
+    },
+    {
+      "number": 311,
+      "title": "R-0022 — Admit worthwhile engineering controls, retire discharged work, and keep verification and scheduling consequence-driven",
+      "state": "open",
+      "state_reason": null
+    },
+    {
+      "number": 312,
+      "title": "R-0023 — Preserve evaluator independence, the underlying property and honest acceptance",
+      "state": "open",
+      "state_reason": null
+    },
+    {
+      "number": 313,
+      "title": "R-0024 — Bind destructive mutation to established state, exact authority and recoverable effects",
+      "state": "open",
+      "state_reason": null
+    },
+    {
+      "number": 314,
+      "title": "R-0025 — [LAW-L1] Evolved Lean — Preserve the Evolved-Lean property crosswalk and its bounded native integration",
+      "state": "closed",
+      "state_reason": "completed"
+    },
+    {
+      "number": 315,
+      "title": "R-0040 — [BWP-L3] Evolved Process Mining — Preserve event meaning and qualify the claim supported by process evidence",
+      "state": "open",
+      "state_reason": null
+    },
+    {
+      "number": 316,
+      "title": "R-0041 — [BWP-L2] Evolved Workflow Management — Preserve valid state, lawful futures and receiving obligations when workflow definitions change",
+      "state": "open",
+      "state_reason": null
+    },
+    {
+      "number": 317,
+      "title": "R-0043 — [AMA-L3] Evolved Agent-Oriented Software Engineering — Make responsibility and affected-party acceptance explicit, and retain the complete AMA continuation",
+      "state": "open",
+      "state_reason": null
+    },
+    {
+      "number": 318,
+      "title": "R-0044 — [AMA-L2] Evolved Multi-Agent Systems — Justify collective work through fair comparison, accepted contribution and complete lineage receiving",
+      "state": "open",
+      "state_reason": null
+    },
+    {
+      "number": 319,
+      "title": "R-0045 — [AMA-L1] Evolved Autonomous Agents — Attribute actual action and preserve the scope of evidence when boundaries change",
+      "state": "open",
+      "state_reason": null
+    },
+    {
+      "number": 320,
+      "title": "R-0039 — Rotate canonical current state without losing authority, obligations or evidence",
+      "state": "closed",
+      "state_reason": "duplicate"
+    },
+    {
+      "number": 321,
+      "title": "R-003A — Bind the exact host session while refusing unsupported native effects",
+      "state": "open",
+      "state_reason": null
+    },
+    {
+      "number": 322,
+      "title": "R-003B — [SSS-L3] Evolved Software Product Line Engineering — Qualify configuration consumers and preserve product-family obligations",
+      "state": "closed",
+      "state_reason": "completed"
+    },
+    {
+      "number": 323,
+      "title": "R-003C — [SSS-L1] Evolved Software Architecture — Qualify the architecture claim at the actual receiving interface",
+      "state": "closed",
+      "state_reason": "completed"
+    },
+    {
+      "number": 324,
+      "title": "R-003D — [SSS-L2] Evolved Software Maintenance and Evolution — Qualify maintenance decisions and preserve the complete SSS continuation undertaking",
+      "state": "closed",
+      "state_reason": "completed"
+    },
+    {
+      "number": 325,
+      "title": "R-003F — [BWP-L1] Evolved Business Process Management — Govern process-change authority and receive the complete EBPM and BWP continuation",
+      "state": "open",
+      "state_reason": null
+    },
+    {
+      "number": 336,
+      "title": "R-002D — [SSD-L1] Evolved Systems Engineering — Current system coherence, canonical package architecture and bounded continuation",
+      "state": "closed",
+      "state_reason": "completed"
+    },
+    {
+      "number": 337,
+      "title": "R-0046 — [SPR-L1] Evolved System Identification — Identify the needed query and preserve observation and composition limits",
+      "state": "open",
+      "state_reason": null
+    },
+    {
+      "number": 338,
+      "title": "R-0047 — [SPR-L2] Evolved Programming Language Theory — Preserve query-specific semantics and qualified native composition",
+      "state": "open",
+      "state_reason": null
+    },
+    {
+      "number": 339,
+      "title": "R-0048 — [SPR-L3] Evolved Requirements Engineering — Preserve domain meaning, realizable responsibility and separate acceptance",
+      "state": "open",
+      "state_reason": null
+    }
+  ],
+  "note": "PR titles are implementation references, not separately allocated work-order carriers. #308 remains a physical duplicate pending the owner's deletion; #336 is the sole maintained R-002D carrier."
+}

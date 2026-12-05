@@ -61,15 +61,60 @@ assert_eq R0037 --require-allocated R0037
 assert_eq R0038 --require-allocated R0038
 assert_eq R0039 --require-allocated R0039
 assert_eq R003A --require-allocated R003A
-if "${py_cmd[@]}" "$resolver" --require-allocated R003B >/dev/null 2>&1; then
-  fail "the next unreserved Rockstar was silently allocated"
-fi
+for allocated in R003B R003C R003D R003F R0040 R0041 R0043 R0044 R0045 R0046 R0047 R0048; do
+  assert_eq "$allocated" --require-allocated "$allocated"
+done
+for unallocated in R003E R0042 R0049; do
+  if "${py_cmd[@]}" "$resolver" --require-allocated "$unallocated" >/dev/null 2>&1; then
+    fail "an unallocated gap or future Rockstar was silently allocated: $unallocated"
+  fi
+done
 
 for canonical_born in R0038 R0039 R003A; do
   if "${py_cmd[@]}" "$resolver" --legacy "$canonical_born" >/dev/null 2>&1; then
     fail "canonical-born Rockstar gained a fabricated legacy alias: $canonical_born"
   fi
 done
+
+"${py_cmd[@]}" - "$resolver" "$registry" <<'PY'
+import copy
+import importlib.util
+import json
+from pathlib import Path
+import sys
+import tempfile
+
+spec = importlib.util.spec_from_file_location("allocation_subject", sys.argv[1])
+module = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(module)
+valid = json.loads(Path(sys.argv[2]).read_text())
+mutations = {
+    "duplicate-gap": {"unallocated_ordinals": [62, 62, 66]},
+    "allocated-legacy-as-gap": {"unallocated_ordinals": [1, 62, 66]},
+    "future-gap": {"unallocated_ordinals": [62, 66, 65535]},
+    "inflated-count": {"allocated_count": valid["namespaces"]["R"]["allocated_count"] + 1},
+    "stale-successor": {"next_unreserved_candidate": "R003B"},
+    "boolean-high-water": {"allocated_ordinal_max": True},
+    "boolean-count": {"allocated_count": True},
+}
+with tempfile.TemporaryDirectory(prefix="identity-allocation-") as temporary:
+    path = Path(temporary) / "registry.json"
+    module.REGISTRY = path
+    path.write_text(json.dumps(valid))
+    module.load_registry()
+    for name, changes in mutations.items():
+        candidate = copy.deepcopy(valid)
+        candidate["namespaces"]["R"].update(changes)
+        path.write_text(json.dumps(candidate))
+        try:
+            module.load_registry()
+        except SystemExit as exc:
+            if "allocation population or successor mismatch" not in str(exc):
+                raise
+        else:
+            raise SystemExit(f"invalid allocation registry accepted: {name}")
+print("allocation population: valid register accepted; malformed populations and stale successor refused")
+PY
 
 "${py_cmd[@]}" - "$resolver" <<'PY'
 import subprocess
@@ -124,8 +169,8 @@ if "${py_cmd[@]}" "$checker" --scan-root "$tmp" >/dev/null 2>&1; then
   fail "bare maintained legacy Rockstar path segment was accepted"
 fi
 
-# Published research references do not extend the runtime allocation registry.
-# These cases exercise the scanner against real, separately tracked fixtures.
+# The owner-authorized registry reconciliation receives already published identities.
+# Historical documentary references remain valid; unallocated gaps and future IDs do not.
 "${py_cmd[@]}" - "$checker" <<'PY'
 import json
 from pathlib import Path
@@ -147,20 +192,20 @@ cases = []
 for identity, issue in carriers.items():
     text = f"Existing published carrier {identity} / #{issue}.\n"
     cases.append((f"published-portal-{identity}", portal, text, None))
-    cases.append((f"runtime-refuses-{identity}", "skills/implementaudit/references/current-owner.md", text, identity))
+    cases.append((f"allocated-runtime-{identity}", "skills/implementaudit/references/current-owner.md", text, None))
 all_carriers = "Published carrier references: " + ", ".join(carriers) + ".\n"
 cases.extend([
     ("published-outline", outline, all_carriers, None),
     ("published-receipt", receipt, json.dumps({"published_carriers": list(carriers)}), None),
     ("embedded-carrier", portal, "Existing R003F::BWP-LANE-CONTINUATION.\n", None),
-    ("ordinary-readme-refuses", "README.md", "Current owner R003F.\n", "R003F"),
-    ("other-portal-refuses", "docs/portal/pages/overview.html", "Current owner R003F.\n", "R003F"),
-    ("nested-portal-refuses", "docs/portal/pages/research-lineage-other/entry.html", "Current owner R003F.\n", "R003F"),
-    ("non-documentary-suffix-refuses", "docs/research/implementaudit/evolved-programme-v1/owner.py", "Current owner R003F.\n", "R003F"),
+    ("ordinary-readme-allocated", "README.md", "Current owner R003F.\n", None),
+    ("other-portal-allocated", "docs/portal/pages/overview.html", "Current owner R003F.\n", None),
+    ("nested-portal-allocated", "docs/portal/pages/research-lineage-other/entry.html", "Current owner R003F.\n", None),
+    ("non-documentary-suffix-allocated", "docs/research/implementaudit/evolved-programme-v1/owner.py", "Current owner R003F.\n", None),
     ("unobserved-gap-refuses", portal, "Current owner R003E.\n", "R003E"),
-    ("unknown-portal-refuses", portal, "Current owner R0046.\n", "R0046"),
-    ("unknown-outline-refuses", outline, "Current owner R0046.\n", "R0046"),
-    ("unknown-receipt-refuses", receipt, '{"current_owner": "R0046"}', "R0046"),
+    ("unknown-portal-refuses", portal, "Current owner R0049.\n", "R0049"),
+    ("unknown-outline-refuses", outline, "Current owner R0049.\n", "R0049"),
+    ("unknown-receipt-refuses", receipt, '{"current_owner": "R0049"}', "R0049"),
 ])
 historical_clauses = [
     "The fourth is an embedded separately accepted component, not a new R0042 issue.",
@@ -175,7 +220,7 @@ cases.extend([
     ("vague-history-refuses", outline, "Historical current owner R0042.\n", "R0042"),
     ("same-line-positive-refuses", outline, historical_clauses[2] + " Current owner R0042.", "R0042"),
     ("historical-runtime-refuses", "skills/implementaudit/references/current-owner.md", historical_clauses[2], "R0042"),
-    ("known-and-unknown-refuses", portal, "Published R003F; current owner R0046.\n", "R0046"),
+    ("known-and-unknown-refuses", portal, "Published R003F; current owner R0049.\n", "R0049"),
 ])
 cases.extend([
     ("captured-title-alias", receipt, json.dumps({"title": "R0025 (legacy R37) — Evolved-Lean"}, indent=2), None),

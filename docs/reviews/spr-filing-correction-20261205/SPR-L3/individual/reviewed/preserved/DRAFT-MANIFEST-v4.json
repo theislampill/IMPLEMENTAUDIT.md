@@ -1,0 +1,71 @@
+{
+  "version": "SPR-L3-individual-draft-2026-12-05-v4",
+  "status": "READY_FOR_INDEPENDENT_REVIEW_NOT_ACCEPTED_NOT_FILED",
+  "proposed_title": "R-0048 \u2014 [SPR-L3] Evolved Requirements Engineering \u2014 Preserve domain meaning, realizable responsibility and separate acceptance",
+  "provisional_identifier": "R-0048; actual authoritative allocation/readback remains publisher responsibility",
+  "frozen_product_head": "99658af477e2e17206f9fa044edaa20f4aa21a3b",
+  "frozen_product_tree": "89b757ad045f5bd5c52c9b388f786b5fd4460ce2",
+  "publication_files": [
+    {
+      "file": "PUBLICATION-01-governing-part-1.md",
+      "utf8_bytes": 40844,
+      "characters": 40776,
+      "sha256": "aaa9945c1e46020b0b93a3c933e6154b87c7cee70b6cc729e8f68fdb0bff0892"
+    },
+    {
+      "file": "PUBLICATION-02-governing-part-2.md",
+      "utf8_bytes": 29923,
+      "characters": 29845,
+      "sha256": "2f236b7b4cecfed6e3606506c29b76415f76f0d0e85f06c3e91ae7636df8299e"
+    },
+    {
+      "file": "PUBLICATION-03-L3-full-scientific-annex.md",
+      "utf8_bytes": 57567,
+      "characters": 57267,
+      "sha256": "1b13702170fbaaacb7d3d0e3ed88430cc5d4d8b169dd9570b5ad496b060089c9"
+    },
+    {
+      "file": "PUBLICATION-04-L3-current-row-dispositions.md",
+      "utf8_bytes": 46204,
+      "characters": 46202,
+      "sha256": "e4f19594aa5e7975dfc9ea24b1818ed0903dc7ea2fc16c68099a73d907b76770"
+    },
+    {
+      "file": "PUBLICATION-05A-shared-S-directions-questions-hypotheses.md",
+      "utf8_bytes": 46764,
+      "characters": 46445,
+      "sha256": "8e15752b183b4482197059adfb8c51e2fb0648cdadd11fad53ebcbfe750b7a3b"
+    },
+    {
+      "file": "PUBLICATION-05B-shared-S-alternatives-transitions-negatives.md",
+      "utf8_bytes": 16151,
+      "characters": 16057,
+      "sha256": "ebf4011b4d51d5df78fcf06f482ba2e72b6b9f8dbb9a8f19532b90dc5cd7b6ab"
+    },
+    {
+      "file": "PUBLICATION-06-shared-responsibility-allocation.md",
+      "utf8_bytes": 13842,
+      "characters": 13584,
+      "sha256": "7ec0c94ed27fc70d26679a26936bdfc0e4680abca6c523685a38c73afbadd8d6"
+    },
+    {
+      "file": "PUBLICATION-07-L3-depth-comparison-author.md",
+      "utf8_bytes": 25161,
+      "characters": 25081,
+      "sha256": "6358fe55b3a7022f3b86b22f3e0165ee7471d111def58fcc7abc755ea911a18b"
+    }
+  ],
+  "science_row_count": 72,
+  "distinct_L3_claims": 70,
+  "shared_directions": 63,
+  "shared_questions": 20,
+  "unresolved_stronger_hypotheses": 19,
+  "full_predecessor_Annex_L3_sha256": "7ccd272e3c13e86d32ee1e07600f85be43ac4f8cf5ab9cd6cc3fddbbb53a23d0",
+  "full_predecessor_Annex_S_sha256": "70a2aec379dd1cace6468e2d970206605ae8fba092f73bdd706e64456d31c327",
+  "repairs": [
+    "L3-F01: distinguish preserved historical 29/25/15/3 formulation partition from current 9/31/29/3 row action account; no scientific row or original payload change.",
+    "L3-F02: T respects each applicable admitted read boundary, with sealed-packet behavior conditional; no extra access or authority.",
+    "L3-F03 advisory: preserve original S9 prospective sentence with explicit historical context and actual current commission.",
+    "Latest owner directive: actual clean SSD-L1 replacement, independent four-destination lossless/reference verification, owner manual deletion, executor final absence/uniqueness/reference readback. No in-place fallback."
+  ]
+}

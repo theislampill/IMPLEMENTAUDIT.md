@@ -1,0 +1,18 @@
+{
+  "name": "09-durable-identity",
+  "command": [
+    "bash",
+    "tests/durable-identity-contract.test.sh"
+  ],
+  "started_utc": "2026-12-05T17:01:11.842543+00:00",
+  "exit": 0,
+  "seconds": 18.961,
+  "log": "/tmp/spr-successor-20261205/reviews/registry/successor/09-durable-identity.log",
+  "bytes": 2596,
+  "sha256": "55cccf3df0d2eeb6982827876e22f20df622d12a0ef1053083d38f0103d37d8e",
+  "tail": [
+    "documentary-identity: 46/46 cases passed",
+    "check-durable-identities: ok",
+    "durable-identity-contract.test: ok"
+  ]
+}

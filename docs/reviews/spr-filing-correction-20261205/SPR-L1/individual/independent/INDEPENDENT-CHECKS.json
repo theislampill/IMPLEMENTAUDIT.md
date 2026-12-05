@@ -1,0 +1,99 @@
+{
+  "manifest_identity": [
+    {
+      "path": "PUBLICATION-01-governing-part-1.md",
+      "bytes": 49396,
+      "sha256": "d0edb5d064b96f59c0bc64f073b7483ab58d17a6218d911066d5314bb112af56",
+      "match": true
+    },
+    {
+      "path": "PUBLICATION-02-governing-part-2.md",
+      "bytes": 36625,
+      "sha256": "0adf330deba1bccdb37143c7d8823f794e2e40091f1b5da1bc40f6e1fe329831",
+      "match": true
+    },
+    {
+      "path": "PUBLICATION-03-complete-scientific-annex.md",
+      "bytes": 39908,
+      "sha256": "dca8b13e029a4258036b8fac93979a3d71ffbe2dfbb9147c0358a91d99e2ec8e",
+      "match": true
+    },
+    {
+      "path": "PUBLICATION-04-01-current-dispositions.md",
+      "bytes": 53356,
+      "sha256": "feec7f2ec2a2cd7e73b42c1c876934ea3d484ec3d47107fa82e0e8308f1b2d0b",
+      "match": true
+    },
+    {
+      "path": "PUBLICATION-04-02-current-dispositions.md",
+      "bytes": 53470,
+      "sha256": "0faef43a6db5fe48e7663c96fb9f33e2c8ca30dc62ec678a8c483dc2420366eb",
+      "match": true
+    },
+    {
+      "path": "PUBLICATION-04-03-current-dispositions.md",
+      "bytes": 54119,
+      "sha256": "569ae80fe2c246039ffbd026f289fa81d9cb54a4fa3476a2f262f8dc8cc025b3",
+      "match": true
+    },
+    {
+      "path": "PUBLICATION-04-04-current-dispositions.md",
+      "bytes": 41221,
+      "sha256": "a8a654b2f9f1d5801d59e997299d1e5fcf78d6d4165aa101571a32a43f76a9ac",
+      "match": true
+    },
+    {
+      "path": "SPR-L1-SPECIFICATION-RECOVERY-v4.md",
+      "bytes": 85758,
+      "sha256": "24d776e38bd8ea58ea5c976267660025b387e81dbf61bfddbd52521d9af377fe",
+      "match": true
+    },
+    {
+      "path": "SPR-L1-ORIGINAL-ANNEX-L1-v5.md",
+      "bytes": 38864,
+      "sha256": "e7eae17c00d39fff32710573fe603c27f4b21c4b226561ccbf7c0e6b4bbbe8c3",
+      "match": true
+    },
+    {
+      "path": "SPR-L1-CURRENT-DISPOSITIONS-RECOVERY-v4.json",
+      "bytes": 212871,
+      "sha256": "76183339b6eb979295cf38636f9c117a21415f4954e1d8970ee7009fb7e4401e",
+      "match": true
+    },
+    {
+      "path": "retained-reviewed-excerpts.md",
+      "bytes": 24437,
+      "sha256": "a560d8ef54d2f3f53e844576d2154494cc37edecf10366aa645ca948a83c6975",
+      "match": true
+    },
+    {
+      "path": "TERMINAL-INDEPENDENT.md",
+      "bytes": 17701,
+      "sha256": "4c8ad6691be72c897eae49fa1632cc5f69aecb433e10eaeace99d8c46d8788c1",
+      "match": true
+    },
+    {
+      "path": "TERMINAL-INDEPENDENT-CHECKS.json",
+      "bytes": 201504,
+      "sha256": "5b63a199e3ef615b4bff0db6ad16356300b0866efb810752434013a54f3134ca",
+      "match": true
+    }
+  ],
+  "science_original_equals_archive": true,
+  "publication_preserves_entire_original_suffix": true,
+  "scientific83rows_exact": true,
+  "full83jsonrows_equal_frozen_git": true,
+  "display83all_fields_equal": true,
+  "display_count": 83,
+  "display_differences": [],
+  "part1_core_prefix_exact": true,
+  "part2_core_suffix_exact": true,
+  "presentation_diff_bytes": 2,
+  "presentation_replacement_exact": true,
+  "publication_parts_under60000chars": true,
+  "manifest_sha256": "aebb8978d86b76ec87380af16a2f3004946b4e6b9cf5cfed2114235c08b72332",
+  "initial_extraction_probe": {
+    "three_LF_pattern_matched": false,
+    "note": "Initial tentative three-LF extractor pattern did not match; actual observed two-LF table separators independently verified by full diff and exact replacement. This was an extractor probe, not a candidate semantic failure."
+  }
+}

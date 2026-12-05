@@ -1,0 +1,352 @@
+[
+  {
+    "issue": 330,
+    "population": 2,
+    "hits": [
+      {
+        "id": 7432674593,
+        "created_at": "2026-12-05T05:30:29Z",
+        "updated_at": "2026-12-05T05:30:29Z",
+        "head": "# SSD final completion — three separate accepted scopes\n\nThe owner-authorized SSD finalization succe",
+        "lines": [
+          "| R-002D / Systems #308 | [Original SSD acceptance](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308#issuecomment-7417438945), source-qualified scope on `1cf16e8336cfcbc97ecd7153c7a9c9dac449045a` / tree `0013b561df3f774b3ffd5053b5d3938f38d4cd47` | Original SSD acceptance and completed closure remain intact. **#308 is now OPEN exclusively for SPR**; its current SPR body and state were preserved. |"
+        ]
+      }
+    ]
+  },
+  {
+    "issue": 334,
+    "population": 11,
+    "hits": [
+      {
+        "id": 7438120792,
+        "created_at": "2026-12-05T12:39:47Z",
+        "updated_at": "2026-12-05T12:39:47Z",
+        "head": "## SPR composition preserves the delivered DRF refinements\n\nSPR has received subsequent SSS main `0f",
+        "lines": [
+          "The [current actual decision and proposed merge sequence](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308#issuecomment-7438055477) proposes SPR next after its required terminal receiving, separate acceptance and owner approval. Your DRF post-merge evidence and the separately entitled decisions on#282/#283/#284 retain their own scope and can continue independently; this receipt neither accepts nor closes them. Any later main-writing contribution needs only actual affected re-anchor and qualification, with DG18/R-0034 shared fixture/pin duties already identified at their PRs."
+        ]
+      },
+      {
+        "id": 7438984850,
+        "created_at": "2026-12-05T13:43:51Z",
+        "updated_at": "2026-12-05T13:43:51Z",
+        "head": "## DRF final post-merge canonical receiving and current-main preservation\n\nThe required post-merge m",
+        "lines": [
+          "SPR's separately owned gate, owner-reserved integration and #308 disposition do not block DRF merely because the investigations share native owners. If SPR later changes an actual DRF premise, receive that real delta. The current received source supplies no such contrary premise."
+        ]
+      }
+    ]
+  },
+  {
+    "issue": 333,
+    "population": 29,
+    "hits": [
+      {
+        "id": 7434206184,
+        "created_at": "2026-12-05T07:32:14Z",
+        "updated_at": "2026-12-05T07:32:14Z",
+        "head": "## SPR published-head package qualification receipt\n\nThis supplemental execution evidence binds the ",
+        "lines": [
+          "This supplemental execution evidence binds the current draft PR head. It is separate from the whole-result review, the still-running mandatory canonical workflow and the entitled SPR accepting decision. Related: #308."
+        ]
+      },
+      {
+        "id": 7434323688,
+        "created_at": "2026-12-05T07:41:51Z",
+        "updated_at": "2026-12-05T07:41:51Z",
+        "head": "## SPR original integrated review — GAP-REVISE\n\nThe independent non-author review below is preserved",
+        "lines": [
+          "The independent non-author review below is preserved verbatim at its exact f1cb/fa06 tree. IR-01 is an actual required-gate failure. A narrow lossless evidence-custody repair is being qualified separately; no successor verdict is implied by this original report. Related: #308.",
+          "| Delivery carrier | [Open draft PR #333](https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/333), related to [open issue #308](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308) |",
+          "The undertaking receives all selected scientific inputs, investigates their actual native consumers, implements warranted improvements or substantiated no-change dispositions, qualifies the actual bounded behavior and affected shipping projections, composes the result, and delivers it for independent review and a distinct entitled SPR decision. It is a complete SPR responsibility within #308. It neither absorbs SSS nor creates merge, release or whole-issue-closure authority.",
+          "Independent live GETs confirmed the six governing bodies, three formulation reviews and final filing/readback body hashes against the committed governing receipt. The U0 and exact-span coordination records were received. The current #308 index preserves the L1 correction, SPR's separate in-progress scope, baseline success, PR carrier and open qualification/acceptance. Its historical formulation records are not converted into implementation acceptance.",
+          "    \"issue_url\": \"https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308\","
+        ]
+      },
+      {
+        "id": 7434404832,
+        "created_at": "2026-12-05T07:47:59Z",
+        "updated_at": "2026-12-05T07:47:59Z",
+        "head": "## SPR integrated successor review — PASS at the declared scope\n\nThe exact independent recheck below",
+        "lines": [
+          "The exact independent recheck below resolves IR-01 at the custody/focused-gate boundary and preserves the original GAP-REVISE. Required full canonical qualification and the distinct entitled SPR decision remain separate open gates at this occurrence. Related: #308."
+        ]
+      },
+      {
+        "id": 7434421051,
+        "created_at": "2026-12-05T07:49:18Z",
+        "updated_at": "2026-12-05T07:49:18Z",
+        "head": "## SPR exact repaired-head package qualification receipt\n\n[Complete machine-readable report](https:/",
+        "lines": [
+          "[Complete machine-readable report](https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/333#issuecomment-7434419076), with lossless reconstruction and exact original hash. The following report is preserved verbatim; its assignment-time pending review statement retains that occurrence. The independent successor review has separately returned scoped PASS in [its own receipt](https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/333#issuecomment-7434404832). Full canonical qualification and entitled acceptance remain separate. Related: #308."
+        ]
+      },
+      {
+        "id": 7434578853,
+        "created_at": "2026-12-05T08:02:32Z",
+        "updated_at": "2026-12-05T08:02:32Z",
+        "head": "## SPR independent final delivery/readback review\n\nThe complete non-author report and structured rec",
+        "lines": [
+          "The complete non-author report and structured record below qualify actual publication fidelity and exact final package binding at their stated cutoff. They preserve full canonical qualification and entitled acceptance as open; they do not supply those decisions. Related: #308.",
+          "Fresh inspection covered the complete live PR body, complete #308 execution receipt, complete current issue index, the entire preserved historical suffix by exact comparison, the full package markdown comment and literal outputs, the complete compact machine report by lossless reconstruction, the complete published successor report by exact comparison, ten linked governing/formulation comments, published commit/main identity, published current and historical directory inventories, and workflow metadata. Local checks received the intended publication files, final report/logs/JSON, actual packag …",
+          "The [current PR body](https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/333) and [#308 execution receipt](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308#issuecomment-7434443786) accurately distinguish the four packaged runtime-reference changes and thirteen current L1 availability disclosures from the broader source/evidence population. Their statements of the 224-row incorporation and 148-entry synthesis remain the bounded source incorporation already reviewed.",
+          "The live text also retains the material limits: supplied-reference responses do not prove installed discovery, authentic native child dispatch or enforced isolation; historical command/access reporting is not independently observable; the R3 inline-backslash caveat remains; original L1 final proof is still missing despite recovered candidate availability; and the nineteen stronger unresolved synthesis entries are not relabelled resolved. No ordinary operational deviation is presented as a qualification waiver. Separate lane acceptance authorities remain separate. These boundaries are visible i …",
+          "| [#308 execution receipt](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308#issuecomment-7434443786) | `issue308-execution-receipt.md` | 8,720 |",
+          "The live [issue #308](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308) body is 65,449 UTF-8 bytes, SHA-256 `2ba83ff7692090b4b04cdd60a8a04276782b4648e5425e55649a1e94a6ccab23`. The current index is 4,759 bytes. The 60,690-byte suffix beginning at the preserved-earlier-governing-body marker is exactly unchanged from this reviewer's earlier independent GET, SHA-256 `06f615bb8476d0bc403848c321ed6a13a1f374b0b7acae8726e8e9dc5e75103c`. Title, open state, empty labels, empty assignees and null milestone also remain unchanged. The authorized update supplies an execution receipt and current  …",
+          "      \"target\": \"https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308#issuecomment-7434443786\",",
+          "    \"url\": \"https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308\",",
+          "        \"url\": \"https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308#issuecomment-7421841887\"",
+          "        \"url\": \"https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308#issuecomment-7421853731\"",
+          "        \"url\": \"https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308#issuecomment-7421854637\"",
+          "        \"url\": \"https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308#issuecomment-7421858487\"",
+          "        \"url\": \"https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308#issuecomment-7421859255\"",
+          "        \"url\": \"https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308#issuecomment-7421859992\"",
+          "        \"url\": \"https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308#issuecomment-7421863788\"",
+          "        \"url\": \"https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308#issuecomment-7421864573\"",
+          "        \"url\": \"https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308#issuecomment-7421865427\"",
+          "        \"url\": \"https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308#issuecomment-7421877279\""
+        ]
+      },
+      {
+        "id": 7435070493,
+        "created_at": "2026-12-05T08:40:52Z",
+        "updated_at": "2026-12-05T08:40:52Z",
+        "head": "# Independent remaining-gate assessment — preserved pre-terminal occurrence\n\nThis is the complete in",
+        "lines": [
+          "The binding [governing part2](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308#issuecomment-7421853731), A6-P, requires the affected source/mechanism/shipping evidence and required native project gates, with an instrument appropriate to the actual claim. A clean exit from the wrong observer is insufficient. A6-H and the common measurement contract expressly allow supplied-candidate response evidence for following that supplied candidate, while withholding installed discovery, authentic dispatch, enforced isolation and protected native effects. They neither require an invented basel …",
+          "A7 still needs the bounded terminal evidence assessment, any required updated qualification/delivery readback, and **an actual accepting decision from the commissioning user or another entitled delegate**. The prior original GAP-REVISE, successor PASS and delivery PASS remain their own immutable, scope-bound reviews. No review acquires accepting authority. Separate SSS and other #308 duties also survive; successful SPR qualification does not authorize whole-issue closure.",
+          "    \"cross_lane_duties\": \"SSS and other #308 duties and separate LAW/CSS/SSD/DG18/formal authorities retain their scopes.\""
+        ]
+      },
+      {
+        "id": 7436933867,
+        "created_at": "2026-12-05T11:06:07Z",
+        "updated_at": "2026-12-05T11:06:07Z",
+        "head": "# SPR — consequential integration and #308 carrier disposition\n\nComplete bounded read-only assessmen",
+        "lines": [
+          "# SPR — consequential integration and #308 carrier disposition",
+          "R-002D/#308 can be proposed for **manual, explicitly scoped completion after authorized and verified SPR integration**, while preserving completed SSD acceptance and a separately addressable SSS continuation. Its actual §8D and current #324 permit a readable closed carrier and do not impose a blanket SSS CI or whole-synthesis acceptance hold. Existing human custody and direct-maintainer intake are already named; they must be preserved, not invented or silently transferred. The conditional closure procedure below is necessary. The issue remains open at this assessment, and no closure was perfor …",
+          "## R-002D/#308: completed SSD, SPR acceptance and retained SSS duties",
+          "The complete [SSD accepting comment7417438945](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308#issuecomment-7417438945) accepts published commit `1cf16e8336cfcbc97ecd7153c7a9c9dac449045a`, tree `0013b561df3f774b3ffd5053b5d3938f38d4cd47`, at current expanded Systems research-to-source incorporation scope. It expressly preserves §8D's SSS235 frontier and custody/next-consumer duties and did manually close #308 at that earlier commissioned scope. Reopening for SPR does not revoke or broaden it. Completed LAW/CSS acceptances also retain their original subjects; no new decision for the …",
+          "The current #308 body states SPR is separately accountable, requires its own entitled acceptance and cannot automatically close other live duties. A scoped closure request must therefore state exactly which SPR/SSD work is complete and how continuing duties remain usable. It must not say that all SSS235 judgments, DG18 native work, R-0034 authentic caller/continuity or unrelated owner obligations are discharged.",
+          "The complete current #308 §8D and selected complete current #324 paragraphs are reproduced in the appendix and in [the exact source capture](spr-integration-dependencies-inputs/closure-sources.md). They control this conclusion:",
+          "3. R-003D retains complete ESME/SSS synthesis duties and the whole235 continuation frontier. Native owners stay separate. The current implementation/qualification locator is PR332; neither that PR nor #308 closure supplies whole SSS acceptance.",
+          "5. #324's own complete final receiving/closure chain remains mandatory at its separate subject. It is not declared complete, failed or waived by this SPR decision. It does not become an invented blanket prerequisite to closing #308 at explicitly bounded SSD+SPR scope while retaining the existing route.",
+          "After the root's distinct SPR decision, ask the human owner for approval of (a) the exact SPR merge into unchanged c7, and (b) **subsequent manual #308 closure as completed at the SSD+SPR commissioned scope**, contingent on verified integration and recorded retained SSS discovery. Keep PR333's non-closing `Related: #308` reference.",
+          "The actual cold route must remain readable from the durable carrier and linked corpus, including source/action/rights rather than only hashes. This assessment received the present live #308→#324 records and linked actionable receiving route; it did not replay #324's separate full-population final chain or claim future post-closure readback. If a specific missing discovery leg is encountered, repair the smallest existing-owner locator/load gap or hold that specific losing-custody disposition. An open SSS CI run by itself is not such a gap.",
+          "After the actual approved merge, verify its real commit, parents, tree and retained branch/PR references. A resulting merge commit may have a different commit identity from the CI synthetic merge while having exactly the qualified tree and parents; receive and record the real occurrence. After intentional manual closure, freshly receive state/reason, actor/time/event, publication-before-close ordering, and usable closed-entry continuation. Preserve #308 itself as readable history. Do not retire it, erase the research frontier, close #324/#281 or claim a transfer through a mere URL.",
+          "| Human repository owner theislampill | Approve or decline exact merge and subsequent manual #308 closure; retain existing SSS custody/direct-maintainer intake |",
+          "## R-002D/#308 current governing body §8D",
+          "Source: https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308 . The following is the complete §8D paragraph/table population, retained verbatim."
+        ]
+      },
+      {
+        "id": 7436934220,
+        "created_at": "2026-12-05T11:06:09Z",
+        "updated_at": "2026-12-05T11:06:09Z",
+        "head": "# SPR integration dependencies — complete original companion JSON\n\nOriginal file: 63328 UTF-8 bytes;",
+        "lines": [
+          "    \"carrier\": \"R-002D/#308\",",
+          "      \"url\": \"https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308#issuecomment-7417438945\"",
+          "      \"disposition\": \"Retain #308 closed readable, do not retire or transfer original content/actions merely by closure\"",
+          "    \"independent_sss_final_chain\": \"#324's distinct final receiving/closure chain remains at its own scope; #308 closure does not claim it executed or accept SSS\",",
+          "      \"action\": \"Approve or decline exact merge and later manual #308 closure; retain existing SSS custody/intake\"",
+          "      \"url\": \"https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308\",",
+          "      \"url\": \"https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308#issuecomment-7421853731\",",
+          "      \"url\": \"https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308#issuecomment-7417438945\","
+        ]
+      },
+      {
+        "id": 7436998728,
+        "created_at": "2026-12-05T11:11:27Z",
+        "updated_at": "2026-12-05T11:11:27Z",
+        "head": "# Independent SPR terminal/readiness review — exact 7787 / 5ffa occurrence\n\nComplete immutable non-a",
+        "lines": [
+          "4. Only after verified integration and the continuation conditions in §8, perform separately approved manual #308 closure at the stated SSD+SPR scope.",
+          "Keep the non-closing `Related: #308` relation. A manual disposition makes the continuation conditions reviewable; the PR must not silently auto-close the carrier.",
+          "## 8. R-002D/#308 disposition and continuing SSS custody",
+          "I independently received the current #308 and #324 bodies by **2026-12-05 10:53:50 UTC**, read the complete controlling #308 §8D and the consequential current #324 custody/closure clauses, and compared the complete retained #308 historical suffix. The issue was open. Its body was 65,476 UTF-8 bytes, SHA-256 `48ab329c38b024436f35a116ad893e75437e80e9f2bec242301f53561a87edaa`; the 60,690-byte historical suffix retained SHA-256 `06f615bb8476d0bc403848c321ed6a13a1f374b0b7acae8726e8e9dc5e75103c`. At that observation the current index still linked the historical paused/pending checkpoint. Final deliv …",
+          "The already scoped [SSD acceptance](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308#issuecomment-7417438945), head `1cf16e8336cfcbc97ecd7153c7a9c9dac449045a`, tree `0013b561df3f774b3ffd5053b5d3938f38d4cd47`, remains unchanged. SPR needs its separate actual decision. Neither can be presented as acceptance of all SSS research or independently owned DRF, DG18 or R-0034 work.",
+          "Actual [#308 §8D](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308) permits a completed current product slice and a readable closed carrier retaining future questions. It specifically allows current product, retained component and issue states to differ. The controlling duty is to preserve actionable content, discovery, next consumer and rights through the contemplated closure. It does **not** impose a blanket hold until SSS CI or whole-synthesis acceptance completes.",
+          "A scoped #308 completion request is supported **after authorized and verified SPR integration**, subject to these concrete conditions:",
+          "- The owner expressly approves this manual #308 closure effect. The bounded accepting assignment alone does not authorize it.",
+          "This is retention of #308 as readable history and an active discovery carrier. It is not retirement of the content, a new SSS custody transfer, closure of #324 or #281, or a claim that SSS's own full-population final receiving chain ran. That separate chain remains at its own actual subject. No SSS acceptance is supplied by this SPR review or by the proposed #308 closure.",
+          "| Actual publisher/root | Publish terminal/dependency/review/acceptance records; update PR333 and #308 current index; independently GET complete destination content, identity, status and current links | Completed current A7 delivery and final owner handback |",
+          "| Authorized closer after the stated conditions | Preserve the continued SSS record, intentionally close only #308 as approved, then receive the actual closed entry/events | Actual scoped closure claim |",
+          "    \"remaining_owner_decision\": \"Approve or decline the concrete ready/integration/normal-merge and conditional manual #308 closure request on its exact candidate, base, ordering and effects.\",",
+          "    \"current_carrier\": \"#308/R-002D\",",
+          "    \"supported_disposition\": \"Conditional manual completion at completed SSD plus separately accepted SPR commissioned scope after owner-approved and verified integration, retaining #308 as readable continuing carrier and preserving separately addressableSSS.\",",
+          "      \"decision_url\": \"https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308#issuecomment-7417438945\",",
+          "      \"Root's distinct scoped SPR decision and final exact evidence/readback are accessible through the current #308 index.\",",
+          "      \"Owner expressly approves exact merge and subsequent manual scoped #308 closure.\",",
+          "    \"conditional_action3\": \"Then manually close #308 as completed only at SSD+SPR scope with preserved SSS content, actions, custody and rights and actual closed-entry readback.\",",
+          "      \"action\": \"Publish exact terminal, dependency, review and acceptance records; update PR333 and #308 current index; independently GET complete actual destination identity, content, status and links.\",",
+          "      \"action\": \"Approve or decline exact ready/merge and conditional manual #308 closure effects.\",",
+          "      \"action\": \"Publish the continuing SSS custody record, intentionally close #308 only as approved, then independently read the closed entry and events.\",",
+          "    \"new\": \"Literal owner resumption directive; exact current RLGWO method; complete 707760-byte terminal log plus direct run/job/merge/main GETs; actual test source for the limited read-population branch; complete bounded dependency report; direct current #308/#324 bodies at affected clauses; actual three workflow owners; root terminal full/projection artifacts.\","
+        ]
+      },
+      {
+        "id": 7437051278,
+        "created_at": "2026-12-05T11:15:47Z",
+        "updated_at": "2026-12-05T11:15:47Z",
+        "head": "# SPR changed-main integration supplement — exact published 285b / 77f\n\nComplete independent source/",
+        "lines": [
+          "It also requires canonical CI to invoke the existing registry exactly once rather than use a second hand-maintained test list. [SPR A6-P](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308#issuecomment-7421853731) binds the actual changed native owners and shipped projections, calls for affected gates plus required native project gates, and requires build/verify when shipping payload changes. These requirements apply to the actual five-owner changed payload and new source occurrence. The controller refusal is not a reason to rewrite or bypass them.",
+          "The #308 closure analysis remains unchanged in substance. Completed SSD/LAW/CSS scopes persist; SSS235 custody and direct-maintainer intake remain through existing human owner/#324/PR332; a scoped readable closed carrier does not require blanket SSS acceptance. **The immediate SPR integration condition is now the new exact285b/tree77f affected qualification and receiving.** Owner approval of eventual main merge and manual #308 closure, actual integration readback and preserved closed-entry continuation remain necessary. No main merge, release, protected native operation, custody transfer or cl …",
+          "  \"unchanged_obligations\": \"Prior report's SSS235 custody, SSD/LAW/CSS scope, DG18 rights and R-0034 partial ordinary-route limits remain. DRF merger does not accept SPR/SSS/DG18/R-0034 or supply owner approval of SPR merge/#308 closure.\",",
+          "    \"https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308#issuecomment-7421853731\","
+        ]
+      },
+      {
+        "id": 7437259439,
+        "created_at": "2026-12-05T11:32:40Z",
+        "updated_at": "2026-12-05T11:32:40Z",
+        "head": "# Independent composed SPR successor review — exact 285b / 77f\n\nComplete non-author report and machi",
+        "lines": [
+          "3. After verified integration and preserved continuing custody, manually close only#308 at completed SSD plus separately accepted SPR scope; retain `Related: #308` without an automatic closing keyword.",
+          "    \"prepared_effect_request\": \"After required current qualification and actual final accepting decision: markPR333ready; normalmerge285bonto unchangedf0 expectingtree77f/parentsf0,285b; automaticvalidate/Pages consequences explicit; then only approved conditionalmanual#308closure with continuingSSScustody.\",",
+          "    \"Main merge, Pages delivery and manual#308closure retain owner effect authority and actual post-effect receiving.\"",
+          "  \"unchanged_closure_and_siblings\": \"Retained-readable SSD+separatelyacceptedSPR scoped#308closure remains conditionally supportable under original source-grounded custody analysis. No blanketSSS/DG18/R0034hold; no acceptance/transfer/retirement/closure of those lanes.\","
+        ]
+      },
+      {
+        "id": 7438009983,
+        "created_at": "2026-12-05T12:31:17Z",
+        "updated_at": "2026-12-05T12:31:17Z",
+        "head": "# SPR after SSS — independent source, dependency and minimum-route reviews\n\nThese are the complete u",
+        "lines": [
+          "The branch update's automatic canonical occurrence is the chosen supported final composed gate. The existing285b run remains intact. The unchanged validate workflow has no concurrency cancellation declaration; no manual cancellation or retry is part of this route. After publication, independently GET the actual branch/commit/PR and receive the run's own actual checkout, complete terminal evidence and limitations. A source recommendation and successful focused checks do not predeclare that canonical result. No additional model/portal/scientific campaign is required by this unchanged native payl …",
+          "SSS’s recorded merge did not automatically supply its four accepting decisions or three manual closures. SPR completion likewise does not close SSS, DG18, R-0034 or revoke completed SSD/LAW/CSS acceptances. Manual #308 closure and readable continuing SSS custody remain part of the owner-approved integration/disposition path, outside this reviewer’s authority.",
+          "  \"message\": \"SPR: compose merged SSS package boundaries for final qualification\\n\\nPreserve the exact SPR+DRF instructions and all SSS main changes in the independently reviewed conflict-free union. Existing canonical 47513282963 remains its original occurrence; this successor requires its own affected source/package evidence and canonical checkout. No new product mechanism, C5 profile, acceptance, merge approval or issue closure is implied.\\n\\nRelated: #308\","
+        ]
+      },
+      {
+        "id": 7438010382,
+        "created_at": "2026-12-05T12:31:19Z",
+        "updated_at": "2026-12-05T12:31:19Z",
+        "head": "# SPR after merged SSS — complete local qualification and archive binding\n\n# SPR + DRF + SSS: exact ",
+        "lines": [
+          "Main merge, automatic main/Pages effects and manual #308 closure remain reserved for the owner's concrete approval. SSS, DRF, DG18 and R-0034 acceptances and residual duties stay separate."
+        ]
+      },
+      {
+        "id": 7438010699,
+        "created_at": "2026-12-05T12:31:21Z",
+        "updated_at": "2026-12-05T12:31:21Z",
+        "head": "# SPR exact SSS-composed successor — independent review\n\n**PASS at source-composition, local fixture",
+        "lines": [
+          "This is source-publication identity readback. It does not claim that a new workflow has started, that its eventual checkout equals the synthetic API object, or that the still-to-be-updated current PR/#308 evidence bodies have received final complete readback.",
+          "The already-appointed root will make the actual distinct SPR accepting decision after required evidence. Main merge, automatic Pages effects, manual#308 closure and actual delivery/closure receiving remain the owner-approved sequence. A final same-tree merge alone does not require an additional manually triggered full campaign when relevant context remains equivalent; automatically triggered workflow results still retain their actual status and scope."
+        ]
+      }
+    ]
+  },
+  {
+    "issue": 329,
+    "population": 62,
+    "hits": [
+      {
+        "id": 7438108755,
+        "created_at": "2026-12-05T12:38:50Z",
+        "updated_at": "2026-12-05T12:38:50Z",
+        "head": "## SPR receipt of SSS main — exact shared-source coordination\n\nSPR has received the actual SSS merge",
+        "lines": [
+          "The [actual decision and dependency/merge disposition](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308#issuecomment-7438055477) proposes SPR as the next main integration **after its own required terminal receiving, acceptance and owner approval**. This is a coordination proposal, not merge permission or a blanket hold on other branches. Independent work can continue; coordinate any different main-write order against this exact target before the effect, then requalify only changed premises and required gates."
+        ]
+      }
+    ]
+  },
+  {
+    "issue": 335,
+    "population": 8,
+    "hits": [
+      {
+        "id": 7438109031,
+        "created_at": "2026-12-05T12:38:52Z",
+        "updated_at": "2026-12-05T12:38:52Z",
+        "head": "## SPR receipt of SSS main — exact fixture and route coordination\n\nSPR has received the actual SSS m",
+        "lines": [
+          "The [actual decision and dependency/merge disposition](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308#issuecomment-7438055477) proposes SPR as the next main integration **after its own required terminal receiving, acceptance and owner approval**. This is a coordination proposal, not merge permission or a blanket hold on other branches. Independent work can continue; coordinate any different main-write order against this exact target before the effect, then requalify only changed premises and required gates."
+        ]
+      }
+    ]
+  },
+  {
+    "issue": 332,
+    "population": 17,
+    "hits": [
+      {
+        "id": 7438120390,
+        "created_at": "2026-12-05T12:39:45Z",
+        "updated_at": "2026-12-05T12:39:45Z",
+        "head": "## SPR has received the actual SSS integration\n\nThe SPR executor independently received merge `0fd50",
+        "lines": [
+          "The [current SPR decision and exact proposed sequence](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308#issuecomment-7438055477) proposes SPR next after its own terminal qualification, acceptance and owner approval. SSS's four accepting judgments, three manual closures and continuing235-record custody remain your separately accountable scope; neither this receipt nor any future SPR closure supplies them. The delivered CONTINUATION entry and existing human custodian/direct-maintainer route remain discoverable. DG18's five conflicts and R-0034's fixture conflict have been sent to the …"
+        ]
+      }
+    ]
+  },
+  {
+    "issue": 281,
+    "population": 5,
+    "hits": [
+      {
+        "id": 7434751380,
+        "created_at": "2026-12-05T08:16:15Z",
+        "updated_at": "2026-12-05T08:16:15Z",
+        "head": "<!-- R0034-ORDINARY-PRO-ROUTE-20261205 -->\n# Binding amendment to R-0034/#281 — qualify the complete",
+        "lines": [
+          "The subsequent narrow owner-authorized operational deviation is a **separate grant**, preserved in [SPR coordination7433668660](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308#issuecomment-7433668660), with [intake7433178047](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308#issuecomment-7433178047). It neither repairs the original event retroactively nor qualifies native continuity. The refreshed [#308](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308) reports SPR in progress on [draft PR333](https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/333), with …",
+          "I read the complete owner decision; both R1 subjects; current RLGWO STANDARD, FORMAT, DRAFTING, REVIEW and engineering lifecycle example at `9aae07cb790ad61d95d543453417070c5363682d`; the complete [#281 operative specification](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/281) and [source/acceptance account](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/281#issuecomment-7307557007); complete affected [#303](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/303), [#275](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/275) and [#280](https://github.com/thei …"
+        ]
+      }
+    ]
+  },
+  {
+    "issue": 197,
+    "population": 8,
+    "hits": [
+      {
+        "id": 7308348011,
+        "created_at": "2026-12-01T10:32:42Z",
+        "updated_at": "2026-12-01T10:32:42Z",
+        "head": "**Normalized successor filed: [R-002D — current comprehensive work order](https://github.com/theisla",
+        "lines": [
+          "**Normalized successor filed: [R-002D — current comprehensive work order](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308).**"
+        ]
+      }
+    ]
+  },
+  {
+    "issue": 309,
+    "population": 2,
+    "hits": [
+      {
+        "id": 7417440786,
+        "created_at": "2026-12-04T16:27:29Z",
+        "updated_at": "2026-12-04T16:27:29Z",
+        "head": "## R-002E — separate exact-source no-further-change ACCEPT\n\n**Authority and subject.** The owner's s",
+        "lines": [
+          "The commissioned current exact-source incorporation obligation is discharged at this scope. I will now manually close #309 as completed and verify its destination state. This does not close #308 or #310 or erase any retained broader residual."
+        ]
+      }
+    ]
+  },
+  {
+    "issue": 310,
+    "population": 2,
+    "hits": [
+      {
+        "id": 7432618677,
+        "created_at": "2026-12-05T05:25:51Z",
+        "updated_at": "2026-12-05T05:25:51Z",
+        "head": "## R-002F — separate final acceptance\n\n**ACCEPT** the current expanded Decision and Operations incor",
+        "lines": [
+          "S009 derivative-summary **FAIL**, 12 whole-direction versus 14 criterion unknowns, unavailable former S006 whole body, source-access/executed-history limits, P01 independence **NOT_CLAIMED** and broader executed-buffer custody **UNDISHARGED** remain. Earlier failed/local/component occurrences keep their own results and times. This act does not reaccept #308/#309, discharge #308's separately reopened SPR work, or absorb SSS/AMA, CSS, DRF/BWP or protected DG18 obligations."
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "head": "f0ea4d3bd11fa3cf8fe676d9a0373327ebfeb458",
+  "head_tree": "6dbb9629c48f57e417b1588493a91706d7a30c28",
+  "tracked_diff_sha256": "8c5fc399c7afda11e1f09d54215ac0ed4efe98ac5988f1cb2d710e70a91515e9",
+  "paths": {
+    "docs/maintenance/rlgwo-registry/CURRENT.json": "1d80933cbcaafef7564df70a337a2e6ed954af548f5822d47013b9533d4cf47a",
+    "scripts/check-durable-identities.py": "4be445f6bca82fb9e5e77f559dbfadccd9cc11fbbf4dbdd41771956b1d16ee45",
+    "skills/implementaudit/references/identity-namespaces.json": "b278725f9c8525e1bd61b008c666eb1f922f2f6e7ff8255f34f1a65c60f756fb",
+    "skills/implementaudit/scripts/resolve-durable-identity.py": "dea440f5152e49edca9913956ad9705992b0e5ab24c72222526fb1aa01f6898c",
+    "tests/durable-identity-contract.test.sh": "5a44500ccfd4eef9ea98ba36894c65c52416518ecc18dd63872fa84512073e12",
+    "tests/issue-ready-work-orders.test.sh": "7a634ecb013b86b023135fa3f16a023c3c0ace5cce354c44e42b773e04673385",
+    "skills/implementaudit/references/issue-ready-work-orders.md": "fc9bf75e9a4274af94b6df4ffc863eeae54dc096ea1422db5740b96030493b04",
+    "docs/portal/pages/research-lineage-system-identification.html": "cf83415417e37eb4d646fc56bf2aa6aeba593467bc5e41d9c45ea8b5d7ddd5cf",
+    "docs/research/genealogy/current-programme/v1/families/spr/current/SOURCES.md": "f580924e363d4b505223ac15d34b61785130b51184ca7cf95ae3c00fc0a00879",
+    "docs/research/native-receiving/spr-current-20261205/README.md": "d3c88b4028a39c229e10077aec390535e0ff90faa8f648e1e2e3788d0ac829d4"
+  }
+}

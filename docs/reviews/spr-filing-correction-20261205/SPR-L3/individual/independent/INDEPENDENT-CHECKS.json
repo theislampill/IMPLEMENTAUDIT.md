@@ -1,0 +1,235 @@
+{
+  "kind": "INDEPENDENT_DOCUMENTARY_RECONSTITUTION_RECEIVING_NOT_NEW_RESEARCH_OR_PRODUCT_QUALIFICATION",
+  "reviewer": "/root/spr_l1_filing",
+  "subject_version": "SPR-L3-individual-recovery-2026-12-05-r1b",
+  "manifest_sha256": "0b8f3d75a31ba110489789cdb5eb3a6d8a497feb0587658ff4d776add42d10df",
+  "publication_files": [
+    {
+      "file": "PUBLICATION-01-governing-part-1.md",
+      "utf8_bytes": 57358,
+      "characters": 57266,
+      "sha256": "164130a85cc7e68040f5cc7b2c68c6e6dadbefc968e7b9d8f926691c44b68605"
+    },
+    {
+      "file": "PUBLICATION-02-governing-part-2.md",
+      "utf8_bytes": 50613,
+      "characters": 50513,
+      "sha256": "f3ce5942e10c4da749105c2680396859630a1956df0bc961f18edef0a5142d9a"
+    },
+    {
+      "file": "PUBLICATION-03-L3-full-scientific-annex.md",
+      "utf8_bytes": 57276,
+      "characters": 56978,
+      "sha256": "017eb23385732fb64653b0b83c37be7e6928e374ca6d98571e274a6577e316ef"
+    },
+    {
+      "file": "PUBLICATION-04-L3-current-row-dispositions.md",
+      "utf8_bytes": 40952,
+      "characters": 40948,
+      "sha256": "cb8e99cbbafe4e63b317d20d4ee8a9f62b3f96b5e6f74b97c554c964960fb1ea"
+    },
+    {
+      "file": "PUBLICATION-05A-shared-S-directions-questions-hypotheses.md",
+      "utf8_bytes": 46761,
+      "characters": 46444,
+      "sha256": "66c82d41744b15e6a4db1f9c306d4ce32bb5514c4f669cc9225ffd1cbcdfbde4"
+    },
+    {
+      "file": "PUBLICATION-05B-shared-S-alternatives-transitions-negatives.md",
+      "utf8_bytes": 17085,
+      "characters": 16989,
+      "sha256": "1469495bf1d590de23345260d761daa25317bc71dff1308f57c3ed9f246355d6"
+    },
+    {
+      "file": "PUBLICATION-06-shared-responsibility-allocation.md",
+      "utf8_bytes": 20515,
+      "characters": 20376,
+      "sha256": "6f8196a952ca1597d6675589d3bd7178974b21d6292b62a61eafc77bcaf08aa8"
+    },
+    {
+      "file": "PUBLICATION-07-L3-depth-comparison-author.md",
+      "utf8_bytes": 31080,
+      "characters": 31025,
+      "sha256": "f13ec1ee0e4a993c08829dc01ec83c235d3f9a9e93bbaebac8d70b8f03f3379e"
+    }
+  ],
+  "conservation": {
+    "complete_original_L3_table_byte_equal": true,
+    "scientific_rows": 72,
+    "unique_original_row_ids": 72,
+    "original_pointers": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71
+    ],
+    "table_sha256": "2cfe278a0d9fa6c73cd28b6576f72e48daffb6343f21869112e03e70bcbd93e1",
+    "all_complete72_current_objects_equal_frozen_git": true,
+    "current_row_field_counts": {
+      "16": 72
+    },
+    "all72_public_decision_and_limit_fields_equal_full_original": true,
+    "current_action_counts": {
+      "PRESERVE_EXISTING_NATIVE_MECHANISM": 31,
+      "IMPLEMENTED_SHARED_OWNER_CLARIFICATION": 9,
+      "CONDITIONAL_APPLICATION_NO_NEW_DOMAIN_MECHANISM": 29,
+      "RESEARCH_ONLY_STRONGER_CLAIM_WITH_USABLE_PARTIAL_INPUTS": 3
+    },
+    "S1_through_S9_complete_reassembly_exact": true,
+    "shared_region_sha256": "e1b29f2680a8c85b9a09f01c5f82c4d801bdce6ef7aff88f4c9a13c4c1b439e0",
+    "63_unique_directions_exact_source_target_index": true,
+    "63_direction_lineage_owners_correct": true,
+    "20_question_leads_complete_correct": true,
+    "19_hypothesis_source_ids_indices_first_discriminators_conserved": true,
+    "13_SR_L1_and6_PR_L2_technical_leads_all_L3_receiving_and_unresolved": true,
+    "previous_v4_manifest_exact_sha256": "01486827ea82b31868cd8ed7f76c1ad91048ebadef7cc4d9e07f9c8013c8c385",
+    "prior_full_packet_identity_not_claimed": true
+  },
+  "precedent_receiving": [
+    {
+      "issue": 284,
+      "title": "R-0032 — [DRF-L3] Evolved Formal Methods and Verification Engineering — Formal evidence that supports the decision actually being made",
+      "state": "closed",
+      "updated_at": "2026-12-05T14:53:08Z",
+      "body_utf8_bytes": 35547,
+      "body_sha256": "7127c44f5335988cb56c1488e8a2ba921cff92c1a113d041b3e4b8d1353b8f16",
+      "review_scope": "Original complete-body and applicable operative-companion exposure reused with explicit source/currentness limits; current saved full-body identity independently checked. No invented lost capture identity."
+    },
+    {
+      "issue": 295,
+      "title": "R-0027 — [LAW-L3] Evolved Waterfall — Preserve the Evolved-Waterfall property crosswalk and its bounded native integration",
+      "state": "closed",
+      "updated_at": "2026-12-05T14:52:34Z",
+      "body_utf8_bytes": 52724,
+      "body_sha256": "ea4a638f4ffb662e39c4852dc037d6848146a5862f8e52b4f813968b0f98ff46",
+      "review_scope": "Original complete-body and applicable operative-companion exposure reused with explicit source/currentness limits; current saved full-body identity independently checked. No invented lost capture identity."
+    },
+    {
+      "issue": 307,
+      "title": "R-002C — [CSS-L3] Evolved Systems Safety — Governing consequential action, containment and recovery",
+      "state": "closed",
+      "updated_at": "2026-12-05T14:52:43Z",
+      "body_utf8_bytes": 28867,
+      "body_sha256": "93e8f3d1467dc43f5f9fc8b9c28fcb81fcaeddfe29aa1270365227dc6ba5ff62",
+      "review_scope": "Original complete-body and applicable operative-companion exposure reused with explicit source/currentness limits; current saved full-body identity independently checked. No invented lost capture identity."
+    },
+    {
+      "issue": 310,
+      "title": "R-002F — [SSD-L3] Evolved Decision and Operations Engineering — Decide when models, capacity and further information should change an authorized action",
+      "state": "closed",
+      "updated_at": "2026-12-05T14:53:00Z",
+      "body_utf8_bytes": 27379,
+      "body_sha256": "2cf9742034c010c0014c063f7a7416c7e578689c124121ff0f763e2545b8eeea",
+      "review_scope": "Original complete-body and applicable operative-companion exposure reused with explicit source/currentness limits; current saved full-body identity independently checked. No invented lost capture identity."
+    },
+    {
+      "issue": 315,
+      "title": "R-0040 — [BWP-L3] Evolved Process Mining — Preserve event meaning and qualify the claim supported by process evidence",
+      "state": "open",
+      "updated_at": "2026-12-05T14:53:33Z",
+      "body_utf8_bytes": 25117,
+      "body_sha256": "d92b45ff2b37d0c89cd4624b42ec213324a1af2a543bc38418d73c16037c1085",
+      "review_scope": "Original complete-body and applicable operative-companion exposure reused with explicit source/currentness limits; current saved full-body identity independently checked. No invented lost capture identity."
+    },
+    {
+      "issue": 317,
+      "title": "R-0043 — [AMA-L3] Evolved Agent-Oriented Software Engineering — Make responsibility and affected-party acceptance explicit, and retain the complete AMA continuation",
+      "state": "open",
+      "updated_at": "2026-12-05T14:53:48Z",
+      "body_utf8_bytes": 45834,
+      "body_sha256": "34a0a182d39eee3ac07112ae4b3f36eab60e622189803642edcf924c605149e2",
+      "review_scope": "Original complete-body and applicable operative-companion exposure reused with explicit source/currentness limits; current saved full-body identity independently checked. No invented lost capture identity."
+    },
+    {
+      "issue": 322,
+      "title": "R-003B — [SSS-L3] Evolved Software Product Line Engineering — Qualify configuration consumers and preserve product-family obligations",
+      "state": "open",
+      "updated_at": "2026-12-05T14:53:25Z",
+      "body_utf8_bytes": 51880,
+      "body_sha256": "62d85b877a433534841c6dc622b1c4e79cd030255749b0a63a272537a4b8160b",
+      "review_scope": "Original complete-body and applicable operative-companion exposure reused with explicit source/currentness limits; current saved full-body identity independently checked. No invented lost capture identity."
+    }
+  ],
+  "architecture_and_document_control": {
+    "all_U0_U5_and_A0_A7_present": true,
+    "A6H_A6P_distinct": true,
+    "two_internal_reference_findings_repaired": true,
+    "current_clean_SSD336_and_owner_deletion_boundary_received": true,
+    "no_split_markdown_tables": true
+  },
+  "scope_limits": [
+    "Mechanical equality checks conserve every original row/field but do not replace semantic review.",
+    "Prior complete seven-comparator and scientific reading is reused on unchanged scientific content; lost individual byte-bound v4 verdict is not inherited.",
+    "The reviewer read both new governing parts completely, the complete new allocation and author comparison, all changed annex framing, and independently compared every conserved row/field.",
+    "No science, behavior, native, package, canonical or benchmark campaign was rerun.",
+    "Actual issue allocation, destination substitution and complete GitHub readback remain publisher duties, followed by distinct entitled accepting decisions."
+  ]
+}
