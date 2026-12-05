@@ -351,5 +351,40 @@
         "log": "verify-package.log"
       }
     }
+  },
+  "hosted_and_fixture_followup": {
+    "baseline": {
+      "commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+      "run_id": 47425212421,
+      "job_id": 145363797747,
+      "result": "PASS_FULL_HOSTED_VERIFIER",
+      "log": "receiving/baseline-ci-job-145363797747.log"
+    },
+    "first_candidate": {
+      "commit": "2d41b001daf69f7d6ca26fcbeae5a12c69c53d1e",
+      "merge_commit": "8350a646f78c699f797ba6f3ea9406e96f496327",
+      "tree": "423755c6d52409795f7d01cab58fb8482696c3f3",
+      "run_id": 47503345829,
+      "job_id": 145622055936,
+      "result": "FAIL_CANDIDATE_INDUCED_UNBORN_FIXTURE",
+      "continuity_contract": "PASS_HOSTED_TEST_ONLY",
+      "log": "receiving/hosted-ci-job-145622055936.log"
+    },
+    "correction": {
+      "path": "tests/R000B-R001E-review-heldouts.test.sh",
+      "change": "real disposable Git source commit before existing mutations; assertions and authority unchanged",
+      "result": {
+        "name": "R000B-R001E-heldouts-fixture-commit-corrected",
+        "argv": [
+          "bash",
+          "tests/R000B-R001E-review-heldouts.test.sh"
+        ],
+        "exit": 0,
+        "log": "/workspace/scratch/87798bd8c04f/receiving/heldouts-fixture-commit-corrected.log",
+        "duration_seconds": 106.35242954299974,
+        "scope": "existing heldout assertions unchanged; real disposable candidate source identity"
+      },
+      "subsequent_hosted_status": "Reported at exact final head in draft PR receiving; no full-hosted pass claimed here."
+    }
   }
 }

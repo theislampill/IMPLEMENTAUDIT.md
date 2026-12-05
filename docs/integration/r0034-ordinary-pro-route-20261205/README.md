@@ -65,8 +65,18 @@ These layers must not be collapsed: source inspection, constructed CLI controls,
 | Focused package gates | Initial 12/12 passed. After caller migration, relevant budget/routing/dispatch gates were rerun; the final reachability suite passed after preserving and repairing its stale test selector. |
 | Projection builds | Both generated roles built within the unchanged revision-6 budgets. The final publication receipt binds clean source, exact artifacts, inventories, install/readback and reproducibility observations. No release or native activation follows. |
 | Full local verifier | **FAIL:** after corrected affected gates, it stopped at `continuity-contract.test: initial controller claim failed`. Its wrapper does not expose the inner diagnosis; the separate baseline direct initializer supplies the interpreter refusal. Downstream tests not reached are not credited. |
+| Hosted baseline / first candidate | Baseline `c7fe463` completed the full verifier. First published candidate `2d41b001` passed continuity but failed the later R000B/R001E heldout because its disposable candidates had no Git commit. This was a candidate-induced fixture integration defect, separate from this host's initializer refusal. |
+| Corrected R000B/R001E heldout | **PASS:** adding a real disposable source commit restored the unchanged diagnostic, timeout, cleanup and live-route controls. Exact final-head hosted status accompanies the draft PR; this local affected-suite result is not a full hosted or Pro-route pass. |
 
 Failed setup and implementation attempts remain available. The first release build lacked pinned `zopfli==0.2.3.post1`; a task-local build environment supplied that existing dependency. The first command migration failed the existing governor reachability gate. A remaining test selector still expected the old inline command and raised an instrument error; it was moved to the real command owner. The first full verifier then rejected an unnecessary status diagnostic through the unchanged added-lines gate; the diagnostic was removed. The next run found fourteen stale WORKTREE governor bindings in the semantic fixture bank. The original bank passed21/21 in an isolated sparse baseline before only those hashes were refreshed; the same evaluator and expected outcomes then passed21/21. The final full run reached the unchanged initial-controller failure. A workspace-capacity failure during the first baseline checkout and its smaller replacement setup attempts are retained. The alias suite now discards each finished disposable fixture before preparing the next, preserving complete independent copies while bounding disk use. No evaluator was weakened to erase an earlier failure.
+
+### Hosted CI fixture correction
+
+[Baseline hosted run47425212421](https://github.com/theislampill/IMPLEMENTAUDIT.md/actions/runs/47425212421) passed `r11-r30-review-heldouts` and the full verifier. [First candidate run47503345829](https://github.com/theislampill/IMPLEMENTAUDIT.md/actions/runs/47503345829) tested merge commit `8350a646f78c699f797ba6f3ea9406e96f496327`, whose tree exactly matched candidate `2d41b001`. Its continuity test passed; later heldouts lost two required diagnostics, could not establish child cleanup and rejected the inert positive comparator.
+
+The cause was an omitted consumer migration in `tests/R000B-R001E-review-heldouts.test.sh`. The new complete alias probe calls the existing package owner's `source_identity` before the independent authority probe. The heldout's candidate seed only initialized and staged Git files, so it had no real commit/tree. An independent minimal diagnostic reproduced that precise refusal. The correction commits the disposable seed before the existing mutations. It changes no assertion, authority source, timeout, cleanup check or product predicate; mutated fixtures retain their honest dirty-worktree identity. The complete affected heldout then passed. A follow-on audit of actual full checker callers found no other unborn candidate reaching this probe.
+
+The two-line test correction is the tenth changed implementation/test path in `SOURCE-MANIFEST.json`. Earlier artifacts and reviews retain their exact original subjects. The final clean builds, independent receiving, corrected heldout log, both hosted logs and current CI status accompany the draft delivery as later evidence; the original 94-entry archive remains unchanged at its recorded cutoff. A successful CI setup step does not confer native admission: the first hosted C5 observation explicitly remained unqualified.
 
 ### Material component findings and responses
 
@@ -156,6 +166,7 @@ Run the focused entry points from this checkout:
 ```bash
 bash tests/internal-skill-routing.test.sh
 bash tests/helper-reachability.test.sh
+bash tests/R000B-R001E-review-heldouts.test.sh
 bash scripts/check-skill-bootstrap-budget.sh
 bash scripts/check-validation-registry.sh
 bash scripts/verify-package.sh

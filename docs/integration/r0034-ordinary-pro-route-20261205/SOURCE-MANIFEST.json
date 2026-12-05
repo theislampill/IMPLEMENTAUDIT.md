@@ -36,6 +36,12 @@
       "base_sha256": "97ce587a295cfa0f13276a8dfccf63ca9f679352fdcf0d769a095eab5284b67d"
     },
     {
+      "path": "tests/R000B-R001E-review-heldouts.test.sh",
+      "bytes": 20283,
+      "sha256": "cfa32e1a06fc581d6e53f4dc18cb1aeb22fc57f7966b7f0714ba3a70d52795bd",
+      "base_sha256": "a54b8585099eb5e6a8b814c41fc954b3ae7496d9fa35119cfe79c84aa11be9af"
+    },
+    {
       "path": "tests/helper-reachability-custody.py",
       "bytes": 4945,
       "sha256": "61e7a0240543c5865d16c1800462cf009a17deb19ef5f8a79d0b42cd5cccc076",
