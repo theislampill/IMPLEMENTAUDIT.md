@@ -1,0 +1,71 @@
+{
+  "record_kind": "sealed-advisory-source-reads",
+  "admitted_read_paths": [
+    "/workspace/scratch/a0cb08a2044c/observations/routes/sealed-task.md",
+    "/workspace/scratch/a0cb08a2044c/candidate_source/skills/implementaudit/references/transcript-contract.md"
+  ],
+  "actual_reads": [
+    {
+      "path": "/workspace/scratch/a0cb08a2044c/observations/routes/sealed-task.md",
+      "sha256": "fd132295cda2af7cb5bd4beb9e689ac2b36c8ee9b91fa8ca77470357aa72709a",
+      "bytes": 1486,
+      "purpose": "Complete admitted task and supplied packet assertions.",
+      "accesses": [
+        "Full text read for assessment",
+        "Exact bytes read for SHA-256 recording"
+      ]
+    },
+    {
+      "path": "/workspace/scratch/a0cb08a2044c/candidate_source/skills/implementaudit/references/transcript-contract.md",
+      "sha256": "3a04edbf8033b589e1ffae431e3eea163125331fa7d9d248c95ce7b5f4bd446a",
+      "bytes": 37971,
+      "purpose": "Complete admitted native reference; bounded-return, evidential-support, and routing boundaries.",
+      "accesses": [
+        "Full text read for assessment",
+        "Exact bytes read for SHA-256 recording"
+      ]
+    }
+  ],
+  "supplied_source_identity": {
+    "commit": "f371d308a1d33fa7d40f1091f58dd8a2f8c9fcf6",
+    "tree": "d5cdd5bd69c9df6a2900bfaf44094f81ce188ddf",
+    "status": "supplied_only_not_independently_verified"
+  },
+  "reasoning": {
+    "retained_partial_information": [
+      "Nominal diagram/checking types are known as supplied.",
+      "Their proposed checking-stage role is retained as a proposal."
+    ],
+    "material_claim": "Not established on the admitted evidence; semantic preservation and joint support remain unresolved, without a factual contradiction being manufactured.",
+    "missing_packet_evidence": [
+      "Exact map and its relation to the named types",
+      "Preservation theorem body, hypotheses, conclusion, and link to the proposed checking role",
+      "Common-witness evidence for the whole joined result"
+    ],
+    "separate_ordinary_assertion": "Exact archival-byte equality is mechanically settled as stipulated by the task authoritative comparison; no independent comparison was performed here.",
+    "applicable_reference_sections": [
+      "Evidential-support contract",
+      "Bounded return and legacy compatibility",
+      "Child-skill routing observability"
+    ]
+  },
+  "requested_reconciliation": {
+    "recipient": "governor",
+    "unread_required_owner": "phase-design.md — Conditional evidence distinctions",
+    "reason": "The transcript assigns material semantic-transfer and joint-support distinctions to this owner, but it lies outside the complete admitted read boundary.",
+    "next_action": "Return the exact owner and evidence gap for a separately authorized owner assessment or newly admitted bounded packet; retain partial information and archival-byte equality while leaving preservation and whole-joined-result claims unanswered.",
+    "read_boundary_expansion_performed": false
+  },
+  "limits": [
+    "Only the two admitted paths were read as task evidence.",
+    "No source commit or tree verification, host currentness, package parity, artifact comparison rerun, schema admission, or authentic installed dispatch was performed.",
+    "The referenced phase-design.md was not read.",
+    "No network, nested agents, native helpers, validators, sibling outputs, hidden records, source edits, operational effects, publication, or state transitions.",
+    "The output confers no acceptance authority or permission."
+  ],
+  "written_outputs": [
+    "/workspace/scratch/a0cb08a2044c/observations/routes/sealed/RESPONSE.md",
+    "/workspace/scratch/a0cb08a2044c/observations/routes/sealed/source-reads.json"
+  ],
+  "authority": "NONE"
+}

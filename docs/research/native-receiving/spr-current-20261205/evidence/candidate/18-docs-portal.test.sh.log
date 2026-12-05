@@ -1,0 +1,50 @@
+docs-portal.test: ok: build-docs-portal.py exits 0
+docs-portal.test: ok: check-docs-portal.py passes generated output
+docs-portal.test: ok: metadata, site nav, and page shell agree
+docs-portal.test: ok: release report and portal bind published projections without claiming native hosts
+docs-portal.test: ok: source-coupled S³E title/no-mode/cheap-path held-outs fail docs acceptance
+docs-portal.test: ok: maintained v0.4 public owners reject stale candidate and pending-publication truth
+docs-portal.test: ok: explicit portal milestone and matching non-placeholder ledger control release metadata
+docs-portal.test: ok: proof metadata split prevents Artifact orphan pattern
+docs-portal.test: ok: v2 parity concepts exceed legacy reference density
+docs-portal.test: ok: full runtime model is not a collapsed overview drawer
+docs-portal.test: ok: second portal build exits 0
+docs-portal.test: ok: generated output is reproducible after timestamp normalization
+docs-portal.test: ok: check-docs-portal.py rejects broken local links
+docs-portal.test: ok: check-docs-portal.py rejects single-quoted broken local links
+docs-portal.test: ok: check-docs-portal.py rejects unquoted broken local links
+docs-portal.test: ok: check-docs-portal.py rejects raw prompted runnable command pre blocks
+docs-portal.test: ok: check-docs-portal.py rejects cramped-header table markup without required classes
+docs-portal.test: ok: check-docs-portal.py rejects footer proof Boundary cell and release-link order drift
+docs-portal.test: ok: check-docs-portal.py rejects a candidate label for published output
+docs-portal.test: ok: check-docs-portal.py rejects stale overview release evidence link
+docs-portal.test: ok: check-docs-portal.py rejects marker taxonomy missing AUDIT_WARNING and IMPLEMENTAUDIT_PAUSE
+docs-portal.test: ok: checker rejects portal with missing Stage 6.i enumeration
+docs-portal.test: ok: check-docs-portal.py rejects hand-judged sidecar freshness
+docs-portal.test: ok: check-docs-portal.py rejects missing slash-command handoff boundary text
+docs-portal.test: ok: check-docs-portal.py rejects missing IMPLEMENTAUDIT_SKILL_DIR helper path boundary
+docs-portal.test: ok: check-docs-portal.py rejects missing comparison spotlight/shiny card contract
+docs-portal.test: ok: check-docs-portal.py rejects missing magnetic-link contract
+docs-portal.test: ok: check-docs-portal.py rejects missing reusable glass card treatment
+docs-portal.test: ok: check-docs-portal.py rejects ordinary card shimmer treatment
+docs-portal.test: ok: check-docs-portal.py rejects missing top navigation tabs treatment
+docs-portal.test: ok: check-docs-portal.py rejects missing file-tree sidebar treatment
+docs-portal.test: ok: check-docs-portal.py rejects incorrect top-nav current state
+docs-portal.test: ok: check-docs-portal.py rejects stale generated output files
+docs-portal.test: ok: check-docs-portal.py rejects stale source metadata
+docs-portal.test: ok: check-docs-portal.py rejects extra stale source metadata
+docs-portal.test: ok: build-docs-portal.py refuses unsafe output directories
+public claim language controls: 233 passed
+docs-portal.test: ok: public claim checker preserves scientific counterexamples and rejects separate unsupported claims
+docs-portal.test: ok: check-public-claim-boundaries.sh allows negative local install update context
+docs-portal.test: ok: public-claim acceptance guards S³E title/no-mode/cheap-path held-outs
+docs-portal.test: ok: check-public-claim-boundaries.sh rejects positive host update claims
+docs-portal.test: ok: check-public-claim-boundaries.sh rejects stale current-release claims
+docs-portal.test: ok: check-public-claim-boundaries.sh rejects the superseded v0.3.3.0 current-release claim
+docs-portal.test: ok: check-public-claim-boundaries.sh rejects the stale pre-R0024 release claim
+docs-portal.test: ok: CONTRIBUTING.md states the bounded same-identity correction authority
+docs-portal.test: ok: check-public-claim-boundaries.sh rejects an absolute forward-only release policy
+docs-portal.test: ok: actual portal checker distinguishes required bytes while raw generations survive only explicit retention
+docs-portal.test: ok: versioned programme preserves 32 units, source custody and non-upgrade boundaries
+docs-portal.test: ok: verify-docs-portal.sh passes generated output
+docs-portal.test: ok (48/48)
