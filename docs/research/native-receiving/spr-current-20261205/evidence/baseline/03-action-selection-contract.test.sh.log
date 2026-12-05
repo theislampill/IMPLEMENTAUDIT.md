@@ -1,0 +1,6 @@
+engineering-value controls: 150/150
+verifier-plan controls: 15/15
+security-profile controls: 9/9
+check-action-selection-contract: ok
+distributed retry boundary controls: 76/76
+action-selection-contract.test: ok

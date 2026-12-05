@@ -1,0 +1,32 @@
+check-installed-payload-self-contained: ok
+generate-readme-diagrams: check ok
+generate-readme-diagrams: check ok
+verify-readme-diagrams-rendered: NOT_APPLICABLE (no diagram projection change)
+check-readme-toc: ok
+check-audit-retention: ok
+check-agents-bootstrap-budget: ok (306 lines, 15140 bytes)
+check-planner-stages: ok
+check-marker-order: ok
+check-routing: ok
+check-audit-object-routing-contract: ok
+check-capability-parity-contract: ok
+check-dogfood-bootstrap-contract: ok
+check-installed-payload-self-contained: ok
+check-safeguard-restoration: ok
+check-native-integration: ok
+check-sidecar-boundaries: ok
+check-public-claim-boundaries: ok
+check-package-shape-claims: ok
+package-contract: ok
+check-plan-quality-contract: ok
+check-skill-layout-contract: ok
+payload path hygiene: ok
+bootstrap-route: verified source owner; semantic reserve 752 bytes >= 741
+check-skill-bootstrap-budget: ok (401 lines, 21248 bytes; budget 450 lines/22000 bytes)
+check-lean-discipline: ok
+check-terminology-integration: ok
+check-added-lines-clean: ok
+lean-discipline.test: ok (17/17)
+andon-class-contract: ok (13 classes, 3 files consistent, 7 boundary fixtures)
+andon-class-contract: negative controls ok (3 mutations rejected)
+continuity-contract.test: initial controller claim failed

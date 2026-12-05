@@ -1,0 +1,80 @@
+{
+  "scope": "exact finite witness checks and explicit algebraic premise; no candidate-following evidence",
+  "result": "PASS",
+  "sum_identity_basis": "a+b=1 is the defining equation for every member of the declared family",
+  "a_counterexample": [
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      0
+    ]
+  ],
+  "map_count_preserved": true,
+  "map_first_position_preserved": false,
+  "raw_and_abstract_traces": {
+    "x": {
+      "raw_h": [
+        0
+      ],
+      "raw_m": [
+        1
+      ],
+      "abstract_h": [
+        0
+      ],
+      "abstract_m": [
+        0
+      ]
+    },
+    "xx": {
+      "raw_h": [
+        0,
+        0
+      ],
+      "raw_m": [
+        1,
+        2
+      ],
+      "abstract_h": [
+        0,
+        0
+      ],
+      "abstract_m": [
+        0,
+        2
+      ]
+    }
+  },
+  "domain_counterexample": {
+    "T": 15,
+    "r": -5
+  },
+  "input_first_strategy": [
+    0,
+    1
+  ],
+  "output_first_constant_strategies": "none",
+  "pairwise_intersections": [
+    [
+      "b"
+    ],
+    [
+      "a"
+    ],
+    [
+      "c"
+    ]
+  ],
+  "triple_intersection": [],
+  "changed_triple_intersection": [
+    "b"
+  ],
+  "actual_total": "1/5",
+  "upper_bound_only": "inconclusive; both passing and failing actual assignments satisfy the bounds",
+  "policy_min_total": "C",
+  "policy_min_burden_after_feasibility": "B",
+  "missing_policy": "no ranking inferred"
+}

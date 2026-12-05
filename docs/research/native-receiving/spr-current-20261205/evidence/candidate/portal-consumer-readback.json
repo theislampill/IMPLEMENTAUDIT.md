@@ -1,0 +1,41 @@
+{
+  "scope": "Generated HTML text and exact file identity; not a browser visual/usability claim",
+  "rows": [
+    {
+      "source": "docs/portal/pages/research-lineage-system-identification.html",
+      "generated": "research-engineering-lineage/system-identification/index.html",
+      "source_sha256": "42df789018eb19229d88d6f2a0aa2829f130fd15842b580e7b944182426f9952",
+      "generated_sha256": "10274adfd431829948fb1cea7e4ccb9d9ac825033a3ae473e50dd7c5db860c68",
+      "current_author_recovery_visible": true,
+      "missing_final_proof_visible": true,
+      "stale_current_gap_absent": true
+    },
+    {
+      "source": "docs/portal/pages/research-lineage-evolved-spr.html",
+      "generated": "research-engineering-lineage/evolved-spr/index.html",
+      "source_sha256": "75a46a65a6af808f993fa4913b1a0c69162a9e0f4d5684d0efbff15998bb0622",
+      "generated_sha256": "c1e4bd1ad5c4ac25f236b4d044317aa20e6c02632547a8cf1b2a60ebb8a15c20",
+      "current_author_recovery_visible": true,
+      "missing_final_proof_visible": true,
+      "stale_current_gap_absent": true
+    },
+    {
+      "source": "docs/portal/pages/research-lineage-programming-language-theory.html",
+      "generated": "research-engineering-lineage/programming-language-theory/index.html",
+      "source_sha256": "8173343e7961f39613ad1260dce1c36ba24116b0dac63dbde37b4df0e1bcd033",
+      "generated_sha256": "18b7900794a3e04a0218ad93c3b4b26d65cb7b0628a526f4cdd850485138aa08",
+      "current_author_recovery_visible": true,
+      "missing_final_proof_visible": true,
+      "stale_current_gap_absent": true
+    },
+    {
+      "source": "docs/portal/pages/research-lineage-requirements-engineering.html",
+      "generated": "research-engineering-lineage/requirements-engineering/index.html",
+      "source_sha256": "d4491c6cc40960062989fe159d2ee186d3e345e03595c7e368f93e8ef9981256",
+      "generated_sha256": "8e9bed7541c41d4abb6581424093a807990a8eeb53bd9e9467b89f9347e299e4",
+      "current_author_recovery_visible": true,
+      "missing_final_proof_visible": true,
+      "stale_current_gap_absent": true
+    }
+  ]
+}

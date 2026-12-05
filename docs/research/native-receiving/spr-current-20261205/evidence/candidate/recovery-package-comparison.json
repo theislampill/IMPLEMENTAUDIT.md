@@ -1,0 +1,22 @@
+[
+  {
+    "artifact": "IMPLEMENTAUDIT.plugin.zip",
+    "same_member_population": true,
+    "members": 75,
+    "different_members": [
+      "IMPLEMENTAUDIT_INVENTORY.json"
+    ],
+    "baseline_sha256": "7c43a60d80894e011f8204fb33f154507163b029954dbd5b40448c4677298be4",
+    "restored_sha256": "826cb4188ab9f1952e8678f2085a311d1e43668a0c8fce16d102a41ee1a922de"
+  },
+  {
+    "artifact": "IMPLEMENTAUDIT.skill",
+    "same_member_population": true,
+    "members": 72,
+    "different_members": [
+      "IMPLEMENTAUDIT_INVENTORY.json"
+    ],
+    "baseline_sha256": "8cfe04acf01023319ab1849790572d35b51edf072d0674f58e0a9102d3ad11f6",
+    "restored_sha256": "6e73b31fb865b480efbcfcf7a04cc0a9ee9de4cb0608dabe0c2d08536dc04cf1"
+  }
+]

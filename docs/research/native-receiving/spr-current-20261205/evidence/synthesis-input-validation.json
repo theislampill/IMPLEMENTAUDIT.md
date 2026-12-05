@@ -1,0 +1,31 @@
+{
+  "artifact": "SPR-S-Incorporation-Input.json",
+  "sha256": "992c5f23629c3afb60cf84a2b3ac9537ae4ea953e4885d8bc4872f365826fd42",
+  "bytes": 429169,
+  "counts": {
+    "directions": 63,
+    "questions": 20,
+    "stronger_hypotheses": 19,
+    "configurations": 12,
+    "transitions": 21,
+    "rejected_novelty": 10,
+    "useful_partials": 3
+  },
+  "unique_ids": 148,
+  "source_hashes_verified": [
+    "D",
+    "Q",
+    "H",
+    "K",
+    "T",
+    "N"
+  ],
+  "current_original_ids_joined": 145,
+  "partial_pairs_joined_to_D_and_H": 3,
+  "patch_files": 17,
+  "patch_sha256": "66cc5b5dfe15755ae3764932fd8eb57907113274d781aed92c9e198068939f00",
+  "source_population_mutated": false,
+  "research_executed": false,
+  "candidate_behavior_claim": "NONE",
+  "acceptance_claim": "NONE"
+}

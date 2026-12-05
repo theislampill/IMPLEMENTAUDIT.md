@@ -2,11 +2,11 @@
 
 [Family guide](README.md) · [Scientific sources and qualification limits](SOURCES.md#spr-l1) · [Earlier documentary account](../SPR-L1.md)
 
-The programme retains the historical qualified System Identification outcome. The original final certificate, final subject/review join and both final scientific review objects remain unavailable. The full r4 candidate is also unavailable in the current recovery; its recorded SHA-256 is `79d4948f842bad4064eae852a61d0380ec88f635f750a3a9ed8737fe4a5b17c9`. The available selected and historical property ledgers and the prepared scientific account support the derived explanation below. Their availability and selection by SPR-S do not reconstruct the missing original acceptance proof.
+The programme retains the historical qualified System Identification outcome. The original final certificate, final subject/review join and both final scientific review objects remain unavailable. The complete r4 author candidate is now recovered and hash-checked, SHA-256 `79d4948f842bad4064eae852a61d0380ec88f635f750a3a9ed8737fe4a5b17c9`; the [5 December recovery correction](SOURCES.md#spr-l1) supersedes the earlier unavailable-candidate observation. The available selected and historical property ledgers and the prepared scientific account support the derived explanation below. Their availability and selection by SPR-S do not reconstruct the missing original acceptance proof.
 
 [Current property reader](SPR-L1-CURRENT-PROPERTIES.md) · [Historical property reader](SPR-L1-HISTORICAL-PROPERTIES.md) · [Current structured records](SPR-L1-CURRENT-PROPERTIES.json).
 
-The available ledgers additionally record an [earlier canonical review history](SPR-L1-RECORDED-REVIEW-HISTORY.md) with its own identities and scoped reading limits. That history is retained as a ledger assertion, separately from the unavailable original r4 final proof and complete candidate; the referenced earlier review bodies are not freshly authenticated here.
+The available ledgers additionally record an [earlier canonical review history](SPR-L1-RECORDED-REVIEW-HISTORY.md) with its own identities and scoped reading limits. That history is retained as a ledger assertion, separately from the unavailable original r4 final proof and the now-recovered author candidate; the referenced earlier review bodies are not freshly authenticated here.
 
 ## 1. The identification question and its plural genealogy
 
