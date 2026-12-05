@@ -1,0 +1,10 @@
+{
+  "commit": "5d2f746c20191252733f625289929053386979ed",
+  "tree": "f4a8f8ac7e682dd0184147c2920cebba4a11b489",
+  "parent": "b73e435dbe4ef0cc1325c44e088ff217dc17ffe7",
+  "status": "",
+  "qualification_output": "api-publication",
+  "local_qualified_commit": "76c70905828a343107b2d6ebc57ae04ba70886eb",
+  "source_branch": "pro/r0034-spr-convergence-20261205",
+  "exact_local_tree": true
+}

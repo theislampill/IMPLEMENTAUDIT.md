@@ -1,0 +1,165 @@
+{
+  "schema": "r0034.consolidated-decision-preparation.v1",
+  "status": "PREPARED_PENDING_CANONICAL_QUALIFICATION",
+  "source": {
+    "commit": "5d2f746c20191252733f625289929053386979ed",
+    "tree": "f4a8f8ac7e682dd0184147c2920cebba4a11b489",
+    "status": "",
+    "parents": [
+      "b73e435dbe4ef0cc1325c44e088ff217dc17ffe7"
+    ],
+    "local_reviewed_commit": "76c70905828a343107b2d6ebc57ae04ba70886eb",
+    "qualification_output": "api-publication",
+    "exact_tree_equivalence": true,
+    "complete_entries": 5497,
+    "git_commit_and_tree_object_ids_recomputed": true,
+    "source_branch": "pro/r0034-spr-convergence-20261205",
+    "pr_advanced": false
+  },
+  "artifacts": [
+    {
+      "file": "IMPLEMENTAUDIT.plugin.zip",
+      "bytes": 652305,
+      "sha256": "ca9bf8d6a4069b284689c19d16711cf4fb1a6dbb658c4fec13a5f49d9163b4d4",
+      "members": 77,
+      "inventory_sha256": "81898f1de9a132df4efe00a8b1d4efb37ee4b3ad34dd3f05f6a7a1bcb21bb3d5",
+      "role": "canonical_plugin",
+      "source": {
+        "commit": "5d2f746c20191252733f625289929053386979ed",
+        "tree": "f4a8f8ac7e682dd0184147c2920cebba4a11b489",
+        "worktree_state": "clean"
+      },
+      "cap": 655360,
+      "required_reserve": 2000,
+      "margin_after_required_reserve": 1055
+    },
+    {
+      "file": "IMPLEMENTAUDIT.skill",
+      "bytes": 652709,
+      "sha256": "2d82a6e4c56a59e20b416805303f90ce9fe988e2d98156ff99931b4380882471",
+      "members": 75,
+      "inventory_sha256": "cadb0b213fe56abd3c89183612c6c951da014c9fbdc6376899269ed1e692cbc6",
+      "role": "standalone_compatibility",
+      "source": {
+        "commit": "5d2f746c20191252733f625289929053386979ed",
+        "tree": "f4a8f8ac7e682dd0184147c2920cebba4a11b489",
+        "worktree_state": "clean"
+      },
+      "cap": 655360,
+      "required_reserve": 2000,
+      "margin_after_required_reserve": 651
+    }
+  ],
+  "constructor": {
+    "member_path": "scripts/host-runtime-view.py",
+    "bytes": 6732,
+    "sha256": "13e5ab47d5ad2fbb75e0efe4a41848b2502d93b3aad0dd13ac19c922497a650e",
+    "intended_mode": "0o755",
+    "scope": "Artifact binding only; no execution or operational selection"
+  },
+  "target_receiving": {
+    "scope": "Read-only target reconciliation after workspace restart; preparation only",
+    "received_utc": "2026-12-05T22:46:06.312077+00:00",
+    "same_account_commit_and_tree_as_preserved_plan": true,
+    "clean": true,
+    "target_five_skills_files": 66,
+    "unrelated_skill_files_excluded_from_replacement": 18,
+    "private_receipt_bytes": 27927,
+    "private_receipt_sha256": "96f45060f02b0c37365a1363ac4ad761343dbf789535f4641ea24e18a36f5da0",
+    "account_write_count": 0,
+    "grant_received": false,
+    "private_material_in_public_record": false,
+    "fresh_receiving_required_immediately_before_any_approved_replacement": true,
+    "observation_is_historical_relative_to_current_artifact_binding": true
+  },
+  "prior_initialization": {
+    "controller": "r0034-pro-init-20261205a",
+    "replay_authorized": false,
+    "status": "COMPLETED_GRANT_SPENT",
+    "transferable": false
+  },
+  "operational_bindings": {
+    "account_installation_grant": null,
+    "actual_collaboration_transport_receipt": null,
+    "actual_receiving_boundary": null,
+    "child_decision_and_packet": null,
+    "child_permitted_effects": null,
+    "child_task_and_inputs": null,
+    "claim": null,
+    "constructor_operational_selection": null,
+    "continuity": null,
+    "controller": null,
+    "correlated_live_child_return": null,
+    "evidence_root": null,
+    "first_operation_argv": null,
+    "first_operation_cli": null,
+    "first_operation_request_bytes": null,
+    "first_operation_request_sha256": null,
+    "fresh_governor_decision": null,
+    "fresh_host_runtime_and_custody_receiving": null,
+    "git_common_directory": null,
+    "h0_owner_session_controller_tuple": null,
+    "h0_returned_generations": null,
+    "initial_refs_objects_files_and_effects": null,
+    "installed_selection": null,
+    "local_attribution_store": null,
+    "one_shot_completion_receipt": null,
+    "ordinary_trust_and_effect_grant": null,
+    "owner_returned_tokens": null,
+    "paired_owner_physical_identities": null,
+    "run": null,
+    "scratch_root": null,
+    "selected_source_domain": null,
+    "selected_source_path": null,
+    "selected_source_physical_receiving": null,
+    "target_root": null,
+    "writable_mounts_and_ancestors": null
+  },
+  "h0_ceiling": {
+    "enforcement_available": false,
+    "host_activation_proven": false,
+    "local_session_labels_are_authenticated_events": false
+  },
+  "a10": {
+    "authenticated_current_chatgpt_compaction_or_occurrence_trace": null,
+    "constraint": "A summary, interruption or local CODEX session label cannot supply an authenticated occurrence trace; do not invent an event or waive A10.",
+    "host_owned_event_receiver": null,
+    "native_observer_or_composition_available_on_this_pro_route": false,
+    "source": {
+      "bytes": 18007,
+      "path": "recovery/docs/integration/r0034-successor-handoff-20261205/HANDOFF.md",
+      "sha256": "da132a0f6d4688d4c89cb029992ddae6678725447f17d48d75bee6ff25e30b67"
+    },
+    "status": "OPEN_HOST_EVENT_GAP"
+  },
+  "supported_account_workflow": [
+    "one complete skill save at a time; preserve-disable four children, then replace the exact governor population",
+    "exact receiving after each save; modes/UI restrictions and conditional target-only rollback"
+  ],
+  "original_plan_archive": {
+    "commit": "1fc42e7a16ff5277c977938e472ae07b8f112896",
+    "path": "docs/integration/r0034-convergence-20261205/decision-preparation.tar.gz",
+    "sha256": "c5b34796ee26761b243e888bbb3fd2bc8b331c2b3628b21f0f7cc491000cee62",
+    "bytes": 17308
+  },
+  "authority": {
+    "source_publication_and_draft_pr_canonical_update": true,
+    "account_replacement": false,
+    "ordinary_operational_trust_and_effects": false,
+    "merge_release_acceptance_closure": false
+  },
+  "account_writes": 0,
+  "product_operations": 0,
+  "prepared_utc": "2026-12-05T23:33:24.314Z",
+  "staging": {
+    "scope": "ISOLATED_PREAPPROVAL_STAGING_ONLY",
+    "source_commit": "5d2f746c20191252733f625289929053386979ed",
+    "source_tree": "f4a8f8ac7e682dd0184147c2920cebba4a11b489",
+    "artifact_sha256": "2d82a6e4c56a59e20b416805303f90ce9fe988e2d98156ff99931b4380882471",
+    "members": 75,
+    "after_validation_exact": true,
+    "validator_sha256": "59f2571277f200adbd482329bfa35179f30f073b76d68699dfae22596ee80ca0",
+    "validator_returncode": 0,
+    "account_writes": 0
+  }
+}

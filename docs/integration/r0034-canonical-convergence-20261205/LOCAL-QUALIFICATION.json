@@ -1,0 +1,401 @@
+{
+  "scope": "14 terminal local gates on exact clean05e67; full continuity runtime/canonical/installed qualification separate",
+  "source": "05e67bb8ee1e4c080c6c0310ac5d7491c037f5da",
+  "tree": "e4eb19cf873d9e2204c40fe03112fdddb232e5af",
+  "records": [
+    {
+      "name": "build",
+      "argv": [
+        "/workspace/scratch/87798bd8c04f/diagnostics/build-venv/bin/python",
+        "-I",
+        "-B",
+        "scripts/package-contract.py",
+        "--build",
+        "/workspace/scratch/34f8ffa007da/r0034-convergence-47570367371/final-after-fixtures/artifacts"
+      ],
+      "before": {
+        "commit": "05e67bb8ee1e4c080c6c0310ac5d7491c037f5da",
+        "tree": "e4eb19cf873d9e2204c40fe03112fdddb232e5af",
+        "status": ""
+      },
+      "started_utc": "2026-12-05T22:31:45.352599+00:00",
+      "pid": 18,
+      "returncode": 0,
+      "seconds": 21.366,
+      "after": {
+        "commit": "05e67bb8ee1e4c080c6c0310ac5d7491c037f5da",
+        "tree": "e4eb19cf873d9e2204c40fe03112fdddb232e5af",
+        "status": ""
+      },
+      "source_unchanged": true,
+      "stdout": {
+        "bytes": 302,
+        "sha256": "13e4374481eab625a00c19a9365da062f1e7f904f381c1c9cd3e95adf2bb0f3b"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "agents-budget-check",
+      "argv": [
+        "bash",
+        "scripts/check-agents-bootstrap-budget.sh"
+      ],
+      "before": {
+        "commit": "05e67bb8ee1e4c080c6c0310ac5d7491c037f5da",
+        "tree": "e4eb19cf873d9e2204c40fe03112fdddb232e5af",
+        "status": ""
+      },
+      "started_utc": "2026-12-05T22:31:45.367682+00:00",
+      "pid": 18,
+      "returncode": 0,
+      "seconds": 0.064,
+      "after": {
+        "commit": "05e67bb8ee1e4c080c6c0310ac5d7491c037f5da",
+        "tree": "e4eb19cf873d9e2204c40fe03112fdddb232e5af",
+        "status": ""
+      },
+      "source_unchanged": true,
+      "stdout": {
+        "bytes": 59,
+        "sha256": "c47e8d989e268a15722e91902f9a1b4c85d1f391f6fa5b8ee3af306dc0c46a72"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "agents-budget-test",
+      "argv": [
+        "bash",
+        "tests/agents-bootstrap-budget.test.sh"
+      ],
+      "before": {
+        "commit": "05e67bb8ee1e4c080c6c0310ac5d7491c037f5da",
+        "tree": "e4eb19cf873d9e2204c40fe03112fdddb232e5af",
+        "status": ""
+      },
+      "started_utc": "2026-12-05T22:31:45.468792+00:00",
+      "pid": 48,
+      "returncode": 0,
+      "seconds": 0.217,
+      "after": {
+        "commit": "05e67bb8ee1e4c080c6c0310ac5d7491c037f5da",
+        "tree": "e4eb19cf873d9e2204c40fe03112fdddb232e5af",
+        "status": ""
+      },
+      "source_unchanged": true,
+      "stdout": {
+        "bytes": 92,
+        "sha256": "52559a72e7023b8c77aa3077690befb2d4b799ec3cbf5bc9bfc1293e77231b2a"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "skill-budget-check",
+      "argv": [
+        "bash",
+        "scripts/check-skill-bootstrap-budget.sh"
+      ],
+      "before": {
+        "commit": "05e67bb8ee1e4c080c6c0310ac5d7491c037f5da",
+        "tree": "e4eb19cf873d9e2204c40fe03112fdddb232e5af",
+        "status": ""
+      },
+      "started_utc": "2026-12-05T22:31:45.725358+00:00",
+      "pid": 101,
+      "returncode": 0,
+      "seconds": 0.165,
+      "after": {
+        "commit": "05e67bb8ee1e4c080c6c0310ac5d7491c037f5da",
+        "tree": "e4eb19cf873d9e2204c40fe03112fdddb232e5af",
+        "status": ""
+      },
+      "source_unchanged": true,
+      "stdout": {
+        "bytes": 162,
+        "sha256": "c954d79b9aac49e10f887d92208295d39c8fbdcc6afe3390cf47c87a3133503c"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "skill-budget-test",
+      "argv": [
+        "bash",
+        "tests/skill-bootstrap-budget.test.sh"
+      ],
+      "before": {
+        "commit": "05e67bb8ee1e4c080c6c0310ac5d7491c037f5da",
+        "tree": "e4eb19cf873d9e2204c40fe03112fdddb232e5af",
+        "status": ""
+      },
+      "started_utc": "2026-12-05T22:31:45.922673+00:00",
+      "pid": 132,
+      "returncode": 0,
+      "seconds": 1.328,
+      "after": {
+        "commit": "05e67bb8ee1e4c080c6c0310ac5d7491c037f5da",
+        "tree": "e4eb19cf873d9e2204c40fe03112fdddb232e5af",
+        "status": ""
+      },
+      "source_unchanged": true,
+      "stdout": {
+        "bytes": 793,
+        "sha256": "c8c811d5975a19ef6ff8bce87a41909200d36d0ddd45738674fbe0f20f85b2f6"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "dogfood-contract-check",
+      "argv": [
+        "bash",
+        "scripts/check-dogfood-bootstrap-contract.sh"
+      ],
+      "before": {
+        "commit": "05e67bb8ee1e4c080c6c0310ac5d7491c037f5da",
+        "tree": "e4eb19cf873d9e2204c40fe03112fdddb232e5af",
+        "status": ""
+      },
+      "started_utc": "2026-12-05T22:31:47.284616+00:00",
+      "pid": 251,
+      "returncode": 0,
+      "seconds": 0.067,
+      "after": {
+        "commit": "05e67bb8ee1e4c080c6c0310ac5d7491c037f5da",
+        "tree": "e4eb19cf873d9e2204c40fe03112fdddb232e5af",
+        "status": ""
+      },
+      "source_unchanged": true,
+      "stdout": {
+        "bytes": 37,
+        "sha256": "0a43a526728949dfcfca575ad03ddcde324d16bc923e7d8feb21303de46553db"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "dogfood-contract-test",
+      "argv": [
+        "bash",
+        "tests/dogfood-bootstrap-contract.test.sh"
+      ],
+      "before": {
+        "commit": "05e67bb8ee1e4c080c6c0310ac5d7491c037f5da",
+        "tree": "e4eb19cf873d9e2204c40fe03112fdddb232e5af",
+        "status": ""
+      },
+      "started_utc": "2026-12-05T22:31:47.386806+00:00",
+      "pid": 281,
+      "returncode": 0,
+      "seconds": 5.171,
+      "after": {
+        "commit": "05e67bb8ee1e4c080c6c0310ac5d7491c037f5da",
+        "tree": "e4eb19cf873d9e2204c40fe03112fdddb232e5af",
+        "status": ""
+      },
+      "source_unchanged": true,
+      "stdout": {
+        "bytes": 309,
+        "sha256": "87c4035ce791f16116209a9ef43fbac6e2d7f1d8a50744fc0bc9d0f8e0817f5a"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "validation-registry",
+      "argv": [
+        "bash",
+        "scripts/check-validation-registry.sh"
+      ],
+      "before": {
+        "commit": "05e67bb8ee1e4c080c6c0310ac5d7491c037f5da",
+        "tree": "e4eb19cf873d9e2204c40fe03112fdddb232e5af",
+        "status": ""
+      },
+      "started_utc": "2026-12-05T22:31:52.600260+00:00",
+      "pid": 739,
+      "returncode": 0,
+      "seconds": 0.114,
+      "after": {
+        "commit": "05e67bb8ee1e4c080c6c0310ac5d7491c037f5da",
+        "tree": "e4eb19cf873d9e2204c40fe03112fdddb232e5af",
+        "status": ""
+      },
+      "source_unchanged": true,
+      "stdout": {
+        "bytes": 65,
+        "sha256": "24b5f738dfcc8594600e8154b70fb855e15729848f497dc311413a02af59c88e"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "semantic-preservation",
+      "argv": [
+        "bash",
+        "fixtures/semantic-preservation/test-cases.sh"
+      ],
+      "before": {
+        "commit": "05e67bb8ee1e4c080c6c0310ac5d7491c037f5da",
+        "tree": "e4eb19cf873d9e2204c40fe03112fdddb232e5af",
+        "status": ""
+      },
+      "started_utc": "2026-12-05T22:31:52.744953+00:00",
+      "pid": 769,
+      "returncode": 0,
+      "seconds": 0.265,
+      "after": {
+        "commit": "05e67bb8ee1e4c080c6c0310ac5d7491c037f5da",
+        "tree": "e4eb19cf873d9e2204c40fe03112fdddb232e5af",
+        "status": ""
+      },
+      "source_unchanged": true,
+      "stdout": {
+        "bytes": 2315,
+        "sha256": "3a61cb822719e89e3a3c85b689eb312f3e8a0d1ff3fd52eae8259d5473e9ff07"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "helper-reachability",
+      "argv": [
+        "bash",
+        "scripts/check-helper-reachability.sh"
+      ],
+      "before": {
+        "commit": "05e67bb8ee1e4c080c6c0310ac5d7491c037f5da",
+        "tree": "e4eb19cf873d9e2204c40fe03112fdddb232e5af",
+        "status": ""
+      },
+      "started_utc": "2026-12-05T22:31:53.043302+00:00",
+      "pid": 816,
+      "returncode": 0,
+      "seconds": 8.687,
+      "after": {
+        "commit": "05e67bb8ee1e4c080c6c0310ac5d7491c037f5da",
+        "tree": "e4eb19cf873d9e2204c40fe03112fdddb232e5af",
+        "status": ""
+      },
+      "source_unchanged": true,
+      "stdout": {
+        "bytes": 427,
+        "sha256": "a435b976482c89acd690f5567b6424be753574ba3d0571984d8878105b23b093"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "package-wrapper",
+      "argv": [
+        "bash",
+        "tests/package-contract.test.sh"
+      ],
+      "before": {
+        "commit": "05e67bb8ee1e4c080c6c0310ac5d7491c037f5da",
+        "tree": "e4eb19cf873d9e2204c40fe03112fdddb232e5af",
+        "status": ""
+      },
+      "started_utc": "2026-12-05T22:31:45.350281+00:00",
+      "pid": 18,
+      "returncode": 0,
+      "seconds": 112.958,
+      "after": {
+        "commit": "05e67bb8ee1e4c080c6c0310ac5d7491c037f5da",
+        "tree": "e4eb19cf873d9e2204c40fe03112fdddb232e5af",
+        "status": ""
+      },
+      "source_unchanged": true,
+      "stdout": {
+        "bytes": 32148,
+        "sha256": "d214fc23b56c4a3cb9989ceaa3ee8d7147590e43c27283bfe1826da1bc5f344a"
+      },
+      "stderr": {
+        "bytes": 10156,
+        "sha256": "79f60fe85f06f3cfb1aa5577c4c60eea678bd7587cf8a85b05b34ecb4eecf788"
+      }
+    },
+    {
+      "command": [
+        "python",
+        "-I",
+        "-B",
+        "tests/c5-current-source-receiving.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 14.47,
+      "raw_log": "corrected-final-c5-source-bank.log",
+      "log_sha256": "82a466eca55bc46c55899ea26a09b0d4dbf2ae953d5ae5a7e0c882c5b477e036",
+      "source_commit": "05e67bb8ee1e4c080c6c0310ac5d7491c037f5da",
+      "source_tree": "e4eb19cf873d9e2204c40fe03112fdddb232e5af",
+      "tmpdir": "/home/agent/r0034-recovered/test-tmp-after-reconnect/c5",
+      "scope": "Final source-only bank after fixture correction; two external-baseline-argument controls remain explicitly optional and unexecuted"
+    },
+    {
+      "command": [
+        "python",
+        "-I",
+        "-B",
+        "tests/composite-source-cases.py",
+        "CompositeSourceCases.test_hosted_current_reader_loads_actual_source_without_dispatch",
+        "-v"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 2.637,
+      "raw_log": "corrected-final-current-composite-reader.log",
+      "log_sha256": "5e0fcd0531b03df4521f48e6bbd1e380f39dd43eb52d236c2b413d3384584a50",
+      "source_commit": "05e67bb8ee1e4c080c6c0310ac5d7491c037f5da",
+      "source_tree": "e4eb19cf873d9e2204c40fe03112fdddb232e5af",
+      "tmpdir": "/home/agent/r0034-recovered/test-tmp-after-reconnect/c5",
+      "scope": "Current and retained source-reader receiving only; subprocess dispatch is fenced in the target case"
+    },
+    {
+      "command": [
+        "python",
+        "-I",
+        "-B",
+        "tests/native-join-completion-cases.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 2.445,
+      "raw_log": "corrected-final-native-join-offline.log",
+      "log_sha256": "f4641e3f8be8cd66cfa8343d1a451d19df0a54612fd2081605afc0e7cfa6a380",
+      "source_commit": "05e67bb8ee1e4c080c6c0310ac5d7491c037f5da",
+      "source_tree": "e4eb19cf873d9e2204c40fe03112fdddb232e5af",
+      "tmpdir": "/home/agent/r0034-recovered/test-tmp-after-reconnect/c5",
+      "scope": "Exact compiler source gate and constructed offline JOIN graphs with disposable test children; no native host, account or product operation"
+    }
+  ],
+  "c5_source_bank": {
+    "pass": 29,
+    "skip": 2,
+    "errors": 0
+  },
+  "full_local_continuity_runtime": "Prior actual exit1 unsupported physical Python; not qualified here",
+  "original_canonical": "47570367371 FAILURE retained",
+  "interrupted_attempts": "Three UNKNOWN partial-log C5 attempts retained; auxiliary immutable-blob call return unknown, actual expected object received"
+}

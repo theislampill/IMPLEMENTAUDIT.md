@@ -1,0 +1,15 @@
+Continue R-0034 under the owner's continued-convergence directive, issue #281 and draft PR #335.
+
+Use published source 5d2f746c20191252733f625289929053386979ed, exact tree f4a8f8ac7e682dd0184147c2920cebba4a11b489, parent b73e435dbe4ef0cc1325c44e088ff217dc17ffe7. This preserves the actual SPR merge e8019e861e547e620f4ec81785692e51e8836d80 through b73. Read REPORT.md, RECOVERY.md, the independent repair/source/publication reviews and PR #335's subsequent publication comment for the actual new canonical campaign. Receive its complete terminal result, actual checkout and raw guards before qualification or another campaign.
+
+Canonical 47580247145 is FAILURE and fully preserved. It actually passed the corrected continuity test before the later heldout failure. The one-test correction restores three exact ordinary source dependencies to the old R001E fixture and strengthens its positive, negative, timeout and cleanup oracles. The complete focused gate passed in 213.975 seconds at b73 plus the exact frozen 65ea06d7 test bytes. Clean local 76c70905 passed its build, eight preflights and helper receiving. Published 5d2f746c has its own clean build, 152-member receiving and 75-file isolated staging. Keep old, intermediate and current evidence at their exact subjects.
+
+Actual public artifacts are 652,305 / 652,709 bytes, with margins of 1,055 / 651 bytes beyond the unchanged 2,000-byte reserve under the 655,360-byte cap. All 150 noninventory members and all production/package sources are unchanged from b73. Preserve readability, substantive instructions, historical pins, native owners and the settled architecture.
+
+C5 source byte/entry and NSS refusals were already present in successful SPR run 47559874588. Native admission remains UNQUALIFIED, with the actual startup mismatch preserved. These ordinary fixture repairs authorize no source-bound inflation, host repinning or trust waiver. Authentic host-event evidence remains open; constructed continuity PASS does not supply it.
+
+After canonical qualification, complete fresh actual target/rollback receiving and the concrete account-replacement decision. Ordinary operational trust/effects require a separate exact request with actual selected source, paired physical owners, host/runtime facts, roots and first CLI/argv/request. All 35 fields remain null. Do not invent owner tokens or actual host events. Actual governed child delivery, correlated return, a fresh governor decision, existing atomic one-shot completion and remaining A1–A12 must be received at their real boundaries.
+
+Never repeat r0034-pro-init-20261205a or enlarge its spent grant. Publication/CI authority does not authorize account installation, ordinary/native operation, merge, release, acceptance or closure. Historical dispositions remain 42 PASS / 2 FAIL / 7 INCOMPLETE of 51, and 4 finite PASS / 8 INCOMPLETE across A1–A12, at their exact subjects. Codex inference calls: 0. R-0034 remains INCOMPLETE.
+
+Continue until only an external dependency or a genuinely necessary, fully prepared owner decision remains.

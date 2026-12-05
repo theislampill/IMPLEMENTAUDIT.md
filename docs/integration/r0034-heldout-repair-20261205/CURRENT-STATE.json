@@ -1,0 +1,17 @@
+{
+  "frozen_utc": "2026-12-05T23:33:24.314Z",
+  "source_commit": "5d2f746c20191252733f625289929053386979ed",
+  "source_tree": "f4a8f8ac7e682dd0184147c2920cebba4a11b489",
+  "local_commit": "76c70905828a343107b2d6ebc57ae04ba70886eb",
+  "prior_PR_head": "b73e435dbe4ef0cc1325c44e088ff217dc17ffe7",
+  "PR335_state": "open/draft; not advanced to this source at checkpoint freeze",
+  "failed_canonical": "47580247145 FAILURE fully received",
+  "replacement_canonical_run": null,
+  "replacement_status": "Receive subsequent PR publication comment; campaign not launched at this freeze",
+  "source_and_artifacts": "Independent scoped PASS",
+  "r0034": "INCOMPLETE",
+  "account_writes": 0,
+  "ordinary_product_operations": 0,
+  "initialization_replayed": false,
+  "codex_inference_calls": 0
+}

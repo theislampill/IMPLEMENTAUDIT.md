@@ -1,0 +1,392 @@
+{
+  "schema": "r0034-heldout-consolidated-local-qualification-v1",
+  "clean_local_source": {
+    "commit": "76c70905828a343107b2d6ebc57ae04ba70886eb",
+    "tree": "f4a8f8ac7e682dd0184147c2920cebba4a11b489",
+    "parent": "b73e435dbe4ef0cc1325c44e088ff217dc17ffe7",
+    "status": "",
+    "qualification_output": "final-local",
+    "changed_path": "tests/R000B-R001E-review-heldouts.test.sh",
+    "source_bytes": 22488,
+    "source_sha256": "65ea06d7a52e2c7d15c952d58339bb5afc8badcbb3136c8f3fa3681d55b25519",
+    "source_mode": "100644",
+    "focused_gate_receiving": "Exact frozen source bytes on parentb73 plus this one-file change; full focused gate exit0; no commit identity transfer asserted"
+  },
+  "clean_build": {
+    "records": [
+      {
+        "name": "build",
+        "argv": [
+          "/workspace/scratch/87798bd8c04f/diagnostics/build-venv/bin/python",
+          "-I",
+          "-B",
+          "scripts/package-contract.py",
+          "--build",
+          "/workspace/scratch/34f8ffa007da/r0034-convergence-47580247145/final-local/artifacts"
+        ],
+        "before": {
+          "commit": "76c70905828a343107b2d6ebc57ae04ba70886eb",
+          "tree": "f4a8f8ac7e682dd0184147c2920cebba4a11b489",
+          "status": ""
+        },
+        "started_utc": "2026-12-05T23:23:13.304899+00:00",
+        "pid": 23,
+        "returncode": 0,
+        "seconds": 19.905,
+        "after": {
+          "commit": "76c70905828a343107b2d6ebc57ae04ba70886eb",
+          "tree": "f4a8f8ac7e682dd0184147c2920cebba4a11b489",
+          "status": ""
+        },
+        "source_unchanged": true,
+        "stdout": {
+          "bytes": 284,
+          "sha256": "f27b271403ff00dfe375d3e2e5d883bd9c5cdece4b463d7e3bc152581f7ec767"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    ],
+    "complete": true,
+    "passed": true
+  },
+  "clean_preflights_and_helper": {
+    "records": [
+      {
+        "name": "agents-budget-check",
+        "argv": [
+          "bash",
+          "scripts/check-agents-bootstrap-budget.sh"
+        ],
+        "before": {
+          "commit": "76c70905828a343107b2d6ebc57ae04ba70886eb",
+          "tree": "f4a8f8ac7e682dd0184147c2920cebba4a11b489",
+          "status": ""
+        },
+        "started_utc": "2026-12-05T23:23:33.273323+00:00",
+        "pid": 100,
+        "returncode": 0,
+        "seconds": 0.032,
+        "after": {
+          "commit": "76c70905828a343107b2d6ebc57ae04ba70886eb",
+          "tree": "f4a8f8ac7e682dd0184147c2920cebba4a11b489",
+          "status": ""
+        },
+        "source_unchanged": true,
+        "stdout": {
+          "bytes": 59,
+          "sha256": "c47e8d989e268a15722e91902f9a1b4c85d1f391f6fa5b8ee3af306dc0c46a72"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "agents-budget-test",
+        "argv": [
+          "bash",
+          "tests/agents-bootstrap-budget.test.sh"
+        ],
+        "before": {
+          "commit": "76c70905828a343107b2d6ebc57ae04ba70886eb",
+          "tree": "f4a8f8ac7e682dd0184147c2920cebba4a11b489",
+          "status": ""
+        },
+        "started_utc": "2026-12-05T23:23:33.333204+00:00",
+        "pid": 130,
+        "returncode": 0,
+        "seconds": 0.164,
+        "after": {
+          "commit": "76c70905828a343107b2d6ebc57ae04ba70886eb",
+          "tree": "f4a8f8ac7e682dd0184147c2920cebba4a11b489",
+          "status": ""
+        },
+        "source_unchanged": true,
+        "stdout": {
+          "bytes": 92,
+          "sha256": "52559a72e7023b8c77aa3077690befb2d4b799ec3cbf5bc9bfc1293e77231b2a"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "skill-budget-check",
+        "argv": [
+          "bash",
+          "scripts/check-skill-bootstrap-budget.sh"
+        ],
+        "before": {
+          "commit": "76c70905828a343107b2d6ebc57ae04ba70886eb",
+          "tree": "f4a8f8ac7e682dd0184147c2920cebba4a11b489",
+          "status": ""
+        },
+        "started_utc": "2026-12-05T23:23:33.525845+00:00",
+        "pid": 183,
+        "returncode": 0,
+        "seconds": 0.115,
+        "after": {
+          "commit": "76c70905828a343107b2d6ebc57ae04ba70886eb",
+          "tree": "f4a8f8ac7e682dd0184147c2920cebba4a11b489",
+          "status": ""
+        },
+        "source_unchanged": true,
+        "stdout": {
+          "bytes": 162,
+          "sha256": "c954d79b9aac49e10f887d92208295d39c8fbdcc6afe3390cf47c87a3133503c"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "skill-budget-test",
+        "argv": [
+          "bash",
+          "tests/skill-bootstrap-budget.test.sh"
+        ],
+        "before": {
+          "commit": "76c70905828a343107b2d6ebc57ae04ba70886eb",
+          "tree": "f4a8f8ac7e682dd0184147c2920cebba4a11b489",
+          "status": ""
+        },
+        "started_utc": "2026-12-05T23:23:33.669923+00:00",
+        "pid": 214,
+        "returncode": 0,
+        "seconds": 1.169,
+        "after": {
+          "commit": "76c70905828a343107b2d6ebc57ae04ba70886eb",
+          "tree": "f4a8f8ac7e682dd0184147c2920cebba4a11b489",
+          "status": ""
+        },
+        "source_unchanged": true,
+        "stdout": {
+          "bytes": 793,
+          "sha256": "c8c811d5975a19ef6ff8bce87a41909200d36d0ddd45738674fbe0f20f85b2f6"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "dogfood-contract-check",
+        "argv": [
+          "bash",
+          "scripts/check-dogfood-bootstrap-contract.sh"
+        ],
+        "before": {
+          "commit": "76c70905828a343107b2d6ebc57ae04ba70886eb",
+          "tree": "f4a8f8ac7e682dd0184147c2920cebba4a11b489",
+          "status": ""
+        },
+        "started_utc": "2026-12-05T23:23:34.868194+00:00",
+        "pid": 333,
+        "returncode": 0,
+        "seconds": 0.064,
+        "after": {
+          "commit": "76c70905828a343107b2d6ebc57ae04ba70886eb",
+          "tree": "f4a8f8ac7e682dd0184147c2920cebba4a11b489",
+          "status": ""
+        },
+        "source_unchanged": true,
+        "stdout": {
+          "bytes": 37,
+          "sha256": "0a43a526728949dfcfca575ad03ddcde324d16bc923e7d8feb21303de46553db"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "dogfood-contract-test",
+        "argv": [
+          "bash",
+          "tests/dogfood-bootstrap-contract.test.sh"
+        ],
+        "before": {
+          "commit": "76c70905828a343107b2d6ebc57ae04ba70886eb",
+          "tree": "f4a8f8ac7e682dd0184147c2920cebba4a11b489",
+          "status": ""
+        },
+        "started_utc": "2026-12-05T23:23:34.959589+00:00",
+        "pid": 363,
+        "returncode": 0,
+        "seconds": 5.099,
+        "after": {
+          "commit": "76c70905828a343107b2d6ebc57ae04ba70886eb",
+          "tree": "f4a8f8ac7e682dd0184147c2920cebba4a11b489",
+          "status": ""
+        },
+        "source_unchanged": true,
+        "stdout": {
+          "bytes": 309,
+          "sha256": "87c4035ce791f16116209a9ef43fbac6e2d7f1d8a50744fc0bc9d0f8e0817f5a"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "validation-registry",
+        "argv": [
+          "bash",
+          "scripts/check-validation-registry.sh"
+        ],
+        "before": {
+          "commit": "76c70905828a343107b2d6ebc57ae04ba70886eb",
+          "tree": "f4a8f8ac7e682dd0184147c2920cebba4a11b489",
+          "status": ""
+        },
+        "started_utc": "2026-12-05T23:23:40.090016+00:00",
+        "pid": 821,
+        "returncode": 0,
+        "seconds": 0.115,
+        "after": {
+          "commit": "76c70905828a343107b2d6ebc57ae04ba70886eb",
+          "tree": "f4a8f8ac7e682dd0184147c2920cebba4a11b489",
+          "status": ""
+        },
+        "source_unchanged": true,
+        "stdout": {
+          "bytes": 65,
+          "sha256": "24b5f738dfcc8594600e8154b70fb855e15729848f497dc311413a02af59c88e"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "semantic-preservation",
+        "argv": [
+          "bash",
+          "fixtures/semantic-preservation/test-cases.sh"
+        ],
+        "before": {
+          "commit": "76c70905828a343107b2d6ebc57ae04ba70886eb",
+          "tree": "f4a8f8ac7e682dd0184147c2920cebba4a11b489",
+          "status": ""
+        },
+        "started_utc": "2026-12-05T23:23:40.232360+00:00",
+        "pid": 851,
+        "returncode": 0,
+        "seconds": 0.215,
+        "after": {
+          "commit": "76c70905828a343107b2d6ebc57ae04ba70886eb",
+          "tree": "f4a8f8ac7e682dd0184147c2920cebba4a11b489",
+          "status": ""
+        },
+        "source_unchanged": true,
+        "stdout": {
+          "bytes": 2315,
+          "sha256": "3a61cb822719e89e3a3c85b689eb312f3e8a0d1ff3fd52eae8259d5473e9ff07"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "helper-reachability",
+        "argv": [
+          "bash",
+          "scripts/check-helper-reachability.sh"
+        ],
+        "before": {
+          "commit": "76c70905828a343107b2d6ebc57ae04ba70886eb",
+          "tree": "f4a8f8ac7e682dd0184147c2920cebba4a11b489",
+          "status": ""
+        },
+        "started_utc": "2026-12-05T23:23:40.476441+00:00",
+        "pid": 898,
+        "returncode": 0,
+        "seconds": 8.192,
+        "after": {
+          "commit": "76c70905828a343107b2d6ebc57ae04ba70886eb",
+          "tree": "f4a8f8ac7e682dd0184147c2920cebba4a11b489",
+          "status": ""
+        },
+        "source_unchanged": true,
+        "stdout": {
+          "bytes": 427,
+          "sha256": "7f65ccf9ff771b24674cec0f863250cb988525e6bb54d8e727bf7ebc39d380a8"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    ],
+    "complete": true,
+    "passed": true
+  },
+  "frozen_precommit_focused_gate": {
+    "argv": [
+      "bash",
+      "tests/R000B-R001E-review-heldouts.test.sh"
+    ],
+    "cwd": "/home/agent/r0034-recovered/canonical-heldouts",
+    "started_at_utc": "2026-12-05T23:18:36.059242+00:00",
+    "elapsed_seconds": 213.9753805520013,
+    "exit_code": 0,
+    "timed_out": false,
+    "source_bytes": 22488,
+    "source_sha256": "65ea06d7a52e2c7d15c952d58339bb5afc8badcbb3136c8f3fa3681d55b25519",
+    "source_unchanged_during_gate": true,
+    "repository_base_commit": "b73e435dbe4ef0cc1325c44e088ff217dc17ffe7",
+    "python": "/workspace/scratch/87798bd8c04f/diagnostics/build-venv/bin/python\n3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "stdout_sha256": "bc72362f8ca844749558a9527bf86d158dc1f71a68994bad834dfeaa89ce2015",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "scope": "Complete focused heldout test on constructed fixtures and unchanged production owners; not canonical or installed qualification"
+  },
+  "published_build": {
+    "records": [
+      {
+        "name": "build",
+        "argv": [
+          "/workspace/scratch/87798bd8c04f/diagnostics/build-venv/bin/python",
+          "-I",
+          "-B",
+          "scripts/package-contract.py",
+          "--build",
+          "/workspace/scratch/34f8ffa007da/r0034-convergence-47580247145/api-publication/artifacts"
+        ],
+        "before": {
+          "commit": "5d2f746c20191252733f625289929053386979ed",
+          "tree": "f4a8f8ac7e682dd0184147c2920cebba4a11b489",
+          "status": ""
+        },
+        "started_utc": "2026-12-05T23:28:07.799134+00:00",
+        "pid": 78,
+        "returncode": 0,
+        "seconds": 20.041,
+        "after": {
+          "commit": "5d2f746c20191252733f625289929053386979ed",
+          "tree": "f4a8f8ac7e682dd0184147c2920cebba4a11b489",
+          "status": ""
+        },
+        "source_unchanged": true,
+        "stdout": {
+          "bytes": 292,
+          "sha256": "848e3ff82385943e6207534184905980b61a1ac75690df37f15ef67fd339b7c3"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    ],
+    "complete": true,
+    "passed": true
+  },
+  "behavior_replayed_for_commit_metadata": false,
+  "canonical_installed_native_acceptance": false
+}

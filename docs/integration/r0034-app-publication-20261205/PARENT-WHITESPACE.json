@@ -1,0 +1,17 @@
+{
+  "scope": "actual published commit parent-relative whitespace only",
+  "source_commit": "2ff3c94fe495a7ed2d399973f249eb06541c74be",
+  "source_tree": "01ac1ebb3c96f9cf4be177eda5db40c6368eab9d",
+  "parent_commit": "b627ef29dceb92b506a9f2c2628d8b1b195e9238",
+  "argv": [
+    "git",
+    "diff",
+    "--check",
+    "HEAD^",
+    "HEAD"
+  ],
+  "returncode": 0,
+  "stdout": "",
+  "stderr": "",
+  "source_clean_after": true
+}

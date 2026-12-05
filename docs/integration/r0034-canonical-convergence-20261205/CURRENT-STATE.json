@@ -1,0 +1,20 @@
+{
+  "status": "SOURCE_AND_LOCAL_QUALIFICATION_PUBLISHED_PR_ADVANCEMENT_NEXT",
+  "source": "b73e435dbe4ef0cc1325c44e088ff217dc17ffe7",
+  "tree": "e4eb19cf873d9e2204c40fe03112fdddb232e5af",
+  "reviewed_local_source": "05e67bb8ee1e4c080c6c0310ac5d7491c037f5da",
+  "spr_integrated_main": "e8019e861e547e620f4ec81785692e51e8836d80",
+  "pr": 335,
+  "pr_head_at_checkpoint_preparation": "2ff3c94fe495a7ed2d399973f249eb06541c74be",
+  "pr_draft": true,
+  "new_canonical_run": null,
+  "new_run_binding_location": "Subsequent PR335 publication comment",
+  "local_test_sessions_pending": 0,
+  "engineering_and_review_lanes_joined": true,
+  "initialization_trial_repeated": false,
+  "account_writes": 0,
+  "product_operations": 0,
+  "codex_inference_calls": 0,
+  "r0034_complete": false,
+  "prepared_utc": "2026-12-05T22:51:48.244872+00:00"
+}

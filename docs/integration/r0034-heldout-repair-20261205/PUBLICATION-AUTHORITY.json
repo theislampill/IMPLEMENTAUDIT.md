@@ -1,0 +1,29 @@
+{
+  "schema": "r0034-continuation-publication-authority-v1",
+  "basis": "The owner's continued-convergence directive authorizes source correction, consolidation, publication to the existing draft PR and replacement canonical qualification; prior explicit approval selects the identical-tree connected-app publication route.",
+  "exact_prepared_source": "5d2f746c20191252733f625289929053386979ed",
+  "exact_tree": "f4a8f8ac7e682dd0184147c2920cebba4a11b489",
+  "local_reviewed_commit": "76c70905828a343107b2d6ebc57ae04ba70886eb",
+  "prior_pr_head": "b73e435dbe4ef0cc1325c44e088ff217dc17ffe7",
+  "requested_actions": [
+    "Preserve the exact one-test repair and complete verification evidence in the existing repository",
+    "Advance existing open draft PR335 by compare-and-swap from the received prior head only after complete receiving",
+    "Receive the automatic replacement canonical campaign and complete terminal result when available"
+  ],
+  "prior_canonical": "47580247145 FAILURE fully received and preserved; not retried blindly",
+  "no_additional_grants": {
+    "account_replacement": false,
+    "ordinary_operational_trust": false,
+    "native_operations": false,
+    "merge": false,
+    "release": false,
+    "acceptance": false,
+    "closure": false
+  },
+  "initialization": {
+    "controller": "r0034-pro-init-20261205a",
+    "status": "COMPLETED_GRANT_SPENT",
+    "replay_authorized": false
+  },
+  "scope_note": "This record explains the existing task authority. It is not a new owner approval or an installed-route acceptance."
+}

@@ -1,0 +1,246 @@
+{
+  "a10": {
+    "authenticated_current_chatgpt_compaction_or_occurrence_trace": null,
+    "constraint": "A summary, interruption or local CODEX session label cannot supply an authenticated occurrence trace; do not invent an event or waive A10.",
+    "host_owned_event_receiver": null,
+    "native_observer_or_composition_available_on_this_pro_route": false,
+    "source": {
+      "bytes": 18007,
+      "path": "recovery/docs/integration/r0034-successor-handoff-20261205/HANDOFF.md",
+      "sha256": "da132a0f6d4688d4c89cb029992ddae6678725447f17d48d75bee6ff25e30b67"
+    },
+    "status": "OPEN_HOST_EVENT_GAP"
+  },
+  "actions_in_this_addendum": {
+    "account_writes": 0,
+    "constructor_or_product_operations": 0,
+    "decision_document_writes_only": true,
+    "private_account_material_copied": false,
+    "publication_or_pr_writes": 0,
+    "source_edits": 0,
+    "tests": 0
+  },
+  "artifacts": [
+    {
+      "bytes": 652491,
+      "inventory_sha256": "6c013ff02ee09279d95b55d4eaeff00ff463d81a0db1bd8390d6e063e040d9a7",
+      "margin_after_required_reserve_bytes": 869,
+      "member_count": 77,
+      "name": "IMPLEMENTAUDIT.plugin.zip",
+      "path": "recovery-after-outage/api-publication/artifacts/IMPLEMENTAUDIT.plugin.zip",
+      "role": "canonical_plugin",
+      "sha256": "009e9622b50d22197d71e1a9a470eab5d610ee51deb5b0a749fe0eee621e4718",
+      "source": {
+        "commit": "2ff3c94fe495a7ed2d399973f249eb06541c74be",
+        "tree": "01ac1ebb3c96f9cf4be177eda5db40c6368eab9d",
+        "worktree_state": "clean"
+      }
+    },
+    {
+      "bytes": 652874,
+      "inventory_sha256": "08a1be14c4d74fda11215e95e34518092d13d8e4f12fbe36c800b9d022833c21",
+      "margin_after_required_reserve_bytes": 486,
+      "member_count": 75,
+      "name": "IMPLEMENTAUDIT.skill",
+      "path": "recovery-after-outage/api-publication/artifacts/IMPLEMENTAUDIT.skill",
+      "role": "standalone_compatibility",
+      "sha256": "5cec2977910e992ecec64e77fb2848607668a78c08b7b4957b503bc9c89fa357",
+      "source": {
+        "commit": "2ff3c94fe495a7ed2d399973f249eb06541c74be",
+        "tree": "01ac1ebb3c96f9cf4be177eda5db40c6368eab9d",
+        "worktree_state": "clean"
+      }
+    }
+  ],
+  "budget": {
+    "cap_bytes": 655360,
+    "maximum_artifact_bytes": 653360,
+    "required_reserve_bytes": 2000
+  },
+  "build": {
+    "clean": true,
+    "receipt": {
+      "bytes": 916,
+      "path": "recovery-after-outage/api-publication/BUILD.json",
+      "sha256": "33d644099b2b1c3a81ac2c1c0a71dbca074101a8eb04014efb1ac45cf5732f6c"
+    },
+    "returncode": 0,
+    "seconds": 18.871,
+    "source_unchanged": true,
+    "status": "PASS"
+  },
+  "canonical_ci": {
+    "authorized": true,
+    "exact_head": null,
+    "expected_trigger": "Approved draft PR update",
+    "result_receipt": null,
+    "run_identity": null,
+    "status": "AUTHORIZED_PENDING_ACTUAL_RESULT"
+  },
+  "constructor": {
+    "binding_scope": "Current standalone member bytes only; no constructor execution or operational selection.",
+    "bytes": 6732,
+    "intended_mode": "0o755",
+    "member_path": "scripts/host-runtime-view.py",
+    "sha256": "13e5ab47d5ad2fbb75e0efe4a41848b2502d93b3aad0dd13ac19c922497a650e"
+  },
+  "draft_pr": {
+    "new_head_readback": null,
+    "number": 335,
+    "readback_receipt": null,
+    "update_authorized": true
+  },
+  "h0_ceiling": {
+    "enforcement_available": false,
+    "host_activation_proven": false,
+    "local_session_labels_are_authenticated_events": false
+  },
+  "isolated_staging": {
+    "account_writes": 0,
+    "after_validation_exact": true,
+    "exact_paths_bytes_and_modes": true,
+    "installed_selection_evidence": false,
+    "member_count": 75,
+    "receipt": {
+      "bytes": 15015,
+      "path": "recovery-after-outage/api-publication/STAGING-VALIDATION.json",
+      "sha256": "1af9d2334ab7b8ed7b7c66b65156e5d3c5adfd435a353b00aee2d06e708825e8"
+    },
+    "status": "PASS_PREPARATION_ONLY",
+    "validator_returncode": 0,
+    "validator_source_sha256": "59f2571277f200adbd482329bfa35179f30f073b76d68699dfae22596ee80ca0"
+  },
+  "operational_bindings": {
+    "account_installation_grant": null,
+    "actual_collaboration_transport_receipt": null,
+    "actual_receiving_boundary": null,
+    "child_decision_and_packet": null,
+    "child_permitted_effects": null,
+    "child_task_and_inputs": null,
+    "claim": null,
+    "constructor_operational_selection": null,
+    "continuity": null,
+    "controller": null,
+    "correlated_live_child_return": null,
+    "evidence_root": null,
+    "first_operation_argv": null,
+    "first_operation_cli": null,
+    "first_operation_request_bytes": null,
+    "first_operation_request_sha256": null,
+    "fresh_governor_decision": null,
+    "fresh_host_runtime_and_custody_receiving": null,
+    "git_common_directory": null,
+    "h0_owner_session_controller_tuple": null,
+    "h0_returned_generations": null,
+    "initial_refs_objects_files_and_effects": null,
+    "installed_selection": null,
+    "local_attribution_store": null,
+    "one_shot_completion_receipt": null,
+    "ordinary_trust_and_effect_grant": null,
+    "owner_returned_tokens": null,
+    "paired_owner_physical_identities": null,
+    "run": null,
+    "scratch_root": null,
+    "selected_source_domain": null,
+    "selected_source_path": null,
+    "selected_source_physical_receiving": null,
+    "target_root": null,
+    "writable_mounts_and_ancestors": null
+  },
+  "original_plan_archive": {
+    "bytes": 17308,
+    "published_relative_path": "../r0034-convergence-20261205/decision-preparation.tar.gz",
+    "sha256": "c5b34796ee26761b243e888bbb3fd2bc8b331c2b3628b21f0f7cc491000cee62",
+    "unchanged": true
+  },
+  "original_plan_links": {
+    "account": {
+      "archive_member": "decision-preparation/account-installation-preparation/INSTALLATION-DECISION-TEMPLATE.md",
+      "bytes": 12910,
+      "path": "recovery-after-outage/decision-preparation/account-installation-preparation/INSTALLATION-DECISION-TEMPLATE.md",
+      "path_scope": "Local workspace evidence record; published access uses published_archive_path and archive_member.",
+      "published_archive_path": "../r0034-convergence-20261205/decision-preparation.tar.gz",
+      "sha256": "f82d74df2f02db2290c1e4fd49535405042539fa45e32dcfe3d04ec8d13f505a"
+    },
+    "historical_packet_manifest": {
+      "archive_member": "decision-preparation/MANIFEST.json",
+      "bytes": 2064,
+      "path": "recovery-after-outage/decision-preparation/MANIFEST.json",
+      "path_scope": "Local workspace evidence record; published access uses published_archive_path and archive_member.",
+      "published_archive_path": "../r0034-convergence-20261205/decision-preparation.tar.gz",
+      "sha256": "a9d2db6aee19d50b70b4d24841a4ce1f24c2ff85a5e47945efad18b5dda9b2d2"
+    },
+    "ordinary": {
+      "archive_member": "decision-preparation/ordinary-operation-preparation/DECISION-DRAFT.md",
+      "bytes": 10667,
+      "path": "recovery-after-outage/decision-preparation/ordinary-operation-preparation/DECISION-DRAFT.md",
+      "path_scope": "Local workspace evidence record; published access uses published_archive_path and archive_member.",
+      "published_archive_path": "../r0034-convergence-20261205/decision-preparation.tar.gz",
+      "sha256": "e163914935b4ddf9c230f73da45381705cab77a31130590615664ff5a42f95df"
+    }
+  },
+  "prepared_utc": "2026-12-05T21:08:23.933637+00:00",
+  "preserved_constraints": [
+    "one complete skill save at a time; preserve-disable four children, then replace the exact governor population",
+    "exact receiving after each save; modes/UI restrictions and conditional target-only rollback",
+    "separate account and ordinary grants; no automatic replay or initialization-grant reuse",
+    "actual child collaboration, currentness, fresh governor decision, existing one-shot completion and source/view closing"
+  ],
+  "prior_initialization": {
+    "controller": "r0034-pro-init-20261205a",
+    "replay_authorized": false,
+    "status": "COMPLETED_GRANT_SPENT",
+    "transferable": false
+  },
+  "prior_local_review": {
+    "disposition": "SCOPED_PASS",
+    "qualification_scope": "Completed local build/preflight/package/helper and independent source/archive/guide receiving at the reviewed 1de subject; current archives bind the new publication identity.",
+    "receipt": {
+      "bytes": 12818,
+      "path": "helper-review/recovered-candidate-1de9/REVIEW.md",
+      "sha256": "de6658171ba97afa4bb5359096fab9b277a27f844404ddf1cc5d7242aca3e092"
+    },
+    "subject": "1de9ced29e9e61ab150ad0000392a53baa10ef02",
+    "tree": "01ac1ebb3c96f9cf4be177eda5db40c6368eab9d"
+  },
+  "publication_authority": {
+    "canonical_qualification_authorized": true,
+    "not_authorized": [
+      "account installation or replacement",
+      "ordinary or protected operational use",
+      "merge",
+      "release",
+      "acceptance",
+      "R-0034 closure"
+    ],
+    "publication_and_draft_pr_update_authorized": true,
+    "receipt": {
+      "bytes": 1323,
+      "path": "recovery-after-outage/api-publication/PUBLICATION-AUTHORITY.json",
+      "sha256": "39f7b7c9c968c60a0c2ad363d2b693d69f3006f7b098dc821a386f027972229f"
+    },
+    "scope": [
+      "identical-tree app publication",
+      "current artifact rebuild and receiving",
+      "existing draft PR 335 update",
+      "canonical CI"
+    ],
+    "separate_ci_approval_required": false
+  },
+  "schema": "r0034.api-publication-decision-bindings.v1",
+  "scope": "Separate current publication/artifact/staging binding addendum; original decision packet remains historical and unchanged. No permission request or operational execution.",
+  "source": {
+    "byte_and_mode_identical_reviewed_tree": true,
+    "commit_metadata_changed": true,
+    "parent": "b627ef29dceb92b506a9f2c2628d8b1b195e9238",
+    "published_commit": "2ff3c94fe495a7ed2d399973f249eb06541c74be",
+    "reviewed_commit": "1de9ced29e9e61ab150ad0000392a53baa10ef02",
+    "source_receipt": {
+      "bytes": 2177,
+      "path": "recovery-after-outage/api-publication/SOURCE-COMMIT.json",
+      "sha256": "58cfd97cddfc649ea664686e616ed31379a611b17abfa8b30ab52d5d650a5757"
+    },
+    "tree": "01ac1ebb3c96f9cf4be177eda5db40c6368eab9d"
+  },
+  "status": "PREPARED-PENDING-QUALIFICATION"
+}

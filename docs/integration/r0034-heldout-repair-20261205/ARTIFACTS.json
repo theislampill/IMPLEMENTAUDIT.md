@@ -1,0 +1,28 @@
+[
+  {
+    "path": "IMPLEMENTAUDIT.plugin.zip",
+    "bytes": 652305,
+    "sha256": "ca9bf8d6a4069b284689c19d16711cf4fb1a6dbb658c4fec13a5f49d9163b4d4",
+    "members": 77,
+    "inventory_sha256": "81898f1de9a132df4efe00a8b1d4efb37ee4b3ad34dd3f05f6a7a1bcb21bb3d5",
+    "source": {
+      "commit": "5d2f746c20191252733f625289929053386979ed",
+      "tree": "f4a8f8ac7e682dd0184147c2920cebba4a11b489",
+      "worktree_state": "clean"
+    },
+    "margin": 1055
+  },
+  {
+    "path": "IMPLEMENTAUDIT.skill",
+    "bytes": 652709,
+    "sha256": "2d82a6e4c56a59e20b416805303f90ce9fe988e2d98156ff99931b4380882471",
+    "members": 75,
+    "inventory_sha256": "cadb0b213fe56abd3c89183612c6c951da014c9fbdc6376899269ed1e692cbc6",
+    "source": {
+      "commit": "5d2f746c20191252733f625289929053386979ed",
+      "tree": "f4a8f8ac7e682dd0184147c2920cebba4a11b489",
+      "worktree_state": "clean"
+    },
+    "margin": 651
+  }
+]

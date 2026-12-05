@@ -1,0 +1,49 @@
+{
+  "owner": "R-0034 / issue #281 / draft PR #335",
+  "run_id": 47570367371,
+  "run_attempt": 1,
+  "event": "pull_request",
+  "status": "completed",
+  "conclusion": "failure",
+  "pr_head": "2ff3c94fe495a7ed2d399973f249eb06541c74be",
+  "actual_checkout": "054588a135e63660d7f6adf4dfcd23fac7351497",
+  "actual_tree": "01ac1ebb3c96f9cf4be177eda5db40c6368eab9d",
+  "raw_job_log": {
+    "job_id": 145831567031,
+    "path": "TERMINAL-JOB.log",
+    "bytes": 39156,
+    "lines": 422,
+    "sha256": "7ba5deec87db788dfe85f0ff0187669e64330a95ff4b9c5b0764881f8371fd83",
+    "complete_decoded_log_retained": true
+  },
+  "artifacts": {
+    "total_count": 0,
+    "artifacts": []
+  },
+  "findings": [
+    {
+      "id": "C5-SOURCE-BINDING",
+      "actual_process_exit": 1,
+      "github_step_conclusion": "success",
+      "reason": "continue-on-error preserves a success-shaped step while the receiving program failed",
+      "error": "Unsupported fixed C5 execution member: skills/implementaudit/scripts/compile-work-graph.py",
+      "source": "scripts/load-work-graph-c5-executor.py _Engine via scripts/qualify-work-graph-c5-setup.py hosted_current_owner",
+      "disposition": "FAIL; additive exact source and dependent consumer correction in progress; no C5 qualification credit"
+    },
+    {
+      "id": "CONTINUITY-DISCOVERY-CONTRACT",
+      "actual_process_exit": 1,
+      "github_step_conclusion": "failure",
+      "error": "SKILL.md discovery description missing pre-load continuity fence",
+      "source": "tests/continuity-contract.test.sh",
+      "diagnosis": "Current description retains full fence with provider-compatible square-bracket placeholders; validator rejects angle brackets and test requires old angle spelling",
+      "disposition": "FAIL at original subject; strict checker representation repair with semantic negative controls in progress"
+    }
+  ],
+  "previously_reported_step_status": "The preceding in-progress handback's successful initial host-step metadata is not successful C5 prerequisite receiving. The terminal raw process refusal supersedes that interpretation.",
+  "unexecuted_remainder": "Canonical registry stopped at continuity-contract.test.sh; later registered tests and complete canonical qualification were not reached.",
+  "current_pr_head_unchanged": "2ff3c94fe495a7ed2d399973f249eb06541c74be",
+  "new_campaign_launched": false,
+  "spent_initialization_replayed": false,
+  "codex_inference_calls": 0
+}

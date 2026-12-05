@@ -1,0 +1,12 @@
+tree f4a8f8ac7e682dd0184147c2920cebba4a11b489
+parent b73e435dbe4ef0cc1325c44e088ff217dc17ffe7
+author theIslampill <266501826+theislampill@users.noreply.github.com> 1796513203 -0500
+committer theIslampill <266501826+theislampill@users.noreply.github.com> 1796513203 -0500
+
+test: restore R001E heldout source closure and intended guards
+
+Receive complete canonical47580247145 failure and repair the one affected candidate constructor with the exact three existing ordinary source inputs. Require a live seeded positive baseline, intended downstream diagnostics for all ten helper mutations, and the unchanged real timeout, recorded child cleanup and inert-positive controls.
+
+The frozen one-file repair passed its complete focused gate in213.975 seconds; clean local commit76c70905828a343107b2d6ebc57ae04ba70886eb has this exact tree and passed the clean build, eight required preflights and helper receiving. Production owners, packaged instructions, source pins and revision6 budget remain unchanged.
+
+R-0034 and installed-route qualification remain incomplete. No installation, ordinary operation, merge, release or acceptance is granted.

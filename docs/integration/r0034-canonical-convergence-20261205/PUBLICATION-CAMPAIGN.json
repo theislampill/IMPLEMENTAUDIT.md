@@ -1,0 +1,204 @@
+{
+  "schema": "r0034-consolidated-publication-campaign-v1",
+  "received_at_utc": "2026-12-05T23:04:45.292Z",
+  "repository": "theislampill/IMPLEMENTAUDIT.md",
+  "source": {
+    "commit": "b73e435dbe4ef0cc1325c44e088ff217dc17ffe7",
+    "tree": "e4eb19cf873d9e2204c40fe03112fdddb232e5af",
+    "ordered_parents": [
+      "2ff3c94fe495a7ed2d399973f249eb06541c74be",
+      "e8019e861e547e620f4ec81785692e51e8836d80"
+    ],
+    "local_qualified_commit": "05e67bb8ee1e4c080c6c0310ac5d7491c037f5da"
+  },
+  "checkpoint": {
+    "commit": "3bb1af589287fd2bb4c78ba2a2f40a76b1dc668c",
+    "tree": "6c126e82ffee179cfe83a78aeb2936aa6184cd96",
+    "branch": "pro/r0034-convergence-evidence-20261205",
+    "remote_files": 78,
+    "remote_bytes": 17643067,
+    "remote_receiving_result": "PASS",
+    "remote_receipt_sha256": "7d12b097ad7c7e22ba665cc94f578f5ad2a069a74659fc0e326031ee03636f6e"
+  },
+  "pr": {
+    "number": 335,
+    "state": "open",
+    "draft": true,
+    "branch": "pro/r0034-ordinary-route-20261205",
+    "expected_prior_head": "2ff3c94fe495a7ed2d399973f249eb06541c74be",
+    "received_head": "b73e435dbe4ef0cc1325c44e088ff217dc17ffe7",
+    "received_base": "e8019e861e547e620f4ec81785692e51e8836d80",
+    "update_force": false
+  },
+  "observed_merge": {
+    "commit": "e59c4ec33efb1c9cff3b2a2c130ea8c3af592ce0",
+    "tree": "e4eb19cf873d9e2204c40fe03112fdddb232e5af",
+    "ordered_parents": [
+      "e8019e861e547e620f4ec81785692e51e8836d80",
+      "b73e435dbe4ef0cc1325c44e088ff217dc17ffe7"
+    ],
+    "tree_equals_qualified_source": true,
+    "actual_job_checkout_log_received": false
+  },
+  "canonical": {
+    "id": 47580247145,
+    "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/actions/runs/47580247145",
+    "event": "pull_request",
+    "run_number": 800,
+    "attempt": 1,
+    "head": "b73e435dbe4ef0cc1325c44e088ff217dc17ffe7",
+    "base": "e8019e861e547e620f4ec81785692e51e8836d80",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-05T23:02:46Z",
+    "jobs": [
+      {
+        "id": 145862811915,
+        "name": "package",
+        "status": "in_progress",
+        "conclusion": null,
+        "run_id": 47580247145,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Check out repository",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Observe the C5 setup prerequisite",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Provision the scoped hosted bwrap AppArmor prerequisite",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Receive the C5 current input prerequisites",
+            "status": "in_progress",
+            "conclusion": null,
+            "number": 5
+          },
+          {
+            "name": "Observe the ordinary continuity transport prerequisite",
+            "status": "pending",
+            "conclusion": null,
+            "number": 6
+          },
+          {
+            "name": "Install validation dependencies",
+            "status": "pending",
+            "conclusion": null,
+            "number": 7
+          },
+          {
+            "name": "Validate whitespace",
+            "status": "pending",
+            "conclusion": null,
+            "number": 8
+          },
+          {
+            "name": "Validate package-owner JSON",
+            "status": "pending",
+            "conclusion": null,
+            "number": 9
+          },
+          {
+            "name": "Verify package contract",
+            "status": "pending",
+            "conclusion": null,
+            "number": 10
+          },
+          {
+            "name": "Observe retained job-owned bwrap AppArmor prerequisite",
+            "status": "pending",
+            "conclusion": null,
+            "number": 11
+          },
+          {
+            "name": "Post Check out repository",
+            "status": "pending",
+            "conclusion": null,
+            "number": 22
+          }
+        ]
+      }
+    ],
+    "raw_log_receiving": "Unavailable at this receiving: GitHub job log endpoint returned NOT_FOUND while job was in progress. Receive complete terminal log and actual checkout before qualifying any raw guard or overall run.",
+    "canonical_campaigns_launched_by_this_advancement": 1,
+    "manual_dispatches": 0,
+    "canonical_pass_claimed": false
+  },
+  "other_automatic_workflow": {
+    "id": 47580247088,
+    "name": "LAW partial source qualification",
+    "status": "completed",
+    "conclusion": "skipped",
+    "qualification_pass_claimed": false
+  },
+  "artifacts": [
+    {
+      "role": "plugin",
+      "bytes": 652301,
+      "members": 77,
+      "sha256": "a6572af5f9ae57ba10953f097c94763e7caa8dab2d76994a9bd1a4f405b1409e",
+      "margin_after_required_reserve": 1059
+    },
+    {
+      "role": "standalone",
+      "bytes": 652721,
+      "members": 75,
+      "sha256": "f97381781542084396779aabc4adfea6e4a93517a471158d841c1f37774e4c8e",
+      "margin_after_required_reserve": 639
+    }
+  ],
+  "budget": {
+    "revision": 6,
+    "cap_per_role": 655360,
+    "required_reserve": 2000,
+    "actual_maximum": 653360
+  },
+  "local_qualification": {
+    "received_terminal_records": 14,
+    "complete_package_wrapper": "PASS",
+    "helper_wrapper": "PASS",
+    "c5_bank": "29 PASS; 2 optional SKIP",
+    "full_local_continuity_runtime": "Preserved unsupported physical-interpreter refusal; no bypass",
+    "independent_scope": "PASS for frozen source/local evidence and published identity; no installed or canonical qualification"
+  },
+  "authority": {
+    "publication_and_one_consolidated_canonical_advancement": true,
+    "account_replacement": false,
+    "ordinary_operation": false,
+    "merge": false,
+    "release": false,
+    "acceptance": false,
+    "closure": false,
+    "successful_initialization_grant": "r0034-pro-init-20261205a is spent and was not repeated",
+    "account_writes": 0,
+    "actual_product_operations": 0,
+    "codex_inference_calls": 0
+  },
+  "remaining": {
+    "r0034": "INCOMPLETE",
+    "immediate_external_dependency": "Complete terminal result of canonical 47580247145",
+    "account_decision": "Prepared with exact current source/artifacts; requires canonical qualification and fresh account boundary receiving before concrete owner decision",
+    "operational_decision": "Separate approval; physical roots, source selection, actual first request/effects and returned trust tokens remain unbound",
+    "actual_governed_child_delivery": "INCOMPLETE",
+    "fresh_governor_decision_and_atomic_one_shot_completion": "INCOMPLETE",
+    "authentic_host_event": "OPEN",
+    "historical_component_dispositions": "42 PASS / 2 FAIL / 7 INCOMPLETE of 51; subject-bound",
+    "historical_A1_A12": "4 finite PASS / 8 INCOMPLETE; subject-bound"
+  }
+}

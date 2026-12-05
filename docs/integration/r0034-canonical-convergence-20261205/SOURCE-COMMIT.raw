@@ -1,0 +1,13 @@
+tree e4eb19cf873d9e2204c40fe03112fdddb232e5af
+parent 2ff3c94fe495a7ed2d399973f249eb06541c74be
+parent e8019e861e547e620f4ec81785692e51e8836d80
+author theIslampill <266501826+theislampill@users.noreply.github.com> 1796510189 -0500
+committer theIslampill <266501826+theislampill@users.noreply.github.com> 1796510189 -0500
+
+fix: converge R-0034 source bindings and ordinary reserve after SPR
+
+Preserve the integrated SPR contribution and historical C5 selectors. Add the exact current execution profile, repair continuity discovery and affected test fixtures, and retain complete source owners while selecting unreachable native tails in the existing ordinary package projection.
+
+Exact locally reviewed tree: e4eb19cf873d9e2204c40fe03112fdddb232e5af
+Local qualification subject: 05e67bb8ee1e4c080c6c0310ac5d7491c037f5da
+R-0034 remains incomplete; canonical and installed-route qualification remain separate.

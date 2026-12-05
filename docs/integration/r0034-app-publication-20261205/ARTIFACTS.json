@@ -1,0 +1,32 @@
+{
+  "source_commit": "2ff3c94fe495a7ed2d399973f249eb06541c74be",
+  "source_tree": "01ac1ebb3c96f9cf4be177eda5db40c6368eab9d",
+  "artifacts": [
+    {
+      "name": "IMPLEMENTAUDIT.plugin.zip",
+      "role": "canonical_plugin",
+      "bytes": 652491,
+      "sha256": "009e9622b50d22197d71e1a9a470eab5d610ee51deb5b0a749fe0eee621e4718",
+      "member_count": 77,
+      "cap_bytes": 655360,
+      "required_reserve_bytes": 2000,
+      "actual_reserve_bytes": 2869,
+      "margin_after_required_reserve_bytes": 869,
+      "inventory_member": "IMPLEMENTAUDIT_INVENTORY.json",
+      "inventory_sha256": "6c013ff02ee09279d95b55d4eaeff00ff463d81a0db1bd8390d6e063e040d9a7"
+    },
+    {
+      "name": "IMPLEMENTAUDIT.skill",
+      "role": "standalone_compatibility",
+      "bytes": 652874,
+      "sha256": "5cec2977910e992ecec64e77fb2848607668a78c08b7b4957b503bc9c89fa357",
+      "member_count": 75,
+      "cap_bytes": 655360,
+      "required_reserve_bytes": 2000,
+      "actual_reserve_bytes": 2486,
+      "margin_after_required_reserve_bytes": 486,
+      "inventory_member": "IMPLEMENTAUDIT_INVENTORY.json",
+      "inventory_sha256": "08a1be14c4d74fda11215e95e34518092d13d8e4f12fbe36c800b9d022833c21"
+    }
+  ]
+}

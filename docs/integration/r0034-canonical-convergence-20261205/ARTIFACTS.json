@@ -1,0 +1,34 @@
+[
+  {
+    "file": "IMPLEMENTAUDIT.plugin.zip",
+    "bytes": 652301,
+    "sha256": "a6572af5f9ae57ba10953f097c94763e7caa8dab2d76994a9bd1a4f405b1409e",
+    "members": 77,
+    "inventory_sha256": "871da525971134ded30d226fae25d1c131f392d6b8665147127b321fc3c98305",
+    "role": "canonical_plugin",
+    "source": {
+      "commit": "b73e435dbe4ef0cc1325c44e088ff217dc17ffe7",
+      "tree": "e4eb19cf873d9e2204c40fe03112fdddb232e5af",
+      "worktree_state": "clean"
+    },
+    "cap": 655360,
+    "required_reserve": 2000,
+    "margin_after_required_reserve": 1059
+  },
+  {
+    "file": "IMPLEMENTAUDIT.skill",
+    "bytes": 652721,
+    "sha256": "f97381781542084396779aabc4adfea6e4a93517a471158d841c1f37774e4c8e",
+    "members": 75,
+    "inventory_sha256": "178294339ef3a0772a2c5ccbd5533868601756a948852ed8648017d33d7ed499",
+    "role": "standalone_compatibility",
+    "source": {
+      "commit": "b73e435dbe4ef0cc1325c44e088ff217dc17ffe7",
+      "tree": "e4eb19cf873d9e2204c40fe03112fdddb232e5af",
+      "worktree_state": "clean"
+    },
+    "cap": 655360,
+    "required_reserve": 2000,
+    "margin_after_required_reserve": 639
+  }
+]

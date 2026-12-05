@@ -1,0 +1,422 @@
+﻿2026-12-05T21:18:04.3817036Z Current runner version: '2.338.2'
+2026-12-05T21:18:04.3835665Z ##[group]Runner Image Provisioner
+2026-12-05T21:18:04.3836332Z Hosted Compute Agent
+2026-12-05T21:18:04.3836743Z Version: 20261111.635
+2026-12-05T21:18:04.3837230Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-05T21:18:04.3837770Z Build Date: 2026-11-11T01:49:01Z
+2026-12-05T21:18:04.3838262Z Worker ID: {7cd75879-a276-446e-8800-9f2027bfd39e}
+2026-12-05T21:18:04.3838974Z Region: us-west-2
+2026-12-05T21:18:04.3839393Z Cloud: AWS
+2026-12-05T21:18:04.3839841Z ##[endgroup]
+2026-12-05T21:18:04.3840817Z ##[group]Operating System
+2026-12-05T21:18:04.3841260Z Ubuntu
+2026-12-05T21:18:04.3841644Z 24.04.5
+2026-12-05T21:18:04.3842016Z LTS
+2026-12-05T21:18:04.3842394Z ##[endgroup]
+2026-12-05T21:18:04.3842798Z ##[group]Runner Image
+2026-12-05T21:18:04.3843216Z Image: ubuntu-24.04
+2026-12-05T21:18:04.3843644Z Version: 20261129.29.1
+2026-12-05T21:18:04.3844564Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-05T21:18:04.3845752Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-05T21:18:04.3846421Z ##[endgroup]
+2026-12-05T21:18:04.3847310Z ##[group]GITHUB_TOKEN Permissions
+2026-12-05T21:18:04.3849167Z Contents: read
+2026-12-05T21:18:04.3849643Z Metadata: read
+2026-12-05T21:18:04.3850078Z Packages: read
+2026-12-05T21:18:04.3850481Z ##[endgroup]
+2026-12-05T21:18:04.3852030Z Secret source: Actions
+2026-12-05T21:18:04.3852668Z Cache mode: write
+2026-12-05T21:18:04.3853204Z Prepare workflow directory
+2026-12-05T21:18:04.4080267Z Prepare all required actions
+2026-12-05T21:18:04.4131269Z Getting action download info
+2026-12-05T21:18:04.8012059Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-05T21:18:06.0994196Z Complete job name: package
+2026-12-05T21:18:06.1705868Z ##[group]Run actions/checkout@v4
+2026-12-05T21:18:06.1706579Z with:
+2026-12-05T21:18:06.1707083Z   fetch-depth: 0
+2026-12-05T21:18:06.1707654Z   ref: 054588a135e63660d7f6adf4dfcd23fac7351497
+2026-12-05T21:18:06.1708252Z   repository: theislampill/IMPLEMENTAUDIT.md
+2026-12-05T21:18:06.1712032Z   token: ***
+2026-12-05T21:18:06.1712471Z   ssh-strict: true
+2026-12-05T21:18:06.1712902Z   ssh-user: git
+2026-12-05T21:18:06.1713335Z   persist-credentials: true
+2026-12-05T21:18:06.1713790Z   clean: true
+2026-12-05T21:18:06.1714307Z   sparse-checkout-cone-mode: true
+2026-12-05T21:18:06.1714877Z   fetch-tags: false
+2026-12-05T21:18:06.1715318Z   show-progress: true
+2026-12-05T21:18:06.1715764Z   lfs: false
+2026-12-05T21:18:06.1716208Z   submodules: false
+2026-12-05T21:18:06.1716621Z   set-safe-directory: true
+2026-12-05T21:18:06.1717117Z   allow-unsafe-pr-checkout: false
+2026-12-05T21:18:06.1717843Z ##[endgroup]
+2026-12-05T21:18:07.8345133Z Syncing repository: theislampill/IMPLEMENTAUDIT.md
+2026-12-05T21:18:07.8346748Z ##[group]Getting Git version info
+2026-12-05T21:18:07.8347223Z Working directory is '/home/runner/work/IMPLEMENTAUDIT.md/IMPLEMENTAUDIT.md'
+2026-12-05T21:18:07.8347916Z [command]/usr/bin/git version
+2026-12-05T21:18:08.0820512Z git version 2.56.1
+2026-12-05T21:18:08.0835874Z ##[endgroup]
+2026-12-05T21:18:08.0847112Z Temporarily overriding HOME='/home/runner/work/_temp/8bac53bc-917d-4704-bff0-0a9b5282fca9' before making global git config changes
+2026-12-05T21:18:08.0848333Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T21:18:08.0852138Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/IMPLEMENTAUDIT.md/IMPLEMENTAUDIT.md
+2026-12-05T21:18:08.1232183Z Deleting the contents of '/home/runner/work/IMPLEMENTAUDIT.md/IMPLEMENTAUDIT.md'
+2026-12-05T21:18:08.1236932Z ##[group]Initializing the repository
+2026-12-05T21:18:08.1240645Z [command]/usr/bin/git init /home/runner/work/IMPLEMENTAUDIT.md/IMPLEMENTAUDIT.md
+2026-12-05T21:18:08.2397603Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-05T21:18:08.2398469Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-05T21:18:08.2399580Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-05T21:18:08.2400402Z hint: call:
+2026-12-05T21:18:08.2400681Z hint:
+2026-12-05T21:18:08.2401031Z hint: 	git config --global init.defaultBranch <name>
+2026-12-05T21:18:08.2401483Z hint:
+2026-12-05T21:18:08.2401879Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-05T21:18:08.2402341Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-05T21:18:08.2402716Z hint:
+2026-12-05T21:18:08.2402971Z hint: 	git branch -m <name>
+2026-12-05T21:18:08.2403258Z hint:
+2026-12-05T21:18:08.2403617Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-05T21:18:08.2407424Z Initialized empty Git repository in /home/runner/work/IMPLEMENTAUDIT.md/IMPLEMENTAUDIT.md/.git/
+2026-12-05T21:18:08.2416341Z [command]/usr/bin/git remote add origin https://github.com/theislampill/IMPLEMENTAUDIT.md
+2026-12-05T21:18:08.2465802Z ##[endgroup]
+2026-12-05T21:18:08.2466390Z ##[group]Disabling automatic garbage collection
+2026-12-05T21:18:08.2468474Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-05T21:18:08.2492749Z ##[endgroup]
+2026-12-05T21:18:08.2493366Z ##[group]Setting up auth
+2026-12-05T21:18:08.2497902Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T21:18:08.2527031Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T21:18:08.5716709Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T21:18:08.5742400Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T21:18:08.5898383Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T21:18:08.5924294Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T21:18:08.6075066Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-05T21:18:08.6102271Z ##[endgroup]
+2026-12-05T21:18:08.6102792Z ##[group]Fetching the repository
+2026-12-05T21:18:08.6114691Z [command]/usr/bin/git -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+2026-12-05T21:18:16.0278825Z From https://github.com/theislampill/IMPLEMENTAUDIT.md
+2026-12-05T21:18:16.0279602Z  * [new branch]        closure/dg16-18 -> origin/closure/dg16-18
+2026-12-05T21:18:16.0280297Z  * [new branch]        codex/dg18-principal-checkpoint-20261204 -> origin/codex/dg18-principal-checkpoint-20261204
+2026-12-05T21:18:16.0281012Z  * [new branch]        main            -> origin/main
+2026-12-05T21:18:16.0281543Z  * [new branch]        pro/ama-current-incorporation-20261205 -> origin/pro/ama-current-incorporation-20261205
+2026-12-05T21:18:16.0282319Z  * [new branch]        pro/dg18-harness-qualification-20261203 -> origin/pro/dg18-harness-qualification-20261203
+2026-12-05T21:18:16.0283009Z  * [new branch]        pro/law-recovery-20261203 -> origin/pro/law-recovery-20261203
+2026-12-05T21:18:16.0283758Z  * [new branch]        pro/r0001-r0006-current-qualification-20261201 -> origin/pro/r0001-r0006-current-qualification-20261201
+2026-12-05T21:18:16.0284632Z  * [new branch]        pro/r000c-r0023-current-qualification-20261201 -> origin/pro/r000c-r0023-current-qualification-20261201
+2026-12-05T21:18:16.0285592Z  * [new branch]        pro/r0034-convergence-evidence-20261205 -> origin/pro/r0034-convergence-evidence-20261205
+2026-12-05T21:18:16.0286353Z  * [new branch]        pro/r0034-ordinary-route-20261205 -> origin/pro/r0034-ordinary-route-20261205
+2026-12-05T21:18:16.0287327Z  * [new branch]        pro/r0034-recovery-after-outage-20261205 -> origin/pro/r0034-recovery-after-outage-20261205
+2026-12-05T21:18:16.0288022Z  * [new branch]        pro/r0034-resumed-plaintext-20261205 -> origin/pro/r0034-resumed-plaintext-20261205
+2026-12-05T21:18:16.0288966Z  * [new branch]        pro/spr-filing-correction-20261205 -> origin/pro/spr-filing-correction-20261205
+2026-12-05T21:18:16.0289618Z  * [new branch]        pro/spr-integration-20261205 -> origin/pro/spr-integration-20261205
+2026-12-05T21:18:16.0290385Z  * [new branch]        pro/spr-successor-evidence-20261205 -> origin/pro/spr-successor-evidence-20261205
+2026-12-05T21:18:16.0291078Z  * [new branch]        pro/sss-trifecta-20261205 -> origin/pro/sss-trifecta-20261205
+2026-12-05T21:18:16.0291650Z  * [new branch]        pro/trifecta-a-css-20261204 -> origin/pro/trifecta-a-css-20261204
+2026-12-05T21:18:16.0292221Z  * [new branch]        pro/trifecta-b-ssd-20261204 -> origin/pro/trifecta-b-ssd-20261204
+2026-12-05T21:18:16.0292777Z  * [new branch]        pro/trifecta-drf-20261205 -> origin/pro/trifecta-drf-20261205
+2026-12-05T21:18:16.0293216Z  * [new tag]           v0.1.0.0        -> v0.1.0.0
+2026-12-05T21:18:16.0293621Z  * [new tag]           v0.2.0.0        -> v0.2.0.0
+2026-12-05T21:18:16.0294034Z  * [new tag]           v0.2.1.0        -> v0.2.1.0
+2026-12-05T21:18:16.0294384Z  * [new tag]           v0.2.2.0        -> v0.2.2.0
+2026-12-05T21:18:16.0294770Z  * [new tag]           v0.2.3.0        -> v0.2.3.0
+2026-12-05T21:18:16.0295164Z  * [new tag]           v0.2.4.0        -> v0.2.4.0
+2026-12-05T21:18:16.0295584Z  * [new tag]           v0.2.4.5        -> v0.2.4.5
+2026-12-05T21:18:16.0296003Z  * [new tag]           v0.2.5.0        -> v0.2.5.0
+2026-12-05T21:18:16.0296353Z  * [new tag]           v0.2.6.0        -> v0.2.6.0
+2026-12-05T21:18:16.0296925Z  * [new tag]           v0.2.7.0        -> v0.2.7.0
+2026-12-05T21:18:16.0297294Z  * [new tag]           v0.2.8.0        -> v0.2.8.0
+2026-12-05T21:18:16.0297656Z  * [new tag]           v0.2.9.0        -> v0.2.9.0
+2026-12-05T21:18:16.0297958Z  * [new tag]           v0.3.0.0        -> v0.3.0.0
+2026-12-05T21:18:16.0298428Z  * [new tag]           v0.3.1.0        -> v0.3.1.0
+2026-12-05T21:18:16.0299199Z  * [new tag]           v0.3.2.0        -> v0.3.2.0
+2026-12-05T21:18:16.0299528Z  * [new tag]           v0.3.3.0        -> v0.3.3.0
+2026-12-05T21:18:16.0299959Z  * [new tag]           v0.3.3.3        -> v0.3.3.3
+2026-12-05T21:18:16.0300290Z  * [new tag]           v0.4.0.0        -> v0.4.0.0
+2026-12-05T21:18:16.0301389Z [command]/usr/bin/git rev-parse --verify --quiet 054588a135e63660d7f6adf4dfcd23fac7351497^{object}
+2026-12-05T21:18:16.0323018Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules origin 054588a135e63660d7f6adf4dfcd23fac7351497
+2026-12-05T21:18:16.3135669Z From https://github.com/theislampill/IMPLEMENTAUDIT.md
+2026-12-05T21:18:16.3136265Z  * branch              054588a135e63660d7f6adf4dfcd23fac7351497 -> FETCH_HEAD
+2026-12-05T21:18:16.3137906Z ##[endgroup]
+2026-12-05T21:18:16.3138392Z ##[group]Determining the checkout info
+2026-12-05T21:18:16.3140894Z ##[endgroup]
+2026-12-05T21:18:16.3145285Z [command]/usr/bin/git sparse-checkout disable
+2026-12-05T21:18:16.3202400Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-05T21:18:16.3223920Z ##[group]Checking out the ref
+2026-12-05T21:18:16.3227132Z [command]/usr/bin/git checkout --progress --force 054588a135e63660d7f6adf4dfcd23fac7351497
+2026-12-05T21:18:17.3296231Z Updating files:  55% (2901/5196)
+2026-12-05T21:18:17.3330767Z Updating files:  56% (2910/5196)
+2026-12-05T21:18:17.3394089Z Updating files:  57% (2962/5196)
+2026-12-05T21:18:17.3425525Z Updating files:  58% (3014/5196)
+2026-12-05T21:18:17.3489471Z Updating files:  59% (3066/5196)
+2026-12-05T21:18:17.3542068Z Updating files:  60% (3118/5196)
+2026-12-05T21:18:17.3576956Z Updating files:  61% (3170/5196)
+2026-12-05T21:18:17.3629160Z Updating files:  62% (3222/5196)
+2026-12-05T21:18:17.3806810Z Updating files:  63% (3274/5196)
+2026-12-05T21:18:17.4035721Z Updating files:  64% (3326/5196)
+2026-12-05T21:18:17.5952575Z Updating files:  65% (3378/5196)
+2026-12-05T21:18:17.6300293Z Updating files:  66% (3430/5196)
+2026-12-05T21:18:17.6349431Z Updating files:  67% (3482/5196)
+2026-12-05T21:18:17.6416542Z Updating files:  68% (3534/5196)
+2026-12-05T21:18:17.6488926Z Updating files:  69% (3586/5196)
+2026-12-05T21:18:17.6605158Z Updating files:  70% (3638/5196)
+2026-12-05T21:18:17.6642129Z Updating files:  71% (3690/5196)
+2026-12-05T21:18:17.6650350Z Updating files:  72% (3742/5196)
+2026-12-05T21:18:17.6659142Z Updating files:  73% (3794/5196)
+2026-12-05T21:18:17.6670884Z Updating files:  74% (3846/5196)
+2026-12-05T21:18:17.6732572Z Updating files:  75% (3897/5196)
+2026-12-05T21:18:17.6744919Z Updating files:  76% (3949/5196)
+2026-12-05T21:18:17.6764046Z Updating files:  77% (4001/5196)
+2026-12-05T21:18:17.6784264Z Updating files:  78% (4053/5196)
+2026-12-05T21:18:17.6792090Z Updating files:  79% (4105/5196)
+2026-12-05T21:18:17.6802231Z Updating files:  80% (4157/5196)
+2026-12-05T21:18:17.6814187Z Updating files:  81% (4209/5196)
+2026-12-05T21:18:17.6828289Z Updating files:  82% (4261/5196)
+2026-12-05T21:18:17.6846941Z Updating files:  83% (4313/5196)
+2026-12-05T21:18:17.6869695Z Updating files:  84% (4365/5196)
+2026-12-05T21:18:17.6885671Z Updating files:  85% (4417/5196)
+2026-12-05T21:18:17.6894867Z Updating files:  86% (4469/5196)
+2026-12-05T21:18:17.6908637Z Updating files:  87% (4521/5196)
+2026-12-05T21:18:17.6942075Z Updating files:  88% (4573/5196)
+2026-12-05T21:18:17.6999925Z Updating files:  89% (4625/5196)
+2026-12-05T21:18:17.7074964Z Updating files:  90% (4677/5196)
+2026-12-05T21:18:17.7151823Z Updating files:  91% (4729/5196)
+2026-12-05T21:18:17.7238100Z Updating files:  92% (4781/5196)
+2026-12-05T21:18:17.7364555Z Updating files:  93% (4833/5196)
+2026-12-05T21:18:17.7400455Z Updating files:  94% (4885/5196)
+2026-12-05T21:18:17.7455453Z Updating files:  95% (4937/5196)
+2026-12-05T21:18:17.7495988Z Updating files:  96% (4989/5196)
+2026-12-05T21:18:17.7545440Z Updating files:  97% (5041/5196)
+2026-12-05T21:18:17.7584794Z Updating files:  98% (5093/5196)
+2026-12-05T21:18:17.7635870Z Updating files:  99% (5145/5196)
+2026-12-05T21:18:17.7636209Z Updating files: 100% (5196/5196)
+2026-12-05T21:18:17.7636828Z Updating files: 100% (5196/5196), done.
+2026-12-05T21:18:17.7687263Z Note: switching to '054588a135e63660d7f6adf4dfcd23fac7351497'.
+2026-12-05T21:18:17.7687600Z 
+2026-12-05T21:18:17.7687827Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-05T21:18:17.7688439Z changes and commit them, and you can discard any commits you make in this
+2026-12-05T21:18:17.7689137Z state without impacting any branches by switching back to a branch.
+2026-12-05T21:18:17.7689395Z 
+2026-12-05T21:18:17.7689659Z If you want to create a new branch to retain commits you create, you may
+2026-12-05T21:18:17.7690086Z do so (now or later) by using -c with the switch command. Example:
+2026-12-05T21:18:17.7690325Z 
+2026-12-05T21:18:17.7690432Z   git switch -c <new-branch-name>
+2026-12-05T21:18:17.7690610Z 
+2026-12-05T21:18:17.7690715Z Or undo this operation with:
+2026-12-05T21:18:17.7690876Z 
+2026-12-05T21:18:17.7690962Z   git switch -
+2026-12-05T21:18:17.7691104Z 
+2026-12-05T21:18:17.7691573Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-05T21:18:17.7691836Z 
+2026-12-05T21:18:17.7692133Z HEAD is now at 054588a1 Merge 2ff3c94fe495a7ed2d399973f249eb06541c74be into 0fd508bff44abfcbf1056b5bb717192c32768ece
+2026-12-05T21:18:17.7740957Z ##[endgroup]
+2026-12-05T21:18:17.7781701Z [command]/usr/bin/git log -1 --format=%H
+2026-12-05T21:18:17.7802561Z 054588a135e63660d7f6adf4dfcd23fac7351497
+2026-12-05T21:18:17.7969162Z ##[group]Run set +e
+2026-12-05T21:18:17.7969475Z [36;1mset +e[0m
+2026-12-05T21:18:17.7969985Z [36;1msudo /usr/bin/python3.12 -I -S -B scripts/qualify-work-graph-c5-setup.py --provision-hosted-launcher --offline[0m
+2026-12-05T21:18:17.7970469Z [36;1mprovision_status=$?[0m
+2026-12-05T21:18:17.7970902Z [36;1mprintf 'C5 launcher provision exit: %s\n' "$provision_status"[0m
+2026-12-05T21:18:17.7971242Z [36;1mif [ "$provision_status" -ne 0 ]; then[0m
+2026-12-05T21:18:17.7971580Z [36;1m  exit "$provision_status"[0m
+2026-12-05T21:18:17.7971848Z [36;1mfi[0m
+2026-12-05T21:18:17.7972164Z [36;1msudo /usr/bin/python3.12 -I -S -B scripts/qualify-work-graph-c5-setup.py[0m
+2026-12-05T21:18:17.7972546Z [36;1msetup_status=$?[0m
+2026-12-05T21:18:17.7972864Z [36;1mprintf 'C5 setup observation instrument exit: %s\n' "$setup_status"[0m
+2026-12-05T21:18:17.7973204Z [36;1mexit "$setup_status"[0m
+2026-12-05T21:18:18.2617219Z shell: /usr/bin/bash -e {0}
+2026-12-05T21:18:18.2617821Z ##[endgroup]
+2026-12-05T21:18:18.3215760Z {"launcher":{"bytes":72160,"closing":[64512,22517,33261,1,72160,1796505498315256996,1796505498315256996,0,0],"exclusive_creation":true,"mode":"0755","opening":[64512,22517,33261,1,72160,1796505498315256996,1796505498315256996,0,0],"sha256":"52231e1caf55bcbc667b269f49c63599a6f7db4767ae6a039580d0ff853db712"},"package":{"bytes":50178,"path":"test-support/vendor/bubblewrap/bubblewrap_0.9.0-1ubuntu0.1_amd64.deb","sha256":"1b506492bd9c7fd0cdb4f02ac822f1d3e336b0aead5113c1239baf8db5db562a"},"scope":"LINUX_LAUNCHER_PROVISION_ONLY_NO_C5_OR_NATIVE_ACCEPTANCE","target":"/usr/bin/bwrap"}
+2026-12-05T21:18:18.3268092Z C5 launcher provision exit: 0
+2026-12-05T21:18:18.3861719Z {"argument_sha256":"202b2d3ebfb664398f158f302c22256000d200c24feceecbe1f3712dcd3c18f5","arguments":["--unshare-all","--unshare-user","--die-with-parent","--new-session","--clearenv","--cap-drop","ALL","--perms","0755","--dir","/proc","--perms","0755","--dir","/dev","--proc","/proc","--remount-ro","/proc","--symlink","/proc/self/fd","/dev/fd","--dev-bind","/dev/null","/dev/null","--remount-ro","/","--chdir","/","--seccomp","4"],"argv":["/usr/bin/bwrap","--args","5","/__c5_proc_setup_intentionally_absent_target__"],"authority":"NONE","classification":"SETUP_REACHED_ABSENT_TARGET","complete_custody":true,"cwd":"/","descriptor_restoration":true,"elapsed_seconds":0.023028113000009398,"environment":{"LANG":"C","LC_ALL":"C","PATH":"/usr/bin:/bin","TZ":"UTC"},"eof":{"stderr":true,"stdout":true},"exit_code":1,"launcher":{"bytes":72160,"closing":[64512,22517,33261,1,72160,1796505498315256996,1796505498315256996,0,0],"current":true,"opening":[64512,22517,33261,1,72160,1796505498315256996,1796505498315256996,0,0],"sha256":"52231e1caf55bcbc667b269f49c63599a6f7db4767ae6a039580d0ff853db712"},"native_admission":false,"original19_started":false,"overflow":false,"owned_group_absent":true,"parent_closing":{"namespaces":{"mnt":"mnt:[4026531832]","net":"net:[4026531833]","pid":"pid:[4026531836]","user":"user:[4026531837]"},"pgid":1919,"pid":2154,"ppid":2153,"sid":1919,"status":{"CapAmb":"0000000000000000","CapBnd":"000001ffffffffff","CapEff":"000001ffffffffff","CapInh":"0000000000000000","CapPrm":"000001ffffffffff","Gid":"0\t0\t0\t0","NSpid":"2154","NStgid":"2154","NoNewPrivs":"0","Seccomp":"0","Seccomp_filters":"0","Uid":"0\t0\t0\t0"}},"parent_opening":{"namespaces":{"mnt":"mnt:[4026531832]","net":"net:[4026531833]","pid":"pid:[4026531836]","user":"user:[4026531837]"},"pgid":1919,"pid":2154,"ppid":2153,"sid":1919,"status":{"CapAmb":"0000000000000000","CapBnd":"000001ffffffffff","CapEff":"000001ffffffffff","CapInh":"0000000000000000","CapPrm":"000001ffffffffff","Gid":"0\t0\t0\t0","NSpid":"2154","NStgid":"2154","NoNewPrivs":"0","Seccomp":"0","Seccomp_filters":"0","Uid":"0\t0\t0\t0"}},"pidfd_kill":false,"provider_acquired":false,"raw_wait_status":256,"rusage":{"maxrss_kib":21100,"system_seconds":0.00141,"user_seconds":0.0},"schema":"dg16.ordinary-setup-capability.v1","seccomp_sha256":"df124088b9f6eabc9d06654bae67a6b8a09706936ccab78d358d0165a98fe4da","stderr":"bwrap: execvp /__c5_proc_setup_intentionally_absent_target__: No such file or directory\n","stdout":"","stream_bytes":{"stderr":88,"stdout":0},"timed_out":false,"wait4_reaped":true}
+2026-12-05T21:18:18.3899608Z C5 setup observation instrument exit: 0
+2026-12-05T21:18:18.3936711Z ##[group]Run sudo --preserve-env=GITHUB_ACTIONS,RUNNER_ENVIRONMENT /usr/bin/python3.12 -I -S -B scripts/qualify-work-graph-c5-setup.py --provision-hosted-bwrap-policy
+2026-12-05T21:18:18.3937600Z [36;1msudo --preserve-env=GITHUB_ACTIONS,RUNNER_ENVIRONMENT /usr/bin/python3.12 -I -S -B scripts/qualify-work-graph-c5-setup.py --provision-hosted-bwrap-policy[0m
+2026-12-05T21:18:18.3967025Z shell: /usr/bin/bash -e {0}
+2026-12-05T21:18:18.3967275Z ##[endgroup]
+2026-12-05T21:18:18.6250257Z {"compiled_profiles": {"implementaudit-c5-bwrap-v1": "c7e6cf7fed403be06e8714dc9cde0ad2c8091d9b5f2808f24d409b880b9d9ff9", "implementaudit-c5-unpriv-bwrap-v1": "363a0c89250d404cf6f18b30f30a3d9fb7879754f9bb89520b8659098e327ed3"}, "global_state_unchanged": true, "loaded": {"implementaudit-c5-bwrap-v1": {"attach": "<unknown>", "mode": "enforce", "sha256": "c7e6cf7fed403be06e8714dc9cde0ad2c8091d9b5f2808f24d409b880b9d9ff9"}, "implementaudit-c5-unpriv-bwrap-v1": {"attach": "implementaudit-c5-unpriv-bwrap-v1", "mode": "enforce", "sha256": "363a0c89250d404cf6f18b30f30a3d9fb7879754f9bb89520b8659098e327ed3"}}, "opaque_proofs_sha256": "7e157fba5bef6f6157608a0e461475f41bab391d285b518baf7086f1773bd55a", "parser": {"exit_code": 0, "stderr": "", "stdout": ""}, "profile_sha256": "b3f303f76b8f2c097f92ca5e41b6e0126cd34a10df1d5d0e67b9e86e92e322af", "receipt": "/run/implementaudit-c5-bwrap-v1.json", "resolved_opaque_count": 100, "scope": "EPHEMERAL_CI_BWRAP_POLICY_ONLY_NO_NATIVE_ACCEPTANCE"}
+2026-12-05T21:18:18.6339818Z ##[group]Run sudo /usr/bin/python3.12 -I -S -B scripts/qualify-work-graph-c5-setup.py --receive-hosted-prerequisites "$(git rev-parse HEAD)"
+2026-12-05T21:18:18.6340609Z [36;1msudo /usr/bin/python3.12 -I -S -B scripts/qualify-work-graph-c5-setup.py --receive-hosted-prerequisites "$(git rev-parse HEAD)"[0m
+2026-12-05T21:18:18.6369711Z shell: /usr/bin/bash -e {0}
+2026-12-05T21:18:18.6370016Z ##[endgroup]
+2026-12-05T21:18:18.6953669Z Traceback (most recent call last):
+2026-12-05T21:18:18.6954284Z   File "/home/runner/work/IMPLEMENTAUDIT.md/IMPLEMENTAUDIT.md/scripts/qualify-work-graph-c5-setup.py", line 1608, in <module>
+2026-12-05T21:18:18.6955103Z     raise SystemExit(receive_hosted_prerequisites(sys.argv[2]))
+2026-12-05T21:18:18.6959376Z                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-05T21:18:18.6960088Z   File "/home/runner/work/IMPLEMENTAUDIT.md/IMPLEMENTAUDIT.md/scripts/qualify-work-graph-c5-setup.py", line 457, in receive_hosted_prerequisites
+2026-12-05T21:18:18.6960713Z     current = hosted_current_owner(root)
+2026-12-05T21:18:18.6960986Z               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-05T21:18:18.6961464Z   File "/home/runner/work/IMPLEMENTAUDIT.md/IMPLEMENTAUDIT.md/scripts/qualify-work-graph-c5-setup.py", line 135, in hosted_current_owner
+2026-12-05T21:18:18.6961990Z     current = module._Engine(module.R5_HOSTED_PROFILE,
+2026-12-05T21:18:18.6962352Z               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-05T21:18:18.6962819Z   File "/home/runner/work/IMPLEMENTAUDIT.md/IMPLEMENTAUDIT.md/scripts/load-work-graph-c5-executor.py", line 885, in __init__
+2026-12-05T21:18:18.6963346Z     raise ValueError('Unsupported fixed C5 execution member: '+name)
+2026-12-05T21:18:18.6963857Z ValueError: Unsupported fixed C5 execution member: skills/implementaudit/scripts/compile-work-graph.py
+2026-12-05T21:18:18.7029265Z ##[error]Process completed with exit code 1.
+2026-12-05T21:18:18.7071932Z ##[group]Run /usr/bin/python3.12 -I -S -B -c 'import runpy; probe=runpy.run_path("tests/work-graph-continuity-cases.py"); probe["require_host"]()' --require-supported-host
+2026-12-05T21:18:18.7072839Z [36;1m/usr/bin/python3.12 -I -S -B -c 'import runpy; probe=runpy.run_path("tests/work-graph-continuity-cases.py"); probe["require_host"]()' --require-supported-host[0m
+2026-12-05T21:18:18.7100457Z shell: /usr/bin/bash -e {0}
+2026-12-05T21:18:18.7100818Z ##[endgroup]
+2026-12-05T21:18:19.2904264Z continuity transport host disposition: SUPPORTED_CONSTRUCTED_TRANSPORT
+2026-12-05T21:18:19.3123770Z ##[group]Run sudo apt-get update
+2026-12-05T21:18:19.3124233Z [36;1msudo apt-get update[0m
+2026-12-05T21:18:19.3124535Z [36;1msudo apt-get install --yes ripgrep[0m
+2026-12-05T21:18:19.3125001Z [36;1mpython -m pip install --disable-pip-version-check --no-deps --requirement requirements-release.txt[0m
+2026-12-05T21:18:19.3125494Z [36;1mrg --version[0m
+2026-12-05T21:18:19.3153424Z shell: /usr/bin/bash -e {0}
+2026-12-05T21:18:19.3153797Z ##[endgroup]
+2026-12-05T21:18:19.4171703Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [152 B]
+2026-12-05T21:18:19.4365861Z Hit:2 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble InRelease
+2026-12-05T21:18:19.4397740Z Get:3 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+2026-12-05T21:18:19.4451757Z Get:4 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB]
+2026-12-05T21:18:19.4875149Z Get:5 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+2026-12-05T21:18:19.5241628Z Get:6 https://packages.microsoft.com/ubuntu/24.04/prod noble InRelease [3600 B]
+2026-12-05T21:18:19.5484878Z Get:7 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1540 kB]
+2026-12-05T21:18:19.5725597Z Get:8 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-updates/main Translation-en [326 kB]
+2026-12-05T21:18:19.5771261Z Get:9 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [1730 kB]
+2026-12-05T21:18:19.5898006Z Get:10 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-updates/universe Translation-en [348 kB]
+2026-12-05T21:18:19.5939189Z Get:11 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages [2069 kB]
+2026-12-05T21:18:19.6080687Z Get:12 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-updates/restricted Translation-en [470 kB]
+2026-12-05T21:18:19.6139179Z Get:13 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Packages [59.6 kB]
+2026-12-05T21:18:19.6169031Z Get:14 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-updates/multiverse Translation-en [15.1 kB]
+2026-12-05T21:18:19.6202159Z Get:15 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-backports/universe amd64 Packages [31.2 kB]
+2026-12-05T21:18:19.6268858Z Get:16 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-security/main amd64 Packages [1264 kB]
+2026-12-05T21:18:19.6384384Z Get:17 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-security/main Translation-en [250 kB]
+2026-12-05T21:18:19.6427830Z Get:18 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1258 kB]
+2026-12-05T21:18:19.6510845Z Get:19 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-security/universe Translation-en [257 kB]
+2026-12-05T21:18:19.6553247Z Get:20 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-security/restricted amd64 Packages [1916 kB]
+2026-12-05T21:18:19.6717808Z Get:21 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-security/restricted Translation-en [435 kB]
+2026-12-05T21:18:19.6779178Z Get:22 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-security/multiverse amd64 Packages [54.3 kB]
+2026-12-05T21:18:19.6796431Z Get:23 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-security/multiverse Translation-en [13.2 kB]
+2026-12-05T21:18:19.6822939Z Get:24 https://packages.microsoft.com/ubuntu/24.04/prod noble/main amd64 Packages [903 kB]
+2026-12-05T21:18:19.7757584Z Get:25 https://packages.microsoft.com/ubuntu/24.04/prod noble/main arm64 Packages [825 kB]
+2026-12-05T21:18:30.1797868Z Fetched 14.1 MB in 1s (11.8 MB/s)
+2026-12-05T21:18:31.2592535Z Reading package lists...
+2026-12-05T21:18:31.2927011Z Reading package lists...
+2026-12-05T21:18:31.5366636Z Building dependency tree...
+2026-12-05T21:18:31.5373587Z Reading state information...
+2026-12-05T21:18:31.6979000Z The following NEW packages will be installed:
+2026-12-05T21:18:31.6979732Z   ripgrep
+2026-12-05T21:18:31.7133216Z 0 upgraded, 1 newly installed, 0 to remove and 60 not upgraded.
+2026-12-05T21:18:31.7133993Z Need to get 1551 kB of archives.
+2026-12-05T21:18:31.7134639Z After this operation, 5335 kB of additional disk space will be used.
+2026-12-05T21:18:31.7135155Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [152 B]
+2026-12-05T21:18:31.8001441Z Get:2 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble/universe amd64 ripgrep amd64 14.1.0-1 [1551 kB]
+2026-12-05T21:18:32.9721751Z Fetched 1551 kB in 0s (4548 kB/s)
+2026-12-05T21:18:33.0557355Z Selecting previously unselected package ripgrep.
+2026-12-05T21:18:33.4053286Z (Reading database ... 
+2026-12-05T21:18:33.4053640Z (Reading database ... 5%
+2026-12-05T21:18:33.4054110Z (Reading database ... 10%
+2026-12-05T21:18:33.4054368Z (Reading database ... 15%
+2026-12-05T21:18:33.4054629Z (Reading database ... 20%
+2026-12-05T21:18:33.4054873Z (Reading database ... 25%
+2026-12-05T21:18:33.4055099Z (Reading database ... 30%
+2026-12-05T21:18:33.4055312Z (Reading database ... 35%
+2026-12-05T21:18:33.4055568Z (Reading database ... 40%
+2026-12-05T21:18:33.4055874Z (Reading database ... 45%
+2026-12-05T21:18:33.4056124Z (Reading database ... 50%
+2026-12-05T21:18:33.4512900Z (Reading database ... 55%
+2026-12-05T21:18:33.7721912Z (Reading database ... 60%
+2026-12-05T21:18:33.8579105Z (Reading database ... 65%
+2026-12-05T21:18:33.9361564Z (Reading database ... 70%
+2026-12-05T21:18:33.9869018Z (Reading database ... 75%
+2026-12-05T21:18:34.3421592Z (Reading database ... 80%
+2026-12-05T21:18:35.6344124Z (Reading database ... 85%
+2026-12-05T21:18:36.9366585Z (Reading database ... 90%
+2026-12-05T21:18:37.5105554Z (Reading database ... 95%
+2026-12-05T21:18:37.5106143Z (Reading database ... 100%
+2026-12-05T21:18:37.5106868Z (Reading database ... 216822 files and directories currently installed.)
+2026-12-05T21:18:37.5150505Z Preparing to unpack .../ripgrep_14.1.0-1_amd64.deb ...
+2026-12-05T21:18:37.5169111Z Unpacking ripgrep (14.1.0-1) ...
+2026-12-05T21:18:37.5655030Z Setting up ripgrep (14.1.0-1) ...
+2026-12-05T21:18:37.5673388Z Processing triggers for man-db (2.12.0-4build2) ...
+2026-12-05T21:18:37.5694339Z Not building database; man-db/auto-update is not 'true'.
+2026-12-05T21:18:38.2886152Z 
+2026-12-05T21:18:38.2887228Z Running kernel seems to be up-to-date.
+2026-12-05T21:18:38.2887551Z 
+2026-12-05T21:18:38.2887696Z No services need to be restarted.
+2026-12-05T21:18:38.2887848Z 
+2026-12-05T21:18:38.2887977Z No containers need to be restarted.
+2026-12-05T21:18:38.2888116Z 
+2026-12-05T21:18:38.2888294Z No user sessions are running outdated binaries.
+2026-12-05T21:18:38.2888493Z 
+2026-12-05T21:18:38.2888657Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+2026-12-05T21:18:39.8167396Z Defaulting to user installation because normal site-packages is not writeable
+2026-12-05T21:18:41.2185887Z Collecting zopfli==0.2.3.post1 (from -r requirements-release.txt (line 1))
+2026-12-05T21:18:41.2663001Z   Downloading zopfli-0.2.3.post1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (2.9 kB)
+2026-12-05T21:18:41.2842711Z Downloading zopfli-0.2.3.post1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (851 kB)
+2026-12-05T21:18:41.3415207Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 851.1/851.1 kB 15.2 MB/s eta 0:00:00
+2026-12-05T21:18:41.3466053Z Installing collected packages: zopfli
+2026-12-05T21:18:41.3622323Z Successfully installed zopfli-0.2.3.post1
+2026-12-05T21:18:41.4190797Z ripgrep 14.1.0
+2026-12-05T21:18:41.4190973Z 
+2026-12-05T21:18:41.4191322Z features:-simd-accel,+pcre2
+2026-12-05T21:18:41.4191664Z simd(compile):+SSE2,-SSSE3,-AVX2
+2026-12-05T21:18:41.4192052Z simd(runtime):+SSE2,+SSSE3,+AVX2
+2026-12-05T21:18:41.4192247Z 
+2026-12-05T21:18:41.4192406Z PCRE2 10.42 is available (JIT is available)
+2026-12-05T21:18:41.4231732Z ##[group]Run git diff --check HEAD^ HEAD
+2026-12-05T21:18:41.4232192Z [36;1mgit diff --check HEAD^ HEAD[0m
+2026-12-05T21:18:41.4261017Z shell: /usr/bin/bash -e {0}
+2026-12-05T21:18:41.4261363Z ##[endgroup]
+2026-12-05T21:18:41.4815425Z ##[group]Run python -m json.tool .codex-plugin/plugin.json >/dev/null
+2026-12-05T21:18:41.4816042Z [36;1mpython -m json.tool .codex-plugin/plugin.json >/dev/null[0m
+2026-12-05T21:18:41.4816822Z [36;1mpython -m json.tool .claude-plugin/plugin.json >/dev/null[0m
+2026-12-05T21:18:41.4817447Z [36;1mpython -m json.tool .claude-plugin/marketplace.json >/dev/null[0m
+2026-12-05T21:18:41.4818034Z [36;1mpython -m json.tool package/implementaudit-package.json >/dev/null[0m
+2026-12-05T21:18:41.4852809Z shell: /usr/bin/bash -e {0}
+2026-12-05T21:18:41.4853259Z ##[endgroup]
+2026-12-05T21:18:41.5863796Z ##[group]Run bash scripts/verify-package.sh
+2026-12-05T21:18:41.5864152Z [36;1mbash scripts/verify-package.sh[0m
+2026-12-05T21:18:41.5890408Z shell: /usr/bin/bash -e {0}
+2026-12-05T21:18:41.5890716Z ##[endgroup]
+2026-12-05T21:18:41.8602585Z check-installed-payload-self-contained: ok
+2026-12-05T21:18:43.3925705Z generate-readme-diagrams: check ok
+2026-12-05T21:18:43.4173187Z generate-readme-diagrams: check ok
+2026-12-05T21:18:43.4287436Z verify-readme-diagrams-rendered: NOT_APPLICABLE (no diagram projection change)
+2026-12-05T21:18:43.4479962Z check-readme-toc: ok
+2026-12-05T21:18:55.8458908Z check-audit-retention: ok
+2026-12-05T21:18:55.8734387Z check-agents-bootstrap-budget: ok (306 lines, 15140 bytes)
+2026-12-05T21:18:55.9956213Z check-planner-stages: ok
+2026-12-05T21:18:56.0149289Z check-marker-order: ok
+2026-12-05T21:18:56.0425519Z check-routing: ok
+2026-12-05T21:18:56.3627199Z check-audit-object-routing-contract: ok
+2026-12-05T21:18:56.3824729Z check-capability-parity-contract: ok
+2026-12-05T21:18:56.4148354Z check-dogfood-bootstrap-contract: ok
+2026-12-05T21:18:56.4832627Z check-installed-payload-self-contained: ok
+2026-12-05T21:18:56.7934326Z check-safeguard-restoration: ok
+2026-12-05T21:18:59.1301707Z check-native-integration: ok
+2026-12-05T21:18:59.3079002Z check-sidecar-boundaries: ok
+2026-12-05T21:19:39.8349891Z check-public-claim-boundaries: ok
+2026-12-05T21:19:41.8231220Z check-package-shape-claims: ok
+2026-12-05T21:19:41.8897198Z package-contract: ok
+2026-12-05T21:19:41.9217582Z check-plan-quality-contract: ok
+2026-12-05T21:19:42.0934046Z check-skill-layout-contract: ok
+2026-12-05T21:19:42.1594441Z payload path hygiene: ok
+2026-12-05T21:19:42.2219136Z bootstrap-route: verified source owner; semantic reserve 749 bytes >= 741
+2026-12-05T21:19:42.2292561Z check-skill-bootstrap-budget: ok (401 lines, 21251 bytes; budget 450 lines/22000 bytes)
+2026-12-05T21:19:42.2589111Z check-lean-discipline: ok
+2026-12-05T21:19:42.3905698Z check-terminology-integration: ok
+2026-12-05T21:19:43.1416172Z check-added-lines-clean: ok
+2026-12-05T21:19:49.8780110Z lean-discipline.test: ok (17/17)
+2026-12-05T21:19:49.8972273Z andon-class-contract: ok (13 classes, 3 files consistent, 7 boundary fixtures)
+2026-12-05T21:19:50.0287843Z andon-class-contract: negative controls ok (3 mutations rejected)
+2026-12-05T21:19:50.1010829Z continuity-contract.test: SKILL.md discovery description missing pre-load continuity fence
+2026-12-05T21:19:50.1025933Z ##[error]Process completed with exit code 1.
+2026-12-05T21:19:50.1058259Z ##[group]Run sudo --preserve-env=GITHUB_ACTIONS,RUNNER_ENVIRONMENT /usr/bin/python3.12 -I -S -B scripts/qualify-work-graph-c5-setup.py --finalize-hosted-bwrap-policy
+2026-12-05T21:19:50.1059766Z [36;1msudo --preserve-env=GITHUB_ACTIONS,RUNNER_ENVIRONMENT /usr/bin/python3.12 -I -S -B scripts/qualify-work-graph-c5-setup.py --finalize-hosted-bwrap-policy[0m
+2026-12-05T21:19:50.1087383Z shell: /usr/bin/bash -e {0}
+2026-12-05T21:19:50.1087662Z ##[endgroup]
+2026-12-05T21:19:50.2341709Z {"kernel_policy_unloaded": false, "loaded": {"implementaudit-c5-bwrap-v1": {"attach": "<unknown>", "mode": "enforce", "sha256": "c7e6cf7fed403be06e8714dc9cde0ad2c8091d9b5f2808f24d409b880b9d9ff9"}, "implementaudit-c5-unpriv-bwrap-v1": {"attach": "implementaudit-c5-unpriv-bwrap-v1", "mode": "enforce", "sha256": "363a0c89250d404cf6f18b30f30a3d9fb7879754f9bb89520b8659098e327ed3"}}, "observation_limit": "SNAPSHOT_ONLY_NOT_LAUNCH_EXCLUSION", "profile_sha256": "b3f303f76b8f2c097f92ca5e41b6e0126cd34a10df1d5d0e67b9e86e92e322af", "receipt_unlinked": false, "retained_until": "EPHEMERAL_VM_DISPOSAL", "scope": "EPHEMERAL_CI_BWRAP_POLICY_OBSERVATION_ONLY", "status": "ACTIVE_POLICY_AND_RECEIPT_RETAINED"}
+2026-12-05T21:19:50.2491363Z Post job cleanup.
+2026-12-05T21:19:50.3125414Z [command]/usr/bin/git version
+2026-12-05T21:19:50.3186832Z git version 2.56.1
+2026-12-05T21:19:50.3212443Z Temporarily overriding HOME='/home/runner/work/_temp/56e6c4e3-6035-41f6-a817-7a9cd057b9dd' before making global git config changes
+2026-12-05T21:19:50.3213656Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T21:19:50.3219724Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/IMPLEMENTAUDIT.md/IMPLEMENTAUDIT.md
+2026-12-05T21:19:50.3251452Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T21:19:50.3275356Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T21:19:50.3446655Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T21:19:50.3466355Z http.https://github.com/.extraheader
+2026-12-05T21:19:50.3474096Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-05T21:19:50.3500756Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T21:19:50.3679483Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T21:19:50.3703946Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T21:19:50.4001790Z Cleaning up orphan processes
+2026-12-05T21:19:50.4249516Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

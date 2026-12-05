@@ -1,0 +1,733 @@
+{
+  "schema": "r0034-independent-remote-checkpoint-receiving-v1",
+  "received_at_utc": "2026-12-05T23:02:21.101034+00:00",
+  "repository": "theislampill/IMPLEMENTAUDIT.md",
+  "evidence_commit": "3bb1af589287fd2bb4c78ba2a2f40a76b1dc668c",
+  "evidence_tree": "6c126e82ffee179cfe83a78aeb2936aa6184cd96",
+  "ordered_parents": [
+    "b73e435dbe4ef0cc1325c44e088ff217dc17ffe7",
+    "1fc42e7a16ff5277c977938e472ae07b8f112896"
+  ],
+  "source_commit": "b73e435dbe4ef0cc1325c44e088ff217dc17ffe7",
+  "source_tree": "e4eb19cf873d9e2204c40fe03112fdddb232e5af",
+  "source_of_received_bytes": "fresh bare Git receiver; no alternates; exact remote commit, tree and blobs",
+  "new_file_count": 30,
+  "preserved_file_count": 48,
+  "total_file_count": 78,
+  "total_bytes": 17643067,
+  "new_bytes": 13431060,
+  "preserved_bytes": 4212007,
+  "exact_path_population": true,
+  "all_modes_equal": true,
+  "all_bytes_equal": true,
+  "commit_and_tree_object_ids_recomputed": true,
+  "result": "PASS",
+  "files": [
+    {
+      "path": "docs/integration/r0034-app-publication-20261205/ANCESTRY-historical_test.json",
+      "population": "preserved",
+      "mode": "100644",
+      "git_blob": "f244a0ccd031b620c66e77763bd9ffd5068500f5",
+      "bytes": 5974,
+      "sha256": "01ba91e79467ce98002565ede814add3b082e29b939257e56a077e193e09dbdb",
+      "byte_comparison": "PASS"
+    },
+    {
+      "path": "docs/integration/r0034-app-publication-20261205/ANCESTRY-prior_head.json",
+      "population": "preserved",
+      "mode": "100644",
+      "git_blob": "020e650c68d5085e84408c70d7dd4a2803cc25b7",
+      "bytes": 14707,
+      "sha256": "e9414e708321a09d8f2c44ecece48d3aca2f91a2b29fc489b5d2877ad4589098",
+      "byte_comparison": "PASS"
+    },
+    {
+      "path": "docs/integration/r0034-app-publication-20261205/ARTIFACTS.json",
+      "population": "preserved",
+      "mode": "100644",
+      "git_blob": "c2f300e188fe83d94c5ea7e436fc1c38372f7e6a",
+      "bytes": 1203,
+      "sha256": "8c4fddf7492a3feccfea630dff8b1f3146574ae9eed3009d9d39dfcb2c267cae",
+      "byte_comparison": "PASS"
+    },
+    {
+      "path": "docs/integration/r0034-app-publication-20261205/BUILD.json",
+      "population": "preserved",
+      "mode": "100644",
+      "git_blob": "253551ea3a19f5e679c362f8f4af435487b785d0",
+      "bytes": 916,
+      "sha256": "33d644099b2b1c3a81ac2c1c0a71dbca074101a8eb04014efb1ac45cf5732f6c",
+      "byte_comparison": "PASS"
+    },
+    {
+      "path": "docs/integration/r0034-app-publication-20261205/DECISION-BINDINGS.json",
+      "population": "preserved",
+      "mode": "100644",
+      "git_blob": "a50f6039d7efa1227593edd513ce8b2a82b1a4aa",
+      "bytes": 10172,
+      "sha256": "f4b768124837d5ab5acc97125eda0294e21a30e98a9fbdd96a20b9fa65f6cf55",
+      "byte_comparison": "PASS"
+    },
+    {
+      "path": "docs/integration/r0034-app-publication-20261205/DECISION-BINDINGS.md",
+      "population": "preserved",
+      "mode": "100644",
+      "git_blob": "fb24e7ce7b63efee8ceb5d54b3798c041cd9acd3",
+      "bytes": 5419,
+      "sha256": "2411a39d8a3e5fc4cc6d586408eba696d4794cb9695601db15535a6a9badff3b",
+      "byte_comparison": "PASS"
+    },
+    {
+      "path": "docs/integration/r0034-app-publication-20261205/FILES.json",
+      "population": "preserved",
+      "mode": "100644",
+      "git_blob": "a562622448238f78c43f9b354ded078ffed65092",
+      "bytes": 6923,
+      "sha256": "e73d5f48f6a43ecb1099218b4bc636697f2afdf5e723f0d0cdcbd5901225b127",
+      "byte_comparison": "PASS"
+    },
+    {
+      "path": "docs/integration/r0034-app-publication-20261205/IMPLEMENTAUDIT.plugin.zip",
+      "population": "preserved",
+      "mode": "100644",
+      "git_blob": "da088fb83d73ea4b3e70ea42cb6282663a65ed9a",
+      "bytes": 652491,
+      "sha256": "009e9622b50d22197d71e1a9a470eab5d610ee51deb5b0a749fe0eee621e4718",
+      "byte_comparison": "PASS"
+    },
+    {
+      "path": "docs/integration/r0034-app-publication-20261205/IMPLEMENTAUDIT.skill",
+      "population": "preserved",
+      "mode": "100644",
+      "git_blob": "cac05bf483661f901645981191c63c159560aa9f",
+      "bytes": 652874,
+      "sha256": "5cec2977910e992ecec64e77fb2848607668a78c08b7b4957b503bc9c89fa357",
+      "byte_comparison": "PASS"
+    },
+    {
+      "path": "docs/integration/r0034-app-publication-20261205/PARENT-WHITESPACE.json",
+      "population": "preserved",
+      "mode": "100644",
+      "git_blob": "5f4115c2abdbafc6558559ebc0731262d7646b79",
+      "bytes": 420,
+      "sha256": "5c8bd92909b7d7071f2f0cee4d13c4e949429de5fdc1ed656c36d3d645129dd3",
+      "byte_comparison": "PASS"
+    },
+    {
+      "path": "docs/integration/r0034-app-publication-20261205/PUBLICATION-AUTHORITY.json",
+      "population": "preserved",
+      "mode": "100644",
+      "git_blob": "7389735e0d8b54994b6f1e038db59bfe276f8419",
+      "bytes": 1323,
+      "sha256": "39f7b7c9c968c60a0c2ad363d2b693d69f3006f7b098dc821a386f027972229f",
+      "byte_comparison": "PASS"
+    },
+    {
+      "path": "docs/integration/r0034-app-publication-20261205/REPORT.md",
+      "population": "preserved",
+      "mode": "100644",
+      "git_blob": "f10af891bf3f038f38323b3ffe270774c21daecd",
+      "bytes": 10015,
+      "sha256": "40c890e8a739991dc97463e0cd90c0ad8df7e1dbf4a7f007457821aeeb6368e0",
+      "byte_comparison": "PASS"
+    },
+    {
+      "path": "docs/integration/r0034-app-publication-20261205/SOURCE-COMMIT.json",
+      "population": "preserved",
+      "mode": "100644",
+      "git_blob": "41f0326d460a01d5629d3193df0c0c5b128b3f5d",
+      "bytes": 2177,
+      "sha256": "58cfd97cddfc649ea664686e616ed31379a611b17abfa8b30ab52d5d650a5757",
+      "byte_comparison": "PASS"
+    },
+    {
+      "path": "docs/integration/r0034-app-publication-20261205/SOURCE-EQUIVALENCE.json",
+      "population": "preserved",
+      "mode": "100644",
+      "git_blob": "865d13df9643328b56868e9667ab237a17d57c3c",
+      "bytes": 425,
+      "sha256": "072e17d9f8c8219fbdba61319a9412d15e417080d0c39b7d7bb4890b8fbdfc7d",
+      "byte_comparison": "PASS"
+    },
+    {
+      "path": "docs/integration/r0034-app-publication-20261205/STAGING-VALIDATION.json",
+      "population": "preserved",
+      "mode": "100644",
+      "git_blob": "8aab53c3abdcca6b24b54337725ee4a066d5de95",
+      "bytes": 15015,
+      "sha256": "1af9d2334ab7b8ed7b7c66b65156e5d3c5adfd435a353b00aee2d06e708825e8",
+      "byte_comparison": "PASS"
+    },
+    {
+      "path": "docs/integration/r0034-app-publication-20261205/build.py",
+      "population": "preserved",
+      "mode": "100644",
+      "git_blob": "d19d699b749f0d68db3463a6dd4cd735ebcc460f",
+      "bytes": 2370,
+      "sha256": "99210ed75a02c8445d478336ed3b965ce9786c9cf5fb06e909ba8dd35f203cbe",
+      "byte_comparison": "PASS"
+    },
+    {
+      "path": "docs/integration/r0034-app-publication-20261205/build.stderr",
+      "population": "preserved",
+      "mode": "100644",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_comparison": "PASS"
+    },
+    {
+      "path": "docs/integration/r0034-app-publication-20261205/build.stdout",
+      "population": "preserved",
+      "mode": "100644",
+      "git_blob": "43cc8dc1adadb903faf2c15ee954640d3685d98e",
+      "bytes": 276,
+      "sha256": "9d11418504d7eabb253b98131efd4291342f08d9bf384ea5ec968f63fe3a7275",
+      "byte_comparison": "PASS"
+    },
+    {
+      "path": "docs/integration/r0034-app-publication-20261205/metadata-history/REVIEW.md",
+      "population": "preserved",
+      "mode": "100644",
+      "git_blob": "2e9ac9949d7e1b2e051af0ae9c339c2df28a1e06",
+      "bytes": 7464,
+      "sha256": "b4dc8e1592da16f6a5a198ee018cfb976556ebca6963e03ffc62e8b148d353e6",
+      "byte_comparison": "PASS"
+    },
+    {
+      "path": "docs/integration/r0034-app-publication-20261205/metadata-history/receiving.json",
+      "population": "preserved",
+      "mode": "100644",
+      "git_blob": "93e047ec240d2ce8b3fc1cfdd032db914a3ad0f1",
+      "bytes": 4377,
+      "sha256": "bd3f4b0f8bf5dfcfa18d2cde34eeeda350217fb9b90798762f198ece493ac0c2",
+      "byte_comparison": "PASS"
+    },
+    {
+      "path": "docs/integration/r0034-app-publication-20261205/projection-review/PUBLICATION-BASELINE-1DE.json",
+      "population": "preserved",
+      "mode": "100644",
+      "git_blob": "03b23661b67231f22fd1bb8e75fd15f3a8b34d53",
+      "bytes": 106298,
+      "sha256": "942b0c8a7fea1d2a518129ce057332f73890d1323286b4fcc40ee1996c2b67a5",
+      "byte_comparison": "PASS"
+    },
+    {
+      "path": "docs/integration/r0034-app-publication-20261205/projection-review/PUBLICATION-COMMIT.raw",
+      "population": "preserved",
+      "mode": "100644",
+      "git_blob": "e29643d9d6afae8fe8bdcf54eea6f21007483a9a",
+      "bytes": 1076,
+      "sha256": "7a66ad378ee5af45880dac962920c88166dfa5d4ad32edfb7c2ffd164ab2e6dd",
+      "byte_comparison": "PASS"
+    },
+    {
+      "path": "docs/integration/r0034-app-publication-20261205/projection-review/PUBLICATION-RECEIPT.json",
+      "population": "preserved",
+      "mode": "100644",
+      "git_blob": "138e82f8f1cfa2b8d44e642087d3f47f108c8811",
+      "bytes": 60950,
+      "sha256": "f027958f4e4cd5d86167c3e2090163accd4f40654dad0cd287fd7f6c6d8d9975",
+      "byte_comparison": "PASS"
+    },
+    {
+      "path": "docs/integration/r0034-app-publication-20261205/projection-review/PUBLICATION-RECEIVING.md",
+      "population": "preserved",
+      "mode": "100644",
+      "git_blob": "ab639e34fd8c130d46ae002cfd941ab432fa5951",
+      "bytes": 6588,
+      "sha256": "91cb5b67dd9cba9fa03a4054ff9610d9a3a34bb02986860b07fdcd0fa0b35a16",
+      "byte_comparison": "PASS"
+    },
+    {
+      "path": "docs/integration/r0034-app-publication-20261205/projection-review/PUBLICATION-ROOT-TREE.raw",
+      "population": "preserved",
+      "mode": "100644",
+      "git_blob": "b0faecd2dd7cfa51c165943c0ea9dabb3211efc1",
+      "bytes": 910,
+      "sha256": "4ac538b03723e8f2e01c45795b3026c6a325292f5e4e701ed4420171c3252de9",
+      "byte_comparison": "PASS"
+    },
+    {
+      "path": "docs/integration/r0034-app-publication-20261205/projection-review/receive-publication.py",
+      "population": "preserved",
+      "mode": "100644",
+      "git_blob": "ea5c2e0545c07a380cc9c03079c869d65b26b738",
+      "bytes": 9912,
+      "sha256": "8a43fc150fc8ba44159b0aae0df4394c84ecc8f6d400f3588c2e4c0bcee35834",
+      "byte_comparison": "PASS"
+    },
+    {
+      "path": "docs/integration/r0034-app-publication-20261205/validator.stderr",
+      "population": "preserved",
+      "mode": "100644",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_comparison": "PASS"
+    },
+    {
+      "path": "docs/integration/r0034-app-publication-20261205/validator.stdout",
+      "population": "preserved",
+      "mode": "100644",
+      "git_blob": "bff765fd541fb9563ef683506b3f1eb10a0b31ed",
+      "bytes": 16,
+      "sha256": "db349825903d66adffea3ecf1bd8e1803043e8a71cf1a051235dabc5371f5bb0",
+      "byte_comparison": "PASS"
+    },
+    {
+      "path": "docs/integration/r0034-canonical-convergence-20261205/ACCOUNT-TARGET-PREPARATION.json",
+      "population": "new",
+      "mode": "100644",
+      "git_blob": "f0d8d43692c2d4f50716e26cbacf41c940c1f55c",
+      "bytes": 622,
+      "sha256": "bec455952fa89c894b96c92bb7c6bb1b8a6260b8d4f651961df05592f491ad1f",
+      "byte_comparison": "PASS"
+    },
+    {
+      "path": "docs/integration/r0034-canonical-convergence-20261205/ARTIFACTS.json",
+      "population": "new",
+      "mode": "100644",
+      "git_blob": "29f384fa08b435adf07b10346e2ae521aa95033f",
+      "bytes": 1125,
+      "sha256": "fd0141c4806a64e1f2df6268d425b3ed9a9aa693d3df61b2ee97857328063a78",
+      "byte_comparison": "PASS"
+    },
+    {
+      "path": "docs/integration/r0034-canonical-convergence-20261205/C5-REPORT.md",
+      "population": "new",
+      "mode": "100644",
+      "git_blob": "1940f279eaf44851116f1603c7a8517c1d46d02d",
+      "bytes": 11637,
+      "sha256": "a3b21aec4dd92c38ade8c84276da63904b8297a91dbd0618987c5627924390e6",
+      "byte_comparison": "PASS"
+    },
+    {
+      "path": "docs/integration/r0034-canonical-convergence-20261205/CONSOLIDATED-SOURCE.bundle",
+      "population": "new",
+      "mode": "100644",
+      "git_blob": "e24d87125ad9c59339452afe0da2f08ac81f0751",
+      "bytes": 82284,
+      "sha256": "875d0580c1caac8c44ff13b4439876a6e2540b9e4ca9049b13d4ff79629e70b7",
+      "byte_comparison": "PASS"
+    },
+    {
+      "path": "docs/integration/r0034-canonical-convergence-20261205/CONTINUITY-REPORT.md",
+      "population": "new",
+      "mode": "100644",
+      "git_blob": "af9276f16724d73c48336fc83268acaf6cd1b7e6",
+      "bytes": 7919,
+      "sha256": "7e4aa12deae086c2875b0b1e3fe0e9fccd58300df21378e9606fa7debaea7cd8",
+      "byte_comparison": "PASS"
+    },
+    {
+      "path": "docs/integration/r0034-canonical-convergence-20261205/CURRENT-STATE.json",
+      "population": "new",
+      "mode": "100644",
+      "git_blob": "6a2a1e837318868796eb3a1d27df8f137990199c",
+      "bytes": 830,
+      "sha256": "5d89cd51460470960b303ce5fc32c7a1f59df54e1c13ca9088b48c863b64f65d",
+      "byte_comparison": "PASS"
+    },
+    {
+      "path": "docs/integration/r0034-canonical-convergence-20261205/DECISION-BINDINGS.json",
+      "population": "new",
+      "mode": "100644",
+      "git_blob": "b4b38547f01c88e98ddc769eb4e4900becc5a27e",
+      "bytes": 6013,
+      "sha256": "616cd741b0a5272bbf7d9504df06b905a96f396cef03f2e4ea744681988a1ee1",
+      "byte_comparison": "PASS"
+    },
+    {
+      "path": "docs/integration/r0034-canonical-convergence-20261205/DECISION-BINDINGS.md",
+      "population": "new",
+      "mode": "100644",
+      "git_blob": "225edb6fd769c3ff0c6338fdee94b3605d7ac5ac",
+      "bytes": 3671,
+      "sha256": "ef3f099a0de1ea1f4572eddd8b96bdb97c7b91642925d05d96f6c92d1d013020",
+      "byte_comparison": "PASS"
+    },
+    {
+      "path": "docs/integration/r0034-canonical-convergence-20261205/FILES.json",
+      "population": "new",
+      "mode": "100644",
+      "git_blob": "3f310a1d62984578d88f41b4ccbd323ac42643ca",
+      "bytes": 7283,
+      "sha256": "6c3005f686dedf060f1aeac08f31bb539b20e1f5da528ea3a20bbf123c80eea7",
+      "byte_comparison": "PASS"
+    },
+    {
+      "path": "docs/integration/r0034-canonical-convergence-20261205/IMPLEMENTAUDIT.plugin.zip",
+      "population": "new",
+      "mode": "100644",
+      "git_blob": "789fe160f14ae40a2ee340a4891d75e30ea877cd",
+      "bytes": 652301,
+      "sha256": "a6572af5f9ae57ba10953f097c94763e7caa8dab2d76994a9bd1a4f405b1409e",
+      "byte_comparison": "PASS"
+    },
+    {
+      "path": "docs/integration/r0034-canonical-convergence-20261205/IMPLEMENTAUDIT.skill",
+      "population": "new",
+      "mode": "100644",
+      "git_blob": "01e9f47b0440d92a30d8c0f8f252372a774ceb55",
+      "bytes": 652721,
+      "sha256": "f97381781542084396779aabc4adfea6e4a93517a471158d841c1f37774e4c8e",
+      "byte_comparison": "PASS"
+    },
+    {
+      "path": "docs/integration/r0034-canonical-convergence-20261205/INDEPENDENT-REVIEW.md",
+      "population": "new",
+      "mode": "100644",
+      "git_blob": "a8f69b559314f58377747fe8839806c63db31d1a",
+      "bytes": 19817,
+      "sha256": "cb1d60c36adf65075d728de246b8f3a19b8dcfd3a88303b8fbb4437b3c80054e",
+      "byte_comparison": "PASS"
+    },
+    {
+      "path": "docs/integration/r0034-canonical-convergence-20261205/LOCAL-QUALIFICATION.json",
+      "population": "new",
+      "mode": "100644",
+      "git_blob": "78736a815cdd224c148e72a0c017b56d0f7c06b9",
+      "bytes": 12899,
+      "sha256": "12c2290c92ac75bd5c5aa2f455c3c013d4b6c07a5e962279d91d8a28b6fec1f9",
+      "byte_comparison": "PASS"
+    },
+    {
+      "path": "docs/integration/r0034-canonical-convergence-20261205/OWNER-CONTINUATION.txt",
+      "population": "new",
+      "mode": "100644",
+      "git_blob": "becb2a6656d7f62f92a501bc8341ccb0224bcf48",
+      "bytes": 2838,
+      "sha256": "9f0995a0d379046a290861a2c30f63b5c3374f1a06e232684da8c1ddd76b1f2b",
+      "byte_comparison": "PASS"
+    },
+    {
+      "path": "docs/integration/r0034-canonical-convergence-20261205/PUBLICATION-AUTHORITY.json",
+      "population": "new",
+      "mode": "100644",
+      "git_blob": "157a19a48be8e1a2b5e806a8dc65374f037d8d29",
+      "bytes": 1050,
+      "sha256": "4749e747103ff69edd492fec45d84f02b59898d37cc31fc492f774ffe9da11b8",
+      "byte_comparison": "PASS"
+    },
+    {
+      "path": "docs/integration/r0034-canonical-convergence-20261205/PUBLICATION-RECEIVING.json",
+      "population": "new",
+      "mode": "100644",
+      "git_blob": "6344d01ac70291de0d1a4a3ca56b1016e4cb10c4",
+      "bytes": 4450,
+      "sha256": "1a9082842aac0a5368f6ff4c40a101462f9e88281c15ea4c14c312590d0c0a06",
+      "byte_comparison": "PASS"
+    },
+    {
+      "path": "docs/integration/r0034-canonical-convergence-20261205/PUBLICATION-RECEIVING.md",
+      "population": "new",
+      "mode": "100644",
+      "git_blob": "39ba3fdfe04710eaf2f8cb1a91ca15ae9b8d41be",
+      "bytes": 4910,
+      "sha256": "e4ae0269b2ca45c2d02eb7cb054b271f1505ae2a9fe380db2ad15be3dcbc50fc",
+      "byte_comparison": "PASS"
+    },
+    {
+      "path": "docs/integration/r0034-canonical-convergence-20261205/RECOVERY.md",
+      "population": "new",
+      "mode": "100644",
+      "git_blob": "2bd2bca4af55c7f7a60caadd7adaf73a2b45382b",
+      "bytes": 4113,
+      "sha256": "284dd7a4eff32b23cd4027900a6ec194776916d472a2dde82a870d82ea086495",
+      "byte_comparison": "PASS"
+    },
+    {
+      "path": "docs/integration/r0034-canonical-convergence-20261205/REPORT.md",
+      "population": "new",
+      "mode": "100644",
+      "git_blob": "6b2a239853545be0a45e5dfb96e60e1d7acff899",
+      "bytes": 11643,
+      "sha256": "cefa952f221ebd1ec8bf2ad0cdc69d7ad7c15ffbbb9409252660929810b3e9eb",
+      "byte_comparison": "PASS"
+    },
+    {
+      "path": "docs/integration/r0034-canonical-convergence-20261205/SOURCE-COMMIT.raw",
+      "population": "new",
+      "mode": "100644",
+      "git_blob": "985a49dc70456f0b67b87c2724df03673b114c6c",
+      "bytes": 904,
+      "sha256": "bcc5b8244ec55f5671c5f4e32d37f5702599dee9f80bcfbc3676e94c5547ad95",
+      "byte_comparison": "PASS"
+    },
+    {
+      "path": "docs/integration/r0034-canonical-convergence-20261205/SOURCE-ROOT-TREE.raw",
+      "population": "new",
+      "mode": "100644",
+      "git_blob": "8bf9d4a17a04e8ec1cd58ed0afdc53ba89af78ff",
+      "bytes": 910,
+      "sha256": "04600dabeaa4b97078e73372df35be152eafcd0166e613f1df64c57925697cb0",
+      "byte_comparison": "PASS"
+    },
+    {
+      "path": "docs/integration/r0034-canonical-convergence-20261205/SOURCE.json",
+      "population": "new",
+      "mode": "100644",
+      "git_blob": "dfd1d9ec41b4fc5ba953a30bc17d7ba6e3fee0bd",
+      "bytes": 556,
+      "sha256": "57eab75920b342a2e2b54dcf9d5bd7ae5871e0b837e3aa678810bdc1c4d466d4",
+      "byte_comparison": "PASS"
+    },
+    {
+      "path": "docs/integration/r0034-canonical-convergence-20261205/SPR-COORDINATION.md",
+      "population": "new",
+      "mode": "100644",
+      "git_blob": "8f6380453c8d641b4ae0ec7cb2fe15baf1ded957",
+      "bytes": 11173,
+      "sha256": "b1c0339f79a29d7b3be4ec05c0fae2d18e4878a043a4c65d1041d033aa30b370",
+      "byte_comparison": "PASS"
+    },
+    {
+      "path": "docs/integration/r0034-canonical-convergence-20261205/STAGING-VALIDATION.json",
+      "population": "new",
+      "mode": "100644",
+      "git_blob": "b4806581e85e72d7e07d8d795b381cc7bcdebeaf",
+      "bytes": 15045,
+      "sha256": "8798b00ef8d4dbe77f49fe4cce5d00a7f23f912fd2b7adbdd23095f6dd3d842e",
+      "byte_comparison": "PASS"
+    },
+    {
+      "path": "docs/integration/r0034-canonical-convergence-20261205/TERMINAL-JOB.log",
+      "population": "new",
+      "mode": "100644",
+      "git_blob": "366aea8edd407371ab4d73464cf4800d1e4bbbd8",
+      "bytes": 39156,
+      "sha256": "7ba5deec87db788dfe85f0ff0187669e64330a95ff4b9c5b0764881f8371fd83",
+      "byte_comparison": "PASS"
+    },
+    {
+      "path": "docs/integration/r0034-canonical-convergence-20261205/TERMINAL-RECEIVING.json",
+      "population": "new",
+      "mode": "100644",
+      "git_blob": "aa8125d2660ed402522268a60b1e8acf5968c79c",
+      "bytes": 2435,
+      "sha256": "21e9f558beb9dc54dd02fcd779440773dbf62fb1ad632ab28dd7ec06edf4c981",
+      "byte_comparison": "PASS"
+    },
+    {
+      "path": "docs/integration/r0034-canonical-convergence-20261205/implementation-and-controls.tar.gz",
+      "population": "new",
+      "mode": "100644",
+      "git_blob": "e38d3563d8206d4e6973f4248194c7791d69479a",
+      "bytes": 8209751,
+      "sha256": "49243532327a188dbd2dcb2f9ec1d9b9665dc7bfab0709a866056a66874d738f",
+      "byte_comparison": "PASS"
+    },
+    {
+      "path": "docs/integration/r0034-canonical-convergence-20261205/independent-review.tar.gz",
+      "population": "new",
+      "mode": "100644",
+      "git_blob": "169a6af126824559e3b3276384b8edf3f8e5b0b1",
+      "bytes": 2332330,
+      "sha256": "d1a9e85fee97d3e24b03df95f5f650320bd299041468f2badbcdb56af162dcfa",
+      "byte_comparison": "PASS"
+    },
+    {
+      "path": "docs/integration/r0034-canonical-convergence-20261205/raw-receiving.tar.gz",
+      "population": "new",
+      "mode": "100644",
+      "git_blob": "b36d02cd7f9d43ac3b167ccc9039785264821446",
+      "bytes": 674700,
+      "sha256": "235ec39b976bee3ae8ec948db4a23da0da291b84a4f7a3f2dc1970636d7aad11",
+      "byte_comparison": "PASS"
+    },
+    {
+      "path": "docs/integration/r0034-canonical-convergence-20261205/spr-coordination.tar.gz",
+      "population": "new",
+      "mode": "100644",
+      "git_blob": "1a410905e7462a35732e922c167ac6b70478ba9c",
+      "bytes": 655974,
+      "sha256": "84c00d4e9491aabe3a0dc440dbf099c3840610775f8d526ffdf64fcd72c24bfa",
+      "byte_comparison": "PASS"
+    },
+    {
+      "path": "docs/integration/r0034-convergence-20261205/ARTIFACTS.json",
+      "population": "preserved",
+      "mode": "100644",
+      "git_blob": "01639b3753ca9c5e873d87b2e472faf71a6eb2b8",
+      "bytes": 1034,
+      "sha256": "4de794a1987fe9df8d6edceec994b61c255648263750c7ff1f8cb4dc622f13e7",
+      "byte_comparison": "PASS"
+    },
+    {
+      "path": "docs/integration/r0034-convergence-20261205/CONTROLLER-DISCOVERY.json",
+      "population": "preserved",
+      "mode": "100644",
+      "git_blob": "5ce4a8db6112c056aa8822fe307b86a926f79e45",
+      "bytes": 465,
+      "sha256": "c09ea03cdca0010cd757ccb9db09358ed49214fef1b172a012580324f93559f4",
+      "byte_comparison": "PASS"
+    },
+    {
+      "path": "docs/integration/r0034-convergence-20261205/FILES.json",
+      "population": "preserved",
+      "mode": "100644",
+      "git_blob": "80addb660906f087264a5048e3009e6b8a80f57b",
+      "bytes": 3304,
+      "sha256": "4f88b2e51d1a3ba60bc31a695b72803d5a1a7850890fe6433584a3c48bd092dd",
+      "byte_comparison": "PASS"
+    },
+    {
+      "path": "docs/integration/r0034-convergence-20261205/GUIDE-REVIEW.md",
+      "population": "preserved",
+      "mode": "100644",
+      "git_blob": "f195b31e6afc5b152efe68584f5b2003bfdb339f",
+      "bytes": 7681,
+      "sha256": "38124f354dbf4107a5b0b966241f733490cb6e7b84a7d8e4f2871d1774b2006d",
+      "byte_comparison": "PASS"
+    },
+    {
+      "path": "docs/integration/r0034-convergence-20261205/IMPLEMENTAUDIT.plugin.zip",
+      "population": "preserved",
+      "mode": "100644",
+      "git_blob": "f48b6ec540415b8b8b7771f68d5e3330fe002b5d",
+      "bytes": 652492,
+      "sha256": "3a7e8bc0552d4b692926573986ecb3a65c9d1c5a1879b8436f0171391f968801",
+      "byte_comparison": "PASS"
+    },
+    {
+      "path": "docs/integration/r0034-convergence-20261205/IMPLEMENTAUDIT.skill",
+      "population": "preserved",
+      "mode": "100644",
+      "git_blob": "79d888d9688e3969f2a2aaf27336c1dee2c7ecff",
+      "bytes": 652888,
+      "sha256": "06c15ee72cc1a67108bd22961b50a0789b5c6befedfed1e4c0695e179b41d02c",
+      "byte_comparison": "PASS"
+    },
+    {
+      "path": "docs/integration/r0034-convergence-20261205/INDEPENDENT-REVIEW.md",
+      "population": "preserved",
+      "mode": "100644",
+      "git_blob": "bd6c64de9943048cf1498f47590571827ebc4ef2",
+      "bytes": 12818,
+      "sha256": "de6658171ba97afa4bb5359096fab9b277a27f844404ddf1cc5d7242aca3e092",
+      "byte_comparison": "PASS"
+    },
+    {
+      "path": "docs/integration/r0034-convergence-20261205/LOCAL-QUALIFICATION.json",
+      "population": "preserved",
+      "mode": "100644",
+      "git_blob": "1cfb11a564f91a35ab98f9c1ed5c6034c9e89144",
+      "bytes": 1082,
+      "sha256": "37577388f409ead8b60d166778261e1e2f1aa5cb0d5b3fbc04efaf588c4df410",
+      "byte_comparison": "PASS"
+    },
+    {
+      "path": "docs/integration/r0034-convergence-20261205/POST-OUTAGE-RECONCILIATION.json",
+      "population": "preserved",
+      "mode": "100644",
+      "git_blob": "9818dafe09e27dedb81e3dcd797309b6adf8929d",
+      "bytes": 2821,
+      "sha256": "ce928cdc695e4f0310a0db0f728fc6ff33c1c24cc6d503ecb0d0728b7bf0fd50",
+      "byte_comparison": "PASS"
+    },
+    {
+      "path": "docs/integration/r0034-convergence-20261205/PROJECTION-REVIEW.md",
+      "population": "preserved",
+      "mode": "100644",
+      "git_blob": "3e931ee04ef5181241307901a36742717793edf3",
+      "bytes": 3495,
+      "sha256": "03d889f4dcab60ac521c8dcb15854951abd4d1fceee174e19ea077e4fe4e5f33",
+      "byte_comparison": "PASS"
+    },
+    {
+      "path": "docs/integration/r0034-convergence-20261205/PUBLICATION-AUTHORITY.json",
+      "population": "preserved",
+      "mode": "100644",
+      "git_blob": "ca1bdd881ed723f9b4004630282081b7d6c012f1",
+      "bytes": 1561,
+      "sha256": "c9b20dcf9cd57b57a44dde0b568d38f5c879f8c98381efe2fea586125340dfa9",
+      "byte_comparison": "PASS"
+    },
+    {
+      "path": "docs/integration/r0034-convergence-20261205/RECOVERED-SOURCE.bundle",
+      "population": "preserved",
+      "mode": "100644",
+      "git_blob": "66c864631e4cb576a804a5f17ea749d59263f97c",
+      "bytes": 183313,
+      "sha256": "c5a41ddfeb43cc8a612ea1fe80a0b4bb136ebea4be9c0b782fe3e28b9e891176",
+      "byte_comparison": "PASS"
+    },
+    {
+      "path": "docs/integration/r0034-convergence-20261205/RECOVERED-SOURCE.json",
+      "population": "preserved",
+      "mode": "100644",
+      "git_blob": "b934ebfcdb12332ffe6b95436abab3a27ed532af",
+      "bytes": 652,
+      "sha256": "7befab6b453ea61ee37eb726acb3bbc62003adcb976087828253dd7173aed262",
+      "byte_comparison": "PASS"
+    },
+    {
+      "path": "docs/integration/r0034-convergence-20261205/REPORT.md",
+      "population": "preserved",
+      "mode": "100644",
+      "git_blob": "162c9274ba5515c3a712a2c6f384a30d862eb546",
+      "bytes": 11940,
+      "sha256": "0bb776b803012bf7c2dadff89eca455719c81c70bff4f11af26f50e6685a655f",
+      "byte_comparison": "PASS"
+    },
+    {
+      "path": "docs/integration/r0034-convergence-20261205/SOURCE-RECOVERY.json",
+      "population": "preserved",
+      "mode": "100644",
+      "git_blob": "34567d309a1b9857d833ece9cf1e12e37d843a35",
+      "bytes": 2575,
+      "sha256": "9e284c9825a5b35dcdf618011be8cef139dd4abf314c8df82119ef3d12458d72",
+      "byte_comparison": "PASS"
+    },
+    {
+      "path": "docs/integration/r0034-convergence-20261205/SOURCE-from-root-v9.patch",
+      "population": "preserved",
+      "mode": "100644",
+      "git_blob": "f20fdf0adea306b34730cb1c0ffc03ebe6075eb8",
+      "bytes": 118997,
+      "sha256": "dd657f3d751fcc4a8fadfc17449b5f2ef8b47635d3cfcebde149f3ee93ca4342",
+      "byte_comparison": "PASS"
+    },
+    {
+      "path": "docs/integration/r0034-convergence-20261205/STAGING-VALIDATION.json",
+      "population": "preserved",
+      "mode": "100644",
+      "git_blob": "7f8541db5edb49dc70c84f187a886af648daa708",
+      "bytes": 14968,
+      "sha256": "05e293d207024c99d7d02ec4d2d3cf8df253a692c82cc9e6052115f58e2c20a7",
+      "byte_comparison": "PASS"
+    },
+    {
+      "path": "docs/integration/r0034-convergence-20261205/decision-preparation.tar.gz",
+      "population": "preserved",
+      "mode": "100644",
+      "git_blob": "639988d7a5c2f7a55163f35558062ef45adc5df0",
+      "bytes": 17308,
+      "sha256": "c5b34796ee26761b243e888bbb3fd2bc8b331c2b3628b21f0f7cc491000cee62",
+      "byte_comparison": "PASS"
+    },
+    {
+      "path": "docs/integration/r0034-convergence-20261205/independent-review-and-recovery.tar.gz",
+      "population": "preserved",
+      "mode": "100644",
+      "git_blob": "b3a3fca9631b1703508a49abc0f87839e158f5e1",
+      "bytes": 927266,
+      "sha256": "f52582c01a5b18afc5cc0bf695f11e716f65ee1de93f777c271f1fd63b687a32",
+      "byte_comparison": "PASS"
+    },
+    {
+      "path": "docs/integration/r0034-convergence-20261205/qualification-raw.tar.gz",
+      "population": "preserved",
+      "mode": "100644",
+      "git_blob": "ea383ba5dc99fe0bd072b58afca0ad4561a87157",
+      "bytes": 15056,
+      "sha256": "04cbb9cca22173a323e5350cdd198c611a62c0af54c95d8ab5cc5024c4a96d9c",
+      "byte_comparison": "PASS"
+    }
+  ],
+  "limits": [
+    "Evidence receiving does not qualify canonical execution or installed operation.",
+    "This receiving creates no account installation or operational authority."
+  ]
+}

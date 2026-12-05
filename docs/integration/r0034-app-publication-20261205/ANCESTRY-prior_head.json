@@ -1,0 +1,527 @@
+{
+  "repository_full_name": "theislampill/IMPLEMENTAUDIT.md",
+  "base": "449fdfdf09950321df268ae60fcb03e67824a34e",
+  "head": "2ff3c94fe495a7ed2d399973f249eb06541c74be",
+  "status": "ahead",
+  "ahead_by": 6,
+  "behind_by": 0,
+  "total_commits": 6,
+  "too_large": null,
+  "base_commit": {
+    "sha": "449fdfdf09950321df268ae60fcb03e67824a34e",
+    "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/commits/449fdfdf09950321df268ae60fcb03e67824a34e",
+    "html_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/commit/449fdfdf09950321df268ae60fcb03e67824a34e"
+  },
+  "merge_base_commit": {
+    "sha": "449fdfdf09950321df268ae60fcb03e67824a34e",
+    "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/commits/449fdfdf09950321df268ae60fcb03e67824a34e",
+    "html_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/commit/449fdfdf09950321df268ae60fcb03e67824a34e"
+  },
+  "files": [
+    {
+      "filename": "docs/integration/r0034-operational-profile-20261205/ARCHIVE-IDENTITY.json",
+      "status": "added",
+      "additions": 10,
+      "deletions": 0,
+      "changes": 10,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/integration/r0034-operational-profile-20261205/README.md",
+      "status": "added",
+      "additions": 82,
+      "deletions": 0,
+      "changes": 82,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/integration/r0034-operational-profile-20261205/profile-component-evidence.tar.gz",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/integration/r0034-readable-continuation-20261205/ARCHIVE-IDENTITIES.json",
+      "status": "added",
+      "additions": 18,
+      "deletions": 0,
+      "changes": 18,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/integration/r0034-readable-continuation-20261205/README.md",
+      "status": "added",
+      "additions": 146,
+      "deletions": 0,
+      "changes": 146,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/integration/r0034-readable-continuation-20261205/ci-repair-and-receiving.tar.gz",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/integration/r0034-readable-continuation-20261205/initialization-decision.tar.gz",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/integration/r0034-readable-continuation-20261205/plaintext-experiment-v1.tar.gz",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/integration/r0034-readable-source-qualification-20261205/ARCHIVE-IDENTITIES.json",
+      "status": "added",
+      "additions": 38,
+      "deletions": 0,
+      "changes": 38,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/integration/r0034-readable-source-qualification-20261205/README.md",
+      "status": "added",
+      "additions": 152,
+      "deletions": 0,
+      "changes": 152,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/integration/r0034-readable-source-qualification-20261205/c02-portability-v3a.tar.gz",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/integration/r0034-readable-source-qualification-20261205/fixed-stdin-and-source-adverse.tar.gz",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/integration/r0034-readable-source-qualification-20261205/independent-receiving-and-measurements.tar.gz",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/integration/r0034-readable-source-qualification-20261205/profile-and-instruction-census.tar.gz",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/integration/r0034-readable-source-qualification-20261205/readable-source-v3.tar.gz",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/integration/r0034-readable-source-qualification-20261205/unadopted-consolidation-measurements.tar.gz",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/integration/r0034-resolver-consolidation-20261205/ARCHIVE-IDENTITIES.json",
+      "status": "added",
+      "additions": 25,
+      "deletions": 0,
+      "changes": 25,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/integration/r0034-resolver-consolidation-20261205/README.md",
+      "status": "added",
+      "additions": 176,
+      "deletions": 0,
+      "changes": 176,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/integration/r0034-resolver-consolidation-20261205/granted-initialization-execution.tar.gz",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/integration/r0034-resolver-consolidation-20261205/independent-receiving.tar.gz",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/integration/r0034-resolver-consolidation-20261205/resolver-discriminators.tar.gz",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/integration/r0034-resolver-consolidation-20261205/resolver-source-and-artifacts.tar.gz",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/integration/r0034-resolver-consolidation-20261205/transaction-current-gate.tar.gz",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/integration/r0034-successor-20261205/PROPOSED-NARROW-AMENDMENT.md",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 1,
+      "changes": 4,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/integration/r0034-successor-20261205/README.md",
+      "status": "modified",
+      "additions": 8,
+      "deletions": 0,
+      "changes": 8,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/maintenance/R0034-ORDINARY-PRO-ROUTE.md",
+      "status": "modified",
+      "additions": 106,
+      "deletions": 49,
+      "changes": 155,
+      "previous_filename": null
+    },
+    {
+      "filename": "fixtures/package-contract/source_boundary_test.py",
+      "status": "modified",
+      "additions": 26,
+      "deletions": 11,
+      "changes": 37,
+      "previous_filename": null
+    },
+    {
+      "filename": "fixtures/semantic-preservation/cases.json",
+      "status": "modified",
+      "additions": 15,
+      "deletions": 15,
+      "changes": 30,
+      "previous_filename": null
+    },
+    {
+      "filename": "scripts/check-helper-reachability.sh",
+      "status": "modified",
+      "additions": 271,
+      "deletions": 156,
+      "changes": 427,
+      "previous_filename": null
+    },
+    {
+      "filename": "scripts/package-contract.py",
+      "status": "modified",
+      "additions": 869,
+      "deletions": 3,
+      "changes": 872,
+      "previous_filename": null
+    },
+    {
+      "filename": "skills/implementaudit/SKILL.md",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "skills/implementaudit/references/continuity.md",
+      "status": "modified",
+      "additions": 38,
+      "deletions": 0,
+      "changes": 38,
+      "previous_filename": null
+    },
+    {
+      "filename": "skills/implementaudit/references/host-session-binding.md",
+      "status": "modified",
+      "additions": 45,
+      "deletions": 0,
+      "changes": 45,
+      "previous_filename": null
+    },
+    {
+      "filename": "skills/implementaudit/references/repo-state-comparison.md",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 0,
+      "changes": 4,
+      "previous_filename": null
+    },
+    {
+      "filename": "skills/implementaudit/references/routing.md",
+      "status": "modified",
+      "additions": 188,
+      "deletions": 0,
+      "changes": 188,
+      "previous_filename": null
+    },
+    {
+      "filename": "skills/implementaudit/references/transcript-contract.md",
+      "status": "modified",
+      "additions": 54,
+      "deletions": 0,
+      "changes": 54,
+      "previous_filename": null
+    },
+    {
+      "filename": "skills/implementaudit/scripts/claim-run-rotation.py",
+      "status": "modified",
+      "additions": 9,
+      "deletions": 0,
+      "changes": 9,
+      "previous_filename": null
+    },
+    {
+      "filename": "skills/implementaudit/scripts/claim-run.sh",
+      "status": "modified",
+      "additions": 136,
+      "deletions": 4,
+      "changes": 140,
+      "previous_filename": null
+    },
+    {
+      "filename": "skills/implementaudit/scripts/compile-work-graph.py",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 0,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "skills/implementaudit/scripts/host-runtime-view.py",
+      "status": "added",
+      "additions": 130,
+      "deletions": 0,
+      "changes": 130,
+      "previous_filename": null
+    },
+    {
+      "filename": "skills/implementaudit/scripts/resolve-internal-skill.py",
+      "status": "modified",
+      "additions": 159,
+      "deletions": 12,
+      "changes": 171,
+      "previous_filename": null
+    },
+    {
+      "filename": "skills/implementaudit/scripts/route-ordinary.py",
+      "status": "added",
+      "additions": 6354,
+      "deletions": 0,
+      "changes": 6354,
+      "previous_filename": null
+    },
+    {
+      "filename": "skills/implementaudit/scripts/route_request_policy.py",
+      "status": "added",
+      "additions": 112,
+      "deletions": 0,
+      "changes": 112,
+      "previous_filename": null
+    },
+    {
+      "filename": "source-peers/native-runtime/SOURCE_MANIFEST.json",
+      "status": "modified",
+      "additions": 8,
+      "deletions": 3,
+      "changes": 11,
+      "previous_filename": null
+    },
+    {
+      "filename": "source-peers/native-runtime/skills/implementaudit/references/route-obligations.md",
+      "status": "modified",
+      "additions": 25,
+      "deletions": 0,
+      "changes": 25,
+      "previous_filename": null
+    },
+    {
+      "filename": "source-peers/route-graph/SOURCE_MANIFEST.json",
+      "status": "modified",
+      "additions": 14,
+      "deletions": 6,
+      "changes": 20,
+      "previous_filename": null
+    },
+    {
+      "filename": "source-peers/route-graph/skills/implementaudit/scripts/compile-work-graph.py",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 0,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "source-peers/route-graph/skills/implementaudit/scripts/route-transaction.py",
+      "status": "modified",
+      "additions": 409,
+      "deletions": 21,
+      "changes": 430,
+      "previous_filename": null
+    },
+    {
+      "filename": "tests/cognition-current-transaction.py",
+      "status": "added",
+      "additions": 236,
+      "deletions": 0,
+      "changes": 236,
+      "previous_filename": null
+    },
+    {
+      "filename": "tests/cognition-standalone-caller.py",
+      "status": "modified",
+      "additions": 121,
+      "deletions": 33,
+      "changes": 154,
+      "previous_filename": null
+    },
+    {
+      "filename": "tests/helper-reachability-custody.py",
+      "status": "modified",
+      "additions": 190,
+      "deletions": 8,
+      "changes": 198,
+      "previous_filename": null
+    },
+    {
+      "filename": "tests/helper-reachability-successor.py",
+      "status": "modified",
+      "additions": 62,
+      "deletions": 9,
+      "changes": 71,
+      "previous_filename": null
+    },
+    {
+      "filename": "tests/helper-reachability.test.sh",
+      "status": "modified",
+      "additions": 17,
+      "deletions": 32,
+      "changes": 49,
+      "previous_filename": null
+    },
+    {
+      "filename": "tests/internal-skill-capture.py",
+      "status": "added",
+      "additions": 175,
+      "deletions": 0,
+      "changes": 175,
+      "previous_filename": null
+    },
+    {
+      "filename": "tests/internal-skill-routing.test.sh",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 0,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "tests/ordinary-artifact-roles.py",
+      "status": "added",
+      "additions": 237,
+      "deletions": 0,
+      "changes": 237,
+      "previous_filename": null
+    },
+    {
+      "filename": "tests/ordinary-claim-profile.py",
+      "status": "added",
+      "additions": 366,
+      "deletions": 0,
+      "changes": 366,
+      "previous_filename": null
+    },
+    {
+      "filename": "tests/ordinary-compiler-observation.py",
+      "status": "added",
+      "additions": 229,
+      "deletions": 0,
+      "changes": 229,
+      "previous_filename": null
+    },
+    {
+      "filename": "tests/ordinary-package-projection.py",
+      "status": "added",
+      "additions": 265,
+      "deletions": 0,
+      "changes": 265,
+      "previous_filename": null
+    },
+    {
+      "filename": "tests/ordinary-route-source-fence.py",
+      "status": "added",
+      "additions": 240,
+      "deletions": 0,
+      "changes": 240,
+      "previous_filename": null
+    },
+    {
+      "filename": "tests/package-contract.test.sh",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 0,
+      "changes": 4,
+      "previous_filename": null
+    },
+    {
+      "filename": "tests/package-policy-metadata.py",
+      "status": "added",
+      "additions": 117,
+      "deletions": 0,
+      "changes": 117,
+      "previous_filename": null
+    },
+    {
+      "filename": "tests/package-source-projection.py",
+      "status": "added",
+      "additions": 142,
+      "deletions": 0,
+      "changes": 142,
+      "previous_filename": null
+    }
+  ]
+}
+

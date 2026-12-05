@@ -1,0 +1,160 @@
+{
+  "received_at_utc": "2026-12-05T23:32:10.455358+00:00",
+  "disposition": "SCOPED PASS - published identity, rebuilt artifacts and isolated staging",
+  "commit": "5d2f746c20191252733f625289929053386979ed",
+  "tree": "f4a8f8ac7e682dd0184147c2920cebba4a11b489",
+  "parent": "b73e435dbe4ef0cc1325c44e088ff217dc17ffe7",
+  "qualified_local_commit": "76c70905828a343107b2d6ebc57ae04ba70886eb",
+  "exact_local_tree": true,
+  "independent_GitHub_commit_and_branch_receiving": true,
+  "source_branch": "pro/r0034-spr-convergence-20261205",
+  "clean_before_after": true,
+  "source_files": 5497,
+  "source_bytes_streamed": 809120280,
+  "all_physical_source_bytes_modes_exact_qualified_local": true,
+  "git_objects": [
+    {
+      "kind": "commit",
+      "git_object": "5d2f746c20191252733f625289929053386979ed",
+      "bytes": 1139,
+      "sha256": "0a17738edb6994725fb90b525b8beacf8506602760a603ea708361cbfa858785",
+      "object_id_recomputed": true
+    },
+    {
+      "kind": "tree",
+      "git_object": "f4a8f8ac7e682dd0184147c2920cebba4a11b489",
+      "bytes": 910,
+      "sha256": "7293b82f3dfcde2ccee5271bceb87c3ddab89762dc04ec09440e75e056a08ee6",
+      "object_id_recomputed": true
+    }
+  ],
+  "archives": [
+    {
+      "role": "canonical_plugin",
+      "path": "/workspace/scratch/34f8ffa007da/r0034-convergence-47580247145/api-publication/artifacts/IMPLEMENTAUDIT.plugin.zip",
+      "bytes": 652305,
+      "sha256": "ca9bf8d6a4069b284689c19d16711cf4fb1a6dbb658c4fec13a5f49d9163b4d4",
+      "members": 77,
+      "inventory": {
+        "bytes": 14975,
+        "sha256": "81898f1de9a132df4efe00a8b1d4efb37ee4b3ad34dd3f05f6a7a1bcb21bb3d5"
+      },
+      "source": {
+        "commit": "5d2f746c20191252733f625289929053386979ed",
+        "tree": "f4a8f8ac7e682dd0184147c2920cebba4a11b489",
+        "worktree_state": "clean"
+      },
+      "unchanged_payload_members": 76,
+      "cap_bytes": 655360,
+      "reserve_bytes": 2000,
+      "margin_after_required_reserve": 1055
+    },
+    {
+      "role": "standalone_compatibility",
+      "path": "/workspace/scratch/34f8ffa007da/r0034-convergence-47580247145/api-publication/artifacts/IMPLEMENTAUDIT.skill",
+      "bytes": 652709,
+      "sha256": "2d82a6e4c56a59e20b416805303f90ce9fe988e2d98156ff99931b4380882471",
+      "members": 75,
+      "inventory": {
+        "bytes": 13194,
+        "sha256": "cadb0b213fe56abd3c89183612c6c951da014c9fbdc6376899269ed1e692cbc6"
+      },
+      "source": {
+        "commit": "5d2f746c20191252733f625289929053386979ed",
+        "tree": "f4a8f8ac7e682dd0184147c2920cebba4a11b489",
+        "worktree_state": "clean"
+      },
+      "unchanged_payload_members": 74,
+      "cap_bytes": 655360,
+      "reserve_bytes": 2000,
+      "margin_after_required_reserve": 651
+    }
+  ],
+  "archive_members_received": 152,
+  "exact_noninventory_payloads": 150,
+  "inventory_commit_only_substitutions": 2,
+  "inventory_tree_and_clean_state_unchanged": true,
+  "actual_public_identity_build": {
+    "record": "api-publication/build/build.json",
+    "bytes": 943,
+    "sha256": "c123587486549dad4dc5dd6a43b6fc0b9cbac733d9a83a51d93ed5904fd5ce6c",
+    "returncode": 0,
+    "seconds": 20.041,
+    "streams": {
+      "stdout": {
+        "bytes": 292,
+        "sha256": "848e3ff82385943e6207534184905980b61a1ac75690df37f15ef67fd339b7c3"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "source_unchanged_clean": true
+  },
+  "staging": {
+    "path": "/home/agent/r0034-staging-heldout-current/implementaudit",
+    "members": 75,
+    "all_paths_bytes_modes_exact_archive": true,
+    "provider_validation_record": "api-publication/STAGING-VALIDATION.json",
+    "bytes": 15110,
+    "sha256": "4a07a85c5fb3e9dfcc96097d1174e3f85bea36f7084971f6083bf739fd04e3a6",
+    "returncode": 0,
+    "validator_sha256": "59f2571277f200adbd482329bfa35179f30f073b76d68699dfae22596ee80ca0",
+    "constructor": {
+      "bytes": 6732,
+      "sha256": "13e5ab47d5ad2fbb75e0efe4a41848b2502d93b3aad0dd13ac19c922497a650e",
+      "mode": "0755"
+    },
+    "account_writes": 0,
+    "scope": "Isolated preapproval staging only; no constructor or installed operation invoked"
+  },
+  "prior_local_receiving_files_unchanged": [
+    {
+      "path": "ARTIFACT-MEMBERS.json",
+      "bytes": 50342,
+      "sha256": "782243e916ae13344b898b6f48e7f6692dc7d43242c1a24799a3701b87e7159a"
+    },
+    {
+      "path": "RECEIVING.json",
+      "bytes": 4962,
+      "sha256": "3fb6f00656e2cf450fb6b7f45e1f6451d53d5421f55b8a8e6b4f2b266dd689b1"
+    },
+    {
+      "path": "REVIEW.md",
+      "bytes": 6482,
+      "sha256": "ae5efa1ea98d60dc8473e5ee6abac3e01cdc7737a059c026c6d787dda496a454"
+    },
+    {
+      "path": "SOURCE-MEMBERS.json",
+      "bytes": 2622124,
+      "sha256": "e5bbc22fe489bd8316b8bcb7db0f5a71282ed30f317e3377664097fad41ff4f8"
+    },
+    {
+      "path": "TERMINAL-RECEIVING.json",
+      "bytes": 10748,
+      "sha256": "99971c4a43ca2e904e95e6922596c23dc673bd65912dc7ec0116973752e4eb45"
+    },
+    {
+      "path": "receive-local.py",
+      "bytes": 12887,
+      "sha256": "06a6308e99d6a3777ba8d7cf801a9dd00655aaed78ed0eeb4e7c852612c3251c"
+    }
+  ],
+  "prior_manifest_unchanged": {
+    "bytes": 963,
+    "sha256": "c366f7a4f4233c78521bf8873ed5b3afba4508a0c43ffb0637c8e6e5c7626c81"
+  },
+  "reviewer_behavior_replays": 0,
+  "reviewer_product_or_Git_mutations": 0,
+  "reviewer_GitHub_mutations": 0,
+  "reviewer_account_or_native_operations": 0,
+  "successful_initialization_replays": 0,
+  "limits": [
+    "Complete corrected canonical result is still outstanding.",
+    "Prior failed canonical and adverse records remain at their actual subjects.",
+    "Inherited C5 native source/NSS/startup limits remain UNQUALIFIED; no bound change or repinning.",
+    "Account replacement, operational trust, actual governed child delivery, fresh governor decision, atomic completion and authentic host-event evidence remain separate requirements."
+  ],
+  "R0034_acceptance": false
+}
