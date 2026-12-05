@@ -411,13 +411,22 @@ held-outs do not establish deployment validity or universal robustness.
 For stochastic simulation, separate input/model uncertainty, transients,
 dependence and independent replications; pair/common-random-number comparisons
 only where appropriate and stop at decision-sufficient precision. Replication
-cannot cure structural model error. AI-assisted formal checking binds only the
-exact statement, assumptions, abstraction, artefact and toolchain/version:
-translation, source/environment correspondence, runtime activation and
-stakeholder meaning remain separate. No proof or solver result grants
-acceptance authority. Direct exact predicates, small enumeration,
-deterministic mechanism checks and conservative bounds remain cheap
-alternatives; no empirical study is required merely because a method is named.
+cannot cure structural model error. Formal checking binds the exact statement,
+assumptions, semantics, abstraction, artefact and toolchain/version. For a finite
+exhaustive check, distinguish property satisfaction from a counterexample. An
+absence result requires complete, sound coverage of its declared domain; a
+completely checked bounded domain supports no claim beyond that bound.
+Interrupted, incomplete or unknown search supplies no unestablished absence,
+while valid results already obtained retain their scope. Compose results only
+where the supplying guarantee discharges the particular receiving assumption
+under compatible semantics, interfaces and frame conditions; mutual assumptions
+alone do not discharge each other. State the direction and properties preserved
+by an abstraction or refinement. Translation, source/environment correspondence,
+runtime activation and stakeholder meaning remain separate. A valid local
+theorem survives an unproved wider application, and no proof or solver result
+grants acceptance authority. Direct exact predicates, small enumeration,
+deterministic mechanism checks and conservative bounds remain cheap alternatives;
+no empirical study is required merely because a method is named.
 
 For decision-relevant remote, derived or degraded state, retain as-of age,
 source/transformation lineage, uncertainty/calibration,

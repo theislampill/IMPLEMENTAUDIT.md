@@ -249,6 +249,19 @@ Use adequate qualitative evidence when exact quantities are unavailable. No
 universal formula, minimum batch, utilisation target or duplicate control
 follows; retain the existing lifecycle and retirement owners.
 
+For a claimed rescue benefit from an added check, alternate or redundant path,
+identify the cases where it can preserve the same required function when the
+existing route fails, including how its result is accepted or the path becomes
+effective. Dependence can coexist with that bounded rescue benefit; an
+independence-based probability or corroboration claim requires supported
+independence at its claimed boundary. Compare actual shared failures,
+transfer/state/capacity constraints and the failure paths, maintenance and
+recovery burdens introduced by the change. Charge a new serial failure path
+only when the compared architecture actually adds it; a gate common to both
+alternatives is not a proposal-only loss. An adequate direct check, single
+route, manual fallback or accepted interruption may suffice. Additional layers
+require justified marginal benefit.
+
 ## Engineering-value admission and control lifecycle
 
 Preserve the gate or engineering obligation where warranted, while omitting
