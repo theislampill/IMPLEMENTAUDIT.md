@@ -131,8 +131,53 @@
       },
       "selected_outcome": "NEW_RXX",
       "route_reason": "The complete owner-directed distinct lineage/accountability invariant has no correctly allocated current RLGWO carrier; all alternatives preserve native owners but do not meet the explicitly commissioned three separate undertakings. The action corrects filing, not scientific scope.",
-      "status": "ADMITTED_AFTER_PREDECESSOR_ACTUAL_FILING",
-      "actual_publication": null,
+      "status": "ACTUALLY_FILED_OPEN_AND_COMPLETE_READBACK",
+      "actual_publication": {
+        "issue": 338,
+        "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/338",
+        "created_at": "2026-12-05T16:22:58Z",
+        "body_sha256": "43ac2de592abee2cc5a7fa11f14fadd7cb69a4a5b2a67f1b2ae5ea324b6ee81e",
+        "body_complete_readback": true,
+        "comments_complete_readback": true,
+        "comments": [
+          {
+            "name": "SPR-L2-Specification-Part2.md",
+            "id": 7441265273,
+            "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/338#issuecomment-7441265273",
+            "complete_body_match": true
+          },
+          {
+            "name": "SPR-L2-Scientific-Annex.md",
+            "id": 7441265907,
+            "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/338#issuecomment-7441265907",
+            "complete_body_match": true
+          },
+          {
+            "name": "SPR-L2-Current-Execution-Part1.md",
+            "id": 7441266517,
+            "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/338#issuecomment-7441266517",
+            "complete_body_match": true
+          },
+          {
+            "name": "SPR-L2-Current-Execution-Part2.md",
+            "id": 7441267041,
+            "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/338#issuecomment-7441267041",
+            "complete_body_match": true
+          },
+          {
+            "name": "SPR-L2-Depth-Comparison.md",
+            "id": 7441267600,
+            "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/338#issuecomment-7441267600",
+            "complete_body_match": true
+          },
+          {
+            "name": "independent-review",
+            "id": 7441268162,
+            "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/338#issuecomment-7441268162",
+            "complete_body_match": true
+          }
+        ]
+      },
       "deferral_scope": null,
       "supported_outcome_when_ready": "NEW_RXX",
       "sequence_proposal_not_yet_an_admitted_allocation": {
@@ -185,17 +230,25 @@
         "non_trigger_cheap_path": "Ordinary fixes and research-only partials keep existing native routes. No new research campaign, runtime mechanism, fourth synthesis order, per-row trial quota or duplicate native owner is created.",
         "acceptance_scope": "Each constituent receives its actual responsibilities and applicable shared implementation/qualification evidence. The three separate entitled decisions and their readbacks are distinct from reviews, CI, main merge and owner deletion."
       },
-      "selected_outcome": "DEFER",
+      "selected_outcome": "NEW_RXX",
       "route_reason": "The complete owner-directed distinct lineage/accountability invariant has no correctly allocated current RLGWO carrier; all alternatives preserve native owners but do not meet the explicitly commissioned three separate undertakings. The action corrects filing, not scientific scope.",
-      "status": "ADMISSION_SUPPORTED_SUBJECT_TO_FINAL_CURRENT_DRAFT_REVIEW_AND_IMMEDIATE_REGISTRY_RECHECK",
+      "status": "ADMITTED_AFTER_PREDECESSOR_ACTUAL_FILING",
       "actual_publication": null,
-      "deferral_scope": "Only terminal publication admission while final current draft review and immediately applicable registry successor/readback remain pending. No deferred scientific or product investigation.",
+      "deferral_scope": null,
       "supported_outcome_when_ready": "NEW_RXX",
       "sequence_proposal_not_yet_an_admitted_allocation": {
         "next_unreserved_candidate": "R0048",
         "status": "next-unreserved-candidate"
       },
-      "proposed_allocation": null
+      "proposed_allocation": {
+        "next_unreserved_candidate": "R0048",
+        "status": "next-unreserved-candidate"
+      },
+      "current_independent_review": {
+        "verdict": "PASS",
+        "manifest_sha256": "0b8f3d75a31ba110489789cdb5eb3a6d8a497feb0587658ff4d776add42d10df",
+        "review_sha256": "c2daf38a1f54d2b124225cdd2b2a4eecfab5957a473284a44d2232736ec7b564"
+      }
     }
   ],
   "alternatives": {
@@ -267,5 +320,5 @@
     "closure": "Three distinct accepting acts under actual authority; qualified manual completed closures only at their actual dates. CleanSSDphysicalrefilingretains prioracceptance. Userdeletes308onlyafterindependentfullreceiving/referenceintegrity; executorverifiesactualabsence/uniqueness afterward.",
     "merge": "Owner approval separately required; correction train and sibling sharedwrites received against actualmain."
   },
-  "current_actor_signoff": "Governing executor under explicit owner commission: R0046 actual337 complete receiving; R0047 admitted at the next published namespace successor, R0048 waits only preceding readback/registry advancement."
+  "current_actor_signoff": "Governing executor under explicit owner commission: R0046 actual337 andR0047 actual338 full receiving; R0048 now admitted at the next published namespace successor."
 }

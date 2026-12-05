@@ -14,9 +14,9 @@
     "scope": "Original complete334record snapshot; subsequent verified physical filings are accounted separately below."
   },
   "canonical_namespace_owner": "skills/implementaudit/references/identity-namespaces.json",
-  "current_issue_count": 68,
-  "high_water": "R0046",
-  "next_unreserved_candidate": "R0047",
+  "current_issue_count": 69,
+  "high_water": "R0047",
+  "next_unreserved_candidate": "R0048",
   "unallocated_gaps": [
     {
       "identity": "R003E",
@@ -642,10 +642,20 @@
       "state_at_receiving": "open",
       "created_at": "2026-12-05T16:19:58Z",
       "body_sha256": "97d37aed84499b82b5ecd5ba64c909acd38a73332527107ed0c84e53855eeff2"
+    },
+    {
+      "identifier": "R-0047",
+      "ordinal": 71,
+      "issue": 338,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/338",
+      "title": "R-0047 — [SPR-L2] Evolved Programming Language Theory — Preserve query-specific semantics and qualified native composition",
+      "state_at_receiving": "open",
+      "created_at": "2026-12-05T16:22:58Z",
+      "body_sha256": "43ac2de592abee2cc5a7fa11f14fadd7cb69a4a5b2a67f1b2ae5ea324b6ee81e"
     }
   ],
   "title_convention": "R-XXXX — [TRIFECTA-LN] Evolved Discipline — Technical objective",
-  "publication_status": "R0046/SPR-L1 actually filed OPEN as337 and complete body/7comments read back. R0047/R0048 remain proposed until their sequential actual filing. Separate correction source, not yet merged or installed.",
+  "publication_status": "R0046/#337 andR0047/#338 actually filed OPEN with complete body/comment receiving. R0048 remains proposed until actual filing. Separate correction source, not yet merged or installed.",
   "title_receiving": "Corrected current titles received after owner title directive on5December2026; individual tracker updated_at values are preserved separately. No finer receive timestamp was captured.",
   "subsequent_verified_physical_filings": [
     {
@@ -659,6 +669,12 @@
       "identifier": "R-0046",
       "created_at": "2026-12-05T16:19:58Z",
       "effect": "New separately accountable SPR-L1 allocation"
+    },
+    {
+      "issue": 338,
+      "identifier": "R-0047",
+      "created_at": "2026-12-05T16:22:58Z",
+      "effect": "New separately accountable SPR-L2 allocation"
     }
   ],
   "pending_owner_deletions": [
