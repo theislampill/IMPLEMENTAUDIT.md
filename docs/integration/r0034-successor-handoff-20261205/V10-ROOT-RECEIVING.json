@@ -1,0 +1,36 @@
+{
+  "scope": "Root archive/byte receiving only; not independent code acceptance or fresh product execution.",
+  "source_commit": "540a34ad32198e8149f68bd5cd1dc69f98a289cb",
+  "source_tree": "fa806aaa9f58187398031272ee2ded38a7545f47",
+  "source_files_received": 31,
+  "artifacts": [
+    {
+      "member": "artifacts/IMPLEMENTAUDIT.plugin.zip",
+      "bytes": 653845,
+      "sha256": "c7456bc61a8581bf34ed2e7cd50a926e844feb9eec60fae6ff9d0d05d2f33990",
+      "members": 77,
+      "source": {
+        "commit": "540a34ad32198e8149f68bd5cd1dc69f98a289cb",
+        "tree": "fa806aaa9f58187398031272ee2ded38a7545f47",
+        "worktree_state": "clean"
+      },
+      "reserve_margin": -485
+    },
+    {
+      "member": "artifacts/IMPLEMENTAUDIT.skill",
+      "bytes": 654227,
+      "sha256": "368074259450cf34d83c890c769adcaad96bf7a1a14898a530bc45ada1e85ab0",
+      "members": 75,
+      "source": {
+        "commit": "540a34ad32198e8149f68bd5cd1dc69f98a289cb",
+        "tree": "fa806aaa9f58187398031272ee2ded38a7545f47",
+        "worktree_state": "clean"
+      },
+      "reserve_margin": -867
+    }
+  ],
+  "runtime_ops": 0,
+  "pending_sessions": [],
+  "receiving_instrument_correction": "First suffix-based lookup ambiguously matched both compiler paths and stopped before artifact receipt. Exact manifest paths now used; no source, package or product operation changed.",
+  "census_34_27": "Reported by author from its tool observation; raw stdout was not retained. Root did not rerun the census; root directly received the source and artifact bytes only."
+}

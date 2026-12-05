@@ -1,0 +1,51 @@
+{
+  "schema": "r0034.successor-handoff-files.v1",
+  "scope": "Owner-requested safe checkpoint; implementation and final qualification remain incomplete.",
+  "files": [
+    {
+      "name": "HANDOFF.md",
+      "bytes": 18007,
+      "sha256": "da132a0f6d4688d4c89cb029992ddae6678725447f17d48d75bee6ff25e30b67"
+    },
+    {
+      "name": "OWNER-LAUNCH.txt",
+      "bytes": 2685,
+      "sha256": "4fa8efe6aa052fd011af3360ba6ddb0558bf3b12383a4bd86dd4d8a0d8ccbebe"
+    },
+    {
+      "name": "REVIEW-FREEZE-ADDENDUM.md",
+      "bytes": 2730,
+      "sha256": "2a7a3a4eb1486e2a8c219e06f7ebfac4d0fd626c4d92d498741f63d32f9df4fb"
+    },
+    {
+      "name": "SAFE-CHECKPOINT-REVIEW-HANDOFF.md",
+      "bytes": 9443,
+      "sha256": "4a47ec83cb96a01000160d93bb2f5d34d6d29e732cfb5fa59ed22efd2686da75"
+    },
+    {
+      "name": "V10-ROOT-RECEIVING.json",
+      "bytes": 1553,
+      "sha256": "36ae893ec0a84d88ffec6a90b1488e57899f150d1198c4cf258eb374030725e8"
+    },
+    {
+      "name": "V9-PUBLICATION-READBACK.json",
+      "bytes": 2234,
+      "sha256": "ec26c70375d16f84a65390e5e3175bb873c4ede4513bdc703523bc460499acf8"
+    },
+    {
+      "name": "helper-join-v10-frozen.tar.gz",
+      "bytes": 2152168,
+      "sha256": "94a9155511015b0b021006c6cbb6195fbc548f41d7527d3d86cb11548747c48e"
+    },
+    {
+      "name": "independent-review-freeze.tar.gz",
+      "bytes": 92806,
+      "sha256": "712a3df7af04b2326a72eb7b5638a801bcdd16276d60fb3f0b970afc52d68e84"
+    },
+    {
+      "name": "root-v9.bundle",
+      "bytes": 143692,
+      "sha256": "0adc0830fe09e51619a09dead87f1a19171ed2ca29e7ef419da0ebbbb4c6d0f7"
+    }
+  ]
+}

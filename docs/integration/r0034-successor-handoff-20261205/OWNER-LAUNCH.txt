@@ -1,0 +1,47 @@
+# OWNER CONTINUATION — R-0034 SUCCESSOR
+
+Continue my R-0034 / #281 commission on the existing draft PR #335 in
+theislampill/IMPLEMENTAUDIT.md.
+
+Receive the HANDOFF.md, FILES.json, source bundles, actual archives, adverse
+results and independent review at the GitHub checkpoint linked with this
+message. Recover actual bytes; do not assume predecessor scratch survives.
+
+The architectural direction is settled. Preserve all R0033 guarantees and the
+completed compatibility repairs. Do not reopen the broad reassessment, file
+the rejected R0033 amendment, promote the complete repository-only engine,
+raise the package cap, shorten substantive instructions, or add disproportionate
+compression/loading/bootstrap infrastructure.
+
+The latest v10 candidate is 540a34ad32198e8149f68bd5cd1dc69f98a289cb. Its actual
+artifacts fail the required reserve by 485/867 bytes. The helper census has a
+limited reported positive; the intended-negative fixture joins and independent
+SSS review remain incomplete. The earlier fitting v9 measurements are not
+qualification of v10. Preserve every adverse result.
+
+Restore the primary root-v9 integration and receive the six-file v10 delta,
+preserving root's wrapper wiring and earlier canonical-fixture repair. Finish
+the exact open consumer/fixture/budget gates, obtain independent receiving of
+the final clean subject and consolidate before canonical qualification.
+
+The isolated initialization I approved for r0034-pro-init-20261205a already
+completed. Do not replay or generalize that grant. Finish the concrete account
+installation and ordinary operational-trust decision packets when exact
+qualified artifact/source/target bindings are available, then request only
+those necessary approvals. No account change, protected/native operation,
+merge, release, acceptance or whole-order closure is authorized by this prompt.
+
+I renew the existing bounded ordinary engineering/publication and repair-session
+authorization described in the handoff, with direct state, source, authority
+and effect reconciliation. That exception supplies no normal-route positive.
+Preserve my Codex reserve.
+
+Continue toward the actual working Pro installation and the original A1–A12.
+Do not return an advisory-only partial handback merely because an implementation
+remains to investigate. If an indispensable host capability genuinely exceeds
+available access or authority, demonstrate that exact blocker and the smallest
+real external action. Keep numerical component and acceptance burn-downs
+distinct, checkpoint material work to GitHub and return control when only
+external CI remains.
+
+Proceed from the preserved open work; do not repeat unaffected investigations.

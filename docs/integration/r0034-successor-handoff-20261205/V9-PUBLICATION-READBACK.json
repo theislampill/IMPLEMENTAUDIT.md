@@ -1,0 +1,52 @@
+{
+  "commit": "a31f21ae2c96e58c55d990aa5dd505d0d5855b2e",
+  "tree": "2c4de91d7c329cf500495e597c5ce35c12b72e76",
+  "received_files": [
+    {
+      "path": "docs/integration/r0034-readable-carrier-qualification-20261205/README.md",
+      "bytes": 6073,
+      "sha256": "a79f4799df0c360e51d67b6c6ec3b8732429c053374e8cc75f075c47147b61b0"
+    },
+    {
+      "path": "docs/integration/r0034-readable-carrier-qualification-20261205/ARCHIVE-IDENTITIES.json",
+      "bytes": 1248,
+      "sha256": "eab0a752154b1a3fb4b0bb28b1056019f421b46dd59e1cab5a5ab67e99611d33"
+    },
+    {
+      "path": "docs/integration/r0034-readable-carrier-qualification-20261205/combined-v9-evidence.tar.gz",
+      "bytes": 3451230,
+      "sha256": "069e9e456e369e462f683aae50efc0c06a306c221862fbf7a5f461a8fa760366"
+    },
+    {
+      "path": "docs/integration/r0034-readable-carrier-qualification-20261205/route-source-fence-evidence.tar.gz",
+      "bytes": 403499,
+      "sha256": "af481eb53efc60916c8126285dfb588d631051a0d182ec9a2f01819d301ad967"
+    },
+    {
+      "path": "docs/integration/r0034-readable-carrier-qualification-20261205/claim-acquisition-v6b.tar.gz",
+      "bytes": 102525,
+      "sha256": "de620d8398ac754866126f5c323d275517ef53036f19857b3ed132d4e423d47c"
+    },
+    {
+      "path": "docs/integration/r0034-readable-carrier-qualification-20261205/compiler-observation-v7.tar.gz",
+      "bytes": 123604,
+      "sha256": "bdf20ba22b556c4f5c1c3487ec9e044ab236673fe9967d5877c6228bab01d227"
+    },
+    {
+      "path": "docs/integration/r0034-readable-carrier-qualification-20261205/decision-preparation.tar.gz",
+      "bytes": 26486,
+      "sha256": "58c004c774578b3c122b6bf8c0214eb6f1c429ed9e0a0dccd227331da5142a57"
+    },
+    {
+      "path": "docs/integration/r0034-readable-carrier-qualification-20261205/independent-and-integration-receiving.tar.gz",
+      "bytes": 44986,
+      "sha256": "2997baa0f1e32fa194d48d7ac4b61a57f9dfca6bad1674e73812d50c171baf68"
+    },
+    {
+      "path": "docs/integration/r0034-readable-carrier-qualification-20261205/claim-acquisition-rejected-v6.tar.gz",
+      "bytes": 97903,
+      "sha256": "daa2204d803d1094c0253ca1b200e931a1bf64a9b1c2609ea0623ef5798006ba"
+    }
+  ],
+  "result": "EXACT_REMOTE_BYTES_RECEIVED"
+}
