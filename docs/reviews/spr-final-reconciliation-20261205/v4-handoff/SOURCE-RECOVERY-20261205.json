@@ -1,0 +1,27 @@
+{
+  "schema": "spr.exact-current-source-recovery.v1",
+  "observed_at": "2026-12-05T20:12:19.995830+00:00",
+  "requested_path": "/workspace/scratch/dffb587767f1/IMPLEMENTAUDIT.md",
+  "physical_path": "/tmp/spr-current-recovery-20261205/IMPLEMENTAUDIT.md",
+  "requested_path_is_directory_symlink": true,
+  "branch": "pro/spr-filing-correction-20261205",
+  "commit": "14e0a2ee387a482684011c270d3fbd62d2a24536",
+  "tree": "10add80dd026b95bb15c5c4931fca5d66cb3c10c",
+  "ordered_parents": [
+    "f06af074163b33ac5364de6e07f87b6e91266240"
+  ],
+  "remote_tracking_commit": "14e0a2ee387a482684011c270d3fbd62d2a24536",
+  "origin_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md.git",
+  "partial_clone": {
+    "promisor": "true",
+    "filter": "blob:none"
+  },
+  "remote_refs": [
+    "refs/remotes/origin/pro/spr-filing-correction-20261205"
+  ],
+  "tracked_files": 5420,
+  "status_porcelain_bytes": 0,
+  "clean": true,
+  "recovery_incident": "First checkout in /workspace failed with ENOSPC. The newly acquired clone was preserved by moving it to available /tmp space; the exact requested workspace path links to that directory. Forced checkout completed only this newly created incomplete recovery checkout.",
+  "scope": "Named source branch recovered through normal public Git partial clone and checkout. No tests, source edits, scientific/substantive/filing rereview, commits, pushes or GitHub ref changes. No evidence-archive branches or opaque raw binary object IDs were requested."
+}

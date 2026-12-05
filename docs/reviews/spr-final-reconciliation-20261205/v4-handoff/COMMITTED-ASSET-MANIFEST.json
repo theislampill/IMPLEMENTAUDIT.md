@@ -1,0 +1,35 @@
+{
+  "schema": "SPR_RECOVERY_CHECKPOINT_CUSTODY_V1",
+  "subject_commit": "14e0a2ee387a482684011c270d3fbd62d2a24536",
+  "subject_tree": "10add80dd026b95bb15c5c4931fca5d66cb3c10c",
+  "parent_evidence_commit": "7fbb6d764ef6518e4529aff354a0800e60a7ad4c",
+  "authority": "NONE",
+  "complete_raw_archive_delivery": false,
+  "entries": [
+    {
+      "path": "docs/reviews/spr-final-reconciliation-20261205/v4-handoff/RECOVERY-AND-QUALIFICATION.md",
+      "git_blob_sha": "fed1c986625c182d74b287a76de8aaa128212be7",
+      "bytes": 12506
+    },
+    {
+      "path": "docs/reviews/spr-final-reconciliation-20261205/v4-handoff/INTERRUPTION-CHECKPOINT-RECEIPT.json",
+      "git_blob_sha": "7dc799817ba4e932dfd95c36424ab380ce2a5573",
+      "bytes": 56152
+    },
+    {
+      "path": "docs/reviews/spr-final-reconciliation-20261205/v4-handoff/SOURCE-RECOVERY-20261205.json",
+      "git_blob_sha": "ec42b0f57755f2792c948d3d21eb79bdb28e2ca6",
+      "bytes": 1487
+    },
+    {
+      "path": "docs/reviews/spr-final-reconciliation-20261205/v4-handoff/CANONICAL-STATUS-20261205T201436Z.json",
+      "git_blob_sha": "d06c874496fbe32d57b9d3df207c8b7e6e647a12",
+      "bytes": 16685
+    },
+    {
+      "path": "docs/reviews/spr-final-reconciliation-20261205/v4-focused-archive/RECOVERED-STRUCTURED-UPLOAD-PLAN.json",
+      "git_blob_sha": "676c5b4263240ceaf86c66f012f0fdcf4ab2143d",
+      "bytes": 83159
+    }
+  ]
+}
