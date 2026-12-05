@@ -1807,9 +1807,13 @@ class CompositeSourceCases(unittest.TestCase):
         with mock.patch("subprocess.Popen", side_effect=AssertionError("source loading dispatched a producer")):
             selected = owner.hosted_current_owner(ROOT)
             self.assertTrue(callable(selected.GenuineC5Session))
+            self.assertEqual(set(selected.SOURCES),
+                             {live_loader.LOADER, *live_loader.R5_DG18_OPEN_VERIFIED_PINS})
+            self.assertEqual(selected.SPEC["selection_origins"],
+                             dict(live_loader.R5_DG18_OPEN_VERIFIED_ORIGINS))
             for name in (loader.COMPILER, loader.PREFIX, loader.QUALIFIER, loader.R5_SCAN_REGISTRY, loader.R5_SCAN_FINITE_LEAF,
-                         live_loader.R5_DG18_NAMED_BASE_SELECTION, loader.R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,
-                         live_loader.R5_DG18_NAMED_EXECUTION_SELECTION):
+                         live_loader.R5_DG18_OPEN_VERIFIED_BASE_SELECTION, loader.R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,
+                         live_loader.R5_DG18_OPEN_VERIFIED_EXECUTION_SELECTION):
                 self.assertEqual(selected.SOURCES[name][0], (ROOT / name).read_bytes())
             retained_host02 = loader._Engine(loader.R5_HOSTED_PROFILE,
                 source_revision=loader.R5_HOST02_RUNTIME_SOURCE_REVISION).load()

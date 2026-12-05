@@ -89,6 +89,28 @@ DG18 revision. SPR and DRF retain their source and accepting scopes. No sibling
 proposal is imported here. A later actual composition must preserve both
 branches' semantics and derive its own exact builder tuple and qualification.
 
+### Integrated predecessor and current-reader regression
+
+The first bounded-source candidate, `d20d2513569c88dafbdb6e43116f1ca79c740242`,
+ran at actual checkout `f53a16999030d899e4099e36a617576722ff8ee4`, common tree
+`1e02add596ed652f39fd04bcc3a80744fe7f3cac`. Its required
+[run47504656308](https://github.com/theislampill/IMPLEMENTAUDIT.md/actions/runs/47504656308),
+attempt1/job145626099864, failed in the composite-source wrapper. The complete
+terminal log and original failed occurrence are retained; later wrappers and
+the final tail were not reached. The
+[terminal diagnosis](https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/329#issuecomment-7436278884)
+records the exact pre-edit reproduction.
+
+The hosted reader correctly selected the additive `DG18_OPEN_VERIFIED` V36
+tuple. Its existing source-loading regression still indexed the preceding
+`DG18_NAMED` base and execution members. The correction asserts the complete
+current source population and selection origins, then compares the actual V36
+member bytes. The retained historical-profile and mixed-source refusal
+assertions remain intact. No production source, admission, pin, bound or
+authority rule changes in this repair. The corrected candidate still requires
+independent review and its own integrated gate; the failed predecessor is not
+relabeled as a successful run. This repair creates no obligation award.
+
 ## Claude route and authentic subject boundary
 
 The existing Claude ordinary-work sender is a substantive alternative to
