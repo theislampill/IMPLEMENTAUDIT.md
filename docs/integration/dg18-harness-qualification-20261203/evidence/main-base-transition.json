@@ -1,0 +1,21 @@
+{
+  "schema": "dg18.base-transition.git-receiving.v1",
+  "old_candidate": "28fd0cdd16accef996e3d44dcbb3b07ffa2b206d",
+  "accepted_main": "fd74c8c810a9eb08a06bd58b1e9cd044aae5a8a5",
+  "accepted_tree": "247c7c898fd017798373f571a1d1510be21334e8",
+  "main_parents": [
+    "3d06020951fc567d7303c190d252c0659b83dc75",
+    "28fd0cdd16accef996e3d44dcbb3b07ffa2b206d"
+  ],
+  "assigned_head": "cfb90202884f771f4d30933f90ea7ccd2e94d1a3",
+  "assigned_tree": "615ca4d896c0fe510dfcf72d5ef0f3480ef6d399",
+  "merge_base": "28fd0cdd16accef996e3d44dcbb3b07ffa2b206d",
+  "complete_base_tree_equal": true,
+  "old_to_new_base_changed_paths": 0,
+  "complete_patch_to_assigned_head_equal": true,
+  "patch_bytes": 2428205,
+  "patch_sha256": "deed9bd7c5183a4454c67ee1b4fd2291dd58c6959b8810fe11f033e1fdff3509",
+  "assigned_worktree_clean": true,
+  "rebase_performed": false,
+  "qualification_transfer": "None; prior results retain exact source/checkout subjects. Identical base tree introduces no changed source premise. Actual future integrated candidate still requires affected receiving."
+}

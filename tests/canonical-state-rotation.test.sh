@@ -27,6 +27,7 @@ bash scripts/check-canonical-state-rotation.sh
 "${py[@]}" fixtures/canonical-state-rotation/c02_native_source_test.py
 "${py[@]}" fixtures/canonical-state-rotation/native_episode_projection_test.py
 "${py[@]}" fixtures/canonical-state-rotation/native_preparation_test.py
+"${py[@]}" fixtures/canonical-state-rotation/native_window_v2_test.py
 "${py[@]}" fixtures/canonical-state-rotation/owned_stdio_source_boundaries_test.py
 "${py[@]}" fixtures/canonical-state-rotation/native_or_rotation_test.py
 "${py[@]}" fixtures/canonical-state-rotation/native_claim_test.py

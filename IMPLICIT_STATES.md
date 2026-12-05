@@ -379,6 +379,94 @@ limit. It cannot determine why an author edited packaged text.
 - The unselected launch refusal is verified. The selected real capture driver,
   native terminal record and actual correction remain unproved.
 
+## DG18-SUSTAINED-CUSTODY
+
+- Scope and owners. The prospective OR startup driver owns the bounded
+  launch. The original producer owns its pipes. The selected provider owns
+  interval transfer. Only the claim owner can consume a fresh rotation input.
+  These are separate transitions on one process, thread and subject.
+- Startup does not grant ongoing operation. In
+  `source-peers/native-runtime/prospective-or/owned_stdio_or_start.py`,
+  `open_owned_or_stage_a_v1` keeps the expiry watchdog active across its
+  yield (at most 600 seconds) and closes on exit. A separate model decision
+  alone cannot extend this lifetime. The prospective `owned_stdio_loop.py`
+  limits each caller wait checked by `_budget` to 30 seconds and the
+  cumulative wire prefix to 2 MiB. Its reader can remain blocked after a
+  caller timeout. Neither bound is a native compaction trigger.
+- The initial transfer in the native peer's
+  `bounded_source_owner.py::transfer_live_interval_v1` checks REQUIRED,
+  UNSATISFIED on the current session twice before switching ledgers.
+  `initial_transfer_and_open_v1` resumes on the same pipes, reads the
+  thread, checks pre-OPEN again and verifies the canonical OPEN after CAS.
+  Its successful transport state is `OPEN_VERIFIED`. Reconcile uncertain
+  OPEN effects through the route owner before considering further work.
+- The prospective loop's `verify_selected_window_v2` admits
+  `SELECTED_RESUMED`, `FRESH_RESUMED` and `OPEN_VERIFIED`. The initial driver's
+  verified OPEN can therefore reach the existing observation arm hook without
+  assigning a transport flag. The hook rereads the canonical episode through
+  `_np_episode` on both sides of issuance, and the loop still checks the
+  original and resumed source, thread, model and effective configuration.
+  The actual arm refuses lifecycle intervals and outstanding transport work.
+  Arming retains the nominated request; it does not send it or grant operation.
+- The route owner emits `binding_digest` as `sha256:` followed by 64 lowercase
+  hexadecimal characters. The prospective source's
+  `_canonical_episode_sha256_v1` requires that exact ordinary string form and
+  passes its unchanged hexadecimal suffix to the window issuer, reservation
+  grant comparison and emitted `episode_binding_sha256`. Both current
+  prospective reservation profiles use those existing hexadecimal fields.
+  Bare, foreign, padded or malformed tags refuse. The full tagged canonical
+  binding remains internal for repeated episode equality and currentness
+  checks; the route schema and receiver validation are unchanged.
+- The preparation fixture composes the actual initial driver, interval
+  transfer, reply transitions, canonical OPEN lineage/read-fence validators
+  and arm hook with constructed IO and issuer seams. It also checks failed
+  OPEN readback, episode drift, resume/configuration drift and transport vetoes.
+  A separate actual-issuer first-guard control receives that canonical digest.
+  The window fixture exercises actual issuer, reservation and receiver
+  composition with constructed held custody, request storage and measurement
+  seams. These are offline controls, not native execution, token measurement
+  or issuer authority.
+  `FRESH_RESUMED` still requires another transfer from `C5_LIFECYCLE` with
+  verified C5 terminal release, JOIN and child population. No writer of that
+  stage was found in the tracked peer; the new readiness case does not supply it.
+- The ordinary `OwnedStdioQuiescenceV1` ledger refuses a
+  `contextCompaction` item outside a lifecycle interval. The prospective
+  loop refuses to arm a window observation during a lifecycle interval.
+  The historical fresh-canary ledger is separately scoped. A sustained
+  work interval and subsequent fresh measurement therefore need a verified
+  transfer that preserves occurrence identities, pending coverage and the
+  original reader. This composition remains open.
+- Failure and recovery. A timed-out send may have reached its consumer.
+  Preserve the attempt and reconcile delivery without resending. The
+  direct process can exit while a descendant retains stdout. The owner may
+  still have a blocked reader. In the Windows diagnostic
+  [Job harness](scripts/r0039-windows-job.py), terminal zero bounds the
+  Job only. Containment following timeout retains incomplete status.
+  See the [CP04 diagnosis](docs/integration/dg18-harness-qualification-20261203/CP04-CUSTODY-DIAGNOSIS.md)
+  and [Windows receiving limits](https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/329#issuecomment-7404594221).
+
+## DG18-OR-INITIAL-STARTUP
+
+- The prospective caller in `source-peers/native-runtime/prospective-or/owned_stdio_or_start.py`
+  defaults to unselected. The managed route keeps its generation JOIN. An
+  initial grant binds an actual typed v2 predecessor, absent pointer and marker,
+  controller, invalidation state, receipt and complete pre-pointer guard digest.
+  The pinned canonical reader checks both role hashes and native profiles,
+  including Current phase. This check alone does not validate the full run root.
+- On Windows, a new thread can report a path before any rollout exists.
+  Only the distinct named initial effect permits the startup caller to name
+  its own newly created thread once. The prospective source ledger requires
+  arming, the fixed name, an empty result, the matching notification and a
+  matching readback. The sole reader can observe the notification before or
+  after the result. The caller waits under one deadline and still requires
+  the physical path under the selected profile. An absent file is a refusal.
+- The exclusive attempt marker precedes launch. Reconcile an interrupted
+  attempt in place, including a possible persisted name even after refusal.
+  Never repeat a spent operation. Startup confers no model, issuer, rotation
+  or acceptance authority. See the stage controls in
+  `fixtures/canonical-state-rotation/native_preparation_test.py`. The
+  protected grant-to-rotation composition remains unqualified.
+
 ## DG18-OR-OWNED-OBSERVATION
 
 - The selected prospective source owner arms the existing owned stdio reader

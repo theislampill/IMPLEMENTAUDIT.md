@@ -1,0 +1,181 @@
+{
+  "schema": "dg18.recovery-source-inventory.v1",
+  "base": "28fd0cdd16accef996e3d44dcbb3b07ffa2b206d",
+  "record_base": "fb25d7aeaef0bf45700de5fe61d65d8e15bf7cb5",
+  "source_count": 20,
+  "original_twelve_postimages_unchanged": true,
+  "cp07_manifest_sha256": "f60bc7739cf223644aeb3a0fdfb025fd82e4b88ef99825bcf6b7f13bb79aa4f2",
+  "cp08_manifest_sha256": "a28b5eb6e74614391c9315e58433013f0cf5e2ce78e9104881de3175e96d5945",
+  "sources": [
+    {
+      "path": "fixtures/canonical-state-rotation/claim_transaction_test.py",
+      "bytes": 103628,
+      "sha256": "3dfef9e0a19e00c6be3f54b766139cd953e17425924cdd29c66de59a2605eb77",
+      "git_blob": "c712ee529df6451b3fe04ff4d4e52f687ff3d9e7",
+      "mode": "100644",
+      "baseline_sha256": "f489cde6280ece2636be5157644d83423b293f9cf5ab399e8e170583de7e9abd"
+    },
+    {
+      "path": "fixtures/canonical-state-rotation/native_claim_test.py",
+      "bytes": 20410,
+      "sha256": "7c58c9ec98ce850870db763b91a2074882216ac111e2355ee1e4fc28b507fc87",
+      "git_blob": "f35ff6f2a444a668d95f7bf9657f5767d3c98972",
+      "mode": "100644",
+      "baseline_sha256": "8e4fc98abb4da841349710fb96a2710e41ecd1af4851a211a778c016a931ddd9"
+    },
+    {
+      "path": "fixtures/canonical-state-rotation/native_preparation_test.py",
+      "bytes": 77211,
+      "sha256": "59380739ed483ee16a7500ddb070f898c9efe387438503e607230969f8085de2",
+      "git_blob": "180868aae4e3a849403e4f6c38458b210131bd57",
+      "mode": "100644",
+      "baseline_sha256": "12b89830106d83d7e345070231cfb2284fdff03b39a430f6c2cfc6cd6e9ce320"
+    },
+    {
+      "path": "fixtures/canonical-state-rotation/occurrence_preservation_test.py",
+      "bytes": 46236,
+      "sha256": "cf00ab85f593313975e4ed77e583842bd16a62ef13f7e559bf809746a21a98ca",
+      "git_blob": "ae5f0d8d168c48a0f31edc9d2468144dc471efb3",
+      "mode": "100644",
+      "baseline_sha256": "7850987a23a85c2608fd28a9dcd5d43590d6cf89fdc93849fac2d60e2f27a3d4"
+    },
+    {
+      "path": "fixtures/work-graph-c5-inputs/r5-current-f-compiler-v29-v31.py.txt",
+      "bytes": 261675,
+      "sha256": "4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265",
+      "git_blob": "a721cfaac34aee1758e8b712bbdbfe734450b9d2",
+      "mode": "100644",
+      "baseline_sha256": null
+    },
+    {
+      "path": "fixtures/work-graph-c5-inputs/r5-dg18-window-clock-history.json",
+      "bytes": 23292,
+      "sha256": "f11a84be61b7e556f39f5ba474480ff9f6e023033c4e86ca70ce62cf9c999b02",
+      "git_blob": "7935dc9ed2c053893fe234ceb459308cd6679586",
+      "mode": "100644",
+      "baseline_sha256": null
+    },
+    {
+      "path": "scripts/load-work-graph-c5-executor.py",
+      "bytes": 95756,
+      "sha256": "84d4336ed07fe2de525fa58cb8d3593a7a34732c0e60a2633d8978a05b7a1f9c",
+      "git_blob": "9c40533e098f2d3322cc84b8ef7239d6f7c75f26",
+      "mode": "100644",
+      "baseline_sha256": "eb10c93b0921db32dd2bd5d9156bed566dbbde0fb470fb698042fa11013da595"
+    },
+    {
+      "path": "scripts/native-join-completion.py",
+      "bytes": 25432,
+      "sha256": "efe49588eaac91d318a18f430acbc62ab3c0e76b08f98b5d96fed7e469207152",
+      "git_blob": "a7cf6b30621885be9d7e4c3ffa01a3212218d77d",
+      "mode": "100644",
+      "baseline_sha256": "63419d0e40f3ec28702f494db3c5fe5656d22b1a097afb6a8f34089317f46229"
+    },
+    {
+      "path": "scripts/operational-evidence.py",
+      "bytes": 445524,
+      "sha256": "8bef91178cd10bf379e6cafa25316090383c1bc5835a0dd835a55cec85d6bf2e",
+      "git_blob": "24df71f4c0ee4661a169a3182b3e74121bd793bc",
+      "mode": "100755",
+      "baseline_sha256": "91f2eeaeb3adc44847991913a83fec1fcda47a93d58e55a7849eafbfd0b969e2"
+    },
+    {
+      "path": "scripts/qualify-work-graph-c5-setup.py",
+      "bytes": 91646,
+      "sha256": "8177bc213d306e91ef4dbd4a516685ddba9f6980382881b1e60254699e2edf5f",
+      "git_blob": "a1fd6ce5be04c147a16f64f6b18fe11c35dae278",
+      "mode": "100755",
+      "baseline_sha256": "9bb723fa4e62c838748aeb3a77525693a715c9c41474f01b580d6d3e60825a97"
+    },
+    {
+      "path": "scripts/work-graph-continuity-transport.py",
+      "bytes": 117099,
+      "sha256": "05b98f076e91a444602196c93f0683d8ab8e553b1034c45564a33b46571224b0",
+      "git_blob": "a3f6733034a5d73ef21e5104e22da4e82f8094e8",
+      "mode": "100644",
+      "baseline_sha256": "45db9d8813e6c75ef3a9c71ac82b7fdbbc5464d26af6842479c5e985e99222c0"
+    },
+    {
+      "path": "skills/implementaudit/scripts/claim-run-rotation.py",
+      "bytes": 292295,
+      "sha256": "71e4655f3cf3dc9485c737f6a4ddc120b3596c10bb49b91e957b064b6d2d451c",
+      "git_blob": "d1a0ad0cb4436f084bcf7fc6b4e98f5aab182c44",
+      "mode": "100644",
+      "baseline_sha256": "d7595f6f6c8f8fdad76c202b188c68ed8ccba60d49fb3ab8085650de629150f7"
+    },
+    {
+      "path": "skills/implementaudit/scripts/claim-run.sh",
+      "bytes": 32290,
+      "sha256": "19e789f945adfabe84eb4799b27dac25610dfaaa931103d4e8479bf8922dc0e0",
+      "git_blob": "92466728c9b03e426612ce7a375999e2d58719a1",
+      "mode": "100644",
+      "baseline_sha256": "448d05275ed37eda28ca93df0cee8aeed9c0ad466504441fee20aea0e06834d4"
+    },
+    {
+      "path": "skills/implementaudit/scripts/compile-work-graph.py",
+      "bytes": 261835,
+      "sha256": "ece3ee8ba6f6c40ced9dd46f100fed9850d28507f55829c5c50c032fe14275a2",
+      "git_blob": "a16949778fcf2c04376d0f395392c26fbcbb2a4c",
+      "mode": "100755",
+      "baseline_sha256": "4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265"
+    },
+    {
+      "path": "source-peers/route-graph/SOURCE_MANIFEST.json",
+      "bytes": 18319,
+      "sha256": "6ad34f68684f879d4512a2d7d9ba2a67653dc6d376de706cd076b3b1ed8241e1",
+      "git_blob": "61681d2622e47441780c5ca99d978a58ce7eb3e7",
+      "mode": "100644",
+      "baseline_sha256": "a3ecfdef351c58c081f0aa1cce30824e77c0cbeb3424007f64b04b8c1bbb2745"
+    },
+    {
+      "path": "source-peers/route-graph/skills/implementaudit/scripts/compile-work-graph.py",
+      "bytes": 261835,
+      "sha256": "1b550e7cfe48b74782476d84527b6e7d6dddf463763d640cd288f15170174061",
+      "git_blob": "d447ff9ff9c669828f02204acf47b01e52f7dddb",
+      "mode": "100644",
+      "baseline_sha256": "b9910013cf4975802d057f496ac5411b0d29e9cedf4b0acfd8178e88e2eab19d"
+    },
+    {
+      "path": "source-peers/route-graph/skills/implementaudit/scripts/route-transaction.py",
+      "bytes": 408520,
+      "sha256": "839d96ef995a43a86034839eed86eba0ace5b5e31fb4ba43d147ae532bc1850b",
+      "git_blob": "298cb899cb6bc1f820bd06a0ce6406c29b851ac5",
+      "mode": "100755",
+      "baseline_sha256": "fb8ccdc8b3304d20ea0c6646b18646866bca056ae3d6e1abaa1017a894357182"
+    },
+    {
+      "path": "tests/c5-current-source-receiving.py",
+      "bytes": 58659,
+      "sha256": "3f612e4e0f62ee356f4228597ef5fc086db29d60d6ea430eff6b74e00b20a0c1",
+      "git_blob": "247adf6bac8d6d3625bbdf51dd582a720de74b67",
+      "mode": "100644",
+      "baseline_sha256": "db046caa18c0c2bd7ca2957f07423062b7d507c065d14a7af4828f61147d5318"
+    },
+    {
+      "path": "tests/composite-source-cases.py",
+      "bytes": 215755,
+      "sha256": "8971a1df23bda83af24de133a9b9d9aa8149c085001d21f7126141f63b1156ef",
+      "git_blob": "ca9bf5d795503a8377868ce9c9f3676776500c06",
+      "mode": "100644",
+      "baseline_sha256": "c89243d5b410f62763ab1f953fb94f3edd68424d598d1293d0df6898f69c2bcc"
+    },
+    {
+      "path": "tests/native-join-completion-cases.py",
+      "bytes": 13671,
+      "sha256": "16f466bb79498e4faae446fa6abf58f68a5e66527b04ef2f8e5790fa858f4fca",
+      "git_blob": "6f7715d77aa771305374b6ad3d426e3afbd6baf9",
+      "mode": "100644",
+      "baseline_sha256": "bed2e28827f6d3eac201d66894f7ddb7d972e7d2b04a9fa0ef5c670712b28ea1"
+    }
+  ],
+  "retained_native_runtime_tree": "5bb85015eb69a8d2a7f65cb641987c7a00949f23",
+  "authority": "NONE; exact published successor binding belongs to subsequent remote readback",
+  "qualification": "Original nineteen-source attestation plus independent one-file fixture review and additive committed-source20 attestation PASS at declared source scopes; full registered and supported-host/native obligations remain open.",
+  "head": "e2265d6818aea16b66183a08967a05a1e7807381",
+  "tree": "75660cea07fdbfa288791a10b97d35b7cff484cc",
+  "predecessor_manifest": {
+    "path": "engineering-source-manifest-r2.json",
+    "sha256": "2c90e8defb3dd66ee2415d931ecafeb581492078f497f7cab178aa7c1e12c8fa",
+    "scope": "unchanged nineteen-source postimages"
+  }
+}

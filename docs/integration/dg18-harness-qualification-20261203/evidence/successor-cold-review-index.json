@@ -1,0 +1,18 @@
+{
+  "schema": "dg18.successor-cold.public-receiving.v1",
+  "scope": "PASS at engineering-handoff recoverability; final delivery/readback and outgoing stop separately receivable; no row closure",
+  "frozen_r1_manifest": "6af9c44e33fbec1ac33ed74bf0ef13f473271a93786166d343eb70ee71908357",
+  "first_account_sha256": "c15f8aaeb880b64ecedbae273c6e32cd96cad1c20c7a9ca9c5b17641f17b29a8",
+  "first_seal_sha256": "84213e5037229d1e977954316c431324562358f313a6a32ff15c24b234356c2c",
+  "frozen_r2_manifest": "d2cf0023e678b0746c079ab6a04c4d3246ab5baad79c5779ae3bb3fec36095c1",
+  "successor_review_sha256": "50fa8985b1cd0fc394e246ebb97def7d15cf96ee348c163d44f2a64bc520f3d9",
+  "successor_seal_sha256": "d18a1555cab3f7800f140a7534f4e46abd7edc1586acd0afbf80dcdb08a9dec8",
+  "public_summary_sha256": "d961627edb241c35c97f96dc0b276d3cb889f0b08400b608363abc21bd0bcd86",
+  "public_summary_transformations": [],
+  "local_locator_correction_sha256": "5e1c9f0f3a4cfafaf04fb917eb5cf35248a753fbfe0f65fb68ecf83450c076be",
+  "census": {
+    "total": 42,
+    "scoped_closed": 24,
+    "open": 18
+  }
+}

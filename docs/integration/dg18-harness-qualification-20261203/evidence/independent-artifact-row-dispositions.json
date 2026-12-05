@@ -1,0 +1,100 @@
+{
+  "status": "PARTIAL",
+  "authority_ceiling": "NONE",
+  "recommendations_only": true,
+  "full_production_dg18": "INCOMPLETE",
+  "product_commit": "4bf69bd5a20fd514fd127a44acd023c9cff251e6",
+  "record_commit": "3b60dc36bd6244617ea218513059472069c252a0",
+  "rows": [
+    {
+      "id": "HC01",
+      "bounded_disposition": "QUALIFIED_BOUNDED",
+      "qualified_scope": "Retained signed executable provenance and exact isolated package/install readback",
+      "excluded_or_open_scope": "No vendor installer/profile integration, remote authentication, or Codex CLI execution"
+    },
+    {
+      "id": "HC02",
+      "bounded_disposition": "QUALIFIED_BOUNDED",
+      "qualified_scope": "Version/help/auth-status, explicit settings, no-prompt flags, default mode and empty-tool inventory",
+      "excluded_or_open_scope": "No exercised permission denial/grant decision"
+    },
+    {
+      "id": "HC03",
+      "bounded_disposition": "QUALIFIED_BOUNDED",
+      "qualified_scope": "Final plugin and all five exact body expansions; separate sealed tool/subagent registration",
+      "excluded_or_open_scope": "No tool invocation, child dispatch/cognition/completion or public internal-skill authority"
+    },
+    {
+      "id": "HC04",
+      "bounded_disposition": "QUALIFIED_BOUNDED",
+      "qualified_scope": "Ordinary hooks, bare-mode absence, structured output, interactive status line, unchanged-prefix resume",
+      "excluded_or_open_scope": "No genuine PreCompact/PostCompact or automatic compaction sequence"
+    },
+    {
+      "id": "HC05",
+      "bounded_disposition": "QUALIFIED_BOUNDED",
+      "qualified_scope": "Controlled complete responses and R2 exact-child supervisory SIGTERM/wait for stalled stream",
+      "excluded_or_open_scope": "No upstream timeout/retry/user-interrupt or completed turn from partial text; networking shared"
+    },
+    {
+      "id": "HC06",
+      "bounded_disposition": "QUALIFIED_BOUNDED",
+      "qualified_scope": "Version-pinned API/current/cumulative/derived/status-line observations remain distinct",
+      "excluded_or_open_scope": "No physical capacity calibration, stable-public-API guarantee or authentic native health lease"
+    },
+    {
+      "id": "CP01",
+      "bounded_disposition": "QUALIFIED_BOUNDED",
+      "qualified_scope": "Current source owners and unpublished R2 overlap separated; no competing producer/rotator",
+      "excluded_or_open_scope": "Principal R2 producer completion/receipt remains open"
+    },
+    {
+      "id": "CP02",
+      "bounded_disposition": "QUALIFIED_BOUNDED",
+      "qualified_scope": "Configured headroom and physical/context/API quantities kept semantically distinct",
+      "excluded_or_open_scope": "Authentic occupancy, reserve accounting, correlation/cutoff authority and calibration remain open"
+    },
+    {
+      "id": "CP03",
+      "bounded_disposition": "QUALIFIED_CONSTRUCTED_SUBSET",
+      "qualified_scope": "Named adapter/preparation/OR refusals and separately reviewed CP06 clock controls",
+      "excluded_or_open_scope": "Retained native probe and 30 Windows custody cases skipped; native R2 stream/custody/grant remains open"
+    },
+    {
+      "id": "CP04",
+      "bounded_disposition": "PARTIAL",
+      "qualified_scope": "Bounded direct-child cleanup and uncertainty controls; descendant failure preserved",
+      "excluded_or_open_scope": "Descendant-held stdout leaves reader/wrappers open; no qualified complete descendant/native/Windows teardown"
+    },
+    {
+      "id": "RI01",
+      "bounded_disposition": "QUALIFIED_CONSTRUCTED_SUBSET",
+      "qualified_scope": "Predecessor/source/opaque-lease/current-JOIN and required-ref refusal mechanics",
+      "excluded_or_open_scope": "Authentic native subject/issuer/grant/cutoff/accepting effect remain open"
+    },
+    {
+      "id": "RI02",
+      "bounded_disposition": "QUALIFIED_CONSTRUCTED",
+      "qualified_scope": "Exact offline OR thresholds and both required payoff minima",
+      "excluded_or_open_scope": "No eligible authentic single-subject trigger and successful byte/token payoffs"
+    },
+    {
+      "id": "RI03",
+      "bounded_disposition": "QUALIFIED_CONSTRUCTED",
+      "qualified_scope": "Archive/transaction/separate-reader/fault/history mechanisms, with R1 semantic fixture separately qualified",
+      "excluded_or_open_scope": "No authentic production successor or blind native cold receipt; R0 semantic claims are not retroactively upgraded"
+    },
+    {
+      "id": "RI04",
+      "bounded_disposition": "PARTIAL",
+      "qualified_scope": "Named after-pointer crash/recovery, 12 gate omissions and archive recovery/path controls",
+      "excluded_or_open_scope": "Full crash/competing-writer matrix and root terminal registry result not qualified by this packet"
+    },
+    {
+      "id": "RI05",
+      "bounded_disposition": "QUALIFIED_PRESERVATION",
+      "qualified_scope": "Entire retained native-runtime tree unchanged; no competing C02 authority owner",
+      "excluded_or_open_scope": "No actual entitled C02 adjudication/accepting publication/native host readback"
+    }
+  ]
+}

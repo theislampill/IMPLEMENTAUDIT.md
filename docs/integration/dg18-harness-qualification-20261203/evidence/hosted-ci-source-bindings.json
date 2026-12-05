@@ -1,0 +1,181 @@
+{
+  "base": {
+    "commit": "28fd0cdd16accef996e3d44dcbb3b07ffa2b206d",
+    "entries": {
+      ".github/workflows/validate.yml": {
+        "blob": "70eaada7bb373e6021f3ab1a284b51533edaa769",
+        "bytes": 3268,
+        "kind": "blob",
+        "mode": "100644",
+        "present": true,
+        "sha256": "5b104072ab75e582fbc50990651f22b22c151816dc4d0564d38a7a673a214330"
+      },
+      "docs/integration/dg18-harness-qualification-20261203/evidence/cp06-original-red.log": {
+        "present": false
+      },
+      "scripts/load-work-graph-c5-executor.py": {
+        "blob": "7cf344a03b92e5ad54c1d9a9e42bbb02462dee31",
+        "bytes": 94468,
+        "kind": "blob",
+        "mode": "100644",
+        "present": true,
+        "sha256": "eb10c93b0921db32dd2bd5d9156bed566dbbde0fb470fb698042fa11013da595"
+      },
+      "scripts/qualify-work-graph-c5-setup.py": {
+        "blob": "df97b30d9ab1b10f2e91a4169f00545a9ac135c0",
+        "bytes": 91242,
+        "kind": "blob",
+        "mode": "100755",
+        "present": true,
+        "sha256": "9bb723fa4e62c838748aeb3a77525693a715c9c41474f01b580d6d3e60825a97"
+      },
+      "skills/implementaudit/scripts/compile-work-graph.py": {
+        "blob": "a721cfaac34aee1758e8b712bbdbfe734450b9d2",
+        "bytes": 261675,
+        "kind": "blob",
+        "mode": "100755",
+        "present": true,
+        "sha256": "4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265"
+      }
+    },
+    "tree": "247c7c898fd017798373f571a1d1510be21334e8"
+  },
+  "c3": {
+    "commit": "b7663f84b10003aac228d6fa6de900e2f131edc9",
+    "entries": {
+      ".github/workflows/validate.yml": {
+        "blob": "70eaada7bb373e6021f3ab1a284b51533edaa769",
+        "bytes": 3268,
+        "kind": "blob",
+        "mode": "100644",
+        "present": true,
+        "sha256": "5b104072ab75e582fbc50990651f22b22c151816dc4d0564d38a7a673a214330"
+      },
+      "docs/integration/dg18-harness-qualification-20261203/evidence/cp06-original-red.log": {
+        "blob": "4833eb34f5d5af465d384b147130e5f498f5e978",
+        "bytes": 2359,
+        "kind": "blob",
+        "mode": "100644",
+        "present": true,
+        "sha256": "742e180e4fada1f6f85bcb2aae369ac0a247f99341189d32f7b192ac6a56d257"
+      },
+      "scripts/load-work-graph-c5-executor.py": {
+        "blob": "7cf344a03b92e5ad54c1d9a9e42bbb02462dee31",
+        "bytes": 94468,
+        "kind": "blob",
+        "mode": "100644",
+        "present": true,
+        "sha256": "eb10c93b0921db32dd2bd5d9156bed566dbbde0fb470fb698042fa11013da595"
+      },
+      "scripts/qualify-work-graph-c5-setup.py": {
+        "blob": "df97b30d9ab1b10f2e91a4169f00545a9ac135c0",
+        "bytes": 91242,
+        "kind": "blob",
+        "mode": "100755",
+        "present": true,
+        "sha256": "9bb723fa4e62c838748aeb3a77525693a715c9c41474f01b580d6d3e60825a97"
+      },
+      "skills/implementaudit/scripts/compile-work-graph.py": {
+        "blob": "a16949778fcf2c04376d0f395392c26fbcbb2a4c",
+        "bytes": 261835,
+        "kind": "blob",
+        "mode": "100755",
+        "present": true,
+        "sha256": "ece3ee8ba6f6c40ced9dd46f100fed9850d28507f55829c5c50c032fe14275a2"
+      }
+    },
+    "tree": "dde96c9578aa0a5fcfcbb819f993e3fbf9de6ae0"
+  },
+  "c4": {
+    "commit": "bfc9b0bac3f35349e536c2bf6bb46d9a9222a8d2",
+    "entries": {
+      ".github/workflows/validate.yml": {
+        "blob": "70eaada7bb373e6021f3ab1a284b51533edaa769",
+        "bytes": 3268,
+        "kind": "blob",
+        "mode": "100644",
+        "present": true,
+        "sha256": "5b104072ab75e582fbc50990651f22b22c151816dc4d0564d38a7a673a214330"
+      },
+      "docs/integration/dg18-harness-qualification-20261203/evidence/cp06-original-red.log": {
+        "blob": "4833eb34f5d5af465d384b147130e5f498f5e978",
+        "bytes": 2359,
+        "kind": "blob",
+        "mode": "100644",
+        "present": true,
+        "sha256": "742e180e4fada1f6f85bcb2aae369ac0a247f99341189d32f7b192ac6a56d257"
+      },
+      "scripts/load-work-graph-c5-executor.py": {
+        "blob": "7cf344a03b92e5ad54c1d9a9e42bbb02462dee31",
+        "bytes": 94468,
+        "kind": "blob",
+        "mode": "100644",
+        "present": true,
+        "sha256": "eb10c93b0921db32dd2bd5d9156bed566dbbde0fb470fb698042fa11013da595"
+      },
+      "scripts/qualify-work-graph-c5-setup.py": {
+        "blob": "df97b30d9ab1b10f2e91a4169f00545a9ac135c0",
+        "bytes": 91242,
+        "kind": "blob",
+        "mode": "100755",
+        "present": true,
+        "sha256": "9bb723fa4e62c838748aeb3a77525693a715c9c41474f01b580d6d3e60825a97"
+      },
+      "skills/implementaudit/scripts/compile-work-graph.py": {
+        "blob": "a16949778fcf2c04376d0f395392c26fbcbb2a4c",
+        "bytes": 261835,
+        "kind": "blob",
+        "mode": "100755",
+        "present": true,
+        "sha256": "ece3ee8ba6f6c40ced9dd46f100fed9850d28507f55829c5c50c032fe14275a2"
+      }
+    },
+    "tree": "cec6fe7ba322e077772fa73fb58cbd907ec532d1"
+  },
+  "product": {
+    "commit": "4bf69bd5a20fd514fd127a44acd023c9cff251e6",
+    "entries": {
+      ".github/workflows/validate.yml": {
+        "blob": "70eaada7bb373e6021f3ab1a284b51533edaa769",
+        "bytes": 3268,
+        "kind": "blob",
+        "mode": "100644",
+        "present": true,
+        "sha256": "5b104072ab75e582fbc50990651f22b22c151816dc4d0564d38a7a673a214330"
+      },
+      "docs/integration/dg18-harness-qualification-20261203/evidence/cp06-original-red.log": {
+        "blob": "4833eb34f5d5af465d384b147130e5f498f5e978",
+        "bytes": 2359,
+        "kind": "blob",
+        "mode": "100644",
+        "present": true,
+        "sha256": "742e180e4fada1f6f85bcb2aae369ac0a247f99341189d32f7b192ac6a56d257"
+      },
+      "scripts/load-work-graph-c5-executor.py": {
+        "blob": "7cf344a03b92e5ad54c1d9a9e42bbb02462dee31",
+        "bytes": 94468,
+        "kind": "blob",
+        "mode": "100644",
+        "present": true,
+        "sha256": "eb10c93b0921db32dd2bd5d9156bed566dbbde0fb470fb698042fa11013da595"
+      },
+      "scripts/qualify-work-graph-c5-setup.py": {
+        "blob": "df97b30d9ab1b10f2e91a4169f00545a9ac135c0",
+        "bytes": 91242,
+        "kind": "blob",
+        "mode": "100755",
+        "present": true,
+        "sha256": "9bb723fa4e62c838748aeb3a77525693a715c9c41474f01b580d6d3e60825a97"
+      },
+      "skills/implementaudit/scripts/compile-work-graph.py": {
+        "blob": "a16949778fcf2c04376d0f395392c26fbcbb2a4c",
+        "bytes": 261835,
+        "kind": "blob",
+        "mode": "100755",
+        "present": true,
+        "sha256": "ece3ee8ba6f6c40ced9dd46f100fed9850d28507f55829c5c50c032fe14275a2"
+      }
+    },
+    "tree": "e56a0bad4a79aef5700285083494f158eacbea76"
+  }
+}

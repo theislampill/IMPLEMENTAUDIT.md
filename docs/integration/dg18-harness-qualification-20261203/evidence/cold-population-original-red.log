@@ -1,0 +1,29 @@
+FFF
+======================================================================
+FAIL: test_amended_population_exposes_selected_prior_and_original_disposition (__main__.AmendedArchiveColdReceiving.test_amended_population_exposes_selected_prior_and_original_disposition) (fact='positive selected prior')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<isolated-task>/dg18/fixtures/canonical-state-rotation/occurrence_preservation_test.py", line 470, in test_amended_population_exposes_selected_prior_and_original_disposition
+    self.assertIn(second['selected_occurrence_id'], second['prior_occurrence_ids'])
+AssertionError: 'boundary-2' not found in ['boundary-1']
+
+======================================================================
+FAIL: test_amended_population_exposes_selected_prior_and_original_disposition (__main__.AmendedArchiveColdReceiving.test_amended_population_exposes_selected_prior_and_original_disposition) (fact='original response preimage')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<isolated-task>/dg18/fixtures/canonical-state-rotation/occurrence_preservation_test.py", line 472, in test_amended_population_exposes_selected_prior_and_original_disposition
+    self.assertEqual(texts.get('amended_original_response'), 'constructed wrong original response')
+AssertionError: None != 'constructed wrong original response'
+
+======================================================================
+FAIL: test_amended_population_exposes_selected_prior_and_original_disposition (__main__.AmendedArchiveColdReceiving.test_amended_population_exposes_selected_prior_and_original_disposition) (fact='owner-bound original disposition')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<isolated-task>/dg18/fixtures/canonical-state-rotation/occurrence_preservation_test.py", line 474, in test_amended_population_exposes_selected_prior_and_original_disposition
+    self.assertIn('amended_response_disposition', texts)
+AssertionError: 'amended_response_disposition' not found in {'evidence': 'bad\nok!\nOriginal owner-bounded evidence remains exact.\n', 'work_graph': '{"schema_version":"implementaudit.work-graph-fixture.v2","frontier":{"DONE":["phase-0"],"ACTIVE":["phase-1"],"READY":["phase-2"],"BLOCKED":["phase-3"]}}\n'}
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=3)

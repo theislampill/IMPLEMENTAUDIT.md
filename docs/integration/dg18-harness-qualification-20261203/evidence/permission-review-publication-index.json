@@ -1,0 +1,6 @@
+{
+  "raw_report_sha256": "8593a7bb5793ee1936737a15555831cd679cf63bdf7838677396c4d9b550d83c",
+  "public_report_sha256": "8593a7bb5793ee1936737a15555831cd679cf63bdf7838677396c4d9b550d83c",
+  "raw_review_seal_sha256": "d68633d24c8d20daec42b65323555010662a801f0136fa34818f708b6b9bc2bb",
+  "transformation": "Task-root normalization only"
+}

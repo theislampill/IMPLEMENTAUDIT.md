@@ -6017,6 +6017,23 @@ _R0039_RETAINED_PREDECESSOR_OWNERS_V1 += ({
 },)
 
 
+# DG18 future-window refusal's exact current initializer; history is retained.
+_R0039_RETAINED_PREDECESSOR_OWNERS_V1 += ({
+    'claim-run.sh': (32290, '19e789f945adfabe84eb4799b27dac25610dfaaa931103d4e8479bf8922dc0e0'),
+    'claim-run-rotation.py': (292295, '71e4655f3cf3dc9485c737f6a4ddc120b3596c10bb49b91e957b064b6d2d451c'),
+},)
+
+
+_R0039_RETAINED_PREDECESSOR_OWNERS_V1 += ({'claim-run.sh': (32390, '7163568a8808dee80532375c7e2731df6593a720c75b24d8cf1866357324b451'), 'claim-run-rotation.py': (315316, 'fdc578a8cf4df6e44d84d46c966c1324e7f0a134957b5dd173013b679ec95f31')},)
+
+
+_R0039_RETAINED_PREDECESSOR_OWNERS_V1 += ({'claim-run.sh': (32390, '2b5c5d39c0af34ff628c440017c26d9538ec984ae91d739b4f48c8c8a8e1da7c'), 'claim-run-rotation.py': (315316, 'daa173b8ab5337f66975cd06133f9cbe7f5f60091244b1be6bc06889d29bf69b')},)
+
+
+# Exact DG18 observation-readiness source successor; no new receipt authority.
+_R0039_RETAINED_PREDECESSOR_OWNERS_V1 += ({'claim-run.sh': (32390, 'c75d982ad3b387b46b791eea88250a018a224eb8ef3c41ec5aca8c1aa24d8ed9'), 'claim-run-rotation.py': (315316, '399f58c6790c4783302edee82730df2a4a0f7185187ccebdfbb78e2734a16875')},)
+
+
 def original14_retained_predecessor_v1(
     repo, token, fields, *, controller, claim, run_identity, generation,
     current_receipt, explicit_run_root,

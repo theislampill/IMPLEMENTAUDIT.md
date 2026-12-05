@@ -1,0 +1,1630 @@
+{
+  "scope": "fixed full SHA256 literal consumers in all tracked C5 text, transitively through runtime owner hashes; separate filename references",
+  "baseline": "28fd0cdd16accef996e3d44dcbb3b07ffa2b206d",
+  "candidate": "feebef7d2513e5eaa204e7239defe990d11cdb02",
+  "manifest": {
+    "path": "docs/integration/dg18-harness-qualification-20261203/engineering-source-manifest-r1.json",
+    "bytes": 2513,
+    "sha256": "c8958177a062d7b06148aafe3e87f5920179710ef875c4257cc7d6ff8f33b1d7"
+  },
+  "producers": [
+    {
+      "path": "fixtures/canonical-state-rotation/claim_transaction_test.py",
+      "initial_modified_subject": true,
+      "before": {
+        "bytes": 103466,
+        "sha256": "f489cde6280ece2636be5157644d83423b293f9cf5ab399e8e170583de7e9abd"
+      },
+      "c5": {
+        "bytes": 103628,
+        "sha256": "3dfef9e0a19e00c6be3f54b766139cd953e17425924cdd29c66de59a2605eb77"
+      }
+    },
+    {
+      "path": "fixtures/canonical-state-rotation/native_preparation_test.py",
+      "initial_modified_subject": true,
+      "before": {
+        "bytes": 72454,
+        "sha256": "12b89830106d83d7e345070231cfb2284fdff03b39a430f6c2cfc6cd6e9ce320"
+      },
+      "c5": {
+        "bytes": 77211,
+        "sha256": "59380739ed483ee16a7500ddb070f898c9efe387438503e607230969f8085de2"
+      }
+    },
+    {
+      "path": "fixtures/canonical-state-rotation/occurrence_preservation_test.py",
+      "initial_modified_subject": true,
+      "before": {
+        "bytes": 26820,
+        "sha256": "7850987a23a85c2608fd28a9dcd5d43590d6cf89fdc93849fac2d60e2f27a3d4"
+      },
+      "c5": {
+        "bytes": 46236,
+        "sha256": "cf00ab85f593313975e4ed77e583842bd16a62ef13f7e559bf809746a21a98ca"
+      }
+    },
+    {
+      "path": "scripts/operational-evidence.py",
+      "initial_modified_subject": true,
+      "before": {
+        "bytes": 444227,
+        "sha256": "91f2eeaeb3adc44847991913a83fec1fcda47a93d58e55a7849eafbfd0b969e2"
+      },
+      "c5": {
+        "bytes": 445524,
+        "sha256": "8bef91178cd10bf379e6cafa25316090383c1bc5835a0dd835a55cec85d6bf2e"
+      }
+    },
+    {
+      "path": "scripts/work-graph-continuity-transport.py",
+      "initial_modified_subject": true,
+      "before": {
+        "bytes": 115824,
+        "sha256": "45db9d8813e6c75ef3a9c71ac82b7fdbbc5464d26af6842479c5e985e99222c0"
+      },
+      "c5": {
+        "bytes": 117099,
+        "sha256": "05b98f076e91a444602196c93f0683d8ab8e553b1034c45564a33b46571224b0"
+      }
+    },
+    {
+      "path": "skills/implementaudit/scripts/claim-run-rotation.py",
+      "initial_modified_subject": true,
+      "before": {
+        "bytes": 292218,
+        "sha256": "d7595f6f6c8f8fdad76c202b188c68ed8ccba60d49fb3ab8085650de629150f7"
+      },
+      "c5": {
+        "bytes": 292295,
+        "sha256": "71e4655f3cf3dc9485c737f6a4ddc120b3596c10bb49b91e957b064b6d2d451c"
+      }
+    },
+    {
+      "path": "skills/implementaudit/scripts/claim-run.sh",
+      "initial_modified_subject": true,
+      "before": {
+        "bytes": 32290,
+        "sha256": "448d05275ed37eda28ca93df0cee8aeed9c0ad466504441fee20aea0e06834d4"
+      },
+      "c5": {
+        "bytes": 32290,
+        "sha256": "19e789f945adfabe84eb4799b27dac25610dfaaa931103d4e8479bf8922dc0e0"
+      }
+    },
+    {
+      "path": "skills/implementaudit/scripts/compile-work-graph.py",
+      "initial_modified_subject": true,
+      "before": {
+        "bytes": 261675,
+        "sha256": "4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265"
+      },
+      "c5": {
+        "bytes": 261835,
+        "sha256": "ece3ee8ba6f6c40ced9dd46f100fed9850d28507f55829c5c50c032fe14275a2"
+      }
+    },
+    {
+      "path": "source-peers/route-graph/SOURCE_MANIFEST.json",
+      "initial_modified_subject": true,
+      "before": {
+        "bytes": 17671,
+        "sha256": "a3ecfdef351c58c081f0aa1cce30824e77c0cbeb3424007f64b04b8c1bbb2745"
+      },
+      "c5": {
+        "bytes": 18319,
+        "sha256": "6ad34f68684f879d4512a2d7d9ba2a67653dc6d376de706cd076b3b1ed8241e1"
+      }
+    },
+    {
+      "path": "source-peers/route-graph/skills/implementaudit/scripts/compile-work-graph.py",
+      "initial_modified_subject": true,
+      "before": {
+        "bytes": 261675,
+        "sha256": "b9910013cf4975802d057f496ac5411b0d29e9cedf4b0acfd8178e88e2eab19d"
+      },
+      "c5": {
+        "bytes": 261835,
+        "sha256": "1b550e7cfe48b74782476d84527b6e7d6dddf463763d640cd288f15170174061"
+      }
+    },
+    {
+      "path": "source-peers/route-graph/skills/implementaudit/scripts/route-transaction.py",
+      "initial_modified_subject": true,
+      "before": {
+        "bytes": 408187,
+        "sha256": "fb8ccdc8b3304d20ea0c6646b18646866bca056ae3d6e1abaa1017a894357182"
+      },
+      "c5": {
+        "bytes": 408520,
+        "sha256": "839d96ef995a43a86034839eed86eba0ace5b5e31fb4ba43d147ae532bc1850b"
+      }
+    },
+    {
+      "path": "tests/composite-source-cases.py",
+      "initial_modified_subject": true,
+      "before": {
+        "bytes": 214794,
+        "sha256": "c89243d5b410f62763ab1f953fb94f3edd68424d598d1293d0df6898f69c2bcc"
+      },
+      "c5": {
+        "bytes": 215755,
+        "sha256": "8971a1df23bda83af24de133a9b9d9aa8149c085001d21f7126141f63b1156ef"
+      }
+    },
+    {
+      "path": "scripts/load-work-graph-c5-executor.py",
+      "initial_modified_subject": false,
+      "before": {
+        "bytes": 94468,
+        "sha256": "eb10c93b0921db32dd2bd5d9156bed566dbbde0fb470fb698042fa11013da595"
+      },
+      "c5": {
+        "bytes": 94468,
+        "sha256": "eb10c93b0921db32dd2bd5d9156bed566dbbde0fb470fb698042fa11013da595"
+      }
+    },
+    {
+      "path": "scripts/native-join-completion.py",
+      "initial_modified_subject": false,
+      "before": {
+        "bytes": 25432,
+        "sha256": "63419d0e40f3ec28702f494db3c5fe5656d22b1a097afb6a8f34089317f46229"
+      },
+      "c5": {
+        "bytes": 25432,
+        "sha256": "63419d0e40f3ec28702f494db3c5fe5656d22b1a097afb6a8f34089317f46229"
+      }
+    },
+    {
+      "path": "scripts/qualify-work-graph-c5-setup.py",
+      "initial_modified_subject": false,
+      "before": {
+        "bytes": 91242,
+        "sha256": "9bb723fa4e62c838748aeb3a77525693a715c9c41474f01b580d6d3e60825a97"
+      },
+      "c5": {
+        "bytes": 91242,
+        "sha256": "9bb723fa4e62c838748aeb3a77525693a715c9c41474f01b580d6d3e60825a97"
+      }
+    }
+  ],
+  "rounds": [
+    {
+      "round": 0,
+      "subjects": [
+        "fixtures/canonical-state-rotation/claim_transaction_test.py",
+        "fixtures/canonical-state-rotation/native_preparation_test.py",
+        "fixtures/canonical-state-rotation/occurrence_preservation_test.py",
+        "scripts/operational-evidence.py",
+        "scripts/work-graph-continuity-transport.py",
+        "skills/implementaudit/scripts/claim-run-rotation.py",
+        "skills/implementaudit/scripts/claim-run.sh",
+        "skills/implementaudit/scripts/compile-work-graph.py",
+        "source-peers/route-graph/SOURCE_MANIFEST.json",
+        "source-peers/route-graph/skills/implementaudit/scripts/compile-work-graph.py",
+        "source-peers/route-graph/skills/implementaudit/scripts/route-transaction.py",
+        "tests/composite-source-cases.py"
+      ],
+      "added_runtime_consumers": [
+        "scripts/load-work-graph-c5-executor.py",
+        "scripts/native-join-completion.py"
+      ],
+      "raw_bytes": 30065410,
+      "raw_sha256": "5454fe8f70ea3d620eb162e70eaf84dcd46934c632a9647c0d9529f21ad7e0af"
+    },
+    {
+      "round": 1,
+      "subjects": [
+        "scripts/load-work-graph-c5-executor.py",
+        "scripts/native-join-completion.py"
+      ],
+      "added_runtime_consumers": [
+        "scripts/qualify-work-graph-c5-setup.py"
+      ],
+      "raw_bytes": 2562,
+      "raw_sha256": "2439705de47754902ca7e4d741b236aa449fca65bdb20562faf759bd24fa93c2"
+    },
+    {
+      "round": 2,
+      "subjects": [
+        "scripts/qualify-work-graph-c5-setup.py"
+      ],
+      "added_runtime_consumers": [],
+      "raw_bytes": 1385,
+      "raw_sha256": "a58122de001b3b96b037581ede16544d9f81f27095493aac8bd8ebe3d013a39d"
+    }
+  ],
+  "limitations": [
+    "Literal hash edges are an inventory, not proof that a particular historical/current selector is reached.",
+    "Computed hashes, aliases and dynamic dependencies require owner-specific interpretation; path-reference inventory is supplementary.",
+    "Tracked C5 is immutable. Any CP07 reconstruction, CP08 repair or later source successor requires a new binding and affected receiving.",
+    "No broad test, native execution, provider, host acquisition or external lookup performed."
+  ],
+  "literal_hash_edges": [
+    {
+      "producer": "skills/implementaudit/scripts/compile-work-graph.py",
+      "version": "before",
+      "sha256": "4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/CP07-SOURCE-ADMISSION-DIAGNOSIS.md",
+      "line": 21,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "skills/implementaudit/scripts/compile-work-graph.py",
+      "version": "c5",
+      "sha256": "ece3ee8ba6f6c40ced9dd46f100fed9850d28507f55829c5c50c032fe14275a2",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/CP07-SOURCE-ADMISSION-DIAGNOSIS.md",
+      "line": 21,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "skills/implementaudit/scripts/compile-work-graph.py",
+      "version": "before",
+      "sha256": "4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/DG18-BURNDOWN.md",
+      "line": 150,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "skills/implementaudit/scripts/compile-work-graph.py",
+      "version": "c5",
+      "sha256": "ece3ee8ba6f6c40ced9dd46f100fed9850d28507f55829c5c50c032fe14275a2",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/DG18-BURNDOWN.md",
+      "line": 150,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "skills/implementaudit/scripts/compile-work-graph.py",
+      "version": "before",
+      "sha256": "4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/HOSTED-CI-RECEIVING.md",
+      "line": 63,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "skills/implementaudit/scripts/compile-work-graph.py",
+      "version": "c5",
+      "sha256": "ece3ee8ba6f6c40ced9dd46f100fed9850d28507f55829c5c50c032fe14275a2",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/HOSTED-CI-RECEIVING.md",
+      "line": 65,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "skills/implementaudit/scripts/claim-run-rotation.py",
+      "version": "before",
+      "sha256": "d7595f6f6c8f8fdad76c202b188c68ed8ccba60d49fb3ab8085650de629150f7",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/PRODUCER-FINDINGS.md",
+      "line": 215,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "skills/implementaudit/scripts/claim-run-rotation.py",
+      "version": "c5",
+      "sha256": "71e4655f3cf3dc9485c737f6a4ddc120b3596c10bb49b91e957b064b6d2d451c",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/PRODUCER-FINDINGS.md",
+      "line": 217,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "fixtures/canonical-state-rotation/occurrence_preservation_test.py",
+      "version": "c5",
+      "sha256": "cf00ab85f593313975e4ed77e583842bd16a62ef13f7e559bf809746a21a98ca",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/SOURCE-REVIEW-R1.md",
+      "line": 19,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "skills/implementaudit/scripts/claim-run-rotation.py",
+      "version": "c5",
+      "sha256": "71e4655f3cf3dc9485c737f6a4ddc120b3596c10bb49b91e957b064b6d2d451c",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/SOURCE-REVIEW.md",
+      "line": 29,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "skills/implementaudit/scripts/claim-run.sh",
+      "version": "c5",
+      "sha256": "19e789f945adfabe84eb4799b27dac25610dfaaa931103d4e8479bf8922dc0e0",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/SOURCE-REVIEW.md",
+      "line": 30,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "skills/implementaudit/scripts/compile-work-graph.py",
+      "version": "before",
+      "sha256": "4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/burndown.json",
+      "line": 595,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "skills/implementaudit/scripts/compile-work-graph.py",
+      "version": "c5",
+      "sha256": "ece3ee8ba6f6c40ced9dd46f100fed9850d28507f55829c5c50c032fe14275a2",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/burndown.json",
+      "line": 595,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "skills/implementaudit/scripts/claim-run.sh",
+      "version": "c5",
+      "sha256": "19e789f945adfabe84eb4799b27dac25610dfaaa931103d4e8479bf8922dc0e0",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/cp06-source-bindings.json",
+      "line": 9,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "skills/implementaudit/scripts/claim-run-rotation.py",
+      "version": "c5",
+      "sha256": "71e4655f3cf3dc9485c737f6a4ddc120b3596c10bb49b91e957b064b6d2d451c",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/cp06-source-bindings.json",
+      "line": 21,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "fixtures/canonical-state-rotation/claim_transaction_test.py",
+      "version": "c5",
+      "sha256": "3dfef9e0a19e00c6be3f54b766139cd953e17425924cdd29c66de59a2605eb77",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/engineering-source-manifest-r1.json",
+      "line": 10,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "fixtures/canonical-state-rotation/native_preparation_test.py",
+      "version": "c5",
+      "sha256": "59380739ed483ee16a7500ddb070f898c9efe387438503e607230969f8085de2",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/engineering-source-manifest-r1.json",
+      "line": 15,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "fixtures/canonical-state-rotation/occurrence_preservation_test.py",
+      "version": "c5",
+      "sha256": "cf00ab85f593313975e4ed77e583842bd16a62ef13f7e559bf809746a21a98ca",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/engineering-source-manifest-r1.json",
+      "line": 20,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "scripts/operational-evidence.py",
+      "version": "c5",
+      "sha256": "8bef91178cd10bf379e6cafa25316090383c1bc5835a0dd835a55cec85d6bf2e",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/engineering-source-manifest-r1.json",
+      "line": 25,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "scripts/work-graph-continuity-transport.py",
+      "version": "c5",
+      "sha256": "05b98f076e91a444602196c93f0683d8ab8e553b1034c45564a33b46571224b0",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/engineering-source-manifest-r1.json",
+      "line": 30,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "skills/implementaudit/scripts/claim-run-rotation.py",
+      "version": "c5",
+      "sha256": "71e4655f3cf3dc9485c737f6a4ddc120b3596c10bb49b91e957b064b6d2d451c",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/engineering-source-manifest-r1.json",
+      "line": 35,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "skills/implementaudit/scripts/claim-run.sh",
+      "version": "c5",
+      "sha256": "19e789f945adfabe84eb4799b27dac25610dfaaa931103d4e8479bf8922dc0e0",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/engineering-source-manifest-r1.json",
+      "line": 40,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "skills/implementaudit/scripts/compile-work-graph.py",
+      "version": "c5",
+      "sha256": "ece3ee8ba6f6c40ced9dd46f100fed9850d28507f55829c5c50c032fe14275a2",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/engineering-source-manifest-r1.json",
+      "line": 45,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "source-peers/route-graph/SOURCE_MANIFEST.json",
+      "version": "c5",
+      "sha256": "6ad34f68684f879d4512a2d7d9ba2a67653dc6d376de706cd076b3b1ed8241e1",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/engineering-source-manifest-r1.json",
+      "line": 50,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "source-peers/route-graph/skills/implementaudit/scripts/compile-work-graph.py",
+      "version": "c5",
+      "sha256": "1b550e7cfe48b74782476d84527b6e7d6dddf463763d640cd288f15170174061",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/engineering-source-manifest-r1.json",
+      "line": 55,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "source-peers/route-graph/skills/implementaudit/scripts/route-transaction.py",
+      "version": "c5",
+      "sha256": "839d96ef995a43a86034839eed86eba0ace5b5e31fb4ba43d147ae532bc1850b",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/engineering-source-manifest-r1.json",
+      "line": 60,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "tests/composite-source-cases.py",
+      "version": "c5",
+      "sha256": "8971a1df23bda83af24de133a9b9d9aa8149c085001d21f7126141f63b1156ef",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/engineering-source-manifest-r1.json",
+      "line": 65,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "fixtures/canonical-state-rotation/claim_transaction_test.py",
+      "version": "c5",
+      "sha256": "3dfef9e0a19e00c6be3f54b766139cd953e17425924cdd29c66de59a2605eb77",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/engineering-source-manifest.json",
+      "line": 10,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "fixtures/canonical-state-rotation/native_preparation_test.py",
+      "version": "c5",
+      "sha256": "59380739ed483ee16a7500ddb070f898c9efe387438503e607230969f8085de2",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/engineering-source-manifest.json",
+      "line": 15,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "scripts/operational-evidence.py",
+      "version": "c5",
+      "sha256": "8bef91178cd10bf379e6cafa25316090383c1bc5835a0dd835a55cec85d6bf2e",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/engineering-source-manifest.json",
+      "line": 25,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "scripts/work-graph-continuity-transport.py",
+      "version": "c5",
+      "sha256": "05b98f076e91a444602196c93f0683d8ab8e553b1034c45564a33b46571224b0",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/engineering-source-manifest.json",
+      "line": 30,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "skills/implementaudit/scripts/claim-run-rotation.py",
+      "version": "c5",
+      "sha256": "71e4655f3cf3dc9485c737f6a4ddc120b3596c10bb49b91e957b064b6d2d451c",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/engineering-source-manifest.json",
+      "line": 35,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "skills/implementaudit/scripts/claim-run.sh",
+      "version": "c5",
+      "sha256": "19e789f945adfabe84eb4799b27dac25610dfaaa931103d4e8479bf8922dc0e0",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/engineering-source-manifest.json",
+      "line": 40,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "skills/implementaudit/scripts/compile-work-graph.py",
+      "version": "c5",
+      "sha256": "ece3ee8ba6f6c40ced9dd46f100fed9850d28507f55829c5c50c032fe14275a2",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/engineering-source-manifest.json",
+      "line": 45,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "source-peers/route-graph/SOURCE_MANIFEST.json",
+      "version": "c5",
+      "sha256": "6ad34f68684f879d4512a2d7d9ba2a67653dc6d376de706cd076b3b1ed8241e1",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/engineering-source-manifest.json",
+      "line": 50,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "source-peers/route-graph/skills/implementaudit/scripts/compile-work-graph.py",
+      "version": "c5",
+      "sha256": "1b550e7cfe48b74782476d84527b6e7d6dddf463763d640cd288f15170174061",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/engineering-source-manifest.json",
+      "line": 55,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "source-peers/route-graph/skills/implementaudit/scripts/route-transaction.py",
+      "version": "c5",
+      "sha256": "839d96ef995a43a86034839eed86eba0ace5b5e31fb4ba43d147ae532bc1850b",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/engineering-source-manifest.json",
+      "line": 60,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "tests/composite-source-cases.py",
+      "version": "c5",
+      "sha256": "8971a1df23bda83af24de133a9b9d9aa8149c085001d21f7126141f63b1156ef",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/engineering-source-manifest.json",
+      "line": 65,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "skills/implementaudit/scripts/compile-work-graph.py",
+      "version": "before",
+      "sha256": "4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/evidence/cp07-diagnosis-controls.json",
+      "line": 98,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "skills/implementaudit/scripts/compile-work-graph.py",
+      "version": "before",
+      "sha256": "4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/evidence/cp07-diagnosis-controls.json",
+      "line": 101,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "skills/implementaudit/scripts/compile-work-graph.py",
+      "version": "c5",
+      "sha256": "ece3ee8ba6f6c40ced9dd46f100fed9850d28507f55829c5c50c032fe14275a2",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/evidence/cp07-diagnosis-controls.json",
+      "line": 105,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "skills/implementaudit/scripts/compile-work-graph.py",
+      "version": "before",
+      "sha256": "4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/evidence/cp07-diagnosis-controls.json",
+      "line": 226,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "skills/implementaudit/scripts/compile-work-graph.py",
+      "version": "before",
+      "sha256": "4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/evidence/cp07-diagnosis-controls.json",
+      "line": 227,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "skills/implementaudit/scripts/compile-work-graph.py",
+      "version": "c5",
+      "sha256": "ece3ee8ba6f6c40ced9dd46f100fed9850d28507f55829c5c50c032fe14275a2",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/evidence/cp07-diagnosis-controls.json",
+      "line": 235,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "skills/implementaudit/scripts/compile-work-graph.py",
+      "version": "before",
+      "sha256": "4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/evidence/cp07-diagnosis-controls.json",
+      "line": 236,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "skills/implementaudit/scripts/compile-work-graph.py",
+      "version": "before",
+      "sha256": "4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/evidence/cp07-diagnosis-controls.json",
+      "line": 245,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "skills/implementaudit/scripts/compile-work-graph.py",
+      "version": "before",
+      "sha256": "4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/evidence/cp07-diagnosis-controls.json",
+      "line": 246,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "skills/implementaudit/scripts/compile-work-graph.py",
+      "version": "before",
+      "sha256": "4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/evidence/cp07-diagnosis-controls.json",
+      "line": 255,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "skills/implementaudit/scripts/compile-work-graph.py",
+      "version": "c5",
+      "sha256": "ece3ee8ba6f6c40ced9dd46f100fed9850d28507f55829c5c50c032fe14275a2",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/evidence/hosted-ci-run-receiving.json",
+      "line": 5,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "skills/implementaudit/scripts/compile-work-graph.py",
+      "version": "before",
+      "sha256": "4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/evidence/hosted-ci-run-receiving.json",
+      "line": 7,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "skills/implementaudit/scripts/compile-work-graph.py",
+      "version": "before",
+      "sha256": "4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/evidence/hosted-ci-run-receiving.json",
+      "line": 12,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "skills/implementaudit/scripts/compile-work-graph.py",
+      "version": "before",
+      "sha256": "4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/evidence/hosted-ci-source-bindings.json",
+      "line": 38,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "skills/implementaudit/scripts/compile-work-graph.py",
+      "version": "c5",
+      "sha256": "ece3ee8ba6f6c40ced9dd46f100fed9850d28507f55829c5c50c032fe14275a2",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/evidence/hosted-ci-source-bindings.json",
+      "line": 84,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "skills/implementaudit/scripts/compile-work-graph.py",
+      "version": "c5",
+      "sha256": "ece3ee8ba6f6c40ced9dd46f100fed9850d28507f55829c5c50c032fe14275a2",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/evidence/hosted-ci-source-bindings.json",
+      "line": 130,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "skills/implementaudit/scripts/compile-work-graph.py",
+      "version": "c5",
+      "sha256": "ece3ee8ba6f6c40ced9dd46f100fed9850d28507f55829c5c50c032fe14275a2",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/evidence/hosted-ci-source-bindings.json",
+      "line": 176,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "skills/implementaudit/scripts/claim-run-rotation.py",
+      "version": "c5",
+      "sha256": "71e4655f3cf3dc9485c737f6a4ddc120b3596c10bb49b91e957b064b6d2d451c",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/item1-consumer-source-comparison.json",
+      "line": 32,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "skills/implementaudit/scripts/claim-run.sh",
+      "version": "c5",
+      "sha256": "19e789f945adfabe84eb4799b27dac25610dfaaa931103d4e8479bf8922dc0e0",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/item1-consumer-source-comparison.json",
+      "line": 43,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "skills/implementaudit/scripts/compile-work-graph.py",
+      "version": "before",
+      "sha256": "4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/remaining-gate-map/DETAILS.md",
+      "line": 17,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "skills/implementaudit/scripts/compile-work-graph.py",
+      "version": "c5",
+      "sha256": "ece3ee8ba6f6c40ced9dd46f100fed9850d28507f55829c5c50c032fe14275a2",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/remaining-gate-map/DETAILS.md",
+      "line": 17,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "skills/implementaudit/scripts/compile-work-graph.py",
+      "version": "before",
+      "sha256": "4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/remaining-gate-map/frontier-update.json",
+      "line": 47,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "skills/implementaudit/scripts/compile-work-graph.py",
+      "version": "c5",
+      "sha256": "ece3ee8ba6f6c40ced9dd46f100fed9850d28507f55829c5c50c032fe14275a2",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/remaining-gate-map/frontier-update.json",
+      "line": 48,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "fixtures/canonical-state-rotation/claim_transaction_test.py",
+      "version": "c5",
+      "sha256": "3dfef9e0a19e00c6be3f54b766139cd953e17425924cdd29c66de59a2605eb77",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/remaining-gate-map/input-inventory.json",
+      "line": 94,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "fixtures/canonical-state-rotation/occurrence_preservation_test.py",
+      "version": "c5",
+      "sha256": "cf00ab85f593313975e4ed77e583842bd16a62ef13f7e559bf809746a21a98ca",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/remaining-gate-map/input-inventory.json",
+      "line": 124,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "fixtures/canonical-state-rotation/native_preparation_test.py",
+      "version": "c5",
+      "sha256": "59380739ed483ee16a7500ddb070f898c9efe387438503e607230969f8085de2",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/remaining-gate-map/input-inventory.json",
+      "line": 142,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "tests/composite-source-cases.py",
+      "version": "c5",
+      "sha256": "8971a1df23bda83af24de133a9b9d9aa8149c085001d21f7126141f63b1156ef",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/remaining-gate-map/input-inventory.json",
+      "line": 214,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "fixtures/canonical-state-rotation/claim_transaction_test.py",
+      "version": "c5",
+      "sha256": "3dfef9e0a19e00c6be3f54b766139cd953e17425924cdd29c66de59a2605eb77",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/remaining-gate-map/source-map.json",
+      "line": 189,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "fixtures/canonical-state-rotation/occurrence_preservation_test.py",
+      "version": "c5",
+      "sha256": "cf00ab85f593313975e4ed77e583842bd16a62ef13f7e559bf809746a21a98ca",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/remaining-gate-map/source-map.json",
+      "line": 396,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "fixtures/canonical-state-rotation/native_preparation_test.py",
+      "version": "c5",
+      "sha256": "59380739ed483ee16a7500ddb070f898c9efe387438503e607230969f8085de2",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/remaining-gate-map/source-map.json",
+      "line": 487,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "skills/implementaudit/scripts/compile-work-graph.py",
+      "version": "before",
+      "sha256": "4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/remaining-gate-map/source-map.json",
+      "line": 860,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "skills/implementaudit/scripts/compile-work-graph.py",
+      "version": "c5",
+      "sha256": "ece3ee8ba6f6c40ced9dd46f100fed9850d28507f55829c5c50c032fe14275a2",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/remaining-gate-map/source-map.json",
+      "line": 861,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "skills/implementaudit/scripts/claim-run-rotation.py",
+      "version": "before",
+      "sha256": "d7595f6f6c8f8fdad76c202b188c68ed8ccba60d49fb3ab8085650de629150f7",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/source-bridge.json",
+      "line": 118,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "skills/implementaudit/scripts/claim-run-rotation.py",
+      "version": "before",
+      "sha256": "d7595f6f6c8f8fdad76c202b188c68ed8ccba60d49fb3ab8085650de629150f7",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/source-bridge.json",
+      "line": 124,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "skills/implementaudit/scripts/claim-run-rotation.py",
+      "version": "c5",
+      "sha256": "71e4655f3cf3dc9485c737f6a4ddc120b3596c10bb49b91e957b064b6d2d451c",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/source-bridge.json",
+      "line": 130,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "skills/implementaudit/scripts/claim-run.sh",
+      "version": "before",
+      "sha256": "448d05275ed37eda28ca93df0cee8aeed9c0ad466504441fee20aea0e06834d4",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/source-bridge.json",
+      "line": 143,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "skills/implementaudit/scripts/claim-run.sh",
+      "version": "before",
+      "sha256": "448d05275ed37eda28ca93df0cee8aeed9c0ad466504441fee20aea0e06834d4",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/source-bridge.json",
+      "line": 149,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "skills/implementaudit/scripts/claim-run.sh",
+      "version": "c5",
+      "sha256": "19e789f945adfabe84eb4799b27dac25610dfaaa931103d4e8479bf8922dc0e0",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/source-bridge.json",
+      "line": 155,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "skills/implementaudit/scripts/compile-work-graph.py",
+      "version": "before",
+      "sha256": "4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/source-bridge.json",
+      "line": 249,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "skills/implementaudit/scripts/compile-work-graph.py",
+      "version": "c5",
+      "sha256": "ece3ee8ba6f6c40ced9dd46f100fed9850d28507f55829c5c50c032fe14275a2",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/source-bridge.json",
+      "line": 255,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "fixtures/canonical-state-rotation/occurrence_preservation_test.py",
+      "version": "before",
+      "sha256": "7850987a23a85c2608fd28a9dcd5d43590d6cf89fdc93849fac2d60e2f27a3d4",
+      "consumer": "docs/research/implementaudit/r003f-r0041-owner-interface-qualification.json",
+      "line": 1213,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "fixtures/canonical-state-rotation/occurrence_preservation_test.py",
+      "version": "before",
+      "sha256": "7850987a23a85c2608fd28a9dcd5d43590d6cf89fdc93849fac2d60e2f27a3d4",
+      "consumer": "docs/research/implementaudit/r003f-r0041-owner-interface-qualification.json",
+      "line": 1501,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "fixtures/canonical-state-rotation/occurrence_preservation_test.py",
+      "version": "before",
+      "sha256": "7850987a23a85c2608fd28a9dcd5d43590d6cf89fdc93849fac2d60e2f27a3d4",
+      "consumer": "docs/research/implementaudit/r003f-r0041-owner-interface-qualification.json",
+      "line": 3065,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "fixtures/canonical-state-rotation/occurrence_preservation_test.py",
+      "version": "before",
+      "sha256": "7850987a23a85c2608fd28a9dcd5d43590d6cf89fdc93849fac2d60e2f27a3d4",
+      "consumer": "docs/research/implementaudit/r003f-r0041-owner-interface-qualification.json",
+      "line": 3071,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "fixtures/canonical-state-rotation/occurrence_preservation_test.py",
+      "version": "before",
+      "sha256": "7850987a23a85c2608fd28a9dcd5d43590d6cf89fdc93849fac2d60e2f27a3d4",
+      "consumer": "docs/research/implementaudit/r003f-r0041-pending-source-qualification.json",
+      "line": 1,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "skills/implementaudit/scripts/compile-work-graph.py",
+      "version": "before",
+      "sha256": "4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265",
+      "consumer": "scripts/load-work-graph-c5-executor.py",
+      "line": 498,
+      "domain": "runtime_owner_or_reference"
+    },
+    {
+      "producer": "skills/implementaudit/scripts/compile-work-graph.py",
+      "version": "before",
+      "sha256": "4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265",
+      "consumer": "scripts/native-join-completion.py",
+      "line": 98,
+      "domain": "runtime_owner_or_reference"
+    },
+    {
+      "producer": "skills/implementaudit/scripts/claim-run.sh",
+      "version": "before",
+      "sha256": "448d05275ed37eda28ca93df0cee8aeed9c0ad466504441fee20aea0e06834d4",
+      "consumer": "scripts/operational-evidence.py",
+      "line": 2273,
+      "domain": "runtime_owner_or_reference"
+    },
+    {
+      "producer": "skills/implementaudit/scripts/claim-run-rotation.py",
+      "version": "before",
+      "sha256": "d7595f6f6c8f8fdad76c202b188c68ed8ccba60d49fb3ab8085650de629150f7",
+      "consumer": "scripts/operational-evidence.py",
+      "line": 2275,
+      "domain": "runtime_owner_or_reference"
+    },
+    {
+      "producer": "skills/implementaudit/scripts/claim-run.sh",
+      "version": "c5",
+      "sha256": "19e789f945adfabe84eb4799b27dac25610dfaaa931103d4e8479bf8922dc0e0",
+      "consumer": "scripts/operational-evidence.py",
+      "line": 2284,
+      "domain": "runtime_owner_or_reference"
+    },
+    {
+      "producer": "skills/implementaudit/scripts/claim-run-rotation.py",
+      "version": "c5",
+      "sha256": "71e4655f3cf3dc9485c737f6a4ddc120b3596c10bb49b91e957b064b6d2d451c",
+      "consumer": "scripts/operational-evidence.py",
+      "line": 2286,
+      "domain": "runtime_owner_or_reference"
+    },
+    {
+      "producer": "scripts/work-graph-continuity-transport.py",
+      "version": "before",
+      "sha256": "45db9d8813e6c75ef3a9c71ac82b7fdbbc5464d26af6842479c5e985e99222c0",
+      "consumer": "scripts/operational-evidence.py",
+      "line": 2373,
+      "domain": "runtime_owner_or_reference"
+    },
+    {
+      "producer": "scripts/work-graph-continuity-transport.py",
+      "version": "c5",
+      "sha256": "05b98f076e91a444602196c93f0683d8ab8e553b1034c45564a33b46571224b0",
+      "consumer": "scripts/operational-evidence.py",
+      "line": 2374,
+      "domain": "runtime_owner_or_reference"
+    },
+    {
+      "producer": "skills/implementaudit/scripts/claim-run.sh",
+      "version": "before",
+      "sha256": "448d05275ed37eda28ca93df0cee8aeed9c0ad466504441fee20aea0e06834d4",
+      "consumer": "scripts/operational-evidence.py",
+      "line": 2411,
+      "domain": "runtime_owner_or_reference"
+    },
+    {
+      "producer": "skills/implementaudit/scripts/claim-run.sh",
+      "version": "c5",
+      "sha256": "19e789f945adfabe84eb4799b27dac25610dfaaa931103d4e8479bf8922dc0e0",
+      "consumer": "scripts/operational-evidence.py",
+      "line": 2412,
+      "domain": "runtime_owner_or_reference"
+    },
+    {
+      "producer": "skills/implementaudit/scripts/claim-run.sh",
+      "version": "before",
+      "sha256": "448d05275ed37eda28ca93df0cee8aeed9c0ad466504441fee20aea0e06834d4",
+      "consumer": "scripts/work-graph-continuity-transport.py",
+      "line": 601,
+      "domain": "runtime_owner_or_reference"
+    },
+    {
+      "producer": "skills/implementaudit/scripts/claim-run-rotation.py",
+      "version": "before",
+      "sha256": "d7595f6f6c8f8fdad76c202b188c68ed8ccba60d49fb3ab8085650de629150f7",
+      "consumer": "scripts/work-graph-continuity-transport.py",
+      "line": 603,
+      "domain": "runtime_owner_or_reference"
+    },
+    {
+      "producer": "skills/implementaudit/scripts/claim-run.sh",
+      "version": "c5",
+      "sha256": "19e789f945adfabe84eb4799b27dac25610dfaaa931103d4e8479bf8922dc0e0",
+      "consumer": "scripts/work-graph-continuity-transport.py",
+      "line": 612,
+      "domain": "runtime_owner_or_reference"
+    },
+    {
+      "producer": "skills/implementaudit/scripts/claim-run-rotation.py",
+      "version": "c5",
+      "sha256": "71e4655f3cf3dc9485c737f6a4ddc120b3596c10bb49b91e957b064b6d2d451c",
+      "consumer": "scripts/work-graph-continuity-transport.py",
+      "line": 614,
+      "domain": "runtime_owner_or_reference"
+    },
+    {
+      "producer": "skills/implementaudit/scripts/claim-run.sh",
+      "version": "before",
+      "sha256": "448d05275ed37eda28ca93df0cee8aeed9c0ad466504441fee20aea0e06834d4",
+      "consumer": "scripts/work-graph-continuity-transport.py",
+      "line": 736,
+      "domain": "runtime_owner_or_reference"
+    },
+    {
+      "producer": "skills/implementaudit/scripts/claim-run.sh",
+      "version": "c5",
+      "sha256": "19e789f945adfabe84eb4799b27dac25610dfaaa931103d4e8479bf8922dc0e0",
+      "consumer": "scripts/work-graph-continuity-transport.py",
+      "line": 737,
+      "domain": "runtime_owner_or_reference"
+    },
+    {
+      "producer": "skills/implementaudit/scripts/claim-run-rotation.py",
+      "version": "c5",
+      "sha256": "71e4655f3cf3dc9485c737f6a4ddc120b3596c10bb49b91e957b064b6d2d451c",
+      "consumer": "skills/implementaudit/scripts/claim-run.sh",
+      "line": 364,
+      "domain": "runtime_owner_or_reference"
+    },
+    {
+      "producer": "scripts/operational-evidence.py",
+      "version": "c5",
+      "sha256": "8bef91178cd10bf379e6cafa25316090383c1bc5835a0dd835a55cec85d6bf2e",
+      "consumer": "skills/implementaudit/scripts/compile-work-graph.py",
+      "line": 1489,
+      "domain": "runtime_owner_or_reference"
+    },
+    {
+      "producer": "scripts/operational-evidence.py",
+      "version": "before",
+      "sha256": "91f2eeaeb3adc44847991913a83fec1fcda47a93d58e55a7849eafbfd0b969e2",
+      "consumer": "skills/implementaudit/scripts/compile-work-graph.py",
+      "line": 1493,
+      "domain": "runtime_owner_or_reference"
+    },
+    {
+      "producer": "scripts/work-graph-continuity-transport.py",
+      "version": "c5",
+      "sha256": "05b98f076e91a444602196c93f0683d8ab8e553b1034c45564a33b46571224b0",
+      "consumer": "skills/implementaudit/scripts/compile-work-graph.py",
+      "line": 2050,
+      "domain": "runtime_owner_or_reference"
+    },
+    {
+      "producer": "source-peers/route-graph/skills/implementaudit/scripts/route-transaction.py",
+      "version": "before",
+      "sha256": "fb8ccdc8b3304d20ea0c6646b18646866bca056ae3d6e1abaa1017a894357182",
+      "consumer": "skills/implementaudit/scripts/compile-work-graph.py",
+      "line": 2377,
+      "domain": "runtime_owner_or_reference"
+    },
+    {
+      "producer": "source-peers/route-graph/skills/implementaudit/scripts/route-transaction.py",
+      "version": "c5",
+      "sha256": "839d96ef995a43a86034839eed86eba0ace5b5e31fb4ba43d147ae532bc1850b",
+      "consumer": "skills/implementaudit/scripts/compile-work-graph.py",
+      "line": 2378,
+      "domain": "runtime_owner_or_reference"
+    },
+    {
+      "producer": "source-peers/route-graph/skills/implementaudit/scripts/route-transaction.py",
+      "version": "c5",
+      "sha256": "839d96ef995a43a86034839eed86eba0ace5b5e31fb4ba43d147ae532bc1850b",
+      "consumer": "source-peers/route-graph/SOURCE_MANIFEST.json",
+      "line": 9,
+      "domain": "source_peer_owner_or_manifest"
+    },
+    {
+      "producer": "source-peers/route-graph/skills/implementaudit/scripts/route-transaction.py",
+      "version": "before",
+      "sha256": "fb8ccdc8b3304d20ea0c6646b18646866bca056ae3d6e1abaa1017a894357182",
+      "consumer": "source-peers/route-graph/SOURCE_MANIFEST.json",
+      "line": 78,
+      "domain": "source_peer_owner_or_manifest"
+    },
+    {
+      "producer": "source-peers/route-graph/skills/implementaudit/scripts/compile-work-graph.py",
+      "version": "c5",
+      "sha256": "1b550e7cfe48b74782476d84527b6e7d6dddf463763d640cd288f15170174061",
+      "consumer": "source-peers/route-graph/SOURCE_MANIFEST.json",
+      "line": 93,
+      "domain": "source_peer_owner_or_manifest"
+    },
+    {
+      "producer": "source-peers/route-graph/skills/implementaudit/scripts/compile-work-graph.py",
+      "version": "before",
+      "sha256": "b9910013cf4975802d057f496ac5411b0d29e9cedf4b0acfd8178e88e2eab19d",
+      "consumer": "source-peers/route-graph/SOURCE_MANIFEST.json",
+      "line": 172,
+      "domain": "source_peer_owner_or_manifest"
+    },
+    {
+      "producer": "scripts/operational-evidence.py",
+      "version": "c5",
+      "sha256": "8bef91178cd10bf379e6cafa25316090383c1bc5835a0dd835a55cec85d6bf2e",
+      "consumer": "source-peers/route-graph/skills/implementaudit/scripts/compile-work-graph.py",
+      "line": 1489,
+      "domain": "source_peer_owner_or_manifest"
+    },
+    {
+      "producer": "scripts/operational-evidence.py",
+      "version": "before",
+      "sha256": "91f2eeaeb3adc44847991913a83fec1fcda47a93d58e55a7849eafbfd0b969e2",
+      "consumer": "source-peers/route-graph/skills/implementaudit/scripts/compile-work-graph.py",
+      "line": 1493,
+      "domain": "source_peer_owner_or_manifest"
+    },
+    {
+      "producer": "scripts/work-graph-continuity-transport.py",
+      "version": "c5",
+      "sha256": "05b98f076e91a444602196c93f0683d8ab8e553b1034c45564a33b46571224b0",
+      "consumer": "source-peers/route-graph/skills/implementaudit/scripts/compile-work-graph.py",
+      "line": 2050,
+      "domain": "source_peer_owner_or_manifest"
+    },
+    {
+      "producer": "source-peers/route-graph/skills/implementaudit/scripts/route-transaction.py",
+      "version": "before",
+      "sha256": "fb8ccdc8b3304d20ea0c6646b18646866bca056ae3d6e1abaa1017a894357182",
+      "consumer": "source-peers/route-graph/skills/implementaudit/scripts/compile-work-graph.py",
+      "line": 2377,
+      "domain": "source_peer_owner_or_manifest"
+    },
+    {
+      "producer": "source-peers/route-graph/skills/implementaudit/scripts/route-transaction.py",
+      "version": "c5",
+      "sha256": "839d96ef995a43a86034839eed86eba0ace5b5e31fb4ba43d147ae532bc1850b",
+      "consumer": "source-peers/route-graph/skills/implementaudit/scripts/compile-work-graph.py",
+      "line": 2378,
+      "domain": "source_peer_owner_or_manifest"
+    },
+    {
+      "producer": "skills/implementaudit/scripts/claim-run.sh",
+      "version": "before",
+      "sha256": "448d05275ed37eda28ca93df0cee8aeed9c0ad466504441fee20aea0e06834d4",
+      "consumer": "source-peers/route-graph/skills/implementaudit/scripts/route-transaction.py",
+      "line": 6015,
+      "domain": "source_peer_owner_or_manifest"
+    },
+    {
+      "producer": "skills/implementaudit/scripts/claim-run-rotation.py",
+      "version": "before",
+      "sha256": "d7595f6f6c8f8fdad76c202b188c68ed8ccba60d49fb3ab8085650de629150f7",
+      "consumer": "source-peers/route-graph/skills/implementaudit/scripts/route-transaction.py",
+      "line": 6016,
+      "domain": "source_peer_owner_or_manifest"
+    },
+    {
+      "producer": "skills/implementaudit/scripts/claim-run.sh",
+      "version": "c5",
+      "sha256": "19e789f945adfabe84eb4799b27dac25610dfaaa931103d4e8479bf8922dc0e0",
+      "consumer": "source-peers/route-graph/skills/implementaudit/scripts/route-transaction.py",
+      "line": 6022,
+      "domain": "source_peer_owner_or_manifest"
+    },
+    {
+      "producer": "skills/implementaudit/scripts/claim-run-rotation.py",
+      "version": "c5",
+      "sha256": "71e4655f3cf3dc9485c737f6a4ddc120b3596c10bb49b91e957b064b6d2d451c",
+      "consumer": "source-peers/route-graph/skills/implementaudit/scripts/route-transaction.py",
+      "line": 6023,
+      "domain": "source_peer_owner_or_manifest"
+    },
+    {
+      "producer": "scripts/load-work-graph-c5-executor.py",
+      "version": "before",
+      "sha256": "eb10c93b0921db32dd2bd5d9156bed566dbbde0fb470fb698042fa11013da595",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/CP07-SOURCE-ADMISSION-DIAGNOSIS.md",
+      "line": 19,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "scripts/load-work-graph-c5-executor.py",
+      "version": "c5",
+      "sha256": "eb10c93b0921db32dd2bd5d9156bed566dbbde0fb470fb698042fa11013da595",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/CP07-SOURCE-ADMISSION-DIAGNOSIS.md",
+      "line": 19,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "scripts/load-work-graph-c5-executor.py",
+      "version": "before",
+      "sha256": "eb10c93b0921db32dd2bd5d9156bed566dbbde0fb470fb698042fa11013da595",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/HOSTED-CI-RECEIVING.md",
+      "line": 61,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "scripts/load-work-graph-c5-executor.py",
+      "version": "c5",
+      "sha256": "eb10c93b0921db32dd2bd5d9156bed566dbbde0fb470fb698042fa11013da595",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/HOSTED-CI-RECEIVING.md",
+      "line": 61,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "scripts/load-work-graph-c5-executor.py",
+      "version": "before",
+      "sha256": "eb10c93b0921db32dd2bd5d9156bed566dbbde0fb470fb698042fa11013da595",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/evidence/cp07-diagnosis-controls.json",
+      "line": 8,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "scripts/load-work-graph-c5-executor.py",
+      "version": "c5",
+      "sha256": "eb10c93b0921db32dd2bd5d9156bed566dbbde0fb470fb698042fa11013da595",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/evidence/cp07-diagnosis-controls.json",
+      "line": 8,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "scripts/load-work-graph-c5-executor.py",
+      "version": "before",
+      "sha256": "eb10c93b0921db32dd2bd5d9156bed566dbbde0fb470fb698042fa11013da595",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/evidence/cp07-diagnosis-controls.json",
+      "line": 17,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "scripts/load-work-graph-c5-executor.py",
+      "version": "c5",
+      "sha256": "eb10c93b0921db32dd2bd5d9156bed566dbbde0fb470fb698042fa11013da595",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/evidence/cp07-diagnosis-controls.json",
+      "line": 17,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "scripts/load-work-graph-c5-executor.py",
+      "version": "before",
+      "sha256": "eb10c93b0921db32dd2bd5d9156bed566dbbde0fb470fb698042fa11013da595",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/evidence/cp07-diagnosis-controls.json",
+      "line": 21,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "scripts/load-work-graph-c5-executor.py",
+      "version": "c5",
+      "sha256": "eb10c93b0921db32dd2bd5d9156bed566dbbde0fb470fb698042fa11013da595",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/evidence/cp07-diagnosis-controls.json",
+      "line": 21,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "scripts/load-work-graph-c5-executor.py",
+      "version": "before",
+      "sha256": "eb10c93b0921db32dd2bd5d9156bed566dbbde0fb470fb698042fa11013da595",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/evidence/hosted-ci-run-receiving.json",
+      "line": 15,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "scripts/load-work-graph-c5-executor.py",
+      "version": "c5",
+      "sha256": "eb10c93b0921db32dd2bd5d9156bed566dbbde0fb470fb698042fa11013da595",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/evidence/hosted-ci-run-receiving.json",
+      "line": 15,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "scripts/load-work-graph-c5-executor.py",
+      "version": "before",
+      "sha256": "eb10c93b0921db32dd2bd5d9156bed566dbbde0fb470fb698042fa11013da595",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/evidence/hosted-ci-source-bindings.json",
+      "line": 22,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "scripts/load-work-graph-c5-executor.py",
+      "version": "c5",
+      "sha256": "eb10c93b0921db32dd2bd5d9156bed566dbbde0fb470fb698042fa11013da595",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/evidence/hosted-ci-source-bindings.json",
+      "line": 22,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "scripts/load-work-graph-c5-executor.py",
+      "version": "before",
+      "sha256": "eb10c93b0921db32dd2bd5d9156bed566dbbde0fb470fb698042fa11013da595",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/evidence/hosted-ci-source-bindings.json",
+      "line": 68,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "scripts/load-work-graph-c5-executor.py",
+      "version": "c5",
+      "sha256": "eb10c93b0921db32dd2bd5d9156bed566dbbde0fb470fb698042fa11013da595",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/evidence/hosted-ci-source-bindings.json",
+      "line": 68,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "scripts/load-work-graph-c5-executor.py",
+      "version": "before",
+      "sha256": "eb10c93b0921db32dd2bd5d9156bed566dbbde0fb470fb698042fa11013da595",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/evidence/hosted-ci-source-bindings.json",
+      "line": 114,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "scripts/load-work-graph-c5-executor.py",
+      "version": "c5",
+      "sha256": "eb10c93b0921db32dd2bd5d9156bed566dbbde0fb470fb698042fa11013da595",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/evidence/hosted-ci-source-bindings.json",
+      "line": 114,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "scripts/load-work-graph-c5-executor.py",
+      "version": "before",
+      "sha256": "eb10c93b0921db32dd2bd5d9156bed566dbbde0fb470fb698042fa11013da595",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/evidence/hosted-ci-source-bindings.json",
+      "line": 160,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "scripts/load-work-graph-c5-executor.py",
+      "version": "c5",
+      "sha256": "eb10c93b0921db32dd2bd5d9156bed566dbbde0fb470fb698042fa11013da595",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/evidence/hosted-ci-source-bindings.json",
+      "line": 160,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "scripts/load-work-graph-c5-executor.py",
+      "version": "before",
+      "sha256": "eb10c93b0921db32dd2bd5d9156bed566dbbde0fb470fb698042fa11013da595",
+      "consumer": "scripts/qualify-work-graph-c5-setup.py",
+      "line": 62,
+      "domain": "runtime_owner_or_reference"
+    },
+    {
+      "producer": "scripts/load-work-graph-c5-executor.py",
+      "version": "c5",
+      "sha256": "eb10c93b0921db32dd2bd5d9156bed566dbbde0fb470fb698042fa11013da595",
+      "consumer": "scripts/qualify-work-graph-c5-setup.py",
+      "line": 62,
+      "domain": "runtime_owner_or_reference"
+    },
+    {
+      "producer": "scripts/qualify-work-graph-c5-setup.py",
+      "version": "before",
+      "sha256": "9bb723fa4e62c838748aeb3a77525693a715c9c41474f01b580d6d3e60825a97",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/CP07-SOURCE-ADMISSION-DIAGNOSIS.md",
+      "line": 20,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "scripts/qualify-work-graph-c5-setup.py",
+      "version": "c5",
+      "sha256": "9bb723fa4e62c838748aeb3a77525693a715c9c41474f01b580d6d3e60825a97",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/CP07-SOURCE-ADMISSION-DIAGNOSIS.md",
+      "line": 20,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "scripts/qualify-work-graph-c5-setup.py",
+      "version": "before",
+      "sha256": "9bb723fa4e62c838748aeb3a77525693a715c9c41474f01b580d6d3e60825a97",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/evidence/cp07-diagnosis-controls.json",
+      "line": 9,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "scripts/qualify-work-graph-c5-setup.py",
+      "version": "c5",
+      "sha256": "9bb723fa4e62c838748aeb3a77525693a715c9c41474f01b580d6d3e60825a97",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/evidence/cp07-diagnosis-controls.json",
+      "line": 9,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "scripts/qualify-work-graph-c5-setup.py",
+      "version": "before",
+      "sha256": "9bb723fa4e62c838748aeb3a77525693a715c9c41474f01b580d6d3e60825a97",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/evidence/hosted-ci-source-bindings.json",
+      "line": 30,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "scripts/qualify-work-graph-c5-setup.py",
+      "version": "c5",
+      "sha256": "9bb723fa4e62c838748aeb3a77525693a715c9c41474f01b580d6d3e60825a97",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/evidence/hosted-ci-source-bindings.json",
+      "line": 30,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "scripts/qualify-work-graph-c5-setup.py",
+      "version": "before",
+      "sha256": "9bb723fa4e62c838748aeb3a77525693a715c9c41474f01b580d6d3e60825a97",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/evidence/hosted-ci-source-bindings.json",
+      "line": 76,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "scripts/qualify-work-graph-c5-setup.py",
+      "version": "c5",
+      "sha256": "9bb723fa4e62c838748aeb3a77525693a715c9c41474f01b580d6d3e60825a97",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/evidence/hosted-ci-source-bindings.json",
+      "line": 76,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "scripts/qualify-work-graph-c5-setup.py",
+      "version": "before",
+      "sha256": "9bb723fa4e62c838748aeb3a77525693a715c9c41474f01b580d6d3e60825a97",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/evidence/hosted-ci-source-bindings.json",
+      "line": 122,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "scripts/qualify-work-graph-c5-setup.py",
+      "version": "c5",
+      "sha256": "9bb723fa4e62c838748aeb3a77525693a715c9c41474f01b580d6d3e60825a97",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/evidence/hosted-ci-source-bindings.json",
+      "line": 122,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "scripts/qualify-work-graph-c5-setup.py",
+      "version": "before",
+      "sha256": "9bb723fa4e62c838748aeb3a77525693a715c9c41474f01b580d6d3e60825a97",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/evidence/hosted-ci-source-bindings.json",
+      "line": 168,
+      "domain": "record_or_documentation"
+    },
+    {
+      "producer": "scripts/qualify-work-graph-c5-setup.py",
+      "version": "c5",
+      "sha256": "9bb723fa4e62c838748aeb3a77525693a715c9c41474f01b580d6d3e60825a97",
+      "consumer": "docs/integration/dg18-harness-qualification-20261203/evidence/hosted-ci-source-bindings.json",
+      "line": 168,
+      "domain": "record_or_documentation"
+    }
+  ],
+  "path_reference_file_population": [
+    "fixtures/canonical-state-rotation/NATIVE_RESUME_CONTRACT.md",
+    "fixtures/canonical-state-rotation/c02_native_source_test.py",
+    "fixtures/canonical-state-rotation/c02_owner_selection_test.py",
+    "fixtures/canonical-state-rotation/c02_publication_test.py",
+    "fixtures/canonical-state-rotation/c02_reader_test.py",
+    "fixtures/canonical-state-rotation/canonical_reader_test.py",
+    "fixtures/canonical-state-rotation/claim_transaction_test.py",
+    "fixtures/canonical-state-rotation/native_claim_test.py",
+    "fixtures/canonical-state-rotation/native_episode_projection_test.py",
+    "fixtures/canonical-state-rotation/native_preflight_test.py",
+    "fixtures/canonical-state-rotation/native_preparation_test.py",
+    "fixtures/canonical-state-rotation/occurrence_preservation_test.py",
+    "fixtures/canonical-state-rotation/owned_stdio_source_boundaries_test.py",
+    "fixtures/canonical-state-rotation/pending_state_loader_test.py",
+    "fixtures/canonical-state-rotation/v2/source.json",
+    "fixtures/canonical-state-rotation/windows_custody_test.py",
+    "fixtures/canonical-state-rotation/windows_qualification_test.py",
+    "fixtures/controller-initialization/author_checkpoint.py",
+    "fixtures/controller-initialization/path_spelling_test.py",
+    "fixtures/operational-evidence/captured-consumers.py",
+    "fixtures/operational-evidence/captured-integration.py",
+    "fixtures/operational-evidence/native-currentness-cost-controls.py",
+    "fixtures/operational-evidence/native-episode-controls/README.md",
+    "fixtures/operational-evidence/native-episode-controls/native_test_support.py",
+    "fixtures/operational-evidence/native-episode-controls/test_canonical_episode_binding.py",
+    "fixtures/operational-evidence/native-episode-controls/test_episode_export.py",
+    "fixtures/operational-evidence/native-episode-controls/test_existing_owner_additions.py",
+    "fixtures/operational-evidence/native-episode-projection.py",
+    "fixtures/operational-evidence/native-observation-cost-controls.py",
+    "fixtures/operational-evidence/native-ordinary-observation-controls.py",
+    "fixtures/operational-evidence/native-peer-controls.py",
+    "fixtures/operational-evidence/native-receiver-dispatch-controls.py",
+    "fixtures/operational-evidence/native-route-cost-controls.py",
+    "fixtures/operational-evidence/native-route-projection.py",
+    "fixtures/operational-evidence/ordinary-native-controls.py",
+    "fixtures/operational-evidence/portable-consumers.json",
+    "fixtures/operational-evidence/portable-regressions.py",
+    "fixtures/operational-evidence/repository-fence-cost-controls.py",
+    "fixtures/operational-evidence/review-regressions.py",
+    "fixtures/operational-evidence/run-contract-bank.py",
+    "fixtures/operational-evidence/selected-native-read-controls.py",
+    "fixtures/operational-evidence/windows-export.py",
+    "fixtures/operational-evidence/windows-reader.py",
+    "fixtures/operational-evidence/windows-repository-read-cost-controls.py",
+    "fixtures/semantic-preservation/cases.json",
+    "fixtures/work-graph-c5-inputs/execution-correspondence-python312.json",
+    "fixtures/work-graph-c5-inputs/execution-current-composite-python312.json",
+    "fixtures/work-graph-c5-inputs/execution-r4-build-local-compression-python312.json",
+    "fixtures/work-graph-c5-inputs/execution-r4-current-host-python312.json",
+    "fixtures/work-graph-c5-inputs/execution-r5-hosted-ubuntu24-budget5-builder-python312.json",
+    "fixtures/work-graph-c5-inputs/execution-r5-hosted-ubuntu24-budget6-python312.json",
+    "fixtures/work-graph-c5-inputs/execution-r5-hosted-ubuntu24-final-successor-python312.json",
+    "fixtures/work-graph-c5-inputs/execution-r5-hosted-ubuntu24-python312.json",
+    "fixtures/work-graph-c5-inputs/execution-r5-hosted-ubuntu24-route-ref-python312.json",
+    "fixtures/work-graph-c5-inputs/execution-r5-hosted-ubuntu24-scan-repaired-python312.json",
+    "fixtures/work-graph-c5-inputs/execution-r5-hosted-ubuntu24-stage-b-compiler-python312.json",
+    "fixtures/work-graph-c5-inputs/execution-r5-hosted-ubuntu24-stage-b-runtime-canonical02-python312.json",
+    "fixtures/work-graph-c5-inputs/execution-sol-task-python312.json",
+    "fixtures/work-graph-c5-inputs/execution-system-python312.json",
+    "fixtures/work-graph-c5-inputs/r4-loader-before-build-cache-v5.py",
+    "fixtures/work-graph-c5-inputs/system-python312.json",
+    "fixtures/work-graph-continuity/claim-run-captured-v1.sh",
+    "fixtures/work-graph-continuity/claim-run-pre-captured-v1.sh",
+    "scripts/check-helper-reachability.sh",
+    "scripts/check-planner-stages.sh",
+    "scripts/check-skill-layout-contract.sh",
+    "scripts/install-claude-from-release.sh",
+    "scripts/install-codex-from-release.sh",
+    "scripts/load-work-graph-c5-executor.py",
+    "scripts/load-work-graph-readme-effect.py",
+    "scripts/native-join-completion.py",
+    "scripts/operational-evidence.py",
+    "scripts/operational_query_policy.py",
+    "scripts/package-contract.py",
+    "scripts/qualify-work-graph-finite-leaf.py",
+    "scripts/qualify-work-graph-verifier-properties.py",
+    "scripts/qualify-work-graph-verifier.py",
+    "scripts/run-r0039-windows-resume.py",
+    "scripts/verify-package.sh",
+    "scripts/work-graph-completion.py",
+    "scripts/work-graph-continuity-transport.py",
+    "scripts/work-graph-pretool-claude.py",
+    "scripts/work-graph-readme-effect.py",
+    "scripts/work-graph-reentry.py",
+    "skills/audit-state/SKILL.md",
+    "skills/implementaudit/SKILL.md",
+    "skills/implementaudit/references/canonical-state-ref-namespaces.json",
+    "skills/implementaudit/references/continuity.md",
+    "skills/implementaudit/references/plan-lifecycle.md",
+    "skills/implementaudit/references/planning-depth.md",
+    "skills/implementaudit/references/repo-state-comparison.md",
+    "skills/implementaudit/references/work-graph-contract.md",
+    "skills/implementaudit/scripts/apply-observed-mutation.sh",
+    "skills/implementaudit/scripts/canonical_hot_projection.py",
+    "skills/implementaudit/scripts/canonical_rotation_inputs.py",
+    "skills/implementaudit/scripts/claim-run-rotation.py",
+    "skills/implementaudit/scripts/claim-run.sh",
+    "skills/implementaudit/scripts/compile-work-graph.py",
+    "skills/implementaudit/scripts/read-canonical-pair.py",
+    "skills/implementaudit/scripts/summarize-repo.sh",
+    "skills/implementaudit/templates/PROTOCOL.md",
+    "skills/implementaudit/templates/ROADMAP.md",
+    "source-peers/native-runtime/SOURCE_MANIFEST.json",
+    "source-peers/native-runtime/prospective-or/compaction-source-owner-codex-app.py",
+    "source-peers/native-runtime/skills/implementaudit/references/route-obligations.md",
+    "source-peers/native-runtime/skills/implementaudit/scripts/bounded_source_owner.py",
+    "source-peers/native-runtime/skills/implementaudit/scripts/canonical_hot_projection.py",
+    "source-peers/native-runtime/skills/implementaudit/scripts/canonical_rotation_inputs.py",
+    "source-peers/native-runtime/skills/implementaudit/scripts/claim-run-rotation.py",
+    "source-peers/native-runtime/skills/implementaudit/scripts/claim-run.sh",
+    "source-peers/native-runtime/skills/implementaudit/scripts/compaction-audit-pending.py",
+    "source-peers/native-runtime/skills/implementaudit/scripts/compaction-result-observation.py",
+    "source-peers/native-runtime/skills/implementaudit/scripts/compaction-source-owner-codex-app.py",
+    "source-peers/route-graph/SOURCE_MANIFEST.json",
+    "source-peers/route-graph/skills/implementaudit/scripts/compile-work-graph.py",
+    "source-peers/route-graph/skills/implementaudit/scripts/route-transaction.py",
+    "tests/c5-current-source-receiving.py",
+    "tests/c5-selected-source-fixture.py",
+    "tests/canonical-state-rotation.test.sh",
+    "tests/canonical_source_custody.py",
+    "tests/claim-run.test.sh",
+    "tests/claude-compaction-source-cases.py",
+    "tests/cognition-delivery-capture.py",
+    "tests/cognition-lifecycle-composition.py",
+    "tests/cognition-original14-history.py",
+    "tests/cognition-pending-durability.py",
+    "tests/composite-source-cases.py",
+    "tests/composite-source.test.sh",
+    "tests/continuity-contract.test.sh",
+    "tests/distributed-runtime-contract.test.sh",
+    "tests/distributed_generation_fence.py",
+    "tests/helper-reachability.test.sh",
+    "tests/host_session_terminal.py",
+    "tests/install-copy-smoke.test.sh",
+    "tests/native-work-graph-cases.py",
+    "tests/nonterminal-yield-cases.py",
+    "tests/observation-bound-mutation-integrity.test.sh",
+    "tests/operational-evidence-contract.test.sh",
+    "tests/plugin-release-asset.test.sh",
+    "tests/release-asset-install-claude.test.sh",
+    "tests/release-asset-install.test.sh",
+    "tests/release-asset.test.sh",
+    "tests/run-root-validation.test.sh",
+    "tests/shell_companion_source_custody.py",
+    "tests/shipped-scripts-smoke.test.sh",
+    "tests/skill-bootstrap-budget.test.sh",
+    "tests/skill-layout-contract.test.sh",
+    "tests/verification-window-contract.test.sh",
+    "tests/work-graph-compiler.test.sh",
+    "tests/work-graph-composition-cases.py",
+    "tests/work-graph-continuity-cases.py",
+    "tests/work-graph-correspondence-preflight-cases.py",
+    "tests/work-graph-historical-fixture.py",
+    "tests/work-graph-literal-cases.py",
+    "tests/work-graph-operation-cases.py",
+    "tests/work-graph-original14-source-receiving-cases.py",
+    "tests/work-graph-process-delivery-cases.py",
+    "tests/work-graph-readme-effect-cases.py",
+    "tests/work-graph-recursive-cases.py",
+    "tests/work-graph-repro-events-cases.py",
+    "tests/work-graph-reuse-cases.py",
+    "tests/work-graph-source-observation-cases.py",
+    "tests/work-graph-stream-cases.py",
+    "tests/work-graph-verifier-cases.py"
+  ],
+  "original_inventory_sha256": "59a39757cda9385495f72346983a1a24ed347f278391e71e3718a40da0072373",
+  "public_derivative": "All 152 version-labelled literal edges and all path-reference filenames retained; raw snippets and repeated line occurrences omitted. Exact source resolves through immutable commits."
+}

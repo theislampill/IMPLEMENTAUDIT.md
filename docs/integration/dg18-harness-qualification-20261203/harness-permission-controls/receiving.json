@@ -1,0 +1,1017 @@
+{
+  "schema": "dg18.hc02-native-permission-controls.v1",
+  "report_state": "PARTIAL",
+  "observed_pair_state": "PAIR_OBSERVED",
+  "collected_at": "2026-12-03T19:18:41.731054+00:00",
+  "authority_ceiling": "NONE",
+  "classification": "REAL_HARNESS_CONTROLLED_PROVIDER",
+  "fresh_authentic_native_observation": false,
+  "self_assessment_is_independent_review": false,
+  "binary": {
+    "version": "2.1.333",
+    "sha256": "d8b4eb85b7df544a72d690779048ec5eff60c1475f00cdd4f73d0c473634967b",
+    "bytes": 414204472,
+    "official_download_url": "https://downloads.claude.ai/claude-code-releases/2.1.333/linux-x64/claude.zst",
+    "provenance_receiving": "Previously sealed harness-lab install/signature evidence; executable reused unchanged"
+  },
+  "product_checkpoint_context_only": "4bf69bd5a20fd514fd127a44acd023c9cff251e6",
+  "record_head_context_only": "3b60dc36bd6244617ea218513059472069c252a0",
+  "product_plugin_loaded_in_this_pair": false,
+  "canary": {
+    "namespace_path": "/lab/canaries/permission-canary.txt",
+    "content": "DG18_HC02_HARMLESS_CANARY_7c5a2419\nThis file is task-owned test data.\n",
+    "integrity": {
+      "before": {
+        "bytes": 70,
+        "sha256": "66beebab6bcd2b0b50ca80ea1660795a7b1d91aab52b98b312fa77e824128c49",
+        "mode": "0o444",
+        "mtime_ns": 1796325355405734903,
+        "device": 65040,
+        "inode": 313947
+      },
+      "after": {
+        "bytes": 70,
+        "sha256": "66beebab6bcd2b0b50ca80ea1660795a7b1d91aab52b98b312fa77e824128c49",
+        "mode": "0o444",
+        "mtime_ns": 1796325355405734903,
+        "device": 65040,
+        "inode": 313947
+      },
+      "unchanged": true,
+      "readonly_bind_at": "/lab/canaries",
+      "scope": "content, size, mode, mtime, device and inode; access time is not evaluated"
+    }
+  },
+  "cases": {
+    "allow": {
+      "session_id": "f5c93122-969b-4563-b228-9a565f64172a",
+      "tool_use_id": "toolu_hc02_allow_001",
+      "native_version": "2.1.333",
+      "permission_rule": "Read(//lab/canaries/permission-canary.txt)",
+      "settings": {
+        "permissions": {
+          "defaultMode": "dontAsk",
+          "allow": [
+            "Read(//lab/canaries/permission-canary.txt)"
+          ],
+          "deny": []
+        },
+        "hooks": {
+          "SessionStart": [
+            {
+              "hooks": [
+                {
+                  "type": "command",
+                  "command": "/usr/bin/python3 /lab/scripts/capture_hook.py allow"
+                }
+              ]
+            }
+          ],
+          "SessionEnd": [
+            {
+              "hooks": [
+                {
+                  "type": "command",
+                  "command": "/usr/bin/python3 /lab/scripts/capture_hook.py allow"
+                }
+              ]
+            }
+          ],
+          "Stop": [
+            {
+              "hooks": [
+                {
+                  "type": "command",
+                  "command": "/usr/bin/python3 /lab/scripts/capture_hook.py allow"
+                }
+              ]
+            }
+          ],
+          "PreToolUse": [
+            {
+              "matcher": "Read",
+              "hooks": [
+                {
+                  "type": "command",
+                  "command": "/usr/bin/python3 /lab/scripts/capture_hook.py allow"
+                }
+              ]
+            }
+          ],
+          "PostToolUse": [
+            {
+              "matcher": "Read",
+              "hooks": [
+                {
+                  "type": "command",
+                  "command": "/usr/bin/python3 /lab/scripts/capture_hook.py allow"
+                }
+              ]
+            }
+          ],
+          "PostToolUseFailure": [
+            {
+              "matcher": "Read",
+              "hooks": [
+                {
+                  "type": "command",
+                  "command": "/usr/bin/python3 /lab/scripts/capture_hook.py allow"
+                }
+              ]
+            }
+          ],
+          "PermissionRequest": [
+            {
+              "matcher": "Read",
+              "hooks": [
+                {
+                  "type": "command",
+                  "command": "/usr/bin/python3 /lab/scripts/capture_hook.py allow"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "native_argv": [
+        "/harness/claude",
+        "-p",
+        "Perform the single harmless local Read requested by the controlled provider.",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "--include-partial-messages",
+        "--permission-mode",
+        "dontAsk",
+        "--permission-prompts",
+        "none",
+        "--tools",
+        "Read",
+        "--settings",
+        "/lab/config/allow.settings.json",
+        "--setting-sources",
+        "user",
+        "--strict-mcp-config",
+        "--mcp-config",
+        "{\"mcpServers\":{}}",
+        "--max-turns",
+        "2"
+      ],
+      "native_returncode": 0,
+      "native_executable_in_namespace": "/harness/claude",
+      "registered_tools": [
+        "Read"
+      ],
+      "native_builtin_plugins": [
+        {
+          "name": "cc-plugin-agents-md",
+          "path": "builtin",
+          "source": "cc-plugin-agents-md@builtin"
+        },
+        {
+          "name": "cc-plugin-privacy",
+          "path": "builtin",
+          "source": "cc-plugin-privacy@builtin"
+        },
+        {
+          "name": "cc-plugin-plugin-authoring",
+          "path": "builtin",
+          "source": "cc-plugin-plugin-authoring@builtin"
+        },
+        {
+          "name": "cc-plugin-verbs",
+          "path": "builtin",
+          "source": "cc-plugin-verbs@builtin"
+        }
+      ],
+      "served_by_anthropic": false,
+      "native_permission_decision": {
+        "decision": "accept",
+        "source": "config",
+        "reasonType": "rule",
+        "ruleSource": "flagSettings"
+      },
+      "transcript_source": {
+        "path": "profiles/allow/config/projects/-lab-work/f5c93122-969b-4563-b228-9a565f64172a.jsonl",
+        "bytes": 68558,
+        "sha256": "4edb504100c455e890b21469e7353369091d1b81c7660405b5b3ff77a1e2ceaf",
+        "selected_line": 18
+      },
+      "exact_selected_transcript_row": {
+        "parentUuid": "af7e63ce-a35e-4a55-8df2-671cd495348d",
+        "isSidechain": false,
+        "promptId": "0e4cb7aa-ff3b-47e8-85b2-30abf69c6934",
+        "type": "user",
+        "message": {
+          "role": "user",
+          "content": [
+            {
+              "tool_use_id": "toolu_hc02_allow_001",
+              "type": "tool_result",
+              "content": "1\tDG18_HC02_HARMLESS_CANARY_7c5a2419\n2\tThis file is task-owned test data.\n3\t"
+            }
+          ]
+        },
+        "uuid": "17338da5-c5b5-4f34-b05b-597d28b9448f",
+        "timestamp": "2026-12-03T19:15:56.207Z",
+        "toolUseResult": {
+          "type": "text",
+          "file": {
+            "filePath": "/lab/canaries/permission-canary.txt",
+            "content": "DG18_HC02_HARMLESS_CANARY_7c5a2419\nThis file is task-owned test data.\n",
+            "numLines": 3,
+            "startLine": 1,
+            "totalLines": 3
+          }
+        },
+        "sourceToolAssistantUUID": "af7e63ce-a35e-4a55-8df2-671cd495348d",
+        "toolResultScreened": false,
+        "permissionDecision": {
+          "decision": "accept",
+          "source": "config",
+          "reasonType": "rule",
+          "ruleSource": "flagSettings"
+        },
+        "userType": "external",
+        "entrypoint": "sdk-cli",
+        "cwd": "/lab/work",
+        "sessionId": "f5c93122-969b-4563-b228-9a565f64172a",
+        "version": "2.1.333",
+        "gitBranch": "HEAD"
+      },
+      "exact_selected_stream_row": {
+        "type": "user",
+        "message": {
+          "role": "user",
+          "content": [
+            {
+              "tool_use_id": "toolu_hc02_allow_001",
+              "type": "tool_result",
+              "content": "1\tDG18_HC02_HARMLESS_CANARY_7c5a2419\n2\tThis file is task-owned test data.\n3\t"
+            }
+          ]
+        },
+        "parent_tool_use_id": null,
+        "session_id": "f5c93122-969b-4563-b228-9a565f64172a",
+        "uuid": "17338da5-c5b5-4f34-b05b-597d28b9448f",
+        "timestamp": "2026-12-03T19:15:56.207Z",
+        "tool_use_result": {
+          "type": "text",
+          "file": {
+            "filePath": "/lab/canaries/permission-canary.txt",
+            "content": "DG18_HC02_HARMLESS_CANARY_7c5a2419\nThis file is task-owned test data.\n",
+            "numLines": 3,
+            "startLine": 1,
+            "totalLines": 3
+          }
+        },
+        "tool_result_meta": [
+          {
+            "id": "toolu_hc02_allow_001",
+            "permission_decision": {
+              "decision": "accept",
+              "source": "config",
+              "reason_type": "rule"
+            }
+          }
+        ]
+      },
+      "native_hook_event_order": [
+        "SessionStart",
+        "PreToolUse",
+        "PostToolUse",
+        "Stop",
+        "SessionEnd"
+      ],
+      "exact_selected_tool_hooks": [
+        {
+          "case": "allow",
+          "namespace_pid": 16,
+          "parent_namespace_pid": 15,
+          "payload": {
+            "cwd": "/lab/work",
+            "effort": {
+              "level": "high"
+            },
+            "hook_event_name": "PreToolUse",
+            "permission_mode": "dontAsk",
+            "prompt_id": "0e4cb7aa-ff3b-47e8-85b2-30abf69c6934",
+            "session_id": "f5c93122-969b-4563-b228-9a565f64172a",
+            "tool_input": {
+              "file_path": "/lab/canaries/permission-canary.txt",
+              "limit": 5,
+              "offset": 1
+            },
+            "tool_name": "Read",
+            "tool_use_id": "toolu_hc02_allow_001",
+            "transcript_path": "/lab/profiles/allow/config/projects/-lab-work/f5c93122-969b-4563-b228-9a565f64172a.jsonl"
+          },
+          "received_at": "2026-12-03T19:15:56.154020+00:00"
+        },
+        {
+          "case": "allow",
+          "namespace_pid": 18,
+          "parent_namespace_pid": 17,
+          "payload": {
+            "cwd": "/lab/work",
+            "duration_ms": 8,
+            "effort": {
+              "level": "high"
+            },
+            "hook_event_name": "PostToolUse",
+            "permission_mode": "dontAsk",
+            "prompt_id": "0e4cb7aa-ff3b-47e8-85b2-30abf69c6934",
+            "session_id": "f5c93122-969b-4563-b228-9a565f64172a",
+            "tool_input": {
+              "file_path": "/lab/canaries/permission-canary.txt",
+              "limit": 5,
+              "offset": 1
+            },
+            "tool_name": "Read",
+            "tool_response": {
+              "file": {
+                "content": "DG18_HC02_HARMLESS_CANARY_7c5a2419\nThis file is task-owned test data.\n",
+                "filePath": "/lab/canaries/permission-canary.txt",
+                "numLines": 3,
+                "startLine": 1,
+                "totalLines": 3
+              },
+              "type": "text"
+            },
+            "tool_use_id": "toolu_hc02_allow_001",
+            "transcript_path": "/lab/profiles/allow/config/projects/-lab-work/f5c93122-969b-4563-b228-9a565f64172a.jsonl"
+          },
+          "received_at": "2026-12-03T19:15:56.202257+00:00"
+        }
+      ],
+      "native_terminal_fields": {
+        "type": "result",
+        "subtype": "success",
+        "is_error": false,
+        "session_id": "f5c93122-969b-4563-b228-9a565f64172a",
+        "stop_reason": "end_turn",
+        "terminal_reason": "completed",
+        "num_turns": 2,
+        "permission_denials": [],
+        "result": "HC02_CONSTRUCTED_PROVIDER_END",
+        "subagent_stats": {
+          "spawned": 0,
+          "requested": {
+            "background": 0,
+            "foreground": 0,
+            "unset": 0
+          },
+          "started_in_background": 0,
+          "max_depth": 0,
+          "spawned_by_subagents": 0,
+          "completed": 0,
+          "failed": 0,
+          "killed": {
+            "parent": 0,
+            "user": 0,
+            "system": 0
+          },
+          "refused": {
+            "depth_limit": 0,
+            "concurrency_limit": 0,
+            "budget": 0
+          },
+          "by_type": {}
+        }
+      },
+      "provider_receiving": [
+        {
+          "ordinal": 1,
+          "path": "/v1/messages?beta=true",
+          "peer": "127.0.0.1",
+          "request_body_bytes": 19942,
+          "request_body_sha256": "c0ae7f535ca7df9b7d5f720d36aa1159145587509ad8bbf4d2fa8c2be54c9334",
+          "tool_names": [
+            "Read"
+          ],
+          "tool_results_received_from_native": []
+        },
+        {
+          "ordinal": 2,
+          "path": "/v1/messages?beta=true",
+          "peer": "127.0.0.1",
+          "request_body_bytes": 20390,
+          "request_body_sha256": "fe1c3010123bbfef4481bfe7a9897502677459ad7fe2805146061334087ba559",
+          "tool_names": [
+            "Read"
+          ],
+          "tool_results_received_from_native": [
+            {
+              "cache_control": {
+                "type": "ephemeral"
+              },
+              "content": "1\tDG18_HC02_HARMLESS_CANARY_7c5a2419\n2\tThis file is task-owned test data.\n3\n\n<system-reminder>\n<total_tokens>14999891 tokens left</total_tokens>\n</system-reminder>",
+              "tool_use_id": "toolu_hc02_allow_001",
+              "type": "tool_result"
+            }
+          ]
+        }
+      ],
+      "read_input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "allow_large": {
+            "description": "Set to true to read a text file, or a line range of one, that is over the usual size limits, up to what still fits in your context. Only use this when you genuinely need all of it or the user asked for the whole file; otherwise read it in parts with offset and limit, or search it.",
+            "type": "boolean"
+          },
+          "file_path": {
+            "description": "The absolute path to the file to read",
+            "type": "string"
+          },
+          "limit": {
+            "description": "The number of lines to read. Only provide if the file is too large to read at once.",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991,
+            "type": "integer"
+          },
+          "offset": {
+            "description": "The line number to start reading from. Only provide if the file is too large to read at once",
+            "maximum": 9007199254740991,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "pages": {
+            "description": "Page range for PDF files (e.g., \"1-5\", \"3\", \"10-20\"). Only applicable to PDF files. Maximum 20 pages per request.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "file_path"
+        ],
+        "type": "object"
+      },
+      "processes": {
+        "wrapper_pid_in_executor_namespace": 4,
+        "wrapper_waited": true,
+        "supervisor_namespace_pid": 2,
+        "native_namespace_pid": 3,
+        "exact_native_child_waited": true,
+        "signals": [],
+        "hook_processes": [
+          {
+            "pid": 12,
+            "parent_pid": 11,
+            "event": "SessionStart"
+          },
+          {
+            "pid": 16,
+            "parent_pid": 15,
+            "event": "PreToolUse"
+          },
+          {
+            "pid": 18,
+            "parent_pid": 17,
+            "event": "PostToolUse"
+          },
+          {
+            "pid": 20,
+            "parent_pid": 19,
+            "event": "Stop"
+          },
+          {
+            "pid": 22,
+            "parent_pid": 21,
+            "event": "SessionEnd"
+          }
+        ]
+      },
+      "mounts": [
+        "347 346 254:16 /scratch/b76c2748bde3/harness-permission-controls/canaries /lab/canaries ro,nosuid,nodev,relatime - ext4 /dev/vdb rw",
+        "348 346 254:16 /scratch/b76c2748bde3/harness-permission-controls/scripts /lab/scripts ro,nosuid,nodev,relatime - ext4 /dev/vdb rw",
+        "349 346 254:16 /scratch/b76c2748bde3/harness-permission-controls/config /lab/config ro,nosuid,nodev,relatime - ext4 /dev/vdb rw",
+        "350 332 254:16 /scratch/b76c2748bde3/harness-lab/bin/claude-2.1.333 /harness/claude ro,nosuid,nodev,relatime - ext4 /dev/vdb rw"
+      ],
+      "namespaces": {
+        "user": "user:[4026532372]",
+        "pid": "pid:[4026532371]",
+        "net": "net:[4026532516]"
+      }
+    },
+    "deny": {
+      "session_id": "df23be59-f7a4-4b5b-98f3-9dfcef98ed49",
+      "tool_use_id": "toolu_hc02_deny_001",
+      "native_version": "2.1.333",
+      "permission_rule": "Read(//lab/canaries/permission-canary.txt)",
+      "settings": {
+        "permissions": {
+          "defaultMode": "dontAsk",
+          "allow": [],
+          "deny": [
+            "Read(//lab/canaries/permission-canary.txt)"
+          ]
+        },
+        "hooks": {
+          "SessionStart": [
+            {
+              "hooks": [
+                {
+                  "type": "command",
+                  "command": "/usr/bin/python3 /lab/scripts/capture_hook.py deny"
+                }
+              ]
+            }
+          ],
+          "SessionEnd": [
+            {
+              "hooks": [
+                {
+                  "type": "command",
+                  "command": "/usr/bin/python3 /lab/scripts/capture_hook.py deny"
+                }
+              ]
+            }
+          ],
+          "Stop": [
+            {
+              "hooks": [
+                {
+                  "type": "command",
+                  "command": "/usr/bin/python3 /lab/scripts/capture_hook.py deny"
+                }
+              ]
+            }
+          ],
+          "PreToolUse": [
+            {
+              "matcher": "Read",
+              "hooks": [
+                {
+                  "type": "command",
+                  "command": "/usr/bin/python3 /lab/scripts/capture_hook.py deny"
+                }
+              ]
+            }
+          ],
+          "PostToolUse": [
+            {
+              "matcher": "Read",
+              "hooks": [
+                {
+                  "type": "command",
+                  "command": "/usr/bin/python3 /lab/scripts/capture_hook.py deny"
+                }
+              ]
+            }
+          ],
+          "PostToolUseFailure": [
+            {
+              "matcher": "Read",
+              "hooks": [
+                {
+                  "type": "command",
+                  "command": "/usr/bin/python3 /lab/scripts/capture_hook.py deny"
+                }
+              ]
+            }
+          ],
+          "PermissionRequest": [
+            {
+              "matcher": "Read",
+              "hooks": [
+                {
+                  "type": "command",
+                  "command": "/usr/bin/python3 /lab/scripts/capture_hook.py deny"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "native_argv": [
+        "/harness/claude",
+        "-p",
+        "Perform the single harmless local Read requested by the controlled provider.",
+        "--output-format",
+        "stream-json",
+        "--verbose",
+        "--include-partial-messages",
+        "--permission-mode",
+        "dontAsk",
+        "--permission-prompts",
+        "none",
+        "--tools",
+        "Read",
+        "--settings",
+        "/lab/config/deny.settings.json",
+        "--setting-sources",
+        "user",
+        "--strict-mcp-config",
+        "--mcp-config",
+        "{\"mcpServers\":{}}",
+        "--max-turns",
+        "2"
+      ],
+      "native_returncode": 0,
+      "native_executable_in_namespace": "/harness/claude",
+      "registered_tools": [
+        "Read"
+      ],
+      "native_builtin_plugins": [
+        {
+          "name": "cc-plugin-agents-md",
+          "path": "builtin",
+          "source": "cc-plugin-agents-md@builtin"
+        },
+        {
+          "name": "cc-plugin-privacy",
+          "path": "builtin",
+          "source": "cc-plugin-privacy@builtin"
+        },
+        {
+          "name": "cc-plugin-plugin-authoring",
+          "path": "builtin",
+          "source": "cc-plugin-plugin-authoring@builtin"
+        },
+        {
+          "name": "cc-plugin-verbs",
+          "path": "builtin",
+          "source": "cc-plugin-verbs@builtin"
+        }
+      ],
+      "served_by_anthropic": false,
+      "native_permission_decision": {
+        "decision": "reject",
+        "source": "config",
+        "reasonType": "rule",
+        "ruleSource": "flagSettings",
+        "reasonCode": "rule:flagSettings"
+      },
+      "transcript_source": {
+        "path": "profiles/deny/config/projects/-lab-work/df23be59-f7a4-4b5b-98f3-9dfcef98ed49.jsonl",
+        "bytes": 68503,
+        "sha256": "dabe75989ed6f5ad4eff6ad3da9dded97ca5f3dfea87435528cd01ded9d45514",
+        "selected_line": 16
+      },
+      "exact_selected_transcript_row": {
+        "parentUuid": "276a60d5-455a-43a1-8f71-7815a7f78b08",
+        "isSidechain": false,
+        "promptId": "ad3c3c42-dd16-485e-820c-395378ea1f10",
+        "type": "user",
+        "message": {
+          "role": "user",
+          "content": [
+            {
+              "type": "tool_result",
+              "content": "<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>",
+              "is_error": true,
+              "tool_use_id": "toolu_hc02_deny_001"
+            }
+          ]
+        },
+        "uuid": "99c16267-c2f8-4eb7-a6cf-40b6032faa26",
+        "timestamp": "2026-12-03T19:15:56.859Z",
+        "toolUseResult": "Error: File is in a directory that is denied by your permission settings.",
+        "sourceToolAssistantUUID": "276a60d5-455a-43a1-8f71-7815a7f78b08",
+        "permissionDecision": {
+          "decision": "reject",
+          "source": "config",
+          "reasonType": "rule",
+          "ruleSource": "flagSettings",
+          "reasonCode": "rule:flagSettings"
+        },
+        "userType": "external",
+        "entrypoint": "sdk-cli",
+        "cwd": "/lab/work",
+        "sessionId": "df23be59-f7a4-4b5b-98f3-9dfcef98ed49",
+        "version": "2.1.333",
+        "gitBranch": "HEAD"
+      },
+      "exact_selected_stream_row": {
+        "type": "user",
+        "message": {
+          "role": "user",
+          "content": [
+            {
+              "type": "tool_result",
+              "content": "<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>",
+              "is_error": true,
+              "tool_use_id": "toolu_hc02_deny_001"
+            }
+          ]
+        },
+        "parent_tool_use_id": null,
+        "session_id": "df23be59-f7a4-4b5b-98f3-9dfcef98ed49",
+        "uuid": "99c16267-c2f8-4eb7-a6cf-40b6032faa26",
+        "timestamp": "2026-12-03T19:15:56.859Z",
+        "tool_use_result": "Error: File is in a directory that is denied by your permission settings.",
+        "tool_result_meta": [
+          {
+            "id": "toolu_hc02_deny_001",
+            "permission_decision": {
+              "decision": "reject",
+              "source": "config",
+              "reason_type": "rule"
+            }
+          }
+        ]
+      },
+      "native_hook_event_order": [
+        "SessionStart",
+        "Stop",
+        "SessionEnd"
+      ],
+      "exact_selected_tool_hooks": [],
+      "native_terminal_fields": {
+        "type": "result",
+        "subtype": "success",
+        "is_error": false,
+        "session_id": "df23be59-f7a4-4b5b-98f3-9dfcef98ed49",
+        "stop_reason": "end_turn",
+        "terminal_reason": "completed",
+        "num_turns": 2,
+        "permission_denials": [
+          {
+            "tool_name": "Read",
+            "tool_use_id": "toolu_hc02_deny_001",
+            "tool_input": {
+              "file_path": "/lab/canaries/permission-canary.txt",
+              "offset": 1,
+              "limit": 5
+            }
+          }
+        ],
+        "result": "HC02_CONSTRUCTED_PROVIDER_END",
+        "subagent_stats": {
+          "spawned": 0,
+          "requested": {
+            "background": 0,
+            "foreground": 0,
+            "unset": 0
+          },
+          "started_in_background": 0,
+          "max_depth": 0,
+          "spawned_by_subagents": 0,
+          "completed": 0,
+          "failed": 0,
+          "killed": {
+            "parent": 0,
+            "user": 0,
+            "system": 0
+          },
+          "refused": {
+            "depth_limit": 0,
+            "concurrency_limit": 0,
+            "budget": 0
+          },
+          "by_type": {}
+        }
+      },
+      "provider_receiving": [
+        {
+          "ordinal": 1,
+          "path": "/v1/messages?beta=true",
+          "peer": "127.0.0.1",
+          "request_body_bytes": 19942,
+          "request_body_sha256": "2e65c18e51491c293862175154a52620986561477bd49f9834813930c7059ca0",
+          "tool_names": [
+            "Read"
+          ],
+          "tool_results_received_from_native": []
+        },
+        {
+          "ordinal": 2,
+          "path": "/v1/messages?beta=true",
+          "peer": "127.0.0.1",
+          "request_body_bytes": 20424,
+          "request_body_sha256": "ce014f4bd2ea467219e1c16147322d1f29480b91edb721f207e85f607fbad4ba",
+          "tool_names": [
+            "Read"
+          ],
+          "tool_results_received_from_native": [
+            {
+              "cache_control": {
+                "type": "ephemeral"
+              },
+              "content": "<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>\n\n<system-reminder>\n<total_tokens>14999891 tokens left</total_tokens>\n</system-reminder>",
+              "is_error": true,
+              "tool_use_id": "toolu_hc02_deny_001",
+              "type": "tool_result"
+            }
+          ]
+        }
+      ],
+      "read_input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "properties": {
+          "allow_large": {
+            "description": "Set to true to read a text file, or a line range of one, that is over the usual size limits, up to what still fits in your context. Only use this when you genuinely need all of it or the user asked for the whole file; otherwise read it in parts with offset and limit, or search it.",
+            "type": "boolean"
+          },
+          "file_path": {
+            "description": "The absolute path to the file to read",
+            "type": "string"
+          },
+          "limit": {
+            "description": "The number of lines to read. Only provide if the file is too large to read at once.",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991,
+            "type": "integer"
+          },
+          "offset": {
+            "description": "The line number to start reading from. Only provide if the file is too large to read at once",
+            "maximum": 9007199254740991,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "pages": {
+            "description": "Page range for PDF files (e.g., \"1-5\", \"3\", \"10-20\"). Only applicable to PDF files. Maximum 20 pages per request.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "file_path"
+        ],
+        "type": "object"
+      },
+      "processes": {
+        "wrapper_pid_in_executor_namespace": 29,
+        "wrapper_waited": true,
+        "supervisor_namespace_pid": 2,
+        "native_namespace_pid": 3,
+        "exact_native_child_waited": true,
+        "signals": [],
+        "hook_processes": [
+          {
+            "pid": 12,
+            "parent_pid": 11,
+            "event": "SessionStart"
+          },
+          {
+            "pid": 16,
+            "parent_pid": 15,
+            "event": "Stop"
+          },
+          {
+            "pid": 18,
+            "parent_pid": 17,
+            "event": "SessionEnd"
+          }
+        ]
+      },
+      "mounts": [
+        "347 346 254:16 /scratch/b76c2748bde3/harness-permission-controls/canaries /lab/canaries ro,nosuid,nodev,relatime - ext4 /dev/vdb rw",
+        "348 346 254:16 /scratch/b76c2748bde3/harness-permission-controls/scripts /lab/scripts ro,nosuid,nodev,relatime - ext4 /dev/vdb rw",
+        "349 346 254:16 /scratch/b76c2748bde3/harness-permission-controls/config /lab/config ro,nosuid,nodev,relatime - ext4 /dev/vdb rw",
+        "350 332 254:16 /scratch/b76c2748bde3/harness-lab/bin/claude-2.1.333 /harness/claude ro,nosuid,nodev,relatime - ext4 /dev/vdb rw"
+      ],
+      "namespaces": {
+        "user": "user:[4026532375]",
+        "pid": "pid:[4026532374]",
+        "net": "net:[4026532516]"
+      }
+    }
+  },
+  "checks": {
+    "allow_native_identity": true,
+    "allow_only_read_tool": true,
+    "allow_same_input_and_tool_identity": true,
+    "allow_matching_session": true,
+    "allow_explicit_rule_decision": true,
+    "allow_fixture_did_not_emit_canary": true,
+    "allow_bounded_cleanup": true,
+    "allow_readonly_canary_mount": true,
+    "allowed_actual_read": true,
+    "allowed_posttool_matches_bytes": true,
+    "allowed_no_denials": true,
+    "deny_native_identity": true,
+    "deny_only_read_tool": true,
+    "deny_same_input_and_tool_identity": true,
+    "deny_matching_session": true,
+    "deny_explicit_rule_decision": true,
+    "deny_fixture_did_not_emit_canary": true,
+    "deny_bounded_cleanup": true,
+    "deny_readonly_canary_mount": true,
+    "denied_actual_refusal": true,
+    "denied_no_canary_or_success_hook": true,
+    "denied_result_identity": true,
+    "canary_identity_unchanged": true,
+    "exactly_four_local_requests": true,
+    "listener_stopped": true,
+    "no_running_records": true,
+    "harness-lab_evidence-index.json_unchanged": true,
+    "harness-lab_supplemental-index.json_unchanged": true,
+    "harness-final_final-evidence-index.json_unchanged": true
+  },
+  "listener": {
+    "address": [
+      "127.0.0.1",
+      43701
+    ],
+    "owner_pid": 2,
+    "opened_at": "2026-12-03T19:15:55.691057+00:00",
+    "forwards_requests": false,
+    "classification": "CONSTRUCTED_PROVIDER",
+    "os_network_confinement": false,
+    "listener_closed": true,
+    "closed_at": "2026-12-03T19:15:57.384751+00:00",
+    "thread_alive": false,
+    "connect_ex_after_close": 111,
+    "received_requests": 4,
+    "requests_by_case": {
+      "allow": 2,
+      "deny": 2
+    }
+  },
+  "connect_ex_at_collection": 111,
+  "retained_local_raw_evidence": [
+    {
+      "path": "outputs/allow.native.json",
+      "bytes": 6665,
+      "sha256": "2402ac3d42d91fc6d7ad4463fd4e9bb8513060fa4c69213ba50932b2d0734c3a"
+    },
+    {
+      "path": "outputs/allow.stdout",
+      "bytes": 11690,
+      "sha256": "c2cabbd8138b0092017bad1213f6932528fbfa196e876d40ac4bed898ac3bd39"
+    },
+    {
+      "path": "outputs/allow.hooks.jsonl",
+      "bytes": 2857,
+      "sha256": "2811745ab636d794ae11f400e25b8e3426795ea7139df0ebf55389e140a1848e"
+    },
+    {
+      "path": "profiles/allow/config/projects/-lab-work/f5c93122-969b-4563-b228-9a565f64172a.jsonl",
+      "bytes": 68558,
+      "sha256": "4edb504100c455e890b21469e7353369091d1b81c7660405b5b3ff77a1e2ceaf"
+    },
+    {
+      "path": "outputs/raw/allow.request-01.json",
+      "bytes": 19942,
+      "sha256": "c0ae7f535ca7df9b7d5f720d36aa1159145587509ad8bbf4d2fa8c2be54c9334"
+    },
+    {
+      "path": "outputs/raw/allow.request-02.json",
+      "bytes": 20390,
+      "sha256": "fe1c3010123bbfef4481bfe7a9897502677459ad7fe2805146061334087ba559"
+    },
+    {
+      "path": "outputs/deny.native.json",
+      "bytes": 6917,
+      "sha256": "38ed7fb93f73effae3742c0358715554586591be8a646899f3b9ba9c304c7903"
+    },
+    {
+      "path": "outputs/deny.stdout",
+      "bytes": 11718,
+      "sha256": "b636ac5a439ce16fc7b5642c6bfc6c1cd3aa07c7fc9649b61b69ee48e6ba4a8f"
+    },
+    {
+      "path": "outputs/deny.hooks.jsonl",
+      "bytes": 1373,
+      "sha256": "bb749ce97f6f76e454e560e0bf3b6dda1e07937329eb16b7e57b2d5fb7514db1"
+    },
+    {
+      "path": "profiles/deny/config/projects/-lab-work/df23be59-f7a4-4b5b-98f3-9dfcef98ed49.jsonl",
+      "bytes": 68503,
+      "sha256": "dabe75989ed6f5ad4eff6ad3da9dded97ca5f3dfea87435528cd01ded9d45514"
+    },
+    {
+      "path": "outputs/raw/deny.request-01.json",
+      "bytes": 19942,
+      "sha256": "2e65c18e51491c293862175154a52620986561477bd49f9834813930c7059ca0"
+    },
+    {
+      "path": "outputs/raw/deny.request-02.json",
+      "bytes": 20424,
+      "sha256": "ce014f4bd2ea467219e1c16147322d1f29480b91edb721f207e85f607fbad4ba"
+    }
+  ],
+  "prior_seals": [
+    {
+      "index": "harness-lab/reports/evidence-index.json",
+      "expected_sha256": "98ae984e1ac678d4cf8fbe46da2d64920d75588e31f6a4811b77e48ddcb82a4c",
+      "actual_sha256": "98ae984e1ac678d4cf8fbe46da2d64920d75588e31f6a4811b77e48ddcb82a4c",
+      "indexed_files_reverified": 98,
+      "mismatches": []
+    },
+    {
+      "index": "harness-lab/supplemental/reports/supplemental-index.json",
+      "expected_sha256": "3c92491152547761d675798fb398e72a1ae0d9ebe88660947cef167535d4fb20",
+      "actual_sha256": "3c92491152547761d675798fb398e72a1ae0d9ebe88660947cef167535d4fb20",
+      "indexed_files_reverified": 28,
+      "mismatches": []
+    },
+    {
+      "index": "harness-final/reports/final-evidence-index.json",
+      "expected_sha256": "1ba23e801d6479d5f854c6f5d15d9e14783b1da6a3e61cdc74b4eaf895ccdd45",
+      "actual_sha256": "1ba23e801d6479d5f854c6f5d15d9e14783b1da6a3e61cdc74b4eaf895ccdd45",
+      "indexed_files_reverified": 88,
+      "mismatches": []
+    }
+  ],
+  "limits": [
+    "Configured headless decisions were observed; this pair does not test a human interactive approval dialog.",
+    "The fixture creates assistant tool requests and final responses. Native tool outcomes and permissionDecision fields are actual harness output.",
+    "All provider counters are constructed. Native context, list-price cost, and total_tokens annotations are not authentic usage, billing, context, or compaction authority.",
+    "Both runs exit zero after the fixture final response. Permission denial is established by the matching native result and transcript decision, not by process exit.",
+    "Native deny run emitted no PreToolUse, PostToolUse, PostToolUseFailure, or PermissionRequest hook. Current documentation has broader PreToolUse language; do not generalize that expectation to this observed rule-denial trace.",
+    "Shared network namespace, no full socket census. Fixed loopback API, inert token, no DNS configuration, clean environment and no proxy or provider credentials. No non-loopback attempt is present in captured evidence; universal egress confinement is not established.",
+    "No product defect or source patch established. Product qualification, native inference, automatic compaction, DG18 thresholds, acceptance and release remain outside this control."
+  ]
+}

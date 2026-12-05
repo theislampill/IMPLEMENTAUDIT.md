@@ -520,8 +520,296 @@ class MigratedControls(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         require_host()
-        cls.temp = tempfile.TemporaryDirectory(prefix="r0035-transport-migrated-", dir="/tmp")
-        cls.addClassCleanup(cls.temp.cleanup)
+        import signal
+        import time
+
+        fixture_directory = Path(tempfile.mkdtemp(prefix="r0035-transport-migrated-", dir="/tmp"))
+        retirement = dict(confirmed=True, retained=False, cleaned=False,
+                          group_observed=False, direct_reaped=False, unreaped_child=None)
+        # Retain an unconfirmed handle on this selected class so Popen's
+        # destructor cannot silently release the unreaped PID/PGID anchor.
+        cls._constructor_retirement = retirement
+
+        def cleanup_fixture():
+            if retirement["cleaned"] or retirement["retained"] or not retirement["confirmed"]:
+                return
+            shutil.rmtree(fixture_directory)
+            retirement["cleaned"] = True
+
+        cls.addClassCleanup(cleanup_fixture)
+
+        def construct_fixture(arguments):
+            # Spawn from a lightweight parent; an exec-only relay would retain
+            # the process-history peak that the unchanged rotation owner checks.
+            relay = (
+                "import os,signal,subprocess,sys\n"
+                "child=subprocess.run(sys.argv[1:],check=False)\n"
+                "code=child.returncode\n"
+                "if code < 0:\n"
+                "    signum=-code\n"
+                "    if signum not in (signal.SIGKILL,signal.SIGSTOP):\n"
+                "        signal.signal(signum,signal.SIG_DFL)\n"
+                "    os.kill(os.getpid(),signum)\n"
+                "    os._exit(128+signum)\n"
+                "raise SystemExit(code)\n")
+
+            class FixtureInterrupted(BaseException):
+                pass
+
+            child = None
+            work_deadline = None
+            streams = []
+            prior = {}
+            interrupted = []
+            anchor = None
+            ownership_lost = False
+            built = None
+            output = error = b""
+            failures = {name: [] for name in ("work", "retirement", "receiving", "diagnostic",
+                                               "capture_close", "handler_restore")}
+            last_group = None
+            incomplete = None
+            stranded = False
+            stdout_path = fixture_directory / "constructor.stdout"
+            stderr_path = fixture_directory / "constructor.stderr"
+
+            def record_interrupt(signum, _frame):
+                # Recording cannot raise through Popen before its handle exists,
+                # or abandon cleanup when another interrupt arrives.
+                if not interrupted:
+                    interrupted.append(signum)
+
+            def remaining(deadline):
+                value = deadline - time.monotonic()
+                if value <= 0:
+                    raise TimeoutError("fixture lifecycle deadline expired")
+                return value
+
+            def process_stat(pid, deadline):
+                remaining(deadline)
+                raw = (Path("/proc") / str(pid) / "stat").read_bytes()
+                remaining(deadline)
+                split = raw.rfind(b")")
+                fields = raw[split + 2:].split()
+                if split < 0 or len(fields) < 20 or int(raw.split(b"(", 1)[0]) != pid:
+                    raise RuntimeError("incomplete fixture process observation")
+                return dict(pid=pid, state=fields[0].decode("ascii"), parent=int(fields[1]),
+                            group=int(fields[2]), session=int(fields[3]), start=int(fields[19]))
+
+            def identity(row):
+                return tuple(row[key] for key in ("pid", "parent", "group", "session", "start"))
+
+            def owned_anchor(deadline):
+                nonlocal anchor, ownership_lost
+                remaining(deadline)
+                if ownership_lost:
+                    raise RuntimeError("fixture relay is no longer an owned unreaped child")
+                try:
+                    observed = os.waitid(os.P_PID, child.pid, os.WEXITED | os.WNOHANG | os.WNOWAIT)
+                except ChildProcessError:
+                    ownership_lost = True
+                    raise RuntimeError("fixture relay is no longer an owned unreaped child")
+                remaining(deadline)
+                row = process_stat(child.pid, deadline)
+                if (row["parent"], row["group"], row["session"]) != (os.getpid(), child.pid, child.pid):
+                    ownership_lost = True
+                    raise RuntimeError("fixture relay parent/group/session identity changed")
+                if anchor is None:
+                    anchor = identity(row)
+                elif identity(row) != anchor:
+                    ownership_lost = True
+                    raise RuntimeError("fixture relay identity changed")
+                return row, observed
+
+            def group_observation(deadline):
+                owned_anchor(deadline)
+                members = {}
+                remaining(deadline)
+                paths = list(Path("/proc").iterdir())
+                remaining(deadline)
+                for path in paths:
+                    remaining(deadline)
+                    if not path.name.isdecimal():
+                        continue
+                    # A vanished or unreadable enumerated PID invalidates this
+                    # pass; it is never interpreted as a complete empty group.
+                    row = process_stat(int(path.name), deadline)
+                    if row["group"] == child.pid:
+                        if row["session"] != child.pid:
+                            raise RuntimeError("fixture group/session identity changed")
+                        members[row["pid"]] = row
+                owned_anchor(deadline)
+                if child.pid not in members:
+                    raise RuntimeError("fixture relay missing from complete group observation")
+                remaining(deadline)
+                return members
+
+            def kill_owned_group(deadline):
+                owned_anchor(deadline)
+                remaining(deadline)
+                os.killpg(child.pid, signal.SIGKILL)
+                remaining(deadline)
+
+            def receive(stream, deadline):
+                remaining(deadline)
+                stream.seek(0)
+                chunks = []
+                while True:
+                    remaining(deadline)
+                    raw = stream.read(65536)
+                    remaining(deadline)
+                    if not raw:
+                        return b"".join(chunks)
+                    chunks.append(raw)
+
+            try:
+                try:
+                    stdout = stdout_path.open("w+b"); streams.append(stdout)
+                    stderr = stderr_path.open("w+b"); streams.append(stderr)
+                    for signum in (signal.SIGINT, signal.SIGTERM, signal.SIGHUP):
+                        prior[signum] = signal.getsignal(signum)
+                        if prior[signum] != signal.SIG_IGN:
+                            signal.signal(signum, record_interrupt)
+                    if interrupted:
+                        raise FixtureInterrupted(interrupted[0])
+                    child = subprocess.Popen([sys.executable, "-B", "-c", relay, *arguments],
+                        stdout=stdout, stderr=stderr,
+                        env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1"), start_new_session=True)
+                    retirement["unreaped_child"] = child
+                    retirement["confirmed"] = False
+                    work_deadline = time.monotonic() + 45
+                    while True:
+                        if interrupted:
+                            raise FixtureInterrupted(interrupted[0])
+                        if time.monotonic() >= work_deadline:
+                            raise subprocess.TimeoutExpired(arguments, 45)
+                        _, observed = owned_anchor(work_deadline)
+                        if observed is not None:
+                            break
+                        time.sleep(min(0.05, remaining(work_deadline)))
+                except BaseException as caught:
+                    if (isinstance(caught, TimeoutError) and work_deadline is not None
+                            and time.monotonic() >= work_deadline):
+                        caught = subprocess.TimeoutExpired(arguments, 45)
+                    failures["work"].append(caught)
+
+                if child is not None:
+                    cleanup_deadline = time.monotonic() + 5
+                    previous = None
+                    signaled = False
+                    try:
+                        # Never poll/communicate/wait before reconciliation.
+                        # The owned unreaped relay reserves this PID/PGID.
+                        while True:
+                            remaining(cleanup_deadline)
+                            if failures["work"] and not signaled:
+                                kill_owned_group(cleanup_deadline)
+                                signaled = True
+                            try:
+                                members = group_observation(cleanup_deadline)
+                            except (OSError, ValueError, RuntimeError) as caught:
+                                incomplete = repr(caught)
+                                previous = None
+                                if ownership_lost:
+                                    raise
+                            else:
+                                last_group = members
+                                executing = [row for row in members.values() if row["state"] not in ("Z", "X")]
+                                if executing:
+                                    stranded = stranded or not failures["work"]
+                                    kill_owned_group(cleanup_deadline)
+                                    signaled = True
+                                    previous = None
+                                elif members == previous:
+                                    owned_anchor(cleanup_deadline)
+                                    retirement["group_observed"] = True
+                                    code = child.wait(timeout=remaining(cleanup_deadline))
+                                    retirement["direct_reaped"] = True
+                                    retirement["unreaped_child"] = None
+                                    remaining(cleanup_deadline)
+                                    retirement["confirmed"] = True
+                                    break
+                                else:
+                                    previous = members
+                            time.sleep(min(0.02, remaining(cleanup_deadline)))
+                    except BaseException as caught:
+                        failures["retirement"].append(caught)
+
+                    if retirement["confirmed"]:
+                        try:
+                            output = receive(stdout, cleanup_deadline)
+                            error = receive(stderr, cleanup_deadline)
+                            built = subprocess.CompletedProcess(arguments, code, output, error)
+                            if stranded and code == 0 and not failures["work"]:
+                                failures["work"].append(RuntimeError(
+                                    "fixture constructor stranded an executing descendant"))
+                        except BaseException as caught:
+                            failures["receiving"].append(caught)
+            finally:
+                # No I/O or restoration error can skip the later cancellation
+                # decision. Keep distinct outcomes instead of relabeling them.
+                for stream in streams:
+                    try:
+                        stream.close()
+                    except BaseException as caught:
+                        failures["capture_close"].append(caught)
+                for signum, disposition in prior.items():
+                    try:
+                        signal.signal(signum, disposition)
+                    except BaseException as caught:
+                        failures["handler_restore"].append(caught)
+
+            for caught in failures["work"]:
+                if isinstance(caught, subprocess.TimeoutExpired):
+                    caught.output, caught.stderr = output, error
+            retirement["retained"] = (not retirement["confirmed"] or bool(interrupted)
+                or any(failures.values()) or built is not None and built.returncode != 0)
+            try:
+                record = dict(confirmed=retirement["confirmed"], retained=retirement["retained"],
+                    group_observed_nonwriting=retirement["group_observed"],
+                    direct_relay_reaped=retirement["direct_reaped"],
+                    relay_pid=None if child is None else child.pid, anchor=anchor,
+                    last_group_observation=last_group, last_incomplete_observation=incomplete,
+                    observation="TWO_STABLE_COMPLETE_GROUP_CENSUSES_ONLY_Z_OR_X_BEFORE_DIRECT_REAP",
+                    other_zombies="OBSERVED_NON_WRITING_NOT_CLAIMED_REAPED",
+                    stranded_members_observed=stranded,
+                    outcomes={name: [repr(value) for value in values] for name, values in failures.items()},
+                    pending_signals=list(interrupted), stdout=str(stdout_path), stderr=str(stderr_path))
+                (fixture_directory / "constructor-retirement.json").write_text(json.dumps(record, indent=2) + "\n")
+            except BaseException as caught:
+                failures["diagnostic"].append(caught)
+                retirement["retained"] = True
+
+            # The final decision follows handler restoration and guarded close /
+            # diagnostic operations. Failed or cancelled construction retains its
+            # captures, so rmtree cannot mask either failure or signal replay.
+            if interrupted:
+                retirement["retained"] = True
+                try:
+                    print("fixture construction interrupted; retained " + str(fixture_directory)
+                          + "; outcomes=" + repr({name: [repr(x) for x in values]
+                                                   for name, values in failures.items()}),
+                          file=sys.stderr, flush=True)
+                except BaseException:
+                    pass
+                try:
+                    signal.raise_signal(interrupted[0])
+                except (KeyboardInterrupt, SystemExit):
+                    raise
+                except BaseException as caught:
+                    raise FixtureInterrupted(interrupted[0]) from caught
+                raise FixtureInterrupted(interrupted[0])
+            errors = [value for values in failures.values() for value in values]
+            if errors:
+                primary = errors[0]
+                for name, values in failures.items():
+                    for value in values:
+                        if value is not primary:
+                            primary.add_note(name + ": " + repr(value))
+                primary.add_note("fixture and captures retained at " + str(fixture_directory))
+                raise primary
+            return built
+
         # Keep fixture construction in its own ordinary process: the unchanged
         # rotation owner enforces a 64-MiB peak budget, while this test runner has
         # already imported the large operational reader. Do not weaken that gate.
@@ -540,10 +828,10 @@ try:
 finally:
     subject.doCleanups()
 '''
-        built = subprocess.run([sys.executable, "-B", "-c", construction,
-                  str(ROOT / "fixtures/canonical-state-rotation/claim_transaction_test.py"),
-                  str(Path(cls.temp.name) / "repo"), str(SCRIPTS)], stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-                  env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1"), timeout=45, check=False)
+        arguments = [sys.executable, "-B", "-c", construction,
+                     str(ROOT / "fixtures/canonical-state-rotation/claim_transaction_test.py"),
+                     str(fixture_directory / "repo"), str(SCRIPTS)]
+        built = construct_fixture(arguments)
         if built.returncode:
             raise AssertionError(built.stderr.decode())
         data = json.loads(built.stdout)

@@ -145,11 +145,15 @@ POINTER_KEYS = {"schema", "controller", "claim_id", "run_root_identity",
                 "projection_schema", "state_sha256", "roadmap_sha256",
                 "protected_manifest_sha256", "archive_manifest_sha256", "exact_next_action"}
 MAX_BYTES = 64 * 1024 * 1024
-_PROJECTION_MODULE_BYTES = 127141
-_PROJECTION_MODULE_SHA256 = '008d63f41e647c85fa0b2d7ce3d8ceb02e5d4a587dd5a6213969446fb62a9a08'
+_PROJECTION_MODULE_BYTES = 132567
+_PROJECTION_MODULE_SHA256 = '335d0411e983cf3b2274015d1f7f1164cb26dc2a90ec4d231eabdc73973a234a'
 
 
 class RotationError(RuntimeError):
+    pass
+
+
+class NativeClaimUncertain(RotationError):
     pass
 
 
@@ -1302,7 +1306,7 @@ def retention_updates(context, oids):
     return updates
 
 
-def update_refs(context, updates, guards, *, observation=None):
+def update_refs(context, updates, guards, *, observation=None, claim_recheck=None, claim_started=None):
     """One expected-old Git transaction; classify effect by exact readback.
 
     The short gate cooperates with original main writers. The Git verify commands
@@ -1338,6 +1342,10 @@ def update_refs(context, updates, guards, *, observation=None):
         failure = None
         checkpoint = (observation.before_effect()
                       if isinstance(observation, _NativePublicationInputs) else None)
+        if claim_recheck is not None:
+            claim_recheck()
+        if claim_started is not None:
+            claim_started()
         try:
             result = git_process(repo, "update-ref", "--stdin", "-z", input_bytes=b"".join(chunks))
             if result.returncode:
@@ -1347,6 +1355,11 @@ def update_refs(context, updates, guards, *, observation=None):
         finally:
             if checkpoint is not None:
                 observation.after_effect(checkpoint)
+            if claim_recheck is not None:
+                try:
+                    claim_recheck()
+                except Exception as exc:
+                    raise NativeClaimUncertain('claim CAS attempted with uncertain cutoff, reconcile before retry') from exc
         # A process exit code alone never establishes whether publication landed.
         after = read_refs(repo, expected)
         landed = all(after[ref] == new for ref, (new, _) in updates.items())
@@ -1614,6 +1627,7 @@ def _native_predecessor_scope_v1(read, retained):
 # repo/issuer/episode literal. Only the governed private pin expression may vary
 # from this source-owner template. Actual episode/grant data comes AFTER OPEN.
 _NATIVE_SOURCE_OWNER_TEMPLATE_SHA256 = '8d6e51fcd82ab3d236c5b6707129228a73483fcb7700825c42b0fb797cef9ebf'
+_NATIVE_WINDOW_TEMPLATE_SHA256 = '8362302bdb084712ea44dd6ae10f47cc74b2eeecba1c9f9b835239c4428daad1'
 _NATIVE_OR_SOURCE_OWNER_TEMPLATE_SHA256 = '3d10e2cdedb66427b7dc20ac159aa493ac288f584499000515ef54adb2c3a6cd'
 _NATIVE_SOURCE_OWNER_TEMPLATE_SHA256S = {_NATIVE_SOURCE_OWNER_TEMPLATE_SHA256, '5e10f2e36842c7f5dcfe5a131da43c502e9f36b0d1d727ca9bdb4412bde4c523'}
 _NATIVE_PRIVATE_PROFILE_V1 = None
@@ -1696,10 +1710,10 @@ def _private_native_input_selection_v1(context):
         end = sum(map(len, rows[:value.end_lineno - 1])) + value.end_col_offset
         normalized = raw[:start] + b'None' + raw[end:]
         normalized_digest = hashlib.sha256(normalized).hexdigest()
-        if normalized_digest != _NATIVE_OR_SOURCE_OWNER_TEMPLATE_SHA256 and _h0_mechanical_source_template_v1(raw):
+        if normalized_digest not in {_NATIVE_WINDOW_TEMPLATE_SHA256, _NATIVE_OR_SOURCE_OWNER_TEMPLATE_SHA256} and _h0_mechanical_source_template_v1(raw):
             return None  # Mechanical H0 never becomes an authentic rotation-input owner.
         if normalized_digest not in (
-                _NATIVE_SOURCE_OWNER_TEMPLATE_SHA256S | {_NATIVE_OR_SOURCE_OWNER_TEMPLATE_SHA256}):
+                _NATIVE_SOURCE_OWNER_TEMPLATE_SHA256S | {_NATIVE_OR_SOURCE_OWNER_TEMPLATE_SHA256, _NATIVE_WINDOW_TEMPLATE_SHA256}):
             raise RotationError('private native owner differs from the reviewed source template')
         if pin is None:
             return None
@@ -1723,6 +1737,17 @@ def _private_native_input_selection_v1(context):
         if (selected.get('producer_sha256') != hashlib.sha256(raw).hexdigest()
                 or selected.get('provider_selection_sha256') != pin['sha256']):
             raise RotationError('private owner returned a different physical source or provider')
+        if selected['source_owner'] == 'codex-owned-stdio-window-v2':
+            if normalized_digest != _NATIVE_WINDOW_TEMPLATE_SHA256:
+                raise RotationError('native window requires reviewed window-specific provider')
+            data = decode_json(payload)
+            release = PinnedFile(Path(pin['path']).with_name('selected-stable-release.json'), max_bytes=16384)
+            held.append(release)
+            _verify_selected_release_v2(data, release.read())
+            if selected['owner_decision_locator'].startswith('sha256:'):
+                decision = PinnedFile(Path(pin['path']).with_name('window-issuer-decision.json'), max_bytes=16384)
+                held.append(decision)
+                _window_entitlement_v2(selected, data['window_activation'], decision.read())
         _NATIVE_PRIVATE_PROFILE_V1 = (context['repo'], selected, tuple(held))
         held = []
         return selected
@@ -1873,6 +1898,9 @@ def _native_preparation_validate_v1(context, record, selected, *, requested=Fals
         raise RotationError('native preparation source, profile, code or record differs')
     _native_preparation_process_v1(record['producer_process'])
     _native_preparation_process_v1(record['host_process'])
+    if selected.get('source_owner') == 'codex-owned-stdio-window-v2':
+        _held_window_activation_v2(context, selected, processes=(
+            record['producer_process'], record['host_process']))
     for key in ('created_wall_ms', 'created_monotonic_ns', 'deadline_wall_ms', 'deadline_monotonic_ns'):
         if type(record[key]) is not int or record[key] < 0:
             raise RotationError('native preparation scheduling clock is malformed')
@@ -1942,6 +1970,8 @@ class NativeInputPreparationV1:
         self._bound_source = None
         self._producer = None
         self._owned_observation = False
+        self._window_attempted = False
+        self._window_issued = None
         self._lock = _native_preparation_threading.RLock()
 
     def _check(self):
@@ -1980,7 +2010,7 @@ class NativeInputPreparationV1:
             if old is not None:
                 value = decode_json(read_blob(self.context['repo'], old))
                 resolved = value.get('phase') == 'CLOSED' and value.get('resolution', {}).get('status') == 'EXACT_CANONICAL_JOIN_VERIFIED'
-                if (value.get('schema') not in {'implementaudit.native-rotation-source.v3', 'implementaudit.native-rotation-source.v4'}
+                if (value.get('schema') not in {'implementaudit.native-rotation-source.v3', 'implementaudit.native-rotation-source.v4', 'implementaudit.native-rotation-source.v5'}
                         or value.get('phase') not in {'REVOKED', 'CLOSED'}
                         or 'transaction_id' in value and not resolved):
                     raise RotationError('prior native source or preparation requires owner reconciliation')
@@ -2052,6 +2082,9 @@ class NativeInputPreparationV1:
         self._check()
         if self.request is None or self.accepted_at is None or self._bound:
             raise RotationError('native preparation has no unused actual request')
+        if self.selected['source_owner'] == 'codex-owned-stdio-window-v2' and (
+                self._window_issued is None or self._window_issued != canonical(grant)):
+            raise RotationError('window grant did not originate from this accepted request')
         _native_preparation_process_v1(self.request['executor'])
         self._bound = True  # A refused observation cannot retry this rendezvous.
         binding, exact, window = native_state._binding, native_state._snapshot, native_state._reported_window
@@ -2078,7 +2111,8 @@ class NativeInputPreparationV1:
         metadata.update(request_oid=self.request_oid, observation_after_wall_ms=self.accepted_at[0],
                         observation_after_monotonic_ns=self.accepted_at[1],
                         previous_response_id=self.registration['previous_response_id'])
-        value = dict(snapshot, schema='implementaudit.native-rotation-source.v4', preparation=metadata)
+        version = 'v5' if 'terminal_receipt' in snapshot else 'v4'
+        value = dict(snapshot, schema='implementaudit.native-rotation-source.' + version, preparation=metadata)
         self._bound_source = canonical(value)
         return value
 
@@ -2123,7 +2157,11 @@ def native_preparation_for_owned_stdio_v1(runtime, producer, context, source_pat
         **{key: dependencies.get(name) for key, name in
            (('loop', 'owned_stdio_loop.py'), ('claim', 'claim-run-rotation.py'),
             ('helper', 'bounded_source_owner.py'), ('source_owner', 'compaction-source-owner-codex-app.py'))}}
-    template = (_NATIVE_OR_SOURCE_OWNER_TEMPLATE_SHA256 if owned_observation is True
+    window = selected.get('source_owner') == 'codex-owned-stdio-window-v2'
+    if window and owned_observation is not True:
+        raise RotationError('window preparation requires owned observation')
+    template = (_NATIVE_WINDOW_TEMPLATE_SHA256 if window else
+                _NATIVE_OR_SOURCE_OWNER_TEMPLATE_SHA256 if owned_observation is True
                 else _NATIVE_SOURCE_OWNER_TEMPLATE_SHA256)
     # The selected executing owner and the unselected producer copy are distinct
     # existing roles. Bind both to their held provider pins, never a caller path.
@@ -2172,6 +2210,14 @@ def native_preparation_prior_v1(context, heads):
 
 
 def _native_preparation_source_v1(context, source, grant):
+    if (type(source) is not dict or type(grant) is not dict or type(source.get('preparation')) is not dict
+            or type(source.get('exact_usage')) is not dict or type(source.get('reported_window')) is not dict
+            or type(source['exact_usage'].get('response_id')) is not str
+            or type(source.get('observed_monotonic_ns')) is not int
+            or type(source['reported_window'].get('received_monotonic_ns')) is not int
+            or any(type(source[k].get('received_at_unix_ms')) is not int for k in ('exact_usage','reported_window'))
+            or not {'consumer_sha256','not_before_unix_ms','expires_at_unix_ms'} <= set(grant)):
+        raise RotationError('malformed native preparation observation')
     value = source['preparation']
     if (type(value) is not dict or set(value) != _NATIVE_PREPARATION_SOURCE_KEYS_V1
             or any(type(value[key]) is not str or not OID.fullmatch(value[key]) for key in ('registration_oid', 'request_oid'))
@@ -2228,7 +2274,10 @@ class _NativePreparationConsumerV1:
         # Existing retained-image pinning is source-independent for this exact
         # already-live host. Later process/path/custody checks remain unchanged.
         native = projection_helper().native_inputs_module_v1()
-        _hold_native_input_image_v1(Path(record['host_process']['image']), native.NATIVE_BINARY_SHA256)
+        activation = (_held_window_activation_v2(self.context, self.selected)
+                      if self.selected['source_owner'] == 'codex-owned-stdio-window-v2' else None)
+        _hold_native_input_image_v1(Path(record['host_process']['image']),
+            activation['host']['binary_sha256'] if activation else native.NATIVE_BINARY_SHA256)
         self.verify()
         wall, mono = _native_preparation_clock_v1()
         request = dict(record, phase='REQUESTED', registration_oid=self.registration_oid,
@@ -2257,7 +2306,7 @@ class _NativePreparationConsumerV1:
                 time.sleep(.01)
                 continue
             source = decode_json(read_blob(self.context['repo'], current[refs['source']]))
-            if (type(source) is not dict or source.get('schema') != 'implementaudit.native-rotation-source.v4'
+            if (type(source) is not dict or source.get('schema') not in {'implementaudit.native-rotation-source.v4', 'implementaudit.native-rotation-source.v5'}
                     or source.get('phase') != 'READY' or current[refs['grant']] is None):
                 raise RotationError('native preparation request was replaced without prepared READY')
             grant = decode_json(read_blob(self.context['repo'], current[refs['grant']]))
@@ -2270,7 +2319,7 @@ class _NativePreparationConsumerV1:
     def verify_ready(self, source, grant, heads):
         self.cancel.check()
         value = source.get('preparation')
-        if (source.get('schema') != 'implementaudit.native-rotation-source.v4' or source.get('phase') != 'READY'
+        if (source.get('schema') not in {'implementaudit.native-rotation-source.v4', 'implementaudit.native-rotation-source.v5'} or source.get('phase') != 'READY'
                 or source.get('reservation_id') != self.registration['reservation_id']
                 or source.get('producer_process') != self.registration['producer_process']
                 or source.get('host_process') != self.registration['host_process']
@@ -2280,7 +2329,7 @@ class _NativePreparationConsumerV1:
                 or value.get('executor') != self.request['executor']
                 or value.get('previous_response_id') != self.registration['previous_response_id']
                 or any(value.get(key) != self.request[key] for key in ('consumer_sha256','prepared_wall_ms','prepared_monotonic_ns'))
-                or source.get('binding', {}).get('subject') != self.subject
+                or type(source.get('binding')) is not dict or source['binding'].get('subject') != self.subject
                 or (source['binding'].get('source_bytes'), source['binding'].get('source_tokens')) != self.counts
                 or self.ready_heads != heads):
             raise RotationError('native preparation READY is foreign, replaced or replayed')
@@ -2336,7 +2385,7 @@ def _native_preparation_scope_v1(context, read, retained, subject, source_bytes,
 
 
 def _native_preparation_require_consumer_v1(context, source, grant, heads, *, claimed=False):
-    if source.get('schema') != 'implementaudit.native-rotation-source.v4':
+    if source.get('schema') not in {'implementaudit.native-rotation-source.v4', 'implementaudit.native-rotation-source.v5'}:
         return
     current = _NATIVE_PREPARATION_CONSUMER_V1
     if (type(current) is not _NativePreparationConsumerV1 or current.closed or current.context != context
@@ -2357,29 +2406,258 @@ def _native_preparation_require_consumer_v1(context, source, grant, heads, *, cl
 
 
 
+def _window_entitlement_v2(selected, activation, raw):
+    """Only the operator-selected profile can pin an issuance decision."""
+    digest = hashlib.sha256(raw).hexdigest()
+    if selected['owner_decision_locator'] != 'sha256:' + digest:
+        raise RotationError('window issuer decision is not selected')
+    expected = dict(schema='implementaudit.window-issuer-entitlement.v2',
+        effect='ISSUE_FOR_CURRENT_ACCEPTED_PREPARATION_ONLY', issuer=selected['issuer'],
+        activation_sha256=hashlib.sha256(canonical(activation)).hexdigest(),
+        source_contract_sha256=selected['source_contract_sha256'],
+        template_sha256=_NATIVE_WINDOW_TEMPLATE_SHA256,
+        consumer_sha256=hashlib.sha256(_verify_claim_load_identity_v1()).hexdigest(),
+        **{k:selected[k] for k in ('repo','controller','claim_id','run_root_identity')})
+    if raw != canonical(expected):
+        raise RotationError('window issuer decision differs from held scope')
+    return expected
+
+
+def _require_window_entitlement_v2(selected, activation):
+    if _NATIVE_PRIVATE_PROFILE_V1 is None or len(_NATIVE_PRIVATE_PROFILE_V1[2]) != 4:
+        raise RotationError('window source lacks held issuer decision')
+    return _window_entitlement_v2(selected, activation, _NATIVE_PRIVATE_PROFILE_V1[2][3].read())
+
+
+def _issue_prepared_window_v2(preparation, episode_digest):
+    """One-shot issuance by the selected physical owner. No caller grant or timing input."""
+    context = preparation.context
+    if (_native_preparation_producer_v1(context) is not preparation or not preparation._owned_observation
+            or preparation.request is None or preparation.accepted_at is None or preparation._bound
+            or preparation._window_attempted or type(episode_digest) is not str
+            or not SHA256.fullmatch(episode_digest)):
+        raise RotationError('no unused selected window request')
+    preparation._window_attempted = True
+    selected = _native_selection_v1(context)
+    activation = _held_window_activation_v2(context, selected)
+    held = _NATIVE_PRIVATE_PROFILE_V1[2]
+    if len(held) != 4 or selected['source_owner'] != 'codex-owned-stdio-window-v2':
+        raise RotationError('window issuance requires independent operator entitlement')
+    decision = _window_entitlement_v2(selected, activation, held[3].read())
+    request = preparation.request
+    def current():
+        refs = native_input_revision_refs_v1(context)
+        preparation.check_publish(_native_preparation_heads_v1(context, refs.values()))
+        _native_preparation_validate_v1(context, request, selected, requested=True)
+    current()
+    _measure_window_request_v2(context, request, held[1].path.with_name('cl100k_base.tiktoken'))
+    current()
+    wall, mono = _native_preparation_clock_v1()
+    end = min(request['deadline_wall_ms'], wall + (request['deadline_monotonic_ns'] - mono) // 1000000,
+              wall + 30000)
+    if (not preparation.accepted_at[0] <= wall < end or mono < preparation.accepted_at[1]
+            or request['consumer_sha256'] != decision['consumer_sha256']):
+        raise RotationError('window issuance outside accepted preparation')
+    grant = dict(schema='implementaudit.native-rotation-owner-grant.v2', status='ACTIVE',
+        episode_binding_sha256=episode_digest, request_oid=preparation.request_oid,
+        consumer_sha256=decision['consumer_sha256'], activation_sha256=decision['activation_sha256'],
+        subject=request['subject'], not_before_unix_ms=wall, expires_at_unix_ms=end,
+        **{k:activation[k] for k in ('thread_id','host','budget_policy','tokenizer')},
+        **{k:selected[k] for k in ('issuer','source_owner','source_contract_sha256',
+            'provider_selection_sha256','producer_sha256','owner_decision_locator')})
+    nomination = dict(grant_sha256=hashlib.sha256(canonical(grant)).hexdigest(),
+        **{k:grant[k] for k in ('activation_sha256','thread_id','host','budget_policy','tokenizer',
+                              'issuer','producer_sha256','subject')},
+        **{k:activation[k] for k in ('channel','semantic_contract_sha256')},
+        **{k:request[k] for k in ('source_bytes','source_tokens')})
+    preparation._window_issued = canonical(grant)
+    return decode_json(canonical(nomination))
+
+
+def _measure_window_request_v2(context, request, encoding_path):
+    """Independently measure the prepared pair. The sender cannot nominate counts."""
+    helper = projection_helper()
+    before = resolve_predecessor(context)
+    if request['subject'] != helper._native_subject(before):
+        raise RotationError('window request differs from current predecessor')
+    components = []
+    try:
+        for role in ('STATE', 'ROADMAP'):
+            path = helper._source_path(context['repo'], context['run_root'],
+                                       before[role.lower() + '_path'], role)
+            raw, _ = helper.read_regular(path, context['run_root'], role, require_owner_write=False)
+            if helper.sha256(raw) != before[role.lower() + '_sha256']:
+                raise RotationError('window source changed during measurement')
+            components.append(raw)
+        with PinnedFile(encoding_path, max_bytes=1681126) as pinned:
+            tokens = sum(helper.count_rotation_tokens_v1(pinned.read(), tuple(components)))
+            pinned.verify()
+    except helper.RotationError as exc:
+        raise RotationError('window source or tokenizer could not be authenticated') from exc
+    if (request['source_bytes'] != sum(map(len, components)) or request['source_tokens'] != tokens
+            or resolve_predecessor(context) != before):
+        raise RotationError('window measurement or currentness changed')
+    return before
+
+
+def _match_window_activation_v2(native, binding, activation):
+    """Compare only to the held selected provider, never an activation from the event."""
+    native.validate_window_shape_v2(binding)
+    keys = ('issuer','thread_id','host','budget_policy','tokenizer','channel','semantic_contract_sha256')
+    identity = ('controller','claim_id','run_root_identity')
+    if (type(activation) is not dict
+            or set(activation) != set(keys + identity) | {'schema','release_evidence_sha256'}
+            or activation['schema'] != 'implementaudit.selected-native-window.v2'
+            or type(activation['release_evidence_sha256']) is not str
+            or not SHA256.fullmatch(activation['release_evidence_sha256'])
+            or binding['activation_sha256'] != hashlib.sha256(canonical(activation)).hexdigest()
+            or any(canonical(activation[k]) != canonical(binding[k]) for k in keys)
+            or any(activation[k] != binding['subject'][k] for k in identity)):
+        raise RotationError('native window differs from held activation')
+
+
+def _verify_selected_release_v2(provider, raw, *, processes=None):
+    """Verify the operator's retained release readback. Does not discover latest or grant authority."""
+    import datetime
+    activation = provider.get('window_activation')
+    if (type(activation) is not dict or type(activation.get('host')) is not dict
+            or type(raw) is not bytes or not 0 < len(raw) <= 16384
+            or hashlib.sha256(raw).hexdigest() != activation.get('release_evidence_sha256')):
+        raise RotationError('release readback differs from governed activation')
+    try:
+        record = json.loads(raw.decode('ascii'))
+        if type(record) is not dict or json.dumps(record,indent=2).encode('ascii') != raw.replace(b'\r\n',b'\n'):
+            raise ValueError
+        stamp = datetime.datetime.fromisoformat(record['utc'])
+        if processes is not None:
+            # A new producer must obtain a new operator selection before starting its host.
+            # Compare exact Windows FILETIME ticks. Historical reads have no live pair.
+            producer, child = processes
+            origin = datetime.datetime(1601, 1, 1, tzinfo=datetime.timezone.utc)
+            elapsed = stamp - origin
+            observed = ((elapsed.days * 86400 + elapsed.seconds) * 1000000 + elapsed.microseconds) * 10
+            start, launch = producer['creation_filetime'], child['creation_filetime']
+            if (type(start) is not int or type(launch) is not int
+                    or not 0 < start < observed < launch <= time.time_ns() // 100 + 116444736000000000
+                    or child['image'] != provider['native_executable']['path']
+                    or producer['pid'] == child['pid']):
+                raise ValueError
+        version = record['stable']
+        exe = provider['native_executable']
+        host = activation['host']
+        if (set(record) != {'utc','scope','release','stable','windows_path','sha256','observed','controls'}
+                or stamp.utcoffset() != datetime.timedelta(0) or stamp.timestamp() > time.time()
+                or record['scope'] != 'FRESH_CODEX_CLI_SELECTION_ONLY_NO_HOST_OR_ROTATION_GRANT'
+                or record['controls'] != 'older and prerelease refused'
+                or not re.fullmatch(r'[0-9]+[.][0-9]+[.][0-9]+',version)
+                or record['release'] != 'https://github.com/openai/codex/releases/tag/rust-v'+version
+                or record['observed'] != ['codex-cli '+version]*4
+                or not SHA256.fullmatch(record['sha256']) or host['name'] != 'codex'
+                or version != provider['cli_version'] or version != host['version']
+                or provider['native_version'] != 'codex-cli '+version
+                or record['windows_path'] != exe['path']
+                or record['sha256'] != exe['sha256'] or record['sha256'] != host['binary_sha256']):
+            raise ValueError
+    except (KeyError, TypeError, ValueError, OverflowError, OSError) as exc:
+        raise RotationError('stable selection readback failed') from exc
+
+
+def _held_window_activation_v2(context, selected, *, processes=None):
+    """The private template, provider bytes and selection are held by the claim reader."""
+    if _NATIVE_PRIVATE_PROFILE_V1 is None:
+        raise RotationError('native window provider not held')
+    repo, identity, held = _NATIVE_PRIVATE_PROFILE_V1
+    if repo != context['repo'] or identity != selected:
+        raise RotationError('native window selection changed')
+    raw = held[1].read()
+    if hashlib.sha256(raw).hexdigest() != selected['provider_selection_sha256']:
+        raise RotationError('native window provider changed')
+    provider = decode_json(raw)
+    if len(held) not in (3, 4):
+        raise RotationError('native window requires held release evidence')
+    _verify_selected_release_v2(provider, held[2].read(), processes=processes)
+    activation = provider.get('window_activation')
+    if activation is None:
+        return None
+    if (provider.get('schema') != 'implementaudit.codex-owned-stdio-provider-selection.v2'
+            or type(activation) is not dict or type(activation.get('host')) is not dict
+            or activation.get('thread_id') != provider['root_thread_id']
+            or activation['host'].get('name') != 'codex'
+            or activation['host'].get('version') != provider['cli_version']
+            or activation['host'].get('binary_sha256') != provider['native_executable']['sha256']
+            or activation.get('semantic_contract_sha256') != selected['source_contract_sha256']
+            or any(activation.get(k) != selected[k] for k in ('issuer','controller','claim_id','run_root_identity'))):
+        raise RotationError('native window provider identity mismatch')
+    return activation
+
+
+_WINDOW_EXTRA_V2 = {'terminal_receipt','health_semantics','authority_ceiling','context_health_bp'}
+_WINDOW_FIELDS_V2 = _WINDOW_EXTRA_V2 | {'binding','observed_monotonic_ns','exact_usage','reported_window','cutoff_revision'}
+
+
+def _restore_window_state_v2(native, payload, grant):
+    """Recompute measurement only. No selection, owner, reservation or grant authority."""
+    import copy
+    fields = {'binding','observed_monotonic_ns','exact_usage','reported_window','cutoff_revision',
+              'terminal_receipt','context_health_bp','authority_ceiling','health_semantics'}
+    if type(payload) is not dict or set(payload) != fields:
+        raise RotationError('unexpected native window payload')
+    data = copy.deepcopy(payload)
+    binding = data.pop('binding')
+    native.validate_window_shape_v2(binding)
+    data['first_mono_ns'] = data.pop('observed_monotonic_ns')
+    observation = dict(binding, **data)
+    native.verify_frozen_codex_window_v2(observation, binding, time.time_ns() // 1000000)
+    state = native.WindowStateV2(binding)
+    state._snapshot = data['exact_usage']
+    state._reported_window = data['reported_window']
+    state._terminal_receipt = data['terminal_receipt']
+    state._received_monotonic_ns = data['first_mono_ns']
+    state._revision = data['cutoff_revision']
+    state._quiescent = True
+    with state._signal_lock:
+        native.recheck_window_v2(state, observation, grant['not_before_unix_ms'], grant['expires_at_unix_ms'])
+    return state
+
+
 def _validate_native_revision_v1(context, source, grant, native, *, claimed=False):
     """Consume an already-admitted owner's revision; hashes do not mint authority."""
     selected = _native_selection_v1(context)
-    prepared_source = type(source) is dict and source.get('schema') == 'implementaudit.native-rotation-source.v4'
+    r2 = type(source) is dict and source.get('schema') == 'implementaudit.native-rotation-source.v5'
+    prepared_source = r2 or type(source) is dict and source.get('schema') == 'implementaudit.native-rotation-source.v4'
+    activation = _held_window_activation_v2(context, selected) if r2 or selected.get('source_owner') == 'codex-owned-stdio-window-v2' else None
+    if r2 != (activation is not None) or r2 != (selected.get('source_owner') == 'codex-owned-stdio-window-v2'):
+        raise RotationError('native window provider downgrade or cross-version source')
     base = {'schema', 'phase', 'binding', 'exact_usage', 'reported_window', 'cutoff_revision',
             'observed_monotonic_ns', 'reservation_id', 'producer_process', 'host_process',
             'source_owner', 'source_contract_sha256', 'provider_selection_sha256', 'episode_binding_sha256',
             'cancellation'}
-    if (type(source) is not dict or set(source) != base | ({'preparation'} if prepared_source else set()) | ({'executor', 'transaction_id', 'ready_oid'} if claimed else set())
-            or source['schema'] != ('implementaudit.native-rotation-source.v4' if prepared_source else 'implementaudit.native-rotation-source.v3')
+    if (type(source) is not dict or set(source) != base | (_WINDOW_EXTRA_V2 if r2 else set()) | ({'preparation'} if prepared_source else set()) | ({'executor', 'transaction_id', 'ready_oid'} if claimed else set())
+            or source['schema'] != ('implementaudit.native-rotation-source.v5' if r2 else 'implementaudit.native-rotation-source.v4' if prepared_source else 'implementaudit.native-rotation-source.v3')
             or source['phase'] != ('CLAIMED' if claimed else 'READY')
             or type(source['reservation_id']) is not str or not re.fullmatch('[0-9a-f]{32}', source['reservation_id'])
             or any(source[key] != selected[key] for key in
                    ('source_owner', 'source_contract_sha256', 'provider_selection_sha256'))):
         raise RotationError('native input source is absent, foreign, revoked, or already consumed')
     binding, exact = source['binding'], source['exact_usage']
-    native._validate_binding(binding)
+    if r2:
+        _match_window_activation_v2(native, binding, activation)
+        _require_window_entitlement_v2(selected, activation)
+    else:
+        native._validate_binding(binding)
     grant_fields = {'schema', 'status', 'issuer', 'source_owner', 'source_contract_sha256',
                     'provider_selection_sha256', 'episode_binding_sha256', 'producer_sha256',
                     'consumer_sha256', 'subject', 'host', 'budget_policy', 'tokenizer',
                     'not_before_unix_ms', 'expires_at_unix_ms', 'owner_decision_locator'}
+    if r2:
+        grant_fields |= {'activation_sha256','thread_id','request_oid'}
+        if (type(grant) is not dict or grant.get('activation_sha256') != binding['activation_sha256']
+                or grant.get('thread_id') != binding['thread_id']
+                or type(source.get('preparation')) is not dict
+                or grant.get('request_oid') != source['preparation'].get('request_oid')):
+            raise RotationError('window issuer grant differs from selected request')
     if (type(grant) is not dict or set(grant) != grant_fields
-            or grant['schema'] != 'implementaudit.native-rotation-owner-grant.v1' or grant['status'] != 'ACTIVE'
+            or grant['schema'] != ('implementaudit.native-rotation-owner-grant.v2' if r2 else 'implementaudit.native-rotation-owner-grant.v1') or grant['status'] != 'ACTIVE'
             or any(grant[key] != selected[key] for key in
                    ('issuer', 'source_owner', 'source_contract_sha256', 'provider_selection_sha256',
                     'producer_sha256', 'owner_decision_locator'))
@@ -2398,6 +2676,9 @@ def _validate_native_revision_v1(context, source, grant, native, *, claimed=Fals
             or type(source['observed_monotonic_ns']) is not int
             or not 0 <= now_mono - source['observed_monotonic_ns'] <= 30000000000):
         raise RotationError('native source monotonic cutoff or issuer grant is not current')
+    if (type(exact) is not dict or set(exact) != {'thread_id','turn_id','response_id','usage',
+            'received_at_unix_ms','stream_revision'}):
+        raise RotationError('incomplete exact usage record')
     parsed = native.parse_exact_usage_v1({'method': 'rawResponse/completed', 'params': {
         'threadId': exact['thread_id'], 'turnId': exact['turn_id'], 'responseId': exact['response_id'],
         'usage': exact['usage']}}, binding['thread_id'], binding['turn_id'], exact['received_at_unix_ms'], exact['stream_revision'])
@@ -2405,8 +2686,12 @@ def _validate_native_revision_v1(context, source, grant, native, *, claimed=Fals
             or source['cutoff_revision'] <= exact['stream_revision']
             or not 0 <= now_wall - exact['received_at_unix_ms'] <= min(30000, binding['budget_policy']['maximum_age_ms'])):
         raise RotationError('native exact-event cutoff is stale, future or unbound')
-    native.validate_reported_window_v1(source['reported_window'], binding, exact, source['cutoff_revision'])
-    if not source['observed_monotonic_ns'] <= source['reported_window']['received_monotonic_ns'] <= now_mono:
+    if r2:
+        _restore_window_state_v2(native, {k:source[k] for k in _WINDOW_FIELDS_V2}, grant)
+    else:
+        native.validate_reported_window_v1(source['reported_window'], binding, exact, source['cutoff_revision'])
+    if (source['reported_window']['received_at_unix_ms'] > now_wall
+            or not source['observed_monotonic_ns'] <= source['reported_window']['received_monotonic_ns'] <= now_mono):
         raise RotationError('native reported window has a foreign receipt clock')
     for key in ('producer_process', 'host_process'):
         record = source[key]
@@ -2414,6 +2699,7 @@ def _validate_native_revision_v1(context, source, grant, native, *, claimed=Fals
             raise RotationError('native source process died, changed or was reused')
     _hold_native_input_image_v1(Path(source['host_process']['image']), binding['host']['binary_sha256'])
     if claimed and (source['executor'] != native_process_identity_v1(os.getpid())
+                    or type(source['transaction_id']) is not str or type(source['ready_oid']) is not str
                     or not re.fullmatch('[0-9a-f]{32}', source['transaction_id']) or not OID.fullmatch(source['ready_oid'])):
         raise RotationError('native input consumption belongs to a different or interrupted executor')
 
@@ -2427,9 +2713,9 @@ def prepare_native_source_update_v1(context, snapshot, grant, *, expected_source
     under the existing retained-object anchors. No new storage service is added.
     """
     refs = native_input_revision_refs_v1(context)
-    if (type(snapshot) is not dict or snapshot.get('schema') not in {'implementaudit.native-rotation-source.v3', 'implementaudit.native-rotation-source.v4'}
+    if (type(snapshot) is not dict or snapshot.get('schema') not in {'implementaudit.native-rotation-source.v3', 'implementaudit.native-rotation-source.v4', 'implementaudit.native-rotation-source.v5'}
             or snapshot.get('phase') not in {'READY', 'REVOKED', 'CLOSED'}
-            or type(grant) is not dict or grant.get('schema') != 'implementaudit.native-rotation-owner-grant.v1'
+            or type(grant) is not dict or grant.get('schema') != ('implementaudit.native-rotation-owner-grant.v2' if snapshot.get('schema') == 'implementaudit.native-rotation-source.v5' else 'implementaudit.native-rotation-owner-grant.v1')
             or any(value is not None and not OID.fullmatch(value) for value in (expected_source_oid, expected_grant_oid))):
         raise RotationError('native source revision plan is malformed')
     raw, grant_raw = canonical(snapshot), canonical(grant)
@@ -2499,14 +2785,21 @@ def _resolve_native_input_state_v1(native, controller):
             raise native.NativeInputError('FRESH_NATIVE_FOREIGN_CONTROLLER')
         return source.resolve_v1(native,controller)
     waiter = None
+    effect = None
+    def mark_attempt():
+        nonlocal effect
+        effect = 'attempted'
     try:
         if _NATIVE_INPUT_RESOLVED_V1 is not None:
             state, context, expected, source, grant, waiter = _NATIVE_INPUT_RESOLVED_V1
-            waiter.check()  # Independent signal before any Git/namespace work.
             if context['controller'] != controller:
                 raise RotationError('native input cannot cross its actual selected controller')
+            effect = 'confirmed'
+            waiter.check()  # Independent signal before any Git/namespace work.
+            effect = 'cached_readback'
             if read_refs(context['repo'], expected) != expected:
                 raise RotationError('native source or grant head changed')
+            effect = 'confirmed'
             _validate_native_revision_v1(context, source, grant, native, claimed=True)
             _native_preparation_require_consumer_v1(context, source, grant, expected, claimed=True)
             waiter.check()
@@ -2536,26 +2829,41 @@ def _resolve_native_input_state_v1(native, controller):
         import secrets
         claimed = dict(source, phase='CLAIMED', ready_oid=heads[refs['source']],
                        executor=native_process_identity_v1(os.getpid()), transaction_id=secrets.token_hex(16))
+        def recheck_claim():
+            waiter.check()
+            _validate_native_revision_v1(context, source, grant, native)
+            waiter.check()
+        check_claim = recheck_claim if source['schema'] == 'implementaudit.native-rotation-source.v5' else None
+        if check_claim:
+            check_claim()
         oid = write_blob(context, canonical(claimed))
         updates = retention_updates(context, [oid, *heads.values()])
         updates[refs['source']] = (oid, heads[refs['source']])
         guards = predecessor_guards(context, predecessor)
         guards[refs['grant']] = heads[refs['grant']]
         waiter.check()
-        update_refs(context, updates, guards)
+        update_refs(context, updates, guards, claim_recheck=check_claim, claim_started=mark_attempt)
+        # update_refs verified the entire transaction. Later cancellation cannot undo consumption.
+        effect = 'confirmed'
         waiter.check()
         expected = {refs['source']: oid, refs['grant']: heads[refs['grant']]}
+        effect = 'rechecking'
         if read_refs(context['repo'], expected) != expected:
             raise RotationError('native source consumption has an unknown effect; reconcile before retry')
+        effect = 'confirmed'
         _validate_native_revision_v1(context, claimed, grant, native, claimed=True)
         if borrowed is not None:
             borrowed.verify()  # Fresh full tuple after acquisition; never a cached authority.
-        state = native.NativeInputState(source['binding'])
-        state._snapshot = source['exact_usage']
-        state._reported_window = source['reported_window']
-        state._received_monotonic_ns = source['observed_monotonic_ns']
-        state._revision = source['cutoff_revision']
-        state._quiescent = True
+        if source['schema'] == 'implementaudit.native-rotation-source.v5':
+            state = _restore_window_state_v2(native, {k:source[k] for k in _WINDOW_FIELDS_V2}, grant)
+            state._verified_window_interval = grant['not_before_unix_ms'], grant['expires_at_unix_ms']
+        else:
+            state = native.NativeInputState(source['binding'])
+            state._snapshot = source['exact_usage']
+            state._reported_window = source['reported_window']
+            state._received_monotonic_ns = source['observed_monotonic_ns']
+            state._revision = source['cutoff_revision']
+            state._quiescent = True
         state._native_revision_guards = expected
         state._native_cancellation_wait = waiter
         _NATIVE_INPUT_RESOLVED_V1 = (state, context, expected, claimed, grant, waiter)
@@ -2563,6 +2871,12 @@ def _resolve_native_input_state_v1(native, controller):
     except (RotationError, native.NativeInputError, OSError, KeyError, TypeError, ValueError) as exc:
         if waiter is not None and _NATIVE_INPUT_RESOLVED_V1 is None:
             waiter.close()
+        if effect == 'cached_readback':
+            raise native.NativeInputOutcomeUnknown('NATIVE_CLAIM_CONFIRMED_CURRENT_HEADS_UNKNOWN_RECONCILIATION_REQUIRED') from exc
+        if effect == 'confirmed':
+            raise native.NativeInputError('NATIVE_CLAIM_CONFIRMED_VALIDATION_FAILED_RECONCILIATION_REQUIRED') from exc
+        if effect is not None or isinstance(exc, (NativeClaimUncertain, native.NativeInputOutcomeUnknown)):
+            raise native.NativeInputOutcomeUnknown('NATIVE_CLAIM_OUTCOME_UNKNOWN_RECONCILIATION_REQUIRED') from exc
         raise native.NativeInputError('NATIVE_INPUT_DURABLE_SOURCE_UNAVAILABLE_OR_CONSUMED') from exc
 
 
@@ -3917,6 +4231,20 @@ def recover_failed_epoch(context, failed, failed_oid):
 
 
 @_scoped_git
+def _selected_or_contract(context, helper):
+    fresh = _FRESH_NATIVE_OPERATION_V1.get()
+    if fresh is not None:
+        if context != fresh[0]:
+            raise RotationError('foreign active native operation')
+        return helper.fresh_canary_or_calibration_contract_v1()
+    selected = _native_selection_v1(context)
+    if selected['source_owner'] == 'codex-owned-stdio-window-v2':
+        if _held_window_activation_v2(context, selected) is None:
+            raise RotationError('window owner requires a held activation')
+        return helper.window_calibration_r2()
+    return helper.full_or_calibration_contract_v1()
+
+
 def run_canonical_rotation_v1(context, owner_map_path, calibration, *, tokenizer_encoding=None, native_input=False):
     if type(native_input) is not bool:
         raise RotationError("native input selection must be explicit")
@@ -3948,7 +4276,8 @@ def run_canonical_rotation_v1(context, owner_map_path, calibration, *, tokenizer
                 token_input['tokenizer_bytes'] = read_regular(Path(tokenizer_encoding).absolute())
             native_lease = None
             if native_input:
-                if calibration not in helper._live_or_calibrations_v1():
+                if (calibration not in helper._live_or_calibrations_v1()
+                        or calibration != _selected_or_contract(context, helper)):
                     raise RotationError("native input requires the exact complete OR policy")
                 source = tuple(read_regular(context['repo'] / predecessor[key + '_path'])
                                for key in ('state', 'roadmap'))
@@ -3973,7 +4302,9 @@ def run_canonical_rotation_v1(context, owner_map_path, calibration, *, tokenizer
                 result = {"status": "NOT_TRIGGERED", "receipt_token": predecessor["receipt_ref"] + "@" + predecessor["receipt_oid"]}
                 if native_lease is not None:
                     helper._verify_live_native_lease(native_lease, predecessor, source_bytes, source_tokens)
-                    result.update(input_scope='BYTES_TOKENS_AND_CONFIGURED_HEADROOM',
+                    result.update(input_scope=('BYTES_TOKENS_AND_NATIVE_REMAINING_WINDOW'
+                                               if calibration == helper.window_calibration_r2()
+                                               else 'BYTES_TOKENS_AND_CONFIGURED_HEADROOM'),
                                   context_health_semantics=prepared['native_input']['observation']['health_semantics'],
                                   context_health_bp=prepared['context_health_bp'],
                                   live_bytes=prepared['live_bytes'], live_tokens=prepared['live_tokens'])
@@ -4788,9 +5119,37 @@ def activate_controller_initialization(controller, run, token):
         observation.close()
 
 
+def resolve_pre_pointer_guards(context):
+    """Validation-only read of a typed v2 predecessor. No generation is created."""
+    before = resolve_predecessor(context)
+    if (before['pointer_oid'] is not None or before['migration_marker_oid'] is not None
+            or before['receipt_schema'] != 'implementaudit.continuity-receipt.v2'):
+        raise RotationError('pre-pointer validation requires current root v2')
+    repo, run = context['repo'], context['run_root']
+    helper = projection_helper()
+    pair = [read_regular(run / name) for name in ('STATE.md', 'ROADMAP.md')]
+    raw, _ = helper.read_regular(run / 'owner-map.json', run, 'owner map', require_owner_write=False)
+    index = helper._json(raw, 'owner map')
+    if (type(index) is not dict or set(index) != {'schema','owner_map'}
+            or index['schema'] != 'implementaudit.rotation-owner-map.v2'):
+        raise RotationError('expected complete typed predecessor owner map')
+    artifacts, _ = helper._artifacts(repo, run, helper._preliminary_artifacts(*pair),
+                                      source_bytes=sum(map(len,pair)) + len(raw))
+    parsed = helper._parse(*pair, index['owner_map'], artifacts)
+    helper._validate_predecessor_binding(parsed, before)
+    helper._verify_retained_archives(repo, parsed)
+    if any(body['transition'] is not None for body in parsed['bodies'].values()):
+        raise RotationError('pre-pointer root must not assert a transition')
+    if resolve_predecessor(context) != before:
+        raise RotationError('pre-pointer predecessor changed')
+    return dict(schema='implementaudit.pre-pointer-guard-read.v1', predecessor=before,
+                owner_map_sha256=hashlib.sha256(raw).hexdigest(),
+                artifacts={k:hashlib.sha256(v).hexdigest() for k,v in artifacts.items()})
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("require", "verify", "resume", "invalidate", "read", "read-role", "resolve", "resolve-retained-predecessor",
+    parser.add_argument("command", choices=("require", "verify", "resume", "invalidate", "read", "read-role", "pre-pointer-guards", "resolve", "resolve-retained-predecessor",
                                            "resolve-resume", "read-resume", "rotate", "recover",
                                            "c02-prepare", "c02-append", "c02-apply",
                                            "initialization-prepare", "initialization-inspect", "initialization-activate"))
@@ -4868,6 +5227,11 @@ def main(argv=None):
         options = reader.parse_args(args.arguments)
         sys.stdout.buffer.write(read_component(context, options.role, options.expected_pointer))
         return 0
+    if args.command == "pre-pointer-guards":
+        if args.arguments:
+            raise RotationError("pre-pointer read does not accept extra arguments")
+        sys.stdout.buffer.write(canonical(resolve_pre_pointer_guards(context)) + b"\n")
+        return 0
     if args.command == "resolve":
         if args.arguments:
             raise RotationError("resolve does not accept additional arguments")
@@ -4883,7 +5247,7 @@ def main(argv=None):
         if options.native_input and not options.tokenizer_encoding:
             rotation.error("--native-input requires --tokenizer-encoding")
         helper = projection_helper()
-        calibration = (helper.full_or_calibration_contract_v1() if options.native_input
+        calibration = (_selected_or_contract(context, helper) if options.native_input
                        else helper.token_calibration_contract_v1() if options.tokenizer_encoding
                        else helper.calibration_contract_v1())
         result = run_canonical_rotation_v1(context, Path(options.owner_map), calibration,

@@ -1,0 +1,41 @@
+.EE
+======================================================================
+ERROR: test_amendment_semantic_omissions_and_reclassification_refuse (__main__.AmendedArchiveColdReceiving.test_amendment_semantic_omissions_and_reclassification_refuse)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<isolated-task>/dg18/fixtures/canonical-state-rotation/occurrence_preservation_test.py", line 549, in test_amendment_semantic_omissions_and_reclassification_refuse
+    preimage = parse_pair(bodies)
+               ^^^^^^^^^^^^^^^^^^
+  File "<isolated-task>/dg18/fixtures/canonical-state-rotation/occurrence_preservation_test.py", line 194, in parse_pair
+    state, roadmap, owners, artifacts = F.fixture_pair(bodies)
+                                        ^^^^^^^^^^^^^^^^^^^^^^
+  File "<isolated-task>/dg18/fixtures/canonical-state-rotation/protected_projection_v2_test.py", line 108, in fixture_pair
+    return raw["STATE"], raw["ROADMAP"], build_owner_map(bodies, raw, artifacts), artifacts
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<isolated-task>/dg18/fixtures/canonical-state-rotation/protected_projection_v2_test.py", line 80, in build_owner_map
+    digest = sha(artifacts[ref["artifact_id"]])
+                 ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+KeyError: 'amended_original_response'
+
+======================================================================
+ERROR: test_constructed_amendment_survives_real_archive_and_fresh_receiver (__main__.AmendedArchiveColdReceiving.test_constructed_amendment_survives_real_archive_and_fresh_receiver)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<isolated-task>/dg18/fixtures/canonical-state-rotation/occurrence_preservation_test.py", line 528, in test_constructed_amendment_survives_real_archive_and_fresh_receiver
+    subject = archive.make_subject(Path(temporary) / 'repo')
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<isolated-task>/dg18/fixtures/canonical-state-rotation/archive_v2_test.py", line 48, in make_subject
+    state, roadmap, owners, artifacts = F.fixture_pair(bodies)
+                                        ^^^^^^^^^^^^^^^^^^^^^^
+  File "<isolated-task>/dg18/fixtures/canonical-state-rotation/protected_projection_v2_test.py", line 108, in fixture_pair
+    return raw["STATE"], raw["ROADMAP"], build_owner_map(bodies, raw, artifacts), artifacts
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<isolated-task>/dg18/fixtures/canonical-state-rotation/protected_projection_v2_test.py", line 80, in build_owner_map
+    digest = sha(artifacts[ref["artifact_id"]])
+                 ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+KeyError: 'amended_original_response'
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.090s
+
+FAILED (errors=2)

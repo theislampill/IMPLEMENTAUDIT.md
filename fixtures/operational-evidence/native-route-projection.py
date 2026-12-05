@@ -205,6 +205,20 @@ class NativeRouteProjectionTests(unittest.TestCase):
                          len(producer))
         self.assertNotIn(hashlib.sha256(producer + b"\n").hexdigest(), WG._NATIVE_ROUTE_PRODUCER_PROFILES_V1)
 
+    def test_current_compiler_bound_and_ordered_profile_history(self):
+        # Preserve the original plain fingerprint rows while checking the real reader.
+        history = json.loads((ROOT / 'fixtures/work-graph-c5-inputs/r5-dg18-compiler-profile-history-v34.json').read_bytes())
+        paths = {'canonical': ROOT / 'skills/implementaudit/scripts/compile-work-graph.py',
+                 'peer': PEERS / 'compile-work-graph.py'}
+        for subject, path in paths.items():
+            with self.subTest(subject=subject):
+                raw = path.read_bytes()
+                self.assertLessEqual(len(raw), 256 * 1024)
+                self.assertEqual(oe._native_file(path, '$fixture.compiler_bound'), raw)
+                owner = oe._native_module_from_bytes(raw, path, 'bounded_profile_' + subject, '$fixture.compiler')
+                for name, expected in history['ordered_profiles'][subject].items():
+                    self.assertEqual([list(item) for item in getattr(owner, name).items()], expected)
+
     def material(self, satisfied=False, record_overrides=None):
         rec = record(LANE / ".IMPLEMENTAUDIT/runs/native-route-projection")
         rec.update(record_overrides or {})

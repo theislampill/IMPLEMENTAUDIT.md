@@ -259,12 +259,54 @@ def read_path(path):
         close_directory(fd)
 
 
-def native_guard_views(run, pair, resolution):
-    """Preserve native source lines; derive only the joined live epoch frame.
+def pre_pointer_snapshot(run, repo, controller, claim_id, pair, output_arg, verify_current):
+    result = owner(repo, "--read-pre-pointer-guards", controller)
+    require(result.returncode == 0, "current typed predecessor validation refused: " +
+            result.stderr.decode("utf-8", "replace")[:300])
+    value = canonical_json(result.stdout.removesuffix(b"\n"))
+    pred = value["predecessor"]
+    require(value["schema"] == "implementaudit.pre-pointer-guard-read.v1"
+            and pred["controller"] == controller and pred["claim_id"] == claim_id
+            and pred["run_root_identity"] == run.relative_to(repo).as_posix()
+            and pred["pointer_oid"] is None and pred["migration_marker_oid"] is None
+            and pred["receipt_schema"] == "implementaudit.continuity-receipt.v2",
+            "typed predecessor identity changed")
+    for name in ("STATE", "ROADMAP"):
+        require(hashlib.sha256(pair[name + ".md"]).hexdigest() == pred[name.lower() + "_sha256"],
+                "typed pair read changed")
+    bodies, profiles = guard_profiles(pair, pre_pointer=True)
+    epoch = pred["continuity_epoch"]
+    require(all(body["transition"] is None for body in bodies.values())
+            and bodies["STATE"]["continuity"]["continuity_epoch"] == epoch,
+            "unsupported pre-pointer transition")
+    views = {"native-" + role + ".md": ("\n".join(
+             (["Current epoch: " + epoch] if role == "STATE" else []) + profiles[role]) + "\n").encode()
+             for role in ("STATE", "ROADMAP")}
+    for role in ("STATE", "ROADMAP"):
+        views["native-records/" + role + ".md"] = views["native-" + role + ".md"]
+    raw = read_path(run / "owner-map.json")
+    require(hashlib.sha256(raw).hexdigest() == value["owner_map_sha256"], "typed owner map changed")
+    mapped = {row["source_id"]: row for row in json.loads(raw)["owner_map"] if row["source_kind"] == "ARTIFACT"}
+    pair.update(native_records(run, bodies, mapped, views))
+    final = owner(repo, "--read-pre-pointer-guards", controller)
+    require(final.returncode == 0 and final.stdout == result.stdout, "typed root changed during validation")
+    return snapshot_pair(output_arg, verify_current, pair, result.stdout)
 
-    This does not decide whether an Andon, review, instruction or phase passes.
-    Their existing owners consume these exact derivative inputs afterwards.
-    """
+
+def typed_root_candidate(pair):
+    # Either half selects strict validation. Literal mentions in ordinary prose do not.
+    for raw in pair.values():
+        lines = raw.splitlines()
+        if (any(line.strip().startswith(b"Canonical projection generation:") for line in lines[:6])
+                or any(line.lstrip().startswith(b"{") and b'"schema_version":"implementaudit.canonical-pair.v2"' in line
+                       for line in lines)
+                or (len(lines) >= 3 and lines[0] in (b"# IMPLEMENTAUDIT State", b"# IMPLEMENTAUDIT Roadmap")
+                    and lines[2].startswith(b"Current epoch:"))):
+            return True
+    return False
+
+
+def guard_profiles(pair, *, pre_pointer=False):
     bodies, profiles = {}, {}
     for role in ("STATE", "ROADMAP"):
         raw = pair[role + ".md"]
@@ -291,11 +333,44 @@ def native_guard_views(run, pair, resolution):
     require(bodies["STATE"]["pair_id"] == bodies["ROADMAP"]["pair_id"], "native guard pair identity mismatch")
     state = bodies["STATE"]["payload"]
     continuation = state["continuation"]["value"]
-    for field, value in (("Status", continuation["status"]), ("Next action", continuation["next_action"])):
+    fields = [("Status", continuation["status"]), ("Next action", continuation["next_action"])]
+    if pre_pointer:
+        fields.append(("Phase", continuation["phase"]))
+        # Match both the section boundary and indented/backtick field grammar of validate-run-root.
+        active = False
+        sections = 0
+        bound = {name: [] for name, _ in fields}
+        for line in profiles["STATE"]:
+            if line.startswith("## "):
+                active = line[3:].strip().lower() == "current phase"
+                sections += int(active)
+                continue
+            columns = line.split("|")
+            if active and len(columns) >= 2 and not columns[0].strip():
+                key = columns[1].strip(" \t\r\n\v\f`")
+                if key in bound:
+                    bound[key].append(line)
+        require(sections == 1, "one Current phase section required")
+        for name, value in fields:
+            require(bound[name] == ["| " + name + " | " + value + " |"],
+                    "Current phase " + name + " differs from the protected continuation")
+    for field, value in fields:
         found = [line for line in profiles["STATE"] if re.match(r"^\|\s*" + field + r"\s*\|", line, re.I)]
         require(found == ["| " + field + " | " + value + " |"], "native " + field + " must equal the exact protected continuation")
     require(continuation["status"] in {"open", "READY_TO_DISPATCH", "IN_PHASE", "PAUSED", "BLOCKED", "INTERRUPTED", "DONE"},
             "native status cannot be normalized from a different vocabulary")
+    return bodies, profiles
+
+
+def native_guard_views(run, pair, resolution):
+    """Preserve native source lines; derive only the joined live epoch frame.
+
+    This does not decide whether an Andon, review, instruction or phase passes.
+    Their existing owners consume these exact derivative inputs afterwards.
+    """
+    bodies, profiles = guard_profiles(pair)
+    state = bodies["STATE"]["payload"]
+    continuation = state["continuation"]["value"]
     effective = bodies["STATE"]["transition"] or bodies["STATE"]["continuity"]
     require(effective == (bodies["ROADMAP"]["transition"] or bodies["ROADMAP"]["continuity"]),
             "native guard effective continuity mismatch")
@@ -340,6 +415,10 @@ def native_guard_views(run, pair, resolution):
             and raw_manifest.endswith(b"\n"), "native protected manifest bytes changed")
     manifest = canonical_json(raw_manifest[:-1])
     mapped = {row["source_id"]: row for row in manifest["PRESERVED_PAYLOAD"]["owner_map"] if row["source_kind"] == "ARTIFACT"}
+    return native_records(run, bodies, mapped, views)
+
+
+def native_records(run, bodies, mapped, views):
     declared = set()
     for body in bodies.values():
         for ref in body["artifact_refs"]:
@@ -453,6 +532,10 @@ def materialize_pair(run_arg, output_arg, *, native_guards=False, verify_current
     if resolved.returncode == 3:
         require(not controller_population_binds(run, ids[0].decode(), legacy_controller=controller),
                 "retained canonical authority forbids legacy fallback")
+        if native_guards:
+            pair = {name:read_path(run / name) for name in ("STATE.md", "ROADMAP.md")}
+            if typed_root_candidate(pair):
+                return pre_pointer_snapshot(run, repo, controller, row[3], pair, output_arg, verify_current)
         return 3
     require(resolved.returncode == 0, "native canonical generation JOIN refused; root fallback is forbidden")
     value = json.loads(resolved.stdout)
@@ -476,10 +559,14 @@ def materialize_pair(run_arg, output_arg, *, native_guards=False, verify_current
         pair.update(native_guard_views(run, pair, value))
     final = owner(repo, "--resolve-canonical-generation", controller)
     require(final.returncode == 0 and final.stdout == resolved.stdout, "canonical authority changed during pair read")
+    return snapshot_pair(output_arg, verify_current, pair, resolved.stdout)
+
+
+def snapshot_pair(output_arg, verify_current, pair, resolution_bytes):
     # Derivative validation snapshots are not generation files.
     output, fd = directory(output_arg)
     try:
-        pair["resolution.json"] = resolved.stdout
+        pair["resolution.json"] = resolution_bytes
         if verify_current:
             require(snapshot_files(fd) == pair, "validation snapshot or current native authority changed during consumption")
         else:

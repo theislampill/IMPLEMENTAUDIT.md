@@ -1,0 +1,210 @@
+{
+  "schema": "dg18.final-isolated-receiving.v1",
+  "report_state": "PARTIAL",
+  "local_receiving_scope": "COMPLETE_SOURCE_PACKAGE_INSTALL_NATIVE_DISCOVERY_WITH_CONTROLLED_PROVIDER",
+  "authority_ceiling": "NONE",
+  "published_source_commit": "4bf69bd5a20fd514fd127a44acd023c9cff251e6",
+  "published_source_tree": "e56a0bad4a79aef5700285083494f158eacbea76",
+  "source_state": "clean",
+  "local_prepublication_commit": "288d84d3970f7196dad21ff971ba2be8db98b5f9",
+  "local_prepublication_tree": "e56a0bad4a79aef5700285083494f158eacbea76",
+  "same_tree_distinct_commit": true,
+  "budget_revision": 6,
+  "bootstrap": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 15140,
+      "lines": 306,
+      "sha256": "108076187c7b700dd415ea6b552d78c64ba5243932bed6f2b5fce6f662409d6e",
+      "base_sha256": "108076187c7b700dd415ea6b552d78c64ba5243932bed6f2b5fce6f662409d6e",
+      "unchanged_from_base": true
+    },
+    {
+      "path": "skills/implementaudit/SKILL.md",
+      "bytes": 21251,
+      "lines": 401,
+      "sha256": "194dee2611b2f9fcc51048f4ecd6c69d74cb73a8fd22ff05fa8c91b0a47df5bf",
+      "base_sha256": "194dee2611b2f9fcc51048f4ecd6c69d74cb73a8fd22ff05fa8c91b0a47df5bf",
+      "unchanged_from_base": true
+    },
+    {
+      "path": "scripts/check-agents-bootstrap-budget.sh",
+      "bytes": 4101,
+      "lines": 143,
+      "sha256": "be6cb923382263f35b87a0b65f42fc57fd438fd091dc4fa2baf3533d0eb4e078",
+      "base_sha256": "be6cb923382263f35b87a0b65f42fc57fd438fd091dc4fa2baf3533d0eb4e078",
+      "unchanged_from_base": true
+    },
+    {
+      "path": "scripts/check-skill-bootstrap-budget.sh",
+      "bytes": 8258,
+      "lines": 239,
+      "sha256": "966af6e57de7f056de40944ad64f6ce1f1c86d038cdbdf2b65d7f61d52d28c67",
+      "base_sha256": "966af6e57de7f056de40944ad64f6ce1f1c86d038cdbdf2b65d7f61d52d28c67",
+      "unchanged_from_base": true
+    }
+  ],
+  "artifacts": [
+    {
+      "role": "canonical_plugin",
+      "bytes": 591537,
+      "sha256": "fa0b51dd00f9ce097c01a58e887dd078f08edcc97231b3270839d65adc4a5f04",
+      "member_count": 75,
+      "inventory_sha256": "3fcf2f5c5be6ce986b161284dc46660c098c629d3ada7c12fa451c18e6a58bce",
+      "package_sha256": "f343f41a9e8212f432ea8bc1d6527d7f8ceddb0d3bb3b83f07274cb16cf35eb7",
+      "cap_bytes": 655360,
+      "reserve_bytes": 2000,
+      "headroom_bytes": 63823,
+      "remaining_after_reserve_bytes": 61823,
+      "exact_member_set": true,
+      "all_installed_bytes_match": true
+    },
+    {
+      "role": "standalone_compatibility",
+      "bytes": 586934,
+      "sha256": "566e5169f33fa4a1c66b55ce627136295e8df278fb6c37a2643b9d528e57a6a9",
+      "member_count": 72,
+      "inventory_sha256": "95080d250f34fc7553b83d4505fe98461fa393e65804dc730c63aa4071bdebfa",
+      "package_sha256": "f343f41a9e8212f432ea8bc1d6527d7f8ceddb0d3bb3b83f07274cb16cf35eb7",
+      "cap_bytes": 655360,
+      "reserve_bytes": 2000,
+      "headroom_bytes": 68426,
+      "remaining_after_reserve_bytes": 66426,
+      "exact_member_set": true,
+      "all_installed_bytes_match": true
+    }
+  ],
+  "commit_identity_change": [
+    {
+      "role": "canonical_plugin",
+      "local_commit_artifact_sha256": "109ab677c99b48f0b6f4cc1bd5227d01495bda68954d686780b0f1d28a655c5a",
+      "published_commit_artifact_sha256": "fa0b51dd00f9ce097c01a58e887dd078f08edcc97231b3270839d65adc4a5f04",
+      "changed_members": [
+        "IMPLEMENTAUDIT_INVENTORY.json"
+      ],
+      "all_other_members_byte_identical": true
+    },
+    {
+      "role": "standalone_compatibility",
+      "local_commit_artifact_sha256": "bfd3fbfccc6c8a71a6d22c2985775d3af1a74710b522b20ff056cfc097710830",
+      "published_commit_artifact_sha256": "566e5169f33fa4a1c66b55ce627136295e8df278fb6c37a2643b9d528e57a6a9",
+      "changed_members": [
+        "IMPLEMENTAUDIT_INVENTORY.json"
+      ],
+      "all_other_members_byte_identical": true
+    }
+  ],
+  "official_executable": {
+    "version": "2.1.333",
+    "platform": "linux-x64",
+    "bytes": 414204472,
+    "sha256": "d8b4eb85b7df544a72d690779048ec5eff60c1475f00cdd4f73d0c473634967b",
+    "signed_release_manifest_sha256": "290cedf042449aaaaa4748cfc3dbac31b78b06ea9bbd5c759bba77fd25597939",
+    "signing_fingerprint": "31DDDE24DDFAB679F42D7BD2BAA929FF1A7ECACE"
+  },
+  "native": {
+    "classification": "REAL_HARNESS_CONTROLLED_PROVIDER",
+    "session_id": "6ae83019-bf7b-4afb-9f09-59063426ce72",
+    "returncode": 0,
+    "discovered_plugin": [
+      {
+        "name": "implementaudit",
+        "path": "/lab/hosts/claude/plugins/implementaudit",
+        "source": "implementaudit@inline",
+        "version": "0.4.0"
+      }
+    ],
+    "discovered_skills": [
+      "implementaudit:audit-andon",
+      "implementaudit:audit-assess",
+      "implementaudit:audit-implement",
+      "implementaudit:audit-state",
+      "implementaudit:implementaudit"
+    ],
+    "skill_expansions": [
+      {
+        "skill": "implementaudit",
+        "installed_skill_sha256": "194dee2611b2f9fcc51048f4ecd6c69d74cb73a8fd22ff05fa8c91b0a47df5bf",
+        "installed_skill_bytes": 21251,
+        "native_expansion": {
+          "row_uuid": "f695636d-72e4-40ae-94c9-9b8b7cb6abd3",
+          "expanded_content_sha256": "54cac009df0c755931a1ba267f6fc20c4ff8758469250dbcb45ca4a25a648980",
+          "installed_body_exactly_contained": true,
+          "expanded_characters": 20511
+        }
+      },
+      {
+        "skill": "audit-state",
+        "installed_skill_sha256": "14caf13c42a49b335197fb24a632a9fb3ebc51b26947f311cde4a7e5b6b05a8d",
+        "installed_skill_bytes": 3858,
+        "native_expansion": {
+          "row_uuid": "126a00f2-46fb-460a-832f-89ae2c9b9e47",
+          "expanded_content_sha256": "4a62d8372d23cdcf79243ba5d27a111c546ead870bc611e366cefd3ad0730cbf",
+          "installed_body_exactly_contained": true,
+          "expanded_characters": 3596
+        }
+      },
+      {
+        "skill": "audit-assess",
+        "installed_skill_sha256": "6f5d5738b9efd5fa5d4c35868400220458a2f81179d4081fce508ef65c3f72e4",
+        "installed_skill_bytes": 2039,
+        "native_expansion": {
+          "row_uuid": "2bdbd598-d08c-452e-87f0-9a31183287cf",
+          "expanded_content_sha256": "c55e7cd84aadaf5e746d2fbc48db88850c54082d453656b9314d0935765665fb",
+          "installed_body_exactly_contained": true,
+          "expanded_characters": 1884
+        }
+      },
+      {
+        "skill": "audit-implement",
+        "installed_skill_sha256": "434b8383f3b26b1740e396abbf9652e7ae2951270c2531bc90799f3c09d9d0be",
+        "installed_skill_bytes": 6072,
+        "native_expansion": {
+          "row_uuid": "e77e5083-2adb-49b8-b7dd-799e76ffe726",
+          "expanded_content_sha256": "1b8b0e2a7c524ffcbb672f7623351b507d6052f9ca865b8ea124cc73044399db",
+          "installed_body_exactly_contained": true,
+          "expanded_characters": 5828
+        }
+      },
+      {
+        "skill": "audit-andon",
+        "installed_skill_sha256": "15beaf5a6209000d1f2dbfd23ba0aa29cce425cf01dcd7fd9b4804d4e0e7bd68",
+        "installed_skill_bytes": 2950,
+        "native_expansion": {
+          "row_uuid": "1136bc5c-e0b0-40a3-87d5-19b6e98ccf2b",
+          "expanded_content_sha256": "ffe8629d0f9fa21d923293029957a033fd13505438cf9fa4fea95c5c0eb89b59",
+          "installed_body_exactly_contained": true,
+          "expanded_characters": 2789
+        }
+      }
+    ],
+    "terminal_result_count": 5,
+    "provider_request_count": 5,
+    "transcript_bytes": 149284,
+    "transcript_sha256": "2974d4a643231383c3955a716b4b287891fb65429a5b59fd6f5f4f250271a8cd",
+    "automatic_boundaries": 0,
+    "compact_summaries": 0,
+    "model_compliance_claimed": false
+  },
+  "installed_post_native_bytes_modes_exact": true,
+  "cleanup": {
+    "native_returncode": 0,
+    "listener_closed": true,
+    "server_thread_alive": false,
+    "connect_ex_after_close": 111,
+    "running_records": []
+  },
+  "scope_limits": [
+    "Local canonical staged-copy plus native directory discovery, not marketplace discovery or release",
+    "Standalone Codex compatibility copy, not Codex CLI discovery or dogfood",
+    "Constructed provider responses; no remote inference, genuine context authority, child cognition, H0, occurrence, rotation, payoff or cold production receipt",
+    "Parent owns full registry and public PR publication; neither repeated here"
+  ],
+  "public_reference_supplied_by_root": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/329",
+  "record_only_successor_reported_by_root": {
+    "commit": "3b60dc36bd6244617ea218513059472069c252a0",
+    "tree": "243cec0277eddd6f705474a82120c638008747ed",
+    "package_native_evidence_rebound": false,
+    "packaged_population_equality_owner": "/root"
+  }
+}
