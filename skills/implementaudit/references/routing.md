@@ -90,6 +90,12 @@ controller identifier. An absolute `IMPLEMENTAUDIT_PYTHON` selects an interprete
 it does not relax eligibility or paired-source verification. Preparation and
 activation are distinct from a fresh continuity receipt.
 
+New controller allocation first applies the existing physical-interpreter
+selector before creating coordination or run custody. Its explicit
+pre-allocation refusal leaves no new claim. This early check does not lease an
+interpreter or replace the later paired-source check; a later refusal or
+interrupted response can still leave durable pending effects.
+
 If initialization refuses or its response is interrupted, inspect actual
 claims, refs and files before considering a retry. A retained partial
 `.claimed`/`.controller` root with no published controller is not proof of no

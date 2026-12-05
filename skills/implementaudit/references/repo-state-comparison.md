@@ -72,6 +72,26 @@ other links. Record all five, or stop the stack at the first missing receipt.
 If the baseline is invalid, mark the evidence as weaker. Existence-only
 fallback is useful for orientation, not full release proof.
 
+## Retry safety
+
+Judge retry safety against the required state and effects across admitted
+interleavings, restarts and late arrivals, with current authority. Repeating one
+operation in isolation can be idempotent while replaying it after other work is
+unsafe: set A to 1, set A to 2, then retry the first write. Identify the intent,
+parameters, effect boundary and retention needed for admissible late work. An
+atomic intent/result record can suppress completed-work duplicates only for
+effects enclosed by its actual contract; an external effect requires its own
+sufficient guarantee. The record does not by itself order a first late arrival
+or grant current authority. Use the actual transaction, version, provider or
+application contract where it suffices. Pure computation on unchanged inputs,
+an idempotent fixed operation without conflicting intervening work, or suitably
+commuting idempotent operations may need no additional journal. Preserve
+required returned results and external effects as well as stored state. A
+completed operation is evidence to receive, not permission to repeat it.
+Unknown effect state still requires the applicable reconciliation or refusal
+path. Existing stricter admission and separate readback requirements still
+apply.
+
 ## Census instruments
 
 The mechanical enumerator or explicit member list defines the claim's

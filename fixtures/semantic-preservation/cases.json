@@ -2,7 +2,7 @@
   "schema_version": 2,
   "package_evidence": {
     "builder_path": "scripts/package-contract.py",
-    "builder_sha256": "274f990d8c9688cc5ebcd471a069bf4138a78c07e233659f578e07a7f284f4d3",
+    "builder_sha256": "b1084a674308790bf106419f43c330203f7e4d2e826458fc889eacbab61c666f",
     "repo_only_instrumentation": [
       "fixtures/semantic-preservation/cases.json",
       "fixtures/semantic-preservation/evaluate.py",
@@ -80,7 +80,7 @@
       "before": {"path": "skills/implementaudit/SKILL.md", "revision": "WORKTREE", "sha256": "dc24e2dfb9df09fe1ec304cf914706aad7a9082fb2a22010366057d84e962710", "anchor": "references/lean-operating-discipline.md"},
       "after": {"path": "skills/implementaudit/references/lean-operating-discipline.md", "revision": "WORKTREE", "sha256": "8263fc06e6bc391e3e4affde3d3953dee4c2b24eb223f0d2cde8c807402591d2", "anchor": "Package semantic preservation"},
       "consumers": [
-        {"kind": "runtime", "required": true, "path": "skills/implementaudit/SKILL.md", "revision": "WORKTREE", "sha256": "dc24e2dfb9df09fe1ec304cf914706aad7a9082fb2a22010366057d84e962710", "route_anchor": "references/lean-operating-discipline.md", "held_out": {"path": "scripts/install-codex-from-release.sh", "revision": "WORKTREE", "sha256": "bc6b272b43128257956e7b2472f6c106774aae12c2f10586052998ceace606de", "anchor": "references/lean-operating-discipline.md"}}
+        {"kind": "runtime", "required": true, "path": "skills/implementaudit/SKILL.md", "revision": "WORKTREE", "sha256": "dc24e2dfb9df09fe1ec304cf914706aad7a9082fb2a22010366057d84e962710", "route_anchor": "references/lean-operating-discipline.md", "held_out": {"path": "scripts/install-codex-from-release.sh", "revision": "WORKTREE", "sha256": "5ccf9c8612f8cc56b80dd7111eef3b8c8d57f41724d717787b6301148c177cbc", "anchor": "references/lean-operating-discipline.md"}}
       ]
     },
     "exact-marker-changed": {

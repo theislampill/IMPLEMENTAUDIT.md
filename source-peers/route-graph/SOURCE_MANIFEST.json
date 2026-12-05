@@ -5,15 +5,15 @@
   "files": [
     {
       "path": "source-peers/route-graph/skills/implementaudit/scripts/route-transaction.py",
-      "bytes": 408187,
-      "sha256": "fb8ccdc8b3304d20ea0c6646b18646866bca056ae3d6e1abaa1017a894357182",
+      "bytes": 426300,
+      "sha256": "8f40c1338a1a363e11e79f400474f1c626d0e9a57ccb767ea33a3a0b1f97a1cd",
       "semantic_owner": "R0033",
       "state": "SOURCE_PROPOSAL_NOT_NATIVE_ADMISSION",
       "materialized_path": "skills/implementaudit/scripts/route-transaction.py",
       "mode": "100755",
       "modified": true,
       "source_preimage_sha256": "8ed51e393f4f8a3be631e48255e9aeca59dcf120a803f1601a034e5ab9e02389",
-      "additional_delta": "R0039 original14 owner composition; verified R0033 read view; old native18 domain not reinterpreted; retained exact current source-map receiving from79316011; historical domains preserved; exact nonblocking delivery-capture fix from899d32f8, historical API excluded; exact recovered original14 historical receiver and paired core producer, with retained native companion override and separate unchanged native capability limit; DG07 nonblocking source acquisition and exact original14 recovery links, with prior profiles and native18 consecutive law retained; no native admission; DG07 current ordinary-owner Python selection retained with exact source closure; prior source profiles and native18 law unchanged; no native admission; exact CAS phase owner/source closure; prior profiles retained; no native admission; exact current preparation-template dependency closure; prior profiles retained; no native admission DG08 source-only correction and exact dependency binding; no native admission or evidence-window expansion. DG08 acquisition-v1/startup compatibility and exact dependency binding; selected-evidence limits retained; no native acceptance. Exact terminal-inventory startup classification and dependency bindings; no historical native admission. Exact DG18 original14 retained-predecessor owner/profile integration; historical profiles and native18 law retained; no native admission. Exact repaired issuer custody, post-CAS uncertainty and current source receiving closure; historical profiles and native admission boundaries unchanged. Explicit R4 fresh native-canary owner and composed source receiving; original acceptance not inherited. Additive R4 initialized-controller current-source receiving; prior native evidence retains its own subject. Additive R5 Windows initializer current-source receiving; prior native evidence retains its own subject. Additive R5 Windows capture current-source receiving; prior native evidence retains its own subject. Additive R5 Windows internal load-binding source receiving; historical domains retained; no native admission. Exact H0 mechanical prior/retry preparation; no native result, telemetry or RETURN/JOIN admission. Additive DG17 OWNER_TIMEOUT classification dependency closure; exit1 blocking without disposition or record invalidity. Historical profiles and source caps retained; no latency, descendant cleanup or native admission. Additive DG17 composed-yield scheduling and Windows owner-tree bound dependency closure; unchanged ten-second bound, checks and refusal precedence; historical profiles and source caps retained; no native admission. Additive DG17 Windows job-completion dependency closure: an owner is complete only when its whole job is empty inside the unchanged ten-second bound; historical profiles and source caps retained; no native admission. Additive unowned-Windows containment refusal and exact pin closure; retained route map consolidated without dropping rows; no native admission. Additive DG17 owner temporary-directory removal and exact pin closure; historical profiles and source caps retained; no native admission. Additive exact current native owner pair; retained predecessor, source custody and native18 guards unchanged; no native admission. Add the exact DG18 A5 owner pair for prospective composition. Historical domains retain their existing pins.",
+      "additional_delta": "R0039 original14 owner composition; verified R0033 read view; old native18 domain not reinterpreted; retained exact current source-map receiving from79316011; historical domains preserved; exact nonblocking delivery-capture fix from899d32f8, historical API excluded; exact recovered original14 historical receiver and paired core producer, with retained native companion override and separate unchanged native capability limit; DG07 nonblocking source acquisition and exact original14 recovery links, with prior profiles and native18 consecutive law retained; no native admission; DG07 current ordinary-owner Python selection retained with exact source closure; prior source profiles and native18 law unchanged; no native admission; exact CAS phase owner/source closure; prior profiles retained; no native admission; exact current preparation-template dependency closure; prior profiles retained; no native admission DG08 source-only correction and exact dependency binding; no native admission or evidence-window expansion. DG08 acquisition-v1/startup compatibility and exact dependency binding; selected-evidence limits retained; no native acceptance. Exact terminal-inventory startup classification and dependency bindings; no historical native admission. Exact DG18 original14 retained-predecessor owner/profile integration; historical profiles and native18 law retained; no native admission. Exact repaired issuer custody, post-CAS uncertainty and current source receiving closure; historical profiles and native admission boundaries unchanged. Explicit R4 fresh native-canary owner and composed source receiving; original acceptance not inherited. Additive R4 initialized-controller current-source receiving; prior native evidence retains its own subject. Additive R5 Windows initializer current-source receiving; prior native evidence retains its own subject. Additive R5 Windows capture current-source receiving; prior native evidence retains its own subject. Additive R5 Windows internal load-binding source receiving; historical domains retained; no native admission. Exact H0 mechanical prior/retry preparation; no native result, telemetry or RETURN/JOIN admission. Additive DG17 OWNER_TIMEOUT classification dependency closure; exit1 blocking without disposition or record invalidity. Historical profiles and source caps retained; no latency, descendant cleanup or native admission. Additive DG17 composed-yield scheduling and Windows owner-tree bound dependency closure; unchanged ten-second bound, checks and refusal precedence; historical profiles and source caps retained; no native admission. Additive DG17 Windows job-completion dependency closure: an owner is complete only when its whole job is empty inside the unchanged ten-second bound; historical profiles and source caps retained; no native admission. Additive unowned-Windows containment refusal and exact pin closure; retained route map consolidated without dropping rows; no native admission. Additive DG17 owner temporary-directory removal and exact pin closure; historical profiles and source caps retained; no native admission. Additive exact current native owner pair; retained predecessor, source custody and native18 guards unchanged; no native admission. Add the exact DG18 A5 owner pair for prospective composition. Historical domains retain their existing pins. R0034 ordinary standalone selection and retained caller expectations, captured resolver compatibility, metadata/currentness/reentry integration; SOURCE ONLY, no native profile or operational admission.",
       "preparation_binding_preimage_sha256": "9d5190969b8667395f170cc18ceecd9576644bbdf5f87e14abd62b926680fc8f",
       "dg08_source_receiving_preimage_sha256": "82ac79404b0a4f3feb9ec2263ae2b86bfe274f13353ac6348ac30e91bf00310e",
       "dg08_acquisition_preimage_sha256": "f43f27cf176a16ea4b1f24b3639313ade487f9a1cab77ad4cd1b8543987feb9e",
@@ -72,6 +72,10 @@
       "native_owner_profile_preimage": {
         "bytes": 390283,
         "sha256": "8dcd571ec659467f14c29ba660e629e7ec1897d0f09d57388f58de990bb9576e"
+      },
+      "r0034_ordinary_caller_preimage": {
+        "bytes": 408187,
+        "sha256": "fb8ccdc8b3304d20ea0c6646b18646866bca056ae3d6e1abaa1017a894357182"
       }
     },
     {
@@ -85,8 +89,8 @@
     },
     {
       "path": "source-peers/route-graph/skills/implementaudit/scripts/compile-work-graph.py",
-      "bytes": 261675,
-      "sha256": "b9910013cf4975802d057f496ac5411b0d29e9cedf4b0acfd8178e88e2eab19d",
+      "bytes": 261835,
+      "sha256": "8a388362b0da16a714a818d3dc4a4ce08fcfa8e3bfa1aec80221e1e9048a693a",
       "semantic_owner": "R0035",
       "state": "SOURCE_PROPOSAL_NOT_NATIVE_ADMISSION",
       "materialized_path": "skills/implementaudit/scripts/compile-work-graph.py",
@@ -162,6 +166,10 @@
       "native_owner_profile_preimage": {
         "bytes": 261683,
         "sha256": "90c7c8a07fceac80e7bce6d700e2764a5b0ccfead94dcb36908b6d675b06b59e"
+      },
+      "r0034_ordinary_compiler_preimage": {
+        "bytes": 261675,
+        "sha256": "b9910013cf4975802d057f496ac5411b0d29e9cedf4b0acfd8178e88e2eab19d"
       }
     }
   ],

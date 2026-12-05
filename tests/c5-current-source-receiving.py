@@ -20,6 +20,7 @@ if '--baseline-v10-loader' in sys.argv:
  i=sys.argv.index('--baseline-v10-loader');BASELINE_V10=Path(sys.argv[i+1]);del sys.argv[i:i+2]
 LOADER='scripts/load-work-graph-c5-executor.py'
 COMPILER='skills/implementaudit/scripts/compile-work-graph.py'
+PRE_R0034='test-support/r0034-ordinary-caller-history/pre-r0034-source/'
 OLD='0aa4572a03c7270c538b954d435569b882be59674c9d8275b002402cf9f8d78d'
 CURRENT='e65f13db74a29b4e8773997465361676d75a99de1c9fe0dca889e86353caece2'
 V20_COMPILER='b9c3fde1eab9b06266920064faa317bcc6897f9bcc4a2e143ff6f4175c745610'
@@ -120,6 +121,7 @@ class SourceReceiving(unittest.TestCase):
   names.update(pins)
   names.update(L._selection(L.R5_HOSTED_PROFILE,L.R5_HOST02_RUNTIME_SOURCE_REVISION)[0])
   names.update(L._selection(L.R5_HOSTED_PROFILE,L.R5_IMAGE23_RUNTIME_SOURCE_REVISION)[0])
+  names.update(L._selection(L.R5_HOSTED_PROFILE,L.R5_SSS_PACKAGE_SOURCE_REVISION)[0])
   selected=json.loads((ROOT/base).read_bytes());names.update(selected['programs']);names.update(selected['payload_sources'])
   names.add(V12_ROOT+BUILDER)
   names.add(V12_ROOT+LOADER)
@@ -197,6 +199,106 @@ class SourceReceiving(unittest.TestCase):
    L._selection(L.CURRENT_PROFILE,L.R5_ROUTE_REF_SOURCE_REVISION)
   self.check_composed_source(L,pins,base,budget6=True,route_ref=True)
 
+ def test_sss_package_source_preserves_frozen_v31_and_refuses_mixed_builder(self):
+  L=load(ROOT/LOADER,'sss_package_source_declarations')
+  pins,base,provider,execution,origins=L._selection(L.R5_HOSTED_PROFILE,L.R5_SSS_PACKAGE_SOURCE_REVISION)
+  prior,old_base,old_provider,old_execution,old_origins=L._selection(L.R5_HOSTED_PROFILE,L.R5_ROUTE_REF_SOURCE_REVISION)
+  self.assertEqual(provider,old_provider)
+  self.assertEqual({n:v for n,v in pins.items() if n not in (base,execution)},
+                   {n:v for n,v in prior.items() if n not in (old_base,old_execution)})
+  self.assertEqual(dict(origins),dict(old_origins,base_actual_member=base))
+  with self.assertRaisesRegex(ValueError,'fixed R5 hosted source profile'):
+   L._selection(L.CURRENT_PROFILE,L.R5_SSS_PACKAGE_SOURCE_REVISION)
+  frozen_path=self.parent/'v31-loader.py';frozen_path.write_bytes(V31_LOADER_BYTES)
+  frozen=load(frozen_path,'immutable_v31_declarations')
+  for name in (n for n in vars(frozen) if n.isupper() and n!='ROOT'):
+   self.assertEqual(literal(getattr(L,name)),literal(getattr(frozen,name)),name)
+  self.assertEqual(literal(L._selection(L.R5_HOSTED_PROFILE,L.R5_ROUTE_REF_SOURCE_REVISION)),
+                   literal(frozen._selection(frozen.R5_HOSTED_PROFILE,frozen.R5_ROUTE_REF_SOURCE_REVISION)))
+  root=self.parent/'sss-current';setup='scripts/qualify-work-graph-c5-setup.py'
+  selection=json.loads((ROOT/base).read_bytes())
+  members={LOADER,setup,L.R5_HOSTED_ACL_NAMESPACE_EXECUTOR_MEMBER,*pins,*prior,*selection['programs'],*selection['payload_sources']}
+  for name in sorted(members):
+   target=root/name;target.parent.mkdir(parents=True,exist_ok=True)
+   shutil.copyfile(ROOT/name,target);target.chmod((ROOT/name).stat().st_mode&0o777)
+  (root/LOADER).write_bytes((ROOT/(PRE_R0034+LOADER)).read_bytes())
+  (root/COMPILER).write_bytes((ROOT/(PRE_R0034+COMPILER)).read_bytes())
+  L=load(root/LOADER,'sss_package_source_loader')
+  read=load(root/setup,'sss_package_source_receiver').hosted_current_owner
+  calls=[];validate=L.validate_git_directory_selection_v1
+  def observe(selection):
+   calls.append(selection);return validate(selection)
+  L.validate_git_directory_selection_v1=observe
+  current=L._Engine(L.R5_HOSTED_PROFILE,source_revision=L.R5_SSS_PACKAGE_SOURCE_REVISION).load()
+  self.assertEqual(len(calls),1)
+  self.assertEqual(current.SOURCES[L.EXECUTOR][0],(ROOT/L.R5_HOSTED_ACL_NAMESPACE_EXECUTOR_MEMBER).read_bytes())
+  self.assertEqual(current.B.SPEC['programs'][BUILDER],sha((ROOT/BUILDER).read_bytes()))
+  self.assertEqual(read(root).B.SPEC,current.B.SPEC)
+  current.B._producer_contract(self.actual_state(current,root));current.CHECK()
+  original_builder=(root/BUILDER).read_bytes()
+  (root/BUILDER).write_bytes(V31_BUILDER_BYTES)
+  with self.assertRaisesRegex(ValueError,'original producer source differs: scripts/package-contract.py'):
+   current.B._producer_contract(self.actual_state(current,root))
+  (root/BUILDER).write_bytes(original_builder)
+  current.B._producer_contract(self.actual_state(current,root));current.CHECK()
+  original_loader=(root/LOADER).read_bytes()
+  (root/LOADER).write_bytes(V31_LOADER_BYTES)
+  (root/BUILDER).write_bytes(V31_BUILDER_BYTES)
+  retained=read(root);retained.B._producer_contract(self.actual_state(retained,root));retained.CHECK()
+  (root/BUILDER).write_bytes(original_builder)
+  with self.assertRaisesRegex(ValueError,'original producer source differs: scripts/package-contract.py'):
+   retained.B._producer_contract(self.actual_state(retained,root))
+  (root/LOADER).write_bytes(original_loader)
+  read(root).CHECK()
+
+ def test_r0034_source_preserves_sss_and_refuses_compiler_substitution(self):
+  L=load(ROOT/LOADER,'r0034_source_declarations')
+  pins,base,provider,execution,origins=L._selection(L.R5_HOSTED_PROFILE,L.R5_R0034_ORDINARY_SOURCE_REVISION)
+  prior=L._selection(L.R5_HOSTED_PROFILE,L.R5_SSS_PACKAGE_SOURCE_REVISION)
+  self.assertEqual({n for n in pins if pins[n]!=prior[0][n]}, {L.COMPILER})
+  self.assertEqual((base,provider,execution,origins),prior[1:])
+  with self.assertRaisesRegex(ValueError,'fixed R5 hosted source profile'):
+   L._selection(L.CURRENT_PROFILE,L.R5_R0034_ORDINARY_SOURCE_REVISION)
+  frozen=load(ROOT/(PRE_R0034+LOADER),'immutable_v36_source')
+  for name in (n for n in vars(frozen) if n.isupper() and n!='ROOT'):
+   self.assertEqual(literal(getattr(L,name)),literal(getattr(frozen,name)),name)
+  for name in ('R5_F_CURRENT_SOURCE_REVISION','R5_BUDGET6_SOURCE_REVISION',
+               'R5_ROUTE_REF_SOURCE_REVISION','R5_SSS_PACKAGE_SOURCE_REVISION'):
+   self.assertEqual(literal(L._selection(L.R5_HOSTED_PROFILE,getattr(L,name))),
+                    literal(frozen._selection(frozen.R5_HOSTED_PROFILE,getattr(frozen,name))))
+  root=self.parent/'r0034-current';setup='scripts/qualify-work-graph-c5-setup.py'
+  selection=json.loads((ROOT/base).read_bytes())
+  members={LOADER,setup,L.R5_HOSTED_ACL_NAMESPACE_EXECUTOR_MEMBER,
+           PRE_R0034+COMPILER,*pins,*selection['programs'],*selection['payload_sources']}
+  for name in sorted(members):
+   target=root/name;target.parent.mkdir(parents=True,exist_ok=True)
+   shutil.copyfile(ROOT/name,target);target.chmod((ROOT/name).stat().st_mode&0o777)
+  L=load(root/LOADER,'r0034_source_loader')
+  calls=[];validate=L.validate_git_directory_selection_v1
+  def observe(selection):
+   calls.append(selection);return validate(selection)
+  L.validate_git_directory_selection_v1=observe
+  current=L._Engine(L.R5_HOSTED_PROFILE,source_revision=L.R5_R0034_ORDINARY_SOURCE_REVISION).load()
+  self.assertEqual(len(calls),1)
+  self.assertEqual(sha(current.Q.LOADED_COMPILER),pins[COMPILER])
+  self.assertEqual(current.SOURCES[L.EXECUTOR][0],(ROOT/L.R5_HOSTED_ACL_NAMESPACE_EXECUTOR_MEMBER).read_bytes())
+  read=load(root/setup,'r0034_source_receiver').hosted_current_owner
+  self.assertEqual(sha(read(root).Q.LOADED_COMPILER),pins[COMPILER])
+  current.B._producer_contract(self.actual_state(current,root));current.CHECK()
+  retained=L._Engine(L.R5_HOSTED_PROFILE,source_revision=L.R5_SSS_PACKAGE_SOURCE_REVISION).load()
+  self.assertEqual(sha(retained.Q.LOADED_COMPILER),prior[0][COMPILER])
+  retained.CHECK()
+  original=(root/COMPILER).read_bytes();old=(root/(PRE_R0034+COMPILER)).read_bytes()
+  (root/COMPILER).write_bytes(old)
+  with self.assertRaisesRegex(ValueError,'Unsupported fixed C5 execution member: '+COMPILER):
+   read(root)
+  (root/COMPILER).write_bytes(original)
+  (root/(PRE_R0034+COMPILER)).write_bytes(original)
+  with self.assertRaisesRegex(ValueError,'Unsupported fixed C5 execution member: '+COMPILER):
+   L._Engine(L.R5_HOSTED_PROFILE,source_revision=L.R5_SSS_PACKAGE_SOURCE_REVISION).load()
+  (root/(PRE_R0034+COMPILER)).write_bytes(old)
+  read(root).CHECK()
+
  def check_composed_source(self,L,pins,base,*,budget6,route_ref=False):
   root=self.parent/'composed'
   setup='scripts/qualify-work-graph-c5-setup.py'
@@ -205,9 +307,12 @@ class SourceReceiving(unittest.TestCase):
   for name in sorted(members):
    target=root/name;target.parent.mkdir(parents=True,exist_ok=True)
    shutil.copyfile(ROOT/name,target);target.chmod((ROOT/name).stat().st_mode&0o777)
+  (root/COMPILER).write_bytes((ROOT/(PRE_R0034+COMPILER)).read_bytes())
   if budget6 and not route_ref:
    self.assertEqual(sha(V30_LOADER_BYTES),'d557ff47b0bc52027237d813ce97e3f0dc9455280f86cc51bb69206f6bd5dbcb')
    (root/LOADER).write_bytes(V30_LOADER_BYTES)
+  if route_ref:
+   (root/LOADER).write_bytes(V31_LOADER_BYTES)
   if not budget6:
    # Use the immutable V29 loader, never the successor reader masquerading as V29.
    raw=V29_LOADER_BYTES
@@ -217,7 +322,7 @@ class SourceReceiving(unittest.TestCase):
   actual=read(root)
   self.assertEqual({name:sha(actual.SOURCES[name][0]) for name in pins},dict(pins))
   self.assertEqual(actual.Q.LOADED_COMPILER,(root/L.COMPILER).read_bytes())
-  new=(ROOT/BUILDER).read_bytes() if route_ref else V30_BUILDER_BYTES
+  new=V31_BUILDER_BYTES if route_ref else V30_BUILDER_BYTES
   old=V30_BUILDER_BYTES if route_ref else (self.source/BUILDER).read_bytes()
   self.assertNotEqual(sha(old),sha(new))
   (root/BUILDER).write_bytes(old if budget6 else new)
@@ -652,6 +757,11 @@ if __name__=='__main__':
  v30='344dc83d3ac62f5501bf151e8ab5d5d5d8c1b04a:'
  V30_LOADER_BYTES=_history_reader['_git'](CHECKOUT,'show',v30+LOADER)
  V30_BUILDER_BYTES=_history_reader['_git'](CHECKOUT,'show',v30+BUILDER)
+ v31='c7fe463c940e97fe543b6f46850faf75ce7afb81:'
+ V31_LOADER_BYTES=_history_reader['_git'](CHECKOUT,'show',v31+LOADER)
+ V31_BUILDER_BYTES=_history_reader['_git'](CHECKOUT,'show',v31+BUILDER)
+ assert (len(V31_LOADER_BYTES),sha(V31_LOADER_BYTES))==(94468,'eb10c93b0921db32dd2bd5d9156bed566dbbde0fb470fb698042fa11013da595')
+ assert (len(V31_BUILDER_BYTES),sha(V31_BUILDER_BYTES))==(53693,'274f990d8c9688cc5ebcd471a069bf4138a78c07e233659f578e07a7f284f4d3')
  PRE_F_MEMBERS=fixture.pre_f_members(CHECKOUT)
  prime_omitted_history(ROOT)
  if CHECKOUT != ROOT:

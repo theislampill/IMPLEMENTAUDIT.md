@@ -455,7 +455,7 @@ exec(compile(raw, str(path), "exec", dont_inherit=True, optimize=sys.flags.optim
 ' "$(dirname "$0")/claim-run-rotation.py" "$@"
 }
 
-controller='' supersede='' deferred='' boundary='' event=''
+controller='' supersede='' deferred='' boundary='' event='' controller_allocation=0
 case "${1:-}" in
   --inspect-controller-initialization|--activate-controller)
     initialization_command="$1"; controller="${2:-}"; shift 2
@@ -511,9 +511,18 @@ case "${1:-}" in
     controller="${2:-}"; shift 2; deferred=invalidate
     while [ "$#" -gt 0 ]; do case "$1" in --boundary) boundary="${2:-}"; shift 2;; --event) event="${2:-}"; shift 2;; *) printf 'claim-run.sh: unknown invalidation argument: %s\n' "$1" >&2; exit 1;; esac; done ;;
   --controller)
+    controller_allocation=1
     controller="${2:-}"; shift 2
     if [ "${1:-}" = --supersede-claim ]; then supersede="${2:-}"; shift 2; fi ;;
 esac
+
+# A predictably unsupported interpreter must not allocate new pending custody.
+# This is only an early refusal; the later selection and paired-source checks
+# still run at their actual consumer, and uncertain later effects stay retained.
+if [ "$controller_allocation" = 1 ] && ! select_claim_python >/dev/null; then
+  printf 'claim-run.sh: a supported physical Python 3 interpreter is required before new controller custody; set IMPLEMENTAUDIT_PYTHON to its absolute path\n' >&2
+  exit 1
+fi
 
 # Resolve migrated ownership before any legacy preflight can consult inherited
 # Git directory/worktree environment. Only exact physical absence falls through.

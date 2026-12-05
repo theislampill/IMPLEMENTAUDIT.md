@@ -19,6 +19,32 @@ else printf 'claim-run.test: Python is required\n' >&2; exit 1; fi
 
 "${py_cmd[@]}" -B "$repo_root/fixtures/controller-initialization/path_spelling_test.py"
 
+unsupported_work="$tmp/unsupported interpreter"
+mkdir -p "$unsupported_work"
+git -C "$unsupported_work" init -q
+if (cd "$unsupported_work" && IMPLEMENTAUDIT_PYTHON="$tmp/absent-python" \
+    bash "$helper" --controller unsupported-python 'Refuse before allocation') \
+    >"$tmp/unsupported.out" 2>"$tmp/unsupported.err"; then
+  printf 'claim-run.test: unsupported controller interpreter was admitted\n' >&2
+  exit 1
+fi
+[ ! -e "$unsupported_work/.IMPLEMENTAUDIT" ] && [ ! -s "$tmp/unsupported.out" ] \
+  && [ -z "$(git -C "$unsupported_work" for-each-ref --format='%(refname)')" ] || {
+  printf 'claim-run.test: unsupported interpreter allocated controller custody\n' >&2
+  exit 1
+}
+grep -q 'before new controller custody' "$tmp/unsupported.err" || {
+  printf 'claim-run.test: unsupported interpreter lacks pre-allocation diagnosis\n' >&2
+  exit 1
+}
+cheap_without_python="$(cd "$unsupported_work" && IMPLEMENTAUDIT_PYTHON="$tmp/absent-python" \
+  bash "$helper" --micro 'Cheap ordinary task' 2>/dev/null)"
+[ -f "$unsupported_work/$cheap_without_python/.claimed" ] \
+  && [ ! -e "$unsupported_work/$cheap_without_python/.controller" ] || {
+  printf 'claim-run.test: cheap ordinary allocation acquired an interpreter dependency\n' >&2
+  exit 1
+}
+
 work="$tmp/work with spaces"
 mkdir -p "$work"
 cd "$work"

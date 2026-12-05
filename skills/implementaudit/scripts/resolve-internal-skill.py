@@ -283,9 +283,8 @@ def ambiguous_host_peer(governor: Path) -> Path | None:
     return peer if peer.is_file() or peer.is_symlink() else None
 
 
-def resolve(governor: Path, child: str, expected_inventory_sha256: str | None = None) -> Path:
-    if child not in CHILDREN:
-        fail(f"unknown child: {child}")
+def verify_package_layout(governor: Path, expected_inventory_sha256: str | None = None) -> dict[str, Path]:
+    """Verify the complete selected population and precedence without choosing a child."""
     requested = governor.absolute()
     if expected_inventory_sha256 is not None:
         physical_directories(requested)
@@ -336,6 +335,13 @@ def resolve(governor: Path, child: str, expected_inventory_sha256: str | None = 
     selected = standalone if standalone else canonical_children(governor)
     if not selected:
         fail("executing package layout is missing or incomplete")
+    return selected
+
+
+def resolve(governor: Path, child: str, expected_inventory_sha256: str | None = None) -> Path:
+    if child not in CHILDREN:
+        fail(f"unknown child: {child}")
+    selected = verify_package_layout(governor, expected_inventory_sha256)
     path = selected[child].resolve(strict=True)
     if path != selected[child]:
         fail("selected child escaped the exact package-local path")

@@ -591,7 +591,7 @@ def projection_fits(readme_text, contributing_text, site_data, diagram_texts):
         "audit-governed agentic-engineering",
         "independently checkable evidence",
         "intent → implementation → evidence-backed terminal state",
-        "## Why IMPLEMENTAUDIT is stronger than a bare `/goal`",
+        "## How IMPLEMENTAUDIT governs repository work inside `/goal`",
         "## Invocation modes",
         "## Evidence boundaries",
         "## Install notes",

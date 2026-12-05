@@ -151,7 +151,7 @@ if [ -n "$checksum_url" ]; then
   curl --fail --location --show-error --silent "$checksum_url" --output "$checksum"
 fi
 
-bash scripts/check-package-contract.sh --verify-artifact \
+bash scripts/check-package-contract.sh --require-clean-source --verify-artifact \
   standalone_compatibility "$asset"
 
 "${py_cmd[@]}" - "$asset" "$checksum" "$claude_skills_dir" "$allow_downgrade" <<'PY'
