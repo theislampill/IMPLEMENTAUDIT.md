@@ -1,0 +1,1759 @@
+{
+  "schema": "SSS-current-synthesis-incorporation-part/1",
+  "baseline": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+  "native_owner_registry": "synthesis-index.json#/native_owner_registry",
+  "scope": "Historical scientific/target bodies and current incorporation remain separate. No new runtime, scientific, behavioral or acceptance qualification is inferred.",
+  "individual_directional_refinements": [
+    {
+      "id": "HISTORICAL-REFINEMENT-01",
+      "original": {
+        "source": "ESA:ESA-010",
+        "relation_type": "SUPPLIES_INPUT_FOR",
+        "target": "ESME:ESME-C025",
+        "semantic_basis": "Typed architectural relations identify dependency kinds that change-impact propagation must distinguish; the existence and relevance of each edge still need evidence.",
+        "cluster_ids": [
+          "SSS-K004"
+        ]
+      },
+      "original_locator": {
+        "source_archive": "SSS-r16",
+        "source_archive_sha256": "c65b0c70d6937f062b6e54e2fd57a97eb62ff1fde680ee590e08d7027e1c62e9",
+        "archive_member": "cohort_b_work/intake/source_expanded/SSS-S/EVOLVED_SSS_SEMANTIC_ADJUDICATION_RULES.json",
+        "bytes": 80128,
+        "sha256": "2d6a85d6ce3ebe3659282fa5868d8e51d24976149d16ac490236634096ffb9ef",
+        "json_pointer": "/individual_directional_refinements/0"
+      },
+      "current_disposition": "RETAIN_TYPED_GUARDED_RELATION_NO_UNIVERSAL_COMPOSITION",
+      "native_owner_refs": [
+        "MAP",
+        "MAP_LIMIT",
+        "VERIFIER"
+      ],
+      "current_next_lawful_action": "Apply only when both actual endpoint scopes and this relation guard matter. Preserve each endpoint evidence ceiling, authority and nontrigger; do not turn a supplied input, authority constraint, asymmetry or analogy into equivalence or a new owner."
+    },
+    {
+      "id": "HISTORICAL-REFINEMENT-02",
+      "original": {
+        "source": "ESPLE:ESPLE-014",
+        "relation_type": "SUPPLIES_INPUT_FOR",
+        "target": "ESME:ESME-C025",
+        "semantic_basis": "Feature-to-realisation mappings expose generator, build and shared implementation paths missing from a code-only change boundary.",
+        "cluster_ids": [
+          "SSS-K004"
+        ]
+      },
+      "original_locator": {
+        "source_archive": "SSS-r16",
+        "source_archive_sha256": "c65b0c70d6937f062b6e54e2fd57a97eb62ff1fde680ee590e08d7027e1c62e9",
+        "archive_member": "cohort_b_work/intake/source_expanded/SSS-S/EVOLVED_SSS_SEMANTIC_ADJUDICATION_RULES.json",
+        "bytes": 80128,
+        "sha256": "2d6a85d6ce3ebe3659282fa5868d8e51d24976149d16ac490236634096ffb9ef",
+        "json_pointer": "/individual_directional_refinements/1"
+      },
+      "current_disposition": "RETAIN_TYPED_GUARDED_RELATION_NO_UNIVERSAL_COMPOSITION",
+      "native_owner_refs": [
+        "MAP",
+        "MAP_LIMIT",
+        "VERIFIER"
+      ],
+      "current_next_lawful_action": "Apply only when both actual endpoint scopes and this relation guard matter. Preserve each endpoint evidence ceiling, authority and nontrigger; do not turn a supplied input, authority constraint, asymmetry or analogy into equivalence or a new owner."
+    },
+    {
+      "id": "HISTORICAL-REFINEMENT-03",
+      "original": {
+        "source": "ESME:ESME-C025",
+        "relation_type": "SUPPLIES_INPUT_FOR",
+        "target": "ESPLE:ESPLE-032",
+        "semantic_basis": "Typed actual-change propagation supplies candidate affected products; family support scope decides which need action.",
+        "cluster_ids": [
+          "SSS-K004"
+        ]
+      },
+      "original_locator": {
+        "source_archive": "SSS-r16",
+        "source_archive_sha256": "c65b0c70d6937f062b6e54e2fd57a97eb62ff1fde680ee590e08d7027e1c62e9",
+        "archive_member": "cohort_b_work/intake/source_expanded/SSS-S/EVOLVED_SSS_SEMANTIC_ADJUDICATION_RULES.json",
+        "bytes": 80128,
+        "sha256": "2d6a85d6ce3ebe3659282fa5868d8e51d24976149d16ac490236634096ffb9ef",
+        "json_pointer": "/individual_directional_refinements/2"
+      },
+      "current_disposition": "RETAIN_TYPED_GUARDED_RELATION_NO_UNIVERSAL_COMPOSITION",
+      "native_owner_refs": [
+        "MAP",
+        "MAP_LIMIT",
+        "VERIFIER"
+      ],
+      "current_next_lawful_action": "Apply only when both actual endpoint scopes and this relation guard matter. Preserve each endpoint evidence ceiling, authority and nontrigger; do not turn a supplied input, authority constraint, asymmetry or analogy into equivalence or a new owner."
+    },
+    {
+      "id": "HISTORICAL-REFINEMENT-04",
+      "original": {
+        "source": "ESPLE:ESPLE-021",
+        "relation_type": "SUPPLIES_SCOPE_FOR",
+        "target": "ESA:ESA-038",
+        "semantic_basis": "Configuration/asset/tool identity supplies the realised-product scope of an architectural conformance observation.",
+        "cluster_ids": [
+          "SSS-K002"
+        ]
+      },
+      "original_locator": {
+        "source_archive": "SSS-r16",
+        "source_archive_sha256": "c65b0c70d6937f062b6e54e2fd57a97eb62ff1fde680ee590e08d7027e1c62e9",
+        "archive_member": "cohort_b_work/intake/source_expanded/SSS-S/EVOLVED_SSS_SEMANTIC_ADJUDICATION_RULES.json",
+        "bytes": 80128,
+        "sha256": "2d6a85d6ce3ebe3659282fa5868d8e51d24976149d16ac490236634096ffb9ef",
+        "json_pointer": "/individual_directional_refinements/3"
+      },
+      "current_disposition": "RETAIN_TYPED_GUARDED_RELATION_NO_UNIVERSAL_COMPOSITION",
+      "native_owner_refs": [
+        "CURRENT",
+        "FUNCTION",
+        "HANDOFF"
+      ],
+      "current_next_lawful_action": "Apply only when both actual endpoint scopes and this relation guard matter. Preserve each endpoint evidence ceiling, authority and nontrigger; do not turn a supplied input, authority constraint, asymmetry or analogy into equivalence or a new owner."
+    },
+    {
+      "id": "HISTORICAL-REFINEMENT-05",
+      "original": {
+        "source": "ESA:ESA-021",
+        "relation_type": "PROVIDES_PRECONDITION_FOR",
+        "target": "ESPLE:ESPLE-023",
+        "semantic_basis": "A model-level architectural claim cannot transfer to a product before the consequential correspondence has been checked.",
+        "cluster_ids": [
+          "SSS-K007"
+        ]
+      },
+      "original_locator": {
+        "source_archive": "SSS-r16",
+        "source_archive_sha256": "c65b0c70d6937f062b6e54e2fd57a97eb62ff1fde680ee590e08d7027e1c62e9",
+        "archive_member": "cohort_b_work/intake/source_expanded/SSS-S/EVOLVED_SSS_SEMANTIC_ADJUDICATION_RULES.json",
+        "bytes": 80128,
+        "sha256": "2d6a85d6ce3ebe3659282fa5868d8e51d24976149d16ac490236634096ffb9ef",
+        "json_pointer": "/individual_directional_refinements/4"
+      },
+      "current_disposition": "RETAIN_TYPED_GUARDED_RELATION_NO_UNIVERSAL_COMPOSITION",
+      "native_owner_refs": [
+        "EFFECT",
+        "EVIDENCE",
+        "FUNCTION",
+        "LANDED"
+      ],
+      "current_next_lawful_action": "Apply only when both actual endpoint scopes and this relation guard matter. Preserve each endpoint evidence ceiling, authority and nontrigger; do not turn a supplied input, authority constraint, asymmetry or analogy into equivalence or a new owner."
+    },
+    {
+      "id": "HISTORICAL-REFINEMENT-06",
+      "original": {
+        "source": "ESPLE:ESPLE-023",
+        "relation_type": "CONSTRAINS",
+        "target": "ESA:ESA-022",
+        "semantic_basis": "Family use may not extend a formal architectural result beyond its quantified configurations, assumptions and realisation mapping.",
+        "cluster_ids": [
+          "SSS-K017"
+        ]
+      },
+      "original_locator": {
+        "source_archive": "SSS-r16",
+        "source_archive_sha256": "c65b0c70d6937f062b6e54e2fd57a97eb62ff1fde680ee590e08d7027e1c62e9",
+        "archive_member": "cohort_b_work/intake/source_expanded/SSS-S/EVOLVED_SSS_SEMANTIC_ADJUDICATION_RULES.json",
+        "bytes": 80128,
+        "sha256": "2d6a85d6ce3ebe3659282fa5868d8e51d24976149d16ac490236634096ffb9ef",
+        "json_pointer": "/individual_directional_refinements/5"
+      },
+      "current_disposition": "RETAIN_TYPED_GUARDED_RELATION_NO_UNIVERSAL_COMPOSITION",
+      "native_owner_refs": [
+        "EVIDENCE",
+        "FUNCTION"
+      ],
+      "current_next_lawful_action": "Apply only when both actual endpoint scopes and this relation guard matter. Preserve each endpoint evidence ceiling, authority and nontrigger; do not turn a supplied input, authority constraint, asymmetry or analogy into equivalence or a new owner."
+    },
+    {
+      "id": "HISTORICAL-REFINEMENT-07",
+      "original": {
+        "source": "ESME:ESME-C103",
+        "relation_type": "CONSTRAINS",
+        "target": "ESA:ESA-033",
+        "semantic_basis": "Decision reopening must narrow the dependent operative claim when its evidence assumptions fail; merely marking the decision old is insufficient.",
+        "cluster_ids": [
+          "SSS-K015"
+        ]
+      },
+      "original_locator": {
+        "source_archive": "SSS-r16",
+        "source_archive_sha256": "c65b0c70d6937f062b6e54e2fd57a97eb62ff1fde680ee590e08d7027e1c62e9",
+        "archive_member": "cohort_b_work/intake/source_expanded/SSS-S/EVOLVED_SSS_SEMANTIC_ADJUDICATION_RULES.json",
+        "bytes": 80128,
+        "sha256": "2d6a85d6ce3ebe3659282fa5868d8e51d24976149d16ac490236634096ffb9ef",
+        "json_pointer": "/individual_directional_refinements/6"
+      },
+      "current_disposition": "RETAIN_TYPED_GUARDED_RELATION_NO_UNIVERSAL_COMPOSITION",
+      "native_owner_refs": [
+        "FUNCTION",
+        "HANDOFF",
+        "MAP_LIMIT"
+      ],
+      "current_next_lawful_action": "Apply only when both actual endpoint scopes and this relation guard matter. Preserve each endpoint evidence ceiling, authority and nontrigger; do not turn a supplied input, authority constraint, asymmetry or analogy into equivalence or a new owner."
+    },
+    {
+      "id": "HISTORICAL-REFINEMENT-08",
+      "original": {
+        "source": "ESME:ESME-C103",
+        "relation_type": "CONSTRAINS",
+        "target": "ESPLE:ESPLE-035",
+        "semantic_basis": "Repaired configuration validity does not retain behavioural-oracle evidence whose relevant assumptions changed.",
+        "cluster_ids": [
+          "SSS-K015"
+        ]
+      },
+      "original_locator": {
+        "source_archive": "SSS-r16",
+        "source_archive_sha256": "c65b0c70d6937f062b6e54e2fd57a97eb62ff1fde680ee590e08d7027e1c62e9",
+        "archive_member": "cohort_b_work/intake/source_expanded/SSS-S/EVOLVED_SSS_SEMANTIC_ADJUDICATION_RULES.json",
+        "bytes": 80128,
+        "sha256": "2d6a85d6ce3ebe3659282fa5868d8e51d24976149d16ac490236634096ffb9ef",
+        "json_pointer": "/individual_directional_refinements/7"
+      },
+      "current_disposition": "RETAIN_TYPED_GUARDED_RELATION_NO_UNIVERSAL_COMPOSITION",
+      "native_owner_refs": [
+        "FUNCTION",
+        "HANDOFF",
+        "MAP_LIMIT"
+      ],
+      "current_next_lawful_action": "Apply only when both actual endpoint scopes and this relation guard matter. Preserve each endpoint evidence ceiling, authority and nontrigger; do not turn a supplied input, authority constraint, asymmetry or analogy into equivalence or a new owner."
+    },
+    {
+      "id": "HISTORICAL-REFINEMENT-09",
+      "original": {
+        "source": "ESPLE:ESPLE-035",
+        "relation_type": "SUPPLIES_INPUT_FOR",
+        "target": "ESME:ESME-C040",
+        "semantic_basis": "Changed permissible test configurations provide selection-envelope information; test-selection soundness still uses its own dependency assumptions.",
+        "cluster_ids": [
+          "SSS-K018"
+        ]
+      },
+      "original_locator": {
+        "source_archive": "SSS-r16",
+        "source_archive_sha256": "c65b0c70d6937f062b6e54e2fd57a97eb62ff1fde680ee590e08d7027e1c62e9",
+        "archive_member": "cohort_b_work/intake/source_expanded/SSS-S/EVOLVED_SSS_SEMANTIC_ADJUDICATION_RULES.json",
+        "bytes": 80128,
+        "sha256": "2d6a85d6ce3ebe3659282fa5868d8e51d24976149d16ac490236634096ffb9ef",
+        "json_pointer": "/individual_directional_refinements/8"
+      },
+      "current_disposition": "RETAIN_TYPED_GUARDED_RELATION_NO_UNIVERSAL_COMPOSITION",
+      "native_owner_refs": [
+        "EVIDENCE",
+        "VERIFIER"
+      ],
+      "current_next_lawful_action": "Apply only when both actual endpoint scopes and this relation guard matter. Preserve each endpoint evidence ceiling, authority and nontrigger; do not turn a supplied input, authority constraint, asymmetry or analogy into equivalence or a new owner."
+    },
+    {
+      "id": "HISTORICAL-REFINEMENT-10",
+      "original": {
+        "source": "ESME:ESME-C104",
+        "relation_type": "CONSTRAINS",
+        "target": "ESA:ESA-044",
+        "semantic_basis": "New mixed architecture/data/runtime states need obligation evidence or prevention; endpoint success does not discharge the path.",
+        "cluster_ids": [
+          "SSS-K013"
+        ]
+      },
+      "original_locator": {
+        "source_archive": "SSS-r16",
+        "source_archive_sha256": "c65b0c70d6937f062b6e54e2fd57a97eb62ff1fde680ee590e08d7027e1c62e9",
+        "archive_member": "cohort_b_work/intake/source_expanded/SSS-S/EVOLVED_SSS_SEMANTIC_ADJUDICATION_RULES.json",
+        "bytes": 80128,
+        "sha256": "2d6a85d6ce3ebe3659282fa5868d8e51d24976149d16ac490236634096ffb9ef",
+        "json_pointer": "/individual_directional_refinements/9"
+      },
+      "current_disposition": "RETAIN_TYPED_GUARDED_RELATION_NO_UNIVERSAL_COMPOSITION",
+      "native_owner_refs": [
+        "EFFECT",
+        "FUNCTION",
+        "RECOVERY"
+      ],
+      "current_next_lawful_action": "Apply only when both actual endpoint scopes and this relation guard matter. Preserve each endpoint evidence ceiling, authority and nontrigger; do not turn a supplied input, authority constraint, asymmetry or analogy into equivalence or a new owner."
+    },
+    {
+      "id": "HISTORICAL-REFINEMENT-11",
+      "original": {
+        "source": "ESME:ESME-C104",
+        "relation_type": "CONSTRAINS",
+        "target": "ESPLE:ESPLE-031",
+        "semantic_basis": "A permitted new configuration cannot license unsupported intermediate combinations created by migration.",
+        "cluster_ids": [
+          "SSS-K013"
+        ]
+      },
+      "original_locator": {
+        "source_archive": "SSS-r16",
+        "source_archive_sha256": "c65b0c70d6937f062b6e54e2fd57a97eb62ff1fde680ee590e08d7027e1c62e9",
+        "archive_member": "cohort_b_work/intake/source_expanded/SSS-S/EVOLVED_SSS_SEMANTIC_ADJUDICATION_RULES.json",
+        "bytes": 80128,
+        "sha256": "2d6a85d6ce3ebe3659282fa5868d8e51d24976149d16ac490236634096ffb9ef",
+        "json_pointer": "/individual_directional_refinements/10"
+      },
+      "current_disposition": "RETAIN_TYPED_GUARDED_RELATION_NO_UNIVERSAL_COMPOSITION",
+      "native_owner_refs": [
+        "EFFECT",
+        "FUNCTION",
+        "RECOVERY"
+      ],
+      "current_next_lawful_action": "Apply only when both actual endpoint scopes and this relation guard matter. Preserve each endpoint evidence ceiling, authority and nontrigger; do not turn a supplied input, authority constraint, asymmetry or analogy into equivalence or a new owner."
+    },
+    {
+      "id": "HISTORICAL-REFINEMENT-12",
+      "original": {
+        "source": "ESME:ESME-C049",
+        "relation_type": "CONSTRAINS",
+        "target": "ESPLE:ESPLE-044",
+        "semantic_basis": "A safe transition must not consume a promised recovery route without feasible replacement or legitimate residual-loss acceptance.",
+        "cluster_ids": [
+          "SSS-K020"
+        ]
+      },
+      "original_locator": {
+        "source_archive": "SSS-r16",
+        "source_archive_sha256": "c65b0c70d6937f062b6e54e2fd57a97eb62ff1fde680ee590e08d7027e1c62e9",
+        "archive_member": "cohort_b_work/intake/source_expanded/SSS-S/EVOLVED_SSS_SEMANTIC_ADJUDICATION_RULES.json",
+        "bytes": 80128,
+        "sha256": "2d6a85d6ce3ebe3659282fa5868d8e51d24976149d16ac490236634096ffb9ef",
+        "json_pointer": "/individual_directional_refinements/11"
+      },
+      "current_disposition": "RETAIN_TYPED_GUARDED_RELATION_NO_UNIVERSAL_COMPOSITION",
+      "native_owner_refs": [
+        "EFFECT",
+        "HARD",
+        "RECOVERY"
+      ],
+      "current_next_lawful_action": "Apply only when both actual endpoint scopes and this relation guard matter. Preserve each endpoint evidence ceiling, authority and nontrigger; do not turn a supplied input, authority constraint, asymmetry or analogy into equivalence or a new owner."
+    },
+    {
+      "id": "HISTORICAL-REFINEMENT-13",
+      "original": {
+        "source": "ESA:ESA-008",
+        "relation_type": "SUPPLIES_INPUT_FOR",
+        "target": "ESPLE:ESPLE-044",
+        "semantic_basis": "Interface state, ordering and side-effect assumptions identify obligations the dynamic transition must preserve.",
+        "cluster_ids": [
+          "SSS-K020"
+        ]
+      },
+      "original_locator": {
+        "source_archive": "SSS-r16",
+        "source_archive_sha256": "c65b0c70d6937f062b6e54e2fd57a97eb62ff1fde680ee590e08d7027e1c62e9",
+        "archive_member": "cohort_b_work/intake/source_expanded/SSS-S/EVOLVED_SSS_SEMANTIC_ADJUDICATION_RULES.json",
+        "bytes": 80128,
+        "sha256": "2d6a85d6ce3ebe3659282fa5868d8e51d24976149d16ac490236634096ffb9ef",
+        "json_pointer": "/individual_directional_refinements/12"
+      },
+      "current_disposition": "RETAIN_TYPED_GUARDED_RELATION_NO_UNIVERSAL_COMPOSITION",
+      "native_owner_refs": [
+        "EFFECT",
+        "HARD",
+        "RECOVERY"
+      ],
+      "current_next_lawful_action": "Apply only when both actual endpoint scopes and this relation guard matter. Preserve each endpoint evidence ceiling, authority and nontrigger; do not turn a supplied input, authority constraint, asymmetry or analogy into equivalence or a new owner."
+    },
+    {
+      "id": "HISTORICAL-REFINEMENT-14",
+      "original": {
+        "source": "ESPLE:ESPLE-044",
+        "relation_type": "SUPPLIES_INPUT_FOR",
+        "target": "ESA:ESA-047",
+        "semantic_basis": "Actually feasible state-transfer and activation paths supply transition evidence for architecture-level post-change assurance.",
+        "cluster_ids": [
+          "SSS-K020"
+        ]
+      },
+      "original_locator": {
+        "source_archive": "SSS-r16",
+        "source_archive_sha256": "c65b0c70d6937f062b6e54e2fd57a97eb62ff1fde680ee590e08d7027e1c62e9",
+        "archive_member": "cohort_b_work/intake/source_expanded/SSS-S/EVOLVED_SSS_SEMANTIC_ADJUDICATION_RULES.json",
+        "bytes": 80128,
+        "sha256": "2d6a85d6ce3ebe3659282fa5868d8e51d24976149d16ac490236634096ffb9ef",
+        "json_pointer": "/individual_directional_refinements/13"
+      },
+      "current_disposition": "RETAIN_TYPED_GUARDED_RELATION_NO_UNIVERSAL_COMPOSITION",
+      "native_owner_refs": [
+        "EFFECT",
+        "HARD",
+        "RECOVERY"
+      ],
+      "current_next_lawful_action": "Apply only when both actual endpoint scopes and this relation guard matter. Preserve each endpoint evidence ceiling, authority and nontrigger; do not turn a supplied input, authority constraint, asymmetry or analogy into equivalence or a new owner."
+    },
+    {
+      "id": "HISTORICAL-REFINEMENT-15",
+      "original": {
+        "source": "ESA:ESA-005",
+        "relation_type": "SUPPLIES_AUTHORITY_CONSTRAINT_FOR",
+        "target": "ESPLE:ESPLE-039",
+        "semantic_basis": "A shared-asset decision that changes a consequential architecture trade-off must retain the affected parties' real decision rights, not create an overriding family owner.",
+        "cluster_ids": [
+          "SSS-K021"
+        ]
+      },
+      "original_locator": {
+        "source_archive": "SSS-r16",
+        "source_archive_sha256": "c65b0c70d6937f062b6e54e2fd57a97eb62ff1fde680ee590e08d7027e1c62e9",
+        "archive_member": "cohort_b_work/intake/source_expanded/SSS-S/EVOLVED_SSS_SEMANTIC_ADJUDICATION_RULES.json",
+        "bytes": 80128,
+        "sha256": "2d6a85d6ce3ebe3659282fa5868d8e51d24976149d16ac490236634096ffb9ef",
+        "json_pointer": "/individual_directional_refinements/14"
+      },
+      "current_disposition": "RETAIN_TYPED_GUARDED_RELATION_NO_UNIVERSAL_COMPOSITION",
+      "native_owner_refs": [
+        "CHILD",
+        "CHOICE",
+        "FUNCTION"
+      ],
+      "current_next_lawful_action": "Apply only when both actual endpoint scopes and this relation guard matter. Preserve each endpoint evidence ceiling, authority and nontrigger; do not turn a supplied input, authority constraint, asymmetry or analogy into equivalence or a new owner."
+    },
+    {
+      "id": "HISTORICAL-REFINEMENT-16",
+      "original": {
+        "source": "ESPLE:ESPLE-039",
+        "relation_type": "SUPPLIES_AUTHORITY_CONSTRAINT_FOR",
+        "target": "ESME:ESME-C071",
+        "semantic_basis": "Shared-asset contribution and release rights constrain which maintainer can resolve a cross-product request.",
+        "cluster_ids": [
+          "SSS-K021"
+        ]
+      },
+      "original_locator": {
+        "source_archive": "SSS-r16",
+        "source_archive_sha256": "c65b0c70d6937f062b6e54e2fd57a97eb62ff1fde680ee590e08d7027e1c62e9",
+        "archive_member": "cohort_b_work/intake/source_expanded/SSS-S/EVOLVED_SSS_SEMANTIC_ADJUDICATION_RULES.json",
+        "bytes": 80128,
+        "sha256": "2d6a85d6ce3ebe3659282fa5868d8e51d24976149d16ac490236634096ffb9ef",
+        "json_pointer": "/individual_directional_refinements/15"
+      },
+      "current_disposition": "RETAIN_TYPED_GUARDED_RELATION_NO_UNIVERSAL_COMPOSITION",
+      "native_owner_refs": [
+        "CHILD",
+        "CHOICE",
+        "FUNCTION"
+      ],
+      "current_next_lawful_action": "Apply only when both actual endpoint scopes and this relation guard matter. Preserve each endpoint evidence ceiling, authority and nontrigger; do not turn a supplied input, authority constraint, asymmetry or analogy into equivalence or a new owner."
+    },
+    {
+      "id": "HISTORICAL-REFINEMENT-17",
+      "original": {
+        "source": "ESME:ESME-C094",
+        "relation_type": "CONSTRAINS",
+        "target": "ESA:ESA-054",
+        "semantic_basis": "Checked architectural suggestions do not grant permission to alter code, deployment or external state.",
+        "cluster_ids": [
+          "SSS-K009"
+        ]
+      },
+      "original_locator": {
+        "source_archive": "SSS-r16",
+        "source_archive_sha256": "c65b0c70d6937f062b6e54e2fd57a97eb62ff1fde680ee590e08d7027e1c62e9",
+        "archive_member": "cohort_b_work/intake/source_expanded/SSS-S/EVOLVED_SSS_SEMANTIC_ADJUDICATION_RULES.json",
+        "bytes": 80128,
+        "sha256": "2d6a85d6ce3ebe3659282fa5868d8e51d24976149d16ac490236634096ffb9ef",
+        "json_pointer": "/individual_directional_refinements/16"
+      },
+      "current_disposition": "RETAIN_TYPED_GUARDED_RELATION_NO_UNIVERSAL_COMPOSITION",
+      "native_owner_refs": [
+        "CHILD",
+        "EFFECT",
+        "FUNCTION"
+      ],
+      "current_next_lawful_action": "Apply only when both actual endpoint scopes and this relation guard matter. Preserve each endpoint evidence ceiling, authority and nontrigger; do not turn a supplied input, authority constraint, asymmetry or analogy into equivalence or a new owner."
+    },
+    {
+      "id": "HISTORICAL-REFINEMENT-18",
+      "original": {
+        "source": "ESME:ESME-C094",
+        "relation_type": "CONSTRAINS",
+        "target": "ESPLE:ESPLE-047",
+        "semantic_basis": "Accepted generated migration advice remains within actual delegated object and action authority.",
+        "cluster_ids": [
+          "SSS-K009"
+        ]
+      },
+      "original_locator": {
+        "source_archive": "SSS-r16",
+        "source_archive_sha256": "c65b0c70d6937f062b6e54e2fd57a97eb62ff1fde680ee590e08d7027e1c62e9",
+        "archive_member": "cohort_b_work/intake/source_expanded/SSS-S/EVOLVED_SSS_SEMANTIC_ADJUDICATION_RULES.json",
+        "bytes": 80128,
+        "sha256": "2d6a85d6ce3ebe3659282fa5868d8e51d24976149d16ac490236634096ffb9ef",
+        "json_pointer": "/individual_directional_refinements/17"
+      },
+      "current_disposition": "RETAIN_TYPED_GUARDED_RELATION_NO_UNIVERSAL_COMPOSITION",
+      "native_owner_refs": [
+        "CHILD",
+        "EFFECT",
+        "FUNCTION"
+      ],
+      "current_next_lawful_action": "Apply only when both actual endpoint scopes and this relation guard matter. Preserve each endpoint evidence ceiling, authority and nontrigger; do not turn a supplied input, authority constraint, asymmetry or analogy into equivalence or a new owner."
+    },
+    {
+      "id": "HISTORICAL-REFINEMENT-19",
+      "original": {
+        "source": "ESME:ESME-C058",
+        "relation_type": "CONSTRAINS",
+        "target": "ESA:ESA-044",
+        "semantic_basis": "Architecture migration completion must account for residual consumers, data authority and recovery use of temporary paths.",
+        "cluster_ids": [
+          "SSS-K023"
+        ]
+      },
+      "original_locator": {
+        "source_archive": "SSS-r16",
+        "source_archive_sha256": "c65b0c70d6937f062b6e54e2fd57a97eb62ff1fde680ee590e08d7027e1c62e9",
+        "archive_member": "cohort_b_work/intake/source_expanded/SSS-S/EVOLVED_SSS_SEMANTIC_ADJUDICATION_RULES.json",
+        "bytes": 80128,
+        "sha256": "2d6a85d6ce3ebe3659282fa5868d8e51d24976149d16ac490236634096ffb9ef",
+        "json_pointer": "/individual_directional_refinements/18"
+      },
+      "current_disposition": "RETAIN_TYPED_GUARDED_RELATION_NO_UNIVERSAL_COMPOSITION",
+      "native_owner_refs": [
+        "CONTROL",
+        "HANDOFF",
+        "RECOVERY"
+      ],
+      "current_next_lawful_action": "Apply only when both actual endpoint scopes and this relation guard matter. Preserve each endpoint evidence ceiling, authority and nontrigger; do not turn a supplied input, authority constraint, asymmetry or analogy into equivalence or a new owner."
+    },
+    {
+      "id": "HISTORICAL-REFINEMENT-20",
+      "original": {
+        "source": "ESPLE:ESPLE-061",
+        "relation_type": "SUPPLIES_SCOPE_FOR",
+        "target": "ESME:ESME-C058",
+        "semantic_basis": "Older supported products can remain consumers of a scaffold even after variability is closed to new products.",
+        "cluster_ids": [
+          "SSS-K023"
+        ]
+      },
+      "original_locator": {
+        "source_archive": "SSS-r16",
+        "source_archive_sha256": "c65b0c70d6937f062b6e54e2fd57a97eb62ff1fde680ee590e08d7027e1c62e9",
+        "archive_member": "cohort_b_work/intake/source_expanded/SSS-S/EVOLVED_SSS_SEMANTIC_ADJUDICATION_RULES.json",
+        "bytes": 80128,
+        "sha256": "2d6a85d6ce3ebe3659282fa5868d8e51d24976149d16ac490236634096ffb9ef",
+        "json_pointer": "/individual_directional_refinements/19"
+      },
+      "current_disposition": "RETAIN_TYPED_GUARDED_RELATION_NO_UNIVERSAL_COMPOSITION",
+      "native_owner_refs": [
+        "CONTROL",
+        "HANDOFF",
+        "RECOVERY"
+      ],
+      "current_next_lawful_action": "Apply only when both actual endpoint scopes and this relation guard matter. Preserve each endpoint evidence ceiling, authority and nontrigger; do not turn a supplied input, authority constraint, asymmetry or analogy into equivalence or a new owner."
+    },
+    {
+      "id": "HISTORICAL-REFINEMENT-21",
+      "original": {
+        "source": "ESME:ESME-C105",
+        "relation_type": "CONSTRAINS",
+        "target": "ESA:ESA-056",
+        "semantic_basis": "Local proportionality must be assessed as part of the actual combined inquiry/validation/coordination burden, without losing live protection.",
+        "cluster_ids": [
+          "SSS-K032"
+        ]
+      },
+      "original_locator": {
+        "source_archive": "SSS-r16",
+        "source_archive_sha256": "c65b0c70d6937f062b6e54e2fd57a97eb62ff1fde680ee590e08d7027e1c62e9",
+        "archive_member": "cohort_b_work/intake/source_expanded/SSS-S/EVOLVED_SSS_SEMANTIC_ADJUDICATION_RULES.json",
+        "bytes": 80128,
+        "sha256": "2d6a85d6ce3ebe3659282fa5868d8e51d24976149d16ac490236634096ffb9ef",
+        "json_pointer": "/individual_directional_refinements/20"
+      },
+      "current_disposition": "RETAIN_TYPED_GUARDED_RELATION_NO_UNIVERSAL_COMPOSITION",
+      "native_owner_refs": [
+        "CONTROL",
+        "PLAN",
+        "VERIFIER"
+      ],
+      "current_next_lawful_action": "Apply only when both actual endpoint scopes and this relation guard matter. Preserve each endpoint evidence ceiling, authority and nontrigger; do not turn a supplied input, authority constraint, asymmetry or analogy into equivalence or a new owner."
+    },
+    {
+      "id": "HISTORICAL-REFINEMENT-22",
+      "original": {
+        "source": "ESME:ESME-C105",
+        "relation_type": "CONSTRAINS",
+        "target": "ESPLE:ESPLE-039",
+        "semantic_basis": "A separately defensible family governance action does not justify redundant or conflicting combined controls.",
+        "cluster_ids": [
+          "SSS-K032"
+        ]
+      },
+      "original_locator": {
+        "source_archive": "SSS-r16",
+        "source_archive_sha256": "c65b0c70d6937f062b6e54e2fd57a97eb62ff1fde680ee590e08d7027e1c62e9",
+        "archive_member": "cohort_b_work/intake/source_expanded/SSS-S/EVOLVED_SSS_SEMANTIC_ADJUDICATION_RULES.json",
+        "bytes": 80128,
+        "sha256": "2d6a85d6ce3ebe3659282fa5868d8e51d24976149d16ac490236634096ffb9ef",
+        "json_pointer": "/individual_directional_refinements/21"
+      },
+      "current_disposition": "RETAIN_TYPED_GUARDED_RELATION_NO_UNIVERSAL_COMPOSITION",
+      "native_owner_refs": [
+        "CONTROL",
+        "PLAN",
+        "VERIFIER"
+      ],
+      "current_next_lawful_action": "Apply only when both actual endpoint scopes and this relation guard matter. Preserve each endpoint evidence ceiling, authority and nontrigger; do not turn a supplied input, authority constraint, asymmetry or analogy into equivalence or a new owner."
+    },
+    {
+      "id": "HISTORICAL-REFINEMENT-23",
+      "original": {
+        "source": "ESA:ESA-017",
+        "relation_type": "SUPPLIES_INPUT_FOR",
+        "target": "ESPLE:ESPLE-036",
+        "semantic_basis": "Architecture supplies hard quality limits and sacrifices that a lifecycle economic comparison must not average away.",
+        "cluster_ids": [
+          "SSS-K011"
+        ]
+      },
+      "original_locator": {
+        "source_archive": "SSS-r16",
+        "source_archive_sha256": "c65b0c70d6937f062b6e54e2fd57a97eb62ff1fde680ee590e08d7027e1c62e9",
+        "archive_member": "cohort_b_work/intake/source_expanded/SSS-S/EVOLVED_SSS_SEMANTIC_ADJUDICATION_RULES.json",
+        "bytes": 80128,
+        "sha256": "2d6a85d6ce3ebe3659282fa5868d8e51d24976149d16ac490236634096ffb9ef",
+        "json_pointer": "/individual_directional_refinements/22"
+      },
+      "current_disposition": "RETAIN_TYPED_GUARDED_RELATION_NO_UNIVERSAL_COMPOSITION",
+      "native_owner_refs": [
+        "BENEFIT",
+        "CHOICE",
+        "HARD"
+      ],
+      "current_next_lawful_action": "Apply only when both actual endpoint scopes and this relation guard matter. Preserve each endpoint evidence ceiling, authority and nontrigger; do not turn a supplied input, authority constraint, asymmetry or analogy into equivalence or a new owner."
+    },
+    {
+      "id": "HISTORICAL-REFINEMENT-24",
+      "original": {
+        "source": "ESME:ESME-C064",
+        "relation_type": "SUPPLIES_INPUT_FOR",
+        "target": "ESPLE:ESPLE-036",
+        "semantic_basis": "Intervention, validation, disruption and future-support costs supply lifecycle scenario inputs, not a universal return estimate.",
+        "cluster_ids": [
+          "SSS-K011"
+        ]
+      },
+      "original_locator": {
+        "source_archive": "SSS-r16",
+        "source_archive_sha256": "c65b0c70d6937f062b6e54e2fd57a97eb62ff1fde680ee590e08d7027e1c62e9",
+        "archive_member": "cohort_b_work/intake/source_expanded/SSS-S/EVOLVED_SSS_SEMANTIC_ADJUDICATION_RULES.json",
+        "bytes": 80128,
+        "sha256": "2d6a85d6ce3ebe3659282fa5868d8e51d24976149d16ac490236634096ffb9ef",
+        "json_pointer": "/individual_directional_refinements/23"
+      },
+      "current_disposition": "RETAIN_TYPED_GUARDED_RELATION_NO_UNIVERSAL_COMPOSITION",
+      "native_owner_refs": [
+        "BENEFIT",
+        "CHOICE",
+        "HARD"
+      ],
+      "current_next_lawful_action": "Apply only when both actual endpoint scopes and this relation guard matter. Preserve each endpoint evidence ceiling, authority and nontrigger; do not turn a supplied input, authority constraint, asymmetry or analogy into equivalence or a new owner."
+    },
+    {
+      "id": "HISTORICAL-REFINEMENT-25",
+      "original": {
+        "source": "ESPLE:ESPLE-036",
+        "relation_type": "SUPPLIES_INPUT_FOR",
+        "target": "ESA:ESA-029",
+        "semantic_basis": "Product population, reuse horizon and support scenarios can change the ranking of feasible architectural alternatives.",
+        "cluster_ids": [
+          "SSS-K011"
+        ]
+      },
+      "original_locator": {
+        "source_archive": "SSS-r16",
+        "source_archive_sha256": "c65b0c70d6937f062b6e54e2fd57a97eb62ff1fde680ee590e08d7027e1c62e9",
+        "archive_member": "cohort_b_work/intake/source_expanded/SSS-S/EVOLVED_SSS_SEMANTIC_ADJUDICATION_RULES.json",
+        "bytes": 80128,
+        "sha256": "2d6a85d6ce3ebe3659282fa5868d8e51d24976149d16ac490236634096ffb9ef",
+        "json_pointer": "/individual_directional_refinements/24"
+      },
+      "current_disposition": "RETAIN_TYPED_GUARDED_RELATION_NO_UNIVERSAL_COMPOSITION",
+      "native_owner_refs": [
+        "BENEFIT",
+        "CHOICE",
+        "HARD"
+      ],
+      "current_next_lawful_action": "Apply only when both actual endpoint scopes and this relation guard matter. Preserve each endpoint evidence ceiling, authority and nontrigger; do not turn a supplied input, authority constraint, asymmetry or analogy into equivalence or a new owner."
+    },
+    {
+      "id": "HISTORICAL-REFINEMENT-26",
+      "original": {
+        "source": "ESA:ESA-007",
+        "relation_type": "REINFORCES",
+        "target": "ESPLE:ESPLE-019",
+        "semantic_basis": "Information hiding can support a stable architectural substitution boundary when the predicted variation and interface assumptions actually hold.",
+        "cluster_ids": [
+          "SSS-K005"
+        ]
+      },
+      "original_locator": {
+        "source_archive": "SSS-r16",
+        "source_archive_sha256": "c65b0c70d6937f062b6e54e2fd57a97eb62ff1fde680ee590e08d7027e1c62e9",
+        "archive_member": "cohort_b_work/intake/source_expanded/SSS-S/EVOLVED_SSS_SEMANTIC_ADJUDICATION_RULES.json",
+        "bytes": 80128,
+        "sha256": "2d6a85d6ce3ebe3659282fa5868d8e51d24976149d16ac490236634096ffb9ef",
+        "json_pointer": "/individual_directional_refinements/25"
+      },
+      "current_disposition": "RETAIN_TYPED_GUARDED_RELATION_NO_UNIVERSAL_COMPOSITION",
+      "native_owner_refs": [
+        "CHOICE",
+        "CONTROL",
+        "PLAN"
+      ],
+      "current_next_lawful_action": "Apply only when both actual endpoint scopes and this relation guard matter. Preserve each endpoint evidence ceiling, authority and nontrigger; do not turn a supplied input, authority constraint, asymmetry or analogy into equivalence or a new owner."
+    },
+    {
+      "id": "HISTORICAL-REFINEMENT-27",
+      "original": {
+        "source": "ESPLE:ESPLE-006",
+        "relation_type": "INTENTIONAL_ASYMMETRY",
+        "target": "ESA:ESA-004",
+        "semantic_basis": "A supported product exception may use a different implementation without defeating required conceptual integrity; uniformity is not the common criterion.",
+        "cluster_ids": [
+          "SSS-K030"
+        ]
+      },
+      "original_locator": {
+        "source_archive": "SSS-r16",
+        "source_archive_sha256": "c65b0c70d6937f062b6e54e2fd57a97eb62ff1fde680ee590e08d7027e1c62e9",
+        "archive_member": "cohort_b_work/intake/source_expanded/SSS-S/EVOLVED_SSS_SEMANTIC_ADJUDICATION_RULES.json",
+        "bytes": 80128,
+        "sha256": "2d6a85d6ce3ebe3659282fa5868d8e51d24976149d16ac490236634096ffb9ef",
+        "json_pointer": "/individual_directional_refinements/26"
+      },
+      "current_disposition": "RETAIN_TYPED_GUARDED_RELATION_NO_UNIVERSAL_COMPOSITION",
+      "native_owner_refs": [
+        "FUNCTION",
+        "HANDOFF",
+        "INDEPENDENT"
+      ],
+      "current_next_lawful_action": "Apply only when both actual endpoint scopes and this relation guard matter. Preserve each endpoint evidence ceiling, authority and nontrigger; do not turn a supplied input, authority constraint, asymmetry or analogy into equivalence or a new owner."
+    },
+    {
+      "id": "HISTORICAL-REFINEMENT-28",
+      "original": {
+        "source": "ESA:ESA-068",
+        "relation_type": "ANALOGOUS_NOT_EQUIVALENT",
+        "target": "ESPLE:ESPLE-045",
+        "semantic_basis": "Wright connector deadlock freedom under conservatism/compatibility is not supervisory nonblocking under plant controllability/observability, and neither establishes inevitable global progress.",
+        "cluster_ids": [
+          "SSS-K017"
+        ]
+      },
+      "original_locator": {
+        "source_archive": "SSS-r16",
+        "source_archive_sha256": "c65b0c70d6937f062b6e54e2fd57a97eb62ff1fde680ee590e08d7027e1c62e9",
+        "archive_member": "cohort_b_work/intake/source_expanded/SSS-S/EVOLVED_SSS_SEMANTIC_ADJUDICATION_RULES.json",
+        "bytes": 80128,
+        "sha256": "2d6a85d6ce3ebe3659282fa5868d8e51d24976149d16ac490236634096ffb9ef",
+        "json_pointer": "/individual_directional_refinements/27"
+      },
+      "current_disposition": "RETAIN_TYPED_GUARDED_RELATION_NO_UNIVERSAL_COMPOSITION",
+      "native_owner_refs": [
+        "EVIDENCE",
+        "FUNCTION"
+      ],
+      "current_next_lawful_action": "Apply only when both actual endpoint scopes and this relation guard matter. Preserve each endpoint evidence ceiling, authority and nontrigger; do not turn a supplied input, authority constraint, asymmetry or analogy into equivalence or a new owner."
+    },
+    {
+      "id": "HISTORICAL-REFINEMENT-29",
+      "original": {
+        "source": "ESA:ESA-063",
+        "relation_type": "REINFORCES",
+        "target": "ESME:ESME-C098",
+        "semantic_basis": "Revising the observer, policy or acceptance method must not allow the successor mechanism to authorise or certify itself circularly.",
+        "cluster_ids": [
+          "SSS-K009"
+        ]
+      },
+      "original_locator": {
+        "source_archive": "SSS-r16",
+        "source_archive_sha256": "c65b0c70d6937f062b6e54e2fd57a97eb62ff1fde680ee590e08d7027e1c62e9",
+        "archive_member": "cohort_b_work/intake/source_expanded/SSS-S/EVOLVED_SSS_SEMANTIC_ADJUDICATION_RULES.json",
+        "bytes": 80128,
+        "sha256": "2d6a85d6ce3ebe3659282fa5868d8e51d24976149d16ac490236634096ffb9ef",
+        "json_pointer": "/individual_directional_refinements/28"
+      },
+      "current_disposition": "RETAIN_TYPED_GUARDED_RELATION_NO_UNIVERSAL_COMPOSITION",
+      "native_owner_refs": [
+        "CHILD",
+        "EFFECT",
+        "FUNCTION"
+      ],
+      "current_next_lawful_action": "Apply only when both actual endpoint scopes and this relation guard matter. Preserve each endpoint evidence ceiling, authority and nontrigger; do not turn a supplied input, authority constraint, asymmetry or analogy into equivalence or a new owner."
+    },
+    {
+      "id": "HISTORICAL-REFINEMENT-30",
+      "original": {
+        "source": "ESPLE:ESPLE-052",
+        "relation_type": "REINFORCES",
+        "target": "ESA:ESA-059",
+        "semantic_basis": "Both retain a negative inference boundary between representation-level success and delivered-system quality; neither rejects the valid lower-layer result.",
+        "cluster_ids": [
+          "SSS-K007"
+        ]
+      },
+      "original_locator": {
+        "source_archive": "SSS-r16",
+        "source_archive_sha256": "c65b0c70d6937f062b6e54e2fd57a97eb62ff1fde680ee590e08d7027e1c62e9",
+        "archive_member": "cohort_b_work/intake/source_expanded/SSS-S/EVOLVED_SSS_SEMANTIC_ADJUDICATION_RULES.json",
+        "bytes": 80128,
+        "sha256": "2d6a85d6ce3ebe3659282fa5868d8e51d24976149d16ac490236634096ffb9ef",
+        "json_pointer": "/individual_directional_refinements/29"
+      },
+      "current_disposition": "RETAIN_TYPED_GUARDED_RELATION_NO_UNIVERSAL_COMPOSITION",
+      "native_owner_refs": [
+        "EFFECT",
+        "EVIDENCE",
+        "FUNCTION",
+        "LANDED"
+      ],
+      "current_next_lawful_action": "Apply only when both actual endpoint scopes and this relation guard matter. Preserve each endpoint evidence ceiling, authority and nontrigger; do not turn a supplied input, authority constraint, asymmetry or analogy into equivalence or a new owner."
+    },
+    {
+      "id": "HISTORICAL-REFINEMENT-31",
+      "original": {
+        "source": "ESPLE:ESPLE-053",
+        "relation_type": "REINFORCES",
+        "target": "ESME:ESME-C045",
+        "semantic_basis": "Coverage of a selected set is not arbitrary behaviour correctness; oracle and unexamined interactions remain distinct limitations.",
+        "cluster_ids": [
+          "SSS-K018"
+        ]
+      },
+      "original_locator": {
+        "source_archive": "SSS-r16",
+        "source_archive_sha256": "c65b0c70d6937f062b6e54e2fd57a97eb62ff1fde680ee590e08d7027e1c62e9",
+        "archive_member": "cohort_b_work/intake/source_expanded/SSS-S/EVOLVED_SSS_SEMANTIC_ADJUDICATION_RULES.json",
+        "bytes": 80128,
+        "sha256": "2d6a85d6ce3ebe3659282fa5868d8e51d24976149d16ac490236634096ffb9ef",
+        "json_pointer": "/individual_directional_refinements/30"
+      },
+      "current_disposition": "RETAIN_TYPED_GUARDED_RELATION_NO_UNIVERSAL_COMPOSITION",
+      "native_owner_refs": [
+        "EVIDENCE",
+        "VERIFIER"
+      ],
+      "current_next_lawful_action": "Apply only when both actual endpoint scopes and this relation guard matter. Preserve each endpoint evidence ceiling, authority and nontrigger; do not turn a supplied input, authority constraint, asymmetry or analogy into equivalence or a new owner."
+    },
+    {
+      "id": "HISTORICAL-REFINEMENT-32",
+      "original": {
+        "source": "ESA:ESA-041",
+        "relation_type": "REINFORCES",
+        "target": "ESME:ESME-C016",
+        "semantic_basis": "Recovered structure needs independent domain/person/history corroboration before being presented as intended design.",
+        "cluster_ids": [
+          "SSS-K008"
+        ]
+      },
+      "original_locator": {
+        "source_archive": "SSS-r16",
+        "source_archive_sha256": "c65b0c70d6937f062b6e54e2fd57a97eb62ff1fde680ee590e08d7027e1c62e9",
+        "archive_member": "cohort_b_work/intake/source_expanded/SSS-S/EVOLVED_SSS_SEMANTIC_ADJUDICATION_RULES.json",
+        "bytes": 80128,
+        "sha256": "2d6a85d6ce3ebe3659282fa5868d8e51d24976149d16ac490236634096ffb9ef",
+        "json_pointer": "/individual_directional_refinements/31"
+      },
+      "current_disposition": "RETAIN_TYPED_GUARDED_RELATION_NO_UNIVERSAL_COMPOSITION",
+      "native_owner_refs": [
+        "FUTURE",
+        "HANDOFF",
+        "PLAN"
+      ],
+      "current_next_lawful_action": "Apply only when both actual endpoint scopes and this relation guard matter. Preserve each endpoint evidence ceiling, authority and nontrigger; do not turn a supplied input, authority constraint, asymmetry or analogy into equivalence or a new owner."
+    },
+    {
+      "id": "HISTORICAL-REFINEMENT-33",
+      "original": {
+        "source": "ESPLE:ESPLE-058",
+        "relation_type": "REINFORCES",
+        "target": "ESME:ESME-C027",
+        "semantic_basis": "Stable labels or sets do not establish semantic compatibility of supported observers.",
+        "cluster_ids": [
+          "SSS-K012"
+        ]
+      },
+      "original_locator": {
+        "source_archive": "SSS-r16",
+        "source_archive_sha256": "c65b0c70d6937f062b6e54e2fd57a97eb62ff1fde680ee590e08d7027e1c62e9",
+        "archive_member": "cohort_b_work/intake/source_expanded/SSS-S/EVOLVED_SSS_SEMANTIC_ADJUDICATION_RULES.json",
+        "bytes": 80128,
+        "sha256": "2d6a85d6ce3ebe3659282fa5868d8e51d24976149d16ac490236634096ffb9ef",
+        "json_pointer": "/individual_directional_refinements/32"
+      },
+      "current_disposition": "RETAIN_TYPED_GUARDED_RELATION_NO_UNIVERSAL_COMPOSITION",
+      "native_owner_refs": [
+        "EVIDENCE",
+        "FUNCTION",
+        "INDEPENDENT"
+      ],
+      "current_next_lawful_action": "Apply only when both actual endpoint scopes and this relation guard matter. Preserve each endpoint evidence ceiling, authority and nontrigger; do not turn a supplied input, authority constraint, asymmetry or analogy into equivalence or a new owner."
+    },
+    {
+      "id": "HISTORICAL-REFINEMENT-34",
+      "original": {
+        "source": "ESA:ESA-053",
+        "relation_type": "SUPPLIES_INPUT_FOR",
+        "target": "ESME:ESME-C091",
+        "semantic_basis": "Architectural data, training/serving and hidden-consumer dependencies identify consequential maintenance artefacts beyond source code.",
+        "cluster_ids": [
+          "SSS-K025"
+        ]
+      },
+      "original_locator": {
+        "source_archive": "SSS-r16",
+        "source_archive_sha256": "c65b0c70d6937f062b6e54e2fd57a97eb62ff1fde680ee590e08d7027e1c62e9",
+        "archive_member": "cohort_b_work/intake/source_expanded/SSS-S/EVOLVED_SSS_SEMANTIC_ADJUDICATION_RULES.json",
+        "bytes": 80128,
+        "sha256": "2d6a85d6ce3ebe3659282fa5868d8e51d24976149d16ac490236634096ffb9ef",
+        "json_pointer": "/individual_directional_refinements/33"
+      },
+      "current_disposition": "RETAIN_TYPED_GUARDED_RELATION_NO_UNIVERSAL_COMPOSITION",
+      "native_owner_refs": [
+        "FUNCTION",
+        "HANDOFF",
+        "VERIFIER"
+      ],
+      "current_next_lawful_action": "Apply only when both actual endpoint scopes and this relation guard matter. Preserve each endpoint evidence ceiling, authority and nontrigger; do not turn a supplied input, authority constraint, asymmetry or analogy into equivalence or a new owner."
+    },
+    {
+      "id": "HISTORICAL-REFINEMENT-35",
+      "original": {
+        "source": "ESPLE:ESPLE-062",
+        "relation_type": "CONSTRAINS",
+        "target": "ESA:ESA-047",
+        "semantic_basis": "Static feature binding alone cannot be used as proof of environment-independent operation or safe adaptation.",
+        "cluster_ids": [
+          "SSS-K025"
+        ]
+      },
+      "original_locator": {
+        "source_archive": "SSS-r16",
+        "source_archive_sha256": "c65b0c70d6937f062b6e54e2fd57a97eb62ff1fde680ee590e08d7027e1c62e9",
+        "archive_member": "cohort_b_work/intake/source_expanded/SSS-S/EVOLVED_SSS_SEMANTIC_ADJUDICATION_RULES.json",
+        "bytes": 80128,
+        "sha256": "2d6a85d6ce3ebe3659282fa5868d8e51d24976149d16ac490236634096ffb9ef",
+        "json_pointer": "/individual_directional_refinements/34"
+      },
+      "current_disposition": "RETAIN_TYPED_GUARDED_RELATION_NO_UNIVERSAL_COMPOSITION",
+      "native_owner_refs": [
+        "FUNCTION",
+        "HANDOFF",
+        "VERIFIER"
+      ],
+      "current_next_lawful_action": "Apply only when both actual endpoint scopes and this relation guard matter. Preserve each endpoint evidence ceiling, authority and nontrigger; do not turn a supplied input, authority constraint, asymmetry or analogy into equivalence or a new owner."
+    },
+    {
+      "id": "HISTORICAL-REFINEMENT-36",
+      "original": {
+        "source": "ESME:ESME-C076",
+        "relation_type": "PROVIDES_PRECONDITION_FOR",
+        "target": "ESPLE:ESPLE-033",
+        "semantic_basis": "Where independent product schedules require consumer action, support relationships are not operable until recipients can determine and take that action.",
+        "cluster_ids": [
+          "SSS-K022"
+        ]
+      },
+      "original_locator": {
+        "source_archive": "SSS-r16",
+        "source_archive_sha256": "c65b0c70d6937f062b6e54e2fd57a97eb62ff1fde680ee590e08d7027e1c62e9",
+        "archive_member": "cohort_b_work/intake/source_expanded/SSS-S/EVOLVED_SSS_SEMANTIC_ADJUDICATION_RULES.json",
+        "bytes": 80128,
+        "sha256": "2d6a85d6ce3ebe3659282fa5868d8e51d24976149d16ac490236634096ffb9ef",
+        "json_pointer": "/individual_directional_refinements/35"
+      },
+      "current_disposition": "RETAIN_TYPED_GUARDED_RELATION_NO_UNIVERSAL_COMPOSITION",
+      "native_owner_refs": [
+        "EFFECT",
+        "HANDOFF",
+        "LANDED"
+      ],
+      "current_next_lawful_action": "Apply only when both actual endpoint scopes and this relation guard matter. Preserve each endpoint evidence ceiling, authority and nontrigger; do not turn a supplied input, authority constraint, asymmetry or analogy into equivalence or a new owner."
+    }
+  ],
+  "tensions": [
+    {
+      "id": "SSS-T001",
+      "original": {
+        "tension_id": "SSS-T001",
+        "name": "Architectural stability versus authorised adaptation",
+        "side_a": [
+          "ESA:ESA-038",
+          "ESME:ESME-C038",
+          "ESPLE:ESPLE-019"
+        ],
+        "side_b": [
+          "ESA:ESA-039",
+          "ESME:ESME-C001",
+          "ESPLE:ESPLE-006"
+        ],
+        "nature_of_tension": "A shared architectural constraint can protect a live promise or entrench an obsolete implementation; drift alone cannot distinguish them.",
+        "side_a_justified_when": "Supported observers and reused assurance still rely on the invariant.",
+        "side_b_justified_when": "Current consequences or authorised intent invalidate the historic rule, and replacement evidence exists.",
+        "failure_universalising_a": "Historical conformance blocks a legitimate improvement or defect correction.",
+        "failure_universalising_b": "Unqualified evolution excuses harmful erosion and silently withdraws product guarantees.",
+        "bounded_synthesis": "Adjudicate the changed obligation, revise the correct object, and bound product exceptions without erasing ancestry.",
+        "unresolved_remainder": "The corpora do not supply a universal threshold between erosion and beneficial drift; the disputed consumer and effect remain contextual.",
+        "cluster_ids": [
+          "SSS-K012",
+          "SSS-K030"
+        ]
+      },
+      "original_locator": {
+        "source_archive": "SSS-r16",
+        "source_archive_sha256": "c65b0c70d6937f062b6e54e2fd57a97eb62ff1fde680ee590e08d7027e1c62e9",
+        "archive_member": "cohort_b_work/intake/source_expanded/SSS-S/EVOLVED_SSS_SEMANTIC_ADJUDICATION_RULES.json",
+        "bytes": 80128,
+        "sha256": "2d6a85d6ce3ebe3659282fa5868d8e51d24976149d16ac490236634096ffb9ef",
+        "json_pointer": "/tension_rules/0"
+      },
+      "current_disposition": "RETAIN_BOTH_JUSTIFIED_BRANCHES_AND_CONTEXTUAL_REMAINDER",
+      "native_owner_refs": [
+        "EVIDENCE",
+        "FUNCTION",
+        "HANDOFF",
+        "INDEPENDENT"
+      ],
+      "current_next_lawful_action": "Apply the original side-specific guards to the actual disputed obligation, consumer and authority; preserve the bounded synthesis and unresolved remainder. Neither side supplies a universal mandate, stopping threshold or new right."
+    },
+    {
+      "id": "SSS-T002",
+      "original": {
+        "tension_id": "SSS-T002",
+        "name": "Family consistency versus product autonomy",
+        "side_a": [
+          "ESA:ESA-004",
+          "ESPLE:ESPLE-019",
+          "ESPLE:ESPLE-039"
+        ],
+        "side_b": [
+          "ESA:ESA-035",
+          "ESME:ESME-C071",
+          "ESPLE:ESPLE-006",
+          "ESPLE:ESPLE-041"
+        ],
+        "nature_of_tension": "Shared asset invariants can protect products while family-wide approval can prevent legitimate local or independent-owner action.",
+        "side_a_justified_when": "A variation changes a shared interface or relied-on guarantee.",
+        "side_b_justified_when": "Local decisions remain within shared consequences, or an independent owner has not delegated authority.",
+        "failure_universalising_a": "Central authority is invented, queues grow and valid product needs are suppressed.",
+        "failure_universalising_b": "Incompatible local optima and unsupported exceptions contaminate shared assurances.",
+        "bounded_synthesis": "Negotiate bounded shared interfaces and arbitration; allow explicit exceptions, separate baselines or exit where common authority is absent.",
+        "unresolved_remainder": "Legitimate disagreements may remain irreconcilable; technical composition cannot manufacture decision rights.",
+        "cluster_ids": [
+          "SSS-K009",
+          "SSS-K010",
+          "SSS-K021"
+        ]
+      },
+      "original_locator": {
+        "source_archive": "SSS-r16",
+        "source_archive_sha256": "c65b0c70d6937f062b6e54e2fd57a97eb62ff1fde680ee590e08d7027e1c62e9",
+        "archive_member": "cohort_b_work/intake/source_expanded/SSS-S/EVOLVED_SSS_SEMANTIC_ADJUDICATION_RULES.json",
+        "bytes": 80128,
+        "sha256": "2d6a85d6ce3ebe3659282fa5868d8e51d24976149d16ac490236634096ffb9ef",
+        "json_pointer": "/tension_rules/1"
+      },
+      "current_disposition": "RETAIN_BOTH_JUSTIFIED_BRANCHES_AND_CONTEXTUAL_REMAINDER",
+      "native_owner_refs": [
+        "CHILD",
+        "CHOICE",
+        "EFFECT",
+        "FUNCTION",
+        "HARD"
+      ],
+      "current_next_lawful_action": "Apply the original side-specific guards to the actual disputed obligation, consumer and authority; preserve the bounded synthesis and unresolved remainder. Neither side supplies a universal mandate, stopping threshold or new right."
+    },
+    {
+      "id": "SSS-T003",
+      "original": {
+        "tension_id": "SSS-T003",
+        "name": "Broad reconstruction versus change-specific understanding",
+        "side_a": [
+          "ESA:ESA-024",
+          "ESME:ESME-C014",
+          "ESPLE:ESPLE-034"
+        ],
+        "side_b": [
+          "ESA:ESA-020",
+          "ESME:ESME-C013",
+          "ESPLE:ESPLE-012"
+        ],
+        "nature_of_tension": "Broader reconstruction can expose hidden coupling but imposes cost and model-maintenance obligations.",
+        "side_a_justified_when": "Contradictory evidence or consequential uncertainty defeats the local boundary.",
+        "side_b_justified_when": "A defensible local question and bounded dependency envelope are sufficient.",
+        "failure_universalising_a": "Every small repair waits for an unattainable complete system model.",
+        "failure_universalising_b": "Unexamined nonlocal effects are passed off as known independence.",
+        "bounded_synthesis": "Start from the actual decision, use appropriate views, and widen on consequential discrepancies or counterexamples.",
+        "unresolved_remainder": "Unknown consumers and incomplete execution traces prevent a universal completeness threshold.",
+        "cluster_ids": [
+          "SSS-K004",
+          "SSS-K008",
+          "SSS-K032"
+        ]
+      },
+      "original_locator": {
+        "source_archive": "SSS-r16",
+        "source_archive_sha256": "c65b0c70d6937f062b6e54e2fd57a97eb62ff1fde680ee590e08d7027e1c62e9",
+        "archive_member": "cohort_b_work/intake/source_expanded/SSS-S/EVOLVED_SSS_SEMANTIC_ADJUDICATION_RULES.json",
+        "bytes": 80128,
+        "sha256": "2d6a85d6ce3ebe3659282fa5868d8e51d24976149d16ac490236634096ffb9ef",
+        "json_pointer": "/tension_rules/2"
+      },
+      "current_disposition": "RETAIN_BOTH_JUSTIFIED_BRANCHES_AND_CONTEXTUAL_REMAINDER",
+      "native_owner_refs": [
+        "CONTROL",
+        "FUTURE",
+        "HANDOFF",
+        "MAP",
+        "MAP_LIMIT",
+        "PLAN",
+        "VERIFIER"
+      ],
+      "current_next_lawful_action": "Apply the original side-specific guards to the actual disputed obligation, consumer and authority; preserve the bounded synthesis and unresolved remainder. Neither side supplies a universal mandate, stopping threshold or new right."
+    },
+    {
+      "id": "SSS-T004",
+      "original": {
+        "tension_id": "SSS-T004",
+        "name": "Reuse investment versus selective reuse or cloning",
+        "side_a": [
+          "ESA:ESA-013",
+          "ESPLE:ESPLE-003",
+          "ESPLE:ESPLE-036"
+        ],
+        "side_b": [
+          "ESA:ESA-026",
+          "ESME:ESME-C065",
+          "ESPLE:ESPLE-037",
+          "ESPLE:ESPLE-057"
+        ],
+        "nature_of_tension": "Shared production can amortise change but may create speculative infrastructure and coordination cost.",
+        "side_a_justified_when": "Repeated demanded variants and sustainable support make common assets worthwhile.",
+        "side_b_justified_when": "Demand is uncertain, needs conflict or the adequate independent route costs less.",
+        "failure_universalising_a": "A mandatory common platform absorbs unsupported variation and sunk cost.",
+        "failure_universalising_b": "Untracked divergence duplicates fixes and loses support provenance.",
+        "bounded_synthesis": "Compare the same obligations over a declared horizon; retain selective commonality and justified exceptions without a universal product-count rule.",
+        "unresolved_remainder": "No representative universal break-even point or lifetime superiority estimate is supplied.",
+        "cluster_ids": [
+          "SSS-K005",
+          "SSS-K011",
+          "SSS-K028"
+        ]
+      },
+      "original_locator": {
+        "source_archive": "SSS-r16",
+        "source_archive_sha256": "c65b0c70d6937f062b6e54e2fd57a97eb62ff1fde680ee590e08d7027e1c62e9",
+        "archive_member": "cohort_b_work/intake/source_expanded/SSS-S/EVOLVED_SSS_SEMANTIC_ADJUDICATION_RULES.json",
+        "bytes": 80128,
+        "sha256": "2d6a85d6ce3ebe3659282fa5868d8e51d24976149d16ac490236634096ffb9ef",
+        "json_pointer": "/tension_rules/3"
+      },
+      "current_disposition": "RETAIN_BOTH_JUSTIFIED_BRANCHES_AND_CONTEXTUAL_REMAINDER",
+      "native_owner_refs": [
+        "BENEFIT",
+        "CHOICE",
+        "CONTROL",
+        "HARD",
+        "PLAN"
+      ],
+      "current_next_lawful_action": "Apply the original side-specific guards to the actual disputed obligation, consumer and authority; preserve the bounded synthesis and unresolved remainder. Neither side supplies a universal mandate, stopping threshold or new right."
+    },
+    {
+      "id": "SSS-T005",
+      "original": {
+        "tension_id": "SSS-T005",
+        "name": "Backwards compatibility versus deliberate breaking change",
+        "side_a": [
+          "ESA:ESA-008",
+          "ESME:ESME-C026",
+          "ESPLE:ESPLE-033"
+        ],
+        "side_b": [
+          "ESA:ESA-039",
+          "ESME:ESME-C001",
+          "ESPLE:ESPLE-031"
+        ],
+        "nature_of_tension": "Existing supported interactions can conflict with needed corrections, new constraints or an unsustainable support horizon.",
+        "side_a_justified_when": "Consumers retain legitimate support promises and feasible continued service.",
+        "side_b_justified_when": "Affected parties authorise the changed obligation and a feasible migration, parallel baseline or accepted loss exists.",
+        "failure_universalising_a": "Obsolete contracts become perpetual and harmful behaviour cannot be corrected.",
+        "failure_universalising_b": "Unilateral breakage strands consumers despite locally correct new code.",
+        "bounded_synthesis": "Name supported observers, communicate actionable change and preserve or explicitly revise the promise for each supported baseline.",
+        "unresolved_remainder": "Unknown consumers and disputed support promises can constrain release without admitting a universal solution.",
+        "cluster_ids": [
+          "SSS-K012",
+          "SSS-K013",
+          "SSS-K022"
+        ]
+      },
+      "original_locator": {
+        "source_archive": "SSS-r16",
+        "source_archive_sha256": "c65b0c70d6937f062b6e54e2fd57a97eb62ff1fde680ee590e08d7027e1c62e9",
+        "archive_member": "cohort_b_work/intake/source_expanded/SSS-S/EVOLVED_SSS_SEMANTIC_ADJUDICATION_RULES.json",
+        "bytes": 80128,
+        "sha256": "2d6a85d6ce3ebe3659282fa5868d8e51d24976149d16ac490236634096ffb9ef",
+        "json_pointer": "/tension_rules/4"
+      },
+      "current_disposition": "RETAIN_BOTH_JUSTIFIED_BRANCHES_AND_CONTEXTUAL_REMAINDER",
+      "native_owner_refs": [
+        "EFFECT",
+        "EVIDENCE",
+        "FUNCTION",
+        "HANDOFF",
+        "INDEPENDENT",
+        "LANDED",
+        "RECOVERY"
+      ],
+      "current_next_lawful_action": "Apply the original side-specific guards to the actual disputed obligation, consumer and authority; preserve the bounded synthesis and unresolved remainder. Neither side supplies a universal mandate, stopping threshold or new right."
+    },
+    {
+      "id": "SSS-T006",
+      "original": {
+        "tension_id": "SSS-T006",
+        "name": "Commonality versus product-specific quality limits",
+        "side_a": [
+          "ESA:ESA-013",
+          "ESPLE:ESPLE-019"
+        ],
+        "side_b": [
+          "ESA:ESA-017",
+          "ESME:ESME-C066",
+          "ESPLE:ESPLE-006",
+          "ESPLE:ESPLE-042"
+        ],
+        "nature_of_tension": "One common architecture may violate a particular product's quality or externally supplied obligation even when portfolio averages improve.",
+        "side_a_justified_when": "The common design satisfies every relevant non-negotiable product limit and its reuse benefit is warranted.",
+        "side_b_justified_when": "A product has a genuine incompatible limit or cost burden that the common design cannot adequately accommodate.",
+        "failure_universalising_a": "Portfolio benefit averages away unacceptable losses for a product population.",
+        "failure_universalising_b": "Every preference becomes a permanent fork and destroys useful commonality.",
+        "bounded_synthesis": "Compare variant-indexed constraints; use bounded substitutions, exceptions or a split when necessary, without inventing numeric utility weights.",
+        "unresolved_remainder": "Which trade-offs are legitimately acceptable is not settled by economic or technical modelling alone.",
+        "cluster_ids": [
+          "SSS-K006",
+          "SSS-K011",
+          "SSS-K021"
+        ]
+      },
+      "original_locator": {
+        "source_archive": "SSS-r16",
+        "source_archive_sha256": "c65b0c70d6937f062b6e54e2fd57a97eb62ff1fde680ee590e08d7027e1c62e9",
+        "archive_member": "cohort_b_work/intake/source_expanded/SSS-S/EVOLVED_SSS_SEMANTIC_ADJUDICATION_RULES.json",
+        "bytes": 80128,
+        "sha256": "2d6a85d6ce3ebe3659282fa5868d8e51d24976149d16ac490236634096ffb9ef",
+        "json_pointer": "/tension_rules/5"
+      },
+      "current_disposition": "RETAIN_BOTH_JUSTIFIED_BRANCHES_AND_CONTEXTUAL_REMAINDER",
+      "native_owner_refs": [
+        "BENEFIT",
+        "CHILD",
+        "CHOICE",
+        "CLAIMS",
+        "EVIDENCE",
+        "FUNCTION",
+        "HARD"
+      ],
+      "current_next_lawful_action": "Apply the original side-specific guards to the actual disputed obligation, consumer and authority; preserve the bounded synthesis and unresolved remainder. Neither side supplies a universal mandate, stopping threshold or new right."
+    },
+    {
+      "id": "SSS-T007",
+      "original": {
+        "tension_id": "SSS-T007",
+        "name": "Shared documentation conventions versus concern-driven omission",
+        "side_a": [
+          "ESA:ESA-021",
+          "ESA:ESA-067",
+          "ESPLE:ESPLE-020"
+        ],
+        "side_b": [
+          "ESA:ESA-020",
+          "ESME:ESME-C017",
+          "ESPLE:ESPLE-051"
+        ],
+        "nature_of_tension": "Common views or production instructions can enable collaboration, while mandatory complete templates can create unused and stale artefacts.",
+        "side_a_justified_when": "Real consumers need multiple distinctions or repeatable cross-team construction.",
+        "side_b_justified_when": "A simpler checked representation answers the consequential question.",
+        "failure_universalising_a": "The full view set or plan becomes a proxy for actual knowledge and quality.",
+        "failure_universalising_b": "Missing explanation obstructs builders, successors or cross-boundary review.",
+        "bounded_synthesis": "Retain the smallest shared conventions and correspondences that have a consumer; expressly reject mandatory complete 4+1 and feature-tree sufficiency.",
+        "unresolved_remainder": "The maintenance cost and adequacy of a particular documentation set require actual use evidence.",
+        "cluster_ids": [
+          "SSS-K007",
+          "SSS-K008",
+          "SSS-K032",
+          "SSS-K034"
+        ]
+      },
+      "original_locator": {
+        "source_archive": "SSS-r16",
+        "source_archive_sha256": "c65b0c70d6937f062b6e54e2fd57a97eb62ff1fde680ee590e08d7027e1c62e9",
+        "archive_member": "cohort_b_work/intake/source_expanded/SSS-S/EVOLVED_SSS_SEMANTIC_ADJUDICATION_RULES.json",
+        "bytes": 80128,
+        "sha256": "2d6a85d6ce3ebe3659282fa5868d8e51d24976149d16ac490236634096ffb9ef",
+        "json_pointer": "/tension_rules/6"
+      },
+      "current_disposition": "RETAIN_BOTH_JUSTIFIED_BRANCHES_AND_CONTEXTUAL_REMAINDER",
+      "native_owner_refs": [
+        "CHOICE",
+        "CONTROL",
+        "EFFECT",
+        "EVIDENCE",
+        "FUNCTION",
+        "FUTURE",
+        "HANDOFF",
+        "LANDED",
+        "PLAN",
+        "VERIFIER"
+      ],
+      "current_next_lawful_action": "Apply the original side-specific guards to the actual disputed obligation, consumer and authority; preserve the bounded synthesis and unresolved remainder. Neither side supplies a universal mandate, stopping threshold or new right."
+    },
+    {
+      "id": "SSS-T008",
+      "original": {
+        "tension_id": "SSS-T008",
+        "name": "Formal coverage versus proportionate assurance",
+        "side_a": [
+          "ESA:ESA-022",
+          "ESA:ESA-068",
+          "ESPLE:ESPLE-026",
+          "ESPLE:ESPLE-027",
+          "ESPLE:ESPLE-045"
+        ],
+        "side_b": [
+          "ESME:ESME-C040",
+          "ESME:ESME-C041",
+          "ESME:ESME-C105",
+          "ESPLE:ESPLE-025"
+        ],
+        "nature_of_tension": "Stronger modelled coverage can justify important claims but modelling cost, semantic omissions and state growth can dominate.",
+        "side_a_justified_when": "A tractable consequential formal property and demonstrable model-to-implementation mapping exist.",
+        "side_b_justified_when": "A scoped risk-informed sample, direct check or constrained state space answers the actual decision more economically.",
+        "failure_universalising_a": "A model is expanded indefinitely while unmodelled reality and implementation mapping remain unchecked.",
+        "failure_universalising_b": "Cheap testing is mistaken for complete correctness or critical interactions are knowingly omitted.",
+        "bounded_synthesis": "Choose or combine methods by claim, model applicability and missed-effect consequence; restrict configurations when adequate evidence is infeasible.",
+        "unresolved_remainder": "The corpora do not provide a universal acceptable risk budget or economically complete abstraction.",
+        "cluster_ids": [
+          "SSS-K017",
+          "SSS-K018",
+          "SSS-K032"
+        ]
+      },
+      "original_locator": {
+        "source_archive": "SSS-r16",
+        "source_archive_sha256": "c65b0c70d6937f062b6e54e2fd57a97eb62ff1fde680ee590e08d7027e1c62e9",
+        "archive_member": "cohort_b_work/intake/source_expanded/SSS-S/EVOLVED_SSS_SEMANTIC_ADJUDICATION_RULES.json",
+        "bytes": 80128,
+        "sha256": "2d6a85d6ce3ebe3659282fa5868d8e51d24976149d16ac490236634096ffb9ef",
+        "json_pointer": "/tension_rules/7"
+      },
+      "current_disposition": "RETAIN_BOTH_JUSTIFIED_BRANCHES_AND_CONTEXTUAL_REMAINDER",
+      "native_owner_refs": [
+        "CONTROL",
+        "EVIDENCE",
+        "FUNCTION",
+        "PLAN",
+        "VERIFIER"
+      ],
+      "current_next_lawful_action": "Apply the original side-specific guards to the actual disputed obligation, consumer and authority; preserve the bounded synthesis and unresolved remainder. Neither side supplies a universal mandate, stopping threshold or new right."
+    },
+    {
+      "id": "SSS-T009",
+      "original": {
+        "tension_id": "SSS-T009",
+        "name": "Characterised behaviour versus intended change",
+        "side_a": [
+          "ESA:ESA-038",
+          "ESME:ESME-C030",
+          "ESME:ESME-C037"
+        ],
+        "side_b": [
+          "ESME:ESME-C001",
+          "ESME:ESME-C038",
+          "ESPLE:ESPLE-031",
+          "ESPLE:ESPLE-058"
+        ],
+        "nature_of_tension": "Observed behaviour is useful regression evidence but can encode defects or outdated intent.",
+        "side_a_justified_when": "The observer corresponds to a legitimately retained commitment.",
+        "side_b_justified_when": "An authorised change explicitly revises the relevant outcome while retaining independent obligations.",
+        "failure_universalising_a": "Every golden output becomes an immutable specification.",
+        "failure_universalising_b": "Tests are rewritten merely to make the candidate pass, hiding regressions.",
+        "bounded_synthesis": "Separate intended differences from retained promises and source the oracle independently of the candidate's own output.",
+        "unresolved_remainder": "Disputed historical intent cannot be recovered from observation alone.",
+        "cluster_ids": [
+          "SSS-K008",
+          "SSS-K012",
+          "SSS-K029"
+        ]
+      },
+      "original_locator": {
+        "source_archive": "SSS-r16",
+        "source_archive_sha256": "c65b0c70d6937f062b6e54e2fd57a97eb62ff1fde680ee590e08d7027e1c62e9",
+        "archive_member": "cohort_b_work/intake/source_expanded/SSS-S/EVOLVED_SSS_SEMANTIC_ADJUDICATION_RULES.json",
+        "bytes": 80128,
+        "sha256": "2d6a85d6ce3ebe3659282fa5868d8e51d24976149d16ac490236634096ffb9ef",
+        "json_pointer": "/tension_rules/8"
+      },
+      "current_disposition": "RETAIN_BOTH_JUSTIFIED_BRANCHES_AND_CONTEXTUAL_REMAINDER",
+      "native_owner_refs": [
+        "EVIDENCE",
+        "FUNCTION",
+        "FUTURE",
+        "HANDOFF",
+        "INDEPENDENT",
+        "PLAN"
+      ],
+      "current_next_lawful_action": "Apply the original side-specific guards to the actual disputed obligation, consumer and authority; preserve the bounded synthesis and unresolved remainder. Neither side supplies a universal mandate, stopping threshold or new right."
+    },
+    {
+      "id": "SSS-T010",
+      "original": {
+        "tension_id": "SSS-T010",
+        "name": "Runtime flexibility versus transition and recovery assurance",
+        "side_a": [
+          "ESA:ESA-046",
+          "ESPLE:ESPLE-013",
+          "ESPLE:ESPLE-043"
+        ],
+        "side_b": [
+          "ESA:ESA-047",
+          "ESME:ESME-C049",
+          "ESME:ESME-C104",
+          "ESPLE:ESPLE-044",
+          "ESPLE:ESPLE-045"
+        ],
+        "nature_of_tension": "Late-bound choices respond to context but introduce intermediate states and can remove repair options.",
+        "side_a_justified_when": "A real operational need cannot be met adequately by earlier binding and the action envelope is established.",
+        "side_b_justified_when": "Live transfer or recovery cannot be adequately assured, or static/restart operation is cheaper and adequate.",
+        "failure_universalising_a": "Valid endpoint selection is used to justify unsafe or irreversible transitions.",
+        "failure_universalising_b": "All useful runtime adaptation is prohibited even where a bounded safe protocol exists.",
+        "bounded_synthesis": "Permit only justified transitions with observed realisation and state/effect-aware recovery; use safe reconfiguration phases or earlier binding where appropriate.",
+        "unresolved_remainder": "Adequate plant/observer models and open-world effects remain context-specific.",
+        "cluster_ids": [
+          "SSS-K013",
+          "SSS-K019",
+          "SSS-K020"
+        ]
+      },
+      "original_locator": {
+        "source_archive": "SSS-r16",
+        "source_archive_sha256": "c65b0c70d6937f062b6e54e2fd57a97eb62ff1fde680ee590e08d7027e1c62e9",
+        "archive_member": "cohort_b_work/intake/source_expanded/SSS-S/EVOLVED_SSS_SEMANTIC_ADJUDICATION_RULES.json",
+        "bytes": 80128,
+        "sha256": "2d6a85d6ce3ebe3659282fa5868d8e51d24976149d16ac490236634096ffb9ef",
+        "json_pointer": "/tension_rules/9"
+      },
+      "current_disposition": "RETAIN_BOTH_JUSTIFIED_BRANCHES_AND_CONTEXTUAL_REMAINDER",
+      "native_owner_refs": [
+        "EFFECT",
+        "FUNCTION",
+        "HARD",
+        "RECOVERY",
+        "VERIFIER"
+      ],
+      "current_next_lawful_action": "Apply the original side-specific guards to the actual disputed obligation, consumer and authority; preserve the bounded synthesis and unresolved remainder. Neither side supplies a universal mandate, stopping threshold or new right."
+    },
+    {
+      "id": "SSS-T011",
+      "original": {
+        "tension_id": "SSS-T011",
+        "name": "Automation speed versus acceptance and total cost",
+        "side_a": [
+          "ESA:ESA-054",
+          "ESPLE:ESPLE-047"
+        ],
+        "side_b": [
+          "ESME:ESME-C083",
+          "ESME:ESME-C087",
+          "ESME:ESME-C094",
+          "ESPLE:ESPLE-028"
+        ],
+        "nature_of_tension": "Faster suggestions can increase validation, comprehension or later support costs and cannot authorise their own application.",
+        "side_a_justified_when": "Bounded assistance reduces full task burden with adequate output evidence.",
+        "side_b_justified_when": "Verification, uncertainty or external-action risk exceeds the apparent generation benefit.",
+        "failure_universalising_a": "Fluent output and benchmark passage are promoted into autonomous lifecycle stewardship.",
+        "failure_universalising_b": "An adverse result from one task becomes a universal prohibition of useful assistance.",
+        "bounded_synthesis": "Compare complete bounded workflows and delegate only the supported object/action envelope; retain unresolved long-horizon and replacement claims.",
+        "unresolved_remainder": "No general unattended capability or superior lifecycle regeneration result is established by these inputs.",
+        "cluster_ids": [
+          "SSS-K009",
+          "SSS-K024",
+          "SSS-K026",
+          "SSS-K033"
+        ]
+      },
+      "original_locator": {
+        "source_archive": "SSS-r16",
+        "source_archive_sha256": "c65b0c70d6937f062b6e54e2fd57a97eb62ff1fde680ee590e08d7027e1c62e9",
+        "archive_member": "cohort_b_work/intake/source_expanded/SSS-S/EVOLVED_SSS_SEMANTIC_ADJUDICATION_RULES.json",
+        "bytes": 80128,
+        "sha256": "2d6a85d6ce3ebe3659282fa5868d8e51d24976149d16ac490236634096ffb9ef",
+        "json_pointer": "/tension_rules/10"
+      },
+      "current_disposition": "RETAIN_BOTH_JUSTIFIED_BRANCHES_AND_CONTEXTUAL_REMAINDER",
+      "native_owner_refs": [
+        "BENEFIT",
+        "CHILD",
+        "CHOICE",
+        "CLAIMS",
+        "CONTROL",
+        "EFFECT",
+        "EVIDENCE",
+        "FUNCTION",
+        "FUTURE",
+        "HARD",
+        "INDEPENDENCE"
+      ],
+      "current_next_lawful_action": "Apply the original side-specific guards to the actual disputed obligation, consumer and authority; preserve the bounded synthesis and unresolved remainder. Neither side supplies a universal mandate, stopping threshold or new right."
+    },
+    {
+      "id": "SSS-T012",
+      "original": {
+        "tension_id": "SSS-T012",
+        "name": "Individually justified controls versus combined burden",
+        "side_a": [
+          "ESA:ESA-028",
+          "ESME:ESME-C039",
+          "ESPLE:ESPLE-039"
+        ],
+        "side_b": [
+          "ESA:ESA-056",
+          "ESME:ESME-C105",
+          "ESPLE:ESPLE-061"
+        ],
+        "nature_of_tension": "Several local controls can duplicate evidence, conflict or consume the capacity needed to protect the system.",
+        "side_a_justified_when": "Each control protects a live consequential obligation not adequately discharged elsewhere.",
+        "side_b_justified_when": "A combined arrangement is redundant, dominated, obsolete or unsustainably costly.",
+        "failure_universalising_a": "Assurance accumulates without consumers, suppressing useful work and hiding conflicting rules.",
+        "failure_universalising_b": "Cost cutting removes rare but necessary protection and calls that proportionality.",
+        "bounded_synthesis": "Assess the combined arrangement, preserve the protected outcome, and consolidate, substitute or retire only with a residual-obligation account.",
+        "unresolved_remainder": "No empirical optimum for the complete SSS control arrangement is available.",
+        "cluster_ids": [
+          "SSS-K011",
+          "SSS-K023",
+          "SSS-K026",
+          "SSS-K032"
+        ]
+      },
+      "original_locator": {
+        "source_archive": "SSS-r16",
+        "source_archive_sha256": "c65b0c70d6937f062b6e54e2fd57a97eb62ff1fde680ee590e08d7027e1c62e9",
+        "archive_member": "cohort_b_work/intake/source_expanded/SSS-S/EVOLVED_SSS_SEMANTIC_ADJUDICATION_RULES.json",
+        "bytes": 80128,
+        "sha256": "2d6a85d6ce3ebe3659282fa5868d8e51d24976149d16ac490236634096ffb9ef",
+        "json_pointer": "/tension_rules/11"
+      },
+      "current_disposition": "RETAIN_BOTH_JUSTIFIED_BRANCHES_AND_CONTEXTUAL_REMAINDER",
+      "native_owner_refs": [
+        "BENEFIT",
+        "CHOICE",
+        "CONTROL",
+        "HANDOFF",
+        "HARD",
+        "PLAN",
+        "RECOVERY",
+        "VERIFIER"
+      ],
+      "current_next_lawful_action": "Apply the original side-specific guards to the actual disputed obligation, consumer and authority; preserve the bounded synthesis and unresolved remainder. Neither side supplies a universal mandate, stopping threshold or new right."
+    },
+    {
+      "id": "SSS-T013",
+      "original": {
+        "tension_id": "SSS-T013",
+        "name": "Synchronous shared propagation versus independent releases",
+        "side_a": [
+          "ESA:ESA-035",
+          "ESPLE:ESPLE-032"
+        ],
+        "side_b": [
+          "ESME:ESME-C029",
+          "ESME:ESME-C076",
+          "ESPLE:ESPLE-033"
+        ],
+        "nature_of_tension": "A shared fix can benefit all products but simultaneous rollout may be infeasible or amplify a common fault.",
+        "side_a_justified_when": "A tightly coupled supported obligation requires coordinated activation.",
+        "side_b_justified_when": "Products have independent acceptable schedules and compatible older baselines remain supportable.",
+        "failure_universalising_a": "One slow or exceptional product blocks urgent justified repairs everywhere.",
+        "failure_universalising_b": "Untracked skew leaves products without an applicable fix or valid support path.",
+        "bounded_synthesis": "Bind each propagation decision to actual product/baseline evidence and communicate the compatible independent or coordinated path.",
+        "unresolved_remainder": "Actual support horizon, release capacity and consumer reach are not determined by this synthesis.",
+        "cluster_ids": [
+          "SSS-K019",
+          "SSS-K021",
+          "SSS-K022",
+          "SSS-K023"
+        ]
+      },
+      "original_locator": {
+        "source_archive": "SSS-r16",
+        "source_archive_sha256": "c65b0c70d6937f062b6e54e2fd57a97eb62ff1fde680ee590e08d7027e1c62e9",
+        "archive_member": "cohort_b_work/intake/source_expanded/SSS-S/EVOLVED_SSS_SEMANTIC_ADJUDICATION_RULES.json",
+        "bytes": 80128,
+        "sha256": "2d6a85d6ce3ebe3659282fa5868d8e51d24976149d16ac490236634096ffb9ef",
+        "json_pointer": "/tension_rules/12"
+      },
+      "current_disposition": "RETAIN_BOTH_JUSTIFIED_BRANCHES_AND_CONTEXTUAL_REMAINDER",
+      "native_owner_refs": [
+        "CHILD",
+        "CHOICE",
+        "CONTROL",
+        "EFFECT",
+        "FUNCTION",
+        "HANDOFF",
+        "LANDED",
+        "RECOVERY",
+        "VERIFIER"
+      ],
+      "current_next_lawful_action": "Apply the original side-specific guards to the actual disputed obligation, consumer and authority; preserve the bounded synthesis and unresolved remainder. Neither side supplies a universal mandate, stopping threshold or new right."
+    },
+    {
+      "id": "SSS-T014",
+      "original": {
+        "tension_id": "SSS-T014",
+        "name": "Local formal guarantees versus global progress",
+        "side_a": [
+          "ESA:ESA-068",
+          "ESPLE:ESPLE-045"
+        ],
+        "side_b": [
+          "ESA:ESA-047",
+          "ESME:ESME-C104"
+        ],
+        "nature_of_tension": "Wright deadlock freedom and supervisory nonblocking have different semantics; neither automatically establishes progress of their coupled execution.",
+        "side_a_justified_when": "The local theorem's formal conditions and implementation correspondence are actually met.",
+        "side_b_justified_when": "A composite progress or safety obligation concerns interactions outside either local model.",
+        "failure_universalising_a": "Local theorems are conjoined into an unsupported global liveness guarantee.",
+        "failure_universalising_b": "Useful bounded formal results are discarded merely because they do not prove the whole system.",
+        "bounded_synthesis": "Keep local results with their assumptions; separately model or constrain relevant coupled states and the actual progress obligation.",
+        "unresolved_remainder": "No frozen common plant, scheduler/fairness assumption or refinement proof decides the general theorem-composition question.",
+        "cluster_ids": [
+          "SSS-K017",
+          "SSS-K019",
+          "SSS-K020"
+        ]
+      },
+      "original_locator": {
+        "source_archive": "SSS-r16",
+        "source_archive_sha256": "c65b0c70d6937f062b6e54e2fd57a97eb62ff1fde680ee590e08d7027e1c62e9",
+        "archive_member": "cohort_b_work/intake/source_expanded/SSS-S/EVOLVED_SSS_SEMANTIC_ADJUDICATION_RULES.json",
+        "bytes": 80128,
+        "sha256": "2d6a85d6ce3ebe3659282fa5868d8e51d24976149d16ac490236634096ffb9ef",
+        "json_pointer": "/tension_rules/13"
+      },
+      "current_disposition": "RETAIN_BOTH_JUSTIFIED_BRANCHES_AND_CONTEXTUAL_REMAINDER",
+      "native_owner_refs": [
+        "EFFECT",
+        "EVIDENCE",
+        "FUNCTION",
+        "HARD",
+        "RECOVERY",
+        "VERIFIER"
+      ],
+      "current_next_lawful_action": "Apply the original side-specific guards to the actual disputed obligation, consumer and authority; preserve the bounded synthesis and unresolved remainder. Neither side supplies a universal mandate, stopping threshold or new right."
+    },
+    {
+      "id": "SSS-T015",
+      "original": {
+        "tension_id": "SSS-T015",
+        "name": "Termination versus enduring support and preservation",
+        "side_a": [
+          "ESA:ESA-051",
+          "ESME:ESME-C078",
+          "ESPLE:ESPLE-061"
+        ],
+        "side_b": [
+          "ESME:ESME-C058",
+          "ESME:ESME-C079",
+          "ESPLE:ESPLE-033"
+        ],
+        "nature_of_tension": "Removing a route or feature can reduce cost while older products, records or recovery procedures still depend on it.",
+        "side_a_justified_when": "Its live obligations have ended or are explicitly transferred.",
+        "side_b_justified_when": "An actual supported product or declared preservation purpose still requires the object.",
+        "failure_universalising_a": "Deletion strands historical or supported consumers and falsely declares completion.",
+        "failure_universalising_b": "Everything is preserved as a live service indefinitely with no continuing purpose.",
+        "bounded_synthesis": "Distinguish new-product admission, support, running operation and historical retrieval; retire each on its own observed witness.",
+        "unresolved_remainder": "Hidden consumers and the horizon of a legitimate retention obligation may remain uncertain.",
+        "cluster_ids": [
+          "SSS-K013",
+          "SSS-K023",
+          "SSS-K028"
+        ]
+      },
+      "original_locator": {
+        "source_archive": "SSS-r16",
+        "source_archive_sha256": "c65b0c70d6937f062b6e54e2fd57a97eb62ff1fde680ee590e08d7027e1c62e9",
+        "archive_member": "cohort_b_work/intake/source_expanded/SSS-S/EVOLVED_SSS_SEMANTIC_ADJUDICATION_RULES.json",
+        "bytes": 80128,
+        "sha256": "2d6a85d6ce3ebe3659282fa5868d8e51d24976149d16ac490236634096ffb9ef",
+        "json_pointer": "/tension_rules/14"
+      },
+      "current_disposition": "RETAIN_BOTH_JUSTIFIED_BRANCHES_AND_CONTEXTUAL_REMAINDER",
+      "native_owner_refs": [
+        "BENEFIT",
+        "CHOICE",
+        "CONTROL",
+        "EFFECT",
+        "FUNCTION",
+        "HANDOFF",
+        "RECOVERY"
+      ],
+      "current_next_lawful_action": "Apply the original side-specific guards to the actual disputed obligation, consumer and authority; preserve the bounded synthesis and unresolved remainder. Neither side supplies a universal mandate, stopping threshold or new right."
+    },
+    {
+      "id": "SSS-T016",
+      "original": {
+        "tension_id": "SSS-T016",
+        "name": "Counterexample challenge versus finite inquiry capacity",
+        "side_a": [
+          "ESA:ESA-015",
+          "ESME:ESME-C022",
+          "ESPLE:ESPLE-024"
+        ],
+        "side_b": [
+          "ESME:ESME-C011",
+          "ESME:ESME-C105",
+          "ESPLE:ESPLE-025",
+          "ESPLE:ESPLE-040"
+        ],
+        "nature_of_tension": "Searching for consequential omissions improves scope but can expand without bound in an open environment.",
+        "side_a_justified_when": "A plausible missed effect could change the decision or violate a supported obligation.",
+        "side_b_justified_when": "Further inquiry is dominated or unsupported, and the remaining claim can be safely narrowed or the action constrained.",
+        "failure_universalising_a": "The system cannot take any bounded action because unknown unknowns are treated as an obligation to enumerate everything.",
+        "failure_universalising_b": "A budget cutoff is misrepresented as proof that no consequential omissions exist.",
+        "bounded_synthesis": "State the finite examined envelope, unresolved remainder and action restriction; choose a cheaper or no-change branch where assurance is inadequate.",
+        "unresolved_remainder": "No universal stopping rule eliminates open-world uncertainty.",
+        "cluster_ids": [
+          "SSS-K004",
+          "SSS-K006",
+          "SSS-K018",
+          "SSS-K032",
+          "SSS-K033"
+        ]
+      },
+      "original_locator": {
+        "source_archive": "SSS-r16",
+        "source_archive_sha256": "c65b0c70d6937f062b6e54e2fd57a97eb62ff1fde680ee590e08d7027e1c62e9",
+        "archive_member": "cohort_b_work/intake/source_expanded/SSS-S/EVOLVED_SSS_SEMANTIC_ADJUDICATION_RULES.json",
+        "bytes": 80128,
+        "sha256": "2d6a85d6ce3ebe3659282fa5868d8e51d24976149d16ac490236634096ffb9ef",
+        "json_pointer": "/tension_rules/15"
+      },
+      "current_disposition": "RETAIN_BOTH_JUSTIFIED_BRANCHES_AND_CONTEXTUAL_REMAINDER",
+      "native_owner_refs": [
+        "BENEFIT",
+        "CLAIMS",
+        "CONTROL",
+        "EVIDENCE",
+        "HARD",
+        "INDEPENDENCE",
+        "MAP",
+        "MAP_LIMIT",
+        "PLAN",
+        "VERIFIER"
+      ],
+      "current_next_lawful_action": "Apply the original side-specific guards to the actual disputed obligation, consumer and authority; preserve the bounded synthesis and unresolved remainder. Neither side supplies a universal mandate, stopping threshold or new right."
+    }
+  ]
+}
