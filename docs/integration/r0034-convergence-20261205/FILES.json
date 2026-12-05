@@ -1,0 +1,104 @@
+{
+  "schema": "r0034.recovered-convergence-files.v1",
+  "source_commit": "1de9ced29e9e61ab150ad0000392a53baa10ef02",
+  "source_tree": "01ac1ebb3c96f9cf4be177eda5db40c6368eab9d",
+  "files": [
+    {
+      "path": "ARTIFACTS.json",
+      "bytes": 1034,
+      "sha256": "4de794a1987fe9df8d6edceec994b61c255648263750c7ff1f8cb4dc622f13e7"
+    },
+    {
+      "path": "CONTROLLER-DISCOVERY.json",
+      "bytes": 465,
+      "sha256": "c09ea03cdca0010cd757ccb9db09358ed49214fef1b172a012580324f93559f4"
+    },
+    {
+      "path": "GUIDE-REVIEW.md",
+      "bytes": 7681,
+      "sha256": "38124f354dbf4107a5b0b966241f733490cb6e7b84a7d8e4f2871d1774b2006d"
+    },
+    {
+      "path": "IMPLEMENTAUDIT.plugin.zip",
+      "bytes": 652492,
+      "sha256": "3a7e8bc0552d4b692926573986ecb3a65c9d1c5a1879b8436f0171391f968801"
+    },
+    {
+      "path": "IMPLEMENTAUDIT.skill",
+      "bytes": 652888,
+      "sha256": "06c15ee72cc1a67108bd22961b50a0789b5c6befedfed1e4c0695e179b41d02c"
+    },
+    {
+      "path": "INDEPENDENT-REVIEW.md",
+      "bytes": 12818,
+      "sha256": "de6658171ba97afa4bb5359096fab9b277a27f844404ddf1cc5d7242aca3e092"
+    },
+    {
+      "path": "LOCAL-QUALIFICATION.json",
+      "bytes": 1082,
+      "sha256": "37577388f409ead8b60d166778261e1e2f1aa5cb0d5b3fbc04efaf588c4df410"
+    },
+    {
+      "path": "POST-OUTAGE-RECONCILIATION.json",
+      "bytes": 2821,
+      "sha256": "ce928cdc695e4f0310a0db0f728fc6ff33c1c24cc6d503ecb0d0728b7bf0fd50"
+    },
+    {
+      "path": "PROJECTION-REVIEW.md",
+      "bytes": 3495,
+      "sha256": "03d889f4dcab60ac521c8dcb15854951abd4d1fceee174e19ea077e4fe4e5f33"
+    },
+    {
+      "path": "PUBLICATION-AUTHORITY.json",
+      "bytes": 1561,
+      "sha256": "c9b20dcf9cd57b57a44dde0b568d38f5c879f8c98381efe2fea586125340dfa9"
+    },
+    {
+      "path": "RECOVERED-SOURCE.bundle",
+      "bytes": 183313,
+      "sha256": "c5a41ddfeb43cc8a612ea1fe80a0b4bb136ebea4be9c0b782fe3e28b9e891176"
+    },
+    {
+      "path": "RECOVERED-SOURCE.json",
+      "bytes": 652,
+      "sha256": "7befab6b453ea61ee37eb726acb3bbc62003adcb976087828253dd7173aed262"
+    },
+    {
+      "path": "REPORT.md",
+      "bytes": 11940,
+      "sha256": "0bb776b803012bf7c2dadff89eca455719c81c70bff4f11af26f50e6685a655f"
+    },
+    {
+      "path": "SOURCE-RECOVERY.json",
+      "bytes": 2575,
+      "sha256": "9e284c9825a5b35dcdf618011be8cef139dd4abf314c8df82119ef3d12458d72"
+    },
+    {
+      "path": "SOURCE-from-root-v9.patch",
+      "bytes": 118997,
+      "sha256": "dd657f3d751fcc4a8fadfc17449b5f2ef8b47635d3cfcebde149f3ee93ca4342"
+    },
+    {
+      "path": "STAGING-VALIDATION.json",
+      "bytes": 14968,
+      "sha256": "05e293d207024c99d7d02ec4d2d3cf8df253a692c82cc9e6052115f58e2c20a7"
+    },
+    {
+      "path": "decision-preparation.tar.gz",
+      "bytes": 17308,
+      "sha256": "c5b34796ee26761b243e888bbb3fd2bc8b331c2b3628b21f0f7cc491000cee62"
+    },
+    {
+      "path": "independent-review-and-recovery.tar.gz",
+      "bytes": 927266,
+      "sha256": "f52582c01a5b18afc5cc0bf695f11e716f65ee1de93f777c271f1fd63b687a32"
+    },
+    {
+      "path": "qualification-raw.tar.gz",
+      "bytes": 15056,
+      "sha256": "04cbb9cca22173a323e5350cdd198c611a62c0af54c95d8ab5cc5024c4a96d9c"
+    }
+  ],
+  "files_json_self_listed": false,
+  "private_account_source_or_rollback_archive_included": false
+}

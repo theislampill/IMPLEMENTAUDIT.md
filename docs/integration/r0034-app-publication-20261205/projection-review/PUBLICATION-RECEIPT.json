@@ -1,0 +1,1596 @@
+{
+  "archives": [
+    {
+      "artifact": "IMPLEMENTAUDIT.plugin.zip",
+      "baseline_1de_archive": {
+        "bytes": 652492,
+        "sha256": "3a7e8bc0552d4b692926573986ecb3a65c9d1c5a1879b8436f0171391f968801"
+      },
+      "bytes": 652491,
+      "cap": 655360,
+      "changed_members": [
+        "IMPLEMENTAUDIT_INVENTORY.json"
+      ],
+      "headroom_to_cap": 2869,
+      "inventory": {
+        "bytes": 14975,
+        "sha256": "6c013ff02ee09279d95b55d4eaeff00ff463d81a0db1bd8390d6e063e040d9a7"
+      },
+      "inventory_only_exact_commit_substitution": true,
+      "inventory_source": {
+        "commit": "2ff3c94fe495a7ed2d399973f249eb06541c74be",
+        "tree": "01ac1ebb3c96f9cf4be177eda5db40c6368eab9d",
+        "worktree_state": "clean"
+      },
+      "margin_after_required_reserve": 869,
+      "members": [
+        {
+          "bytes": 351,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o644",
+          "path": ".claude-plugin/marketplace.json",
+          "sha256": "baa07799a3061c8b99d286472e43ce1263655f4064447c07141d9503ab24b544",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 217,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o644",
+          "path": ".claude-plugin/plugin.json",
+          "sha256": "858a0c4751581c08964d52bcd47bd04cc805e91abf672a6711a58acda34aaf70",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 922,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o644",
+          "path": ".codex-plugin/plugin.json",
+          "sha256": "4c527c0d567d74bd6d61294e6ce81db8c7cd8b674141d40ff069d4e3d82d664d",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 14975,
+          "bytes_equal_to_1de": false,
+          "inventory_row_matches": false,
+          "mode": "0o644",
+          "path": "IMPLEMENTAUDIT_INVENTORY.json",
+          "sha256": "6c013ff02ee09279d95b55d4eaeff00ff463d81a0db1bd8390d6e063e040d9a7",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 4689,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o644",
+          "path": "IMPLEMENTAUDIT_PACKAGE.json",
+          "sha256": "4cf6dc2dd0dc1a8b030958d131f85c9b91a61aa36be4659bbc2aa7d705f309e8",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 2950,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o644",
+          "path": "skills/audit-andon/SKILL.md",
+          "sha256": "15beaf5a6209000d1f2dbfd23ba0aa29cce425cf01dcd7fd9b4804d4e0e7bd68",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 2039,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o644",
+          "path": "skills/audit-assess/SKILL.md",
+          "sha256": "6f5d5738b9efd5fa5d4c35868400220458a2f81179d4081fce508ef65c3f72e4",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 6072,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o644",
+          "path": "skills/audit-implement/SKILL.md",
+          "sha256": "434b8383f3b26b1740e396abbf9652e7ae2951270c2531bc90799f3c09d9d0be",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 3858,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o644",
+          "path": "skills/audit-state/SKILL.md",
+          "sha256": "14caf13c42a49b335197fb24a632a9fb3ebc51b26947f311cde4a7e5b6b05a8d",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 21251,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o644",
+          "path": "skills/implementaudit/SKILL.md",
+          "sha256": "043f4cc0b615916a66c5e342fc0accf2c135e50d2425b0af1814de60a08b7b1c",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 14156,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o644",
+          "path": "skills/implementaudit/references/audit-category-matrix.md",
+          "sha256": "d67a3ef3fb6a484c8360b4c031da40b5329030b6bc0c3a5b99e56cc58b1bcf79",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 20942,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o644",
+          "path": "skills/implementaudit/references/audit-playbook.md",
+          "sha256": "bda7234a0c1e79b8b3f479904fcafbd72e83ed2f2a29c3936cca2faeef909a74",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 3844,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o644",
+          "path": "skills/implementaudit/references/canonical-state-ref-namespaces.json",
+          "sha256": "c03764f0043240cc742ff5f6fce60ccdaceda5ee774e39750693fa6601c3d390",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 25561,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o644",
+          "path": "skills/implementaudit/references/canonical-state-rotation.md",
+          "sha256": "db72ee6b5cb7550ce02b232a29e2c8c72f8d6bf0d312e475ba4c0efaa01f2f6a",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 19535,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o644",
+          "path": "skills/implementaudit/references/child-agents.md",
+          "sha256": "7becbb9b00b0e6a065bd0c94e75b3d195c4547d7d8569b721f185966de7fa103",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 24685,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o644",
+          "path": "skills/implementaudit/references/continuity.md",
+          "sha256": "b62348f4497d50cbf5250035cb8f43a2a707dc6f9c315a9374b3a2e16e8d76ce",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 8668,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o644",
+          "path": "skills/implementaudit/references/convergence-mode.md",
+          "sha256": "ecef97598b378e0b34efe988da5237b15fd2af9052cd90d8b0ab857903088f69",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 6895,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o644",
+          "path": "skills/implementaudit/references/goal-format.md",
+          "sha256": "193d29e93bc590d355b5a2f28e8c12a1b9bc27689fb64e1a80c14cfda1190ef9",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 14495,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o644",
+          "path": "skills/implementaudit/references/host-session-binding.md",
+          "sha256": "3cc8bdf05812159485ba14f36dd468f9d8b6203ab3131dc3155384ce1dcf1bc4",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 1265,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o644",
+          "path": "skills/implementaudit/references/identity-namespaces.json",
+          "sha256": "d47300b2a29d8b5018619faa39076c662f5a639c608b5c3e63b36edcaacec5cb",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 18210,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o644",
+          "path": "skills/implementaudit/references/issue-ready-work-orders.md",
+          "sha256": "fc9bf75e9a4274af94b6df4ffc863eeae54dc096ea1422db5740b96030493b04",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 22779,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o644",
+          "path": "skills/implementaudit/references/lean-operating-discipline.md",
+          "sha256": "8263fc06e6bc391e3e4affde3d3953dee4c2b24eb223f0d2cde8c807402591d2",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 27636,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o644",
+          "path": "skills/implementaudit/references/phase-design.md",
+          "sha256": "28502d47f27007493bd7fbe8c4ed0b7d0dff1a078c785e17a9a9d58b604717d6",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 32365,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o644",
+          "path": "skills/implementaudit/references/plan-lifecycle.md",
+          "sha256": "1e283fec5f5b78b8a5ea5bbbfedfa452df516f8a5f5bbcfbb816f54603d5a6fa",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 28295,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o644",
+          "path": "skills/implementaudit/references/planning-depth.md",
+          "sha256": "d6602eb23dad1f5be7eaa81663cf2df7068d1f3fbf2a0ce0aae50d0f92fb7158",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 51915,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o644",
+          "path": "skills/implementaudit/references/repo-state-comparison.md",
+          "sha256": "351db55aa720c443cb32597d64abee816534cf40690b29a0b4a2c5d90f479019",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 33351,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o644",
+          "path": "skills/implementaudit/references/routing.md",
+          "sha256": "cc9507aa1df1f305290d1999f7067c8605956cf93eced7d3f2e50ac02f879b2b",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 5673,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o644",
+          "path": "skills/implementaudit/references/sidecars.md",
+          "sha256": "6ee357d04dd0321c13fd56436a0efa30341423742afeb0e3669dab81929d38e7",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 4877,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o644",
+          "path": "skills/implementaudit/references/terminology-integration.md",
+          "sha256": "dc1022fa37731104bc094844c94d867095747f157c61046bbd4fc4c8f6afceb5",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 40956,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o644",
+          "path": "skills/implementaudit/references/transcript-contract.md",
+          "sha256": "35b0be41b5b00d5c5ff700358d900c94a3d43802213e0a3727250b4826bad8fd",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 7038,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o644",
+          "path": "skills/implementaudit/references/work-graph-contract.md",
+          "sha256": "e7b8ab734743e15e453f40984868650b04ec1f850687785de855d39edce2bb9f",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 115042,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o755",
+          "path": "skills/implementaudit/scripts/apply-observed-mutation.sh",
+          "sha256": "0e893c6218c8105eb575630fa8fdad10ae3238b31f4fc08845b7ed540d67e590",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 36367,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o755",
+          "path": "skills/implementaudit/scripts/canonical_custody.py",
+          "sha256": "d52369e56c9e06d0b10b43ddffbae8f353c37b53aac8f7642bbaea356c31a389",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 94767,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o755",
+          "path": "skills/implementaudit/scripts/canonical_hot_projection.py",
+          "sha256": "6ff0fe3414f1f5af67f5cdb099062985852adabb81669acff864a625727d6254",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 27931,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o755",
+          "path": "skills/implementaudit/scripts/canonical_rotation_inputs.py",
+          "sha256": "33c9ae520aa7c9695a03a6849e8eb8a919449f2c6af36ac0bf757eb901ba91e3",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 17837,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o755",
+          "path": "skills/implementaudit/scripts/check-authorization-binding.sh",
+          "sha256": "ce41e7306b7b11f5dde4844fd753ec77965ec04f15f0d8dfef4e9684a7c9d2e3",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 96833,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o755",
+          "path": "skills/implementaudit/scripts/check-closure-surface.sh",
+          "sha256": "4087a8bcdbda3049a5907ae8c1d113c993261bfce6ff7a321660ec0996d02dd9",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 5208,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o755",
+          "path": "skills/implementaudit/scripts/check-duplication-parity.sh",
+          "sha256": "b76e8f851f7849c28f631dbc00f400beb749c2ee13d73612b4bef15e246da9b7",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 44602,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o755",
+          "path": "skills/implementaudit/scripts/check-evidence-anchor.sh",
+          "sha256": "960d23f288d02ebd9f6a78c69a63e9db7c87d655178cf415d14a08f519dab735",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 18913,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o755",
+          "path": "skills/implementaudit/scripts/check-handoff-packet.sh",
+          "sha256": "0b7d67fa3529cf7f53417ef1acd54b7d29228139cabeef8717dc39c28abd6120",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 11417,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o755",
+          "path": "skills/implementaudit/scripts/check-lesson-lift.sh",
+          "sha256": "d73a873b63fe4efc7a5dadcc7b45043b68242c0afedbae6b5eb6cdf6a2630e9a",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 6560,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o755",
+          "path": "skills/implementaudit/scripts/check-respec-impact-set.sh",
+          "sha256": "313e8e4173139a10c79822f6a2cd6cb59925fd45a36c66c06649cc89566d9a38",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 261198,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o755",
+          "path": "skills/implementaudit/scripts/claim-run-rotation.py",
+          "sha256": "cb81688343e714ef5307718d7b292488a8e200a60753d6157c9ff7ff8c4d7125",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 33179,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o755",
+          "path": "skills/implementaudit/scripts/claim-run.sh",
+          "sha256": "0eff54de7b644941f85fa7341672234a9e759a65b604e2563cf8e9f07d8a8b73",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 204895,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o755",
+          "path": "skills/implementaudit/scripts/compile-work-graph.py",
+          "sha256": "d3ea25a879fd28c57cee04fc9a00235fa695271c10db82105e5d8b422a8a0a19",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 5668,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o755",
+          "path": "skills/implementaudit/scripts/custody-append.sh",
+          "sha256": "8cddcbd9891e29b368c928615915bf70a308be7ffb2515673419c30f163cc762",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 7221,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o755",
+          "path": "skills/implementaudit/scripts/detect-env.sh",
+          "sha256": "637f1141836e19dc610d45a3f97f8c7c31e263cc57e269811f8a81a6f4ddf516",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 3601,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o755",
+          "path": "skills/implementaudit/scripts/detect-stack.sh",
+          "sha256": "2cc0ec03f7c07272bd90ca437a0efd91e13852ca82ad2dabfe9c482f7f6b86f2",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 65831,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o755",
+          "path": "skills/implementaudit/scripts/host-session-binding.py",
+          "sha256": "f37015a4256d5d8eb45938b6b5ccf2a55a21750ae0f96010b100d4b23f6a1cdf",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 35420,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o755",
+          "path": "skills/implementaudit/scripts/host-stop-interlock.py",
+          "sha256": "75e4cf425d2261241b0546fd3d2f5901d8e76dcc0b25571e5071e50e64be695c",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 2459,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o755",
+          "path": "skills/implementaudit/scripts/lane-survivor-inventory.sh",
+          "sha256": "20386cd717f502c237abd47554dcf81bc91d968ae5789d9beb0349c2f3300d45",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 2615,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o755",
+          "path": "skills/implementaudit/scripts/map-pin-chain.sh",
+          "sha256": "d45838f0bc81ff43cf0d8b0728a02f88791bd9bcee92825da86d9ce2a2e4ea74",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 27024,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o755",
+          "path": "skills/implementaudit/scripts/read-canonical-pair.py",
+          "sha256": "733964e51ed4d65ebf8bdfba0e63cae1942e3697cab6a5cb95825d1a62f97b8c",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 24515,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o755",
+          "path": "skills/implementaudit/scripts/repo-state.sh",
+          "sha256": "12ff66dc1a71becd866ecba70cc53c6ebd6e7f666ddd6f1cee1df53119bcc021",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 6787,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o755",
+          "path": "skills/implementaudit/scripts/resolve-durable-identity.py",
+          "sha256": "cc61d49eb06af30db10ec34c586acc505d559b347fe63123ba17da7e079dd203",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 27467,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o755",
+          "path": "skills/implementaudit/scripts/resolve-internal-skill.py",
+          "sha256": "00c208d1fbc5340465778277dab035497e317a0485d94bc2404429894c7c5304",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 127141,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o755",
+          "path": "skills/implementaudit/scripts/rotate-canonical-state.py",
+          "sha256": "008d63f41e647c85fa0b2d7ce3d8ceb02e5d4a587dd5a6213969446fb62a9a08",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 288896,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o755",
+          "path": "skills/implementaudit/scripts/route-ordinary.py",
+          "sha256": "8f32dc78e50ce921aa320f289c145393d73d507fe48821290369ecb263e2c840",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 5191,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o755",
+          "path": "skills/implementaudit/scripts/route_request_policy.py",
+          "sha256": "ea69123930803e428630b51565b6c7f58d079262f3feda34d95c31f0fdd6375f",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 7281,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o755",
+          "path": "skills/implementaudit/scripts/summarize-repo.sh",
+          "sha256": "4a0a70ed4c587bce6dde7de3f4094a35b5b69553f3250291850c0e824ecf241c",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 13460,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o755",
+          "path": "skills/implementaudit/scripts/validate-audit-implement-return.py",
+          "sha256": "170699fc3571640f67223f2a80fd9ba42ecc79b498f1f14c0292c53e5b599301",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 1673,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o755",
+          "path": "skills/implementaudit/scripts/validate-audit-spec.sh",
+          "sha256": "f0b88b4b2d2745eb2df1f339b5daaa1bf7d20a148b4ecccb3de7d9c0de0074d7",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 44223,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o755",
+          "path": "skills/implementaudit/scripts/validate-phase.sh",
+          "sha256": "ce9a299f6259834a4e77c2e92d59dfdad3317d0b8861f044cd080c7456e3f4b3",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 126687,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o755",
+          "path": "skills/implementaudit/scripts/validate-run-root.sh",
+          "sha256": "14dd009ba3a28fbb63449a50e48b7b81debb057d0d9af1e4b44e985f1ab82961",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 74549,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o644",
+          "path": "skills/implementaudit/templates/PROTOCOL.md",
+          "sha256": "ecb9b576227d334d3abf6a0a72dab9bfaa73647c872cde19000cf0b0ad65b767",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 3512,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o644",
+          "path": "skills/implementaudit/templates/ROADMAP.md",
+          "sha256": "abdaec32627231b55b545849cbac3176f499f74359aeece9af0a2a866ad2543a",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 10089,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o644",
+          "path": "skills/implementaudit/templates/STATE.md",
+          "sha256": "ac756ae16ff6e6c9e4ca9ae467d13746f7ca76f33896c47f6f3f636e59d0543b",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 6380,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o644",
+          "path": "skills/implementaudit/templates/THINKING.md",
+          "sha256": "a3b8ebfdbecacab5d0c24effa565fd799a4eaaeaf5376fe45676132c455326ba",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 4461,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o644",
+          "path": "skills/implementaudit/templates/child-agent-report.md",
+          "sha256": "636112c2b68e6b20849df47afee20b55ee7d706a6074265dc23bb2e8f1344ff4",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 740,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o644",
+          "path": "skills/implementaudit/templates/context.md",
+          "sha256": "19e78a3e6a2e0961fa05d473dca64b723fff7a8fd55cb29080779450cd170f8a",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 4250,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o644",
+          "path": "skills/implementaudit/templates/final-report.md",
+          "sha256": "16fcf56ee68d88b710385dfa4ea57b47fa0f7061dfb812b51f4b9836d28648a9",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 785,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o644",
+          "path": "skills/implementaudit/templates/host-notes.md",
+          "sha256": "294b7b1b8e3e0d24e07dd78fc290f6deade54a4eb5078fd8b0d3cd37b6ab28b8",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 12501,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o644",
+          "path": "skills/implementaudit/templates/phase-goal.txt",
+          "sha256": "1b42247b1aa5cf0fbb2a2de91d3a3d6552087ed178503f3c230d9124f026fe49",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 3188,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o644",
+          "path": "skills/implementaudit/templates/read-only-plan.md",
+          "sha256": "755a122aea31e6118f148839771eeb4d53096b7806095d5b6b2e5086c53670a2",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 1129,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o644",
+          "path": "skills/implementaudit/templates/respec-impact-set.md",
+          "sha256": "e74faf421a4a6e9544669b25f4e3f503179e171ddb0d75aebbd1473e073f4e40",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 763,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o644",
+          "path": "skills/implementaudit/templates/sidecars.md",
+          "sha256": "6ad96c4a0638e62559d20d455d8f27404b3ea504bd68b49d1586440d7695e332",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 997,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o644",
+          "path": "skills/implementaudit/templates/tools.md",
+          "sha256": "904eeefc04ec64b865e6f42fecf8ad4f75077d35eef25279dbfd5d22ec2d046a",
+          "zip_metadata_equal_to_1de": true
+        }
+      ],
+      "members_count": 77,
+      "noninventory_equal_member_count": 76,
+      "required_reserve": 2000,
+      "selected_script_receiving": [
+        {
+          "bytes": 204895,
+          "exact_original_independent_review_bytes": true,
+          "path": "skills/implementaudit/scripts/compile-work-graph.py",
+          "sha256": "d3ea25a879fd28c57cee04fc9a00235fa695271c10db82105e5d8b422a8a0a19"
+        },
+        {
+          "bytes": 261198,
+          "exact_original_independent_review_bytes": true,
+          "path": "skills/implementaudit/scripts/claim-run-rotation.py",
+          "sha256": "cb81688343e714ef5307718d7b292488a8e200a60753d6157c9ff7ff8c4d7125"
+        },
+        {
+          "bytes": 33179,
+          "exact_original_independent_review_bytes": true,
+          "path": "skills/implementaudit/scripts/claim-run.sh",
+          "sha256": "0eff54de7b644941f85fa7341672234a9e759a65b604e2563cf8e9f07d8a8b73"
+        }
+      ],
+      "sha256": "009e9622b50d22197d71e1a9a470eab5d610ee51deb5b0a749fe0eee621e4718"
+    },
+    {
+      "artifact": "IMPLEMENTAUDIT.skill",
+      "baseline_1de_archive": {
+        "bytes": 652888,
+        "sha256": "06c15ee72cc1a67108bd22961b50a0789b5c6befedfed1e4c0695e179b41d02c"
+      },
+      "bytes": 652874,
+      "cap": 655360,
+      "changed_members": [
+        "IMPLEMENTAUDIT_INVENTORY.json"
+      ],
+      "headroom_to_cap": 2486,
+      "inventory": {
+        "bytes": 13194,
+        "sha256": "08a1be14c4d74fda11215e95e34518092d13d8e4f12fbe36c800b9d022833c21"
+      },
+      "inventory_only_exact_commit_substitution": true,
+      "inventory_source": {
+        "commit": "2ff3c94fe495a7ed2d399973f249eb06541c74be",
+        "tree": "01ac1ebb3c96f9cf4be177eda5db40c6368eab9d",
+        "worktree_state": "clean"
+      },
+      "margin_after_required_reserve": 486,
+      "members": [
+        {
+          "bytes": 13194,
+          "bytes_equal_to_1de": false,
+          "inventory_row_matches": false,
+          "mode": "0o644",
+          "path": "IMPLEMENTAUDIT_INVENTORY.json",
+          "sha256": "08a1be14c4d74fda11215e95e34518092d13d8e4f12fbe36c800b9d022833c21",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 4689,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o644",
+          "path": "IMPLEMENTAUDIT_PACKAGE.json",
+          "sha256": "4cf6dc2dd0dc1a8b030958d131f85c9b91a61aa36be4659bbc2aa7d705f309e8",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 21251,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o644",
+          "path": "SKILL.md",
+          "sha256": "043f4cc0b615916a66c5e342fc0accf2c135e50d2425b0af1814de60a08b7b1c",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 2697,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o644",
+          "path": "internal-procedures/audit-andon.md",
+          "sha256": "0b98441580a0b8bb45aa0533bccddabbd468a87abe091e6a04ca4a1fc1884e14",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 1761,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o644",
+          "path": "internal-procedures/audit-assess.md",
+          "sha256": "b79ceb0974025be85675fa896df3dbce596e971ae8f07e48cea4d66ca2bfd9b1",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 5703,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o644",
+          "path": "internal-procedures/audit-implement.md",
+          "sha256": "44423dcfab416f4a72446c13c9de403dcd70c7e5317f974559045b80305284da",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 3474,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o644",
+          "path": "internal-procedures/audit-state.md",
+          "sha256": "dec229a4101d9fe8dfb2af4691d0e917c70de846b8f5429cc514ebe84cd686ae",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 14156,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o644",
+          "path": "references/audit-category-matrix.md",
+          "sha256": "d67a3ef3fb6a484c8360b4c031da40b5329030b6bc0c3a5b99e56cc58b1bcf79",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 20942,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o644",
+          "path": "references/audit-playbook.md",
+          "sha256": "bda7234a0c1e79b8b3f479904fcafbd72e83ed2f2a29c3936cca2faeef909a74",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 3844,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o644",
+          "path": "references/canonical-state-ref-namespaces.json",
+          "sha256": "c03764f0043240cc742ff5f6fce60ccdaceda5ee774e39750693fa6601c3d390",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 25561,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o644",
+          "path": "references/canonical-state-rotation.md",
+          "sha256": "db72ee6b5cb7550ce02b232a29e2c8c72f8d6bf0d312e475ba4c0efaa01f2f6a",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 19535,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o644",
+          "path": "references/child-agents.md",
+          "sha256": "7becbb9b00b0e6a065bd0c94e75b3d195c4547d7d8569b721f185966de7fa103",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 24685,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o644",
+          "path": "references/continuity.md",
+          "sha256": "b62348f4497d50cbf5250035cb8f43a2a707dc6f9c315a9374b3a2e16e8d76ce",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 8668,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o644",
+          "path": "references/convergence-mode.md",
+          "sha256": "ecef97598b378e0b34efe988da5237b15fd2af9052cd90d8b0ab857903088f69",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 6895,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o644",
+          "path": "references/goal-format.md",
+          "sha256": "193d29e93bc590d355b5a2f28e8c12a1b9bc27689fb64e1a80c14cfda1190ef9",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 14495,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o644",
+          "path": "references/host-session-binding.md",
+          "sha256": "3cc8bdf05812159485ba14f36dd468f9d8b6203ab3131dc3155384ce1dcf1bc4",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 1265,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o644",
+          "path": "references/identity-namespaces.json",
+          "sha256": "d47300b2a29d8b5018619faa39076c662f5a639c608b5c3e63b36edcaacec5cb",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 18210,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o644",
+          "path": "references/issue-ready-work-orders.md",
+          "sha256": "fc9bf75e9a4274af94b6df4ffc863eeae54dc096ea1422db5740b96030493b04",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 22779,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o644",
+          "path": "references/lean-operating-discipline.md",
+          "sha256": "8263fc06e6bc391e3e4affde3d3953dee4c2b24eb223f0d2cde8c807402591d2",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 27636,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o644",
+          "path": "references/phase-design.md",
+          "sha256": "28502d47f27007493bd7fbe8c4ed0b7d0dff1a078c785e17a9a9d58b604717d6",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 32365,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o644",
+          "path": "references/plan-lifecycle.md",
+          "sha256": "1e283fec5f5b78b8a5ea5bbbfedfa452df516f8a5f5bbcfbb816f54603d5a6fa",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 28295,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o644",
+          "path": "references/planning-depth.md",
+          "sha256": "d6602eb23dad1f5be7eaa81663cf2df7068d1f3fbf2a0ce0aae50d0f92fb7158",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 52095,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o644",
+          "path": "references/repo-state-comparison.md",
+          "sha256": "2fdf023b5fbdce0096b9b768293f6d9afa285b4005a17ab2899f243a759419fc",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 33351,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o644",
+          "path": "references/routing.md",
+          "sha256": "cc9507aa1df1f305290d1999f7067c8605956cf93eced7d3f2e50ac02f879b2b",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 5673,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o644",
+          "path": "references/sidecars.md",
+          "sha256": "6ee357d04dd0321c13fd56436a0efa30341423742afeb0e3669dab81929d38e7",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 4877,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o644",
+          "path": "references/terminology-integration.md",
+          "sha256": "dc1022fa37731104bc094844c94d867095747f157c61046bbd4fc4c8f6afceb5",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 40956,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o644",
+          "path": "references/transcript-contract.md",
+          "sha256": "35b0be41b5b00d5c5ff700358d900c94a3d43802213e0a3727250b4826bad8fd",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 7038,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o644",
+          "path": "references/work-graph-contract.md",
+          "sha256": "e7b8ab734743e15e453f40984868650b04ec1f850687785de855d39edce2bb9f",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 115042,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o755",
+          "path": "scripts/apply-observed-mutation.sh",
+          "sha256": "0e893c6218c8105eb575630fa8fdad10ae3238b31f4fc08845b7ed540d67e590",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 36367,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o755",
+          "path": "scripts/canonical_custody.py",
+          "sha256": "d52369e56c9e06d0b10b43ddffbae8f353c37b53aac8f7642bbaea356c31a389",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 94767,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o755",
+          "path": "scripts/canonical_hot_projection.py",
+          "sha256": "6ff0fe3414f1f5af67f5cdb099062985852adabb81669acff864a625727d6254",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 27931,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o755",
+          "path": "scripts/canonical_rotation_inputs.py",
+          "sha256": "33c9ae520aa7c9695a03a6849e8eb8a919449f2c6af36ac0bf757eb901ba91e3",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 17837,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o755",
+          "path": "scripts/check-authorization-binding.sh",
+          "sha256": "ce41e7306b7b11f5dde4844fd753ec77965ec04f15f0d8dfef4e9684a7c9d2e3",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 96833,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o755",
+          "path": "scripts/check-closure-surface.sh",
+          "sha256": "4087a8bcdbda3049a5907ae8c1d113c993261bfce6ff7a321660ec0996d02dd9",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 5208,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o755",
+          "path": "scripts/check-duplication-parity.sh",
+          "sha256": "b76e8f851f7849c28f631dbc00f400beb749c2ee13d73612b4bef15e246da9b7",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 44602,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o755",
+          "path": "scripts/check-evidence-anchor.sh",
+          "sha256": "960d23f288d02ebd9f6a78c69a63e9db7c87d655178cf415d14a08f519dab735",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 18913,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o755",
+          "path": "scripts/check-handoff-packet.sh",
+          "sha256": "0b7d67fa3529cf7f53417ef1acd54b7d29228139cabeef8717dc39c28abd6120",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 11417,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o755",
+          "path": "scripts/check-lesson-lift.sh",
+          "sha256": "d73a873b63fe4efc7a5dadcc7b45043b68242c0afedbae6b5eb6cdf6a2630e9a",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 6560,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o755",
+          "path": "scripts/check-respec-impact-set.sh",
+          "sha256": "313e8e4173139a10c79822f6a2cd6cb59925fd45a36c66c06649cc89566d9a38",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 261767,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o755",
+          "path": "scripts/claim-run-rotation.py",
+          "sha256": "4ed86cdd17ee1f88fcd55a6dd4aa0be129acc1d66b456695b1c1ad36e660cd70",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 39489,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o755",
+          "path": "scripts/claim-run.sh",
+          "sha256": "307b83c612c32d0cb7cec46867ad3f1d329c1c4349d2c0d69f9ed18b0a834e5e",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 204895,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o755",
+          "path": "scripts/compile-work-graph.py",
+          "sha256": "d3ea25a879fd28c57cee04fc9a00235fa695271c10db82105e5d8b422a8a0a19",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 5668,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o755",
+          "path": "scripts/custody-append.sh",
+          "sha256": "8cddcbd9891e29b368c928615915bf70a308be7ffb2515673419c30f163cc762",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 7221,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o755",
+          "path": "scripts/detect-env.sh",
+          "sha256": "637f1141836e19dc610d45a3f97f8c7c31e263cc57e269811f8a81a6f4ddf516",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 3601,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o755",
+          "path": "scripts/detect-stack.sh",
+          "sha256": "2cc0ec03f7c07272bd90ca437a0efd91e13852ca82ad2dabfe9c482f7f6b86f2",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 6732,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o755",
+          "path": "scripts/host-runtime-view.py",
+          "sha256": "13e5ab47d5ad2fbb75e0efe4a41848b2502d93b3aad0dd13ac19c922497a650e",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 65831,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o755",
+          "path": "scripts/host-session-binding.py",
+          "sha256": "f37015a4256d5d8eb45938b6b5ccf2a55a21750ae0f96010b100d4b23f6a1cdf",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 35420,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o755",
+          "path": "scripts/host-stop-interlock.py",
+          "sha256": "75e4cf425d2261241b0546fd3d2f5901d8e76dcc0b25571e5071e50e64be695c",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 2459,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o755",
+          "path": "scripts/lane-survivor-inventory.sh",
+          "sha256": "20386cd717f502c237abd47554dcf81bc91d968ae5789d9beb0349c2f3300d45",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 2615,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o755",
+          "path": "scripts/map-pin-chain.sh",
+          "sha256": "d45838f0bc81ff43cf0d8b0728a02f88791bd9bcee92825da86d9ce2a2e4ea74",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 27024,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o755",
+          "path": "scripts/read-canonical-pair.py",
+          "sha256": "733964e51ed4d65ebf8bdfba0e63cae1942e3697cab6a5cb95825d1a62f97b8c",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 24515,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o755",
+          "path": "scripts/repo-state.sh",
+          "sha256": "12ff66dc1a71becd866ecba70cc53c6ebd6e7f666ddd6f1cee1df53119bcc021",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 6787,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o755",
+          "path": "scripts/resolve-durable-identity.py",
+          "sha256": "cc61d49eb06af30db10ec34c586acc505d559b347fe63123ba17da7e079dd203",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 27467,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o755",
+          "path": "scripts/resolve-internal-skill.py",
+          "sha256": "00c208d1fbc5340465778277dab035497e317a0485d94bc2404429894c7c5304",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 127141,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o755",
+          "path": "scripts/rotate-canonical-state.py",
+          "sha256": "008d63f41e647c85fa0b2d7ce3d8ceb02e5d4a587dd5a6213969446fb62a9a08",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 291812,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o755",
+          "path": "scripts/route-ordinary.py",
+          "sha256": "ca6788c2203b9d7772e2b4a5201fcc9489a176757ccda4a2ce7bcde625b7e12f",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 5191,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o755",
+          "path": "scripts/route_request_policy.py",
+          "sha256": "ea69123930803e428630b51565b6c7f58d079262f3feda34d95c31f0fdd6375f",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 7281,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o755",
+          "path": "scripts/summarize-repo.sh",
+          "sha256": "4a0a70ed4c587bce6dde7de3f4094a35b5b69553f3250291850c0e824ecf241c",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 13460,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o755",
+          "path": "scripts/validate-audit-implement-return.py",
+          "sha256": "170699fc3571640f67223f2a80fd9ba42ecc79b498f1f14c0292c53e5b599301",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 1673,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o755",
+          "path": "scripts/validate-audit-spec.sh",
+          "sha256": "f0b88b4b2d2745eb2df1f339b5daaa1bf7d20a148b4ecccb3de7d9c0de0074d7",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 44223,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o755",
+          "path": "scripts/validate-phase.sh",
+          "sha256": "ce9a299f6259834a4e77c2e92d59dfdad3317d0b8861f044cd080c7456e3f4b3",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 126687,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o755",
+          "path": "scripts/validate-run-root.sh",
+          "sha256": "14dd009ba3a28fbb63449a50e48b7b81debb057d0d9af1e4b44e985f1ab82961",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 74549,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o644",
+          "path": "templates/PROTOCOL.md",
+          "sha256": "ecb9b576227d334d3abf6a0a72dab9bfaa73647c872cde19000cf0b0ad65b767",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 3512,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o644",
+          "path": "templates/ROADMAP.md",
+          "sha256": "abdaec32627231b55b545849cbac3176f499f74359aeece9af0a2a866ad2543a",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 10089,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o644",
+          "path": "templates/STATE.md",
+          "sha256": "ac756ae16ff6e6c9e4ca9ae467d13746f7ca76f33896c47f6f3f636e59d0543b",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 6380,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o644",
+          "path": "templates/THINKING.md",
+          "sha256": "a3b8ebfdbecacab5d0c24effa565fd799a4eaaeaf5376fe45676132c455326ba",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 4461,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o644",
+          "path": "templates/child-agent-report.md",
+          "sha256": "636112c2b68e6b20849df47afee20b55ee7d706a6074265dc23bb2e8f1344ff4",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 740,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o644",
+          "path": "templates/context.md",
+          "sha256": "19e78a3e6a2e0961fa05d473dca64b723fff7a8fd55cb29080779450cd170f8a",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 4250,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o644",
+          "path": "templates/final-report.md",
+          "sha256": "16fcf56ee68d88b710385dfa4ea57b47fa0f7061dfb812b51f4b9836d28648a9",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 785,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o644",
+          "path": "templates/host-notes.md",
+          "sha256": "294b7b1b8e3e0d24e07dd78fc290f6deade54a4eb5078fd8b0d3cd37b6ab28b8",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 12501,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o644",
+          "path": "templates/phase-goal.txt",
+          "sha256": "1b42247b1aa5cf0fbb2a2de91d3a3d6552087ed178503f3c230d9124f026fe49",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 3188,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o644",
+          "path": "templates/read-only-plan.md",
+          "sha256": "755a122aea31e6118f148839771eeb4d53096b7806095d5b6b2e5086c53670a2",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 1129,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o644",
+          "path": "templates/respec-impact-set.md",
+          "sha256": "e74faf421a4a6e9544669b25f4e3f503179e171ddb0d75aebbd1473e073f4e40",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 763,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o644",
+          "path": "templates/sidecars.md",
+          "sha256": "6ad96c4a0638e62559d20d455d8f27404b3ea504bd68b49d1586440d7695e332",
+          "zip_metadata_equal_to_1de": true
+        },
+        {
+          "bytes": 997,
+          "bytes_equal_to_1de": true,
+          "inventory_row_matches": true,
+          "mode": "0o644",
+          "path": "templates/tools.md",
+          "sha256": "904eeefc04ec64b865e6f42fecf8ad4f75077d35eef25279dbfd5d22ec2d046a",
+          "zip_metadata_equal_to_1de": true
+        }
+      ],
+      "members_count": 75,
+      "noninventory_equal_member_count": 74,
+      "required_reserve": 2000,
+      "selected_script_receiving": [
+        {
+          "bytes": 204895,
+          "exact_original_independent_review_bytes": true,
+          "path": "scripts/compile-work-graph.py",
+          "sha256": "d3ea25a879fd28c57cee04fc9a00235fa695271c10db82105e5d8b422a8a0a19"
+        },
+        {
+          "bytes": 261767,
+          "exact_original_independent_review_bytes": true,
+          "path": "scripts/claim-run-rotation.py",
+          "sha256": "4ed86cdd17ee1f88fcd55a6dd4aa0be129acc1d66b456695b1c1ad36e660cd70"
+        },
+        {
+          "bytes": 39489,
+          "exact_original_independent_review_bytes": true,
+          "path": "scripts/claim-run.sh",
+          "sha256": "307b83c612c32d0cb7cec46867ad3f1d329c1c4349d2c0d69f9ed18b0a834e5e"
+        }
+      ],
+      "sha256": "5cec2977910e992ecec64e77fb2848607668a78c08b7b4957b503bc9c89fa357"
+    }
+  ],
+  "behavior_tests_rerun": false,
+  "disposition": "PASS_WITHIN_PUBLISHED_SUBJECT_SOURCE_AND_COMPLETE_ARTIFACT_RECEIVING_SCOPE",
+  "historical_source_subjects": {
+    "1de9ced29e9e61ab150ad0000392a53baa10ef02": "PUBLICATION-BASELINE-1DE.json; archive identities apply only to that subject",
+    "eb26c363f3c30515b7e1a093169911297cc19f71": "ARTIFACT-RECEIPT.json; archive identities apply only to that historical subject"
+  },
+  "installed_or_operational_qualification": false,
+  "inventory_changes": "Only the exact old source commit string is replaced with the new source commit in each inventory.",
+  "native_constructor": false,
+  "prior_finite_tests_repeated": false,
+  "product_mutation": false,
+  "report_state": "FINAL",
+  "source_after": {
+    "commit": "2ff3c94fe495a7ed2d399973f249eb06541c74be",
+    "status": "",
+    "tree": "01ac1ebb3c96f9cf4be177eda5db40c6368eab9d"
+  },
+  "source_before": {
+    "commit": "2ff3c94fe495a7ed2d399973f249eb06541c74be",
+    "status": "",
+    "tree": "01ac1ebb3c96f9cf4be177eda5db40c6368eab9d"
+  },
+  "source_objects": {
+    "commit": {
+      "bytes": 1076,
+      "oid": "2ff3c94fe495a7ed2d399973f249eb06541c74be",
+      "parents": [
+        "b627ef29dceb92b506a9f2c2628d8b1b195e9238"
+      ],
+      "raw_capture": "PUBLICATION-COMMIT.raw",
+      "sha256": "7a66ad378ee5af45880dac962920c88166dfa5d4ad32edfb7c2ffd164ab2e6dd"
+    },
+    "complete_tree_equal_to_1de": true,
+    "git_object_ids_independently_recomputed": true,
+    "root_tree": {
+      "bytes": 910,
+      "oid": "01ac1ebb3c96f9cf4be177eda5db40c6368eab9d",
+      "raw_capture": "PUBLICATION-ROOT-TREE.raw",
+      "sha256": "4ac538b03723e8f2e01c45795b3026c6a325292f5e4e701ed4420171c3252de9"
+    }
+  },
+  "source_rows": [
+    {
+      "bytes": 104228,
+      "exact_retained_and_committed_bytes": true,
+      "mode_observed": "0o755",
+      "path": "scripts/package-contract.py",
+      "sha256": "1aa2b540adaa30bea96e7918e05737f7e61192b4e6aea7b33cb448bc1fe06ff4"
+    },
+    {
+      "bytes": 24078,
+      "exact_retained_and_committed_bytes": true,
+      "mode_observed": "0o644",
+      "path": "tests/ordinary-claim-profile.py",
+      "sha256": "93efbb1893d7ede05199c9ec37e37fb34c99136af751a6b3151fa54bfc264b63"
+    },
+    {
+      "bytes": 14634,
+      "exact_retained_and_committed_bytes": true,
+      "mode_observed": "0o644",
+      "path": "tests/ordinary-compiler-observation.py",
+      "sha256": "1b4d4ab313f5735e52cce0cc7125ee480b78a59a014d1ad67bb313b7aab3e545"
+    },
+    {
+      "bytes": 17054,
+      "exact_retained_and_committed_bytes": true,
+      "mode_observed": "0o644",
+      "path": "tests/ordinary-package-projection.py",
+      "sha256": "c41a47280f9eeb250b61805379db970cb0bb2e6aefca99c9ee927ef8d8f16f7f"
+    },
+    {
+      "bytes": 36367,
+      "exact_retained_and_committed_bytes": true,
+      "mode_observed": "0o755",
+      "path": "skills/implementaudit/scripts/canonical_custody.py",
+      "sha256": "d52369e56c9e06d0b10b43ddffbae8f353c37b53aac8f7642bbaea356c31a389"
+    },
+    {
+      "bytes": 292923,
+      "exact_retained_and_committed_bytes": true,
+      "mode_observed": "0o644",
+      "path": "skills/implementaudit/scripts/claim-run-rotation.py",
+      "sha256": "65d904bf1f9c41c5e8dd480cf165ebe5ba845f03c8ae865415b422c642007323"
+    },
+    {
+      "bytes": 39489,
+      "exact_retained_and_committed_bytes": true,
+      "mode_observed": "0o644",
+      "path": "skills/implementaudit/scripts/claim-run.sh",
+      "sha256": "a4d9cf66122781bc43134d0ab6af027d1fba92fb295d2d4822a28ec3e9ab915c"
+    },
+    {
+      "bytes": 261995,
+      "exact_retained_and_committed_bytes": true,
+      "mode_observed": "0o755",
+      "path": "skills/implementaudit/scripts/compile-work-graph.py",
+      "sha256": "873654f68ee074029df44b6bc04e1d296d40d3ec7ea25282e22c9ed4bd91d334"
+    },
+    {
+      "bytes": 247069,
+      "exact_retained_and_committed_bytes": true,
+      "mode_observed": "0o644",
+      "path": "source-peers/native-runtime/skills/implementaudit/scripts/claim-run-rotation.py",
+      "sha256": "60b96654209ffa21091ce0bdcda1135d73ff0c116750842277019a1b26787a4f"
+    },
+    {
+      "bytes": 104155,
+      "exact_retained_and_committed_bytes": true,
+      "mode_observed": "0o644",
+      "path": "source-peers/native-runtime/skills/implementaudit/scripts/claim-run.sh",
+      "sha256": "83411f994564f7d5e87cbfe61ba093bf0bfc338ea6b55b1bf4fa561883b7bd2a"
+    },
+    {
+      "bytes": 261995,
+      "exact_retained_and_committed_bytes": true,
+      "mode_observed": "0o644",
+      "path": "source-peers/route-graph/skills/implementaudit/scripts/compile-work-graph.py",
+      "sha256": "d1994fdb52dbb1ccff74bf84acdbb7cf394dbf1bcf139e70fe2330466be91c11"
+    }
+  ],
+  "source_unchanged": true,
+  "substantive_members_byte_identical_to_1de": 150,
+  "total_members_received": 152,
+  "whole_order_acceptance": false
+}

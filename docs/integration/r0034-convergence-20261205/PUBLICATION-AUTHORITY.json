@@ -1,0 +1,33 @@
+{
+  "schema": "r0034.publication-authorization-reconciliation.v1",
+  "initial_authority": "Owner continuation renews bounded engineering/testing/publication commission",
+  "automatic_review": "Two earlier pushes blocked for missing separate publication approval; no write occurred",
+  "explicit_owner_reply": {
+    "publication_and_draft_pr_update": true,
+    "named_source_commit": "eb26c363f3c30515b7e1a093169911297cc19f71",
+    "condition": "remaining helper gate passes"
+  },
+  "recovery_change": {
+    "new_source_commit": "1de9ced29e9e61ab150ad0000392a53baa10ef02",
+    "new_source_tree": "01ac1ebb3c96f9cf4be177eda5db40c6368eab9d",
+    "ten_engineering_test_pin_files": "exact bytes recovered",
+    "operating_guide": "new15442-byte independently reviewed text; old13840-byte body unavailable",
+    "old_git_commit_object": "unavailable"
+  },
+  "current_new_candidate": {
+    "build": "PASS",
+    "preflight": "8 PASS",
+    "package_wrapper": "PASS121.436s",
+    "helper_wrapper": "PASS615.377s",
+    "all152_archive_members": "independently received"
+  },
+  "remaining_publication_action": "Publish and receive exact recovered source/checkpoint refs, then advance existing draftPR335 and receive the authorized canonical run",
+  "account_or_operation_grant": false,
+  "corrected_explicit_owner_reply": {
+    "approved": true,
+    "source_commit": "1de9ced29e9e61ab150ad0000392a53baa10ef02",
+    "verification_checkpoint": true,
+    "advance_existing_draft_pr": 335,
+    "account_installation_or_operational_use_or_merge_release_acceptance": false
+  }
+}
