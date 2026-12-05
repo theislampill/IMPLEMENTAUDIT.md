@@ -1,0 +1,143 @@
+{
+  "schema": "spr.deferred-current-presentation.v1",
+  "status": "COMPLETE CONCRETE PROPOSED BODIES; actual source/focused report URL independently received. Root still must apply all fresh preimage/subject/retirement guards. No external mutation performed by this reviewer.",
+  "repository": "theislampill/IMPLEMENTAUDIT.md",
+  "required_bindings": {},
+  "sequence": [
+    "Verify actual candidate/tree/parent, unchanged main/base and actual canonical occurrence; bind only observed evidence values.",
+    "Freshly verify PR333 complete body preimage, open/unmerged state and exact99658 head. In one update_pull_request call set body and state=closed; do not change head/base/title or delete the branch.",
+    "Read back PR333 full body and actual closed/unmerged/frozen-head result. Preserve actual closed_at; do not invent it.",
+    "Freshly guard PR340 body preimage and actual new head/base; update only body and verify full readback/open/draft/unmerged state.",
+    "Freshly guard and update339/comment7442275159 only after those actual results; read back full comment. All3 proper issue bodies stay unchanged and OPEN.",
+    "Receive the three current presentation changes and retirement separately; do not repeat the complete census or touch the registry's three issue-body hashes."
+  ],
+  "records": [
+    {
+      "carrier": "pull_request",
+      "number": 333,
+      "expected_preimage": {
+        "bytes": 17354,
+        "sha256": "b3898cc286d3e39960ed97678087a681acf67d9748caf3ee7ee346de01858dc3"
+      },
+      "required_state_before": "open",
+      "required_head_before": "99658af477e2e17206f9fa044edaa20f4aa21a3b",
+      "required_base_before": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+      "required_merged_before": false,
+      "mutation_fields": {
+        "state": "closed",
+        "body_file": "/tmp/spr-successor-20261205/post-deletion-20261205/review/proposed-refresh/deferred/ready-final/pull_request-333.body.md"
+      },
+      "required_after": {
+        "state": "closed",
+        "merged": false,
+        "head_sha": "99658af477e2e17206f9fa044edaa20f4aa21a3b"
+      },
+      "required_bindings": [],
+      "postimage_maximum_rule": "After actual binding, require less than65536UTF8bytes and no unresolved tokens; read back complete body exactly.",
+      "expected_postimage": {
+        "bytes": 18893,
+        "sha256": "4c90af4c03d176d4a31159f0e210f75d8a6ef928eea4b5106a1ed9a5e9b0135e"
+      }
+    },
+    {
+      "carrier": "pull_request",
+      "number": 340,
+      "expected_preimage": {
+        "bytes": 7533,
+        "sha256": "cc8ba4c64898acfb260202705872489d472aed8903e1a97bbeb7bebc13971403"
+      },
+      "required_state_before": "open",
+      "required_head_before": "14e0a2ee387a482684011c270d3fbd62d2a24536",
+      "required_base_before": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+      "required_merged_before": false,
+      "mutation_fields": {
+        "body_file": "/tmp/spr-successor-20261205/post-deletion-20261205/review/proposed-refresh/deferred/ready-final/pull_request-340.body.md"
+      },
+      "required_after": {
+        "state": "open",
+        "draft": true,
+        "merged": false,
+        "head_sha": "14e0a2ee387a482684011c270d3fbd62d2a24536"
+      },
+      "required_bindings": [],
+      "postimage_maximum_rule": "After actual binding, require less than65536UTF8bytes and no unresolved tokens; read back complete body exactly.",
+      "expected_postimage": {
+        "bytes": 10467,
+        "sha256": "5b2e414a1f42a826edd5e067274dc14614fa56ecd0e2fbb3563977aa4240ce79"
+      }
+    },
+    {
+      "carrier": "issue_comment",
+      "number": 339,
+      "comment_id": 7442275159,
+      "expected_preimage": {
+        "bytes": 8118,
+        "sha256": "4bb9872922e6e470902ce5174df083bc8ae4c91ffc8433c665c7cc7019e360ac"
+      },
+      "mutation_fields": {
+        "body_file": "/tmp/spr-successor-20261205/post-deletion-20261205/review/proposed-refresh/deferred/ready-final/issue_comment-339-7442275159.body.md"
+      },
+      "required_before": "Both PR body updates and PR333 closed/unmerged readback completed; all three SPR issues remain open",
+      "required_bindings": [],
+      "postimage_maximum_rule": "After actual binding, require less than65536UTF8bytes and no unresolved tokens; read back complete body exactly.",
+      "expected_postimage": {
+        "bytes": 9828,
+        "sha256": "06a840c7f52e446d0e1ddc00dd8cf57ab8c8b52e8a52aacb61280f59a5b99f5e"
+      }
+    }
+  ],
+  "scope_boundary": "The three proper issue current bodies and final documentary registry are already independently received. These deferred PR/comment updates do not feed back into their body hashes. All SPR accepting decisions/integration/proper-issue closures remain owner-reserved.",
+  "prepared_candidate": {
+    "commit": "14e0a2ee387a482684011c270d3fbd62d2a24536",
+    "tree": "10add80dd026b95bb15c5c4931fca5d66cb3c10c",
+    "sole_parent": "f06af074163b33ac5364de6e07f87b6e91266240",
+    "local_object_verified": true,
+    "local_HEAD": "f06af074163b33ac5364de6e07f87b6e91266240",
+    "local_branch": "f06af074163b33ac5364de6e07f87b6e91266240",
+    "current_branch_PR340_publication": "Independently received actual open/draft/unmerged PR340 head14e0 and main0fd in LIVE-PUBLICATION-READBACK.json.",
+    "actual_canonical_run": "Actual47559874588/attempt1 in_progress observed19:32:52 UTC; no terminal result inferred.",
+    "actual_focused_terminal_receiving": "Complete local independent report read; bounded PASS and explicit fixture limitations retained. Public review URL is the only remaining binding.",
+    "preserved_all_original_complete_preimage_guards": true,
+    "PR333_frozen_head_and_atomic_closure_guards_unchanged": true
+  },
+  "publication_receiving": {
+    "file": "LIVE-PUBLICATION-READBACK.json",
+    "received_by": "2026-12-05 19:35:56 UTC",
+    "actual_PR340_head": "14e0a2ee387a482684011c270d3fbd62d2a24536",
+    "actual_tree": "10add80dd026b95bb15c5c4931fca5d66cb3c10c",
+    "actual_parent": "f06af074163b33ac5364de6e07f87b6e91266240",
+    "actual_main_base": "0fd508bff44abfcbf1056b5bb717192c32768ece"
+  },
+  "canonical_receipt": {
+    "path": "/tmp/spr-successor-20261205/portal-contract-repair-20261205/publication/CANONICAL-FIRST-RUN-RECEIPT.json",
+    "bytes": 16791,
+    "sha256": "e3788db7b70a989064d8ffe60b9deca80b1637b30a03262e43d323fa09edfeed",
+    "run_id": 47559874588,
+    "attempt": 1,
+    "head_sha": "14e0a2ee387a482684011c270d3fbd62d2a24536",
+    "created_at": "2026-12-05T19:29:24Z",
+    "observed_status": "in_progress",
+    "observed_conclusion": null,
+    "received_at": "2026-12-05 19:32:52 UTC",
+    "workflow": ".github/workflows/validate.yml",
+    "event": "pull_request",
+    "polling": "No additional run polling; exact first-run receipt reused."
+  },
+  "focused_receiving": {
+    "path": "/tmp/spr-successor-20261205/portal-contract-repair-20261205/reviews/registry/FOCUSED-TERMINAL-REVIEW.md",
+    "bytes": 8721,
+    "sha256": "c5ca7bd06a1ab3356eadf972711ca95dd03f608b3b22374c5db6c610bbf08115",
+    "complete_report_read": true,
+    "claim_scope": "Bounded affected-source qualification only; actual fixture and candidate difference/61 physical-preservation limits retained in each relevant current presentation.",
+    "published_report": {
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/171000e07bc905bfd9e95725a6b3426710ae87e7/docs/reviews/spr-final-reconciliation-20261205/v4-focused-review/FOCUSED-TERMINAL-REVIEW.md",
+      "received_by": "2026-12-05 19:38:39 UTC",
+      "bytes": 8721,
+      "sha256": "c5ca7bd06a1ab3356eadf972711ca95dd03f608b3b22374c5db6c610bbf08115",
+      "public_bytes_exact": true,
+      "custody_commit": "171000e07bc905bfd9e95725a6b3426710ae87e7",
+      "custody_tree": "cd94be642ecbca79210557e79e09aafa5acf6993",
+      "custody_parent": "414f165fd8ae65b90a88a1182fabe79192331ff1"
+    }
+  }
+}

@@ -1,0 +1,255 @@
+{
+  "schema": "spr.final-current-filing-receiving.v1",
+  "scope": "Actual final current presentations, superseded-PR retirement, proper issue states and exact unchanged source/registry. No repeated census, scientific review or workflow polling.",
+  "reviewer": "/root/filing_review",
+  "authorship_boundary": "This lane proposed the current summary wording at root request. This receipt independently reads actual publication/lifecycle effects and byte identities; it is not a separate nonauthor review of its own proposed wording. Original nonauthor conservation and substantive reviews retain their original scopes.",
+  "received_by": "2026-12-05 19:42:19 UTC",
+  "frozen_branch_ref_received_by": "2026-12-05 19:44:01 UTC",
+  "subject": {
+    "candidate": "14e0a2ee387a482684011c270d3fbd62d2a24536",
+    "tree": "10add80dd026b95bb15c5c4931fca5d66cb3c10c",
+    "parent": "f06af074163b33ac5364de6e07f87b6e91266240",
+    "main": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+    "frozen_implementation": "99658af477e2e17206f9fa044edaa20f4aa21a3b"
+  },
+  "final_three_postimages": [
+    {
+      "carrier": "pull_request",
+      "number": 333,
+      "comment_id": null,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/333",
+      "bytes": 18893,
+      "sha256": "4c90af4c03d176d4a31159f0e210f75d8a6ef928eea4b5106a1ed9a5e9b0135e",
+      "exact_complete_expected_postimage": true,
+      "no_retiring_issue_url": true,
+      "no_unresolved_binding": true
+    },
+    {
+      "carrier": "pull_request",
+      "number": 340,
+      "comment_id": null,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/340",
+      "bytes": 10467,
+      "sha256": "5b2e414a1f42a826edd5e067274dc14614fa56ecd0e2fbb3563977aa4240ce79",
+      "exact_complete_expected_postimage": true,
+      "no_retiring_issue_url": true,
+      "no_unresolved_binding": true
+    },
+    {
+      "carrier": "issue_comment",
+      "number": 339,
+      "comment_id": 7442275159,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339#issuecomment-7442275159",
+      "bytes": 9828,
+      "sha256": "06a840c7f52e446d0e1ddc00dd8cf57ab8c8b52e8a52aacb61280f59a5b99f5e",
+      "exact_complete_expected_postimage": true,
+      "no_retiring_issue_url": true,
+      "no_unresolved_binding": true
+    }
+  ],
+  "pr333_retirement": {
+    "state": "closed",
+    "draft": true,
+    "merged": false,
+    "closed_at": "2026-12-05T19:40:09Z",
+    "head_ref": "pro/spr-integration-20261205",
+    "head_sha": "99658af477e2e17206f9fa044edaa20f4aa21a3b",
+    "base_sha": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+    "actual_ref": "refs/heads/pro/spr-integration-20261205",
+    "actual_ref_sha": "99658af477e2e17206f9fa044edaa20f4aa21a3b",
+    "actual_closed_without_merge": true,
+    "head_frozen": true,
+    "head_branch_retained": true,
+    "frozen_tree": "89b757ad045f5bd5c52c9b388f786b5fd4460ce2"
+  },
+  "candidate": {
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "head": "14e0a2ee387a482684011c270d3fbd62d2a24536",
+    "base": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+    "public_commit": "14e0a2ee387a482684011c270d3fbd62d2a24536",
+    "public_tree": "10add80dd026b95bb15c5c4931fca5d66cb3c10c",
+    "parents": [
+      "f06af074163b33ac5364de6e07f87b6e91266240"
+    ],
+    "actual_expected_candidate": true
+  },
+  "main_unchanged": true,
+  "registry_publication": {
+    "bytes": 36367,
+    "sha256": "40615fc46286381b6de2e413a18ebbdc5a50d2ccf1720a4f2df5d126d3acd89a",
+    "exact_bound_metadata": true
+  },
+  "registry_mapping": {
+    "count": 70,
+    "all70_tuples_unchanged": true,
+    "gaps": [
+      {
+        "unallocated_identity": "R003E",
+        "reason": "No standalone SSS synthesis order; synthesis remains separately accountable within its actual constituent owner."
+      },
+      {
+        "unallocated_identity": "R0042",
+        "reason": "Historical unallocated BWP container draft; no standalone issue or current owner."
+      }
+    ],
+    "high_water": "R0048",
+    "next_unreserved_candidate": "R0049",
+    "pending_deletions": [],
+    "completed_deletions": [
+      {
+        "issue": 308,
+        "replaced_by": 336,
+        "identifier": "R-002D",
+        "actor": "Commissioning owner; manual deletion reported",
+        "state": "Deleted; independently observed",
+        "independently_observed_at": "2026-12-05T18:31:47Z",
+        "http_status": 410,
+        "response_message": "This issue was deleted",
+        "deletion_event_timestamp": null,
+        "timestamp_scope": "The actual deletion-event timestamp was not supplied; this is the independent observation time.",
+        "census_absence_received_by": "2026-12-05T18:32:15Z",
+        "sole_current_maintained_identity_carrier": 336,
+        "post_deletion_report_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/8bdee48b8d722c76012e871d21164f6283ec89e1/docs/reviews/spr-final-reconciliation-20261205/post-deletion/POST-DELETION-REVIEW.md",
+        "post_deletion_report_sha256": "50dae93db5e7a57c451776f2977ccb359b288c4f024382aff66adffb181f7782"
+      }
+    ]
+  },
+  "proper_filings": [
+    {
+      "issue": 336,
+      "state": "closed",
+      "state_reason": "completed",
+      "updated_at": "2026-12-05T16:33:37Z",
+      "bytes": 62880,
+      "sha256": "a622d27b22db904844912e9d3ec23d2be65f5df8a721cc14a62f4d0b60e54ab6",
+      "correct_reserved_state": true,
+      "complete_governing_body_preserved": true,
+      "actual_body_hash_matches_current_registry": true
+    },
+    {
+      "issue": 337,
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-12-05T18:48:25Z",
+      "bytes": 55534,
+      "sha256": "8992dd2c49f28108cefc1a22896bc7c9823977ec1a3502280f0d4ccc5e328ac8",
+      "correct_reserved_state": true,
+      "complete_governing_body_preserved": true,
+      "actual_body_hash_matches_current_registry": true
+    },
+    {
+      "issue": 338,
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-12-05T18:48:26Z",
+      "bytes": 59939,
+      "sha256": "92005669b0a3e4a2ff4fc72905e361d7c9fc62d7751d5290197d6fb7bf702707",
+      "correct_reserved_state": true,
+      "complete_governing_body_preserved": true,
+      "actual_body_hash_matches_current_registry": true
+    },
+    {
+      "issue": 339,
+      "state": "open",
+      "state_reason": null,
+      "updated_at": "2026-12-05T19:41:15Z",
+      "bytes": 64283,
+      "sha256": "2c45508fa0bb26f30dea448b4627a3c3301867763c0ab1343e7dbad433e027bd",
+      "correct_reserved_state": true,
+      "complete_governing_body_preserved": true,
+      "actual_body_hash_matches_current_registry": true
+    }
+  ],
+  "namespace": {
+    "before": {
+      "bytes": 1358,
+      "sha256": "b278725f9c8525e1bd61b008c666eb1f922f2f6e7ff8255f34f1a65c60f756fb"
+    },
+    "after": {
+      "bytes": 1358,
+      "sha256": "b278725f9c8525e1bd61b008c666eb1f922f2f6e7ff8255f34f1a65c60f756fb"
+    },
+    "unchanged": true
+  },
+  "candidate_changed_paths_over_failed_f06": [
+    "docs/maintenance/R0035-PORTABLE-VERIFIER.md",
+    "docs/maintenance/rlgwo-registry/CURRENT.json",
+    "scripts/portal-event-capture.py",
+    "tests/work-graph-verifier-cases.py"
+  ],
+  "local_source": {
+    "observed": {
+      "chunk_id": "e59b9a",
+      "wall_time_seconds": 2.9794e-05,
+      "exit_code": 0,
+      "original_token_count": 21,
+      "output": "14e0a2ee387a482684011c270d3fbd62d2a24536\n10add80dd026b95bb15c5c4931fca5d66cb3c10c\n"
+    },
+    "head": "14e0a2ee387a482684011c270d3fbd62d2a24536",
+    "tree": "10add80dd026b95bb15c5c4931fca5d66cb3c10c",
+    "status_porcelain": ""
+  },
+  "new_candidate_link_targets": [
+    {
+      "path": "docs/reviews/spr-filing-correction-20261205/CURRENT-ROUTES.md",
+      "bytes": 12564,
+      "sha256": "b99c23219f93091a0a7ae34f1b56377800919640c2884bc752cc374ca95b0983",
+      "exists_at_exact_published_tree": true
+    },
+    {
+      "path": "docs/reviews/spr-successor-final-20261205/whole-result/CRITERION-EVIDENCE-MATRIX.json",
+      "bytes": 59243,
+      "sha256": "a07f95a020f7d348bbf21e3a1f1ba3a5c06262721314dccdae3b23a23677fdd4",
+      "exists_at_exact_published_tree": true
+    }
+  ],
+  "six_stale_current_summary_findings": [
+    {
+      "carrier": "PR333 body",
+      "disposition": "RESOLVED / PASS"
+    },
+    {
+      "carrier": "PR340 body",
+      "disposition": "RESOLVED / PASS"
+    },
+    {
+      "carrier": "issue337 current prefix",
+      "disposition": "RESOLVED / PASS"
+    },
+    {
+      "carrier": "issue338 current prefix",
+      "disposition": "RESOLVED / PASS"
+    },
+    {
+      "carrier": "issue339 current prefix",
+      "disposition": "RESOLVED / PASS"
+    },
+    {
+      "carrier": "issue339/comment7442275159",
+      "disposition": "RESOLVED / PASS"
+    }
+  ],
+  "reused_census_boundary": {
+    "actual_deletion_observed_at": "2026-12-05T18:31:47Z",
+    "explicit_response": "HTTP410 This issue was deleted",
+    "full_census_received_window": "2026-12-05T18:32:13Z through18:32:15Z",
+    "records": 338,
+    "issues": 172,
+    "pull_requests": 166,
+    "standalone_normalized_R_issues": 70,
+    "scope": "Prior complete census retained unchanged and reused. This final focused receiving does not claim another complete census at its later cutoff."
+  },
+  "canonical_boundary": {
+    "run_id": 47559874588,
+    "attempt": 1,
+    "head": "14e0a2ee387a482684011c270d3fbd62d2a24536",
+    "observed_status": "in_progress",
+    "observation_time": "2026-12-05T19:32:52Z",
+    "judgment": "NONVERDICT for terminal qualification; retained first-run receipt reused. No workflow polling or terminal PASS inferred."
+  },
+  "authority_boundary": "Only the owner-directed superseded PR333 was observed closed without merge. SSD336's prior completed scope remains. All3 SPR issues remain open; acceptance, integration and proper-issue closures remain owner-reserved.",
+  "errors": [],
+  "final_filing_and_current_tracker_verdict": "PASS \u2014 all six stale current-summary findings resolved; actual deletion, custody, numbering and surviving references remain supported; no further filing/registry correction required."
+}

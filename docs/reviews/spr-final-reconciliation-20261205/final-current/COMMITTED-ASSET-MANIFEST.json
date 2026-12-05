@@ -1,0 +1,105 @@
+{
+  "schema": "SPR_FINAL_FILING_CUSTODY_V1",
+  "subject_commit": "14e0a2ee387a482684011c270d3fbd62d2a24536",
+  "subject_tree": "10add80dd026b95bb15c5c4931fca5d66cb3c10c",
+  "authority": "NONE",
+  "purpose": "Complete final tracker receiving, actual PR333 retirement and current-presentation pre/postimage custody; no integration or SPR acceptance.",
+  "entries": [
+    {
+      "path": "docs/reviews/spr-final-reconciliation-20261205/final-current/FINAL-CURRENT-ASSET-MANIFEST.json",
+      "bytes": 3176,
+      "sha256": "0f06f4a600100e1bf2061cff66a386b1f2e388ab4b81a8e2452dff648a121ccb",
+      "git_blob_sha": "443dced0e35706c39864ff62069bd1650a0e80ab"
+    },
+    {
+      "path": "docs/reviews/spr-final-reconciliation-20261205/final-current/FINAL-CURRENT-CHECKS.json",
+      "bytes": 10065,
+      "sha256": "0fd29a76ec67a0eb2b114406eec382a35084630839100b0939c34db2c6d80660",
+      "git_blob_sha": "c4812c4ec20b2b38079d3aa16ef9bd41146a4005"
+    },
+    {
+      "path": "docs/reviews/spr-final-reconciliation-20261205/final-current/FINAL-CURRENT-FILING-REVIEW.md",
+      "bytes": 14705,
+      "sha256": "6ad2a836d0e1fd6ebcfe7de95428fab832f9a937e407bf339e774d8d2794dfb0",
+      "git_blob_sha": "6bd16c59bf5b7279324af33e09c99611dbef11e5"
+    },
+    {
+      "path": "docs/reviews/spr-final-reconciliation-20261205/final-current/FINAL-CURRENT-LIVE-READBACK.json",
+      "bytes": 355082,
+      "sha256": "6308ed7701bec1196feece1a38e8dc5b7252b5f50a7c0b74d02ae1bdb70e81e8",
+      "git_blob_sha": "c4f967f3c546b5dac2188b6724495a559714a6eb"
+    },
+    {
+      "path": "docs/reviews/spr-final-reconciliation-20261205/final-current/PR333-HEAD-REF-READBACK.json",
+      "bytes": 877,
+      "sha256": "5773185a315c8a35a832f5dfc3b712795f6dd49ad0f5defacf1a20ae0e02c36e",
+      "git_blob_sha": "c7b2f35f9bd8de1960fa3560dc5ead45e109a98a"
+    },
+    {
+      "path": "docs/reviews/spr-final-reconciliation-20261205/final-current/final_current_checks.py",
+      "bytes": 9673,
+      "sha256": "408c309ad5389b25feecb12d8328bf52845b65d130fc875980a4e729a554cf2e",
+      "git_blob_sha": "d18fd058154084f4f4781c5f73691459533a5e14"
+    },
+    {
+      "path": "docs/reviews/spr-final-reconciliation-20261205/final-mutation-receipts/FINAL-THREE-PREIMAGE-READBACK.json",
+      "bytes": 80661,
+      "sha256": "d5dab0536eb15ed885a228b5c67ef21978764ed3d39f02f9f3cb73e1b2a443b0",
+      "git_blob_sha": "4e342ae94e64e4d2c7e85062e104d899f7e1bcd7"
+    },
+    {
+      "path": "docs/reviews/spr-final-reconciliation-20261205/final-mutation-receipts/FINAL-THREE-PRESENTATION-READBACK.json",
+      "bytes": 86897,
+      "sha256": "5815952b52c48090671d9328de75a721df34c4a9e1afe679f412bf83064ccea6",
+      "git_blob_sha": "c3f3fce9eee1e2168e60cda082f334dd1726a78c"
+    },
+    {
+      "path": "docs/reviews/spr-final-reconciliation-20261205/final-mutation-receipts/FINAL-CURRENT-PRESENTATION-PREWRITE-CHECKS.json",
+      "bytes": 809,
+      "sha256": "6d1194bccea4e960d92fcfcc5bd3c5a05dae9958b06ecdb70f5a1c6b3bcb57b7",
+      "git_blob_sha": "75d69d9dd92dd5b6fd25f47723bd17f7f399d6bb"
+    },
+    {
+      "path": "docs/reviews/spr-final-reconciliation-20261205/final-mutation-receipts/PR333-RETIREMENT-READBACK.json",
+      "bytes": 40630,
+      "sha256": "cc6cd372b9601af26880a96f316cb19b808f1bcc24247b67766ab54e7fa0c118",
+      "git_blob_sha": "c4064ea8743cecd637659e6f548ccc4fcf3c5565"
+    },
+    {
+      "path": "docs/reviews/spr-final-reconciliation-20261205/final-presentation-inputs/FINAL-PRESENTATION-ASSET-MANIFEST.json",
+      "bytes": 1207,
+      "sha256": "486d4eb04bc68696f311e6730ad6fe61697b4924ddfe06d76f6f70b5e2690e3c",
+      "git_blob_sha": "5d095d020445d34ff3ac0cbaa9b8223283a67475"
+    },
+    {
+      "path": "docs/reviews/spr-final-reconciliation-20261205/final-presentation-inputs/FINAL-PRESENTATION-OPERATIONS.json",
+      "bytes": 7851,
+      "sha256": "300c7aef8e03d2d71ecb992ac9103b6186e5cf6b42629323b7745ea7dcb4eb22",
+      "git_blob_sha": "f14dc52efb031230f01f66f7785017c3ea072fba"
+    },
+    {
+      "path": "docs/reviews/spr-final-reconciliation-20261205/final-presentation-inputs/PUBLISHED-FOCUSED-REVIEW-READBACK.json",
+      "bytes": 10579,
+      "sha256": "ae477eddf0be365961304a0050a10275af62c162a79a654b5b5d3e7e8498362a",
+      "git_blob_sha": "a8541ab635811b1dacfd79283625637ec72117bd"
+    },
+    {
+      "path": "docs/reviews/spr-final-reconciliation-20261205/final-presentation-inputs/issue_comment-339-7442275159.body.md",
+      "bytes": 9828,
+      "sha256": "06a840c7f52e446d0e1ddc00dd8cf57ab8c8b52e8a52aacb61280f59a5b99f5e",
+      "git_blob_sha": "ee54c5856be215c2ba553a4eb9a0c2681f8d93e5"
+    },
+    {
+      "path": "docs/reviews/spr-final-reconciliation-20261205/final-presentation-inputs/pull_request-333.body.md",
+      "bytes": 18893,
+      "sha256": "4c90af4c03d176d4a31159f0e210f75d8a6ef928eea4b5106a1ed9a5e9b0135e",
+      "git_blob_sha": "7073d728205f121ac94e38dde0e5f60ba10e43ea"
+    },
+    {
+      "path": "docs/reviews/spr-final-reconciliation-20261205/final-presentation-inputs/pull_request-340.body.md",
+      "bytes": 10467,
+      "sha256": "5b2e414a1f42a826edd5e067274dc14614fa56ecd0e2fbb3563977aa4240ce79",
+      "git_blob_sha": "b6a98cc59c017f624384ae85a582cf3960e6de96"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "status": "Concrete complete proposed external bodies; actual guarded writes/readbacks still required; no accepting or integration authority supplied",
+  "candidate": "14e0a2ee387a482684011c270d3fbd62d2a24536",
+  "canonical_run": 47559874588,
+  "canonical_observation": "in_progress at2026-12-05T19:32:52Z",
+  "files": [
+    {
+      "name": "FINAL-PRESENTATION-OPERATIONS.json",
+      "bytes": 7851,
+      "sha256": "300c7aef8e03d2d71ecb992ac9103b6186e5cf6b42629323b7745ea7dcb4eb22"
+    },
+    {
+      "name": "PUBLISHED-FOCUSED-REVIEW-READBACK.json",
+      "bytes": 10579,
+      "sha256": "ae477eddf0be365961304a0050a10275af62c162a79a654b5b5d3e7e8498362a"
+    },
+    {
+      "name": "issue_comment-339-7442275159.body.md",
+      "bytes": 9828,
+      "sha256": "06a840c7f52e446d0e1ddc00dd8cf57ab8c8b52e8a52aacb61280f59a5b99f5e"
+    },
+    {
+      "name": "pull_request-333.body.md",
+      "bytes": 18893,
+      "sha256": "4c90af4c03d176d4a31159f0e210f75d8a6ef928eea4b5106a1ed9a5e9b0135e"
+    },
+    {
+      "name": "pull_request-340.body.md",
+      "bytes": 10467,
+      "sha256": "5b2e414a1f42a826edd5e067274dc14614fa56ecd0e2fbb3563977aa4240ce79"
+    }
+  ],
+  "file_count": 5,
+  "total_bytes": 57618
+}

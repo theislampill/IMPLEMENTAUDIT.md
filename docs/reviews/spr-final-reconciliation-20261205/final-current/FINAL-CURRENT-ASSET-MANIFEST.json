@@ -1,0 +1,77 @@
+{
+  "schema": "spr.final-current-filing-assets.v1",
+  "verdict": "PASS: all6current-summaryfindingsresolved; actualPR333retiredclosed/unmerged/frozenbranchretained; properissuesOPEN; source/registryunchanged",
+  "candidate": "14e0a2ee387a482684011c270d3fbd62d2a24536",
+  "tree": "10add80dd026b95bb15c5c4931fca5d66cb3c10c",
+  "files": [
+    {
+      "name": "FINAL-CURRENT-CHECKS.json",
+      "bytes": 10065,
+      "sha256": "0fd29a76ec67a0eb2b114406eec382a35084630839100b0939c34db2c6d80660"
+    },
+    {
+      "name": "FINAL-CURRENT-FILING-REVIEW.md",
+      "bytes": 14705,
+      "sha256": "6ad2a836d0e1fd6ebcfe7de95428fab832f9a937e407bf339e774d8d2794dfb0"
+    },
+    {
+      "name": "FINAL-CURRENT-LIVE-READBACK.json",
+      "bytes": 355082,
+      "sha256": "6308ed7701bec1196feece1a38e8dc5b7252b5f50a7c0b74d02ae1bdb70e81e8"
+    },
+    {
+      "name": "PR333-HEAD-REF-READBACK.json",
+      "bytes": 877,
+      "sha256": "5773185a315c8a35a832f5dfc3b712795f6dd49ad0f5defacf1a20ae0e02c36e"
+    },
+    {
+      "name": "final_current_checks.py",
+      "bytes": 9673,
+      "sha256": "408c309ad5389b25feecb12d8328bf52845b65d130fc875980a4e729a554cf2e"
+    }
+  ],
+  "file_count": 5,
+  "total_bytes": 390402,
+  "reused_evidence": [
+    {
+      "path": "/tmp/spr-successor-20261205/post-deletion-20261205/review/POST-DELETION-REVIEW.md",
+      "bytes": 17637,
+      "sha256": "50dae93db5e7a57c451776f2977ccb359b288c4f024382aff66adffb181f7782"
+    },
+    {
+      "path": "/tmp/spr-successor-20261205/post-deletion-20261205/review/POST-DELETION-CHECKS.json",
+      "bytes": 60316,
+      "sha256": "24cfce849e6458c3472441b24855a73906516238082b722b7c6388d5a5c0f89a"
+    },
+    {
+      "path": "/tmp/spr-successor-20261205/post-deletion-20261205/review/POST-DELETION-ASSET-MANIFEST.json",
+      "bytes": 2198,
+      "sha256": "4b5dbece0ce960bc872e37dde955629d759a413b27d3ad9a736ed3c9b8b059b6"
+    },
+    {
+      "path": "/tmp/spr-successor-20261205/post-deletion-20261205/review/proposed-refresh/bound/BOUND-METADATA-CHECKS.json",
+      "bytes": 4301,
+      "sha256": "15231dd4167218a3b0a968c4c9ddf9e6ddcf2ce7d6b7ef73344d894e24b2de77"
+    },
+    {
+      "path": "/tmp/spr-successor-20261205/post-deletion-20261205/review/proposed-refresh/deferred/ready-final/FINAL-PRESENTATION-OPERATIONS.json",
+      "bytes": 7851,
+      "sha256": "300c7aef8e03d2d71ecb992ac9103b6186e5cf6b42629323b7745ea7dcb4eb22"
+    },
+    {
+      "path": "/tmp/spr-successor-20261205/post-deletion-20261205/review/proposed-refresh/deferred/ready-final/FINAL-PRESENTATION-ASSET-MANIFEST.json",
+      "bytes": 1207,
+      "sha256": "486d4eb04bc68696f311e6730ad6fe61697b4924ddfe06d76f6f70b5e2690e3c"
+    },
+    {
+      "path": "/tmp/spr-successor-20261205/post-deletion-20261205/review/proposed-refresh/deferred/ready-final/PUBLISHED-FOCUSED-REVIEW-READBACK.json",
+      "bytes": 10579,
+      "sha256": "ae477eddf0be365961304a0050a10275af62c162a79a654b5b5d3e7e8498362a"
+    },
+    {
+      "path": "/tmp/spr-successor-20261205/portal-contract-repair-20261205/publication/CANONICAL-FIRST-RUN-RECEIPT.json",
+      "bytes": 16791,
+      "sha256": "e3788db7b70a989064d8ffe60b9deca80b1637b30a03262e43d323fa09edfeed"
+    }
+  ]
+}
