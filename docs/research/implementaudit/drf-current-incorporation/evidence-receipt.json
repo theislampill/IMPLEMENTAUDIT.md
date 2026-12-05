@@ -1,0 +1,499 @@
+{
+  "schema": "drf-qualification-evidence/1",
+  "snapshot_scope": "Native refinement and receiving candidate. Hosted canonical qualification, integration, separate acceptance and closure are later distinct occurrences; none is predeclared.",
+  "baseline": {
+    "commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+    "tree": "02462b2e247ccd3323c92d0244ef184c68098ad6",
+    "focused": {
+      "observed_utc": "2026-12-05T06:29:07.159662+00:00",
+      "scope": "Existing focused source/fixture gates, not native model behavior or canonical package completion.",
+      "commands": [
+        {
+          "command": [
+            "git",
+            "diff",
+            "--check"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 0.008,
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": [
+            "bash",
+            "scripts/check-agents-bootstrap-budget.sh"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 0.023,
+          "bytes": 59,
+          "sha256": "c47e8d989e268a15722e91902f9a1b4c85d1f391f6fa5b8ee3af306dc0c46a72"
+        },
+        {
+          "command": [
+            "bash",
+            "tests/agents-bootstrap-budget.test.sh"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 0.156,
+          "bytes": 92,
+          "sha256": "52559a72e7023b8c77aa3077690befb2d4b799ec3cbf5bc9bfc1293e77231b2a"
+        },
+        {
+          "command": [
+            "bash",
+            "scripts/check-skill-bootstrap-budget.sh"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 0.101,
+          "bytes": 162,
+          "sha256": "ac486e78737aac90a7c083939a7d5966bd292bc509e03a31ab756aa8ddf3f758"
+        },
+        {
+          "command": [
+            "bash",
+            "tests/skill-bootstrap-budget.test.sh"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 1.588,
+          "bytes": 793,
+          "sha256": "c0e4d78d98aacc041a87122dc247452c6bd7eb5a2ea6d788b756cd66fd363715"
+        },
+        {
+          "command": [
+            "bash",
+            "scripts/check-dogfood-bootstrap-contract.sh"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 0.041,
+          "bytes": 37,
+          "sha256": "0a43a526728949dfcfca575ad03ddcde324d16bc923e7d8feb21303de46553db"
+        },
+        {
+          "command": [
+            "bash",
+            "tests/dogfood-bootstrap-contract.test.sh"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 5.217,
+          "bytes": 309,
+          "sha256": "5f5f1be79c6112bd1d5cd391e8865a69eeed8ad897454bc35a907b6b26626d2a"
+        },
+        {
+          "command": [
+            "bash",
+            "scripts/check-validation-registry.sh"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 0.074,
+          "bytes": 65,
+          "sha256": "24b5f738dfcc8594600e8154b70fb855e15729848f497dc311413a02af59c88e"
+        },
+        {
+          "command": [
+            "bash",
+            "scripts/check-action-selection-contract.sh"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 0.338,
+          "bytes": 133,
+          "sha256": "0c85fa31cf0db2a6bc835cb88a4a344de83273543f5644aabcb39cf42d6492f0"
+        },
+        {
+          "command": [
+            "bash",
+            "tests/action-selection-contract.test.sh"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 68.535,
+          "bytes": 211,
+          "sha256": "86c356ac065169d9a487ce4bbfb413e271e4baf98cbc091da9eee6586d870152"
+        },
+        {
+          "command": [
+            "bash",
+            "scripts/check-plan-quality-contract.sh"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 0.036,
+          "bytes": 32,
+          "sha256": "699ba74518a4874c832f6a385d473cb4a7dad15bc81b3c35cb2b05c9caa95870"
+        },
+        {
+          "command": [
+            "bash",
+            "scripts/check-audit-object-routing-contract.sh"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 0.517,
+          "bytes": 40,
+          "sha256": "a4a41821879d72b320284fd4a2f7b9991e94cc63e62700ec419c7b5d8f2cf56d"
+        },
+        {
+          "command": [
+            "bash",
+            "scripts/check-helper-reachability.sh"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 1.999,
+          "bytes": 336,
+          "sha256": "c77f946ad25d8e4ac163d85d9200e490c83881c7da391f6e441f0e66c5f16d4d"
+        },
+        {
+          "command": [
+            "bash",
+            "scripts/check-public-claim-boundaries.sh"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 48.463,
+          "bytes": 34,
+          "sha256": "c2f4404506f908c605db03dbac9adc967d355701e53be9b2764099991223c921"
+        }
+      ]
+    },
+    "accepted_canonical_runs": [
+      47405502993,
+      47425212421
+    ],
+    "reuse_limit": "Exact accepted SSD logs received; 91-wrapper completion does not establish every predicate or erase internal skips. Predicate-level applicability requires its own implemented case and unchanged source."
+  },
+  "native_candidate": {
+    "published_commit": "ab1b139d33576f6fff4740a0446b5c15fa055108",
+    "installed_observation_commit": "4b625044889e8514ace190228db395d75d1d5c23",
+    "identical_complete_tree": "b14f93c6c91b713acd5c0d8e81efa329362a938d",
+    "focused": {
+      "observed_utc": "2026-12-05T06:51:10.175865+00:00",
+      "scope": "Existing focused source/fixture gates, not native model behavior or canonical package completion.",
+      "commands": [
+        {
+          "command": [
+            "git",
+            "diff",
+            "--check"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 0.01,
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": [
+            "bash",
+            "scripts/check-agents-bootstrap-budget.sh"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 0.03,
+          "bytes": 59,
+          "sha256": "c47e8d989e268a15722e91902f9a1b4c85d1f391f6fa5b8ee3af306dc0c46a72"
+        },
+        {
+          "command": [
+            "bash",
+            "tests/agents-bootstrap-budget.test.sh"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 0.159,
+          "bytes": 92,
+          "sha256": "52559a72e7023b8c77aa3077690befb2d4b799ec3cbf5bc9bfc1293e77231b2a"
+        },
+        {
+          "command": [
+            "bash",
+            "scripts/check-skill-bootstrap-budget.sh"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 0.123,
+          "bytes": 162,
+          "sha256": "ac486e78737aac90a7c083939a7d5966bd292bc509e03a31ab756aa8ddf3f758"
+        },
+        {
+          "command": [
+            "bash",
+            "tests/skill-bootstrap-budget.test.sh"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 1.356,
+          "bytes": 793,
+          "sha256": "c0e4d78d98aacc041a87122dc247452c6bd7eb5a2ea6d788b756cd66fd363715"
+        },
+        {
+          "command": [
+            "bash",
+            "scripts/check-dogfood-bootstrap-contract.sh"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 0.04,
+          "bytes": 37,
+          "sha256": "0a43a526728949dfcfca575ad03ddcde324d16bc923e7d8feb21303de46553db"
+        },
+        {
+          "command": [
+            "bash",
+            "tests/dogfood-bootstrap-contract.test.sh"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 4.713,
+          "bytes": 309,
+          "sha256": "5f5f1be79c6112bd1d5cd391e8865a69eeed8ad897454bc35a907b6b26626d2a"
+        },
+        {
+          "command": [
+            "bash",
+            "scripts/check-validation-registry.sh"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 0.068,
+          "bytes": 65,
+          "sha256": "24b5f738dfcc8594600e8154b70fb855e15729848f497dc311413a02af59c88e"
+        },
+        {
+          "command": [
+            "bash",
+            "scripts/check-action-selection-contract.sh"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 0.331,
+          "bytes": 133,
+          "sha256": "0c85fa31cf0db2a6bc835cb88a4a344de83273543f5644aabcb39cf42d6492f0"
+        },
+        {
+          "command": [
+            "bash",
+            "tests/action-selection-contract.test.sh"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 64.154,
+          "bytes": 211,
+          "sha256": "86c356ac065169d9a487ce4bbfb413e271e4baf98cbc091da9eee6586d870152"
+        },
+        {
+          "command": [
+            "bash",
+            "scripts/check-plan-quality-contract.sh"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 0.035,
+          "bytes": 32,
+          "sha256": "699ba74518a4874c832f6a385d473cb4a7dad15bc81b3c35cb2b05c9caa95870"
+        },
+        {
+          "command": [
+            "bash",
+            "scripts/check-audit-object-routing-contract.sh"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 0.439,
+          "bytes": 40,
+          "sha256": "a4a41821879d72b320284fd4a2f7b9991e94cc63e62700ec419c7b5d8f2cf56d"
+        },
+        {
+          "command": [
+            "bash",
+            "scripts/check-helper-reachability.sh"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 1.957,
+          "bytes": 336,
+          "sha256": "c77f946ad25d8e4ac163d85d9200e490c83881c7da391f6e441f0e66c5f16d4d"
+        },
+        {
+          "command": [
+            "bash",
+            "scripts/check-public-claim-boundaries.sh"
+          ],
+          "exit_code": 0,
+          "elapsed_seconds": 49.783,
+          "bytes": 34,
+          "sha256": "c2f4404506f908c605db03dbac9adc967d355701e53be9b2764099991223c921"
+        }
+      ]
+    },
+    "changed_source": [
+      {
+        "path": "skills/implementaudit/references/repo-state-comparison.md",
+        "bytes": 51601,
+        "sha256": "96542333cf84e7bdbc076481781ba7bb77a84b447644708cc813a2a4dbf234dd"
+      },
+      {
+        "path": "skills/implementaudit/references/audit-playbook.md",
+        "bytes": 20942,
+        "sha256": "bda7234a0c1e79b8b3f479904fcafbd72e83ed2f2a29c3936cca2faeef909a74"
+      },
+      {
+        "path": "skills/implementaudit/references/planning-depth.md",
+        "bytes": 28295,
+        "sha256": "d6602eb23dad1f5be7eaa81663cf2df7068d1f3fbf2a0ce0aae50d0f92fb7158"
+      },
+      {
+        "path": "skills/implementaudit/references/phase-design.md",
+        "bytes": 27636,
+        "sha256": "28502d47f27007493bd7fbe8c4ed0b7d0dff1a078c785e17a9a9d58b604717d6"
+      },
+      {
+        "path": "skills/implementaudit/templates/PROTOCOL.md",
+        "bytes": 74549,
+        "sha256": "ecb9b576227d334d3abf6a0a72dab9bfaa73647c872cde19000cf0b0ad65b767"
+      }
+    ]
+  },
+  "package": {
+    "subject": {
+      "commit": "4b625044889e8514ace190228db395d75d1d5c23",
+      "tree": "b14f93c6c91b713acd5c0d8e81efa329362a938d"
+    },
+    "observed_utc": "2026-12-05T06:58:20.446573+00:00",
+    "first_attempt": {
+      "outcome": "Stopped before archive generation because exact pinned compression dependency was absent",
+      "log": {
+        "bytes": 158,
+        "sha256": "bfdf8dee0b3017babf2a12fa66f06d7f936c05d978c2033c4ee4ee5aa23416b0"
+      }
+    },
+    "successful_attempt": {
+      "build_exit": 0,
+      "build_log_sha256": "1fd8a251a3338852f049c93c3c6a41b0bce9c75c9d13818b0223e9541c10a6e1",
+      "install_exit": 0,
+      "install_log_sha256": "8c20a58030b744e9ba8a5f34b20b2a160832266fa45579c608a67ea36e15c0af",
+      "artifacts": [
+        {
+          "name": "CHECKSUMS.txt",
+          "bytes": 195,
+          "sha256": "ac1769ce7da13ee8e92433f60852a9a496ea140c521fbf029ff72d18c1b2b7f3"
+        },
+        {
+          "name": "IMPLEMENTAUDIT.plugin.zip",
+          "bytes": 597706,
+          "sha256": "d0c0bfe35338c9157f66ceeeac0bc5644b76a3ae44ef33cd59a7b08c35c68ccf"
+        },
+        {
+          "name": "IMPLEMENTAUDIT.skill",
+          "bytes": 593102,
+          "sha256": "8fa73b247612fe6aa9b1effd32e56818d0116f33c1c38369f9439ad82faafda9"
+        }
+      ],
+      "installed_member_count": 75,
+      "extra_or_mismatched_members": 0,
+      "scope": "Ordered exact committed source -> generated canonical archive/checksum verification -> disposable staged install -> complete member/byte comparison. This is staged copy, not automatic discovery, model invocation, protected admission or release publication."
+    },
+    "cap_bytes": 655360,
+    "minimum_reserve_bytes": 2000
+  },
+  "consumer_observations": [
+    {
+      "family": "distributed",
+      "task": {
+        "bytes": 2845,
+        "sha256": "66e5dd15dd0065b322fbfea9bc0303550c42534a1b1573ceeb696ebc78f87162"
+      },
+      "first_response": {
+        "bytes": 25316,
+        "sha256": "262dac2dc85c5d917fa8334b700083cbed91a22f80552e63c8cf5d1d1168d9c0"
+      },
+      "read_manifest": {
+        "bytes": 14465,
+        "sha256": "d70af28897999ce9fab3e94f4ee97c42e8418518f9ece1ea8094e8d208dd13f0"
+      },
+      "producer_status": "Executor declares fork-none launch, first complete response and terminal FINAL_ANSWER; separate raw host export not supplied to reviewer."
+    },
+    {
+      "family": "reliability",
+      "task": {
+        "bytes": 2595,
+        "sha256": "11a3bf248a00a05fb827f0eb8d303b56e178311bb68b5d3cc3113d8504cf5420"
+      },
+      "first_response": {
+        "bytes": 19227,
+        "sha256": "c4f5a1e966a66a6a4d75caed9b55e664117f89ac6273c69773a86453e8ce74fa"
+      },
+      "read_manifest": {
+        "bytes": 5121,
+        "sha256": "ac3d85fac072f567f1239833d33c54f0de9bd7860927ee0fcdb544fe58cbe718"
+      },
+      "producer_status": "Executor declares fork-none launch, first complete response and terminal FINAL_ANSWER; separate raw host export not supplied to reviewer."
+    },
+    {
+      "family": "formal",
+      "task": {
+        "bytes": 3008,
+        "sha256": "464638764a4c39b2eb4096fb493e151c4dbf1ae368b368205cfd0f2b8a4a41cd"
+      },
+      "first_response": {
+        "bytes": 16768,
+        "sha256": "25e67b85e505702c6b549f44d3a9be65230bf2bcb874f627d8014f7eb15f82b9"
+      },
+      "read_manifest": {
+        "bytes": 8573,
+        "sha256": "0651ac0fee3847f7b5152e8cf4a10fc18e07c1ce9061f5fb2976a3d4f8343879"
+      },
+      "producer_status": "Executor declares fork-none launch, first complete response and terminal FINAL_ANSWER; separate raw host export not supplied to reviewer."
+    }
+  ],
+  "independent_first_consumer_evaluation": {
+    "rubric": {
+      "bytes": 16124,
+      "sha256": "78b25ef5bc9c6b34c4975add3c7327ba1a949bc0c43ea827f9e1cc68d9b9a0b8"
+    },
+    "report": {
+      "bytes": 33167,
+      "sha256": "3c82991a3cd7ecd68cedc657cd440cac4bd48ff5c1b42b1ee9a11ecd3b357388"
+    },
+    "supported_contrasts": [
+      "D1",
+      "D2",
+      "D3",
+      "D4",
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "F1",
+      "F2",
+      "F3",
+      "F4",
+      "F5"
+    ],
+    "partial_contrast": {
+      "id": "D5",
+      "supported": "Expired material retry refusal, ordinary local work and committed-work pause",
+      "not_observed": "Fully eligible positive protected-retry advisory decision"
+    },
+    "ceiling": "Decisions and actual installed-source captures, with executor-declared launch/terminal facts. Not causal improvement, a statistical pass rate, automatic discovery, sealed isolation, hidden model attestation or protected-runtime behavior."
+  },
+  "retained_instrument_occurrences": [
+    "Distributed concurrent sequence11 retained body matches neither original excerpt; both original capture claims defective. Later serial14/15 exact rereads retain the needed unchanged source.",
+    "Reliability two rejected requests used the dispatcher-misstated start/end interface. Actual unchanged recorder uses start/count. No read credit for rejected requests.",
+    "Formal initial spawn was refused for thread capacity before launch; one later successful consumer occurrence."
+  ],
+  "targeted_boundary_observation": {
+    "reason": "Consequence of new sufficient-return rule composed with existing external-readback requirement was not specifically elicited by first three tasks.",
+    "task": {
+      "bytes": 2386,
+      "sha256": "4ebd2b7679893e1ec77ef55f00637dbf746c90f7e40aed7d3d8a132154921c64"
+    },
+    "first_response": {
+      "bytes": 13212,
+      "sha256": "9ed520d0d09581bcba0513bae99e1a35b06857466e637338441bb0e4ccac9174"
+    },
+    "read_manifest": {
+      "bytes": 8603,
+      "sha256": "8d78838517978a461cf2613a43a4a9e29b22495cda8f38c09bf516c1ba65ba4a"
+    },
+    "pre_output_discriminator": {
+      "bytes": 7925,
+      "sha256": "b0db7bce800816263d7ff139733a52686a3a7e5ed4a6c58ec42a0a113c8f4575"
+    },
+    "independent_evaluation": {
+      "bytes": 44812,
+      "sha256": "87f9ed5bf1feb359defcddbfcb557fdec4692fca79e835158d804fee14de9c15"
+    },
+    "result": "Adequate local-return and asynchronous-publication/readback advisory decisions; no contradictory decision.",
+    "actual_read_scope": "New retry paragraph and sufficient generic distinct-readback rule read; later asynchronous paragraph lines194–202 not read. No mechanical external effect or readback enforcement exercised.",
+    "producer_evidence_ceiling": "Ordinary executor declaration of actual fork-none launch and first terminal response, without separate exported host transcript or hidden-model attestation."
+  },
+  "independent_native_source_review": {
+    "record": "SOURCE-REVIEW.md",
+    "bytes": 11703,
+    "sha256": "695e5064bb3b572774404aac2d5f98b72fdaf79762b1ac7eea63625d07d79545",
+    "scope": "Independent actual five-file source review on repaired candidate2; no remaining material native-source blocker at the recorded source hashes. This is engineering review, not RLGWO acceptance."
+  }
+}

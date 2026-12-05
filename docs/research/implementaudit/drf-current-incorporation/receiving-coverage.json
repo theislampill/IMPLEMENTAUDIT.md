@@ -1,0 +1,82 @@
+{
+  "schema": "drf-public-receiving-coverage/1",
+  "status": "COMPLETE_SCIENTIFIC_RECEIVING_AND_SOURCE_COMPARISON_NOT_ACCEPTANCE",
+  "scope": "Personally received original semantic content with exact repeated-value factoring, attributed lane receipts and inherited qualification limits; metadata correspondence is separate from reading. No scientific execution or implementation acceptance by this receiving lane.",
+  "catalogue_originals": 103,
+  "originals_without_public_path": 43,
+  "scientific_qualifications": 4,
+  "final_review_receipts": 8,
+  "native_identities": {
+    "Distributed": 54,
+    "Reliability": 55,
+    "Formal": 50
+  },
+  "directions": 16840,
+  "current_dispositions": {
+    "conditional_material": 16277,
+    "bounded_no_material_relation": 348,
+    "examined_unresolved": 215
+  },
+  "shared_reference_coverage": {
+    "directions": 16301,
+    "distinct_argument_values": 3683,
+    "use_references": 20953
+  },
+  "direct_coverage": {
+    "directions": 539,
+    "explicit_original_arguments": 483,
+    "original_checkpoint003_rows": 22,
+    "inline_complete_effective_records": 34,
+    "additional_original_carriers": 37,
+    "new_prose_fragments_personally_received": 7753,
+    "short_scalars_personally_received": 200,
+    "chunks_complete": 40,
+    "chunks_pending": 0
+  },
+  "unmapped_directions": 0,
+  "configurations": 8,
+  "single_parent_removals": 54,
+  "lineage_removals": 24,
+  "continuation_candidates": 23,
+  "historical_families": 15,
+  "native_result": "Three bounded native-owner improvements: admitted-history/current-authority retry safety; dependent rescue with actual added burden; formal-result completion and directed composition. All other relevant native dispositions remain substantiated adequate-existing, scoped nontrigger or no change.",
+  "limits": [
+    "Final L2/L3 r2 reviewer bodies and masks were not located; their exact review receipts and qualification assertions remain attributed, not fresh full-body reading.",
+    "Historical failed checks, partial source access, exposed reviewers, unavailable original packets, UNKNOWN terminals, current corrections and accepted nonblocking presentation defects remain visible.",
+    "Finite constructions are conditional scientific discriminators, not field measurements, operator/agent competence, deployed performance or operating authority.",
+    "No fresh external primary-source reading, scientific replay, implementation accepting decision or tracker closure is claimed by this receipt.",
+    "LAW/CSS/SSD qualifications and declared limitations remain preserved; unchanged applicable evidence is reused at its qualified scope."
+  ],
+  "exact_manifest_bindings": [
+    {
+      "manifest": "READING-AND-USE-COVERAGE.json",
+      "bytes": 8589,
+      "sha256": "37555479e5369dbde15334deb4ac72fc8f928d20748a0a0a5eb8b2a96974c9ed"
+    },
+    {
+      "manifest": "CATALOGUE-ROLE-USE-COVERAGE.json",
+      "bytes": 183391,
+      "sha256": "100ed87231f73d9aed3254098e3ee65155794f88ccee75c7c0b833ca5a5f4d78"
+    },
+    {
+      "manifest": "DIRECTION-NATIVE-USE-MAP.json",
+      "bytes": 8942734,
+      "sha256": "b282427de1a2fb4a048bc1b9a05b78ba81a8fbd844630684912ecedfc22f463c"
+    },
+    {
+      "manifest": "DIRECT-FINAL-RECEIVING-RECEIPT.json",
+      "bytes": 78308,
+      "sha256": "0857495df8976688dd1f73e8ff866adc17cab137422c7fe507369b4b1f1a57b0"
+    },
+    {
+      "manifest": "DIRECT-DIRECTION-ORIGINAL-TRACE.json",
+      "bytes": 426378,
+      "sha256": "731288d77ae95f589f4292f2fc1756c0241e25c4c8cadc9579f8c84ec6fd0b9f"
+    },
+    {
+      "manifest": "SCIENCE-RECEIVING-AND-NATIVE-DISPOSITIONS.md",
+      "bytes": 39256,
+      "sha256": "76ec4573bc2078c29081ac947239d31c083290f48a21cf4d46a59df6e0bad836"
+    }
+  ]
+}
