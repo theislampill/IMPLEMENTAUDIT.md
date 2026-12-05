@@ -1,0 +1,60 @@
+{
+  "kind": "DOCUMENTARY_CONSERVATION_ONLY_NO_NEW_SCIENCE_PRODUCT_OR_BEHAVIORAL_QUALIFICATION",
+  "scientific72rows_exact_original_table": true,
+  "scientific_table_sha256": "faa0f87c3886648c8896b68c0fabf462bcfd8125ee024fdf95d92bd8e600207b",
+  "full_original_S1_through_S9_reassembled_exact": true,
+  "shared_scientific_region_sha256": "4a4ddecf1513f4b04b56eb4e9625d3cd2d0889630dedbe3d7963c1a709e312d4",
+  "directions63_exact_ids_unique_indices": true,
+  "questions20_exact_ids": true,
+  "stronger_hypotheses19_exact_ids_all_unresolved": true,
+  "current72fullobjects_equal_frozen_git": true,
+  "product_head": "99658af477e2e17206f9fa044edaa20f4aa21a3b",
+  "product_tree": "89b757ad045f5bd5c52c9b388f786b5fd4460ce2",
+  "original_L3_annex_hash": "7ccd272e3c13e86d32ee1e07600f85be43ac4f8cf5ab9cd6cc3fddbbb53a23d0",
+  "original_S_annex_hash": "70a2aec379dd1cace6468e2d970206605ae8fba092f73bdd706e64456d31c327",
+  "old_v4_manifest_hash": "01486827ea82b31868cd8ed7f76c1ad91048ebadef7cc4d9e07f9c8013c8c385",
+  "old_v4_full_packet_exact_recovery": false,
+  "new_independent_review_required": true,
+  "publication_files": {
+    "PUBLICATION-01-governing-part-1.md": {
+      "utf8_bytes": 57358,
+      "characters": 57266,
+      "sha256": "164130a85cc7e68040f5cc7b2c68c6e6dadbefc968e7b9d8f926691c44b68605"
+    },
+    "PUBLICATION-02-governing-part-2.md": {
+      "utf8_bytes": 50613,
+      "characters": 50513,
+      "sha256": "f3ce5942e10c4da749105c2680396859630a1956df0bc961f18edef0a5142d9a"
+    },
+    "PUBLICATION-03-L3-full-scientific-annex.md": {
+      "utf8_bytes": 57276,
+      "characters": 56978,
+      "sha256": "017eb23385732fb64653b0b83c37be7e6928e374ca6d98571e274a6577e316ef"
+    },
+    "PUBLICATION-04-L3-current-row-dispositions.md": {
+      "utf8_bytes": 40952,
+      "characters": 40948,
+      "sha256": "cb8e99cbbafe4e63b317d20d4ee8a9f62b3f96b5e6f74b97c554c964960fb1ea"
+    },
+    "PUBLICATION-05A-shared-S-directions-questions-hypotheses.md": {
+      "utf8_bytes": 46761,
+      "characters": 46444,
+      "sha256": "66c82d41744b15e6a4db1f9c306d4ce32bb5514c4f669cc9225ffd1cbcdfbde4"
+    },
+    "PUBLICATION-05B-shared-S-alternatives-transitions-negatives.md": {
+      "utf8_bytes": 17085,
+      "characters": 16989,
+      "sha256": "1469495bf1d590de23345260d761daa25317bc71dff1308f57c3ed9f246355d6"
+    },
+    "PUBLICATION-06-shared-responsibility-allocation.md": {
+      "utf8_bytes": 20515,
+      "characters": 20376,
+      "sha256": "6f8196a952ca1597d6675589d3bd7178974b21d6292b62a61eafc77bcaf08aa8"
+    },
+    "PUBLICATION-07-L3-depth-comparison-author.md": {
+      "utf8_bytes": 31080,
+      "characters": 31025,
+      "sha256": "f13ec1ee0e4a993c08829dc01ec83c235d3f9a9e93bbaebac8d70b8f03f3379e"
+    }
+  }
+}

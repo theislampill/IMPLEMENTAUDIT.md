@@ -1,0 +1,17 @@
+{
+  "original_scientific_table_sha256": "faa0f87c3886648c8896b68c0fabf462bcfd8125ee024fdf95d92bd8e600207b",
+  "scientific_rows": 72,
+  "distinct_L3_claims": 70,
+  "current_rows": 72,
+  "current_action_counts": {
+    "PRESERVE_EXISTING_NATIVE_MECHANISM": 31,
+    "IMPLEMENTED_SHARED_OWNER_CLARIFICATION": 9,
+    "CONDITIONAL_APPLICATION_NO_NEW_DOMAIN_MECHANISM": 29,
+    "RESEARCH_ONLY_STRONGER_CLAIM_WITH_USABLE_PARTIAL_INPUTS": 3
+  },
+  "directions": 63,
+  "question_count": 20,
+  "unresolved_hypothesis_count": 19,
+  "source_head": "99658af477e2e17206f9fa044edaa20f4aa21a3b",
+  "scope": "Reconstituted publication wrappers/allocation are new bytes requiring new documentary review. Original scientific content and full frozen engineering row objects are unchanged. No product/research/qualification repeated."
+}
