@@ -1,0 +1,18 @@
+{
+  "scope": "Repository evidence only, outside both ordinary package artifacts",
+  "archives": {
+    "plaintext-experiment-v1.tar.gz": {
+      "bytes": 1652066,
+      "sha256": "8aff3ce1f0952451b787f06c1bed1459fdaefb1101a93460038a654ca6398134"
+    },
+    "ci-repair-and-receiving.tar.gz": {
+      "bytes": 140840,
+      "sha256": "634a1d0ed44eb1ad2962358bc54aa529f340f1397ad17fbfaa597b21a22859c3"
+    },
+    "initialization-decision.tar.gz": {
+      "bytes": 170440,
+      "sha256": "2a7bd0918aad2e689ff0ec5718523745ad8b9870b9445e2d52719ec8f6f0a4e1"
+    }
+  },
+  "transport_metadata": "Normalized archive modes and timestamps are transport metadata, not runtime custody"
+}

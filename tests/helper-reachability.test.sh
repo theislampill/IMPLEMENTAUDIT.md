@@ -190,7 +190,9 @@ governor = candidate / "skills/implementaudit/SKILL.md"
 owner = candidate / "skills/implementaudit/references/plan-lifecycle.md"
 assert "### Stage 5 - Write" in owner.read_text(encoding="utf-8")
 text = governor.read_text(encoding="utf-8")
-start = text.index("Run `scripts/claim-run.sh <task>`, initialize from canonical templates, then")
+anchor = "`scripts/claim-run.sh <task>`"
+assert text.count(anchor) == 1, "expected one governor run-root command"
+start = text.rfind("\n", 0, text.index(anchor)) + 1
 ending = "not dispatchable.\n"
 end = text.index(ending, start) + len(ending)
 governor.write_text(text[:start] + text[end:], encoding="utf-8")
