@@ -271,6 +271,27 @@ campaign. Their 91-wrapper completion and internal skip/diagnostic populations
 remain distinct. New final-source canonical qualification is mandatory and
 cannot be replaced by the earlier success or the 14 focused checks.
 
+The first mandatory hosted attempt, [run 47496316654](https://github.com/theislampill/IMPLEMENTAUDIT.md/actions/runs/47496316654),
+failed on its actual merge-preview checkout
+`0f378f9580ba730b8ad47abe7333a792cd709155`, tree
+`d000c15fb11ecfd99fa69596184d26ff366cd8e3`. The maintained-identity checker
+rejected a bare legacy owner reference at line 370 of this report. Thirteen
+preceding test wrappers completed; the fourteenth failed after its 46 authored
+documentary controls passed, leaving 77 wrappers unreached. The complete
+86,507-byte decoded job log is retained with SHA-256
+`8e4de30025012f47fbd45a31ee35115a942ad1d31eb8c839ed01bdda3759ab9c`.
+Earlier source reviews and focused checks did not identify this documentary
+defect; their original subjects and conclusions remain historical evidence.
+
+The correction names the current Reliability work order explicitly and retains
+the historical C11 limitation. The validator, allocation registry, historical
+records, three native refinements and completed operative observations are
+unchanged. A full-candidate maintained-identity scan is required before the next
+canonical attempt; successful integrated qualification is still outstanding.
+The first attempt's prerequisite observations also retain C5 `UNQUALIFIED`,
+including the source-input byte/entry-bound refusal. Its successful observation
+step is not native admission or an upgrade of the predecessor qualification.
+
 The first package attempt stopped before archive generation because the pinned
 compression dependency was absent. An isolated environment supplied exactly
 `zopfli==0.2.3.post1`; no source or guard was weakened. The subsequent canonical
@@ -365,11 +386,12 @@ chronology, P53/D48-O01 `NOT_CLAIMED`, and `UNKNOWN`, literal `NEVER_STARTED`
 and late-directory-sync `ROLLBACK_FAILED` distinctions. No generic retry
 paragraph establishes exclusion of arbitrary noncooperating writers.
 
-For Reliability, the selected affected package/installed-use route is judged
-on its actual archive, copy and invocation evidence; historical missing literal
-R49/C11 filenames are not fabricated or recreated for ceremony. No new foreign
-generalization or field-reliability improvement is asserted. Current sufficient
-direct, manual and accepted-interruption alternatives remain valid.
+For Reliability (R-0031 / #283), the selected affected package/installed-use
+route is judged on its actual archive, copy and invocation evidence. Historically
+proposed C11 checker and fixture filenames are not fabricated or recreated for
+ceremony. No new foreign generalization or field-reliability improvement is
+asserted. Current sufficient direct, manual and accepted-interruption alternatives
+remain valid.
 
 For Formal, historical C07 remains `BLOCKED/NON_EVIDENCE`, C09 remains
 `CLAIMS_OMITTED` and foreign branches remain `NOT_TRIGGERED_NO_CLAIM`. The
