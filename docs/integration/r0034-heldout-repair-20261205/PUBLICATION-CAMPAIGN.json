@@ -1,0 +1,238 @@
+{
+  "schema": "r0034-heldout-repair-publication-campaign-v1",
+  "received_at_utc": "2026-12-05T23:41:56.267Z",
+  "repository": "theislampill/IMPLEMENTAUDIT.md",
+  "source": {
+    "commit": "5d2f746c20191252733f625289929053386979ed",
+    "tree": "f4a8f8ac7e682dd0184147c2920cebba4a11b489",
+    "parent": "b73e435dbe4ef0cc1325c44e088ff217dc17ffe7",
+    "local_identical_tree": "76c70905828a343107b2d6ebc57ae04ba70886eb",
+    "SPR_integrated_ancestor": "e8019e861e547e620f4ec81785692e51e8836d80"
+  },
+  "checkpoint": {
+    "commit": "701a6f8ef7dc42da9172e1925ee510358bbd62a7",
+    "tree": "36433c890061729651c90d7d250013719968f742",
+    "branch": "pro/r0034-convergence-evidence-20261205",
+    "remote_files": 114,
+    "remote_bytes": 21491106,
+    "remote_result": "PASS",
+    "remote_receipt_sha256": "d96b7f172bb54fed4561ece20abbcc821e84248a992f01507f741cd4214dac69"
+  },
+  "pr": {
+    "number": 335,
+    "state": "open",
+    "draft": true,
+    "branch": "pro/r0034-ordinary-route-20261205",
+    "prior_head": "b73e435dbe4ef0cc1325c44e088ff217dc17ffe7",
+    "received_head": "5d2f746c20191252733f625289929053386979ed",
+    "base": "e8019e861e547e620f4ec81785692e51e8836d80",
+    "force": false
+  },
+  "observed_merge": {
+    "commit": "142b9a2738cf82ddabfdf7dd4e59f6daeec8567f",
+    "tree": "f4a8f8ac7e682dd0184147c2920cebba4a11b489",
+    "ordered_parents": [
+      "e8019e861e547e620f4ec81785692e51e8836d80",
+      "5d2f746c20191252733f625289929053386979ed"
+    ],
+    "exact_qualified_tree": true,
+    "actual_job_checkout_log_received": false
+  },
+  "canonical": {
+    "id": 47583685033,
+    "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/actions/runs/47583685033",
+    "run_number": 801,
+    "attempt": 1,
+    "event": "pull_request",
+    "head": "5d2f746c20191252733f625289929053386979ed",
+    "status": "in_progress",
+    "conclusion": null,
+    "created_at": "2026-12-05T23:40:30Z",
+    "jobs": [
+      {
+        "id": 145873691978,
+        "name": "package",
+        "status": "in_progress",
+        "conclusion": null,
+        "run_id": 47583685033,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Check out repository",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Observe the C5 setup prerequisite",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Provision the scoped hosted bwrap AppArmor prerequisite",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Receive the C5 current input prerequisites",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Observe the ordinary continuity transport prerequisite",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Install validation dependencies",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Validate whitespace",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Validate package-owner JSON",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          },
+          {
+            "name": "Verify package contract",
+            "status": "in_progress",
+            "conclusion": null,
+            "number": 10
+          },
+          {
+            "name": "Observe retained job-owned bwrap AppArmor prerequisite",
+            "status": "pending",
+            "conclusion": null,
+            "number": 11
+          },
+          {
+            "name": "Post Check out repository",
+            "status": "pending",
+            "conclusion": null,
+            "number": 22
+          }
+        ]
+      }
+    ],
+    "raw_log_attempt": {
+      "available": false,
+      "error_code": "NOT_FOUND",
+      "scope": "Full terminal log and actual checkout receiving remain pending; no raw-guard PASS inferred from step metadata"
+    },
+    "campaigns_launched_by_this_advancement": 1,
+    "manual_dispatches": 0,
+    "canonical_pass_claimed": false
+  },
+  "prior_campaign": {
+    "id": 47580247145,
+    "conclusion": "failure",
+    "terminal_checkpoint": "a93fcf2899db75d12151700e643a343f26e2a135",
+    "correction": "The one-file heldout source dependency and intended-oracle repair is consolidated in the exact new tree"
+  },
+  "other_automatic_workflow": {
+    "id": 47583685070,
+    "name": "LAW partial source qualification",
+    "status": "completed",
+    "conclusion": "skipped",
+    "qualification_pass_claimed": false
+  },
+  "artifacts": [
+    {
+      "file": "IMPLEMENTAUDIT.plugin.zip",
+      "bytes": 652305,
+      "sha256": "ca9bf8d6a4069b284689c19d16711cf4fb1a6dbb658c4fec13a5f49d9163b4d4",
+      "members": 77,
+      "inventory_sha256": "81898f1de9a132df4efe00a8b1d4efb37ee4b3ad34dd3f05f6a7a1bcb21bb3d5",
+      "role": "canonical_plugin",
+      "source": {
+        "commit": "5d2f746c20191252733f625289929053386979ed",
+        "tree": "f4a8f8ac7e682dd0184147c2920cebba4a11b489",
+        "worktree_state": "clean"
+      },
+      "cap": 655360,
+      "required_reserve": 2000,
+      "margin_after_required_reserve": 1055
+    },
+    {
+      "file": "IMPLEMENTAUDIT.skill",
+      "bytes": 652709,
+      "sha256": "2d82a6e4c56a59e20b416805303f90ce9fe988e2d98156ff99931b4380882471",
+      "members": 75,
+      "inventory_sha256": "cadb0b213fe56abd3c89183612c6c951da014c9fbdc6376899269ed1e692cbc6",
+      "role": "standalone_compatibility",
+      "source": {
+        "commit": "5d2f746c20191252733f625289929053386979ed",
+        "tree": "f4a8f8ac7e682dd0184147c2920cebba4a11b489",
+        "worktree_state": "clean"
+      },
+      "cap": 655360,
+      "required_reserve": 2000,
+      "margin_after_required_reserve": 651
+    }
+  ],
+  "budget": {
+    "revision": 6,
+    "cap_per_role": 655360,
+    "required_reserve": 2000,
+    "actual_maximum": 653360
+  },
+  "receiving": {
+    "source_files": 5497,
+    "archive_members": 152,
+    "unchanged_noninventory_members": 150,
+    "staged_files": 75,
+    "provider_validator_exit": 0,
+    "clean_local_terminal_records": 10,
+    "focused_gate": {
+      "exit": 0,
+      "seconds": 213.975,
+      "subject": "b73 plus frozen 65ea06d7 test bytes before local commit",
+      "relabeled_as_clean_commit_run": false
+    },
+    "published_build_exit": 0,
+    "published_build_seconds": 20.041
+  },
+  "authority": {
+    "account_replacement": false,
+    "ordinary_operation": false,
+    "native_operation": false,
+    "merge": false,
+    "release": false,
+    "acceptance": false,
+    "closure": false,
+    "initialization_grant": "r0034-pro-init-20261205a spent; not repeated",
+    "account_writes": 0,
+    "ordinary_product_operations": 0,
+    "codex_inference_calls": 0
+  },
+  "remaining": {
+    "r0034": "INCOMPLETE",
+    "immediate_external_dependency": "Complete terminal result of canonical47583685033",
+    "account_decision": "Current artifact preparation retained; fresh actual target/rollback receiving and separate approval remain",
+    "operational_decision": "Separate exact source/host/root/request bindings and approval remain; 35 actual operational fields are null",
+    "actual_governed_child_delivery": "INCOMPLETE",
+    "fresh_governor_decision_and_atomic_completion": "INCOMPLETE",
+    "authentic_host_event": "OPEN",
+    "inherited_C5_native_scope": "UNQUALIFIED; not waived by ordinary or canonical success",
+    "historical_components": "42 PASS / 2 FAIL / 7 INCOMPLETE of51",
+    "historical_A1_A12": "4 finite PASS / 8 INCOMPLETE"
+  }
+}
