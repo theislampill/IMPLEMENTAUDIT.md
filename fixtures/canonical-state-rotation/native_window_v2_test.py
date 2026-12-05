@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Constructed current v5 receiver controls; no native selection or publication.
+"""Constructed current v5 receiver/source controls; no native selection or publication.
 
 Exact modules are loaded from repository-relative source paths. The actual v5
 receiver controls require supported POSIX retained-file descriptors. Their only
@@ -8,7 +8,10 @@ process identity and clocks are also injected. Their actual receiver, selection,
 provider/release/entitlement, preparation, measurement, image-file and clock
 validators execute unchanged. The binary is inert fixture bytes, never launched.
 Pure shape, state and schema controls use constructed bindings without loading
-the claim/custody owner on unsupported hosts. No Windows custody is qualified.
+the claim/custody owner on unsupported hosts. Prospective source-boundary
+controls additionally construct the canonical episode, request storage and
+measurement seams while executing the actual issuer/reservation/receiver.
+No native token measurement, real grant or Windows custody is qualified.
 """
 from __future__ import annotations
 
@@ -19,18 +22,23 @@ import ctypes  # Standard-library bootstrap before the no-external-effect fence.
 import datetime
 import hashlib
 import importlib.util
+import io
 import json
 import os
 from pathlib import Path
+import subprocess
 import sys
 import tempfile
+import threading
 import time
+import types
 import unittest
 from unittest import mock
 
 sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT/'skills/implementaudit/scripts'
+PROSPECTIVE_SOURCE = ROOT/'source-peers/native-runtime/prospective-or/compaction-source-owner-codex-app.py'
 _WORK_DIRECTORY = tempfile.TemporaryDirectory(prefix='r0039-current-v5-')
 WORK = Path(_WORK_DIRECTORY.name).resolve()
 RECORDS = []
@@ -70,16 +78,16 @@ def load(name,path):
 
 # Bind the actual source of this invocation, never an assumed commit.
 MANIFEST={'scope':'Exact repository source bytes and modes for this fixture invocation', 'paths':[]}
-for name in ('claim-run-rotation.py','canonical_rotation_inputs.py','canonical_custody.py'):
-    path=SOURCE/name
+for path in (*(SOURCE/name for name in ('claim-run-rotation.py','canonical_rotation_inputs.py','canonical_custody.py')),
+             PROSPECTIVE_SOURCE):
     raw=path.read_bytes()
-    MANIFEST['paths'].append({'path':'skills/implementaudit/scripts/'+name,
+    MANIFEST['paths'].append({'path':path.relative_to(ROOT).as_posix(),
         'bytes':len(raw),'sha256':sha(raw),'mode':'100755' if path.stat().st_mode&0o111 else '100644'})
 OWNER=(load('constructed_current_v5_claim',SOURCE/'claim-run-rotation.py')
        if POSIX_DESCRIPTOR_SCOPE else None)
 NATIVE=load('constructed_current_v2_inputs',SOURCE/'canonical_rotation_inputs.py')
 PRODUCT_REFUSALS=((OWNER.RotationError,) if OWNER is not None else ())+(NATIVE.NativeInputError,)
-SOURCE_PATHS={str(SOURCE/'claim-run-rotation.py'),str(SOURCE/'canonical_rotation_inputs.py')}
+SOURCE_PATHS={str(SOURCE/'claim-run-rotation.py'),str(SOURCE/'canonical_rotation_inputs.py'),str(PROSPECTIVE_SOURCE)}
 
 @contextlib.contextmanager
 def actual_trace():
@@ -114,6 +122,8 @@ def terminal_message(binding):
         'turn':{'id':binding['turn_id'],'status':'completed','items':[]}}}
 
 class ConstructedCase(unittest.TestCase):
+    producer_template = None
+
     def setUp(self):
         self.stack=contextlib.ExitStack()
         self.addCleanup(self.stack.close)
@@ -152,7 +162,8 @@ class ConstructedCase(unittest.TestCase):
             'root_thread_id':'constructed-thread','cli_version':'0.174.0','native_version':'codex-cli 0.174.0',
             'native_executable':{'path':str(image),'sha256':self.host['binary_sha256']},
             'window_activation':copy.deepcopy(self.activation)}
-        producer_raw=b'# CONSTRUCTED PRIVATE PROFILE PLACEHOLDER; NEVER IMPORTED\n'
+        producer_raw=(self.producer_template.read_bytes() if self.producer_template is not None
+                      else b'# CONSTRUCTED PRIVATE PROFILE PLACEHOLDER; NEVER IMPORTED\n')
         provider_raw=OWNER.canonical(self.provider)
         self.selected={**{k:self.context[k] for k in ('controller','claim_id','run_root_identity')},
             'repo':str(self.tmp),'issuer':self.activation['issuer'],'source_owner':'codex-owned-stdio-window-v2',
@@ -171,7 +182,8 @@ class ConstructedCase(unittest.TestCase):
         for name,raw in [('constructed-producer.py.txt',producer_raw),('provider.json',provider_raw),
                          ('selected-stable-release.json',release_raw),('window-issuer-decision.json',entitlement_raw)]:
             path=self.tmp/name;path.write_bytes(raw);paths.append(path)
-        self.held=tuple(self.stack.enter_context(OWNER.PinnedFile(p,max_bytes=16384)) for p in paths)
+        self.held=tuple(self.stack.enter_context(OWNER.PinnedFile(p,max_bytes=512*1024 if p == paths[0] else 16384))
+                        for p in paths)
         self.stack.enter_context(mock.patch.object(OWNER,'_NATIVE_PRIVATE_PROFILE_V1',(self.tmp,self.selected,self.held)))
         self.stack.enter_context(mock.patch.object(OWNER,'_NATIVE_INPUT_BINARY_PIN_V1',None))
         self.stack.callback(self.close_image)
@@ -385,6 +397,192 @@ class ActualV5Receiver(ConstructedCase):
                         required_calls=('_restore_window_state_v2','_hold_native_input_image_v1'))
 
 
+@unittest.skipUnless(POSIX_DESCRIPTOR_SCOPE, POSIX_SKIP_REASON)
+class ActualWindowSourceBoundary(ConstructedCase):
+    """Real issuer/reservation/receiver with constructed custody and no native IO.
+
+    Reuse held provider, release and entitlement bytes. Request storage and
+    independent measurement are explicit seams; no token measurement, real
+    grant, process, canonical mutation or publication is established here.
+    """
+    producer_template = PROSPECTIVE_SOURCE
+
+    def setUp(self):
+        super().setUp()
+        self.prospective = load('constructed_window_source_boundary', PROSPECTIVE_SOURCE)
+        self.episode = dict(binding_digest='sha256:' + 'c' * 64,
+                            host_and_scope={'host_session_id': self.binding['thread_id']})
+        self.runtime = (dict(self.provider, profile_id=self.prospective.WINDOW_PROFILE_V2,
+                             root_source=str(self.tmp / 'constructed-rollout.jsonl')),)
+        self.stack.enter_context(mock.patch.object(self.prospective, 'OWNED_STDIO_SELECTION_PIN',
+            {'sha256': self.selected['provider_selection_sha256']}))
+        self.stack.enter_context(mock.patch.object(self.prospective, '_np_selection', return_value=self.runtime[0]))
+        self.stack.enter_context(mock.patch.object(self.prospective, '_np_episode',
+            side_effect=lambda *a: copy.deepcopy(self.episode)))
+        self.stack.enter_context(mock.patch.object(OWNER.projection_helper(), 'native_inputs_module_v1', return_value=NATIVE))
+        # Construct valid relative release/process times, never OS identities.
+        release_ticks = (WALL - 10000) * 10000 + 116444736000000000
+        for pid, identity in self.processes.items():
+            identity['creation_filetime'] = release_ticks + (100 if pid == 42 else -100)
+        self.process = object.__new__(subprocess.Popen)
+        self.process._child_created = False
+        self.process.stdin, self.process.stdout = io.BytesIO(), io.BytesIO()
+        self.process.poll = lambda: None
+        self.process.pid = 42
+        self.process.args = [str(self.image), 'app-server', '--listen', 'stdio://']
+        self.stack.callback(self.process.stdin.close)
+        self.stack.callback(self.process.stdout.close)
+        self.spawn = self.stack.enter_context(mock.patch.object(subprocess.Popen, '__init__',
+            side_effect=AssertionError('constructed source boundary must not start a process')))
+        descriptor = dict(schema='implementaudit.native-cancellation.v1',
+            producer_process=dict(self.processes[os.getpid()]), event_handle=99, reservation_id='e' * 32)
+        self.signal = types.SimpleNamespace(descriptor=descriptor, handle=99,
+            check=mock.Mock(), signal=mock.Mock(), close=mock.Mock())
+        wait = OWNER._NATIVE_PREPARATION_WAIT_MS
+        registration = dict(schema=OWNER._NATIVE_PREPARATION_SCHEMA_V1, phase='REGISTERED',
+            reservation_id='e' * 32, selection=copy.deepcopy(self.selected), consumer_sha256=self.consumer,
+            producer_process=dict(self.processes[os.getpid()]), host_process=dict(self.processes[42]),
+            cancellation=descriptor, created_wall_ms=WALL-20, created_monotonic_ns=MONO-20000000,
+            deadline_wall_ms=WALL-20+wait, deadline_monotonic_ns=MONO-20000000+wait*1000000,
+            prior_grant_oid=None, previous_response_id=None)
+        self.request = dict(registration, phase='REQUESTED', registration_oid='f' * 40,
+            executor=dict(self.processes[os.getpid()]), subject=copy.deepcopy(self.subject),
+            source_bytes=self.binding['source_bytes'], source_tokens=self.binding['source_tokens'],
+            prepared_wall_ms=WALL-10, prepared_monotonic_ns=MONO-10000000)
+        self.preparation = object.__new__(OWNER.NativeInputPreparationV1)
+        self.preparation.__dict__.update(context=self.context, selected=copy.deepcopy(self.selected),
+            producer=dict(self.processes[os.getpid()]), host=dict(self.processes[42]), cancellation=self.signal,
+            reservation_id='e' * 32, registration=registration, registration_oid='f' * 40,
+            request=self.request, request_oid='d' * 40, accepted_at=(WALL-9, MONO-9000000),
+            _closed=False, _bound=False, _bound_source=None, _owned_observation=True,
+            _window_attempted=False, _window_issued=None, _lock=threading.RLock())
+        self.arm_loop = types.SimpleNamespace(_state_lock=threading.RLock(),
+            ledger=types.SimpleNamespace(_lock=threading.RLock()),
+            verify_selected_window_v2=mock.Mock(), arm_next_rotation_observation_v1=mock.Mock())
+        self.producer = types.SimpleNamespace(source_owner=self.prospective, claim=OWNER,
+            process=self.process, loop=self.arm_loop, check=mock.Mock())
+        self.arm_loop._live_producer = self.producer
+        self.preparation._producer = self.producer
+        self.stack.enter_context(mock.patch.object(OWNER, '_NATIVE_PREPARATION_PRODUCER_V1', self.preparation))
+        refs = OWNER.native_input_revision_refs_v1(self.context)
+        self.heads = self.stack.enter_context(mock.patch.object(OWNER, '_native_preparation_heads_v1',
+            return_value={refs['source']: self.preparation.request_oid, refs['grant']: None}))
+        self.stack.enter_context(mock.patch.object(OWNER, '_native_preparation_read_v1',
+            side_effect=lambda *a: copy.deepcopy(self.request)))
+        self.measure = self.stack.enter_context(mock.patch.object(OWNER, '_measure_window_request_v2'))
+
+    def arm_source(self):
+        params = dict(threadId=self.binding['thread_id'], model=self.host['model'], input=[])
+        with mock.patch.object(time, 'time_ns', return_value=(WALL-5)*1000000), \
+                mock.patch.object(time, 'monotonic_ns', return_value=MONO-5000000):
+            self.prospective.arm_next_prepared_rotation_input_v1(
+                self.runtime, self.producer, OWNER, self.preparation, params)
+        nomination = self.arm_loop.arm_next_rotation_observation_v1.call_args.args[1]
+        self.grant = OWNER.decode_json(self.preparation._window_issued)
+        self.binding = dict(nomination, turn_id='constructed-turn')
+        self.state = self.complete_state()
+        return nomination
+
+    def reserve(self, grant=None):
+        return self.prospective.OwnedStdioRotationReservationV1(
+            self.runtime, self.state, self.process, OWNER, self.context, self.grant if grant is None else grant)
+
+    def test_actual_issuer_reservation_and_receiver_share_one_digest(self):
+        def compose():
+            self.arm_source()
+            self.reservation = self.reserve()
+            return {'canonical': self.reservation.episode_binding,
+                    'grant': self.grant['episode_binding_sha256'],
+                    'source': self.reservation.snapshot['episode_binding_sha256']}
+        row = self.record('actual-source-issuer-reservation-receiver', compose, required_calls=(
+            'arm_next_prepared_rotation_input_v1', '_canonical_episode_sha256_v1', '_issue_prepared_window_v2',
+            '_window_entitlement_v2', 'check_publish', '_native_preparation_validate_v1',
+            'native_rotation_parts_v1', '_source_parts', 'bind_native_preparation_v1',
+            '_validate_native_revision_v1', '_restore_window_state_v2'))
+        self.assertEqual(row['returned'], dict(canonical='sha256:'+'c'*64, grant='c'*64, source='c'*64))
+        self.assertEqual(self.reservation.ready_outcome, 'NOT_ATTEMPTED')
+        self.record('retained-canonical-currentness', self.reservation._check_source,
+                    required_calls=('_check_source', '_validate_native_revision_v1'))
+        self.measure.assert_called_once_with(self.context, self.request, self.held[1].path.with_name('cl100k_base.tiktoken'))
+        with self.assertRaisesRegex(OWNER.RotationError, 'no unused selected window request'):
+            self.arm_source()
+        self.arm_loop.arm_next_rotation_observation_v1.assert_called_once()
+        self.spawn.assert_not_called()
+
+    def test_reservation_keeps_strict_canonical_and_issuer_bindings(self):
+        self.arm_source()
+        canonical = self.episode['binding_digest']
+        for bad in (canonical[7:], 'SHA256:' + canonical[7:], 'sha256:' + 'A'*64, canonical + '\n'):
+            with self.subTest(canonical=bad), mock.patch.dict(self.episode, binding_digest=bad):
+                with self.assertRaisesRegex(ValueError, 'CANONICAL_EPISODE_DIGEST_REQUIRED'):
+                    self.reserve()
+                self.assertFalse(self.preparation._bound)
+        for bad in (canonical, 'd'*64):
+            with self.subTest(grant=bad):
+                with self.assertRaisesRegex(ValueError, 'ROTATION_SOURCE_CODE_PROFILE_OR_ISSUER_EPISODE_DIFFERS'):
+                    self.reserve(dict(self.grant, episode_binding_sha256=bad))
+                self.assertFalse(self.preparation._bound)
+        reservation = self.reserve()
+        for bad in (canonical[7:], 'sha256:' + 'd'*64):
+            with self.subTest(reread=bad), mock.patch.dict(self.episode, binding_digest=bad):
+                with self.assertRaisesRegex(ValueError, 'ROTATION_CANONICAL_EPISODE_CHANGED'):
+                    reservation._check_source()
+        self.spawn.assert_not_called()
+
+    def test_receiver_keeps_hex_only_and_exact_grant_source_agreement(self):
+        self.arm_source()
+        reservation = self.reserve()
+        for case in ('tagged-both', 'foreign-grant', 'foreign-source'):
+            source, grant = copy.deepcopy((reservation.snapshot, self.grant))
+            if case == 'tagged-both':
+                source['episode_binding_sha256'] = grant['episode_binding_sha256'] = self.episode['binding_digest']
+            elif case == 'foreign-grant': grant['episode_binding_sha256'] = 'd'*64
+            else: source['episode_binding_sha256'] = 'd'*64
+            source['binding']['grant_sha256'] = sha(OWNER.canonical(grant))
+            self.record(case, lambda: OWNER._validate_native_revision_v1(self.context, source, grant, NATIVE),
+                refusal='actual native source, issuer grant, semantics, or consumer code differ',
+                required_calls=('_validate_native_revision_v1',))
+        self.spawn.assert_not_called()
+
+    def test_actual_issuer_keeps_independent_entitlement_and_request_vetoes(self):
+        for case in ('missing-entitlement', 'changed-request'):
+            with self.subTest(case=case), mock.patch.object(self.preparation, '_window_attempted', False):
+                if case == 'missing-entitlement':
+                    seam = mock.patch.object(OWNER, '_NATIVE_PRIVATE_PROFILE_V1', (self.tmp, self.selected, self.held[:3]))
+                    reason = 'window issuance requires independent operator entitlement'
+                else:
+                    seam = mock.patch.object(self.heads, 'return_value', {})
+                    reason = 'native preparation request changed before READY'
+                with seam, self.assertRaisesRegex(OWNER.RotationError, reason):
+                    self.arm_source()
+                self.assertIsNone(self.preparation._window_issued)
+        self.measure.assert_not_called()
+        self.arm_loop.arm_next_rotation_observation_v1.assert_not_called()
+        self.spawn.assert_not_called()
+
+    def test_shared_legacy_profile_reaches_existing_reservation_boundary(self):
+        legacy = load('constructed_window_legacy_binding',
+                      ROOT/'fixtures/canonical-state-rotation/native_input_adapter_test.py')
+        state = NATIVE.NativeInputState(legacy.binding())
+        self.episode['host_and_scope']['host_session_id'] = state._binding['thread_id']
+        selected = dict(self.runtime[0], profile_id=self.prospective.OWNED_STDIO_PROFILE)
+        grant = {'episode_binding_sha256': self.episode['binding_digest'][7:]}
+        with mock.patch.dict(self.selected, source_owner='codex-owned-stdio-canonical-episode-public-source-v1'), \
+                mock.patch.object(OWNER, 'native_rotation_parts_v1',
+                    side_effect=LookupError('existing legacy reservation boundary')) as parts:
+            with self.assertRaisesRegex(LookupError, 'existing legacy reservation boundary'):
+                self.prospective.OwnedStdioRotationReservationV1(
+                    (selected,), state, self.process, OWNER, self.context, grant)
+            parts.assert_called_once_with(self.context, state, grant)
+            parts.reset_mock()
+            with mock.patch.dict(self.episode, binding_digest=grant['episode_binding_sha256']):
+                with self.assertRaisesRegex(ValueError, 'CANONICAL_EPISODE_DIGEST_REQUIRED'):
+                    self.prospective.OwnedStdioRotationReservationV1(
+                        (selected,), state, self.process, OWNER, self.context, grant)
+            parts.assert_not_called()
+        self.spawn.assert_not_called()
+
+
 class PureWindowCase(ConstructedCase):
     """Construct only parser/state inputs; no held profile or claim-owner call."""
     def setUp(self):
@@ -517,7 +715,7 @@ if __name__=='__main__':
         mode='100755' if path.stat().st_mode&0o111 else '100644'
         source_after.append({'path':row['path'],'bytes':len(raw),'sha256':sha(raw),'mode':mode,
             'unchanged':sha(raw)==row['sha256'] and len(raw)==row['bytes'] and mode==row['mode']})
-    image_custody_observed=any(row['case']=='READY' and row['outcome']=='PASS'
+    image_custody_observed=any(row['outcome']=='PASS'
         and {'_hold_native_input_image_v1','native_held_image_sha256_v1'}<=set(row['actual_calls'])
         for row in RECORDS)
     result={'schema':'dg18.constructed-current-v5-controls.v1',

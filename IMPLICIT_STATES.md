@@ -400,13 +400,35 @@ limit. It cannot determine why an author edited packaged text.
   thread, checks pre-OPEN again and verifies the canonical OPEN after CAS.
   Its successful transport state is `OPEN_VERIFIED`. Reconcile uncertain
   OPEN effects through the route owner before considering further work.
-- The prospective loop's `verify_selected_window_v2` admits only
-  `SELECTED_RESUMED` or `FRESH_RESUMED`. The former precedes that driver's
-  OPEN. The latter follows another transfer that requires `C5_LIFECYCLE`
-  and verified C5 terminal release, JOIN and child population. No writer
-  of that stage was found in the tracked peer. The window source separately
-  reads the canonical episode through `_np_episode`. Its existence alone
-  cannot establish the transport state. Do not assign flags to bridge this gap.
+- The prospective loop's `verify_selected_window_v2` admits
+  `SELECTED_RESUMED`, `FRESH_RESUMED` and `OPEN_VERIFIED`. The initial driver's
+  verified OPEN can therefore reach the existing observation arm hook without
+  assigning a transport flag. The hook rereads the canonical episode through
+  `_np_episode` on both sides of issuance, and the loop still checks the
+  original and resumed source, thread, model and effective configuration.
+  The actual arm refuses lifecycle intervals and outstanding transport work.
+  Arming retains the nominated request; it does not send it or grant operation.
+- The route owner emits `binding_digest` as `sha256:` followed by 64 lowercase
+  hexadecimal characters. The prospective source's
+  `_canonical_episode_sha256_v1` requires that exact ordinary string form and
+  passes its unchanged hexadecimal suffix to the window issuer, reservation
+  grant comparison and emitted `episode_binding_sha256`. Both current
+  prospective reservation profiles use those existing hexadecimal fields.
+  Bare, foreign, padded or malformed tags refuse. The full tagged canonical
+  binding remains internal for repeated episode equality and currentness
+  checks; the route schema and receiver validation are unchanged.
+- The preparation fixture composes the actual initial driver, interval
+  transfer, reply transitions, canonical OPEN lineage/read-fence validators
+  and arm hook with constructed IO and issuer seams. It also checks failed
+  OPEN readback, episode drift, resume/configuration drift and transport vetoes.
+  A separate actual-issuer first-guard control receives that canonical digest.
+  The window fixture exercises actual issuer, reservation and receiver
+  composition with constructed held custody, request storage and measurement
+  seams. These are offline controls, not native execution, token measurement
+  or issuer authority.
+  `FRESH_RESUMED` still requires another transfer from `C5_LIFECYCLE` with
+  verified C5 terminal release, JOIN and child population. No writer of that
+  stage was found in the tracked peer; the new readiness case does not supply it.
 - The ordinary `OwnedStdioQuiescenceV1` ledger refuses a
   `contextCompaction` item outside a lifecycle interval. The prospective
   loop refuses to arm a window observation during a lifecycle interval.

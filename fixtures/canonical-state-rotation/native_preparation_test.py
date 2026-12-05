@@ -578,6 +578,296 @@ for line in sys.stdin:
             self.assertIsNone(owner._private_native_input_selection_v1({'repo': root}))
 
 
+class ProspectiveOpenReadinessControls(unittest.TestCase):
+    """Constructed initial driver -> canonical OPEN read -> actual arm hook.
+
+    Reuse the canonical route fixture's real lineage/read-fence validators.
+    Provider/capture/issuer custody, route storage/CAS and wire IO are explicit
+    fixture seams. No process is started, grant is issued or turn is sent.
+    """
+
+    def setUp(self):
+        import io
+        import queue
+
+        self.stack = contextlib.ExitStack()
+        self.addCleanup(self.stack.close)
+        self.root = Path(self.stack.enter_context(tempfile.TemporaryDirectory(prefix='open-readiness-'))).resolve()
+        self.source = _preparation_fixture_load('open_readiness_source', OR_SOURCE_TEMPLATE)
+        self.helper = _preparation_fixture_load('open_readiness_helper', SOURCE_TEMPLATE.with_name('bounded_source_owner.py'))
+        self.transport = _preparation_fixture_load('open_readiness_loop', OR_SOURCE_TEMPLATE.with_name('owned_stdio_loop.py'))
+        controls = REPO / 'fixtures/operational-evidence/native-episode-controls'
+        support = _preparation_fixture_load('native_test_support', controls / 'native_test_support.py')
+        support.configure(REPO, self.root)
+        with mock.patch.dict(sys.modules, {'native_test_support': support}):
+            routes = _preparation_fixture_load('open_readiness_route_fixture', controls / 'test_canonical_episode_binding.py')
+        self.route_env, _, self.opened = routes.route_fixture('OPEN')
+        self.route_digest = routes.digest
+        before = copy.deepcopy(self.opened[1])
+        before['route_state'] = 'UNSATISFIED'
+        before['record_identity'] = self.route_digest({k: v for k, v in before.items() if k != 'record_identity'})
+        self.current = ('a' * 40, before)
+
+        def route_record():
+            oid, record = self.current
+            value = {k: record[k] for k in ('controller_id', 'record_identity', 'decision',
+                     'classification', 'route_transaction_id', 'obligation_id', 'route_state')}
+            return dict(value, record_oid=oid, controller_record_oid='e' * 40)
+
+        self.route_env.update(
+            current_ref=lambda *a: copy.deepcopy(self.current),
+            _open_pure_route_read_v1=lambda *a: ({}, {}, *copy.deepcopy(self.current), route_record()),
+            _pure_route_semantics_v1=lambda *a: route_record(),
+            _scope_from_read_v1=lambda record, route: dict(
+                schema='implementaudit.current-route-scope.v1', authority_ceiling='READ_ONLY_CURRENT_ROUTE_FACT',
+                route=route, owner={'controller_id': record['controller_id']},
+                host={k: record[k] for k in ('host_session_id', 'host_binding_generation')}))
+        route = types.SimpleNamespace(**self.route_env)
+        route_path = REPO / 'source-peers/route-graph/skills/implementaudit/scripts/route-transaction.py'
+        self.selected = dict(root_thread_id='root', root_source=str(self.root / 'constructed-rollout.jsonl'),
+            profile_id=self.source.WINDOW_PROFILE_V2,
+            episode_owner=dict(module_pin=_preparation_fixture_pin(route_path), repository=str(self.root),
+                               controller='controller'), pending_owner={'store': str(self.root / 'unused-pending')})
+        self.runtime = (self.selected, None, None, self.helper, None)
+        # Exact Popen type is required by the transfer, but its constructor is
+        # never called. The in-memory streams are checked by the actual loop.
+        process = object.__new__(subprocess.Popen)
+        process._child_created = False
+        process.stdin, process.stdout = io.BytesIO(), io.BytesIO()
+        process.poll = lambda: None
+        self.stack.callback(process.stdin.close)
+        self.stack.callback(process.stdout.close)
+        self.loop = object.__new__(self.transport.OwnedStdioLoop)
+        self.loop.__dict__.update(process=process, source_owner=self.source, emit=mock.Mock(),
+            messages=queue.Queue(maxsize=1), _state_lock=threading.RLock(), _arm_lock=threading.RLock(),
+            _input=process.stdin, _output=process.stdout, _failure=None, _closing=False, _inbound=False,
+            _raw_epoch=0, _ordinal=0, _request_id=0, _request=None, _reply=None,
+            _actual_initialize=None, _actual_initialized=None, _actual_start=None, _actual_resume=None,
+            _actual_read=None, _window_override=False, _retired_intervals=[], _transfer_stage='CAPTURE',
+            native_state=None, _usage_binding=None, _next_rotation=None, _rotation_observation_fence=None)
+        self.loop._condition = threading.Condition(self.loop._state_lock)
+        self.loop.ledger = self.source.OwnedStdioQuiescenceV1(self.loop.messages, native_process=process)
+        self.config = dict(model='constructed-no-dispatch', modelProvider='fixture', cwd=str(self.root),
+                           sandbox='read-only', approvalPolicy='never', approvalsReviewer='fixture')
+        self.sent = []
+
+        def exchange(method, params, deadline):
+            self.assertIn(method, ('initialize', 'thread/start', 'thread/resume', 'thread/read'))
+            self.loop._budget(deadline)
+            self.sent.append(method)
+            self.loop._request_id += 1
+            request = dict(method=method, id=self.loop._request_id, params=copy.deepcopy(params))
+            self.loop.ledger.before_send(request)
+            result = {} if method == 'initialize' else dict(self.config,
+                thread=dict(id='root', path=self.selected['root_source']))
+            if method == 'thread/resume':
+                result['collaborationMode'] = dict(mode='default', settings=dict(
+                    model=self.config['model'], reasoning_effort=None, developer_instructions=None))
+            message = dict(id=request['id'], result=result)
+            self.loop._request, self.loop._reply = request, None
+            self.loop._raw_epoch += 1
+            self.loop._ordinal += 1
+            self.loop.ledger.after_record(message)
+            self.loop._receive_reply(message, owner.canonical(message))
+            self.loop._request = None
+            return copy.deepcopy(result)
+
+        self.loop.call = exchange
+        self.producer = types.SimpleNamespace(process=process, loop=self.loop, source_owner=self.source,
+            claim=owner, check=self.loop._check, cancel_now=mock.Mock(),
+            _sealed=dict(schema='implementaudit.owned-stdio-live-acquisition.v1', thread_id='root',
+                         source={'path': self.selected['root_source']}))
+        self.loop._live_producer = self.producer
+        for name, value in (
+                ('OWNED_STDIO_SELECTION_PIN', {'fixture': True}),
+                ('_np_selection', lambda: self.selected), ('_np_module', lambda *a: route),
+                ('_as_capture_v1', lambda *a: copy.deepcopy(self.producer._sealed)),
+                ('_as_provider_guard_v1', lambda *a: contextlib.nullcontext())):
+            self.stack.enter_context(mock.patch.object(self.source, name, value))
+        self.spawn = self.stack.enter_context(mock.patch.object(subprocess.Popen, '__init__',
+            side_effect=AssertionError('constructed readiness control must not start a process')))
+        self.cli = self.stack.enter_context(mock.patch.object(subprocess, 'run', side_effect=self.open_cli))
+        deadline = time.monotonic() + 10
+        exchange('initialize', {}, deadline)
+        self.loop._actual_initialized = {'method': 'initialized'}
+        self.loop.ledger.before_send(self.loop._actual_initialized)
+        exchange('thread/start', {'experimentalRawEvents': True}, deadline)
+        exchange('thread/read', {'threadId': 'root', 'includeTurns': False}, deadline)
+        self.opening = dict(logical_task='bounded-task', expected_record='a' * 40, binding_generation='0001')
+        for key in ('request', 'packet'):
+            path = self.root / (key + '.json')
+            path.write_bytes(b'CONSTRUCTED OPEN INPUT; NOT CANONICAL AUTHORITY\n')
+            self.opening[key] = str(path)
+        subject = dict(controller='controller', claim_id='1' * 32, run_root_identity='fixture-run',
+            receipt_token='refs/implementaudit/continuity-receipts/controller/G0001@' + '2' * 40,
+            state_sha256='3' * 64, roadmap_sha256='4' * 64)
+        self.activation = dict(schema='implementaudit.selected-native-window.v2',
+            issuer='CONSTRUCTED-NO-AUTHORITY', thread_id='root', channel='app-server',
+            semantic_contract_sha256='5' * 64, release_evidence_sha256='6' * 64,
+            host=dict(name='codex', version='0.174.0', binary_sha256='7' * 64,
+                      effective_config_sha256=self.loop.window_config_digest_v2(self.config, owner.canonical),
+                      model=self.config['model']),
+            budget_policy=dict(id='R2-NATIVE-REMAINING-WINDOW', maximum_age_ms=30000),
+            tokenizer=dict(name='CONSTRUCTED', implementation='fixture', version='1', encoding_sha256='8' * 64),
+            **{k: subject[k] for k in ('controller', 'claim_id', 'run_root_identity')})
+        self.nomination = dict(subject=subject, source_bytes=100000, source_tokens=30000,
+            grant_sha256='9' * 64, producer_sha256='a' * 64,
+            activation_sha256=hashlib.sha256(owner.canonical(self.activation)).hexdigest(),
+            **{k: copy.deepcopy(self.activation[k]) for k in
+               ('issuer', 'thread_id', 'host', 'budget_policy', 'tokenizer', 'channel', 'semantic_contract_sha256')})
+        self.preparation = object.__new__(owner.NativeInputPreparationV1)
+        self.preparation._owned_observation = True
+        self.preparation._producer = self.producer
+        self.preparation.context, self.preparation.selected = object(), {'fixture': True}
+        self.preparation.request = {k: self.nomination[k] for k in ('subject', 'source_bytes', 'source_tokens')}
+        self.preparation.accepted_at = (1, 1)
+        self.preparation._lock = threading.RLock()
+        self.preparation._check, self.preparation.cancel_now = mock.Mock(), mock.Mock()
+        self.stack.enter_context(mock.patch.object(owner, '_native_preparation_producer_v1', return_value=self.preparation))
+        self.actual_issue = owner._issue_prepared_window_v2
+        self.issue = self.stack.enter_context(mock.patch.object(owner, '_issue_prepared_window_v2',
+            side_effect=lambda *a: copy.deepcopy(self.nomination)))
+        self.stack.enter_context(mock.patch.object(owner, '_held_window_activation_v2', return_value=self.activation))
+        self.params = dict(threadId='root', model=self.config['model'], input=[])
+
+    def open_cli(self, argv, **kwargs):
+        self.assertEqual(argv[5], 'open')
+        self.assertEqual(self.loop._transfer_stage, 'OPEN_IN_FLIGHT')
+        self.assertEqual(argv[argv.index('--expected-record') + 1], self.current[0])
+        self.current = copy.deepcopy(self.opened)
+        return types.SimpleNamespace(returncode=0, stdout=owner.canonical(dict(status='CHILD_OPEN',
+            record_oid=self.current[0], record_identity=self.current[1]['record_identity'])))
+
+    def open(self):
+        return self.helper.initial_transfer_and_open_v1(self.runtime, self.producer, self.source,
+            self.opening, execute=True, deadline=time.monotonic() + 10)
+
+    def arm(self):
+        return self.source.arm_next_prepared_rotation_input_v1(
+            self.runtime, self.producer, owner, self.preparation, self.params)
+
+    def test_initial_driver_open_readback_arms_without_sending(self):
+        with self.assertRaisesRegex(ValueError, 'no OPEN lineage'):
+            self.source._np_episode(self.runtime)
+        result = self.open()
+        self.assertEqual(result['status'], 'EXISTING_OPEN_VERIFIED_NATIVE_CHILD_NOT_STARTED')
+        self.assertEqual(self.loop._transfer_stage, 'OPEN_VERIFIED')
+        self.assertEqual(len(self.loop._retired_intervals), 1)
+        self.assertEqual(self.sent, ['initialize', 'thread/start', 'thread/read', 'thread/resume', 'thread/read'])
+        before = list(self.sent)
+        self.arm()
+        self.issue.assert_called_once_with(self.preparation, result['episode']['binding_digest'].removeprefix('sha256:'))
+        self.assertEqual(self.loop._next_rotation[:2], (self.params, self.nomination))
+        self.assertEqual(self.sent, before)
+        self.assertEqual(self.loop.process.stdin.getvalue(), b'')
+        self.assertFalse(self.loop.ledger._lifecycle)
+        self.assertIsNone(self.loop.native_state)
+        self.assertIsNone(self.loop._usage_binding)
+        self.cli.assert_called_once()
+        self.spawn.assert_not_called()
+        with self.assertRaisesRegex(ValueError, 'INITIAL_DRIVER_SCOPE_OR_REPLAY'):
+            self.open()
+
+    def test_open_readiness_preserves_other_stage_and_resume_restrictions(self):
+        self.open()
+        candidate = dict(self.nomination, turn_id='pending-validation-only')
+        def verify():
+            self.loop.verify_selected_window_v2(self.params, candidate, self.selected['root_source'], owner.canonical)
+        for stage in ('SELECTED_RESUMED', 'FRESH_RESUMED'):
+            with self.subTest(accepted_stage=stage), mock.patch.object(self.loop, '_transfer_stage', stage):
+                verify()
+        for stage in ('CAPTURE', 'SELECTED_NEEDS_RESUME', 'FRESH_NEEDS_RESUME', 'OPEN_IN_FLIGHT', 'C5_LIFECYCLE'):
+            with self.subTest(refused_stage=stage), mock.patch.object(self.loop, '_transfer_stage', stage):
+                with self.assertRaisesRegex(ValueError, 'unchanged selected transport'):
+                    verify()
+        for case in ('absent', 'path', 'model', 'config', 'collaboration'):
+            resume = copy.deepcopy(self.loop._actual_resume)
+            if case == 'absent': resume = None
+            elif case == 'path': resume['thread']['path'] += '.foreign'
+            elif case == 'model': resume['model'] = 'foreign'
+            elif case == 'config': resume['cwd'] += '/foreign'
+            else: resume['collaborationMode']['settings']['developer_instructions'] = 'foreign'
+            reason = ('window effective configuration changed' if case == 'config' else
+                      'unapproved resume collaboration or page' if case == 'collaboration' else
+                      'window thread or model changed')
+            with self.subTest(resume=case), mock.patch.object(self.loop, '_actual_resume', resume):
+                with self.assertRaisesRegex(ValueError, reason): verify()
+        self.assertIsNone(self.loop._next_rotation)
+
+    def test_actual_open_arm_keeps_preparation_lifecycle_and_ingress_vetoes(self):
+        self.open()
+        for target, attribute, value, reason in (
+                (self.preparation, '_producer', object(), 'ROTATION_REQUIRES_SELECTED_PRODUCER_AND_ACCEPTED_REQUEST'),
+                (self.loop.ledger, '_lifecycle', True, 'owned next-turn observation requires an exact nominated request'),
+                (self.loop, '_inbound', True, 'owned interval has outstanding transport work'),
+                (self.loop, '_window_override', True, 'unchanged selected transport'),
+                (self.loop.ledger, '_pending', {(int, 99): 'thread/read'}, 'owned interval has outstanding transport work')):
+            with self.subTest(veto=attribute), mock.patch.object(target, attribute, value):
+                with self.assertRaisesRegex(ValueError, reason): self.arm()
+                self.assertIsNone(self.loop._next_rotation)
+        self.spawn.assert_not_called()
+
+    def test_open_arm_rechecks_canonical_episode_after_issuance(self):
+        self.open()
+        def change_episode(*args):
+            record = copy.deepcopy(self.current[1])
+            record['lifecycle']['logical_task'] = 'changed-task'
+            record['record_identity'] = self.route_digest({k: v for k, v in record.items() if k != 'record_identity'})
+            self.current = ('f' * 40, record)
+            return copy.deepcopy(self.nomination)
+        self.issue.side_effect = change_episode
+        with self.assertRaisesRegex(ValueError, 'WINDOW_EPISODE_CHANGED_DURING_ISSUANCE'):
+            self.arm()
+        self.preparation.cancel_now.assert_called_once_with()
+        self.assertIsNone(self.loop._next_rotation)
+        self.spawn.assert_not_called()
+
+    def test_failed_open_readback_never_becomes_observation_ready(self):
+        def changed_readback(argv, **kwargs):
+            result = self.open_cli(argv, **kwargs)
+            opened = json.loads(result.stdout)
+            opened['record_identity'] = 'foreign'
+            result.stdout = owner.canonical(opened)
+            return result
+        self.cli.side_effect = changed_readback
+        with self.assertRaisesRegex(ValueError, 'OPEN_READBACK_IDENTITY_CHANGED'):
+            self.open()
+        self.assertEqual(self.loop._transfer_stage, 'OPEN_IN_FLIGHT')
+        self.assertIsNotNone(self.loop._failure)
+        self.producer.cancel_now.assert_called_once_with()
+        self.assertIsNone(self.loop._next_rotation)
+        self.spawn.assert_not_called()
+
+    def test_actual_issuer_first_guard_receives_the_canonical_digest(self):
+        self.open()
+        self.preparation._bound = self.preparation._window_attempted = False
+        with mock.patch.object(owner, '_issue_prepared_window_v2', self.actual_issue), \
+                mock.patch.object(owner, '_native_selection_v1', side_effect=LookupError('next selected owner boundary')):
+            with self.assertRaisesRegex(LookupError, 'next selected owner boundary'):
+                self.arm()
+        self.assertTrue(self.preparation._window_attempted)
+        self.preparation.cancel_now.assert_called_once_with()
+        self.assertIsNone(self.loop._next_rotation)
+        self.spawn.assert_not_called()
+
+    def test_noncanonical_episode_digest_never_reaches_issuer(self):
+        self.open()
+        episode = self.source._np_episode(self.runtime)
+        tagged = episode['binding_digest']
+        class ForeignString(str): pass
+        for value in (tagged[7:], 'SHA256:' + tagged[7:], 'sha256:' + tagged,
+                      ' ' + tagged, tagged + '\n', tagged[:-1], 'sha256:' + 'A' * 64,
+                      None, 1, tagged.encode(), ForeignString(tagged)):
+            with self.subTest(value_type=type(value).__name__, value=value), \
+                    mock.patch.object(self.source, '_np_episode', return_value=dict(episode, binding_digest=value)), \
+                    mock.patch.object(self.loop, '_next_rotation', None):
+                with self.assertRaisesRegex(ValueError, 'CANONICAL_EPISODE_DIGEST_REQUIRED'):
+                    self.arm()
+                self.assertIsNone(self.loop._next_rotation)
+        self.issue.assert_not_called()
+        self.spawn.assert_not_called()
+
+
 class PortablePreparationShapeControls(unittest.TestCase):
     """Constructed process identities test schema edges; no native authority."""
     def setUp(self):
@@ -1057,7 +1347,7 @@ class RendezvousMechanics(unittest.TestCase):
             selected = dict(profile_id=source.OWNED_STDIO_PROFILE,
                             native_executable={'path': sys.executable})
             episode = {'host_and_scope': {'host_session_id': state._binding['thread_id']},
-                       'binding_digest': grant['episode_binding_sha256']}
+                       'binding_digest': 'sha256:' + grant['episode_binding_sha256']}
             with mock.patch.object(source, 'OWNED_STDIO_SELECTION_PIN',
                                    {'sha256': self.selected['provider_selection_sha256']}), \
                  mock.patch.object(source, '_np_episode', return_value=episode), \

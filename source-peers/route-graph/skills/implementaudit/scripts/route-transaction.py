@@ -6030,6 +6030,10 @@ _R0039_RETAINED_PREDECESSOR_OWNERS_V1 += ({'claim-run.sh': (32390, '7163568a8808
 _R0039_RETAINED_PREDECESSOR_OWNERS_V1 += ({'claim-run.sh': (32390, '2b5c5d39c0af34ff628c440017c26d9538ec984ae91d739b4f48c8c8a8e1da7c'), 'claim-run-rotation.py': (315316, 'daa173b8ab5337f66975cd06133f9cbe7f5f60091244b1be6bc06889d29bf69b')},)
 
 
+# Exact DG18 observation-readiness source successor; no new receipt authority.
+_R0039_RETAINED_PREDECESSOR_OWNERS_V1 += ({'claim-run.sh': (32390, 'c75d982ad3b387b46b791eea88250a018a224eb8ef3c41ec5aca8c1aa24d8ed9'), 'claim-run-rotation.py': (315316, '399f58c6790c4783302edee82730df2a4a0f7185187ccebdfbb78e2734a16875')},)
+
+
 def original14_retained_predecessor_v1(
     repo, token, fields, *, controller, claim, run_identity, generation,
     current_receipt, explicit_run_root,

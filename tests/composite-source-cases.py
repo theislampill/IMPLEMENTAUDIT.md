@@ -2134,6 +2134,7 @@ class CompositeSourceCases(unittest.TestCase):
             "composite-20261203-dg18-window-clock-v1-core",
             "composite-20261204-dg18-principal-v1-core",
             "composite-20261204-dg18-named-v1-core",
+            "composite-20261205-dg18-open-verified-v1-core",
         )
         pair = tuple(hashlib.sha256((CORE / name).read_bytes()).hexdigest()
                      for name in ("claim-run.sh", "validate-run-root.sh"))
@@ -2208,9 +2209,14 @@ class CompositeSourceCases(unittest.TestCase):
         or_rotation_core = "composite-20261125-dg18-or-rotation-v1-core"
         closure_f = "composite-20261130-closure-f-w-full-v1-core"
         clock_core = 'composite-20261203-dg18-window-clock-v1-core'
-        self.assertEqual(len(transport.SOURCE_PROFILES_V1), 63)
+        self.assertEqual(len(transport.SOURCE_PROFILES_V1), 64)
+        open_verified = 'composite-20261205-dg18-open-verified-v1-core'
+        c10_profiles = {k:v for k,v in transport.SOURCE_PROFILES_V1.items() if k != open_verified}
+        self.assertEqual(len(c10_profiles), 63)
+        self.assertEqual(hashlib.sha256(json.dumps(c10_profiles, sort_keys=True, separators=(",", ":")).encode()).hexdigest(),
+                         'dd45ccd29c20491904740ef4965b17319464851450b436f6dbfe7754dd81fec8')
         named = 'composite-20261204-dg18-named-v1-core'
-        historical = {k:v for k,v in transport.SOURCE_PROFILES_V1.items() if k != named}
+        historical = {k:v for k,v in c10_profiles.items() if k != named}
         self.assertEqual(len(historical), 62)
         self.assertEqual(hashlib.sha256(json.dumps(historical, sort_keys=True, separators=(",", ":")).encode()).hexdigest(), 'aa4d3432f7457b8bc2db2eaf51f9c9e6490e8c12d2526d67fb4ed85f0fbfaaff')
         principal = 'composite-20261204-dg18-principal-v1-core'
@@ -2229,10 +2235,14 @@ class CompositeSourceCases(unittest.TestCase):
         profile = transport.SOURCE_PROFILES_V1[named]
         self.assertIn(profile, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
         self.assertTrue(transport._windows_core_profile_v1(profile))
+        current = transport.SOURCE_PROFILES_V1[open_verified]
+        self.assertEqual([i for i in range(len(profile)) if profile[i] != current[i]], [0, 2])
+        self.assertIn(current, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(current))
         observed = tuple((name, len((CORE / name).read_bytes()),
                           hashlib.sha256((CORE / name).read_bytes()).hexdigest(), mode)
-                         for name, _, _, mode in profile)
-        self.assertEqual(observed, profile)
+                         for name, _, _, mode in current)
+        self.assertEqual(observed, current)
         previous = {name: rows for name, rows in retained.items() if name != closure_f}
         self.assertEqual(len(previous), 59)
         self.assertEqual(hashlib.sha256(json.dumps(previous, sort_keys=True,
@@ -2401,6 +2411,9 @@ class CompositeSourceCases(unittest.TestCase):
                 self.assertEqual(transport.source_profiles_for_helpers_v1(changed[0][1], changed[1][1]), ())
                 with self.assertRaisesRegex(transport.ContinuityTransportError, "SOURCE_REFUSED"):
                     transport._source_profile(changed)
+                changed_helper = (*sources[:2], (sources[2][0], b"!" + sources[2][1][1:]), *sources[3:])
+                with self.assertRaisesRegex(transport.ContinuityTransportError, "SOURCE_REFUSED"):
+                    transport._source_profile(changed_helper)
                 if kind == "original14" and os.name != "nt":
                     with mock.patch.object(subprocess, "run", side_effect=AssertionError("unsupported host dispatched")), \
                             self.assertRaisesRegex(transport.ContinuityTransportError, "UNSUPPORTED_HOST"):

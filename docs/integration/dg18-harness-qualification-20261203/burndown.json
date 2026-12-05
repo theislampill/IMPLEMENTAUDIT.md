@@ -260,11 +260,13 @@
       "workstream": "Rotation integration",
       "obligation": "Verify archive/generation/pointer/permanent-marker transaction and readers",
       "contract": "original numbered 1,3,6,13,14; commission 8",
-      "closed": false,
-      "result": "IMPLEMENTED_PENDING_QUALIFICATION",
-      "state": "ACTIVE",
-      "evidence": [],
-      "review": "Engineering evidence collected; final scope and independent receiving pending",
+      "closed": true,
+      "result": "QUALIFIED_AT_DECLARED_SCOPE",
+      "state": "DONE",
+      "evidence": [
+        "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/329#issuecomment-7434645317"
+      ],
+      "review": "Independent receiving retained at the linked published record; owner confirms the 31-qualified census. This documentary reconciliation adds no new candidate execution.",
       "execution_frontier": "engineering_dependency",
       "execution_owner": "parallel portable executor",
       "b14_source20_terminal_receiving": {
@@ -287,6 +289,13 @@
         "residual": "Changed rotator and paired readers, including pre-pointer native guard, require changed-premise carryover/affected execution; genuine semantic receiving remains separately owned.",
         "execution_owner": "parallel portable executor",
         "scope_transfer_to_ir03": false
+      },
+      "declared_scope": "Previously received deterministic archive, pointer, marker, reader and POSIX transaction controls. Genuine amended cold rehydration remains CR03.",
+      "current_receiving": {
+        "source": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/329#issuecomment-7434645317",
+        "owner_confirmation": "2026-12-05 bounded native-source engineering directive",
+        "history_preserved": true,
+        "new_whole_issue_acceptance": false
       }
     },
     {
@@ -294,11 +303,13 @@
       "workstream": "Rotation integration",
       "obligation": "Verify interruption, competing-writer refusal and compensating recovery",
       "contract": "original numbered 4,8,9,12; commission 8",
-      "closed": false,
-      "result": "IMPLEMENTED_PENDING_QUALIFICATION",
-      "state": "ACTIVE",
-      "evidence": [],
-      "review": "Engineering evidence collected; final scope and independent receiving pending",
+      "closed": true,
+      "result": "QUALIFIED_AT_DECLARED_SCOPE",
+      "state": "DONE",
+      "evidence": [
+        "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/329#issuecomment-7434645317"
+      ],
+      "review": "Independent receiving retained at the linked published record; owner confirms the 31-qualified census. This documentary reconciliation adds no new candidate execution.",
       "execution_frontier": "independently_executable",
       "execution_owner": "parallel portable executor",
       "b14_source20_terminal_receiving": {
@@ -321,6 +332,13 @@
         "residual": "Changed transaction/admission owners require affected crash/CAS/compensation/pre-pointer receiving; Windows/native custody retains its distinct scope.",
         "execution_owner": "parallel portable executor",
         "scope_transfer_to_ir03": false
+      },
+      "declared_scope": "The earlier independently qualified interruption, competing-writer and compensating-recovery scope preserved by the outgoing C10 handback. No expanded native recovery or final-F award.",
+      "current_receiving": {
+        "source": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/329#issuecomment-7434645317",
+        "owner_confirmation": "2026-12-05 bounded native-source engineering directive",
+        "history_preserved": true,
+        "new_whole_issue_acceptance": false
       }
     },
     {
@@ -343,18 +361,26 @@
       "workstream": "Rotation integration",
       "obligation": "Actual entitled C02 publication and independent host readback",
       "contract": "original additional 5; retained NOT_EXERCISED boundary",
-      "closed": false,
-      "result": "BLOCKED_BY_ENVIRONMENT_OR_AUTHORITY",
-      "state": "BLOCKED",
-      "evidence": [],
-      "review": "pending",
-      "execution_frontier": "principal_or_owner_owned",
-      "execution_owner": "principal Codex executor",
+      "closed": true,
+      "result": "NOT_CLAIMED",
+      "state": "DONE",
+      "evidence": [
+        "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/329#issuecomment-7435010411",
+        "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/255#issuecomment-7279520165",
+        "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/215#issuecomment-7294580389"
+      ],
+      "review": "Independent convergence review and explicit owner confirmation; no live C02 replay or qualification award.",
+      "execution_frontier": "resolved_by_existing_owner_decision",
+      "execution_owner": "commissioning owner",
       "b14_principal_suspension": {
         "source": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/329#issuecomment-7404776153",
         "principal_commit": "6636a92b47d32196c9b16f13e2a8891146700247",
         "effect": "Existing ownership and open obligation retained; principal parked, portable grant continues; no qualification or closure from transfer."
-      }
+      },
+      "resolution_status": "RESOLVED_BY_EXISTING_OWNER_DECISION",
+      "qualified": false,
+      "exercised": false,
+      "declared_scope": "C02 NOT_EXERCISED / adapter-fixture scope under owner7279520165 section6 and decider7294580389, unchanged by7294659581; expressly confirmed by the owner on2026-12-05."
     },
     {
       "id": "DQ01",
@@ -696,15 +722,16 @@
       "workstream": "Draft publication and receiving",
       "obligation": "Applicable package/inventory and isolated-install parity at candidate identity",
       "contract": "original numbered 10,11; R001E/R0034; commission 10,11",
-      "closed": false,
-      "result": "IMPLEMENTED_PENDING_QUALIFICATION",
-      "state": "READY",
+      "closed": true,
+      "result": "QUALIFIED_AT_DECLARED_SCOPE",
+      "state": "DONE",
       "evidence": [
         "PACKAGE-INSTALL-17A.md",
         "evidence/package-17a-full-readback.json",
-        "PACKAGE-INSTALL-17A-REVIEW.md"
+        "PACKAGE-INSTALL-17A-REVIEW.md",
+        "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/329#issuecomment-7434645317"
       ],
-      "review": "Exact clean17a archive/source/installed-copy receiving independently PASS; applicable full registered gate remains failed/incomplete. No DP02 closure.",
+      "review": "Independent receiving retained at the linked published record; owner confirms the 31-qualified census. This documentary reconciliation adds no new candidate execution.",
       "execution_frontier": "engineering_dependency",
       "execution_owner": "parallel portable executor",
       "b14_source20_terminal_receiving": {
@@ -727,6 +754,13 @@
         "residual": "Principal changes packaged owners and consumers; qualify actual successor after repair. No repeat e226 build is required solely to rename inventories or obtain absent hosted ZIP retention.",
         "execution_owner": "parallel portable executor",
         "scope_transfer_to_ir03": false
+      },
+      "declared_scope": "Previously received complete C10 registry/tail/K1, exact archive/source/inventory, disposable staged-copy and budget binding. A changed package needs affected receiving; native discovery and final-F remain separate.",
+      "current_receiving": {
+        "source": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/329#issuecomment-7434645317",
+        "owner_confirmation": "2026-12-05 bounded native-source engineering directive",
+        "history_preserved": true,
+        "new_whole_issue_acceptance": false
       }
     },
     {
@@ -764,11 +798,13 @@
       "workstream": "Draft publication and receiving",
       "obligation": "Deliver principal receiving packet with dependencies, conflicts, rollback and residuals",
       "contract": "commission 11,12",
-      "closed": false,
-      "result": "NOT_CLAIMED",
-      "state": "READY",
-      "evidence": [],
-      "review": "pending",
+      "closed": true,
+      "result": "QUALIFIED_AT_DECLARED_SCOPE",
+      "state": "DONE",
+      "evidence": [
+        "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/329#issuecomment-7435010411"
+      ],
+      "review": "Independent receiving retained at the linked published record; owner confirms the 31-qualified census. This documentary reconciliation adds no new candidate execution.",
       "execution_frontier": "engineering_dependency",
       "execution_owner": "parallel portable executor",
       "b14_preparation": {
@@ -780,6 +816,13 @@
         "principal_receiving": "NOT_YET_RECEIVED",
         "publication_is_not_receiving": true,
         "scope": "Incremental engineering packet; does not wait for whole native completion but requires its own concrete receiving."
+      },
+      "declared_scope": "Actual C10 engineering delivery received by the newly commissioned authorized engineering recipient, independently reviewed and expressly confirmed by the owner. No suspended-principal personal receipt, native custody transfer or CR03 proof.",
+      "current_receiving": {
+        "source": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/329#issuecomment-7435010411",
+        "owner_confirmation": "2026-12-05 bounded native-source engineering directive",
+        "history_preserved": true,
+        "new_whole_issue_acceptance": false
       }
     },
     {
@@ -787,15 +830,16 @@
       "workstream": "Context-health producer",
       "obligation": "Reject future reported-window wall timestamps at current native admission; preserve historical structural parser",
       "contract": "original additional 1 future refusal; commission 7,10",
-      "closed": false,
-      "result": "IMPLEMENTED_PENDING_QUALIFICATION",
-      "state": "ACTIVE",
+      "closed": true,
+      "result": "QUALIFIED_AT_DECLARED_SCOPE",
+      "state": "DONE",
       "evidence": [
         "engineering-source-manifest.json",
         "PRODUCER-FINDINGS.md",
-        "SOURCE-REVIEW.md"
+        "SOURCE-REVIEW.md",
+        "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/329#issuecomment-7434645317"
       ],
-      "review": "Exact integrated source review PASS; full registered/package qualification pending",
+      "review": "Independent receiving retained at the linked published record; owner confirms the 31-qualified census. This documentary reconciliation adds no new candidate execution.",
       "execution_frontier": "engineering_dependency",
       "execution_owner": "parallel portable executor",
       "b14_source20_terminal_receiving": {
@@ -818,6 +862,13 @@
         "residual": "Published v5/window-v2 receiver and transitive current source/pin closure require affected receiving; current canonical/peer compiler bound defect is reproduced.",
         "execution_owner": "parallel portable executor",
         "scope_transfer_to_ir03": false
+      },
+      "declared_scope": "Current-revision window-wall refusal, P3 controls and complete K1 at the independently received C9/C10 portable scopes. No authentic native-window or custody inference.",
+      "current_receiving": {
+        "source": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/329#issuecomment-7434645317",
+        "owner_confirmation": "2026-12-05 bounded native-source engineering directive",
+        "history_preserved": true,
+        "new_whole_issue_acceptance": false
       }
     },
     {
@@ -844,15 +895,16 @@
       "workstream": "Context-health producer",
       "obligation": "Restore exact current C5 execution-member admission for the DG18 compiler successor without repinning historical domains",
       "contract": "commission 2,7,10; existing fixed C5 source-owner admission contract",
-      "closed": false,
-      "result": "IMPLEMENTED_PENDING_QUALIFICATION",
-      "state": "ACTIVE",
+      "closed": true,
+      "result": "QUALIFIED_AT_DECLARED_SCOPE",
+      "state": "DONE",
       "evidence": [
         "Hosted PR329 runs 47176789586 / 47183323174 / 47191308633: receive-current-input step ValueError; old compiler pin 4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265 differs from current ece3ee8ba6f6c40ced9dd46f100fed9850d28507f55829c5c50c032fe14275a2.",
         "CP07-RECOVERY-R2.md",
-        "CP07-INDEPENDENT-REVIEW-R2.md"
+        "CP07-INDEPENDENT-REVIEW-R2.md",
+        "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/329#issuecomment-7434645317"
       ],
-      "review": "Exact committed source and discriminating controls independently received PASS; applicable integrated qualification remains incomplete.",
+      "review": "Independent receiving retained at the linked published record; owner confirms the 31-qualified census. This documentary reconciliation adds no new candidate execution.",
       "execution_frontier": "independently_executable",
       "execution_owner": "parallel portable executor",
       "b14_source20_terminal_receiving": {
@@ -875,6 +927,13 @@
         "residual": "Actual V33/V34/current compiler selections and affected consuming paths require receiving; full C5 provider/host admission remains a distinct unqualified domain.",
         "execution_owner": "parallel portable executor",
         "scope_transfer_to_ir03": false
+      },
+      "declared_scope": "Previously received exact current compiler/member admission and C5 source controls at C9/C10. Full native-domain admission remains unqualified; a new builder successor requires its own affected receiving.",
+      "current_receiving": {
+        "source": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/329#issuecomment-7434645317",
+        "owner_confirmation": "2026-12-05 bounded native-source engineering directive",
+        "history_preserved": true,
+        "new_whole_issue_acceptance": false
       }
     },
     {
@@ -882,16 +941,17 @@
       "workstream": "Context-health producer",
       "obligation": "Diagnose and repair exact current native JOIN compiler admission with discriminating no-native controls",
       "contract": "commission 2,7,8,10; existing native JOIN source-custody contract",
-      "closed": false,
-      "result": "IMPLEMENTED_PENDING_QUALIFICATION",
-      "state": "ACTIVE",
+      "closed": true,
+      "result": "QUALIFIED_AT_DECLARED_SCOPE",
+      "state": "DONE",
       "evidence": [
         "RECOVERY-CHECKPOINT.md",
         "scripts/native-join-completion.py::NativeJoinReader.__init__: old compiler4870 digest at current compiler path; actual current ece3 digest",
         "CP08-REPAIR.md",
-        "CP08-INDEPENDENT-REVIEW.md"
+        "CP08-INDEPENDENT-REVIEW.md",
+        "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/329#issuecomment-7434645317"
       ],
-      "review": "Exact committed source and discriminating controls independently received PASS; applicable integrated qualification remains incomplete.",
+      "review": "Independent receiving retained at the linked published record; owner confirms the 31-qualified census. This documentary reconciliation adds no new candidate execution.",
       "execution_frontier": "engineering_dependency",
       "execution_owner": "parallel portable executor",
       "b14_source20_terminal_receiving": {
@@ -914,6 +974,13 @@
         "residual": "Principal JOIN pins a different compiler/source constellation; receive actual successor admission and package dependencies, without duplicating old V32 repair.",
         "execution_owner": "parallel portable executor",
         "scope_transfer_to_ir03": false
+      },
+      "declared_scope": "Previously received source-admission and offline JOIN controls, including the intended downstream refusal. Genuine accepting JOIN remains NP03.",
+      "current_receiving": {
+        "source": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/329#issuecomment-7434645317",
+        "owner_confirmation": "2026-12-05 bounded native-source engineering directive",
+        "history_preserved": true,
+        "new_whole_issue_acceptance": false
       }
     }
   ],
@@ -1130,10 +1197,56 @@
       ],
       "historical_awards_invalidated": 0,
       "evidence": "evidence/successor-receiving-b14.json"
+    },
+    {
+      "report": "DG18-RECEIVED-C10",
+      "previous": 18,
+      "new": 0,
+      "reopened": 0,
+      "qualified_closures": 6,
+      "remaining": 12,
+      "closed_ids": [
+        "RI04",
+        "CP06",
+        "CP07",
+        "CP08",
+        "RI03",
+        "DP02"
+      ],
+      "reason": "Reconcile later independently received milestones already published and owner-received; RI04 predates the five C9 qualifications. C10 supplies current evidence at those five scopes and makes no new award.",
+      "evidence": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/329#issuecomment-7434645317"
+    },
+    {
+      "report": "DG18-INDEPENDENT-CONVERGENCE",
+      "previous": 12,
+      "new": 0,
+      "reopened": 0,
+      "qualified_closures": 1,
+      "owner_dispositions": 1,
+      "remaining": 10,
+      "closed_ids": [
+        "DP05"
+      ],
+      "owner_resolved_ids": [
+        "RI06"
+      ],
+      "reason": "Authorized engineering receipt and existing binding C02 decision applied; independently reviewed and expressly owner-confirmed.32 resolved is not32 qualified.",
+      "evidence": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/329#issuecomment-7435010411"
+    },
+    {
+      "report": "DG18-OPEN-VERIFIED-PREPARATION",
+      "previous": 10,
+      "new": 0,
+      "reopened": 0,
+      "qualified_closures": 0,
+      "owner_dispositions": 0,
+      "remaining": 10,
+      "reason": "Owner authorized bounded source readiness correction and necessary dependency closure. Actual resulting candidate qualification and independent review remain separate; no native execution grant.",
+      "evidence": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/329#issuecomment-7435143557"
     }
   ],
-  "current_candidate": "e2265d6818aea16b66183a08967a05a1e7807381",
-  "current_tree": "75660cea07fdbfa288791a10b97d35b7cff484cc",
+  "current_candidate": "c629728a554a6894b37114a4a38a0c2e573a1490",
+  "current_tree": "67e57c3d070b18eb64431139d73ed0c35318e8c7",
   "pr": 329,
   "record_checkpoint": {
     "commit": "cfb90202884f771f4d30933f90ea7ccd2e94d1a3",
@@ -1156,13 +1269,8 @@
   },
   "convergence_directive": {
     "reporting_only": true,
-    "counts": {
-      "independently_executable": 3,
-      "engineering_dependency": 6,
-      "principal_or_owner_owned": 7,
-      "authentic_inference_dependency": 2
-    },
-    "note": "Primary next-action categories; authentic inference is conditional on absent admissible authentic observations. Transfer of responsibility closes no obligation. Existing underlying dependency fields retain finer scope."
+    "note": "Earlier allocation categories are historical. Independently executable source/dependency work is authorized in the current increment; the exact remaining technical/authority/evidence inputs are reported in BOUNDED-SOURCE-CONTINUATION.md and the consequential PR329 result.",
+    "outstanding": 10
   },
   "b12_adoption": {
     "review_raw_sha256": "e7e0f78f42eb1784143c5022b1ab67eea22f7f317cf87650c9c55cef0acacfcc",
@@ -1246,5 +1354,294 @@
     "native_or_issue_acceptance": false,
     "old_review_pending_statements": "Preserved at their original boundaries; only source20 terminal-execution absence is superseded by this received result.",
     "public_derivative_review_sha256": "b832bce4f48274e5399ed26710392df672d7f5ebdab8a1e2ea22f4ae48f2206f"
+  },
+  "current_candidate_identity_scope": "Last received C10 source before this bounded increment; exact successor commit/tree and terminal gate are supplied by its consequential PR329 readback. This record is prepared before that gate.",
+  "current_convergence": {
+    "record_stage": "BOUNDED_SOURCE_INCREMENT_PENDING_INTEGRATED_QUALIFICATION",
+    "total": 42,
+    "qualified_at_declared_scopes": 31,
+    "owner_resolved": 1,
+    "outstanding": 10,
+    "remaining_ids": [
+      "CP03",
+      "CP04",
+      "CP05",
+      "RI01",
+      "CR03",
+      "NP02",
+      "NP03",
+      "NP04",
+      "IR03",
+      "IR04"
+    ],
+    "native_calls": 0,
+    "codex_reserve_used": false,
+    "source_authorization": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/329#issuecomment-7435143557",
+    "owner_confirmation": "2026-12-05 explicit directive",
+    "prior_reported_rows": {
+      "RI03": {
+        "id": "RI03",
+        "workstream": "Rotation integration",
+        "obligation": "Verify archive/generation/pointer/permanent-marker transaction and readers",
+        "contract": "original numbered 1,3,6,13,14; commission 8",
+        "closed": false,
+        "result": "IMPLEMENTED_PENDING_QUALIFICATION",
+        "state": "ACTIVE",
+        "evidence": [],
+        "review": "Engineering evidence collected; final scope and independent receiving pending",
+        "execution_frontier": "engineering_dependency",
+        "execution_owner": "parallel portable executor",
+        "b14_source20_terminal_receiving": {
+          "result": "QUALIFIED_AT_DECLARED_SCOPE",
+          "source_commit": "e2265d6818aea16b66183a08967a05a1e7807381",
+          "actual_checkout": "8ccf25f8c36314f4a74de9be101198f024225ac0",
+          "tree": "75660cea07fdbfa288791a10b97d35b7cff484cc",
+          "scope": "Archive18/projection32/native-resume18/native-episode9/readers70/default-occurrence9/transaction66/POSIX pending47 and K1",
+          "evidence": [
+            "SUCCESSOR-RECEIVING-B14.md",
+            "evidence/successor-receiving-b14.json"
+          ],
+          "supersedes_only": "Earlier source20 terminal-execution absence; prior review text remains historical and no current-successor qualification is inferred."
+        },
+        "b14_actual_current_dependency": {
+          "runtime_commit": "827d274c64d6d62ff4bcb2f5256262b36afdfdee",
+          "suspension_commit": "6636a92b47d32196c9b16f13e2a8891146700247",
+          "reported_prospective_tree": "9c7f90fe56b39eadc34ac048d6147628fbb66b08",
+          "disposition": "IMPLEMENTED_PENDING_QUALIFICATION",
+          "residual": "Changed rotator and paired readers, including pre-pointer native guard, require changed-premise carryover/affected execution; genuine semantic receiving remains separately owned.",
+          "execution_owner": "parallel portable executor",
+          "scope_transfer_to_ir03": false
+        }
+      },
+      "RI04": {
+        "id": "RI04",
+        "workstream": "Rotation integration",
+        "obligation": "Verify interruption, competing-writer refusal and compensating recovery",
+        "contract": "original numbered 4,8,9,12; commission 8",
+        "closed": false,
+        "result": "IMPLEMENTED_PENDING_QUALIFICATION",
+        "state": "ACTIVE",
+        "evidence": [],
+        "review": "Engineering evidence collected; final scope and independent receiving pending",
+        "execution_frontier": "independently_executable",
+        "execution_owner": "parallel portable executor",
+        "b14_source20_terminal_receiving": {
+          "result": "QUALIFIED_AT_DECLARED_SCOPE",
+          "source_commit": "e2265d6818aea16b66183a08967a05a1e7807381",
+          "actual_checkout": "8ccf25f8c36314f4a74de9be101198f024225ac0",
+          "tree": "75660cea07fdbfa288791a10b97d35b7cff484cc",
+          "scope": "Complete66-case portable transaction matrix, archive/recovery checks and mandatory POSIX Job refusal",
+          "evidence": [
+            "SUCCESSOR-RECEIVING-B14.md",
+            "evidence/successor-receiving-b14.json"
+          ],
+          "supersedes_only": "Earlier source20 terminal-execution absence; prior review text remains historical and no current-successor qualification is inferred."
+        },
+        "b14_actual_current_dependency": {
+          "runtime_commit": "827d274c64d6d62ff4bcb2f5256262b36afdfdee",
+          "suspension_commit": "6636a92b47d32196c9b16f13e2a8891146700247",
+          "reported_prospective_tree": "9c7f90fe56b39eadc34ac048d6147628fbb66b08",
+          "disposition": "IMPLEMENTED_PENDING_QUALIFICATION",
+          "residual": "Changed transaction/admission owners require affected crash/CAS/compensation/pre-pointer receiving; Windows/native custody retains its distinct scope.",
+          "execution_owner": "parallel portable executor",
+          "scope_transfer_to_ir03": false
+        }
+      },
+      "RI06": {
+        "id": "RI06",
+        "workstream": "Rotation integration",
+        "obligation": "Actual entitled C02 publication and independent host readback",
+        "contract": "original additional 5; retained NOT_EXERCISED boundary",
+        "closed": false,
+        "result": "BLOCKED_BY_ENVIRONMENT_OR_AUTHORITY",
+        "state": "BLOCKED",
+        "evidence": [],
+        "review": "pending",
+        "execution_frontier": "principal_or_owner_owned",
+        "execution_owner": "principal Codex executor",
+        "b14_principal_suspension": {
+          "source": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/329#issuecomment-7404776153",
+          "principal_commit": "6636a92b47d32196c9b16f13e2a8891146700247",
+          "effect": "Existing ownership and open obligation retained; principal parked, portable grant continues; no qualification or closure from transfer."
+        }
+      },
+      "DP02": {
+        "id": "DP02",
+        "workstream": "Draft publication and receiving",
+        "obligation": "Applicable package/inventory and isolated-install parity at candidate identity",
+        "contract": "original numbered 10,11; R001E/R0034; commission 10,11",
+        "closed": false,
+        "result": "IMPLEMENTED_PENDING_QUALIFICATION",
+        "state": "READY",
+        "evidence": [
+          "PACKAGE-INSTALL-17A.md",
+          "evidence/package-17a-full-readback.json",
+          "PACKAGE-INSTALL-17A-REVIEW.md"
+        ],
+        "review": "Exact clean17a archive/source/installed-copy receiving independently PASS; applicable full registered gate remains failed/incomplete. No DP02 closure.",
+        "execution_frontier": "engineering_dependency",
+        "execution_owner": "parallel portable executor",
+        "b14_source20_terminal_receiving": {
+          "result": "QUALIFIED_AT_DECLARED_SCOPE",
+          "source_commit": "e2265d6818aea16b66183a08967a05a1e7807381",
+          "actual_checkout": "8ccf25f8c36314f4a74de9be101198f024225ac0",
+          "tree": "75660cea07fdbfa288791a10b97d35b7cff484cc",
+          "scope": "Actual8ccf25 current-checkout registry/build/reproducibility/inventory/mode/staged-install/current-consumer/budget execution plus exact17a retained payload receiving",
+          "evidence": [
+            "SUCCESSOR-RECEIVING-B14.md",
+            "evidence/successor-receiving-b14.json"
+          ],
+          "supersedes_only": "Earlier source20 terminal-execution absence; prior review text remains historical and no current-successor qualification is inferred."
+        },
+        "b14_actual_current_dependency": {
+          "runtime_commit": "827d274c64d6d62ff4bcb2f5256262b36afdfdee",
+          "suspension_commit": "6636a92b47d32196c9b16f13e2a8891146700247",
+          "reported_prospective_tree": "9c7f90fe56b39eadc34ac048d6147628fbb66b08",
+          "disposition": "IMPLEMENTED_PENDING_QUALIFICATION",
+          "residual": "Principal changes packaged owners and consumers; qualify actual successor after repair. No repeat e226 build is required solely to rename inventories or obtain absent hosted ZIP retention.",
+          "execution_owner": "parallel portable executor",
+          "scope_transfer_to_ir03": false
+        }
+      },
+      "DP05": {
+        "id": "DP05",
+        "workstream": "Draft publication and receiving",
+        "obligation": "Deliver principal receiving packet with dependencies, conflicts, rollback and residuals",
+        "contract": "commission 11,12",
+        "closed": false,
+        "result": "NOT_CLAIMED",
+        "state": "READY",
+        "evidence": [],
+        "review": "pending",
+        "execution_frontier": "engineering_dependency",
+        "execution_owner": "parallel portable executor",
+        "b14_preparation": {
+          "result": "PREPARED_NOT_EXECUTED",
+          "packet": "PRINCIPAL-RECEIVING-B14.md",
+          "private_evidence_locator": "PENDING_ROOT_PRESERVATION_AND_READBACK",
+          "public_derivative_review": "PENDING_SEPARATE_NON_AUTHOR_REVIEW",
+          "publication_and_readback": "PENDING",
+          "principal_receiving": "NOT_YET_RECEIVED",
+          "publication_is_not_receiving": true,
+          "scope": "Incremental engineering packet; does not wait for whole native completion but requires its own concrete receiving."
+        }
+      },
+      "CP06": {
+        "id": "CP06",
+        "workstream": "Context-health producer",
+        "obligation": "Reject future reported-window wall timestamps at current native admission; preserve historical structural parser",
+        "contract": "original additional 1 future refusal; commission 7,10",
+        "closed": false,
+        "result": "IMPLEMENTED_PENDING_QUALIFICATION",
+        "state": "ACTIVE",
+        "evidence": [
+          "engineering-source-manifest.json",
+          "PRODUCER-FINDINGS.md",
+          "SOURCE-REVIEW.md"
+        ],
+        "review": "Exact integrated source review PASS; full registered/package qualification pending",
+        "execution_frontier": "engineering_dependency",
+        "execution_owner": "parallel portable executor",
+        "b14_source20_terminal_receiving": {
+          "result": "QUALIFIED_AT_DECLARED_SCOPE",
+          "source_commit": "e2265d6818aea16b66183a08967a05a1e7807381",
+          "actual_checkout": "8ccf25f8c36314f4a74de9be101198f024225ac0",
+          "tree": "75660cea07fdbfa288791a10b97d35b7cff484cc",
+          "scope": "Exact future-window case, both preparation factories,17 P3 composition/history controls, transitive CP07/CP08 admission and K1",
+          "evidence": [
+            "SUCCESSOR-RECEIVING-B14.md",
+            "evidence/successor-receiving-b14.json"
+          ],
+          "supersedes_only": "Earlier source20 terminal-execution absence; prior review text remains historical and no current-successor qualification is inferred."
+        },
+        "b14_actual_current_dependency": {
+          "runtime_commit": "827d274c64d6d62ff4bcb2f5256262b36afdfdee",
+          "suspension_commit": "6636a92b47d32196c9b16f13e2a8891146700247",
+          "reported_prospective_tree": "9c7f90fe56b39eadc34ac048d6147628fbb66b08",
+          "disposition": "IMPLEMENTED_PENDING_QUALIFICATION",
+          "residual": "Published v5/window-v2 receiver and transitive current source/pin closure require affected receiving; current canonical/peer compiler bound defect is reproduced.",
+          "execution_owner": "parallel portable executor",
+          "scope_transfer_to_ir03": false
+        }
+      },
+      "CP07": {
+        "id": "CP07",
+        "workstream": "Context-health producer",
+        "obligation": "Restore exact current C5 execution-member admission for the DG18 compiler successor without repinning historical domains",
+        "contract": "commission 2,7,10; existing fixed C5 source-owner admission contract",
+        "closed": false,
+        "result": "IMPLEMENTED_PENDING_QUALIFICATION",
+        "state": "ACTIVE",
+        "evidence": [
+          "Hosted PR329 runs 47176789586 / 47183323174 / 47191308633: receive-current-input step ValueError; old compiler pin 4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265 differs from current ece3ee8ba6f6c40ced9dd46f100fed9850d28507f55829c5c50c032fe14275a2.",
+          "CP07-RECOVERY-R2.md",
+          "CP07-INDEPENDENT-REVIEW-R2.md"
+        ],
+        "review": "Exact committed source and discriminating controls independently received PASS; applicable integrated qualification remains incomplete.",
+        "execution_frontier": "independently_executable",
+        "execution_owner": "parallel portable executor",
+        "b14_source20_terminal_receiving": {
+          "result": "QUALIFIED_AT_DECLARED_SCOPE",
+          "source_commit": "e2265d6818aea16b66183a08967a05a1e7807381",
+          "actual_checkout": "8ccf25f8c36314f4a74de9be101198f024225ac0",
+          "tree": "75660cea07fdbfa288791a10b97d35b7cff484cc",
+          "scope": "All13 current C5 source-member controls, P3 composition and K1; historical domains and optional-loader absences preserved",
+          "evidence": [
+            "SUCCESSOR-RECEIVING-B14.md",
+            "evidence/successor-receiving-b14.json"
+          ],
+          "supersedes_only": "Earlier source20 terminal-execution absence; prior review text remains historical and no current-successor qualification is inferred."
+        },
+        "b14_actual_current_dependency": {
+          "runtime_commit": "827d274c64d6d62ff4bcb2f5256262b36afdfdee",
+          "suspension_commit": "6636a92b47d32196c9b16f13e2a8891146700247",
+          "reported_prospective_tree": "9c7f90fe56b39eadc34ac048d6147628fbb66b08",
+          "disposition": "IMPLEMENTED_PENDING_QUALIFICATION",
+          "residual": "Actual V33/V34/current compiler selections and affected consuming paths require receiving; full C5 provider/host admission remains a distinct unqualified domain.",
+          "execution_owner": "parallel portable executor",
+          "scope_transfer_to_ir03": false
+        }
+      },
+      "CP08": {
+        "id": "CP08",
+        "workstream": "Context-health producer",
+        "obligation": "Diagnose and repair exact current native JOIN compiler admission with discriminating no-native controls",
+        "contract": "commission 2,7,8,10; existing native JOIN source-custody contract",
+        "closed": false,
+        "result": "IMPLEMENTED_PENDING_QUALIFICATION",
+        "state": "ACTIVE",
+        "evidence": [
+          "RECOVERY-CHECKPOINT.md",
+          "scripts/native-join-completion.py::NativeJoinReader.__init__: old compiler4870 digest at current compiler path; actual current ece3 digest",
+          "CP08-REPAIR.md",
+          "CP08-INDEPENDENT-REVIEW.md"
+        ],
+        "review": "Exact committed source and discriminating controls independently received PASS; applicable integrated qualification remains incomplete.",
+        "execution_frontier": "engineering_dependency",
+        "execution_owner": "parallel portable executor",
+        "b14_source20_terminal_receiving": {
+          "result": "QUALIFIED_AT_DECLARED_SCOPE",
+          "source_commit": "e2265d6818aea16b66183a08967a05a1e7807381",
+          "actual_checkout": "8ccf25f8c36314f4a74de9be101198f024225ac0",
+          "tree": "75660cea07fdbfa288791a10b97d35b7cff484cc",
+          "scope": "Five SourceAdmissionCases plus eight JoinCases, intended downstream unclaimed-run refusal and K1",
+          "evidence": [
+            "SUCCESSOR-RECEIVING-B14.md",
+            "evidence/successor-receiving-b14.json"
+          ],
+          "supersedes_only": "Earlier source20 terminal-execution absence; prior review text remains historical and no current-successor qualification is inferred."
+        },
+        "b14_actual_current_dependency": {
+          "runtime_commit": "827d274c64d6d62ff4bcb2f5256262b36afdfdee",
+          "suspension_commit": "6636a92b47d32196c9b16f13e2a8891146700247",
+          "reported_prospective_tree": "9c7f90fe56b39eadc34ac048d6147628fbb66b08",
+          "disposition": "IMPLEMENTED_PENDING_QUALIFICATION",
+          "residual": "Principal JOIN pins a different compiler/source constellation; receive actual successor admission and package dependencies, without duplicating old V32 repair.",
+          "execution_owner": "parallel portable executor",
+          "scope_transfer_to_ir03": false
+        }
+      }
+    },
+    "scope": "Reporting-only projection of received decisions; no runtime/controller, personal-principal receipt, native authority, final-F or whole-issue acceptance."
   }
 }

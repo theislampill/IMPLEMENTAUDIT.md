@@ -44,7 +44,7 @@ class SourceAdmissionCases(unittest.TestCase):
             ['git', '-C', str(ROOT), 'show', baseline + ':' + cls.compiler_path])
         cls.old_reader = subprocess.check_output(
             ['git', '-C', str(ROOT), 'show', baseline + ':' + cls.reader_path])
-        assert hashlib.sha256(cls.current_compiler).hexdigest() == 'a3f7f67b9fc0c72d9876e0bb0103ba6b5f6235072b60539cde466c6e468c4c67'
+        assert hashlib.sha256(cls.current_compiler).hexdigest() == 'bc55d4ac376258ad2161e6b06a8b01f2f313ace7af19fbed90f33f1b253fd157'
         assert hashlib.sha256(cls.old_compiler).hexdigest() == '4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265'
         assert hashlib.sha256(cls.old_reader).hexdigest() == '63419d0e40f3ec28702f494db3c5fe5656d22b1a097afb6a8f34089317f46229'
 
@@ -112,6 +112,15 @@ class SourceAdmissionCases(unittest.TestCase):
         # Catches an indiscriminate old/current digest union.
         with self.assertRaisesRegex(ValueError, '^unqualified native compiler$'):
             self.attempt(self.old_compiler)
+        self.assertEqual(self.reached, [])
+
+    def test_current_reader_rejects_retained_c10_compiler(self):
+        # Current source selection cannot inherit the previous exact compiler.
+        retained = (ROOT / 'fixtures/work-graph-c5-inputs/r5-dg18-compiler-v35.py.txt').read_bytes()
+        self.assertEqual((len(retained), hashlib.sha256(retained).hexdigest()),
+                         (261510, 'a3f7f67b9fc0c72d9876e0bb0103ba6b5f6235072b60539cde466c6e468c4c67'))
+        with self.assertRaisesRegex(ValueError, '^unqualified native compiler$'):
+            self.attempt(retained)
         self.assertEqual(self.reached, [])
 
     def test_changed_and_foreign_compilers_refuse_before_acquisition(self):

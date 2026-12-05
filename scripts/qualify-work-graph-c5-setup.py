@@ -61,6 +61,7 @@ HOSTED_R5_IMAGE23_RUNTIME_LOADER_PIN = {'bytes': 84755, 'sha256': '3d14d02940239
 HOSTED_R5_BUDGET6_LOADER_PIN = {'bytes': 93055, 'sha256': 'd557ff47b0bc52027237d813ce97e3f0dc9455280f86cc51bb69206f6bd5dbcb'}
 HOSTED_R5_ROUTE_REF_LOADER_PIN = {'bytes': 94468, 'sha256': 'eb10c93b0921db32dd2bd5d9156bed566dbbde0fb470fb698042fa11013da595'}
 HOSTED_R5_DG18_COMPILER_BOUND_LOADER_PIN = {'bytes': 100057, 'sha256': '162d9562af2c60bad58c6210184bf341bb4e67b6c229099fcc804649c6eb707b'}
+HOSTED_R5_DG18_OPEN_VERIFIED_LOADER_PIN = {'bytes': 102035, 'sha256': '015b9be09fa9a8eba7072e00349bfb87d99a9e50e4c1b3efd8d117430a7a0106'}
 HOSTED_R5_DG18_NAMED_LOADER_PIN = {'bytes': 98998, 'sha256': '5c73b9173bd9154c5c3d3d1a04ae794a9b29fdea5e76879bdc0780b9d47728d1'}
 HOSTED_R5_DG18_PRINCIPAL_LOADER_PIN = {'bytes': 97415, 'sha256': '28a92b71f03585d6c0a9aa2c926ab139b84c1ce450c868b236b71deaff7091ca'}
 HOSTED_R5_DG18_WINDOW_CLOCK_LOADER_PIN = {'bytes': 95756, 'sha256': '84d4336ed07fe2de525fa58cb8d3593a7a34732c0e60a2633d8978a05b7a1f9c'}
@@ -101,7 +102,7 @@ def hosted_current_owner(root):
                 HOSTED_R5_CANONICAL02_RUNTIME_LOADER_PIN, HOSTED_R5_HOST02_RUNTIME_LOADER_PIN,
                 HOSTED_R5_IMAGE23_RUNTIME_LOADER_PIN, HOSTED_R5_IMAGE23_CACHE02_RUNTIME_LOADER_PIN,
                 HOSTED_R5_F_CURRENT_LOADER_PIN, HOSTED_R5_BUDGET6_LOADER_PIN, HOSTED_R5_ROUTE_REF_LOADER_PIN,
-                HOSTED_R5_DG18_WINDOW_CLOCK_LOADER_PIN, HOSTED_R5_DG18_PRINCIPAL_LOADER_PIN, HOSTED_R5_DG18_NAMED_LOADER_PIN, HOSTED_R5_DG18_COMPILER_BOUND_LOADER_PIN)
+                HOSTED_R5_DG18_WINDOW_CLOCK_LOADER_PIN, HOSTED_R5_DG18_PRINCIPAL_LOADER_PIN, HOSTED_R5_DG18_NAMED_LOADER_PIN, HOSTED_R5_DG18_COMPILER_BOUND_LOADER_PIN, HOSTED_R5_DG18_OPEN_VERIFIED_LOADER_PIN)
         if not stat.S_ISREG(opening[2]) or opening[3] != 1 or opening[4] not in tuple(pin['bytes'] for pin in pins):
             raise ValueError('hosted current loader pin differs')
         raw = os.pread(fd, max(pin['bytes'] for pin in pins) + 1, 0)
@@ -134,6 +135,9 @@ def hosted_current_owner(root):
         elif observed == HOSTED_R5_WINDOWS_INITIALIZATION_LOADER_PIN:
             current = module._Engine(module.R4_BUILD_CACHE_PROFILE,
                 source_revision=module.R5_WINDOWS_INITIALIZATION_SOURCE_REVISION).load()
+        elif observed == HOSTED_R5_DG18_OPEN_VERIFIED_LOADER_PIN:
+            current = module._Engine(module.R5_HOSTED_PROFILE,
+                source_revision=module.R5_DG18_OPEN_VERIFIED_SOURCE_REVISION).load()
         elif observed == HOSTED_R5_DG18_COMPILER_BOUND_LOADER_PIN:
             current = module._Engine(module.R5_HOSTED_PROFILE,
                 source_revision=module.R5_DG18_COMPILER_BOUND_SOURCE_REVISION).load()

@@ -302,7 +302,7 @@ class OwnedStdioLoop:
         """Match the held selection to both original and resumed physical replies."""
         with self._state_lock, self.ledger._lock:
             thread = self.ledger._thread
-            if (self._transfer_stage not in {"SELECTED_RESUMED", "FRESH_RESUMED"}
+            if (self._transfer_stage not in {"SELECTED_RESUMED", "FRESH_RESUMED", "OPEN_VERIFIED"}
                     or self._window_override or self._actual_start is None
                     or self._actual_start[0].get("experimentalRawEvents") is not True
                     or thread != binding["thread_id"] or type(params) is not dict

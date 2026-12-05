@@ -1,3 +1,26 @@
+# DG18 current convergence — bounded source engineering, 5 December 2026
+
+**42 total = 31 qualified at declared scopes + 1 resolved by existing owner decision + 10 outstanding.** These are the independently reviewed decisions in the [convergence receipt](https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/329#issuecomment-7435010411), expressly confirmed by the owner. The earlier30 qualifications retain their subjects and limits. DP05 adds the authorized engineering recipient's actual receipt; the suspended principal must still receive the applicable delivery before its own native continuation. RI06 is C02 **NOT_EXERCISED / adapter-fixture scope**, resolved by the existing owner decision, not qualified or exercised.
+
+The owner now authorizes the narrow OPEN_VERIFIED readiness correction in the existing native owner, necessary pins, dedicated regression, affected dependency records and state documentation. [Pre-edit scope and coordination](https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/329#issuecomment-7435143557) preserve sender, grant, lifetime, authentication, physical-source, custody and protected-operation restrictions. This documentary checkpoint precedes the resulting candidate's integrated gate; the consequential PR329 result binds its actual commit/tree, independent review and terminal evidence. No earlier qualification is relabelled as a new candidate result.
+
+| Workstream | Outstanding | Closures in this source increment | Current state | Next executable action |
+|---|---:|---:|---|---|
+| Harness capability |0|0|Existing scoped qualifications preserved|Receive affected package identities only|
+| Context-health producer |3|0|CP03, CP04, CP05 remain open|Qualify bounded readiness repair; receive actual route/custody and calibration inputs|
+| Rotation integration |1|0|RI01 remains; RI06 owner-resolved|Bind actual subject, predecessor, ownership and live accepting lease|
+| Deterministic qualification |0|0|Existing scoped controls preserved|Run required changed-candidate gate without relabelling history|
+| Cold receiving |1|0|CR03 needs genuine composed successor|Independent amended cold receiving after genuine composition|
+| Native qualification preparation |3|0|NP02, NP03, NP04 remain|Select eligible authentic subject, receive same-subject events, then authorized missing native work|
+| Independent review |2|0|IR03 and IR04 remain|Exact final-F affected/carryover/host qualification and separate entitled acceptance|
+| Draft publication and receiving |0|0|Engineering receipt confirmed|Deliver this bounded increment on existing draft with exact readback|
+
+**Candidate:** last received C10 c629728a554a6894b37114a4a38a0c2e573a1490; bounded successor under engineering. **Net burn-down:**10 previous +0new +0reopened −0closures =10. **Inference dependency:**none for authorized source work; protected native progression remains excluded. **Coordination:**SSS/SPR/DRF retain independent ownership; the shared SSS builder digest requires a later exact composed tuple. **Next action:**finish and independently review the correction and pins, qualify its actual affected scope through the mandatory integrated gate, and receive the remaining Claude-route/authentic-evidence investigation.
+
+The older checkpoints below are retained at their original cutoffs. The current JSON row projection is reconciled to the decisions above while preserving prior rows and all historical events.
+
+---
+
 # DG18 continuous burn-down
 
 This is the parallel executor's reporting census, not a runtime state registry or an acceptance ledger. The contract remains [#215](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/215), its applicable owner amendments and the 3 December 2026 parallel engineering commission. The principal Codex executor retains canonical integration; the owner retains acceptance, merge, release and closure authority.

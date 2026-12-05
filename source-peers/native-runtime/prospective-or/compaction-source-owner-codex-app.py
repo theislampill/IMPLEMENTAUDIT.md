@@ -2010,6 +2010,14 @@ def window_payload_v2(native, state, grant):
     return payload
 
 
+def _canonical_episode_sha256_v1(episode):
+    """Translate the canonical owner's tagged digest for existing raw SHA256 fields."""
+    value = episode.get('binding_digest') if type(episode) is dict else None
+    require(type(value) is str and re.fullmatch('sha256:[0-9a-f]{64}', value) is not None,
+            'CANONICAL_EPISODE_DIGEST_REQUIRED')
+    return value[7:]
+
+
 def arm_next_prepared_rotation_input_v1(runtime, producer, owner, preparation, params, nomination=None):
     """Arm observation only. The separately authorized sender owns the actual request."""
     loop = _prepared_rotation_producer_v1(runtime, producer, owner, preparation)
@@ -2019,7 +2027,7 @@ def arm_next_prepared_rotation_input_v1(runtime, producer, owner, preparation, p
         with preparation._lock:
             try:
                 episode = _np_episode(runtime)
-                nomination = owner._issue_prepared_window_v2(preparation, episode['binding_digest'])
+                nomination = owner._issue_prepared_window_v2(preparation, _canonical_episode_sha256_v1(episode))
                 require(episode == _np_episode(runtime), 'WINDOW_EPISODE_CHANGED_DURING_ISSUANCE')
             except BaseException:
                 preparation.cancel_now()
@@ -2082,9 +2090,10 @@ class OwnedStdioRotationReservationV1:
         episode = _np_episode(runtime)
         require(episode['host_and_scope']['host_session_id'] == native_state._binding['thread_id'],
                 'ROTATION_NATIVE_EPISODE_DOES_NOT_MATCH_H0')
+        episode_sha256 = _canonical_episode_sha256_v1(episode)
         policy = claim_owner._native_selection_v1(claim_context)
         require(policy['provider_selection_sha256'] == OWNED_STDIO_SELECTION_PIN['sha256']
-                and grant.get('episode_binding_sha256') == episode['binding_digest']
+                and grant.get('episode_binding_sha256') == episode_sha256
                 and policy['producer_sha256'] == hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
                 'ROTATION_SOURCE_CODE_PROFILE_OR_ISSUER_EPISODE_DIFFERS')
         native = claim_owner.projection_helper().native_inputs_module_v1()
@@ -2109,7 +2118,7 @@ class OwnedStdioRotationReservationV1:
                     'reservation_id': reservation_id,
                     'producer_process': claim_owner.native_process_identity_v1(os.getpid()),
                     'host_process': claim_owner.native_process_identity_v1(native_process.pid),
-                    'cancellation': signal.descriptor, 'episode_binding_sha256': episode['binding_digest'],
+                    'cancellation': signal.descriptor, 'episode_binding_sha256': episode_sha256,
                     **{key: policy[key] for key in ('source_owner', 'source_contract_sha256', 'provider_selection_sha256')}}
                 if r2:
                     snapshot.update(window_payload_v2(native, native_state, grant))
