@@ -7,6 +7,121 @@ Routing is part of audit governance. It does not authorize mutation, commit,
 push, release, publication, provenance, Graphify indexing, or ActiveGraph
 export.
 
+## Executing package selection and physical host aliases
+
+Bind the executing package separately from the repository under audit. Use the
+host-supplied selected governor, its complete package, and the applicable source
+and caller record. A displayed runtime version, current directory or matching
+child name cannot select a different package. Preserve the canonical
+source/plugin route and its existing upstream identity/currentness gates.
+
+For an admitted canonical source/plugin or canonical-named standalone, use its
+existing package-local invocation from the selected governor directory:
+
+```bash
+python -I -B scripts/resolve-internal-skill.py --governor SKILL.md --child <child>
+```
+
+For a host-assigned standalone directory, receive the independent selection
+below before the first resolver call. The canonical command does not select an
+alias or silently invent its pin.
+
+A host-assigned outer directory name can represent the **existing complete
+standalone compatibility projection**. It is not a sixth skill identity or a
+map to independently installed sibling children. The selected directory must
+contain `SKILL.md`, its shared resources, all four `internal-procedures/*.md`
+children, `IMPLEMENTAUDIT_PACKAGE.json` and `IMPLEMENTAUDIT_INVENTORY.json`.
+The standalone generator owns child-reference rewriting; do not transplant an
+old helper, manually rewrite a child, or assemble versions from separate roots.
+
+Receive the expected inventory SHA-256 from the independently verified selected
+build/archive and retain its source commit/tree/worktree-state and artifact
+identity. This receiving happens before inspecting the candidate as an expected
+answer. **Do not calculate the expected pin from the installed inventory being
+checked.** Repinning payload and expectation together selects a different
+subject requiring fresh receiving; self-consistency proves no provenance.
+
+For an admitted standalone selection, invoke its own resolver:
+
+```bash
+python -I -B <skill-dir>/scripts/resolve-internal-skill.py --governor <skill-dir>/SKILL.md --child <child> --expected-inventory-sha256 <independently-received-inventory-sha256>
+```
+
+Use Python's isolated mode (`-I`) so a package-local module or `PYTHONPATH`
+cannot execute before inventory inspection; `-B` avoids adding bytecode files.
+The selected resolver itself must already be source-verified through upstream
+package receiving. A running verifier cannot authenticate its own prior code.
+
+The pin is required for a noncanonical outer name and can also verify a
+canonical-named standalone. It is never silently ignored on another layout.
+The resolver compares the exact inventory before parsing, verifies its complete
+package-local content and five-skill semantics, and rejects missing, extra,
+mixed, aliased, changed or ambiguous members. It requires the executing resolver
+in that same package; a checkout resolver cannot certify a different installed
+target. Reserved canonical sibling/plugin populations cannot silently lose
+precedence. Unrelated sibling skills are not searched or loaded.
+
+This content check does not require archived executable mode bits: the explicit
+Python/Bash callers retain their own executable/runtime requirements. It does
+require exact file membership. Host-added adapter/icon files, removed metadata,
+or other ingestion transformations need their own source-bound projection and
+actual receiving; they are not silently ignored or whitelisted. A successful
+local extraction is not an observed supported host installation. Preserve
+same-version/different-source installer refusal and use only an authorized
+coherent update or fresh selection, never an in-place historical/current mix.
+
+Successful resolution returns a path after a bounded read/population check. It
+does not hold a lease over later reads, authenticate a host, load a child, prove
+a live return, establish currentness or grant authority. The admitted carrier
+must still receive the exact full child/packet bytes, correlate the live return,
+recheck applicable currentness and supply a fresh governor decision. An
+unselected repository-only route engine or another host's adapter is not that
+carrier. Failure holds the dependent route; do not try checkout or sibling
+fallback. Cheap ordinary work with no due child retains its governor-only path.
+
+### Initialization, boundary and recovery use
+
+For a new task that actually needs a controller, use the selected package's
+existing `claim-run.sh --controller <id> <task>` and the prepare, author,
+validate, inspect and activate procedure in `continuity.md`. Check eligibility
+through that real route before depending on sustained continuation. There is no
+independent capability-success inference from `--current-controller` or a fake
+controller identifier. An absolute `IMPLEMENTAUDIT_PYTHON` selects an interpreter;
+it does not relax eligibility or paired-source verification. Preparation and
+activation are distinct from a fresh continuity receipt.
+
+New controller allocation first applies the existing physical-interpreter
+selector before creating coordination or run custody. Its explicit
+pre-allocation refusal leaves no new claim. This early check does not lease an
+interpreter or replace the later paired-source check; a later refusal or
+interrupted response can still leave durable pending effects.
+
+If initialization refuses or its response is interrupted, inspect actual
+claims, refs and files before considering a retry. A retained partial
+`.claimed`/`.controller` root with no published controller is not proof of no
+attempt and cannot be treated as cheap ordinary absence. Preserve the attempt
+and its uncertainty; do not edit markers, invent custody, or select an older
+helper to suppress a current duty. A genuinely never-activated nontrigger task
+still uses the ordinary no-controller path without a universal preflight.
+
+At a real context boundary follow `continuity.md`: discover exact custody,
+invalidate the actual boundary, complete STATE and ROADMAP reads in separate
+host actions, reconcile repository/external effects and remaining authority,
+then resume, verify and require currentness. A schema pass or old receipt cannot
+replace reconciliation. Withhold completed, spent, revoked or uncertain effects
+until the actual effect boundary permits the next action. Retained exact
+custody and explicitly new initialization after loss are different subjects;
+neither can certify an unavailable historical event. Required completed-boundary
+cognition retains its exact nonauthorizing exception and occurrence duties.
+
+After any package change or rollback, receive the complete compatible package,
+applicable instructions, current route availability and evidence statement
+together. Mark old receipts historical at their original subjects; disclose any
+restored known defect. If normal selection, initialization, currentness or
+actual delivery is unavailable, retain that incomplete claim and its responsible
+receiver. A separately granted repair-session exception may support only its
+enumerated work; it is not a product fallback or evidence that this route passed.
+
 ## Definitions
 
 **Greenfield audit-governed work** introduces a new governed artifact, fixture

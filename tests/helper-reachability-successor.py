@@ -43,6 +43,14 @@ def append(root,text): write(owner(root),owner(root).read_text(encoding='utf-8')
 
 def run(name,root,success,pattern='',full=False,program=None):
     stage(root)
+    if full:
+        # The full probe now builds a source-bound inventory. Commit only this
+        # disposable fixture so its actual commit/tree are available; never
+        # synthesize source metadata from the evaluator's checkout.
+        subprocess.run(['git','-C',str(root),'-c','user.name=Route Fixture',
+                        '-c','user.email=route-fixture@example.invalid','commit',
+                        '--quiet','--allow-empty','-m','Constructed helper route fixture'],
+                       check=True,capture_output=True)
     args=[bash,str(program or checker)]+([] if full else ['--census-only'])+['--repo-root',str(root)]
     result=subprocess.run(args,cwd=repo,env=env,capture_output=True,text=True,timeout=60)
     output=result.stdout+result.stderr
@@ -75,15 +83,28 @@ with tempfile.TemporaryDirectory(prefix='r001e-successor-') as raw:
                         ('windows-absolute','C:/outside-package/')]:
         for helper in ('resolve-internal-skill.py','resolve-durable-identity.py'):
             p=make('path-'+case+'-'+helper)
-            path=p/'skills/implementaudit/SKILL.md' if helper=='resolve-internal-skill.py' else owner(p)
+            path=p/'skills/implementaudit/references/routing.md' if helper=='resolve-internal-skill.py' else owner(p)
             before=('scripts/' if helper=='resolve-internal-skill.py' else '<skill-dir>/scripts/')+helper
             replace(path,before,prefix+'scripts/'+helper)
             run('packaged-operand-'+case+'-'+helper,p,False,
                 'governor resolver' if helper=='resolve-internal-skill.py' else 'advisory/standalone')
     p=make('resolver-governor-placeholder')
-    replace(p/'skills/implementaudit/SKILL.md','python scripts/resolve-internal-skill.py',
+    replace(p/'skills/implementaudit/references/routing.md','python -I -B scripts/resolve-internal-skill.py',
             'python -I -S -B <skill-dir>/scripts/resolve-internal-skill.py')
     run('packaged-operand-placeholder-positive',p,True,'HELPER_REACHABILITY=PASS',full=True)
+    p=make('missing-governor-package-guide')
+    replace(p/'skills/implementaudit/SKILL.md','Resolve via\n`references/routing.md`',
+            'Resolve via\n`references/continuity.md`')
+    run('missing-governor-package-guide',p,False,'governor resolver')
+    for name,old,new in (
+        ('alias-without-isolation','python -I -B <skill-dir>/scripts/resolve-internal-skill.py',
+         'python -B <skill-dir>/scripts/resolve-internal-skill.py'),
+        ('alias-without-fixed-pin','--expected-inventory-sha256 <independently-received-inventory-sha256>',
+         '--expected-inventory-sha256 <installed-inventory-sha256>'),
+        ('canonical-command-echo','python -I -B scripts/resolve-internal-skill.py',
+         'echo python -I -B scripts/resolve-internal-skill.py')):
+        p=make(name);replace(p/'skills/implementaudit/references/routing.md',old,new)
+        run(name,p,False,'governor resolver')
     for name in ('unclassified.unknown','unclassified'):
         p=make(name);write(p/'skills/implementaudit/scripts'/name,'unknown executable\n')
         run('unknown-type-'+name,p,False,'UNKNOWN_EXECUTABLE_TYPE')
@@ -133,14 +154,14 @@ with tempfile.TemporaryDirectory(prefix='r001e-successor-') as raw:
     p=make('candidate-builder');write(p/'scripts/package-contract.py','raise SystemExit("FORGED_BUILDER")\n')
     run('candidate-package-owner-substitution',p,False,'package owner differs')
     p=make('resolver-command-missing')
-    path=p/'skills/implementaudit/SKILL.md'
+    path=p/'skills/implementaudit/references/routing.md'
     text=path.read_text(encoding='utf-8')
-    command=re.search(r'`python[^`]*scripts/resolve-internal-skill\.py[^`]*`',text).group(0)
-    replace(path,command,'`echo resolver available`')
+    command=re.search(r'^python -I -B scripts/resolve-internal-skill\.py[^\n]*$',text,re.M).group(0)
+    replace(path,command,'echo resolver available')
     run('governor-command-missing',p,False,'governor resolver')
-    for case,old,new in [('echo','`python','`echo python'),('wrong-interpreter','`python','`bash'),('missing-child',' --child <child>',''),('wrong-governor','SKILL.md','OTHER.md')]:
-        p=make('resolver-'+case);path=p/'skills/implementaudit/SKILL.md'
-        text=path.read_text(encoding='utf-8');command=re.search(r'`python[^`]*scripts/resolve-internal-skill\.py[^`]*`',text).group(0)
+    for case,old,new in [('echo','python','echo python'),('wrong-interpreter','python','bash'),('missing-child',' --child <child>',''),('wrong-governor','SKILL.md','OTHER.md')]:
+        p=make('resolver-'+case);path=p/'skills/implementaudit/references/routing.md'
+        text=path.read_text(encoding='utf-8');command=re.search(r'^python -I -B scripts/resolve-internal-skill\.py[^\n]*$',text,re.M).group(0)
         assert old in command
         replace(path,command,command.replace(old,new))
         run('governor-resolver-'+case,p,False,'governor resolver')

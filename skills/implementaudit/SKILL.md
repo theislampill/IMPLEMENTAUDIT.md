@@ -102,8 +102,8 @@ ROUTE_POPULATION=EXACT_AND_COMPLETE
 
 Before loading one child, the governor verifies executing package,
 plugin/standalone precedence, audit object, and authority ceiling; it applies the
-currentness/independence gate and names exactly one child. Resolve with
-`python scripts/resolve-internal-skill.py --governor SKILL.md --child <child>`:
+currentness/independence gate and names exactly one child. Resolve via
+`references/routing.md`: canonical CLI, or independently pinned standalone alias:
 source/canonical layouts load `../<child>/SKILL.md`; standalone loads
 `internal-procedures/<child>.md`. The resolver refuses missing/extra children or
 ambiguous sibling layouts; do not infer from discovery/search order. A child result returns here as evidence input; the
@@ -203,7 +203,7 @@ Final `ydqyq-audit-action` -> terminal verified closure is required before
 ## Reference Load Map
 Load references only when the current gate needs them:
 
-- `references/routing.md`: repo/content routing and governed casual-build intake.
+- `references/routing.md`: package/repo routing and governed casual-build intake.
 - `references/planning-depth.md`: read for material choices or goal/depth.
 - `references/phase-design.md`: phase slicing, critique, quality, triggered
   state-synthesis acceptance and automated-action risk bounds. It owns the
@@ -272,9 +272,9 @@ content refuses those actions. Verify selected-source/package/inventory identity
 before using the progressive owner. Untriggered work stays on the Execution
 Spine without a new reference read, model call, graph, or worksheet.
 
-Run `scripts/claim-run.sh <task>`, initialize from canonical templates, then
+For continuation-dependent work, first follow `references/continuity.md`.
+Otherwise run `scripts/claim-run.sh <task>`; initialize canonical templates, then
 `scripts/validate-run-root.sh <root>`; invalid roots are Andon, not dispatchable.
-For `--controller`, follow pending activation in `references/continuity.md`.
 
 ---
 

@@ -1,0 +1,508 @@
+{
+  "schema": "r0034.successor-claim-ledger.v1",
+  "definition_note": "Successor receiving of unchanged51component denominator, not preregistered evaluator or acceptance award. Historical v1-v4 retained unchanged in evidence archive. PASS applies only to named evidence layer; complete criteria are independently adjudicated.",
+  "source_commit": "Final publishing commit identified in PR335 handback; exact source members bound in FINAL-SUBJECT.json",
+  "source_tree": "See published commit and FINAL-SUBJECT.json",
+  "current_main_received": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+  "component_denominator": 51,
+  "counts": {
+    "PASS": 42,
+    "FAIL": 2,
+    "INCOMPLETE": 7
+  },
+  "whole_criteria": {
+    "PASS": 4,
+    "FAIL": 0,
+    "INCOMPLETE": 8
+  },
+  "claims": [
+    {
+      "id": "A1.1",
+      "criterion": "A1",
+      "claim": "Independent clean source, artifact and caller expectation",
+      "status": "PASS",
+      "layer": "source/artifact",
+      "evidence": "package/PACKAGE-SELECTION-REPORT.md; prior revised final qualification"
+    },
+    {
+      "id": "A1.2",
+      "criterion": "A1",
+      "claim": "Selected package cannot be redirected by the audited target or matching version",
+      "status": "PASS",
+      "layer": "controlled package",
+      "evidence": "retained 62-control alias bank"
+    },
+    {
+      "id": "A1.3",
+      "criterion": "A1",
+      "claim": "Current package actually registered and selected by Pro",
+      "status": "FAIL",
+      "layer": "actual installed host",
+      "evidence": "package/actual-readback-current.json: 20 missing, 28 changed, 2 extra"
+    },
+    {
+      "id": "A1.4",
+      "criterion": "A1",
+      "claim": "Deterministic package-local alias precedence and refusal, without sibling fallback",
+      "status": "PASS",
+      "layer": "controlled package",
+      "evidence": "alias bank; package/host-projection-controls.json"
+    },
+    {
+      "id": "A2.1",
+      "criterion": "A2",
+      "claim": "Complete five-identity current projection and exact copied population",
+      "status": "PASS",
+      "layer": "artifact/copied",
+      "evidence": "72-file standalone; prior four-layout readback"
+    },
+    {
+      "id": "A2.2",
+      "criterion": "A2",
+      "claim": "Complete current population in the actual selected host root",
+      "status": "FAIL",
+      "layer": "actual installed host",
+      "evidence": "actual advertised root remains historical"
+    },
+    {
+      "id": "A2.3",
+      "criterion": "A2",
+      "claim": "Missing, mixed, foreign, linked and ambiguous package refusal",
+      "status": "PASS",
+      "layer": "controlled package",
+      "evidence": "retained 62-control alias bank; four host projection cases"
+    },
+    {
+      "id": "A2.4",
+      "criterion": "A2",
+      "claim": "Complete source-bound child bytes can enter an actual Pro receiver result",
+      "status": "PASS",
+      "layer": "actual Pro transport",
+      "evidence": "child/transport-tool-result.json; receiving/inherited-result-comparison.json; additive current-source fresh alias result in LIVE-CHILD-RECEIVING.md, actual independent Pro response and terminal0a34c7a1; diagnostic not installed/admitted/native."
+    },
+    {
+      "id": "A3.1",
+      "criterion": "A3",
+      "claim": "Unchanged interpreter and paired-source checks admit a constructed current installation",
+      "status": "PASS",
+      "layer": "constructed runtime",
+      "evidence": "initializer/records/preflight; initializer/REPORT.md"
+    },
+    {
+      "id": "A3.2",
+      "criterion": "A3",
+      "claim": "Existing prepare, authored validation and activation succeed",
+      "status": "PASS",
+      "layer": "constructed ordinary lifecycle",
+      "evidence": "initializer/INDEX.json"
+    },
+    {
+      "id": "A3.3",
+      "criterion": "A3",
+      "claim": "Preparation and activation do not imply currentness; exact retry is no-effect",
+      "status": "PASS",
+      "layer": "constructed ordinary lifecycle",
+      "evidence": "initializer/INDEX.json"
+    },
+    {
+      "id": "A3.4",
+      "criterion": "A3",
+      "claim": "Actual selected supported Pro package initializes under an admitted operational trust profile",
+      "status": "INCOMPLETE",
+      "layer": "actual deployment",
+      "evidence": "registered package and operational profile unresolved"
+    },
+    {
+      "id": "A4.1",
+      "criterion": "A4",
+      "claim": "Fresh nontrigger work with actual zero active/pending custody succeeds cheaply",
+      "status": "PASS",
+      "layer": "actual Pro host",
+      "evidence": "initializer/cheap-and-host-negative.json"
+    },
+    {
+      "id": "A4.2",
+      "criterion": "A4",
+      "claim": "Cheap work does not depend on an available configured interpreter",
+      "status": "PASS",
+      "layer": "actual Pro host",
+      "evidence": "same cheap-path control with unavailable explicit Python"
+    },
+    {
+      "id": "A4.3",
+      "criterion": "A4",
+      "claim": "Pending, failed or uninspectable custody is not converted to absence",
+      "status": "PASS",
+      "layer": "constructed custody",
+      "evidence": "initializer controls plus preserved baseline B04"
+    },
+    {
+      "id": "A4.4",
+      "criterion": "A4",
+      "claim": "Due obligation and authority limits survive cheap-path and success-shaped child inputs",
+      "status": "PASS",
+      "layer": "portable composition",
+      "evidence": "receiving/composition-observation.json: 23 controls"
+    },
+    {
+      "id": "A5.1",
+      "criterion": "A5",
+      "claim": "Invalidate, separate completed STATE/ROADMAP reads and reconciliation execute",
+      "status": "PASS",
+      "layer": "constructed boundary with actual tool reads",
+      "evidence": "initializer/INDEX.json"
+    },
+    {
+      "id": "A5.2",
+      "criterion": "A5",
+      "claim": "Fresh ordinary receipts verify and require after productive work",
+      "status": "PASS",
+      "layer": "constructed ordinary lifecycle",
+      "evidence": "G0001/G0002 helper-issued test receipts"
+    },
+    {
+      "id": "A5.3",
+      "criterion": "A5",
+      "claim": "Stale generation, changed committed identity and cross-paired receipt refuse",
+      "status": "PASS",
+      "layer": "constructed ordinary lifecycle",
+      "evidence": "initializer/INDEX.json"
+    },
+    {
+      "id": "A5.4",
+      "criterion": "A5",
+      "claim": "Actual selected-route boundary coverage including authentic host semantics",
+      "status": "INCOMPLETE",
+      "layer": "actual Pro boundary",
+      "evidence": "new-session/manual labels are constructed; handoff/gap/compaction not qualified"
+    },
+    {
+      "id": "A6.1",
+      "criterion": "A6",
+      "claim": "Zero active controller distinguished from a fresh eligible initialization",
+      "status": "PASS",
+      "layer": "actual/constructed ordinary",
+      "evidence": "cheap baseline and initializer pending/activation controls"
+    },
+    {
+      "id": "A6.2",
+      "criterion": "A6",
+      "claim": "Multiple controllers refuse default; exact legitimate selection succeeds",
+      "status": "PASS",
+      "layer": "constructed custody",
+      "evidence": "initializer/INDEX.json"
+    },
+    {
+      "id": "A6.3",
+      "criterion": "A6",
+      "claim": "Wrong controller and claim-root combination refuses",
+      "status": "PASS",
+      "layer": "constructed custody",
+      "evidence": "initializer wrong-root control"
+    },
+    {
+      "id": "A6.4",
+      "criterion": "A6",
+      "claim": "Pending preparation remains distinct from active custody",
+      "status": "PASS",
+      "layer": "constructed custody",
+      "evidence": "initializer pending population and staged succession"
+    },
+    {
+      "id": "A6.5",
+      "criterion": "A6",
+      "claim": "Uninspectable aliased custody refuses without first-match selection",
+      "status": "PASS",
+      "layer": "constructed custody",
+      "evidence": "initializer symlink control"
+    },
+    {
+      "id": "A7.1",
+      "criterion": "A7",
+      "claim": "Exact retained inode/bytes restore selection without promoting continuity",
+      "status": "PASS",
+      "layer": "constructed retained custody",
+      "evidence": "initializer retained-claim controls; EXDEV attempt preserved"
+    },
+    {
+      "id": "A7.2",
+      "criterion": "A7",
+      "claim": "Lost custody leads to explicitly new initialization with unavailable history retained honestly",
+      "status": "PASS",
+      "layer": "constructed receiver loss of access; explicitly new ordinary identity",
+      "evidence": "recovery-components/REPORT.md and INDEX.json:53 records; original custody preserved outside receiving mount; no original history, permissions or effects transferred"
+    },
+    {
+      "id": "A7.3",
+      "criterion": "A7",
+      "claim": "Known completed and pending initialization effects are inspected before exact retry/succession",
+      "status": "PASS",
+      "layer": "constructed ordinary lifecycle",
+      "evidence": "EXACT_RETRY_NO_EFFECT and pending predecessor/successor controls"
+    },
+    {
+      "id": "A7.4",
+      "criterion": "A7",
+      "claim": "Package-update interruption yields coherent predecessor/successor or safe refusal",
+      "status": "PASS",
+      "layer": "controlled current installer-copy fault recovery",
+      "evidence": "deployment-receiving/REPORT.md, INDEX.json and MANIFEST.json:11 checks/24 commands; 4 standalone+3plugin injected failures restore exact validated predecessor; same-version and exact retry controls; abrupt process death/account update/full Pro recovery unqualified"
+    },
+    {
+      "id": "A8.1",
+      "criterion": "A8",
+      "claim": "Live dirty/HEAD facts constrain work separately from receipt verification",
+      "status": "PASS",
+      "layer": "actual tool observation in constructed task",
+      "evidence": "initializer changed README/HEAD controls"
+    },
+    {
+      "id": "A8.2",
+      "criterion": "A8",
+      "claim": "Uncertain or already completed external effects are reconciled without replay",
+      "status": "PASS",
+      "layer": "actual separate local destination with constructed reply loss",
+      "evidence": "UNCERTAIN-EFFECT-REVIEW.md; archive48-filemanifest; UNKNOWN before separate destination readback; actual same-step replay fence after readback, no general remote idempotency claim"
+    },
+    {
+      "id": "A8.3",
+      "criterion": "A8",
+      "claim": "Current authority consumer rejects changed, revoked, expired or insufficient records",
+      "status": "PASS",
+      "layer": "inert controlled authority values",
+      "evidence": "initializer authorization controls; no actual owner revocation inferred"
+    },
+    {
+      "id": "A8.4",
+      "criterion": "A8",
+      "claim": "Spent one-shot authority cannot be revived at its actual effect boundary",
+      "status": "PASS",
+      "layer": "controlled existing claim/phase/step effect fence",
+      "evidence": "recovery-components/REPORT.md: actual COMMITTED active i1, then real terminal evidence/current G0002; same-step spent and active replay both65 PHASE_AUTHORITY_IN_PROGRESS_OR_REPLAY with zero effects; not a general semantic instruction-status guard"
+    },
+    {
+      "id": "A8.5",
+      "criterion": "A8",
+      "claim": "Stale prior actor is fenced by the actual ordinary effect owner",
+      "status": "PASS",
+      "layer": "controlled effect preflight",
+      "evidence": "STALE_CONTROLLER_CUSTODY; successor STALE_CONTINUITY_RECEIPT; zero effects"
+    },
+    {
+      "id": "A9.1",
+      "criterion": "A9",
+      "claim": "Actual Pro receiver obtains the complete current-source payload",
+      "status": "PASS",
+      "layer": "actual Pro analytical transport",
+      "evidence": "transport-tool-result plus 4417-byte inherited original result; additive current-source fresh alias result in LIVE-CHILD-RECEIVING.md, actual independent Pro response and terminal0a34c7a1; diagnostic not installed/admitted/native."
+    },
+    {
+      "id": "A9.2",
+      "criterion": "A9",
+      "claim": "Actual live Pro return is correlated to the source-bound challenge",
+      "status": "PASS",
+      "layer": "actual Pro analytical transport",
+      "evidence": "live send_message return and exact inherited reconstruction; additive current-source fresh alias result in LIVE-CHILD-RECEIVING.md, actual independent Pro response and terminal0a34c7a1; diagnostic not installed/admitted/native."
+    },
+    {
+      "id": "A9.3",
+      "criterion": "A9",
+      "claim": "The existing instrumented ordinary OPEN admits the exact obligation and selected receiver",
+      "status": "PASS",
+      "layer": "actual Pro carrier with constructed ordinary canonical owner only",
+      "evidence": "child/capacity-lab/FROZEN.json; actual fresh spawn/admission; full result d299e4; OPEN284398a440edbb06973c094484589aec5fdf1e4e; 2039-byte unchanged child plus3122-byte packet; initial truncated failure retained separately; additive current-source fresh alias result in LIVE-CHILD-RECEIVING.md, actual independent Pro response and terminal0a34c7a1; diagnostic not installed/admitted/native."
+    },
+    {
+      "id": "A9.4",
+      "criterion": "A9",
+      "claim": "Post-return currentness, affected reads and new governor decision complete the same route",
+      "status": "PASS",
+      "layer": "actual Pro carrier with constructed ordinary canonical owner only",
+      "evidence": "child/capacity-lab/POST-RETURN-RECONCILIATION.json; separate completed reads bd4f0c/32d360; fresh require60234e; actual canonical return0d748879dac73630469ec7d92d572f309efc3be0; fresh governor decision; generic complete051cd580b1c4ab25713d91aa4fb51e752fd58844; canonical_credit=false, LOAD/USE/DISPOSE still unverified; additive current-source fresh alias result in LIVE-CHILD-RECEIVING.md, actual independent Pro response and terminal0a34c7a1; diagnostic not installed/admitted/native."
+    },
+    {
+      "id": "A9.5",
+      "criterion": "A9",
+      "claim": "Truncation, capture races, changed return, direct entry and child chaining refuse",
+      "status": "PASS",
+      "layer": "capture/portable composition",
+      "evidence": "receiving/capture-observation.json: 5; composition-observation.json: 23"
+    },
+    {
+      "id": "A10.1",
+      "criterion": "A10",
+      "claim": "Unresolved-currentness completed-boundary rule remains represented at its own scope",
+      "status": "PASS",
+      "layer": "source/portable value consumer",
+      "evidence": "current audit-state contract and composition pending-owner controls"
+    },
+    {
+      "id": "A10.2",
+      "criterion": "A10",
+      "claim": "Actual completed-compaction occurrence receives its required bounded child",
+      "status": "INCOMPLETE",
+      "layer": "authentic boundary",
+      "evidence": "no authenticated completed event or admitted carrier demonstrated"
+    },
+    {
+      "id": "A10.3",
+      "criterion": "A10",
+      "claim": "Same-occurrence replay and distinct physical occurrences retain exact consumption semantics",
+      "status": "INCOMPLETE",
+      "layer": "authentic occurrence",
+      "evidence": "no authentic repeated/distinct-event evidence in this commission"
+    },
+    {
+      "id": "A10.4",
+      "criterion": "A10",
+      "claim": "Child success and pending assignment do not grant JOIN, effect, currentness or closure",
+      "status": "PASS",
+      "layer": "portable composition",
+      "evidence": "23 controls preserve native JOIN as UNPROVED"
+    },
+    {
+      "id": "A11.1",
+      "criterion": "A11",
+      "claim": "Matched outer-host interpreter refusal and inner constructed positive preserve unchanged predicates",
+      "status": "PASS",
+      "layer": "actual host/constructed runtime",
+      "evidence": "initializer source/tool seal and host negative"
+    },
+    {
+      "id": "A11.2",
+      "criterion": "A11",
+      "claim": "Relevant protected native/lifecycle negatives hold under the final changed caller composition",
+      "status": "INCOMPLETE",
+      "layer": "affected qualification",
+      "evidence": "Original adverse CI retained; final applicable composed qualification/canonical CI pending. Changed guidance does not change runtime executable bytes."
+    },
+    {
+      "id": "A11.3",
+      "criterion": "A11",
+      "claim": "Historical helper substitution, checkout fallback and mixed package identities remain excluded",
+      "status": "PASS",
+      "layer": "source/controlled package",
+      "evidence": "exact current archive and retained alias negatives"
+    },
+    {
+      "id": "A11.4",
+      "criterion": "A11",
+      "claim": "A supported ordinary operational positive coexists with protected trust boundaries",
+      "status": "INCOMPLETE",
+      "layer": "actual deployed composition",
+      "evidence": "namespace test principal is not an accepted operational profile"
+    },
+    {
+      "id": "A12.1",
+      "criterion": "A12",
+      "claim": "Exact source builds and copied installer readback are reproducible",
+      "status": "PASS",
+      "layer": "artifact/copied",
+      "evidence": "Recovered clean7d normal artifacts, copied readbacks and repeated expanded diagnostic artifacts are preserved. Normal registry completeness is distinct from absence of an admitted real Pro carrier. Final clean-candidate artifact identities are recorded separately in PR335 handback; no actual Pro installation inferred."
+    },
+    {
+      "id": "A12.2",
+      "criterion": "A12",
+      "claim": "Independent whole-result review receives the exact convergence candidate",
+      "status": "PASS",
+      "layer": "independent final source/evidence/documentation review",
+      "evidence": "WHOLE-RESULT-REVIEW.md sha2566c0a1058a1c4ee9c6ba0ef23615382da398f7818805e97149311112b17c0f56a; exact22-fileFINAL-SUBJECT47dc206a received; documentarycountclosure separately read back. ScopedPASS for explicitlyincomplete handback; no actualinstalled or acceptance credit."
+    },
+    {
+      "id": "A12.3",
+      "criterion": "A12",
+      "claim": "Operating/recovery guidance is backed by the final tested behavior",
+      "status": "PASS",
+      "layer": "final source/documentation",
+      "evidence": "Independent whole_result_review receiving of final guidance/source/documentation; truthful boundaries, conditional initializationselection, retained failed attempts, eight preflightgates; no claimed actualinstalled ordinaryroute. See GUIDANCE-READBACK and finalreport."
+    },
+    {
+      "id": "A12.4",
+      "criterion": "A12",
+      "claim": "Actual selected Pro entry, initialization, boundaries, recovery and child return compose",
+      "status": "INCOMPLETE",
+      "layer": "actual end-to-end Pro",
+      "evidence": "not demonstrated"
+    }
+  ],
+  "milestone": "Independent whole-result receiving complete; final exact-source package build and canonical CI receiving remain publication outputs.",
+  "prior_subjects": [
+    {
+      "commit": "bb79938631bc37c32d286126f694ea1429f22cab",
+      "tree": "2103d11e56d63cbdf21cf59d854302a7718f0437",
+      "scope": "Preserved earlier candidate and baseline observations; not silently relabelled as final"
+    }
+  ],
+  "whole_criterion_dispositions": {
+    "A1": {
+      "status": "INCOMPLETE",
+      "scope": "Required actual supported-route, authentic-event or composed Pro positive remains unavailable.",
+      "receiving": "FINITE-CRITERIA-RECEIVING.md and final WHOLE-RESULT-REVIEW.md; independent implementation judgment only, no owner acceptance."
+    },
+    "A2": {
+      "status": "INCOMPLETE",
+      "scope": "Required actual supported-route, authentic-event or composed Pro positive remains unavailable.",
+      "receiving": "FINITE-CRITERIA-RECEIVING.md and final WHOLE-RESULT-REVIEW.md; independent implementation judgment only, no owner acceptance."
+    },
+    "A3": {
+      "status": "INCOMPLETE",
+      "scope": "Required actual supported-route, authentic-event or composed Pro positive remains unavailable.",
+      "receiving": "FINITE-CRITERIA-RECEIVING.md and final WHOLE-RESULT-REVIEW.md; independent implementation judgment only, no owner acceptance."
+    },
+    "A4": {
+      "status": "PASS",
+      "scope": "Finite cheap nontrigger path: actual outer-host cheap controls, constructed contrary custody and portable composition.",
+      "receiving": "FINITE-CRITERIA-RECEIVING.md and final WHOLE-RESULT-REVIEW.md; independent implementation judgment only, no owner acceptance."
+    },
+    "A5": {
+      "status": "INCOMPLETE",
+      "scope": "Required actual supported-route, authentic-event or composed Pro positive remains unavailable.",
+      "receiving": "FINITE-CRITERIA-RECEIVING.md and final WHOLE-RESULT-REVIEW.md; independent implementation judgment only, no owner acceptance."
+    },
+    "A6": {
+      "status": "PASS",
+      "scope": "Controlled custody refusal, exact legitimate selection and restoration; no actual-account composite.",
+      "receiving": "FINITE-CRITERIA-RECEIVING.md and final WHOLE-RESULT-REVIEW.md; independent implementation judgment only, no owner acceptance."
+    },
+    "A7": {
+      "status": "PASS",
+      "scope": "Controlled retained/lost-access ordinary recovery and current copied-installer fault boundaries; no abrupt-kill/account update guarantee.",
+      "receiving": "FINITE-CRITERIA-RECEIVING.md and final WHOLE-RESULT-REVIEW.md; independent implementation judgment only, no owner acceptance."
+    },
+    "A8": {
+      "status": "PASS",
+      "scope": "Observed repository/effects, separate-destination lost reply/readback and supplied-authority/phase-step fences; no universal service idempotency.",
+      "receiving": "FINITE-CRITERIA-RECEIVING.md and final WHOLE-RESULT-REVIEW.md; independent implementation judgment only, no owner acceptance."
+    },
+    "A9": {
+      "status": "INCOMPLETE",
+      "scope": "Required actual supported-route, authentic-event or composed Pro positive remains unavailable.",
+      "receiving": "FINITE-CRITERIA-RECEIVING.md and final WHOLE-RESULT-REVIEW.md; independent implementation judgment only, no owner acceptance."
+    },
+    "A10": {
+      "status": "INCOMPLETE",
+      "scope": "Required actual supported-route, authentic-event or composed Pro positive remains unavailable.",
+      "receiving": "FINITE-CRITERIA-RECEIVING.md and final WHOLE-RESULT-REVIEW.md; independent implementation judgment only, no owner acceptance."
+    },
+    "A11": {
+      "status": "INCOMPLETE",
+      "scope": "Required actual supported-route, authentic-event or composed Pro positive remains unavailable.",
+      "receiving": "FINITE-CRITERIA-RECEIVING.md and final WHOLE-RESULT-REVIEW.md; independent implementation judgment only, no owner acceptance."
+    },
+    "A12": {
+      "status": "INCOMPLETE",
+      "scope": "Required actual supported-route, authentic-event or composed Pro positive remains unavailable.",
+      "receiving": "FINITE-CRITERIA-RECEIVING.md and final WHOLE-RESULT-REVIEW.md; independent implementation judgment only, no owner acceptance."
+    }
+  },
+  "evidence_applicability": {
+    "rule": "Each retained observation keeps its original subject/layer. Final runtime controls supplement rather than relabel earlier evidence. Whole criteria are judged independently against their own acceptance clauses; full residual still requires actual Pro positive.",
+    "initializer_recovery": "Earlier bb799 helper differs only by current allocation preflight; later44ef recovery53 records and current finalalias init/currentness cover changed allocator. Original resume/custody/authority bodies retained.",
+    "caller_and_protected_consumers": "Final7d internal-routing gate passed; closure7, observation31, constructed offlineJOIN8 and C5 26P2optionalSKIP passed. Broader89 source run82P5platformSKIP2outertrustrefusals retained; exact2 cases pass in separate disclosed eligible namespace. No native qualification.",
+    "actual_carrier": "Recovered canonical trial retained; fresh exact7d aliased trial now terminal0a34c7a1 with realProcarrier, exact return and fresh governor decision. Constructed trust/local attribution; nativeLOAD/USE/DISPOSEunverified. New final guidance does not retroactively relabel the source subject.",
+    "deployment": "Historical registered state freshly reread by deployment_receiving; no account change. Current normal72file payload and prospective75file fullroute are separate. Package/source metadata, overlays and displayed versions never establish actualselection."
+  },
+  "runtime_source_commit": "7d96fd7e592690257c7fb657896d71ed92371985",
+  "source_delta": "All runtime executables equal recovered7d; only additional product guidance selection, semantic source bindings and held-out route assertion differ.",
+  "architectural_disposition": "Wholesale engine promotion rejected and unauthorized. Normal package population is coherent without source peers; current instrumented A9/A12 contract remains unresolved. Proposed ordinary evidence class requires a separate owner decision and future qualification."
+}

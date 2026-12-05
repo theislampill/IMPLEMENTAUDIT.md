@@ -5,6 +5,19 @@ never authority. Reconcile a boundary; never replay a satisfied one-shot.
 
 ## Fresh controller initialization and interrupted preparation
 
+Select claim mode before allocation. Before relying on continuation across a
+later session, planned handoff or context boundary, use
+`claim-run.sh --controller <id> <task>` and complete the existing preparation,
+authoring, validation, activation and fresh-currentness sequence below. An
+eligibility refusal holds continuation-dependent work; it authorizes neither a
+different interpreter nor remembered custody. A fresh bounded task with no
+continuation dependency, pending/active custody or due boundary/child keeps
+`claim-run.sh <task>`. Initialize either path from canonical templates and run
+`validate-run-root.sh <root>`; invalid roots are Andon, not dispatchable.
+Never infer an original controller for an unbound historical root. Unexpected
+loss still requires the actual retained-custody or explicitly new-subject
+recovery applicable to the observed state.
+
 `claim-run.sh --controller <id> <task>` allocates a claimed root and a distinct
 `refs/implementaudit/controller-initializations/<id>/<claim>` preparation record.
 It returns the run-root path as before. It does not publish a current controller

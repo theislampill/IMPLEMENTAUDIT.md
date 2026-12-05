@@ -509,6 +509,15 @@ limit. It cannot determine why an author edited packaged text.
   current/frozen builder substitution in both directions. V32–V35 belong to
   concurrent DG18 work and are not imported by this SSS tuple. Later composition
   must bind its actual combined bytes; source receiving grants no C5 execution.
+- R0034 V37 derives from the actual SSS V36 tuple and changes only its compiler
+  source pin. The pre-R0034 compiler and V36 loader are physically retained in
+  `test-support/r0034-ordinary-caller-history/`; V29/V30/V31/V36 keep their
+  original source selections. Current helper/transport/evidence/route rows are
+  additive. The native JOIN reader's exact prospective source entry changes no
+  host, continuity, worker, RETURN, JOIN or custody predicate and grants no
+  native qualification. Source controls and separate operating limits are in
+  `tests/c5-current-source-receiving.py` and
+  `docs/maintenance/R0034-ORDINARY-PRO-ROUTE.md`.
 
 ## FINITE-REGISTRY-HISTORICAL-INPUTS
 

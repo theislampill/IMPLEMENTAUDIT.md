@@ -183,6 +183,8 @@ seed_candidate() {
   cp -R .codex-plugin .claude-plugin "$candidate/"
   git -C "$candidate" init --quiet
   git -C "$candidate" add .
+  git -C "$candidate" -c user.name='R001E fixture candidate' \
+    -c user.email='fixture@example.invalid' commit --quiet -m 'Freeze fixture source'
   printf '%s\n' "$candidate"
 }
 seed_probe_authority() {

@@ -1,0 +1,276 @@
+{
+  "category_coverage": {
+    "attached-delivery-original-manifest": {
+      "bytes": 29258,
+      "files": 1
+    },
+    "attached-delivery-substantive-record": {
+      "bytes": 1705491,
+      "files": 137
+    },
+    "attached-original-attempt-record": {
+      "bytes": 870486,
+      "files": 94
+    },
+    "authoritative-boundary-record": {
+      "bytes": 201922,
+      "files": 6
+    },
+    "authoritative-received-record": {
+      "bytes": 2352612,
+      "files": 28
+    },
+    "caller-review-control": {
+      "bytes": 122222,
+      "files": 38
+    },
+    "installer-artifact-checksums": {
+      "bytes": 195,
+      "files": 1
+    },
+    "installer-raw-command": {
+      "bytes": 34864,
+      "files": 96
+    },
+    "installer-receiving-record": {
+      "bytes": 288308,
+      "files": 33
+    },
+    "original-failed-ci-log": {
+      "bytes": 677205,
+      "files": 1
+    },
+    "pin-closure-review-control": {
+      "bytes": 74551,
+      "files": 9
+    },
+    "recovered-child-actual-return": {
+      "bytes": 105414,
+      "files": 9
+    },
+    "recovered-child-chronology": {
+      "bytes": 1042865,
+      "files": 33
+    },
+    "recovered-child-raw-command": {
+      "bytes": 205999,
+      "files": 156
+    },
+    "recovered-child-trial-support": {
+      "bytes": 112167,
+      "files": 16
+    },
+    "recovered-ci-closure-record": {
+      "bytes": 474293,
+      "files": 50
+    },
+    "recovered-observation-support": {
+      "bytes": 1845358,
+      "files": 92
+    },
+    "recovered-raw-observation": {
+      "bytes": 485778,
+      "files": 436
+    },
+    "recovered-receipt-entry": {
+      "bytes": 715928,
+      "files": 38
+    },
+    "recovered-receiving-chronology": {
+      "bytes": 1061967,
+      "files": 29
+    },
+    "recovered-unopened-alias-packet": {
+      "bytes": 17151,
+      "files": 8
+    },
+    "recovered-unopened-alias-raw-command": {
+      "bytes": 2290931,
+      "files": 209
+    },
+    "recovered-unopened-alias-record": {
+      "bytes": 58205,
+      "files": 16
+    },
+    "recovered-unopened-alias-state": {
+      "bytes": 22821,
+      "files": 4
+    },
+    "retained-original-effect-object": {
+      "bytes": 71119,
+      "files": 4
+    },
+    "successor-alias-actual-handoff": {
+      "bytes": 118485,
+      "files": 19
+    },
+    "successor-alias-actual-packet-return-decision": {
+      "bytes": 15231,
+      "files": 5
+    },
+    "successor-alias-authorized-phase": {
+      "bytes": 4194,
+      "files": 1
+    },
+    "successor-alias-final-run-document": {
+      "bytes": 12891,
+      "files": 4
+    },
+    "successor-alias-preparation": {
+      "bytes": 41828,
+      "files": 5
+    },
+    "successor-alias-producer-identity": {
+      "bytes": 77205,
+      "files": 4
+    },
+    "successor-alias-raw-command": {
+      "bytes": 462660,
+      "files": 116
+    },
+    "successor-alias-terminal-git-object": {
+      "bytes": 23268,
+      "files": 1
+    },
+    "successor-alias-test-instrument": {
+      "bytes": 51906,
+      "files": 11
+    },
+    "successor-alias-trial-identity": {
+      "bytes": 3307,
+      "files": 3
+    },
+    "successor-architectural-analysis": {
+      "bytes": 66259,
+      "files": 4
+    },
+    "successor-independent-whole-review": {
+      "bytes": 199051,
+      "files": 17
+    },
+    "successor-preallocation-observed-state": {
+      "bytes": 421,
+      "files": 2
+    },
+    "successor-preallocation-record": {
+      "bytes": 3647,
+      "files": 3
+    },
+    "successor-preflight": {
+      "bytes": 86040,
+      "files": 62
+    },
+    "successor-receiving-audit": {
+      "bytes": 43852,
+      "files": 3
+    },
+    "successor-runtime-reassessment": {
+      "bytes": 14074,
+      "files": 4
+    },
+    "successor-session-report": {
+      "bytes": 21607,
+      "files": 4
+    },
+    "successor-uncertain-effect": {
+      "bytes": 488497,
+      "files": 48
+    },
+    "successor-uncertain-effect-manifest": {
+      "bytes": 10876,
+      "files": 1
+    },
+    "unfinished-predecessor-whole-review": {
+      "bytes": 61204,
+      "files": 3
+    }
+  },
+  "checks": [
+    {
+      "check": "recovered_receipt",
+      "file_entries_archived_directly": 38,
+      "file_entries_verified": 39,
+      "mismatches": 0,
+      "original_effect_object_copies_verified": 4,
+      "zip_container_hash_only": 1
+    },
+    {
+      "check": "recovered_raw_records",
+      "lanes": [
+        {
+          "lane": "initializer",
+          "observations": 48,
+          "raw_files_verified": 192
+        },
+        {
+          "lane": "initializer/preallocation-successor",
+          "observations": 8,
+          "raw_files_verified": 32
+        },
+        {
+          "lane": "recovery-components",
+          "observations": 53,
+          "raw_files_verified": 212
+        }
+      ],
+      "mismatches": 0,
+      "observations": 109,
+      "raw_files_verified": 436
+    },
+    {
+      "bytes": 677205,
+      "check": "original_failed_ci",
+      "matched": true,
+      "sha256": "c6e32c82ed96d3f5f0c825bd58171cf2bebfd7dffb3f762ff2d0ad3d439c53ce"
+    },
+    {
+      "check": "installer_manifest_selected_entries",
+      "manifest_entries": 135,
+      "mismatches": 0,
+      "verified": 133
+    },
+    {
+      "archive_bytes_included": false,
+      "artifacts_verified": 4,
+      "check": "omitted_expanded_package_artifacts",
+      "mismatches": 0
+    },
+    {
+      "actual_effect_owner_requests": 3,
+      "check": "uncertain_effect_manifest",
+      "expected_refusals": 1,
+      "files_verified": 48,
+      "mismatches": 0,
+      "successful_destination_effects": 2
+    },
+    {
+      "bytes": 23268,
+      "check": "fresh_alias_terminal_object",
+      "git_object_hash_verified": true,
+      "git_oid": "0a34c7a1bbdc5b5e9a25e1262b92b0c7308b0f8e",
+      "raw_command_files": 116,
+      "sha256": "e503f7054b536f60ed4a519c646b7175a1afb0bd07491d62834b9f2ba2a46cdb",
+      "state_fields": {
+        "decision": "REQUIRED",
+        "route_state": "SATISFIED"
+      }
+    },
+    {
+      "check": "attached_delivery",
+      "container_sha256": "18d8badd81f4482dce09035d308c591b7e131107d8b918bc71fbac0b9bb8bf02",
+      "direct_members_extracted": 138,
+      "manifest_entries_verified": 145,
+      "manifest_membership_exact": true,
+      "mismatches": 0,
+      "nested_attempts_container_sha256": "7b2eaf2e74667f1fe7fa6811004ee6a4453895c0fefa4e423ee433661ca175a8",
+      "nested_attempts_members_extracted": 94
+    }
+  ],
+  "note": "A narrative or transcript remains a narrative; inclusion does not promote it to raw execution evidence.",
+  "schema": "r0034.raw-evidence-coverage.v1",
+  "scope": "READ_ONLY_ARCHIVAL_RECEIVING_NO_RUNTIME_REPLAY_NO_INSTALLATION_NO_ACCEPTANCE",
+  "selected_input_bytes": 16673613,
+  "selected_input_files": 1864,
+  "source_receipt": "/home/agent/r0034-session/receipt-audit/RECOVERED-EVIDENCE-RECEIPT.json",
+  "supporting_artifact_manifest_disagreements": []
+}

@@ -6,6 +6,7 @@ cd "$repo_root"
 
 PYTHONDONTWRITEBYTECODE=1 python3 tests/evidential-support-cases.py
 PYTHONDONTWRITEBYTECODE=1 python3 tests/internal-skill-resolver-custody.py
+PYTHONDONTWRITEBYTECODE=1 python3 tests/internal-skill-standalone-alias.py
 
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
@@ -822,3 +823,4 @@ PY
 
 PYTHONDONTWRITEBYTECODE=1 python3 tests/cognition-lifecycle-composition.py
 PYTHONDONTWRITEBYTECODE=1 python3 tests/cognition-delivery-capture.py
+PYTHONDONTWRITEBYTECODE=1 python3 -I -B tests/cognition-standalone-caller.py
