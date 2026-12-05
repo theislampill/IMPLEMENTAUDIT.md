@@ -1,0 +1,144 @@
+{
+  "schema": "ama-current-incorporation-checkpoint/1",
+  "checkpoint": 1,
+  "recorded_at_utc": "2026-12-05T20:44:10.331241+00:00",
+  "status": "RECEIVING_IN_PROGRESS",
+  "baseline": {
+    "commit": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+    "tree": "2717e0d0ef854e56d212edd61916b0469b9a36ff",
+    "unchanged_predecessor_canonical": 47515886057,
+    "canonical_reuse_scope": "Same actual main source; not new AMA qualification"
+  },
+  "authority": "Owner adopted complete reviewed commission and coordination addendum in this execution session. Bounded engineering/publication/integration/acceptance/closure authorized. Mandatory independent gates retained.",
+  "launch_files": {
+    "AMA-Standalone-Executor-Commission.md": {
+      "bytes": 50080,
+      "sha256": "3cef7785166f4b0f0ab12f75a1d5c130c9ce8a7c902a828dffd3ea4b975501aa"
+    },
+    "AMA-Independent-Final-Review.md": {
+      "bytes": 18806,
+      "sha256": "e3fff12bdbc9ab7118dae7976a3f97e2e27be74f0bc99adbeaf2c6fc7b7237ae"
+    },
+    "AMA-Archive-Custody-Receipt.json": {
+      "bytes": 24623,
+      "sha256": "0dd19133f99a97d31300f20dd8710cb0233458a2be320ec574f6afac97d5ca3c"
+    },
+    "AMA-Commission-Source-Authority-Receipt.json": {
+      "bytes": 33872,
+      "sha256": "93515a879d631a25bce47ea0b49f025a97c29cbc8bafbb88e84e43e887d38071"
+    },
+    "AMA-Commission-Final-Authority-Receipt.json": {
+      "bytes": 41681,
+      "sha256": "2d0dececf7096fe9791d1fa851f7045f833923ebe05555fd09527457ead89bf1"
+    },
+    "SSS-Completed-Handback.md": {
+      "bytes": 11544,
+      "sha256": "87f9d1d8d7dcdb1d967b5213168814855373c1b648a65af4e5791c3f8f41c7bf"
+    },
+    "SSS-Substantive-Implementation-Account.md": {
+      "bytes": 33033,
+      "sha256": "79d4ce917a1445eb1683dde590b2d0c0d6adb4a83710054623a5283cf5b9b9a3"
+    },
+    "SSS-Handback-Independent-Review.md": {
+      "bytes": 18974,
+      "sha256": "84deb6ac7505058f6fd78757fb6371b38f25ef64925af8c4c526f262ec6ea55b"
+    },
+    "PACKAGE-INVENTORY.json": {
+      "bytes": 7038,
+      "sha256": "e5844de6a51632d6db8229f549c3b5604601fe4457a662abbb83ce9ed1082aff"
+    }
+  },
+  "archives": [
+    {
+      "unit": "AMA-L1",
+      "filename": "EVOLVED_COHORT_B_MILESTONE0004_AMA-L1_20261111T042703Z.zip",
+      "bytes": 8079193,
+      "sha256": "ef1b2a1ac2e63b47786b19785ca785472529565fd4ef86c8365958ffb2c46f4b",
+      "original_library_file_id": "libfile_54a4d3805b588191a30df3a1a55c92f0",
+      "outer_payloads_verified": 255,
+      "mismatches": [],
+      "semantic_receiving": "IN_PROGRESS_NOT_INFERRED_FROM_HASHES"
+    },
+    {
+      "unit": "AMA-L2",
+      "filename": "EVOLVED_COHORT_B_MILESTONE0006_AMA-L2_20261111T072137Z.zip",
+      "bytes": 5070366,
+      "sha256": "a162c805f6366a1cdbf7fd3955ef2ed45cb61ee7228d3fa4309ff85911628800",
+      "original_library_file_id": "libfile_6409c2fb6490819182a04152e874617a",
+      "outer_payloads_verified": 203,
+      "mismatches": [],
+      "semantic_receiving": "IN_PROGRESS_NOT_INFERRED_FROM_HASHES"
+    },
+    {
+      "unit": "AMA-L3",
+      "filename": "EVOLVED_COHORT_B_MILESTONE0009_AMA-L3_20261111T085501Z.zip",
+      "bytes": 22996216,
+      "sha256": "40f4acf59b20cc663c4b48aea2b1a2d5daf88bd1cc451186267faa96b67cfc01",
+      "original_library_file_id": "libfile_063d0d6c2f608191ad3f4a1dbb24a44e",
+      "outer_payloads_verified": 390,
+      "mismatches": [],
+      "semantic_receiving": "IN_PROGRESS_NOT_INFERRED_FROM_HASHES"
+    },
+    {
+      "unit": "AMA-S",
+      "filename": "EVOLVED_COHORT_A_MILESTONE_AMA-S_QUALIFIED_r18_A002_20261113.zip",
+      "bytes": 17453365,
+      "sha256": "d322eea12be5a1ec1f2401cc86549d2a87d9697b1ec9612479ccc080005727a7",
+      "original_library_file_id": "libfile_fde3_f-375a192e6ee481919548f03d11a1cb2d_aa02c0ef91608191aad90d28bb8597de",
+      "outer_payloads_verified": 51,
+      "mismatches": [],
+      "semantic_receiving": "IN_PROGRESS_NOT_INFERRED_FROM_HASHES"
+    }
+  ],
+  "sss_evidence": {
+    "filename": "SSS-Completed-Evidence.zip",
+    "bytes": 31365224,
+    "sha256": "c6dfd9918367eb4ee70f9a1076b1a91859d58995d9b7ea6a1fac7a08957f52e9",
+    "library_file_id": "libfile_fde3_f-2fbc20f38ae88191b8ea4ab6d1533e9a_aa02c0ef91608191aad90d28bb8597de",
+    "manifest_sha256": "a7736e9b03ac66e8e9ef22fedefe6f5f2cafbe2cd402fee2b6f741fbac40d3f1",
+    "payloads": 1890,
+    "complete_roundtrip_verification": true
+  },
+  "coordination": {
+    "spr": {
+      "pr": 340,
+      "observed_head": "14e0a2ee387a482684011c270d3fbd62d2a24536",
+      "state": "OPEN_UNMERGED",
+      "integration_priority": true,
+      "required_before_ama_integration": "Actual SPR integration and final qualification received"
+    },
+    "bwp": "Separate current commission; coordinate actual readiness and overlapping owners",
+    "dg18": 329,
+    "r0034": 335,
+    "protected": 327,
+    "excluded_ordinary_pro_residual": 281
+  },
+  "burndown": {
+    "identities": {
+      "total": 278,
+      "terminally_assessed": 0,
+      "remaining": 278
+    },
+    "accepting_scopes": {
+      "total": 4,
+      "accepted": 0,
+      "remaining": 4
+    },
+    "rlgwos": {
+      "total": 3,
+      "verified_closed": 0,
+      "remaining": 3
+    }
+  },
+  "source_mutation": "NONE_AT_CHECKPOINT_1",
+  "qualification": "NOT_STARTED_FOR_AMA",
+  "infrastructure_occurrences": [
+    {
+      "id": "AMA-SETUP-01",
+      "class": "transport-infrastructure",
+      "observation": "Initial full checkout ran out of workspace disk; removed only own incomplete copy and restored full same-identity checkout in owned temporary storage.",
+      "status": "CONTAINED",
+      "product_or_science_effect": "NONE"
+    }
+  ]
+}
