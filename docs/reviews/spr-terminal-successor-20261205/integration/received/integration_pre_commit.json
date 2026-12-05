@@ -1,0 +1,35 @@
+{
+  "sha": "14e0a2ee387a482684011c270d3fbd62d2a24536",
+  "node_id": "C_kwDOSh3v8toAKDE0ZTBhMmVlMzg3YTQ4MjY4NDAxMWMyNzBkM2ZiZDYyZDJhMjQ1MzY",
+  "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/git/commits/14e0a2ee387a482684011c270d3fbd62d2a24536",
+  "html_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/commit/14e0a2ee387a482684011c270d3fbd62d2a24536",
+  "author": {
+    "name": "theIslampill",
+    "email": "266501826+theislampill@users.noreply.github.com",
+    "date": "2026-12-05T19:12:07Z"
+  },
+  "committer": {
+    "name": "theIslampill",
+    "email": "266501826+theislampill@users.noreply.github.com",
+    "date": "2026-12-05T19:12:07Z"
+  },
+  "tree": {
+    "sha": "10add80dd026b95bb15c5c4931fca5d66cb3c10c",
+    "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/git/trees/10add80dd026b95bb15c5c4931fca5d66cb3c10c"
+  },
+  "message": "fix: admit reviewed portal V4 sources and reconcile SPR tracker\n\nAdd an exact V4 contract for the reviewed docs test and claim checker while retaining all V1–V3 contracts, limits and refusal logic. Exercise source refusal for the nested verifier and clarify the maintained profile description.\n\nRefresh the tracker receiving snapshot after the owner's deletion, preserve the original census and all 70 allocations, and bind the three surviving SPR filing bodies.",
+  "parents": [
+    {
+      "sha": "f06af074163b33ac5364de6e07f87b6e91266240",
+      "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/git/commits/f06af074163b33ac5364de6e07f87b6e91266240",
+      "html_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/commit/f06af074163b33ac5364de6e07f87b6e91266240"
+    }
+  ],
+  "verification": {
+    "verified": false,
+    "reason": "unsigned",
+    "signature": null,
+    "payload": null,
+    "verified_at": null
+  }
+}

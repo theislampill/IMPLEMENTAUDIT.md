@@ -1,0 +1,166 @@
+{
+  "schema": "spr.authorized-integration.checkpoint.v1",
+  "owner_authorization": "OWNER-AUTHORIZATION.md",
+  "state": "MERGED_POST_MERGE_CANONICAL_PENDING",
+  "prior_evidence_commit": "34cb9eac1eb92aae5b4a7642dfaf1a90019844cd",
+  "actual_merge": "e8019e861e547e620f4ec81785692e51e8836d80",
+  "tree": "10add80dd026b95bb15c5c4931fca5d66cb3c10c",
+  "ordered_parents": [
+    "0fd508bff44abfcbf1056b5bb717192c32768ece",
+    "14e0a2ee387a482684011c270d3fbd62d2a24536"
+  ],
+  "postmerge_canonical": {
+    "run_id": 47573637067,
+    "attempt": 1,
+    "observed_status": "in_progress",
+    "conclusion": null,
+    "actual_runner_checkout": "NOT_YET_RECEIVED",
+    "terminal_independent_qualification": "PENDING"
+  },
+  "accepting_records_published": false,
+  "proper_spr_issues_closed": false,
+  "conditional_future_authority": "Granted by owner; final records and closures require successful actual-main canonical qualification and independent receiving.",
+  "prepared_records": "Drafts only; their earlier coordinator-snapshot metadata is historical, not final qualification. The current integration checkpoint and independent receipt supply the later available metadata.",
+  "file_count_excluding_manifest": 23,
+  "total_bytes_excluding_manifest": 230547,
+  "files": [
+    {
+      "path": "INTEGRATION-AND-CI-CHECKPOINT.md",
+      "bytes": 7973,
+      "sha256": "aceab3c9df73837f8aff504660a201dffba94db18829f589fd6574d16ebaae2a",
+      "git_blob": "fd1e9fe40df7530c7eb3e3b055f9273b8316eae4"
+    },
+    {
+      "path": "OWNER-AUTHORIZATION.md",
+      "bytes": 2000,
+      "sha256": "6882534591e2efbe1c7702888ebb6abc6258bae8c259f92ea4068520ece57ad3",
+      "git_blob": "114218af47a5ac05e035aef53afc6c91f5b89a61"
+    },
+    {
+      "path": "independent/INDEPENDENT-INTEGRATION-REVIEW.md",
+      "bytes": 11650,
+      "sha256": "a532689decffb83302874c5d691f7d16d4dcbf50abeee905a1fd05f2925100db",
+      "git_blob": "4c274b954f8c55451b3a3ce04892468343e49e28"
+    },
+    {
+      "path": "independent/INTEGRATION-RECEIPT.json",
+      "bytes": 12032,
+      "sha256": "8c8c444a3609c8709fa4423702d4ff436fb55b3be7c8b8893e877ee5bb33794d",
+      "git_blob": "daa25b9ba46184659ed44e2c0aa8a25e7663bbae"
+    },
+    {
+      "path": "prepared/R-0046-SPR-L1-337-CONDITIONAL-ACCEPTING-RECORD.md",
+      "bytes": 11905,
+      "sha256": "af9f128428b91303b89d2d0b63b04023711b69dcf633344d53e37510d7210f85",
+      "git_blob": "44e36ad3eadfbb57b894188c71c7490cfd4184f0"
+    },
+    {
+      "path": "prepared/R-0047-SPR-L2-338-CONDITIONAL-ACCEPTING-RECORD.md",
+      "bytes": 12014,
+      "sha256": "88a064cb6eb1f481f68acf46a5ccb2c767af82240ec7adbfc24ac8fb541b4c1f",
+      "git_blob": "dd2664be8ddc71fc8d545d66104044cf4e3d876f"
+    },
+    {
+      "path": "prepared/R-0048-SPR-L3-339-CONDITIONAL-ACCEPTING-RECORD.md",
+      "bytes": 12004,
+      "sha256": "608762b2bcbf8ac3a42991d29f1083be334d0c8ee0488fc12017f7247cfda8e2",
+      "git_blob": "951ccf7bd43ec2400be4a5603dedd1265db98aac"
+    },
+    {
+      "path": "prepared/SPR-FINAL-HANDBACK-CONDITIONAL-OUTLINE.md",
+      "bytes": 10772,
+      "sha256": "ee9f9dbb99fe58b97139bed24784f21b3880062229452392ab121dee9f400ddf",
+      "git_blob": "697c63edb10acd3e9efd248d9faa419435689c68"
+    },
+    {
+      "path": "received/integration_immediate_base_readback.json",
+      "bytes": 397,
+      "sha256": "392828ae3a68aa66090ffa89bd84cf86265b45c7de3e8f63bee6a91c266224f1",
+      "git_blob": "80329f9d19f843122a3625d6c7cc5bf984f8f52e"
+    },
+    {
+      "path": "received/integration_mark_ready.json",
+      "bytes": 12442,
+      "sha256": "4a1b1f9752ae4ada97117b29acbdb05b374f3dc0f55f411eaf0eb91d7b6ec2f1",
+      "git_blob": "be40e1d8f7b365ce69c17735dafd02b5beda7960"
+    },
+    {
+      "path": "received/integration_merge_result.json",
+      "bytes": 123,
+      "sha256": "88c5e71fb58ed8fe036e53dda64b958737bc8fdb24c7b4da9f8b91f9be23ea6d",
+      "git_blob": "79e392191a9dc0b1a178fe17b2b6324605ef9574"
+    },
+    {
+      "path": "received/integration_post_commit.json",
+      "bytes": 4218,
+      "sha256": "97f1581a4288a1568e1b83c541cbe548d3e80ce2c30d2305309056920386f71a",
+      "git_blob": "846602e056b59748d7213436ab34ee2429c7e38b"
+    },
+    {
+      "path": "received/integration_post_main.json",
+      "bytes": 397,
+      "sha256": "5378114ba2974883f5f7990f8ee3c3e35bdcb22aaebc2070764b4eb77a2b84d4",
+      "git_blob": "c36d69b127574261d5ed88a5db21c6f98f8a991f"
+    },
+    {
+      "path": "received/integration_post_pr.json",
+      "bytes": 33138,
+      "sha256": "37383318f9ad42d0038fd7ce799bd4f7ea367984391fd0d8351011119dda871d",
+      "git_blob": "5ae5af429633c8dfccd641949917690bc8ff0ec9"
+    },
+    {
+      "path": "received/integration_post_runs.json",
+      "bytes": 852,
+      "sha256": "baed27df5526ede9ff2155b850265541f309be0040a863cf1b5a9be73268149a",
+      "git_blob": "7e0ac97af730af3ec0e028cf24d86c6cc24fa6e1"
+    },
+    {
+      "path": "received/integration_pre_commit.json",
+      "bytes": 1836,
+      "sha256": "89363291e0ede296cabaa1fa0cddba7c599b51444d28f192fa89fff0bd4543a8",
+      "git_blob": "aec666efe7fc4dcaaff8a8bfb2c8f6042ace8b60"
+    },
+    {
+      "path": "received/integration_pre_head.json",
+      "bytes": 500,
+      "sha256": "5b92c73f5cf569efbc044e31a207cf1541551ec0121c0fdd8da00f731bf246db",
+      "git_blob": "b7b8e8fd6e7c47cafa1e9fda2d3ee79baba81fc6"
+    },
+    {
+      "path": "received/integration_pre_main.json",
+      "bytes": 397,
+      "sha256": "392828ae3a68aa66090ffa89bd84cf86265b45c7de3e8f63bee6a91c266224f1",
+      "git_blob": "80329f9d19f843122a3625d6c7cc5bf984f8f52e"
+    },
+    {
+      "path": "received/integration_pre_pr333.json",
+      "bytes": 20250,
+      "sha256": "b5dd2622233d2d802734ee0a504541c87986f11d82568eaf3f0ec72572d61fb2",
+      "git_blob": "2f0911850bffb563a5d01243ae9b3a824615a4c5"
+    },
+    {
+      "path": "received/integration_pre_pr340.json",
+      "bytes": 32010,
+      "sha256": "d9d67e1ffa24f95f1e77007f52733ec252f7462075f0b495763fac72a3643654",
+      "git_blob": "b4e9308e61444ef99e5c765aad2498551fc37601"
+    },
+    {
+      "path": "received/integration_ready_readback.json",
+      "bytes": 12485,
+      "sha256": "161b1213749dfde69b7e016badb2cdc15d91b2e2c3976601b9e1625593b18f6e",
+      "git_blob": "cb5b1b6175f4ea38c983c322d48833e32e4e4551"
+    },
+    {
+      "path": "received/integration_run_47573637067.json",
+      "bytes": 15563,
+      "sha256": "8d84339ad5b092a8977c13c4485dce523ef9002287f63d671e69376472ace462",
+      "git_blob": "5ab06a16ca6f5c83f3686e56bfcf57ab03546f7a"
+    },
+    {
+      "path": "received/integration_run_47573637111.json",
+      "bytes": 15589,
+      "sha256": "c0c106208777e58a2aa06961c6ca9b206384cba391471ca50d85754c0bb82161",
+      "git_blob": "f0769fc9233c853c118a5f6383b77bc7b05468d9"
+    }
+  ]
+}
