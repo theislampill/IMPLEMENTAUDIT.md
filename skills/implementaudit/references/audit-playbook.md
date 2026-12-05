@@ -20,7 +20,8 @@ output, or exact state transitions. Separate confirmed bugs from investigate
 leads, and mark low-confidence leads as `LOW confidence`.
 
 - Async hazards: unawaited work, race-prone shared state, stale closures,
-  missing cancellation, missing cleanup, or retries without idempotency.
+  missing cancellation, missing cleanup, or retries without safety across
+  admitted histories (see [Retry safety](repo-state-comparison.md#retry-safety)).
 - Null/undefined flows: unsafe assertions, unchecked indexing, optional access
   hiding a required value, and missing empty-state handling.
 - Boundary defects: off-by-one, timezone/locale assumptions, overflow-prone
@@ -37,7 +38,8 @@ leads, and mark low-confidence leads as `LOW confidence`.
   fail-closed catch: a catch that converts an
   exception into a declared INVALID/ERROR terminal is the target shape.
 - Concurrency: check-then-act races, missing transactions around multi-write
-  operations, and retry paths that are not idempotent.
+  operations, and retry paths that can violate required state or effects after
+  intervening work.
 - **Type strength:** Type escape hatches matter across languages. Where a
   stronger representation exists, ask whether the weaker one was chosen or
   defaulted into. Escape hatches include

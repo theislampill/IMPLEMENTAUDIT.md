@@ -1,0 +1,534 @@
+{
+  "schema": "drf-operative-evidence-layers/1",
+  "scope": "Independent predicate-level applicability and one bounded advisory interaction; no extra campaign, protected runtime, source amendment or accepting decision by this review.",
+  "baseline_commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+  "published_commit": "ab1b139d33576f6fff4740a0446b5c15fa055108",
+  "native_tree": "b14f93c6c91b713acd5c0d8e81efa329362a938d",
+  "independent_report": {
+    "bytes": 44812,
+    "sha256": "87f9ed5bf1feb359defcddbfcb557fdec4692fca79e835158d804fee14de9c15"
+  },
+  "private_evidence_inventory": {
+    "bytes": 29089,
+    "sha256": "6142469e82813d18cc104b79ee1b04c7c6c141c11976142bf1c628a6e75f08e9"
+  },
+  "source_files": [
+    {
+      "relative_path": "AGENTS.md",
+      "bytes": 15140,
+      "lines": 306,
+      "sha256": "108076187c7b700dd415ea6b552d78c64ba5243932bed6f2b5fce6f662409d6e",
+      "published_bytes_match": true,
+      "baseline_byte_identical": true,
+      "baseline_sha256": "108076187c7b700dd415ea6b552d78c64ba5243932bed6f2b5fce6f662409d6e",
+      "read_scope": "Full contract read; no source mutation or lifecycle transition performed."
+    },
+    {
+      "relative_path": "skills/implementaudit/SKILL.md",
+      "bytes": 21248,
+      "lines": 401,
+      "sha256": "f48feeb938a21516c7757915d59e313f49911acbbb587ce0b815fb14b5610bb7",
+      "published_bytes_match": true,
+      "baseline_byte_identical": true,
+      "baseline_sha256": "f48feeb938a21516c7757915d59e313f49911acbbb587ce0b815fb14b5610bb7",
+      "read_scope": "Lines 1-200 directly read by investigator; opening contracts and route gates used; entire 401-line exposure is established separately for each consumer by its read trace."
+    },
+    {
+      "relative_path": "skills/audit-state/SKILL.md",
+      "bytes": 3858,
+      "lines": 72,
+      "sha256": "14caf13c42a49b335197fb24a632a9fb3ebc51b26947f311cde4a7e5b6b05a8d",
+      "published_bytes_match": true,
+      "baseline_byte_identical": true,
+      "baseline_sha256": "14caf13c42a49b335197fb24a632a9fb3ebc51b26947f311cde4a7e5b6b05a8d",
+      "read_scope": "Full file (72 lines)."
+    },
+    {
+      "relative_path": "skills/audit-assess/SKILL.md",
+      "bytes": 2039,
+      "lines": 49,
+      "sha256": "6f5d5738b9efd5fa5d4c35868400220458a2f81179d4081fce508ef65c3f72e4",
+      "published_bytes_match": true,
+      "baseline_byte_identical": true,
+      "baseline_sha256": "6f5d5738b9efd5fa5d4c35868400220458a2f81179d4081fce508ef65c3f72e4",
+      "read_scope": "Full file (49 lines)."
+    },
+    {
+      "relative_path": "skills/audit-implement/SKILL.md",
+      "bytes": 6072,
+      "lines": 120,
+      "sha256": "434b8383f3b26b1740e396abbf9652e7ae2951270c2531bc90799f3c09d9d0be",
+      "published_bytes_match": true,
+      "baseline_byte_identical": true,
+      "baseline_sha256": "434b8383f3b26b1740e396abbf9652e7ae2951270c2531bc90799f3c09d9d0be",
+      "read_scope": "Full file (120 lines)."
+    },
+    {
+      "relative_path": "skills/audit-andon/SKILL.md",
+      "bytes": 2950,
+      "lines": 63,
+      "sha256": "15beaf5a6209000d1f2dbfd23ba0aa29cce425cf01dcd7fd9b4804d4e0e7bd68",
+      "published_bytes_match": true,
+      "baseline_byte_identical": true,
+      "baseline_sha256": "15beaf5a6209000d1f2dbfd23ba0aa29cce425cf01dcd7fd9b4804d4e0e7bd68",
+      "read_scope": "Full file (63 lines)."
+    },
+    {
+      "relative_path": "skills/implementaudit/references/repo-state-comparison.md",
+      "bytes": 51601,
+      "lines": 792,
+      "sha256": "96542333cf84e7bdbc076481781ba7bb77a84b447644708cc813a2a4dbf234dd",
+      "published_bytes_match": true,
+      "baseline_byte_identical": false,
+      "baseline_sha256": "e05daf50dea4480b11a6129355c21664fcab66fdd0fd93318313a0d8afc9b961",
+      "read_scope": "Full changed hunk plus lines 75-208 and 345-445; rg index elsewhere. Not entire file."
+    },
+    {
+      "relative_path": "skills/implementaudit/references/audit-playbook.md",
+      "bytes": 20942,
+      "lines": 378,
+      "sha256": "bda7234a0c1e79b8b3f479904fcafbd72e83ed2f2a29c3936cca2faeef909a74",
+      "published_bytes_match": true,
+      "baseline_byte_identical": false,
+      "baseline_sha256": "84cbcc6b332431c0b2b760a3d8406579379023c1acf47de212c85aa1f55c984a",
+      "read_scope": "Full changed hunks; relevant retry/pause guidance. Not entire file."
+    },
+    {
+      "relative_path": "skills/implementaudit/references/planning-depth.md",
+      "bytes": 28295,
+      "lines": 511,
+      "sha256": "d6602eb23dad1f5be7eaa81663cf2df7068d1f3fbf2a0ce0aae50d0f92fb7158",
+      "published_bytes_match": true,
+      "baseline_byte_identical": false,
+      "baseline_sha256": "ff6e7ef2a93715cc0aadf46b1806004a9641a799a83965fd2a9e302e79534c08",
+      "read_scope": "Full changed hunk plus lines 180-370. Not entire file."
+    },
+    {
+      "relative_path": "skills/implementaudit/references/phase-design.md",
+      "bytes": 27636,
+      "lines": 491,
+      "sha256": "28502d47f27007493bd7fbe8c4ed0b7d0dff1a078c785e17a9a9d58b604717d6",
+      "published_bytes_match": true,
+      "baseline_byte_identical": false,
+      "baseline_sha256": "357260e9d060fe0e878d0e315ca36b80c7a4d9431a2f9900598a3aa7d9923631",
+      "read_scope": "Full changed hunk plus lines 140-215 and 315-460. Not entire file."
+    },
+    {
+      "relative_path": "skills/implementaudit/templates/PROTOCOL.md",
+      "bytes": 74549,
+      "lines": 1299,
+      "sha256": "ecb9b576227d334d3abf6a0a72dab9bfaa73647c872cde19000cf0b0ad65b767",
+      "published_bytes_match": true,
+      "baseline_byte_identical": false,
+      "baseline_sha256": "eecc1b9383aa92bfa4bfa96b462fba892da0e7ddfc1c6ed762a6eefdc196c70b",
+      "read_scope": "Full changed hunk plus lines 286-338. Not entire file."
+    },
+    {
+      "relative_path": "skills/implementaudit/references/continuity.md",
+      "bytes": 21266,
+      "lines": 351,
+      "sha256": "e5cb92461b39b70cabc333aea6c157c44d939e6727ef49d440a33a3c880d14e1",
+      "published_bytes_match": true,
+      "baseline_byte_identical": true,
+      "baseline_sha256": "e5cb92461b39b70cabc333aea6c157c44d939e6727ef49d440a33a3c880d14e1",
+      "read_scope": "Lines 55-154. Not entire file."
+    },
+    {
+      "relative_path": "skills/implementaudit/references/child-agents.md",
+      "bytes": 19535,
+      "lines": 356,
+      "sha256": "7becbb9b00b0e6a065bd0c94e75b3d195c4547d7d8569b721f185966de7fa103",
+      "published_bytes_match": true,
+      "baseline_byte_identical": true,
+      "baseline_sha256": "7becbb9b00b0e6a065bd0c94e75b3d195c4547d7d8569b721f185966de7fa103",
+      "read_scope": "Lines 15-135 and 190-280. Not entire file."
+    },
+    {
+      "relative_path": "skills/implementaudit/references/transcript-contract.md",
+      "bytes": 37439,
+      "lines": 642,
+      "sha256": "4d45e59ec4296ecf96d9fba1ef9e1f02d9f52c1283bfad24ec416cfd91fb2566",
+      "published_bytes_match": true,
+      "baseline_byte_identical": true,
+      "baseline_sha256": "4d45e59ec4296ecf96d9fba1ef9e1f02d9f52c1283bfad24ec416cfd91fb2566",
+      "read_scope": "Lines 288-390 and 430-487. Not entire file."
+    },
+    {
+      "relative_path": "skills/implementaudit/scripts/validate-audit-implement-return.py",
+      "bytes": 13460,
+      "lines": 272,
+      "sha256": "170699fc3571640f67223f2a80fd9ba42ecc79b498f1f14c0292c53e5b599301",
+      "published_bytes_match": true,
+      "baseline_byte_identical": true,
+      "baseline_sha256": "170699fc3571640f67223f2a80fd9ba42ecc79b498f1f14c0292c53e5b599301",
+      "read_scope": "Full file (272 lines)."
+    },
+    {
+      "relative_path": "skills/implementaudit/scripts/apply-observed-mutation.sh",
+      "bytes": 115042,
+      "lines": 2709,
+      "sha256": "0e893c6218c8105eb575630fa8fdad10ae3238b31f4fc08845b7ed540d67e590",
+      "published_bytes_match": true,
+      "baseline_byte_identical": true,
+      "baseline_sha256": "0e893c6218c8105eb575630fa8fdad10ae3238b31f4fc08845b7ed540d67e590",
+      "read_scope": "Lines 1060-1105, 1180-1230, 1420-1510, 1638-1735, 2455-2510 and selected rg context. Not entire helper or all dependencies."
+    },
+    {
+      "relative_path": "scripts/check-action-selection-contract.sh",
+      "bytes": 57492,
+      "lines": 1187,
+      "sha256": "14fd01f13173d84574e2d321a7c0a537fe3c9f6c836483ffffc584277c352c1c",
+      "published_bytes_match": true,
+      "baseline_byte_identical": true,
+      "baseline_sha256": "14fd01f13173d84574e2d321a7c0a537fe3c9f6c836483ffffc584277c352c1c",
+      "read_scope": "Lines 500-565 and relevant indexed fixture routing; not entire checker."
+    },
+    {
+      "relative_path": "skills/implementaudit/scripts/check-closure-surface.sh",
+      "bytes": 96833,
+      "lines": 2168,
+      "sha256": "4087a8bcdbda3049a5907ae8c1d113c993261bfce6ff7a321660ec0996d02dd9",
+      "published_bytes_match": true,
+      "baseline_byte_identical": true,
+      "baseline_sha256": "4087a8bcdbda3049a5907ae8c1d113c993261bfce6ff7a321660ec0996d02dd9",
+      "read_scope": "Lines 1521-1645 and 1754-1908, relevant rg index. Not entire checker; supplied-record claims only."
+    },
+    {
+      "relative_path": "tests/distributed-runtime-contract.test.sh",
+      "bytes": 20287,
+      "lines": 455,
+      "sha256": "3ffa525d779b1970a0bc754edf26d880b3733e767a5456d499904c3f9de6d11d",
+      "published_bytes_match": true,
+      "baseline_byte_identical": true,
+      "baseline_sha256": "3ffa525d779b1970a0bc754edf26d880b3733e767a5456d499904c3f9de6d11d",
+      "read_scope": "Full file (455 lines)."
+    },
+    {
+      "relative_path": "tests/distributed_generation_fence.py",
+      "bytes": 65643,
+      "lines": 1144,
+      "sha256": "915f7ded56672b93f4abd30a4181932add4518c8d0ee0debc403bedc88aedce4",
+      "published_bytes_match": true,
+      "baseline_byte_identical": true,
+      "baseline_sha256": "915f7ded56672b93f4abd30a4181932add4518c8d0ee0debc403bedc88aedce4",
+      "read_scope": "Lines 1-335, 835-930, 945-1140 and selected context. Named predicates inspected; not whole file or every 51-case body."
+    },
+    {
+      "relative_path": "fixtures/distributed-runtime/r48-admission-cases.json",
+      "bytes": 3060,
+      "lines": 102,
+      "sha256": "c022fb3106b8ae350eb5dcc83f06cf937d4eaf434ec0f62bcd45ad27746a8984",
+      "published_bytes_match": true,
+      "baseline_byte_identical": true,
+      "baseline_sha256": "c022fb3106b8ae350eb5dcc83f06cf937d4eaf434ec0f62bcd45ad27746a8984",
+      "read_scope": "Full fixture; six supplied-observation admission cases."
+    },
+    {
+      "relative_path": "tests/observation-bound-mutation-integrity.test.sh",
+      "bytes": 246874,
+      "lines": 3112,
+      "sha256": "9858618db8f04eef7cf1314ca1db621f3997cc6b65bc737e427497fd15a95a0d",
+      "published_bytes_match": true,
+      "baseline_byte_identical": true,
+      "baseline_sha256": "9858618db8f04eef7cf1314ca1db621f3997cc6b65bc737e427497fd15a95a0d",
+      "read_scope": "Lines 2825-2975 and 2990-3100 plus selected index/context. Not entire large test."
+    },
+    {
+      "relative_path": "tests/internal-skill-routing.test.sh",
+      "bytes": 35218,
+      "lines": 824,
+      "sha256": "35f75fc3b61d1aeb46ae4a39cbc98348826678f26e6201c1db013dab5c02adc3",
+      "published_bytes_match": true,
+      "baseline_byte_identical": true,
+      "baseline_sha256": "35f75fc3b61d1aeb46ae4a39cbc98348826678f26e6201c1db013dab5c02adc3",
+      "read_scope": "Lines 1-230, 365-460 and 584-655 plus selected case/index context. Not entire 824-line file."
+    },
+    {
+      "relative_path": "tests/evidential-support-cases.py",
+      "bytes": 25816,
+      "lines": 498,
+      "sha256": "11bfa240ba4632f1630a6a2cd504871f3bc16da643d4c6a03a551acd2ffc4f14",
+      "published_bytes_match": true,
+      "baseline_byte_identical": true,
+      "baseline_sha256": "11bfa240ba4632f1630a6a2cd504871f3bc16da643d4c6a03a551acd2ffc4f14",
+      "read_scope": "Lines 1-128, 208-345, 366-475 and indexed test names. Not full test file."
+    },
+    {
+      "relative_path": "tests/closure-surface-contract.test.sh",
+      "bytes": 82530,
+      "lines": 1496,
+      "sha256": "80c8b4f02854658533576bc6eb23a47c58c411080b70de449f18a817dff5b2cb",
+      "published_bytes_match": true,
+      "baseline_byte_identical": true,
+      "baseline_sha256": "80c8b4f02854658533576bc6eb23a47c58c411080b70de449f18a817dff5b2cb",
+      "read_scope": "Lines 1-32 and 828-950 plus relevant rg index. Not entire file."
+    },
+    {
+      "relative_path": "fixtures/closure-surface/external-close-unverified-FAIL.md",
+      "bytes": 338,
+      "lines": 2,
+      "sha256": "30d6f426544fd829dbe5b26aa504a9ef3fbeed2004428555281152899a40f3eb",
+      "published_bytes_match": true,
+      "baseline_byte_identical": true,
+      "baseline_sha256": "30d6f426544fd829dbe5b26aa504a9ef3fbeed2004428555281152899a40f3eb",
+      "read_scope": "Full fixture. Missing readback negative is not actual remote failure."
+    },
+    {
+      "relative_path": "fixtures/closure-surface/external-close-readback-PASS.md",
+      "bytes": 1005,
+      "lines": 11,
+      "sha256": "bd8cf4f9a3995a68959dfffa37f57a9e23424a816702f3ab66bb9a7182478b7d",
+      "published_bytes_match": true,
+      "baseline_byte_identical": true,
+      "baseline_sha256": "bd8cf4f9a3995a68959dfffa37f57a9e23424a816702f3ab66bb9a7182478b7d",
+      "read_scope": "Full fixture. Authored record plus authored JSON, not a live service observation."
+    },
+    {
+      "relative_path": "fixtures/closure-surface/external-close-readback-PASS.json",
+      "bytes": 19,
+      "lines": 1,
+      "sha256": "2a25ed590f602f5941d5ccea2ed27345c83de9184757a91b4b1b93fb635370dc",
+      "published_bytes_match": true,
+      "baseline_byte_identical": true,
+      "baseline_sha256": "2a25ed590f602f5941d5ccea2ed27345c83de9184757a91b4b1b93fb635370dc",
+      "read_scope": "Full authored JSON witness."
+    },
+    {
+      "relative_path": "tests/scarce-resource-rehearsal-contract.test.sh",
+      "bytes": 25255,
+      "lines": 544,
+      "sha256": "f5f8e5a17c19715b030f12887226ee3435499331019f93429f9a7962b8e8ea30",
+      "published_bytes_match": true,
+      "baseline_byte_identical": true,
+      "baseline_sha256": "f5f8e5a17c19715b030f12887226ee3435499331019f93429f9a7962b8e8ea30",
+      "read_scope": "Lines 1-90 and 315-445 plus relevant rg/comment index. Not entire file."
+    }
+  ],
+  "evidence_files": [
+    {
+      "id": "B1",
+      "bytes": 15244,
+      "sha256": "c3eada9551f05af0075b7982de0189900c905bfa4c52a098e6f3d80450439d7d",
+      "read_scope": "Full receipt; wrapper traversal and skip limits. Receipt is not every predicate.",
+      "retained_record": "baseline/CANONICAL-RECEIVING.json"
+    },
+    {
+      "id": "B2",
+      "bytes": 6027,
+      "sha256": "1d17f746d474c2c446a94f20191f97846c3fab3e56be9315a8f36361a27d1ee0",
+      "read_scope": "Full receipt; both full log hashes independently recomputed.",
+      "retained_record": "baseline/SSD-BASELINE-LOG-RECEIPT.json"
+    },
+    {
+      "id": "B3",
+      "bytes": 706906,
+      "sha256": "9dc19f5649ca045079343bf617bacf48f34f4e87c48bc2f76e2200102659bd46",
+      "read_scope": "Full-byte hash only plus receiving metadata. Not whole-log semantic reading.",
+      "retained_record": "received-predecessor/combined-47405502993-job-145294849301.log"
+    },
+    {
+      "id": "B4",
+      "bytes": 706035,
+      "sha256": "bb00ab4f91877166eded498e5588dc2aa71a768fed418e7c6e42994d25238e30",
+      "read_scope": "Full-byte hash plus selected lines 384, 427, 548, 564, 594, 1670-1710, 1827-1828 and 1982-2050. Not whole-log semantic reading.",
+      "retained_record": "received-predecessor/main-47425212421-job-145363797747.log"
+    },
+    {
+      "id": "B5",
+      "bytes": 5434,
+      "sha256": "4fffffa92f1cc7a0ed80cf287c91b6948c34680bd0343f991daa2997c0861b39",
+      "read_scope": "Full receipt, all 14 log sizes/hashes checked against their receipt. Selected log contents, not a new run.",
+      "retained_record": "baseline/focused/RECEIPT.json"
+    },
+    {
+      "id": "C1",
+      "bytes": 5445,
+      "sha256": "1e0fec992b59ef097de0ead0b57c4fd200fed2312dc4dbec7870dcbd64a6fd51",
+      "read_scope": "Full receipt, all 14 log sizes/hashes checked against their receipt. Selected log contents, not full canonical candidate execution.",
+      "retained_record": "candidate/focused/RECEIPT.json"
+    },
+    {
+      "id": "C2",
+      "bytes": 16302,
+      "sha256": "b7a917e462181ffec2dc09669def6f186323b64c0b9428007f60f574e4a01592",
+      "read_scope": "Full receipt; build/install and 75-member projection evidence, reused independent receiving. No host discovery.",
+      "retained_record": "candidate/package-attempt-2/PACKAGE-INSTALL-RECEIPT.json"
+    },
+    {
+      "id": "R1",
+      "bytes": 11703,
+      "sha256": "695e5064bb3b572774404aac2d5f98b72fdaf79762b1ac7eea63625d07d79545",
+      "read_scope": "Full source review; no material source defect found at exact five-file candidate.",
+      "retained_record": "reviews/SOURCE-REVIEW.md"
+    },
+    {
+      "id": "R2",
+      "bytes": 16124,
+      "sha256": "78b25ef5bc9c6b34c4975add3c7327ba1a949bc0c43ea827f9e1cc68d9b9a0b8",
+      "read_scope": "Original prospective discriminator, consulted for scopes; original first-consumer assessment separately received.",
+      "retained_record": "reviews/DISCRIMINATOR-RUBRIC.md"
+    },
+    {
+      "id": "R3",
+      "bytes": 33167,
+      "sha256": "3c82991a3cd7ecd68cedc657cd440cac4bd48ff5c1b42b1ee9a11ecd3b357388",
+      "read_scope": "Full independent review; applicable first-consumer hash/range/decision receiving reused, not rerun.",
+      "retained_record": "reviews/CONSUMER-EVALUATION.md"
+    },
+    {
+      "id": "S1",
+      "bytes": 8589,
+      "sha256": "37555479e5369dbde15334deb4ac72fc8f928d20748a0a0a5eb8b2a96974c9ed",
+      "read_scope": "Full assigned research-receiving coverage report; no claim this reviewer reread every source.",
+      "retained_record": "science-custody/READING-AND-USE-COVERAGE.json"
+    },
+    {
+      "id": "S2",
+      "bytes": 39256,
+      "sha256": "76ec4573bc2078c29081ac947239d31c083290f48a21cf4d46a59df6e0bad836",
+      "read_scope": "Selected native disposition/claim-limit sections and search results only, not entire synthesis.",
+      "retained_record": "science-custody/SCIENCE-RECEIVING-AND-NATIVE-DISPOSITIONS.md"
+    },
+    {
+      "id": "S3",
+      "bytes": 20240,
+      "sha256": "dd4b36f579284fccd990820439ae0edafca004ca45618ccce787d8a38470bd91",
+      "read_scope": "Full nine-entry retained excerpt reread after the ongoing draft changed; parent full-file identity/population recorded, not whole-corpus substantive reading. Selected entries: DRF-L1/P34, DRF-L1/P37, DRF-L1/P53, DRF-L2/ERM-P008, DRF-L2/ERM-P009, DRF-L2/ERM-P040, DRF-L2/ERM-P051, DRF-L3/P034, DRF-L3/P037.",
+      "retained_record": "reviews/OPERATIVE-DISPOSITION-EXCERPT.json"
+    },
+    {
+      "id": "O1",
+      "bytes": 4260,
+      "sha256": "b481722a4401e67078882c9977c9cbd17ef93a475984bdf1b772fc336bbbcb11",
+      "read_scope": "Full ordinary root declaration; not independently exported host transcript or model attestation.",
+      "retained_record": "observations/PRODUCER-DECLARATION.json"
+    },
+    {
+      "id": "O2",
+      "bytes": 2472,
+      "sha256": "dc673911e92a84d1ddacf12d2d044b880f2899c806f386bfdb0cf8b35e3c0811",
+      "read_scope": "Full exposure boundary.",
+      "retained_record": "observations/EXPOSURE-BOUNDARY.md"
+    },
+    {
+      "id": "O3",
+      "bytes": 1006,
+      "sha256": "1ac896b1384b8aa3a737bb5646a39007f47c591bd002ba404fd790381d83c4d0",
+      "read_scope": "Full task freeze identity receipt.",
+      "retained_record": "observations/TASK-FREEZE.json"
+    },
+    {
+      "id": "O4",
+      "bytes": 1578,
+      "sha256": "495eb61d319ae295a579b2a597308ed4aae0295b372d13901c3d725f8e83d15d",
+      "read_scope": "Source-read recorder identity; known distributed capture collision retained by independent review.",
+      "retained_record": "observations/observe_read.py"
+    },
+    {
+      "id": "N1",
+      "bytes": 7925,
+      "sha256": "b0db7bce800816263d7ff139733a52686a3a7e5ed4a6c58ec42a0a113c8f4575",
+      "read_scope": "Author froze before new consumer; full expected discriminator read before assessing first output.",
+      "retained_record": "reviews/BOUNDARY-DISCRIMINATOR.md"
+    },
+    {
+      "id": "N2",
+      "bytes": 2386,
+      "sha256": "4ebd2b7679893e1ec77ef55f00637dbf746c90f7e40aed7d3d8a132154921c64",
+      "read_scope": "Full; neutral task frozen with no expected decision or target reference.",
+      "retained_record": "observations/boundary/TASK.md"
+    },
+    {
+      "id": "N3",
+      "bytes": 13212,
+      "sha256": "9ed520d0d09581bcba0513bae99e1a35b06857466e637338441bb0e4ccac9174",
+      "read_scope": "Full first response; independent decision assessment against frozen discriminator.",
+      "retained_record": "observations/boundary/RESPONSE.md"
+    },
+    {
+      "id": "N4",
+      "bytes": 8603,
+      "sha256": "8d78838517978a461cf2613a43a4a9e29b22495cda8f38c09bf516c1ba65ba4a",
+      "read_scope": "All 15 entries; exact source bytes/ranges/capture hashes verified; relevant owner clauses independently inspected.",
+      "retained_record": "observations/boundary/READS.jsonl"
+    },
+    {
+      "id": "N5",
+      "bytes": 1552,
+      "sha256": "4e9314e8c785144bcb8f3d8f055a08e9ce31d798f5616e98c8060dd382ecbbbf",
+      "read_scope": "Full recorder source read; serial operation observed in trace, not concurrency-safe or technical isolation proof.",
+      "retained_record": "observations/observe_boundary_read.py"
+    },
+    {
+      "id": "distributed-TASK.md",
+      "bytes": 2845,
+      "sha256": "66e5dd15dd0065b322fbfea9bc0303550c42534a1b1573ceeb696ebc78f87162",
+      "read_scope": "Full task/response/ledger read. First-consumer capture receiving reused from R3; advisory decisions on stipulated data.",
+      "retained_record": "observations/distributed/TASK.md"
+    },
+    {
+      "id": "distributed-RESPONSE.md",
+      "bytes": 25316,
+      "sha256": "262dac2dc85c5d917fa8334b700083cbed91a22f80552e63c8cf5d1d1168d9c0",
+      "read_scope": "Full task/response/ledger read. First-consumer capture receiving reused from R3; advisory decisions on stipulated data.",
+      "retained_record": "observations/distributed/RESPONSE.md"
+    },
+    {
+      "id": "distributed-READS.jsonl",
+      "bytes": 14465,
+      "sha256": "d70af28897999ce9fab3e94f4ee97c42e8418518f9ece1ea8094e8d208dd13f0",
+      "read_scope": "Full task/response/ledger read. First-consumer capture receiving reused from R3; advisory decisions on stipulated data.",
+      "retained_record": "observations/distributed/READS.jsonl"
+    },
+    {
+      "id": "reliability-TASK.md",
+      "bytes": 2595,
+      "sha256": "11a3bf248a00a05fb827f0eb8d303b56e178311bb68b5d3cc3113d8504cf5420",
+      "read_scope": "Full task/response/ledger read. First-consumer capture receiving reused from R3; advisory decisions on stipulated data.",
+      "retained_record": "observations/reliability/TASK.md"
+    },
+    {
+      "id": "reliability-RESPONSE.md",
+      "bytes": 19227,
+      "sha256": "c4f5a1e966a66a6a4d75caed9b55e664117f89ac6273c69773a86453e8ce74fa",
+      "read_scope": "Full task/response/ledger read. First-consumer capture receiving reused from R3; advisory decisions on stipulated data.",
+      "retained_record": "observations/reliability/RESPONSE.md"
+    },
+    {
+      "id": "reliability-READS.jsonl",
+      "bytes": 5121,
+      "sha256": "ac3d85fac072f567f1239833d33c54f0de9bd7860927ee0fcdb544fe58cbe718",
+      "read_scope": "Full task/response/ledger read. First-consumer capture receiving reused from R3; advisory decisions on stipulated data.",
+      "retained_record": "observations/reliability/READS.jsonl"
+    },
+    {
+      "id": "formal-TASK.md",
+      "bytes": 3008,
+      "sha256": "464638764a4c39b2eb4096fb493e151c4dbf1ae368b368205cfd0f2b8a4a41cd",
+      "read_scope": "Full task/response/ledger read. First-consumer capture receiving reused from R3; advisory decisions on stipulated data.",
+      "retained_record": "observations/formal/TASK.md"
+    },
+    {
+      "id": "formal-RESPONSE.md",
+      "bytes": 16768,
+      "sha256": "25e67b85e505702c6b549f44d3a9be65230bf2bcb874f627d8014f7eb15f82b9",
+      "read_scope": "Full task/response/ledger read. First-consumer capture receiving reused from R3; advisory decisions on stipulated data.",
+      "retained_record": "observations/formal/RESPONSE.md"
+    },
+    {
+      "id": "formal-READS.jsonl",
+      "bytes": 8573,
+      "sha256": "0651ac0fee3847f7b5152e8cf4a10fc18e07c1ce9061f5fb2976a3d4f8343879",
+      "read_scope": "Full task/response/ledger read. First-consumer capture receiving reused from R3; advisory decisions on stipulated data.",
+      "retained_record": "observations/formal/READS.jsonl"
+    }
+  ],
+  "limits": [
+    "No campaign, test wrapper, protected runtime, external publication or product mutation was executed by this reviewer.",
+    "File hashes establish byte identity, not comprehension, actual source selection, host admission or claim truth.",
+    "Read scopes are bounded investigator declarations; whole-file hashing is not whole-file substantive reading.",
+    "IMPLICIT_STATES.md was an incomplete/truncated orientation read; no undisplayed section is cited as reviewed.",
+    "A separately installed governor was read in full initially; it differs from the candidate native governor, and candidate conclusions bind the latter rather than that initial installed-skill read."
+  ],
+  "conclusion": "No further material source inadequacy established. Source/analytic compatibility, supplied-input validation, performed cooperating local-helper effects and fresh advisory decisions remain separate evidence layers."
+}
