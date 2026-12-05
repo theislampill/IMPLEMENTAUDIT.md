@@ -18,7 +18,132 @@ claim_posix_python_reference() {
   return 1
 }
 
+# Proposed, unapplied R0034 private-view host profile. This is part of claim-run's
+# existing executable selection owner, not a launcher service or native grant.
+claim_readonly_usr_profile() {
+  [ "${IMPLEMENTAUDIT_PYTHON_PROFILE:-}" = chatgpt-pro-private-root-v1 ] || return 1
+  case "${OSTYPE:-}" in linux*) ;; *) return 1 ;; esac
+  [ "$1" = /usr/bin/python3.13 ] || return 1
+  local key value extra id parent device root target options tail usr_device='' root_device=''
+  local -a values=() lines=()
+  local seen_root=0 seen_usr=0 seen_etc=0 seen_uid=0 seen_gid=0 caps=0 nnp=0 seccomp=0
+  local path owner mode links
+  for path in /proc/self/uid_map /proc/self/gid_map; do
+    mapfile -t lines < "$path" || return 1
+    [ "${#lines[@]}" = 1 ] || return 1
+    read -r -a values <<< "${lines[0]}"
+    [ "${values[*]}" = '1000 0 1' ] || return 1
+  done
+  while IFS=: read -r key value; do
+    case "$key" in
+      Uid|Gid)
+        read -r -a values <<< "$value"
+        [ "${values[*]}" = '1000 1000 1000 1000' ] || return 1
+        if [ "$key" = Uid ]; then seen_uid=1; else seen_gid=1; fi ;;
+      CapInh|CapPrm|CapEff|CapBnd|CapAmb)
+        read -r value extra <<< "$value"
+        [[ "$value" =~ ^0+$ ]] && [ -z "${extra:-}" ] || return 1
+        caps=$((caps+1)) ;;
+      NoNewPrivs) read -r value extra <<< "$value"; [ "$value" = 1 ] || return 1; nnp=1 ;;
+      Seccomp) read -r value extra <<< "$value"; [ "$value" = 2 ] || return 1; seccomp=1 ;;
+    esac
+  done < /proc/self/status
+  [ "$seen_uid:$seen_gid:$caps:$nnp:$seccomp" = 1:1:5:1:1 ] || return 1
+  while read -r id parent device root target options tail; do
+    case "$target" in
+      /)
+        [ "$root" = / ] || return 1
+        case ",$options," in *,ro,*) ;; *) return 1 ;; esac
+        case "$tail" in '- tmpfs '* ) ;; *) return 1 ;; esac
+        seen_root=$((seen_root+1)); root_device="$device" ;;
+      /usr)
+        [ "$root" = /usr ] || return 1
+        case ",$options," in *,ro,*) ;; *) return 1 ;; esac
+        case ",$options," in *,nosuid,*) ;; *) return 1 ;; esac
+        case ",$options," in *,nodev,*) ;; *) return 1 ;; esac
+        case ",$options," in *,noexec,*) return 1 ;; esac
+        case "$tail" in '- overlay overlay '*) ;; *) return 1 ;; esac
+        seen_usr=$((seen_usr+1)); usr_device="$device" ;;
+      /usr/*|/etc/ld.so.cache|/etc/ld.so.preload)
+        case ",$options," in *,ro,*) ;; *) return 1 ;; esac ;;
+      /etc)
+        case ",$options," in *,ro,*) ;; *) return 1 ;; esac
+        seen_etc=$((seen_etc+1)) ;;
+    esac
+  done < /proc/self/mountinfo
+  [ "$seen_root:$seen_usr:$seen_etc" = 1:1:1 ] || return 1
+  while read -r id parent device root target options tail; do
+    if [ "$device" = "$usr_device" ] || [ "$device" = "$root_device" ]; then
+      case ",$options," in *,ro,*) ;; *) return 1 ;; esac
+    fi
+  done < /proc/self/mountinfo
+  [ ! -L / ] && [ -d / ] || return 1
+  read -r owner mode < <(claim_profile_tool /usr/bin/stat -c '%u %a' /) || return 1
+  [ "$owner" = 1000 ] && [[ "$mode" =~ ^[0-7]+$ ]] && (( (8#$mode & 0022) == 0 )) || return 1
+  for path in /usr /usr/bin /usr/lib /usr/lib/python3.13 /usr/lib/x86_64-linux-gnu /etc; do
+    [ -d "$path" ] && [ ! -L "$path" ] || return 1
+    read -r owner mode < <(claim_profile_tool /usr/bin/stat -c '%u %a' "$path") || return 1
+    [ "$owner" = 65534 ] && [[ "$mode" =~ ^[0-7]+$ ]] && (( (8#$mode & 0022) == 0 )) || return 1
+  done
+  for path in /usr/bin/python3.13 /usr/bin/bash /usr/bin/git /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2; do
+    [ -f "$path" ] && [ ! -L "$path" ] && [ -x "$path" ] || return 1
+    read -r owner mode links < <(claim_profile_tool /usr/bin/stat -c '%u %a %h' "$path") || return 1
+    [ "$owner:$links" = 65534:1 ] && [[ "$mode" =~ ^[0-7]+$ ]] && (( (8#$mode & 0022) == 0 )) || return 1
+  done
+  [ /usr/bin/python3.13 -ef /usr/bin/python3 ] || return 1
+  for path in /bin /sbin /lib /lib64; do
+    [ -L "$path" ] || return 1
+    [ "$(claim_profile_tool /usr/bin/readlink "$path")" = "usr/${path#/}" ] || return 1
+    [ "$(claim_profile_tool /usr/bin/stat -c '%d' "$path")" = "$(claim_profile_tool /usr/bin/stat -c '%d' /)" ] || return 1
+  done
+  claim_readonly_usr_python -c '
+import os,sys
+assert sys.executable == "/usr/bin/python3.13" and sys.implementation.name == "cpython"
+assert sys.flags.isolated and sys.flags.ignore_environment and sys.flags.no_site and sys.flags.safe_path
+assert sys.path == ["/usr/lib/python313.zip","/usr/lib/python3.13","/usr/lib/python3.13/lib-dynload"]
+assert all(os.statvfs(p).f_flag & os.ST_RDONLY for p in ("/","/usr","/etc"))
+' >/dev/null 2>&1 || return 1
+}
+
+claim_profile_tool() (
+  # Probes before alias validation use the immutable direct loader and an empty
+  # environment; no LD/GLIBC/locale/shell startup input reaches that process.
+  exec -c /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2 --inhibit-cache \
+    --library-path /usr/lib/x86_64-linux-gnu "$@"
+)
+
+claim_readonly_usr_python() (
+  # The selected binary/stdlib and immutable direct loader are one admitted
+  # profile. Never traverse the writable root's /lib64 alias for this launch.
+  exec -c /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2 --inhibit-cache \
+    --library-path /usr/lib/x86_64-linux-gnu /usr/bin/env -i PATH=/usr/bin:/bin LC_ALL=C LANG=C \
+    PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 PYTHONSAFEPATH=1 \
+    IMPLEMENTAUDIT_PYTHON=/usr/bin/python3.13 IMPLEMENTAUDIT_PYTHON_PROFILE=chatgpt-pro-private-root-v1 \
+    /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2 --inhibit-cache \
+    --library-path /usr/lib/x86_64-linux-gnu /usr/bin/python3.13 -I -S -B "$@"
+)
+
+run_claim_python() {
+  local selected="$1"; shift
+  if [ "${IMPLEMENTAUDIT_PYTHON_PROFILE+x}" = x ]; then
+    claim_readonly_usr_profile "$selected" || return 1
+    claim_readonly_usr_python "$@"
+  else
+    "$selected" "$@"
+  fi
+}
+
 select_claim_python() {
+  if [ "${IMPLEMENTAUDIT_PYTHON_PROFILE+x}" = x ]; then
+    [ "$IMPLEMENTAUDIT_PYTHON_PROFILE" = chatgpt-pro-private-root-v1 ] || return 1
+    if [ "${IMPLEMENTAUDIT_PYTHON+x}" = x ] && [ -z "$IMPLEMENTAUDIT_PYTHON" ]; then return 1; fi
+    case "${IMPLEMENTAUDIT_PYTHON:-/usr/bin/python3.13}" in
+      /usr/bin/python3|/usr/bin/python3.13) ;; *) return 1 ;;
+    esac
+    claim_readonly_usr_profile /usr/bin/python3.13 || return 1
+    printf '%s\n' /usr/bin/python3.13
+    return 0
+  fi
   # Inspect executable identity before invocation: launcher/version probes can
   # themselves install a runtime. This is selection, not native authority.
   local candidates=() name candidate resolved lower magic native system_root powershell host bash_image cursor owner mode
@@ -162,7 +287,7 @@ update_controller_ref() {
   local py update_result
   py="$(select_claim_python)" || return 1
   controller_ref_readback_uncertain=1
-  update_result="$("$py" -I -B - "$gate" "$1" "$2" "$3" <<'PY'
+  update_result="$(run_claim_python "$py" -I -B - "$gate" "$1" "$2" "$3" <<'PY'
 import errno,os,stat,subprocess,sys,time
 if os.name=='nt': import msvcrt
 else: import fcntl
@@ -346,7 +471,7 @@ rotation_io() {
   }
   # Select the companion before any of its code can run. These literals belong
   # to this shell source; a new companion requires a reviewed paired binding.
-  "$rotation_py" -B -c '
+  run_claim_python "$rotation_py" -B -c '
 import sys
 script_import_path = bool(sys.path and sys.path[0] == "")
 if script_import_path:
@@ -360,8 +485,8 @@ import types
 
 argument_path = sys.argv[1]
 path = Path(os.path.abspath(argument_path))
-expected_bytes = 292218
-expected_sha256 = "d7595f6f6c8f8fdad76c202b188c68ed8ccba60d49fb3ab8085650de629150f7"
+expected_bytes = 292923
+expected_sha256 = "65d904bf1f9c41c5e8dd480cf165ebe5ba845f03c8ae865415b422c642007323"
 nodes = []
 descriptor = None
 def identity(info):
@@ -454,6 +579,13 @@ sys.modules["__main__"] = module
 exec(compile(raw, str(path), "exec", dont_inherit=True, optimize=sys.flags.optimize), module.__dict__)
 ' "$(dirname "$0")/claim-run-rotation.py" "$@"
 }
+
+if [ "${1:-}" = --inspect-runtime-profile ]; then
+  [ "$#" = 1 ] && [ "${IMPLEMENTAUDIT_PYTHON_PROFILE:-}" = chatgpt-pro-private-root-v1 ] || exit 1
+  select_claim_python >/dev/null || exit 1
+  printf 'implementaudit.host-runtime-inspection.v1\tchatgpt-pro-private-root-v1\t/usr/bin/python3.13\n'
+  exit 0
+fi
 
 controller='' supersede='' deferred='' boundary='' event='' controller_allocation=0
 case "${1:-}" in

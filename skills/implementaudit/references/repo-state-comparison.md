@@ -790,3 +790,7 @@ The checks use the shell host's `readlink`, `od`, `tr`, `cmp`, Linux `stat` and 
 utilities. They install nothing and do not authenticate native host effects or
 defend against arbitrary same-principal replacement of trusted host executables
 or their installation registrations.
+
+helper-route: scripts/route-ordinary.py|R|ordinary-route|references/routing.md#captured-ordinary-procedures|-|<command> <binding-arguments>|current-source
+helper-route: scripts/route_request_policy.py|I|route-request|references/routing.md#inputs-and-command-discipline|scripts/route-ordinary.py|none|no-authority
+helper-route: scripts/host-runtime-view.py|R|granted-pro-profile|references/routing.md#captured-ordinary-procedures|-|<command> <source-roots> <data-roots> <repo>|no-runtime-grant

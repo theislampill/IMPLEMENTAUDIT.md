@@ -29,6 +29,10 @@ def make(name):
         shutil.copytree(repo/directory,root/directory)
     for name in ('scripts/package-contract.py','scripts/check-helper-reachability.sh','tests/scarce-resource-rehearsal-contract.test.sh','fixtures/scarce-resource-rehearsal/cases.json','fixtures/run-root-example/phases/phase-1.md'):
         path=root/name; path.parent.mkdir(parents=True,exist_ok=True); shutil.copyfile(repo/name,path)
+    for name in ('SOURCE_MANIFEST.json','skills/implementaudit/scripts/route-transaction.py',
+                 'skills/implementaudit/scripts/route_request_policy.py'):
+        relative='source-peers/route-graph/'+name
+        path=root/relative;path.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(repo/relative,path)
     subprocess.run(['git','init','--quiet',str(root)],check=True,capture_output=True)
     return root
 
@@ -41,7 +45,7 @@ def replace(path,old,new):
 
 def append(root,text): write(owner(root),owner(root).read_text(encoding='utf-8')+'\n'+text+'\n')
 
-def run(name,root,success,pattern='',full=False,program=None):
+def run(name,root,success,pattern='',full=False,program=None,resolver_source=None):
     stage(root)
     if full:
         # The full probe now builds a source-bound inventory. Commit only this
@@ -51,10 +55,17 @@ def run(name,root,success,pattern='',full=False,program=None):
                         '-c','user.email=route-fixture@example.invalid','commit',
                         '--quiet','--allow-empty','-m','Constructed helper route fixture'],
                        check=True,capture_output=True)
-    args=[bash,str(program or checker)]+([] if full else ['--census-only'])+['--repo-root',str(root)]
-    result=subprocess.run(args,cwd=repo,env=env,capture_output=True,text=True,timeout=60)
+    if resolver_source is None:
+        args=[bash,str(program or checker)]+([] if full else ['--census-only'])+['--repo-root',str(root)]
+    else:
+        assert full and program is None
+        args=[sys.executable,'-I','-B',str(Path(__file__).resolve()),str(repo),bash,
+              '--projected-resolver',str(root)]
+    result=subprocess.run(args,cwd=repo,env=env,input=resolver_source,capture_output=True,text=True,timeout=60)
     output=result.stdout+result.stderr
     record={'case':name,'expected_success':success,'exit':result.returncode,'output':output}
+    if resolver_source is not None:
+        record['projected_resolver_sha256']=hashlib.sha256(resolver_source.encode()).hexdigest()
     results.append(record)
     if (result.returncode==0)!=success or pattern not in output:
         print(json.dumps(record),flush=True)
@@ -67,6 +78,49 @@ def diagnostic(root,name='fixture-diagnostic.py'):
     append(root,'## Fixture diagnostic\n\nFor fixture-diagnosis, the standalone-diagnostic command is '
         '`python -B <skill-dir>/scripts/'+name+'`. It is not automatic.\n'
         'helper-route: scripts/'+name+'|S|fixture-diagnosis|R|-|none|not-auto')
+
+
+def projected_resolver_probe(root,source):
+    """Retain actual bounded resolver probes after the full-source pin join.
+
+    The checker and its authenticated owner run unchanged. Only each real
+    collector result's resolver bytes are replaced; full source inputs and
+    their pins stay intact. The checker then executes that finite resolver
+    fixture through its normal output/time/process-tree bounds.
+    """
+    import builtins
+    from unittest.mock import patch
+    real_exec=builtins.exec
+    builder=repo/'scripts/package-contract.py'
+    code=checker.read_text(encoding='utf-8').split("<<'PY'\n",1)[1].rsplit('\nPY',1)[0]
+    program=compile(code,str(checker),'exec')
+    changed=[]
+    def execute(code,scope=None,locals_scope=None,**kwargs):
+        if getattr(code,'co_filename',None)==str(builder):
+            real_exec(code,scope,locals_scope,**kwargs)
+            original=scope['artifact_payload_entries']
+            def entries(candidate,role,contract):
+                value=original(candidate,role,contract)
+                member=('skills/implementaudit/' if role=='canonical_plugin' else '')+'scripts/resolve-internal-skill.py'
+                assert sum(path==member for path,_data,_mode in value)==1,member
+                assert next(data for path,data,_mode in value if path==member)!=source
+                changed.append(role)
+                return [(path,source if path==member else data,mode) for path,data,mode in value]
+            scope['artifact_payload_entries']=entries
+            return
+        return real_exec(code,scope,locals_scope,**kwargs)
+    argv=['checker-python',str(root),str(repo),bash,'0']
+    with patch.object(sys,'argv',argv),patch.object(builtins,'exec',execute):
+        try:
+            real_exec(program,{'__name__':'__main__'})
+        finally:
+            if changed:
+                assert changed==['canonical_plugin','standalone_compatibility'],changed
+
+
+if len(sys.argv)==5 and sys.argv[3]=='--projected-resolver':
+    projected_resolver_probe(Path(sys.argv[4]).resolve(),sys.stdin.buffer.read())
+    raise SystemExit(0)
 
 with tempfile.TemporaryDirectory(prefix='r001e-successor-') as raw:
     temporary=Path(raw).resolve()
@@ -166,21 +220,20 @@ with tempfile.TemporaryDirectory(prefix='r001e-successor-') as raw:
         replace(path,command,command.replace(old,new))
         run('governor-resolver-'+case,p,False,'governor resolver')
     p=make('resolver-false-positive')
-    write(p/'skills/implementaudit/scripts/resolve-internal-skill.py','#!/usr/bin/env python3\nprint("unowned-child.md")\n')
-    run('resolver-executed-result',p,False,'Python route probe',full=True)
+    run('resolver-executed-result',p,False,'Python route probe',full=True,
+        resolver_source='#!/usr/bin/env python3\nprint("unowned-child.md")\n')
     p=make('diagnostic-allocates')
     write(p/'skills/implementaudit/scripts/resolve-durable-identity.py','#!/usr/bin/env python3\nprint("R001E")\n')
     run('diagnostic-allocation-refusal',p,False,'Python route probe',full=True)
     p=make('python-output-bound')
-    write(p/'skills/implementaudit/scripts/resolve-internal-skill.py','import sys\nsys.stdout.write("x"*131072)\nsys.stdout.flush()\n')
-    run('python-output-bound',p,False,'output limit exceeded',full=True)
+    run('python-output-bound',p,False,'output limit exceeded',full=True,
+        resolver_source='import sys\nsys.stdout.write("x"*131072)\nsys.stdout.flush()\n')
     p=make('python-timeout-child');pidfile=p/'owned-child.pid'
     body=('import subprocess,sys,time\nfrom pathlib import Path\n'
           'child=subprocess.Popen([sys.executable,"-c","import time; time.sleep(45)"],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)\n'
           'Path('+repr(str(pidfile))+').write_text(str(child.pid))\n'
           'print("python-route-timeout-control",file=sys.stderr,flush=True)\ntime.sleep(45)\n')
-    write(p/'skills/implementaudit/scripts/resolve-internal-skill.py',body)
-    run('python-timeout-child',p,False,'python-route-timeout-control',full=True)
+    run('python-timeout-child',p,False,'python-route-timeout-control',full=True,resolver_source=body)
     pid=int(pidfile.read_text(encoding='utf-8'))
     if os.name=='nt':
         listed=subprocess.run(['tasklist','/FI','PID eq '+str(pid),'/FO','CSV','/NH'],capture_output=True,text=True,check=True)

@@ -406,3 +406,191 @@ IMPLEMENTAUDIT also accepts natural-language repo-build intent through governed
 casual-build intake, which synthesizes a `tdqyq-audit-object` before routing to
 the appropriate work mode. Casual-build intake does not bypass owner/source
 discovery, evidence planning, Smoke A/B, or the final audit.
+
+## Ordinary R0033 decision and transaction carrier
+
+The selected normal package's `scripts/route-ordinary.py` is the readable
+ordinary projection of the existing R0033 owner. It uses the selected resolver,
+continuity and H0 owners; it introduces no alternate authority or continuation
+store. Its complete instruction binding is this reference, `SKILL.md`,
+`continuity.md`, `transcript-contract.md` and `host-session-binding.md` under
+their actual filenames. Source changes expire bound routes. The full
+repository composition retains its own `route-transaction.py` and reference;
+do not load that unselected composition as an installed-package fallback.
+
+Run the selected helper from the actual repository through an already eligible
+interpreter, using isolated Python (`-I -B`). Independently authorize and capture
+the selected physical source first. Transfer its complete bytes through stdin;
+do not put the source in an argument. The fixed caller sets the physical
+`__file__`, real command `sys.argv`, and `_R0033_RECEIVED_SOURCE_V1` to the immutable
+`(path, raw_bytes, (dev, ino, mode, nlink, size, mtime_ns, ctime_ns))` capture, then
+compiles and executes those exact bytes. Retain that original capture through
+closing verification. This tuple proves transport consistency, never source
+authority; a fresh disk read cannot replace the independently received source.
+Bare file loading alone cannot prove prelaunch comment-byte identity. Read the
+selected `--help` and command help for literal argument syntax.
+
+The Pro private-view adapter is present in standalone and the source/Git
+population; the canonical plugin retains default eligible host selection and
+refuses any selected optional profile, including an empty one. The Pro profile
+requires a separate exact source/constructor/operation grant; a profile flag or
+inspection receipt supplies none. Both ordinary artifacts preserve currentness,
+history and reconciliation while holding new native-input/C02 acquisition for
+the separately admitted full repository owner. Retain the actual controller,
+H0 store, host-supplied session and binding generation, never substitutes from
+labels, remembered paths, the newest run or copied receipts. Initial standalone
+selection also carries the independently received inventory pin described above.
+
+Continuity alone does not discharge a due cognition obligation. The durable
+decision is exactly `PENDING`, `NOT_REQUIRED` or `REQUIRED`. Missing, malformed,
+stale, contradictory or incomplete evidence holds advancement. Model prose,
+STATE, a mirror or child output cannot issue or satisfy a canonical decision.
+Judgement always requires cognition. Only the owner's exact recognizer can
+establish one of the five closed nontrigger classes:
+`MECHANICAL_CURRENTNESS_ACTION`, `PURE_BOUNDED_READ_OR_VALIDATION`,
+`EXACT_PACKAGE_OR_TOPOLOGY_VERIFICATION`, `SAFE_STATUS_OR_CONTAINMENT`, or
+`EXACT_ALREADY_BOUND_DETERMINISTIC_ACTION`. Request class labels, guessed
+currentness and lexical similarity are not evidence. Preserve the actual
+executable, environment, complete input set, currentness and H0 predicates;
+there is no universal ceremonial child on the mechanically admitted cheap path.
+
+### Inputs and command discipline
+
+The request schema is `implementaudit.route-decision-request.v1`, predicate
+`R0033.route-predicate.v1`. Its exact members are `schema`, `predicate_version`,
+`boundary` (`kind`, `event_id`, `digest`), `scope` (`identity`, `digest`), `action`
+(`identity`, `digest`, `class`, `argv`) and nonempty `inputs`, uniquely sorted
+by identity with exact `identity`, repository-relative `path` and `digest` rows.
+The optional `presentation` has only `parent_holon` and `consuming_frontier`;
+supply their actual names for the required normal no-child admission notice.
+Use real observed identities and canonical `sha256:` digests. The readable
+`route_request_policy.py` defines complete shape/bound checks; the route owner
+independently obtains the evidence. A schema-valid proposal creates no currentness.
+
+Binding arguments are `--controller`, `--store`, `--host-id`,
+`--host-session-id` and `--binding-generation`. Request-bearing commands also
+take `--request`; initial standalone receiving uses
+`--expected-inventory-sha256`. The default requester is `governor`. Repeated
+`--writer-key` and `--dependency-key` carry real typed admission requirements;
+they do not replace resource, effect or host-capacity owners.
+
+| Operation | Required operands beyond binding/request | Meaning |
+| --- | --- | --- |
+| `decide` | `--expected-record` | Controller-scoped decision; no action execution. |
+| `check` | none | Revalidate the exact current controller decision; no execution permission. |
+| `consume` | `--expected-record` | Consume one exact admitted nontrigger receipt and execute only its bound action. |
+| `decide-transaction` | `--expected-record` | Create/receive the exact REQUIRED transaction and its obligation. |
+| `open` | `--expected-record`, `--packet`, `--logical-task`; exact `--route-transaction-id` for transaction custody | Preserve full child/packet bytes and OPEN custody; no inferred model load. |
+| `return` | `--expected-record`, `--return`; same transaction selector | Receive the unchanged correlated live child return as buffered evidence. |
+| `complete` | `--expected-record`, `--packet`, `--return`, `--decision`; same transaction selector | Revalidate and bind one fresh governor decision to the actual return. |
+| `replay` | `--expected-record`, `--event` | Apply the source-event replay law in `continuity.md`; no new issuance from copied text. |
+| `observe-current`, `admit-current` | binding; optional exact `--route-transaction-id`; no request | Respectively observe, or apply the current controller/selected-transaction effect gate. |
+
+Receive returned record OIDs, transaction and obligation identities at every
+step. `none` means expected absence for a new decision; it is not a reset or
+retry shortcut. Later writes use the exact observed predecessor OID. The owner
+performs immutable-record validation and expected-old CAS under its shared
+namespace lock. Never edit route refs, STATE or markers to advance. Preserve
+the exact record and inspect current custody after a refused or interrupted
+response; absence of a success line does not establish absence of effects.
+
+Immediately recheck before cheap `consume`. Its first CAS makes the receipt
+`PENDING/action-in-progress`; only then can the exact action execute. Normal
+completion records `PENDING/action-completion` and returns `ACTION_COMPLETE`.
+Loss after the first CAS means UNKNOWN completion: reconcile the retained ref
+and actual effect before any further decision. No spent/uncertain action may be
+automatically retried. Expiry includes next action, scope, read set, binding,
+continuity, package/child source, owner, authority, dependencies and effects.
+
+### Required cognition and subsequent admission
+
+The reserved action `argv` has exactly `route-trigger` and one mapped reason:
+
+| Reason | Sole child |
+| --- | --- |
+| `STALE_CONTEXT_RECONSTRUCTION` | `audit-state` |
+| `IMMUTABLE_INDEPENDENT_REVIEW` | `audit-assess` |
+| `MAINTAINER_QUALIFICATION` | `audit-implement` |
+| `NONTRIVIAL_ANDON_DIAGNOSIS` | `audit-andon` |
+
+Unknown reasons and surplus arguments refuse before issuance. The separate
+three-element `route-trigger QUERY_HISTORY_THEN_RESUME iaevt-v1-<64 lowercase hex>`
+form requests bounded R0038 history receiving; it remains REQUIRED and neither
+executes nor satisfies the query. Routine hot-authority recovery does not
+enumerate or hydrate history. A missing history receiver stays a capability gap.
+
+For transaction custody receive `decide-transaction`, then OPEN the sole mapped
+child with the exact packet and record. Deliver the complete actual child and
+packet through the supported host tool, preserve the correlated live return,
+receive currentness afresh and reason as governor before COMPLETE. Follow
+`transcript-contract.md` for the exact evidence and decision joins. One child is
+the limit per transaction, not permanently per controller; retain distinct
+disjoint transactions and typed conflict/admission ownership. A failed or
+uncertain attempt cannot release unrelated admission or satisfy another route.
+
+`observe-current` is evidence only. Ordinary governed effects require the
+applicable current effect gate. After transaction completion, use
+`admit-current --route-transaction-id <exact completed transaction identity>`
+with the current binding. That locator selects only existing child-bound REQUIRED
+custody; the owner derives the request and repeats its complete currentness,
+source, ordinary-schema and opening/closing ref checks. It cannot admit a native
+recovery record, relocate a NOT_REQUIRED blob into a child transaction or mint
+permission from the selector. Success requires that exact current SATISFIED
+transaction. Default `admit-current` still selects the controller route and
+admits only its current NOT_REQUIRED or REQUIRED/SATISFIED state. No operation
+copies/promotes transaction refs or releases another transaction. Hold a stale,
+unsatisfied, foreign or unavailable result. Invoke the selected route helper;
+the normal claim helper has no repository-only `--require-current-route` wrapper.
+
+The ordinary projection retains explicit unavailable boundaries for the
+repository native recovery composition and C03 acquisition. These are capability
+limits, not exemptions from due recovery, native occurrence, Andon, currentness
+or JOIN obligations. Apply `continuity.md` and `host-session-binding.md` when
+those duties arise. Source reads, protocol completion and local construction do
+not establish installation, host activation, native lifecycle, READY/JOIN,
+whole-run completion or acceptance. Preserve each historical result at its
+original subject during package change or rollback.
+
+### Captured ordinary procedures
+
+For an ordinary-route command, run the source-authorized stdin bridge for
+scripts/route-ordinary.py below. Its path, expected_bytes, expected_sha256,
+original seven-field identity and command arguments are
+fixed by independent receiving before launch; stdin supplies only source bytes.
+Keep the original capture and current-source closing checks described above.
+--help is a separate non-authorizing diagnostic, never proof of owned effects.
+
+```python
+import hashlib, sys, types
+raw = sys.stdin.buffer.read(expected_bytes + 1)
+if len(raw) != expected_bytes or hashlib.sha256(raw).hexdigest() != expected_sha256:
+    raise SystemExit("selected route source differs")
+module = types.ModuleType("__main__")
+module.__file__ = path
+module.__package__ = None
+module.__spec__ = None
+module._R0033_RECEIVED_SOURCE_V1 = (path, raw, identity)
+sys.modules["__main__"] = module
+sys.argv = [path, *arguments]
+exec(compile(raw, path, "exec", dont_inherit=True, optimize=sys.flags.optimize), module.__dict__)
+```
+
+For a separately granted-pro-profile procedure, scripts/host-runtime-view.py
+is a standalone-only R helper with an external governed API caller. Capture and
+authorize that constructor as host_view; its selected source and actual
+operation grant fix command, source_roots, data_roots and absolute repo string.
+Use its context-managed API, join the child, then withhold output, error and
+status until context exit and every original source capture closes unchanged:
+
+```python
+with host_view.prepare(command, readonly_roots=source_roots,
+        writable_roots=data_roots, cwd=repo, profile="chatgpt-pro-private-root-v1") as view:
+    process = view["spawn"]()
+    output, error = process.communicate(input=received_stdin)
+    status = process.returncode
+```
+
+This supplies no-runtime-grant. Missing or uncertain return holds effect
+reconciliation; neither an automatic retry nor a fabricated completion is
+permitted. The canonical role has no constructor. Reachability/census checks
+parse these procedures; they never activate a profile or invoke this API.

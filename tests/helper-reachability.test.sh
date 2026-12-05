@@ -20,6 +20,13 @@ make_candidate() {
     "$candidate/fixtures/run-root-example/phases"
   cp -R "$repo_root/skills" "$candidate/skills"
   cp "$repo_root/scripts/package-contract.py" "$candidate/scripts/package-contract.py"
+  # Receive exactly the two source peers used by ordinary artifact generation,
+  # not the unrelated native composition population.
+  local peer="source-peers/route-graph" source_member
+  for source_member in SOURCE_MANIFEST.json skills/implementaudit/scripts/route-transaction.py skills/implementaudit/scripts/route_request_policy.py; do
+    mkdir -p "$candidate/$peer/$(dirname "$source_member")"
+    cp "$repo_root/$peer/$source_member" "$candidate/$peer/$source_member"
+  done
   cp "$repo_root/package/implementaudit-package.json" "$candidate/package/implementaudit-package.json"
   cp "$repo_root/tests/scarce-resource-rehearsal-contract.test.sh" "$candidate/tests/"
   cp "$repo_root/fixtures/scarce-resource-rehearsal/cases.json" \
@@ -156,26 +163,9 @@ grep -Eq 'HELPER_REACHABILITY_CENSUS=PASS population=([0-9]+) examined=\1 modes=
     exit 1
   }
 
-for mutation in wrong-buffer missing-digest wrong-owner broken-statement; do
-  shell_capture="$(make_candidate "shell-capture-$mutation")"
-  python - "$shell_capture/skills/implementaudit/scripts/claim-run.sh" "$mutation" <<'PYSHELL'
-from pathlib import Path
-import sys
-path, mutation = Path(sys.argv[1]), sys.argv[2]
-text = path.read_text()
-old, new = {
-    "wrong-buffer": ('exec(compile(raw, str(path), "exec",', 'exec(compile(b"", str(path), "exec",'),
-    "missing-digest": ('hashlib.sha256(raw).hexdigest() != expected_sha256', 'False'),
-    "wrong-owner": (
-        'expected_bytes = ' + str(len(path.with_name('claim-run-rotation.py').read_bytes())),
-        'expected_bytes = ' + str(len(path.with_name('claim-run-rotation.py').read_bytes()) + 1)),
-    "broken-statement": ('exec(compile(raw, str(path), "exec",', 'exec\n(compile(raw, str(path), "exec",'),
-}[mutation]
-assert text.count(old) == 1
-path.write_text(text.replace(old, new))
-PYSHELL
-  expect_fail "shell-capture-$mutation" 'caller does not invoke claim-run-rotation.py: scripts/claim-run.sh' "$shell_capture"
-done
+# The four shell-capture defects are exercised for both actual artifact roles
+# by helper-reachability-custody.py below. Its collector-result seam preserves
+# their original caller discriminator after the package's full-owner join.
 
 ordered_replacement_modes
 
@@ -520,17 +510,10 @@ p.write_text("\n".join(line for line in text.splitlines() if not line.startswith
 PYMODE
 expect_fail R39-HISTORY-MISSING 'missing mode applicability rows: claim-run.sh --resolve-retained-continuity-predecessor' "$missing_history_mode"
 
-false_history_mode="$(make_candidate false-history-mode)"
-python - "$false_history_mode" <<'PYMODE'
-from pathlib import Path
-import sys
-p=Path(sys.argv[1])/"skills/implementaudit/scripts/claim-run.sh"
-text=p.read_text(); assert "--resolve-retained-continuity-predecessor" in text
-p.write_text(text.replace("--resolve-retained-continuity-predecessor", "--not-retained-history"))
-PYMODE
-expect_fail R39-HISTORY-FALSE 'mode applicability not implemented: claim-run.sh --resolve-retained-continuity-predecessor' "$false_history_mode"
-
-printf 'helper-reachability.test: retained controls passed (dynamic full-path census + modes 27/27 + native-input, nonterminal-yield, ordered-replacement and historical-link controls)\n'
+# R39-HISTORY-FALSE retains its original missing-dispatch predicate through
+# the actual per-role collector-result seam in helper-reachability-custody.py.
 
 python -I -B "$repo_root/tests/helper-reachability-successor.py" "$repo_root" "$BASH"
 python -I -B "$repo_root/tests/helper-reachability-custody.py" "$repo_root" "$BASH"
+
+printf 'helper-reachability.test: retained controls passed (dynamic full-path census + modes 27/27 + native-input, nonterminal-yield, ordered-replacement and historical-link controls)\n'

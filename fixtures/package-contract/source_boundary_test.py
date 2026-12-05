@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Exercise source custody and the actual standalone install admission boundary.
 
-These disposable Git fixtures use real source identities and standard DEFLATE
-transport. Canonical compression and full release qualification remain in the
-existing release-asset tests; no identity or verifier seam is used here.
+These disposable Git fixtures use real source identities and pinned canonical
+DEFLATE transport through the package owner's bounded compression provider.
+Full release qualification remains in the existing release-asset tests; no
+identity, budget or verifier seam is used here.
 """
 
 import hashlib
@@ -42,6 +43,8 @@ def snapshot(root):
 
 
 class SourceBoundaryCases(unittest.TestCase):
+    compression = None
+
     def setUp(self):
         temporary = tempfile.TemporaryDirectory(prefix="implementaudit-source-boundary-")
         self.addCleanup(temporary.cleanup)
@@ -54,6 +57,12 @@ class SourceBoundaryCases(unittest.TestCase):
             ".claude-plugin/plugin.json", ".claude-plugin/marketplace.json",
             "scripts/package-contract.py", "scripts/check-package-contract.sh",
             "scripts/install-codex-from-release.sh", "scripts/install-claude-from-release.sh",
+            # The package owner derives its ordinary route from exactly these
+            # received source peers. Populate them before testing link custody
+            # and install admission, without importing unrelated native peers.
+            "source-peers/route-graph/SOURCE_MANIFEST.json",
+            "source-peers/route-graph/skills/implementaudit/scripts/route-transaction.py",
+            "source-peers/route-graph/skills/implementaudit/scripts/route_request_policy.py",
         ]
         for relative in members:
             destination = self.repo / relative
@@ -79,6 +88,12 @@ class SourceBoundaryCases(unittest.TestCase):
     def artifacts(self, label):
         output = self.work / label
         output.mkdir()
+        if type(self).compression is None:
+            # Keep the real build owner's bounded byte-keyed reuse within this
+            # finite fixture process; all archives still use canonical options
+            # and pass the unchanged source, inventory and budget verifier.
+            type(self).compression = self.owner._BuildLocalZopfli(self.owner.require_zopfli())
+            type(self).addClassCleanup(type(self).compression.clear)
         identity = self.owner.source_identity(self.repo)
         result = {}
         for role in ROLES:
@@ -86,11 +101,7 @@ class SourceBoundaryCases(unittest.TestCase):
             entries.append((self.owner.INVENTORY_NAME,
                             self.owner.inventory_bytes(role, self.contract, identity, entries), 0o644))
             asset = output / self.contract["generated_projections"][role]["artifact"]
-            with zipfile.ZipFile(asset, "w", compression=zipfile.ZIP_DEFLATED,
-                                 compresslevel=9) as archive:
-                for name, data, mode in sorted(entries):
-                    archive.writestr(self.owner.zip_info(name, mode, (1980, 1, 1, 0, 0, 0)),
-                                     data, compresslevel=9)
+            self.owner.write_archive(asset, entries, type(self).compression)
             self.owner.verify_artifact(self.repo, role, asset, self.contract)
             result[role] = asset
         return result
@@ -161,10 +172,10 @@ class SourceBoundaryCases(unittest.TestCase):
         except (OSError, NotImplementedError) as error:
             self.skipTest(f"filesystem symlink creation unavailable: {error}")
 
-    def assert_source_link_refused(self):
+    def assert_source_link_refused(self, diagnostic="symlink"):
         for role in ROLES:
             with self.subTest(role=role):
-                with self.assertRaisesRegex(self.owner.ContractError, "symlink"):
+                with self.assertRaisesRegex(self.owner.ContractError, diagnostic):
                     self.owner.artifact_payload_entries(self.repo, role, self.contract)
 
     def test_committed_file_link_cannot_import_external_bytes(self):
@@ -195,12 +206,16 @@ class SourceBoundaryCases(unittest.TestCase):
         self.assert_source_link_refused()
 
     def test_governor_root_alias_refuses_at_collection(self):
+        # The regular collection comparator distinguishes this physical-root
+        # alias guard from missing inputs or an unrelated projection refusal.
+        for role in ROLES:
+            self.assertTrue(self.owner.artifact_payload_entries(self.repo, role, self.contract))
         source = self.repo / "skills/implementaudit"
         external = self.work / "external-governor"
         source.rename(external)
         self.link(source, external, directory=True)
         self.assertEqual(self.owner.source_identity(self.repo)["worktree_state"], "dirty")
-        self.assert_source_link_refused()
+        self.assert_source_link_refused("ordinary generated source directory traverses an alias")
 
 
 if __name__ == "__main__":

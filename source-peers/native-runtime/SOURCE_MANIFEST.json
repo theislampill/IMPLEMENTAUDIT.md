@@ -43,12 +43,17 @@
     {
       "path": "source-peers/native-runtime/skills/implementaudit/references/route-obligations.md",
       "materialized_path": "skills/implementaudit/references/route-obligations.md",
-      "bytes": 27103,
-      "sha256": "f9f8e6ee77a16b1172d6f262cc3517aea7449fd211b41d2155ff91115e12a1cd",
+      "bytes": 28653,
+      "sha256": "03b7f47291acd820849b22f9e842b661fa6a658476955a591359a26aeb458d72",
       "source_commit": "fa14948894f583cc0b4e3be80e9283839c9992b5",
       "source_path": "skills/implementaudit/references/route-obligations.md",
       "modified": true,
-      "mode": "100644"
+      "mode": "100644",
+      "r0034_request_free_transaction_preimage": {
+        "bytes": 27103,
+        "sha256": "f9f8e6ee77a16b1172d6f262cc3517aea7449fd211b41d2155ff91115e12a1cd"
+      },
+      "additional_delta": " Additive ordinary transaction locator documentation; existing reference bytes and recovery/one-shot/authority requirements retained."
     },
     {
       "path": "source-peers/native-runtime/skills/implementaudit/scripts/host-session-binding.py",

@@ -1,6 +1,6 @@
 # R-0034 ordinary Pro route: operating and recovery contract
 
-This is behavior-backed guidance for the prospective R-0034 source correction.
+This is behavior-backed guidance for the derived R-0034 ordinary source carrier.
 The actual registered Pro package, operational interpreter profile and complete
 installed route remain unqualified. The filed [amendment](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/281#issuecomment-7434751380)
 and current owner commission govern acceptance. A successful disposable test,
@@ -16,29 +16,60 @@ alias is allowed only through the complete standalone verification contract;
 no historical helper, separately registered child or checkout fallback repairs
 an incomplete selected package.
 
-The normal artifacts contain the shipped governor, resolver, four child
-contracts and continuity owners. The separate repository route CLI additionally
-depends on its request policy and route-obligations reference. Those resources
-remain in `source-peers/route-graph` and `source-peers/native-runtime`, outside
-normal artifacts by design. Their absence does not by itself make the ordinary
-package incoherent. Choosing that CLI as an ordinary carrier would create a new
-packaging obligation; its file dependency closure does not establish that choice.
+The normal artifacts contain the governor, resolver, four complete internal
+child contracts, continuity owners, and the derived ordinary `route-ordinary.py`
+with its exact `route_request_policy.py` sibling. The route is selected from the
+existing full source owner through the package builder. Its actual shell and
+companion identities are bound separately for each package role. Full source
+and Git retain the complete native/repository owners and their separate source
+peer relationships. An artifact's derived pair is not the full Git source pair.
 
-The three-member expansion is a preserved, rejected-as-unjustified experiment;
-the owner's subsequent correction expressly prohibits wholesale engine promotion.
-Independent reassessment found that its mixed ordinary/native engine is not
-established as the smallest sufficient design. Both measured experimental roles
-exceed revision 6, whose 655,360-byte cap and 2,000-byte reserve remain unchanged.
-No budget increase, instruction shortening, checkout fallback or supplementary
-unverified resource is selected. The next package design must follow the actual
-supported ordinary execution and boundary-carrier requirements. The owner has
-rejected the proposed weaker ordinary evidence class. The existing R0033
-child-delivery, transaction, currentness, authority, atomic completion and
-one-shot requirements remain binding. A normal resolver/read or cognitive
-return cannot replace their receipts. Engineering must provide the smallest
-equivalent supported carrier through the existing owners. See the historical
-[boundary judgment](../integration/r0034-successor-20261205/BOUNDARY-JUDGMENT.md)
-and the earlier, separately scoped [size/dependency assessment](../integration/r0034-successor-20261205/ARCHITECTURE.md).
+The standalone role additionally contains the existing `host-runtime-view.py`
+constructor and its exact typed inspection/capture procedure. The canonical
+plugin does not contain that constructor or select the Pro inspection profile.
+The helper census receives the actual role-specific helper population, captured
+shell/companion launcher, policy load and typed procedures without executing the
+constructor. A passing census is source-shape evidence, not a successful view,
+account installation, operational trust decision or protected native mode.
+
+The earlier wholesale three-member engine expansion remains rejected history.
+The selected ordinary carrier uses the existing owners and explicit unavailable
+native acquisition seams. No executable codec, new installed loader, complete
+repository-engine promotion, checkout fallback or supplementary unverified
+resource is selected. Revision 6 retains its 655,360-byte cap and 2,000-byte
+reserve for each complete artifact. Final clean source identities and complete
+archive measurements must satisfy that threshold; an earlier fitting build or
+member-size estimate cannot qualify a changed artifact.
+
+The ordinary claim selection preserves public and historical interfaces,
+admission readers, inert planning, publication-input composition and existing-
+effect reconciliation. Its private owned-interval observation is behind the
+public materializer's existing live-operation requirement. The ordinary profile
+cannot issue that operation. The builder pins that boundary and rejects new
+setters, aliases or consumers; it does not delete the full source implementation
+or supply an alternate public capability. The ordinary compiler similarly
+preserves constructed observation and public entry points while selecting only
+the unreachable private native-envelope tail behind the existing closed
+continuity acquisition. Initial refusals, argument evaluation, actual context
+entry and lazy context-manager behavior remain required. Reopening either
+boundary requires fresh source and behavior receiving, not only new hash pins.
+
+The owner's rejected weaker ordinary evidence class remains rejected. Existing
+R0033 child-delivery, transaction, currentness, authority, atomic completion and
+one-shot requirements remain binding. A resolver/read or cognitive return cannot
+replace their receipts. The earlier [boundary judgment](../integration/r0034-successor-20261205/BOUNDARY-JUDGMENT.md)
+and [size/dependency assessment](../integration/r0034-successor-20261205/ARCHITECTURE.md)
+remain historical scoped evidence rather than current artifact descriptions.
+
+Actual source selection authority must precede capture. The reviewed captured
+caller retains the independent original source bytes and immutable physical
+source tuple, executes those captured bytes under the qualified existing owner,
+and performs exception-safe closing before releasing public output. The route
+checks the executing code/source relationship before policy entry and at
+closing. A fresh disk tuple cannot relabel already executing code. Bare filename
+loading does not establish prelaunch exact comment-byte identity. These source
+checks are consistency predicates, not an authority grant or an atomic lease
+against every change-and-restore interval.
 
 The observed Pro personal-skill mechanism reconciles a committed/pushed change
 to the existing generated skill directory through its account skill repository.
@@ -74,22 +105,36 @@ A structural validation result or manually written recovery record is not
 currentness. Use the exact current CLI schema and owners in
 [`continuity.md`](../../skills/implementaudit/references/continuity.md).
 
-The current POSIX interpreter predicate is unchanged. An explicit Python path
-is not a trust override. The observed host's ownership mismatch still refuses.
-Its system/runtime executables are on read-only mounts; nonzero ownership alone
-does not prove those bytes mutable. The current predicate nevertheless requires
-UID0 ancestry, and the caller has its own Bash/tool custody checks. Read-only
-mount flags alone do not establish topology control, import closure, principal
-identity or admission under that contract.
+The default POSIX interpreter predicate and its caller-side Bash/tool custody
+checks remain unchanged. An explicit Python path is not a trust override. The
+observed mapped-ownership host refuses that default predicate. Read-only mounts
+are relevant evidence, but do not alone establish topology control, import
+closure, principal identity or admission under the default contract.
 
-A copied-tool namespace demonstrates constructed ordinary behavior, but its
-namespace UID0 maps to the executor and its outer backing files remain mutable.
-It is not an admitted operational runtime. Receive an existing eligible runtime,
-or separately qualify the actual host mount/principal/custody profile before any
-decision to recognize it operationally. A new launcher or supervisor is not
-presumed necessary. Neither a laboratory success nor this guide changes the
-interpreter policy; no account installation should be proposed as a complete
-repair while runtime eligibility and the required package closure remain open.
+The standalone source contains the reviewed `chatgpt-pro-private-root-v1`
+equivalent-trust construction through the existing constructor. Its presence,
+name or successful inspection does not approve its operational use. The exact
+selected source, runtime images, mount/principal facts, captured caller, target,
+writable roots, operation and closing predicates must be independently received
+and bound to a specific owner decision. The provider-created outer process is
+an explicit bootstrap premise in that decision. The canonical plugin does not
+acquire this role-specific profile by sharing the ordinary route source.
+
+A copied-tool namespace remains a constructed control: its namespace UID0 maps
+to the executor and outer backing files can remain mutable. It is not an
+admitted operational runtime. Do not infer operational custody from a laboratory
+success or an account save. No new launcher or supervisor is presumed necessary;
+the qualified existing caller must satisfy the unchanged capture, trust and
+closing requirements for its exact operation.
+
+The separately approved isolated initialization for
+`r0034-pro-init-20261205a` already completed at its recorded subject. Its
+preparation, truthful authoring, validation, activation and discovery are
+historical bounded evidence. Activation gave eligibility for normal currentness
+only. That grant does not authorize replay, account replacement, a different
+controller, ordinary route effects or protected/native operations. If the old
+physical target is unavailable, preserve the historical result without
+reconstructing live custody from its recorded hashes.
 
 ## Preserve the inexpensive ordinary path
 
@@ -98,7 +143,7 @@ path, including when an explicitly configured Python is unavailable. Pending,
 failed, aliased or uninspectable custody is not absence. Multiple controllers
 require a legitimate exact selection; do not select the first match.
 
-In the separate repository instrumented diagnostic, the initial decision receives
+In the existing ordinary route, the initial decision receives
 `--expected-inventory-sha256` from the independently received producer artifact.
 Later checks, exact retries, child return/completion and cheap consumption use
 the expectation retained in canonical package source inputs. A conflicting
@@ -110,20 +155,29 @@ precedence without resolving or delivering a child. A newly due duty still
 requires its mapped child. File/namespace closing checks are finite observations,
 not an atomic lease or a guarantee against every change-and-restore interval.
 
-## Child delivery and the unresolved carrier boundary
+## Child delivery through the existing ordinary carrier
 
 The shipped governor selects exactly one child through the package resolver,
 requires the applicable currentness and independence checks, receives bounded
-cognition and independently re-derives the next decision. That is the existing
-cognitive owner. The normal package does not expose the repository route CLI;
-do not instruct an installed user to invoke that absent command.
+cognition and independently re-derives the next decision. The derived ordinary
+route and exact policy are now included in each normal role. Their inclusion
+makes the source carrier available; it does not establish installed selection
+or a completed operational sequence on the actual host.
 
-R0033 separately specifies stronger instrumented satisfaction: trusted binding,
-canonical obligation, full tool-result delivery, correlated live return and a
-new machine-committed governor decision. The owner has settled the direction:
-retain those guarantees and implement a proportionate equivalent carrier.
-The rejected amendment is retained only as history. Do not treat a plain read,
-copied instructions or uncorrelated child invocation as canonical satisfaction.
+R0033 requires trusted binding, canonical obligation, full tool-result delivery,
+correlated live return and a new machine-committed governor decision. Use the
+existing ordinary transaction owners under the exact qualified source and
+applicable operation grant. Do not treat a plain read, copied instructions,
+uncorrelated child invocation or prewritten result as canonical satisfaction.
+The rejected amendment supplies no alternative completion class.
+
+The required actual sequence remains a fresh decision, OPEN, full delivery over
+the actual Pro collaboration channel, live correlated return, fresh currentness
+and effect reconciliation, then a new governor decision and atomic one-shot
+completion. OPEN is not permission to claim a delivery that the receiving child
+did not actually receive. A child supplies bounded evidence; the governor must
+reason independently before advancement. The cheap nontrigger path and the
+child-trigger path require separate receiving at their actual subjects.
 
 The following observations concern the already-run repository diagnostic only.
 Its existing CLI used exact request, binding, controller and expected-record
