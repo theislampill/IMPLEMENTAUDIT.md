@@ -249,6 +249,19 @@ Use adequate qualitative evidence when exact quantities are unavailable. No
 universal formula, minimum batch, utilisation target or duplicate control
 follows; retain the existing lifecycle and retirement owners.
 
+For a claimed rescue benefit from an added check, alternate or redundant path,
+identify the cases where it can preserve the same required function when the
+existing route fails, including how its result is accepted or the path becomes
+effective. Dependence can coexist with that bounded rescue benefit; an
+independence-based probability or corroboration claim requires supported
+independence at its claimed boundary. Compare actual shared failures,
+transfer/state/capacity constraints and the failure paths, maintenance and
+recovery burdens introduced by the change. Charge a new serial failure path
+only when the compared architecture actually adds it; a gate common to both
+alternatives is not a proposal-only loss. An adequate direct check, single
+route, manual fallback or accepted interruption may suffice. Additional layers
+require justified marginal benefit.
+
 ## Engineering-value admission and control lifecycle
 
 Preserve the gate or engineering obligation where warranted, while omitting
@@ -256,14 +269,19 @@ candidate work inside it that has no discriminating payoff for the current
 state. When proposing, repeating, or standardising process work, reuse the
 action-selection or Muda/Mura/Muri record. No retain, admit, or owner-decision disposition is complete unless it names the live driver; authoritative owner; consumer existence and authoritative consumer; protected consequence; cheapest sufficient discriminator; expected evidence and material marginal cost; activation and non-trigger path; and stopping, retirement, or reclassification condition. Incomplete evidence defers the lifecycle mutation and leaves the controlling gate intact.
 
-For reuse in a successor decision, declare the operative decision family in
+For an initial decision or reuse in a successor decision, declare the
+operative decision family in
 the existing action-selection, finding/repair or continuation record. Justify
 unchanged decision-relevant meanings or an explicit evidence-transfer relation,
 including scope, permissions, ownership, prohibitions, activation conditions
 and evidence limits. Keep remaining possibilities requiring different lawful
 actions distinguishable. Positive admission is permitted only if every
 remaining possibility permits that admission; otherwise defer the affected
-admission and retain its first missing discriminator. A digest, earlier PASS
+admission and retain its first missing discriminator. Establish a nonempty
+admissible family: an empty family requires premise reconciliation, not
+vacuous permission. A query or one common lawful action may be settled while
+nuisance states remain unidentified; require only the distinction the actual
+consumer needs. A digest, earlier PASS
 or handoff label supplies neither present sufficiency nor authority. Keep
 richer evidence accessible for later questions; justified unchanged meaning
 permits reuse without replay.
@@ -329,9 +347,15 @@ live, create no R0022 artefact.
 Assess consequential/degraded work for coordination/peak-attention burden,
 information/recovery capacity and current intervention capability/authority.
 High consequence needs a current target state, feedback, containment and
-recovery; nominal override or labels are insufficient. Degrade only if stopping
-is hazardous and the degraded envelope is bounded and observable. An
-authorised safe stop and no material trigger make a bounded control `CHEAP_PATH`
+recovery; nominal override or labels are insufficient. An authorised, capable
+restricted/degraded mode is eligible when it meets all binding duties and its
+degraded envelope is bounded and observable, with current state, feedback,
+capacity, containment, scope/expiry, intervention and recovery established.
+Select among adequate permitted alternatives by their consequences and total
+cost, retaining an adequate cheaper safe stop. Hazardous stopping can make
+bounded degradation necessary; it is not a universal prerequisite for an
+already adequate restricted service; this guidance grants no operating authority.
+An authorised safe stop and no material trigger make a bounded control `CHEAP_PATH`
 although the material proposal is `BLOCK`; they differ. Retire the control when
 its consumer/driver ends. Reversible low-consequence work with
 direct readback is the serial cheap path.

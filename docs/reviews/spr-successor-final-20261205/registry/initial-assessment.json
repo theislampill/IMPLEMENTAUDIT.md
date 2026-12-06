@@ -1,0 +1,121 @@
+{
+  "reviewer": "/root/registry_qualification",
+  "review_scope": "Independent read-only numbering, maintained navigation, and minimum native qualification analysis; no acceptance or external mutations.",
+  "product_commit": "99658af477e2e17206f9fa044edaa20f4aa21a3b",
+  "product_tree": "89b757ad045f5bd5c52c9b388f786b5fd4460ce2",
+  "filing_commit": "f0ea4d3bd11fa3cf8fe676d9a0373327ebfeb458",
+  "filing_tree": "6dbb9629c48f57e417b1588493a91706d7a30c28",
+  "source_inputs_sha256": {
+    "scripts/check-durable-identities.py": "4be445f6bca82fb9e5e77f559dbfadccd9cc11fbbf4dbdd41771956b1d16ee45",
+    "scripts/check-helper-reachability.sh": "95129a86710820c01d022d4460da27c9492549a75a91314c494e9121f9100354",
+    "skills/implementaudit/references/identity-namespaces.json": "b278725f9c8525e1bd61b008c666eb1f922f2f6e7ff8255f34f1a65c60f756fb",
+    "skills/implementaudit/scripts/resolve-durable-identity.py": "dea440f5152e49edca9913956ad9705992b0e5ab24c72222526fb1aa01f6898c",
+    "tests/durable-identity-contract.test.sh": "514ed45eef54b173406d41b802c1352e000039b9a0490e472399c01416e1bb63",
+    "tests/issue-ready-work-orders.test.sh": "7a634ecb013b86b023135fa3f16a023c3c0ace5cce354c44e42b773e04673385",
+    "AGENTS.md": "108076187c7b700dd415ea6b552d78c64ba5243932bed6f2b5fce6f662409d6e",
+    "CONTRIBUTING.md": "ee3e89c7856eeb4cc010cf0103707367106ca3e294a36307e923ec618c45010f"
+  },
+  "recovery_inputs_sha256": {
+    "comments-308.json": "b6e5d7ed973deafeaeef0be43064b3345bf76352f6b0c057769242f0854d2831",
+    "comments-336.json": "9768fd8b5249d20f849f561fd8422d0fbb564973b25e464a6e9f4c050334248f",
+    "comments-337.json": "95aea7a4c37b545d9be47ed22d041e1ca77d0240088d3209b6b64af41454214b",
+    "comments-338.json": "da96f3a63fd19e58676f9b3f52680348ab2a0772451f407992e91f9342a67cac",
+    "comments-339.json": "2c5c84ebe5147fad91a1923361b9896c7a5499b86ce8c95a45cbdb55fee9eda1",
+    "issue-308.json": "73082e7945c97df36e240f56fcbf2e386e2a498abcc8c7002822b13c6d812c3a",
+    "issue-336.json": "bc52b406a9acfee743fa70c0b6f529a6e0c3dfe391c2f5b323a13055b62b59dc",
+    "issue-337.json": "bd76119f8718e5b44cd5040e8ddd013255354a5536ca9452ef8c9ac8fb03b78a",
+    "issue-338.json": "a26ee658760324e1ce5eaa7f371e816c333b5e944c2001fc9943cdffbad90d1b",
+    "issue-339.json": "a6231c5d364734be48c6815f7787b03ae8aed15d55f875aecb325892518d3efa",
+    "pr333-comments.json": "5f3efa2859eaf393863bac1eee81ca051556e5ffac0d9aea214ce11ab8201f14",
+    "pr333.json": "6925b8126c8d7a3435f9b979984c058405f0585c82c762fca718b22d3c7924d0"
+  },
+  "registry_observation": {
+    "record_count": 70,
+    "unique_ordinals": 70,
+    "unique_ids": 70,
+    "unique_current_carrier_issues": 70,
+    "high_water_ordinal": 72,
+    "gaps": [
+      62,
+      66
+    ],
+    "next_candidate": "R0049",
+    "proper_spr_carriers": {
+      "R0046": 337,
+      "R0047": 338,
+      "R0048": 339
+    },
+    "sole_maintained_R002D": 336,
+    "pending_historical_physical_R002D": 308,
+    "resolver_ordinal_1_through_73_matches_register": true
+  },
+  "findings": [
+    {
+      "id": "REG-01",
+      "status_at_initial_subject": "NEEDS_REVISION",
+      "source": "docs/maintenance/rlgwo-registry/CURRENT.json:22,26,668",
+      "effect": "Native durable identity test fails because documented gap IDs lack same-line unallocated qualification."
+    },
+    {
+      "id": "REG-02",
+      "status_at_initial_subject": "NEEDS_REVISION",
+      "source": "scripts/check-helper-reachability.sh:757-760",
+      "effect": "Required helper route checker still expects R003B refusal even though R003B is now allocated; actual helper correctly returns R003B."
+    },
+    {
+      "id": "REF-01",
+      "status_at_initial_subject": "NEEDS_REVISION",
+      "source": [
+        "docs/portal/pages/research-lineage-system-identification.html:26",
+        "docs/research/genealogy/current-programme/v1/families/spr/current/SOURCES.md:13",
+        "docs/research/native-receiving/spr-current-20261205/README.md:3,20,22,28"
+      ],
+      "effect": "Maintained discovery links and current SPR accountability still depend on polluted308 slated for owner deletion."
+    },
+    {
+      "id": "REF-02",
+      "status_at_recovery_snapshot": "NEEDS_REVISION",
+      "source": "PR333 body in recovery/pr333.json",
+      "effect": "Body still calls R0046-48 unallocated/proposed and retains superseded executor accepting authority instead of owner reservation7441470625."
+    }
+  ],
+  "initial_tests": [
+    {
+      "command": [
+        "bash",
+        "tests/durable-identity-contract.test.sh"
+      ],
+      "exit": 1,
+      "seconds": 18.938,
+      "log": "/tmp/spr-successor-20261205/reviews/registry/01-durable-identity-contract.test.sh.log",
+      "bytes": 2824,
+      "sha256": "8ef7909d179d060537740fd883622334241cdc322f00b6a0926d3ee93f47614b",
+      "tail": [
+        "documentary-identity: PASS unpaired-title-alias-refuses",
+        "documentary-identity: 46/46 cases passed",
+        "docs/maintenance/rlgwo-registry/CURRENT.json:22: unallocated Rockstar presented as current R003E",
+        "docs/maintenance/rlgwo-registry/CURRENT.json:26: unallocated Rockstar presented as current R0042",
+        "docs/maintenance/rlgwo-registry/CURRENT.json:668: unallocated Rockstar presented as current R0042"
+      ]
+    },
+    {
+      "command": [
+        "bash",
+        "tests/issue-ready-work-orders.test.sh"
+      ],
+      "exit": 0,
+      "seconds": 0.26,
+      "log": "/tmp/spr-successor-20261205/reviews/registry/02-issue-ready-work-orders.test.sh.log",
+      "bytes": 17386,
+      "sha256": "ce751ac140f5bf32919ecec0b79ad19e97aafa614b01714a2a867021f6c7e91e",
+      "tail": [
+        "}",
+        "fixture-census: ok (26/26 + 46/46 convergence controls)",
+        "admission-census: ok (six actions; genealogy, census, and dependency gated before route and allocation)",
+        "model-cell-contract: ok (4 findings, 6/6 pairs, prompt-independent)",
+        "issue-ready-work-orders.test: ok"
+      ]
+    }
+  ],
+  "authority": "NONE: no entitled acceptance, integration authorization, closure, deletion readiness or actual external final state decision."
+}

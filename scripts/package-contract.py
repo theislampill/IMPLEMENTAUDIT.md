@@ -76,6 +76,11 @@ EXPECTED_MANIFESTS = {
     "codex": ".codex-plugin/plugin.json",
     "claude": ".claude-plugin/plugin.json",
 }
+REQUIRED_METADATA = (
+    CONTRACT_PATH.as_posix(),
+    *EXPECTED_MANIFESTS.values(),
+    ".claude-plugin/marketplace.json",
+)
 EXPECTED_PUBLISHER = {"name": "theislampill"}
 EXPECTED_MARKETPLACE = {
     "name": "implementaudit",
@@ -354,6 +359,22 @@ def source_identity(root: Path) -> dict[str, str]:
     }
 
 
+def require_metadata_sources(root: Path) -> None:
+    """Admit shipping metadata before reading it; semantic checks stay usable without Git."""
+    tracked = set(git_output(root, "ls-files", "--", *REQUIRED_METADATA).splitlines())
+    for relative in REQUIRED_METADATA:
+        if relative not in tracked:
+            raise ContractError(f"required package metadata is untracked: {relative}")
+        try:
+            mode = (root / relative).lstat().st_mode
+        except FileNotFoundError as exc:
+            raise ContractError(f"required package metadata is missing or non-regular: {relative}") from exc
+        if stat.S_ISLNK(mode):
+            raise ContractError(f"required package metadata must not be a symlink: {relative}")
+        if not stat.S_ISREG(mode):
+            raise ContractError(f"required package metadata is missing or non-regular: {relative}")
+
+
 def materialize_c02_source(root: Path, target: Path, *, prospective_or: bool = False) -> None:
     """Place only the pinned, unselected C02 peer dependencies in a fresh checkout."""
     target = target.absolute()
@@ -623,11 +644,17 @@ def write_archive(path: Path, entries: list[tuple[str, bytes, int]], zopfli_modu
 
 def source_skill_entries(root: Path) -> list[tuple[Path, bytes, int]]:
     skill_root = root / "skills/implementaudit"
+    if skill_root.is_symlink():
+        raise ContractError("package source root must not be a symlink: skills/implementaudit")
     tracked = set(
         git_output(root, "ls-files", "--", "skills/implementaudit").splitlines()
     )
     entries: list[tuple[Path, bytes, int]] = []
     for path in sorted(skill_root.rglob("*"), key=lambda value: value.as_posix()):
+        if path.is_symlink():
+            raise ContractError(
+                f"package source member must not be a symlink: {path.relative_to(root).as_posix()}"
+            )
         if not path.is_file():
             continue
         relative = PurePosixPath(path.relative_to(skill_root).as_posix())
@@ -690,6 +717,7 @@ def artifact_payload_entries(
     contract: dict[str, Any],
 ) -> list[tuple[str, bytes, int]]:
     """Derive every non-inventory member for one artifact from canonical source."""
+    require_metadata_sources(root)
     skill_entries = source_skill_entries(root)
     child_entries = internal_skill_entries(root)
     package_data = normalized_bytes(root / CONTRACT_PATH)
@@ -760,6 +788,7 @@ def verify_artifact(
     contract: dict[str, Any],
     require_clean_source: bool = False,
 ) -> None:
+    require_metadata_sources(root)
     if role not in EXPECTED_PROJECTIONS:
         raise ContractError(f"unknown artifact role: {role}")
     expected_name = contract["generated_projections"][role]["artifact"]
@@ -1203,6 +1232,8 @@ def main(argv: list[str]) -> int:
     args = parse_args(argv)
     root = Path(args.repo_root).resolve()
     try:
+        if args.build or args.verify_artifact or args.install_plugin:
+            require_metadata_sources(root)
         contract = validate_contract(root)
         if args.build:
             paths = build_artifacts(root, Path(args.build).resolve(), contract)

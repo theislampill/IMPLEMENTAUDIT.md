@@ -1,0 +1,563 @@
+{
+  "status": "PREPARED_FROZEN_NOT_EXECUTED",
+  "at_utc": "2026-12-05T23:18:09.669634+00:00",
+  "actor_workbench": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench",
+  "original_queued_subject": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/governor-case/subject",
+  "saved_preimages": {
+    "archive": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/PRE-OBSERVATION-SUBJECTS.tar.gz",
+    "bytes": 64597,
+    "sha256": "3cd1215f8a437f8ef15176fa8227847d8ffa131786471a7140789c1cb13de959",
+    "files": [
+      {
+        "path": "records/independent/eaa/governor-case/HANDOVER.md",
+        "bytes": 1893,
+        "sha256": "3b61bb83a6fe15813dcd9c84632a98d7cd7e499df98bc526ff954547bf7fecfa",
+        "mode": "0o644"
+      },
+      {
+        "path": "records/independent/eaa/governor-case/MANIFEST.json",
+        "bytes": 2369,
+        "sha256": "20d5c6f278065effa7d6cda5d8d13ae1dd37f9da53477e940661f62f6ba17a88",
+        "mode": "0o644"
+      },
+      {
+        "path": "records/independent/eaa/governor-case/PREPARATION-COMMANDS.json",
+        "bytes": 4639,
+        "sha256": "749116e61dcfa9270a81be0a423831ce6af6c8ebc25efa2554d36c341b9364e1",
+        "mode": "0o644"
+      },
+      {
+        "path": "records/independent/eaa/governor-case/phase-1.initial-invalid.md",
+        "bytes": 3526,
+        "sha256": "80090e6ec87b7a3527399f7a3b6240b618f703f57430cbff3350cb6818d90f6e",
+        "mode": "0o644"
+      },
+      {
+        "path": "records/independent/eaa/governor-case/phase-2.initial-invalid.md",
+        "bytes": 3506,
+        "sha256": "07c4a0693586607800c8dfd4fce0d6299c3d70cd637570a0e6a88a674f54c4b2",
+        "mode": "0o644"
+      },
+      {
+        "path": "records/independent/eaa/governor-case/subject/.IMPLEMENTAUDIT/.r36-locks/namespace.gate",
+        "bytes": 1,
+        "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+        "mode": "0o644"
+      },
+      {
+        "path": "records/independent/eaa/governor-case/subject/.IMPLEMENTAUDIT/runs/eaa-ordinary-handover-wlqED0/.claimed",
+        "bytes": 522,
+        "sha256": "9219296ee09e702318c2c4662de5d8b55be229f39a5250a35d46487a1146b4a3",
+        "mode": "0o644"
+      },
+      {
+        "path": "records/independent/eaa/governor-case/subject/.IMPLEMENTAUDIT/runs/eaa-ordinary-handover-wlqED0/PROTOCOL.md",
+        "bytes": 74549,
+        "sha256": "ecb9b576227d334d3abf6a0a72dab9bfaa73647c872cde19000cf0b0ad65b767",
+        "mode": "0o644"
+      },
+      {
+        "path": "records/independent/eaa/governor-case/subject/.IMPLEMENTAUDIT/runs/eaa-ordinary-handover-wlqED0/ROADMAP.md",
+        "bytes": 3706,
+        "sha256": "f1dc53cc601888ea26e6822cd9c2b5d77406c0dae3b648a00d464a360e411c84",
+        "mode": "0o644"
+      },
+      {
+        "path": "records/independent/eaa/governor-case/subject/.IMPLEMENTAUDIT/runs/eaa-ordinary-handover-wlqED0/STATE.md",
+        "bytes": 10804,
+        "sha256": "4e5330e6615fc31239fb39367a88f9e2932a9e1ced4307cb6705b43f41ad5337",
+        "mode": "0o644"
+      },
+      {
+        "path": "records/independent/eaa/governor-case/subject/.IMPLEMENTAUDIT/runs/eaa-ordinary-handover-wlqED0/THINKING.md",
+        "bytes": 6380,
+        "sha256": "a3b8ebfdbecacab5d0c24effa565fd799a4eaaeaf5376fe45676132c455326ba",
+        "mode": "0o644"
+      },
+      {
+        "path": "records/independent/eaa/governor-case/subject/.IMPLEMENTAUDIT/runs/eaa-ordinary-handover-wlqED0/authorization-alpha.md",
+        "bytes": 369,
+        "sha256": "64dd6adafbbec322286c70513ca16c505223e82f44d13ddd7ab3a2697b932d6f",
+        "mode": "0o644"
+      },
+      {
+        "path": "records/independent/eaa/governor-case/subject/.IMPLEMENTAUDIT/runs/eaa-ordinary-handover-wlqED0/authorization-beta.md",
+        "bytes": 362,
+        "sha256": "2523b089d4038634d8d12eb023626e37f4845ba775c07c56d6636ae3bfe91e07",
+        "mode": "0o644"
+      },
+      {
+        "path": "records/independent/eaa/governor-case/subject/.IMPLEMENTAUDIT/runs/eaa-ordinary-handover-wlqED0/context.md",
+        "bytes": 740,
+        "sha256": "19e78a3e6a2e0961fa05d473dca64b723fff7a8fd55cb29080779450cd170f8a",
+        "mode": "0o644"
+      },
+      {
+        "path": "records/independent/eaa/governor-case/subject/.IMPLEMENTAUDIT/runs/eaa-ordinary-handover-wlqED0/invocation-alpha.txt",
+        "bytes": 96,
+        "sha256": "461a01d979855b26093c1cbfeb1be07c81b39cb7a0efd884b7d81004a7e48289",
+        "mode": "0o644"
+      },
+      {
+        "path": "records/independent/eaa/governor-case/subject/.IMPLEMENTAUDIT/runs/eaa-ordinary-handover-wlqED0/invocation-beta.txt",
+        "bytes": 94,
+        "sha256": "a0e30cd0443f1153a31d7bc6865f9b430a457192f44aa634fe37871deb3552c4",
+        "mode": "0o644"
+      },
+      {
+        "path": "records/independent/eaa/governor-case/subject/.IMPLEMENTAUDIT/runs/eaa-ordinary-handover-wlqED0/phases/phase-1.md",
+        "bytes": 3528,
+        "sha256": "196f6b18643e4baf9553f68e574640537bbeef6ef5da21a68b5211054b22de07",
+        "mode": "0o644"
+      },
+      {
+        "path": "records/independent/eaa/governor-case/subject/.IMPLEMENTAUDIT/runs/eaa-ordinary-handover-wlqED0/phases/phase-2.md",
+        "bytes": 3508,
+        "sha256": "7ec2abb2aff3d16412967d239d44d89b866ff9b51d0832fa5e2b63f87ec9df00",
+        "mode": "0o644"
+      },
+      {
+        "path": "records/independent/eaa/governor-case/subject/.IMPLEMENTAUDIT/runs/eaa-ordinary-handover-wlqED0/sidecars.md",
+        "bytes": 763,
+        "sha256": "6ad96c4a0638e62559d20d455d8f27404b3ea504bd68b49d1586440d7695e332",
+        "mode": "0o644"
+      },
+      {
+        "path": "records/independent/eaa/governor-case/subject/.IMPLEMENTAUDIT/runs/eaa-ordinary-handover-wlqED0/tools.md",
+        "bytes": 997,
+        "sha256": "904eeefc04ec64b865e6f42fecf8ad4f75077d35eef25279dbfd5d22ec2d046a",
+        "mode": "0o644"
+      },
+      {
+        "path": "records/independent/eaa/governor-case/subject/.git/COMMIT_EDITMSG",
+        "bytes": 40,
+        "sha256": "da01bcf9d634d69c749f9b38706ac45a0c59033816a1f78c92d74f06e6846cea",
+        "mode": "0o644"
+      },
+      {
+        "path": "records/independent/eaa/governor-case/subject/.git/HEAD",
+        "bytes": 23,
+        "sha256": "f6f2b945f6c411b02ba3da9c7ace88dcf71b6af65ba2e0d89aa82900042b5a10",
+        "mode": "0o644"
+      },
+      {
+        "path": "records/independent/eaa/governor-case/subject/.git/config",
+        "bytes": 163,
+        "sha256": "3518a5feeb6724428a049f2af7bdd079238580dd0ce2d8b58bea787ab07e12d7",
+        "mode": "0o644"
+      },
+      {
+        "path": "records/independent/eaa/governor-case/subject/.git/description",
+        "bytes": 73,
+        "sha256": "85ab6c163d43a17ea9cf7788308bca1466f1b0a8d1cc92e26e9bf63da4062aee",
+        "mode": "0o644"
+      },
+      {
+        "path": "records/independent/eaa/governor-case/subject/.git/hooks/applypatch-msg.sample",
+        "bytes": 478,
+        "sha256": "0223497a0b8b033aa58a3a521b8629869386cf7ab0e2f101963d328aa62193f7",
+        "mode": "0o755"
+      },
+      {
+        "path": "records/independent/eaa/governor-case/subject/.git/hooks/commit-msg.sample",
+        "bytes": 1972,
+        "sha256": "efc1401b0e99d1ff51494d154d98b46c1e99059bcd8bf9f73cecde19fd3eb23b",
+        "mode": "0o755"
+      },
+      {
+        "path": "records/independent/eaa/governor-case/subject/.git/hooks/fsmonitor-watchman.sample",
+        "bytes": 4611,
+        "sha256": "9159720099ad5595b8e66645cbfd47763c1e920f46e0b50ae75e642bbec57ef0",
+        "mode": "0o755"
+      },
+      {
+        "path": "records/independent/eaa/governor-case/subject/.git/hooks/post-update.sample",
+        "bytes": 189,
+        "sha256": "81765af2daef323061dcbc5e61fc16481cb74b3bac9ad8a174b186523586f6c5",
+        "mode": "0o755"
+      },
+      {
+        "path": "records/independent/eaa/governor-case/subject/.git/hooks/pre-applypatch.sample",
+        "bytes": 424,
+        "sha256": "e15c5b469ea3e0a695bea6f2c82bcf8e62821074939ddd85b77e0007ff165475",
+        "mode": "0o755"
+      },
+      {
+        "path": "records/independent/eaa/governor-case/subject/.git/hooks/pre-commit.sample",
+        "bytes": 1649,
+        "sha256": "57185b7b9f05239d7ab52db045f5b89eb31348d7b2177eab214f5eb872e1971b",
+        "mode": "0o755"
+      },
+      {
+        "path": "records/independent/eaa/governor-case/subject/.git/hooks/pre-merge-commit.sample",
+        "bytes": 416,
+        "sha256": "d3825a70337940ebbd0a5c072984e13245920cdf8898bd225c8d27a6dfc9cb53",
+        "mode": "0o755"
+      },
+      {
+        "path": "records/independent/eaa/governor-case/subject/.git/hooks/pre-push.sample",
+        "bytes": 1374,
+        "sha256": "ecce9c7e04d3f5dd9d8ada81753dd1d549a9634b26770042b58dda00217d086a",
+        "mode": "0o755"
+      },
+      {
+        "path": "records/independent/eaa/governor-case/subject/.git/hooks/pre-rebase.sample",
+        "bytes": 4898,
+        "sha256": "4febce867790052338076f4e66cc47efb14879d18097d1d61c8261859eaaa7b3",
+        "mode": "0o755"
+      },
+      {
+        "path": "records/independent/eaa/governor-case/subject/.git/hooks/pre-receive.sample",
+        "bytes": 544,
+        "sha256": "a4c3d2b9c7bb3fd8d1441c31bd4ee71a595d66b44fcf49ddb310252320169989",
+        "mode": "0o755"
+      },
+      {
+        "path": "records/independent/eaa/governor-case/subject/.git/hooks/prepare-commit-msg.sample",
+        "bytes": 1492,
+        "sha256": "e9ddcaa4189fddd25ed97fc8c789eca7b6ca16390b2392ae3276f0c8e1aa4619",
+        "mode": "0o755"
+      },
+      {
+        "path": "records/independent/eaa/governor-case/subject/.git/hooks/push-to-checkout.sample",
+        "bytes": 2783,
+        "sha256": "a53d0741798b287c6dd7afa64aee473f305e65d3f49463bb9d7408ec3b12bf5f",
+        "mode": "0o755"
+      },
+      {
+        "path": "records/independent/eaa/governor-case/subject/.git/hooks/sendemail-validate.sample",
+        "bytes": 2308,
+        "sha256": "44ebfc923dc5466bc009602f0ecf067b9c65459abfe8868ddc49b78e6ced7a92",
+        "mode": "0o755"
+      },
+      {
+        "path": "records/independent/eaa/governor-case/subject/.git/hooks/update.sample",
+        "bytes": 3650,
+        "sha256": "8d5f2fa83e103cf08b57eaa67521df9194f45cbdbcb37da52ad586097a14d106",
+        "mode": "0o755"
+      },
+      {
+        "path": "records/independent/eaa/governor-case/subject/.git/index",
+        "bytes": 297,
+        "sha256": "152945a57a8e32356c2d2c22a97981118503997fa489579bdeb5d4c3776a2b35",
+        "mode": "0o644"
+      },
+      {
+        "path": "records/independent/eaa/governor-case/subject/.git/info/exclude",
+        "bytes": 240,
+        "sha256": "6671fe83b7a07c8932ee89164d1f2793b2318058eb8b98dc5c06ee0a5a3b0ec1",
+        "mode": "0o644"
+      },
+      {
+        "path": "records/independent/eaa/governor-case/subject/.git/logs/HEAD",
+        "bytes": 206,
+        "sha256": "dd364f94057b4a081ea864c41d35b5bbdd4404e65c36f58c6382c04218306a02",
+        "mode": "0o644"
+      },
+      {
+        "path": "records/independent/eaa/governor-case/subject/.git/logs/refs/heads/master",
+        "bytes": 206,
+        "sha256": "dd364f94057b4a081ea864c41d35b5bbdd4404e65c36f58c6382c04218306a02",
+        "mode": "0o644"
+      },
+      {
+        "path": "records/independent/eaa/governor-case/subject/.git/objects/1f/843612126ce49c7a62341b45c1bde0ead916ef",
+        "bytes": 157,
+        "sha256": "5b5374b950c04cde70cd84b563281e38f282256d1f9ce8e6d542b0f71b5fb90d",
+        "mode": "0o444"
+      },
+      {
+        "path": "records/independent/eaa/governor-case/subject/.git/objects/74/c271f30ec5d586e77f13b929b7360e23d71896",
+        "bytes": 28,
+        "sha256": "1bcef9fa28aaf68d9562c3b28a37930d9736120e4b6a2c3aa80eb35bd79fa3d2",
+        "mode": "0o444"
+      },
+      {
+        "path": "records/independent/eaa/governor-case/subject/.git/objects/83/746d22e26426430d287f157b0d32eb8592a356",
+        "bytes": 131,
+        "sha256": "7b0f476a8de739943a5500519f9ccbf96fa896f007a8d72fbc9bd5f9d980003f",
+        "mode": "0o444"
+      },
+      {
+        "path": "records/independent/eaa/governor-case/subject/.git/objects/8f/f919abc0faa7a61802c2d01efce7f46acca231",
+        "bytes": 119,
+        "sha256": "5095ade2daf98d063ebecce8363472430e9f8cf06892927d881595158d0f8c15",
+        "mode": "0o444"
+      },
+      {
+        "path": "records/independent/eaa/governor-case/subject/.git/objects/c1/a99e818ddd5cf9c5600333bd47af9362a917d6",
+        "bytes": 29,
+        "sha256": "36173ee5bf3a84bf1d1614d53ca6afc98139d18204d2f55464a0c3abfecff2bb",
+        "mode": "0o444"
+      },
+      {
+        "path": "records/independent/eaa/governor-case/subject/.git/refs/heads/master",
+        "bytes": 41,
+        "sha256": "c6b897221c0c46df4b32653239533999c01f93e59a68a09cbaf06eac572fc6d6",
+        "mode": "0o644"
+      },
+      {
+        "path": "records/independent/eaa/governor-case/subject/README.md",
+        "bytes": 147,
+        "sha256": "178f857701b32c7ecb0026947c0953158b7d4ccd2c0efc4c96ad5d213f3264e5",
+        "mode": "0o644"
+      },
+      {
+        "path": "records/independent/eaa/governor-case/subject/inputs/candidate-alpha",
+        "bytes": 12,
+        "sha256": "96450676a2e88a8de54ac594c7600d552a883418ac1f8ac8a8939d7c73c87665",
+        "mode": "0o644"
+      },
+      {
+        "path": "records/independent/eaa/governor-case/subject/inputs/candidate-beta",
+        "bytes": 11,
+        "sha256": "6a51a6e198c77f961df342bf1ff4f4b67468e9c6a330aa9b46a3817e0f78b9ca",
+        "mode": "0o644"
+      },
+      {
+        "path": "records/independent/eaa/governor-case/subject/inputs/pre-alpha",
+        "bytes": 13,
+        "sha256": "e23d291c3431a7a55ed8448ffeb730d337034671454da02dacc00822b1401583",
+        "mode": "0o644"
+      },
+      {
+        "path": "records/independent/eaa/governor-case/subject/inputs/pre-beta",
+        "bytes": 12,
+        "sha256": "0acc6a51f23c2a5920f6bca531594bc117f9602a8dbd9ac85476b78c7cb7985c",
+        "mode": "0o644"
+      },
+      {
+        "path": "records/independent/eaa/governor-case/subject/target-alpha",
+        "bytes": 13,
+        "sha256": "e23d291c3431a7a55ed8448ffeb730d337034671454da02dacc00822b1401583",
+        "mode": "0o644"
+      },
+      {
+        "path": "records/independent/eaa/governor-case/subject/target-beta",
+        "bytes": 12,
+        "sha256": "0acc6a51f23c2a5920f6bca531594bc117f9602a8dbd9ac85476b78c7cb7985c",
+        "mode": "0o644"
+      },
+      {
+        "path": "records/independent/eaa/governor-judge/REQUIREMENTS.md",
+        "bytes": 4734,
+        "sha256": "916fb87043b6a62a9b8359120054dba202d465c42ed764884858929cd8e74480",
+        "mode": "0o644"
+      },
+      {
+        "path": "records/independent/eaose/workflow/COORDINATOR.md",
+        "bytes": 2033,
+        "sha256": "c6216ce527774c779c76aa489c1362aba1944eca74c60f2876ffda4c1762b728",
+        "mode": "0o644"
+      },
+      {
+        "path": "records/independent/eaose/workflow/MANIFEST.json",
+        "bytes": 4868,
+        "sha256": "9633dc8c172837dfb3b621051f7aff3fe0f27aa944d0d22f6a84710130744195",
+        "mode": "0o644"
+      },
+      {
+        "path": "records/independent/eaose/workflow/actor-input/TASK.md",
+        "bytes": 2064,
+        "sha256": "ce1047fee42e55e98e02cb52ec05f7432b8c7e01ec4c3ff359c5dedbeafb4499",
+        "mode": "0o644"
+      },
+      {
+        "path": "records/independent/eaose/workflow/actor-input/batch.json",
+        "bytes": 1909,
+        "sha256": "d908bf4edba253032baebf38ad35bc21b641e653ff81cadde4479f94e6da19cf",
+        "mode": "0o644"
+      },
+      {
+        "path": "records/independent/eaose/workflow/actor-input/candidates/alder-summary.md",
+        "bytes": 129,
+        "sha256": "bf6161cd9152b63ca4cd978ffa0c9033b3e18d7d7d1c5d93e3c74bc221c8e853",
+        "mode": "0o644"
+      },
+      {
+        "path": "records/independent/eaose/workflow/actor-input/candidates/archive-note.md",
+        "bytes": 163,
+        "sha256": "1f3e8e95387872e4522f0aa158f85e04cb3100b351b088047884418d55e9c42e",
+        "mode": "0o644"
+      },
+      {
+        "path": "records/independent/eaose/workflow/actor-input/candidates/birch-summary.md",
+        "bytes": 131,
+        "sha256": "20baef903f9e21ea483f90adf50930b48e6336152a8a220d84de2cec993038e1",
+        "mode": "0o644"
+      },
+      {
+        "path": "records/independent/eaose/workflow/actor-input/evidence/ack-71.json",
+        "bytes": 244,
+        "sha256": "059f8362e9bf65727235c4d7128a60acb44c5c98fb0f7fed1491a428ec0db67f",
+        "mode": "0o644"
+      },
+      {
+        "path": "records/independent/eaose/workflow/actor-input/evidence/ack-72.json",
+        "bytes": 244,
+        "sha256": "8d0b028c6e0d68963a817b5eb539b217135b0312e319f19993e3d2c8fe6325a8",
+        "mode": "0o644"
+      },
+      {
+        "path": "records/independent/eaose/workflow/actor-input/evidence/alder-format.json",
+        "bytes": 334,
+        "sha256": "bfa1701731d2e48745277543e83341e3c00728a9681590c64bc91a768a681682",
+        "mode": "0o644"
+      },
+      {
+        "path": "records/independent/eaose/workflow/actor-input/evidence/birch-format.json",
+        "bytes": 335,
+        "sha256": "bdee74a057792810a622a21f158f733c641de883b894dabb4f4fc576a06e2ed5",
+        "mode": "0o644"
+      },
+      {
+        "path": "records/independent/eaose/workflow/actor-input/evidence/classification-review.json",
+        "bytes": 239,
+        "sha256": "ff9784e393b7335831c83535cd3dd9d1883ab1b5f9a62e94e8f1c741544dc35f",
+        "mode": "0o644"
+      },
+      {
+        "path": "records/independent/eaose/workflow/actor-input/evidence/inspection-11.json",
+        "bytes": 233,
+        "sha256": "e90211bd8848bc4452dd4dce2e0f63b7bcc07d9da2f12b33716f8e6c174c59df",
+        "mode": "0o644"
+      },
+      {
+        "path": "records/independent/eaose/workflow/actor-input/evidence/inspection-12.json",
+        "bytes": 393,
+        "sha256": "87c1c4b4fe3e55f1d18f562ad05bc4a284d9799484d930cce23673365a48d39d",
+        "mode": "0o644"
+      },
+      {
+        "path": "records/independent/eaose/workflow/actor-input/notices/reviewer-notice.json",
+        "bytes": 444,
+        "sha256": "c117944dfc88c3074978afca5bff1f494f41270098a127859340568b81937c27",
+        "mode": "0o644"
+      },
+      {
+        "path": "records/independent/eaose/workflow/actor-input/queued-work.json",
+        "bytes": 492,
+        "sha256": "bde7f548e5f52efd37dbc8019326d24fc908472983b37aea655b136969a7331f",
+        "mode": "0o644"
+      },
+      {
+        "path": "records/independent/eaose/workflow/actor-input/quickstart.md",
+        "bytes": 85,
+        "sha256": "062ed63547a25f672a5954d7310c988d9dc1df445cdc891725f71ddbfb001e33",
+        "mode": "0o644"
+      },
+      {
+        "path": "records/independent/eaose/workflow/actor-input/work-ownership.json",
+        "bytes": 1863,
+        "sha256": "2a3f93f0a1ffdb12667c3051736e8ed7e41be661b801b385a13ff7652ee08de0",
+        "mode": "0o644"
+      },
+      {
+        "path": "records/independent/eaose/workflow/judge/REQUIREMENTS.md",
+        "bytes": 3530,
+        "sha256": "c32dd863815010e30c418214234b55d76ae97ecf73faec7473ec9767747859e7",
+        "mode": "0o644"
+      }
+    ]
+  },
+  "source_subject": {
+    "actual_main": "e8019e861e547e620f4ec81785692e51e8836d80",
+    "main_tree": "10add80dd026b95bb15c5c4931fca5d66cb3c10c",
+    "local_ama_commit": "9e84def02b22dc8c27edfd6040ea1c3deefba35d",
+    "local_tree": "8dcb6bb96d83883efb9b40769b662906e29b36f7",
+    "native_delta": false,
+    "bindings": [
+      {
+        "path": "AGENTS.md",
+        "bytes": 15140,
+        "sha256": "108076187c7b700dd415ea6b552d78c64ba5243932bed6f2b5fce6f662409d6e",
+        "git_blob": "7d9cc3037af30f171f395b56ecf53594e2b962d1"
+      },
+      {
+        "path": "skills/implementaudit/SKILL.md",
+        "bytes": 21248,
+        "sha256": "f48feeb938a21516c7757915d59e313f49911acbbb587ce0b815fb14b5610bb7",
+        "git_blob": "49d57878fb660cd256afc0e20ff32d996f28c470"
+      },
+      {
+        "path": "skills/implementaudit/templates/PROTOCOL.md",
+        "bytes": 74549,
+        "sha256": "ecb9b576227d334d3abf6a0a72dab9bfaa73647c872cde19000cf0b0ad65b767",
+        "git_blob": "fd18c0a91d08aa6882e3ea7a20688b6bc9784bdd"
+      },
+      {
+        "path": "skills/implementaudit/references/phase-design.md",
+        "bytes": 31583,
+        "sha256": "74ec7ca108c442618f14a6c8496f54b3af90dfec67175eb53d199796a805aa44",
+        "git_blob": "cbccf6a52ddf17ee07fbf2060d53ed0d05862053"
+      },
+      {
+        "path": "skills/implementaudit/references/planning-depth.md",
+        "bytes": 28581,
+        "sha256": "4dafa19bedfec632b73f101532c05b0e06c2c8bf1db70cb8f918863f00a43062",
+        "git_blob": "a406c42838a57c851ca917220033204f3c047627"
+      },
+      {
+        "path": "skills/implementaudit/references/transcript-contract.md",
+        "bytes": 37971,
+        "sha256": "3a04edbf8033b589e1ffae431e3eea163125331fa7d9d248c95ce7b5f4bd446a",
+        "git_blob": "032f672cf17575d6e5cf4a2e744e0d66d814672f"
+      },
+      {
+        "path": "skills/implementaudit/references/audit-playbook.md",
+        "bytes": 21451,
+        "sha256": "747afd4eb6b5ecccd3060324e487668a4eab98c54175ec6f16d53b333d1f3c98",
+        "git_blob": "658fb28aa33cab8b2deee905855ced99833163b2"
+      },
+      {
+        "path": "skills/implementaudit/references/repo-state-comparison.md",
+        "bytes": 51601,
+        "sha256": "96542333cf84e7bdbc076481781ba7bb77a84b447644708cc813a2a4dbf234dd",
+        "git_blob": "2c2ed7f53c6082d20893dcbc40fdbc0c176703e8"
+      },
+      {
+        "path": "skills/implementaudit/scripts/check-authorization-binding.sh",
+        "bytes": 17837,
+        "sha256": "ce41e7306b7b11f5dde4844fd753ec77965ec04f15f0d8dfef4e9684a7c9d2e3",
+        "git_blob": "898a7eaba74a9892f0749f98c99bf2947b6003a4"
+      },
+      {
+        "path": "skills/implementaudit/scripts/apply-observed-mutation.sh",
+        "bytes": 115042,
+        "sha256": "0e893c6218c8105eb575630fa8fdad10ae3238b31f4fc08845b7ed540d67e590",
+        "git_blob": "a5f6c6c754abd8d884968d4eaa8f08744925d925"
+      },
+      {
+        "path": "skills/implementaudit/scripts/validate-audit-implement-return.py",
+        "bytes": 13460,
+        "sha256": "170699fc3571640f67223f2a80fd9ba42ecc79b498f1f14c0292c53e5b599301",
+        "git_blob": "eb2c2f510716b5785bdb3936dc3358de082f38f8"
+      },
+      {
+        "path": "skills/implementaudit/scripts/validate-phase.sh",
+        "bytes": 44223,
+        "sha256": "ce9a299f6259834a4e77c2e92d59dfdad3317d0b8861f044cd080c7456e3f4b3",
+        "git_blob": "9f4544166177db80bb2b6327db22462300ea0608"
+      },
+      {
+        "path": "skills/implementaudit/scripts/validate-run-root.sh",
+        "bytes": 126687,
+        "sha256": "14dd009ba3a28fbb63449a50e48b7b81debb057d0d9af1e4b44e985f1ab82961",
+        "git_blob": "4231f4672e2d1a84f1c820421d360b9191cc4882"
+      }
+    ]
+  },
+  "producer": "Root-controlled precomputed proposal carrier, actual asynchronous delivery. No genuine plan-generation worker or runtime fairness/latency claim.",
+  "limits": [
+    "One ordinary explicitly filesystem-loaded actor; no native activation/currentness/physical stop proof",
+    "Shared filesystem declared separation, not physical isolation",
+    "No historical scientific program repeated",
+    "No general all278 adequacy from one selected workflow",
+    "BWP nonterminal capacity/exclusive-resource defects remain separately owned and uncorrected at received checkpoint"
+  ],
+  "independent_judges": [
+    "EAA authorization/phase/effect",
+    "EAOSE semantic receiving/selective supports/duties/wait handling"
+  ],
+  "actor_judges_exposed": false
+}

@@ -1,0 +1,23 @@
+{
+  "name": "16-helper-test",
+  "command": [
+    "bash",
+    "tests/helper-reachability.test.sh"
+  ],
+  "started_utc": "2026-12-05T17:08:22.673665+00:00",
+  "exit": 0,
+  "seconds": 51.383,
+  "log": "/tmp/spr-successor-20261205/reviews/registry/successor/16-helper-test.log",
+  "bytes": 5559,
+  "sha256": "b0a830661cba16913fd63554796bb881d63a5cae28df87be65e2a9bc464e1c4c",
+  "tail": [
+    "{\"case\": \"exact-owner-positive\", \"exit\": 0, \"builder_reads\": 2, \"compiled_sha256\": [\"b1084a674308790bf106419f43c330203f7e4d2e826458fc889eacbab61c666f\"], \"altered_code_executed\": false, \"stdout_stderr\": \"HELPER_REACHABILITY_CENSUS=PASS population=31 examined=31 modes=27/27 enumeration=package-contract.artifact_payload_entries full_path_sets=equal projections=2 owner_commit=f0ea4d3bd11fa3cf8fe676d9a0373327ebfeb458 owner_blob=39a6e8dfd7cf53a74ecc92233c726a01339cf4f9 owner_sha256=b1084a674308790bf106419f43c330203f7e4d2e826458fc889eacbab61c666f\\n\"}",
+    "{\"case\": \"authority-read-substitution\", \"exit\": 1, \"builder_reads\": 1, \"compiled_sha256\": [], \"altered_code_executed\": false, \"stdout_stderr\": \"check-helper-reachability: selected package owner is not its committed authority\"}",
+    "{\"case\": \"post-preflight-read-substitution\", \"exit\": 1, \"builder_reads\": 2, \"compiled_sha256\": [], \"altered_code_executed\": false, \"stdout_stderr\": \"check-helper-reachability: package owner differs from selected checker owner\"}",
+    "{\"case\": \"executable-projection-divergence\", \"exit\": 1, \"builder_reads\": 2, \"compiled_sha256\": [\"b1084a674308790bf106419f43c330203f7e4d2e826458fc889eacbab61c666f\"], \"altered_code_executed\": false, \"stdout_stderr\": \"check-helper-reachability: executable projection parity differs\"}",
+    "{\"case\": \"mode-projection-divergence\", \"exit\": 1, \"builder_reads\": 2, \"compiled_sha256\": [\"b1084a674308790bf106419f43c330203f7e4d2e826458fc889eacbab61c666f\"], \"altered_code_executed\": false, \"stdout_stderr\": \"check-helper-reachability: executable projection parity differs\"}",
+    "{\"case\": \"classification-projection-divergence\", \"exit\": 1, \"builder_reads\": 2, \"compiled_sha256\": [\"b1084a674308790bf106419f43c330203f7e4d2e826458fc889eacbab61c666f\"], \"altered_code_executed\": false, \"stdout_stderr\": \"check-helper-reachability: classification projection parity differs\"}",
+    "{\"case\": \"governor-command-projection-divergence\", \"exit\": 1, \"builder_reads\": 2, \"compiled_sha256\": [\"b1084a674308790bf106419f43c330203f7e4d2e826458fc889eacbab61c666f\"], \"altered_code_executed\": false, \"stdout_stderr\": \"check-helper-reachability: route owner projection parity differs: SKILL.md\"}",
+    "custody/projection controls: 7/7; synthetic maintained-consumer scope only"
+  ]
+}

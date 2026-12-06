@@ -1,0 +1,54 @@
+{
+  "schema": "spr.actual-filing-readback.v1",
+  "constituent": "SPR-L2",
+  "identifier": "R-0047",
+  "issue": 338,
+  "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/338",
+  "title": "R-0047 — [SPR-L2] Evolved Programming Language Theory — Preserve query-specific semantics and qualified native composition",
+  "state": "open",
+  "created_at": "2026-12-05T16:22:58Z",
+  "body_utf8_bytes": 57889,
+  "body_sha256": "43ac2de592abee2cc5a7fa11f14fadd7cb69a4a5b2a67f1b2ae5ea324b6ee81e",
+  "complete_body_match": true,
+  "comments": [
+    {
+      "name": "SPR-L2-Specification-Part2.md",
+      "id": 7441265273,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/338#issuecomment-7441265273",
+      "complete_body_match": true
+    },
+    {
+      "name": "SPR-L2-Scientific-Annex.md",
+      "id": 7441265907,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/338#issuecomment-7441265907",
+      "complete_body_match": true
+    },
+    {
+      "name": "SPR-L2-Current-Execution-Part1.md",
+      "id": 7441266517,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/338#issuecomment-7441266517",
+      "complete_body_match": true
+    },
+    {
+      "name": "SPR-L2-Current-Execution-Part2.md",
+      "id": 7441267041,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/338#issuecomment-7441267041",
+      "complete_body_match": true
+    },
+    {
+      "name": "SPR-L2-Depth-Comparison.md",
+      "id": 7441267600,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/338#issuecomment-7441267600",
+      "complete_body_match": true
+    },
+    {
+      "name": "independent-review",
+      "id": 7441268162,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/338#issuecomment-7441268162",
+      "complete_body_match": true
+    }
+  ],
+  "complete_comment_matches": true,
+  "reviewed_packet_commit": "5bff0fbe7b0f79bcfb9da06e3dfad86762898e56",
+  "scope": "Actual OPEN creation and complete first readback; final cross-constituent destination binding and accepting decisions remain separate."
+}

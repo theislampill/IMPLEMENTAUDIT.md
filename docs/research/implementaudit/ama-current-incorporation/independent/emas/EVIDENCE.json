@@ -1,0 +1,443 @@
+{
+  "status": "SOURCE_INSPECTION_AND_ATTRIBUTED_REUSED_EVIDENCE_NOT_ACCEPTANCE",
+  "created_utc": "2026-12-05T23:26:52.643545+00:00",
+  "reviewer": "/root/ama_independent_emas_challenge",
+  "inputs": [
+    {
+      "path": "repo/AGENTS.md",
+      "bytes": 15140,
+      "sha256": "108076187c7b700dd415ea6b552d78c64ba5243932bed6f2b5fce6f662409d6e"
+    },
+    {
+      "path": "ama-launch/AMA-Standalone-Executor-Commission.md",
+      "bytes": 50080,
+      "sha256": "3cef7785166f4b0f0ab12f75a1d5c130c9ce8a7c902a828dffd3ea4b975501aa"
+    },
+    {
+      "path": "ama-launch/AMA-Independent-Final-Review.md",
+      "bytes": 18806,
+      "sha256": "e3fff12bdbc9ab7118dae7976a3f97e2e27be74f0bc99adbeaf2c6fc7b7237ae"
+    },
+    {
+      "path": "records/ADVERSARIAL-CHALLENGE.md",
+      "bytes": 5742,
+      "sha256": "d2c7312f1ed9c89e6e893d68456195b7f746a20e7062128932f960307294dc7f"
+    },
+    {
+      "path": "records/receipts/OWNER-ADVERSARIAL-DIRECTIVE.md",
+      "bytes": 1542,
+      "sha256": "91c7d8f11287123e27fc41e95fda02aa686651a81a3ab1410721db286b2b39f4"
+    },
+    {
+      "path": "records/l2/L2-76-identity-matrix.json",
+      "bytes": 2371568,
+      "sha256": "3546b6cab45b5850556e519b68c8bbc6f8204c29e64a012b9e4f4183d6b26ea2"
+    },
+    {
+      "path": "records/l2/L2-findings.md",
+      "bytes": 29328,
+      "sha256": "b3cec5781cbd261d89b58ce3260a12f7a7207364ea78c07d952bbf1e14fe72f2"
+    },
+    {
+      "path": "records/l2/semantic-read-mask.json",
+      "bytes": 126719,
+      "sha256": "881ee2e538d315257284405b8c49deaca52c2c16ea9e7738445d07723df62563"
+    },
+    {
+      "path": "records/l2/current-evidence-profiles.json",
+      "bytes": 25748,
+      "sha256": "d6c096c2469798f82b78cc8c5e41d2482b1408e205ef5a6e984cbe7b41fd8501"
+    },
+    {
+      "path": "records/l2/existing-consumer-evidence.json",
+      "bytes": 2041,
+      "sha256": "03bd4a78f5fcd0fd8265652af71bc02851be78f04f5daf61032ab4755f5c269f"
+    },
+    {
+      "path": "records/l2/existing-consumer-cases.log",
+      "bytes": 1650,
+      "sha256": "75442fe34769e795fe5f70a8801abc699c5333acbe8f6e4638d2657e6f7e97b3"
+    },
+    {
+      "path": "records/coordination/bwp-7446476959.json",
+      "bytes": 10488,
+      "sha256": "bd50c6cf8e92bb90215c72f7ef14f84d4a5f664274328d21b13d0cc79a238fb8"
+    },
+    {
+      "path": "records/independent/spr-applicability/SPR-APPLICABILITY-REVIEW.md",
+      "bytes": 28561,
+      "sha256": "b449448066371261e86c8386370e1e608f3330219952ad4780bd3853d533ab8e"
+    },
+    {
+      "path": "records/synthesis/attribution/ATTRIBUTION-RECEIVING.md",
+      "bytes": 37670,
+      "sha256": "973d405f3aaff69778b27fd71a45360fb61b4841de43737e82b7d182d05f4770"
+    },
+    {
+      "path": "records/synthesis/attribution/attribution-416-dispositions.json",
+      "bytes": 7614323,
+      "sha256": "53b917d28c1155dec8067e53ca931f8373c956f71fff076128876c8e62daf413"
+    },
+    {
+      "path": "records/synthesis/attribution/native-owner-assessments.json",
+      "bytes": 137409,
+      "sha256": "d574ad61f68198fe554e41f61da970f5dc8f34f380a88a0e37cdb9c57ff486a7"
+    },
+    {
+      "path": "records/synthesis/attribution/independent-challenge-targets.json",
+      "bytes": 275896,
+      "sha256": "f4a8698a59bf464fa9c77b197195127ebe2be7d3db42e45990f2133bb9c21fb6"
+    },
+    {
+      "path": "records/independent/emas/consumer-crosscheck/CROSSCHECK.json",
+      "bytes": 16021,
+      "sha256": "658a0d22721229068143652cff92b756c002873548651581bc9952d1a979bff8"
+    },
+    {
+      "path": "records/independent/emas/consumer-crosscheck/SEAL.json",
+      "bytes": 312,
+      "sha256": "ed495ddbaa1b5823e4d8b32d6c49f0cebc940b3128f8396a613ac966c3dbb72e"
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/research/AMA-L2/r1/REQUALIFICATION_REPORT.md",
+      "bytes": 39625,
+      "sha256": "8d685e15609799c23bc47b6f7c0a8562a7a3fbe2f1524f249e89e79fe43292e3"
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/REVIEW_REPORT.md",
+      "bytes": 31889,
+      "sha256": "2f48574badc8c9dfdda63d53ce15a84970efa69ca5686eaf65137a59e6b9bd1d"
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/REVIEW_RECEIPT.json",
+      "bytes": 19883,
+      "sha256": "c28b0984c23f6d4dc7aad8a3f814da01775325431e2b2d939d1eab1aba52f85f"
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/READ_MASK.json",
+      "bytes": 46917,
+      "sha256": "cac55f97b8242048f7cb00320f62322489876133bbc1d562f31a1b18613742d5"
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/SOURCE_MASK.json",
+      "bytes": 72946,
+      "sha256": "9a28d852fa965c6315552870140b1df77144eb872bd0b00d47669c3ddcbb1b16"
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/adversarial/r1/REVIEW_REPORT.md",
+      "bytes": 37636,
+      "sha256": "6c2d5356463f878d751fefa3ad0ca87ecdf5dcc9fc998a6a8a9cbc9086ccd767"
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/adversarial/r1/REVIEW_RECEIPT.json",
+      "bytes": 13493,
+      "sha256": "bf128cde04f483535ad6cb19c01cc9e9b2b851b753d311875fb16b268a17aabe"
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/adversarial/r1/READ_MASK.json",
+      "bytes": 81566,
+      "sha256": "e0aabef12901bbe83cd22fc8c2af7005151789c54e5c12be4c2158be8aaf671b"
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/adversarial/r1/SOURCE_MASK.json",
+      "bytes": 169998,
+      "sha256": "1020a883dd068c5a1a86b1dd359662ad1386286ff11e5c9a4f1b6b5c7e43f12b"
+    }
+  ],
+  "native_bindings": [
+    {
+      "path": "scripts/check-auto-loom-coverage.py",
+      "bytes": 9696,
+      "sha256": "3607a7a7b78848017ccf5adc4f4940cafdda55bbc51e723226482f2e15cebe02",
+      "git_blob": "2ab7671676a7a39d5092d6cf85a244fd608818c6",
+      "equal_to_received_main": true,
+      "equal_to_prior_test_base": true,
+      "semantic_read_credit": "Only READ_MASK.json declared scope; exact hashing is not semantic reading."
+    },
+    {
+      "path": "scripts/operational-evidence.py",
+      "bytes": 444227,
+      "sha256": "91f2eeaeb3adc44847991913a83fec1fcda47a93d58e55a7849eafbfd0b969e2",
+      "git_blob": "00d202a840ad55591ee7aa8018c28acb4e320be2",
+      "equal_to_received_main": true,
+      "equal_to_prior_test_base": true,
+      "semantic_read_credit": "Only READ_MASK.json declared scope; exact hashing is not semantic reading."
+    },
+    {
+      "path": "scripts/work-graph-completion.py",
+      "bytes": 31121,
+      "sha256": "76ca102835bc6e766556e4241822d80d5aa5b5b2a18195feb6631edefdd80038",
+      "git_blob": "456c8d98af9f94d8ddbc2d2615bef16aae168a6d",
+      "equal_to_received_main": true,
+      "equal_to_prior_test_base": true,
+      "semantic_read_credit": "Only READ_MASK.json declared scope; exact hashing is not semantic reading."
+    },
+    {
+      "path": "scripts/work-graph-continuity-transport.py",
+      "bytes": 115824,
+      "sha256": "45db9d8813e6c75ef3a9c71ac82b7fdbbc5464d26af6842479c5e985e99222c0",
+      "git_blob": "ffa8fd6e750dea4c74267c696ca41897d9ff6da3",
+      "equal_to_received_main": true,
+      "equal_to_prior_test_base": true,
+      "semantic_read_credit": "Only READ_MASK.json declared scope; exact hashing is not semantic reading."
+    },
+    {
+      "path": "skills/audit-andon/SKILL.md",
+      "bytes": 2950,
+      "sha256": "15beaf5a6209000d1f2dbfd23ba0aa29cce425cf01dcd7fd9b4804d4e0e7bd68",
+      "git_blob": "fb0906e2d66c5cd918dae1de571f40245d787be5",
+      "equal_to_received_main": true,
+      "equal_to_prior_test_base": true,
+      "semantic_read_credit": "Only READ_MASK.json declared scope; exact hashing is not semantic reading."
+    },
+    {
+      "path": "skills/audit-assess/SKILL.md",
+      "bytes": 2039,
+      "sha256": "6f5d5738b9efd5fa5d4c35868400220458a2f81179d4081fce508ef65c3f72e4",
+      "git_blob": "4c6c047ea86b76263e2f7768d93eda01f6e2a358",
+      "equal_to_received_main": true,
+      "equal_to_prior_test_base": true,
+      "semantic_read_credit": "Only READ_MASK.json declared scope; exact hashing is not semantic reading."
+    },
+    {
+      "path": "skills/audit-implement/SKILL.md",
+      "bytes": 6072,
+      "sha256": "434b8383f3b26b1740e396abbf9652e7ae2951270c2531bc90799f3c09d9d0be",
+      "git_blob": "610cf26fcf1a98ddda9c2a3c5fbc260eb14678d2",
+      "equal_to_received_main": true,
+      "equal_to_prior_test_base": true,
+      "semantic_read_credit": "Only READ_MASK.json declared scope; exact hashing is not semantic reading."
+    },
+    {
+      "path": "skills/audit-state/SKILL.md",
+      "bytes": 3858,
+      "sha256": "14caf13c42a49b335197fb24a632a9fb3ebc51b26947f311cde4a7e5b6b05a8d",
+      "git_blob": "d9d5a0dccb8a7b0b045088bdaf7318c32e2ba989",
+      "equal_to_received_main": true,
+      "equal_to_prior_test_base": true,
+      "semantic_read_credit": "Only READ_MASK.json declared scope; exact hashing is not semantic reading."
+    },
+    {
+      "path": "skills/implementaudit/SKILL.md",
+      "bytes": 21248,
+      "sha256": "f48feeb938a21516c7757915d59e313f49911acbbb587ce0b815fb14b5610bb7",
+      "git_blob": "49d57878fb660cd256afc0e20ff32d996f28c470",
+      "equal_to_received_main": true,
+      "equal_to_prior_test_base": true,
+      "semantic_read_credit": "Only READ_MASK.json declared scope; exact hashing is not semantic reading."
+    },
+    {
+      "path": "skills/implementaudit/references/audit-playbook.md",
+      "bytes": 21451,
+      "sha256": "747afd4eb6b5ecccd3060324e487668a4eab98c54175ec6f16d53b333d1f3c98",
+      "git_blob": "658fb28aa33cab8b2deee905855ced99833163b2",
+      "equal_to_received_main": true,
+      "equal_to_prior_test_base": false,
+      "semantic_read_credit": "Only READ_MASK.json declared scope; exact hashing is not semantic reading."
+    },
+    {
+      "path": "skills/implementaudit/references/child-agents.md",
+      "bytes": 19535,
+      "sha256": "7becbb9b00b0e6a065bd0c94e75b3d195c4547d7d8569b721f185966de7fa103",
+      "git_blob": "7bbaf7bd69a6b7e9bc26c4727f6564b0eba88288",
+      "equal_to_received_main": true,
+      "equal_to_prior_test_base": true,
+      "semantic_read_credit": "Only READ_MASK.json declared scope; exact hashing is not semantic reading."
+    },
+    {
+      "path": "skills/implementaudit/references/continuity.md",
+      "bytes": 21266,
+      "sha256": "e5cb92461b39b70cabc333aea6c157c44d939e6727ef49d440a33a3c880d14e1",
+      "git_blob": "2bfbda656a4aa5c101db0700c2c1ee4377ce71c0",
+      "equal_to_received_main": true,
+      "equal_to_prior_test_base": true,
+      "semantic_read_credit": "Only READ_MASK.json declared scope; exact hashing is not semantic reading."
+    },
+    {
+      "path": "skills/implementaudit/references/phase-design.md",
+      "bytes": 31583,
+      "sha256": "74ec7ca108c442618f14a6c8496f54b3af90dfec67175eb53d199796a805aa44",
+      "git_blob": "cbccf6a52ddf17ee07fbf2060d53ed0d05862053",
+      "equal_to_received_main": true,
+      "equal_to_prior_test_base": false,
+      "semantic_read_credit": "Only READ_MASK.json declared scope; exact hashing is not semantic reading."
+    },
+    {
+      "path": "skills/implementaudit/references/plan-lifecycle.md",
+      "bytes": 32365,
+      "sha256": "1e283fec5f5b78b8a5ea5bbbfedfa452df516f8a5f5bbcfbb816f54603d5a6fa",
+      "git_blob": "5d93f7a61ff58b92fca383fdd720de81cecdc3b4",
+      "equal_to_received_main": true,
+      "equal_to_prior_test_base": true,
+      "semantic_read_credit": "Only READ_MASK.json declared scope; exact hashing is not semantic reading."
+    },
+    {
+      "path": "skills/implementaudit/references/planning-depth.md",
+      "bytes": 28581,
+      "sha256": "4dafa19bedfec632b73f101532c05b0e06c2c8bf1db70cb8f918863f00a43062",
+      "git_blob": "a406c42838a57c851ca917220033204f3c047627",
+      "equal_to_received_main": true,
+      "equal_to_prior_test_base": false,
+      "semantic_read_credit": "Only READ_MASK.json declared scope; exact hashing is not semantic reading."
+    },
+    {
+      "path": "skills/implementaudit/references/transcript-contract.md",
+      "bytes": 37971,
+      "sha256": "3a04edbf8033b589e1ffae431e3eea163125331fa7d9d248c95ce7b5f4bd446a",
+      "git_blob": "032f672cf17575d6e5cf4a2e744e0d66d814672f",
+      "equal_to_received_main": true,
+      "equal_to_prior_test_base": false,
+      "semantic_read_credit": "Only READ_MASK.json declared scope; exact hashing is not semantic reading."
+    },
+    {
+      "path": "skills/implementaudit/references/work-graph-contract.md",
+      "bytes": 7038,
+      "sha256": "e7b8ab734743e15e453f40984868650b04ec1f850687785de855d39edce2bb9f",
+      "git_blob": "8a84ed0afc9d050f4c591de82e1f58f57c65f4b3",
+      "equal_to_received_main": true,
+      "equal_to_prior_test_base": true,
+      "semantic_read_credit": "Only READ_MASK.json declared scope; exact hashing is not semantic reading."
+    },
+    {
+      "path": "skills/implementaudit/scripts/compile-work-graph.py",
+      "bytes": 261675,
+      "sha256": "4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265",
+      "git_blob": "a721cfaac34aee1758e8b712bbdbfe734450b9d2",
+      "equal_to_received_main": true,
+      "equal_to_prior_test_base": true,
+      "semantic_read_credit": "Only READ_MASK.json declared scope; exact hashing is not semantic reading."
+    },
+    {
+      "path": "skills/implementaudit/scripts/validate-audit-implement-return.py",
+      "bytes": 13460,
+      "sha256": "170699fc3571640f67223f2a80fd9ba42ecc79b498f1f14c0292c53e5b599301",
+      "git_blob": "eb2c2f510716b5785bdb3936dc3358de082f38f8",
+      "equal_to_received_main": true,
+      "equal_to_prior_test_base": true,
+      "semantic_read_credit": "Only READ_MASK.json declared scope; exact hashing is not semantic reading."
+    },
+    {
+      "path": "tests/native-work-graph-cases.py",
+      "bytes": 45112,
+      "sha256": "58fa5f5f5c4b6fc43e7a6d645ebe4f6a4eeda340bf3562165bcecb62a41f3043",
+      "git_blob": "098c1320fcb2d19fd62b42129aba6d998fa3b1e2",
+      "equal_to_received_main": true,
+      "equal_to_prior_test_base": true,
+      "semantic_read_credit": "Only READ_MASK.json declared scope; exact hashing is not semantic reading."
+    },
+    {
+      "path": "tests/r53-dag-cases.py",
+      "bytes": 33824,
+      "sha256": "3292d959c471dbeb33e9fb811cd1a08e4cb4dff2d66b8164f54cbf62134492aa",
+      "git_blob": "2d84ceb2e865edfc89264ba2c4234518647f51b7",
+      "equal_to_received_main": true,
+      "equal_to_prior_test_base": true,
+      "semantic_read_credit": "Only READ_MASK.json declared scope; exact hashing is not semantic reading."
+    },
+    {
+      "path": "tests/work-graph-completion-cases.py",
+      "bytes": 31421,
+      "sha256": "4575e9303e7e068f824dad22843ca800099b4c34208d7e4a93dec999d7782c2a",
+      "git_blob": "6c46d19ed069a834e35fa0b9dbd4034870cddb79",
+      "equal_to_received_main": true,
+      "equal_to_prior_test_base": true,
+      "semantic_read_credit": "Only READ_MASK.json declared scope; exact hashing is not semantic reading."
+    }
+  ],
+  "prior_cases": {
+    "record": "records/l2/existing-consumer-evidence.json",
+    "raw_log": "records/l2/existing-consumer-cases.log",
+    "case_ids": [
+      "R53-DAG-P01-CLOSED-JOINED-COMMIT",
+      "R53-DAG-N01-OMITTED-REQUIRED-JOIN",
+      "R53-DAG-N05-SUCCESS-ENVELOPE-NONVERDICT",
+      "R53-DAG-N06-CORRELATED-COUNT-INFLATION",
+      "R53-DAG-B02-ONE-CELL-CHEAP-PATH",
+      "R53-DAG-H03-REMINDER-NO-REDISPATCH",
+      "R53-DAG-H04-FINAL-COMPOSED-PARTIAL",
+      "R53-DAG-M01-REMOVE-REQUIRED-JOIN-MEMBER",
+      "R53-DAG-M05-INFLATE-COMMON-CAUSE"
+    ],
+    "count": 9,
+    "original_subject": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+    "scope": "Complete/missing required member; terminal substantive versus transport result; declared dependence; cheap one-cell placement; supplied-history reminder suppression; retained scoped JOIN while final/root blocked; membership-change recompute.",
+    "limits": "Original0fd execution only, unchanged-byte applicability to current native source; no fresh runtime/installation/native controller/operational benefit. No pending producer resource-retention assertion was established by these nine.",
+    "fresh_execution": false
+  },
+  "bwp": {
+    "actual_comment": "records/coordination/bwp-7446476959.json",
+    "observation_status": "ATTRIBUTED_ACTUAL_HARMLESS_LIVE_PROCESS_RESULT; own source inspection corroborates, zero reproduction",
+    "implemented_at_received_receipt": 0,
+    "demonstrated_at_received_receipt": 2,
+    "pending_holder_failure": "PENDING record retained and JOIN correctly pending while actual live capacity/exclusive-resource hold released; source ACTIVE rewrite invalidates settlement custody",
+    "second_defect": "Bounded phase census false refusal for honest terminal residual all other mappings unresolved; separate BWP repair pending",
+    "primary_rows": {
+      "EMAS015": "Actual capacity-based allocation is not adequate while a pending producer occupies the physical slot; capable direct assignment criterion survives.",
+      "EMAS016": "Dispatch/result/JOIN distinctions survive; acceptance of PENDING cannot mean lifecycle occupancy has ended.",
+      "EMAS018": "Recomputed partial views omit the live pending holder from resource occupancy; affected resource-feasibility composition reopens.",
+      "EMAS020": "Directly adverse: capacity one and exclusive-resource exclusion are violated by the reported pending-producer witness.",
+      "EMAS027": "Monitoring and exact-node retry custody do not protect other resource-conflicting work after a nonterminal return.",
+      "EMAS040": "Reorganisation/source drift must preserve in-flight exclusions even when prior result applicability is lost.",
+      "EMAS059": "Unsettled obligations retain record identity but capacity/resource obligations are released too early; reassignment/recovery composition reopens.",
+      "EMAS062": "Fallback/continuation cannot use free capacity inferred from the lost pending hold; no general serial fallback inadequacy is inferred.",
+      "EMAS063": "Admission of a different participant requires surviving in-flight resource exclusions; syntax/version admission alone does not supply this.",
+      "EMAS072": "Changed source/role invalidation must not erase pending producer exclusions; correct scoped evidence invalidation survives.",
+      "EMAS074": "Dependency adaptation must preserve old holder exclusions during resource/identity change; local evidence-invalidating logic is still useful."
+    },
+    "conditional_composition_rows": {
+      "EMAS001": "Direct/split same-task/tools/rights and INCONCLUSIVE cost survive; do not rely on the failed capacity composition to establish benefit.",
+      "EMAS002": "Supplied source-population/membership checks survive; actual live population can include a holder omitted from the current READY/ACTIVE accounting.",
+      "EMAS006": "Universal agent-count benefit rejection survives; the supporting claim that actual capacity bounds all dispatch needs narrowing.",
+      "EMAS019": "Cheap/dependency-removing alternatives survive only if the unresolved holder no longer shares resources; independent graph omission alone does not establish that.",
+      "EMAS021": "No observed creditor release or contractual decommitment violation; actual resource release cannot be inferred from supersession or partial return.",
+      "EMAS023": "Pending task record persistence survives; no complete live obligation/resource-persistence guarantee follows.",
+      "EMAS024": "Partial-result refusal at JOIN survives; retaining a partial plan does not establish resource-feasible execution.",
+      "EMAS026": "Parent responsibility and exact return custody survive at written/supplied scopes; delegated work may continue holding resources after report receipt.",
+      "EMAS056": "Local-gain-to-global-progress rejection survives and is reinforced; retained local PASS predicates do not supply collective safety.",
+      "EMAS058": "Declared common-cause checks survive; resource-accounting failure is a concrete coordination failure class to include in the target model.",
+      "EMAS061": "No-redelivery/reminder and final-blockage tests survive; they do not demonstrate feasible collective progress or occupancy conservation.",
+      "EMAS069": "H04 final/parent blockage survives; an end-to-end claim additionally needs the resource-compatible whole witness.",
+      "EMAS071": "Analytical observation-obligation-action composition remains useful; the capacity/resource link is now concretely unresolved at this consumer.",
+      "EMAS073": "Cheap serial route survives; minimum adequate coordination cannot rely on the defective pending-capacity accounting."
+    }
+  },
+  "spr": {
+    "report": "records/independent/spr-applicability/SPR-APPLICABILITY-REVIEW.md",
+    "four_changed_instruction_refs": [
+      "phase-design.md",
+      "planning-depth.md",
+      "transcript-contract.md",
+      "audit-playbook.md"
+    ],
+    "receiving_meaning": "Actual query/observation, nonempty admissible family, common lawful action, compatible whole witness, retained useful partial results, unchanged packet evidence boundary",
+    "instruction_child_receipt": "Original delivered child receipt export lost; complete material findings retained as explicit parent transcription. Not represented as original child-authored export or still pending.",
+    "not_established": "No changed executable completion/authorization/mutation consumer repair; final main canonical47573637067 pending at received scope."
+  },
+  "ordinary_governor_workflow": {
+    "status": "PENDING_NOT_RECEIVED_AT_THIS_SEAL",
+    "owner": "Root",
+    "scope": "May later qualify actual authorization, semantic receiving and unresolved duties at its exact fixture. It cannot repair BWP or establish all76 operational benefit."
+  },
+  "fresh_actions": {
+    "scientific_retrieval_or_replication": 0,
+    "product_test_executions": 0,
+    "BWP_probe_reproductions": 0,
+    "native_governor_or_audit_assess_invocations": 0,
+    "product_edits": 0,
+    "GitHub_writes": 0,
+    "canonical_launches": 0,
+    "accepting_acts": 0,
+    "record_integrity_validation": "Only coverage, required fields, exact file identities and artifact hashes; not a product test."
+  },
+  "carry_forward_limits": [
+    "EMAS001 same task/information/tools/rights comparator and INCONCLUSIVE total cost",
+    "EMAS013 authoritative final communicative-act edition and runtime equivalence unresolved",
+    "EMAS053 primary LEARNING; JOINT secondary discovery only",
+    "EMAS075 computing replica versus final assignment actor, exact fault/utility/delivery/round premises and approximation limits",
+    "Declared source dependence is not unknown common-cause detection",
+    "LAW/CSS/SSD/SSS/DRF prior limits and reserves retained; no expansion or new completed study claimed",
+    "#281, DG18 and R0034 remain separate",
+    "One native governor and four bounded children; no new authority or accepting act",
+    "Science receiving completeness, review coverage and final owner acceptance are distinct"
+  ]
+}

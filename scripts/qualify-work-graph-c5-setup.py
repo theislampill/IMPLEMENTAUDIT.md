@@ -65,6 +65,12 @@ HOSTED_R5_DG18_OPEN_VERIFIED_LOADER_PIN = {'bytes': 102035, 'sha256': '015b9be09
 HOSTED_R5_DG18_NAMED_LOADER_PIN = {'bytes': 98998, 'sha256': '5c73b9173bd9154c5c3d3d1a04ae794a9b29fdea5e76879bdc0780b9d47728d1'}
 HOSTED_R5_DG18_PRINCIPAL_LOADER_PIN = {'bytes': 97415, 'sha256': '28a92b71f03585d6c0a9aa2c926ab139b84c1ce450c868b236b71deaff7091ca'}
 HOSTED_R5_DG18_WINDOW_CLOCK_LOADER_PIN = {'bytes': 95756, 'sha256': '84d4336ed07fe2de525fa58cb8d3593a7a34732c0e60a2633d8978a05b7a1f9c'}
+HOSTED_R5_SSS_PACKAGE_LOADER_PIN = {'bytes': 95966, 'sha256': 'bb1aebebc0497c1bde742c81d3a64197eb58eb91cd3be1c86ad86d04a8f1c790'}
+# BWP is a separate current producer; the SSS held pair remains historical.
+HOSTED_R5_BWP_UNRESOLVED_LOADER_PIN = {'bytes': 96951, 'sha256': 'a6773573ebb3e42da185651e6fdf3a2a6d542b2b9143a541e92653fbdbc1a389'}
+# The corrected metadata producers have their own exact held loader buffer.
+HOSTED_R5_TRIFECTA_METADATA_LOADER_PIN = {'bytes': 98579, 'sha256': '6390d8e9446c7a82c9e0c60e4819c3915618551db8ec8191e63e16c513798a95'}
+HOSTED_R5_DG18_FINAL_COMPOSED_LOADER_PIN = {'bytes': 108418, 'sha256': 'b355f9c5b36183052a0619166f82ddd6da801c4892e5e137d8ba86f84a692619'}
 HOSTED_R5_F_CURRENT_LOADER_PIN = {'bytes': 91684, 'sha256': '68fbb5db2e73d33b02550b0a298ce028a537ba703eb6d0cd866cf1e66dc1bf6c'}
 HOSTED_R5_IMAGE23_CACHE02_RUNTIME_LOADER_PIN = {'bytes': 86773, 'sha256': '128a5d7aa7fbb7ce99c924e29ea2188ec50d095953e3c412941401a1c7b14b3f'}
 HOSTED_R5_HOST02_RUNTIME_LOADER_PIN = {'bytes': 82932, 'sha256': 'ebd225fcfed711cb0546203000977b13489c10eaa89399e947b83d220281ac65'}
@@ -102,7 +108,7 @@ def hosted_current_owner(root):
                 HOSTED_R5_CANONICAL02_RUNTIME_LOADER_PIN, HOSTED_R5_HOST02_RUNTIME_LOADER_PIN,
                 HOSTED_R5_IMAGE23_RUNTIME_LOADER_PIN, HOSTED_R5_IMAGE23_CACHE02_RUNTIME_LOADER_PIN,
                 HOSTED_R5_F_CURRENT_LOADER_PIN, HOSTED_R5_BUDGET6_LOADER_PIN, HOSTED_R5_ROUTE_REF_LOADER_PIN,
-                HOSTED_R5_DG18_WINDOW_CLOCK_LOADER_PIN, HOSTED_R5_DG18_PRINCIPAL_LOADER_PIN, HOSTED_R5_DG18_NAMED_LOADER_PIN, HOSTED_R5_DG18_COMPILER_BOUND_LOADER_PIN, HOSTED_R5_DG18_OPEN_VERIFIED_LOADER_PIN)
+                HOSTED_R5_DG18_WINDOW_CLOCK_LOADER_PIN, HOSTED_R5_DG18_PRINCIPAL_LOADER_PIN, HOSTED_R5_DG18_NAMED_LOADER_PIN, HOSTED_R5_DG18_COMPILER_BOUND_LOADER_PIN, HOSTED_R5_DG18_OPEN_VERIFIED_LOADER_PIN, HOSTED_R5_SSS_PACKAGE_LOADER_PIN, HOSTED_R5_BWP_UNRESOLVED_LOADER_PIN, HOSTED_R5_TRIFECTA_METADATA_LOADER_PIN, HOSTED_R5_DG18_FINAL_COMPOSED_LOADER_PIN)
         if not stat.S_ISREG(opening[2]) or opening[3] != 1 or opening[4] not in tuple(pin['bytes'] for pin in pins):
             raise ValueError('hosted current loader pin differs')
         raw = os.pread(fd, max(pin['bytes'] for pin in pins) + 1, 0)
@@ -135,6 +141,9 @@ def hosted_current_owner(root):
         elif observed == HOSTED_R5_WINDOWS_INITIALIZATION_LOADER_PIN:
             current = module._Engine(module.R4_BUILD_CACHE_PROFILE,
                 source_revision=module.R5_WINDOWS_INITIALIZATION_SOURCE_REVISION).load()
+        elif observed == HOSTED_R5_DG18_FINAL_COMPOSED_LOADER_PIN:
+            current = module._Engine(module.R5_HOSTED_PROFILE,
+                source_revision=module.R5_DG18_FINAL_COMPOSED_SOURCE_REVISION).load()
         elif observed == HOSTED_R5_DG18_OPEN_VERIFIED_LOADER_PIN:
             current = module._Engine(module.R5_HOSTED_PROFILE,
                 source_revision=module.R5_DG18_OPEN_VERIFIED_SOURCE_REVISION).load()
@@ -150,6 +159,15 @@ def hosted_current_owner(root):
         elif observed == HOSTED_R5_DG18_WINDOW_CLOCK_LOADER_PIN:
             current = module._Engine(module.R5_HOSTED_PROFILE,
                 source_revision=module.R5_DG18_WINDOW_CLOCK_SOURCE_REVISION).load()
+        elif observed == HOSTED_R5_TRIFECTA_METADATA_LOADER_PIN:
+            current = module._Engine(module.R5_HOSTED_PROFILE,
+                source_revision=module.R5_TRIFECTA_METADATA_SOURCE_REVISION).load()
+        elif observed == HOSTED_R5_BWP_UNRESOLVED_LOADER_PIN:
+            current = module._Engine(module.R5_HOSTED_PROFILE,
+                source_revision=module.R5_BWP_UNRESOLVED_SOURCE_REVISION).load()
+        elif observed == HOSTED_R5_SSS_PACKAGE_LOADER_PIN:
+            current = module._Engine(module.R5_HOSTED_PROFILE,
+                source_revision=module.R5_SSS_PACKAGE_SOURCE_REVISION).load()
         elif observed == HOSTED_R5_ROUTE_REF_LOADER_PIN:
             current = module._Engine(module.R5_HOSTED_PROFILE,
                 source_revision=module.R5_ROUTE_REF_SOURCE_REVISION).load()

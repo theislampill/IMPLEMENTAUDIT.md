@@ -1,0 +1,7 @@
+dogfood-read-acquisition: eight controls ok
+check-dogfood-bootstrap-contract: ok
+5227a83c8dc226cc89c56c339e599b749662a424
+6a79f4e9ce684e170abc0286b5890b79950a4b25
+check-dogfood-bootstrap-contract: typed self-dogfood ok
+check-dogfood-bootstrap-contract: ordinary control ok
+dogfood-bootstrap-contract.test: ok

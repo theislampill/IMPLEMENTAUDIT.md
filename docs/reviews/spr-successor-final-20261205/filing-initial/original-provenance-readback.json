@@ -1,0 +1,226 @@
+{
+  "received_after": "2026-12-05T16:59:41Z",
+  "received_before": "2026-12-05 17:00:21 UTC",
+  "receiving_time_note": "Bounded between the 16:59:41 UTC fresh-snapshot receipt and the following tool receipt; no finer per-object observation time asserted.",
+  "source_url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/issues/308/comments?per_page=100&page=1",
+  "record_count": 27,
+  "pagination": "per_page100,27returned; original issue comments count27 independently received",
+  "records": [
+    {
+      "id": 7308331336,
+      "html_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308#issuecomment-7308331336",
+      "author": "theislampill",
+      "created_at": "2026-12-01T10:32:01Z",
+      "updated_at": "2026-12-01T10:32:14Z",
+      "normalized_body_exact": true
+    },
+    {
+      "id": 7308332712,
+      "html_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308#issuecomment-7308332712",
+      "author": "theislampill",
+      "created_at": "2026-12-01T10:32:04Z",
+      "updated_at": "2026-12-01T10:32:18Z",
+      "normalized_body_exact": true
+    },
+    {
+      "id": 7308334039,
+      "html_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308#issuecomment-7308334039",
+      "author": "theislampill",
+      "created_at": "2026-12-01T10:32:08Z",
+      "updated_at": "2026-12-01T10:32:22Z",
+      "normalized_body_exact": true
+    },
+    {
+      "id": 7308335372,
+      "html_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308#issuecomment-7308335372",
+      "author": "theislampill",
+      "created_at": "2026-12-01T10:32:11Z",
+      "updated_at": "2026-12-01T10:32:26Z",
+      "normalized_body_exact": true
+    },
+    {
+      "id": 7417438945,
+      "html_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308#issuecomment-7417438945",
+      "author": "theislampill",
+      "created_at": "2026-12-04T16:27:25Z",
+      "updated_at": "2026-12-04T16:27:25Z",
+      "normalized_body_exact": true
+    },
+    {
+      "id": 7421841887,
+      "html_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308#issuecomment-7421841887",
+      "author": "theislampill",
+      "created_at": "2026-12-04T19:25:03Z",
+      "updated_at": "2026-12-04T19:25:03Z",
+      "normalized_body_exact": true
+    },
+    {
+      "id": 7421853731,
+      "html_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308#issuecomment-7421853731",
+      "author": "theislampill",
+      "created_at": "2026-12-04T19:25:30Z",
+      "updated_at": "2026-12-04T19:25:30Z",
+      "normalized_body_exact": true
+    },
+    {
+      "id": 7421854637,
+      "html_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308#issuecomment-7421854637",
+      "author": "theislampill",
+      "created_at": "2026-12-04T19:25:33Z",
+      "updated_at": "2026-12-04T19:25:33Z",
+      "normalized_body_exact": true
+    },
+    {
+      "id": 7421858487,
+      "html_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308#issuecomment-7421858487",
+      "author": "theislampill",
+      "created_at": "2026-12-04T19:25:42Z",
+      "updated_at": "2026-12-04T19:25:42Z",
+      "normalized_body_exact": true
+    },
+    {
+      "id": 7421859255,
+      "html_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308#issuecomment-7421859255",
+      "author": "theislampill",
+      "created_at": "2026-12-04T19:25:44Z",
+      "updated_at": "2026-12-04T19:25:44Z",
+      "normalized_body_exact": true
+    },
+    {
+      "id": 7421859992,
+      "html_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308#issuecomment-7421859992",
+      "author": "theislampill",
+      "created_at": "2026-12-04T19:25:45Z",
+      "updated_at": "2026-12-04T19:25:45Z",
+      "normalized_body_exact": true
+    },
+    {
+      "id": 7421863788,
+      "html_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308#issuecomment-7421863788",
+      "author": "theislampill",
+      "created_at": "2026-12-04T19:25:55Z",
+      "updated_at": "2026-12-04T19:25:55Z",
+      "normalized_body_exact": true
+    },
+    {
+      "id": 7421864573,
+      "html_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308#issuecomment-7421864573",
+      "author": "theislampill",
+      "created_at": "2026-12-04T19:25:57Z",
+      "updated_at": "2026-12-04T19:25:57Z",
+      "normalized_body_exact": true
+    },
+    {
+      "id": 7421865427,
+      "html_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308#issuecomment-7421865427",
+      "author": "theislampill",
+      "created_at": "2026-12-04T19:25:59Z",
+      "updated_at": "2026-12-04T19:25:59Z",
+      "normalized_body_exact": true
+    },
+    {
+      "id": 7421877279,
+      "html_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308#issuecomment-7421877279",
+      "author": "theislampill",
+      "created_at": "2026-12-04T19:26:28Z",
+      "updated_at": "2026-12-04T19:31:52Z",
+      "normalized_body_exact": true
+    },
+    {
+      "id": 7433178047,
+      "html_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308#issuecomment-7433178047",
+      "author": "theislampill",
+      "created_at": "2026-12-05T06:12:11Z",
+      "updated_at": "2026-12-05T06:12:11Z",
+      "normalized_body_exact": true
+    },
+    {
+      "id": 7433338867,
+      "html_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308#issuecomment-7433338867",
+      "author": "theislampill",
+      "created_at": "2026-12-05T06:25:25Z",
+      "updated_at": "2026-12-05T06:25:25Z",
+      "normalized_body_exact": true
+    },
+    {
+      "id": 7433408328,
+      "html_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308#issuecomment-7433408328",
+      "author": "theislampill",
+      "created_at": "2026-12-05T06:30:58Z",
+      "updated_at": "2026-12-05T06:30:58Z",
+      "normalized_body_exact": true
+    },
+    {
+      "id": 7433515569,
+      "html_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308#issuecomment-7433515569",
+      "author": "theislampill",
+      "created_at": "2026-12-05T06:39:11Z",
+      "updated_at": "2026-12-05T06:39:11Z",
+      "normalized_body_exact": true
+    },
+    {
+      "id": 7433668660,
+      "html_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308#issuecomment-7433668660",
+      "author": "theislampill",
+      "created_at": "2026-12-05T06:50:14Z",
+      "updated_at": "2026-12-05T06:50:14Z",
+      "normalized_body_exact": true
+    },
+    {
+      "id": 7434443786,
+      "html_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308#issuecomment-7434443786",
+      "author": "theislampill",
+      "created_at": "2026-12-05T07:51:15Z",
+      "updated_at": "2026-12-05T07:51:15Z",
+      "normalized_body_exact": true
+    },
+    {
+      "id": 7434516646,
+      "html_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308#issuecomment-7434516646",
+      "author": "theislampill",
+      "created_at": "2026-12-05T07:57:29Z",
+      "updated_at": "2026-12-05T07:57:29Z",
+      "normalized_body_exact": true
+    },
+    {
+      "id": 7435562456,
+      "html_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308#issuecomment-7435562456",
+      "author": "theislampill",
+      "created_at": "2026-12-05T09:19:40Z",
+      "updated_at": "2026-12-05T09:19:40Z",
+      "normalized_body_exact": true
+    },
+    {
+      "id": 7437271484,
+      "html_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308#issuecomment-7437271484",
+      "author": "theislampill",
+      "created_at": "2026-12-05T11:33:37Z",
+      "updated_at": "2026-12-05T11:33:37Z",
+      "normalized_body_exact": true
+    },
+    {
+      "id": 7437458602,
+      "html_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308#issuecomment-7437458602",
+      "author": "theislampill",
+      "created_at": "2026-12-05T11:48:34Z",
+      "updated_at": "2026-12-05T11:48:34Z",
+      "normalized_body_exact": true
+    },
+    {
+      "id": 7438055477,
+      "html_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308#issuecomment-7438055477",
+      "author": "theislampill",
+      "created_at": "2026-12-05T12:34:48Z",
+      "updated_at": "2026-12-05T12:47:43Z",
+      "normalized_body_exact": true
+    },
+    {
+      "id": 7438217770,
+      "html_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308#issuecomment-7438217770",
+      "author": "theislampill",
+      "created_at": "2026-12-05T12:47:21Z",
+      "updated_at": "2026-12-05T12:47:21Z",
+      "normalized_body_exact": true
+    }
+  ]
+}

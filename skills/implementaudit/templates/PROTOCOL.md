@@ -291,9 +291,10 @@ progress (after IMPLEMENTAUDIT_PHASE_START but before IMPLEMENTAUDIT_PHASE_DONE)
 ### Pause at the nearest safe boundary
 
 Do not abandon work mid-phase. Finish the current phase step if it is
-near-complete and the step is safe (read-only, idempotent, or already committed).
-Then stop at the phase boundary and report status before handling the
-interruption.
+near-complete and safe under its actual admitted histories and current
+authority (see [Retry safety](../references/repo-state-comparison.md#retry-safety)).
+Receive an already committed result without repeating its effects. Then stop
+at the phase boundary and report status before handling the interruption.
 
 Print:
 

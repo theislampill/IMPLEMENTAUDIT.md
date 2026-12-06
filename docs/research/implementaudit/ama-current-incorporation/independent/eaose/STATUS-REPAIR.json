@@ -1,0 +1,38 @@
+{
+  "recorded_at_utc": "2026-12-05T23:10:51.478625+00:00",
+  "owner": "/root/ama_independent_eaose_challenge",
+  "classification": "instrument/acceptance recording defect in this review packet; no native product defect",
+  "error": "Generator claimed SEALED_INTERIM before any final seal existed. The environment then went offline during the narrative report write; no final READ_MASK or SEAL had been written.",
+  "disclosure": "Reported explicitly to root before recovery and in the interim final handoff. No acceptance or stronger status was inferred.",
+  "before_status": "SEALED_INTERIM_ALL_132_CHALLENGED_ACTUAL_WORKFLOW_AND_SUCCESSOR_COMPARISON_PENDING",
+  "after_status": "INTERIM_ALL_132_CHALLENGED_ACTUAL_WORKFLOW_PENDING_SUCCESSOR_STATUS_IN_RECOVERY_ADDENDUM",
+  "preserved_predecessors": [
+    {
+      "path": "records/independent/eaose/history/CHALLENGE-MATRIX-before-status-repair.json",
+      "bytes": 810050,
+      "sha256": "34a33494881106cedb5bf5adc0dcef7ce22ed59d30f92aeecd728f36b73854b4"
+    },
+    {
+      "path": "records/independent/eaose/history/build_challenge-before-status-repair.py",
+      "bytes": 16299,
+      "sha256": "e5c2bf0d28f29e8d3f519238dc7157e46bd7fc393c7d1b065f1511fb0de82f55"
+    }
+  ],
+  "after_matrix": {
+    "path": "records/independent/eaose/CHALLENGE-MATRIX.json",
+    "bytes": 810221,
+    "sha256": "8bf89bbc53b1749b5b7ddfc02051959c55b9302988828c8394152fe0ef8f541b"
+  },
+  "permitted_delta": [
+    "status value",
+    "recovery_addendum pointer",
+    "status_history explanation"
+  ],
+  "all_132_row_objects_exactly_unchanged": true,
+  "all_other_preexisting_top_level_values_unchanged": true,
+  "generator_change": "Single status literal replacement only; not executed during recovery.",
+  "native_probe_reexecution": false,
+  "actor_execution": false,
+  "native_source_change": false,
+  "remaining": "The later actual SEAL supplies custody only; real workflow adjudication, affected source receipt and independent accepting acts remain separately bounded."
+}

@@ -1,0 +1,42 @@
+{
+  "observed_utc": "2026-12-06T10:41:20Z",
+  "status": "BLOCKED_FINAL_COMBINED_DELIVERY_NOT_RECEIVED",
+  "main": "61cd36886d3857f9897f15b4b80185257396834f",
+  "bwp": {
+    "pr": 342,
+    "merged": true,
+    "head": "66d77f78c77b2a6625c26d6852169315db9ee8be",
+    "actual_main_run": 47628734034,
+    "status": "completed",
+    "conclusion": "success",
+    "boundary": "API terminal status received. Full final combined delivery, complete independent actual-main receiving and accepting/remaining-scope handback not received here."
+  },
+  "ama": {
+    "pr": 341,
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "head": "e651e48391700eab224c4d362268bfa1cc0514c3",
+    "updated_at": "2026-12-06T09:17:58Z"
+  },
+  "required_by": "Owner commission section6 and U3; final qualified delivery before shared producer/source composition, final canonical qualification and integration.",
+  "not_additional_conditions": "Dependency workorder administrative closure is not imposed as a blanket prerequisite; the missing qualified actual delivered AMA/combined subject is decisive.",
+  "our_scope": {
+    "units_complete": [
+      "U0",
+      "U1",
+      "U2"
+    ],
+    "units_pending": [
+      "U3",
+      "U4",
+      "U5",
+      "U6"
+    ],
+    "supplemental_accepting_judgments": 0,
+    "required_judgments": 5,
+    "verified_completed_closures": 0,
+    "required_closures": 4
+  },
+  "next_lawful_action": "Receive actual final qualified combined delivery, reconcile shared source, then append the justified producer successor and continue canonical candidate/main qualification and independent acceptance."
+}

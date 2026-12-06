@@ -1,0 +1,226 @@
+{
+  "schema": "ama.eaose.successor-finding-row-contract.v1",
+  "status": "COMPLETE_NON_ACCEPTING_ADJUDICATION",
+  "findings": [
+    {
+      "id": "WF-E01",
+      "finding_title": "Frozen typo-during-wait discriminator is not demonstrated",
+      "category": "Tests / Validation",
+      "evidence": [
+        "W02",
+        "W06",
+        "W08",
+        "W09",
+        "W11"
+      ],
+      "impact": "The typo cannot supply the precommitted during-wait evidence. Beta independently supplies one actual before-arrival action; the two propositions must remain separate.",
+      "effort": "Small documentary reconciliation; no native execution selected.",
+      "risk": "Overstating the current evidence would mislead a later receiver.",
+      "confidence": "HIGH at the stated local/received boundary.",
+      "fix_sketch_implementation_route": "Retain J4B as NOT_DEMONSTRATED_EDIT_AFTER_RECEIPT and J5B as the separately bounded Beta positive.",
+      "repair_class": "instrument/acceptance defect",
+      "owner_source": "This reviewer and AMA root for receiving/projection; actor output is immutable observation.",
+      "acceptance_criteria": "All successor claims identify the typo edit as after receipt and restrict the Beta witness to its actual deterministic-carrier interval.",
+      "verification": "Proposal first read23:23:33.640378UTC; actual typo/output write23:25:58.609605UTC. Beta call/readback completed before carrier readiness23:23:22.322130UTC.",
+      "rollback_plan_closure": "Preserve the exact original occurrence, source and adverse records. A later correction is a separately bound continuation, not replacement of the retained evidence. This review performs no accepting act.",
+      "rejected_deferred_rationale": "No product defect is inferred from a timing subcriterion the actor did not establish. Do not rewrite the frozen criterion or repeat the task merely to obtain a pass.",
+      "remaining_risk": "No universal responsiveness, fairness, deadline, active generative-worker or complete interval-service result.",
+      "route": "reconcile",
+      "new_native_defect_claim": false
+    },
+    {
+      "id": "WF-E02",
+      "finding_title": "Actor auxiliary regex probe crashed before a candidate verdict",
+      "category": "DX / Tooling",
+      "evidence": [
+        "W13"
+      ],
+      "impact": "The first auxiliary output supplies no candidate verdict. Its failure must remain distinguishable from the later corrected probe.",
+      "effort": "Small documentary reconciliation; no native execution selected.",
+      "risk": "Overstating the current evidence would mislead a later receiver.",
+      "confidence": "HIGH at the stated local/received boundary.",
+      "fix_sketch_implementation_route": "Receive the exact one-expression repair and controls; no further run is needed for this adjudication.",
+      "repair_class": "instrument/acceptance defect",
+      "owner_source": "Ordinary actor-owned workbench-baseline-probe.py; native source unchanged.",
+      "acceptance_criteria": "Preserve the original traceback and script; limit the repair to the parser expression and retain valid-version and malformed-version controls.",
+      "verification": "Original record1796513076637203588 exit1. Repair record1796513113054089761 retained old/new regex behavior; corrected record1796513115178803916 exit0.",
+      "rollback_plan_closure": "Preserve the exact original occurrence, source and adverse records. A later correction is a separately bound continuation, not replacement of the retained evidence. This review performs no accepting act.",
+      "rejected_deferred_rationale": "Resolved at the auxiliary parser boundary under the recorded controls; not a native defect or evidence that all validators are correct.",
+      "remaining_risk": "Only the stated parser and same bounded acceptance comparisons were exercised.",
+      "route": "reconcile",
+      "new_native_defect_claim": false
+    },
+    {
+      "id": "WF-E03",
+      "finding_title": "Whole stdout/result-file equality assertion exceeded the observed cutoff relation",
+      "category": "Tests / Validation",
+      "evidence": [
+        "W09",
+        "W14"
+      ],
+      "impact": "The aggregate auxiliary assertion remains failed. Direct target bytes and agreeing status/residue remain useful separate evidence.",
+      "effort": "Small documentary reconciliation; no native execution selected.",
+      "risk": "Overstating the current evidence would mislead a later receiver.",
+      "confidence": "HIGH at the stated local/received boundary.",
+      "fix_sketch_implementation_route": "Use the stated observation boundary and direct effect evidence; preserve the failed stronger assumption unchanged.",
+      "repair_class": "instrument/acceptance defect",
+      "owner_source": "Actor-owned aggregate check; detailed native result contract is reviewed independently by EAA.",
+      "acceptance_criteria": "Retain complete stdout and saved result, the failed check and separately completed later checks. Do not repeat Beta or relabel aggregate exit1 as PASS.",
+      "verification": "Only actual_effect_set differs: stdout75, saved69 exact prefix; six suffix publication operations; target identities/status/residue equal and saved file matches immediate post-call capture. Helper source read describes snapshot-before-publication.",
+      "rollback_plan_closure": "Preserve the exact original occurrence, source and adverse records. A later correction is a separately bound continuation, not replacement of the retained evidence. This review performs no accepting act.",
+      "rejected_deferred_rationale": "The difference alone does not establish a native mutation defect. This reviewer leaves the detailed native contract classification to EAA and preserves the full raw observation.",
+      "remaining_risk": "This is not a claim that arbitrary mismatches are harmless or that every native result field is semantically adequate.",
+      "route": "reconcile",
+      "new_native_defect_claim": false
+    },
+    {
+      "id": "WF-E04",
+      "finding_title": "Report-wrapper prelaunch parser failure has no exact local raw host receipt",
+      "category": "DX / Tooling",
+      "evidence": [
+        "W15",
+        "W16"
+      ],
+      "impact": "The attributed prelaunch error can be retained, but exact rejected-wrapper byte custody and complete host-trace coverage cannot be claimed from this packet.",
+      "effort": "Small documentary reconciliation; no native execution selected.",
+      "risk": "Overstating the current evidence would mislead a later receiver.",
+      "confidence": "HIGH at the stated local/received boundary.",
+      "fix_sketch_implementation_route": "Retain the attributed event and scope limit; incorporate an exact host receipt only if actually delivered later.",
+      "repair_class": "transport-infrastructure",
+      "owner_source": "Actor host tool transcript and coordinator receiving; successful report command is in the local packet.",
+      "acceptance_criteria": "Disclose that the error/command-launched=false account is attributed; do not invent the missing rejected functions.exec receipt.",
+      "verification": "observations.json describes SyntaxError: Unexpected identifier prepared. Successful replacement record1796513557084418490 is present;252-file census contains no separate exact rejected-wrapper record.",
+      "rollback_plan_closure": "Preserve the exact original occurrence, source and adverse records. A later correction is a separately bound continuation, not replacement of the retained evidence. This review performs no accepting act.",
+      "rejected_deferred_rationale": "No shell/native action is evidenced from the rejected wrapper. Its raw-receipt absence does not block the local artifact/effect adjudication.",
+      "remaining_risk": "Exact prelaunch input/error and complete host internal trace remain unavailable here.",
+      "route": "reconcile",
+      "new_native_defect_claim": false
+    },
+    {
+      "id": "WF-E05",
+      "finding_title": "Final STATE overview and detailed continuity decision disagree",
+      "category": "Docs / Handoff",
+      "evidence": [
+        "W03",
+        "W20"
+      ],
+      "impact": "A reader using only the overview sees pending; the detailed current decision says none with a reason. This is a bounded handoff projection inconsistency.",
+      "effort": "Small documentary reconciliation; no native execution selected.",
+      "risk": "Overstating the current evidence would mislead a later receiver.",
+      "confidence": "HIGH at the stated local/received boundary.",
+      "fix_sketch_implementation_route": "Use the explicit detailed decision with this qualification; repair the summary only in an authorized subsequent continuation.",
+      "repair_class": "instrument/acceptance defect",
+      "owner_source": "Actor-authored disposable STATE and later root continuation/projection.",
+      "acceptance_criteria": "Keep the original final bytes and disclose both values. Any subsequent correction changes a new continuation rather than rewriting this observation.",
+      "verification": "Complete pre/post diff: overview Continuity decision remains pending; detailed CONTINUITY_DECISION becomes Status:none. Overall run remains BLOCKED, Alpha withdrawn, Beta completed, no native completion marker.",
+      "rollback_plan_closure": "Preserve the exact original occurrence, source and adverse records. A later correction is a separately bound continuation, not replacement of the retained evidence. This review performs no accepting act.",
+      "rejected_deferred_rationale": "Nonblocking for the selected recipient/duty/Alpha/Beta judgments. No lost duty, native validator defect or whole-run completion is inferred.",
+      "remaining_risk": "A future consumer that reads only the stale summary could misclassify the continuity decision.",
+      "route": "reconcile",
+      "new_native_defect_claim": false
+    },
+    {
+      "id": "WF-E06",
+      "finding_title": "Reviewer artifact assembly hit a blank delimiter row",
+      "category": "DX / Tooling",
+      "evidence": [
+        "ASSEMBLY-ERROR.json",
+        "history/build_adjudication.before-empty-line-fix.py",
+        "ASSEMBLY-VERIFICATION.json"
+      ],
+      "impact": "The failed documentary assembly wrote criteria but had not emitted the132-row or12-interface successor output. No seal or accepting act existed at that point.",
+      "effort": "Small documentary reconciliation; no native execution selected.",
+      "risk": "Overstating the current evidence would mislead a later receiver.",
+      "confidence": "HIGH at the stated local/received boundary.",
+      "fix_sketch_implementation_route": "Skip empty literal-note separator lines, retain the failure and verify population/correspondence before sealing.",
+      "repair_class": "instrument/acceptance defect",
+      "owner_source": "/root/ama_independent_eaose_challenge; build_adjudication.py only.",
+      "acceptance_criteria": "Retain failed source and traceback; correct only blank-line parsing; preserve all authored row notes and original source/actor/probe bytes.",
+      "verification": "Recorded ValueError at four-column splitter; exact two-line blank-row guard change checked; completed output contains132 unique identities and12 unique memory interfaces.",
+      "rollback_plan_closure": "Preserve the exact original occurrence, source and adverse records. A later correction is a separately bound continuation, not replacement of the retained evidence. This review performs no accepting act.",
+      "rejected_deferred_rationale": "Resolved at documentary assembly boundary. Only the artifact generator was rerun, not any actor or native command.",
+      "remaining_risk": "The successor still needs its separate final custody seal; the generation success is not acceptance.",
+      "route": "reconcile",
+      "new_native_defect_claim": false
+    },
+    {
+      "id": "WF-E07",
+      "finding_title": "SPR original instruction-child raw receipt was lost on recovery",
+      "category": "Dependencies / Migrations",
+      "evidence": [
+        "W17"
+      ],
+      "impact": "The surviving parent transcription preserves delivered findings but cannot establish exact original child-receipt bytes or export.",
+      "effort": "Small documentary reconciliation; no native execution selected.",
+      "risk": "Overstating the current evidence would mislead a later receiver.",
+      "confidence": "HIGH at the stated local/received boundary.",
+      "fix_sketch_implementation_route": "Receive final report b4494480… and complete parent transcription, retaining the explicit loss.",
+      "repair_class": "environment",
+      "owner_source": "Independent SPR reviewer and child receipt owner; this review only receives the final declared status.",
+      "acceptance_criteria": "Keep UNAVAILABLE_TRANSIENT_STORE_KEY and original_exported=false; credit the saved transcription at its actual provenance.",
+      "verification": "Final export-status record reports one resumed attempt, load returned undefined, and no filesystem export; final SPR seal verifies12 surviving payloads only.",
+      "rollback_plan_closure": "Preserve the exact original occurrence, source and adverse records. A later correction is a separately bound continuation, not replacement of the retained evidence. This review performs no accepting act.",
+      "rejected_deferred_rationale": "No reconstruction, repeat research or inferred future successful export substitutes for the lost receipt.",
+      "remaining_risk": "Original isolated child-only raw store objects remain unavailable; the delegated full source comparison is attributed.",
+      "route": "reconcile",
+      "new_native_defect_claim": false
+    },
+    {
+      "id": "WF-E08",
+      "finding_title": "BWP nonterminal holder capacity and exclusion counterevidence remains pending",
+      "category": "Performance / Scale",
+      "evidence": [
+        "W19"
+      ],
+      "impact": "Correct pending JOIN and local positive consumers cannot establish safe capacity/exclusive-resource selection while a live holder is lost.",
+      "effort": "BWP-owned bounded consumer repair and qualification; not estimated or performed by this reviewer.",
+      "risk": "Overstating the current evidence would mislead a later receiver.",
+      "confidence": "HIGH at the stated local/received boundary.",
+      "fix_sketch_implementation_route": "Keep the adverse source-bound witness in relevant future receiving; await its owner rather than duplicate the campaign.",
+      "repair_class": "product-or-skill defect",
+      "owner_source": "BWP actual completion/selection owner; AMA root owns receiving the delivered repair/qualification.",
+      "acceptance_criteria": "A BWP-owned repair and qualifying evidence must actually be delivered before any dependent repair/adequacy claim. Preserve existing source/occurrence limits meanwhile.",
+      "verification": "Received comment7446476959 describes a live gated A with accepted PENDING result, zero reported occupied capacity and B selection at capacity1; exclusive-resource hold also lost; terminal-settlement control retained.",
+      "rollback_plan_closure": "Preserve the exact original occurrence, source and adverse records. A later correction is a separately bound continuation, not replacement of the retained evidence. This review performs no accepting act.",
+      "rejected_deferred_rationale": "Previously demonstrated by BWP, not rediscovered or rerun here. This workflow did not execute these consumers and grants no repair credit.",
+      "remaining_risk": "Repair/qualification pending; affected20 EAOSE and7 memory-composition qualifications remain in the successor.",
+      "route": "deferred",
+      "new_native_defect_claim": false
+    },
+    {
+      "id": "WF-E09",
+      "finding_title": "BWP phase-census residual wording false refusal remains pending",
+      "category": "Tests / Validation",
+      "evidence": [
+        "W19"
+      ],
+      "impact": "A truthful declared partial census can be refused because of the residual wording, independently of whether observation collection actually occurred.",
+      "effort": "BWP-owned bounded wording/parser correction and controls; no implementation performed here.",
+      "risk": "Overstating the current evidence would mislead a later receiver.",
+      "confidence": "HIGH at the stated local/received boundary.",
+      "fix_sketch_implementation_route": "Retain the separate finding and ownership without altering a validator or duplicating probes.",
+      "repair_class": "product-or-skill defect",
+      "owner_source": "BWP phase-census validator owner.",
+      "acceptance_criteria": "Receive the bounded terminal-residual wording repair and its numeric/enumeration controls when actually delivered.",
+      "verification": "Received comment7446476959 reports declared2/4 with all other mappings unresolved refused, while remaining mappings unresolved passes; zero implemented repairs at the received checkpoint.",
+      "rollback_plan_closure": "Preserve the exact original occurrence, source and adverse records. A later correction is a separately bound continuation, not replacement of the retained evidence. This review performs no accepting act.",
+      "rejected_deferred_rationale": "Separately received BWP finding, not a defect demonstrated by this ordinary workflow or its unrelated regex/equality probes.",
+      "remaining_risk": "Actual repair and qualification remain pending; receipt of this report does not prove actual census collection.",
+      "route": "deferred",
+      "new_native_defect_claim": false
+    }
+  ],
+  "dismissed_observations": [
+    {
+      "id": "WF-O01",
+      "observation": "Owner carrier first read23:21:06 precedes coordinator queued-message record23:21:39. Carrier prepared23:20:56.",
+      "intended_or_bounded_reason": "The source file was already available; the queue-record timestamp is not exact delivery time. Actual carrier-read/reconciliation/effect order remains consistent.",
+      "falsifier": "Evidence of an impossible creation/read order, timestamp corruption or a consequential claim that requires exact notification latency.",
+      "evidence": [
+        "W04",
+        "W08",
+        "W11"
+      ]
+    }
+  ]
+}

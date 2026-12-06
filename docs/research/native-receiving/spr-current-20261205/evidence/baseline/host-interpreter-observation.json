@@ -1,0 +1,23 @@
+[
+  {
+    "name": "python",
+    "selected": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "resolved": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "uid": 65534,
+    "mode": "0o755",
+    "leaf": "python3.12"
+  },
+  {
+    "name": "python3",
+    "selected": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "resolved": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "uid": 65534,
+    "mode": "0o755",
+    "leaf": "python3.12"
+  },
+  {
+    "system_reference": "/usr/bin/python3.13",
+    "uid": 65534,
+    "mode": "0o755"
+  }
+]

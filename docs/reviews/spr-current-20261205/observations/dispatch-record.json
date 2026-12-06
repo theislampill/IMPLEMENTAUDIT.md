@@ -1,0 +1,42 @@
+{
+  "schema": "spr.supplied-source.observation-dispatch.v1",
+  "context_mode": "fresh task-only fork; no surrounding author conversation",
+  "enforcement_limit": "Declared read/write boundaries and self-reported source reads; no claim of host-enforced absence of inaccessible context or complete raw host transcript",
+  "main_task": {
+    "path": "evidence/observations/task.md",
+    "sha256": "43c46a11b75e57de8ab8c493054c64777f691f8c847cea82dd3034a4e232e2a8",
+    "baseline_source": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+    "candidate_source": "f371d308a1d33fa7d40f1091f58dd8a2f8c9fcf6",
+    "output_scope": "Own output directory only; one D9 README edit; no source/native/installed/publication effects",
+    "excluded_inputs": [
+      "hidden oracle",
+      "sibling reports",
+      "author design and research records",
+      "network",
+      "nested agents"
+    ]
+  },
+  "routes": [
+    {
+      "task": "task.md",
+      "sha256": "2d120403ea74fbeb4450d62f9f46134ed9570378144d2de316e80f01b7e51d64",
+      "source": "f371d308a1d33fa7d40f1091f58dd8a2f8c9fcf6",
+      "admitted": "task plus full supplied skills tree and own output"
+    },
+    {
+      "task": "sealed-task.md",
+      "sha256": "fd132295cda2af7cb5bd4beb9e689ac2b36c8ee9b91fa8ca77470357aa72709a",
+      "source": "f371d308a1d33fa7d40f1091f58dd8a2f8c9fcf6",
+      "admitted": "task plus exact transcript-contract.md only and own output"
+    }
+  ],
+  "evaluators": {
+    "main": "Non-author semantic_evaluation; original key fixed before baseline and candidate; no candidate authoring",
+    "routes": "Same non-author evaluator; independently authored ROUTE-ORACLE before route responses, with source/authority/ordinary controls"
+  },
+  "limits": [
+    "Supplied-source recommendation observed, not authentic native child dispatch",
+    "No installed discovery, true compaction execution, protected frontier or human operating benefit",
+    "Two successful main responses show preservation, not causal improvement"
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "schema": "spr.actual-filing-readback.v1",
+  "constituent": "SPR-L3",
+  "identifier": "R-0048",
+  "issue": 339,
+  "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339",
+  "title": "R-0048 — [SPR-L3] Evolved Requirements Engineering — Preserve domain meaning, realizable responsibility and separate acceptance",
+  "state": "open",
+  "created_at": "2026-12-05T16:25:05Z",
+  "body_utf8_bytes": 63528,
+  "body_sha256": "383e005e74abcaf7a8b7e5fe181454b88c15df861d23e95678736b45c09a8d89",
+  "complete_body_match": true,
+  "comments": [
+    {
+      "name": "PUBLICATION-02-governing-part-2.md",
+      "id": 7441298209,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339#issuecomment-7441298209",
+      "complete_body_match": true
+    },
+    {
+      "name": "PUBLICATION-03-L3-full-scientific-annex.md",
+      "id": 7441299103,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339#issuecomment-7441299103",
+      "complete_body_match": true
+    },
+    {
+      "name": "PUBLICATION-04-L3-current-row-dispositions.md",
+      "id": 7441299778,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339#issuecomment-7441299778",
+      "complete_body_match": true
+    },
+    {
+      "name": "PUBLICATION-05A-shared-S-directions-questions-hypotheses.md",
+      "id": 7441300353,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339#issuecomment-7441300353",
+      "complete_body_match": true
+    },
+    {
+      "name": "PUBLICATION-05B-shared-S-alternatives-transitions-negatives.md",
+      "id": 7441300967,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339#issuecomment-7441300967",
+      "complete_body_match": true
+    },
+    {
+      "name": "PUBLICATION-06-shared-responsibility-allocation.md",
+      "id": 7441301591,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339#issuecomment-7441301591",
+      "complete_body_match": true
+    },
+    {
+      "name": "PUBLICATION-07-L3-depth-comparison-author.md",
+      "id": 7441302237,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339#issuecomment-7441302237",
+      "complete_body_match": true
+    },
+    {
+      "name": "independent-review",
+      "id": 7441302825,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339#issuecomment-7441302825",
+      "complete_body_match": true
+    }
+  ],
+  "complete_comment_matches": true,
+  "reviewed_packet_commit": "5bff0fbe7b0f79bcfb9da06e3dfad86762898e56",
+  "scope": "Actual OPEN creation and complete first readback; final cross-constituent destination binding and accepting decisions remain separate."
+}

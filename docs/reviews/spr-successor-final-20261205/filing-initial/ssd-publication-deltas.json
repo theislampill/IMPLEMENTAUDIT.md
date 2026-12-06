@@ -1,0 +1,88 @@
+[
+  {
+    "subject": "specification",
+    "original_sha256": "49603d42cb0a4f3df903b580a7fbf3f0987341698d0fbfc7480dc61b0708d19f",
+    "received_sha256": "1bd7b248a34ab7a74d697a774268434feb954974c53de0f5fcb6aafc058d6cbc",
+    "deltas": [
+      {
+        "tag": "replace",
+        "original": "This normalized specification carries the complete commission, material amendments and exact historical decisions. The [complete trace, full 72-property annex and historical reviews](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308#issuecomment-7308331336) accompany the [preserved historical filing](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/197). The full property annex remains an incorporated part of the specification at its conditional source and historical limits; review records remain documentary. Exact public source payloads are linked below. Known nonpublic canonical/edge extracts remain available in the owner-delivered complete drafting archive through its entitled custodian and are not public attachments.\n",
+        "published": "This normalized specification carries the complete commission, material amendments and exact historical decisions. The [complete trace, full 72-property annex and historical reviews](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/336#issuecomment-7440784221) accompany the [preserved historical filing](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/197). The full property annex remains an incorporated part of the specification at its conditional source and historical limits; review records remain documentary. Exact public source payloads are linked below. Known nonpublic canonical/edge extracts remain available in the owner-delivered complete drafting archive through its entitled custodian and are not public attachments.\n"
+      },
+      {
+        "tag": "replace",
+        "original": "All 72 original property IDs, names, mechanisms, triggers and cheap paths were checked against the exact embedded lane rows; all referenced primary/critical source IDs resolve in the retained 125-record source table. These are receiving and integrity checks, not fresh evaluation of all scientific sources. [Accounting: entitled archive custody](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308#issuecomment-7308331336) · [Frozen ledger](https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/a0c3542409e393461b164c90198c38b17c1c6a62/docs/research/genealogy/ssd/evolved-systems-engineering/corpus/EVOLVED_SYSTEMS_ENGINEERING_PROPERTY_LEDGER.json) · [Source table](https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/a0c3542409e393461b164c90198c38b17c1c6a62/docs/research/genealogy/ssd/evolved-systems-engineering/corpus/EVOLVED_SYSTEMS_ENGINEERING_SOURCE_TABLE.json)\n",
+        "published": "All 72 original property IDs, names, mechanisms, triggers and cheap paths were checked against the exact embedded lane rows; all referenced primary/critical source IDs resolve in the retained 125-record source table. These are receiving and integrity checks, not fresh evaluation of all scientific sources. [Accounting: entitled archive custody](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/336#issuecomment-7440784221) · [Frozen ledger](https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/a0c3542409e393461b164c90198c38b17c1c6a62/docs/research/genealogy/ssd/evolved-systems-engineering/corpus/EVOLVED_SYSTEMS_ENGINEERING_PROPERTY_LEDGER.json) · [Source table](https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/a0c3542409e393461b164c90198c38b17c1c6a62/docs/research/genealogy/ssd/evolved-systems-engineering/corpus/EVOLVED_SYSTEMS_ENGINEERING_SOURCE_TABLE.json)\n"
+      },
+      {
+        "tag": "replace",
+        "original": "Its architecture-preservation overlay is dated 15 August and binds **10f8a5531bb609b144fab874f55f585c023b48a8 / 05d2de012681070a170302020a407de55d5297a4**, rather than the later 71a7101 or 6010 subjects. For Systems, it records 25 YES, 43 NO and 4 NOT_YET. A NO here means no admitted decomposition-preservation claim for that row; it is not rejection of the research property. A YES is not general domain activation or an observed individual test execution. Preserve the original lane disposition, normalized crosswalk classification, architecture overlay and later accepting decisions as separate fields. [Exact selected rows: entitled archive custody](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308#issuecomment-7308331336) · [Full crosswalk identity: known archive identity and custody](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308#issuecomment-7308331336)\n",
+        "published": "Its architecture-preservation overlay is dated 15 August and binds **10f8a5531bb609b144fab874f55f585c023b48a8 / 05d2de012681070a170302020a407de55d5297a4**, rather than the later 71a7101 or 6010 subjects. For Systems, it records 25 YES, 43 NO and 4 NOT_YET. A NO here means no admitted decomposition-preservation claim for that row; it is not rejection of the research property. A YES is not general domain activation or an observed individual test execution. Preserve the original lane disposition, normalized crosswalk classification, architecture overlay and later accepting decisions as separate fields. [Exact selected rows: entitled archive custody](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/336#issuecomment-7440784221) · [Full crosswalk identity: known archive identity and custody](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/336#issuecomment-7440784221)\n"
+      },
+      {
+        "tag": "replace",
+        "original": "| [72-row canonical extraction: entitled archive custody](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308#issuecomment-7308331336), [directional receipts: entitled archive custody](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308#issuecomment-7308331336), [readable annex: documentary account](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308#issuecomment-7308331336) | Exact embedded source-schema fields, dispositions, owners, directed relations, bridges and architecture overlay | Whole original lane/trio files are not reconstructed by concatenating subset rows. Keep their declared hashes and original scopes |\n| [Programme crosswalk: known archive identity and custody](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308#issuecomment-7308331336) | Exact original 658-row byte payload after gzip decompression, including every selected source record | It is an integration index with embedded 10f8a55 evidence, not a general acceptance oracle |\n",
+        "published": "| [72-row canonical extraction: entitled archive custody](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/336#issuecomment-7440784221), [directional receipts: entitled archive custody](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/336#issuecomment-7440784221), [readable annex: documentary account](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/336#issuecomment-7440784221) | Exact embedded source-schema fields, dispositions, owners, directed relations, bridges and architecture overlay | Whole original lane/trio files are not reconstructed by concatenating subset rows. Keep their declared hashes and original scopes |\n| [Programme crosswalk: known archive identity and custody](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/336#issuecomment-7440784221) | Exact original 658-row byte payload after gzip decompression, including every selected source record | It is an integration index with embedded 10f8a55 evidence, not a general acceptance oracle |\n"
+      }
+    ]
+  },
+  {
+    "subject": "7308331336",
+    "original_sha256": "6fe845f9d78d02380dd18f40b342b09cae18a90b90a29a7d4a55feff9afa5058",
+    "received_sha256": "201bd13642a938c828d5f78e7450acd435ece320ee880f99dd47322eb534426c",
+    "deltas": [
+      {
+        "tag": "replace",
+        "original": "**Documentary account part 1 of 4.** [Account part 1](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308#issuecomment-7308331336); [Account part 2](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308#issuecomment-7308332712); [Account part 3](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308#issuecomment-7308334039); [Account part 4](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308#issuecomment-7308335372). These parts preserve the complete trace and review chain.\n",
+        "published": "**Documentary account part 1 of 4.** [Account part 1](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/336#issuecomment-7440784221); [Account part 2](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/336#issuecomment-7440784567); [Account part 3](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/336#issuecomment-7440784930); [Account part 4](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/336#issuecomment-7440785364). These parts preserve the complete trace and review chain.\n"
+      },
+      {
+        "tag": "replace",
+        "original": "This companion belongs to the [normalized R-002D specification](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308), derived from [historical R002D/#197](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/197). The owner authorized a new normalized filing and the historical title prefix. The original body, comments, state and recorded acceptance/retirement remain preserved. The normalized issue is open for acceptance reconciliation; publication awards no product/native acceptance, execution authority, programme role or Encore status.\n",
+        "published": "This companion belongs to the [normalized R-002D specification](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/336), derived from [historical R002D/#197](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/197). The owner authorized a new normalized filing and the historical title prefix. The original body, comments, state and recorded acceptance/retirement remain preserved. The normalized issue is open for acceptance reconciliation; publication awards no product/native acceptance, execution authority, programme role or Encore status.\n"
+      }
+    ]
+  },
+  {
+    "subject": "7308332712",
+    "original_sha256": "bf79d24c0616bca2e44572a6d987c9f1a5ccd3a0de067fd021e07e17af938b4e",
+    "received_sha256": "9148e4a6bf9fd3e6b3388cc5c8b2f0f64157408e700a698dd87c9f37fa8213f9",
+    "deltas": [
+      {
+        "tag": "replace",
+        "original": "**Documentary account part 2 of 4.** [Account part 1](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308#issuecomment-7308331336); [Account part 2](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308#issuecomment-7308332712); [Account part 3](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308#issuecomment-7308334039); [Account part 4](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308#issuecomment-7308335372). These parts preserve the complete trace and review chain.\n",
+        "published": "**Documentary account part 2 of 4.** [Account part 1](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/336#issuecomment-7440784221); [Account part 2](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/336#issuecomment-7440784567); [Account part 3](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/336#issuecomment-7440784930); [Account part 4](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/336#issuecomment-7440785364). These parts preserve the complete trace and review chain.\n"
+      }
+    ]
+  },
+  {
+    "subject": "7308334039",
+    "original_sha256": "2204344e676a9eea966f6686dc3ba7f5f4a402d64912358c7c2c8f68444f4030",
+    "received_sha256": "5b1047dfbcfc1c5f4bc828d02cd2b86e6be3e8b1f05750561f454cea6c55c032",
+    "deltas": [
+      {
+        "tag": "replace",
+        "original": "**Documentary account part 3 of 4.** [Account part 1](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308#issuecomment-7308331336); [Account part 2](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308#issuecomment-7308332712); [Account part 3](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308#issuecomment-7308334039); [Account part 4](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308#issuecomment-7308335372). These parts preserve the complete trace and review chain.\n",
+        "published": "**Documentary account part 3 of 4.** [Account part 1](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/336#issuecomment-7440784221); [Account part 2](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/336#issuecomment-7440784567); [Account part 3](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/336#issuecomment-7440784930); [Account part 4](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/336#issuecomment-7440785364). These parts preserve the complete trace and review chain.\n"
+      }
+    ]
+  },
+  {
+    "subject": "7308335372",
+    "original_sha256": "a42760f6c5a6cda8c31c9f1232604157c3bddbb08a253770ac6d0d7a969e7d3c",
+    "received_sha256": "aa0e90ead7117a96b3e9d18bfa0ba15213776028f5be75c36fc7878f8dde93a5",
+    "deltas": [
+      {
+        "tag": "replace",
+        "original": "**Documentary account part 4 of 4.** [Account part 1](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308#issuecomment-7308331336); [Account part 2](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308#issuecomment-7308332712); [Account part 3](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308#issuecomment-7308334039); [Account part 4](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/308#issuecomment-7308335372). These parts preserve the complete trace and review chain.\n",
+        "published": "**Documentary account part 4 of 4.** [Account part 1](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/336#issuecomment-7440784221); [Account part 2](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/336#issuecomment-7440784567); [Account part 3](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/336#issuecomment-7440784930); [Account part 4](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/336#issuecomment-7440785364). These parts preserve the complete trace and review chain.\n"
+      }
+    ]
+  },
+  {
+    "subject": "7417438945",
+    "original_sha256": "50e3aaa45a97b499487c20398bfd271c852b008e51960bc9e9f87db21097a5fa",
+    "received_sha256": "50e3aaa45a97b499487c20398bfd271c852b008e51960bc9e9f87db21097a5fa",
+    "deltas": []
+  }
+]

@@ -1,0 +1,45 @@
+{
+  "reviewer": "/root/registry_qualification",
+  "verdict": "PASS_BOUNDED_SOURCE_AND_FOCUSED_GATES",
+  "canonical_correction_qualification": "PENDING_ONE_FINAL_TREE_CANONICAL_OCCURRENCE",
+  "accepting_authority": "NONE",
+  "owner_reservation": "Issue339 comment7441470625 reserves all SPR accepting decisions, integration authorization and closures.",
+  "initial_filing_commit": "f0ea4d3bd11fa3cf8fe676d9a0373327ebfeb458",
+  "frozen_product_commit": "99658af477e2e17206f9fa044edaa20f4aa21a3b",
+  "frozen_product_tree": "89b757ad045f5bd5c52c9b388f786b5fd4460ce2",
+  "final_reviewed_working_delta": {
+    "head": "f0ea4d3bd11fa3cf8fe676d9a0373327ebfeb458",
+    "tracked_diff_sha256": "97c4462c90004b61dfc72df68c89057982aa7c6578f09840c1848a1a048fd7ad",
+    "paths": {
+      "docs/maintenance/rlgwo-registry/CURRENT.json": "1d80933cbcaafef7564df70a337a2e6ed954af548f5822d47013b9533d4cf47a",
+      "scripts/check-durable-identities.py": "4be445f6bca82fb9e5e77f559dbfadccd9cc11fbbf4dbdd41771956b1d16ee45",
+      "skills/implementaudit/references/identity-namespaces.json": "b278725f9c8525e1bd61b008c666eb1f922f2f6e7ff8255f34f1a65c60f756fb",
+      "skills/implementaudit/scripts/resolve-durable-identity.py": "dea440f5152e49edca9913956ad9705992b0e5ab24c72222526fb1aa01f6898c",
+      "tests/durable-identity-contract.test.sh": "5a44500ccfd4eef9ea98ba36894c65c52416518ecc18dd63872fa84512073e12",
+      "tests/issue-ready-work-orders.test.sh": "7a634ecb013b86b023135fa3f16a023c3c0ace5cce354c44e42b773e04673385",
+      "skills/implementaudit/references/issue-ready-work-orders.md": "fc9bf75e9a4274af94b6df4ffc863eeae54dc096ea1422db5740b96030493b04",
+      "docs/portal/pages/research-lineage-system-identification.html": "cf83415417e37eb4d646fc56bf2aa6aeba593467bc5e41d9c45ea8b5d7ddd5cf",
+      "docs/research/genealogy/current-programme/v1/families/spr/current/SOURCES.md": "f580924e363d4b505223ac15d34b61785130b51184ca7cf95ae3c00fc0a00879",
+      "docs/research/native-receiving/spr-current-20261205/README.md": "d3c88b4028a39c229e10077aec390535e0ff90faa8f648e1e2e3788d0ac829d4",
+      "scripts/check-helper-reachability.sh": "870db517990377cc32524c168cf5a74db7d8111c7606c1dbbbd1c6628b8f8809"
+    }
+  },
+  "operative_inputs_unchanged_during_helpers": true,
+  "passed_new_focused_commands": 12,
+  "reused_work_order_test": {
+    "test": "tests/issue-ready-work-orders.test.sh",
+    "result": "PASS",
+    "reason": "Canonical namespace registry, work-order owner, and test unchanged since the earlier successful focused occurrence; resolver final positive-list expansion and repo-only navigation do not alter those test inputs.",
+    "log": "/tmp/spr-successor-20261205/reviews/registry/02-issue-ready-work-orders.test.sh.log",
+    "sha256": "ce751ac140f5bf32919ecec0b79ad19e97aafa614b01714a2a867021f6c7e91e"
+  },
+  "resolved_findings": [
+    "REG-01",
+    "REG-02",
+    "REF-01"
+  ],
+  "REF-02": "Supplied corrected publication/readback body independently compared; final external live receiving remains filing reviewer scope.",
+  "full_relocation_verdict": "NOT_THIS_REVIEW",
+  "source_changes_by_reviewer": false,
+  "report_sha256": "37e77f18a811a2c16fc45203605a7cc9ad245368edf869538c43bc2089521c16"
+}

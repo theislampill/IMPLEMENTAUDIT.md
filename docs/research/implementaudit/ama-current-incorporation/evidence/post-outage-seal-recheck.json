@@ -1,0 +1,37 @@
+[
+  {
+    "seal": "records/independent/eaa/SEAL.json",
+    "checked": 225,
+    "missing": [],
+    "mismatch": [],
+    "unsupported": []
+  },
+  {
+    "seal": "records/l1/SEAL.json",
+    "checked": 24,
+    "missing": [],
+    "mismatch": [],
+    "unsupported": []
+  },
+  {
+    "seal": "records/l3/SEAL.json",
+    "checked": 27,
+    "missing": [],
+    "mismatch": [],
+    "unsupported": []
+  },
+  {
+    "seal": "records/synthesis/groups/SEAL.json",
+    "checked": 66,
+    "missing": [],
+    "mismatch": [],
+    "unsupported": []
+  },
+  {
+    "seal": "records/synthesis/memory/SEAL.json",
+    "checked": 33,
+    "missing": [],
+    "mismatch": [],
+    "unsupported": []
+  }
+]

@@ -1,0 +1,77 @@
+old-0-symlink-absent: old gap observed
+candidate-0-symlink-absent: candidate refusal and unchanged outputs
+candidate-0-symlink-existing: candidate refusal and unchanged outputs
+candidate-0-symlink-check: candidate refusal and unchanged outputs
+old-0-ignored-absent: old gap observed
+candidate-0-ignored-absent: candidate refusal and unchanged outputs
+candidate-0-ignored-existing: candidate refusal and unchanged outputs
+candidate-0-ignored-check: candidate refusal and unchanged outputs
+candidate-0-untracked-absent: candidate refusal and unchanged outputs
+candidate-0-untracked-existing: candidate refusal and unchanged outputs
+candidate-0-untracked-check: candidate refusal and unchanged outputs
+candidate-0-directory-absent: candidate refusal and unchanged outputs
+candidate-0-directory-existing: candidate refusal and unchanged outputs
+candidate-0-directory-check: candidate refusal and unchanged outputs
+old-0-fifo-absent: old gap observed
+old-0-fifo-check: old gap observed
+candidate-0-fifo-absent: candidate refusal and unchanged outputs
+candidate-0-fifo-existing: candidate refusal and unchanged outputs
+candidate-0-fifo-check: candidate refusal and unchanged outputs
+old-1-symlink-absent: old gap observed
+candidate-1-symlink-absent: candidate refusal and unchanged outputs
+candidate-1-symlink-existing: candidate refusal and unchanged outputs
+candidate-1-symlink-check: candidate refusal and unchanged outputs
+old-1-ignored-absent: old gap observed
+candidate-1-ignored-absent: candidate refusal and unchanged outputs
+candidate-1-ignored-existing: candidate refusal and unchanged outputs
+candidate-1-ignored-check: candidate refusal and unchanged outputs
+candidate-1-untracked-absent: candidate refusal and unchanged outputs
+candidate-1-untracked-existing: candidate refusal and unchanged outputs
+candidate-1-untracked-check: candidate refusal and unchanged outputs
+candidate-1-directory-absent: candidate refusal and unchanged outputs
+candidate-1-directory-existing: candidate refusal and unchanged outputs
+candidate-1-directory-check: candidate refusal and unchanged outputs
+old-1-fifo-absent: old gap observed
+old-1-fifo-check: old gap observed
+candidate-1-fifo-absent: candidate refusal and unchanged outputs
+candidate-1-fifo-existing: candidate refusal and unchanged outputs
+candidate-1-fifo-check: candidate refusal and unchanged outputs
+old-2-symlink-absent: old gap observed
+candidate-2-symlink-absent: candidate refusal and unchanged outputs
+candidate-2-symlink-existing: candidate refusal and unchanged outputs
+candidate-2-symlink-check: candidate refusal and unchanged outputs
+old-2-ignored-absent: old gap observed
+candidate-2-ignored-absent: candidate refusal and unchanged outputs
+candidate-2-ignored-existing: candidate refusal and unchanged outputs
+candidate-2-ignored-check: candidate refusal and unchanged outputs
+candidate-2-untracked-absent: candidate refusal and unchanged outputs
+candidate-2-untracked-existing: candidate refusal and unchanged outputs
+candidate-2-untracked-check: candidate refusal and unchanged outputs
+candidate-2-directory-absent: candidate refusal and unchanged outputs
+candidate-2-directory-existing: candidate refusal and unchanged outputs
+candidate-2-directory-check: candidate refusal and unchanged outputs
+old-2-fifo-absent: old gap observed
+old-2-fifo-check: old gap observed
+candidate-2-fifo-absent: candidate refusal and unchanged outputs
+candidate-2-fifo-existing: candidate refusal and unchanged outputs
+candidate-2-fifo-check: candidate refusal and unchanged outputs
+old-3-symlink-absent: old gap observed
+candidate-3-symlink-absent: candidate refusal and unchanged outputs
+candidate-3-symlink-existing: candidate refusal and unchanged outputs
+candidate-3-symlink-check: candidate refusal and unchanged outputs
+old-3-ignored-absent: old gap observed
+candidate-3-ignored-absent: candidate refusal and unchanged outputs
+candidate-3-ignored-existing: candidate refusal and unchanged outputs
+candidate-3-ignored-check: candidate refusal and unchanged outputs
+candidate-3-untracked-absent: candidate refusal and unchanged outputs
+candidate-3-untracked-existing: candidate refusal and unchanged outputs
+candidate-3-untracked-check: candidate refusal and unchanged outputs
+candidate-3-directory-absent: candidate refusal and unchanged outputs
+candidate-3-directory-existing: candidate refusal and unchanged outputs
+candidate-3-directory-check: candidate refusal and unchanged outputs
+old-3-fifo-absent: old gap observed
+old-3-fifo-check: old gap observed
+candidate-3-fifo-absent: candidate refusal and unchanged outputs
+candidate-3-fifo-existing: candidate refusal and unchanged outputs
+candidate-3-fifo-check: candidate refusal and unchanged outputs
+{"status": "PASS_SUCCESSOR_WRAPPER_WITH_PRESERVED_ORIGINAL_GAP", "counts": {"old_gap_observations": 16, "candidate_refusals": 60}}

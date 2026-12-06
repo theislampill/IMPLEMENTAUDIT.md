@@ -1,0 +1,31 @@
+{
+  "base_commit": "61cd36886d3857f9897f15b4b80185257396834f",
+  "scope": "CSS source working-tree candidate before independent review; no canonical qualification or acceptance",
+  "files": [
+    {
+      "path": "skills/implementaudit/references/planning-depth.md",
+      "bytes": 29049,
+      "sha256": "7e2b1d13feeab10fcc72ce018f79943acc874f9d69255ca6727f646ab108b292"
+    },
+    {
+      "path": "scripts/check-action-selection-contract.sh",
+      "bytes": 58556,
+      "sha256": "8a7e2fb43e8dcdb249ad2122e16d2640f0be5ffa985a49b8777995cd161aa648"
+    },
+    {
+      "path": "tests/action-selection-contract.test.sh",
+      "bytes": 65457,
+      "sha256": "4f19eed285a7bdd36a66d0b60bbb6c8df45c12f0f788f2c788bdb0aa2c417bc8"
+    },
+    {
+      "path": "fixtures/audit-action-selection/material-decisions.md",
+      "bytes": 7881,
+      "sha256": "6b3931e1e79206f6f8c72a35df4f81b7754fed9d6c5ebedaa6adccdc6afe37b3"
+    },
+    {
+      "path": "fixtures/audit-action-selection/engineering-value-cases.json",
+      "bytes": 68103,
+      "sha256": "a0d7f86f2cf8eabade0698319ce18305333bdd1d0a201ed6abb0e3fbc55d21d7"
+    }
+  ]
+}

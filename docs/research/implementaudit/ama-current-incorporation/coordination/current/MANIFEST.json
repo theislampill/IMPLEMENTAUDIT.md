@@ -1,0 +1,206 @@
+{
+  "scope": "Complete fetched receipts and derived coordination report only",
+  "file_count": 40,
+  "files": [
+    {
+      "path": "REPORT.md",
+      "bytes": 7932,
+      "sha256": "717e66df1966f4f6ea5f35657167d310e112e89faab32490d1982ee22093bf59"
+    },
+    {
+      "path": "SUMMARY.json",
+      "bytes": 27275,
+      "sha256": "816c27bf25ca44cc9a5f800b03844b2cbf3ce1de3ef68556c93d31381d182c8f"
+    },
+    {
+      "path": "ama-all-comments.receipt.json",
+      "bytes": 20827,
+      "sha256": "f8de5bd450222deec5ab7127297a90d39f3389852074df92968dc3d156f3f25c"
+    },
+    {
+      "path": "ama-comments-since-midnight.receipt.json",
+      "bytes": 1114,
+      "sha256": "330b3c1b0a64bec5b2586ccd8661b2fc2c26a94dafd50323648b3643c563ac07"
+    },
+    {
+      "path": "ama-commit.receipt.json",
+      "bytes": 3825,
+      "sha256": "66a64762643a705d4dd8f1f8dffa8a96edf857b7d6ea2a49fee670f4e43f72d4"
+    },
+    {
+      "path": "ama-pr341.receipt.json",
+      "bytes": 44259,
+      "sha256": "68d67f254097ec9c49536d8b0041f5500dcbb026a45e18e99f48bd79d3521366"
+    },
+    {
+      "path": "ama-prepared-tree.receipt.json",
+      "bytes": 911,
+      "sha256": "68ee9e66234f98ac27864dab05e6aa9918b67ee332626501aa966fddeab0b096"
+    },
+    {
+      "path": "ama-ref.receipt.json",
+      "bytes": 2096,
+      "sha256": "bad022300e1219cf981c0118c64a4523f99676a10261ce1faae523b2b503c56d"
+    },
+    {
+      "path": "ama-vs-main.receipt.json",
+      "bytes": 2004,
+      "sha256": "bb17deebe6c134ce9982c291ea539b4e5fd66a2f9c2981fae2566a2256534af0"
+    },
+    {
+      "path": "bwp-branch-search.receipt.json",
+      "bytes": 469,
+      "sha256": "edb233db6f5ba8a1a5b21265ad56cc0722df171b004029a40182eb6b264ee1e5"
+    },
+    {
+      "path": "bwp-comments-since-checkpoint.receipt.json",
+      "bytes": 1116,
+      "sha256": "70b9f472c018e6a0ad378ac1cad502b7fa31f733c90076e236e93d3571b59b95"
+    },
+    {
+      "path": "bwp-comments-since2300.receipt.json",
+      "bytes": 12271,
+      "sha256": "7e227fa58403179c2e58324177849fca7e93ab4345a73957850caff996ec016d"
+    },
+    {
+      "path": "bwp-issue325.receipt.json",
+      "bytes": 66460,
+      "sha256": "a18676f9a37f05515d19137a85f480c87d4e5757d4e40a59fada5696cfe030ba"
+    },
+    {
+      "path": "bwp-witness7446476959.receipt.json",
+      "bytes": 21256,
+      "sha256": "4f542a45898d303c9606ab3143d6cb42b532c97d1eccc920d51e1eef6d57f331"
+    },
+    {
+      "path": "bwp-writer-refs.receipt.json",
+      "bytes": 931,
+      "sha256": "0f4dfcd161112ac3aae5b8391360320d4dbbb70b59315bb7f2a23ca959b7a3aa"
+    },
+    {
+      "path": "completion-native-owner-search.receipt.json",
+      "bytes": 13983,
+      "sha256": "5901457864db5d9be72f2eaed2f9b4dec84c62327aff07a20c9fc1d7eae9fd62"
+    },
+    {
+      "path": "dg18-comments-since-midnight.receipt.json",
+      "bytes": 1115,
+      "sha256": "5ec45cf3b3a16620a9adb10fe18a832d68e0126b286d19daba6332aebc5aef87"
+    },
+    {
+      "path": "dg18-pr329.receipt.json",
+      "bytes": 124976,
+      "sha256": "b555a2a033be76f1b173d95d46a18f4d4b2c40fa1826231e4977371de341a341"
+    },
+    {
+      "path": "dg18-ref.receipt.json",
+      "bytes": 2110,
+      "sha256": "0cb0d432c3740982db6a50971f59864efcfa07bb42bf41489e06f32006c21f9e"
+    },
+    {
+      "path": "dg18-vs-main.receipt.json",
+      "bytes": 72942,
+      "sha256": "d13835350718f8c256a300292d087b6a9cf6a7b542a7b3512d77fd486a75c5a5"
+    },
+    {
+      "path": "main-commit.receipt.json",
+      "bytes": 9424,
+      "sha256": "d8abc9e9129ed277f86dbd7ece767f25a39cd10c9e2c6d9afc8ebbbd4a37201e"
+    },
+    {
+      "path": "main-ref.receipt.json",
+      "bytes": 1639,
+      "sha256": "d555aef2c79cdcbae8640e2d6535e4e5f54c56f8a60f530aba680df947bd6a3d"
+    },
+    {
+      "path": "open-prs-page1.receipt.json",
+      "bytes": 323348,
+      "sha256": "11d556918d1f1fbed1a22998f35eed8bddc8aafff123a68b884a41f111ef2224"
+    },
+    {
+      "path": "protected-comments-since-midnight.receipt.json",
+      "bytes": 1120,
+      "sha256": "17976fe98a19269dfdb47382cfbd38e8a5effed202271107636898670b7291d9"
+    },
+    {
+      "path": "protected-pr327.receipt.json",
+      "bytes": 66659,
+      "sha256": "fd7a733d8529e76eb341def502da4ffd453478d7b017076ffe0b82e144f26e57"
+    },
+    {
+      "path": "protected-ref.receipt.json",
+      "bytes": 2212,
+      "sha256": "d0a46f2cc5812db23521fe54363c774f4283798bc83d8e0f7eb6a18c84747127"
+    },
+    {
+      "path": "protected-vs-main.receipt.json",
+      "bytes": 15266,
+      "sha256": "bb9b5f1a75cb5981730e2d0a2fd013709853dda8defa1e5c54aedb28e3a2f727"
+    },
+    {
+      "path": "r0034-comments-since-midnight.receipt.json",
+      "bytes": 1116,
+      "sha256": "2518effb2f2e9606aecae4f6841780eeee0a0a3fba1c3c286ec6c441c2b748e9"
+    },
+    {
+      "path": "r0034-pr335.receipt.json",
+      "bytes": 91835,
+      "sha256": "0dda1b5d6b8f305e12eea5aee76460bd7506a2fda70428cf469dfdd03c845953"
+    },
+    {
+      "path": "r0034-ref.receipt.json",
+      "bytes": 2029,
+      "sha256": "559828e85e6655ba50ea9fca1e09a827e68f680aeedbda670463c4759bba9dd7"
+    },
+    {
+      "path": "r0034-vs-main.receipt.json",
+      "bytes": 30268,
+      "sha256": "6167ab29b9b95104f97b13a5da7a9a7da9e7b42f3c79d07faad3862d38e15899"
+    },
+    {
+      "path": "spr-comments-since-midnight.receipt.json",
+      "bytes": 1114,
+      "sha256": "6d4a6c6c9c28bca4f66ed5a15a97438e099cb00cf288021830e40b21dbc2c854"
+    },
+    {
+      "path": "spr-pr340.receipt.json",
+      "bytes": 66705,
+      "sha256": "b1cea7534467fa3619e72fe095cdfc3b1acd63bf82dd30853ae5dc98ada621ef"
+    },
+    {
+      "path": "spr-writer-refs.receipt.json",
+      "bytes": 3823,
+      "sha256": "a6d715b895a9d1afd63befbcaf0c16c423b5c13bfc6103197b615af6fd2c5663"
+    },
+    {
+      "path": "spr337-comments-since-midnight.receipt.json",
+      "bytes": 1117,
+      "sha256": "40f3af0ee8f9bd4e5185ad081ed9765f394a0caff42fae828d360331db9ad2f9"
+    },
+    {
+      "path": "spr337-issue.receipt.json",
+      "bytes": 122438,
+      "sha256": "896d7294d58bf2c0043ff3147e8d170163ed11bddf6078841ded050938129292"
+    },
+    {
+      "path": "spr338-comments-since-midnight.receipt.json",
+      "bytes": 1117,
+      "sha256": "ab9360d954da4f0d962635967d0625ab5233b4e09df41fd0faf2a20c29c818aa"
+    },
+    {
+      "path": "spr338-issue.receipt.json",
+      "bytes": 131230,
+      "sha256": "1c7c42f1e04942f2bbfb6a0081dc16414141381bf9223639b9c9a397b56cba52"
+    },
+    {
+      "path": "spr339-comments-since-midnight.receipt.json",
+      "bytes": 1117,
+      "sha256": "c36ffae42ade845b9747ac2a24b4dc453934e3499b17299e94cb3178a1791181"
+    },
+    {
+      "path": "spr339-issue.receipt.json",
+      "bytes": 140014,
+      "sha256": "88df6afd06138db0d906290afa89d94b4dde51d98350a358b7e31da31d2254da"
+    }
+  ]
+}

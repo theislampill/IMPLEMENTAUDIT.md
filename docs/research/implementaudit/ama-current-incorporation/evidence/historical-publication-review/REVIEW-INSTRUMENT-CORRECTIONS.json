@@ -1,0 +1,26 @@
+{
+  "classification": "Reviewer documentary-checker instrumentation correction; no native/product finding",
+  "occurrences": [
+    {
+      "stage": "Initial invocation",
+      "result": "exit1 KeyError path while visiting L1 seal",
+      "cause": "L1 uses file rather than path for its entry key",
+      "preserved_original": "history/check_frozen_documentary-before-seal-key-correction.py",
+      "receipt": "history/SEAL-KEY-FAILURE.json",
+      "credit": "No complete-check result from failed invocation"
+    },
+    {
+      "stage": "First completed output inspected",
+      "result": "All checked values matched, but two seal collections were unexamined",
+      "cause": "Default files=[] silently omitted L3 manifest27 and EAA current-addendum payload142",
+      "preserved_original": "history/check_frozen_documentary-before-seal-layout-correction.py",
+      "preserved_result": "history/CHECK-7c156-before-complete-seal-layouts.json",
+      "correction": "Select exactly one nonempty files/manifest/payload collection; reject unsupported shape; verify all entry lengths as well as hashes. Include complete observation252 in the bounded final check.",
+      "credit": "The earlier completed receipt is limited to897 examined bodies; it is not the final1318-body receipt."
+    }
+  ],
+  "final_result": "CHECK-7c1560bd6805.json has16fully decoded seals and1318exact recovered bodies, including5original nested preimages; zero correspondence errors",
+  "native_or_scientific_tests": 0,
+  "publication_generator_executions": 0,
+  "projection_edits": 0
+}

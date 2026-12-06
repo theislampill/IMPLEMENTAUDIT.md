@@ -1,0 +1,131 @@
+{
+  "baseline": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+  "rows": [
+    {
+      "path": "AGENTS.md",
+      "current_sha256": "108076187c7b700dd415ea6b552d78c64ba5243932bed6f2b5fce6f662409d6e",
+      "baseline_available": true,
+      "baseline_sha256": "108076187c7b700dd415ea6b552d78c64ba5243932bed6f2b5fce6f662409d6e",
+      "exact_equal": true
+    },
+    {
+      "path": "docs/research/implementaudit/r0045-member-dispositions.json",
+      "current_sha256": "85b6e242ba567d5dc0cac3d90deb1d1479a9a27129a90dc949a5e968ed0a2122",
+      "baseline_available": true,
+      "baseline_sha256": "85b6e242ba567d5dc0cac3d90deb1d1479a9a27129a90dc949a5e968ed0a2122",
+      "exact_equal": true
+    },
+    {
+      "path": "skills/audit-andon/SKILL.md",
+      "current_sha256": "15beaf5a6209000d1f2dbfd23ba0aa29cce425cf01dcd7fd9b4804d4e0e7bd68",
+      "baseline_available": true,
+      "baseline_sha256": "15beaf5a6209000d1f2dbfd23ba0aa29cce425cf01dcd7fd9b4804d4e0e7bd68",
+      "exact_equal": true
+    },
+    {
+      "path": "skills/audit-assess/SKILL.md",
+      "current_sha256": "6f5d5738b9efd5fa5d4c35868400220458a2f81179d4081fce508ef65c3f72e4",
+      "baseline_available": true,
+      "baseline_sha256": "6f5d5738b9efd5fa5d4c35868400220458a2f81179d4081fce508ef65c3f72e4",
+      "exact_equal": true
+    },
+    {
+      "path": "skills/audit-implement/SKILL.md",
+      "current_sha256": "434b8383f3b26b1740e396abbf9652e7ae2951270c2531bc90799f3c09d9d0be",
+      "baseline_available": true,
+      "baseline_sha256": "434b8383f3b26b1740e396abbf9652e7ae2951270c2531bc90799f3c09d9d0be",
+      "exact_equal": true
+    },
+    {
+      "path": "skills/audit-state/SKILL.md",
+      "current_sha256": "14caf13c42a49b335197fb24a632a9fb3ebc51b26947f311cde4a7e5b6b05a8d",
+      "baseline_available": true,
+      "baseline_sha256": "14caf13c42a49b335197fb24a632a9fb3ebc51b26947f311cde4a7e5b6b05a8d",
+      "exact_equal": true
+    },
+    {
+      "path": "skills/implementaudit/SKILL.md",
+      "current_sha256": "f48feeb938a21516c7757915d59e313f49911acbbb587ce0b815fb14b5610bb7",
+      "baseline_available": true,
+      "baseline_sha256": "f48feeb938a21516c7757915d59e313f49911acbbb587ce0b815fb14b5610bb7",
+      "exact_equal": true
+    },
+    {
+      "path": "skills/implementaudit/references/audit-playbook.md",
+      "current_sha256": "bda7234a0c1e79b8b3f479904fcafbd72e83ed2f2a29c3936cca2faeef909a74",
+      "baseline_available": true,
+      "baseline_sha256": "bda7234a0c1e79b8b3f479904fcafbd72e83ed2f2a29c3936cca2faeef909a74",
+      "exact_equal": true
+    },
+    {
+      "path": "skills/implementaudit/references/child-agents.md",
+      "current_sha256": "7becbb9b00b0e6a065bd0c94e75b3d195c4547d7d8569b721f185966de7fa103",
+      "baseline_available": true,
+      "baseline_sha256": "7becbb9b00b0e6a065bd0c94e75b3d195c4547d7d8569b721f185966de7fa103",
+      "exact_equal": true
+    },
+    {
+      "path": "skills/implementaudit/references/continuity.md",
+      "current_sha256": "e5cb92461b39b70cabc333aea6c157c44d939e6727ef49d440a33a3c880d14e1",
+      "baseline_available": true,
+      "baseline_sha256": "e5cb92461b39b70cabc333aea6c157c44d939e6727ef49d440a33a3c880d14e1",
+      "exact_equal": true
+    },
+    {
+      "path": "skills/implementaudit/references/issue-ready-work-orders.md",
+      "current_sha256": "fc9bf75e9a4274af94b6df4ffc863eeae54dc096ea1422db5740b96030493b04",
+      "baseline_available": true,
+      "baseline_sha256": "fc9bf75e9a4274af94b6df4ffc863eeae54dc096ea1422db5740b96030493b04",
+      "exact_equal": true
+    },
+    {
+      "path": "skills/implementaudit/references/lean-operating-discipline.md",
+      "current_sha256": "8263fc06e6bc391e3e4affde3d3953dee4c2b24eb223f0d2cde8c807402591d2",
+      "baseline_available": true,
+      "baseline_sha256": "8263fc06e6bc391e3e4affde3d3953dee4c2b24eb223f0d2cde8c807402591d2",
+      "exact_equal": true
+    },
+    {
+      "path": "skills/implementaudit/references/phase-design.md",
+      "current_sha256": "28502d47f27007493bd7fbe8c4ed0b7d0dff1a078c785e17a9a9d58b604717d6",
+      "baseline_available": true,
+      "baseline_sha256": "28502d47f27007493bd7fbe8c4ed0b7d0dff1a078c785e17a9a9d58b604717d6",
+      "exact_equal": true
+    },
+    {
+      "path": "skills/implementaudit/references/plan-lifecycle.md",
+      "current_sha256": "1e283fec5f5b78b8a5ea5bbbfedfa452df516f8a5f5bbcfbb816f54603d5a6fa",
+      "baseline_available": true,
+      "baseline_sha256": "1e283fec5f5b78b8a5ea5bbbfedfa452df516f8a5f5bbcfbb816f54603d5a6fa",
+      "exact_equal": true
+    },
+    {
+      "path": "skills/implementaudit/references/planning-depth.md",
+      "current_sha256": "d6602eb23dad1f5be7eaa81663cf2df7068d1f3fbf2a0ce0aae50d0f92fb7158",
+      "baseline_available": true,
+      "baseline_sha256": "d6602eb23dad1f5be7eaa81663cf2df7068d1f3fbf2a0ce0aae50d0f92fb7158",
+      "exact_equal": true
+    },
+    {
+      "path": "skills/implementaudit/references/repo-state-comparison.md",
+      "current_sha256": "96542333cf84e7bdbc076481781ba7bb77a84b447644708cc813a2a4dbf234dd",
+      "baseline_available": true,
+      "baseline_sha256": "96542333cf84e7bdbc076481781ba7bb77a84b447644708cc813a2a4dbf234dd",
+      "exact_equal": true
+    },
+    {
+      "path": "skills/implementaudit/scripts/check-lesson-lift.sh",
+      "current_sha256": "d73a873b63fe4efc7a5dadcc7b45043b68242c0afedbae6b5eb6cdf6a2630e9a",
+      "baseline_available": true,
+      "baseline_sha256": "d73a873b63fe4efc7a5dadcc7b45043b68242c0afedbae6b5eb6cdf6a2630e9a",
+      "exact_equal": true
+    },
+    {
+      "path": "skills/implementaudit/templates/PROTOCOL.md",
+      "current_sha256": "ecb9b576227d334d3abf6a0a72dab9bfaa73647c872cde19000cf0b0ad65b767",
+      "baseline_available": true,
+      "baseline_sha256": "ecb9b576227d334d3abf6a0a72dab9bfaa73647c872cde19000cf0b0ad65b767",
+      "exact_equal": true
+    }
+  ]
+}

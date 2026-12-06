@@ -96,13 +96,13 @@ class ProcessDeliveryCases(unittest.TestCase):
                         evidence_digest=None) for name in producers]
         self.snapshots["original_pending_event"] = self.c.accept(
             frontier, results, "JOIN", expected_old=self.c.history_digest)
-        for name in producers:
-            self.node(name)["state"] = "ACTIVE"
-        # These are explicit test-owned source declarations, not a native roster.
-        self.fixture.write_source()
-        active, unused = self.fresh("both_active")
+        # Accepted occurrences retain the actual pending workers' reservations.
+        # A later ACTIVE declaration would be an additional unproved occurrence.
+        active, unused = self.fresh("both_pending")
         self.assertEqual(active["active_occupancy"], 2)
-        self.assertEqual([active["states"][name] for name in producers], ["ACTIVE", "ACTIVE"])
+        self.assertEqual([active["states"][name] for name in producers], ["BLOCKED", "BLOCKED"])
+        for name in producers:
+            self.assertEqual(active["blocked"][name], ["COMPLETION_PENDING"])
         return frontier, producers
 
     def return_process(self, frontier, name, producer, *, other_alive=None):
@@ -112,10 +112,7 @@ class ProcessDeliveryCases(unittest.TestCase):
         if other_alive:
             self.observe_alive(name + "_finished_while_other_alive", other_alive)
         self.assertEqual(producer.process.returncode, 0)
-        self.node(name)["state"] = "OPEN"
-        self.fixture.write_source()
-        # Restore the finished producer's original declaration before using its
-        # original pending dispatch. ACTIVE source drift is never ignored.
+        # Settle the original accepted occurrence without source-state rewrites.
         result = self.fixture.result(frontier, name, output=output)
         event = self.c.accept(frontier, [result], "JOIN", expected_old=self.c.history_digest)
         self.snapshots[name + "_terminal_event"] = event
@@ -156,9 +153,10 @@ class ProcessDeliveryCases(unittest.TestCase):
         self.configure_processes()
         frontier, producers = self.begin_pair()
         self.return_process(frontier, "A", producers["A"], other_alive={"B": producers["B"]})
-        partial, unused = self.fresh("one_finished_one_active")
+        partial, unused = self.fresh("one_finished_one_pending")
         self.assertEqual(partial["states"]["A"], "DONE")
-        self.assertEqual(partial["states"]["B"], "ACTIVE")
+        self.assertEqual(partial["states"]["B"], "BLOCKED")
+        self.assertEqual(partial["blocked"]["B"], ["COMPLETION_PENDING"])
         self.assertEqual(partial["active_occupancy"], 1)
         self.assertEqual(partial["free_capacity"], 1)
         self.assertEqual(partial["selected"], ["PREP"])

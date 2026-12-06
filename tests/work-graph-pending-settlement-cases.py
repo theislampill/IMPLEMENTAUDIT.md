@@ -205,7 +205,9 @@ class PendingSettlementCases(unittest.TestCase):
         view = self.consumer.frontier()
         self.assertEqual(view["states"]["A"], "BLOCKED")
         self.assertIn("COMPLETION_PENDING", view["blocked"]["A"])
-        self.assertEqual(view["selected"], ["B"])
+        self.assertEqual(view["selected"], [])
+        self.assertEqual((view["active_occupancy"], view["free_capacity"]), (1, 0))
+        self.snapshots["occupied_pending"] = view
         output = process.finish()
         terminal = self.result(frontier, "PASS", output)
         self.snapshots["actual_terminal_result"] = terminal
@@ -312,12 +314,15 @@ class PendingSettlementCases(unittest.TestCase):
         self.snapshots["drift_while_pending"] = current
         self.assertIsNone(process.process.poll())
         self.assertEqual(current["states"]["A"], "BLOCKED")
-        self.assertEqual(current["selected"], ["B"])
+        self.assertEqual(current["selected"], [])
+        self.assertEqual((current["active_occupancy"], current["free_capacity"]), (1, 0))
         self.assertEqual((self.root / "journal/history.json").read_bytes(), original_history)
         self.assertNotEqual(self.consumer.join("JOIN", expected_old=self.consumer.history_digest)["status"],
                             "SATISFIED_AT_DECLARED_RESULT_CONTRACT")
 
     def test_pending_logical_delivery_blocks_new_alias_only(self):
+        self.fixture.state["context"]["host_capacity"] = 2
+        self.fixture.write_source()
         self.fixture.nodes[1]["logical_delivery"] = "same-delivery"
         self.fixture.write_source()
         frontier, process = self.begin_pending()
@@ -330,8 +335,11 @@ class PendingSettlementCases(unittest.TestCase):
         self.assertIsNone(process.process.poll())
         self.assertEqual(current["states"]["RETRY"], "BLOCKED")
         self.assertEqual(current["selected"], ["B"])
+        self.assertEqual((current["active_occupancy"], current["free_capacity"]), (1, 1))
 
     def test_reopened_pending_journal_keeps_logical_alias_held(self):
+        self.fixture.state["context"]["host_capacity"] = 2
+        self.fixture.write_source()
         self.fixture.nodes[1]["logical_delivery"] = "same-delivery"
         self.fixture.write_source()
         frontier, process = self.begin_pending()
@@ -347,9 +355,12 @@ class PendingSettlementCases(unittest.TestCase):
             self.assertIsNone(process.process.poll())
             self.assertEqual(current["states"]["RETRY"], "BLOCKED")
             self.assertEqual(current["selected"], ["B"])
+            self.assertEqual((current["active_occupancy"], current["free_capacity"]), (1, 1))
         self.assertEqual((self.root / "journal/history.json").read_bytes(), before)
 
     def test_unknown_result_is_not_retry_permission_after_input_drift(self):
+        self.fixture.state["context"]["host_capacity"] = 2
+        self.fixture.write_source()
         frontier = self.consumer.frontier()
         process = self.start()
         process.finish()
@@ -363,9 +374,12 @@ class PendingSettlementCases(unittest.TestCase):
         self.snapshots["unknown_after_drift"] = current
         self.assertEqual(current["states"]["A"], "BLOCKED")
         self.assertEqual(current["selected"], ["B"])
+        self.assertEqual((current["active_occupancy"], current["free_capacity"]), (1, 1))
         self.assertEqual((self.root / "journal/history.json").read_bytes(), before)
 
     def test_unknown_delivery_cannot_be_relabelled_as_new_ready_work(self):
+        self.fixture.state["context"]["host_capacity"] = 2
+        self.fixture.write_source()
         self.fixture.nodes[1]["logical_delivery"] = "same-delivery"
         self.fixture.write_source()
         frontier = self.consumer.frontier()
@@ -380,6 +394,7 @@ class PendingSettlementCases(unittest.TestCase):
         self.snapshots["unknown_delivery_alias"] = current
         self.assertEqual(current["states"]["RETRY"], "BLOCKED")
         self.assertEqual(current["selected"], ["B"])
+        self.assertEqual((current["active_occupancy"], current["free_capacity"]), (1, 1))
 
     def test_unrelated_active_occupancy_does_not_redispatch_finished_work(self):
         frontier, process = self.begin_pending()
@@ -420,6 +435,8 @@ class PendingSettlementCases(unittest.TestCase):
         self.assertEqual(self.consumer.frontier()["states"]["A"], "DONE")
 
     def test_stale_expected_old_refuses_without_losing_live_pending_custody(self):
+        self.fixture.state["context"]["host_capacity"] = 2
+        self.fixture.write_source()
         frontier, process = self.begin_pending()
         old = self.consumer.history_digest
         terminal = self.result(frontier, "PASS", process.finish())
@@ -623,6 +640,239 @@ class PendingSettlementCases(unittest.TestCase):
         self.assertEqual([record["status"] for record in
                           projected["completion_events"][0]["records"]], ["PASS", "PASS"])
         self.assert_joined()
+
+
+    def fresh_fixture(self):
+        fixture = support.CompletionCases()
+        fixture.setUp()
+        self.addCleanup(fixture.doCleanups)
+        return fixture
+
+    def test_pending_exclusions_reconsider_fitting_work_after_removal(self):
+        # Each case drives the actual consumer and one live harmless producer.
+        # The declared write/authority footprint grants no actual effect.
+        conflicts = (
+            ("resources", ["semantic:device"], "resources", ["semantic:device"]),
+            ("acceptance", ["semantic:scope"], "acceptance", ["semantic:scope"]),
+            ("authority", ["semantic:scope"], "authority", ["semantic:scope"]),
+            ("writes", ["path:inputs"], "reads", ["path:inputs/b"]),
+            ("reads", ["path:inputs/a"], "writes", ["path:inputs"]),
+            ("writes", ["path:output"], "writes", ["path:output/child"]),
+        )
+        for field, footprint, other_field, other in conflicts:
+            with self.subTest(held=field, candidate=other_field):
+                f = self.fresh_fixture()
+                f.state["context"]["host_capacity"] = 2
+                f.nodes[1][field] = footprint
+                f.nodes[2][other_field] = other
+                f.nodes.append(support.node("C", rank=2))
+                f.state["nodes"].append("C")
+                f.write_source()
+                issued = f.consumer.frontier()
+                self.assertEqual(issued["selected"], ["A", "C"])
+                worker = GatedProducer(f.run / "inputs/a", self.observations)
+                self.processes.append(worker)
+                pending = f.result(issued, "A", "PENDING", output=b"")
+                event = f.consumer.accept(issued, [pending], "JOIN",
+                                          expected_old=f.consumer.history_digest)
+                before = f.consumer.frontier()
+                self.assertEqual(before["selected"], ["C"])
+                self.assertEqual(before["deferred"]["B"], "CONFLICT")
+                self.assertEqual((before["active_occupancy"], before["free_capacity"]), (1, 1))
+                # Remove A's declaration and its required edge. Its captured
+                # footprint remains distinct from the current source census.
+                f.nodes[3]["requires"] = ["B"]
+                f.nodes = [n for n in f.nodes if n["id"] != "A"]
+                f.state["nodes"].remove("A")
+                f.state["event"]["subject"] = "ROOT"
+                (f.run / "tasks/A.md").unlink()
+                f.write_source()
+                after = f.consumer.frontier()
+                self.assertIsNone(worker.process.poll())
+                self.assertEqual(after["selected"], ["C"])
+                self.assertEqual(after["deferred"]["B"], "CONFLICT")
+                self.assertEqual((after["active_occupancy"], after["free_capacity"]), (1, 1))
+                self.snapshots[field + "-" + other_field] = dict(
+                    event=event, before=before, after=after)
+
+    def test_nonterminal_nonsuccess_cannot_overwrite_after_input_drift(self):
+        for status in ("FAIL", "PARTIAL", "NONVERDICT", "INTERRUPTED", "TRANSPORT_FAILURE"):
+            with self.subTest(status=status):
+                f = self.fresh_fixture()
+                f.state["context"]["host_capacity"] = 2
+                f.nodes[1]["logical_delivery"] = "same-delivery"
+                f.write_source()
+                issued = f.consumer.frontier()
+                result = dict(f.result(issued, "A", status, output=b""), terminal=False)
+                event = f.consumer.accept(issued, [result], "JOIN",
+                                          expected_old=f.consumer.history_digest)
+                before = (f.root / "journal/history.json").read_bytes()
+                (f.run / "inputs/a").write_text("changed while unresolved\n")
+                f.nodes.append(support.node("RETRY", reads=["path:inputs/a"],
+                                           logical_delivery="same-delivery", rank=9))
+                f.state["nodes"].append("RETRY")
+                f.write_source()
+                current = f.consumer.frontier()
+                self.assertEqual(current["states"]["A"], "BLOCKED")
+                self.assertEqual(current["states"]["RETRY"], "BLOCKED")
+                self.assertEqual(current["selected"], ["B"])
+                self.assertEqual((current["active_occupancy"], current["free_capacity"]), (1, 1))
+                with self.assertRaises(self.owner.CompletionError):
+                    f.consumer.accept(issued, [dict(result, terminal=True)], "JOIN",
+                                      expected_old=f.consumer.history_digest)
+                self.assertEqual((f.root / "journal/history.json").read_bytes(), before)
+                self.snapshots[status] = dict(event=event, current=current)
+
+    def test_terminal_partial_releases_capacity_without_join_success(self):
+        issued, worker = self.begin_pending()
+        partial = self.result(issued, "PARTIAL", worker.finish())
+        self.consumer.accept(issued, [partial], "JOIN", expected_old=self.consumer.history_digest)
+        current = self.consumer.frontier()
+        self.assertEqual((current["active_occupancy"], current["free_capacity"]), (0, 1))
+        self.assertEqual(current["selected"], ["B"])
+        self.complete_b()
+        joined = self.consumer.join("JOIN", expected_old=self.consumer.history_digest)
+        self.assertEqual(joined["status"], "NONVERDICT")
+        self.assertFalse(joined["native_dispatch_authorized"])
+        self.snapshots.update(released=current, partial_join=joined)
+
+    def test_recovery_does_not_discharge_pending_from_terminal_history(self):
+        issued, worker = self.begin_pending()
+        terminal = self.result(issued, "PASS", worker.finish())
+        self.consumer.accept(issued, [terminal], "JOIN", expected_old=self.consumer.history_digest)
+        self.assertEqual(self.consumer.frontier()["active_occupancy"], 0)
+        self.consumer.close()
+        with self.owner.CompletionContract(self.run, self.root / "journal") as recovered:
+            current = recovered.frontier()
+            self.assertEqual((current["active_occupancy"], current["free_capacity"]), (1, 0))
+            self.assertEqual(current["selected"], [])
+            with self.assertRaises(self.owner.CompletionError):
+                recovered.accept(issued, [terminal], "JOIN", expected_old=recovered.history_digest)
+            self.snapshots["conservative_restart"] = current
+
+    def test_distinct_recovered_events_with_equal_dispatch_ids_do_not_collapse(self):
+        self.fixture.state["context"]["host_capacity"] = 3
+        self.fixture.write_source()
+        first, worker = self.begin_pending()
+        self.consumer.accept(first, [self.result(first, "PASS", worker.finish())], "JOIN",
+                             expected_old=self.consumer.history_digest)
+        (self.run / "inputs/a").write_text("intermediate\n")
+        middle = self.consumer.frontier()
+        self.consumer.accept(middle, [self.result(middle, "PASS", b"intermediate\n")], "JOIN",
+                             expected_old=self.consumer.history_digest)
+        (self.run / "inputs/a").write_text("a\n")
+        last, second_worker = self.begin_pending()
+        self.assertEqual(first["dispatch_id"], last["dispatch_id"])
+        pending_events = [e for e in self.history()["events"]
+                          if e["body"]["records"][0]["status"] == "PENDING"]
+        self.assertEqual(len(pending_events), 2)
+        self.assertNotEqual(pending_events[0]["digest"], pending_events[1]["digest"])
+        self.consumer.close()
+        with self.owner.CompletionContract(self.run, self.root / "journal") as recovered:
+            current = recovered.frontier()
+            self.assertIsNone(second_worker.process.poll())
+            self.assertEqual((current["active_occupancy"], current["free_capacity"]), (2, 1))
+            self.assertEqual(current["selected"], ["B"])
+            self.snapshots.update(distinct_pending_events=pending_events, recovered=current)
+
+    def test_changed_active_declaration_is_an_additional_reservation(self):
+        self.fixture.state["context"]["host_capacity"] = 3
+        self.fixture.write_source()
+        issued, worker = self.begin_pending()
+        self.fixture.nodes[1]["state"] = "ACTIVE"
+        self.fixture.write_source()
+        current = self.consumer.frontier()
+        self.assertIsNone(worker.process.poll())
+        self.assertEqual(current["states"]["A"], "ACTIVE")
+        self.assertEqual((current["active_occupancy"], current["free_capacity"]), (2, 1))
+        self.assertEqual(current["selected"], ["B"])
+        self.assert_refused_without_append(issued, [self.result(issued, "PASS", worker.finish())])
+        self.snapshots["ambiguous_active_reservation"] = current
+
+    def test_pure_overlay_holds_known_unresolved_outcomes_once(self):
+        for declared in ("OPEN", "ACTIVE"):
+            self.fixture.nodes[1]["state"] = declared
+            self.fixture.write_source()
+            graph = self.consumer.wg.read_native_run_v1(self.run)
+            for status in ("PENDING", "UNKNOWN", "RECOVERY_CUSTODY_UNVERIFIED"):
+                with self.subTest(declared=declared, status=status):
+                    current = self.consumer.wg.derive_completion_frontier_v1(
+                        graph, {"A": dict(status=status, digest="a" * 64)})
+                    self.assertEqual((current["active_occupancy"], current["free_capacity"]), (1, 0))
+                    self.assertEqual(current["selected"], [])
+                    self.assertEqual(current["authority"], "NONE")
+                    self.assertFalse(current["native_dispatch_authorized"])
+                    self.assertNotEqual(current["states"]["A"], "DONE")
+                    self.snapshots[declared + "-" + status] = current
+
+    def test_pending_minimum_demand_reserve_ceiling_and_read_read_control(self):
+        self.fixture.state["context"].update(host_capacity=4, reserve=1, operator_ceiling=2)
+        self.fixture.nodes[1]["resource_demand"] = 0
+        self.fixture.nodes[2]["reads"] = ["path:inputs/a"]
+        self.fixture.write_source()
+        issued, worker = self.begin_pending()
+        current = self.consumer.frontier()
+        self.assertIsNone(worker.process.poll())
+        self.assertEqual((current["capacity"], current["active_occupancy"], current["free_capacity"]), (2, 1, 1))
+        self.assertEqual(current["selected"], ["B"])
+        self.snapshots["minimum_and_read_read"] = current
+
+    def test_terminal_history_without_unresolved_occurrence_has_no_occupancy(self):
+        issued = self.consumer.frontier()
+        self.consumer.accept(issued, [self.result(issued, "FAIL")], "JOIN",
+                             expected_old=self.consumer.history_digest)
+        self.consumer.close()
+        with self.owner.CompletionContract(self.run, self.root / "journal") as recovered:
+            current = recovered.frontier()
+            self.assertEqual((current["active_occupancy"], current["free_capacity"]), (0, 1))
+            self.assertEqual(current["selected"], ["B"])
+            self.assertEqual(current["states"]["A"], "BLOCKED")
+            self.snapshots["terminal_only_restart"] = current
+
+
+    def test_relabelled_pending_node_keeps_captured_demand(self):
+        self.fixture.state["context"]["host_capacity"] = 3
+        self.fixture.nodes[1].update(resource_demand=2, logical_delivery="same-delivery")
+        self.fixture.write_source()
+        issued, worker = self.begin_pending()
+        self.fixture.nodes[3]["requires"] = ["B"]
+        self.fixture.nodes = [n for n in self.fixture.nodes if n["id"] != "A"]
+        self.fixture.nodes.append(support.node("RETRY", reads=["path:inputs/a"],
+            logical_delivery="same-delivery", resource_demand=0, rank=9))
+        self.fixture.state["nodes"].remove("A")
+        self.fixture.state["nodes"].append("RETRY")
+        self.fixture.state["event"]["subject"] = "ROOT"
+        (self.run / "tasks/A.md").unlink()
+        self.fixture.write_source()
+        current = self.consumer.frontier()
+        self.assertIsNone(worker.process.poll())
+        self.assertEqual(current["states"]["RETRY"], "BLOCKED")
+        self.assertEqual((current["active_occupancy"], current["free_capacity"]), (2, 1))
+        self.assertEqual(current["selected"], ["B"])
+        self.snapshots["relabelled_captured_demand"] = current
+
+    def test_removed_holder_occurrence_changes_dispatch_binding(self):
+        self.fixture.state["context"]["host_capacity"] = 2
+        self.fixture.write_source()
+        with self.owner.CompletionContract(self.run, self.root / "other-journal") as other:
+            first, second = self.consumer.frontier(), other.frontier()
+            self.assertEqual(first, second)
+            one = self.result(first, "PENDING")
+            two = dict(self.result(second, "PENDING"), independence_key="different-declared-producer")
+            self.consumer.accept(first, [one], "JOIN", expected_old=self.consumer.history_digest)
+            other.accept(second, [two], "JOIN", expected_old=other.history_digest)
+            self.fixture.nodes[3]["requires"] = ["B"]
+            self.fixture.nodes = [n for n in self.fixture.nodes if n["id"] != "A"]
+            self.fixture.state["nodes"].remove("A")
+            self.fixture.state["event"]["subject"] = "ROOT"
+            (self.run / "tasks/A.md").unlink()
+            self.fixture.write_source()
+            one, two = self.consumer.frontier(), other.frontier()
+            self.assertEqual(one["graph_digest"], two["graph_digest"])
+            self.assertEqual(one["selected"], two["selected"])
+            self.assertEqual(one["active_occupancy"], two["active_occupancy"])
+            self.assertNotEqual(one["dispatch_id"], two["dispatch_id"])
+            self.snapshots.update(first_occurrence=one, second_occurrence=two)
 
 
 if __name__ == "__main__":

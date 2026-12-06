@@ -1,0 +1,47 @@
+observed symlink package/implementaudit-package.json
+observed symlink .codex-plugin/plugin.json
+observed symlink .claude-plugin/plugin.json
+observed symlink .claude-plugin/marketplace.json
+observed ignored package/implementaudit-package.json
+observed ignored .codex-plugin/plugin.json
+observed ignored .claude-plugin/plugin.json
+observed ignored .claude-plugin/marketplace.json
+observed untracked package/implementaudit-package.json
+observed untracked .codex-plugin/plugin.json
+observed untracked .claude-plugin/plugin.json
+observed untracked .claude-plugin/marketplace.json
+observed directory package/implementaudit-package.json
+observed directory .codex-plugin/plugin.json
+observed directory .claude-plugin/plugin.json
+observed directory .claude-plugin/marketplace.json
+observed fifo package/implementaudit-package.json
+observed fifo .codex-plugin/plugin.json
+observed fifo .claude-plugin/plugin.json
+observed fifo .claude-plugin/marketplace.json
+observed missing package/implementaudit-package.json
+observed missing .codex-plugin/plugin.json
+observed missing .claude-plugin/plugin.json
+observed missing .claude-plugin/marketplace.json
+observed broken_symlink package/implementaudit-package.json
+observed broken_symlink .codex-plugin/plugin.json
+observed broken_symlink .claude-plugin/plugin.json
+observed broken_symlink .claude-plugin/marketplace.json
+{
+  "status": "PASS",
+  "counts": {
+    "metadata_path_kind_cases": 28,
+    "baseline_strict_acceptances": 16,
+    "candidate_strict_metadata_refusals": 56,
+    "candidate_payload_refusals": 56,
+    "candidate_build_refusals": 112,
+    "candidate_default_untracked_refusals": 8,
+    "destination_preservation_refusals": 12,
+    "healthy_strict_role_passes": 2,
+    "dirty_default_role_passes": 2,
+    "dirty_strict_role_refusals": 2,
+    "semantic_mismatch_refusals": 4,
+    "nonshipping_link_role_passes": 2,
+    "nongit_semantic_pass": 1,
+    "nongit_shipping_refusal": 1
+  }
+}

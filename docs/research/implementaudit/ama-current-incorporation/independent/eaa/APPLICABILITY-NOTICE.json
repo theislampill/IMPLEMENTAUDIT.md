@@ -1,0 +1,17 @@
+{
+  "recorded_at_utc": "2026-12-05T22:09:53.681948+00:00",
+  "source": "Parent /root coordination message received after old-baseline correspondence check; root independently fetched it. This reviewer has not independently reviewed new-main bytes.",
+  "reviewed_native_baseline": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+  "reported_new_main": "e8019e861e547e620f4ec81785692e51e8836d80",
+  "reported_new_main_tree": "10add80dd026b95bb15c5c4931fca5d66cb3c10c",
+  "reported_spr_merge": "SPR340 merged2026-12-05T21:52:28Z; ordered parents0fd and14e0 per root",
+  "reported_affected_scope": [
+    "phase-design",
+    "planning-depth",
+    "transcript-contract",
+    "namespace/helper repairs"
+  ],
+  "reported_final_main_canonical_gate": "47573637067 pending at delivered SPR checkpoint",
+  "disposition": "OLD_BASELINE_REVIEW_VALID_AT_RECORDED_SCOPE; NEW_MAIN_APPLICABILITY_PENDING",
+  "next_owner_action": "Root supplies exact changed-file and semantic dependency comparison before current-main acceptance or fresh actor use. Do not rerun unaffected probes by count or infer full carryforward. Prepared actor fixture is frozen."
+}

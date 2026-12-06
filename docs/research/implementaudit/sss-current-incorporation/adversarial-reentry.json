@@ -1,0 +1,113 @@
+{
+  "record_type": "Selective actual-consumer reentry following fresh nonauthor SSS architectural challenge",
+  "prechange_candidate": "16170e22f793bc2cecfcc04de94b21249f480881",
+  "prechange_tree": "8aac88c1363863bd91dc5fad9b02e3c31b624795",
+  "scientific_population_preserved": 235,
+  "new_scientific_identities": 0,
+  "status": "OPERATIVE_CORRECTIONS_SOURCE_REVIEWED_PENDING_SUCCESSOR_INTEGRATED_QUALIFICATION",
+  "affected_target_claims": [
+    {
+      "identity": "ESA-010",
+      "incidents": [
+        "SOURCE_LINK"
+      ],
+      "current_action": "OPERATIVE_PACKAGE_REPAIR"
+    },
+    {
+      "identity": "ESA-021",
+      "incidents": [
+        "INSTALL_PREDICATE",
+        "SOURCE_LINK"
+      ],
+      "current_action": "OPERATIVE_PACKAGE_REPAIR"
+    },
+    {
+      "identity": "ESA-038",
+      "incidents": [
+        "INSTALL_PREDICATE"
+      ],
+      "current_action": "OPERATIVE_PACKAGE_REPAIR"
+    },
+    {
+      "identity": "ESME-C025",
+      "incidents": [
+        "SOURCE_LINK"
+      ],
+      "current_action": "OPERATIVE_PACKAGE_REPAIR"
+    },
+    {
+      "identity": "ESME-C102",
+      "incidents": [
+        "INSTALL_PREDICATE"
+      ],
+      "current_action": "OPERATIVE_PACKAGE_REPAIR"
+    },
+    {
+      "identity": "ESPLE-021",
+      "incidents": [
+        "SOURCE_LINK"
+      ],
+      "current_action": "OPERATIVE_PACKAGE_REPAIR"
+    },
+    {
+      "identity": "ESPLE-028",
+      "incidents": [
+        "INSTALL_PREDICATE"
+      ],
+      "current_action": "OPERATIVE_PACKAGE_REPAIR"
+    },
+    {
+      "identity": "ESPLE-029",
+      "incidents": [
+        "SOURCE_LINK"
+      ],
+      "current_action": "OPERATIVE_PACKAGE_REPAIR"
+    }
+  ],
+  "shared_repairs": {
+    "INSTALL_PREDICATE": {
+      "finding": "The two actual standalone callers omitted the existing clean-source install predicate; matching dirty-source artifacts could install into absent disposable targets. Both callers now select the existing strict option.",
+      "owners": [
+        "scripts/install-codex-from-release.sh",
+        "scripts/install-claude-from-release.sh"
+      ],
+      "groups": [
+        "SSS-K002",
+        "SSS-K007"
+      ],
+      "higher_order": "HR4 selected-versus-performed predicate correspondence; analogous application, not the original NO_WRITE experiment"
+    },
+    "SOURCE_LINK": {
+      "finding": "The shared collector and verifier could accept external target bytes under one unchanged clean Git identity. The existing collector now rejects a linked governor root and visited symlinks before file filtering.",
+      "owners": [
+        "scripts/package-contract.py:source_skill_entries"
+      ],
+      "groups": [
+        "SSS-K002",
+        "SSS-K004",
+        "SSS-K007"
+      ],
+      "higher_order": "HR2 actual cross-representation dependency and HR4 joint correspondence; current product candidate had no tracked payload symlinks"
+    }
+  },
+  "functioning_qualification_owners": [
+    "ESME-C022",
+    "ESME-C033",
+    "ESME-C103",
+    "ESPLE-017",
+    "ESPLE-032"
+  ],
+  "qualification_owner_meaning": "These functioning maintenance/shared-change principles select the affected requalification; they are not additional diagnosed defects.",
+  "public_evidence": {
+    "narrative": "../../native-receiving/sss-current-20261205/ARCHITECTURAL-HARDENING.md",
+    "complete_reviews": "../../native-receiving/sss-current-20261205/adversarial-review-evidence.json",
+    "complete_observations": "../../native-receiving/sss-current-20261205/adversarial-observations.json",
+    "canonical_adverse_occurrence": "../../native-receiving/sss-current-20261205/qualification-47495876882.json"
+  },
+  "preserved": "All scientific source judgments, original group/member/action bodies, remaining227 current identity actions, five future-only research frontiers, LAW/CSS/SSD qualifications and limitations. Harbor/Quarry remain successful bounded advice observations; no comparative or complete composed-architecture inference follows.",
+  "separate_residual": {
+    "issue": 281,
+    "amendment": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/281#issuecomment-7434751380",
+    "state": "Prospective complete ordinary-Pro package selection/init/boundary/recovery/child-delivery undertaking; not completed by this correction."
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "E01": {
+    "path": "records/l3/L3-identity-matrix.json",
+    "bytes": 1474398,
+    "sha256": "dce62c3be9ee4d38c45db2504e0674054d79a48619da47999b9a3de40cee4ae9"
+  },
+  "E02": {
+    "path": "records/corrections/AMA-CORR-002/L3-identity-matrix.json",
+    "bytes": 1476544,
+    "sha256": "0939c2c21a187e4492f7faa8312462ddae055a706f9c31cf52514e26ccc4632e"
+  },
+  "E03": {
+    "path": "records/l3/L3-source-receiving-report.md",
+    "bytes": 29864,
+    "sha256": "699b77e6b05676a40fd020c48bb592ff01b46354abf11ece3da156f70d4e8511"
+  },
+  "E04": {
+    "path": "records/l3/native-consumer-checks.json",
+    "bytes": 4827,
+    "sha256": "a4208168c1e97754695fee1a81ee41833e06ef8c2aff6f23743433ae8d2b548c"
+  },
+  "E05": {
+    "path": "repo/skills/implementaudit/scripts/validate-audit-implement-return.py",
+    "bytes": 13460,
+    "sha256": "170699fc3571640f67223f2a80fd9ba42ecc79b498f1f14c0292c53e5b599301"
+  },
+  "E06": {
+    "path": "repo/skills/implementaudit/references/transcript-contract.md",
+    "bytes": 37439,
+    "sha256": "4d45e59ec4296ecf96d9fba1ef9e1f02d9f52c1283bfad24ec416cfd91fb2566"
+  },
+  "E07": {
+    "path": "repo/skills/implementaudit/SKILL.md",
+    "bytes": 21248,
+    "sha256": "f48feeb938a21516c7757915d59e313f49911acbbb587ce0b815fb14b5610bb7"
+  },
+  "E08": {
+    "path": "repo/skills/implementaudit/references/phase-design.md",
+    "bytes": 27636,
+    "sha256": "28502d47f27007493bd7fbe8c4ed0b7d0dff1a078c785e17a9a9d58b604717d6"
+  },
+  "E09": {
+    "path": "repo/skills/implementaudit/references/planning-depth.md",
+    "bytes": 28295,
+    "sha256": "d6602eb23dad1f5be7eaa81663cf2df7068d1f3fbf2a0ce0aae50d0f92fb7158"
+  },
+  "E10": {
+    "path": "repo/skills/implementaudit/references/plan-lifecycle.md",
+    "bytes": 32365,
+    "sha256": "1e283fec5f5b78b8a5ea5bbbfedfa452df516f8a5f5bbcfbb816f54603d5a6fa"
+  },
+  "E11": {
+    "path": "repo/skills/implementaudit/references/child-agents.md",
+    "bytes": 19535,
+    "sha256": "7becbb9b00b0e6a065bd0c94e75b3d195c4547d7d8569b721f185966de7fa103"
+  },
+  "E12": {
+    "path": "repo/skills/implementaudit/references/lean-operating-discipline.md",
+    "bytes": 22779,
+    "sha256": "8263fc06e6bc391e3e4affde3d3953dee4c2b24eb223f0d2cde8c807402591d2"
+  },
+  "E13": {
+    "path": "repo/skills/implementaudit/references/repo-state-comparison.md",
+    "bytes": 51601,
+    "sha256": "96542333cf84e7bdbc076481781ba7bb77a84b447644708cc813a2a4dbf234dd"
+  },
+  "E14": {
+    "path": "repo/skills/implementaudit/templates/PROTOCOL.md",
+    "bytes": 74549,
+    "sha256": "ecb9b576227d334d3abf6a0a72dab9bfaa73647c872cde19000cf0b0ad65b767"
+  },
+  "E15": {
+    "path": "repo/tests/evidential-support-cases.py",
+    "bytes": 25816,
+    "sha256": "11bfa240ba4632f1630a6a2cd504871f3bc16da643d4c6a03a551acd2ffc4f14"
+  },
+  "E16": {
+    "path": "records/independent/eaose/value-boundary-probe/RESULTS.json",
+    "bytes": 14294,
+    "sha256": "19814e7579214c17838675966356b0a029c6bfcb0da3633fcae22e524ec813d7"
+  },
+  "E17": {
+    "path": "records/independent/eaose/CORRECTION-VERIFICATION.json",
+    "bytes": 10256,
+    "sha256": "ae981fc8afac28aee089447bcffaa071516bd61c233fe440753cf68f18035353"
+  },
+  "E18": {
+    "path": "records/synthesis/memory/INTERFACE_ASSESSMENT.json",
+    "bytes": 63604,
+    "sha256": "5fe7ea04b40a430480d4cfe89540a3bd8359cdafbc720e98cb5506f4207e1be3"
+  },
+  "E19": {
+    "path": "records/corrections/AMA-CORR-001/INTERFACE_ASSESSMENT.json",
+    "bytes": 64214,
+    "sha256": "f8e52c9a286ed0c3d33452eab36ffed5db199a3d7d9d0d8c144a751964fbd947"
+  },
+  "E20": {
+    "path": "records/synthesis/memory/REPORT.md",
+    "bytes": 32328,
+    "sha256": "1bbc55ead64b7d54ad8785963b15e77b95e7666a17d1ba693e2973d9ddaa5a9f"
+  },
+  "E21": {
+    "path": "records/synthesis/SYNTHESIS-ANALYSIS.md",
+    "bytes": 29535,
+    "sha256": "4b636bdae2ed364fdb107beeb8472e99bd2c0e421e1d8defa73be837a79d9d4e"
+  },
+  "E22": {
+    "path": "ama-sources/L3/payload/cohort_b_work/reviews/AMA-L3/adversarial/r1/REVIEW_REPORT.md",
+    "bytes": 32814,
+    "sha256": "c1c7475a031fc5f78f1702302e62e46f5f03a0876bbd8b9309a38879cf0f17b8"
+  },
+  "E23": {
+    "path": "ama-sources/L3/payload/cohort_b_work/reviews/AMA-L3/fidelity/r1/REVIEW_REPORT.md",
+    "bytes": 37415,
+    "sha256": "7bc06a4951cff2be5e8e6d8e6975e15ae23e7d6ff523b61031a3324c34a99efe"
+  },
+  "E24": {
+    "path": "records/independent/eaose/workflow/judge/REQUIREMENTS.md",
+    "bytes": 3530,
+    "sha256": "c32dd863815010e30c418214234b55d76ae97ecf73faec7473ec9767747859e7"
+  },
+  "E25": {
+    "path": "records/independent/eaose/workflow/actor-input/TASK.md",
+    "bytes": 2064,
+    "sha256": "ce1047fee42e55e98e02cb52ec05f7432b8c7e01ec4c3ff359c5dedbeafb4499"
+  },
+  "E26": {
+    "path": "records/independent/eaose/SOURCE-CORRESPONDENCE.json",
+    "bytes": 63883,
+    "sha256": "499a37d483f017dbfd89e7bfd95774267408e22ec81fbab85ebd8bb34135d1cb"
+  },
+  "E27": {
+    "path": "repo/skills/implementaudit/references/sidecars.md",
+    "bytes": 5673,
+    "sha256": "6ee357d04dd0321c13fd56436a0efa30341423742afeb0e3669dab81929d38e7"
+  },
+  "E28": {
+    "path": "records/synthesis/memory/NATIVE_OWNER_EVIDENCE.json",
+    "bytes": 7317,
+    "sha256": "5f76c5d7a657d3e9848a903f031daadf083313f4ee845c89d199c07df727f009"
+  },
+  "E29": {
+    "path": "ama-launch/AMA-Standalone-Executor-Commission.md",
+    "bytes": 50080,
+    "sha256": "3cef7785166f4b0f0ab12f75a1d5c130c9ce8a7c902a828dffd3ea4b975501aa"
+  },
+  "E30": {
+    "path": "records/ADVERSARIAL-CHALLENGE.md",
+    "bytes": 5742,
+    "sha256": "d2c7312f1ed9c89e6e893d68456195b7f746a20e7062128932f960307294dc7f"
+  },
+  "E31": {
+    "path": "repo/skills/implementaudit/references/audit-playbook.md",
+    "bytes": 20942,
+    "sha256": "bda7234a0c1e79b8b3f479904fcafbd72e83ed2f2a29c3936cca2faeef909a74"
+  }
+}

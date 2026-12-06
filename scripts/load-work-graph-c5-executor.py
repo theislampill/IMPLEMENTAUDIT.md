@@ -583,7 +583,62 @@ R5_DG18_OPEN_VERIFIED_PINS=types.MappingProxyType({
     COMPILER:'bc55d4ac376258ad2161e6b06a8b01f2f313ace7af19fbed90f33f1b253fd157',
 })
 
+# SSS changes only the package input policy. V31 remains its frozen source.
+# V32-V35 belong to the independently developed DG18 branch, not this tuple.
+R5_SSS_PACKAGE_SOURCE_REVISION='R5_HOSTED_UBUNTU24_SSS_PACKAGE_SOURCE_20261205_V36'
+R5_SSS_PACKAGE_BASE_SELECTION='fixtures/work-graph-c5-inputs/execution-r5-hosted-ubuntu24-sss-package-python312.json'
+R5_SSS_PACKAGE_EXECUTION_SELECTION='fixtures/work-graph-c5-inputs/genuine-r5-hosted-ubuntu24-sss-package-execution-profile.json'
+R5_SSS_PACKAGE_ORIGINS=types.MappingProxyType(dict(R5_ROUTE_REF_ORIGINS,
+    base_actual_member=R5_SSS_PACKAGE_BASE_SELECTION))
+R5_SSS_PACKAGE_PINS=types.MappingProxyType({
+    **{name:pin for name,pin in R5_ROUTE_REF_PINS.items()
+       if name not in (R5_ROUTE_REF_BASE_SELECTION,R5_ROUTE_REF_EXECUTION_SELECTION)},
+    R5_SSS_PACKAGE_BASE_SELECTION:'e697258a9c72ae28f51a71faba8a4d9b719a2add2135c12f0140e2c40a82d243',
+    R5_SSS_PACKAGE_EXECUTION_SELECTION:'c3fa9c91ed38c68f614ff8e27df3aaa8d5482a3d1e10f8ee37e3c85e84ebcb95',
+})
+
+# BWP retains SSS's producer/runtime policy and selects only its two changed
+# source consumers. V36 and every earlier tuple keep their original meaning.
+R5_BWP_UNRESOLVED_SOURCE_REVISION='R5_HOSTED_UBUNTU24_BWP_UNRESOLVED_SOURCE_20261206_V37'
+R5_BWP_UNRESOLVED_PINS=types.MappingProxyType({
+    **R5_SSS_PACKAGE_PINS,
+    COMPILER:'bc097f0ad4e27fbca90272f91f0f0d57cda7c24dbb7425344ce0a85e657ef847',
+    COMPLETION:'8bd3a8db727180a6abb3867023700be67b80b7f43a4b1c43fdf8fe5f33931672',
+})
+
+# The metadata correction changes the builder and wrapper. Its own selectors
+# retain V37's source/runtime policy; every historical producer tuple is frozen.
+R5_TRIFECTA_METADATA_SOURCE_REVISION='R5_HOSTED_UBUNTU24_TRIFECTA_METADATA_SOURCE_20261206_V38'
+R5_TRIFECTA_METADATA_BASE_SELECTION='fixtures/work-graph-c5-inputs/execution-r5-hosted-ubuntu24-trifecta-metadata-python312.json'
+R5_TRIFECTA_METADATA_EXECUTION_SELECTION='fixtures/work-graph-c5-inputs/genuine-r5-hosted-ubuntu24-trifecta-metadata-execution-profile.json'
+R5_TRIFECTA_METADATA_ORIGINS=types.MappingProxyType(dict(R5_SSS_PACKAGE_ORIGINS,
+    base_actual_member=R5_TRIFECTA_METADATA_BASE_SELECTION))
+R5_TRIFECTA_METADATA_PINS=types.MappingProxyType({
+    **{name:pin for name,pin in R5_BWP_UNRESOLVED_PINS.items()
+       if name not in (R5_SSS_PACKAGE_BASE_SELECTION,R5_SSS_PACKAGE_EXECUTION_SELECTION)},
+    R5_TRIFECTA_METADATA_BASE_SELECTION:'1d21d35ccdca8064dfb13cfb7236e1c1614e41e44307b031a0650f5c8054ce42',
+    R5_TRIFECTA_METADATA_EXECUTION_SELECTION:'844db84a2f0d6cf59cdc5aaffb342c3bd2f8cc51e26fa094a0a2543277ba630d',
+})
+
+# Actual DG18/BWP/metadata composition; all preceding tuples remain frozen.
+R5_DG18_FINAL_COMPOSED_SOURCE_REVISION='R5_HOSTED_UBUNTU24_DG18_FINAL_COMPOSED_SOURCE_20261206_V39'
+R5_DG18_FINAL_COMPOSED_BASE_SELECTION='fixtures/work-graph-c5-inputs/execution-r5-hosted-ubuntu24-dg18-final-composed-python312.json'
+R5_DG18_FINAL_COMPOSED_EXECUTION_SELECTION='fixtures/work-graph-c5-inputs/genuine-r5-hosted-ubuntu24-dg18-final-composed-execution-profile.json'
+R5_DG18_FINAL_COMPOSED_ORIGINS=types.MappingProxyType(dict(R5_TRIFECTA_METADATA_ORIGINS,
+    base_actual_member=R5_DG18_FINAL_COMPOSED_BASE_SELECTION))
+R5_DG18_FINAL_COMPOSED_PINS=types.MappingProxyType({
+    **{n:h for n,h in R5_TRIFECTA_METADATA_PINS.items()
+       if n not in (R5_TRIFECTA_METADATA_BASE_SELECTION,R5_TRIFECTA_METADATA_EXECUTION_SELECTION)},
+    R5_DG18_FINAL_COMPOSED_BASE_SELECTION:'2255433077278924679fe2af2fab6729598941f4401962f17cf32a3d26ec0ba0',
+    R5_DG18_FINAL_COMPOSED_EXECUTION_SELECTION:'954c032ed6abe6293b714e8499dd5494f6228aca119c2c63959599f4fed09f3a',
+    COMPILER:'0b60c0a66266c962d81fd0d242917fbe64e1413ef0ab4fe35860a384566e1895',
+})
+
 def _selection(profile,source_revision=None):
+    if source_revision == R5_DG18_FINAL_COMPOSED_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('DG18 final composed source requires the fixed R5 hosted source profile')
+        return R5_DG18_FINAL_COMPOSED_PINS,R5_DG18_FINAL_COMPOSED_BASE_SELECTION,R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,R5_DG18_FINAL_COMPOSED_EXECUTION_SELECTION,R5_DG18_FINAL_COMPOSED_ORIGINS
     if source_revision == R5_DG18_OPEN_VERIFIED_SOURCE_REVISION:
         if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
             raise ValueError('DG18 OPEN_VERIFIED source requires the fixed R5 hosted source profile')
@@ -604,6 +659,18 @@ def _selection(profile,source_revision=None):
         if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
             raise ValueError('DG18 window-clock source requires the fixed R5 hosted source profile')
         return R5_DG18_WINDOW_CLOCK_PINS,R5_ROUTE_REF_BASE_SELECTION,R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,R5_ROUTE_REF_EXECUTION_SELECTION,R5_ROUTE_REF_ORIGINS
+    if source_revision == R5_TRIFECTA_METADATA_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('Trifecta metadata source requires the fixed R5 hosted source profile')
+        return R5_TRIFECTA_METADATA_PINS,R5_TRIFECTA_METADATA_BASE_SELECTION,R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,R5_TRIFECTA_METADATA_EXECUTION_SELECTION,R5_TRIFECTA_METADATA_ORIGINS
+    if source_revision == R5_BWP_UNRESOLVED_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('BWP unresolved source requires the fixed R5 hosted source profile')
+        return R5_BWP_UNRESOLVED_PINS,R5_SSS_PACKAGE_BASE_SELECTION,R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,R5_SSS_PACKAGE_EXECUTION_SELECTION,R5_SSS_PACKAGE_ORIGINS
+    if source_revision == R5_SSS_PACKAGE_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('SSS package source requires the fixed R5 hosted source profile')
+        return R5_SSS_PACKAGE_PINS,R5_SSS_PACKAGE_BASE_SELECTION,R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,R5_SSS_PACKAGE_EXECUTION_SELECTION,R5_SSS_PACKAGE_ORIGINS
     if source_revision == R5_ROUTE_REF_SOURCE_REVISION:
         if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
             raise ValueError('Route reference requires the fixed R5 hosted source profile')
@@ -874,6 +941,12 @@ def _read(name, profile=PROFILE,source_revision=None):
         physical = 'fixtures/work-graph-c5-inputs/r5-dg18-compiler-v34.py.txt'
     if name == COMPILER and pins.get(name) == 'a3f7f67b9fc0c72d9876e0bb0103ba6b5f6235072b60539cde466c6e468c4c67':
         physical = 'fixtures/work-graph-c5-inputs/r5-dg18-compiler-v35.py.txt'
+    if name == COMPILER and pins.get(name) == 'bc55d4ac376258ad2161e6b06a8b01f2f313ace7af19fbed90f33f1b253fd157':
+        physical = 'fixtures/work-graph-c5-inputs/r5-dg18-compiler-v36.py.txt'
+    if name == COMPILER and pins.get(name) == 'bc097f0ad4e27fbca90272f91f0f0d57cda7c24dbb7425344ce0a85e657ef847':
+        physical = 'fixtures/work-graph-c5-inputs/r5-bwp-compiler-v37-v38.py.txt'
+    if name == COMPLETION and pins.get(name) == '76ca102835bc6e766556e4241822d80d5aa5b5b2a18195feb6631edefdd80038':
+        physical = 'fixtures/work-graph-c5-inputs/r5-work-graph-completion-before-bwp.py.txt'
     retained = R5_DG18_WINDOW_CLOCK_PHYSICAL_HISTORY.get(name)
     if retained is not None and pins.get(name) == retained[1]:
         physical = retained[0]
@@ -892,7 +965,7 @@ def _read(name, profile=PROFILE,source_revision=None):
                             R5_IMAGE23_CACHE02_ENTROPY_RUNTIME_SOURCE_REVISION) and name == EXECUTOR
             and pins.get(name) == R5_HOSTED_ENTROPY_EXECUTOR_SHA256):
         physical = R5_HOSTED_ENTROPY_EXECUTOR_MEMBER
-    if (source_revision in (R5_IMAGE23_ACL_NAMESPACE_RUNTIME_SOURCE_REVISION, R5_F_CURRENT_SOURCE_REVISION, R5_BUDGET6_SOURCE_REVISION, R5_ROUTE_REF_SOURCE_REVISION, R5_DG18_WINDOW_CLOCK_SOURCE_REVISION, R5_DG18_PRINCIPAL_SOURCE_REVISION, R5_DG18_NAMED_SOURCE_REVISION, R5_DG18_COMPILER_BOUND_SOURCE_REVISION, R5_DG18_OPEN_VERIFIED_SOURCE_REVISION)
+    if (source_revision in (R5_IMAGE23_ACL_NAMESPACE_RUNTIME_SOURCE_REVISION, R5_F_CURRENT_SOURCE_REVISION, R5_BUDGET6_SOURCE_REVISION, R5_ROUTE_REF_SOURCE_REVISION, R5_DG18_WINDOW_CLOCK_SOURCE_REVISION, R5_DG18_PRINCIPAL_SOURCE_REVISION, R5_DG18_NAMED_SOURCE_REVISION, R5_DG18_COMPILER_BOUND_SOURCE_REVISION, R5_DG18_OPEN_VERIFIED_SOURCE_REVISION, R5_SSS_PACKAGE_SOURCE_REVISION, R5_BWP_UNRESOLVED_SOURCE_REVISION, R5_TRIFECTA_METADATA_SOURCE_REVISION, R5_DG18_FINAL_COMPOSED_SOURCE_REVISION)
             and name == EXECUTOR
             and pins.get(name) == R5_HOSTED_ACL_NAMESPACE_EXECUTOR_SHA256):
         physical = R5_HOSTED_ACL_NAMESPACE_EXECUTOR_MEMBER
@@ -968,7 +1041,7 @@ class _Engine:
                                     R5_IMAGE23_CACHE02_RUNTIME_SOURCE_REVISION,
                                     R5_IMAGE23_ENTROPY_RUNTIME_SOURCE_REVISION,
                                     R5_IMAGE23_CACHE02_ENTROPY_RUNTIME_SOURCE_REVISION,
-                                    R5_IMAGE23_ACL_NAMESPACE_RUNTIME_SOURCE_REVISION, R5_F_CURRENT_SOURCE_REVISION, R5_BUDGET6_SOURCE_REVISION, R5_ROUTE_REF_SOURCE_REVISION, R5_DG18_WINDOW_CLOCK_SOURCE_REVISION, R5_DG18_PRINCIPAL_SOURCE_REVISION, R5_DG18_NAMED_SOURCE_REVISION, R5_DG18_COMPILER_BOUND_SOURCE_REVISION, R5_DG18_OPEN_VERIFIED_SOURCE_REVISION):
+                                    R5_IMAGE23_ACL_NAMESPACE_RUNTIME_SOURCE_REVISION, R5_F_CURRENT_SOURCE_REVISION, R5_BUDGET6_SOURCE_REVISION, R5_ROUTE_REF_SOURCE_REVISION, R5_DG18_WINDOW_CLOCK_SOURCE_REVISION, R5_DG18_PRINCIPAL_SOURCE_REVISION, R5_DG18_NAMED_SOURCE_REVISION, R5_DG18_COMPILER_BOUND_SOURCE_REVISION, R5_DG18_OPEN_VERIFIED_SOURCE_REVISION, R5_SSS_PACKAGE_SOURCE_REVISION, R5_BWP_UNRESOLVED_SOURCE_REVISION, R5_TRIFECTA_METADATA_SOURCE_REVISION, R5_DG18_FINAL_COMPOSED_SOURCE_REVISION):
             validate_git_directory_selection_v1(selection)
         # The unchanged data reader names its historical logical fixture key.
         # This explicit map binds that key to the separately captured execution

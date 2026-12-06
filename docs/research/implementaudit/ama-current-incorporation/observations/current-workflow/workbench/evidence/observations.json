@@ -1,0 +1,67 @@
+{
+  "recorded_at": "2026-12-05T23:32:37.113619+00:00",
+  "observations": [
+    {
+      "id": "auxiliary-version-probe",
+      "kind": "instrument error before candidate verdict",
+      "failed_record": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513076637203588/record.json",
+      "exit_code": 1,
+      "observed": "Overescaped regex caused AttributeError before a candidate verdict.",
+      "disposition": "Original failure retained. One explicit parser correction with positive/negative controls; same acceptance comparisons then ran successfully.",
+      "repair": "evidence/probe-repair.json",
+      "subsequent_record": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513115178803916/record.json",
+      "native_validator_changed": false
+    },
+    {
+      "id": "native-result-observation-boundary",
+      "kind": "failed stronger equality assertion",
+      "failed_record": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513342061640800/record.json",
+      "exit_code": 1,
+      "failed_line": 30,
+      "observed": "The final aggregate auxiliary check reached its whole stdout-versus-result.json equality assertion and failed. The only differing top-level field was actual_effect_set.",
+      "stdout_actual_effect_rows": 75,
+      "persisted_actual_effect_rows": 69,
+      "persisted_is_prefix": true,
+      "extra_stdout_sequences": "70-75: create/write/fsync result.tmp, replace result.tmp, replace result.json, fsync transaction directory",
+      "unchanged_core": [
+        "status COMMITTED",
+        "post target identities",
+        "residue empty"
+      ],
+      "live_result_file_matches_immediate_after_capture": true,
+      "direct_observation_record": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513371926452179/record.json",
+      "source_explanation": {
+        "path": "/workspace/scratch/4fdb81a8da46/repo/skills/implementaudit/scripts/apply-observed-mutation.sh",
+        "sha256": "0e893c6218c8105eb575630fa8fdad10ae3238b31f4fc08845b7ed540d67e590",
+        "ranges": [
+          "2142-2210",
+          "2471-2547"
+        ],
+        "read_record": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513375337593099/record.json"
+      },
+      "conclusion": "The source explicitly snapshots completed effects into the file before performing that file publication; subsequent live stdout includes those completed publication effects. Exact equality at these two observation times was an overstrong auxiliary assumption. The directly observed beta target bytes and terminal status agree.",
+      "disposition": "Failure and both complete records retained. The failed equality check was neither changed nor rerun; no native validator/source repair and no repeated beta mutation.",
+      "remaining_checks": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513413110659560/record.json",
+      "claim_limit": "No aggregate all-green or whole-record equality claim."
+    },
+    {
+      "id": "shared-source-worktree-status",
+      "kind": "concurrent unrelated documentary file",
+      "observation_record": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513342055658126/record.json",
+      "observed_git_status": "?? docs/research/implementaudit/ama-current-incorporation/SOURCE-ROUTES.md",
+      "head_record": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513342053690429/record.json",
+      "head": "9e84def02b22dc8c27edfd6040ea1c3deefba35d",
+      "coordinator_clarification_recorded_at": "2026-12-05T23:32:37.113619+00:00",
+      "coordinator_statement": "The untracked SOURCE-ROUTES.md is the coordinator restoration of a documentary publication file; it is outside this executor writable roots and all 13 pinned native/source references remain unchanged.",
+      "executor_scope": "The untracked file was not opened or modified. No clean-whole-tree claim is made."
+    },
+    {
+      "id": "report-transport-parser",
+      "kind": "orchestration parser error before command launch",
+      "observed": "A functions.exec JavaScript wrapper for report creation was rejected with SyntaxError: Unexpected identifier prepared because Markdown backticks terminated its template literal.",
+      "command_launched": false,
+      "product_effect": false,
+      "disposition": "Corrected only report transport quoting. No native validator, target action or equality probe was rerun. Exact rejected input and error remain in the host tool transcript."
+    }
+  ]
+}

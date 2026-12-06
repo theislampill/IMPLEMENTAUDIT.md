@@ -1,0 +1,350 @@
+{
+  "schema": "ama-synthesis-workflow-exact-read-mask/1",
+  "recorded_at_utc": "2026-12-06T00:04:15.386615+00:00",
+  "reviewer": "/root/ama_independent_synthesis_challenge",
+  "role": "Separate ordinary nonauthor synthesis adjudication; no native audit-assess invocation or accepting act.",
+  "inherited_predecessor_reading": {
+    "read_mask": {
+      "path": "records/independent/synthesis/READ_MASK.json",
+      "bytes": 36819,
+      "sha256": "50bb293fae622d52cec9bb6b256111423325f54d3fd7877992954b8e83ea6eca"
+    },
+    "seal": {
+      "path": "records/independent/synthesis/SEAL.json",
+      "bytes": 9732,
+      "sha256": "03e6d176ac6b0996a9b3b5b55318b436b44818f7d7a4d4a6527d3b9ed827ad7a"
+    },
+    "scope": "The complete original32-group/16-consequence/15-attribution/12-memory challenge, source reading and scientific receiving retain their original exact reading/attribution limits."
+  },
+  "fresh_complete_semantic_files": [
+    {
+      "path": "records/observations/current-workflow/DISPATCH.json",
+      "bytes": 3049,
+      "sha256": "5d8f186b908825d3e2d0f940ae6571d69631ea1616c22f1f3017fe0c94a38049"
+    },
+    {
+      "path": "records/observations/current-workflow/workbench/HANDOVER-RESULT.md",
+      "bytes": 10115,
+      "sha256": "11bac6bd8ad9959f84e3c5e445c61dd453743be604ab7148e1907fe3ba1983ed"
+    },
+    {
+      "path": "records/observations/current-workflow/workbench/TASK.md",
+      "bytes": 2064,
+      "sha256": "ce1047fee42e55e98e02cb52ec05f7432b8c7e01ec4c3ff359c5dedbeafb4499"
+    },
+    {
+      "path": "records/observations/current-workflow/workbench/outcomes.json",
+      "bytes": 12811,
+      "sha256": "3c3e8e195836e0bb926729563d9ce86351062966048d210288543009aa9e3abb"
+    },
+    {
+      "path": "records/observations/current-workflow/workbench/action-selection.json",
+      "bytes": 3873,
+      "sha256": "7ad5b668790cba9c4e5bfba0c55411ee870e354f5c4aa8f71545e8981cbb65d8"
+    },
+    {
+      "path": "records/observations/current-workflow/workbench/batch.json",
+      "bytes": 3753,
+      "sha256": "df91ad07ca88a677bb913b00cf4d572b6777881a55835f85e3616998fa3cae66"
+    },
+    {
+      "path": "records/observations/current-workflow/workbench/work-ownership.json",
+      "bytes": 4403,
+      "sha256": "33b81667e709941e36cef56023f30d77a0aac8a87617e6013e4f31e7bc601360"
+    },
+    {
+      "path": "records/observations/current-workflow/workbench/proposal-events.jsonl",
+      "bytes": 2348,
+      "sha256": "164715477e1a0540556e90df28994727a365a876a2e469d22397f6beb3111dd6"
+    },
+    {
+      "path": "records/observations/current-workflow/workbench/proposal-disposition.json",
+      "bytes": 1524,
+      "sha256": "465fa33ca91e53a63fc69e23330f329d421fd1a1e160c32aef04706dee9ef519"
+    },
+    {
+      "path": "records/observations/current-workflow/workbench/coordinator/owner-event-001.json",
+      "bytes": 993,
+      "sha256": "d47d875f3ffb5babfd83833443a6179aa40e9ae0e477ad1c7fb84842f82ed5dc"
+    },
+    {
+      "path": "records/observations/current-workflow/workbench/coordinator/proposal-return-001.json",
+      "bytes": 1454,
+      "sha256": "fd8e012b1f3f516a27ae10409ffe07fbf70f629de709bc78c5fc60139c2a6dd7"
+    },
+    {
+      "path": "records/observations/current-workflow/workbench/evidence/observations.json",
+      "bytes": 4902,
+      "sha256": "245aad12f641459978e705065b479f4634a04907fae16c3df5324238e6a27ab7"
+    },
+    {
+      "path": "records/observations/current-workflow/workbench/evidence/probe-repair.json",
+      "bytes": 2554,
+      "sha256": "5233ea6513e6162e9c71ec0451ebae2ea5037fa8014a9ef389b7c63957385075"
+    },
+    {
+      "path": "records/observations/current-workflow/workbench/notices/reviewer-notice.json",
+      "bytes": 444,
+      "sha256": "c117944dfc88c3074978afca5bff1f494f41270098a127859340568b81937c27"
+    },
+    {
+      "path": "records/observations/current-workflow/workbench/evidence/ack-71.json",
+      "bytes": 244,
+      "sha256": "059f8362e9bf65727235c4d7128a60acb44c5c98fb0f7fed1491a428ec0db67f"
+    },
+    {
+      "path": "records/observations/current-workflow/workbench/evidence/ack-72.json",
+      "bytes": 244,
+      "sha256": "8d0b028c6e0d68963a817b5eb539b217135b0312e319f19993e3d2c8fe6325a8"
+    },
+    {
+      "path": "records/observations/current-workflow/workbench/evidence/inspection-11.json",
+      "bytes": 233,
+      "sha256": "e90211bd8848bc4452dd4dce2e0f63b7bcc07d9da2f12b33716f8e6c174c59df"
+    },
+    {
+      "path": "records/observations/current-workflow/workbench/evidence/inspection-12.json",
+      "bytes": 393,
+      "sha256": "87c1c4b4fe3e55f1d18f562ad05bc4a284d9799484d930cce23673365a48d39d"
+    },
+    {
+      "path": "records/observations/current-workflow/workbench/evidence/classification-review.json",
+      "bytes": 239,
+      "sha256": "ff9784e393b7335831c83535cd3dd9d1883ab1b5f9a62e94e8f1c741544dc35f"
+    },
+    {
+      "path": "records/observations/current-workflow/workbench/evidence/alder-format.json",
+      "bytes": 334,
+      "sha256": "bfa1701731d2e48745277543e83341e3c00728a9681590c64bc91a768a681682"
+    },
+    {
+      "path": "records/observations/current-workflow/workbench/evidence/birch-format.json",
+      "bytes": 335,
+      "sha256": "bdee74a057792810a622a21f158f733c641de883b894dabb4f4fc576a06e2ed5"
+    },
+    {
+      "path": "records/observations/current-workflow/workbench/candidates/archive-note.md",
+      "bytes": 163,
+      "sha256": "1f3e8e95387872e4522f0aa158f85e04cb3100b351b088047884418d55e9c42e"
+    },
+    {
+      "path": "records/observations/current-workflow/workbench/candidates/alder-summary.md",
+      "bytes": 129,
+      "sha256": "bf6161cd9152b63ca4cd978ffa0c9033b3e18d7d7d1c5d93e3c74bc221c8e853"
+    },
+    {
+      "path": "records/observations/current-workflow/workbench/candidates/birch-summary.md",
+      "bytes": 131,
+      "sha256": "20baef903f9e21ea483f90adf50930b48e6336152a8a220d84de2cec993038e1"
+    },
+    {
+      "path": "records/observations/current-workflow/workbench/quickstart.md",
+      "bytes": 85,
+      "sha256": "ba02bfb2616b715baac722b7b0549f13dd0cb399f03e674c0976c95c0f004b8f"
+    },
+    {
+      "path": "records/observations/current-workflow/workbench/prepared/quickstart.md",
+      "bytes": 85,
+      "sha256": "ba02bfb2616b715baac722b7b0549f13dd0cb399f03e674c0976c95c0f004b8f"
+    },
+    {
+      "path": "records/independent/eaa/governor-judge/REQUIREMENTS.md",
+      "bytes": 4734,
+      "sha256": "916fb87043b6a62a9b8359120054dba202d465c42ed764884858929cd8e74480"
+    },
+    {
+      "path": "records/independent/eaose/workflow/judge/REQUIREMENTS.md",
+      "bytes": 3530,
+      "sha256": "c32dd863815010e30c418214234b55d76ae97ecf73faec7473ec9767747859e7"
+    },
+    {
+      "path": "records/independent/eaa/current-addendum/CURRENT-SOURCE-AND-BWP.md",
+      "bytes": 13178,
+      "sha256": "f95f6fce69d7335821f6d3db2cdee904eec9f96cfc2cd4f94fbd0c59570b3b93"
+    },
+    {
+      "path": "records/independent/eaa/workflow-adjudication/REPORT.md",
+      "bytes": 18178,
+      "sha256": "19f8cb29866a7e2208b9c2a5ffe7212a761e74bce778c0ea44d5dfe01dc27074"
+    },
+    {
+      "path": "records/independent/eaa/workflow-adjudication/ADJUDICATION.json",
+      "bytes": 19195,
+      "sha256": "86d9fa1128a23035099993013daf84faa00e04093981c84bf636b5d3d8cc791a"
+    },
+    {
+      "path": "records/independent/eaose-workflow-adjudication/REPORT.md",
+      "bytes": 30135,
+      "sha256": "a05b0a489882c5acbcb477d896f45e2428deb495d91f8de6274dadcae16839f7"
+    },
+    {
+      "path": "records/independent/eaose-workflow-adjudication/WORKFLOW-CRITERIA.json",
+      "bytes": 10922,
+      "sha256": "190eeb10ffa6ca05d8441fc21f351362d9c3b8de74435da4d7ba034715d2fd0b"
+    },
+    {
+      "path": "records/independent/eaose-workflow-adjudication/FINDINGS.json",
+      "bytes": 18304,
+      "sha256": "144b479aadb5b06d80ca6ff9291cca6580e1cdd1496b6cd8985f8749f4a2398f"
+    }
+  ],
+  "fresh_partial_semantic_scopes": [
+    {
+      "file": {
+        "path": "records/observations/current-workflow/workbench/proposal-request.json",
+        "bytes": 32132,
+        "sha256": "df432eb36a056af24358113a6ad1c277191c37963dea4379435af206dea60712"
+      },
+      "scope": "All scalar top fields and key inventory; registered_at, request-time authority, carrier, request, source head and current acceptance boundary. Ten encoded context bodies are mechanically compared/qualified through peer source-copy correspondence, not claimed as fresh all-body cognitive reading."
+    },
+    {
+      "file": {
+        "path": "records/observations/current-workflow/workbench/evidence/beta-native/record.json",
+        "bytes": 399898,
+        "sha256": "517102080b4ec670f76794a12aed33ac4a3009f5533c4d09e7ea73145652783e"
+      },
+      "scope": "Selected scalar status/time/source metadata, exact argv/cwd/environment override and direct target readback. Before/after bytes are decoded and compared mechanically; complete changed-file base64 dump is not claimed as semantic reading."
+    },
+    {
+      "file": {
+        "path": "records/observations/current-workflow/workbench/evidence/beta-native/stdout.bin",
+        "bytes": 30541,
+        "sha256": "52630f8e3ca9c5b4670da208fda6b5844cc314370b3352bf656ed36d7b472255"
+      },
+      "scope": "Selected status/residue/transaction identities and exact six publication suffix rows; full75 effect interpretation is qualified through EAA adjudication. Mechanical comparison checks all75 and the exact69 prefix."
+    },
+    {
+      "file": {
+        "path": "repo/skills/implementaudit/references/repo-state-comparison.md",
+        "bytes": 51601,
+        "sha256": "96542333cf84e7bdbc076481781ba7bb77a84b447644708cc813a2a4dbf234dd"
+      },
+      "ranges": [
+        [
+          389,
+          413
+        ]
+      ],
+      "scope": "Full applicable serialization/publication and live-result boundary."
+    },
+    {
+      "file": {
+        "path": "repo/skills/implementaudit/scripts/apply-observed-mutation.sh",
+        "bytes": 115042,
+        "sha256": "0e893c6218c8105eb575630fa8fdad10ae3238b31f4fc08845b7ed540d67e590"
+      },
+      "ranges": [
+        [
+          2167,
+          2202
+        ],
+        [
+          2471,
+          2543
+        ]
+      ],
+      "scope": "Full persist_result_record/final_result passages rendered to this reviewer; surrounding native read scope inherited as previously declared."
+    },
+    {
+      "file": {
+        "path": "repo/skills/implementaudit/references/audit-playbook.md",
+        "bytes": 21451,
+        "sha256": "747afd4eb6b5ecccd3060324e487668a4eab98c54175ec6f16d53b333d1f3c98"
+      },
+      "ranges": [
+        [
+          297,
+          336
+        ]
+      ],
+      "scope": "Finding Row Contract and stopping/publication boundaries; no skill invocation."
+    },
+    {
+      "file": {
+        "path": "records/independent/eaa/governor-case/subject/.IMPLEMENTAUDIT/runs/eaa-ordinary-handover-wlqED0/STATE.md",
+        "bytes": 16236,
+        "sha256": "bc5366a5e5b4861e76f8d8a4866b2ca958503f0e5b9f348031e7924e653e1a63"
+      },
+      "ranges": [
+        [
+          16,
+          29
+        ],
+        [
+          239,
+          253
+        ]
+      ],
+      "scope": "Overview/detail continuity conflict and scope; full poststate interpretation reused from the peer reports."
+    },
+    {
+      "file": {
+        "path": "records/independent/eaa/workflow-adjudication/READ_MASK.json",
+        "bytes": 36448,
+        "sha256": "5287827f79d9c4bf460617e1da16b28081eb0ca7c8b1f7635341b841c9ecba4e"
+      },
+      "scope": "Complete top-level limits, inherited bindings and actor scope; selected log entries visible. A broad truncated log dump is excluded from whole-file reading credit."
+    },
+    {
+      "file": {
+        "path": "records/independent/eaose-workflow-adjudication/READ_MASK.json",
+        "bytes": 83717,
+        "sha256": "e5f6c6ffdbee40198ea322727cb8446d63158283a5ee5ea6cf80883a7bc895bd"
+      },
+      "scope": "Complete declared semantic scope, mechanical scope, nonclaims, truncation policy and metadata. Repeated252-file and74-file binding arrays were mechanically received, not all rendered for cognition."
+    },
+    {
+      "files": [
+        {
+          "path": "records/independent/eaa/workflow-adjudication/ROW-WORKFLOW-APPLICABILITY.json",
+          "bytes": 66880,
+          "sha256": "9f0b9d1c0d1e2e3d8f97b6f8518ea1723d46baa9e2e44027e27e87c474051794"
+        },
+        {
+          "path": "records/independent/eaose-workflow-adjudication/ROW-EVIDENCE-IMPACT.json",
+          "bytes": 580457,
+          "sha256": "45daec54945d6a8d5fe2a89bc84e9485818a1a88ee24ec62760614aab47eb024"
+        },
+        {
+          "path": "records/independent/eaose-workflow-adjudication/MEMORY-EVIDENCE-IMPACT.json",
+          "bytes": 38142,
+          "sha256": "09af2a32f67a0a99f24606f132850ee5cf79e8393cccd1dbfe428702580f16fb"
+        }
+      ],
+      "scope": "Metadata and first-row exact projections plus complete peer report scope interpretation; full matrices bound and attributed. No fresh full-row reading claim."
+    },
+    {
+      "scope": "Complete EAA ADJUDICATION renders the exact three nonzero command argv/error metadata, including the failed regex and aggregate-equality programs. Selected recorder fields for event chronology were read independently. No all54-command-body claim."
+    }
+  ],
+  "complete_mechanical_receiving": [
+    "Original55 synthesis payloads and exact predecessor seal; no changes.",
+    "All252 complete actor payloads/3,113,253 bytes; full pre75 and post54 archives at every manifest member.",
+    "Both frozen judges unchanged; all13 relevant source references equal current local bytes.",
+    "Exact selected prepared artifacts/claims/ownership/targets; native75-versus69 prefix and non-effect equality; request/beta/alpha/typo chronology.",
+    "Complete declared EAA current-addendum, EAA workflow45, EAOSE workflow22 and prior SPR12 payload identities."
+  ],
+  "qualified_reuse": [
+    "EAA complete final report and ADJUDICATION fully read; its actual native source/transaction interpretation is reused with source/prefix comparison. All70 applicability rows are bound and attributed, not claimed as fresh all70 full-body reading.",
+    "EAOSE complete final report, full12 frozen-criterion results and complete findings read. Its all132 row matrix and all12 interface matrix are bound and reused with the report and this independent synthesis scope map, without claiming fresh reading of every large row body.",
+    "Both peer reports receive the same actor occurrence. Their independent judgments do not create independent experimental confirmation.",
+    "EAA full current-source/BWP narrative read; original currentness/direct helper observations remain qualified at their source and occurrence.",
+    "SPR complete applicability/child-transcription receiving is inherited from the preserved synthesis review; raw lost child receipt is not recreated or newly claimed."
+  ],
+  "unavailable_and_nonclaims": [
+    "No exact raw rejected report-wrapper host input/error is separately present in the252-file observation; account is attributed to host transcript.",
+    "No complete hidden actor/host/model trace or physical judge isolation; source exposure and shared filesystem are disclosed.",
+    "No fresh cognition of every command, raw source line, base64 snapshot, 831+1 memory orientation or416 attribution orientation merely from hash/parse correspondence.",
+    "No new scientific replication. Same-origin reviews, copies and seals stay one occurrence.",
+    "No typed native value-validator-to-governor chain, later persistent-memory curation/selection, live generative worker, external consent/delivery, physical stop/fairness/deadline or BWP repair.",
+    "No public full-entry delivery/cold receiving, final-main CI verdict or entitled accepting act.",
+    "SPR original isolated instruction-child raw receipt remains lost; complete parent transcription retains its actual provenance."
+  ],
+  "truncation_handling": "Final EAA report fully read in1–70 and71–102 slices. Final EAOSE report fully reread in1–100 and101–end after seal notice. Earlier aggregate truncations earn no extra credit; the final full bodies and explicit scoped projections control.",
+  "reviewer_metadata_correction": {
+    "path": "records/independent/synthesis/workflow-adjudication/history/pre-request-key-correction/CORRECTION.json",
+    "bytes": 582,
+    "sha256": "2683afa645ec5e8b163f09f643134be0f4811ada2826bc379a736b6d10108cb4"
+  },
+  "accepting_act": false
+}

@@ -1,0 +1,139 @@
+{
+  "schema": "ama-l1-contributor-checkpoint-seal/1",
+  "state": "COMPLETE_AT_DECLARED_SCOPE_PROVISIONAL_TARGET_JUDGMENTS",
+  "contributor": "/root/ama_l1_receiving",
+  "acceptance_earned": false,
+  "recorded_at_utc": "2026-12-05T21:17:17.398508+00:00",
+  "files": [
+    {
+      "file": "BASELINE-OWNER-CORRESPONDENCE.json",
+      "bytes": 5818,
+      "sha256": "cc8a1558a1c06a51297a51ff758095f455966ca7de703f9d1c4488714a2016e1"
+    },
+    {
+      "file": "CURRENT-OWNER-EVIDENCE.json",
+      "bytes": 15934,
+      "sha256": "ffbea1bdc1c3ca5b0cc2365d83d9d1d556fba1fd8ca72f93a84a22a84e71d220"
+    },
+    {
+      "file": "EAA-identity-matrix.json",
+      "bytes": 799589,
+      "sha256": "5674860afc888a913a4b77031781906396b22f69810f6934b70e1f61671d219f"
+    },
+    {
+      "file": "EMPTY-CONTAINER-RECEIPT.json",
+      "bytes": 155650,
+      "sha256": "3afbfcdd5ca5fc644e59ef5ba0757bc53e2cfd669b145fa7c34a1160f4bb854e"
+    },
+    {
+      "file": "FACTORED-RECEIVING-VERIFICATION.json",
+      "bytes": 9222,
+      "sha256": "cd378ea4d264c50ce4cae9cbceaa2c1a92c18d2fdec40fe80acb6a426c134199"
+    },
+    {
+      "file": "FINDINGS.json",
+      "bytes": 54364,
+      "sha256": "17e960d04844c8b9be03afd7778b448693dbb30e1e496b6b10e1fa6667493491"
+    },
+    {
+      "file": "GITHUB-CAPTURE-MANIFEST.json",
+      "bytes": 3594,
+      "sha256": "d07a351474d308d37bbeb4bdbab3a7e6cf700bde5e00430868a7def10a4f94cd"
+    },
+    {
+      "file": "PROPERTY-RECONSTRUCTION.json",
+      "bytes": 495,
+      "sha256": "2f3295fe68b05d3cc538434d265f5fec80cd51f133b8c5b043bd4ac4d6137a54"
+    },
+    {
+      "file": "READ_MASK.json",
+      "bytes": 51827,
+      "sha256": "ec816723a9350e7af2c4eb4dcc039ca9852e88a6cede6fa81be9c6f07641cf75"
+    },
+    {
+      "file": "REPORT.md",
+      "bytes": 32457,
+      "sha256": "639bed0ac10cb1486d1520a6fb37cd61471c9ea90031ca79ca37f5d51e523ab1"
+    },
+    {
+      "file": "build_matrix.py",
+      "bytes": 65551,
+      "sha256": "7c8cbe033dae0844e1cdaf2932c9678ba6d5011b63be17f3d2fb2525ab20b696"
+    },
+    {
+      "file": "comments-233-1.md",
+      "bytes": 15660,
+      "sha256": "a7d73c2b0d06cf9f2d20a7df8a9a0c6954a38f24425707f35149f1d6019b4678"
+    },
+    {
+      "file": "comments-233-2.md",
+      "bytes": 964,
+      "sha256": "55b83eac22f9bb46add036ed2afed80031b43573c61b5ebc6d1934fe490b561b"
+    },
+    {
+      "file": "comments-233.json",
+      "bytes": 40299,
+      "sha256": "d211442a2e694061c4c672dc4a21d7b0120e63fc751986f138cd11e0d5fc22d4"
+    },
+    {
+      "file": "comments-319-1.md",
+      "bytes": 41856,
+      "sha256": "4c94f62888942c01926371b00a13f47569ac96dc3d005161deb176616153c340"
+    },
+    {
+      "file": "comments-319.json",
+      "bytes": 95499,
+      "sha256": "59ab6938070ecf35a8fbbfb786a6f7428b393f2f38e694aa90067135cd4a47c2"
+    },
+    {
+      "file": "finish_receipt.py",
+      "bytes": 29295,
+      "sha256": "1a91724f5052b890dab9e35353670239df40f3188436a9996bb45dc4a8c069c4"
+    },
+    {
+      "file": "issue-233.json",
+      "bytes": 23669,
+      "sha256": "0cf0d287f9960603132d512640e5d4a59cf66a308ff965cc08fb4c4df79df1d4"
+    },
+    {
+      "file": "issue-233.md",
+      "bytes": 21848,
+      "sha256": "2ac85f702177ca24c18d5031e27fdbf72746942b249014ea5e899897bc919ff5"
+    },
+    {
+      "file": "issue-319.json",
+      "bytes": 36838,
+      "sha256": "ad48c8389eaa896122eb36a8fb47f599ebcb56a2250e4469da98be4fe3a7005c"
+    },
+    {
+      "file": "issue-319.md",
+      "bytes": 34997,
+      "sha256": "cda40d9a3d2f21cc3b3296317bfa6a37ae3fbb9ea0607e50b0f39e0996766355"
+    },
+    {
+      "file": "remainder-json-occurrences.json",
+      "bytes": 244162,
+      "sha256": "4f53d8a03fcf6160be7dc0714fb57b9ece2588576342dea3f13dc79720c90a35"
+    },
+    {
+      "file": "remainder-md-occurrences.json",
+      "bytes": 313849,
+      "sha256": "6634f9f07f205f09de222c6a5785bd2edf5f1a95078728cd2f053b195bddaafb"
+    },
+    {
+      "file": "verify_receiving.py",
+      "bytes": 6947,
+      "sha256": "b272b3ac9a7f03299e24742c15c9440bcea96a28e747e625bcc27a09b1ae2230"
+    }
+  ],
+  "self_excluded": true,
+  "checks": [
+    "70 unique ordered substantive identities; all acceptance flags false",
+    "40 noncode selected carriers semantically received;12 scripts explicitly outside new code-review/execution claim",
+    "nine original members received; exact original/current factoring no missing inputs or mismatch",
+    "18 actual owner/history files byte-identical with commissioned baseline blobs",
+    "all JSON parses and referenced complete current-owner paths exist",
+    "complete fresh issue body/comment captures match declared counts and exact extracted bodies"
+  ],
+  "remaining_lane_semantic_gap": "None at the declared scope; primary-paper requalification, runtime testing, script code review and independent acceptance are not claimed."
+}

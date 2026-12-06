@@ -357,6 +357,65 @@ evidence, read `child-agents.md`'s independence and shared-state rules even
 without dispatch. These conditional reads preserve each owner's triggers and
 cheap paths; they require no planner stages, study or worksheet.
 
+For an identification, semantic-transfer, requirement or whole-result claim,
+bind the actual receiving query before choosing evidence or a representation.
+State the observations, their protocol and admissible alternatives. A query
+can be identified without a unique model or nuisance coordinates. Keep finite
+agreement, prediction, parameter recovery and causal identification distinct;
+an exact model-family calculation does not establish real-system inclusion.
+For an action consumer, apply the nonempty-family and common-action rule in
+`planning-depth.md`.
+
+For a transformation, bind source and target meanings, units, scope, observed
+behavior/effects, map and information loss. A many-to-one map suffices when all
+source states it collapses agree on the receiving query; do not demand global
+injectivity for that narrower promise. Keep an adequate implicit relation
+without choosing a branch unless the consumer needs one and its extra premise
+is supplied. Byte equality or a round trip establishes only its stated byte or
+representation property, not external meaning. After abstraction or another
+transfer, establish target membership, suite completeness and observed
+agreement in the same actual receiving fault/representation domain; raw-suite
+completeness does not automatically survive that transfer.
+
+For external requirement satisfaction, identify the domain premises K, machine
+specification S and requirement R, their meanings and a compatible domain
+witness. Machine conformance alone does not establish K or R; inconsistent K
+cannot qualify satisfaction by vacuity. Preserve checked conformance when
+calibration or another bridge is unknown, withholding only the dependent
+claim. For allocation or strategy, bind who controls each variable, what can
+be observed and when, event order, capacity and rights. Satisfying pairs or a
+different action after each environment choice do not establish a strategy
+for an earlier commitment. Actual behavior may lawfully be a stricter subset
+of permitted behavior; require equality only when the actual claim needs it.
+Mathematical satisfaction and an entitled accepting decision remain separate.
+
+Preserve useful known fields, assumptions and limits in bounded inputs,
+returns and continuation even when a stronger theorem, effect or whole result
+is unknown. Nominal types, a study's design and an intrinsic observation remain
+usable at their source-bound scope; they do not fill an unavailable map, proof
+or current benefit estimate. A missing support premise is not a false
+applicability guard. Successful prevention does not deactivate the fixed
+effect-bearing contract; safety, progress and compensation for an already
+emitted prohibited event are different claims. Distinguish a proposition's
+truth from faithful reporting of its refutation or unknown result. A known
+false necessary conjunct can defeat a conjunction despite another unknown;
+failure to prove a merely sufficient premise need not falsify the property.
+
+For a composed claim, establish one compatible whole witness in the actual
+common domain with aligned variables, units, assumptions, evidence, timing,
+resources and authority. Pairwise compatibility and local passes do not supply
+that witness. Apply the actual propagation rule to whole tolerances: an
+observed aggregate violation differs from an inconclusive loose upper bound.
+Use existing claim-level conditions/gaps and native integration owners; do not
+create a new JOIN mechanism or merge distinct accepting rights. Preserve a
+bound intrinsic historical result when only its external interpretation or a
+later stochastic run changes. Reopen only uses affected by changed premises.
+
+These distinctions apply where they can change the actual conclusion. A
+direct authoritative check, adequate relation, supported partial result or
+ordinary reversible correction needs no full model, graph, worksheet, new
+child or trial merely because a research method exists.
+
 When empirical evidence governs a decision, fix property/estimand, scope,
 consumer, target population, consequential error and an independently
 justified threshold before measuring; demonstrate discrimination at that
@@ -411,13 +470,22 @@ held-outs do not establish deployment validity or universal robustness.
 For stochastic simulation, separate input/model uncertainty, transients,
 dependence and independent replications; pair/common-random-number comparisons
 only where appropriate and stop at decision-sufficient precision. Replication
-cannot cure structural model error. AI-assisted formal checking binds only the
-exact statement, assumptions, abstraction, artefact and toolchain/version:
-translation, source/environment correspondence, runtime activation and
-stakeholder meaning remain separate. No proof or solver result grants
-acceptance authority. Direct exact predicates, small enumeration,
-deterministic mechanism checks and conservative bounds remain cheap
-alternatives; no empirical study is required merely because a method is named.
+cannot cure structural model error. Formal checking binds the exact statement,
+assumptions, semantics, abstraction, artefact and toolchain/version. For a finite
+exhaustive check, distinguish property satisfaction from a counterexample. An
+absence result requires complete, sound coverage of its declared domain; a
+completely checked bounded domain supports no claim beyond that bound.
+Interrupted, incomplete or unknown search supplies no unestablished absence,
+while valid results already obtained retain their scope. Compose results only
+where the supplying guarantee discharges the particular receiving assumption
+under compatible semantics, interfaces and frame conditions; mutual assumptions
+alone do not discharge each other. State the direction and properties preserved
+by an abstraction or refinement. Translation, source/environment correspondence,
+runtime activation and stakeholder meaning remain separate. A valid local
+theorem survives an unproved wider application, and no proof or solver result
+grants acceptance authority. Direct exact predicates, small enumeration,
+deterministic mechanism checks and conservative bounds remain cheap alternatives;
+no empirical study is required merely because a method is named.
 
 For decision-relevant remote, derived or degraded state, retain as-of age,
 source/transformation lineage, uncertainty/calibration,

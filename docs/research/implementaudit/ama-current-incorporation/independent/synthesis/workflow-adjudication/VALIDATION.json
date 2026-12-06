@@ -1,0 +1,427 @@
+{
+  "schema": "ama-synthesis-successor-document-correspondence/1",
+  "at_utc": "2026-12-06T00:04:15.386615+00:00",
+  "scope": "Artifact population, custody, declared scope and finding-field checks only. No new native/actor test or scientific rerun.",
+  "checks": [
+    {
+      "check": "EAA current source and BWP expected seal",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "EAA current source and BWP complete payload correspondence",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "EAA actual workflow expected seal",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "EAA actual workflow complete payload correspondence",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "EAA actual workflow expected count",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "EAOSE actual workflow expected seal",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "EAOSE actual workflow complete payload correspondence",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "EAOSE actual workflow expected count",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SPR prior received applicability expected seal",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SPR prior received applicability complete payload correspondence",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "SPR prior received applicability expected count",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "complete peer reports/criteria/findings match received final identities",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "EAA final report expected identity",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "EAOSE final report expected identity",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "EAA all70 peer successor identities",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "EAOSE all132 peer successor identities",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "EAOSE all12 memory successor identities",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "EAOSE original dispositions unchanged",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "exact successor groups population",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "groups no native defect/acceptance promotion",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "exact successor consequences population",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "consequences no native defect/acceptance promotion",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "exact successor attribution_profiles population",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "attribution_profiles no native defect/acceptance promotion",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "exact successor memory_interfaces population",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "memory_interfaces no native defect/acceptance promotion",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "exact successor composition_carryforward population",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "composition_carryforward no native defect/acceptance promotion",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "same278 identity union across inherited groups",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "seven declared O01 requirements received",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "frozen typo criterion remains unproved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "O02 O03 remain separate",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "no new native defect or behavioral run",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "all8 local finding rows have complete contract",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "all existing-artifact receiving checks passed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "request registration field supplied",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "all55 original payloads remain unchanged at successor completion",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "every evidence navigation path exists",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "report exists and substantial",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "failed_checks": [],
+  "predecessor_payloads": [
+    {
+      "path": "COMPOSITION-CHALLENGE.json",
+      "matched": true
+    },
+    {
+      "path": "CONSEQUENCE-CHALLENGE-REGISTER.json",
+      "matched": true
+    },
+    {
+      "path": "EVIDENCE-INDEX.json",
+      "matched": true
+    },
+    {
+      "path": "FINDINGS.json",
+      "matched": true
+    },
+    {
+      "path": "GROUP-CHALLENGE-REGISTER.json",
+      "matched": true
+    },
+    {
+      "path": "INTERFACE-CHALLENGE-REGISTER.json",
+      "matched": true
+    },
+    {
+      "path": "NATIVE-SUBJECT-CORRESPONDENCE.json",
+      "matched": true
+    },
+    {
+      "path": "READ_MASK.json",
+      "matched": true
+    },
+    {
+      "path": "REPORT.md",
+      "matched": true
+    },
+    {
+      "path": "SOURCE-CORRESPONDENCE.json",
+      "matched": true
+    },
+    {
+      "path": "STATUS.json",
+      "matched": true
+    },
+    {
+      "path": "VALIDATION.json",
+      "matched": true
+    },
+    {
+      "path": "attribution-native-view-01.json",
+      "matched": true
+    },
+    {
+      "path": "attribution-native-view-02.json",
+      "matched": true
+    },
+    {
+      "path": "attribution-native-view-03.json",
+      "matched": true
+    },
+    {
+      "path": "attribution-native-view-04.json",
+      "matched": true
+    },
+    {
+      "path": "build_review.py",
+      "matched": true
+    },
+    {
+      "path": "configuration-read-01.json",
+      "matched": true
+    },
+    {
+      "path": "configuration-read-02.json",
+      "matched": true
+    },
+    {
+      "path": "configuration-read-03.json",
+      "matched": true
+    },
+    {
+      "path": "current-memory-composition-read.json",
+      "matched": true
+    },
+    {
+      "path": "finish_records.py",
+      "matched": true
+    },
+    {
+      "path": "group-disposition-view-01.json",
+      "matched": true
+    },
+    {
+      "path": "group-disposition-view-02.json",
+      "matched": true
+    },
+    {
+      "path": "group-disposition-view-03.json",
+      "matched": true
+    },
+    {
+      "path": "group-disposition-view-04.json",
+      "matched": true
+    },
+    {
+      "path": "group-disposition-view-05.json",
+      "matched": true
+    },
+    {
+      "path": "group-disposition-view-06.json",
+      "matched": true
+    },
+    {
+      "path": "group-disposition-view-07.json",
+      "matched": true
+    },
+    {
+      "path": "group-disposition-view-08.json",
+      "matched": true
+    },
+    {
+      "path": "group-read-01.json",
+      "matched": true
+    },
+    {
+      "path": "group-read-02.json",
+      "matched": true
+    },
+    {
+      "path": "group-read-03.json",
+      "matched": true
+    },
+    {
+      "path": "group-read-04.json",
+      "matched": true
+    },
+    {
+      "path": "group-read-05.json",
+      "matched": true
+    },
+    {
+      "path": "group-read-06.json",
+      "matched": true
+    },
+    {
+      "path": "group-read-07.json",
+      "matched": true
+    },
+    {
+      "path": "group-read-08.json",
+      "matched": true
+    },
+    {
+      "path": "group-read-09.json",
+      "matched": true
+    },
+    {
+      "path": "group-read-10.json",
+      "matched": true
+    },
+    {
+      "path": "group-read-11.json",
+      "matched": true
+    },
+    {
+      "path": "group-read-12.json",
+      "matched": true
+    },
+    {
+      "path": "group-read-13.json",
+      "matched": true
+    },
+    {
+      "path": "group-read-14.json",
+      "matched": true
+    },
+    {
+      "path": "group-read-15.json",
+      "matched": true
+    },
+    {
+      "path": "group-read-16.json",
+      "matched": true
+    },
+    {
+      "path": "memory-interface-view-01.json",
+      "matched": true
+    },
+    {
+      "path": "memory-interface-view-02.json",
+      "matched": true
+    },
+    {
+      "path": "memory-interface-view-03.json",
+      "matched": true
+    },
+    {
+      "path": "memory-interface-view-04.json",
+      "matched": true
+    },
+    {
+      "path": "novelty-read-01.json",
+      "matched": true
+    },
+    {
+      "path": "novelty-read-02.json",
+      "matched": true
+    },
+    {
+      "path": "novelty-read-03.json",
+      "matched": true
+    },
+    {
+      "path": "seal_interim.py",
+      "matched": true
+    },
+    {
+      "path": "verify_source_bindings.py",
+      "matched": true
+    }
+  ],
+  "semantic_judgment_is_not_replaced_by_checks": true,
+  "accepting_act": false
+}

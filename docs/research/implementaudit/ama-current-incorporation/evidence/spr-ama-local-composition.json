@@ -1,0 +1,17 @@
+{
+  "recorded_at_utc": "2026-12-05T23:12:42.055321+00:00",
+  "local_head": "9e84def02b22dc8c27edfd6040ea1c3deefba35d",
+  "tree": "8dcb6bb96d83883efb9b40769b662906e29b36f7",
+  "ordered_parents": [
+    "70db016317cd6dd3dcb56bae695e7a2f0d0998a4",
+    "e8019e861e547e620f4ec81785692e51e8836d80"
+  ],
+  "explicit_merge_base": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+  "unmerged_paths": [],
+  "native_delta_against_actual_main": false,
+  "public_head": "70db016317cd6dd3dcb56bae695e7a2f0d0998a4",
+  "publication": false,
+  "lost_unpublished_local_commit": "29899cbb179708855cba264298526306376bc5cc",
+  "lost_commit_scope": "Documentary projection reproducible from surviving records; not represented as this new local commit",
+  "source_checkout_note": "Exact remote objects received from isolated shallow GitHub stores; original baseline object store is read-only alternate."
+}

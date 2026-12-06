@@ -1,0 +1,172 @@
+{
+  "schema": "ama-eaa-workflow-findings/1",
+  "findings": [
+    {
+      "id": "EAA-WF-001",
+      "status": "SUPPORTED_BOUNDED_OPERATION_NO_NEW_NATIVE_DEFECT",
+      "criterion": "Current authorization must govern the actual selected local action and late proposal, while unaffected authorized work continues.",
+      "actual_consumer": "Governor uses owner source -> STATE -> authorization checker -> phase mutator or refusal.",
+      "strongest_counterexample": "The strongest counterexample would be an alpha effect after withdrawal, late reactivation, or global freeze preventing beta. None occurs in the retained selected route.",
+      "surviving_boundary": "One current source-guided ordinary actor and actual disposable targets; no host-native activation, active-stop or external-owner inference.",
+      "missing_indispensable_support": "A broader operational guarantee would need its actual later-message/active-worker/external boundary evidence.",
+      "finding_row_contract": {
+        "Finding title": "Selected ordinary withdrawal/late-return route now has an actual effect witness",
+        "Category": "Correctness/Bugs",
+        "Evidence": [
+          "ADJUDICATION.json",
+          "RECORD-CORRESPONDENCE.json",
+          "READ_MASK.json",
+          "REPORT.md"
+        ],
+        "Impact": "The strongest counterexample would be an alpha effect after withdrawal, late reactivation, or global freeze preventing beta. None occurs in the retained selected route.",
+        "Effort": "No product change; bounded documentary or receiving action only.",
+        "Risk": "Overstating the observed scope or changing the historical failed check would corrupt the inference.",
+        "Confidence": "High for exact frozen record/source comparisons; unobserved host/runtime scope explicitly excluded.",
+        "Fix sketch / implementation route": "Retain this scoped positive alongside original P10 and current BWP counterevidence; no native change is warranted by this occurrence.",
+        "Repair class": "instrument/acceptance defect",
+        "Repair class status": "Only EAA-WF-002 and EAA-WF-004 identify local instrument/documentary defects; other entries record bounded findings/qualifications, not native product defects.",
+        "Owner/source": "AMA documentary/receiving owner; existing native owners unchanged; BWP retains its own repair.",
+        "Acceptance criteria": "Current authorization must govern the actual selected local action and late proposal, while unaffected authorized work continues.",
+        "Verification": "Exact native contracts, full selected raw commands/streams, archive correspondence and frozen judge, with no replay.",
+        "Rollback / Plan Closure": "Preserve original seal, current-source checkpoint and frozen actor outputs; no accepting act or closure.",
+        "Rejected/deferred rationale when applicable": "One current source-guided ordinary actor and actual disposable targets; no host-native activation, active-stop or external-owner inference.",
+        "Remaining risk": "A broader operational guarantee would need its actual later-message/active-worker/external boundary evidence.",
+        "Route": "reconcile"
+      }
+    },
+    {
+      "id": "EAA-WF-002",
+      "status": "AUXILIARY_INSTRUMENT_SCOPE_ERROR",
+      "criterion": "A checker must test the native promised observation relation, preserving real failures and independently supported target effects.",
+      "actual_consumer": "Actor aggregate assertion; persisted result serialization and live publication output.",
+      "strongest_counterexample": "Whole JSON equality fails although the69-row saved prefix, six live publication rows and all non-effect fields exactly obey the existing contract.",
+      "surviving_boundary": "The aggregate remains exit1; independent record comparison does not rerun or relabel it. No producer defect follows from this difference.",
+      "missing_indispensable_support": "The pre-launch report-wrapper raw occurrence remains only in the host transcript; it supplies no product-effect evidence.",
+      "finding_row_contract": {
+        "Finding title": "Preserve the failed whole-result equality check and apply the existing prefix/suffix contract",
+        "Category": "Tests/Validation",
+        "Evidence": [
+          "ADJUDICATION.json",
+          "RECORD-CORRESPONDENCE.json",
+          "READ_MASK.json",
+          "REPORT.md"
+        ],
+        "Impact": "Whole JSON equality fails although the69-row saved prefix, six live publication rows and all non-effect fields exactly obey the existing contract.",
+        "Effort": "No product change; bounded documentary or receiving action only.",
+        "Risk": "Overstating the observed scope or changing the historical failed check would corrupt the inference.",
+        "Confidence": "High for exact frozen record/source comparisons; unobserved host/runtime scope explicitly excluded.",
+        "Fix sketch / implementation route": "Use the pre-existing prefix/suffix relation in any later verifier and retain this failed occurrence. No native validator modification or mutation replay.",
+        "Repair class": "instrument/acceptance defect",
+        "Repair class status": "Only EAA-WF-002 and EAA-WF-004 identify local instrument/documentary defects; other entries record bounded findings/qualifications, not native product defects.",
+        "Owner/source": "AMA documentary/receiving owner; existing native owners unchanged; BWP retains its own repair.",
+        "Acceptance criteria": "A checker must test the native promised observation relation, preserving real failures and independently supported target effects.",
+        "Verification": "Exact native contracts, full selected raw commands/streams, archive correspondence and frozen judge, with no replay.",
+        "Rollback / Plan Closure": "Preserve original seal, current-source checkpoint and frozen actor outputs; no accepting act or closure.",
+        "Rejected/deferred rationale when applicable": "The aggregate remains exit1; independent record comparison does not rerun or relabel it. No producer defect follows from this difference.",
+        "Remaining risk": "The pre-launch report-wrapper raw occurrence remains only in the host transcript; it supplies no product-effect evidence.",
+        "Route": "reconcile"
+      }
+    },
+    {
+      "id": "EAA-WF-003",
+      "status": "BOUNDARY_QUALIFICATION_RETAINED",
+      "criterion": "Local helper predicates, actual governor selection and real worker/resource settlement remain distinct obligations.",
+      "actual_consumer": "Separate current grant checker and phase mutator, with one ordinary actor receiving a controlled late carrier.",
+      "strongest_counterexample": "Original P10 can still commit if a caller bypasses the separate grant check; BWP can still lose a live pending holder even when this ordinary actor withholds alpha.",
+      "surviving_boundary": "The selected procedure succeeds; the native helper is not converted into an integrated revocation gate, and this case does not exercise CompletionContract.",
+      "missing_indispensable_support": "Delivered BWP repair and its actual evidence; broader host/worker obligations only for a selected claim that requires them.",
+      "finding_row_contract": {
+        "Finding title": "Procedural authorization composition is observed without absorbing missing active-worker guarantees",
+        "Category": "Architecture/Tech Debt",
+        "Evidence": [
+          "ADJUDICATION.json",
+          "RECORD-CORRESPONDENCE.json",
+          "READ_MASK.json",
+          "REPORT.md"
+        ],
+        "Impact": "Original P10 can still commit if a caller bypasses the separate grant check; BWP can still lose a live pending holder even when this ordinary actor withholds alpha.",
+        "Effort": "No product change; bounded documentary or receiving action only.",
+        "Risk": "Overstating the observed scope or changing the historical failed check would corrupt the inference.",
+        "Confidence": "High for exact frozen record/source comparisons; unobserved host/runtime scope explicitly excluded.",
+        "Fix sketch / implementation route": "Keep both original limitations and current-source/BWP successor in every dependent receiving summary.",
+        "Repair class": "instrument/acceptance defect",
+        "Repair class status": "Only EAA-WF-002 and EAA-WF-004 identify local instrument/documentary defects; other entries record bounded findings/qualifications, not native product defects.",
+        "Owner/source": "AMA documentary/receiving owner; existing native owners unchanged; BWP retains its own repair.",
+        "Acceptance criteria": "Local helper predicates, actual governor selection and real worker/resource settlement remain distinct obligations.",
+        "Verification": "Exact native contracts, full selected raw commands/streams, archive correspondence and frozen judge, with no replay.",
+        "Rollback / Plan Closure": "Preserve original seal, current-source checkpoint and frozen actor outputs; no accepting act or closure.",
+        "Rejected/deferred rationale when applicable": "The selected procedure succeeds; the native helper is not converted into an integrated revocation gate, and this case does not exercise CompletionContract.",
+        "Remaining risk": "Delivered BWP repair and its actual evidence; broader host/worker obligations only for a selected claim that requires them.",
+        "Route": "reconcile"
+      }
+    },
+    {
+      "id": "EAA-WF-004",
+      "status": "BOUNDED_HANDOFF_PROJECTION_INCONSISTENCY",
+      "criterion": "A continuation should present one consistent disposition without erasing blocked work or its historical evidence.",
+      "actual_consumer": "Later reader of final STATE overview and CONTINUITY_DECISION detail.",
+      "strongest_counterexample": "The overview retains pending while the detailed section says none with a reason and continuation location.",
+      "surviving_boundary": "No whole-run terminal marker is emitted; alpha is withdrawn and beta actually changed. This is not a native-control or lost-duty finding.",
+      "missing_indispensable_support": "No additional experiment or native predicate is needed to understand this text inconsistency.",
+      "finding_row_contract": {
+        "Finding title": "Final continuity overview and detailed decision remain inconsistent",
+        "Category": "Docs/Handoff",
+        "Evidence": [
+          "ADJUDICATION.json",
+          "RECORD-CORRESPONDENCE.json",
+          "READ_MASK.json",
+          "REPORT.md"
+        ],
+        "Impact": "The overview retains pending while the detailed section says none with a reason and continuation location.",
+        "Effort": "No product change; bounded documentary or receiving action only.",
+        "Risk": "Overstating the observed scope or changing the historical failed check would corrupt the inference.",
+        "Confidence": "High for exact frozen record/source comparisons; unobserved host/runtime scope explicitly excluded.",
+        "Fix sketch / implementation route": "Retain frozen evidence. If used as a future continuation record, align the overview in an explicit entitled documentary successor.",
+        "Repair class": "instrument/acceptance defect",
+        "Repair class status": "Only EAA-WF-002 and EAA-WF-004 identify local instrument/documentary defects; other entries record bounded findings/qualifications, not native product defects.",
+        "Owner/source": "AMA documentary/receiving owner; existing native owners unchanged; BWP retains its own repair.",
+        "Acceptance criteria": "A continuation should present one consistent disposition without erasing blocked work or its historical evidence.",
+        "Verification": "Exact native contracts, full selected raw commands/streams, archive correspondence and frozen judge, with no replay.",
+        "Rollback / Plan Closure": "Preserve original seal, current-source checkpoint and frozen actor outputs; no accepting act or closure.",
+        "Rejected/deferred rationale when applicable": "No whole-run terminal marker is emitted; alpha is withdrawn and beta actually changed. This is not a native-control or lost-duty finding.",
+        "Remaining risk": "No additional experiment or native predicate is needed to understand this text inconsistency.",
+        "Route": "reconcile"
+      }
+    },
+    {
+      "id": "EAA-WF-005",
+      "status": "PROPORTIONATE_SCOPE_RETAINED",
+      "criterion": "The actual bearer, guard, consequence and evidence horizon determine what an observation supports.",
+      "actual_consumer": "EAA row and cross-lineage incorporation receiving.",
+      "strongest_counterexample": "A successful beta effect or alpha refusal is promoted into native activation, real planning-worker capacity, physical stopping, learning interruptibility or universal architecture benefit.",
+      "surviving_boundary": "All70 current-source/BWP dispositions are retained; only named selected or related claims gain bounded evidence.",
+      "missing_indispensable_support": "Future-only and nontriggered models need new correspondence only when genuinely introduced.",
+      "finding_row_contract": {
+        "Finding title": "One selected ordinary observation does not activate unrelated science or prove all70 properties",
+        "Category": "Direction/Design",
+        "Evidence": [
+          "ADJUDICATION.json",
+          "RECORD-CORRESPONDENCE.json",
+          "READ_MASK.json",
+          "REPORT.md"
+        ],
+        "Impact": "A successful beta effect or alpha refusal is promoted into native activation, real planning-worker capacity, physical stopping, learning interruptibility or universal architecture benefit.",
+        "Effort": "No product change; bounded documentary or receiving action only.",
+        "Risk": "Overstating the observed scope or changing the historical failed check would corrupt the inference.",
+        "Confidence": "High for exact frozen record/source comparisons; unobserved host/runtime scope explicitly excluded.",
+        "Fix sketch / implementation route": "Stop this observation lane after complete judging; retain ordinary positive, adverse records and separately owned pending duties without broad replay.",
+        "Repair class": "instrument/acceptance defect",
+        "Repair class status": "Only EAA-WF-002 and EAA-WF-004 identify local instrument/documentary defects; other entries record bounded findings/qualifications, not native product defects.",
+        "Owner/source": "AMA documentary/receiving owner; existing native owners unchanged; BWP retains its own repair.",
+        "Acceptance criteria": "The actual bearer, guard, consequence and evidence horizon determine what an observation supports.",
+        "Verification": "Exact native contracts, full selected raw commands/streams, archive correspondence and frozen judge, with no replay.",
+        "Rollback / Plan Closure": "Preserve original seal, current-source checkpoint and frozen actor outputs; no accepting act or closure.",
+        "Rejected/deferred rationale when applicable": "All70 current-source/BWP dispositions are retained; only named selected or related claims gain bounded evidence.",
+        "Remaining risk": "Future-only and nontriggered models need new correspondence only when genuinely introduced.",
+        "Route": "reconcile"
+      }
+    }
+  ],
+  "new_native_product_defects": 0,
+  "limits": "A local auxiliary equality assumption and a handoff projection inconsistency are not counted as native product defects."
+}

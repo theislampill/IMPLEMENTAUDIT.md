@@ -29,6 +29,7 @@ CURRENT_LOADER = (84755, '3d14d02940239c49e590e82cc04c76af14ae958ae3e5ef83b0949b
 PRE_F_COMMIT = 'fc2e416c5da38eb370045561f5281a846785ec3e'
 PRE_F_MEMBERS = {
     'scripts/package-contract.py': (53261, '0310b26990bf95ee67a143c3378ef315cbef92b1d70ca9d7cb0929d5b03c0854', 0o755),
+    'scripts/build-release-asset.sh': (29407, 'ff22936cb014647e3ea6884e88de65c6cd97a1d9930171fdae205be300adf708', 0o755),
     LOADER: (*CURRENT_LOADER, 0o644),
     COMPILER: (261264, 'e65f13db74a29b4e8773997465361676d75a99de1c9fe0dca889e86353caece2', 0o755),
     'scripts/work-graph-completion.py': (
@@ -287,6 +288,11 @@ def write_plan(source, destination, mode, owner, loader_raw, loader_permissions,
                     historical_builder = 'test-support/r5-verifier-scan-history/v12-source/' + name
                     buffers[name] = read_member(source, historical_builder, selection['programs'][name],
                                                 include_omitted=True)
+                elif name == 'scripts/build-release-asset.sh':
+                    # Every retained selection keeps its original wrapper;
+                    # current producer bytes are never a historical substitute.
+                    buffers[name] = read_retained_member(source, name,
+                        selection['programs'][name], archived or {})
                 else:
                     buffers[relative(name)] = read_member(source, name)
     require(0 < len(buffers) <= 128 and sum(len(raw) for raw, _ in buffers.values()) <= 8 * 1024**2,

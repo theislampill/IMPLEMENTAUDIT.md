@@ -1,0 +1,13 @@
+{
+  "local_prepublication_commit": "f741a532433962cfbd22ae9d6e1328a822b051e1",
+  "published_commit": "597bf832e3a3388246d93ffddf0d90ce69616157",
+  "identical_tree": "7c7bb49e353f113609679368e9c3a99fe3199286",
+  "transport": "Connected GitHub Git data API after unauthenticated native push refusal; guarded creation and independent ref/commit readback",
+  "existing_metadata_worktree_preserved": {
+    "scripts/package-contract.py": "8e25f4bfda586c36b8df7031c38eefdf9c5f79b7a9ff1bb055f75ca4b7b399d0",
+    "fixtures/package-contract/source_boundary_test.py": "335051ffa235d20b48a348c2aa0035d336c44f13ac28b4b4e5680c17a243c229"
+  },
+  "remote_parent": "61cd36886d3857f9897f15b4b80185257396834f",
+  "branch": "fix/trifecta-retrospective-20261206",
+  "remote_branch_absent_before_create": true
+}

@@ -3319,13 +3319,13 @@ def select_native_frontier_v1(graph):
     _check_graph_seal(graph, 'implementaudit.native-work-graph.v1')
     return _select_native_frontier_v1(graph)
 
-def _select_native_frontier_v1(graph):
+def _select_native_frontier_v1(graph, _active=None):
     context = graph['context']
     capacity = max(0, context['host_capacity'] - context['reserve'])
     if context['operator_ceiling'] is not None:
         capacity = min(capacity, context['operator_ceiling'])
     nodes = graph['nodes']
-    active = [n for n in nodes if n['state'] == 'ACTIVE']
+    active = [n for n in nodes if n['state'] == 'ACTIVE'] if _active is None else _active
     candidates, placements, value_deferred = ([], {}, {})
     for node in nodes:
         if node['state'] != 'READY' or node['kind'] not in {'TASK', 'JOIN'}:
@@ -3344,7 +3344,7 @@ def _select_native_frontier_v1(graph):
         candidates.append(node)
     selected, deferred, occupied, free = _bounded_selection_v1(candidates, active, capacity, semantic=True)
     deferred.update(value_deferred)
-    identity = _graph_hash([graph['digest'], graph['event'], selected])
+    identity = _graph_hash([graph['digest'], graph['event'], selected] + ([] if _active is None else [_active]))
     mode = cheap_path_v1(sum((n['kind'] in {'TASK', 'JOIN'} for n in nodes)), len(candidates), free)
     return dict(schema='implementaudit.native-dispatch.v1', graph_digest=graph['digest'], event=copy.deepcopy(graph['event']), dispatch_id=identity, selected=selected, inputs={n['id']: n['input_digest'] for n in nodes if n['id'] in selected}, capacity=capacity, active_occupancy=occupied, free_capacity=free, deferred=dict(sorted(deferred.items())), blocked={n['id']: n['blocked_reasons'] for n in nodes if n['state'] == 'BLOCKED'}, placements={name: placements[name] for name in selected}, mode=mode['mode'], graph_required=mode['graph_required'], authority='NONE')
 
@@ -3361,7 +3361,7 @@ def derive_completion_frontier_v1(graph, outcomes):
         _native_enum(value['status'], {'PASS', 'FAIL', 'PARTIAL', 'NONVERDICT', 'UNKNOWN', 'PENDING', 'INTERRUPTED', 'TRANSPORT_FAILURE', 'RECOVERY_CUSTODY_UNVERIFIED'}, 'completion status')
         _require_digest(value['digest'], 'completion digest')
     projection = _replay_native_graph_v1(graph, outcomes)
-    dispatch = _select_native_frontier_v1(projection)
+    dispatch = _select_native_frontier_v1(projection, [n for n in projection['nodes'] if n['state'] == 'ACTIVE' or outcomes.get(n['id'], {}).get('status') in {'PENDING', 'UNKNOWN', 'RECOVERY_CUSTODY_UNVERIFIED'}])
     dispatch.update(schema='implementaudit.completion-frontier.v1', source_graph_digest=graph['digest'], states={n['id']: n['state'] for n in projection['nodes']}, native_dispatch_authorized=False)
     return dispatch
 

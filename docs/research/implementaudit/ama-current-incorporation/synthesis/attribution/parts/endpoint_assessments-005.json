@@ -1,0 +1,1042 @@
+{
+  "source_record": "records/synthesis/attribution/attribution-416-dispositions.json",
+  "collection": "endpoint_assessments",
+  "original_start_index": 185,
+  "values": [
+    {
+      "endpoint": "EAOSE:EAOSE-C110",
+      "native_name": "Human participation and effective intervention",
+      "source_endpoint_pointer": "/endpoint_decisions/185",
+      "exact_source_native_locator": {
+        "path": "cohort_b_work/research/AMA-L3/r1/packet/selected/PROPERTY_LEDGER.json",
+        "bytes": 11620182,
+        "sha256": "44a92b022f65fcd2905679a4d41adc7067f258bf304818cb8897620d0db02343",
+        "json_pointer": "/properties/109"
+      },
+      "exact_qualification_locator": {
+        "path": "cohort_b_work/research/AMA-L3/r1/packet/PROPERTY_ADJUDICATIONS.json",
+        "bytes": 264962,
+        "sha256": "16ac6321e732b5e445b33499c34c423a52f85a11c381f75984da829951887b08",
+        "json_pointer": "/properties/109"
+      },
+      "inspected_source_fields": {
+        "criterion": "A human decision reaches the execution boundary and its effect or inability to halt an action is observable.",
+        "mechanism": "Provide meaningful participation and intervention to affected or responsible humans, including what they observe, decide and can actually stop or change; separate consultation, approval and cancellation of ongoing effects.",
+        "trigger": "High-consequence delegation, contested requirements or operational exceptions outside authorised autonomy.",
+        "non_trigger_or_cheap_path": "Low-risk, fully specified reversible operations may not need human approval at every step; prior policy can be sufficient."
+      },
+      "native_profiles": [
+        "AT-N02",
+        "AT-N14"
+      ],
+      "native_judgment": "Human participation and stop/control authority must be realized, not merely named. Current preflight and handoff preserve response capability as a separate premise; actual success is not established here.",
+      "native_dispositions": [
+        "GUARDED_OWNER_CONTRACT_WITH_EXPLICIT_HOST_BOUNDARY",
+        "SUPPORTED_HANDOFF_PREFLIGHT_WITH_SEMANTIC_AND_EFFECT_LIMITS"
+      ],
+      "prior_own_l2_subject_match": null,
+      "source_to_native_scope": "Only the named producer/carrier/consumer use and its retained guards. Not a declaration that every scientific target mechanism is present or that all native acceptance boundaries are complete.",
+      "action": "DOCUMENTARY_INCORPORATION_AND_INDEPENDENT_CHALLENGE; no product patch established by this attribution receiving lane.",
+      "residual": [
+        "Native host activation/capacity discovery, effect-state reconciliation and actual intervention success require separate exact-subject evidence.",
+        "Current external state, effects, actual recipient capability and independent acceptance are separate from this contributor handback."
+      ],
+      "reopen_triggers": [
+        "A real authorized workflow relies on the declared portable contract to execute or stop an external effect, or treats computing participants as the final assignment actor.",
+        "A live receiver is expected to reproduce or act on a claim but lacks its operative inputs/authority, or a received design artifact is treated as a complete operational lifecycle."
+      ],
+      "next_lawful_action": "Carry the exact scoped judgment into synthesis; obtain fresh independent adversarial receiving of any consequential adequate or NO_CHANGE claim before the separately owned acceptance act. If the stated trigger occurs, inspect the actual receiving operation and revise only the implicated owner.",
+      "horizon": "Current documentary incorporation and exact-subject independent challenge; event-triggered operational follow-up, with no promised implementation date."
+    },
+    {
+      "endpoint": "EAOSE:EAOSE-C111",
+      "native_name": "Accountability and evidence custody",
+      "source_endpoint_pointer": "/endpoint_decisions/186",
+      "exact_source_native_locator": {
+        "path": "cohort_b_work/research/AMA-L3/r1/packet/selected/PROPERTY_LEDGER.json",
+        "bytes": 11620182,
+        "sha256": "44a92b022f65fcd2905679a4d41adc7067f258bf304818cb8897620d0db02343",
+        "json_pointer": "/properties/110"
+      },
+      "exact_qualification_locator": {
+        "path": "cohort_b_work/research/AMA-L3/r1/packet/PROPERTY_ADJUDICATIONS.json",
+        "bytes": 264962,
+        "sha256": "16ac6321e732b5e445b33499c34c423a52f85a11c381f75984da829951887b08",
+        "json_pointer": "/properties/110"
+      },
+      "inspected_source_fields": {
+        "criterion": "A relevant action can be attributed and its supporting evidence inspected or explicitly reported unavailable without silent alteration.",
+        "mechanism": "Preserve attributable evidence of consequential decisions, communications and effects for the parties entitled to examine them, with integrity, access and retention boundaries proportionate to the stakes.",
+        "trigger": "Disputed obligations, externally consequential actions or failures requiring explanation and remedy.",
+        "non_trigger_or_cheap_path": "Ephemeral low-risk calculations may need only ordinary diagnostic information; do not log everything by default."
+      },
+      "native_profiles": [
+        "AT-N06",
+        "AT-N14"
+      ],
+      "native_judgment": "Custody should preserve actual origin, subject, authority and pending state through handoff. Current captured-byte and result identities support supplied-value agreement, not authorship or truth by themselves.",
+      "native_dispositions": [
+        "SUPPORTED_DECLARED_DEPENDENCE_CHECKS_WITH_TRUTH_LIMIT",
+        "SUPPORTED_HANDOFF_PREFLIGHT_WITH_SEMANTIC_AND_EFFECT_LIMITS"
+      ],
+      "prior_own_l2_subject_match": null,
+      "source_to_native_scope": "Only the named producer/carrier/consumer use and its retained guards. Not a declaration that every scientific target mechanism is present or that all native acceptance boundaries are complete.",
+      "action": "DOCUMENTARY_INCORPORATION_AND_INDEPENDENT_CHALLENGE; no product patch established by this attribution receiving lane.",
+      "residual": [
+        "Undeclared lineage, selection effects, source truth and independent judgment remain outside supplied-value validation.",
+        "Current external state, effects, actual recipient capability and independent acceptance are separate from this contributor handback."
+      ],
+      "reopen_triggers": [
+        "An independence, factual-truth or replication claim depends on role count, agreement, a hash or mutually dependent support.",
+        "A live receiver is expected to reproduce or act on a claim but lacks its operative inputs/authority, or a received design artifact is treated as a complete operational lifecycle."
+      ],
+      "next_lawful_action": "Carry the exact scoped judgment into synthesis; obtain fresh independent adversarial receiving of any consequential adequate or NO_CHANGE claim before the separately owned acceptance act. If the stated trigger occurs, inspect the actual receiving operation and revise only the implicated owner.",
+      "horizon": "Current documentary incorporation and exact-subject independent challenge; event-triggered operational follow-up, with no promised implementation date."
+    },
+    {
+      "endpoint": "EAOSE:EAOSE-C112",
+      "native_name": "Design-method support implies a complete operational lifecycle",
+      "source_endpoint_pointer": "/endpoint_decisions/187",
+      "exact_source_native_locator": {
+        "path": "cohort_b_work/research/AMA-L3/r1/packet/selected/PROPERTY_LEDGER.json",
+        "bytes": 11620182,
+        "sha256": "44a92b022f65fcd2905679a4d41adc7067f258bf304818cb8897620d0db02343",
+        "json_pointer": "/properties/111"
+      },
+      "exact_qualification_locator": {
+        "path": "cohort_b_work/research/AMA-L3/r1/packet/PROPERTY_ADJUDICATIONS.json",
+        "bytes": 264962,
+        "sha256": "16ac6321e732b5e445b33499c34c423a52f85a11c381f75984da829951887b08",
+        "json_pointer": "/properties/111"
+      },
+      "inspected_source_fields": {
+        "criterion": "Candidate proposition under examination (not endorsed): Design-method support implies a complete operational lifecycle.",
+        "mechanism": "Reject extrapolating analysis or code-generation support into deployment, monitoring, maintenance and retirement support without explicit prescriptions and evidence.",
+        "trigger": "A method is represented as complete because it reaches implementation.",
+        "non_trigger_or_cheap_path": "Supplement it with existing operational practices and label the documented import."
+      },
+      "native_profiles": [
+        "AT-N14",
+        "AT-N08"
+      ],
+      "native_judgment": "Reject design-method support as a complete operational lifecycle while retaining the actual missing operational handoff requirement. Current lifecycle owner must carry the unresolved boundary when the task enters operation.",
+      "native_dispositions": [
+        "SUPPORTED_HANDOFF_PREFLIGHT_WITH_SEMANTIC_AND_EFFECT_LIMITS",
+        "SUPPORTED_GOVERNING_METHOD_SELECTION_NOT_EMPIRICAL_SUPERIORITY"
+      ],
+      "prior_own_l2_subject_match": null,
+      "source_to_native_scope": "Only the named producer/carrier/consumer use and its retained guards. Not a declaration that every scientific target mechanism is present or that all native acceptance boundaries are complete.",
+      "action": "DOCUMENTARY_INCORPORATION_AND_INDEPENDENT_CHALLENGE; no product patch established by this attribution receiving lane.",
+      "residual": [
+        "Current external state, effects, actual recipient capability and independent acceptance are separate from this contributor handback.",
+        "Actual training, integration, maintenance, receiving and recovery costs remain task-specific. Documentation genealogy is distinct from current functional comparison."
+      ],
+      "reopen_triggers": [
+        "A live receiver is expected to reproduce or act on a claim but lacks its operative inputs/authority, or a received design artifact is treated as a complete operational lifecycle.",
+        "A method is imposed by badge/count alone, a needed consumer loses an operative input, or an unsupported net-benefit claim removes a credible simpler route."
+      ],
+      "next_lawful_action": "Carry the exact scoped judgment into synthesis; obtain fresh independent adversarial receiving of any consequential adequate or NO_CHANGE claim before the separately owned acceptance act. If the stated trigger occurs, inspect the actual receiving operation and revise only the implicated owner.",
+      "horizon": "Current documentary incorporation and exact-subject independent challenge; event-triggered operational follow-up, with no promised implementation date."
+    },
+    {
+      "endpoint": "EAOSE:EAOSE-C113",
+      "native_name": "Unmonitored self-modification as authorised evolution",
+      "source_endpoint_pointer": "/endpoint_decisions/188",
+      "exact_source_native_locator": {
+        "path": "cohort_b_work/research/AMA-L3/r1/packet/selected/PROPERTY_LEDGER.json",
+        "bytes": 11620182,
+        "sha256": "44a92b022f65fcd2905679a4d41adc7067f258bf304818cb8897620d0db02343",
+        "json_pointer": "/properties/112"
+      },
+      "exact_qualification_locator": {
+        "path": "cohort_b_work/research/AMA-L3/r1/packet/PROPERTY_ADJUDICATIONS.json",
+        "bytes": 264962,
+        "sha256": "16ac6321e732b5e445b33499c34c423a52f85a11c381f75984da829951887b08",
+        "json_pointer": "/properties/112"
+      },
+      "inspected_source_fields": {
+        "criterion": "Candidate proposition under examination (not endorsed): Unmonitored self-modification as authorised evolution.",
+        "mechanism": "Candidate claim: a system's ability to modify itself authorises and validates the modification.",
+        "trigger": "Runtime plan, policy, prompt or permission changes are possible.",
+        "non_trigger_or_cheap_path": "Reject; use authorised bounded adaptation and independent acceptance conditions."
+      },
+      "native_profiles": [
+        "AT-N02",
+        "AT-N15"
+      ],
+      "native_judgment": "Reject unmonitored self-modification as authorized evolution. The source technical success with cost nine against limit five fails validation separately from permission; current revision authority and consequence review remain independent.",
+      "native_dispositions": [
+        "GUARDED_OWNER_CONTRACT_WITH_EXPLICIT_HOST_BOUNDARY",
+        "SUPPORTED_EVIDENCE_DISTINCTIONS_NO_BENEFIT_UPGRADE"
+      ],
+      "prior_own_l2_subject_match": null,
+      "source_to_native_scope": "Only the named producer/carrier/consumer use and its retained guards. Not a declaration that every scientific target mechanism is present or that all native acceptance boundaries are complete.",
+      "action": "DOCUMENTARY_INCORPORATION_AND_INDEPENDENT_CHALLENGE; no product patch established by this attribution receiving lane.",
+      "residual": [
+        "Native host activation/capacity discovery, effect-state reconciliation and actual intervention success require separate exact-subject evidence.",
+        "Real comparative costs, selection/assignment effects, uncertainty, affected-person coverage and causal identification remain task-specific."
+      ],
+      "reopen_triggers": [
+        "A real authorized workflow relies on the declared portable contract to execute or stop an external effect, or treats computing participants as the final assignment actor.",
+        "A consequential benefit/adequacy claim uses local success, agreement, deployment or phase count while omitting a relevant adverse consequence or unmatched baseline."
+      ],
+      "next_lawful_action": "Carry the exact scoped judgment into synthesis; obtain fresh independent adversarial receiving of any consequential adequate or NO_CHANGE claim before the separately owned acceptance act. If the stated trigger occurs, inspect the actual receiving operation and revise only the implicated owner.",
+      "horizon": "Current documentary incorporation and exact-subject independent challenge; event-triggered operational follow-up, with no promised implementation date."
+    },
+    {
+      "endpoint": "EAOSE:EAOSE-C114",
+      "native_name": "Observation plus self-revision guarantees improvement",
+      "source_endpoint_pointer": "/endpoint_decisions/189",
+      "exact_source_native_locator": {
+        "path": "cohort_b_work/research/AMA-L3/r1/packet/selected/PROPERTY_LEDGER.json",
+        "bytes": 11620182,
+        "sha256": "44a92b022f65fcd2905679a4d41adc7067f258bf304818cb8897620d0db02343",
+        "json_pointer": "/properties/113"
+      },
+      "exact_qualification_locator": {
+        "path": "cohort_b_work/research/AMA-L3/r1/packet/PROPERTY_ADJUDICATIONS.json",
+        "bytes": 264962,
+        "sha256": "16ac6321e732b5e445b33499c34c423a52f85a11c381f75984da829951887b08",
+        "json_pointer": "/properties/113"
+      },
+      "inspected_source_fields": {
+        "criterion": "Candidate proposition under examination (not endorsed): Observation plus self-revision guarantees improvement.",
+        "mechanism": "Reject automatic improvement from coupling monitoring with autonomous revision; observations may be incomplete and local score improvements can degrade external requirements.",
+        "trigger": "A feedback loop is treated as self-authorising evidence of maturity or eventual correctness.",
+        "non_trigger_or_cheap_path": "Use bounded reviewed changes and a stable acceptance comparison; leave unresolved trade-offs explicit."
+      },
+      "native_profiles": [
+        "AT-N15",
+        "AT-N10"
+      ],
+      "native_judgment": "Observation and self-revision do not guarantee improvement. Actual changed consequences can constrain the next warranted design, but authority, causal benefit and whole-task success remain separate.",
+      "native_dispositions": [
+        "SUPPORTED_EVIDENCE_DISTINCTIONS_NO_BENEFIT_UPGRADE",
+        "SUPPORTED_CURRENT_INPUT_AND_REMINDER_GUARDS"
+      ],
+      "prior_own_l2_subject_match": null,
+      "source_to_native_scope": "Only the named producer/carrier/consumer use and its retained guards. Not a declaration that every scientific target mechanism is present or that all native acceptance boundaries are complete.",
+      "action": "DOCUMENTARY_INCORPORATION_AND_INDEPENDENT_CHALLENGE; no product patch established by this attribution receiving lane.",
+      "residual": [
+        "Real comparative costs, selection/assignment effects, uncertainty, affected-person coverage and causal identification remain task-specific.",
+        "A later mutation, unsupported host primitive or unobserved effect still needs current reconciliation and native authority."
+      ],
+      "reopen_triggers": [
+        "A consequential benefit/adequacy claim uses local success, agreement, deployment or phase count while omitting a relevant adverse consequence or unmatched baseline.",
+        "A real consumer accepts a stale result or a changed task is suppressed by an unchanged-reminder rule; broad rerun is not warranted without a concrete affected boundary."
+      ],
+      "next_lawful_action": "Carry the exact scoped judgment into synthesis; obtain fresh independent adversarial receiving of any consequential adequate or NO_CHANGE claim before the separately owned acceptance act. If the stated trigger occurs, inspect the actual receiving operation and revise only the implicated owner.",
+      "horizon": "Current documentary incorporation and exact-subject independent challenge; event-triggered operational follow-up, with no promised implementation date."
+    },
+    {
+      "endpoint": "EAOSE:EAOSE-C115",
+      "native_name": "Distinguish model, demonstration, prototype and deployment",
+      "source_endpoint_pointer": "/endpoint_decisions/190",
+      "exact_source_native_locator": {
+        "path": "cohort_b_work/research/AMA-L3/r1/packet/selected/PROPERTY_LEDGER.json",
+        "bytes": 11620182,
+        "sha256": "44a92b022f65fcd2905679a4d41adc7067f258bf304818cb8897620d0db02343",
+        "json_pointer": "/properties/114"
+      },
+      "exact_qualification_locator": {
+        "path": "cohort_b_work/research/AMA-L3/r1/packet/PROPERTY_ADJUDICATIONS.json",
+        "bytes": 264962,
+        "sha256": "16ac6321e732b5e445b33499c34c423a52f85a11c381f75984da829951887b08",
+        "json_pointer": "/properties/114"
+      },
+      "inspected_source_fields": {
+        "criterion": "An industrially authored simulation is not counted as deployment; one flight experiment is not a population frequency.",
+        "mechanism": "Classify each supporting result as model, demonstration, prototype, experiment or deployment and preserve the actual unit and setting.",
+        "trigger": "A source is used to justify maturity, adoption or effectiveness.",
+        "non_trigger_or_cheap_path": "A concise evidence label and locator may be sufficient."
+      },
+      "native_profiles": [
+        "AT-N07",
+        "AT-N15"
+      ],
+      "native_judgment": "Model, demonstration, prototype and deployment claims have distinct evidence ceilings. Current phase review preserves them; actual deployment alone cannot backfill causal or whole-method benefit.",
+      "native_dispositions": [
+        "SUPPORTED_REVIEW_BOUNDARIES_WITH_TASK_SPECIFIC_PROOF_REQUIRED",
+        "SUPPORTED_EVIDENCE_DISTINCTIONS_NO_BENEFIT_UPGRADE"
+      ],
+      "prior_own_l2_subject_match": null,
+      "source_to_native_scope": "Only the named producer/carrier/consumer use and its retained guards. Not a declaration that every scientific target mechanism is present or that all native acceptance boundaries are complete.",
+      "action": "DOCUMENTARY_INCORPORATION_AND_INDEPENDENT_CHALLENGE; no product patch established by this attribution receiving lane.",
+      "residual": [
+        "Actual operational correspondence and stakeholder validation require their own observers, oracles, permissions and scope.",
+        "Real comparative costs, selection/assignment effects, uncertainty, affected-person coverage and causal identification remain task-specific."
+      ],
+      "reopen_triggers": [
+        "A consequential assertion jumps from model, source test, code generation, deployment or agreement to a broader behavioral or benefit claim.",
+        "A consequential benefit/adequacy claim uses local success, agreement, deployment or phase count while omitting a relevant adverse consequence or unmatched baseline."
+      ],
+      "next_lawful_action": "Carry the exact scoped judgment into synthesis; obtain fresh independent adversarial receiving of any consequential adequate or NO_CHANGE claim before the separately owned acceptance act. If the stated trigger occurs, inspect the actual receiving operation and revise only the implicated owner.",
+      "horizon": "Current documentary incorporation and exact-subject independent challenge; event-triggered operational follow-up, with no promised implementation date."
+    },
+    {
+      "endpoint": "EAOSE:EAOSE-C116",
+      "native_name": "Realistic cost-and-quality comparative baselines",
+      "source_endpoint_pointer": "/endpoint_decisions/191",
+      "exact_source_native_locator": {
+        "path": "cohort_b_work/research/AMA-L3/r1/packet/selected/PROPERTY_LEDGER.json",
+        "bytes": 11620182,
+        "sha256": "44a92b022f65fcd2905679a4d41adc7067f258bf304818cb8897620d0db02343",
+        "json_pointer": "/properties/115"
+      },
+      "exact_qualification_locator": {
+        "path": "cohort_b_work/research/AMA-L3/r1/packet/PROPERTY_ADJUDICATIONS.json",
+        "bytes": 264962,
+        "sha256": "16ac6321e732b5e445b33499c34c423a52f85a11c381f75984da829951887b08",
+        "json_pointer": "/properties/115"
+      },
+      "inspected_source_fields": {
+        "criterion": "The claimed advantage is separated from extra computation, tool changes and unfair comparator restrictions.",
+        "mechanism": "Compare against credible non-agent/single-agent/workflow alternatives with task quality, resource use and uncertainty controlled or disclosed.",
+        "trigger": "A mechanism or multi-agent design is claimed to improve engineering or outcomes.",
+        "non_trigger_or_cheap_path": "A modest paired pilot or ablation may be enough for a local decision."
+      },
+      "native_profiles": [
+        "AT-N01",
+        "AT-N15"
+      ],
+      "native_judgment": "A credible simpler comparator must face the same task, tools and rights. Current selection supports that requirement; historical documentary runs leave total cost inconclusive and do not authorize a new efficiency claim.",
+      "native_dispositions": [
+        "SUPPORTED_GOVERNING_SELECTION_AND_SCOPED_CHEAP_PATH",
+        "SUPPORTED_EVIDENCE_DISTINCTIONS_NO_BENEFIT_UPGRADE"
+      ],
+      "prior_own_l2_subject_match": null,
+      "source_to_native_scope": "Only the named producer/carrier/consumer use and its retained guards. Not a declaration that every scientific target mechanism is present or that all native acceptance boundaries are complete.",
+      "action": "DOCUMENTARY_INCORPORATION_AND_INDEPENDENT_CHALLENGE; no product patch established by this attribution receiving lane.",
+      "residual": [
+        "Total acquisition, coordination, receiving, recovery and delivery cost remains unmeasured for a stronger current efficiency claim.",
+        "Real comparative costs, selection/assignment effects, uncertainty, affected-person coverage and causal identification remain task-specific."
+      ],
+      "reopen_triggers": [
+        "A consequential dispatch discards an adequate direct route, selects unavailable capability, or claims cost superiority from an unmatched comparator.",
+        "A consequential benefit/adequacy claim uses local success, agreement, deployment or phase count while omitting a relevant adverse consequence or unmatched baseline."
+      ],
+      "next_lawful_action": "Carry the exact scoped judgment into synthesis; obtain fresh independent adversarial receiving of any consequential adequate or NO_CHANGE claim before the separately owned acceptance act. If the stated trigger occurs, inspect the actual receiving operation and revise only the implicated owner.",
+      "horizon": "Current documentary incorporation and exact-subject independent challenge; event-triggered operational follow-up, with no promised implementation date."
+    },
+    {
+      "endpoint": "EAOSE:EAOSE-C117",
+      "native_name": "Training, integration and maintenance cost accounting",
+      "source_endpoint_pointer": "/endpoint_decisions/192",
+      "exact_source_native_locator": {
+        "path": "cohort_b_work/research/AMA-L3/r1/packet/selected/PROPERTY_LEDGER.json",
+        "bytes": 11620182,
+        "sha256": "44a92b022f65fcd2905679a4d41adc7067f258bf304818cb8897620d0db02343",
+        "json_pointer": "/properties/116"
+      },
+      "exact_qualification_locator": {
+        "path": "cohort_b_work/research/AMA-L3/r1/packet/PROPERTY_ADJUDICATIONS.json",
+        "bytes": 264962,
+        "sha256": "16ac6321e732b5e445b33499c34c423a52f85a11c381f75984da829951887b08",
+        "json_pointer": "/properties/116"
+      },
+      "inspected_source_fields": {
+        "criterion": "Cost claims state included/excluded work and do not equate fewer glue-code lines with net benefit.",
+        "mechanism": "Include training, modelling, integration, testing, operation, migration and retirement effort when assessing a method's cost.",
+        "trigger": "A method is defended on saved coding/modelling time or lower operating burden.",
+        "non_trigger_or_cheap_path": "A bounded cost record for the affected phase is enough when the claim is explicitly phase-limited."
+      },
+      "native_profiles": [
+        "AT-N08",
+        "AT-N15"
+      ],
+      "native_judgment": "Training, integration, maintenance and receiving burden belong in total-cost claims. Their absence preserves uncertainty; the native method need not invent measurements or impose a campaign merely to fill a table.",
+      "native_dispositions": [
+        "SUPPORTED_GOVERNING_METHOD_SELECTION_NOT_EMPIRICAL_SUPERIORITY",
+        "SUPPORTED_EVIDENCE_DISTINCTIONS_NO_BENEFIT_UPGRADE"
+      ],
+      "prior_own_l2_subject_match": null,
+      "source_to_native_scope": "Only the named producer/carrier/consumer use and its retained guards. Not a declaration that every scientific target mechanism is present or that all native acceptance boundaries are complete.",
+      "action": "DOCUMENTARY_INCORPORATION_AND_INDEPENDENT_CHALLENGE; no product patch established by this attribution receiving lane.",
+      "residual": [
+        "Actual training, integration, maintenance, receiving and recovery costs remain task-specific. Documentation genealogy is distinct from current functional comparison.",
+        "Real comparative costs, selection/assignment effects, uncertainty, affected-person coverage and causal identification remain task-specific."
+      ],
+      "reopen_triggers": [
+        "A method is imposed by badge/count alone, a needed consumer loses an operative input, or an unsupported net-benefit claim removes a credible simpler route.",
+        "A consequential benefit/adequacy claim uses local success, agreement, deployment or phase count while omitting a relevant adverse consequence or unmatched baseline."
+      ],
+      "next_lawful_action": "Carry the exact scoped judgment into synthesis; obtain fresh independent adversarial receiving of any consequential adequate or NO_CHANGE claim before the separately owned acceptance act. If the stated trigger occurs, inspect the actual receiving operation and revise only the implicated owner.",
+      "horizon": "Current documentary incorporation and exact-subject independent challenge; event-triggered operational follow-up, with no promised implementation date."
+    },
+    {
+      "endpoint": "EAOSE:EAOSE-C118",
+      "native_name": "Comparison-unit and evidence-independence accounting",
+      "source_endpoint_pointer": "/endpoint_decisions/193",
+      "exact_source_native_locator": {
+        "path": "cohort_b_work/research/AMA-L3/r1/packet/selected/PROPERTY_LEDGER.json",
+        "bytes": 11620182,
+        "sha256": "44a92b022f65fcd2905679a4d41adc7067f258bf304818cb8897620d0db02343",
+        "json_pointer": "/properties/117"
+      },
+      "exact_qualification_locator": {
+        "path": "cohort_b_work/research/AMA-L3/r1/packet/PROPERTY_ADJUDICATIONS.json",
+        "bytes": 264962,
+        "sha256": "16ac6321e732b5e445b33499c34c423a52f85a11c381f75984da829951887b08",
+        "json_pointer": "/properties/117"
+      },
+      "inspected_source_fields": {
+        "criterion": "The claimed strength and generality do not count the same experiment, dataset or programme as independent confirmations.",
+        "mechanism": "Identify study units, denominators, versions, overlapping datasets and shared industrial programmes; distinguish independent replication from repeat reports and explicitly state confounded intervention bundles.",
+        "trigger": "Several studies or large reported gains support a general engineering-benefit claim.",
+        "non_trigger_or_cheap_path": "A transparent single-case rationale can support a narrow reversible decision without inventing generality."
+      },
+      "native_profiles": [
+        "AT-N06",
+        "AT-N15"
+      ],
+      "native_judgment": "The real comparison unit can be a controller, execution, source, population or intervention. Current evidence review and dependence guards preserve these distinctions; renamed replicas do not multiply independent units.",
+      "native_dispositions": [
+        "SUPPORTED_DECLARED_DEPENDENCE_CHECKS_WITH_TRUTH_LIMIT",
+        "SUPPORTED_EVIDENCE_DISTINCTIONS_NO_BENEFIT_UPGRADE"
+      ],
+      "prior_own_l2_subject_match": null,
+      "source_to_native_scope": "Only the named producer/carrier/consumer use and its retained guards. Not a declaration that every scientific target mechanism is present or that all native acceptance boundaries are complete.",
+      "action": "DOCUMENTARY_INCORPORATION_AND_INDEPENDENT_CHALLENGE; no product patch established by this attribution receiving lane.",
+      "residual": [
+        "Undeclared lineage, selection effects, source truth and independent judgment remain outside supplied-value validation.",
+        "Real comparative costs, selection/assignment effects, uncertainty, affected-person coverage and causal identification remain task-specific."
+      ],
+      "reopen_triggers": [
+        "An independence, factual-truth or replication claim depends on role count, agreement, a hash or mutually dependent support.",
+        "A consequential benefit/adequacy claim uses local success, agreement, deployment or phase count while omitting a relevant adverse consequence or unmatched baseline."
+      ],
+      "next_lawful_action": "Carry the exact scoped judgment into synthesis; obtain fresh independent adversarial receiving of any consequential adequate or NO_CHANGE claim before the separately owned acceptance act. If the stated trigger occurs, inspect the actual receiving operation and revise only the implicated owner.",
+      "horizon": "Current documentary incorporation and exact-subject independent challenge; event-triggered operational follow-up, with no promised implementation date."
+    },
+    {
+      "endpoint": "EAOSE:EAOSE-C119",
+      "native_name": "Whole Evolved-AOSE configuration-family net lifecycle benefit",
+      "source_endpoint_pointer": "/endpoint_decisions/194",
+      "exact_source_native_locator": {
+        "path": "cohort_b_work/research/AMA-L3/r1/packet/selected/PROPERTY_LEDGER.json",
+        "bytes": 11620182,
+        "sha256": "44a92b022f65fcd2905679a4d41adc7067f258bf304818cb8897620d0db02343",
+        "json_pointer": "/properties/118"
+      },
+      "exact_qualification_locator": {
+        "path": "cohort_b_work/research/AMA-L3/r1/packet/PROPERTY_ADJUDICATIONS.json",
+        "bytes": 264962,
+        "sha256": "16ac6321e732b5e445b33499c34c423a52f85a11c381f75984da829951887b08",
+        "json_pointer": "/properties/118"
+      },
+      "inspected_source_fields": {
+        "criterion": "Does the newly synthesised conditional Evolved-AOSE configuration family produce greater net lifecycle benefit than the best applicable conventional alternatives under comparable requirements and resources?",
+        "mechanism": "Candidate claim: the complete Evolved-AOSE configuration family has superior net lifecycle benefit over the best applicable conventional methods.",
+        "trigger": "Whole-method effectiveness claim spanning tasks and lifecycles.",
+        "non_trigger_or_cheap_path": "Use narrower supported mechanism claims and local trials; do not presume system-level superiority."
+      },
+      "native_profiles": [
+        "AT-N15",
+        "AT-N08"
+      ],
+      "native_judgment": "Whole configuration-family lifecycle benefit remains a programme-level claim beyond these partial attribution interfaces and finite cases. No current native implementation or benefit upgrade is warranted by this receiving lane.",
+      "native_dispositions": [
+        "SUPPORTED_EVIDENCE_DISTINCTIONS_NO_BENEFIT_UPGRADE",
+        "SUPPORTED_GOVERNING_METHOD_SELECTION_NOT_EMPIRICAL_SUPERIORITY"
+      ],
+      "prior_own_l2_subject_match": null,
+      "source_to_native_scope": "Only the named producer/carrier/consumer use and its retained guards. Not a declaration that every scientific target mechanism is present or that all native acceptance boundaries are complete.",
+      "action": "DOCUMENTARY_INCORPORATION_AND_INDEPENDENT_CHALLENGE; no product patch established by this attribution receiving lane.",
+      "residual": [
+        "Real comparative costs, selection/assignment effects, uncertainty, affected-person coverage and causal identification remain task-specific.",
+        "Actual training, integration, maintenance, receiving and recovery costs remain task-specific. Documentation genealogy is distinct from current functional comparison."
+      ],
+      "reopen_triggers": [
+        "A consequential benefit/adequacy claim uses local success, agreement, deployment or phase count while omitting a relevant adverse consequence or unmatched baseline.",
+        "A method is imposed by badge/count alone, a needed consumer loses an operative input, or an unsupported net-benefit claim removes a credible simpler route."
+      ],
+      "next_lawful_action": "Carry the exact scoped judgment into synthesis; obtain fresh independent adversarial receiving of any consequential adequate or NO_CHANGE claim before the separately owned acceptance act. If the stated trigger occurs, inspect the actual receiving operation and revise only the implicated owner.",
+      "horizon": "Current documentary incorporation and exact-subject independent challenge; event-triggered operational follow-up, with no promised implementation date."
+    },
+    {
+      "endpoint": "EAOSE:EAOSE-C120",
+      "native_name": "Broad whole-AOSE-method superiority over conventional engineering",
+      "source_endpoint_pointer": "/endpoint_decisions/195",
+      "exact_source_native_locator": {
+        "path": "cohort_b_work/research/AMA-L3/r1/packet/selected/PROPERTY_LEDGER.json",
+        "bytes": 11620182,
+        "sha256": "44a92b022f65fcd2905679a4d41adc7067f258bf304818cb8897620d0db02343",
+        "json_pointer": "/properties/119"
+      },
+      "exact_qualification_locator": {
+        "path": "cohort_b_work/research/AMA-L3/r1/packet/PROPERTY_ADJUDICATIONS.json",
+        "bytes": 264962,
+        "sha256": "16ac6321e732b5e445b33499c34c423a52f85a11c381f75984da829951887b08",
+        "json_pointer": "/properties/119"
+      },
+      "inspected_source_fields": {
+        "criterion": "Do complete AOSE methodologies broadly outperform competent conventional engineering across comparable projects and lifecycle outcomes?",
+        "mechanism": "Examine the causal claim that a complete AOSE methodology outperforms competent conventional engineering across relevant lifecycle outcomes; preserve uncertainty because the inspected evidence does not identify that general effect.",
+        "trigger": "An organisation seeks a general superiority claim rather than a local mechanism or application argument.",
+        "non_trigger_or_cheap_path": "Choose a guarded mechanism on a local business case without claiming whole-method dominance."
+      },
+      "native_profiles": [
+        "AT-N15",
+        "AT-N08"
+      ],
+      "native_judgment": "Broad whole-method superiority needs a matched empirical claim and comparators beyond this source receipt. Preserve conventional/direct adequacy and do not equate documentary incorporation with method advantage.",
+      "native_dispositions": [
+        "SUPPORTED_EVIDENCE_DISTINCTIONS_NO_BENEFIT_UPGRADE",
+        "SUPPORTED_GOVERNING_METHOD_SELECTION_NOT_EMPIRICAL_SUPERIORITY"
+      ],
+      "prior_own_l2_subject_match": null,
+      "source_to_native_scope": "Only the named producer/carrier/consumer use and its retained guards. Not a declaration that every scientific target mechanism is present or that all native acceptance boundaries are complete.",
+      "action": "DOCUMENTARY_INCORPORATION_AND_INDEPENDENT_CHALLENGE; no product patch established by this attribution receiving lane.",
+      "residual": [
+        "Real comparative costs, selection/assignment effects, uncertainty, affected-person coverage and causal identification remain task-specific.",
+        "Actual training, integration, maintenance, receiving and recovery costs remain task-specific. Documentation genealogy is distinct from current functional comparison."
+      ],
+      "reopen_triggers": [
+        "A consequential benefit/adequacy claim uses local success, agreement, deployment or phase count while omitting a relevant adverse consequence or unmatched baseline.",
+        "A method is imposed by badge/count alone, a needed consumer loses an operative input, or an unsupported net-benefit claim removes a credible simpler route."
+      ],
+      "next_lawful_action": "Carry the exact scoped judgment into synthesis; obtain fresh independent adversarial receiving of any consequential adequate or NO_CHANGE claim before the separately owned acceptance act. If the stated trigger occurs, inspect the actual receiving operation and revise only the implicated owner.",
+      "horizon": "Current documentary incorporation and exact-subject independent challenge; event-triggered operational follow-up, with no promised implementation date."
+    },
+    {
+      "endpoint": "EAOSE:EAOSE-C121",
+      "native_name": "Platform popularity as evidence of method effectiveness",
+      "source_endpoint_pointer": "/endpoint_decisions/196",
+      "exact_source_native_locator": {
+        "path": "cohort_b_work/research/AMA-L3/r1/packet/selected/PROPERTY_LEDGER.json",
+        "bytes": 11620182,
+        "sha256": "44a92b022f65fcd2905679a4d41adc7067f258bf304818cb8897620d0db02343",
+        "json_pointer": "/properties/120"
+      },
+      "exact_qualification_locator": {
+        "path": "cohort_b_work/research/AMA-L3/r1/packet/PROPERTY_ADJUDICATIONS.json",
+        "bytes": 264962,
+        "sha256": "16ac6321e732b5e445b33499c34c423a52f85a11c381f75984da829951887b08",
+        "json_pointer": "/properties/120"
+      },
+      "inspected_source_fields": {
+        "criterion": "Candidate proposition under examination (not endorsed): Platform popularity as evidence of method effectiveness.",
+        "mechanism": "Candidate inference: framework popularity, downloads or longevity prove the associated methodology effective.",
+        "trigger": "An adoption or maturity claim is inferred from a catalogue or community presence.",
+        "non_trigger_or_cheap_path": "Reject the inference; examine actual use, scope, costs and results."
+      },
+      "native_profiles": [
+        "AT-N08",
+        "AT-N15"
+      ],
+      "native_judgment": "Reject platform popularity as effectiveness evidence. The retained method-consumer correction still asks which operative input and actual decision the approach supplies; neither badge nor adoption count answers it.",
+      "native_dispositions": [
+        "SUPPORTED_GOVERNING_METHOD_SELECTION_NOT_EMPIRICAL_SUPERIORITY",
+        "SUPPORTED_EVIDENCE_DISTINCTIONS_NO_BENEFIT_UPGRADE"
+      ],
+      "prior_own_l2_subject_match": null,
+      "source_to_native_scope": "Only the named producer/carrier/consumer use and its retained guards. Not a declaration that every scientific target mechanism is present or that all native acceptance boundaries are complete.",
+      "action": "DOCUMENTARY_INCORPORATION_AND_INDEPENDENT_CHALLENGE; no product patch established by this attribution receiving lane.",
+      "residual": [
+        "Actual training, integration, maintenance, receiving and recovery costs remain task-specific. Documentation genealogy is distinct from current functional comparison.",
+        "Real comparative costs, selection/assignment effects, uncertainty, affected-person coverage and causal identification remain task-specific."
+      ],
+      "reopen_triggers": [
+        "A method is imposed by badge/count alone, a needed consumer loses an operative input, or an unsupported net-benefit claim removes a credible simpler route.",
+        "A consequential benefit/adequacy claim uses local success, agreement, deployment or phase count while omitting a relevant adverse consequence or unmatched baseline."
+      ],
+      "next_lawful_action": "Carry the exact scoped judgment into synthesis; obtain fresh independent adversarial receiving of any consequential adequate or NO_CHANGE claim before the separately owned acceptance act. If the stated trigger occurs, inspect the actual receiving operation and revise only the implicated owner.",
+      "horizon": "Current documentary incorporation and exact-subject independent challenge; event-triggered operational follow-up, with no promised implementation date."
+    },
+    {
+      "endpoint": "EAOSE:EAOSE-C122",
+      "native_name": "Documented continuity rather than rebranding",
+      "source_endpoint_pointer": "/endpoint_decisions/197",
+      "exact_source_native_locator": {
+        "path": "cohort_b_work/research/AMA-L3/r1/packet/selected/PROPERTY_LEDGER.json",
+        "bytes": 11620182,
+        "sha256": "44a92b022f65fcd2905679a4d41adc7067f258bf304818cb8897620d0db02343",
+        "json_pointer": "/properties/121"
+      },
+      "exact_qualification_locator": {
+        "path": "cohort_b_work/research/AMA-L3/r1/packet/PROPERTY_ADJUDICATIONS.json",
+        "bytes": 264962,
+        "sha256": "16ac6321e732b5e445b33499c34c423a52f85a11c381f75984da829951887b08",
+        "json_pointer": "/properties/121"
+      },
+      "inspected_source_fields": {
+        "criterion": "Historical relations are no stronger than the cited evidence permits.",
+        "mechanism": "Classify modern uses of agent concepts by documented inheritance, explicit import, convergence or analogy rather than treating all branding as historical continuity.",
+        "trigger": "A new framework or hybrid is described as AOSE's descendant or replacement.",
+        "non_trigger_or_cheap_path": "Describe mechanisms directly when no ancestry claim is needed."
+      },
+      "native_profiles": [
+        "AT-N08",
+        "AT-N07"
+      ],
+      "native_judgment": "Retain r14's actual same-task mechanism comparison: the same observed effect can come from different selector boundaries, and a composite query changes the entity. Documentary genealogy remains unestablished; the independent reverse N198 stays bounded.",
+      "native_dispositions": [
+        "SUPPORTED_GOVERNING_METHOD_SELECTION_NOT_EMPIRICAL_SUPERIORITY",
+        "SUPPORTED_REVIEW_BOUNDARIES_WITH_TASK_SPECIFIC_PROOF_REQUIRED"
+      ],
+      "prior_own_l2_subject_match": null,
+      "source_to_native_scope": "Only the named producer/carrier/consumer use and its retained guards. Not a declaration that every scientific target mechanism is present or that all native acceptance boundaries are complete.",
+      "action": "DOCUMENTARY_INCORPORATION_AND_INDEPENDENT_CHALLENGE; no product patch established by this attribution receiving lane.",
+      "residual": [
+        "Actual training, integration, maintenance, receiving and recovery costs remain task-specific. Documentation genealogy is distinct from current functional comparison.",
+        "Actual operational correspondence and stakeholder validation require their own observers, oracles, permissions and scope."
+      ],
+      "reopen_triggers": [
+        "A method is imposed by badge/count alone, a needed consumer loses an operative input, or an unsupported net-benefit claim removes a credible simpler route.",
+        "A consequential assertion jumps from model, source test, code generation, deployment or agreement to a broader behavioral or benefit claim."
+      ],
+      "next_lawful_action": "Carry the exact scoped judgment into synthesis; obtain fresh independent adversarial receiving of any consequential adequate or NO_CHANGE claim before the separately owned acceptance act. If the stated trigger occurs, inspect the actual receiving operation and revise only the implicated owner.",
+      "horizon": "Current documentary incorporation and exact-subject independent challenge; event-triggered operational follow-up, with no promised implementation date."
+    },
+    {
+      "endpoint": "EAOSE:EAOSE-C123",
+      "native_name": "LLM role prompts are not role-contract enforcement",
+      "source_endpoint_pointer": "/endpoint_decisions/198",
+      "exact_source_native_locator": {
+        "path": "cohort_b_work/research/AMA-L3/r1/packet/selected/PROPERTY_LEDGER.json",
+        "bytes": 11620182,
+        "sha256": "44a92b022f65fcd2905679a4d41adc7067f258bf304818cb8897620d0db02343",
+        "json_pointer": "/properties/122"
+      },
+      "exact_qualification_locator": {
+        "path": "cohort_b_work/research/AMA-L3/r1/packet/PROPERTY_ADJUDICATIONS.json",
+        "bytes": 264962,
+        "sha256": "16ac6321e732b5e445b33499c34c423a52f85a11c381f75984da829951887b08",
+        "json_pointer": "/properties/122"
+      },
+      "inspected_source_fields": {
+        "criterion": "Role constraints are tested at the relevant action/protocol boundary or explicitly labelled unenforced.",
+        "mechanism": "Require any claimed runtime role obligation to have an operational realisation beyond a natural-language role prompt.",
+        "trigger": "LLM participants are assigned roles with permissions, responsibilities or acceptance duties.",
+        "non_trigger_or_cheap_path": "Use a prompt as a soft behavioural hint when no enforceable obligation is being claimed."
+      },
+      "native_profiles": [
+        "AT-N13",
+        "AT-N02"
+      ],
+      "native_judgment": "A role prompt can suggest behavior without enforcing a role contract, permission or public commitment. Current child/non-authority boundaries support the corrected mapping; an actual privileged consumer must enforce its constraints.",
+      "native_dispositions": [
+        "SUPPORTED_PROCEDURAL_BOUNDARY_GENERAL_CONTAINMENT_UNPROVED",
+        "GUARDED_OWNER_CONTRACT_WITH_EXPLICIT_HOST_BOUNDARY"
+      ],
+      "prior_own_l2_subject_match": null,
+      "source_to_native_scope": "Only the named producer/carrier/consumer use and its retained guards. Not a declaration that every scientific target mechanism is present or that all native acceptance boundaries are complete.",
+      "action": "DOCUMENTARY_INCORPORATION_AND_INDEPENDENT_CHALLENGE; no product patch established by this attribution receiving lane.",
+      "residual": [
+        "Real host interlocks, allowed external effects, dependency trust and any credentials/secret handling require their separately authorized exact-subject evidence.",
+        "Native host activation/capacity discovery, effect-state reconciliation and actual intervention success require separate exact-subject evidence."
+      ],
+      "reopen_triggers": [
+        "A concrete current privileged consumer treats untrusted source text or generated intention as authority, or a broad containment claim is made without actual enforcement evidence.",
+        "A real authorized workflow relies on the declared portable contract to execute or stop an external effect, or treats computing participants as the final assignment actor."
+      ],
+      "next_lawful_action": "Carry the exact scoped judgment into synthesis; obtain fresh independent adversarial receiving of any consequential adequate or NO_CHANGE claim before the separately owned acceptance act. If the stated trigger occurs, inspect the actual receiving operation and revise only the implicated owner.",
+      "horizon": "Current documentary incorporation and exact-subject independent challenge; event-triggered operational follow-up, with no promised implementation date."
+    },
+    {
+      "endpoint": "EAOSE:EAOSE-C124",
+      "native_name": "Stochastic and version-sensitive regression evaluation",
+      "source_endpoint_pointer": "/endpoint_decisions/199",
+      "exact_source_native_locator": {
+        "path": "cohort_b_work/research/AMA-L3/r1/packet/selected/PROPERTY_LEDGER.json",
+        "bytes": 11620182,
+        "sha256": "44a92b022f65fcd2905679a4d41adc7067f258bf304818cb8897620d0db02343",
+        "json_pointer": "/properties/123"
+      },
+      "exact_qualification_locator": {
+        "path": "cohort_b_work/research/AMA-L3/r1/packet/PROPERTY_ADJUDICATIONS.json",
+        "bytes": 264962,
+        "sha256": "16ac6321e732b5e445b33499c34c423a52f85a11c381f75984da829951887b08",
+        "json_pointer": "/properties/123"
+      },
+      "inspected_source_fields": {
+        "criterion": "Results state repetitions, variance/uncertainty and version scope rather than a single successful demonstration.",
+        "mechanism": "Evaluate repeated runs and regressions under identified model, prompt, tool, policy and environment versions, retaining variance and failures.",
+        "trigger": "Learned/stochastic behaviour or remote updates affect outcomes.",
+        "non_trigger_or_cheap_path": "Deterministic checks suffice for deterministic components; local sampling should match the claim and risk."
+      },
+      "native_profiles": [
+        "AT-N15",
+        "AT-N10"
+      ],
+      "native_judgment": "Stochastic/version-sensitive regression needs the actual task/population/version comparison. Current selective evidence rules preserve that requirement; this lane ran no new LLM trials or generalization study.",
+      "native_dispositions": [
+        "SUPPORTED_EVIDENCE_DISTINCTIONS_NO_BENEFIT_UPGRADE",
+        "SUPPORTED_CURRENT_INPUT_AND_REMINDER_GUARDS"
+      ],
+      "prior_own_l2_subject_match": null,
+      "source_to_native_scope": "Only the named producer/carrier/consumer use and its retained guards. Not a declaration that every scientific target mechanism is present or that all native acceptance boundaries are complete.",
+      "action": "DOCUMENTARY_INCORPORATION_AND_INDEPENDENT_CHALLENGE; no product patch established by this attribution receiving lane.",
+      "residual": [
+        "Real comparative costs, selection/assignment effects, uncertainty, affected-person coverage and causal identification remain task-specific.",
+        "A later mutation, unsupported host primitive or unobserved effect still needs current reconciliation and native authority."
+      ],
+      "reopen_triggers": [
+        "A consequential benefit/adequacy claim uses local success, agreement, deployment or phase count while omitting a relevant adverse consequence or unmatched baseline.",
+        "A real consumer accepts a stale result or a changed task is suppressed by an unchanged-reminder rule; broad rerun is not warranted without a concrete affected boundary."
+      ],
+      "next_lawful_action": "Carry the exact scoped judgment into synthesis; obtain fresh independent adversarial receiving of any consequential adequate or NO_CHANGE claim before the separately owned acceptance act. If the stated trigger occurs, inspect the actual receiving operation and revise only the implicated owner.",
+      "horizon": "Current documentary incorporation and exact-subject independent challenge; event-triggered operational follow-up, with no promised implementation date."
+    },
+    {
+      "endpoint": "EAOSE:EAOSE-C125",
+      "native_name": "Tool-use authority separated from generated intention",
+      "source_endpoint_pointer": "/endpoint_decisions/200",
+      "exact_source_native_locator": {
+        "path": "cohort_b_work/research/AMA-L3/r1/packet/selected/PROPERTY_LEDGER.json",
+        "bytes": 11620182,
+        "sha256": "44a92b022f65fcd2905679a4d41adc7067f258bf304818cb8897620d0db02343",
+        "json_pointer": "/properties/124"
+      },
+      "exact_qualification_locator": {
+        "path": "cohort_b_work/research/AMA-L3/r1/packet/PROPERTY_ADJUDICATIONS.json",
+        "bytes": 264962,
+        "sha256": "16ac6321e732b5e445b33499c34c423a52f85a11c381f75984da829951887b08",
+        "json_pointer": "/properties/124"
+      },
+      "inspected_source_fields": {
+        "criterion": "Untrusted or out-of-scope generated intent cannot silently become an authorised action.",
+        "mechanism": "Treat generated plans/tool calls as proposals checked against external permissions, schemas and consequential-action constraints.",
+        "trigger": "A learned agent can select or construct an effectful operation.",
+        "non_trigger_or_cheap_path": "An ordinary validated API call behind access control is sufficient; no special agent governor is assumed."
+      },
+      "native_profiles": [
+        "AT-N13",
+        "AT-N02"
+      ],
+      "native_judgment": "Generated intention or tool syntax cannot supply permission. Current governor/scoped result boundaries preserve authority separation; a real tool path requires its own authorized enforcement evidence.",
+      "native_dispositions": [
+        "SUPPORTED_PROCEDURAL_BOUNDARY_GENERAL_CONTAINMENT_UNPROVED",
+        "GUARDED_OWNER_CONTRACT_WITH_EXPLICIT_HOST_BOUNDARY"
+      ],
+      "prior_own_l2_subject_match": null,
+      "source_to_native_scope": "Only the named producer/carrier/consumer use and its retained guards. Not a declaration that every scientific target mechanism is present or that all native acceptance boundaries are complete.",
+      "action": "DOCUMENTARY_INCORPORATION_AND_INDEPENDENT_CHALLENGE; no product patch established by this attribution receiving lane.",
+      "residual": [
+        "Real host interlocks, allowed external effects, dependency trust and any credentials/secret handling require their separately authorized exact-subject evidence.",
+        "Native host activation/capacity discovery, effect-state reconciliation and actual intervention success require separate exact-subject evidence."
+      ],
+      "reopen_triggers": [
+        "A concrete current privileged consumer treats untrusted source text or generated intention as authority, or a broad containment claim is made without actual enforcement evidence.",
+        "A real authorized workflow relies on the declared portable contract to execute or stop an external effect, or treats computing participants as the final assignment actor."
+      ],
+      "next_lawful_action": "Carry the exact scoped judgment into synthesis; obtain fresh independent adversarial receiving of any consequential adequate or NO_CHANGE claim before the separately owned acceptance act. If the stated trigger occurs, inspect the actual receiving operation and revise only the implicated owner.",
+      "horizon": "Current documentary incorporation and exact-subject independent challenge; event-triggered operational follow-up, with no promised implementation date."
+    },
+    {
+      "endpoint": "EAOSE:EAOSE-C126",
+      "native_name": "Untrusted-input and prompt-injection containment",
+      "source_endpoint_pointer": "/endpoint_decisions/201",
+      "exact_source_native_locator": {
+        "path": "cohort_b_work/research/AMA-L3/r1/packet/selected/PROPERTY_LEDGER.json",
+        "bytes": 11620182,
+        "sha256": "44a92b022f65fcd2905679a4d41adc7067f258bf304818cb8897620d0db02343",
+        "json_pointer": "/properties/125"
+      },
+      "exact_qualification_locator": {
+        "path": "cohort_b_work/research/AMA-L3/r1/packet/PROPERTY_ADJUDICATIONS.json",
+        "bytes": 264962,
+        "sha256": "16ac6321e732b5e445b33499c34c423a52f85a11c381f75984da829951887b08",
+        "json_pointer": "/properties/125"
+      },
+      "inspected_source_fields": {
+        "criterion": "Adversarial content does not obtain unauthorised disclosure/action in the tested scope, with residual cases retained.",
+        "mechanism": "Keep untrusted retrieved/messages/tool content from silently becoming instructions or authority; test realistic prompt-injection paths and permitted disclosures/actions.",
+        "trigger": "LLM agents consume attacker-influenced content while possessing tools or private data.",
+        "non_trigger_or_cheap_path": "No injection-specific machinery is needed for a non-generative parser with a validated narrow grammar and no instruction-following exposure."
+      },
+      "native_profiles": [
+        "AT-N13",
+        "AT-N07"
+      ],
+      "native_judgment": "The received prompt-injection case is a specified hard-gate function, not empirical LLM containment. Current source-as-data instructions support handling; general host containment remains an explicit unsupported proof boundary.",
+      "native_dispositions": [
+        "SUPPORTED_PROCEDURAL_BOUNDARY_GENERAL_CONTAINMENT_UNPROVED",
+        "SUPPORTED_REVIEW_BOUNDARIES_WITH_TASK_SPECIFIC_PROOF_REQUIRED"
+      ],
+      "prior_own_l2_subject_match": null,
+      "source_to_native_scope": "Only the named producer/carrier/consumer use and its retained guards. Not a declaration that every scientific target mechanism is present or that all native acceptance boundaries are complete.",
+      "action": "DOCUMENTARY_INCORPORATION_AND_INDEPENDENT_CHALLENGE; no product patch established by this attribution receiving lane.",
+      "residual": [
+        "Real host interlocks, allowed external effects, dependency trust and any credentials/secret handling require their separately authorized exact-subject evidence.",
+        "Actual operational correspondence and stakeholder validation require their own observers, oracles, permissions and scope."
+      ],
+      "reopen_triggers": [
+        "A concrete current privileged consumer treats untrusted source text or generated intention as authority, or a broad containment claim is made without actual enforcement evidence.",
+        "A consequential assertion jumps from model, source test, code generation, deployment or agreement to a broader behavioral or benefit claim."
+      ],
+      "next_lawful_action": "Carry the exact scoped judgment into synthesis; obtain fresh independent adversarial receiving of any consequential adequate or NO_CHANGE claim before the separately owned acceptance act. If the stated trigger occurs, inspect the actual receiving operation and revise only the implicated owner.",
+      "horizon": "Current documentary incorporation and exact-subject independent challenge; event-triggered operational follow-up, with no promised implementation date."
+    },
+    {
+      "endpoint": "EAOSE:EAOSE-C127",
+      "native_name": "Memory provenance and update semantics",
+      "source_endpoint_pointer": "/endpoint_decisions/202",
+      "exact_source_native_locator": {
+        "path": "cohort_b_work/research/AMA-L3/r1/packet/selected/PROPERTY_LEDGER.json",
+        "bytes": 11620182,
+        "sha256": "44a92b022f65fcd2905679a4d41adc7067f258bf304818cb8897620d0db02343",
+        "json_pointer": "/properties/126"
+      },
+      "exact_qualification_locator": {
+        "path": "cohort_b_work/research/AMA-L3/r1/packet/PROPERTY_ADJUDICATIONS.json",
+        "bytes": 264962,
+        "sha256": "16ac6321e732b5e445b33499c34c423a52f85a11c381f75984da829951887b08",
+        "json_pointer": "/properties/126"
+      },
+      "inspected_source_fields": {
+        "criterion": "A consequential remembered claim can be traced to evidence or labelled uncertain; stale/conflicting entries have a response.",
+        "mechanism": "Make memory entries, retrieval, update, forgetting and provenance meaningful for the selected agent architecture; distinguish stored narrative from verified fact.",
+        "trigger": "Persistent or shared learned-agent memory influences future decisions.",
+        "non_trigger_or_cheap_path": "Short-lived explicit state may suffice when long-term retrieval adds no value."
+      },
+      "native_profiles": [
+        "AT-N06",
+        "AT-N10"
+      ],
+      "native_judgment": "Attribution concerns the actual memory formation/retrieval/update source and episode; retrieval is not a fresh independent human report. Preserve that partial relation while the separate memory lane owns full memory-frontier meanings.",
+      "native_dispositions": [
+        "SUPPORTED_DECLARED_DEPENDENCE_CHECKS_WITH_TRUTH_LIMIT",
+        "SUPPORTED_CURRENT_INPUT_AND_REMINDER_GUARDS"
+      ],
+      "prior_own_l2_subject_match": null,
+      "source_to_native_scope": "Only the named producer/carrier/consumer use and its retained guards. Not a declaration that every scientific target mechanism is present or that all native acceptance boundaries are complete.",
+      "action": "DOCUMENTARY_INCORPORATION_AND_INDEPENDENT_CHALLENGE; no product patch established by this attribution receiving lane.",
+      "residual": [
+        "Undeclared lineage, selection effects, source truth and independent judgment remain outside supplied-value validation.",
+        "A later mutation, unsupported host primitive or unobserved effect still needs current reconciliation and native authority."
+      ],
+      "reopen_triggers": [
+        "An independence, factual-truth or replication claim depends on role count, agreement, a hash or mutually dependent support.",
+        "A real consumer accepts a stale result or a changed task is suppressed by an unchanged-reminder rule; broad rerun is not warranted without a concrete affected boundary."
+      ],
+      "next_lawful_action": "Carry the exact scoped judgment into synthesis; obtain fresh independent adversarial receiving of any consequential adequate or NO_CHANGE claim before the separately owned acceptance act. If the stated trigger occurs, inspect the actual receiving operation and revise only the implicated owner.",
+      "horizon": "Current documentary incorporation and exact-subject independent challenge; event-triggered operational follow-up, with no promised implementation date."
+    },
+    {
+      "endpoint": "EAOSE:EAOSE-C128",
+      "native_name": "Bounded symbolic–learned hybrid design",
+      "source_endpoint_pointer": "/endpoint_decisions/203",
+      "exact_source_native_locator": {
+        "path": "cohort_b_work/research/AMA-L3/r1/packet/selected/PROPERTY_LEDGER.json",
+        "bytes": 11620182,
+        "sha256": "44a92b022f65fcd2905679a4d41adc7067f258bf304818cb8897620d0db02343",
+        "json_pointer": "/properties/127"
+      },
+      "exact_qualification_locator": {
+        "path": "cohort_b_work/research/AMA-L3/r1/packet/PROPERTY_ADJUDICATIONS.json",
+        "bytes": 264962,
+        "sha256": "16ac6321e732b5e445b33499c34c423a52f85a11c381f75984da829951887b08",
+        "json_pointer": "/properties/127"
+      },
+      "inspected_source_fields": {
+        "criterion": "Learned outputs remain bounded inputs to accountable execution and assurance.",
+        "mechanism": "Use learned components within explicitly specified symbolic/programmatic interfaces, with constraints, evidence and fallback matched to their stochastic behaviour.",
+        "trigger": "Language understanding, proposal generation or adaptation helps a system whose obligations cannot be left wholly implicit.",
+        "non_trigger_or_cheap_path": "A deterministic or purely symbolic component is preferable when it satisfies the task adequately."
+      },
+      "native_profiles": [
+        "AT-N11",
+        "AT-N13"
+      ],
+      "native_judgment": "A symbolic-learned hybrid must fit its actual input/constraint boundary. Current plan/admission owner can require the relevant guard without claiming a new hybrid runtime or deriving authority from model output.",
+      "native_dispositions": [
+        "DOMAIN_NONTRIGGER_WITH_OPERATIVE_CORRECTIONS_RETAINED",
+        "SUPPORTED_PROCEDURAL_BOUNDARY_GENERAL_CONTAINMENT_UNPROVED"
+      ],
+      "prior_own_l2_subject_match": null,
+      "source_to_native_scope": "Only the named producer/carrier/consumer use and its retained guards. Not a declaration that every scientific target mechanism is present or that all native acceptance boundaries are complete.",
+      "action": "DOCUMENTARY_INCORPORATION_AND_INDEPENDENT_CHALLENGE; no product patch established by this attribution receiving lane.",
+      "residual": [
+        "The relevant domain assumptions, actual information at execution, capacity, authority and comparative benefit remain to be established if the mechanism is later adopted.",
+        "Real host interlocks, allowed external effects, dependency trust and any credentials/secret handling require their separately authorized exact-subject evidence."
+      ],
+      "reopen_triggers": [
+        "A real current algorithm consumes these inputs, or a claim of domain guarantee/benefit is made without its exact restricting premise and actual final consumer.",
+        "A concrete current privileged consumer treats untrusted source text or generated intention as authority, or a broad containment claim is made without actual enforcement evidence."
+      ],
+      "next_lawful_action": "Carry the exact scoped judgment into synthesis; obtain fresh independent adversarial receiving of any consequential adequate or NO_CHANGE claim before the separately owned acceptance act. If the stated trigger occurs, inspect the actual receiving operation and revise only the implicated owner.",
+      "horizon": "Current documentary incorporation and exact-subject independent challenge; event-triggered operational follow-up, with no promised implementation date."
+    },
+    {
+      "endpoint": "EAOSE:EAOSE-C129",
+      "native_name": "Generated plans remain subject to executable constraints",
+      "source_endpoint_pointer": "/endpoint_decisions/204",
+      "exact_source_native_locator": {
+        "path": "cohort_b_work/research/AMA-L3/r1/packet/selected/PROPERTY_LEDGER.json",
+        "bytes": 11620182,
+        "sha256": "44a92b022f65fcd2905679a4d41adc7067f258bf304818cb8897620d0db02343",
+        "json_pointer": "/properties/128"
+      },
+      "exact_qualification_locator": {
+        "path": "cohort_b_work/research/AMA-L3/r1/packet/PROPERTY_ADJUDICATIONS.json",
+        "bytes": 264962,
+        "sha256": "16ac6321e732b5e445b33499c34c423a52f85a11c381f75984da829951887b08",
+        "json_pointer": "/properties/128"
+      },
+      "inspected_source_fields": {
+        "criterion": "Plausible natural-language plans are not treated as executable specifications or accepted proofs.",
+        "mechanism": "Require generated candidate plans to meet the selected language semantics, applicability and authority constraints before execution; distinguish formal strategy synthesis from language-model suggestion.",
+        "trigger": "A planner or learned model generates or revises executable behaviour.",
+        "non_trigger_or_cheap_path": "Keep a verified finite plan library or require manual selection when generation offers no justified benefit."
+      },
+      "native_profiles": [
+        "AT-N13",
+        "AT-N05"
+      ],
+      "native_judgment": "A generated plan remains a proposal until executable constraints and current permissions permit its actual effects. Current portable JOIN cannot grant that permission; a concrete enforcing consumer is needed for a runtime claim.",
+      "native_dispositions": [
+        "SUPPORTED_PROCEDURAL_BOUNDARY_GENERAL_CONTAINMENT_UNPROVED",
+        "SUPPORTED_DEPENDENCY_GUARDS_NOT_LIVENESS_CERTIFICATE"
+      ],
+      "prior_own_l2_subject_match": null,
+      "source_to_native_scope": "Only the named producer/carrier/consumer use and its retained guards. Not a declaration that every scientific target mechanism is present or that all native acceptance boundaries are complete.",
+      "action": "DOCUMENTARY_INCORPORATION_AND_INDEPENDENT_CHALLENGE; no product patch established by this attribution receiving lane.",
+      "residual": [
+        "Real host interlocks, allowed external effects, dependency trust and any credentials/secret handling require their separately authorized exact-subject evidence.",
+        "A live workflow still must establish capacity, scheduling assumptions, allowed recovery and any real deadline at its actual environment boundary."
+      ],
+      "reopen_triggers": [
+        "A concrete current privileged consumer treats untrusted source text or generated intention as authority, or a broad containment claim is made without actual enforcement evidence.",
+        "A consequential claim of collective progress rests only on local/pairwise greens, identified premises, an available path, or host slot count."
+      ],
+      "next_lawful_action": "Carry the exact scoped judgment into synthesis; obtain fresh independent adversarial receiving of any consequential adequate or NO_CHANGE claim before the separately owned acceptance act. If the stated trigger occurs, inspect the actual receiving operation and revise only the implicated owner.",
+      "horizon": "Current documentary incorporation and exact-subject independent challenge; event-triggered operational follow-up, with no promised implementation date."
+    },
+    {
+      "endpoint": "EAOSE:EAOSE-C130",
+      "native_name": "Preserve responsiveness during long-running plan generation",
+      "source_endpoint_pointer": "/endpoint_decisions/205",
+      "exact_source_native_locator": {
+        "path": "cohort_b_work/research/AMA-L3/r1/packet/selected/PROPERTY_LEDGER.json",
+        "bytes": 11620182,
+        "sha256": "44a92b022f65fcd2905679a4d41adc7067f258bf304818cb8897620d0db02343",
+        "json_pointer": "/properties/129"
+      },
+      "exact_qualification_locator": {
+        "path": "cohort_b_work/research/AMA-L3/r1/packet/PROPERTY_ADJUDICATIONS.json",
+        "bytes": 264962,
+        "sha256": "16ac6321e732b5e445b33499c34c423a52f85a11c381f75984da829951887b08",
+        "json_pointer": "/properties/129"
+      },
+      "inspected_source_fields": {
+        "criterion": "Waiting for a plan does not by itself disable every unrelated reactive obligation; the wait has an explicit failure or resumption path.",
+        "mechanism": "Suspend the intention waiting for generated plans rather than the whole agent reasoning loop, where the runtime supports this; preserve the ability to handle unrelated events while a slow or failed generation call is outstanding.",
+        "trigger": "Remote or computationally slow plan generation threatens the response time of other responsibilities assigned to the same agent.",
+        "non_trigger_or_cheap_path": "Use a prewritten plan or synchronous execution when no concurrent response obligation exists and the delay is acceptable."
+      },
+      "native_profiles": [
+        "AT-N05",
+        "AT-N11"
+      ],
+      "native_judgment": "Responsiveness during long-running generation is a task-specific architectural/timing question. Source selective/delayed-input controls matter, but they do not mandate a hard deadline or prove an actual native scheduler here.",
+      "native_dispositions": [
+        "SUPPORTED_DEPENDENCY_GUARDS_NOT_LIVENESS_CERTIFICATE",
+        "DOMAIN_NONTRIGGER_WITH_OPERATIVE_CORRECTIONS_RETAINED"
+      ],
+      "prior_own_l2_subject_match": null,
+      "source_to_native_scope": "Only the named producer/carrier/consumer use and its retained guards. Not a declaration that every scientific target mechanism is present or that all native acceptance boundaries are complete.",
+      "action": "DOCUMENTARY_INCORPORATION_AND_INDEPENDENT_CHALLENGE; no product patch established by this attribution receiving lane.",
+      "residual": [
+        "A live workflow still must establish capacity, scheduling assumptions, allowed recovery and any real deadline at its actual environment boundary.",
+        "The relevant domain assumptions, actual information at execution, capacity, authority and comparative benefit remain to be established if the mechanism is later adopted."
+      ],
+      "reopen_triggers": [
+        "A consequential claim of collective progress rests only on local/pairwise greens, identified premises, an available path, or host slot count.",
+        "A real current algorithm consumes these inputs, or a claim of domain guarantee/benefit is made without its exact restricting premise and actual final consumer."
+      ],
+      "next_lawful_action": "Carry the exact scoped judgment into synthesis; obtain fresh independent adversarial receiving of any consequential adequate or NO_CHANGE claim before the separately owned acceptance act. If the stated trigger occurs, inspect the actual receiving operation and revise only the implicated owner.",
+      "horizon": "Current documentary incorporation and exact-subject independent challenge; event-triggered operational follow-up, with no promised implementation date."
+    },
+    {
+      "endpoint": "EAOSE:EAOSE-C131",
+      "native_name": "A role prompt is a formal role contract",
+      "source_endpoint_pointer": "/endpoint_decisions/206",
+      "exact_source_native_locator": {
+        "path": "cohort_b_work/research/AMA-L3/r1/packet/selected/PROPERTY_LEDGER.json",
+        "bytes": 11620182,
+        "sha256": "44a92b022f65fcd2905679a4d41adc7067f258bf304818cb8897620d0db02343",
+        "json_pointer": "/properties/130"
+      },
+      "exact_qualification_locator": {
+        "path": "cohort_b_work/research/AMA-L3/r1/packet/PROPERTY_ADJUDICATIONS.json",
+        "bytes": 264962,
+        "sha256": "16ac6321e732b5e445b33499c34c423a52f85a11c381f75984da829951887b08",
+        "json_pointer": "/properties/130"
+      },
+      "inspected_source_fields": {
+        "criterion": "Candidate proposition under examination (not endorsed): A role prompt is a formal role contract.",
+        "mechanism": "Reject identifying a natural-language role instruction with an enforced role model, authority boundary or verified interaction specification.",
+        "trigger": "Prompt text is offered as sufficient organisational or safety assurance.",
+        "non_trigger_or_cheap_path": "Use a small explicit contract and independent permission/test boundary when consequences warrant it."
+      },
+      "native_profiles": [
+        "AT-N13",
+        "AT-N02"
+      ],
+      "native_judgment": "Reject a role prompt as a formal contract while retaining any real actor/permission/protocol evidence independently supplied. Current governance must not infer obligation or authority from the prompt alone.",
+      "native_dispositions": [
+        "SUPPORTED_PROCEDURAL_BOUNDARY_GENERAL_CONTAINMENT_UNPROVED",
+        "GUARDED_OWNER_CONTRACT_WITH_EXPLICIT_HOST_BOUNDARY"
+      ],
+      "prior_own_l2_subject_match": null,
+      "source_to_native_scope": "Only the named producer/carrier/consumer use and its retained guards. Not a declaration that every scientific target mechanism is present or that all native acceptance boundaries are complete.",
+      "action": "DOCUMENTARY_INCORPORATION_AND_INDEPENDENT_CHALLENGE; no product patch established by this attribution receiving lane.",
+      "residual": [
+        "Real host interlocks, allowed external effects, dependency trust and any credentials/secret handling require their separately authorized exact-subject evidence.",
+        "Native host activation/capacity discovery, effect-state reconciliation and actual intervention success require separate exact-subject evidence."
+      ],
+      "reopen_triggers": [
+        "A concrete current privileged consumer treats untrusted source text or generated intention as authority, or a broad containment claim is made without actual enforcement evidence.",
+        "A real authorized workflow relies on the declared portable contract to execute or stop an external effect, or treats computing participants as the final assignment actor."
+      ],
+      "next_lawful_action": "Carry the exact scoped judgment into synthesis; obtain fresh independent adversarial receiving of any consequential adequate or NO_CHANGE claim before the separately owned acceptance act. If the stated trigger occurs, inspect the actual receiving operation and revise only the implicated owner.",
+      "horizon": "Current documentary incorporation and exact-subject independent challenge; event-triggered operational follow-up, with no promised implementation date."
+    },
+    {
+      "endpoint": "EAOSE:EAOSE-C132",
+      "native_name": "Role prompts alone constitute AOSE",
+      "source_endpoint_pointer": "/endpoint_decisions/207",
+      "exact_source_native_locator": {
+        "path": "cohort_b_work/research/AMA-L3/r1/packet/selected/PROPERTY_LEDGER.json",
+        "bytes": 11620182,
+        "sha256": "44a92b022f65fcd2905679a4d41adc7067f258bf304818cb8897620d0db02343",
+        "json_pointer": "/properties/131"
+      },
+      "exact_qualification_locator": {
+        "path": "cohort_b_work/research/AMA-L3/r1/packet/PROPERTY_ADJUDICATIONS.json",
+        "bytes": 264962,
+        "sha256": "16ac6321e732b5e445b33499c34c423a52f85a11c381f75984da829951887b08",
+        "json_pointer": "/properties/131"
+      },
+      "inspected_source_fields": {
+        "criterion": "Candidate proposition under examination (not endorsed): Role prompts alone constitute AOSE.",
+        "mechanism": "Reject treating a role prompt or role-labelled chat alone as an AOSE methodology: examine responsibilities, interfaces, authority, lifecycle and evidence independently.",
+        "trigger": "Modern role-based systems are presented as complete engineering methods solely because their prompts name roles.",
+        "non_trigger_or_cheap_path": "A useful role prompt may be an adequate local implementation aid without a full methodology claim."
+      },
+      "native_profiles": [
+        "AT-N13",
+        "AT-N08"
+      ],
+      "native_judgment": "Reject role prompts alone as AOSE. The current method owner still admits useful bounded actual interfaces and direct alternatives; no extra ceremony or comprehensive AOSE runtime follows from the negative headline.",
+      "native_dispositions": [
+        "SUPPORTED_PROCEDURAL_BOUNDARY_GENERAL_CONTAINMENT_UNPROVED",
+        "SUPPORTED_GOVERNING_METHOD_SELECTION_NOT_EMPIRICAL_SUPERIORITY"
+      ],
+      "prior_own_l2_subject_match": null,
+      "source_to_native_scope": "Only the named producer/carrier/consumer use and its retained guards. Not a declaration that every scientific target mechanism is present or that all native acceptance boundaries are complete.",
+      "action": "DOCUMENTARY_INCORPORATION_AND_INDEPENDENT_CHALLENGE; no product patch established by this attribution receiving lane.",
+      "residual": [
+        "Real host interlocks, allowed external effects, dependency trust and any credentials/secret handling require their separately authorized exact-subject evidence.",
+        "Actual training, integration, maintenance, receiving and recovery costs remain task-specific. Documentation genealogy is distinct from current functional comparison."
+      ],
+      "reopen_triggers": [
+        "A concrete current privileged consumer treats untrusted source text or generated intention as authority, or a broad containment claim is made without actual enforcement evidence.",
+        "A method is imposed by badge/count alone, a needed consumer loses an operative input, or an unsupported net-benefit claim removes a credible simpler route."
+      ],
+      "next_lawful_action": "Carry the exact scoped judgment into synthesis; obtain fresh independent adversarial receiving of any consequential adequate or NO_CHANGE claim before the separately owned acceptance act. If the stated trigger occurs, inspect the actual receiving operation and revise only the implicated owner.",
+      "horizon": "Current documentary incorporation and exact-subject independent challenge; event-triggered operational follow-up, with no promised implementation date."
+    }
+  ]
+}

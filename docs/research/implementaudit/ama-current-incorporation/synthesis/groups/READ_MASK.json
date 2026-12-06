@@ -1,0 +1,304 @@
+{
+  "_documentary_projection": {"kind": "DOCUMENTARY_NAMESPACE_PROJECTION", "original_commit": "e963e58cfd76f5491287541a141a4e3876655b92", "original_path": "docs/research/implementaudit/ama-current-incorporation/synthesis/groups/READ_MASK.json", "original_bytes": 13547, "original_sha256": "d86fd62458e232d68562ce54843f2fd50bbb27a458960e2499ea81d376a5fcce", "original_git_blob": "0b6d5ada8ae3bd25c64f6a1837f759c7e21c7e0a", "original_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/e963e58cfd76f5491287541a141a4e3876655b92/docs/research/implementaudit/ama-current-incorporation/synthesis/groups/READ_MASK.json", "projection_map": "docs/research/implementaudit/ama-current-incorporation/candidate/DOCUMENTARY-IDENTITY-PROJECTION.json", "scope": "Successor namespace clarification only. Original authored evidence remains at the exact original URL and hash. This projection retains its scientific judgments, identifiers, locators, guards, results and limits; it does not replace the sealed original or create qualification credit."},
+  "status": "COMPLETE_FOR_ASSIGNED_SYNTHESIS_GROUPS_AND_QUESTION_TAIL_SCOPE",
+  "role": "SOURCE_EXPOSED_CONTRIBUTOR_NOT_INDEPENDENT_ACCEPTING_REVIEWER",
+  "time_utc": "2026-12-05T21:38:43.913664+00:00",
+  "source_revision": "AMA-S-r18_a002",
+  "source_files": [
+    {
+      "key": "P",
+      "path": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/current/EVOLVED_AMA_SEMANTIC_PROFILES_AND_RULES.json",
+      "sha256": "0187d5c2f0dfd5b9c7ddc1b328c948a8dc962e7af0b6d55ee477f123673870fe",
+      "bytes": 2166942
+    },
+    {
+      "key": "G",
+      "path": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/current/EVOLVED_AMA_CONVERGENCE_AND_COMPOSITION_CLUSTERS.json",
+      "sha256": "1fc70a7ab9ced980b4ce0becd5c6b23a65954a658c29dc3e13971ef00928befc",
+      "bytes": 1932723
+    },
+    {
+      "key": "C",
+      "path": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/current/EVOLVED_AMA_ALTERNATIVE_CONFIGURATIONS.json",
+      "sha256": "e0081bcd82c6397013e05a94cf34853b9347b5ce6eac8f70698120a60b93141b",
+      "bytes": 323475
+    },
+    {
+      "key": "N",
+      "path": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/current/EVOLVED_AMA_COMPOSITION_INDUCED_PROPERTY_LEDGER.json",
+      "sha256": "3248b6aadd27e4d1de36eb383059f02c150915d2c9a6c58f2282023a05be41ca",
+      "bytes": 776161
+    },
+    {
+      "key": "Q",
+      "path": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/current/EVOLVED_AMA_COMPOSITION_QUESTION_ADJUDICATION.json",
+      "sha256": "d51327f2e497d5c8ab3ebe4c487dcc47fce2f4126894de2c8aded1cbee2e22a1",
+      "bytes": 286257
+    }
+  ],
+  "full_semantic_scope": {
+    "profiles": 54,
+    "clusters": 32,
+    "bundles": 16,
+    "configurations": 15,
+    "novelty_rejections": 21,
+    "question_annotation_tails": 16
+  },
+  "scope_selection": {
+    "P": "Whole carrier except hand_adjudicated_directional_bridges and classification_rules (root owns all105 and7). All54 profile meanings/memberships and all remaining consequential historical/current carrier annotations included.",
+    "G": "Whole convergence/bundle carrier: all32clusters,16bundles and all historical/current annotations.",
+    "C": "Whole alternative-configurations carrier: all15configurations and all annotations.",
+    "N": "Whole novelty ledger: all21rejections including parent sets, subsumers, removals, cheaper alternatives and all annotations.",
+    "Q": "All16question/title fields plus current_*,conditional_*,attribution_index*,member_control*,r9_* through r18_* and top r18_current_scope. Core answers/support/criteria/cheap paths are root-owned, not a fresh full-core receiving claim by this lane."
+  },
+  "exact_factoring_method": "2050 distinct prose values are stored with every exact occurrence pointer. 236 were already fully read in six original profile/carrier views; 1814 remaining distinct values were fully read in29unique views. Four structure views covered memberships, states, chosen alternatives and removals. The140distinct typed field/value pairs were read separately. Exact duplicated prose is factored only with retained context and occurrence mapping, never as a substitute for distinct meaning.",
+  "unique_prose_values": 2050,
+  "previously_received_exact_values": 236,
+  "new_unique_prose_values_read": 1814,
+  "prose_occurrences": 6613,
+  "typed_meaning_rows": 140,
+  "additional_short_meanings": [
+    "memory_to_endpoint",
+    "endpoint_to_attribution",
+    "endpoint_to_memory",
+    "attribution_to_endpoint"
+  ],
+  "read_views": [
+    {
+      "view": "view-001.txt",
+      "sha256": "22cc3e457988faa7ee9a847c19350272bc58f4c55cbb17d1fc8e3849fa91029c",
+      "bytes": 16960
+    },
+    {
+      "view": "view-002.txt",
+      "sha256": "d347eacd4638ca5c47b02209fd5d04a82624099a790e509100975d09e7612b98",
+      "bytes": 17005
+    },
+    {
+      "view": "view-003.txt",
+      "sha256": "af70aa757320eb7a3ada4bb2d32ebb9b29e3a7f2f5079670e308b565b1e569d6",
+      "bytes": 16735
+    },
+    {
+      "view": "view-004.txt",
+      "sha256": "c43ff55f27d91fe6bc6a2274751f7cabb2c5305be7a9d0bcd1e51218361f79f3",
+      "bytes": 16938
+    },
+    {
+      "view": "view-005.txt",
+      "sha256": "74dfacaa43a4c56aa3195d6a639f74151e584088b855c977d2813adc2573d0e2",
+      "bytes": 16963
+    },
+    {
+      "view": "view-006.txt",
+      "sha256": "14f7b52cf8b15e66a909d001502b676abddc01aef74daea3dab7acf2dedbbbbd",
+      "bytes": 16999
+    },
+    {
+      "view": "unique-001.txt",
+      "sha256": "95103cdca4a300fbc858fef2e7293273bab16ff98c08fcff04b777c4cfaa67d2",
+      "bytes": 17358
+    },
+    {
+      "view": "unique-002.txt",
+      "sha256": "3fd52cc3f89310f0e337dd7ab4f30c4ead2e208b908ede45bb3628e24ec97f97",
+      "bytes": 17173
+    },
+    {
+      "view": "unique-003.txt",
+      "sha256": "02f27b182395f4b6bfc2dd2c4ba1ee45f36b9812a0ba46326885a9d470943c9c",
+      "bytes": 17206
+    },
+    {
+      "view": "unique-004.txt",
+      "sha256": "6b41a98edf25879b8b5c5f09833c24c92c2a51c195e86ae6df120e40af9bc241",
+      "bytes": 17378
+    },
+    {
+      "view": "unique-005.txt",
+      "sha256": "a48797fcd99415ca58213dee29755041435392330c4119b236d4bdf162e208de",
+      "bytes": 17383
+    },
+    {
+      "view": "unique-006.txt",
+      "sha256": "4aa9d1f142cd5daebd4d328211a8c3bbcd83b1a0d989aba6b3d6188a9bfbc3cd",
+      "bytes": 17325
+    },
+    {
+      "view": "unique-007.txt",
+      "sha256": "16289df401b66b3e3b3e21df7939dc8a22b77dc59003b1e52133a1914db1ad50",
+      "bytes": 17294
+    },
+    {
+      "view": "unique-008.txt",
+      "sha256": "9169162906cfad46698ae9f997259584db4048a968c862e34621e336abb40fdf",
+      "bytes": 17173
+    },
+    {
+      "view": "unique-009.txt",
+      "sha256": "9f33f4c0c424c54b5ff0cda8c1923d551f77ac4a0ce043ab188b3468dc71a0f6",
+      "bytes": 17395
+    },
+    {
+      "view": "unique-010.txt",
+      "sha256": "2e8c92cbfdbbd3c170ad82e6c7e4cd369f63e2d620019cd03809ac3782438a7a",
+      "bytes": 17397
+    },
+    {
+      "view": "unique-011.txt",
+      "sha256": "8d7b3c97f1da6952bdd9f2e5da61c86a1b33cd7ddf9a28277a4fbc74f401f8b3",
+      "bytes": 17376
+    },
+    {
+      "view": "unique-012.txt",
+      "sha256": "932e9d011d2fdf05d15a21b5d5143b23eba5f6c1ad312bee610b7c320f43bb55",
+      "bytes": 17161
+    },
+    {
+      "view": "unique-013.txt",
+      "sha256": "b2d7f239d62c1d6665c4558b544b88947b6469161524781a1c3fd2bff61cb8e0",
+      "bytes": 17183
+    },
+    {
+      "view": "unique-014.txt",
+      "sha256": "87806860734610ee08e193cb175de355be65461ddd9d9aa94fccf0c4a1255b92",
+      "bytes": 17460
+    },
+    {
+      "view": "unique-015.txt",
+      "sha256": "40f1e4dea30f4e85e282779e94f18035a49fb64b9b85e35bed34b716813be1ff",
+      "bytes": 17482
+    },
+    {
+      "view": "unique-016.txt",
+      "sha256": "785181c183f9373e1c97cd4ef441e3fe8f4d7f0c94dc3546dc72c51087c5f85c",
+      "bytes": 17420
+    },
+    {
+      "view": "unique-017.txt",
+      "sha256": "eec37f367792394f3c813cc4a8069c628e45cf92bedc42f2eed926f8145493b4",
+      "bytes": 17492
+    },
+    {
+      "view": "unique-018.txt",
+      "sha256": "51cfce18a3fc6cfd753944a5ccd749f910370c28cdd13e895fb2e921a1b22ddf",
+      "bytes": 17448
+    },
+    {
+      "view": "unique-019.txt",
+      "sha256": "69078b1451de1c30254e0c3150149f0bd44d1d180bd1a26076e4cbc9a4c559b0",
+      "bytes": 17406
+    },
+    {
+      "view": "unique-020.txt",
+      "sha256": "b8d840e0e9f75c62af21c2f9c44f0a7538346942f0a4151c1a357b0136d4f77d",
+      "bytes": 17309
+    },
+    {
+      "view": "unique-021.txt",
+      "sha256": "11a537ac131f7f62b5f30f154059ddf3fb4f16e55ffc93eb33f494a74a278d61",
+      "bytes": 17290
+    },
+    {
+      "view": "unique-022.txt",
+      "sha256": "6409eeb49dd555a03efca7ee41beb4f8a087fc8bcdaf2f5b95ea3e3c306aeb67",
+      "bytes": 17267
+    },
+    {
+      "view": "unique-023.txt",
+      "sha256": "194486026ebd5a551cd8527c14c9a2f7e8219bf1030e1e08ab8a8af1e6bcc732",
+      "bytes": 17197
+    },
+    {
+      "view": "unique-024.txt",
+      "sha256": "98afea5972b43bc83ff5d9adb24cc294e8e8eba129c0d81d86936edc32dc11f5",
+      "bytes": 17483
+    },
+    {
+      "view": "unique-025.txt",
+      "sha256": "24d165d233a11e3955cada993eac659b5c0067ec96ca9260962c645590f6865c",
+      "bytes": 17269
+    },
+    {
+      "view": "unique-026.txt",
+      "sha256": "a24c103755cea0eb0b7a0d53f8666758708d0c293ef6fb0bb0d2a3857acf7010",
+      "bytes": 17431
+    },
+    {
+      "view": "unique-027.txt",
+      "sha256": "aad2abd5e42a28a0a7df03b75d82b9fd08220a8dbe41f9cc29bfeba22f7c972e",
+      "bytes": 17448
+    },
+    {
+      "view": "unique-028.txt",
+      "sha256": "f914f48cd5ccb122bc45e2377b44c7c64a9f1982fab14d1d6282f241874f1e9a",
+      "bytes": 17458
+    },
+    {
+      "view": "unique-029.txt",
+      "sha256": "9eb91eab542ae1a78f6794ad104b3996c70f12b722902353fd41457a5657f2a3",
+      "bytes": 991
+    },
+    {
+      "view": "structure-001.txt",
+      "sha256": "a1bcd0e3b9be96156d7b8a6cb201a807743c6053d8a28eec0afd25b03caf101f",
+      "bytes": 16963
+    },
+    {
+      "view": "structure-002.txt",
+      "sha256": "fe612a5a482eac990fec23ed3b76b6464e538ba51f735fa6ddf895760499a816",
+      "bytes": 16941
+    },
+    {
+      "view": "structure-003.txt",
+      "sha256": "034383a8390d3f82d115b7ef26de3362062d478c5b28532e67ee99cd19cbbaee",
+      "bytes": 17000
+    },
+    {
+      "view": "structure-004.txt",
+      "sha256": "3acb9987082a05722b9702e109e946e90dcf8773ca405c53e989fac508046be8",
+      "bytes": 15833
+    },
+    {
+      "view": "typed-values.txt",
+      "sha256": "d551dd7cf1539e6f2b665bfb845d7e21d1aecf22227a16bb05e0b4f5604e60b9",
+      "bytes": 16674
+    }
+  ],
+  "structural_receipt": "Exact memberships, source statuses, required/conditional branches, parent/subsumer/removal sets and meaningful booleans/enums were read. Every selected leaf is preserved and mechanically reconciled to source. Short case/relation IDs, source locators, hashes, byte counts and repeated incidence wiring are retained/checked as structure; their enumeration is not a claim to have freshly read every referenced child argument, case or ledger row.",
+  "native_evidence": {
+    "method": "Same contributor’s direct L1 source inspection reused; exact18-file baseline correspondence already recorded and all 19 catalog entries freshly match the same bytes at sealing.",
+    "catalog": "/workspace/scratch/4fdb81a8da46/records/synthesis/groups/NATIVE-OWNER-EVIDENCE.json",
+    "carryforward": "/workspace/scratch/4fdb81a8da46/records/l1/BASELINE-OWNER-CORRESPONDENCE.json"
+  },
+  "mechanical_verification": {
+    "artifact": "/workspace/scratch/4fdb81a8da46/records/synthesis/groups/FINAL-CORRESPONDENCE-VERIFICATION.json",
+    "status": "PASS",
+    "native_field_locators": 18217,
+    "source_map_exact": true,
+    "novelty_parent_removals": 142,
+    "novelty_lineage_removals": 56,
+    "memory_functional_lineage_removals": 5
+  },
+  "retained_dependencies": [
+    "Root receives r18 core, both complete final reports,105manual bridges,7classification rules,40model nodes and nonserial schemas,16question cores and16claims/24tensions/24counterexamples; this lane does not borrow independent accepting credit from that receipt.",
+    "Root owns exact predecessor custody, recovered CP082 memory predecessor, full lineage joins, native identity acceptance and public projection.",
+    "L1 full70 source/target judgments are sealed in records/l1; L2 andL3 constituent scientific receiving remain their separate source-exposed lanes. This groups lane resolves register locators mechanically and does not assert a fresh full278-property reading.",
+    "The separate memory receiving contributor owns the831-argument frontier and detailed historical AMA research revision R13/historical AMA research revision R15/historical AMA research revision R16/current C130 interfaces. This lane received every such meaning actually present in its assigned carriers and did not substitute a general memory summary for those tails.",
+    "The commissioned SSS two package-boundary repairs and235qualified judgments are preserved dependencies. Root owns current SPR qualification/integration; unmerged#340 is excluded."
+  ],
+  "explicit_non_receipt_and_non_execution": [
+    "No inspection of the fresh neutral receiving observation case or output assigned by root.",
+    "No fresh full138MBdirectional ledger receiving or scientific re-adjudication of every cross-lineage pair.",
+    "No rerun of old scientific campaigns, author/reviewer scripts, new empirical trials, source primary-paper replication, expensive CI, install or deployment.",
+    "No source/product/GitHub mutation, new property identity, new group identity, acceptance verdict or final closure.",
+    "No all-field claim about excluded profiles bridges/rules or question cores; all selected leaves are accounted for, and all distinct consequential selected prose was received."
+  ],
+  "remaining_substantive_gap_in_assigned_scope": null,
+  "remaining_limits": "The native-target judgments are provisional written-control assessments. Actual root observations, current external grants, runtime effects, deployment readbacks and independent accepting review remain their own evidence obligations; they are not gaps in this assigned source-receiving scope.",
+  "independent_adversarial_challenge_before_acceptance": {
+    "required": true,
+    "status": "OUTSTANDING_FOR_FRESH_REVIEWER",
+    "scope": "Every consequential adequate-existing or NO_CHANGE disposition. This source-exposed author has not performed its own accepting/adversarial follow-up."
+  }
+}

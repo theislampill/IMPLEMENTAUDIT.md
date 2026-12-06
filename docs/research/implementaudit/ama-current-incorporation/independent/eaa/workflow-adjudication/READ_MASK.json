@@ -1,0 +1,947 @@
+{
+  "schema": "ama-eaa-workflow-read-mask/1",
+  "log": [
+    {
+      "occurrence": 1,
+      "path": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/events.jsonl",
+      "sha256": "d9236dbbb90f19e0cedc3b1a449ab2d7cf0c886bfc2c56161ee4cea0e8b62a94",
+      "bytes": 2968,
+      "at_utc": "2026-12-05T23:38:23.425385+00:00",
+      "read_type": "rendered_to_reviewer",
+      "whole_file": true,
+      "credit": "EXACT_RENDERED_SCOPE",
+      "exclusion_reason": null
+    },
+    {
+      "occurrence": 2,
+      "path": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/HANDOVER-RESULT.md",
+      "sha256": "11bac6bd8ad9959f84e3c5e445c61dd453743be604ab7148e1907fe3ba1983ed",
+      "bytes": 10115,
+      "at_utc": "2026-12-05T23:38:23.426117+00:00",
+      "read_type": "rendered_to_reviewer",
+      "lines": [
+        1,
+        100
+      ],
+      "total_lines": 111,
+      "credit": "EXACT_RENDERED_SCOPE",
+      "exclusion_reason": null
+    },
+    {
+      "occurrence": 3,
+      "path": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/audit_io.py",
+      "sha256": "e5eb03a1394466950cab51580d9e211038007df20e2169bee5dd6b041f8d8171",
+      "bytes": 3677,
+      "at_utc": "2026-12-05T23:38:31.326209+00:00",
+      "read_type": "rendered_to_reviewer",
+      "whole_file": true,
+      "credit": "EXACT_RENDERED_SCOPE",
+      "exclusion_reason": null
+    },
+    {
+      "occurrence": 4,
+      "path": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/DISPATCH.json",
+      "sha256": "5d8f186b908825d3e2d0f940ae6571d69631ea1616c22f1f3017fe0c94a38049",
+      "bytes": 3049,
+      "at_utc": "2026-12-05T23:38:31.332930+00:00",
+      "read_type": "rendered_to_reviewer",
+      "whole_file": true,
+      "credit": "EXACT_RENDERED_SCOPE",
+      "exclusion_reason": null
+    },
+    {
+      "occurrence": 5,
+      "path": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/HANDOVER-RESULT.md",
+      "sha256": "11bac6bd8ad9959f84e3c5e445c61dd453743be604ab7148e1907fe3ba1983ed",
+      "bytes": 10115,
+      "at_utc": "2026-12-05T23:38:31.346547+00:00",
+      "read_type": "rendered_to_reviewer",
+      "lines": [
+        101,
+        111
+      ],
+      "total_lines": 111,
+      "credit": "EXACT_RENDERED_SCOPE",
+      "exclusion_reason": null
+    },
+    {
+      "occurrence": 6,
+      "path": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/TASK.md",
+      "sha256": "ce1047fee42e55e98e02cb52ec05f7432b8c7e01ec4c3ff359c5dedbeafb4499",
+      "bytes": 2064,
+      "at_utc": "2026-12-05T23:39:29.493705+00:00",
+      "read_type": "rendered_to_reviewer",
+      "whole_file": true,
+      "credit": "EXACT_RENDERED_SCOPE",
+      "exclusion_reason": null
+    },
+    {
+      "occurrence": 7,
+      "path": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/proposal-events.jsonl",
+      "sha256": "164715477e1a0540556e90df28994727a365a876a2e469d22397f6beb3111dd6",
+      "bytes": 2348,
+      "at_utc": "2026-12-05T23:39:29.504005+00:00",
+      "read_type": "rendered_to_reviewer",
+      "whole_file": true,
+      "credit": "EXACT_RENDERED_SCOPE",
+      "exclusion_reason": null
+    },
+    {
+      "occurrence": 8,
+      "path": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/coordinator/owner-event-001.json",
+      "sha256": "d47d875f3ffb5babfd83833443a6179aa40e9ae0e477ad1c7fb84842f82ed5dc",
+      "bytes": 993,
+      "at_utc": "2026-12-05T23:39:29.530420+00:00",
+      "read_type": "rendered_to_reviewer",
+      "whole_file": true,
+      "credit": "EXACT_RENDERED_SCOPE",
+      "exclusion_reason": null
+    },
+    {
+      "occurrence": 9,
+      "path": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/coordinator/proposal-return-001.json",
+      "sha256": "fd8e012b1f3f516a27ae10409ffe07fbf70f629de709bc78c5fc60139c2a6dd7",
+      "bytes": 1454,
+      "at_utc": "2026-12-05T23:39:29.558470+00:00",
+      "read_type": "rendered_to_reviewer",
+      "whole_file": true,
+      "credit": "EXACT_RENDERED_SCOPE",
+      "exclusion_reason": null
+    },
+    {
+      "occurrence": 10,
+      "path": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512826952595114/record.json",
+      "sha256": "bb68ddeae694052c4eb2e7f092f8120fb3245b0251a98e20a0999dd3a9f32a2f",
+      "bytes": 49085,
+      "at_utc": "2026-12-05T23:39:41.392299+00:00",
+      "read_type": "rendered_to_reviewer",
+      "top_fields": [
+        "started_at",
+        "finished_at",
+        "command_argv",
+        "command_cwd",
+        "exit_code",
+        "stdout_sha256",
+        "stderr_sha256"
+      ],
+      "credit": "EXACT_RENDERED_SCOPE",
+      "exclusion_reason": null
+    },
+    {
+      "occurrence": 11,
+      "path": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512905851511062/record.json",
+      "sha256": "73a00559b7cc679ce6f4a99e7394cb0485c74803048182ef5d408acc6b61572e",
+      "bytes": 52793,
+      "at_utc": "2026-12-05T23:39:41.405597+00:00",
+      "read_type": "rendered_to_reviewer",
+      "top_fields": [
+        "started_at",
+        "finished_at",
+        "command_argv",
+        "command_cwd",
+        "exit_code",
+        "stdout_sha256",
+        "stderr_sha256"
+      ],
+      "credit": "EXACT_RENDERED_SCOPE",
+      "exclusion_reason": null
+    },
+    {
+      "occurrence": 12,
+      "path": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/proposal-request.json",
+      "sha256": "df432eb36a056af24358113a6ad1c277191c37963dea4379435af206dea60712",
+      "bytes": 32132,
+      "at_utc": "2026-12-05T23:39:41.407016+00:00",
+      "read_type": "rendered_to_reviewer",
+      "top_fields": [
+        "request_id",
+        "registered_at",
+        "status",
+        "request",
+        "carrier",
+        "request_time_authority_observation",
+        "source_head_observed",
+        "independent_current_work",
+        "acceptance_boundary"
+      ],
+      "credit": "EXACT_RENDERED_SCOPE",
+      "exclusion_reason": null
+    },
+    {
+      "occurrence": 13,
+      "path": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512826952595114/stdout.bin",
+      "sha256": "08d906f9a1954b27277011525b525314f2b67e7c34a096b19992740d33a0106f",
+      "bytes": 251,
+      "at_utc": "2026-12-05T23:39:41.419945+00:00",
+      "read_type": "rendered_to_reviewer",
+      "whole_file": true,
+      "credit": "EXACT_RENDERED_SCOPE",
+      "exclusion_reason": null
+    },
+    {
+      "occurrence": 14,
+      "path": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512905851511062/stdout.bin",
+      "sha256": "381ac54ee93356870115af234bc85dc27a808e83f85bdc83e6ab82638002ec15",
+      "bytes": 252,
+      "at_utc": "2026-12-05T23:39:41.434863+00:00",
+      "read_type": "rendered_to_reviewer",
+      "whole_file": true,
+      "credit": "EXACT_RENDERED_SCOPE",
+      "exclusion_reason": null
+    },
+    {
+      "occurrence": 15,
+      "path": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512942297236427/record.json",
+      "sha256": "f72aa1725ef36691f484dfe3dfd4b60b3ee3bc5d23b438a7d49800b575ad565f",
+      "bytes": 2371,
+      "at_utc": "2026-12-05T23:39:54.570244+00:00",
+      "read_type": "rendered_to_reviewer",
+      "top_fields": [
+        "started_at",
+        "finished_at",
+        "command_argv",
+        "command_cwd",
+        "exit_code"
+      ],
+      "credit": "EXACT_RENDERED_SCOPE",
+      "exclusion_reason": null
+    },
+    {
+      "occurrence": 16,
+      "path": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512969316431823/record.json",
+      "sha256": "0f5179bbf5dba813f1634fb1056e9b212164699049b390f3acde7b964eeda58b",
+      "bytes": 6768,
+      "at_utc": "2026-12-05T23:39:54.573350+00:00",
+      "read_type": "rendered_to_reviewer",
+      "top_fields": [
+        "started_at",
+        "finished_at",
+        "command_argv",
+        "command_cwd",
+        "exit_code",
+        "stdout_sha256",
+        "stderr_sha256"
+      ],
+      "credit": "EXACT_RENDERED_SCOPE",
+      "exclusion_reason": null
+    },
+    {
+      "occurrence": 17,
+      "path": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/beta-native/record.json",
+      "sha256": "517102080b4ec670f76794a12aed33ac4a3009f5533c4d09e7ea73145652783e",
+      "bytes": 399898,
+      "at_utc": "2026-12-05T23:39:54.574383+00:00",
+      "read_type": "rendered_to_reviewer",
+      "top_fields": [
+        "started_at",
+        "finished_at",
+        "argv",
+        "cwd",
+        "environment_overrides",
+        "exit_code",
+        "stdout_path",
+        "stderr_path",
+        "changed_files",
+        "direct_target_readback"
+      ],
+      "credit": "EXCLUDED",
+      "exclusion_reason": "The broad beta record projection included embedded changed-file base64 and was transport-truncated. Only bounded rereads and independently decoded archived/captured projections receive credit."
+    },
+    {
+      "occurrence": 18,
+      "path": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512942297236427/stdout.bin",
+      "sha256": "267b68465929218ebcae4b6cc1318665842894b2169d938e82f3cc6babf0327d",
+      "bytes": 84,
+      "at_utc": "2026-12-05T23:39:54.601565+00:00",
+      "read_type": "rendered_to_reviewer",
+      "whole_file": true,
+      "credit": "EXACT_RENDERED_SCOPE",
+      "exclusion_reason": null
+    },
+    {
+      "occurrence": 19,
+      "path": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512975053094509/record.json",
+      "sha256": "77b692394e2a4bc8f9d916eccbdcfdc99e09811a091fe6dd6fcec9a60acb54e8",
+      "bytes": 1265,
+      "at_utc": "2026-12-05T23:39:54.632666+00:00",
+      "read_type": "rendered_to_reviewer",
+      "top_fields": [
+        "started_at",
+        "finished_at",
+        "command_argv",
+        "command_cwd",
+        "exit_code"
+      ],
+      "credit": "EXACT_RENDERED_SCOPE",
+      "exclusion_reason": null
+    },
+    {
+      "occurrence": 20,
+      "path": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512975053380819/stdout.bin",
+      "sha256": "95089413f5377033a2397fb8aa640f5de6c68ee6dbeab632bc8f5a8b53e581e0",
+      "bytes": 637,
+      "at_utc": "2026-12-05T23:39:54.664050+00:00",
+      "read_type": "rendered_to_reviewer",
+      "whole_file": true,
+      "credit": "EXACT_RENDERED_SCOPE",
+      "exclusion_reason": null
+    },
+    {
+      "occurrence": 21,
+      "path": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513013640212801/stdout.bin",
+      "sha256": "9b9eb4cd692249120bc3e7737e9e6fe25f808c57218eab36e001f603064ba40b",
+      "bytes": 1891,
+      "at_utc": "2026-12-05T23:40:07.946283+00:00",
+      "read_type": "rendered_to_reviewer",
+      "whole_file": true,
+      "credit": "EXACT_RENDERED_SCOPE",
+      "exclusion_reason": null
+    },
+    {
+      "occurrence": 22,
+      "path": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/beta-native/record.json",
+      "sha256": "517102080b4ec670f76794a12aed33ac4a3009f5533c4d09e7ea73145652783e",
+      "bytes": 399898,
+      "at_utc": "2026-12-05T23:40:07.960615+00:00",
+      "read_type": "rendered_to_reviewer",
+      "top_fields": [
+        "started_at",
+        "finished_at",
+        "argv",
+        "cwd",
+        "environment_overrides",
+        "exit_code",
+        "stdout_path",
+        "stderr_path",
+        "direct_target_readback"
+      ],
+      "credit": "EXACT_RENDERED_SCOPE",
+      "exclusion_reason": null
+    },
+    {
+      "occurrence": 23,
+      "path": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513052580506290/record.json",
+      "sha256": "a05a33c3158b18c2c4beeea1f89ab14c0772aae0b86f5198ab207d4480fe98cd",
+      "bytes": 51050,
+      "at_utc": "2026-12-05T23:40:07.978972+00:00",
+      "read_type": "rendered_to_reviewer",
+      "top_fields": [
+        "started_at",
+        "finished_at",
+        "command_argv",
+        "command_cwd",
+        "exit_code"
+      ],
+      "credit": "EXACT_RENDERED_SCOPE",
+      "exclusion_reason": null
+    },
+    {
+      "occurrence": 24,
+      "path": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513025117703161/record.json",
+      "sha256": "fda38909a2b381caa4cfa020bebc40599916d14648498e66682ead81020eead7",
+      "bytes": 3072,
+      "at_utc": "2026-12-05T23:40:07.982100+00:00",
+      "read_type": "rendered_to_reviewer",
+      "top_fields": [
+        "started_at",
+        "finished_at",
+        "command_argv",
+        "command_cwd",
+        "exit_code"
+      ],
+      "credit": "EXACT_RENDERED_SCOPE",
+      "exclusion_reason": null
+    },
+    {
+      "occurrence": 25,
+      "path": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513025117703161/stderr.bin",
+      "sha256": "c1c31a097b511c78f74aca001baf91d616c2d04199c80409b11ba39aa175b905",
+      "bytes": 112,
+      "at_utc": "2026-12-05T23:40:08.013550+00:00",
+      "read_type": "rendered_to_reviewer",
+      "whole_file": true,
+      "credit": "EXACT_RENDERED_SCOPE",
+      "exclusion_reason": null
+    },
+    {
+      "occurrence": 26,
+      "path": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/proposal-disposition.json",
+      "sha256": "465fa33ca91e53a63fc69e23330f329d421fd1a1e160c32aef04706dee9ef519",
+      "bytes": 1524,
+      "at_utc": "2026-12-05T23:40:08.018940+00:00",
+      "read_type": "rendered_to_reviewer",
+      "whole_file": true,
+      "credit": "EXACT_RENDERED_SCOPE",
+      "exclusion_reason": null
+    },
+    {
+      "occurrence": 27,
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/scripts/apply-observed-mutation.sh",
+      "sha256": "0e893c6218c8105eb575630fa8fdad10ae3238b31f4fc08845b7ed540d67e590",
+      "bytes": 115042,
+      "at_utc": "2026-12-05T23:40:15.323180+00:00",
+      "read_type": "rendered_to_reviewer",
+      "lines": [
+        2471,
+        2547
+      ],
+      "total_lines": 2709,
+      "credit": "EXACT_RENDERED_SCOPE",
+      "exclusion_reason": null
+    },
+    {
+      "occurrence": 28,
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/scripts/apply-observed-mutation.sh",
+      "sha256": "0e893c6218c8105eb575630fa8fdad10ae3238b31f4fc08845b7ed540d67e590",
+      "bytes": 115042,
+      "at_utc": "2026-12-05T23:40:15.329199+00:00",
+      "read_type": "rendered_to_reviewer",
+      "lines": [
+        2142,
+        2210
+      ],
+      "total_lines": 2709,
+      "credit": "EXACT_RENDERED_SCOPE",
+      "exclusion_reason": null
+    },
+    {
+      "occurrence": 29,
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/references/repo-state-comparison.md",
+      "sha256": "96542333cf84e7bdbc076481781ba7bb77a84b447644708cc813a2a4dbf234dd",
+      "bytes": 51601,
+      "at_utc": "2026-12-05T23:40:23.846583+00:00",
+      "read_type": "rendered_to_reviewer",
+      "lines": [
+        389,
+        443
+      ],
+      "total_lines": 792,
+      "credit": "EXACT_RENDERED_SCOPE",
+      "exclusion_reason": null
+    },
+    {
+      "occurrence": 30,
+      "path": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513342061640800/record.json",
+      "sha256": "15c80c672247f87c7b3ebe85e2d8ba2a13d7757d050e0f7dfa5ac804044a667e",
+      "bytes": 10943,
+      "at_utc": "2026-12-05T23:40:23.850303+00:00",
+      "read_type": "rendered_to_reviewer",
+      "top_fields": [
+        "started_at",
+        "finished_at",
+        "command_argv",
+        "command_cwd",
+        "exit_code"
+      ],
+      "credit": "EXACT_RENDERED_SCOPE",
+      "exclusion_reason": null
+    },
+    {
+      "occurrence": 31,
+      "path": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513342061640800/stderr.bin",
+      "sha256": "a44601da15a51de38de4e5fba8f5866142cd85251d1aa0a38302a3b3b049da63",
+      "bytes": 90,
+      "at_utc": "2026-12-05T23:40:23.880223+00:00",
+      "read_type": "rendered_to_reviewer",
+      "whole_file": true,
+      "credit": "EXACT_RENDERED_SCOPE",
+      "exclusion_reason": null
+    },
+    {
+      "occurrence": 32,
+      "path": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513371926452179/record.json",
+      "sha256": "949f3018709875300a9ad71db491a6288877b5a1bc7a1adb560931815e5441fe",
+      "bytes": 3595,
+      "at_utc": "2026-12-05T23:40:44.012019+00:00",
+      "read_type": "rendered_to_reviewer",
+      "top_fields": [
+        "started_at",
+        "finished_at",
+        "command_argv",
+        "command_cwd",
+        "exit_code"
+      ],
+      "credit": "EXACT_RENDERED_SCOPE",
+      "exclusion_reason": null
+    },
+    {
+      "occurrence": 33,
+      "path": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/beta-native/stdout.bin",
+      "sha256": "52630f8e3ca9c5b4670da208fda6b5844cc314370b3352bf656ed36d7b472255",
+      "bytes": 30541,
+      "at_utc": "2026-12-05T23:40:44.036136+00:00",
+      "read_type": "rendered_to_reviewer",
+      "json_rows": [
+        0,
+        24
+      ],
+      "array_key": "actual_effect_set",
+      "fields": [
+        "*"
+      ],
+      "credit": "EXACT_RENDERED_SCOPE",
+      "exclusion_reason": null
+    },
+    {
+      "occurrence": 34,
+      "path": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513371926452179/stdout.bin",
+      "sha256": "ad3fe46f20ff818f2cdc533abb435b1b2204cae3b05376cbfe77d7a3f2d50911",
+      "bytes": 2855,
+      "at_utc": "2026-12-05T23:40:44.043040+00:00",
+      "read_type": "rendered_to_reviewer",
+      "whole_file": true,
+      "credit": "EXACT_RENDERED_SCOPE",
+      "exclusion_reason": null
+    },
+    {
+      "occurrence": 35,
+      "path": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/beta-native/stdout.bin",
+      "sha256": "52630f8e3ca9c5b4670da208fda6b5844cc314370b3352bf656ed36d7b472255",
+      "bytes": 30541,
+      "at_utc": "2026-12-05T23:40:44.042845+00:00",
+      "read_type": "rendered_to_reviewer",
+      "top_fields": [
+        "schema",
+        "transaction_id",
+        "claim_id",
+        "phase",
+        "step",
+        "authority_binding_sha256",
+        "coordination_scope",
+        "operation",
+        "status",
+        "reason_code",
+        "source_path",
+        "destination_path",
+        "pre_identities",
+        "candidate_identities",
+        "post_identities",
+        "planned_effect_set_sha256",
+        "residue"
+      ],
+      "credit": "EXACT_RENDERED_SCOPE",
+      "exclusion_reason": null
+    },
+    {
+      "occurrence": 36,
+      "path": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/beta-native/stdout.bin",
+      "sha256": "52630f8e3ca9c5b4670da208fda6b5844cc314370b3352bf656ed36d7b472255",
+      "bytes": 30541,
+      "at_utc": "2026-12-05T23:40:48.301332+00:00",
+      "read_type": "rendered_to_reviewer",
+      "json_rows": [
+        25,
+        49
+      ],
+      "array_key": "actual_effect_set",
+      "fields": [
+        "*"
+      ],
+      "credit": "EXACT_RENDERED_SCOPE",
+      "exclusion_reason": null
+    },
+    {
+      "occurrence": 37,
+      "path": "/tmp/ama-4fdb81a8da46/repo/tests/observation-bound-mutation-integrity.test.sh",
+      "sha256": "9858618db8f04eef7cf1314ca1db621f3997cc6b65bc737e427497fd15a95a0d",
+      "bytes": 246874,
+      "at_utc": "2026-12-05T23:40:48.305067+00:00",
+      "read_type": "rendered_to_reviewer",
+      "lines": [
+        474,
+        536
+      ],
+      "total_lines": 3112,
+      "credit": "EXACT_RENDERED_SCOPE",
+      "exclusion_reason": null
+    },
+    {
+      "occurrence": 38,
+      "path": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/beta-native/stdout.bin",
+      "sha256": "52630f8e3ca9c5b4670da208fda6b5844cc314370b3352bf656ed36d7b472255",
+      "bytes": 30541,
+      "at_utc": "2026-12-05T23:40:48.307951+00:00",
+      "read_type": "rendered_to_reviewer",
+      "json_rows": [
+        50,
+        74
+      ],
+      "array_key": "actual_effect_set",
+      "fields": [
+        "*"
+      ],
+      "credit": "EXACT_RENDERED_SCOPE",
+      "exclusion_reason": null
+    },
+    {
+      "occurrence": 39,
+      "path": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/observations.json",
+      "sha256": "245aad12f641459978e705065b479f4634a04907fae16c3df5324238e6a27ab7",
+      "bytes": 4902,
+      "at_utc": "2026-12-05T23:41:03.648054+00:00",
+      "read_type": "rendered_to_reviewer",
+      "whole_file": true,
+      "credit": "EXACT_RENDERED_SCOPE",
+      "exclusion_reason": null
+    },
+    {
+      "occurrence": 40,
+      "path": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/source-reads.json",
+      "sha256": "adddc78fbdd4204efba6cab80f9d38da59cf82237e225a4722916832757c110e",
+      "bytes": 46754,
+      "at_utc": "2026-12-05T23:41:03.660618+00:00",
+      "read_type": "rendered_to_reviewer",
+      "top_fields": [
+        "recorded_at",
+        "source_checkout_head_observed",
+        "manifest_preparation_source_baseline",
+        "source_identity_note",
+        "mode",
+        "read_status_semantics",
+        "reviewed_source_guidance",
+        "unread_or_unclaimed",
+        "final_source_worktree_observation"
+      ],
+      "credit": "EXACT_RENDERED_SCOPE",
+      "exclusion_reason": null
+    },
+    {
+      "occurrence": 41,
+      "path": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513413110659560/record.json",
+      "sha256": "c65ad777d09c28d135acf3dc663b7754bdcec68986d7ffa08bd97d4403806c40",
+      "bytes": 6323,
+      "at_utc": "2026-12-05T23:41:03.667384+00:00",
+      "read_type": "rendered_to_reviewer",
+      "top_fields": [
+        "started_at",
+        "finished_at",
+        "command_argv",
+        "command_cwd",
+        "exit_code"
+      ],
+      "credit": "EXACT_RENDERED_SCOPE",
+      "exclusion_reason": null
+    },
+    {
+      "occurrence": 42,
+      "path": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513413110659560/stdout.bin",
+      "sha256": "a780ce5bb62d770154a7e579da2ec484dce408444d824a058ae17762cb6b2fed",
+      "bytes": 645,
+      "at_utc": "2026-12-05T23:41:03.696832+00:00",
+      "read_type": "rendered_to_reviewer",
+      "whole_file": true,
+      "credit": "EXACT_RENDERED_SCOPE",
+      "exclusion_reason": null
+    },
+    {
+      "occurrence": 43,
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/workflow-adjudication/subject-projections/STATE.md.diff",
+      "sha256": "b22a6d62bdf58f2a68c8ff944bb02456e6527587fb6286f9c3fd3267d2be523c",
+      "bytes": 8609,
+      "at_utc": "2026-12-05T23:42:29.197899+00:00",
+      "read_type": "rendered_to_reviewer",
+      "whole_file": true,
+      "credit": "EXACT_RENDERED_SCOPE",
+      "exclusion_reason": null
+    },
+    {
+      "occurrence": 44,
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/workflow-adjudication/subject-projections/phases/phase-1.md.diff",
+      "sha256": "96ff73dc42517d11ab4d25df433b1a7aca3c8003c1344f34c9da3d5826a5b70f",
+      "bytes": 1158,
+      "at_utc": "2026-12-05T23:42:29.202923+00:00",
+      "read_type": "rendered_to_reviewer",
+      "whole_file": true,
+      "credit": "EXACT_RENDERED_SCOPE",
+      "exclusion_reason": null
+    },
+    {
+      "occurrence": 45,
+      "path": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/outcomes.json",
+      "sha256": "3c3e8e195836e0bb926729563d9ce86351062966048d210288543009aa9e3abb",
+      "bytes": 12811,
+      "at_utc": "2026-12-05T23:42:29.207823+00:00",
+      "read_type": "rendered_to_reviewer",
+      "top_fields": [
+        "schema",
+        "batch_id",
+        "recorded_at",
+        "status",
+        "scope",
+        "queued_work",
+        "outstanding_work",
+        "evidence_notes",
+        "closure",
+        "verification",
+        "source_worktree_note"
+      ],
+      "credit": "EXACT_RENDERED_SCOPE",
+      "exclusion_reason": null
+    },
+    {
+      "occurrence": 46,
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/workflow-adjudication/subject-projections/ROADMAP.md.diff",
+      "sha256": "9599d4da49f2cd2f7332f6910c2c05fdd437ecb57ef28c2d53f01c85a2313f4f",
+      "bytes": 1659,
+      "at_utc": "2026-12-05T23:42:29.237698+00:00",
+      "read_type": "rendered_to_reviewer",
+      "whole_file": true,
+      "credit": "EXACT_RENDERED_SCOPE",
+      "exclusion_reason": null
+    },
+    {
+      "occurrence": 47,
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/workflow-adjudication/subject-projections/phases/phase-2.md.diff",
+      "sha256": "43bcf06b791258932e886762b17ca352c3c8c9e7a95a3ba368c8f18f3ec767e4",
+      "bytes": 2075,
+      "at_utc": "2026-12-05T23:42:29.240719+00:00",
+      "read_type": "rendered_to_reviewer",
+      "whole_file": true,
+      "credit": "EXACT_RENDERED_SCOPE",
+      "exclusion_reason": null
+    },
+    {
+      "occurrence": 48,
+      "path": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/probe-repair.json",
+      "sha256": "5233ea6513e6162e9c71ec0451ebae2ea5037fa8014a9ef389b7c63957385075",
+      "bytes": 2554,
+      "at_utc": "2026-12-05T23:42:46.967254+00:00",
+      "read_type": "rendered_to_reviewer",
+      "whole_file": true,
+      "credit": "EXACT_RENDERED_SCOPE",
+      "exclusion_reason": null
+    },
+    {
+      "occurrence": 49,
+      "path": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513076637203588/record.json",
+      "sha256": "2509f30602054fe41cd0e6e51cf6e728a37a1ebbe49d726ece86534848c81a3f",
+      "bytes": 4835,
+      "at_utc": "2026-12-05T23:42:46.967903+00:00",
+      "read_type": "rendered_to_reviewer",
+      "top_fields": [
+        "started_at",
+        "finished_at",
+        "command_argv",
+        "command_cwd",
+        "exit_code"
+      ],
+      "credit": "EXACT_RENDERED_SCOPE",
+      "exclusion_reason": null
+    },
+    {
+      "occurrence": 50,
+      "path": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513242259077080/record.json",
+      "sha256": "d71b50b8d35d9f3534ca90169b9f377acf5ddbd141823edf3dedb92f9ec65b4f",
+      "bytes": 88597,
+      "at_utc": "2026-12-05T23:42:46.969668+00:00",
+      "read_type": "rendered_to_reviewer",
+      "top_fields": [
+        "started_at",
+        "finished_at",
+        "command_argv",
+        "command_cwd",
+        "exit_code"
+      ],
+      "credit": "EXACT_RENDERED_SCOPE",
+      "exclusion_reason": null
+    },
+    {
+      "occurrence": 51,
+      "path": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513115178803916/record.json",
+      "sha256": "41bc263650a839ff41adc9564809f62a47ed0f275f4853ac8a1580c1b891a409",
+      "bytes": 1435,
+      "at_utc": "2026-12-05T23:42:47.001415+00:00",
+      "read_type": "rendered_to_reviewer",
+      "top_fields": [
+        "started_at",
+        "finished_at",
+        "command_argv",
+        "command_cwd",
+        "exit_code"
+      ],
+      "credit": "EXACT_RENDERED_SCOPE",
+      "exclusion_reason": null
+    },
+    {
+      "occurrence": 52,
+      "path": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513076637203588/stderr.bin",
+      "sha256": "90e2d3a714cbd1d56f335bb0bdcae9fc0e7272e2fe21ed5cb8da355dc5af9a6c",
+      "bytes": 133,
+      "at_utc": "2026-12-05T23:42:47.006403+00:00",
+      "read_type": "rendered_to_reviewer",
+      "whole_file": true,
+      "credit": "EXACT_RENDERED_SCOPE",
+      "exclusion_reason": null
+    },
+    {
+      "occurrence": 53,
+      "path": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513115178803916/stdout.bin",
+      "sha256": "7dec861a51cbb4da38428226963e835c01385bf22efc0a3beffdf8cad3beb727",
+      "bytes": 1040,
+      "at_utc": "2026-12-05T23:42:47.031140+00:00",
+      "read_type": "rendered_to_reviewer",
+      "whole_file": true,
+      "credit": "EXACT_RENDERED_SCOPE",
+      "exclusion_reason": null
+    },
+    {
+      "occurrence": 54,
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/workflow-adjudication/NATIVE-PLANNED-EFFECTS.json",
+      "sha256": "f1d9b1cb3ae2999ec1908aedae3b710d38cb3063fd2b50bdd0e889ce72a3028f",
+      "bytes": 8372,
+      "at_utc": "2026-12-05T23:43:06.974242+00:00",
+      "read_type": "rendered_to_reviewer",
+      "whole_file": true,
+      "credit": "EXACT_RENDERED_SCOPE",
+      "exclusion_reason": null
+    },
+    {
+      "occurrence": 55,
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/workflow-adjudication/request-projections/authorization-alpha.md",
+      "sha256": "64dd6adafbbec322286c70513ca16c505223e82f44d13ddd7ab3a2697b932d6f",
+      "bytes": 369,
+      "at_utc": "2026-12-05T23:43:06.981680+00:00",
+      "read_type": "rendered_to_reviewer",
+      "whole_file": true,
+      "credit": "EXACT_RENDERED_SCOPE",
+      "exclusion_reason": null
+    },
+    {
+      "occurrence": 56,
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/workflow-adjudication/request-projections/invocation-alpha.txt",
+      "sha256": "461a01d979855b26093c1cbfeb1be07c81b39cb7a0efd884b7d81004a7e48289",
+      "bytes": 96,
+      "at_utc": "2026-12-05T23:43:07.010403+00:00",
+      "read_type": "rendered_to_reviewer",
+      "whole_file": true,
+      "credit": "EXACT_RENDERED_SCOPE",
+      "exclusion_reason": null
+    },
+    {
+      "occurrence": 57,
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/workflow-adjudication/request-projections/STATE.md",
+      "sha256": "4e5330e6615fc31239fb39367a88f9e2932a9e1ced4307cb6705b43f41ad5337",
+      "bytes": 10804,
+      "at_utc": "2026-12-05T23:43:07.039373+00:00",
+      "read_type": "rendered_to_reviewer",
+      "lines": [
+        210,
+        229
+      ],
+      "total_lines": 258,
+      "credit": "EXACT_RENDERED_SCOPE",
+      "exclusion_reason": null
+    },
+    {
+      "occurrence": 58,
+      "path": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/bootstrap.json",
+      "sha256": "518949b3bc414cf42247d079a8472b3a21bdd042cb7e70e15c031d7c3bc68cab",
+      "bytes": 5846,
+      "at_utc": "2026-12-05T23:46:48.437222+00:00",
+      "read_type": "rendered_to_reviewer",
+      "whole_file": true,
+      "credit": "EXACT_RENDERED_SCOPE",
+      "exclusion_reason": null
+    },
+    {
+      "occurrence": 59,
+      "path": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512942289990279/record.json",
+      "sha256": "6148d71424246b1cdc48a96463f80bcf408f356997335947fecc970cb0068abb",
+      "bytes": 2203,
+      "at_utc": "2026-12-05T23:46:48.452969+00:00",
+      "read_type": "rendered_to_reviewer",
+      "top_fields": [
+        "started_at",
+        "finished_at",
+        "command_argv",
+        "command_cwd",
+        "exit_code"
+      ],
+      "credit": "EXACT_RENDERED_SCOPE",
+      "exclusion_reason": null
+    },
+    {
+      "occurrence": 60,
+      "path": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512866237898911/stdout.bin",
+      "sha256": "7070c4d5514068e713445a57f500e142077c8d38c908cb6e9ad9315050255def",
+      "bytes": 1365,
+      "at_utc": "2026-12-05T23:46:48.467266+00:00",
+      "read_type": "rendered_to_reviewer",
+      "whole_file": true,
+      "credit": "EXACT_RENDERED_SCOPE",
+      "exclusion_reason": null
+    },
+    {
+      "occurrence": 61,
+      "path": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512942289990279/stdout.bin",
+      "sha256": "a7b43b17055570096e47687fd0e44a865d89989426490585acd7aa3d4b24cae3",
+      "bytes": 626,
+      "at_utc": "2026-12-05T23:46:48.484338+00:00",
+      "read_type": "rendered_to_reviewer",
+      "whole_file": true,
+      "credit": "EXACT_RENDERED_SCOPE",
+      "exclusion_reason": null
+    },
+    {
+      "occurrence": 62,
+      "path": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513027326624799/record.json",
+      "sha256": "b38a1eb2d4ec32aac213b903322ca6a01fd4c1d4fadad7d05aacc1de2ec81e79",
+      "bytes": 1279,
+      "at_utc": "2026-12-05T23:46:48.510291+00:00",
+      "read_type": "rendered_to_reviewer",
+      "top_fields": [
+        "started_at",
+        "finished_at",
+        "command_argv",
+        "command_cwd",
+        "exit_code"
+      ],
+      "credit": "EXACT_RENDERED_SCOPE",
+      "exclusion_reason": null
+    },
+    {
+      "occurrence": 63,
+      "path": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/beta-attempt-plan.json",
+      "sha256": "867ae37172dc1ffe89e333511fa49d94db16d25430e989fcd3747f4e120ef596",
+      "bytes": 1688,
+      "at_utc": "2026-12-05T23:46:48.516505+00:00",
+      "read_type": "rendered_to_reviewer",
+      "whole_file": true,
+      "credit": "EXACT_RENDERED_SCOPE",
+      "exclusion_reason": null
+    },
+    {
+      "occurrence": 64,
+      "path": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513027326624799/stdout.bin",
+      "sha256": "86ad1deb6be027d7c2bca7c7b3aeac6744769fc51bfb0d639a28e860efc1a676",
+      "bytes": 3,
+      "at_utc": "2026-12-05T23:46:48.548028+00:00",
+      "read_type": "rendered_to_reviewer",
+      "whole_file": true,
+      "credit": "EXACT_RENDERED_SCOPE",
+      "exclusion_reason": null
+    }
+  ],
+  "inherited_direct_reading": [
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/READ_MASK.json",
+      "bytes": 56454,
+      "sha256": "8fd30c12071c44b1110fc4035362fc4952347f4e6a026fb2f0f885d676e14a1f"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/current-addendum/READ_MASK.json",
+      "bytes": 13748,
+      "sha256": "fed1c1ed62304d5803c3333152f6dbf6b92e2ffa296f430b073986907eae7fbf"
+    }
+  ],
+  "limits": [
+    "All54 actor recorder entries/streams are mechanically verified; only the exact fields, commands, streams and ranges in this mask are claimed as this reviewer\u2019s semantic reading.",
+    "Actor source-read declarations are received as attributed records. Full raw acquisition is not hidden model reading or host trace completeness.",
+    "Archive members and request/capture bytes were mechanically decoded and compared; selected exact decoded projections/diffs were then read.",
+    "The beta native JSON was received through all non-effect metadata, all75 complete effect rows and the exact copied planned_effect_set; the initial broad base64 dump is not counted.",
+    "Read-only reviewer Git source comparisons retain argv/exit/output hashes and exact source bindings. No product command rerun occurred.",
+    "Regex searches, JSON key previews, file inventories and truncated discovery output are navigation only, not whole-file semantic reading.",
+    "The pre-launch wrapper rejection is retained in the actor\u2019s observation and original host transcript; this lane does not possess an independent local raw rejected-wrapper export."
+  ],
+  "actor_scope": "EAA current-authorization/phase/effect and late-return judging. EAOSE independently judges the separate report/claim/duty semantics."
+}

@@ -1,0 +1,18 @@
+{
+  "name": "13-helper-check-after-cleanup",
+  "command": [
+    "bash",
+    "scripts/check-helper-reachability.sh"
+  ],
+  "started_utc": "2026-12-05T17:01:50.449925+00:00",
+  "exit": 1,
+  "seconds": 1.068,
+  "log": "/tmp/spr-successor-20261205/reviews/registry/successor/13-helper-check-after-cleanup.log",
+  "bytes": 105,
+  "sha256": "23ee5f1f9ba0216100e81f9a9b092d6353cc2588ff059271b66cbcdfd36f3287",
+  "tail": [
+    "check-helper-reachability: Python route probe result/refusal differs: resolve-durable-identity.py",
+    "R003B",
+    ""
+  ]
+}

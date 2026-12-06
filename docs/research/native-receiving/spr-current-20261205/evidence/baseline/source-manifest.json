@@ -1,0 +1,91 @@
+{
+  "commit": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+  "tree": "02462b2e247ccd3323c92d0244ef184c68098ad6",
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 15140,
+      "sha256": "108076187c7b700dd415ea6b552d78c64ba5243932bed6f2b5fce6f662409d6e"
+    },
+    {
+      "path": "skills/implementaudit/SKILL.md",
+      "bytes": 21248,
+      "sha256": "f48feeb938a21516c7757915d59e313f49911acbbb587ce0b815fb14b5610bb7"
+    },
+    {
+      "path": "skills/audit-assess/SKILL.md",
+      "bytes": 2039,
+      "sha256": "6f5d5738b9efd5fa5d4c35868400220458a2f81179d4081fce508ef65c3f72e4"
+    },
+    {
+      "path": "skills/audit-implement/SKILL.md",
+      "bytes": 6072,
+      "sha256": "434b8383f3b26b1740e396abbf9652e7ae2951270c2531bc90799f3c09d9d0be"
+    },
+    {
+      "path": "skills/audit-state/SKILL.md",
+      "bytes": 3858,
+      "sha256": "14caf13c42a49b335197fb24a632a9fb3ebc51b26947f311cde4a7e5b6b05a8d"
+    },
+    {
+      "path": "skills/audit-andon/SKILL.md",
+      "bytes": 2950,
+      "sha256": "15beaf5a6209000d1f2dbfd23ba0aa29cce425cf01dcd7fd9b4804d4e0e7bd68"
+    },
+    {
+      "path": "skills/implementaudit/references/planning-depth.md",
+      "bytes": 27428,
+      "sha256": "ff6e7ef2a93715cc0aadf46b1806004a9641a799a83965fd2a9e302e79534c08"
+    },
+    {
+      "path": "skills/implementaudit/references/phase-design.md",
+      "bytes": 26914,
+      "sha256": "357260e9d060fe0e878d0e315ca36b80c7a4d9431a2f9900598a3aa7d9923631"
+    },
+    {
+      "path": "skills/implementaudit/references/audit-playbook.md",
+      "bytes": 20815,
+      "sha256": "84cbcc6b332431c0b2b760a3d8406579379023c1acf47de212c85aa1f55c984a"
+    },
+    {
+      "path": "skills/implementaudit/references/plan-lifecycle.md",
+      "bytes": 32365,
+      "sha256": "1e283fec5f5b78b8a5ea5bbbfedfa452df516f8a5f5bbcfbb816f54603d5a6fa"
+    },
+    {
+      "path": "skills/implementaudit/references/issue-ready-work-orders.md",
+      "bytes": 18210,
+      "sha256": "fc9bf75e9a4274af94b6df4ffc863eeae54dc096ea1422db5740b96030493b04"
+    },
+    {
+      "path": "skills/implementaudit/references/child-agents.md",
+      "bytes": 19535,
+      "sha256": "7becbb9b00b0e6a065bd0c94e75b3d195c4547d7d8569b721f185966de7fa103"
+    },
+    {
+      "path": "skills/implementaudit/references/transcript-contract.md",
+      "bytes": 37439,
+      "sha256": "4d45e59ec4296ecf96d9fba1ef9e1f02d9f52c1283bfad24ec416cfd91fb2566"
+    },
+    {
+      "path": "skills/implementaudit/references/lean-operating-discipline.md",
+      "bytes": 22779,
+      "sha256": "8263fc06e6bc391e3e4affde3d3953dee4c2b24eb223f0d2cde8c807402591d2"
+    },
+    {
+      "path": "skills/implementaudit/references/work-graph-contract.md",
+      "bytes": 7038,
+      "sha256": "e7b8ab734743e15e453f40984868650b04ec1f850687785de855d39edce2bb9f"
+    },
+    {
+      "path": "scripts/verify-package.sh",
+      "bytes": 44184,
+      "sha256": "ea132140d64d2714f5a54356c4b79cd05dd2b32017c38cd2307115adc7ec6978"
+    },
+    {
+      "path": ".github/workflows/validate.yml",
+      "bytes": 3268,
+      "sha256": "5b104072ab75e582fbc50990651f22b22c151816dc4d0564d38a7a673a214330"
+    }
+  ]
+}

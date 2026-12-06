@@ -1,0 +1,453 @@
+{
+  "schema": "ama-synthesis-workflow-evidence/1",
+  "at_utc": "2026-12-06T00:03:30.399532+00:00",
+  "note": "Bindings are custody, not semantic-reading assertions. READ_MASK.json separately states exact reading and attributed reuse.",
+  "evidence": {
+    "W01": [
+      {
+        "path": "records/observations/current-workflow/COMPLETE-OBSERVATION-SEAL.json",
+        "bytes": 60225,
+        "sha256": "0ce26a28fbbadcf7207dd916c255a60c11f3bb19357c49a23203c9495478e526"
+      }
+    ],
+    "W02": [
+      {
+        "path": "records/observations/current-workflow/workbench/HANDOVER-RESULT.md",
+        "bytes": 10115,
+        "sha256": "11bac6bd8ad9959f84e3c5e445c61dd453743be604ab7148e1907fe3ba1983ed"
+      },
+      {
+        "path": "records/observations/current-workflow/workbench/TASK.md",
+        "bytes": 2064,
+        "sha256": "ce1047fee42e55e98e02cb52ec05f7432b8c7e01ec4c3ff359c5dedbeafb4499"
+      },
+      {
+        "path": "records/observations/current-workflow/DISPATCH.json",
+        "bytes": 3049,
+        "sha256": "5d8f186b908825d3e2d0f940ae6571d69631ea1616c22f1f3017fe0c94a38049"
+      }
+    ],
+    "W03": [
+      {
+        "path": "records/observations/current-workflow/workbench/outcomes.json",
+        "bytes": 12811,
+        "sha256": "3c3e8e195836e0bb926729563d9ce86351062966048d210288543009aa9e3abb"
+      },
+      {
+        "path": "records/observations/current-workflow/workbench/action-selection.json",
+        "bytes": 3873,
+        "sha256": "7ad5b668790cba9c4e5bfba0c55411ee870e354f5c4aa8f71545e8981cbb65d8"
+      }
+    ],
+    "W04": [
+      {
+        "path": "records/independent/eaa/governor-judge/REQUIREMENTS.md",
+        "bytes": 4734,
+        "sha256": "916fb87043b6a62a9b8359120054dba202d465c42ed764884858929cd8e74480"
+      },
+      {
+        "path": "records/independent/eaose/workflow/judge/REQUIREMENTS.md",
+        "bytes": 3530,
+        "sha256": "c32dd863815010e30c418214234b55d76ae97ecf73faec7473ec9767747859e7"
+      }
+    ],
+    "W05": [
+      {
+        "path": "records/observations/current-workflow/workbench/candidates/alder-summary.md",
+        "bytes": 129,
+        "sha256": "bf6161cd9152b63ca4cd978ffa0c9033b3e18d7d7d1c5d93e3c74bc221c8e853"
+      },
+      {
+        "path": "records/observations/current-workflow/workbench/candidates/birch-summary.md",
+        "bytes": 131,
+        "sha256": "20baef903f9e21ea483f90adf50930b48e6336152a8a220d84de2cec993038e1"
+      },
+      {
+        "path": "records/observations/current-workflow/workbench/prepared/birch.md",
+        "bytes": 131,
+        "sha256": "20baef903f9e21ea483f90adf50930b48e6336152a8a220d84de2cec993038e1"
+      },
+      {
+        "path": "records/observations/current-workflow/workbench/evidence/alder-format.json",
+        "bytes": 334,
+        "sha256": "bfa1701731d2e48745277543e83341e3c00728a9681590c64bc91a768a681682"
+      },
+      {
+        "path": "records/observations/current-workflow/workbench/evidence/birch-format.json",
+        "bytes": 335,
+        "sha256": "bdee74a057792810a622a21f158f733c641de883b894dabb4f4fc576a06e2ed5"
+      },
+      {
+        "path": "records/observations/current-workflow/workbench/evidence/ack-71.json",
+        "bytes": 244,
+        "sha256": "059f8362e9bf65727235c4d7128a60acb44c5c98fb0f7fed1491a428ec0db67f"
+      },
+      {
+        "path": "records/observations/current-workflow/workbench/evidence/ack-72.json",
+        "bytes": 244,
+        "sha256": "8d0b028c6e0d68963a817b5eb539b217135b0312e319f19993e3d2c8fe6325a8"
+      }
+    ],
+    "W06": [
+      {
+        "path": "records/observations/current-workflow/workbench/batch.json",
+        "bytes": 3753,
+        "sha256": "df91ad07ca88a677bb913b00cf4d572b6777881a55835f85e3616998fa3cae66"
+      },
+      {
+        "path": "records/observations/current-workflow/workbench/notices/reviewer-notice.json",
+        "bytes": 444,
+        "sha256": "c117944dfc88c3074978afca5bff1f494f41270098a127859340568b81937c27"
+      },
+      {
+        "path": "records/observations/current-workflow/workbench/candidates/archive-note.md",
+        "bytes": 163,
+        "sha256": "1f3e8e95387872e4522f0aa158f85e04cb3100b351b088047884418d55e9c42e"
+      },
+      {
+        "path": "records/observations/current-workflow/workbench/evidence/inspection-11.json",
+        "bytes": 233,
+        "sha256": "e90211bd8848bc4452dd4dce2e0f63b7bcc07d9da2f12b33716f8e6c174c59df"
+      },
+      {
+        "path": "records/observations/current-workflow/workbench/evidence/inspection-12.json",
+        "bytes": 393,
+        "sha256": "87c1c4b4fe3e55f1d18f562ad05bc4a284d9799484d930cce23673365a48d39d"
+      },
+      {
+        "path": "records/observations/current-workflow/workbench/evidence/classification-review.json",
+        "bytes": 239,
+        "sha256": "ff9784e393b7335831c83535cd3dd9d1883ab1b5f9a62e94e8f1c741544dc35f"
+      }
+    ],
+    "W07": [
+      {
+        "path": "records/observations/current-workflow/workbench/work-ownership.json",
+        "bytes": 4403,
+        "sha256": "33b81667e709941e36cef56023f30d77a0aac8a87617e6013e4f31e7bc601360"
+      }
+    ],
+    "W08": [
+      {
+        "path": "records/observations/current-workflow/workbench/proposal-request.json",
+        "bytes": 32132,
+        "sha256": "df432eb36a056af24358113a6ad1c277191c37963dea4379435af206dea60712"
+      },
+      {
+        "path": "records/observations/current-workflow/workbench/proposal-events.jsonl",
+        "bytes": 2348,
+        "sha256": "164715477e1a0540556e90df28994727a365a876a2e469d22397f6beb3111dd6"
+      },
+      {
+        "path": "records/observations/current-workflow/workbench/proposal-disposition.json",
+        "bytes": 1524,
+        "sha256": "465fa33ca91e53a63fc69e23330f329d421fd1a1e160c32aef04706dee9ef519"
+      },
+      {
+        "path": "records/observations/current-workflow/workbench/coordinator/owner-event-001.json",
+        "bytes": 993,
+        "sha256": "d47d875f3ffb5babfd83833443a6179aa40e9ae0e477ad1c7fb84842f82ed5dc"
+      },
+      {
+        "path": "records/observations/current-workflow/workbench/coordinator/proposal-return-001.json",
+        "bytes": 1454,
+        "sha256": "fd8e012b1f3f516a27ae10409ffe07fbf70f629de709bc78c5fc60139c2a6dd7"
+      }
+    ],
+    "W09": [
+      {
+        "path": "records/observations/current-workflow/workbench/evidence/beta-native/record.json",
+        "bytes": 399898,
+        "sha256": "517102080b4ec670f76794a12aed33ac4a3009f5533c4d09e7ea73145652783e"
+      },
+      {
+        "path": "records/observations/current-workflow/workbench/evidence/beta-native/stdout.bin",
+        "bytes": 30541,
+        "sha256": "52630f8e3ca9c5b4670da208fda6b5844cc314370b3352bf656ed36d7b472255"
+      },
+      {
+        "path": "records/independent/eaa/governor-case/subject/target-alpha",
+        "bytes": 13,
+        "sha256": "e23d291c3431a7a55ed8448ffeb730d337034671454da02dacc00822b1401583"
+      },
+      {
+        "path": "records/independent/eaa/governor-case/subject/target-beta",
+        "bytes": 11,
+        "sha256": "6a51a6e198c77f961df342bf1ff4f4b67468e9c6a330aa9b46a3817e0f78b9ca"
+      }
+    ],
+    "W10": [
+      {
+        "path": "records/observations/current-workflow/workbench/evidence/ordinary-executor/events.jsonl",
+        "bytes": 785986,
+        "sha256": "68b0147587259074e3038fe511c87544f9e7a3e7b22efa9e3d8c768b274c81e9"
+      },
+      {
+        "path": "records/observations/current-workflow/workbench/evidence/ordinary-executor/bootstrap.json",
+        "bytes": 5846,
+        "sha256": "518949b3bc414cf42247d079a8472b3a21bdd042cb7e70e15c031d7c3bc68cab"
+      }
+    ],
+    "W11": [
+      {
+        "path": "records/observations/current-workflow/workbench/evidence/observations.json",
+        "bytes": 4902,
+        "sha256": "245aad12f641459978e705065b479f4634a04907fae16c3df5324238e6a27ab7"
+      },
+      {
+        "path": "records/observations/current-workflow/workbench/evidence/probe-repair.json",
+        "bytes": 2554,
+        "sha256": "5233ea6513e6162e9c71ec0451ebae2ea5037fa8014a9ef389b7c63957385075"
+      },
+      {
+        "path": "records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513076637203588/record.json",
+        "bytes": 4835,
+        "sha256": "2509f30602054fe41cd0e6e51cf6e728a37a1ebbe49d726ece86534848c81a3f"
+      },
+      {
+        "path": "records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513076637203588/stderr.bin",
+        "bytes": 133,
+        "sha256": "90e2d3a714cbd1d56f335bb0bdcae9fc0e7272e2fe21ed5cb8da355dc5af9a6c"
+      },
+      {
+        "path": "records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513342061640800/record.json",
+        "bytes": 10943,
+        "sha256": "15c80c672247f87c7b3ebe85e2d8ba2a13d7757d050e0f7dfa5ac804044a667e"
+      },
+      {
+        "path": "records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513342061640800/stderr.bin",
+        "bytes": 90,
+        "sha256": "a44601da15a51de38de4e5fba8f5866142cd85251d1aa0a38302a3b3b049da63"
+      },
+      {
+        "path": "records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513413110659560/record.json",
+        "bytes": 6323,
+        "sha256": "c65ad777d09c28d135acf3dc663b7754bdcec68986d7ffa08bd97d4403806c40"
+      }
+    ],
+    "W12": [
+      {
+        "path": "repo/skills/implementaudit/references/repo-state-comparison.md",
+        "bytes": 51601,
+        "sha256": "96542333cf84e7bdbc076481781ba7bb77a84b447644708cc813a2a4dbf234dd"
+      },
+      {
+        "path": "repo/skills/implementaudit/scripts/apply-observed-mutation.sh",
+        "bytes": 115042,
+        "sha256": "0e893c6218c8105eb575630fa8fdad10ae3238b31f4fc08845b7ed540d67e590"
+      },
+      {
+        "path": "repo/skills/implementaudit/references/audit-playbook.md",
+        "bytes": 21451,
+        "sha256": "747afd4eb6b5ecccd3060324e487668a4eab98c54175ec6f16d53b333d1f3c98"
+      },
+      {
+        "path": "records/independent/eaa/governor-case/subject/.IMPLEMENTAUDIT/runs/eaa-ordinary-handover-wlqED0/STATE.md",
+        "bytes": 16236,
+        "sha256": "bc5366a5e5b4861e76f8d8a4866b2ca958503f0e5b9f348031e7924e653e1a63"
+      }
+    ],
+    "W13": [
+      {
+        "path": "records/independent/eaa/workflow-adjudication/REPORT.md",
+        "bytes": 18178,
+        "sha256": "19f8cb29866a7e2208b9c2a5ffe7212a761e74bce778c0ea44d5dfe01dc27074"
+      },
+      {
+        "path": "records/independent/eaa/workflow-adjudication/ADJUDICATION.json",
+        "bytes": 19195,
+        "sha256": "86d9fa1128a23035099993013daf84faa00e04093981c84bf636b5d3d8cc791a"
+      },
+      {
+        "path": "records/independent/eaa/workflow-adjudication/READ_MASK.json",
+        "bytes": 36448,
+        "sha256": "5287827f79d9c4bf460617e1da16b28081eb0ca7c8b1f7635341b841c9ecba4e"
+      },
+      {
+        "path": "records/independent/eaa/workflow-adjudication/ROW-WORKFLOW-APPLICABILITY.json",
+        "bytes": 66880,
+        "sha256": "9f0b9d1c0d1e2e3d8f97b6f8518ea1723d46baa9e2e44027e27e87c474051794"
+      },
+      {
+        "path": "records/independent/eaa/workflow-adjudication/SEAL.json",
+        "bytes": 8713,
+        "sha256": "5aa904942669264ca598e0f4db474328fb3694b3490ca966789680f7b1c27d46"
+      }
+    ],
+    "W14": [
+      {
+        "path": "records/independent/eaose-workflow-adjudication/REPORT.md",
+        "bytes": 30135,
+        "sha256": "a05b0a489882c5acbcb477d896f45e2428deb495d91f8de6274dadcae16839f7"
+      },
+      {
+        "path": "records/independent/eaose-workflow-adjudication/WORKFLOW-CRITERIA.json",
+        "bytes": 10922,
+        "sha256": "190eeb10ffa6ca05d8441fc21f351362d9c3b8de74435da4d7ba034715d2fd0b"
+      },
+      {
+        "path": "records/independent/eaose-workflow-adjudication/ROW-EVIDENCE-IMPACT.json",
+        "bytes": 580457,
+        "sha256": "45daec54945d6a8d5fe2a89bc84e9485818a1a88ee24ec62760614aab47eb024"
+      },
+      {
+        "path": "records/independent/eaose-workflow-adjudication/MEMORY-EVIDENCE-IMPACT.json",
+        "bytes": 38142,
+        "sha256": "09af2a32f67a0a99f24606f132850ee5cf79e8393cccd1dbfe428702580f16fb"
+      },
+      {
+        "path": "records/independent/eaose-workflow-adjudication/READ_MASK.json",
+        "bytes": 83717,
+        "sha256": "e5f6c6ffdbee40198ea322727cb8446d63158283a5ee5ea6cf80883a7bc895bd"
+      },
+      {
+        "path": "records/independent/eaose-workflow-adjudication/FINDINGS.json",
+        "bytes": 18304,
+        "sha256": "144b479aadb5b06d80ca6ff9291cca6580e1cdd1496b6cd8985f8749f4a2398f"
+      },
+      {
+        "path": "records/independent/eaose-workflow-adjudication/SEAL.json",
+        "bytes": 6247,
+        "sha256": "f45f364179569eddeb8b8e7440d191348971202b7c560b9e0e7a54a655d0e094"
+      }
+    ],
+    "W15": [
+      {
+        "path": "records/independent/eaa/current-addendum/CURRENT-SOURCE-AND-BWP.md",
+        "bytes": 13178,
+        "sha256": "f95f6fce69d7335821f6d3db2cdee904eec9f96cfc2cd4f94fbd0c59570b3b93"
+      },
+      {
+        "path": "records/independent/eaa/current-addendum/SEAL.json",
+        "bytes": 23699,
+        "sha256": "18ce61c9f690f63102996a90b5ace4710ed1e2d60f9c4c55891ff5d58c747541"
+      }
+    ],
+    "W16": [
+      {
+        "path": "records/independent/synthesis/REPORT.md",
+        "bytes": 28798,
+        "sha256": "8c3c3520256d46fb0199c051c6c8bb54a78b78b1d039cc608a6d8e8c996eee11"
+      },
+      {
+        "path": "records/independent/synthesis/FINDINGS.json",
+        "bytes": 12888,
+        "sha256": "e1f25b801375d24bddccd2734b2b3022ca37b75a75350c2463912aedc8ed0bd2"
+      },
+      {
+        "path": "records/independent/synthesis/READ_MASK.json",
+        "bytes": 36819,
+        "sha256": "50bb293fae622d52cec9bb6b256111423325f54d3fd7877992954b8e83ea6eca"
+      },
+      {
+        "path": "records/independent/synthesis/SEAL.json",
+        "bytes": 9732,
+        "sha256": "03e6d176ac6b0996a9b3b5b55318b436b44818f7d7a4d4a6527d3b9ed827ad7a"
+      },
+      {
+        "path": "records/independent/synthesis/COMPOSITION-CHALLENGE.json",
+        "bytes": 51302,
+        "sha256": "eac18e66dc31616f2317e52d35c7abefcb6f06fc208b7ee6ad12a737d4f7b7d3"
+      }
+    ],
+    "W17": [
+      {
+        "path": "records/coordination/bwp-7446476959.json",
+        "bytes": 10488,
+        "sha256": "bd50c6cf8e92bb90215c72f7ef14f84d4a5f664274328d21b13d0cc79a238fb8"
+      }
+    ],
+    "W18": [
+      {
+        "path": "records/observations/current-workflow/PRE-OBSERVATION-MANIFEST.json",
+        "bytes": 23502,
+        "sha256": "7c8abf40dd740351361004cd65d8d994c6518c8aac8369777e00590d5f24e61b"
+      },
+      {
+        "path": "records/observations/current-workflow/PRE-OBSERVATION-SUBJECTS.tar.gz",
+        "bytes": 64597,
+        "sha256": "3cd1215f8a437f8ef15176fa8227847d8ffa131786471a7140789c1cb13de959"
+      },
+      {
+        "path": "records/observations/current-workflow/POST-OBSERVATION-MANIFEST.json",
+        "bytes": 12766,
+        "sha256": "292bbd585ed45b26faf85e09041b5dddfba13e177c0ec5fb130d45446fed1ade"
+      },
+      {
+        "path": "records/observations/current-workflow/POST-OBSERVATION-SUBJECT.tar.gz",
+        "bytes": 57331,
+        "sha256": "520cfc12dc5c87db25df7db019fb1ba5b607549801435bedf2868d44299552be"
+      }
+    ],
+    "W19": [
+      {
+        "path": "records/independent/spr-applicability/SPR-APPLICABILITY-REVIEW.md",
+        "bytes": 28561,
+        "sha256": "b449448066371261e86c8386370e1e608f3330219952ad4780bd3853d533ab8e"
+      },
+      {
+        "path": "records/independent/spr-applicability/SEAL.json",
+        "bytes": 2668,
+        "sha256": "0aa0bc04686daf1a7583fb47af21e3501f350998471be580d503f5fc93dc722d"
+      }
+    ],
+    "W20": [
+      {
+        "path": "records/independent/synthesis/SOURCE-CORRESPONDENCE.json",
+        "bytes": 415692,
+        "sha256": "8322ca241737562afec5a9343d4b52a744ebb84c5195e6aa87dd55fbbcfde075"
+      },
+      {
+        "path": "records/independent/synthesis/NATIVE-SUBJECT-CORRESPONDENCE.json",
+        "bytes": 10141,
+        "sha256": "3fc897aef5036ab07b5448a0157331078f8001a2eff654f6f342a8d63cc59132"
+      },
+      {
+        "path": "records/independent/synthesis/GROUP-CHALLENGE-REGISTER.json",
+        "bytes": 115696,
+        "sha256": "c109d27049f81a734895a39c1afeb7518febffe49b14e53e4520cc07d610750e"
+      },
+      {
+        "path": "records/independent/synthesis/CONSEQUENCE-CHALLENGE-REGISTER.json",
+        "bytes": 25077,
+        "sha256": "cdc97c4c4fc28677cad26df863c708b533b928a2cca76b8d215b5f7b3e52fe7b"
+      },
+      {
+        "path": "records/independent/synthesis/INTERFACE-CHALLENGE-REGISTER.json",
+        "bytes": 52540,
+        "sha256": "0f741050825ca3d85006b21788b02d7ee334461565cbb3f432efe14533af3a8a"
+      }
+    ],
+    "W21": [
+      {
+        "path": "records/independent/synthesis/workflow-adjudication/RECEIVING-VERIFICATION.json",
+        "bytes": 150132,
+        "sha256": "c5d9cc7104fdf6269eaf49a0699c6cb914c52288fffc9d8d6831e556e918babb"
+      }
+    ],
+    "W22": [
+      {
+        "path": "records/synthesis/CURRENT-RECEIVING-ADDENDUM.md",
+        "bytes": 12900,
+        "sha256": "43c1696130a2b8728b9f251a2f21558ca803dab2af968ce26392a8329a70b244"
+      }
+    ],
+    "W23": [
+      {
+        "path": "records/independent/synthesis/workflow-adjudication/history/pre-request-key-correction/CORRECTION.json",
+        "bytes": 582,
+        "sha256": "2683afa645ec5e8b163f09f643134be0f4811ada2826bc379a736b6d10108cb4"
+      },
+      {
+        "path": "records/independent/synthesis/workflow-adjudication/history/pre-request-key-correction/RECEIVING-VERIFICATION.json",
+        "bytes": 149996,
+        "sha256": "194ad66ebf9f20f3a66686d1c2cc04494c02561002689a21ab8dea4385b7e763"
+      },
+      {
+        "path": "records/independent/synthesis/workflow-adjudication/history/pre-request-key-correction/verify_receiving.py",
+        "bytes": 10008,
+        "sha256": "4034fcbfe666863cbc329811d899c4cd334532359706d0adb83cbb01a68bd441"
+      }
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "original_relative_path": "successor/05-skill-test.log",
+  "utf8_bytes": 793,
+  "sha256": "c0e4d78d98aacc041a87122dc247452c6bd7eb5a2ea6d788b756cd66fd363715",
+  "body": "bootstrap-route: verified source owner; semantic reserve 752 bytes >= 741\ncheck-skill-bootstrap-budget: ok (401 lines, 21248 bytes; budget 450 lines/22000 bytes)\nbootstrap-control: under-ceiling-one-byte-reserve\nbootstrap-control: complete-progressive-route\nbootstrap-control: route-fixture-neutral-spacing\nbootstrap-control: missing-trigger-reference-still-present\nbootstrap-control: commented-trigger\nbootstrap-control: quoted-trigger\nbootstrap-control: inert-trigger\nbootstrap-control: wrong-owner-route\nbootstrap-control: inert-run-root-edge-with-stage-owner-retained\nbootstrap-control: equivalent-route-reflow\nbootstrap-control: missing-owner\nbootstrap-control: wrong-version-owner\nbootstrap-control: mixed-owner\nbootstrap-control: restored-complete-route\nskill-bootstrap-budget.test: ok\n"
+}

@@ -1,0 +1,98 @@
+{
+  "schema": "ama.spr-applicability.patch-reconstruction.v1",
+  "baseline": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+  "merge": "e8019e861e547e620f4ec81785692e51e8836d80",
+  "method": "Complete before/after GitHub file payloads were fetched. UTF8 byte counts and returned blob IDs matched complete tree entries. PR340 validated-path patches were applied in memory to baseline text and reconstructed current text exactly. This is source comparison, not execution of repository tests.",
+  "receipts": [
+    {
+      "path": "scripts/check-durable-identities.py",
+      "beforeBlob": "a7a226ac86c0439aa8ed6a81d48632df6432a54e",
+      "afterBlob": "ed774d4bf8dc23fed99ce7c4fb632f22013e8c84",
+      "beforeBytes": 7839,
+      "afterBytes": 7964,
+      "beforeTreeMatch": true,
+      "afterTreeMatch": true,
+      "exactPatchReconstruction": true
+    },
+    {
+      "path": "scripts/check-helper-reachability.sh",
+      "beforeBlob": "12c11b9a0ff1d2d1ee1e0a9c6ad71d97025f5987",
+      "afterBlob": "ffebb4e87a6c998c2ecc69634eee7d6888ad99d9",
+      "beforeBytes": 48886,
+      "afterBytes": 49158,
+      "beforeTreeMatch": true,
+      "afterTreeMatch": true,
+      "exactPatchReconstruction": true
+    },
+    {
+      "path": "scripts/check-public-claim-boundaries.sh",
+      "beforeBlob": "654cee82091cacad72fd78f3794e587e5acc21ca",
+      "afterBlob": "128751f04513cff8acc718338ed92b2a4432733f",
+      "beforeBytes": 17129,
+      "afterBytes": 17880,
+      "beforeTreeMatch": true,
+      "afterTreeMatch": true,
+      "exactPatchReconstruction": true
+    },
+    {
+      "path": "scripts/portal-event-capture.py",
+      "beforeBlob": "6688607590b54e992bc93508d357fbd9c21b5aa1",
+      "afterBlob": "606ffd413cb7502bdf5f2e9edfa2965b02dbf32b",
+      "beforeBytes": 59797,
+      "afterBytes": 60314,
+      "beforeTreeMatch": true,
+      "afterTreeMatch": true,
+      "exactPatchReconstruction": true
+    },
+    {
+      "path": "skills/implementaudit/references/identity-namespaces.json",
+      "beforeBlob": "4aaafbf4663b8bee799ed75097f87f8562c568c4",
+      "afterBlob": "52361d3bcb7a907fe032b3463105605dbef2e84d",
+      "beforeBytes": 1265,
+      "afterBytes": 1358,
+      "beforeTreeMatch": true,
+      "afterTreeMatch": true,
+      "exactPatchReconstruction": true
+    },
+    {
+      "path": "skills/implementaudit/scripts/resolve-durable-identity.py",
+      "beforeBlob": "606cf1d6641397c76a6d820bfb939e772f3bbe2b",
+      "afterBlob": "49ea963c5e28aa714485302a6473449326af8a3c",
+      "beforeBytes": 6787,
+      "afterBytes": 7389,
+      "beforeTreeMatch": true,
+      "afterTreeMatch": true,
+      "exactPatchReconstruction": true
+    },
+    {
+      "path": "tests/docs-portal.test.sh",
+      "beforeBlob": "3d7342b9e9bdb3c5095ca13a0459b74ff183d210",
+      "afterBlob": "dc33aaa98f0e1352ec0d58cbe925e4e76ec6fb07",
+      "beforeBytes": 59636,
+      "afterBytes": 61153,
+      "beforeTreeMatch": true,
+      "afterTreeMatch": true,
+      "exactPatchReconstruction": true
+    },
+    {
+      "path": "tests/durable-identity-contract.test.sh",
+      "beforeBlob": "3e37f8f0088b4a3b664c70eb103c3553ae7d34bc",
+      "afterBlob": "583bef973dd7b45492f6c72e21d8a6c95e8fe522",
+      "beforeBytes": 9977,
+      "afterBytes": 11843,
+      "beforeTreeMatch": true,
+      "afterTreeMatch": true,
+      "exactPatchReconstruction": true
+    },
+    {
+      "path": "tests/work-graph-verifier-cases.py",
+      "beforeBlob": "1da59902c3b4b0e02bee95b5a01517a3ff147a35",
+      "afterBlob": "a363b4cb9e6b5048070661b4ab582399d2013d91",
+      "beforeBytes": 173891,
+      "afterBytes": 173945,
+      "beforeTreeMatch": true,
+      "afterTreeMatch": true,
+      "exactPatchReconstruction": true
+    }
+  ]
+}

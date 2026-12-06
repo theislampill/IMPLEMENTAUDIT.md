@@ -1219,6 +1219,32 @@ unsupported_classes = (
     ("This package supports auto-" + "install.", "auto-" + "install claim"),
     ("Attestation " + "generated.", "attestation claim"),
 )
+
+# The preserved checksum statement explicitly denies stronger evidence. Only
+# that complete clause is permitted; separate or extended positive claims must
+# still fail, including in the Markdown archive form that exposed the defect.
+checksum_denial = (
+    "Checksums establish integrity; not signatures, provenance, marketplace "
+    "installation or universal " + "host support"
+)
+unsupported_host = "This package provides universal " + "host support."
+for kind in ("html", "json", "md"):
+    checks.extend([
+        (checksum_denial, True, "universal host", kind),
+        ("| Evidence | " + checksum_denial + " |", True, "universal host", kind),
+        (checksum_denial.upper(), True, "universal host", kind),
+        (unsupported_host, False, "universal host", kind),
+        (unsupported_host + " " + checksum_denial + ".", False, "universal host", kind),
+        (checksum_denial + ". " + unsupported_host, False, "universal host", kind),
+        (checksum_denial.replace("not signatures", "signatures"), False, "universal host", kind),
+        (checksum_denial + " is advertised.", False, "universal host", kind),
+    ])
+    for unsupported, reason in unsupported_classes:
+        checks.extend([
+            (unsupported + " " + checksum_denial + ".", False, reason, kind),
+            (checksum_denial + ". " + unsupported, False, reason, kind),
+        ])
+
 for scientific_example in [*scientific_examples[13:], scientific_separation]:
     for unsupported, reason in unsupported_classes:
         for kind in ("html", "json"):
@@ -1260,12 +1286,17 @@ with tempfile.TemporaryDirectory(prefix="claim-language-") as directory:
     )
     assert baseline.returncode == 0, ("unchanged source anchors", baseline.stdout, baseline.stderr)
     for number, (text, allowed, reason, kind) in enumerate(checks, start=1):
-        relative = ("docs/portal/pages/claim-language-case.html" if kind == "html"
-                    else "docs/research/claim-language-case.json")
+        relative = {
+            "html": "docs/portal/pages/claim-language-case.html",
+            "json": "docs/research/claim-language-case.json",
+            "md": "docs/reviews/claim-language-case.md",
+        }[kind]
         fixture = fixture_root / relative
         fixture.parent.mkdir(parents=True, exist_ok=True)
-        fixture.write_text("<p>" + text + "</p>\n" if kind == "html"
-                           else json.dumps({"counterexample": text}) + "\n", encoding="utf-8")
+        payload = ("<p>" + text + "</p>\n" if kind == "html" else
+                   json.dumps({"counterexample": text}) + "\n" if kind == "json" else
+                   text + "\n")
+        fixture.write_text(payload, encoding="utf-8")
         result = subprocess.run(
             ["bash", "scripts/check-public-claim-boundaries.sh"],
             cwd=fixture_root, capture_output=True, text=True,

@@ -1,0 +1,72 @@
+{
+  "schema": "ama-spr-delivered-report-custody-recovery/1",
+  "recovered_at_utc": "2026-12-06T04:32:30.676147+00:00",
+  "recovery_agent": "/root/ama_spr_receipt_recovery",
+  "original_reviewer": "/root/ama_spr_actual_main_receiving",
+  "scope": "Newly persisted complete carrier of an already delivered independent report and exact reacquisition of its decoded log. No new qualification, scientific/native investigation, acceptance or closure.",
+  "report_source": {
+    "kind": "Complete inherited parent-conversation final message",
+    "title": "Independent AMA receiving report: SPR actual-main canonical run 47573637067",
+    "complete_message_available": true,
+    "original_report_file": "None; original child explicitly worked while host was offline and claimed no saved files.",
+    "original_report_file_sha256": "NOT_SUPPLIED_NOT_INVENTED",
+    "current_carrier": "REPORT.md",
+    "current_carrier_identity": {
+      "bytes": 37910,
+      "sha256": "f0351255ac29823dd9ba39f9afc4138ef583cf2efc279e5e72ed57a16987bc18"
+    },
+    "file_readback": "Complete decoded file equals the full transcribed body supplied to apply_patch, including final LF.",
+    "original_chat_transport_identity": "No raw chat-provider serialization or original on-disk file hash is asserted."
+  },
+  "log_source": {
+    "endpoint": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/actions/jobs/145841899170/logs",
+    "identity": {
+      "bytes": 710105,
+      "sha256": "3aaa7d97296ea9c88a92ccff7a88b23fcd7160f574cdb6f9f67e1e29b51552d9"
+    },
+    "exact_prior_received_identity_recovered": true,
+    "raw_tool_response": {
+      "path": "raw-fetch-response.json",
+      "bytes": 730739,
+      "sha256": "db4acbe3dfbab1934f318a48fcedab2fad1c8683f666d35f390c55ba47750c5b"
+    },
+    "limits": "Connector-decoded string serialized to UTF8; preserved U+FFFD is not invented original HTTP-byte recovery."
+  },
+  "transcription_completeness": {
+    "all_numbered_sections": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "complete_wrapper_rows": 91,
+    "step_rows": 13,
+    "skip_summary_rows": 49,
+    "skip_occurrences_sum": 198,
+    "named_skip_reason_rows": 15,
+    "named_skip_occurrences_sum": 38,
+    "full_tables_and_limit_text_retained": true,
+    "meaning": "Mechanical transcription shape checks only; not new tests or independent confirmations of reported science/behavior."
+  },
+  "read_mask": {
+    "complete_prior_delivered_report": "Read and transcribed in full from the actual inherited final message.",
+    "complete_current_log": "Fetched once for exact custody identity and byte/special-character verification.",
+    "fresh_cognitive_reread_of_every_raw_log_line": false,
+    "new_github_source_or_candidate_report_review": false,
+    "new_run_or_job_status_currentness_read": false,
+    "new_qualification_or_tests": 0,
+    "external_writes": 0,
+    "source_mutations": 0,
+    "local_owned_writes": "Only records/spr-actual-main-recovery/**"
+  },
+  "original_cutoff_preserved": "Original report currentness and no-local-file statements retain their original receiving-time scope. This recovery carrier and log reacquisition have the separate later timestamp above.",
+  "instrument_history": "The initial receipt labeled a34-character first-line prefix as first_timestamp and therefore included the start of Current. The original receipt is preserved in history; only the metadata field extraction was corrected. Log bytes and qualified evidence are unchanged.",
+  "known_recovery_gap": "Original ephemeral reviewer parser/session objects and raw individual tool responses other than the reacquired complete log response were not previously saved and are not reconstructed. Their method/corrections/results survive in the complete delivered report; the actual log is recovered exactly."
+}

@@ -590,6 +590,32 @@ limit. It cannot determine why an author edited packaged text.
   checks adjacent builder substitutions. A valid fingerprint supplies no
   host activation, obligation satisfaction or execution authority.
 
+- SSS V36 derives from V31 and binds the package source-link correction through
+  its own base/execution selectors and exact held-loader pair. It preserves
+  V31 and earlier tuples, runtime/provider policies and native constraints.
+  The source-only test receives immutable V31 loader/builder bytes and refuses
+  current/frozen builder substitution in both directions. V32–V35 belong to
+  concurrent DG18 work and are not imported by this SSS tuple. Later composition
+  must bind its actual combined bytes; source receiving grants no C5 execution.
+
+- BWP V37 (`R5_BWP_UNRESOLVED_SOURCE_REVISION`) derives the exact SSS V36
+  selection and changes only the current completion/compiler source pins. Its
+  own held-loader pair selects those bytes; all SSS base, execution, provider,
+  producer and directory-validation policies remain unchanged. V36 and earlier
+  declarations stay frozen. Historical controls receive exact pre-BWP donor
+  bytes; independently mixed compiler/completion and held-loader drift refuse.
+  Canonical47612042376's original stale-member failure remains evidence. Source
+  receiving supplies no provider, original C5, JOIN or native admission credit.
+
+- Trifecta V38 (`R5_TRIFECTA_METADATA_SOURCE_REVISION`) derives V37 and binds
+  the metadata-admission builder and release wrapper through new base/execution
+  selectors and its own held-loader pair. V37's other source, runtime, provider
+  and directory-validation policies are unchanged. V36/V37 and earlier tuples
+  keep their exact selections and producer bytes in test fixtures; independent
+  builder/wrapper substitutions in both directions and captured/held-source
+  drift refuse. This is source preparation only; AMA final delivery, canonical
+  qualification and independent receiving remain separate gates.
+
 ## FINITE-REGISTRY-HISTORICAL-INPUTS
 
 - Sources: `tests/work-graph-historical-fixture.py`,
@@ -899,7 +925,7 @@ limit. It cannot determine why an author edited packaged text.
 - Dimensions: original issuance identity, current closed source observation, affected subject, retained fence, pending result custody and journal acceptance. A source observation alone does not commit a result.
 - Guard and transition: a newly observed `INTERRUPTION` fences older issued results for that subject in the same campaign, root and original scope after source, compiler and journal readback close. The live consumer retains the fence across later events. An outstanding independent result can still be accepted through its original issuance. A newly recomputed issuance has its own graph and event identity.
 - Failure and recovery: invalid source readback cannot establish a fence. A fenced result cannot change the journal. Pending custody continues to hold the subject and cannot be released by the interruption. No interruption history unavailable to this consumer is inferred. A new consumer cannot adopt in-memory issuances from a predecessor. Dead stale issuances retain the existing bounded lifetime of the portable consumer.
-- Control: the interruption tests in [`work-graph-completion-cases.py`](tests/work-graph-completion-cases.py) exercise the affected and unaffected subjects, later event replacement, original scope and pending custody. Host L4 actuation and C5 source-tuple integration remain separate. The current hosted loader's held source tuple and frozen historical tuples still pin their selected prior completion bytes.
+- Control: the interruption tests in [`work-graph-completion-cases.py`](tests/work-graph-completion-cases.py) exercise the affected and unaffected subjects, later event replacement, original scope and pending custody. Host L4 actuation and C5 execution remain separate. The BWP V37 hosted source successor selects the current completion/compiler through its own held-loader pair; frozen historical tuples retain their prior bytes and refuse mixed current members.
 
 ### DG16 native archive JOIN
 

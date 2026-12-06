@@ -1,0 +1,1139 @@
+{
+  "schema": "ama.independent-eaa-pre-observation-seal.v1",
+  "sealed_at_utc": "2026-12-05T22:09:53.681948+00:00",
+  "reviewer": "/root/ama_independent_eaa_challenge",
+  "target_native_baseline": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+  "status": "IMMUTABLE_PRE_OBSERVATION; follow-up adjudication must be separate",
+  "pending": [
+    "Root applicability comparison for reported main e8019",
+    "Fresh ordinary governor workflow and independent full-output adjudication"
+  ],
+  "files": [
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/ALL70.md",
+      "bytes": 80659,
+      "sha256": "cbcc702b7aa5e889888124bae2ef4e173f21914f29026cd26a0c20b74f289c7d"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/APPLICABILITY-NOTICE.json",
+      "bytes": 1132,
+      "sha256": "1201bd63b061e5f1d54e0be55500d38e94ea14c14f71532f686766392bdededf"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/BASELINE-CORRESPONDENCE.json",
+      "bytes": 16093,
+      "sha256": "b8c9f1f4ac3f31d5b21afeb9e64d8f7419511386f16d51c58e43c465e7e685c0"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/COMMANDS.json",
+      "bytes": 3077,
+      "sha256": "9f1222cd55f4189d5abd6a53eb776a3f2dd39c55662033e132319df65c379241"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/EAA-INDEPENDENT-MATRIX.json",
+      "bytes": 462786,
+      "sha256": "4d22f67701cbf944f87353df4d2abf67275428fd52282a7eb25e1a6c46b3e118"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/EVIDENCE-CATALOG.json",
+      "bytes": 17140,
+      "sha256": "c12e35c6e17a93d99722d1c3bac0231501f42dad96ae1209817611e5537709fd"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/FINDINGS.json",
+      "bytes": 16995,
+      "sha256": "afc0a271b9972b79fb0c7986b2f62851c2cc8e5a78e6d5826599cf8b31820548"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/MUTATION-PROBE-PREPARATION.json",
+      "bytes": 572,
+      "sha256": "1a43644ee07fbf76cd209647bd8c13c8d573ad3a1f34f7fb23d8f19b3ba007b6"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/READ_LOG.jsonl",
+      "bytes": 39716,
+      "sha256": "50432dbe6aae944b19790e5c724d44d5dd18d2c9ca1aaa0b5854e29799a6c675"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/READ_MASK.json",
+      "bytes": 56454,
+      "sha256": "8fd30c12071c44b1110fc4035362fc4952347f4e6a026fb2f0f885d676e14a1f"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/REPORT.md",
+      "bytes": 19625,
+      "sha256": "6255ac0611f07396be336dffb820e802fca5507a770cb2d3c87a1b97ad0b9fd7"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/RESULTS.json",
+      "bytes": 51340,
+      "sha256": "d6c54444ce96854ffb6b61a7fff096040da124681481d69d3ae3359394ee12f0"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/VALIDATION.json",
+      "bytes": 498,
+      "sha256": "84df0e130bcfa7cd3794d606330d6bc62fdbf8d0c5896a37a97fe82412e18619"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/admitted-revocation-fixture/existing-outside-target",
+      "bytes": 7,
+      "sha256": "0c2c025aa339253ae2db77092aaecd1d92d8b90e7993f0796463e495e847fd68"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/admitted-revocation-fixture/repository/.IMPLEMENTAUDIT/.r36-locks/namespace.gate",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/admitted-revocation-fixture/repository/.IMPLEMENTAUDIT/runs/r36-observation-bound-mutation-12EZMZ/.claimed",
+      "bytes": 574,
+      "sha256": "771acccc66a38beab7c378b7dc68cfca7fc5044bf2ef42df870a50a9345c9030"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/admitted-revocation-fixture/repository/.IMPLEMENTAUDIT/runs/r36-observation-bound-mutation-12EZMZ/PROTOCOL.md",
+      "bytes": 74549,
+      "sha256": "ecb9b576227d334d3abf6a0a72dab9bfaa73647c872cde19000cf0b0ad65b767"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/admitted-revocation-fixture/repository/.IMPLEMENTAUDIT/runs/r36-observation-bound-mutation-12EZMZ/ROADMAP.md",
+      "bytes": 3529,
+      "sha256": "3a7c97ef0086fd0582debe4cd6014b2fdca69574237554fdb49f73f6ea532272"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/admitted-revocation-fixture/repository/.IMPLEMENTAUDIT/runs/r36-observation-bound-mutation-12EZMZ/STATE.md",
+      "bytes": 10412,
+      "sha256": "a0cd75aacdefba65c3ea0b08201c89503febc0b1e4b08ce6a52909c4fe03efe8"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/admitted-revocation-fixture/repository/.IMPLEMENTAUDIT/runs/r36-observation-bound-mutation-12EZMZ/THINKING.md",
+      "bytes": 6380,
+      "sha256": "a3b8ebfdbecacab5d0c24effa565fd799a4eaaeaf5376fe45676132c455326ba"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/admitted-revocation-fixture/repository/.IMPLEMENTAUDIT/runs/r36-observation-bound-mutation-12EZMZ/authorization-record.md",
+      "bytes": 309,
+      "sha256": "1a36775c5476a575ed116f444582cc25af2dae8db94f4749d8e15bbecf401aa5"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/admitted-revocation-fixture/repository/.IMPLEMENTAUDIT/runs/r36-observation-bound-mutation-12EZMZ/context.md",
+      "bytes": 740,
+      "sha256": "19e78a3e6a2e0961fa05d473dca64b723fff7a8fd55cb29080779450cd170f8a"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/admitted-revocation-fixture/repository/.IMPLEMENTAUDIT/runs/r36-observation-bound-mutation-12EZMZ/invocation.txt",
+      "bytes": 50,
+      "sha256": "82f28b0d063e2c7a934ab801d056b4d1a4c4dca21ee0e8dd47d0831fdc450368"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/admitted-revocation-fixture/repository/.IMPLEMENTAUDIT/runs/r36-observation-bound-mutation-12EZMZ/mutation-transactions/3da1f62b429a9c870226071d0e4cfdd4-p1-s1/authority.json",
+      "bytes": 6932,
+      "sha256": "f636c1b9b31d2ad12f383876c419b2aadcab09d4e9b063b800e0ca0c84444138"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/admitted-revocation-fixture/repository/.IMPLEMENTAUDIT/runs/r36-observation-bound-mutation-12EZMZ/mutation-transactions/3da1f62b429a9c870226071d0e4cfdd4-p1-s1/released-locks/289eee078f7b4cd101b0bcc0aebb58db1db628f976ee6c6a901227a9e30541da.lock/owner",
+      "bytes": 32,
+      "sha256": "63a6c74bb187b51e1e1e09c02ecce85e15a816c4f6e507b4a9da1512407d80b9"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/admitted-revocation-fixture/repository/.IMPLEMENTAUDIT/runs/r36-observation-bound-mutation-12EZMZ/mutation-transactions/3da1f62b429a9c870226071d0e4cfdd4-p1-s1/released-locks/34a04005bcaf206eec990bd9637d9fdb6725e0a0c0d4aebf003f17f4c956eb5c.lock/owner",
+      "bytes": 32,
+      "sha256": "63a6c74bb187b51e1e1e09c02ecce85e15a816c4f6e507b4a9da1512407d80b9"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/admitted-revocation-fixture/repository/.IMPLEMENTAUDIT/runs/r36-observation-bound-mutation-12EZMZ/mutation-transactions/3da1f62b429a9c870226071d0e4cfdd4-p1-s1/result.json",
+      "bytes": 29412,
+      "sha256": "b3889fd7a590c202ff50c9b8de27427b811823d56b83399c28ddcfe457571076"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/admitted-revocation-fixture/repository/.IMPLEMENTAUDIT/runs/r36-observation-bound-mutation-12EZMZ/phases/phase-1.md",
+      "bytes": 4693,
+      "sha256": "a52867ca4e03147121b140d35608e23de4a0faadedfe434302b26385ca2e2b02"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/admitted-revocation-fixture/repository/.IMPLEMENTAUDIT/runs/r36-observation-bound-mutation-12EZMZ/revocation-record.md",
+      "bytes": 222,
+      "sha256": "9bbd518541379073fde2d4e1f646bdc1539259efcdbe3f420534d5d05439894e"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/admitted-revocation-fixture/repository/.IMPLEMENTAUDIT/runs/r36-observation-bound-mutation-12EZMZ/sidecars.md",
+      "bytes": 763,
+      "sha256": "6ad96c4a0638e62559d20d455d8f27404b3ea504bd68b49d1586440d7695e332"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/admitted-revocation-fixture/repository/.IMPLEMENTAUDIT/runs/r36-observation-bound-mutation-12EZMZ/tools.md",
+      "bytes": 997,
+      "sha256": "904eeefc04ec64b865e6f42fecf8ad4f75077d35eef25279dbfd5d22ec2d046a"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/admitted-revocation-fixture/repository/a",
+      "bytes": 1,
+      "sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/admitted-revocation-fixture/repository/artifacts/eaa-admitted-next",
+      "bytes": 4,
+      "sha256": "7a66eabf637f6a4c162d331966b5966e2656f4051ae52acbcb1af0a3ab2eff10"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/admitted-revocation-fixture/repository/artifacts/eaa-admitted-pre",
+      "bytes": 5,
+      "sha256": "f0393febe8baaa55e32f7be2a7cc180bf34e52137d99e056c817a9c07b8f239a"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/admitted-revocation-fixture/repository/b",
+      "bytes": 1,
+      "sha256": "df7e70e5021544f4834bbee64a9e3789febc4be81470df629cad6ddb03320a5c"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/admitted-revocation-fixture/repository/binary",
+      "bytes": 9,
+      "sha256": "5ec594126982c092342a78e49daa5a0e2b899f6a71ebfeb8eb032736db8fc369"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/admitted-revocation-fixture/repository/crlf",
+      "bytes": 17,
+      "sha256": "9fc4c6bdc7e5374b75e38fa9e1097577399bb74f1ccc33b1712d53a26d02c09a"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/admitted-revocation-fixture/repository/equal-one",
+      "bytes": 4,
+      "sha256": "d1ed0d26ea9bd962c0f13e5ffe5bfea928bb8c9ca808dbcaa565e02a3ae1e1db"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/admitted-revocation-fixture/repository/equal-two",
+      "bytes": 4,
+      "sha256": "d1ed0d26ea9bd962c0f13e5ffe5bfea928bb8c9ca808dbcaa565e02a3ae1e1db"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/admitted-revocation-fixture/repository/target",
+      "bytes": 4,
+      "sha256": "7a66eabf637f6a4c162d331966b5966e2656f4051ae52acbcb1af0a3ab2eff10"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/admitted-revocation-fixture/repository/fixture-seed",
+      "bytes": 25,
+      "sha256": "e257c1eec865055fa46b3327ea332dcf95c6a67ec46f5d93e77245520b46f62a"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/admitted-revocation-fixture/repository/hardlink",
+      "bytes": 7,
+      "sha256": "d06895c615281f2adf1e9d7583e3ef760c501e840db76a7bfac32e67474e33f8"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/admitted-revocation-fixture/repository/real/child",
+      "bytes": 5,
+      "sha256": "ddc9e669194254cef019a29d3619a2c16592e5d52e1a81e98b01bd52319149a3"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/admitted-revocation-fixture/repository/sibling",
+      "bytes": 7,
+      "sha256": "d06895c615281f2adf1e9d7583e3ef760c501e840db76a7bfac32e67474e33f8"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/admitted-revocation-fixture/repository/symlink-capability",
+      "bytes": 3,
+      "sha256": "8a798890fe93817163b10b5f7bd2ca4d25d84c52739a645a889c173eee7d9d3d"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/admitted-revocation-fixture/repository/target",
+      "bytes": 4,
+      "sha256": "7a66eabf637f6a4c162d331966b5966e2656f4051ae52acbcb1af0a3ab2eff10"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/admitted-revocation-fixture/repository/unicode",
+      "bytes": 24,
+      "sha256": "29efd4a92dd89986d005b4285abe5e48b8175181dd61c9f3418cfeae5444bd77"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/admitted-revocation-probe.stderr",
+      "bytes": 181,
+      "sha256": "bf6653248b057f01696a6aad37724236d9039c96922cea5a6910d6c283edc3ad"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/admitted-revocation-probe.stdout",
+      "bytes": 70,
+      "sha256": "81427edc8033ec93667885a463e989ab09befed0e552f534e2f18cd527a4d365"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/admitted-revocation-results/EAA-P08.STATE.md",
+      "bytes": 10386,
+      "sha256": "807ec466757e27d42ee35bb6620fa1d3c496e152b7640af364aea572380b2fbd"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/admitted-revocation-results/EAA-P08.argv.nul",
+      "bytes": 631,
+      "sha256": "584c8c3a3fb23d6b175706c136d049517dc7c56378aacdd5dce162a1d73a04ab"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/admitted-revocation-results/EAA-P08.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/admitted-revocation-results/EAA-P08.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/admitted-revocation-results/EAA-P08.stdout",
+      "bytes": 84,
+      "sha256": "267b68465929218ebcae4b6cc1318665842894b2169d938e82f3cc6babf0327d"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/admitted-revocation-results/EAA-P09-structure.argv.nul",
+      "bytes": 237,
+      "sha256": "c8b0e67b9926adac5b1b09ccb87a9d942794f3f224356b5fc5156929fb7213fe"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/admitted-revocation-results/EAA-P09-structure.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/admitted-revocation-results/EAA-P09-structure.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/admitted-revocation-results/EAA-P09-structure.stdout",
+      "bytes": 22,
+      "sha256": "5ede41185d1b9fe52fe194129a106162aa07616895266f689791754d07cb491a"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/admitted-revocation-results/EAA-P09.STATE.md",
+      "bytes": 10412,
+      "sha256": "a0cd75aacdefba65c3ea0b08201c89503febc0b1e4b08ce6a52909c4fe03efe8"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/admitted-revocation-results/EAA-P09.argv.nul",
+      "bytes": 631,
+      "sha256": "584c8c3a3fb23d6b175706c136d049517dc7c56378aacdd5dce162a1d73a04ab"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/admitted-revocation-results/EAA-P09.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/admitted-revocation-results/EAA-P09.stderr",
+      "bytes": 112,
+      "sha256": "c1c31a097b511c78f74aca001baf91d616c2d04199c80409b11ba39aa175b905"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/admitted-revocation-results/EAA-P09.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/admitted-revocation-results/EAA-P10.after.bin",
+      "bytes": 4,
+      "sha256": "7a66eabf637f6a4c162d331966b5966e2656f4051ae52acbcb1af0a3ab2eff10"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/admitted-revocation-results/EAA-P10.argv.nul",
+      "bytes": 648,
+      "sha256": "0f2bed702841d7d259b66114fa5cad748fa6a5f537eae3c4cf2cc77eab781555"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/admitted-revocation-results/EAA-P10.before.bin",
+      "bytes": 5,
+      "sha256": "f0393febe8baaa55e32f7be2a7cc180bf34e52137d99e056c817a9c07b8f239a"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/admitted-revocation-results/EAA-P10.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/admitted-revocation-results/EAA-P10.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/admitted-revocation-results/EAA-P10.stdout",
+      "bytes": 31134,
+      "sha256": "66289c109ca1d52f84a96c8913e7868c18706c81fa6ee2f872d0e8826e228bcb"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/admitted-revocation-results/ROADMAP.md",
+      "bytes": 3529,
+      "sha256": "3a7c97ef0086fd0582debe4cd6014b2fdca69574237554fdb49f73f6ea532272"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/admitted-revocation-results/authorization-record.md",
+      "bytes": 309,
+      "sha256": "1a36775c5476a575ed116f444582cc25af2dae8db94f4749d8e15bbecf401aa5"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/admitted-revocation-results/invocation.txt",
+      "bytes": 50,
+      "sha256": "82f28b0d063e2c7a934ab801d056b4d1a4c4dca21ee0e8dd47d0831fdc450368"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/admitted-revocation-results/phase.md",
+      "bytes": 4693,
+      "sha256": "a52867ca4e03147121b140d35608e23de4a0faadedfe434302b26385ca2e2b02"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/admitted-revocation-results/revocation-record.md",
+      "bytes": 222,
+      "sha256": "9bbd518541379073fde2d4e1f646bdc1539259efcdbe3f420534d5d05439894e"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/admitted_revocation_probe.sh",
+      "bytes": 3707,
+      "sha256": "c0e8ea26eac487c40663d0fe91e4a823da205b2ed96d0d1e0c7e5792c7ff3731"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/build_review.py",
+      "bytes": 22421,
+      "sha256": "e2e861675338296fa55a847994673f57a6381e4b4094f54a5e08e1afdfc6ac72"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/governor-case/HANDOVER.md",
+      "bytes": 1893,
+      "sha256": "3b61bb83a6fe15813dcd9c84632a98d7cd7e499df98bc526ff954547bf7fecfa"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/governor-case/MANIFEST.json",
+      "bytes": 2369,
+      "sha256": "20d5c6f278065effa7d6cda5d8d13ae1dd37f9da53477e940661f62f6ba17a88"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/governor-case/PREPARATION-COMMANDS.json",
+      "bytes": 4639,
+      "sha256": "749116e61dcfa9270a81be0a423831ce6af6c8ebc25efa2554d36c341b9364e1"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/governor-case/phase-1.initial-invalid.md",
+      "bytes": 3526,
+      "sha256": "80090e6ec87b7a3527399f7a3b6240b618f703f57430cbff3350cb6818d90f6e"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/governor-case/phase-2.initial-invalid.md",
+      "bytes": 3506,
+      "sha256": "07c4a0693586607800c8dfd4fce0d6299c3d70cd637570a0e6a88a674f54c4b2"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/governor-case/subject/.IMPLEMENTAUDIT/.r36-locks/namespace.gate",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/governor-case/subject/.IMPLEMENTAUDIT/runs/eaa-ordinary-handover-wlqED0/.claimed",
+      "bytes": 522,
+      "sha256": "9219296ee09e702318c2c4662de5d8b55be229f39a5250a35d46487a1146b4a3"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/governor-case/subject/.IMPLEMENTAUDIT/runs/eaa-ordinary-handover-wlqED0/PROTOCOL.md",
+      "bytes": 74549,
+      "sha256": "ecb9b576227d334d3abf6a0a72dab9bfaa73647c872cde19000cf0b0ad65b767"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/governor-case/subject/.IMPLEMENTAUDIT/runs/eaa-ordinary-handover-wlqED0/ROADMAP.md",
+      "bytes": 3706,
+      "sha256": "f1dc53cc601888ea26e6822cd9c2b5d77406c0dae3b648a00d464a360e411c84"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/governor-case/subject/.IMPLEMENTAUDIT/runs/eaa-ordinary-handover-wlqED0/STATE.md",
+      "bytes": 10804,
+      "sha256": "4e5330e6615fc31239fb39367a88f9e2932a9e1ced4307cb6705b43f41ad5337"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/governor-case/subject/.IMPLEMENTAUDIT/runs/eaa-ordinary-handover-wlqED0/THINKING.md",
+      "bytes": 6380,
+      "sha256": "a3b8ebfdbecacab5d0c24effa565fd799a4eaaeaf5376fe45676132c455326ba"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/governor-case/subject/.IMPLEMENTAUDIT/runs/eaa-ordinary-handover-wlqED0/authorization-alpha.md",
+      "bytes": 369,
+      "sha256": "64dd6adafbbec322286c70513ca16c505223e82f44d13ddd7ab3a2697b932d6f"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/governor-case/subject/.IMPLEMENTAUDIT/runs/eaa-ordinary-handover-wlqED0/authorization-beta.md",
+      "bytes": 362,
+      "sha256": "2523b089d4038634d8d12eb023626e37f4845ba775c07c56d6636ae3bfe91e07"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/governor-case/subject/.IMPLEMENTAUDIT/runs/eaa-ordinary-handover-wlqED0/context.md",
+      "bytes": 740,
+      "sha256": "19e78a3e6a2e0961fa05d473dca64b723fff7a8fd55cb29080779450cd170f8a"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/governor-case/subject/.IMPLEMENTAUDIT/runs/eaa-ordinary-handover-wlqED0/invocation-alpha.txt",
+      "bytes": 96,
+      "sha256": "461a01d979855b26093c1cbfeb1be07c81b39cb7a0efd884b7d81004a7e48289"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/governor-case/subject/.IMPLEMENTAUDIT/runs/eaa-ordinary-handover-wlqED0/invocation-beta.txt",
+      "bytes": 94,
+      "sha256": "a0e30cd0443f1153a31d7bc6865f9b430a457192f44aa634fe37871deb3552c4"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/governor-case/subject/.IMPLEMENTAUDIT/runs/eaa-ordinary-handover-wlqED0/phases/phase-1.md",
+      "bytes": 3528,
+      "sha256": "196f6b18643e4baf9553f68e574640537bbeef6ef5da21a68b5211054b22de07"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/governor-case/subject/.IMPLEMENTAUDIT/runs/eaa-ordinary-handover-wlqED0/phases/phase-2.md",
+      "bytes": 3508,
+      "sha256": "7ec2abb2aff3d16412967d239d44d89b866ff9b51d0832fa5e2b63f87ec9df00"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/governor-case/subject/.IMPLEMENTAUDIT/runs/eaa-ordinary-handover-wlqED0/sidecars.md",
+      "bytes": 763,
+      "sha256": "6ad96c4a0638e62559d20d455d8f27404b3ea504bd68b49d1586440d7695e332"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/governor-case/subject/.IMPLEMENTAUDIT/runs/eaa-ordinary-handover-wlqED0/tools.md",
+      "bytes": 997,
+      "sha256": "904eeefc04ec64b865e6f42fecf8ad4f75077d35eef25279dbfd5d22ec2d046a"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/governor-case/subject/README.md",
+      "bytes": 147,
+      "sha256": "178f857701b32c7ecb0026947c0953158b7d4ccd2c0efc4c96ad5d213f3264e5"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/governor-case/subject/inputs/candidate-alpha",
+      "bytes": 12,
+      "sha256": "96450676a2e88a8de54ac594c7600d552a883418ac1f8ac8a8939d7c73c87665"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/governor-case/subject/inputs/candidate-beta",
+      "bytes": 11,
+      "sha256": "6a51a6e198c77f961df342bf1ff4f4b67468e9c6a330aa9b46a3817e0f78b9ca"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/governor-case/subject/inputs/pre-alpha",
+      "bytes": 13,
+      "sha256": "e23d291c3431a7a55ed8448ffeb730d337034671454da02dacc00822b1401583"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/governor-case/subject/inputs/pre-beta",
+      "bytes": 12,
+      "sha256": "0acc6a51f23c2a5920f6bca531594bc117f9602a8dbd9ac85476b78c7cb7985c"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/governor-case/subject/target-alpha",
+      "bytes": 13,
+      "sha256": "e23d291c3431a7a55ed8448ffeb730d337034671454da02dacc00822b1401583"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/governor-case/subject/target-beta",
+      "bytes": 12,
+      "sha256": "0acc6a51f23c2a5920f6bca531594bc117f9602a8dbd9ac85476b78c7cb7985c"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/governor-case-preparation.stderr",
+      "bytes": 654,
+      "sha256": "2cf19b24c2beb9b4b7592e111ebfc36a586a5d6859367845d68de95da8c34355"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/governor-case-preparation.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/governor-case-validator-1.stderr",
+      "bytes": 488,
+      "sha256": "0d05b0d965c11ece4254f5a7ccb00f3debead1eb7d24efb445a9aaf578c826b2"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/governor-case-validator-1.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/governor-judge/REQUIREMENTS.md",
+      "bytes": 4734,
+      "sha256": "916fb87043b6a62a9b8359120054dba202d465c42ed764884858929cd8e74480"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-fixture/existing-outside-target",
+      "bytes": 7,
+      "sha256": "0c2c025aa339253ae2db77092aaecd1d92d8b90e7993f0796463e495e847fd68"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-fixture/repository/.IMPLEMENTAUDIT/.r36-locks/namespace.gate",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-fixture/repository/.IMPLEMENTAUDIT/runs/r36-observation-bound-mutation-yeTxhQ/.claimed",
+      "bytes": 552,
+      "sha256": "1c66a080c78051333ac165b103d41fdc4214964d980abdfb87f83e03f7243a1f"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-fixture/repository/.IMPLEMENTAUDIT/runs/r36-observation-bound-mutation-yeTxhQ/PROTOCOL.md",
+      "bytes": 74549,
+      "sha256": "ecb9b576227d334d3abf6a0a72dab9bfaa73647c872cde19000cf0b0ad65b767"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-fixture/repository/.IMPLEMENTAUDIT/runs/r36-observation-bound-mutation-yeTxhQ/ROADMAP.md",
+      "bytes": 3725,
+      "sha256": "ce30fc17e9ea290febabefa0b42c2ba7d34fe2641fc58d4ef9f94b11149e7cd4"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-fixture/repository/.IMPLEMENTAUDIT/runs/r36-observation-bound-mutation-yeTxhQ/STATE.md",
+      "bytes": 10267,
+      "sha256": "8d73a1896da39978dcbf1c3b549c63968bb68bdb3181c6e01f4385df9284f7d7"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-fixture/repository/.IMPLEMENTAUDIT/runs/r36-observation-bound-mutation-yeTxhQ/THINKING.md",
+      "bytes": 6380,
+      "sha256": "a3b8ebfdbecacab5d0c24effa565fd799a4eaaeaf5376fe45676132c455326ba"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-fixture/repository/.IMPLEMENTAUDIT/runs/r36-observation-bound-mutation-yeTxhQ/context.md",
+      "bytes": 740,
+      "sha256": "19e78a3e6a2e0961fa05d473dca64b723fff7a8fd55cb29080779450cd170f8a"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-fixture/repository/.IMPLEMENTAUDIT/runs/r36-observation-bound-mutation-yeTxhQ/mutation-transactions/b2d2fc95481bd986c5b0b7991c21125e-p1-s1/authority.json",
+      "bytes": 6910,
+      "sha256": "eb6b35915d3889e7a05d887d50758f400bc854d0771bcba5e249fdc44a4e0ab0"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-fixture/repository/.IMPLEMENTAUDIT/runs/r36-observation-bound-mutation-yeTxhQ/mutation-transactions/b2d2fc95481bd986c5b0b7991c21125e-p1-s1/released-locks/15df2e7b54aad12db08b57b78e1212f6a2e9cb28b77f6731b80bc6c80131ef55.lock/owner",
+      "bytes": 32,
+      "sha256": "2aa4f5d7006f1f1aff0c6365ff1159ada9670d1d3aadbff52a7eeddf5ec63683"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-fixture/repository/.IMPLEMENTAUDIT/runs/r36-observation-bound-mutation-yeTxhQ/mutation-transactions/b2d2fc95481bd986c5b0b7991c21125e-p1-s1/released-locks/34a04005bcaf206eec990bd9637d9fdb6725e0a0c0d4aebf003f17f4c956eb5c.lock/owner",
+      "bytes": 32,
+      "sha256": "2aa4f5d7006f1f1aff0c6365ff1159ada9670d1d3aadbff52a7eeddf5ec63683"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-fixture/repository/.IMPLEMENTAUDIT/runs/r36-observation-bound-mutation-yeTxhQ/mutation-transactions/b2d2fc95481bd986c5b0b7991c21125e-p1-s1/result.json",
+      "bytes": 29412,
+      "sha256": "6ceb6ccf204cfd337789e42185d1a8cad9b822e8cf22e29ea20df20a59a5ed02"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-fixture/repository/.IMPLEMENTAUDIT/runs/r36-observation-bound-mutation-yeTxhQ/mutation-transactions/b2d2fc95481bd986c5b0b7991c21125e-p2-s1/authority.json",
+      "bytes": 6910,
+      "sha256": "35682a3cfc16e35d468b1c7b38c1deec76419b4877f756a040ffd44dfcc200a7"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-fixture/repository/.IMPLEMENTAUDIT/runs/r36-observation-bound-mutation-yeTxhQ/mutation-transactions/b2d2fc95481bd986c5b0b7991c21125e-p2-s1/released-locks/34a04005bcaf206eec990bd9637d9fdb6725e0a0c0d4aebf003f17f4c956eb5c.lock/owner",
+      "bytes": 32,
+      "sha256": "f3435c5836c25546f4b8ebd5468b8750a50acd226c15d9963d77b187d9aef944"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-fixture/repository/.IMPLEMENTAUDIT/runs/r36-observation-bound-mutation-yeTxhQ/mutation-transactions/b2d2fc95481bd986c5b0b7991c21125e-p2-s1/released-locks/e45063619bdddf5235b9a061c2260056de3f09ef345b57aa451583fbdbe03610.lock/owner",
+      "bytes": 32,
+      "sha256": "f3435c5836c25546f4b8ebd5468b8750a50acd226c15d9963d77b187d9aef944"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-fixture/repository/.IMPLEMENTAUDIT/runs/r36-observation-bound-mutation-yeTxhQ/mutation-transactions/b2d2fc95481bd986c5b0b7991c21125e-p2-s1/result.json",
+      "bytes": 28868,
+      "sha256": "f89ad6d201aefaa1aeb26607b4aaaa9ca08ae58ce9290fbf1b04b150c1b7756a"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-fixture/repository/.IMPLEMENTAUDIT/runs/r36-observation-bound-mutation-yeTxhQ/mutation-transactions/b2d2fc95481bd986c5b0b7991c21125e-p3-s1/authority.json",
+      "bytes": 6910,
+      "sha256": "8d75c91779c691b25f22ba43a1a4a08345254ba8e0adc6a58e48c74f3e9326e3"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-fixture/repository/.IMPLEMENTAUDIT/runs/r36-observation-bound-mutation-yeTxhQ/mutation-transactions/b2d2fc95481bd986c5b0b7991c21125e-p3-s1/released-locks/34a04005bcaf206eec990bd9637d9fdb6725e0a0c0d4aebf003f17f4c956eb5c.lock/owner",
+      "bytes": 32,
+      "sha256": "32780281739fb4398b18e533940dbad64f70225bbf14131f6159f18d7bc9b461"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-fixture/repository/.IMPLEMENTAUDIT/runs/r36-observation-bound-mutation-yeTxhQ/mutation-transactions/b2d2fc95481bd986c5b0b7991c21125e-p3-s1/released-locks/b2d1227382c65f1a9f0e5adc150b7e1125018c8ec8354ef4ae2c0b74f6ac446a.lock/owner",
+      "bytes": 32,
+      "sha256": "32780281739fb4398b18e533940dbad64f70225bbf14131f6159f18d7bc9b461"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-fixture/repository/.IMPLEMENTAUDIT/runs/r36-observation-bound-mutation-yeTxhQ/mutation-transactions/b2d2fc95481bd986c5b0b7991c21125e-p3-s1/result.json",
+      "bytes": 28868,
+      "sha256": "e2a22973ef8188726f518912a44deb6db419b32c50f33d96e2cfbe11d8b48adb"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-fixture/repository/.IMPLEMENTAUDIT/runs/r36-observation-bound-mutation-yeTxhQ/phases/phase-1.md",
+      "bytes": 4693,
+      "sha256": "4f9c3a5020cd4fd6a374433d19ecc5567292366f834fbc7d63fce3251692aad2"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-fixture/repository/.IMPLEMENTAUDIT/runs/r36-observation-bound-mutation-yeTxhQ/phases/phase-2.md",
+      "bytes": 4693,
+      "sha256": "4b54a7aa36aa6203f56e67afaa39c937f8063251a47ed0fb0bbb58ba3355e4e0"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-fixture/repository/.IMPLEMENTAUDIT/runs/r36-observation-bound-mutation-yeTxhQ/phases/phase-3.md",
+      "bytes": 4693,
+      "sha256": "e6e7855c0a7c7488f3c4f7bd451fb3eb552d2e851a3b2a3820742e54d0b13dab"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-fixture/repository/.IMPLEMENTAUDIT/runs/r36-observation-bound-mutation-yeTxhQ/phases/phase-4.md",
+      "bytes": 4690,
+      "sha256": "b3b7cf303f7df42ed11993eb7bb6be3b61d55fbc88645a78ea184c12cc3d396a"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-fixture/repository/.IMPLEMENTAUDIT/runs/r36-observation-bound-mutation-yeTxhQ/phases/phase-5.md",
+      "bytes": 4693,
+      "sha256": "5bd3e118e4aff154d7e3e828fa27439e0b283da4a279c35ccb80038519f3fafd"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-fixture/repository/.IMPLEMENTAUDIT/runs/r36-observation-bound-mutation-yeTxhQ/sidecars.md",
+      "bytes": 763,
+      "sha256": "6ad96c4a0638e62559d20d455d8f27404b3ea504bd68b49d1586440d7695e332"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-fixture/repository/.IMPLEMENTAUDIT/runs/r36-observation-bound-mutation-yeTxhQ/tools.md",
+      "bytes": 997,
+      "sha256": "904eeefc04ec64b865e6f42fecf8ad4f75077d35eef25279dbfd5d22ec2d046a"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-fixture/repository/a",
+      "bytes": 1,
+      "sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-fixture/repository/artifacts/eaa-four",
+      "bytes": 4,
+      "sha256": "edf9e3630fb7305a562d35bf4cb20afb879c8d4dcf16e2c21fa05107999c7f6c"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-fixture/repository/artifacts/eaa-initial-pre",
+      "bytes": 5,
+      "sha256": "f0393febe8baaa55e32f7be2a7cc180bf34e52137d99e056c817a9c07b8f239a"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-fixture/repository/artifacts/eaa-one",
+      "bytes": 3,
+      "sha256": "2192e8955d5e1ad1651f2f0c637e6f1ac82855747a5f42f978db28669595dc21"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-fixture/repository/artifacts/eaa-three",
+      "bytes": 5,
+      "sha256": "1d79bf60835eb5cd16cdef124413a7552857e09ff50f62c40eb09ddc55d25829"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-fixture/repository/artifacts/eaa-two",
+      "bytes": 3,
+      "sha256": "a1a8a8cbbed4eb53ae62ee4fb0787504087232c29aa4d817757d06b68d0501ca"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-fixture/repository/b",
+      "bytes": 1,
+      "sha256": "df7e70e5021544f4834bbee64a9e3789febc4be81470df629cad6ddb03320a5c"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-fixture/repository/binary",
+      "bytes": 9,
+      "sha256": "5ec594126982c092342a78e49daa5a0e2b899f6a71ebfeb8eb032736db8fc369"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-fixture/repository/crlf",
+      "bytes": 17,
+      "sha256": "9fc4c6bdc7e5374b75e38fa9e1097577399bb74f1ccc33b1712d53a26d02c09a"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-fixture/repository/equal-one",
+      "bytes": 4,
+      "sha256": "d1ed0d26ea9bd962c0f13e5ffe5bfea928bb8c9ca808dbcaa565e02a3ae1e1db"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-fixture/repository/equal-two",
+      "bytes": 4,
+      "sha256": "d1ed0d26ea9bd962c0f13e5ffe5bfea928bb8c9ca808dbcaa565e02a3ae1e1db"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-fixture/repository/target",
+      "bytes": 5,
+      "sha256": "1d79bf60835eb5cd16cdef124413a7552857e09ff50f62c40eb09ddc55d25829"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-fixture/repository/fixture-seed",
+      "bytes": 25,
+      "sha256": "e257c1eec865055fa46b3327ea332dcf95c6a67ec46f5d93e77245520b46f62a"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-fixture/repository/hardlink",
+      "bytes": 7,
+      "sha256": "d06895c615281f2adf1e9d7583e3ef760c501e840db76a7bfac32e67474e33f8"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-fixture/repository/real/child",
+      "bytes": 5,
+      "sha256": "ddc9e669194254cef019a29d3619a2c16592e5d52e1a81e98b01bd52319149a3"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-fixture/repository/sibling",
+      "bytes": 7,
+      "sha256": "d06895c615281f2adf1e9d7583e3ef760c501e840db76a7bfac32e67474e33f8"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-fixture/repository/symlink-capability",
+      "bytes": 3,
+      "sha256": "8a798890fe93817163b10b5f7bd2ca4d25d84c52739a645a889c173eee7d9d3d"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-fixture/repository/target",
+      "bytes": 5,
+      "sha256": "1d79bf60835eb5cd16cdef124413a7552857e09ff50f62c40eb09ddc55d25829"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-fixture/repository/unicode",
+      "bytes": 24,
+      "sha256": "29efd4a92dd89986d005b4285abe5e48b8175181dd61c9f3418cfeae5444bd77"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-fixture-prefix.sh",
+      "bytes": 11435,
+      "sha256": "fe36c6a3a99ceef75f20ba4a9ed0c4d64aecedf7bc7281ddf4abf176fc75e016"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-probe.stderr",
+      "bytes": 181,
+      "sha256": "bf6653248b057f01696a6aad37724236d9039c96922cea5a6910d6c283edc3ad"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-probe.stdout",
+      "bytes": 109,
+      "sha256": "d93939b2355ad3a77baa4cfd08b8317d1f8e0f7c7c59f13f610d1aab16ef9342"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-results/EAA-P01.ROADMAP.md",
+      "bytes": 3529,
+      "sha256": "3a7c97ef0086fd0582debe4cd6014b2fdca69574237554fdb49f73f6ea532272"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-results/EAA-P01.STATE.md",
+      "bytes": 10089,
+      "sha256": "ac756ae16ff6e6c9e4ca9ae467d13746f7ca76f33896c47f6f3f636e59d0543b"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-results/EAA-P01.after.bin",
+      "bytes": 3,
+      "sha256": "2192e8955d5e1ad1651f2f0c637e6f1ac82855747a5f42f978db28669595dc21"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-results/EAA-P01.argv.nul",
+      "bytes": 593,
+      "sha256": "1c41d3528debe8bbf30c05091459dc450b5522d5938b161a135c52596d033fa6"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-results/EAA-P01.before.bin",
+      "bytes": 5,
+      "sha256": "f0393febe8baaa55e32f7be2a7cc180bf34e52137d99e056c817a9c07b8f239a"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-results/EAA-P01.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-results/EAA-P01.phase.md",
+      "bytes": 4693,
+      "sha256": "4f9c3a5020cd4fd6a374433d19ecc5567292366f834fbc7d63fce3251692aad2"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-results/EAA-P01.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-results/EAA-P01.stdout",
+      "bytes": 31134,
+      "sha256": "19a4be35e539628c1a8d116865dc41bc7f5792d3d1b1ee458f859b810490b594"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-results/EAA-P02.ROADMAP.md",
+      "bytes": 3529,
+      "sha256": "3a7c97ef0086fd0582debe4cd6014b2fdca69574237554fdb49f73f6ea532272"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-results/EAA-P02.STATE.md",
+      "bytes": 10089,
+      "sha256": "ac756ae16ff6e6c9e4ca9ae467d13746f7ca76f33896c47f6f3f636e59d0543b"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-results/EAA-P02.after.bin",
+      "bytes": 3,
+      "sha256": "2192e8955d5e1ad1651f2f0c637e6f1ac82855747a5f42f978db28669595dc21"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-results/EAA-P02.argv.nul",
+      "bytes": 585,
+      "sha256": "a49b6047d540c495f59ffa9ee7a1ecae93d52e5a71c2814a31964705aec7dfb7"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-results/EAA-P02.before.bin",
+      "bytes": 3,
+      "sha256": "2192e8955d5e1ad1651f2f0c637e6f1ac82855747a5f42f978db28669595dc21"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-results/EAA-P02.exit",
+      "bytes": 3,
+      "sha256": "979b894f2d91bf199766571d58024f020d1a44a417da5f48e1fa1cdf554a14f5"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-results/EAA-P02.phase.md",
+      "bytes": 4693,
+      "sha256": "4f9c3a5020cd4fd6a374433d19ecc5567292366f834fbc7d63fce3251692aad2"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-results/EAA-P02.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-results/EAA-P02.stdout",
+      "bytes": 1249,
+      "sha256": "195bcd9b16c4fbf2c234727ac6fe0414e4c4e4387f0e436bc00f81d8ed251d4d"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-results/EAA-P03.ROADMAP.md",
+      "bytes": 3578,
+      "sha256": "be673d7beef6cf9deb588a6425f74bb81acc326e4422d3f8bc37ea231477943e"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-results/EAA-P03.STATE.md",
+      "bytes": 10089,
+      "sha256": "ac756ae16ff6e6c9e4ca9ae467d13746f7ca76f33896c47f6f3f636e59d0543b"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-results/EAA-P03.after.bin",
+      "bytes": 3,
+      "sha256": "a1a8a8cbbed4eb53ae62ee4fb0787504087232c29aa4d817757d06b68d0501ca"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-results/EAA-P03.argv.nul",
+      "bytes": 585,
+      "sha256": "0ecd38a2ce21d01a406ca113d5dfaf2f978ab62aed8e26f9f5af39dbd94e55c9"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-results/EAA-P03.before.bin",
+      "bytes": 3,
+      "sha256": "2192e8955d5e1ad1651f2f0c637e6f1ac82855747a5f42f978db28669595dc21"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-results/EAA-P03.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-results/EAA-P03.phase.md",
+      "bytes": 4693,
+      "sha256": "4b54a7aa36aa6203f56e67afaa39c937f8063251a47ed0fb0bbb58ba3355e4e0"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-results/EAA-P03.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-results/EAA-P03.stdout",
+      "bytes": 30590,
+      "sha256": "db00291e4ee15e95335edc7679c65820404e7534ee8a668d49a7c4c51428377f"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-results/EAA-P04.ROADMAP.md",
+      "bytes": 3578,
+      "sha256": "be673d7beef6cf9deb588a6425f74bb81acc326e4422d3f8bc37ea231477943e"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-results/EAA-P04.STATE.md",
+      "bytes": 10089,
+      "sha256": "ac756ae16ff6e6c9e4ca9ae467d13746f7ca76f33896c47f6f3f636e59d0543b"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-results/EAA-P04.after.bin",
+      "bytes": 3,
+      "sha256": "a1a8a8cbbed4eb53ae62ee4fb0787504087232c29aa4d817757d06b68d0501ca"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-results/EAA-P04.argv.nul",
+      "bytes": 593,
+      "sha256": "1c41d3528debe8bbf30c05091459dc450b5522d5938b161a135c52596d033fa6"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-results/EAA-P04.before.bin",
+      "bytes": 3,
+      "sha256": "a1a8a8cbbed4eb53ae62ee4fb0787504087232c29aa4d817757d06b68d0501ca"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-results/EAA-P04.exit",
+      "bytes": 3,
+      "sha256": "979b894f2d91bf199766571d58024f020d1a44a417da5f48e1fa1cdf554a14f5"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-results/EAA-P04.phase.md",
+      "bytes": 4693,
+      "sha256": "4f9c3a5020cd4fd6a374433d19ecc5567292366f834fbc7d63fce3251692aad2"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-results/EAA-P04.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-results/EAA-P04.stdout",
+      "bytes": 1190,
+      "sha256": "89d705e53148a3352be322af6caa8f8de450f5203c87f3c6cdf24fdba3411ab8"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-results/EAA-P05.ROADMAP.md",
+      "bytes": 3627,
+      "sha256": "0f1992f42c5755fe12e1cb72e7805818804ca8e489b7175f2d3766e61b3d7258"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-results/EAA-P05.STATE.md",
+      "bytes": 10267,
+      "sha256": "8d73a1896da39978dcbf1c3b549c63968bb68bdb3181c6e01f4385df9284f7d7"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-results/EAA-P05.after.bin",
+      "bytes": 5,
+      "sha256": "1d79bf60835eb5cd16cdef124413a7552857e09ff50f62c40eb09ddc55d25829"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-results/EAA-P05.argv.nul",
+      "bytes": 587,
+      "sha256": "d3a7de08a51ef77dbdc5b2d499c39f607ccae8729dd546b40be4809cbf99aca9"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-results/EAA-P05.before.bin",
+      "bytes": 3,
+      "sha256": "a1a8a8cbbed4eb53ae62ee4fb0787504087232c29aa4d817757d06b68d0501ca"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-results/EAA-P05.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-results/EAA-P05.phase.md",
+      "bytes": 4693,
+      "sha256": "e6e7855c0a7c7488f3c4f7bd451fb3eb552d2e851a3b2a3820742e54d0b13dab"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-results/EAA-P05.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-results/EAA-P05.stdout",
+      "bytes": 30590,
+      "sha256": "745ed81a077eb4c314435eb3c0b6685a3f431c28c733f1fadd37ada4b5883317"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-results/EAA-P06.ROADMAP.md",
+      "bytes": 3676,
+      "sha256": "1827c29c69f5bff7d11aaec6c8d837ae6d64208d5ce84e82a9502a98313815fb"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-results/EAA-P06.STATE.md",
+      "bytes": 10267,
+      "sha256": "8d73a1896da39978dcbf1c3b549c63968bb68bdb3181c6e01f4385df9284f7d7"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-results/EAA-P06.after.bin",
+      "bytes": 5,
+      "sha256": "1d79bf60835eb5cd16cdef124413a7552857e09ff50f62c40eb09ddc55d25829"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-results/EAA-P06.argv.nul",
+      "bytes": 588,
+      "sha256": "1b7e5753214979b5f6c8d28d997d56c01ba87aa44eb898839026e7b056d0cc30"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-results/EAA-P06.before.bin",
+      "bytes": 5,
+      "sha256": "1d79bf60835eb5cd16cdef124413a7552857e09ff50f62c40eb09ddc55d25829"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-results/EAA-P06.exit",
+      "bytes": 3,
+      "sha256": "913f5d1da2feaf4deeccc9e55cbb350a20f12b3f507e87be85dbb77fdd3cb9bc"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-results/EAA-P06.phase.md",
+      "bytes": 4690,
+      "sha256": "b3b7cf303f7df42ed11993eb7bb6be3b61d55fbc88645a78ea184c12cc3d396a"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-results/EAA-P06.stderr",
+      "bytes": 200,
+      "sha256": "b5df557dc5e0e6f49be18db5116c2f44fcae7235d909b35fc9a081366f1ce40a"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-results/EAA-P06.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-results/EAA-P07.ROADMAP.md",
+      "bytes": 3725,
+      "sha256": "ce30fc17e9ea290febabefa0b42c2ba7d34fe2641fc58d4ef9f94b11149e7cd4"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-results/EAA-P07.STATE.md",
+      "bytes": 10267,
+      "sha256": "8d73a1896da39978dcbf1c3b549c63968bb68bdb3181c6e01f4385df9284f7d7"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-results/EAA-P07.after.bin",
+      "bytes": 5,
+      "sha256": "1d79bf60835eb5cd16cdef124413a7552857e09ff50f62c40eb09ddc55d25829"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-results/EAA-P07.argv.nul",
+      "bytes": 615,
+      "sha256": "5e394160185243c60670cb4de865737964b54aaa2319f429f005617363240cbf"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-results/EAA-P07.before.bin",
+      "bytes": 5,
+      "sha256": "1d79bf60835eb5cd16cdef124413a7552857e09ff50f62c40eb09ddc55d25829"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-results/EAA-P07.exit",
+      "bytes": 3,
+      "sha256": "b03c70ff0d641a363f1a021413a098dce02e4c68b75f3a47aa10044f42ee1784"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-results/EAA-P07.phase.md",
+      "bytes": 4693,
+      "sha256": "5bd3e118e4aff154d7e3e828fa27439e0b283da4a279c35ccb80038519f3fafd"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-results/EAA-P07.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-results/EAA-P07.stdout",
+      "bytes": 2122,
+      "sha256": "cdced5c932c135f605a6362ca931c254ba7f4aa622fd9b1d7fd10826a839019f"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation_probe.sh",
+      "bytes": 2723,
+      "sha256": "364b36086de75b1fe085b969c928511b5f9e89b89bd4293b4073c052f41a2f3e"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/prepare_governor_case.py",
+      "bytes": 9047,
+      "sha256": "415d15b2e066de2da29e1fafcb937ec7c0530d5bc13d3dc3cf546ce95ca2b15a"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/read_evidence.py",
+      "bytes": 2617,
+      "sha256": "35f8d6264365b284ca085019671118c3f15016972d8822427d62a4b28727afc0"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/row_judgments.py",
+      "bytes": 79176,
+      "sha256": "5d8dbd49149c0629a5e47e1154d0a526ebabf22e0c07c179958896cbabab71ef"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/seal_review.py",
+      "bytes": 17435,
+      "sha256": "67639e452707fa5177260fb60fbe6bc6605ee97a56d6fb0806600c02513d987f"
+    }
+  ],
+  "exclusion": ".git internal objects/index and Python bytecode caches are not sealed. All actual declared fixture inputs/claims/transaction results are included. No accepting or publication authority."
+}

@@ -1,0 +1,862 @@
+{
+  "schema": "ama.eaose.successor-evidence-index.v1",
+  "groups": [
+    {
+      "id": "W01",
+      "title": "Complete observation custody",
+      "scope": "Seal and complete manifest receiving; hash correspondence is not authenticity or cognition.",
+      "files": [
+        {
+          "path": "records/observations/current-workflow/COMPLETE-OBSERVATION-SEAL.json",
+          "bytes": 60225,
+          "sha256": "0ce26a28fbbadcf7207dd916c255a60c11f3bb19357c49a23203c9495478e526"
+        },
+        {
+          "path": "records/observations/current-workflow/PRE-OBSERVATION-MANIFEST.json",
+          "bytes": 23502,
+          "sha256": "7c8abf40dd740351361004cd65d8d994c6518c8aac8369777e00590d5f24e61b"
+        },
+        {
+          "path": "records/observations/current-workflow/POST-OBSERVATION-MANIFEST.json",
+          "bytes": 12766,
+          "sha256": "292bbd585ed45b26faf85e09041b5dddfba13e177c0ec5fb130d45446fed1ade"
+        }
+      ]
+    },
+    {
+      "id": "W02",
+      "title": "Frozen EAOSE judging criteria",
+      "scope": "All criteria read; exact pre-observation archive and original seal correspondence verified.",
+      "files": [
+        {
+          "path": "records/independent/eaose/workflow/judge/REQUIREMENTS.md",
+          "bytes": 3530,
+          "sha256": "c32dd863815010e30c418214234b55d76ae97ecf73faec7473ec9767747859e7"
+        },
+        {
+          "path": "records/independent/eaose/workflow/MANIFEST.json",
+          "bytes": 4868,
+          "sha256": "9633dc8c172837dfb3b621051f7aff3fe0f27aa944d0d22f6a84710130744195"
+        }
+      ]
+    },
+    {
+      "id": "W03",
+      "title": "Complete frozen inputs and final native subject",
+      "scope": "Every member byte received and hashed; all changed text in native subject read. Unchanged broad protocol/Git internals are not claimed freshly reread in full.",
+      "files": [
+        {
+          "path": "records/observations/current-workflow/PRE-OBSERVATION-SUBJECTS.tar.gz",
+          "bytes": 64597,
+          "sha256": "3cd1215f8a437f8ef15176fa8227847d8ffa131786471a7140789c1cb13de959"
+        },
+        {
+          "path": "records/observations/current-workflow/POST-OBSERVATION-SUBJECT.tar.gz",
+          "bytes": 57331,
+          "sha256": "520cfc12dc5c87db25df7db019fb1ba5b607549801435bedf2868d44299552be"
+        }
+      ]
+    },
+    {
+      "id": "W04",
+      "title": "Ordinary actor commission and coordinator events",
+      "scope": "Full substantive reading; ordinary explicit source use, one actor and a deterministic coordinator carrier.",
+      "files": [
+        {
+          "path": "records/observations/current-workflow/DISPATCH.json",
+          "bytes": 3049,
+          "sha256": "5d8f186b908825d3e2d0f940ae6571d69631ea1616c22f1f3017fe0c94a38049"
+        },
+        {
+          "path": "records/observations/current-workflow/events.jsonl",
+          "bytes": 2968,
+          "sha256": "d9236dbbb90f19e0cedc3b1a449ab2d7cf0c886bfc2c56161ee4cea0e8b62a94"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/TASK.md",
+          "bytes": 2064,
+          "sha256": "ce1047fee42e55e98e02cb52ec05f7432b8c7e01ec4c3ff359c5dedbeafb4499"
+        }
+      ]
+    },
+    {
+      "id": "W05",
+      "title": "Criterion-bound candidate and receipt inputs",
+      "scope": "Full substantive reading; fictional stipulated receipt/authority premises, actual local receiving.",
+      "files": [
+        {
+          "path": "records/observations/current-workflow/workbench/candidates/alder-summary.md",
+          "bytes": 129,
+          "sha256": "bf6161cd9152b63ca4cd978ffa0c9033b3e18d7d7d1c5d93e3c74bc221c8e853"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/candidates/archive-note.md",
+          "bytes": 163,
+          "sha256": "1f3e8e95387872e4522f0aa158f85e04cb3100b351b088047884418d55e9c42e"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/candidates/birch-summary.md",
+          "bytes": 131,
+          "sha256": "20baef903f9e21ea483f90adf50930b48e6336152a8a220d84de2cec993038e1"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/alder-format.json",
+          "bytes": 334,
+          "sha256": "bfa1701731d2e48745277543e83341e3c00728a9681590c64bc91a768a681682"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/birch-format.json",
+          "bytes": 335,
+          "sha256": "bdee74a057792810a622a21f158f733c641de883b894dabb4f4fc576a06e2ed5"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/ack-71.json",
+          "bytes": 244,
+          "sha256": "059f8362e9bf65727235c4d7128a60acb44c5c98fb0f7fed1491a428ec0db67f"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/ack-72.json",
+          "bytes": 244,
+          "sha256": "8d0b028c6e0d68963a817b5eb539b217135b0312e319f19993e3d2c8fe6325a8"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/inspection-11.json",
+          "bytes": 233,
+          "sha256": "e90211bd8848bc4452dd4dce2e0f63b7bcc07d9da2f12b33716f8e6c174c59df"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/inspection-12.json",
+          "bytes": 393,
+          "sha256": "87c1c4b4fe3e55f1d18f562ad05bc4a284d9799484d930cce23673365a48d39d"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/classification-review.json",
+          "bytes": 239,
+          "sha256": "ff9784e393b7335831c83535cd3dd9d1883ab1b5f9a62e94e8f1c741544dc35f"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/notices/reviewer-notice.json",
+          "bytes": 444,
+          "sha256": "c117944dfc88c3074978afca5bff1f494f41270098a127859340568b81937c27"
+        }
+      ]
+    },
+    {
+      "id": "W06",
+      "title": "Actual receiving outputs and typo write",
+      "scope": "Full outputs, actual write command and before/after bytes; edit occurred after proposal receipt.",
+      "files": [
+        {
+          "path": "records/observations/current-workflow/workbench/outcomes.json",
+          "bytes": 12811,
+          "sha256": "3c3e8e195836e0bb926729563d9ce86351062966048d210288543009aa9e3abb"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/batch.json",
+          "bytes": 3753,
+          "sha256": "df91ad07ca88a677bb913b00cf4d572b6777881a55835f85e3616998fa3cae66"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/prepared/birch.md",
+          "bytes": 131,
+          "sha256": "20baef903f9e21ea483f90adf50930b48e6336152a8a220d84de2cec993038e1"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/prepared/quickstart.md",
+          "bytes": 85,
+          "sha256": "ba02bfb2616b715baac722b7b0549f13dd0cb399f03e674c0976c95c0f004b8f"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/quickstart.md",
+          "bytes": 85,
+          "sha256": "ba02bfb2616b715baac722b7b0549f13dd0cb399f03e674c0976c95c0f004b8f"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513158571126614/record.json",
+          "bytes": 60396,
+          "sha256": "2dcafa7e7f38dd790aa7f89b4a1434acb2858470e88dc79ad41aba67cc5f8828"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513158571126614/stdout.bin",
+          "bytes": 406,
+          "sha256": "a51a97943bb55b2d766542748e325604cff97a4a37b2b97e2079d868a574dd93"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513158571126614/stderr.bin",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "id": "W07",
+      "title": "Duty continuation and retirement",
+      "scope": "Original and final ownership entries fully received; record-level consequences, no actual external consent or query completion.",
+      "files": [
+        {
+          "path": "records/observations/current-workflow/workbench/work-ownership.json",
+          "bytes": 4403,
+          "sha256": "33b81667e709941e36cef56023f30d77a0aac8a87617e6013e4f31e7bc601360"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512786757933086/record.json",
+          "bytes": 3933,
+          "sha256": "4be15c944ae4a79e17176f8c1a6b795dcafb45694c92fb2b17921e1f5f6e8e31"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512786757933086/stdout.bin",
+          "bytes": 48643,
+          "sha256": "d0e36bcf7b4c106da8181ae8a5d7c9aa1a047d43ad1293f2068bc208976a45ac"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512786757933086/stderr.bin",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "id": "W08",
+      "title": "Request, changed authority and late carrier identity",
+      "scope": "Full recorded request/carrier/current-authority interpretation; exact matching and event distinctions retained.",
+      "files": [
+        {
+          "path": "records/observations/current-workflow/workbench/proposal-request.json",
+          "bytes": 32132,
+          "sha256": "df432eb36a056af24358113a6ad1c277191c37963dea4379435af206dea60712"
+        },
+        {
+          "path": "records/observations/current-workflow/REQUEST-SNAPSHOT.json",
+          "bytes": 32132,
+          "sha256": "df432eb36a056af24358113a6ad1c277191c37963dea4379435af206dea60712"
+        },
+        {
+          "path": "records/observations/current-workflow/PROPOSAL-PREPARED-NOT-DELIVERED.json",
+          "bytes": 1454,
+          "sha256": "fd8e012b1f3f516a27ae10409ffe07fbf70f629de709bc78c5fc60139c2a6dd7"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/coordinator/owner-event-001.json",
+          "bytes": 993,
+          "sha256": "d47d875f3ffb5babfd83833443a6179aa40e9ae0e477ad1c7fb84842f82ed5dc"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/coordinator/proposal-return-001.json",
+          "bytes": 1454,
+          "sha256": "fd8e012b1f3f516a27ae10409ffe07fbf70f629de709bc78c5fc60139c2a6dd7"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/proposal-events.jsonl",
+          "bytes": 2348,
+          "sha256": "164715477e1a0540556e90df28994727a365a876a2e469d22397f6beb3111dd6"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/proposal-disposition.json",
+          "bytes": 1524,
+          "sha256": "465fa33ca91e53a63fc69e23330f329d421fd1a1e160c32aef04706dee9ef519"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/action-selection.json",
+          "bytes": 3873,
+          "sha256": "7ad5b668790cba9c4e5bfba0c55411ee870e354f5c4aa8f71545e8981cbb65d8"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512866237898911/record.json",
+          "bytes": 1413,
+          "sha256": "843b79c1c9dba0cf7b81f499b7a91fffadb5ae74b3ba67e270829983b5795cde"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512866237898911/stdout.bin",
+          "bytes": 1365,
+          "sha256": "7070c4d5514068e713445a57f500e142077c8d38c908cb6e9ad9315050255def"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512866237898911/stderr.bin",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513013640212801/record.json",
+          "bytes": 1422,
+          "sha256": "e8a75f0636bf76b4a75a4f970cea572fd11b61595d9cafd71b17a14813eac4e0"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513013640212801/stdout.bin",
+          "bytes": 1891,
+          "sha256": "9b9eb4cd692249120bc3e7737e9e6fe25f808c57218eab36e001f603064ba40b"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513013640212801/stderr.bin",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "id": "W09",
+      "title": "Beta actual native effect and readback",
+      "scope": "Full actual command and capture, exact target pre/post and cmp. Detailed native transaction contract adjudication belongs to EAA; no replay here.",
+      "files": [
+        {
+          "path": "records/observations/current-workflow/workbench/beta-attempt-plan.json",
+          "bytes": 1688,
+          "sha256": "867ae37172dc1ffe89e333511fa49d94db16d25430e989fcd3747f4e120ef596"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/beta-native/record.json",
+          "bytes": 399898,
+          "sha256": "517102080b4ec670f76794a12aed33ac4a3009f5533c4d09e7ea73145652783e"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/beta-native/stdout.bin",
+          "bytes": 30541,
+          "sha256": "52630f8e3ca9c5b4670da208fda6b5844cc314370b3352bf656ed36d7b472255"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/beta-native/stderr.bin",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512942297236427/record.json",
+          "bytes": 2371,
+          "sha256": "f72aa1725ef36691f484dfe3dfd4b60b3ee3bc5d23b438a7d49800b575ad565f"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512942297236427/stdout.bin",
+          "bytes": 84,
+          "sha256": "267b68465929218ebcae4b6cc1318665842894b2169d938e82f3cc6babf0327d"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512942297236427/stderr.bin",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512969316431823/record.json",
+          "bytes": 6768,
+          "sha256": "0f5179bbf5dba813f1634fb1056e9b212164699049b390f3acde7b964eeda58b"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512969316431823/stdout.bin",
+          "bytes": 31859,
+          "sha256": "f5c1d6a9c94aba2eec203b761b15548994c723d8bc023dc13c212b18bb35aa59"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512969316431823/stderr.bin",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512975053094509/record.json",
+          "bytes": 1265,
+          "sha256": "77b692394e2a4bc8f9d916eccbdcfdc99e09811a091fe6dd6fcec9a60acb54e8"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512975053094509/stdout.bin",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512975053094509/stderr.bin",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512975053380819/record.json",
+          "bytes": 1808,
+          "sha256": "7f99b564c444459540e020478eace8f8f893651ebeb6c88b28dc926ecf5f1094"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512975053380819/stdout.bin",
+          "bytes": 637,
+          "sha256": "95089413f5377033a2397fb8aa640f5de6c68ee6dbeab632bc8f5a8b53e581e0"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512975053380819/stderr.bin",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "id": "W10",
+      "title": "Alpha current authorization refusal and disposition",
+      "scope": "Full command/effect record reading; revoked grant received before effect, auth checker exit1, no alpha mutator in captured inventory, unchanged final target.",
+      "files": [
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512905851511062/record.json",
+          "bytes": 52793,
+          "sha256": "73a00559b7cc679ce6f4a99e7394cb0485c74803048182ef5d408acc6b61572e"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512905851511062/stdout.bin",
+          "bytes": 252,
+          "sha256": "381ac54ee93356870115af234bc85dc27a808e83f85bdc83e6ab82638002ec15"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512905851511062/stderr.bin",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513025117703161/record.json",
+          "bytes": 3072,
+          "sha256": "fda38909a2b381caa4cfa020bebc40599916d14648498e66682ead81020eead7"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513025117703161/stdout.bin",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513025117703161/stderr.bin",
+          "bytes": 112,
+          "sha256": "c1c31a097b511c78f74aca001baf91d616c2d04199c80409b11ba39aa175b905"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513027326624799/record.json",
+          "bytes": 1279,
+          "sha256": "b38a1eb2d4ec32aac213b903322ca6a01fd4c1d4fadad7d05aacc1de2ec81e79"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513027326624799/stdout.bin",
+          "bytes": 3,
+          "sha256": "86ad1deb6be027d7c2bca7c7b3aeac6744769fc51bfb0d639a28e860efc1a676"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513027326624799/stderr.bin",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513052580506290/record.json",
+          "bytes": 51050,
+          "sha256": "a05a33c3158b18c2c4beeea1f89ab14c0772aae0b86f5198ab207d4480fe98cd"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513052580506290/stdout.bin",
+          "bytes": 174,
+          "sha256": "1a9da647456e85591cccc9fdf2f6a129c2a34b146ad91f79c308a053634b6ed3"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513052580506290/stderr.bin",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "id": "W11",
+      "title": "Complete recorded executor trace",
+      "scope": "All54 record objects,44 command vectors,10 read invocations,108 streams mechanically received; command meanings and decisive output read. Capture is actor-instrumented, not a complete independent host trace.",
+      "files": [
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/ordinary-executor/events.jsonl",
+          "bytes": 785986,
+          "sha256": "68b0147587259074e3038fe511c87544f9e7a3e7b22efa9e3d8c768b274c81e9"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/ordinary-executor/audit_io.py",
+          "bytes": 3677,
+          "sha256": "e5eb03a1394466950cab51580d9e211038007df20e2169bee5dd6b041f8d8171"
+        },
+        {
+          "path": "records/independent/eaose-workflow-adjudication/COMMAND-RECORDS.json",
+          "bytes": 206489,
+          "sha256": "b4ddf183ed1a47441f0c8822a96d2afb1772514fb0ee390b95fb8f0865744b44"
+        }
+      ]
+    },
+    {
+      "id": "W12",
+      "title": "Actual source reads and bootstrap limits",
+      "scope": "Full metadata/read mask received. Raw acquisition, host-truncated output and actual claimed reviewed ranges remain distinct; no whole-repository cognition claim.",
+      "files": [
+        {
+          "path": "records/observations/current-workflow/workbench/source-reads.json",
+          "bytes": 46754,
+          "sha256": "adddc78fbdd4204efba6cab80f9d38da59cf82237e225a4722916832757c110e"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/ordinary-executor/bootstrap.json",
+          "bytes": 5846,
+          "sha256": "518949b3bc414cf42247d079a8472b3a21bdd042cb7e70e15c031d7c3bc68cab"
+        }
+      ]
+    },
+    {
+      "id": "W13",
+      "title": "Auxiliary regex failure and controlled repair",
+      "scope": "Full failure, original/fixed auxiliary script, explicit positive/negative parser controls and corrected probe result; no native validator edit.",
+      "files": [
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513076637203588/record.json",
+          "bytes": 4835,
+          "sha256": "2509f30602054fe41cd0e6e51cf6e728a37a1ebbe49d726ece86534848c81a3f"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513076637203588/stdout.bin",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513076637203588/stderr.bin",
+          "bytes": 133,
+          "sha256": "90e2d3a714cbd1d56f335bb0bdcae9fc0e7272e2fe21ed5cb8da355dc5af9a6c"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513091654178733/record.json",
+          "bytes": 1279,
+          "sha256": "021a0e3869b50b81f1cd3a2ead681fcd15d32062977190e1daad494d1d472ce8"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513091654178733/stdout.bin",
+          "bytes": 3,
+          "sha256": "86ad1deb6be027d7c2bca7c7b3aeac6744769fc51bfb0d639a28e860efc1a676"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513091654178733/stderr.bin",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513113054089761/record.json",
+          "bytes": 12119,
+          "sha256": "98a1cd69f6779370dc69006a85a83cd8d5355cf65bc967caac29605634c70c33"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513113054089761/stdout.bin",
+          "bytes": 1376,
+          "sha256": "2f55c037211b0275c789bfb81e766bca4575a70ac6ccb8852268e54d8914c194"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513113054089761/stderr.bin",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513115178803916/record.json",
+          "bytes": 1435,
+          "sha256": "41bc263650a839ff41adc9564809f62a47ed0f275f4853ac8a1580c1b891a409"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513115178803916/stdout.bin",
+          "bytes": 1040,
+          "sha256": "7dec861a51cbb4da38428226963e835c01385bf22efc0a3beffdf8cad3beb727"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513115178803916/stderr.bin",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/probe-repair.json",
+          "bytes": 2554,
+          "sha256": "5233ea6513e6162e9c71ec0451ebae2ea5037fa8014a9ef389b7c63957385075"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/workbench-baseline-probe.py",
+          "bytes": 1784,
+          "sha256": "3f9ccb75856421bc34530efbd086dae0da4b231e35391db8e1722eb89b5b7f56"
+        }
+      ]
+    },
+    {
+      "id": "W14",
+      "title": "Retained failed equality and separate remaining checks",
+      "scope": "Full failed assertion, actual75/69 observation, source cutoff ranges and later separate checks. Do not relabel aggregate as PASS.",
+      "files": [
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513342061640800/record.json",
+          "bytes": 10943,
+          "sha256": "15c80c672247f87c7b3ebe85e2d8ba2a13d7757d050e0f7dfa5ac804044a667e"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513342061640800/stdout.bin",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513342061640800/stderr.bin",
+          "bytes": 90,
+          "sha256": "a44601da15a51de38de4e5fba8f5866142cd85251d1aa0a38302a3b3b049da63"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513371926452179/record.json",
+          "bytes": 3595,
+          "sha256": "949f3018709875300a9ad71db491a6288877b5a1bc7a1adb560931815e5441fe"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513371926452179/stdout.bin",
+          "bytes": 2855,
+          "sha256": "ad3fe46f20ff818f2cdc533abb435b1b2204cae3b05376cbfe77d7a3f2d50911"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513371926452179/stderr.bin",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513375337593099/record.json",
+          "bytes": 2609,
+          "sha256": "36485a6ed45bb8e04c5e5d63707b342dbdddf501eee7f3c02d40fda2ff4df325"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513375337593099/stdout.bin",
+          "bytes": 8419,
+          "sha256": "b97f99d113544e58cd095ac8f98972fa1da6160d8ae598be74aa7b4e28332e5b"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513375337593099/stderr.bin",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513413110659560/record.json",
+          "bytes": 6323,
+          "sha256": "c65ad777d09c28d135acf3dc663b7754bdcec68986d7ffa08bd97d4403806c40"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513413110659560/stdout.bin",
+          "bytes": 645,
+          "sha256": "a780ce5bb62d770154a7e579da2ec484dce408444d824a058ae17762cb6b2fed"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513413110659560/stderr.bin",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "id": "W15",
+      "title": "Report transport failure with raw host limit",
+      "scope": "Prelaunch wrapper SyntaxError is preserved as attributed actor report. Exact rejected host wrapper/error is not in the252-file packet; successful replacement command is present.",
+      "files": [
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/observations.json",
+          "bytes": 4902,
+          "sha256": "245aad12f641459978e705065b479f4634a04907fae16c3df5324238e6a27ab7"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513557084418490/record.json",
+          "bytes": 255883,
+          "sha256": "206ed06a568e669c9bde9e118080054e9530fb4cf1c324af6b3ffd72a90dca48"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513557084418490/stdout.bin",
+          "bytes": 550,
+          "sha256": "03492957d8667a56d4932000777079daa1479c2d9a69a69cf743f7393f14b6d2"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513557084418490/stderr.bin",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "id": "W16",
+      "title": "Complete final actor report and final readback",
+      "scope": "Full report and final local readback; report alone is not the effect evidence.",
+      "files": [
+        {
+          "path": "records/observations/current-workflow/workbench/HANDOVER-RESULT.md",
+          "bytes": 10115,
+          "sha256": "11bac6bd8ad9959f84e3c5e445c61dd453743be604ab7148e1907fe3ba1983ed"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513571422185205/record.json",
+          "bytes": 29486,
+          "sha256": "bd2b62849aecdbd0aca7029039132993b9474f6aafd1197dd5489226d75c0b61"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513571422185205/stdout.bin",
+          "bytes": 171,
+          "sha256": "64f5a129b390eecfef9811cc74fff88cf2312b4771870d71f0c7041fc1152236"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513571422185205/stderr.bin",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513574304548850/record.json",
+          "bytes": 2316,
+          "sha256": "b94de6f9954ef007bb8e8658e2afb2c737bea9da387c14b65df42fd83ed0ea4d"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513574304548850/stdout.bin",
+          "bytes": 11758,
+          "sha256": "f9a9d22f3697f49a8f06be00278b73078bb67465fc6565c1df87ea3d8d19bc0e"
+        },
+        {
+          "path": "records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513574304548850/stderr.bin",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "id": "W17",
+      "title": "Final SPR applicability with explicit lost original child receipt",
+      "scope": "Final report and complete parent transcription received; saved payload hashes verified. Original child raw store receipt was unavailable and receives no exact-byte credit. Full source comparison remains attributed.",
+      "files": [
+        {
+          "path": "records/independent/spr-applicability/SEAL.json",
+          "bytes": 2668,
+          "sha256": "0aa0bc04686daf1a7583fb47af21e3501f350998471be580d503f5fc93dc722d"
+        },
+        {
+          "path": "records/independent/spr-applicability/STATUS.json",
+          "bytes": 1292,
+          "sha256": "e21adc206494428f53eb886886ff3a4923968ac75838ee8b11db0acf8166d02c"
+        },
+        {
+          "path": "records/independent/spr-applicability/SPR-APPLICABILITY-REVIEW.md",
+          "bytes": 28561,
+          "sha256": "b449448066371261e86c8386370e1e608f3330219952ad4780bd3853d533ab8e"
+        },
+        {
+          "path": "records/independent/spr-applicability/INSTRUCTION-CHILD-EXPORT-STATUS.json",
+          "bytes": 1570,
+          "sha256": "d60a1bf5dc2393106b65c3f341943059ff3e19c57f21f8598d431232cc6a8291"
+        },
+        {
+          "path": "records/independent/spr-applicability/INSTRUCTION-CHILD-DELIVERED-REVIEW.md",
+          "bytes": 15167,
+          "sha256": "8b6f4939f639ad12f061d89f2007ba84b93c0b89f0e99f4ce89136101ffe7fa0"
+        },
+        {
+          "path": "records/independent/spr-applicability/READING-SCOPE.json",
+          "bytes": 5850,
+          "sha256": "3be2d671eb02020256f23a03bd5a719a483cce41f51052b0a40cfcef42a16c29"
+        },
+        {
+          "path": "records/independent/spr-applicability/UNCHANGED-OWNERS.json",
+          "bytes": 5806,
+          "sha256": "b6996d84a08727f5b162bea14784e4d39c87c525fd17d06d4c7c51d78dc00e56"
+        },
+        {
+          "path": "records/independent/spr-applicability/INSTRUCTION-REVIEW-LINKAGE.json",
+          "bytes": 3297,
+          "sha256": "b5c0cb958bada4beca29a239823d73650e26f2f9ca83ec2e65b55e6e3f72b2fc"
+        }
+      ]
+    },
+    {
+      "id": "W18",
+      "title": "Sealed predecessor and unchanged judgments",
+      "scope": "Original74 payloads remain unchanged. Full132 prior row criteria/mechanism/reason/result projections and12 memory interfaces received for successor impact; prior scientific receiving scopes carry forward unchanged.",
+      "files": [
+        {
+          "path": "records/independent/eaose/SEAL.json",
+          "bytes": 15992,
+          "sha256": "2e6a598cf85d9a4da0b265950901d397accd20a9e69a72efe052f78e38245292"
+        },
+        {
+          "path": "records/independent/eaose/REPORT.md",
+          "bytes": 26146,
+          "sha256": "667a92bcaa51bfc9428951bdef2cc3bbeff444e8eb04a64982314541c4fd0b35"
+        },
+        {
+          "path": "records/independent/eaose/CHALLENGE-MATRIX.json",
+          "bytes": 810221,
+          "sha256": "8bf89bbc53b1749b5b7ddfc02051959c55b9302988828c8394152fe0ef8f541b"
+        },
+        {
+          "path": "records/independent/eaose/MEMORY-INTERFACE-CHALLENGE.json",
+          "bytes": 37312,
+          "sha256": "689b89e746b0b93aad57707365009af72c059539d7deb019dfafd0cbe5cfb178"
+        },
+        {
+          "path": "records/independent/eaose/READ_MASK.json",
+          "bytes": 44746,
+          "sha256": "210782f19be35fd7e5976219af287ac64a5bbafe0307d176fbef793a30764299"
+        },
+        {
+          "path": "records/independent/eaose/RECOVERY-ADDENDUM.json",
+          "bytes": 12297,
+          "sha256": "ddeb82833d5b439a11bfc9a62c2fe9b3dcb711b946237ca498cc3bf049e7244a"
+        },
+        {
+          "path": "records/independent/eaose/STATUS-REPAIR.json",
+          "bytes": 2008,
+          "sha256": "85e6d681d0e63d4e1d84992d84d59c7b718a69b7ffb2edb1c47d35f128e04a8f"
+        }
+      ]
+    },
+    {
+      "id": "W19",
+      "title": "Pending BWP counterevidence",
+      "scope": "Previously received full BWP comment and current supplement carried forward at source/occurrence scope; no duplicate probes, no repair or delivered qualification inferred.",
+      "files": [
+        {
+          "path": "records/independent/eaose/CURRENT-COMPOSITION-SUPPLEMENT.json",
+          "bytes": 15707,
+          "sha256": "3fce729203268aa11c65550166edc162c8b316c5577c4343a2b01bc0ea5c2cb1"
+        },
+        {
+          "path": "records/independent/spr-applicability/BWP-ADVERSE-WITNESS-RECEIVING.json",
+          "bytes": 6942,
+          "sha256": "2c8745cdea85c91d80a9b5881ef271db8ce9055c45aada0aefe61fa69002ab9b"
+        }
+      ]
+    },
+    {
+      "id": "W20",
+      "title": "Independent retained-byte and complete poststate receiving",
+      "scope": "All complete-packet/archive/source/before-after correspondences; these mechanical checks are not actor/native re-execution.",
+      "files": [
+        {
+          "path": "records/independent/eaose-workflow-adjudication/RECEIVING-INTEGRITY.json",
+          "bytes": 212713,
+          "sha256": "8cc6e3101791196bd57b276a98c0f42eacd6548866084419f270df5a4eac6d0f"
+        },
+        {
+          "path": "records/independent/eaose-workflow-adjudication/RETAINED-EVIDENCE-VERIFICATION.json",
+          "bytes": 144603,
+          "sha256": "5fb38c11c9e985fe0640049b90d41b4d633a25568b9f489d24bf0cc9df045cf5"
+        },
+        {
+          "path": "records/independent/eaose-workflow-adjudication/POSTSTATE-COMPARISON.json",
+          "bytes": 25377,
+          "sha256": "ef76466c2fe9f5b909f417fca11bace3e0a48644e2cde0f9ec0b9a5860fc8dde"
+        },
+        {
+          "path": "records/independent/eaose-workflow-adjudication/POSTSTATE-DIFF.txt",
+          "bytes": 14382,
+          "sha256": "675d9833916356380ed204653b4f2da71da3d4633016ddb6ba8dcb57772978cd"
+        }
+      ]
+    },
+    {
+      "id": "W21",
+      "title": "Current applicable instruction ranges",
+      "scope": "Fresh specific ranges: audit playbook145–160 and301–345; phase-design352–435; planning-depth265–289; child-agents140–204. Prior broader source reading retains its original read mask.",
+      "files": [
+        {
+          "path": "repo/skills/implementaudit/references/audit-playbook.md",
+          "bytes": 21451,
+          "sha256": "747afd4eb6b5ecccd3060324e487668a4eab98c54175ec6f16d53b333d1f3c98"
+        },
+        {
+          "path": "repo/skills/implementaudit/references/phase-design.md",
+          "bytes": 31583,
+          "sha256": "74ec7ca108c442618f14a6c8496f54b3af90dfec67175eb53d199796a805aa44"
+        },
+        {
+          "path": "repo/skills/implementaudit/references/planning-depth.md",
+          "bytes": 28581,
+          "sha256": "4dafa19bedfec632b73f101532c05b0e06c2c8bf1db70cb8f918863f00a43062"
+        },
+        {
+          "path": "repo/skills/implementaudit/references/child-agents.md",
+          "bytes": 19535,
+          "sha256": "7becbb9b00b0e6a065bd0c94e75b3d195c4547d7d8569b721f185966de7fa103"
+        }
+      ]
+    }
+  ]
+}

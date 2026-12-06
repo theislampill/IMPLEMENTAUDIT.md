@@ -1,0 +1,29 @@
+{
+  "scope": "Independent immutable Git-object path existence only; actual GitHub HTTP/readback remains publisher duty. No remote state assumption.",
+  "checks": [
+    {
+      "commit": "99658af477e2e17206f9fa044edaa20f4aa21a3b",
+      "path": "docs/research/native-receiving/spr-current-20261205/INCORPORATION-DECISIONS.json",
+      "exit": 0,
+      "object_type": "blob"
+    },
+    {
+      "commit": "9c7fc83b0d8e381610f29b7d6d872a07a1257ba0",
+      "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7421859255.md",
+      "exit": 0,
+      "object_type": "blob"
+    },
+    {
+      "commit": "9c7fc83b0d8e381610f29b7d6d872a07a1257ba0",
+      "path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/historical-308/comment-7421859992.md",
+      "exit": 0,
+      "object_type": "blob"
+    },
+    {
+      "commit": "9c7fc83b0d8e381610f29b7d6d872a07a1257ba0",
+      "path": "docs/reviews/spr-filing-correction-20261205/qualification/TERMINAL-RECEIVING.md",
+      "exit": 0,
+      "object_type": "blob"
+    }
+  ]
+}

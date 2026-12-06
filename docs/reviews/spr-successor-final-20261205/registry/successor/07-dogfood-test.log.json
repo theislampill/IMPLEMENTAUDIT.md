@@ -1,0 +1,6 @@
+{
+  "original_relative_path": "successor/07-dogfood-test.log",
+  "utf8_bytes": 309,
+  "sha256": "5f5f1be79c6112bd1d5cd391e8865a69eeed8ad897454bc35a907b6b26626d2a",
+  "body": "dogfood-read-acquisition: eight controls ok\ncheck-dogfood-bootstrap-contract: ok\n5227a83c8dc226cc89c56c339e599b749662a424\n6a79f4e9ce684e170abc0286b5890b79950a4b25\ncheck-dogfood-bootstrap-contract: typed self-dogfood ok\ncheck-dogfood-bootstrap-contract: ordinary control ok\ndogfood-bootstrap-contract.test: ok\n"
+}

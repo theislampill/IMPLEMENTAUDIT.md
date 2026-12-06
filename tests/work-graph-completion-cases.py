@@ -254,6 +254,8 @@ class CompletionCases(unittest.TestCase):
             self.consumer.accept(view, [result], "FINAL", expected_old=self.consumer.history_digest)
 
     def test_failures_and_interruption_preserve_independent_preparation(self):
+        self.state["context"]["host_capacity"] = 2
+        self.write_source()
         for status in ("FAIL", "PARTIAL", "PENDING", "INTERRUPTED", "NONVERDICT", "TRANSPORT_FAILURE"):
             with self.subTest(status=status):
                 with self.owner.CompletionContract(self.run, self.root / ("journal-" + status)) as consumer:
@@ -265,6 +267,9 @@ class CompletionCases(unittest.TestCase):
                     view = consumer.frontier()
                     self.assertNotEqual(view["states"]["A"], "DONE")
                     self.assertEqual(view["selected"], ["B"])
+                    occupied = 1 if status == "PENDING" else 0
+                    self.assertEqual((view["active_occupancy"], view["free_capacity"]),
+                                     (occupied, 2 - occupied))
 
     def test_unbound_source_done_is_held(self):
         self.nodes[1].update(state="DONE", done_evidence="d" * 64)

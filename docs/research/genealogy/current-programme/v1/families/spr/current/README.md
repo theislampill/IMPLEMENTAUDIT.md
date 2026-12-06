@@ -19,6 +19,6 @@ Each lineage has separate current and historical readers, with every scientific 
 
 ## Evidence limits and native responsibilities
 
-SPR-L1 retains a historical qualified outcome, but its original final certificate, final subject/review join and two final receipts remain unavailable. The exact complete r4 candidate is additionally unavailable in current recovery. Available selected/historical ledgers do not replace these objects. SPR-S-B34-E01 remains an accepted nonmaterial erratum; all nineteen stronger hypotheses remain unresolved.
+SPR-L1 retains its historical qualified outcome. The complete r4 author candidate is recovered; its original final certificate, final subject/review join and both final reviews remain unavailable. Author bytes and available ledgers do not reconstruct those objects. SPR-S-B34-E01 remains an accepted nonmaterial erratum; all nineteen stronger hypotheses remain unresolved. See the [dated recovery correction](SOURCES.md#spr-l1).
 
 [Scientific sources and qualifications](SOURCES.md) bind the exact subjects and proposal texts. The [earlier documentary guide](../README.md) and [existing responsibility outlines](../RLGWO_OUTLINES.md) retain their earlier cutoff. Those preliminary owner routes do not prove current native coverage or justify a new issue.

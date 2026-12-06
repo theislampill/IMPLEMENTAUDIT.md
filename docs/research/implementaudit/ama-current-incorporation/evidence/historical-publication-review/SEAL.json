@@ -1,0 +1,50 @@
+{
+  "schema": "ama-historical-public-review-recovery-seal/1",
+  "sealed_at_utc": "2026-12-06T04:33:49.636157+00:00",
+  "author": "/root/ama_public_review_recovery",
+  "status": "COMPLETE_BOUNDED_HISTORICAL_REPORT_RECOVERY_WITH_DECLARED_PACKET_LOSS",
+  "original_review_subject": "5053394f897e9c9d97f917638e2b90003cb3f05f",
+  "original_report_sha256": "3e895fda6f5bd0cdfda5cf88e8d6bd23655fa61dc5de9f26a579f42fef1a0fb8",
+  "original_seal_sha256_reference_only": "509f1731a3cf93a8da7a62d0a9d5f6e3816b339586ff53f2b5c08d73f5d9e14a",
+  "original_seal_body_recovered": false,
+  "new_recovery_seal_not_original_seal": true,
+  "files": [
+    {
+      "path": "FINDINGS.json",
+      "bytes": 2801,
+      "sha256": "f85b900f62e92768b54cbec58554aa4e3b2f5e275a596502385ec17afba48fc3"
+    },
+    {
+      "path": "PROVENANCE.json",
+      "bytes": 8162,
+      "sha256": "b20095981699cc2b8c90268b3213d6d2b094a8bfd49490385b434800d8a0540b"
+    },
+    {
+      "path": "READ_MASK.json",
+      "bytes": 4572,
+      "sha256": "48c782226c5ff21b245aabb20d35f8454b256582c3cc26657d5fb19cd4f75c97"
+    },
+    {
+      "path": "REPORT.md",
+      "bytes": 11003,
+      "sha256": "3e895fda6f5bd0cdfda5cf88e8d6bd23655fa61dc5de9f26a579f42fef1a0fb8"
+    },
+    {
+      "path": "REVIEW-INSTRUMENT-CORRECTIONS.json",
+      "bytes": 1556,
+      "sha256": "e65f79441df8bd83f1fc782ff7868de5db11ee4b9e60fa04fc1ddf21314ac709"
+    },
+    {
+      "path": "SUCCESSOR-DELTA-CHECK.json",
+      "bytes": 5310,
+      "sha256": "f9269f2ce5a7b6a17dbd24e638dde5a4ddff9151b48ddd76bb761ad912bd20f0"
+    }
+  ],
+  "payloads": 6,
+  "payload_bytes": 33404,
+  "self_hash_excluded": true,
+  "no_new_projection_approval": true,
+  "no_scientific_or_native_rerun": true,
+  "no_publication_or_accepting_act": true,
+  "limitation": "Only REPORT.md is matched to a supplied original cryptographic identity. Other restored complete JSON texts have new carrier identities and explicit transcript provenance. Missing original packet bodies are not recreated or certified."
+}

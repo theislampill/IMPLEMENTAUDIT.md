@@ -1,0 +1,1503 @@
+{
+  "source_record": "records/synthesis/attribution/attribution-416-dispositions.json",
+  "collection": "rows",
+  "original_start_index": 405,
+  "values": [
+    {
+      "row_id": "EAOSE:EAOSE-C127/reverse",
+      "endpoint": "EAOSE:EAOSE-C127",
+      "native_name": "Memory provenance and update semantics",
+      "orientation": "reverse",
+      "source_relation_id": "AMA-AT5-A002",
+      "source_judgment_type": "CURRENT_POSITIVE_PARTIAL_RELATION",
+      "exact_endpoint_decision": {
+        "status": "MATERIAL_PARTIAL_INPUT",
+        "argument_id": "AMA-AT5-A002"
+      },
+      "owner_source": {
+        "path": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/ATTRIBUTION_FRONTIER_OWNER.json",
+        "sha256": "ef704e795f1929b8e0ddc10ea1b84a6a289332f16bf1a274b39acc37f76a1f72",
+        "pointer": "/arguments/234"
+      },
+      "source_interpretation": {
+        "producer_output": "The source-trace branch for a consequential memory entry, with the entry, source, age/ownership semantics, revision and formation episode bound. It identifies the evidence or report from which that retained entry was formed. The alternative uncertainty-label branch does not produce a missing source trace.",
+        "receiving_use_and_changed_warrant": "EAA-001 can consume the warranted same-entry trace to constrain retained input origin, although the event asserted by the remembered content remains unverified. A formation source at e0 is distinct from the memory read that supplies an input at e1. A later retrieval does not imply another report by the old source.",
+        "same_task_object_control_guard": "The receiver declares the entity, consequential input-origin question, item, episode/version and causal resolution. Source identity, trace interpretation, access and correspondence are admitted independently. An actually produced support path must be consumed for that question. The guard establishes the meaning and relevance of the method, not which origin the path will reveal. Immediate input, ultimate ancestry, memory formation and current retrieval are different questions. Model or artifact evidence stays at that level; an actual episode needs its own warranted record.",
+        "premise_discharged": "Which observation/report/derivation supplied this retained entry at its formation episode, or which entry supplied a separate current retrieval input when that is the declared question.",
+        "remaining_premises": "The truth of the asserted content, later action selection/execution, authentication outside the admitted trace correspondence, authority, permission to retain/disclose, public obligation, cancellation, completion and outcome remain separate. Hidden ancestry and unobserved input channels are not manufactured by naming provenance.",
+        "direct_substitute": "A small typed state or direct immutable input/source record can supply an adequate account without general persistent memory. If no later consumer needs the entry, omit the memory facility subject to actual outstanding obligations and retention constraints.",
+        "countercontrol": "Stored narratives can be false despite known input provenance. Unverified provenance, wrong entry/version/episode, an uncertainty label or a merely possible retrieval gives no source constraint for the current question. The formation trace is not a fresh external input at retrieval. Deletion does not erase a live duty and source knowledge does not confer storage, disclosure or action authority.",
+        "evidence_ceiling": "New exposed root-author analytical inference from qualified native meanings and finite support-graph constructions. No new primary access, source-stated crosswalk theorem, field benefit, live-trace authentication or independent replication.",
+        "rule": "This is the exact current source-qualified partial relation. A retained corrective operation may be operative although its headline proposition remains rejected. Forward and reverse meanings were received separately; no inverse or transitive edge is inferred."
+      },
+      "exact_current_source_record_including_inherited_qualifications": {
+        "id": "AMA-AT5-A002",
+        "source": "EAOSE:EAOSE-C127",
+        "target": "EAA:EAA-001",
+        "orientation": "endpoint_to_attribution",
+        "relation_type": "CONSTRAINS",
+        "interface_block": "R5_ACTUAL_INPUT_PROVENANCE",
+        "producer_output": "The source-trace branch for a consequential memory entry, with the entry, source, age/ownership semantics, revision and formation episode bound. It identifies the evidence or report from which that retained entry was formed. The alternative uncertainty-label branch does not produce a missing source trace.",
+        "receiving_use_and_changed_warrant": "EAA-001 can consume the warranted same-entry trace to constrain retained input origin, although the event asserted by the remembered content remains unverified. A formation source at e0 is distinct from the memory read that supplies an input at e1. A later retrieval does not imply another report by the old source.",
+        "same_task_object_control_guard": "The receiver declares the entity, consequential input-origin question, item, episode/version and causal resolution. Source identity, trace interpretation, access and correspondence are admitted independently. An actually produced support path must be consumed for that question. The guard establishes the meaning and relevance of the method, not which origin the path will reveal. Immediate input, ultimate ancestry, memory formation and current retrieval are different questions. Model or artifact evidence stays at that level; an actual episode needs its own warranted record.",
+        "premise_discharged": "Which observation/report/derivation supplied this retained entry at its formation episode, or which entry supplied a separate current retrieval input when that is the declared question.",
+        "remaining_premises": "The truth of the asserted content, later action selection/execution, authentication outside the admitted trace correspondence, authority, permission to retain/disclose, public obligation, cancellation, completion and outcome remain separate. Hidden ancestry and unobserved input channels are not manufactured by naming provenance.",
+        "direct_substitute": "A small typed state or direct immutable input/source record can supply an adequate account without general persistent memory. If no later consumer needs the entry, omit the memory facility subject to actual outstanding obligations and retention constraints.",
+        "countercontrol": "Stored narratives can be false despite known input provenance. Unverified provenance, wrong entry/version/episode, an uncertainty label or a merely possible retrieval gives no source constraint for the current question. The formation trace is not a fresh external input at retrieval. Deletion does not erase a live duty and source knowledge does not confer storage, disclosure or action authority.",
+        "case_ids": [
+          "P03",
+          "P04",
+          "P05",
+          "P06",
+          "P07",
+          "P08"
+        ],
+        "source_native_locator": {
+          "path": "cohort_b_work/research/AMA-L3/r1/packet/selected/PROPERTY_LEDGER.json",
+          "bytes": 11620182,
+          "sha256": "44a92b022f65fcd2905679a4d41adc7067f258bf304818cb8897620d0db02343",
+          "json_pointer": "/properties/126"
+        },
+        "target_native_locator": {
+          "path": "cohort_b_work/research/AMA-L1/r2/selected/PROPERTY_LEDGER.json",
+          "bytes": 1572040,
+          "sha256": "2bc92691f2acd3d9aa61fc6b9ced44e420d90b2ac995c928704b6c62a76749c6",
+          "json_pointer": "/properties/0"
+        },
+        "source_qualification_locator": {
+          "path": "cohort_b_work/research/AMA-L3/r1/packet/PROPERTY_ADJUDICATIONS.json",
+          "bytes": 264962,
+          "sha256": "16ac6321e732b5e445b33499c34c423a52f85a11c381f75984da829951887b08",
+          "json_pointer": "/properties/126"
+        },
+        "target_qualification_locator": {
+          "path": "cohort_b_work/research/AMA-L1/r2/CLAIM_ANALYSIS_AUTHORED.json",
+          "bytes": 149639,
+          "sha256": "3aabc4da8b2374eaab9521afcd528c91de7257ccfb9b8f723d768f6a0b567a63",
+          "json_pointer": "/properties/0"
+        },
+        "native_function_basis": "C127 explicitly traces consequential remembered claims to evidence or labels them uncertain, and distinguishes instructions, observations and stored interpretations with origin/revision context. This uses the actual trace branch and its warranted bridge. It does not treat persistence, a source citation, an update policy or an uncertainty flag as proof of the remembered event.",
+        "evidential_level": "ACTUALLY_INSPECTED_SAME_ENTRY_SOURCE_TRACE_AT_BOUND_EPISODE",
+        "common_evidence_level_guard": "The receiver declares the entity, consequential input-origin question, item, episode/version and causal resolution. Source identity, trace interpretation, access and correspondence are admitted independently. An actually produced support path must be consumed for that question. The guard establishes the meaning and relevance of the method, not which origin the path will reveal. Immediate input, ultimate ancestry, memory formation and current retrieval are different questions. Model or artifact evidence stays at that level; an actual episode needs its own warranted record.",
+        "evidence_ceiling": "New exposed root-author analytical inference from qualified native meanings and finite support-graph constructions. No new primary access, source-stated crosswalk theorem, field benefit, live-trace authentication or independent replication.",
+        "retired_negative_id": "AMA-AT-N201",
+        "new_property": false
+      },
+      "native_endpoint_assessment_ref": {
+        "path": "records/synthesis/attribution/attribution-416-dispositions.json",
+        "pointer": "/endpoint_assessments/202"
+      },
+      "native_profiles": [
+        "AT-N06",
+        "AT-N10"
+      ],
+      "native_assessment_reason": "Attribution concerns the actual memory formation/retrieval/update source and episode; retrieval is not a fresh independent human report. Preserve that partial relation while the separate memory lane owns full memory-frontier meanings.",
+      "native_direction_use": "Only this independently produced endpoint observation, mechanism input, constraint or result may constrain the corresponding actual entity description; endpoint validity does not automatically establish attribution.",
+      "corresponding_directional_row": {
+        "path": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/current/EVOLVED_AMA_DIRECTIONAL_RELATION_LEDGER.json",
+        "original_index": 21241,
+        "relation_id": "AMA-RQ-P0002",
+        "binding_verification": "correspondence-verification.json"
+      },
+      "report_projection": {
+        "source": "ATTRIBUTION_FRONTIER_OWNER.json",
+        "pointer": "/arguments/234",
+        "title": "AMA-AT5-A002",
+        "source_hash_match": true,
+        "rendered_hash_match": true,
+        "exact_render_correspondence": true,
+        "omitted_fields": [],
+        "projected_fields": [
+          "id",
+          "source",
+          "target",
+          "orientation",
+          "relation_type",
+          "interface_block",
+          "producer_output",
+          "receiving_use_and_changed_warrant",
+          "same_task_object_control_guard",
+          "premise_discharged",
+          "remaining_premises",
+          "direct_substitute",
+          "countercontrol",
+          "case_ids",
+          "source_native_locator",
+          "target_native_locator",
+          "source_qualification_locator",
+          "target_qualification_locator",
+          "native_function_basis",
+          "evidential_level",
+          "common_evidence_level_guard",
+          "evidence_ceiling",
+          "retired_negative_id",
+          "new_property"
+        ],
+        "start_character": 6693576,
+        "end_character": 6698898
+      },
+      "native_action": "DOCUMENTARY_INCORPORATION_AND_INDEPENDENT_CHALLENGE; no product patch established by this attribution receiving lane.",
+      "native_boundary": "Only the named producer/carrier/consumer use and its retained guards. Not a declaration that every scientific target mechanism is present or that all native acceptance boundaries are complete.",
+      "native_residual": [
+        "Undeclared lineage, selection effects, source truth and independent judgment remain outside supplied-value validation.",
+        "A later mutation, unsupported host primitive or unobserved effect still needs current reconciliation and native authority."
+      ],
+      "native_reopen_triggers": [
+        "An independence, factual-truth or replication claim depends on role count, agreement, a hash or mutually dependent support.",
+        "A real consumer accepts a stale result or a changed task is suppressed by an unchanged-reminder rule; broad rerun is not warranted without a concrete affected boundary."
+      ],
+      "next_lawful_action": "Carry the exact scoped judgment into synthesis; obtain fresh independent adversarial receiving of any consequential adequate or NO_CHANGE claim before the separately owned acceptance act. If the stated trigger occurs, inspect the actual receiving operation and revise only the implicated owner.",
+      "horizon": "Current documentary incorporation and exact-subject independent challenge; event-triggered operational follow-up, with no promised implementation date.",
+      "acceptance": "NONE; source-exposed contributor evidence"
+    },
+    {
+      "row_id": "EAOSE:EAOSE-C128/forward",
+      "endpoint": "EAOSE:EAOSE-C128",
+      "native_name": "Bounded symbolic–learned hybrid design",
+      "orientation": "forward",
+      "source_relation_id": "AMA-AT-A206",
+      "source_judgment_type": "CURRENT_POSITIVE_PARTIAL_RELATION",
+      "exact_endpoint_decision": {
+        "status": "MATERIAL_PARTIAL_INPUT",
+        "argument_id": "AMA-AT-A206"
+      },
+      "owner_source": {
+        "path": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/ATTRIBUTION_FRONTIER_OWNER.json",
+        "sha256": "ef704e795f1929b8e0ddc10ea1b84a6a289332f16bf1a274b39acc37f76a1f72",
+        "pointer": "/arguments/205"
+      },
+      "source_interpretation": {
+        "producer_output": "Operational identification of the entity that senses/selects/acts, the observation/action interface, objective attribution and environment/other-actor boundary at the declared task resolution. This is a semantic output of EAA-001, not a compulsory software record or a self-authenticating declaration.",
+        "receiving_use_and_changed_warrant": "Locate the actual learned proposal and symbolic execution/control boundaries in the hybrid; a symbolic wrapper that does not control the act cannot be credited with constraining it.",
+        "same_task_object_control_guard": "The receiver is constructing or transferring the specified actual implementation/control model, and the source map identifies an action/control boundary material to its assumptions. A fixed purely formal theorem does not acquire an external-world premise.",
+        "premise_discharged": "Only the explicitly identified actor/action/objective or interface binding needed by this receiving use.",
+        "remaining_premises": "Model adequacy, mechanism implementation, behavioral guarantees, timings, fault bounds and external outcomes retain their independent burdens.",
+        "direct_substitute": "An already adequate implementation/environment mapping, direct interface description or conventional topology can replace the displayed attribution realization.",
+        "countercontrol": "Relabelling a fixed model does not refute its theorem; actual controller changes can invalidate application support without making the prior formal conclusion false.",
+        "evidence_ceiling": "New author analytical inference over exact qualified native meanings. Neither a source explicitly asserting this crosswalk edge nor new empirical benefit is claimed. The endpoint native assumptions, rejected/contested status and source access limits remain controlling.",
+        "rule": "This is the exact current source-qualified partial relation. A retained corrective operation may be operative although its headline proposition remains rejected. Forward and reverse meanings were received separately; no inverse or transitive edge is inferred."
+      },
+      "exact_current_source_record_including_inherited_qualifications": {
+        "id": "AMA-AT-A206",
+        "source": "EAA:EAA-001",
+        "target": "EAOSE:EAOSE-C128",
+        "orientation": "attribution_to_endpoint",
+        "relation_type": "SUPPLIES_SCOPE_FOR",
+        "interface_block": "F",
+        "producer_output": "Operational identification of the entity that senses/selects/acts, the observation/action interface, objective attribution and environment/other-actor boundary at the declared task resolution. This is a semantic output of EAA-001, not a compulsory software record or a self-authenticating declaration.",
+        "receiving_use_and_changed_warrant": "Locate the actual learned proposal and symbolic execution/control boundaries in the hybrid; a symbolic wrapper that does not control the act cannot be credited with constraining it.",
+        "same_task_object_control_guard": "The receiver is constructing or transferring the specified actual implementation/control model, and the source map identifies an action/control boundary material to its assumptions. A fixed purely formal theorem does not acquire an external-world premise.",
+        "premise_discharged": "Only the explicitly identified actor/action/objective or interface binding needed by this receiving use.",
+        "remaining_premises": "Model adequacy, mechanism implementation, behavioral guarantees, timings, fault bounds and external outcomes retain their independent burdens.",
+        "direct_substitute": "An already adequate implementation/environment mapping, direct interface description or conventional topology can replace the displayed attribution realization.",
+        "countercontrol": "Relabelling a fixed model does not refute its theorem; actual controller changes can invalidate application support without making the prior formal conclusion false.",
+        "case_ids": [
+          "A06",
+          "A08",
+          "A09",
+          "A10"
+        ],
+        "source_native_locator": {
+          "path": "cohort_b_work/research/AMA-L1/r2/selected/PROPERTY_LEDGER.json",
+          "bytes": 1572040,
+          "sha256": "2bc92691f2acd3d9aa61fc6b9ced44e420d90b2ac995c928704b6c62a76749c6",
+          "json_pointer": "/properties/0"
+        },
+        "target_native_locator": {
+          "path": "cohort_b_work/research/AMA-L3/r1/packet/selected/PROPERTY_LEDGER.json",
+          "bytes": 11620182,
+          "sha256": "44a92b022f65fcd2905679a4d41adc7067f258bf304818cb8897620d0db02343",
+          "json_pointer": "/properties/127"
+        },
+        "source_qualification_locator": {
+          "path": "cohort_b_work/research/AMA-L1/r2/CLAIM_ANALYSIS_AUTHORED.json",
+          "bytes": 149639,
+          "sha256": "3aabc4da8b2374eaab9521afcd528c91de7257ccfb9b8f723d768f6a0b567a63",
+          "json_pointer": "/properties/0"
+        },
+        "target_qualification_locator": {
+          "path": "cohort_b_work/research/AMA-L3/r1/packet/PROPERTY_ADJUDICATIONS.json",
+          "bytes": 264962,
+          "sha256": "16ac6321e732b5e445b33499c34c423a52f85a11c381f75984da829951887b08",
+          "json_pointer": "/properties/127"
+        },
+        "evidence_ceiling": "New author analytical inference over exact qualified native meanings. Neither a source explicitly asserting this crosswalk edge nor new empirical benefit is claimed. The endpoint native assumptions, rejected/contested status and source access limits remain controlling.",
+        "new_property": false
+      },
+      "native_endpoint_assessment_ref": {
+        "path": "records/synthesis/attribution/attribution-416-dispositions.json",
+        "pointer": "/endpoint_assessments/203"
+      },
+      "native_profiles": [
+        "AT-N11",
+        "AT-N13"
+      ],
+      "native_assessment_reason": "A symbolic-learned hybrid must fit its actual input/constraint boundary. Current plan/admission owner can require the relevant guard without claiming a new hybrid runtime or deriving authority from model output.",
+      "native_direction_use": "Actual entity/observation/action/objective or boundary information may supply only the specified input to this endpoint consumer.",
+      "corresponding_directional_row": {
+        "path": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/current/EVOLVED_AMA_DIRECTIONAL_RELATION_LEDGER.json",
+        "original_index": 21212,
+        "relation_id": "AMA-RQ-A0206",
+        "binding_verification": "correspondence-verification.json"
+      },
+      "report_projection": {
+        "source": "ATTRIBUTION_FRONTIER_OWNER.json",
+        "pointer": "/arguments/205",
+        "title": "AMA-AT-A206",
+        "source_hash_match": true,
+        "rendered_hash_match": true,
+        "exact_render_correspondence": true,
+        "omitted_fields": [],
+        "projected_fields": [
+          "id",
+          "source",
+          "target",
+          "orientation",
+          "relation_type",
+          "interface_block",
+          "producer_output",
+          "receiving_use_and_changed_warrant",
+          "same_task_object_control_guard",
+          "premise_discharged",
+          "remaining_premises",
+          "direct_substitute",
+          "countercontrol",
+          "case_ids",
+          "source_native_locator",
+          "target_native_locator",
+          "source_qualification_locator",
+          "target_qualification_locator",
+          "evidence_ceiling",
+          "new_property"
+        ],
+        "start_character": 6593645,
+        "end_character": 6596766
+      },
+      "native_action": "DOCUMENTARY_INCORPORATION_AND_INDEPENDENT_CHALLENGE; no product patch established by this attribution receiving lane.",
+      "native_boundary": "Only the named producer/carrier/consumer use and its retained guards. Not a declaration that every scientific target mechanism is present or that all native acceptance boundaries are complete.",
+      "native_residual": [
+        "The relevant domain assumptions, actual information at execution, capacity, authority and comparative benefit remain to be established if the mechanism is later adopted.",
+        "Real host interlocks, allowed external effects, dependency trust and any credentials/secret handling require their separately authorized exact-subject evidence."
+      ],
+      "native_reopen_triggers": [
+        "A real current algorithm consumes these inputs, or a claim of domain guarantee/benefit is made without its exact restricting premise and actual final consumer.",
+        "A concrete current privileged consumer treats untrusted source text or generated intention as authority, or a broad containment claim is made without actual enforcement evidence."
+      ],
+      "next_lawful_action": "Carry the exact scoped judgment into synthesis; obtain fresh independent adversarial receiving of any consequential adequate or NO_CHANGE claim before the separately owned acceptance act. If the stated trigger occurs, inspect the actual receiving operation and revise only the implicated owner.",
+      "horizon": "Current documentary incorporation and exact-subject independent challenge; event-triggered operational follow-up, with no promised implementation date.",
+      "acceptance": "NONE; source-exposed contributor evidence"
+    },
+    {
+      "row_id": "EAOSE:EAOSE-C128/reverse",
+      "endpoint": "EAOSE:EAOSE-C128",
+      "native_name": "Bounded symbolic–learned hybrid design",
+      "orientation": "reverse",
+      "source_relation_id": "AMA-AT-A207",
+      "source_judgment_type": "CURRENT_POSITIVE_PARTIAL_RELATION",
+      "exact_endpoint_decision": {
+        "status": "MATERIAL_PARTIAL_INPUT",
+        "argument_id": "AMA-AT-A207"
+      },
+      "owner_source": {
+        "path": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/ATTRIBUTION_FRONTIER_OWNER.json",
+        "sha256": "ef704e795f1929b8e0ddc10ea1b84a6a289332f16bf1a274b39acc37f76a1f72",
+        "pointer": "/arguments/206"
+      },
+      "source_interpretation": {
+        "producer_output": "The actual symbolic/learned interface separates suggestion from controlled execution in the agency description, retaining the implementation evidence burden.",
+        "receiving_use_and_changed_warrant": "Use this actually produced realization evidence or concrete boundary-adequacy constraint to revise what the agency claim attributes to the agent, another actor or the environment. The claim changes only within the named task/interface/interval.",
+        "same_task_object_control_guard": "The endpoint actually supplies the specified evidence or criterion about the very actor/action/objective boundary being claimed by EAA-001; a possible downstream use, an unimplemented design, or unrelated task is insufficient. Evidence retains its observed versus proposed status.",
+        "premise_discharged": "Only the bounded input or adequacy constraint stated in producer_output; no automatic inverse and no wholesale proof of agency.",
+        "remaining_premises": "The selected agency definition, actual observation/action correspondence and any unobserved control facts remain open; entitlement, objective alignment and outcome do not follow. A normative role or modeled player is not by itself a physical controller.",
+        "direct_substitute": "A direct adequate interface observation or existing task-specific actor/control description can satisfy the same question without this endpoint mechanism.",
+        "countercontrol": "For a pure function or adequately known fixed controller the extra scope inquiry may be omitted; changing labels or solving a formal model alone does not establish a changed real actor.",
+        "evidence_ceiling": "Independently authored reverse criterion/evidence input; not inferred by symmetry, and not a proof that proposed models or designs have been realized.",
+        "rule": "This is the exact current source-qualified partial relation. A retained corrective operation may be operative although its headline proposition remains rejected. Forward and reverse meanings were received separately; no inverse or transitive edge is inferred."
+      },
+      "exact_current_source_record_including_inherited_qualifications": {
+        "id": "AMA-AT-A207",
+        "source": "EAOSE:EAOSE-C128",
+        "target": "EAA:EAA-001",
+        "orientation": "endpoint_to_attribution",
+        "relation_type": "CONSTRAINS",
+        "interface_block": "REVERSE_C",
+        "producer_output": "The actual symbolic/learned interface separates suggestion from controlled execution in the agency description, retaining the implementation evidence burden.",
+        "receiving_use_and_changed_warrant": "Use this actually produced realization evidence or concrete boundary-adequacy constraint to revise what the agency claim attributes to the agent, another actor or the environment. The claim changes only within the named task/interface/interval.",
+        "same_task_object_control_guard": "The endpoint actually supplies the specified evidence or criterion about the very actor/action/objective boundary being claimed by EAA-001; a possible downstream use, an unimplemented design, or unrelated task is insufficient. Evidence retains its observed versus proposed status.",
+        "premise_discharged": "Only the bounded input or adequacy constraint stated in producer_output; no automatic inverse and no wholesale proof of agency.",
+        "remaining_premises": "The selected agency definition, actual observation/action correspondence and any unobserved control facts remain open; entitlement, objective alignment and outcome do not follow. A normative role or modeled player is not by itself a physical controller.",
+        "direct_substitute": "A direct adequate interface observation or existing task-specific actor/control description can satisfy the same question without this endpoint mechanism.",
+        "countercontrol": "For a pure function or adequately known fixed controller the extra scope inquiry may be omitted; changing labels or solving a formal model alone does not establish a changed real actor.",
+        "case_ids": [
+          "A03",
+          "A06",
+          "A08",
+          "A10"
+        ],
+        "source_native_locator": {
+          "path": "cohort_b_work/research/AMA-L3/r1/packet/selected/PROPERTY_LEDGER.json",
+          "bytes": 11620182,
+          "sha256": "44a92b022f65fcd2905679a4d41adc7067f258bf304818cb8897620d0db02343",
+          "json_pointer": "/properties/127"
+        },
+        "target_native_locator": {
+          "path": "cohort_b_work/research/AMA-L1/r2/selected/PROPERTY_LEDGER.json",
+          "bytes": 1572040,
+          "sha256": "2bc92691f2acd3d9aa61fc6b9ced44e420d90b2ac995c928704b6c62a76749c6",
+          "json_pointer": "/properties/0"
+        },
+        "source_qualification_locator": {
+          "path": "cohort_b_work/research/AMA-L3/r1/packet/PROPERTY_ADJUDICATIONS.json",
+          "bytes": 264962,
+          "sha256": "16ac6321e732b5e445b33499c34c423a52f85a11c381f75984da829951887b08",
+          "json_pointer": "/properties/127"
+        },
+        "target_qualification_locator": {
+          "path": "cohort_b_work/research/AMA-L1/r2/CLAIM_ANALYSIS_AUTHORED.json",
+          "bytes": 149639,
+          "sha256": "3aabc4da8b2374eaab9521afcd528c91de7257ccfb9b8f723d768f6a0b567a63",
+          "json_pointer": "/properties/0"
+        },
+        "evidence_ceiling": "Independently authored reverse criterion/evidence input; not inferred by symmetry, and not a proof that proposed models or designs have been realized.",
+        "new_property": false
+      },
+      "native_endpoint_assessment_ref": {
+        "path": "records/synthesis/attribution/attribution-416-dispositions.json",
+        "pointer": "/endpoint_assessments/203"
+      },
+      "native_profiles": [
+        "AT-N11",
+        "AT-N13"
+      ],
+      "native_assessment_reason": "A symbolic-learned hybrid must fit its actual input/constraint boundary. Current plan/admission owner can require the relevant guard without claiming a new hybrid runtime or deriving authority from model output.",
+      "native_direction_use": "Only this independently produced endpoint observation, mechanism input, constraint or result may constrain the corresponding actual entity description; endpoint validity does not automatically establish attribution.",
+      "corresponding_directional_row": {
+        "path": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/current/EVOLVED_AMA_DIRECTIONAL_RELATION_LEDGER.json",
+        "original_index": 21213,
+        "relation_id": "AMA-RQ-A0207",
+        "binding_verification": "correspondence-verification.json"
+      },
+      "report_projection": {
+        "source": "ATTRIBUTION_FRONTIER_OWNER.json",
+        "pointer": "/arguments/206",
+        "title": "AMA-AT-A207",
+        "source_hash_match": true,
+        "rendered_hash_match": true,
+        "exact_render_correspondence": true,
+        "omitted_fields": [],
+        "projected_fields": [
+          "id",
+          "source",
+          "target",
+          "orientation",
+          "relation_type",
+          "interface_block",
+          "producer_output",
+          "receiving_use_and_changed_warrant",
+          "same_task_object_control_guard",
+          "premise_discharged",
+          "remaining_premises",
+          "direct_substitute",
+          "countercontrol",
+          "case_ids",
+          "source_native_locator",
+          "target_native_locator",
+          "source_qualification_locator",
+          "target_qualification_locator",
+          "evidence_ceiling",
+          "new_property"
+        ],
+        "start_character": 6596766,
+        "end_character": 6599860
+      },
+      "native_action": "DOCUMENTARY_INCORPORATION_AND_INDEPENDENT_CHALLENGE; no product patch established by this attribution receiving lane.",
+      "native_boundary": "Only the named producer/carrier/consumer use and its retained guards. Not a declaration that every scientific target mechanism is present or that all native acceptance boundaries are complete.",
+      "native_residual": [
+        "The relevant domain assumptions, actual information at execution, capacity, authority and comparative benefit remain to be established if the mechanism is later adopted.",
+        "Real host interlocks, allowed external effects, dependency trust and any credentials/secret handling require their separately authorized exact-subject evidence."
+      ],
+      "native_reopen_triggers": [
+        "A real current algorithm consumes these inputs, or a claim of domain guarantee/benefit is made without its exact restricting premise and actual final consumer.",
+        "A concrete current privileged consumer treats untrusted source text or generated intention as authority, or a broad containment claim is made without actual enforcement evidence."
+      ],
+      "next_lawful_action": "Carry the exact scoped judgment into synthesis; obtain fresh independent adversarial receiving of any consequential adequate or NO_CHANGE claim before the separately owned acceptance act. If the stated trigger occurs, inspect the actual receiving operation and revise only the implicated owner.",
+      "horizon": "Current documentary incorporation and exact-subject independent challenge; event-triggered operational follow-up, with no promised implementation date.",
+      "acceptance": "NONE; source-exposed contributor evidence"
+    },
+    {
+      "row_id": "EAOSE:EAOSE-C129/forward",
+      "endpoint": "EAOSE:EAOSE-C129",
+      "native_name": "Generated plans remain subject to executable constraints",
+      "orientation": "forward",
+      "source_relation_id": "AMA-AT-A208",
+      "source_judgment_type": "CURRENT_POSITIVE_PARTIAL_RELATION",
+      "exact_endpoint_decision": {
+        "status": "MATERIAL_PARTIAL_INPUT",
+        "argument_id": "AMA-AT-A208"
+      },
+      "owner_source": {
+        "path": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/ATTRIBUTION_FRONTIER_OWNER.json",
+        "sha256": "ef704e795f1929b8e0ddc10ea1b84a6a289332f16bf1a274b39acc37f76a1f72",
+        "pointer": "/arguments/207"
+      },
+      "source_interpretation": {
+        "producer_output": "Operational identification of the entity that senses/selects/acts, the observation/action interface, objective attribution and environment/other-actor boundary at the declared task resolution. This is a semantic output of EAA-001, not a compulsory software record or a self-authenticating declaration.",
+        "receiving_use_and_changed_warrant": "Identify the actual selector and execution interface for a generated plan so applicability and authority checks are applied where the effect is decided; identifying the interface is not executable-language validation.",
+        "same_task_object_control_guard": "The receiver’s concrete action, obligation, role or authority check is for the same task, object and effective interval as the attributed actor/control interface; changing the attribution would change which subject is checked or reached.",
+        "premise_discharged": "Only the explicitly identified actor/action/objective or interface binding needed by this receiving use.",
+        "remaining_premises": "Identity is not authentication, capability, current permission, agreement, obligation transfer or achieved effect. Those native requirements remain independent.",
+        "direct_substitute": "A valid direct principal/action contract or existing binding table can supply the same subject information; no role hierarchy, registry or extra approval is required.",
+        "countercontrol": "Same role name across tasks or times does not establish the same controller; naming a capable actor does not authorize it; a correct wrapper name can conceal an outside executor.",
+        "evidence_ceiling": "New author analytical inference over exact qualified native meanings. Neither a source explicitly asserting this crosswalk edge nor new empirical benefit is claimed. The endpoint native assumptions, rejected/contested status and source access limits remain controlling.",
+        "rule": "This is the exact current source-qualified partial relation. A retained corrective operation may be operative although its headline proposition remains rejected. Forward and reverse meanings were received separately; no inverse or transitive edge is inferred."
+      },
+      "exact_current_source_record_including_inherited_qualifications": {
+        "id": "AMA-AT-A208",
+        "source": "EAA:EAA-001",
+        "target": "EAOSE:EAOSE-C129",
+        "orientation": "attribution_to_endpoint",
+        "relation_type": "SUPPLIES_SCOPE_FOR",
+        "interface_block": "C",
+        "producer_output": "Operational identification of the entity that senses/selects/acts, the observation/action interface, objective attribution and environment/other-actor boundary at the declared task resolution. This is a semantic output of EAA-001, not a compulsory software record or a self-authenticating declaration.",
+        "receiving_use_and_changed_warrant": "Identify the actual selector and execution interface for a generated plan so applicability and authority checks are applied where the effect is decided; identifying the interface is not executable-language validation.",
+        "same_task_object_control_guard": "The receiver’s concrete action, obligation, role or authority check is for the same task, object and effective interval as the attributed actor/control interface; changing the attribution would change which subject is checked or reached.",
+        "premise_discharged": "Only the explicitly identified actor/action/objective or interface binding needed by this receiving use.",
+        "remaining_premises": "Identity is not authentication, capability, current permission, agreement, obligation transfer or achieved effect. Those native requirements remain independent.",
+        "direct_substitute": "A valid direct principal/action contract or existing binding table can supply the same subject information; no role hierarchy, registry or extra approval is required.",
+        "countercontrol": "Same role name across tasks or times does not establish the same controller; naming a capable actor does not authorize it; a correct wrapper name can conceal an outside executor.",
+        "case_ids": [
+          "A06",
+          "A07",
+          "A10"
+        ],
+        "source_native_locator": {
+          "path": "cohort_b_work/research/AMA-L1/r2/selected/PROPERTY_LEDGER.json",
+          "bytes": 1572040,
+          "sha256": "2bc92691f2acd3d9aa61fc6b9ced44e420d90b2ac995c928704b6c62a76749c6",
+          "json_pointer": "/properties/0"
+        },
+        "target_native_locator": {
+          "path": "cohort_b_work/research/AMA-L3/r1/packet/selected/PROPERTY_LEDGER.json",
+          "bytes": 11620182,
+          "sha256": "44a92b022f65fcd2905679a4d41adc7067f258bf304818cb8897620d0db02343",
+          "json_pointer": "/properties/128"
+        },
+        "source_qualification_locator": {
+          "path": "cohort_b_work/research/AMA-L1/r2/CLAIM_ANALYSIS_AUTHORED.json",
+          "bytes": 149639,
+          "sha256": "3aabc4da8b2374eaab9521afcd528c91de7257ccfb9b8f723d768f6a0b567a63",
+          "json_pointer": "/properties/0"
+        },
+        "target_qualification_locator": {
+          "path": "cohort_b_work/research/AMA-L3/r1/packet/PROPERTY_ADJUDICATIONS.json",
+          "bytes": 264962,
+          "sha256": "16ac6321e732b5e445b33499c34c423a52f85a11c381f75984da829951887b08",
+          "json_pointer": "/properties/128"
+        },
+        "evidence_ceiling": "New author analytical inference over exact qualified native meanings. Neither a source explicitly asserting this crosswalk edge nor new empirical benefit is claimed. The endpoint native assumptions, rejected/contested status and source access limits remain controlling.",
+        "new_property": false
+      },
+      "native_endpoint_assessment_ref": {
+        "path": "records/synthesis/attribution/attribution-416-dispositions.json",
+        "pointer": "/endpoint_assessments/204"
+      },
+      "native_profiles": [
+        "AT-N13",
+        "AT-N05"
+      ],
+      "native_assessment_reason": "A generated plan remains a proposal until executable constraints and current permissions permit its actual effects. Current portable JOIN cannot grant that permission; a concrete enforcing consumer is needed for a runtime claim.",
+      "native_direction_use": "Actual entity/observation/action/objective or boundary information may supply only the specified input to this endpoint consumer.",
+      "corresponding_directional_row": {
+        "path": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/current/EVOLVED_AMA_DIRECTIONAL_RELATION_LEDGER.json",
+        "original_index": 21214,
+        "relation_id": "AMA-RQ-A0208",
+        "binding_verification": "correspondence-verification.json"
+      },
+      "report_projection": {
+        "source": "ATTRIBUTION_FRONTIER_OWNER.json",
+        "pointer": "/arguments/207",
+        "title": "AMA-AT-A208",
+        "source_hash_match": true,
+        "rendered_hash_match": true,
+        "exact_render_correspondence": true,
+        "omitted_fields": [],
+        "projected_fields": [
+          "id",
+          "source",
+          "target",
+          "orientation",
+          "relation_type",
+          "interface_block",
+          "producer_output",
+          "receiving_use_and_changed_warrant",
+          "same_task_object_control_guard",
+          "premise_discharged",
+          "remaining_premises",
+          "direct_substitute",
+          "countercontrol",
+          "case_ids",
+          "source_native_locator",
+          "target_native_locator",
+          "source_qualification_locator",
+          "target_qualification_locator",
+          "evidence_ceiling",
+          "new_property"
+        ],
+        "start_character": 6599860,
+        "end_character": 6603031
+      },
+      "native_action": "DOCUMENTARY_INCORPORATION_AND_INDEPENDENT_CHALLENGE; no product patch established by this attribution receiving lane.",
+      "native_boundary": "Only the named producer/carrier/consumer use and its retained guards. Not a declaration that every scientific target mechanism is present or that all native acceptance boundaries are complete.",
+      "native_residual": [
+        "Real host interlocks, allowed external effects, dependency trust and any credentials/secret handling require their separately authorized exact-subject evidence.",
+        "A live workflow still must establish capacity, scheduling assumptions, allowed recovery and any real deadline at its actual environment boundary."
+      ],
+      "native_reopen_triggers": [
+        "A concrete current privileged consumer treats untrusted source text or generated intention as authority, or a broad containment claim is made without actual enforcement evidence.",
+        "A consequential claim of collective progress rests only on local/pairwise greens, identified premises, an available path, or host slot count."
+      ],
+      "next_lawful_action": "Carry the exact scoped judgment into synthesis; obtain fresh independent adversarial receiving of any consequential adequate or NO_CHANGE claim before the separately owned acceptance act. If the stated trigger occurs, inspect the actual receiving operation and revise only the implicated owner.",
+      "horizon": "Current documentary incorporation and exact-subject independent challenge; event-triggered operational follow-up, with no promised implementation date.",
+      "acceptance": "NONE; source-exposed contributor evidence"
+    },
+    {
+      "row_id": "EAOSE:EAOSE-C129/reverse",
+      "endpoint": "EAOSE:EAOSE-C129",
+      "native_name": "Generated plans remain subject to executable constraints",
+      "orientation": "reverse",
+      "source_relation_id": "AMA-AT6-A037",
+      "source_judgment_type": "CURRENT_POSITIVE_PARTIAL_RELATION",
+      "exact_endpoint_decision": {
+        "status": "MATERIAL_PARTIAL_INPUT",
+        "argument_id": "AMA-AT6-A037"
+      },
+      "owner_source": {
+        "path": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/ATTRIBUTION_FRONTIER_OWNER.json",
+        "sha256": "ef704e795f1929b8e0ddc10ea1b84a6a289332f16bf1a274b39acc37f76a1f72",
+        "pointer": "/arguments/271"
+      },
+      "source_interpretation": {
+        "producer_output": "The actual candidate-plan check distinguishes a natural-language proposal from the set admitted under the selected executable semantics and fixed hard constraints.",
+        "receiving_use_and_changed_warrant": "Describe the proposal/admission/selection boundary and the modeled executable action set, without treating a generated suggestion as an action.",
+        "same_task_object_control_guard": "The inspected checker/admission arrangement governs the described model/artifact; a certificate not used before execution is excluded.",
+        "premise_discharged": "Describe the proposal/admission/selection boundary and the modeled executable action set, without treating a generated suggestion as an action.",
+        "remaining_premises": "No whole safety proof, dynamic authority, real execution, optimal plan or valid later context follows.",
+        "direct_substitute": "A verified finite plan library or explicit manual selection can be adequate.",
+        "countercontrol": "No return from a label, aggregate score, unrelated source, unbound event or unused output. Wrong entity/question/version/level defeats this correspondence. No whole safety proof, dynamic authority, real execution, optimal plan or valid later context follows.",
+        "evidence_ceiling": "Root-authored native-component inference and explicitly stipulated finite constructions. No new external primary access, source-stated crosswalk theorem, universal guarantee, field benefit or independent replication. Some model assignments and null nonclaims are stipulations, not empirical outputs.",
+        "rule": "This is the exact current source-qualified partial relation. A retained corrective operation may be operative although its headline proposition remains rejected. Forward and reverse meanings were received separately; no inverse or transitive edge is inferred."
+      },
+      "exact_current_source_record_including_inherited_qualifications": {
+        "id": "AMA-AT6-A037",
+        "source": "EAOSE:EAOSE-C129",
+        "target": "EAA:EAA-001",
+        "orientation": "endpoint_to_attribution",
+        "relation_type": "CONSTRAINS",
+        "interface_block": "R6_NATIVE_COMPONENT_TO_AGENT_DESCRIPTION",
+        "producer_output": "The actual candidate-plan check distinguishes a natural-language proposal from the set admitted under the selected executable semantics and fixed hard constraints.",
+        "receiving_use_and_changed_warrant": "Describe the proposal/admission/selection boundary and the modeled executable action set, without treating a generated suggestion as an action.",
+        "same_task_object_control_guard": "The inspected checker/admission arrangement governs the described model/artifact; a certificate not used before execution is excluded.",
+        "common_evidence_level_guard": "The receiver fixes the described entity, causal question, scope/resolution, actual model or artifact version or finite episode, and the operative agency definition. The source operation and actual consumer must concern that same object and meaning. Identity, mapping, observational reliability and access are admitted independently; the guard does not assume the source output value or the receiving conclusion. A declared model, inspected artifact and observed episode are different levels. A native output can constrain an observation, action, external objective, selection or persistence facet while the actor identity remains fixed. An assigned objective, a public obligation, private motivation and successful effect remain distinct. The relationship is conditional on an actual produced/inspected and consumed operand, not a topic or co-use label.",
+        "premise_discharged": "Describe the proposal/admission/selection boundary and the modeled executable action set, without treating a generated suggestion as an action.",
+        "remaining_premises": "No whole safety proof, dynamic authority, real execution, optimal plan or valid later context follows.",
+        "direct_substitute": "A verified finite plan library or explicit manual selection can be adequate.",
+        "countercontrol": "No return from a label, aggregate score, unrelated source, unbound event or unused output. Wrong entity/question/version/level defeats this correspondence. No whole safety proof, dynamic authority, real execution, optimal plan or valid later context follows.",
+        "case_ids": [
+          "U18"
+        ],
+        "source_native_locator": {
+          "path": "cohort_b_work/research/AMA-L3/r1/packet/selected/PROPERTY_LEDGER.json",
+          "bytes": 11620182,
+          "sha256": "44a92b022f65fcd2905679a4d41adc7067f258bf304818cb8897620d0db02343",
+          "json_pointer": "/properties/128"
+        },
+        "source_qualification_locator": {
+          "path": "cohort_b_work/research/AMA-L3/r1/packet/PROPERTY_ADJUDICATIONS.json",
+          "bytes": 264962,
+          "sha256": "16ac6321e732b5e445b33499c34c423a52f85a11c381f75984da829951887b08",
+          "json_pointer": "/properties/128"
+        },
+        "target_native_locator": {
+          "path": "cohort_b_work/research/AMA-L1/r2/selected/PROPERTY_LEDGER.json",
+          "bytes": 1572040,
+          "sha256": "2bc92691f2acd3d9aa61fc6b9ced44e420d90b2ac995c928704b6c62a76749c6",
+          "json_pointer": "/properties/0"
+        },
+        "target_qualification_locator": {
+          "path": "cohort_b_work/research/AMA-L1/r2/CLAIM_ANALYSIS_AUTHORED.json",
+          "bytes": 149639,
+          "sha256": "3aabc4da8b2374eaab9521afcd528c91de7257ccfb9b8f723d768f6a0b567a63",
+          "json_pointer": "/properties/0"
+        },
+        "native_function_basis": {
+          "native_name": "Generated plans remain subject to executable constraints",
+          "inspected_native_core": {
+            "criterion": "Plausible natural-language plans are not treated as executable specifications or accepted proofs.",
+            "mechanism": "Require generated candidate plans to meet the selected language semantics, applicability and authority constraints before execution; distinguish formal strategy synthesis from language-model suggestion.",
+            "trigger": "A planner or learned model generates or revises executable behaviour.",
+            "non_trigger_or_cheap_path": "Keep a verified finite plan library or require manual selection when generation offers no justified benefit."
+          },
+          "component_argument": "The actual candidate-plan check distinguishes a natural-language proposal from the set admitted under the selected executable semantics and fixed hard constraints. Describe the proposal/admission/selection boundary and the modeled executable action set, without treating a generated suggestion as an action."
+        },
+        "evidential_level": "DECLARED_MODEL_OR_INSPECTED_ARTIFACT_OR_FINITE_OBSERVED_EPISODE_AS_EXPLICITLY_BOUND",
+        "evidence_ceiling": "Root-authored native-component inference and explicitly stipulated finite constructions. No new external primary access, source-stated crosswalk theorem, universal guarantee, field benefit or independent replication. Some model assignments and null nonclaims are stipulations, not empirical outputs.",
+        "retired_negative_id": "AMA-AT-N202",
+        "new_property": false
+      },
+      "native_endpoint_assessment_ref": {
+        "path": "records/synthesis/attribution/attribution-416-dispositions.json",
+        "pointer": "/endpoint_assessments/204"
+      },
+      "native_profiles": [
+        "AT-N13",
+        "AT-N05"
+      ],
+      "native_assessment_reason": "A generated plan remains a proposal until executable constraints and current permissions permit its actual effects. Current portable JOIN cannot grant that permission; a concrete enforcing consumer is needed for a runtime claim.",
+      "native_direction_use": "Only this independently produced endpoint observation, mechanism input, constraint or result may constrain the corresponding actual entity description; endpoint validity does not automatically establish attribution.",
+      "corresponding_directional_row": {
+        "path": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/current/EVOLVED_AMA_DIRECTIONAL_RELATION_LEDGER.json",
+        "original_index": 21278,
+        "relation_id": "AMA-RQ-U0037",
+        "binding_verification": "correspondence-verification.json"
+      },
+      "report_projection": {
+        "source": "ATTRIBUTION_FRONTIER_OWNER.json",
+        "pointer": "/arguments/271",
+        "title": "AMA-AT6-A037",
+        "source_hash_match": true,
+        "rendered_hash_match": true,
+        "exact_render_correspondence": true,
+        "omitted_fields": [],
+        "projected_fields": [
+          "id",
+          "source",
+          "target",
+          "orientation",
+          "relation_type",
+          "interface_block",
+          "producer_output",
+          "receiving_use_and_changed_warrant",
+          "same_task_object_control_guard",
+          "common_evidence_level_guard",
+          "premise_discharged",
+          "remaining_premises",
+          "direct_substitute",
+          "countercontrol",
+          "case_ids",
+          "source_native_locator",
+          "source_qualification_locator",
+          "target_native_locator",
+          "target_qualification_locator",
+          "native_function_basis",
+          "evidential_level",
+          "evidence_ceiling",
+          "retired_negative_id",
+          "new_property"
+        ],
+        "start_character": 6873756,
+        "end_character": 6878689
+      },
+      "native_action": "DOCUMENTARY_INCORPORATION_AND_INDEPENDENT_CHALLENGE; no product patch established by this attribution receiving lane.",
+      "native_boundary": "Only the named producer/carrier/consumer use and its retained guards. Not a declaration that every scientific target mechanism is present or that all native acceptance boundaries are complete.",
+      "native_residual": [
+        "Real host interlocks, allowed external effects, dependency trust and any credentials/secret handling require their separately authorized exact-subject evidence.",
+        "A live workflow still must establish capacity, scheduling assumptions, allowed recovery and any real deadline at its actual environment boundary."
+      ],
+      "native_reopen_triggers": [
+        "A concrete current privileged consumer treats untrusted source text or generated intention as authority, or a broad containment claim is made without actual enforcement evidence.",
+        "A consequential claim of collective progress rests only on local/pairwise greens, identified premises, an available path, or host slot count."
+      ],
+      "next_lawful_action": "Carry the exact scoped judgment into synthesis; obtain fresh independent adversarial receiving of any consequential adequate or NO_CHANGE claim before the separately owned acceptance act. If the stated trigger occurs, inspect the actual receiving operation and revise only the implicated owner.",
+      "horizon": "Current documentary incorporation and exact-subject independent challenge; event-triggered operational follow-up, with no promised implementation date.",
+      "acceptance": "NONE; source-exposed contributor evidence"
+    },
+    {
+      "row_id": "EAOSE:EAOSE-C130/forward",
+      "endpoint": "EAOSE:EAOSE-C130",
+      "native_name": "Preserve responsiveness during long-running plan generation",
+      "orientation": "forward",
+      "source_relation_id": "AMA-AT9S3-A014",
+      "source_judgment_type": "CURRENT_POSITIVE_PARTIAL_RELATION",
+      "exact_endpoint_decision": {
+        "status": "MATERIAL_NATIVE_PARTIAL_CONTRIBUTION",
+        "argument_id": "AMA-AT9S3-A014",
+        "argument_ids": [
+          "AMA-AT9S3-A014"
+        ],
+        "negative_id": null,
+        "reason": "C130's nonblocking responsiveness application consumes that event-access premise. With the scheduler fixed and wait isolated, a timely observed event can be handled while an unavailable event cannot be reported handled. Late input fails the independently fixed response window. A blocked reasoning loop still misses the event despite observability.",
+        "owner": "R9_OBSERVATION_OWNER.json"
+      },
+      "owner_source": {
+        "path": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/ATTRIBUTION_FRONTIER_OWNER.json",
+        "sha256": "ef704e795f1929b8e0ddc10ea1b84a6a289332f16bf1a274b39acc37f76a1f72",
+        "pointer": "/arguments/318"
+      },
+      "source_interpretation": {
+        "producer_output": "The actual observation interface states whether the already assigned unrelated reactive event reaches this agent during the plan-generation wait, at the time the consuming handler needs it.",
+        "receiving_use_and_changed_warrant": "C130's nonblocking responsiveness application consumes that event-access premise. With the scheduler fixed and wait isolated, a timely observed event can be handled while an unavailable event cannot be reported handled. Late input fails the independently fixed response window. A blocked reasoning loop still misses the event despite observability.",
+        "same_task_object_control_guard": "Independently bind the described entity or already specified evaluation actor, protected task, native receiver operation, version, resolution, horizon/deadline and evidence level. EAA001 must accurately describe the environmental observation/action interface actually consumed by that operation. The observation function and its correspondence to the modeled or inspected environment are independent premises. Declared observability, an available channel, an actually received sample, its truth and a warranted consequence are separate. Receiver criteria and authority remain independently fixed; a convenient observation cannot redefine them. A topic, actor name, unused declaration, irrelevant variable, unrelated observer or arbitrary added instrumentation is insufficient. Model evidence stays at model scope. No matching helper proves semantic correspondence.",
+        "premise_discharged": null,
+        "remaining_premises": "Scheduler fairness/capacity, actual event, handler semantics, response obligations, time bounds and authority remain separate. This is an application input, not a change to the fixed scheduler rule or a hard-real-time proof.",
+        "direct_substitute": null,
+        "countercontrol": null,
+        "evidence_ceiling": "Exposed finite author analysis of exact qualified native meanings. No source-stated AMA theorem, new source identity, fresh literature-wide access, independent replication, field-effect estimate, constituent requalification or independent author acceptance. Availability and an identified missing distinction do not establish delivery; observation does not establish causation, permission, stakeholder validity, achieved goals or unrestricted system benefit.",
+        "rule": "This is the exact current source-qualified partial relation. A retained corrective operation may be operative although its headline proposition remains rejected. Forward and reverse meanings were received separately; no inverse or transitive edge is inferred."
+      },
+      "exact_current_source_record_including_inherited_qualifications": {
+        "id": "AMA-AT9S3-A014",
+        "source": "EAA:EAA-001",
+        "target": "EAOSE:EAOSE-C130",
+        "orientation": "attribution_to_endpoint",
+        "relation_type": "CONSTRAINS",
+        "interface_block": "R9_OPERATIVE_OBSERVATION_AT_NATIVE_CONSUMER",
+        "producer_output": "The actual observation interface states whether the already assigned unrelated reactive event reaches this agent during the plan-generation wait, at the time the consuming handler needs it.",
+        "receiving_use_and_changed_warrant": "C130's nonblocking responsiveness application consumes that event-access premise. With the scheduler fixed and wait isolated, a timely observed event can be handled while an unavailable event cannot be reported handled. Late input fails the independently fixed response window. A blocked reasoning loop still misses the event despite observability.",
+        "same_task_object_control_guard": "Independently bind the described entity or already specified evaluation actor, protected task, native receiver operation, version, resolution, horizon/deadline and evidence level. EAA001 must accurately describe the environmental observation/action interface actually consumed by that operation. The observation function and its correspondence to the modeled or inspected environment are independent premises. Declared observability, an available channel, an actually received sample, its truth and a warranted consequence are separate. Receiver criteria and authority remain independently fixed; a convenient observation cannot redefine them. A topic, actor name, unused declaration, irrelevant variable, unrelated observer or arbitrary added instrumentation is insufficient. Model evidence stays at model scope. No matching helper proves semantic correspondence.",
+        "remaining_premises": "Scheduler fairness/capacity, actual event, handler semantics, response obligations, time bounds and authority remain separate. This is an application input, not a change to the fixed scheduler rule or a hard-real-time proof.",
+        "countercontrol_and_alternative": "A prewritten plan or synchronous execution is adequate when no concurrent obligation exists. An outer label supplies no event; adding sensing alone cannot repair a blocked or unfair scheduler.",
+        "case_ids": [
+          "R9-C07"
+        ],
+        "case_owner": "R9_OBSERVATION_CASE_RESULTS.json",
+        "source_native_locator": {
+          "path": "cohort_b_work/research/AMA-L1/r2/selected/PROPERTY_LEDGER.json",
+          "bytes": 1572040,
+          "sha256": "2bc92691f2acd3d9aa61fc6b9ced44e420d90b2ac995c928704b6c62a76749c6",
+          "json_pointer": "/properties/0"
+        },
+        "source_qualification_locator": {
+          "path": "cohort_b_work/research/AMA-L1/r2/CLAIM_ANALYSIS_AUTHORED.json",
+          "bytes": 149639,
+          "sha256": "3aabc4da8b2374eaab9521afcd528c91de7257ccfb9b8f723d768f6a0b567a63",
+          "json_pointer": "/properties/0"
+        },
+        "target_native_locator": {
+          "path": "cohort_b_work/research/AMA-L3/r1/packet/selected/PROPERTY_LEDGER.json",
+          "bytes": 11620182,
+          "sha256": "44a92b022f65fcd2905679a4d41adc7067f258bf304818cb8897620d0db02343",
+          "json_pointer": "/properties/129"
+        },
+        "target_qualification_locator": {
+          "path": "cohort_b_work/research/AMA-L3/r1/packet/PROPERTY_ADJUDICATIONS.json",
+          "bytes": 264962,
+          "sha256": "16ac6321e732b5e445b33499c34c423a52f85a11c381f75984da829951887b08",
+          "json_pointer": "/properties/129"
+        },
+        "source_native_core": {
+          "name": "Explicit agent–environment boundary",
+          "bearer": "Agent–environment boundary and the claim made about it",
+          "criterion": "An evaluator can tell which changes are agent actions, environmental events, or actions of another actor.",
+          "mechanism": "Declare the entity, environmental variables it can observe or affect, objective attribution, persistence and the operative definition of agency. Keep interface boundaries distinct from metaphysical claims.",
+          "trigger": "Comparing systems, assigning responsibility or claiming autonomous capability.",
+          "non_trigger_or_cheap_path": "For a pure function, describe input/output computation without forcing an agent label. A simple controller may satisfy a minimal situated definition.",
+          "assumptions": "Boundary adequacy is relative to the causal question; nested agents and environments can require different resolutions."
+        },
+        "target_native_core": {
+          "name": "Preserve responsiveness during long-running plan generation",
+          "bearer": "A bounded learned/symbolic agent-engineering component or modern translation: Preserve responsiveness during long-running plan generation.",
+          "criterion": "Waiting for a plan does not by itself disable every unrelated reactive obligation; the wait has an explicit failure or resumption path.",
+          "mechanism": "Suspend the intention waiting for generated plans rather than the whole agent reasoning loop, where the runtime supports this; preserve the ability to handle unrelated events while a slow or failed generation call is outstanding.",
+          "trigger": "Remote or computationally slow plan generation threatens the response time of other responsibilities assigned to the same agent.",
+          "non_trigger_or_cheap_path": "Use a prewritten plan or synchronous execution when no concurrent response obligation exists and the delay is acceptable.",
+          "assumptions": {
+            "TRIGGER": "Remote or computationally slow plan generation threatens the response time of other responsibilities assigned to the same agent.",
+            "CAN_FAIL_WHEN": "Non-blocking scheduling does not ensure hard real-time response, resource fairness or semantic validity of a late result; cancellation and stale-state handling still need design.",
+            "CHEAPER_OR_NON_TRIGGER": "Use a prewritten plan or synchronous execution when no concurrent response obligation exists and the delay is acceptable.",
+            "CONSEQUENCE_OF_FAILURE": "Restrict, replace, investigate or decline the mechanism/claim; do not label a violated assumption a proof of success."
+          }
+        },
+        "evidential_level": "EXPLICIT_FINITE_MODEL_OR_BOUND_INSPECTED_ARTIFACT_OR_EPISODE_ONLY",
+        "evidence_ceiling": "Exposed finite author analysis of exact qualified native meanings. No source-stated AMA theorem, new source identity, fresh literature-wide access, independent replication, field-effect estimate, constituent requalification or independent author acceptance. Availability and an identified missing distinction do not establish delivery; observation does not establish causation, permission, stakeholder validity, achieved goals or unrestricted system benefit.",
+        "retired_negative_id": "AMA-AT-N203",
+        "review_confirmed_instance": false,
+        "new_author_causal_extension": true,
+        "author": "/root/ama_r9_author_s003",
+        "model_receiver_or_producer_node": "plans",
+        "new_property": false
+      },
+      "native_endpoint_assessment_ref": {
+        "path": "records/synthesis/attribution/attribution-416-dispositions.json",
+        "pointer": "/endpoint_assessments/205"
+      },
+      "native_profiles": [
+        "AT-N05",
+        "AT-N11"
+      ],
+      "native_assessment_reason": "Responsiveness during long-running generation is a task-specific architectural/timing question. Source selective/delayed-input controls matter, but they do not mandate a hard deadline or prove an actual native scheduler here.",
+      "native_direction_use": "Actual entity/observation/action/objective or boundary information may supply only the specified input to this endpoint consumer.",
+      "corresponding_directional_row": {
+        "path": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/current/EVOLVED_AMA_DIRECTIONAL_RELATION_LEDGER.json",
+        "original_index": 21325,
+        "relation_id": "AMA-RQ-X0014",
+        "binding_verification": "correspondence-verification.json"
+      },
+      "report_projection": {
+        "source": "ATTRIBUTION_FRONTIER_OWNER.json",
+        "pointer": "/arguments/318",
+        "title": "AMA-AT9S3-A014",
+        "source_hash_match": true,
+        "rendered_hash_match": true,
+        "exact_render_correspondence": true,
+        "omitted_fields": [],
+        "projected_fields": [
+          "id",
+          "source",
+          "target",
+          "orientation",
+          "relation_type",
+          "interface_block",
+          "producer_output",
+          "receiving_use_and_changed_warrant",
+          "same_task_object_control_guard",
+          "remaining_premises",
+          "countercontrol_and_alternative",
+          "case_ids",
+          "case_owner",
+          "source_native_locator",
+          "source_qualification_locator",
+          "target_native_locator",
+          "target_qualification_locator",
+          "source_native_core",
+          "target_native_core",
+          "evidential_level",
+          "evidence_ceiling",
+          "retired_negative_id",
+          "review_confirmed_instance",
+          "new_author_causal_extension",
+          "author",
+          "model_receiver_or_producer_node",
+          "new_property"
+        ],
+        "start_character": 7132291,
+        "end_character": 7138938
+      },
+      "native_action": "DOCUMENTARY_INCORPORATION_AND_INDEPENDENT_CHALLENGE; no product patch established by this attribution receiving lane.",
+      "native_boundary": "Only the named producer/carrier/consumer use and its retained guards. Not a declaration that every scientific target mechanism is present or that all native acceptance boundaries are complete.",
+      "native_residual": [
+        "A live workflow still must establish capacity, scheduling assumptions, allowed recovery and any real deadline at its actual environment boundary.",
+        "The relevant domain assumptions, actual information at execution, capacity, authority and comparative benefit remain to be established if the mechanism is later adopted."
+      ],
+      "native_reopen_triggers": [
+        "A consequential claim of collective progress rests only on local/pairwise greens, identified premises, an available path, or host slot count.",
+        "A real current algorithm consumes these inputs, or a claim of domain guarantee/benefit is made without its exact restricting premise and actual final consumer."
+      ],
+      "next_lawful_action": "Carry the exact scoped judgment into synthesis; obtain fresh independent adversarial receiving of any consequential adequate or NO_CHANGE claim before the separately owned acceptance act. If the stated trigger occurs, inspect the actual receiving operation and revise only the implicated owner.",
+      "horizon": "Current documentary incorporation and exact-subject independent challenge; event-triggered operational follow-up, with no promised implementation date.",
+      "acceptance": "NONE; source-exposed contributor evidence"
+    },
+    {
+      "row_id": "EAOSE:EAOSE-C130/reverse",
+      "endpoint": "EAOSE:EAOSE-C130",
+      "native_name": "Preserve responsiveness during long-running plan generation",
+      "orientation": "reverse",
+      "source_relation_id": "AMA-AT6-A038",
+      "source_judgment_type": "CURRENT_POSITIVE_PARTIAL_RELATION",
+      "exact_endpoint_decision": {
+        "status": "MATERIAL_PARTIAL_INPUT",
+        "argument_id": "AMA-AT6-A038"
+      },
+      "owner_source": {
+        "path": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/ATTRIBUTION_FRONTIER_OWNER.json",
+        "sha256": "ef704e795f1929b8e0ddc10ea1b84a6a289332f16bf1a274b39acc37f76a1f72",
+        "pointer": "/arguments/272"
+      },
+      "source_interpretation": {
+        "producer_output": "The actual scheduler semantics and bounded execution show whether only the waiting intention or the whole reasoning loop is suspended, and whether a separate event can be handled.",
+        "receiving_use_and_changed_warrant": "Constrain the entity persistence/observation/action account during the wait; independent reactive opportunity need not disappear with one stalled plan request.",
+        "same_task_object_control_guard": "Same scheduler/model, event and wait state; the actual service schedule is exposed and the guard does not assume responsiveness.",
+        "premise_discharged": "Constrain the entity persistence/observation/action account during the wait; independent reactive opportunity need not disappear with one stalled plan request.",
+        "remaining_premises": "No hard real-time guarantee, global fairness, valid late plan, task completion or new operational permission follows.",
+        "direct_substitute": "A prewritten plan or synchronous execution is adequate when no concurrent response obligation exists.",
+        "countercontrol": "No return from a label, aggregate score, unrelated source, unbound event or unused output. Wrong entity/question/version/level defeats this correspondence. No hard real-time guarantee, global fairness, valid late plan, task completion or new operational permission follows.",
+        "evidence_ceiling": "Root-authored native-component inference and explicitly stipulated finite constructions. No new external primary access, source-stated crosswalk theorem, universal guarantee, field benefit or independent replication. Some model assignments and null nonclaims are stipulations, not empirical outputs.",
+        "rule": "This is the exact current source-qualified partial relation. A retained corrective operation may be operative although its headline proposition remains rejected. Forward and reverse meanings were received separately; no inverse or transitive edge is inferred."
+      },
+      "exact_current_source_record_including_inherited_qualifications": {
+        "id": "AMA-AT6-A038",
+        "source": "EAOSE:EAOSE-C130",
+        "target": "EAA:EAA-001",
+        "orientation": "endpoint_to_attribution",
+        "relation_type": "CONSTRAINS",
+        "interface_block": "R6_NATIVE_COMPONENT_TO_AGENT_DESCRIPTION",
+        "producer_output": "The actual scheduler semantics and bounded execution show whether only the waiting intention or the whole reasoning loop is suspended, and whether a separate event can be handled.",
+        "receiving_use_and_changed_warrant": "Constrain the entity persistence/observation/action account during the wait; independent reactive opportunity need not disappear with one stalled plan request.",
+        "same_task_object_control_guard": "Same scheduler/model, event and wait state; the actual service schedule is exposed and the guard does not assume responsiveness.",
+        "common_evidence_level_guard": "The receiver fixes the described entity, causal question, scope/resolution, actual model or artifact version or finite episode, and the operative agency definition. The source operation and actual consumer must concern that same object and meaning. Identity, mapping, observational reliability and access are admitted independently; the guard does not assume the source output value or the receiving conclusion. A declared model, inspected artifact and observed episode are different levels. A native output can constrain an observation, action, external objective, selection or persistence facet while the actor identity remains fixed. An assigned objective, a public obligation, private motivation and successful effect remain distinct. The relationship is conditional on an actual produced/inspected and consumed operand, not a topic or co-use label.",
+        "premise_discharged": "Constrain the entity persistence/observation/action account during the wait; independent reactive opportunity need not disappear with one stalled plan request.",
+        "remaining_premises": "No hard real-time guarantee, global fairness, valid late plan, task completion or new operational permission follows.",
+        "direct_substitute": "A prewritten plan or synchronous execution is adequate when no concurrent response obligation exists.",
+        "countercontrol": "No return from a label, aggregate score, unrelated source, unbound event or unused output. Wrong entity/question/version/level defeats this correspondence. No hard real-time guarantee, global fairness, valid late plan, task completion or new operational permission follows.",
+        "case_ids": [
+          "U06"
+        ],
+        "source_native_locator": {
+          "path": "cohort_b_work/research/AMA-L3/r1/packet/selected/PROPERTY_LEDGER.json",
+          "bytes": 11620182,
+          "sha256": "44a92b022f65fcd2905679a4d41adc7067f258bf304818cb8897620d0db02343",
+          "json_pointer": "/properties/129"
+        },
+        "source_qualification_locator": {
+          "path": "cohort_b_work/research/AMA-L3/r1/packet/PROPERTY_ADJUDICATIONS.json",
+          "bytes": 264962,
+          "sha256": "16ac6321e732b5e445b33499c34c423a52f85a11c381f75984da829951887b08",
+          "json_pointer": "/properties/129"
+        },
+        "target_native_locator": {
+          "path": "cohort_b_work/research/AMA-L1/r2/selected/PROPERTY_LEDGER.json",
+          "bytes": 1572040,
+          "sha256": "2bc92691f2acd3d9aa61fc6b9ced44e420d90b2ac995c928704b6c62a76749c6",
+          "json_pointer": "/properties/0"
+        },
+        "target_qualification_locator": {
+          "path": "cohort_b_work/research/AMA-L1/r2/CLAIM_ANALYSIS_AUTHORED.json",
+          "bytes": 149639,
+          "sha256": "3aabc4da8b2374eaab9521afcd528c91de7257ccfb9b8f723d768f6a0b567a63",
+          "json_pointer": "/properties/0"
+        },
+        "native_function_basis": {
+          "native_name": "Preserve responsiveness during long-running plan generation",
+          "inspected_native_core": {
+            "criterion": "Waiting for a plan does not by itself disable every unrelated reactive obligation; the wait has an explicit failure or resumption path.",
+            "mechanism": "Suspend the intention waiting for generated plans rather than the whole agent reasoning loop, where the runtime supports this; preserve the ability to handle unrelated events while a slow or failed generation call is outstanding.",
+            "trigger": "Remote or computationally slow plan generation threatens the response time of other responsibilities assigned to the same agent.",
+            "non_trigger_or_cheap_path": "Use a prewritten plan or synchronous execution when no concurrent response obligation exists and the delay is acceptable."
+          },
+          "component_argument": "The actual scheduler semantics and bounded execution show whether only the waiting intention or the whole reasoning loop is suspended, and whether a separate event can be handled. Constrain the entity persistence/observation/action account during the wait; independent reactive opportunity need not disappear with one stalled plan request."
+        },
+        "evidential_level": "DECLARED_MODEL_OR_INSPECTED_ARTIFACT_OR_FINITE_OBSERVED_EPISODE_AS_EXPLICITLY_BOUND",
+        "evidence_ceiling": "Root-authored native-component inference and explicitly stipulated finite constructions. No new external primary access, source-stated crosswalk theorem, universal guarantee, field benefit or independent replication. Some model assignments and null nonclaims are stipulations, not empirical outputs.",
+        "retired_negative_id": "AMA-AT-N204",
+        "new_property": false
+      },
+      "native_endpoint_assessment_ref": {
+        "path": "records/synthesis/attribution/attribution-416-dispositions.json",
+        "pointer": "/endpoint_assessments/205"
+      },
+      "native_profiles": [
+        "AT-N05",
+        "AT-N11"
+      ],
+      "native_assessment_reason": "Responsiveness during long-running generation is a task-specific architectural/timing question. Source selective/delayed-input controls matter, but they do not mandate a hard deadline or prove an actual native scheduler here.",
+      "native_direction_use": "Only this independently produced endpoint observation, mechanism input, constraint or result may constrain the corresponding actual entity description; endpoint validity does not automatically establish attribution.",
+      "corresponding_directional_row": {
+        "path": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/current/EVOLVED_AMA_DIRECTIONAL_RELATION_LEDGER.json",
+        "original_index": 21279,
+        "relation_id": "AMA-RQ-U0038",
+        "binding_verification": "correspondence-verification.json"
+      },
+      "report_projection": {
+        "source": "ATTRIBUTION_FRONTIER_OWNER.json",
+        "pointer": "/arguments/272",
+        "title": "AMA-AT6-A038",
+        "source_hash_match": true,
+        "rendered_hash_match": true,
+        "exact_render_correspondence": true,
+        "omitted_fields": [],
+        "projected_fields": [
+          "id",
+          "source",
+          "target",
+          "orientation",
+          "relation_type",
+          "interface_block",
+          "producer_output",
+          "receiving_use_and_changed_warrant",
+          "same_task_object_control_guard",
+          "common_evidence_level_guard",
+          "premise_discharged",
+          "remaining_premises",
+          "direct_substitute",
+          "countercontrol",
+          "case_ids",
+          "source_native_locator",
+          "source_qualification_locator",
+          "target_native_locator",
+          "target_qualification_locator",
+          "native_function_basis",
+          "evidential_level",
+          "evidence_ceiling",
+          "retired_negative_id",
+          "new_property"
+        ],
+        "start_character": 6878689,
+        "end_character": 6883891
+      },
+      "native_action": "DOCUMENTARY_INCORPORATION_AND_INDEPENDENT_CHALLENGE; no product patch established by this attribution receiving lane.",
+      "native_boundary": "Only the named producer/carrier/consumer use and its retained guards. Not a declaration that every scientific target mechanism is present or that all native acceptance boundaries are complete.",
+      "native_residual": [
+        "A live workflow still must establish capacity, scheduling assumptions, allowed recovery and any real deadline at its actual environment boundary.",
+        "The relevant domain assumptions, actual information at execution, capacity, authority and comparative benefit remain to be established if the mechanism is later adopted."
+      ],
+      "native_reopen_triggers": [
+        "A consequential claim of collective progress rests only on local/pairwise greens, identified premises, an available path, or host slot count.",
+        "A real current algorithm consumes these inputs, or a claim of domain guarantee/benefit is made without its exact restricting premise and actual final consumer."
+      ],
+      "next_lawful_action": "Carry the exact scoped judgment into synthesis; obtain fresh independent adversarial receiving of any consequential adequate or NO_CHANGE claim before the separately owned acceptance act. If the stated trigger occurs, inspect the actual receiving operation and revise only the implicated owner.",
+      "horizon": "Current documentary incorporation and exact-subject independent challenge; event-triggered operational follow-up, with no promised implementation date.",
+      "acceptance": "NONE; source-exposed contributor evidence"
+    },
+    {
+      "row_id": "EAOSE:EAOSE-C131/forward",
+      "endpoint": "EAOSE:EAOSE-C131",
+      "native_name": "A role prompt is a formal role contract",
+      "orientation": "forward",
+      "source_relation_id": "AMA-AT-A209",
+      "source_judgment_type": "CURRENT_POSITIVE_PARTIAL_RELATION",
+      "exact_endpoint_decision": {
+        "status": "MATERIAL_PARTIAL_INPUT",
+        "argument_id": "AMA-AT-A209"
+      },
+      "owner_source": {
+        "path": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/ATTRIBUTION_FRONTIER_OWNER.json",
+        "sha256": "ef704e795f1929b8e0ddc10ea1b84a6a289332f16bf1a274b39acc37f76a1f72",
+        "pointer": "/arguments/208"
+      },
+      "source_interpretation": {
+        "producer_output": "Operational identification of the entity that senses/selects/acts, the observation/action interface, objective attribution and environment/other-actor boundary at the declared task resolution. This is a semantic output of EAA-001, not a compulsory software record or a self-authenticating declaration.",
+        "receiving_use_and_changed_warrant": "Check the actual control/realization boundary of a role-labelled participant before treating its prompt as a formal role contract; actor attribution supplies a concrete missing realization, not enforcement by itself.",
+        "same_task_object_control_guard": "The receiver’s concrete action, obligation, role or authority check is for the same task, object and effective interval as the attributed actor/control interface; changing the attribution would change which subject is checked or reached.",
+        "premise_discharged": "Only the explicitly identified actor/action/objective or interface binding needed by this receiving use.",
+        "remaining_premises": "Identity is not authentication, capability, current permission, agreement, obligation transfer or achieved effect. Those native requirements remain independent.",
+        "direct_substitute": "A valid direct principal/action contract or existing binding table can supply the same subject information; no role hierarchy, registry or extra approval is required.",
+        "countercontrol": "Same role name across tasks or times does not establish the same controller; naming a capable actor does not authorize it; a correct wrapper name can conceal an outside executor.",
+        "evidence_ceiling": "New author analytical inference over exact qualified native meanings. Neither a source explicitly asserting this crosswalk edge nor new empirical benefit is claimed. The endpoint native assumptions, rejected/contested status and source access limits remain controlling.",
+        "rule": "This is the exact current source-qualified partial relation. A retained corrective operation may be operative although its headline proposition remains rejected. Forward and reverse meanings were received separately; no inverse or transitive edge is inferred."
+      },
+      "exact_current_source_record_including_inherited_qualifications": {
+        "id": "AMA-AT-A209",
+        "source": "EAA:EAA-001",
+        "target": "EAOSE:EAOSE-C131",
+        "orientation": "attribution_to_endpoint",
+        "relation_type": "SUPPLIES_SCOPE_FOR",
+        "interface_block": "C",
+        "producer_output": "Operational identification of the entity that senses/selects/acts, the observation/action interface, objective attribution and environment/other-actor boundary at the declared task resolution. This is a semantic output of EAA-001, not a compulsory software record or a self-authenticating declaration.",
+        "receiving_use_and_changed_warrant": "Check the actual control/realization boundary of a role-labelled participant before treating its prompt as a formal role contract; actor attribution supplies a concrete missing realization, not enforcement by itself.",
+        "same_task_object_control_guard": "The receiver’s concrete action, obligation, role or authority check is for the same task, object and effective interval as the attributed actor/control interface; changing the attribution would change which subject is checked or reached.",
+        "premise_discharged": "Only the explicitly identified actor/action/objective or interface binding needed by this receiving use.",
+        "remaining_premises": "Identity is not authentication, capability, current permission, agreement, obligation transfer or achieved effect. Those native requirements remain independent.",
+        "direct_substitute": "A valid direct principal/action contract or existing binding table can supply the same subject information; no role hierarchy, registry or extra approval is required.",
+        "countercontrol": "Same role name across tasks or times does not establish the same controller; naming a capable actor does not authorize it; a correct wrapper name can conceal an outside executor.",
+        "case_ids": [
+          "A06",
+          "A07",
+          "A10"
+        ],
+        "source_native_locator": {
+          "path": "cohort_b_work/research/AMA-L1/r2/selected/PROPERTY_LEDGER.json",
+          "bytes": 1572040,
+          "sha256": "2bc92691f2acd3d9aa61fc6b9ced44e420d90b2ac995c928704b6c62a76749c6",
+          "json_pointer": "/properties/0"
+        },
+        "target_native_locator": {
+          "path": "cohort_b_work/research/AMA-L3/r1/packet/selected/PROPERTY_LEDGER.json",
+          "bytes": 11620182,
+          "sha256": "44a92b022f65fcd2905679a4d41adc7067f258bf304818cb8897620d0db02343",
+          "json_pointer": "/properties/130"
+        },
+        "source_qualification_locator": {
+          "path": "cohort_b_work/research/AMA-L1/r2/CLAIM_ANALYSIS_AUTHORED.json",
+          "bytes": 149639,
+          "sha256": "3aabc4da8b2374eaab9521afcd528c91de7257ccfb9b8f723d768f6a0b567a63",
+          "json_pointer": "/properties/0"
+        },
+        "target_qualification_locator": {
+          "path": "cohort_b_work/research/AMA-L3/r1/packet/PROPERTY_ADJUDICATIONS.json",
+          "bytes": 264962,
+          "sha256": "16ac6321e732b5e445b33499c34c423a52f85a11c381f75984da829951887b08",
+          "json_pointer": "/properties/130"
+        },
+        "evidence_ceiling": "New author analytical inference over exact qualified native meanings. Neither a source explicitly asserting this crosswalk edge nor new empirical benefit is claimed. The endpoint native assumptions, rejected/contested status and source access limits remain controlling.",
+        "new_property": false
+      },
+      "native_endpoint_assessment_ref": {
+        "path": "records/synthesis/attribution/attribution-416-dispositions.json",
+        "pointer": "/endpoint_assessments/206"
+      },
+      "native_profiles": [
+        "AT-N13",
+        "AT-N02"
+      ],
+      "native_assessment_reason": "Reject a role prompt as a formal contract while retaining any real actor/permission/protocol evidence independently supplied. Current governance must not infer obligation or authority from the prompt alone.",
+      "native_direction_use": "Actual entity/observation/action/objective or boundary information may supply only the specified input to this endpoint consumer.",
+      "corresponding_directional_row": {
+        "path": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/current/EVOLVED_AMA_DIRECTIONAL_RELATION_LEDGER.json",
+        "original_index": 21215,
+        "relation_id": "AMA-RQ-A0209",
+        "binding_verification": "correspondence-verification.json"
+      },
+      "report_projection": {
+        "source": "ATTRIBUTION_FRONTIER_OWNER.json",
+        "pointer": "/arguments/208",
+        "title": "AMA-AT-A209",
+        "source_hash_match": true,
+        "rendered_hash_match": true,
+        "exact_render_correspondence": true,
+        "omitted_fields": [],
+        "projected_fields": [
+          "id",
+          "source",
+          "target",
+          "orientation",
+          "relation_type",
+          "interface_block",
+          "producer_output",
+          "receiving_use_and_changed_warrant",
+          "same_task_object_control_guard",
+          "premise_discharged",
+          "remaining_premises",
+          "direct_substitute",
+          "countercontrol",
+          "case_ids",
+          "source_native_locator",
+          "target_native_locator",
+          "source_qualification_locator",
+          "target_qualification_locator",
+          "evidence_ceiling",
+          "new_property"
+        ],
+        "start_character": 6603031,
+        "end_character": 6606201
+      },
+      "native_action": "DOCUMENTARY_INCORPORATION_AND_INDEPENDENT_CHALLENGE; no product patch established by this attribution receiving lane.",
+      "native_boundary": "Only the named producer/carrier/consumer use and its retained guards. Not a declaration that every scientific target mechanism is present or that all native acceptance boundaries are complete.",
+      "native_residual": [
+        "Real host interlocks, allowed external effects, dependency trust and any credentials/secret handling require their separately authorized exact-subject evidence.",
+        "Native host activation/capacity discovery, effect-state reconciliation and actual intervention success require separate exact-subject evidence."
+      ],
+      "native_reopen_triggers": [
+        "A concrete current privileged consumer treats untrusted source text or generated intention as authority, or a broad containment claim is made without actual enforcement evidence.",
+        "A real authorized workflow relies on the declared portable contract to execute or stop an external effect, or treats computing participants as the final assignment actor."
+      ],
+      "next_lawful_action": "Carry the exact scoped judgment into synthesis; obtain fresh independent adversarial receiving of any consequential adequate or NO_CHANGE claim before the separately owned acceptance act. If the stated trigger occurs, inspect the actual receiving operation and revise only the implicated owner.",
+      "horizon": "Current documentary incorporation and exact-subject independent challenge; event-triggered operational follow-up, with no promised implementation date.",
+      "acceptance": "NONE; source-exposed contributor evidence"
+    },
+    {
+      "row_id": "EAOSE:EAOSE-C131/reverse",
+      "endpoint": "EAOSE:EAOSE-C131",
+      "native_name": "A role prompt is a formal role contract",
+      "orientation": "reverse",
+      "source_relation_id": "AMA-AT-N205",
+      "source_judgment_type": "CURRENT_BOUNDED_NEGATIVE",
+      "exact_endpoint_decision": {
+        "status": "BOUNDED_NO_ADDITIONAL_OPERATIVE_DIRECTION",
+        "judgment_id": "AMA-AT-N205",
+        "reason": "C131 classifies role instructions as behavioral inputs with separately established enforcement. That classification gives no selected enforced input/action contract and does not grant authority. The actual small contract must be supplied independently.",
+        "r9_source_owner": "R9_OBSERVATION_OWNER.json",
+        "r10_source_owner": "R10_CORRECTIVE_OWNER.json"
+      },
+      "owner_source": {
+        "path": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/ATTRIBUTION_FRONTIER_OWNER.json",
+        "sha256": "ef704e795f1929b8e0ddc10ea1b84a6a289332f16bf1a274b39acc37f76a1f72",
+        "pointer": "/bounded_negative_judgments/53"
+      },
+      "source_interpretation": {
+        "reason": "C131 classifies role instructions as behavioral inputs with separately established enforcement. That classification gives no selected enforced input/action contract and does not grant authority. The actual small contract must be supplied independently.",
+        "scope": "Bounded actual-native-function and produced-output exclusion after fuller corrective-operation inquiry; no impossibility claim or whole-predicate sufficiency requirement.",
+        "reentry": "A separately established actual native output and matched consequential receiving use can reopen this scoped exclusion; no whole-predicate proof or actual deployment is required. Do not substitute a generic instruction, extra sensor, different bearer or automatic inverse for that producer/use.",
+        "rule": "This excludes only the demonstrated current operative direction at the named inquiry. It is not all-future impossibility, whole-property rejection, or permission to discard the endpoint native corrective operation. Inherited historical reasons are retained below and do not outrank the current reason."
+      },
+      "exact_current_source_record_including_inherited_qualifications": {
+        "id": "AMA-AT-N205",
+        "source": "EAOSE:EAOSE-C131",
+        "target": "EAA:EAA-001",
+        "orientation": "endpoint_to_attribution",
+        "reason": "C131 classifies role instructions as behavioral inputs with separately established enforcement. That classification gives no selected enforced input/action contract and does not grant authority. The actual small contract must be supplied independently.",
+        "scope": "Bounded actual-native-function and produced-output exclusion after fuller corrective-operation inquiry; no impossibility claim or whole-predicate sufficiency requirement.",
+        "reentry": "A separately established actual native output and matched consequential receiving use can reopen this scoped exclusion; no whole-predicate proof or actual deployment is required. Do not substitute a generic instruction, extra sensor, different bearer or automatic inverse for that producer/use.",
+        "r8_prior_reason": "A role prompt alone is not a formal role contract. Rejecting this identity supplies no enforced action or observation semantics; an actual explicit contract remains separately inspectable.",
+        "r8_prior_scope": "Bounded actual-native-output exclusion after the r6 component inquiry; no claim of impossibility in every future application.",
+        "r8_prior_reentry": "Supply an actual source-native output and receiving use at the same entity/question/version/resolution/level. Model or inspected-artifact evidence can suffice for that level; neither historical action nor complete agency proof is mandatory. A topic, label, desired outcome or reversed forward edge is insufficient.",
+        "r9_source_owner": "R9_OBSERVATION_OWNER.json",
+        "r9_prior_reason": "Refusing identity between a role prompt and a formal role contract produces no enforced observation/action semantics. The actual explicit contract, if supplied, remains separately inspectable.",
+        "r9_prior_scope": "Bounded actual-native-output exclusion at the declared receiver operation and evidential level; no impossibility claim and no requirement that a partial input prove the whole receiving predicate.",
+        "r9_prior_reentry": "A particular source-native output and consequential matched receiving use may reopen this scoped decision. Partial contributions are admissible without whole-predicate proof or performed real-world action. No generic tool co-use, arbitrary instrument or automatic reverse is sufficient.",
+        "r10_source_owner": "R10_CORRECTIVE_OWNER.json"
+      },
+      "native_endpoint_assessment_ref": {
+        "path": "records/synthesis/attribution/attribution-416-dispositions.json",
+        "pointer": "/endpoint_assessments/206"
+      },
+      "native_profiles": [
+        "AT-N13",
+        "AT-N02"
+      ],
+      "native_assessment_reason": "Reject a role prompt as a formal contract while retaining any real actor/permission/protocol evidence independently supplied. Current governance must not infer obligation or authority from the prompt alone.",
+      "native_direction_use": "Only this independently produced endpoint observation, mechanism input, constraint or result may constrain the corresponding actual entity description; endpoint validity does not automatically establish attribution.",
+      "corresponding_directional_row": null,
+      "report_projection": {
+        "source": "ATTRIBUTION_FRONTIER_OWNER.json",
+        "pointer": "/bounded_negative_judgments/53",
+        "title": "AMA-AT-N205",
+        "source_hash_match": true,
+        "rendered_hash_match": true,
+        "exact_render_correspondence": true,
+        "omitted_fields": [],
+        "projected_fields": [
+          "id",
+          "source",
+          "target",
+          "orientation",
+          "reason",
+          "scope",
+          "reentry",
+          "r8_prior_reason",
+          "r8_prior_scope",
+          "r8_prior_reentry",
+          "r9_source_owner",
+          "r9_prior_reason",
+          "r9_prior_scope",
+          "r9_prior_reentry",
+          "r10_source_owner"
+        ],
+        "start_character": 7715615,
+        "end_character": 7718163
+      },
+      "native_action": "DOCUMENTARY_INCORPORATION_AND_INDEPENDENT_CHALLENGE; no product patch established by this attribution receiving lane.",
+      "native_boundary": "Only the named producer/carrier/consumer use and its retained guards. Not a declaration that every scientific target mechanism is present or that all native acceptance boundaries are complete.",
+      "native_residual": [
+        "Real host interlocks, allowed external effects, dependency trust and any credentials/secret handling require their separately authorized exact-subject evidence.",
+        "Native host activation/capacity discovery, effect-state reconciliation and actual intervention success require separate exact-subject evidence."
+      ],
+      "native_reopen_triggers": [
+        "A concrete current privileged consumer treats untrusted source text or generated intention as authority, or a broad containment claim is made without actual enforcement evidence.",
+        "A real authorized workflow relies on the declared portable contract to execute or stop an external effect, or treats computing participants as the final assignment actor."
+      ],
+      "next_lawful_action": "Carry the exact scoped judgment into synthesis; obtain fresh independent adversarial receiving of any consequential adequate or NO_CHANGE claim before the separately owned acceptance act. If the stated trigger occurs, inspect the actual receiving operation and revise only the implicated owner.",
+      "horizon": "Current documentary incorporation and exact-subject independent challenge; event-triggered operational follow-up, with no promised implementation date.",
+      "acceptance": "NONE; source-exposed contributor evidence"
+    },
+    {
+      "row_id": "EAOSE:EAOSE-C132/forward",
+      "endpoint": "EAOSE:EAOSE-C132",
+      "native_name": "Role prompts alone constitute AOSE",
+      "orientation": "forward",
+      "source_relation_id": "AMA-AT-A210",
+      "source_judgment_type": "CURRENT_POSITIVE_PARTIAL_RELATION",
+      "exact_endpoint_decision": {
+        "status": "MATERIAL_PARTIAL_INPUT",
+        "argument_id": "AMA-AT-A210"
+      },
+      "owner_source": {
+        "path": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/ATTRIBUTION_FRONTIER_OWNER.json",
+        "sha256": "ef704e795f1929b8e0ddc10ea1b84a6a289332f16bf1a274b39acc37f76a1f72",
+        "pointer": "/arguments/209"
+      },
+      "source_interpretation": {
+        "producer_output": "Operational identification of the entity that senses/selects/acts, the observation/action interface, objective attribution and environment/other-actor boundary at the declared task resolution. This is a semantic output of EAA-001, not a compulsory software record or a self-authenticating declaration.",
+        "receiving_use_and_changed_warrant": "Expose what actually senses/selects/acts behind role-labelled chat before treating it as a complete agent engineering method; identifying a real mechanism addresses only that obligation and leaves lifecycle and assurance claims open.",
+        "same_task_object_control_guard": "The receiver is selecting or evaluating this same realized population/decomposition, and the identity or distribution of actual decision/action control changes that choice or its stated justification.",
+        "premise_discharged": "Only the explicitly identified actor/action/objective or interface binding needed by this receiving use.",
+        "remaining_premises": "Actual interdependence, need, comparative value, affected-person coverage and any permissions remain independently established.",
+        "direct_substitute": "An adequate existing actor/action map, conventional design or direct observed interface may supply the exact same information without a new agent or module.",
+        "countercontrol": "A new label does not establish a new controller; separate executions may share a model; a harmless conventional component can remain conventional.",
+        "evidence_ceiling": "New author analytical inference over exact qualified native meanings. Neither a source explicitly asserting this crosswalk edge nor new empirical benefit is claimed. The endpoint native assumptions, rejected/contested status and source access limits remain controlling.",
+        "rule": "This is the exact current source-qualified partial relation. A retained corrective operation may be operative although its headline proposition remains rejected. Forward and reverse meanings were received separately; no inverse or transitive edge is inferred."
+      },
+      "exact_current_source_record_including_inherited_qualifications": {
+        "id": "AMA-AT-A210",
+        "source": "EAA:EAA-001",
+        "target": "EAOSE:EAOSE-C132",
+        "orientation": "attribution_to_endpoint",
+        "relation_type": "SUPPLIES_SCOPE_FOR",
+        "interface_block": "A",
+        "producer_output": "Operational identification of the entity that senses/selects/acts, the observation/action interface, objective attribution and environment/other-actor boundary at the declared task resolution. This is a semantic output of EAA-001, not a compulsory software record or a self-authenticating declaration.",
+        "receiving_use_and_changed_warrant": "Expose what actually senses/selects/acts behind role-labelled chat before treating it as a complete agent engineering method; identifying a real mechanism addresses only that obligation and leaves lifecycle and assurance claims open.",
+        "same_task_object_control_guard": "The receiver is selecting or evaluating this same realized population/decomposition, and the identity or distribution of actual decision/action control changes that choice or its stated justification.",
+        "premise_discharged": "Only the explicitly identified actor/action/objective or interface binding needed by this receiving use.",
+        "remaining_premises": "Actual interdependence, need, comparative value, affected-person coverage and any permissions remain independently established.",
+        "direct_substitute": "An adequate existing actor/action map, conventional design or direct observed interface may supply the exact same information without a new agent or module.",
+        "countercontrol": "A new label does not establish a new controller; separate executions may share a model; a harmless conventional component can remain conventional.",
+        "case_ids": [
+          "A04",
+          "A05",
+          "A08"
+        ],
+        "source_native_locator": {
+          "path": "cohort_b_work/research/AMA-L1/r2/selected/PROPERTY_LEDGER.json",
+          "bytes": 1572040,
+          "sha256": "2bc92691f2acd3d9aa61fc6b9ced44e420d90b2ac995c928704b6c62a76749c6",
+          "json_pointer": "/properties/0"
+        },
+        "target_native_locator": {
+          "path": "cohort_b_work/research/AMA-L3/r1/packet/selected/PROPERTY_LEDGER.json",
+          "bytes": 11620182,
+          "sha256": "44a92b022f65fcd2905679a4d41adc7067f258bf304818cb8897620d0db02343",
+          "json_pointer": "/properties/131"
+        },
+        "source_qualification_locator": {
+          "path": "cohort_b_work/research/AMA-L1/r2/CLAIM_ANALYSIS_AUTHORED.json",
+          "bytes": 149639,
+          "sha256": "3aabc4da8b2374eaab9521afcd528c91de7257ccfb9b8f723d768f6a0b567a63",
+          "json_pointer": "/properties/0"
+        },
+        "target_qualification_locator": {
+          "path": "cohort_b_work/research/AMA-L3/r1/packet/PROPERTY_ADJUDICATIONS.json",
+          "bytes": 264962,
+          "sha256": "16ac6321e732b5e445b33499c34c423a52f85a11c381f75984da829951887b08",
+          "json_pointer": "/properties/131"
+        },
+        "evidence_ceiling": "New author analytical inference over exact qualified native meanings. Neither a source explicitly asserting this crosswalk edge nor new empirical benefit is claimed. The endpoint native assumptions, rejected/contested status and source access limits remain controlling.",
+        "new_property": false
+      },
+      "native_endpoint_assessment_ref": {
+        "path": "records/synthesis/attribution/attribution-416-dispositions.json",
+        "pointer": "/endpoint_assessments/207"
+      },
+      "native_profiles": [
+        "AT-N13",
+        "AT-N08"
+      ],
+      "native_assessment_reason": "Reject role prompts alone as AOSE. The current method owner still admits useful bounded actual interfaces and direct alternatives; no extra ceremony or comprehensive AOSE runtime follows from the negative headline.",
+      "native_direction_use": "Actual entity/observation/action/objective or boundary information may supply only the specified input to this endpoint consumer.",
+      "corresponding_directional_row": {
+        "path": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/current/EVOLVED_AMA_DIRECTIONAL_RELATION_LEDGER.json",
+        "original_index": 21216,
+        "relation_id": "AMA-RQ-A0210",
+        "binding_verification": "correspondence-verification.json"
+      },
+      "report_projection": {
+        "source": "ATTRIBUTION_FRONTIER_OWNER.json",
+        "pointer": "/arguments/209",
+        "title": "AMA-AT-A210",
+        "source_hash_match": true,
+        "rendered_hash_match": true,
+        "exact_render_correspondence": true,
+        "omitted_fields": [],
+        "projected_fields": [
+          "id",
+          "source",
+          "target",
+          "orientation",
+          "relation_type",
+          "interface_block",
+          "producer_output",
+          "receiving_use_and_changed_warrant",
+          "same_task_object_control_guard",
+          "premise_discharged",
+          "remaining_premises",
+          "direct_substitute",
+          "countercontrol",
+          "case_ids",
+          "source_native_locator",
+          "target_native_locator",
+          "source_qualification_locator",
+          "target_qualification_locator",
+          "evidence_ceiling",
+          "new_property"
+        ],
+        "start_character": 6606201,
+        "end_character": 6609276
+      },
+      "native_action": "DOCUMENTARY_INCORPORATION_AND_INDEPENDENT_CHALLENGE; no product patch established by this attribution receiving lane.",
+      "native_boundary": "Only the named producer/carrier/consumer use and its retained guards. Not a declaration that every scientific target mechanism is present or that all native acceptance boundaries are complete.",
+      "native_residual": [
+        "Real host interlocks, allowed external effects, dependency trust and any credentials/secret handling require their separately authorized exact-subject evidence.",
+        "Actual training, integration, maintenance, receiving and recovery costs remain task-specific. Documentation genealogy is distinct from current functional comparison."
+      ],
+      "native_reopen_triggers": [
+        "A concrete current privileged consumer treats untrusted source text or generated intention as authority, or a broad containment claim is made without actual enforcement evidence.",
+        "A method is imposed by badge/count alone, a needed consumer loses an operative input, or an unsupported net-benefit claim removes a credible simpler route."
+      ],
+      "next_lawful_action": "Carry the exact scoped judgment into synthesis; obtain fresh independent adversarial receiving of any consequential adequate or NO_CHANGE claim before the separately owned acceptance act. If the stated trigger occurs, inspect the actual receiving operation and revise only the implicated owner.",
+      "horizon": "Current documentary incorporation and exact-subject independent challenge; event-triggered operational follow-up, with no promised implementation date.",
+      "acceptance": "NONE; source-exposed contributor evidence"
+    },
+    {
+      "row_id": "EAOSE:EAOSE-C132/reverse",
+      "endpoint": "EAOSE:EAOSE-C132",
+      "native_name": "Role prompts alone constitute AOSE",
+      "orientation": "reverse",
+      "source_relation_id": "AMA-AT-N206",
+      "source_judgment_type": "CURRENT_BOUNDED_NEGATIVE",
+      "exact_endpoint_decision": {
+        "status": "BOUNDED_NO_ADDITIONAL_OPERATIVE_DIRECTION",
+        "judgment_id": "AMA-AT-N206",
+        "reason": "C132 examines engineering coverage beyond role wording, including responsibilities and lifecycle prescriptions. Its method-coverage output is not a selected runtime correspondence report of the type actually produced by C095. Role-labeled chat or its rejection supplies no bound actor-event interface.",
+        "r9_source_owner": "R9_OBSERVATION_OWNER.json",
+        "r10_source_owner": "R10_CORRECTIVE_OWNER.json"
+      },
+      "owner_source": {
+        "path": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/ATTRIBUTION_FRONTIER_OWNER.json",
+        "sha256": "ef704e795f1929b8e0ddc10ea1b84a6a289332f16bf1a274b39acc37f76a1f72",
+        "pointer": "/bounded_negative_judgments/54"
+      },
+      "source_interpretation": {
+        "reason": "C132 examines engineering coverage beyond role wording, including responsibilities and lifecycle prescriptions. Its method-coverage output is not a selected runtime correspondence report of the type actually produced by C095. Role-labeled chat or its rejection supplies no bound actor-event interface.",
+        "scope": "Bounded actual-native-function and produced-output exclusion after fuller corrective-operation inquiry; no impossibility claim or whole-predicate sufficiency requirement.",
+        "reentry": "A separately established actual native output and matched consequential receiving use can reopen this scoped exclusion; no whole-predicate proof or actual deployment is required. Do not substitute a generic instruction, extra sensor, different bearer or automatic inverse for that producer/use.",
+        "rule": "This excludes only the demonstrated current operative direction at the named inquiry. It is not all-future impossibility, whole-property rejection, or permission to discard the endpoint native corrective operation. Inherited historical reasons are retained below and do not outrank the current reason."
+      },
+      "exact_current_source_record_including_inherited_qualifications": {
+        "id": "AMA-AT-N206",
+        "source": "EAOSE:EAOSE-C132",
+        "target": "EAA:EAA-001",
+        "orientation": "endpoint_to_attribution",
+        "reason": "C132 examines engineering coverage beyond role wording, including responsibilities and lifecycle prescriptions. Its method-coverage output is not a selected runtime correspondence report of the type actually produced by C095. Role-labeled chat or its rejection supplies no bound actor-event interface.",
+        "scope": "Bounded actual-native-function and produced-output exclusion after fuller corrective-operation inquiry; no impossibility claim or whole-predicate sufficiency requirement.",
+        "reentry": "A separately established actual native output and matched consequential receiving use can reopen this scoped exclusion; no whole-predicate proof or actual deployment is required. Do not substitute a generic instruction, extra sensor, different bearer or automatic inverse for that producer/use.",
+        "r8_prior_reason": "Role-labelled chat alone is not AOSE. That rejected methodology claim neither proves nor disproves a specific actor event and does not supply a runtime boundary.",
+        "r8_prior_scope": "Bounded actual-native-output exclusion after the r6 component inquiry; no claim of impossibility in every future application.",
+        "r8_prior_reentry": "Supply an actual source-native output and receiving use at the same entity/question/version/resolution/level. Model or inspected-artifact evidence can suffice for that level; neither historical action nor complete agency proof is mandatory. A topic, label, desired outcome or reversed forward edge is insufficient.",
+        "r9_source_owner": "R9_OBSERVATION_OWNER.json",
+        "r9_prior_reason": "Rejecting role-labelled chat as an AOSE methodology supplies no runtime boundary. It neither proves nor disproves a particular actor event; actual responsibilities/interfaces need their own evidence.",
+        "r9_prior_scope": "Bounded actual-native-output exclusion at the declared receiver operation and evidential level; no impossibility claim and no requirement that a partial input prove the whole receiving predicate.",
+        "r9_prior_reentry": "A particular source-native output and consequential matched receiving use may reopen this scoped decision. Partial contributions are admissible without whole-predicate proof or performed real-world action. No generic tool co-use, arbitrary instrument or automatic reverse is sufficient.",
+        "r10_source_owner": "R10_CORRECTIVE_OWNER.json"
+      },
+      "native_endpoint_assessment_ref": {
+        "path": "records/synthesis/attribution/attribution-416-dispositions.json",
+        "pointer": "/endpoint_assessments/207"
+      },
+      "native_profiles": [
+        "AT-N13",
+        "AT-N08"
+      ],
+      "native_assessment_reason": "Reject role prompts alone as AOSE. The current method owner still admits useful bounded actual interfaces and direct alternatives; no extra ceremony or comprehensive AOSE runtime follows from the negative headline.",
+      "native_direction_use": "Only this independently produced endpoint observation, mechanism input, constraint or result may constrain the corresponding actual entity description; endpoint validity does not automatically establish attribution.",
+      "corresponding_directional_row": null,
+      "report_projection": {
+        "source": "ATTRIBUTION_FRONTIER_OWNER.json",
+        "pointer": "/bounded_negative_judgments/54",
+        "title": "AMA-AT-N206",
+        "source_hash_match": true,
+        "rendered_hash_match": true,
+        "exact_render_correspondence": true,
+        "omitted_fields": [],
+        "projected_fields": [
+          "id",
+          "source",
+          "target",
+          "orientation",
+          "reason",
+          "scope",
+          "reentry",
+          "r8_prior_reason",
+          "r8_prior_scope",
+          "r8_prior_reentry",
+          "r9_source_owner",
+          "r9_prior_reason",
+          "r9_prior_scope",
+          "r9_prior_reentry",
+          "r10_source_owner"
+        ],
+        "start_character": 7718163,
+        "end_character": 7720740
+      },
+      "native_action": "DOCUMENTARY_INCORPORATION_AND_INDEPENDENT_CHALLENGE; no product patch established by this attribution receiving lane.",
+      "native_boundary": "Only the named producer/carrier/consumer use and its retained guards. Not a declaration that every scientific target mechanism is present or that all native acceptance boundaries are complete.",
+      "native_residual": [
+        "Real host interlocks, allowed external effects, dependency trust and any credentials/secret handling require their separately authorized exact-subject evidence.",
+        "Actual training, integration, maintenance, receiving and recovery costs remain task-specific. Documentation genealogy is distinct from current functional comparison."
+      ],
+      "native_reopen_triggers": [
+        "A concrete current privileged consumer treats untrusted source text or generated intention as authority, or a broad containment claim is made without actual enforcement evidence.",
+        "A method is imposed by badge/count alone, a needed consumer loses an operative input, or an unsupported net-benefit claim removes a credible simpler route."
+      ],
+      "next_lawful_action": "Carry the exact scoped judgment into synthesis; obtain fresh independent adversarial receiving of any consequential adequate or NO_CHANGE claim before the separately owned acceptance act. If the stated trigger occurs, inspect the actual receiving operation and revise only the implicated owner.",
+      "horizon": "Current documentary incorporation and exact-subject independent challenge; event-triggered operational follow-up, with no promised implementation date.",
+      "acceptance": "NONE; source-exposed contributor evidence"
+    }
+  ]
+}

@@ -1,0 +1,1427 @@
+{
+  "status": "SEMANTIC_RECEIVING_OF_EXACT_SELECTED_EDGES_NOT_GLOBAL_MODEL_ACCEPTANCE",
+  "model": {
+    "path": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/current/EVOLVED_AMA_COMPOSITION_MODEL.json",
+    "bytes": 621984,
+    "sha256": "f3af5441d5bb32bbf7c1a396d30764879187984407c48dbf8cdb9cb5eca2acf5"
+  },
+  "read_edge_ids": [
+    "AMA-AT-ME001",
+    "AMA-AT-ME002",
+    "AMA-AT-ME003",
+    "AMA-AT-ME004",
+    "AMA-AT-ME005",
+    "AMA-AT-ME006",
+    "AMA-AT-ME007",
+    "AMA-AT-ME008",
+    "AMA-AT-ME009",
+    "AMA-AT-ME010",
+    "AMA-AT-ME011",
+    "AMA-AT-ME012",
+    "AMA-AT-ME013",
+    "AMA-AT-ME014",
+    "AMA-AT-ME015",
+    "AMA-AT3-ME001",
+    "AMA-AT3-ME002",
+    "AMA-AT3-ME003",
+    "AMA-AT3-ME004",
+    "AMA-AT3-ME005",
+    "AMA-AT3-ME006",
+    "AMA-AT4-ME001",
+    "AMA-AT4-ME002",
+    "AMA-AT4-ME003",
+    "AMA-AT4-ME004",
+    "AMA-AT4-ME005",
+    "AMA-AT4-ME006",
+    "AMA-AT4-ME007",
+    "AMA-AT4-ME008",
+    "AMA-AT5-ME001",
+    "AMA-AT5-ME002",
+    "AMA-AT6-ME001",
+    "AMA-AT6-ME002",
+    "AMA-AT6-ME003",
+    "AMA-AT6-ME004",
+    "AMA-AT6-ME005",
+    "AMA-AT6-ME006",
+    "AMA-AT6-ME007",
+    "AMA-AT6-ME008",
+    "AMA-AT6-ME009",
+    "AMA-AT6-ME010",
+    "AMA-AT6-ME011",
+    "AMA-AT6-ME012",
+    "AMA-AT6-ME013",
+    "AMA-AT6-ME014",
+    "AMA-AT6-ME015",
+    "AMA-AT6-ME016",
+    "AMA-AT6-ME017",
+    "AMA-AT6-ME018",
+    "AMA-AT6-ME019",
+    "AMA-AT6-ME020",
+    "AMA-AT6-ME021",
+    "AMA-AT6-ME022",
+    "AMA-AT6-ME023",
+    "AMA-AT6-ME024",
+    "AMA-AT6-ME025",
+    "AMA-AT6-ME026",
+    "AMA-AT6-ME027",
+    "AMA-AT6-ME028",
+    "AMA-AT6-ME029",
+    "AMA-AT6-ME030",
+    "AMA-AT6-ME031",
+    "AMA-AT6-ME032",
+    "AMA-AT6-ME033",
+    "AMA-AT6-ME034",
+    "AMA-AT6-ME035",
+    "AMA-AT6-ME036",
+    "AMA-AT6-ME037",
+    "AMA-AT6-ME038",
+    "AMA-AT6-ME039",
+    "AMA-AT6-ME040",
+    "AMA-AT6-ME041",
+    "AMA-AT6-ME042",
+    "AMA-AT6-ME043",
+    "AMA-AT6-ME044",
+    "AMA-AT6-ME045",
+    "AMA-AT6-ME046",
+    "AMA-AT6-ME047",
+    "AMA-AT6-ME048",
+    "AMA-AT6-ME049",
+    "AMA-AT6-ME050",
+    "AMA-AT6-ME051",
+    "AMA-AT6-ME052",
+    "AMA-AT6-ME053",
+    "AMA-AT6-ME054",
+    "AMA-AT6-ME055",
+    "AMA-AT6-ME056",
+    "AMA-AT6-ME057",
+    "AMA-AT6-ME058",
+    "AMA-AT6-ME059",
+    "AMA-AT7-ME001",
+    "AMA-AT8S3-ME001",
+    "AMA-AT8S3-ME002",
+    "AMA-AT8S3-ME003",
+    "AMA-AT8S3-ME004",
+    "AMA-AT8S3-ME005",
+    "AMA-AT8S3-ME006",
+    "AMA-AT8S3-ME007",
+    "AMA-AT8S3-ME008",
+    "AMA-AT8S3-ME009",
+    "AMA-AT8S3-ME010",
+    "AMA-AT9S3-ME001",
+    "AMA-AT9S3-ME002",
+    "AMA-AT9S3-ME003",
+    "AMA-AT9S3-ME004",
+    "AMA-AT9S3-ME005",
+    "AMA-AT9S3-ME006",
+    "AMA-AT9S3-ME007",
+    "AMA-AT9S3-ME008",
+    "AMA-AT9S3-ME009",
+    "AMA-AT9S3-ME010",
+    "AMA-AT9S3-ME011",
+    "AMA-AT9S3-ME012",
+    "AMA-AT9S3-ME013",
+    "AMA-AT9S3-ME014",
+    "AMA-AT9S3-ME015",
+    "AMA-AT9S3-ME016",
+    "AMA-AT10S3-ME001",
+    "AMA-AT10S3-ME002",
+    "AMA-AT10S3-ME003",
+    "AMA-AT10S3-ME004",
+    "AMA-AT10S3-ME005",
+    "AMA-AT10S3-ME006",
+    "AMA-AT10S3-ME007",
+    "AMA-AT10S3-ME008",
+    "AMA-AT10S3-ME009",
+    "AMA-AT10S3-ME010",
+    "AMA-AT10S3-ME011",
+    "AMA-AT10S3-ME012",
+    "AMA-AT11S3-ME001",
+    "AMA-AT11S3-ME002",
+    "AMA-AT11S3-ME003",
+    "AMA-AT11S3-ME004",
+    "AMA-AT11S3-ME005",
+    "AMA-AT11S3-ME006",
+    "AMA-AT11S3-ME007",
+    "AMA-AT11S3-ME008",
+    "AMA-AT11S3-ME009",
+    "AMA-AT11S3-ME010",
+    "AMA-AT11S3-ME011",
+    "AMA-AT12S4-ME001",
+    "AMA-AT12S4-ME002",
+    "AMA-AT12S4-ME003",
+    "AMA-AT12S4-ME004",
+    "AMA-AT12S4-ME005",
+    "AMA-AT12S4-ME006",
+    "AMA-AT12S4-ME007",
+    "AMA-AT12S4-ME008",
+    "AMA-AT12S4-ME009",
+    "AMA-AT12S4-ME010",
+    "AMA-AT12S4-ME011",
+    "AMA-AT12S4-ME012",
+    "AMA-AT12S4-ME013",
+    "AMA-AT12S4-ME014",
+    "AMA-AT12S4-ME015",
+    "AMA-AT14S4-ME001",
+    "AMA-AT17S4-ME001"
+  ],
+  "read_edges": [
+    {
+      "original_index": 77,
+      "id": "AMA-AT-ME001",
+      "source_node": "attribution",
+      "target_node": "incentive_regime"
+    },
+    {
+      "original_index": 78,
+      "id": "AMA-AT-ME002",
+      "source_node": "incentive_regime",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 79,
+      "id": "AMA-AT-ME003",
+      "source_node": "incentive_regime",
+      "target_node": "configuration_selection"
+    },
+    {
+      "original_index": 80,
+      "id": "AMA-AT-ME004",
+      "source_node": "attribution",
+      "target_node": "configuration_selection"
+    },
+    {
+      "original_index": 81,
+      "id": "AMA-AT-ME005",
+      "source_node": "attribution",
+      "target_node": "tasks"
+    },
+    {
+      "original_index": 82,
+      "id": "AMA-AT-ME006",
+      "source_node": "attribution",
+      "target_node": "roles"
+    },
+    {
+      "original_index": 83,
+      "id": "AMA-AT-ME007",
+      "source_node": "roles",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 84,
+      "id": "AMA-AT-ME008",
+      "source_node": "attribution",
+      "target_node": "delegated_authority"
+    },
+    {
+      "original_index": 85,
+      "id": "AMA-AT-ME009",
+      "source_node": "attribution",
+      "target_node": "learning"
+    },
+    {
+      "original_index": 86,
+      "id": "AMA-AT-ME010",
+      "source_node": "attribution",
+      "target_node": "evaluation"
+    },
+    {
+      "original_index": 87,
+      "id": "AMA-AT-ME011",
+      "source_node": "attribution",
+      "target_node": "failure"
+    },
+    {
+      "original_index": 88,
+      "id": "AMA-AT-ME012",
+      "source_node": "attribution",
+      "target_node": "implementation"
+    },
+    {
+      "original_index": 89,
+      "id": "AMA-AT-ME013",
+      "source_node": "implementation",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 90,
+      "id": "AMA-AT-ME014",
+      "source_node": "humans",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 91,
+      "id": "AMA-AT-ME015",
+      "source_node": "reconfiguration",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 92,
+      "id": "AMA-AT3-ME001",
+      "source_node": "messages",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 93,
+      "id": "AMA-AT3-ME002",
+      "source_node": "tasks",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 94,
+      "id": "AMA-AT3-ME003",
+      "source_node": "repair",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 95,
+      "id": "AMA-AT3-ME004",
+      "source_node": "evidence",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 96,
+      "id": "AMA-AT3-ME005",
+      "source_node": "capabilities",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 97,
+      "id": "AMA-AT3-ME006",
+      "source_node": "implementation",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 98,
+      "id": "AMA-AT4-ME001",
+      "source_node": "implementation",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 99,
+      "id": "AMA-AT4-ME002",
+      "source_node": "plans",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 100,
+      "id": "AMA-AT4-ME003",
+      "source_node": "beliefs",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 101,
+      "id": "AMA-AT4-ME004",
+      "source_node": "intentions",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 102,
+      "id": "AMA-AT4-ME005",
+      "source_node": "beliefs",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 103,
+      "id": "AMA-AT4-ME006",
+      "source_node": "resources",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 104,
+      "id": "AMA-AT4-ME007",
+      "source_node": "resources",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 105,
+      "id": "AMA-AT4-ME008",
+      "source_node": "implementation",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 106,
+      "id": "AMA-AT5-ME001",
+      "source_node": "evidence",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 107,
+      "id": "AMA-AT5-ME002",
+      "source_node": "memory",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 108,
+      "id": "AMA-AT6-ME001",
+      "source_node": "messages",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 109,
+      "id": "AMA-AT6-ME002",
+      "source_node": "protocols",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 110,
+      "id": "AMA-AT6-ME003",
+      "source_node": "plans",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 111,
+      "id": "AMA-AT6-ME004",
+      "source_node": "dependencies",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 112,
+      "id": "AMA-AT6-ME005",
+      "source_node": "resources",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 113,
+      "id": "AMA-AT6-ME006",
+      "source_node": "teams",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 114,
+      "id": "AMA-AT6-ME007",
+      "source_node": "plans",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 115,
+      "id": "AMA-AT6-ME008",
+      "source_node": "failure",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 116,
+      "id": "AMA-AT6-ME009",
+      "source_node": "messages",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 117,
+      "id": "AMA-AT6-ME010",
+      "source_node": "incentive_regime",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 118,
+      "id": "AMA-AT6-ME011",
+      "source_node": "evaluation",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 119,
+      "id": "AMA-AT6-ME012",
+      "source_node": "plans",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 120,
+      "id": "AMA-AT6-ME013",
+      "source_node": "roles",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 121,
+      "id": "AMA-AT6-ME014",
+      "source_node": "governance",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 122,
+      "id": "AMA-AT6-ME015",
+      "source_node": "governance",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 123,
+      "id": "AMA-AT6-ME016",
+      "source_node": "messages",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 124,
+      "id": "AMA-AT6-ME017",
+      "source_node": "incentive_regime",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 125,
+      "id": "AMA-AT6-ME018",
+      "source_node": "evaluation",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 126,
+      "id": "AMA-AT6-ME019",
+      "source_node": "plans",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 127,
+      "id": "AMA-AT6-ME020",
+      "source_node": "implementation",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 128,
+      "id": "AMA-AT6-ME021",
+      "source_node": "governance",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 129,
+      "id": "AMA-AT6-ME022",
+      "source_node": "messages",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 130,
+      "id": "AMA-AT6-ME023",
+      "source_node": "observations",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 131,
+      "id": "AMA-AT6-ME024",
+      "source_node": "protocols",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 132,
+      "id": "AMA-AT6-ME025",
+      "source_node": "capabilities",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 133,
+      "id": "AMA-AT6-ME026",
+      "source_node": "plans",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 134,
+      "id": "AMA-AT6-ME027",
+      "source_node": "intentions",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 135,
+      "id": "AMA-AT6-ME028",
+      "source_node": "method_views",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 136,
+      "id": "AMA-AT6-ME029",
+      "source_node": "evidence",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 137,
+      "id": "AMA-AT6-ME030",
+      "source_node": "evaluation",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 138,
+      "id": "AMA-AT6-ME031",
+      "source_node": "dependencies",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 139,
+      "id": "AMA-AT6-ME032",
+      "source_node": "evidence",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 140,
+      "id": "AMA-AT6-ME033",
+      "source_node": "evaluation",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 141,
+      "id": "AMA-AT6-ME034",
+      "source_node": "evidence",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 142,
+      "id": "AMA-AT6-ME035",
+      "source_node": "adaptation",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 143,
+      "id": "AMA-AT6-ME036",
+      "source_node": "observations",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 144,
+      "id": "AMA-AT6-ME037",
+      "source_node": "plans",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 145,
+      "id": "AMA-AT6-ME038",
+      "source_node": "plans",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 146,
+      "id": "AMA-AT6-ME039",
+      "source_node": "tasks",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 147,
+      "id": "AMA-AT6-ME040",
+      "source_node": "incentive_regime",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 148,
+      "id": "AMA-AT6-ME041",
+      "source_node": "tasks",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 149,
+      "id": "AMA-AT6-ME042",
+      "source_node": "incentive_regime",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 150,
+      "id": "AMA-AT6-ME043",
+      "source_node": "incentive_regime",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 151,
+      "id": "AMA-AT6-ME044",
+      "source_node": "evaluation",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 152,
+      "id": "AMA-AT6-ME045",
+      "source_node": "evaluation",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 153,
+      "id": "AMA-AT6-ME046",
+      "source_node": "adaptation",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 154,
+      "id": "AMA-AT6-ME047",
+      "source_node": "goals",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 155,
+      "id": "AMA-AT6-ME048",
+      "source_node": "goals",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 156,
+      "id": "AMA-AT6-ME049",
+      "source_node": "goals",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 157,
+      "id": "AMA-AT6-ME050",
+      "source_node": "method_views",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 158,
+      "id": "AMA-AT6-ME051",
+      "source_node": "organisations",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 159,
+      "id": "AMA-AT6-ME052",
+      "source_node": "repair",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 160,
+      "id": "AMA-AT6-ME053",
+      "source_node": "goals",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 161,
+      "id": "AMA-AT6-ME054",
+      "source_node": "evidence",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 162,
+      "id": "AMA-AT6-ME055",
+      "source_node": "public_commitments",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 163,
+      "id": "AMA-AT6-ME056",
+      "source_node": "public_commitments",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 164,
+      "id": "AMA-AT6-ME057",
+      "source_node": "messages",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 165,
+      "id": "AMA-AT6-ME058",
+      "source_node": "public_commitments",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 166,
+      "id": "AMA-AT6-ME059",
+      "source_node": "beliefs",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 167,
+      "id": "AMA-AT7-ME001",
+      "source_node": "dependencies",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 168,
+      "id": "AMA-AT8S3-ME001",
+      "source_node": "attribution",
+      "target_node": "messages"
+    },
+    {
+      "original_index": 169,
+      "id": "AMA-AT8S3-ME002",
+      "source_node": "attribution",
+      "target_node": "messages"
+    },
+    {
+      "original_index": 170,
+      "id": "AMA-AT8S3-ME003",
+      "source_node": "messages",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 171,
+      "id": "AMA-AT8S3-ME004",
+      "source_node": "attribution",
+      "target_node": "plans"
+    },
+    {
+      "original_index": 172,
+      "id": "AMA-AT8S3-ME005",
+      "source_node": "attribution",
+      "target_node": "intentions"
+    },
+    {
+      "original_index": 173,
+      "id": "AMA-AT8S3-ME006",
+      "source_node": "attribution",
+      "target_node": "plans"
+    },
+    {
+      "original_index": 174,
+      "id": "AMA-AT8S3-ME007",
+      "source_node": "attribution",
+      "target_node": "evaluation"
+    },
+    {
+      "original_index": 175,
+      "id": "AMA-AT8S3-ME008",
+      "source_node": "attribution",
+      "target_node": "beliefs"
+    },
+    {
+      "original_index": 176,
+      "id": "AMA-AT8S3-ME009",
+      "source_node": "beliefs",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 177,
+      "id": "AMA-AT8S3-ME010",
+      "source_node": "dependencies",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 178,
+      "id": "AMA-AT9S3-ME001",
+      "source_node": "attribution",
+      "target_node": "evaluation"
+    },
+    {
+      "original_index": 179,
+      "id": "AMA-AT9S3-ME002",
+      "source_node": "attribution",
+      "target_node": "plans"
+    },
+    {
+      "original_index": 180,
+      "id": "AMA-AT9S3-ME003",
+      "source_node": "attribution",
+      "target_node": "evaluation"
+    },
+    {
+      "original_index": 181,
+      "id": "AMA-AT9S3-ME004",
+      "source_node": "attribution",
+      "target_node": "evaluation"
+    },
+    {
+      "original_index": 182,
+      "id": "AMA-AT9S3-ME005",
+      "source_node": "attribution",
+      "target_node": "evaluation"
+    },
+    {
+      "original_index": 183,
+      "id": "AMA-AT9S3-ME006",
+      "source_node": "attribution",
+      "target_node": "plans"
+    },
+    {
+      "original_index": 184,
+      "id": "AMA-AT9S3-ME007",
+      "source_node": "attribution",
+      "target_node": "evaluation"
+    },
+    {
+      "original_index": 185,
+      "id": "AMA-AT9S3-ME008",
+      "source_node": "attribution",
+      "target_node": "organisations"
+    },
+    {
+      "original_index": 186,
+      "id": "AMA-AT9S3-ME009",
+      "source_node": "attribution",
+      "target_node": "plans"
+    },
+    {
+      "original_index": 187,
+      "id": "AMA-AT9S3-ME010",
+      "source_node": "attribution",
+      "target_node": "plans"
+    },
+    {
+      "original_index": 188,
+      "id": "AMA-AT9S3-ME011",
+      "source_node": "attribution",
+      "target_node": "plans"
+    },
+    {
+      "original_index": 189,
+      "id": "AMA-AT9S3-ME012",
+      "source_node": "attribution",
+      "target_node": "evaluation"
+    },
+    {
+      "original_index": 190,
+      "id": "AMA-AT9S3-ME013",
+      "source_node": "attribution",
+      "target_node": "evaluation"
+    },
+    {
+      "original_index": 191,
+      "id": "AMA-AT9S3-ME014",
+      "source_node": "attribution",
+      "target_node": "plans"
+    },
+    {
+      "original_index": 192,
+      "id": "AMA-AT9S3-ME015",
+      "source_node": "evaluation",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 193,
+      "id": "AMA-AT9S3-ME016",
+      "source_node": "evaluation",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 194,
+      "id": "AMA-AT10S3-ME001",
+      "source_node": "attribution",
+      "target_node": "evaluation"
+    },
+    {
+      "original_index": 195,
+      "id": "AMA-AT10S3-ME002",
+      "source_node": "attribution",
+      "target_node": "configuration_selection"
+    },
+    {
+      "original_index": 196,
+      "id": "AMA-AT10S3-ME003",
+      "source_node": "attribution",
+      "target_node": "implementation"
+    },
+    {
+      "original_index": 197,
+      "id": "AMA-AT10S3-ME004",
+      "source_node": "attribution",
+      "target_node": "resources"
+    },
+    {
+      "original_index": 198,
+      "id": "AMA-AT10S3-ME005",
+      "source_node": "attribution",
+      "target_node": "evaluation"
+    },
+    {
+      "original_index": 199,
+      "id": "AMA-AT10S3-ME006",
+      "source_node": "method_views",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 200,
+      "id": "AMA-AT10S3-ME007",
+      "source_node": "implementation",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 201,
+      "id": "AMA-AT10S3-ME008",
+      "source_node": "organisations",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 202,
+      "id": "AMA-AT10S3-ME009",
+      "source_node": "protocols",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 203,
+      "id": "AMA-AT10S3-ME010",
+      "source_node": "resources",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 204,
+      "id": "AMA-AT10S3-ME011",
+      "source_node": "implementation",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 205,
+      "id": "AMA-AT10S3-ME012",
+      "source_node": "evaluation",
+      "target_node": "attribution"
+    },
+    {
+      "original_index": 206,
+      "id": "AMA-AT11S3-ME001",
+      "source_node": "attribution",
+      "target_node": "organisations"
+    },
+    {
+      "original_index": 207,
+      "id": "AMA-AT11S3-ME002",
+      "source_node": "attribution",
+      "target_node": "messages"
+    },
+    {
+      "original_index": 208,
+      "id": "AMA-AT11S3-ME003",
+      "source_node": "attribution",
+      "target_node": "resources"
+    },
+    {
+      "original_index": 209,
+      "id": "AMA-AT11S3-ME004",
+      "source_node": "attribution",
+      "target_node": "protocols"
+    },
+    {
+      "original_index": 210,
+      "id": "AMA-AT11S3-ME005",
+      "source_node": "attribution",
+      "target_node": "learning"
+    },
+    {
+      "original_index": 211,
+      "id": "AMA-AT11S3-ME006",
+      "source_node": "attribution",
+      "target_node": "acceptance"
+    },
+    {
+      "original_index": 212,
+      "id": "AMA-AT11S3-ME007",
+      "source_node": "attribution",
+      "target_node": "implementation"
+    },
+    {
+      "original_index": 213,
+      "id": "AMA-AT11S3-ME008",
+      "source_node": "attribution",
+      "target_node": "evaluation"
+    },
+    {
+      "original_index": 214,
+      "id": "AMA-AT11S3-ME009",
+      "source_node": "attribution",
+      "target_node": "self_revision"
+    },
+    {
+      "original_index": 215,
+      "id": "AMA-AT11S3-ME010",
+      "source_node": "attribution",
+      "target_node": "implementation"
+    },
+    {
+      "original_index": 216,
+      "id": "AMA-AT11S3-ME011",
+      "source_node": "attribution",
+      "target_node": "method_views"
+    },
+    {
+      "original_index": 217,
+      "id": "AMA-AT12S4-ME001",
+      "source_node": "attribution",
+      "target_node": "retirement"
+    },
+    {
+      "original_index": 218,
+      "id": "AMA-AT12S4-ME002",
+      "source_node": "attribution",
+      "target_node": "method_views"
+    },
+    {
+      "original_index": 219,
+      "id": "AMA-AT12S4-ME003",
+      "source_node": "attribution",
+      "target_node": "method_views"
+    },
+    {
+      "original_index": 220,
+      "id": "AMA-AT12S4-ME004",
+      "source_node": "attribution",
+      "target_node": "configuration_selection"
+    },
+    {
+      "original_index": 221,
+      "id": "AMA-AT12S4-ME005",
+      "source_node": "attribution",
+      "target_node": "method_views"
+    },
+    {
+      "original_index": 222,
+      "id": "AMA-AT12S4-ME006",
+      "source_node": "attribution",
+      "target_node": "evaluation"
+    },
+    {
+      "original_index": 223,
+      "id": "AMA-AT12S4-ME007",
+      "source_node": "attribution",
+      "target_node": "method_views"
+    },
+    {
+      "original_index": 224,
+      "id": "AMA-AT12S4-ME008",
+      "source_node": "attribution",
+      "target_node": "configuration_selection"
+    },
+    {
+      "original_index": 225,
+      "id": "AMA-AT12S4-ME009",
+      "source_node": "attribution",
+      "target_node": "evaluation"
+    },
+    {
+      "original_index": 226,
+      "id": "AMA-AT12S4-ME010",
+      "source_node": "attribution",
+      "target_node": "evaluation"
+    },
+    {
+      "original_index": 227,
+      "id": "AMA-AT12S4-ME011",
+      "source_node": "attribution",
+      "target_node": "configuration_selection"
+    },
+    {
+      "original_index": 228,
+      "id": "AMA-AT12S4-ME012",
+      "source_node": "attribution",
+      "target_node": "configuration_selection"
+    },
+    {
+      "original_index": 229,
+      "id": "AMA-AT12S4-ME013",
+      "source_node": "attribution",
+      "target_node": "method_views"
+    },
+    {
+      "original_index": 230,
+      "id": "AMA-AT12S4-ME014",
+      "source_node": "attribution",
+      "target_node": "governance"
+    },
+    {
+      "original_index": 231,
+      "id": "AMA-AT12S4-ME015",
+      "source_node": "attribution",
+      "target_node": "method_views"
+    },
+    {
+      "original_index": 242,
+      "id": "AMA-AT14S4-ME001",
+      "source_node": "attribution",
+      "target_node": "method_views"
+    },
+    {
+      "original_index": 259,
+      "id": "AMA-AT17S4-ME001",
+      "source_node": "attribution",
+      "target_node": "protocols"
+    }
+  ],
+  "read_node_ids": [
+    "observations",
+    "beliefs",
+    "goals",
+    "intentions",
+    "plans",
+    "capabilities",
+    "delegated_authority",
+    "tasks",
+    "messages",
+    "protocols",
+    "public_commitments",
+    "roles",
+    "teams",
+    "organisations",
+    "dependencies",
+    "implementation",
+    "evidence",
+    "acceptance",
+    "humans",
+    "governance",
+    "failure",
+    "repair",
+    "adaptation",
+    "reconfiguration",
+    "self_revision",
+    "configuration_selection",
+    "retirement",
+    "resources",
+    "evaluation",
+    "method_views",
+    "memory",
+    "learning",
+    "attribution",
+    "incentive_regime"
+  ],
+  "read_context_keys": [
+    "schema_version",
+    "revision",
+    "kind",
+    "research_cutoff",
+    "provenance",
+    "alternative_configuration_ids",
+    "one_to_many_bundle_ids",
+    "distinctions",
+    "non_serial_semantics",
+    "decision_schemata",
+    "formal_three_way_counterexample_reference",
+    "whole_configuration_family_empirically_validated",
+    "composition_induced_property_ids",
+    "prior_revision",
+    "original_research_cutoff",
+    "current_additions_owner",
+    "current_attribution_owner",
+    "current_attribution_boundary",
+    "attribution_successor_of",
+    "r3_correlation_owner",
+    "r3_join_limit",
+    "correlation_successor_of",
+    "r4_control_scope_owner",
+    "r4_level_and_join_limit",
+    "control_scope_successor_of",
+    "r5_provenance_owner",
+    "r5_join_limit",
+    "provenance_successor_of",
+    "r6_component_owner",
+    "r6_join_limit",
+    "r7_premise_owner",
+    "r7_join_limit",
+    "r8_observation_owner",
+    "r8_join_limit",
+    "r8_successor_of",
+    "r9_observation_owner",
+    "r9_join_limit",
+    "r9_successor_of",
+    "r10_corrective_owner",
+    "r10_join_limit",
+    "r10_successor_of",
+    "r11_native_consumer_owner",
+    "r11_join_limit",
+    "r11_successor_of",
+    "r12_method_consumer_owner",
+    "r12_join_limit",
+    "r12_higher_order_assessment",
+    "r12_successor_of",
+    "r14_attribution_owner",
+    "r14_higher_order_assessment",
+    "r14_successor_of",
+    "r17_boundary_owner",
+    "r17_higher_order_assessment",
+    "r17_successor_of",
+    "r18_examination_feedback",
+    "r18_successor_of",
+    "r18_current_scope",
+    "r18_historical_current_additions_owner_exact"
+  ],
+  "read_edge_count": 157,
+  "global_actual_edge_count": 262,
+  "other_edges_not_read_by_this_lane": [
+    "AMA-ME001",
+    "AMA-ME002",
+    "AMA-ME003",
+    "AMA-ME004",
+    "AMA-ME005",
+    "AMA-ME006",
+    "AMA-ME007",
+    "AMA-ME008",
+    "AMA-ME009",
+    "AMA-ME010",
+    "AMA-ME011",
+    "AMA-ME012",
+    "AMA-ME013",
+    "AMA-ME014",
+    "AMA-ME015",
+    "AMA-ME016",
+    "AMA-ME017",
+    "AMA-ME018",
+    "AMA-ME019",
+    "AMA-ME020",
+    "AMA-ME021",
+    "AMA-ME022",
+    "AMA-ME023",
+    "AMA-ME024",
+    "AMA-ME025",
+    "AMA-ME026",
+    "AMA-ME027",
+    "AMA-ME028",
+    "AMA-ME029",
+    "AMA-ME030",
+    "AMA-ME031",
+    "AMA-ME032",
+    "AMA-ME033",
+    "AMA-ME034",
+    "AMA-ME035",
+    "AMA-ME036",
+    "AMA-ME037",
+    "AMA-ME038",
+    "AMA-ME039",
+    "AMA-ME040",
+    "AMA-ME041",
+    "AMA-ME042",
+    "AMA-ME043",
+    "AMA-ME044",
+    "AMA-ME045",
+    "AMA-ME046",
+    "AMA-ME047",
+    "AMA-ME048",
+    "AMA-ME049",
+    "AMA-ME050",
+    "AMA-ME051",
+    "AMA-ME052",
+    "AMA-ME053",
+    "AMA-ME054",
+    "AMA-ME055",
+    "AMA-ME056",
+    "AMA-ME057",
+    "AMA-ME058",
+    "AMA-ME059",
+    "AMA-ME060",
+    "AMA-ME061",
+    "AMA-ME062",
+    "AMA-ME063",
+    "AMA-RQ-ME001",
+    "AMA-RQ-ME002",
+    "AMA-RQ-ME003",
+    "AMA-RQ-ME004",
+    "AMA-RQ-ME005",
+    "AMA-RQ-ME006",
+    "AMA-RQ-ME007",
+    "AMA-RQ-ME008",
+    "AMA-RQ-ME009",
+    "AMA-RQ-ME010",
+    "AMA-RQ-ME011",
+    "AMA-RQ-ME012",
+    "AMA-RQ-ME013",
+    "AMA-RQ-ME014",
+    "AMA-MEM13S4-ME001",
+    "AMA-MEM13S4-ME002",
+    "AMA-MEM13S4-ME003",
+    "AMA-MEM13S4-ME004",
+    "AMA-MEM13S4-ME005",
+    "AMA-MEM13S4-ME006",
+    "AMA-MEM13S4-ME007",
+    "AMA-MEM13S4-ME008",
+    "AMA-MEM13S4-ME009",
+    "AMA-MEM13S4-ME010",
+    "AMA-MEM15S4-ME001",
+    "AMA-MEM16S4-ME001",
+    "AMA-MEM16S4-ME002",
+    "AMA-MEM16S4-ME003",
+    "AMA-MEM16S4-ME004",
+    "AMA-MEM16S4-ME005",
+    "AMA-MEM16S4-ME006",
+    "AMA-MEM16S4-ME007",
+    "AMA-MEM16S4-ME008",
+    "AMA-MEM16S4-ME009",
+    "AMA-MEM16S4-ME010",
+    "AMA-MEM16S4-ME011",
+    "AMA-MEM16S4-ME012",
+    "AMA-MEM16S4-ME013",
+    "AMA-MEM16S4-ME014",
+    "AMA-MEM16S4-ME015",
+    "AMA-MEM18A2-ME001",
+    "AMA-MEM18A2-ME002"
+  ],
+  "parent_reported_original_edge_ids": [
+    "AMA-ME001",
+    "AMA-ME002",
+    "AMA-ME003",
+    "AMA-ME004",
+    "AMA-ME005",
+    "AMA-ME006",
+    "AMA-ME007",
+    "AMA-ME008",
+    "AMA-ME009",
+    "AMA-ME010",
+    "AMA-ME011",
+    "AMA-ME012",
+    "AMA-ME013",
+    "AMA-ME014",
+    "AMA-ME015",
+    "AMA-ME016",
+    "AMA-ME017",
+    "AMA-ME018",
+    "AMA-ME019",
+    "AMA-ME020",
+    "AMA-ME021",
+    "AMA-ME022",
+    "AMA-ME023",
+    "AMA-ME024",
+    "AMA-ME025",
+    "AMA-ME026",
+    "AMA-ME027",
+    "AMA-ME028",
+    "AMA-ME029",
+    "AMA-ME030",
+    "AMA-ME031",
+    "AMA-ME032",
+    "AMA-ME033",
+    "AMA-ME034",
+    "AMA-ME035",
+    "AMA-ME036",
+    "AMA-ME037",
+    "AMA-ME038",
+    "AMA-ME039",
+    "AMA-ME040",
+    "AMA-ME041",
+    "AMA-ME042",
+    "AMA-ME043",
+    "AMA-ME044",
+    "AMA-ME045",
+    "AMA-ME046",
+    "AMA-ME047",
+    "AMA-ME048",
+    "AMA-ME049",
+    "AMA-ME050",
+    "AMA-ME051",
+    "AMA-ME052",
+    "AMA-ME053",
+    "AMA-ME054",
+    "AMA-ME055",
+    "AMA-ME056",
+    "AMA-ME057",
+    "AMA-ME058",
+    "AMA-ME059",
+    "AMA-ME060",
+    "AMA-ME061",
+    "AMA-ME062",
+    "AMA-ME063"
+  ],
+  "exact_difference_after_this_lane_plus_parent_original_edges": [
+    "AMA-RQ-ME001",
+    "AMA-RQ-ME002",
+    "AMA-RQ-ME003",
+    "AMA-RQ-ME004",
+    "AMA-RQ-ME005",
+    "AMA-RQ-ME006",
+    "AMA-RQ-ME007",
+    "AMA-RQ-ME008",
+    "AMA-RQ-ME009",
+    "AMA-RQ-ME010",
+    "AMA-RQ-ME011",
+    "AMA-RQ-ME012",
+    "AMA-RQ-ME013",
+    "AMA-RQ-ME014",
+    "AMA-MEM13S4-ME001",
+    "AMA-MEM13S4-ME002",
+    "AMA-MEM13S4-ME003",
+    "AMA-MEM13S4-ME004",
+    "AMA-MEM13S4-ME005",
+    "AMA-MEM13S4-ME006",
+    "AMA-MEM13S4-ME007",
+    "AMA-MEM13S4-ME008",
+    "AMA-MEM13S4-ME009",
+    "AMA-MEM13S4-ME010",
+    "AMA-MEM15S4-ME001",
+    "AMA-MEM16S4-ME001",
+    "AMA-MEM16S4-ME002",
+    "AMA-MEM16S4-ME003",
+    "AMA-MEM16S4-ME004",
+    "AMA-MEM16S4-ME005",
+    "AMA-MEM16S4-ME006",
+    "AMA-MEM16S4-ME007",
+    "AMA-MEM16S4-ME008",
+    "AMA-MEM16S4-ME009",
+    "AMA-MEM16S4-ME010",
+    "AMA-MEM16S4-ME011",
+    "AMA-MEM16S4-ME012",
+    "AMA-MEM16S4-ME013",
+    "AMA-MEM16S4-ME014",
+    "AMA-MEM16S4-ME015",
+    "AMA-MEM18A2-ME001",
+    "AMA-MEM18A2-ME002"
+  ],
+  "union_status": "PARENT_TO_JOIN_AGAINST_MEMORY_LANE_EXACT_IDS; no full union inferred from 157+63+48 counts.",
+  "meaning": "Each edge is a qualified optional functional relation with its actual producer/use/guard/remaining-premise meanings received through the owner and exact model field projections. Edges are not a mandatory module list, serial work DAG, automatic inverse/transitive closure, or proof of all native implementations."
+}

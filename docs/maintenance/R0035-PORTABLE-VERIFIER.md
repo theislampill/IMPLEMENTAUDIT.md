@@ -566,14 +566,20 @@ registered as another verifier family, or used by the compiler or runner.
 
 ### Exact supported invocation population
 
-The supported profile is `DOCS_PORTAL_TEST_V1`, bound to the exact inspected
-builder, checker, docs test and nested verifier source hashes in `SOURCE_PINS`.
+The current profile is `DOCS_PORTAL_TEST_V4`, bound to the exact inspected
+builder, checker, docs test, nested verifier, evolved-programme checker and
+public-claim checker source hashes in `SOURCE_CONTRACTS`. V4 admits the reviewed
+claim-language controls without changing the portal invocation population.
+The V1–V3 source contracts and their limits remain available with their original
+bindings so retained requests continue to receive the same checks.
 It requires the existing zero-argument mapped node
 `COMMAND:tests/docs-portal.test.sh:0`. Changed executable/test source refuses
-until that finite contract is reviewed and updated. Source data still follows
+until a reviewed successor contract binds the exact changed bytes. Changes to
+the test or a checker it invokes must reconcile this contract and its focused
+portal capture before canonical qualification. Source data still follows
 the real builder and checker; their verdicts are not replaced.
 
-The current successful profile has **49 actual invocations: 17 builds and 32
+The current profile requires **49 actual invocations: 17 builds and 32
 checker calls**. Eight builds and seven checkers exit zero. Nine builds and 25
 checkers intentionally exit one. Each slot independently declares its operation,
 expected exit, canonical/fixture/nested source context and original output class.
@@ -649,9 +655,11 @@ place without issuing a successful handoff.
 
 The profile requires Linux process observations, POSIX fork and no-follow
 directory descriptors. Artifact snapshots are limited to 4,096 entries, depth
-32, 16 MiB per file and 64 MiB per tree. Raw streams are limited to 8 MiB each;
-declared portal source observations also have a 64 MiB aggregate byte bound;
-the executable observation is limited to 128 MiB. A child has a 120-second wall
+32, 16 MiB per file and 64 MiB per tree. Raw streams are limited to 8 MiB each.
+Declared portal source observations have a 64 MiB aggregate byte bound for V1
+and the existing 128 MiB aggregate byte bound for packed profiles V2–V4;
+artifact tree bounds remain 64 MiB. The executable observation is limited to
+128 MiB. A child has a 120-second wall
 limit. The session has a 512 MiB retained-artifact/stream bound and at most 64
 event slots; the required current profile is the smaller exact 49-slot set.
 Concurrent writers to one capture refuse. Exclusive creation prevents silent

@@ -56,6 +56,11 @@ V10_MEMBER='test-support/r5-dg17-composed-compiler-history/8754-source/'+COMPILE
 V10_TUPLE='632387df40ca20b0714752b8407cb0b0c6b805f468340148ae681016afdb285f'  # sha256 of the integrated V10 _selection literal
 V10_LOADER=(59606,'eba57563d794e86dfd2429b9ba75ebe5e77f226bd527a9becea6386b2f641554')
 BUILDER='scripts/package-contract.py'
+WRAPPER='scripts/build-release-asset.sh'
+TRIFECTA_PROGRAMS={
+ BUILDER:'8e25f4bfda586c36b8df7031c38eefdf9c5f79b7a9ff1bb055f75ca4b7b399d0',
+ WRAPPER:'af427508b62e5de8235b98d04f14ecb24bf4e7b38b9104a90ff79d0f890a5909',
+}
 # Exact historical R5 base (V1-V9) and the separately named current V10 base.
 OLD_BASE=('fixtures/work-graph-c5-inputs/execution-r5-hosted-ubuntu24-python312.json',8304,
  '15e71318bfb65427e5f5bb49bd0a7e6f5cf4460618ef1b64d3d598b447646e97','ed7a1b3cc5d02660b6fef32a40a99d51e41ee3cf302a56548de8a4aca0c03960')
@@ -120,6 +125,7 @@ class SourceReceiving(unittest.TestCase):
   names.update(pins)
   names.update(L._selection(L.R5_HOSTED_PROFILE,L.R5_HOST02_RUNTIME_SOURCE_REVISION)[0])
   names.update(L._selection(L.R5_HOSTED_PROFILE,L.R5_IMAGE23_RUNTIME_SOURCE_REVISION)[0])
+  names.update(L._selection(L.R5_HOSTED_PROFILE,L.R5_SSS_PACKAGE_SOURCE_REVISION)[0])
   selected=json.loads((ROOT/base).read_bytes());names.update(selected['programs']);names.update(selected['payload_sources'])
   names.add(V12_ROOT+BUILDER)
   names.add(V12_ROOT+LOADER)
@@ -197,6 +203,58 @@ class SourceReceiving(unittest.TestCase):
    L._selection(L.CURRENT_PROFILE,L.R5_ROUTE_REF_SOURCE_REVISION)
   self.check_composed_source(L,pins,base,budget6=True,route_ref=True)
 
+ def test_sss_package_source_preserves_frozen_v31_and_refuses_mixed_builder(self):
+  L=load(ROOT/LOADER,'sss_package_source_declarations')
+  pins,base,provider,execution,origins=L._selection(L.R5_HOSTED_PROFILE,L.R5_SSS_PACKAGE_SOURCE_REVISION)
+  prior,old_base,old_provider,old_execution,old_origins=L._selection(L.R5_HOSTED_PROFILE,L.R5_ROUTE_REF_SOURCE_REVISION)
+  self.assertEqual(provider,old_provider)
+  self.assertEqual({n:v for n,v in pins.items() if n not in (base,execution)},
+                   {n:v for n,v in prior.items() if n not in (old_base,old_execution)})
+  self.assertEqual(dict(origins),dict(old_origins,base_actual_member=base))
+  with self.assertRaisesRegex(ValueError,'fixed R5 hosted source profile'):
+   L._selection(L.CURRENT_PROFILE,L.R5_SSS_PACKAGE_SOURCE_REVISION)
+  frozen_path=self.parent/'v31-loader.py';frozen_path.write_bytes(V31_LOADER_BYTES)
+  frozen=load(frozen_path,'immutable_v31_declarations')
+  for name in (n for n in vars(frozen) if n.isupper() and n!='ROOT'):
+   self.assertEqual(literal(getattr(L,name)),literal(getattr(frozen,name)),name)
+  self.assertEqual(literal(L._selection(L.R5_HOSTED_PROFILE,L.R5_ROUTE_REF_SOURCE_REVISION)),
+                   literal(frozen._selection(frozen.R5_HOSTED_PROFILE,frozen.R5_ROUTE_REF_SOURCE_REVISION)))
+  root=self.parent/'sss-current';setup='scripts/qualify-work-graph-c5-setup.py'
+  selection=json.loads((ROOT/base).read_bytes())
+  members={LOADER,setup,L.R5_HOSTED_ACL_NAMESPACE_EXECUTOR_MEMBER,*pins,*prior,*selection['programs'],*selection['payload_sources']}
+  for name in sorted(members):
+   target=root/name;target.parent.mkdir(parents=True,exist_ok=True)
+   shutil.copyfile(ROOT/name,target);target.chmod((ROOT/name).stat().st_mode&0o777)
+  # This remains the frozen SSS subject, not current BWP under an old name.
+  for name,raw in V36_SOURCE_BYTES.items():(root/name).write_bytes(raw)
+  L=load(root/LOADER,'sss_package_source_loader')
+  read=load(root/setup,'sss_package_source_receiver').hosted_current_owner
+  calls=[];validate=L.validate_git_directory_selection_v1
+  def observe(selection):
+   calls.append(selection);return validate(selection)
+  L.validate_git_directory_selection_v1=observe
+  current=L._Engine(L.R5_HOSTED_PROFILE,source_revision=L.R5_SSS_PACKAGE_SOURCE_REVISION).load()
+  self.assertEqual(len(calls),1)
+  self.assertEqual(current.SOURCES[L.EXECUTOR][0],(ROOT/L.R5_HOSTED_ACL_NAMESPACE_EXECUTOR_MEMBER).read_bytes())
+  self.assertEqual(current.B.SPEC['programs'][BUILDER],sha(V36_SOURCE_BYTES[BUILDER]))
+  self.assertEqual(read(root).B.SPEC,current.B.SPEC)
+  current.B._producer_contract(self.actual_state(current,root));current.CHECK()
+  original_builder=(root/BUILDER).read_bytes()
+  (root/BUILDER).write_bytes(V31_BUILDER_BYTES)
+  with self.assertRaisesRegex(ValueError,'original producer source differs: scripts/package-contract.py'):
+   current.B._producer_contract(self.actual_state(current,root))
+  (root/BUILDER).write_bytes(original_builder)
+  current.B._producer_contract(self.actual_state(current,root));current.CHECK()
+  original_loader=(root/LOADER).read_bytes()
+  (root/LOADER).write_bytes(V31_LOADER_BYTES)
+  (root/BUILDER).write_bytes(V31_BUILDER_BYTES)
+  retained=read(root);retained.B._producer_contract(self.actual_state(retained,root));retained.CHECK()
+  (root/BUILDER).write_bytes(original_builder)
+  with self.assertRaisesRegex(ValueError,'original producer source differs: scripts/package-contract.py'):
+   retained.B._producer_contract(self.actual_state(retained,root))
+  (root/LOADER).write_bytes(original_loader)
+  read(root).CHECK()
+
  def check_composed_source(self,L,pins,base,*,budget6,route_ref=False):
   root=self.parent/'composed'
   setup='scripts/qualify-work-graph-c5-setup.py'
@@ -217,9 +275,13 @@ class SourceReceiving(unittest.TestCase):
    builder=(ROOT/'fixtures/work-graph-c5-inputs/r5-package-contract-v32.py.txt').read_bytes()
    self.assertEqual(sha(builder),'274f990d8c9688cc5ebcd471a069bf4138a78c07e233659f578e07a7f284f4d3')
    (root/'scripts/package-contract.py').write_bytes(builder)
+  (root/L.COMPLETION).write_bytes(V36_SOURCE_BYTES[L.COMPLETION])
+  (root/WRAPPER).write_bytes(V36_SOURCE_BYTES[WRAPPER])
   if budget6 and not route_ref:
    self.assertEqual(sha(V30_LOADER_BYTES),'d557ff47b0bc52027237d813ce97e3f0dc9455280f86cc51bb69206f6bd5dbcb')
    (root/LOADER).write_bytes(V30_LOADER_BYTES)
+  if route_ref:
+   (root/LOADER).write_bytes(V31_LOADER_BYTES)
   if not budget6:
    # Use the immutable V29 loader, never the successor reader masquerading as V29.
    raw=V29_LOADER_BYTES
@@ -244,6 +306,247 @@ class SourceReceiving(unittest.TestCase):
     read(root)
    (root/name).write_bytes(current)
   read(root).CHECK()
+
+ def bwp_source_copy(self):
+  L=load(ROOT/LOADER,'bwp_current_source_declarations')
+  pins,base,_,_,_=L._selection(L.R5_HOSTED_PROFILE,L.R5_BWP_UNRESOLVED_SOURCE_REVISION)
+  selection=json.loads((ROOT/base).read_bytes())
+  setup='scripts/qualify-work-graph-c5-setup.py';root=self.parent/'bwp-current'
+  members={LOADER,setup,L.R5_HOSTED_ACL_NAMESPACE_EXECUTOR_MEMBER,*pins,
+           *selection['programs'],*selection['payload_sources']}
+  for name in sorted(members):
+   target=root/name;target.parent.mkdir(parents=True,exist_ok=True)
+   shutil.copyfile(ROOT/name,target);target.chmod((ROOT/name).stat().st_mode&0o777)
+  # This test subject remains V37 after the current source acquires a successor.
+  for name,raw in V37_SOURCE_BYTES.items():(root/name).write_bytes(raw)
+  L=load(root/LOADER,'bwp_current_source_loader')
+  S=load(root/setup,'bwp_current_source_receiver')
+  return root,L,S
+
+ def test_bwp_successor_preserves_every_frozen_v36_selection(self):
+  L=load(ROOT/LOADER,'bwp_contract_declarations')
+  path=self.parent/'v36-loader.py';path.write_bytes(V36_SOURCE_BYTES[LOADER])
+  frozen=load(path,'immutable_v36_declarations')
+  for name in (n for n in vars(frozen) if n.isupper() and n!='ROOT'):
+   self.assertEqual(literal(getattr(L,name)),literal(getattr(frozen,name)),name)
+  profiles=sorted({v for n,v in vars(frozen).items() if n.endswith('PROFILE') and type(v) is str})
+  revisions=[None]+sorted({v for n,v in vars(frozen).items() if n.endswith('SOURCE_REVISION') and type(v) is str})
+  for profile in profiles:
+   for revision in revisions:
+    with self.subTest(profile=profile,revision=revision):
+     try:expected=literal(frozen._selection(profile,revision))
+     except ValueError as error:
+      with self.assertRaises(ValueError) as refused:L._selection(profile,revision)
+      self.assertEqual(str(refused.exception),str(error))
+     else:self.assertEqual(literal(L._selection(profile,revision)),expected)
+  prior=frozen._selection(frozen.R5_HOSTED_PROFILE,frozen.R5_SSS_PACKAGE_SOURCE_REVISION)
+  current=L._selection(L.R5_HOSTED_PROFILE,L.R5_BWP_UNRESOLVED_SOURCE_REVISION)
+  self.assertEqual(set(current[0]),set(prior[0]))
+  self.assertEqual({n for n in current[0] if current[0][n]!=prior[0][n]}, {L.COMPILER,L.COMPLETION})
+  self.assertEqual(literal(current[1:]),literal(prior[1:]))
+  for profile in profiles:
+   if profile!=L.R5_HOSTED_PROFILE:
+    with self.subTest(profile=profile),self.assertRaisesRegex(ValueError,'fixed R5 hosted source profile'):
+     L._selection(profile,L.R5_BWP_UNRESOLVED_SOURCE_REVISION)
+  with self.assertRaisesRegex(ValueError,'Unknown fixed C5'):
+   L._selection(L.R5_HOSTED_PROFILE,'unreviewed-bwp-successor')
+
+ def test_bwp_current_reader_captures_actual_source_and_refuses_drift(self):
+  root,L,S=self.bwp_source_copy();calls=[];validate=L.validate_git_directory_selection_v1
+  def observe(selection):calls.append(selection);return validate(selection)
+  L.validate_git_directory_selection_v1=observe
+  direct=L._Engine(L.R5_HOSTED_PROFILE,source_revision=L.R5_BWP_UNRESOLVED_SOURCE_REVISION).load()
+  self.assertEqual(len(calls),1)
+  current=S.hosted_current_owner(root)
+  pins=L.R5_BWP_UNRESOLVED_PINS
+  self.assertEqual({n:sha(current.SOURCES[n][0]) for n in pins},dict(pins))
+  self.assertEqual(current.Q.LOADED_COMPILER,V37_SOURCE_BYTES[L.COMPILER])
+  self.assertEqual(current.SOURCES[L.COMPLETION][0],(ROOT/L.COMPLETION).read_bytes())
+  self.assertEqual(current.SOURCES[L.EXECUTOR][0],(ROOT/L.R5_HOSTED_ACL_NAMESPACE_EXECUTOR_MEMBER).read_bytes())
+  self.assertEqual(current.B.SPEC,direct.B.SPEC)
+  current.B._producer_contract(self.actual_state(current,root));current.CHECK()
+  for name in (L.COMPILER,L.COMPLETION):
+   with self.subTest(member=name):
+    captured=S.hosted_current_owner(root);raw=(root/name).read_bytes()
+    (root/name).write_bytes(raw+b'\n# unreviewed member drift\n')
+    with self.assertRaisesRegex(ValueError,'Captured C5 execution source'):captured.CHECK()
+    with self.assertRaisesRegex(ValueError,'Unsupported fixed C5 execution member: '+name):
+     S.hosted_current_owner(root)
+    (root/name).write_bytes(raw)
+    with self.assertRaisesRegex(ValueError,'Captured C5 execution source'):captured.CHECK()
+    S.hosted_current_owner(root).CHECK()
+  raw=(root/LOADER).read_bytes()
+  self.assertEqual({'bytes':len(raw),'sha256':sha(raw)},S.HOSTED_R5_BWP_UNRESOLVED_LOADER_PIN)
+  (root/LOADER).write_bytes(bytes([raw[0]^1])+raw[1:])
+  with self.assertRaisesRegex(ValueError,'hosted current loader pin differs'):S.hosted_current_owner(root)
+  (root/LOADER).write_bytes(raw);S.hosted_current_owner(root).CHECK()
+
+ def test_bwp_and_frozen_sss_refuse_each_mixed_member_independently(self):
+  root,L,S=self.bwp_source_copy()
+  current={name:(root/name).read_bytes() for name in V36_SOURCE_BYTES}
+  for name in (L.COMPILER,L.COMPLETION):
+   with self.subTest(direction='old-member-in-bwp',member=name):
+    (root/name).write_bytes(V36_SOURCE_BYTES[name])
+    with self.assertRaisesRegex(ValueError,'Unsupported fixed C5 execution member: '+name):
+     S.hosted_current_owner(root)
+    (root/name).write_bytes(current[name]);S.hosted_current_owner(root).CHECK()
+  # Old V36 cannot silently acquire the current BWP source either.
+  (root/LOADER).write_bytes(V36_SOURCE_BYTES[LOADER])
+  with self.assertRaisesRegex(ValueError,'Unsupported fixed C5 execution member'):
+   S.hosted_current_owner(root)
+  for name,raw in V36_SOURCE_BYTES.items():(root/name).write_bytes(raw)
+  frozen=S.hosted_current_owner(root);frozen.CHECK()
+  frozen.B._producer_contract(self.actual_state(frozen,root))
+  for name in (L.COMPILER,L.COMPLETION):
+   with self.subTest(direction='bwp-member-in-v36',member=name):
+    (root/name).write_bytes(current[name])
+    with self.assertRaisesRegex(ValueError,'Unsupported fixed C5 execution member: '+name):
+     S.hosted_current_owner(root)
+    (root/name).write_bytes(V36_SOURCE_BYTES[name]);S.hosted_current_owner(root).CHECK()
+
+ def trifecta_source_copy(self):
+  L=load(ROOT/LOADER,'trifecta_current_source_declarations')
+  pins,base,_,_,_=L._selection(L.R5_HOSTED_PROFILE,L.R5_TRIFECTA_METADATA_SOURCE_REVISION)
+  prior=L._selection(L.R5_HOSTED_PROFILE,L.R5_BWP_UNRESOLVED_SOURCE_REVISION)
+  selection=json.loads((ROOT/base).read_bytes())
+  setup='scripts/qualify-work-graph-c5-setup.py';root=self.parent/'trifecta-current'
+  members={LOADER,setup,L.R5_HOSTED_ACL_NAMESPACE_EXECUTOR_MEMBER,*pins,*prior[0],
+           *selection['programs'],*selection['payload_sources']}
+  for name in sorted(members):
+   target=root/name;target.parent.mkdir(parents=True,exist_ok=True)
+   shutil.copyfile(ROOT/name,target);target.chmod((ROOT/name).stat().st_mode&0o777)
+  # Preserve the exact V38 test subject after the current source acquires V39.
+  for logical,member in ((LOADER,'r5-load-work-graph-c5-executor-trifecta-v38.py.txt'),
+                         (COMPILER,'r5-bwp-compiler-v37-v38.py.txt'),
+                         (BUILDER,'r5-package-contract-trifecta-v38.py.txt'),
+                         (WRAPPER,'r5-build-release-asset-trifecta-v38.sh.txt')):
+   (root/logical).write_bytes((ROOT/'fixtures/work-graph-c5-inputs'/member).read_bytes())
+  (root/L.COMPLETION).write_bytes(V37_SOURCE_BYTES[L.COMPLETION])
+  return root,load(root/LOADER,'trifecta_current_source_loader'),load(root/setup,'trifecta_current_source_receiver')
+
+ def test_trifecta_successor_preserves_every_frozen_v37_selection_and_held_pair(self):
+  L=load(ROOT/LOADER,'trifecta_contract_declarations')
+  path=self.parent/'v37-loader.py';path.write_bytes(V37_SOURCE_BYTES[LOADER])
+  frozen=load(path,'immutable_v37_declarations')
+  for name in (n for n in vars(frozen) if n.isupper() and n!='ROOT'):
+   self.assertEqual(literal(getattr(L,name)),literal(getattr(frozen,name)),name)
+  profiles=sorted({v for n,v in vars(frozen).items() if n.endswith('PROFILE') and type(v) is str})
+  revisions=[None]+sorted({v for n,v in vars(frozen).items() if n.endswith('SOURCE_REVISION') and type(v) is str})
+  for profile in profiles:
+   for revision in revisions:
+    with self.subTest(profile=profile,revision=revision):
+     try:expected=literal(frozen._selection(profile,revision))
+     except ValueError as error:
+      with self.assertRaises(ValueError) as refused:L._selection(profile,revision)
+      self.assertEqual(str(refused.exception),str(error))
+     else:self.assertEqual(literal(L._selection(profile,revision)),expected)
+  setup='scripts/qualify-work-graph-c5-setup.py'
+  path=self.parent/'v37-setup.py';path.write_bytes(V37_QUALIFIER_BYTES)
+  old_setup=load(path,'immutable_v37_held_pairs');new_setup=load(ROOT/setup,'trifecta_held_pairs')
+  for name in (n for n in vars(old_setup) if n.endswith('LOADER_PIN')):
+   self.assertEqual(getattr(new_setup,name),getattr(old_setup,name),name)
+  revision=L.R5_TRIFECTA_METADATA_SOURCE_REVISION
+  self.assertEqual(revision,'R5_HOSTED_UBUNTU24_TRIFECTA_METADATA_SOURCE_20261206_V38')
+  prior,old_base,old_provider,old_execution,old_origins=frozen._selection(frozen.R5_HOSTED_PROFILE,frozen.R5_BWP_UNRESOLVED_SOURCE_REVISION)
+  pins,base,provider,execution,origins=L._selection(L.R5_HOSTED_PROFILE,revision)
+  self.assertNotEqual(base,old_base);self.assertNotEqual(execution,old_execution)
+  self.assertEqual(provider,old_provider)
+  self.assertEqual({n:p for n,p in pins.items() if n not in (base,execution)},
+                   {n:p for n,p in prior.items() if n not in (old_base,old_execution)})
+  self.assertNotIn(old_base,pins);self.assertNotIn(old_execution,pins)
+  self.assertEqual(dict(origins),dict(old_origins,base_actual_member=base))
+  for current_name,old_name in ((base,old_base),(execution,old_execution)):
+   current=json.loads((ROOT/current_name).read_bytes());previous=json.loads((ROOT/old_name).read_bytes())
+   self.assertEqual(current.pop('authoring_observation'),'PROSPECTIVE_TRIFECTA_METADATA_SOURCE_NO_EXECUTION_QUALIFICATION')
+   previous.pop('authoring_observation')
+   if current_name==base:
+    self.assertEqual({n for n in current['programs'] if current['programs'][n]!=previous['programs'][n]},set(TRIFECTA_PROGRAMS))
+    for name,pin in TRIFECTA_PROGRAMS.items():
+     self.assertEqual(current['programs'].pop(name),pin);previous['programs'].pop(name)
+   else:
+    self.assertEqual(current.pop('selection_origins'),dict(origins))
+    self.assertEqual(previous.pop('selection_origins'),dict(old_origins))
+   self.assertEqual(current,previous)
+  for profile in profiles:
+   if profile!=L.R5_HOSTED_PROFILE:
+    with self.subTest(profile=profile),self.assertRaisesRegex(ValueError,'fixed R5 hosted source profile'):
+     L._selection(profile,revision)
+  with self.assertRaisesRegex(ValueError,'Unknown fixed C5'):
+   L._selection(L.R5_HOSTED_PROFILE,'unreviewed-trifecta-successor')
+
+ def test_trifecta_current_reader_binds_actual_producers_and_directory_policy(self):
+  root,L,S=self.trifecta_source_copy();calls=[];validate=L.validate_git_directory_selection_v1
+  def observe(selection):calls.append(selection);return validate(selection)
+  L.validate_git_directory_selection_v1=observe
+  direct=L._Engine(L.R5_HOSTED_PROFILE,source_revision=L.R5_TRIFECTA_METADATA_SOURCE_REVISION).load()
+  self.assertEqual(len(calls),1)
+  current=S.hosted_current_owner(root)
+  self.assertEqual({n:sha(current.SOURCES[n][0]) for n in L.R5_TRIFECTA_METADATA_PINS},dict(L.R5_TRIFECTA_METADATA_PINS))
+  self.assertEqual(current.B.SPEC,direct.B.SPEC)
+  self.assertEqual(current.Q.LOADED_COMPILER,V37_SOURCE_BYTES[L.COMPILER])
+  self.assertEqual(current.SOURCES[L.COMPLETION][0],V37_SOURCE_BYTES[L.COMPLETION])
+  self.assertEqual(current.SOURCES[L.EXECUTOR][0],(ROOT/L.R5_HOSTED_ACL_NAMESPACE_EXECUTOR_MEMBER).read_bytes())
+  for name,pin in TRIFECTA_PROGRAMS.items():
+   self.assertEqual((current.B.SPEC['programs'][name],sha((root/name).read_bytes())),(pin,pin))
+  raw=(root/LOADER).read_bytes()
+  self.assertEqual({'bytes':len(raw),'sha256':sha(raw)},S.HOSTED_R5_TRIFECTA_METADATA_LOADER_PIN)
+  current.B._producer_contract(self.actual_state(current,root));current.CHECK()
+
+ def test_trifecta_and_frozen_v36_v37_refuse_each_mixed_producer(self):
+  root,L,S=self.trifecta_source_copy();current=S.hosted_current_owner(root)
+  new={name:(root/name).read_bytes() for name in TRIFECTA_PROGRAMS}
+  for name in TRIFECTA_PROGRAMS:
+   with self.subTest(direction='old-producer-in-v38',member=name):
+    (root/name).write_bytes(V37_SOURCE_BYTES[name])
+    with self.assertRaisesRegex(ValueError,'^C5 original producer source differs: '+name+'$'):
+     current.B._producer_contract(self.actual_state(current,root))
+    (root/name).write_bytes(new[name])
+    current.B._producer_contract(self.actual_state(current,root));current.CHECK()
+  for label,members in (('V36',V36_SOURCE_BYTES),('V37',V37_SOURCE_BYTES)):
+   for name,raw in members.items():(root/name).write_bytes(raw)
+   frozen=S.hosted_current_owner(root);frozen.B._producer_contract(self.actual_state(frozen,root));frozen.CHECK()
+   for name in TRIFECTA_PROGRAMS:
+    with self.subTest(direction='v38-producer-in-'+label,member=name):
+     (root/name).write_bytes(new[name])
+     with self.assertRaisesRegex(ValueError,'^C5 original producer source differs: '+name+'$'):
+      frozen.B._producer_contract(self.actual_state(frozen,root))
+     (root/name).write_bytes(members[name])
+     frozen.B._producer_contract(self.actual_state(frozen,root));frozen.CHECK()
+
+ def test_trifecta_captured_selectors_and_held_loader_refuse_same_size_drift(self):
+  root,L,S=self.trifecta_source_copy()
+  for name in (L.R5_TRIFECTA_METADATA_BASE_SELECTION,L.R5_TRIFECTA_METADATA_EXECUTION_SELECTION,LOADER):
+   with self.subTest(member=name):
+    captured=S.hosted_current_owner(root);path=root/name;raw=path.read_bytes()
+    path.write_bytes(bytes([raw[0]^1])+raw[1:]);self.assertEqual(path.stat().st_size,len(raw))
+    with self.assertRaisesRegex(ValueError,'Captured C5 execution source'):captured.CHECK()
+    expected='hosted current loader pin differs' if name==LOADER else 'Unsupported fixed C5 execution member: '+name
+    with self.assertRaisesRegex(ValueError,expected):S.hosted_current_owner(root)
+    path.write_bytes(raw)
+    with self.assertRaisesRegex(ValueError,'Captured C5 execution source'):captured.CHECK()
+    S.hosted_current_owner(root).CHECK()
+
+ def test_trifecta_refuses_changed_producer_and_payload_census(self):
+  root,L,S=self.trifecta_source_copy();current=S.hosted_current_owner(root)
+  for name in TRIFECTA_PROGRAMS:
+   with self.subTest(member=name):
+    path=root/name;raw=path.read_bytes();path.write_bytes(bytes([raw[0]^1])+raw[1:])
+    with self.assertRaisesRegex(ValueError,'^C5 original producer source differs: '+name+'$'):
+     current.B._producer_contract(self.actual_state(current,root))
+    path.write_bytes(raw);current.B._producer_contract(self.actual_state(current,root))
+  state=self.actual_state(current,root)
+  state['files'].pop('skills/implementaudit/scripts/validate-audit-implement-return.py')
+  with self.assertRaisesRegex(ValueError,'C5 actual package source selector population differs'):
+   current.B._producer_contract(state)
+
+ def test_historical_wrapper_custody_refuses_same_size_specimen_corruption(self):
+  F=load(self.source/'tests/c5-selected-source-fixture.py','frozen_wrapper_fixture')
+  path=self.source/WRAPPER;raw=path.read_bytes();expected=F.PRE_F_MEMBERS[WRAPPER]
+  self.assertEqual((len(raw),sha(raw),path.stat().st_mode&0o777),expected)
+  self.assertNotEqual(raw,(ROOT/WRAPPER).read_bytes())
+  path.write_bytes(bytes([raw[0]^1])+raw[1:])
+  with self.assertRaisesRegex(ValueError,'selected member digest'):
+   F.read_retained_member(self.source,WRAPPER,expected[1],{})
 
  def test_actual_current_v11_reader_and_compiler_capture(self):
   # Keep the report ID while checking the active and retained selections.
@@ -701,6 +1004,14 @@ class DG18CurrentCompilerReceiving(unittest.TestCase):
     shutil.copyfile(ROOT/member,self.source/member)
    (self.source/LOADER).write_bytes((ROOT/'fixtures/work-graph-c5-inputs/r5-load-work-graph-c5-executor-v35.py.txt').read_bytes())
    (self.source/COMPILER).write_bytes((ROOT/'fixtures/work-graph-c5-inputs/r5-dg18-compiler-v35.py.txt').read_bytes())
+  if type(self) is DG18OpenVerifiedReceiving:
+   for logical,member in ((COMPILER,'r5-dg18-compiler-v36.py.txt'),
+                          (LOADER,'r5-load-work-graph-c5-executor-dg18-v36.py.txt'),
+                          (BUILDER,'r5-package-contract-dg18-v36.py.txt')):
+    (self.source/logical).write_bytes((ROOT/'fixtures/work-graph-c5-inputs'/member).read_bytes())
+  # These historical DG18 subjects precede BWP and metadata producer succession.
+  (self.source/declared.COMPLETION).write_bytes((ROOT/'fixtures/work-graph-c5-inputs/r5-work-graph-completion-before-bwp.py.txt').read_bytes())
+  (self.source/WRAPPER).write_bytes((ROOT/'fixtures/work-graph-c5-inputs/r5-build-release-asset-before-metadata.sh.txt').read_bytes())
   self.L=load(self.source/LOADER,'dg18_current_source_loader')
   self.S=load(self.source/'scripts/qualify-work-graph-c5-setup.py','dg18_current_source_observer')
 
@@ -986,11 +1297,11 @@ class DG18OpenVerifiedReceiving(DG18CurrentCompilerReceiving):
 
  def actual_state(self,actual):
   names=set(actual.B.SPEC['programs'])|set(actual.B.SPEC['payload_sources'])
-  return {'files':{name:{'sha256':sha((ROOT/name).read_bytes())} for name in names}}
+  return {'files':{name:{'sha256':sha((self.source/name if (self.source/name).is_file() else ROOT/name).read_bytes())} for name in names}}
 
  def test_actual_current_builder_is_admitted_without_dispatch(self):
   actual=self.S.hosted_current_owner(self.source)
-  self.assertEqual(actual.B.SPEC['programs'][BUILDER],sha((ROOT/BUILDER).read_bytes()))
+  self.assertEqual(actual.B.SPEC['programs'][BUILDER],sha((self.source/BUILDER).read_bytes()))
   self.assertEqual(actual.B._producer_contract(self.actual_state(actual))['original_command'],
                    'bash tests/reproducible-release-asset.test.sh\n')
   self.assertEqual(actual.SPEC['authority'],'NONE')
@@ -1005,9 +1316,9 @@ class DG18OpenVerifiedReceiving(DG18CurrentCompilerReceiving):
   self.assertEqual({n:h for n,h in current[0].items() if n not in (current[1],current[3],COMPILER)},
                    {n:h for n,h in previous[0].items() if n not in (previous[1],previous[3],COMPILER)})
   self.assertEqual(current[0][COMPILER],self.CURRENT_COMPILER)
-  self.assertEqual(current[0][COMPILER],sha((ROOT/COMPILER).read_bytes()))
+  self.assertEqual(current[0][COMPILER],sha((self.source/COMPILER).read_bytes()))
   before=json.loads((ROOT/previous[1]).read_bytes());after=json.loads((ROOT/current[1]).read_bytes())
-  before['programs'][BUILDER]=sha((ROOT/BUILDER).read_bytes())
+  before['programs'][BUILDER]=sha((self.source/BUILDER).read_bytes())
   self.assertEqual(before,after)
   before=json.loads((ROOT/previous[3]).read_bytes());after=json.loads((ROOT/current[3]).read_bytes())
   before['selection_origins']['base_actual_member']=current[1]
@@ -1091,13 +1402,155 @@ class DG18OpenVerifiedReceiving(DG18CurrentCompilerReceiving):
   self.engine().load().CHECK()
 
 
+@unittest.skipUnless(os.name=='posix','C5 source custody needs POSIX descriptor/mode controls')
+class DG18FinalComposedReceiving(unittest.TestCase):
+ """Actual combined source only; the existing effect fence forbids native use."""
+ REVISION='R5_HOSTED_UBUNTU24_DG18_FINAL_COMPOSED_SOURCE_20261206_V39'
+ COMPILER_SHA='0b60c0a66266c962d81fd0d242917fbe64e1413ef0ab4fe35860a384566e1895'
+ BUILDER_SHA='fffde5ba9124f71d96b76e90f92201e29a3c47730fd56a483207989cbf06b0dc'
+
+ def setUp(self):
+  self.temp=tempfile.TemporaryDirectory(prefix='c5-dg18-final-composed-');self.addCleanup(self.temp.cleanup)
+  self.root=Path(self.temp.name)/'source';L=load(ROOT/LOADER,'final_composed_declarations')
+  members={LOADER,'scripts/qualify-work-graph-c5-setup.py',L.R5_HOSTED_ACL_NAMESPACE_EXECUTOR_MEMBER}
+  for revision in (self.REVISION,L.R5_DG18_OPEN_VERIFIED_SOURCE_REVISION,L.R5_TRIFECTA_METADATA_SOURCE_REVISION):
+   pins,base,_,_,_=L._selection(L.R5_HOSTED_PROFILE,revision);members.update(pins)
+   selected=json.loads((ROOT/base).read_bytes());members.update(selected['programs']);members.update(selected['payload_sources'])
+  for name in ('r5-dg18-compiler-v36.py.txt','r5-bwp-compiler-v37-v38.py.txt',
+               'r5-work-graph-completion-before-bwp.py.txt','r5-load-work-graph-c5-executor-dg18-v36.py.txt',
+               'r5-load-work-graph-c5-executor-trifecta-v38.py.txt','r5-package-contract-dg18-v36.py.txt',
+               'r5-package-contract-trifecta-v38.py.txt','r5-build-release-asset-before-metadata.sh.txt'):
+   members.add('fixtures/work-graph-c5-inputs/'+name)
+  for name in sorted(members):
+   target=self.root/name;target.parent.mkdir(parents=True,exist_ok=True)
+   shutil.copyfile(ROOT/name,target);target.chmod((ROOT/name).stat().st_mode&0o777)
+  self.L=load(self.root/LOADER,'final_composed_loader')
+  self.S=load(self.root/'scripts/qualify-work-graph-c5-setup.py','final_composed_receiver')
+
+ def engine(self,revision=None):
+  return self.L._Engine(self.L.R5_HOSTED_PROFILE,source_revision=revision or self.REVISION)
+
+ def state(self,actual):
+  names=set(actual.B.SPEC['programs'])|set(actual.B.SPEC['payload_sources'])
+  return {'files':{name:{'sha256':sha((self.root/name).read_bytes())} for name in names}}
+
+ def test_exact_composed_reader_and_producers(self):
+  calls=[];validate=self.L.validate_git_directory_selection_v1
+  def observe(value):calls.append(value);return validate(value)
+  self.L.validate_git_directory_selection_v1=observe
+  direct=self.engine().load();self.assertEqual(len(calls),1)
+  actual=self.S.hosted_current_owner(self.root)
+  self.assertEqual(actual.B.SPEC,direct.B.SPEC)
+  self.assertEqual({n:sha(actual.SOURCES[n][0]) for n in self.L.R5_DG18_FINAL_COMPOSED_PINS},dict(self.L.R5_DG18_FINAL_COMPOSED_PINS))
+  self.assertEqual((len(actual.Q.LOADED_COMPILER),sha(actual.Q.LOADED_COMPILER)),(261897,self.COMPILER_SHA))
+  self.assertLessEqual(len(actual.Q.LOADED_COMPILER),262144)
+  self.assertEqual(actual.SOURCES[self.L.COMPLETION][0],V37_SOURCE_BYTES[self.L.COMPLETION])
+  self.assertEqual(actual.B.SPEC['programs'][BUILDER],self.BUILDER_SHA)
+  self.assertEqual(actual.SPEC['authority'],'NONE')
+  self.assertEqual(actual.SPEC['original_argv'],['bash','tests/reproducible-release-asset.test.sh'])
+  actual.B._producer_contract(self.state(actual));actual.CHECK()
+
+ def test_every_frozen_selection_and_refusal_is_preserved(self):
+  for member in ('r5-load-work-graph-c5-executor-dg18-v36.py.txt','r5-load-work-graph-c5-executor-trifecta-v38.py.txt'):
+   frozen=load(self.root/'fixtures/work-graph-c5-inputs'/member,'frozen_composition_contract')
+   for name in (n for n in vars(frozen) if n.isupper() and n!='ROOT'):
+    self.assertEqual(literal(getattr(self.L,name)),literal(getattr(frozen,name)),name)
+   profiles=sorted({v for n,v in vars(frozen).items() if n.endswith('PROFILE') and type(v) is str})
+   revisions=[None]+sorted({v for n,v in vars(frozen).items() if n.endswith('SOURCE_REVISION') and type(v) is str})
+   for profile in profiles:
+    for revision in revisions:
+     with self.subTest(member=member,profile=profile,revision=revision):
+      try:expected=literal(frozen._selection(profile,revision))
+      except ValueError as error:
+       with self.assertRaises(ValueError) as refused:self.L._selection(profile,revision)
+       self.assertEqual(str(refused.exception),str(error))
+      else:self.assertEqual(literal(self.L._selection(profile,revision)),expected)
+  current=self.L._selection(self.L.R5_HOSTED_PROFILE,self.REVISION)
+  prior=self.L._selection(self.L.R5_HOSTED_PROFILE,self.L.R5_TRIFECTA_METADATA_SOURCE_REVISION)
+  self.assertEqual({n:p for n,p in current[0].items() if n not in (COMPILER,current[1],current[3])},
+                   {n:p for n,p in prior[0].items() if n not in (COMPILER,prior[1],prior[3])})
+  self.assertEqual(current[2],prior[2])
+  self.assertEqual(dict(current[4]),dict(prior[4],base_actual_member=current[1]))
+
+ def test_displaced_history_never_crosses_or_falls_back(self):
+  for revision,member in ((self.L.R5_DG18_OPEN_VERIFIED_SOURCE_REVISION,'r5-dg18-compiler-v36.py.txt'),
+                          (self.L.R5_TRIFECTA_METADATA_SOURCE_REVISION,'r5-bwp-compiler-v37-v38.py.txt')):
+   path=self.root/'fixtures/work-graph-c5-inputs'/member;raw=path.read_bytes()
+   historical=self.engine(revision).load();self.assertEqual(historical.Q.LOADED_COMPILER,raw);historical.CHECK()
+   path.write_bytes((self.root/COMPILER).read_bytes())
+   with self.assertRaisesRegex(ValueError,'Unsupported fixed C5 execution member: '+COMPILER):self.engine(revision)
+   path.unlink()
+   with self.assertRaises(FileNotFoundError):self.engine(revision)
+   self.engine().load().CHECK();path.write_bytes(raw)
+  path=self.root/'fixtures/work-graph-c5-inputs/r5-work-graph-completion-before-bwp.py.txt';raw=path.read_bytes()
+  revision=self.L.R5_DG18_OPEN_VERIFIED_SOURCE_REVISION
+  self.assertEqual(self.engine(revision).load().SOURCES[self.L.COMPLETION][0],raw)
+  path.write_bytes((self.root/self.L.COMPLETION).read_bytes())
+  with self.assertRaisesRegex(ValueError,'Unsupported fixed C5 execution member: '+self.L.COMPLETION):self.engine(revision)
+  path.unlink()
+  with self.assertRaises(FileNotFoundError):self.engine(revision)
+  self.engine().load().CHECK();path.write_bytes(raw)
+  for logical,old in ((COMPILER,self.root/'fixtures/work-graph-c5-inputs/r5-dg18-compiler-v36.py.txt'),
+                      (self.L.COMPLETION,path)):
+   current=self.root/logical;raw=current.read_bytes();current.write_bytes(old.read_bytes())
+   with self.assertRaisesRegex(ValueError,'Unsupported fixed C5 execution member: '+logical):self.S.hosted_current_owner(self.root)
+   current.write_bytes(raw);self.S.hosted_current_owner(self.root).CHECK()
+
+ def test_exact_loader_selectors_and_producers_refuse_mixing(self):
+  for name in (self.L.R5_DG18_FINAL_COMPOSED_BASE_SELECTION,self.L.R5_DG18_FINAL_COMPOSED_EXECUTION_SELECTION,LOADER):
+   captured=self.S.hosted_current_owner(self.root);path=self.root/name;raw=path.read_bytes()
+   path.write_bytes(bytes([raw[0]^1])+raw[1:])
+   with self.assertRaisesRegex(ValueError,'Captured C5 execution source'):captured.CHECK()
+   expected='hosted current loader pin differs' if name==LOADER else 'Unsupported fixed C5 execution member: '+name
+   with self.assertRaisesRegex(ValueError,expected):self.S.hosted_current_owner(self.root)
+   path.write_bytes(raw);self.S.hosted_current_owner(self.root).CHECK()
+  for logical,member in ((BUILDER,'r5-package-contract-dg18-v36.py.txt'),
+                         (BUILDER,'r5-package-contract-trifecta-v38.py.txt'),
+                         (WRAPPER,'r5-build-release-asset-before-metadata.sh.txt')):
+   actual=self.S.hosted_current_owner(self.root);path=self.root/logical;raw=path.read_bytes()
+   path.write_bytes((self.root/'fixtures/work-graph-c5-inputs'/member).read_bytes())
+   with self.assertRaisesRegex(ValueError,'^C5 original producer source differs: '+logical+'$'):
+    actual.B._producer_contract(self.state(actual))
+   path.write_bytes(raw);actual.B._producer_contract(self.state(actual));actual.CHECK()
+  for profile in ('foreign',True,self.L.CURRENT_PROFILE):
+   with self.assertRaises(ValueError):self.L._selection(profile,self.REVISION)
+  with self.assertRaises(ValueError):self.L._selection(self.L.R5_HOSTED_PROFILE,self.REVISION+'-unknown')
+
+
 if __name__=='__main__':
  fixture=load(ROOT/'tests/c5-selected-source-fixture.py','pre_f_selected_fixture')
+ # Immutable SSS specimens are fixture inputs, never a shipping fallback.
+ V36_SOURCE_BYTES={}
+ for name,size,digest in (
+   (LOADER,95966,'bb1aebebc0497c1bde742c81d3a64197eb58eb91cd3be1c86ad86d04a8f1c790'),
+   (BUILDER,53998,'b1084a674308790bf106419f43c330203f7e4d2e826458fc889eacbab61c666f'),
+   (WRAPPER,29407,'ff22936cb014647e3ea6884e88de65c6cd97a1d9930171fdae205be300adf708'),
+   (COMPILER,261675,'4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265'),
+   ('scripts/work-graph-completion.py',31121,'76ca102835bc6e766556e4241822d80d5aa5b5b2a18195feb6631edefdd80038')):
+  raw=_history_reader['_git'](CHECKOUT,'show','e8019e861e547e620f4ec81785692e51e8836d80:'+name)
+  assert (len(raw),sha(raw))==(size,digest),name
+  V36_SOURCE_BYTES[name]=raw
+ V37_SOURCE_BYTES={}
+ for name,size,digest in (
+   (LOADER,96951,'a6773573ebb3e42da185651e6fdf3a2a6d542b2b9143a541e92653fbdbc1a389'),
+   (BUILDER,53998,'b1084a674308790bf106419f43c330203f7e4d2e826458fc889eacbab61c666f'),
+   (WRAPPER,29407,'ff22936cb014647e3ea6884e88de65c6cd97a1d9930171fdae205be300adf708'),
+   (COMPILER,261922,'bc097f0ad4e27fbca90272f91f0f0d57cda7c24dbb7425344ce0a85e657ef847'),
+   ('scripts/work-graph-completion.py',33317,'8bd3a8db727180a6abb3867023700be67b80b7f43a4b1c43fdf8fe5f33931672')):
+  raw=_history_reader['_git'](CHECKOUT,'show','61cd36886d3857f9897f15b4b80185257396834f:'+name)
+  assert (len(raw),sha(raw))==(size,digest),name
+  V37_SOURCE_BYTES[name]=raw
+ V37_QUALIFIER_BYTES=_history_reader['_git'](CHECKOUT,'show','61cd36886d3857f9897f15b4b80185257396834f:scripts/qualify-work-graph-c5-setup.py')
+ assert (len(V37_QUALIFIER_BYTES),sha(V37_QUALIFIER_BYTES))==(92058,'78cb67524c78fbf3dafb00b0ed719e80592ad0f3ae8f7da4b9a1da5e3275b35e')
  V29_LOADER_BYTES=_history_reader['_git'](CHECKOUT,'show','b617af82eab872f05b0d49eca62273c7da1ca497:'+LOADER)
  v30='344dc83d3ac62f5501bf151e8ab5d5d5d8c1b04a:'
  V30_LOADER_BYTES=_history_reader['_git'](CHECKOUT,'show',v30+LOADER)
  V30_BUILDER_BYTES=_history_reader['_git'](CHECKOUT,'show',v30+BUILDER)
- V31_LOADER_BYTES=_history_reader['_git'](CHECKOUT,'show','28fd0cdd16accef996e3d44dcbb3b07ffa2b206d:'+LOADER)
+ v31='c7fe463c940e97fe543b6f46850faf75ce7afb81:'
+ V31_LOADER_BYTES=_history_reader['_git'](CHECKOUT,'show',v31+LOADER)
+ V31_BUILDER_BYTES=_history_reader['_git'](CHECKOUT,'show',v31+BUILDER)
+ assert (len(V31_LOADER_BYTES),sha(V31_LOADER_BYTES))==(94468,'eb10c93b0921db32dd2bd5d9156bed566dbbde0fb470fb698042fa11013da595')
+ assert (len(V31_BUILDER_BYTES),sha(V31_BUILDER_BYTES))==(53693,'274f990d8c9688cc5ebcd471a069bf4138a78c07e233659f578e07a7f284f4d3')
  PRE_F_MEMBERS=fixture.pre_f_members(CHECKOUT)
  prime_omitted_history(ROOT)
  if CHECKOUT != ROOT:

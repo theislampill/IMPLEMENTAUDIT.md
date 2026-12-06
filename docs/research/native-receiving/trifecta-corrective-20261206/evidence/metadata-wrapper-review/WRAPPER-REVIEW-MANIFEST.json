@@ -1,0 +1,107 @@
+{
+  "status": "FROZEN_BOUNDED_WRAPPER_SUCCESSOR_PASS_WITH_ORIGINAL_GAP_RETAINED_NOT_ACCEPTANCE",
+  "created_at_utc": "2026-12-06T10:31:05.448331+00:00",
+  "old_wrapper_source": {
+    "commit": "61cd36886d3857f9897f15b4b80185257396834f",
+    "path": "scripts/build-release-asset.sh",
+    "sha256": "ff22936cb014647e3ea6884e88de65c6cd97a1d9930171fdae205be300adf708"
+  },
+  "source": [
+    {
+      "path": "IMPLEMENTAUDIT.md/scripts/build-release-asset.sh",
+      "bytes": 29348,
+      "sha256": "af427508b62e5de8235b98d04f14ecb24bf4e7b38b9104a90ff79d0f890a5909"
+    },
+    {
+      "path": "IMPLEMENTAUDIT.md/scripts/package-contract.py",
+      "bytes": 55181,
+      "sha256": "8e25f4bfda586c36b8df7031c38eefdf9c5f79b7a9ff1bb055f75ca4b7b399d0"
+    },
+    {
+      "path": "IMPLEMENTAUDIT.md/fixtures/package-contract/source_boundary_test.py",
+      "bytes": 28849,
+      "sha256": "8d3f9e580db650d0e2ea7265644d73e1a10fd7997b90efa0e4b63648215224b3"
+    },
+    {
+      "path": "IMPLEMENTAUDIT.md/scripts/check-package-contract.sh",
+      "bytes": 448,
+      "sha256": "3d9a6f36c609ae2731e790f82658fdbab6bbc15f1e8cd20b6fdaced1051d9dfc"
+    },
+    {
+      "path": "IMPLEMENTAUDIT.md/scripts/write-release-checksums.sh",
+      "bytes": 2177,
+      "sha256": "78bc8fa6dccb89626912f5b8dc5211622b8ffe97b24d8d09ea45bb8676c2110e"
+    },
+    {
+      "path": "IMPLEMENTAUDIT.md/tests/package-contract.test.sh",
+      "bytes": 15089,
+      "sha256": "5df28eb89dc5fd0640e51a18326d1c534d585cc5d174d5f1b1c5078ce4591398"
+    }
+  ],
+  "previous_frozen_report_and_manifest": [
+    {
+      "path": "evidence/metadata-review/REVIEW.md",
+      "bytes": 14658,
+      "sha256": "47769f0807cfeace9f22dcdfad21a40b610c06e98103b1c5e0d42c064fca64ba"
+    },
+    {
+      "path": "evidence/metadata-review/FROZEN-REVIEW-MANIFEST.json",
+      "bytes": 2634,
+      "sha256": "f1d402b5b66e01b5558e20de8e3caea7846fbf2083e819b305c3ae928126d3a2"
+    }
+  ],
+  "previous_six_bound_evidence_files_verified_unchanged": true,
+  "evidence": [
+    {
+      "path": "evidence/metadata-wrapper-review/PARTIAL.md",
+      "bytes": 1257,
+      "sha256": "e614f12c469f10355eb027fe0d7dd795af51b1697432fc6703b2a0958180a317"
+    },
+    {
+      "path": "evidence/metadata-wrapper-review/ADDENDUM.md",
+      "bytes": 14125,
+      "sha256": "55ad4e7a46222e3bf4c8901a1a8eb106c1b6211bb0ae3419cc2546b2d5d0a89d"
+    },
+    {
+      "path": "evidence/metadata-wrapper-review/WRAPPER-PRODUCT-DELTA.diff",
+      "bytes": 553,
+      "sha256": "f2e56225586195840ea2b400e7743bbf0382b50dbd6b80a57fb3493b79f52a8c"
+    },
+    {
+      "path": "evidence/metadata-wrapper-review/WRAPPER-FIXTURE-DELTA.diff",
+      "bytes": 3963,
+      "sha256": "c1c07ffb1c978ba8db35e98969f55339f6b607b9f63807a758ad3a4d8cce9430"
+    },
+    {
+      "path": "evidence/metadata-wrapper-review/wrapper_probe.py",
+      "bytes": 10882,
+      "sha256": "0745a466a4784b5926ff8396478ad3a703dc1c3e7570cb5844e839a54d861342"
+    },
+    {
+      "path": "evidence/metadata-wrapper-review/wrapper-results.json",
+      "bytes": 493156,
+      "sha256": "aa03741a816671dc5d5db1f134cfa824efa7a08dcdd207a7c49e0525a40e0437"
+    },
+    {
+      "path": "evidence/metadata-wrapper-review/wrapper-console.log",
+      "bytes": 4839,
+      "sha256": "e62d0396438fd404e37cf510b527cbd90247d0c1371a3720aa6cd1b5e87d9ccd"
+    }
+  ],
+  "received_author_log": {
+    "path": "evidence/metadata-engineering/wrapper-successor/package-contract.log",
+    "bytes": 9580,
+    "sha256": "4a570e9dfd5e41601dc33afef11a415f18328dee42dbdb6115e495fb9bdcf1db"
+  },
+  "observed_counts": {
+    "old_gap_observations": 16,
+    "candidate_refusals": 60
+  },
+  "limits": [
+    "Linux/POSIX isolated real-Git wrapper controls",
+    "No canonical build, release, acceptance or producer qualification",
+    "--check temporary workspace allocation retained with complete refusal cleanup",
+    "No arbitrary ancestor or race hardening"
+  ],
+  "disposable_fixture_removed": true
+}

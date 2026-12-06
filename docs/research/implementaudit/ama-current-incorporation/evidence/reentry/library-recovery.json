@@ -1,0 +1,50 @@
+{
+  "purpose": "Exact saved checkpoint and four original archive recovery after complete host filesystem reset; no scientific rerun",
+  "transfers": [
+    {
+      "library_file_id": "libfile_fde3_f-ed1b0f7ac2e08191a67e200153dda56a_aa02c0ef91608191aad90d28bb8597de",
+      "file_id": "file_000000003fac8212960c953aefaf4e60",
+      "file_name": "AMA_Receiving_Challenge_Checkpoint_04_20261205.zip",
+      "current_version_number": 0,
+      "workspace_path": "/workspace/scratch/4fdb81a8da46/recovered-originals/AMA_Receiving_Challenge_Checkpoint_04_20261205.zip",
+      "size_bytes": 21822012,
+      "expected_sha256": "df93d031e7c57544265c63f7be048c1300eac4e5ce23bc185b9f5b0d55ba1b3d"
+    },
+    {
+      "library_file_id": "libfile_fde3_f-46c2a4534f608191b08dbb79c7fac583_aa02c0ef91608191aad90d28bb8597de",
+      "file_id": "file_00000000b85082128a9256579a3d7bda",
+      "file_name": "EVOLVED_COHORT_B_MILESTONE0004_AMA-L1_20261111T042703Z.zip",
+      "current_version_number": 0,
+      "workspace_path": "/workspace/scratch/4fdb81a8da46/recovered-originals/EVOLVED_COHORT_B_MILESTONE0004_AMA-L1_20261111T042703Z.zip",
+      "size_bytes": 8079193,
+      "expected_sha256": "ef1b2a1ac2e63b47786b19785ca785472529565fd4ef86c8365958ffb2c46f4b"
+    },
+    {
+      "library_file_id": "libfile_fde3_f-2ab14db353188191a8eff3f5fff8802e_aa02c0ef91608191aad90d28bb8597de",
+      "file_id": "file_000000007ba4821289ddd99cb1b20288",
+      "file_name": "EVOLVED_COHORT_B_MILESTONE0006_AMA-L2_20261111T072137Z.zip",
+      "current_version_number": 0,
+      "workspace_path": "/workspace/scratch/4fdb81a8da46/recovered-originals/EVOLVED_COHORT_B_MILESTONE0006_AMA-L2_20261111T072137Z.zip",
+      "size_bytes": 5070366,
+      "expected_sha256": "a162c805f6366a1cdbf7fd3955ef2ed45cb61ee7228d3fa4309ff85911628800"
+    },
+    {
+      "library_file_id": "libfile_fde3_f-ff4f0adc4b888191a717482b36a6d5a1_aa02c0ef91608191aad90d28bb8597de",
+      "file_id": "file_00000000959482128f0115902c9edbb4",
+      "file_name": "EVOLVED_COHORT_B_MILESTONE0009_AMA-L3_20261111T085501Z.zip",
+      "current_version_number": 0,
+      "workspace_path": "/workspace/scratch/4fdb81a8da46/recovered-originals/EVOLVED_COHORT_B_MILESTONE0009_AMA-L3_20261111T085501Z.zip",
+      "size_bytes": 22996216,
+      "expected_sha256": "40f4acf59b20cc663c4b48aea2b1a2d5daf88bd1cc451186267faa96b67cfc01"
+    },
+    {
+      "library_file_id": "libfile_fde3_f-9f95302d719481919218599fb0ff151a_aa02c0ef91608191aad90d28bb8597de",
+      "file_id": "file_00000000dcfc8212bccc2ab182027788",
+      "file_name": "EVOLVED_COHORT_A_MILESTONE_AMA-S_QUALIFIED_r18_A002_20261113(1).zip",
+      "current_version_number": 0,
+      "workspace_path": "/workspace/scratch/4fdb81a8da46/recovered-originals/EVOLVED_COHORT_A_MILESTONE_AMA-S_QUALIFIED_r18_A002_20261113(1).zip",
+      "size_bytes": 17453365,
+      "expected_sha256": "d322eea12be5a1ec1f2401cc86549d2a87d9697b1ec9612479ccc080005727a7"
+    }
+  ]
+}
