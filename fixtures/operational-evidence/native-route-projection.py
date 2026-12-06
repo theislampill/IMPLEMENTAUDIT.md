@@ -208,6 +208,12 @@ class NativeRouteProjectionTests(unittest.TestCase):
     def test_current_compiler_bound_and_ordered_profile_history(self):
         # Preserve the original plain fingerprint rows while checking the real reader.
         history = json.loads((ROOT / 'fixtures/work-graph-c5-inputs/r5-dg18-compiler-profile-history-v34.json').read_bytes())
+        current_static = ['cc9c176794edf6d3aec64ad25a480a5c580109f2961dae87fd4c5138b3ce003a', 449237]
+        current_route = ['2308eb3ca555489de9a349bd6879a7163086da8e9fbe06bc45bb04b980b964cc', 409328]
+        for path, expected in [(ROOT / 'scripts/operational-evidence.py', current_static),
+                               (PEERS / 'route-transaction.py', current_route)]:
+            raw = path.read_bytes()
+            self.assertEqual([hashlib.sha256(raw).hexdigest(), len(raw)], expected)
         paths = {'canonical': ROOT / 'skills/implementaudit/scripts/compile-work-graph.py',
                  'peer': PEERS / 'compile-work-graph.py'}
         for subject, path in paths.items():
@@ -217,6 +223,10 @@ class NativeRouteProjectionTests(unittest.TestCase):
                 self.assertEqual(oe._native_file(path, '$fixture.compiler_bound'), raw)
                 owner = oe._native_module_from_bytes(raw, path, 'bounded_profile_' + subject, '$fixture.compiler')
                 for name, expected in history['ordered_profiles'][subject].items():
+                    if name == '_NATIVE_STATIC_OWNER_PROFILES_V1':
+                        expected = [current_static, *expected]
+                    elif name == '_NATIVE_ROUTE_PRODUCER_PROFILES_V1':
+                        expected = [*expected, current_route]
                     self.assertEqual([list(item) for item in getattr(owner, name).items()], expected)
 
     def material(self, satisfied=False, record_overrides=None):
