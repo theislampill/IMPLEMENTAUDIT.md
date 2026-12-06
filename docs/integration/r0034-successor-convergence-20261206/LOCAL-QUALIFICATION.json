@@ -1,0 +1,100 @@
+{
+  "baseline": "5d2f746c20191252733f625289929053386979ed",
+  "baseline_identity_scan": {
+    "exit": 1,
+    "diagnostic": "docs/integration/r0034-readable-continuation-20261205/README.md:15: stale maintained Rockstar R30"
+  },
+  "initial_build": {
+    "source": "581fb32514c28576336e0b06dad503a9adabcf77",
+    "exit": 1,
+    "reason": "untracked generated Python cache is outside package inventory",
+    "containment": "only identified generated cache removed; no validator or tracked source changed"
+  },
+  "focused_contract": {
+    "exit": 0,
+    "subject": "5d2f plus intermediate explicit-historical README wording",
+    "cases": 46,
+    "not_relabelled_as_final_run": true
+  },
+  "final_identity_scan": {
+    "exit": 0,
+    "subject": "final exact-marker README wording, complete repository scan"
+  },
+  "local_build": {
+    "exit": 0,
+    "source": "581fb32514c28576336e0b06dad503a9adabcf77"
+  },
+  "public_build": {
+    "exit": 0,
+    "source": "5d522f1d80a090a011922b2b2b7e77fcf02d7176"
+  },
+  "build_dependencies": {
+    "zopfli": "0.2.3.post1",
+    "compression_iterations": 15,
+    "isolated_build_dependency_only": true
+  },
+  "artifact_comparison": "PUBLIC-ARTIFACT-EQUIVALENCE.json",
+  "receipts": [
+    {
+      "path": "initial-build-cache-refusal.stdout",
+      "scope": "initial build stdout",
+      "bytes": 21,
+      "sha256": "0ad162667b175ec4c22e51cd3510dd12d519bf29b7f1fb3cd9018eeeec07bb04"
+    },
+    {
+      "path": "initial-build-cache-refusal.stderr",
+      "scope": "initial build stderr",
+      "bytes": 158,
+      "sha256": "bf5d3165ff2f070d864869962ece3daae7c2a9a29af1fb4d3ea69be0a945ebfb"
+    },
+    {
+      "path": "local-final-build.stdout",
+      "scope": "clean local build stdout",
+      "bytes": 415,
+      "sha256": "af19d1411814111961b95184765a8a7c6d8f1574baa2049430930744b2851740"
+    },
+    {
+      "path": "local-final-build.stderr",
+      "scope": "clean local build stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "public-build.stdout",
+      "scope": "public build stdout",
+      "bytes": 415,
+      "sha256": "af19d1411814111961b95184765a8a7c6d8f1574baa2049430930744b2851740"
+    },
+    {
+      "path": "public-build.stderr",
+      "scope": "public build stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "durable-identity-contract.stdout",
+      "scope": "intermediate wording durable contract stdout",
+      "bytes": 2596,
+      "sha256": "55cccf3df0d2eeb6982827876e22f20df622d12a0ef1053083d38f0103d37d8e"
+    },
+    {
+      "path": "durable-identity-contract.stderr",
+      "scope": "intermediate wording durable contract stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "final-identity-scan.stdout",
+      "scope": "final marker wording full scan stdout",
+      "bytes": 29,
+      "sha256": "9819af5ed9ca56305d24f30928d8a3dca0e6bfadcb3b1ac7e9823217ce8d0c64"
+    },
+    {
+      "path": "final-identity-scan.stderr",
+      "scope": "final marker wording full scan stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "codex_inference_calls": 0
+}

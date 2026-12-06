@@ -1,0 +1,43 @@
+{
+  "schema": "r0034.successor-publication-observation.v1",
+  "source_commit": "5d522f1d80a090a011922b2b2b7e77fcf02d7176",
+  "source_tree": "7955e3cf458ba6e708c71b17550755391879fad1",
+  "source_parent": "5d2f746c20191252733f625289929053386979ed",
+  "local_same_tree": "581fb32514c28576336e0b06dad503a9adabcf77",
+  "main": "e8019e861e547e620f4ec81785692e51e8836d80",
+  "pr": 335,
+  "pr_state": "open",
+  "draft": true,
+  "merged": false,
+  "source_branch": "pro/r0034-successor-convergence-20261206",
+  "pr_branch": "pro/r0034-ordinary-route-20261205",
+  "update_expected_sha": "5d2f746c20191252733f625289929053386979ed",
+  "force": false,
+  "observed_merge": "95be95f43ee3a9d55c0bc9a4efe8874a0f72677c",
+  "observed_merge_tree": "7955e3cf458ba6e708c71b17550755391879fad1",
+  "run_id": 47610705874,
+  "run_number": 802,
+  "run_attempt": 1,
+  "job_id": 145959497868,
+  "run_status": "in_progress",
+  "conclusion": null,
+  "terminal_job_log_received": false,
+  "actual_job_checkout_received": false,
+  "running_log_probe": "404 BlobNotFound; in-progress log unavailable",
+  "run_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/actions/runs/47610705874",
+  "unrelated_automatic_workflow": {
+    "id": 47610705861,
+    "conclusion": "skipped",
+    "qualification_credit": false
+  },
+  "previous_canonical": {
+    "id": 47583685033,
+    "conclusion": "failure",
+    "complete_log_bytes": 92810,
+    "complete_log_lines": 555,
+    "complete_log_sha256": "714f7c86c213c8af75996e83bee2219711114303de9b0ab06459a373c90e3726"
+  },
+  "account_writes": 0,
+  "product_operations": 0,
+  "codex_inference_calls": 0
+}

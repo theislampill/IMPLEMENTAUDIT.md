@@ -1,0 +1,27 @@
+{
+  "source": "5d522f1d80a090a011922b2b2b7e77fcf02d7176",
+  "tree": "7955e3cf458ba6e708c71b17550755391879fad1",
+  "compared_local": "581fb32514c28576336e0b06dad503a9adabcf77",
+  "archive_cap": 655360,
+  "reserve": 2000,
+  "artifacts": [
+    {
+      "name": "IMPLEMENTAUDIT.plugin.zip",
+      "bytes": 652303,
+      "sha256": "cd30fadafe1882cd633a7b92d7a38b561123af8324c242fde3eddbeb46eb6d49",
+      "members": 77,
+      "inventory_sha256": "c307623a4293e51f6eb70fa825d7148d8eb5eff5a3d5175c3b752254a783fc70",
+      "noninventory_unchanged": 76,
+      "margin_beyond_required_reserve": 1057
+    },
+    {
+      "name": "IMPLEMENTAUDIT.skill",
+      "bytes": 652708,
+      "sha256": "2b4034e6d7450e6cb3f02301c315f8b525d6eda19db14aef2c681977cb030c4e",
+      "members": 75,
+      "inventory_sha256": "976889b339e68119e54bb39abbfad4ab72cc2bd5b8292fff078e7f3cb0a20b3b",
+      "noninventory_unchanged": 74,
+      "margin_beyond_required_reserve": 652
+    }
+  ]
+}
