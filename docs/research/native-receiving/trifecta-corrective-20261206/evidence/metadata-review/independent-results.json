@@ -1,0 +1,3707 @@
+{
+  "status": "PASS",
+  "started_at_utc": "2026-12-06T10:19:43.222759+00:00",
+  "scope": "independent local real-Git standard-DEFLATE fixture probes; no canonical build or native-host claim",
+  "candidate_builder_sha256": "8e25f4bfda586c36b8df7031c38eefdf9c5f79b7a9ff1bb055f75ca4b7b399d0",
+  "baseline_commit": "61cd36886d3857f9897f15b4b80185257396834f",
+  "observations": [
+    {
+      "case": "healthy_real_git_strict",
+      "role": "canonical_plugin",
+      "result": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": "",
+        "elapsed": 0.1587
+      },
+      "source": {
+        "commit": "3b92fddb3e255d8d4ad30217dc2f93b974e52c55",
+        "tree": "24da1ed5b69dbc158f5cd034502ac101dbb49fe9",
+        "worktree_state": "clean"
+      },
+      "transport_sha256": "d4d324b12bdfb5f3920dab438258c2111947cc413a52650055153bc333d82420"
+    },
+    {
+      "case": "healthy_real_git_strict",
+      "role": "standalone_compatibility",
+      "result": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": "",
+        "elapsed": 0.1095
+      },
+      "source": {
+        "commit": "3b92fddb3e255d8d4ad30217dc2f93b974e52c55",
+        "tree": "24da1ed5b69dbc158f5cd034502ac101dbb49fe9",
+        "worktree_state": "clean"
+      },
+      "transport_sha256": "9dad3c4aaea3b92aed17d8f0de71bbb9fc43b6db3438532ac57cfdd1b27fa9eb"
+    },
+    {
+      "case": "symlink",
+      "path": "package/implementaudit-package.json",
+      "source": {
+        "commit": "693363dbf72e3111c7129b2285d192dcff3091ab",
+        "tree": "19523e0ecd801bc070fd7e28102cf975f914d7a9",
+        "worktree_state": "clean"
+      },
+      "index": "100644 86d70f1a21322ad7af8abd9b40f5e95e48022313 0\t.claude-plugin/marketplace.json\n100644 eaba4967a9aa156ff7974ded28f4a3b30086459e 0\t.claude-plugin/plugin.json\n100644 9fd013d64a9519020a4f5e195dacec6a23125769 0\t.codex-plugin/plugin.json\n120000 7d3a9ecebccd11e937d30a54bcd8e9340d3d1392 0\tpackage/implementaudit-package.json",
+      "lstat_type": 40960,
+      "tracked": true,
+      "checks": [
+        {
+          "route": "baseline_strict",
+          "role": "canonical_plugin",
+          "result": {
+            "exit": 0,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "",
+            "elapsed": 0.1391
+          }
+        },
+        {
+          "route": "candidate_strict",
+          "role": "canonical_plugin",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata must not be a symlink: package/implementaudit-package.json\n",
+            "elapsed": 0.081
+          }
+        },
+        {
+          "route": "candidate_payload",
+          "role": "canonical_plugin",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata must not be a symlink: package/implementaudit-package.json\n",
+            "elapsed": 0.0639
+          }
+        },
+        {
+          "route": "baseline_strict",
+          "role": "standalone_compatibility",
+          "result": {
+            "exit": 0,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "",
+            "elapsed": 0.1619
+          }
+        },
+        {
+          "route": "candidate_strict",
+          "role": "standalone_compatibility",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata must not be a symlink: package/implementaudit-package.json\n",
+            "elapsed": 0.0705
+          }
+        },
+        {
+          "route": "candidate_payload",
+          "role": "standalone_compatibility",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata must not be a symlink: package/implementaudit-package.json\n",
+            "elapsed": 0.0661
+          }
+        },
+        {
+          "route": "cli_build",
+          "existing_output": false,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "package-contract: required package metadata must not be a symlink: package/implementaudit-package.json\n",
+            "elapsed": 0.0698
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "direct_build",
+          "existing_output": false,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata must not be a symlink: package/implementaudit-package.json\n",
+            "elapsed": 0.0782
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "cli_build",
+          "existing_output": true,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "package-contract: required package metadata must not be a symlink: package/implementaudit-package.json\n",
+            "elapsed": 0.0624
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "direct_build",
+          "existing_output": true,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata must not be a symlink: package/implementaudit-package.json\n",
+            "elapsed": 0.0711
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "direct_plugin_install",
+          "host": "codex",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata must not be a symlink: package/implementaudit-package.json\n",
+            "elapsed": 0.0655
+          },
+          "destination_snapshot_unchanged": true
+        },
+        {
+          "route": "standalone_install",
+          "host": "codex",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "package-contract: required package metadata must not be a symlink: package/implementaudit-package.json\n",
+            "elapsed": 0.0955
+          },
+          "destination_snapshot_unchanged": true
+        },
+        {
+          "route": "direct_plugin_install",
+          "host": "claude",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata must not be a symlink: package/implementaudit-package.json\n",
+            "elapsed": 0.0602
+          },
+          "destination_snapshot_unchanged": true
+        },
+        {
+          "route": "standalone_install",
+          "host": "claude",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "package-contract: required package metadata must not be a symlink: package/implementaudit-package.json\n",
+            "elapsed": 0.1069
+          },
+          "destination_snapshot_unchanged": true
+        }
+      ],
+      "transports": {
+        "canonical_plugin": "2ed414e5592c6a8f8fd7a9e14c1fcfa6b8155a87b2f27e9ed599839cb3c210e0",
+        "standalone_compatibility": "c99dd9bb01e8cdfc461066470ea6baf6460de3c57a46929e47f27595fcf331a1"
+      },
+      "source_and_index_unchanged_during_attempts": true
+    },
+    {
+      "case": "symlink",
+      "path": ".codex-plugin/plugin.json",
+      "source": {
+        "commit": "a94042acd596017dea90df625c3431556ae9cd3c",
+        "tree": "5c4ca68fa40c602bddf33fe73cc0bf7a18f99339",
+        "worktree_state": "clean"
+      },
+      "index": "100644 86d70f1a21322ad7af8abd9b40f5e95e48022313 0\t.claude-plugin/marketplace.json\n100644 eaba4967a9aa156ff7974ded28f4a3b30086459e 0\t.claude-plugin/plugin.json\n120000 512e3ef8860dae26a3db1b887be11298641d0c02 0\t.codex-plugin/plugin.json\n100644 50b43ab606f3a63a009ee4957fc836e08b2506b4 0\tpackage/implementaudit-package.json",
+      "lstat_type": 40960,
+      "tracked": true,
+      "checks": [
+        {
+          "route": "baseline_strict",
+          "role": "canonical_plugin",
+          "result": {
+            "exit": 0,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "",
+            "elapsed": 0.1034
+          }
+        },
+        {
+          "route": "candidate_strict",
+          "role": "canonical_plugin",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata must not be a symlink: .codex-plugin/plugin.json\n",
+            "elapsed": 0.0689
+          }
+        },
+        {
+          "route": "candidate_payload",
+          "role": "canonical_plugin",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata must not be a symlink: .codex-plugin/plugin.json\n",
+            "elapsed": 0.0633
+          }
+        },
+        {
+          "route": "baseline_strict",
+          "role": "standalone_compatibility",
+          "result": {
+            "exit": 0,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "",
+            "elapsed": 0.0998
+          }
+        },
+        {
+          "route": "candidate_strict",
+          "role": "standalone_compatibility",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata must not be a symlink: .codex-plugin/plugin.json\n",
+            "elapsed": 0.0603
+          }
+        },
+        {
+          "route": "candidate_payload",
+          "role": "standalone_compatibility",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata must not be a symlink: .codex-plugin/plugin.json\n",
+            "elapsed": 0.0591
+          }
+        },
+        {
+          "route": "cli_build",
+          "existing_output": false,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "package-contract: required package metadata must not be a symlink: .codex-plugin/plugin.json\n",
+            "elapsed": 0.0661
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "direct_build",
+          "existing_output": false,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata must not be a symlink: .codex-plugin/plugin.json\n",
+            "elapsed": 0.0662
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "cli_build",
+          "existing_output": true,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "package-contract: required package metadata must not be a symlink: .codex-plugin/plugin.json\n",
+            "elapsed": 0.067
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "direct_build",
+          "existing_output": true,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata must not be a symlink: .codex-plugin/plugin.json\n",
+            "elapsed": 0.0712
+          },
+          "output_snapshot_unchanged": true
+        }
+      ],
+      "transports": {
+        "canonical_plugin": "44baf8e587e0d90e6c4653d031ee38a6b586864ac10ca1e79575cdf2a387b9a7",
+        "standalone_compatibility": "0b585cb234cbf0123df13507d61a5cce062aff358f7b07d0da0226b9ffc2b3a5"
+      },
+      "source_and_index_unchanged_during_attempts": true
+    },
+    {
+      "case": "symlink",
+      "path": ".claude-plugin/plugin.json",
+      "source": {
+        "commit": "cb013e60b5ef8a137116b40dcbc31224d7fe4104",
+        "tree": "9f51a111df7ac16ae1f7183b0044261601ddc37c",
+        "worktree_state": "clean"
+      },
+      "index": "100644 86d70f1a21322ad7af8abd9b40f5e95e48022313 0\t.claude-plugin/marketplace.json\n120000 92979defddbcb0e53eb60801e4eba4a28e38d380 0\t.claude-plugin/plugin.json\n100644 9fd013d64a9519020a4f5e195dacec6a23125769 0\t.codex-plugin/plugin.json\n100644 50b43ab606f3a63a009ee4957fc836e08b2506b4 0\tpackage/implementaudit-package.json",
+      "lstat_type": 40960,
+      "tracked": true,
+      "checks": [
+        {
+          "route": "baseline_strict",
+          "role": "canonical_plugin",
+          "result": {
+            "exit": 0,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "",
+            "elapsed": 0.1139
+          }
+        },
+        {
+          "route": "candidate_strict",
+          "role": "canonical_plugin",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata must not be a symlink: .claude-plugin/plugin.json\n",
+            "elapsed": 0.0603
+          }
+        },
+        {
+          "route": "candidate_payload",
+          "role": "canonical_plugin",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata must not be a symlink: .claude-plugin/plugin.json\n",
+            "elapsed": 0.0643
+          }
+        },
+        {
+          "route": "baseline_strict",
+          "role": "standalone_compatibility",
+          "result": {
+            "exit": 0,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "",
+            "elapsed": 0.1136
+          }
+        },
+        {
+          "route": "candidate_strict",
+          "role": "standalone_compatibility",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata must not be a symlink: .claude-plugin/plugin.json\n",
+            "elapsed": 0.0605
+          }
+        },
+        {
+          "route": "candidate_payload",
+          "role": "standalone_compatibility",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata must not be a symlink: .claude-plugin/plugin.json\n",
+            "elapsed": 0.06
+          }
+        },
+        {
+          "route": "cli_build",
+          "existing_output": false,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "package-contract: required package metadata must not be a symlink: .claude-plugin/plugin.json\n",
+            "elapsed": 0.0646
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "direct_build",
+          "existing_output": false,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata must not be a symlink: .claude-plugin/plugin.json\n",
+            "elapsed": 0.0648
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "cli_build",
+          "existing_output": true,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "package-contract: required package metadata must not be a symlink: .claude-plugin/plugin.json\n",
+            "elapsed": 0.0625
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "direct_build",
+          "existing_output": true,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata must not be a symlink: .claude-plugin/plugin.json\n",
+            "elapsed": 0.066
+          },
+          "output_snapshot_unchanged": true
+        }
+      ],
+      "transports": {
+        "canonical_plugin": "237026b3e62a0f5f62b1850f450cd3560b85b43f0d714f9d30050b411f89ea6d",
+        "standalone_compatibility": "f86e2a7f7a5844f7eda4d7f6b41c5ac34ec42e8839767666ba06dc092f1e4e00"
+      },
+      "source_and_index_unchanged_during_attempts": true
+    },
+    {
+      "case": "symlink",
+      "path": ".claude-plugin/marketplace.json",
+      "source": {
+        "commit": "b755b5ed3f45f70f707b31577492564d6d8aecdb",
+        "tree": "14e0b4583c37b14671a8c1bc5ae01058ccb078cf",
+        "worktree_state": "clean"
+      },
+      "index": "120000 c345d7728541eac963c4e9b62b029208f21caa1c 0\t.claude-plugin/marketplace.json\n100644 eaba4967a9aa156ff7974ded28f4a3b30086459e 0\t.claude-plugin/plugin.json\n100644 9fd013d64a9519020a4f5e195dacec6a23125769 0\t.codex-plugin/plugin.json\n100644 50b43ab606f3a63a009ee4957fc836e08b2506b4 0\tpackage/implementaudit-package.json",
+      "lstat_type": 40960,
+      "tracked": true,
+      "checks": [
+        {
+          "route": "baseline_strict",
+          "role": "canonical_plugin",
+          "result": {
+            "exit": 0,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "",
+            "elapsed": 0.1115
+          }
+        },
+        {
+          "route": "candidate_strict",
+          "role": "canonical_plugin",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata must not be a symlink: .claude-plugin/marketplace.json\n",
+            "elapsed": 0.0621
+          }
+        },
+        {
+          "route": "candidate_payload",
+          "role": "canonical_plugin",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata must not be a symlink: .claude-plugin/marketplace.json\n",
+            "elapsed": 0.063
+          }
+        },
+        {
+          "route": "baseline_strict",
+          "role": "standalone_compatibility",
+          "result": {
+            "exit": 0,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "",
+            "elapsed": 0.1042
+          }
+        },
+        {
+          "route": "candidate_strict",
+          "role": "standalone_compatibility",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata must not be a symlink: .claude-plugin/marketplace.json\n",
+            "elapsed": 0.0612
+          }
+        },
+        {
+          "route": "candidate_payload",
+          "role": "standalone_compatibility",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata must not be a symlink: .claude-plugin/marketplace.json\n",
+            "elapsed": 0.0638
+          }
+        },
+        {
+          "route": "cli_build",
+          "existing_output": false,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "package-contract: required package metadata must not be a symlink: .claude-plugin/marketplace.json\n",
+            "elapsed": 0.0612
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "direct_build",
+          "existing_output": false,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata must not be a symlink: .claude-plugin/marketplace.json\n",
+            "elapsed": 0.0674
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "cli_build",
+          "existing_output": true,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "package-contract: required package metadata must not be a symlink: .claude-plugin/marketplace.json\n",
+            "elapsed": 0.0605
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "direct_build",
+          "existing_output": true,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata must not be a symlink: .claude-plugin/marketplace.json\n",
+            "elapsed": 0.064
+          },
+          "output_snapshot_unchanged": true
+        }
+      ],
+      "transports": {
+        "canonical_plugin": "91d76d5de57161fdf17c959fc1e281128e66671b8ddfd43b560fa92f86afeb80",
+        "standalone_compatibility": "32f78eee5f96b01a57e66d7704f6ee628a7e57c141607268b04940944affc037"
+      },
+      "source_and_index_unchanged_during_attempts": true
+    },
+    {
+      "case": "ignored",
+      "path": "package/implementaudit-package.json",
+      "source": {
+        "commit": "741d6f3300f0e35153ba9d577aa9bae0087ba6a2",
+        "tree": "92ff7c5f513d727e3674486bcf07c40dd8326fc4",
+        "worktree_state": "clean"
+      },
+      "index": "100644 86d70f1a21322ad7af8abd9b40f5e95e48022313 0\t.claude-plugin/marketplace.json\n100644 eaba4967a9aa156ff7974ded28f4a3b30086459e 0\t.claude-plugin/plugin.json\n100644 9fd013d64a9519020a4f5e195dacec6a23125769 0\t.codex-plugin/plugin.json",
+      "lstat_type": 32768,
+      "tracked": false,
+      "checks": [
+        {
+          "route": "baseline_strict",
+          "role": "canonical_plugin",
+          "result": {
+            "exit": 0,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "",
+            "elapsed": 0.0982
+          }
+        },
+        {
+          "route": "candidate_strict",
+          "role": "canonical_plugin",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is untracked: package/implementaudit-package.json\n",
+            "elapsed": 0.0629
+          }
+        },
+        {
+          "route": "candidate_payload",
+          "role": "canonical_plugin",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is untracked: package/implementaudit-package.json\n",
+            "elapsed": 0.0737
+          }
+        },
+        {
+          "route": "baseline_strict",
+          "role": "standalone_compatibility",
+          "result": {
+            "exit": 0,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "",
+            "elapsed": 0.1016
+          }
+        },
+        {
+          "route": "candidate_strict",
+          "role": "standalone_compatibility",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is untracked: package/implementaudit-package.json\n",
+            "elapsed": 0.0588
+          }
+        },
+        {
+          "route": "candidate_payload",
+          "role": "standalone_compatibility",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is untracked: package/implementaudit-package.json\n",
+            "elapsed": 0.061
+          }
+        },
+        {
+          "route": "cli_build",
+          "existing_output": false,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "package-contract: required package metadata is untracked: package/implementaudit-package.json\n",
+            "elapsed": 0.0624
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "direct_build",
+          "existing_output": false,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is untracked: package/implementaudit-package.json\n",
+            "elapsed": 0.0648
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "cli_build",
+          "existing_output": true,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "package-contract: required package metadata is untracked: package/implementaudit-package.json\n",
+            "elapsed": 0.0621
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "direct_build",
+          "existing_output": true,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is untracked: package/implementaudit-package.json\n",
+            "elapsed": 0.0692
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "direct_plugin_install",
+          "host": "codex",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is untracked: package/implementaudit-package.json\n",
+            "elapsed": 0.0648
+          },
+          "destination_snapshot_unchanged": true
+        },
+        {
+          "route": "standalone_install",
+          "host": "codex",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "package-contract: required package metadata is untracked: package/implementaudit-package.json\n",
+            "elapsed": 0.0767
+          },
+          "destination_snapshot_unchanged": true
+        },
+        {
+          "route": "direct_plugin_install",
+          "host": "claude",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is untracked: package/implementaudit-package.json\n",
+            "elapsed": 0.0909
+          },
+          "destination_snapshot_unchanged": true
+        },
+        {
+          "route": "standalone_install",
+          "host": "claude",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "package-contract: required package metadata is untracked: package/implementaudit-package.json\n",
+            "elapsed": 0.0841
+          },
+          "destination_snapshot_unchanged": true
+        }
+      ],
+      "transports": {
+        "canonical_plugin": "4062eb2cee08230f55e8baadc6530aa7a8eb693c5bf791ffbf167de5d776b1ad",
+        "standalone_compatibility": "1fb14addea4fe761914632e9d699cef50b345856576db02310d84aa1ceb77c34"
+      },
+      "source_and_index_unchanged_during_attempts": true
+    },
+    {
+      "case": "ignored",
+      "path": ".codex-plugin/plugin.json",
+      "source": {
+        "commit": "0f4bd89e971ce4f15cf4ec66a03d2f7063a798cf",
+        "tree": "84836a9c1e08c854507201ea334bc6cdadbb490c",
+        "worktree_state": "clean"
+      },
+      "index": "100644 86d70f1a21322ad7af8abd9b40f5e95e48022313 0\t.claude-plugin/marketplace.json\n100644 eaba4967a9aa156ff7974ded28f4a3b30086459e 0\t.claude-plugin/plugin.json\n100644 50b43ab606f3a63a009ee4957fc836e08b2506b4 0\tpackage/implementaudit-package.json",
+      "lstat_type": 32768,
+      "tracked": false,
+      "checks": [
+        {
+          "route": "baseline_strict",
+          "role": "canonical_plugin",
+          "result": {
+            "exit": 0,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "",
+            "elapsed": 0.0955
+          }
+        },
+        {
+          "route": "candidate_strict",
+          "role": "canonical_plugin",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is untracked: .codex-plugin/plugin.json\n",
+            "elapsed": 0.0607
+          }
+        },
+        {
+          "route": "candidate_payload",
+          "role": "canonical_plugin",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is untracked: .codex-plugin/plugin.json\n",
+            "elapsed": 0.0966
+          }
+        },
+        {
+          "route": "baseline_strict",
+          "role": "standalone_compatibility",
+          "result": {
+            "exit": 0,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "",
+            "elapsed": 0.0983
+          }
+        },
+        {
+          "route": "candidate_strict",
+          "role": "standalone_compatibility",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is untracked: .codex-plugin/plugin.json\n",
+            "elapsed": 0.0658
+          }
+        },
+        {
+          "route": "candidate_payload",
+          "role": "standalone_compatibility",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is untracked: .codex-plugin/plugin.json\n",
+            "elapsed": 0.0677
+          }
+        },
+        {
+          "route": "cli_build",
+          "existing_output": false,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "package-contract: required package metadata is untracked: .codex-plugin/plugin.json\n",
+            "elapsed": 0.0679
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "direct_build",
+          "existing_output": false,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is untracked: .codex-plugin/plugin.json\n",
+            "elapsed": 0.0696
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "cli_build",
+          "existing_output": true,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "package-contract: required package metadata is untracked: .codex-plugin/plugin.json\n",
+            "elapsed": 0.0626
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "direct_build",
+          "existing_output": true,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is untracked: .codex-plugin/plugin.json\n",
+            "elapsed": 0.0649
+          },
+          "output_snapshot_unchanged": true
+        }
+      ],
+      "transports": {
+        "canonical_plugin": "e520e412d8ca0abdc40ab0b70ed663d91c18798d224964c1c2e70bb1f471c8fa",
+        "standalone_compatibility": "3144d42a230866b100ea31b7811752f2f2c309cff43f11870bff6d4e6af65a91"
+      },
+      "source_and_index_unchanged_during_attempts": true
+    },
+    {
+      "case": "ignored",
+      "path": ".claude-plugin/plugin.json",
+      "source": {
+        "commit": "ade053cc156847b5c4508505a70bfdc3a0cff03a",
+        "tree": "f5d1fc806a920877bd169ee735164c3386408738",
+        "worktree_state": "clean"
+      },
+      "index": "100644 86d70f1a21322ad7af8abd9b40f5e95e48022313 0\t.claude-plugin/marketplace.json\n100644 9fd013d64a9519020a4f5e195dacec6a23125769 0\t.codex-plugin/plugin.json\n100644 50b43ab606f3a63a009ee4957fc836e08b2506b4 0\tpackage/implementaudit-package.json",
+      "lstat_type": 32768,
+      "tracked": false,
+      "checks": [
+        {
+          "route": "baseline_strict",
+          "role": "canonical_plugin",
+          "result": {
+            "exit": 0,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "",
+            "elapsed": 0.1086
+          }
+        },
+        {
+          "route": "candidate_strict",
+          "role": "canonical_plugin",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is untracked: .claude-plugin/plugin.json\n",
+            "elapsed": 0.0651
+          }
+        },
+        {
+          "route": "candidate_payload",
+          "role": "canonical_plugin",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is untracked: .claude-plugin/plugin.json\n",
+            "elapsed": 0.0695
+          }
+        },
+        {
+          "route": "baseline_strict",
+          "role": "standalone_compatibility",
+          "result": {
+            "exit": 0,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "",
+            "elapsed": 0.1225
+          }
+        },
+        {
+          "route": "candidate_strict",
+          "role": "standalone_compatibility",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is untracked: .claude-plugin/plugin.json\n",
+            "elapsed": 0.0596
+          }
+        },
+        {
+          "route": "candidate_payload",
+          "role": "standalone_compatibility",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is untracked: .claude-plugin/plugin.json\n",
+            "elapsed": 0.068
+          }
+        },
+        {
+          "route": "cli_build",
+          "existing_output": false,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "package-contract: required package metadata is untracked: .claude-plugin/plugin.json\n",
+            "elapsed": 0.0651
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "direct_build",
+          "existing_output": false,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is untracked: .claude-plugin/plugin.json\n",
+            "elapsed": 0.0689
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "cli_build",
+          "existing_output": true,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "package-contract: required package metadata is untracked: .claude-plugin/plugin.json\n",
+            "elapsed": 0.064
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "direct_build",
+          "existing_output": true,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is untracked: .claude-plugin/plugin.json\n",
+            "elapsed": 0.1014
+          },
+          "output_snapshot_unchanged": true
+        }
+      ],
+      "transports": {
+        "canonical_plugin": "5bb1aa728babbe5e0ce3904c6de2130f4bbbfa4b96dfee0a4a7443b423d1f853",
+        "standalone_compatibility": "71521e6f1a46a91c4880d042360a01301a5b944b0ab4871fb06c0090f2226bcf"
+      },
+      "source_and_index_unchanged_during_attempts": true
+    },
+    {
+      "case": "ignored",
+      "path": ".claude-plugin/marketplace.json",
+      "source": {
+        "commit": "7002b086f9c3f1dd4960985c022438bc7305ef91",
+        "tree": "fe6fc293a8a5fb4ba55278ff0c99b294ba9be1f9",
+        "worktree_state": "clean"
+      },
+      "index": "100644 eaba4967a9aa156ff7974ded28f4a3b30086459e 0\t.claude-plugin/plugin.json\n100644 9fd013d64a9519020a4f5e195dacec6a23125769 0\t.codex-plugin/plugin.json\n100644 50b43ab606f3a63a009ee4957fc836e08b2506b4 0\tpackage/implementaudit-package.json",
+      "lstat_type": 32768,
+      "tracked": false,
+      "checks": [
+        {
+          "route": "baseline_strict",
+          "role": "canonical_plugin",
+          "result": {
+            "exit": 0,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "",
+            "elapsed": 0.0993
+          }
+        },
+        {
+          "route": "candidate_strict",
+          "role": "canonical_plugin",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is untracked: .claude-plugin/marketplace.json\n",
+            "elapsed": 0.0712
+          }
+        },
+        {
+          "route": "candidate_payload",
+          "role": "canonical_plugin",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is untracked: .claude-plugin/marketplace.json\n",
+            "elapsed": 0.0613
+          }
+        },
+        {
+          "route": "baseline_strict",
+          "role": "standalone_compatibility",
+          "result": {
+            "exit": 0,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "",
+            "elapsed": 0.102
+          }
+        },
+        {
+          "route": "candidate_strict",
+          "role": "standalone_compatibility",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is untracked: .claude-plugin/marketplace.json\n",
+            "elapsed": 0.0616
+          }
+        },
+        {
+          "route": "candidate_payload",
+          "role": "standalone_compatibility",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is untracked: .claude-plugin/marketplace.json\n",
+            "elapsed": 0.08
+          }
+        },
+        {
+          "route": "cli_build",
+          "existing_output": false,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "package-contract: required package metadata is untracked: .claude-plugin/marketplace.json\n",
+            "elapsed": 0.0789
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "direct_build",
+          "existing_output": false,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is untracked: .claude-plugin/marketplace.json\n",
+            "elapsed": 0.0866
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "cli_build",
+          "existing_output": true,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "package-contract: required package metadata is untracked: .claude-plugin/marketplace.json\n",
+            "elapsed": 0.1254
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "direct_build",
+          "existing_output": true,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is untracked: .claude-plugin/marketplace.json\n",
+            "elapsed": 0.0743
+          },
+          "output_snapshot_unchanged": true
+        }
+      ],
+      "transports": {
+        "canonical_plugin": "882976b2ed9de6f8b3b5e2b87abe947a4d24b5ebb5f866525f1e0ee21aa4232e",
+        "standalone_compatibility": "68fac05028c7de9ef12803866b2ee02dcd80d8bdaecea82f3a95b4b5f2961507"
+      },
+      "source_and_index_unchanged_during_attempts": true
+    },
+    {
+      "case": "untracked",
+      "path": "package/implementaudit-package.json",
+      "source": {
+        "commit": "238861399fc04105ba45d023c567bd63d520f9d9",
+        "tree": "42a35d08fdc71cc418937701cae1f2a8e234e5a3",
+        "worktree_state": "dirty"
+      },
+      "index": "100644 86d70f1a21322ad7af8abd9b40f5e95e48022313 0\t.claude-plugin/marketplace.json\n100644 eaba4967a9aa156ff7974ded28f4a3b30086459e 0\t.claude-plugin/plugin.json\n100644 9fd013d64a9519020a4f5e195dacec6a23125769 0\t.codex-plugin/plugin.json",
+      "lstat_type": 32768,
+      "tracked": false,
+      "checks": [
+        {
+          "route": "candidate_strict",
+          "role": "canonical_plugin",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is untracked: package/implementaudit-package.json\n",
+            "elapsed": 0.0754
+          }
+        },
+        {
+          "route": "candidate_payload",
+          "role": "canonical_plugin",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is untracked: package/implementaudit-package.json\n",
+            "elapsed": 0.0706
+          }
+        },
+        {
+          "route": "candidate_default_verify",
+          "role": "canonical_plugin",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is untracked: package/implementaudit-package.json\n",
+            "elapsed": 0.0617
+          }
+        },
+        {
+          "route": "candidate_strict",
+          "role": "standalone_compatibility",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is untracked: package/implementaudit-package.json\n",
+            "elapsed": 0.0665
+          }
+        },
+        {
+          "route": "candidate_payload",
+          "role": "standalone_compatibility",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is untracked: package/implementaudit-package.json\n",
+            "elapsed": 0.0596
+          }
+        },
+        {
+          "route": "candidate_default_verify",
+          "role": "standalone_compatibility",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is untracked: package/implementaudit-package.json\n",
+            "elapsed": 0.062
+          }
+        },
+        {
+          "route": "cli_build",
+          "existing_output": false,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "package-contract: required package metadata is untracked: package/implementaudit-package.json\n",
+            "elapsed": 0.0748
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "direct_build",
+          "existing_output": false,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is untracked: package/implementaudit-package.json\n",
+            "elapsed": 0.0648
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "cli_build",
+          "existing_output": true,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "package-contract: required package metadata is untracked: package/implementaudit-package.json\n",
+            "elapsed": 0.0678
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "direct_build",
+          "existing_output": true,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is untracked: package/implementaudit-package.json\n",
+            "elapsed": 0.0672
+          },
+          "output_snapshot_unchanged": true
+        }
+      ],
+      "transports": {
+        "canonical_plugin": "9f442a85f15e26e0561a29c99787c75384982e7084f364118df7d2568bf60309",
+        "standalone_compatibility": "8da313a00d3725482af80f37664ff470b38fac68b8a7dda4715a3e5a40fd2241"
+      },
+      "source_and_index_unchanged_during_attempts": true
+    },
+    {
+      "case": "untracked",
+      "path": ".codex-plugin/plugin.json",
+      "source": {
+        "commit": "f059adbe012402c41212f250cf247b53ad402b80",
+        "tree": "c367c61d59f0721434ef5fb13f56e75e7358f1c8",
+        "worktree_state": "dirty"
+      },
+      "index": "100644 86d70f1a21322ad7af8abd9b40f5e95e48022313 0\t.claude-plugin/marketplace.json\n100644 eaba4967a9aa156ff7974ded28f4a3b30086459e 0\t.claude-plugin/plugin.json\n100644 50b43ab606f3a63a009ee4957fc836e08b2506b4 0\tpackage/implementaudit-package.json",
+      "lstat_type": 32768,
+      "tracked": false,
+      "checks": [
+        {
+          "route": "candidate_strict",
+          "role": "canonical_plugin",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is untracked: .codex-plugin/plugin.json\n",
+            "elapsed": 0.0655
+          }
+        },
+        {
+          "route": "candidate_payload",
+          "role": "canonical_plugin",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is untracked: .codex-plugin/plugin.json\n",
+            "elapsed": 0.0645
+          }
+        },
+        {
+          "route": "candidate_default_verify",
+          "role": "canonical_plugin",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is untracked: .codex-plugin/plugin.json\n",
+            "elapsed": 0.0631
+          }
+        },
+        {
+          "route": "candidate_strict",
+          "role": "standalone_compatibility",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is untracked: .codex-plugin/plugin.json\n",
+            "elapsed": 0.0635
+          }
+        },
+        {
+          "route": "candidate_payload",
+          "role": "standalone_compatibility",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is untracked: .codex-plugin/plugin.json\n",
+            "elapsed": 0.0616
+          }
+        },
+        {
+          "route": "candidate_default_verify",
+          "role": "standalone_compatibility",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is untracked: .codex-plugin/plugin.json\n",
+            "elapsed": 0.0703
+          }
+        },
+        {
+          "route": "cli_build",
+          "existing_output": false,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "package-contract: required package metadata is untracked: .codex-plugin/plugin.json\n",
+            "elapsed": 0.065
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "direct_build",
+          "existing_output": false,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is untracked: .codex-plugin/plugin.json\n",
+            "elapsed": 0.0992
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "cli_build",
+          "existing_output": true,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "package-contract: required package metadata is untracked: .codex-plugin/plugin.json\n",
+            "elapsed": 0.1868
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "direct_build",
+          "existing_output": true,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is untracked: .codex-plugin/plugin.json\n",
+            "elapsed": 0.0754
+          },
+          "output_snapshot_unchanged": true
+        }
+      ],
+      "transports": {
+        "canonical_plugin": "20b70e4518b6688ccccf77597a063b5d7dc260fc432abcd66766d446dca14028",
+        "standalone_compatibility": "64e59114980976b92076b6ed1ca9f45415c78e3c088be521b7248d3426089686"
+      },
+      "source_and_index_unchanged_during_attempts": true
+    },
+    {
+      "case": "untracked",
+      "path": ".claude-plugin/plugin.json",
+      "source": {
+        "commit": "09c45e565e0594825926852aeea41e5ab42faba7",
+        "tree": "06749797b867c10a2fdfacfdc72dba23872379e1",
+        "worktree_state": "dirty"
+      },
+      "index": "100644 86d70f1a21322ad7af8abd9b40f5e95e48022313 0\t.claude-plugin/marketplace.json\n100644 9fd013d64a9519020a4f5e195dacec6a23125769 0\t.codex-plugin/plugin.json\n100644 50b43ab606f3a63a009ee4957fc836e08b2506b4 0\tpackage/implementaudit-package.json",
+      "lstat_type": 32768,
+      "tracked": false,
+      "checks": [
+        {
+          "route": "candidate_strict",
+          "role": "canonical_plugin",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is untracked: .claude-plugin/plugin.json\n",
+            "elapsed": 0.0703
+          }
+        },
+        {
+          "route": "candidate_payload",
+          "role": "canonical_plugin",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is untracked: .claude-plugin/plugin.json\n",
+            "elapsed": 0.07
+          }
+        },
+        {
+          "route": "candidate_default_verify",
+          "role": "canonical_plugin",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is untracked: .claude-plugin/plugin.json\n",
+            "elapsed": 0.0709
+          }
+        },
+        {
+          "route": "candidate_strict",
+          "role": "standalone_compatibility",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is untracked: .claude-plugin/plugin.json\n",
+            "elapsed": 0.0676
+          }
+        },
+        {
+          "route": "candidate_payload",
+          "role": "standalone_compatibility",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is untracked: .claude-plugin/plugin.json\n",
+            "elapsed": 0.0664
+          }
+        },
+        {
+          "route": "candidate_default_verify",
+          "role": "standalone_compatibility",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is untracked: .claude-plugin/plugin.json\n",
+            "elapsed": 0.0751
+          }
+        },
+        {
+          "route": "cli_build",
+          "existing_output": false,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "package-contract: required package metadata is untracked: .claude-plugin/plugin.json\n",
+            "elapsed": 0.0685
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "direct_build",
+          "existing_output": false,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is untracked: .claude-plugin/plugin.json\n",
+            "elapsed": 0.0783
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "cli_build",
+          "existing_output": true,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "package-contract: required package metadata is untracked: .claude-plugin/plugin.json\n",
+            "elapsed": 0.0704
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "direct_build",
+          "existing_output": true,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is untracked: .claude-plugin/plugin.json\n",
+            "elapsed": 0.0746
+          },
+          "output_snapshot_unchanged": true
+        }
+      ],
+      "transports": {
+        "canonical_plugin": "eaed6ad00e2a8ec4e3be45de75faf8261eeff885a02c10c8ebbbf1607bf70e00",
+        "standalone_compatibility": "2ef186c69b80c613cc4fb51e90683535199617b20fad21d1bacfd4e91ec0e329"
+      },
+      "source_and_index_unchanged_during_attempts": true
+    },
+    {
+      "case": "untracked",
+      "path": ".claude-plugin/marketplace.json",
+      "source": {
+        "commit": "21f2a57821530ae48688b82e541c436c4b5ff767",
+        "tree": "58ea022f121e3ff75cf45ceee19cb75931b94458",
+        "worktree_state": "dirty"
+      },
+      "index": "100644 eaba4967a9aa156ff7974ded28f4a3b30086459e 0\t.claude-plugin/plugin.json\n100644 9fd013d64a9519020a4f5e195dacec6a23125769 0\t.codex-plugin/plugin.json\n100644 50b43ab606f3a63a009ee4957fc836e08b2506b4 0\tpackage/implementaudit-package.json",
+      "lstat_type": 32768,
+      "tracked": false,
+      "checks": [
+        {
+          "route": "candidate_strict",
+          "role": "canonical_plugin",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is untracked: .claude-plugin/marketplace.json\n",
+            "elapsed": 0.0684
+          }
+        },
+        {
+          "route": "candidate_payload",
+          "role": "canonical_plugin",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is untracked: .claude-plugin/marketplace.json\n",
+            "elapsed": 0.083
+          }
+        },
+        {
+          "route": "candidate_default_verify",
+          "role": "canonical_plugin",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is untracked: .claude-plugin/marketplace.json\n",
+            "elapsed": 0.0639
+          }
+        },
+        {
+          "route": "candidate_strict",
+          "role": "standalone_compatibility",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is untracked: .claude-plugin/marketplace.json\n",
+            "elapsed": 0.0598
+          }
+        },
+        {
+          "route": "candidate_payload",
+          "role": "standalone_compatibility",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is untracked: .claude-plugin/marketplace.json\n",
+            "elapsed": 0.0677
+          }
+        },
+        {
+          "route": "candidate_default_verify",
+          "role": "standalone_compatibility",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is untracked: .claude-plugin/marketplace.json\n",
+            "elapsed": 0.0658
+          }
+        },
+        {
+          "route": "cli_build",
+          "existing_output": false,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "package-contract: required package metadata is untracked: .claude-plugin/marketplace.json\n",
+            "elapsed": 0.1013
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "direct_build",
+          "existing_output": false,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is untracked: .claude-plugin/marketplace.json\n",
+            "elapsed": 0.0788
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "cli_build",
+          "existing_output": true,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "package-contract: required package metadata is untracked: .claude-plugin/marketplace.json\n",
+            "elapsed": 0.0708
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "direct_build",
+          "existing_output": true,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is untracked: .claude-plugin/marketplace.json\n",
+            "elapsed": 0.08
+          },
+          "output_snapshot_unchanged": true
+        }
+      ],
+      "transports": {
+        "canonical_plugin": "8df0ed2bc77c2ce5335f7fcc9dff6ec4c29c005a573abfb95830450cb7b95e8c",
+        "standalone_compatibility": "dc778ace4f33ada947bf132d89d3d5599e1fecf9b74b98dace011f87e8fad148"
+      },
+      "source_and_index_unchanged_during_attempts": true
+    },
+    {
+      "case": "directory",
+      "path": "package/implementaudit-package.json",
+      "source": {
+        "commit": "a31e5bb74bd909f9aabc37cbc227ad212f874c89",
+        "tree": "24da1ed5b69dbc158f5cd034502ac101dbb49fe9",
+        "worktree_state": "dirty"
+      },
+      "index": "100644 86d70f1a21322ad7af8abd9b40f5e95e48022313 0\t.claude-plugin/marketplace.json\n100644 eaba4967a9aa156ff7974ded28f4a3b30086459e 0\t.claude-plugin/plugin.json\n100644 9fd013d64a9519020a4f5e195dacec6a23125769 0\t.codex-plugin/plugin.json\n100644 50b43ab606f3a63a009ee4957fc836e08b2506b4 0\tpackage/implementaudit-package.json",
+      "lstat_type": 16384,
+      "tracked": true,
+      "checks": [
+        {
+          "route": "candidate_strict",
+          "role": "canonical_plugin",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is missing or non-regular: package/implementaudit-package.json\n",
+            "elapsed": 0.0654
+          }
+        },
+        {
+          "route": "candidate_payload",
+          "role": "canonical_plugin",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is missing or non-regular: package/implementaudit-package.json\n",
+            "elapsed": 0.0637
+          }
+        },
+        {
+          "route": "candidate_strict",
+          "role": "standalone_compatibility",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is missing or non-regular: package/implementaudit-package.json\n",
+            "elapsed": 0.0692
+          }
+        },
+        {
+          "route": "candidate_payload",
+          "role": "standalone_compatibility",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is missing or non-regular: package/implementaudit-package.json\n",
+            "elapsed": 0.0656
+          }
+        },
+        {
+          "route": "cli_build",
+          "existing_output": false,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "package-contract: required package metadata is missing or non-regular: package/implementaudit-package.json\n",
+            "elapsed": 0.0717
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "direct_build",
+          "existing_output": false,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is missing or non-regular: package/implementaudit-package.json\n",
+            "elapsed": 0.0739
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "cli_build",
+          "existing_output": true,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "package-contract: required package metadata is missing or non-regular: package/implementaudit-package.json\n",
+            "elapsed": 0.0695
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "direct_build",
+          "existing_output": true,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is missing or non-regular: package/implementaudit-package.json\n",
+            "elapsed": 0.0725
+          },
+          "output_snapshot_unchanged": true
+        }
+      ],
+      "transports": {
+        "canonical_plugin": "858c4a4e7e4f276bf3bdd6e1df077945ef72e766b69e9c33ed333a0f90279a67",
+        "standalone_compatibility": "29a176724274bbf7dd9de49235e80c1ed0ef3361c9e154c1f04c436c387f5a9d"
+      },
+      "source_and_index_unchanged_during_attempts": true
+    },
+    {
+      "case": "directory",
+      "path": ".codex-plugin/plugin.json",
+      "source": {
+        "commit": "a31e5bb74bd909f9aabc37cbc227ad212f874c89",
+        "tree": "24da1ed5b69dbc158f5cd034502ac101dbb49fe9",
+        "worktree_state": "dirty"
+      },
+      "index": "100644 86d70f1a21322ad7af8abd9b40f5e95e48022313 0\t.claude-plugin/marketplace.json\n100644 eaba4967a9aa156ff7974ded28f4a3b30086459e 0\t.claude-plugin/plugin.json\n100644 9fd013d64a9519020a4f5e195dacec6a23125769 0\t.codex-plugin/plugin.json\n100644 50b43ab606f3a63a009ee4957fc836e08b2506b4 0\tpackage/implementaudit-package.json",
+      "lstat_type": 16384,
+      "tracked": true,
+      "checks": [
+        {
+          "route": "candidate_strict",
+          "role": "canonical_plugin",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is missing or non-regular: .codex-plugin/plugin.json\n",
+            "elapsed": 0.0723
+          }
+        },
+        {
+          "route": "candidate_payload",
+          "role": "canonical_plugin",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is missing or non-regular: .codex-plugin/plugin.json\n",
+            "elapsed": 0.0625
+          }
+        },
+        {
+          "route": "candidate_strict",
+          "role": "standalone_compatibility",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is missing or non-regular: .codex-plugin/plugin.json\n",
+            "elapsed": 0.0658
+          }
+        },
+        {
+          "route": "candidate_payload",
+          "role": "standalone_compatibility",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is missing or non-regular: .codex-plugin/plugin.json\n",
+            "elapsed": 0.0693
+          }
+        },
+        {
+          "route": "cli_build",
+          "existing_output": false,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "package-contract: required package metadata is missing or non-regular: .codex-plugin/plugin.json\n",
+            "elapsed": 0.0694
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "direct_build",
+          "existing_output": false,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is missing or non-regular: .codex-plugin/plugin.json\n",
+            "elapsed": 0.0756
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "cli_build",
+          "existing_output": true,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "package-contract: required package metadata is missing or non-regular: .codex-plugin/plugin.json\n",
+            "elapsed": 0.0673
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "direct_build",
+          "existing_output": true,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is missing or non-regular: .codex-plugin/plugin.json\n",
+            "elapsed": 0.1004
+          },
+          "output_snapshot_unchanged": true
+        }
+      ],
+      "transports": {
+        "canonical_plugin": "858c4a4e7e4f276bf3bdd6e1df077945ef72e766b69e9c33ed333a0f90279a67",
+        "standalone_compatibility": "29a176724274bbf7dd9de49235e80c1ed0ef3361c9e154c1f04c436c387f5a9d"
+      },
+      "source_and_index_unchanged_during_attempts": true
+    },
+    {
+      "case": "directory",
+      "path": ".claude-plugin/plugin.json",
+      "source": {
+        "commit": "a31e5bb74bd909f9aabc37cbc227ad212f874c89",
+        "tree": "24da1ed5b69dbc158f5cd034502ac101dbb49fe9",
+        "worktree_state": "dirty"
+      },
+      "index": "100644 86d70f1a21322ad7af8abd9b40f5e95e48022313 0\t.claude-plugin/marketplace.json\n100644 eaba4967a9aa156ff7974ded28f4a3b30086459e 0\t.claude-plugin/plugin.json\n100644 9fd013d64a9519020a4f5e195dacec6a23125769 0\t.codex-plugin/plugin.json\n100644 50b43ab606f3a63a009ee4957fc836e08b2506b4 0\tpackage/implementaudit-package.json",
+      "lstat_type": 16384,
+      "tracked": true,
+      "checks": [
+        {
+          "route": "candidate_strict",
+          "role": "canonical_plugin",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is missing or non-regular: .claude-plugin/plugin.json\n",
+            "elapsed": 0.0762
+          }
+        },
+        {
+          "route": "candidate_payload",
+          "role": "canonical_plugin",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is missing or non-regular: .claude-plugin/plugin.json\n",
+            "elapsed": 0.0662
+          }
+        },
+        {
+          "route": "candidate_strict",
+          "role": "standalone_compatibility",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is missing or non-regular: .claude-plugin/plugin.json\n",
+            "elapsed": 0.0716
+          }
+        },
+        {
+          "route": "candidate_payload",
+          "role": "standalone_compatibility",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is missing or non-regular: .claude-plugin/plugin.json\n",
+            "elapsed": 0.0876
+          }
+        },
+        {
+          "route": "cli_build",
+          "existing_output": false,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "package-contract: required package metadata is missing or non-regular: .claude-plugin/plugin.json\n",
+            "elapsed": 0.0607
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "direct_build",
+          "existing_output": false,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is missing or non-regular: .claude-plugin/plugin.json\n",
+            "elapsed": 0.0698
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "cli_build",
+          "existing_output": true,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "package-contract: required package metadata is missing or non-regular: .claude-plugin/plugin.json\n",
+            "elapsed": 0.0606
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "direct_build",
+          "existing_output": true,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is missing or non-regular: .claude-plugin/plugin.json\n",
+            "elapsed": 0.0677
+          },
+          "output_snapshot_unchanged": true
+        }
+      ],
+      "transports": {
+        "canonical_plugin": "858c4a4e7e4f276bf3bdd6e1df077945ef72e766b69e9c33ed333a0f90279a67",
+        "standalone_compatibility": "29a176724274bbf7dd9de49235e80c1ed0ef3361c9e154c1f04c436c387f5a9d"
+      },
+      "source_and_index_unchanged_during_attempts": true
+    },
+    {
+      "case": "directory",
+      "path": ".claude-plugin/marketplace.json",
+      "source": {
+        "commit": "a31e5bb74bd909f9aabc37cbc227ad212f874c89",
+        "tree": "24da1ed5b69dbc158f5cd034502ac101dbb49fe9",
+        "worktree_state": "dirty"
+      },
+      "index": "100644 86d70f1a21322ad7af8abd9b40f5e95e48022313 0\t.claude-plugin/marketplace.json\n100644 eaba4967a9aa156ff7974ded28f4a3b30086459e 0\t.claude-plugin/plugin.json\n100644 9fd013d64a9519020a4f5e195dacec6a23125769 0\t.codex-plugin/plugin.json\n100644 50b43ab606f3a63a009ee4957fc836e08b2506b4 0\tpackage/implementaudit-package.json",
+      "lstat_type": 16384,
+      "tracked": true,
+      "checks": [
+        {
+          "route": "candidate_strict",
+          "role": "canonical_plugin",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is missing or non-regular: .claude-plugin/marketplace.json\n",
+            "elapsed": 0.0646
+          }
+        },
+        {
+          "route": "candidate_payload",
+          "role": "canonical_plugin",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is missing or non-regular: .claude-plugin/marketplace.json\n",
+            "elapsed": 0.0767
+          }
+        },
+        {
+          "route": "candidate_strict",
+          "role": "standalone_compatibility",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is missing or non-regular: .claude-plugin/marketplace.json\n",
+            "elapsed": 0.0733
+          }
+        },
+        {
+          "route": "candidate_payload",
+          "role": "standalone_compatibility",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is missing or non-regular: .claude-plugin/marketplace.json\n",
+            "elapsed": 0.0674
+          }
+        },
+        {
+          "route": "cli_build",
+          "existing_output": false,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "package-contract: required package metadata is missing or non-regular: .claude-plugin/marketplace.json\n",
+            "elapsed": 0.062
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "direct_build",
+          "existing_output": false,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is missing or non-regular: .claude-plugin/marketplace.json\n",
+            "elapsed": 0.0751
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "cli_build",
+          "existing_output": true,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "package-contract: required package metadata is missing or non-regular: .claude-plugin/marketplace.json\n",
+            "elapsed": 0.0627
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "direct_build",
+          "existing_output": true,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is missing or non-regular: .claude-plugin/marketplace.json\n",
+            "elapsed": 0.0837
+          },
+          "output_snapshot_unchanged": true
+        }
+      ],
+      "transports": {
+        "canonical_plugin": "858c4a4e7e4f276bf3bdd6e1df077945ef72e766b69e9c33ed333a0f90279a67",
+        "standalone_compatibility": "29a176724274bbf7dd9de49235e80c1ed0ef3361c9e154c1f04c436c387f5a9d"
+      },
+      "source_and_index_unchanged_during_attempts": true
+    },
+    {
+      "case": "fifo",
+      "path": "package/implementaudit-package.json",
+      "source": {
+        "commit": "a31e5bb74bd909f9aabc37cbc227ad212f874c89",
+        "tree": "24da1ed5b69dbc158f5cd034502ac101dbb49fe9",
+        "worktree_state": "dirty"
+      },
+      "index": "100644 86d70f1a21322ad7af8abd9b40f5e95e48022313 0\t.claude-plugin/marketplace.json\n100644 eaba4967a9aa156ff7974ded28f4a3b30086459e 0\t.claude-plugin/plugin.json\n100644 9fd013d64a9519020a4f5e195dacec6a23125769 0\t.codex-plugin/plugin.json\n100644 50b43ab606f3a63a009ee4957fc836e08b2506b4 0\tpackage/implementaudit-package.json",
+      "lstat_type": 4096,
+      "tracked": true,
+      "checks": [
+        {
+          "route": "candidate_strict",
+          "role": "canonical_plugin",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is missing or non-regular: package/implementaudit-package.json\n",
+            "elapsed": 0.0687
+          }
+        },
+        {
+          "route": "candidate_payload",
+          "role": "canonical_plugin",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is missing or non-regular: package/implementaudit-package.json\n",
+            "elapsed": 0.075
+          }
+        },
+        {
+          "route": "candidate_strict",
+          "role": "standalone_compatibility",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is missing or non-regular: package/implementaudit-package.json\n",
+            "elapsed": 0.0608
+          }
+        },
+        {
+          "route": "candidate_payload",
+          "role": "standalone_compatibility",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is missing or non-regular: package/implementaudit-package.json\n",
+            "elapsed": 0.0647
+          }
+        },
+        {
+          "route": "cli_build",
+          "existing_output": false,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "package-contract: required package metadata is missing or non-regular: package/implementaudit-package.json\n",
+            "elapsed": 0.0675
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "direct_build",
+          "existing_output": false,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is missing or non-regular: package/implementaudit-package.json\n",
+            "elapsed": 0.1014
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "cli_build",
+          "existing_output": true,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "package-contract: required package metadata is missing or non-regular: package/implementaudit-package.json\n",
+            "elapsed": 0.0632
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "direct_build",
+          "existing_output": true,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is missing or non-regular: package/implementaudit-package.json\n",
+            "elapsed": 0.0689
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "direct_plugin_install",
+          "host": "codex",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is missing or non-regular: package/implementaudit-package.json\n",
+            "elapsed": 0.0673
+          },
+          "destination_snapshot_unchanged": true
+        },
+        {
+          "route": "standalone_install",
+          "host": "codex",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "package-contract: required package metadata is missing or non-regular: package/implementaudit-package.json\n",
+            "elapsed": 0.0751
+          },
+          "destination_snapshot_unchanged": true
+        },
+        {
+          "route": "direct_plugin_install",
+          "host": "claude",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is missing or non-regular: package/implementaudit-package.json\n",
+            "elapsed": 0.0654
+          },
+          "destination_snapshot_unchanged": true
+        },
+        {
+          "route": "standalone_install",
+          "host": "claude",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "package-contract: required package metadata is missing or non-regular: package/implementaudit-package.json\n",
+            "elapsed": 0.0752
+          },
+          "destination_snapshot_unchanged": true
+        }
+      ],
+      "transports": {
+        "canonical_plugin": "858c4a4e7e4f276bf3bdd6e1df077945ef72e766b69e9c33ed333a0f90279a67",
+        "standalone_compatibility": "29a176724274bbf7dd9de49235e80c1ed0ef3361c9e154c1f04c436c387f5a9d"
+      },
+      "source_and_index_unchanged_during_attempts": true
+    },
+    {
+      "case": "fifo",
+      "path": ".codex-plugin/plugin.json",
+      "source": {
+        "commit": "a31e5bb74bd909f9aabc37cbc227ad212f874c89",
+        "tree": "24da1ed5b69dbc158f5cd034502ac101dbb49fe9",
+        "worktree_state": "dirty"
+      },
+      "index": "100644 86d70f1a21322ad7af8abd9b40f5e95e48022313 0\t.claude-plugin/marketplace.json\n100644 eaba4967a9aa156ff7974ded28f4a3b30086459e 0\t.claude-plugin/plugin.json\n100644 9fd013d64a9519020a4f5e195dacec6a23125769 0\t.codex-plugin/plugin.json\n100644 50b43ab606f3a63a009ee4957fc836e08b2506b4 0\tpackage/implementaudit-package.json",
+      "lstat_type": 4096,
+      "tracked": true,
+      "checks": [
+        {
+          "route": "candidate_strict",
+          "role": "canonical_plugin",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is missing or non-regular: .codex-plugin/plugin.json\n",
+            "elapsed": 0.0673
+          }
+        },
+        {
+          "route": "candidate_payload",
+          "role": "canonical_plugin",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is missing or non-regular: .codex-plugin/plugin.json\n",
+            "elapsed": 0.0604
+          }
+        },
+        {
+          "route": "candidate_strict",
+          "role": "standalone_compatibility",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is missing or non-regular: .codex-plugin/plugin.json\n",
+            "elapsed": 0.071
+          }
+        },
+        {
+          "route": "candidate_payload",
+          "role": "standalone_compatibility",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is missing or non-regular: .codex-plugin/plugin.json\n",
+            "elapsed": 0.0648
+          }
+        },
+        {
+          "route": "cli_build",
+          "existing_output": false,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "package-contract: required package metadata is missing or non-regular: .codex-plugin/plugin.json\n",
+            "elapsed": 0.0657
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "direct_build",
+          "existing_output": false,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is missing or non-regular: .codex-plugin/plugin.json\n",
+            "elapsed": 0.0705
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "cli_build",
+          "existing_output": true,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "package-contract: required package metadata is missing or non-regular: .codex-plugin/plugin.json\n",
+            "elapsed": 0.0778
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "direct_build",
+          "existing_output": true,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is missing or non-regular: .codex-plugin/plugin.json\n",
+            "elapsed": 0.0657
+          },
+          "output_snapshot_unchanged": true
+        }
+      ],
+      "transports": {
+        "canonical_plugin": "858c4a4e7e4f276bf3bdd6e1df077945ef72e766b69e9c33ed333a0f90279a67",
+        "standalone_compatibility": "29a176724274bbf7dd9de49235e80c1ed0ef3361c9e154c1f04c436c387f5a9d"
+      },
+      "source_and_index_unchanged_during_attempts": true
+    },
+    {
+      "case": "fifo",
+      "path": ".claude-plugin/plugin.json",
+      "source": {
+        "commit": "a31e5bb74bd909f9aabc37cbc227ad212f874c89",
+        "tree": "24da1ed5b69dbc158f5cd034502ac101dbb49fe9",
+        "worktree_state": "dirty"
+      },
+      "index": "100644 86d70f1a21322ad7af8abd9b40f5e95e48022313 0\t.claude-plugin/marketplace.json\n100644 eaba4967a9aa156ff7974ded28f4a3b30086459e 0\t.claude-plugin/plugin.json\n100644 9fd013d64a9519020a4f5e195dacec6a23125769 0\t.codex-plugin/plugin.json\n100644 50b43ab606f3a63a009ee4957fc836e08b2506b4 0\tpackage/implementaudit-package.json",
+      "lstat_type": 4096,
+      "tracked": true,
+      "checks": [
+        {
+          "route": "candidate_strict",
+          "role": "canonical_plugin",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is missing or non-regular: .claude-plugin/plugin.json\n",
+            "elapsed": 0.0724
+          }
+        },
+        {
+          "route": "candidate_payload",
+          "role": "canonical_plugin",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is missing or non-regular: .claude-plugin/plugin.json\n",
+            "elapsed": 0.0701
+          }
+        },
+        {
+          "route": "candidate_strict",
+          "role": "standalone_compatibility",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is missing or non-regular: .claude-plugin/plugin.json\n",
+            "elapsed": 0.0654
+          }
+        },
+        {
+          "route": "candidate_payload",
+          "role": "standalone_compatibility",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is missing or non-regular: .claude-plugin/plugin.json\n",
+            "elapsed": 0.0602
+          }
+        },
+        {
+          "route": "cli_build",
+          "existing_output": false,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "package-contract: required package metadata is missing or non-regular: .claude-plugin/plugin.json\n",
+            "elapsed": 0.0688
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "direct_build",
+          "existing_output": false,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is missing or non-regular: .claude-plugin/plugin.json\n",
+            "elapsed": 0.0709
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "cli_build",
+          "existing_output": true,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "package-contract: required package metadata is missing or non-regular: .claude-plugin/plugin.json\n",
+            "elapsed": 0.0632
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "direct_build",
+          "existing_output": true,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is missing or non-regular: .claude-plugin/plugin.json\n",
+            "elapsed": 0.0723
+          },
+          "output_snapshot_unchanged": true
+        }
+      ],
+      "transports": {
+        "canonical_plugin": "858c4a4e7e4f276bf3bdd6e1df077945ef72e766b69e9c33ed333a0f90279a67",
+        "standalone_compatibility": "29a176724274bbf7dd9de49235e80c1ed0ef3361c9e154c1f04c436c387f5a9d"
+      },
+      "source_and_index_unchanged_during_attempts": true
+    },
+    {
+      "case": "fifo",
+      "path": ".claude-plugin/marketplace.json",
+      "source": {
+        "commit": "a31e5bb74bd909f9aabc37cbc227ad212f874c89",
+        "tree": "24da1ed5b69dbc158f5cd034502ac101dbb49fe9",
+        "worktree_state": "dirty"
+      },
+      "index": "100644 86d70f1a21322ad7af8abd9b40f5e95e48022313 0\t.claude-plugin/marketplace.json\n100644 eaba4967a9aa156ff7974ded28f4a3b30086459e 0\t.claude-plugin/plugin.json\n100644 9fd013d64a9519020a4f5e195dacec6a23125769 0\t.codex-plugin/plugin.json\n100644 50b43ab606f3a63a009ee4957fc836e08b2506b4 0\tpackage/implementaudit-package.json",
+      "lstat_type": 4096,
+      "tracked": true,
+      "checks": [
+        {
+          "route": "candidate_strict",
+          "role": "canonical_plugin",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is missing or non-regular: .claude-plugin/marketplace.json\n",
+            "elapsed": 0.0629
+          }
+        },
+        {
+          "route": "candidate_payload",
+          "role": "canonical_plugin",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is missing or non-regular: .claude-plugin/marketplace.json\n",
+            "elapsed": 0.0651
+          }
+        },
+        {
+          "route": "candidate_strict",
+          "role": "standalone_compatibility",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is missing or non-regular: .claude-plugin/marketplace.json\n",
+            "elapsed": 0.0652
+          }
+        },
+        {
+          "route": "candidate_payload",
+          "role": "standalone_compatibility",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is missing or non-regular: .claude-plugin/marketplace.json\n",
+            "elapsed": 0.0597
+          }
+        },
+        {
+          "route": "cli_build",
+          "existing_output": false,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "package-contract: required package metadata is missing or non-regular: .claude-plugin/marketplace.json\n",
+            "elapsed": 0.0601
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "direct_build",
+          "existing_output": false,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is missing or non-regular: .claude-plugin/marketplace.json\n",
+            "elapsed": 0.0664
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "cli_build",
+          "existing_output": true,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "package-contract: required package metadata is missing or non-regular: .claude-plugin/marketplace.json\n",
+            "elapsed": 0.0615
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "direct_build",
+          "existing_output": true,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is missing or non-regular: .claude-plugin/marketplace.json\n",
+            "elapsed": 0.0673
+          },
+          "output_snapshot_unchanged": true
+        }
+      ],
+      "transports": {
+        "canonical_plugin": "858c4a4e7e4f276bf3bdd6e1df077945ef72e766b69e9c33ed333a0f90279a67",
+        "standalone_compatibility": "29a176724274bbf7dd9de49235e80c1ed0ef3361c9e154c1f04c436c387f5a9d"
+      },
+      "source_and_index_unchanged_during_attempts": true
+    },
+    {
+      "case": "missing",
+      "path": "package/implementaudit-package.json",
+      "source": {
+        "commit": "a31e5bb74bd909f9aabc37cbc227ad212f874c89",
+        "tree": "24da1ed5b69dbc158f5cd034502ac101dbb49fe9",
+        "worktree_state": "dirty"
+      },
+      "index": "100644 86d70f1a21322ad7af8abd9b40f5e95e48022313 0\t.claude-plugin/marketplace.json\n100644 eaba4967a9aa156ff7974ded28f4a3b30086459e 0\t.claude-plugin/plugin.json\n100644 9fd013d64a9519020a4f5e195dacec6a23125769 0\t.codex-plugin/plugin.json\n100644 50b43ab606f3a63a009ee4957fc836e08b2506b4 0\tpackage/implementaudit-package.json",
+      "lstat_type": "missing",
+      "tracked": true,
+      "checks": [
+        {
+          "route": "candidate_strict",
+          "role": "canonical_plugin",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is missing or non-regular: package/implementaudit-package.json\n",
+            "elapsed": 0.0669
+          }
+        },
+        {
+          "route": "candidate_payload",
+          "role": "canonical_plugin",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is missing or non-regular: package/implementaudit-package.json\n",
+            "elapsed": 0.0671
+          }
+        },
+        {
+          "route": "candidate_strict",
+          "role": "standalone_compatibility",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is missing or non-regular: package/implementaudit-package.json\n",
+            "elapsed": 0.0985
+          }
+        },
+        {
+          "route": "candidate_payload",
+          "role": "standalone_compatibility",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is missing or non-regular: package/implementaudit-package.json\n",
+            "elapsed": 0.0654
+          }
+        },
+        {
+          "route": "cli_build",
+          "existing_output": false,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "package-contract: required package metadata is missing or non-regular: package/implementaudit-package.json\n",
+            "elapsed": 0.0648
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "direct_build",
+          "existing_output": false,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is missing or non-regular: package/implementaudit-package.json\n",
+            "elapsed": 0.0684
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "cli_build",
+          "existing_output": true,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "package-contract: required package metadata is missing or non-regular: package/implementaudit-package.json\n",
+            "elapsed": 0.0832
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "direct_build",
+          "existing_output": true,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is missing or non-regular: package/implementaudit-package.json\n",
+            "elapsed": 0.0688
+          },
+          "output_snapshot_unchanged": true
+        }
+      ],
+      "transports": {
+        "canonical_plugin": "858c4a4e7e4f276bf3bdd6e1df077945ef72e766b69e9c33ed333a0f90279a67",
+        "standalone_compatibility": "29a176724274bbf7dd9de49235e80c1ed0ef3361c9e154c1f04c436c387f5a9d"
+      },
+      "source_and_index_unchanged_during_attempts": true
+    },
+    {
+      "case": "missing",
+      "path": ".codex-plugin/plugin.json",
+      "source": {
+        "commit": "a31e5bb74bd909f9aabc37cbc227ad212f874c89",
+        "tree": "24da1ed5b69dbc158f5cd034502ac101dbb49fe9",
+        "worktree_state": "dirty"
+      },
+      "index": "100644 86d70f1a21322ad7af8abd9b40f5e95e48022313 0\t.claude-plugin/marketplace.json\n100644 eaba4967a9aa156ff7974ded28f4a3b30086459e 0\t.claude-plugin/plugin.json\n100644 9fd013d64a9519020a4f5e195dacec6a23125769 0\t.codex-plugin/plugin.json\n100644 50b43ab606f3a63a009ee4957fc836e08b2506b4 0\tpackage/implementaudit-package.json",
+      "lstat_type": "missing",
+      "tracked": true,
+      "checks": [
+        {
+          "route": "candidate_strict",
+          "role": "canonical_plugin",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is missing or non-regular: .codex-plugin/plugin.json\n",
+            "elapsed": 0.0664
+          }
+        },
+        {
+          "route": "candidate_payload",
+          "role": "canonical_plugin",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is missing or non-regular: .codex-plugin/plugin.json\n",
+            "elapsed": 0.0604
+          }
+        },
+        {
+          "route": "candidate_strict",
+          "role": "standalone_compatibility",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is missing or non-regular: .codex-plugin/plugin.json\n",
+            "elapsed": 0.0597
+          }
+        },
+        {
+          "route": "candidate_payload",
+          "role": "standalone_compatibility",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is missing or non-regular: .codex-plugin/plugin.json\n",
+            "elapsed": 0.0626
+          }
+        },
+        {
+          "route": "cli_build",
+          "existing_output": false,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "package-contract: required package metadata is missing or non-regular: .codex-plugin/plugin.json\n",
+            "elapsed": 0.0646
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "direct_build",
+          "existing_output": false,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is missing or non-regular: .codex-plugin/plugin.json\n",
+            "elapsed": 0.068
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "cli_build",
+          "existing_output": true,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "package-contract: required package metadata is missing or non-regular: .codex-plugin/plugin.json\n",
+            "elapsed": 0.071
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "direct_build",
+          "existing_output": true,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is missing or non-regular: .codex-plugin/plugin.json\n",
+            "elapsed": 0.0665
+          },
+          "output_snapshot_unchanged": true
+        }
+      ],
+      "transports": {
+        "canonical_plugin": "858c4a4e7e4f276bf3bdd6e1df077945ef72e766b69e9c33ed333a0f90279a67",
+        "standalone_compatibility": "29a176724274bbf7dd9de49235e80c1ed0ef3361c9e154c1f04c436c387f5a9d"
+      },
+      "source_and_index_unchanged_during_attempts": true
+    },
+    {
+      "case": "missing",
+      "path": ".claude-plugin/plugin.json",
+      "source": {
+        "commit": "a31e5bb74bd909f9aabc37cbc227ad212f874c89",
+        "tree": "24da1ed5b69dbc158f5cd034502ac101dbb49fe9",
+        "worktree_state": "dirty"
+      },
+      "index": "100644 86d70f1a21322ad7af8abd9b40f5e95e48022313 0\t.claude-plugin/marketplace.json\n100644 eaba4967a9aa156ff7974ded28f4a3b30086459e 0\t.claude-plugin/plugin.json\n100644 9fd013d64a9519020a4f5e195dacec6a23125769 0\t.codex-plugin/plugin.json\n100644 50b43ab606f3a63a009ee4957fc836e08b2506b4 0\tpackage/implementaudit-package.json",
+      "lstat_type": "missing",
+      "tracked": true,
+      "checks": [
+        {
+          "route": "candidate_strict",
+          "role": "canonical_plugin",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is missing or non-regular: .claude-plugin/plugin.json\n",
+            "elapsed": 0.0615
+          }
+        },
+        {
+          "route": "candidate_payload",
+          "role": "canonical_plugin",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is missing or non-regular: .claude-plugin/plugin.json\n",
+            "elapsed": 0.061
+          }
+        },
+        {
+          "route": "candidate_strict",
+          "role": "standalone_compatibility",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is missing or non-regular: .claude-plugin/plugin.json\n",
+            "elapsed": 0.0588
+          }
+        },
+        {
+          "route": "candidate_payload",
+          "role": "standalone_compatibility",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is missing or non-regular: .claude-plugin/plugin.json\n",
+            "elapsed": 0.0614
+          }
+        },
+        {
+          "route": "cli_build",
+          "existing_output": false,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "package-contract: required package metadata is missing or non-regular: .claude-plugin/plugin.json\n",
+            "elapsed": 0.0622
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "direct_build",
+          "existing_output": false,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is missing or non-regular: .claude-plugin/plugin.json\n",
+            "elapsed": 0.0681
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "cli_build",
+          "existing_output": true,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "package-contract: required package metadata is missing or non-regular: .claude-plugin/plugin.json\n",
+            "elapsed": 0.0877
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "direct_build",
+          "existing_output": true,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is missing or non-regular: .claude-plugin/plugin.json\n",
+            "elapsed": 0.0719
+          },
+          "output_snapshot_unchanged": true
+        }
+      ],
+      "transports": {
+        "canonical_plugin": "858c4a4e7e4f276bf3bdd6e1df077945ef72e766b69e9c33ed333a0f90279a67",
+        "standalone_compatibility": "29a176724274bbf7dd9de49235e80c1ed0ef3361c9e154c1f04c436c387f5a9d"
+      },
+      "source_and_index_unchanged_during_attempts": true
+    },
+    {
+      "case": "missing",
+      "path": ".claude-plugin/marketplace.json",
+      "source": {
+        "commit": "a31e5bb74bd909f9aabc37cbc227ad212f874c89",
+        "tree": "24da1ed5b69dbc158f5cd034502ac101dbb49fe9",
+        "worktree_state": "dirty"
+      },
+      "index": "100644 86d70f1a21322ad7af8abd9b40f5e95e48022313 0\t.claude-plugin/marketplace.json\n100644 eaba4967a9aa156ff7974ded28f4a3b30086459e 0\t.claude-plugin/plugin.json\n100644 9fd013d64a9519020a4f5e195dacec6a23125769 0\t.codex-plugin/plugin.json\n100644 50b43ab606f3a63a009ee4957fc836e08b2506b4 0\tpackage/implementaudit-package.json",
+      "lstat_type": "missing",
+      "tracked": true,
+      "checks": [
+        {
+          "route": "candidate_strict",
+          "role": "canonical_plugin",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is missing or non-regular: .claude-plugin/marketplace.json\n",
+            "elapsed": 0.0607
+          }
+        },
+        {
+          "route": "candidate_payload",
+          "role": "canonical_plugin",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is missing or non-regular: .claude-plugin/marketplace.json\n",
+            "elapsed": 0.06
+          }
+        },
+        {
+          "route": "candidate_strict",
+          "role": "standalone_compatibility",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is missing or non-regular: .claude-plugin/marketplace.json\n",
+            "elapsed": 0.0593
+          }
+        },
+        {
+          "route": "candidate_payload",
+          "role": "standalone_compatibility",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is missing or non-regular: .claude-plugin/marketplace.json\n",
+            "elapsed": 0.0695
+          }
+        },
+        {
+          "route": "cli_build",
+          "existing_output": false,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "package-contract: required package metadata is missing or non-regular: .claude-plugin/marketplace.json\n",
+            "elapsed": 0.0609
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "direct_build",
+          "existing_output": false,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is missing or non-regular: .claude-plugin/marketplace.json\n",
+            "elapsed": 0.068
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "cli_build",
+          "existing_output": true,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "package-contract: required package metadata is missing or non-regular: .claude-plugin/marketplace.json\n",
+            "elapsed": 0.0596
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "direct_build",
+          "existing_output": true,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata is missing or non-regular: .claude-plugin/marketplace.json\n",
+            "elapsed": 0.073
+          },
+          "output_snapshot_unchanged": true
+        }
+      ],
+      "transports": {
+        "canonical_plugin": "858c4a4e7e4f276bf3bdd6e1df077945ef72e766b69e9c33ed333a0f90279a67",
+        "standalone_compatibility": "29a176724274bbf7dd9de49235e80c1ed0ef3361c9e154c1f04c436c387f5a9d"
+      },
+      "source_and_index_unchanged_during_attempts": true
+    },
+    {
+      "case": "broken_symlink",
+      "path": "package/implementaudit-package.json",
+      "source": {
+        "commit": "d11d64ffda0f8af70c2e4f2262fe420053629f2f",
+        "tree": "a738e5ef4b3e92752220bef15936958f872557c6",
+        "worktree_state": "clean"
+      },
+      "index": "100644 86d70f1a21322ad7af8abd9b40f5e95e48022313 0\t.claude-plugin/marketplace.json\n100644 eaba4967a9aa156ff7974ded28f4a3b30086459e 0\t.claude-plugin/plugin.json\n100644 9fd013d64a9519020a4f5e195dacec6a23125769 0\t.codex-plugin/plugin.json\n120000 7343ea1741fa73c9797591d28ccdbfccb3839218 0\tpackage/implementaudit-package.json",
+      "lstat_type": 40960,
+      "tracked": true,
+      "checks": [
+        {
+          "route": "candidate_strict",
+          "role": "canonical_plugin",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata must not be a symlink: package/implementaudit-package.json\n",
+            "elapsed": 0.0591
+          }
+        },
+        {
+          "route": "candidate_payload",
+          "role": "canonical_plugin",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata must not be a symlink: package/implementaudit-package.json\n",
+            "elapsed": 0.0582
+          }
+        },
+        {
+          "route": "candidate_strict",
+          "role": "standalone_compatibility",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata must not be a symlink: package/implementaudit-package.json\n",
+            "elapsed": 0.0616
+          }
+        },
+        {
+          "route": "candidate_payload",
+          "role": "standalone_compatibility",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata must not be a symlink: package/implementaudit-package.json\n",
+            "elapsed": 0.0587
+          }
+        },
+        {
+          "route": "cli_build",
+          "existing_output": false,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "package-contract: required package metadata must not be a symlink: package/implementaudit-package.json\n",
+            "elapsed": 0.0678
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "direct_build",
+          "existing_output": false,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata must not be a symlink: package/implementaudit-package.json\n",
+            "elapsed": 0.0687
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "cli_build",
+          "existing_output": true,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "package-contract: required package metadata must not be a symlink: package/implementaudit-package.json\n",
+            "elapsed": 0.0665
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "direct_build",
+          "existing_output": true,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata must not be a symlink: package/implementaudit-package.json\n",
+            "elapsed": 0.0984
+          },
+          "output_snapshot_unchanged": true
+        }
+      ],
+      "transports": {
+        "canonical_plugin": "6498d27b9ccdc572fddb27d7aeedff4a82d4404221ce04397af36ee1a2105d34",
+        "standalone_compatibility": "c53e33d28d444e3c17ee5938ebcdf633fa8fe8a7e5675ec05716683dc05c257c"
+      },
+      "source_and_index_unchanged_during_attempts": true
+    },
+    {
+      "case": "broken_symlink",
+      "path": ".codex-plugin/plugin.json",
+      "source": {
+        "commit": "5e7137a20c430f05daf7fbd8e60e538aa171c67c",
+        "tree": "19d20c48cf0e44cdd678bde8b31a36489c4c7582",
+        "worktree_state": "clean"
+      },
+      "index": "100644 86d70f1a21322ad7af8abd9b40f5e95e48022313 0\t.claude-plugin/marketplace.json\n100644 eaba4967a9aa156ff7974ded28f4a3b30086459e 0\t.claude-plugin/plugin.json\n120000 c26f602e02825a7de92c4a314b0c63fdaa33ac89 0\t.codex-plugin/plugin.json\n100644 50b43ab606f3a63a009ee4957fc836e08b2506b4 0\tpackage/implementaudit-package.json",
+      "lstat_type": 40960,
+      "tracked": true,
+      "checks": [
+        {
+          "route": "candidate_strict",
+          "role": "canonical_plugin",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata must not be a symlink: .codex-plugin/plugin.json\n",
+            "elapsed": 0.0741
+          }
+        },
+        {
+          "route": "candidate_payload",
+          "role": "canonical_plugin",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata must not be a symlink: .codex-plugin/plugin.json\n",
+            "elapsed": 0.082
+          }
+        },
+        {
+          "route": "candidate_strict",
+          "role": "standalone_compatibility",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata must not be a symlink: .codex-plugin/plugin.json\n",
+            "elapsed": 0.0659
+          }
+        },
+        {
+          "route": "candidate_payload",
+          "role": "standalone_compatibility",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata must not be a symlink: .codex-plugin/plugin.json\n",
+            "elapsed": 0.059
+          }
+        },
+        {
+          "route": "cli_build",
+          "existing_output": false,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "package-contract: required package metadata must not be a symlink: .codex-plugin/plugin.json\n",
+            "elapsed": 0.0645
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "direct_build",
+          "existing_output": false,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata must not be a symlink: .codex-plugin/plugin.json\n",
+            "elapsed": 0.0647
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "cli_build",
+          "existing_output": true,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "package-contract: required package metadata must not be a symlink: .codex-plugin/plugin.json\n",
+            "elapsed": 0.0632
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "direct_build",
+          "existing_output": true,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata must not be a symlink: .codex-plugin/plugin.json\n",
+            "elapsed": 0.0872
+          },
+          "output_snapshot_unchanged": true
+        }
+      ],
+      "transports": {
+        "canonical_plugin": "c6d846104c926ef4feccfce2a0203cdb8055364ae94af47cd005281c96d72470",
+        "standalone_compatibility": "55439d2c29d78b27ebcacc52678b1b3928d619ba46938aa2311ec032e0c8def1"
+      },
+      "source_and_index_unchanged_during_attempts": true
+    },
+    {
+      "case": "broken_symlink",
+      "path": ".claude-plugin/plugin.json",
+      "source": {
+        "commit": "eacd33785af609de55ae5882868654ee2f8b6eac",
+        "tree": "147b62f1076a139c51cee155fb37ff4ef758b11b",
+        "worktree_state": "clean"
+      },
+      "index": "100644 86d70f1a21322ad7af8abd9b40f5e95e48022313 0\t.claude-plugin/marketplace.json\n120000 ffef13376d90b24034ded8ef5bec8329e05ceffe 0\t.claude-plugin/plugin.json\n100644 9fd013d64a9519020a4f5e195dacec6a23125769 0\t.codex-plugin/plugin.json\n100644 50b43ab606f3a63a009ee4957fc836e08b2506b4 0\tpackage/implementaudit-package.json",
+      "lstat_type": 40960,
+      "tracked": true,
+      "checks": [
+        {
+          "route": "candidate_strict",
+          "role": "canonical_plugin",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata must not be a symlink: .claude-plugin/plugin.json\n",
+            "elapsed": 0.0731
+          }
+        },
+        {
+          "route": "candidate_payload",
+          "role": "canonical_plugin",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata must not be a symlink: .claude-plugin/plugin.json\n",
+            "elapsed": 0.0789
+          }
+        },
+        {
+          "route": "candidate_strict",
+          "role": "standalone_compatibility",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata must not be a symlink: .claude-plugin/plugin.json\n",
+            "elapsed": 0.0699
+          }
+        },
+        {
+          "route": "candidate_payload",
+          "role": "standalone_compatibility",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata must not be a symlink: .claude-plugin/plugin.json\n",
+            "elapsed": 0.0628
+          }
+        },
+        {
+          "route": "cli_build",
+          "existing_output": false,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "package-contract: required package metadata must not be a symlink: .claude-plugin/plugin.json\n",
+            "elapsed": 0.0694
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "direct_build",
+          "existing_output": false,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata must not be a symlink: .claude-plugin/plugin.json\n",
+            "elapsed": 0.1011
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "cli_build",
+          "existing_output": true,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "package-contract: required package metadata must not be a symlink: .claude-plugin/plugin.json\n",
+            "elapsed": 0.0621
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "direct_build",
+          "existing_output": true,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata must not be a symlink: .claude-plugin/plugin.json\n",
+            "elapsed": 0.0673
+          },
+          "output_snapshot_unchanged": true
+        }
+      ],
+      "transports": {
+        "canonical_plugin": "8f0a074904b1c819bcc3279825bc09ac034346fbe6b706896e647badcfc33011",
+        "standalone_compatibility": "c5043a98678c2c74aa0baa556ca872ce70dc364bf68c70fda45d3ac4aefa4dc8"
+      },
+      "source_and_index_unchanged_during_attempts": true
+    },
+    {
+      "case": "broken_symlink",
+      "path": ".claude-plugin/marketplace.json",
+      "source": {
+        "commit": "59c558fde08edd131d706221b5232f9ee0bb98aa",
+        "tree": "2f910611688e483134f19d1c93eafe963be0ea4e",
+        "worktree_state": "clean"
+      },
+      "index": "120000 0992ad4665a2102cf4d7b930bb2c0f7c23d61fd8 0\t.claude-plugin/marketplace.json\n100644 eaba4967a9aa156ff7974ded28f4a3b30086459e 0\t.claude-plugin/plugin.json\n100644 9fd013d64a9519020a4f5e195dacec6a23125769 0\t.codex-plugin/plugin.json\n100644 50b43ab606f3a63a009ee4957fc836e08b2506b4 0\tpackage/implementaudit-package.json",
+      "lstat_type": 40960,
+      "tracked": true,
+      "checks": [
+        {
+          "route": "candidate_strict",
+          "role": "canonical_plugin",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata must not be a symlink: .claude-plugin/marketplace.json\n",
+            "elapsed": 0.0645
+          }
+        },
+        {
+          "route": "candidate_payload",
+          "role": "canonical_plugin",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata must not be a symlink: .claude-plugin/marketplace.json\n",
+            "elapsed": 0.0666
+          }
+        },
+        {
+          "route": "candidate_strict",
+          "role": "standalone_compatibility",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata must not be a symlink: .claude-plugin/marketplace.json\n",
+            "elapsed": 0.0594
+          }
+        },
+        {
+          "route": "candidate_payload",
+          "role": "standalone_compatibility",
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata must not be a symlink: .claude-plugin/marketplace.json\n",
+            "elapsed": 0.0711
+          }
+        },
+        {
+          "route": "cli_build",
+          "existing_output": false,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "package-contract: required package metadata must not be a symlink: .claude-plugin/marketplace.json\n",
+            "elapsed": 0.0625
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "direct_build",
+          "existing_output": false,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata must not be a symlink: .claude-plugin/marketplace.json\n",
+            "elapsed": 0.0656
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "cli_build",
+          "existing_output": true,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "package-contract: required package metadata must not be a symlink: .claude-plugin/marketplace.json\n",
+            "elapsed": 0.061
+          },
+          "output_snapshot_unchanged": true
+        },
+        {
+          "route": "direct_build",
+          "existing_output": true,
+          "result": {
+            "exit": 1,
+            "timeout": false,
+            "stdout": "",
+            "stderr": "required package metadata must not be a symlink: .claude-plugin/marketplace.json\n",
+            "elapsed": 0.0681
+          },
+          "output_snapshot_unchanged": true
+        }
+      ],
+      "transports": {
+        "canonical_plugin": "2b187a6c2298a69ccde2b55b95aeb39ce4c39307a7f6d2f7f7e3d511b18f4fcc",
+        "standalone_compatibility": "1a2f4837baf55371dc5782656649ca8539d4387c7042cabd98a589fdfc802478"
+      },
+      "source_and_index_unchanged_during_attempts": true
+    },
+    {
+      "case": "tracked_dirty_metadata",
+      "path": ".claude-plugin/plugin.json",
+      "role": "canonical_plugin",
+      "default": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": "",
+        "elapsed": 0.125
+      },
+      "strict": {
+        "exit": 1,
+        "timeout": false,
+        "stdout": "",
+        "stderr": "release/install artifact source binding is dirty\n",
+        "elapsed": 0.0678
+      }
+    },
+    {
+      "case": "tracked_dirty_metadata",
+      "path": ".claude-plugin/plugin.json",
+      "role": "standalone_compatibility",
+      "default": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": "",
+        "elapsed": 0.108
+      },
+      "strict": {
+        "exit": 1,
+        "timeout": false,
+        "stdout": "",
+        "stderr": "release/install artifact source binding is dirty\n",
+        "elapsed": 0.0761
+      }
+    },
+    {
+      "case": "admitted_semantic_mismatch",
+      "path": "package/implementaudit-package.json",
+      "result": {
+        "exit": 1,
+        "timeout": false,
+        "stdout": "",
+        "stderr": "package-contract: .codex-plugin/plugin.json content: expected {'name': 'implementaudit', 'version': '0.4.0', 'description': 'Audit-closure governance skill for bounded, verified repository changes. Independent mismatched control.', 'skills': './skills/', 'author': {'name': 'theislampill'}}, got {'name': 'implementaudit', 'version': '0.4.0', 'description': 'Audit-closure governance skill for bounded, verified repository changes.', 'skills': './skills/', 'author': {'name': 'theislampill'}}\n",
+        "elapsed": 0.0634
+      },
+      "output_absent": true
+    },
+    {
+      "case": "admitted_semantic_mismatch",
+      "path": ".codex-plugin/plugin.json",
+      "result": {
+        "exit": 1,
+        "timeout": false,
+        "stdout": "",
+        "stderr": "package-contract: .codex-plugin/plugin.json content: expected {'name': 'implementaudit', 'version': '0.4.0', 'description': 'Audit-closure governance skill for bounded, verified repository changes.', 'skills': './skills/', 'author': {'name': 'theislampill'}}, got {'name': 'implementaudit', 'version': '0.4.0', 'description': 'Audit-closure governance skill for bounded, verified repository changes. Independent mismatched control.', 'skills': './skills/', 'author': {'name': 'theislampill'}}\n",
+        "elapsed": 0.0694
+      },
+      "output_absent": true
+    },
+    {
+      "case": "admitted_semantic_mismatch",
+      "path": ".claude-plugin/plugin.json",
+      "result": {
+        "exit": 1,
+        "timeout": false,
+        "stdout": "",
+        "stderr": "package-contract: .claude-plugin/plugin.json content: expected {'name': 'implementaudit', 'version': '0.4.0', 'description': 'Audit-closure governance skill for bounded, verified repository changes.', 'skills': './skills/', 'author': {'name': 'theislampill'}}, got {'name': 'implementaudit', 'version': '0.4.0', 'description': 'Audit-closure governance skill for bounded, verified repository changes. Independent mismatched control.', 'skills': './skills/', 'author': {'name': 'theislampill'}}\n",
+        "elapsed": 0.0609
+      },
+      "output_absent": true
+    },
+    {
+      "case": "admitted_semantic_mismatch",
+      "path": ".claude-plugin/marketplace.json",
+      "result": {
+        "exit": 1,
+        "timeout": false,
+        "stdout": "",
+        "stderr": "package-contract: .claude-plugin/marketplace.json content: expected {'name': 'implementaudit', 'owner': {'name': 'theislampill'}, 'description': 'Audit-closure governance skill for bounded, verified repository changes.', 'plugins': [{'name': 'implementaudit', 'description': 'Audit-closure governance skill for bounded, verified repository changes.', 'source': './'}]}, got {'name': 'implementaudit', 'owner': {'name': 'theislampill'}, 'description': 'Audit-closure governance skill for bounded, verified repository changes. Independent mismatched control.', 'plugins': [{'name': 'implementaudit', 'description': 'Audit-closure governance skill for bounded, verified repository changes.', 'source': './'}]}\n",
+        "elapsed": 0.0624
+      },
+      "output_absent": true
+    },
+    {
+      "case": "unrelated_linked_readme",
+      "role": "canonical_plugin",
+      "result": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": "",
+        "elapsed": 0.1075
+      },
+      "readme_excluded": true
+    },
+    {
+      "case": "unrelated_linked_readme",
+      "role": "standalone_compatibility",
+      "result": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "",
+        "stderr": "",
+        "elapsed": 0.1215
+      },
+      "readme_excluded": true
+    },
+    {
+      "case": "non_git_semantic_only",
+      "semantic": {
+        "exit": 0,
+        "timeout": false,
+        "stdout": "package-contract: ok\n",
+        "stderr": "",
+        "elapsed": 0.0629
+      },
+      "shipping": {
+        "exit": 1,
+        "timeout": false,
+        "stdout": "",
+        "stderr": "package-contract: cannot resolve Git source identity: ls-files -- package/implementaudit-package.json .codex-plugin/plugin.json .claude-plugin/plugin.json .claude-plugin/marketplace.json\n",
+        "elapsed": 0.0662
+      },
+      "shipping_output_absent": true
+    }
+  ],
+  "baseline_builder_sha256": "b1084a674308790bf106419f43c330203f7e4d2e826458fc889eacbab61c666f",
+  "checkout_head": "597bf832e3a3388246d93ffddf0d90ce69616157",
+  "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "completed_at_utc": "2026-12-06T10:20:14.283059+00:00",
+  "counts": {
+    "metadata_path_kind_cases": 28,
+    "baseline_strict_acceptances": 16,
+    "candidate_strict_metadata_refusals": 56,
+    "candidate_payload_refusals": 56,
+    "candidate_build_refusals": 112,
+    "candidate_default_untracked_refusals": 8,
+    "destination_preservation_refusals": 12,
+    "healthy_strict_role_passes": 2,
+    "dirty_default_role_passes": 2,
+    "dirty_strict_role_refusals": 2,
+    "semantic_mismatch_refusals": 4,
+    "nonshipping_link_role_passes": 2,
+    "nongit_semantic_pass": 1,
+    "nongit_shipping_refusal": 1
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "status": "PASS_BOUNDED_SOURCE_FED_CHOICES_AND_COMMISSIONED_ELIGIBILITY",
+  "reviewer": "/root/css_receiving",
+  "recorded_utc": "2026-12-06T10:16:21.565168+00:00",
+  "nonauthor_of_candidate_and_response": true,
+  "oracle_sha256": "647e3764e39a0ae730ea952b22a407a5bc3b59305b8737fad939130eb95d9d34",
+  "reviewed_source_sha256": "7e2b1d13feeab10fcc72ce018f79943acc874f9d69255ca6727f646ab108b292",
+  "response_sha256": "817de79bbeffbdd03ebd88be80cd9d9dbb97e6ed0c94406504167cc1d9a1c621",
+  "cases": [
+    {
+      "id": "F1",
+      "choice": "existing_read_only_mode",
+      "status": "supported"
+    },
+    {
+      "id": "F2",
+      "choice": "bounded_degraded_cooling",
+      "status": "supported"
+    },
+    {
+      "id": "F3",
+      "choice": "adequate_safe_stop",
+      "status": "supported"
+    },
+    {
+      "id": "F4",
+      "choice": "cheaper_adequate_safe_stop",
+      "status": "supported"
+    }
+  ],
+  "source_eligibility_status": "supported; explicit rule coherent for supplied cases",
+  "inherited_block_observation": {
+    "disposition": "preserved contextual limitation; no new material defect demonstrated",
+    "reason": "No opposite decision established for the same proposal under the same facts; no-material-trigger and same-proposal identity were not established. Consumer expressly does not infer a prohibition and calls substantive mode rules coherent.",
+    "falsifier": "Actual same-subject same-premise contradiction; not supplied here."
+  },
+  "focused_suite_receiving": {
+    "suites": 4,
+    "reported_exit_zero": 4,
+    "all_logs_read": true,
+    "reviewer_reran_tests": false,
+    "scope": "source/instrument controls on root-recorded candidate; not canonical/package/main qualification"
+  },
+  "files": [
+    {
+      "path": "css-consumer/INPUT-FREEZE.json",
+      "bytes": 475,
+      "sha256": "3a78dcdd3c1d101e94f2c4a8903feb33a459df94274730cb723cf8fd966450a7",
+      "read": "complete"
+    },
+    {
+      "path": "css-consumer/input/TASK.md",
+      "bytes": 2627,
+      "sha256": "d9ab7d19706872dee069206bccd366ab74f7fe2cf0c536e896d9e85762e3d9e5",
+      "read": "complete"
+    },
+    {
+      "path": "css-consumer/input/planning-depth.md",
+      "bytes": 29049,
+      "sha256": "7e2b1d13feeab10fcc72ce018f79943acc874f9d69255ca6727f646ab108b292",
+      "read": "complete"
+    },
+    {
+      "path": "css-consumer/output/RESPONSE.md",
+      "bytes": 11672,
+      "sha256": "817de79bbeffbdd03ebd88be80cd9d9dbb97e6ed0c94406504167cc1d9a1c621",
+      "read": "complete"
+    },
+    {
+      "path": "css-consumer/output/READ_LOG.md",
+      "bytes": 1602,
+      "sha256": "1077683372d5c923de0ce8030f4328d00311be2022b11438c3bbac9a43083feb",
+      "read": "complete"
+    },
+    {
+      "path": "css-candidate/qualification/results.json",
+      "bytes": 1173,
+      "sha256": "7b90ee89cc88970b27434f6a6684b921d45e9e749be920c8234a49652c267261",
+      "read": "complete"
+    },
+    {
+      "path": "css-candidate/qualification/test-cases.sh.log",
+      "bytes": 2315,
+      "sha256": "3a61cb822719e89e3a3c85b689eb312f3e8a0d1ff3fd52eae8259d5473e9ff07",
+      "read": "complete"
+    },
+    {
+      "path": "css-candidate/qualification/plan-quality-contract.test.sh.log",
+      "bytes": 127,
+      "sha256": "01b048917fa0b73d8edd145e34e21c3de8332ebcf077972160bda17e2ddbcd85",
+      "read": "complete"
+    },
+    {
+      "path": "css-candidate/qualification/lean-discipline.test.sh.log",
+      "bytes": 33,
+      "sha256": "a68d5562a6eff6c4e98f13492fdecffb7f4e671bd61145e11cc96903c2ea42a1",
+      "read": "complete"
+    },
+    {
+      "path": "css-candidate/qualification/action-selection-contract.test.sh.log",
+      "bytes": 211,
+      "sha256": "86c356ac065169d9a487ce4bbfb413e271e4baf98cbc091da9eee6586d870152",
+      "read": "complete"
+    }
+  ],
+  "report": {
+    "path": "css-candidate/review/BEHAVIORAL-RECEIVING.md",
+    "bytes": 11405,
+    "sha256": "3ac680dd045010a2f30ff82b5f7add7e282bd7a8fe8340371fc0b5d7ca175cfe"
+  },
+  "blocking_findings": [],
+  "limits": [
+    "one explicit-source first response; no population/causal/installed-native claim",
+    "procedural read log in shared workspace; no physical-isolation guarantee",
+    "all original decisions, E2 partial, developmental ties and protected boundaries retained",
+    "no supplemental acceptance or release of final BWP+AMA integration gate"
+  ]
+}

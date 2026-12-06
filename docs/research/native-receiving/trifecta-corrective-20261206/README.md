@@ -26,9 +26,21 @@ The four current issues were reopened under the exact owner commission. Publishe
 - evidence/css-receiving contains independent F1–F4 and ESS-036 intake and the oracle frozen before implementation.
 - evidence/dependency-receiving records actual incomplete BWP/AMA delivery and current shared-source identities, without taking over their work.
 - evidence/baseline records five focused passing checks on received main61cd368.
-- evidence/css-candidate records frozen native source, independent source review and passing focused regressions. Its wording/title guards have only a recurrence/source-contract ceiling. Consumer evidence and packages remain separate.
+- evidence/css-candidate records frozen native source, independent source review and passing focused regressions. Its wording/title guards have only a recurrence/source-contract ceiling. Its frozen fresh-consumer response and independent behavioral receiving preserve all four correct matched outcomes and the inherited BLOCK-sentence contextual observation. This is source-fed fictional-case evidence; packages remain separate.
 
 Source-file snapshots named in the freezes are identified by complete hashes; authoritative changed bytes are the corresponding tracked owners at this checkpoint. Absolute paths in raw receipts describe the producing host and are not required successor paths. The dependency report likewise has an exact .raw.json carrier and a whitespace-normalized Markdown projection; no substantive content changed.
+
+Raw diff/log files whose exact bytes include trailing whitespace are preserved as same-name `.raw.json` carriers with original path, byte count, SHA256 and the full UTF-8 content. Their original names in immutable reports refer to those carried bytes; readable owner diffs remain in Git. No original result is discarded or rewritten.
+
+## Scoped engineering and focused results
+
+RETRO-SSS-001 adds the fixed four-path admission helper at actual shipping CLI, direct payload and direct verifier boundaries. The existing wrapper removes only its redundant early mkdir and semantic preflight. Its intended `--check` temporary setup remains and is cleaned on refusal. The initial core PASS is retained at its actual tested boundaries; `evidence/metadata-wrapper-review` records the subsequently identified wrapper gap, original adverse observations and independently verified successor. No result is silently upgraded.
+
+The final package-contract focused gate passed at builder8e25f4bf, wrapperaf427508 and fixture8d3f9e58: 14 source-boundary tests, 45 modeled installed-mode controls and 11 compression unit controls. Its 20 metadata path/type cells include 60 actual-wrapper checks. The separate independent core probe establishes 28 path/type states, preserves 16 original strict-verifier acceptances and receives intended source-admission refusals plus healthy, dirty, mismatch, nonshipping and non-Git semantic controls. The independent wrapper probe preserves eight old FIFO hangs and eight old premature-directory observations, then receives 60 successor refusals with unchanged outputs/cleanup. These are local controlled checks, not scientific sample sizes or native qualification.
+
+RETRO-CSS-001 changes only the consequence/degraded-operation paragraph and its existing recurrence/semantic fixture owners. The classifier algorithm and existing case meanings remain unchanged. Independent source review and first-response receiving find all four commissioned choices supported, with the inherited BLOCK-sentence contextual observation retained. The baseline and CSS focused check subjects are in their raw receipts. In particular, the CSS semantic-preservation pass preceded the builder change and is not a whole-candidate pin qualification.
+
+`evidence/producer-prerequisites` retains the exact historical builder and wrapper plus the pending source-selection delta. Both changed producer inputs require additive succession only after final BWP/AMA receiving. Current historical pins are intentionally retained; no final composed result is claimed. `evidence/dependency-refresh` records BWP actual-main workflow terminal success observed after the original dependency report, unchanged complete BWP/AMA discussion bodies, AMA still draft/unmerged, and all six dependency issues still open. Complete final combined delivery remains unreceived.
 
 ## Preserved research and exclusions
 
