@@ -12,8 +12,9 @@ Canonical run [47525985042](https://github.com/theislampill/IMPLEMENTAUDIT.md/ac
 attempt 1, finished **FAILURE** at PR head
 `449fdfdf09950321df268ae60fcb03e67824a34e`. The received job log identifies the
 executed merge subject `f97f7fc96d091826a79e72336f7a1107682de838`. It records the
-R30 ordered-replacement census, then `ValueError: substring not found` and exit
-1 in `tests/helper-reachability.test.sh`. The complete UTF-8 log is 557,068
+`R30_ORDERED_REPLACEMENT_MODES` census for R001E, then
+`ValueError: substring not found` and exit 1 in
+`tests/helper-reachability.test.sh`. The complete UTF-8 log is 557,068
 bytes, SHA-256 `0aab921d6b389f65c382ab71decc406550f1e55be3833196b507b4009d4cdb7f`.
 The earlier 556,976 value was a JavaScript character count, not its UTF-8 byte
 length. Original run 47504602366 also remains FAILURE. Neither result was
