@@ -1421,9 +1421,13 @@ class DG18FinalComposedReceiving(unittest.TestCase):
                'r5-load-work-graph-c5-executor-trifecta-v38.py.txt','r5-package-contract-dg18-v36.py.txt',
                'r5-package-contract-trifecta-v38.py.txt','r5-build-release-asset-before-metadata.sh.txt'):
    members.add('fixtures/work-graph-c5-inputs/'+name)
+  members.update('fixtures/work-graph-c5-inputs/'+name for name in ('r5-dg18-compiler-v39.py.txt','r5-load-work-graph-c5-executor-dg18-v39.py.txt'))
   for name in sorted(members):
    target=self.root/name;target.parent.mkdir(parents=True,exist_ok=True)
    shutil.copyfile(ROOT/name,target);target.chmod((ROOT/name).stat().st_mode&0o777)
+  if self.REVISION == 'R5_HOSTED_UBUNTU24_DG18_FINAL_COMPOSED_SOURCE_20261206_V39':
+   for logical,member in ((COMPILER,'r5-dg18-compiler-v39.py.txt'),(LOADER,'r5-load-work-graph-c5-executor-dg18-v39.py.txt')):
+    (self.root/logical).write_bytes((self.root/'fixtures/work-graph-c5-inputs'/member).read_bytes())
   self.L=load(self.root/LOADER,'final_composed_loader')
   self.S=load(self.root/'scripts/qualify-work-graph-c5-setup.py','final_composed_receiver')
 
@@ -1516,6 +1520,65 @@ class DG18FinalComposedReceiving(unittest.TestCase):
    with self.assertRaises(ValueError):self.L._selection(profile,self.REVISION)
   with self.assertRaises(ValueError):self.L._selection(self.L.R5_HOSTED_PROFILE,self.REVISION+'-unknown')
 
+
+
+@unittest.skipUnless(os.name=='posix','C5 source custody needs POSIX descriptor/mode controls')
+class DG18ClaimScopeReceiving(DG18FinalComposedReceiving):
+ """One new compiler tuple; V39 and every earlier decision stay frozen."""
+ REVISION='R5_HOSTED_UBUNTU24_DG18_CLAIM_SCOPE_SOURCE_20261206_V40'
+ COMPILER_SHA='0c236b6238df7c98edf3ec6a3f16522dbf3c63e8a041677a999949cb8cd44567'
+
+ def test_exact_composed_reader_and_producers(self):
+  calls=[];validate=self.L.validate_git_directory_selection_v1
+  def observe(value):calls.append(value);return validate(value)
+  self.L.validate_git_directory_selection_v1=observe
+  direct=self.engine().load();self.assertEqual(len(calls),1)
+  actual=self.S.hosted_current_owner(self.root)
+  self.assertEqual(actual.B.SPEC,direct.B.SPEC)
+  self.assertEqual({n:sha(actual.SOURCES[n][0]) for n in self.L.R5_DG18_CLAIM_SCOPE_PINS},dict(self.L.R5_DG18_CLAIM_SCOPE_PINS))
+  self.assertEqual((len(actual.Q.LOADED_COMPILER),sha(actual.Q.LOADED_COMPILER)),(262037,self.COMPILER_SHA))
+  self.assertLessEqual(len(actual.Q.LOADED_COMPILER),262144)
+  self.assertEqual(actual.SOURCES[self.L.COMPLETION][0],V37_SOURCE_BYTES[self.L.COMPLETION])
+  self.assertEqual(actual.B.SPEC['programs'][BUILDER],self.BUILDER_SHA)
+  self.assertEqual(actual.SPEC['authority'],'NONE')
+  self.assertEqual(actual.SPEC['original_argv'],['bash','tests/reproducible-release-asset.test.sh'])
+  actual.B._producer_contract(self.state(actual));actual.CHECK()
+
+ def test_v39_all_declarations_decisions_and_current_pin_difference(self):
+  frozen=load(self.root/'fixtures/work-graph-c5-inputs/r5-load-work-graph-c5-executor-dg18-v39.py.txt','frozen_v39_contract')
+  for name in (n for n in vars(frozen) if n.isupper() and n!='ROOT'):
+   self.assertEqual(literal(getattr(self.L,name)),literal(getattr(frozen,name)),name)
+  profiles=sorted({v for n,v in vars(frozen).items() if n.endswith('PROFILE') and type(v) is str})
+  revisions=[None]+sorted({v for n,v in vars(frozen).items() if n.endswith('SOURCE_REVISION') and type(v) is str})
+  for profile in profiles:
+   for revision in revisions:
+    with self.subTest(profile=profile,revision=revision):
+     try:expected=literal(frozen._selection(profile,revision))
+     except ValueError as error:
+      with self.assertRaises(ValueError) as refused:self.L._selection(profile,revision)
+      self.assertEqual(str(refused.exception),str(error))
+     else:self.assertEqual(literal(self.L._selection(profile,revision)),expected)
+  old=self.L._selection(self.L.R5_HOSTED_PROFILE,self.L.R5_DG18_FINAL_COMPOSED_SOURCE_REVISION)
+  new=self.L._selection(self.L.R5_HOSTED_PROFILE,self.REVISION)
+  self.assertEqual([n for n in old[0] if old[0][n]!=new[0][n]],[COMPILER])
+  self.assertEqual(literal(old[1:]),literal(new[1:]))
+
+ def test_v39_compiler_stays_physical_and_cannot_be_current(self):
+  retained=self.root/'fixtures/work-graph-c5-inputs/r5-dg18-compiler-v39.py.txt';old=retained.read_bytes()
+  current=self.root/COMPILER;new=current.read_bytes()
+  prior=self.engine(self.L.R5_DG18_FINAL_COMPOSED_SOURCE_REVISION).load()
+  self.assertEqual(prior.Q.LOADED_COMPILER,old);prior.CHECK()
+  for rejected in (old,bytes([new[0]^1])+new[1:]):
+   current.write_bytes(rejected)
+   with self.assertRaisesRegex(ValueError,'Unsupported fixed C5 execution member: '+COMPILER):self.S.hosted_current_owner(self.root)
+   current.write_bytes(new)
+  for rejected in (new,bytes([old[0]^1])+old[1:]):
+   retained.write_bytes(rejected)
+   with self.assertRaisesRegex(ValueError,'Unsupported fixed C5 execution member: '+COMPILER):self.engine(self.L.R5_DG18_FINAL_COMPOSED_SOURCE_REVISION)
+   self.S.hosted_current_owner(self.root).CHECK()
+  retained.unlink()
+  with self.assertRaises(FileNotFoundError):self.engine(self.L.R5_DG18_FINAL_COMPOSED_SOURCE_REVISION)
+  self.S.hosted_current_owner(self.root).CHECK();retained.write_bytes(old)
 
 if __name__=='__main__':
  fixture=load(ROOT/'tests/c5-selected-source-fixture.py','pre_f_selected_fixture')

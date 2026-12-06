@@ -208,8 +208,10 @@ class NativeRouteProjectionTests(unittest.TestCase):
     def test_current_compiler_bound_and_ordered_profile_history(self):
         # Preserve the original plain fingerprint rows while checking the real reader.
         history = json.loads((ROOT / 'fixtures/work-graph-c5-inputs/r5-dg18-compiler-profile-history-v34.json').read_bytes())
-        current_static = ['cc9c176794edf6d3aec64ad25a480a5c580109f2961dae87fd4c5138b3ce003a', 449237]
-        current_route = ['2308eb3ca555489de9a349bd6879a7163086da8e9fbe06bc45bb04b980b964cc', 409328]
+        previous_static = ['cc9c176794edf6d3aec64ad25a480a5c580109f2961dae87fd4c5138b3ce003a', 449237]
+        current_static = ['a15727f6453410f65c5c140ca43421579d6ddf485ae1aa5aa1945f769326712a', 450533]
+        previous_route = ['2308eb3ca555489de9a349bd6879a7163086da8e9fbe06bc45bb04b980b964cc', 409328]
+        current_route = ['9afbc7e3a54059f9a7065c24b37a84d91bdc4dfd96a7ef0f508b5b1eb8e9c9e4', 409651]
         for path, expected in [(ROOT / 'scripts/operational-evidence.py', current_static),
                                (PEERS / 'route-transaction.py', current_route)]:
             raw = path.read_bytes()
@@ -224,9 +226,9 @@ class NativeRouteProjectionTests(unittest.TestCase):
                 owner = oe._native_module_from_bytes(raw, path, 'bounded_profile_' + subject, '$fixture.compiler')
                 for name, expected in history['ordered_profiles'][subject].items():
                     if name == '_NATIVE_STATIC_OWNER_PROFILES_V1':
-                        expected = [current_static, *expected]
+                        expected = [current_static, previous_static, *expected]
                     elif name == '_NATIVE_ROUTE_PRODUCER_PROFILES_V1':
-                        expected = [*expected, current_route]
+                        expected = [*expected, previous_route, current_route]
                     self.assertEqual([list(item) for item in getattr(owner, name).items()], expected)
 
     def material(self, satisfied=False, record_overrides=None):

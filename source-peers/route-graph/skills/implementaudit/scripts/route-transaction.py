@@ -6034,6 +6034,10 @@ _R0039_RETAINED_PREDECESSOR_OWNERS_V1 += ({'claim-run.sh': (32390, '2b5c5d39c0af
 _R0039_RETAINED_PREDECESSOR_OWNERS_V1 += ({'claim-run.sh': (32390, 'c75d982ad3b387b46b791eea88250a018a224eb8ef3c41ec5aca8c1aa24d8ed9'), 'claim-run-rotation.py': (315316, '399f58c6790c4783302edee82730df2a4a0f7185187ccebdfbb78e2734a16875')},)
 
 
+# Exact scoped-Git claim successor; retained predecessor domains are unchanged.
+_R0039_RETAINED_PREDECESSOR_OWNERS_V1 += ({'claim-run.sh': (32390, '2dae2799ca232c5149f7f57b317c27e63bb2122ce814a0922601c499ee587da7'), 'claim-run-rotation.py': (315329, 'd51e6b3edbb1b18fc22f01cacc6e4a5036be66f6b65daf5e212e0f1bf8026005')},)
+
+
 def original14_retained_predecessor_v1(
     repo, token, fields, *, controller, claim, run_identity, generation,
     current_receipt, explicit_run_root,

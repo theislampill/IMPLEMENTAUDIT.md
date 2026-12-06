@@ -4245,6 +4245,7 @@ def _selected_or_contract(context, helper):
     return helper.full_or_calibration_contract_v1()
 
 
+@_scoped_git
 def run_canonical_rotation_v1(context, owner_map_path, calibration, *, tokenizer_encoding=None, native_input=False):
     if type(native_input) is not bool:
         raise RotationError("native input selection must be explicit")

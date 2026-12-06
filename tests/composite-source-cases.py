@@ -1813,7 +1813,7 @@ class CompositeSourceCases(unittest.TestCase):
             selected = owner.hosted_current_owner(ROOT)
             self.assertTrue(callable(selected.GenuineC5Session))
             self.assertEqual(set(selected.SOURCES),
-                             {live_loader.LOADER, *live_loader.R5_DG18_FINAL_COMPOSED_PINS})
+                             {live_loader.LOADER, *live_loader.R5_DG18_CLAIM_SCOPE_PINS})
             self.assertEqual(selected.SPEC["selection_origins"],
                              dict(live_loader.R5_DG18_FINAL_COMPOSED_ORIGINS))
             for name in (loader.COMPILER, loader.COMPLETION, loader.PREFIX, loader.QUALIFIER, loader.R5_SCAN_REGISTRY, loader.R5_SCAN_FINITE_LEAF,
@@ -2146,6 +2146,7 @@ class CompositeSourceCases(unittest.TestCase):
             "composite-20261204-dg18-principal-v1-core",
             "composite-20261204-dg18-named-v1-core",
             "composite-20261205-dg18-open-verified-v1-core",
+            'composite-20261206-dg18-claim-scope-v1-core',
         )
         pair = tuple(hashlib.sha256((CORE / name).read_bytes()).hexdigest()
                      for name in ("claim-run.sh", "validate-run-root.sh"))
@@ -2220,9 +2221,12 @@ class CompositeSourceCases(unittest.TestCase):
         or_rotation_core = "composite-20261125-dg18-or-rotation-v1-core"
         closure_f = "composite-20261130-closure-f-w-full-v1-core"
         clock_core = 'composite-20261203-dg18-window-clock-v1-core'
-        self.assertEqual(len(transport.SOURCE_PROFILES_V1), 64)
+        self.assertEqual(len(transport.SOURCE_PROFILES_V1), 65)
+        claim_scope = 'composite-20261206-dg18-claim-scope-v1-core'
+        before_claim_scope = {k:v for k,v in transport.SOURCE_PROFILES_V1.items() if k != claim_scope}
+        self.assertEqual(len(before_claim_scope), 64)
         open_verified = 'composite-20261205-dg18-open-verified-v1-core'
-        c10_profiles = {k:v for k,v in transport.SOURCE_PROFILES_V1.items() if k != open_verified}
+        c10_profiles = {k:v for k,v in before_claim_scope.items() if k != open_verified}
         self.assertEqual(len(c10_profiles), 63)
         self.assertEqual(hashlib.sha256(json.dumps(c10_profiles, sort_keys=True, separators=(",", ":")).encode()).hexdigest(),
                          'dd45ccd29c20491904740ef4965b17319464851450b436f6dbfe7754dd81fec8')
@@ -2248,6 +2252,11 @@ class CompositeSourceCases(unittest.TestCase):
         self.assertTrue(transport._windows_core_profile_v1(profile))
         current = transport.SOURCE_PROFILES_V1[open_verified]
         self.assertEqual([i for i in range(len(profile)) if profile[i] != current[i]], [0, 2])
+        self.assertIn(current, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(current))
+        previous_current = current
+        current = transport.SOURCE_PROFILES_V1[claim_scope]
+        self.assertEqual([i for i in range(len(current)) if previous_current[i] != current[i]], [0, 2])
         self.assertIn(current, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
         self.assertTrue(transport._windows_core_profile_v1(current))
         observed = tuple((name, len((CORE / name).read_bytes()),
@@ -2971,6 +2980,37 @@ else:
                     self.assertEqual(transport._TIMEOUT, 30)
                     request = json.loads(dispatch.call_args.args[0][-1])
                     self.assertEqual(request["verify_only"], closing)
+
+
+    def test_claim_scope_windows_pair_selects_held_contract_and_refuses_foreign_helpers(self):
+        """Exact platform selector only; no Windows API or host observation."""
+        from types import SimpleNamespace
+        transport = load("claim_scope_windows_selector", ROOT / "scripts/work-graph-continuity-transport.py")
+        owner = load("claim_scope_windows_receiver", ROOT / "scripts/operational-evidence.py")
+        current = transport.SOURCE_PROFILES_V1['composite-20261206-dg18-claim-scope-v1-core']
+        with mock.patch.object(transport, 'os', SimpleNamespace(name='nt')):
+            self.assertEqual(transport._platform_source_profile_v1(current),
+                             tuple((*row[:3], None) for row in current))
+            for index in (0, 1):
+                foreign = list(current)
+                row = foreign[index]
+                foreign[index] = (*row[:2], '0' * 64, row[3])
+                foreign = tuple(foreign)
+                self.assertFalse(transport._windows_core_profile_v1(foreign))
+                self.assertEqual(transport._platform_source_profile_v1(foreign), foreign)
+        class HeldBranchSelected(Exception):
+            pass
+        pair = dict(claim_sha256=current[0][2], validate_sha256=current[1][2])
+        with mock.patch.object(owner, 'os', SimpleNamespace(name='nt')), \
+                mock.patch.object(owner, '_native_windows_interpreter_identity_v1', side_effect=HeldBranchSelected) as held:
+            with self.assertRaises(HeldBranchSelected):
+                owner._native_check_continuity_closure_v1(None, Path('/CONSTRUCTED'), Path('/CONSTRUCTED'), pair)
+            self.assertEqual(held.call_count, 1)
+            for key in pair:
+                foreign = dict(pair, **{key: '0' * 64})
+                with self.assertRaises(owner.OperationalEvidenceError):
+                    owner._native_check_continuity_closure_v1(None, Path('/CONSTRUCTED'), Path('/CONSTRUCTED'), foreign)
+            self.assertEqual(held.call_count, 1)
 
     def test_combined_route_producer_is_source_selected(self):
         peer = ROOT / "source-peers/route-graph/skills/implementaudit/scripts"

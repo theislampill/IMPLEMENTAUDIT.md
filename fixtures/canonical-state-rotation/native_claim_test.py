@@ -38,6 +38,62 @@ class PhysicalOwnerIsolation(unittest.TestCase):
             self.assertIsNot(helpers[0].native_inputs_module_v1(), helpers[1].native_inputs_module_v1())
 
 
+class NativeClaimOperationCustody(unittest.TestCase):
+    """Exercise real operation scope before any canonical/native effect."""
+
+    class PredecessorReached(RuntimeError):
+        pass
+
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory(prefix='native-operation-custody-')
+        self.addCleanup(temporary.cleanup)
+        self.repository = Path(temporary.name).resolve()
+        self.context = {'repo': self.repository}
+        name = 'native_operation_custody_' + self.repository.name.replace('-', '_')
+        spec = importlib.util.spec_from_file_location(name, claim.POST / 'claim-run-rotation.py')
+        self.owner = importlib.util.module_from_spec(spec)
+        sys.modules[name] = self.owner
+        self.addCleanup(sys.modules.pop, name, None)
+        spec.loader.exec_module(self.owner)
+        self.assertIsNone(self.owner._CUSTODY._GIT_SCOPE.get())
+
+    def invoke_before_effects(self):
+        return self.owner.run_canonical_rotation_v1(self.context, 'never-opened-owner-map', {},
+            tokenizer_encoding='never-opened-tokenizer', native_input=True)
+
+    def test_direct_rotation_owns_git_scope_before_native_predecessor_read(self):
+        observed = []
+        def predecessor(context):
+            self.assertIs(context, self.context)
+            scope = self.owner._CUSTODY._GIT_SCOPE.get()
+            self.assertIsInstance(scope, self.owner._CUSTODY.GitReadScope)
+            self.assertEqual(scope.repo, self.repository)
+            self.assertEqual(scope.executable, self.owner.fixed_git())
+            observed.append(scope)
+            raise self.PredecessorReached('stop before predecessor or native authority')
+        with mock.patch.object(self.owner, 'rotation_lease', return_value=contextlib.nullcontext()), \
+             mock.patch.object(self.owner, 'resolve_predecessor', side_effect=predecessor), \
+             mock.patch.object(self.owner, 'git_process', side_effect=AssertionError('no Git launch')):
+            with self.assertRaisesRegex(self.PredecessorReached, 'stop before predecessor'):
+                self.invoke_before_effects()
+        self.assertEqual(len(observed), 1)
+        self.assertIsNone(self.owner._CUSTODY._GIT_SCOPE.get())
+
+    def test_foreign_outer_git_scope_refuses_before_rotation_lease_or_predecessor(self):
+        foreign = self.repository / 'foreign'
+        foreign.mkdir()
+        with self.owner._CUSTODY.git_scope(foreign, self.owner.fixed_git(), self.owner.git_environment()) as scope:
+            with mock.patch.object(self.owner, 'rotation_lease') as lease, \
+                 mock.patch.object(self.owner, 'resolve_predecessor') as predecessor, \
+                 mock.patch.object(self.owner, 'git_process', side_effect=AssertionError('no Git launch')):
+                with self.assertRaisesRegex(OSError, 'nested Git custody changed the repository'):
+                    self.invoke_before_effects()
+            lease.assert_not_called()
+            predecessor.assert_not_called()
+            self.assertIs(self.owner._CUSTODY._GIT_SCOPE.get(), scope)
+        self.assertIsNone(self.owner._CUSTODY._GIT_SCOPE.get())
+
+
 @unittest.skipUnless(os.name == 'nt',
                      'historical NativeClaim requires Windows filesystem/Git custody; outcomes remain unqualified')
 class NativeClaim(unittest.TestCase):
