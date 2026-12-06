@@ -1,0 +1,123 @@
+{
+  "schema": "r0034.remote-checkpoint-receiving.v1",
+  "received_at_utc": "2026-12-06T05:09:43.878525+00:00",
+  "evidence_commit": "0b6983f21404ebb4f8ee98b0b8eb2bce84203d5b",
+  "evidence_tree": "921d40866f1b4722feab051d41ebb01681ae4bb8",
+  "source_commit": "5d522f1d80a090a011922b2b2b7e77fcf02d7176",
+  "files": [
+    {
+      "path": "REPORT.md",
+      "bytes": 9919,
+      "sha256": "694f66cd656e69673f7244faf84c4451c9f46d3d1ba918c41c957a78b75a20d0",
+      "exact_remote_bytes": true
+    },
+    {
+      "path": "RECOVERY.md",
+      "bytes": 3370,
+      "sha256": "9136edfab7f55c843b1abe49060098ecbd9217458600fdee6bcc96271633f03f",
+      "exact_remote_bytes": true
+    },
+    {
+      "path": "REPAIR-SESSION.md",
+      "bytes": 7103,
+      "sha256": "2b30d99e362ee8dc848d34888526a1ec4f54f265ac088231d80e0fcadd295c67",
+      "exact_remote_bytes": true
+    },
+    {
+      "path": "INDEPENDENT-IDENTITY-REVIEW.md",
+      "bytes": 13306,
+      "sha256": "f99b2c9e162d757c28cdbf1b14862c5340b978567b7c7689ba77ad19666166b1",
+      "exact_remote_bytes": true
+    },
+    {
+      "path": "INDEPENDENT-RECOVERY-REVIEW.md",
+      "bytes": 15380,
+      "sha256": "3a9bda32e3b3c5c4ebb73564d751a2355e1af5dfe7d091338755e9b4cc05a5bc",
+      "exact_remote_bytes": true
+    },
+    {
+      "path": "INDEPENDENT-TERMINAL-REVIEW.md",
+      "bytes": 10389,
+      "sha256": "e7cce8d8318cde63a41dd4943c551b1e5c3765c41d62e8dd75869b2055d7261c",
+      "exact_remote_bytes": true
+    },
+    {
+      "path": "INDEPENDENT-PUBLIC-ARTIFACT-REVIEW.md",
+      "bytes": 8895,
+      "sha256": "3ef99df9f4b2b7b9a9fdd07cf7272ab64f83df0bd4c6a61dd111cc50e6500e29",
+      "exact_remote_bytes": true
+    },
+    {
+      "path": "ACCOUNT-REPLACEMENT-DECISION.md",
+      "bytes": 16773,
+      "sha256": "8314f2bae9722768c086e513a2a1fd212b1bae06e70d5eede231e6ef807a8ba2",
+      "exact_remote_bytes": true
+    },
+    {
+      "path": "ARTIFACTS.json",
+      "bytes": 954,
+      "sha256": "a276e0d1838850a847683f6dc451b16225729bf38f54ae3121380fc0872e4070",
+      "exact_remote_bytes": true
+    },
+    {
+      "path": "LOCAL-QUALIFICATION.json",
+      "bytes": 3329,
+      "sha256": "4ad61586caa70a3d92f5fecb83c3df4fd4a23bf934f149aae1b7a994208cf4e8",
+      "exact_remote_bytes": true
+    },
+    {
+      "path": "SOURCE.patch",
+      "bytes": 1196,
+      "sha256": "ed40248c09bed6b7ee64884ebf0489888cc70ef77c30dc65b2bb28d0f153f393",
+      "exact_remote_bytes": true
+    },
+    {
+      "path": "PUBLICATION-CAMPAIGN.json",
+      "bytes": 1608,
+      "sha256": "c8152da536e20d82af82d6df784755b7d6c418eb38216fbf7681b141d78af5f1",
+      "exact_remote_bytes": true
+    },
+    {
+      "path": "qualification-and-terminal-evidence.tar.gz",
+      "bytes": 39824,
+      "sha256": "69fe0e29e5d90d1141a8cbd54417b0bd05d6e59005cc3b6ce4e56f89c24d42bb",
+      "exact_remote_bytes": true
+    },
+    {
+      "path": "canonical-47583685033.log",
+      "bytes": 92810,
+      "sha256": "714f7c86c213c8af75996e83bee2219711114303de9b0ab06459a373c90e3726",
+      "exact_remote_bytes": true
+    },
+    {
+      "path": "IMPLEMENTAUDIT.plugin.zip",
+      "bytes": 652303,
+      "sha256": "cd30fadafe1882cd633a7b92d7a38b561123af8324c242fde3eddbeb46eb6d49",
+      "exact_remote_bytes": true
+    },
+    {
+      "path": "IMPLEMENTAUDIT.skill",
+      "bytes": 652708,
+      "sha256": "2b4034e6d7450e6cb3f02301c315f8b525d6eda19db14aef2c681977cb030c4e",
+      "exact_remote_bytes": true
+    },
+    {
+      "path": "INDEPENDENT-CHECKPOINT-REVIEW.md",
+      "bytes": 11893,
+      "sha256": "8ea3692fdb02df5d24903796d8a92cc273fa423f9f4a8dec8dc6ddfa8088a269",
+      "exact_remote_bytes": true
+    },
+    {
+      "path": "FILES.json",
+      "bytes": 3942,
+      "sha256": "37a8359ee44c2fd2c9f8d3a6501c799d3dee0b964e6dc54320bee1d634636d7a",
+      "exact_remote_bytes": true
+    }
+  ],
+  "file_count": 18,
+  "bytes": 1545702,
+  "archive_members_fully_read": 152,
+  "qualification_bundle_manifest_verified": true,
+  "private_account_source_published": false,
+  "canonical_terminal_received": false
+}
