@@ -874,3 +874,11 @@ advance it. Interrupted attempts retain their evidence. The operator must
 never reconstruct live custody from those files or reissue a consumed run.
 [Offline controls](tests/native-join-completion-cases.py) use a constructed
 graph. Native campaign evidence belongs to issue #209.
+
+The current reader first admits the exact core-compiler byte identity and
+executes that captured buffer. This fixed-path current-source binding is
+separate from retained C5 revision profiles: historical, route-peer and changed
+compiler bytes do not become current through an old/current allowlist.
+Source-admission controls stop before native acquisition, host receiving,
+custody or workers. The constructed-graph refusal control must reach the
+native-acquisition predicate; a broad earlier exception does not establish it.
