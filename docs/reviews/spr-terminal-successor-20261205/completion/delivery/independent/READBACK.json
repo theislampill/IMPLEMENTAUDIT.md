@@ -1,0 +1,187 @@
+{
+  "schema": "spr-final-delivery-independent-receipt/v1",
+  "receiver": "/root/integration_receiving",
+  "repository": "theislampill/IMPLEMENTAUDIT.md",
+  "result": "PASS_BOUNDED_FINAL_DELIVERY",
+  "observed_from": "2026-12-06T05:03:42.384Z",
+  "observed_through": "2026-12-06T05:03:42.834Z",
+  "scope": "Delivery truth and routes only: final live comment, immutable packet commit, four principal files, current main ref. No CI, science, source review, accepting act, closure or tracker census was repeated.",
+  "acquisition_count": 7,
+  "acquisition_sources": [
+    {
+      "scope": "final_comment",
+      "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/issues/comments/7451802927",
+      "started": "2026-12-06T05:03:42.384Z",
+      "finished": "2026-12-06T05:03:42.834Z"
+    },
+    {
+      "scope": "packet_commit",
+      "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/git/commits/3fb566666136728c19194f60692b820f4ea06637",
+      "started": "2026-12-06T05:03:42.384Z",
+      "finished": "2026-12-06T05:03:42.699Z"
+    },
+    {
+      "scope": "current_main",
+      "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/git/ref/heads/main",
+      "started": "2026-12-06T05:03:42.384Z",
+      "finished": "2026-12-06T05:03:42.731Z"
+    },
+    {
+      "scope": "principal_1",
+      "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/contents/docs/reviews/spr-terminal-successor-20261205/completion/final/SPR-FINAL-HANDBACK.md?ref=3fb566666136728c19194f60692b820f4ea06637",
+      "started": "2026-12-06T05:03:42.384Z",
+      "finished": "2026-12-06T05:03:42.628Z"
+    },
+    {
+      "scope": "principal_2",
+      "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/contents/docs/reviews/spr-terminal-successor-20261205/completion/final/tracker-independent/FINAL-TRACKER-REVIEW.md?ref=3fb566666136728c19194f60692b820f4ea06637",
+      "started": "2026-12-06T05:03:42.384Z",
+      "finished": "2026-12-06T05:03:42.663Z"
+    },
+    {
+      "scope": "principal_3",
+      "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/contents/docs/reviews/spr-terminal-successor-20261205/completion/final/tracker-independent/CURRENT-REGISTRY-RECEIPT.json?ref=3fb566666136728c19194f60692b820f4ea06637",
+      "started": "2026-12-06T05:03:42.384Z",
+      "finished": "2026-12-06T05:03:42.650Z"
+    },
+    {
+      "scope": "principal_4",
+      "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/contents/docs/reviews/spr-terminal-successor-20261205/completion/final/COMPLETED-RECOVERY-CHECKPOINT.md?ref=3fb566666136728c19194f60692b820f4ea06637",
+      "started": "2026-12-06T05:03:42.384Z",
+      "finished": "2026-12-06T05:03:42.618Z"
+    }
+  ],
+  "comment": {
+    "id": 7451802927,
+    "html_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/340#issuecomment-7451802927",
+    "created_at": "2026-12-06T04:49:59Z",
+    "updated_at": "2026-12-06T05:03:14Z",
+    "local_file": "FINAL-HANDBACK-COMMENT.md",
+    "utf8_bytes": 29733,
+    "sha256": "dd5afe4e936dca3aeb90de2639cf5623a5968d8d79adb02df4ea27d3caf0f31e",
+    "complete_bytes_equal_local": true
+  },
+  "packet_commit": {
+    "sha": "3fb566666136728c19194f60692b820f4ea06637",
+    "tree": "0f74311d2c73ad7b2d4db2d4965a52c22713ce2c",
+    "ordered_parents": [
+      "739d23cd828c3b96b9820435ae6ed6bd75c67a8d"
+    ],
+    "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/commit/3fb566666136728c19194f60692b820f4ea06637"
+  },
+  "current_main": {
+    "ref": "refs/heads/main",
+    "sha": "e8019e861e547e620f4ec81785692e51e8836d80",
+    "acquired_at": "2026-12-06T05:03:42.731Z"
+  },
+  "principal_files": [
+    {
+      "path": "SPR-FINAL-HANDBACK.md",
+      "immutable_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/3fb566666136728c19194f60692b820f4ea06637/docs/reviews/spr-terminal-successor-20261205/completion/final/SPR-FINAL-HANDBACK.md",
+      "api_url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/contents/docs/reviews/spr-terminal-successor-20261205/completion/final/SPR-FINAL-HANDBACK.md?ref=3fb566666136728c19194f60692b820f4ea06637",
+      "local_file": "publish-final/SPR-FINAL-HANDBACK.md",
+      "acquisition_started": "2026-12-06T05:03:42.384Z",
+      "acquisition_finished": "2026-12-06T05:03:42.628Z",
+      "utf8_bytes": 27003,
+      "sha256": "f3364369ec7588a3ce71f7579ab2213be4515a0400643e248dbc3206d619c6ba",
+      "computed_git_blob_sha1": "1106c0f3a3e2e1840871c2dd09240214997b1b57",
+      "complete_bytes_equal_local": true,
+      "immutable_link_present_in_live_comment": true,
+      "matches_prior_root_readback_entry": true
+    },
+    {
+      "path": "tracker-independent/FINAL-TRACKER-REVIEW.md",
+      "immutable_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/3fb566666136728c19194f60692b820f4ea06637/docs/reviews/spr-terminal-successor-20261205/completion/final/tracker-independent/FINAL-TRACKER-REVIEW.md",
+      "api_url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/contents/docs/reviews/spr-terminal-successor-20261205/completion/final/tracker-independent/FINAL-TRACKER-REVIEW.md?ref=3fb566666136728c19194f60692b820f4ea06637",
+      "local_file": "publish-final/tracker-independent/FINAL-TRACKER-REVIEW.md",
+      "acquisition_started": "2026-12-06T05:03:42.384Z",
+      "acquisition_finished": "2026-12-06T05:03:42.663Z",
+      "utf8_bytes": 19336,
+      "sha256": "3270245ceb53d57c92d25ea6dbf209604b894ecebc4fa3f1a6d1ebace1f9cf26",
+      "computed_git_blob_sha1": "4c00c1a8012776d3a9d0a84c14890dc64d473a25",
+      "complete_bytes_equal_local": true,
+      "immutable_link_present_in_live_comment": true,
+      "matches_prior_root_readback_entry": true
+    },
+    {
+      "path": "tracker-independent/CURRENT-REGISTRY-RECEIPT.json",
+      "immutable_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/3fb566666136728c19194f60692b820f4ea06637/docs/reviews/spr-terminal-successor-20261205/completion/final/tracker-independent/CURRENT-REGISTRY-RECEIPT.json",
+      "api_url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/contents/docs/reviews/spr-terminal-successor-20261205/completion/final/tracker-independent/CURRENT-REGISTRY-RECEIPT.json?ref=3fb566666136728c19194f60692b820f4ea06637",
+      "local_file": "publish-final/tracker-independent/CURRENT-REGISTRY-RECEIPT.json",
+      "acquisition_started": "2026-12-06T05:03:42.384Z",
+      "acquisition_finished": "2026-12-06T05:03:42.650Z",
+      "utf8_bytes": 71239,
+      "sha256": "74671ad474ac187042b2a1df302be3721f5f5fa14b62c7c7ba68998aaa7ce7a7",
+      "computed_git_blob_sha1": "e00e61857e578560ac37dbfb77e8c1ddd49b99eb",
+      "complete_bytes_equal_local": true,
+      "immutable_link_present_in_live_comment": true,
+      "matches_prior_root_readback_entry": true
+    },
+    {
+      "path": "COMPLETED-RECOVERY-CHECKPOINT.md",
+      "immutable_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/3fb566666136728c19194f60692b820f4ea06637/docs/reviews/spr-terminal-successor-20261205/completion/final/COMPLETED-RECOVERY-CHECKPOINT.md",
+      "api_url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/contents/docs/reviews/spr-terminal-successor-20261205/completion/final/COMPLETED-RECOVERY-CHECKPOINT.md?ref=3fb566666136728c19194f60692b820f4ea06637",
+      "local_file": "publish-final/COMPLETED-RECOVERY-CHECKPOINT.md",
+      "acquisition_started": "2026-12-06T05:03:42.384Z",
+      "acquisition_finished": "2026-12-06T05:03:42.618Z",
+      "utf8_bytes": 6730,
+      "sha256": "6c4c4c89ca5a0a39c5cf67e2cbef380fe73ce282ce0dd047220b523372793d8f",
+      "computed_git_blob_sha1": "2707c0ab37749f65b738af99fe3dd8dd038e23f1",
+      "complete_bytes_equal_local": true,
+      "immutable_link_present_in_live_comment": true,
+      "matches_prior_root_readback_entry": true
+    }
+  ],
+  "embedded_handback": {
+    "verbatim_file_byte_equality": false,
+    "reason_for_difference": "Four relative link occurrences expand to exact immutable GitHub URLs for the comment context. All other text and final newline are identical.",
+    "link_expansions": [
+      {
+        "relative_target": "tracker-independent/FINAL-TRACKER-REVIEW.md",
+        "immutable_target": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/3fb566666136728c19194f60692b820f4ea06637/docs/reviews/spr-terminal-successor-20261205/completion/final/tracker-independent/FINAL-TRACKER-REVIEW.md",
+        "occurrences": 2
+      },
+      {
+        "relative_target": "ACCEPTANCE-CRITERION-COMPLETION.json",
+        "immutable_target": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/3fb566666136728c19194f60692b820f4ea06637/docs/reviews/spr-terminal-successor-20261205/completion/final/ACCEPTANCE-CRITERION-COMPLETION.json",
+        "occurrences": 1
+      },
+      {
+        "relative_target": "tracker-independent/CURRENT-REGISTRY-RECEIPT.json",
+        "immutable_target": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/3fb566666136728c19194f60692b820f4ea06637/docs/reviews/spr-terminal-successor-20261205/completion/final/tracker-independent/CURRENT-REGISTRY-RECEIPT.json",
+        "occurrences": 1
+      }
+    ],
+    "complete_equality_after_recorded_expansions": true
+  },
+  "root_full_packet_readback": {
+    "source": "FINAL-PUBLICATION-READBACK.json",
+    "source_sha256": "38076f96f7e5e136f8d11a1390a22fc10bfc818c1e7377e1137f7b97e67a272f",
+    "verified_at": "2026-12-06 05:02:40 UTC",
+    "files_total": 84,
+    "bytes_total": 8254659,
+    "all_paths_and_full_contents_equal": true,
+    "provenance": "Coordinator complete readback receipt; this narrow independent receiver re-acquired only the four principal files, not all 84."
+  },
+  "checks": {
+    "comment_id_and_route_exact": true,
+    "comment_update_time_exact": true,
+    "comment_complete_expected_bytes_hash": true,
+    "comment_complete_local_byte_equality": true,
+    "immutable_packet_commit_tree_parent_exact": true,
+    "current_main_unchanged": true,
+    "all_four_principal_files_equal_local": true,
+    "all_four_principal_links_in_live_comment": true,
+    "all_four_files_match_prior_root_manifest_entries": true,
+    "embedded_handback_exact_after_four_pinned_link_expansions": true,
+    "root_full_packet_receipt_matches_delivery_claim": true
+  },
+  "limitations": [
+    "UTF-8 hashes bind decoded API body/file strings; no original HTTP-wire-byte capture is claimed.",
+    "The overall 84-file/8,254,659-byte readback claim is attributed to the existing coordinator receipt; independent full-content receiving here covers the comment and four principal files.",
+    "Completed substantive/qualification/acceptance/closure/tracker findings retain their existing independent evidence and limits; this receipt does not reperform those judgments.",
+    "Three initial markdown-as-JSON parsing attempts failed locally after successful acquisition; the same complete acquired strings were processed correctly without repeat GET requests."
+  ],
+  "blocking_delivery_findings": [],
+  "external_mutations_performed": false
+}

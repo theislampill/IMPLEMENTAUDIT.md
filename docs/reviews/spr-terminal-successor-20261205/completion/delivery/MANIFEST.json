@@ -1,0 +1,43 @@
+{
+  "scope": "Final verified SPR live handback and immutable-packet delivery receipts; no source or tracker effects. Manifest excludes itself.",
+  "parent_commit": "3fb566666136728c19194f60692b820f4ea06637",
+  "files": [
+    {
+      "path": "FINAL-DELIVERY-RECEIPT.md",
+      "bytes": 3659,
+      "sha256": "a8822036010fd836490f7496d29b8f70ba34d93b27ffb935691ec6275dc555a4",
+      "git_blob_sha1": "226a3674aa48bbdda6bd5ba79f8bb64cd620058e"
+    },
+    {
+      "path": "FINAL-HANDBACK-COMMENT-READBACK.json",
+      "bytes": 33269,
+      "sha256": "9710a5004a93e8a50ac207e490f098dd9208f5653487bf55a77f641155a0195b",
+      "git_blob_sha1": "1af392d3156fea4b27ee40be88c1ae4b5aae387c"
+    },
+    {
+      "path": "FINAL-HANDBACK-COMMENT.md",
+      "bytes": 29733,
+      "sha256": "dd5afe4e936dca3aeb90de2639cf5623a5968d8d79adb02df4ea27d3caf0f31e",
+      "git_blob_sha1": "1308ef03e1b05e07361297ce3fbe561f31e5851c"
+    },
+    {
+      "path": "FINAL-PUBLICATION-READBACK.json",
+      "bytes": 25907,
+      "sha256": "38076f96f7e5e136f8d11a1390a22fc10bfc818c1e7377e1137f7b97e67a272f",
+      "git_blob_sha1": "5960e47176a72847e26973790a3b4d695ebc30b6"
+    },
+    {
+      "path": "independent/FINAL-DELIVERY-REVIEW.md",
+      "bytes": 5160,
+      "sha256": "a7e782986b720c69c90a4c26f59146451b61d14c1afaaa20fe69251b5144950e",
+      "git_blob_sha1": "de7a0e77cf119df147499e829c3309da558dcdd0"
+    },
+    {
+      "path": "independent/READBACK.json",
+      "bytes": 11048,
+      "sha256": "0b8b350b743a173a51897422380d7f711b1173ede744613346171eeba4286970",
+      "git_blob_sha1": "b0435aaba5a2a74eeece0c44710235d1c1f974c7"
+    }
+  ],
+  "bytes_excluding_manifest": 108776
+}
