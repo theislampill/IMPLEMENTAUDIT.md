@@ -1,0 +1,340 @@
+{
+  "scope": "Remote publication receiving only; no new product qualification or installation",
+  "checkpoint": "0c733a3040522d605dee4a9364ded0f6b2b2b1b0",
+  "tree": "0dd17773c2399988fa306084c3fb3d76b417c6d1",
+  "parent": "15c5c92e4cfe036d82a79e2b27e6983119e6ea0a",
+  "received_at_utc": "2026-12-06T06:23:50.309112+00:00",
+  "files": [
+    {
+      "path": "ACCOUNT-RECEIVING-ADDENDUM.json",
+      "bytes": 8340,
+      "sha256": "2289051c2f6ab6eab60803400b4999c21659bf93966c7b8f50daca8224ea5362",
+      "mode": "100644",
+      "exact_local_equal": true
+    },
+    {
+      "path": "ACCOUNT-REPLACEMENT-ADDENDUM.md",
+      "bytes": 5868,
+      "sha256": "9baf070200c9feb05e008e7644ec25509fec2c03c007ecf09d30e074a670a0f1",
+      "mode": "100644",
+      "exact_local_equal": true
+    },
+    {
+      "path": "ARTIFACTS.json",
+      "bytes": 1555,
+      "sha256": "cf67baab42e2439f82f4060fa40d2cd888fe37357f46757a86bffcb06261f847",
+      "mode": "100644",
+      "exact_local_equal": true
+    },
+    {
+      "path": "CANONICAL-STATUS.json",
+      "bytes": 875,
+      "sha256": "9043fb1ca6905b12b7bec5f8cf3ad482591ef340659f5d920fcdd032db6d2cbf",
+      "mode": "100644",
+      "exact_local_equal": true
+    },
+    {
+      "path": "CHECKSUMS.txt",
+      "bytes": 195,
+      "sha256": "b43227e6b8920fd9c0f1edc35fe0d014b4d13d113d8b2bb08851ad0bc44f98e9",
+      "mode": "100644",
+      "exact_local_equal": true
+    },
+    {
+      "path": "FILES.json",
+      "bytes": 6887,
+      "sha256": "235ce1ad4cbff1d48506d39fad3803057b1e10e52df659dc59b93131dfb18a86",
+      "mode": "100644",
+      "exact_local_equal": true
+    },
+    {
+      "path": "HANDOFF.md",
+      "bytes": 10040,
+      "sha256": "e8169be197ccfa39dcee8cb37c84c1bffad3077a1cfd5a9d05645c5903f27c63",
+      "mode": "100644",
+      "exact_local_equal": true
+    },
+    {
+      "path": "IMPLEMENTAUDIT.plugin.zip",
+      "bytes": 652311,
+      "sha256": "796c336d62ff46226357a3cfe56d9bcf2f3e1fdd3905db62d7b01d2a84a06f00",
+      "mode": "100644",
+      "exact_local_equal": true
+    },
+    {
+      "path": "IMPLEMENTAUDIT.skill",
+      "bytes": 652721,
+      "sha256": "49c6ac179438aef5b7b3fe04b099335ffb36df0f7d13c27310206c536e64e640",
+      "mode": "100644",
+      "exact_local_equal": true
+    },
+    {
+      "path": "INDEPENDENT-CONSUMER-CENSUS.md",
+      "bytes": 10306,
+      "sha256": "53306f3ed036bdf8be2cabcf7994b7575f0628c803d80dc7d93b7a744b65f745",
+      "mode": "100644",
+      "exact_local_equal": true
+    },
+    {
+      "path": "INDEPENDENT-FIXTURE-SECURITY-REVIEW.md",
+      "bytes": 6870,
+      "sha256": "c0b8df2d0e7e39115bb782df193de385fbc34e08402fe6ffd4474226d05b3f83",
+      "mode": "100644",
+      "exact_local_equal": true
+    },
+    {
+      "path": "INDEPENDENT-HANDOFF-REVIEW.md",
+      "bytes": 4478,
+      "sha256": "884af7281699e63405f4940ce40280e3dc7d8d1f0e6bdcfd013cfc2131f84bd3",
+      "mode": "100644",
+      "exact_local_equal": true
+    },
+    {
+      "path": "LOCAL-QUALIFICATION.json",
+      "bytes": 3334,
+      "sha256": "b9725d8bc8013cc29fec6cc52cfc2ff669576b865ff2cbf5d6026cd83da489ab",
+      "mode": "100644",
+      "exact_local_equal": true
+    },
+    {
+      "path": "OWNER-DIRECTIVES.md",
+      "bytes": 5026,
+      "sha256": "8ab09e7c96b0141d374d127a70c1363c0f500cb1fa2f510fded2fa3149c65fdb",
+      "mode": "100644",
+      "exact_local_equal": true
+    },
+    {
+      "path": "PRESERVATION-SCREEN.json",
+      "bytes": 349,
+      "sha256": "3901a2869abca2c89ac22e8b5e45d9c6b04a1a441e9449ecf0d60673ca65fc46",
+      "mode": "100644",
+      "exact_local_equal": true
+    },
+    {
+      "path": "RECOVERY.md",
+      "bytes": 5822,
+      "sha256": "e9460a67a7fe9df892599503c35533c20b1502af6d2a1357192e5b3e81865553",
+      "mode": "100644",
+      "exact_local_equal": true
+    },
+    {
+      "path": "REPAIR-SESSION.md",
+      "bytes": 6612,
+      "sha256": "dbb2b858edf2d9ab845dce1e99309a8d572ad33cecf9161594c6d50f48128aed",
+      "mode": "100644",
+      "exact_local_equal": true
+    },
+    {
+      "path": "RETAINED-FILES.json",
+      "bytes": 35983,
+      "sha256": "837c930bedb24ba971a93705766fa7b7053e4a5ff2cbd7ce7fa7c2e6bcc27317",
+      "mode": "100644",
+      "exact_local_equal": true
+    },
+    {
+      "path": "SOURCE.patch",
+      "bytes": 2630,
+      "sha256": "8c504ec6be8c2a88d4fb4d41ac2008761915f4f7d97818b3bc1ff5fd63e5d1d7",
+      "mode": "100644",
+      "exact_local_equal": true
+    },
+    {
+      "path": "TERMINAL-47610705874.md",
+      "bytes": 2937,
+      "sha256": "07f899971ff0e3a25b1073bfc2af5d05bdaff143bd3fb1c1985b7af09c0431ba",
+      "mode": "100644",
+      "exact_local_equal": true
+    },
+    {
+      "path": "bwp/BWP-TERMINAL-REPORT.md",
+      "bytes": 2503,
+      "sha256": "7839e4f6318c93bbb811118670f82d8b574cb0119e809132366d255287c20c7d",
+      "mode": "100644",
+      "exact_local_equal": true
+    },
+    {
+      "path": "bwp/REPORT.md",
+      "bytes": 8375,
+      "sha256": "ac6ac2eea90abee1e596ad9028a35c7c46a06d009090d2b0b83a24a9c4c6c3bb",
+      "mode": "100644",
+      "exact_local_equal": true
+    },
+    {
+      "path": "bwp/final-composition/ARTIFACTS.json",
+      "bytes": 1122,
+      "sha256": "370bf4e9199daf38bc4ea8e3dc2a3bdd5e40e19c40cb297beae4d4786020a693",
+      "mode": "100644",
+      "exact_local_equal": true
+    },
+    {
+      "path": "bwp/final-composition/DIAGNOSTIC-SOURCE.bundle",
+      "bytes": 4293,
+      "sha256": "a05fceae31fbb71ab5535a10291f3b909bbb589eece917a5656a51b147feadee",
+      "mode": "100644",
+      "exact_local_equal": true
+    },
+    {
+      "path": "bwp/final-composition/FULL-COMPOSITION.patch",
+      "bytes": 76364,
+      "sha256": "9a81d99d289f5ba4f3db02d297fc20e1d867bfa59fa56a59008bcd53891df37d",
+      "mode": "100644",
+      "exact_local_equal": true
+    },
+    {
+      "path": "bwp/final-composition/HANDOFF.md",
+      "bytes": 8469,
+      "sha256": "1cab0d65373ba0b8e89b056df13cf018bd398b94fbaa7cd9611e040ec15f3454",
+      "mode": "100644",
+      "exact_local_equal": true
+    },
+    {
+      "path": "bwp/final-composition/REFRACTOR.patch",
+      "bytes": 30501,
+      "sha256": "043bd7f1df4116ebd8620fb727d87d2b9aaadfc5495324a96e95e234d58235b5",
+      "mode": "100644",
+      "exact_local_equal": true
+    },
+    {
+      "path": "bwp/final-composition/SUBJECT-AND-TRANSFER.json",
+      "bytes": 3368,
+      "sha256": "244812e7236a6083f75a6b8ffbbf3b34a8da4b86521677f03b8543fcc7d1ffb2",
+      "mode": "100644",
+      "exact_local_equal": true
+    },
+    {
+      "path": "bwp/final-composition/artifacts/CHECKSUMS.txt",
+      "bytes": 195,
+      "sha256": "36e0af081faac99bbfcb09c8b999d1a895845e5c568f73484ea32dd4744d5b06",
+      "mode": "100644",
+      "exact_local_equal": true
+    },
+    {
+      "path": "bwp/final-composition/artifacts/IMPLEMENTAUDIT.plugin.zip",
+      "bytes": 652529,
+      "sha256": "cc1fd08686b1c3da438d48640e3442903b3144a2a108c52dc2ef8f02af3a112e",
+      "mode": "100644",
+      "exact_local_equal": true
+    },
+    {
+      "path": "bwp/final-composition/artifacts/IMPLEMENTAUDIT.skill",
+      "bytes": 652945,
+      "sha256": "4738dfcc7d222f68684b31c346e4b8ed7ff5c24b64bf6adfe65e2b20ecb82297",
+      "mode": "100644",
+      "exact_local_equal": true
+    },
+    {
+      "path": "bwp/independent/FINAL-COMPOSITION-SUPPLEMENT.md",
+      "bytes": 2632,
+      "sha256": "ea714eb33b95f23b041cd1aeb4bfe0fc46ce2590b15f0bdadfd0ab1911bc5f8a",
+      "mode": "100644",
+      "exact_local_equal": true
+    },
+    {
+      "path": "bwp/independent/REPORT.md",
+      "bytes": 7744,
+      "sha256": "14070021b70de6a91c538d417e79c167f98056fa439acd999ee11fbd49b98235",
+      "mode": "100644",
+      "exact_local_equal": true
+    },
+    {
+      "path": "bwp/refactor/archives/IMPLEMENTAUDIT.plugin.zip",
+      "bytes": 652535,
+      "sha256": "e80e68f56ac9915c477161b3aecf31533d5598bd1a415d70a176916648e922e1",
+      "mode": "100644",
+      "exact_local_equal": true
+    },
+    {
+      "path": "bwp/refactor/archives/IMPLEMENTAUDIT.skill",
+      "bytes": 652931,
+      "sha256": "9dfdd14cfad3efaf212b358f869133d02c1cc6b4d541384f6063af1ef90ffb8e",
+      "mode": "100644",
+      "exact_local_equal": true
+    },
+    {
+      "path": "footprint/PORTABILITY-COST-REVIEW.md",
+      "bytes": 5714,
+      "sha256": "c9d6b1a942d8d1f233d07d67b7b890750e4010d8bc6121a34bf2a5da2385fc47",
+      "mode": "100644",
+      "exact_local_equal": true
+    },
+    {
+      "path": "footprint/SUSPENDED-HANDOFF.md",
+      "bytes": 1720,
+      "sha256": "962ff4157e3e14d2cefc7714a68f87e580b77fc066d2cc1dd062231387cf6dde",
+      "mode": "100644",
+      "exact_local_equal": true
+    },
+    {
+      "path": "footprint/completed-main-artifacts/CHECKSUMS.txt",
+      "bytes": 195,
+      "sha256": "493322a0329b38ee4fed2db3160de48dce968eb7a03901572062a867d2862294",
+      "mode": "100644",
+      "exact_local_equal": true
+    },
+    {
+      "path": "footprint/completed-main-artifacts/IMPLEMENTAUDIT.plugin.zip",
+      "bytes": 599711,
+      "sha256": "9e8b308fe5ebcd5dc57eeb518031bb62793ee2029c2fd508289cb4ea6df37c67",
+      "mode": "100644",
+      "exact_local_equal": true
+    },
+    {
+      "path": "footprint/completed-main-artifacts/IMPLEMENTAUDIT.skill",
+      "bytes": 595108,
+      "sha256": "54ca3b829ee9ab4094545ebd0c7f41d66ccee8c8f1e003d2afb31a493bd2d5d0",
+      "mode": "100644",
+      "exact_local_equal": true
+    },
+    {
+      "path": "receiving-evidence.tar.gz",
+      "bytes": 259568,
+      "sha256": "463ebbd5662fe7ef2213120c46299f6433086e8e242ddc7255a428ec1e790b2d",
+      "mode": "100644",
+      "exact_local_equal": true
+    }
+  ],
+  "archives": [
+    {
+      "path": "IMPLEMENTAUDIT.plugin.zip",
+      "members": 77,
+      "all_members_read": true
+    },
+    {
+      "path": "IMPLEMENTAUDIT.skill",
+      "members": 75,
+      "all_members_read": true
+    },
+    {
+      "path": "bwp/final-composition/artifacts/IMPLEMENTAUDIT.plugin.zip",
+      "members": 77,
+      "all_members_read": true
+    },
+    {
+      "path": "bwp/final-composition/artifacts/IMPLEMENTAUDIT.skill",
+      "members": 75,
+      "all_members_read": true
+    },
+    {
+      "path": "bwp/refactor/archives/IMPLEMENTAUDIT.plugin.zip",
+      "members": 77,
+      "all_members_read": true
+    },
+    {
+      "path": "bwp/refactor/archives/IMPLEMENTAUDIT.skill",
+      "members": 75,
+      "all_members_read": true
+    },
+    {
+      "path": "footprint/completed-main-artifacts/IMPLEMENTAUDIT.plugin.zip",
+      "members": 75,
+      "all_members_read": true
+    },
+    {
+      "path": "footprint/completed-main-artifacts/IMPLEMENTAUDIT.skill",
+      "members": 72,
+      "all_members_read": true
+    }
+  ],
+  "bundle_members": 136,
+  "source_checkout_clean": true
+}

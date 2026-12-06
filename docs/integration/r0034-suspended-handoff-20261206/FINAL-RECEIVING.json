@@ -1,0 +1,48 @@
+{
+  "core_checkpoint": "0c733a3040522d605dee4a9364ded0f6b2b2b1b0",
+  "core_tree": "0dd17773c2399988fa306084c3fb3d76b417c6d1",
+  "source_commit": "a2353970ac71959cf1dd3b4f5df89318ce9e0a33",
+  "source_tree": "735848bd56da61668e4feba5d5a217a0b1a6bac6",
+  "qualified_main": "e8019e861e547e620f4ec81785692e51e8836d80",
+  "pr": {
+    "number": 335,
+    "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/335",
+    "draft": true,
+    "merged": false,
+    "exact_body_readback": true,
+    "body_bytes": 32128,
+    "body_sha256": "f0ff5a6a2115c8c701626cd8578741a1d1a2e8e788e01318ecf08f98fb888a23"
+  },
+  "comments": [
+    {
+      "id": 7452962713,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/335#issuecomment-7452962713",
+      "exact_body_readback": true,
+      "body_bytes": 1656,
+      "body_sha256": "fe3aabc49da6d2a84b3ef239d55b855e8e0e2cce67ab5ab7866aab6e0fe2fe9c"
+    },
+    {
+      "id": 7452962931,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/342#issuecomment-7452962931",
+      "exact_body_readback": true,
+      "body_bytes": 1917,
+      "body_sha256": "9bf766cb0db43fdc4604091e37b358454c0623a4214c4d03e55fa180808b740c"
+    }
+  ],
+  "canonical": {
+    "id": 47615557538,
+    "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/actions/runs/47615557538",
+    "status": "in_progress",
+    "conclusion": null,
+    "head": "a2353970ac71959cf1dd3b4f5df89318ce9e0a33",
+    "attempt": 1,
+    "job": 145974775463,
+    "started": "2026-12-06T05:58:02Z",
+    "reported_updated_at": "2026-12-06T05:58:05Z",
+    "terminal_evidence_available": false,
+    "action": "Existing canonical left running undisturbed; no cancellation or replacement. Terminal receiving remains pending."
+  },
+  "state": "SUSPENDED_HANDOFF_COMPLETE",
+  "authority": "Preservation only; no further engineering, replacement qualification, account installation, operation, integration or acceptance.",
+  "received_at_utc": "2026-12-06T06:26:34.156335+00:00"
+}
