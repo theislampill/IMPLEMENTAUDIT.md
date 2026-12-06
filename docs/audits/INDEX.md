@@ -106,7 +106,15 @@ Standing gate owners: `check-action-selection-contract.sh`,
   evidence for the v0.3.2.0 milestone.
 - `docs/audits/archive/v0.3.2.0-install-and-drift-report.md` - build,
   publish, readback, active-install update, and post-release smoke
-  evidence (written at the release gate).
+  evidence for the withdrawn first publication; its dated superseding notes
+  preserve that historical scope.
+- `docs/audits/archive/v0.3.2.0-correction-and-republish-report.md` and
+  `docs/audits/archive/v0.3.2.0-install-and-drift-report-corrected.md` - corrected
+  publication identity, retained adverse qualification, and dated disposable
+  install evidence. The correction report's 65-character digest and inferred
+  waiver are qualified by the dated note in `CHANGELOG.md` and current
+  [R-0017 receiving](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/289).
+  No explicit historical waiver or new qualification is supplied by that note.
 
 ## v0.3.3.0 release evidence (previous public ledger)
 
