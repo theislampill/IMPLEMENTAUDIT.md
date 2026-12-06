@@ -1,4 +1,5 @@
 {
+  "_documentary_projection": {"kind": "DOCUMENTARY_NAMESPACE_PROJECTION", "original_commit": "e963e58cfd76f5491287541a141a4e3876655b92", "original_path": "docs/research/implementaudit/ama-current-incorporation/synthesis/memory/parts/rows-023.json", "original_bytes": 226216, "original_sha256": "369bdb3b546d96e4085540c99b4c554597220d21dbfd6c832c6000b950724855", "original_git_blob": "4edc9f123d7b78530ed94df9f60ae0349768e00e", "original_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/e963e58cfd76f5491287541a141a4e3876655b92/docs/research/implementaudit/ama-current-incorporation/synthesis/memory/parts/rows-023.json", "projection_map": "docs/research/implementaudit/ama-current-incorporation/candidate/DOCUMENTARY-IDENTITY-PROJECTION.json", "scope": "Successor namespace clarification only. Original authored evidence remains at the exact original URL and hash. This projection retains its scientific judgments, identifiers, locators, guards, results and limits; it does not replace the sealed original or create qualification credit."},
   "source_record": "records/synthesis/memory/ARGUMENT_RECEIVING_MATRIX.json",
   "collection": "rows",
   "original_start_index": 815,
@@ -961,7 +962,7 @@
         "current_qualified_limit_exact": "Establish a real EAA031 relevance/validity/retirement operation and actual receiving use, separately from EAA030 storage. Bind task, version, state, action domain, local information, horizon, deterministic one-step value meaning and exact-fit criterion. Preserve rare adverse observations, correction provenance and legitimate purpose. A fixed capsule alone is not selection; a sampled reward is not automatically an expected stochastic value. The conditional monotonic argmax implication remains independent of historical experience. M0199/M0200, Z0005 and U0043 retain distinct meanings. No learning convergence, arbitrary stochastic-value identification, all-policy optimality or universal architecture adequacy follows.",
         "target_limit": "Direct written-owner inspection and qualified unchanged reuse. The earlier eight L3 unit cases prove only VALUE_VALIDATION behavior. No cold consumer or deployed memory runtime was observed in this lane."
       },
-      "residual": "No arbitrary stochastic or long-horizon identification, convergence, learned implementation proof, net benefit or deployed MARL behavior. The R15 fixed capsule alone does not establish EAA031.",
+      "residual": "No arbitrary stochastic or long-horizon identification, convergence, learned implementation proof, net benefit or deployed MARL behavior. The historical AMA research revision R15 fixed capsule alone does not establish EAA031.",
       "trigger": "EAA031 actually selects by task relevance, current validity and legitimate purpose from a mixed retained store, retires expired current eligibility while preserving necessary origin, and delivers the selected evidence to the named consumer. This is a separately executed operation, not the mere availability of EAA030 storage. Truth, interpretation, applicability, proposition-specific evidence sufficiency and legitimate retention/use are independent premises. Origin hashes establish correspondence only; no authority to act is inferred. Establish a real EAA031 relevance/validity/retirement operation and actual receiving use, separately from EAA030 storage. Bind task, version, state, action domain, local information, horizon, deterministic one-step value meaning and exact-fit criterion. Preserve rare adverse observations, correction provenance and legitimate purpose. A fixed capsule alone is not selection; a sampled reward is not automatically an expected stochastic value.",
       "contrary_or_adequate_alternative_exact": "Current direct observations, a finite specification, a full joint representation, central selection, a task-local buffer or an adequate fixed policy can suffice under their respective criteria. Persistence/selection is not mandatory when no justified future consumer exists.",
       "independent_discriminator": "An independent consumer must distinguish theorem validity, represented-table choice and stochastic value identification in an actual decision, with positive versus negative evidence sufficiency made explicit.",
@@ -1701,7 +1702,7 @@
     {
       "argument_index": 829,
       "argument_id": "AMA-MEM18A2-A001",
-      "relation_id": "AMA-RQ-R18A2-M001",
+      "relation_id_namespace": "AMA research relation identifier; unallocated in the runtime Rockstar namespace.", "relation_id": "AMA-RQ-R18A2-M001",
       "source_reference": {
         "path": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/MEMORY_FRONTIER_OWNER.json",
         "pointer": "/arguments/829",
@@ -1718,7 +1719,7 @@
         "remaining_premises_and_limit": "Legitimate access/retention, future purpose, reliable observation and interpretation, current applicability, completeness of any stronger claim, and all action permissions. The assessment does not originate the memory policy. This is a finite analytical examination-result interface. It does not prove every responsiveness obligation, deadlines, fairness, capacity, safe late-plan enactment, future applicability, whole memory validity or action authority. No JaKtA or LLM experiment, empirical replication, measured benefit, new property, or independent acceptance is claimed.",
         "origin": "FINAL_ADVERSE_FINDING_INDIVIDUALLY_RECONCILED_BY_A002_AUTHOR",
         "argument_id": "AMA-MEM18A2-A001",
-        "relation_id": "AMA-RQ-R18A2-M001",
+        "relation_id_namespace": "AMA research relation identifier; unallocated in the runtime Rockstar namespace.", "relation_id": "AMA-RQ-R18A2-M001",
         "current_source_assessment_ref": "R18_SOURCE_ASSESSMENT.json#/decisions/0"
       },
       "current_relation_reference": {
@@ -1732,7 +1733,7 @@
         "argument_index": 829,
         "source_argument_ref": "MEMORY_FRONTIER_OWNER.json#/arguments/829",
         "relation_index": 21394,
-        "relation_id": "AMA-RQ-R18A2-M001",
+        "relation_id_namespace": "AMA research relation identifier; unallocated in the runtime Rockstar namespace.", "relation_id": "AMA-RQ-R18A2-M001",
         "source_target": [
           "EAOSE:EAOSE-C130",
           "EAA:EAA-030"
@@ -1806,7 +1807,7 @@
     {
       "argument_index": 830,
       "argument_id": "AMA-MEM18A2-A002",
-      "relation_id": "AMA-RQ-R18A2-M002",
+      "relation_id_namespace": "AMA research relation identifier; unallocated in the runtime Rockstar namespace.", "relation_id": "AMA-RQ-R18A2-M002",
       "source_reference": {
         "path": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/MEMORY_FRONTIER_OWNER.json",
         "pointer": "/arguments/830",
@@ -1823,7 +1824,7 @@
         "remaining_premises_and_limit": "Justified retention purpose and authority, current consumer, relevance/validity policy, preservation of required provenance and unresolved adverse evidence, and permission for any deletion or action. Age, frequency, retrieval relevance or an importance score alone supplies none of these. This is a finite analytical examination-result interface. It does not prove every responsiveness obligation, deadlines, fairness, capacity, safe late-plan enactment, future applicability, whole memory validity or action authority. No JaKtA or LLM experiment, empirical replication, measured benefit, new property, or independent acceptance is claimed.",
         "origin": "FINAL_ADVERSE_FINDING_INDIVIDUALLY_RECONCILED_BY_A002_AUTHOR",
         "argument_id": "AMA-MEM18A2-A002",
-        "relation_id": "AMA-RQ-R18A2-M002",
+        "relation_id_namespace": "AMA research relation identifier; unallocated in the runtime Rockstar namespace.", "relation_id": "AMA-RQ-R18A2-M002",
         "current_source_assessment_ref": "R18_SOURCE_ASSESSMENT.json#/decisions/1"
       },
       "current_relation_reference": {
@@ -1837,7 +1838,7 @@
         "argument_index": 830,
         "source_argument_ref": "MEMORY_FRONTIER_OWNER.json#/arguments/830",
         "relation_index": 21395,
-        "relation_id": "AMA-RQ-R18A2-M002",
+        "relation_id_namespace": "AMA research relation identifier; unallocated in the runtime Rockstar namespace.", "relation_id": "AMA-RQ-R18A2-M002",
         "source_target": [
           "EAOSE:EAOSE-C130",
           "EAA:EAA-031"

@@ -1,4 +1,5 @@
 {
+  "_documentary_projection": {"kind": "DOCUMENTARY_NAMESPACE_PROJECTION", "original_commit": "e963e58cfd76f5491287541a141a4e3876655b92", "original_path": "docs/research/implementaudit/ama-current-incorporation/independent/synthesis/INTERFACE-CHALLENGE-REGISTER.json", "original_bytes": 52540, "original_sha256": "0f741050825ca3d85006b21788b02d7ee334461565cbb3f432efe14533af3a8a", "original_git_blob": "3fb45e518e6edf36f55e54db11285a738cbc6826", "original_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/e963e58cfd76f5491287541a141a4e3876655b92/docs/research/implementaudit/ama-current-incorporation/independent/synthesis/INTERFACE-CHALLENGE-REGISTER.json", "projection_map": "docs/research/implementaudit/ama-current-incorporation/candidate/DOCUMENTARY-IDENTITY-PROJECTION.json", "scope": "Successor namespace clarification only. Original authored evidence remains at the exact original URL and hash. This projection retains its scientific judgments, identifiers, locators, guards, results and limits; it does not replace the sealed original or create qualification credit."},
   "schema": "ama-independent-synthesis-interfaces/1",
   "status": "INTERIM_NOT_ACCEPTANCE",
   "role": "Independent source-exposed nonauthor challenge; ordinary review, not native audit-assess invocation or accepting act.",
@@ -456,7 +457,7 @@
     },
     {
       "id": "MEM-I05",
-      "title": "Bounded R13 evaluation and rejected general claims",
+      "title": "Bounded historical AMA research revision R13 evaluation and rejected general claims",
       "source_subject": {
         "path": "records/corrections/AMA-CORR-001/INTERFACE_ASSESSMENT.json",
         "pointer": "/interfaces/4",
@@ -465,7 +466,7 @@
         "same_object_guard": "Actual producer, effector, engineering evaluator, task/version/episode and receiver criterion must match. The observed actor must not be inferred from a role label."
       },
       "strongest_counterexample": "An observed local communication saving is reported as total method efficiency despite changed accounting, workload or omitted held resources.",
-      "independent_reasoning": "The source R13 comparative input is criterion-bound and the lean owner keeps actual lifecycle burden separate. BWP shows a present omitted-holder premise; it cannot be concealed by a locally green completion or value result.",
+      "independent_reasoning": "The source historical AMA research revision R13 comparative input is criterion-bound and the lean owner keeps actual lifecycle burden separate. BWP shows a present omitted-holder premise; it cannot be concealed by a locally green completion or value result.",
       "outcome": "NARROW_LOCAL_COST_INPUT",
       "smallest_action_and_reentry": "Preserve message counts, weighting, units, comparator and unknown displaced cost; no field net-benefit judgment or mandatory new experiment.",
       "evidence": [
@@ -483,7 +484,7 @@
         "path": "records/corrections/AMA-CORR-001/INTERFACE_ASSESSMENT.json",
         "pointer": "/interfaces/5",
         "proposed_disposition": "PROVISIONAL_RETAIN_EXISTING_OWNER_WITH_INDEPENDENT_CONSUMER_EXAMINATION_PENDING",
-        "scientific_operation": "EAA030’s actual retained payoff carrier reaches the MARL architecture evaluator; R16 separately demonstrates EAA031 selection. The operand concerns suitability of a monotonic representation, not derivation of the fixed conditional argmax implication.",
+        "scientific_operation": "EAA030’s actual retained payoff carrier reaches the MARL architecture evaluator; historical AMA research revision R16 separately demonstrates EAA031 selection. The operand concerns suitability of a monotonic representation, not derivation of the fixed conditional argmax implication.",
         "same_object_guard": "Same task, state/actions, local information, reward/value meaning, environment/version and horizon; independent receiving criterion and proposition-specific sufficient evidence."
       },
       "strongest_counterexample": "A finite retained table is assumed to change a fixed monotonic implication or establish arbitrary stochastic expected values and learning convergence.",
@@ -500,7 +501,7 @@
     },
     {
       "id": "MEM-I07",
-      "title": "R16 task instantiation without replacing independent theory premises",
+      "title": "historical AMA research revision R16 task instantiation without replacing independent theory premises",
       "source_subject": {
         "path": "records/corrections/AMA-CORR-001/INTERFACE_ASSESSMENT.json",
         "pointer": "/interfaces/6",
@@ -622,7 +623,7 @@
         "same_object_guard": "Same beneficiary, principal, action, configuration and acceptance claim for composition; compatible epochs, shared resource feasibility, actual current consumers and authorized transitions must be established together."
       },
       "strongest_counterexample": "All individually positive directions are treated as an executed whole configuration or inserted into groups with only one endpoint; pairwise passes form no common witness.",
-      "independent_reasoning": "Exact source membership and decoded model comparisons preserve278 identities and262 current edges. R18 returns do not create a property, global guardian or serial pipeline. CFG005 is memory-free; B014/Q14/N014 have C130 but no memory member; RQ-N001 lacks C130. BWP preserves correct partial JOIN while defeating actual resource composition.",
+      "independent_reasoning": "Exact source membership and decoded model comparisons preserve278 identities and262 current edges. historical AMA research revision R18 returns do not create a property, global guardian or serial pipeline. CFG005 is memory-free; B014/Q14/N014 have C130 but no memory member; RQ-N001 lacks C130. BWP preserves correct partial JOIN while defeating actual resource composition.",
       "outcome": "NARROW_HIGHER_ORDER_COMPOSITION_NO_AUTOMATIC_WHOLE_PASS",
       "smallest_action_and_reentry": "Use exact actual memberships and separate authority/resource/meaning premises; leave whole method benefit and empirical family adequacy unestablished.",
       "evidence": [

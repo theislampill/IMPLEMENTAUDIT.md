@@ -1,3 +1,5 @@
+> **Successor documentary namespace projection.** The exact original authored record is [preserved at commit e963e58c](https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/e963e58cfd76f5491287541a141a4e3876655b92/docs/research/implementaudit/ama-current-incorporation/synthesis/memory/REPORT.md) (32328 bytes; SHA256 `1bbc55ead64b7d54ad8785963b15e77b95e7666a17d1ba693e2973d9ddaa5a9f`). This forward view adds only the declared namespace clarifications; all scientific judgments, adverse observations and qualification limits remain. The complete transformation map is `docs/research/implementaudit/ama-current-incorporation/candidate/DOCUMENTARY-IDENTITY-PROJECTION.json`. It does not replace the sealed original or grant new qualification.
+
 # AMA synthesis memory receiving and native interface assessment
 
 **Status: source-exposed receiving completed at the declared scope; no independent acceptance or product repair is claimed.**
@@ -38,10 +40,10 @@ The history explains why the current positive population cannot be treated as a 
 | Source stage | Explicit arguments | Retained prior | Bounded negatives then current | What changed |
 |---|---:|---:|---:|---|
 | Initial owner | 803 | 1 | 28 | Individually written guarded arguments and examined exclusions. |
-| R13 | 813 | 1 | 18 | Ten forwards: one review-confirmed omission and nine author extensions. |
-| R15 | 814 | 1 | 17 | One EAA030 representation-choice input; the fixed mathematical implication stays memory-independent. |
-| R16 | 829 | 1 | 2 | Fifteen design/evaluation inputs, with fifteen fixed-operation limits and fourteen existing reverse constraints preserved. |
-| R18 | 831 | 1 | 0 | Two independently reasoned C130 return inputs; the two C130 forwards retain their substantive meaning. |
+| historical AMA research revision R13 | 813 | 1 | 18 | Ten forwards: one review-confirmed omission and nine author extensions. |
+| historical AMA research revision R15 | 814 | 1 | 17 | One EAA030 representation-choice input; the fixed mathematical implication stays memory-independent. |
+| historical AMA research revision R16 | 829 | 1 | 2 | Fifteen design/evaluation inputs, with fifteen fixed-operation limits and fourteen existing reverse constraints preserved. |
+| historical AMA research revision R18 | 831 | 1 | 0 | Two independently reasoned C130 return inputs; the two C130 forwards retain their substantive meaning. |
 
 The exact recovered R17 predecessor confirms 827 unchanged argument objects, two forward objects changed only in their current reverse context/source pointer and reconciliation annotation, two added return arguments, and no removals. The former two negatives remain exact historical records. The R15 and R16 fixed-operation limits and the prior manual judgment are unchanged. Earlier `r13_*`, `r15_*` and `r16_*` records describe their dated examined scope; the explicit R18 records and unprefixed current arrays govern the current subject. Reading a preserved historical absence sentence as a current universal exclusion would reverse that declared scope. [S0 `/revision_scope_rule`; SR `/r16_reverse_scope_annotations`, `/r18_current_scope`; `PROJECTION_RECONCILIATION.json`]
 
@@ -69,9 +71,9 @@ The later current case object extends the five preliminary illustrations to four
 
 These cases support the typed memory interfaces in the model. They do not establish a product failure or a generally superior persistence policy. In particular, M03 and M07 are positive evidence for retaining a cheaper sufficient representation when it serves the real consumer. [SC full selected object; SM `AMA-RQ-ME001`–`AMA-RQ-ME014`]
 
-## 3. R13: actual episode evidence, including rejected universal claims
+## 3. historical AMA research revision R13: actual episode evidence, including rejected universal claims
 
-R13’s six case groups are one exposed finite instrument with 66 heterogeneous checks: 33 derived comparisons, 13 adequate-alternative controls, 19 stipulated-premise controls and one underdetermination countermodel. Their count does not create independent replication. All same-task/version, interpretation, truth, access and receiving premises remain separate. [S13 case counts and global limits]
+historical AMA research revision R13’s six case groups are one exposed finite instrument with 66 heterogeneous checks: 33 derived comparisons, 13 adequate-alternative controls, 19 stipulated-premise controls and one underdetermination countermodel. Their count does not create independent replication. All same-task/version, interpretation, truth, access and receiving premises remain separate. [S13 case counts and global limits]
 
 C121’s local capability inquiry distinguishes a human H producing an effect from the nominal controller A producing it. The adverse matching episode makes that local controller-capability claim false; a matching controller-origin episode makes it true. A latent store that never reaches the evaluator, popularity-only data, the wrong task/version, or deletion of the rare warning leaves the inquiry unknown. The same favorable local capability is consistent with illustrative net benefit +5 or −5 under different unobserved total costs. It does not settle whole-method benefit. [S13 `/groups/0`]
 
@@ -79,13 +81,13 @@ The remaining groups distinguish an organization chart from delivered/enacted wo
 
 The rejected universal propositions stay rejected. Evidence that a named mechanism behaved one way in an actual finite inquiry is a possible input to criticism, enforcement assessment or local method selection; it is not endorsement of “a role prompt is a formal contract,” “role prompts alone constitute AOSE,” or “all paths must always be enumerated.” No missing old framework or agent runtime is thereby a target defect. The ordinary native receiving task is to preserve the stated proposition and inspect its actual implementation/consumer, using the existing evidence and acceptance owners. [SP C131/C132; sealed L3 report; N5–N8]
 
-## 4. R15 and R16: input to a design question does not alter a fixed proof
+## 4. historical AMA research revision R15 and historical AMA research revision R16: input to a design question does not alter a fixed proof
 
 For EMAS053, the coordinatewise monotonic mixer implication remains independent of historical memory. Local greedy maximizers are included among maximizers of the represented joint value under the model; equality of the entire maximizer set is not assured by a flat or plateaued mixer. The broader native architecture-choice question asks whether the domain’s payoff pattern fits the representation restriction. An actual origin-bearing, serialized/reloaded episode capsule can supply that evaluator with finite payoff constraints. [S15 `/decisions/0`, `/groups/C01–C02`; SP EMAS053]
 
 The three-actor additive table admits a representation. The parity table excludes all 27 two-action weak-order triples. A four-cell parity face is already a sufficient negative witness; one compatible cell leaves the positive whole-table claim unknown. Direct current observations or an adequate direct payoff table can replace this particular memory route. The fixed capsule does not demonstrate EAA031 selection. The stochastic countermodel further preserves the gap between recorded rewards and expected values: two different Bernoulli mean tables admit the same possible all-zero finite sequence, with positive probabilities 6561/65536 and 81/65536, while their representation judgments differ. This is a constructed possibility argument, not sampled performance or learned-policy validation. [S15 `/groups/C01–C03`]
 
-R16 adds fifteen forwards across eight native endpoints. The saved reviewer evidence and author cases have separate origins: the reviewer’s nine groups/68 comparisons use 19 episodes/135 events; the author’s four groups/19 checks use 14 episodes/85 events, one generated interpretation, nine selection queries, five retirement actions and 32 fresh direct-routing events. This lane received those accounts and the author outcomes; it reran neither producer. The author did not run a new native EMAS029, EMAS047, EMAS053 or EMAS075 experiment. [S16 evidence account and case scopes]
+historical AMA research revision R16 adds fifteen forwards across eight native endpoints. The saved reviewer evidence and author cases have separate origins: the reviewer’s nine groups/68 comparisons use 19 episodes/135 events; the author’s four groups/19 checks use 14 episodes/85 events, one generated interpretation, nine selection queries, five retirement actions and 32 fresh direct-routing events. This lane received those accounts and the author outcomes; it reran neither producer. The author did not run a new native EMAS029, EMAS047, EMAS053 or EMAS075 experiment. [S16 evidence account and case scopes]
 
 | Endpoint | Bounded receiving operand | Independent premise or surviving limit |
 |---|---|---|
@@ -100,7 +102,7 @@ R16 adds fifteen forwards across eight native endpoints. The saved reviewer evid
 
 The common source error corrected by these revisions was to treat the memory independence of one fixed operation as an exclusion of every design/evaluation use in the full native property. The opposite error would require a new implementation of all those scientific domains in IMPLEMENTAUDIT. Neither inference is warranted. For this target, the useful translation is disciplined receiving of an actual bounded result, with its domain criterion and unresolved premises preserved. [S15/S16; N5–N8]
 
-## 5. R18: the two return inputs are assessment inputs
+## 5. historical AMA research revision R18: the two return inputs are assessment inputs
 
 C130’s examination can produce a bounded interpretation of a particular waiting episode. EAA030 curation consumes that matched assessment to qualify the retained generated claim; a later trial selector consumes the serialized/reloaded qualified record. In the blocked construction, alarm/status events arrive at ticks 2 and 4 and remain unhandled during waiting until resumption at 7. The stored claim changes from unverified interpretation to contradicted by this bounded check; the later choice becomes revising the configuration before the next bounded trial. External action authority stays false. [S18 `/decisions/0`; saved reconciliation `/joins/5–14`]
 
@@ -114,7 +116,7 @@ The author’s 26 reconciliation joins concern saved observations and bindings. 
 
 ## 6. Current projections and composition
 
-Every owner argument resolves to exactly one current directional row. All 831 source/target pairs, joint guards and alternatives match exactly. The first 803 semantic bases are direct owner copies. The later 26 forward bases use the corresponding assessment’s `author_reasoning`, with producer, carrier and receiving fields supplied separately; the owner contribution adds `producer_semantics`. The two R18 reverse bases join their source and target native meanings with the changed consequence. Fifteen R16 projection limits include independent premises in addition to the owner’s limit; the two C130 rows use their current R18 reconciliation. All these exact assemblies were resolved in `PROJECTION_RECONCILIATION.json`. Literal inequality across differently structured fields is not a source defect. [SR; S13/S15/S16/S18]
+Every owner argument resolves to exactly one current directional row. All 831 source/target pairs, joint guards and alternatives match exactly. The first 803 semantic bases are direct owner copies. The later 26 forward bases use the corresponding assessment’s `author_reasoning`, with producer, carrier and receiving fields supplied separately; the owner contribution adds `producer_semantics`. The two historical AMA research revision R18 reverse bases join their source and target native meanings with the changed consequence. Fifteen historical AMA research revision R16 projection limits include independent premises in addition to the owner’s limit; the two C130 rows use their current historical AMA research revision R18 reconciliation. All these exact assemblies were resolved in `PROJECTION_RECONCILIATION.json`. Literal inequality across differently structured fields is not a source defect. [SR; S13/S15/S16/S18]
 
 The fourteen historical reverse annotations are identical between the current owner and the relation ledger’s global overlay. They retain their operative constraints while qualifying dated “not demonstrated” statements. Currentness context must travel with a selected row; copying an old sentence alone can misstate the current scope. The smallest warranted response is to preserve the pointer and overlay when the root uses these arguments, not to rewrite the scientific source. [S0 `/r16_retained_reverse_scope_annotations`; SR same overlay]
 

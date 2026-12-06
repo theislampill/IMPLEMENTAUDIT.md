@@ -1,4 +1,5 @@
 {
+  "_documentary_projection": {"kind": "DOCUMENTARY_NAMESPACE_PROJECTION", "original_commit": "e963e58cfd76f5491287541a141a4e3876655b92", "original_path": "docs/research/implementaudit/ama-current-incorporation/synthesis/attribution/READ_MASK.json", "original_bytes": 643265, "original_sha256": "70ddebd8c617302c73e3c1f19040d6e4bc7f9dbbb21df44895ea1c2505607bc8", "original_git_blob": "92c220c7121e841cc913437ff1c3f81a9461f23f", "original_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/e963e58cfd76f5491287541a141a4e3876655b92/docs/research/implementaudit/ama-current-incorporation/synthesis/attribution/READ_MASK.json", "projection_map": "docs/research/implementaudit/ama-current-incorporation/candidate/DOCUMENTARY-IDENTITY-PROJECTION.json", "scope": "Successor namespace clarification only. Original authored evidence remains at the exact original URL and hash. This projection retains its scientific judgments, identifiers, locators, guards, results and limits; it does not replace the sealed original or create qualification credit."},
   "status": "COMPLETE_WITHIN_DECLARED_ATTRIBUTION_RECEIVING_SCOPE_SOURCE_EXPOSED_NOT_ACCEPTANCE",
   "acceptance": false,
   "writing_scope": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution",
@@ -193,7 +194,7 @@
         "sha256": "3486b74c1b537d76d1bde43594e8222360f7ccb5a0a13d18a58f7b7592ba6216"
       },
       {
-        "path": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/PRIMARY_ACCESS_R17.json",
+        "historical_path_namespace": "Captured AMA research-source filename; historical research revision label, not a runtime workorder.", "path": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/PRIMARY_ACCESS_R17.json",
         "bytes": 2057,
         "sha256": "0f389ce40e51340250b1ea6c02812a1723a92d6c30244ee7be01d0a7db46bec8"
       },
@@ -20460,10 +20461,10 @@
     "repaired": [
       "Owner long04; owner09 tail and 10 head; all owner structure and six compact orientations",
       "case-long00/source-long00 and source-long07 repeated completely",
-      "R14 results all non-group fields and all three groups read completely in separate views",
+      "historical AMA research revision R14 results all non-group fields and all three groups read completely in separate views",
       "case-factored-context04/05 completely reread",
       "source-assessment schemas444–506 completely read in compact direct output",
-      "PRIMARY_ACCESS_R17 fully read after initial omitted output",
+      "historical AMA research source file PRIMARY_ACCESS_R17 fully read after initial omitted output",
       "Selected model novel values and compact edge bindings completed after initial oversized context/schema output"
     ],
     "not_credited": [

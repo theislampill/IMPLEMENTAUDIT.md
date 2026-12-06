@@ -1,4 +1,5 @@
 {
+  "_documentary_projection": {"kind": "DOCUMENTARY_NAMESPACE_PROJECTION", "original_commit": "e963e58cfd76f5491287541a141a4e3876655b92", "original_path": "docs/research/implementaudit/ama-current-incorporation/independent/eaose-workflow-adjudication/MEMORY-EVIDENCE-IMPACT.json", "original_bytes": 38142, "original_sha256": "09af2a32f67a0a99f24606f132850ee5cf79e8393cccd1dbfe428702580f16fb", "original_git_blob": "af8c8e1902f5b768867e00631fd75d6989c4bf25", "original_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/e963e58cfd76f5491287541a141a4e3876655b92/docs/research/implementaudit/ama-current-incorporation/independent/eaose-workflow-adjudication/MEMORY-EVIDENCE-IMPACT.json", "projection_map": "docs/research/implementaudit/ama-current-incorporation/candidate/DOCUMENTARY-IDENTITY-PROJECTION.json", "scope": "Successor namespace clarification only. Original authored evidence remains at the exact original URL and hash. This projection retains its scientific judgments, identifiers, locators, guards, results and limits; it does not replace the sealed original or create qualification credit."},
   "schema": "ama.eaose.successor-memory-interface-impact.v1",
   "status": "COMPLETE_NON_ACCEPTING_ADJUDICATION",
   "population": 12,
@@ -187,7 +188,7 @@
     },
     {
       "id": "MEM-I05",
-      "title": "Bounded R13 evaluation and rejected general claims",
+      "title": "Bounded historical AMA research revision R13 evaluation and rejected general claims",
       "criterion": {
         "scientific_operation": "Ten separately adjudicated forwards provide actual records to six finite operations: controller capability, organizational enactment, decision revision, guarded implementation, permission enforcement and method coverage. One review-confirmed omission and nine author extensions are distinct.",
         "same_object_guard": "Actual producer, effector, engineering evaluator, task/version/episode and receiver criterion must match. The observed actor must not be inferred from a role label.",
@@ -210,7 +211,7 @@
         "J5B"
       ],
       "new_evidence_impact": "Actual ordinary controller choices, record updates, permission refusal and bounded local effect now have received evidence with actual actor/task/version scope.",
-      "precise_scope_and_remaining_limit": "These are not reruns of every R13 source operation and provide no matched total lifecycle-cost, general method coverage or fair comparative benefit result.",
+      "precise_scope_and_remaining_limit": "These are not reruns of every historical AMA research revision R13 source operation and provide no matched total lifecycle-cost, general method coverage or fair comparative benefit result.",
       "strongest_counterexample_retained": "Lower retrieval or communication cost is used to certify total lifecycle benefit or a universal architecture result.",
       "evidence": [
         "W02",
@@ -230,7 +231,7 @@
         "consequence": "Local helper success cannot supply net cost or resource efficiency while observed competing live holds are lost.",
         "status": "ADVERSE_EVIDENCE_MUST_REMAIN_IN_RELEVANT_FUTURE_RECEIVING"
       },
-      "missing_indispensable_evidence_for_stronger_claim": "These are not reruns of every R13 source operation and provide no matched total lifecycle-cost, general method coverage or fair comparative benefit result.",
+      "missing_indispensable_evidence_for_stronger_claim": "These are not reruns of every historical AMA research revision R13 source operation and provide no matched total lifecycle-cost, general method coverage or fair comparative benefit result.",
       "owner": "Current governor/evidence/lifecycle/lean owners; root sole target writer and accepting-route arranger.",
       "smallest_next_action": "Retain the qualified operation and its current evidence; a stronger claim needs the particular future consumer/premise identified above. No additional execution is required for this finite report.",
       "whole_memory_configuration_closed": false,
@@ -240,7 +241,7 @@
       "id": "MEM-I06",
       "title": "Architecture-choice input versus fixed monotonic theorem",
       "criterion": {
-        "scientific_operation": "EAA030’s actual retained payoff carrier reaches the MARL architecture evaluator; R16 separately demonstrates EAA031 selection. The operand concerns suitability of a monotonic representation, not derivation of the fixed conditional argmax implication.",
+        "scientific_operation": "EAA030’s actual retained payoff carrier reaches the MARL architecture evaluator; historical AMA research revision R16 separately demonstrates EAA031 selection. The operand concerns suitability of a monotonic representation, not derivation of the fixed conditional argmax implication.",
         "same_object_guard": "Same task, state/actions, local information, reward/value meaning, environment/version and horizon; independent receiving criterion and proposition-specific sufficient evidence.",
         "trigger": "A real current consumer proposes the specific operation below and the source guard holds: Same task, state/actions, local information, reward/value meaning, environment/version and horizon; independent receiving criterion and proposition-specific sufficient evidence."
       },
@@ -269,7 +270,7 @@
     },
     {
       "id": "MEM-I07",
-      "title": "R16 task instantiation without replacing independent theory premises",
+      "title": "historical AMA research revision R16 task instantiation without replacing independent theory premises",
       "criterion": {
         "scientific_operation": "Retained/selected observations supply task facts to cooperation, complete-information cost participation, allocation/consent, factual capacity, representation and bounded replica/effect inquiries. Independent models, preferences, criteria and transport interpretations remain separate.",
         "same_object_guard": "Bind the actual actors/events/task/criterion to the independently justified model. Do not infer beliefs from task success, consent from positive utility, or enactment from selection.",
@@ -291,7 +292,7 @@
         "J5A"
       ],
       "new_evidence_impact": "Task-specific records supplied facts while recipient acceptance, duty-specific commitment and permission remained independent conditions. General capacity did not become consent.",
-      "precise_scope_and_remaining_limit": "No theory premise, expected stochastic value, fairness, strategic equilibrium or real external consent was established; original R16 operations remain at their own scope.",
+      "precise_scope_and_remaining_limit": "No theory premise, expected stochastic value, fairness, strategic equilibrium or real external consent was established; original historical AMA research revision R16 operations remain at their own scope.",
       "strongest_counterexample_retained": "An observation supplies a task payoff but is promoted into stakeholder consent, fairness, participant identity or optimal expected value.",
       "evidence": [
         "W02",
@@ -305,7 +306,7 @@
         "W18"
       ],
       "pending_BWP_counterevidence": null,
-      "missing_indispensable_evidence_for_stronger_claim": "No theory premise, expected stochastic value, fairness, strategic equilibrium or real external consent was established; original R16 operations remain at their own scope.",
+      "missing_indispensable_evidence_for_stronger_claim": "No theory premise, expected stochastic value, fairness, strategic equilibrium or real external consent was established; original historical AMA research revision R16 operations remain at their own scope.",
       "owner": "Current governor/evidence/lifecycle/lean owners; root sole target writer and accepting-route arranger.",
       "smallest_next_action": "Retain the qualified operation and its current evidence; a stronger claim needs the particular future consumer/premise identified above. No additional execution is required for this finite report.",
       "whole_memory_configuration_closed": false,

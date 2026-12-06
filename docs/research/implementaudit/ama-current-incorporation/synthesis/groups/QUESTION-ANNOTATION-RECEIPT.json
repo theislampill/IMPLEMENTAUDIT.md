@@ -1,4 +1,5 @@
 {
+  "_documentary_projection": {"kind": "DOCUMENTARY_NAMESPACE_PROJECTION", "original_commit": "e963e58cfd76f5491287541a141a4e3876655b92", "original_path": "docs/research/implementaudit/ama-current-incorporation/synthesis/groups/QUESTION-ANNOTATION-RECEIPT.json", "original_bytes": 262727, "original_sha256": "e0731ad9a7340edeef78f3c9dbf6d2bbb6f3de6d4028b449fbe8703228158ca0", "original_git_blob": "27036eabea11468b3cb5e560706252c4870e4dda", "original_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/e963e58cfd76f5491287541a141a4e3876655b92/docs/research/implementaudit/ama-current-incorporation/synthesis/groups/QUESTION-ANNOTATION-RECEIPT.json", "projection_map": "docs/research/implementaudit/ama-current-incorporation/candidate/DOCUMENTARY-IDENTITY-PROJECTION.json", "scope": "Successor namespace clarification only. Original authored evidence remains at the exact original URL and hash. This projection retains its scientific judgments, identifiers, locators, guards, results and limits; it does not replace the sealed original or create qualification credit."},
   "status": "COMPLETE_BOUNDED_ANNOTATION_RECEIVING",
   "rows": [
     {
@@ -3397,7 +3398,7 @@
         },
         "r12_current_method_consumer_judgment": {
           "id": "Q12",
-          "judgment": "A method consumer may be human, but being named in the construction does not establish comprehension, availability or intervention. Human control and legitimate rights remain independent. R12 adds no obligatory human-approval ritual or empirical usability evidence.",
+          "judgment": "A method consumer may be human, but being named in the construction does not establish comprehension, availability or intervention. Human control and legitimate rights remain independent. historical AMA research revision R12 adds no obligatory human-approval ritual or empirical usability evidence.",
           "case_ids": [
             "R12-C03"
           ],

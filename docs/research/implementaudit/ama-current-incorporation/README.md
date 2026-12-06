@@ -1,3 +1,5 @@
+> **Documentary identity clarification.** The [forward projection map](candidate/DOCUMENTARY-IDENTITY-PROJECTION.json) binds 22 annotated documents to their exact original bytes at commit `e963e58cfd76f5491287541a141a4e3876655b92`. The annotations distinguish historical AMA research revisions, original source locators and local relation identifiers from runtime workorder identities. Existing original-record hashes retain their original subjects; every identifier, path, scientific judgment, adverse result and limitation is preserved. Canonical run [47640942775](https://github.com/theislampill/IMPLEMENTAUDIT.md/actions/runs/47640942775) failed at the documentary identity scan and earns no complete qualification credit.
+
 # Current AMA incorporation — consolidated candidate
 
 ## Current forward layer — 6 December 2026
