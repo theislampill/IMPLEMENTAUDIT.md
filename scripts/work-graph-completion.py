@@ -53,17 +53,32 @@ def _raw(value):
 def _hash(value):
     return hashlib.sha256(_raw(value)).hexdigest()
 
-def _record_delivery(record):
+def _record_node(record):
     source = record.get('source_graph')
     _require(type(source) is dict and type(source.get('nodes')) is list,
              'completion history has no source node population')
     selected = [node for node in source['nodes']
                 if type(node) is dict and node.get('id') == record['node']]
     _require(len(selected) == 1, 'completion history source node is ambiguous')
-    delivery = selected[0].get('logical_delivery')
+    return selected[0]
+
+def _record_delivery(record):
+    delivery = _record_node(record).get('logical_delivery')
     _require(delivery is None or type(delivery) is str and delivery,
              'completion history logical delivery is malformed')
     return delivery
+
+def _unresolved(record):
+    result = record.get('result')
+    _require(type(result) is dict and type(result.get('terminal')) is bool
+             and result.get('status') in STATUSES and result['status'] == record['status'],
+             'malformed completion history result')
+    return record['status'] == 'UNKNOWN' or not result['terminal']
+
+def _reservation(record, occurrence):
+    # Captured source footprint and accepted occurrence, never a live-worker
+    # attestation. A projection-derived dispatch_id is not a launch nonce.
+    return dict(copy.deepcopy(_record_node(record)), completion_occurrence=list(occurrence))
 
 def _campaign_scope(graph):
     return graph['campaign'], graph['root'], graph['original_scope']
@@ -253,6 +268,7 @@ class CompletionContract:
         self.journal = _Journal(journal_root, _hash([str(self.run), str(self.inputs)]),
                                 self.wg.decode_strict_json_bytes)
         self._live, self._issued = {}, {}
+        self._live_occurrences, self._recovery_reservations = {}, {}
         self._recovery = set()
         self._recovery_deliveries = set()
         try:
@@ -262,6 +278,11 @@ class CompletionContract:
                 for record in body['records']:
                     _require(type(record) is dict and type(record.get('node')) is str, 'malformed history record')
                     self._recovery.add(record['node'])
+                    if _unresolved(record):
+                        occurrence = (event['digest'], record['node'])
+                        _require(occurrence not in self._recovery_reservations,
+                                 'duplicate completion history occurrence')
+                        self._recovery_reservations[occurrence] = _reservation(record, occurrence)
                     delivery = _record_delivery(record)
                     if delivery is not None:
                         self._recovery_deliveries.add(delivery)
@@ -343,7 +364,7 @@ class CompletionContract:
         # logical effect is unresolved. Never turn that loss of applicability
         # into permission to dispatch the same work under a new identity.
         for name, record in self._live.items():
-            if record['status'] not in {'PENDING', 'UNKNOWN'}:
+            if not _unresolved(record):
                 continue
             delivery = _record_delivery(record)
             for node in graph['nodes']:
@@ -363,6 +384,19 @@ class CompletionContract:
                     and node['logical_delivery'] in self._recovery_deliveries):
                 outcomes[node['id']] = dict(status='RECOVERY_CUSTODY_UNVERIFIED', digest=self.history_digest)
         frontier = self.wg.derive_completion_frontier_v1(graph, outcomes)
+        projection = self.wg._replay_native_graph_v1(graph, outcomes)
+        # Source verdicts, declared ACTIVE work and retained occupancy are
+        # distinct. A changed ACTIVE declaration is an additional conservative
+        # reservation, not proof that it names the captured producer.
+        active = [node for node in projection['nodes'] if node['state'] == 'ACTIVE']
+        active += [_reservation(record, self._live_occurrences[name])
+                   for name, record in sorted(self._live.items()) if _unresolved(record)]
+        # Historical terminal JSON cannot settle an earlier unresolved event
+        # or restore issuance custody. Restart progress is deliberately unproved.
+        active += [self._recovery_reservations[key] for key in sorted(self._recovery_reservations)]
+        selected = self.wg._select_native_frontier_v1(projection, _active=active)
+        selected.pop('schema')
+        frontier.update(selected)
         frontier.update(history_digest=self.history_digest, invalidated=sorted(invalid),
                         evidence_scope='PORTABLE_DECLARED_RESULT_CONTRACT',
                         recovery_status='PRODUCER_REOBSERVATION_REQUIRED' if self._recovery or holds else 'LIVE_CONTRACT_ONLY')
@@ -519,6 +553,7 @@ class CompletionContract:
         for record in records:
             name = record['node']
             self._live[name] = record
+            self._live_occurrences[name] = (event['digest'], name)
             if record['status'] == 'PENDING':
                 issued.pending[name] = record['digest']
             else:
@@ -559,8 +594,9 @@ class CompletionContract:
                           source_graph=copy.deepcopy(graph), result=result,
                           predecessors={name: valid.get(name, {}).get('digest') for name in node['requires'] + node['optional']})
             record['digest'] = _hash(record)
-        self.journal.append('JOIN', dict(records=[record]), expected_old)
+        event = self.journal.append('JOIN', dict(records=[record]), expected_old)
         self._live[consumer] = record
+        self._live_occurrences[consumer] = (event['digest'], consumer)
         return dict(verdict, completion_digest=record['digest'], replay=False)
 
 
