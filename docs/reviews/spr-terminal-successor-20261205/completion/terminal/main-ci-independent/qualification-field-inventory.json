@@ -1,0 +1,1163 @@
+[
+  {
+    "start_line": 232,
+    "end_line": 232,
+    "fields": [
+      {
+        "path": "scope",
+        "value": "LINUX_LAUNCHER_PROVISION_ONLY_NO_C5_OR_NATIVE_ACCEPTANCE"
+      }
+    ]
+  },
+  {
+    "start_line": 234,
+    "end_line": 234,
+    "fields": [
+      {
+        "path": "authority",
+        "value": "NONE"
+      },
+      {
+        "path": "native_admission",
+        "value": false
+      },
+      {
+        "path": "original19_started",
+        "value": false
+      },
+      {
+        "path": "provider_acquired",
+        "value": false
+      }
+    ]
+  },
+  {
+    "start_line": 240,
+    "end_line": 240,
+    "fields": [
+      {
+        "path": "opaque_proofs_sha256",
+        "value": "7e157fba5bef6f6157608a0e461475f41bab391d285b518baf7086f1773bd55a"
+      },
+      {
+        "path": "scope",
+        "value": "EPHEMERAL_CI_BWRAP_POLICY_ONLY_NO_NATIVE_ACCEPTANCE"
+      }
+    ]
+  },
+  {
+    "start_line": 245,
+    "end_line": 245,
+    "fields": [
+      {
+        "path": "authority",
+        "value": "NONE"
+      },
+      {
+        "path": "host_inputs.native_admission",
+        "value": false
+      },
+      {
+        "path": "host_inputs.overall_admission",
+        "value": "UNQUALIFIED"
+      },
+      {
+        "path": "host_inputs.provider_acquired",
+        "value": false
+      },
+      {
+        "path": "host_inputs.provider_imports",
+        "value": 0
+      },
+      {
+        "path": "native_admission",
+        "value": false
+      },
+      {
+        "path": "original19_started",
+        "value": false
+      },
+      {
+        "path": "overall_admission",
+        "value": "UNQUALIFIED"
+      },
+      {
+        "path": "provider_acquired",
+        "value": false
+      },
+      {
+        "path": "provider_imports",
+        "value": 0
+      }
+    ]
+  },
+  {
+    "start_line": 1170,
+    "end_line": 1170,
+    "fields": [
+      {
+        "path": "scope",
+        "value": "CONSTRUCTED_SOURCE_CONTROLS_NO_NATIVE_CREDIT"
+      },
+      {
+        "path": "source_sha256.bounded_native_reader.py",
+        "value": "1f72979eb39138d999843c127893c8dbeba97cc8c5546b19c3725758011df5a6"
+      },
+      {
+        "path": "source_sha256.codex-recovery-native-reader.py",
+        "value": "a6cb50e4926b106400864755599c096ab0b7236e7d5368184dbde9117fb35d06"
+      }
+    ]
+  },
+  {
+    "start_line": 1621,
+    "end_line": 1712,
+    "fields": [
+      {
+        "path": "checks[0].detail.first_native_calls",
+        "value": 3
+      },
+      {
+        "path": "checks[0].detail.second_native_calls",
+        "value": 3
+      },
+      {
+        "path": "checks[1].detail.native_calls",
+        "value": 14
+      },
+      {
+        "path": "checks[3].detail.native_calls",
+        "value": 3
+      },
+      {
+        "path": "checks[4].detail.native_calls",
+        "value": 3
+      },
+      {
+        "path": "checks[6].detail.native_fault_propagated",
+        "value": true
+      },
+      {
+        "path": "checks[9].detail.invalid_native_refused",
+        "value": true
+      }
+    ]
+  },
+  {
+    "start_line": 1746,
+    "end_line": 1746,
+    "fields": [
+      {
+        "path": "scope",
+        "value": "PORTABLE_RESOLVER_SELECTION_ONLY"
+      }
+    ]
+  },
+  {
+    "start_line": 1749,
+    "end_line": 1749,
+    "fields": [
+      {
+        "path": "scope",
+        "value": "SOURCE_VALUE_FUNCTIONS_ONLY_NO_NATIVE_ADMISSION"
+      }
+    ]
+  },
+  {
+    "start_line": 1808,
+    "end_line": 1808,
+    "fields": [
+      {
+        "path": "actual_child_result_consumer",
+        "value": "UNQUALIFIED"
+      },
+      {
+        "path": "authentic_physical_boundary",
+        "value": "UNPROVED"
+      },
+      {
+        "path": "authority",
+        "value": "NONE"
+      },
+      {
+        "path": "canonical_currentness",
+        "value": false
+      },
+      {
+        "path": "effect_authority",
+        "value": false
+      },
+      {
+        "path": "epoch_authority",
+        "value": false
+      },
+      {
+        "path": "host_activation_proven",
+        "value": false
+      },
+      {
+        "path": "limitations",
+        "value": [
+          "Constructed H0 attribution only; host_activation_proven=false.",
+          "Unresolved explicit resume deliveries are not physical occurrence proof.",
+          "Private native selection remains absent; no reservation or accepted native JOIN is proved.",
+          "Only process interruption/reload is tested, not power loss or directory-fsync durability."
+        ]
+      },
+      {
+        "path": "materialization.native_admission",
+        "value": "NOT_ESTABLISHED"
+      },
+      {
+        "path": "materialization.scope",
+        "value": "SOURCE_ONLY_PRE_SELECTION_REFUSAL"
+      },
+      {
+        "path": "native_JOIN_consumption",
+        "value": "UNPROVED"
+      },
+      {
+        "path": "native_activation",
+        "value": "UNPROVED"
+      },
+      {
+        "path": "native_lifecycle",
+        "value": "NOT_CLAIMED"
+      },
+      {
+        "path": "native_producer_runtime_equivalence",
+        "value": "UNVERIFIED"
+      },
+      {
+        "path": "recovery_authority",
+        "value": false
+      },
+      {
+        "path": "reservation_refusal_profile.qualified_checkpoint",
+        "value": "source-sha256:5bb21eed89945a8da97857f980b1f85a06dc07df47b25475b9173f23e82ce8f8"
+      },
+      {
+        "path": "same_failed_scope_retry",
+        "value": "CONDITIONAL_UNQUALIFIED"
+      },
+      {
+        "path": "scope",
+        "value": "PORTABLE_ACTUAL_OWNER_CLI_PROCESS_CRASH_ONLY"
+      },
+      {
+        "path": "source_sha256.source-peers/native-runtime/skills/implementaudit/scripts/compaction-audit-pending.py",
+        "value": "729f7eb108b30647bf62e19d71be4cd10e41486af020a6dc69b8aa6295d8aee5"
+      },
+      {
+        "path": "source_sha256.source-peers/native-runtime/skills/implementaudit/scripts/compaction-result-observation.py",
+        "value": "a68145e62a0a81dfb02fc48f72cefaf3740e499bf6b85bd70f5d30cc64a038c1"
+      },
+      {
+        "path": "source_sha256.source-peers/native-runtime/skills/implementaudit/scripts/compaction-source-owner-codex-app.py",
+        "value": "5bb21eed89945a8da97857f980b1f85a06dc07df47b25475b9173f23e82ce8f8"
+      },
+      {
+        "path": "source_sha256.source-peers/native-runtime/skills/implementaudit/scripts/host-session-binding.py",
+        "value": "f024cd50b4e5cdd3b93f16fe1d0489952a534a0a5f880c842c14afc897ac2bc7"
+      }
+    ]
+  },
+  {
+    "start_line": 1868,
+    "end_line": 1868,
+    "fields": [
+      {
+        "path": "authority",
+        "value": "NONE"
+      },
+      {
+        "path": "host_activation_proven",
+        "value": false
+      },
+      {
+        "path": "native_JOIN_consumption",
+        "value": "UNPROVED"
+      },
+      {
+        "path": "native_lifecycle",
+        "value": "NOT_CLAIMED"
+      },
+      {
+        "path": "source_sha256.source-peers/native-runtime/skills/implementaudit/scripts/compaction-audit-pending.py",
+        "value": "729f7eb108b30647bf62e19d71be4cd10e41486af020a6dc69b8aa6295d8aee5"
+      },
+      {
+        "path": "source_sha256.source-peers/native-runtime/skills/implementaudit/scripts/compaction-result-observation.py",
+        "value": "a68145e62a0a81dfb02fc48f72cefaf3740e499bf6b85bd70f5d30cc64a038c1"
+      },
+      {
+        "path": "source_sha256.source-peers/native-runtime/skills/implementaudit/scripts/compaction-source-owner-codex-app.py",
+        "value": "5bb21eed89945a8da97857f980b1f85a06dc07df47b25475b9173f23e82ce8f8"
+      },
+      {
+        "path": "source_sha256.source-peers/native-runtime/skills/implementaudit/scripts/host-session-binding.py",
+        "value": "f024cd50b4e5cdd3b93f16fe1d0489952a534a0a5f880c842c14afc897ac2bc7"
+      }
+    ]
+  },
+  {
+    "start_line": 1894,
+    "end_line": 1894,
+    "fields": [
+      {
+        "path": "native_JOIN_consumption",
+        "value": "UNPROVED"
+      },
+      {
+        "path": "native_activation",
+        "value": "UNPROVED"
+      },
+      {
+        "path": "scope",
+        "value": "PORTABLE_COMPOSITION_ONLY"
+      }
+    ]
+  },
+  {
+    "start_line": 1895,
+    "end_line": 1895,
+    "fields": [
+      {
+        "path": "native_authority",
+        "value": false
+      },
+      {
+        "path": "scope",
+        "value": "ACTUAL_DELIVERY_CAPTURE_ONLY"
+      }
+    ]
+  },
+  {
+    "start_line": 2273,
+    "end_line": 2273,
+    "fields": [
+      {
+        "path": "native_admission",
+        "value": "NOT_ESTABLISHED"
+      },
+      {
+        "path": "scope",
+        "value": "CURRENT_ENGINE_HISTORICAL_SIX_SOURCE_INPUTS"
+      }
+    ]
+  },
+  {
+    "start_line": 2314,
+    "end_line": 2314,
+    "fields": [
+      {
+        "path": "authority",
+        "value": "NONE"
+      },
+      {
+        "path": "canonical_conversion",
+        "value": "NOT_PERFORMED"
+      },
+      {
+        "path": "dist_coverage",
+        "value": [
+          "UNACQUIRED",
+          "UNACQUIRED"
+        ]
+      },
+      {
+        "path": "evidence_semantics",
+        "value": "NODE_AND_WHOLE_PROCESS_ONLY; TRANSITIVE_OUTPUT_ARTIFACT_SEMANTICS_UNQUALIFIED; EXPLICIT_DECLARED_INPUT_OUTPUT_OBSERVATIONS_ONLY; NO_INTERNAL_EVENT_CUSTODY"
+      },
+      {
+        "path": "record_coverage",
+        "value": [
+          "DECLARED_INPUT_OUTPUT_OBSERVATIONS_V3",
+          "DECLARED_INPUT_OUTPUT_OBSERVATIONS_V3"
+        ]
+      },
+      {
+        "path": "repro_artifact_coverage",
+        "value": [
+          "NOT_REQUESTED",
+          "NOT_REQUESTED"
+        ]
+      },
+      {
+        "path": "retirement",
+        "value": "NOT_PERFORMED"
+      },
+      {
+        "path": "stdin_coverage",
+        "value": [
+          "EMPTY_PIPE",
+          "EMPTY_PIPE"
+        ]
+      }
+    ]
+  },
+  {
+    "start_line": 2317,
+    "end_line": 2317,
+    "fields": [
+      {
+        "path": "authority",
+        "value": "NONE"
+      },
+      {
+        "path": "canonical_conversion",
+        "value": "NOT_PERFORMED"
+      },
+      {
+        "path": "dist_coverage",
+        "value": [
+          "UNACQUIRED",
+          "UNACQUIRED"
+        ]
+      },
+      {
+        "path": "evidence_semantics",
+        "value": "NODE_AND_WHOLE_PROCESS_ONLY; TRANSITIVE_OUTPUT_ARTIFACT_SEMANTICS_UNQUALIFIED; EXPLICIT_DECLARED_INPUT_OUTPUT_OBSERVATIONS_ONLY; NO_INTERNAL_EVENT_CUSTODY"
+      },
+      {
+        "path": "record_coverage",
+        "value": [
+          "DECLARED_INPUT_OUTPUT_OBSERVATIONS_V3",
+          "DECLARED_INPUT_OUTPUT_OBSERVATIONS_V3"
+        ]
+      },
+      {
+        "path": "repro_artifact_coverage",
+        "value": [
+          "NOT_REQUESTED",
+          "NOT_REQUESTED"
+        ]
+      },
+      {
+        "path": "retirement",
+        "value": "NOT_PERFORMED"
+      },
+      {
+        "path": "stdin_coverage",
+        "value": [
+          "EMPTY_PIPE",
+          "EMPTY_PIPE"
+        ]
+      }
+    ]
+  },
+  {
+    "start_line": 2322,
+    "end_line": 2322,
+    "fields": [
+      {
+        "path": "authority",
+        "value": "NONE"
+      },
+      {
+        "path": "canonical_conversion",
+        "value": "NOT_PERFORMED"
+      },
+      {
+        "path": "dist_coverage",
+        "value": [
+          "UNACQUIRED",
+          "UNACQUIRED"
+        ]
+      },
+      {
+        "path": "evidence_semantics",
+        "value": "NODE_AND_WHOLE_PROCESS_ONLY; TRANSITIVE_OUTPUT_ARTIFACT_SEMANTICS_UNQUALIFIED; EXPLICIT_DECLARED_INPUT_OUTPUT_OBSERVATIONS_ONLY; NO_INTERNAL_EVENT_CUSTODY"
+      },
+      {
+        "path": "record_coverage",
+        "value": [
+          "DECLARED_INPUT_OUTPUT_OBSERVATIONS_V3",
+          "DECLARED_INPUT_OUTPUT_OBSERVATIONS_V3"
+        ]
+      },
+      {
+        "path": "repro_artifact_coverage",
+        "value": [
+          "NOT_REQUESTED",
+          "NOT_REQUESTED"
+        ]
+      },
+      {
+        "path": "retirement",
+        "value": "NOT_PERFORMED"
+      },
+      {
+        "path": "stdin_coverage",
+        "value": [
+          "EMPTY_PIPE",
+          "EMPTY_PIPE"
+        ]
+      }
+    ]
+  },
+  {
+    "start_line": 2503,
+    "end_line": 2503,
+    "fields": [
+      {
+        "path": "scope",
+        "value": "CONSTRUCTED_LAUNCH_VECTOR_ONLY"
+      }
+    ]
+  },
+  {
+    "start_line": 5281,
+    "end_line": 5863,
+    "fields": [
+      {
+        "path": "scope",
+        "value": "STRUCTURAL_SYNTHETIC_FIXTURE_ONLY"
+      },
+      {
+        "path": "results[0].independent_guard_results.native_object_spine",
+        "value": "NO_REJECTION"
+      },
+      {
+        "path": "results[0].independent_guard_expectations.native_object_spine",
+        "value": "NO_REJECTION"
+      },
+      {
+        "path": "results[1].independent_guard_results.native_object_spine",
+        "value": "NO_REJECTION"
+      },
+      {
+        "path": "results[1].independent_guard_expectations.native_object_spine",
+        "value": "NO_REJECTION"
+      },
+      {
+        "path": "results[2].independent_guard_results.native_object_spine",
+        "value": "NO_REJECTION"
+      },
+      {
+        "path": "results[2].independent_guard_expectations.native_object_spine",
+        "value": "NO_REJECTION"
+      },
+      {
+        "path": "results[3].independent_guard_results.native_object_spine",
+        "value": "NO_REJECTION"
+      },
+      {
+        "path": "results[3].independent_guard_expectations.native_object_spine",
+        "value": "NO_REJECTION"
+      },
+      {
+        "path": "results[4].independent_guard_results.native_object_spine",
+        "value": "NO_REJECTION"
+      },
+      {
+        "path": "results[4].independent_guard_expectations.native_object_spine",
+        "value": "NO_REJECTION"
+      },
+      {
+        "path": "results[5].independent_guard_results.native_object_spine",
+        "value": "NO_REJECTION"
+      },
+      {
+        "path": "results[5].independent_guard_expectations.native_object_spine",
+        "value": "NO_REJECTION"
+      },
+      {
+        "path": "results[6].independent_guard_results.native_object_spine",
+        "value": "FAIL"
+      },
+      {
+        "path": "results[6].independent_guard_expectations.native_object_spine",
+        "value": "FAIL"
+      },
+      {
+        "path": "results[7].independent_guard_results.native_object_spine",
+        "value": "FAIL"
+      },
+      {
+        "path": "results[7].independent_guard_expectations.native_object_spine",
+        "value": "FAIL"
+      },
+      {
+        "path": "results[8].independent_guard_results.native_object_spine",
+        "value": "FAIL"
+      },
+      {
+        "path": "results[8].independent_guard_expectations.native_object_spine",
+        "value": "FAIL"
+      },
+      {
+        "path": "results[9].independent_guard_results.native_object_spine",
+        "value": "FAIL"
+      },
+      {
+        "path": "results[9].independent_guard_expectations.native_object_spine",
+        "value": "FAIL"
+      },
+      {
+        "path": "results[10].independent_guard_results.native_object_spine",
+        "value": "NO_REJECTION"
+      },
+      {
+        "path": "results[10].independent_guard_expectations.native_object_spine",
+        "value": "NO_REJECTION"
+      },
+      {
+        "path": "results[11].independent_guard_results.native_object_spine",
+        "value": "NO_REJECTION"
+      },
+      {
+        "path": "results[11].independent_guard_expectations.native_object_spine",
+        "value": "NO_REJECTION"
+      },
+      {
+        "path": "results[12].independent_guard_results.native_object_spine",
+        "value": "NO_REJECTION"
+      },
+      {
+        "path": "results[12].independent_guard_expectations.native_object_spine",
+        "value": "NO_REJECTION"
+      },
+      {
+        "path": "results[13].independent_guard_results.native_object_spine",
+        "value": "FAIL"
+      },
+      {
+        "path": "results[13].independent_guard_expectations.native_object_spine",
+        "value": "FAIL"
+      },
+      {
+        "path": "results[14].independent_guard_results.native_object_spine",
+        "value": "FAIL"
+      },
+      {
+        "path": "results[14].independent_guard_expectations.native_object_spine",
+        "value": "FAIL"
+      },
+      {
+        "path": "results[15].independent_guard_results.native_object_spine",
+        "value": "NO_REJECTION"
+      },
+      {
+        "path": "results[15].independent_guard_expectations.native_object_spine",
+        "value": "NO_REJECTION"
+      },
+      {
+        "path": "results[16].independent_guard_results.native_object_spine",
+        "value": "NO_REJECTION"
+      },
+      {
+        "path": "results[16].independent_guard_expectations.native_object_spine",
+        "value": "NO_REJECTION"
+      },
+      {
+        "path": "results[17].independent_guard_results.native_object_spine",
+        "value": "NO_REJECTION"
+      },
+      {
+        "path": "results[17].independent_guard_expectations.native_object_spine",
+        "value": "NO_REJECTION"
+      },
+      {
+        "path": "results[18].independent_guard_results.native_object_spine",
+        "value": "NO_REJECTION"
+      },
+      {
+        "path": "results[18].independent_guard_expectations.native_object_spine",
+        "value": "NO_REJECTION"
+      },
+      {
+        "path": "results[19].independent_guard_results.native_object_spine",
+        "value": "FAIL"
+      },
+      {
+        "path": "results[19].independent_guard_expectations.native_object_spine",
+        "value": "FAIL"
+      },
+      {
+        "path": "results[20].independent_guard_results.native_object_spine",
+        "value": "FAIL"
+      },
+      {
+        "path": "results[20].independent_guard_expectations.native_object_spine",
+        "value": "FAIL"
+      },
+      {
+        "path": "results[21].independent_guard_results.native_object_spine",
+        "value": "FAIL"
+      },
+      {
+        "path": "results[21].independent_guard_expectations.native_object_spine",
+        "value": "FAIL"
+      },
+      {
+        "path": "results[22].independent_guard_results.native_object_spine",
+        "value": "FAIL"
+      },
+      {
+        "path": "results[22].independent_guard_expectations.native_object_spine",
+        "value": "FAIL"
+      },
+      {
+        "path": "results[23].independent_guard_results.native_object_spine",
+        "value": "NO_REJECTION"
+      },
+      {
+        "path": "results[23].independent_guard_expectations.native_object_spine",
+        "value": "NO_REJECTION"
+      },
+      {
+        "path": "results[24].independent_guard_results.native_object_spine",
+        "value": "NO_REJECTION"
+      },
+      {
+        "path": "results[24].independent_guard_expectations.native_object_spine",
+        "value": "NO_REJECTION"
+      },
+      {
+        "path": "results[25].independent_guard_results.native_object_spine",
+        "value": "NO_REJECTION"
+      },
+      {
+        "path": "results[25].independent_guard_expectations.native_object_spine",
+        "value": "NO_REJECTION"
+      },
+      {
+        "path": "decisions.material.proof_scope",
+        "value": "STRUCTURAL_SYNTHETIC_FIXTURE_ONLY"
+      },
+      {
+        "path": "decisions.material.semantic_evidence",
+        "value": "NOT_OBSERVED"
+      },
+      {
+        "path": "decisions.material.retirement",
+        "value": "WITHHELD_NO_READBACK"
+      },
+      {
+        "path": "decisions.material.implementation_readiness",
+        "value": "NOT_ESTABLISHED"
+      },
+      {
+        "path": "decisions.cheap.proof_scope",
+        "value": "STRUCTURAL_SYNTHETIC_FIXTURE_ONLY"
+      },
+      {
+        "path": "decisions.cheap.semantic_evidence",
+        "value": "NOT_OBSERVED"
+      },
+      {
+        "path": "decisions.cheap.retirement",
+        "value": "WITHHELD_NO_READBACK"
+      },
+      {
+        "path": "decisions.cheap.implementation_readiness",
+        "value": "NOT_ESTABLISHED"
+      },
+      {
+        "path": "decisions.no-residual.proof_scope",
+        "value": "STRUCTURAL_SYNTHETIC_FIXTURE_ONLY"
+      },
+      {
+        "path": "decisions.no-residual.semantic_evidence",
+        "value": "NOT_OBSERVED"
+      },
+      {
+        "path": "decisions.no-residual.retirement",
+        "value": "WITHHELD_NO_READBACK"
+      },
+      {
+        "path": "decisions.no-residual.implementation_readiness",
+        "value": "NOT_ESTABLISHED"
+      },
+      {
+        "path": "decisions.compact-sufficient.proof_scope",
+        "value": "STRUCTURAL_SYNTHETIC_FIXTURE_ONLY"
+      },
+      {
+        "path": "decisions.compact-sufficient.semantic_evidence",
+        "value": "NOT_OBSERVED"
+      },
+      {
+        "path": "decisions.compact-sufficient.retirement",
+        "value": "WITHHELD_NO_READBACK"
+      },
+      {
+        "path": "decisions.compact-sufficient.implementation_readiness",
+        "value": "NOT_ESTABLISHED"
+      },
+      {
+        "path": "decisions.content-unavailable.proof_scope",
+        "value": "STRUCTURAL_SYNTHETIC_FIXTURE_ONLY"
+      },
+      {
+        "path": "decisions.content-unavailable.semantic_evidence",
+        "value": "NOT_OBSERVED"
+      },
+      {
+        "path": "decisions.content-unavailable.retirement",
+        "value": "WITHHELD_NO_READBACK"
+      },
+      {
+        "path": "decisions.content-unavailable.implementation_readiness",
+        "value": "NOT_ESTABLISHED"
+      },
+      {
+        "path": "decisions.transfer-no-readback.proof_scope",
+        "value": "STRUCTURAL_SYNTHETIC_FIXTURE_ONLY"
+      },
+      {
+        "path": "decisions.transfer-no-readback.semantic_evidence",
+        "value": "NOT_OBSERVED"
+      },
+      {
+        "path": "decisions.transfer-no-readback.retirement",
+        "value": "WITHHELD_NO_READBACK"
+      },
+      {
+        "path": "decisions.transfer-no-readback.implementation_readiness",
+        "value": "NOT_ESTABLISHED"
+      },
+      {
+        "path": "old_26_46_admission_populations_executed",
+        "value": false
+      },
+      {
+        "path": "semantic_receiver_execution",
+        "value": "NOT_RUN"
+      },
+      {
+        "path": "independent_semantic_evaluation",
+        "value": "NOT_RUN"
+      },
+      {
+        "path": "native_execution",
+        "value": "NOT_RUN"
+      }
+    ]
+  },
+  {
+    "start_line": 6699,
+    "end_line": 6699,
+    "fields": [
+      {
+        "path": "native_collection_invoked",
+        "value": false
+      },
+      {
+        "path": "source_qualification",
+        "value": false
+      }
+    ]
+  },
+  {
+    "start_line": 6794,
+    "end_line": 6794,
+    "fields": [
+      {
+        "path": "scope",
+        "value": "ACTUAL_WINDOWS_DISPOSABLE_ROOT_CONTROLS_NOT_NATIVE_ACCEPTANCE"
+      }
+    ]
+  },
+  {
+    "start_line": 6825,
+    "end_line": 6825,
+    "fields": [
+      {
+        "path": "enforcement_available",
+        "value": false
+      }
+    ]
+  },
+  {
+    "start_line": 6826,
+    "end_line": 6826,
+    "fields": [
+      {
+        "path": "enforcement_available",
+        "value": false
+      }
+    ]
+  },
+  {
+    "start_line": 6859,
+    "end_line": 6859,
+    "fields": [
+      {
+        "path": "scope",
+        "value": "CONSTRUCTED_REPOSITORY_CONTROLS_NOT_NATIVE_ACCEPTANCE_OR_BUDGET"
+      }
+    ]
+  },
+  {
+    "start_line": 6977,
+    "end_line": 6977,
+    "fields": [
+      {
+        "path": "scope",
+        "value": "SOURCE_ONLY_NO_NATIVE_CREDIT"
+      },
+      {
+        "path": "source_sha256.bounded_native_reader.py",
+        "value": "1f72979eb39138d999843c127893c8dbeba97cc8c5546b19c3725758011df5a6"
+      },
+      {
+        "path": "source_sha256.codex-recovery-native-reader.py",
+        "value": "a6cb50e4926b106400864755599c096ab0b7236e7d5368184dbde9117fb35d06"
+      }
+    ]
+  },
+  {
+    "start_line": 6998,
+    "end_line": 6998,
+    "fields": [
+      {
+        "path": "scope",
+        "value": "SOURCE_INTERFACE_AND_OWNED_STATIC_SECURITY_FIXTURES_WITH_INJECTED_CURRENTNESS"
+      },
+      {
+        "path": "native_admission",
+        "value": "NOT_ESTABLISHED"
+      },
+      {
+        "path": "canonical_claim_mutations",
+        "value": 0
+      },
+      {
+        "path": "fixed_readonly_claim_calls",
+        "value": 0
+      },
+      {
+        "path": "sources.test-support/native-operational-source-history/skills/implementaudit/scripts/claim-run.sh.fixture",
+        "value": "07e09843b2831149dc43e5f0dc458e82ae5cf9614b116393ac774ddea19390c7"
+      },
+      {
+        "path": "sources.test-support/native-operational-source-history/skills/implementaudit/scripts/validate-run-root.sh.fixture",
+        "value": "fe005aea40d8eb2ea860c62f0caf1fb78ba678381ab6444e4f7b8202e82b77e5"
+      },
+      {
+        "path": "sources.skills/implementaudit/scripts/claim-run-rotation.py",
+        "value": "d7595f6f6c8f8fdad76c202b188c68ed8ccba60d49fb3ab8085650de629150f7"
+      },
+      {
+        "path": "sources.skills/implementaudit/scripts/rotate-canonical-state.py",
+        "value": "008d63f41e647c85fa0b2d7ce3d8ceb02e5d4a587dd5a6213969446fb62a9a08"
+      },
+      {
+        "path": "sources.skills/implementaudit/scripts/canonical_hot_projection.py",
+        "value": "6ff0fe3414f1f5af67f5cdb099062985852adabb81669acff864a625727d6254"
+      },
+      {
+        "path": "sources.skills/implementaudit/scripts/canonical_custody.py",
+        "value": "d52369e56c9e06d0b10b43ddffbae8f353c37b53aac8f7642bbaea356c31a389"
+      }
+    ]
+  },
+  {
+    "start_line": 7015,
+    "end_line": 7015,
+    "fields": [
+      {
+        "path": "scope",
+        "value": "SOURCE_INTERFACE_AND_OWNED_STATIC_SECURITY_FIXTURES_WITH_INJECTED_CURRENTNESS"
+      },
+      {
+        "path": "native_admission",
+        "value": "NOT_ESTABLISHED"
+      },
+      {
+        "path": "canonical_claim_mutations",
+        "value": 0
+      },
+      {
+        "path": "fixed_readonly_claim_calls",
+        "value": 1
+      },
+      {
+        "path": "sources.test-support/native-operational-source-history/skills/implementaudit/scripts/claim-run.sh.fixture",
+        "value": "07e09843b2831149dc43e5f0dc458e82ae5cf9614b116393ac774ddea19390c7"
+      },
+      {
+        "path": "sources.test-support/native-operational-source-history/skills/implementaudit/scripts/validate-run-root.sh.fixture",
+        "value": "fe005aea40d8eb2ea860c62f0caf1fb78ba678381ab6444e4f7b8202e82b77e5"
+      },
+      {
+        "path": "sources.skills/implementaudit/scripts/claim-run-rotation.py",
+        "value": "d7595f6f6c8f8fdad76c202b188c68ed8ccba60d49fb3ab8085650de629150f7"
+      },
+      {
+        "path": "sources.skills/implementaudit/scripts/rotate-canonical-state.py",
+        "value": "008d63f41e647c85fa0b2d7ce3d8ceb02e5d4a587dd5a6213969446fb62a9a08"
+      },
+      {
+        "path": "sources.skills/implementaudit/scripts/canonical_hot_projection.py",
+        "value": "6ff0fe3414f1f5af67f5cdb099062985852adabb81669acff864a625727d6254"
+      },
+      {
+        "path": "sources.skills/implementaudit/scripts/canonical_custody.py",
+        "value": "d52369e56c9e06d0b10b43ddffbae8f353c37b53aac8f7642bbaea356c31a389"
+      },
+      {
+        "path": "operative_controls[2].native_currentness",
+        "value": "NOT_ESTABLISHED"
+      }
+    ]
+  },
+  {
+    "start_line": 7025,
+    "end_line": 7025,
+    "fields": [
+      {
+        "path": "scope",
+        "value": "SOURCE_INTERFACE_AND_OWNED_STATIC_SECURITY_FIXTURES_WITH_INJECTED_CURRENTNESS"
+      },
+      {
+        "path": "native_admission",
+        "value": "NOT_ESTABLISHED"
+      },
+      {
+        "path": "canonical_claim_mutations",
+        "value": 0
+      },
+      {
+        "path": "fixed_readonly_claim_calls",
+        "value": 1
+      },
+      {
+        "path": "sources.test-support/native-operational-source-history/skills/implementaudit/scripts/claim-run.sh.fixture",
+        "value": "07e09843b2831149dc43e5f0dc458e82ae5cf9614b116393ac774ddea19390c7"
+      },
+      {
+        "path": "sources.test-support/native-operational-source-history/skills/implementaudit/scripts/validate-run-root.sh.fixture",
+        "value": "fe005aea40d8eb2ea860c62f0caf1fb78ba678381ab6444e4f7b8202e82b77e5"
+      },
+      {
+        "path": "sources.skills/implementaudit/scripts/claim-run-rotation.py",
+        "value": "d7595f6f6c8f8fdad76c202b188c68ed8ccba60d49fb3ab8085650de629150f7"
+      },
+      {
+        "path": "sources.skills/implementaudit/scripts/rotate-canonical-state.py",
+        "value": "008d63f41e647c85fa0b2d7ce3d8ceb02e5d4a587dd5a6213969446fb62a9a08"
+      },
+      {
+        "path": "sources.skills/implementaudit/scripts/canonical_hot_projection.py",
+        "value": "6ff0fe3414f1f5af67f5cdb099062985852adabb81669acff864a625727d6254"
+      },
+      {
+        "path": "sources.skills/implementaudit/scripts/canonical_custody.py",
+        "value": "d52369e56c9e06d0b10b43ddffbae8f353c37b53aac8f7642bbaea356c31a389"
+      },
+      {
+        "path": "operative_controls[0].native_currentness",
+        "value": "NOT_ESTABLISHED"
+      }
+    ]
+  },
+  {
+    "start_line": 7032,
+    "end_line": 7032,
+    "fields": [
+      {
+        "path": "scope",
+        "value": "SOURCE_INTERFACE_AND_OWNED_STATIC_SECURITY_FIXTURES_WITH_INJECTED_CURRENTNESS"
+      },
+      {
+        "path": "native_admission",
+        "value": "NOT_ESTABLISHED"
+      },
+      {
+        "path": "canonical_claim_mutations",
+        "value": 0
+      },
+      {
+        "path": "fixed_readonly_claim_calls",
+        "value": 0
+      },
+      {
+        "path": "sources.test-support/native-operational-source-history/skills/implementaudit/scripts/claim-run.sh.fixture",
+        "value": "07e09843b2831149dc43e5f0dc458e82ae5cf9614b116393ac774ddea19390c7"
+      },
+      {
+        "path": "sources.test-support/native-operational-source-history/skills/implementaudit/scripts/validate-run-root.sh.fixture",
+        "value": "fe005aea40d8eb2ea860c62f0caf1fb78ba678381ab6444e4f7b8202e82b77e5"
+      },
+      {
+        "path": "sources.skills/implementaudit/scripts/claim-run-rotation.py",
+        "value": "d7595f6f6c8f8fdad76c202b188c68ed8ccba60d49fb3ab8085650de629150f7"
+      },
+      {
+        "path": "sources.skills/implementaudit/scripts/rotate-canonical-state.py",
+        "value": "008d63f41e647c85fa0b2d7ce3d8ceb02e5d4a587dd5a6213969446fb62a9a08"
+      },
+      {
+        "path": "sources.skills/implementaudit/scripts/canonical_hot_projection.py",
+        "value": "6ff0fe3414f1f5af67f5cdb099062985852adabb81669acff864a625727d6254"
+      },
+      {
+        "path": "sources.skills/implementaudit/scripts/canonical_custody.py",
+        "value": "d52369e56c9e06d0b10b43ddffbae8f353c37b53aac8f7642bbaea356c31a389"
+      }
+    ]
+  },
+  {
+    "start_line": 7039,
+    "end_line": 7039,
+    "fields": [
+      {
+        "path": "scope",
+        "value": "SOURCE_INTERFACE_AND_OWNED_STATIC_SECURITY_FIXTURES_WITH_INJECTED_CURRENTNESS"
+      },
+      {
+        "path": "native_admission",
+        "value": "NOT_ESTABLISHED"
+      },
+      {
+        "path": "canonical_claim_mutations",
+        "value": 0
+      },
+      {
+        "path": "fixed_readonly_claim_calls",
+        "value": 0
+      },
+      {
+        "path": "sources.test-support/native-operational-source-history/skills/implementaudit/scripts/claim-run.sh.fixture",
+        "value": "07e09843b2831149dc43e5f0dc458e82ae5cf9614b116393ac774ddea19390c7"
+      },
+      {
+        "path": "sources.test-support/native-operational-source-history/skills/implementaudit/scripts/validate-run-root.sh.fixture",
+        "value": "fe005aea40d8eb2ea860c62f0caf1fb78ba678381ab6444e4f7b8202e82b77e5"
+      },
+      {
+        "path": "sources.skills/implementaudit/scripts/claim-run-rotation.py",
+        "value": "d7595f6f6c8f8fdad76c202b188c68ed8ccba60d49fb3ab8085650de629150f7"
+      },
+      {
+        "path": "sources.skills/implementaudit/scripts/rotate-canonical-state.py",
+        "value": "008d63f41e647c85fa0b2d7ce3d8ceb02e5d4a587dd5a6213969446fb62a9a08"
+      },
+      {
+        "path": "sources.skills/implementaudit/scripts/canonical_hot_projection.py",
+        "value": "6ff0fe3414f1f5af67f5cdb099062985852adabb81669acff864a625727d6254"
+      },
+      {
+        "path": "sources.skills/implementaudit/scripts/canonical_custody.py",
+        "value": "d52369e56c9e06d0b10b43ddffbae8f353c37b53aac8f7642bbaea356c31a389"
+      }
+    ]
+  },
+  {
+    "start_line": 7070,
+    "end_line": 7070,
+    "fields": [
+      {
+        "path": "observation_limit",
+        "value": "SNAPSHOT_ONLY_NOT_LAUNCH_EXCLUSION"
+      },
+      {
+        "path": "scope",
+        "value": "EPHEMERAL_CI_BWRAP_POLICY_OBSERVATION_ONLY"
+      }
+    ]
+  }
+]

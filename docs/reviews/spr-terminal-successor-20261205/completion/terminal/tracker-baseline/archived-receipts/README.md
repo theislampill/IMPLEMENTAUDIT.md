@@ -1,0 +1,5 @@
+# Exact current tracker receiving inputs
+
+Each `*.gzip-base64.json` is a lossless text container for the named full receiving file. Decode `payload_gzip_base64` from Base64, decompress it with gzip, then require the declared `original_bytes` and `original_sha256` before using the recovered UTF-8 contents. Compression uses mtime0 and does not change the original file's bytes. The outer publication manifest binds each container as delivered; its inner fields bind the original full response serialization.
+
+The four complete census pages contain all 339 current tracker records and bodies at the independent baseline cutoff. Other containers preserve the complete received proper-subject and SPR-comment populations and the bounded registry/reference contracts. Compact reports/indexes are adjacent. These are newly acquired current tracker receiving inputs, not recovery of the older unavailable focused qualification archive. The old raw-archive limitation and unknown upload outcomes are unchanged.

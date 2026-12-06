@@ -1,0 +1,30 @@
+{
+  "repository": "theislampill/IMPLEMENTAUDIT.md",
+  "run_id": 47573637067,
+  "job_id": 145841899170,
+  "run_attempt": 1,
+  "tool": "mcp__codex_apps__github_fetch_workflow_job_logs",
+  "tool_is_error": false,
+  "tool_top_level_keys": [
+    "content",
+    "structuredContent",
+    "isError"
+  ],
+  "tool_structured_content_keys": [
+    "content"
+  ],
+  "encoding_scope": "Exact UTF-8 serialization of dedicated tool decoded log string; no separately acquired original HTTP-byte archive",
+  "bytes": 710105,
+  "decoded_characters": 710007,
+  "lines": 7086,
+  "sha256": "3aaa7d97296ea9c88a92ccff7a88b23fcd7160f574cdb6f9f67e1e29b51552d9",
+  "bom_preserved": true,
+  "internal_nul_count": 1,
+  "ends_with_newline": true,
+  "first_line": "\ufeff2026-12-05T21:52:34.7653104Z Current runner version: '2.338.2'",
+  "last_line": "2026-12-06T00:27:48.6795343Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/",
+  "received_no_later_than_utc": "2026-12-06T04:32:37.451062+00:00",
+  "raw_wrapper_file": "job-145841899170-logs.json",
+  "raw_wrapper_bytes": 730740,
+  "raw_wrapper_sha256": "68221b9ae1f0c047acdbd7ce8e3aa92962aa4c3ff3ec20b1a0d48f8ebfaaafd7"
+}

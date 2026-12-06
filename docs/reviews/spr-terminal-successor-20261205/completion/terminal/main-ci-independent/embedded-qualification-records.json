@@ -1,0 +1,14 @@
+[
+  {
+    "line": 2486,
+    "prefix": "actual stdout\\u0000tail",
+    "value": {
+      "bytes": 37253693,
+      "limit": 8388608,
+      "native_authority": false,
+      "result": "REFUSED_OVER_BOUND",
+      "runtime": false,
+      "scope": "CURRENT_RECURSIVE_SOURCE_ONLY"
+    }
+  }
+]

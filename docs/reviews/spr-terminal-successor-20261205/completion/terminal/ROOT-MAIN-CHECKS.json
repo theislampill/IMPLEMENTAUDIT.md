@@ -1,0 +1,35 @@
+{
+  "scope": "Root separately acquired existing canonical terminal evidence; no rerun. Independent final report received separately.",
+  "recorded_at_utc": "2026-12-06T04:37:24.446910+00:00",
+  "checks": {
+    "run_completed_success": true,
+    "run_event_head_attempt": true,
+    "complete_one_job": true,
+    "job_identity_success": true,
+    "all_13_steps_success": true,
+    "actual_checkout_command": true,
+    "git_log_return": true,
+    "actual_git_tree": true,
+    "ordered_parents": true,
+    "workflow_one_canonical": true,
+    "log_one_canonical_group": true,
+    "log_terminal_marker": true,
+    "root_independent_complete_log_equal": true,
+    "log_expected_identity": true,
+    "log_preserves_bom_nul_lf": true,
+    "artifact_collection_empty": true,
+    "main_unchanged": true,
+    "c5_literals_preserved": true,
+    "policy_literals_preserved": true
+  },
+  "log": {
+    "bytes": 710105,
+    "lines": 7086,
+    "sha256": "3aaa7d97296ea9c88a92ccff7a88b23fcd7160f574cdb6f9f67e1e29b51552d9",
+    "git_blob_sha1": "2ffa8b61677990ae43120fa65aca8409c38ddc08",
+    "source": "complete connector-decoded UTF-8 job log; no original HTTP-byte archive claim"
+  },
+  "run_id": 47573637067,
+  "job_id": 145841899170,
+  "standalone_json_records": 50
+}

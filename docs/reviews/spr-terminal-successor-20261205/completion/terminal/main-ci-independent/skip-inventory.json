@@ -1,0 +1,683 @@
+{
+  "summary_count": 49,
+  "sum_reported_skipped_occurrences": 198,
+  "named_skip_count": 38,
+  "named_reason_counts": {
+    "Windows typed-store read-only control": 1,
+    "Windows PE product metadata boundary": 1,
+    "Windows registered installation boundary": 1,
+    "WindowsApps physical-path boundary": 1,
+    "fixed current provider data input absent; no provider-scope credit": 1,
+    "fixed current provider data input absent; no provider-layout credit": 1,
+    "needs --baseline-v10-loader <integrated V10 loader>": 1,
+    "needs --baseline-loader <8754 loader>": 1,
+    "actual Windows file receiving control": 1,
+    "full pinned packet is supplied only for custody integration": 4,
+    "private preparation supplied only for exact receiving integration": 1,
+    "actual Windows handles are required": 13,
+    "Windows handle/launch control; no native credit on other platforms": 9,
+    "Windows handle-directory query control": 1,
+    "Windows metadata-only junction race control": 1
+  },
+  "summaries": [
+    {
+      "line": 449,
+      "skipped": 1,
+      "preceding_3": [
+        "2026-12-05T21:55:57.2542198Z ----------------------------------------------------------------------",
+        "2026-12-05T21:55:57.2542796Z Ran 30 tests in 8.205s",
+        "2026-12-05T21:55:57.2543053Z "
+      ]
+    },
+    {
+      "line": 455,
+      "skipped": 1,
+      "preceding_3": [
+        "2026-12-05T21:56:07.0856759Z ----------------------------------------------------------------------",
+        "2026-12-05T21:56:07.0857132Z Ran 32 tests in 3.397s",
+        "2026-12-05T21:56:07.0857285Z "
+      ]
+    },
+    {
+      "line": 797,
+      "skipped": 3,
+      "preceding_3": [
+        "2026-12-05T22:06:45.3122309Z ----------------------------------------------------------------------",
+        "2026-12-05T22:06:45.3122839Z Ran 40 tests in 19.357s",
+        "2026-12-05T22:06:45.3122996Z "
+      ]
+    },
+    {
+      "line": 886,
+      "skipped": 3,
+      "preceding_3": [
+        "2026-12-05T22:07:40.2912417Z ----------------------------------------------------------------------",
+        "2026-12-05T22:07:40.2913010Z Ran 14 tests in 0.001s",
+        "2026-12-05T22:07:40.2913261Z "
+      ]
+    },
+    {
+      "line": 1080,
+      "skipped": 14,
+      "preceding_3": [
+        "2026-12-05T22:32:45.0000764Z ----------------------------------------------------------------------",
+        "2026-12-05T22:32:45.0001187Z Ran 18 tests in 0.478s",
+        "2026-12-05T22:32:45.0001564Z "
+      ]
+    },
+    {
+      "line": 1085,
+      "skipped": 7,
+      "preceding_3": [
+        "2026-12-05T22:32:45.0918163Z ----------------------------------------------------------------------",
+        "2026-12-05T22:32:45.0918787Z Ran 7 tests in 0.000s",
+        "2026-12-05T22:32:45.0919036Z "
+      ]
+    },
+    {
+      "line": 1095,
+      "skipped": 6,
+      "preceding_3": [
+        "2026-12-05T22:32:45.8682607Z ----------------------------------------------------------------------",
+        "2026-12-05T22:32:45.8683037Z Ran 6 tests in 0.000s",
+        "2026-12-05T22:32:45.8683208Z "
+      ]
+    },
+    {
+      "line": 1100,
+      "skipped": 2,
+      "preceding_3": [
+        "2026-12-05T22:32:46.4847676Z ----------------------------------------------------------------------",
+        "2026-12-05T22:32:46.4848250Z Ran 7 tests in 0.497s",
+        "2026-12-05T22:32:46.4848479Z "
+      ]
+    },
+    {
+      "line": 1105,
+      "skipped": 1,
+      "preceding_3": [
+        "2026-12-05T22:32:46.8542287Z ----------------------------------------------------------------------",
+        "2026-12-05T22:32:46.8542857Z Ran 32 tests in 0.273s",
+        "2026-12-05T22:32:46.8543036Z "
+      ]
+    },
+    {
+      "line": 1141,
+      "skipped": 30,
+      "preceding_3": [
+        "2026-12-05T22:33:11.9966208Z ----------------------------------------------------------------------",
+        "2026-12-05T22:33:11.9966734Z Ran 55 tests in 3.074s",
+        "2026-12-05T22:33:11.9966939Z "
+      ]
+    },
+    {
+      "line": 1175,
+      "skipped": 11,
+      "preceding_3": [
+        "2026-12-05T22:33:13.0889606Z ----------------------------------------------------------------------",
+        "2026-12-05T22:33:13.0890220Z Ran 11 tests in 0.000s",
+        "2026-12-05T22:33:13.0890443Z "
+      ]
+    },
+    {
+      "line": 1180,
+      "skipped": 4,
+      "preceding_3": [
+        "2026-12-05T22:33:13.4839708Z ----------------------------------------------------------------------",
+        "2026-12-05T22:33:13.4840289Z Ran 5 tests in 0.274s",
+        "2026-12-05T22:33:13.4840501Z "
+      ]
+    },
+    {
+      "line": 1357,
+      "skipped": 2,
+      "preceding_3": [
+        "2026-12-05T22:39:23.8018933Z ----------------------------------------------------------------------",
+        "2026-12-05T22:39:23.8019443Z Ran 89 tests in 13.225s",
+        "2026-12-05T22:39:23.8019654Z "
+      ]
+    },
+    {
+      "line": 1389,
+      "skipped": 2,
+      "preceding_3": [
+        "2026-12-05T22:39:36.8495807Z ----------------------------------------------------------------------",
+        "2026-12-05T22:39:36.8496342Z Ran 27 tests in 12.765s",
+        "2026-12-05T22:39:36.8496771Z "
+      ]
+    },
+    {
+      "line": 2228,
+      "skipped": 1,
+      "preceding_3": [
+        "2026-12-05T22:49:21.3319194Z ----------------------------------------------------------------------",
+        "2026-12-05T22:49:21.3319812Z Ran 15 tests in 0.752s",
+        "2026-12-05T22:49:21.3320073Z "
+      ]
+    },
+    {
+      "line": 2349,
+      "skipped": 1,
+      "preceding_3": [
+        "2026-12-05T23:44:34.9315355Z ----------------------------------------------------------------------",
+        "2026-12-05T23:44:34.9315935Z Ran 40 tests in 2.709s",
+        "2026-12-05T23:44:34.9316173Z "
+      ]
+    },
+    {
+      "line": 2410,
+      "skipped": 1,
+      "preceding_3": [
+        "2026-12-05T23:45:59.7812650Z ----------------------------------------------------------------------",
+        "2026-12-05T23:45:59.7813108Z Ran 11 tests in 0.650s",
+        "2026-12-05T23:45:59.7813304Z "
+      ]
+    },
+    {
+      "line": 2415,
+      "skipped": 1,
+      "preceding_3": [
+        "2026-12-05T23:46:00.7825999Z ----------------------------------------------------------------------",
+        "2026-12-05T23:46:00.7826869Z Ran 5 tests in 0.363s",
+        "2026-12-05T23:46:00.7827213Z "
+      ]
+    },
+    {
+      "line": 2420,
+      "skipped": 2,
+      "preceding_3": [
+        "2026-12-05T23:46:02.3191850Z ----------------------------------------------------------------------",
+        "2026-12-05T23:46:02.3192446Z Ran 11 tests in 0.902s",
+        "2026-12-05T23:46:02.3192708Z "
+      ]
+    },
+    {
+      "line": 2430,
+      "skipped": 3,
+      "preceding_3": [
+        "2026-12-05T23:46:08.7159590Z ----------------------------------------------------------------------",
+        "2026-12-05T23:46:08.7160094Z Ran 28 tests in 1.918s",
+        "2026-12-05T23:46:08.7160302Z "
+      ]
+    },
+    {
+      "line": 2435,
+      "skipped": 1,
+      "preceding_3": [
+        "2026-12-05T23:46:09.8689570Z ----------------------------------------------------------------------",
+        "2026-12-05T23:46:09.8690548Z Ran 10 tests in 0.507s",
+        "2026-12-05T23:46:09.8690947Z "
+      ]
+    },
+    {
+      "line": 2440,
+      "skipped": 3,
+      "preceding_3": [
+        "2026-12-05T23:46:22.8610585Z ----------------------------------------------------------------------",
+        "2026-12-05T23:46:22.8611235Z Ran 35 tests in 12.350s",
+        "2026-12-05T23:46:22.8611705Z "
+      ]
+    },
+    {
+      "line": 2445,
+      "skipped": 2,
+      "preceding_3": [
+        "2026-12-05T23:46:25.3008571Z ----------------------------------------------------------------------",
+        "2026-12-05T23:46:25.3009159Z Ran 25 tests in 1.798s",
+        "2026-12-05T23:46:25.3009386Z "
+      ]
+    },
+    {
+      "line": 2450,
+      "skipped": 3,
+      "preceding_3": [
+        "2026-12-05T23:46:28.4952418Z ----------------------------------------------------------------------",
+        "2026-12-05T23:46:28.4953225Z Ran 22 tests in 2.556s",
+        "2026-12-05T23:46:28.4953587Z "
+      ]
+    },
+    {
+      "line": 2455,
+      "skipped": 1,
+      "preceding_3": [
+        "2026-12-05T23:46:30.1897778Z ----------------------------------------------------------------------",
+        "2026-12-05T23:46:30.1898425Z Ran 10 tests in 1.050s",
+        "2026-12-05T23:46:30.1898680Z "
+      ]
+    },
+    {
+      "line": 2460,
+      "skipped": 1,
+      "preceding_3": [
+        "2026-12-05T23:46:32.8041153Z ----------------------------------------------------------------------",
+        "2026-12-05T23:46:32.8042020Z Ran 7 tests in 1.703s",
+        "2026-12-05T23:46:32.8042232Z "
+      ]
+    },
+    {
+      "line": 2465,
+      "skipped": 1,
+      "preceding_3": [
+        "2026-12-05T23:46:35.3149916Z ----------------------------------------------------------------------",
+        "2026-12-05T23:46:35.3150655Z Ran 10 tests in 1.871s",
+        "2026-12-05T23:46:35.3150968Z "
+      ]
+    },
+    {
+      "line": 2470,
+      "skipped": 1,
+      "preceding_3": [
+        "2026-12-05T23:46:37.5873409Z ----------------------------------------------------------------------",
+        "2026-12-05T23:46:37.5874154Z Ran 10 tests in 1.633s",
+        "2026-12-05T23:46:37.5874450Z "
+      ]
+    },
+    {
+      "line": 2480,
+      "skipped": 1,
+      "preceding_3": [
+        "2026-12-05T23:46:43.4000551Z ----------------------------------------------------------------------",
+        "2026-12-05T23:46:43.4001277Z Ran 13 tests in 1.445s",
+        "2026-12-05T23:46:43.4001751Z "
+      ]
+    },
+    {
+      "line": 2485,
+      "skipped": 2,
+      "preceding_3": [
+        "2026-12-05T23:46:48.6159307Z ----------------------------------------------------------------------",
+        "2026-12-05T23:46:48.6159779Z Ran 28 tests in 4.571s",
+        "2026-12-05T23:46:48.6159964Z "
+      ]
+    },
+    {
+      "line": 2491,
+      "skipped": 1,
+      "preceding_3": [
+        "2026-12-05T23:47:15.3741252Z ----------------------------------------------------------------------",
+        "2026-12-05T23:47:15.3742061Z Ran 14 tests in 25.855s",
+        "2026-12-05T23:47:15.3742326Z "
+      ]
+    },
+    {
+      "line": 2496,
+      "skipped": 1,
+      "preceding_3": [
+        "2026-12-05T23:47:19.8940722Z ----------------------------------------------------------------------",
+        "2026-12-05T23:47:19.8941564Z Ran 19 tests in 3.863s",
+        "2026-12-05T23:47:19.8941835Z "
+      ]
+    },
+    {
+      "line": 2501,
+      "skipped": 1,
+      "preceding_3": [
+        "2026-12-05T23:47:26.0318478Z ----------------------------------------------------------------------",
+        "2026-12-05T23:47:26.0319386Z Ran 14 tests in 5.486s",
+        "2026-12-05T23:47:26.0319747Z "
+      ]
+    },
+    {
+      "line": 2508,
+      "skipped": 1,
+      "preceding_3": [
+        "2026-12-05T23:47:27.5477508Z ----------------------------------------------------------------------",
+        "2026-12-05T23:47:27.5478127Z Ran 8 tests in 1.143s",
+        "2026-12-05T23:47:27.5478384Z "
+      ]
+    },
+    {
+      "line": 2513,
+      "skipped": 1,
+      "preceding_3": [
+        "2026-12-05T23:47:29.1745276Z ----------------------------------------------------------------------",
+        "2026-12-05T23:47:29.1745860Z Ran 6 tests in 0.992s",
+        "2026-12-05T23:47:29.1746083Z "
+      ]
+    },
+    {
+      "line": 2518,
+      "skipped": 1,
+      "preceding_3": [
+        "2026-12-05T23:47:32.1895889Z ----------------------------------------------------------------------",
+        "2026-12-05T23:47:32.1896433Z Ran 10 tests in 2.645s",
+        "2026-12-05T23:47:32.1896618Z "
+      ]
+    },
+    {
+      "line": 2523,
+      "skipped": 1,
+      "preceding_3": [
+        "2026-12-05T23:47:33.9415980Z ----------------------------------------------------------------------",
+        "2026-12-05T23:47:33.9416597Z Ran 9 tests in 1.107s",
+        "2026-12-05T23:47:33.9416891Z "
+      ]
+    },
+    {
+      "line": 2528,
+      "skipped": 1,
+      "preceding_3": [
+        "2026-12-05T23:47:35.8042984Z ----------------------------------------------------------------------",
+        "2026-12-05T23:47:35.8043516Z Ran 9 tests in 1.225s",
+        "2026-12-05T23:47:35.8043721Z "
+      ]
+    },
+    {
+      "line": 2558,
+      "skipped": 11,
+      "preceding_3": [
+        "2026-12-05T23:47:49.1662332Z ----------------------------------------------------------------------",
+        "2026-12-05T23:47:49.1662792Z Ran 28 tests in 1.768s",
+        "2026-12-05T23:47:49.1662984Z "
+      ]
+    },
+    {
+      "line": 6696,
+      "skipped": 5,
+      "preceding_3": [
+        "2026-12-06T00:22:16.9211054Z ----------------------------------------------------------------------",
+        "2026-12-06T00:22:16.9212168Z Ran 20 tests in 4.592s",
+        "2026-12-06T00:22:16.9212520Z "
+      ]
+    },
+    {
+      "line": 6775,
+      "skipped": 13,
+      "preceding_3": [
+        "2026-12-06T00:25:50.5123766Z ----------------------------------------------------------------------",
+        "2026-12-06T00:25:50.5124219Z Ran 13 tests in 0.000s",
+        "2026-12-06T00:25:50.5124544Z "
+      ]
+    },
+    {
+      "line": 6793,
+      "skipped": 13,
+      "preceding_3": [
+        "2026-12-06T00:25:50.7237167Z ----------------------------------------------------------------------",
+        "2026-12-06T00:25:50.7237503Z Ran 13 tests in 0.000s",
+        "2026-12-06T00:25:50.7237645Z "
+      ]
+    },
+    {
+      "line": 6799,
+      "skipped": 11,
+      "preceding_3": [
+        "2026-12-06T00:25:50.9318017Z ----------------------------------------------------------------------",
+        "2026-12-06T00:25:50.9318549Z Ran 11 tests in 0.000s",
+        "2026-12-06T00:25:50.9318765Z "
+      ]
+    },
+    {
+      "line": 6814,
+      "skipped": 8,
+      "preceding_3": [
+        "2026-12-06T00:25:59.6188593Z ----------------------------------------------------------------------",
+        "2026-12-06T00:25:59.6189305Z Ran 30 tests in 2.072s",
+        "2026-12-06T00:25:59.6189608Z "
+      ]
+    },
+    {
+      "line": 6869,
+      "skipped": 5,
+      "preceding_3": [
+        "2026-12-06T00:26:21.3399480Z ----------------------------------------------------------------------",
+        "2026-12-06T00:26:21.3400081Z Ran 12 tests in 1.035s",
+        "2026-12-06T00:26:21.3400297Z "
+      ]
+    },
+    {
+      "line": 6976,
+      "skipped": 9,
+      "preceding_3": [
+        "2026-12-06T00:26:24.6325549Z ----------------------------------------------------------------------",
+        "2026-12-06T00:26:24.6326239Z Ran 102 tests in 3.164s",
+        "2026-12-06T00:26:24.6326735Z "
+      ]
+    },
+    {
+      "line": 7031,
+      "skipped": 1,
+      "preceding_3": [
+        "2026-12-06T00:26:35.4524025Z ----------------------------------------------------------------------",
+        "2026-12-06T00:26:35.4524640Z Ran 1 test in 0.000s",
+        "2026-12-06T00:26:35.4524870Z "
+      ]
+    },
+    {
+      "line": 7038,
+      "skipped": 1,
+      "preceding_3": [
+        "2026-12-06T00:26:35.6805300Z ----------------------------------------------------------------------",
+        "2026-12-06T00:26:35.6805894Z Ran 1 test in 0.000s",
+        "2026-12-06T00:26:35.6806136Z "
+      ]
+    },
+    {
+      "line": 7044,
+      "skipped": 1,
+      "preceding_3": [
+        "2026-12-06T00:26:36.0847784Z ----------------------------------------------------------------------",
+        "2026-12-06T00:26:36.0848551Z Ran 12 tests in 0.192s",
+        "2026-12-06T00:26:36.0848728Z "
+      ]
+    }
+  ],
+  "named_skips": [
+    {
+      "line": 444,
+      "reason": "Windows typed-store read-only control",
+      "text": "2026-12-05T21:55:57.2517927Z test_windows_initial_binding_lookups_preserve_the_store (__main__.BindingHardening.test_windows_initial_binding_lookups_preserve_the_store) ... skipped 'Windows typed-store read-only control'"
+    },
+    {
+      "line": 770,
+      "reason": "Windows PE product metadata boundary",
+      "text": "2026-12-05T22:06:39.2776939Z test_foreign_windows_executable_metadata_is_refused (__main__.ShellCompanionSourceCustody.test_foreign_windows_executable_metadata_is_refused) ... skipped 'Windows PE product metadata boundary'"
+    },
+    {
+      "line": 789,
+      "reason": "Windows registered installation boundary",
+      "text": "2026-12-05T22:06:44.9412165Z test_unregistered_copy_of_python_exe_is_not_an_installation (__main__.ShellCompanionSourceCustody.test_unregistered_copy_of_python_exe_is_not_an_installation) ... skipped 'Windows registered installation boundary'"
+    },
+    {
+      "line": 791,
+      "reason": "WindowsApps physical-path boundary",
+      "text": "2026-12-05T22:06:45.1632559Z test_windowsapps_candidate_is_refused_even_with_python_pe_metadata (__main__.ShellCompanionSourceCustody.test_windowsapps_candidate_is_refused_even_with_python_pe_metadata) ... skipped 'WindowsApps physical-path boundary'"
+    },
+    {
+      "line": 1292,
+      "reason": "fixed current provider data input absent; no provider-scope credit",
+      "text": "2026-12-05T22:39:16.4598452Z Break caught: provider byte substitution reaches producer dispatch. ... skipped 'fixed current provider data input absent; no provider-scope credit'"
+    },
+    {
+      "line": 1294,
+      "reason": "fixed current provider data input absent; no provider-layout credit",
+      "text": "2026-12-05T22:39:16.4602025Z Break caught: the selected real provider is hidden or its alias/modes change. ... skipped 'fixed current provider data input absent; no provider-layout credit'"
+    },
+    {
+      "line": 1383,
+      "reason": "needs --baseline-v10-loader <integrated V10 loader>",
+      "text": "2026-12-05T22:39:36.7764532Z test_stale_v10_loader_keeps_its_exact_tuple (__main__.SourceReceiving.test_stale_v10_loader_keeps_its_exact_tuple) ... skipped 'needs --baseline-v10-loader <integrated V10 loader>'"
+    },
+    {
+      "line": 1384,
+      "reason": "needs --baseline-loader <8754 loader>",
+      "text": "2026-12-05T22:39:36.8413113Z test_stale_v9_loader_cannot_claim_the_actual_builder (__main__.SourceReceiving.test_stale_v9_loader_cannot_claim_the_actual_builder) ... skipped 'needs --baseline-loader <8754 loader>'"
+    },
+    {
+      "line": 2214,
+      "reason": "actual Windows file receiving control",
+      "text": "2026-12-05T22:49:20.5813028Z test_actual_windows_files_and_constructed_value_boundaries (__main__.Original14ReceivingControls.test_actual_windows_files_and_constructed_value_boundaries) ... skipped 'actual Windows file receiving control'"
+    },
+    {
+      "line": 6673,
+      "reason": "full pinned packet is supplied only for custody integration",
+      "text": "2026-12-06T00:22:12.3918096Z test_changed_packet_bytes_are_not_an_accepted_source (__main__.ReaderTests.test_changed_packet_bytes_are_not_an_accepted_source) ... skipped 'full pinned packet is supplied only for custody integration'"
+    },
+    {
+      "line": 6676,
+      "reason": "full pinned packet is supplied only for custody integration",
+      "text": "2026-12-06T00:22:12.5979394Z test_full_source_reader_preserves_action_and_opposite_direction (__main__.ReaderTests.test_full_source_reader_preserves_action_and_opposite_direction) ... skipped 'full pinned packet is supplied only for custody integration'"
+    },
+    {
+      "line": 6679,
+      "reason": "full pinned packet is supplied only for custody integration",
+      "text": "2026-12-06T00:22:12.8405983Z test_later_member_can_be_received_without_retroactive_target (__main__.ReaderTests.test_later_member_can_be_received_without_retroactive_target) ... skipped 'full pinned packet is supplied only for custody integration'"
+    },
+    {
+      "line": 6680,
+      "reason": "private preparation supplied only for exact receiving integration",
+      "text": "2026-12-06T00:22:12.8408748Z test_missing_and_changed_private_input_refused (__main__.ReaderTests.test_missing_and_changed_private_input_refused) ... skipped 'private preparation supplied only for exact receiving integration'"
+    },
+    {
+      "line": 6688,
+      "reason": "full pinned packet is supplied only for custody integration",
+      "text": "2026-12-06T00:22:16.7664908Z test_source_correspondence_rejects_laundered_authority_and_locator (__main__.ReaderTests.test_source_correspondence_rejects_laundered_authority_and_locator) ... skipped 'full pinned packet is supplied only for custody integration'"
+    },
+    {
+      "line": 6776,
+      "reason": "actual Windows handles are required",
+      "text": "2026-12-06T00:25:50.7214324Z test_cached_long_name_does_not_admit_a_short_alias (__main__.WindowsRepositoryReadCostTests.test_cached_long_name_does_not_admit_a_short_alias) ... skipped 'actual Windows handles are required'"
+    },
+    {
+      "line": 6777,
+      "reason": "actual Windows handles are required",
+      "text": "2026-12-06T00:25:50.7216582Z test_cached_parent_metadata_substitution_never_reads_outside_bytes (__main__.WindowsRepositoryReadCostTests.test_cached_parent_metadata_substitution_never_reads_outside_bytes) ... skipped 'actual Windows handles are required'"
+    },
+    {
+      "line": 6778,
+      "reason": "actual Windows handles are required",
+      "text": "2026-12-06T00:25:50.7219113Z test_cached_parent_replacement_is_refused_and_scope_releases_handles (__main__.WindowsRepositoryReadCostTests.test_cached_parent_replacement_is_refused_and_scope_releases_handles) ... skipped 'actual Windows handles are required'"
+    },
+    {
+      "line": 6779,
+      "reason": "actual Windows handles are required",
+      "text": "2026-12-06T00:25:50.7221236Z test_cached_reader_keeps_hardlink_alias_bounds_and_new_transaction_bytes (__main__.WindowsRepositoryReadCostTests.test_cached_reader_keeps_hardlink_alias_bounds_and_new_transaction_bytes) ... skipped 'actual Windows handles are required'"
+    },
+    {
+      "line": 6780,
+      "reason": "actual Windows handles are required",
+      "text": "2026-12-06T00:25:50.7223336Z test_deep_path_fallback_preserves_uncached_bytes_and_cleanup (__main__.WindowsRepositoryReadCostTests.test_deep_path_fallback_preserves_uncached_bytes_and_cleanup) ... skipped 'actual Windows handles are required'"
+    },
+    {
+      "line": 6781,
+      "reason": "actual Windows handles are required",
+      "text": "2026-12-06T00:25:50.7225151Z test_handles_are_bounded_reopened_on_eviction_and_released_on_error (__main__.WindowsRepositoryReadCostTests.test_handles_are_bounded_reopened_on_eviction_and_released_on_error) ... skipped 'actual Windows handles are required'"
+    },
+    {
+      "line": 6782,
+      "reason": "actual Windows handles are required",
+      "text": "2026-12-06T00:25:50.7227036Z test_parent_name_change_after_cached_validation_is_refused_before_read (__main__.WindowsRepositoryReadCostTests.test_parent_name_change_after_cached_validation_is_refused_before_read) ... skipped 'actual Windows handles are required'"
+    },
+    {
+      "line": 6783,
+      "reason": "actual Windows handles are required",
+      "text": "2026-12-06T00:25:50.7228907Z test_payload_buffers_follow_observed_size_and_preserve_EOF_bytes (__main__.WindowsRepositoryReadCostTests.test_payload_buffers_follow_observed_size_and_preserve_EOF_bytes) ... skipped 'actual Windows handles are required'"
+    },
+    {
+      "line": 6784,
+      "reason": "actual Windows handles are required",
+      "text": "2026-12-06T00:25:50.7230504Z test_public_collection_reuses_parent_handles_and_keeps_three_fences (__main__.WindowsRepositoryReadCostTests.test_public_collection_reuses_parent_handles_and_keeps_three_fences) ... skipped 'actual Windows handles are required'"
+    },
+    {
+      "line": 6785,
+      "reason": "actual Windows handles are required",
+      "text": "2026-12-06T00:25:50.7232177Z test_short_observed_size_still_refuses_actual_extra_bytes (__main__.WindowsRepositoryReadCostTests.test_short_observed_size_still_refuses_actual_extra_bytes) ... skipped 'actual Windows handles are required'"
+    },
+    {
+      "line": 6786,
+      "reason": "actual Windows handles are required",
+      "text": "2026-12-06T00:25:50.7233594Z test_strong_ancestry_reuses_names_but_keeps_fresh_metadata (__main__.WindowsRepositoryReadCostTests.test_strong_ancestry_reuses_names_but_keeps_fresh_metadata) ... skipped 'actual Windows handles are required'"
+    },
+    {
+      "line": 6787,
+      "reason": "actual Windows handles are required",
+      "text": "2026-12-06T00:25:50.7234969Z test_strong_reader_refuses_a_preexisting_hardlink (__main__.WindowsRepositoryReadCostTests.test_strong_reader_refuses_a_preexisting_hardlink) ... skipped 'actual Windows handles are required'"
+    },
+    {
+      "line": 6788,
+      "reason": "actual Windows handles are required",
+      "text": "2026-12-06T00:25:50.7236290Z test_weak_ancestor_retains_descendant_name_rechecks (__main__.WindowsRepositoryReadCostTests.test_weak_ancestor_retains_descendant_name_rechecks) ... skipped 'actual Windows handles are required'"
+    },
+    {
+      "line": 6876,
+      "reason": "Windows handle/launch control; no native credit on other platforms",
+      "text": "2026-12-06T00:26:21.4926761Z test_changed_binary_refuses_before_launch (test_current_source_owner.CurrentSourceContract.test_changed_binary_refuses_before_launch) ... skipped 'Windows handle/launch control; no native credit on other platforms'"
+    },
+    {
+      "line": 6879,
+      "reason": "Windows handle/launch control; no native credit on other platforms",
+      "text": "2026-12-06T00:26:21.4934630Z test_exact_physical_range_refuses_changed_bytes_offset_and_identity (test_current_source_owner.CurrentSourceContract.test_exact_physical_range_refuses_changed_bytes_offset_and_identity) ... skipped 'Windows handle/launch control; no native credit on other platforms'"
+    },
+    {
+      "line": 6883,
+      "reason": "Windows handle/launch control; no native credit on other platforms",
+      "text": "2026-12-06T00:26:21.4942785Z test_growth_is_rejected_without_reading_surplus (test_review_repairs.ReviewRepairs.test_growth_is_rejected_without_reading_surplus) ... skipped 'Windows handle/launch control; no native credit on other platforms'"
+    },
+    {
+      "line": 6884,
+      "reason": "Windows handle/launch control; no native credit on other platforms",
+      "text": "2026-12-06T00:26:21.4944717Z test_hardlink_refused (test_review_repairs.ReviewRepairs.test_hardlink_refused) ... skipped 'Windows handle/launch control; no native credit on other platforms'"
+    },
+    {
+      "line": 6886,
+      "reason": "Windows handle/launch control; no native credit on other platforms",
+      "text": "2026-12-06T00:26:21.5683601Z test_parent_cannot_be_replaced_while_source_is_held_and_append_remains_usable (test_review_repairs.ReviewRepairs.test_parent_cannot_be_replaced_while_source_is_held_and_append_remains_usable) ... skipped 'Windows handle/launch control; no native credit on other platforms'"
+    },
+    {
+      "line": 6887,
+      "reason": "Windows handle/launch control; no native credit on other platforms",
+      "text": "2026-12-06T00:26:21.5685791Z test_real_short_alias_refused (test_review_repairs.ReviewRepairs.test_real_short_alias_refused) ... skipped 'Windows handle/launch control; no native credit on other platforms'"
+    },
+    {
+      "line": 6891,
+      "reason": "Windows handle/launch control; no native credit on other platforms",
+      "text": "2026-12-06T00:26:21.5698792Z test_native_probe_holds_image_around_complete_transport (test_owner_hooks.LaunchControls.test_native_probe_holds_image_around_complete_transport) ... skipped 'Windows handle/launch control; no native credit on other platforms'"
+    },
+    {
+      "line": 6892,
+      "reason": "Windows handle/launch control; no native credit on other platforms",
+      "text": "2026-12-06T00:26:21.5713387Z test_owned_executable_is_immutable_through_launch (test_owner_hooks.LaunchControls.test_owned_executable_is_immutable_through_launch) ... skipped 'Windows handle/launch control; no native credit on other platforms'"
+    },
+    {
+      "line": 6893,
+      "reason": "Windows handle/launch control; no native credit on other platforms",
+      "text": "2026-12-06T00:26:21.5715656Z test_system_tool_selection_ignores_cwd_and_path (test_owner_hooks.LaunchControls.test_system_tool_selection_ignores_cwd_and_path) ... skipped 'Windows handle/launch control; no native credit on other platforms'"
+    },
+    {
+      "line": 7026,
+      "reason": "Windows handle-directory query control",
+      "text": "2026-12-06T00:26:35.4522368Z test_multiple_pages_unicode_names_and_population_bound (__main__.HandleQueryControls.test_multiple_pages_unicode_names_and_population_bound) ... skipped 'Windows handle-directory query control'"
+    },
+    {
+      "line": 7033,
+      "reason": "Windows metadata-only junction race control",
+      "text": "2026-12-06T00:26:35.6803753Z test_held_empty_parent_never_enumerates_peer (__main__.DirectoryRaceControl.test_held_empty_parent_never_enumerates_peer) ... skipped 'Windows metadata-only junction race control'"
+    }
+  ],
+  "explicit_non_unittest_skip_lines": [
+    {
+      "line": 3039,
+      "text": "2026-12-05T23:53:32.1447975Z RUNTIME_EXECUTABLE_PARENT_JUNCTION=SKIP:non-windows"
+    },
+    {
+      "line": 3041,
+      "text": "2026-12-05T23:53:48.4734264Z REDERIVER_HOST_ROOT_JUNCTION=SKIP:not-windows"
+    },
+    {
+      "line": 4211,
+      "text": "2026-12-05T23:55:19.9218556Z PROVISIONAL-ROOT-CASE-ALIAS=SKIP:not-windows"
+    },
+    {
+      "line": 4212,
+      "text": "2026-12-05T23:55:19.9219044Z PROVISIONAL-ROOT-JUNCTION=SKIP:not-windows"
+    },
+    {
+      "line": 5977,
+      "text": "2026-12-06T00:02:39.7509922Z SKIP Windows containment controls: non-Windows host"
+    },
+    {
+      "line": 5978,
+      "text": "2026-12-06T00:02:39.7510295Z SKIP Windows interlock containment controls: non-Windows host"
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "state": "TERMINAL_RECEIVING_CHECKS",
+  "checked_utc": "2026-12-06T04:33:49.837570+00:00",
+  "scope": "Existing post-merge canonical occurrence only; no acceptance or closure authority",
+  "run_id": 47573637067,
+  "run_attempt": 1,
+  "previous_attempt_url": null,
+  "run_status": "completed",
+  "run_conclusion": "success",
+  "job_id": 145841899170,
+  "job_status": "completed",
+  "job_conclusion": "success",
+  "jobs_total": 1,
+  "jobs_returned": 1,
+  "jobs_collection_complete": true,
+  "steps_returned": 13,
+  "all_steps_completed_success": true,
+  "independent_steps_common_fields_equal": true,
+  "step_wrapper_scope": "Wrapper omits timestamps; complete run/jobs payload supplies them",
+  "logged_checkout_line": 141,
+  "logged_checkout": "e8019e861e547e620f4ec81785692e51e8836d80",
+  "git_log_readbacks": [
+    {
+      "command_line": 216,
+      "value_line": 217,
+      "sha": "e8019e861e547e620f4ec81785692e51e8836d80"
+    }
+  ],
+  "git_commit_subject_matches_logged_checkout": true,
+  "expected_main_matches_logged_checkout": true,
+  "actual_git_tree": "10add80dd026b95bb15c5c4931fca5d66cb3c10c",
+  "required_tree_matches": true,
+  "actual_ordered_parents": [
+    "0fd508bff44abfcbf1056b5bb717192c32768ece",
+    "14e0a2ee387a482684011c270d3fbd62d2a24536"
+  ],
+  "required_ordered_parents_match": true,
+  "candidate_tree_matches_actual_tree": true,
+  "canonical_run_group_lines": [
+    359
+  ],
+  "canonical_terminal_lines": [
+    7065
+  ],
+  "canonical_outer_group_count": 1,
+  "canonical_terminal_marker_count": 1,
+  "workflow_canonical_run_count": 1,
+  "canonical_step_success": true,
+  "verifier_errexit_pipefail": true,
+  "workflow_blob": "70eaada7bb373e6021f3ab1a284b51533edaa769",
+  "workflow_bytes": 3268,
+  "workflow_sha256": "5b104072ab75e582fbc50990651f22b22c151816dc4d0564d38a7a673a214330",
+  "verifier_blob": "cc4d076f4874e93f478db97675555cc373929540",
+  "registry_observations": [
+    {
+      "line": 7045,
+      "text": "check-validation-registry: ok (91 tests; one canonical CI route)"
+    },
+    {
+      "line": 7046,
+      "text": "check-validation-registry: ok (91 tests; one canonical CI route)"
+    }
+  ],
+  "artifacts_total": 0,
+  "artifacts_returned": 0,
+  "artifact_collection_complete": true,
+  "log_bytes": 710105,
+  "log_sha256": "3aaa7d97296ea9c88a92ccff7a88b23fcd7160f574cdb6f9f67e1e29b51552d9",
+  "decoded_log_exactly_matches_wrapper": true,
+  "standalone_json_records": 50,
+  "standalone_single_line_records": 47,
+  "standalone_multiline_records": 3,
+  "json_count_scope": "Standalone timestamp-stripped JSON records only; embedded fixture JSON is additional and is received separately. No claim that 50 counts every nested/embedded JSON dictionary.",
+  "unittest_skip_summary_count": 49,
+  "reported_unittest_skip_occurrences": 198,
+  "named_skip_messages": 38,
+  "distinct_named_skip_reasons": 15,
+  "explicit_non_unittest_skip_messages": 6,
+  "terminal_report_file": "TERMINAL-MAIN-CI-REVIEW.md",
+  "terminal_report_bytes": 25105,
+  "terminal_report_sha256": "7b495711c986b02c9d9ca367648132b2557d621d63403bcd61d9029ca481f06b",
+  "final_payload_integrity_verified_utc": "2026-12-06T04:36:17.140951+00:00",
+  "bounded_receiving_verdict": "Complete successful main canonical occurrence received at exact required checkout/tree/ordered parents, with all declared inner qualifications retained; no accepting or closure authority."
+}

@@ -1,0 +1,78 @@
+[
+  {
+    "line": 366,
+    "text": "verify-readme-diagrams-rendered: NOT_APPLICABLE (no diagram projection change)"
+  },
+  {
+    "line": 720,
+    "text": "plugin-install.test: ok (staged-copy proof only; no native host discovery/import claim)"
+  },
+  {
+    "line": 1609,
+    "text": "installed-mode-portability: 45/45 (modeled platform metadata; no native Windows qualification)"
+  },
+  {
+    "line": 1750,
+    "text": "PASS constructed-attribution-remains-host-unproved"
+  },
+  {
+    "line": 2165,
+    "text": "r53-amendment-discriminators: 30 paired discriminator checks passed at constructed/portable fixture scope"
+  },
+  {
+    "line": 2166,
+    "text": "native-work-graph: exact canonical/peer source pair; installed constructed intake and closing fences; no native fallback"
+  },
+  {
+    "line": 2168,
+    "text": "native-work-graph: held-out selected PREP/SIB; real subprocess outputs consumed; ADMIT remains BLOCKED"
+  },
+  {
+    "line": 2169,
+    "text": "native-work-graph: matched no-dispatch control rejected; no native campaign or host prevention claim"
+  },
+  {
+    "line": 2170,
+    "text": "native-work-graph: unchanged donor coverage checker accepts both identical-facts projections at consistency scope only"
+  },
+  {
+    "line": 2319,
+    "text": "verifier obligation read populations: actual checkout EXCEEDED_BOUND grep-tree:d59aa22daa309f61, grep-tree:e30a90d3ca35abbd; completeness INCOMPLETE_UNVERIFIED_READ_SCOPE"
+  },
+  {
+    "line": 2486,
+    "text": "actual stdout\u0000tail{\"bytes\": 37253693, \"limit\": 8388608, \"native_authority\": false, \"result\": \"REFUSED_OVER_BOUND\", \"runtime\": false, \"scope\": \"CURRENT_RECURSIVE_SOURCE_ONLY\"}"
+  },
+  {
+    "line": 2686,
+    "text": "  [OK] H20c terminal-state-unverified"
+  },
+  {
+    "line": 2702,
+    "text": "  [OK] H32 foreign-lane-pid-unverified"
+  },
+  {
+    "line": 5280,
+    "text": "custody/projection controls: 7/7; synthetic maintained-consumer scope only"
+  },
+  {
+    "line": 5967,
+    "text": "PASS successor-review-unqualified-owner-before-execution"
+  },
+  {
+    "line": 6063,
+    "text": "nonterminal-yield-cases: ok (178 record controls; native Stop UNVERIFIED)"
+  },
+  {
+    "line": 6697,
+    "text": "R0038 default contract bank: eleven pinned dependencies; FIXTURE ONLY"
+  },
+  {
+    "line": 6698,
+    "text": "C08-R3-C2 Windows stage matrix: NOT_APPLICABLE on POSIX; typed export refusal and no-effect control retained"
+  },
+  {
+    "line": 6700,
+    "text": "DE07 Windows export: NOT_APPLICABLE on POSIX; typed refusal and no-effect control retained"
+  }
+]
