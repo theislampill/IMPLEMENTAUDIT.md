@@ -1,0 +1,31 @@
+{
+  "command": [
+    "env",
+    "TMPDIR=/workspace/scratch/28f6f8f7c32b/evidence/package-review/work/temporary",
+    "bash",
+    "/workspace/scratch/28f6f8f7c32b/IMPLEMENTAUDIT.md/scripts/install-plugin-from-release.sh",
+    "--asset",
+    "/workspace/scratch/28f6f8f7c32b/evidence/focused-package/artifacts/IMPLEMENTAUDIT.plugin.zip",
+    "--checksum",
+    "/workspace/scratch/28f6f8f7c32b/evidence/focused-package/artifacts/CHECKSUMS.txt",
+    "--host",
+    "codex",
+    "--host-root",
+    "/workspace/scratch/28f6f8f7c32b/evidence/package-review/work/codex-plugin",
+    "--version",
+    "0.4.0"
+  ],
+  "cwd": "/workspace/scratch/28f6f8f7c32b/IMPLEMENTAUDIT.md",
+  "environment_overrides": {
+    "PATH_prefix": "/workspace/scratch/28f6f8f7c32b/build-env/bin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "GIT_OPTIONAL_LOCKS": "0"
+  },
+  "started_utc": "2026-12-06T10:39:17.823908+00:00",
+  "exit_code": 0,
+  "timeout": false,
+  "elapsed_seconds": 0.230882,
+  "completed_utc": "2026-12-06T10:39:18.054819+00:00",
+  "stdout_path": "/workspace/scratch/28f6f8f7c32b/evidence/package-review/logs/copy-codex-plugin.stdout.log",
+  "stderr_path": "/workspace/scratch/28f6f8f7c32b/evidence/package-review/logs/copy-codex-plugin.stderr.log"
+}

@@ -1,0 +1,83 @@
+{
+  "status": "WRAPPER_SUCCESSOR_FOCUSED_PASS_FINAL_COMPOSITION_HELD",
+  "baseline": "61cd36886d3857f9897f15b4b80185257396834f",
+  "coordinator_head_at_handback": "597bf832e3a3388246d93ffddf0d90ce69616157",
+  "previous_manifest_sha256": "943a2bffb7f006259d08908768dde15ea811855a044cb3bb86530cb89c069b35",
+  "source_files": [
+    {
+      "path": "scripts/package-contract.py",
+      "bytes": 55181,
+      "sha256": "8e25f4bfda586c36b8df7031c38eefdf9c5f79b7a9ff1bb055f75ca4b7b399d0",
+      "previous_bytes": 55181,
+      "previous_sha256": "8e25f4bfda586c36b8df7031c38eefdf9c5f79b7a9ff1bb055f75ca4b7b399d0",
+      "changed_from_previous": false
+    },
+    {
+      "path": "scripts/build-release-asset.sh",
+      "bytes": 29348,
+      "sha256": "af427508b62e5de8235b98d04f14ecb24bf4e7b38b9104a90ff79d0f890a5909",
+      "previous_bytes": 29407,
+      "previous_sha256": "ff22936cb014647e3ea6884e88de65c6cd97a1d9930171fdae205be300adf708",
+      "changed_from_previous": true
+    },
+    {
+      "path": "fixtures/package-contract/source_boundary_test.py",
+      "bytes": 28849,
+      "sha256": "8d3f9e580db650d0e2ea7265644d73e1a10fd7997b90efa0e4b63648215224b3",
+      "previous_bytes": 27738,
+      "previous_sha256": "335051ffa235d20b48a348c2aa0035d336c44f13ac28b4b4e5680c17a243c229",
+      "changed_from_previous": true
+    },
+    {
+      "path": "tests/package-contract.test.sh",
+      "bytes": 15089,
+      "sha256": "5df28eb89dc5fd0640e51a18326d1c534d585cc5d174d5f1b1c5078ce4591398",
+      "previous_bytes": 15089,
+      "previous_sha256": "5df28eb89dc5fd0640e51a18326d1c534d585cc5d174d5f1b1c5078ce4591398",
+      "changed_from_previous": false
+    }
+  ],
+  "qualification": {
+    "command": "PATH=\"/workspace/scratch/28f6f8f7c32b/build-env/bin:$PATH\" bash tests/package-contract.test.sh",
+    "exit_code": 0,
+    "source_boundary_tests": 14,
+    "source_boundary_seconds": 52.406,
+    "metadata_path_type_cells": 20,
+    "added_explicit_output_wrapper_calls": 40,
+    "added_check_wrapper_calls": 20,
+    "installed_mode_controls": 45,
+    "compression_unit_controls": 11,
+    "canonical_or_composed_qualification": false
+  },
+  "evidence": [
+    {
+      "path": "package-contract.log",
+      "bytes": 9580,
+      "sha256": "4a570e9dfd5e41601dc33afef11a415f18328dee42dbdb6115e495fb9bdcf1db"
+    },
+    {
+      "path": "source.diff",
+      "bytes": 27138,
+      "sha256": "e3ad06663b78649da2660989ddc66c1dfb73fdce2ca01e691028c22a15d01fab"
+    },
+    {
+      "path": "successor.diff",
+      "bytes": 4463,
+      "sha256": "d78d93614287651abac5f80b8d9d423905072003d37a3969ba28589b69e80c80"
+    },
+    {
+      "path": "syntax-diff-check.json",
+      "bytes": 469,
+      "sha256": "d404b197ebbdcf56a1fa8120570a5261cbe69adb0ff7ce2818a4b599354c51a7"
+    }
+  ],
+  "independent_wrapper_receipt": {
+    "path": "/workspace/scratch/28f6f8f7c32b/evidence/metadata-wrapper-review/wrapper-results.json",
+    "bytes": 493156,
+    "sha256": "aa03741a816671dc5d5db1f134cfa824efa7a08dcdd207a7c49e0525a40e0437",
+    "status": "PASS_SUCCESSOR_WRAPPER_WITH_PRESERVED_ORIGINAL_GAP",
+    "old_gap_observations": 16,
+    "candidate_refusals": 60,
+    "scope": "Actual release-wrapper call-order delta; isolated Linux/POSIX real Git; no canonical builds or acceptance"
+  }
+}

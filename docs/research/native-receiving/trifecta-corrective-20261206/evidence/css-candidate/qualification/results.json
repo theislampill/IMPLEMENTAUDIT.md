@@ -1,0 +1,42 @@
+[
+  {
+    "command": [
+      "bash",
+      "tests/action-selection-contract.test.sh"
+    ],
+    "exit_code": 0,
+    "seconds": 74.401,
+    "log": "/workspace/scratch/28f6f8f7c32b/evidence/css-candidate/qualification/action-selection-contract.test.sh.log",
+    "source_freeze": "../SOURCE-FREEZE.json"
+  },
+  {
+    "command": [
+      "bash",
+      "fixtures/semantic-preservation/test-cases.sh"
+    ],
+    "exit_code": 0,
+    "seconds": 0.239,
+    "log": "/workspace/scratch/28f6f8f7c32b/evidence/css-candidate/qualification/test-cases.sh.log",
+    "source_freeze": "../SOURCE-FREEZE.json"
+  },
+  {
+    "command": [
+      "bash",
+      "tests/lean-discipline.test.sh"
+    ],
+    "exit_code": 0,
+    "seconds": 11.351,
+    "log": "/workspace/scratch/28f6f8f7c32b/evidence/css-candidate/qualification/lean-discipline.test.sh.log",
+    "source_freeze": "../SOURCE-FREEZE.json"
+  },
+  {
+    "command": [
+      "bash",
+      "tests/plan-quality-contract.test.sh"
+    ],
+    "exit_code": 0,
+    "seconds": 0.65,
+    "log": "/workspace/scratch/28f6f8f7c32b/evidence/css-candidate/qualification/plan-quality-contract.test.sh.log",
+    "source_freeze": "../SOURCE-FREEZE.json"
+  }
+]

@@ -666,8 +666,6 @@ fi
 
 trap 'if [ -n "${cleanup_dir:-}" ]; then rm -rf "$cleanup_dir"; fi' EXIT
 
-mkdir -p "$out_dir"
-bash scripts/check-package-contract.sh
 "${py_cmd[@]}" scripts/package-contract.py --build "$out_dir"
 bash scripts/write-release-checksums.sh --all "$out_dir" "$out_dir/CHECKSUMS.txt"
 "${py_cmd[@]}" scripts/package-contract.py --verify-artifact \

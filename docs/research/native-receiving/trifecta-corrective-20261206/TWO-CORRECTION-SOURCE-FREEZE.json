@@ -1,0 +1,47 @@
+{
+  "baseline_commit": "61cd36886d3857f9897f15b4b80185257396834f",
+  "published_parent": "597bf832e3a3388246d93ffddf0d90ce69616157",
+  "status": "PRE_JOIN_TWO_CORRECTION_SOURCE_FREEZE",
+  "source_files": [
+    {
+      "path": "scripts/package-contract.py",
+      "bytes": 55181,
+      "sha256": "8e25f4bfda586c36b8df7031c38eefdf9c5f79b7a9ff1bb055f75ca4b7b399d0"
+    },
+    {
+      "path": "scripts/build-release-asset.sh",
+      "bytes": 29348,
+      "sha256": "af427508b62e5de8235b98d04f14ecb24bf4e7b38b9104a90ff79d0f890a5909"
+    },
+    {
+      "path": "fixtures/package-contract/source_boundary_test.py",
+      "bytes": 28849,
+      "sha256": "8d3f9e580db650d0e2ea7265644d73e1a10fd7997b90efa0e4b63648215224b3"
+    },
+    {
+      "path": "skills/implementaudit/references/planning-depth.md",
+      "bytes": 29049,
+      "sha256": "7e2b1d13feeab10fcc72ce018f79943acc874f9d69255ca6727f646ab108b292"
+    },
+    {
+      "path": "scripts/check-action-selection-contract.sh",
+      "bytes": 58556,
+      "sha256": "8a7e2fb43e8dcdb249ad2122e16d2640f0be5ffa985a49b8777995cd161aa648"
+    },
+    {
+      "path": "tests/action-selection-contract.test.sh",
+      "bytes": 65457,
+      "sha256": "4f19eed285a7bdd36a66d0b60bbb6c8df45c12f0f788f2c788bdb0aa2c417bc8"
+    },
+    {
+      "path": "fixtures/audit-action-selection/material-decisions.md",
+      "bytes": 7881,
+      "sha256": "6b3931e1e79206f6f8c72a35df4f81b7754fed9d6c5ebedaa6adccdc6afe37b3"
+    }
+  ],
+  "canonical_qualification": false,
+  "integration": false,
+  "supplemental_accepts": 0,
+  "verified_closures": 0,
+  "pending": "Final qualified BWP/AMA then additive exact producer succession and composed qualification."
+}

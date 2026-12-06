@@ -1,0 +1,23 @@
+{
+  "command": [
+    "bash",
+    "/workspace/scratch/28f6f8f7c32b/IMPLEMENTAUDIT.md/scripts/write-release-checksums.sh",
+    "--check",
+    "--all",
+    "/workspace/scratch/28f6f8f7c32b/evidence/focused-package/artifacts",
+    "/workspace/scratch/28f6f8f7c32b/evidence/focused-package/artifacts/CHECKSUMS.txt"
+  ],
+  "cwd": "/workspace/scratch/28f6f8f7c32b/IMPLEMENTAUDIT.md",
+  "environment_overrides": {
+    "PATH_prefix": "/workspace/scratch/28f6f8f7c32b/build-env/bin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "GIT_OPTIONAL_LOCKS": "0"
+  },
+  "started_utc": "2026-12-06T10:38:34.433500+00:00",
+  "exit_code": 0,
+  "timeout": false,
+  "elapsed_seconds": 0.029429,
+  "completed_utc": "2026-12-06T10:38:34.462968+00:00",
+  "stdout_path": "/workspace/scratch/28f6f8f7c32b/evidence/package-review/logs/checksum-check.stdout.log",
+  "stderr_path": "/workspace/scratch/28f6f8f7c32b/evidence/package-review/logs/checksum-check.stderr.log"
+}

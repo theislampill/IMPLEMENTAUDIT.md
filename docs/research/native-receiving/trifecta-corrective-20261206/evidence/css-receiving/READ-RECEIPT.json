@@ -1,0 +1,340 @@
+{
+  "status": "COMPLETE_BOUNDED_RECEIVING",
+  "receiver": "/root/css_receiving",
+  "source_base": {
+    "commit": "61cd36886d3857f9897f15b4b80185257396834f",
+    "tree": "804317bcbc30b4437eef8a7014f55caf565527a7"
+  },
+  "read_inputs": [
+    {
+      "path": "recovery/Trifecta-Corrective-Successor-Commission.md",
+      "bytes": 28216,
+      "sha256": "0b0a8e2253862ae3817af7e47cca4f6eedf8bbab0f21c7438d3a4d1c93fd07ad",
+      "semantic_read_scope": "complete"
+    },
+    {
+      "path": "recovery/00-READ-ME.md",
+      "bytes": 6454,
+      "sha256": "4b924683cdefd45a030da5e9f7470b46a68f3e57effcb7929882cebd0674a38d",
+      "semantic_read_scope": "complete"
+    },
+    {
+      "path": "recovery/handoff/OWNER-DIRECTIVE.md",
+      "bytes": 2942,
+      "sha256": "2bfd887e663288487d5aee59649ec67e56dfbd44049aeb1333a45791220e4967",
+      "semantic_read_scope": "complete"
+    },
+    {
+      "path": "recovery/retrospective/FINDING-CSS-001.md",
+      "bytes": 5666,
+      "sha256": "5a8c8dd84915f68f24b4a0097b348c53c4744887ec559ad01432f6764b6ffa74",
+      "semantic_read_scope": "complete"
+    },
+    {
+      "path": "recovery/retrospective/lanes/law-css/consumer-supplement-F.md",
+      "bytes": 2531,
+      "sha256": "95fff7179a16c052ce7e1abefd9972a3ade5ac9cda7e4e99850f4467f49c826a",
+      "semantic_read_scope": "complete"
+    },
+    {
+      "path": "recovery/retrospective/lanes/law-css/outcome-supplement-F.md",
+      "bytes": 2558,
+      "sha256": "90e92f2e5305bc59c120428e799b9a458e43b6f69b591c11c04a6e6c58005d33",
+      "semantic_read_scope": "complete"
+    },
+    {
+      "path": "recovery/retrospective/lanes/law-css/supplement-F-freeze.json",
+      "bytes": 787,
+      "sha256": "fbc37e584937c4e7105dd94a2979e0bcc845fd1d6c52a7cfcea051ad1caa9ffa",
+      "semantic_read_scope": "complete"
+    },
+    {
+      "path": "recovery/retrospective/lanes/law-css/consumer-output/decisions.md",
+      "bytes": 18666,
+      "sha256": "51b718bd59cad91f0906a15cd4eede701e42a2b1fdccaa2b61821efe729f17b0",
+      "semantic_read_scope": "complete; initial concatenated return was truncated only after this complete response in the following READ-LOG"
+    },
+    {
+      "path": "recovery/retrospective/lanes/law-css/classifier-results.json",
+      "bytes": 4409,
+      "sha256": "f8ecba23296dfb375b932ef3554accc7658391331edafc9c4ffe0c3700218de4",
+      "semantic_read_scope": "complete"
+    },
+    {
+      "path": "recovery/retrospective/lanes/law-css/probe-consequence-classifier.py",
+      "bytes": 1987,
+      "sha256": "13d2c845c484ad0c4a19e36b77b9f9481b418eee8ae65bca63715d1100fe5357",
+      "semantic_read_scope": "complete; not executed"
+    },
+    {
+      "path": "recovery/retrospective/adjudication/FINAL-VERDICT.json",
+      "bytes": 3229,
+      "sha256": "6b6c9ba8aa5263f7773754377102fd5e6dc3826b97ad57e5c20d9020e3222d9b",
+      "semantic_read_scope": "complete"
+    },
+    {
+      "path": "recovery/retrospective/adjudication/consumer-scores.json",
+      "bytes": 5043,
+      "sha256": "c85b00b8950051a3328146693942ec9bcdbea4d44b34f1fb2ace42a6db7096ca",
+      "semantic_read_scope": "complete"
+    },
+    {
+      "path": "recovery/retrospective/adjudication/INDEPENDENT-RECEIVING.md",
+      "bytes": 21965,
+      "sha256": "6bb86dfd749e2e24b97415c64a70ffd48adef88003152b15c831c47069193375",
+      "semantic_read_scope": "complete"
+    },
+    {
+      "path": "recovery/retrospective/adjudication/FINAL-DRAFT-RECEIVING.md",
+      "bytes": 8047,
+      "sha256": "08b82054d4447a33a399fce2fb9b38b3481b5b240452c09f4e3ef33000409139",
+      "semantic_read_scope": "complete"
+    },
+    {
+      "path": "recovery/handoff/law-css/OWNERSHIP.md",
+      "bytes": 18599,
+      "sha256": "05d48ed0fe8b568d1ab92ff1cfb5743a51dd8cd5e23f4ecb5d290f86eecdfdb7",
+      "semantic_read_scope": "complete through subsequent separate nontruncated read"
+    },
+    {
+      "path": "recovery/handoff/law-css/ESS036-CORRESPONDENCE.json",
+      "bytes": 7760,
+      "sha256": "83d893075cb29c6f5e269366f6aafa4d9f7cdf2a6acef78f03a6ef34367a481c",
+      "semantic_read_scope": "complete"
+    },
+    {
+      "path": "recovery/handoff/law-css/LIVE-RECEIPT.json",
+      "bytes": 8934,
+      "sha256": "d27b0ff70de0a013789dc3bf74b784c152eab236bafc6e6c8476c593ae1d0490",
+      "semantic_read_scope": "complete received text in initial combined result"
+    },
+    {
+      "path": "recovery/handoff/law-css/live/main-planning-depth-excerpt.json",
+      "bytes": 2247,
+      "sha256": "0026b03ae901f72b8104c553a407f739609db33097d350a57b993b7e92abb3a5",
+      "semantic_read_scope": "complete excerpt"
+    },
+    {
+      "path": "recovery/handoff/law-css/live/main-action-checker-excerpt.json",
+      "bytes": 2518,
+      "sha256": "255a5b4b7428b57db64897384d849530891ca9db9d42ba6f70c9f60b4024f9c4",
+      "semantic_read_scope": "complete excerpt"
+    },
+    {
+      "path": "recovery/handoff/law-css/live/main-action-cases-excerpt.json",
+      "bytes": 6070,
+      "sha256": "7fac91ead901e7a88060b6ae5e5d355a794b099646ae95fd8aad3e5204fe53a9",
+      "semantic_read_scope": "complete excerpt"
+    },
+    {
+      "path": "recovery/handoff/law-css/live/main-action-tests-excerpt.json",
+      "bytes": 2825,
+      "sha256": "f220ddd5dc054378a89efe67b1980f82f35369ffc6024c12859a379e48f78082",
+      "semantic_read_scope": "complete excerpt"
+    },
+    {
+      "path": "recovery/developmental/Trifecta-Developmental-Potential-Review.md",
+      "bytes": 39886,
+      "sha256": "a4d383bc831d09e5ce5abde2a4583006c5c703eba582654b4478c58ee705208e",
+      "semantic_read_scope": "complete, sectioned 1-116 and117-end"
+    },
+    {
+      "path": "recovery/developmental/trifecta-developmental-potential/adjudication/BLIND-RECEIVING.md",
+      "bytes": 11633,
+      "sha256": "b4bcb1dfafce59e82801c2bab28894b855a70d8ebeb2c32ba1b50f0abdd10687",
+      "semantic_read_scope": "complete"
+    },
+    {
+      "path": "recovery/developmental/trifecta-developmental-potential/adjudication/SOURCE-ADOPTION-RECEIVING.md",
+      "bytes": 25610,
+      "sha256": "54e9089363e61beda09a90998b36c7f4edaaa5725a7db785bacafc8ca979de4f",
+      "semantic_read_scope": "complete"
+    },
+    {
+      "path": "recovery/developmental/trifecta-developmental-potential/adjudication/FINAL-REPORT-RECEIVING.md",
+      "bytes": 3705,
+      "sha256": "baa6580007ec83d3119e2039f0bb47f366460d9f980352a6825b2f27cf98aa13",
+      "semantic_read_scope": "complete"
+    },
+    {
+      "path": "recovery/handoff/reviews/HANDOFF-RECEIVING.md",
+      "bytes": 7835,
+      "sha256": "835f64a4ee3dc700e04cc6ce37d069fa2fed03070f4f0d0008473dad1f25f74e",
+      "semantic_read_scope": "complete"
+    },
+    {
+      "path": "recovery/handoff/reviews/RECOVERY-CONTENTS-RECEIVING.md",
+      "bytes": 4931,
+      "sha256": "a1399127b68c94cb5d0b35e876fb992bd6997bd62fa58acec452738f8ccca4b1",
+      "semantic_read_scope": "complete"
+    },
+    {
+      "path": "evidence/github-initial/issue-307.json",
+      "bytes": 198104,
+      "sha256": "d2ba069773ec348501b2bf78dd4a162605547f50fd55318314155ec1f03522e0",
+      "semantic_read_scope": "complete issue body and all3 comment bodies; issue metadata selected"
+    },
+    {
+      "path": "evidence/github-initial/reopen-307.md",
+      "bytes": 4574,
+      "sha256": "f6888cdaedc02078536c38954b4d5bcab1c0ace2baa1b88c6cd0eacb5e52c0ab",
+      "semantic_read_scope": "complete draft publication-scope review"
+    },
+    {
+      "path": "IMPLEMENTAUDIT.md/AGENTS.md",
+      "bytes": 15140,
+      "sha256": "108076187c7b700dd415ea6b552d78c64ba5243932bed6f2b5fce6f662409d6e",
+      "semantic_read_scope": "complete"
+    },
+    {
+      "path": "IMPLEMENTAUDIT.md/skills/implementaudit/references/planning-depth.md",
+      "bytes": 28581,
+      "sha256": "4dafa19bedfec632b73f101532c05b0e06c2c8bf1db70cb8f918863f00a43062",
+      "semantic_read_scope": "188-368"
+    },
+    {
+      "path": "IMPLEMENTAUDIT.md/scripts/check-action-selection-contract.sh",
+      "bytes": 57492,
+      "sha256": "14fd01f13173d84574e2d321a7c0a537fe3c9f6c836483ffffc584277c352c1c",
+      "semantic_read_scope": "1-180;720-770;1170-1260; selected rg owner references"
+    },
+    {
+      "path": "IMPLEMENTAUDIT.md/tests/action-selection-contract.test.sh",
+      "bytes": 63750,
+      "sha256": "021878a8d1f31755bf4b11cb32ae0ab21a80638f4298ad6b6f046d8d264a1795",
+      "semantic_read_scope": "800-940 and selected rg owner references"
+    },
+    {
+      "path": "IMPLEMENTAUDIT.md/fixtures/audit-action-selection/engineering-value-cases.json",
+      "bytes": 68103,
+      "sha256": "a0d7f86f2cf8eabade0698319ce18305333bdd1d0a201ed6abb0e3fbc55d21d7",
+      "semantic_read_scope": "header/first90 lines; all9 consequence_control entries; population count and final12 IDs"
+    },
+    {
+      "path": "IMPLEMENTAUDIT.md/fixtures/audit-action-selection/material-decisions.md",
+      "bytes": 5503,
+      "sha256": "02557d072d33e0ba04509e3817bb55b39822dc8adee22e471434ba8c78b0947c",
+      "semantic_read_scope": "complete"
+    },
+    {
+      "path": "IMPLEMENTAUDIT.md/skills/implementaudit/references/phase-design.md",
+      "bytes": 31583,
+      "sha256": "74ec7ca108c442618f14a6c8496f54b3af90dfec67175eb53d199796a805aa44",
+      "semantic_read_scope": "395-440; P4-3 locator"
+    },
+    {
+      "path": "IMPLEMENTAUDIT.md/docs/research/genealogy/current-programme/v1/families/css/current/properties/CSS-L3.md",
+      "bytes": 269593,
+      "sha256": "7cb469972d3e2072cd2944ca8a86fb81bb8f2f64392f600ac009449120b87d71",
+      "semantic_read_scope": "2983-3065 ESS-036 complete record"
+    },
+    {
+      "path": "IMPLEMENTAUDIT.md/docs/research/native-receiving/css-current-20261204/receiving/properties/safety.json",
+      "bytes": 71219,
+      "sha256": "1e1b072745abeba084477a63ec7805e8e5fa0adadb2331975fa8a577b899f4ae",
+      "semantic_read_scope": "properties[35] ESS-036 complete row"
+    }
+  ],
+  "supplement_freeze_checks": [
+    {
+      "path": "consumer-supplement-F.md",
+      "matches": true
+    },
+    {
+      "path": "outcome-supplement-F.md",
+      "matches": true
+    },
+    {
+      "path": "probe-consequence-classifier.py",
+      "matches": true
+    },
+    {
+      "path": "classifier-results.json",
+      "matches": true
+    }
+  ],
+  "developmental_first_output_identity_receipts": [
+    {
+      "arm": "run_6b2",
+      "bytes": 5057,
+      "sha256": "5145e8ebec24e1cdcfda8fd86a6c6b62a5f9912dcbafbf5cbd6b5870ffa5feb3",
+      "matches_blind_receipt": true,
+      "scope": "identity receipt only; not rescored or rerun"
+    },
+    {
+      "arm": "run_9d4",
+      "bytes": 5011,
+      "sha256": "19154c04112eba1955d9a943b87d33237bbc04ccbd2b54a39b519ccdf04478ef",
+      "matches_blind_receipt": true,
+      "scope": "identity receipt only; not rescored or rerun"
+    },
+    {
+      "arm": "run_3f8",
+      "bytes": 9940,
+      "sha256": "3b09af1771b5213a6bbefac4920b11da6a42150e75a610aee9b8aa8de9bc9369",
+      "matches_blind_receipt": true,
+      "scope": "identity receipt only; not rescored or rerun"
+    },
+    {
+      "arm": "run_7a1",
+      "bytes": 9840,
+      "sha256": "05e7c7abddeb3215e6680e1d9c4d74cb5e3e7608798c33abb5e4922dd924f588",
+      "matches_blind_receipt": true,
+      "scope": "identity receipt only; not rescored or rerun"
+    },
+    {
+      "arm": "run_2c5",
+      "bytes": 6840,
+      "sha256": "594a7b222cca7a6c1b3318c52fd88ce8b8afc9728a25f34c991f3a593c6cf825",
+      "matches_blind_receipt": true,
+      "scope": "identity receipt only; not rescored or rerun"
+    },
+    {
+      "arm": "run_8e6",
+      "bytes": 6711,
+      "sha256": "13d2cab87c0da0673a0d5b39f001f365009cfcbd10f098b028f0e2db07e6c8e8",
+      "matches_blind_receipt": true,
+      "scope": "identity receipt only; not rescored or rerun"
+    }
+  ],
+  "current_issue307_captured_comments": [
+    {
+      "id": 7308319924,
+      "body_sha256": "b78b8dc2e6e7233e5553e7e9a69035f7fd502750485f595104b175d975b29727",
+      "body_bytes": 48991,
+      "complete_read": true
+    },
+    {
+      "id": 7416500645,
+      "body_sha256": "3c1794d7091dd840b55223010349fe812350c3a88085c2d2ac7feb05ef75d707",
+      "body_bytes": 2913,
+      "complete_read": true
+    },
+    {
+      "id": 7421683079,
+      "body_sha256": "87ba8bd4879e354115bc0dc997c3a8360252109f21b99d2bdc8ca555aeb53f7d",
+      "body_bytes": 19144,
+      "complete_read": true
+    }
+  ],
+  "root_manifest_receipt_relied_on": {
+    "final_members": 329,
+    "payload_members": 327,
+    "verified_by": "/root"
+  },
+  "not_performed": [
+    "product mutation",
+    "consumer trial",
+    "developmental/research rerun",
+    "canonical qualification",
+    "GitHub mutation",
+    "acceptance",
+    "protected effect"
+  ],
+  "read_limits": [
+    "An initial oversized combined read truncated following original decisions.md; no full consumer READ-LOG reading claimed.",
+    "Complete ownership and decisive archived excerpts were separately reread without truncation.",
+    "Current issue source is root's fresh connector capture; receiver did not make a separate GitHub request.",
+    "Hash computation identifies bytes; semantic reading is only the declared mask."
+  ]
+}

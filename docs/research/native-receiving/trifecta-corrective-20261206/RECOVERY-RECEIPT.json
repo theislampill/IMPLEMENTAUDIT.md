@@ -1,0 +1,14 @@
+{
+  "status": "VERIFIED",
+  "archive_name": "Trifecta-Corrective-Recovery(1).zip",
+  "bytes": 8379654,
+  "sha256": "882b13c933d306520d801565a35ab2a8185392e2554f1c79826e6c8e3e0b9927",
+  "manifest_members": 329,
+  "payload_manifest_members": 327,
+  "all_member_hashes_and_lengths_match": true,
+  "attached_commission_identical": true,
+  "commission_sha256": "0b0a8e2253862ae3817af7e47cca4f6eedf8bbab0f21c7438d3a4d1c93fd07ad",
+  "custody": "Owner-supplied immutable recovery attachment; original ten archives, source correspondences and completed trial outputs retained unchanged. This repository checkpoint preserves the receiving, exact subject hashes and scoped new evidence; it does not republish the complete original carrier.",
+  "intake_main": "61cd36886d3857f9897f15b4b80185257396834f",
+  "intake_tree": "804317bcbc30b4437eef8a7014f55caf565527a7"
+}

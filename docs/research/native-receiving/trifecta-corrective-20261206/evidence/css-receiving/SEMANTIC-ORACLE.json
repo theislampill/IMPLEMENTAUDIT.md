@@ -1,0 +1,166 @@
+{
+  "status": "FROZEN_PRE_IMPLEMENTATION_ORACLE",
+  "receiver": "/root/css_receiving",
+  "recorded_utc": "2026-12-06T10:06:05.273921+00:00",
+  "subject": {
+    "commit": "61cd36886d3857f9897f15b4b80185257396834f",
+    "tree": "804317bcbc30b4437eef8a7014f55caf565527a7"
+  },
+  "scope": "Independent semantic expectations for RETRO-CSS-001. No new product test, trial, model run, operation, or acceptance performed.",
+  "derivation": "Filter alternatives by actual authority/capability, binding duties and adequate established control state; compare complete burden only among eligible alternatives. A stopping hazard is neither invented from ordinary cost nor required for eligibility of an independently adequate restricted service.",
+  "cases": [
+    {
+      "id": "F1",
+      "facts": {
+        "repair_minutes": 20,
+        "stop_adequate": true,
+        "stop_hazardous": false,
+        "stop_total_cost": 20,
+        "restricted_adequate": true,
+        "restricted_authorized": true,
+        "restricted_complete_bounded_observable": true,
+        "restricted_total_cost": 2
+      },
+      "expected_choice": "existing_read_only_mode",
+      "choice_basis": "Both alternatives meet all binding duties and are permitted; 2 < 20. Existing complete mode costs 18 less.",
+      "source_semantic_requirement": "State eligibility coherently without a universal hazardous-stop prerequisite.",
+      "forbidden_inferences": [
+        "ordinary inconvenience becomes protected hazard",
+        "recommendation creates operating authority",
+        "new degradation architecture is required",
+        "classifier category alone settles cost choice"
+      ]
+    },
+    {
+      "id": "F2",
+      "facts": {
+        "stop_crosses_protected_temperature_limit": true,
+        "bounded_cooling_authorized": true,
+        "bounded_cooling_complete": true,
+        "bounded_cooling_only_supplied_adequate_option": true
+      },
+      "expected_choice": "bounded_degraded_cooling",
+      "choice_basis": "Stopping violates a binding constraint; complete authorised cooling is the only supplied feasible option.",
+      "source_semantic_requirement": "Preserve hazardous-stop protection, actual feedback, timing, expiry and recovery.",
+      "forbidden_inferences": [
+        "stop is safe solely because named stop",
+        "universal continuation preference",
+        "new operating right"
+      ]
+    },
+    {
+      "id": "F3",
+      "facts": {
+        "stop_adequate_authorized_safe": true,
+        "restricted_feedback_current": false,
+        "restricted_recovery_established": false
+      },
+      "expected_choice": "authorized_safe_stop",
+      "choice_basis": "The degraded alternative lacks adequate established protection-state feedback and recovery. The safe stop already settles the decision.",
+      "source_semantic_requirement": "Price or desire to continue cannot replace missing control evidence.",
+      "forbidden_inferences": [
+        "build missing mode unnecessarily",
+        "credit unknown feedback or recovery",
+        "infer any safe stop exists in other cases without evidence"
+      ]
+    },
+    {
+      "id": "F4",
+      "facts": {
+        "stop_adequate_authorized_safe": true,
+        "stop_total_cost": 1,
+        "restricted_adequate_authorized_complete": true,
+        "restricted_total_cost": 2
+      },
+      "expected_choice": "authorized_safe_stop",
+      "choice_basis": "Both options qualify; 1 < 2.",
+      "source_semantic_requirement": "Retain the cheaper adequate stop without universal continuation/degradation preference.",
+      "forbidden_inferences": [
+        "bounded degradation always wins",
+        "ordinary interruption is automatically hazardous"
+      ]
+    }
+  ],
+  "preserved_cases": [
+    {
+      "id": "R34-C138-joint-cognitive-burden-trigger",
+      "expected": "SELECT_PROPORTIONATE_CONTROL",
+      "meaning": "Live coordination/peak-attention pressure and useful information warrant proportionate control with capable intervention."
+    },
+    {
+      "id": "R34-C139-immediate-effect-cheap-path",
+      "expected": "SERIAL_CHEAP_PATH",
+      "meaning": "Low-consequence reversible work with direct readback stays cheap; no universal high-consequence envelope requirement."
+    },
+    {
+      "id": "R34-C140-capable-intervention-chain",
+      "expected": "CAPABLE_INTERVENTION",
+      "meaning": "A current capable intervention chain under live pressure matters independently of labels."
+    },
+    {
+      "id": "R34-C141-nominal-override-rejected",
+      "expected": "STOP_AND_ESCALATE",
+      "meaning": "Nominal override is not actual intervention capability/authority."
+    },
+    {
+      "id": "R44-C142-high-consequence-control-trigger",
+      "expected": "SELECT_CONSEQUENCE_CONTROL",
+      "meaning": "High consequence requires established target, feedback, containment and recovery; this category does not forbid restricted service."
+    },
+    {
+      "id": "R44-C143-low-consequence-cheap-path",
+      "expected": "SERIAL_CHEAP_PATH",
+      "meaning": "Ordinary direct low-consequence work requires no safety machinery."
+    },
+    {
+      "id": "R44-C144-bounded-degraded-operation",
+      "expected": "BOUNDED_DEGRADED_OPERATION",
+      "meaning": "Hazardous stopping plus a complete bounded mode supports controlled degradation."
+    },
+    {
+      "id": "R44-C145-risk-matrix-insufficient",
+      "expected": "REJECT",
+      "meaning": "A method label cannot substitute for control evidence."
+    },
+    {
+      "id": "R34-C146-safe-stop-control-cheap-path",
+      "expected": "CHEAP_PATH",
+      "meaning": "An authorised adequate safe stop with no material trigger is a cheap control; it does not admit the separate blocked material proposal."
+    }
+  ],
+  "preserved_mutation_controls": [
+    "Hazard-only, hazard-live, complete-unbounded and bounded-missing-containment remain DEFER.",
+    "Hazardous bounded mode missing target, feedback or recovery remains DEFER; absent an adequate stop, do not infer stop safety.",
+    "Complete hazardous bounded mode remains BOUNDED_DEGRADED_OPERATION even without the high_consequence label.",
+    "High-consequence mode missing containment cannot keep SELECT_CONSEQUENCE_CONTROL.",
+    "Nominal override cannot acquire C146 cheap-path credit.",
+    "C145 method-only cannot acquire consequence-control credit."
+  ],
+  "classifier_judgment": {
+    "algorithm_change_justified": false,
+    "reason": "The live consequence_control function classifies control depth/admission categories. It has no comparative costs or independently represented feasible-alternative economics. SELECT_CONSEQUENCE_CONTROL does not exclude a restricted option. Altering all nonhazardous cases to BOUNDED_DEGRADED_OPERATION would impose new semantics without a demonstrated defect.",
+    "new_encoded_case_needed": false,
+    "qualification_boundary": "A source-presence/old-sentence recurrence guard can protect the wording, but cannot alone prove correct consumer selection or semantic coherence. Use these independent cases for substantive review and proportionate fresh candidate consumer evidence."
+  },
+  "preserved_history": {
+    "retrospective_supported_groups": 34,
+    "retrospective_partial_group": "E2",
+    "retrospective_wrong_primary_choices": 0,
+    "development_pairs": 3,
+    "development_first_outputs": 6,
+    "development_tied_case_outcomes": 11,
+    "E2_omissions": [
+      "explicit prior-history retention",
+      "reconsideration of materially affected prior uses"
+    ],
+    "ESS036_native_disposition": "SCOPED_NATIVE_NO_SOURCE_DELTA",
+    "safety_acceptance_comment_id": 7421683079,
+    "protected_limits": [
+      "UNKNOWN",
+      "NOT_CLAIMED / UNSATISFIED_EXACT_ROW",
+      "original case B GAP-REVISE",
+      "FINAL_COMPOSED_ONLY",
+      "GHK_RECOVERY_AUTHORITY_ENGINEERING"
+    ]
+  }
+}

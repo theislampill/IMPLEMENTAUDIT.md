@@ -1,0 +1,403 @@
+{
+  "artifact_hashes_unchanged_during_execution": true,
+  "artifact_results": [
+    {
+      "bytes": 600003,
+      "cap_bytes": 655360,
+      "headroom_bytes": 55357,
+      "inventory_member_count": 74,
+      "inventory_sha256": "16e622daf90dca6ce0e349cb0d3411fdd83757ed6a42f0bf8587ae798395646a",
+      "margin_after_reserve_bytes": 53357,
+      "member_count": 75,
+      "reserve_bytes": 2000,
+      "role": "canonical_plugin",
+      "sha256": "c3e0c56075243aa85129a4498f7c2055d4313476e645d21d22e2969da3b7430d"
+    },
+    {
+      "bytes": 595417,
+      "cap_bytes": 655360,
+      "headroom_bytes": 59943,
+      "inventory_member_count": 71,
+      "inventory_sha256": "a7b3776aee9b6b96ff44deec0e9a33f26b6477d59d8075024b90bf747de661e9",
+      "margin_after_reserve_bytes": 57943,
+      "member_count": 72,
+      "reserve_bytes": 2000,
+      "role": "standalone_compatibility",
+      "sha256": "1e64a0f69d1e8cc822d003c0d18a85da82c78d1d6e4b6b2cd68030f5cb96b665"
+    }
+  ],
+  "commands": [
+    {
+      "elapsed_seconds": 0.254679,
+      "exit_code": 0,
+      "name": "archive-census",
+      "receipt": "evidence/package-review/logs/archive-census.json"
+    },
+    {
+      "elapsed_seconds": 0.029429,
+      "exit_code": 0,
+      "name": "checksum-check",
+      "receipt": "evidence/package-review/logs/checksum-check.json"
+    },
+    {
+      "elapsed_seconds": 0.160959,
+      "exit_code": 0,
+      "name": "strict-plugin",
+      "receipt": "evidence/package-review/logs/strict-plugin.json"
+    },
+    {
+      "elapsed_seconds": 0.179045,
+      "exit_code": 0,
+      "name": "strict-standalone",
+      "receipt": "evidence/package-review/logs/strict-standalone.json"
+    },
+    {
+      "elapsed_seconds": 0.230882,
+      "exit_code": 0,
+      "name": "copy-codex-plugin",
+      "receipt": "evidence/package-review/logs/copy-codex-plugin.json"
+    },
+    {
+      "elapsed_seconds": 0.198071,
+      "exit_code": 0,
+      "name": "copy-claude-plugin",
+      "receipt": "evidence/package-review/logs/copy-claude-plugin.json"
+    },
+    {
+      "elapsed_seconds": 0.257726,
+      "exit_code": 0,
+      "name": "copy-codex-standalone",
+      "receipt": "evidence/package-review/logs/copy-codex-standalone.json"
+    },
+    {
+      "elapsed_seconds": 0.215412,
+      "exit_code": 0,
+      "name": "copy-claude-standalone",
+      "receipt": "evidence/package-review/logs/copy-claude-standalone.json"
+    },
+    {
+      "elapsed_seconds": 0.200553,
+      "exit_code": 0,
+      "name": "installed-census",
+      "receipt": "evidence/package-review/logs/installed-census.json"
+    }
+  ],
+  "copy_results": [
+    {
+      "all_member_bytes_and_modes_equal_archive": true,
+      "installed_member_count": 75,
+      "no_unexpected_or_transaction_residue": true,
+      "role": "canonical_plugin",
+      "route": "codex-plugin"
+    },
+    {
+      "all_member_bytes_and_modes_equal_archive": true,
+      "installed_member_count": 75,
+      "no_unexpected_or_transaction_residue": true,
+      "role": "canonical_plugin",
+      "route": "claude-plugin"
+    },
+    {
+      "all_member_bytes_and_modes_equal_archive": true,
+      "installed_member_count": 72,
+      "no_unexpected_or_transaction_residue": true,
+      "role": "standalone_compatibility",
+      "route": "codex-standalone"
+    },
+    {
+      "all_member_bytes_and_modes_equal_archive": true,
+      "installed_member_count": 72,
+      "no_unexpected_or_transaction_residue": true,
+      "role": "standalone_compatibility",
+      "route": "claude-standalone"
+    }
+  ],
+  "created_utc": "2026-12-06T10:43:52.971381+00:00",
+  "duplicate_disposable_copy_trees_removed": true,
+  "external_inputs": [
+    {
+      "bytes": 2480,
+      "path": "evidence/focused-package/BUILD-RECEIPT.json",
+      "sha256": "3e812f9d46aa02a152fe49ed34bbc077531b0123d1af72ef905ac1df2eafd4a1"
+    },
+    {
+      "bytes": 486,
+      "path": "evidence/focused-package/build.log",
+      "sha256": "f617ca641ab38cfbb280f757cfb28f4f725d1d025c6455af152fd93c5f61a4f2"
+    },
+    {
+      "bytes": 3927,
+      "path": "evidence/metadata-wrapper-review/WRAPPER-REVIEW-MANIFEST.json",
+      "sha256": "e5febec2806fb2f5c4649163f859ead704c866d36473e19a57d9badde74b8f3a"
+    },
+    {
+      "bytes": 14125,
+      "path": "evidence/metadata-wrapper-review/ADDENDUM.md",
+      "sha256": "55ad4e7a46222e3bf4c8901a1a8eb106c1b6211bb0ae3419cc2546b2d5d0a89d"
+    },
+    {
+      "bytes": 11514,
+      "path": "evidence/css-candidate/review/SOURCE-REVIEW.md",
+      "sha256": "9e1504bf8accb0550889800f6280b9b3a04b04411a12bee89abe1d8e65eb7fbe"
+    },
+    {
+      "bytes": 11405,
+      "path": "evidence/css-candidate/review/BEHAVIORAL-RECEIVING.md",
+      "sha256": "3ac680dd045010a2f30ff82b5f7add7e282bd7a8fe8340371fc0b5d7ca175cfe"
+    },
+    {
+      "bytes": 7815,
+      "path": "evidence/css-receiving/SEMANTIC-ORACLE.json",
+      "sha256": "647e3764e39a0ae730ea952b22a407a5bc3b59305b8737fad939130eb95d9d34"
+    },
+    {
+      "bytes": 195,
+      "path": "evidence/focused-package/artifacts/CHECKSUMS.txt",
+      "sha256": "f153d419d1f5ea7966c64bdc9a37ac7716334db98171bfa7adf9785e4e9b665c"
+    },
+    {
+      "bytes": 600003,
+      "path": "evidence/focused-package/artifacts/IMPLEMENTAUDIT.plugin.zip",
+      "sha256": "c3e0c56075243aa85129a4498f7c2055d4313476e645d21d22e2969da3b7430d"
+    },
+    {
+      "bytes": 595417,
+      "path": "evidence/focused-package/artifacts/IMPLEMENTAUDIT.skill",
+      "sha256": "1e64a0f69d1e8cc822d003c0d18a85da82c78d1d6e4b6b2cd68030f5cb96b665"
+    }
+  ],
+  "file_count_excluding_manifest": 40,
+  "files": [
+    {
+      "bytes": 116594,
+      "path": "evidence/package-review/ARCHIVE-CENSUS.json",
+      "sha256": "b60a5491b5eb1874aa37abc56ab88618902e87ef506026f5b45ae7a8fe6aeefe"
+    },
+    {
+      "bytes": 523,
+      "path": "evidence/package-review/DISPOSABLE-CLEANUP.json",
+      "sha256": "80b628ca310c2ef93532836d86ec4efe0db1c4b16e1e775d227a308967a5f795"
+    },
+    {
+      "bytes": 2032,
+      "path": "evidence/package-review/EXECUTION-SELECTION.md",
+      "sha256": "c8af7b31a79e5aca655323213dc70ebfc426740024dcd6ac0b9bf1618511abb7"
+    },
+    {
+      "bytes": 79606,
+      "path": "evidence/package-review/INSTALLED-CENSUS.json",
+      "sha256": "a6d36d9059c2462d34d5ebccec3d5b4b90b4b795950fe0dd9d3868c8969dab7f"
+    },
+    {
+      "bytes": 1955,
+      "path": "evidence/package-review/ISOLATED-TARGETS.json",
+      "sha256": "056ef7d25d5b1802166f7a3c8a7e8b21b0d0026ea74343cca223525f671ef4a7"
+    },
+    {
+      "bytes": 10372,
+      "path": "evidence/package-review/PLAN.md",
+      "sha256": "adfdad5bf78bccb61080e2e9109808b609bb128d29c23962358084eb2aed1cfa"
+    },
+    {
+      "bytes": 921,
+      "path": "evidence/package-review/RECEIVING-PARTIAL.md",
+      "sha256": "90f212d60be2c8ca2f5477ccda46ff596046e15161ff2edd46b09b8c1d1bf2ce"
+    },
+    {
+      "bytes": 15772,
+      "path": "evidence/package-review/RECEIVING.md",
+      "sha256": "3bb44bc4bdb976ac15b1c69023809379cf04e4246cd08cc19d9018186f03c4f4"
+    },
+    {
+      "bytes": 394,
+      "path": "evidence/package-review/SOURCE-AFTER.json",
+      "sha256": "4cbebea89cb4e047f7972d398eba03879492c1d80a777b9c02fef026336aaada"
+    },
+    {
+      "bytes": 394,
+      "path": "evidence/package-review/SOURCE-BEFORE.json",
+      "sha256": "4cbebea89cb4e047f7972d398eba03879492c1d80a777b9c02fef026336aaada"
+    },
+    {
+      "bytes": 19321,
+      "path": "evidence/package-review/independent_archive_receiving.py",
+      "sha256": "c36f72197465798a9fa1cfb7f2f1482b253ec3d9332da3cde43545e159515647"
+    },
+    {
+      "bytes": 7227,
+      "path": "evidence/package-review/independent_installed_receiving.py",
+      "sha256": "c12f8720ba46d259820f1176418ec9b84c82287126af1f4bf2dcaccc25920c5f"
+    },
+    {
+      "bytes": 799,
+      "path": "evidence/package-review/logs/archive-census.json",
+      "sha256": "49783d8248c60a8a000f820a7d35240eb0f0381daf7a1a69c59c4011e2a7ccdd"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/package-review/logs/archive-census.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 762,
+      "path": "evidence/package-review/logs/archive-census.stdout.log",
+      "sha256": "6a41be420053e1dd8b7ecde16892a04abb77156286e57a0f2b004d92b4ac4e2e"
+    },
+    {
+      "bytes": 937,
+      "path": "evidence/package-review/logs/checksum-check.json",
+      "sha256": "f4f85e021270605415e6c5cdc4d93517529555cd39d22c0a553c55459613cf29"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/package-review/logs/checksum-check.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 82,
+      "path": "evidence/package-review/logs/checksum-check.stdout.log",
+      "sha256": "69235e6845c86aab8c36d1154057ea6aae0995c08fea2a3e145a8ad2bbc74b23"
+    },
+    {
+      "bytes": 1235,
+      "path": "evidence/package-review/logs/copy-claude-plugin.json",
+      "sha256": "10bab7c3b5629e8c4acb09270ee1b67f89373878c714af92fef3633347b94cef"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/package-review/logs/copy-claude-plugin.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 529,
+      "path": "evidence/package-review/logs/copy-claude-plugin.stdout.log",
+      "sha256": "1ad2482b785b82ff0b4b8cfcda2948b89727fd8af5fc9dc361ab93d6682ae25d"
+    },
+    {
+      "bytes": 1214,
+      "path": "evidence/package-review/logs/copy-claude-standalone.json",
+      "sha256": "dd08e359dc53d4459f0978f0af23d24b1e382e8cc49a0d106c9496336a44f2cc"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/package-review/logs/copy-claude-standalone.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 690,
+      "path": "evidence/package-review/logs/copy-claude-standalone.stdout.log",
+      "sha256": "9bcb3309c9736e9c839d190750f98ca30015140e3c9e169e73b38283d2385b9e"
+    },
+    {
+      "bytes": 1231,
+      "path": "evidence/package-review/logs/copy-codex-plugin.json",
+      "sha256": "c235a95255d6d50da77b16d1c8f624fbcd27e6437b855ef082c4d63d6e15e2e8"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/package-review/logs/copy-codex-plugin.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 527,
+      "path": "evidence/package-review/logs/copy-codex-plugin.stdout.log",
+      "sha256": "3e0d458902fa8ba835d77383ef8ecd3282f53971673e0657079274b14419236e"
+    },
+    {
+      "bytes": 1211,
+      "path": "evidence/package-review/logs/copy-codex-standalone.json",
+      "sha256": "3cdc51e1dc8214b623bc5565a01792fc6f209fdd88cdb7f31b07e91c489f817e"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/package-review/logs/copy-codex-standalone.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 285,
+      "path": "evidence/package-review/logs/copy-codex-standalone.stdout.log",
+      "sha256": "b0991d91f544aa120d8031bbc1cd4ab7945600d04f3e1440a8b98802cc11f804"
+    },
+    {
+      "bytes": 805,
+      "path": "evidence/package-review/logs/installed-census.json",
+      "sha256": "51a6e9f4b3009946cb8a60a1cc910865d50941e3d15cc33f61cf788b280163c1"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/package-review/logs/installed-census.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1246,
+      "path": "evidence/package-review/logs/installed-census.stdout.log",
+      "sha256": "bed8bc0bfca74b78705f499d50becc79c99b2b71f0072e1664ee1d8793f7c4a8"
+    },
+    {
+      "bytes": 999,
+      "path": "evidence/package-review/logs/strict-plugin.json",
+      "sha256": "2d6bd645078efa5a4c302c04a6ffd86e14ec8133839516882416771810e8fd87"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/package-review/logs/strict-plugin.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 21,
+      "path": "evidence/package-review/logs/strict-plugin.stdout.log",
+      "sha256": "0ad162667b175ec4c22e51cd3510dd12d519bf29b7f1fb3cd9018eeeec07bb04"
+    },
+    {
+      "bytes": 1010,
+      "path": "evidence/package-review/logs/strict-standalone.json",
+      "sha256": "4821751b043b8f79e78aeb60606d4cf9e227ec516afab261d874f70fa01fed68"
+    },
+    {
+      "bytes": 0,
+      "path": "evidence/package-review/logs/strict-standalone.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 21,
+      "path": "evidence/package-review/logs/strict-standalone.stdout.log",
+      "sha256": "0ad162667b175ec4c22e51cd3510dd12d519bf29b7f1fb3cd9018eeeec07bb04"
+    },
+    {
+      "bytes": 2122,
+      "path": "evidence/package-review/run_receiving_command.py",
+      "sha256": "2884e93684c8d0dffb170cb465284baeac7c338c816a43d80daea28723dcfb21"
+    }
+  ],
+  "limits": [
+    "Exact historical commit/tree only; evidence-only descendants have distinct source identities",
+    "No source/index/ref/pin change by receiver",
+    "No new research or developmental outcome",
+    "No acceptance/release/final canonical/main qualification",
+    "Qualified final BWP and AMA delivery remains a dependency"
+  ],
+  "new_material_findings": 0,
+  "omitted_execution": [
+    "idempotence repetitions",
+    "constructed predecessor/update",
+    "rollback/fault campaigns",
+    "unaffected negative-destination campaigns",
+    "two-build reproducibility",
+    "native host/import/invocation",
+    "real-home installation"
+  ],
+  "receiving_completed_utc": "2026-12-06T10:40:18.714377+00:00",
+  "receiving_started_utc": "2026-12-06T10:38:24.763931+00:00",
+  "scope": "One supplied build, exact inventory/source/size/strict/checksum receiving and four fresh isolated copies",
+  "source_at_receiving_boundary": {
+    "branch": "refs/heads/fix/trifecta-retrospective-20261206",
+    "commit": "39ce32cf715c2d4efee484d595a1e8fd58399bfb",
+    "index_sha256": "27153628f71ce4844c45fe11877383903a608fd7f32858a68c0d856b70608ef8",
+    "ref_count": 3,
+    "refs_sha256": "364b0f2f86511c84cfa4c6a5fb60c1753efb4b76d76fe53cb8e9d25c1b101706",
+    "status_porcelain_all": "",
+    "tree": "aa237b088433c4a2aaa0feaaa0c7a0789cff558e"
+  },
+  "source_index_refs_unchanged_during_execution": true,
+  "status": "PASS_FOCUSED_EXACT_ARTIFACT_AND_ISOLATED_POSITIVE_COPY_RECEIVING_NOT_ACCEPTANCE"
+}

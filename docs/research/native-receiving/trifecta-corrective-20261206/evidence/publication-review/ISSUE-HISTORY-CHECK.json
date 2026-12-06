@@ -1,0 +1,275 @@
+{
+  "status": "PASS_PRESERVED_HISTORY_SCOPED_CONTINUATIONS_OPEN",
+  "historical_issue_bodies_unchanged": 4,
+  "historical_comments_unchanged": 22,
+  "added_continuations": 4,
+  "issues": [
+    {
+      "issue": 307,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/307",
+      "state": "open",
+      "state_reason": "reopened",
+      "initial_receipt_sha256": "d2ba069773ec348501b2bf78dd4a162605547f50fd55318314155ec1f03522e0",
+      "body_bytes": 28867,
+      "body_sha256": "93e8f3d1467dc43f5f9fc8b9c28fcb81fcaeddfe29aa1270365227dc6ba5ff62",
+      "original_body_identical": true,
+      "original_title_identical": true,
+      "prior_comment_count": 3,
+      "current_comment_count": 4,
+      "prior_comments": [
+        {
+          "id": 7308319924,
+          "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/307#issuecomment-7308319924",
+          "body_bytes": 48991,
+          "body_sha256": "b78b8dc2e6e7233e5553e7e9a69035f7fd502750485f595104b175d975b29727",
+          "original_body_identical": true
+        },
+        {
+          "id": 7416500645,
+          "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/307#issuecomment-7416500645",
+          "body_bytes": 2913,
+          "body_sha256": "3c1794d7091dd840b55223010349fe812350c3a88085c2d2ac7feb05ef75d707",
+          "original_body_identical": true
+        },
+        {
+          "id": 7421683079,
+          "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/307#issuecomment-7421683079",
+          "body_bytes": 19144,
+          "body_sha256": "87ba8bd4879e354115bc0dc997c3a8360252109f21b99d2bdc8ca555aeb53f7d",
+          "original_body_identical": true
+        }
+      ],
+      "original_accepting_comment_ids": [
+        7421683079
+      ],
+      "only_added_comment_id": 7455610295,
+      "continuation_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/307#issuecomment-7455610295",
+      "continuation_body_sha256": "09d6dd6e8b223ebc2b24820ab3b8a16ce0eccafa024d882bdf69db72960caf9d",
+      "continuation_matches_committed_preparation_except_terminal_lf": true,
+      "prepared_terminal_lf_count": 1,
+      "committed_reopened_receipt": {
+        "path": "docs/research/native-receiving/trifecta-corrective-20261206/evidence/github-reopened/issue-307.json",
+        "sha256": "e4077644d8b140837718469b506426a6cbf24aef994f7c752c3af3f350c02c20",
+        "all_issue_and_comment_bodies_identical": true
+      }
+    },
+    {
+      "issue": 322,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/322",
+      "state": "open",
+      "state_reason": "reopened",
+      "initial_receipt_sha256": "b65cd6a4e431a262fbbe14330a593ef40e9d0eee4942adcedc8dfe80969a97cb",
+      "body_bytes": 51880,
+      "body_sha256": "62d85b877a433534841c6dc622b1c4e79cd030255749b0a63a272537a4b8160b",
+      "original_body_identical": true,
+      "original_title_identical": true,
+      "prior_comment_count": 5,
+      "current_comment_count": 6,
+      "prior_comments": [
+        {
+          "id": 7308695369,
+          "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/322#issuecomment-7308695369",
+          "body_bytes": 51788,
+          "body_sha256": "b75827b5bcb5d18677f60d9c71030d6aa4e75ccdf0efc942a7205503433fd651",
+          "original_body_identical": true
+        },
+        {
+          "id": 7308696907,
+          "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/322#issuecomment-7308696907",
+          "body_bytes": 53425,
+          "body_sha256": "e099ce1f0e911dcfc080ff11dc9e8752408f01980cb97c4e8387bc1b0b85187f",
+          "original_body_identical": true
+        },
+        {
+          "id": 7434427221,
+          "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/322#issuecomment-7434427221",
+          "body_bytes": 2653,
+          "body_sha256": "869ace6bc0a5548eaf9835824e4db0d2173def1c8927d0c98dd7301694260e53",
+          "original_body_identical": true
+        },
+        {
+          "id": 7435481772,
+          "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/322#issuecomment-7435481772",
+          "body_bytes": 1629,
+          "body_sha256": "61bd314e18476167612a35c514bbcaa3d9177642d81ed4bec884eeb138cb027c",
+          "original_body_identical": true
+        },
+        {
+          "id": 7441239627,
+          "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/322#issuecomment-7441239627",
+          "body_bytes": 13762,
+          "body_sha256": "2e47d42ec15d063bbedf5e3ac80469ba296622c6579f7ad73d8e6f6c144c630a",
+          "original_body_identical": true
+        }
+      ],
+      "original_accepting_comment_ids": [
+        7441239627
+      ],
+      "only_added_comment_id": 7455611700,
+      "continuation_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/322#issuecomment-7455611700",
+      "continuation_body_sha256": "5a1ee00e2e1e963baa3e80ad3c3359fc5077778b2518190874cd6f2aa5950072",
+      "continuation_matches_committed_preparation_except_terminal_lf": true,
+      "prepared_terminal_lf_count": 1,
+      "committed_reopened_receipt": {
+        "path": "docs/research/native-receiving/trifecta-corrective-20261206/evidence/github-reopened/issue-322.json",
+        "sha256": "0b929f1bdddf35544b9ba9850523af9ab9c491eb79069892f19a78457ca14d38",
+        "all_issue_and_comment_bodies_identical": true
+      }
+    },
+    {
+      "issue": 323,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/323",
+      "state": "open",
+      "state_reason": "reopened",
+      "initial_receipt_sha256": "be6eade617a5b908bf64a323d95ef997263d6553a9ccbe44d9e86febd68a7fbc",
+      "body_bytes": 43814,
+      "body_sha256": "61ad52ff339ee3d964ddf4cb0c606b6471c21086d9607c191d90e800d55c85fc",
+      "original_body_identical": true,
+      "original_title_identical": true,
+      "prior_comment_count": 7,
+      "current_comment_count": 8,
+      "prior_comments": [
+        {
+          "id": 7308713635,
+          "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/323#issuecomment-7308713635",
+          "body_bytes": 50298,
+          "body_sha256": "8f9b219b6965ae73dc79bbea61d34e1292d9791114d453150793c1a978fab214",
+          "original_body_identical": true
+        },
+        {
+          "id": 7308715338,
+          "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/323#issuecomment-7308715338",
+          "body_bytes": 45220,
+          "body_sha256": "a1e54510900287ced601fad47cb7a98005ab877ed499ba0a29953c8ffcc1d81d",
+          "original_body_identical": true
+        },
+        {
+          "id": 7433515167,
+          "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/323#issuecomment-7433515167",
+          "body_bytes": 1931,
+          "body_sha256": "e22ffc29042541d854532c63348075e5167b42e9c7ebc614defe73b0bd1d96a1",
+          "original_body_identical": true
+        },
+        {
+          "id": 7434426763,
+          "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/323#issuecomment-7434426763",
+          "body_bytes": 2641,
+          "body_sha256": "e13a4f68688ca14ec5f3a383e6a6a7dd18fcaf655c18aa20f9fa28bc3c6df5b6",
+          "original_body_identical": true
+        },
+        {
+          "id": 7434516431,
+          "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/323#issuecomment-7434516431",
+          "body_bytes": 758,
+          "body_sha256": "9692141ee5b592dce616e873088f745280aa3d2f0ab68e6eed88b9ced896c93d",
+          "original_body_identical": true
+        },
+        {
+          "id": 7435481263,
+          "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/323#issuecomment-7435481263",
+          "body_bytes": 1611,
+          "body_sha256": "31973772cb708fd5067718f380cac621e865b6f7a85dad19a6f1d2dd7ae97918",
+          "original_body_identical": true
+        },
+        {
+          "id": 7441238653,
+          "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/323#issuecomment-7441238653",
+          "body_bytes": 12793,
+          "body_sha256": "95b781fa5eb3df7e3ba50b1ec08546c5843d37386ee19dcb5f100739e4d6c300",
+          "original_body_identical": true
+        }
+      ],
+      "original_accepting_comment_ids": [
+        7441238653
+      ],
+      "only_added_comment_id": 7455612239,
+      "continuation_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/323#issuecomment-7455612239",
+      "continuation_body_sha256": "7acf2b32a542732512f53caf7c50928c2d4640539203ba8222bb2e0931b6b7d6",
+      "continuation_matches_committed_preparation_except_terminal_lf": true,
+      "prepared_terminal_lf_count": 1,
+      "committed_reopened_receipt": {
+        "path": "docs/research/native-receiving/trifecta-corrective-20261206/evidence/github-reopened/issue-323.json",
+        "sha256": "b92e97c8354bd953467eef0417cd620d12495c6d824d9c2b3faf4a8e8e3543a2",
+        "all_issue_and_comment_bodies_identical": true
+      }
+    },
+    {
+      "issue": 324,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/324",
+      "state": "open",
+      "state_reason": "reopened",
+      "initial_receipt_sha256": "4bab17c08e9ca229730b3e446f53c1c7d1088d15242883478dd4d8233de49890",
+      "body_bytes": 43821,
+      "body_sha256": "9b51da338887a57fabdaa05ba133e32b6aa8efe3bfd7deab761b7cb78aff3a57",
+      "original_body_identical": true,
+      "original_title_identical": true,
+      "prior_comment_count": 7,
+      "current_comment_count": 8,
+      "prior_comments": [
+        {
+          "id": 7308977498,
+          "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/324#issuecomment-7308977498",
+          "body_bytes": 59814,
+          "body_sha256": "ee7abe269d7eaa4979e612869e42edc51db9767308e4d0b94e010c189111a3d6",
+          "original_body_identical": true
+        },
+        {
+          "id": 7308978666,
+          "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/324#issuecomment-7308978666",
+          "body_bytes": 30759,
+          "body_sha256": "0dbea98616ffcf8b2cd7bb0a0b30890b2786a63e2c4ed69284abaaa84fa4557d",
+          "original_body_identical": true
+        },
+        {
+          "id": 7434426979,
+          "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/324#issuecomment-7434426979",
+          "body_bytes": 2693,
+          "body_sha256": "fc9febfa65832e5ba5d2009389dc26444de1599ad63758396944bd4da232f6e1",
+          "original_body_identical": true
+        },
+        {
+          "id": 7435481529,
+          "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/324#issuecomment-7435481529",
+          "body_bytes": 1731,
+          "body_sha256": "f89878e53e18c5a19dabb1483a877e43b65059f48f727c87019c3bd66b372e3a",
+          "original_body_identical": true
+        },
+        {
+          "id": 7441239210,
+          "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/324#issuecomment-7441239210",
+          "body_bytes": 13390,
+          "body_sha256": "0b9b942b5eaa6649adbd732f2eae42e55bb733a621715bd346561f077d7ee92a",
+          "original_body_identical": true
+        },
+        {
+          "id": 7441248595,
+          "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/324#issuecomment-7441248595",
+          "body_bytes": 28981,
+          "body_sha256": "d069029f114335290fbc065ad273d2321d1d8d7a942c5d16ab6365ca7b6595cf",
+          "original_body_identical": true
+        },
+        {
+          "id": 7441375507,
+          "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/324#issuecomment-7441375507",
+          "body_bytes": 19264,
+          "body_sha256": "24ab751a23b37f163a971b4e45b18a0630a701034a8d68116483b5ff14044467",
+          "original_body_identical": true
+        }
+      ],
+      "original_accepting_comment_ids": [
+        7441239210,
+        7441375507
+      ],
+      "only_added_comment_id": 7455612787,
+      "continuation_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/324#issuecomment-7455612787",
+      "continuation_body_sha256": "d4f638793dd9ae85a4c079d591ab2d9951c77dc2c8733db0cfbe430c318df834",
+      "continuation_matches_committed_preparation_except_terminal_lf": true,
+      "prepared_terminal_lf_count": 1,
+      "committed_reopened_receipt": {
+        "path": "docs/research/native-receiving/trifecta-corrective-20261206/evidence/github-reopened/issue-324.json",
+        "sha256": "4534bea4d440bc852955568a50c39a020a1f431c4b2f87c74e26d22bb19bac95",
+        "all_issue_and_comment_bodies_identical": true
+      }
+    }
+  ]
+}

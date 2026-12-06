@@ -1,0 +1,3 @@
+validate-run-root: ERROR: STATE.md Status is not a contract token: BLOCKED_EXTERNAL_DEPENDENCY
+validate-run-root: ERROR: STATE.md epoch row(s) with invalid boundary provenance: G0002 (allowed: host-reported-compaction / new-session / handoff-resume / manual-resume / inferred-context-gap; never fabricate a compaction)
+validate-run-root: 2 error(s)

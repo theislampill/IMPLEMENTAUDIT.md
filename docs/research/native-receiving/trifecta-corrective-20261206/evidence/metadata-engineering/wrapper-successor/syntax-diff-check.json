@@ -1,0 +1,27 @@
+[
+  {
+    "argv": [
+      "git",
+      "diff",
+      "--check",
+      "--",
+      "scripts/package-contract.py",
+      "scripts/build-release-asset.sh",
+      "fixtures/package-contract/source_boundary_test.py",
+      "tests/package-contract.test.sh"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "bash",
+      "-n",
+      "scripts/build-release-asset.sh"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+]
