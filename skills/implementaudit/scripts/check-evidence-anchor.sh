@@ -654,8 +654,9 @@ for raw in manifest_text.splitlines():
 if not patterns:
     fail("bound-surfaces manifest contains no path or glob")
 
+# A rename changes both path endpoints; name-only rename coalescing hides the old one.
 diff = subprocess.run(
-    ["git", "diff", "--name-only", "-z", anchor, current],
+    ["git", "diff", "--no-renames", "--name-only", "-z", anchor, current],
     capture_output=True,
     check=False,
 )

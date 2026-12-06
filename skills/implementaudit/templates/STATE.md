@@ -215,6 +215,9 @@ Reference names the source and Status evidence names the record path. Derive
 Local git trace `yes` values only from these active source-bound rows. Before a
 handoff asks for permission, reread the rows and record; a packet grant plus
 empty/default-deny rows is an intake defect and must be reconciled locally.
+Independent grants contribute their own actions to the aggregate flags. The
+selected action still uses its own source-bound grant and parameters; another
+active grant cannot supply missing permission or parameter values.
 
 | Instr | Reference | Kind | Authority | Subject | Issued epoch | Status | Status evidence | Supersedes/by | Scope end |
 |---|---|---|---|---|---|---|---|---|---|
