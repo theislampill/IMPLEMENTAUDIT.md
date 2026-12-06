@@ -15,6 +15,12 @@ schema evidence proved four-component plugin manifest versions are accepted.
 
 ### Changed
 
+- Current source accounts for both endpoints of a file rename when checking
+  scoped evidence reuse. A moved bound source triggers revalidation even when
+  Git detects a rename; genuinely disjoint changes retain their evidence.
+- Current source derives authorization summary flags from all valid active
+  owner grants while keeping each invocation bound to its selected grant and
+  parameters. Independently granted commit and push operations can coexist.
 - Current source moves the complete planner-stage detail into the existing
   plan-lifecycle reference, with a governor read-before-decision route and
   unchanged authority fences. Source checks retain a measured single-stage

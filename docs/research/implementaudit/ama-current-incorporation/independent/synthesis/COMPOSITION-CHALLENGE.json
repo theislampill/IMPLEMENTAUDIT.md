@@ -1,0 +1,1032 @@
+{
+  "schema": "ama-independent-synthesis-composition/1",
+  "role": "Independent source-exposed nonauthor challenge; ordinary review, not native audit-assess invocation or accepting act.",
+  "configurations": [
+    {
+      "id": "AMA-CFG001",
+      "name": "Conventional non-agent implementation",
+      "actual_guard": "An ordinary function, service, workflow or controller meets the actual requirements and control distribution at lower or otherwise preferable justified cost.",
+      "assumptions": "The simpler implementation genuinely meets the same relevant outcome, trust and authority needs; comparison does not give it unavailable central powers.",
+      "required_members": [
+        "EAOSE:EAOSE-C001",
+        "EAOSE:EAOSE-C002",
+        "EAOSE:EAOSE-C007",
+        "EAOSE:EAOSE-C012",
+        "EAOSE:EAOSE-C068",
+        "EAOSE:EAOSE-C098",
+        "EAOSE:EAOSE-C116",
+        "EAOSE:EAOSE-C117",
+        "EAA:EAA-020"
+      ],
+      "conditional_members": [
+        "EAOSE:EAOSE-C009",
+        "EAOSE:EAOSE-C039",
+        "EAOSE:EAOSE-C083",
+        "EAOSE:EAOSE-C106",
+        "EAOSE:EAOSE-C110"
+      ],
+      "selection_groups": [],
+      "strongest_counterexample": "Conventional code can omit agent machinery, but may not be granted powers unavailable to the real participants.",
+      "independent_outcome": "Retain the direct/nonagent branch; same required outcome, rights and cost basis still apply. No whole-method benefit proof.",
+      "whole_configuration_executed_by_this_review": false,
+      "source_validation_status": "ANALYTICAL_GUARDED_CONFIGURATION_NOT_WHOLE_SYSTEM_EMPIRICALLY_VALIDATED",
+      "acceptance": false
+    },
+    {
+      "id": "AMA-CFG002",
+      "name": "Agent-oriented analysis with conventional execution",
+      "actual_guard": "Actor/goal/dependency analysis clarifies the requirements, while autonomous runtime agents do not earn their implementation cost.",
+      "assumptions": "The analysis-to-implementation mapping is explicit and does not pretend every stakeholder actor becomes software.",
+      "required_members": [
+        "EAOSE:EAOSE-C001",
+        "EAOSE:EAOSE-C002",
+        "EAOSE:EAOSE-C004",
+        "EAOSE:EAOSE-C012",
+        "EAOSE:EAOSE-C013",
+        "EAOSE:EAOSE-C058",
+        "EAOSE:EAOSE-C067",
+        "EAOSE:EAOSE-C068",
+        "EAA:EAA-020"
+      ],
+      "conditional_members": [
+        "EAOSE:EAOSE-C010",
+        "EAOSE:EAOSE-C061",
+        "EAOSE:EAOSE-C080",
+        "EAOSE:EAOSE-C106"
+      ],
+      "selection_groups": [],
+      "strongest_counterexample": "An actor/goal model may be useful even when no actor becomes a runtime process; an unconsumed view earns no retention.",
+      "independent_outcome": "Retain conventional execution and actual analysis-to-code consumer; omit unnecessary runtime agents.",
+      "whole_configuration_executed_by_this_review": false,
+      "source_validation_status": "ANALYTICAL_GUARDED_CONFIGURATION_NOT_WHOLE_SYSTEM_EMPIRICALLY_VALIDATED",
+      "acceptance": false
+    },
+    {
+      "id": "AMA-CFG003",
+      "name": "Single bounded reactive agent",
+      "actual_guard": "Current observations are adequate for a timely bounded action without extensive hidden-state or long-horizon planning.",
+      "assumptions": "Observation/action mapping and response window are adequate; a minimal controller may satisfy the declared agency definition.",
+      "required_members": [
+        "EAA:EAA-001",
+        "EAA:EAA-004",
+        "EAA:EAA-005",
+        "EAA:EAA-010",
+        "EAA:EAA-016",
+        "EAA:EAA-021",
+        "EAA:EAA-023",
+        "EAA:EAA-026",
+        "EAOSE:EAOSE-C007",
+        "EAOSE:EAOSE-C084"
+      ],
+      "conditional_members": [
+        "EAA:EAA-006",
+        "EAA:EAA-009",
+        "EAA:EAA-022",
+        "EAA:EAA-025",
+        "EAA:EAA-040",
+        "EAA:EAA-045",
+        "EAOSE:EAOSE-C098"
+      ],
+      "selection_groups": [],
+      "strongest_counterexample": "A reactive mapping can fail under perceptual aliasing or delayed effects despite one successful current action.",
+      "independent_outcome": "Guard by the real observation/action/window premises. No current reactive runtime or deadline guarantee is asserted.",
+      "whole_configuration_executed_by_this_review": false,
+      "source_validation_status": "ANALYTICAL_GUARDED_CONFIGURATION_NOT_WHOLE_SYSTEM_EMPIRICALLY_VALIDATED",
+      "acceptance": false
+    },
+    {
+      "id": "AMA-CFG004",
+      "name": "Single deliberative or BDI plan-library agent",
+      "actual_guard": "Persistent structured goals, reusable plans or non-local contingencies justify explicit deliberation and intention management.",
+      "assumptions": "Implemented interpreter semantics and plan-library coverage are appropriate; formal mental-state closure is not assumed for an arbitrary finite runtime.",
+      "required_members": [
+        "EAA:EAA-003",
+        "EAA:EAA-010",
+        "EAA:EAA-013",
+        "EAA:EAA-017",
+        "EAA:EAA-021",
+        "EAA:EAA-023",
+        "EAA:EAA-024",
+        "EAA:EAA-026",
+        "EAOSE:EAOSE-C046",
+        "EAOSE:EAOSE-C047",
+        "EAOSE:EAOSE-C052"
+      ],
+      "conditional_members": [
+        "EAA:EAA-011",
+        "EAA:EAA-012",
+        "EAA:EAA-014",
+        "EAA:EAA-015",
+        "EAA:EAA-018",
+        "EAA:EAA-022",
+        "EAA:EAA-067",
+        "EAA:EAA-069",
+        "EAOSE:EAOSE-C054",
+        "EAOSE:EAOSE-C056"
+      ],
+      "selection_groups": [
+        {
+          "selection": "GUARDED_ARCHITECTURAL_VARIANT",
+          "options": [
+            "EAA:EAA-017",
+            "EAA:EAA-018"
+          ],
+          "rule": "Explicit BDI machinery is required only for the BDI branch; model-based deliberation alone does not mandate a BDI interpreter."
+        }
+      ],
+      "strongest_counterexample": "Calling ordinary deliberation BDI can import nonexistent interpreter commitments; requiring BDI can also overbuild the task.",
+      "independent_outcome": "Preserve the explicit guarded architectural variant. No added BDI interpreter is triggered.",
+      "whole_configuration_executed_by_this_review": false,
+      "source_validation_status": "ANALYTICAL_GUARDED_CONFIGURATION_NOT_WHOLE_SYSTEM_EMPIRICALLY_VALIDATED",
+      "acceptance": false
+    },
+    {
+      "id": "AMA-CFG005",
+      "name": "Reactive–deliberative or symbolic–learned hybrid",
+      "actual_guard": "One task needs both timely reaction and slower planning or bounded learned capability.",
+      "assumptions": "Cross-layer timing, state/goal meanings, event arbitration and interruption semantics match the implementation.",
+      "required_members": [
+        "EAA:EAA-019",
+        "EAA:EAA-021",
+        "EAA:EAA-022",
+        "EAA:EAA-023",
+        "EAA:EAA-026",
+        "EAA:EAA-027",
+        "EAOSE:EAOSE-C053",
+        "EAOSE:EAOSE-C056",
+        "EAOSE:EAOSE-C058",
+        "EAOSE:EAOSE-C084",
+        "EAOSE:EAOSE-C128"
+      ],
+      "conditional_members": [
+        "EAA:EAA-007",
+        "EAA:EAA-017",
+        "EAA:EAA-032",
+        "EAA:EAA-033",
+        "EAA:EAA-050",
+        "EAA:EAA-067",
+        "EAOSE:EAOSE-C103",
+        "EAOSE:EAOSE-C129",
+        "EAOSE:EAOSE-C130"
+      ],
+      "selection_groups": [],
+      "strongest_counterexample": "Fast/slow layer isolation may block required service when reactive capacity is absent; memory is not required by the branch.",
+      "independent_outcome": "Preserve the memory-free route and actual timing/interference premises. BWP defeats unqualified current resource composition.",
+      "whole_configuration_executed_by_this_review": false,
+      "source_validation_status": "ANALYTICAL_GUARDED_CONFIGURATION_NOT_WHOLE_SYSTEM_EMPIRICALLY_VALIDATED",
+      "acceptance": false
+    },
+    {
+      "id": "AMA-CFG006",
+      "name": "Direct cooperative multi-agent team",
+      "actual_guard": "A small set of genuinely distinct capable participants has aligned goals and a manageable shared dependency.",
+      "assumptions": "The cooperation, resource and information assumptions are real rather than inferred from role labels.",
+      "required_members": [
+        "EAA:EAA-004",
+        "EAA:EAA-021",
+        "EAA:EAA-023",
+        "EMAS:EMAS-001",
+        "EMAS:EMAS-002",
+        "EMAS:EMAS-003",
+        "EMAS:EMAS-004",
+        "EMAS:EMAS-016",
+        "EMAS:EMAS-020",
+        "EMAS:EMAS-027",
+        "EMAS:EMAS-061",
+        "EMAS:EMAS-069",
+        "EMAS:EMAS-073",
+        "EAOSE:EAOSE-C022",
+        "EAOSE:EAOSE-C085"
+      ],
+      "conditional_members": [
+        "EMAS:EMAS-015",
+        "EMAS:EMAS-018",
+        "EMAS:EMAS-019",
+        "EMAS:EMAS-023",
+        "EMAS:EMAS-024",
+        "EMAS:EMAS-028",
+        "EMAS:EMAS-059",
+        "EMAS:EMAS-062",
+        "EAOSE:EAOSE-C106"
+      ],
+      "selection_groups": [],
+      "strongest_counterexample": "Aligned team goals do not make shared capacity feasible, and a parent can remain responsible after a child reports PENDING.",
+      "independent_outcome": "Direct cooperation remains conditional; BWP resource-affected use is open and local results survive.",
+      "whole_configuration_executed_by_this_review": false,
+      "source_validation_status": "ANALYTICAL_GUARDED_CONFIGURATION_NOT_WHOLE_SYSTEM_EMPIRICALLY_VALIDATED",
+      "acceptance": false
+    },
+    {
+      "id": "AMA-CFG007",
+      "name": "Public-commitment interaction among opaque principals",
+      "actual_guard": "Independent participants need externally assessable conditional obligations without access to one another’s private mental state.",
+      "assumptions": "Public parties, activation/discharge semantics, role binding and material observations are adequate for the selected obligation.",
+      "required_members": [
+        "EAA:EAA-036",
+        "EMAS:EMAS-004",
+        "EMAS:EMAS-007",
+        "EMAS:EMAS-008",
+        "EMAS:EMAS-010",
+        "EMAS:EMAS-012",
+        "EMAS:EMAS-025",
+        "EMAS:EMAS-026",
+        "EMAS:EMAS-071",
+        "EAOSE:EAOSE-C033",
+        "EAOSE:EAOSE-C035",
+        "EAOSE:EAOSE-C041",
+        "EAOSE:EAOSE-C105"
+      ],
+      "conditional_members": [
+        "EMAS:EMAS-011",
+        "EMAS:EMAS-021",
+        "EMAS:EMAS-027",
+        "EMAS:EMAS-059",
+        "EMAS:EMAS-063",
+        "EAOSE:EAOSE-C034",
+        "EAOSE:EAOSE-C038",
+        "EAOSE:EAOSE-C039",
+        "EAOSE:EAOSE-C040",
+        "EAOSE:EAOSE-C109"
+      ],
+      "selection_groups": [],
+      "strongest_counterexample": "Public obligation changes are mistaken for observed fulfillment, private sincerity or new operational powers.",
+      "independent_outcome": "Retain opaque-principal public semantics and sufficient direct contract alternative. Actual duty transfer remains separately evidenced.",
+      "whole_configuration_executed_by_this_review": false,
+      "source_validation_status": "ANALYTICAL_GUARDED_CONFIGURATION_NOT_WHOLE_SYSTEM_EMPIRICALLY_VALIDATED",
+      "acceptance": false
+    },
+    {
+      "id": "AMA-CFG008",
+      "name": "Role- and organisation-based collective",
+      "actual_guard": "Shared responsibilities, multiple role bindings or organisation-level constraints cannot be adequately captured by isolated local tasks.",
+      "assumptions": "Responsibilities, permissions, capabilities, role cardinalities and organisation constraints have compatible operational meanings.",
+      "required_members": [
+        "EAA:EAA-004",
+        "EAA:EAA-012",
+        "EMAS:EMAS-036",
+        "EMAS:EMAS-037",
+        "EMAS:EMAS-039",
+        "EAOSE:EAOSE-C020",
+        "EAOSE:EAOSE-C021",
+        "EAOSE:EAOSE-C022",
+        "EAOSE:EAOSE-C025",
+        "EAOSE:EAOSE-C031",
+        "EAOSE:EAOSE-C058",
+        "EAOSE:EAOSE-C085"
+      ],
+      "conditional_members": [
+        "EMAS:EMAS-025",
+        "EMAS:EMAS-038",
+        "EMAS:EMAS-040",
+        "EAOSE:EAOSE-C023",
+        "EAOSE:EAOSE-C024",
+        "EAOSE:EAOSE-C026",
+        "EAOSE:EAOSE-C029",
+        "EAOSE:EAOSE-C105"
+      ],
+      "selection_groups": [],
+      "strongest_counterexample": "The chart has compatible role names but no actual capable authorized performer or global resource witness.",
+      "independent_outcome": "Role assignment is not enacted organization. Flat sufficient organization remains valid; no holonic-general benefit credit.",
+      "whole_configuration_executed_by_this_review": false,
+      "source_validation_status": "ANALYTICAL_GUARDED_CONFIGURATION_NOT_WHOLE_SYSTEM_EMPIRICALLY_VALIDATED",
+      "acceptance": false
+    },
+    {
+      "id": "AMA-CFG009",
+      "name": "Adaptive or reconfigurable multi-agent organisation",
+      "actual_guard": "Membership, capabilities, partner policies or organisational needs change in ways a static compatible arrangement cannot handle adequately.",
+      "assumptions": "Material dependency changes can be detected or explicitly left uncertain; a legitimate transition actor and valid responsibility disposition exist.",
+      "required_members": [
+        "EAA:EAA-029",
+        "EAA:EAA-032",
+        "EAA:EAA-055",
+        "EAA:EAA-067",
+        "EAA:EAA-069",
+        "EMAS:EMAS-040",
+        "EMAS:EMAS-063",
+        "EMAS:EMAS-072",
+        "EMAS:EMAS-074",
+        "EAOSE:EAOSE-C024",
+        "EAOSE:EAOSE-C103",
+        "EAOSE:EAOSE-C104",
+        "EAOSE:EAOSE-C105"
+      ],
+      "conditional_members": [
+        "EMAS:EMAS-021",
+        "EMAS:EMAS-026",
+        "EMAS:EMAS-027",
+        "EMAS:EMAS-050",
+        "EMAS:EMAS-059",
+        "EAOSE:EAOSE-C040",
+        "EAOSE:EAOSE-C072",
+        "EAOSE:EAOSE-C102",
+        "EAOSE:EAOSE-C109"
+      ],
+      "selection_groups": [],
+      "strongest_counterexample": "A valid destination erases predecessor duties or retained resource holds when source identity changes.",
+      "independent_outcome": "Receive actual custody and affected warrants; BWP ACTIVE-rewrite control narrows resource continuity without erasing selective invalidation.",
+      "whole_configuration_executed_by_this_review": false,
+      "source_validation_status": "ANALYTICAL_GUARDED_CONFIGURATION_NOT_WHOLE_SYSTEM_EMPIRICALLY_VALIDATED",
+      "acceptance": false
+    },
+    {
+      "id": "AMA-CFG010",
+      "name": "Mixed human–agent collaborative system",
+      "actual_guard": "People have relevant knowledge, preference, legitimacy or decision rights that cannot be adequately delegated away.",
+      "assumptions": "The intended person can receive, interpret and act on the relevant information within a justified response window, or non-response is handled explicitly.",
+      "required_members": [
+        "EAA:EAA-037",
+        "EAA:EAA-038",
+        "EAA:EAA-039",
+        "EAA:EAA-040",
+        "EAA:EAA-043",
+        "EMAS:EMAS-068",
+        "EAOSE:EAOSE-C006",
+        "EAOSE:EAOSE-C091",
+        "EAOSE:EAOSE-C106",
+        "EAOSE:EAOSE-C110"
+      ],
+      "conditional_members": [
+        "EAA:EAA-009",
+        "EAA:EAA-044",
+        "EMAS:EMAS-027",
+        "EMAS:EMAS-059",
+        "EAOSE:EAOSE-C001",
+        "EAOSE:EAOSE-C039",
+        "EAOSE:EAOSE-C111"
+      ],
+      "selection_groups": [],
+      "strongest_counterexample": "Human refusal arrives but old work still mutates, or takeover assumes readiness from mere availability.",
+      "independent_outcome": "The current ordinary alpha/beta operation is the bounded missing discriminator. No repeated approvals or physical-latency claim.",
+      "whole_configuration_executed_by_this_review": false,
+      "source_validation_status": "ANALYTICAL_GUARDED_CONFIGURATION_NOT_WHOLE_SYSTEM_EMPIRICALLY_VALIDATED",
+      "acceptance": false
+    },
+    {
+      "id": "AMA-CFG011",
+      "name": "Higher-assurance bounded agent subset",
+      "actual_guard": "Consequences and tractable assumptions justify formal checking, strong interfaces and targeted adversarial testing for a selected subset of behaviour.",
+      "assumptions": "The property, model, information/fairness/fault conditions, implementation relation and operating abstraction are justified for the declared claim.",
+      "required_members": [
+        "EAA:EAA-022",
+        "EAA:EAA-023",
+        "EAA:EAA-045",
+        "EAA:EAA-049",
+        "EAA:EAA-050",
+        "EAA:EAA-051",
+        "EMAS:EMAS-058",
+        "EAOSE:EAOSE-C058",
+        "EAOSE:EAOSE-C081",
+        "EAOSE:EAOSE-C082",
+        "EAOSE:EAOSE-C083",
+        "EAOSE:EAOSE-C084",
+        "EAOSE:EAOSE-C086",
+        "EAOSE:EAOSE-C089"
+      ],
+      "conditional_members": [
+        "EMAS:EMAS-011",
+        "EMAS:EMAS-043",
+        "EMAS:EMAS-044",
+        "EMAS:EMAS-075",
+        "EAOSE:EAOSE-C023",
+        "EAOSE:EAOSE-C059",
+        "EAOSE:EAOSE-C088",
+        "EAOSE:EAOSE-C099",
+        "EAOSE:EAOSE-C103",
+        "EAOSE:EAOSE-C129"
+      ],
+      "selection_groups": [],
+      "strongest_counterexample": "A narrow verified model is mistaken for unrestricted safety after leaving its fault/information/implementation assumptions.",
+      "independent_outcome": "Retain the bounded subset and direct adequate proof. Unknown external applicability does not falsify intrinsic conformance.",
+      "whole_configuration_executed_by_this_review": false,
+      "source_validation_status": "ANALYTICAL_GUARDED_CONFIGURATION_NOT_WHOLE_SYSTEM_EMPIRICALLY_VALIDATED",
+      "acceptance": false
+    },
+    {
+      "id": "AMA-CFG012",
+      "name": "Bounded generative or LLM-agent configuration",
+      "actual_guard": "Language-mediated variability or useful plan/tool generation earns its cost over fixed workflows, libraries and simpler agents in the declared task.",
+      "assumptions": "Models, prompts, tools, policies and environment versions are identified; evaluation has adequate external oracles and credible resource comparisons.",
+      "required_members": [
+        "EAA:EAA-021",
+        "EAA:EAA-022",
+        "EAA:EAA-023",
+        "EAA:EAA-045",
+        "EAA:EAA-046",
+        "EAA:EAA-052",
+        "EAA:EAA-053",
+        "EAA:EAA-055",
+        "EMAS:EMAS-048",
+        "EMAS:EMAS-065",
+        "EMAS:EMAS-066",
+        "EMAS:EMAS-067",
+        "EAOSE:EAOSE-C123",
+        "EAOSE:EAOSE-C124",
+        "EAOSE:EAOSE-C125",
+        "EAOSE:EAOSE-C126",
+        "EAOSE:EAOSE-C129"
+      ],
+      "conditional_members": [
+        "EAA:EAA-030",
+        "EAA:EAA-031",
+        "EAA:EAA-054",
+        "EMAS:EMAS-025",
+        "EMAS:EMAS-027",
+        "EMAS:EMAS-073",
+        "EMAS:EMAS-074",
+        "EAOSE:EAOSE-C127",
+        "EAOSE:EAOSE-C128",
+        "EAOSE:EAOSE-C130"
+      ],
+      "selection_groups": [],
+      "strongest_counterexample": "Generated plans or a retrieved account establish their own authority; two memory returns are inferred from one.",
+      "independent_outcome": "Both030/031 and C130 are conditional actual members. Preserve independent examination, curation, selection and permission; no fixed trial quota or new whole-family proof.",
+      "whole_configuration_executed_by_this_review": false,
+      "source_validation_status": "ANALYTICAL_GUARDED_CONFIGURATION_NOT_WHOLE_SYSTEM_EMPIRICALLY_VALIDATED",
+      "acceptance": false
+    },
+    {
+      "id": "AMA-CFG013",
+      "name": "Strategic allocation among independent participants",
+      "actual_guard": "Distinct incentives, ownership or private information materially affect task allocation or cooperation.",
+      "assumptions": "The game, information structure, participation constraints and chosen solution concept match the analysed regime.",
+      "required_members": [
+        "EAA:EAA-004",
+        "EAA:EAA-034",
+        "EMAS:EMAS-003",
+        "EMAS:EMAS-004",
+        "EMAS:EMAS-030",
+        "EMAS:EMAS-032",
+        "EMAS:EMAS-033",
+        "EMAS:EMAS-034",
+        "EAOSE:EAOSE-C005",
+        "EAOSE:EAOSE-C006",
+        "EAOSE:EAOSE-C009",
+        "EAOSE:EAOSE-C030"
+      ],
+      "conditional_members": [
+        "EMAS:EMAS-015",
+        "EMAS:EMAS-017",
+        "EMAS:EMAS-021",
+        "EMAS:EMAS-031",
+        "EMAS:EMAS-035",
+        "EMAS:EMAS-047",
+        "EMAS:EMAS-060",
+        "EMAS:EMAS-072",
+        "EAOSE:EAOSE-C088"
+      ],
+      "selection_groups": [],
+      "strongest_counterexample": "Equilibrium or beneficial transfer is treated as welfare, fairness or consent of all affected principals.",
+      "independent_outcome": "No strategic mechanism is selected now; keep game/information/participation guards and direct assignment alternative.",
+      "whole_configuration_executed_by_this_review": false,
+      "source_validation_status": "ANALYTICAL_GUARDED_CONFIGURATION_NOT_WHOLE_SYSTEM_EMPIRICALLY_VALIDATED",
+      "acceptance": false
+    },
+    {
+      "id": "AMA-CFG014",
+      "name": "Distributed constraint or optimisation configuration",
+      "actual_guard": "Distributed variable/resource ownership and explicit encoded joint constraints justify a selected DCSP/DCOP algorithm.",
+      "assumptions": "Select a specific satisfaction or optimisation branch; only its relevant EMAS-043/044 obligations activate. Transport/search/width/memory/quality assumptions and objective adequacy remain explicit.",
+      "required_members": [
+        "EAA:EAA-007",
+        "EAA:EAA-026",
+        "EAA:EAA-051",
+        "EMAS:EMAS-002",
+        "EMAS:EMAS-004",
+        "EMAS:EMAS-020",
+        "EAOSE:EAOSE-C023",
+        "EAOSE:EAOSE-C082",
+        "EAOSE:EAOSE-C083",
+        "EAOSE:EAOSE-C086"
+      ],
+      "conditional_members": [
+        "EMAS:EMAS-043",
+        "EMAS:EMAS-044",
+        "EMAS:EMAS-045",
+        "EMAS:EMAS-058",
+        "EMAS:EMAS-062",
+        "EMAS:EMAS-075",
+        "EAOSE:EAOSE-C009",
+        "EAOSE:EAOSE-C056",
+        "EAOSE:EAOSE-C108"
+      ],
+      "selection_groups": [
+        {
+          "selection": "ONE_APPLICABLE_FORMULATION",
+          "options": [
+            "EMAS:EMAS-043",
+            "EMAS:EMAS-044"
+          ],
+          "rule": "Select satisfaction or optimisation according to the actual problem; exact-optimality or replica guarantees require their separate assumptions."
+        }
+      ],
+      "strongest_counterexample": "A feasible returned assignment is called an optimum or assumes unavailable reliable/fault-tolerant communication.",
+      "independent_outcome": "The ONE_APPLICABLE_FORMULATION selection remains exact: satisfaction and optimization have separate premises. No DCSP/DCOP implementation is required here.",
+      "whole_configuration_executed_by_this_review": false,
+      "source_validation_status": "ANALYTICAL_GUARDED_CONFIGURATION_NOT_WHOLE_SYSTEM_EMPIRICALLY_VALIDATED",
+      "acceptance": false
+    },
+    {
+      "id": "AMA-CFG015",
+      "name": "Argumentation or collective-choice decision support",
+      "actual_guard": "Participants must exchange reasons or aggregate preferences under a chosen public decision semantics rather than merely coordinate an already-agreed task.",
+      "assumptions": "Use a specified argumentation/dialogue semantics, or activate the appropriate voting-domain/manipulation criteria when preference aggregation is selected; neither is universal.",
+      "required_members": [
+        "EAA:EAA-005",
+        "EAA:EAA-010",
+        "EAA:EAA-045",
+        "EMAS:EMAS-007",
+        "EMAS:EMAS-012",
+        "EMAS:EMAS-048",
+        "EAOSE:EAOSE-C002",
+        "EAOSE:EAOSE-C006",
+        "EAOSE:EAOSE-C087",
+        "EAOSE:EAOSE-C106"
+      ],
+      "conditional_members": [
+        "EMAS:EMAS-025",
+        "EMAS:EMAS-030",
+        "EMAS:EMAS-046",
+        "EMAS:EMAS-047",
+        "EMAS:EMAS-068",
+        "EAOSE:EAOSE-C033",
+        "EAOSE:EAOSE-C035",
+        "EAOSE:EAOSE-C091",
+        "EAOSE:EAOSE-C110"
+      ],
+      "selection_groups": [
+        {
+          "selection": "CHOOSE_ACTUAL_DECISION_SEMANTICS",
+          "options": [
+            "EMAS:EMAS-046",
+            "EMAS:EMAS-047"
+          ],
+          "rule": "Argument acceptability and preference aggregation are different branches; each activates only its own applicable semantic/domain limits."
+        }
+      ],
+      "strongest_counterexample": "Argument acceptance or voting agreement is treated as factual truth, guaranteed progress or external permission.",
+      "independent_outcome": "Keep selected decision semantics and actual facts/rights separate. Ordinary independent review is not a voting or Dung-runtime implementation.",
+      "whole_configuration_executed_by_this_review": false,
+      "source_validation_status": "ANALYTICAL_GUARDED_CONFIGURATION_NOT_WHOLE_SYSTEM_EMPIRICALLY_VALIDATED",
+      "acceptance": false
+    }
+  ],
+  "novelty_rejections": [
+    {
+      "id": "AMA-N001",
+      "name": "Consequential goal–authority–obligation–effect join",
+      "parent_members": [
+        "EAA:EAA-010",
+        "EAA:EAA-022",
+        "EAA:EAA-067",
+        "EMAS:EMAS-025",
+        "EMAS:EMAS-071",
+        "EAOSE:EAOSE-C002",
+        "EAOSE:EAOSE-C007",
+        "EAOSE:EAOSE-C086",
+        "EAOSE:EAOSE-C098"
+      ],
+      "source_disposition": "RELATION_ONLY_OR_INHERITED_SUBSUMPTION",
+      "criterion": "Do not justify one consequential dispatch or acceptance by unrelated goal, scope, commitment, capability or effect records; the material bindings and claim-specific evidence must be compatible.",
+      "independent_reasoning": "EAA-067 already excludes splicing individually valid facts into a nonexistent action basis; EMAS-071 already separates evidence, obligation, intervention and consequence. Canonical EAOSE-RB01 expressly applies C086/C002/C007/C058/C098/C067 to one subject/action/configuration/time/acceptance context. Renaming that existing bundle at AMA level creates no residual criterion. Independent check: the alleged stronger inference is not supplied by composition metadata or a passing local consumer; the linked challenge retains the actual inherited criterion and its cheaper path.",
+      "related_challenges": [
+        "Q1"
+      ],
+      "new_property_admitted": false,
+      "scientific_requalification_performed": false
+    },
+    {
+      "id": "AMA-N002",
+      "name": "Cross-level intention and obligation continuity",
+      "parent_members": [
+        "EAA:EAA-013",
+        "EAA:EAA-015",
+        "EMAS:EMAS-023",
+        "EMAS:EMAS-025",
+        "EMAS:EMAS-026",
+        "EAOSE:EAOSE-C051",
+        "EAOSE:EAOSE-C105"
+      ],
+      "source_disposition": "RELATION_ONLY_OR_INHERITED_SUBSUMPTION",
+      "criterion": "A private change of intention must not silently discharge, orphan or transfer a public obligation or persisting organisational responsibility.",
+      "independent_reasoning": "C105 explicitly requires retaining, validly transferring, releasing, compensating or reporting inability for outstanding public obligations at reassignment; C051 already asks what happened to dependent obligations when intention changes. MAS persistence/alignment supplies the social mechanics. This is a new cross-level application, not a new property. Independent check: the alleged stronger inference is not supplied by composition metadata or a passing local consumer; the linked challenge retains the actual inherited criterion and its cheaper path.",
+      "related_challenges": [
+        "Q2"
+      ],
+      "new_property_admitted": false,
+      "scientific_requalification_performed": false
+    },
+    {
+      "id": "AMA-N003",
+      "name": "Delegation realised by an authorised capable executor",
+      "parent_members": [
+        "EAA:EAA-004",
+        "EAA:EAA-021",
+        "EAA:EAA-022",
+        "EMAS:EMAS-015",
+        "EMAS:EMAS-016",
+        "EMAS:EMAS-039",
+        "EAOSE:EAOSE-C006",
+        "EAOSE:EAOSE-C007"
+      ],
+      "source_disposition": "RELATION_ONLY_OR_INHERITED_SUBSUMPTION",
+      "criterion": "A legitimate request, selected worker and role assignment must not be accepted as fulfilment unless the actual actor has the required capability and current permission, and performance is separately evidenced.",
+      "independent_reasoning": "C007 is already the exact practical-ability/current-permission point-of-use criterion. EMAS-004/015/016 and EAA-004/021 distinguish its components. Adding the phrase delegation realisation is not a distinct bearer/criterion beyond those inherited requirements. Independent check: the alleged stronger inference is not supplied by composition metadata or a passing local consumer; the linked challenge retains the actual inherited criterion and its cheaper path.",
+      "related_challenges": [
+        "Q3"
+      ],
+      "new_property_admitted": false,
+      "scientific_requalification_performed": false
+    },
+    {
+      "id": "AMA-N004",
+      "name": "Global sufficiency beyond local agency success",
+      "parent_members": [
+        "EAA:EAA-012",
+        "EAA:EAA-034",
+        "EAA:EAA-045",
+        "EMAS:EMAS-020",
+        "EMAS:EMAS-061",
+        "EMAS:EMAS-069",
+        "EAOSE:EAOSE-C002",
+        "EAOSE:EAOSE-C085",
+        "EAOSE:EAOSE-C086"
+      ],
+      "source_disposition": "RELATION_ONLY_OR_INHERITED_SUBSUMPTION",
+      "criterion": "Assess the required collective external outcome and joint feasibility separately from individual goal correctness, cooperation or local improvements.",
+      "independent_reasoning": "EMAS-069 explicitly evaluates the final collective consequence and C085 explicitly preserves separate individual and collective assurance claims. C028 remains contested, not repaired by agreement. The proposed global criterion is already inherited. Independent check: the alleged stronger inference is not supplied by composition metadata or a passing local consumer; the linked challenge retains the actual inherited criterion and its cheaper path.",
+      "related_challenges": [
+        "Q4"
+      ],
+      "new_property_admitted": false,
+      "scientific_requalification_performed": false
+    },
+    {
+      "id": "AMA-N005",
+      "name": "Public compliance without forced private-state inspection",
+      "parent_members": [
+        "EAA:EAA-003",
+        "EAA:EAA-018",
+        "EMAS:EMAS-008",
+        "EMAS:EMAS-009",
+        "EMAS:EMAS-025",
+        "EAOSE:EAOSE-C036",
+        "EAOSE:EAOSE-C037"
+      ],
+      "source_disposition": "RELATION_ONLY_OR_INHERITED_SUBSUMPTION",
+      "criterion": "Keep justified private-state architecture distinct from the public compliance judgement; do not require an open observer to establish inaccessible sincerity.",
+      "independent_reasoning": "EMAS-008 already supplies the opaque-participant public-effect criterion; EMAS-009 and C037 retain a guarded private-state branch. C036 rejects the unsupported universal public-compliance inference. This junction yields an intentional asymmetry, not a new invariant or universal commitment mandate. Independent check: the alleged stronger inference is not supplied by composition metadata or a passing local consumer; the linked challenge retains the actual inherited criterion and its cheaper path.",
+      "related_challenges": [
+        "Q5"
+      ],
+      "new_property_admitted": false,
+      "scientific_requalification_performed": false
+    },
+    {
+      "id": "AMA-N006",
+      "name": "Protocol possibility to actual fulfilment closure",
+      "parent_members": [
+        "EAA:EAA-023",
+        "EAA:EAA-036",
+        "EMAS:EMAS-011",
+        "EMAS:EMAS-012",
+        "EMAS:EMAS-061",
+        "EAOSE:EAOSE-C023",
+        "EAOSE:EAOSE-C098"
+      ],
+      "source_disposition": "RELATION_ONLY_OR_INHERITED_SUBSUMPTION",
+      "criterion": "Do not infer eventual real-world fulfilment or accepted effect from a legal protocol-completion path, message acceptance or local interpreter conformance.",
+      "independent_reasoning": "The requested separation is explicit in EAA-023, EMAS-012/061/069 and C098; C023 already makes collective progress assumption-sensitive. The counterexample defeats an inference, not an uncovered property. Independent check: the alleged stronger inference is not supplied by composition metadata or a passing local consumer; the linked challenge retains the actual inherited criterion and its cheaper path.",
+      "related_challenges": [
+        "Q6"
+      ],
+      "new_property_admitted": false,
+      "scientific_requalification_performed": false
+    },
+    {
+      "id": "AMA-N007",
+      "name": "Epistemic reachability of acceptance evidence",
+      "parent_members": [
+        "EAA:EAA-005",
+        "EAA:EAA-008",
+        "EMAS:EMAS-004",
+        "EMAS:EMAS-048",
+        "EMAS:EMAS-051",
+        "EAOSE:EAOSE-C106"
+      ],
+      "source_disposition": "RELATION_ONLY_OR_INHERITED_SUBSUMPTION",
+      "criterion": "Evidence needed by a consequential acceptance or intervention must be available in usable form to an authorised actor capable of making that decision in time, or the claim remains open.",
+      "independent_reasoning": "C106 states the proposed criterion directly, including reachability, authority, capability, usability and legitimate omission. Calling it epistemic reachability changes terminology, not its property identity. Information privacy may make the condition infeasible; that is an exposed configuration failure, not an assurance theorem. Independent check: the alleged stronger inference is not supplied by composition metadata or a passing local consumer; the linked challenge retains the actual inherited criterion and its cheaper path.",
+      "related_challenges": [
+        "Q7"
+      ],
+      "new_property_admitted": false,
+      "scientific_requalification_performed": false
+    },
+    {
+      "id": "AMA-N008",
+      "name": "Cross-level failure-attributed repair",
+      "parent_members": [
+        "EAA:EAA-068",
+        "EMAS:EMAS-027",
+        "EMAS:EMAS-058",
+        "EMAS:EMAS-069",
+        "EAOSE:EAOSE-C100",
+        "EAOSE:EAOSE-C101",
+        "EAOSE:EAOSE-C067"
+      ],
+      "source_disposition": "RELATION_ONLY_OR_INHERITED_SUBSUMPTION",
+      "criterion": "Diagnose a failure at the trace-supported individual, interaction, organisational, requirement, implementation or observation level before selecting an authorised repair.",
+      "independent_reasoning": "C101 already localises multi-agent failure across specification, alignment and verification/execution; EAA-068 already requires discriminating observations rather than undirected change. The crosswalk gives these criteria mutual scope and evidence routes, not a missing diagnostic property. Independent check: the alleged stronger inference is not supplied by composition metadata or a passing local consumer; the linked challenge retains the actual inherited criterion and its cheaper path.",
+      "related_challenges": [
+        "Q8"
+      ],
+      "new_property_admitted": false,
+      "scientific_requalification_performed": false
+    },
+    {
+      "id": "AMA-N009",
+      "name": "Cross-level task and assurance preserving repair",
+      "parent_members": [
+        "EAA:EAA-024",
+        "EAA:EAA-069",
+        "EMAS:EMAS-059",
+        "EMAS:EMAS-074",
+        "EAOSE:EAOSE-C103",
+        "EAOSE:EAOSE-C105",
+        "EAOSE:EAOSE-C109"
+      ],
+      "source_disposition": "RELATION_ONLY_OR_INHERITED_SUBSUMPTION",
+      "criterion": "A local repair may not be accepted as an adequate collective revision while invalidating material dependencies, live obligations or relied-on assurance without valid change and revalidation.",
+      "independent_reasoning": "EMAS-074 already requires dependency-coupled adaptation, while C103 and C105 already cover premise-sensitive assurance and obligation continuity. The useful one-to-many realisation is the relation bundle among inherited criteria; no additional invariant excludes a residual counterexample. Independent check: the alleged stronger inference is not supplied by composition metadata or a passing local consumer; the linked challenge retains the actual inherited criterion and its cheaper path.",
+      "related_challenges": [
+        "Q9"
+      ],
+      "new_property_admitted": false,
+      "scientific_requalification_performed": false
+    },
+    {
+      "id": "AMA-N010",
+      "name": "Cross-lineage regime handoff",
+      "parent_members": [
+        "EAA:EAA-038",
+        "EAA:EAA-055",
+        "EAA:EAA-067",
+        "EMAS:EMAS-063",
+        "EMAS:EMAS-072",
+        "EAOSE:EAOSE-C024",
+        "EAOSE:EAOSE-C105"
+      ],
+      "source_disposition": "RELATION_ONLY_OR_INHERITED_SUBSUMPTION",
+      "criterion": "A regime transition must not carry an invalidated guarantee or orphaned obligation into a destination merely because that destination is structurally valid.",
+      "independent_reasoning": "EMAS-072 already names regime-change guards, guarantee invalidation and explicit handoff; C105 already rejects loss of predecessor obligations. EAA contributes concrete internal state/capability changes but not a residual new criterion. Independent check: the alleged stronger inference is not supplied by composition metadata or a passing local consumer; the linked challenge retains the actual inherited criterion and its cheaper path.",
+      "related_challenges": [
+        "Q10"
+      ],
+      "new_property_admitted": false,
+      "scientific_requalification_performed": false
+    },
+    {
+      "id": "AMA-N011",
+      "name": "Smallest adequate agency/coordination architecture",
+      "parent_members": [
+        "EAA:EAA-020",
+        "EAA:EAA-057",
+        "EMAS:EMAS-001",
+        "EMAS:EMAS-019",
+        "EMAS:EMAS-073",
+        "EAOSE:EAOSE-C012",
+        "EAOSE:EAOSE-C013",
+        "EAOSE:EAOSE-C068"
+      ],
+      "source_disposition": "RELATION_ONLY_OR_INHERITED_SUBSUMPTION",
+      "criterion": "Choose a sufficiently capable, legitimate and cost-justified configuration, retaining conventional and smaller branches and removing machinery whose function disappears.",
+      "independent_reasoning": "EAA-020 is already named and defined as the smallest adequate architecture; EMAS-073 and C012/C068 already supply coordination and method selection/retirement. A cross-level configuration frontier is useful new composition metadata, not a new global-optimum theorem or property. Independent check: the alleged stronger inference is not supplied by composition metadata or a passing local consumer; the linked challenge retains the actual inherited criterion and its cheaper path.",
+      "related_challenges": [
+        "Q11"
+      ],
+      "new_property_admitted": false,
+      "scientific_requalification_performed": false
+    },
+    {
+      "id": "AMA-N012",
+      "name": "Effective mixed human-agent decision authority",
+      "parent_members": [
+        "EAA:EAA-037",
+        "EAA:EAA-038",
+        "EAA:EAA-039",
+        "EAA:EAA-040",
+        "EMAS:EMAS-068",
+        "EAOSE:EAOSE-C006",
+        "EAOSE:EAOSE-C110"
+      ],
+      "source_disposition": "RELATION_ONLY_OR_INHERITED_SUBSUMPTION",
+      "criterion": "A human approval, refusal, override, escalation or delegation must have the intended actual authority and feasible effect, with non-response and irreversible consequences distinguished.",
+      "independent_reasoning": "C110 and EMAS-068 already demand meaningful operational participation; EAA-038/039/040 explicitly cover transfer, readiness and revocation. The composition exposes timing/authority interactions but adds no uncovered human-approval criterion or assurance benefit. Independent check: the alleged stronger inference is not supplied by composition metadata or a passing local consumer; the linked challenge retains the actual inherited criterion and its cheaper path.",
+      "related_challenges": [
+        "Q12"
+      ],
+      "new_property_admitted": false,
+      "scientific_requalification_performed": false
+    },
+    {
+      "id": "AMA-N013",
+      "name": "General self-revision assurance from three-level change controls",
+      "parent_members": [
+        "EAA:EAA-062",
+        "EAA:EAA-070",
+        "EAA:EAA-054",
+        "EMAS:EMAS-074",
+        "EAOSE:EAOSE-C072",
+        "EAOSE:EAOSE-C103",
+        "EAOSE:EAOSE-C104",
+        "EAOSE:EAOSE-C113",
+        "EAOSE:EAOSE-C114"
+      ],
+      "source_disposition": "REJECTED_UNSUPPORTED_ASSURANCE_STRENGTHENING",
+      "criterion": "Alleged strengthening: coupled reflection, collective adaptation and engineering method revision guarantee preserved justified objectives/authority and continual improvement across open-ended future changes.",
+      "independent_reasoning": "Rejected as an unsupported strengthening, not declared mathematically impossible. EAA-062 is explicitly unresolved; EAA-070 concerns ideal rationality, accurate anticipation and predecessor utility within its formal model. The existing controls can constrain a bounded revision, but no frozen evidence establishes the alleged open-ended assurance. Independent check: the alleged stronger inference is not supplied by composition metadata or a passing local consumer; the linked challenge retains the actual inherited criterion and its cheaper path.",
+      "related_challenges": [
+        "Q13"
+      ],
+      "new_property_admitted": false,
+      "scientific_requalification_performed": false
+    },
+    {
+      "id": "AMA-N014",
+      "name": "Generative multi-agent operational closure",
+      "parent_members": [
+        "EAA:EAA-052",
+        "EAA:EAA-053",
+        "EAA:EAA-054",
+        "EAA:EAA-055",
+        "EMAS:EMAS-048",
+        "EMAS:EMAS-066",
+        "EMAS:EMAS-067",
+        "EAOSE:EAOSE-C123",
+        "EAOSE:EAOSE-C125",
+        "EAOSE:EAOSE-C128",
+        "EAOSE:EAOSE-C129",
+        "EAOSE:EAOSE-C130"
+      ],
+      "source_disposition": "RELATION_ONLY_OR_INHERITED_SUBSUMPTION",
+      "criterion": "Generated roles, plans, protocols or lessons must have bounded operational interpretation, authority, provenance, responsiveness and claim-appropriate repeated evaluation before stronger effects are credited.",
+      "independent_reasoning": "The candidate is a useful configuration and failure-path bundle, not one residual property. Its separate clauses are directly inherited: prompt-versus-role enforcement, tool authority, repeated/versioned evaluation, plan constraints and responsive waiting. Cross-lineage agreement does not upgrade preprints, benchmarks or implementations into whole-system evidence. Independent check: the alleged stronger inference is not supplied by composition metadata or a passing local consumer; the linked challenge retains the actual inherited criterion and its cheaper path.",
+      "related_challenges": [
+        "Q14"
+      ],
+      "new_property_admitted": false,
+      "scientific_requalification_performed": false
+    },
+    {
+      "id": "AMA-N015",
+      "name": "Global compatibility beyond pairwise consistency",
+      "parent_members": [
+        "EAA:EAA-067",
+        "EMAS:EMAS-020",
+        "EMAS:EMAS-043",
+        "EAOSE:EAOSE-C061",
+        "EAOSE:EAOSE-C079",
+        "EAOSE:EAOSE-C086"
+      ],
+      "source_disposition": "RELATION_ONLY_OR_INHERITED_SUBSUMPTION",
+      "criterion": "Do not infer a globally compatible configuration or acceptance warrant solely from separately satisfiable pairwise projections.",
+      "independent_reasoning": "The example proves a higher-order failure possibility, not novelty. C086 already requires a composed configuration to supply compatible support; C079 already rejects compatibility-to-achievability. The full C061/EMAS-020 criteria do not pass globally just because their pairwise projections pass. No independent property remains. Independent check: the alleged stronger inference is not supplied by composition metadata or a passing local consumer; the linked challenge retains the actual inherited criterion and its cheaper path.",
+      "related_challenges": [
+        "Q15"
+      ],
+      "new_property_admitted": false,
+      "scientific_requalification_performed": false
+    },
+    {
+      "id": "AMA-N016",
+      "name": "Composed control-cost and retirement envelope",
+      "parent_members": [
+        "EAA:EAA-026",
+        "EAA:EAA-048",
+        "EMAS:EMAS-006",
+        "EMAS:EMAS-028",
+        "EMAS:EMAS-065",
+        "EMAS:EMAS-073",
+        "EAOSE:EAOSE-C057",
+        "EAOSE:EAOSE-C068",
+        "EAOSE:EAOSE-C117"
+      ],
+      "source_disposition": "RELATION_ONLY_OR_INHERITED_SUBSUMPTION",
+      "criterion": "Individually useful reasoning, coordination and assurance must still fit the actual whole-task/lifecycle cost and obligation envelope; excess machinery may be simplified or retired.",
+      "independent_reasoning": "Whole-task and lifecycle accounting already include displaced burdens, and minimum adequate coordination/method retirement already permit simplification while preserving obligations. The 4+4+4>10 example exposes an omitted global budget, not a new criterion beyond those inherited. Independent check: the alleged stronger inference is not supplied by composition metadata or a passing local consumer; the linked challenge retains the actual inherited criterion and its cheaper path.",
+      "related_challenges": [
+        "Q16"
+      ],
+      "new_property_admitted": false,
+      "scientific_requalification_performed": false
+    },
+    {
+      "id": "AMA-N017",
+      "name": "Pairwise action/conversation binding coherence",
+      "parent_members": [
+        "EAA:EAA-067",
+        "EAA:EAA-036",
+        "EMAS:EMAS-010",
+        "EMAS:EMAS-026",
+        "EMAS:EMAS-071"
+      ],
+      "source_disposition": "RELATION_ONLY_OR_INHERITED_SUBSUMPTION",
+      "criterion": "An individual action must be bound to the same task, party and current commitment context as the interaction used to justify it.",
+      "independent_reasoning": "EAA-067 already prohibits jointly incompatible action facts and EMAS-010 already prevents discharging a different task’s obligation. A new pairwise identity would rename their guarded binding relation. Independent check: the alleged stronger inference is not supplied by composition metadata or a passing local consumer; the linked challenge retains the actual inherited criterion and its cheaper path.",
+      "related_challenges": [
+        "AMA-K007",
+        "Q1"
+      ],
+      "new_property_admitted": false,
+      "scientific_requalification_performed": false
+    },
+    {
+      "id": "AMA-N018",
+      "name": "Pairwise source independence across analysis and collective evidence",
+      "parent_members": [
+        "EMAS:EMAS-048",
+        "EMAS:EMAS-067",
+        "EAOSE:EAOSE-C118"
+      ],
+      "source_disposition": "RELATION_ONLY_OR_INHERITED_SUBSUMPTION",
+      "criterion": "Repeated claims, versions and shared research programmes must not count as independent corroboration merely because different agents or lineages report them.",
+      "independent_reasoning": "C118 explicitly covers versions, overlapping datasets and shared programmes; EMAS-048 already covers originating observations/models. The shared-source ledger is required provenance work, not a new property. Independent check: the alleged stronger inference is not supplied by composition metadata or a passing local consumer; the linked challenge retains the actual inherited criterion and its cheaper path.",
+      "related_challenges": [
+        "AMA-K021",
+        "MEM-I03"
+      ],
+      "new_property_admitted": false,
+      "scientific_requalification_performed": false
+    },
+    {
+      "id": "AMA-N019",
+      "name": "Pairwise ideal self-modification theorem to engineering method assurance",
+      "parent_members": [
+        "EAA:EAA-070",
+        "EAA:EAA-062",
+        "EAOSE:EAOSE-C072",
+        "EAOSE:EAOSE-C104",
+        "EAOSE:EAOSE-C113"
+      ],
+      "source_disposition": "REJECTED_UNSUPPORTED_ASSURANCE_STRENGTHENING",
+      "criterion": "Alleged strengthening: predecessor-utility preservation for an ideal rational agent certifies the net correctness or benefit of a deployed self-revising engineering method.",
+      "independent_reasoning": "The proposed guarantee is not established. The formal theorem remains narrow; the engineering authority/revision criteria remain conditional. This is an explicit non-transfer result and missing evidence, not an additional assured property. Independent check: the alleged stronger inference is not supplied by composition metadata or a passing local consumer; the linked challenge retains the actual inherited criterion and its cheaper path.",
+      "related_challenges": [
+        "AMA-K029",
+        "Q13"
+      ],
+      "new_property_admitted": false,
+      "scientific_requalification_performed": false
+    },
+    {
+      "id": "AMA-N020",
+      "name": "Pairwise obligation-aware retirement of collective machinery",
+      "parent_members": [
+        "EMAS:EMAS-059",
+        "EMAS:EMAS-073",
+        "EAOSE:EAOSE-C068",
+        "EAOSE:EAOSE-C105"
+      ],
+      "source_disposition": "RELATION_ONLY_OR_INHERITED_SUBSUMPTION",
+      "criterion": "Retiring a coordinator, role or method artefact must preserve or validly resolve the live obligation whose protection justified it.",
+      "independent_reasoning": "C068 already preserves the protected obligation during machinery replacement and C105 already governs live responsibility transitions. The pairwise composition identifies what to check, not a new property identity. Independent check: the alleged stronger inference is not supplied by composition metadata or a passing local consumer; the linked challenge retains the actual inherited criterion and its cheaper path.",
+      "related_challenges": [
+        "AMA-K022",
+        "Q2"
+      ],
+      "new_property_admitted": false,
+      "scientific_requalification_performed": false
+    },
+    {
+      "id": "AMA-RQ-N001",
+      "name": "Obligation-aware memory retention and retirement",
+      "parent_members": [
+        "EAA:EAA-030",
+        "EAA:EAA-031",
+        "EMAS:EMAS-059",
+        "EAOSE:EAOSE-C105",
+        "EAOSE:EAOSE-C109",
+        "EAOSE:EAOSE-C111"
+      ],
+      "source_disposition": "RELATION_ONLY_OR_INHERITED_SUBSUMPTION",
+      "criterion": "Retained obligation/effect evidence must remain available for an actual legitimate recovery or transition consumer until adequately replaced or validly resolved; retrieval does not create authority or external truth.",
+      "independent_reasoning": "The current retention/recovery duty is substantive but inherited. Its parent set has030/031 and duty/recovery owners, not C130. The new r18 returns do not change that membership or create a new property.",
+      "related_challenges": [
+        "MEM-I02",
+        "MEM-I04",
+        "MEM-I12"
+      ],
+      "new_property_admitted": false,
+      "scientific_requalification_performed": false
+    }
+  ],
+  "exact_source_correspondence": "SOURCE-CORRESPONDENCE.json",
+  "rule": "An observed partial operand can inform a guarded future consumer before a receipt exists, but a conditional future input is not a current executed effect. Forward and reverse must each have their own criterion and guard; no total-order pipeline or new denominator follows.",
+  "operative_author_addendum": {
+    "path": "records/synthesis/CURRENT-RECEIVING-ADDENDUM.md",
+    "bytes": 11143,
+    "sha256": "fd1da7fefbabd32c5a75269911fae7b96440899d34e2ab4e7dd044317c087a35"
+  },
+  "current_qualification_received": "The complete addendum was read before this interim seal. It already narrows BWP-dependent composition, applies merged SPR instructions, receives the complete source/model join, and leaves actual workflow/public full-entry receiving pending. Required documentary narrowing is satisfied at this internal current surface; no BWP implementation or whole-native acceptance follows."
+}

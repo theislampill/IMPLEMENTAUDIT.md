@@ -1,0 +1,199 @@
+{
+  "status": "ALL_TWELVE_EXACT_BODIES_SEMANTICALLY_RECEIVED_NO_REPLAY",
+  "requested_initially": 11,
+  "additional_material_body": {
+    "routes": [
+      {
+        "pointer": "/historical_files/R11_ADAPTATION_SUBSTITUTION_CASE_RESULTS.json",
+        "value": {
+          "path": "cohort_b_work/research/AMA-S/r15_s004/R11_ADAPTATION_SUBSTITUTION_CASE_RESULTS.json",
+          "bytes": 11470,
+          "sha256": "5663839399feb48990348f425189f4316b16bc2864b3ab47b91bd83e8607c5bf"
+        }
+      }
+    ],
+    "recovered": [
+      {
+        "archive": "records/recovery/attribution/EVOLVED_COHORT_B_SCIENCE_INCREMENT_072_20261112T151559Z.zip",
+        "member": "payload/cohort_b_work/research/AMA-S/r11_s003/R11_ADAPTATION_SUBSTITUTION_CASE_RESULTS.json",
+        "sha256": "5663839399feb48990348f425189f4316b16bc2864b3ab47b91bd83e8607c5bf",
+        "bytes": 11470,
+        "local_path": "records/synthesis/attribution/recovered-cases/R11_ADAPTATION_SUBSTITUTION_CASE_RESULTS.json"
+      }
+    ]
+  },
+  "records": [
+    {
+      "status": "RECOVERED_EXACT_NOT_YET_READ",
+      "archive": "/workspace/scratch/4fdb81a8da46/records/recovery/attribution/EVOLVED_COHORT_B_SCIENCE_INCREMENT_022_20261111T203322Z.zip",
+      "member": "payload/cohort_b_work/research/AMA-S/r2/ATTRIBUTION_CASE_RESULTS.json",
+      "sha256": "6da1242248287356ad98845135438cf32094ed3686a1ffa96fb0ed4fc8e0b2b1",
+      "bytes": 17860,
+      "local_path": "records/synthesis/attribution/recovered-cases/ATTRIBUTION_CASE_RESULTS.json",
+      "semantic_status": "FULL_CASE_BODY_RECEIVED_VIA_EXACT_VALUE_AND_CONTEXT_FACTORING",
+      "hash_rechecked": true,
+      "size_rechecked": true,
+      "source_exposure": "Historical author-reported finite execution record, not own replay or independent replication."
+    },
+    {
+      "status": "RECOVERED_EXACT_NOT_YET_READ",
+      "archive": "/workspace/scratch/4fdb81a8da46/records/recovery/attribution/EVOLVED_COHORT_B_CHECKPOINT_075_S004_FROZEN_FRONTIER_20261112T204828Z.zip",
+      "member": "basis_objects/956bf9a1fe792232969a630c55f8094493413c3b0ef1b030acd7e38b3c847701",
+      "sha256": "956bf9a1fe792232969a630c55f8094493413c3b0ef1b030acd7e38b3c847701",
+      "bytes": 40531,
+      "local_path": "records/synthesis/attribution/recovered-cases/COMPONENT_CASE_RESULTS.json",
+      "semantic_status": "FULL_CASE_BODY_RECEIVED_VIA_EXACT_VALUE_AND_CONTEXT_FACTORING",
+      "hash_rechecked": true,
+      "size_rechecked": true,
+      "source_exposure": "Historical author-reported finite execution record, not own replay or independent replication."
+    },
+    {
+      "status": "RECOVERED_EXACT_NOT_YET_READ",
+      "archive": "/workspace/scratch/4fdb81a8da46/records/recovery/attribution/EVOLVED_COHORT_B_CHECKPOINT_075_S004_FROZEN_FRONTIER_20261112T204828Z.zip",
+      "member": "basis_objects/bd6426e7f0cabf52ec8463153d0b5adccc713075507fc3a9980d67510fecee81",
+      "sha256": "bd6426e7f0cabf52ec8463153d0b5adccc713075507fc3a9980d67510fecee81",
+      "bytes": 18000,
+      "local_path": "records/synthesis/attribution/recovered-cases/COMPONENT_CASE_RESULTS_EXTENDED.json",
+      "semantic_status": "FULL_CASE_BODY_RECEIVED_VIA_EXACT_VALUE_AND_CONTEXT_FACTORING",
+      "hash_rechecked": true,
+      "size_rechecked": true,
+      "source_exposure": "Historical author-reported finite execution record, not own replay or independent replication."
+    },
+    {
+      "status": "RECOVERED_EXACT_NOT_YET_READ",
+      "archive": "/workspace/scratch/4fdb81a8da46/records/recovery/attribution/EVOLVED_COHORT_B_SCIENCE_INCREMENT_028_20261111T231618Z.zip",
+      "member": "payload/cohort_b_work/research/AMA-S/r4/CONTROL_SCOPE_CASE_RESULTS.json",
+      "sha256": "0137b7cc4a57ac74795390239b317b1ebae0b221541036340e39a12767d88d06",
+      "bytes": 39489,
+      "local_path": "records/synthesis/attribution/recovered-cases/CONTROL_SCOPE_CASE_RESULTS.json",
+      "semantic_status": "FULL_CASE_BODY_RECEIVED_VIA_EXACT_VALUE_AND_CONTEXT_FACTORING",
+      "hash_rechecked": true,
+      "size_rechecked": true,
+      "source_exposure": "Historical author-reported finite execution record, not own replay or independent replication."
+    },
+    {
+      "status": "RECOVERED_EXACT_NOT_YET_READ",
+      "archive": "/workspace/scratch/4fdb81a8da46/records/recovery/attribution/EVOLVED_COHORT_B_SCIENCE_INCREMENT_023_20261111T210228Z.zip",
+      "member": "payload/cohort_b_work/research/AMA-S/r3/CORRELATION_CASE_RESULTS.json",
+      "sha256": "6aacf59705f40da5e7b3e9e54c99373d750d54eb27204f9892c2cb8c496f81be",
+      "bytes": 21172,
+      "local_path": "records/synthesis/attribution/recovered-cases/CORRELATION_CASE_RESULTS.json",
+      "semantic_status": "FULL_CASE_BODY_RECEIVED_VIA_EXACT_VALUE_AND_CONTEXT_FACTORING",
+      "hash_rechecked": true,
+      "size_rechecked": true,
+      "source_exposure": "Historical author-reported finite execution record, not own replay or independent replication."
+    },
+    {
+      "status": "RECOVERED_EXACT_NOT_YET_READ",
+      "archive": "/workspace/scratch/4fdb81a8da46/records/recovery/attribution/EVOLVED_COHORT_B_SCIENCE_INCREMENT_034_20261112T003414Z.zip",
+      "member": "payload/cohort_b_work/research/AMA-S/r5/PROVENANCE_CASE_RESULTS.json",
+      "sha256": "c0bd7febe15f8b7cf8a8f3d8d6073f77d1d90fc4419dbe9ad68ca08e022aa5f5",
+      "bytes": 22504,
+      "local_path": "records/synthesis/attribution/recovered-cases/PROVENANCE_CASE_RESULTS.json",
+      "semantic_status": "FULL_CASE_BODY_RECEIVED_VIA_EXACT_VALUE_AND_CONTEXT_FACTORING",
+      "hash_rechecked": true,
+      "size_rechecked": true,
+      "source_exposure": "Historical author-reported finite execution record, not own replay or independent replication."
+    },
+    {
+      "status": "RECOVERED_EXACT_NOT_YET_READ",
+      "archive": "/workspace/scratch/4fdb81a8da46/records/recovery/attribution/EVOLVED_COHORT_B_SCIENCE_INCREMENT_069_20261112T142103Z.zip",
+      "member": "payload/cohort_b_work/research/AMA-S/r10_s003/R10_CORRECTIVE_CASE_RESULTS.json",
+      "sha256": "0c669c7ae65054326a992052798167f2e90179c84a911eb9a14a325cd27c5bc2",
+      "bytes": 25569,
+      "local_path": "records/synthesis/attribution/recovered-cases/R10_CORRECTIVE_CASE_RESULTS.json",
+      "semantic_status": "FULL_CASE_BODY_RECEIVED_VIA_EXACT_VALUE_AND_CONTEXT_FACTORING",
+      "hash_rechecked": true,
+      "size_rechecked": true,
+      "source_exposure": "Historical author-reported finite execution record, not own replay or independent replication."
+    },
+    {
+      "status": "RECOVERED_EXACT_NOT_YET_READ",
+      "archive": "/workspace/scratch/4fdb81a8da46/records/recovery/attribution/EVOLVED_COHORT_B_SCIENCE_INCREMENT_053_20261112T054348Z.zip",
+      "member": "payload/cohort_b_work/research/AMA-S/r7/R7_PREMISE_CASE_RESULTS.json",
+      "sha256": "c3993bed8926c0e25bf9547ef4acf95bfa78e41b962d1b2a15d83f15954c771a",
+      "bytes": 81875,
+      "local_path": "records/synthesis/attribution/recovered-cases/R7_PREMISE_CASE_RESULTS.json",
+      "semantic_status": "FULL_CASE_BODY_RECEIVED_VIA_EXACT_VALUE_AND_CONTEXT_FACTORING",
+      "hash_rechecked": true,
+      "size_rechecked": true,
+      "source_exposure": "Historical author-reported finite execution record, not own replay or independent replication."
+    },
+    {
+      "status": "RECOVERED_EXACT_NOT_YET_READ",
+      "archive": "/workspace/scratch/4fdb81a8da46/records/recovery/attribution/EVOLVED_COHORT_B_SCIENCE_INCREMENT_063_20261112T122626Z.zip",
+      "member": "payload/cohort_b_work/research/AMA-S/r8_s003/R8_OBSERVATION_CASE_RESULTS.json",
+      "sha256": "0a0549bdb24db64869d714d3d3302b9f5da710195eeba12d15bb676008fe727d",
+      "bytes": 29140,
+      "local_path": "records/synthesis/attribution/recovered-cases/R8_OBSERVATION_CASE_RESULTS.json",
+      "semantic_status": "FULL_CASE_BODY_RECEIVED_VIA_EXACT_VALUE_AND_CONTEXT_FACTORING",
+      "hash_rechecked": true,
+      "size_rechecked": true,
+      "source_exposure": "Historical author-reported finite execution record, not own replay or independent replication."
+    },
+    {
+      "status": "RECOVERED_EXACT_NOT_YET_READ",
+      "archive": "/workspace/scratch/4fdb81a8da46/records/recovery/attribution/EVOLVED_COHORT_B_SCIENCE_INCREMENT_066_20261112T133007Z.zip",
+      "member": "payload/cohort_b_work/research/AMA-S/r9_s003/R9_OBSERVATION_CASE_RESULTS.json",
+      "sha256": "694e773c383807289e71156f3bf5e5f76ac29bd08b318c0676b8f0c9f132fa52",
+      "bytes": 24557,
+      "local_path": "records/synthesis/attribution/recovered-cases/R9_OBSERVATION_CASE_RESULTS.json",
+      "semantic_status": "FULL_CASE_BODY_RECEIVED_VIA_EXACT_VALUE_AND_CONTEXT_FACTORING",
+      "hash_rechecked": true,
+      "size_rechecked": true,
+      "source_exposure": "Historical author-reported finite execution record, not own replay or independent replication."
+    },
+    {
+      "status": "RECOVERED_EXACT_NOT_YET_READ",
+      "archive": "/workspace/scratch/4fdb81a8da46/records/recovery/attribution/EVOLVED_COHORT_B_SCIENCE_INCREMENT_072_20261112T151559Z.zip",
+      "member": "payload/cohort_b_work/research/AMA-S/r11_s003/R11_NATIVE_CONSUMER_CASE_RESULTS.json",
+      "sha256": "103662df16f9d630a84d5d4c3891c7d28e74bb04775dcf108659e8f232118e40",
+      "bytes": 28975,
+      "local_path": "records/synthesis/attribution/recovered-cases/R11_NATIVE_CONSUMER_CASE_RESULTS.json",
+      "semantic_status": "FULL_CASE_BODY_RECEIVED_VIA_EXACT_VALUE_AND_CONTEXT_FACTORING",
+      "hash_rechecked": true,
+      "size_rechecked": true,
+      "source_exposure": "Historical author-reported finite execution record, not own replay or independent replication."
+    },
+    {
+      "archive": "records/recovery/attribution/EVOLVED_COHORT_B_SCIENCE_INCREMENT_072_20261112T151559Z.zip",
+      "member": "payload/cohort_b_work/research/AMA-S/r11_s003/R11_ADAPTATION_SUBSTITUTION_CASE_RESULTS.json",
+      "sha256": "5663839399feb48990348f425189f4316b16bc2864b3ab47b91bd83e8607c5bf",
+      "bytes": 11470,
+      "local_path": "records/synthesis/attribution/recovered-cases/R11_ADAPTATION_SUBSTITUTION_CASE_RESULTS.json",
+      "semantic_status": "FULL_CASE_BODY_RECEIVED_VIA_EXACT_VALUE_AND_CONTEXT_FACTORING",
+      "hash_rechecked": true,
+      "size_rechecked": true,
+      "source_exposure": "Historical author-reported finite execution record, not own replay or independent replication."
+    }
+  ],
+  "dependency_routes": [
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/case-dependency-routes.json",
+      "bytes": 236083,
+      "sha256": "e1a6bbaecc8ec4c3c75ef8a3569564862c10e20d85b439714c3ffa9f26fc800f"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/p077-exact-case-routes.json",
+      "bytes": 240509,
+      "sha256": "b32de982e1476a684eb9bb4579931f7a8cfa159fef9911c633b490578a542469"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/p077-selected-direct-routes.json",
+      "bytes": 5461,
+      "sha256": "378535980763ecfb378905d7967ce879159ff5f5a5af73874903f35ec545a4b0"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/r11-adaptation-recovery.json",
+      "bytes": 828,
+      "sha256": "1c30ff141ecaaeeef58425755399794777d6fdcfc2b9cf4e117501cae718fa25"
+    }
+  ],
+  "archive_materialization_receipt": {
+    "path": "/workspace/scratch/4fdb81a8da46/records/receipts/attribution-archive-materialization.json",
+    "bytes": 11699,
+    "sha256": "c254ba473234d9a77b7d1b51339ab9545e74d72bd6450c544ac9b4be5eb4a624"
+  },
+  "archive_or_body_recovery_missing": [],
+  "scope": "Only these required bodies were extracted into the assigned lane; archive manifests and object matching establish custody, not semantic reading of all archive members."
+}

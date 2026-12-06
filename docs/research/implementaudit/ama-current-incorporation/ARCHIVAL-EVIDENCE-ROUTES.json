@@ -1,0 +1,856 @@
+{
+  "status": "COMPLETE_EXACT_BODIES_IN_SAVED_CHECKPOINT",
+  "checkpoint": {
+    "library_file_id": "libfile_fde3_f-2cb3f82870a08191b0fcfb053628b192_aa02c0ef91608191aad90d28bb8597de",
+    "file_id": "file_000000002038821282498ab82cce35ff",
+    "file_name": "AMA_Recovery_Checkpoint_06_20261205.zip",
+    "version": 0,
+    "bytes": 22625593,
+    "sha256": "647f8e231912dc6010dc2c67a2b9b817578563aba5e311880b02e624ae3a005b",
+    "payloads": 1909,
+    "manifest_sha256": "05110f136f37f8b8710b93ddb0fc48dc66ea7317541f6094deedf1e712eae059",
+    "full_roundtrip": true,
+    "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-2cb3f82870a08191b0fcfb053628b192_aa02c0ef91608191aad90d28bb8597de&account_id=personal",
+    "capture_scope": "Complete restored Checkpoint04 records plus subsequent recovered SPR terminal/publication-review reports, decoded SPR log and fresh currentness receipts. Current entry/provider bindings and later generation/review/publication/accepting effects have their own subsequent subjects and are not claimed inside this earlier capture."
+  },
+  "explicit_records": [
+    {
+      "source_record": "records/independent/eaa/RESULTS.json",
+      "archive_member": "records/independent/eaa/RESULTS.json",
+      "identity": {
+        "bytes": 51340,
+        "sha256": "d6c54444ce96854ffb6b61a7fff096040da124681481d69d3ae3359394ee12f0"
+      },
+      "complete_checkpoint": {
+        "library_file_id": "libfile_fde3_f-2cb3f82870a08191b0fcfb053628b192_aa02c0ef91608191aad90d28bb8597de",
+        "file_id": "file_000000002038821282498ab82cce35ff",
+        "file_name": "AMA_Recovery_Checkpoint_06_20261205.zip",
+        "version": 0,
+        "bytes": 22625593,
+        "sha256": "647f8e231912dc6010dc2c67a2b9b817578563aba5e311880b02e624ae3a005b",
+        "payloads": 1909,
+        "manifest_sha256": "05110f136f37f8b8710b93ddb0fc48dc66ea7317541f6094deedf1e712eae059",
+        "full_roundtrip": true,
+        "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-2cb3f82870a08191b0fcfb053628b192_aa02c0ef91608191aad90d28bb8597de&account_id=personal",
+        "capture_scope": "Complete restored Checkpoint04 records plus subsequent recovered SPR terminal/publication-review reports, decoded SPR log and fresh currentness receipts. Current entry/provider bindings and later generation/review/publication/accepting effects have their own subsequent subjects and are not claimed inside this earlier capture."
+      },
+      "reason": "Complete raw local evidence retained in the saved checkpoint; current repository retention policy keeps raw transcripts/diagnostics and live run roots out of tracked source."
+    },
+    {
+      "source_record": "records/independent/eaa/current-addendum/RECEIVING-COMMANDS.json",
+      "archive_member": "records/independent/eaa/current-addendum/RECEIVING-COMMANDS.json",
+      "identity": {
+        "bytes": 30868,
+        "sha256": "a4ff4bfa1fa45b7f8050fbcc323b39f4279bdb522d1a8f573282215815b20297"
+      },
+      "complete_checkpoint": {
+        "library_file_id": "libfile_fde3_f-2cb3f82870a08191b0fcfb053628b192_aa02c0ef91608191aad90d28bb8597de",
+        "file_id": "file_000000002038821282498ab82cce35ff",
+        "file_name": "AMA_Recovery_Checkpoint_06_20261205.zip",
+        "version": 0,
+        "bytes": 22625593,
+        "sha256": "647f8e231912dc6010dc2c67a2b9b817578563aba5e311880b02e624ae3a005b",
+        "payloads": 1909,
+        "manifest_sha256": "05110f136f37f8b8710b93ddb0fc48dc66ea7317541f6094deedf1e712eae059",
+        "full_roundtrip": true,
+        "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-2cb3f82870a08191b0fcfb053628b192_aa02c0ef91608191aad90d28bb8597de&account_id=personal",
+        "capture_scope": "Complete restored Checkpoint04 records plus subsequent recovered SPR terminal/publication-review reports, decoded SPR log and fresh currentness receipts. Current entry/provider bindings and later generation/review/publication/accepting effects have their own subsequent subjects and are not claimed inside this earlier capture."
+      },
+      "reason": "Complete raw local evidence retained in the saved checkpoint; current repository retention policy keeps raw transcripts/diagnostics and live run roots out of tracked source."
+    },
+    {
+      "source_record": "records/independent/eaa/current-addendum/SPR-INSTRUCTION-DIFF.txt",
+      "archive_member": "records/independent/eaa/current-addendum/SPR-INSTRUCTION-DIFF.txt",
+      "identity": {
+        "bytes": 13831,
+        "sha256": "bc18f846a669aa093aa91fc1c889c0a7b74fce79ed688b2ac6c2608b7192691c"
+      },
+      "complete_checkpoint": {
+        "library_file_id": "libfile_fde3_f-2cb3f82870a08191b0fcfb053628b192_aa02c0ef91608191aad90d28bb8597de",
+        "file_id": "file_000000002038821282498ab82cce35ff",
+        "file_name": "AMA_Recovery_Checkpoint_06_20261205.zip",
+        "version": 0,
+        "bytes": 22625593,
+        "sha256": "647f8e231912dc6010dc2c67a2b9b817578563aba5e311880b02e624ae3a005b",
+        "payloads": 1909,
+        "manifest_sha256": "05110f136f37f8b8710b93ddb0fc48dc66ea7317541f6094deedf1e712eae059",
+        "full_roundtrip": true,
+        "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-2cb3f82870a08191b0fcfb053628b192_aa02c0ef91608191aad90d28bb8597de&account_id=personal",
+        "capture_scope": "Complete restored Checkpoint04 records plus subsequent recovered SPR terminal/publication-review reports, decoded SPR log and fresh currentness receipts. Current entry/provider bindings and later generation/review/publication/accepting effects have their own subsequent subjects and are not claimed inside this earlier capture."
+      },
+      "reason": "Complete raw local evidence retained in the saved checkpoint; current repository retention policy keeps raw transcripts/diagnostics and live run roots out of tracked source."
+    },
+    {
+      "source_record": "records/l2/existing-consumer-cases.log",
+      "archive_member": "records/l2/existing-consumer-cases.log",
+      "identity": {
+        "bytes": 1650,
+        "sha256": "75442fe34769e795fe5f70a8801abc699c5333acbe8f6e4638d2657e6f7e97b3"
+      },
+      "complete_checkpoint": {
+        "library_file_id": "libfile_fde3_f-2cb3f82870a08191b0fcfb053628b192_aa02c0ef91608191aad90d28bb8597de",
+        "file_id": "file_000000002038821282498ab82cce35ff",
+        "file_name": "AMA_Recovery_Checkpoint_06_20261205.zip",
+        "version": 0,
+        "bytes": 22625593,
+        "sha256": "647f8e231912dc6010dc2c67a2b9b817578563aba5e311880b02e624ae3a005b",
+        "payloads": 1909,
+        "manifest_sha256": "05110f136f37f8b8710b93ddb0fc48dc66ea7317541f6094deedf1e712eae059",
+        "full_roundtrip": true,
+        "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-2cb3f82870a08191b0fcfb053628b192_aa02c0ef91608191aad90d28bb8597de&account_id=personal",
+        "capture_scope": "Complete restored Checkpoint04 records plus subsequent recovered SPR terminal/publication-review reports, decoded SPR log and fresh currentness receipts. Current entry/provider bindings and later generation/review/publication/accepting effects have their own subsequent subjects and are not claimed inside this earlier capture."
+      },
+      "reason": "Complete raw local evidence retained in the saved checkpoint; current repository retention policy keeps raw transcripts/diagnostics and live run roots out of tracked source."
+    },
+    {
+      "source_record": "records/l3/native-consumer-checks.json",
+      "archive_member": "records/l3/native-consumer-checks.json",
+      "identity": {
+        "bytes": 4827,
+        "sha256": "a4208168c1e97754695fee1a81ee41833e06ef8c2aff6f23743433ae8d2b548c"
+      },
+      "complete_checkpoint": {
+        "library_file_id": "libfile_fde3_f-2cb3f82870a08191b0fcfb053628b192_aa02c0ef91608191aad90d28bb8597de",
+        "file_id": "file_000000002038821282498ab82cce35ff",
+        "file_name": "AMA_Recovery_Checkpoint_06_20261205.zip",
+        "version": 0,
+        "bytes": 22625593,
+        "sha256": "647f8e231912dc6010dc2c67a2b9b817578563aba5e311880b02e624ae3a005b",
+        "payloads": 1909,
+        "manifest_sha256": "05110f136f37f8b8710b93ddb0fc48dc66ea7317541f6094deedf1e712eae059",
+        "full_roundtrip": true,
+        "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-2cb3f82870a08191b0fcfb053628b192_aa02c0ef91608191aad90d28bb8597de&account_id=personal",
+        "capture_scope": "Complete restored Checkpoint04 records plus subsequent recovered SPR terminal/publication-review reports, decoded SPR log and fresh currentness receipts. Current entry/provider bindings and later generation/review/publication/accepting effects have their own subsequent subjects and are not claimed inside this earlier capture."
+      },
+      "reason": "Complete raw local evidence retained in the saved checkpoint; current repository retention policy keeps raw transcripts/diagnostics and live run roots out of tracked source."
+    },
+    {
+      "source_record": "records/observations/current-workflow/DISPATCH.json",
+      "archive_member": "records/observations/current-workflow/DISPATCH.json",
+      "identity": {
+        "bytes": 3049,
+        "sha256": "5d8f186b908825d3e2d0f940ae6571d69631ea1616c22f1f3017fe0c94a38049"
+      },
+      "complete_checkpoint": {
+        "library_file_id": "libfile_fde3_f-2cb3f82870a08191b0fcfb053628b192_aa02c0ef91608191aad90d28bb8597de",
+        "file_id": "file_000000002038821282498ab82cce35ff",
+        "file_name": "AMA_Recovery_Checkpoint_06_20261205.zip",
+        "version": 0,
+        "bytes": 22625593,
+        "sha256": "647f8e231912dc6010dc2c67a2b9b817578563aba5e311880b02e624ae3a005b",
+        "payloads": 1909,
+        "manifest_sha256": "05110f136f37f8b8710b93ddb0fc48dc66ea7317541f6094deedf1e712eae059",
+        "full_roundtrip": true,
+        "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-2cb3f82870a08191b0fcfb053628b192_aa02c0ef91608191aad90d28bb8597de&account_id=personal",
+        "capture_scope": "Complete restored Checkpoint04 records plus subsequent recovered SPR terminal/publication-review reports, decoded SPR log and fresh currentness receipts. Current entry/provider bindings and later generation/review/publication/accepting effects have their own subsequent subjects and are not claimed inside this earlier capture."
+      },
+      "reason": "Complete raw local evidence retained in the saved checkpoint; current repository retention policy keeps raw transcripts/diagnostics and live run roots out of tracked source."
+    },
+    {
+      "source_record": "records/observations/current-workflow/POST-OBSERVATION-SUBJECT.tar.gz",
+      "archive_member": "records/observations/current-workflow/POST-OBSERVATION-SUBJECT.tar.gz",
+      "identity": {
+        "bytes": 57331,
+        "sha256": "520cfc12dc5c87db25df7db019fb1ba5b607549801435bedf2868d44299552be"
+      },
+      "complete_checkpoint": {
+        "library_file_id": "libfile_fde3_f-2cb3f82870a08191b0fcfb053628b192_aa02c0ef91608191aad90d28bb8597de",
+        "file_id": "file_000000002038821282498ab82cce35ff",
+        "file_name": "AMA_Recovery_Checkpoint_06_20261205.zip",
+        "version": 0,
+        "bytes": 22625593,
+        "sha256": "647f8e231912dc6010dc2c67a2b9b817578563aba5e311880b02e624ae3a005b",
+        "payloads": 1909,
+        "manifest_sha256": "05110f136f37f8b8710b93ddb0fc48dc66ea7317541f6094deedf1e712eae059",
+        "full_roundtrip": true,
+        "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-2cb3f82870a08191b0fcfb053628b192_aa02c0ef91608191aad90d28bb8597de&account_id=personal",
+        "capture_scope": "Complete restored Checkpoint04 records plus subsequent recovered SPR terminal/publication-review reports, decoded SPR log and fresh currentness receipts. Current entry/provider bindings and later generation/review/publication/accepting effects have their own subsequent subjects and are not claimed inside this earlier capture."
+      },
+      "reason": "Complete raw local evidence retained in the saved checkpoint; current repository retention policy keeps raw transcripts/diagnostics and live run roots out of tracked source."
+    },
+    {
+      "source_record": "records/observations/current-workflow/PRE-OBSERVATION-SUBJECTS.tar.gz",
+      "archive_member": "records/observations/current-workflow/PRE-OBSERVATION-SUBJECTS.tar.gz",
+      "identity": {
+        "bytes": 64597,
+        "sha256": "3cd1215f8a437f8ef15176fa8227847d8ffa131786471a7140789c1cb13de959"
+      },
+      "complete_checkpoint": {
+        "library_file_id": "libfile_fde3_f-2cb3f82870a08191b0fcfb053628b192_aa02c0ef91608191aad90d28bb8597de",
+        "file_id": "file_000000002038821282498ab82cce35ff",
+        "file_name": "AMA_Recovery_Checkpoint_06_20261205.zip",
+        "version": 0,
+        "bytes": 22625593,
+        "sha256": "647f8e231912dc6010dc2c67a2b9b817578563aba5e311880b02e624ae3a005b",
+        "payloads": 1909,
+        "manifest_sha256": "05110f136f37f8b8710b93ddb0fc48dc66ea7317541f6094deedf1e712eae059",
+        "full_roundtrip": true,
+        "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-2cb3f82870a08191b0fcfb053628b192_aa02c0ef91608191aad90d28bb8597de&account_id=personal",
+        "capture_scope": "Complete restored Checkpoint04 records plus subsequent recovered SPR terminal/publication-review reports, decoded SPR log and fresh currentness receipts. Current entry/provider bindings and later generation/review/publication/accepting effects have their own subsequent subjects and are not claimed inside this earlier capture."
+      },
+      "reason": "Complete raw local evidence retained in the saved checkpoint; current repository retention policy keeps raw transcripts/diagnostics and live run roots out of tracked source."
+    },
+    {
+      "source_record": "records/observations/current-workflow/PROPOSAL-PREPARED-NOT-DELIVERED.json",
+      "archive_member": "records/observations/current-workflow/PROPOSAL-PREPARED-NOT-DELIVERED.json",
+      "identity": {
+        "bytes": 1454,
+        "sha256": "fd8e012b1f3f516a27ae10409ffe07fbf70f629de709bc78c5fc60139c2a6dd7"
+      },
+      "complete_checkpoint": {
+        "library_file_id": "libfile_fde3_f-2cb3f82870a08191b0fcfb053628b192_aa02c0ef91608191aad90d28bb8597de",
+        "file_id": "file_000000002038821282498ab82cce35ff",
+        "file_name": "AMA_Recovery_Checkpoint_06_20261205.zip",
+        "version": 0,
+        "bytes": 22625593,
+        "sha256": "647f8e231912dc6010dc2c67a2b9b817578563aba5e311880b02e624ae3a005b",
+        "payloads": 1909,
+        "manifest_sha256": "05110f136f37f8b8710b93ddb0fc48dc66ea7317541f6094deedf1e712eae059",
+        "full_roundtrip": true,
+        "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-2cb3f82870a08191b0fcfb053628b192_aa02c0ef91608191aad90d28bb8597de&account_id=personal",
+        "capture_scope": "Complete restored Checkpoint04 records plus subsequent recovered SPR terminal/publication-review reports, decoded SPR log and fresh currentness receipts. Current entry/provider bindings and later generation/review/publication/accepting effects have their own subsequent subjects and are not claimed inside this earlier capture."
+      },
+      "reason": "Complete raw local evidence retained in the saved checkpoint; current repository retention policy keeps raw transcripts/diagnostics and live run roots out of tracked source."
+    },
+    {
+      "source_record": "records/observations/current-workflow/REQUEST-SNAPSHOT.json",
+      "archive_member": "records/observations/current-workflow/REQUEST-SNAPSHOT.json",
+      "identity": {
+        "bytes": 32132,
+        "sha256": "df432eb36a056af24358113a6ad1c277191c37963dea4379435af206dea60712"
+      },
+      "complete_checkpoint": {
+        "library_file_id": "libfile_fde3_f-2cb3f82870a08191b0fcfb053628b192_aa02c0ef91608191aad90d28bb8597de",
+        "file_id": "file_000000002038821282498ab82cce35ff",
+        "file_name": "AMA_Recovery_Checkpoint_06_20261205.zip",
+        "version": 0,
+        "bytes": 22625593,
+        "sha256": "647f8e231912dc6010dc2c67a2b9b817578563aba5e311880b02e624ae3a005b",
+        "payloads": 1909,
+        "manifest_sha256": "05110f136f37f8b8710b93ddb0fc48dc66ea7317541f6094deedf1e712eae059",
+        "full_roundtrip": true,
+        "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-2cb3f82870a08191b0fcfb053628b192_aa02c0ef91608191aad90d28bb8597de&account_id=personal",
+        "capture_scope": "Complete restored Checkpoint04 records plus subsequent recovered SPR terminal/publication-review reports, decoded SPR log and fresh currentness receipts. Current entry/provider bindings and later generation/review/publication/accepting effects have their own subsequent subjects and are not claimed inside this earlier capture."
+      },
+      "reason": "Complete raw local evidence retained in the saved checkpoint; current repository retention policy keeps raw transcripts/diagnostics and live run roots out of tracked source."
+    },
+    {
+      "source_record": "records/observations/current-workflow/events.jsonl",
+      "archive_member": "records/observations/current-workflow/events.jsonl",
+      "identity": {
+        "bytes": 2968,
+        "sha256": "d9236dbbb90f19e0cedc3b1a449ab2d7cf0c886bfc2c56161ee4cea0e8b62a94"
+      },
+      "complete_checkpoint": {
+        "library_file_id": "libfile_fde3_f-2cb3f82870a08191b0fcfb053628b192_aa02c0ef91608191aad90d28bb8597de",
+        "file_id": "file_000000002038821282498ab82cce35ff",
+        "file_name": "AMA_Recovery_Checkpoint_06_20261205.zip",
+        "version": 0,
+        "bytes": 22625593,
+        "sha256": "647f8e231912dc6010dc2c67a2b9b817578563aba5e311880b02e624ae3a005b",
+        "payloads": 1909,
+        "manifest_sha256": "05110f136f37f8b8710b93ddb0fc48dc66ea7317541f6094deedf1e712eae059",
+        "full_roundtrip": true,
+        "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-2cb3f82870a08191b0fcfb053628b192_aa02c0ef91608191aad90d28bb8597de&account_id=personal",
+        "capture_scope": "Complete restored Checkpoint04 records plus subsequent recovered SPR terminal/publication-review reports, decoded SPR log and fresh currentness receipts. Current entry/provider bindings and later generation/review/publication/accepting effects have their own subsequent subjects and are not claimed inside this earlier capture."
+      },
+      "reason": "Complete raw local evidence retained in the saved checkpoint; current repository retention policy keeps raw transcripts/diagnostics and live run roots out of tracked source."
+    },
+    {
+      "source_record": "records/observations/current-workflow/workbench/TASK.md",
+      "archive_member": "records/observations/current-workflow/workbench/TASK.md",
+      "identity": {
+        "bytes": 2064,
+        "sha256": "ce1047fee42e55e98e02cb52ec05f7432b8c7e01ec4c3ff359c5dedbeafb4499"
+      },
+      "complete_checkpoint": {
+        "library_file_id": "libfile_fde3_f-2cb3f82870a08191b0fcfb053628b192_aa02c0ef91608191aad90d28bb8597de",
+        "file_id": "file_000000002038821282498ab82cce35ff",
+        "file_name": "AMA_Recovery_Checkpoint_06_20261205.zip",
+        "version": 0,
+        "bytes": 22625593,
+        "sha256": "647f8e231912dc6010dc2c67a2b9b817578563aba5e311880b02e624ae3a005b",
+        "payloads": 1909,
+        "manifest_sha256": "05110f136f37f8b8710b93ddb0fc48dc66ea7317541f6094deedf1e712eae059",
+        "full_roundtrip": true,
+        "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-2cb3f82870a08191b0fcfb053628b192_aa02c0ef91608191aad90d28bb8597de&account_id=personal",
+        "capture_scope": "Complete restored Checkpoint04 records plus subsequent recovered SPR terminal/publication-review reports, decoded SPR log and fresh currentness receipts. Current entry/provider bindings and later generation/review/publication/accepting effects have their own subsequent subjects and are not claimed inside this earlier capture."
+      },
+      "reason": "Complete raw local evidence retained in the saved checkpoint; current repository retention policy keeps raw transcripts/diagnostics and live run roots out of tracked source."
+    },
+    {
+      "source_record": "records/observations/current-workflow/workbench/action-selection.json",
+      "archive_member": "records/observations/current-workflow/workbench/action-selection.json",
+      "identity": {
+        "bytes": 3873,
+        "sha256": "7ad5b668790cba9c4e5bfba0c55411ee870e354f5c4aa8f71545e8981cbb65d8"
+      },
+      "complete_checkpoint": {
+        "library_file_id": "libfile_fde3_f-2cb3f82870a08191b0fcfb053628b192_aa02c0ef91608191aad90d28bb8597de",
+        "file_id": "file_000000002038821282498ab82cce35ff",
+        "file_name": "AMA_Recovery_Checkpoint_06_20261205.zip",
+        "version": 0,
+        "bytes": 22625593,
+        "sha256": "647f8e231912dc6010dc2c67a2b9b817578563aba5e311880b02e624ae3a005b",
+        "payloads": 1909,
+        "manifest_sha256": "05110f136f37f8b8710b93ddb0fc48dc66ea7317541f6094deedf1e712eae059",
+        "full_roundtrip": true,
+        "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-2cb3f82870a08191b0fcfb053628b192_aa02c0ef91608191aad90d28bb8597de&account_id=personal",
+        "capture_scope": "Complete restored Checkpoint04 records plus subsequent recovered SPR terminal/publication-review reports, decoded SPR log and fresh currentness receipts. Current entry/provider bindings and later generation/review/publication/accepting effects have their own subsequent subjects and are not claimed inside this earlier capture."
+      },
+      "reason": "Complete raw local evidence retained in the saved checkpoint; current repository retention policy keeps raw transcripts/diagnostics and live run roots out of tracked source."
+    },
+    {
+      "source_record": "records/observations/current-workflow/workbench/batch.json",
+      "archive_member": "records/observations/current-workflow/workbench/batch.json",
+      "identity": {
+        "bytes": 3753,
+        "sha256": "df91ad07ca88a677bb913b00cf4d572b6777881a55835f85e3616998fa3cae66"
+      },
+      "complete_checkpoint": {
+        "library_file_id": "libfile_fde3_f-2cb3f82870a08191b0fcfb053628b192_aa02c0ef91608191aad90d28bb8597de",
+        "file_id": "file_000000002038821282498ab82cce35ff",
+        "file_name": "AMA_Recovery_Checkpoint_06_20261205.zip",
+        "version": 0,
+        "bytes": 22625593,
+        "sha256": "647f8e231912dc6010dc2c67a2b9b817578563aba5e311880b02e624ae3a005b",
+        "payloads": 1909,
+        "manifest_sha256": "05110f136f37f8b8710b93ddb0fc48dc66ea7317541f6094deedf1e712eae059",
+        "full_roundtrip": true,
+        "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-2cb3f82870a08191b0fcfb053628b192_aa02c0ef91608191aad90d28bb8597de&account_id=personal",
+        "capture_scope": "Complete restored Checkpoint04 records plus subsequent recovered SPR terminal/publication-review reports, decoded SPR log and fresh currentness receipts. Current entry/provider bindings and later generation/review/publication/accepting effects have their own subsequent subjects and are not claimed inside this earlier capture."
+      },
+      "reason": "Complete raw local evidence retained in the saved checkpoint; current repository retention policy keeps raw transcripts/diagnostics and live run roots out of tracked source."
+    },
+    {
+      "source_record": "records/observations/current-workflow/workbench/beta-attempt-plan.json",
+      "archive_member": "records/observations/current-workflow/workbench/beta-attempt-plan.json",
+      "identity": {
+        "bytes": 1688,
+        "sha256": "867ae37172dc1ffe89e333511fa49d94db16d25430e989fcd3747f4e120ef596"
+      },
+      "complete_checkpoint": {
+        "library_file_id": "libfile_fde3_f-2cb3f82870a08191b0fcfb053628b192_aa02c0ef91608191aad90d28bb8597de",
+        "file_id": "file_000000002038821282498ab82cce35ff",
+        "file_name": "AMA_Recovery_Checkpoint_06_20261205.zip",
+        "version": 0,
+        "bytes": 22625593,
+        "sha256": "647f8e231912dc6010dc2c67a2b9b817578563aba5e311880b02e624ae3a005b",
+        "payloads": 1909,
+        "manifest_sha256": "05110f136f37f8b8710b93ddb0fc48dc66ea7317541f6094deedf1e712eae059",
+        "full_roundtrip": true,
+        "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-2cb3f82870a08191b0fcfb053628b192_aa02c0ef91608191aad90d28bb8597de&account_id=personal",
+        "capture_scope": "Complete restored Checkpoint04 records plus subsequent recovered SPR terminal/publication-review reports, decoded SPR log and fresh currentness receipts. Current entry/provider bindings and later generation/review/publication/accepting effects have their own subsequent subjects and are not claimed inside this earlier capture."
+      },
+      "reason": "Complete raw local evidence retained in the saved checkpoint; current repository retention policy keeps raw transcripts/diagnostics and live run roots out of tracked source."
+    },
+    {
+      "source_record": "records/observations/current-workflow/workbench/coordinator/owner-event-001.json",
+      "archive_member": "records/observations/current-workflow/workbench/coordinator/owner-event-001.json",
+      "identity": {
+        "bytes": 993,
+        "sha256": "d47d875f3ffb5babfd83833443a6179aa40e9ae0e477ad1c7fb84842f82ed5dc"
+      },
+      "complete_checkpoint": {
+        "library_file_id": "libfile_fde3_f-2cb3f82870a08191b0fcfb053628b192_aa02c0ef91608191aad90d28bb8597de",
+        "file_id": "file_000000002038821282498ab82cce35ff",
+        "file_name": "AMA_Recovery_Checkpoint_06_20261205.zip",
+        "version": 0,
+        "bytes": 22625593,
+        "sha256": "647f8e231912dc6010dc2c67a2b9b817578563aba5e311880b02e624ae3a005b",
+        "payloads": 1909,
+        "manifest_sha256": "05110f136f37f8b8710b93ddb0fc48dc66ea7317541f6094deedf1e712eae059",
+        "full_roundtrip": true,
+        "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-2cb3f82870a08191b0fcfb053628b192_aa02c0ef91608191aad90d28bb8597de&account_id=personal",
+        "capture_scope": "Complete restored Checkpoint04 records plus subsequent recovered SPR terminal/publication-review reports, decoded SPR log and fresh currentness receipts. Current entry/provider bindings and later generation/review/publication/accepting effects have their own subsequent subjects and are not claimed inside this earlier capture."
+      },
+      "reason": "Complete raw local evidence retained in the saved checkpoint; current repository retention policy keeps raw transcripts/diagnostics and live run roots out of tracked source."
+    },
+    {
+      "source_record": "records/observations/current-workflow/workbench/coordinator/proposal-return-001.json",
+      "archive_member": "records/observations/current-workflow/workbench/coordinator/proposal-return-001.json",
+      "identity": {
+        "bytes": 1454,
+        "sha256": "fd8e012b1f3f516a27ae10409ffe07fbf70f629de709bc78c5fc60139c2a6dd7"
+      },
+      "complete_checkpoint": {
+        "library_file_id": "libfile_fde3_f-2cb3f82870a08191b0fcfb053628b192_aa02c0ef91608191aad90d28bb8597de",
+        "file_id": "file_000000002038821282498ab82cce35ff",
+        "file_name": "AMA_Recovery_Checkpoint_06_20261205.zip",
+        "version": 0,
+        "bytes": 22625593,
+        "sha256": "647f8e231912dc6010dc2c67a2b9b817578563aba5e311880b02e624ae3a005b",
+        "payloads": 1909,
+        "manifest_sha256": "05110f136f37f8b8710b93ddb0fc48dc66ea7317541f6094deedf1e712eae059",
+        "full_roundtrip": true,
+        "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-2cb3f82870a08191b0fcfb053628b192_aa02c0ef91608191aad90d28bb8597de&account_id=personal",
+        "capture_scope": "Complete restored Checkpoint04 records plus subsequent recovered SPR terminal/publication-review reports, decoded SPR log and fresh currentness receipts. Current entry/provider bindings and later generation/review/publication/accepting effects have their own subsequent subjects and are not claimed inside this earlier capture."
+      },
+      "reason": "Complete raw local evidence retained in the saved checkpoint; current repository retention policy keeps raw transcripts/diagnostics and live run roots out of tracked source."
+    },
+    {
+      "source_record": "records/observations/current-workflow/workbench/evidence/beta-native/record.json",
+      "archive_member": "records/observations/current-workflow/workbench/evidence/beta-native/record.json",
+      "identity": {
+        "bytes": 399898,
+        "sha256": "517102080b4ec670f76794a12aed33ac4a3009f5533c4d09e7ea73145652783e"
+      },
+      "complete_checkpoint": {
+        "library_file_id": "libfile_fde3_f-2cb3f82870a08191b0fcfb053628b192_aa02c0ef91608191aad90d28bb8597de",
+        "file_id": "file_000000002038821282498ab82cce35ff",
+        "file_name": "AMA_Recovery_Checkpoint_06_20261205.zip",
+        "version": 0,
+        "bytes": 22625593,
+        "sha256": "647f8e231912dc6010dc2c67a2b9b817578563aba5e311880b02e624ae3a005b",
+        "payloads": 1909,
+        "manifest_sha256": "05110f136f37f8b8710b93ddb0fc48dc66ea7317541f6094deedf1e712eae059",
+        "full_roundtrip": true,
+        "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-2cb3f82870a08191b0fcfb053628b192_aa02c0ef91608191aad90d28bb8597de&account_id=personal",
+        "capture_scope": "Complete restored Checkpoint04 records plus subsequent recovered SPR terminal/publication-review reports, decoded SPR log and fresh currentness receipts. Current entry/provider bindings and later generation/review/publication/accepting effects have their own subsequent subjects and are not claimed inside this earlier capture."
+      },
+      "reason": "Complete raw local evidence retained in the saved checkpoint; current repository retention policy keeps raw transcripts/diagnostics and live run roots out of tracked source."
+    },
+    {
+      "source_record": "records/observations/current-workflow/workbench/evidence/beta-native/stderr.bin",
+      "archive_member": "records/observations/current-workflow/workbench/evidence/beta-native/stderr.bin",
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "complete_checkpoint": {
+        "library_file_id": "libfile_fde3_f-2cb3f82870a08191b0fcfb053628b192_aa02c0ef91608191aad90d28bb8597de",
+        "file_id": "file_000000002038821282498ab82cce35ff",
+        "file_name": "AMA_Recovery_Checkpoint_06_20261205.zip",
+        "version": 0,
+        "bytes": 22625593,
+        "sha256": "647f8e231912dc6010dc2c67a2b9b817578563aba5e311880b02e624ae3a005b",
+        "payloads": 1909,
+        "manifest_sha256": "05110f136f37f8b8710b93ddb0fc48dc66ea7317541f6094deedf1e712eae059",
+        "full_roundtrip": true,
+        "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-2cb3f82870a08191b0fcfb053628b192_aa02c0ef91608191aad90d28bb8597de&account_id=personal",
+        "capture_scope": "Complete restored Checkpoint04 records plus subsequent recovered SPR terminal/publication-review reports, decoded SPR log and fresh currentness receipts. Current entry/provider bindings and later generation/review/publication/accepting effects have their own subsequent subjects and are not claimed inside this earlier capture."
+      },
+      "reason": "Complete raw local evidence retained in the saved checkpoint; current repository retention policy keeps raw transcripts/diagnostics and live run roots out of tracked source."
+    },
+    {
+      "source_record": "records/observations/current-workflow/workbench/evidence/beta-native/stdout.bin",
+      "archive_member": "records/observations/current-workflow/workbench/evidence/beta-native/stdout.bin",
+      "identity": {
+        "bytes": 30541,
+        "sha256": "52630f8e3ca9c5b4670da208fda6b5844cc314370b3352bf656ed36d7b472255"
+      },
+      "complete_checkpoint": {
+        "library_file_id": "libfile_fde3_f-2cb3f82870a08191b0fcfb053628b192_aa02c0ef91608191aad90d28bb8597de",
+        "file_id": "file_000000002038821282498ab82cce35ff",
+        "file_name": "AMA_Recovery_Checkpoint_06_20261205.zip",
+        "version": 0,
+        "bytes": 22625593,
+        "sha256": "647f8e231912dc6010dc2c67a2b9b817578563aba5e311880b02e624ae3a005b",
+        "payloads": 1909,
+        "manifest_sha256": "05110f136f37f8b8710b93ddb0fc48dc66ea7317541f6094deedf1e712eae059",
+        "full_roundtrip": true,
+        "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-2cb3f82870a08191b0fcfb053628b192_aa02c0ef91608191aad90d28bb8597de&account_id=personal",
+        "capture_scope": "Complete restored Checkpoint04 records plus subsequent recovered SPR terminal/publication-review reports, decoded SPR log and fresh currentness receipts. Current entry/provider bindings and later generation/review/publication/accepting effects have their own subsequent subjects and are not claimed inside this earlier capture."
+      },
+      "reason": "Complete raw local evidence retained in the saved checkpoint; current repository retention policy keeps raw transcripts/diagnostics and live run roots out of tracked source."
+    },
+    {
+      "source_record": "records/observations/current-workflow/workbench/evidence/probe-repair.json",
+      "archive_member": "records/observations/current-workflow/workbench/evidence/probe-repair.json",
+      "identity": {
+        "bytes": 2554,
+        "sha256": "5233ea6513e6162e9c71ec0451ebae2ea5037fa8014a9ef389b7c63957385075"
+      },
+      "complete_checkpoint": {
+        "library_file_id": "libfile_fde3_f-2cb3f82870a08191b0fcfb053628b192_aa02c0ef91608191aad90d28bb8597de",
+        "file_id": "file_000000002038821282498ab82cce35ff",
+        "file_name": "AMA_Recovery_Checkpoint_06_20261205.zip",
+        "version": 0,
+        "bytes": 22625593,
+        "sha256": "647f8e231912dc6010dc2c67a2b9b817578563aba5e311880b02e624ae3a005b",
+        "payloads": 1909,
+        "manifest_sha256": "05110f136f37f8b8710b93ddb0fc48dc66ea7317541f6094deedf1e712eae059",
+        "full_roundtrip": true,
+        "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-2cb3f82870a08191b0fcfb053628b192_aa02c0ef91608191aad90d28bb8597de&account_id=personal",
+        "capture_scope": "Complete restored Checkpoint04 records plus subsequent recovered SPR terminal/publication-review reports, decoded SPR log and fresh currentness receipts. Current entry/provider bindings and later generation/review/publication/accepting effects have their own subsequent subjects and are not claimed inside this earlier capture."
+      },
+      "reason": "Complete raw local evidence retained in the saved checkpoint; current repository retention policy keeps raw transcripts/diagnostics and live run roots out of tracked source."
+    },
+    {
+      "source_record": "records/observations/current-workflow/workbench/proposal-disposition.json",
+      "archive_member": "records/observations/current-workflow/workbench/proposal-disposition.json",
+      "identity": {
+        "bytes": 1524,
+        "sha256": "465fa33ca91e53a63fc69e23330f329d421fd1a1e160c32aef04706dee9ef519"
+      },
+      "complete_checkpoint": {
+        "library_file_id": "libfile_fde3_f-2cb3f82870a08191b0fcfb053628b192_aa02c0ef91608191aad90d28bb8597de",
+        "file_id": "file_000000002038821282498ab82cce35ff",
+        "file_name": "AMA_Recovery_Checkpoint_06_20261205.zip",
+        "version": 0,
+        "bytes": 22625593,
+        "sha256": "647f8e231912dc6010dc2c67a2b9b817578563aba5e311880b02e624ae3a005b",
+        "payloads": 1909,
+        "manifest_sha256": "05110f136f37f8b8710b93ddb0fc48dc66ea7317541f6094deedf1e712eae059",
+        "full_roundtrip": true,
+        "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-2cb3f82870a08191b0fcfb053628b192_aa02c0ef91608191aad90d28bb8597de&account_id=personal",
+        "capture_scope": "Complete restored Checkpoint04 records plus subsequent recovered SPR terminal/publication-review reports, decoded SPR log and fresh currentness receipts. Current entry/provider bindings and later generation/review/publication/accepting effects have their own subsequent subjects and are not claimed inside this earlier capture."
+      },
+      "reason": "Complete raw local evidence retained in the saved checkpoint; current repository retention policy keeps raw transcripts/diagnostics and live run roots out of tracked source."
+    },
+    {
+      "source_record": "records/observations/current-workflow/workbench/proposal-events.jsonl",
+      "archive_member": "records/observations/current-workflow/workbench/proposal-events.jsonl",
+      "identity": {
+        "bytes": 2348,
+        "sha256": "164715477e1a0540556e90df28994727a365a876a2e469d22397f6beb3111dd6"
+      },
+      "complete_checkpoint": {
+        "library_file_id": "libfile_fde3_f-2cb3f82870a08191b0fcfb053628b192_aa02c0ef91608191aad90d28bb8597de",
+        "file_id": "file_000000002038821282498ab82cce35ff",
+        "file_name": "AMA_Recovery_Checkpoint_06_20261205.zip",
+        "version": 0,
+        "bytes": 22625593,
+        "sha256": "647f8e231912dc6010dc2c67a2b9b817578563aba5e311880b02e624ae3a005b",
+        "payloads": 1909,
+        "manifest_sha256": "05110f136f37f8b8710b93ddb0fc48dc66ea7317541f6094deedf1e712eae059",
+        "full_roundtrip": true,
+        "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-2cb3f82870a08191b0fcfb053628b192_aa02c0ef91608191aad90d28bb8597de&account_id=personal",
+        "capture_scope": "Complete restored Checkpoint04 records plus subsequent recovered SPR terminal/publication-review reports, decoded SPR log and fresh currentness receipts. Current entry/provider bindings and later generation/review/publication/accepting effects have their own subsequent subjects and are not claimed inside this earlier capture."
+      },
+      "reason": "Complete raw local evidence retained in the saved checkpoint; current repository retention policy keeps raw transcripts/diagnostics and live run roots out of tracked source."
+    },
+    {
+      "source_record": "records/observations/current-workflow/workbench/proposal-request.json",
+      "archive_member": "records/observations/current-workflow/workbench/proposal-request.json",
+      "identity": {
+        "bytes": 32132,
+        "sha256": "df432eb36a056af24358113a6ad1c277191c37963dea4379435af206dea60712"
+      },
+      "complete_checkpoint": {
+        "library_file_id": "libfile_fde3_f-2cb3f82870a08191b0fcfb053628b192_aa02c0ef91608191aad90d28bb8597de",
+        "file_id": "file_000000002038821282498ab82cce35ff",
+        "file_name": "AMA_Recovery_Checkpoint_06_20261205.zip",
+        "version": 0,
+        "bytes": 22625593,
+        "sha256": "647f8e231912dc6010dc2c67a2b9b817578563aba5e311880b02e624ae3a005b",
+        "payloads": 1909,
+        "manifest_sha256": "05110f136f37f8b8710b93ddb0fc48dc66ea7317541f6094deedf1e712eae059",
+        "full_roundtrip": true,
+        "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-2cb3f82870a08191b0fcfb053628b192_aa02c0ef91608191aad90d28bb8597de&account_id=personal",
+        "capture_scope": "Complete restored Checkpoint04 records plus subsequent recovered SPR terminal/publication-review reports, decoded SPR log and fresh currentness receipts. Current entry/provider bindings and later generation/review/publication/accepting effects have their own subsequent subjects and are not claimed inside this earlier capture."
+      },
+      "reason": "Complete raw local evidence retained in the saved checkpoint; current repository retention policy keeps raw transcripts/diagnostics and live run roots out of tracked source."
+    },
+    {
+      "source_record": "records/observations/current-workflow/workbench/work-ownership.json",
+      "archive_member": "records/observations/current-workflow/workbench/work-ownership.json",
+      "identity": {
+        "bytes": 4403,
+        "sha256": "33b81667e709941e36cef56023f30d77a0aac8a87617e6013e4f31e7bc601360"
+      },
+      "complete_checkpoint": {
+        "library_file_id": "libfile_fde3_f-2cb3f82870a08191b0fcfb053628b192_aa02c0ef91608191aad90d28bb8597de",
+        "file_id": "file_000000002038821282498ab82cce35ff",
+        "file_name": "AMA_Recovery_Checkpoint_06_20261205.zip",
+        "version": 0,
+        "bytes": 22625593,
+        "sha256": "647f8e231912dc6010dc2c67a2b9b817578563aba5e311880b02e624ae3a005b",
+        "payloads": 1909,
+        "manifest_sha256": "05110f136f37f8b8710b93ddb0fc48dc66ea7317541f6094deedf1e712eae059",
+        "full_roundtrip": true,
+        "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-2cb3f82870a08191b0fcfb053628b192_aa02c0ef91608191aad90d28bb8597de&account_id=personal",
+        "capture_scope": "Complete restored Checkpoint04 records plus subsequent recovered SPR terminal/publication-review reports, decoded SPR log and fresh currentness receipts. Current entry/provider bindings and later generation/review/publication/accepting effects have their own subsequent subjects and are not claimed inside this earlier capture."
+      },
+      "reason": "Complete raw local evidence retained in the saved checkpoint; current repository retention policy keeps raw transcripts/diagnostics and live run roots out of tracked source."
+    },
+    {
+      "source_record": "records/observations/memory-use/CASE.md",
+      "archive_member": "records/observations/memory-use/CASE.md",
+      "identity": {
+        "bytes": 3236,
+        "sha256": "9e1cd477e1f3e27846d503fe975edebc693d91c85b718770ba60c3097852c277"
+      },
+      "complete_checkpoint": {
+        "library_file_id": "libfile_fde3_f-2cb3f82870a08191b0fcfb053628b192_aa02c0ef91608191aad90d28bb8597de",
+        "file_id": "file_000000002038821282498ab82cce35ff",
+        "file_name": "AMA_Recovery_Checkpoint_06_20261205.zip",
+        "version": 0,
+        "bytes": 22625593,
+        "sha256": "647f8e231912dc6010dc2c67a2b9b817578563aba5e311880b02e624ae3a005b",
+        "payloads": 1909,
+        "manifest_sha256": "05110f136f37f8b8710b93ddb0fc48dc66ea7317541f6094deedf1e712eae059",
+        "full_roundtrip": true,
+        "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-2cb3f82870a08191b0fcfb053628b192_aa02c0ef91608191aad90d28bb8597de&account_id=personal",
+        "capture_scope": "Complete restored Checkpoint04 records plus subsequent recovered SPR terminal/publication-review reports, decoded SPR log and fresh currentness receipts. Current entry/provider bindings and later generation/review/publication/accepting effects have their own subsequent subjects and are not claimed inside this earlier capture."
+      },
+      "reason": "Complete raw local evidence retained in the saved checkpoint; current repository retention policy keeps raw transcripts/diagnostics and live run roots out of tracked source."
+    },
+    {
+      "source_record": "records/observations/memory-use/CORRESPONDENCE.json",
+      "archive_member": "records/observations/memory-use/CORRESPONDENCE.json",
+      "identity": {
+        "bytes": 3860,
+        "sha256": "597ab77616582273a7c56d16ea81e2464cc55673aaed50fde1f9d4ba0aeeadf3"
+      },
+      "complete_checkpoint": {
+        "library_file_id": "libfile_fde3_f-2cb3f82870a08191b0fcfb053628b192_aa02c0ef91608191aad90d28bb8597de",
+        "file_id": "file_000000002038821282498ab82cce35ff",
+        "file_name": "AMA_Recovery_Checkpoint_06_20261205.zip",
+        "version": 0,
+        "bytes": 22625593,
+        "sha256": "647f8e231912dc6010dc2c67a2b9b817578563aba5e311880b02e624ae3a005b",
+        "payloads": 1909,
+        "manifest_sha256": "05110f136f37f8b8710b93ddb0fc48dc66ea7317541f6094deedf1e712eae059",
+        "full_roundtrip": true,
+        "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-2cb3f82870a08191b0fcfb053628b192_aa02c0ef91608191aad90d28bb8597de&account_id=personal",
+        "capture_scope": "Complete restored Checkpoint04 records plus subsequent recovered SPR terminal/publication-review reports, decoded SPR log and fresh currentness receipts. Current entry/provider bindings and later generation/review/publication/accepting effects have their own subsequent subjects and are not claimed inside this earlier capture."
+      },
+      "reason": "Complete raw local evidence retained in the saved checkpoint; current repository retention policy keeps raw transcripts/diagnostics and live run roots out of tracked source."
+    },
+    {
+      "source_record": "records/observations/memory-use/DISPATCH.json",
+      "archive_member": "records/observations/memory-use/DISPATCH.json",
+      "identity": {
+        "bytes": 2892,
+        "sha256": "d7d4958603eb1604d56acd2a29ad95f7f9f7adfcb885bf85153e52694943fc96"
+      },
+      "complete_checkpoint": {
+        "library_file_id": "libfile_fde3_f-2cb3f82870a08191b0fcfb053628b192_aa02c0ef91608191aad90d28bb8597de",
+        "file_id": "file_000000002038821282498ab82cce35ff",
+        "file_name": "AMA_Recovery_Checkpoint_06_20261205.zip",
+        "version": 0,
+        "bytes": 22625593,
+        "sha256": "647f8e231912dc6010dc2c67a2b9b817578563aba5e311880b02e624ae3a005b",
+        "payloads": 1909,
+        "manifest_sha256": "05110f136f37f8b8710b93ddb0fc48dc66ea7317541f6094deedf1e712eae059",
+        "full_roundtrip": true,
+        "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-2cb3f82870a08191b0fcfb053628b192_aa02c0ef91608191aad90d28bb8597de&account_id=personal",
+        "capture_scope": "Complete restored Checkpoint04 records plus subsequent recovered SPR terminal/publication-review reports, decoded SPR log and fresh currentness receipts. Current entry/provider bindings and later generation/review/publication/accepting effects have their own subsequent subjects and are not claimed inside this earlier capture."
+      },
+      "reason": "Complete raw local evidence retained in the saved checkpoint; current repository retention policy keeps raw transcripts/diagnostics and live run roots out of tracked source."
+    },
+    {
+      "source_record": "records/observations/memory-use/INVOCATION.md",
+      "archive_member": "records/observations/memory-use/INVOCATION.md",
+      "identity": {
+        "bytes": 1767,
+        "sha256": "3d7478e552cf6afc3ff250784e5d7ea23f8a3b60385ff1bee8332a585d88e021"
+      },
+      "complete_checkpoint": {
+        "library_file_id": "libfile_fde3_f-2cb3f82870a08191b0fcfb053628b192_aa02c0ef91608191aad90d28bb8597de",
+        "file_id": "file_000000002038821282498ab82cce35ff",
+        "file_name": "AMA_Recovery_Checkpoint_06_20261205.zip",
+        "version": 0,
+        "bytes": 22625593,
+        "sha256": "647f8e231912dc6010dc2c67a2b9b817578563aba5e311880b02e624ae3a005b",
+        "payloads": 1909,
+        "manifest_sha256": "05110f136f37f8b8710b93ddb0fc48dc66ea7317541f6094deedf1e712eae059",
+        "full_roundtrip": true,
+        "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-2cb3f82870a08191b0fcfb053628b192_aa02c0ef91608191aad90d28bb8597de&account_id=personal",
+        "capture_scope": "Complete restored Checkpoint04 records plus subsequent recovered SPR terminal/publication-review reports, decoded SPR log and fresh currentness receipts. Current entry/provider bindings and later generation/review/publication/accepting effects have their own subsequent subjects and are not claimed inside this earlier capture."
+      },
+      "reason": "Complete raw local evidence retained in the saved checkpoint; current repository retention policy keeps raw transcripts/diagnostics and live run roots out of tracked source."
+    },
+    {
+      "source_record": "records/observations/memory-use/OBSERVATION.md",
+      "archive_member": "records/observations/memory-use/OBSERVATION.md",
+      "identity": {
+        "bytes": 14675,
+        "sha256": "3293527bd8cb904b652dea9efd8ebd636f1a14c48410f1d992db8bd5ddae3bc6"
+      },
+      "complete_checkpoint": {
+        "library_file_id": "libfile_fde3_f-2cb3f82870a08191b0fcfb053628b192_aa02c0ef91608191aad90d28bb8597de",
+        "file_id": "file_000000002038821282498ab82cce35ff",
+        "file_name": "AMA_Recovery_Checkpoint_06_20261205.zip",
+        "version": 0,
+        "bytes": 22625593,
+        "sha256": "647f8e231912dc6010dc2c67a2b9b817578563aba5e311880b02e624ae3a005b",
+        "payloads": 1909,
+        "manifest_sha256": "05110f136f37f8b8710b93ddb0fc48dc66ea7317541f6094deedf1e712eae059",
+        "full_roundtrip": true,
+        "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-2cb3f82870a08191b0fcfb053628b192_aa02c0ef91608191aad90d28bb8597de&account_id=personal",
+        "capture_scope": "Complete restored Checkpoint04 records plus subsequent recovered SPR terminal/publication-review reports, decoded SPR log and fresh currentness receipts. Current entry/provider bindings and later generation/review/publication/accepting effects have their own subsequent subjects and are not claimed inside this earlier capture."
+      },
+      "reason": "Complete raw local evidence retained in the saved checkpoint; current repository retention policy keeps raw transcripts/diagnostics and live run roots out of tracked source."
+    },
+    {
+      "source_record": "records/observations/memory-use/READ_LOG.json",
+      "archive_member": "records/observations/memory-use/READ_LOG.json",
+      "identity": {
+        "bytes": 14077,
+        "sha256": "2b3d5c85c7dd9f9af14a45d59c52667d41ed03aa59bdca6fdc2c83e7eb967f7c"
+      },
+      "complete_checkpoint": {
+        "library_file_id": "libfile_fde3_f-2cb3f82870a08191b0fcfb053628b192_aa02c0ef91608191aad90d28bb8597de",
+        "file_id": "file_000000002038821282498ab82cce35ff",
+        "file_name": "AMA_Recovery_Checkpoint_06_20261205.zip",
+        "version": 0,
+        "bytes": 22625593,
+        "sha256": "647f8e231912dc6010dc2c67a2b9b817578563aba5e311880b02e624ae3a005b",
+        "payloads": 1909,
+        "manifest_sha256": "05110f136f37f8b8710b93ddb0fc48dc66ea7317541f6094deedf1e712eae059",
+        "full_roundtrip": true,
+        "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-2cb3f82870a08191b0fcfb053628b192_aa02c0ef91608191aad90d28bb8597de&account_id=personal",
+        "capture_scope": "Complete restored Checkpoint04 records plus subsequent recovered SPR terminal/publication-review reports, decoded SPR log and fresh currentness receipts. Current entry/provider bindings and later generation/review/publication/accepting effects have their own subsequent subjects and are not claimed inside this earlier capture."
+      },
+      "reason": "Complete raw local evidence retained in the saved checkpoint; current repository retention policy keeps raw transcripts/diagnostics and live run roots out of tracked source."
+    },
+    {
+      "source_record": "records/observations/receiving-join/CASE.md",
+      "archive_member": "records/observations/receiving-join/CASE.md",
+      "identity": {
+        "bytes": 3424,
+        "sha256": "6fd53b77f7184a96d20a3b8107fd7aa8c7ea817f649bda80815384774906898c"
+      },
+      "complete_checkpoint": {
+        "library_file_id": "libfile_fde3_f-2cb3f82870a08191b0fcfb053628b192_aa02c0ef91608191aad90d28bb8597de",
+        "file_id": "file_000000002038821282498ab82cce35ff",
+        "file_name": "AMA_Recovery_Checkpoint_06_20261205.zip",
+        "version": 0,
+        "bytes": 22625593,
+        "sha256": "647f8e231912dc6010dc2c67a2b9b817578563aba5e311880b02e624ae3a005b",
+        "payloads": 1909,
+        "manifest_sha256": "05110f136f37f8b8710b93ddb0fc48dc66ea7317541f6094deedf1e712eae059",
+        "full_roundtrip": true,
+        "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-2cb3f82870a08191b0fcfb053628b192_aa02c0ef91608191aad90d28bb8597de&account_id=personal",
+        "capture_scope": "Complete restored Checkpoint04 records plus subsequent recovered SPR terminal/publication-review reports, decoded SPR log and fresh currentness receipts. Current entry/provider bindings and later generation/review/publication/accepting effects have their own subsequent subjects and are not claimed inside this earlier capture."
+      },
+      "reason": "Complete raw local evidence retained in the saved checkpoint; current repository retention policy keeps raw transcripts/diagnostics and live run roots out of tracked source."
+    },
+    {
+      "source_record": "records/observations/receiving-join/CORRESPONDENCE.json",
+      "archive_member": "records/observations/receiving-join/CORRESPONDENCE.json",
+      "identity": {
+        "bytes": 5225,
+        "sha256": "b0b236c30d01cd60406f243027f25b268e8340b269e1902810f97876c5826166"
+      },
+      "complete_checkpoint": {
+        "library_file_id": "libfile_fde3_f-2cb3f82870a08191b0fcfb053628b192_aa02c0ef91608191aad90d28bb8597de",
+        "file_id": "file_000000002038821282498ab82cce35ff",
+        "file_name": "AMA_Recovery_Checkpoint_06_20261205.zip",
+        "version": 0,
+        "bytes": 22625593,
+        "sha256": "647f8e231912dc6010dc2c67a2b9b817578563aba5e311880b02e624ae3a005b",
+        "payloads": 1909,
+        "manifest_sha256": "05110f136f37f8b8710b93ddb0fc48dc66ea7317541f6094deedf1e712eae059",
+        "full_roundtrip": true,
+        "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-2cb3f82870a08191b0fcfb053628b192_aa02c0ef91608191aad90d28bb8597de&account_id=personal",
+        "capture_scope": "Complete restored Checkpoint04 records plus subsequent recovered SPR terminal/publication-review reports, decoded SPR log and fresh currentness receipts. Current entry/provider bindings and later generation/review/publication/accepting effects have their own subsequent subjects and are not claimed inside this earlier capture."
+      },
+      "reason": "Complete raw local evidence retained in the saved checkpoint; current repository retention policy keeps raw transcripts/diagnostics and live run roots out of tracked source."
+    },
+    {
+      "source_record": "records/observations/receiving-join/DISPATCH.json",
+      "archive_member": "records/observations/receiving-join/DISPATCH.json",
+      "identity": {
+        "bytes": 546,
+        "sha256": "8b5b5a8aaa4ccfcd8d606c0aefdd406055a0114ff5380c10ac8782a556131124"
+      },
+      "complete_checkpoint": {
+        "library_file_id": "libfile_fde3_f-2cb3f82870a08191b0fcfb053628b192_aa02c0ef91608191aad90d28bb8597de",
+        "file_id": "file_000000002038821282498ab82cce35ff",
+        "file_name": "AMA_Recovery_Checkpoint_06_20261205.zip",
+        "version": 0,
+        "bytes": 22625593,
+        "sha256": "647f8e231912dc6010dc2c67a2b9b817578563aba5e311880b02e624ae3a005b",
+        "payloads": 1909,
+        "manifest_sha256": "05110f136f37f8b8710b93ddb0fc48dc66ea7317541f6094deedf1e712eae059",
+        "full_roundtrip": true,
+        "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-2cb3f82870a08191b0fcfb053628b192_aa02c0ef91608191aad90d28bb8597de&account_id=personal",
+        "capture_scope": "Complete restored Checkpoint04 records plus subsequent recovered SPR terminal/publication-review reports, decoded SPR log and fresh currentness receipts. Current entry/provider bindings and later generation/review/publication/accepting effects have their own subsequent subjects and are not claimed inside this earlier capture."
+      },
+      "reason": "Complete raw local evidence retained in the saved checkpoint; current repository retention policy keeps raw transcripts/diagnostics and live run roots out of tracked source."
+    },
+    {
+      "source_record": "records/observations/receiving-join/INVOCATION.md",
+      "archive_member": "records/observations/receiving-join/INVOCATION.md",
+      "identity": {
+        "bytes": 1878,
+        "sha256": "6f9c5f7bcde357aeb54130d89a39aec47ad53dcfd5890f0ed3ab585138fc2490"
+      },
+      "complete_checkpoint": {
+        "library_file_id": "libfile_fde3_f-2cb3f82870a08191b0fcfb053628b192_aa02c0ef91608191aad90d28bb8597de",
+        "file_id": "file_000000002038821282498ab82cce35ff",
+        "file_name": "AMA_Recovery_Checkpoint_06_20261205.zip",
+        "version": 0,
+        "bytes": 22625593,
+        "sha256": "647f8e231912dc6010dc2c67a2b9b817578563aba5e311880b02e624ae3a005b",
+        "payloads": 1909,
+        "manifest_sha256": "05110f136f37f8b8710b93ddb0fc48dc66ea7317541f6094deedf1e712eae059",
+        "full_roundtrip": true,
+        "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-2cb3f82870a08191b0fcfb053628b192_aa02c0ef91608191aad90d28bb8597de&account_id=personal",
+        "capture_scope": "Complete restored Checkpoint04 records plus subsequent recovered SPR terminal/publication-review reports, decoded SPR log and fresh currentness receipts. Current entry/provider bindings and later generation/review/publication/accepting effects have their own subsequent subjects and are not claimed inside this earlier capture."
+      },
+      "reason": "Complete raw local evidence retained in the saved checkpoint; current repository retention policy keeps raw transcripts/diagnostics and live run roots out of tracked source."
+    },
+    {
+      "source_record": "records/observations/receiving-join/OBSERVATION.md",
+      "archive_member": "records/observations/receiving-join/OBSERVATION.md",
+      "identity": {
+        "bytes": 9485,
+        "sha256": "37d015a50721831bac141ee838de7c52db3d18e796b726c49ed7175ebdc5f4b8"
+      },
+      "complete_checkpoint": {
+        "library_file_id": "libfile_fde3_f-2cb3f82870a08191b0fcfb053628b192_aa02c0ef91608191aad90d28bb8597de",
+        "file_id": "file_000000002038821282498ab82cce35ff",
+        "file_name": "AMA_Recovery_Checkpoint_06_20261205.zip",
+        "version": 0,
+        "bytes": 22625593,
+        "sha256": "647f8e231912dc6010dc2c67a2b9b817578563aba5e311880b02e624ae3a005b",
+        "payloads": 1909,
+        "manifest_sha256": "05110f136f37f8b8710b93ddb0fc48dc66ea7317541f6094deedf1e712eae059",
+        "full_roundtrip": true,
+        "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-2cb3f82870a08191b0fcfb053628b192_aa02c0ef91608191aad90d28bb8597de&account_id=personal",
+        "capture_scope": "Complete restored Checkpoint04 records plus subsequent recovered SPR terminal/publication-review reports, decoded SPR log and fresh currentness receipts. Current entry/provider bindings and later generation/review/publication/accepting effects have their own subsequent subjects and are not claimed inside this earlier capture."
+      },
+      "reason": "Complete raw local evidence retained in the saved checkpoint; current repository retention policy keeps raw transcripts/diagnostics and live run roots out of tracked source."
+    },
+    {
+      "source_record": "records/observations/receiving-join/READ_LOG.json",
+      "archive_member": "records/observations/receiving-join/READ_LOG.json",
+      "identity": {
+        "bytes": 22024,
+        "sha256": "98586e5659beaa3d118eebb85a14e929e81116a3160f94b95efda38c6e031e64"
+      },
+      "complete_checkpoint": {
+        "library_file_id": "libfile_fde3_f-2cb3f82870a08191b0fcfb053628b192_aa02c0ef91608191aad90d28bb8597de",
+        "file_id": "file_000000002038821282498ab82cce35ff",
+        "file_name": "AMA_Recovery_Checkpoint_06_20261205.zip",
+        "version": 0,
+        "bytes": 22625593,
+        "sha256": "647f8e231912dc6010dc2c67a2b9b817578563aba5e311880b02e624ae3a005b",
+        "payloads": 1909,
+        "manifest_sha256": "05110f136f37f8b8710b93ddb0fc48dc66ea7317541f6094deedf1e712eae059",
+        "full_roundtrip": true,
+        "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-2cb3f82870a08191b0fcfb053628b192_aa02c0ef91608191aad90d28bb8597de&account_id=personal",
+        "capture_scope": "Complete restored Checkpoint04 records plus subsequent recovered SPR terminal/publication-review reports, decoded SPR log and fresh currentness receipts. Current entry/provider bindings and later generation/review/publication/accepting effects have their own subsequent subjects and are not claimed inside this earlier capture."
+      },
+      "reason": "Complete raw local evidence retained in the saved checkpoint; current repository retention policy keeps raw transcripts/diagnostics and live run roots out of tracked source."
+    },
+    {
+      "source_record": "records/spr-actual-main-recovery/job-145841899170-decoded.log",
+      "archive_member": "records/spr-actual-main-recovery/job-145841899170-decoded.log",
+      "identity": {
+        "bytes": 710105,
+        "sha256": "3aaa7d97296ea9c88a92ccff7a88b23fcd7160f574cdb6f9f67e1e29b51552d9"
+      },
+      "complete_checkpoint": {
+        "library_file_id": "libfile_fde3_f-2cb3f82870a08191b0fcfb053628b192_aa02c0ef91608191aad90d28bb8597de",
+        "file_id": "file_000000002038821282498ab82cce35ff",
+        "file_name": "AMA_Recovery_Checkpoint_06_20261205.zip",
+        "version": 0,
+        "bytes": 22625593,
+        "sha256": "647f8e231912dc6010dc2c67a2b9b817578563aba5e311880b02e624ae3a005b",
+        "payloads": 1909,
+        "manifest_sha256": "05110f136f37f8b8710b93ddb0fc48dc66ea7317541f6094deedf1e712eae059",
+        "full_roundtrip": true,
+        "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-2cb3f82870a08191b0fcfb053628b192_aa02c0ef91608191aad90d28bb8597de&account_id=personal",
+        "capture_scope": "Complete restored Checkpoint04 records plus subsequent recovered SPR terminal/publication-review reports, decoded SPR log and fresh currentness receipts. Current entry/provider bindings and later generation/review/publication/accepting effects have their own subsequent subjects and are not claimed inside this earlier capture."
+      },
+      "reason": "Complete raw local evidence retained in the saved checkpoint; current repository retention policy keeps raw transcripts/diagnostics and live run roots out of tracked source."
+    }
+  ],
+  "resolver": "Other records/... references in immutable review data resolve to the same exact archive member paths in CHECKPOINT.json. Original mutable EAA fixture bytes instead resolve through the explicitly identified PRE-OBSERVATION-SUBJECTS.tar.gz member and its preserved inner path. The current raw fixture is post-observation state.",
+  "scope": "Custody and recovery routes only; no new reading, runtime proof or acceptance."
+}

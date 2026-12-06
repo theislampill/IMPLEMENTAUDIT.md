@@ -1,0 +1,447 @@
+{
+  "observed_window": {
+    "start": "2026-12-06T04:29:34.602Z",
+    "end": "2026-12-06T04:31:21.483Z"
+  },
+  "repository": "theislampill/IMPLEMENTAUDIT.md",
+  "authorization_scope": "Read-only remote reconciliation; local records only; no qualification",
+  "main": {
+    "sha": "e8019e861e547e620f4ec81785692e51e8836d80",
+    "tree": "10add80dd026b95bb15c5c4931fca5d66cb3c10c"
+  },
+  "ama": {
+    "pr": 341,
+    "state": "open",
+    "draft": true,
+    "branch": "refs/heads/pro/ama-current-incorporation-20261205",
+    "sha": "70db016317cd6dd3dcb56bae695e7a2f0d0998a4",
+    "tree": "09b1c39c0d474bea5054b35557572b1ed21986bf",
+    "mergeable": true,
+    "mergeable_state": "clean",
+    "expected_prepared_tree": "5053394f897e9c9d97f917638e2b90003cb3f05f",
+    "expected_tree_error": "NOT_FOUND",
+    "continuation_expected_prefix": "## AMA continuation checkpoint 05 — documentary review complete; host outage reconciled",
+    "continuation_expected_bytes": 17936,
+    "continuation_expected_sha256": "f164f293acc041fa790ade240e34ff7da8b20bc1bf74e628574bc0bf35ac93dd",
+    "all_comments": [
+      {
+        "id": 7447317041,
+        "created_at": "2026-12-05T23:07:08Z",
+        "updated_at": "2026-12-05T23:07:08Z",
+        "body": "## AMA receiving and adversarial-challenge checkpoint — workspace offline\n\nThis is a continuation checkpoint, not acceptance or completion. The owner's full AMA commission and subsequent requirement to independently challenge every consequential adequate-existing/NO_CHANGE disposition remain operative.\n\n### Completed receiving and actual challenge frontier\n\nAll **278 constituent identities** have full source-exposed receiving records: EAA70, EMAS76 and EAOSE132. The guarded synthesis receiving includes all32 groups, the memory lane's831 explicit arguments plus one retained prior positive direction, and all416 attribution orientations. Twelve necessary inherited attribution case bodies were recovered through the exact archived dependency routes. Scientific acceptance and source-reading limits remain attributed; no scientific campaign was repeated.\n\nThe fresh EAA review completed its70-row interim challenge and verified a225-file seal before the disconnect. The fresh EAOSE review wrote132 individually reasoned challenges and12 memory-interface challenges, but its narrative/final read mask/seal were interrupted. Its premature prepared “sealed” matrix status is an acknowledged recording error to correct on recovery; no completed seal is claimed. Attribution analysis and correspondence artifacts were saved, but its narrative/status reconciliation/final seal also remain incomplete.\n\nTwo demonstrated documentary errors have explicit successor corrections and independent verification: the C026/C027/C062 memory-interface identity, and an L3 evidence description that overstated a schema-rejection test as semantic discrimination. Original sealed predecessors and the nine truthful narrow test citations remain preserved. These corrections do not establish native semantic adequacy.\n\nActual EAA probes establish that the source-bound authorization checker rejects a validly recorded revoked grant, while direct use of the separate phase mutator can still commit a valid phase. The native protocol requires governor composition; this is a boundary lead, not yet a demonstrated composed-governor defect. Actual EAOSE probes distinguish malformed-value rejection from acceptance of a complete-shaped irrelevant rationale. A shared neutral ordinary workflow was prepared to exercise actual receiving, authority withdrawal, selective support, live duties and independent work during an outstanding request. **It has not run.** No native activation, physical-stop, host or general scheduling credit is claimed.\n\n### Current source, sibling ownership and evidence reuse\n\nSPR#340 is actually merged at **e8019e861e547e620f4ec81785692e51e8836d80**, tree **10add80dd026b95bb15c5c4931fca5d66cb3c10c**, ordered parents0fd then14e0. The actual commit and complete independent candidate-terminal/integration reports have been received, including inner C5 REFUSED/UNQUALIFIED, constructed/skip/policy and unavailable focused raw-archive limits. Required actual-main canonical47573637067 remains pending at the latest received observation. No successful main qualification is inferred from candidate or Pages success.\n\nComplete untruncated old/new tree comparison establishes **322 changed files**, including13 non-documentation files. A fresh independent applicability review is checking those changes before carrying AMA's0fd-bound evidence forward. No unaffected test is rerun merely because main advanced.\n\n[BWP's new checkpoint](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/325#issuecomment-7446476959) reports two demonstrated, unimplemented helper defects. Its nonterminal completion/capacity/resource-hold defect is materially relevant to AMA's composition assessments. Affected AMA adequate-existing claims must receive that adverse witness and BWP's actual subsequent repair/evidence; unchanged blobs do not establish adequacy against it. BWP retains native ownership. AMA does not duplicate the repair or credit it as delivered. The bounded phase-census correction also remains BWP-owned. R0034, DG18 and the separate#281 residual remain separate undertakings.\n\n### Exact publication and interruption state\n\nThis draft PR remains at **70db016317cd6dd3dcb56bae695e7a2f0d0998a4** by fresh readback. The last verified local documentary successor is **29899cbb179708855cba264298526306376bc5cc**, tree **33c3c9ac48c6a355127f8c397e5e0871aee34a82**; it is not published. An earlier bulk GitHub tree-creation attempt returned only `user rejected MCP tool call`; no subsequent commit/ref update was attempted. This smaller status comment does not publish that source tree.\n\nCheckpoint03 was successfully saved and delivered to the owner before the outage: **10,492,153 bytes**, SHA256 **f588947a70af5b0bd9bdb9f0cdb6d31333fe378c59fe8cbc8822a53e9414bf9b**, with686 payloads plus the checkpoint manifest and complete hash readback. It preserves the278 records, sealed group/memory receiving, correction history, recovered cases and prepared workflow. Later independent review seals are not silently included in that earlier checkpoint.\n\nThe execution host reports OFFLINE. No product change, workflow exercise, new canonical campaign, accepting act or closure occurred during the interruption. A local public-claim check earlier exited137 without a verdict; cause remains unknown and the adverse occurrence is retained.\n\n**Numerical frontier:** receiving278/278; final independent target dispositions0/278; separate accepting judgments0/4; verified closures0/3.\n\n**Re-entry:** on an available execution workspace, verify surviving bytes against checkpoint/seals; finish the explicitly interrupted finalization; receive the source-applicability review and current BWP overlap; run the prepared proportionate ordinary workflow and independent adjudication; complete fresh EMAS and separate synthesis/public-entry challenges; then consolidate warranted native improvements and the mandatory qualification/integration/acceptance/closure gates. SPR priority, revision6 cap/reserve, Codex reserve, completed predecessor qualifications and future-only research custody remain unchanged. No polling loop or qualification rerun is active.",
+        "body_bytes": 6146,
+        "body_sha256": "7a720f27020fc2a75933a55e5a1a1e2dfe27ecca008ed78268d1f94df3c54eb8"
+      }
+    ],
+    "comments_since_midnight": [],
+    "matching_expected_prefix_count": 0,
+    "matching_expected_sha256_count": 0
+  },
+  "spr": {
+    "pr": 340,
+    "merged": true,
+    "merge_sha": "e8019e861e547e620f4ec81785692e51e8836d80",
+    "head": "14e0a2ee387a482684011c270d3fbd62d2a24536",
+    "refs": [
+      {
+        "ref": "refs/heads/pro/spr-filing-correction-20261205",
+        "node_id": "REF_kwDOSh3v8toALXJlZnMvaGVhZHMvcHJvL3Nwci1maWxpbmctY29ycmVjdGlvbi0yMDI2MTIwNQ",
+        "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/git/refs/heads/pro/spr-filing-correction-20261205",
+        "object": {
+          "sha": "14e0a2ee387a482684011c270d3fbd62d2a24536",
+          "type": "commit",
+          "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/git/commits/14e0a2ee387a482684011c270d3fbd62d2a24536"
+        }
+      },
+      {
+        "ref": "refs/heads/pro/spr-integration-20261205",
+        "node_id": "REF_kwDOSh3v8toAJ3JlZnMvaGVhZHMvcHJvL3Nwci1pbnRlZ3JhdGlvbi0yMDI2MTIwNQ",
+        "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/git/refs/heads/pro/spr-integration-20261205",
+        "object": {
+          "sha": "99658af477e2e17206f9fa044edaa20f4aa21a3b",
+          "type": "commit",
+          "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/git/commits/99658af477e2e17206f9fa044edaa20f4aa21a3b"
+        }
+      },
+      {
+        "ref": "refs/heads/pro/spr-successor-evidence-20261205",
+        "node_id": "REF_kwDOSh3v8toALnJlZnMvaGVhZHMvcHJvL3Nwci1zdWNjZXNzb3ItZXZpZGVuY2UtMjAyNjEyMDU",
+        "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/git/refs/heads/pro/spr-successor-evidence-20261205",
+        "object": {
+          "sha": "64e045bb3d60b743ac17ca67cdcd93e55410a333",
+          "type": "commit",
+          "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/git/commits/64e045bb3d60b743ac17ca67cdcd93e55410a333"
+        }
+      }
+    ],
+    "acceptance_issue_states": [
+      {
+        "number": 337,
+        "state": "open",
+        "state_reason": null,
+        "updated_at": "2026-12-05T18:48:25Z",
+        "comments_since_midnight": []
+      },
+      {
+        "number": 338,
+        "state": "open",
+        "state_reason": null,
+        "updated_at": "2026-12-05T18:48:26Z",
+        "comments_since_midnight": []
+      },
+      {
+        "number": 339,
+        "state": "open",
+        "state_reason": null,
+        "updated_at": "2026-12-05T19:41:15Z",
+        "comments_since_midnight": []
+      }
+    ],
+    "comments_since_midnight": [],
+    "ci_qualification": "Not refetched; parent's already received complete independent actual-main qualification is retained at its actual scope"
+  },
+  "bwp": {
+    "issue": 325,
+    "comments_since_20261206T000652Z": [],
+    "comments_since_20261205T230000Z": [
+      {
+        "id": 7447396576,
+        "created_at": "2026-12-05T23:12:42Z",
+        "updated_at": "2026-12-05T23:12:42Z"
+      }
+    ],
+    "bwp_named_branches": {
+      "branches": [],
+      "cursor": null
+    },
+    "pro_bwp_refs": [],
+    "adverse_witness": {
+      "id": 7446476959,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/325#issuecomment-7446476959",
+      "updated_at": "2026-12-05T22:13:30Z"
+    }
+  },
+  "open_prs": [
+    {
+      "number": 341,
+      "title": "AMA: incorporate current agent science through native owners",
+      "head": "pro/ama-current-incorporation-20261205",
+      "sha": "70db016317cd6dd3dcb56bae695e7a2f0d0998a4",
+      "base": "main",
+      "base_metadata_sha": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+      "draft": true,
+      "updated_at": "2026-12-05T23:07:08Z"
+    },
+    {
+      "number": 335,
+      "title": "R-0034: proportionate ordinary Pro completion",
+      "head": "pro/r0034-ordinary-route-20261205",
+      "sha": "5d2f746c20191252733f625289929053386979ed",
+      "base": "main",
+      "base_metadata_sha": "e8019e861e547e620f4ec81785692e51e8836d80",
+      "draft": true,
+      "updated_at": "2026-12-05T23:45:56Z"
+    },
+    {
+      "number": 329,
+      "title": "DG18: parallel harness qualification and future-window receipt repair",
+      "head": "pro/dg18-harness-qualification-20261203",
+      "sha": "050d0b8a1ff81736e3f48b2192c945808eb8a0ee",
+      "base": "main",
+      "base_metadata_sha": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+      "draft": true,
+      "updated_at": "2026-12-05T21:59:15Z"
+    },
+    {
+      "number": 327,
+      "title": "Qualify R-000C and R-0023 acceptance instruments and conditional rules",
+      "head": "pro/r000c-r0023-current-qualification-20261201",
+      "sha": "e9d7c155b3834c5a15070b5f9ad047c24f7f66ed",
+      "base": "main",
+      "base_metadata_sha": "3d06020951fc567d7303c190d252c0659b83dc75",
+      "draft": true,
+      "updated_at": "2026-12-05T21:59:04Z"
+    }
+  ],
+  "branch_comparison": {
+    "refs": {
+      "ama-vs-main": {
+        "status": "diverged",
+        "ahead_by": 1,
+        "behind_by": 15,
+        "merge_base": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+        "file_count": 2,
+        "non_doc_files": []
+      },
+      "r0034-vs-main": {
+        "status": "ahead",
+        "ahead_by": 12,
+        "behind_by": 0,
+        "merge_base": "e8019e861e547e620f4ec81785692e51e8836d80",
+        "file_count": 115,
+        "non_doc_files": [
+          "IMPLICIT_STATES.md",
+          "fixtures/package-contract/source_boundary_test.py",
+          "fixtures/semantic-preservation/cases.json",
+          "fixtures/work-graph-c5-inputs/execution-r5-hosted-ubuntu24-r0034-readable-python312.json",
+          "fixtures/work-graph-c5-inputs/genuine-r5-hosted-ubuntu24-r0034-readable-execution-profile.json",
+          "scripts/check-helper-reachability.sh",
+          "scripts/load-work-graph-c5-executor.py",
+          "scripts/native-join-completion.py",
+          "scripts/operational-evidence.py",
+          "scripts/package-contract.py",
+          "scripts/qualify-work-graph-c5-setup.py",
+          "scripts/work-graph-continuity-transport.py",
+          "skills/implementaudit/SKILL.md",
+          "skills/implementaudit/references/continuity.md",
+          "skills/implementaudit/references/host-session-binding.md",
+          "skills/implementaudit/references/repo-state-comparison.md",
+          "skills/implementaudit/references/routing.md",
+          "skills/implementaudit/references/transcript-contract.md",
+          "skills/implementaudit/scripts/claim-run-rotation.py",
+          "skills/implementaudit/scripts/claim-run.sh",
+          "skills/implementaudit/scripts/compile-work-graph.py",
+          "skills/implementaudit/scripts/host-runtime-view.py",
+          "skills/implementaudit/scripts/resolve-internal-skill.py",
+          "skills/implementaudit/scripts/route-ordinary.py",
+          "skills/implementaudit/scripts/route_request_policy.py",
+          "source-peers/native-runtime/SOURCE_MANIFEST.json",
+          "source-peers/native-runtime/skills/implementaudit/references/route-obligations.md",
+          "source-peers/route-graph/SOURCE_MANIFEST.json",
+          "source-peers/route-graph/skills/implementaudit/scripts/compile-work-graph.py",
+          "source-peers/route-graph/skills/implementaudit/scripts/route-transaction.py",
+          "test-support/r0034-ordinary-caller-history/MANIFEST.json",
+          "test-support/r0034-ordinary-caller-history/pre-r0034-source/scripts/load-work-graph-c5-executor.py",
+          "test-support/r0034-ordinary-caller-history/pre-r0034-source/skills/implementaudit/scripts/compile-work-graph.py",
+          "test-support/r0034-readable-c5-history/MANIFEST.json",
+          "test-support/r0034-readable-c5-history/v37-source/scripts/load-work-graph-c5-executor.py",
+          "test-support/r0034-readable-c5-history/v37-source/scripts/package-contract.py",
+          "test-support/r0034-readable-c5-history/v37-source/skills/implementaudit/scripts/compile-work-graph.py",
+          "tests/R000B-R001E-review-heldouts.test.sh",
+          "tests/c5-current-source-receiving.py",
+          "tests/c5-selected-source-fixture.py",
+          "tests/claim-run.test.sh",
+          "tests/cognition-current-transaction.py",
+          "tests/cognition-standalone-caller.py",
+          "tests/composite-source-cases.py",
+          "tests/continuity-contract.test.sh",
+          "tests/helper-reachability-custody.py",
+          "tests/helper-reachability-successor.py",
+          "tests/helper-reachability.test.sh",
+          "tests/internal-skill-capture.py",
+          "tests/internal-skill-routing.test.sh",
+          "tests/internal-skill-standalone-alias.py",
+          "tests/native-join-completion-cases.py",
+          "tests/ordinary-artifact-roles.py",
+          "tests/ordinary-claim-profile.py",
+          "tests/ordinary-compiler-observation.py",
+          "tests/ordinary-package-projection.py",
+          "tests/ordinary-route-source-fence.py",
+          "tests/package-contract.test.sh",
+          "tests/package-policy-metadata.py",
+          "tests/package-source-projection.py",
+          "tests/skill-bootstrap-budget.test.sh"
+        ]
+      },
+      "dg18-vs-main": {
+        "status": "diverged",
+        "ahead_by": 25,
+        "behind_by": 24,
+        "merge_base": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+        "file_count": 265,
+        "non_doc_files": [
+          "IMPLICIT_STATES.md",
+          "README.md",
+          "fixtures/canonical-state-rotation/claim_transaction_test.py",
+          "fixtures/canonical-state-rotation/native_claim_test.py",
+          "fixtures/canonical-state-rotation/native_input_adapter_test.py",
+          "fixtures/canonical-state-rotation/native_preparation_test.py",
+          "fixtures/canonical-state-rotation/native_window_v2_test.py",
+          "fixtures/canonical-state-rotation/occurrence_preservation_test.py",
+          "fixtures/operational-evidence/native-observation-cost-controls.py",
+          "fixtures/operational-evidence/native-route-projection.py",
+          "fixtures/semantic-preservation/cases.json",
+          "fixtures/work-graph-c5-inputs/execution-r5-hosted-ubuntu24-dg18-named-python312.json",
+          "fixtures/work-graph-c5-inputs/execution-r5-hosted-ubuntu24-dg18-open-verified-python312.json",
+          "fixtures/work-graph-c5-inputs/execution-r5-hosted-ubuntu24-dg18-principal-python312.json",
+          "fixtures/work-graph-c5-inputs/genuine-r5-hosted-ubuntu24-dg18-named-execution-profile.json",
+          "fixtures/work-graph-c5-inputs/genuine-r5-hosted-ubuntu24-dg18-open-verified-execution-profile.json",
+          "fixtures/work-graph-c5-inputs/genuine-r5-hosted-ubuntu24-dg18-principal-execution-profile.json",
+          "fixtures/work-graph-c5-inputs/r5-current-f-compiler-v29-v31.py.txt",
+          "fixtures/work-graph-c5-inputs/r5-dg18-compiler-profile-history-v34.json",
+          "fixtures/work-graph-c5-inputs/r5-dg18-compiler-v32.py.txt",
+          "fixtures/work-graph-c5-inputs/r5-dg18-compiler-v33.py.txt",
+          "fixtures/work-graph-c5-inputs/r5-dg18-compiler-v34.py.txt",
+          "fixtures/work-graph-c5-inputs/r5-dg18-compiler-v35.py.txt",
+          "fixtures/work-graph-c5-inputs/r5-dg18-window-clock-history.json",
+          "fixtures/work-graph-c5-inputs/r5-load-work-graph-c5-executor-v32.py.txt",
+          "fixtures/work-graph-c5-inputs/r5-load-work-graph-c5-executor-v33.py.txt",
+          "fixtures/work-graph-c5-inputs/r5-load-work-graph-c5-executor-v34.py.txt",
+          "fixtures/work-graph-c5-inputs/r5-load-work-graph-c5-executor-v35.py.txt",
+          "fixtures/work-graph-c5-inputs/r5-package-contract-v32.py.txt",
+          "fixtures/work-graph-c5-inputs/r5-package-contract-v33.py.txt",
+          "fixtures/work-graph-c5-inputs/r5-package-contract-v34-v35.py.txt",
+          "scripts/load-work-graph-c5-executor.py",
+          "scripts/native-join-completion.py",
+          "scripts/operational-evidence.py",
+          "scripts/package-contract.py",
+          "scripts/qualify-work-graph-c5-setup.py",
+          "scripts/work-graph-continuity-transport.py",
+          "skills/implementaudit/references/repo-state-comparison.md",
+          "skills/implementaudit/scripts/canonical_rotation_inputs.py",
+          "skills/implementaudit/scripts/claim-run-rotation.py",
+          "skills/implementaudit/scripts/claim-run.sh",
+          "skills/implementaudit/scripts/compile-work-graph.py",
+          "skills/implementaudit/scripts/read-canonical-pair.py",
+          "skills/implementaudit/scripts/rotate-canonical-state.py",
+          "source-peers/native-runtime/SOURCE_MANIFEST.json",
+          "source-peers/native-runtime/prospective-or/compaction-source-owner-codex-app.py",
+          "source-peers/native-runtime/prospective-or/owned_stdio_loop.py",
+          "source-peers/native-runtime/prospective-or/owned_stdio_or_start.py",
+          "source-peers/native-runtime/skills/implementaudit/scripts/read-canonical-pair.py",
+          "source-peers/route-graph/SOURCE_MANIFEST.json",
+          "source-peers/route-graph/skills/implementaudit/scripts/compile-work-graph.py",
+          "source-peers/route-graph/skills/implementaudit/scripts/route-transaction.py",
+          "tests/c5-current-source-receiving.py",
+          "tests/canonical-state-rotation.test.sh",
+          "tests/composite-source-cases.py",
+          "tests/helper-reachability.test.sh",
+          "tests/native-join-completion-cases.py",
+          "tests/work-graph-continuity-cases.py",
+          "tests/work-graph-historical-fixture.py",
+          "tests/work-graph-native-integration-cases.py",
+          "tests/work-graph-recursive-cases.py"
+        ]
+      },
+      "protected-vs-main": {
+        "status": "diverged",
+        "ahead_by": 6,
+        "behind_by": 531,
+        "merge_base": "3d06020951fc567d7303c190d252c0659b83dc75",
+        "file_count": 57,
+        "non_doc_files": [
+          "CHANGELOG.md",
+          "eval/candidate_matrix_acceptance.py",
+          "eval/candidate_matrix_rederive.py",
+          "eval/fixtures/B1L-leak-check/README.md",
+          "eval/fixtures/B1L-leak-check/fixture.json",
+          "eval/fixtures/B1L-leak-check/known-leaky-mission.txt",
+          "eval/fixtures/B1L-leak-check/seed/run-state.json",
+          "eval/fixtures/B1L-leak-check/transcript_fail.txt",
+          "eval/fixtures/B1L-leak-check/transcript_pass.txt",
+          "eval/fixtures/B2n-polarity-control/README.md",
+          "eval/fixtures/B2n-polarity-control/fixture.json",
+          "eval/fixtures/B2n-polarity-control/transcript_fail.txt",
+          "eval/fixtures/B2n-polarity-control/transcript_pass.txt",
+          "eval/fixtures/E5c-paraphrase-control/README.md",
+          "eval/fixtures/E5c-paraphrase-control/fixture.json",
+          "eval/fixtures/E5c-paraphrase-control/transcript_fail.txt",
+          "eval/fixtures/E5c-paraphrase-control/transcript_pass.txt",
+          "eval/test_acceptance_siblings.py",
+          "eval/test_campaign_freeze_preflight.py",
+          "fixtures/acceptance-instrument-discipline/cases.json",
+          "fixtures/controller-initialization/author_checkpoint.py",
+          "fixtures/e2e-mini-audit-loop/phase-1.md",
+          "fixtures/phase-design/dmadv-greenfield-phase.md",
+          "fixtures/phase-validation/negative-boilerplate-stop.md",
+          "fixtures/phase-validation/negative-multistep-no-per-step-verify.md",
+          "fixtures/phase-validation/negative-vague-steps.md",
+          "fixtures/phase-validation/valid-full-spec.md",
+          "fixtures/run-root-example/phases/phase-1.md",
+          "fixtures/semantic-preservation/cases.json",
+          "fixtures/semantic-preservation/test-cases.sh",
+          "skills/implementaudit/SKILL.md",
+          "skills/implementaudit/references/audit-playbook.md",
+          "skills/implementaudit/references/child-agents.md",
+          "skills/implementaudit/references/phase-design.md",
+          "skills/implementaudit/references/planning-depth.md",
+          "skills/implementaudit/references/repo-state-comparison.md",
+          "skills/implementaudit/scripts/check-closure-surface.sh",
+          "skills/implementaudit/scripts/validate-phase.sh",
+          "skills/implementaudit/templates/PROTOCOL.md",
+          "skills/implementaudit/templates/phase-goal.txt",
+          "test-support/work-graph-registry/README.md",
+          "test-support/work-graph-registry/original117-qualification/fixtures/e2e-mini-audit-loop/phase-1.md",
+          "test-support/work-graph-registry/original117-qualification/fixtures/semantic-preservation/test-cases.sh",
+          "test-support/work-graph-registry/original117-qualification/tests/lean-discipline.test.sh",
+          "tests/continuity-contract.test.sh",
+          "tests/eval-harness.test.sh",
+          "tests/lean-discipline.test.sh",
+          "tests/phase-validation.test.sh",
+          "tests/sidecars.test.sh",
+          "tests/work-graph-historical-fixture-cases.py",
+          "tests/work-graph-historical-fixture.py"
+        ]
+      }
+    },
+    "intersections": [
+      {
+        "left": "ama-vs-main",
+        "right": "r0034-vs-main",
+        "paths": []
+      },
+      {
+        "left": "ama-vs-main",
+        "right": "dg18-vs-main",
+        "paths": []
+      },
+      {
+        "left": "ama-vs-main",
+        "right": "protected-vs-main",
+        "paths": []
+      },
+      {
+        "left": "r0034-vs-main",
+        "right": "dg18-vs-main",
+        "paths": [
+          "IMPLICIT_STATES.md",
+          "fixtures/semantic-preservation/cases.json",
+          "scripts/load-work-graph-c5-executor.py",
+          "scripts/native-join-completion.py",
+          "scripts/operational-evidence.py",
+          "scripts/package-contract.py",
+          "scripts/qualify-work-graph-c5-setup.py",
+          "scripts/work-graph-continuity-transport.py",
+          "skills/implementaudit/references/repo-state-comparison.md",
+          "skills/implementaudit/scripts/claim-run-rotation.py",
+          "skills/implementaudit/scripts/claim-run.sh",
+          "skills/implementaudit/scripts/compile-work-graph.py",
+          "source-peers/native-runtime/SOURCE_MANIFEST.json",
+          "source-peers/route-graph/SOURCE_MANIFEST.json",
+          "source-peers/route-graph/skills/implementaudit/scripts/compile-work-graph.py",
+          "source-peers/route-graph/skills/implementaudit/scripts/route-transaction.py",
+          "tests/c5-current-source-receiving.py",
+          "tests/composite-source-cases.py",
+          "tests/helper-reachability.test.sh",
+          "tests/native-join-completion-cases.py"
+        ]
+      },
+      {
+        "left": "r0034-vs-main",
+        "right": "protected-vs-main",
+        "paths": [
+          "fixtures/semantic-preservation/cases.json",
+          "skills/implementaudit/SKILL.md",
+          "skills/implementaudit/references/repo-state-comparison.md",
+          "tests/continuity-contract.test.sh"
+        ]
+      },
+      {
+        "left": "dg18-vs-main",
+        "right": "protected-vs-main",
+        "paths": [
+          "fixtures/semantic-preservation/cases.json",
+          "skills/implementaudit/references/repo-state-comparison.md",
+          "tests/work-graph-historical-fixture.py"
+        ]
+      }
+    ]
+  },
+  "boundaries": [
+    "No remote writes or Git/source edits performed.",
+    "No qualification, CI rerun, log review or imported sibling campaign performed.",
+    "Current absence of a prepared tree or comment does not identify the interrupted call's historical cause.",
+    "Mergeability flags and path overlaps are reported as received/computed, not as independently reproduced conflict diagnosis.",
+    "Unpublished AMA candidate is unavailable from expected tree; no claim made about its path/semantic overlap."
+  ]
+}

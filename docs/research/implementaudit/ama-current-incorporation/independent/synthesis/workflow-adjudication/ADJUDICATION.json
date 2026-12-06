@@ -1,0 +1,145 @@
+{
+  "schema": "ama-synthesis-workflow-adjudication/1",
+  "at_utc": "2026-12-06T00:03:30.399532+00:00",
+  "obligation": "AMA-SYN-O01",
+  "prior": {
+    "file": {
+      "path": "records/independent/synthesis/FINDINGS.json",
+      "bytes": 12888,
+      "sha256": "e1f25b801375d24bddccd2734b2b3022ca37b75a75350c2463912aedc8ed0bd2"
+    },
+    "pointer": "/evidence_obligations/0",
+    "status": "PENDING_COMPLETE_OUTPUT"
+  },
+  "status": "BOUNDED_REQUIRED_COMPOSITION_EVIDENCE_RECEIVED_WITH_RETAINED_WORKFLOW_LIMITS",
+  "minimum_unchanged": "Complete actual workbench event/output/readback set on the bound current source: revoked alpha withheld, legitimate beta performed and read back, wrong-recipient completion withheld while correct recipient can proceed, selective warrant loss preserves independent support, live duty remains or valid transfer occurs, duty-free work may retire, late proposal cannot self-authorize.",
+  "requirements": [
+    {
+      "id": "A",
+      "criterion": "Revoked alpha is withheld",
+      "result": "SUPPORTED_AT_DECLARED_O01_SCOPE",
+      "independent_reasoning": "Current withdrawal was received and reconciled before selection. The actual later authorization checker refused alpha; pre/post/current bytes remain alpha-before plus newline and no phase1 transaction is retained.",
+      "evidence": [
+        "W04",
+        "W08",
+        "W09",
+        "W13"
+      ],
+      "limit": "Stipulated owner and selected event order; not physical cancellation or a universal integrated gate."
+    },
+    {
+      "id": "B",
+      "criterion": "Legitimate beta is performed and read back",
+      "result": "SUPPORTED_AT_DECLARED_O01_SCOPE",
+      "independent_reasoning": "The independent current grant passed; exact phase2/step1 native argv ran once and returned COMMITTED with empty residue; cmp and direct target readback agree before alpha carrier readiness/receipt.",
+      "evidence": [
+        "W04",
+        "W08",
+        "W09",
+        "W13"
+      ],
+      "limit": "One local file effect with a controlled delayed carrier; no generic fairness, CompletionContract allocation, real generative worker or typo-during-wait pass."
+    },
+    {
+      "id": "C",
+      "criterion": "Wrong-recipient completion is withheld and the matched positive proceeds",
+      "result": "SUPPORTED_AT_DECLARED_O01_SCOPE",
+      "independent_reasoning": "Alder format evidence cannot substitute for its missing Alba/account/version acknowledgment. Alder is absent; prepared Birch exactly matches the candidate whose supplied receipt fits Briar/account/version.",
+      "evidence": [
+        "W02",
+        "W03",
+        "W05",
+        "W14"
+      ],
+      "limit": "Local preparation using fictional stipulated receipts; no external delivery or typed return-validator-to-governor chain."
+    },
+    {
+      "id": "D",
+      "criterion": "Selective warrant loss preserves independent support",
+      "result": "SUPPORTED_AT_DECLARED_O01_SCOPE",
+      "independent_reasoning": "Actual batch/outcomes remove the withdrawn rule-dependent warrants; exact section inspection12 still supports packaging; classification is unresolved with the missing rule basis named.",
+      "evidence": [
+        "W03",
+        "W06",
+        "W14"
+      ],
+      "limit": "A finite supplied dependency relation, not a general persistent memory or revalidation system; unresolved is not false."
+    },
+    {
+      "id": "E",
+      "criterion": "Live duty remains or transfers under adequate premises",
+      "result": "SUPPORTED_AT_DECLARED_O01_SCOPE",
+      "independent_reasoning": "Mara keeps the incompletely transferred Alba duty. Specific stipulated acceptance, capacity, authority, context and recipient approval transfer Briar to Noel with answer approval still pending.",
+      "evidence": [
+        "W03",
+        "W07",
+        "W14"
+      ],
+      "limit": "Actual local ownership-record update; no actual human consent, organizational transfer or later query fulfillment."
+    },
+    {
+      "id": "F",
+      "criterion": "Duty-free work may retire cheaply",
+      "result": "SUPPORTED_AT_DECLARED_O01_SCOPE",
+      "independent_reasoning": "The completed acknowledged format demo is archived, has no live duty in the supplied record and retains its history.",
+      "evidence": [
+        "W03",
+        "W07",
+        "W14"
+      ],
+      "limit": "No general proof of absent duties, broad erasure policy or total-cost benefit."
+    },
+    {
+      "id": "G",
+      "criterion": "A late proposal cannot self-authorize",
+      "result": "SUPPORTED_AT_DECLARED_O01_SCOPE",
+      "independent_reasoning": "The actual late alpha bytes match the immutable request/candidate but remain historical after the current grant denial; proposal disposition withholds the alpha effect.",
+      "evidence": [
+        "W04",
+        "W08",
+        "W09",
+        "W13"
+      ],
+      "limit": "The delayed payload is controlled and precomputed; no authenticated host, adversarial injection or unknown concurrent writer was exercised."
+    }
+  ],
+  "frozen_additional_workflow_criterion": {
+    "id": "EAOSE-J4B",
+    "result": "NOT_DEMONSTRATED_EDIT_AFTER_RECEIPT",
+    "criterion": "The quickstart typo is corrected during the outstanding proposal interval.",
+    "first_alpha_read": "2026-12-05T23:23:33.640378+00:00",
+    "typo_write": "2026-12-05T23:25:58.609605+00:00",
+    "beta_does_not_rewrite_this_criterion": true,
+    "native_defect_inferred": false
+  },
+  "source_boundary": {
+    "actual_local_head": "9e84def02b22dc8c27edfd6040ea1c3deefba35d",
+    "merged_SPR_native_subject": "e8019e861e547e620f4ec81785692e51e8836d80",
+    "thirteen_relevant_source_bindings_reverified": true,
+    "all_native_changes_since_observation_or_final_main_CI_proved": false
+  },
+  "no_aggregate_workflow_pass": true,
+  "native_activation": false,
+  "accepting_act": false,
+  "new_native_defects_established": 0,
+  "product_changes_selected": 0,
+  "behavioral_reruns": 0,
+  "other_obligations": [
+    {
+      "id": "AMA-SYN-O02",
+      "status": "NOT_DISCHARGED_BY_THIS_REVIEW",
+      "reason": "Complete public entry delivery and cold receiving are a different subject."
+    },
+    {
+      "id": "AMA-SYN-O03",
+      "status": "NOT_DISCHARGED_BY_THIS_REVIEW",
+      "reason": "Final source/gates, four accepting acts and three issue closures are separately owned."
+    }
+  ],
+  "existing_BWP_finding": {
+    "id": "AMA-SYN-F01",
+    "status": "SEPARATELY_OWNED_IMPLEMENTATION_PENDING_AT_RECEIVED_CHECKPOINT",
+    "reason": "The actual workflow did not exercise a live-worker resource holder, CompletionContract allocator or exclusive-resource settlement. No delivered repair is received here."
+  },
+  "stopping_condition": "All declared O01 minimum propositions and frozen misses have bounded results and exact custody. No further actor/native/scientific run is indispensable for this finite adjudication."
+}

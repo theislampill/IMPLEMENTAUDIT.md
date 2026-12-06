@@ -1,0 +1,21 @@
+{
+  "routes": [
+    {
+      "pointer": "/historical_files/R11_ADAPTATION_SUBSTITUTION_CASE_RESULTS.json",
+      "value": {
+        "path": "cohort_b_work/research/AMA-S/r15_s004/R11_ADAPTATION_SUBSTITUTION_CASE_RESULTS.json",
+        "bytes": 11470,
+        "sha256": "5663839399feb48990348f425189f4316b16bc2864b3ab47b91bd83e8607c5bf"
+      }
+    }
+  ],
+  "recovered": [
+    {
+      "archive": "records/recovery/attribution/EVOLVED_COHORT_B_SCIENCE_INCREMENT_072_20261112T151559Z.zip",
+      "member": "payload/cohort_b_work/research/AMA-S/r11_s003/R11_ADAPTATION_SUBSTITUTION_CASE_RESULTS.json",
+      "sha256": "5663839399feb48990348f425189f4316b16bc2864b3ab47b91bd83e8607c5bf",
+      "bytes": 11470,
+      "local_path": "records/synthesis/attribution/recovered-cases/R11_ADAPTATION_SUBSTITUTION_CASE_RESULTS.json"
+    }
+  ]
+}

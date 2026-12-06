@@ -1,0 +1,13 @@
+{
+  "status": "PASS_RECORD_INTEGRITY_ONLY_NOT_PRODUCT_VALIDATION",
+  "population": 76,
+  "unique_ids": 76,
+  "contiguous_exact_population": true,
+  "each_has_nonempty_criterion_producer_carrier_consumer_counterexample_judgment_composition_and_next_action": true,
+  "primary_bwp_count": 11,
+  "conditional_composition_count": 14,
+  "relevant_orientations": 152,
+  "native_bound_files": 22,
+  "all_bound_native_files_equal_received_main": true,
+  "fresh_product_tests": 0
+}

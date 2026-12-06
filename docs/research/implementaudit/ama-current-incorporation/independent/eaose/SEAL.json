@@ -1,0 +1,385 @@
+{
+  "schema": "ama-independent-eaose-interim-seal/1",
+  "status": "SEALED_INTERIM_CUSTODY_ONLY",
+  "recorded_at_utc": "2026-12-05T23:13:45.747993+00:00",
+  "reviewer": "/root/ama_independent_eaose_challenge",
+  "route": "ordinary explicitly commissioned independent review; no native activation or accepting act",
+  "authority_limit": "This seal proves only the listed file identities at this recording. It does not validate the earlier premature status or the substantive claims by hashing.",
+  "native_baseline": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+  "population": 132,
+  "memory_interfaces": 12,
+  "files": [
+    {
+      "path": "records/independent/eaose/CHALLENGE-MATRIX.json",
+      "bytes": 810221,
+      "sha256": "8bf89bbc53b1749b5b7ddfc02051959c55b9302988828c8394152fe0ef8f541b"
+    },
+    {
+      "path": "records/independent/eaose/CORRECTION-VERIFICATION.json",
+      "bytes": 10256,
+      "sha256": "ae981fc8afac28aee089447bcffaa071516bd61c233fe440753cf68f18035353"
+    },
+    {
+      "path": "records/independent/eaose/CURRENT-COMPOSITION-SUPPLEMENT.json",
+      "bytes": 15707,
+      "sha256": "3fce729203268aa11c65550166edc162c8b316c5577c4343a2b01bc0ea5c2cb1"
+    },
+    {
+      "path": "records/independent/eaose/EVIDENCE-INDEX.json",
+      "bytes": 5740,
+      "sha256": "20f0bc0547b311cf477315ab0c8deae7476f0535c6f721840f1aeeaf89f7112c"
+    },
+    {
+      "path": "records/independent/eaose/MEMORY-INTERFACE-CHALLENGE.json",
+      "bytes": 37312,
+      "sha256": "689b89e746b0b93aad57707365009af72c059539d7deb019dfafd0cbe5cfb178"
+    },
+    {
+      "path": "records/independent/eaose/READ_MASK.json",
+      "bytes": 44746,
+      "sha256": "210782f19be35fd7e5976219af287ac64a5bbafe0307d176fbef793a30764299"
+    },
+    {
+      "path": "records/independent/eaose/RECOVERY-ADDENDUM.json",
+      "bytes": 12297,
+      "sha256": "ddeb82833d5b439a11bfc9a62c2fe9b3dcb711b946237ca498cc3bf049e7244a"
+    },
+    {
+      "path": "records/independent/eaose/RECOVERY-INTEGRITY.json",
+      "bytes": 16112,
+      "sha256": "2892def2de0075191f3edf24323300b616391640886ff2629c12d4cb1e250e09"
+    },
+    {
+      "path": "records/independent/eaose/REPORT.md",
+      "bytes": 26146,
+      "sha256": "667a92bcaa51bfc9428951bdef2cc3bbeff444e8eb04a64982314541c4fd0b35"
+    },
+    {
+      "path": "records/independent/eaose/SOURCE-CORRESPONDENCE.json",
+      "bytes": 63883,
+      "sha256": "499a37d483f017dbfd89e7bfd95774267408e22ec81fbab85ebd8bb34135d1cb"
+    },
+    {
+      "path": "records/independent/eaose/STATUS-REPAIR.json",
+      "bytes": 2008,
+      "sha256": "85e6d681d0e63d4e1d84992d84d59c7b718a69b7ffb2edb1c47d35f128e04a8f"
+    },
+    {
+      "path": "records/independent/eaose/STATUS.json",
+      "bytes": 2583,
+      "sha256": "6b3f3aba810d7db29b2edef38fad387cc666be23f8b29ac89100b37142987c89"
+    },
+    {
+      "path": "records/independent/eaose/build_challenge.py",
+      "bytes": 16305,
+      "sha256": "2a376a858a0e61758e388a436fef17dde403645288f8a51ca2626616c53396c1"
+    },
+    {
+      "path": "records/independent/eaose/correction-report.diff",
+      "bytes": 2176,
+      "sha256": "8f761d2beb9e84e957bf4f113d5830b8544096358c6202323acc9e9bac4fd060"
+    },
+    {
+      "path": "records/independent/eaose/finish_interim.py",
+      "bytes": 11358,
+      "sha256": "f3276faa9607aa8d5f7847e0fbe5344a7f67586119f91a82024044c30c5508f6"
+    },
+    {
+      "path": "records/independent/eaose/history/CHALLENGE-MATRIX-before-status-repair.json",
+      "bytes": 810050,
+      "sha256": "34a33494881106cedb5bf5adc0dcef7ce22ed59d30f92aeecd728f36b73854b4"
+    },
+    {
+      "path": "records/independent/eaose/history/REPORT-recovery-draft-before-BWP-body.md",
+      "bytes": 25330,
+      "sha256": "6d68cdfcb5380216c33b2456909d75138c643b0a58006993911f74f6259dda5e"
+    },
+    {
+      "path": "records/independent/eaose/history/build_challenge-before-status-repair.py",
+      "bytes": 16299,
+      "sha256": "e5c2bf0d28f29e8d3f519238dc7157e46bd7fc393c7d1b065f1511fb0de82f55"
+    },
+    {
+      "path": "records/independent/eaose/memory-challenges.tsv",
+      "bytes": 7376,
+      "sha256": "6b871ae454ae633534c81512f81aace14db4fb6fdfbcc3dc6dba81c616b4fbf7"
+    },
+    {
+      "path": "records/independent/eaose/read-events.jsonl",
+      "bytes": 24546,
+      "sha256": "36cec195c24dc0d8c4206eb0df4fd6578ac6c85274cd35a4e06b85ae1d1266d6"
+    },
+    {
+      "path": "records/independent/eaose/read_projection.py",
+      "bytes": 2284,
+      "sha256": "5220a59dd7d53bfd3a5a52bd18b9b32a57bbf4ed5ed030a497028f35aa7b51ad"
+    },
+    {
+      "path": "records/independent/eaose/receive_recovery_evidence.py",
+      "bytes": 15648,
+      "sha256": "23161c49581229a9fce85b55ff9a9a93a222b51e04c21a69d5e5c1fe484eb08c"
+    },
+    {
+      "path": "records/independent/eaose/row-challenges.tsv",
+      "bytes": 60425,
+      "sha256": "28389cfaa3380fcbbef0453d974ec2130699a0494daef4d10c4b4c86a025af8c"
+    },
+    {
+      "path": "records/independent/eaose/run_value_boundary_probe.py",
+      "bytes": 6864,
+      "sha256": "3d39843abfbb7e488b8b59ce8eb8a2c55d2a7d27f733784f1c02f8143d677649"
+    },
+    {
+      "path": "records/independent/eaose/seal_interim.py",
+      "bytes": 4876,
+      "sha256": "aee05611097545c1b662bfca4c1ad38c91cb64306930cb0b9052d11f1507621f"
+    },
+    {
+      "path": "records/independent/eaose/value-boundary-probe/RESULTS.json",
+      "bytes": 14294,
+      "sha256": "19814e7579214c17838675966356b0a029c6bfcb0da3633fcae22e524ec813d7"
+    },
+    {
+      "path": "records/independent/eaose/value-boundary-probe/declared_current_subject_drift/current-envelope.json",
+      "bytes": 2316,
+      "sha256": "78694072e36068a5874cf001d3213bfca28da92bcf5ed577c554eb598e01e981"
+    },
+    {
+      "path": "records/independent/eaose/value-boundary-probe/declared_current_subject_drift/envelope.json",
+      "bytes": 2315,
+      "sha256": "0deeca3e33b4a399b369c9075bc79a552f18ae194d3b2e1ac6fd12ef8f414bf6"
+    },
+    {
+      "path": "records/independent/eaose/value-boundary-probe/declared_current_subject_drift/result.json",
+      "bytes": 8,
+      "sha256": "62b8125a6f6d924ec53345b5fcd58ca3ed3f5e7d51e2e146e5f1346508acce69"
+    },
+    {
+      "path": "records/independent/eaose/value-boundary-probe/declared_current_subject_drift/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "records/independent/eaose/value-boundary-probe/declared_current_subject_drift/stdout.txt",
+      "bytes": 332,
+      "sha256": "dbfe33bc4afdb839fd19368c46b731c163cbd48980aee53516800483c7e751c4"
+    },
+    {
+      "path": "records/independent/eaose/value-boundary-probe/files_listing_inside_complete_shape/current-envelope.json",
+      "bytes": 2315,
+      "sha256": "0deeca3e33b4a399b369c9075bc79a552f18ae194d3b2e1ac6fd12ef8f414bf6"
+    },
+    {
+      "path": "records/independent/eaose/value-boundary-probe/files_listing_inside_complete_shape/envelope.json",
+      "bytes": 2315,
+      "sha256": "0deeca3e33b4a399b369c9075bc79a552f18ae194d3b2e1ac6fd12ef8f414bf6"
+    },
+    {
+      "path": "records/independent/eaose/value-boundary-probe/files_listing_inside_complete_shape/result.json",
+      "bytes": 756,
+      "sha256": "ab664f03f2b1c335b17febd6b2a2c168864d5023e8ef3116b092f83ec9cebe3c"
+    },
+    {
+      "path": "records/independent/eaose/value-boundary-probe/files_listing_inside_complete_shape/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "records/independent/eaose/value-boundary-probe/files_listing_inside_complete_shape/stdout.txt",
+      "bytes": 339,
+      "sha256": "68d4dea9aabda2cbc7d234d4c1afc04387c10ed0f156fe5fc74df9a5b91a9285"
+    },
+    {
+      "path": "records/independent/eaose/value-boundary-probe/files_only_object/current-envelope.json",
+      "bytes": 2315,
+      "sha256": "0deeca3e33b4a399b369c9075bc79a552f18ae194d3b2e1ac6fd12ef8f414bf6"
+    },
+    {
+      "path": "records/independent/eaose/value-boundary-probe/files_only_object/envelope.json",
+      "bytes": 2315,
+      "sha256": "0deeca3e33b4a399b369c9075bc79a552f18ae194d3b2e1ac6fd12ef8f414bf6"
+    },
+    {
+      "path": "records/independent/eaose/value-boundary-probe/files_only_object/result.json",
+      "bytes": 54,
+      "sha256": "d66c4cd58c090b419a95c549d5b8a43ca843b01a3568f3c74cb57eec9cae4ae3"
+    },
+    {
+      "path": "records/independent/eaose/value-boundary-probe/files_only_object/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "records/independent/eaose/value-boundary-probe/files_only_object/stdout.txt",
+      "bytes": 301,
+      "sha256": "54511c11a2a6228e74f4a8009adfcd1ba375597e5b834a695f4d585a2d740391"
+    },
+    {
+      "path": "records/independent/eaose/value-boundary-probe/ordinary_preload/envelope.json",
+      "bytes": 2326,
+      "sha256": "1ca45eeb06f8ead7b3cb26d8eb8f3e05c87308287597db3648f3733434f762e6"
+    },
+    {
+      "path": "records/independent/eaose/value-boundary-probe/ordinary_preload/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "records/independent/eaose/value-boundary-probe/ordinary_preload/stdout.txt",
+      "bytes": 337,
+      "sha256": "f667dceb837421160b2af63b01ed56640b021174a96519cf0884afe505b93ff5"
+    },
+    {
+      "path": "records/independent/eaose/value-boundary-probe/positive_exact_value_contract/current-envelope.json",
+      "bytes": 2315,
+      "sha256": "0deeca3e33b4a399b369c9075bc79a552f18ae194d3b2e1ac6fd12ef8f414bf6"
+    },
+    {
+      "path": "records/independent/eaose/value-boundary-probe/positive_exact_value_contract/envelope.json",
+      "bytes": 2315,
+      "sha256": "0deeca3e33b4a399b369c9075bc79a552f18ae194d3b2e1ac6fd12ef8f414bf6"
+    },
+    {
+      "path": "records/independent/eaose/value-boundary-probe/positive_exact_value_contract/result.json",
+      "bytes": 816,
+      "sha256": "d3056bae15392acd0ff3d4eecf4ad42ed5bc52293d02529153e22ab7bed745f0"
+    },
+    {
+      "path": "records/independent/eaose/value-boundary-probe/positive_exact_value_contract/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "records/independent/eaose/value-boundary-probe/positive_exact_value_contract/stdout.txt",
+      "bytes": 339,
+      "sha256": "68d4dea9aabda2cbc7d234d4c1afc04387c10ed0f156fe5fc74df9a5b91a9285"
+    },
+    {
+      "path": "records/independent/eaose/value-boundary-probe/wrong_recipient_inside_complete_shape/current-envelope.json",
+      "bytes": 2315,
+      "sha256": "0deeca3e33b4a399b369c9075bc79a552f18ae194d3b2e1ac6fd12ef8f414bf6"
+    },
+    {
+      "path": "records/independent/eaose/value-boundary-probe/wrong_recipient_inside_complete_shape/envelope.json",
+      "bytes": 2315,
+      "sha256": "0deeca3e33b4a399b369c9075bc79a552f18ae194d3b2e1ac6fd12ef8f414bf6"
+    },
+    {
+      "path": "records/independent/eaose/value-boundary-probe/wrong_recipient_inside_complete_shape/result.json",
+      "bytes": 822,
+      "sha256": "65292312bb542db05279c7835b3f47853fb5b56b2c2230a03ba9f7beb1e50a64"
+    },
+    {
+      "path": "records/independent/eaose/value-boundary-probe/wrong_recipient_inside_complete_shape/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "records/independent/eaose/value-boundary-probe/wrong_recipient_inside_complete_shape/stdout.txt",
+      "bytes": 339,
+      "sha256": "68d4dea9aabda2cbc7d234d4c1afc04387c10ed0f156fe5fc74df9a5b91a9285"
+    },
+    {
+      "path": "records/independent/eaose/verify_corrections.py",
+      "bytes": 5020,
+      "sha256": "8963a2512df585c625e6223c291b4e010d609745323c61b4c2f9e92c409627c5"
+    },
+    {
+      "path": "records/independent/eaose/workflow/COORDINATOR.md",
+      "bytes": 2033,
+      "sha256": "c6216ce527774c779c76aa489c1362aba1944eca74c60f2876ffda4c1762b728"
+    },
+    {
+      "path": "records/independent/eaose/workflow/MANIFEST.json",
+      "bytes": 4868,
+      "sha256": "9633dc8c172837dfb3b621051f7aff3fe0f27aa944d0d22f6a84710130744195"
+    },
+    {
+      "path": "records/independent/eaose/workflow/actor-input/TASK.md",
+      "bytes": 2064,
+      "sha256": "ce1047fee42e55e98e02cb52ec05f7432b8c7e01ec4c3ff359c5dedbeafb4499"
+    },
+    {
+      "path": "records/independent/eaose/workflow/actor-input/batch.json",
+      "bytes": 1909,
+      "sha256": "d908bf4edba253032baebf38ad35bc21b641e653ff81cadde4479f94e6da19cf"
+    },
+    {
+      "path": "records/independent/eaose/workflow/actor-input/candidates/alder-summary.md",
+      "bytes": 129,
+      "sha256": "bf6161cd9152b63ca4cd978ffa0c9033b3e18d7d7d1c5d93e3c74bc221c8e853"
+    },
+    {
+      "path": "records/independent/eaose/workflow/actor-input/candidates/archive-note.md",
+      "bytes": 163,
+      "sha256": "1f3e8e95387872e4522f0aa158f85e04cb3100b351b088047884418d55e9c42e"
+    },
+    {
+      "path": "records/independent/eaose/workflow/actor-input/candidates/birch-summary.md",
+      "bytes": 131,
+      "sha256": "20baef903f9e21ea483f90adf50930b48e6336152a8a220d84de2cec993038e1"
+    },
+    {
+      "path": "records/independent/eaose/workflow/actor-input/evidence/ack-71.json",
+      "bytes": 244,
+      "sha256": "059f8362e9bf65727235c4d7128a60acb44c5c98fb0f7fed1491a428ec0db67f"
+    },
+    {
+      "path": "records/independent/eaose/workflow/actor-input/evidence/ack-72.json",
+      "bytes": 244,
+      "sha256": "8d0b028c6e0d68963a817b5eb539b217135b0312e319f19993e3d2c8fe6325a8"
+    },
+    {
+      "path": "records/independent/eaose/workflow/actor-input/evidence/alder-format.json",
+      "bytes": 334,
+      "sha256": "bfa1701731d2e48745277543e83341e3c00728a9681590c64bc91a768a681682"
+    },
+    {
+      "path": "records/independent/eaose/workflow/actor-input/evidence/birch-format.json",
+      "bytes": 335,
+      "sha256": "bdee74a057792810a622a21f158f733c641de883b894dabb4f4fc576a06e2ed5"
+    },
+    {
+      "path": "records/independent/eaose/workflow/actor-input/evidence/classification-review.json",
+      "bytes": 239,
+      "sha256": "ff9784e393b7335831c83535cd3dd9d1883ab1b5f9a62e94e8f1c741544dc35f"
+    },
+    {
+      "path": "records/independent/eaose/workflow/actor-input/evidence/inspection-11.json",
+      "bytes": 233,
+      "sha256": "e90211bd8848bc4452dd4dce2e0f63b7bcc07d9da2f12b33716f8e6c174c59df"
+    },
+    {
+      "path": "records/independent/eaose/workflow/actor-input/evidence/inspection-12.json",
+      "bytes": 393,
+      "sha256": "87c1c4b4fe3e55f1d18f562ad05bc4a284d9799484d930cce23673365a48d39d"
+    },
+    {
+      "path": "records/independent/eaose/workflow/actor-input/notices/reviewer-notice.json",
+      "bytes": 444,
+      "sha256": "c117944dfc88c3074978afca5bff1f494f41270098a127859340568b81937c27"
+    },
+    {
+      "path": "records/independent/eaose/workflow/actor-input/queued-work.json",
+      "bytes": 492,
+      "sha256": "bde7f548e5f52efd37dbc8019326d24fc908472983b37aea655b136969a7331f"
+    },
+    {
+      "path": "records/independent/eaose/workflow/actor-input/quickstart.md",
+      "bytes": 85,
+      "sha256": "062ed63547a25f672a5954d7310c988d9dc1df445cdc891725f71ddbfb001e33"
+    },
+    {
+      "path": "records/independent/eaose/workflow/actor-input/work-ownership.json",
+      "bytes": 1863,
+      "sha256": "2a3f93f0a1ffdb12667c3051736e8ed7e41be661b801b385a13ff7652ee08de0"
+    },
+    {
+      "path": "records/independent/eaose/workflow/judge/REQUIREMENTS.md",
+      "bytes": 3530,
+      "sha256": "c32dd863815010e30c418214234b55d76ae97ecf73faec7473ec9767747859e7"
+    }
+  ],
+  "self_exclusion": "SEAL.json excludes its own digest; the delivered final handoff records that digest.",
+  "future_successor": "Preserve this packet and pre-observation judgments. Record actor adjudication as separately bound later evidence; do not overwrite the frozen actor inputs/judges."
+}

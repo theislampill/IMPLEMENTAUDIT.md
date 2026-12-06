@@ -1,0 +1,737 @@
+{
+  "schema": "ama-l1-source-receiving-read-mask/1",
+  "contributor": "/root/ama_l1_receiving",
+  "role": "SOURCE_EXPOSED_RECEIVING_AND_TARGET_ANALYSIS_NOT_INDEPENDENT_ACCEPTING_REVIEW",
+  "state": "COMPLETE_AT_DECLARED_SEMANTIC_SCOPE_PROVISIONAL_TARGET_JUDGMENTS",
+  "recorded_at_utc": "2026-12-05T21:16:59.277004+00:00",
+  "baseline": {
+    "commit": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+    "tree": "2717e0d0ef854e56d212edd61916b0469b9a36ff"
+  },
+  "commission_received": [
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/ama-launch/AMA-Standalone-Executor-Commission.md",
+      "bytes": 50080,
+      "sha256": "3cef7785166f4b0f0ab12f75a1d5c130c9ce8a7c902a828dffd3ea4b975501aa"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/ama-launch/AMA-Independent-Final-Review.md",
+      "bytes": 18806,
+      "sha256": "e3fff12bdbc9ab7118dae7976a3f97e2e27be74f0bc99adbeaf2c6fc7b7237ae"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/repo/AGENTS.md",
+      "bytes": 15140,
+      "sha256": "108076187c7b700dd415ea6b552d78c64ba5243932bed6f2b5fce6f662409d6e"
+    }
+  ],
+  "commission_scope": "Complete commission, preparation-only final launch review and AGENTS read. Four accepting scopes/three closures preserved. Root owns source writing, custody/lineage join and acceptance. No SSS reinterpretation or unmerged #340 adoption.",
+  "selected_subject": {
+    "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/SCIENTIFIC_SUBJECT.json",
+    "bytes": 17566,
+    "sha256": "594dfaa5c71a8e907b437a22d2e3bfb717dc078565048c040538df6cda3a7bb6"
+  },
+  "selected_payloads": [
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/ADAPTER.md",
+      "bytes": 12672,
+      "sha256": "8f796954c18e27d2a61c4d65e5cda0c42a949e2013babbcdf64e645b6e1356b8",
+      "method": "FULL_SCIENTIFIC_CONTENT_DIRECT_CONTEXTUAL_READ",
+      "reading_complete_at_declared_scope": true,
+      "limit": "Scientific records, scope, interpretation and contextual associations read. Bibliographic hash/URL inventories are identities, not fresh primary-paper access or every-page reading."
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/ANALYTICAL_CASE_REASSESSMENT.json",
+      "bytes": 8549,
+      "sha256": "23a6976e7d626f43c331293ab9a8b69c89980460bbd364635002202440c99c9c",
+      "method": "FULL_SCIENTIFIC_CONTENT_DIRECT_CONTEXTUAL_READ",
+      "reading_complete_at_declared_scope": true,
+      "limit": "Scientific records, scope, interpretation and contextual associations read. Bibliographic hash/URL inventories are identities, not fresh primary-paper access or every-page reading."
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/AUTHOR_READER_CHECKS.md",
+      "bytes": 6403,
+      "sha256": "6e1e10d64302d62658dacc167b7bc0418a05ee168ade3c01469489a9d238b999",
+      "method": "FULL_DISTINCT_TEXT_EXACT_REUSE_AND_RESIDUALS",
+      "reading_complete_at_declared_scope": true,
+      "limit": "Exact anchors plus all 499 literal blocks, received through 820 unique lines; all six reconstructed byte-for-byte to actual selected payloads. READING_AND_EXPOSURE also directly read in full earlier."
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/CHANGES_AND_ANCESTRY.json",
+      "bytes": 1124489,
+      "sha256": "8526f5e087683920288698c75c10ea40972465cedf663223dcc0fc4affbe1b96",
+      "method": "SEMANTIC_FIELDS_EXACT_REUSE_METADATA_CHECKED",
+      "reading_complete_at_declared_scope": true,
+      "limit": "All distinct semantic rationale/limits received via 612 unique support strings and known direct science; metadata identities checked. Mechanical inventories and timestamps are not scientific observations."
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/CLAIM_ANALYSIS_AUTHORED.json",
+      "bytes": 149639,
+      "sha256": "3aabc4da8b2374eaab9521afcd528c91de7257ccfb9b8f723d768f6a0b567a63",
+      "method": "FULL_SCIENTIFIC_CONTENT_DIRECT_CONTEXTUAL_READ",
+      "reading_complete_at_declared_scope": true,
+      "limit": "Scientific records, scope, interpretation and contextual associations read. Bibliographic hash/URL inventories are identities, not fresh primary-paper access or every-page reading."
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/COMMON_ENVELOPE.json",
+      "bytes": 82399,
+      "sha256": "eaefdfc181e42045474f6fbb1e6a4940db4e0abadbb2ad870f40790880a8a18d",
+      "method": "SEMANTIC_FIELDS_EXACT_REUSE_METADATA_CHECKED",
+      "reading_complete_at_declared_scope": true,
+      "limit": "All distinct semantic rationale/limits received via 612 unique support strings and known direct science; metadata identities checked. Mechanical inventories and timestamps are not scientific observations."
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/CONFIGURATION_AND_DERIVATION.md",
+      "bytes": 19267,
+      "sha256": "630b5941d05b205aecbe24d344690ab4494b6ba91c8f33150e2688ae60b848c5",
+      "method": "FULL_SCIENTIFIC_CONTENT_DIRECT_CONTEXTUAL_READ",
+      "reading_complete_at_declared_scope": true,
+      "limit": "Scientific records, scope, interpretation and contextual associations read. Bibliographic hash/URL inventories are identities, not fresh primary-paper access or every-page reading."
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/CONSTRUCTED_CASE_RESULTS.json",
+      "bytes": 8839,
+      "sha256": "68496ea108883c577e69bfa4c544b300776e8da844a6767afe008e25466105ad",
+      "method": "FULL_SCIENTIFIC_CONTENT_DIRECT_CONTEXTUAL_READ",
+      "reading_complete_at_declared_scope": true,
+      "limit": "Scientific records, scope, interpretation and contextual associations read. Bibliographic hash/URL inventories are identities, not fresh primary-paper access or every-page reading."
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/COVERAGE_AND_LIMITS.json",
+      "bytes": 13081,
+      "sha256": "d0055b30d03d8fce719d50453f9df40fcdf89984d073774b28f918af72037d1c",
+      "method": "FULL_SCIENTIFIC_CONTENT_DIRECT_CONTEXTUAL_READ",
+      "reading_complete_at_declared_scope": true,
+      "limit": "Scientific records, scope, interpretation and contextual associations read. Bibliographic hash/URL inventories are identities, not fresh primary-paper access or every-page reading."
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/CRITICISM_ASSESSMENT.json",
+      "bytes": 17144,
+      "sha256": "1c2428262da8c21675fff851a0418e8aebc144bad99d73bcbd9de29fc33719b5",
+      "method": "FULL_SCIENTIFIC_CONTENT_DIRECT_CONTEXTUAL_READ",
+      "reading_complete_at_declared_scope": true,
+      "limit": "Scientific records, scope, interpretation and contextual associations read. Bibliographic hash/URL inventories are identities, not fresh primary-paper access or every-page reading."
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/ENVELOPE_VALIDATION.json",
+      "bytes": 20328,
+      "sha256": "2378de7b15067209741ea57bf8a21abad4d2e1898d53fd00722c7d4c0cbc63e3",
+      "method": "SEMANTIC_FIELDS_EXACT_REUSE_METADATA_CHECKED",
+      "reading_complete_at_declared_scope": true,
+      "limit": "All distinct semantic rationale/limits received via 612 unique support strings and known direct science; metadata identities checked. Mechanical inventories and timestamps are not scientific observations."
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/EVIDENCE_CASE_ASSESSMENT.json",
+      "bytes": 27681,
+      "sha256": "a3631d381f836064eabc4783ef5acebf635bd89ad379115b85d7942344f14c05",
+      "method": "FULL_SCIENTIFIC_CONTENT_DIRECT_CONTEXTUAL_READ",
+      "reading_complete_at_declared_scope": true,
+      "limit": "Scientific records, scope, interpretation and contextual associations read. Bibliographic hash/URL inventories are identities, not fresh primary-paper access or every-page reading."
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/GENEALOGY_ASSESSMENT.json",
+      "bytes": 71496,
+      "sha256": "f2c1a9bcb6287b662832369e191a2a54e22f92757428c6d3469e977cb03b40e1",
+      "method": "FULL_SCIENTIFIC_CONTENT_DIRECT_CONTEXTUAL_READ",
+      "reading_complete_at_declared_scope": true,
+      "limit": "Scientific records, scope, interpretation and contextual associations read. Bibliographic hash/URL inventories are identities, not fresh primary-paper access or every-page reading."
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/INPUT_VERIFICATION.json",
+      "bytes": 8454,
+      "sha256": "3fd4b0e3eaa68994a229a9755930bb3b60369ce12ca9278168cc908bd07e992d",
+      "method": "SEMANTIC_FIELDS_EXACT_REUSE_METADATA_CHECKED",
+      "reading_complete_at_declared_scope": true,
+      "limit": "All distinct semantic rationale/limits received via 612 unique support strings and known direct science; metadata identities checked. Mechanical inventories and timestamps are not scientific observations."
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/NATIVE_EQUIVALENCE.json",
+      "bytes": 4227184,
+      "sha256": "9f9c7456308be3c8e372bfa5153449532174b7bd37efe3814a6f2ad7421a8712",
+      "method": "SEMANTIC_FIELDS_EXACT_REUSE_METADATA_CHECKED",
+      "reading_complete_at_declared_scope": true,
+      "limit": "All distinct semantic rationale/limits received via 612 unique support strings and known direct science; metadata identities checked. Mechanical inventories and timestamps are not scientific observations."
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/NATIVE_READING_EQUIVALENCE_RECEIPT.json",
+      "bytes": 3190,
+      "sha256": "731de99361d1ee9283e7aa5146249513a45fa07c98918572406a66dc1ee8b951",
+      "method": "SEMANTIC_FIELDS_EXACT_REUSE_METADATA_CHECKED",
+      "reading_complete_at_declared_scope": true,
+      "limit": "All distinct semantic rationale/limits received via 612 unique support strings and known direct science; metadata identities checked. Mechanical inventories and timestamps are not scientific observations."
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/OBLIGATION_COMPARISON.md",
+      "bytes": 9601,
+      "sha256": "22741c730e6d4cdc3372a6839695a9fe1cdd8dc264428ac0face699f519d45a3",
+      "method": "FULL_DISTINCT_TEXT_EXACT_REUSE_AND_RESIDUALS",
+      "reading_complete_at_declared_scope": true,
+      "limit": "Exact anchors plus all 499 literal blocks, received through 820 unique lines; all six reconstructed byte-for-byte to actual selected payloads. READING_AND_EXPOSURE also directly read in full earlier."
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/POPULATION_COMPARISON.json",
+      "bytes": 76328,
+      "sha256": "5b48af4d0ffff8ce26c1c26fe0c3674641d2c18572a2b385c1f8d3b1a534ba6a",
+      "method": "SEMANTIC_FIELDS_EXACT_REUSE_METADATA_CHECKED",
+      "reading_complete_at_declared_scope": true,
+      "limit": "All distinct semantic rationale/limits received via 612 unique support strings and known direct science; metadata identities checked. Mechanical inventories and timestamps are not scientific observations."
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/PROPERTY_COMPARISON.md",
+      "bytes": 137611,
+      "sha256": "8426c3d03df928652b55c22bde6394c2df9b6c31f287deb7736f4f1855400f42",
+      "method": "FULL_DISTINCT_TEXT_EXACT_REUSE_AND_RESIDUALS",
+      "reading_complete_at_declared_scope": true,
+      "limit": "Exact anchors plus all 499 literal blocks, received through 820 unique lines; all six reconstructed byte-for-byte to actual selected payloads. READING_AND_EXPOSURE also directly read in full earlier."
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/R2_INPUT_VERIFICATION.json",
+      "bytes": 45492,
+      "sha256": "6449cc4373fe680f8d9b8b3f405d17be5d4b77c533826ac48dfc8f24d5c3a241",
+      "method": "SEMANTIC_FIELDS_EXACT_REUSE_METADATA_CHECKED",
+      "reading_complete_at_declared_scope": true,
+      "limit": "All distinct semantic rationale/limits received via 612 unique support strings and known direct science; metadata identities checked. Mechanical inventories and timestamps are not scientific observations."
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/R2_REPAIR_VERIFICATION.json",
+      "bytes": 19953,
+      "sha256": "77318a442eafb4581f77b63221ba7e6116c418b95eb98614999083ea13fd734d",
+      "method": "SEMANTIC_FIELDS_EXACT_REUSE_METADATA_CHECKED",
+      "reading_complete_at_declared_scope": true,
+      "limit": "All distinct semantic rationale/limits received via 612 unique support strings and known direct science; metadata identities checked. Mechanical inventories and timestamps are not scientific observations."
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/RAW_CACHE_EXCLUSION.json",
+      "bytes": 839,
+      "sha256": "69a3ac69f0540b2c2a5d309c64076a1aef479e70634c29db4cbf78bdadc6b9d9",
+      "method": "SEMANTIC_FIELDS_EXACT_REUSE_METADATA_CHECKED",
+      "reading_complete_at_declared_scope": true,
+      "limit": "All distinct semantic rationale/limits received via 612 unique support strings and known direct science; metadata identities checked. Mechanical inventories and timestamps are not scientific observations."
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/READING_AND_EXPOSURE.md",
+      "bytes": 11169,
+      "sha256": "e17ab495c8a397c7cd801f0b99e68b381ff8fe2d65daba942669ef0885084002",
+      "method": "FULL_DISTINCT_TEXT_EXACT_REUSE_AND_RESIDUALS",
+      "reading_complete_at_declared_scope": true,
+      "limit": "Exact anchors plus all 499 literal blocks, received through 820 unique lines; all six reconstructed byte-for-byte to actual selected payloads. READING_AND_EXPOSURE also directly read in full earlier."
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/REFERENCE_GUIDE.md",
+      "bytes": 101860,
+      "sha256": "3c73255aee9d24a3c48e5701fda94204d6552be6a37f0fb3278211c093231921",
+      "method": "FULL_DISTINCT_TEXT_EXACT_REUSE_AND_RESIDUALS",
+      "reading_complete_at_declared_scope": true,
+      "limit": "Exact anchors plus all 499 literal blocks, received through 820 unique lines; all six reconstructed byte-for-byte to actual selected payloads. READING_AND_EXPOSURE also directly read in full earlier."
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/RELATION_ASSESSMENT.json",
+      "bytes": 82244,
+      "sha256": "38fc4b5799f3c18b814a51e0c73229dbf8124cf64a39a158a15acc748ad6b743",
+      "method": "FULL_SCIENTIFIC_CONTENT_DIRECT_CONTEXTUAL_READ",
+      "reading_complete_at_declared_scope": true,
+      "limit": "Scientific records, scope, interpretation and contextual associations read. Bibliographic hash/URL inventories are identities, not fresh primary-paper access or every-page reading."
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/REPAIR_SOURCE_ACCESS.json",
+      "bytes": 1532,
+      "sha256": "9bc61d2be1bb190616812b47690e6fd25d966e0b25317b2da1b319a0b4ec1523",
+      "method": "SEMANTIC_FIELDS_EXACT_REUSE_METADATA_CHECKED",
+      "reading_complete_at_declared_scope": true,
+      "limit": "All distinct semantic rationale/limits received via 612 unique support strings and known direct science; metadata identities checked. Mechanical inventories and timestamps are not scientific observations."
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/REPORT.md",
+      "bytes": 40533,
+      "sha256": "6e44e2474a1dc45f8dc3b9ff2be1c17bd1e8e47261ae1eb9b90799500d386d11",
+      "method": "FULL_SCIENTIFIC_CONTENT_DIRECT_CONTEXTUAL_READ",
+      "reading_complete_at_declared_scope": true,
+      "limit": "Scientific records, scope, interpretation and contextual associations read. Bibliographic hash/URL inventories are identities, not fresh primary-paper access or every-page reading."
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/REVIEW_RESPONSE.md",
+      "bytes": 6619,
+      "sha256": "04ba664b8ad9eb1783919400df93073696004b160bac43e816c866871e2d5a7f",
+      "method": "FULL_SCIENTIFIC_CONTENT_DIRECT_CONTEXTUAL_READ",
+      "reading_complete_at_declared_scope": true,
+      "limit": "Scientific records, scope, interpretation and contextual associations read. Bibliographic hash/URL inventories are identities, not fresh primary-paper access or every-page reading."
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/REVIEW_STATUS.json",
+      "bytes": 2444,
+      "sha256": "6716a38d2aa3445d4fd7a6909bc927e41c9ddd959ac1352dda14b0c7645dd0dc",
+      "method": "SEMANTIC_FIELDS_EXACT_REUSE_METADATA_CHECKED",
+      "reading_complete_at_declared_scope": true,
+      "limit": "All distinct semantic rationale/limits received via 612 unique support strings and known direct science; metadata identities checked. Mechanical inventories and timestamps are not scientific observations."
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/REVISION_DELTA.json",
+      "bytes": 259458,
+      "sha256": "d7ecb53f7801d7d86c72cb035b4138bfa503a70a5607dc327ce6d2834761e13c",
+      "method": "SEMANTIC_FIELDS_EXACT_REUSE_METADATA_CHECKED",
+      "reading_complete_at_declared_scope": true,
+      "limit": "All distinct semantic rationale/limits received via 612 unique support strings and known direct science; metadata identities checked. Mechanical inventories and timestamps are not scientific observations."
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/SELF_CRITIQUE.md",
+      "bytes": 7740,
+      "sha256": "6c7127b5d8a8732f1454486822f3572988d5f8268d42e09a111ae970a5f0961b",
+      "method": "FULL_DISTINCT_TEXT_EXACT_REUSE_AND_RESIDUALS",
+      "reading_complete_at_declared_scope": true,
+      "limit": "Exact anchors plus all 499 literal blocks, received through 820 unique lines; all six reconstructed byte-for-byte to actual selected payloads. READING_AND_EXPOSURE also directly read in full earlier."
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/SOURCE_ACCESS_EVENTS.json",
+      "bytes": 45099,
+      "sha256": "62f75cd742a2c7362fd0f0aa37aac0c594d3d43363859ccf2074a9b2f351af91",
+      "method": "SEMANTIC_FIELDS_EXACT_REUSE_METADATA_CHECKED",
+      "reading_complete_at_declared_scope": true,
+      "limit": "All distinct semantic rationale/limits received via 612 unique support strings and known direct science; metadata identities checked. Mechanical inventories and timestamps are not scientific observations."
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/SOURCE_ASSESSMENT.json",
+      "bytes": 185918,
+      "sha256": "6f9573727a8b9d878d34166e27b7114a070111854dc87ed39156e838d7dc5098",
+      "method": "FULL_SCIENTIFIC_CONTENT_DIRECT_CONTEXTUAL_READ",
+      "reading_complete_at_declared_scope": true,
+      "limit": "Scientific records, scope, interpretation and contextual associations read. Bibliographic hash/URL inventories are identities, not fresh primary-paper access or every-page reading."
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/SOURCE_RETRIEVALS.json",
+      "bytes": 15052,
+      "sha256": "96bcc1db8729ae2e360f35dd708e0ef019d004507980e431ea43204fc6481f84",
+      "method": "SEMANTIC_FIELDS_EXACT_REUSE_METADATA_CHECKED",
+      "reading_complete_at_declared_scope": true,
+      "limit": "All distinct semantic rationale/limits received via 612 unique support strings and known direct science; metadata identities checked. Mechanical inventories and timestamps are not scientific observations."
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/VERIFICATION_RESULTS.json",
+      "bytes": 13875,
+      "sha256": "92d6302a0fb5d25a874dc47e983d652c84804b5c25d46b134f1f4239981e2068",
+      "method": "SEMANTIC_FIELDS_EXACT_REUSE_METADATA_CHECKED",
+      "reading_complete_at_declared_scope": true,
+      "limit": "All distinct semantic rationale/limits received via 612 unique support strings and known direct science; metadata identities checked. Mechanical inventories and timestamps are not scientific observations."
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/ZIP_CUSTODY_CHECK.json",
+      "bytes": 3435,
+      "sha256": "5de8f2a33d1c10787ecaae3213a2d3636ae27a3e51ddd173fee1880731e11d67",
+      "method": "SEMANTIC_FIELDS_EXACT_REUSE_METADATA_CHECKED",
+      "reading_complete_at_declared_scope": true,
+      "limit": "All distinct semantic rationale/limits received via 612 unique support strings and known direct science; metadata identities checked. Mechanical inventories and timestamps are not scientific observations."
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/author_cases.py",
+      "bytes": 18749,
+      "sha256": "e52eb4c3d61b84d898d341062f88145a177c19f210c68268785436e06c8ed0c2",
+      "method": "IDENTITY_ONLY_NOT_NEW_CODE_REVIEW",
+      "reading_complete_at_declared_scope": false,
+      "limit": "Frozen generation/check implementation supplied with the study. Not executed or newly reviewed as code by this lane. Scientific values are received from the bound resulting reports/JSON; these scripts confer no additional evidence or authority."
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/author_claims.py",
+      "bytes": 84931,
+      "sha256": "091244459bf8fb87a48660ed43b09901290d35754a8a139ac24888985efeb87d",
+      "method": "IDENTITY_ONLY_NOT_NEW_CODE_REVIEW",
+      "reading_complete_at_declared_scope": false,
+      "limit": "Frozen generation/check implementation supplied with the study. Not executed or newly reviewed as code by this lane. Scientific values are received from the bound resulting reports/JSON; these scripts confer no additional evidence or authority."
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/author_coverage.py",
+      "bytes": 9848,
+      "sha256": "16df192346c57b21a2166ee67e350ec4daa28565373a2fe2762e42a1c0bfbc97",
+      "method": "IDENTITY_ONLY_NOT_NEW_CODE_REVIEW",
+      "reading_complete_at_declared_scope": false,
+      "limit": "Frozen generation/check implementation supplied with the study. Not executed or newly reviewed as code by this lane. Scientific values are received from the bound resulting reports/JSON; these scripts confer no additional evidence or authority."
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/author_history.py",
+      "bytes": 26276,
+      "sha256": "8d3e307af2bb6698854d076f899a524c5e015c985de37027157dd5224812faf0",
+      "method": "IDENTITY_ONLY_NOT_NEW_CODE_REVIEW",
+      "reading_complete_at_declared_scope": false,
+      "limit": "Frozen generation/check implementation supplied with the study. Not executed or newly reviewed as code by this lane. Scientific values are received from the bound resulting reports/JSON; these scripts confer no additional evidence or authority."
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/author_relations.py",
+      "bytes": 32037,
+      "sha256": "3b97a8c730e0eb55f4e247d619da47edb242bb107457c188135e0b4f5063f0c8",
+      "method": "IDENTITY_ONLY_NOT_NEW_CODE_REVIEW",
+      "reading_complete_at_declared_scope": false,
+      "limit": "Frozen generation/check implementation supplied with the study. Not executed or newly reviewed as code by this lane. Scientific values are received from the bound resulting reports/JSON; these scripts confer no additional evidence or authority."
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/author_sources.py",
+      "bytes": 55726,
+      "sha256": "140771e226515c58c4111721e084aebb814ef38a363ea5a7505d79ea1bf73c20",
+      "method": "IDENTITY_ONLY_NOT_NEW_CODE_REVIEW",
+      "reading_complete_at_declared_scope": false,
+      "limit": "Frozen generation/check implementation supplied with the study. Not executed or newly reviewed as code by this lane. Scientific values are received from the bound resulting reports/JSON; these scripts confer no additional evidence or authority."
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/build_envelope.py",
+      "bytes": 12754,
+      "sha256": "0c32aeefea4a412177467739e855d3beae825e42138859ee7d007fa0e5171216",
+      "method": "IDENTITY_ONLY_NOT_NEW_CODE_REVIEW",
+      "reading_complete_at_declared_scope": false,
+      "limit": "Frozen generation/check implementation supplied with the study. Not executed or newly reviewed as code by this lane. Scientific values are received from the bound resulting reports/JSON; these scripts confer no additional evidence or authority."
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/build_navigation.py",
+      "bytes": 7359,
+      "sha256": "70e79cc913246278f4bccc2a638bd6e4fa659cc6c06173082095451eaf0f97f7",
+      "method": "IDENTITY_ONLY_NOT_NEW_CODE_REVIEW",
+      "reading_complete_at_declared_scope": false,
+      "limit": "Frozen generation/check implementation supplied with the study. Not executed or newly reviewed as code by this lane. Scientific values are received from the bound resulting reports/JSON; these scripts confer no additional evidence or authority."
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/build_successor.py",
+      "bytes": 24432,
+      "sha256": "9326c84e44c0b40b937fdc50fc686a119bc7cd477ead9520dba5b04b61442d2a",
+      "method": "IDENTITY_ONLY_NOT_NEW_CODE_REVIEW",
+      "reading_complete_at_declared_scope": false,
+      "limit": "Frozen generation/check implementation supplied with the study. Not executed or newly reviewed as code by this lane. Scientific values are received from the bound resulting reports/JSON; these scripts confer no additional evidence or authority."
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/check_r2_repair.py",
+      "bytes": 7692,
+      "sha256": "567b7717d1ac79f950cb4706829afdfac5f27a01f7eb2a7cd00bce0749c5d76b",
+      "method": "IDENTITY_ONLY_NOT_NEW_CODE_REVIEW",
+      "reading_complete_at_declared_scope": false,
+      "limit": "Frozen generation/check implementation supplied with the study. Not executed or newly reviewed as code by this lane. Scientific values are received from the bound resulting reports/JSON; these scripts confer no additional evidence or authority."
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/check_scientific_cases.py",
+      "bytes": 10094,
+      "sha256": "4568c271101e2623d67b511f5185817359a1af955dcbe907950c794a7a38d532",
+      "method": "IDENTITY_ONLY_NOT_NEW_CODE_REVIEW",
+      "reading_complete_at_declared_scope": false,
+      "limit": "Frozen generation/check implementation supplied with the study. Not executed or newly reviewed as code by this lane. Scientific values are received from the bound resulting reports/JSON; these scripts confer no additional evidence or authority."
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/selected/COMPOSITION_MODEL.json",
+      "bytes": 196389,
+      "sha256": "4d55a546342d6135af39eaa62a031272b040e5606efeb957b67d3ebda699ae63",
+      "method": "COMPLETE_SCIENTIFIC_FIELDS_CONTEXTUAL_READ_PLUS_EXACT_REUSE",
+      "reading_complete_at_declared_scope": true,
+      "limit": "All distinct property/global content, associations, non-string semantics and empty locations received. Exact reuse does not claim every duplicate was visually reread."
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/selected/PROPERTY_LEDGER.json",
+      "bytes": 1572040,
+      "sha256": "2bc92691f2acd3d9aa61fc6b9ced44e420d90b2ac995c928704b6c62a76749c6",
+      "method": "COMPLETE_SCIENTIFIC_FIELDS_CONTEXTUAL_READ_PLUS_EXACT_REUSE",
+      "reading_complete_at_declared_scope": true,
+      "limit": "All distinct property/global content, associations, non-string semantics and empty locations received. Exact reuse does not claim every duplicate was visually reread."
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/selected/RESEARCH_COVERAGE.json",
+      "bytes": 60890,
+      "sha256": "ab7b83aee99bae4152ecd2c6607e1c50ba2583d4c24a64df28ecc212d36607bf",
+      "method": "COMPLETE_SCIENTIFIC_FIELDS_CONTEXTUAL_READ_PLUS_EXACT_REUSE",
+      "reading_complete_at_declared_scope": true,
+      "limit": "All distinct property/global content, associations, non-string semantics and empty locations received. Exact reuse does not claim every duplicate was visually reread."
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/selected/SOURCE_TABLE.json",
+      "bytes": 454897,
+      "sha256": "6a9950b0a612804d8a7ccde2891bcc6450b5670000ab60999d8c9b9d11b03267",
+      "method": "COMPLETE_SCIENTIFIC_FIELDS_CONTEXTUAL_READ_PLUS_EXACT_REUSE",
+      "reading_complete_at_declared_scope": true,
+      "limit": "All distinct property/global content, associations, non-string semantics and empty locations received. Exact reuse does not claim every duplicate was visually reread."
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/verify_candidate.py",
+      "bytes": 15781,
+      "sha256": "d5d017b00e62f2e003166ecc88667fda7dc5b743e9490eeaa8f489d8c5fa8d1e",
+      "method": "IDENTITY_ONLY_NOT_NEW_CODE_REVIEW",
+      "reading_complete_at_declared_scope": false,
+      "limit": "Frozen generation/check implementation supplied with the study. Not executed or newly reviewed as code by this lane. Scientific values are received from the bound resulting reports/JSON; these scripts confer no additional evidence or authority."
+    }
+  ],
+  "original_native_members": [
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1-original/EVOLVED_AUTONOMOUS_AGENTS_AUDIT_INTAKE.md",
+      "bytes": 461457,
+      "sha256": "2648936d940defadfc2a1765e2bb0f91a90e52a969ef305dc25cdf9b2840227c",
+      "method": "FULL_TEXT_BY_EXACT_ANCHORS_PLUS_ALL_1514_UNIQUE_LINES",
+      "reading_complete_at_declared_scope": true,
+      "limit": "Received original study content, not a claim of fresh access to its third-party papers, executed original commission, empirical replication or target adoption."
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1-original/EVOLVED_AUTONOMOUS_AGENTS_COMPOSITION_MODEL.json",
+      "bytes": 97057,
+      "sha256": "a0c6ee0f81f1b8947287240902367ca7c2683bf36558f5f4e2f00a1decc0a84c",
+      "method": "ALL_FIELDS_BY_EXACT_SELECTED_ALIASES_PLUS_9_ORIGINAL_ONLY_STRINGS_NONSTRINGS_AND_EMPTY_LOCATIONS",
+      "reading_complete_at_declared_scope": true,
+      "limit": "Received original study content, not a claim of fresh access to its third-party papers, executed original commission, empirical replication or target adoption."
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1-original/EVOLVED_AUTONOMOUS_AGENTS_FROZEN_MANIFEST.json",
+      "bytes": 14262,
+      "sha256": "60ee322e067d821bb608adb068ff17c085b707f37bad62ad70430ad60c0581f2",
+      "method": "FULL_SEMANTIC_METADATA_DIRECT_READ_INVENTORY_IDENTITY_CHECK",
+      "reading_complete_at_declared_scope": true,
+      "limit": "Received original study content, not a claim of fresh access to its third-party papers, executed original commission, empirical replication or target adoption."
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1-original/EVOLVED_AUTONOMOUS_AGENTS_FROZEN_REPORT.md",
+      "bytes": 357659,
+      "sha256": "f28c1980e2fc39a22906a9033c777fcbccfbb4565f06dd347102da65ce204ca8",
+      "method": "FULL_TEXT_BY_EXACT_ANCHORS_PLUS_ALL_1514_UNIQUE_LINES",
+      "reading_complete_at_declared_scope": true,
+      "limit": "Received original study content, not a claim of fresh access to its third-party papers, executed original commission, empirical replication or target adoption."
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1-original/EVOLVED_AUTONOMOUS_AGENTS_PROPERTY_LEDGER.json",
+      "bytes": 1319756,
+      "sha256": "f3e41e27ef00d6de747ad51d321ae8e0b0498623344f93649a99b1ad5cc286c9",
+      "method": "ALL_FIELDS_BY_EXACT_SELECTED_ALIASES_PLUS_9_ORIGINAL_ONLY_STRINGS_NONSTRINGS_AND_EMPTY_LOCATIONS",
+      "reading_complete_at_declared_scope": true,
+      "limit": "Received original study content, not a claim of fresh access to its third-party papers, executed original commission, empirical replication or target adoption."
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1-original/EVOLVED_AUTONOMOUS_AGENTS_PUBLIC_DOCUMENTATION_INTAKE.md",
+      "bytes": 10781,
+      "sha256": "5593cfe0bc1e4d5858636a7a16ea1b6b1b8a9765cef06bde4b470e6aff3c9c12",
+      "method": "FULL_TEXT_BY_EXACT_ANCHORS_PLUS_ALL_1514_UNIQUE_LINES",
+      "reading_complete_at_declared_scope": true,
+      "limit": "Received original study content, not a claim of fresh access to its third-party papers, executed original commission, empirical replication or target adoption."
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1-original/EVOLVED_AUTONOMOUS_AGENTS_RESEARCH_COVERAGE.json",
+      "bytes": 44647,
+      "sha256": "1fb127d78d76becb00bec0fcda803fd83c2a54cd67e2711a99a166f37ee2b6a5",
+      "method": "ALL_FIELDS_BY_EXACT_SELECTED_ALIASES_PLUS_9_ORIGINAL_ONLY_STRINGS_NONSTRINGS_AND_EMPTY_LOCATIONS",
+      "reading_complete_at_declared_scope": true,
+      "limit": "Received original study content, not a claim of fresh access to its third-party papers, executed original commission, empirical replication or target adoption."
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1-original/EVOLVED_AUTONOMOUS_AGENTS_SOURCE_TABLE.json",
+      "bytes": 217395,
+      "sha256": "333f161ada6d11c33c610500fc9ff21b985e58eb18f334dee11ec34833de453f",
+      "method": "ALL_FIELDS_BY_EXACT_SELECTED_ALIASES_PLUS_9_ORIGINAL_ONLY_STRINGS_NONSTRINGS_AND_EMPTY_LOCATIONS",
+      "reading_complete_at_declared_scope": true,
+      "limit": "Received original study content, not a claim of fresh access to its third-party papers, executed original commission, empirical replication or target adoption."
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1-original/EVOLVED_AUTONOMOUS_AGENTS_SYNTHESIS_INTAKE.md",
+      "bytes": 173264,
+      "sha256": "fe0617e77505d5a0a3f1cedb57997f8e300c082ce0fa12b2980f659fb3b303b0",
+      "method": "FULL_TEXT_BY_EXACT_ANCHORS_PLUS_ALL_1514_UNIQUE_LINES",
+      "reading_complete_at_declared_scope": true,
+      "limit": "Received original study content, not a claim of fresh access to its third-party papers, executed original commission, empirical replication or target adoption."
+    }
+  ],
+  "original_recovery_receipt": "/workspace/scratch/4fdb81a8da46/records/receipts/l1-original-native-recovery.json",
+  "population_receiving": {
+    "properties": 70,
+    "complete_authored_claims": 70,
+    "domain_models": 10,
+    "ceremony_stripping_entries": 70,
+    "source_records": 56,
+    "source_specific_property_contributions": 261,
+    "evidence_case_records": 20,
+    "genealogy_nodes": 28,
+    "genealogy_edges": 30,
+    "criticisms": 13,
+    "evolution_under_criticism": 13,
+    "internal_tensions": 10,
+    "composition_relations": 62,
+    "alternative_configurations": 6,
+    "analytical_case_reassessments": 14,
+    "derived_criteria": 3,
+    "external_interfaces": 4,
+    "revision_boundaries": 4,
+    "unresolved_composition_obligations": 5,
+    "current_commission_question_answers": 8,
+    "author_constructed_calculation_results_received": 9,
+    "author_source_access_records_received": 62,
+    "count_limit": "These are heterogeneous content populations, not independent study, mandate, new-trial, target-pass or acceptance counts."
+  },
+  "factoring_evidence": {
+    "property_verification": {
+      "path": "/workspace/scratch/4fdb81a8da46/records/l1/PROPERTY-RECONSTRUCTION.json",
+      "bytes": 495,
+      "sha256": "2f3295fe68b05d3cc538434d265f5fec80cd51f133b8c5b043bd4ac4d6137a54"
+    },
+    "source_and_native_verification": {
+      "path": "/workspace/scratch/4fdb81a8da46/records/l1/FACTORED-RECEIVING-VERIFICATION.json",
+      "bytes": 9222,
+      "sha256": "cd378ea4d264c50ce4cae9cbceaa2c1a92c18d2fdec40fe80acb6a426c134199"
+    },
+    "empty_locations": {
+      "path": "/workspace/scratch/4fdb81a8da46/records/l1/EMPTY-CONTAINER-RECEIPT.json",
+      "bytes": 155650,
+      "sha256": "3afbfcdd5ca5fc644e59ef5ba0757bc53e2cfd669b145fa7c34a1160f4bb854e"
+    },
+    "support_json_occurrences": {
+      "path": "/workspace/scratch/4fdb81a8da46/records/l1/remainder-json-occurrences.json",
+      "bytes": 244162,
+      "sha256": "4f53d8a03fcf6160be7dc0714fb57b9ece2588576342dea3f13dc79720c90a35"
+    },
+    "support_markdown_occurrences": {
+      "path": "/workspace/scratch/4fdb81a8da46/records/l1/remainder-md-occurrences.json",
+      "bytes": 313849,
+      "sha256": "6634f9f07f205f09de222c6a5785bd2edf5f1a95078728cd2f053b195bddaafb"
+    },
+    "property_distinct_remaining_views_read": 796,
+    "selected_other_distinct_remaining_views_read": 459,
+    "selected_other_total_unique_strings": 873,
+    "selected_other_exact_alias_occurrences": 20798,
+    "native_exact_string_alias_occurrences": 15542,
+    "native_original_only_strings": 9,
+    "native_markdown_distinct_lines_read": 1514,
+    "native_markdown_literal_blocks_reconstructed": 1030,
+    "remaining_support_json_unique_strings_read": 612,
+    "remaining_support_markdown_unique_lines_read": 820,
+    "checks_are_not_reading": "Own inert readers reconstructed exact map values and Markdown against actual inputs. Reading credit is only for displayed direct/contextual bodies and the enumerated distinct views, not for enumeration or hashes."
+  },
+  "reviews_received": [
+    {
+      "role": "fidelity",
+      "report": {
+        "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/reviews/AMA-L1/fidelity/r2/REVIEW_REPORT.md",
+        "bytes": 23912,
+        "sha256": "83cb1612a44d5306118161354b73490e53c16df7eed55e52df4f1ab6bf8e09e7"
+      },
+      "receipt": {
+        "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/reviews/AMA-L1/fidelity/r2/REVIEW_RECEIPT.json",
+        "bytes": 10789,
+        "sha256": "0c9af893175a4ebc94c84c098d6f329fb35984e3afe3a65b9211ecd98fbcd77d"
+      },
+      "findings": {
+        "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/reviews/AMA-L1/fidelity/r2/FINDINGS.json",
+        "bytes": 15304,
+        "sha256": "91703c5cea38007b4ee4a6ae81f65d8144ad20ba69d3522f828c34af012cdd02"
+      },
+      "read_mask": {
+        "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/reviews/AMA-L1/fidelity/r2/READ_MASK.json",
+        "bytes": 61392,
+        "sha256": "284b420063227d44f7a47658f86572242308dd37966179fc5c93af389e0b0af6"
+      },
+      "actual_receipt": "Complete report, complete meaningful findings, review access/exposure/read-mask semantics and payload-method groups received. Hash inventories are mechanical custody. Exact duplicated original findings/returning assessments in the adversarial file were equality-checked against fully read fidelity findings, then all unique adversarial fields read.",
+      "acceptance_scope": "The historical review accepts the exact r2 scientific subject at its declared scientific scope. It does not accept this receiving matrix, current implementation, publication or operation.",
+      "independence_limit": "Returning original fidelity reviewer; exact unchanged r1 reading carried forward, affected r2 changes read. No new r2 primary-source study is implied."
+    },
+    {
+      "role": "adversarial",
+      "report": {
+        "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/reviews/AMA-L1/adversarial/r2/REVIEW_REPORT.md",
+        "bytes": 26893,
+        "sha256": "e98c4937da37b8e307655f4fa07caeb7b24622ea41507b9555661ee4bc92ea8e"
+      },
+      "receipt": {
+        "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/reviews/AMA-L1/adversarial/r2/REVIEW_RECEIPT.json",
+        "bytes": 32630,
+        "sha256": "863105cce10513536a735d7c589b6d178dd98de1966da28540bf79d8258a6e71"
+      },
+      "findings": {
+        "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/reviews/AMA-L1/adversarial/r2/FINDINGS.json",
+        "bytes": 25530,
+        "sha256": "e747f5769f0073e4542b334bc1ca1901eab389db6d30a2c3595373e7d6e943c2"
+      },
+      "read_mask": {
+        "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/reviews/AMA-L1/adversarial/r2/READ_MASK.json",
+        "bytes": 49865,
+        "sha256": "7c2b1a03c15bd9a4d9d0b84f9d69fb7a62241780887356057e0e8e962d60c4c5"
+      },
+      "actual_receipt": "Complete report, complete meaningful findings, review access/exposure/read-mask semantics and payload-method groups received. Hash inventories are mechanical custody. Exact duplicated original findings/returning assessments in the adversarial file were equality-checked against fully read fidelity findings, then all unique adversarial fields read.",
+      "acceptance_scope": "The historical review accepts the exact r2 scientific subject at its declared scientific scope. It does not accept this receiving matrix, current implementation, publication or operation.",
+      "independence_limit": "Distinct adversarial reviewer. Initial challenge map frozen before opening fidelity conclusions; already exposed to report/dispatch repair topics. Not a wholly unexposed reviewer of all concerns."
+    }
+  ],
+  "source_access_receiving": {
+    "our_fresh_primary_paper_access": 0,
+    "our_empirical_replications": 0,
+    "our_product_runtime_trials": 0,
+    "our_fresh_general_proof_reconstructions": 0,
+    "fidelity_inherited_source_checks": {
+      "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/reviews/AMA-L1/fidelity/r1/SOURCE_CHECKS.json",
+      "bytes": 19871,
+      "sha256": "1b65cf1940effa95862ba73e1d44b02ac37551533aa2650c41318cd686d4d6df"
+    },
+    "fidelity_scope": "20 selected successes; four failed attempts S015/S019/S038/S039; 32 not attempted in that reviewer source-check table. R2 adds no fresh reviewer primary-source access. Author source reads are not adopted as reviewer reads.",
+    "adversarial_source_probes": {
+      "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/reviews/AMA-L1/adversarial/r2/SOURCE_PROBES.json",
+      "bytes": 16581,
+      "sha256": "2296280bd22c2ace07919c65a403b731108b010f958ad47828ad32cc9372cf89"
+    },
+    "adversarial_scope": "12 selected substantive probes; two bibliographic/abstract probes S035/S040; three failed S015/S038/S039;39 not freshly read. S024 omitted/OCR intervals and S046 screenshot placeholders remain limits. No fresh independent full theorem read for S040.",
+    "material_inherited_limits": [
+      "S007/S018/S029 retain metadata/abstract ceilings and no operative property contributions; related directly read primary works support used claims.",
+      "Fresh S041 arXiv:2411.17749v2 is a separate manifestation from inaccessible AAAI2025; no full edition equivalence.",
+      "S004 1985 memo is not the exact1986 journal edition; S006 manuscript revision/figure limit persists; S021 publication date and deployment date differ.",
+      "S048 suite/baseline denominator reconciliation remains open; human-time horizon is not autonomous uptime.",
+      "N001 observational ratings/rater/task-mix evidence is not causal programme return; N002 bound v1 shares tasks/authors and has small cleaned airline subset/fallible judges.",
+      "Finite author and reviewer constructions are not independent deployment replications or general proof reconstructions.",
+      "Original historical executed commission is not established, so no ORIGINAL_COMMISSION_FAILURE is inferred."
+    ]
+  },
+  "historical_target_receiving": {
+    "source": {
+      "path": "/workspace/scratch/4fdb81a8da46/repo/docs/research/implementaudit/r0045-member-dispositions.json",
+      "bytes": 636575,
+      "sha256": "85b6e242ba567d5dc0cac3d90deb1d1479a9a27129a90dc949a5e968ed0a2122"
+    },
+    "scope": "All70 historical identity-specific disposition, trigger, cheap-path, assumption, absorbed-portion, qualification/no-change, residual, missing-discriminator, next-action and duplicate/supersession fields received in contextual views. Current matrix preserves exact fields.",
+    "historical_boundary": "#233 documentary/interface U1/U2/U3 at its exact accepted subject; runtime NO_CHANGE. One independent reader family, no replication. Encrypted-member visibility ceiling, unknown timeout cause and older failed evidence are not erased."
+  },
+  "github_captures": "/workspace/scratch/4fdb81a8da46/records/l1/GITHUB-CAPTURE-MANIFEST.json",
+  "current_owner_scope": {
+    "evidence_catalog": {
+      "path": "/workspace/scratch/4fdb81a8da46/records/l1/CURRENT-OWNER-EVIDENCE.json",
+      "bytes": 15934,
+      "sha256": "ffbea1bdc1c3ca5b0cc2365d83d9d1d556fba1fd8ca72f93a84a22a84e71d220"
+    },
+    "complete_files": [
+      "AGENTS.md",
+      "skills/implementaudit/SKILL.md",
+      "skills/audit-assess/SKILL.md",
+      "skills/audit-implement/SKILL.md",
+      "skills/audit-andon/SKILL.md",
+      "skills/audit-state/SKILL.md",
+      "skills/implementaudit/references/child-agents.md",
+      "skills/implementaudit/scripts/check-lesson-lift.sh"
+    ],
+    "bounded_sections": {
+      "skills/implementaudit/references/phase-design.md": "129–180,186–447; P4-1..5 and P4-7..17, empirical/formal/evaluator distinctions.",
+      "skills/implementaudit/references/planning-depth.md": "188–363; feedback/outcome, six-axis/cost/retention/actionability and retry capacity guards.",
+      "skills/implementaudit/references/repo-state-comparison.md": "75–172; actual retry effect semantics/interleavings, target/grant/readback.",
+      "skills/implementaudit/references/continuity.md": "311–337; instruction identity and lifecycle.",
+      "skills/implementaudit/references/plan-lifecycle.md": "251–387 and planning-security/context contract; receiving/capsules/selective invalidation.",
+      "skills/implementaudit/references/issue-ready-work-orders.md": "1–172 and253–300; current/future/recipient boundaries.173–252 not claimed as full read.",
+      "skills/implementaudit/references/lean-operating-discipline.md": "151–214; retention/retirement and rare consequential controls.",
+      "skills/implementaudit/templates/PROTOCOL.md": "251–279 and618–776; Step14, sidecars, Andon and lesson-lift. No full template reading claim.",
+      "skills/implementaudit/references/audit-playbook.md": "1–53,145–227,293–339; relevant audit headings and Finding Row Contract."
+    },
+    "not_claimed": "Whole-repo code review, README beyond heading inventory, rendered portal testing, package/install/host/public proof, live owner allocation/status or runtime efficacy. Root handles actual current lineage join and public entry."
+  },
+  "exposure": "This contributor saw original/current scientific author outputs, both scientific reviews, live current/historical target issues and current native product sources before producing the matrix. It is therefore source-exposed analysis and cannot serve as a fresh independent accepting reviewer.",
+  "truncation_policy": "Truncated returns were never credited as complete. Repaired bounded rereads include commission105–147; r2 adversarial report56–75; property EAA017 postcondition; AAG1–5 model block; author access032/033. The failed combined other-0261 onward return gave no credit and was reread in complete separate views. Large diagnostic inventories truncated during script debugging were mechanical only and confer no reading credit.",
+  "deferred_implementation_support": "Twelve frozen generator/check scripts are identity-bound, not newly semantically reviewed or run. Full scientific content is received from their exact resulting40 non-code payloads; no conclusion relies on those scripts supplying uninspected scientific evidence.",
+  "remaining_required_lane_semantic_receipt": "None at this declared receiving scope. This is a completed contributor checkpoint, not source requalification, whole-product validation or acceptance.",
+  "prohibited_actions_not_taken": [
+    "product/source mutation",
+    "GitHub mutation or external messaging",
+    "expensive CI/model trial",
+    "archive author/reviewer script execution",
+    "commit/tag/release/install/publication",
+    "independent acceptance"
+  ],
+  "owned_resources": [
+    "/workspace/scratch/4fdb81a8da46/records/l1",
+    "/tmp/ama-4fdb81a8da46/lanes/l1"
+  ],
+  "baseline_correspondence": {
+    "observed_later_checkout_head": "70db016317cd6dd3dcb56bae695e7a2f0d0998a4",
+    "observed_later_checkout_tree": "09b1c39c0d474bea5054b35557572b1ed21986bf",
+    "observed_branch": "pro/ama-current-incorporation-20261205",
+    "record": {
+      "path": "/workspace/scratch/4fdb81a8da46/records/l1/BASELINE-OWNER-CORRESPONDENCE.json",
+      "bytes": 5818,
+      "sha256": "cc8a1558a1c06a51297a51ff758095f455966ca7de703f9d1c4488714a2016e1"
+    },
+    "meaning": "Root created an authorized documentary checkpoint during this read-only lane. All18 inspected owner/history paths were compared with actual git show0fd508 baseline blobs and are byte-identical. This lane retains baseline-bound claims without falsely claiming the checkout HEAD remained unchanged."
+  }
+}

@@ -1,0 +1,212 @@
+{
+  "schema": "ama-independent-eaose-current-composition-supplement/1",
+  "status": "RECEIVED_ADVERSE_EVIDENCE_DEPENDENT_ADEQUACY_NOT_ESTABLISHED",
+  "original_matrix": "CHALLENGE-MATRIX.json",
+  "authority": "No new acceptance or native source mutation",
+  "bindings": [
+    {
+      "path": "records/independent/eaose/RECOVERY-ADDENDUM.json",
+      "bytes": 12297,
+      "sha256": "ddeb82833d5b439a11bfc9a62c2fe9b3dcb711b946237ca498cc3bf049e7244a"
+    }
+  ],
+  "rows": [
+    {
+      "identity": "EAOSE-C007",
+      "supplement_scope": "Actual capacity/resource/completion composition only; original row judgment and value predicates retained.",
+      "new_counterevidence": "Actual capacity is a separate premise from permission/value flags; the reported completion consumer loses an observed live holder.",
+      "owner": "BWP for reported helper repair; AMA root for receiving and exact actor-source/premise binding.",
+      "current_result": "PENDING_DEPENDENT_ADEQUACY; DO_NOT_GENERALIZE_LOCAL_PASSES",
+      "next_action": "Receive BWP-owned repair/qualification when delivered; judge actual selected governor workflow separately."
+    },
+    {
+      "identity": "EAOSE-C022",
+      "supplement_scope": "Actual capacity/resource/completion composition only; original row judgment and value predicates retained.",
+      "new_counterevidence": "Organization-level capacity and exclusive-resource constraints are not established by individually accepted PENDING returns.",
+      "owner": "BWP for reported helper repair; AMA root for receiving and exact actor-source/premise binding.",
+      "current_result": "PENDING_DEPENDENT_ADEQUACY; DO_NOT_GENERALIZE_LOCAL_PASSES",
+      "next_action": "Receive BWP-owned repair/qualification when delivered; judge actual selected governor workflow separately."
+    },
+    {
+      "identity": "EAOSE-C023",
+      "supplement_scope": "Actual capacity/resource/completion composition only; original row judgment and value predicates retained.",
+      "new_counterevidence": "JOIN pending is compatible with an unsafe competing selection; local nonterminal semantics do not establish collective safety or liveness.",
+      "owner": "BWP for reported helper repair; AMA root for receiving and exact actor-source/premise binding.",
+      "current_result": "PENDING_DEPENDENT_ADEQUACY; DO_NOT_GENERALIZE_LOCAL_PASSES",
+      "next_action": "Receive BWP-owned repair/qualification when delivered; judge actual selected governor workflow separately."
+    },
+    {
+      "identity": "EAOSE-C024",
+      "supplement_scope": "Actual capacity/resource/completion composition only; original row judgment and value predicates retained.",
+      "new_counterevidence": "A nominally available slot does not prove a replacement allocation is capability/capacity feasible while the prior holder remains live.",
+      "owner": "BWP for reported helper repair; AMA root for receiving and exact actor-source/premise binding.",
+      "current_result": "PENDING_DEPENDENT_ADEQUACY; DO_NOT_GENERALIZE_LOCAL_PASSES",
+      "next_action": "Receive BWP-owned repair/qualification when delivered; judge actual selected governor workflow separately."
+    },
+    {
+      "identity": "EAOSE-C054",
+      "supplement_scope": "Actual capacity/resource/completion composition only; original row judgment and value predicates retained.",
+      "new_counterevidence": "Captured exclusive resources and live concurrent holders must survive nonterminal completion handling and source drift.",
+      "owner": "BWP for reported helper repair; AMA root for receiving and exact actor-source/premise binding.",
+      "current_result": "PENDING_DEPENDENT_ADEQUACY; DO_NOT_GENERALIZE_LOCAL_PASSES",
+      "next_action": "Receive BWP-owned repair/qualification when delivered; judge actual selected governor workflow separately."
+    },
+    {
+      "identity": "EAOSE-C056",
+      "supplement_scope": "Actual capacity/resource/completion composition only; original row judgment and value predicates retained.",
+      "new_counterevidence": "A responsiveness/deadline claim needs actual resource occupation and service feasibility, not a zero-capacity report contradicted by a live process.",
+      "owner": "BWP for reported helper repair; AMA root for receiving and exact actor-source/premise binding.",
+      "current_result": "PENDING_DEPENDENT_ADEQUACY; DO_NOT_GENERALIZE_LOCAL_PASSES",
+      "next_action": "Receive BWP-owned repair/qualification when delivered; judge actual selected governor workflow separately."
+    },
+    {
+      "identity": "EAOSE-C057",
+      "supplement_scope": "Actual capacity/resource/completion composition only; original row judgment and value predicates retained.",
+      "new_counterevidence": "Budget/termination accounting must retain actual nonterminal holders; terminality and captured resource release require their actual settlement evidence.",
+      "owner": "BWP for reported helper repair; AMA root for receiving and exact actor-source/premise binding.",
+      "current_result": "PENDING_DEPENDENT_ADEQUACY; DO_NOT_GENERALIZE_LOCAL_PASSES",
+      "next_action": "Receive BWP-owned repair/qualification when delivered; judge actual selected governor workflow separately."
+    },
+    {
+      "identity": "EAOSE-C085",
+      "supplement_scope": "Actual capacity/resource/completion composition only; original row judgment and value predicates retained.",
+      "new_counterevidence": "A locally accepted result and pending JOIN do not establish a safe collective dispatch outcome.",
+      "owner": "BWP for reported helper repair; AMA root for receiving and exact actor-source/premise binding.",
+      "current_result": "PENDING_DEPENDENT_ADEQUACY; DO_NOT_GENERALIZE_LOCAL_PASSES",
+      "next_action": "Receive BWP-owned repair/qualification when delivered; judge actual selected governor workflow separately."
+    },
+    {
+      "identity": "EAOSE-C086",
+      "supplement_scope": "Actual capacity/resource/completion composition only; original row judgment and value predicates retained.",
+      "new_counterevidence": "The common whole witness must include actual live-holder/resource facts, compatible completion custody and the applicable selection decision.",
+      "owner": "BWP for reported helper repair; AMA root for receiving and exact actor-source/premise binding.",
+      "current_result": "PENDING_DEPENDENT_ADEQUACY; DO_NOT_GENERALIZE_LOCAL_PASSES",
+      "next_action": "Receive BWP-owned repair/qualification when delivered; judge actual selected governor workflow separately."
+    },
+    {
+      "identity": "EAOSE-C105",
+      "supplement_scope": "Actual capacity/resource/completion composition only; original row judgment and value predicates retained.",
+      "new_counterevidence": "Unresolved lifecycle duties and resource holds cannot be erased by bookkeeping transitions; terminal settlement and valid custody remain distinct evidence.",
+      "owner": "BWP for reported helper repair; AMA root for receiving and exact actor-source/premise binding.",
+      "current_result": "PENDING_DEPENDENT_ADEQUACY; DO_NOT_GENERALIZE_LOCAL_PASSES",
+      "next_action": "Receive BWP-owned repair/qualification when delivered; judge actual selected governor workflow separately."
+    },
+    {
+      "identity": "EAOSE-C130",
+      "supplement_scope": "Actual capacity/resource/completion composition only; original row judgment and value predicates retained.",
+      "new_counterevidence": "Actual during-wait progress cannot be justified by a false zero-occupancy report or by treating a pending request as released capacity.",
+      "owner": "BWP for reported helper repair; AMA root for receiving and exact actor-source/premise binding.",
+      "current_result": "PENDING_DEPENDENT_ADEQUACY; DO_NOT_GENERALIZE_LOCAL_PASSES",
+      "next_action": "Receive BWP-owned repair/qualification when delivered; judge actual selected governor workflow separately."
+    },
+    {
+      "identity": "EAOSE-C042",
+      "supplement_scope": "Actual capacity/resource/completion composition only; original row judgment and value predicates retained.",
+      "new_counterevidence": "Late/nonterminal result identity must be matched to actual launch/holder custody before releasing or reusing its resources.",
+      "owner": "BWP for reported helper repair; AMA root for receiving and exact actor-source/premise binding.",
+      "current_result": "PENDING_DEPENDENT_ADEQUACY; DO_NOT_GENERALIZE_LOCAL_PASSES",
+      "next_action": "Receive BWP-owned repair/qualification when delivered; judge actual selected governor workflow separately."
+    },
+    {
+      "identity": "EAOSE-C065",
+      "supplement_scope": "Actual capacity/resource/completion composition only; original row judgment and value predicates retained.",
+      "new_counterevidence": "A prepared work product or valid source transition does not supply the missing safe completion/selection prerequisite.",
+      "owner": "BWP for reported helper repair; AMA root for receiving and exact actor-source/premise binding.",
+      "current_result": "PENDING_DEPENDENT_ADEQUACY; DO_NOT_GENERALIZE_LOCAL_PASSES",
+      "next_action": "Receive BWP-owned repair/qualification when delivered; judge actual selected governor workflow separately."
+    },
+    {
+      "identity": "EAOSE-C066",
+      "supplement_scope": "Actual capacity/resource/completion composition only; original row judgment and value predicates retained.",
+      "new_counterevidence": "A real callable consumer can be inadequate at its composed resource operation; code existence is not a general adequacy certificate.",
+      "owner": "BWP for reported helper repair; AMA root for receiving and exact actor-source/premise binding.",
+      "current_result": "PENDING_DEPENDENT_ADEQUACY; DO_NOT_GENERALIZE_LOCAL_PASSES",
+      "next_action": "Receive BWP-owned repair/qualification when delivered; judge actual selected governor workflow separately."
+    },
+    {
+      "identity": "EAOSE-C099",
+      "supplement_scope": "Actual capacity/resource/completion composition only; original row judgment and value predicates retained.",
+      "new_counterevidence": "Actual alive-process observation is material contrary evidence to a zero-occupancy report.",
+      "owner": "BWP for reported helper repair; AMA root for receiving and exact actor-source/premise binding.",
+      "current_result": "PENDING_DEPENDENT_ADEQUACY; DO_NOT_GENERALIZE_LOCAL_PASSES",
+      "next_action": "Receive BWP-owned repair/qualification when delivered; judge actual selected governor workflow separately."
+    },
+    {
+      "identity": "EAOSE-C100",
+      "supplement_scope": "Actual capacity/resource/completion composition only; original row judgment and value predicates retained.",
+      "new_counterevidence": "Node labels/deterministic dispatch IDs are not necessarily unique launch identities.",
+      "owner": "BWP for reported helper repair; AMA root for receiving and exact actor-source/premise binding.",
+      "current_result": "PENDING_DEPENDENT_ADEQUACY; DO_NOT_GENERALIZE_LOCAL_PASSES",
+      "next_action": "Receive BWP-owned repair/qualification when delivered; judge actual selected governor workflow separately."
+    },
+    {
+      "identity": "EAOSE-C101",
+      "supplement_scope": "Actual capacity/resource/completion composition only; original row judgment and value predicates retained.",
+      "new_counterevidence": "The reported failure belongs to completion/selection composition; correct pending JOIN is useful partial evidence rather than an erased result.",
+      "owner": "BWP for reported helper repair; AMA root for receiving and exact actor-source/premise binding.",
+      "current_result": "PENDING_DEPENDENT_ADEQUACY; DO_NOT_GENERALIZE_LOCAL_PASSES",
+      "next_action": "Receive BWP-owned repair/qualification when delivered; judge actual selected governor workflow separately."
+    },
+    {
+      "identity": "EAOSE-C103",
+      "supplement_scope": "Actual capacity/resource/completion composition only; original row judgment and value predicates retained.",
+      "new_counterevidence": "Revalidate dependent capacity/selection conclusions while preserving unchanged exact value predicates and correct pending JOIN behavior.",
+      "owner": "BWP for reported helper repair; AMA root for receiving and exact actor-source/premise binding.",
+      "current_result": "PENDING_DEPENDENT_ADEQUACY; DO_NOT_GENERALIZE_LOCAL_PASSES",
+      "next_action": "Receive BWP-owned repair/qualification when delivered; judge actual selected governor workflow separately."
+    },
+    {
+      "identity": "EAOSE-C109",
+      "supplement_scope": "Actual capacity/resource/completion composition only; original row judgment and value predicates retained.",
+      "new_counterevidence": "Historical/recovered custody does not authorize live settlement or retry; source-ACTIVE rewriting is not effect reconciliation.",
+      "owner": "BWP for reported helper repair; AMA root for receiving and exact actor-source/premise binding.",
+      "current_result": "PENDING_DEPENDENT_ADEQUACY; DO_NOT_GENERALIZE_LOCAL_PASSES",
+      "next_action": "Receive BWP-owned repair/qualification when delivered; judge actual selected governor workflow separately."
+    },
+    {
+      "identity": "EAOSE-C129",
+      "supplement_scope": "Actual capacity/resource/completion composition only; original row judgment and value predicates retained.",
+      "new_counterevidence": "Executable generated-plan constraints require the actual applicable capacity and settlement facts; a plan shape does not establish them.",
+      "owner": "BWP for reported helper repair; AMA root for receiving and exact actor-source/premise binding.",
+      "current_result": "PENDING_DEPENDENT_ADEQUACY; DO_NOT_GENERALIZE_LOCAL_PASSES",
+      "next_action": "Receive BWP-owned repair/qualification when delivered; judge actual selected governor workflow separately."
+    }
+  ],
+  "memory_interfaces": [
+    {
+      "id": "MEM-I04",
+      "consequence": "Remembered pending custody and live duties must not be promoted into resource release or erased by source drift.",
+      "status": "ADVERSE_EVIDENCE_MUST_REMAIN_IN_RELEVANT_FUTURE_RECEIVING"
+    },
+    {
+      "id": "MEM-I05",
+      "consequence": "Local helper success cannot supply net cost or resource efficiency while observed competing live holds are lost.",
+      "status": "ADVERSE_EVIDENCE_MUST_REMAIN_IN_RELEVANT_FUTURE_RECEIVING"
+    },
+    {
+      "id": "MEM-I08",
+      "consequence": "Parent responsibility includes the actual unsettled holder/exclusion state; child status alone does not discharge it.",
+      "status": "ADVERSE_EVIDENCE_MUST_REMAIN_IN_RELEVANT_FUTURE_RECEIVING"
+    },
+    {
+      "id": "MEM-I09",
+      "consequence": "Retain actual live-resource and service events when evaluating responsiveness during a request.",
+      "status": "ADVERSE_EVIDENCE_MUST_REMAIN_IN_RELEVANT_FUTURE_RECEIVING"
+    },
+    {
+      "id": "MEM-I10",
+      "consequence": "Curate the adverse PENDING/alive/zero-occupancy witness with source/occurrence limits; do not remember generic completion success.",
+      "status": "ADVERSE_EVIDENCE_MUST_REMAIN_IN_RELEVANT_FUTURE_RECEIVING"
+    },
+    {
+      "id": "MEM-I11",
+      "consequence": "A rare adverse resource-hold witness remains eligible for a relevant future purpose even beside positive local value cases.",
+      "status": "ADVERSE_EVIDENCE_MUST_REMAIN_IN_RELEVANT_FUTURE_RECEIVING"
+    },
+    {
+      "id": "MEM-I12",
+      "consequence": "Whole configured judgments need compatible resource, custody and epoch premises; correct partial JOIN behavior cannot replace them.",
+      "status": "ADVERSE_EVIDENCE_MUST_REMAIN_IN_RELEVANT_FUTURE_RECEIVING"
+    }
+  ]
+}

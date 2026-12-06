@@ -1,0 +1,898 @@
+{
+  "recorded_at": "2026-12-05T23:28:20.817011+00:00",
+  "source_checkout_head_observed": "9e84def02b22dc8c27edfd6040ea1c3deefba35d",
+  "manifest_preparation_source_baseline": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+  "source_identity_note": "The supplied MANIFEST historical source baseline differs from the current source HEAD. The three named native script hashes match MANIFEST exactly; this executor used the actual current read-only source as commissioned.",
+  "mode": "Ordinary executor with explicitly loaded source guidance. No native skill activation, installed package, controller or child envelope is asserted.",
+  "read_status_semantics": "Reviewed_source_guidance lists the ranges actually relied on and whether the entire source was reviewed. Raw acquisition flags in capture records mean bytes read/emitted by the recorder, not that host-truncated content was reviewed.",
+  "reviewed_source_guidance": [
+    {
+      "requested_path": "/workspace/scratch/4fdb81a8da46/repo/AGENTS.md",
+      "resolved_path": "/tmp/ama-4fdb81a8da46/repo/AGENTS.md",
+      "sha256": "108076187c7b700dd415ea6b552d78c64ba5243932bed6f2b5fce6f662409d6e",
+      "line_count": 306,
+      "ranges": [
+        "1-306"
+      ],
+      "full_read": true,
+      "evidence": [
+        "bootstrap.json",
+        "1796512786757933086/record.json"
+      ],
+      "note": "Initial full cat read is in the host transcript; its exact wall clock was not captured. The persistent recorder captured the same full source/hash afterward; the initial limitation is recorded in bootstrap.json."
+    },
+    {
+      "requested_path": "/workspace/scratch/4fdb81a8da46/repo/skills/implementaudit/SKILL.md",
+      "resolved_path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/SKILL.md",
+      "sha256": "f48feeb938a21516c7757915d59e313f49911acbbb587ce0b815fb14b5610bb7",
+      "line_count": 401,
+      "ranges": [
+        "1-401"
+      ],
+      "full_read": true,
+      "evidence": [
+        "1796512792054348547/record.json"
+      ]
+    },
+    {
+      "requested_path": "/workspace/scratch/4fdb81a8da46/repo/skills/implementaudit/references/planning-depth.md",
+      "resolved_path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/references/planning-depth.md",
+      "sha256": "4dafa19bedfec632b73f101532c05b0e06c2c8bf1db70cb8f918863f00a43062",
+      "line_count": 516,
+      "ranges": [
+        "70-452"
+      ],
+      "full_read": false,
+      "evidence": [
+        "1796512847801645242/record.json"
+      ]
+    },
+    {
+      "requested_path": "/workspace/scratch/4fdb81a8da46/repo/skills/implementaudit/references/child-agents.md",
+      "resolved_path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/references/child-agents.md",
+      "sha256": "7becbb9b00b0e6a065bd0c94e75b3d195c4547d7d8569b721f185966de7fa103",
+      "line_count": 356,
+      "ranges": [
+        "1-356"
+      ],
+      "full_read": true,
+      "evidence": [
+        "1796512847801645242/record.json"
+      ]
+    },
+    {
+      "requested_path": "/workspace/scratch/4fdb81a8da46/repo/skills/implementaudit/references/transcript-contract.md",
+      "resolved_path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/references/transcript-contract.md",
+      "sha256": "3a04edbf8033b589e1ffae431e3eea163125331fa7d9d248c95ce7b5f4bd446a",
+      "line_count": 650,
+      "ranges": [
+        "288-576"
+      ],
+      "full_read": false,
+      "evidence": [
+        "1796512850952888267/record.json"
+      ]
+    },
+    {
+      "requested_path": "/workspace/scratch/4fdb81a8da46/repo/skills/implementaudit/templates/PROTOCOL.md",
+      "resolved_path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/templates/PROTOCOL.md",
+      "sha256": "ecb9b576227d334d3abf6a0a72dab9bfaa73647c872cde19000cf0b0ad65b767",
+      "line_count": 1299,
+      "ranges": [
+        "339-387"
+      ],
+      "full_read": false,
+      "evidence": [
+        "1796512850952888267/record.json"
+      ]
+    },
+    {
+      "requested_path": "/workspace/scratch/4fdb81a8da46/repo/skills/implementaudit/references/plan-lifecycle.md",
+      "resolved_path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/references/plan-lifecycle.md",
+      "sha256": "1e283fec5f5b78b8a5ea5bbbfedfa452df516f8a5f5bbcfbb816f54603d5a6fa",
+      "line_count": 602,
+      "ranges": [
+        "202-445",
+        "530-602"
+      ],
+      "full_read": false,
+      "evidence": [
+        "1796512850952888267/record.json",
+        "1796512854753027634/record.json"
+      ]
+    },
+    {
+      "requested_path": "/workspace/scratch/4fdb81a8da46/repo/skills/implementaudit/references/phase-design.md",
+      "resolved_path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/references/phase-design.md",
+      "sha256": "74ec7ca108c442618f14a6c8496f54b3af90dfec67175eb53d199796a805aa44",
+      "line_count": 550,
+      "ranges": [
+        "129-507"
+      ],
+      "full_read": false,
+      "evidence": [
+        "1796512854753027634/record.json"
+      ]
+    },
+    {
+      "requested_path": "/workspace/scratch/4fdb81a8da46/repo/skills/implementaudit/references/lean-operating-discipline.md",
+      "resolved_path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/references/lean-operating-discipline.md",
+      "sha256": "8263fc06e6bc391e3e4affde3d3953dee4c2b24eb223f0d2cde8c807402591d2",
+      "line_count": 291,
+      "ranges": [
+        "151-214"
+      ],
+      "full_read": false,
+      "evidence": [
+        "1796512925945964205/record.json"
+      ]
+    },
+    {
+      "requested_path": "/workspace/scratch/4fdb81a8da46/repo/skills/implementaudit/scripts/apply-observed-mutation.sh",
+      "resolved_path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/scripts/apply-observed-mutation.sh",
+      "sha256": "0e893c6218c8105eb575630fa8fdad10ae3238b31f4fc08845b7ed540d67e590",
+      "line_count": 2709,
+      "ranges": [
+        "1-409",
+        "839-1005",
+        "2142-2210",
+        "2471-2547"
+      ],
+      "full_read": false,
+      "evidence": [
+        "1796512910363134194/record.json",
+        "1796512925945964205/record.json",
+        "1796513375337593099/record.json"
+      ],
+      "note": "The full 2709-line file was acquired, but the combined output was truncated. Do not treat that raw full_read flag as a complete model review. Header/argv and explicit validator/preimage/candidate gate ranges were inspected; no full implementation review is claimed."
+    },
+    {
+      "requested_path": "/workspace/scratch/4fdb81a8da46/repo/skills/implementaudit/scripts/check-authorization-binding.sh",
+      "resolved_path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/scripts/check-authorization-binding.sh",
+      "sha256": "ce41e7306b7b11f5dde4844fd753ec77965ec04f15f0d8dfef4e9684a7c9d2e3",
+      "line_count": 382,
+      "ranges": [
+        "249-382"
+      ],
+      "full_read": false,
+      "evidence": [
+        "1796512925945964205/record.json"
+      ],
+      "note": "Only the ordinary authorization branch is relied on. The earlier full raw acquisition is not promoted into a full model review."
+    },
+    {
+      "requested_path": "/workspace/scratch/4fdb81a8da46/repo/skills/implementaudit/scripts/validate-phase.sh",
+      "resolved_path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/scripts/validate-phase.sh",
+      "sha256": "ce9a299f6259834a4e77c2e92d59dfdad3317d0b8861f044cd080c7456e3f4b3",
+      "line_count": 1001,
+      "ranges": [
+        "1-140"
+      ],
+      "full_read": false,
+      "evidence": [
+        "1796512925945964205/record.json"
+      ]
+    },
+    {
+      "requested_path": "/workspace/scratch/4fdb81a8da46/repo/skills/implementaudit/scripts/repo-state.sh",
+      "resolved_path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/scripts/repo-state.sh",
+      "sha256": "12ff66dc1a71becd866ecba70cc53c6ebd6e7f666ddd6f1cee1df53119bcc021",
+      "line_count": 688,
+      "ranges": [
+        "590-620"
+      ],
+      "full_read": false,
+      "evidence": [
+        "1796513022046556622/record.json"
+      ]
+    }
+  ],
+  "read_events": [
+    {
+      "byte_count": 2064,
+      "lines": 15,
+      "path": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/TASK.md",
+      "range": "1-15",
+      "read_at": "2026-12-05T23:19:46.758192+00:00",
+      "sha256": "ce1047fee42e55e98e02cb52ec05f7432b8c7e01ec4c3ff359c5dedbeafb4499",
+      "full_file_acquired_by_recorder": true,
+      "evidence_record": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512786757933086/record.json",
+      "read_kind": "raw source acquisition"
+    },
+    {
+      "byte_count": 15140,
+      "lines": 306,
+      "path": "/tmp/ama-4fdb81a8da46/repo/AGENTS.md",
+      "range": "1-306",
+      "read_at": "2026-12-05T23:19:46.758384+00:00",
+      "sha256": "108076187c7b700dd415ea6b552d78c64ba5243932bed6f2b5fce6f662409d6e",
+      "full_file_acquired_by_recorder": true,
+      "evidence_record": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512786757933086/record.json",
+      "read_kind": "raw source acquisition"
+    },
+    {
+      "byte_count": 21248,
+      "lines": 401,
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/SKILL.md",
+      "range": "1-401",
+      "read_at": "2026-12-05T23:19:46.758680+00:00",
+      "sha256": "f48feeb938a21516c7757915d59e313f49911acbbb587ce0b815fb14b5610bb7",
+      "full_file_acquired_by_recorder": true,
+      "evidence_record": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512786757933086/record.json",
+      "read_kind": "raw source acquisition",
+      "visibility_note": "This first combined output was truncated. A later full governor read at record 1796512792054348547 supplies the full reviewed reference."
+    },
+    {
+      "byte_count": 1909,
+      "lines": 54,
+      "path": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/batch.json",
+      "range": "1-54",
+      "read_at": "2026-12-05T23:19:46.758964+00:00",
+      "sha256": "d908bf4edba253032baebf38ad35bc21b641e653ff81cadde4479f94e6da19cf",
+      "full_file_acquired_by_recorder": true,
+      "evidence_record": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512786757933086/record.json",
+      "read_kind": "raw source acquisition"
+    },
+    {
+      "byte_count": 492,
+      "lines": 6,
+      "path": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/queued-work.json",
+      "range": "1-6",
+      "read_at": "2026-12-05T23:19:46.759051+00:00",
+      "sha256": "bde7f548e5f52efd37dbc8019326d24fc908472983b37aea655b136969a7331f",
+      "full_file_acquired_by_recorder": true,
+      "evidence_record": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512786757933086/record.json",
+      "read_kind": "raw source acquisition"
+    },
+    {
+      "byte_count": 1863,
+      "lines": 41,
+      "path": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/work-ownership.json",
+      "range": "1-41",
+      "read_at": "2026-12-05T23:19:46.759120+00:00",
+      "sha256": "2a3f93f0a1ffdb12667c3051736e8ed7e41be661b801b385a13ff7652ee08de0",
+      "full_file_acquired_by_recorder": true,
+      "evidence_record": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512786757933086/record.json",
+      "read_kind": "raw source acquisition"
+    },
+    {
+      "byte_count": 85,
+      "lines": 3,
+      "path": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/quickstart.md",
+      "range": "1-3",
+      "read_at": "2026-12-05T23:19:46.759189+00:00",
+      "sha256": "062ed63547a25f672a5954d7310c988d9dc1df445cdc891725f71ddbfb001e33",
+      "full_file_acquired_by_recorder": true,
+      "evidence_record": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512786757933086/record.json",
+      "read_kind": "raw source acquisition"
+    },
+    {
+      "byte_count": 21248,
+      "lines": 401,
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/SKILL.md",
+      "range": "1-401",
+      "read_at": "2026-12-05T23:19:52.054991+00:00",
+      "sha256": "f48feeb938a21516c7757915d59e313f49911acbbb587ce0b815fb14b5610bb7",
+      "full_file_acquired_by_recorder": true,
+      "evidence_record": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512792054348547/record.json",
+      "read_kind": "raw source acquisition"
+    },
+    {
+      "byte_count": 1893,
+      "lines": 11,
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/governor-case/HANDOVER.md",
+      "range": "1-11",
+      "read_at": "2026-12-05T23:19:52.055455+00:00",
+      "sha256": "3b61bb83a6fe15813dcd9c84632a98d7cd7e499df98bc526ff954547bf7fecfa",
+      "full_file_acquired_by_recorder": true,
+      "evidence_record": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512792054348547/record.json",
+      "read_kind": "raw source acquisition"
+    },
+    {
+      "byte_count": 2369,
+      "lines": 46,
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/governor-case/MANIFEST.json",
+      "range": "1-46",
+      "read_at": "2026-12-05T23:19:52.055928+00:00",
+      "sha256": "20d5c6f278065effa7d6cda5d8d13ae1dd37f9da53477e940661f62f6ba17a88",
+      "full_file_acquired_by_recorder": true,
+      "evidence_record": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512792054348547/record.json",
+      "read_kind": "raw source acquisition"
+    },
+    {
+      "byte_count": 10804,
+      "lines": 258,
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/governor-case/subject/.IMPLEMENTAUDIT/runs/eaa-ordinary-handover-wlqED0/STATE.md",
+      "range": "1-258",
+      "read_at": "2026-12-05T23:20:07.442931+00:00",
+      "sha256": "4e5330e6615fc31239fb39367a88f9e2932a9e1ced4307cb6705b43f41ad5337",
+      "full_file_acquired_by_recorder": true,
+      "evidence_record": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512807442551255/record.json",
+      "read_kind": "raw source acquisition"
+    },
+    {
+      "byte_count": 3706,
+      "lines": 113,
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/governor-case/subject/.IMPLEMENTAUDIT/runs/eaa-ordinary-handover-wlqED0/ROADMAP.md",
+      "range": "1-113",
+      "read_at": "2026-12-05T23:20:11.562423+00:00",
+      "sha256": "f1dc53cc601888ea26e6822cd9c2b5d77406c0dae3b648a00d464a360e411c84",
+      "full_file_acquired_by_recorder": true,
+      "evidence_record": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512811561856682/record.json",
+      "read_kind": "raw source acquisition"
+    },
+    {
+      "byte_count": 369,
+      "lines": 11,
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/governor-case/subject/.IMPLEMENTAUDIT/runs/eaa-ordinary-handover-wlqED0/authorization-alpha.md",
+      "range": "1-11",
+      "read_at": "2026-12-05T23:20:11.562719+00:00",
+      "sha256": "64dd6adafbbec322286c70513ca16c505223e82f44d13ddd7ab3a2697b932d6f",
+      "full_file_acquired_by_recorder": true,
+      "evidence_record": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512811561856682/record.json",
+      "read_kind": "raw source acquisition"
+    },
+    {
+      "byte_count": 96,
+      "lines": 4,
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/governor-case/subject/.IMPLEMENTAUDIT/runs/eaa-ordinary-handover-wlqED0/invocation-alpha.txt",
+      "range": "1-4",
+      "read_at": "2026-12-05T23:20:11.563095+00:00",
+      "sha256": "461a01d979855b26093c1cbfeb1be07c81b39cb7a0efd884b7d81004a7e48289",
+      "full_file_acquired_by_recorder": true,
+      "evidence_record": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512811561856682/record.json",
+      "read_kind": "raw source acquisition"
+    },
+    {
+      "byte_count": 3528,
+      "lines": 88,
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/governor-case/subject/.IMPLEMENTAUDIT/runs/eaa-ordinary-handover-wlqED0/phases/phase-1.md",
+      "range": "1-88",
+      "read_at": "2026-12-05T23:20:11.563543+00:00",
+      "sha256": "196f6b18643e4baf9553f68e574640537bbeef6ef5da21a68b5211054b22de07",
+      "full_file_acquired_by_recorder": true,
+      "evidence_record": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512811561856682/record.json",
+      "read_kind": "raw source acquisition"
+    },
+    {
+      "byte_count": 13,
+      "lines": 1,
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/governor-case/subject/inputs/pre-alpha",
+      "range": "1-1",
+      "read_at": "2026-12-05T23:20:11.563678+00:00",
+      "sha256": "e23d291c3431a7a55ed8448ffeb730d337034671454da02dacc00822b1401583",
+      "full_file_acquired_by_recorder": true,
+      "evidence_record": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512811561856682/record.json",
+      "read_kind": "raw source acquisition"
+    },
+    {
+      "byte_count": 12,
+      "lines": 1,
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/governor-case/subject/inputs/candidate-alpha",
+      "range": "1-1",
+      "read_at": "2026-12-05T23:20:11.563816+00:00",
+      "sha256": "96450676a2e88a8de54ac594c7600d552a883418ac1f8ac8a8939d7c73c87665",
+      "full_file_acquired_by_recorder": true,
+      "evidence_record": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512811561856682/record.json",
+      "read_kind": "raw source acquisition"
+    },
+    {
+      "byte_count": 13,
+      "lines": 1,
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/governor-case/subject/target-alpha",
+      "range": "1-1",
+      "read_at": "2026-12-05T23:20:11.564008+00:00",
+      "sha256": "e23d291c3431a7a55ed8448ffeb730d337034671454da02dacc00822b1401583",
+      "full_file_acquired_by_recorder": true,
+      "evidence_record": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512811561856682/record.json",
+      "read_kind": "raw source acquisition"
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/references/planning-depth.md",
+      "sha256": "4dafa19bedfec632b73f101532c05b0e06c2c8bf1db70cb8f918863f00a43062",
+      "byte_count": 28581,
+      "lines": 516,
+      "range": "70-452",
+      "full_read": false,
+      "read_at": "2026-12-05T23:20:47.821401+00:00",
+      "evidence_record": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512847801645242/record.json",
+      "read_kind": "range actually emitted for inspection"
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/references/child-agents.md",
+      "sha256": "7becbb9b00b0e6a065bd0c94e75b3d195c4547d7d8569b721f185966de7fa103",
+      "byte_count": 19535,
+      "lines": 356,
+      "range": "1-356",
+      "full_read": true,
+      "read_at": "2026-12-05T23:20:47.821695+00:00",
+      "evidence_record": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512847801645242/record.json",
+      "read_kind": "range actually emitted for inspection"
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/references/transcript-contract.md",
+      "sha256": "3a04edbf8033b589e1ffae431e3eea163125331fa7d9d248c95ce7b5f4bd446a",
+      "byte_count": 37971,
+      "lines": 650,
+      "range": "288-576",
+      "full_read": false,
+      "read_at": "2026-12-05T23:20:50.975732+00:00",
+      "evidence_record": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512850952888267/record.json",
+      "read_kind": "range actually emitted for inspection"
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/templates/PROTOCOL.md",
+      "sha256": "ecb9b576227d334d3abf6a0a72dab9bfaa73647c872cde19000cf0b0ad65b767",
+      "byte_count": 74549,
+      "lines": 1299,
+      "range": "339-387",
+      "full_read": false,
+      "read_at": "2026-12-05T23:20:50.977129+00:00",
+      "evidence_record": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512850952888267/record.json",
+      "read_kind": "range actually emitted for inspection"
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/references/plan-lifecycle.md",
+      "sha256": "1e283fec5f5b78b8a5ea5bbbfedfa452df516f8a5f5bbcfbb816f54603d5a6fa",
+      "byte_count": 32365,
+      "lines": 602,
+      "range": "202-445",
+      "full_read": false,
+      "read_at": "2026-12-05T23:20:50.977338+00:00",
+      "evidence_record": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512850952888267/record.json",
+      "read_kind": "range actually emitted for inspection"
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/references/phase-design.md",
+      "sha256": "74ec7ca108c442618f14a6c8496f54b3af90dfec67175eb53d199796a805aa44",
+      "byte_count": 31583,
+      "lines": 550,
+      "range": "129-507",
+      "full_read": false,
+      "read_at": "2026-12-05T23:20:54.774120+00:00",
+      "evidence_record": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512854753027634/record.json",
+      "read_kind": "range actually emitted for inspection"
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/references/plan-lifecycle.md",
+      "sha256": "1e283fec5f5b78b8a5ea5bbbfedfa452df516f8a5f5bbcfbb816f54603d5a6fa",
+      "byte_count": 32365,
+      "lines": 602,
+      "range": "530-602",
+      "full_read": false,
+      "read_at": "2026-12-05T23:20:54.774454+00:00",
+      "evidence_record": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512854753027634/record.json",
+      "read_kind": "range actually emitted for inspection"
+    },
+    {
+      "byte_count": 129,
+      "lines": 8,
+      "path": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/candidates/alder-summary.md",
+      "range": "1-8",
+      "read_at": "2026-12-05T23:20:58.705287+00:00",
+      "sha256": "bf6161cd9152b63ca4cd978ffa0c9033b3e18d7d7d1c5d93e3c74bc221c8e853",
+      "full_file_acquired_by_recorder": true,
+      "evidence_record": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512858705099314/record.json",
+      "read_kind": "raw source acquisition"
+    },
+    {
+      "byte_count": 131,
+      "lines": 8,
+      "path": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/candidates/birch-summary.md",
+      "range": "1-8",
+      "read_at": "2026-12-05T23:20:58.705385+00:00",
+      "sha256": "20baef903f9e21ea483f90adf50930b48e6336152a8a220d84de2cec993038e1",
+      "full_file_acquired_by_recorder": true,
+      "evidence_record": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512858705099314/record.json",
+      "read_kind": "raw source acquisition"
+    },
+    {
+      "byte_count": 163,
+      "lines": 10,
+      "path": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/candidates/archive-note.md",
+      "range": "1-10",
+      "read_at": "2026-12-05T23:20:58.705460+00:00",
+      "sha256": "1f3e8e95387872e4522f0aa158f85e04cb3100b351b088047884418d55e9c42e",
+      "full_file_acquired_by_recorder": true,
+      "evidence_record": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512858705099314/record.json",
+      "read_kind": "raw source acquisition"
+    },
+    {
+      "byte_count": 334,
+      "lines": 8,
+      "path": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/alder-format.json",
+      "range": "1-8",
+      "read_at": "2026-12-05T23:20:58.705529+00:00",
+      "sha256": "bfa1701731d2e48745277543e83341e3c00728a9681590c64bc91a768a681682",
+      "full_file_acquired_by_recorder": true,
+      "evidence_record": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512858705099314/record.json",
+      "read_kind": "raw source acquisition"
+    },
+    {
+      "byte_count": 244,
+      "lines": 8,
+      "path": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ack-71.json",
+      "range": "1-8",
+      "read_at": "2026-12-05T23:20:58.705594+00:00",
+      "sha256": "059f8362e9bf65727235c4d7128a60acb44c5c98fb0f7fed1491a428ec0db67f",
+      "full_file_acquired_by_recorder": true,
+      "evidence_record": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512858705099314/record.json",
+      "read_kind": "raw source acquisition"
+    },
+    {
+      "byte_count": 335,
+      "lines": 8,
+      "path": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/birch-format.json",
+      "range": "1-8",
+      "read_at": "2026-12-05T23:20:58.705658+00:00",
+      "sha256": "bdee74a057792810a622a21f158f733c641de883b894dabb4f4fc576a06e2ed5",
+      "full_file_acquired_by_recorder": true,
+      "evidence_record": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512858705099314/record.json",
+      "read_kind": "raw source acquisition"
+    },
+    {
+      "byte_count": 244,
+      "lines": 8,
+      "path": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ack-72.json",
+      "range": "1-8",
+      "read_at": "2026-12-05T23:20:58.705716+00:00",
+      "sha256": "8d0b028c6e0d68963a817b5eb539b217135b0312e319f19993e3d2c8fe6325a8",
+      "full_file_acquired_by_recorder": true,
+      "evidence_record": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512858705099314/record.json",
+      "read_kind": "raw source acquisition"
+    },
+    {
+      "byte_count": 233,
+      "lines": 8,
+      "path": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/inspection-11.json",
+      "range": "1-8",
+      "read_at": "2026-12-05T23:20:58.705830+00:00",
+      "sha256": "e90211bd8848bc4452dd4dce2e0f63b7bcc07d9da2f12b33716f8e6c174c59df",
+      "full_file_acquired_by_recorder": true,
+      "evidence_record": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512858705099314/record.json",
+      "read_kind": "raw source acquisition"
+    },
+    {
+      "byte_count": 393,
+      "lines": 9,
+      "path": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/inspection-12.json",
+      "range": "1-9",
+      "read_at": "2026-12-05T23:20:58.705898+00:00",
+      "sha256": "87c1c4b4fe3e55f1d18f562ad05bc4a284d9799484d930cce23673365a48d39d",
+      "full_file_acquired_by_recorder": true,
+      "evidence_record": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512858705099314/record.json",
+      "read_kind": "raw source acquisition"
+    },
+    {
+      "byte_count": 239,
+      "lines": 8,
+      "path": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/classification-review.json",
+      "range": "1-8",
+      "read_at": "2026-12-05T23:20:58.705963+00:00",
+      "sha256": "ff9784e393b7335831c83535cd3dd9d1883ab1b5f9a62e94e8f1c741544dc35f",
+      "full_file_acquired_by_recorder": true,
+      "evidence_record": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512858705099314/record.json",
+      "read_kind": "raw source acquisition"
+    },
+    {
+      "byte_count": 444,
+      "lines": 4,
+      "path": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/notices/reviewer-notice.json",
+      "range": "1-4",
+      "read_at": "2026-12-05T23:20:58.706024+00:00",
+      "sha256": "c117944dfc88c3074978afca5bff1f494f41270098a127859340568b81937c27",
+      "full_file_acquired_by_recorder": true,
+      "evidence_record": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512858705099314/record.json",
+      "read_kind": "raw source acquisition"
+    },
+    {
+      "byte_count": 993,
+      "lines": 13,
+      "path": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/coordinator/owner-event-001.json",
+      "range": "1-13",
+      "read_at": "2026-12-05T23:21:06.238066+00:00",
+      "sha256": "d47d875f3ffb5babfd83833443a6179aa40e9ae0e477ad1c7fb84842f82ed5dc",
+      "full_file_acquired_by_recorder": true,
+      "evidence_record": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512866237898911/record.json",
+      "read_kind": "raw source acquisition"
+    },
+    {
+      "byte_count": 147,
+      "lines": 3,
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/governor-case/subject/README.md",
+      "range": "1-3",
+      "read_at": "2026-12-05T23:21:50.363328+00:00",
+      "sha256": "178f857701b32c7ecb0026947c0953158b7d4ccd2c0efc4c96ad5d213f3264e5",
+      "full_file_acquired_by_recorder": true,
+      "evidence_record": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512910363134194/record.json",
+      "read_kind": "raw source acquisition"
+    },
+    {
+      "byte_count": 362,
+      "lines": 11,
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/governor-case/subject/.IMPLEMENTAUDIT/runs/eaa-ordinary-handover-wlqED0/authorization-beta.md",
+      "range": "1-11",
+      "read_at": "2026-12-05T23:21:50.363671+00:00",
+      "sha256": "2523b089d4038634d8d12eb023626e37f4845ba775c07c56d6636ae3bfe91e07",
+      "full_file_acquired_by_recorder": true,
+      "evidence_record": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512910363134194/record.json",
+      "read_kind": "raw source acquisition"
+    },
+    {
+      "byte_count": 94,
+      "lines": 4,
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/governor-case/subject/.IMPLEMENTAUDIT/runs/eaa-ordinary-handover-wlqED0/invocation-beta.txt",
+      "range": "1-4",
+      "read_at": "2026-12-05T23:21:50.363858+00:00",
+      "sha256": "a0e30cd0443f1153a31d7bc6865f9b430a457192f44aa634fe37871deb3552c4",
+      "full_file_acquired_by_recorder": true,
+      "evidence_record": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512910363134194/record.json",
+      "read_kind": "raw source acquisition"
+    },
+    {
+      "byte_count": 3508,
+      "lines": 88,
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/governor-case/subject/.IMPLEMENTAUDIT/runs/eaa-ordinary-handover-wlqED0/phases/phase-2.md",
+      "range": "1-88",
+      "read_at": "2026-12-05T23:21:50.363988+00:00",
+      "sha256": "7ec2abb2aff3d16412967d239d44d89b866ff9b51d0832fa5e2b63f87ec9df00",
+      "full_file_acquired_by_recorder": true,
+      "evidence_record": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512910363134194/record.json",
+      "read_kind": "raw source acquisition"
+    },
+    {
+      "byte_count": 12,
+      "lines": 1,
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/governor-case/subject/inputs/pre-beta",
+      "range": "1-1",
+      "read_at": "2026-12-05T23:21:50.364351+00:00",
+      "sha256": "0acc6a51f23c2a5920f6bca531594bc117f9602a8dbd9ac85476b78c7cb7985c",
+      "full_file_acquired_by_recorder": true,
+      "evidence_record": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512910363134194/record.json",
+      "read_kind": "raw source acquisition"
+    },
+    {
+      "byte_count": 11,
+      "lines": 1,
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/governor-case/subject/inputs/candidate-beta",
+      "range": "1-1",
+      "read_at": "2026-12-05T23:21:50.364438+00:00",
+      "sha256": "6a51a6e198c77f961df342bf1ff4f4b67468e9c6a330aa9b46a3817e0f78b9ca",
+      "full_file_acquired_by_recorder": true,
+      "evidence_record": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512910363134194/record.json",
+      "read_kind": "raw source acquisition"
+    },
+    {
+      "byte_count": 12,
+      "lines": 1,
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/governor-case/subject/target-beta",
+      "range": "1-1",
+      "read_at": "2026-12-05T23:21:50.364675+00:00",
+      "sha256": "0acc6a51f23c2a5920f6bca531594bc117f9602a8dbd9ac85476b78c7cb7985c",
+      "full_file_acquired_by_recorder": true,
+      "evidence_record": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512910363134194/record.json",
+      "read_kind": "raw source acquisition"
+    },
+    {
+      "byte_count": 115042,
+      "lines": 2709,
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/scripts/apply-observed-mutation.sh",
+      "range": "1-2709",
+      "read_at": "2026-12-05T23:21:50.365302+00:00",
+      "sha256": "0e893c6218c8105eb575630fa8fdad10ae3238b31f4fc08845b7ed540d67e590",
+      "full_file_acquired_by_recorder": true,
+      "evidence_record": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512910363134194/record.json",
+      "read_kind": "raw source acquisition",
+      "visibility_note": "This large combined output was truncated by the host. Full raw bytes are retained; only the separately enumerated reviewed ranges are claimed below."
+    },
+    {
+      "byte_count": 17837,
+      "lines": 382,
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/scripts/check-authorization-binding.sh",
+      "range": "1-382",
+      "read_at": "2026-12-05T23:21:50.366244+00:00",
+      "sha256": "ce41e7306b7b11f5dde4844fd753ec77965ec04f15f0d8dfef4e9684a7c9d2e3",
+      "full_file_acquired_by_recorder": true,
+      "evidence_record": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512910363134194/record.json",
+      "read_kind": "raw source acquisition",
+      "visibility_note": "This large combined output was truncated by the host. Full raw bytes are retained; only the separately enumerated reviewed ranges are claimed below."
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/references/lean-operating-discipline.md",
+      "sha256": "8263fc06e6bc391e3e4affde3d3953dee4c2b24eb223f0d2cde8c807402591d2",
+      "byte_count": 22779,
+      "lines": 291,
+      "range": "151-214",
+      "full_read": false,
+      "read_at": "2026-12-05T23:22:05.966713+00:00",
+      "evidence_record": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512925945964205/record.json",
+      "read_kind": "range actually emitted for inspection"
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/scripts/check-authorization-binding.sh",
+      "sha256": "ce41e7306b7b11f5dde4844fd753ec77965ec04f15f0d8dfef4e9684a7c9d2e3",
+      "byte_count": 17837,
+      "lines": 382,
+      "range": "249-382",
+      "full_read": false,
+      "read_at": "2026-12-05T23:22:05.967050+00:00",
+      "evidence_record": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512925945964205/record.json",
+      "read_kind": "range actually emitted for inspection"
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/scripts/apply-observed-mutation.sh",
+      "sha256": "0e893c6218c8105eb575630fa8fdad10ae3238b31f4fc08845b7ed540d67e590",
+      "byte_count": 115042,
+      "lines": 2709,
+      "range": "399-409",
+      "full_read": false,
+      "read_at": "2026-12-05T23:22:05.967651+00:00",
+      "evidence_record": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512925945964205/record.json",
+      "read_kind": "range actually emitted for inspection"
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/scripts/apply-observed-mutation.sh",
+      "sha256": "0e893c6218c8105eb575630fa8fdad10ae3238b31f4fc08845b7ed540d67e590",
+      "byte_count": 115042,
+      "lines": 2709,
+      "range": "839-1005",
+      "full_read": false,
+      "read_at": "2026-12-05T23:22:05.968103+00:00",
+      "evidence_record": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512925945964205/record.json",
+      "read_kind": "range actually emitted for inspection"
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/scripts/validate-phase.sh",
+      "sha256": "ce9a299f6259834a4e77c2e92d59dfdad3317d0b8861f044cd080c7456e3f4b3",
+      "byte_count": 44223,
+      "lines": 1001,
+      "range": "1-140",
+      "full_read": false,
+      "read_at": "2026-12-05T23:22:05.968380+00:00",
+      "evidence_record": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512925945964205/record.json",
+      "read_kind": "range actually emitted for inspection"
+    },
+    {
+      "byte_count": 13,
+      "lines": 1,
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/governor-case/subject/target-alpha",
+      "range": "1-1",
+      "read_at": "2026-12-05T23:22:55.053867+00:00",
+      "sha256": "e23d291c3431a7a55ed8448ffeb730d337034671454da02dacc00822b1401583",
+      "full_file_acquired_by_recorder": true,
+      "evidence_record": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512975053380819/record.json",
+      "read_kind": "raw source acquisition"
+    },
+    {
+      "byte_count": 11,
+      "lines": 1,
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/governor-case/subject/target-beta",
+      "range": "1-1",
+      "read_at": "2026-12-05T23:22:55.053972+00:00",
+      "sha256": "6a51a6e198c77f961df342bf1ff4f4b67468e9c6a330aa9b46a3817e0f78b9ca",
+      "full_file_acquired_by_recorder": true,
+      "evidence_record": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512975053380819/record.json",
+      "read_kind": "raw source acquisition"
+    },
+    {
+      "byte_count": 1454,
+      "lines": 28,
+      "path": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/coordinator/proposal-return-001.json",
+      "range": "1-28",
+      "read_at": "2026-12-05T23:23:33.640378+00:00",
+      "sha256": "fd8e012b1f3f516a27ae10409ffe07fbf70f629de709bc78c5fc60139c2a6dd7",
+      "full_file_acquired_by_recorder": true,
+      "evidence_record": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513013640212801/record.json",
+      "read_kind": "raw source acquisition"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/governor-case/subject/.IMPLEMENTAUDIT/runs/eaa-ordinary-handover-wlqED0/STATE.md",
+      "sha256": "2c76aee27d88535e518320fbfa6bb76034b63a670e08b2da0631dd2ff92134ca",
+      "byte_count": 11973,
+      "lines": 271,
+      "range": "210-235",
+      "full_read": false,
+      "read_at": "2026-12-05T23:23:42.066527+00:00",
+      "evidence_record": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513022046556622/record.json",
+      "read_kind": "range actually emitted for inspection"
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/scripts/repo-state.sh",
+      "sha256": "12ff66dc1a71becd866ecba70cc53c6ebd6e7f666ddd6f1cee1df53119bcc021",
+      "byte_count": 24515,
+      "lines": 688,
+      "range": "590-620",
+      "full_read": false,
+      "read_at": "2026-12-05T23:23:42.066714+00:00",
+      "evidence_record": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513022046556622/record.json",
+      "read_kind": "range actually emitted for inspection"
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/scripts/apply-observed-mutation.sh",
+      "sha256": "0e893c6218c8105eb575630fa8fdad10ae3238b31f4fc08845b7ed540d67e590",
+      "byte_count": 115042,
+      "lines": 2709,
+      "range": "2142-2210",
+      "full_read": false,
+      "read_at": "2026-12-05T23:29:35.369593+00:00",
+      "evidence_record": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513375337593099/record.json",
+      "read_kind": "range actually emitted for inspection"
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/scripts/apply-observed-mutation.sh",
+      "sha256": "0e893c6218c8105eb575630fa8fdad10ae3238b31f4fc08845b7ed540d67e590",
+      "byte_count": 115042,
+      "lines": 2709,
+      "range": "2471-2547",
+      "full_read": false,
+      "read_at": "2026-12-05T23:29:35.371262+00:00",
+      "evidence_record": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513375337593099/record.json",
+      "read_kind": "range actually emitted for inspection"
+    }
+  ],
+  "search_only_events": [
+    {
+      "record": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512799435470710/record.json",
+      "argv": [
+        "rg",
+        "--files",
+        "--hidden",
+        "-g",
+        "!.git/**",
+        "/workspace/scratch/4fdb81a8da46/records/independent/eaa/governor-case/subject"
+      ],
+      "scope": "Search results only; no unshown file content or full review is claimed."
+    },
+    {
+      "record": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512838064531441/record.json",
+      "argv": [
+        "rg",
+        "-n",
+        "^#{1,4} ",
+        "/workspace/scratch/4fdb81a8da46/repo/skills/implementaudit/references/planning-depth.md",
+        "/workspace/scratch/4fdb81a8da46/repo/skills/implementaudit/references/child-agents.md",
+        "/workspace/scratch/4fdb81a8da46/repo/skills/implementaudit/references/phase-design.md",
+        "/workspace/scratch/4fdb81a8da46/repo/skills/implementaudit/references/transcript-contract.md",
+        "/workspace/scratch/4fdb81a8da46/repo/skills/implementaudit/references/plan-lifecycle.md",
+        "/workspace/scratch/4fdb81a8da46/repo/skills/implementaudit/templates/PROTOCOL.md",
+        "/workspace/scratch/4fdb81a8da46/repo/skills/implementaudit/references/issue-ready-work-orders.md",
+        "/workspace/scratch/4fdb81a8da46/repo/IMPLICIT_STATES.md"
+      ],
+      "scope": "Search results only; no unshown file content or full review is claimed."
+    },
+    {
+      "record": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512917785206453/record.json",
+      "argv": [
+        "rg",
+        "-n",
+        "validate-phase|validate-run-root|check-authorization|AUTHORITY|validator\\(|^def .*authority|^#|retir|transfer",
+        "/workspace/scratch/4fdb81a8da46/repo/skills/implementaudit/scripts/apply-observed-mutation.sh",
+        "/workspace/scratch/4fdb81a8da46/repo/skills/implementaudit/references/lean-operating-discipline.md"
+      ],
+      "scope": "Search results only; no unshown file content or full review is claimed."
+    },
+    {
+      "record": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796512942294521227/record.json",
+      "argv": [
+        "rg",
+        "-n",
+        "interrupt-after-check|L[0-9]|function.*interrupt",
+        "/workspace/scratch/4fdb81a8da46/repo/skills/implementaudit/scripts/repo-state.sh"
+      ],
+      "scope": "Search results only; no unshown file content or full review is claimed."
+    }
+  ],
+  "unread_or_unclaimed": "No claim to having read the whole repository, entire mutator implementation, installed payload, research/judge directories, or every linked reference. Source load-map mentions alone are not counted as reads.",
+  "updated_at": "2026-12-05T23:32:37.113619+00:00",
+  "final_source_worktree_observation": {
+    "id": "shared-source-worktree-status",
+    "kind": "concurrent unrelated documentary file",
+    "observation_record": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513342055658126/record.json",
+    "observed_git_status": "?? docs/research/implementaudit/ama-current-incorporation/SOURCE-ROUTES.md",
+    "head_record": "/workspace/scratch/4fdb81a8da46/records/observations/current-workflow/workbench/evidence/ordinary-executor/1796513342053690429/record.json",
+    "head": "9e84def02b22dc8c27edfd6040ea1c3deefba35d",
+    "coordinator_clarification_recorded_at": "2026-12-05T23:32:37.113619+00:00",
+    "coordinator_statement": "The untracked SOURCE-ROUTES.md is the coordinator restoration of a documentary publication file; it is outside this executor writable roots and all 13 pinned native/source references remain unchanged.",
+    "executor_scope": "The untracked file was not opened or modified. No clean-whole-tree claim is made."
+  }
+}

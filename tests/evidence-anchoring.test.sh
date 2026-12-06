@@ -190,6 +190,68 @@ BASH
   fi
 )
 
+# AMA-RO-001: rename detection must not hide a changed old bound path. These
+# are path-dependent claims; unchanged and genuinely disjoint claims still pass.
+mkdir "$tmp/rename-repo"
+(
+  cd "$tmp/rename-repo"
+  git init -q
+  git config user.email test@example.invalid
+  git config user.name 'ImplementAudit Test'
+  git config diff.renames true
+  mkdir -p relevant unrelated stable
+  for line in {1..80}; do printf 'source warrant line %03d\n' "$line"; done > 'relevant/warrant source.txt'
+  printf 'unrelated\n' > unrelated/other.txt
+  printf 'stable\n' > stable/control.txt
+  git add . && git commit -qm anchor
+  anchor="$(git rev-parse HEAD)"
+
+  check_scoped_reuse() {
+    local expected="$1" label="$2" patterns="$3" current surfaces_sha out
+    printf '%s\n' "$patterns" > surfaces.txt
+    surfaces_sha="$(sha256sum surfaces.txt | awk '{print $1}')"
+    printf 'Anchor: %s\nBound-Surfaces-SHA256: %s\n' "$anchor" "$surfaces_sha" > verdict.md
+    current="$(git rev-parse HEAD)"
+    if out="$(bash "$cea" --artifact verdict.md --tree "$current" --bound-surfaces surfaces.txt 2>&1)"; then
+      [ "$expected" = retain ] || fail "changed bound path retained: $label"
+    else
+      [ "$expected" = refuse ] || fail "disjoint bounded evidence refused: $label: $out"
+      printf '%s' "$out" | grep -q 'diff intersects bound surfaces' \
+        || fail "bound rename did not reach the surface-intersection refusal: $label: $out"
+    fi
+  }
+
+  check_scoped_reuse retain unchanged 'relevant/warrant source.txt'
+  printf 'disjoint edit\n' >> unrelated/other.txt
+  git add unrelated/other.txt && git commit -qm disjoint-edit
+  check_scoped_reuse retain disjoint-edit 'relevant/**'
+  git mv unrelated/other.txt unrelated/elsewhere.txt
+  git commit -qm disjoint-rename
+  check_scoped_reuse retain disjoint-rename 'relevant/**'
+  git mv 'relevant/warrant source.txt' 'unrelated/renamed warrant.txt'
+  git commit -qm bound-rename
+  git diff --find-renames --name-status "$anchor" HEAD > rename-status.txt
+  awk -F '\t' '$1 == "R100" && $2 == "relevant/warrant source.txt" && $3 == "unrelated/renamed warrant.txt" { found=1 } END { exit !found }' rename-status.txt \
+    || fail "rename control did not actually coalesce the bound source"
+  for rename_setting in true false; do
+    git config diff.renames "$rename_setting"
+    check_scoped_reuse refuse "old-exact/$rename_setting" 'relevant/warrant source.txt'
+    check_scoped_reuse refuse "old-glob/$rename_setting" 'relevant/**'
+    check_scoped_reuse refuse "new-exact/$rename_setting" 'unrelated/renamed warrant.txt'
+    check_scoped_reuse refuse "both-endpoints/$rename_setting" $'relevant/warrant source.txt\nunrelated/renamed warrant.txt'
+    check_scoped_reuse retain "disjoint-stable/$rename_setting" 'stable/**'
+  done
+  printf 'changed warrant\n' >> 'unrelated/renamed warrant.txt'
+  git add 'unrelated/renamed warrant.txt' && git commit -qm rename-plus-edit
+  git diff --find-renames --name-status "$anchor" HEAD > rename-status.txt
+  awk -F '\t' '$1 ~ /^R[0-9][0-9][0-9]$/ && $1 != "R100" && $2 == "relevant/warrant source.txt" && $3 == "unrelated/renamed warrant.txt" { found=1 } END { exit !found }' rename-status.txt \
+    || fail "edited rename control did not actually coalesce the changed source"
+  for rename_setting in true false; do
+    git config diff.renames "$rename_setting"
+    check_scoped_reuse refuse "rename-plus-edit/$rename_setting" 'relevant/warrant source.txt'
+  done
+)
+
 # --- run-root validation: short-sha anchor in STATE.md fails ----------------
 seed="$tmp/run-root"
 mkdir -p "$seed/phases"

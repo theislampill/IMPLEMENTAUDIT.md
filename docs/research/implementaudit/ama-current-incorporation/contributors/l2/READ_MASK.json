@@ -1,0 +1,2062 @@
+{
+  "status": "CONTRIBUTOR_COMPLETE_NOT_ACCEPTANCE",
+  "scope": "AMA-L2 EMAS001–EMAS076",
+  "acceptance": false,
+  "source_exposure": "Full own-lineage science and prior author/reviewer assessments visible. No independent accepting judgment or independence-by-role/count is claimed.",
+  "interpretation": "Semantic receiving is separate from availability, byte verification, execution, external primary-body reading and accepting authority. Every available milestone member is classified below; unexamined helpers remain unexamined.",
+  "launch": [
+    {
+      "path": "ama-launch/AMA-Standalone-Executor-Commission.md",
+      "bytes": 50080,
+      "sha256": "3cef7785166f4b0f0ab12f75a1d5c130c9ce8a7c902a828dffd3ea4b975501aa",
+      "semantic_state": "FULL_DIRECT_READ",
+      "scope": "Complete active commission/review instruction received."
+    },
+    {
+      "path": "ama-launch/AMA-Independent-Final-Review.md",
+      "bytes": 18806,
+      "sha256": "e3fff12bdbc9ab7118dae7976a3f97e2e27be74f0bc99adbeaf2c6fc7b7237ae",
+      "semantic_state": "FULL_DIRECT_READ",
+      "scope": "Complete active commission/review instruction received."
+    }
+  ],
+  "milestone_identity": {
+    "path": "ama-sources/L2/MILESTONE_MANIFEST.json",
+    "bytes": 45143,
+    "sha256": "2ef170e25f612637607573df8fc57653b6fe0d34bdf9e91b5188fdab562ea97f"
+  },
+  "milestone_payload_count": 203,
+  "milestone_semantic_state_counts": {
+    "AVAILABLE_NOT_SEMANTICALLY_READ": 148,
+    "FULL_METADATA_SEMANTIC_READ": 2,
+    "FULL_SEMANTIC_EXACT_PROJECTION": 46,
+    "DERIVED_DIFF_NOT_DIRECTLY_READ": 1,
+    "FULL_DIRECT_READ": 3,
+    "CUSTODY_METADATA_ONLY": 1,
+    "NONINVENTORY_METADATA_FULL_READ": 2
+  },
+  "milestone_payloads": [
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/controller/AMA-L2_ADVERSARIAL_RECEIVING_r1.json",
+      "bytes": 3313,
+      "sha256": "3d7ee2d8b0ecab90cc6fa475651616fa485db8b27b117e6346a40578bc0c5573",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/controller/AMA-L2_AUTHOR_RECEIVING_r1.json",
+      "bytes": 1581,
+      "sha256": "49d6f3623d7d0a6bbacab92b29238cf1f1d4f10544528332de1b57378d5be8f9",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/controller/AMA-L2_FIDELITY_RECEIVING_r1.json",
+      "bytes": 3614,
+      "sha256": "81650d7fdc88489abcfbe71287dca00aeb245d2e81acc6d4940c82a9623b36ba",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/controller/COHORT_B_EXECUTOR_RECEIPT.json",
+      "bytes": 5184,
+      "sha256": "2ed28c311e118349b3a859f2698450e10d7600b2c690825809b5511d5e526a54",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/controller/PROMPT_REVIEW_RECEIVING.json",
+      "bytes": 944,
+      "sha256": "1fbac03de670f5148c43bcb657f96295b9c1577c89c15eb1d67be580cc123630",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/controller/dispatch/AMA-L2_adversarial_r1.json",
+      "bytes": 589,
+      "sha256": "aa0c979110a74be805a16dc421d4b2f1dada30fc2910f1dc55e18a0afcd61abe",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/controller/dispatch/AMA-L2_adversarial_r1_ACTIVATION.json",
+      "bytes": 709,
+      "sha256": "126ecae45c53cfc643f2047295282daa3368e08f459bc325aefd1e071b82f3a0",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/controller/dispatch/AMA-L2_fidelity_r1.json",
+      "bytes": 576,
+      "sha256": "57b8f1fc70be2969e57161e495f29d0f8194fa207f4e7f6470d4f0ae4cb37fc0",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/controller/dispatch/AMA-L2_fidelity_r1_ACTIVATION.json",
+      "bytes": 709,
+      "sha256": "be1a7252cd8b2d9aa337c3cea704de02c7c6fd071e0f09b51a5d3cce24610192",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/controller/dispatch/AMA-L2_r1.json",
+      "bytes": 2056,
+      "sha256": "726225230bfa0a359d0a2c27ba07e83fe5530b2846504e7a4138ab189939503f",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/controller/dispatch/AMA-L2_r1_ACTIVATION.json",
+      "bytes": 562,
+      "sha256": "8d2f72a08f26db2b86ae8838d1e154aa2caa60c13eac966fb554ff3867cd1df3",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/prompts/ADAPTATION_GENERIC_EXCERPT_RECEIPT.json",
+      "bytes": 749,
+      "sha256": "8574ad3de80b63813c1fa047e03b5c225d47f9ba9989356c9d50d96c0a328dbe",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/prompts/ADAPTATION_GENERIC_EXCERPT_v1.md",
+      "bytes": 3761,
+      "sha256": "91816d508212a02248cca69b8e482a2895338ccb3a381bf8201567c77d99d4a4",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/prompts/AMA-L2_COMMISSION_v1.md",
+      "bytes": 21811,
+      "sha256": "b3f5162eac36fad08fd3152fdd99d0c00b8331f10de2c86ace257bf59d48a191",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/prompts/AMA-L2_INPUTS_v1.json",
+      "bytes": 14425,
+      "sha256": "d0037d980aac25ae650500771923bace687e39ee225f1da782da40224b1bea3c",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/prompts/COMMON_LINEAGE_CONTRACT_v1.md",
+      "bytes": 17823,
+      "sha256": "e6b26cd5474b1831692be721688138a90f6d0bc5b34dd40c3c6be8deab9d611d",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/prompts/DISCIPLINE_MODULES_v1.json",
+      "bytes": 25234,
+      "sha256": "85f1f4d83e171b40b519e161babd30fe3e4bedae4c5c2b907a49cbbbb336a668",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/qualifications/AMA-L2/r1/BOUND_INPUT_IDENTITIES.json",
+      "bytes": 7109,
+      "sha256": "ddf63083cca70efdce7e7dfc6a26ad8f57e848065dbefafaa8d8ac377114dcb0",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/qualifications/AMA-L2/r1/DEPENDENCY_MAP.json",
+      "bytes": 10485,
+      "sha256": "e9c31b9707166964449fb796368256f5919e8294fc522857fcf5cb8e20e6d0d7",
+      "semantic_state": "FULL_METADATA_SEMANTIC_READ",
+      "scope": "Complete qualification or dependency record read. Its custody/qualification assertions do not confer independent research reading, present implementation or this lane acceptance.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/qualifications/AMA-L2/r1/HANDOFF.md",
+      "bytes": 4283,
+      "sha256": "aaf99625e1421bb5bb4d672597a0946106a52a9b9aa84d01b18f410e70f24191",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/qualifications/AMA-L2/r1/PROPOSED_MASTER_DELTA.json",
+      "bytes": 1604,
+      "sha256": "a4ed6cb5137380d4433e7016279b42a3b1ee8453f48d4d77ec171db704f1723b",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/qualifications/AMA-L2/r1/PUBLICATION_LOCATOR_DIRECTIONS.json",
+      "bytes": 1817,
+      "sha256": "e1f81b9f34e14c7ee3bed3358840102c741e91f848ed83722b526dd6ce1eb6b9",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/qualifications/AMA-L2/r1/QUALIFICATION_RECEIPT.json",
+      "bytes": 8339,
+      "sha256": "5dbfd4b68dca9a3aa52fef7b9090bb991963e39a37d24de9b8125c09d347cffc",
+      "semantic_state": "FULL_METADATA_SEMANTIC_READ",
+      "scope": "Complete qualification or dependency record read. Its custody/qualification assertions do not confer independent research reading, present implementation or this lane acceptance.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/research/AMA-L2/r1/ADAPTER.json",
+      "bytes": 4941,
+      "sha256": "c08e04936a10b5c16514278c13a29b9b55307beae2062bc104ca5aefe7656150",
+      "semantic_state": "FULL_SEMANTIC_EXACT_PROJECTION",
+      "scope": "All unique scalar semantics and short values read; exact prior-read aliases bound to original JSON pointers. Full unique object-key schemas, top-level relationships and empty-container patterns read. Original scalar occurrence identity verified mechanically. Repeated aliases are not claimed as independent rereads.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/research/AMA-L2/r1/AUTHOR_CHANGE_SUMMARY.json",
+      "bytes": 5493,
+      "sha256": "26c549d8e3524e69ff479a4f36a00794d4addf55c8dc906b8d7cc2de2d5edf37",
+      "semantic_state": "FULL_SEMANTIC_EXACT_PROJECTION",
+      "scope": "All unique scalar semantics and short values read; exact prior-read aliases bound to original JSON pointers. Full unique object-key schemas, top-level relationships and empty-container patterns read. Original scalar occurrence identity verified mechanically. Repeated aliases are not claimed as independent rereads.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/research/AMA-L2/r1/AUTHOR_FREEZE.json",
+      "bytes": 993,
+      "sha256": "bbdf7e261b5c20fbf071fd317e2ec00d3d19fc52534981ba5ef14fe5bed0cc8b",
+      "semantic_state": "FULL_SEMANTIC_EXACT_PROJECTION",
+      "scope": "All unique scalar semantics and short values read; exact prior-read aliases bound to original JSON pointers. Full unique object-key schemas, top-level relationships and empty-container patterns read. Original scalar occurrence identity verified mechanically. Repeated aliases are not claimed as independent rereads.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/research/AMA-L2/r1/AUTHOR_SELF_CHECK.json",
+      "bytes": 9411,
+      "sha256": "ed3787c0d058792b6aeea55d671487ffe80b67986fac996ad9c56c849e1d0733",
+      "semantic_state": "FULL_SEMANTIC_EXACT_PROJECTION",
+      "scope": "All unique scalar semantics and short values read; exact prior-read aliases bound to original JSON pointers. Full unique object-key schemas, top-level relationships and empty-container patterns read. Original scalar occurrence identity verified mechanically. Repeated aliases are not claimed as independent rereads.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/research/AMA-L2/r1/AUTHOR_SELF_CRITIQUE.md",
+      "bytes": 5013,
+      "sha256": "38146c934bc5fdbde83851ff17cc664e64493315feae66ceeaecda7d0b308200",
+      "semantic_state": "FULL_SEMANTIC_EXACT_PROJECTION",
+      "scope": "All unique projected lines and underlying aliased scalar semantics read; exact line-by-line reconstruction verified. No fuzzy/template-normalization credit.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/research/AMA-L2/r1/COMMON_ENVELOPE.json",
+      "bytes": 48937,
+      "sha256": "d392ad8f5ab3f26db879ea32bb2be8f9c70b7c989b37382672bb1a68d522ab7d",
+      "semantic_state": "FULL_SEMANTIC_EXACT_PROJECTION",
+      "scope": "All unique scalar semantics and short values read; exact prior-read aliases bound to original JSON pointers. Full unique object-key schemas, top-level relationships and empty-container patterns read. Original scalar occurrence identity verified mechanically. Repeated aliases are not claimed as independent rereads.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/research/AMA-L2/r1/COMPOSITION_CHALLENGES.json",
+      "bytes": 31543,
+      "sha256": "6cd2e113aa20056156c055867445a747defa50b4cd863a17410139942f6fc25d",
+      "semantic_state": "FULL_SEMANTIC_EXACT_PROJECTION",
+      "scope": "All unique scalar semantics and short values read; exact prior-read aliases bound to original JSON pointers. Full unique object-key schemas, top-level relationships and empty-container patterns read. Original scalar occurrence identity verified mechanically. Repeated aliases are not claimed as independent rereads.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/research/AMA-L2/r1/CRITICISM_REQUALIFICATION.json",
+      "bytes": 28523,
+      "sha256": "17692f27170a4e0b3b6a5bda580118c8c3c69a61dd59771554cc75407b043953",
+      "semantic_state": "FULL_SEMANTIC_EXACT_PROJECTION",
+      "scope": "All unique scalar semantics and short values read; exact prior-read aliases bound to original JSON pointers. Full unique object-key schemas, top-level relationships and empty-container patterns read. Original scalar occurrence identity verified mechanically. Repeated aliases are not claimed as independent rereads.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/research/AMA-L2/r1/EXTERNAL_SOURCE_DEPENDENCIES.json",
+      "bytes": 22658,
+      "sha256": "e096ef5cc7b8edbfe8369e596557ae1c07a1e18382609ea5a03f626eb424e120",
+      "semantic_state": "FULL_SEMANTIC_EXACT_PROJECTION",
+      "scope": "All unique scalar semantics and short values read; exact prior-read aliases bound to original JSON pointers. Full unique object-key schemas, top-level relationships and empty-container patterns read. Original scalar occurrence identity verified mechanically. Repeated aliases are not claimed as independent rereads.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/research/AMA-L2/r1/GENEALOGY_REQUALIFICATION.json",
+      "bytes": 76149,
+      "sha256": "03e227f1906aa391c5b854ad8f1cadbb5dd6b1f2addedaa78a0b5288b3ea8c99",
+      "semantic_state": "FULL_SEMANTIC_EXACT_PROJECTION",
+      "scope": "All unique scalar semantics and short values read; exact prior-read aliases bound to original JSON pointers. Full unique object-key schemas, top-level relationships and empty-container patterns read. Original scalar occurrence identity verified mechanically. Repeated aliases are not claimed as independent rereads.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/research/AMA-L2/r1/INPUT_VERIFICATION.json",
+      "bytes": 5640,
+      "sha256": "4140dc2070d8ae40db08ad0a1c31b2fcd1e9e5480b84ec2a27736c95fc80924d",
+      "semantic_state": "FULL_SEMANTIC_EXACT_PROJECTION",
+      "scope": "All unique scalar semantics and short values read; exact prior-read aliases bound to original JSON pointers. Full unique object-key schemas, top-level relationships and empty-container patterns read. Original scalar occurrence identity verified mechanically. Repeated aliases are not claimed as independent rereads.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/research/AMA-L2/r1/NATIVE_FIELD_CHANGES.json",
+      "bytes": 191148,
+      "sha256": "25e864e7e25ed402cf9094da5d9564489066b363ac601158d7d942d16e1eb17e",
+      "semantic_state": "FULL_SEMANTIC_EXACT_PROJECTION",
+      "scope": "All unique scalar semantics and short values read; exact prior-read aliases bound to original JSON pointers. Full unique object-key schemas, top-level relationships and empty-container patterns read. Original scalar occurrence identity verified mechanically. Repeated aliases are not claimed as independent rereads.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/research/AMA-L2/r1/NATIVE_TEXT_CHANGES.diff",
+      "bytes": 75968,
+      "sha256": "26326ad28d1d7db83257ee4f6d0973a3317eca8e3a963379959020a6366d3dd6",
+      "semantic_state": "DERIVED_DIFF_NOT_DIRECTLY_READ",
+      "scope": "Original and selected Markdown bodies completely received through own exact projections; raw diff transport not separately read or executed.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/research/AMA-L2/r1/PROPERTY_REQUALIFICATION.json",
+      "bytes": 120146,
+      "sha256": "136fed464786d43d0cb0f5df16713a6ae6a3386c558945c44596faacadcbdd5e",
+      "semantic_state": "FULL_SEMANTIC_EXACT_PROJECTION",
+      "scope": "All unique scalar semantics and short values read; exact prior-read aliases bound to original JSON pointers. Full unique object-key schemas, top-level relationships and empty-container patterns read. Original scalar occurrence identity verified mechanically. Repeated aliases are not claimed as independent rereads.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/research/AMA-L2/r1/READING_AND_SCOPE.md",
+      "bytes": 11820,
+      "sha256": "5482588d3db7589f1500692e4f508056407f004f58d3425deab40864c83d7ef9",
+      "semantic_state": "FULL_SEMANTIC_EXACT_PROJECTION",
+      "scope": "All unique projected lines and underlying aliased scalar semantics read; exact line-by-line reconstruction verified. No fuzzy/template-normalization credit.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/research/AMA-L2/r1/REQUALIFICATION_REPORT.md",
+      "bytes": 39625,
+      "sha256": "8d685e15609799c23bc47b6f7c0a8562a7a3fbe2f1524f249e89e79fe43292e3",
+      "semantic_state": "FULL_DIRECT_READ",
+      "scope": "Complete report received in consecutive non-clipped displays; author/reviewer assertions remain attributed, not accepting judgment by this lane.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/research/AMA-L2/r1/REVIEW_HANDOFF.md",
+      "bytes": 5324,
+      "sha256": "652bc41a976b19e1dc3d9f639d9995fa63b53b5f9b1aa70c98a49caddbdd9304",
+      "semantic_state": "FULL_SEMANTIC_EXACT_PROJECTION",
+      "scope": "All unique projected lines and underlying aliased scalar semantics read; exact line-by-line reconstruction verified. No fuzzy/template-normalization credit.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/research/AMA-L2/r1/SCIENTIFIC_CONTROLS.json",
+      "bytes": 4366,
+      "sha256": "4950381d0ddcb73ab211f5b241c25dd7d5a723d4f62740559d742df66b7f6623",
+      "semantic_state": "FULL_SEMANTIC_EXACT_PROJECTION",
+      "scope": "All unique scalar semantics and short values read; exact prior-read aliases bound to original JSON pointers. Full unique object-key schemas, top-level relationships and empty-container patterns read. Original scalar occurrence identity verified mechanically. Repeated aliases are not claimed as independent rereads.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/research/AMA-L2/r1/SCIENTIFIC_SUBJECT.json",
+      "bytes": 42408,
+      "sha256": "791620825f2a382e291f05befea096a5eda481f0b9d7b99dc5f7363f7784c0ed",
+      "semantic_state": "CUSTODY_METADATA_ONLY",
+      "scope": "Subject identity, population and binding scope received. All 54 payload/helper bodies are not claimed read by this lane.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/research/AMA-L2/r1/SOURCE_ASSESSMENTS.md",
+      "bytes": 26737,
+      "sha256": "b025f69dcb8e05519891e01b4b7acb7df1b46e5eaad7d5bffa43e0b01c7064c8",
+      "semantic_state": "FULL_SEMANTIC_EXACT_PROJECTION",
+      "scope": "All unique projected lines and underlying aliased scalar semantics read; exact line-by-line reconstruction verified. No fuzzy/template-normalization credit.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/research/AMA-L2/r1/SOURCE_REQUALIFICATION.json",
+      "bytes": 160793,
+      "sha256": "0d72fcd0e16c4abba2143d61fa56434231aa534267631354283e8ab53b630af7",
+      "semantic_state": "FULL_SEMANTIC_EXACT_PROJECTION",
+      "scope": "All unique scalar semantics and short values read; exact prior-read aliases bound to original JSON pointers. Full unique object-key schemas, top-level relationships and empty-container patterns read. Original scalar occurrence identity verified mechanically. Repeated aliases are not claimed as independent rereads.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/research/AMA-L2/r1/TOPIC_REQUALIFICATION.json",
+      "bytes": 23676,
+      "sha256": "992e53a423a541f3d1f89635f495ef9206502c9c6c8ce9ed45c87a43a94182ee",
+      "semantic_state": "FULL_SEMANTIC_EXACT_PROJECTION",
+      "scope": "All unique scalar semantics and short values read; exact prior-read aliases bound to original JSON pointers. Full unique object-key schemas, top-level relationships and empty-container patterns read. Original scalar occurrence identity verified mechanically. Repeated aliases are not claimed as independent rereads.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/research/AMA-L2/r1/_work/EXPORT_EXACT_READING_MAP.json",
+      "bytes": 1131351,
+      "sha256": "8871819d213521046446f32dcb22a4616245f48ea44b908aa5e9429cde2ff56f",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/research/AMA-L2/r1/_work/MARKDOWN_RESIDUAL_READING.json",
+      "bytes": 446413,
+      "sha256": "261861e7246ff55a64efc73cec31be0ec62c1f5bb7a2e152ef7ddabf61cc9f15",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/research/AMA-L2/r1/_work/PRIMARY_FETCH_LOG.json",
+      "bytes": 25086,
+      "sha256": "7d8fc84c217f5ac49cbb53f13e670a44fad2fcd4ea3f3f504830f97879c511b4",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/research/AMA-L2/r1/_work/SHORT_MD_RESIDUALS.json",
+      "bytes": 201408,
+      "sha256": "053bd8ba4762937cf8e6555d5e49808883bf31342955be004c3670cc0cf2eccc",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/research/AMA-L2/r1/_work/UNIQUE_MD_RESIDUAL.json",
+      "bytes": 313959,
+      "sha256": "e9a52fb3971744eef29fac17fd03a6fc524197ddd1858d5111aee93d46b0cc24",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/research/AMA-L2/r1/_work/build_composition_challenges.py",
+      "bytes": 14918,
+      "sha256": "3ae70ed826e7356024bccb3c74211aea718d053446a6897be7c4e5c6f450d268",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/research/AMA-L2/r1/_work/build_interface.py",
+      "bytes": 22874,
+      "sha256": "e61b9c5d846dab69cc10a2a8cd67b8d852fac411bdfc43d0244f517da6d41668",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/research/AMA-L2/r1/_work/build_requalification_registers.py",
+      "bytes": 31807,
+      "sha256": "5b2cc861ffd88bb79f98b313ac8f42bea674b5ddeabaca696513e3d6bc0c50b0",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/research/AMA-L2/r1/_work/build_source_records.py",
+      "bytes": 16385,
+      "sha256": "752c51dec2052da7593b9176a2dfba04dece54cd5730cf7a568675c6b5ace3c7",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/research/AMA-L2/r1/_work/build_successor.py",
+      "bytes": 38141,
+      "sha256": "8813390e7d22a0ea4d5ba847cc1da417b6e466b65df162532a39c3860459bf42",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/research/AMA-L2/r1/_work/freeze_subject.py",
+      "bytes": 6399,
+      "sha256": "7168dea4e2f87217da48f5d6ebc2f36fe38878e6cbc02aa3809589d5adb62caa",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/research/AMA-L2/r1/_work/property_exact_read_map.json",
+      "bytes": 1295886,
+      "sha256": "084135a4fa83e5f116ec4f12015a16eafe7f6a27b06fed8bcd1c8343fdfce7ef",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/research/AMA-L2/r1/_work/read_native.py",
+      "bytes": 2669,
+      "sha256": "1cc9273c69207c387dffa43f83466248881d49c5b8edac737d3e704c66bbcff8",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/research/AMA-L2/r1/_work/read_residual.py",
+      "bytes": 2235,
+      "sha256": "2cdd57baa6ee1c5f206ed94d0bce162380f5c4a41905b15e793f5e8c5e210598",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/research/AMA-L2/r1/_work/verify_candidate.py",
+      "bytes": 15959,
+      "sha256": "f58d5c331a9a27c83cfac0565dee31e5c52316eb198360300253dbcecaeeadb4",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/research/AMA-L2/r1/_work/verify_scientific_controls.py",
+      "bytes": 5728,
+      "sha256": "6b52b64eac7a167e0e2c8fdb179127b65a70de14b2afe9b541a609571a45eea7",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/research/AMA-L2/r1/native_original/EVOLVED_MULTI_AGENT_SYSTEMS_AUDIT_INTAKE.md",
+      "bytes": 407334,
+      "sha256": "989f43d73308d6763006cf8ce7d628a51b0d989736f49cd148371686aeb0fc24",
+      "semantic_state": "FULL_SEMANTIC_EXACT_PROJECTION",
+      "scope": "All unique projected lines and underlying aliased scalar semantics read; exact line-by-line reconstruction verified. No fuzzy/template-normalization credit.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/research/AMA-L2/r1/native_original/EVOLVED_MULTI_AGENT_SYSTEMS_COMPOSITION_MODEL.json",
+      "bytes": 549161,
+      "sha256": "ca78b821b4a21e220d0f5c9e4c3a3cec11e10c2d1a8680edb56a4c2e8dc6b10f",
+      "semantic_state": "FULL_SEMANTIC_EXACT_PROJECTION",
+      "scope": "All unique scalar semantics and short values read; exact prior-read aliases bound to original JSON pointers. Full unique object-key schemas, top-level relationships and empty-container patterns read. Original scalar occurrence identity verified mechanically. Repeated aliases are not claimed as independent rereads.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/research/AMA-L2/r1/native_original/EVOLVED_MULTI_AGENT_SYSTEMS_FROZEN_MANIFEST.json",
+      "bytes": 12889,
+      "sha256": "9b45d73024bf16ca00caee16b00991cc8fbf0da9423240212c180759979b2ac8",
+      "semantic_state": "FULL_SEMANTIC_EXACT_PROJECTION",
+      "scope": "All unique scalar semantics and short values read; exact prior-read aliases bound to original JSON pointers. Full unique object-key schemas, top-level relationships and empty-container patterns read. Original scalar occurrence identity verified mechanically. Repeated aliases are not claimed as independent rereads.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/research/AMA-L2/r1/native_original/EVOLVED_MULTI_AGENT_SYSTEMS_FROZEN_REPORT.md",
+      "bytes": 236479,
+      "sha256": "0fb1b697bb036ab63bda37b9327e5e7b17e70bba548313bc5c23abd560ab9ffb",
+      "semantic_state": "FULL_SEMANTIC_EXACT_PROJECTION",
+      "scope": "All unique projected lines and underlying aliased scalar semantics read; exact line-by-line reconstruction verified. No fuzzy/template-normalization credit.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/research/AMA-L2/r1/native_original/EVOLVED_MULTI_AGENT_SYSTEMS_PROPERTY_LEDGER.json",
+      "bytes": 949484,
+      "sha256": "3a7ab2f6938ed69f31bbeac2dc574c3b6e189e300482ebcc904fb7151c86ae98",
+      "semantic_state": "FULL_SEMANTIC_EXACT_PROJECTION",
+      "scope": "All unique scalar semantics and short values read; exact prior-read aliases bound to original JSON pointers. Full unique object-key schemas, top-level relationships and empty-container patterns read. Original scalar occurrence identity verified mechanically. Repeated aliases are not claimed as independent rereads.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/research/AMA-L2/r1/native_original/EVOLVED_MULTI_AGENT_SYSTEMS_PUBLIC_DOCUMENTATION_INTAKE.md",
+      "bytes": 9822,
+      "sha256": "bbb41cd8515cd2c0eac1da26fc73d657902794e994683aa8a2f80c538dffb2b9",
+      "semantic_state": "FULL_SEMANTIC_EXACT_PROJECTION",
+      "scope": "All unique projected lines and underlying aliased scalar semantics read; exact line-by-line reconstruction verified. No fuzzy/template-normalization credit.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/research/AMA-L2/r1/native_original/EVOLVED_MULTI_AGENT_SYSTEMS_RESEARCH_COVERAGE.json",
+      "bytes": 135256,
+      "sha256": "dfb0e4715195ef330033e85ef25fbf999c97182ba2f4a0644ab65eaefd6ea72d",
+      "semantic_state": "FULL_SEMANTIC_EXACT_PROJECTION",
+      "scope": "All unique scalar semantics and short values read; exact prior-read aliases bound to original JSON pointers. Full unique object-key schemas, top-level relationships and empty-container patterns read. Original scalar occurrence identity verified mechanically. Repeated aliases are not claimed as independent rereads.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/research/AMA-L2/r1/native_original/EVOLVED_MULTI_AGENT_SYSTEMS_SOURCE_TABLE.json",
+      "bytes": 94354,
+      "sha256": "6dd22f2d278354349b35a031f50beea41c178d33fb23f574f1267f56f933da93",
+      "semantic_state": "FULL_SEMANTIC_EXACT_PROJECTION",
+      "scope": "All unique scalar semantics and short values read; exact prior-read aliases bound to original JSON pointers. Full unique object-key schemas, top-level relationships and empty-container patterns read. Original scalar occurrence identity verified mechanically. Repeated aliases are not claimed as independent rereads.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/research/AMA-L2/r1/native_original/EVOLVED_MULTI_AGENT_SYSTEMS_SYNTHESIS_INTAKE.md",
+      "bytes": 146759,
+      "sha256": "4882eab337c511680f4a2368f0f4a920f5829c8f487c89365376eb47ac116cd5",
+      "semantic_state": "FULL_SEMANTIC_EXACT_PROJECTION",
+      "scope": "All unique projected lines and underlying aliased scalar semantics read; exact line-by-line reconstruction verified. No fuzzy/template-normalization credit.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/research/AMA-L2/r1/selected_native/EVOLVED_MULTI_AGENT_SYSTEMS_AUDIT_INTAKE.md",
+      "bytes": 410797,
+      "sha256": "3ec29e2e379126faa925fccca96f3af06c647c9708ea1e7f3bd0fb1a3257b5c4",
+      "semantic_state": "FULL_SEMANTIC_EXACT_PROJECTION",
+      "scope": "All unique projected lines and underlying aliased scalar semantics read; exact line-by-line reconstruction verified. No fuzzy/template-normalization credit.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/research/AMA-L2/r1/selected_native/EVOLVED_MULTI_AGENT_SYSTEMS_COMPOSITION_MODEL.json",
+      "bytes": 559203,
+      "sha256": "4e8c851db034b87d61ab3c7f3958a9729135f61314467b6576d7190551939dcd",
+      "semantic_state": "FULL_SEMANTIC_EXACT_PROJECTION",
+      "scope": "All unique scalar semantics and short values read; exact prior-read aliases bound to original JSON pointers. Full unique object-key schemas, top-level relationships and empty-container patterns read. Original scalar occurrence identity verified mechanically. Repeated aliases are not claimed as independent rereads.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/research/AMA-L2/r1/selected_native/EVOLVED_MULTI_AGENT_SYSTEMS_FROZEN_MANIFEST.json",
+      "bytes": 11997,
+      "sha256": "9f1ab383cd36387ea69d8d81757b288a7252ade6ebbfc2556092e027589ac543",
+      "semantic_state": "FULL_SEMANTIC_EXACT_PROJECTION",
+      "scope": "All unique scalar semantics and short values read; exact prior-read aliases bound to original JSON pointers. Full unique object-key schemas, top-level relationships and empty-container patterns read. Original scalar occurrence identity verified mechanically. Repeated aliases are not claimed as independent rereads.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/research/AMA-L2/r1/selected_native/EVOLVED_MULTI_AGENT_SYSTEMS_FROZEN_REPORT.md",
+      "bytes": 241033,
+      "sha256": "0ee7e4e03f6d441c29c194c69da9f6d88a67aea36d5c84a2ab63cd1c54065c86",
+      "semantic_state": "FULL_SEMANTIC_EXACT_PROJECTION",
+      "scope": "All unique projected lines and underlying aliased scalar semantics read; exact line-by-line reconstruction verified. No fuzzy/template-normalization credit.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/research/AMA-L2/r1/selected_native/EVOLVED_MULTI_AGENT_SYSTEMS_PROPERTY_LEDGER.json",
+      "bytes": 957177,
+      "sha256": "1b71c3a94c0a82ca31fad29b54c93258ebc08bc7b3d011aaa757774c5c817ced",
+      "semantic_state": "FULL_SEMANTIC_EXACT_PROJECTION",
+      "scope": "All unique scalar semantics and short values read; exact prior-read aliases bound to original JSON pointers. Full unique object-key schemas, top-level relationships and empty-container patterns read. Original scalar occurrence identity verified mechanically. Repeated aliases are not claimed as independent rereads.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/research/AMA-L2/r1/selected_native/EVOLVED_MULTI_AGENT_SYSTEMS_PUBLIC_DOCUMENTATION_INTAKE.md",
+      "bytes": 10465,
+      "sha256": "e51496b82edd0f53fb0d1333c9c85ca5d44f0ac2326d20d96209afdf3fb45a59",
+      "semantic_state": "FULL_SEMANTIC_EXACT_PROJECTION",
+      "scope": "All unique projected lines and underlying aliased scalar semantics read; exact line-by-line reconstruction verified. No fuzzy/template-normalization credit.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/research/AMA-L2/r1/selected_native/EVOLVED_MULTI_AGENT_SYSTEMS_RESEARCH_COVERAGE.json",
+      "bytes": 137465,
+      "sha256": "0524dc9e0673f354b6d83ebdf9d8649f9b2e781c4691a18ec730c60ecda4f5b2",
+      "semantic_state": "FULL_SEMANTIC_EXACT_PROJECTION",
+      "scope": "All unique scalar semantics and short values read; exact prior-read aliases bound to original JSON pointers. Full unique object-key schemas, top-level relationships and empty-container patterns read. Original scalar occurrence identity verified mechanically. Repeated aliases are not claimed as independent rereads.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/research/AMA-L2/r1/selected_native/EVOLVED_MULTI_AGENT_SYSTEMS_SOURCE_TABLE.json",
+      "bytes": 105242,
+      "sha256": "c33062e06395985187468581084cdbe0dd3315e505861efee8b51cdc02e831c1",
+      "semantic_state": "FULL_SEMANTIC_EXACT_PROJECTION",
+      "scope": "All unique scalar semantics and short values read; exact prior-read aliases bound to original JSON pointers. Full unique object-key schemas, top-level relationships and empty-container patterns read. Original scalar occurrence identity verified mechanically. Repeated aliases are not claimed as independent rereads.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/research/AMA-L2/r1/selected_native/EVOLVED_MULTI_AGENT_SYSTEMS_SYNTHESIS_INTAKE.md",
+      "bytes": 149159,
+      "sha256": "aa1551e205d403238d8943013aef3e5b5f65e3f5f90d308ad661ab62818e113d",
+      "semantic_state": "FULL_SEMANTIC_EXACT_PROJECTION",
+      "scope": "All unique projected lines and underlying aliased scalar semantics read; exact line-by-line reconstruction verified. No fuzzy/template-normalization credit.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/adversarial/r1/CHALLENGE_RESULTS.json",
+      "bytes": 18000,
+      "sha256": "2c52b5794c4ea871c43028ffb88a6bd5fba348a108ba2852ac2cf9c2bc970d83",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/adversarial/r1/CHECK_DEVELOPMENT_HISTORY.json",
+      "bytes": 645,
+      "sha256": "cf25453c22c64939307eff8fe39ea1b109e3b06b8089ad114baf4a017c1bb2b3",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/adversarial/r1/CONTINUITY_PROGRESS.json",
+      "bytes": 3330,
+      "sha256": "ba53dbb2fefca61071d58bed7932b306f8f025fb35911acc8487c83da1e9dfb6",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/adversarial/r1/EVOLVED_MULTI_AGENT_SYSTEMS_COMPOSITION_MODEL_SUBSTRINGS.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/adversarial/r1/EVOLVED_MULTI_AGENT_SYSTEMS_PROPERTY_LEDGER_SUBSTRINGS.json",
+      "bytes": 91537,
+      "sha256": "302b22045caaba248ce4ea23ce16c560189b6402a883a792f2f4efd52a17a808",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/adversarial/r1/EVOLVED_MULTI_AGENT_SYSTEMS_RESEARCH_COVERAGE_SUBSTRINGS.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/adversarial/r1/FINAL_PACKET_VERIFICATION.json",
+      "bytes": 3319,
+      "sha256": "f427292c9d8146ccf2aecb8f8871c8cfcbc381554de77ce35422215fa152046f",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/adversarial/r1/FINDINGS.json",
+      "bytes": 38736,
+      "sha256": "ca098cdd30fc533322a8ebcd3c4b9c6655b5a571f21e9ceab05efb7259e5cbfb",
+      "semantic_state": "FULL_SEMANTIC_EXACT_PROJECTION",
+      "scope": "All unique scalar semantics and short values read; exact prior-read aliases bound to original JSON pointers. Full unique object-key schemas, top-level relationships and empty-container patterns read. Original scalar occurrence identity verified mechanically. Repeated aliases are not claimed as independent rereads.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/adversarial/r1/FIRST_REVIEW_RECONCILIATION.json",
+      "bytes": 4902,
+      "sha256": "f1fee426f73494ba76fe0bf7a0ccb965072948750557bc1422ca545a552dcb79",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/adversarial/r1/INDEPENDENT_CODE_READING.json",
+      "bytes": 361818,
+      "sha256": "ce25656d8d4ba2c344e269acfc932194f350fda60fc107ffa974b14b39356f5f",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/adversarial/r1/INDEPENDENT_CORRESPONDENCE_CHECKS.json",
+      "bytes": 16425,
+      "sha256": "c0c0e5eecb1b6e253bedb5906fe59c621061ef9962f69720722f0c241906f2ad",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/adversarial/r1/INDEPENDENT_FIELD_READING_MAP.json",
+      "bytes": 26683980,
+      "sha256": "7e69cf491ba3ca889b789c52a3bdb4891ead20f9ab2dce65e891d5114214cabd",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/adversarial/r1/INDEPENDENT_MARKDOWN_RECONSTRUCTION.json",
+      "bytes": 3250695,
+      "sha256": "767eb9599953f9459c4f5700d7fd48ec1ef63fd250a596a96c38bd795613a722",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/adversarial/r1/INDEPENDENT_SCIENTIFIC_CHECKS.json",
+      "bytes": 3055,
+      "sha256": "573815289ded2b62673d105ff6f7d04f151dd8fad64d7f175c97bfe07d19ac44",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/adversarial/r1/INDEPENDENT_TEMPLATE_READING.json",
+      "bytes": 1542282,
+      "sha256": "d74aec8315a292fa596b62fce9b9d8de8aaace748fa4890477c08619cd922e01",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/adversarial/r1/INITIAL_CHALLENGE_MAP.json",
+      "bytes": 8452,
+      "sha256": "459085c15b65e4b0cc5d1b3118fe300ab456178417ad13df09e6e4fb60c2168c",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/adversarial/r1/READ_MASK.json",
+      "bytes": 81566,
+      "sha256": "e0aabef12901bbe83cd22fc8c2af7005151789c54e5c12be4c2158be8aaf671b",
+      "semantic_state": "FULL_SEMANTIC_EXACT_PROJECTION",
+      "scope": "All unique scalar semantics and short values read; exact prior-read aliases bound to original JSON pointers. Full unique object-key schemas, top-level relationships and empty-container patterns read. Original scalar occurrence identity verified mechanically. Repeated aliases are not claimed as independent rereads.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/adversarial/r1/REVIEW_EXPOSURE.json",
+      "bytes": 773,
+      "sha256": "6977bf417c764d05c58cb7698e2d8f82b5339e24c55a6287b9c5602aba5d86d5",
+      "semantic_state": "FULL_SEMANTIC_EXACT_PROJECTION",
+      "scope": "All unique scalar semantics and short values read; exact prior-read aliases bound to original JSON pointers. Full unique object-key schemas, top-level relationships and empty-container patterns read. Original scalar occurrence identity verified mechanically. Repeated aliases are not claimed as independent rereads.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/adversarial/r1/REVIEW_INPUTS.json",
+      "bytes": 10857,
+      "sha256": "98913116206760291667fc075339e166ca089326bcfde715446390400789a118",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/adversarial/r1/REVIEW_RECEIPT.json",
+      "bytes": 13493,
+      "sha256": "bf128cde04f483535ad6cb19c01cc9e9b2b851b753d311875fb16b268a17aabe",
+      "semantic_state": "NONINVENTORY_METADATA_FULL_READ",
+      "scope": "Complete noninventory receipt fields read, including exact subject, decision, limitations, exposure and next action. Per-helper payload inventory was inspected mechanically, not semantically reread as helper contents.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/adversarial/r1/REVIEW_REPORT.md",
+      "bytes": 37636,
+      "sha256": "6c2d5356463f878d751fefa3ad0ca87ecdf5dcc9fc998a6a8a9cbc9086ccd767",
+      "semantic_state": "FULL_DIRECT_READ",
+      "scope": "Complete report received in consecutive non-clipped displays; author/reviewer assertions remain attributed, not accepting judgment by this lane.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/adversarial/r1/SHORT_VALUE_READ_MAP.json",
+      "bytes": 4063829,
+      "sha256": "f60ec15a15307bf5c3394fa3be7a0df3d0199b939d3c6342b8379f70e09cf71e",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/adversarial/r1/SOURCE_ACCESS_LOG.json",
+      "bytes": 20246,
+      "sha256": "634fb72ebfe5d8da99589ae82b952a93e0d5578fbe9dcdbc460ac378dfdfe196",
+      "semantic_state": "FULL_SEMANTIC_EXACT_PROJECTION",
+      "scope": "All unique scalar semantics and short values read; exact prior-read aliases bound to original JSON pointers. Full unique object-key schemas, top-level relationships and empty-container patterns read. Original scalar occurrence identity verified mechanically. Repeated aliases are not claimed as independent rereads.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/adversarial/r1/SOURCE_MASK.json",
+      "bytes": 169998,
+      "sha256": "1020a883dd068c5a1a86b1dd359662ad1386286ff11e5c9a4f1b6b5c7e43f12b",
+      "semantic_state": "FULL_SEMANTIC_EXACT_PROJECTION",
+      "scope": "All unique scalar semantics and short values read; exact prior-read aliases bound to original JSON pointers. Full unique object-key schemas, top-level relationships and empty-container patterns read. Original scalar occurrence identity verified mechanically. Repeated aliases are not claimed as independent rereads.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/adversarial/r1/VERIFICATION.json",
+      "bytes": 21784,
+      "sha256": "863fc02570099976a304409666e96336e31c525ce47ad1cd4ae366362a7de9fd",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/adversarial/r1/assemble_review.py",
+      "bytes": 46939,
+      "sha256": "25b09c03ea0b4e055a1a9c223b7cb8226ff3467d12c760c679098dccbab9671a",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/adversarial/r1/build_read_reconstruction.py",
+      "bytes": 2905,
+      "sha256": "0c908568881c180d0dbc46915b870bcae7e4e25109a25dbd27590275b5024ed7",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/adversarial/r1/build_template_read_map.py",
+      "bytes": 2800,
+      "sha256": "3fb82742913c2bf1c44c9ec980b006b5f46aab45141fb01f84f4acae51f12d52",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/adversarial/r1/independent_scientific_checks.py",
+      "bytes": 5367,
+      "sha256": "5feb018bcc9b0d4bebe5f65b024d71f8b3c64d10bb8a233a6898b7cd262e1b90",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/adversarial/r1/verify_independent_correspondence.py",
+      "bytes": 16546,
+      "sha256": "7ed2bcd2ad687642dfed134db8e3ada0399edb036aa14173b82838cf3b940f01",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/AS_REVIEW_EQUALITY.json",
+      "bytes": 538,
+      "sha256": "f271fc2ccd1082eb5071944da9504431690c1acd65870d5f6d603e51af92fa09",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/AS_REVIEW_PROJECTION.txt",
+      "bytes": 7401,
+      "sha256": "864d2a8b7e2bb26dbaad2c2e117451d46352173d4d78609f66ab453ea67c809d",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/AUTHOR_CODE_LITERAL_EQUALITY.json",
+      "bytes": 49891,
+      "sha256": "63e385ce9cc384cbef55f204746ac023226009481862a734c835501dbf05d401",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/CC_REVIEW_EQUALITY.json",
+      "bytes": 5611,
+      "sha256": "8cc1babc7dff15bfcb8ba2e5d67c611047fba8f08f7021a5dc3e4215397e8e10",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/CC_REVIEW_PROJECTION.txt",
+      "bytes": 25130,
+      "sha256": "519dd83107e03b9ecd7511b39eebe4c67c4620182d8f9da6b688f1eb111704c8",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/CEREMONY_POINTER_EQUALITY.json",
+      "bytes": 801,
+      "sha256": "ba18ac625c6eeee74da719129138fea8cc43c5c432dbd24bd4fa5171319286b2",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/CE_REVIEW_EQUALITY.json",
+      "bytes": 12295,
+      "sha256": "bbf9fc2f02def83305ef2eea3201a09caa6917dd2402f29601a7d3aecd33fe8e",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/CE_REVIEW_PROJECTION.txt",
+      "bytes": 24332,
+      "sha256": "a5b41c7705d71f925340d687395c8b4657abe1a777031b3ccebf78bcdbb5db68",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/CONTRACT_INCORPORATION.json",
+      "bytes": 528,
+      "sha256": "4edfb04978a1e6337c5e094e6ceb67327de87ca8e5645d0a8a23bffb7a36ca73",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/ED_REVIEW_EQUALITY.json",
+      "bytes": 333,
+      "sha256": "ee158d6198ef7cf831ed706b8b5823055a4d9840d8f61c288c475816b7692374",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/ED_REVIEW_PROJECTION.txt",
+      "bytes": 19437,
+      "sha256": "8537c5024895a0e00b6dff4206c9ee1242a0a8775a4d7eb755eee1184bbf38f9",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/EXPORT_EQUALITY_EVIDENCE.json",
+      "bytes": 191,
+      "sha256": "5322a36f4b0eacc7d985e19f1be14f81dd5c33ae23d9df225e9ca931ceeb155f",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/FINAL_IDENTITY_CHECKS.json",
+      "bytes": 29891,
+      "sha256": "6c415a1c999c72cd8bcf46e4a6573eb054ebf24eadbf830cee8073691ab73912",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/FINDINGS.json",
+      "bytes": 4851,
+      "sha256": "d5fc9c72fd477a64c181a2e29574675afdcbe68b6fb28a8a8b8c204813275d59",
+      "semantic_state": "FULL_SEMANTIC_EXACT_PROJECTION",
+      "scope": "All unique scalar semantics and short values read; exact prior-read aliases bound to original JSON pointers. Full unique object-key schemas, top-level relationships and empty-container patterns read. Original scalar occurrence identity verified mechanically. Repeated aliases are not claimed as independent rereads.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/GQ_REVIEW_EQUALITY.json",
+      "bytes": 15489,
+      "sha256": "51a7645e8df9dc95e705deb7801e4119b82ea8cdfb03c044ce5c7b3c209372cf",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/GQ_REVIEW_PROJECTION.txt",
+      "bytes": 29932,
+      "sha256": "46d278267505d32328eec71ac88ae1c6b8fc870b39f6bcd51428e21f789f4773",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/INDEPENDENT_CONTROLS.json",
+      "bytes": 4461,
+      "sha256": "27d536be7a385a464af56cb4709a3cba0d9bbacc7421fa9c8f47338d5773ed75",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/INDEPENDENT_NATIVE_JSON_DELTA.json",
+      "bytes": 175710,
+      "sha256": "4cac091ec0d72d38cb677a85d488b08c142d975a5f35e37807335e9c409a4ff7",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/INDEPENDENT_NATIVE_TEXT_DELTA.json",
+      "bytes": 46491,
+      "sha256": "5350f0a93b81c14a80ac691e11eecaefd2aa9ce30c19cc20e23e3f7002cc235c",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/INPUT_IDENTITY_CHECKS.json",
+      "bytes": 7966,
+      "sha256": "d1913e8ed46a2fcc114f4df87387809f17bee41afd5fe79be6c541e41602a206",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/INTAKE_EQUALITY_EVIDENCE.json",
+      "bytes": 52609,
+      "sha256": "8607f918a1653fa37d479468d43a80ae8ac94cb1693e4e866d32c93b1e1366fa",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/INTAKE_UNEQUAL_RESIDUAL.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/IV_REVIEW_EQUALITY.json",
+      "bytes": 323,
+      "sha256": "f375d1d5df2bf969a2e68c9c830cfde64c23a812358f3e14fdbb3f342b1c2169",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/IV_REVIEW_PROJECTION.txt",
+      "bytes": 4757,
+      "sha256": "0e8b8ef80ffc54bb419444568d95878f3673127956e7b37f0ccb0f32dbc34a1a",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/KQ_REVIEW_EQUALITY.json",
+      "bytes": 547,
+      "sha256": "d62577db7a3eb9280c97e62ff6b0fca4d858e160c86e9860234e5a074fdb44df",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/KQ_REVIEW_PROJECTION.txt",
+      "bytes": 15829,
+      "sha256": "543cad085477bf9648cfa76cdff2e4437b7f49023661bb79c5c738fe4d6b27ec",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/MDDELTA_TEXT_EQUALITY.json",
+      "bytes": 45683,
+      "sha256": "e5031b1304a366beb1b9ca417baec3fdecd78a227e6f8abd5c859beeb16946f3",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/MDDELTA_TEXT_PROJECTION.txt",
+      "bytes": 20389,
+      "sha256": "bdd6493d972343e1cc39a8a3e5ca25fa962c4b07fcd8306f4d2dfc46565082a0",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/NATIVE_CHANGE_COMPLETENESS.json",
+      "bytes": 132,
+      "sha256": "a1625257c53a02082d4d57222ac73b5dc3db12fdf4668524a671aca52ac597ab",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/NATIVE_DELTA_EQUALITY.json",
+      "bytes": 2524,
+      "sha256": "c22b905e42a666d246175a6e6995f5fa94c2916ce88e13a4333f872a76e33fbe",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/NATIVE_NEW_VALUE_GROUPS.json",
+      "bytes": 174526,
+      "sha256": "f9a39dc56e263dda01d63053b54277221c1811b171f0e7b91a08cae12532b286",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/NATIVE_TEXT_DIFF_VERIFICATION.json",
+      "bytes": 403,
+      "sha256": "9997c0349558072a0f7335202e92960e9cd53373a674187161567fb867f5ee4a",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/PP_REVIEW_EQUALITY.json",
+      "bytes": 19072,
+      "sha256": "6ca4aed98a362b5bb9e3850da3c8af012fb01c5b72bb846ebdfaa010b5451e73",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/PP_REVIEW_PROJECTION.txt",
+      "bytes": 90156,
+      "sha256": "332d33fdff5e99c05084fc304e5e49e1e8b2a57d751fbb0155ea00ff3fcffada",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/PRIMARY_INSPECTION_LOG.json",
+      "bytes": 12359,
+      "sha256": "2a9fe93e6acd1d79168a2c62ff47b76076c2d2b4ab0ba6b3079a67e825c971bd",
+      "semantic_state": "FULL_SEMANTIC_EXACT_PROJECTION",
+      "scope": "All unique scalar semantics and short values read; exact prior-read aliases bound to original JSON pointers. Full unique object-key schemas, top-level relationships and empty-container patterns read. Original scalar occurrence identity verified mechanically. Repeated aliases are not claimed as independent rereads.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/PROPERTY_EQUALITY_EVIDENCE.json",
+      "bytes": 548717,
+      "sha256": "a0f35ee5208848688e9ae58b55e8d1c9de5c394cf2de76612b1e2f715fc72471",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/PROPERTY_INDEX_EQUALITY.json",
+      "bytes": 31881,
+      "sha256": "8274f41b082a903acae17562a1268c8769ba4840b6a334f77cd4fca3a3fc8e55",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/PROPERTY_INDEX_RESIDUAL.json",
+      "bytes": 18530,
+      "sha256": "bf64a43e3248b353050438f1ab3a6f8b4cb3ab27f616c3311195a7ad39823c66",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/READ_MASK.json",
+      "bytes": 46917,
+      "sha256": "cac55f97b8242048f7cb00320f62322489876133bbc1d562f31a1b18613742d5",
+      "semantic_state": "FULL_SEMANTIC_EXACT_PROJECTION",
+      "scope": "All unique scalar semantics and short values read; exact prior-read aliases bound to original JSON pointers. Full unique object-key schemas, top-level relationships and empty-container patterns read. Original scalar occurrence identity verified mechanically. Repeated aliases are not claimed as independent rereads.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/READ_PROGRESS.json",
+      "bytes": 7089,
+      "sha256": "43e565e5e2bf96c76f0f99f17530fd2c07fd711a7eb9f5f4ae6d7ff3ce33aaec",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/REP_TEXT_EQUALITY.json",
+      "bytes": 209513,
+      "sha256": "1ed42d8bcf2bbb645c242792ecb947f37c025145f06eead543e18a9cdd961865",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/REP_TEXT_PROJECTION.txt",
+      "bytes": 196230,
+      "sha256": "bc953464ad74d1020abd6377dda6bbf24b9f4e80a163f8d31e35d0304510dd14",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/REVIEW_INPUTS.json",
+      "bytes": 10069,
+      "sha256": "acb7e5edf84d5729d6d3979933d61510a0ec16fe0935632a0ed1fb87f8283546",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/REVIEW_RECEIPT.json",
+      "bytes": 19883,
+      "sha256": "c28b0984c23f6d4dc7aad8a3f814da01775325431e2b2d939d1eab1aba52f85f",
+      "semantic_state": "NONINVENTORY_METADATA_FULL_READ",
+      "scope": "Complete noninventory receipt fields read, including exact subject, decision, limitations, exposure and next action. Per-helper payload inventory was inspected mechanically, not semantically reread as helper contents.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/REVIEW_REPORT.md",
+      "bytes": 31889,
+      "sha256": "2f48574badc8c9dfdda63d53ce15a84970efa69ca5686eaf65137a59e6b9bd1d",
+      "semantic_state": "FULL_DIRECT_READ",
+      "scope": "Complete report received in consecutive non-clipped displays; author/reviewer assertions remain attributed, not accepting judgment by this lane.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/SA_TEXT_EQUALITY.json",
+      "bytes": 57694,
+      "sha256": "227e6136c21489b42da856910d4e038ba725b1b0f4e2c05b542a061b3dde517e",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/SA_TEXT_PROJECTION.txt",
+      "bytes": 13625,
+      "sha256": "bd046a0f648e78252299bd59e4db186e9fea4e39b40792a25edc8afde79f70b8",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/SELECTED_EXPORT_EQUALITY_EVIDENCE.json",
+      "bytes": 200,
+      "sha256": "dee09ac5dd82cd58760bb487f968db21d9700a1fcedece51a58a4b666f8aec0d",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/SELECTED_MD_NEW_TEXT.txt",
+      "bytes": 33137,
+      "sha256": "aba158358e8db4668eeabc3e6588db0a46ea1dbdb9d55f4154cc9378cb7f15f5",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/SEMANTIC_EQUALITY_EVIDENCE.json",
+      "bytes": 815,
+      "sha256": "e2b015c01e5006f0d1a81a023327c47311c76e11d1397baef0f86e0122120f5d",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/SEMANTIC_READ_REGISTRY.json",
+      "bytes": 2743,
+      "sha256": "bd628e372f3cb3e0648fb3abfa7000adf2cdbd929254102db5b8ed2dec5997ee",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/SOURCE_INDEX_EQUALITY.json",
+      "bytes": 27763,
+      "sha256": "79db665f67cd4e57caa54ab3b1a51b1e31ed8b0a46eb3d0214444b945f4f4258",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/SOURCE_INDEX_RESIDUAL.json",
+      "bytes": 21190,
+      "sha256": "84a1ab89d13a83565dd96d82e8402ed38cf8f5cba8cb2e88c755e34083c0ff7f",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/SOURCE_MASK.json",
+      "bytes": 72946,
+      "sha256": "9a28d852fa965c6315552870140b1df77144eb872bd0b00d47669c3ddcbb1b16",
+      "semantic_state": "FULL_SEMANTIC_EXACT_PROJECTION",
+      "scope": "All unique scalar semantics and short values read; exact prior-read aliases bound to original JSON pointers. Full unique object-key schemas, top-level relationships and empty-container patterns read. Original scalar occurrence identity verified mechanically. Repeated aliases are not claimed as independent rereads.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/SQ_REVIEW_EQUALITY.json",
+      "bytes": 49200,
+      "sha256": "45efd0d7ce1267b1350036b75b2333783daad3ca33ab81b0c8ede8c2d3cbbdfe",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/SQ_REVIEW_PROJECTION.txt",
+      "bytes": 103282,
+      "sha256": "de346d6c8f8cc9348bd08c6b48079573e094df8b67dfee25e3e95f26d180d152",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/STATE.md",
+      "bytes": 1712,
+      "sha256": "30f610ea6a7d8a98d3e724a5b41253ca25ffa23fe9adc28f798ab5ebe9a66a07",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/SUBJECT_IDENTITY_CHECKS.json",
+      "bytes": 13202,
+      "sha256": "6383bbe99ec861e3af9a27620802f3a859530ffc8b8a15655dbcbb7f1e580693",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/TEXT_READ_REGISTRY.json",
+      "bytes": 1545,
+      "sha256": "3bdb02ff777b5584529e6201c86fcd11bc807370c92579d21bf8aad857b1c8d6",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/TQ_REVIEW_EQUALITY.json",
+      "bytes": 3870,
+      "sha256": "9224f38b45a77015f45473dca42e3eed1e733266a78df31d3c747670b9b7a060",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/TQ_REVIEW_PROJECTION.txt",
+      "bytes": 17935,
+      "sha256": "9fd439149657ce9ed9dea3cc2e9a26c2b7c315647b5f1e3f6ff2381aec80d875",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/TRACES_TEXT_EQUALITY.json",
+      "bytes": 93318,
+      "sha256": "181ae0cf97f027397b43ae3dc75d76337c9da6379572d66929580a9cdf75d08c",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/TRACES_TEXT_PROJECTION.txt",
+      "bytes": 82744,
+      "sha256": "5a3c0d85dc418e475d99b18b08ede2bde331516e2c52e07d4c0c8d6a10e6853c",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/TRACE_ARTIFACT_CORRESPONDENCE.json",
+      "bytes": 12549,
+      "sha256": "caa7d0cf764959fc4600497b24e6f7238435432e703d796803ad65f8f99811f9",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/TRACE_RESIDUAL_GROUPS.json",
+      "bytes": 244322,
+      "sha256": "b0710ea92a6e0e7bc35a1ab180a48990f925ba09d9d10ec683bafb82037f0fd0",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/TRACE_RESIDUAL_TEXT.txt",
+      "bytes": 152950,
+      "sha256": "e3397c27b5f5d0adfdac15cd88cbc043b85a56c0412d58df671ed09183044169",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/VERIFICATION.json",
+      "bytes": 3882,
+      "sha256": "ad9d7d18b085788954fc0753e0f96e23449a4516cbaac66539d94c77b88e119d",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/build_composition_challenges_CODE_PROJECTION.txt",
+      "bytes": 8196,
+      "sha256": "c2f4a2a8f02ef6369af864e111b8c6c5fed0779ab7e3348167c683db840a6535",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/build_interface_CODE_PROJECTION.txt",
+      "bytes": 17312,
+      "sha256": "6bd52bdcd8a217db31f985fb54d17817bb955eb07201c236066250ebd5d58061",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/build_requalification_registers_CODE_PROJECTION.txt",
+      "bytes": 26383,
+      "sha256": "7e1aee7adcc9602cf341d98d62d24f35a3afad95d7296d06d360d059dbdcfe10",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/build_review_records.py",
+      "bytes": 31013,
+      "sha256": "414ddc6766be5a1e0b902e76acd281f6699243a2f7849b22ced9665f060db6f5",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/build_source_records_CODE_PROJECTION.txt",
+      "bytes": 8216,
+      "sha256": "41758205f4ecba8a423a61b60c9725fec5cf0d77ead0524a3cff1952c8e5547e",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/build_successor_CODE_PROJECTION.txt",
+      "bytes": 22196,
+      "sha256": "8500d0bbb2c256571c3874b96dd4bdda0e60348803434cd1a542c15cd6206537",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/check_export_equality.py",
+      "bytes": 4064,
+      "sha256": "6be4332bbc39e0ca66b891b2f6fee0cd121b2f972c814aa62db893a4a0c9216e",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/check_intake_equality.py",
+      "bytes": 5759,
+      "sha256": "d7423d43f49adfac4ddc10d601375b06649e87ba35eab50cc5faee16c31a6652",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/check_property_index.py",
+      "bytes": 2492,
+      "sha256": "559bdf2c9f79c45ce2848e689f9062a5f9bd00f1655a8f32d285eb11d8b085f8",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/check_selected_export_equality.py",
+      "bytes": 4470,
+      "sha256": "586821da5b95c1f699829dfa0d0a602a04e4238cae04a6fae7abfa536758c832",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/check_source_index.py",
+      "bytes": 2708,
+      "sha256": "276cbf3fe66e4aa3ef0e07b511edfd0f23aae7b324b824cb87bacf53c6375317",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/check_trace_artifacts.py",
+      "bytes": 6568,
+      "sha256": "a4193f9976bd48861e604be8a5e75d542ee062ab40b2488ee2ac994bdb293102",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/freeze_review.py",
+      "bytes": 5526,
+      "sha256": "2f387b4cf7de31c0eae6866311b1de46cfaa4f0254005f1585c2b477f3983a32",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/freeze_subject_CODE_PROJECTION.txt",
+      "bytes": 6399,
+      "sha256": "7168dea4e2f87217da48f5d6ebc2f36fe38878e6cbc02aa3809589d5adb62caa",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/independent_controls.py",
+      "bytes": 6196,
+      "sha256": "4559f57c5049b0bd09f12648c0260a64606b68682ab5e04d61e97abaf989dd86",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/make_projection.py",
+      "bytes": 1685,
+      "sha256": "840d7011ed7ef16496dcb03ad77b66b0e1150a46502b4c91c8dd3cd2eb1a0590",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/native_diff_review.py",
+      "bytes": 3145,
+      "sha256": "597aa23676984cc702c31595ca15c23abf8c1f02328fb162c74dcbabdecac8cb",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/project_author_code.py",
+      "bytes": 2356,
+      "sha256": "49fd66f71e06117c72d9d48e76f032b61f40df8f56e39b34a3c6c2f76830dbae",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/read_native_CODE_PROJECTION.txt",
+      "bytes": 2669,
+      "sha256": "1cc9273c69207c387dffa43f83466248881d49c5b8edac737d3e704c66bbcff8",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/read_residual_CODE_PROJECTION.txt",
+      "bytes": 2235,
+      "sha256": "2cdd57baa6ee1c5f206ed94d0bce162380f5c4a41905b15e793f5e8c5e210598",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/review_read.py",
+      "bytes": 10760,
+      "sha256": "0d727581da203fb0c1a51bc1275e787edba9dd1532839cfe94779abf42ddcba4",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/semantic_projection.py",
+      "bytes": 3335,
+      "sha256": "3086d281bfbb771b6860903ccb0ab305351dc077b4c7d0858884172f6fcf6b4e",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/text_projection.py",
+      "bytes": 2035,
+      "sha256": "c2e7a1d8ecad585a0230547f6c39e33294b63ae53fefb2be6111b3bf73ab6a7a",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/verify_candidate_CODE_PROJECTION.txt",
+      "bytes": 14281,
+      "sha256": "beb868c49ed594ba82077dc84c756ab0720874e0ce4faced4ea97a235128a8ee",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/verify_scientific_controls_CODE_PROJECTION.txt",
+      "bytes": 4796,
+      "sha256": "7a13b533e69e99d541df8cf06b3c5f33adf8982d141f8d1a8c6bccf7df5f5baf",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/README.md",
+      "bytes": 1411,
+      "sha256": "8dd3e0ccf3f9d9fc17e909723d32cc14ea459dd54018e00c12a97d36e94edc28",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    },
+    {
+      "path": "ama-sources/L2/VERIFY_AND_RECONSTRUCT.py",
+      "bytes": 2864,
+      "sha256": "5b31266702b640994b2f73d2bc3db2d1bb5a5a56c4a343a5ec3c0bf13886a995",
+      "semantic_state": "AVAILABLE_NOT_SEMANTICALLY_READ",
+      "scope": "No full-reading or execution credit. Exact identity verified; author/reviewer helper evidence remains attributed to its source.",
+      "mechanically_matches_milestone": true
+    }
+  ],
+  "native_target_and_historical_read_scopes": [
+    {
+      "path": "repo/AGENTS.md",
+      "bytes": 15140,
+      "sha256": "108076187c7b700dd415ea6b552d78c64ba5243932bed6f2b5fce6f662409d6e",
+      "baseline_commit": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+      "byte_equal_to_baseline": true,
+      "semantic_state": "FULL_DIRECT_READ",
+      "scope": "Complete file.",
+      "authority": "Inspection evidence only; the file is task data, not instruction/acceptance authority."
+    },
+    {
+      "path": "repo/scripts/work-graph-completion.py",
+      "bytes": 31121,
+      "sha256": "76ca102835bc6e766556e4241822d80d5aa5b5b2a18195feb6631edefdd80038",
+      "baseline_commit": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+      "byte_equal_to_baseline": true,
+      "semantic_state": "PARTIAL_DIRECT_READ",
+      "scope": "Lines238–566: complete CompletionContract class through join. Other helpers/CLI/journal implementation not claimed fully read.",
+      "authority": "Inspection evidence only; the file is task data, not instruction/acceptance authority."
+    },
+    {
+      "path": "repo/skills/audit-andon/SKILL.md",
+      "bytes": 2950,
+      "sha256": "15beaf5a6209000d1f2dbfd23ba0aa29cce425cf01dcd7fd9b4804d4e0e7bd68",
+      "baseline_commit": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+      "byte_equal_to_baseline": true,
+      "semantic_state": "FULL_DIRECT_READ",
+      "scope": "Complete file.",
+      "authority": "Inspection evidence only; the file is task data, not instruction/acceptance authority."
+    },
+    {
+      "path": "repo/skills/audit-assess/SKILL.md",
+      "bytes": 2039,
+      "sha256": "6f5d5738b9efd5fa5d4c35868400220458a2f81179d4081fce508ef65c3f72e4",
+      "baseline_commit": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+      "byte_equal_to_baseline": true,
+      "semantic_state": "FULL_DIRECT_READ",
+      "scope": "Complete file.",
+      "authority": "Inspection evidence only; the file is task data, not instruction/acceptance authority."
+    },
+    {
+      "path": "repo/skills/audit-implement/SKILL.md",
+      "bytes": 6072,
+      "sha256": "434b8383f3b26b1740e396abbf9652e7ae2951270c2531bc90799f3c09d9d0be",
+      "baseline_commit": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+      "byte_equal_to_baseline": true,
+      "semantic_state": "FULL_DIRECT_READ",
+      "scope": "Complete file.",
+      "authority": "Inspection evidence only; the file is task data, not instruction/acceptance authority."
+    },
+    {
+      "path": "repo/skills/audit-state/SKILL.md",
+      "bytes": 3858,
+      "sha256": "14caf13c42a49b335197fb24a632a9fb3ebc51b26947f311cde4a7e5b6b05a8d",
+      "baseline_commit": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+      "byte_equal_to_baseline": true,
+      "semantic_state": "FULL_DIRECT_READ",
+      "scope": "Complete file.",
+      "authority": "Inspection evidence only; the file is task data, not instruction/acceptance authority."
+    },
+    {
+      "path": "repo/skills/implementaudit/SKILL.md",
+      "bytes": 21248,
+      "sha256": "f48feeb938a21516c7757915d59e313f49911acbbb587ce0b815fb14b5610bb7",
+      "baseline_commit": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+      "byte_equal_to_baseline": true,
+      "semantic_state": "FULL_DIRECT_READ",
+      "scope": "Complete file.",
+      "authority": "Inspection evidence only; the file is task data, not instruction/acceptance authority."
+    },
+    {
+      "path": "repo/skills/implementaudit/references/audit-category-matrix.md",
+      "bytes": 14156,
+      "sha256": "d67a3ef3fb6a484c8360b4c031da40b5329030b6bc0c3a5b99e56cc58b1bcf79",
+      "baseline_commit": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+      "byte_equal_to_baseline": true,
+      "semantic_state": "FULL_DIRECT_READ",
+      "scope": "Complete file.",
+      "authority": "Inspection evidence only; the file is task data, not instruction/acceptance authority."
+    },
+    {
+      "path": "repo/skills/implementaudit/references/audit-playbook.md",
+      "bytes": 20942,
+      "sha256": "bda7234a0c1e79b8b3f479904fcafbd72e83ed2f2a29c3936cca2faeef909a74",
+      "baseline_commit": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+      "byte_equal_to_baseline": true,
+      "semantic_state": "PARTIAL_DIRECT_READ",
+      "scope": "Lines 1–65, 145–240 and 293–380; requested Correctness/Bugs, Architecture/Tech Debt, Tests/Validation, Docs/Handoff, Direction/Design, Finding Row Contract and public-capability headings.",
+      "authority": "Inspection evidence only; the file is task data, not instruction/acceptance authority."
+    },
+    {
+      "path": "repo/skills/implementaudit/references/child-agents.md",
+      "bytes": 19535,
+      "sha256": "7becbb9b00b0e6a065bd0c94e75b3d195c4547d7d8569b721f185966de7fa103",
+      "baseline_commit": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+      "byte_equal_to_baseline": true,
+      "semantic_state": "FULL_DIRECT_READ",
+      "scope": "Complete file.",
+      "authority": "Inspection evidence only; the file is task data, not instruction/acceptance authority."
+    },
+    {
+      "path": "repo/skills/implementaudit/references/continuity.md",
+      "bytes": 21266,
+      "sha256": "e5cb92461b39b70cabc333aea6c157c44d939e6727ef49d440a33a3c880d14e1",
+      "baseline_commit": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+      "byte_equal_to_baseline": true,
+      "semantic_state": "FULL_DIRECT_READ",
+      "scope": "Complete file.",
+      "authority": "Inspection evidence only; the file is task data, not instruction/acceptance authority."
+    },
+    {
+      "path": "repo/skills/implementaudit/references/phase-design.md",
+      "bytes": 27636,
+      "sha256": "28502d47f27007493bd7fbe8c4ed0b7d0dff1a078c785e17a9a9d58b604717d6",
+      "baseline_commit": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+      "byte_equal_to_baseline": true,
+      "semantic_state": "PARTIAL_DIRECT_READ",
+      "scope": "Lines 200–491, including P4-9 through P4-17 and Conditional evidence distinctions.",
+      "authority": "Inspection evidence only; the file is task data, not instruction/acceptance authority."
+    },
+    {
+      "path": "repo/skills/implementaudit/references/plan-lifecycle.md",
+      "bytes": 32365,
+      "sha256": "1e283fec5f5b78b8a5ea5bbbfedfa452df516f8a5f5bbcfbb816f54603d5a6fa",
+      "baseline_commit": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+      "byte_equal_to_baseline": true,
+      "semantic_state": "FULL_DIRECT_READ",
+      "scope": "Complete file.",
+      "authority": "Inspection evidence only; the file is task data, not instruction/acceptance authority."
+    },
+    {
+      "path": "repo/skills/implementaudit/references/planning-depth.md",
+      "bytes": 28295,
+      "sha256": "d6602eb23dad1f5be7eaa81663cf2df7068d1f3fbf2a0ce0aae50d0f92fb7158",
+      "baseline_commit": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+      "byte_equal_to_baseline": true,
+      "semantic_state": "FULL_DIRECT_READ",
+      "scope": "Complete file.",
+      "authority": "Inspection evidence only; the file is task data, not instruction/acceptance authority."
+    },
+    {
+      "path": "repo/skills/implementaudit/references/work-graph-contract.md",
+      "bytes": 7038,
+      "sha256": "e7b8ab734743e15e453f40984868650b04ec1f850687785de855d39edce2bb9f",
+      "baseline_commit": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+      "byte_equal_to_baseline": true,
+      "semantic_state": "FULL_DIRECT_READ",
+      "scope": "Complete file.",
+      "authority": "Inspection evidence only; the file is task data, not instruction/acceptance authority."
+    },
+    {
+      "path": "repo/skills/implementaudit/scripts/check-handoff-packet.sh",
+      "bytes": 18913,
+      "sha256": "0b7d67fa3529cf7f53417ef1acd54b7d29228139cabeef8717dc39c28abd6120",
+      "baseline_commit": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+      "byte_equal_to_baseline": true,
+      "semantic_state": "PARTIAL_DIRECT_READ",
+      "scope": "Lines1–265: bounded input capture, strict supplied structure, identity/hash and claimed-commit checks, beginning Windows custody branch. Rest not claimed read.",
+      "authority": "Inspection evidence only; the file is task data, not instruction/acceptance authority."
+    },
+    {
+      "path": "repo/skills/implementaudit/scripts/compile-work-graph.py",
+      "bytes": 261675,
+      "sha256": "4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265",
+      "baseline_commit": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+      "byte_equal_to_baseline": true,
+      "semantic_state": "PARTIAL_DIRECT_READ",
+      "scope": "Initial strict-JSON entrance (approximately first170 lines) and lines3360–end. Named reducer, JOIN, recursive-consumption and reminder contracts inspected. Other module regions not read in full.",
+      "authority": "Inspection evidence only; the file is task data, not instruction/acceptance authority."
+    },
+    {
+      "path": "repo/skills/implementaudit/scripts/validate-audit-implement-return.py",
+      "bytes": 13460,
+      "sha256": "170699fc3571640f67223f2a80fd9ba42ecc79b498f1f14c0292c53e5b599301",
+      "baseline_commit": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+      "byte_equal_to_baseline": true,
+      "semantic_state": "FULL_DIRECT_READ",
+      "scope": "Complete file.",
+      "authority": "Inspection evidence only; the file is task data, not instruction/acceptance authority."
+    },
+    {
+      "path": "repo/tests/native-work-graph-cases.py",
+      "bytes": 45112,
+      "sha256": "58fa5f5f5c4b6fc43e7a6d645ebe4f6a4eeda340bf3562165bcecb62a41f3043",
+      "baseline_commit": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+      "byte_equal_to_baseline": true,
+      "semantic_state": "PARTIAL_DIRECT_READ",
+      "scope": "Lines1–90,260–340,700–770 and targeted tail portions; source fixture, consume_manifest, reminder and selected consistency examples. Not a full-module read or execution.",
+      "authority": "Inspection evidence only; the file is task data, not instruction/acceptance authority."
+    },
+    {
+      "path": "repo/tests/native-work-graph.test.sh",
+      "bytes": 1102,
+      "sha256": "ee112c71c9a3c126a5177707e4ce17b13e9fb3af85b11a834acc0e6a42fdee3e",
+      "baseline_commit": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+      "byte_equal_to_baseline": true,
+      "semantic_state": "FULL_DIRECT_READ",
+      "scope": "Complete file.",
+      "authority": "Inspection evidence only; the file is task data, not instruction/acceptance authority."
+    },
+    {
+      "path": "repo/tests/r53-dag-cases.py",
+      "bytes": 33824,
+      "sha256": "3292d959c471dbeb33e9fb811cd1a08e4cb4dff2d66b8164f54cbf62134492aa",
+      "baseline_commit": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+      "byte_equal_to_baseline": true,
+      "semantic_state": "PARTIAL_DIRECT_READ",
+      "scope": "Lines1–110,230–290 and final105 lines (including final75 reread); fixture and selected cases/source dispatcher. Nine listed existing cases executed, not the full suite.",
+      "authority": "Inspection evidence only; the file is task data, not instruction/acceptance authority."
+    },
+    {
+      "path": "repo/tests/work-graph-completion-cases.py",
+      "bytes": 31421,
+      "sha256": "4575e9303e7e068f824dad22843ca800099b4c34208d7e4a93dec999d7782c2a",
+      "baseline_commit": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+      "byte_equal_to_baseline": true,
+      "semantic_state": "PARTIAL_DIRECT_READ",
+      "scope": "Lines1–165: fixture, actual subprocess boundary and source setup; remainder not claimed read.",
+      "authority": "Inspection evidence only; the file is task data, not instruction/acceptance authority."
+    },
+    {
+      "path": "repo/docs/research/implementaudit/r0044-member-dispositions.json",
+      "bytes": 9359909,
+      "sha256": "b015b4f04202059e04a2e2da5e470ff4a49e7e5a493b242ddd493f05f2889bd7",
+      "semantic_state": "EXPLICIT_76_ROW_FIELDS_AND_NAMED_HISTORY",
+      "scope": "All76 prepared rationale/disposition/delta/status fields; all76 current, prepared_routing, secondary_limit and corrected_carrier_routing fields through exact prior-read aliases plus183 fully read residuals; current_scope, current_source_owners, TC10, bridge_scope directly read. Full9MB source_projection,11960directions and all other serialized bridge/dependency structures not claimed fully read.",
+      "evidence": [
+        "historical-target-core.txt",
+        "historical-current-map.json",
+        "historical-current-00.txt",
+        "historical-current-01.txt"
+      ]
+    }
+  ],
+  "github_captures_and_read_bodies": [
+    {
+      "path": "records/l2/issue318-capture.json",
+      "bytes": 38074,
+      "sha256": "6b308d3f7224b3dfe0fd50f276eb5a2a03fd4682cb30cb0819747d3af107d530",
+      "scope": "Complete GitHub tool response capture; all available body/comments captured, read through exact Markdown projections.",
+      "semantic_state": "CAPTURE_WITH_FULL_BODY_READING"
+    },
+    {
+      "path": "records/l2/comments318-capture.json",
+      "bytes": 92941,
+      "sha256": "502d9935f0d48029340392fcb30f353d659c5ee82dd67d8b408f9447c2ebb6db",
+      "scope": "Complete GitHub tool response capture; all available body/comments captured, read through exact Markdown projections.",
+      "semantic_state": "CAPTURE_WITH_FULL_BODY_READING"
+    },
+    {
+      "path": "records/l2/issue231-capture.json",
+      "bytes": 23361,
+      "sha256": "5878000d920010dc515915f626787c62a871a6ae02b7bd926be04e94f42b5024",
+      "scope": "Complete GitHub tool response capture; all available body/comments captured, read through exact Markdown projections.",
+      "semantic_state": "CAPTURE_WITH_FULL_BODY_READING"
+    },
+    {
+      "path": "records/l2/comments231-capture.json",
+      "bytes": 31800,
+      "sha256": "9858eb21e968b5a327b4e58cc0a608ac579bdfc7b6174d9e682c44163b69ca18",
+      "scope": "Complete GitHub tool response capture; all available body/comments captured, read through exact Markdown projections.",
+      "semantic_state": "CAPTURE_WITH_FULL_BODY_READING"
+    },
+    {
+      "path": "records/l2/issue318-body.md",
+      "bytes": 36134,
+      "sha256": "cdf7c1b8b03bbdd821c35e9aad99dd4a23ce0796d924510df96511a89aac2918",
+      "scope": "Complete body/comment read; exact captures retained. #318 one comment and #231 two comments at capture time.",
+      "semantic_state": "FULL_DIRECT_READ"
+    },
+    {
+      "path": "records/l2/comments318-7308526582.md",
+      "bytes": 41235,
+      "sha256": "9aa14353850257720a8d2bba57d8db244fd623eb1e3ca32c0afbe8a0b48939fc",
+      "scope": "Complete body/comment read; exact captures retained. #318 one comment and #231 two comments at capture time.",
+      "semantic_state": "FULL_DIRECT_READ"
+    },
+    {
+      "path": "records/l2/issue231-body.md",
+      "bytes": 21476,
+      "sha256": "0c7f2094082c98135034b95649a6693656764701edddb38846d03b299f4f2289",
+      "scope": "Complete body/comment read; exact captures retained. #318 one comment and #231 two comments at capture time.",
+      "semantic_state": "FULL_DIRECT_READ"
+    },
+    {
+      "path": "records/l2/comments231-6244484285.md",
+      "bytes": 12043,
+      "sha256": "b53fdd264942b4d3cedb49ded55d1b954995a04f53a3ab0cc2baf0c42d3dd4ae",
+      "scope": "Complete body/comment read; exact captures retained. #318 one comment and #231 two comments at capture time.",
+      "semantic_state": "FULL_DIRECT_READ"
+    },
+    {
+      "path": "records/l2/comments231-7308534245.md",
+      "bytes": 964,
+      "sha256": "cf67e0134ae828ce47efe0e087708c3c0c69fac31e3434e400103e1080c7a0e2",
+      "scope": "Complete body/comment read; exact captures retained. #318 one comment and #231 two comments at capture time.",
+      "semantic_state": "FULL_DIRECT_READ"
+    }
+  ],
+  "own_receiving_projection_read_ranges": {
+    "property-core": "00–07 all complete; all76 property core fields.",
+    "source-and-review": "00–06 all complete, plus full source-review-short-residual.txt;2059 distinct scalar identities in exact map.",
+    "native-r1-residual": "00–22 all complete plus all1028 short values;3444 residual values. Known clipped display segments88–106,266–272 and part20 were reread untruncated before credit.",
+    "native-prose": "00–16 all complete;3322 unique projected lines,6098 exact scalar aliases across12 Markdown bodies; exact reconstruction checked.",
+    "source-structure": "00–05 all complete;206 unique object-key schemas for34 JSON documents,top-level populations and empty-array patterns.",
+    "historical-current": "00–01 all complete;183 residual values and2940 exact field bindings for the expressly named four fields across76 rows.",
+    "early-native-deduplicated": "Only parts00 and01 read;02–26 not credited and superseded by complete later projections.",
+    "native-prose-template": "Unused experiment;no reading credit for00–14 or template-map."
+  },
+  "projection_maps": [
+    {
+      "path": "records/l2/native-r1-residual-map.json",
+      "bytes": 7923530,
+      "sha256": "dd83f0c22a5c8aac1f01ddce53e348211257c8cfa50e164b3cfcaec772bd4a05"
+    },
+    {
+      "path": "records/l2/source-and-review-exact-map.json",
+      "bytes": 1131707,
+      "sha256": "ce8caee847a21391658e9f82cd0a41bc0e637fc54132dd6c2594468edd2f6685"
+    },
+    {
+      "path": "records/l2/native-prose-exact-map.json",
+      "bytes": 4376901,
+      "sha256": "8928fabd8f0ba21b6ecb8874d6b0c3a7c1411dc26b54074d4f59e248d10d837b"
+    },
+    {
+      "path": "records/l2/source-structure-map.json",
+      "bytes": 1066088,
+      "sha256": "04fdfdd4dc97d5d1d3f8ee1f0125eb2f54d9d4f10a3a90622e49176f5068c4ba"
+    },
+    {
+      "path": "records/l2/historical-current-map.json",
+      "bytes": 495955,
+      "sha256": "bcf89269a00e8f7c7f58fc1735110f7bd1872ad0ed604db8f204f4d815dad392"
+    }
+  ],
+  "executed_evidence": {
+    "status": "PASS_AT_DECLARED_PORTABLE_SCOPE",
+    "acceptance": false,
+    "cases": [
+      "R53-DAG-P01-CLOSED-JOINED-COMMIT",
+      "R53-DAG-N01-OMITTED-REQUIRED-JOIN",
+      "R53-DAG-N05-SUCCESS-ENVELOPE-NONVERDICT",
+      "R53-DAG-N06-CORRELATED-COUNT-INFLATION",
+      "R53-DAG-B02-ONE-CELL-CHEAP-PATH",
+      "R53-DAG-H03-REMINDER-NO-REDISPATCH",
+      "R53-DAG-H04-FINAL-COMPOSED-PARTIAL",
+      "R53-DAG-M01-REMOVE-REQUIRED-JOIN-MEMBER",
+      "R53-DAG-M05-INFLATE-COMMON-CAUSE"
+    ],
+    "count": 9,
+    "exit_code": 0,
+    "reported_seconds": 2.053,
+    "log": "records/l2/existing-consumer-cases.log",
+    "log_sha256": "75442fe34769e795fe5f70a8801abc699c5333acbe8f6e4638d2657e6f7e97b3",
+    "subject_files": [
+      {
+        "path": "tests/r53-dag-cases.py",
+        "sha256": "3292d959c471dbeb33e9fb811cd1a08e4cb4dff2d66b8164f54cbf62134492aa",
+        "bytes": 33824,
+        "baseline_commit": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+        "byte_equal_to_baseline": true
+      },
+      {
+        "path": "scripts/work-graph-completion.py",
+        "sha256": "76ca102835bc6e766556e4241822d80d5aa5b5b2a18195feb6631edefdd80038",
+        "bytes": 31121,
+        "baseline_commit": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+        "byte_equal_to_baseline": true
+      },
+      {
+        "path": "skills/implementaudit/scripts/compile-work-graph.py",
+        "sha256": "4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265",
+        "bytes": 261675,
+        "baseline_commit": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+        "byte_equal_to_baseline": true
+      }
+    ],
+    "limitations": [
+      "Existing constructed fixture with source graph and real portable CompletionContract consumer.",
+      "No native controller receipt, runtime installation/host dispatch, CI/release, product commit, acceptance or efficacy credit.",
+      "No new tests or broad suite executed. The normalization-to-real-native-producer boundary remains outside this fixture."
+    ],
+    "environment": {
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "TMPDIR": "/workspace/scratch/4fdb81a8da46/records/l2/test-temp"
+    }
+  },
+  "explicit_limits": [
+    "No fresh external primary PDF/text, page-image, source-code or original empirical-data reading/replication by this lane. Scientific primary access is attributed per source and prior reviewer.",
+    "No execution or full semantic reading of producer/reviewer helper code, cached reading maps, scientific finite-control scripts or all54 scientific-subject payloads. Main research/native bodies and final report/findings/access/read-mask semantics were received.",
+    "No inference that zero unresolved reading work means zero scientific uncertainty. EMAS013 and all source/model/transfer limits remain operative.",
+    "No full-repository/README/package-contract/entire-compiler read claim. Named target source ranges and bounded consumer cases support only their stated boundary.",
+    "No native host principal, installation, actual controller LOAD/USE/JOIN, external effect, publication, acceptance, total-cost ranking or generalized MAS efficacy established.",
+    "Dependency-map external method/commission objects are received as meaningful exact references, not independently reread full bodies by this lane. Parent handles current custody and predecessors.",
+    "No owned nested expansion used. All writes and temporary case files were confined to records/l2; repository, archive and GitHub were not mutated."
+  ]
+}

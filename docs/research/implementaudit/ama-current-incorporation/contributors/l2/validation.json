@@ -1,0 +1,51 @@
+{
+  "status": "PASS_AT_DECLARED_RECORD_AND_PORTABLE_SCOPE",
+  "acceptance": false,
+  "checks": [
+    {
+      "check": "native_main_JSON_scalar_bindings",
+      "count": 46398,
+      "result": "PASS"
+    },
+    {
+      "check": "source_and_review_JSON_scalar_bindings",
+      "count": 10506,
+      "result": "PASS"
+    },
+    {
+      "check": "native_prose_exact_reconstruction",
+      "files": 12,
+      "line_occurrences": 12847,
+      "result": "PASS"
+    },
+    {
+      "check": "historical_named_field_bindings",
+      "count": 2940,
+      "result": "PASS"
+    },
+    {
+      "check": "source_structure_object_key_bindings",
+      "count": 8896,
+      "unique_schemas": 206,
+      "result": "PASS"
+    },
+    {
+      "check": "76_contiguous_property_and_source_citations_and_required_fields",
+      "result": "PASS",
+      "rows": 76
+    },
+    {
+      "check": "all203_milestone_payload_bytes_and_hashes",
+      "result": "PASS",
+      "count": 203,
+      "meaning": "Custody only; semantic states remain separate."
+    },
+    {
+      "check": "all_inspected_current_target_files_equal_baseline",
+      "result": "PASS",
+      "count": 22
+    }
+  ],
+  "executed_tests": "existing-consumer-evidence.json",
+  "limits": "Projection reconstruction and schema/citation checks establish representation fidelity, not scientific truth, current-host conformance, product correctness or acceptance."
+}

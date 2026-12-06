@@ -1,0 +1,834 @@
+{
+  "schema": "ama-independent-synthesis-record-validation/1",
+  "at_utc": "2026-12-05T23:35:08.464682+00:00",
+  "scope": "Review record integrity/coverage only; no product behavior or semantic correctness inferred from these checks.",
+  "checks": [
+    {
+      "check": "groups exact identity population",
+      "passed": true,
+      "detail": {
+        "actual": [
+          "AMA-K001",
+          "AMA-K002",
+          "AMA-K003",
+          "AMA-K004",
+          "AMA-K005",
+          "AMA-K006",
+          "AMA-K007",
+          "AMA-K008",
+          "AMA-K009",
+          "AMA-K010",
+          "AMA-K011",
+          "AMA-K012",
+          "AMA-K013",
+          "AMA-K014",
+          "AMA-K015",
+          "AMA-K016",
+          "AMA-K017",
+          "AMA-K018",
+          "AMA-K019",
+          "AMA-K020",
+          "AMA-K021",
+          "AMA-K022",
+          "AMA-K023",
+          "AMA-K024",
+          "AMA-K025",
+          "AMA-K026",
+          "AMA-K027",
+          "AMA-K028",
+          "AMA-K029",
+          "AMA-K030",
+          "AMA-K031",
+          "AMA-K032"
+        ],
+        "expected": [
+          "AMA-K001",
+          "AMA-K002",
+          "AMA-K003",
+          "AMA-K004",
+          "AMA-K005",
+          "AMA-K006",
+          "AMA-K007",
+          "AMA-K008",
+          "AMA-K009",
+          "AMA-K010",
+          "AMA-K011",
+          "AMA-K012",
+          "AMA-K013",
+          "AMA-K014",
+          "AMA-K015",
+          "AMA-K016",
+          "AMA-K017",
+          "AMA-K018",
+          "AMA-K019",
+          "AMA-K020",
+          "AMA-K021",
+          "AMA-K022",
+          "AMA-K023",
+          "AMA-K024",
+          "AMA-K025",
+          "AMA-K026",
+          "AMA-K027",
+          "AMA-K028",
+          "AMA-K029",
+          "AMA-K030",
+          "AMA-K031",
+          "AMA-K032"
+        ]
+      }
+    },
+    {
+      "check": "groups individually present reasoning",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "consequences exact identity population",
+      "passed": true,
+      "detail": {
+        "actual": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q5",
+          "Q6",
+          "Q7",
+          "Q8",
+          "Q9",
+          "Q10",
+          "Q11",
+          "Q12",
+          "Q13",
+          "Q14",
+          "Q15",
+          "Q16"
+        ],
+        "expected": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4",
+          "Q5",
+          "Q6",
+          "Q7",
+          "Q8",
+          "Q9",
+          "Q10",
+          "Q11",
+          "Q12",
+          "Q13",
+          "Q14",
+          "Q15",
+          "Q16"
+        ]
+      }
+    },
+    {
+      "check": "consequences individually present reasoning",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "attribution exact identity population",
+      "passed": true,
+      "detail": {
+        "actual": [
+          "AT-N01",
+          "AT-N02",
+          "AT-N03",
+          "AT-N04",
+          "AT-N05",
+          "AT-N06",
+          "AT-N07",
+          "AT-N08",
+          "AT-N09",
+          "AT-N10",
+          "AT-N11",
+          "AT-N12",
+          "AT-N13",
+          "AT-N14",
+          "AT-N15"
+        ],
+        "expected": [
+          "AT-N01",
+          "AT-N02",
+          "AT-N03",
+          "AT-N04",
+          "AT-N05",
+          "AT-N06",
+          "AT-N07",
+          "AT-N08",
+          "AT-N09",
+          "AT-N10",
+          "AT-N11",
+          "AT-N12",
+          "AT-N13",
+          "AT-N14",
+          "AT-N15"
+        ]
+      }
+    },
+    {
+      "check": "attribution individually present reasoning",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "memory exact identity population",
+      "passed": true,
+      "detail": {
+        "actual": [
+          "MEM-I01",
+          "MEM-I02",
+          "MEM-I03",
+          "MEM-I04",
+          "MEM-I05",
+          "MEM-I06",
+          "MEM-I07",
+          "MEM-I08",
+          "MEM-I09",
+          "MEM-I10",
+          "MEM-I11",
+          "MEM-I12"
+        ],
+        "expected": [
+          "MEM-I01",
+          "MEM-I02",
+          "MEM-I03",
+          "MEM-I04",
+          "MEM-I05",
+          "MEM-I06",
+          "MEM-I07",
+          "MEM-I08",
+          "MEM-I09",
+          "MEM-I10",
+          "MEM-I11",
+          "MEM-I12"
+        ]
+      }
+    },
+    {
+      "check": "memory individually present reasoning",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "configurations exact identity population",
+      "passed": true,
+      "detail": {
+        "actual": [
+          "AMA-CFG001",
+          "AMA-CFG002",
+          "AMA-CFG003",
+          "AMA-CFG004",
+          "AMA-CFG005",
+          "AMA-CFG006",
+          "AMA-CFG007",
+          "AMA-CFG008",
+          "AMA-CFG009",
+          "AMA-CFG010",
+          "AMA-CFG011",
+          "AMA-CFG012",
+          "AMA-CFG013",
+          "AMA-CFG014",
+          "AMA-CFG015"
+        ],
+        "expected": [
+          "AMA-CFG001",
+          "AMA-CFG002",
+          "AMA-CFG003",
+          "AMA-CFG004",
+          "AMA-CFG005",
+          "AMA-CFG006",
+          "AMA-CFG007",
+          "AMA-CFG008",
+          "AMA-CFG009",
+          "AMA-CFG010",
+          "AMA-CFG011",
+          "AMA-CFG012",
+          "AMA-CFG013",
+          "AMA-CFG014",
+          "AMA-CFG015"
+        ]
+      }
+    },
+    {
+      "check": "configurations individually present reasoning",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "novelty exact identity population",
+      "passed": true,
+      "detail": {
+        "actual": [
+          "AMA-N001",
+          "AMA-N002",
+          "AMA-N003",
+          "AMA-N004",
+          "AMA-N005",
+          "AMA-N006",
+          "AMA-N007",
+          "AMA-N008",
+          "AMA-N009",
+          "AMA-N010",
+          "AMA-N011",
+          "AMA-N012",
+          "AMA-N013",
+          "AMA-N014",
+          "AMA-N015",
+          "AMA-N016",
+          "AMA-N017",
+          "AMA-N018",
+          "AMA-N019",
+          "AMA-N020",
+          "AMA-RQ-N001"
+        ],
+        "expected": [
+          "AMA-N001",
+          "AMA-N002",
+          "AMA-N003",
+          "AMA-N004",
+          "AMA-N005",
+          "AMA-N006",
+          "AMA-N007",
+          "AMA-N008",
+          "AMA-N009",
+          "AMA-N010",
+          "AMA-N011",
+          "AMA-N012",
+          "AMA-N013",
+          "AMA-N014",
+          "AMA-N015",
+          "AMA-N016",
+          "AMA-N017",
+          "AMA-N018",
+          "AMA-N019",
+          "AMA-N020",
+          "AMA-RQ-N001"
+        ]
+      }
+    },
+    {
+      "check": "novelty individually present reasoning",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "groups unique material counterexamples",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "groups no accepting act",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "consequences unique material counterexamples",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "consequences no accepting act",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "attribution unique material counterexamples",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "attribution no accepting act",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "memory unique material counterexamples",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "memory no accepting act",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "every row evidence key resolves",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "evidence identities still match",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "exact read view identities still match",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "source correspondence has zero failed comparisons",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "source seals have no recorded mismatch",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "exact model union",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "full finding row contracts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "findings use closed repair classes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "evidence obligations distinct from asserted bugs",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "audit review headings present",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "report exists substantively",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "pending complete actual output explicitly retained",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "evidence_bindings": [
+    {
+      "key": "COMMISSION",
+      "path": "repo/AGENTS.md",
+      "passed": true
+    },
+    {
+      "key": "COMMISSION",
+      "path": "ama-launch/AMA-Standalone-Executor-Commission.md",
+      "passed": true
+    },
+    {
+      "key": "COMMISSION",
+      "path": "ama-launch/AMA-Independent-Final-Review.md",
+      "passed": true
+    },
+    {
+      "key": "COMMISSION",
+      "path": "records/ADVERSARIAL-CHALLENGE.md",
+      "passed": true
+    },
+    {
+      "key": "COMMISSION",
+      "path": "records/receipts/OWNER-ADVERSARIAL-DIRECTIVE.md",
+      "passed": true
+    },
+    {
+      "key": "S-GROUP",
+      "path": "records/synthesis/groups/REPORT.md",
+      "passed": true
+    },
+    {
+      "key": "S-GROUP",
+      "path": "records/synthesis/groups/GROUP-DISPOSITIONS.json",
+      "passed": true
+    },
+    {
+      "key": "S-GROUP",
+      "path": "records/synthesis/groups/GROUP-DISPOSITIONS.md",
+      "passed": true
+    },
+    {
+      "key": "S-CONFIG",
+      "path": "records/synthesis/groups/COMPOSITION-RECEIVING.json",
+      "passed": true
+    },
+    {
+      "key": "S-NOVELTY",
+      "path": "records/synthesis/groups/COMPOSITION-RECEIVING.json",
+      "passed": true
+    },
+    {
+      "key": "S-MEMORY",
+      "path": "records/synthesis/memory/REPORT.md",
+      "passed": true
+    },
+    {
+      "key": "S-MEMORY",
+      "path": "records/corrections/AMA-CORR-001/INTERFACE_ASSESSMENT.json",
+      "passed": true
+    },
+    {
+      "key": "S-MEMORY-RETURNS",
+      "path": "ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/current/EVOLVED_AMA_COMPOSITION_MODEL.json",
+      "passed": true
+    },
+    {
+      "key": "S-ATTRIBUTION",
+      "path": "records/synthesis/attribution/ATTRIBUTION-RECEIVING.md",
+      "passed": true
+    },
+    {
+      "key": "S-ATTRIBUTION",
+      "path": "records/synthesis/attribution/native-owner-assessments.json",
+      "passed": true
+    },
+    {
+      "key": "S-SCIENCE",
+      "path": "ama-sources/S/expanded/AMA-S_r18_fidelity_001/REVIEW_REPORT.md",
+      "passed": true
+    },
+    {
+      "key": "S-SCIENCE",
+      "path": "ama-sources/S/expanded/AMA_R18_DISTINCT_WHOLE_ADVERSARIAL_REVIEW_001/REVIEW_REPORT.md",
+      "passed": true
+    },
+    {
+      "key": "S-OWNER",
+      "path": "ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/FILE_ROLES.json",
+      "passed": true
+    },
+    {
+      "key": "S-OWNER",
+      "path": "ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/R18_INTEGRATION_OWNER.json",
+      "passed": true
+    },
+    {
+      "key": "S-OWNER",
+      "path": "ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/REPORT_CORE.md",
+      "passed": true
+    },
+    {
+      "key": "S-JOIN",
+      "path": "records/synthesis/COMPLETE-MODEL-READING-JOIN.json",
+      "passed": true
+    },
+    {
+      "key": "S-JOIN",
+      "path": "records/synthesis/root-read-mask.json",
+      "passed": true
+    },
+    {
+      "key": "S-CORRESPONDENCE",
+      "path": "records/independent/synthesis/SOURCE-CORRESPONDENCE.json",
+      "passed": true
+    },
+    {
+      "key": "S-MEMBERSHIP",
+      "path": "records/independent/synthesis/SOURCE-CORRESPONDENCE.json",
+      "passed": true
+    },
+    {
+      "key": "N-GOV",
+      "path": "repo/skills/implementaudit/SKILL.md",
+      "passed": true
+    },
+    {
+      "key": "N-AUTH",
+      "path": "repo/skills/implementaudit/scripts/check-authorization-binding.sh",
+      "passed": true
+    },
+    {
+      "key": "N-RETURN",
+      "path": "repo/skills/implementaudit/scripts/validate-audit-implement-return.py",
+      "passed": true
+    },
+    {
+      "key": "N-TRANSCRIPT",
+      "path": "repo/skills/implementaudit/references/transcript-contract.md",
+      "passed": true
+    },
+    {
+      "key": "N-PHASE",
+      "path": "repo/skills/implementaudit/references/phase-design.md",
+      "passed": true
+    },
+    {
+      "key": "N-PLAN",
+      "path": "repo/skills/implementaudit/references/planning-depth.md",
+      "passed": true
+    },
+    {
+      "key": "N-CHILD",
+      "path": "repo/skills/implementaudit/references/child-agents.md",
+      "passed": true
+    },
+    {
+      "key": "N-LEAN",
+      "path": "repo/skills/implementaudit/references/lean-operating-discipline.md",
+      "passed": true
+    },
+    {
+      "key": "N-LIFECYCLE",
+      "path": "repo/skills/implementaudit/references/plan-lifecycle.md",
+      "passed": true
+    },
+    {
+      "key": "N-WORKORDER",
+      "path": "repo/skills/implementaudit/references/issue-ready-work-orders.md",
+      "passed": true
+    },
+    {
+      "key": "N-CONTINUITY",
+      "path": "repo/skills/implementaudit/references/continuity.md",
+      "passed": true
+    },
+    {
+      "key": "N-MEMORY",
+      "path": "repo/skills/implementaudit/templates/PROTOCOL.md",
+      "passed": true
+    },
+    {
+      "key": "N-EFFECT",
+      "path": "repo/skills/implementaudit/references/repo-state-comparison.md",
+      "passed": true
+    },
+    {
+      "key": "N-COMPLETION",
+      "path": "repo/scripts/work-graph-completion.py",
+      "passed": true
+    },
+    {
+      "key": "N-GRAPH",
+      "path": "repo/skills/implementaudit/scripts/compile-work-graph.py",
+      "passed": true
+    },
+    {
+      "key": "N-WG-CONTRACT",
+      "path": "repo/skills/implementaudit/references/work-graph-contract.md",
+      "passed": true
+    },
+    {
+      "key": "N-RECURSIVE",
+      "path": "repo/skills/implementaudit/scripts/compile-work-graph.py",
+      "passed": true
+    },
+    {
+      "key": "N-FIXTURE",
+      "path": "repo/tests/native-work-graph-cases.py",
+      "passed": true
+    },
+    {
+      "key": "N-PLAYBOOK",
+      "path": "repo/skills/implementaudit/references/audit-playbook.md",
+      "passed": true
+    },
+    {
+      "key": "I-EAA",
+      "path": "records/independent/eaa/REPORT.md",
+      "passed": true
+    },
+    {
+      "key": "I-EAOSE",
+      "path": "records/independent/eaose/REPORT.md",
+      "passed": true
+    },
+    {
+      "key": "I-EAOSE-SUPPLEMENT",
+      "path": "records/independent/eaose/CURRENT-COMPOSITION-SUPPLEMENT.json",
+      "passed": true
+    },
+    {
+      "key": "I-EMAS",
+      "path": "records/independent/emas/REPORT.md",
+      "passed": true
+    },
+    {
+      "key": "I-SPR",
+      "path": "records/independent/spr-applicability/SPR-APPLICABILITY-REVIEW.md",
+      "passed": true
+    },
+    {
+      "key": "I-SPR",
+      "path": "records/independent/spr-applicability/INSTRUCTION-CHILD-DELIVERED-REVIEW.md",
+      "passed": true
+    },
+    {
+      "key": "BWP",
+      "path": "records/coordination/bwp-7446476959.json",
+      "passed": true
+    },
+    {
+      "key": "C-001",
+      "path": "records/corrections/AMA-CORR-001/CORRECTION.json",
+      "passed": true
+    },
+    {
+      "key": "C-002",
+      "path": "records/corrections/AMA-CORR-002/CORRECTION.json",
+      "passed": true
+    },
+    {
+      "key": "I-CORRECTION",
+      "path": "records/independent/eaose/CORRECTION-VERIFICATION.json",
+      "passed": true
+    },
+    {
+      "key": "O-RECEIVE",
+      "path": "records/observations/receiving-join/CASE.md",
+      "passed": true
+    },
+    {
+      "key": "O-RECEIVE",
+      "path": "records/observations/receiving-join/OBSERVATION.md",
+      "passed": true
+    },
+    {
+      "key": "O-MEMORY",
+      "path": "records/observations/memory-use/CASE.md",
+      "passed": true
+    },
+    {
+      "key": "O-MEMORY",
+      "path": "records/observations/memory-use/OBSERVATION.md",
+      "passed": true
+    },
+    {
+      "key": "O-ROOT",
+      "path": "records/observations/ROOT-ADJUDICATION.md",
+      "passed": true
+    },
+    {
+      "key": "DELIVERY",
+      "path": "records/receipts/checkpoint3-publication-rejected.json",
+      "passed": true
+    },
+    {
+      "key": "CURRENT",
+      "path": "records/synthesis/CURRENT-RECEIVING-ADDENDUM.md",
+      "passed": true
+    },
+    {
+      "key": "N-SUBJECT",
+      "path": "records/independent/synthesis/NATIVE-SUBJECT-CORRESPONDENCE.json",
+      "passed": true
+    }
+  ],
+  "read_views": [
+    {
+      "path": "records/independent/synthesis/group-disposition-view-01.json",
+      "passed": true
+    },
+    {
+      "path": "records/independent/synthesis/group-disposition-view-02.json",
+      "passed": true
+    },
+    {
+      "path": "records/independent/synthesis/group-disposition-view-03.json",
+      "passed": true
+    },
+    {
+      "path": "records/independent/synthesis/group-disposition-view-04.json",
+      "passed": true
+    },
+    {
+      "path": "records/independent/synthesis/group-disposition-view-05.json",
+      "passed": true
+    },
+    {
+      "path": "records/independent/synthesis/group-disposition-view-06.json",
+      "passed": true
+    },
+    {
+      "path": "records/independent/synthesis/group-disposition-view-07.json",
+      "passed": true
+    },
+    {
+      "path": "records/independent/synthesis/group-disposition-view-08.json",
+      "passed": true
+    },
+    {
+      "path": "records/independent/synthesis/attribution-native-view-01.json",
+      "passed": true
+    },
+    {
+      "path": "records/independent/synthesis/attribution-native-view-02.json",
+      "passed": true
+    },
+    {
+      "path": "records/independent/synthesis/attribution-native-view-03.json",
+      "passed": true
+    },
+    {
+      "path": "records/independent/synthesis/attribution-native-view-04.json",
+      "passed": true
+    },
+    {
+      "path": "records/independent/synthesis/memory-interface-view-01.json",
+      "passed": true
+    },
+    {
+      "path": "records/independent/synthesis/memory-interface-view-02.json",
+      "passed": true
+    },
+    {
+      "path": "records/independent/synthesis/memory-interface-view-03.json",
+      "passed": true
+    },
+    {
+      "path": "records/independent/synthesis/memory-interface-view-04.json",
+      "passed": true
+    },
+    {
+      "path": "records/independent/synthesis/configuration-read-01.json",
+      "passed": true
+    },
+    {
+      "path": "records/independent/synthesis/configuration-read-02.json",
+      "passed": true
+    },
+    {
+      "path": "records/independent/synthesis/configuration-read-03.json",
+      "passed": true
+    },
+    {
+      "path": "records/independent/synthesis/novelty-read-01.json",
+      "passed": true
+    },
+    {
+      "path": "records/independent/synthesis/novelty-read-02.json",
+      "passed": true
+    },
+    {
+      "path": "records/independent/synthesis/novelty-read-03.json",
+      "passed": true
+    },
+    {
+      "path": "records/independent/synthesis/group-read-01.json",
+      "passed": true
+    },
+    {
+      "path": "records/independent/synthesis/current-memory-composition-read.json",
+      "passed": true
+    }
+  ],
+  "population_counts": {
+    "groups": 32,
+    "consequences": 16,
+    "attribution": 15,
+    "memory": 12,
+    "configurations": 15,
+    "novelty": 21
+  },
+  "report_words": 3765,
+  "all_passed": true
+}

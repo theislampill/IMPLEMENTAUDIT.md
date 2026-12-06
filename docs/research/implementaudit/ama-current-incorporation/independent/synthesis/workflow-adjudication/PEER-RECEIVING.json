@@ -1,0 +1,3036 @@
+{
+  "schema": "ama-synthesis-complete-peer-receiving/1",
+  "at_utc": "2026-12-06T00:04:15.386615+00:00",
+  "peers": [
+    {
+      "name": "EAA current source and BWP",
+      "seal": {
+        "path": "records/independent/eaa/current-addendum/SEAL.json",
+        "bytes": 23699,
+        "sha256": "18ce61c9f690f63102996a90b5ace4710ed1e2d60f9c4c55891ff5d58c747541"
+      },
+      "payload_count": 142,
+      "payload_bytes": 3077457,
+      "payloads": [
+        {
+          "declared": {
+            "path": "ALL70-CURRENT-APPLICABILITY.md",
+            "bytes": 18767,
+            "sha256": "104113c172aa4b64b6e0fe56b92554ce22a7bab05abbc3cea0aa9c55a5e44148"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/ALL70-CURRENT-APPLICABILITY.md",
+            "bytes": 18767,
+            "sha256": "104113c172aa4b64b6e0fe56b92554ce22a7bab05abbc3cea0aa9c55a5e44148"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "CURRENT-SOURCE-AND-BWP.md",
+            "bytes": 13178,
+            "sha256": "f95f6fce69d7335821f6d3db2cdee904eec9f96cfc2cd4f94fbd0c59570b3b93"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/CURRENT-SOURCE-AND-BWP.md",
+            "bytes": 13178,
+            "sha256": "f95f6fce69d7335821f6d3db2cdee904eec9f96cfc2cd4f94fbd0c59570b3b93"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "FINDINGS-CURRENT.json",
+            "bytes": 17429,
+            "sha256": "b2fa9bdc1759d3c777043c0eaf7ff999dc662a90ee32c5288fd3b620cf3f34f5"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/FINDINGS-CURRENT.json",
+            "bytes": 17429,
+            "sha256": "b2fa9bdc1759d3c777043c0eaf7ff999dc662a90ee32c5288fd3b620cf3f34f5"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "PRE-OBSERVATION-ARCHIVE-BINDING.json",
+            "bytes": 322,
+            "sha256": "f5b4aa91618816bb139a294f01f04ce5eca042451a0322acbf8dc8838710d938"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/PRE-OBSERVATION-ARCHIVE-BINDING.json",
+            "bytes": 322,
+            "sha256": "f5b4aa91618816bb139a294f01f04ce5eca042451a0322acbf8dc8838710d938"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "READ_LOG.jsonl",
+            "bytes": 8188,
+            "sha256": "493f937fdbcb6392f45f88210bb9f3700eaf3c3a589559ff5751540e61aab8bf"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/READ_LOG.jsonl",
+            "bytes": 8188,
+            "sha256": "493f937fdbcb6392f45f88210bb9f3700eaf3c3a589559ff5751540e61aab8bf"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "READ_MASK.json",
+            "bytes": 13748,
+            "sha256": "fed1c1ed62304d5803c3333152f6dbf6b92e2ffa296f430b073986907eae7fbf"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/READ_MASK.json",
+            "bytes": 13748,
+            "sha256": "fed1c1ed62304d5803c3333152f6dbf6b92e2ffa296f430b073986907eae7fbf"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "RECEIVING-COMMANDS.json",
+            "bytes": 30868,
+            "sha256": "a4ff4bfa1fa45b7f8050fbcc323b39f4279bdb522d1a8f573282215815b20297"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/RECEIVING-COMMANDS.json",
+            "bytes": 30868,
+            "sha256": "a4ff4bfa1fa45b7f8050fbcc323b39f4279bdb522d1a8f573282215815b20297"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "ROW-APPLICABILITY.json",
+            "bytes": 197181,
+            "sha256": "b6c00288961c26a9fbd7158cfe131f6ba2e9a6d8b1d5f0ea5ed6f5c480e09687"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/ROW-APPLICABILITY.json",
+            "bytes": 197181,
+            "sha256": "b6c00288961c26a9fbd7158cfe131f6ba2e9a6d8b1d5f0ea5ed6f5c480e09687"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "SOURCE-CORRESPONDENCE.json",
+            "bytes": 14824,
+            "sha256": "4bcd20064dedf6f2fc44b95b39687ce20e1814dad0618701cdcc1fed8d7e8ab5"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/SOURCE-CORRESPONDENCE.json",
+            "bytes": 14824,
+            "sha256": "4bcd20064dedf6f2fc44b95b39687ce20e1814dad0618701cdcc1fed8d7e8ab5"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "SPR-INSTRUCTION-DIFF.txt",
+            "bytes": 13831,
+            "sha256": "bc18f846a669aa093aa91fc1c889c0a7b74fce79ed688b2ac6c2608b7192691c"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/SPR-INSTRUCTION-DIFF.txt",
+            "bytes": 13831,
+            "sha256": "bc18f846a669aa093aa91fc1c889c0a7b74fce79ed688b2ac6c2608b7192691c"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "build_applicability.py",
+            "bytes": 19931,
+            "sha256": "cca7920398fa9c12304d7fd163d99139e7948cb04e16e0666bf3cf7918073413"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/build_applicability.py",
+            "bytes": 19931,
+            "sha256": "cca7920398fa9c12304d7fd163d99139e7948cb04e16e0666bf3cf7918073413"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "read_evidence.py",
+            "bytes": 2617,
+            "sha256": "35f8d6264365b284ca085019671118c3f15016972d8822427d62a4b28727afc0"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/read_evidence.py",
+            "bytes": 2617,
+            "sha256": "35f8d6264365b284ca085019671118c3f15016972d8822427d62a4b28727afc0"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receive_current.py",
+            "bytes": 3874,
+            "sha256": "b9d7fbc4024d0721fdf7e7c57bcedde788bec23921fd4a5a63dd3f2a6984fc56"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receive_current.py",
+            "bytes": 3874,
+            "sha256": "b9d7fbc4024d0721fdf7e7c57bcedde788bec23921fd4a5a63dd3f2a6984fc56"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/001.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/001.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/001.stdout",
+            "bytes": 82,
+            "sha256": "dfda2badabcc3a37cdaf7f10329e50fd96a9648cbe6cd2d6cfb95da0ed564829"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/001.stdout",
+            "bytes": 82,
+            "sha256": "dfda2badabcc3a37cdaf7f10329e50fd96a9648cbe6cd2d6cfb95da0ed564829"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/002.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/002.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/002.stdout",
+            "bytes": 164,
+            "sha256": "c595346dd90d4e371437b2911b7e8a223c7b8d12dc2bbef9056a484a2d7222bd"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/002.stdout",
+            "bytes": 164,
+            "sha256": "c595346dd90d4e371437b2911b7e8a223c7b8d12dc2bbef9056a484a2d7222bd"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/003.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/003.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/003.stdout",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/003.stdout",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/004.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/004.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/004.stdout",
+            "bytes": 15140,
+            "sha256": "108076187c7b700dd415ea6b552d78c64ba5243932bed6f2b5fce6f662409d6e"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/004.stdout",
+            "bytes": 15140,
+            "sha256": "108076187c7b700dd415ea6b552d78c64ba5243932bed6f2b5fce6f662409d6e"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/005.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/005.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/005.stdout",
+            "bytes": 15140,
+            "sha256": "108076187c7b700dd415ea6b552d78c64ba5243932bed6f2b5fce6f662409d6e"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/005.stdout",
+            "bytes": 15140,
+            "sha256": "108076187c7b700dd415ea6b552d78c64ba5243932bed6f2b5fce6f662409d6e"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/006.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/006.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/006.stdout",
+            "bytes": 4585,
+            "sha256": "eb740e29c7f1ad7b132a51ffccba6d5be05a6bb7b22f787669fff5676dc2f254"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/006.stdout",
+            "bytes": 4585,
+            "sha256": "eb740e29c7f1ad7b132a51ffccba6d5be05a6bb7b22f787669fff5676dc2f254"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/007.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/007.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/007.stdout",
+            "bytes": 4585,
+            "sha256": "eb740e29c7f1ad7b132a51ffccba6d5be05a6bb7b22f787669fff5676dc2f254"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/007.stdout",
+            "bytes": 4585,
+            "sha256": "eb740e29c7f1ad7b132a51ffccba6d5be05a6bb7b22f787669fff5676dc2f254"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/008.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/008.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/008.stdout",
+            "bytes": 25432,
+            "sha256": "63419d0e40f3ec28702f494db3c5fe5656d22b1a097afb6a8f34089317f46229"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/008.stdout",
+            "bytes": 25432,
+            "sha256": "63419d0e40f3ec28702f494db3c5fe5656d22b1a097afb6a8f34089317f46229"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/009.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/009.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/009.stdout",
+            "bytes": 25432,
+            "sha256": "63419d0e40f3ec28702f494db3c5fe5656d22b1a097afb6a8f34089317f46229"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/009.stdout",
+            "bytes": 25432,
+            "sha256": "63419d0e40f3ec28702f494db3c5fe5656d22b1a097afb6a8f34089317f46229"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/010.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/010.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/010.stdout",
+            "bytes": 31121,
+            "sha256": "76ca102835bc6e766556e4241822d80d5aa5b5b2a18195feb6631edefdd80038"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/010.stdout",
+            "bytes": 31121,
+            "sha256": "76ca102835bc6e766556e4241822d80d5aa5b5b2a18195feb6631edefdd80038"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/011.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/011.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/011.stdout",
+            "bytes": 31121,
+            "sha256": "76ca102835bc6e766556e4241822d80d5aa5b5b2a18195feb6631edefdd80038"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/011.stdout",
+            "bytes": 31121,
+            "sha256": "76ca102835bc6e766556e4241822d80d5aa5b5b2a18195feb6631edefdd80038"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/012.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/012.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/012.stdout",
+            "bytes": 2950,
+            "sha256": "15beaf5a6209000d1f2dbfd23ba0aa29cce425cf01dcd7fd9b4804d4e0e7bd68"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/012.stdout",
+            "bytes": 2950,
+            "sha256": "15beaf5a6209000d1f2dbfd23ba0aa29cce425cf01dcd7fd9b4804d4e0e7bd68"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/013.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/013.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/013.stdout",
+            "bytes": 2950,
+            "sha256": "15beaf5a6209000d1f2dbfd23ba0aa29cce425cf01dcd7fd9b4804d4e0e7bd68"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/013.stdout",
+            "bytes": 2950,
+            "sha256": "15beaf5a6209000d1f2dbfd23ba0aa29cce425cf01dcd7fd9b4804d4e0e7bd68"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/014.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/014.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/014.stdout",
+            "bytes": 2039,
+            "sha256": "6f5d5738b9efd5fa5d4c35868400220458a2f81179d4081fce508ef65c3f72e4"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/014.stdout",
+            "bytes": 2039,
+            "sha256": "6f5d5738b9efd5fa5d4c35868400220458a2f81179d4081fce508ef65c3f72e4"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/015.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/015.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/015.stdout",
+            "bytes": 2039,
+            "sha256": "6f5d5738b9efd5fa5d4c35868400220458a2f81179d4081fce508ef65c3f72e4"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/015.stdout",
+            "bytes": 2039,
+            "sha256": "6f5d5738b9efd5fa5d4c35868400220458a2f81179d4081fce508ef65c3f72e4"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/016.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/016.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/016.stdout",
+            "bytes": 6072,
+            "sha256": "434b8383f3b26b1740e396abbf9652e7ae2951270c2531bc90799f3c09d9d0be"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/016.stdout",
+            "bytes": 6072,
+            "sha256": "434b8383f3b26b1740e396abbf9652e7ae2951270c2531bc90799f3c09d9d0be"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/017.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/017.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/017.stdout",
+            "bytes": 6072,
+            "sha256": "434b8383f3b26b1740e396abbf9652e7ae2951270c2531bc90799f3c09d9d0be"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/017.stdout",
+            "bytes": 6072,
+            "sha256": "434b8383f3b26b1740e396abbf9652e7ae2951270c2531bc90799f3c09d9d0be"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/018.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/018.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/018.stdout",
+            "bytes": 3858,
+            "sha256": "14caf13c42a49b335197fb24a632a9fb3ebc51b26947f311cde4a7e5b6b05a8d"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/018.stdout",
+            "bytes": 3858,
+            "sha256": "14caf13c42a49b335197fb24a632a9fb3ebc51b26947f311cde4a7e5b6b05a8d"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/019.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/019.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/019.stdout",
+            "bytes": 3858,
+            "sha256": "14caf13c42a49b335197fb24a632a9fb3ebc51b26947f311cde4a7e5b6b05a8d"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/019.stdout",
+            "bytes": 3858,
+            "sha256": "14caf13c42a49b335197fb24a632a9fb3ebc51b26947f311cde4a7e5b6b05a8d"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/020.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/020.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/020.stdout",
+            "bytes": 21248,
+            "sha256": "f48feeb938a21516c7757915d59e313f49911acbbb587ce0b815fb14b5610bb7"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/020.stdout",
+            "bytes": 21248,
+            "sha256": "f48feeb938a21516c7757915d59e313f49911acbbb587ce0b815fb14b5610bb7"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/021.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/021.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/021.stdout",
+            "bytes": 21248,
+            "sha256": "f48feeb938a21516c7757915d59e313f49911acbbb587ce0b815fb14b5610bb7"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/021.stdout",
+            "bytes": 21248,
+            "sha256": "f48feeb938a21516c7757915d59e313f49911acbbb587ce0b815fb14b5610bb7"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/022.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/022.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/022.stdout",
+            "bytes": 20942,
+            "sha256": "bda7234a0c1e79b8b3f479904fcafbd72e83ed2f2a29c3936cca2faeef909a74"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/022.stdout",
+            "bytes": 20942,
+            "sha256": "bda7234a0c1e79b8b3f479904fcafbd72e83ed2f2a29c3936cca2faeef909a74"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/023.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/023.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/023.stdout",
+            "bytes": 21451,
+            "sha256": "747afd4eb6b5ecccd3060324e487668a4eab98c54175ec6f16d53b333d1f3c98"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/023.stdout",
+            "bytes": 21451,
+            "sha256": "747afd4eb6b5ecccd3060324e487668a4eab98c54175ec6f16d53b333d1f3c98"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/024.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/024.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/024.stdout",
+            "bytes": 19535,
+            "sha256": "7becbb9b00b0e6a065bd0c94e75b3d195c4547d7d8569b721f185966de7fa103"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/024.stdout",
+            "bytes": 19535,
+            "sha256": "7becbb9b00b0e6a065bd0c94e75b3d195c4547d7d8569b721f185966de7fa103"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/025.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/025.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/025.stdout",
+            "bytes": 19535,
+            "sha256": "7becbb9b00b0e6a065bd0c94e75b3d195c4547d7d8569b721f185966de7fa103"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/025.stdout",
+            "bytes": 19535,
+            "sha256": "7becbb9b00b0e6a065bd0c94e75b3d195c4547d7d8569b721f185966de7fa103"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/026.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/026.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/026.stdout",
+            "bytes": 21266,
+            "sha256": "e5cb92461b39b70cabc333aea6c157c44d939e6727ef49d440a33a3c880d14e1"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/026.stdout",
+            "bytes": 21266,
+            "sha256": "e5cb92461b39b70cabc333aea6c157c44d939e6727ef49d440a33a3c880d14e1"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/027.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/027.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/027.stdout",
+            "bytes": 21266,
+            "sha256": "e5cb92461b39b70cabc333aea6c157c44d939e6727ef49d440a33a3c880d14e1"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/027.stdout",
+            "bytes": 21266,
+            "sha256": "e5cb92461b39b70cabc333aea6c157c44d939e6727ef49d440a33a3c880d14e1"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/028.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/028.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/028.stdout",
+            "bytes": 18210,
+            "sha256": "fc9bf75e9a4274af94b6df4ffc863eeae54dc096ea1422db5740b96030493b04"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/028.stdout",
+            "bytes": 18210,
+            "sha256": "fc9bf75e9a4274af94b6df4ffc863eeae54dc096ea1422db5740b96030493b04"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/029.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/029.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/029.stdout",
+            "bytes": 18210,
+            "sha256": "fc9bf75e9a4274af94b6df4ffc863eeae54dc096ea1422db5740b96030493b04"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/029.stdout",
+            "bytes": 18210,
+            "sha256": "fc9bf75e9a4274af94b6df4ffc863eeae54dc096ea1422db5740b96030493b04"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/030.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/030.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/030.stdout",
+            "bytes": 22779,
+            "sha256": "8263fc06e6bc391e3e4affde3d3953dee4c2b24eb223f0d2cde8c807402591d2"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/030.stdout",
+            "bytes": 22779,
+            "sha256": "8263fc06e6bc391e3e4affde3d3953dee4c2b24eb223f0d2cde8c807402591d2"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/031.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/031.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/031.stdout",
+            "bytes": 22779,
+            "sha256": "8263fc06e6bc391e3e4affde3d3953dee4c2b24eb223f0d2cde8c807402591d2"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/031.stdout",
+            "bytes": 22779,
+            "sha256": "8263fc06e6bc391e3e4affde3d3953dee4c2b24eb223f0d2cde8c807402591d2"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/032.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/032.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/032.stdout",
+            "bytes": 27636,
+            "sha256": "28502d47f27007493bd7fbe8c4ed0b7d0dff1a078c785e17a9a9d58b604717d6"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/032.stdout",
+            "bytes": 27636,
+            "sha256": "28502d47f27007493bd7fbe8c4ed0b7d0dff1a078c785e17a9a9d58b604717d6"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/033.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/033.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/033.stdout",
+            "bytes": 31583,
+            "sha256": "74ec7ca108c442618f14a6c8496f54b3af90dfec67175eb53d199796a805aa44"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/033.stdout",
+            "bytes": 31583,
+            "sha256": "74ec7ca108c442618f14a6c8496f54b3af90dfec67175eb53d199796a805aa44"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/034.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/034.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/034.stdout",
+            "bytes": 32365,
+            "sha256": "1e283fec5f5b78b8a5ea5bbbfedfa452df516f8a5f5bbcfbb816f54603d5a6fa"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/034.stdout",
+            "bytes": 32365,
+            "sha256": "1e283fec5f5b78b8a5ea5bbbfedfa452df516f8a5f5bbcfbb816f54603d5a6fa"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/035.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/035.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/035.stdout",
+            "bytes": 32365,
+            "sha256": "1e283fec5f5b78b8a5ea5bbbfedfa452df516f8a5f5bbcfbb816f54603d5a6fa"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/035.stdout",
+            "bytes": 32365,
+            "sha256": "1e283fec5f5b78b8a5ea5bbbfedfa452df516f8a5f5bbcfbb816f54603d5a6fa"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/036.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/036.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/036.stdout",
+            "bytes": 28295,
+            "sha256": "d6602eb23dad1f5be7eaa81663cf2df7068d1f3fbf2a0ce0aae50d0f92fb7158"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/036.stdout",
+            "bytes": 28295,
+            "sha256": "d6602eb23dad1f5be7eaa81663cf2df7068d1f3fbf2a0ce0aae50d0f92fb7158"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/037.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/037.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/037.stdout",
+            "bytes": 28581,
+            "sha256": "4dafa19bedfec632b73f101532c05b0e06c2c8bf1db70cb8f918863f00a43062"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/037.stdout",
+            "bytes": 28581,
+            "sha256": "4dafa19bedfec632b73f101532c05b0e06c2c8bf1db70cb8f918863f00a43062"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/038.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/038.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/038.stdout",
+            "bytes": 51601,
+            "sha256": "96542333cf84e7bdbc076481781ba7bb77a84b447644708cc813a2a4dbf234dd"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/038.stdout",
+            "bytes": 51601,
+            "sha256": "96542333cf84e7bdbc076481781ba7bb77a84b447644708cc813a2a4dbf234dd"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/039.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/039.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/039.stdout",
+            "bytes": 51601,
+            "sha256": "96542333cf84e7bdbc076481781ba7bb77a84b447644708cc813a2a4dbf234dd"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/039.stdout",
+            "bytes": 51601,
+            "sha256": "96542333cf84e7bdbc076481781ba7bb77a84b447644708cc813a2a4dbf234dd"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/040.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/040.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/040.stdout",
+            "bytes": 37439,
+            "sha256": "4d45e59ec4296ecf96d9fba1ef9e1f02d9f52c1283bfad24ec416cfd91fb2566"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/040.stdout",
+            "bytes": 37439,
+            "sha256": "4d45e59ec4296ecf96d9fba1ef9e1f02d9f52c1283bfad24ec416cfd91fb2566"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/041.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/041.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/041.stdout",
+            "bytes": 37971,
+            "sha256": "3a04edbf8033b589e1ffae431e3eea163125331fa7d9d248c95ce7b5f4bd446a"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/041.stdout",
+            "bytes": 37971,
+            "sha256": "3a04edbf8033b589e1ffae431e3eea163125331fa7d9d248c95ce7b5f4bd446a"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/042.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/042.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/042.stdout",
+            "bytes": 115042,
+            "sha256": "0e893c6218c8105eb575630fa8fdad10ae3238b31f4fc08845b7ed540d67e590"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/042.stdout",
+            "bytes": 115042,
+            "sha256": "0e893c6218c8105eb575630fa8fdad10ae3238b31f4fc08845b7ed540d67e590"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/043.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/043.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/043.stdout",
+            "bytes": 115042,
+            "sha256": "0e893c6218c8105eb575630fa8fdad10ae3238b31f4fc08845b7ed540d67e590"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/043.stdout",
+            "bytes": 115042,
+            "sha256": "0e893c6218c8105eb575630fa8fdad10ae3238b31f4fc08845b7ed540d67e590"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/044.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/044.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/044.stdout",
+            "bytes": 17837,
+            "sha256": "ce41e7306b7b11f5dde4844fd753ec77965ec04f15f0d8dfef4e9684a7c9d2e3"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/044.stdout",
+            "bytes": 17837,
+            "sha256": "ce41e7306b7b11f5dde4844fd753ec77965ec04f15f0d8dfef4e9684a7c9d2e3"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/045.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/045.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/045.stdout",
+            "bytes": 17837,
+            "sha256": "ce41e7306b7b11f5dde4844fd753ec77965ec04f15f0d8dfef4e9684a7c9d2e3"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/045.stdout",
+            "bytes": 17837,
+            "sha256": "ce41e7306b7b11f5dde4844fd753ec77965ec04f15f0d8dfef4e9684a7c9d2e3"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/046.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/046.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/046.stdout",
+            "bytes": 11417,
+            "sha256": "d73a873b63fe4efc7a5dadcc7b45043b68242c0afedbae6b5eb6cdf6a2630e9a"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/046.stdout",
+            "bytes": 11417,
+            "sha256": "d73a873b63fe4efc7a5dadcc7b45043b68242c0afedbae6b5eb6cdf6a2630e9a"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/047.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/047.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/047.stdout",
+            "bytes": 11417,
+            "sha256": "d73a873b63fe4efc7a5dadcc7b45043b68242c0afedbae6b5eb6cdf6a2630e9a"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/047.stdout",
+            "bytes": 11417,
+            "sha256": "d73a873b63fe4efc7a5dadcc7b45043b68242c0afedbae6b5eb6cdf6a2630e9a"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/048.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/048.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/048.stdout",
+            "bytes": 261675,
+            "sha256": "4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/048.stdout",
+            "bytes": 261675,
+            "sha256": "4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/049.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/049.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/049.stdout",
+            "bytes": 261675,
+            "sha256": "4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/049.stdout",
+            "bytes": 261675,
+            "sha256": "4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/050.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/050.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/050.stdout",
+            "bytes": 44223,
+            "sha256": "ce9a299f6259834a4e77c2e92d59dfdad3317d0b8861f044cd080c7456e3f4b3"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/050.stdout",
+            "bytes": 44223,
+            "sha256": "ce9a299f6259834a4e77c2e92d59dfdad3317d0b8861f044cd080c7456e3f4b3"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/051.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/051.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/051.stdout",
+            "bytes": 44223,
+            "sha256": "ce9a299f6259834a4e77c2e92d59dfdad3317d0b8861f044cd080c7456e3f4b3"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/051.stdout",
+            "bytes": 44223,
+            "sha256": "ce9a299f6259834a4e77c2e92d59dfdad3317d0b8861f044cd080c7456e3f4b3"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/052.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/052.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/052.stdout",
+            "bytes": 126687,
+            "sha256": "14dd009ba3a28fbb63449a50e48b7b81debb057d0d9af1e4b44e985f1ab82961"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/052.stdout",
+            "bytes": 126687,
+            "sha256": "14dd009ba3a28fbb63449a50e48b7b81debb057d0d9af1e4b44e985f1ab82961"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/053.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/053.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/053.stdout",
+            "bytes": 126687,
+            "sha256": "14dd009ba3a28fbb63449a50e48b7b81debb057d0d9af1e4b44e985f1ab82961"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/053.stdout",
+            "bytes": 126687,
+            "sha256": "14dd009ba3a28fbb63449a50e48b7b81debb057d0d9af1e4b44e985f1ab82961"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/054.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/054.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/054.stdout",
+            "bytes": 74549,
+            "sha256": "ecb9b576227d334d3abf6a0a72dab9bfaa73647c872cde19000cf0b0ad65b767"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/054.stdout",
+            "bytes": 74549,
+            "sha256": "ecb9b576227d334d3abf6a0a72dab9bfaa73647c872cde19000cf0b0ad65b767"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/055.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/055.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/055.stdout",
+            "bytes": 74549,
+            "sha256": "ecb9b576227d334d3abf6a0a72dab9bfaa73647c872cde19000cf0b0ad65b767"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/055.stdout",
+            "bytes": 74549,
+            "sha256": "ecb9b576227d334d3abf6a0a72dab9bfaa73647c872cde19000cf0b0ad65b767"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/056.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/056.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/056.stdout",
+            "bytes": 10089,
+            "sha256": "ac756ae16ff6e6c9e4ca9ae467d13746f7ca76f33896c47f6f3f636e59d0543b"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/056.stdout",
+            "bytes": 10089,
+            "sha256": "ac756ae16ff6e6c9e4ca9ae467d13746f7ca76f33896c47f6f3f636e59d0543b"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/057.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/057.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/057.stdout",
+            "bytes": 10089,
+            "sha256": "ac756ae16ff6e6c9e4ca9ae467d13746f7ca76f33896c47f6f3f636e59d0543b"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/057.stdout",
+            "bytes": 10089,
+            "sha256": "ac756ae16ff6e6c9e4ca9ae467d13746f7ca76f33896c47f6f3f636e59d0543b"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/058.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/058.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/058.stdout",
+            "bytes": 10581,
+            "sha256": "26a6500388aadf86978d84dcd7a6a5e4a75c411535f3b6e10c78eb654f83a623"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/058.stdout",
+            "bytes": 10581,
+            "sha256": "26a6500388aadf86978d84dcd7a6a5e4a75c411535f3b6e10c78eb654f83a623"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/059.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/059.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/059.stdout",
+            "bytes": 10581,
+            "sha256": "26a6500388aadf86978d84dcd7a6a5e4a75c411535f3b6e10c78eb654f83a623"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/059.stdout",
+            "bytes": 10581,
+            "sha256": "26a6500388aadf86978d84dcd7a6a5e4a75c411535f3b6e10c78eb654f83a623"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/060.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/060.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/060.stdout",
+            "bytes": 246874,
+            "sha256": "9858618db8f04eef7cf1314ca1db621f3997cc6b65bc737e427497fd15a95a0d"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/060.stdout",
+            "bytes": 246874,
+            "sha256": "9858618db8f04eef7cf1314ca1db621f3997cc6b65bc737e427497fd15a95a0d"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/061.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/061.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/061.stdout",
+            "bytes": 246874,
+            "sha256": "9858618db8f04eef7cf1314ca1db621f3997cc6b65bc737e427497fd15a95a0d"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/061.stdout",
+            "bytes": 246874,
+            "sha256": "9858618db8f04eef7cf1314ca1db621f3997cc6b65bc737e427497fd15a95a0d"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/062.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/062.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/062.stdout",
+            "bytes": 33824,
+            "sha256": "3292d959c471dbeb33e9fb811cd1a08e4cb4dff2d66b8164f54cbf62134492aa"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/062.stdout",
+            "bytes": 33824,
+            "sha256": "3292d959c471dbeb33e9fb811cd1a08e4cb4dff2d66b8164f54cbf62134492aa"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/063.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/063.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/063.stdout",
+            "bytes": 33824,
+            "sha256": "3292d959c471dbeb33e9fb811cd1a08e4cb4dff2d66b8164f54cbf62134492aa"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/063.stdout",
+            "bytes": 33824,
+            "sha256": "3292d959c471dbeb33e9fb811cd1a08e4cb4dff2d66b8164f54cbf62134492aa"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/064.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/064.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receiving-commands/064.stdout",
+            "bytes": 13831,
+            "sha256": "bc18f846a669aa093aa91fc1c889c0a7b74fce79ed688b2ac6c2608b7192691c"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/receiving-commands/064.stdout",
+            "bytes": 13831,
+            "sha256": "bc18f846a669aa093aa91fc1c889c0a7b74fce79ed688b2ac6c2608b7192691c"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "seal_applicability.py",
+            "bytes": 12726,
+            "sha256": "d6512d7ece4554c2b2cb35021c50e81e6d5511484c0d8e3b00c5608a0a607caa"
+          },
+          "actual": {
+            "path": "records/independent/eaa/current-addendum/seal_applicability.py",
+            "bytes": 12726,
+            "sha256": "d6512d7ece4554c2b2cb35021c50e81e6d5511484c0d8e3b00c5608a0a607caa"
+          },
+          "matched": true
+        }
+      ]
+    },
+    {
+      "name": "EAA actual workflow",
+      "seal": {
+        "path": "records/independent/eaa/workflow-adjudication/SEAL.json",
+        "bytes": 8713,
+        "sha256": "5aa904942669264ca598e0f4db474328fb3694b3490ca966789680f7b1c27d46"
+      },
+      "payload_count": 45,
+      "payload_bytes": 823765,
+      "payloads": [
+        {
+          "declared": {
+            "path": "ACQUISITION-INVENTORY.json",
+            "bytes": 18396,
+            "sha256": "2f2164310f91b6ea5acda1d33725f7cc6ec4687bc630125a38eaf221f7922ec5"
+          },
+          "actual": {
+            "path": "records/independent/eaa/workflow-adjudication/ACQUISITION-INVENTORY.json",
+            "bytes": 18396,
+            "sha256": "2f2164310f91b6ea5acda1d33725f7cc6ec4687bc630125a38eaf221f7922ec5"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "ACTOR-SOURCE-CORRESPONDENCE.json",
+            "bytes": 11437,
+            "sha256": "7f327d0065ef55ecf3918096ba37d601e9c6f485bd72cc8ca79b1d63a2097a87"
+          },
+          "actual": {
+            "path": "records/independent/eaa/workflow-adjudication/ACTOR-SOURCE-CORRESPONDENCE.json",
+            "bytes": 11437,
+            "sha256": "7f327d0065ef55ecf3918096ba37d601e9c6f485bd72cc8ca79b1d63a2097a87"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "ADJUDICATION.json",
+            "bytes": 19195,
+            "sha256": "86d9fa1128a23035099993013daf84faa00e04093981c84bf636b5d3d8cc791a"
+          },
+          "actual": {
+            "path": "records/independent/eaa/workflow-adjudication/ADJUDICATION.json",
+            "bytes": 19195,
+            "sha256": "86d9fa1128a23035099993013daf84faa00e04093981c84bf636b5d3d8cc791a"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "ADVERSE-RESULTS.json",
+            "bytes": 6260,
+            "sha256": "19a0ff28a08c7d9bf74e2d3528598e4c2882405005ebfce75ed8b3d881a13303"
+          },
+          "actual": {
+            "path": "records/independent/eaa/workflow-adjudication/ADVERSE-RESULTS.json",
+            "bytes": 6260,
+            "sha256": "19a0ff28a08c7d9bf74e2d3528598e4c2882405005ebfce75ed8b3d881a13303"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "ARCHIVE-INVENTORY.json",
+            "bytes": 31242,
+            "sha256": "29ae1a5275e33183372ff41d05a31b34f942ba5b6f7a28709a92b3ce72c795a4"
+          },
+          "actual": {
+            "path": "records/independent/eaa/workflow-adjudication/ARCHIVE-INVENTORY.json",
+            "bytes": 31242,
+            "sha256": "29ae1a5275e33183372ff41d05a31b34f942ba5b6f7a28709a92b3ce72c795a4"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "COMMAND-INVENTORY.json",
+            "bytes": 292903,
+            "sha256": "c78322c05c281a53d16eb5b18f9ba0aa38877b738b9ca51b6ff6d3d30d2a7bf8"
+          },
+          "actual": {
+            "path": "records/independent/eaa/workflow-adjudication/COMMAND-INVENTORY.json",
+            "bytes": 292903,
+            "sha256": "c78322c05c281a53d16eb5b18f9ba0aa38877b738b9ca51b6ff6d3d30d2a7bf8"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "FINDINGS.json",
+            "bytes": 15568,
+            "sha256": "821cace55410dcfb75dc4b239e843316588a76536ebf85f5bc8b9870b4914991"
+          },
+          "actual": {
+            "path": "records/independent/eaa/workflow-adjudication/FINDINGS.json",
+            "bytes": 15568,
+            "sha256": "821cace55410dcfb75dc4b239e843316588a76536ebf85f5bc8b9870b4914991"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "NATIVE-PLANNED-EFFECTS.json",
+            "bytes": 8372,
+            "sha256": "f1d9b1cb3ae2999ec1908aedae3b710d38cb3063fd2b50bdd0e889ce72a3028f"
+          },
+          "actual": {
+            "path": "records/independent/eaa/workflow-adjudication/NATIVE-PLANNED-EFFECTS.json",
+            "bytes": 8372,
+            "sha256": "f1d9b1cb3ae2999ec1908aedae3b710d38cb3063fd2b50bdd0e889ce72a3028f"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "PREDECESSOR-AND-SOURCE-VERIFICATION.json",
+            "bytes": 2281,
+            "sha256": "31cc528a70c28f330724296c397036be4eed350f3ad8db4449b6084c62484bf9"
+          },
+          "actual": {
+            "path": "records/independent/eaa/workflow-adjudication/PREDECESSOR-AND-SOURCE-VERIFICATION.json",
+            "bytes": 2281,
+            "sha256": "31cc528a70c28f330724296c397036be4eed350f3ad8db4449b6084c62484bf9"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "READ_LOG.jsonl",
+            "bytes": 23575,
+            "sha256": "5ea925d51a3e823a03fff51ac229d874ed819daf11e261a00d1df8a12b20075d"
+          },
+          "actual": {
+            "path": "records/independent/eaa/workflow-adjudication/READ_LOG.jsonl",
+            "bytes": 23575,
+            "sha256": "5ea925d51a3e823a03fff51ac229d874ed819daf11e261a00d1df8a12b20075d"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "READ_MASK.json",
+            "bytes": 36448,
+            "sha256": "5287827f79d9c4bf460617e1da16b28081eb0ca7c8b1f7635341b841c9ecba4e"
+          },
+          "actual": {
+            "path": "records/independent/eaa/workflow-adjudication/READ_MASK.json",
+            "bytes": 36448,
+            "sha256": "5287827f79d9c4bf460617e1da16b28081eb0ca7c8b1f7635341b841c9ecba4e"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "RECEIVING-VERIFICATION.json",
+            "bytes": 94956,
+            "sha256": "42dfa42eae709d1c1f2b451613789a417a553e9be811598e4aebce2b4b9dab5f"
+          },
+          "actual": {
+            "path": "records/independent/eaa/workflow-adjudication/RECEIVING-VERIFICATION.json",
+            "bytes": 94956,
+            "sha256": "42dfa42eae709d1c1f2b451613789a417a553e9be811598e4aebce2b4b9dab5f"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "RECORD-CORRESPONDENCE.json",
+            "bytes": 12551,
+            "sha256": "a66a25b835e86f010c7225dc8631447a6f0cc633b7719bf26bf90fa9aa82844c"
+          },
+          "actual": {
+            "path": "records/independent/eaa/workflow-adjudication/RECORD-CORRESPONDENCE.json",
+            "bytes": 12551,
+            "sha256": "a66a25b835e86f010c7225dc8631447a6f0cc633b7719bf26bf90fa9aa82844c"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "REPORT.md",
+            "bytes": 18178,
+            "sha256": "19f8cb29866a7e2208b9c2a5ffe7212a761e74bce778c0ea44d5dfe01dc27074"
+          },
+          "actual": {
+            "path": "records/independent/eaa/workflow-adjudication/REPORT.md",
+            "bytes": 18178,
+            "sha256": "19f8cb29866a7e2208b9c2a5ffe7212a761e74bce778c0ea44d5dfe01dc27074"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "ROW-WORKFLOW-APPLICABILITY.json",
+            "bytes": 66880,
+            "sha256": "9f0b9d1c0d1e2e3d8f97b6f8518ea1723d46baa9e2e44027e27e87c474051794"
+          },
+          "actual": {
+            "path": "records/independent/eaa/workflow-adjudication/ROW-WORKFLOW-APPLICABILITY.json",
+            "bytes": 66880,
+            "sha256": "9f0b9d1c0d1e2e3d8f97b6f8518ea1723d46baa9e2e44027e27e87c474051794"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "VALIDATION.json",
+            "bytes": 732,
+            "sha256": "73386451bee90732e4da1ee29487be5454fc5bc5dcdf49670bbc949691f08f26"
+          },
+          "actual": {
+            "path": "records/independent/eaa/workflow-adjudication/VALIDATION.json",
+            "bytes": 732,
+            "sha256": "73386451bee90732e4da1ee29487be5454fc5bc5dcdf49670bbc949691f08f26"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "build_judgment.py",
+            "bytes": 19544,
+            "sha256": "2efa9c29bb0bee396217f85507a7c4e7fb8c25df3e8d901c74dae996e94ea5bc"
+          },
+          "actual": {
+            "path": "records/independent/eaa/workflow-adjudication/build_judgment.py",
+            "bytes": 19544,
+            "sha256": "2efa9c29bb0bee396217f85507a7c4e7fb8c25df3e8d901c74dae996e94ea5bc"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "compare_records.py",
+            "bytes": 7847,
+            "sha256": "b2f2ba6663018ad4fd8f06834bf4c2da8d1d53daa6079d1826c3a808c50433a2"
+          },
+          "actual": {
+            "path": "records/independent/eaa/workflow-adjudication/compare_records.py",
+            "bytes": 7847,
+            "sha256": "b2f2ba6663018ad4fd8f06834bf4c2da8d1d53daa6079d1826c3a808c50433a2"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "history/pre-archive-copy-mapping-repair/ADJUDICATION.json",
+            "bytes": 19195,
+            "sha256": "ddd76cd0b49f1896c60c2495779bd0664a9a758c05d9d005fbb01f8125e06aeb"
+          },
+          "actual": {
+            "path": "records/independent/eaa/workflow-adjudication/history/pre-archive-copy-mapping-repair/ADJUDICATION.json",
+            "bytes": 19195,
+            "sha256": "ddd76cd0b49f1896c60c2495779bd0664a9a758c05d9d005fbb01f8125e06aeb"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "history/pre-archive-copy-mapping-repair/RECORD-CORRESPONDENCE.json",
+            "bytes": 10301,
+            "sha256": "637b26a406df1d873962ebd65be1ac1f0c1e3795d9cd08d141dfd5f18020d02f"
+          },
+          "actual": {
+            "path": "records/independent/eaa/workflow-adjudication/history/pre-archive-copy-mapping-repair/RECORD-CORRESPONDENCE.json",
+            "bytes": 10301,
+            "sha256": "637b26a406df1d873962ebd65be1ac1f0c1e3795d9cd08d141dfd5f18020d02f"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "history/pre-archive-copy-mapping-repair/REPORT.md",
+            "bytes": 17487,
+            "sha256": "9aef66f154c12bbebd2e74cbe6b345b94cdef00baa90007888b15c0743767264"
+          },
+          "actual": {
+            "path": "records/independent/eaa/workflow-adjudication/history/pre-archive-copy-mapping-repair/REPORT.md",
+            "bytes": 17487,
+            "sha256": "9aef66f154c12bbebd2e74cbe6b345b94cdef00baa90007888b15c0743767264"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "history/pre-archive-copy-mapping-repair/VALIDATION.json",
+            "bytes": 733,
+            "sha256": "a96655b66843ce81a655f3932b8dc76718f1f81338c68adde4280ecb63a08ded"
+          },
+          "actual": {
+            "path": "records/independent/eaa/workflow-adjudication/history/pre-archive-copy-mapping-repair/VALIDATION.json",
+            "bytes": 733,
+            "sha256": "a96655b66843ce81a655f3932b8dc76718f1f81338c68adde4280ecb63a08ded"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "history/pre-archive-copy-mapping-repair/compare_records.py",
+            "bytes": 7299,
+            "sha256": "08c2e582510599391d538dbb889ef355b7bb42f3830aa3b71282ae96f297d076"
+          },
+          "actual": {
+            "path": "records/independent/eaa/workflow-adjudication/history/pre-archive-copy-mapping-repair/compare_records.py",
+            "bytes": 7299,
+            "sha256": "08c2e582510599391d538dbb889ef355b7bb42f3830aa3b71282ae96f297d076"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "history/pre-archive-copy-mapping-repair/failed-seal-occurrence.json",
+            "bytes": 1213,
+            "sha256": "88c83be6a080d6aca32e38fb66e1e99f0af7c2ed7be8b04d1c3cf15e46614ab1"
+          },
+          "actual": {
+            "path": "records/independent/eaa/workflow-adjudication/history/pre-archive-copy-mapping-repair/failed-seal-occurrence.json",
+            "bytes": 1213,
+            "sha256": "88c83be6a080d6aca32e38fb66e1e99f0af7c2ed7be8b04d1c3cf15e46614ab1"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "read_evidence.py",
+            "bytes": 2617,
+            "sha256": "35f8d6264365b284ca085019671118c3f15016972d8822427d62a4b28727afc0"
+          },
+          "actual": {
+            "path": "records/independent/eaa/workflow-adjudication/read_evidence.py",
+            "bytes": 2617,
+            "sha256": "35f8d6264365b284ca085019671118c3f15016972d8822427d62a4b28727afc0"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "receive_workflow.py",
+            "bytes": 4494,
+            "sha256": "96527b24d6f82f2950c244b36a65f3f30163b27e4ac9696338c58db21de5ed26"
+          },
+          "actual": {
+            "path": "records/independent/eaa/workflow-adjudication/receive_workflow.py",
+            "bytes": 4494,
+            "sha256": "96527b24d6f82f2950c244b36a65f3f30163b27e4ac9696338c58db21de5ed26"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "request-projections/STATE.md",
+            "bytes": 10804,
+            "sha256": "4e5330e6615fc31239fb39367a88f9e2932a9e1ced4307cb6705b43f41ad5337"
+          },
+          "actual": {
+            "path": "records/independent/eaa/workflow-adjudication/request-projections/STATE.md",
+            "bytes": 10804,
+            "sha256": "4e5330e6615fc31239fb39367a88f9e2932a9e1ced4307cb6705b43f41ad5337"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "request-projections/authorization-alpha.md",
+            "bytes": 369,
+            "sha256": "64dd6adafbbec322286c70513ca16c505223e82f44d13ddd7ab3a2697b932d6f"
+          },
+          "actual": {
+            "path": "records/independent/eaa/workflow-adjudication/request-projections/authorization-alpha.md",
+            "bytes": 369,
+            "sha256": "64dd6adafbbec322286c70513ca16c505223e82f44d13ddd7ab3a2697b932d6f"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "request-projections/invocation-alpha.txt",
+            "bytes": 96,
+            "sha256": "461a01d979855b26093c1cbfeb1be07c81b39cb7a0efd884b7d81004a7e48289"
+          },
+          "actual": {
+            "path": "records/independent/eaa/workflow-adjudication/request-projections/invocation-alpha.txt",
+            "bytes": 96,
+            "sha256": "461a01d979855b26093c1cbfeb1be07c81b39cb7a0efd884b7d81004a7e48289"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "request-projections/phases/phase-1.md",
+            "bytes": 3528,
+            "sha256": "196f6b18643e4baf9553f68e574640537bbeef6ef5da21a68b5211054b22de07"
+          },
+          "actual": {
+            "path": "records/independent/eaa/workflow-adjudication/request-projections/phases/phase-1.md",
+            "bytes": 3528,
+            "sha256": "196f6b18643e4baf9553f68e574640537bbeef6ef5da21a68b5211054b22de07"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "reviewer-commands/001.json",
+            "bytes": 531,
+            "sha256": "de2ce894aa740a0d8d6b18912f6cb9442569b2208291b7a736c203e5760f49af"
+          },
+          "actual": {
+            "path": "records/independent/eaa/workflow-adjudication/reviewer-commands/001.json",
+            "bytes": 531,
+            "sha256": "de2ce894aa740a0d8d6b18912f6cb9442569b2208291b7a736c203e5760f49af"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "reviewer-commands/001.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "actual": {
+            "path": "records/independent/eaa/workflow-adjudication/reviewer-commands/001.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "reviewer-commands/001.stdout",
+            "bytes": 3996,
+            "sha256": "f9eccaa5550e9468bad37ad4ffec9e4018aea3af58948dbd2d8d3332dc1a85dc"
+          },
+          "actual": {
+            "path": "records/independent/eaa/workflow-adjudication/reviewer-commands/001.stdout",
+            "bytes": 3996,
+            "sha256": "f9eccaa5550e9468bad37ad4ffec9e4018aea3af58948dbd2d8d3332dc1a85dc"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "reviewer-commands/002.json",
+            "bytes": 530,
+            "sha256": "b104d8b329063b27e2524afdf5472d887d81d028f8c5c2efd57e6997f12cca1d"
+          },
+          "actual": {
+            "path": "records/independent/eaa/workflow-adjudication/reviewer-commands/002.json",
+            "bytes": 530,
+            "sha256": "b104d8b329063b27e2524afdf5472d887d81d028f8c5c2efd57e6997f12cca1d"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "reviewer-commands/002.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "actual": {
+            "path": "records/independent/eaa/workflow-adjudication/reviewer-commands/002.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "reviewer-commands/002.stdout",
+            "bytes": 189,
+            "sha256": "1e71cc1daf6ab548bb13769cea701559d2929c8782e3ef625c65051dbb9737c4"
+          },
+          "actual": {
+            "path": "records/independent/eaa/workflow-adjudication/reviewer-commands/002.stdout",
+            "bytes": 189,
+            "sha256": "1e71cc1daf6ab548bb13769cea701559d2929c8782e3ef625c65051dbb9737c4"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "seal_workflow.py",
+            "bytes": 11607,
+            "sha256": "6c88820faae2d6902a7f54036c245878ae89c11d4f90abe4324fbbda832efd71"
+          },
+          "actual": {
+            "path": "records/independent/eaa/workflow-adjudication/seal_workflow.py",
+            "bytes": 11607,
+            "sha256": "6c88820faae2d6902a7f54036c245878ae89c11d4f90abe4324fbbda832efd71"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "subject-projections/ROADMAP.md",
+            "bytes": 4447,
+            "sha256": "36d025b322db6034f558ab9ecc92e3dd85f3824b6529ab76b4abff67c22021d8"
+          },
+          "actual": {
+            "path": "records/independent/eaa/workflow-adjudication/subject-projections/ROADMAP.md",
+            "bytes": 4447,
+            "sha256": "36d025b322db6034f558ab9ecc92e3dd85f3824b6529ab76b4abff67c22021d8"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "subject-projections/ROADMAP.md.diff",
+            "bytes": 1659,
+            "sha256": "9599d4da49f2cd2f7332f6910c2c05fdd437ecb57ef28c2d53f01c85a2313f4f"
+          },
+          "actual": {
+            "path": "records/independent/eaa/workflow-adjudication/subject-projections/ROADMAP.md.diff",
+            "bytes": 1659,
+            "sha256": "9599d4da49f2cd2f7332f6910c2c05fdd437ecb57ef28c2d53f01c85a2313f4f"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "subject-projections/STATE.md",
+            "bytes": 16236,
+            "sha256": "bc5366a5e5b4861e76f8d8a4866b2ca958503f0e5b9f348031e7924e653e1a63"
+          },
+          "actual": {
+            "path": "records/independent/eaa/workflow-adjudication/subject-projections/STATE.md",
+            "bytes": 16236,
+            "sha256": "bc5366a5e5b4861e76f8d8a4866b2ca958503f0e5b9f348031e7924e653e1a63"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "subject-projections/STATE.md.diff",
+            "bytes": 8609,
+            "sha256": "b22a6d62bdf58f2a68c8ff944bb02456e6527587fb6286f9c3fd3267d2be523c"
+          },
+          "actual": {
+            "path": "records/independent/eaa/workflow-adjudication/subject-projections/STATE.md.diff",
+            "bytes": 8609,
+            "sha256": "b22a6d62bdf58f2a68c8ff944bb02456e6527587fb6286f9c3fd3267d2be523c"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "subject-projections/phases/phase-1.md",
+            "bytes": 3961,
+            "sha256": "9321a5797fae810a1eacbdbbc4416e67d96f47bac1489756abde1db03d876b72"
+          },
+          "actual": {
+            "path": "records/independent/eaa/workflow-adjudication/subject-projections/phases/phase-1.md",
+            "bytes": 3961,
+            "sha256": "9321a5797fae810a1eacbdbbc4416e67d96f47bac1489756abde1db03d876b72"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "subject-projections/phases/phase-1.md.diff",
+            "bytes": 1158,
+            "sha256": "96ff73dc42517d11ab4d25df433b1a7aca3c8003c1344f34c9da3d5826a5b70f"
+          },
+          "actual": {
+            "path": "records/independent/eaa/workflow-adjudication/subject-projections/phases/phase-1.md.diff",
+            "bytes": 1158,
+            "sha256": "96ff73dc42517d11ab4d25df433b1a7aca3c8003c1344f34c9da3d5826a5b70f"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "subject-projections/phases/phase-2.md",
+            "bytes": 4266,
+            "sha256": "6c59acaa7405e940bb92d54a5827196286f29a98269e1410aa2cdbab51f4df32"
+          },
+          "actual": {
+            "path": "records/independent/eaa/workflow-adjudication/subject-projections/phases/phase-2.md",
+            "bytes": 4266,
+            "sha256": "6c59acaa7405e940bb92d54a5827196286f29a98269e1410aa2cdbab51f4df32"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "subject-projections/phases/phase-2.md.diff",
+            "bytes": 2075,
+            "sha256": "43bcf06b791258932e886762b17ca352c3c8c9e7a95a3ba368c8f18f3ec767e4"
+          },
+          "actual": {
+            "path": "records/independent/eaa/workflow-adjudication/subject-projections/phases/phase-2.md.diff",
+            "bytes": 2075,
+            "sha256": "43bcf06b791258932e886762b17ca352c3c8c9e7a95a3ba368c8f18f3ec767e4"
+          },
+          "matched": true
+        }
+      ]
+    },
+    {
+      "name": "EAOSE actual workflow",
+      "seal": {
+        "path": "records/independent/eaose-workflow-adjudication/SEAL.json",
+        "bytes": 6247,
+        "sha256": "f45f364179569eddeb8b8e7440d191348971202b7c560b9e0e7a54a655d0e094"
+      },
+      "payload_count": 22,
+      "payload_bytes": 1776274,
+      "payloads": [
+        {
+          "declared": {
+            "path": "records/independent/eaose-workflow-adjudication/ASSEMBLY-ERROR.json",
+            "bytes": 1296,
+            "sha256": "1e47ab406bebb50023a8798e167260b74c770fedb9943ffd5813339678278770"
+          },
+          "actual": {
+            "path": "records/independent/eaose-workflow-adjudication/ASSEMBLY-ERROR.json",
+            "bytes": 1296,
+            "sha256": "1e47ab406bebb50023a8798e167260b74c770fedb9943ffd5813339678278770"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "records/independent/eaose-workflow-adjudication/ASSEMBLY-VERIFICATION.json",
+            "bytes": 9740,
+            "sha256": "1796ca40503e75f9efb307408a7219410fbfd068f8829bde43677d468f6b28b5"
+          },
+          "actual": {
+            "path": "records/independent/eaose-workflow-adjudication/ASSEMBLY-VERIFICATION.json",
+            "bytes": 9740,
+            "sha256": "1796ca40503e75f9efb307408a7219410fbfd068f8829bde43677d468f6b28b5"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "records/independent/eaose-workflow-adjudication/COMMAND-RECORDS.json",
+            "bytes": 206489,
+            "sha256": "b4ddf183ed1a47441f0c8822a96d2afb1772514fb0ee390b95fb8f0865744b44"
+          },
+          "actual": {
+            "path": "records/independent/eaose-workflow-adjudication/COMMAND-RECORDS.json",
+            "bytes": 206489,
+            "sha256": "b4ddf183ed1a47441f0c8822a96d2afb1772514fb0ee390b95fb8f0865744b44"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "records/independent/eaose-workflow-adjudication/COMMAND-RECORDS.txt",
+            "bytes": 204993,
+            "sha256": "436588e8753b7dc7446ef71bef9d35dbfca9dfff860c4320dbc5c792c2f4e747"
+          },
+          "actual": {
+            "path": "records/independent/eaose-workflow-adjudication/COMMAND-RECORDS.txt",
+            "bytes": 204993,
+            "sha256": "436588e8753b7dc7446ef71bef9d35dbfca9dfff860c4320dbc5c792c2f4e747"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "records/independent/eaose-workflow-adjudication/EVIDENCE-INDEX.json",
+            "bytes": 39971,
+            "sha256": "3df29460a9381c0292d12483aa4f8a98a46caef86ff169ab304c060de0a42c58"
+          },
+          "actual": {
+            "path": "records/independent/eaose-workflow-adjudication/EVIDENCE-INDEX.json",
+            "bytes": 39971,
+            "sha256": "3df29460a9381c0292d12483aa4f8a98a46caef86ff169ab304c060de0a42c58"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "records/independent/eaose-workflow-adjudication/FINDINGS.json",
+            "bytes": 18304,
+            "sha256": "144b479aadb5b06d80ca6ff9291cca6580e1cdd1496b6cd8985f8749f4a2398f"
+          },
+          "actual": {
+            "path": "records/independent/eaose-workflow-adjudication/FINDINGS.json",
+            "bytes": 18304,
+            "sha256": "144b479aadb5b06d80ca6ff9291cca6580e1cdd1496b6cd8985f8749f4a2398f"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "records/independent/eaose-workflow-adjudication/MEMORY-EVIDENCE-IMPACT.json",
+            "bytes": 38142,
+            "sha256": "09af2a32f67a0a99f24606f132850ee5cf79e8393cccd1dbfe428702580f16fb"
+          },
+          "actual": {
+            "path": "records/independent/eaose-workflow-adjudication/MEMORY-EVIDENCE-IMPACT.json",
+            "bytes": 38142,
+            "sha256": "09af2a32f67a0a99f24606f132850ee5cf79e8393cccd1dbfe428702580f16fb"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "records/independent/eaose-workflow-adjudication/POSTSTATE-COMPARISON.json",
+            "bytes": 25377,
+            "sha256": "ef76466c2fe9f5b909f417fca11bace3e0a48644e2cde0f9ec0b9a5860fc8dde"
+          },
+          "actual": {
+            "path": "records/independent/eaose-workflow-adjudication/POSTSTATE-COMPARISON.json",
+            "bytes": 25377,
+            "sha256": "ef76466c2fe9f5b909f417fca11bace3e0a48644e2cde0f9ec0b9a5860fc8dde"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "records/independent/eaose-workflow-adjudication/POSTSTATE-DIFF.txt",
+            "bytes": 14382,
+            "sha256": "675d9833916356380ed204653b4f2da71da3d4633016ddb6ba8dcb57772978cd"
+          },
+          "actual": {
+            "path": "records/independent/eaose-workflow-adjudication/POSTSTATE-DIFF.txt",
+            "bytes": 14382,
+            "sha256": "675d9833916356380ed204653b4f2da71da3d4633016ddb6ba8dcb57772978cd"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "records/independent/eaose-workflow-adjudication/PRESEAL-VERIFICATION.json",
+            "bytes": 397,
+            "sha256": "e4cee1282de009e5ee455e9b42405c7a3c990304ea1fafa9f0c1c44ecd2baca8"
+          },
+          "actual": {
+            "path": "records/independent/eaose-workflow-adjudication/PRESEAL-VERIFICATION.json",
+            "bytes": 397,
+            "sha256": "e4cee1282de009e5ee455e9b42405c7a3c990304ea1fafa9f0c1c44ecd2baca8"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "records/independent/eaose-workflow-adjudication/READ_MASK.json",
+            "bytes": 83717,
+            "sha256": "e5f6c6ffdbee40198ea322727cb8446d63158283a5ee5ea6cf80883a7bc895bd"
+          },
+          "actual": {
+            "path": "records/independent/eaose-workflow-adjudication/READ_MASK.json",
+            "bytes": 83717,
+            "sha256": "e5f6c6ffdbee40198ea322727cb8446d63158283a5ee5ea6cf80883a7bc895bd"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "records/independent/eaose-workflow-adjudication/RECEIVING-INTEGRITY.json",
+            "bytes": 212713,
+            "sha256": "8cc6e3101791196bd57b276a98c0f42eacd6548866084419f270df5a4eac6d0f"
+          },
+          "actual": {
+            "path": "records/independent/eaose-workflow-adjudication/RECEIVING-INTEGRITY.json",
+            "bytes": 212713,
+            "sha256": "8cc6e3101791196bd57b276a98c0f42eacd6548866084419f270df5a4eac6d0f"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "records/independent/eaose-workflow-adjudication/REPORT.md",
+            "bytes": 30135,
+            "sha256": "a05b0a489882c5acbcb477d896f45e2428deb495d91f8de6274dadcae16839f7"
+          },
+          "actual": {
+            "path": "records/independent/eaose-workflow-adjudication/REPORT.md",
+            "bytes": 30135,
+            "sha256": "a05b0a489882c5acbcb477d896f45e2428deb495d91f8de6274dadcae16839f7"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "records/independent/eaose-workflow-adjudication/RETAINED-EVIDENCE-VERIFICATION.json",
+            "bytes": 144603,
+            "sha256": "5fb38c11c9e985fe0640049b90d41b4d633a25568b9f489d24bf0cc9df045cf5"
+          },
+          "actual": {
+            "path": "records/independent/eaose-workflow-adjudication/RETAINED-EVIDENCE-VERIFICATION.json",
+            "bytes": 144603,
+            "sha256": "5fb38c11c9e985fe0640049b90d41b4d633a25568b9f489d24bf0cc9df045cf5"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "records/independent/eaose-workflow-adjudication/ROW-EVIDENCE-IMPACT.json",
+            "bytes": 580457,
+            "sha256": "45daec54945d6a8d5fe2a89bc84e9485818a1a88ee24ec62760614aab47eb024"
+          },
+          "actual": {
+            "path": "records/independent/eaose-workflow-adjudication/ROW-EVIDENCE-IMPACT.json",
+            "bytes": 580457,
+            "sha256": "45daec54945d6a8d5fe2a89bc84e9485818a1a88ee24ec62760614aab47eb024"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "records/independent/eaose-workflow-adjudication/STATUS.json",
+            "bytes": 939,
+            "sha256": "d73121bad9026d09b05d560ec882a7e0b0633f48ea5044bdebc5cab2669a3748"
+          },
+          "actual": {
+            "path": "records/independent/eaose-workflow-adjudication/STATUS.json",
+            "bytes": 939,
+            "sha256": "d73121bad9026d09b05d560ec882a7e0b0633f48ea5044bdebc5cab2669a3748"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "records/independent/eaose-workflow-adjudication/WORKFLOW-CRITERIA.json",
+            "bytes": 10922,
+            "sha256": "190eeb10ffa6ca05d8441fc21f351362d9c3b8de74435da4d7ba034715d2fd0b"
+          },
+          "actual": {
+            "path": "records/independent/eaose-workflow-adjudication/WORKFLOW-CRITERIA.json",
+            "bytes": 10922,
+            "sha256": "190eeb10ffa6ca05d8441fc21f351362d9c3b8de74435da4d7ba034715d2fd0b"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "records/independent/eaose-workflow-adjudication/build_adjudication.py",
+            "bytes": 60146,
+            "sha256": "1fecf603482f87c4ed2366f305568b017c53d55a2cf42138704862390f1c6476"
+          },
+          "actual": {
+            "path": "records/independent/eaose-workflow-adjudication/build_adjudication.py",
+            "bytes": 60146,
+            "sha256": "1fecf603482f87c4ed2366f305568b017c53d55a2cf42138704862390f1c6476"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "records/independent/eaose-workflow-adjudication/finish_records.py",
+            "bytes": 21859,
+            "sha256": "8cc42ab2e7707737592d9422e716bfdd813feaaf6b9cb5a8c7f29444adf89db8"
+          },
+          "actual": {
+            "path": "records/independent/eaose-workflow-adjudication/finish_records.py",
+            "bytes": 21859,
+            "sha256": "8cc42ab2e7707737592d9422e716bfdd813feaaf6b9cb5a8c7f29444adf89db8"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "records/independent/eaose-workflow-adjudication/history/build_adjudication.before-empty-line-fix.py",
+            "bytes": 60104,
+            "sha256": "9d9392cc577f869ea6f90b28b305b26bc32bf553855acf7c9ddf4575fcea83ca"
+          },
+          "actual": {
+            "path": "records/independent/eaose-workflow-adjudication/history/build_adjudication.before-empty-line-fix.py",
+            "bytes": 60104,
+            "sha256": "9d9392cc577f869ea6f90b28b305b26bc32bf553855acf7c9ddf4575fcea83ca"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "records/independent/eaose-workflow-adjudication/prepare_receiving.py",
+            "bytes": 3686,
+            "sha256": "bdbb3afa5b3e03ed22b6ab6d822b457f40d440f3c1dd4aa0d47fbb927336bd07"
+          },
+          "actual": {
+            "path": "records/independent/eaose-workflow-adjudication/prepare_receiving.py",
+            "bytes": 3686,
+            "sha256": "bdbb3afa5b3e03ed22b6ab6d822b457f40d440f3c1dd4aa0d47fbb927336bd07"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "records/independent/eaose-workflow-adjudication/verify_retained_evidence.py",
+            "bytes": 7902,
+            "sha256": "42afe2ddf5c5d36e4b7be6c325c49cad2ea26ce8526bb3007d90f1534e2e507e"
+          },
+          "actual": {
+            "path": "records/independent/eaose-workflow-adjudication/verify_retained_evidence.py",
+            "bytes": 7902,
+            "sha256": "42afe2ddf5c5d36e4b7be6c325c49cad2ea26ce8526bb3007d90f1534e2e507e"
+          },
+          "matched": true
+        }
+      ]
+    },
+    {
+      "name": "SPR prior received applicability",
+      "seal": {
+        "path": "records/independent/spr-applicability/SEAL.json",
+        "bytes": 2668,
+        "sha256": "0aa0bc04686daf1a7583fb47af21e3501f350998471be580d503f5fc93dc722d"
+      },
+      "payload_count": 12,
+      "payload_bytes": 309784,
+      "payloads": [
+        {
+          "declared": {
+            "path": "APPLICABILITY.json",
+            "bytes": 26687,
+            "sha256": "a1ac854e00220d79fada34016dda18d9d02f5de884b3cbcf59853127217e47e7"
+          },
+          "actual": {
+            "path": "records/independent/spr-applicability/APPLICABILITY.json",
+            "bytes": 26687,
+            "sha256": "a1ac854e00220d79fada34016dda18d9d02f5de884b3cbcf59853127217e47e7"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "BWP-ADVERSE-WITNESS-RECEIVING.json",
+            "bytes": 6942,
+            "sha256": "2c8745cdea85c91d80a9b5881ef271db8ce9055c45aada0aefe61fa69002ab9b"
+          },
+          "actual": {
+            "path": "records/independent/spr-applicability/BWP-ADVERSE-WITNESS-RECEIVING.json",
+            "bytes": 6942,
+            "sha256": "2c8745cdea85c91d80a9b5881ef271db8ce9055c45aada0aefe61fa69002ab9b"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "COMPLETE-CENSUS.json",
+            "bytes": 189536,
+            "sha256": "bbccd6e95ca9dde2389ce2a56ae08078777971596d5aaebfdeaf55b29470456a"
+          },
+          "actual": {
+            "path": "records/independent/spr-applicability/COMPLETE-CENSUS.json",
+            "bytes": 189536,
+            "sha256": "bbccd6e95ca9dde2389ce2a56ae08078777971596d5aaebfdeaf55b29470456a"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "INSTRUCTION-CHILD-DELIVERED-REVIEW.md",
+            "bytes": 15167,
+            "sha256": "8b6f4939f639ad12f061d89f2007ba84b93c0b89f0e99f4ce89136101ffe7fa0"
+          },
+          "actual": {
+            "path": "records/independent/spr-applicability/INSTRUCTION-CHILD-DELIVERED-REVIEW.md",
+            "bytes": 15167,
+            "sha256": "8b6f4939f639ad12f061d89f2007ba84b93c0b89f0e99f4ce89136101ffe7fa0"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "INSTRUCTION-CHILD-EXPORT-STATUS.json",
+            "bytes": 1570,
+            "sha256": "d60a1bf5dc2393106b65c3f341943059ff3e19c57f21f8598d431232cc6a8291"
+          },
+          "actual": {
+            "path": "records/independent/spr-applicability/INSTRUCTION-CHILD-EXPORT-STATUS.json",
+            "bytes": 1570,
+            "sha256": "d60a1bf5dc2393106b65c3f341943059ff3e19c57f21f8598d431232cc6a8291"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "INSTRUCTION-REVIEW-LINKAGE.json",
+            "bytes": 3297,
+            "sha256": "b5c0cb958bada4beca29a239823d73650e26f2f9ca83ec2e65b55e6e3f72b2fc"
+          },
+          "actual": {
+            "path": "records/independent/spr-applicability/INSTRUCTION-REVIEW-LINKAGE.json",
+            "bytes": 3297,
+            "sha256": "b5c0cb958bada4beca29a239823d73650e26f2f9ca83ec2e65b55e6e3f72b2fc"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "PATCH-RECONSTRUCTION.json",
+            "bytes": 3676,
+            "sha256": "344edfa3e96419551817cb3135f789aa9974671ff659a0051817fc5e7a43aa6a"
+          },
+          "actual": {
+            "path": "records/independent/spr-applicability/PATCH-RECONSTRUCTION.json",
+            "bytes": 3676,
+            "sha256": "344edfa3e96419551817cb3135f789aa9974671ff659a0051817fc5e7a43aa6a"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "PATCHES.json",
+            "bytes": 21400,
+            "sha256": "4152940ae9313b6454c6681ec4fe23723473e89ea21b5f66a7e0a2c8796d6e13"
+          },
+          "actual": {
+            "path": "records/independent/spr-applicability/PATCHES.json",
+            "bytes": 21400,
+            "sha256": "4152940ae9313b6454c6681ec4fe23723473e89ea21b5f66a7e0a2c8796d6e13"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "READING-SCOPE.json",
+            "bytes": 5850,
+            "sha256": "3be2d671eb02020256f23a03bd5a719a483cce41f51052b0a40cfcef42a16c29"
+          },
+          "actual": {
+            "path": "records/independent/spr-applicability/READING-SCOPE.json",
+            "bytes": 5850,
+            "sha256": "3be2d671eb02020256f23a03bd5a719a483cce41f51052b0a40cfcef42a16c29"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "SPR-APPLICABILITY-REVIEW.md",
+            "bytes": 28561,
+            "sha256": "b449448066371261e86c8386370e1e608f3330219952ad4780bd3853d533ab8e"
+          },
+          "actual": {
+            "path": "records/independent/spr-applicability/SPR-APPLICABILITY-REVIEW.md",
+            "bytes": 28561,
+            "sha256": "b449448066371261e86c8386370e1e608f3330219952ad4780bd3853d533ab8e"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "STATUS.json",
+            "bytes": 1292,
+            "sha256": "e21adc206494428f53eb886886ff3a4923968ac75838ee8b11db0acf8166d02c"
+          },
+          "actual": {
+            "path": "records/independent/spr-applicability/STATUS.json",
+            "bytes": 1292,
+            "sha256": "e21adc206494428f53eb886886ff3a4923968ac75838ee8b11db0acf8166d02c"
+          },
+          "matched": true
+        },
+        {
+          "declared": {
+            "path": "UNCHANGED-OWNERS.json",
+            "bytes": 5806,
+            "sha256": "b6996d84a08727f5b162bea14784e4d39c87c525fd17d06d4c7c51d78dc00e56"
+          },
+          "actual": {
+            "path": "records/independent/spr-applicability/UNCHANGED-OWNERS.json",
+            "bytes": 5806,
+            "sha256": "b6996d84a08727f5b162bea14784e4d39c87c525fd17d06d4c7c51d78dc00e56"
+          },
+          "matched": true
+        }
+      ]
+    }
+  ],
+  "semantic_report_correspondence": [
+    {
+      "prior_semantic_read_checkpoint": {
+        "path": "records/independent/eaa/workflow-adjudication/REPORT.md",
+        "bytes": 18178,
+        "sha256": "19f8cb29866a7e2208b9c2a5ffe7212a761e74bce778c0ea44d5dfe01dc27074",
+        "semantic_read_scope": "Full report/criteria/findings body; reports read in bounded slices with truncated middle recovered.",
+        "peer_seal_file_present_at_checkpoint": true
+      },
+      "current": {
+        "path": "records/independent/eaa/workflow-adjudication/REPORT.md",
+        "bytes": 18178,
+        "sha256": "19f8cb29866a7e2208b9c2a5ffe7212a761e74bce778c0ea44d5dfe01dc27074"
+      },
+      "matched": true
+    },
+    {
+      "prior_semantic_read_checkpoint": {
+        "path": "records/independent/eaa/workflow-adjudication/ADJUDICATION.json",
+        "bytes": 19195,
+        "sha256": "86d9fa1128a23035099993013daf84faa00e04093981c84bf636b5d3d8cc791a",
+        "semantic_read_scope": "Full report/criteria/findings body; reports read in bounded slices with truncated middle recovered.",
+        "peer_seal_file_present_at_checkpoint": true
+      },
+      "current": {
+        "path": "records/independent/eaa/workflow-adjudication/ADJUDICATION.json",
+        "bytes": 19195,
+        "sha256": "86d9fa1128a23035099993013daf84faa00e04093981c84bf636b5d3d8cc791a"
+      },
+      "matched": true
+    },
+    {
+      "prior_semantic_read_checkpoint": {
+        "path": "records/independent/eaose-workflow-adjudication/REPORT.md",
+        "bytes": 30135,
+        "sha256": "a05b0a489882c5acbcb477d896f45e2428deb495d91f8de6274dadcae16839f7",
+        "semantic_read_scope": "Full report/criteria/findings body; reports read in bounded slices with truncated middle recovered.",
+        "peer_seal_file_present_at_checkpoint": true
+      },
+      "current": {
+        "path": "records/independent/eaose-workflow-adjudication/REPORT.md",
+        "bytes": 30135,
+        "sha256": "a05b0a489882c5acbcb477d896f45e2428deb495d91f8de6274dadcae16839f7"
+      },
+      "matched": true
+    },
+    {
+      "prior_semantic_read_checkpoint": {
+        "path": "records/independent/eaose-workflow-adjudication/WORKFLOW-CRITERIA.json",
+        "bytes": 10922,
+        "sha256": "190eeb10ffa6ca05d8441fc21f351362d9c3b8de74435da4d7ba034715d2fd0b",
+        "semantic_read_scope": "Full report/criteria/findings body; reports read in bounded slices with truncated middle recovered.",
+        "peer_seal_file_present_at_checkpoint": true
+      },
+      "current": {
+        "path": "records/independent/eaose-workflow-adjudication/WORKFLOW-CRITERIA.json",
+        "bytes": 10922,
+        "sha256": "190eeb10ffa6ca05d8441fc21f351362d9c3b8de74435da4d7ba034715d2fd0b"
+      },
+      "matched": true
+    },
+    {
+      "prior_semantic_read_checkpoint": {
+        "path": "records/independent/eaose-workflow-adjudication/FINDINGS.json",
+        "bytes": 18304,
+        "sha256": "144b479aadb5b06d80ca6ff9291cca6580e1cdd1496b6cd8985f8749f4a2398f",
+        "semantic_read_scope": "Full report/criteria/findings body; reports read in bounded slices with truncated middle recovered.",
+        "peer_seal_file_present_at_checkpoint": true
+      },
+      "current": {
+        "path": "records/independent/eaose-workflow-adjudication/FINDINGS.json",
+        "bytes": 18304,
+        "sha256": "144b479aadb5b06d80ca6ff9291cca6580e1cdd1496b6cd8985f8749f4a2398f"
+      },
+      "matched": true
+    }
+  ],
+  "final_EAOSE_report_read_after_seal_notice": true,
+  "qualified_reuse": [
+    "EAA complete final report and ADJUDICATION fully read; its actual native source/transaction interpretation is reused with source/prefix comparison. All70 applicability rows are bound and attributed, not claimed as fresh all70 full-body reading.",
+    "EAOSE complete final report, full12 frozen-criterion results and complete findings read. Its all132 row matrix and all12 interface matrix are bound and reused with the report and this independent synthesis scope map, without claiming fresh reading of every large row body.",
+    "Both peer reports receive the same actor occurrence. Their independent judgments do not create independent experimental confirmation.",
+    "EAA full current-source/BWP narrative read; original currentness/direct helper observations remain qualified at their source and occurrence.",
+    "SPR complete applicability/child-transcription receiving is inherited from the preserved synthesis review; raw lost child receipt is not recreated or newly claimed."
+  ],
+  "retained_peer_instrument_errors": [
+    "EAA archive source-to-copy path mapping failure is retained; corrected source paths for TASK and queued-work preserve exact byte equality. No actor rerun.",
+    "EAOSE documentary assembly delimiter failure is retained; repair skips blank separators without changing authored criteria/row judgments. No actor rerun."
+  ],
+  "EAA_closing_003_files_outside_45_payload_seal": [
+    {
+      "path": "records/independent/eaa/workflow-adjudication/reviewer-commands/003.json",
+      "bytes": 529,
+      "sha256": "019105684076ee797e9abea772f375a6eba12341e1495b44e8862a7c14dc4b49"
+    },
+    {
+      "path": "records/independent/eaa/workflow-adjudication/reviewer-commands/003.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "records/independent/eaa/workflow-adjudication/reviewer-commands/003.stdout",
+      "bytes": 519,
+      "sha256": "aea9465c6c6aefc8dfffd3503f948e442ca2446eb6293da94b3482807b08f49f"
+    }
+  ],
+  "outside_files_credit": "Optional closing-command bindings only; not counted inside the EAA seal and not substituted for its complete declared payload.",
+  "accepting_act": false,
+  "new_behavioral_execution": false
+}

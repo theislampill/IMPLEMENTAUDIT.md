@@ -1,0 +1,68 @@
+{
+  "status": "SEALED_INDEPENDENT_ALL76_CHALLENGE_NOT_ACCEPTANCE",
+  "created_utc": "2026-12-05T23:26:52.663967+00:00",
+  "reviewer": "/root/ama_independent_emas_challenge",
+  "subject_main": "e8019e861e547e620f4ec81785692e51e8836d80",
+  "files": [
+    {
+      "path": "records/independent/emas/EVIDENCE.json",
+      "bytes": 23043,
+      "sha256": "15a41458a058b3a626ad2176d7f8f3cb53b65b8dcd82520de187005630b20e57"
+    },
+    {
+      "path": "records/independent/emas/INPUT-ROW-PROJECTION.json",
+      "bytes": 379301,
+      "sha256": "7fc47b33df367f0dd029e2e81c979162a5a54ae4f0b58d4fc2c691312ce02806"
+    },
+    {
+      "path": "records/independent/emas/MATRIX-76.json",
+      "bytes": 758257,
+      "sha256": "3820846243f6dda60080c8d2dbebe2b9dc0893e31bf9536e6ab9ad6227572e63"
+    },
+    {
+      "path": "records/independent/emas/READ_MASK.json",
+      "bytes": 9903,
+      "sha256": "de6c46f2e4b43e5aad297f19daab4c3fca47d57b60421fe3d9969f66683f5e68"
+    },
+    {
+      "path": "records/independent/emas/RECORD-CHECKS.json",
+      "bytes": 472,
+      "sha256": "ace2695f510638e888eaccdcdea0d05a3c9c85af78518548eb5e265b192487a0"
+    },
+    {
+      "path": "records/independent/emas/REPORT.md",
+      "bytes": 35350,
+      "sha256": "30334dab99a5a21bfcc3e433ffdff8b9ba19e7b22e4f23473ca5fd81137a587e"
+    },
+    {
+      "path": "records/independent/emas/build_review.py",
+      "bytes": 92252,
+      "sha256": "8f04f6eece8566f9038a0e8bb10deb1471843cb3ed71c80afe07c6813f5933e4"
+    },
+    {
+      "path": "records/independent/emas/consumer-crosscheck/CROSSCHECK.json",
+      "bytes": 16021,
+      "sha256": "658a0d22721229068143652cff92b756c002873548651581bc9952d1a979bff8"
+    }
+  ],
+  "record_checks": {
+    "status": "PASS_RECORD_INTEGRITY_ONLY_NOT_PRODUCT_VALIDATION",
+    "population": 76,
+    "unique_ids": 76,
+    "contiguous_exact_population": true,
+    "each_has_nonempty_criterion_producer_carrier_consumer_counterexample_judgment_composition_and_next_action": true,
+    "primary_bwp_count": 11,
+    "conditional_composition_count": 14,
+    "relevant_orientations": 152,
+    "native_bound_files": 22,
+    "all_bound_native_files_equal_received_main": true,
+    "fresh_product_tests": 0
+  },
+  "accepting_acts": 0,
+  "pending": [
+    "BWP existing-owner delivered repair and exact subject controls",
+    "Root ordinary governor workflow output not received at this seal",
+    "Separately entitled commission acceptance/closure"
+  ],
+  "self_hash_excluded": true
+}

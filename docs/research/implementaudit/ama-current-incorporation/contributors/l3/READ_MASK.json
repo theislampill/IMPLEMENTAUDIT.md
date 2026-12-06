@@ -1,0 +1,118 @@
+{
+  "status": "COMPLETE_CONTRIBUTOR_RECEIPT_AT_DECLARED_SEMANTIC_SCOPE",
+  "role": "Source-exposed contributor, not accepting auditor",
+  "limitations": [
+    "Exact inventory, hashing, schema parsing, or preserved bytes do not establish semantic reading.",
+    "All 132 canonical core projections and r1 author reasoning, full canonical/A/B frozen manuscripts, remaining distinct scientific JSON prose, full association views and factored intake/navigation prose received. This is not a claim to every raw duplicate identity/path/hash array or every original primary paper.",
+    "Reviewer full-reading claims remain attributed to those reviewers; they are not this contributor's cognitive read credit.",
+    "No independently refreshed primary-paper access, proof replay, software replication, authenticated host test, semantic consumer experiment, installed-host test, or deployment credit is claimed. Eight existing supplied-value consumer unit tests ran at their narrower declared scope."
+  ],
+  "completed": [
+    "AMA-Standalone-Executor-Commission.md full",
+    "AMA-Independent-Final-Review.md full",
+    "repo/AGENTS.md full",
+    "L3 r1 REQUALIFICATION_REPORT.md full",
+    "L3 fidelity r1 REVIEW_REPORT.md full",
+    "L3 adversarial r1 REVIEW_REPORT.md full",
+    "Fresh GitHub issue #317 body and all 1 comments",
+    "Fresh GitHub issue #232 body and all 6 comments, including migration marker",
+    "Canonical core views core-00 through core-10: all 132 properties, exact fields and r1 author reasoning",
+    "Native four internal audit child SKILL.md files full; inspected as product data, not invoked",
+    "Native child-agents.md full",
+    "Native planning-depth.md lines 180-310",
+    "Native phase-design.md lines 310-457",
+    "Native plan-lifecycle.md lines 310-410",
+    "Native repo-state-comparison.md lines 1-135",
+    "Native routing.md lines 70-125",
+    "Native lean-operating-discipline.md lines 151-270",
+    "Native respec-impact-set template and checker full",
+    "Canonical frozen manuscript full: all 1361 lines, exact sequential views manuscript-canonical-00 through -08 without truncation",
+    "Both fidelity/adversarial FINDINGS.json complete",
+    "Fidelity INDEPENDENT_SOURCE_SCOPE.json and adversary SOURCE_SCOPE.json complete",
+    "Both review READ_MASK nonrepeated semantic fields and scope groups fully read; byte/hash/path inventories mechanically projected, not all raw array cognition; one clipped fidelity group recovered separately",
+    "Adversarial empirical_source_pressure REPORT.md and ACCESS_AND_READ_MASK.json complete",
+    "Ancestor A full frozen manuscript, all 1773 lines via manuscript-A-00 through -09, no truncation",
+    "Native transcript-contract.md evidential-support contract lines346-483 and full actual validate-audit-implement-return.py",
+    "Eight existing focused evidential-support tests, 57 real validator subprocess cases; native-consumer-checks.json preserves exact hash/command/output and VALUE_VALIDATION scope",
+    "Full B frozen manuscript; all 31 remaining semantic scientific JSON views and all four composition/source association views",
+    "All nine distinct prose views, retaining exact citation/identity-only alias mapping; 16 native/navigation text roots exactly reconstructed",
+    "Current public explanation, README, self critique, handoff and obligation comparison full",
+    "All 132 historical and prepared target rationales, required deltas and qualification limits",
+    "Both final review receipt meaningful fields and final qualification receipt, including retained exposure and nonblocking source ambiguity",
+    "BWP #317 comment7445255338 and root #325 comment7445303788 full coordination captures",
+    "All 132 independent current native target contributor judgments, with explicit custody, residual and next lawful action"
+  ],
+  "in_progress": [],
+  "owned_temp_resource": "/tmp/ama-4fdb81a8da46/lanes/l3",
+  "no_authority": [
+    "product mutation",
+    "source mutation",
+    "GitHub mutation",
+    "acceptance",
+    "closure",
+    "release",
+    "publication"
+  ],
+  "incremental_receiving": [
+    {
+      "scope": "Full frozen manuscript B",
+      "status": "READ_FULL",
+      "views": "/tmp/ama-4fdb81a8da46/lanes/l3/views/manuscript-B-00.txt through 15.txt",
+      "limits": "B05/B06 first batched display clipped; complementary repeat displays recover the missing middle. Full B04 first compacted display was reread in full."
+    },
+    {
+      "scope": "SELF_CRITIQUE.md, HANDOFF.md, OBLIGATION_COMPARISON.md",
+      "status": "READ_FULL",
+      "location": "ama-sources/L3/payload/cohort_b_work/research/AMA-L3/r1/packet/"
+    },
+    {
+      "scope": "Exact scientific scalar prose remaining after already-read manuscript/core contexts",
+      "status": "COMPLETED_BY_LATER_RECEIPT_ENTRY",
+      "displayed": "semantic-compact-00.txt through 10.txt",
+      "population": "31 chunks,3296 previously undisplayed prose parts; 16858 scalar values exactly reconstructed against received index. Generation does not confer reading credit.",
+      "limitations": "This preserves the earlier checkpoint only. All31chunks and four association views were subsequently received; the later completed entry controls the final scope.",
+      "historical_progress_marker": true
+    },
+    {
+      "scope": "Audit playbook full reference and plan lifecycle250-295",
+      "status": "READ_FULL_FOR_NAMED_SCOPE"
+    },
+    {
+      "scope": "All132 current native judgments",
+      "status": "CONTRIBUTOR_JUDGMENT",
+      "location": "native_assessments.json",
+      "limitations": "No accepting authority. Existing prose is not claimed as demonstrated semantic receiving; executed cases retain VALUE_VALIDATION ceiling."
+    },
+    {
+      "scope": "All remaining exact scientific JSON scalar prose",
+      "status": "READ_ALL_DISPLAYED",
+      "views": "semantic-compact-00 through 30",
+      "limits": "All unique scientific prose received using exact reconstruction; mechanical scalar IDs/hashes/paths separately indexed, not all raw array cognition; all four full final_association_views received."
+    },
+    {
+      "scope": "Remaining native intake/public/synthesis prose contexts",
+      "status": "READ_FACTORED_SEMANTIC_CONTENT",
+      "views": "prose-distinct-00 through 08",
+      "limits": "16 full source texts reconstruct exactly from 11776 parts. Previously read exact scientific values reused; 205 citation/identifier-only template aliases retained separately; 3329 mechanical link/scaffolding fragments not given independent semantic read credit. P6552-P6746 reread after clipping."
+    },
+    {
+      "scope": "Current PUBLIC_EXPLANATION.md and README.md",
+      "status": "READ_FULL",
+      "limits": "Clipped public paragraphs recovered by exact lines33-56 reread."
+    },
+    {
+      "scope": "All132 historical and prepared target rationale, required delta and qualification limits",
+      "status": "READ_FULL_FIELDS",
+      "views": "target-history-00 through 06"
+    }
+  ],
+  "read_evidence": "READING_EVIDENCE.json",
+  "semantic_experiment_limit": "No fresh ordinary semantic receiving or scheduler/host experiment in this lane. Parent conducts any such observations separately.",
+  "retained_source_limits": [
+    "Original historical executed prompt body/execution linkage unbound; missing old66 roster not invented.",
+    "C028 and C037 contested with distinct burdens; C119 and C120 unresolved with distinct research horizons.",
+    "CommA2015 allocation ambiguity remains nonblocking at retained scope; stronger causal reconstruction would require resolution.",
+    "No original124 primary-paper refresh, theorem replay, empirical replication or whole-method superiority conclusion.",
+    "Final fidelity/adversarial review acceptances belong to their reviewers; this exposed contributor receives no accepting credit."
+  ]
+}

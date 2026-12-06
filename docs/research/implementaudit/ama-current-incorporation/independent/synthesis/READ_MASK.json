@@ -1,0 +1,791 @@
+{
+  "schema": "ama-independent-synthesis-read-mask/1",
+  "reviewer": "/root/ama_independent_synthesis_challenge",
+  "authority": "Independent source-exposed nonauthor; no accepting act or native invocation.",
+  "completed_review_scope": {
+    "groups": 32,
+    "root_consequences": 16,
+    "attribution_native_profiles": 15,
+    "corrected_memory_interfaces": 12,
+    "guarded_configuration_cores": 15,
+    "novelty_rejection_cores": 21
+  },
+  "exact_read_views": [
+    {
+      "path": "records/independent/synthesis/group-disposition-view-01.json",
+      "bytes": 19212,
+      "sha256": "908afe518f66f92118c8d4e6695e971433c864dbadec4611167d0aed45ae3b7d"
+    },
+    {
+      "path": "records/independent/synthesis/group-disposition-view-02.json",
+      "bytes": 20297,
+      "sha256": "3a13ef1713b4f26169e2dda6c9354ce440a8b26b6cd404a2438945d9bdbedca6"
+    },
+    {
+      "path": "records/independent/synthesis/group-disposition-view-03.json",
+      "bytes": 16946,
+      "sha256": "4dadfc496050657acde10dedaf91875d2d0985bf94e9a77224f25686ce61488c"
+    },
+    {
+      "path": "records/independent/synthesis/group-disposition-view-04.json",
+      "bytes": 20231,
+      "sha256": "86bb64bb2409247c0b19b883759716a496288d15883032a6cca1970737a79649"
+    },
+    {
+      "path": "records/independent/synthesis/group-disposition-view-05.json",
+      "bytes": 20648,
+      "sha256": "57f9560f1a609d6710d10061566f2b4cc829dbadc47b7f762986524f74c3f1e3"
+    },
+    {
+      "path": "records/independent/synthesis/group-disposition-view-06.json",
+      "bytes": 20241,
+      "sha256": "0c86ec5c294560199ccfb842471474af9c08bbf4c7d4290ae1d80115cf9250da"
+    },
+    {
+      "path": "records/independent/synthesis/group-disposition-view-07.json",
+      "bytes": 21556,
+      "sha256": "2ccb21a23479f8321ec46b882e42c2b6f162228c3dba7d4b1b0e2bfedc57ceed"
+    },
+    {
+      "path": "records/independent/synthesis/group-disposition-view-08.json",
+      "bytes": 18702,
+      "sha256": "dc371d6ae4e1a67af0882c1b31ca36584500eccf76470bf20d39dbfa2a615093"
+    },
+    {
+      "path": "records/independent/synthesis/attribution-native-view-01.json",
+      "bytes": 13676,
+      "sha256": "83898217650d9ae3f0b645e338a53adfecd51190d8c9b7f94be2d16916ab7bf1"
+    },
+    {
+      "path": "records/independent/synthesis/attribution-native-view-02.json",
+      "bytes": 13730,
+      "sha256": "d138ec7514abe0092916e8cc5413c17038eb56888db5c81f2c97fa1cf731a70c"
+    },
+    {
+      "path": "records/independent/synthesis/attribution-native-view-03.json",
+      "bytes": 14068,
+      "sha256": "7b64663b2b3a4c9c2f36a3390baffd5b8f662351585e196a290a39839e693c9f"
+    },
+    {
+      "path": "records/independent/synthesis/attribution-native-view-04.json",
+      "bytes": 10377,
+      "sha256": "c102d4caac621b968c4569b82d94d147fa201dda5578604c67fd47d2526a5a2c"
+    },
+    {
+      "path": "records/independent/synthesis/memory-interface-view-01.json",
+      "bytes": 11387,
+      "sha256": "d9ae2c5bd71528f3214d81db7417e333c6fc299d9db715114c66ac9913ec1038"
+    },
+    {
+      "path": "records/independent/synthesis/memory-interface-view-02.json",
+      "bytes": 11704,
+      "sha256": "3d586118e1043f9ac93a3e680d6a905663b37c4db454f97f1ca4c31e27952572"
+    },
+    {
+      "path": "records/independent/synthesis/memory-interface-view-03.json",
+      "bytes": 11516,
+      "sha256": "a5898eab3be5f4b7a7dec2f46fe9b2d85cb7802d6473535ec05e286999f35fc2"
+    },
+    {
+      "path": "records/independent/synthesis/memory-interface-view-04.json",
+      "bytes": 12354,
+      "sha256": "cf3cd61f89bce203adf61d5633387341efe3e57981704df7a700e3f80023ab7e"
+    },
+    {
+      "path": "records/independent/synthesis/configuration-read-01.json",
+      "bytes": 10744,
+      "sha256": "57e3ee8a29dc4cc0ef3ebbae5e13f92b692eff920379e08c1db94d55fe0e173b"
+    },
+    {
+      "path": "records/independent/synthesis/configuration-read-02.json",
+      "bytes": 11411,
+      "sha256": "3e19ac6e18a671e3781b6b3103a9ffd8104fb7e4394e628d7ab0b47403a67259"
+    },
+    {
+      "path": "records/independent/synthesis/configuration-read-03.json",
+      "bytes": 12774,
+      "sha256": "a7ec7721d5611518826a2b92caef1ea083a95c0d858f456aac79d1e47f8b3c49"
+    },
+    {
+      "path": "records/independent/synthesis/novelty-read-01.json",
+      "bytes": 12109,
+      "sha256": "692fbfa7b186fe6d92a07dc6397e0726bf0ee3a97877ca779b72f6fc3144170d"
+    },
+    {
+      "path": "records/independent/synthesis/novelty-read-02.json",
+      "bytes": 12348,
+      "sha256": "f9b2d909d766d4f5d9146502c89a011ab1368b15fd23d8eaecda0a1cd8531102"
+    },
+    {
+      "path": "records/independent/synthesis/novelty-read-03.json",
+      "bytes": 10046,
+      "sha256": "c35ffb451617b2efdc10f6797a536751ae4c9d77b1cba2c8630bde38ae8fb65c"
+    },
+    {
+      "path": "records/independent/synthesis/group-read-01.json",
+      "bytes": 21328,
+      "sha256": "82737346cce12e134bfec8dfc5730b2e35c4058e8cbf9a37504ad0f0d41dfe24"
+    },
+    {
+      "path": "records/independent/synthesis/current-memory-composition-read.json",
+      "bytes": 23760,
+      "sha256": "ef151d23660ee99debb6eb96c819a7b1f2f01ca4392cdb39a10fcfd363df3782"
+    }
+  ],
+  "semantic_source_scopes": {
+    "COMMISSION": {
+      "bindings": [
+        {
+          "path": "repo/AGENTS.md",
+          "bytes": 15140,
+          "sha256": "108076187c7b700dd415ea6b552d78c64ba5243932bed6f2b5fce6f662409d6e"
+        },
+        {
+          "path": "ama-launch/AMA-Standalone-Executor-Commission.md",
+          "bytes": 50080,
+          "sha256": "3cef7785166f4b0f0ab12f75a1d5c130c9ce8a7c902a828dffd3ea4b975501aa"
+        },
+        {
+          "path": "ama-launch/AMA-Independent-Final-Review.md",
+          "bytes": 18806,
+          "sha256": "e3fff12bdbc9ab7118dae7976a3f97e2e27be74f0bc99adbeaf2c6fc7b7237ae"
+        },
+        {
+          "path": "records/ADVERSARIAL-CHALLENGE.md",
+          "bytes": 5742,
+          "sha256": "d2c7312f1ed9c89e6e893d68456195b7f746a20e7062128932f960307294dc7f"
+        },
+        {
+          "path": "records/receipts/OWNER-ADVERSARIAL-DIRECTIVE.md",
+          "bytes": 1542,
+          "sha256": "91c7d8f11287123e27fc41e95fda02aa686651a81a3ab1410721db286b2b39f4"
+        }
+      ],
+      "receiving_mode": "DIRECT_SUBSTANTIVE_READ",
+      "scope": "All five documents read in full. Exact review commission, no native/accepting authority; write scope only records/independent/synthesis."
+    },
+    "S-GROUP": {
+      "bindings": [
+        {
+          "path": "records/synthesis/groups/REPORT.md",
+          "bytes": 24841,
+          "sha256": "c48e56007b7e9ba09a6620daa757b8a195ee17f89f7713bcf880b014305bd958"
+        },
+        {
+          "path": "records/synthesis/groups/GROUP-DISPOSITIONS.json",
+          "bytes": 1040093,
+          "sha256": "6cef11b9dbadb4c17ba14e176252fd3cfa6ca7e760987a8d607665bf4f9baed1"
+        },
+        {
+          "path": "records/synthesis/groups/GROUP-DISPOSITIONS.md",
+          "bytes": 8466,
+          "sha256": "d625f3aac2168ac755825d7e63088a611bd96dbc17654fd926c67614effbe40a"
+        }
+      ],
+      "receiving_mode": "DIRECT_SUBSTANTIVE_READ",
+      "scope": "Both Markdown documents full. All32 JSON substantive dispositions through exact group-disposition-view-01..08; source concern/mechanism, special boundaries, author interpretation, actual consumer, strongest control, discriminator, action, residual, trigger, horizon, cheap path, all54 embedded profile meanings/guards/cheap paths, substantive incidence judgments and owner references. Full repeated member-authority catalogs and every historical serialized annotation are not freshly reread. Exact source field/membership correspondence separately verified."
+    },
+    "S-CONFIG": {
+      "bindings": [
+        {
+          "path": "records/synthesis/groups/COMPOSITION-RECEIVING.json",
+          "bytes": 447834,
+          "sha256": "5435c096b0d6749cbd4b5e10fc391ce490b482b44ecf091cc7b626011b5d2862"
+        }
+      ],
+      "receiving_mode": "DIRECT_SUBSTANTIVE_READ",
+      "scope": "All15 configuration cores through configuration-read-01..03: guards, required/conditional members, assumptions, authority, communication, evidence, failure, transition, retirement, selection groups and validation ceiling. Complete serialized historical carrier is attributed to the group lane."
+    },
+    "S-NOVELTY": {
+      "bindings": [
+        {
+          "path": "records/synthesis/groups/COMPOSITION-RECEIVING.json",
+          "bytes": 447834,
+          "sha256": "5435c096b0d6749cbd4b5e10fc391ce490b482b44ecf091cc7b626011b5d2862"
+        }
+      ],
+      "receiving_mode": "DIRECT_SUBSTANTIVE_READ",
+      "scope": "All21 rejection cores through novelty-read-01..03: identity, parents/subsumers where supplied, criterion, decision, distinctness, cheaper path and evidence ceiling. Full repeated per-parent/per-lineage removal structures mechanically compared, not claimed a fresh exhaustive semantic reading."
+    },
+    "S-MEMORY": {
+      "bindings": [
+        {
+          "path": "records/synthesis/memory/REPORT.md",
+          "bytes": 32328,
+          "sha256": "1bbc55ead64b7d54ad8785963b15e77b95e7666a17d1ba693e2973d9ddaa5a9f"
+        },
+        {
+          "path": "records/corrections/AMA-CORR-001/INTERFACE_ASSESSMENT.json",
+          "bytes": 64214,
+          "sha256": "f8e52c9a286ed0c3d33452eab36ffed5db199a3d7d9d0d8c144a751964fbd947"
+        }
+      ],
+      "receiving_mode": "DIRECT_SUBSTANTIVE_READ",
+      "scope": "Full narrative; all12 corrected interface substantive fields via memory-interface-view-01..04. Common header evidence ceiling is preserved. All831 explicit argument bodies and retained positive AMA-R01605 are received by attribution to the sealed lane, not freshly reread here."
+    },
+    "S-MEMORY-RETURNS": {
+      "bindings": [
+        {
+          "path": "ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/current/EVOLVED_AMA_COMPOSITION_MODEL.json",
+          "bytes": 621984,
+          "sha256": "f3af5441d5bb32bbf7c1a396d30764879187984407c48dbf8cdb9cb5eca2acf5"
+        }
+      ],
+      "receiving_mode": "DIRECT_SUBSTANTIVE_READ",
+      "scope": "Exact projection current-memory-composition-read.json read in full: nonserial semantics, decision schemata, empirical-family false, r18 current scope/feedback, five selected edge objects. Selection used text occurrence C130 plus030/031, so one EMAS053 edge with C130 case-context was also read; it does not become C130 endpoint membership. Both actual r18 return edges read fully with their guards and alternatives."
+    },
+    "S-ATTRIBUTION": {
+      "bindings": [
+        {
+          "path": "records/synthesis/attribution/ATTRIBUTION-RECEIVING.md",
+          "bytes": 37670,
+          "sha256": "973d405f3aaff69778b27fd71a45360fb61b4841de43737e82b7d182d05f4770"
+        },
+        {
+          "path": "records/synthesis/attribution/native-owner-assessments.json",
+          "bytes": 137409,
+          "sha256": "d574ad61f68198fe554e41f61da970f5dc8f34f380a88a0e37cdb9c57ff486a7"
+        }
+      ],
+      "receiving_mode": "DIRECT_SUBSTANTIVE_READ",
+      "scope": "Full narrative and all15 unique native profiles through attribution-native-view-01..04. AT-N09 additionally read as complete profile including evidence references. Full416 source orientation bodies and12 inherited case bodies remain attributed to exact sealed source-exposed receiving, not fresh reading or replication here."
+    },
+    "S-SCIENCE": {
+      "bindings": [
+        {
+          "path": "ama-sources/S/expanded/AMA-S_r18_fidelity_001/REVIEW_REPORT.md",
+          "bytes": 30730,
+          "sha256": "d81e27b225b33c126c3621add5d78e771141bb520752d060014f36582d060920"
+        },
+        {
+          "path": "ama-sources/S/expanded/AMA_R18_DISTINCT_WHOLE_ADVERSARIAL_REVIEW_001/REVIEW_REPORT.md",
+          "bytes": 48488,
+          "sha256": "c9364bb65f43e46189ce8f2ededfeac1eebed15a49b644e37fa1d0ac24d93212"
+        }
+      ],
+      "receiving_mode": "DIRECT_SUBSTANTIVE_READ",
+      "scope": "Both full final r18 scientific review reports. Their selected primary reads, finite executions, predecessor reuse, unknowns and original authority history remain attributed to their authors. No source-paper re-research or scientific requalification by this reviewer."
+    },
+    "S-OWNER": {
+      "bindings": [
+        {
+          "path": "ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/FILE_ROLES.json",
+          "bytes": 2647,
+          "sha256": "32272eaa00b8f7b99438f2caf9d714927e8e5cf1759668fe975e18410cbb0058"
+        },
+        {
+          "path": "ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/R18_INTEGRATION_OWNER.json",
+          "bytes": 6080,
+          "sha256": "830c5b17ca4cfd13a1978c9499fc419c543e680b8b53233a7a8d733d2b0ebacf"
+        },
+        {
+          "path": "ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/REPORT_CORE.md",
+          "bytes": 21601,
+          "sha256": "cea4fb8a47fc5ce0ccc8afa3446b0da79f0221f6df44e0b2db44fd0459706675"
+        }
+      ],
+      "receiving_mode": "DIRECT_SUBSTANTIVE_READ",
+      "scope": "Full current owner, file-role precedence and report core. Current selected owner supersedes dated historical-current labels without deleting history."
+    },
+    "S-JOIN": {
+      "bindings": [
+        {
+          "path": "records/synthesis/COMPLETE-MODEL-READING-JOIN.json",
+          "bytes": 7445,
+          "sha256": "e55eb2436ce78114a3ff90675b13ca4e5fd0e0796544237ecb1cecbc9ae45e79"
+        },
+        {
+          "path": "records/synthesis/root-read-mask.json",
+          "bytes": 12501,
+          "sha256": "6b190d1fb8fa6df2dfd16af5c0c1015381cd4b10264ea1a8eb5509a1fc468768"
+        }
+      ],
+      "receiving_mode": "DIRECT_RECEIPT_READING_PLUS_MECHANICAL_IDENTITY",
+      "scope": "Root declared read mask received; full join receipt semantics and exact ID sets mechanically received. Independently recomputed exact union, overlaps, source hash and all48 decoded memory values at original indices. No new cognition from set equality."
+    },
+    "S-CORRESPONDENCE": {
+      "bindings": [
+        {
+          "path": "records/independent/synthesis/SOURCE-CORRESPONDENCE.json",
+          "bytes": 415692,
+          "sha256": "8322ca241737562afec5a9343d4b52a744ebb84c5195e6aa87dd55fbbcfde075"
+        }
+      ],
+      "receiving_mode": "MECHANICAL_ONLY",
+      "scope": "This reviewer’s2164 exact equality checks, full model identity union and413 contributor-seal entries. Source binding, not semantic reading or truth."
+    },
+    "S-MEMBERSHIP": {
+      "bindings": [
+        {
+          "path": "records/independent/synthesis/SOURCE-CORRESPONDENCE.json",
+          "bytes": 415692,
+          "sha256": "8322ca241737562afec5a9343d4b52a744ebb84c5195e6aa87dd55fbbcfde075"
+        }
+      ],
+      "receiving_mode": "DIRECT_SELECTED_STRUCTURE_AND_MECHANICAL_EQUALITY",
+      "scope": "Actual member arrays for F045/K025/CFG005/CFG012/B014/N014/RQ-N001 displayed and read; all32 group memberships and54 profile mappings mechanically matched original source."
+    },
+    "N-GOV": {
+      "bindings": [
+        {
+          "path": "repo/skills/implementaudit/SKILL.md",
+          "bytes": 21248,
+          "sha256": "f48feeb938a21516c7757915d59e313f49911acbbb587ce0b815fb14b5610bb7"
+        }
+      ],
+      "receiving_mode": "DIRECT_SUBSTANTIVE_READ",
+      "scope": "Full file read, as source reference only; no skill/native invocation."
+    },
+    "N-AUTH": {
+      "bindings": [
+        {
+          "path": "repo/skills/implementaudit/scripts/check-authorization-binding.sh",
+          "bytes": 17837,
+          "sha256": "ce41e7306b7b11f5dde4844fd753ec77965ec04f15f0d8dfef4e9684a7c9d2e3"
+        }
+      ],
+      "receiving_mode": "DIRECT_SUBSTANTIVE_READ",
+      "scope": "Lines240–end: terminal transport tail, actual durable source-grant/ACTIVE row and parameter binding. Earlier wrapper implementation is not freshly read in full."
+    },
+    "N-RETURN": {
+      "bindings": [
+        {
+          "path": "repo/skills/implementaudit/scripts/validate-audit-implement-return.py",
+          "bytes": 13460,
+          "sha256": "170699fc3571640f67223f2a80fd9ba42ecc79b498f1f14c0292c53e5b599301"
+        }
+      ],
+      "receiving_mode": "DIRECT_SUBSTANTIVE_READ",
+      "scope": "Full validator read, including explicit proof limits and ordinary bypass."
+    },
+    "N-TRANSCRIPT": {
+      "bindings": [
+        {
+          "path": "repo/skills/implementaudit/references/transcript-contract.md",
+          "bytes": 37971,
+          "sha256": "3a04edbf8033b589e1ffae431e3eea163125331fa7d9d248c95ce7b5f4bd446a"
+        }
+      ],
+      "receiving_mode": "DIRECT_SUBSTANTIVE_READ",
+      "scope": "Lines288–495, evidential-support contract, bounded return and current semantic receiving obligations."
+    },
+    "N-PHASE": {
+      "bindings": [
+        {
+          "path": "repo/skills/implementaudit/references/phase-design.md",
+          "bytes": 31583,
+          "sha256": "74ec7ca108c442618f14a6c8496f54b3af90dfec67175eb53d199796a805aa44"
+        }
+      ],
+      "receiving_mode": "DIRECT_SUBSTANTIVE_READ",
+      "scope": "Lines261–507: P4-12 onward and complete relevant current Conditional evidence distinctions."
+    },
+    "N-PLAN": {
+      "bindings": [
+        {
+          "path": "repo/skills/implementaudit/references/planning-depth.md",
+          "bytes": 28581,
+          "sha256": "4dafa19bedfec632b73f101532c05b0e06c2c8bf1db70cb8f918863f00a43062"
+        }
+      ],
+      "receiving_mode": "DIRECT_SUBSTANTIVE_READ",
+      "scope": "Lines92–452: action selection, verifier, material feedback, admission, conditional delegation and unit/change class."
+    },
+    "N-CHILD": {
+      "bindings": [
+        {
+          "path": "repo/skills/implementaudit/references/child-agents.md",
+          "bytes": 19535,
+          "sha256": "7becbb9b00b0e6a065bd0c94e75b3d195c4547d7d8569b721f185966de7fa103"
+        }
+      ],
+      "receiving_mode": "DIRECT_SUBSTANTIVE_READ",
+      "scope": "Lines1–350: role, non-authority, capability, useful delegation and ready-frontier/resource premises."
+    },
+    "N-LEAN": {
+      "bindings": [
+        {
+          "path": "repo/skills/implementaudit/references/lean-operating-discipline.md",
+          "bytes": 22779,
+          "sha256": "8263fc06e6bc391e3e4affde3d3953dee4c2b24eb223f0d2cde8c807402591d2"
+        }
+      ],
+      "receiving_mode": "DIRECT_SUBSTANTIVE_READ",
+      "scope": "Lines151–220: engineering-value lifetime, actual demand/deadline/queue/downstream/recovery premises and retirement."
+    },
+    "N-LIFECYCLE": {
+      "bindings": [
+        {
+          "path": "repo/skills/implementaudit/references/plan-lifecycle.md",
+          "bytes": 32365,
+          "sha256": "1e283fec5f5b78b8a5ea5bbbfedfa452df516f8a5f5bbcfbb816f54603d5a6fa"
+        }
+      ],
+      "receiving_mode": "DIRECT_SUBSTANTIVE_READ",
+      "scope": "Lines251–390: context capsule/preflight, currentness/invalidation, isolation/reconciliation and retirement."
+    },
+    "N-WORKORDER": {
+      "bindings": [
+        {
+          "path": "repo/skills/implementaudit/references/issue-ready-work-orders.md",
+          "bytes": 18210,
+          "sha256": "fc9bf75e9a4274af94b6df4ffc863eeae54dc096ea1422db5740b96030493b04"
+        }
+      ],
+      "receiving_mode": "DIRECT_SUBSTANTIVE_READ",
+      "scope": "Lines32–173: usable work order, actual entitled receiving and durable continuation before allocation."
+    },
+    "N-CONTINUITY": {
+      "bindings": [
+        {
+          "path": "repo/skills/implementaudit/references/continuity.md",
+          "bytes": 21266,
+          "sha256": "e5cb92461b39b70cabc333aea6c157c44d939e6727ef49d440a33a3c880d14e1"
+        }
+      ],
+      "receiving_mode": "DIRECT_SUBSTANTIVE_READ",
+      "scope": "Lines311–343: durable instruction identity/lifecycle and continuing authorization."
+    },
+    "N-MEMORY": {
+      "bindings": [
+        {
+          "path": "repo/skills/implementaudit/templates/PROTOCOL.md",
+          "bytes": 74549,
+          "sha256": "ecb9b576227d334d3abf6a0a72dab9bfaa73647c872cde19000cf0b0ad65b767"
+        }
+      ],
+      "receiving_mode": "DIRECT_SUBSTANTIVE_READ",
+      "scope": "Lines255–276 Step14;552–617 authorization/intake;695–774 sidecar and lesson limits. Source memory is context, not authority."
+    },
+    "N-EFFECT": {
+      "bindings": [
+        {
+          "path": "repo/skills/implementaudit/references/repo-state-comparison.md",
+          "bytes": 51601,
+          "sha256": "96542333cf84e7bdbc076481781ba7bb77a84b447644708cc813a2a4dbf234dd"
+        }
+      ],
+      "receiving_mode": "DIRECT_SUBSTANTIVE_READ",
+      "scope": "Lines75–96 retry safety;126–177 external mutation/grant/readback and automatic-effect identity."
+    },
+    "N-COMPLETION": {
+      "bindings": [
+        {
+          "path": "repo/scripts/work-graph-completion.py",
+          "bytes": 31121,
+          "sha256": "76ca102835bc6e766556e4241822d80d5aa5b5b2a18195feb6631edefdd80038"
+        }
+      ],
+      "receiving_mode": "DIRECT_SUBSTANTIVE_READ",
+      "scope": "Full CompletionContract lines238–566, actual observe/applicability/custody/frontier/accept/JOIN path."
+    },
+    "N-GRAPH": {
+      "bindings": [
+        {
+          "path": "repo/skills/implementaudit/scripts/compile-work-graph.py",
+          "bytes": 261675,
+          "sha256": "4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265"
+        }
+      ],
+      "receiving_mode": "DIRECT_SUBSTANTIVE_READ",
+      "scope": "Lines2870–2898 source state/replay;3276–3460 bounded selection/native frontier/reconcile/JOIN. SourceREADY+PENDING may becomeBLOCKED; selection holds/counts onlyACTIVE."
+    },
+    "N-WG-CONTRACT": {
+      "bindings": [
+        {
+          "path": "repo/skills/implementaudit/references/work-graph-contract.md",
+          "bytes": 7038,
+          "sha256": "e7b8ab734743e15e453f40984868650b04ec1f850687785de855d39edce2bb9f"
+        }
+      ],
+      "receiving_mode": "DIRECT_SUBSTANTIVE_READ",
+      "scope": "Full116-line contract, including source/portable/native limits and continuity compositions."
+    },
+    "N-RECURSIVE": {
+      "bindings": [
+        {
+          "path": "repo/skills/implementaudit/scripts/compile-work-graph.py",
+          "bytes": 261675,
+          "sha256": "4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265"
+        }
+      ],
+      "receiving_mode": "DIRECT_SUBSTANTIVE_READ",
+      "scope": "Lines3508–3575 recursive execution/consumption checker and explicit external process attestation boundary."
+    },
+    "N-FIXTURE": {
+      "bindings": [
+        {
+          "path": "repo/tests/native-work-graph-cases.py",
+          "bytes": 45112,
+          "sha256": "58fa5f5f5c4b6fc43e7a6d645ebe4f6a4eeda340bf3562165bcecb62a41f3043"
+        }
+      ],
+      "receiving_mode": "DIRECT_SUBSTANTIVE_READ",
+      "scope": "Lines260–345 and700–780 actual consume_manifest, changed warrant states, wrong-root/changed-byte and reminder controls. Source inspection only; no execution."
+    },
+    "N-PLAYBOOK": {
+      "bindings": [
+        {
+          "path": "repo/skills/implementaudit/references/audit-playbook.md",
+          "bytes": 21451,
+          "sha256": "747afd4eb6b5ecccd3060324e487668a4eab98c54175ec6f16d53b333d1f3c98"
+        }
+      ],
+      "receiving_mode": "DIRECT_SUBSTANTIVE_READ",
+      "scope": "Lines300–380 including full Finding Row Contract. Current SPR addition additionally received in applicability review; no native audit-assess invocation."
+    },
+    "I-EAA": {
+      "bindings": [
+        {
+          "path": "records/independent/eaa/REPORT.md",
+          "bytes": 19625,
+          "sha256": "6255ac0611f07396be336dffb820e802fca5507a770cb2d3c87a1b97ad0b9fd7"
+        }
+      ],
+      "receiving_mode": "DIRECT_SUBSTANTIVE_READ",
+      "scope": "Full independent report. P01–P10 actual operations, raw results and preparations remain attributed; no rerun. Its original0fd scope is carried only through exact relevant-owner equality and separate current instruction receiving."
+    },
+    "I-EAOSE": {
+      "bindings": [
+        {
+          "path": "records/independent/eaose/REPORT.md",
+          "bytes": 26146,
+          "sha256": "667a92bcaa51bfc9428951bdef2cc3bbeff444e8eb04a64982314541c4fd0b35"
+        }
+      ],
+      "receiving_mode": "DIRECT_SUBSTANTIVE_READ",
+      "scope": "Full independent report; six value-boundary executions attributed, including complete-shaped irrelevant rationale acceptance. Prepared ordinary workflow remains unexecuted at its report cutoff."
+    },
+    "I-EAOSE-SUPPLEMENT": {
+      "bindings": [
+        {
+          "path": "records/independent/eaose/CURRENT-COMPOSITION-SUPPLEMENT.json",
+          "bytes": 15707,
+          "sha256": "3fce729203268aa11c65550166edc162c8b316c5577c4343a2b01bc0ea5c2cb1"
+        }
+      ],
+      "receiving_mode": "DIRECT_SUBSTANTIVE_READ",
+      "scope": "Full20-row/seven-memory-interface BWP composition qualification;11 primary and9 related distinctions retained."
+    },
+    "I-EMAS": {
+      "bindings": [
+        {
+          "path": "records/independent/emas/REPORT.md",
+          "bytes": 35350,
+          "sha256": "30334dab99a5a21bfcc3e433ffdff8b9ba19e7b22e4f23473ca5fd81137a587e"
+        }
+      ],
+      "receiving_mode": "DIRECT_SUBSTANTIVE_READ",
+      "scope": "Full153-line report, including all76 individual index reasons. Initial aggregate truncation repaired by53–112. Its fresh all76/152-orientation source scope and historical nine-case results are attributed; no new all76 corpus reading here."
+    },
+    "I-SPR": {
+      "bindings": [
+        {
+          "path": "records/independent/spr-applicability/SPR-APPLICABILITY-REVIEW.md",
+          "bytes": 28561,
+          "sha256": "b449448066371261e86c8386370e1e608f3330219952ad4780bd3853d533ab8e"
+        },
+        {
+          "path": "records/independent/spr-applicability/INSTRUCTION-CHILD-DELIVERED-REVIEW.md",
+          "bytes": 15167,
+          "sha256": "8b6f4939f639ad12f061d89f2007ba84b93c0b89f0e99f4ce89136101ffe7fa0"
+        }
+      ],
+      "receiving_mode": "DIRECT_SUBSTANTIVE_READ",
+      "scope": "Full applicability report and delivered child findings transcription. Missing original function-store receipt is disclosed. Original322-path census/code patches attributed; current relevant20 file bytes independently compared, and current four instruction sections directly read."
+    },
+    "BWP": {
+      "bindings": [
+        {
+          "path": "records/coordination/bwp-7446476959.json",
+          "bytes": 10488,
+          "sha256": "bd50c6cf8e92bb90215c72f7ef14f84d4a5f664274328d21b13d0cc79a238fb8"
+        }
+      ],
+      "receiving_mode": "DIRECT_SUBSTANTIVE_READ",
+      "scope": "Full reported actual alive-process/PENDING capacity/exclusion and phase-census witnesses. At receipt2 defects,0 implementations. Source mechanism independently inspected; witness not reproduced; later repair not assumed."
+    },
+    "C-001": {
+      "bindings": [
+        {
+          "path": "records/corrections/AMA-CORR-001/CORRECTION.json",
+          "bytes": 2134,
+          "sha256": "8c524c459020597e189ccdafab0cd29f77da9bf22fe711841a1c3c7973414887"
+        }
+      ],
+      "receiving_mode": "DIRECT_SUBSTANTIVE_READ",
+      "scope": "Full documentary identity correction and predecessor/current bindings."
+    },
+    "C-002": {
+      "bindings": [
+        {
+          "path": "records/corrections/AMA-CORR-002/CORRECTION.json",
+          "bytes": 3548,
+          "sha256": "0e811f8f89952ee34cf866a5f154c1d219db3b3ed7e2dea357c68297dcbf77b0"
+        }
+      ],
+      "receiving_mode": "DIRECT_SUBSTANTIVE_READ",
+      "scope": "Full schema-versus-semantic correction and predecessor/current bindings."
+    },
+    "I-CORRECTION": {
+      "bindings": [
+        {
+          "path": "records/independent/eaose/CORRECTION-VERIFICATION.json",
+          "bytes": 10256,
+          "sha256": "ae981fc8afac28aee089447bcffaa071516bd61c233fe440753cf68f18035353"
+        }
+      ],
+      "receiving_mode": "DIRECT_SUBSTANTIVE_READ",
+      "scope": "Full independent delta verification received. Documentary closure attributed at exact successor hashes, not native adequacy."
+    },
+    "O-RECEIVE": {
+      "bindings": [
+        {
+          "path": "records/observations/receiving-join/CASE.md",
+          "bytes": 3424,
+          "sha256": "6fd53b77f7184a96d20a3b8107fd7aa8c7ea817f649bda80815384774906898c"
+        },
+        {
+          "path": "records/observations/receiving-join/OBSERVATION.md",
+          "bytes": 9485,
+          "sha256": "37d015a50721831bac141ee838de7c52db3d18e796b726c49ed7175ebdc5f4b8"
+        }
+      ],
+      "receiving_mode": "DIRECT_SUBSTANTIVE_READ",
+      "scope": "Both full. Constructed advisory case and complete actual observer answer. Stipulated facts are not authenticated real service, handoff or retirement effects."
+    },
+    "O-MEMORY": {
+      "bindings": [
+        {
+          "path": "records/observations/memory-use/CASE.md",
+          "bytes": 3236,
+          "sha256": "9e1cd477e1f3e27846d503fe975edebc693d91c85b718770ba60c3097852c277"
+        },
+        {
+          "path": "records/observations/memory-use/OBSERVATION.md",
+          "bytes": 14675,
+          "sha256": "3293527bd8cb904b652dea9efd8ebd636f1a14c48410f1d992db8bd5ddae3bc6"
+        }
+      ],
+      "receiving_mode": "DIRECT_SUBSTANTIVE_READ",
+      "scope": "Both full. Actual observer interpretation of stipulated records; no native memory store, event-log authentication or current runtime execution."
+    },
+    "O-ROOT": {
+      "bindings": [
+        {
+          "path": "records/observations/ROOT-ADJUDICATION.md",
+          "bytes": 8309,
+          "sha256": "4cc535c98493c90809e85fb7911e1fd879bb48b3d3414d45e89bf1d987bbca43"
+        }
+      ],
+      "receiving_mode": "DIRECT_SUBSTANTIVE_READ",
+      "scope": "Full root assessment; explicitly not independent or actual effect evidence."
+    },
+    "DELIVERY": {
+      "bindings": [
+        {
+          "path": "records/receipts/checkpoint3-publication-rejected.json",
+          "bytes": 735,
+          "sha256": "5e0782361eb31b16d0a18b16e88568c70044f973aab6afadecd0a16bac04545a"
+        }
+      ],
+      "receiving_mode": "DIRECT_SUBSTANTIVE_READ",
+      "scope": "Full exact saved publication rejection: user rejected MCP tool call, no further stated reason, no commit/ref update. Public PR341/70db currentness comes from root addendum/notice, not a new GitHub read by this reviewer."
+    },
+    "CURRENT": {
+      "bindings": [
+        {
+          "path": "records/synthesis/CURRENT-RECEIVING-ADDENDUM.md",
+          "bytes": 11143,
+          "sha256": "fd1da7fefbabd32c5a75269911fae7b96440899d34e2ab4e7dd044317c087a35"
+        }
+      ],
+      "receiving_mode": "DIRECT_SUBSTANTIVE_READ",
+      "scope": "Complete operative addendum received after all32 review drafting and before interim sealing. It resolves internal current BWP/SPR/count/status qualification while retaining actual workflow, BWP repair and public delivered-entry duties."
+    },
+    "N-SUBJECT": {
+      "bindings": [
+        {
+          "path": "records/independent/synthesis/NATIVE-SUBJECT-CORRESPONDENCE.json",
+          "bytes": 10141,
+          "sha256": "3fc897aef5036ab07b5448a0157331078f8001a2eff654f6f342a8d63cc59132"
+        }
+      ],
+      "receiving_mode": "MECHANICAL_ONLY",
+      "scope": "Fresh exact20 owner-byte comparisons: all equal e8019; four instruction references differ from0fd, helpers/governor unchanged. Current local9e84 subject; root-owned untracked SOURCE-ROUTES.md was observed and left untouched."
+    }
+  },
+  "attributed_corpus_receiving": {
+    "groups": {
+      "receipt": {
+        "path": "records/synthesis/groups/READ_MASK.json",
+        "bytes": 13547,
+        "sha256": "d86fd62458e232d68562ce54843f2fd50bbb27a458960e2499ea81d376a5fcce"
+      },
+      "seal": {
+        "path": "records/synthesis/groups/SEAL.json",
+        "bytes": 16446,
+        "sha256": "bc377825c20d99daa169cd9f7f84476339d3774a2e63ca2deb5c7df815bedc28"
+      },
+      "scope": "The contributor fully received its declared54 profile/32 group/16 bundle/15 configuration/21 novelty and16 question-tail scope. This reviewer freshly receives the substantive projections above and mechanically compares source fields; not every repeated historical field is freshly read."
+    },
+    "memory": {
+      "receipt": {
+        "path": "records/synthesis/memory/READ_MASK.json",
+        "bytes": 7739,
+        "sha256": "b7573fdbd3ddf7bb35708005d135f1dc07b2a825a70d7371ce289ccd60f35f27"
+      },
+      "seal": {
+        "path": "records/synthesis/memory/SEAL.json",
+        "bytes": 7833,
+        "sha256": "54a037060201eeef287a687417d962f1de7a15873f26399b060d7207cdc68d6b"
+      },
+      "scope": "831 explicit arguments plus retained positiveAMA-R01605,832 orientations,0 current negative judgments. Full argument-level semantic receiving attributed to contributor and scientific original review;12 corrected native interface assessments independently challenged here."
+    },
+    "attribution": {
+      "receipt": {
+        "path": "records/synthesis/attribution/semantic-read-mask.json",
+        "bytes": 643265,
+        "sha256": "70ddebd8c617302c73e3c1f19040d6e4bc7f9dbbb21df44895ea1c2505607bc8"
+      },
+      "seal": {
+        "path": "records/synthesis/attribution/SEAL.json",
+        "bytes": 50449,
+        "sha256": "9cdffa0f6bb9df5906785bf64927d6e7f7fb427758db59ff84999d4cdede088f"
+      },
+      "scope": "416 orientations=361 positive55 bounded negative;12 recovered historical case bodies;157 model edges. Full original row/body receiving attributed to sealed lane, not new reading of its7.6MB disposition artifact."
+    },
+    "constituents": "Independent full reports received for EAA70/EMAS76/EAOSE132. Their underlying full identity corpus, case execution and original scientific reading remain theirs; this synthesis review does not replace those independent constituent reviews."
+  },
+  "mechanical_verification": [
+    "SOURCE-CORRESPONDENCE.json",
+    "NATIVE-SUBJECT-CORRESPONDENCE.json"
+  ],
+  "excluded_from_fresh_semantic_reading": [
+    "Prepared group-read-02..16.json; substantive views were used instead.",
+    "All831 explicit full memory argument bodies and all416 full attribution orientation bodies;12 recovered historical case bodies except selected statements within full reports.",
+    "All21,396 directional relation bodies,138MB historical/full direction ledger, every primary paper, and every original historical producer program.",
+    "Every repeated incidence/authority catalog and per-parent removal serialization; exact comparisons and attributed group scope do not count as a new full cognitive reading.",
+    "Discovery-only rg output and material omitted by truncated displays; final selected metadata readings do not imply full-array read-mask narration.",
+    "Complete fresh ordinary actor output, judge adjudication, final public full-entry receiver output or BWP implemented-repair output: not delivered to this reviewer at this seal."
+  ],
+  "truncation_and_failed_reads": [
+    "Several aggregate displays were truncated. Relied-on substantive report sections were recovered with bounded ranges, including both old observers, full EAA/EAOSE/EMAS reports and SPR applicability sections; view contents listed above were fully received.",
+    "A large metadata display of attribution read-mask case/edge arrays remained truncated; it earns only the specifically visible selected-scope meaning, not a claim to reading all source case bodies.",
+    "One initial check-mutation-authorization.py path did not exist; no source content was returned. Correct actual owner check-authorization-binding.sh was subsequently read.",
+    "One read-only metadata attempt indexed profile dictionary by integer8 and raised KeyError after printing prior file schemas; AT-N09 was subsequently read by its actual string key.",
+    "Tool-output display and helper preparation are not themselves substantive receiving or success evidence."
+  ],
+  "execution_and_mutation": {
+    "native_invocations": 0,
+    "product_tests": 0,
+    "scientific_repetitions": 0,
+    "bwp_reproductions": 0,
+    "github_writes": 0,
+    "accepting_acts": 0,
+    "writes_only": "records/independent/synthesis",
+    "operations": "Read-only file/source/Git identity comparisons; own projection, register, report and receipt creation."
+  },
+  "progress_not_credited": "Root later reported beta applied and read back, with late alpha now delivered. This is a progress notice, not the complete actor output; no outcome credited from it.",
+  "no_independence_inflation": "Distinct-context independent reasoning, not blind or organizational independence. Common origin and exact repeated bytes do not create independent confirmation."
+}

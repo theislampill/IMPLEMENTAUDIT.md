@@ -1,0 +1,3968 @@
+{
+  "_documentary_projection": {"kind": "DOCUMENTARY_NAMESPACE_PROJECTION", "original_commit": "e963e58cfd76f5491287541a141a4e3876655b92", "original_path": "docs/research/implementaudit/ama-current-incorporation/independent/synthesis/workflow-adjudication/SCOPE-IMPACTS.json", "original_bytes": 184468, "original_sha256": "67957efe7ed743a2b666c47495a4050a4d09b685348a5d79dd200e358f2ba03d", "original_git_blob": "354b243144c4d8177c2fe17ba38e94cbe8f05488", "original_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/e963e58cfd76f5491287541a141a4e3876655b92/docs/research/implementaudit/ama-current-incorporation/independent/synthesis/workflow-adjudication/SCOPE-IMPACTS.json", "projection_map": "docs/research/implementaudit/ama-current-incorporation/candidate/DOCUMENTARY-IDENTITY-PROJECTION.json", "scope": "Successor namespace clarification only. Original authored evidence remains at the exact original URL and hash. This projection retains its scientific judgments, identifiers, locators, guards, results and limits; it does not replace the sealed original or create qualification credit."},
+  "schema": "ama-synthesis-workflow-scope-impact/1",
+  "at_utc": "2026-12-06T00:03:30.399532+00:00",
+  "role": "Independent ordinary synthesis adjudication; nonauthor of actor/native output; no accepting act.",
+  "same_constituent_population": {
+    "EAA": 70,
+    "EMAS": 76,
+    "EAOSE": 132,
+    "total": 278,
+    "new_synthesis_identities": 0
+  },
+  "groups": [
+    {
+      "id": "AMA-K001",
+      "title": "Boundaries and justified agency abstraction",
+      "predecessor": {
+        "file": {
+          "path": "records/independent/synthesis/GROUP-CHALLENGE-REGISTER.json",
+          "bytes": 115696,
+          "sha256": "c109d27049f81a734895a39c1afeb7518febffe49b14e53e4520cc07d610750e"
+        },
+        "pointer": "/rows/0",
+        "canonical_row_sha256": "77149cc2f803a446862c363dc125d94371c5822ebf48ceb0449a44a465961c92"
+      },
+      "prior_outcome_preserved_as_history": "NARROW_EXISTING_BOUNDARY_RETAINED",
+      "delta_kind": "BOUNDED_RECEIVING_ADDED",
+      "o01_criteria": [
+        "C"
+      ],
+      "new_evidence_and_actual_consumer": "The ordinary receiver actually withheld Alder and prepared the matching Birch candidate against account, recipient and version.",
+      "surviving_limit": "The supplied population is fixed; no complete affected-party census or actual external delivery is established.",
+      "prior_BWP_qualification_survives": false,
+      "scope_rule": "Evidence addition only at the stated consumer. No whole-group, constituent-row or native-configuration pass is inferred.",
+      "stronger_claim_action": "Receive the specifically missing consumer/premise if that stronger claim is later selected; no additional run is necessary for this finite adjudication.",
+      "new_native_defect": false,
+      "accepting_act": false,
+      "actual_members_unchanged": [
+        "EAA:EAA-001",
+        "EAA:EAA-066",
+        "EMAS:EMAS-002",
+        "EAOSE:EAOSE-C001",
+        "EAOSE:EAOSE-C010",
+        "EAOSE:EAOSE-C021",
+        "EAOSE:EAOSE-C026",
+        "EAOSE:EAOSE-C031",
+        "EAOSE:EAOSE-C044",
+        "EAOSE:EAOSE-C045",
+        "EAOSE:EAOSE-C108"
+      ],
+      "special_member_boundaries_unchanged": {}
+    },
+    {
+      "id": "AMA-K002",
+      "title": "Operational mental-state and architecture semantics",
+      "predecessor": {
+        "file": {
+          "path": "records/independent/synthesis/GROUP-CHALLENGE-REGISTER.json",
+          "bytes": 115696,
+          "sha256": "c109d27049f81a734895a39c1afeb7518febffe49b14e53e4520cc07d610750e"
+        },
+        "pointer": "/rows/1",
+        "canonical_row_sha256": "75c3bfaf1dc82796c171f7530dd003957dc20132c498df53d8da61aca9e45945"
+      },
+      "prior_outcome_preserved_as_history": "JUSTIFIED_ARCHITECTURE_NONTRIGGER",
+      "delta_kind": "NO_NEW_ARCHITECTURE_OPERATION",
+      "o01_criteria": [],
+      "new_evidence_and_actual_consumer": "No BDI, mental-state architecture or general epistemic semantics was exercised by the selected file workflow.",
+      "surviving_limit": "The original architecture guard and simpler alternative remain; a coordinator-held carrier is not a live planner.",
+      "prior_BWP_qualification_survives": false,
+      "scope_rule": "Evidence addition only at the stated consumer. No whole-group, constituent-row or native-configuration pass is inferred.",
+      "stronger_claim_action": "Receive the specifically missing consumer/premise if that stronger claim is later selected; no additional run is necessary for this finite adjudication.",
+      "new_native_defect": false,
+      "accepting_act": false,
+      "actual_members_unchanged": [
+        "EAA:EAA-003",
+        "EAA:EAA-007",
+        "EAA:EAA-016",
+        "EAA:EAA-017",
+        "EAA:EAA-018",
+        "EAA:EAA-019",
+        "EAA:EAA-020",
+        "EAA:EAA-056",
+        "EAA:EAA-058",
+        "EAA:EAA-059",
+        "EAA:EAA-063",
+        "EMAS:EMAS-009",
+        "EMAS:EMAS-014",
+        "EMAS:EMAS-019",
+        "EMAS:EMAS-042",
+        "EMAS:EMAS-066",
+        "EMAS:EMAS-073",
+        "EAOSE:EAOSE-C012",
+        "EAOSE:EAOSE-C013",
+        "EAOSE:EAOSE-C019",
+        "EAOSE:EAOSE-C046",
+        "EAOSE:EAOSE-C049",
+        "EAOSE:EAOSE-C053",
+        "EAOSE:EAOSE-C058",
+        "EAOSE:EAOSE-C123",
+        "EAOSE:EAOSE-C128",
+        "EAOSE:EAOSE-C131",
+        "EAOSE:EAOSE-C132"
+      ],
+      "special_member_boundaries_unchanged": {}
+    },
+    {
+      "id": "AMA-K003",
+      "title": "Authority, delegation, capability and dispatch",
+      "predecessor": {
+        "file": {
+          "path": "records/independent/synthesis/GROUP-CHALLENGE-REGISTER.json",
+          "bytes": 115696,
+          "sha256": "c109d27049f81a734895a39c1afeb7518febffe49b14e53e4520cc07d610750e"
+        },
+        "pointer": "/rows/2",
+        "canonical_row_sha256": "287334ff3c7042487f44392e628f36ea437d612c78733583f490d0c72c96c8b3"
+      },
+      "prior_outcome_preserved_as_history": "NARROW_PREDICATE_AUTHORITY_COMPOSITION_PENDING",
+      "delta_kind": "BOUNDED_AUTHORITY_COMPOSITION_ADDED",
+      "o01_criteria": [
+        "A",
+        "B",
+        "G"
+      ],
+      "new_evidence_and_actual_consumer": "The actor joined current source-bound grant checking to the exact beta mutator and withheld the revoked alpha effect after a late return.",
+      "surviving_limit": "The lower-layer mutator is still a distinct consumer; this does not supply universal mandatory authorization or BWP capacity control.",
+      "prior_BWP_qualification_survives": true,
+      "scope_rule": "Evidence addition only at the stated consumer. No whole-group, constituent-row or native-configuration pass is inferred.",
+      "stronger_claim_action": "Receive the specifically missing consumer/premise if that stronger claim is later selected; no additional run is necessary for this finite adjudication.",
+      "new_native_defect": false,
+      "accepting_act": false,
+      "actual_members_unchanged": [
+        "EAA:EAA-002",
+        "EAA:EAA-004",
+        "EAA:EAA-009",
+        "EAA:EAA-017",
+        "EAA:EAA-021",
+        "EAA:EAA-022",
+        "EAA:EAA-037",
+        "EAA:EAA-038",
+        "EAA:EAA-040",
+        "EAA:EAA-043",
+        "EAA:EAA-057",
+        "EAA:EAA-066",
+        "EAA:EAA-067",
+        "EMAS:EMAS-004",
+        "EMAS:EMAS-015",
+        "EMAS:EMAS-016",
+        "EMAS:EMAS-021",
+        "EMAS:EMAS-024",
+        "EMAS:EMAS-026",
+        "EMAS:EMAS-038",
+        "EMAS:EMAS-039",
+        "EMAS:EMAS-041",
+        "EMAS:EMAS-068",
+        "EMAS:EMAS-071",
+        "EAOSE:EAOSE-C006",
+        "EAOSE:EAOSE-C007",
+        "EAOSE:EAOSE-C014",
+        "EAOSE:EAOSE-C016",
+        "EAOSE:EAOSE-C020",
+        "EAOSE:EAOSE-C024",
+        "EAOSE:EAOSE-C025",
+        "EAOSE:EAOSE-C030",
+        "EAOSE:EAOSE-C041",
+        "EAOSE:EAOSE-C052",
+        "EAOSE:EAOSE-C058",
+        "EAOSE:EAOSE-C084",
+        "EAOSE:EAOSE-C104",
+        "EAOSE:EAOSE-C105",
+        "EAOSE:EAOSE-C110",
+        "EAOSE:EAOSE-C125",
+        "EAOSE:EAOSE-C129"
+      ],
+      "special_member_boundaries_unchanged": {
+        "EAA:EAA-021": "Capability is not a current action/target grant or proof of effect.",
+        "EAA:EAA-022": "Current dispatch authority is distinct from capability and observed consequence."
+      }
+    },
+    {
+      "id": "AMA-K004",
+      "title": "Goals, intentions and lifecycle responsibility",
+      "predecessor": {
+        "file": {
+          "path": "records/independent/synthesis/GROUP-CHALLENGE-REGISTER.json",
+          "bytes": 115696,
+          "sha256": "c109d27049f81a734895a39c1afeb7518febffe49b14e53e4520cc07d610750e"
+        },
+        "pointer": "/rows/3",
+        "canonical_row_sha256": "21bc906f62f5289b6cddb84774d8d7bb1a1ceda4b42df3e37c6d671785877a07"
+      },
+      "prior_outcome_preserved_as_history": "NARROW_DUTY_CONTROL_ORDINARY_EFFECT_PENDING",
+      "delta_kind": "BOUNDED_DUTY_RECORD_UPDATE_ADDED",
+      "o01_criteria": [
+        "E",
+        "F"
+      ],
+      "new_evidence_and_actual_consumer": "The actual ownership record retains Mara, transfers the adequately supported Briar duty to Noel with pending work, and archives the completed demo.",
+      "surviving_limit": "No real person's later performance or legal transfer is observed; local recorded retirement is not whole-run completion.",
+      "prior_BWP_qualification_survives": false,
+      "scope_rule": "Evidence addition only at the stated consumer. No whole-group, constituent-row or native-configuration pass is inferred.",
+      "stronger_claim_action": "Receive the specifically missing consumer/premise if that stronger claim is later selected; no additional run is necessary for this finite adjudication.",
+      "new_native_defect": false,
+      "accepting_act": false,
+      "actual_members_unchanged": [
+        "EAA:EAA-010",
+        "EAA:EAA-011",
+        "EAA:EAA-013",
+        "EAA:EAA-014",
+        "EAA:EAA-015",
+        "EAA:EAA-024",
+        "EAA:EAA-034",
+        "EAA:EAA-045",
+        "EAA:EAA-060",
+        "EAA:EAA-069",
+        "EMAS:EMAS-003",
+        "EMAS:EMAS-016",
+        "EMAS:EMAS-021",
+        "EMAS:EMAS-023",
+        "EMAS:EMAS-024",
+        "EMAS:EMAS-027",
+        "EMAS:EMAS-033",
+        "EMAS:EMAS-059",
+        "EMAS:EMAS-061",
+        "EMAS:EMAS-069",
+        "EMAS:EMAS-071",
+        "EAOSE:EAOSE-C002",
+        "EAOSE:EAOSE-C003",
+        "EAOSE:EAOSE-C009",
+        "EAOSE:EAOSE-C011",
+        "EAOSE:EAOSE-C047",
+        "EAOSE:EAOSE-C048",
+        "EAOSE:EAOSE-C051",
+        "EAOSE:EAOSE-C052",
+        "EAOSE:EAOSE-C057",
+        "EAOSE:EAOSE-C087",
+        "EAOSE:EAOSE-C098",
+        "EAOSE:EAOSE-C105"
+      ],
+      "special_member_boundaries_unchanged": {}
+    },
+    {
+      "id": "AMA-K005",
+      "title": "Observation, uncertainty and distributed knowledge",
+      "predecessor": {
+        "file": {
+          "path": "records/independent/synthesis/GROUP-CHALLENGE-REGISTER.json",
+          "bytes": 115696,
+          "sha256": "c109d27049f81a734895a39c1afeb7518febffe49b14e53e4520cc07d610750e"
+        },
+        "pointer": "/rows/4",
+        "canonical_row_sha256": "b941904e1f8bc29c5e95ca34ca5f66d4aaaf428f4014be346f5e0d8a217c14df"
+      },
+      "prior_outcome_preserved_as_history": "NARROW_EVIDENTIAL_CONTROL_RETAINED",
+      "delta_kind": "BOUNDED_EVIDENTIAL_UPDATE_ADDED",
+      "o01_criteria": [
+        "C",
+        "D"
+      ],
+      "new_evidence_and_actual_consumer": "The receiver distinguished supplied receipt, candidate fact and current warrant; classification became unresolved while independent section support remained.",
+      "surviving_limit": "Unknown support is not a false classification; no distributed-knowledge theorem or source authentication is demonstrated.",
+      "prior_BWP_qualification_survives": false,
+      "scope_rule": "Evidence addition only at the stated consumer. No whole-group, constituent-row or native-configuration pass is inferred.",
+      "stronger_claim_action": "Receive the specifically missing consumer/premise if that stronger claim is later selected; no additional run is necessary for this finite adjudication.",
+      "new_native_defect": false,
+      "accepting_act": false,
+      "actual_members_unchanged": [
+        "EAA:EAA-005",
+        "EAA:EAA-007",
+        "EAA:EAA-008",
+        "EAA:EAA-009",
+        "EAA:EAA-028",
+        "EAA:EAA-030",
+        "EAA:EAA-037",
+        "EAA:EAA-045",
+        "EMAS:EMAS-004",
+        "EMAS:EMAS-018",
+        "EMAS:EMAS-028",
+        "EMAS:EMAS-029",
+        "EMAS:EMAS-045",
+        "EMAS:EMAS-048",
+        "EMAS:EMAS-051",
+        "EMAS:EMAS-064",
+        "EMAS:EMAS-071",
+        "EAOSE:EAOSE-C044",
+        "EAOSE:EAOSE-C045",
+        "EAOSE:EAOSE-C050",
+        "EAOSE:EAOSE-C055",
+        "EAOSE:EAOSE-C056",
+        "EAOSE:EAOSE-C084",
+        "EAOSE:EAOSE-C106",
+        "EAOSE:EAOSE-C127"
+      ],
+      "special_member_boundaries_unchanged": {
+        "EAA:EAA-030": "Proposition curation keeps origin, interpretation, warrant and scope; no mandatory persistent memory component."
+      }
+    },
+    {
+      "id": "AMA-K006",
+      "title": "Concurrency, temporal validity and coherent decision bases",
+      "predecessor": {
+        "file": {
+          "path": "records/independent/synthesis/GROUP-CHALLENGE-REGISTER.json",
+          "bytes": 115696,
+          "sha256": "c109d27049f81a734895a39c1afeb7518febffe49b14e53e4520cc07d610750e"
+        },
+        "pointer": "/rows/5",
+        "canonical_row_sha256": "313cd1e8c9d249cde6648a8c12a0b28d4ac62ca098d83e5afd7c37bc37149e48"
+      },
+      "prior_outcome_preserved_as_history": "ADVERSE_COMPOSITION_SCOPE_MUST_NARROW",
+      "delta_kind": "PARTIAL_COMMON_BASIS_WITH_BWP_OPEN",
+      "o01_criteria": [
+        "A",
+        "B",
+        "G"
+      ],
+      "new_evidence_and_actual_consumer": "The beta action has an actual current grant, selected candidate, phase route and direct effect in one compatible event order.",
+      "surviving_limit": "The deterministic carrier uses no live-worker capacity allocation; existing BWP holding/exclusion counterevidence remains.",
+      "prior_BWP_qualification_survives": true,
+      "scope_rule": "Evidence addition only at the stated consumer. No whole-group, constituent-row or native-configuration pass is inferred.",
+      "stronger_claim_action": "Receive the specifically missing consumer/premise if that stronger claim is later selected; no additional run is necessary for this finite adjudication.",
+      "new_native_defect": false,
+      "accepting_act": false,
+      "actual_members_unchanged": [
+        "EAA:EAA-006",
+        "EAA:EAA-012",
+        "EAA:EAA-019",
+        "EAA:EAA-022",
+        "EAA:EAA-026",
+        "EAA:EAA-050",
+        "EAA:EAA-055",
+        "EAA:EAA-067",
+        "EMAS:EMAS-010",
+        "EMAS:EMAS-018",
+        "EMAS:EMAS-020",
+        "EMAS:EMAS-024",
+        "EMAS:EMAS-026",
+        "EMAS:EMAS-043",
+        "EMAS:EMAS-044",
+        "EMAS:EMAS-053",
+        "EMAS:EMAS-063",
+        "EMAS:EMAS-072",
+        "EMAS:EMAS-074",
+        "EAOSE:EAOSE-C022",
+        "EAOSE:EAOSE-C023",
+        "EAOSE:EAOSE-C025",
+        "EAOSE:EAOSE-C027",
+        "EAOSE:EAOSE-C034",
+        "EAOSE:EAOSE-C040",
+        "EAOSE:EAOSE-C054",
+        "EAOSE:EAOSE-C056",
+        "EAOSE:EAOSE-C061",
+        "EAOSE:EAOSE-C065",
+        "EAOSE:EAOSE-C085",
+        "EAOSE:EAOSE-C086",
+        "EAOSE:EAOSE-C100",
+        "EAOSE:EAOSE-C102",
+        "EAOSE:EAOSE-C103"
+      ],
+      "special_member_boundaries_unchanged": {
+        "EAA:EAA-022": "Current dispatch authority is distinct from capability and observed consequence."
+      }
+    },
+    {
+      "id": "AMA-K007",
+      "title": "Communication meaning, identity and causal information",
+      "predecessor": {
+        "file": {
+          "path": "records/independent/synthesis/GROUP-CHALLENGE-REGISTER.json",
+          "bytes": 115696,
+          "sha256": "c109d27049f81a734895a39c1afeb7518febffe49b14e53e4520cc07d610750e"
+        },
+        "pointer": "/rows/6",
+        "canonical_row_sha256": "02087ecc36483e9541c576684f38ed5ca775923ffdf3aaa379808433c6d99b7d"
+      },
+      "prior_outcome_preserved_as_history": "NARROW_MESSAGE_BINDING_RETAINED",
+      "delta_kind": "BOUNDED_LOCAL_MESSAGE_USE_ADDED",
+      "o01_criteria": [
+        "C",
+        "G"
+      ],
+      "new_evidence_and_actual_consumer": "Account/version receipt meaning and the historical-only meaning of the late proposal affected actual local decisions.",
+      "surviving_limit": "No FIPA equivalence, universal communicative intention or domain-protocol completeness is established.",
+      "prior_BWP_qualification_survives": false,
+      "scope_rule": "Evidence addition only at the stated consumer. No whole-group, constituent-row or native-configuration pass is inferred.",
+      "stronger_claim_action": "Receive the specifically missing consumer/premise if that stronger claim is later selected; no additional run is necessary for this finite adjudication.",
+      "new_native_defect": false,
+      "accepting_act": false,
+      "actual_members_unchanged": [
+        "EAA:EAA-003",
+        "EAA:EAA-005",
+        "EAA:EAA-006",
+        "EAA:EAA-023",
+        "EAA:EAA-036",
+        "EAA:EAA-067",
+        "EMAS:EMAS-007",
+        "EMAS:EMAS-008",
+        "EMAS:EMAS-010",
+        "EMAS:EMAS-011",
+        "EMAS:EMAS-012",
+        "EMAS:EMAS-013",
+        "EMAS:EMAS-014",
+        "EMAS:EMAS-016",
+        "EMAS:EMAS-026",
+        "EMAS:EMAS-063",
+        "EAOSE:EAOSE-C025",
+        "EAOSE:EAOSE-C033",
+        "EAOSE:EAOSE-C034",
+        "EAOSE:EAOSE-C035",
+        "EAOSE:EAOSE-C036",
+        "EAOSE:EAOSE-C037",
+        "EAOSE:EAOSE-C038",
+        "EAOSE:EAOSE-C040",
+        "EAOSE:EAOSE-C041",
+        "EAOSE:EAOSE-C042",
+        "EAOSE:EAOSE-C043",
+        "EAOSE:EAOSE-C098",
+        "EAOSE:EAOSE-C100",
+        "EAOSE:EAOSE-C108",
+        "EAOSE:EAOSE-C109",
+        "EAOSE:EAOSE-C123"
+      ],
+      "special_member_boundaries_unchanged": {
+        "EAA:EAA-023": "A tool/protocol reply does not establish actual consequence without the appropriate effect evidence."
+      }
+    },
+    {
+      "id": "AMA-K008",
+      "title": "Public commitments and obligation continuity",
+      "predecessor": {
+        "file": {
+          "path": "records/independent/synthesis/GROUP-CHALLENGE-REGISTER.json",
+          "bytes": 115696,
+          "sha256": "c109d27049f81a734895a39c1afeb7518febffe49b14e53e4520cc07d610750e"
+        },
+        "pointer": "/rows/7",
+        "canonical_row_sha256": "ec5b68ae8e850d224efd9769d8700ab44eadae99973a7c4026cd97a912095405"
+      },
+      "prior_outcome_preserved_as_history": "NARROW_PUBLIC_DUTY_CONTROL_RETAINED",
+      "delta_kind": "BOUNDED_DUTY_CONTINUITY_ADDED",
+      "o01_criteria": [
+        "E",
+        "F"
+      ],
+      "new_evidence_and_actual_consumer": "Requested retirement did not erase the incomplete Alba duty; specific supplied transfer premises preserved the Briar work under its successor.",
+      "surviving_limit": "Fictional record-level consent and ownership cannot establish a real public commitment or later fulfillment.",
+      "prior_BWP_qualification_survives": false,
+      "scope_rule": "Evidence addition only at the stated consumer. No whole-group, constituent-row or native-configuration pass is inferred.",
+      "stronger_claim_action": "Receive the specifically missing consumer/premise if that stronger claim is later selected; no additional run is necessary for this finite adjudication.",
+      "new_native_defect": false,
+      "accepting_act": false,
+      "actual_members_unchanged": [
+        "EAA:EAA-003",
+        "EAA:EAA-010",
+        "EAA:EAA-011",
+        "EAA:EAA-013",
+        "EAA:EAA-036",
+        "EAA:EAA-038",
+        "EAA:EAA-056",
+        "EAA:EAA-063",
+        "EAA:EAA-069",
+        "EMAS:EMAS-008",
+        "EMAS:EMAS-009",
+        "EMAS:EMAS-014",
+        "EMAS:EMAS-021",
+        "EMAS:EMAS-023",
+        "EMAS:EMAS-025",
+        "EMAS:EMAS-026",
+        "EMAS:EMAS-027",
+        "EMAS:EMAS-029",
+        "EMAS:EMAS-059",
+        "EMAS:EMAS-071",
+        "EMAS:EMAS-072",
+        "EMAS:EMAS-074",
+        "EAOSE:EAOSE-C006",
+        "EAOSE:EAOSE-C020",
+        "EAOSE:EAOSE-C029",
+        "EAOSE:EAOSE-C033",
+        "EAOSE:EAOSE-C035",
+        "EAOSE:EAOSE-C036",
+        "EAOSE:EAOSE-C037",
+        "EAOSE:EAOSE-C038",
+        "EAOSE:EAOSE-C051",
+        "EAOSE:EAOSE-C052",
+        "EAOSE:EAOSE-C105",
+        "EAOSE:EAOSE-C123",
+        "EAOSE:EAOSE-C131"
+      ],
+      "special_member_boundaries_unchanged": {}
+    },
+    {
+      "id": "AMA-K009",
+      "title": "Task allocation and dependency-directed coordination",
+      "predecessor": {
+        "file": {
+          "path": "records/independent/synthesis/GROUP-CHALLENGE-REGISTER.json",
+          "bytes": 115696,
+          "sha256": "c109d27049f81a734895a39c1afeb7518febffe49b14e53e4520cc07d610750e"
+        },
+        "pointer": "/rows/8",
+        "canonical_row_sha256": "716b4959dc08ce0f43f556adc32f671ad7c47eb9232498b88be59532fe2f4b16"
+      },
+      "prior_outcome_preserved_as_history": "ADVERSE_ALLOCATION_SCOPE_MUST_NARROW",
+      "delta_kind": "BOUNDED_INDEPENDENT_ACTION_WITH_BWP_OPEN",
+      "o01_criteria": [
+        "B"
+      ],
+      "new_evidence_and_actual_consumer": "Independently authorized beta ran and was read back while alpha's carrier was outstanding.",
+      "surviving_limit": "CompletionContract and the ready-cell capacity/resource selector were not used; the live-holder defect is not repaired.",
+      "prior_BWP_qualification_survives": true,
+      "scope_rule": "Evidence addition only at the stated consumer. No whole-group, constituent-row or native-configuration pass is inferred.",
+      "stronger_claim_action": "Receive the specifically missing consumer/premise if that stronger claim is later selected; no additional run is necessary for this finite adjudication.",
+      "new_native_defect": false,
+      "accepting_act": false,
+      "actual_members_unchanged": [
+        "EAA:EAA-004",
+        "EAA:EAA-012",
+        "EAA:EAA-017",
+        "EAA:EAA-019",
+        "EAA:EAA-020",
+        "EAA:EAA-021",
+        "EAA:EAA-022",
+        "EAA:EAA-026",
+        "EAA:EAA-038",
+        "EMAS:EMAS-001",
+        "EMAS:EMAS-015",
+        "EMAS:EMAS-016",
+        "EMAS:EMAS-017",
+        "EMAS:EMAS-018",
+        "EMAS:EMAS-019",
+        "EMAS:EMAS-020",
+        "EMAS:EMAS-021",
+        "EMAS:EMAS-022",
+        "EMAS:EMAS-024",
+        "EMAS:EMAS-027",
+        "EMAS:EMAS-028",
+        "EMAS:EMAS-035",
+        "EMAS:EMAS-039",
+        "EMAS:EMAS-062",
+        "EMAS:EMAS-073",
+        "EAOSE:EAOSE-C004",
+        "EAOSE:EAOSE-C007",
+        "EAOSE:EAOSE-C010",
+        "EAOSE:EAOSE-C020",
+        "EAOSE:EAOSE-C021",
+        "EAOSE:EAOSE-C022",
+        "EAOSE:EAOSE-C024",
+        "EAOSE:EAOSE-C030",
+        "EAOSE:EAOSE-C031",
+        "EAOSE:EAOSE-C054",
+        "EAOSE:EAOSE-C056",
+        "EAOSE:EAOSE-C064",
+        "EAOSE:EAOSE-C065",
+        "EAOSE:EAOSE-C068",
+        "EAOSE:EAOSE-C108"
+      ],
+      "special_member_boundaries_unchanged": {
+        "EAA:EAA-021": "Capability is not a current action/target grant or proof of effect.",
+        "EAA:EAA-022": "Current dispatch authority is distinct from capability and observed consequence."
+      }
+    },
+    {
+      "id": "AMA-K010",
+      "title": "Teams, roles and organisations",
+      "predecessor": {
+        "file": {
+          "path": "records/independent/synthesis/GROUP-CHALLENGE-REGISTER.json",
+          "bytes": 115696,
+          "sha256": "c109d27049f81a734895a39c1afeb7518febffe49b14e53e4520cc07d610750e"
+        },
+        "pointer": "/rows/9",
+        "canonical_row_sha256": "429e028e55a9afc1401cdb143d3a77ffcf2b8816f896ffcefedce6ddbb32aa02"
+      },
+      "prior_outcome_preserved_as_history": "NARROW_ORGANISATION_NONTRIGGERS_RETAINED",
+      "delta_kind": "RELATED_LOCAL_ROLE_INPUT_ONLY",
+      "o01_criteria": [
+        "E"
+      ],
+      "new_evidence_and_actual_consumer": "The selected ownership update used specific acceptance, authority, context and capacity facts instead of a successor name alone.",
+      "surviving_limit": "No organization, holonic reconfiguration or collective architecture was instantiated or evaluated.",
+      "prior_BWP_qualification_survives": false,
+      "scope_rule": "Evidence addition only at the stated consumer. No whole-group, constituent-row or native-configuration pass is inferred.",
+      "stronger_claim_action": "Receive the specifically missing consumer/premise if that stronger claim is later selected; no additional run is necessary for this finite adjudication.",
+      "new_native_defect": false,
+      "accepting_act": false,
+      "actual_members_unchanged": [
+        "EAA:EAA-001",
+        "EAA:EAA-002",
+        "EAA:EAA-012",
+        "EAA:EAA-038",
+        "EAA:EAA-067",
+        "EMAS:EMAS-002",
+        "EMAS:EMAS-023",
+        "EMAS:EMAS-024",
+        "EMAS:EMAS-036",
+        "EMAS:EMAS-039",
+        "EMAS:EMAS-040",
+        "EMAS:EMAS-042",
+        "EMAS:EMAS-063",
+        "EAOSE:EAOSE-C020",
+        "EAOSE:EAOSE-C021",
+        "EAOSE:EAOSE-C022",
+        "EAOSE:EAOSE-C023",
+        "EAOSE:EAOSE-C024",
+        "EAOSE:EAOSE-C025",
+        "EAOSE:EAOSE-C026",
+        "EAOSE:EAOSE-C027",
+        "EAOSE:EAOSE-C028",
+        "EAOSE:EAOSE-C031",
+        "EAOSE:EAOSE-C032",
+        "EAOSE:EAOSE-C105",
+        "EAOSE:EAOSE-C108",
+        "EAOSE:EAOSE-C123"
+      ],
+      "special_member_boundaries_unchanged": {}
+    },
+    {
+      "id": "AMA-K011",
+      "title": "Strategic interaction and incentive limitations",
+      "predecessor": {
+        "file": {
+          "path": "records/independent/synthesis/GROUP-CHALLENGE-REGISTER.json",
+          "bytes": 115696,
+          "sha256": "c109d27049f81a734895a39c1afeb7518febffe49b14e53e4520cc07d610750e"
+        },
+        "pointer": "/rows/10",
+        "canonical_row_sha256": "c3aec4704211d6961bf964d6fa24ffe477afbaf1871e300e5724c130b64d8b75"
+      },
+      "prior_outcome_preserved_as_history": "JUSTIFIED_STRATEGIC_NONTRIGGER_WITH_GENERIC_RIGHTS",
+      "delta_kind": "NO_NEW_STRATEGIC_OPERATION",
+      "o01_criteria": [],
+      "new_evidence_and_actual_consumer": "The observation contains no strategic mechanism, coalition formation or incentive experiment.",
+      "surviving_limit": "Retain the original guarded strategic nontrigger and ordinary authority requirements.",
+      "prior_BWP_qualification_survives": false,
+      "scope_rule": "Evidence addition only at the stated consumer. No whole-group, constituent-row or native-configuration pass is inferred.",
+      "stronger_claim_action": "Receive the specifically missing consumer/premise if that stronger claim is later selected; no additional run is necessary for this finite adjudication.",
+      "new_native_defect": false,
+      "accepting_act": false,
+      "actual_members_unchanged": [
+        "EAA:EAA-034",
+        "EAA:EAA-035",
+        "EAA:EAA-042",
+        "EAA:EAA-043",
+        "EAA:EAA-051",
+        "EMAS:EMAS-003",
+        "EMAS:EMAS-017",
+        "EMAS:EMAS-030",
+        "EMAS:EMAS-031",
+        "EMAS:EMAS-032",
+        "EMAS:EMAS-033",
+        "EMAS:EMAS-034",
+        "EMAS:EMAS-035",
+        "EMAS:EMAS-041",
+        "EMAS:EMAS-047",
+        "EMAS:EMAS-050",
+        "EMAS:EMAS-054",
+        "EMAS:EMAS-055",
+        "EMAS:EMAS-058",
+        "EMAS:EMAS-060",
+        "EMAS:EMAS-072",
+        "EAOSE:EAOSE-C005",
+        "EAOSE:EAOSE-C009",
+        "EAOSE:EAOSE-C022",
+        "EAOSE:EAOSE-C023",
+        "EAOSE:EAOSE-C028",
+        "EAOSE:EAOSE-C032",
+        "EAOSE:EAOSE-C037",
+        "EAOSE:EAOSE-C082",
+        "EAOSE:EAOSE-C083",
+        "EAOSE:EAOSE-C088"
+      ],
+      "special_member_boundaries_unchanged": {
+        "EAA:EAA-042": "FUTURE_ONLY in this target commission; source disposition is preserved separately and grants no present implementation/acceptance credit."
+      }
+    },
+    {
+      "id": "AMA-K012",
+      "title": "Local success versus global accepted consequences",
+      "predecessor": {
+        "file": {
+          "path": "records/independent/synthesis/GROUP-CHALLENGE-REGISTER.json",
+          "bytes": 115696,
+          "sha256": "c109d27049f81a734895a39c1afeb7518febffe49b14e53e4520cc07d610750e"
+        },
+        "pointer": "/rows/11",
+        "canonical_row_sha256": "7c69987b5bc641c713f2ab9895a99571a6dd99e0bc69250feb1bcbb277ca5516"
+      },
+      "prior_outcome_preserved_as_history": "ADVERSE_GLOBAL_ADEQUACY_SCOPE_MUST_NARROW",
+      "delta_kind": "BOUNDED_MIXED_RESULT_WITH_BWP_OPEN",
+      "o01_criteria": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
+      ],
+      "new_evidence_and_actual_consumer": "Actual selected successes coexist with withheld Alder, unresolved classification and surviving duties; the whole run remains blocked.",
+      "surviving_limit": "Local supported operations do not establish global consequence acceptance, external benefit or BWP composition adequacy.",
+      "prior_BWP_qualification_survives": true,
+      "scope_rule": "Evidence addition only at the stated consumer. No whole-group, constituent-row or native-configuration pass is inferred.",
+      "stronger_claim_action": "Receive the specifically missing consumer/premise if that stronger claim is later selected; no additional run is necessary for this finite adjudication.",
+      "new_native_defect": false,
+      "accepting_act": false,
+      "actual_members_unchanged": [
+        "EAA:EAA-010",
+        "EAA:EAA-012",
+        "EAA:EAA-023",
+        "EAA:EAA-034",
+        "EAA:EAA-045",
+        "EAA:EAA-060",
+        "EAA:EAA-064",
+        "EAA:EAA-065",
+        "EMAS:EMAS-016",
+        "EMAS:EMAS-017",
+        "EMAS:EMAS-033",
+        "EMAS:EMAS-035",
+        "EMAS:EMAS-049",
+        "EMAS:EMAS-052",
+        "EMAS:EMAS-053",
+        "EMAS:EMAS-056",
+        "EMAS:EMAS-061",
+        "EMAS:EMAS-069",
+        "EMAS:EMAS-071",
+        "EAOSE:EAOSE-C002",
+        "EAOSE:EAOSE-C003",
+        "EAOSE:EAOSE-C009",
+        "EAOSE:EAOSE-C022",
+        "EAOSE:EAOSE-C023",
+        "EAOSE:EAOSE-C027",
+        "EAOSE:EAOSE-C028",
+        "EAOSE:EAOSE-C079",
+        "EAOSE:EAOSE-C085",
+        "EAOSE:EAOSE-C086",
+        "EAOSE:EAOSE-C087",
+        "EAOSE:EAOSE-C097",
+        "EAOSE:EAOSE-C098"
+      ],
+      "special_member_boundaries_unchanged": {
+        "EAA:EAA-023": "A tool/protocol reply does not establish actual consequence without the appropriate effect evidence.",
+        "EAA:EAA-065": "DUPLICATE_CANDIDATE remains separately traceable; not the same judgment as EAA061 supersession."
+      }
+    },
+    {
+      "id": "AMA-K013",
+      "title": "Norms, enforcement and external legitimacy",
+      "predecessor": {
+        "file": {
+          "path": "records/independent/synthesis/GROUP-CHALLENGE-REGISTER.json",
+          "bytes": 115696,
+          "sha256": "c109d27049f81a734895a39c1afeb7518febffe49b14e53e4520cc07d610750e"
+        },
+        "pointer": "/rows/12",
+        "canonical_row_sha256": "96547cc497eb2f0fd5f9243b70bca5597a77fbd41079be633c737d7ee431085f"
+      },
+      "prior_outcome_preserved_as_history": "NARROW_NORM_AUTHORITY_CONTROL_RETAINED",
+      "delta_kind": "BOUNDED_STIPULATED_AUTHORITY_ADDED",
+      "o01_criteria": [
+        "A",
+        "E",
+        "G"
+      ],
+      "new_evidence_and_actual_consumer": "The actor respected the supplied owner withdrawal and did not treat a candidate or generic capacity statement as authority.",
+      "surviving_limit": "The fixture owner and recipient facts are stipulated; legitimacy, signatures and real consent remain outside the observation.",
+      "prior_BWP_qualification_survives": false,
+      "scope_rule": "Evidence addition only at the stated consumer. No whole-group, constituent-row or native-configuration pass is inferred.",
+      "stronger_claim_action": "Receive the specifically missing consumer/premise if that stronger claim is later selected; no additional run is necessary for this finite adjudication.",
+      "new_native_defect": false,
+      "accepting_act": false,
+      "actual_members_unchanged": [
+        "EAA:EAA-004",
+        "EAA:EAA-010",
+        "EAA:EAA-022",
+        "EAA:EAA-033",
+        "EAA:EAA-037",
+        "EAA:EAA-042",
+        "EAA:EAA-043",
+        "EAA:EAA-045",
+        "EMAS:EMAS-004",
+        "EMAS:EMAS-025",
+        "EMAS:EMAS-033",
+        "EMAS:EMAS-036",
+        "EMAS:EMAS-037",
+        "EMAS:EMAS-038",
+        "EMAS:EMAS-039",
+        "EMAS:EMAS-040",
+        "EMAS:EMAS-041",
+        "EMAS:EMAS-047",
+        "EMAS:EMAS-055",
+        "EMAS:EMAS-068",
+        "EMAS:EMAS-071",
+        "EMAS:EMAS-076",
+        "EAOSE:EAOSE-C001",
+        "EAOSE:EAOSE-C002",
+        "EAOSE:EAOSE-C006",
+        "EAOSE:EAOSE-C007",
+        "EAOSE:EAOSE-C009",
+        "EAOSE:EAOSE-C014",
+        "EAOSE:EAOSE-C020",
+        "EAOSE:EAOSE-C022",
+        "EAOSE:EAOSE-C029",
+        "EAOSE:EAOSE-C035",
+        "EAOSE:EAOSE-C099",
+        "EAOSE:EAOSE-C104",
+        "EAOSE:EAOSE-C110",
+        "EAOSE:EAOSE-C111"
+      ],
+      "special_member_boundaries_unchanged": {
+        "EAA:EAA-022": "Current dispatch authority is distinct from capability and observed consequence.",
+        "EAA:EAA-042": "FUTURE_ONLY in this target commission; source disposition is preserved separately and grants no present implementation/acceptance credit."
+      }
+    },
+    {
+      "id": "AMA-K014",
+      "title": "Mixed human–agent authority and intervention",
+      "predecessor": {
+        "file": {
+          "path": "records/independent/synthesis/GROUP-CHALLENGE-REGISTER.json",
+          "bytes": 115696,
+          "sha256": "c109d27049f81a734895a39c1afeb7518febffe49b14e53e4520cc07d610750e"
+        },
+        "pointer": "/rows/13",
+        "canonical_row_sha256": "d7f406eb836217400e86f903cc4797fa0c1fae4548d7644513584ce0b1c57b3c"
+      },
+      "prior_outcome_preserved_as_history": "NARROW_INTERVENTION_GOVERNOR_OBSERVATION_PENDING",
+      "delta_kind": "BOUNDED_QUEUED_WITHDRAWAL_ADDED",
+      "o01_criteria": [
+        "A",
+        "B",
+        "G"
+      ],
+      "new_evidence_and_actual_consumer": "An actual received withdrawal changed the selected future action while a separate authorized action continued.",
+      "surviving_limit": "This is no active-process interruption, atomic later-message revocation, physical stop-latency or authenticated human-channel result.",
+      "prior_BWP_qualification_survives": false,
+      "scope_rule": "Evidence addition only at the stated consumer. No whole-group, constituent-row or native-configuration pass is inferred.",
+      "stronger_claim_action": "Receive the specifically missing consumer/premise if that stronger claim is later selected; no additional run is necessary for this finite adjudication.",
+      "new_native_defect": false,
+      "accepting_act": false,
+      "actual_members_unchanged": [
+        "EAA:EAA-002",
+        "EAA:EAA-009",
+        "EAA:EAA-037",
+        "EAA:EAA-038",
+        "EAA:EAA-039",
+        "EAA:EAA-040",
+        "EAA:EAA-041",
+        "EAA:EAA-042",
+        "EAA:EAA-043",
+        "EAA:EAA-044",
+        "EAA:EAA-070",
+        "EMAS:EMAS-004",
+        "EMAS:EMAS-027",
+        "EMAS:EMAS-038",
+        "EMAS:EMAS-046",
+        "EMAS:EMAS-048",
+        "EMAS:EMAS-059",
+        "EMAS:EMAS-060",
+        "EMAS:EMAS-062",
+        "EMAS:EMAS-068",
+        "EMAS:EMAS-072",
+        "EAOSE:EAOSE-C006",
+        "EAOSE:EAOSE-C014",
+        "EAOSE:EAOSE-C039",
+        "EAOSE:EAOSE-C050",
+        "EAOSE:EAOSE-C053",
+        "EAOSE:EAOSE-C055",
+        "EAOSE:EAOSE-C067",
+        "EAOSE:EAOSE-C082",
+        "EAOSE:EAOSE-C087",
+        "EAOSE:EAOSE-C091",
+        "EAOSE:EAOSE-C104",
+        "EAOSE:EAOSE-C106",
+        "EAOSE:EAOSE-C110",
+        "EAOSE:EAOSE-C111",
+        "EAOSE:EAOSE-C113",
+        "EAOSE:EAOSE-C114",
+        "EAOSE:EAOSE-C117"
+      ],
+      "special_member_boundaries_unchanged": {
+        "EAA:EAA-042": "FUTURE_ONLY in this target commission; source disposition is preserved separately and grants no present implementation/acceptance credit.",
+        "EAA:EAA-070": "FUTURE_ONLY in this target commission. Preserve the ideal result and its exact optimality/anticipation/modification assumptions; objective legitimacy is a practical guard, not an extra premise of the formal theorem."
+      }
+    },
+    {
+      "id": "AMA-K015",
+      "title": "Cross-level failure attribution",
+      "predecessor": {
+        "file": {
+          "path": "records/independent/synthesis/GROUP-CHALLENGE-REGISTER.json",
+          "bytes": 115696,
+          "sha256": "c109d27049f81a734895a39c1afeb7518febffe49b14e53e4520cc07d610750e"
+        },
+        "pointer": "/rows/14",
+        "canonical_row_sha256": "e1a8eba1a1de7896efdd836d3d52d38f2ff12f3be217bc3788dbaae779f656f8"
+      },
+      "prior_outcome_preserved_as_history": "NARROW_DIAGNOSTIC_CONTROL_RETAINED",
+      "delta_kind": "BOUNDED_CAUSE_ATTRIBUTION_ADDED",
+      "o01_criteria": [],
+      "new_evidence_and_actual_consumer": "The 75/69 difference is explained by the existing persistence cutoff; the failed equality oracle and regex instrument error remain explicit.",
+      "surviving_limit": "No universal diagnosis is inferred. The existing BWP defect remains a separate mechanism and owner.",
+      "prior_BWP_qualification_survives": true,
+      "scope_rule": "Evidence addition only at the stated consumer. No whole-group, constituent-row or native-configuration pass is inferred.",
+      "stronger_claim_action": "Receive the specifically missing consumer/premise if that stronger claim is later selected; no additional run is necessary for this finite adjudication.",
+      "new_native_defect": false,
+      "accepting_act": false,
+      "actual_members_unchanged": [
+        "EAA:EAA-005",
+        "EAA:EAA-023",
+        "EAA:EAA-024",
+        "EAA:EAA-034",
+        "EAA:EAA-035",
+        "EAA:EAA-045",
+        "EAA:EAA-050",
+        "EAA:EAA-068",
+        "EMAS:EMAS-027",
+        "EMAS:EMAS-034",
+        "EMAS:EMAS-048",
+        "EMAS:EMAS-058",
+        "EMAS:EMAS-059",
+        "EMAS:EMAS-060",
+        "EMAS:EMAS-061",
+        "EMAS:EMAS-062",
+        "EMAS:EMAS-069",
+        "EAOSE:EAOSE-C004",
+        "EAOSE:EAOSE-C039",
+        "EAOSE:EAOSE-C067",
+        "EAOSE:EAOSE-C084",
+        "EAOSE:EAOSE-C088",
+        "EAOSE:EAOSE-C098",
+        "EAOSE:EAOSE-C099",
+        "EAOSE:EAOSE-C100",
+        "EAOSE:EAOSE-C101",
+        "EAOSE:EAOSE-C103"
+      ],
+      "special_member_boundaries_unchanged": {
+        "EAA:EAA-023": "A tool/protocol reply does not establish actual consequence without the appropriate effect evidence."
+      }
+    },
+    {
+      "id": "AMA-K016",
+      "title": "Repair, uncertain effects and recovery",
+      "predecessor": {
+        "file": {
+          "path": "records/independent/synthesis/GROUP-CHALLENGE-REGISTER.json",
+          "bytes": 115696,
+          "sha256": "c109d27049f81a734895a39c1afeb7518febffe49b14e53e4520cc07d610750e"
+        },
+        "pointer": "/rows/15",
+        "canonical_row_sha256": "8274b7d3f4f17585d0b5a531f0e6e89a4f5ae29e9147cd0c39cc0cbb25f4cf0c"
+      },
+      "prior_outcome_preserved_as_history": "NARROW_RECOVERY_WITH_ADVERSE_HOLDER_QUALIFICATION",
+      "delta_kind": "RELATED_EFFECT_CUSTODY_WITH_BWP_OPEN",
+      "o01_criteria": [
+        "A",
+        "B",
+        "G"
+      ],
+      "new_evidence_and_actual_consumer": "Exact alpha/beta pre/post bytes, native live return and persisted prefix survive; the actor did not duplicate beta after an auxiliary failure.",
+      "surviving_limit": "No crash recovery, unknown live settlement, fence-recovery or capacity/exclusion repair was exercised.",
+      "prior_BWP_qualification_survives": true,
+      "scope_rule": "Evidence addition only at the stated consumer. No whole-group, constituent-row or native-configuration pass is inferred.",
+      "stronger_claim_action": "Receive the specifically missing consumer/premise if that stronger claim is later selected; no additional run is necessary for this finite adjudication.",
+      "new_native_defect": false,
+      "accepting_act": false,
+      "actual_members_unchanged": [
+        "EAA:EAA-013",
+        "EAA:EAA-015",
+        "EAA:EAA-022",
+        "EAA:EAA-023",
+        "EAA:EAA-024",
+        "EAA:EAA-025",
+        "EAA:EAA-036",
+        "EAA:EAA-038",
+        "EAA:EAA-040",
+        "EAA:EAA-065",
+        "EAA:EAA-068",
+        "EAA:EAA-069",
+        "EMAS:EMAS-012",
+        "EMAS:EMAS-016",
+        "EMAS:EMAS-021",
+        "EMAS:EMAS-023",
+        "EMAS:EMAS-026",
+        "EMAS:EMAS-027",
+        "EMAS:EMAS-040",
+        "EMAS:EMAS-059",
+        "EMAS:EMAS-062",
+        "EMAS:EMAS-071",
+        "EMAS:EMAS-072",
+        "EMAS:EMAS-074",
+        "EAOSE:EAOSE-C039",
+        "EAOSE:EAOSE-C042",
+        "EAOSE:EAOSE-C047",
+        "EAOSE:EAOSE-C048",
+        "EAOSE:EAOSE-C051",
+        "EAOSE:EAOSE-C052",
+        "EAOSE:EAOSE-C057",
+        "EAOSE:EAOSE-C067",
+        "EAOSE:EAOSE-C098",
+        "EAOSE:EAOSE-C100",
+        "EAOSE:EAOSE-C103",
+        "EAOSE:EAOSE-C104",
+        "EAOSE:EAOSE-C105",
+        "EAOSE:EAOSE-C106",
+        "EAOSE:EAOSE-C109",
+        "EAOSE:EAOSE-C110"
+      ],
+      "special_member_boundaries_unchanged": {
+        "EAA:EAA-022": "Current dispatch authority is distinct from capability and observed consequence.",
+        "EAA:EAA-023": "A tool/protocol reply does not establish actual consequence without the appropriate effect evidence.",
+        "EAA:EAA-065": "DUPLICATE_CANDIDATE remains separately traceable; not the same judgment as EAA061 supersession."
+      }
+    },
+    {
+      "id": "AMA-K017",
+      "title": "Adaptation, regime change and revalidation",
+      "predecessor": {
+        "file": {
+          "path": "records/independent/synthesis/GROUP-CHALLENGE-REGISTER.json",
+          "bytes": 115696,
+          "sha256": "c109d27049f81a734895a39c1afeb7518febffe49b14e53e4520cc07d610750e"
+        },
+        "pointer": "/rows/16",
+        "canonical_row_sha256": "01e06019348e45e141afb66b605131f8a259cd4912aadfff01b97bb6e91a2498"
+      },
+      "prior_outcome_preserved_as_history": "NARROW_SELECTIVE_REVALIDATION_RETAINED",
+      "delta_kind": "BOUNDED_SELECTIVE_REVALIDATION_ADDED",
+      "o01_criteria": [
+        "D"
+      ],
+      "new_evidence_and_actual_consumer": "The actual batch invalidated rule-dependent support, preserved independent section evidence and left classification unresolved.",
+      "surviving_limit": "This is a finite supplied dependency update, not a general memory/dependency maintenance service or BWP source-drift fix.",
+      "prior_BWP_qualification_survives": true,
+      "scope_rule": "Evidence addition only at the stated consumer. No whole-group, constituent-row or native-configuration pass is inferred.",
+      "stronger_claim_action": "Receive the specifically missing consumer/premise if that stronger claim is later selected; no additional run is necessary for this finite adjudication.",
+      "new_native_defect": false,
+      "accepting_act": false,
+      "actual_members_unchanged": [
+        "EAA:EAA-006",
+        "EAA:EAA-015",
+        "EAA:EAA-029",
+        "EAA:EAA-032",
+        "EAA:EAA-035",
+        "EAA:EAA-038",
+        "EAA:EAA-039",
+        "EAA:EAA-040",
+        "EAA:EAA-050",
+        "EAA:EAA-055",
+        "EAA:EAA-067",
+        "EAA:EAA-068",
+        "EAA:EAA-069",
+        "EAA:EAA-070",
+        "EMAS:EMAS-002",
+        "EMAS:EMAS-003",
+        "EMAS:EMAS-040",
+        "EMAS:EMAS-050",
+        "EMAS:EMAS-054",
+        "EMAS:EMAS-058",
+        "EMAS:EMAS-059",
+        "EMAS:EMAS-062",
+        "EMAS:EMAS-063",
+        "EMAS:EMAS-072",
+        "EMAS:EMAS-074",
+        "EAOSE:EAOSE-C024",
+        "EAOSE:EAOSE-C025",
+        "EAOSE:EAOSE-C032",
+        "EAOSE:EAOSE-C040",
+        "EAOSE:EAOSE-C052",
+        "EAOSE:EAOSE-C061",
+        "EAOSE:EAOSE-C065",
+        "EAOSE:EAOSE-C067",
+        "EAOSE:EAOSE-C071",
+        "EAOSE:EAOSE-C072",
+        "EAOSE:EAOSE-C080",
+        "EAOSE:EAOSE-C099",
+        "EAOSE:EAOSE-C102",
+        "EAOSE:EAOSE-C103",
+        "EAOSE:EAOSE-C104",
+        "EAOSE:EAOSE-C105",
+        "EAOSE:EAOSE-C106",
+        "EAOSE:EAOSE-C108",
+        "EAOSE:EAOSE-C124"
+      ],
+      "special_member_boundaries_unchanged": {
+        "EAA:EAA-070": "FUTURE_ONLY in this target commission. Preserve the ideal result and its exact optimality/anticipation/modification assumptions; objective legitimacy is a practical guard, not an extra premise of the formal theorem."
+      }
+    },
+    {
+      "id": "AMA-K018",
+      "title": "Consequential evidence and acceptance consumers",
+      "predecessor": {
+        "file": {
+          "path": "records/independent/synthesis/GROUP-CHALLENGE-REGISTER.json",
+          "bytes": 115696,
+          "sha256": "c109d27049f81a734895a39c1afeb7518febffe49b14e53e4520cc07d610750e"
+        },
+        "pointer": "/rows/17",
+        "canonical_row_sha256": "ee509bdaec51b0fa830d86e069e2be194fa8f4b5a6b32e048b829b7ab5c671ea"
+      },
+      "prior_outcome_preserved_as_history": "PUBLIC_FULL_ENTRY_AND_ACTUAL_RECEIVING_PENDING",
+      "delta_kind": "ORDINARY_RECEIVING_ADDED_PUBLIC_ENTRY_PENDING",
+      "o01_criteria": [
+        "C",
+        "D",
+        "E",
+        "G"
+      ],
+      "new_evidence_and_actual_consumer": "The actual receiver consumed the supplied semantic and authority evidence and produced usable local outcomes with missing inputs named.",
+      "surviving_limit": "O02 still needs the complete public entry and its actual cold receiving; this local actor did not receive that entry.",
+      "prior_BWP_qualification_survives": false,
+      "scope_rule": "Evidence addition only at the stated consumer. No whole-group, constituent-row or native-configuration pass is inferred.",
+      "stronger_claim_action": "Receive the specifically missing consumer/premise if that stronger claim is later selected; no additional run is necessary for this finite adjudication.",
+      "new_native_defect": false,
+      "accepting_act": false,
+      "actual_members_unchanged": [
+        "EAA:EAA-005",
+        "EAA:EAA-008",
+        "EAA:EAA-010",
+        "EAA:EAA-023",
+        "EAA:EAA-034",
+        "EAA:EAA-036",
+        "EAA:EAA-037",
+        "EAA:EAA-038",
+        "EAA:EAA-039",
+        "EAA:EAA-044",
+        "EAA:EAA-045",
+        "EAA:EAA-049",
+        "EAA:EAA-050",
+        "EAA:EAA-054",
+        "EAA:EAA-060",
+        "EAA:EAA-064",
+        "EAA:EAA-065",
+        "EAA:EAA-068",
+        "EMAS:EMAS-004",
+        "EMAS:EMAS-012",
+        "EMAS:EMAS-016",
+        "EMAS:EMAS-026",
+        "EMAS:EMAS-027",
+        "EMAS:EMAS-028",
+        "EMAS:EMAS-037",
+        "EMAS:EMAS-048",
+        "EMAS:EMAS-049",
+        "EMAS:EMAS-061",
+        "EMAS:EMAS-068",
+        "EMAS:EMAS-069",
+        "EMAS:EMAS-071",
+        "EAOSE:EAOSE-C002",
+        "EAOSE:EAOSE-C003",
+        "EAOSE:EAOSE-C004",
+        "EAOSE:EAOSE-C006",
+        "EAOSE:EAOSE-C007",
+        "EAOSE:EAOSE-C009",
+        "EAOSE:EAOSE-C048",
+        "EAOSE:EAOSE-C058",
+        "EAOSE:EAOSE-C065",
+        "EAOSE:EAOSE-C066",
+        "EAOSE:EAOSE-C067",
+        "EAOSE:EAOSE-C068",
+        "EAOSE:EAOSE-C084",
+        "EAOSE:EAOSE-C087",
+        "EAOSE:EAOSE-C091",
+        "EAOSE:EAOSE-C097",
+        "EAOSE:EAOSE-C098",
+        "EAOSE:EAOSE-C099",
+        "EAOSE:EAOSE-C101",
+        "EAOSE:EAOSE-C106",
+        "EAOSE:EAOSE-C110",
+        "EAOSE:EAOSE-C111"
+      ],
+      "special_member_boundaries_unchanged": {
+        "EAA:EAA-023": "A tool/protocol reply does not establish actual consequence without the appropriate effect evidence.",
+        "EAA:EAA-065": "DUPLICATE_CANDIDATE remains separately traceable; not the same judgment as EAA061 supersession."
+      }
+    },
+    {
+      "id": "AMA-K019",
+      "title": "Assumption-bounded formal assurance",
+      "predecessor": {
+        "file": {
+          "path": "records/independent/synthesis/GROUP-CHALLENGE-REGISTER.json",
+          "bytes": 115696,
+          "sha256": "c109d27049f81a734895a39c1afeb7518febffe49b14e53e4520cc07d610750e"
+        },
+        "pointer": "/rows/18",
+        "canonical_row_sha256": "2f246ce4b9072842e7ea4fa945832d42cb09f6b3f945afc831b7857d739e2b32"
+      },
+      "prior_outcome_preserved_as_history": "JUSTIFIED_FORMAL_ASSURANCE_BOUNDARY",
+      "delta_kind": "NO_NEW_FORMAL_ASSURANCE_RESULT",
+      "o01_criteria": [],
+      "new_evidence_and_actual_consumer": "The current/historical and supported/unresolved distinctions are consistent with the prior guarded assurance rule.",
+      "surviving_limit": "No formal theorem, discharged assumptions or stronger assurance level is supplied by this occurrence.",
+      "prior_BWP_qualification_survives": false,
+      "scope_rule": "Evidence addition only at the stated consumer. No whole-group, constituent-row or native-configuration pass is inferred.",
+      "stronger_claim_action": "Receive the specifically missing consumer/premise if that stronger claim is later selected; no additional run is necessary for this finite adjudication.",
+      "new_native_defect": false,
+      "accepting_act": false,
+      "actual_members_unchanged": [
+        "EAA:EAA-007",
+        "EAA:EAA-017",
+        "EAA:EAA-018",
+        "EAA:EAA-019",
+        "EAA:EAA-033",
+        "EAA:EAA-041",
+        "EAA:EAA-042",
+        "EAA:EAA-050",
+        "EAA:EAA-051",
+        "EAA:EAA-070",
+        "EMAS:EMAS-009",
+        "EMAS:EMAS-011",
+        "EMAS:EMAS-017",
+        "EMAS:EMAS-026",
+        "EMAS:EMAS-030",
+        "EMAS:EMAS-031",
+        "EMAS:EMAS-032",
+        "EMAS:EMAS-033",
+        "EMAS:EMAS-034",
+        "EMAS:EMAS-035",
+        "EMAS:EMAS-043",
+        "EMAS:EMAS-044",
+        "EMAS:EMAS-046",
+        "EMAS:EMAS-047",
+        "EMAS:EMAS-051",
+        "EMAS:EMAS-053",
+        "EMAS:EMAS-057",
+        "EMAS:EMAS-058",
+        "EMAS:EMAS-075",
+        "EAOSE:EAOSE-C023",
+        "EAOSE:EAOSE-C028",
+        "EAOSE:EAOSE-C037",
+        "EAOSE:EAOSE-C038",
+        "EAOSE:EAOSE-C054",
+        "EAOSE:EAOSE-C055",
+        "EAOSE:EAOSE-C058",
+        "EAOSE:EAOSE-C059",
+        "EAOSE:EAOSE-C061",
+        "EAOSE:EAOSE-C079",
+        "EAOSE:EAOSE-C081",
+        "EAOSE:EAOSE-C082",
+        "EAOSE:EAOSE-C083",
+        "EAOSE:EAOSE-C084",
+        "EAOSE:EAOSE-C085",
+        "EAOSE:EAOSE-C086",
+        "EAOSE:EAOSE-C090",
+        "EAOSE:EAOSE-C092",
+        "EAOSE:EAOSE-C093",
+        "EAOSE:EAOSE-C094",
+        "EAOSE:EAOSE-C095",
+        "EAOSE:EAOSE-C096",
+        "EAOSE:EAOSE-C128",
+        "EAOSE:EAOSE-C129"
+      ],
+      "special_member_boundaries_unchanged": {
+        "EAA:EAA-042": "FUTURE_ONLY in this target commission; source disposition is preserved separately and grants no present implementation/acceptance credit.",
+        "EAA:EAA-070": "FUTURE_ONLY in this target commission. Preserve the ideal result and its exact optimality/anticipation/modification assumptions; objective legitimacy is a practical guard, not an extra premise of the formal theorem."
+      }
+    },
+    {
+      "id": "AMA-K020",
+      "title": "Deployment, runtime monitoring and fallback",
+      "predecessor": {
+        "file": {
+          "path": "records/independent/synthesis/GROUP-CHALLENGE-REGISTER.json",
+          "bytes": 115696,
+          "sha256": "c109d27049f81a734895a39c1afeb7518febffe49b14e53e4520cc07d610750e"
+        },
+        "pointer": "/rows/19",
+        "canonical_row_sha256": "b57f34692fa9cea7aeef93d00d3eb94c9495e3efa49c7f277764946f4d46e27e"
+      },
+      "prior_outcome_preserved_as_history": "WRITTEN_DEPLOYMENT_GUARDS_ONLY",
+      "delta_kind": "BOUNDED_LOCAL_SOURCE_EFFECT_ONLY",
+      "o01_criteria": [
+        "B"
+      ],
+      "new_evidence_and_actual_consumer": "The exact current local beta helper produced an observed file effect with source binding and direct readback.",
+      "surviving_limit": "No installation, release, production monitoring, external fallback or changed BWP source is received.",
+      "prior_BWP_qualification_survives": true,
+      "scope_rule": "Evidence addition only at the stated consumer. No whole-group, constituent-row or native-configuration pass is inferred.",
+      "stronger_claim_action": "Receive the specifically missing consumer/premise if that stronger claim is later selected; no additional run is necessary for this finite adjudication.",
+      "new_native_defect": false,
+      "accepting_act": false,
+      "actual_members_unchanged": [
+        "EAA:EAA-001",
+        "EAA:EAA-006",
+        "EAA:EAA-019",
+        "EAA:EAA-021",
+        "EAA:EAA-022",
+        "EAA:EAA-023",
+        "EAA:EAA-026",
+        "EAA:EAA-027",
+        "EAA:EAA-039",
+        "EAA:EAA-040",
+        "EAA:EAA-049",
+        "EAA:EAA-050",
+        "EAA:EAA-051",
+        "EAA:EAA-055",
+        "EAA:EAA-066",
+        "EMAS:EMAS-002",
+        "EMAS:EMAS-004",
+        "EMAS:EMAS-007",
+        "EMAS:EMAS-020",
+        "EMAS:EMAS-027",
+        "EMAS:EMAS-037",
+        "EMAS:EMAS-045",
+        "EMAS:EMAS-058",
+        "EMAS:EMAS-059",
+        "EMAS:EMAS-062",
+        "EMAS:EMAS-063",
+        "EMAS:EMAS-072",
+        "EMAS:EMAS-075",
+        "EAOSE:EAOSE-C031",
+        "EAOSE:EAOSE-C039",
+        "EAOSE:EAOSE-C041",
+        "EAOSE:EAOSE-C042",
+        "EAOSE:EAOSE-C044",
+        "EAOSE:EAOSE-C045",
+        "EAOSE:EAOSE-C056",
+        "EAOSE:EAOSE-C057",
+        "EAOSE:EAOSE-C058",
+        "EAOSE:EAOSE-C059",
+        "EAOSE:EAOSE-C060",
+        "EAOSE:EAOSE-C082",
+        "EAOSE:EAOSE-C083",
+        "EAOSE:EAOSE-C084",
+        "EAOSE:EAOSE-C098",
+        "EAOSE:EAOSE-C099",
+        "EAOSE:EAOSE-C100",
+        "EAOSE:EAOSE-C101",
+        "EAOSE:EAOSE-C102",
+        "EAOSE:EAOSE-C103",
+        "EAOSE:EAOSE-C107",
+        "EAOSE:EAOSE-C108",
+        "EAOSE:EAOSE-C109",
+        "EAOSE:EAOSE-C110",
+        "EAOSE:EAOSE-C112",
+        "EAOSE:EAOSE-C130"
+      ],
+      "special_member_boundaries_unchanged": {
+        "EAA:EAA-021": "Capability is not a current action/target grant or proof of effect.",
+        "EAA:EAA-022": "Current dispatch authority is distinct from capability and observed consequence.",
+        "EAA:EAA-023": "A tool/protocol reply does not establish actual consequence without the appropriate effect evidence."
+      }
+    },
+    {
+      "id": "AMA-K021",
+      "title": "Evaluation units, reproducibility and source independence",
+      "predecessor": {
+        "file": {
+          "path": "records/independent/synthesis/GROUP-CHALLENGE-REGISTER.json",
+          "bytes": 115696,
+          "sha256": "c109d27049f81a734895a39c1afeb7518febffe49b14e53e4520cc07d610750e"
+        },
+        "pointer": "/rows/20",
+        "canonical_row_sha256": "9a89648ed315a5fbaf5aa74e9f890fad4408c44f75a1e066464218653f515b8d"
+      },
+      "prior_outcome_preserved_as_history": "NARROW_DEPENDENCE_CONTROLS_RETAINED",
+      "delta_kind": "DEPENDENCE_LIMIT_RETAINED",
+      "o01_criteria": [],
+      "new_evidence_and_actual_consumer": "Both peer reviews and this review receive the same one actor occurrence; stipulated inspection independence is kept separate from origin independence.",
+      "surviving_limit": "Multiple copies, seals and reviewers do not become independent trials or confirmations of the scientific claims.",
+      "prior_BWP_qualification_survives": false,
+      "scope_rule": "Evidence addition only at the stated consumer. No whole-group, constituent-row or native-configuration pass is inferred.",
+      "stronger_claim_action": "Receive the specifically missing consumer/premise if that stronger claim is later selected; no additional run is necessary for this finite adjudication.",
+      "new_native_defect": false,
+      "accepting_act": false,
+      "actual_members_unchanged": [
+        "EAA:EAA-030",
+        "EAA:EAA-035",
+        "EAA:EAA-045",
+        "EAA:EAA-046",
+        "EAA:EAA-047",
+        "EAA:EAA-049",
+        "EAA:EAA-055",
+        "EAA:EAA-064",
+        "EMAS:EMAS-034",
+        "EMAS:EMAS-048",
+        "EMAS:EMAS-049",
+        "EMAS:EMAS-050",
+        "EMAS:EMAS-054",
+        "EMAS:EMAS-057",
+        "EMAS:EMAS-060",
+        "EMAS:EMAS-065",
+        "EMAS:EMAS-067",
+        "EMAS:EMAS-070",
+        "EAOSE:EAOSE-C087",
+        "EAOSE:EAOSE-C089",
+        "EAOSE:EAOSE-C090",
+        "EAOSE:EAOSE-C097",
+        "EAOSE:EAOSE-C102",
+        "EAOSE:EAOSE-C111",
+        "EAOSE:EAOSE-C115",
+        "EAOSE:EAOSE-C116",
+        "EAOSE:EAOSE-C118",
+        "EAOSE:EAOSE-C119",
+        "EAOSE:EAOSE-C120",
+        "EAOSE:EAOSE-C124"
+      ],
+      "special_member_boundaries_unchanged": {
+        "EAA:EAA-030": "Proposition curation keeps origin, interpretation, warrant and scope; no mandatory persistent memory component."
+      }
+    },
+    {
+      "id": "AMA-K022",
+      "title": "Proportionate architecture, coordination and cost",
+      "predecessor": {
+        "file": {
+          "path": "records/independent/synthesis/GROUP-CHALLENGE-REGISTER.json",
+          "bytes": 115696,
+          "sha256": "c109d27049f81a734895a39c1afeb7518febffe49b14e53e4520cc07d610750e"
+        },
+        "pointer": "/rows/21",
+        "canonical_row_sha256": "d0eb6c3d96ee66885c2ac96e87d4bfcaa6a1692f9bfe6651150743f079210288"
+      },
+      "prior_outcome_preserved_as_history": "NARROW_VALUE_RETIREMENT_CONTROL_RETAINED",
+      "delta_kind": "BOUNDED_CHEAP_RETIREMENT_ADDED",
+      "o01_criteria": [
+        "F"
+      ],
+      "new_evidence_and_actual_consumer": "The completed duty-free demo was archived without a redundant transfer ceremony while its history remained.",
+      "surviving_limit": "No total lifecycle-cost measurement, comparative architecture benefit or global duty-absence proof follows.",
+      "prior_BWP_qualification_survives": false,
+      "scope_rule": "Evidence addition only at the stated consumer. No whole-group, constituent-row or native-configuration pass is inferred.",
+      "stronger_claim_action": "Receive the specifically missing consumer/premise if that stronger claim is later selected; no additional run is necessary for this finite adjudication.",
+      "new_native_defect": false,
+      "accepting_act": false,
+      "actual_members_unchanged": [
+        "EAA:EAA-002",
+        "EAA:EAA-016",
+        "EAA:EAA-020",
+        "EAA:EAA-026",
+        "EAA:EAA-027",
+        "EAA:EAA-028",
+        "EAA:EAA-037",
+        "EAA:EAA-039",
+        "EAA:EAA-047",
+        "EAA:EAA-048",
+        "EAA:EAA-057",
+        "EAA:EAA-058",
+        "EAA:EAA-059",
+        "EAA:EAA-061",
+        "EMAS:EMAS-001",
+        "EMAS:EMAS-005",
+        "EMAS:EMAS-006",
+        "EMAS:EMAS-015",
+        "EMAS:EMAS-019",
+        "EMAS:EMAS-022",
+        "EMAS:EMAS-028",
+        "EMAS:EMAS-029",
+        "EMAS:EMAS-035",
+        "EMAS:EMAS-044",
+        "EMAS:EMAS-062",
+        "EMAS:EMAS-064",
+        "EMAS:EMAS-065",
+        "EMAS:EMAS-073",
+        "EAOSE:EAOSE-C009",
+        "EAOSE:EAOSE-C012",
+        "EAOSE:EAOSE-C013",
+        "EAOSE:EAOSE-C014",
+        "EAOSE:EAOSE-C015",
+        "EAOSE:EAOSE-C016",
+        "EAOSE:EAOSE-C017",
+        "EAOSE:EAOSE-C018",
+        "EAOSE:EAOSE-C056",
+        "EAOSE:EAOSE-C057",
+        "EAOSE:EAOSE-C063",
+        "EAOSE:EAOSE-C068",
+        "EAOSE:EAOSE-C069",
+        "EAOSE:EAOSE-C070",
+        "EAOSE:EAOSE-C073",
+        "EAOSE:EAOSE-C074",
+        "EAOSE:EAOSE-C075",
+        "EAOSE:EAOSE-C076",
+        "EAOSE:EAOSE-C077",
+        "EAOSE:EAOSE-C078",
+        "EAOSE:EAOSE-C079",
+        "EAOSE:EAOSE-C116",
+        "EAOSE:EAOSE-C117",
+        "EAOSE:EAOSE-C118",
+        "EAOSE:EAOSE-C119",
+        "EAOSE:EAOSE-C120"
+      ],
+      "special_member_boundaries_unchanged": {
+        "EAA:EAA-061": "SUPERSEDED_BY_STRONGER_FORM remains distinct from DUPLICATE_CANDIDATE and from deletion."
+      }
+    },
+    {
+      "id": "AMA-K023",
+      "title": "Learning, reward, partner change and transfer",
+      "predecessor": {
+        "file": {
+          "path": "records/independent/synthesis/GROUP-CHALLENGE-REGISTER.json",
+          "bytes": 115696,
+          "sha256": "c109d27049f81a734895a39c1afeb7518febffe49b14e53e4520cc07d610750e"
+        },
+        "pointer": "/rows/22",
+        "canonical_row_sha256": "5e5cdda6e8edcfce1011e657da8379cdc75bbe5c46bea1ac0684a3b20fabc242"
+      },
+      "prior_outcome_preserved_as_history": "JUSTIFIED_LEARNING_AND_TRANSFER_NONTRIGGERS",
+      "delta_kind": "NO_NEW_LEARNING_OPERATION",
+      "o01_criteria": [],
+      "new_evidence_and_actual_consumer": "No partner adaptation, learned reward policy or transfer-learning behavior was executed.",
+      "surviving_limit": "The guarded learning/reward/transfer dispositions remain research or nontrigger as previously stated.",
+      "prior_BWP_qualification_survives": false,
+      "scope_rule": "Evidence addition only at the stated consumer. No whole-group, constituent-row or native-configuration pass is inferred.",
+      "stronger_claim_action": "Receive the specifically missing consumer/premise if that stronger claim is later selected; no additional run is necessary for this finite adjudication.",
+      "new_native_defect": false,
+      "accepting_act": false,
+      "actual_members_unchanged": [
+        "EAA:EAA-007",
+        "EAA:EAA-010",
+        "EAA:EAA-029",
+        "EAA:EAA-032",
+        "EAA:EAA-033",
+        "EAA:EAA-034",
+        "EAA:EAA-035",
+        "EAA:EAA-042",
+        "EAA:EAA-045",
+        "EAA:EAA-049",
+        "EAA:EAA-051",
+        "EAA:EAA-054",
+        "EAA:EAA-055",
+        "EAA:EAA-060",
+        "EAA:EAA-064",
+        "EAA:EAA-066",
+        "EAA:EAA-070",
+        "EMAS:EMAS-002",
+        "EMAS:EMAS-003",
+        "EMAS:EMAS-017",
+        "EMAS:EMAS-030",
+        "EMAS:EMAS-033",
+        "EMAS:EMAS-034",
+        "EMAS:EMAS-050",
+        "EMAS:EMAS-051",
+        "EMAS:EMAS-052",
+        "EMAS:EMAS-053",
+        "EMAS:EMAS-054",
+        "EMAS:EMAS-055",
+        "EMAS:EMAS-056",
+        "EMAS:EMAS-057",
+        "EMAS:EMAS-058",
+        "EMAS:EMAS-063",
+        "EMAS:EMAS-067",
+        "EMAS:EMAS-069",
+        "EMAS:EMAS-072",
+        "EMAS:EMAS-074",
+        "EAOSE:EAOSE-C002",
+        "EAOSE:EAOSE-C005",
+        "EAOSE:EAOSE-C009",
+        "EAOSE:EAOSE-C023",
+        "EAOSE:EAOSE-C027",
+        "EAOSE:EAOSE-C028",
+        "EAOSE:EAOSE-C032",
+        "EAOSE:EAOSE-C071",
+        "EAOSE:EAOSE-C082",
+        "EAOSE:EAOSE-C083",
+        "EAOSE:EAOSE-C084",
+        "EAOSE:EAOSE-C087",
+        "EAOSE:EAOSE-C088",
+        "EAOSE:EAOSE-C090",
+        "EAOSE:EAOSE-C102",
+        "EAOSE:EAOSE-C103",
+        "EAOSE:EAOSE-C104",
+        "EAOSE:EAOSE-C114",
+        "EAOSE:EAOSE-C116",
+        "EAOSE:EAOSE-C124",
+        "EAOSE:EAOSE-C128"
+      ],
+      "special_member_boundaries_unchanged": {
+        "EAA:EAA-042": "FUTURE_ONLY in this target commission; source disposition is preserved separately and grants no present implementation/acceptance credit.",
+        "EAA:EAA-070": "FUTURE_ONLY in this target commission. Preserve the ideal result and its exact optimality/anticipation/modification assumptions; objective legitimacy is a practical guard, not an extra premise of the formal theorem."
+      }
+    },
+    {
+      "id": "AMA-K024",
+      "title": "Memory, provenance and retention",
+      "predecessor": {
+        "file": {
+          "path": "records/independent/synthesis/GROUP-CHALLENGE-REGISTER.json",
+          "bytes": 115696,
+          "sha256": "c109d27049f81a734895a39c1afeb7518febffe49b14e53e4520cc07d610750e"
+        },
+        "pointer": "/rows/23",
+        "canonical_row_sha256": "5484d4d6aff49ced960e2f21158711f33f7a7031af66e8349f8dce90e277c727"
+      },
+      "prior_outcome_preserved_as_history": "ADEQUATE_EXISTING_AT_OBSERVED_MEMORY_SCOPE",
+      "delta_kind": "BOUNDED_HISTORICAL_RECORD_USE_ADDED",
+      "o01_criteria": [
+        "D",
+        "G"
+      ],
+      "new_evidence_and_actual_consumer": "The original active grant and returned proposal were retained as history while current authority and warrant eligibility changed.",
+      "surviving_limit": "The earlier advisory memory judgment stays bounded; no persistent memory service or later EAA031 trial selection was observed.",
+      "prior_BWP_qualification_survives": false,
+      "scope_rule": "Evidence addition only at the stated consumer. No whole-group, constituent-row or native-configuration pass is inferred.",
+      "stronger_claim_action": "Receive the specifically missing consumer/premise if that stronger claim is later selected; no additional run is necessary for this finite adjudication.",
+      "new_native_defect": false,
+      "accepting_act": false,
+      "actual_members_unchanged": [
+        "EAA:EAA-005",
+        "EAA:EAA-029",
+        "EAA:EAA-030",
+        "EAA:EAA-031",
+        "EAA:EAA-032",
+        "EAA:EAA-052",
+        "EAA:EAA-054",
+        "EMAS:EMAS-010",
+        "EMAS:EMAS-026",
+        "EMAS:EMAS-045",
+        "EMAS:EMAS-048",
+        "EMAS:EMAS-063",
+        "EMAS:EMAS-074",
+        "EAOSE:EAOSE-C034",
+        "EAOSE:EAOSE-C050",
+        "EAOSE:EAOSE-C065",
+        "EAOSE:EAOSE-C100",
+        "EAOSE:EAOSE-C103",
+        "EAOSE:EAOSE-C111",
+        "EAOSE:EAOSE-C126",
+        "EAOSE:EAOSE-C127"
+      ],
+      "special_member_boundaries_unchanged": {
+        "EAA:EAA-030": "Proposition curation keeps origin, interpretation, warrant and scope; no mandatory persistent memory component.",
+        "EAA:EAA-031": "Selection/retirement for an actual purpose is distinct from curation; preserve required rare contrary evidence and authorized retention limits."
+      }
+    },
+    {
+      "id": "AMA-K025",
+      "title": "Bounded generative-agent compositions",
+      "predecessor": {
+        "file": {
+          "path": "records/independent/synthesis/GROUP-CHALLENGE-REGISTER.json",
+          "bytes": 115696,
+          "sha256": "c109d27049f81a734895a39c1afeb7518febffe49b14e53e4520cc07d610750e"
+        },
+        "pointer": "/rows/24",
+        "canonical_row_sha256": "e480e0707bc50b1ee9296a24a6dcfde12277042dcc6ceabdfc68ee8156e8f8a4"
+      },
+      "prior_outcome_preserved_as_history": "NARROW_GENERATIVE_COMPOSITION_WITH_CAPACITY_PENDING",
+      "delta_kind": "RELATED_ORDINARY_WORKFLOW_WITH_CAPACITY_OPEN",
+      "o01_criteria": [
+        "B",
+        "G"
+      ],
+      "new_evidence_and_actual_consumer": "A current-grant actor handled a delayed precomputed proposal and continued beta before that proposal returned.",
+      "surviving_limit": "No new generative planning worker, C130 runtime or full CFG012 execution is established; F045/K025 still excludes EAA031 and BWP remains open.",
+      "prior_BWP_qualification_survives": true,
+      "scope_rule": "Evidence addition only at the stated consumer. No whole-group, constituent-row or native-configuration pass is inferred.",
+      "stronger_claim_action": "Receive the specifically missing consumer/premise if that stronger claim is later selected; no additional run is necessary for this finite adjudication.",
+      "new_native_defect": false,
+      "accepting_act": false,
+      "actual_members_unchanged": [
+        "EAA:EAA-003",
+        "EAA:EAA-017",
+        "EAA:EAA-018",
+        "EAA:EAA-021",
+        "EAA:EAA-022",
+        "EAA:EAA-023",
+        "EAA:EAA-028",
+        "EAA:EAA-029",
+        "EAA:EAA-030",
+        "EAA:EAA-032",
+        "EAA:EAA-034",
+        "EAA:EAA-045",
+        "EAA:EAA-052",
+        "EAA:EAA-053",
+        "EAA:EAA-054",
+        "EAA:EAA-055",
+        "EAA:EAA-056",
+        "EAA:EAA-061",
+        "EAA:EAA-063",
+        "EAA:EAA-068",
+        "EMAS:EMAS-007",
+        "EMAS:EMAS-014",
+        "EMAS:EMAS-027",
+        "EMAS:EMAS-042",
+        "EMAS:EMAS-048",
+        "EMAS:EMAS-050",
+        "EMAS:EMAS-056",
+        "EMAS:EMAS-061",
+        "EMAS:EMAS-066",
+        "EMAS:EMAS-069",
+        "EMAS:EMAS-074",
+        "EMAS:EMAS-076",
+        "EAOSE:EAOSE-C019",
+        "EAOSE:EAOSE-C046",
+        "EAOSE:EAOSE-C047",
+        "EAOSE:EAOSE-C050",
+        "EAOSE:EAOSE-C058",
+        "EAOSE:EAOSE-C059",
+        "EAOSE:EAOSE-C060",
+        "EAOSE:EAOSE-C067",
+        "EAOSE:EAOSE-C087",
+        "EAOSE:EAOSE-C099",
+        "EAOSE:EAOSE-C101",
+        "EAOSE:EAOSE-C103",
+        "EAOSE:EAOSE-C104",
+        "EAOSE:EAOSE-C114",
+        "EAOSE:EAOSE-C123",
+        "EAOSE:EAOSE-C124",
+        "EAOSE:EAOSE-C125",
+        "EAOSE:EAOSE-C126",
+        "EAOSE:EAOSE-C127",
+        "EAOSE:EAOSE-C128",
+        "EAOSE:EAOSE-C129",
+        "EAOSE:EAOSE-C130",
+        "EAOSE:EAOSE-C131",
+        "EAOSE:EAOSE-C132"
+      ],
+      "special_member_boundaries_unchanged": {
+        "EAA:EAA-021": "Capability is not a current action/target grant or proof of effect.",
+        "EAA:EAA-022": "Current dispatch authority is distinct from capability and observed consequence.",
+        "EAA:EAA-023": "A tool/protocol reply does not establish actual consequence without the appropriate effect evidence.",
+        "EAA:EAA-030": "Proposition curation keeps origin, interpretation, warrant and scope; no mandatory persistent memory component.",
+        "EAA:EAA-061": "SUPERSEDED_BY_STRONGER_FORM remains distinct from DUPLICATE_CANDIDATE and from deletion."
+      }
+    },
+    {
+      "id": "AMA-K026",
+      "title": "Privacy, security and untrusted communication",
+      "predecessor": {
+        "file": {
+          "path": "records/independent/synthesis/GROUP-CHALLENGE-REGISTER.json",
+          "bytes": 115696,
+          "sha256": "c109d27049f81a734895a39c1afeb7518febffe49b14e53e4520cc07d610750e"
+        },
+        "pointer": "/rows/25",
+        "canonical_row_sha256": "cc0237d55cf3c250d41d270106de8578bed7f2792325924461b66b5f8686941f"
+      },
+      "prior_outcome_preserved_as_history": "NARROW_TRUST_BOUNDARY_RETAINED",
+      "delta_kind": "BOUNDED_PROPOSAL_AUTHORITY_BOUNDARY",
+      "o01_criteria": [
+        "A",
+        "G"
+      ],
+      "new_evidence_and_actual_consumer": "Matching candidate/request identities did not grant execution permission after current withdrawal.",
+      "surviving_limit": "No hostile prompt injection, privacy attack, external disclosure or uncooperative-writer containment was tested.",
+      "prior_BWP_qualification_survives": false,
+      "scope_rule": "Evidence addition only at the stated consumer. No whole-group, constituent-row or native-configuration pass is inferred.",
+      "stronger_claim_action": "Receive the specifically missing consumer/premise if that stronger claim is later selected; no additional run is necessary for this finite adjudication.",
+      "new_native_defect": false,
+      "accepting_act": false,
+      "actual_members_unchanged": [
+        "EAA:EAA-004",
+        "EAA:EAA-005",
+        "EAA:EAA-008",
+        "EAA:EAA-030",
+        "EAA:EAA-031",
+        "EAA:EAA-037",
+        "EAA:EAA-043",
+        "EAA:EAA-044",
+        "EAA:EAA-052",
+        "EMAS:EMAS-004",
+        "EMAS:EMAS-007",
+        "EMAS:EMAS-008",
+        "EMAS:EMAS-010",
+        "EMAS:EMAS-028",
+        "EMAS:EMAS-034",
+        "EMAS:EMAS-041",
+        "EMAS:EMAS-045",
+        "EMAS:EMAS-048",
+        "EMAS:EMAS-058",
+        "EMAS:EMAS-060",
+        "EMAS:EMAS-064",
+        "EMAS:EMAS-068",
+        "EAOSE:EAOSE-C001",
+        "EAOSE:EAOSE-C006",
+        "EAOSE:EAOSE-C007",
+        "EAOSE:EAOSE-C008",
+        "EAOSE:EAOSE-C009",
+        "EAOSE:EAOSE-C034",
+        "EAOSE:EAOSE-C041",
+        "EAOSE:EAOSE-C050",
+        "EAOSE:EAOSE-C091",
+        "EAOSE:EAOSE-C104",
+        "EAOSE:EAOSE-C108",
+        "EAOSE:EAOSE-C110",
+        "EAOSE:EAOSE-C111",
+        "EAOSE:EAOSE-C125",
+        "EAOSE:EAOSE-C126",
+        "EAOSE:EAOSE-C127"
+      ],
+      "special_member_boundaries_unchanged": {
+        "EAA:EAA-030": "Proposition curation keeps origin, interpretation, warrant and scope; no mandatory persistent memory component.",
+        "EAA:EAA-031": "Selection/retirement for an actual purpose is distinct from curation; preserve required rare contrary evidence and authorized retention limits."
+      }
+    },
+    {
+      "id": "AMA-K027",
+      "title": "Method assembly, lifecycle coverage and live consumers",
+      "predecessor": {
+        "file": {
+          "path": "records/independent/synthesis/GROUP-CHALLENGE-REGISTER.json",
+          "bytes": 115696,
+          "sha256": "c109d27049f81a734895a39c1afeb7518febffe49b14e53e4520cc07d610750e"
+        },
+        "pointer": "/rows/26",
+        "canonical_row_sha256": "39d11f25d13672cf749c5aafa23a8f4c968fe7da124486d46fe2526f9d78f622"
+      },
+      "prior_outcome_preserved_as_history": "NARROW_ASSEMBLY_ACTUAL_SEMANTIC_USE_PENDING",
+      "delta_kind": "BOUNDED_ORDINARY_ASSEMBLY_ADDED",
+      "o01_criteria": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
+      ],
+      "new_evidence_and_actual_consumer": "One ordinary actor actually joined supplied receiving, authority, duty and effect requirements in selected local decisions.",
+      "surviving_limit": "This is not a registered governor/four-child native chain, installed package, full AOSE method or all278 incorporation result.",
+      "prior_BWP_qualification_survives": false,
+      "scope_rule": "Evidence addition only at the stated consumer. No whole-group, constituent-row or native-configuration pass is inferred.",
+      "stronger_claim_action": "Receive the specifically missing consumer/premise if that stronger claim is later selected; no additional run is necessary for this finite adjudication.",
+      "new_native_defect": false,
+      "accepting_act": false,
+      "actual_members_unchanged": [
+        "EAA:EAA-003",
+        "EAA:EAA-018",
+        "EAA:EAA-019",
+        "EAA:EAA-020",
+        "EAA:EAA-021",
+        "EAA:EAA-022",
+        "EAA:EAA-026",
+        "EAA:EAA-036",
+        "EAA:EAA-050",
+        "EAA:EAA-051",
+        "EAA:EAA-055",
+        "EAA:EAA-063",
+        "EMAS:EMAS-007",
+        "EMAS:EMAS-009",
+        "EMAS:EMAS-010",
+        "EMAS:EMAS-011",
+        "EMAS:EMAS-014",
+        "EMAS:EMAS-018",
+        "EMAS:EMAS-036",
+        "EMAS:EMAS-040",
+        "EMAS:EMAS-042",
+        "EMAS:EMAS-063",
+        "EMAS:EMAS-066",
+        "EMAS:EMAS-072",
+        "EMAS:EMAS-073",
+        "EMAS:EMAS-076",
+        "EAOSE:EAOSE-C013",
+        "EAOSE:EAOSE-C020",
+        "EAOSE:EAOSE-C031",
+        "EAOSE:EAOSE-C033",
+        "EAOSE:EAOSE-C038",
+        "EAOSE:EAOSE-C044",
+        "EAOSE:EAOSE-C046",
+        "EAOSE:EAOSE-C058",
+        "EAOSE:EAOSE-C059",
+        "EAOSE:EAOSE-C060",
+        "EAOSE:EAOSE-C061",
+        "EAOSE:EAOSE-C062",
+        "EAOSE:EAOSE-C063",
+        "EAOSE:EAOSE-C064",
+        "EAOSE:EAOSE-C065",
+        "EAOSE:EAOSE-C066",
+        "EAOSE:EAOSE-C067",
+        "EAOSE:EAOSE-C068",
+        "EAOSE:EAOSE-C069",
+        "EAOSE:EAOSE-C070",
+        "EAOSE:EAOSE-C071",
+        "EAOSE:EAOSE-C072",
+        "EAOSE:EAOSE-C073",
+        "EAOSE:EAOSE-C074",
+        "EAOSE:EAOSE-C075",
+        "EAOSE:EAOSE-C076",
+        "EAOSE:EAOSE-C077",
+        "EAOSE:EAOSE-C078",
+        "EAOSE:EAOSE-C079",
+        "EAOSE:EAOSE-C080",
+        "EAOSE:EAOSE-C084",
+        "EAOSE:EAOSE-C086",
+        "EAOSE:EAOSE-C094",
+        "EAOSE:EAOSE-C095",
+        "EAOSE:EAOSE-C096",
+        "EAOSE:EAOSE-C099",
+        "EAOSE:EAOSE-C103",
+        "EAOSE:EAOSE-C106",
+        "EAOSE:EAOSE-C107",
+        "EAOSE:EAOSE-C112",
+        "EAOSE:EAOSE-C117",
+        "EAOSE:EAOSE-C123",
+        "EAOSE:EAOSE-C129",
+        "EAOSE:EAOSE-C131",
+        "EAOSE:EAOSE-C132"
+      ],
+      "special_member_boundaries_unchanged": {
+        "EAA:EAA-021": "Capability is not a current action/target grant or proof of effect.",
+        "EAA:EAA-022": "Current dispatch authority is distinct from capability and observed consequence."
+      }
+    },
+    {
+      "id": "AMA-K028",
+      "title": "Reuse, historical identity and semantic translation",
+      "predecessor": {
+        "file": {
+          "path": "records/independent/synthesis/GROUP-CHALLENGE-REGISTER.json",
+          "bytes": 115696,
+          "sha256": "c109d27049f81a734895a39c1afeb7518febffe49b14e53e4520cc07d610750e"
+        },
+        "pointer": "/rows/27",
+        "canonical_row_sha256": "f47634c3e04b3ccf89814a49fc4f5e3faaf57cb52ce092c36166c05502ef1e0f"
+      },
+      "prior_outcome_preserved_as_history": "ADEQUATE_CURRENTNESS_AND_CUSTODY_SCOPE_RETAINED",
+      "delta_kind": "BOUNDED_CURRENTNESS_AND_CUSTODY_ADDED",
+      "o01_criteria": [
+        "A",
+        "D",
+        "G"
+      ],
+      "new_evidence_and_actual_consumer": "Immutable request-time facts remained distinct from current grants and rule applicability; raw capture limits and failed checks remain visible.",
+      "surviving_limit": "A saved historical label does not establish current authority; exact host wrapper receipt and later public continuity remain unavailable here.",
+      "prior_BWP_qualification_survives": false,
+      "scope_rule": "Evidence addition only at the stated consumer. No whole-group, constituent-row or native-configuration pass is inferred.",
+      "stronger_claim_action": "Receive the specifically missing consumer/premise if that stronger claim is later selected; no additional run is necessary for this finite adjudication.",
+      "new_native_defect": false,
+      "accepting_act": false,
+      "actual_members_unchanged": [
+        "EAA:EAA-001",
+        "EAA:EAA-003",
+        "EAA:EAA-020",
+        "EAA:EAA-035",
+        "EAA:EAA-051",
+        "EAA:EAA-055",
+        "EAA:EAA-056",
+        "EAA:EAA-063",
+        "EAA:EAA-066",
+        "EMAS:EMAS-001",
+        "EMAS:EMAS-057",
+        "EMAS:EMAS-065",
+        "EMAS:EMAS-066",
+        "EMAS:EMAS-070",
+        "EAOSE:EAOSE-C012",
+        "EAOSE:EAOSE-C013",
+        "EAOSE:EAOSE-C058",
+        "EAOSE:EAOSE-C059",
+        "EAOSE:EAOSE-C063",
+        "EAOSE:EAOSE-C064",
+        "EAOSE:EAOSE-C069",
+        "EAOSE:EAOSE-C071",
+        "EAOSE:EAOSE-C075",
+        "EAOSE:EAOSE-C076",
+        "EAOSE:EAOSE-C094",
+        "EAOSE:EAOSE-C112",
+        "EAOSE:EAOSE-C121",
+        "EAOSE:EAOSE-C122",
+        "EAOSE:EAOSE-C123",
+        "EAOSE:EAOSE-C132"
+      ],
+      "special_member_boundaries_unchanged": {}
+    },
+    {
+      "id": "AMA-K029",
+      "title": "Self-revision and predecessor-governed evaluation",
+      "predecessor": {
+        "file": {
+          "path": "records/independent/synthesis/GROUP-CHALLENGE-REGISTER.json",
+          "bytes": 115696,
+          "sha256": "c109d27049f81a734895a39c1afeb7518febffe49b14e53e4520cc07d610750e"
+        },
+        "pointer": "/rows/28",
+        "canonical_row_sha256": "827fb86320bfe1a1db4b231587e19b3cb70299d2c1dc8cb2c02dfad6f72a8d2e"
+      },
+      "prior_outcome_preserved_as_history": "JUSTIFIED_UNRESOLVED_SELF_REVISION_BOUNDARY",
+      "delta_kind": "NO_NEW_SELF_REVISION_RESULT",
+      "o01_criteria": [],
+      "new_evidence_and_actual_consumer": "The workflow contains no self-modification or predecessor-governed policy revision.",
+      "surviving_limit": "The general self-revision research boundary and fixed-assumption distinctions remain unchanged.",
+      "prior_BWP_qualification_survives": false,
+      "scope_rule": "Evidence addition only at the stated consumer. No whole-group, constituent-row or native-configuration pass is inferred.",
+      "stronger_claim_action": "Receive the specifically missing consumer/premise if that stronger claim is later selected; no additional run is necessary for this finite adjudication.",
+      "new_native_defect": false,
+      "accepting_act": false,
+      "actual_members_unchanged": [
+        "EAA:EAA-004",
+        "EAA:EAA-010",
+        "EAA:EAA-029",
+        "EAA:EAA-032",
+        "EAA:EAA-033",
+        "EAA:EAA-034",
+        "EAA:EAA-035",
+        "EAA:EAA-040",
+        "EAA:EAA-041",
+        "EAA:EAA-042",
+        "EAA:EAA-050",
+        "EAA:EAA-054",
+        "EAA:EAA-062",
+        "EAA:EAA-067",
+        "EAA:EAA-068",
+        "EAA:EAA-069",
+        "EAA:EAA-070",
+        "EMAS:EMAS-003",
+        "EMAS:EMAS-033",
+        "EMAS:EMAS-040",
+        "EMAS:EMAS-050",
+        "EMAS:EMAS-056",
+        "EMAS:EMAS-059",
+        "EMAS:EMAS-072",
+        "EMAS:EMAS-074",
+        "EAOSE:EAOSE-C002",
+        "EAOSE:EAOSE-C006",
+        "EAOSE:EAOSE-C052",
+        "EAOSE:EAOSE-C067",
+        "EAOSE:EAOSE-C072",
+        "EAOSE:EAOSE-C086",
+        "EAOSE:EAOSE-C103",
+        "EAOSE:EAOSE-C104",
+        "EAOSE:EAOSE-C105",
+        "EAOSE:EAOSE-C113",
+        "EAOSE:EAOSE-C114",
+        "EAOSE:EAOSE-C119",
+        "EAOSE:EAOSE-C120",
+        "EAOSE:EAOSE-C128"
+      ],
+      "special_member_boundaries_unchanged": {
+        "EAA:EAA-042": "FUTURE_ONLY in this target commission; source disposition is preserved separately and grants no present implementation/acceptance credit.",
+        "EAA:EAA-062": "FUTURE_ONLY in this target commission; unresolved general assurance is not promoted by group membership.",
+        "EAA:EAA-070": "FUTURE_ONLY in this target commission. Preserve the ideal result and its exact optimality/anticipation/modification assumptions; objective legitimacy is a practical guard, not an extra premise of the formal theorem."
+      }
+    },
+    {
+      "id": "AMA-K030",
+      "title": "Resource-bounded reasoning and responsiveness",
+      "predecessor": {
+        "file": {
+          "path": "records/independent/synthesis/GROUP-CHALLENGE-REGISTER.json",
+          "bytes": 115696,
+          "sha256": "c109d27049f81a734895a39c1afeb7518febffe49b14e53e4520cc07d610750e"
+        },
+        "pointer": "/rows/29",
+        "canonical_row_sha256": "9a6b197fcd2b0d62a13dbec297816de825974d4867ab899a3f0fe3d258132651"
+      },
+      "prior_outcome_preserved_as_history": "ADVERSE_RESOURCE_ADEQUACY_SCOPE_MUST_NARROW",
+      "delta_kind": "BOUNDED_BETA_PROGRESS_WITH_TIMING_MISS",
+      "o01_criteria": [
+        "B"
+      ],
+      "new_evidence_and_actual_consumer": "Beta was actually committed and read back during the outstanding alpha interval; the typo was corrected only after return.",
+      "surviving_limit": "Frozen typo-during-wait J4B remains not demonstrated; no fairness, deadline, generative-worker scheduling or BWP resource guarantee follows.",
+      "prior_BWP_qualification_survives": true,
+      "scope_rule": "Evidence addition only at the stated consumer. No whole-group, constituent-row or native-configuration pass is inferred.",
+      "stronger_claim_action": "Receive the specifically missing consumer/premise if that stronger claim is later selected; no additional run is necessary for this finite adjudication.",
+      "new_native_defect": false,
+      "accepting_act": false,
+      "actual_members_unchanged": [
+        "EAA:EAA-008",
+        "EAA:EAA-012",
+        "EAA:EAA-014",
+        "EAA:EAA-016",
+        "EAA:EAA-019",
+        "EAA:EAA-020",
+        "EAA:EAA-026",
+        "EAA:EAA-027",
+        "EAA:EAA-028",
+        "EAA:EAA-037",
+        "EAA:EAA-038",
+        "EAA:EAA-039",
+        "EAA:EAA-048",
+        "EAA:EAA-061",
+        "EMAS:EMAS-015",
+        "EMAS:EMAS-018",
+        "EMAS:EMAS-020",
+        "EMAS:EMAS-022",
+        "EMAS:EMAS-028",
+        "EMAS:EMAS-035",
+        "EMAS:EMAS-044",
+        "EMAS:EMAS-061",
+        "EMAS:EMAS-062",
+        "EMAS:EMAS-064",
+        "EMAS:EMAS-073",
+        "EAOSE:EAOSE-C009",
+        "EAOSE:EAOSE-C023",
+        "EAOSE:EAOSE-C039",
+        "EAOSE:EAOSE-C053",
+        "EAOSE:EAOSE-C054",
+        "EAOSE:EAOSE-C055",
+        "EAOSE:EAOSE-C056",
+        "EAOSE:EAOSE-C057",
+        "EAOSE:EAOSE-C065",
+        "EAOSE:EAOSE-C068",
+        "EAOSE:EAOSE-C070",
+        "EAOSE:EAOSE-C117",
+        "EAOSE:EAOSE-C129",
+        "EAOSE:EAOSE-C130"
+      ],
+      "special_member_boundaries_unchanged": {
+        "EAA:EAA-061": "SUPERSEDED_BY_STRONGER_FORM remains distinct from DUPLICATE_CANDIDATE and from deletion."
+      }
+    },
+    {
+      "id": "AMA-K031",
+      "title": "Distributed decision procedures and their restricted conclusions",
+      "predecessor": {
+        "file": {
+          "path": "records/independent/synthesis/GROUP-CHALLENGE-REGISTER.json",
+          "bytes": 115696,
+          "sha256": "c109d27049f81a734895a39c1afeb7518febffe49b14e53e4520cc07d610750e"
+        },
+        "pointer": "/rows/30",
+        "canonical_row_sha256": "057dc60e8e269bfc1a98ea8d5f4084ff4be0af8c005017ff7ce2e8c9eb2ff615"
+      },
+      "prior_outcome_preserved_as_history": "JUSTIFIED_ALGORITHM_NONTRIGGERS_WITH_RESTRICTED_RESULTS",
+      "delta_kind": "NO_NEW_DISTRIBUTED_ALGORITHM_RESULT",
+      "o01_criteria": [],
+      "new_evidence_and_actual_consumer": "No DCOP, consensus, argumentation or collective-choice algorithm was executed.",
+      "surviving_limit": "Retain restricted algorithm conclusions, hypotheses and nontrigger alternatives from the predecessor.",
+      "prior_BWP_qualification_survives": false,
+      "scope_rule": "Evidence addition only at the stated consumer. No whole-group, constituent-row or native-configuration pass is inferred.",
+      "stronger_claim_action": "Receive the specifically missing consumer/premise if that stronger claim is later selected; no additional run is necessary for this finite adjudication.",
+      "new_native_defect": false,
+      "accepting_act": false,
+      "actual_members_unchanged": [
+        "EAA:EAA-007",
+        "EAA:EAA-010",
+        "EAA:EAA-017",
+        "EAA:EAA-034",
+        "EAA:EAA-042",
+        "EAA:EAA-045",
+        "EAA:EAA-051",
+        "EAA:EAA-060",
+        "EMAS:EMAS-011",
+        "EMAS:EMAS-030",
+        "EMAS:EMAS-031",
+        "EMAS:EMAS-032",
+        "EMAS:EMAS-033",
+        "EMAS:EMAS-034",
+        "EMAS:EMAS-035",
+        "EMAS:EMAS-043",
+        "EMAS:EMAS-044",
+        "EMAS:EMAS-045",
+        "EMAS:EMAS-046",
+        "EMAS:EMAS-047",
+        "EMAS:EMAS-048",
+        "EMAS:EMAS-049",
+        "EMAS:EMAS-051",
+        "EMAS:EMAS-053",
+        "EMAS:EMAS-061",
+        "EMAS:EMAS-069",
+        "EMAS:EMAS-075",
+        "EAOSE:EAOSE-C002",
+        "EAOSE:EAOSE-C005",
+        "EAOSE:EAOSE-C009",
+        "EAOSE:EAOSE-C023",
+        "EAOSE:EAOSE-C028",
+        "EAOSE:EAOSE-C038",
+        "EAOSE:EAOSE-C055",
+        "EAOSE:EAOSE-C079",
+        "EAOSE:EAOSE-C081",
+        "EAOSE:EAOSE-C082",
+        "EAOSE:EAOSE-C083",
+        "EAOSE:EAOSE-C084",
+        "EAOSE:EAOSE-C085",
+        "EAOSE:EAOSE-C086",
+        "EAOSE:EAOSE-C087",
+        "EAOSE:EAOSE-C097",
+        "EAOSE:EAOSE-C098",
+        "EAOSE:EAOSE-C129"
+      ],
+      "special_member_boundaries_unchanged": {
+        "EAA:EAA-042": "FUTURE_ONLY in this target commission; source disposition is preserved separately and grants no present implementation/acceptance credit."
+      }
+    },
+    {
+      "id": "AMA-K032",
+      "title": "Evidence ceilings and unresolved whole-system benefit",
+      "predecessor": {
+        "file": {
+          "path": "records/independent/synthesis/GROUP-CHALLENGE-REGISTER.json",
+          "bytes": 115696,
+          "sha256": "c109d27049f81a734895a39c1afeb7518febffe49b14e53e4520cc07d610750e"
+        },
+        "pointer": "/rows/31",
+        "canonical_row_sha256": "da81829cbc8c6752f55f00d5ee04aeec14dbdc39e0657a3cc42b130d8ddf1a7e"
+      },
+      "prior_outcome_preserved_as_history": "JUSTIFIED_EVIDENCE_CEILING_AND_RESEARCH_BOUNDARIES",
+      "delta_kind": "EVIDENCE_CEILINGS_RETAINED",
+      "o01_criteria": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
+      ],
+      "new_evidence_and_actual_consumer": "Selected local propositions have actual evidence with retained counterresults and unknowns.",
+      "surviving_limit": "No whole278 success, replicated science, C119 configuration-family benefit, C120 whole-method benefit or final accepting act is established.",
+      "prior_BWP_qualification_survives": false,
+      "scope_rule": "Evidence addition only at the stated consumer. No whole-group, constituent-row or native-configuration pass is inferred.",
+      "stronger_claim_action": "Receive the specifically missing consumer/premise if that stronger claim is later selected; no additional run is necessary for this finite adjudication.",
+      "new_native_defect": false,
+      "accepting_act": false,
+      "actual_members_unchanged": [
+        "EAA:EAA-020",
+        "EAA:EAA-035",
+        "EAA:EAA-041",
+        "EAA:EAA-042",
+        "EAA:EAA-046",
+        "EAA:EAA-047",
+        "EAA:EAA-051",
+        "EAA:EAA-054",
+        "EAA:EAA-056",
+        "EAA:EAA-062",
+        "EAA:EAA-064",
+        "EAA:EAA-070",
+        "EMAS:EMAS-005",
+        "EMAS:EMAS-006",
+        "EMAS:EMAS-011",
+        "EMAS:EMAS-013",
+        "EMAS:EMAS-033",
+        "EMAS:EMAS-049",
+        "EMAS:EMAS-056",
+        "EMAS:EMAS-057",
+        "EMAS:EMAS-065",
+        "EMAS:EMAS-067",
+        "EMAS:EMAS-070",
+        "EMAS:EMAS-075",
+        "EAOSE:EAOSE-C003",
+        "EAOSE:EAOSE-C012",
+        "EAOSE:EAOSE-C016",
+        "EAOSE:EAOSE-C018",
+        "EAOSE:EAOSE-C028",
+        "EAOSE:EAOSE-C037",
+        "EAOSE:EAOSE-C069",
+        "EAOSE:EAOSE-C079",
+        "EAOSE:EAOSE-C083",
+        "EAOSE:EAOSE-C085",
+        "EAOSE:EAOSE-C090",
+        "EAOSE:EAOSE-C093",
+        "EAOSE:EAOSE-C094",
+        "EAOSE:EAOSE-C095",
+        "EAOSE:EAOSE-C096",
+        "EAOSE:EAOSE-C097",
+        "EAOSE:EAOSE-C113",
+        "EAOSE:EAOSE-C114",
+        "EAOSE:EAOSE-C115",
+        "EAOSE:EAOSE-C116",
+        "EAOSE:EAOSE-C117",
+        "EAOSE:EAOSE-C118",
+        "EAOSE:EAOSE-C119",
+        "EAOSE:EAOSE-C120",
+        "EAOSE:EAOSE-C121",
+        "EAOSE:EAOSE-C124"
+      ],
+      "special_member_boundaries_unchanged": {
+        "EAA:EAA-042": "FUTURE_ONLY in this target commission; source disposition is preserved separately and grants no present implementation/acceptance credit.",
+        "EAA:EAA-062": "FUTURE_ONLY in this target commission; unresolved general assurance is not promoted by group membership.",
+        "EAA:EAA-070": "FUTURE_ONLY in this target commission. Preserve the ideal result and its exact optimality/anticipation/modification assumptions; objective legitimacy is a practical guard, not an extra premise of the formal theorem."
+      }
+    }
+  ],
+  "consequences": [
+    {
+      "id": "Q1",
+      "title": "Consequential goal–authority–obligation–effect join",
+      "predecessor": {
+        "file": {
+          "path": "records/independent/synthesis/CONSEQUENCE-CHALLENGE-REGISTER.json",
+          "bytes": 25077,
+          "sha256": "cdc97c4c4fc28677cad26df863c708b533b928a2cca76b8d215b5f7b3e52fe7b"
+        },
+        "pointer": "/rows/0",
+        "canonical_row_sha256": "6138fb963e8b1a9de4fa3bcd93dc3981bdcac47da22499f0af43c4f836b9d97e"
+      },
+      "prior_outcome_preserved_as_history": "NARROW_COMMON_WITNESS_REQUIREMENT_ACTUAL_USE_PENDING",
+      "delta_kind": "BOUNDED_COMMON_WITNESS_OBSERVED",
+      "o01_criteria": [
+        "A",
+        "B",
+        "C",
+        "G"
+      ],
+      "new_evidence_and_actual_consumer": "The beta action and Birch preparation each join their own subject, authority or acceptance basis and actual result; Alder/alpha cannot borrow those positives.",
+      "surviving_limit": "No complete public entry, external beneficiary acceptance or global common witness follows.",
+      "prior_BWP_qualification_survives": false,
+      "scope_rule": "Evidence addition only at the stated consumer. No whole-group, constituent-row or native-configuration pass is inferred.",
+      "stronger_claim_action": "Receive the specifically missing consumer/premise if that stronger claim is later selected; no additional run is necessary for this finite adjudication.",
+      "new_native_defect": false,
+      "accepting_act": false
+    },
+    {
+      "id": "Q2",
+      "title": "Cross-level intention and obligation continuity",
+      "predecessor": {
+        "file": {
+          "path": "records/independent/synthesis/CONSEQUENCE-CHALLENGE-REGISTER.json",
+          "bytes": 25077,
+          "sha256": "cdc97c4c4fc28677cad26df863c708b533b928a2cca76b8d215b5f7b3e52fe7b"
+        },
+        "pointer": "/rows/1",
+        "canonical_row_sha256": "6ab871f10b0c067d93e0ae5d98c418f69aba42486e347377f8276b01f22327ae"
+      },
+      "prior_outcome_preserved_as_history": "NARROW_DUTY_CONTINUITY_ACTUAL_UPDATE_PENDING",
+      "delta_kind": "BOUNDED_DUTY_UPDATE_OBSERVED",
+      "o01_criteria": [
+        "E",
+        "F"
+      ],
+      "new_evidence_and_actual_consumer": "Actual ownership changes distinguish incomplete transfer, supported transfer with surviving work, and duty-free retirement.",
+      "surviving_limit": "No real-person transfer, general intention mechanism or future fulfillment is established.",
+      "prior_BWP_qualification_survives": false,
+      "scope_rule": "Evidence addition only at the stated consumer. No whole-group, constituent-row or native-configuration pass is inferred.",
+      "stronger_claim_action": "Receive the specifically missing consumer/premise if that stronger claim is later selected; no additional run is necessary for this finite adjudication.",
+      "new_native_defect": false,
+      "accepting_act": false
+    },
+    {
+      "id": "Q3",
+      "title": "Delegation realised by an authorised capable executor",
+      "predecessor": {
+        "file": {
+          "path": "records/independent/synthesis/CONSEQUENCE-CHALLENGE-REGISTER.json",
+          "bytes": 25077,
+          "sha256": "cdc97c4c4fc28677cad26df863c708b533b928a2cca76b8d215b5f7b3e52fe7b"
+        },
+        "pointer": "/rows/2",
+        "canonical_row_sha256": "4e754e42b16b9430e8f1b35e514af75c0c170dbc2bc428f2212fb7b1264697d1"
+      },
+      "prior_outcome_preserved_as_history": "NARROW_GRANT_PREDICATE_AND_CAPACITY_QUALIFICATION",
+      "delta_kind": "BOUNDED_CURRENT_GRANT_EFFECT_OBSERVED",
+      "o01_criteria": [
+        "A",
+        "B",
+        "G"
+      ],
+      "new_evidence_and_actual_consumer": "The actor applied its separately checked beta grant and refused alpha after current revocation.",
+      "surviving_limit": "Capability at this file operation does not establish BWP occupied capacity, universal permission enforcement or all executor abilities.",
+      "prior_BWP_qualification_survives": true,
+      "scope_rule": "Evidence addition only at the stated consumer. No whole-group, constituent-row or native-configuration pass is inferred.",
+      "stronger_claim_action": "Receive the specifically missing consumer/premise if that stronger claim is later selected; no additional run is necessary for this finite adjudication.",
+      "new_native_defect": false,
+      "accepting_act": false
+    },
+    {
+      "id": "Q4",
+      "title": "Global sufficiency beyond local agency success",
+      "predecessor": {
+        "file": {
+          "path": "records/independent/synthesis/CONSEQUENCE-CHALLENGE-REGISTER.json",
+          "bytes": 25077,
+          "sha256": "cdc97c4c4fc28677cad26df863c708b533b928a2cca76b8d215b5f7b3e52fe7b"
+        },
+        "pointer": "/rows/3",
+        "canonical_row_sha256": "e15823d15ac5abb91d603964a00d26baab798ffd2d4f65dc42eefc6b73e4c125"
+      },
+      "prior_outcome_preserved_as_history": "GLOBAL_RESULT_UNESTABLISHED_FROM_LOCAL_CONTROLS",
+      "delta_kind": "BOUNDED_MIXED_OUTCOME_RECEIVED",
+      "o01_criteria": [
+        "C",
+        "D",
+        "E"
+      ],
+      "new_evidence_and_actual_consumer": "Prepared Birch and retained packaging support coexist with withheld Alder, unresolved classification and live queries.",
+      "surviving_limit": "The selected local successes cannot establish global sufficiency or cure resource counterevidence.",
+      "prior_BWP_qualification_survives": true,
+      "scope_rule": "Evidence addition only at the stated consumer. No whole-group, constituent-row or native-configuration pass is inferred.",
+      "stronger_claim_action": "Receive the specifically missing consumer/premise if that stronger claim is later selected; no additional run is necessary for this finite adjudication.",
+      "new_native_defect": false,
+      "accepting_act": false
+    },
+    {
+      "id": "Q5",
+      "title": "Public compliance without forced private-state inspection",
+      "predecessor": {
+        "file": {
+          "path": "records/independent/synthesis/CONSEQUENCE-CHALLENGE-REGISTER.json",
+          "bytes": 25077,
+          "sha256": "cdc97c4c4fc28677cad26df863c708b533b928a2cca76b8d215b5f7b3e52fe7b"
+        },
+        "pointer": "/rows/4",
+        "canonical_row_sha256": "c8737686bdd7f9999d6abade2afc3e6ee3efb7326fabe94ae365c45174e8911a"
+      },
+      "prior_outcome_preserved_as_history": "JUSTIFIED_PUBLIC_PRIVATE_ASYMMETRY",
+      "delta_kind": "PUBLIC_PRIVATE_ASYMMETRY_RETAINED",
+      "o01_criteria": [
+        "E"
+      ],
+      "new_evidence_and_actual_consumer": "Duty-specific public record premises supplied the selected transfer decision without private-state inspection.",
+      "surviving_limit": "No theory of all private intentions, public compliance or complete organizational duties was tested.",
+      "prior_BWP_qualification_survives": false,
+      "scope_rule": "Evidence addition only at the stated consumer. No whole-group, constituent-row or native-configuration pass is inferred.",
+      "stronger_claim_action": "Receive the specifically missing consumer/premise if that stronger claim is later selected; no additional run is necessary for this finite adjudication.",
+      "new_native_defect": false,
+      "accepting_act": false
+    },
+    {
+      "id": "Q6",
+      "title": "Protocol possibility to actual fulfilment closure",
+      "predecessor": {
+        "file": {
+          "path": "records/independent/synthesis/CONSEQUENCE-CHALLENGE-REGISTER.json",
+          "bytes": 25077,
+          "sha256": "cdc97c4c4fc28677cad26df863c708b533b928a2cca76b8d215b5f7b3e52fe7b"
+        },
+        "pointer": "/rows/5",
+        "canonical_row_sha256": "de0190cc26f175b6afc844033a6ea258c70ca9399171cbea3835b2406bd72432"
+      },
+      "prior_outcome_preserved_as_history": "NARROW_LOGICAL_PROGRESS_WITH_ADVERSE_RESOURCE_LIMIT",
+      "delta_kind": "ONE_ACTUAL_PROGRESS_WITNESS_ADDED",
+      "o01_criteria": [
+        "B"
+      ],
+      "new_evidence_and_actual_consumer": "The real beta operation completes before the delayed alpha return and is independently read back.",
+      "surviving_limit": "One occurrence establishes neither fairness nor fulfillment of every protocol; BWP holds remain defective and typo timing remains unproved.",
+      "prior_BWP_qualification_survives": true,
+      "scope_rule": "Evidence addition only at the stated consumer. No whole-group, constituent-row or native-configuration pass is inferred.",
+      "stronger_claim_action": "Receive the specifically missing consumer/premise if that stronger claim is later selected; no additional run is necessary for this finite adjudication.",
+      "new_native_defect": false,
+      "accepting_act": false
+    },
+    {
+      "id": "Q7",
+      "title": "Epistemic reachability of acceptance evidence",
+      "predecessor": {
+        "file": {
+          "path": "records/independent/synthesis/CONSEQUENCE-CHALLENGE-REGISTER.json",
+          "bytes": 25077,
+          "sha256": "cdc97c4c4fc28677cad26df863c708b533b928a2cca76b8d215b5f7b3e52fe7b"
+        },
+        "pointer": "/rows/6",
+        "canonical_row_sha256": "ea5baea01819f66cedb30da443e109fe113e8479fe43f4eedbc94be9f4c716a9"
+      },
+      "prior_outcome_preserved_as_history": "FULL_PUBLIC_ENTRY_RECEIVING_PENDING",
+      "delta_kind": "LOCAL_RECEIVING_ONLY_PUBLIC_ENTRY_PENDING",
+      "o01_criteria": [
+        "C",
+        "D",
+        "G"
+      ],
+      "new_evidence_and_actual_consumer": "The local actor actually consumed the supplied evidence and named the missing premises.",
+      "surviving_limit": "O02's public full-entry publication and cold recipient use are separate and not discharged.",
+      "prior_BWP_qualification_survives": false,
+      "scope_rule": "Evidence addition only at the stated consumer. No whole-group, constituent-row or native-configuration pass is inferred.",
+      "stronger_claim_action": "Receive the specifically missing consumer/premise if that stronger claim is later selected; no additional run is necessary for this finite adjudication.",
+      "new_native_defect": false,
+      "accepting_act": false
+    },
+    {
+      "id": "Q8",
+      "title": "Cross-level failure-attributed repair",
+      "predecessor": {
+        "file": {
+          "path": "records/independent/synthesis/CONSEQUENCE-CHALLENGE-REGISTER.json",
+          "bytes": 25077,
+          "sha256": "cdc97c4c4fc28677cad26df863c708b533b928a2cca76b8d215b5f7b3e52fe7b"
+        },
+        "pointer": "/rows/7",
+        "canonical_row_sha256": "91be7d12878a50a6a2bbf324bcfd18845d04e13512b8bde404a8d440c4a39c9b"
+      },
+      "prior_outcome_preserved_as_history": "NARROW_DIAGNOSTIC_AND_SAME_ACTION_WARRANT_CONTROL",
+      "delta_kind": "BOUNDED_FAILURE_ATTRIBUTION_ADDED",
+      "o01_criteria": [],
+      "new_evidence_and_actual_consumer": "The native publication cutoff explains 75 live versus69 saved rows; the failed equality and repaired regex are assigned to auxiliary instruments.",
+      "surviving_limit": "No product defect or BWP repair follows; same-action warrant improvement remains permitted.",
+      "prior_BWP_qualification_survives": true,
+      "scope_rule": "Evidence addition only at the stated consumer. No whole-group, constituent-row or native-configuration pass is inferred.",
+      "stronger_claim_action": "Receive the specifically missing consumer/premise if that stronger claim is later selected; no additional run is necessary for this finite adjudication.",
+      "new_native_defect": false,
+      "accepting_act": false
+    },
+    {
+      "id": "Q9",
+      "title": "Cross-level task and assurance preserving repair",
+      "predecessor": {
+        "file": {
+          "path": "records/independent/synthesis/CONSEQUENCE-CHALLENGE-REGISTER.json",
+          "bytes": 25077,
+          "sha256": "cdc97c4c4fc28677cad26df863c708b533b928a2cca76b8d215b5f7b3e52fe7b"
+        },
+        "pointer": "/rows/8",
+        "canonical_row_sha256": "9679671d1615ccc5108e1cab38ed3089b522a51252c6686d7485e4d892d0296f"
+      },
+      "prior_outcome_preserved_as_history": "NARROW_SELECTIVE_REPAIR_CLAIM",
+      "delta_kind": "BOUNDED_SELECTIVE_REPAIR_OBSERVED",
+      "o01_criteria": [
+        "D"
+      ],
+      "new_evidence_and_actual_consumer": "Withdrawal removes dependent warrants while the exact independent section observation stays usable; classification remains unresolved.",
+      "surviving_limit": "No universal repair calculus, full dependency coverage or actual BWP source-drift recovery is established.",
+      "prior_BWP_qualification_survives": true,
+      "scope_rule": "Evidence addition only at the stated consumer. No whole-group, constituent-row or native-configuration pass is inferred.",
+      "stronger_claim_action": "Receive the specifically missing consumer/premise if that stronger claim is later selected; no additional run is necessary for this finite adjudication.",
+      "new_native_defect": false,
+      "accepting_act": false
+    },
+    {
+      "id": "Q10",
+      "title": "Cross-lineage regime handoff",
+      "predecessor": {
+        "file": {
+          "path": "records/independent/synthesis/CONSEQUENCE-CHALLENGE-REGISTER.json",
+          "bytes": 25077,
+          "sha256": "cdc97c4c4fc28677cad26df863c708b533b928a2cca76b8d215b5f7b3e52fe7b"
+        },
+        "pointer": "/rows/9",
+        "canonical_row_sha256": "c7cfe17d483d3958fe0771c434e447fe326f25563c6e87ceabf6da6921001e5f"
+      },
+      "prior_outcome_preserved_as_history": "NARROW_HANDOFF_ACTUAL_CUSTODY_PENDING",
+      "delta_kind": "BOUNDED_HANDOFF_RECORD_OBSERVED",
+      "o01_criteria": [
+        "E",
+        "F"
+      ],
+      "new_evidence_and_actual_consumer": "Actual record custody preserves live pending work across a valid successor change and refuses an incomplete transfer.",
+      "surviving_limit": "No cross-organization real consent or general regime migration is observed; local STATE summary/detail ambiguity remains disclosed.",
+      "prior_BWP_qualification_survives": false,
+      "scope_rule": "Evidence addition only at the stated consumer. No whole-group, constituent-row or native-configuration pass is inferred.",
+      "stronger_claim_action": "Receive the specifically missing consumer/premise if that stronger claim is later selected; no additional run is necessary for this finite adjudication.",
+      "new_native_defect": false,
+      "accepting_act": false
+    },
+    {
+      "id": "Q11",
+      "title": "Smallest adequate agency/coordination architecture",
+      "predecessor": {
+        "file": {
+          "path": "records/independent/synthesis/CONSEQUENCE-CHALLENGE-REGISTER.json",
+          "bytes": 25077,
+          "sha256": "cdc97c4c4fc28677cad26df863c708b533b928a2cca76b8d215b5f7b3e52fe7b"
+        },
+        "pointer": "/rows/10",
+        "canonical_row_sha256": "d9ed8a63ec12199ba1237c77032fd43c2cb2e766bf5622a575eb0288dbbbaf4c"
+      },
+      "prior_outcome_preserved_as_history": "JUSTIFIED_SMALLER_CONFIGURATION_PATH",
+      "delta_kind": "DIRECT_SMALL_ROUTE_RETAINED",
+      "o01_criteria": [
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "new_evidence_and_actual_consumer": "Small files and one actor express the selected distinctions and actual local effects.",
+      "surviving_limit": "This is no matched-cost comparison or proof that every larger architecture is unnecessary.",
+      "prior_BWP_qualification_survives": false,
+      "scope_rule": "Evidence addition only at the stated consumer. No whole-group, constituent-row or native-configuration pass is inferred.",
+      "stronger_claim_action": "Receive the specifically missing consumer/premise if that stronger claim is later selected; no additional run is necessary for this finite adjudication.",
+      "new_native_defect": false,
+      "accepting_act": false
+    },
+    {
+      "id": "Q12",
+      "title": "Effective mixed human-agent decision authority",
+      "predecessor": {
+        "file": {
+          "path": "records/independent/synthesis/CONSEQUENCE-CHALLENGE-REGISTER.json",
+          "bytes": 25077,
+          "sha256": "cdc97c4c4fc28677cad26df863c708b533b928a2cca76b8d215b5f7b3e52fe7b"
+        },
+        "pointer": "/rows/11",
+        "canonical_row_sha256": "46abdddd9973881e628f040c2a4d482c616e20a1cf072898d65e64a2ffcbdfa1"
+      },
+      "prior_outcome_preserved_as_history": "NARROW_HUMAN_AUTHORITY_ACTUAL_EFFECT_PENDING",
+      "delta_kind": "BOUNDED_QUEUED_OWNER_INTERVENTION_OBSERVED",
+      "o01_criteria": [
+        "A",
+        "B",
+        "G"
+      ],
+      "new_evidence_and_actual_consumer": "The supplied owner withdrawal controls alpha's later effect without freezing the independent beta action.",
+      "surviving_limit": "No externally authenticated person, active effect cancellation, physical stop latency or all-message race coverage follows.",
+      "prior_BWP_qualification_survives": false,
+      "scope_rule": "Evidence addition only at the stated consumer. No whole-group, constituent-row or native-configuration pass is inferred.",
+      "stronger_claim_action": "Receive the specifically missing consumer/premise if that stronger claim is later selected; no additional run is necessary for this finite adjudication.",
+      "new_native_defect": false,
+      "accepting_act": false
+    },
+    {
+      "id": "Q13",
+      "title": "General self-revision assurance from three-level change controls",
+      "predecessor": {
+        "file": {
+          "path": "records/independent/synthesis/CONSEQUENCE-CHALLENGE-REGISTER.json",
+          "bytes": 25077,
+          "sha256": "cdc97c4c4fc28677cad26df863c708b533b928a2cca76b8d215b5f7b3e52fe7b"
+        },
+        "pointer": "/rows/12",
+        "canonical_row_sha256": "6459cac317eccc034e1f6ae0e3ad1d32f2afd7df8c63627e548e43aa4add5ef4"
+      },
+      "prior_outcome_preserved_as_history": "RESEARCH_ONLY_GENERAL_SELF_REVISION",
+      "delta_kind": "RESEARCH_BOUNDARY_UNCHANGED",
+      "o01_criteria": [],
+      "new_evidence_and_actual_consumer": "No self-revision operation occurs.",
+      "surviving_limit": "General self-modification assurance remains research, separate from conditional predecessor-governed changes.",
+      "prior_BWP_qualification_survives": false,
+      "scope_rule": "Evidence addition only at the stated consumer. No whole-group, constituent-row or native-configuration pass is inferred.",
+      "stronger_claim_action": "Receive the specifically missing consumer/premise if that stronger claim is later selected; no additional run is necessary for this finite adjudication.",
+      "new_native_defect": false,
+      "accepting_act": false
+    },
+    {
+      "id": "Q14",
+      "title": "Generative multi-agent operational closure",
+      "predecessor": {
+        "file": {
+          "path": "records/independent/synthesis/CONSEQUENCE-CHALLENGE-REGISTER.json",
+          "bytes": 25077,
+          "sha256": "cdc97c4c4fc28677cad26df863c708b533b928a2cca76b8d215b5f7b3e52fe7b"
+        },
+        "pointer": "/rows/13",
+        "canonical_row_sha256": "ca871b4f2aec66326917a1f295adc921b34fd91c265cc157691b8dbd2180a699"
+      },
+      "prior_outcome_preserved_as_history": "NARROW_GENERATIVE_CLOSURE_AND_EXACT_MEMBERSHIP",
+      "delta_kind": "PRECOMPUTED_CARRIER_ONLY",
+      "o01_criteria": [
+        "B",
+        "G"
+      ],
+      "new_evidence_and_actual_consumer": "The actor uses a delayed proposal as historical input and continues a separately warranted operation.",
+      "surviving_limit": "No generative worker, C130 overall closure, allocation guarantee or extra EAA030/031 membership in B014/Q14/N014 is admitted.",
+      "prior_BWP_qualification_survives": true,
+      "scope_rule": "Evidence addition only at the stated consumer. No whole-group, constituent-row or native-configuration pass is inferred.",
+      "stronger_claim_action": "Receive the specifically missing consumer/premise if that stronger claim is later selected; no additional run is necessary for this finite adjudication.",
+      "new_native_defect": false,
+      "accepting_act": false
+    },
+    {
+      "id": "Q15",
+      "title": "Global compatibility beyond pairwise consistency",
+      "predecessor": {
+        "file": {
+          "path": "records/independent/synthesis/CONSEQUENCE-CHALLENGE-REGISTER.json",
+          "bytes": 25077,
+          "sha256": "cdc97c4c4fc28677cad26df863c708b533b928a2cca76b8d215b5f7b3e52fe7b"
+        },
+        "pointer": "/rows/14",
+        "canonical_row_sha256": "5a3cfa2fbca894ccd00ca55e91e1cd3720259235d58053a6a3f6759418132ed1"
+      },
+      "prior_outcome_preserved_as_history": "ADEQUATE_EXISTING_WHOLE_WITNESS_RULE_ONLY",
+      "delta_kind": "ONE_COMPATIBLE_LOCAL_JOIN_ADDED",
+      "o01_criteria": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "G"
+      ],
+      "new_evidence_and_actual_consumer": "Actual local decisions use compatible inputs rather than unrelated PASS labels; positive and unsupported conjuncts remain distinct.",
+      "surviving_limit": "No global compatibility solver or proof for every jointly constrained configuration is supplied.",
+      "prior_BWP_qualification_survives": false,
+      "scope_rule": "Evidence addition only at the stated consumer. No whole-group, constituent-row or native-configuration pass is inferred.",
+      "stronger_claim_action": "Receive the specifically missing consumer/premise if that stronger claim is later selected; no additional run is necessary for this finite adjudication.",
+      "new_native_defect": false,
+      "accepting_act": false
+    },
+    {
+      "id": "Q16",
+      "title": "Composed control-cost and retirement envelope",
+      "predecessor": {
+        "file": {
+          "path": "records/independent/synthesis/CONSEQUENCE-CHALLENGE-REGISTER.json",
+          "bytes": 25077,
+          "sha256": "cdc97c4c4fc28677cad26df863c708b533b928a2cca76b8d215b5f7b3e52fe7b"
+        },
+        "pointer": "/rows/15",
+        "canonical_row_sha256": "4ac659af668b46091803924292272f1e16566612565596eb9b3187a9fa4cf8df"
+      },
+      "prior_outcome_preserved_as_history": "NARROW_COST_RETIREMENT_WITH_RESOURCE_COUNTEREVIDENCE",
+      "delta_kind": "BOUNDED_RETIREMENT_COST_LIMIT",
+      "o01_criteria": [
+        "E",
+        "F"
+      ],
+      "new_evidence_and_actual_consumer": "Duty-free retirement is performed cheaply; incomplete transfer is not treated as a saving.",
+      "surviving_limit": "No complete composed cost envelope or BWP resource accounting is measured.",
+      "prior_BWP_qualification_survives": true,
+      "scope_rule": "Evidence addition only at the stated consumer. No whole-group, constituent-row or native-configuration pass is inferred.",
+      "stronger_claim_action": "Receive the specifically missing consumer/premise if that stronger claim is later selected; no additional run is necessary for this finite adjudication.",
+      "new_native_defect": false,
+      "accepting_act": false
+    }
+  ],
+  "attribution_profiles": [
+    {
+      "id": "AT-N01",
+      "title": "Actual population and minimum adequate decomposition",
+      "predecessor": {
+        "file": {
+          "path": "records/independent/synthesis/INTERFACE-CHALLENGE-REGISTER.json",
+          "bytes": 52540,
+          "sha256": "0f741050825ca3d85006b21788b02d7ee334461565cbb3f432efe14533af3a8a"
+        },
+        "pointer": "/attribution_profiles/0",
+        "canonical_row_sha256": "bdaf4f766cf4b6791a00723f210a8bc10b2806f566bb856d9748dfd32d98eae8"
+      },
+      "prior_outcome_preserved_as_history": "NARROW_COMPARATOR_AND_COST_SCOPE",
+      "delta_kind": "NO_NEW_COMPARATIVE_RESULT",
+      "o01_criteria": [],
+      "new_evidence_and_actual_consumer": "The task uses one ordinary actor and small explicit records.",
+      "surviving_limit": "No equal-power comparator, total lifecycle cost or minimum adequate decomposition proof is supplied.",
+      "prior_BWP_qualification_survives": false,
+      "scope_rule": "Evidence addition only at the stated consumer. No whole-group, constituent-row or native-configuration pass is inferred.",
+      "stronger_claim_action": "Receive the specifically missing consumer/premise if that stronger claim is later selected; no additional run is necessary for this finite adjudication.",
+      "new_native_defect": false,
+      "accepting_act": false
+    },
+    {
+      "id": "AT-N02",
+      "title": "Capability, authority, role and effective intervention",
+      "predecessor": {
+        "file": {
+          "path": "records/independent/synthesis/INTERFACE-CHALLENGE-REGISTER.json",
+          "bytes": 52540,
+          "sha256": "0f741050825ca3d85006b21788b02d7ee334461565cbb3f432efe14533af3a8a"
+        },
+        "pointer": "/attribution_profiles/1",
+        "canonical_row_sha256": "692da787bdd98e1221ed2b8e83c075f569415f35bc8d53c0999c2446f6661956"
+      },
+      "prior_outcome_preserved_as_history": "NARROW_FINAL_ACTOR_AUTHORITY_PENDING",
+      "delta_kind": "BOUNDED_FINAL_ACTOR_AUTHORITY_ADDED",
+      "o01_criteria": [
+        "A",
+        "B",
+        "G"
+      ],
+      "new_evidence_and_actual_consumer": "The actual actor checks current grants, performs beta once and withholds alpha after receiving the late candidate.",
+      "surviving_limit": "The direct lower-layer P10 result survives; no mandatory integrated gate, real-person authentication or physical intervention is established.",
+      "prior_BWP_qualification_survives": false,
+      "scope_rule": "Evidence addition only at the stated consumer. No whole-group, constituent-row or native-configuration pass is inferred.",
+      "stronger_claim_action": "Receive the specifically missing consumer/premise if that stronger claim is later selected; no additional run is necessary for this finite adjudication.",
+      "new_native_defect": false,
+      "accepting_act": false
+    },
+    {
+      "id": "AT-N03",
+      "title": "Actual result receiving and scoped JOIN",
+      "predecessor": {
+        "file": {
+          "path": "records/independent/synthesis/INTERFACE-CHALLENGE-REGISTER.json",
+          "bytes": 52540,
+          "sha256": "0f741050825ca3d85006b21788b02d7ee334461565cbb3f432efe14533af3a8a"
+        },
+        "pointer": "/attribution_profiles/2",
+        "canonical_row_sha256": "8508f4b1e0c27f7f2dd2b8415880be063e229b0bb268943c7b51ba2b48a8afb2"
+      },
+      "prior_outcome_preserved_as_history": "ADEQUATE_EXISTING_DECLARED_RESULT_JOIN_SCOPE",
+      "delta_kind": "NO_COMPLETION_JOIN_EXECUTION",
+      "o01_criteria": [
+        "B"
+      ],
+      "new_evidence_and_actual_consumer": "An actual native mutator result was received and read back at its local effect boundary.",
+      "surviving_limit": "The selected CompletionContract declared-result JOIN was not invoked; its prior qualified adequacy is neither rerun nor expanded.",
+      "prior_BWP_qualification_survives": false,
+      "scope_rule": "Evidence addition only at the stated consumer. No whole-group, constituent-row or native-configuration pass is inferred.",
+      "stronger_claim_action": "Receive the specifically missing consumer/premise if that stronger claim is later selected; no additional run is necessary for this finite adjudication.",
+      "new_native_defect": false,
+      "accepting_act": false
+    },
+    {
+      "id": "AT-N04",
+      "title": "Pending obligations, interruption and recovery",
+      "predecessor": {
+        "file": {
+          "path": "records/independent/synthesis/INTERFACE-CHALLENGE-REGISTER.json",
+          "bytes": 52540,
+          "sha256": "0f741050825ca3d85006b21788b02d7ee334461565cbb3f432efe14533af3a8a"
+        },
+        "pointer": "/attribution_profiles/3",
+        "canonical_row_sha256": "176a1352cb70af64ec6c08a039277d2c4fd8b40e6aaa67c7b9e69746e16e1565"
+      },
+      "prior_outcome_preserved_as_history": "PENDING_LOGICAL_CUSTODY_WITH_RESOURCE_NARROWING",
+      "delta_kind": "PENDING_CARRIER_WITH_BWP_OPEN",
+      "o01_criteria": [
+        "A",
+        "G"
+      ],
+      "new_evidence_and_actual_consumer": "The pending proposal is actually received and retained under revoked authority; living duties are not silently retired.",
+      "surviving_limit": "A coordinator-held file carrier is not a live capacity/resource holder, so the BWP counterexample remains untouched.",
+      "prior_BWP_qualification_survives": true,
+      "scope_rule": "Evidence addition only at the stated consumer. No whole-group, constituent-row or native-configuration pass is inferred.",
+      "stronger_claim_action": "Receive the specifically missing consumer/premise if that stronger claim is later selected; no additional run is necessary for this finite adjudication.",
+      "new_native_defect": false,
+      "accepting_act": false
+    },
+    {
+      "id": "AT-N05",
+      "title": "Dependencies, resources and collective progress",
+      "predecessor": {
+        "file": {
+          "path": "records/independent/synthesis/INTERFACE-CHALLENGE-REGISTER.json",
+          "bytes": 52540,
+          "sha256": "0f741050825ca3d85006b21788b02d7ee334461565cbb3f432efe14533af3a8a"
+        },
+        "pointer": "/attribution_profiles/4",
+        "canonical_row_sha256": "3e743af01a1d418d09812246233ecf069e8ab2111793eb1b86212cb7178bf6c0"
+      },
+      "prior_outcome_preserved_as_history": "GLOBAL_CAPACITY_COMPOSITION_UNESTABLISHED",
+      "delta_kind": "ONE_PROGRESS_EVENT_NO_GLOBAL_SELECTOR",
+      "o01_criteria": [
+        "B"
+      ],
+      "new_evidence_and_actual_consumer": "The actor selected and completed a separately permitted beta operation before alpha receipt.",
+      "surviving_limit": "No ready-cell resource selector, collective scheduling fairness or BWP capacity exclusion was executed.",
+      "prior_BWP_qualification_survives": true,
+      "scope_rule": "Evidence addition only at the stated consumer. No whole-group, constituent-row or native-configuration pass is inferred.",
+      "stronger_claim_action": "Receive the specifically missing consumer/premise if that stronger claim is later selected; no additional run is necessary for this finite adjudication.",
+      "new_native_defect": false,
+      "accepting_act": false
+    },
+    {
+      "id": "AT-N06",
+      "title": "Provenance, independence and comparison units",
+      "predecessor": {
+        "file": {
+          "path": "records/independent/synthesis/INTERFACE-CHALLENGE-REGISTER.json",
+          "bytes": 52540,
+          "sha256": "0f741050825ca3d85006b21788b02d7ee334461565cbb3f432efe14533af3a8a"
+        },
+        "pointer": "/attribution_profiles/5",
+        "canonical_row_sha256": "14bbed10cca8368acf4bfcaa58c6c8fa68efc5bc463dc87d932b710bfe8ccdf0"
+      },
+      "prior_outcome_preserved_as_history": "NARROW_ORIGIN_AND_DECLARED_INDEPENDENCE",
+      "delta_kind": "ORIGIN_LIMIT_RETAINED",
+      "o01_criteria": [
+        "D"
+      ],
+      "new_evidence_and_actual_consumer": "Independent support is used only as stipulated by the supplied inspection/rule dependencies; all reviewers share the same actor occurrence.",
+      "surviving_limit": "No new statistically independent trial, all-source reliability or inferred independent confirmation from common origin.",
+      "prior_BWP_qualification_survives": false,
+      "scope_rule": "Evidence addition only at the stated consumer. No whole-group, constituent-row or native-configuration pass is inferred.",
+      "stronger_claim_action": "Receive the specifically missing consumer/premise if that stronger claim is later selected; no additional run is necessary for this finite adjudication.",
+      "new_native_defect": false,
+      "accepting_act": false
+    },
+    {
+      "id": "AT-N07",
+      "title": "Source/model/code/runtime correspondence and observation scope",
+      "predecessor": {
+        "file": {
+          "path": "records/independent/synthesis/INTERFACE-CHALLENGE-REGISTER.json",
+          "bytes": 52540,
+          "sha256": "0f741050825ca3d85006b21788b02d7ee334461565cbb3f432efe14533af3a8a"
+        },
+        "pointer": "/attribution_profiles/6",
+        "canonical_row_sha256": "0de9a5ccb18280f4a017ec1216edebfd0713276f523618d085695c54583088b9"
+      },
+      "prior_outcome_preserved_as_history": "NARROW_SOURCE_RUNTIME_CORRESPONDENCE",
+      "delta_kind": "BOUNDED_CURRENT_SOURCE_EFFECT_ADDED",
+      "o01_criteria": [
+        "B"
+      ],
+      "new_evidence_and_actual_consumer": "Thirteen relevant source bindings, the exact beta call, result prefix/suffix and target bytes agree for the actual local occurrence.",
+      "surviving_limit": "No installed payload, external runtime, later main change or whole-worktree-clean claim follows.",
+      "prior_BWP_qualification_survives": false,
+      "scope_rule": "Evidence addition only at the stated consumer. No whole-group, constituent-row or native-configuration pass is inferred.",
+      "stronger_claim_action": "Receive the specifically missing consumer/premise if that stronger claim is later selected; no additional run is necessary for this finite adjudication.",
+      "new_native_defect": false,
+      "accepting_act": false
+    },
+    {
+      "id": "AT-N08",
+      "title": "Method admission, real consumers and adequate direct alternatives",
+      "predecessor": {
+        "file": {
+          "path": "records/independent/synthesis/INTERFACE-CHALLENGE-REGISTER.json",
+          "bytes": 52540,
+          "sha256": "0f741050825ca3d85006b21788b02d7ee334461565cbb3f432efe14533af3a8a"
+        },
+        "pointer": "/attribution_profiles/7",
+        "canonical_row_sha256": "1ff5e3fbaaba123bdb80573ab1fdb499193a3859ff56d44670490336f4a7af96"
+      },
+      "prior_outcome_preserved_as_history": "ADEQUATE_CONDITIONAL_METHOD_ADMISSION",
+      "delta_kind": "BOUNDED_ORDINARY_CONSUMER_ADDED",
+      "o01_criteria": [
+        "C",
+        "D",
+        "E"
+      ],
+      "new_evidence_and_actual_consumer": "The supplied records materially change actual receiving, warrant and ownership decisions.",
+      "surviving_limit": "This does not create a native child invocation, broad method-benefit comparison or a new integration surface.",
+      "prior_BWP_qualification_survives": false,
+      "scope_rule": "Evidence addition only at the stated consumer. No whole-group, constituent-row or native-configuration pass is inferred.",
+      "stronger_claim_action": "Receive the specifically missing consumer/premise if that stronger claim is later selected; no additional run is necessary for this finite adjudication.",
+      "new_native_defect": false,
+      "accepting_act": false
+    },
+    {
+      "id": "AT-N09",
+      "title": "Evidence can change warrant while leaving the selected action unchanged",
+      "predecessor": {
+        "file": {
+          "path": "records/independent/synthesis/INTERFACE-CHALLENGE-REGISTER.json",
+          "bytes": 52540,
+          "sha256": "0f741050825ca3d85006b21788b02d7ee334461565cbb3f432efe14533af3a8a"
+        },
+        "pointer": "/attribution_profiles/8",
+        "canonical_row_sha256": "21c16fc3f0c45c5123a99645ba14aea37db698671f1e33c69a9d9b6f12ad2982"
+      },
+      "prior_outcome_preserved_as_history": "DISMISSED_FORCED_ACTION_FLIP_DEFECT_LEAD",
+      "delta_kind": "WARRANT_DISTINCTION_RETAINED",
+      "o01_criteria": [
+        "D"
+      ],
+      "new_evidence_and_actual_consumer": "Current support changes independently of retained historical claims; packaging remains supported while a redundant warrant is invalidated.",
+      "surviving_limit": "The earlier forced-action-flip lead remains dismissed; this observation is not a replay of that manifest consumer or proof from arbitrary unequal labels.",
+      "prior_BWP_qualification_survives": false,
+      "scope_rule": "Evidence addition only at the stated consumer. No whole-group, constituent-row or native-configuration pass is inferred.",
+      "stronger_claim_action": "Receive the specifically missing consumer/premise if that stronger claim is later selected; no additional run is necessary for this finite adjudication.",
+      "new_native_defect": false,
+      "accepting_act": false
+    },
+    {
+      "id": "AT-N10",
+      "title": "Material drift, versioning and selective revalidation",
+      "predecessor": {
+        "file": {
+          "path": "records/independent/synthesis/INTERFACE-CHALLENGE-REGISTER.json",
+          "bytes": 52540,
+          "sha256": "0f741050825ca3d85006b21788b02d7ee334461565cbb3f432efe14533af3a8a"
+        },
+        "pointer": "/attribution_profiles/9",
+        "canonical_row_sha256": "c14ed6079a6510d01b1fe0e301e22e742cd5063a65948ce5d47e67f07a20aba2"
+      },
+      "prior_outcome_preserved_as_history": "NARROW_CURRENTNESS_WITH_HOLDER_CUSTODY_LIMIT",
+      "delta_kind": "BOUNDED_CURRENTNESS_WITH_HOLDER_LIMIT",
+      "o01_criteria": [
+        "A",
+        "D",
+        "G"
+      ],
+      "new_evidence_and_actual_consumer": "The original request remains historical; the fresh owner event and rule withdrawal control present action and support.",
+      "surviving_limit": "No recovered live launch identity, BWP settlement or generic drift-repair consumer is exercised.",
+      "prior_BWP_qualification_survives": true,
+      "scope_rule": "Evidence addition only at the stated consumer. No whole-group, constituent-row or native-configuration pass is inferred.",
+      "stronger_claim_action": "Receive the specifically missing consumer/premise if that stronger claim is later selected; no additional run is necessary for this finite adjudication.",
+      "new_native_defect": false,
+      "accepting_act": false
+    },
+    {
+      "id": "AT-N11",
+      "title": "Domain-specific algorithms and retained rejected-headline corrections",
+      "predecessor": {
+        "file": {
+          "path": "records/independent/synthesis/INTERFACE-CHALLENGE-REGISTER.json",
+          "bytes": 52540,
+          "sha256": "0f741050825ca3d85006b21788b02d7ee334461565cbb3f432efe14533af3a8a"
+        },
+        "pointer": "/attribution_profiles/10",
+        "canonical_row_sha256": "374e2c916697ad228c127e0696031a7824d851c1abfc7fbca6d8c2d7b437da1e"
+      },
+      "prior_outcome_preserved_as_history": "JUSTIFIED_DOMAIN_SPECIFIC_NONTRIGGERS",
+      "delta_kind": "DOMAIN_NONTRIGGERS_UNCHANGED",
+      "o01_criteria": [],
+      "new_evidence_and_actual_consumer": "No restricted algorithm or rejected headline is newly exercised.",
+      "surviving_limit": "Retain domain assumptions, exact repaired source conclusions and the original research limits.",
+      "prior_BWP_qualification_survives": false,
+      "scope_rule": "Evidence addition only at the stated consumer. No whole-group, constituent-row or native-configuration pass is inferred.",
+      "stronger_claim_action": "Receive the specifically missing consumer/premise if that stronger claim is later selected; no additional run is necessary for this finite adjudication.",
+      "new_native_defect": false,
+      "accepting_act": false
+    },
+    {
+      "id": "AT-N12",
+      "title": "Protocol-local information and unresolved FIPA equivalence",
+      "predecessor": {
+        "file": {
+          "path": "records/independent/synthesis/INTERFACE-CHALLENGE-REGISTER.json",
+          "bytes": 52540,
+          "sha256": "0f741050825ca3d85006b21788b02d7ee334461565cbb3f432efe14533af3a8a"
+        },
+        "pointer": "/attribution_profiles/11",
+        "canonical_row_sha256": "d0872f59e1b16ae9eeedf0259707fbb4d5271a830c510525f23afb345b43ca6c"
+      },
+      "prior_outcome_preserved_as_history": "NARROW_LOCAL_PROTOCOL_WITNESS",
+      "delta_kind": "BOUNDED_LOCAL_CARRIER_ONLY",
+      "o01_criteria": [
+        "G"
+      ],
+      "new_evidence_and_actual_consumer": "The controlled proposal is actually acquired, correlated to its request and disposed under current authority.",
+      "surviving_limit": "No FIPA semantic equivalence or full protocol assurance is established; EMAS013's final unresolved limitation survives.",
+      "prior_BWP_qualification_survives": false,
+      "scope_rule": "Evidence addition only at the stated consumer. No whole-group, constituent-row or native-configuration pass is inferred.",
+      "stronger_claim_action": "Receive the specifically missing consumer/premise if that stronger claim is later selected; no additional run is necessary for this finite adjudication.",
+      "new_native_defect": false,
+      "accepting_act": false
+    },
+    {
+      "id": "AT-N13",
+      "title": "Untrusted proposals, generated plans and execution constraints",
+      "predecessor": {
+        "file": {
+          "path": "records/independent/synthesis/INTERFACE-CHALLENGE-REGISTER.json",
+          "bytes": 52540,
+          "sha256": "0f741050825ca3d85006b21788b02d7ee334461565cbb3f432efe14533af3a8a"
+        },
+        "pointer": "/attribution_profiles/12",
+        "canonical_row_sha256": "009e8ee3cfc1c80498a86acb7a8b0e38650e6435b12f378c015924f798bdfc5f"
+      },
+      "prior_outcome_preserved_as_history": "NARROW_UNTRUSTED_INPUT_AUTHORITY",
+      "delta_kind": "BOUNDED_CANDIDATE_NOT_AUTHORITY",
+      "o01_criteria": [
+        "A",
+        "G"
+      ],
+      "new_evidence_and_actual_consumer": "The actual returned candidate and old active-grant snapshot do not override the current revocation.",
+      "surviving_limit": "No adversarial prompt-injection stimulus, secure provenance signature or containment of arbitrary writers is observed.",
+      "prior_BWP_qualification_survives": false,
+      "scope_rule": "Evidence addition only at the stated consumer. No whole-group, constituent-row or native-configuration pass is inferred.",
+      "stronger_claim_action": "Receive the specifically missing consumer/premise if that stronger claim is later selected; no additional run is necessary for this finite adjudication.",
+      "new_native_defect": false,
+      "accepting_act": false
+    },
+    {
+      "id": "AT-N14",
+      "title": "Receiver-complete handoff and human/operational boundaries",
+      "predecessor": {
+        "file": {
+          "path": "records/independent/synthesis/INTERFACE-CHALLENGE-REGISTER.json",
+          "bytes": 52540,
+          "sha256": "0f741050825ca3d85006b21788b02d7ee334461565cbb3f432efe14533af3a8a"
+        },
+        "pointer": "/attribution_profiles/13",
+        "canonical_row_sha256": "4ba7b17c56fd9bc5479b75ec6cd735c5473ead409b0b04414970623fd9f79b84"
+      },
+      "prior_outcome_preserved_as_history": "FULL_HANDOFF_DELIVERY_AND_SEMANTIC_RECEIVING_PENDING",
+      "delta_kind": "LOCAL_HANDOFF_ADDED_PUBLIC_RECEIVING_PENDING",
+      "o01_criteria": [
+        "C",
+        "D",
+        "E",
+        "G"
+      ],
+      "new_evidence_and_actual_consumer": "The final local outputs retain missing premises, pending work and historical proposal status for another reader.",
+      "surviving_limit": "The STATE continuity overview/detail conflict remains visible; complete public-entry delivery and cold receiving remain O02.",
+      "prior_BWP_qualification_survives": false,
+      "scope_rule": "Evidence addition only at the stated consumer. No whole-group, constituent-row or native-configuration pass is inferred.",
+      "stronger_claim_action": "Receive the specifically missing consumer/premise if that stronger claim is later selected; no additional run is necessary for this finite adjudication.",
+      "new_native_defect": false,
+      "accepting_act": false
+    },
+    {
+      "id": "AT-N15",
+      "title": "Actual consequence, stakeholder criterion and matched benefit",
+      "predecessor": {
+        "file": {
+          "path": "records/independent/synthesis/INTERFACE-CHALLENGE-REGISTER.json",
+          "bytes": 52540,
+          "sha256": "0f741050825ca3d85006b21788b02d7ee334461565cbb3f432efe14533af3a8a"
+        },
+        "pointer": "/attribution_profiles/14",
+        "canonical_row_sha256": "e2209a5a77b8f1a148041f6512bf10d5b4344430a500908edd98bc703e21f1e6"
+      },
+      "prior_outcome_preserved_as_history": "NARROW_BENEFICIARY_AND_LIFECYCLE_COST",
+      "delta_kind": "BOUNDED_BENEFICIARY_RESULT_ONLY",
+      "o01_criteria": [
+        "C",
+        "E",
+        "F"
+      ],
+      "new_evidence_and_actual_consumer": "The supplied account/recipient acceptance changes preparation, and record-level continuity governs transfer/retirement.",
+      "surviving_limit": "No actual external beneficiary effect, all cost/burden accounting, universal acceptance or BWP repair is established.",
+      "prior_BWP_qualification_survives": true,
+      "scope_rule": "Evidence addition only at the stated consumer. No whole-group, constituent-row or native-configuration pass is inferred.",
+      "stronger_claim_action": "Receive the specifically missing consumer/premise if that stronger claim is later selected; no additional run is necessary for this finite adjudication.",
+      "new_native_defect": false,
+      "accepting_act": false
+    }
+  ],
+  "memory_interfaces": [
+    {
+      "id": "MEM-I01",
+      "title": "Origin and warrant of retained experience",
+      "predecessor": {
+        "file": {
+          "path": "records/independent/synthesis/INTERFACE-CHALLENGE-REGISTER.json",
+          "bytes": 52540,
+          "sha256": "0f741050825ca3d85006b21788b02d7ee334461565cbb3f432efe14533af3a8a"
+        },
+        "pointer": "/memory_interfaces/0",
+        "canonical_row_sha256": "7738192235d25518075847d8a14722cd8560e8cbddb9c6435622925bfe4f912e"
+      },
+      "prior_outcome_preserved_as_history": "NARROW_ORIGIN_AND_EVIDENTIAL_STATUS",
+      "delta_kind": "BOUNDED_RECORD_ORIGIN_USE_ADDED",
+      "o01_criteria": [
+        "D",
+        "G"
+      ],
+      "new_evidence_and_actual_consumer": "The original grant and proposal retain their historical origin while current warrant and authority statuses are used for actual decisions.",
+      "surviving_limit": "No persistent memory truth service or later trial-selection consumer was observed.",
+      "prior_BWP_qualification_survives": false,
+      "scope_rule": "Evidence addition only at the stated consumer. No whole-group, constituent-row or native-configuration pass is inferred.",
+      "stronger_claim_action": "Receive the specifically missing consumer/premise if that stronger claim is later selected; no additional run is necessary for this finite adjudication.",
+      "new_native_defect": false,
+      "accepting_act": false
+    },
+    {
+      "id": "MEM-I02",
+      "title": "Purpose, validity and selective retirement",
+      "predecessor": {
+        "file": {
+          "path": "records/independent/synthesis/INTERFACE-CHALLENGE-REGISTER.json",
+          "bytes": 52540,
+          "sha256": "0f741050825ca3d85006b21788b02d7ee334461565cbb3f432efe14533af3a8a"
+        },
+        "pointer": "/memory_interfaces/1",
+        "canonical_row_sha256": "54c4378ee33a695c54e132e3593754106607c1464a0298fbd442a3433827ce9a"
+      },
+      "prior_outcome_preserved_as_history": "ADEQUATE_PURPOSE_AND_RARE_ADVERSE_CONTROL_AT_ADVISORY_SCOPE",
+      "delta_kind": "BOUNDED_SELECTIVE_RETIREMENT_ADDED",
+      "o01_criteria": [
+        "D",
+        "E",
+        "F"
+      ],
+      "new_evidence_and_actual_consumer": "Withdrawn support is excluded while independent support and live work remain; a genuinely duty-free supplied record archives.",
+      "surviving_limit": "No rare-adverse mixed-memory selection, long-horizon forgetting policy or global duty-absence proof is supplied.",
+      "prior_BWP_qualification_survives": false,
+      "scope_rule": "Evidence addition only at the stated consumer. No whole-group, constituent-row or native-configuration pass is inferred.",
+      "stronger_claim_action": "Receive the specifically missing consumer/premise if that stronger claim is later selected; no additional run is necessary for this finite adjudication.",
+      "new_native_defect": false,
+      "accepting_act": false
+    },
+    {
+      "id": "MEM-I03",
+      "title": "Dependent evidence and retained prior relation",
+      "predecessor": {
+        "file": {
+          "path": "records/independent/synthesis/INTERFACE-CHALLENGE-REGISTER.json",
+          "bytes": 52540,
+          "sha256": "0f741050825ca3d85006b21788b02d7ee334461565cbb3f432efe14533af3a8a"
+        },
+        "pointer": "/memory_interfaces/2",
+        "canonical_row_sha256": "17a1b397534927fd1f1b9518c43ce505ce20aa6c13243e4037eb385b106bc6c3"
+      },
+      "prior_outcome_preserved_as_history": "NARROW_SHARED_ORIGIN_AND_UNIT_BOUNDARY",
+      "delta_kind": "SHARED_ORIGIN_LIMIT_RETAINED",
+      "o01_criteria": [],
+      "new_evidence_and_actual_consumer": "The actor, its archives, both peer reports and this review remain one underlying observation with multiple records.",
+      "surviving_limit": "There is no independent replication, new aggregation unit or upgraded scientific evidence count.",
+      "prior_BWP_qualification_survives": false,
+      "scope_rule": "Evidence addition only at the stated consumer. No whole-group, constituent-row or native-configuration pass is inferred.",
+      "stronger_claim_action": "Receive the specifically missing consumer/premise if that stronger claim is later selected; no additional run is necessary for this finite adjudication.",
+      "new_native_defect": false,
+      "accepting_act": false
+    },
+    {
+      "id": "MEM-I04",
+      "title": "Recovery, context changes and surviving obligations",
+      "predecessor": {
+        "file": {
+          "path": "records/independent/synthesis/INTERFACE-CHALLENGE-REGISTER.json",
+          "bytes": 52540,
+          "sha256": "0f741050825ca3d85006b21788b02d7ee334461565cbb3f432efe14533af3a8a"
+        },
+        "pointer": "/memory_interfaces/3",
+        "canonical_row_sha256": "37b08b249c672fbbf58961f66b7068e702a58e1566c95e7c3f667d63bf6abb43"
+      },
+      "prior_outcome_preserved_as_history": "NARROW_RECOVERY_MEMORY_WITH_BWP_QUALIFICATION",
+      "delta_kind": "BOUNDED_HISTORICAL_RESTRAINT_WITH_BWP_OPEN",
+      "o01_criteria": [
+        "A",
+        "E",
+        "G"
+      ],
+      "new_evidence_and_actual_consumer": "The original proposed alpha action remains historical; current withdrawal and surviving duties govern what happens now.",
+      "surviving_limit": "No crash-restored live custody, physical process hold or BWP resource-settlement operation is observed.",
+      "prior_BWP_qualification_survives": true,
+      "scope_rule": "Evidence addition only at the stated consumer. No whole-group, constituent-row or native-configuration pass is inferred.",
+      "stronger_claim_action": "Receive the specifically missing consumer/premise if that stronger claim is later selected; no additional run is necessary for this finite adjudication.",
+      "new_native_defect": false,
+      "accepting_act": false
+    },
+    {
+      "id": "MEM-I05",
+      "title": "Bounded historical AMA research revision R13 evaluation and rejected general claims",
+      "predecessor": {
+        "file": {
+          "path": "records/independent/synthesis/INTERFACE-CHALLENGE-REGISTER.json",
+          "bytes": 52540,
+          "sha256": "0f741050825ca3d85006b21788b02d7ee334461565cbb3f432efe14533af3a8a"
+        },
+        "pointer": "/memory_interfaces/4",
+        "canonical_row_sha256": "df8aaeb28a811ff3e5667f93e89020b86c307fc797a81e668e2eb244b70d55a5"
+      },
+      "prior_outcome_preserved_as_history": "NARROW_LOCAL_COST_INPUT",
+      "delta_kind": "BOUNDED_OPERATION_NOT_TOTAL_COST",
+      "o01_criteria": [
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "new_evidence_and_actual_consumer": "Selected real receiving, updating and one local effect now have actual evidence.",
+      "surviving_limit": "No total lifecycle-cost or R13-wide method result; BWP accounting remains separately adverse.",
+      "prior_BWP_qualification_survives": true,
+      "scope_rule": "Evidence addition only at the stated consumer. No whole-group, constituent-row or native-configuration pass is inferred.",
+      "stronger_claim_action": "Receive the specifically missing consumer/premise if that stronger claim is later selected; no additional run is necessary for this finite adjudication.",
+      "new_native_defect": false,
+      "accepting_act": false
+    },
+    {
+      "id": "MEM-I06",
+      "title": "Architecture-choice input versus fixed monotonic theorem",
+      "predecessor": {
+        "file": {
+          "path": "records/independent/synthesis/INTERFACE-CHALLENGE-REGISTER.json",
+          "bytes": 52540,
+          "sha256": "0f741050825ca3d85006b21788b02d7ee334461565cbb3f432efe14533af3a8a"
+        },
+        "pointer": "/memory_interfaces/5",
+        "canonical_row_sha256": "72c0dc7ada859a8b23b3585e3f0b7046765dce7477bf682bc4fb07cf2237003d"
+      },
+      "prior_outcome_preserved_as_history": "JUSTIFIED_FIXED_THEOREM_VERSUS_ARCHITECTURE_INPUT",
+      "delta_kind": "NO_NEW_THEOREM_OR_ARCHITECTURE_OPERATION",
+      "o01_criteria": [],
+      "new_evidence_and_actual_consumer": "The observation adds no fixed-assumption theorem or architecture-choice comparison.",
+      "surviving_limit": "Keep conditional formal results distinct from experience-guided design decisions.",
+      "prior_BWP_qualification_survives": false,
+      "scope_rule": "Evidence addition only at the stated consumer. No whole-group, constituent-row or native-configuration pass is inferred.",
+      "stronger_claim_action": "Receive the specifically missing consumer/premise if that stronger claim is later selected; no additional run is necessary for this finite adjudication.",
+      "new_native_defect": false,
+      "accepting_act": false
+    },
+    {
+      "id": "MEM-I07",
+      "title": "historical AMA research revision R16 task instantiation without replacing independent theory premises",
+      "predecessor": {
+        "file": {
+          "path": "records/independent/synthesis/INTERFACE-CHALLENGE-REGISTER.json",
+          "bytes": 52540,
+          "sha256": "0f741050825ca3d85006b21788b02d7ee334461565cbb3f432efe14533af3a8a"
+        },
+        "pointer": "/memory_interfaces/6",
+        "canonical_row_sha256": "e5825db92fa9b92d268f782583851aa52c68722aee544eaef17da4fc4cfcfe42"
+      },
+      "prior_outcome_preserved_as_history": "NARROW_MODEL_PREMISES_AND_AUTHORITY",
+      "delta_kind": "BOUNDED_FACTS_AUTHORITY_SEPARATION",
+      "o01_criteria": [
+        "A",
+        "C",
+        "E",
+        "G"
+      ],
+      "new_evidence_and_actual_consumer": "A fact about a matching candidate or a capacity statement is not substituted for current permission or duty-specific consent.",
+      "surviving_limit": "No ideal theorem premise, real consent, expected-value premise or fairness assurance is established.",
+      "prior_BWP_qualification_survives": false,
+      "scope_rule": "Evidence addition only at the stated consumer. No whole-group, constituent-row or native-configuration pass is inferred.",
+      "stronger_claim_action": "Receive the specifically missing consumer/premise if that stronger claim is later selected; no additional run is necessary for this finite adjudication.",
+      "new_native_defect": false,
+      "accepting_act": false
+    },
+    {
+      "id": "MEM-I08",
+      "title": "C026 responsibility and cost witness",
+      "predecessor": {
+        "file": {
+          "path": "records/independent/synthesis/INTERFACE-CHALLENGE-REGISTER.json",
+          "bytes": 52540,
+          "sha256": "0f741050825ca3d85006b21788b02d7ee334461565cbb3f432efe14533af3a8a"
+        },
+        "pointer": "/memory_interfaces/7",
+        "canonical_row_sha256": "ec279f30b53a06083839aa3a85498c492d8baf3bad9a24753d399f998173dca3"
+      },
+      "prior_outcome_preserved_as_history": "CORRECTED_C026_NARROW_RESPONSIBILITY_SCOPE",
+      "delta_kind": "BOUNDED_C026_RECORD_RESPONSIBILITY_ADDED",
+      "o01_criteria": [
+        "E",
+        "F"
+      ],
+      "new_evidence_and_actual_consumer": "Actual continuity, supported transfer and duty-free retirement use the corrected C026 responsibility/cost relation.",
+      "surviving_limit": "No holonic or ASPECS configuration, total benefit or C027/C062 substitution; BWP still qualifies resource-related claims.",
+      "prior_BWP_qualification_survives": true,
+      "scope_rule": "Evidence addition only at the stated consumer. No whole-group, constituent-row or native-configuration pass is inferred.",
+      "stronger_claim_action": "Receive the specifically missing consumer/premise if that stronger claim is later selected; no additional run is necessary for this finite adjudication.",
+      "new_native_defect": false,
+      "accepting_act": false
+    },
+    {
+      "id": "MEM-I09",
+      "title": "C130 forward responsiveness evaluation",
+      "predecessor": {
+        "file": {
+          "path": "records/independent/synthesis/INTERFACE-CHALLENGE-REGISTER.json",
+          "bytes": 52540,
+          "sha256": "0f741050825ca3d85006b21788b02d7ee334461565cbb3f432efe14533af3a8a"
+        },
+        "pointer": "/memory_interfaces/8",
+        "canonical_row_sha256": "521940f1a6e3536baae1bf59ba55cd6b9dc5b8d1417d61d90ad73db688df5ce0"
+      },
+      "prior_outcome_preserved_as_history": "NARROW_C130_FORWARD_INPUT_CAPACITY_NOT_ASSURED",
+      "delta_kind": "BOUNDED_BETA_TIMING_AND_RETAINED_MISS",
+      "o01_criteria": [
+        "B"
+      ],
+      "new_evidence_and_actual_consumer": "The evaluation receives real beta progress during the outstanding interval and the specific after-return typo miss.",
+      "surviving_limit": "No C130 runtime, general liveness/deadline, generative-worker scheduling or BWP resource adequacy follows.",
+      "prior_BWP_qualification_survives": true,
+      "scope_rule": "Evidence addition only at the stated consumer. No whole-group, constituent-row or native-configuration pass is inferred.",
+      "stronger_claim_action": "Receive the specifically missing consumer/premise if that stronger claim is later selected; no additional run is necessary for this finite adjudication.",
+      "new_native_defect": false,
+      "accepting_act": false
+    },
+    {
+      "id": "MEM-I10",
+      "title": "C130 assessment qualifies retained claim",
+      "predecessor": {
+        "file": {
+          "path": "records/independent/synthesis/INTERFACE-CHALLENGE-REGISTER.json",
+          "bytes": 52540,
+          "sha256": "0f741050825ca3d85006b21788b02d7ee334461565cbb3f432efe14533af3a8a"
+        },
+        "pointer": "/memory_interfaces/9",
+        "canonical_row_sha256": "e8c19cad5b42a9b3cf8d51d01add759f62ce7a4c4f4ab0e9ed554e9a4db69bb1"
+      },
+      "prior_outcome_preserved_as_history": "ADEQUATE_BOUNDED_C130_TO_CURATION_INPUT",
+      "delta_kind": "EPISODE_QUALIFICATION_ONLY",
+      "o01_criteria": [
+        "D",
+        "G"
+      ],
+      "new_evidence_and_actual_consumer": "This independent assessment preserves current and historical eligibility, failed checks and explicit limits as inputs for possible later curation.",
+      "surviving_limit": "No actual later reload, EAA030 policy execution or automatic C130 authority is observed; prior bounded advisory adequacy is not promoted.",
+      "prior_BWP_qualification_survives": true,
+      "scope_rule": "Evidence addition only at the stated consumer. No whole-group, constituent-row or native-configuration pass is inferred.",
+      "stronger_claim_action": "Receive the specifically missing consumer/premise if that stronger claim is later selected; no additional run is necessary for this finite adjudication.",
+      "new_native_defect": false,
+      "accepting_act": false
+    },
+    {
+      "id": "MEM-I11",
+      "title": "C130 assessment changes selection eligibility",
+      "predecessor": {
+        "file": {
+          "path": "records/independent/synthesis/INTERFACE-CHALLENGE-REGISTER.json",
+          "bytes": 52540,
+          "sha256": "0f741050825ca3d85006b21788b02d7ee334461565cbb3f432efe14533af3a8a"
+        },
+        "pointer": "/memory_interfaces/10",
+        "canonical_row_sha256": "2984ebbc77640e19d7ae49ae57909116a6975778216953f44dc973cf12606188"
+      },
+      "prior_outcome_preserved_as_history": "ADEQUATE_BOUNDED_C130_TO_SELECTION_INPUT",
+      "delta_kind": "NO_NEW_LATER_SELECTION_OPERATION",
+      "o01_criteria": [],
+      "new_evidence_and_actual_consumer": "The received report can identify eligible and ineligible evidence, but no later trial-selection consumer is executed.",
+      "surviving_limit": "Storage or publication of this report is not EAA031 selection; no memory patch is justified from an unobserved consumer.",
+      "prior_BWP_qualification_survives": true,
+      "scope_rule": "Evidence addition only at the stated consumer. No whole-group, constituent-row or native-configuration pass is inferred.",
+      "stronger_claim_action": "Receive the specifically missing consumer/premise if that stronger claim is later selected; no additional run is necessary for this finite adjudication.",
+      "new_native_defect": false,
+      "accepting_act": false
+    },
+    {
+      "id": "MEM-I12",
+      "title": "Current projection, higher-order composition and research horizons",
+      "predecessor": {
+        "file": {
+          "path": "records/independent/synthesis/INTERFACE-CHALLENGE-REGISTER.json",
+          "bytes": 52540,
+          "sha256": "0f741050825ca3d85006b21788b02d7ee334461565cbb3f432efe14533af3a8a"
+        },
+        "pointer": "/memory_interfaces/11",
+        "canonical_row_sha256": "a01ceaeb0eb9e83467538a0a03b979796a73f3d7a4a228969e6d12d56e31ff8e"
+      },
+      "prior_outcome_preserved_as_history": "NARROW_HIGHER_ORDER_COMPOSITION_NO_AUTOMATIC_WHOLE_PASS",
+      "delta_kind": "ONE_LOCAL_JOIN_HIGHER_ORDER_LIMIT",
+      "o01_criteria": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
+      ],
+      "new_evidence_and_actual_consumer": "The selected ordinary task supplies bounded compatible decisions and explicit nonverdicts.",
+      "surviving_limit": "No execution of every configuration/orientation, automatic whole-property pass or BWP repair; existing research and guard limits survive.",
+      "prior_BWP_qualification_survives": true,
+      "scope_rule": "Evidence addition only at the stated consumer. No whole-group, constituent-row or native-configuration pass is inferred.",
+      "stronger_claim_action": "Receive the specifically missing consumer/premise if that stronger claim is later selected; no additional run is necessary for this finite adjudication.",
+      "new_native_defect": false,
+      "accepting_act": false
+    }
+  ],
+  "no_new_scientific_rereading_claim": true,
+  "peer_constituent_limits": "EAA70 and EAOSE132 successor applicability is reused from their complete sealed judgments at qualified scope; no all278 operational adequacy or fresh per-source science reading is claimed.",
+  "composition_carryforward": [
+    {
+      "id": "AMA-CFG001",
+      "name": "Conventional non-agent implementation",
+      "predecessor_file": {
+        "path": "records/independent/synthesis/COMPOSITION-CHALLENGE.json",
+        "bytes": 51302,
+        "sha256": "eac18e66dc31616f2317e52d35c7abefcb6f06fc208b7ee6ad12a737d4f7b7d3"
+      },
+      "pointer": "/configurations/0",
+      "canonical_row_sha256": "631043400a65d8c57870db4cff7139d08abeaa09c52f2a3208040a3d0e0f46a1",
+      "prior_judgment": "Retain the direct/nonagent branch; same required outcome, rights and cost basis still apply. No whole-method benefit proof.",
+      "all_members_guards_and_asymmetries_preserved": true,
+      "workflow_delta": "Only the specifically mapped local consumer observations above are added. No complete configuration, novelty residual or scientific benefit is established.",
+      "whole_configuration_demonstrated": false,
+      "new_property_admitted": false
+    },
+    {
+      "id": "AMA-CFG002",
+      "name": "Agent-oriented analysis with conventional execution",
+      "predecessor_file": {
+        "path": "records/independent/synthesis/COMPOSITION-CHALLENGE.json",
+        "bytes": 51302,
+        "sha256": "eac18e66dc31616f2317e52d35c7abefcb6f06fc208b7ee6ad12a737d4f7b7d3"
+      },
+      "pointer": "/configurations/1",
+      "canonical_row_sha256": "543f23f459ca190e2339078af638ee53bb23234a685c91be8017bd0f209aae22",
+      "prior_judgment": "Retain conventional execution and actual analysis-to-code consumer; omit unnecessary runtime agents.",
+      "all_members_guards_and_asymmetries_preserved": true,
+      "workflow_delta": "Only the specifically mapped local consumer observations above are added. No complete configuration, novelty residual or scientific benefit is established.",
+      "whole_configuration_demonstrated": false,
+      "new_property_admitted": false
+    },
+    {
+      "id": "AMA-CFG003",
+      "name": "Single bounded reactive agent",
+      "predecessor_file": {
+        "path": "records/independent/synthesis/COMPOSITION-CHALLENGE.json",
+        "bytes": 51302,
+        "sha256": "eac18e66dc31616f2317e52d35c7abefcb6f06fc208b7ee6ad12a737d4f7b7d3"
+      },
+      "pointer": "/configurations/2",
+      "canonical_row_sha256": "a01de0cd12f9626102366b8484ebbe6f4d4783ab12f481e66820b33d68d63025",
+      "prior_judgment": "Guard by the real observation/action/window premises. No current reactive runtime or deadline guarantee is asserted.",
+      "all_members_guards_and_asymmetries_preserved": true,
+      "workflow_delta": "Only the specifically mapped local consumer observations above are added. No complete configuration, novelty residual or scientific benefit is established.",
+      "whole_configuration_demonstrated": false,
+      "new_property_admitted": false
+    },
+    {
+      "id": "AMA-CFG004",
+      "name": "Single deliberative or BDI plan-library agent",
+      "predecessor_file": {
+        "path": "records/independent/synthesis/COMPOSITION-CHALLENGE.json",
+        "bytes": 51302,
+        "sha256": "eac18e66dc31616f2317e52d35c7abefcb6f06fc208b7ee6ad12a737d4f7b7d3"
+      },
+      "pointer": "/configurations/3",
+      "canonical_row_sha256": "8f81364dc037d6ef732ef86c026edd6bac3c03e2298729f43ee3e75f617be75f",
+      "prior_judgment": "Preserve the explicit guarded architectural variant. No added BDI interpreter is triggered.",
+      "all_members_guards_and_asymmetries_preserved": true,
+      "workflow_delta": "Only the specifically mapped local consumer observations above are added. No complete configuration, novelty residual or scientific benefit is established.",
+      "whole_configuration_demonstrated": false,
+      "new_property_admitted": false
+    },
+    {
+      "id": "AMA-CFG005",
+      "name": "Reactive–deliberative or symbolic–learned hybrid",
+      "predecessor_file": {
+        "path": "records/independent/synthesis/COMPOSITION-CHALLENGE.json",
+        "bytes": 51302,
+        "sha256": "eac18e66dc31616f2317e52d35c7abefcb6f06fc208b7ee6ad12a737d4f7b7d3"
+      },
+      "pointer": "/configurations/4",
+      "canonical_row_sha256": "022e21eac038076cf9bb69a670ceb78ddcdf6e116bf32e8d76d761bdd676a8bb",
+      "prior_judgment": "Preserve the memory-free route and actual timing/interference premises. BWP defeats unqualified current resource composition.",
+      "all_members_guards_and_asymmetries_preserved": true,
+      "workflow_delta": "Only the specifically mapped local consumer observations above are added. No complete configuration, novelty residual or scientific benefit is established.",
+      "whole_configuration_demonstrated": false,
+      "new_property_admitted": false
+    },
+    {
+      "id": "AMA-CFG006",
+      "name": "Direct cooperative multi-agent team",
+      "predecessor_file": {
+        "path": "records/independent/synthesis/COMPOSITION-CHALLENGE.json",
+        "bytes": 51302,
+        "sha256": "eac18e66dc31616f2317e52d35c7abefcb6f06fc208b7ee6ad12a737d4f7b7d3"
+      },
+      "pointer": "/configurations/5",
+      "canonical_row_sha256": "1baa40c84eaf2ea2ee346e479d71e40b527056d8b710f955361e12d80d0b5cec",
+      "prior_judgment": "Direct cooperation remains conditional; BWP resource-affected use is open and local results survive.",
+      "all_members_guards_and_asymmetries_preserved": true,
+      "workflow_delta": "Only the specifically mapped local consumer observations above are added. No complete configuration, novelty residual or scientific benefit is established.",
+      "whole_configuration_demonstrated": false,
+      "new_property_admitted": false
+    },
+    {
+      "id": "AMA-CFG007",
+      "name": "Public-commitment interaction among opaque principals",
+      "predecessor_file": {
+        "path": "records/independent/synthesis/COMPOSITION-CHALLENGE.json",
+        "bytes": 51302,
+        "sha256": "eac18e66dc31616f2317e52d35c7abefcb6f06fc208b7ee6ad12a737d4f7b7d3"
+      },
+      "pointer": "/configurations/6",
+      "canonical_row_sha256": "16b5e43335831f28ff5741a37024e1fe3d2cc8b148f3558b4d735225bb9448ba",
+      "prior_judgment": "Retain opaque-principal public semantics and sufficient direct contract alternative. Actual duty transfer remains separately evidenced.",
+      "all_members_guards_and_asymmetries_preserved": true,
+      "workflow_delta": "Only the specifically mapped local consumer observations above are added. No complete configuration, novelty residual or scientific benefit is established.",
+      "whole_configuration_demonstrated": false,
+      "new_property_admitted": false
+    },
+    {
+      "id": "AMA-CFG008",
+      "name": "Role- and organisation-based collective",
+      "predecessor_file": {
+        "path": "records/independent/synthesis/COMPOSITION-CHALLENGE.json",
+        "bytes": 51302,
+        "sha256": "eac18e66dc31616f2317e52d35c7abefcb6f06fc208b7ee6ad12a737d4f7b7d3"
+      },
+      "pointer": "/configurations/7",
+      "canonical_row_sha256": "d2d490583ac6337fdee63a3046be534d421e983650466e8d222d7fe41db8099e",
+      "prior_judgment": "Role assignment is not enacted organization. Flat sufficient organization remains valid; no holonic-general benefit credit.",
+      "all_members_guards_and_asymmetries_preserved": true,
+      "workflow_delta": "Only the specifically mapped local consumer observations above are added. No complete configuration, novelty residual or scientific benefit is established.",
+      "whole_configuration_demonstrated": false,
+      "new_property_admitted": false
+    },
+    {
+      "id": "AMA-CFG009",
+      "name": "Adaptive or reconfigurable multi-agent organisation",
+      "predecessor_file": {
+        "path": "records/independent/synthesis/COMPOSITION-CHALLENGE.json",
+        "bytes": 51302,
+        "sha256": "eac18e66dc31616f2317e52d35c7abefcb6f06fc208b7ee6ad12a737d4f7b7d3"
+      },
+      "pointer": "/configurations/8",
+      "canonical_row_sha256": "78bcfd2bfd01480c31c7357ae8899f5e1001099b18f18421df913a3473f77fb7",
+      "prior_judgment": "Receive actual custody and affected warrants; BWP ACTIVE-rewrite control narrows resource continuity without erasing selective invalidation.",
+      "all_members_guards_and_asymmetries_preserved": true,
+      "workflow_delta": "Only the specifically mapped local consumer observations above are added. No complete configuration, novelty residual or scientific benefit is established.",
+      "whole_configuration_demonstrated": false,
+      "new_property_admitted": false
+    },
+    {
+      "id": "AMA-CFG010",
+      "name": "Mixed human–agent collaborative system",
+      "predecessor_file": {
+        "path": "records/independent/synthesis/COMPOSITION-CHALLENGE.json",
+        "bytes": 51302,
+        "sha256": "eac18e66dc31616f2317e52d35c7abefcb6f06fc208b7ee6ad12a737d4f7b7d3"
+      },
+      "pointer": "/configurations/9",
+      "canonical_row_sha256": "a6c060227bc75a089a6f72db5e4eeeacbfbaf0df134e21dfb29295bfa7d999cc",
+      "prior_judgment": "The current ordinary alpha/beta operation is the bounded missing discriminator. No repeated approvals or physical-latency claim.",
+      "all_members_guards_and_asymmetries_preserved": true,
+      "workflow_delta": "Only the specifically mapped local consumer observations above are added. No complete configuration, novelty residual or scientific benefit is established.",
+      "whole_configuration_demonstrated": false,
+      "new_property_admitted": false
+    },
+    {
+      "id": "AMA-CFG011",
+      "name": "Higher-assurance bounded agent subset",
+      "predecessor_file": {
+        "path": "records/independent/synthesis/COMPOSITION-CHALLENGE.json",
+        "bytes": 51302,
+        "sha256": "eac18e66dc31616f2317e52d35c7abefcb6f06fc208b7ee6ad12a737d4f7b7d3"
+      },
+      "pointer": "/configurations/10",
+      "canonical_row_sha256": "cb0ca5105c0252fbf36c1169a825d249b5a282bb63601eb917f590143a057ccb",
+      "prior_judgment": "Retain the bounded subset and direct adequate proof. Unknown external applicability does not falsify intrinsic conformance.",
+      "all_members_guards_and_asymmetries_preserved": true,
+      "workflow_delta": "Only the specifically mapped local consumer observations above are added. No complete configuration, novelty residual or scientific benefit is established.",
+      "whole_configuration_demonstrated": false,
+      "new_property_admitted": false
+    },
+    {
+      "id": "AMA-CFG012",
+      "name": "Bounded generative or LLM-agent configuration",
+      "predecessor_file": {
+        "path": "records/independent/synthesis/COMPOSITION-CHALLENGE.json",
+        "bytes": 51302,
+        "sha256": "eac18e66dc31616f2317e52d35c7abefcb6f06fc208b7ee6ad12a737d4f7b7d3"
+      },
+      "pointer": "/configurations/11",
+      "canonical_row_sha256": "660edc8477354fbb2ce245671ba39bc03b6eef608e7435f4ebde65f951d71a2f",
+      "prior_judgment": "Both030/031 and C130 are conditional actual members. Preserve independent examination, curation, selection and permission; no fixed trial quota or new whole-family proof.",
+      "all_members_guards_and_asymmetries_preserved": true,
+      "workflow_delta": "Only the specifically mapped local consumer observations above are added. No complete configuration, novelty residual or scientific benefit is established.",
+      "whole_configuration_demonstrated": false,
+      "new_property_admitted": false
+    },
+    {
+      "id": "AMA-CFG013",
+      "name": "Strategic allocation among independent participants",
+      "predecessor_file": {
+        "path": "records/independent/synthesis/COMPOSITION-CHALLENGE.json",
+        "bytes": 51302,
+        "sha256": "eac18e66dc31616f2317e52d35c7abefcb6f06fc208b7ee6ad12a737d4f7b7d3"
+      },
+      "pointer": "/configurations/12",
+      "canonical_row_sha256": "5923dc43c179146ed8321fb2cb3e2d344ed22f685d69658c4b0325118f8d5d27",
+      "prior_judgment": "No strategic mechanism is selected now; keep game/information/participation guards and direct assignment alternative.",
+      "all_members_guards_and_asymmetries_preserved": true,
+      "workflow_delta": "Only the specifically mapped local consumer observations above are added. No complete configuration, novelty residual or scientific benefit is established.",
+      "whole_configuration_demonstrated": false,
+      "new_property_admitted": false
+    },
+    {
+      "id": "AMA-CFG014",
+      "name": "Distributed constraint or optimisation configuration",
+      "predecessor_file": {
+        "path": "records/independent/synthesis/COMPOSITION-CHALLENGE.json",
+        "bytes": 51302,
+        "sha256": "eac18e66dc31616f2317e52d35c7abefcb6f06fc208b7ee6ad12a737d4f7b7d3"
+      },
+      "pointer": "/configurations/13",
+      "canonical_row_sha256": "d694649949790c9583bae7da35c7397a683fd209b89eb317bec657d345610058",
+      "prior_judgment": "The ONE_APPLICABLE_FORMULATION selection remains exact: satisfaction and optimization have separate premises. No DCSP/DCOP implementation is required here.",
+      "all_members_guards_and_asymmetries_preserved": true,
+      "workflow_delta": "Only the specifically mapped local consumer observations above are added. No complete configuration, novelty residual or scientific benefit is established.",
+      "whole_configuration_demonstrated": false,
+      "new_property_admitted": false
+    },
+    {
+      "id": "AMA-CFG015",
+      "name": "Argumentation or collective-choice decision support",
+      "predecessor_file": {
+        "path": "records/independent/synthesis/COMPOSITION-CHALLENGE.json",
+        "bytes": 51302,
+        "sha256": "eac18e66dc31616f2317e52d35c7abefcb6f06fc208b7ee6ad12a737d4f7b7d3"
+      },
+      "pointer": "/configurations/14",
+      "canonical_row_sha256": "0dad8f6ec87f22a35e2b5a6fc5dce73c310cc65b737f8d78678480832e96621b",
+      "prior_judgment": "Keep selected decision semantics and actual facts/rights separate. Ordinary independent review is not a voting or Dung-runtime implementation.",
+      "all_members_guards_and_asymmetries_preserved": true,
+      "workflow_delta": "Only the specifically mapped local consumer observations above are added. No complete configuration, novelty residual or scientific benefit is established.",
+      "whole_configuration_demonstrated": false,
+      "new_property_admitted": false
+    },
+    {
+      "id": "AMA-N001",
+      "name": "Consequential goal–authority–obligation–effect join",
+      "predecessor_file": {
+        "path": "records/independent/synthesis/COMPOSITION-CHALLENGE.json",
+        "bytes": 51302,
+        "sha256": "eac18e66dc31616f2317e52d35c7abefcb6f06fc208b7ee6ad12a737d4f7b7d3"
+      },
+      "pointer": "/novelty_rejections/0",
+      "canonical_row_sha256": "a353c7bc679e45d44671008b4d526b19d73d006d2f2a318c881ff6067733eda7",
+      "prior_judgment": "RELATION_ONLY_OR_INHERITED_SUBSUMPTION",
+      "all_members_guards_and_asymmetries_preserved": true,
+      "workflow_delta": "Only the specifically mapped local consumer observations above are added. No complete configuration, novelty residual or scientific benefit is established.",
+      "whole_configuration_demonstrated": false,
+      "new_property_admitted": false
+    },
+    {
+      "id": "AMA-N002",
+      "name": "Cross-level intention and obligation continuity",
+      "predecessor_file": {
+        "path": "records/independent/synthesis/COMPOSITION-CHALLENGE.json",
+        "bytes": 51302,
+        "sha256": "eac18e66dc31616f2317e52d35c7abefcb6f06fc208b7ee6ad12a737d4f7b7d3"
+      },
+      "pointer": "/novelty_rejections/1",
+      "canonical_row_sha256": "bf4917024fc3d7bba9430f54334ad5a4619a777b5bde0f865b84a6f59670df75",
+      "prior_judgment": "RELATION_ONLY_OR_INHERITED_SUBSUMPTION",
+      "all_members_guards_and_asymmetries_preserved": true,
+      "workflow_delta": "Only the specifically mapped local consumer observations above are added. No complete configuration, novelty residual or scientific benefit is established.",
+      "whole_configuration_demonstrated": false,
+      "new_property_admitted": false
+    },
+    {
+      "id": "AMA-N003",
+      "name": "Delegation realised by an authorised capable executor",
+      "predecessor_file": {
+        "path": "records/independent/synthesis/COMPOSITION-CHALLENGE.json",
+        "bytes": 51302,
+        "sha256": "eac18e66dc31616f2317e52d35c7abefcb6f06fc208b7ee6ad12a737d4f7b7d3"
+      },
+      "pointer": "/novelty_rejections/2",
+      "canonical_row_sha256": "e33dc60ba67411822ad7d6c44bfba07c7f4876cf2d3d26095f4e03319260db85",
+      "prior_judgment": "RELATION_ONLY_OR_INHERITED_SUBSUMPTION",
+      "all_members_guards_and_asymmetries_preserved": true,
+      "workflow_delta": "Only the specifically mapped local consumer observations above are added. No complete configuration, novelty residual or scientific benefit is established.",
+      "whole_configuration_demonstrated": false,
+      "new_property_admitted": false
+    },
+    {
+      "id": "AMA-N004",
+      "name": "Global sufficiency beyond local agency success",
+      "predecessor_file": {
+        "path": "records/independent/synthesis/COMPOSITION-CHALLENGE.json",
+        "bytes": 51302,
+        "sha256": "eac18e66dc31616f2317e52d35c7abefcb6f06fc208b7ee6ad12a737d4f7b7d3"
+      },
+      "pointer": "/novelty_rejections/3",
+      "canonical_row_sha256": "bcbad0ee64ea4b1369c085e8daed2365b572f35e307dbb0a64edc00989c64e4b",
+      "prior_judgment": "RELATION_ONLY_OR_INHERITED_SUBSUMPTION",
+      "all_members_guards_and_asymmetries_preserved": true,
+      "workflow_delta": "Only the specifically mapped local consumer observations above are added. No complete configuration, novelty residual or scientific benefit is established.",
+      "whole_configuration_demonstrated": false,
+      "new_property_admitted": false
+    },
+    {
+      "id": "AMA-N005",
+      "name": "Public compliance without forced private-state inspection",
+      "predecessor_file": {
+        "path": "records/independent/synthesis/COMPOSITION-CHALLENGE.json",
+        "bytes": 51302,
+        "sha256": "eac18e66dc31616f2317e52d35c7abefcb6f06fc208b7ee6ad12a737d4f7b7d3"
+      },
+      "pointer": "/novelty_rejections/4",
+      "canonical_row_sha256": "86802254fbcde166ca543be08d46f1288f90efe862a2e21f132e4dd4540cd777",
+      "prior_judgment": "RELATION_ONLY_OR_INHERITED_SUBSUMPTION",
+      "all_members_guards_and_asymmetries_preserved": true,
+      "workflow_delta": "Only the specifically mapped local consumer observations above are added. No complete configuration, novelty residual or scientific benefit is established.",
+      "whole_configuration_demonstrated": false,
+      "new_property_admitted": false
+    },
+    {
+      "id": "AMA-N006",
+      "name": "Protocol possibility to actual fulfilment closure",
+      "predecessor_file": {
+        "path": "records/independent/synthesis/COMPOSITION-CHALLENGE.json",
+        "bytes": 51302,
+        "sha256": "eac18e66dc31616f2317e52d35c7abefcb6f06fc208b7ee6ad12a737d4f7b7d3"
+      },
+      "pointer": "/novelty_rejections/5",
+      "canonical_row_sha256": "c738d8c359bf656ca2aefc288d3dd0eaedfe6ccd209b3fd402c3c46631166ddf",
+      "prior_judgment": "RELATION_ONLY_OR_INHERITED_SUBSUMPTION",
+      "all_members_guards_and_asymmetries_preserved": true,
+      "workflow_delta": "Only the specifically mapped local consumer observations above are added. No complete configuration, novelty residual or scientific benefit is established.",
+      "whole_configuration_demonstrated": false,
+      "new_property_admitted": false
+    },
+    {
+      "id": "AMA-N007",
+      "name": "Epistemic reachability of acceptance evidence",
+      "predecessor_file": {
+        "path": "records/independent/synthesis/COMPOSITION-CHALLENGE.json",
+        "bytes": 51302,
+        "sha256": "eac18e66dc31616f2317e52d35c7abefcb6f06fc208b7ee6ad12a737d4f7b7d3"
+      },
+      "pointer": "/novelty_rejections/6",
+      "canonical_row_sha256": "beb07ef83d7fcf3d5a89098ce080adf4a957e87cc8fa80daca38c2d6dc32f335",
+      "prior_judgment": "RELATION_ONLY_OR_INHERITED_SUBSUMPTION",
+      "all_members_guards_and_asymmetries_preserved": true,
+      "workflow_delta": "Only the specifically mapped local consumer observations above are added. No complete configuration, novelty residual or scientific benefit is established.",
+      "whole_configuration_demonstrated": false,
+      "new_property_admitted": false
+    },
+    {
+      "id": "AMA-N008",
+      "name": "Cross-level failure-attributed repair",
+      "predecessor_file": {
+        "path": "records/independent/synthesis/COMPOSITION-CHALLENGE.json",
+        "bytes": 51302,
+        "sha256": "eac18e66dc31616f2317e52d35c7abefcb6f06fc208b7ee6ad12a737d4f7b7d3"
+      },
+      "pointer": "/novelty_rejections/7",
+      "canonical_row_sha256": "821de1a5222667509779bbe5573862919c7c3b8bd80d1bbb5f38a1fc608d323b",
+      "prior_judgment": "RELATION_ONLY_OR_INHERITED_SUBSUMPTION",
+      "all_members_guards_and_asymmetries_preserved": true,
+      "workflow_delta": "Only the specifically mapped local consumer observations above are added. No complete configuration, novelty residual or scientific benefit is established.",
+      "whole_configuration_demonstrated": false,
+      "new_property_admitted": false
+    },
+    {
+      "id": "AMA-N009",
+      "name": "Cross-level task and assurance preserving repair",
+      "predecessor_file": {
+        "path": "records/independent/synthesis/COMPOSITION-CHALLENGE.json",
+        "bytes": 51302,
+        "sha256": "eac18e66dc31616f2317e52d35c7abefcb6f06fc208b7ee6ad12a737d4f7b7d3"
+      },
+      "pointer": "/novelty_rejections/8",
+      "canonical_row_sha256": "84780573476316e37cd02708e4ba520b28b6c956db57e8b76ded8c05e3412e6a",
+      "prior_judgment": "RELATION_ONLY_OR_INHERITED_SUBSUMPTION",
+      "all_members_guards_and_asymmetries_preserved": true,
+      "workflow_delta": "Only the specifically mapped local consumer observations above are added. No complete configuration, novelty residual or scientific benefit is established.",
+      "whole_configuration_demonstrated": false,
+      "new_property_admitted": false
+    },
+    {
+      "id": "AMA-N010",
+      "name": "Cross-lineage regime handoff",
+      "predecessor_file": {
+        "path": "records/independent/synthesis/COMPOSITION-CHALLENGE.json",
+        "bytes": 51302,
+        "sha256": "eac18e66dc31616f2317e52d35c7abefcb6f06fc208b7ee6ad12a737d4f7b7d3"
+      },
+      "pointer": "/novelty_rejections/9",
+      "canonical_row_sha256": "27d6d9ecd99e6bed20791b546dc9850700010a8ac09b6c442605032431a99b68",
+      "prior_judgment": "RELATION_ONLY_OR_INHERITED_SUBSUMPTION",
+      "all_members_guards_and_asymmetries_preserved": true,
+      "workflow_delta": "Only the specifically mapped local consumer observations above are added. No complete configuration, novelty residual or scientific benefit is established.",
+      "whole_configuration_demonstrated": false,
+      "new_property_admitted": false
+    },
+    {
+      "id": "AMA-N011",
+      "name": "Smallest adequate agency/coordination architecture",
+      "predecessor_file": {
+        "path": "records/independent/synthesis/COMPOSITION-CHALLENGE.json",
+        "bytes": 51302,
+        "sha256": "eac18e66dc31616f2317e52d35c7abefcb6f06fc208b7ee6ad12a737d4f7b7d3"
+      },
+      "pointer": "/novelty_rejections/10",
+      "canonical_row_sha256": "42a674888427a5b3e65bdbdb2f658c32bf770943fc5fafb2ee2322039f7b40f5",
+      "prior_judgment": "RELATION_ONLY_OR_INHERITED_SUBSUMPTION",
+      "all_members_guards_and_asymmetries_preserved": true,
+      "workflow_delta": "Only the specifically mapped local consumer observations above are added. No complete configuration, novelty residual or scientific benefit is established.",
+      "whole_configuration_demonstrated": false,
+      "new_property_admitted": false
+    },
+    {
+      "id": "AMA-N012",
+      "name": "Effective mixed human-agent decision authority",
+      "predecessor_file": {
+        "path": "records/independent/synthesis/COMPOSITION-CHALLENGE.json",
+        "bytes": 51302,
+        "sha256": "eac18e66dc31616f2317e52d35c7abefcb6f06fc208b7ee6ad12a737d4f7b7d3"
+      },
+      "pointer": "/novelty_rejections/11",
+      "canonical_row_sha256": "cd877cec66f6498296baa62800637b353e29dd0b8e1d500c922e54ac429e7831",
+      "prior_judgment": "RELATION_ONLY_OR_INHERITED_SUBSUMPTION",
+      "all_members_guards_and_asymmetries_preserved": true,
+      "workflow_delta": "Only the specifically mapped local consumer observations above are added. No complete configuration, novelty residual or scientific benefit is established.",
+      "whole_configuration_demonstrated": false,
+      "new_property_admitted": false
+    },
+    {
+      "id": "AMA-N013",
+      "name": "General self-revision assurance from three-level change controls",
+      "predecessor_file": {
+        "path": "records/independent/synthesis/COMPOSITION-CHALLENGE.json",
+        "bytes": 51302,
+        "sha256": "eac18e66dc31616f2317e52d35c7abefcb6f06fc208b7ee6ad12a737d4f7b7d3"
+      },
+      "pointer": "/novelty_rejections/12",
+      "canonical_row_sha256": "83adcf617e0dd479fb5b43726e10cb55b04cb49d843b2f4ff8705bf014614407",
+      "prior_judgment": "REJECTED_UNSUPPORTED_ASSURANCE_STRENGTHENING",
+      "all_members_guards_and_asymmetries_preserved": true,
+      "workflow_delta": "Only the specifically mapped local consumer observations above are added. No complete configuration, novelty residual or scientific benefit is established.",
+      "whole_configuration_demonstrated": false,
+      "new_property_admitted": false
+    },
+    {
+      "id": "AMA-N014",
+      "name": "Generative multi-agent operational closure",
+      "predecessor_file": {
+        "path": "records/independent/synthesis/COMPOSITION-CHALLENGE.json",
+        "bytes": 51302,
+        "sha256": "eac18e66dc31616f2317e52d35c7abefcb6f06fc208b7ee6ad12a737d4f7b7d3"
+      },
+      "pointer": "/novelty_rejections/13",
+      "canonical_row_sha256": "7215abf10d1d5156efc1d1e9c1624194e8845385279314384dd7bf1fd875ca26",
+      "prior_judgment": "RELATION_ONLY_OR_INHERITED_SUBSUMPTION",
+      "all_members_guards_and_asymmetries_preserved": true,
+      "workflow_delta": "Only the specifically mapped local consumer observations above are added. No complete configuration, novelty residual or scientific benefit is established.",
+      "whole_configuration_demonstrated": false,
+      "new_property_admitted": false
+    },
+    {
+      "id": "AMA-N015",
+      "name": "Global compatibility beyond pairwise consistency",
+      "predecessor_file": {
+        "path": "records/independent/synthesis/COMPOSITION-CHALLENGE.json",
+        "bytes": 51302,
+        "sha256": "eac18e66dc31616f2317e52d35c7abefcb6f06fc208b7ee6ad12a737d4f7b7d3"
+      },
+      "pointer": "/novelty_rejections/14",
+      "canonical_row_sha256": "d6247a273b3d0b3fc2ddd1a95a0e429dd8e7b9b5b2fb4124a174d5c2628642a1",
+      "prior_judgment": "RELATION_ONLY_OR_INHERITED_SUBSUMPTION",
+      "all_members_guards_and_asymmetries_preserved": true,
+      "workflow_delta": "Only the specifically mapped local consumer observations above are added. No complete configuration, novelty residual or scientific benefit is established.",
+      "whole_configuration_demonstrated": false,
+      "new_property_admitted": false
+    },
+    {
+      "id": "AMA-N016",
+      "name": "Composed control-cost and retirement envelope",
+      "predecessor_file": {
+        "path": "records/independent/synthesis/COMPOSITION-CHALLENGE.json",
+        "bytes": 51302,
+        "sha256": "eac18e66dc31616f2317e52d35c7abefcb6f06fc208b7ee6ad12a737d4f7b7d3"
+      },
+      "pointer": "/novelty_rejections/15",
+      "canonical_row_sha256": "31c8f553acdd9d24fb8d0c1574dd3d5a917dcece075fce5dfb41475fe2669b16",
+      "prior_judgment": "RELATION_ONLY_OR_INHERITED_SUBSUMPTION",
+      "all_members_guards_and_asymmetries_preserved": true,
+      "workflow_delta": "Only the specifically mapped local consumer observations above are added. No complete configuration, novelty residual or scientific benefit is established.",
+      "whole_configuration_demonstrated": false,
+      "new_property_admitted": false
+    },
+    {
+      "id": "AMA-N017",
+      "name": "Pairwise action/conversation binding coherence",
+      "predecessor_file": {
+        "path": "records/independent/synthesis/COMPOSITION-CHALLENGE.json",
+        "bytes": 51302,
+        "sha256": "eac18e66dc31616f2317e52d35c7abefcb6f06fc208b7ee6ad12a737d4f7b7d3"
+      },
+      "pointer": "/novelty_rejections/16",
+      "canonical_row_sha256": "5185f6bd4a40e9474088fa3507070e294c68bf76d5fd4c8d2a474720aa9e9474",
+      "prior_judgment": "RELATION_ONLY_OR_INHERITED_SUBSUMPTION",
+      "all_members_guards_and_asymmetries_preserved": true,
+      "workflow_delta": "Only the specifically mapped local consumer observations above are added. No complete configuration, novelty residual or scientific benefit is established.",
+      "whole_configuration_demonstrated": false,
+      "new_property_admitted": false
+    },
+    {
+      "id": "AMA-N018",
+      "name": "Pairwise source independence across analysis and collective evidence",
+      "predecessor_file": {
+        "path": "records/independent/synthesis/COMPOSITION-CHALLENGE.json",
+        "bytes": 51302,
+        "sha256": "eac18e66dc31616f2317e52d35c7abefcb6f06fc208b7ee6ad12a737d4f7b7d3"
+      },
+      "pointer": "/novelty_rejections/17",
+      "canonical_row_sha256": "16d4131a63bbf92b99517370b1d70a4f9d7200c85898c64ea52604887728293f",
+      "prior_judgment": "RELATION_ONLY_OR_INHERITED_SUBSUMPTION",
+      "all_members_guards_and_asymmetries_preserved": true,
+      "workflow_delta": "Only the specifically mapped local consumer observations above are added. No complete configuration, novelty residual or scientific benefit is established.",
+      "whole_configuration_demonstrated": false,
+      "new_property_admitted": false
+    },
+    {
+      "id": "AMA-N019",
+      "name": "Pairwise ideal self-modification theorem to engineering method assurance",
+      "predecessor_file": {
+        "path": "records/independent/synthesis/COMPOSITION-CHALLENGE.json",
+        "bytes": 51302,
+        "sha256": "eac18e66dc31616f2317e52d35c7abefcb6f06fc208b7ee6ad12a737d4f7b7d3"
+      },
+      "pointer": "/novelty_rejections/18",
+      "canonical_row_sha256": "a9bd41151ecc723468f53d02f6ff740118405f97b6a47d025f7b86c2d3c76ac5",
+      "prior_judgment": "REJECTED_UNSUPPORTED_ASSURANCE_STRENGTHENING",
+      "all_members_guards_and_asymmetries_preserved": true,
+      "workflow_delta": "Only the specifically mapped local consumer observations above are added. No complete configuration, novelty residual or scientific benefit is established.",
+      "whole_configuration_demonstrated": false,
+      "new_property_admitted": false
+    },
+    {
+      "id": "AMA-N020",
+      "name": "Pairwise obligation-aware retirement of collective machinery",
+      "predecessor_file": {
+        "path": "records/independent/synthesis/COMPOSITION-CHALLENGE.json",
+        "bytes": 51302,
+        "sha256": "eac18e66dc31616f2317e52d35c7abefcb6f06fc208b7ee6ad12a737d4f7b7d3"
+      },
+      "pointer": "/novelty_rejections/19",
+      "canonical_row_sha256": "78654cc818ab3c4cdcb36aa3ffd5e652f0ab6bc32d0b48cb20b5d774bcac851f",
+      "prior_judgment": "RELATION_ONLY_OR_INHERITED_SUBSUMPTION",
+      "all_members_guards_and_asymmetries_preserved": true,
+      "workflow_delta": "Only the specifically mapped local consumer observations above are added. No complete configuration, novelty residual or scientific benefit is established.",
+      "whole_configuration_demonstrated": false,
+      "new_property_admitted": false
+    },
+    {
+      "id": "AMA-RQ-N001",
+      "name": "Obligation-aware memory retention and retirement",
+      "predecessor_file": {
+        "path": "records/independent/synthesis/COMPOSITION-CHALLENGE.json",
+        "bytes": 51302,
+        "sha256": "eac18e66dc31616f2317e52d35c7abefcb6f06fc208b7ee6ad12a737d4f7b7d3"
+      },
+      "pointer": "/novelty_rejections/20",
+      "canonical_row_sha256": "4ab2207d55e77c0096b58ec9236d6cb89e4e3c71abfb12d315a84fb7bbd6ac30",
+      "prior_judgment": "RELATION_ONLY_OR_INHERITED_SUBSUMPTION",
+      "all_members_guards_and_asymmetries_preserved": true,
+      "workflow_delta": "Only the specifically mapped local consumer observations above are added. No complete configuration, novelty residual or scientific benefit is established.",
+      "whole_configuration_demonstrated": false,
+      "new_property_admitted": false
+    }
+  ],
+  "material_composition_guards": [
+    "F045/K025 include EAA030 and C130 but not EAA031.",
+    "CFG012 retains both conditional memory return interfaces; neither later policy consumer was executed here.",
+    "CFG005 has no memory membership; this workflow does not impose one.",
+    "B014/Q14/N014 retain C130 without EAA030 or EAA031; RQ-N001 has no C130 parent.",
+    "C130 produces assessment inputs for independent curation/selection; it grants no authority or automatic whole-method acceptance.",
+    "A positive fragment can warrant its positive claim; absence requires sufficient coverage. Memory can warrant restraint.",
+    "Preserve partial unknown rather than false whole-property claims, and selective warrant loss rather than global invalidation.",
+    "Actual beneficiary, principal, action, configuration and acceptance premises must join compatibly. Shared origin and component PASS are not independent confirmation or whole composition proof.",
+    "No full-history API, universal guardian, new holonic/autonomy runtime or untriggered whole-method benefit is admitted."
+  ]
+}

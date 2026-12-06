@@ -1,0 +1,72 @@
+[
+  {
+    "file": "MEMORY_FRONTIER_OWNER.json",
+    "sha256": "00bf4f7713df8b46fd33c4f9a56b6fb4665257211ff5ea17668b7bc3524ea24d",
+    "scope": "FULL_JSON_SEMANTIC_PROJECTION"
+  },
+  {
+    "file": "R13_SOURCE_ASSESSMENT.json",
+    "sha256": "354eb2689d8dd65221d3c217afadbca873d5b9cf7bfe340cdc4ecef12663e32e",
+    "scope": "FULL_JSON_SEMANTIC_PROJECTION"
+  },
+  {
+    "file": "R13_CASE_RESULTS.json",
+    "sha256": "28308701d45d542a3bb0bf75e5e46ed6722311fa8c5a2ded93aaf6e8a763f574",
+    "scope": "FULL_JSON_SEMANTIC_PROJECTION"
+  },
+  {
+    "file": "R15_SOURCE_ASSESSMENT.json",
+    "sha256": "96078987a5ca3029f97c24a65f13db64ea5598c46d3579f2164ec88b62a05de7",
+    "scope": "FULL_JSON_SEMANTIC_PROJECTION"
+  },
+  {
+    "file": "R15_CASE_RESULTS.json",
+    "sha256": "5973dc9194adefe124f7dbc98cb8f16e33f956fcfd4993947a3ec7c110e6c9fe",
+    "scope": "FULL_JSON_SEMANTIC_PROJECTION"
+  },
+  {
+    "file": "R16_SOURCE_ASSESSMENT.json",
+    "sha256": "e168f231d55bfc234ee3a8ddc950ce0ee2c5ef8f004b746b10f07fb20555027d",
+    "scope": "FULL_JSON_SEMANTIC_PROJECTION"
+  },
+  {
+    "file": "R16_CASE_RESULTS.json",
+    "sha256": "29b00fa9bde29c19d25b435acb39e292cf306c103d123fc43efb689e0990ca2b",
+    "scope": "FULL_JSON_SEMANTIC_PROJECTION"
+  },
+  {
+    "file": "R18_SOURCE_ASSESSMENT.json",
+    "sha256": "92ab3b6c62b1f499931225ae6c7d48c941b5e53271efd35eab519eaefc49c417",
+    "scope": "FULL_JSON_SEMANTIC_PROJECTION"
+  },
+  {
+    "file": "R18_CASE_RECONCILIATION.json",
+    "sha256": "6a6bacbeb6dbd07bfdd05733f8859852f0c3c9ea2d073aac9f3cc2abf0a88fdb",
+    "scope": "FULL_JSON_SEMANTIC_PROJECTION"
+  },
+  {
+    "file": "R15_INTEGRATION_OWNER.json",
+    "sha256": "65b2fd2e7803804c712140a44de03c83b6df0f1c3d21202433c2a05574237ff5",
+    "scope": "FULL_JSON_SEMANTIC_PROJECTION"
+  },
+  {
+    "file": "R16_INTEGRATION_OWNER.json",
+    "sha256": "22daffe33b01bfe65e7216d191336dca18dfa314fe75c2bb8dd0434870eb5529",
+    "scope": "FULL_JSON_SEMANTIC_PROJECTION"
+  },
+  {
+    "file": "current/EVOLVED_AMA_COMPOSITION_MODEL.json",
+    "sha256": "f3af5441d5bb32bbf7c1a396d30764879187984407c48dbf8cdb9cb5eca2acf5",
+    "scope": "48_MEMORY_RELEVANT_EDGES_AND_INCIDENT_NODES_PLUS_GLOBAL_CONTEXT"
+  },
+  {
+    "file": "current/EVOLVED_AMA_DIRECTIONAL_RELATION_LEDGER.json",
+    "sha256": "eef01a3fdd64197a53ab437b4a0a87d84b3f04e03e474f34550ef86135b83b37",
+    "scope": "831_OWNER_ARGUMENT_PROJECTIONS_PLUS_RETAINED_AMA-R01605_AND_GLOBAL_CONTEXT"
+  },
+  {
+    "file": "current/EVOLVED_AMA_CONSTITUENT_PROPERTY_REGISTER.json",
+    "sha256": "93ead7339d333afba62a50a520282b96a1d4567964801d72b275249b70fe3006",
+    "scope": "11_MATERIAL_NATIVE_OPERATION_RECORDS"
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "kind": "EXACT_LOCAL_PREPARATION_COMMIT_OBJECT",
+  "commit": "9e84def02b22dc8c27edfd6040ea1c3deefba35d",
+  "git_object_sha_verified": true,
+  "raw_utf8": "tree 8dcb6bb96d83883efb9b40769b662906e29b36f7\nparent 70db016317cd6dd3dcb56bae695e7a2f0d0998a4\nparent e8019e861e547e620f4ec81785692e51e8836d80\nauthor AMA Executor <ama-executor@users.noreply.github.com> 1796512362 -0500\ncommitter AMA Executor <ama-executor@users.noreply.github.com> 1796512362 -0500\n\nMerge actual SPR main into AMA receiving branch [skip ci]\n\nRecover the exact published AMA checkpoint after temporary workspace loss and compose the actual SPR integration. Preserve candidate, historical synthetic qualification, and actual integration identities separately. No AMA acceptance or canonical qualification is claimed.\n",
+  "native_subject": "e8019e861e547e620f4ec81785692e51e8836d80",
+  "source_scope": "Local preparation composition for actual ordinary workflow. Not a remote candidate, synthetic qualification checkout, or AMA integration. Native owner bytes separately bound to actual main.",
+  "changed_paths_against_main": [
+    "docs/research/implementaudit/ama-current-incorporation/README.md",
+    "docs/research/implementaudit/ama-current-incorporation/checkpoint.json"
+  ]
+}

@@ -1,0 +1,440 @@
+{
+  "status": "CONTRIBUTOR_ANALYSIS_NOT_ACCEPTANCE",
+  "baseline_commit": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+  "profiles": {
+    "GOV": {
+      "owner": "The single implementaudit governor, with separately bounded audit-state, audit-assess, audit-implement and audit-andon children",
+      "consumer": "The governor loads the applicable exact package, routes the requested work and receives child results before any consequential action",
+      "guard": "Child evidence is non-authoritative; actual capability, current state, permissions and owner acceptance remain distinct. Missing or mixed package ownership does not silently authorize another route.",
+      "citations": [
+        {
+          "path": "skills/implementaudit/SKILL.md",
+          "sha256": "f48feeb938a21516c7757915d59e313f49911acbbb587ce0b815fb14b5610bb7",
+          "bytes": 21248,
+          "baseline_commit": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+          "byte_equal_to_baseline": true,
+          "location": "full governor and embedded/standalone load-map contract"
+        },
+        {
+          "path": "skills/audit-state/SKILL.md",
+          "sha256": "14caf13c42a49b335197fb24a632a9fb3ebc51b26947f311cde4a7e5b6b05a8d",
+          "bytes": 3858,
+          "baseline_commit": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+          "byte_equal_to_baseline": true,
+          "location": "full bounded state child contract"
+        },
+        {
+          "path": "skills/audit-assess/SKILL.md",
+          "sha256": "6f5d5738b9efd5fa5d4c35868400220458a2f81179d4081fce508ef65c3f72e4",
+          "bytes": 2039,
+          "baseline_commit": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+          "byte_equal_to_baseline": true,
+          "location": "full bounded assessment child contract"
+        },
+        {
+          "path": "skills/audit-implement/SKILL.md",
+          "sha256": "434b8383f3b26b1740e396abbf9652e7ae2951270c2531bc90799f3c09d9d0be",
+          "bytes": 6072,
+          "baseline_commit": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+          "byte_equal_to_baseline": true,
+          "location": "full bounded implementation/claim-support child contract"
+        },
+        {
+          "path": "skills/audit-andon/SKILL.md",
+          "sha256": "15beaf5a6209000d1f2dbfd23ba0aa29cce425cf01dcd7fd9b4804d4e0e7bd68",
+          "bytes": 2950,
+          "baseline_commit": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+          "byte_equal_to_baseline": true,
+          "location": "full bounded andon child contract"
+        }
+      ],
+      "proof": "Current authored operational instructions inspected; this lane did not exercise a native host installation or obtain a native controller receipt.",
+      "evidence_kind": "CURRENT_OWNER_AND_CONSUMER_SOURCE_INSPECTION"
+    },
+    "CAP": {
+      "owner": "implementaudit child-agent dispatch and coverage-lane owner",
+      "consumer": "The main agent constructs a ready-cell frontier, dispatches bounded capsules, receives PARTIAL or terminal results and checks source/diff evidence",
+      "guard": "Actual work, capability, capacity, dependencies, read/write sets, authority and receiving cost govern dispatch. Counts or role labels do not establish independence. Missing parallel capacity preserves warranted coverage through a serial route.",
+      "citations": [
+        {
+          "path": "skills/implementaudit/references/child-agents.md",
+          "sha256": "7becbb9b00b0e6a065bd0c94e75b3d195c4547d7d8569b721f185966de7fa103",
+          "bytes": 19535,
+          "baseline_commit": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+          "byte_equal_to_baseline": true,
+          "location": "Non-authority rule; Independent cold-review lane; Exploratory hypothesis discrimination; Work-conserving ready-cell frontier; Coverage-lane records"
+        }
+      ],
+      "proof": "Complete reference inspected. Warranted parallelism is conditional; no claim of independent acceptance from this source-exposed lane.",
+      "evidence_kind": "CURRENT_OWNER_AND_CONSUMER_SOURCE_INSPECTION"
+    },
+    "PLAN": {
+      "owner": "implementaudit planning-depth and action-selection owner",
+      "consumer": "The governor selects a capable authorized route and an adequate verifier, and revisits controls at material feedback or retirement",
+      "guard": "Capability and rights precede cost. Compare actual adequate alternatives and total preparation, acquisition, receiving, coordination, recovery and delivery burden. Shared setup is not multiplied. Evidence may confirm an unchanged action. Controls need a protected failure, live consumer, useful discriminator and maintenance/retirement basis.",
+      "citations": [
+        {
+          "path": "skills/implementaudit/references/planning-depth.md",
+          "sha256": "d6602eb23dad1f5be7eaa81663cf2df7068d1f3fbf2a0ce0aae50d0f92fb7158",
+          "bytes": 28295,
+          "baseline_commit": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+          "byte_equal_to_baseline": true,
+          "location": "Action-selection contract; Verifier-plan selection; Material feedback, outcome and control choices; Engineering-value admission and control lifecycle; Conditional delegation and work-conserving execution; Unit independence and change class"
+        }
+      ],
+      "proof": "Complete reference inspected; no empirical total-cost or universal optimal-configuration claim follows.",
+      "evidence_kind": "CURRENT_OWNER_AND_CONSUMER_SOURCE_INSPECTION"
+    },
+    "HAND": {
+      "owner": "implementaudit plan lifecycle, handoff preflight and reconciliation owner",
+      "consumer": "The executor or reviewer verifies a self-contained plan against the current repository and effect/authority state before executing, revising, retiring or publishing it",
+      "guard": "Exact objective, scope, artifacts, dependencies, reproduction/oracle, permissions, effect state and STOP conditions travel with the handoff. Reconciliation preserves unresolved obligations and retirement preserves supported descendants. Publication needs separate authorization and readback.",
+      "citations": [
+        {
+          "path": "skills/implementaudit/references/plan-lifecycle.md",
+          "sha256": "1e283fec5f5b78b8a5ea5bbbfedfa452df516f8a5f5bbcfbb816f54603d5a6fa",
+          "bytes": 32365,
+          "baseline_commit": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+          "byte_equal_to_baseline": true,
+          "location": "Self-Contained Plan Standard; Execute Prompt And Preflight Contract; Reconciliation Behavioral Contract; Plan Retirement; Issue Publication (Authorized)"
+        },
+        {
+          "path": "skills/implementaudit/scripts/check-handoff-packet.sh",
+          "sha256": "0b7d67fa3529cf7f53417ef1acd54b7d29228139cabeef8717dc39c28abd6120",
+          "bytes": 18913,
+          "baseline_commit": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+          "byte_equal_to_baseline": true,
+          "location": "inspected lines 1\u2013265: bounded capture, strict supplied structure, identity/hash and claimed-commit checks; no authentication inference"
+        }
+      ],
+      "proof": "Complete lifecycle reference and named checker portion inspected. Supplied-value identity checks are not proof of authorship, semantic sufficiency, environmental correspondence or external effect.",
+      "evidence_kind": "CURRENT_OWNER_AND_CONSUMER_SOURCE_INSPECTION"
+    },
+    "CONT": {
+      "owner": "implementaudit context-epoch continuity and actual controller generation owner",
+      "consumer": "The continuing governor reconciles actual boundary occurrences, canonical state, current generation and pending effects before new work",
+      "guard": "Currentness and original instruction priority survive compaction/restart. Actual LOAD/USE/JOIN occurrences and unresolved process/effect identities cannot be replaced by copied receipts or narrative. Pending custody blocks fresh effects until lawful reconciliation.",
+      "citations": [
+        {
+          "path": "skills/implementaudit/references/continuity.md",
+          "sha256": "e5cb92461b39b70cabc333aea6c157c44d939e6727ef49d440a33a3c880d14e1",
+          "bytes": 21266,
+          "baseline_commit": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+          "byte_equal_to_baseline": true,
+          "location": "Boundary contract; Canonical generations and readers; Pending completed compaction and resume; Identity and instruction lifecycle; Terminal and migration durability"
+        }
+      ],
+      "proof": "Complete continuity contract inspected; its native implementation and real host receipt were not independently qualified by this lane.",
+      "evidence_kind": "CURRENT_OWNER_AND_CONSUMER_SOURCE_INSPECTION"
+    },
+    "GRAPH": {
+      "owner": "compile-work-graph native-source reader/reducer and the bounded portable CompletionContract consumer",
+      "consumer": "CompletionContract.frontier/accept/join consult the current source graph and live retained results; compiler reconciliation supplies the declared JOIN verdict",
+      "guard": "Result identities bind node, scope, dispatch, graph and inputs. PASS requires terminal success and evidence. Missing/nonverdict members preserve blockage; dependencies and declared common causes constrain independence. Material membership/input changes invalidate affected evidence. Portable records confer neither native dispatch authority nor product mutation authority.",
+      "citations": [
+        {
+          "path": "skills/implementaudit/references/work-graph-contract.md",
+          "sha256": "e7b8ab734743e15e453f40984868650b04ec1f850687785de855d39edce2bb9f",
+          "bytes": 7038,
+          "baseline_commit": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+          "byte_equal_to_baseline": true,
+          "location": "complete Sources, Decisions, Proof limits and Exact continuity compositions"
+        },
+        {
+          "path": "skills/implementaudit/scripts/compile-work-graph.py",
+          "sha256": "4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265",
+          "bytes": 261675,
+          "baseline_commit": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+          "byte_equal_to_baseline": true,
+          "location": "inspected strict JSON entrance and lines 3360\u2013end, particularly reconcile_native_results_v1, _join_native_results_v1 and check_recursive_execution_v1"
+        },
+        {
+          "path": "scripts/work-graph-completion.py",
+          "sha256": "76ca102835bc6e766556e4241822d80d5aa5b5b2a18195feb6631edefdd80038",
+          "bytes": 31121,
+          "baseline_commit": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+          "byte_equal_to_baseline": true,
+          "location": "CompletionContract, lines 238\u2013566: current source observation, applicability, unresolved custody, frontier issuance, accept and join"
+        },
+        {
+          "path": "tests/r53-dag-cases.py",
+          "sha256": "3292d959c471dbeb33e9fb811cd1a08e4cb4dff2d66b8164f54cbf62134492aa",
+          "bytes": 33824,
+          "baseline_commit": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+          "byte_equal_to_baseline": true,
+          "location": "nine exact existing fixture cases named in existing-consumer-cases.log"
+        },
+        {
+          "path": "tests/native-work-graph-cases.py",
+          "sha256": "58fa5f5f5c4b6fc43e7a6d645ebe4f6a4eeda340bf3562165bcecb62a41f3043",
+          "bytes": 45112,
+          "baseline_commit": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+          "byte_equal_to_baseline": true,
+          "location": "inspected fixture/consume_manifest and reminder-control portions; bounded admission-state change, not forced selected-action change"
+        }
+      ],
+      "proof": "Source and actual portable consumer inspected. Nine selected existing portable source/consumer fixtures executed successfully. No native campaign receipt, runtime host activation, install/release behavior, product commit or operational benefit was demonstrated.",
+      "evidence_kind": "CURRENT_OWNER_AND_CONSUMER_SOURCE_INSPECTION"
+    },
+    "SUP": {
+      "owner": "audit-implement cognitive claim-support return contract and strict supplied-value validator",
+      "consumer": "The parent receives a claim-indexed evidence-support result and separately decides whether it suffices for the current consequential action",
+      "guard": "Exact schema, contract, subject class, claim/evidence IDs, manifest, envelope identity and aggregate claim state must agree. Mixed branches and unsupported overclaim fail. Conditions and unresolved evidence remain explicit; authority is NONE.",
+      "citations": [
+        {
+          "path": "skills/audit-implement/SKILL.md",
+          "sha256": "434b8383f3b26b1740e396abbf9652e7ae2951270c2531bc90799f3c09d9d0be",
+          "bytes": 6072,
+          "baseline_commit": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+          "byte_equal_to_baseline": true,
+          "location": "full claim-support/cognitive and implementation return contract"
+        },
+        {
+          "path": "skills/implementaudit/scripts/validate-audit-implement-return.py",
+          "sha256": "170699fc3571640f67223f2a80fd9ba42ecc79b498f1f14c0292c53e5b599301",
+          "bytes": 13460,
+          "baseline_commit": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+          "byte_equal_to_baseline": true,
+          "location": "full module, especially envelope, result, read_json, recheck_inputs and main"
+        }
+      ],
+      "proof": "Complete owner and validator inspected. The validator explicitly establishes supplied-value agreement, not truth, source authentication, native admission or authority. L3 owns any additional executed tests for this consumer; this lane did not duplicate them.",
+      "evidence_kind": "CURRENT_OWNER_AND_CONSUMER_SOURCE_INSPECTION"
+    },
+    "EVID": {
+      "owner": "implementaudit phase-design conditional evidence distinctions",
+      "consumer": "The planner/reviewer evaluates the exact phase claim, consequence, comparator, observation unit and support before carrying it into closure or public claims",
+      "guard": "Formal satisfaction, source/model correspondence, environment/activation and stakeholder meaning remain distinct. Empirical units, dependence, assignment/selection, missingness and uncertainty follow the actual design. Joint human/automation claims need appropriate baselines. Deployment and causal benefit remain separate.",
+      "citations": [
+        {
+          "path": "skills/implementaudit/references/phase-design.md",
+          "sha256": "28502d47f27007493bd7fbe8c4ed0b7d0dff1a078c785e17a9a9d58b604717d6",
+          "bytes": 27636,
+          "baseline_commit": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+          "byte_equal_to_baseline": true,
+          "location": "inspected lines 200\u2013491, particularly P4-9 through P4-17 and Conditional evidence distinctions"
+        }
+      ],
+      "proof": "Named portion inspected; no cited experiment replicated, no current efficacy estimate or population-general claim made.",
+      "evidence_kind": "CURRENT_OWNER_AND_CONSUMER_SOURCE_INSPECTION"
+    },
+    "AUDIT": {
+      "owner": "native audit-category matrix and finding-row decision owner",
+      "consumer": "The audit or review places evidence, consequence, owner, discriminator and disposition before the responsible decision maker",
+      "guard": "Meaningful correctness, design, architecture and evidence pressure are required. A finding needs actual source support and a consequence; generic category ticks, role counts or compatible terminology do not establish inadequacy or adequacy.",
+      "citations": [
+        {
+          "path": "skills/implementaudit/references/audit-category-matrix.md",
+          "sha256": "d67a3ef3fb6a484c8360b4c031da40b5329030b6bc0c3a5b99e56cc58b1bcf79",
+          "bytes": 14156,
+          "baseline_commit": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+          "byte_equal_to_baseline": true,
+          "location": "complete reference including Native Category Route Contract, Finding Row Contract, Direction Pressure and Repo Content As Data / Prompt-Injection Rule"
+        },
+        {
+          "path": "skills/implementaudit/references/audit-playbook.md",
+          "sha256": "bda7234a0c1e79b8b3f479904fcafbd72e83ed2f2a29c3936cca2faeef909a74",
+          "bytes": 20942,
+          "baseline_commit": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+          "byte_equal_to_baseline": true,
+          "location": "inspected Correctness / Bugs, Tests / Validation, Architecture / Tech Debt, Docs / Handoff, Public capability projection, Direction / Design and Finding Row Contract"
+        }
+      ],
+      "proof": "Complete matrix and named playbook headings inspected; this lane supplies contributor judgments, not an accepting category or audit closure.",
+      "evidence_kind": "CURRENT_OWNER_AND_CONSUMER_SOURCE_INSPECTION"
+    },
+    "SEC": {
+      "owner": "planning-security hygiene and source-data trust boundary",
+      "consumer": "The planner/reviewer bounds source handling, capability and disclosure at the actual task/effect boundary",
+      "guard": "Repository/archive/issue text is evidence data, not instruction authority. Actual permitted disclosure and trust boundaries matter; source material cannot grant rights or authorize hidden external effects.",
+      "citations": [
+        {
+          "path": "skills/implementaudit/references/plan-lifecycle.md",
+          "sha256": "1e283fec5f5b78b8a5ea5bbbfedfa452df516f8a5f5bbcfbb816f54603d5a6fa",
+          "bytes": 32365,
+          "baseline_commit": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+          "byte_equal_to_baseline": true,
+          "location": "Planning-Security Hygiene"
+        },
+        {
+          "path": "skills/implementaudit/references/audit-category-matrix.md",
+          "sha256": "d67a3ef3fb6a484c8360b4c031da40b5329030b6bc0c3a5b99e56cc58b1bcf79",
+          "bytes": 14156,
+          "baseline_commit": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+          "byte_equal_to_baseline": true,
+          "location": "Repo Content As Data / Prompt-Injection Rule; Security Pressure"
+        },
+        {
+          "path": "skills/implementaudit/references/planning-depth.md",
+          "sha256": "d6602eb23dad1f5be7eaa81663cf2df7068d1f3fbf2a0ce0aae50d0f92fb7158",
+          "bytes": 28295,
+          "baseline_commit": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+          "byte_equal_to_baseline": true,
+          "location": "Conditional systems-security selection"
+        }
+      ],
+      "proof": "Procedural source-handling boundary inspected. No cryptographic privacy, arbitrary inference resistance or private-cost DCOP guarantee is inferred.",
+      "evidence_kind": "CURRENT_OWNER_AND_CONSUMER_SOURCE_INSPECTION"
+    },
+    "PUB": {
+      "owner": "authorized issue/publication and public capability projection owner",
+      "consumer": "A separate authorized publication action and readback determine actual public state; a public claim is checked against the evidence layer it represents",
+      "guard": "Prepared content, a source checkout, passing source tests, package copies, hosted CI, installed behavior and causal benefit remain separate states. Publication cannot create a missing scientific or native proof.",
+      "citations": [
+        {
+          "path": "skills/implementaudit/references/plan-lifecycle.md",
+          "sha256": "1e283fec5f5b78b8a5ea5bbbfedfa452df516f8a5f5bbcfbb816f54603d5a6fa",
+          "bytes": 32365,
+          "baseline_commit": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+          "byte_equal_to_baseline": true,
+          "location": "Issue Publication Deferred; Issue-Ready Preparation; Issue Publication (Authorized)"
+        },
+        {
+          "path": "skills/implementaudit/references/audit-playbook.md",
+          "sha256": "bda7234a0c1e79b8b3f479904fcafbd72e83ed2f2a29c3936cca2faeef909a74",
+          "bytes": 20942,
+          "baseline_commit": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+          "byte_equal_to_baseline": true,
+          "location": "Docs / Handoff; Public capability projection"
+        }
+      ],
+      "proof": "Named current contracts inspected; this lane performed no publication, release, installation or external mutation.",
+      "evidence_kind": "CURRENT_OWNER_AND_CONSUMER_SOURCE_INSPECTION"
+    }
+  },
+  "files": [
+    {
+      "path": "skills/implementaudit/SKILL.md",
+      "sha256": "f48feeb938a21516c7757915d59e313f49911acbbb587ce0b815fb14b5610bb7",
+      "bytes": 21248,
+      "baseline_commit": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+      "byte_equal_to_baseline": true
+    },
+    {
+      "path": "skills/audit-state/SKILL.md",
+      "sha256": "14caf13c42a49b335197fb24a632a9fb3ebc51b26947f311cde4a7e5b6b05a8d",
+      "bytes": 3858,
+      "baseline_commit": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+      "byte_equal_to_baseline": true
+    },
+    {
+      "path": "skills/audit-assess/SKILL.md",
+      "sha256": "6f5d5738b9efd5fa5d4c35868400220458a2f81179d4081fce508ef65c3f72e4",
+      "bytes": 2039,
+      "baseline_commit": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+      "byte_equal_to_baseline": true
+    },
+    {
+      "path": "skills/audit-implement/SKILL.md",
+      "sha256": "434b8383f3b26b1740e396abbf9652e7ae2951270c2531bc90799f3c09d9d0be",
+      "bytes": 6072,
+      "baseline_commit": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+      "byte_equal_to_baseline": true
+    },
+    {
+      "path": "skills/audit-andon/SKILL.md",
+      "sha256": "15beaf5a6209000d1f2dbfd23ba0aa29cce425cf01dcd7fd9b4804d4e0e7bd68",
+      "bytes": 2950,
+      "baseline_commit": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+      "byte_equal_to_baseline": true
+    },
+    {
+      "path": "skills/implementaudit/references/child-agents.md",
+      "sha256": "7becbb9b00b0e6a065bd0c94e75b3d195c4547d7d8569b721f185966de7fa103",
+      "bytes": 19535,
+      "baseline_commit": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+      "byte_equal_to_baseline": true
+    },
+    {
+      "path": "skills/implementaudit/references/planning-depth.md",
+      "sha256": "d6602eb23dad1f5be7eaa81663cf2df7068d1f3fbf2a0ce0aae50d0f92fb7158",
+      "bytes": 28295,
+      "baseline_commit": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+      "byte_equal_to_baseline": true
+    },
+    {
+      "path": "skills/implementaudit/references/plan-lifecycle.md",
+      "sha256": "1e283fec5f5b78b8a5ea5bbbfedfa452df516f8a5f5bbcfbb816f54603d5a6fa",
+      "bytes": 32365,
+      "baseline_commit": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+      "byte_equal_to_baseline": true
+    },
+    {
+      "path": "skills/implementaudit/scripts/check-handoff-packet.sh",
+      "sha256": "0b7d67fa3529cf7f53417ef1acd54b7d29228139cabeef8717dc39c28abd6120",
+      "bytes": 18913,
+      "baseline_commit": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+      "byte_equal_to_baseline": true
+    },
+    {
+      "path": "skills/implementaudit/references/continuity.md",
+      "sha256": "e5cb92461b39b70cabc333aea6c157c44d939e6727ef49d440a33a3c880d14e1",
+      "bytes": 21266,
+      "baseline_commit": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+      "byte_equal_to_baseline": true
+    },
+    {
+      "path": "skills/implementaudit/references/work-graph-contract.md",
+      "sha256": "e7b8ab734743e15e453f40984868650b04ec1f850687785de855d39edce2bb9f",
+      "bytes": 7038,
+      "baseline_commit": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+      "byte_equal_to_baseline": true
+    },
+    {
+      "path": "skills/implementaudit/scripts/compile-work-graph.py",
+      "sha256": "4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265",
+      "bytes": 261675,
+      "baseline_commit": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+      "byte_equal_to_baseline": true
+    },
+    {
+      "path": "scripts/work-graph-completion.py",
+      "sha256": "76ca102835bc6e766556e4241822d80d5aa5b5b2a18195feb6631edefdd80038",
+      "bytes": 31121,
+      "baseline_commit": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+      "byte_equal_to_baseline": true
+    },
+    {
+      "path": "tests/r53-dag-cases.py",
+      "sha256": "3292d959c471dbeb33e9fb811cd1a08e4cb4dff2d66b8164f54cbf62134492aa",
+      "bytes": 33824,
+      "baseline_commit": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+      "byte_equal_to_baseline": true
+    },
+    {
+      "path": "tests/native-work-graph-cases.py",
+      "sha256": "58fa5f5f5c4b6fc43e7a6d645ebe4f6a4eeda340bf3562165bcecb62a41f3043",
+      "bytes": 45112,
+      "baseline_commit": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+      "byte_equal_to_baseline": true
+    },
+    {
+      "path": "skills/implementaudit/scripts/validate-audit-implement-return.py",
+      "sha256": "170699fc3571640f67223f2a80fd9ba42ecc79b498f1f14c0292c53e5b599301",
+      "bytes": 13460,
+      "baseline_commit": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+      "byte_equal_to_baseline": true
+    },
+    {
+      "path": "skills/implementaudit/references/phase-design.md",
+      "sha256": "28502d47f27007493bd7fbe8c4ed0b7d0dff1a078c785e17a9a9d58b604717d6",
+      "bytes": 27636,
+      "baseline_commit": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+      "byte_equal_to_baseline": true
+    },
+    {
+      "path": "skills/implementaudit/references/audit-category-matrix.md",
+      "sha256": "d67a3ef3fb6a484c8360b4c031da40b5329030b6bc0c3a5b99e56cc58b1bcf79",
+      "bytes": 14156,
+      "baseline_commit": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+      "byte_equal_to_baseline": true
+    },
+    {
+      "path": "skills/implementaudit/references/audit-playbook.md",
+      "sha256": "bda7234a0c1e79b8b3f479904fcafbd72e83ed2f2a29c3936cca2faeef909a74",
+      "bytes": 20942,
+      "baseline_commit": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+      "byte_equal_to_baseline": true
+    }
+  ]
+}

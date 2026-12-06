@@ -1,0 +1,137 @@
+{
+  "scope": "Exact original L1 nine-member source recovery; no historic code execution or new science",
+  "retrieved_at_utc": "2026-12-05T21:05:01.774022+00:00",
+  "transfer": {
+    "name": "EVOLVED_ALL_TRIFECTAS_COHORT_B_TRANSFER_20261110_v1.zip",
+    "bytes": 49141145,
+    "sha256": "7de551e3f851abb128b8bcd54c2f64026b893315969d1c7616179e449e9e9a61",
+    "library_file_id": "libfile_faa898e8516c8191b8602b319fd41cc2",
+    "file_id": "file_00000000a29c8212acb67e4b66326611"
+  },
+  "source_index_row": {
+    "unit_id": "AMA-L1",
+    "packet_path": "payload/inputs/repository/cacfe97da7656b472bf4f11e50c9d106a6c3f92a/docs/research/genealogy/ama/evolved-autonomous-agents/packet/EVOLVED_AUTONOMOUS_AGENTS_FROZEN_PACKET.zip",
+    "bytes": 412040,
+    "sha256": "009b37693541d387a2d65c281815731a05423b31fae298a9c6c99ad069e87769",
+    "repository_ref": "cacfe97da7656b472bf4f11e50c9d106a6c3f92a",
+    "repository_path": "docs/research/genealogy/ama/evolved-autonomous-agents/packet/EVOLVED_AUTONOMOUS_AGENTS_FROZEN_PACKET.zip",
+    "source_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/cacfe97da7656b472bf4f11e50c9d106a6c3f92a/docs/research/genealogy/ama/evolved-autonomous-agents/packet/EVOLVED_AUTONOMOUS_AGENTS_FROZEN_PACKET.zip",
+    "git_blob_sha1": "4e897094744a827de48f195005698266efe80747",
+    "member_count": 9,
+    "member_bytes": 2696278,
+    "members": [
+      {
+        "path": "EVOLVED_AUTONOMOUS_AGENTS_FROZEN_REPORT.md",
+        "bytes": 357659,
+        "sha256": "f28c1980e2fc39a22906a9033c777fcbccfbb4565f06dd347102da65ce204ca8",
+        "nested_original_archive": false
+      },
+      {
+        "path": "EVOLVED_AUTONOMOUS_AGENTS_PROPERTY_LEDGER.json",
+        "bytes": 1319756,
+        "sha256": "f3e41e27ef00d6de747ad51d321ae8e0b0498623344f93649a99b1ad5cc286c9",
+        "nested_original_archive": false
+      },
+      {
+        "path": "EVOLVED_AUTONOMOUS_AGENTS_SOURCE_TABLE.json",
+        "bytes": 217395,
+        "sha256": "333f161ada6d11c33c610500fc9ff21b985e58eb18f334dee11ec34833de453f",
+        "nested_original_archive": false
+      },
+      {
+        "path": "EVOLVED_AUTONOMOUS_AGENTS_AUDIT_INTAKE.md",
+        "bytes": 461457,
+        "sha256": "2648936d940defadfc2a1765e2bb0f91a90e52a969ef305dc25cdf9b2840227c",
+        "nested_original_archive": false
+      },
+      {
+        "path": "EVOLVED_AUTONOMOUS_AGENTS_PUBLIC_DOCUMENTATION_INTAKE.md",
+        "bytes": 10781,
+        "sha256": "5593cfe0bc1e4d5858636a7a16ea1b6b1b8a9765cef06bde4b470e6aff3c9c12",
+        "nested_original_archive": false
+      },
+      {
+        "path": "EVOLVED_AUTONOMOUS_AGENTS_SYNTHESIS_INTAKE.md",
+        "bytes": 173264,
+        "sha256": "fe0617e77505d5a0a3f1cedb57997f8e300c082ce0fa12b2980f659fb3b303b0",
+        "nested_original_archive": false
+      },
+      {
+        "path": "EVOLVED_AUTONOMOUS_AGENTS_COMPOSITION_MODEL.json",
+        "bytes": 97057,
+        "sha256": "a0c6ee0f81f1b8947287240902367ca7c2683bf36558f5f4e2f00a1decc0a84c",
+        "nested_original_archive": false
+      },
+      {
+        "path": "EVOLVED_AUTONOMOUS_AGENTS_RESEARCH_COVERAGE.json",
+        "bytes": 44647,
+        "sha256": "1fb127d78d76becb00bec0fcda803fd83c2a54cd67e2711a99a166f37ee2b6a5",
+        "nested_original_archive": false
+      },
+      {
+        "path": "EVOLVED_AUTONOMOUS_AGENTS_FROZEN_MANIFEST.json",
+        "bytes": 14262,
+        "sha256": "60ee322e067d821bb608adb068ff17c085b707f37bad62ad70430ad60c0581f2",
+        "nested_original_archive": false
+      }
+    ],
+    "meaning": "Exact selected historical source, not common-standard requalification; embedded ancestors remain ancestry."
+  },
+  "independent_r2_review_native_members_match": true,
+  "received_members": [
+    {
+      "member": "EVOLVED_AUTONOMOUS_AGENTS_FROZEN_REPORT.md",
+      "bytes": 357659,
+      "sha256": "f28c1980e2fc39a22906a9033c777fcbccfbb4565f06dd347102da65ce204ca8",
+      "local_path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1-original/EVOLVED_AUTONOMOUS_AGENTS_FROZEN_REPORT.md"
+    },
+    {
+      "member": "EVOLVED_AUTONOMOUS_AGENTS_PROPERTY_LEDGER.json",
+      "bytes": 1319756,
+      "sha256": "f3e41e27ef00d6de747ad51d321ae8e0b0498623344f93649a99b1ad5cc286c9",
+      "local_path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1-original/EVOLVED_AUTONOMOUS_AGENTS_PROPERTY_LEDGER.json"
+    },
+    {
+      "member": "EVOLVED_AUTONOMOUS_AGENTS_SOURCE_TABLE.json",
+      "bytes": 217395,
+      "sha256": "333f161ada6d11c33c610500fc9ff21b985e58eb18f334dee11ec34833de453f",
+      "local_path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1-original/EVOLVED_AUTONOMOUS_AGENTS_SOURCE_TABLE.json"
+    },
+    {
+      "member": "EVOLVED_AUTONOMOUS_AGENTS_AUDIT_INTAKE.md",
+      "bytes": 461457,
+      "sha256": "2648936d940defadfc2a1765e2bb0f91a90e52a969ef305dc25cdf9b2840227c",
+      "local_path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1-original/EVOLVED_AUTONOMOUS_AGENTS_AUDIT_INTAKE.md"
+    },
+    {
+      "member": "EVOLVED_AUTONOMOUS_AGENTS_PUBLIC_DOCUMENTATION_INTAKE.md",
+      "bytes": 10781,
+      "sha256": "5593cfe0bc1e4d5858636a7a16ea1b6b1b8a9765cef06bde4b470e6aff3c9c12",
+      "local_path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1-original/EVOLVED_AUTONOMOUS_AGENTS_PUBLIC_DOCUMENTATION_INTAKE.md"
+    },
+    {
+      "member": "EVOLVED_AUTONOMOUS_AGENTS_SYNTHESIS_INTAKE.md",
+      "bytes": 173264,
+      "sha256": "fe0617e77505d5a0a3f1cedb57997f8e300c082ce0fa12b2980f659fb3b303b0",
+      "local_path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1-original/EVOLVED_AUTONOMOUS_AGENTS_SYNTHESIS_INTAKE.md"
+    },
+    {
+      "member": "EVOLVED_AUTONOMOUS_AGENTS_COMPOSITION_MODEL.json",
+      "bytes": 97057,
+      "sha256": "a0c6ee0f81f1b8947287240902367ca7c2683bf36558f5f4e2f00a1decc0a84c",
+      "local_path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1-original/EVOLVED_AUTONOMOUS_AGENTS_COMPOSITION_MODEL.json"
+    },
+    {
+      "member": "EVOLVED_AUTONOMOUS_AGENTS_RESEARCH_COVERAGE.json",
+      "bytes": 44647,
+      "sha256": "1fb127d78d76becb00bec0fcda803fd83c2a54cd67e2711a99a166f37ee2b6a5",
+      "local_path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1-original/EVOLVED_AUTONOMOUS_AGENTS_RESEARCH_COVERAGE.json"
+    },
+    {
+      "member": "EVOLVED_AUTONOMOUS_AGENTS_FROZEN_MANIFEST.json",
+      "bytes": 14262,
+      "sha256": "60ee322e067d821bb608adb068ff17c085b707f37bad62ad70430ad60c0581f2",
+      "local_path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1-original/EVOLVED_AUTONOMOUS_AGENTS_FROZEN_MANIFEST.json"
+    }
+  ]
+}

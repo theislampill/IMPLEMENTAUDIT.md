@@ -1,0 +1,15 @@
+{
+  "recorded_at_utc": "2026-12-06T04:32:59.155887+00:00",
+  "source": "Fresh isolated clone of the authorized repository",
+  "actual_remote_main": "e8019e861e547e620f4ec81785692e51e8836d80",
+  "actual_remote_ama": "70db016317cd6dd3dcb56bae695e7a2f0d0998a4",
+  "restored_exact_local_preparation_commit": "9e84def02b22dc8c27edfd6040ea1c3deefba35d",
+  "restored_tree": "8dcb6bb96d83883efb9b40769b662906e29b36f7",
+  "source_record": "records/receipts/local-composition-exact-object.json",
+  "changed_paths_against_main": [
+    "docs/research/implementaudit/ama-current-incorporation/README.md",
+    "docs/research/implementaudit/ama-current-incorporation/checkpoint.json"
+  ],
+  "remote_mutation": false,
+  "repeat_qualification": false
+}

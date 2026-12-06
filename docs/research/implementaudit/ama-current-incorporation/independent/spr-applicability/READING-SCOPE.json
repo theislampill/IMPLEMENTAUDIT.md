@@ -1,0 +1,99 @@
+{
+  "schema": "ama.spr-applicability.reading-scope.v1",
+  "reviewer": "/root/ama_spr_applicability",
+  "baseline": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+  "merge": "e8019e861e547e620f4ec81785692e51e8836d80",
+  "merge_tree": "10add80dd026b95bb15c5c4931fca5d66cb3c10c",
+  "complete_tree_receiving": {
+    "baseline_blob_files": 5125,
+    "merge_blob_files": 5420,
+    "truncated": false,
+    "complete_changed_file_count": 322,
+    "pr340_paginated_changed_filenames": 322
+  },
+  "changed_code_receiving": {
+    "paths": [
+      "scripts/check-durable-identities.py",
+      "scripts/check-helper-reachability.sh",
+      "scripts/check-public-claim-boundaries.sh",
+      "scripts/portal-event-capture.py",
+      "skills/implementaudit/references/identity-namespaces.json",
+      "skills/implementaudit/scripts/resolve-durable-identity.py",
+      "tests/docs-portal.test.sh",
+      "tests/durable-identity-contract.test.sh",
+      "tests/work-graph-verifier-cases.py"
+    ],
+    "full_baseline_current_payloads_received": true,
+    "exact_patch_reconstruction": "9/9 exact before-to-after reconstructions",
+    "tree_identity_and_utf8_length_correspondence": "9/9 baseline and9/9 current",
+    "semantic_read_scope": "All9 complete patches; full current durable resolver, registry, durable scanner and public-claim checker; affected helper route/run_python context; portal profile/source-selection/request-validation/capture/restored-record consumer context; changed tests and surrounding affected sections. Full171KB verifier file was fetched and patch reconstruction checked; unrelated test bodies were not claimed as semantically reviewed."
+  },
+  "changed_instruction_receiving": {
+    "reader": "/root/ama_spr_applicability/instruction_effects",
+    "receiptKey": "AMA-SPR-INSTRUCTION-APPLICABILITY-RECEIPT",
+    "fullCurrentContextsReceived": true,
+    "instructionPaths": [
+      {
+        "path": "skills/implementaudit/references/audit-playbook.md",
+        "delta": "+8/-0",
+        "semantic": "Tests/Validation conditionally invokes phase-design evidence distinctions for material identification/semantic-transfer/domain-requirement/whole-result judgments, even without a phase plan; preserves packet ceiling and cheap direct checks."
+      },
+      {
+        "path": "skills/implementaudit/references/phase-design.md",
+        "delta": "+59/-0",
+        "semantic": "Bind receiving question; qualify transformations by question; separate conformance/domain premises/requirement/entitled acceptance; preserve partial results; require compatible whole witness in common domain; keep conditional scope, existing JOIN owners and historical boundaries."
+      },
+      {
+        "path": "skills/implementaudit/references/planning-depth.md",
+        "delta": "+7/-2",
+        "semantic": "Initial decisions as well as successor reuse require nonempty admissible family; empty family requires premise reconciliation, while only receiving-question/common-lawful-action distinction need be identified."
+      },
+      {
+        "path": "skills/implementaudit/references/transcript-contract.md",
+        "delta": "+8/-0",
+        "semantic": "Material identification/semantic-transfer/requirement/joint-support receiving uses phase distinctions within admitted read boundary; claim-level partials/gaps remain; summary state is not whole witness; missing evidence goes to governor, transport and mechanical bypass unchanged."
+      }
+    ],
+    "actualConsumersReadByReviewer": [
+      "skills/implementaudit/SKILL.md",
+      "skills/audit-implement/SKILL.md",
+      "skills/implementaudit/scripts/check-authorization-binding.sh",
+      "skills/implementaudit/scripts/validate-audit-implement-return.py"
+    ],
+    "actualConsumerSelectionsReadByReviewer": [
+      "skills/implementaudit/templates/PROTOCOL.md authorization/continuity sections"
+    ],
+    "finding": "No additional defect established in four instructional changes; existing revoked-authority and irrelevant-shaped-return observations require real governor-composition challenge.",
+    "original_receipt_export": {
+      "status": "UNAVAILABLE_TRANSIENT_STORE_KEY",
+      "original_receipt_exported": false,
+      "attempt_count": 1,
+      "details": "INSTRUCTION-CHILD-EXPORT-STATUS.json",
+      "available_record": "INSTRUCTION-CHILD-DELIVERED-REVIEW.md",
+      "available_record_provenance": "Parent-authored transcription of the previously delivered review; not an exact original machine-receipt export."
+    }
+  },
+  "unchanged_diagnostic_owner_selection": {
+    "path": "skills/implementaudit/references/repo-state-comparison.md",
+    "blob": "2c2ed7f53c6082d20893dcbc40fdbc0c176703e8",
+    "bytes": 51601,
+    "received_selection": "Helper-route declarations and complete Durable identity diagnostic / Native work graph diagnostic sections; source remained identical."
+  },
+  "bwp_receiving": {
+    "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/325#issuecomment-7446476959",
+    "full_body_received": true,
+    "reproduced": false,
+    "source_scope": "Original0fd occurrence and unchanged owner identity correspondence;2demonstrated/0implemented as reported."
+  },
+  "scope": "AMA EAA70,EMAS76,EAOSE132 and synthesis; existing one governor/four children; completedLAW/CSS/SSD/SSS/DRF retained with limits; #281,DG18,R0034 separate and excluded.",
+  "nonclaims": [
+    "Fresh execution on merged source",
+    "Tests or scientific investigations rerun",
+    "Current host/native activation",
+    "Physical revocation",
+    "Final-main canonical terminal receiving",
+    "Whole-repo adequacy",
+    "Any acceptance act"
+  ],
+  "persistence": "Source review completed using GitHub read-only access while filesystem offline. Existing receipts persisted only after recovery. Root owns current checkout restoration; this receipt remains remote-source-bound."
+}

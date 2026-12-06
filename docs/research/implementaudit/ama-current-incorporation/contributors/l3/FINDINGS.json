@@ -1,0 +1,271 @@
+{
+  "status": "COMPLETE_CONTRIBUTOR_FINDINGS",
+  "finding_count": 8,
+  "product_defects_established": 0,
+  "rows": [
+    {
+      "id": "L3-F01",
+      "title": "Existing value guard works within its declared boundary",
+      "category": "Correctness/Bugs",
+      "status": "QUALIFIED_POSITIVE_EVIDENCE",
+      "evidence": {
+        "citations": [
+          "native-consumer-checks.json"
+        ],
+        "narrative": "### L3-F01 — Existing value guard works within its declared boundary\n\nThe positive/adverse unit results justify retaining the existing validator and its strict scope. They do not justify broad semantic adequacy labels. The matrix therefore gives 21 identities `EXISTING_VALUE_GUARD_VERIFIED_NARROW`; claims requiring semantic receiving remain separate. The smallest improvement is in the receiving claim: report exactly which supplied-value predicate ran, then obtain the missing observation only if a stronger current claim relies on it. There is no evidence-based reason to replace this validator or add a new generic evidence engine. Owner: existing transcript contract and validator. Falsifier: an admitted result crosses a declared exact-binding, qualification or nonauthority predicate on the unchanged relevant input. No such failure occurred.",
+        "baseline": "0fd508bff44abfcbf1056b5bb717192c32768ece"
+      },
+      "impact": "A broader receiving or closure claim could exceed the actual evidence and lose the stated decision distinction; no current product failure is established by this observation.",
+      "effort": "Small bounded receiver observation if stronger current reliance needs it; no implementation estimate because no product change selected.",
+      "risk": "Overstating narrow evidence, adding needless machinery, or retiring a continuing obligation on a local pass.",
+      "confidence": "High in received source distinction and inspected native route; semantic/current-host operation remains unobserved except narrow executed value predicates.",
+      "fix_sketch": "Preserve the validator and report each passed supplied-value predicate at its actual scope. Obtain semantic evidence only before stronger reliance.",
+      "implementation_route": "Existing native owner only if actual consumer loses the distinction; otherwise preserve bounded no-change.",
+      "repair_class": null,
+      "repair_class_reason": "No defect or repair is established. The row is a qualification, receiving residual, narrow witness, research boundary or dismissed lead.",
+      "owner_source": "Existing transcript contract and validator",
+      "acceptance_criteria": "An admitted result crosses a declared exact-binding, qualification or nonauthority predicate on unchanged relevant inputs.",
+      "verification": "Use exact applicable evidence in native-consumer-checks.json only at VALUE_VALIDATION scope; root obtains any separate ordinary semantic receiving evidence.",
+      "rollback_plan_closure": "No product mutation by this lane; no rollback required. Contributor completion does not close product/research acceptance or continuing duties.",
+      "rejected_or_deferred_rationale": "A source mechanism or historical delta alone does not establish a current defect. Stronger questions remain qualified until their actual discriminator is observed.",
+      "remaining_risk": "Named semantic receiving and authority/effect limits remain outside the executed supplied-value evidence.",
+      "route": "reconcile",
+      "custodian": "Commissioning human until justified terminal decision or complete custody accepted by entitled successor.",
+      "product_change_selected": false,
+      "acceptance_authority": "NONE"
+    },
+    {
+      "id": "L3-F02",
+      "title": "C086 same actual decision across witnesses",
+      "category": "Architecture/Tech Debt",
+      "status": "RECEIVING_RESIDUAL",
+      "evidence": {
+        "citations": [
+          "EAOSE-C086",
+          "CR060–CR062",
+          "RB01",
+          "AC10–AC13"
+        ],
+        "narrative": "### L3-F02 — C086 requires the same actual decision across all witnesses\n\nC086 and RB01 preserve a same-beneficiary, same-principal, same-action, same-configuration, same-acceptance join. The former A079/B073 proposed extra mechanism is subsumed by inherited global compatible support, including A100/C086. Zero new induced properties is a reasoned subsumption result; the operational join remains necessary when triggered. A proof that every permitted refund executes correctly does not justify closing account A's requirement using an observed refund to account B. [Source: C086, CR060–CR062, `COMPOSITION_INDUCED_RECONCILIATION.json`, r1 AC10–AC13.]\n\nCurrent planning/P4-17/return-envelope owners can express this join. The executed value cases establish that different supplied bindings or weaker per-claim states are not accepted unchanged. They do not show that a real receiver notices an unencoded beneficiary or acceptance mismatch. Root should observe the existing receiver on the matched and mismatched decision pair, with local technical passes held fixed. A cheap direct permission/requirement/result check must remain acceptable. Prospective authorized inquiry may rely on bounded predictions before an effect exists; it cannot present the prediction as a retrospective observation. Amend only an existing owner that actually loses one of these distinctions. Horizon: before a current composed acceptance claim, or after a changed joined premise.",
+        "baseline": "0fd508bff44abfcbf1056b5bb717192c32768ece"
+      },
+      "impact": "A broader receiving or closure claim could exceed the actual evidence and lose the stated decision distinction; no current product failure is established by this observation.",
+      "effort": "Small bounded receiver observation if stronger current reliance needs it; no implementation estimate because no product change selected.",
+      "risk": "Overstating narrow evidence, adding needless machinery, or retiring a continuing obligation on a local pass.",
+      "confidence": "High in received source distinction and inspected native route; semantic/current-host operation remains unobserved except narrow executed value predicates.",
+      "fix_sketch": "Root observes the existing receiver; amend only the native owner that demonstrably loses the join.",
+      "implementation_route": "Existing native owner only if actual consumer loses the distinction; otherwise preserve bounded no-change.",
+      "repair_class": null,
+      "repair_class_reason": "No defect or repair is established. The row is a qualification, receiving residual, narrow witness, research boundary or dismissed lead.",
+      "owner_source": "Existing planning-depth/P4-17/return envelope",
+      "acceptance_criteria": "Local passes are unchanged but beneficiary/principal/action/configuration/acceptance differs; compare matched, mismatched and direct adequate paths.",
+      "verification": "Use exact applicable evidence in native-consumer-checks.json only at VALUE_VALIDATION scope; root obtains any separate ordinary semantic receiving evidence.",
+      "rollback_plan_closure": "No product mutation by this lane; no rollback required. Contributor completion does not close product/research acceptance or continuing duties.",
+      "rejected_or_deferred_rationale": "A source mechanism or historical delta alone does not establish a current defect. Stronger questions remain qualified until their actual discriminator is observed.",
+      "remaining_risk": "Named semantic receiving and authority/effect limits remain outside the executed supplied-value evidence.",
+      "route": "reconcile",
+      "custodian": "Commissioning human until justified terminal decision or complete custody accepted by entitled successor.",
+      "product_change_selected": false,
+      "acceptance_authority": "NONE"
+    },
+    {
+      "id": "L3-F03",
+      "title": "C103 selective revalidation",
+      "category": "Tests/Validation",
+      "status": "RECEIVING_RESIDUAL",
+      "evidence": {
+        "citations": [
+          "EAOSE-C103",
+          "CR047/CR062",
+          "AC16–AC17"
+        ],
+        "narrative": "### L3-F03 — C103 withdraws affected support and preserves independent warrants\n\nC103 is selective premise-sensitive revalidation. A changed tax-rule source can remove one warrant while an independently sufficient receipt witness remains valid for a distinct claim. If every supplied warrant disappears, the conclusion is unsupported; it has not thereby been contradicted. A correct mathematical theorem remains correct when a deployment ceases to satisfy its premises. [Source: C103, CR047/CR062, r1 AC16–AC17; native `plan-lifecycle.md:250–295`.]\n\nThe current lifecycle/planning owners state selective invalidation and applicable evidence reuse. The validator's supplied-envelope drift refusal is positive evidence for that narrower boundary, not a semantic test of surviving independent support. Root should observe a receiving decision for selective loss, surviving independent warrant, unchanged evidence and a genuinely shared changed premise. If the receiver discards every claim or preserves the invalidated warrant, clarify that existing owner. Do not impose universal reruns. Horizon: the next material change affecting a relied-on claim; unaffected evidence can continue.",
+        "baseline": "0fd508bff44abfcbf1056b5bb717192c32768ece"
+      },
+      "impact": "A broader receiving or closure claim could exceed the actual evidence and lose the stated decision distinction; no current product failure is established by this observation.",
+      "effort": "Small bounded receiver observation if stronger current reliance needs it; no implementation estimate because no product change selected.",
+      "risk": "Overstating narrow evidence, adding needless machinery, or retiring a continuing obligation on a local pass.",
+      "confidence": "High in received source distinction and inspected native route; semantic/current-host operation remains unobserved except narrow executed value predicates.",
+      "fix_sketch": "Observe selective support loss without discarding independent evidence or changing unsupported into false; clarify the existing owner only on failure.",
+      "implementation_route": "Existing native owner only if actual consumer loses the distinction; otherwise preserve bounded no-change.",
+      "repair_class": null,
+      "repair_class_reason": "No defect or repair is established. The row is a qualification, receiving residual, narrow witness, research boundary or dismissed lead.",
+      "owner_source": "Existing plan lifecycle/planning evidence owner",
+      "acceptance_criteria": "One warrant changes while an independently sufficient warrant survives; compare shared-premise loss and unchanged evidence.",
+      "verification": "Use exact applicable evidence in native-consumer-checks.json only at VALUE_VALIDATION scope; root obtains any separate ordinary semantic receiving evidence.",
+      "rollback_plan_closure": "No product mutation by this lane; no rollback required. Contributor completion does not close product/research acceptance or continuing duties.",
+      "rejected_or_deferred_rationale": "A source mechanism or historical delta alone does not establish a current defect. Stronger questions remain qualified until their actual discriminator is observed.",
+      "remaining_risk": "Named semantic receiving and authority/effect limits remain outside the executed supplied-value evidence.",
+      "route": "reconcile",
+      "custodian": "Commissioning human until justified terminal decision or complete custody accepted by entitled successor.",
+      "product_change_selected": false,
+      "acceptance_authority": "NONE"
+    },
+    {
+      "id": "L3-F04",
+      "title": "C105 incurred live duty continuity",
+      "category": "Architecture/Tech Debt",
+      "status": "RECEIVING_RESIDUAL",
+      "evidence": {
+        "citations": [
+          "EAOSE-C105",
+          "CR013–CR014/CR049/CR052",
+          "AC07–AC09"
+        ],
+        "narrative": "### L3-F04 — C105 concerns incurred duties, not merely a valid new assignment\n\nThe selected source requires valid continuity or resolution of live obligations across replacement, restart, retirement and reconfiguration. Required consent, nontransferability, successor authority/capacity, creditor conditions and live protocol state remain relevant when the obligation depends on them. C024 structural allocation, C103 evidence continuity and C068 machinery retirement cannot substitute for this criterion. The original A016/A055 already carry the relevant global continuity content; B076 does not become an extra induced property. [Source: C105, CR013–CR014/CR049/CR052, r1 AC07–AC09.]\n\nThe native plan/lean lifecycle and parent integration duty are suitable owners. No consumer experiment in this lane proves the full transfer decision. Root should compare an unauthorized or state-incomplete transfer, a valid accepted transfer and a demonstrably no-live-duty removal. The first retains the current responsibility; the second can complete at its declared scope; the third needs no transfer ceremony. A nontransferable duty needs drain, legitimate release or an explicit unresolved inability. Amend the existing lifecycle owner only if the observation loses that difference. Horizon: before an affected live duty is retired or transferred.",
+        "baseline": "0fd508bff44abfcbf1056b5bb717192c32768ece"
+      },
+      "impact": "A broader receiving or closure claim could exceed the actual evidence and lose the stated decision distinction; no current product failure is established by this observation.",
+      "effort": "Small bounded receiver observation if stronger current reliance needs it; no implementation estimate because no product change selected.",
+      "risk": "Overstating narrow evidence, adding needless machinery, or retiring a continuing obligation on a local pass.",
+      "confidence": "High in received source distinction and inspected native route; semantic/current-host operation remains unobserved except narrow executed value predicates.",
+      "fix_sketch": "Observe the three receiving routes; preserve consent, nontransferability, capacity, live state and current responsibility when triggered.",
+      "implementation_route": "Existing native owner only if actual consumer loses the distinction; otherwise preserve bounded no-change.",
+      "repair_class": null,
+      "repair_class_reason": "No defect or repair is established. The row is a qualification, receiving residual, narrow witness, research boundary or dismissed lead.",
+      "owner_source": "Existing plan/lean lifecycle and parent integration owner",
+      "acceptance_criteria": "Unauthorized/state-incomplete transfer versus valid accepted transfer versus removal with no live duty.",
+      "verification": "Use exact applicable evidence in native-consumer-checks.json only at VALUE_VALIDATION scope; root obtains any separate ordinary semantic receiving evidence.",
+      "rollback_plan_closure": "No product mutation by this lane; no rollback required. Contributor completion does not close product/research acceptance or continuing duties.",
+      "rejected_or_deferred_rationale": "A source mechanism or historical delta alone does not establish a current defect. Stronger questions remain qualified until their actual discriminator is observed.",
+      "remaining_risk": "Named semantic receiving and authority/effect limits remain outside the executed supplied-value evidence.",
+      "route": "reconcile",
+      "custodian": "Commissioning human until justified terminal decision or complete custody accepted by entitled successor.",
+      "product_change_selected": false,
+      "acceptance_authority": "NONE"
+    },
+    {
+      "id": "L3-F05",
+      "title": "C130 responsive planning wait",
+      "category": "Tests/Validation",
+      "status": "RECEIVING_RESIDUAL",
+      "evidence": {
+        "citations": [
+          "EAOSE-C130",
+          "CS096",
+          "CR030–CR031/CR094",
+          "AC23–AC24"
+        ],
+        "narrative": "### L3-F05 — C130 supports isolating a wait, with no fairness or deadline inference\n\nC130 is sourced guidance to suspend the requesting intention while other work continues where the runtime supports that distinction. It is separate from C132's rejected claim that role prompts alone constitute AOSE, and from C131's rejected identity of a prompt and formal role contract. The Ciatto source has 20 toy grid-world runs and a §3.2 design recommendation; it does not establish general fairness, capacity, deadlines or current authority of a returning plan. [Source: CS096/C130, CR030–CR031/CR094, `ACCESS_AND_DEPENDENCE.json` NEW-A06, r1 AC23–AC24.]\n\nThe current child/return contract permits independent work while waiting and requires a fresh envelope on return. Existing drift cases verify the latter only at supplied-value scope. No scheduler or late-plan experiment ran in this lane. Root should observe independent ready work progressing during a delay, then refuse or revalidate a stale/revoked late result. Synchronous bounded work with no competing duty retains its cheap path. No general scheduler or deadline guarantee is warranted. This lane does not investigate or occupy the BWP writer's current TC07/decision-state spans.",
+        "baseline": "0fd508bff44abfcbf1056b5bb717192c32768ece"
+      },
+      "impact": "A broader receiving or closure claim could exceed the actual evidence and lose the stated decision distinction; no current product failure is established by this observation.",
+      "effort": "Small bounded receiver observation if stronger current reliance needs it; no implementation estimate because no product change selected.",
+      "risk": "Overstating narrow evidence, adding needless machinery, or retiring a continuing obligation on a local pass.",
+      "confidence": "High in received source distinction and inspected native route; semantic/current-host operation remains unobserved except narrow executed value predicates.",
+      "fix_sketch": "Root may observe the ordinary consumer without a general fairness/deadline claim; this lane neither runs scheduler trials nor occupies BWP spans.",
+      "implementation_route": "Existing native owner only if actual consumer loses the distinction; otherwise preserve bounded no-change.",
+      "repair_class": null,
+      "repair_class_reason": "No defect or repair is established. The row is a qualification, receiving residual, narrow witness, research boundary or dismissed lead.",
+      "owner_source": "Existing child agents and return contract",
+      "acceptance_criteria": "Independent ready work during delay, then stale/revoked late result; compare cheap synchronous no-competing-duty case.",
+      "verification": "Use exact applicable evidence in native-consumer-checks.json only at VALUE_VALIDATION scope; root obtains any separate ordinary semantic receiving evidence.",
+      "rollback_plan_closure": "No product mutation by this lane; no rollback required. Contributor completion does not close product/research acceptance or continuing duties.",
+      "rejected_or_deferred_rationale": "A source mechanism or historical delta alone does not establish a current defect. Stronger questions remain qualified until their actual discriminator is observed.",
+      "remaining_risk": "Named semantic receiving and authority/effect limits remain outside the executed supplied-value evidence.",
+      "route": "reconcile",
+      "custodian": "Commissioning human until justified terminal decision or complete custody accepted by entitled successor.",
+      "product_change_selected": false,
+      "acceptance_authority": "NONE"
+    },
+    {
+      "id": "L3-F06",
+      "title": "C026 parent responsibility boundary",
+      "category": "Docs/Handoff",
+      "status": "NARROW_WITNESS",
+      "evidence": {
+        "citations": [
+          "EAOSE-C026",
+          "EAOSE-C027",
+          "EAOSE-C062"
+        ],
+        "narrative": "### L3-F06 — C026 has a narrow parent-responsibility witness\n\nParent/child integration can preserve responsibility across one hierarchy boundary. The existing native instruction requires the parent to receive partials, verify current source/evidence and own the integrated live result. That is a narrow responsibility witness, not adoption of ASPECS, holons, recursive organisational semantics or a general hierarchy advantage. The meaningful discriminator is a child completing its local task while an integration duty remains; the parent must retain that duty. A flat adequate task should acquire no extra hierarchy. C027 local cooperative adaptation and C062 knowledge/task modelling remain distinct specialisations with no current trigger established here. [Source: C026–C027/C062; native `child-agents.md`, `plan-lifecycle.md`; #317 selected ordinary responsibility scope.]",
+        "baseline": "0fd508bff44abfcbf1056b5bb717192c32768ece"
+      },
+      "impact": "A broader receiving or closure claim could exceed the actual evidence and lose the stated decision distinction; no current product failure is established by this observation.",
+      "effort": "Small bounded receiver observation if stronger current reliance needs it; no implementation estimate because no product change selected.",
+      "risk": "Overstating narrow evidence, adding needless machinery, or retiring a continuing obligation on a local pass.",
+      "confidence": "High in received source distinction and inspected native route; semantic/current-host operation remains unobserved except narrow executed value predicates.",
+      "fix_sketch": "Retain the narrow responsibility witness, with ASPECS/holonic adequacy and distinct specialisations unclaimed.",
+      "implementation_route": "Existing native owner only if actual consumer loses the distinction; otherwise preserve bounded no-change.",
+      "repair_class": null,
+      "repair_class_reason": "No defect or repair is established. The row is a qualification, receiving residual, narrow witness, research boundary or dismissed lead.",
+      "owner_source": "Existing child agents and plan lifecycle",
+      "acceptance_criteria": "Child completes locally while parent integration duty remains; flat adequate task needs no added hierarchy.",
+      "verification": "Use exact applicable evidence in native-consumer-checks.json only at VALUE_VALIDATION scope; root obtains any separate ordinary semantic receiving evidence.",
+      "rollback_plan_closure": "No product mutation by this lane; no rollback required. Contributor completion does not close product/research acceptance or continuing duties.",
+      "rejected_or_deferred_rationale": "A source mechanism or historical delta alone does not establish a current defect. Stronger questions remain qualified until their actual discriminator is observed.",
+      "remaining_risk": "Named semantic receiving and authority/effect limits remain outside the executed supplied-value evidence.",
+      "route": "reconcile",
+      "custodian": "Commissioning human until justified terminal decision or complete custody accepted by entitled successor.",
+      "product_change_selected": false,
+      "acceptance_authority": "NONE"
+    },
+    {
+      "id": "L3-F07",
+      "title": "Distinct contested and unresolved research horizons",
+      "category": "Direction/Design",
+      "status": "PRESERVED_RESEARCH_BOUNDARY",
+      "evidence": {
+        "citations": [
+          "EAOSE-C028",
+          "EAOSE-C037",
+          "EAOSE-C119",
+          "EAOSE-C120"
+        ],
+        "narrative": "### L3-F07 — Evidence and research questions retain their original ceiling\n\nC119 asks whether the newly composed Evolved-AOSE configuration family has net lifecycle benefit against competent applicable alternatives. C120 asks whether broad historical whole-AOSE methods outperform conventional engineering across comparable projects and lifecycle outcomes. They have different interventions and future evidence horizons. Neither a successful local mechanism nor this source receipt settles either question. Unknown superiority is not inferiority. Keep both research-only unless a separately authorized comparison addresses the actual intervention, comparator/population, training, integration, operation, maintenance, outcomes, dependence and adverse observations. The commissioning human or an explicitly accepted successor retains custody; no autonomous lifetime steward or implementation date is appointed. [Sources: C119/C120; `EVIDENCE_REAPPRAISAL.json`; #317 retained frontier.]\n\nC028 retains a contested inference from an existence/equivalent-function cooperation theorem to arbitrary desired global adequacy. The r1 examination does not refute the cited theorem. Re-entry requires the actual theorem quantifiers/premises, target function and correspondence or collective evidence. C037 retains the controlled/private-state compliance question, with access/cooperation/implementation assumptions; it is not C036's rejected sufficiency of inaccessible private state for open public compliance. Re-entry requires a concrete controlled design and an observation/implementation relation. Neither question creates a default product control. [Sources: C028/C036/C037, CR068/CR070, NEW-A03/NEW-A09.]",
+        "baseline": "0fd508bff44abfcbf1056b5bb717192c32768ece"
+      },
+      "impact": "A broader receiving or closure claim could exceed the actual evidence and lose the stated decision distinction; no current product failure is established by this observation.",
+      "effort": "Small bounded receiver observation if stronger current reliance needs it; no implementation estimate because no product change selected.",
+      "risk": "Overstating narrow evidence, adding needless machinery, or retiring a continuing obligation on a local pass.",
+      "confidence": "High in received source distinction and inspected native route; semantic/current-host operation remains unobserved except narrow executed value predicates.",
+      "fix_sketch": "Keep distinct research-only questions; re-enter only under the exact burden, comparator/population, outcomes and lifecycle horizon.",
+      "implementation_route": "Existing native owner only if actual consumer loses the distinction; otherwise preserve bounded no-change.",
+      "repair_class": null,
+      "repair_class_reason": "No defect or repair is established. The row is a qualification, receiving residual, narrow witness, research boundary or dismissed lead.",
+      "owner_source": "Commissioning human or entitled accepted successor",
+      "acceptance_criteria": "C028 actual quantifiers/premises/function; C037 controlled access/implementation relation; C119 evolved configuration intervention; C120 historical whole-method comparison.",
+      "verification": "Use exact applicable evidence in native-consumer-checks.json only at VALUE_VALIDATION scope; root obtains any separate ordinary semantic receiving evidence.",
+      "rollback_plan_closure": "No product mutation by this lane; no rollback required. Contributor completion does not close product/research acceptance or continuing duties.",
+      "rejected_or_deferred_rationale": "A source mechanism or historical delta alone does not establish a current defect. Stronger questions remain qualified until their actual discriminator is observed.",
+      "remaining_risk": "Named semantic receiving and authority/effect limits remain outside the executed supplied-value evidence.",
+      "route": "deferred",
+      "custodian": "Commissioning human until justified terminal decision or complete custody accepted by entitled successor.",
+      "product_change_selected": false,
+      "acceptance_authority": "NONE"
+    },
+    {
+      "id": "L3-F08",
+      "title": "Historical target deltas are context",
+      "category": "Docs/Handoff",
+      "status": "DISMISSED_OBSERVATION",
+      "evidence": {
+        "citations": [
+          "All132 historical/prepared rows",
+          "L3-identity-matrix.json"
+        ],
+        "narrative": "### L3-F08 — Historical target deltas are context, not current operative proof\n\nThe 132 historical rows and 132 prepared rows were received with their actual rationales, required deltas and qualification limits. Historical dispositions total 51 strengthens-existing, 74 qualification-only, three deferred and four unresolved-discriminator. Prepared dispositions total 34 partially absorbed, 66 conditional, 25 rejected, three deferred and four research-only. These labels are useful ancestry. Statements about an old composed evidence reference, EH3 integration, host effect engine or unresolved runtime work do not establish a current defect merely because that architecture is absent. The current native owners and actual consumers determine the route. The obsolete-engine absence lead is dismissed; it can reopen only on a concrete lost current function, with a real failing consumer and a smaller existing-owner remedy considered first. [Sources: `docs/research/implementaudit/r0043-member-dispositions-rows-{03,04,05}.json`, prepared rows 02–04; current matrix exact record pointers.]",
+        "baseline": "0fd508bff44abfcbf1056b5bb717192c32768ece"
+      },
+      "impact": "A broader receiving or closure claim could exceed the actual evidence and lose the stated decision distinction; no current product failure is established by this observation.",
+      "effort": "Small bounded receiver observation if stronger current reliance needs it; no implementation estimate because no product change selected.",
+      "risk": "Overstating narrow evidence, adding needless machinery, or retiring a continuing obligation on a local pass.",
+      "confidence": "High in received source distinction and inspected native route; semantic/current-host operation remains unobserved except narrow executed value predicates.",
+      "fix_sketch": "Preserve history but route current work by actual native function; no old engine reconstruction or absence-based defect.",
+      "implementation_route": "Existing native owner only if actual consumer loses the distinction; otherwise preserve bounded no-change.",
+      "repair_class": null,
+      "repair_class_reason": "No defect or repair is established. The row is a qualification, receiving residual, narrow witness, research boundary or dismissed lead.",
+      "owner_source": "Current native owner and root integration",
+      "acceptance_criteria": "A concrete current lost function with actual failing consumer could reopen the obsolete-engine absence lead.",
+      "verification": "Use exact applicable evidence in native-consumer-checks.json only at VALUE_VALIDATION scope; root obtains any separate ordinary semantic receiving evidence.",
+      "rollback_plan_closure": "No product mutation by this lane; no rollback required. Contributor completion does not close product/research acceptance or continuing duties.",
+      "rejected_or_deferred_rationale": "A source mechanism or historical delta alone does not establish a current defect. Stronger questions remain qualified until their actual discriminator is observed.",
+      "remaining_risk": "Named semantic receiving and authority/effect limits remain outside the executed supplied-value evidence.",
+      "route": "reconcile",
+      "custodian": "Commissioning human until justified terminal decision or complete custody accepted by entitled successor.",
+      "product_change_selected": false,
+      "acceptance_authority": "NONE"
+    }
+  ]
+}

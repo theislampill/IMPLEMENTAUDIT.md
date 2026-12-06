@@ -1,0 +1,634 @@
+{
+  "_documentary_projection": {"kind": "DOCUMENTARY_NAMESPACE_PROJECTION", "original_commit": "e963e58cfd76f5491287541a141a4e3876655b92", "original_path": "docs/research/implementaudit/ama-current-incorporation/independent/spr-applicability/APPLICABILITY.json", "original_bytes": 26687, "original_sha256": "a1ac854e00220d79fada34016dda18d9d02f5de884b3cbcf59853127217e47e7", "original_git_blob": "e97cd5c28ca10f512f060eda73aa6c331c0587af", "original_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/e963e58cfd76f5491287541a141a4e3876655b92/docs/research/implementaudit/ama-current-incorporation/independent/spr-applicability/APPLICABILITY.json", "projection_map": "docs/research/implementaudit/ama-current-incorporation/candidate/DOCUMENTARY-IDENTITY-PROJECTION.json", "scope": "Successor namespace clarification only. Original authored evidence remains at the exact original URL and hash. This projection retains its scientific judgments, identifiers, locators, guards, results and limits; it does not replace the sealed original or create qualification credit."},
+  "before": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+  "after": "e8019e861e547e620f4ec81785692e51e8836d80",
+  "tree": "10add80dd026b95bb15c5c4931fca5d66cb3c10c",
+  "parents": [
+    "0fd508bff44abfcbf1056b5bb717192c32768ece",
+    "14e0a2ee387a482684011c270d3fbd62d2a24536"
+  ],
+  "census": {
+    "beforeFiles": 5125,
+    "afterFiles": 5420,
+    "changedPaths": 322,
+    "modified": 27,
+    "added": 295,
+    "deleted": 0,
+    "nonDocs": 13,
+    "modifiedDocs": 14,
+    "addedDocs": 295,
+    "truncated": false
+  },
+  "changedIdentities": [
+    {
+      "path": "scripts/check-durable-identities.py",
+      "before": {
+        "path": "scripts/check-durable-identities.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a7a226ac86c0439aa8ed6a81d48632df6432a54e",
+        "size": 7839,
+        "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/git/blobs/a7a226ac86c0439aa8ed6a81d48632df6432a54e"
+      },
+      "after": {
+        "path": "scripts/check-durable-identities.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ed774d4bf8dc23fed99ce7c4fb632f22013e8c84",
+        "size": 7964,
+        "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/git/blobs/ed774d4bf8dc23fed99ce7c4fb632f22013e8c84"
+      },
+      "status": "modified"
+    },
+    {
+      "path": "scripts/check-helper-reachability.sh",
+      "before": {
+        "path": "scripts/check-helper-reachability.sh",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "12c11b9a0ff1d2d1ee1e0a9c6ad71d97025f5987",
+        "size": 48886,
+        "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/git/blobs/12c11b9a0ff1d2d1ee1e0a9c6ad71d97025f5987"
+      },
+      "after": {
+        "path": "scripts/check-helper-reachability.sh",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "ffebb4e87a6c998c2ecc69634eee7d6888ad99d9",
+        "size": 49158,
+        "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/git/blobs/ffebb4e87a6c998c2ecc69634eee7d6888ad99d9"
+      },
+      "status": "modified"
+    },
+    {
+      "path": "scripts/check-public-claim-boundaries.sh",
+      "before": {
+        "path": "scripts/check-public-claim-boundaries.sh",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "654cee82091cacad72fd78f3794e587e5acc21ca",
+        "size": 17129,
+        "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/git/blobs/654cee82091cacad72fd78f3794e587e5acc21ca"
+      },
+      "after": {
+        "path": "scripts/check-public-claim-boundaries.sh",
+        "mode": "100755",
+        "type": "blob",
+        "sha": "128751f04513cff8acc718338ed92b2a4432733f",
+        "size": 17880,
+        "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/git/blobs/128751f04513cff8acc718338ed92b2a4432733f"
+      },
+      "status": "modified"
+    },
+    {
+      "path": "scripts/portal-event-capture.py",
+      "before": {
+        "path": "scripts/portal-event-capture.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "6688607590b54e992bc93508d357fbd9c21b5aa1",
+        "size": 59797,
+        "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/git/blobs/6688607590b54e992bc93508d357fbd9c21b5aa1"
+      },
+      "after": {
+        "path": "scripts/portal-event-capture.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "606ffd413cb7502bdf5f2e9edfa2965b02dbf32b",
+        "size": 60314,
+        "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/git/blobs/606ffd413cb7502bdf5f2e9edfa2965b02dbf32b"
+      },
+      "status": "modified"
+    },
+    {
+      "path": "skills/implementaudit/references/audit-playbook.md",
+      "before": {
+        "path": "skills/implementaudit/references/audit-playbook.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "ef395f88b2d0ad63ad5bf092263581fc5f6595d5",
+        "size": 20942,
+        "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/git/blobs/ef395f88b2d0ad63ad5bf092263581fc5f6595d5"
+      },
+      "after": {
+        "path": "skills/implementaudit/references/audit-playbook.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "658fb28aa33cab8b2deee905855ced99833163b2",
+        "size": 21451,
+        "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/git/blobs/658fb28aa33cab8b2deee905855ced99833163b2"
+      },
+      "status": "modified"
+    },
+    {
+      "path": "skills/implementaudit/references/identity-namespaces.json",
+      "before": {
+        "path": "skills/implementaudit/references/identity-namespaces.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "4aaafbf4663b8bee799ed75097f87f8562c568c4",
+        "size": 1265,
+        "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/git/blobs/4aaafbf4663b8bee799ed75097f87f8562c568c4"
+      },
+      "after": {
+        "path": "skills/implementaudit/references/identity-namespaces.json",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "52361d3bcb7a907fe032b3463105605dbef2e84d",
+        "size": 1358,
+        "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/git/blobs/52361d3bcb7a907fe032b3463105605dbef2e84d"
+      },
+      "status": "modified"
+    },
+    {
+      "path": "skills/implementaudit/references/phase-design.md",
+      "before": {
+        "path": "skills/implementaudit/references/phase-design.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e8ce65309d80a0bbac5248ae8d14aa6ab839c475",
+        "size": 27636,
+        "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/git/blobs/e8ce65309d80a0bbac5248ae8d14aa6ab839c475"
+      },
+      "after": {
+        "path": "skills/implementaudit/references/phase-design.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "cbccf6a52ddf17ee07fbf2060d53ed0d05862053",
+        "size": 31583,
+        "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/git/blobs/cbccf6a52ddf17ee07fbf2060d53ed0d05862053"
+      },
+      "status": "modified"
+    },
+    {
+      "path": "skills/implementaudit/references/planning-depth.md",
+      "before": {
+        "path": "skills/implementaudit/references/planning-depth.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "692b4f79da8c458539f4c9cc7d65df6a3e45394d",
+        "size": 28295,
+        "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/git/blobs/692b4f79da8c458539f4c9cc7d65df6a3e45394d"
+      },
+      "after": {
+        "path": "skills/implementaudit/references/planning-depth.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a406c42838a57c851ca917220033204f3c047627",
+        "size": 28581,
+        "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/git/blobs/a406c42838a57c851ca917220033204f3c047627"
+      },
+      "status": "modified"
+    },
+    {
+      "path": "skills/implementaudit/references/transcript-contract.md",
+      "before": {
+        "path": "skills/implementaudit/references/transcript-contract.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "65facf58dd469659d415d7fb9afc49a2b75fc0df",
+        "size": 37439,
+        "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/git/blobs/65facf58dd469659d415d7fb9afc49a2b75fc0df"
+      },
+      "after": {
+        "path": "skills/implementaudit/references/transcript-contract.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "032f672cf17575d6e5cf4a2e744e0d66d814672f",
+        "size": 37971,
+        "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/git/blobs/032f672cf17575d6e5cf4a2e744e0d66d814672f"
+      },
+      "status": "modified"
+    },
+    {
+      "path": "skills/implementaudit/scripts/resolve-durable-identity.py",
+      "before": {
+        "path": "skills/implementaudit/scripts/resolve-durable-identity.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "606cf1d6641397c76a6d820bfb939e772f3bbe2b",
+        "size": 6787,
+        "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/git/blobs/606cf1d6641397c76a6d820bfb939e772f3bbe2b"
+      },
+      "after": {
+        "path": "skills/implementaudit/scripts/resolve-durable-identity.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "49ea963c5e28aa714485302a6473449326af8a3c",
+        "size": 7389,
+        "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/git/blobs/49ea963c5e28aa714485302a6473449326af8a3c"
+      },
+      "status": "modified"
+    },
+    {
+      "path": "tests/docs-portal.test.sh",
+      "before": {
+        "path": "tests/docs-portal.test.sh",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3d7342b9e9bdb3c5095ca13a0459b74ff183d210",
+        "size": 59636,
+        "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/git/blobs/3d7342b9e9bdb3c5095ca13a0459b74ff183d210"
+      },
+      "after": {
+        "path": "tests/docs-portal.test.sh",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "dc33aaa98f0e1352ec0d58cbe925e4e76ec6fb07",
+        "size": 61153,
+        "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/git/blobs/dc33aaa98f0e1352ec0d58cbe925e4e76ec6fb07"
+      },
+      "status": "modified"
+    },
+    {
+      "path": "tests/durable-identity-contract.test.sh",
+      "before": {
+        "path": "tests/durable-identity-contract.test.sh",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3e37f8f0088b4a3b664c70eb103c3553ae7d34bc",
+        "size": 9977,
+        "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/git/blobs/3e37f8f0088b4a3b664c70eb103c3553ae7d34bc"
+      },
+      "after": {
+        "path": "tests/durable-identity-contract.test.sh",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "583bef973dd7b45492f6c72e21d8a6c95e8fe522",
+        "size": 11843,
+        "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/git/blobs/583bef973dd7b45492f6c72e21d8a6c95e8fe522"
+      },
+      "status": "modified"
+    },
+    {
+      "path": "tests/work-graph-verifier-cases.py",
+      "before": {
+        "path": "tests/work-graph-verifier-cases.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "1da59902c3b4b0e02bee95b5a01517a3ff147a35",
+        "size": 173891,
+        "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/git/blobs/1da59902c3b4b0e02bee95b5a01517a3ff147a35"
+      },
+      "after": {
+        "path": "tests/work-graph-verifier-cases.py",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a363b4cb9e6b5048070661b4ab582399d2013d91",
+        "size": 173945,
+        "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/git/blobs/a363b4cb9e6b5048070661b4ab582399d2013d91"
+      },
+      "status": "modified"
+    }
+  ],
+  "patchReconstruction": [
+    {
+      "path": "scripts/check-durable-identities.py",
+      "beforeBlob": "a7a226ac86c0439aa8ed6a81d48632df6432a54e",
+      "afterBlob": "ed774d4bf8dc23fed99ce7c4fb632f22013e8c84",
+      "beforeBytes": 7839,
+      "afterBytes": 7964,
+      "beforeTreeMatch": true,
+      "afterTreeMatch": true,
+      "exactPatchReconstruction": true
+    },
+    {
+      "path": "scripts/check-helper-reachability.sh",
+      "beforeBlob": "12c11b9a0ff1d2d1ee1e0a9c6ad71d97025f5987",
+      "afterBlob": "ffebb4e87a6c998c2ecc69634eee7d6888ad99d9",
+      "beforeBytes": 48886,
+      "afterBytes": 49158,
+      "beforeTreeMatch": true,
+      "afterTreeMatch": true,
+      "exactPatchReconstruction": true
+    },
+    {
+      "path": "scripts/check-public-claim-boundaries.sh",
+      "beforeBlob": "654cee82091cacad72fd78f3794e587e5acc21ca",
+      "afterBlob": "128751f04513cff8acc718338ed92b2a4432733f",
+      "beforeBytes": 17129,
+      "afterBytes": 17880,
+      "beforeTreeMatch": true,
+      "afterTreeMatch": true,
+      "exactPatchReconstruction": true
+    },
+    {
+      "path": "scripts/portal-event-capture.py",
+      "beforeBlob": "6688607590b54e992bc93508d357fbd9c21b5aa1",
+      "afterBlob": "606ffd413cb7502bdf5f2e9edfa2965b02dbf32b",
+      "beforeBytes": 59797,
+      "afterBytes": 60314,
+      "beforeTreeMatch": true,
+      "afterTreeMatch": true,
+      "exactPatchReconstruction": true
+    },
+    {
+      "path": "skills/implementaudit/references/identity-namespaces.json",
+      "beforeBlob": "4aaafbf4663b8bee799ed75097f87f8562c568c4",
+      "afterBlob": "52361d3bcb7a907fe032b3463105605dbef2e84d",
+      "beforeBytes": 1265,
+      "afterBytes": 1358,
+      "beforeTreeMatch": true,
+      "afterTreeMatch": true,
+      "exactPatchReconstruction": true
+    },
+    {
+      "path": "skills/implementaudit/scripts/resolve-durable-identity.py",
+      "beforeBlob": "606cf1d6641397c76a6d820bfb939e772f3bbe2b",
+      "afterBlob": "49ea963c5e28aa714485302a6473449326af8a3c",
+      "beforeBytes": 6787,
+      "afterBytes": 7389,
+      "beforeTreeMatch": true,
+      "afterTreeMatch": true,
+      "exactPatchReconstruction": true
+    },
+    {
+      "path": "tests/docs-portal.test.sh",
+      "beforeBlob": "3d7342b9e9bdb3c5095ca13a0459b74ff183d210",
+      "afterBlob": "dc33aaa98f0e1352ec0d58cbe925e4e76ec6fb07",
+      "beforeBytes": 59636,
+      "afterBytes": 61153,
+      "beforeTreeMatch": true,
+      "afterTreeMatch": true,
+      "exactPatchReconstruction": true
+    },
+    {
+      "path": "tests/durable-identity-contract.test.sh",
+      "beforeBlob": "3e37f8f0088b4a3b664c70eb103c3553ae7d34bc",
+      "afterBlob": "583bef973dd7b45492f6c72e21d8a6c95e8fe522",
+      "beforeBytes": 9977,
+      "afterBytes": 11843,
+      "beforeTreeMatch": true,
+      "afterTreeMatch": true,
+      "exactPatchReconstruction": true
+    },
+    {
+      "path": "tests/work-graph-verifier-cases.py",
+      "beforeBlob": "1da59902c3b4b0e02bee95b5a01517a3ff147a35",
+      "afterBlob": "a363b4cb9e6b5048070661b4ab582399d2013d91",
+      "beforeBytes": 173891,
+      "afterBytes": 173945,
+      "beforeTreeMatch": true,
+      "afterTreeMatch": true,
+      "exactPatchReconstruction": true
+    }
+  ],
+  "unchangedOwners": [
+    {
+      "path": "AGENTS.md",
+      "beforeBlob": "7d9cc3037af30f171f395b56ecf53594e2b962d1",
+      "afterBlob": "7d9cc3037af30f171f395b56ecf53594e2b962d1",
+      "bytes": 15140,
+      "unchanged": true
+    },
+    {
+      "path": "skills/implementaudit/SKILL.md",
+      "beforeBlob": "49d57878fb660cd256afc0e20ff32d996f28c470",
+      "afterBlob": "49d57878fb660cd256afc0e20ff32d996f28c470",
+      "bytes": 21248,
+      "unchanged": true
+    },
+    {
+      "path": "skills/implementaudit/templates/PROTOCOL.md",
+      "beforeBlob": "fd18c0a91d08aa6882e3ea7a20688b6bc9784bdd",
+      "afterBlob": "fd18c0a91d08aa6882e3ea7a20688b6bc9784bdd",
+      "bytes": 74549,
+      "unchanged": true
+    },
+    {
+      "path": "skills/implementaudit/scripts/check-authorization-binding.sh",
+      "beforeBlob": "898a7eaba74a9892f0749f98c99bf2947b6003a4",
+      "afterBlob": "898a7eaba74a9892f0749f98c99bf2947b6003a4",
+      "bytes": 17837,
+      "unchanged": true
+    },
+    {
+      "path": "skills/implementaudit/scripts/validate-run-root.sh",
+      "beforeBlob": "4231f4672e2d1a84f1c820421d360b9191cc4882",
+      "afterBlob": "4231f4672e2d1a84f1c820421d360b9191cc4882",
+      "bytes": 126687,
+      "unchanged": true
+    },
+    {
+      "path": "skills/implementaudit/scripts/apply-observed-mutation.sh",
+      "beforeBlob": "a5f6c6c754abd8d884968d4eaa8f08744925d925",
+      "afterBlob": "a5f6c6c754abd8d884968d4eaa8f08744925d925",
+      "bytes": 115042,
+      "unchanged": true
+    },
+    {
+      "path": "skills/implementaudit/scripts/validate-audit-implement-return.py",
+      "beforeBlob": "eb2c2f510716b5785bdb3936dc3358de082f38f8",
+      "afterBlob": "eb2c2f510716b5785bdb3936dc3358de082f38f8",
+      "bytes": 13460,
+      "unchanged": true
+    },
+    {
+      "path": "skills/implementaudit/scripts/validate-phase.sh",
+      "beforeBlob": "9f4544166177db80bb2b6327db22462300ea0608",
+      "afterBlob": "9f4544166177db80bb2b6327db22462300ea0608",
+      "bytes": 44223,
+      "unchanged": true
+    },
+    {
+      "path": "skills/implementaudit/scripts/compile-work-graph.py",
+      "beforeBlob": "a721cfaac34aee1758e8b712bbdbfe734450b9d2",
+      "afterBlob": "a721cfaac34aee1758e8b712bbdbfe734450b9d2",
+      "bytes": 261675,
+      "unchanged": true
+    },
+    {
+      "path": "scripts/work-graph-completion.py",
+      "beforeBlob": "456c8d98af9f94d8ddbc2d2615bef16aae168a6d",
+      "afterBlob": "456c8d98af9f94d8ddbc2d2615bef16aae168a6d",
+      "bytes": 31121,
+      "unchanged": true
+    },
+    {
+      "path": "scripts/native-join-completion.py",
+      "beforeBlob": "4beb5f6cf1e6c9328eeb5788c7e25c3185b87e63",
+      "afterBlob": "4beb5f6cf1e6c9328eeb5788c7e25c3185b87e63",
+      "bytes": 25432,
+      "unchanged": true
+    },
+    {
+      "path": "skills/implementaudit/references/work-graph-contract.md",
+      "beforeBlob": "8a84ed0afc9d050f4c591de82e1f58f57c65f4b3",
+      "afterBlob": "8a84ed0afc9d050f4c591de82e1f58f57c65f4b3",
+      "bytes": 7038,
+      "unchanged": true
+    },
+    {
+      "path": "skills/implementaudit/references/continuity.md",
+      "beforeBlob": "2bfbda656a4aa5c101db0700c2c1ee4377ce71c0",
+      "afterBlob": "2bfbda656a4aa5c101db0700c2c1ee4377ce71c0",
+      "bytes": 21266,
+      "unchanged": true
+    },
+    {
+      "path": "skills/implementaudit/references/child-agents.md",
+      "beforeBlob": "7bbaf7bd69a6b7e9bc26c4727f6564b0eba88288",
+      "afterBlob": "7bbaf7bd69a6b7e9bc26c4727f6564b0eba88288",
+      "bytes": 19535,
+      "unchanged": true
+    },
+    {
+      "path": "skills/implementaudit/scripts/check-evidence-anchor.sh",
+      "beforeBlob": "506fd03364e97986cb1e340ea32eafed629bb363",
+      "afterBlob": "506fd03364e97986cb1e340ea32eafed629bb363",
+      "bytes": 44602,
+      "unchanged": true
+    },
+    {
+      "path": "skills/implementaudit/scripts/host-session-binding.py",
+      "beforeBlob": "96e74c5f9a9b84842e05fc46b60815c180a314cb",
+      "afterBlob": "96e74c5f9a9b84842e05fc46b60815c180a314cb",
+      "bytes": 65831,
+      "unchanged": true
+    },
+    {
+      "path": "skills/implementaudit/scripts/host-stop-interlock.py",
+      "beforeBlob": "6ad4b94225727ba2a5cedb0f09d62760788e21a4",
+      "afterBlob": "6ad4b94225727ba2a5cedb0f09d62760788e21a4",
+      "bytes": 35420,
+      "unchanged": true
+    },
+    {
+      "path": "skills/audit-state/SKILL.md",
+      "beforeBlob": "d9d5a0dccb8a7b0b045088bdaf7318c32e2ba989",
+      "afterBlob": "d9d5a0dccb8a7b0b045088bdaf7318c32e2ba989",
+      "bytes": 3858,
+      "unchanged": true
+    },
+    {
+      "path": "skills/audit-assess/SKILL.md",
+      "beforeBlob": "4c6c047ea86b76263e2f7768d93eda01f6e2a358",
+      "afterBlob": "4c6c047ea86b76263e2f7768d93eda01f6e2a358",
+      "bytes": 2039,
+      "unchanged": true
+    },
+    {
+      "path": "skills/audit-implement/SKILL.md",
+      "beforeBlob": "610cf26fcf1a98ddda9c2a3c5fbc260eb14678d2",
+      "afterBlob": "610cf26fcf1a98ddda9c2a3c5fbc260eb14678d2",
+      "bytes": 6072,
+      "unchanged": true
+    },
+    {
+      "path": "skills/audit-andon/SKILL.md",
+      "beforeBlob": "fb0906e2d66c5cd918dae1de571f40245d787be5",
+      "afterBlob": "fb0906e2d66c5cd918dae1de571f40245d787be5",
+      "bytes": 2950,
+      "unchanged": true
+    }
+  ],
+  "classifications": [
+    {
+      "path": "scripts/check-durable-identities.py",
+      "semantic_delta": "Scanner now rejects unallocated gaps as well as ordinals beyond the high-water mark; legacy/documentary and next/unallocated context rules unchanged.",
+      "ama_effect": "Metadata/source-claim hygiene; does not grant execution or receiving authority."
+    },
+    {
+      "path": "scripts/check-helper-reachability.sh",
+      "semantic_delta": "Both staged package projections probe allocated R0046-R0048 in addition to R0038-R003A; reject gaps R003E/R0042, registry-derived next candidate and run-local G0001.",
+      "ama_effect": "Diagnostic-route coverage only; existing no-allocation/no-currentness boundary retained."
+    },
+    {
+      "path": "scripts/check-public-claim-boundaries.sh",
+      "semantic_delta": "Masks only the exact checksum-integrity denial clause at a sentence/cell/value boundary before existing proof/unsupported-claim scans; separate/extended affirmative claims remain visible.",
+      "ama_effect": "Claim-language false-refusal repair; no proof upgrade or source/effect authority."
+    },
+    {
+      "path": "scripts/portal-event-capture.py",
+      "semantic_delta": "V4 current profile binds changed tests/docs-portal.test.sh and public-claim checker SHA256; V1/V2/V3 retained; finite49-event plan, limits, authority NONE and no-live-auth restored-record boundary unchanged.",
+      "ama_effect": "If future portal capture is selected, use V4 and current source pins; prior profiles remain old-source receipts. Does not affect existing selected AMA portable graph/auth/value probes."
+    },
+    {
+      "path": "skills/implementaudit/references/identity-namespaces.json",
+      "semantic_delta": "R high-water58→72; explicit gaps[62,66]; allocated_count70; nextR0049. LegacyR1..55 and run-localG semantics unchanged.",
+      "ama_effect": "12 newly received published allocations; formatting/diagnosis never grants reservation/currentness/effect authority."
+    },
+    {
+      "path": "skills/implementaudit/scripts/resolve-durable-identity.py",
+      "semantic_delta": "Validates integer high-water/count, sorted unique post58 gaps within high-water, consistent population count/successor; --require-allocated refuses gaps.",
+      "ama_effect": "Read-only identity diagnosis changed. Native authorization checks/phase mutation remain unchanged."
+    },
+    {
+      "path": "tests/docs-portal.test.sh",
+      "semantic_delta": "Adds exact checksum-denial controls across HTML/JSON/Markdown; permits unchanged/uppercase/table denial, rejects separate positive host and signing/proof/autoinstall/attestation claims in both orders and altered/extended denial.",
+      "ama_effect": "Read changed tests, not executed. Existing full-source probe qualification not reissued."
+    },
+    {
+      "path": "tests/durable-identity-contract.test.sh",
+      "semantic_delta": "Positive current allocations and gap/future negatives; malformed registry population mutations; documentary-only former carriers now admitted as allocated on ordinary runtime surfaces, unallocated negative-control R0049 replaces formerly unknown R0046; exactR0042 historical controls retained.",
+      "ama_effect": "Read changed tests, not executed; confirms intended allocation contract by source only."
+    },
+    {
+      "path": "tests/work-graph-verifier-cases.py",
+      "semantic_delta": "Expect portalV4; add scripts/verify-docs-portal.sh to stale-source-before-dispatch controls.49-event expected coverage unchanged.",
+      "ama_effect": "Portal profile binding regression only; no completion selection or nativeJOIN repair."
+    }
+  ],
+  "bwpComment": {
+    "id": 7446476959,
+    "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/325#issuecomment-7446476959",
+    "updated_at": "2026-12-05T22:13:30Z",
+    "receiptScope": "Full comment received; no local reproduction;0fd occurrence, unchanged-owner correspondence only."
+  },
+  "executions": [],
+  "acceptanceActs": [],
+  "limitations": [
+    "Read-only applicability review only",
+    "No filesystem actions, tests, scientific reruns, CI launches or polling",
+    "No final-main terminal qualification inferred",
+    "No physical revocation/native activation/host currentness",
+    "BWP reported capacity/resource and phase-census defects pending, separately owned"
+  ],
+  "instructionReview": {
+    "reader": "/root/ama_spr_applicability/instruction_effects",
+    "receiptKey": "AMA-SPR-INSTRUCTION-APPLICABILITY-RECEIPT",
+    "fullCurrentContextsReceived": true,
+    "instructionPaths": [
+      {
+        "path": "skills/implementaudit/references/audit-playbook.md",
+        "delta": "+8/-0",
+        "semantic": "Tests/Validation conditionally invokes phase-design evidence distinctions for material identification/semantic-transfer/domain-requirement/whole-result judgments, even without a phase plan; preserves packet ceiling and cheap direct checks."
+      },
+      {
+        "path": "skills/implementaudit/references/phase-design.md",
+        "delta": "+59/-0",
+        "semantic": "Bind receiving question; qualify transformations by question; separate conformance/domain premises/requirement/entitled acceptance; preserve partial results; require compatible whole witness in common domain; keep conditional scope, existing JOIN owners and historical boundaries."
+      },
+      {
+        "path": "skills/implementaudit/references/planning-depth.md",
+        "delta": "+7/-2",
+        "semantic": "Initial decisions as well as successor reuse require nonempty admissible family; empty family requires premise reconciliation, while only receiving-question/common-lawful-action distinction need be identified."
+      },
+      {
+        "path": "skills/implementaudit/references/transcript-contract.md",
+        "delta": "+8/-0",
+        "semantic": "Material identification/semantic-transfer/requirement/joint-support receiving uses phase distinctions within admitted read boundary; claim-level partials/gaps remain; summary state is not whole witness; missing evidence goes to governor, transport and mechanical bypass unchanged."
+      }
+    ],
+    "actualConsumersReadByReviewer": [
+      "skills/implementaudit/SKILL.md",
+      "skills/audit-implement/SKILL.md",
+      "skills/implementaudit/scripts/check-authorization-binding.sh",
+      "skills/implementaudit/scripts/validate-audit-implement-return.py"
+    ],
+    "actualConsumerSelectionsReadByReviewer": [
+      "skills/implementaudit/templates/PROTOCOL.md authorization/continuity sections"
+    ],
+    "finding": "No additional defect established in four instructional changes; existing revoked-authority and irrelevant-shaped-return observations require real governor-composition challenge.",
+    "original_receipt_export": {
+      "status": "UNAVAILABLE_TRANSIENT_STORE_KEY",
+      "original_receipt_exported": false,
+      "attempt_count": 1,
+      "details": "INSTRUCTION-CHILD-EXPORT-STATUS.json",
+      "available_record": "INSTRUCTION-CHILD-DELIVERED-REVIEW.md",
+      "available_record_provenance": "Parent-authored transcription of the previously delivered review; not an exact original machine-receipt export."
+    }
+  },
+  "finalDisposition": "READY_READ_ONLY_APPLICABILITY_REVIEW; no execution or acceptance act",
+  "saved_record_disposition": "COMPLETE_SURVIVING_RECORD_SET_WITH_EXPLICIT_CHILD_RECEIPT_LOSS"
+}
