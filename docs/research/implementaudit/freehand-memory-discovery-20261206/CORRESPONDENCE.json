@@ -1,0 +1,1160 @@
+{
+  "record_kind": "dated_component_to_consolidated_public_source_correspondence",
+  "format_version": 1,
+  "prepared_date": "2026-12-06",
+  "status": "local proposed composition; identity/reconstruction record only; no new review verdict, adoption or publication",
+  "native_source": {
+    "commit": "aec858247633e39b843c94713466bb9acf2b2211",
+    "tree": "5099b9a14ca782ddd6e9fe29f4f6f540f7d15729",
+    "meaning": "Common received source baseline for both component documentation proposals; the candidate files are not claimed to exist at this commit."
+  },
+  "identity_scope": {
+    "component_occurrences": 71,
+    "distinct_component_paths": 68,
+    "unchanged_occurrences": 60,
+    "changed_occurrences": 11,
+    "distinct_changed_paths": 8,
+    "scientific_manuscripts_evidence_code_component_protocols_and_reviewer_words": "byte-exact; no assay or actor episode rerun",
+    "exclusions": "No self-hash; no final joint review/aggregate-manifest hash; current joint proposal bodies and new forward records are bound by the later aggregate subject. Names below are navigation, not inherited review approval."
+  },
+  "components": {
+    "freehand": {
+      "repository_occurrences": 15,
+      "scientific_dossier_root": "docs/research/implementaudit/freehand-20261206",
+      "public_component_manifest": {
+        "path": "docs/research/implementaudit/freehand-20261206/MANIFEST.json",
+        "bytes": 6216,
+        "sha256": "088020040f35fc26ce2f4dd781634965270841752985e355fed37b970329a207"
+      },
+      "public_component_review": {
+        "path": "docs/research/implementaudit/freehand-20261206/PUBLICATION_REVIEW.json",
+        "bytes": 17333,
+        "sha256": "5969ea970bb41c2ceffdccda1aceb682eab3044553ec17234f82b4a30676b94d"
+      },
+      "received_final_publication_set": {
+        "name": "Final-Publication-Set.json",
+        "bytes": 5551,
+        "sha256": "b296046bd2f57f3e217d9f8fe258bbe73719a95f22006338e4ff3ccd7554977e",
+        "subject_sha256": "a1a493e8ce4c1054825b242c30b9382b354f4246217277922f878f3e7c645bcb"
+      },
+      "review_scope": "Historical Freehand component source and its two exact component comment bodies; not the new consolidation."
+    },
+    "memory-and-discovery": {
+      "repository_occurrences": 56,
+      "scientific_dossier_root": "docs/research/genealogy/supplements/memory-and-discovery/v1",
+      "native_application_root": "docs/research/implementaudit/memory-and-discovery/v1",
+      "public_review_subject": {
+        "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/REVIEW_SUBJECT.json",
+        "bytes": 14736,
+        "sha256": "6d35cb77beebcc1885d0837054c4ba1af1a54259de4e38e1e850733ca7c85854"
+      },
+      "received_public_payload_manifest": {
+        "name": "PUBLIC-PAYLOAD-MANIFEST.json",
+        "bytes": 14286,
+        "sha256": "99bff382ae8261e5f8f8e2f0f891f8255e229ae7aa0bfa85ede37a41c93133a7"
+      },
+      "review_scope": "Historical Memory and Discovery authorial subject (53 repository files and seven separate owner-handback files), with two unchanged final reports added to the public payload. The reviewers received Freehand v2, not v3 or the current consolidated set. This correspondence covers only the 56 proposed repository files; private handback files are not public payload."
+    }
+  },
+  "reconstruction": {
+    "encoding": "UTF-8; LF-preserving unified diffs with a/ and b/ path prefixes; every changed old/current file ends in LF.",
+    "directions": "forward_unified_diff transforms component_subject into consolidated_subject. Select one component and reverse its per-file deltas against copies of the identified current paths to recover that component subject exactly. Do not reverse both components against the same shared path in sequence.",
+    "verification": "Check current byte length/SHA-256 first, reverse the selected delta, then check the recovered component byte length/SHA-256. Both directions were reconstructed and matched for all 11 changed occurrences. Unchanged occurrences are the same bytes directly.",
+    "scope": "Preserving/recovering a historical subject does not extend its review verdict to the current source."
+  },
+  "current_proposed_bodies": [
+    {
+      "issue": 311,
+      "path": "docs/research/implementaudit/freehand-memory-discovery-20261206/proposals/01-R0022-Consolidated-Amendment.md",
+      "role": "sole current proposed operative amendment; existing issue body/binding continuation and any actual entitled adoption govern"
+    },
+    {
+      "issue": 297,
+      "path": "docs/research/implementaudit/freehand-memory-discovery-20261206/proposals/02-R0029-Coordinated-Receiving.md",
+      "role": "sole current proposed coordinated receiving body"
+    },
+    {
+      "issue": 305,
+      "path": "docs/research/implementaudit/freehand-memory-discovery-20261206/proposals/03-R0020-Discovery-Receiving.md",
+      "role": "sole current proposed discovery/evaluator receiving body; #312 remains separate"
+    }
+  ],
+  "new_forward_records": [
+    {
+      "path": "docs/research/implementaudit/freehand-memory-discovery-20261206/README.md",
+      "role": "dated joint forward account; not a third scientific study or standing registry"
+    },
+    {
+      "path": "docs/research/implementaudit/memory-and-discovery/v1/proposals/README.md",
+      "role": "historical component proposal directory notice"
+    },
+    {
+      "path": "docs/research/implementaudit/freehand-memory-discovery-20261206/CORRESPONDENCE.json",
+      "role": "this nonrecursive correspondence; later aggregate manifest supplies its digest"
+    },
+    {
+      "path": "docs/research/implementaudit/freehand-memory-discovery-20261206/REVIEW.md",
+      "role": "actual joint independent review written after the primary review; no prospective verdict or digest is supplied here"
+    },
+    {
+      "path": "docs/research/implementaudit/freehand-memory-discovery-20261206/MANIFEST.json",
+      "role": "final full public population manifest written after the actual review; excludes its own digest"
+    }
+  ],
+  "publication_exclusions": [
+    "third-party full texts and bulk extracts",
+    "private coordination and raw transcripts",
+    "original private treatment freezes",
+    "AMA source programs without an established redistribution basis",
+    "bulk external code archives",
+    "generated portal/package/RC carriers and local run state"
+  ],
+  "unchanged_rights_record": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/RIGHTS-AND-PROVENANCE.md",
+  "occurrences": [
+    {
+      "component": "freehand",
+      "path": "docs/portal/pages/research-lineage-overview.html",
+      "role": "existing-public-documentation",
+      "component_subject": {
+        "bytes": 19588,
+        "sha256": "fa12d6c592d41a3bb7d4747e425c3b96edef5d704577e11c78c2fc3db6a1dda9"
+      },
+      "consolidated_subject": {
+        "bytes": 21388,
+        "sha256": "54e0cf98572fd7d1a494c89a85c088b2bee199129f45fe6423ca4124645c89c3"
+      },
+      "disposition": "changed-with-exact-reversible-delta",
+      "common_native_preimage": {
+        "bytes": 18126,
+        "sha256": "36a6d552686e5c45e7120cbf89a4262e8548d36edcabc3b58f5b81b78b64cc36"
+      },
+      "forward_unified_diff": "--- a/docs/portal/pages/research-lineage-overview.html\n+++ b/docs/portal/pages/research-lineage-overview.html\n@@ -10,6 +10,12 @@\n   <h2>Property lineage, not methodology conformance</h2>\n   <p>The public vocabulary is visible because terms such as Gemba, Andon, Hansei, PDCA, verification, and acceptance are useful compact handles for native engineering controls. Their names do not establish historical purity or a branded programme. The result is native engineering, not methodology conformance.</p>\n </div>\n+\n+<section id=\"supplementary-research\">\n+<h2>Supplementary Memory and Discovery study</h2>\n+<p><a href=\"https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/main/docs/research/genealogy/supplements/memory-and-discovery/v1/RESEARCH.md\">Read the complete supplementary research</a> for its source lineages, scientific reasoning, constructive and contrary arguments, evidence and unresolved questions. Its connections to agent memory, planning, representation and evaluation are recorded with their actual guards; related vocabulary does not establish a common mechanism or an additional independent result.</p>\n+<p>The <a href=\"https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/main/docs/research/implementaudit/memory-and-discovery/v1/APPLICATION.md\">separate native application account</a> identifies owner-scoped requirements and their evidence boundaries. The study records scientific receiving and constructive analytic evidence; its developmental research amendment remains proposed. It adds no new family or methodology mode and delivers no new memory or discovery capability.</p>\n+</section>\n \n <h2 id=\"lineage-routes\">Choose the explanation you need</h2>\n <p>Start with the <a href=\"programme/\">eight-family programme</a> for all 24 constituent lineages, eight separate syntheses, exact status distinctions and original-versus-current source boundaries. The original four-family pages below retain their historical public translation.</p>\n@@ -72,6 +78,9 @@\n <p>This target-context dossier sits outside the counted Evolved programme. The existing 24 constituent lineages and eight syntheses keep their identities and qualification scopes.</p>\n \n \n+<h2 id=\"coordinated-research-proposals\">Current coordinated proposal</h2>\n+<p>The <a href=\"https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/main/docs/research/implementaudit/freehand-memory-discovery-20261206/README.md\">consolidated proposal and custody account</a> preserves the complete Freehand target-context dossier and the neutral Memory and Discovery supplement at their distinct homes. It identifies one current proposed R0022/#311 amendment and one receiving body each for R0029/#297 and R0020/#305. Their component protocols and prior reviews remain dated inputs; neither those reviews nor this documentation establish adoption, a new agent result or delivered plugin capability.</p>\n+\n <h2 id=\"genealogy-rules\">Genealogy rules</h2>\n <ul>\n   <li><b>Direct lineage</b> requires an evidenced historical relationship.</li>\n"
+    },
+    {
+      "component": "freehand",
+      "path": "docs/portal/site.json",
+      "role": "existing-public-documentation",
+      "component_subject": {
+        "bytes": 77835,
+        "sha256": "e02ecca4136c966b76a18837a9bfc0879ff61f04cbd0fdef93979f46c74f1f21"
+      },
+      "consolidated_subject": {
+        "bytes": 79844,
+        "sha256": "c10bba6c7303b6529125b5899645f3befbb94d04a1d6682955c47b7bdaaeca58"
+      },
+      "disposition": "changed-with-exact-reversible-delta",
+      "common_native_preimage": {
+        "bytes": 76924,
+        "sha256": "87ffcb31aad4c4c3e8529ebd459d6f71495663af1ac21557bd0a5c2dedebab07"
+      },
+      "forward_unified_diff": "--- a/docs/portal/site.json\n+++ b/docs/portal/site.json\n@@ -335,7 +335,10 @@\n         \"skills/implementaudit/SKILL.md\",\n         \"skills/implementaudit/references/planning-depth.md\",\n         \"skills/implementaudit/references/phase-design.md\",\n-        \"skills/implementaudit/templates/phase-goal.txt\"\n+        \"skills/implementaudit/templates/phase-goal.txt\",\n+        \"docs/research/genealogy/supplements/memory-and-discovery/v1/RESEARCH.md\",\n+        \"docs/research/implementaudit/memory-and-discovery/v1/APPLICATION.md\",\n+        \"skills/implementaudit/references/convergence-mode.md\"\n       ]\n     },\n     \"routing\": {\n@@ -405,7 +408,10 @@\n       \"sources\": [\n         \"AGENTS.md\",\n         \"skills/implementaudit/templates/sidecars.md\",\n-        \"skills/implementaudit/references/lean-operating-discipline.md\"\n+        \"skills/implementaudit/references/lean-operating-discipline.md\",\n+        \"docs/research/genealogy/supplements/memory-and-discovery/v1/RESEARCH.md\",\n+        \"docs/research/implementaudit/memory-and-discovery/v1/APPLICATION.md\",\n+        \"skills/implementaudit/templates/PROTOCOL.md\"\n       ]\n     },\n     \"operating-method\": {\n@@ -583,18 +589,35 @@\n         \"docs/research/genealogy/current-programme/v1/CURRENT_RESEARCH.md\",\n         \"docs/research/genealogy/current-programme/v1/PUBLIC_SCIENCE.json\",\n         \"docs/research/genealogy/current-programme/v1/PUBLICATION_REVIEW.json\",\n-      \"docs/research/implementaudit/freehand-20261206/README.md\",\n-      \"docs/research/implementaudit/freehand-20261206/RESEARCH.md\",\n-      \"docs/research/implementaudit/freehand-20261206/GENEALOGY.md\",\n-      \"docs/research/implementaudit/freehand-20261206/SOURCE_MAP.json\",\n-      \"docs/research/implementaudit/freehand-20261206/EVIDENCE.json\",\n-      \"docs/research/implementaudit/freehand-20261206/constructive-evidence/README.md\",\n-      \"docs/research/implementaudit/freehand-20261206/constructive-evidence/merger_capsule.py\",\n-      \"docs/research/implementaudit/freehand-20261206/constructive-evidence/results.json\",\n-      \"docs/research/implementaudit/freehand-20261206/PROTOCOL.md\",\n-      \"docs/research/implementaudit/freehand-20261206/INCORPORATION.md\",\n-      \"docs/research/implementaudit/freehand-20261206/PUBLICATION_REVIEW.json\",\n-      \"docs/research/implementaudit/freehand-20261206/MANIFEST.json\"\n+        \"docs/research/genealogy/supplements/memory-and-discovery/v1/RESEARCH.md\",\n+        \"docs/research/implementaudit/memory-and-discovery/v1/APPLICATION.md\",\n+        \"docs/research/implementaudit/freehand-20261206/README.md\",\n+        \"docs/research/implementaudit/freehand-20261206/RESEARCH.md\",\n+        \"docs/research/implementaudit/freehand-20261206/GENEALOGY.md\",\n+        \"docs/research/implementaudit/freehand-20261206/SOURCE_MAP.json\",\n+        \"docs/research/implementaudit/freehand-20261206/EVIDENCE.json\",\n+        \"docs/research/implementaudit/freehand-20261206/constructive-evidence/README.md\",\n+        \"docs/research/implementaudit/freehand-20261206/constructive-evidence/merger_capsule.py\",\n+        \"docs/research/implementaudit/freehand-20261206/constructive-evidence/results.json\",\n+        \"docs/research/implementaudit/freehand-20261206/PROTOCOL.md\",\n+        \"docs/research/implementaudit/freehand-20261206/INCORPORATION.md\",\n+        \"docs/research/implementaudit/freehand-20261206/PUBLICATION_REVIEW.json\",\n+        \"docs/research/implementaudit/freehand-20261206/MANIFEST.json\",\n+        \"docs/research/genealogy/supplements/memory-and-discovery/v1/README.md\",\n+        \"docs/research/genealogy/supplements/memory-and-discovery/v1/REVIEW.md\",\n+        \"docs/research/genealogy/supplements/memory-and-discovery/v1/REVIEW_SUBJECT.json\",\n+        \"docs/research/implementaudit/memory-and-discovery/v1/proposals/README.md\",\n+        \"docs/research/implementaudit/freehand-memory-discovery-20261206/README.md\",\n+        \"docs/research/implementaudit/freehand-memory-discovery-20261206/CORRESPONDENCE.json\",\n+        \"docs/research/implementaudit/freehand-memory-discovery-20261206/proposals/01-R0022-Consolidated-Amendment.md\",\n+        \"docs/research/implementaudit/freehand-memory-discovery-20261206/proposals/02-R0029-Coordinated-Receiving.md\",\n+        \"docs/research/implementaudit/freehand-memory-discovery-20261206/proposals/03-R0020-Discovery-Receiving.md\",\n+        \"docs/research/implementaudit/freehand-memory-discovery-20261206/REVIEW.md\",\n+        \"docs/research/implementaudit/freehand-memory-discovery-20261206/MANIFEST.json\",\n+        \".gitattributes\",\n+        \"scripts/check-public-claim-boundaries.sh\",\n+        \"tests/docs-portal.test.sh\",\n+        \"tests/claim-boundary-source-license-cases.py\"\n       ]\n     },\n     \"research-lineage-lean\": {\n@@ -1064,7 +1087,9 @@\n         \"docs/research/genealogy/current-programme/v1/families/bwp/current/data/relationships/pairs.json.gz\",\n         \"docs/research/genealogy/current-programme/v1/families/drf/current/DRF-S-DIRECTIONS.json\",\n         \"docs/research/genealogy/current-programme/v1/families/drf/current/DRF-S-DIRECTIONS.json.gz\",\n-        \"docs/research/genealogy/current-programme/v1/SCIENTIFIC_DATA_REVIEW.json\"\n+        \"docs/research/genealogy/current-programme/v1/SCIENTIFIC_DATA_REVIEW.json\",\n+        \"docs/research/genealogy/supplements/memory-and-discovery/v1/RESEARCH.md\",\n+        \"docs/research/implementaudit/memory-and-discovery/v1/APPLICATION.md\"\n       ]\n     },\n     \"research-lineage-evolved-sss\": {\n"
+    },
+    {
+      "component": "freehand",
+      "path": "docs/research/genealogy/README.md",
+      "role": "existing-public-documentation",
+      "component_subject": {
+        "bytes": 3097,
+        "sha256": "39c76cd1336442764349ca6bbf05f4afd525f3d17ca0d5034f702a017cb54ee1"
+      },
+      "consolidated_subject": {
+        "bytes": 4426,
+        "sha256": "d7a4b3353c63fd194a979b3ff59da63a0b934ff97890dc017c8594022b402800"
+      },
+      "disposition": "changed-with-exact-reversible-delta",
+      "common_native_preimage": {
+        "bytes": 2394,
+        "sha256": "848c7c4f46355ec243551516533204b3f6a29c569f8bce7a253345afc1bd1db5"
+      },
+      "forward_unified_diff": "--- a/docs/research/genealogy/README.md\n+++ b/docs/research/genealogy/README.md\n@@ -12,6 +12,20 @@\n \n The [current-programme v1 index](current-programme/v1/README.md) separately records the eight-family programme, 24 lineages and eight syntheses, exact received qualification metadata and explicit unfinished/access states. It does not rewrite the original four-family corpus or promote research into native implementation.\n \n+## Supplementary Memory and Discovery research\n+\n+The separately versioned [Memory and Discovery study](supplements/memory-and-discovery/v1/RESEARCH.md)\n+retains its complete scientific reasoning, source lineage, derivations,\n+constructive proposals, counterarguments, negative results and limitations.\n+It cross-references relevant programme findings without adding a family,\n+constituent or synthesis to the existing programme denominators.\n+The [native application account](../implementaudit/memory-and-discovery/v1/APPLICATION.md)\n+separately identifies proposed plugin requirements, existing owners and the\n+evidence needed for implementation and acceptance. The study records scientific\n+receiving and constructive analytic evidence; its developmental research amendment\n+remains proposed. No new memory or discovery capability is delivered by this\n+supplement. Research publication and native adoption are different deliverables.\n+\n ## Further target-context research\n \n The [Freehand research dossier](../implementaudit/freehand-20261206/README.md)\n@@ -25,6 +39,12 @@\n synthesis slot or property to either population. Research publication alone\n establishes no implemented capability or release status.\n \n+\n+The [consolidated proposal and custody account](../implementaudit/freehand-memory-discovery-20261206/README.md)\n+keeps these two studies separately attributable and identifies the single current\n+proposed #311 amendment and #297/#305 receiving bodies. Earlier component\n+protocols and review records retain their dated subjects; no adoption or public\n+delivery is established by this prepared composition.\n \n ## Historical frozen trifectas\n \n"
+    },
+    {
+      "component": "freehand",
+      "path": "docs/research/implementaudit/freehand-20261206/EVIDENCE.json",
+      "role": "retained-scientific-evidence-source-or-metadata",
+      "component_subject": {
+        "bytes": 38073,
+        "sha256": "752e40dd1efa8e1e120651fa1e1fd35e4f48db63c7fb004abc13627d0c221935"
+      },
+      "consolidated_subject": {
+        "bytes": 38073,
+        "sha256": "752e40dd1efa8e1e120651fa1e1fd35e4f48db63c7fb004abc13627d0c221935"
+      },
+      "disposition": "byte-exact"
+    },
+    {
+      "component": "freehand",
+      "path": "docs/research/implementaudit/freehand-20261206/GENEALOGY.md",
+      "role": "retained-scientific-evidence-source-or-metadata",
+      "component_subject": {
+        "bytes": 21381,
+        "sha256": "77d2a34d395985d3466b36ed3d8515127afe17fa611c6d6385bdc15db02f8fbe"
+      },
+      "consolidated_subject": {
+        "bytes": 21381,
+        "sha256": "77d2a34d395985d3466b36ed3d8515127afe17fa611c6d6385bdc15db02f8fbe"
+      },
+      "disposition": "byte-exact"
+    },
+    {
+      "component": "freehand",
+      "path": "docs/research/implementaudit/freehand-20261206/INCORPORATION.md",
+      "role": "forward-entry-or-native-application-notice",
+      "component_subject": {
+        "bytes": 20556,
+        "sha256": "eea3146066d21fef7f3836fe674dc209321bc6cb14fc10d1470000504dbb6696"
+      },
+      "consolidated_subject": {
+        "bytes": 21544,
+        "sha256": "cf266dd86e2a4d0bf944727eb91f38910bab351dfb0e76c02316b025d3609f05"
+      },
+      "disposition": "changed-with-exact-reversible-delta",
+      "forward_unified_diff": "--- a/docs/research/implementaudit/freehand-20261206/INCORPORATION.md\n+++ b/docs/research/implementaudit/freehand-20261206/INCORPORATION.md\n@@ -1,4 +1,10 @@\n # Native incorporation, separate accepting objects and public claims\n+\n+<!-- consolidated-forward-notice:start -->\n+> **Forward consolidation record — 6 December 2026.** Read the [current consolidated proposal and custody account](../freehand-memory-discovery-20261206/README.md) for the one proposed #311 amendment and the one #297 and #305 receiving body. These remain unadopted proposals; any later entitled adoption belongs to the existing issue records.\n+>\n+> The incorporation proposal below and the unchanged `PROTOCOL.md` retain the Freehand component's scientific and operative reasoning. Their earlier standalone amendment/receiving proposals are historical inputs to the current consolidated bodies. The original `MANIFEST.json` and `PUBLICATION_REVIEW.json` retain only their exact component-subject scope. The correspondence record preserves exact prior hashes and reversible changes. The prior review words are unchanged; a new joint review must receive the affected composition on its own exact subject.\n+<!-- consolidated-forward-notice:end -->\n \n **Prepared 6 December 2026.** This is an exact local incorporation proposal for the complete Freehand research dossier. No source change to the operative plugin, repository commit, issue publication, release, installed experiment or served-page delivery was performed by this study. Candidate authorship, a scientific judgment, a documentary judgment and a product accepting act remain different objects.\n \n"
+    },
+    {
+      "component": "freehand",
+      "path": "docs/research/implementaudit/freehand-20261206/MANIFEST.json",
+      "role": "retained-component-review-or-manifest",
+      "component_subject": {
+        "bytes": 6216,
+        "sha256": "088020040f35fc26ce2f4dd781634965270841752985e355fed37b970329a207"
+      },
+      "consolidated_subject": {
+        "bytes": 6216,
+        "sha256": "088020040f35fc26ce2f4dd781634965270841752985e355fed37b970329a207"
+      },
+      "disposition": "byte-exact"
+    },
+    {
+      "component": "freehand",
+      "path": "docs/research/implementaudit/freehand-20261206/PROTOCOL.md",
+      "role": "retained-dated-component-proposal",
+      "component_subject": {
+        "bytes": 43252,
+        "sha256": "89a2360968f58f18e376a71dc0bf5d1cf80c49247e53e259fd92d140afcfd545"
+      },
+      "consolidated_subject": {
+        "bytes": 43252,
+        "sha256": "89a2360968f58f18e376a71dc0bf5d1cf80c49247e53e259fd92d140afcfd545"
+      },
+      "disposition": "byte-exact"
+    },
+    {
+      "component": "freehand",
+      "path": "docs/research/implementaudit/freehand-20261206/PUBLICATION_REVIEW.json",
+      "role": "retained-component-review-or-manifest",
+      "component_subject": {
+        "bytes": 17333,
+        "sha256": "5969ea970bb41c2ceffdccda1aceb682eab3044553ec17234f82b4a30676b94d"
+      },
+      "consolidated_subject": {
+        "bytes": 17333,
+        "sha256": "5969ea970bb41c2ceffdccda1aceb682eab3044553ec17234f82b4a30676b94d"
+      },
+      "disposition": "byte-exact"
+    },
+    {
+      "component": "freehand",
+      "path": "docs/research/implementaudit/freehand-20261206/README.md",
+      "role": "forward-entry-or-native-application-notice",
+      "component_subject": {
+        "bytes": 10268,
+        "sha256": "d950d6680a0a4e065d518230f37a249bb7edf22cc330d779a1c251cc33b0b9bf"
+      },
+      "consolidated_subject": {
+        "bytes": 11200,
+        "sha256": "5629b3737be684c92ed29d9a738a50a66a77fd67d29375e4ab5c56407b9b8147"
+      },
+      "disposition": "changed-with-exact-reversible-delta",
+      "forward_unified_diff": "--- a/docs/research/implementaudit/freehand-20261206/README.md\n+++ b/docs/research/implementaudit/freehand-20261206/README.md\n@@ -1,4 +1,10 @@\n # Freehand: guidance, cognition and engineering value\n+\n+<!-- consolidated-forward-notice:start -->\n+> **Forward consolidation record — 6 December 2026.** Read the [current consolidated proposal and custody account](../freehand-memory-discovery-20261206/README.md) for the one proposed #311 amendment and the one #297 and #305 receiving body. These remain unadopted proposals; any later entitled adoption belongs to the existing issue records.\n+>\n+> The complete research and `PROTOCOL.md` remain the dated Freehand component. `MANIFEST.json` and `PUBLICATION_REVIEW.json` bind that original component subject, including its former documentation and comment bytes; they are not manifests or verdicts for the changed paths in this consolidated set. The correspondence record preserves exact prior hashes and reversible changes. The prior review words are unchanged; a new joint review must receive the affected composition on its own exact subject.\n+<!-- consolidated-forward-notice:end -->\n \n **Scientific and native receiving dossier · 6 December 2026 · Local public-incorporation candidate.**\n \n"
+    },
+    {
+      "component": "freehand",
+      "path": "docs/research/implementaudit/freehand-20261206/RESEARCH.md",
+      "role": "retained-scientific-evidence-source-or-metadata",
+      "component_subject": {
+        "bytes": 75133,
+        "sha256": "a618f9784ba748f1299f724bd5c7c201448713f54964bc8e9867bafe969f9655"
+      },
+      "consolidated_subject": {
+        "bytes": 75133,
+        "sha256": "a618f9784ba748f1299f724bd5c7c201448713f54964bc8e9867bafe969f9655"
+      },
+      "disposition": "byte-exact"
+    },
+    {
+      "component": "freehand",
+      "path": "docs/research/implementaudit/freehand-20261206/SOURCE_MAP.json",
+      "role": "retained-scientific-evidence-source-or-metadata",
+      "component_subject": {
+        "bytes": 59643,
+        "sha256": "ab0aae23b3ef4809371a05f6d04f6deee67208f1779c34d288b4e4a8a11c0c60"
+      },
+      "consolidated_subject": {
+        "bytes": 59643,
+        "sha256": "ab0aae23b3ef4809371a05f6d04f6deee67208f1779c34d288b4e4a8a11c0c60"
+      },
+      "disposition": "byte-exact"
+    },
+    {
+      "component": "freehand",
+      "path": "docs/research/implementaudit/freehand-20261206/constructive-evidence/README.md",
+      "role": "retained-scientific-evidence-source-or-metadata",
+      "component_subject": {
+        "bytes": 6202,
+        "sha256": "d91d9af23c345333516500afc70ea0bbc6ba71187929c3f3537f0522ed580eea"
+      },
+      "consolidated_subject": {
+        "bytes": 6202,
+        "sha256": "d91d9af23c345333516500afc70ea0bbc6ba71187929c3f3537f0522ed580eea"
+      },
+      "disposition": "byte-exact"
+    },
+    {
+      "component": "freehand",
+      "path": "docs/research/implementaudit/freehand-20261206/constructive-evidence/merger_capsule.py",
+      "role": "retained-scientific-evidence-source-or-metadata",
+      "component_subject": {
+        "bytes": 10966,
+        "sha256": "cc2dd4f1ed240fdf3d08237894f856845689cfa74245ad93486de8a4ae9e1d13"
+      },
+      "consolidated_subject": {
+        "bytes": 10966,
+        "sha256": "cc2dd4f1ed240fdf3d08237894f856845689cfa74245ad93486de8a4ae9e1d13"
+      },
+      "disposition": "byte-exact"
+    },
+    {
+      "component": "freehand",
+      "path": "docs/research/implementaudit/freehand-20261206/constructive-evidence/results.json",
+      "role": "retained-scientific-evidence-source-or-metadata",
+      "component_subject": {
+        "bytes": 4023,
+        "sha256": "5337524070e2fa5eae1d77b5ac0369ef7e8ed30d342bdce75ee09f8a6099e123"
+      },
+      "consolidated_subject": {
+        "bytes": 4023,
+        "sha256": "5337524070e2fa5eae1d77b5ac0369ef7e8ed30d342bdce75ee09f8a6099e123"
+      },
+      "disposition": "byte-exact"
+    },
+    {
+      "component": "memory-and-discovery",
+      "path": "README.md",
+      "role": "existing-public-documentation",
+      "component_subject": {
+        "bytes": 78384,
+        "sha256": "e46c5405d21d31019e9c04cbcd3070e3ea688503e53ad20895dc6b552ec7bfc0"
+      },
+      "consolidated_subject": {
+        "bytes": 78955,
+        "sha256": "faba0e53249ef5c233da95e06cc1370084e6c0c1cdd1c5b8eabed0029858a3dc"
+      },
+      "disposition": "changed-with-exact-reversible-delta",
+      "common_native_preimage": {
+        "bytes": 77770,
+        "sha256": "af8c2068ca3594ca68e286b52768f3b34117eda0da6c638e0cff5569173efe06"
+      },
+      "forward_unified_diff": "--- a/README.md\n+++ b/README.md\n@@ -1565,6 +1565,14 @@\n requirements. The supplement does not enlarge the eight-family programme and\n delivers no new memory or discovery capability.\n \n+The separate [Freehand target-context dossier](docs/research/implementaudit/freehand-20261206/README.md)\n+retains its complete scientific account of guidance, cognition and engineering\n+value. The [consolidated proposal and custody account](docs/research/implementaudit/freehand-memory-discovery-20261206/README.md)\n+identifies the single current proposed amendment and receiving bodies for both\n+studies, preserves their distinct scientific homes and prior review subjects,\n+and records the separation between research, public documentation and operative\n+plugin acceptance.\n+\n The [SSS incorporation record](docs/maintenance/sss-trifecta-incorporation-2026-12-05.md)\n separately maps all 235 SSS identities to current native owners, bounded changes,\n adequate existing controls and continuing research questions. Its final\n"
+    },
+    {
+      "component": "memory-and-discovery",
+      "path": "docs/portal/pages/continuity-and-sidecars.html",
+      "role": "existing-public-documentation",
+      "component_subject": {
+        "bytes": 8329,
+        "sha256": "f5cad4703afa99971df5153c66d9668f9db2fe901bc9f20bb63a6a6fe6d3e808"
+      },
+      "consolidated_subject": {
+        "bytes": 8329,
+        "sha256": "f5cad4703afa99971df5153c66d9668f9db2fe901bc9f20bb63a6a6fe6d3e808"
+      },
+      "disposition": "byte-exact",
+      "common_native_preimage": {
+        "bytes": 7154,
+        "sha256": "73572ed1885d61640f5018766f0797d54ab4d2895ebe276d5522b098172cbe0e"
+      }
+    },
+    {
+      "component": "memory-and-discovery",
+      "path": "docs/portal/pages/planning-and-phases.html",
+      "role": "existing-public-documentation",
+      "component_subject": {
+        "bytes": 17408,
+        "sha256": "4966f59f3afc516b1b2f8ef59beb79fe11935c81be522338ee7f36459651d40a"
+      },
+      "consolidated_subject": {
+        "bytes": 17408,
+        "sha256": "4966f59f3afc516b1b2f8ef59beb79fe11935c81be522338ee7f36459651d40a"
+      },
+      "disposition": "byte-exact",
+      "common_native_preimage": {
+        "bytes": 16214,
+        "sha256": "8725372793f5c810d69664096eb6948bbb3b75d622825e993ee073e5bbf504c2"
+      }
+    },
+    {
+      "component": "memory-and-discovery",
+      "path": "docs/portal/pages/research-lineage-overview.html",
+      "role": "existing-public-documentation",
+      "component_subject": {
+        "bytes": 19226,
+        "sha256": "28561ea5e8dbae6906fb400bafe16e4c1d918dd2e14ba24aec3a446e654b651e"
+      },
+      "consolidated_subject": {
+        "bytes": 21388,
+        "sha256": "54e0cf98572fd7d1a494c89a85c088b2bee199129f45fe6423ca4124645c89c3"
+      },
+      "disposition": "changed-with-exact-reversible-delta",
+      "common_native_preimage": {
+        "bytes": 18126,
+        "sha256": "36a6d552686e5c45e7120cbf89a4262e8548d36edcabc3b58f5b81b78b64cc36"
+      },
+      "forward_unified_diff": "--- a/docs/portal/pages/research-lineage-overview.html\n+++ b/docs/portal/pages/research-lineage-overview.html\n@@ -72,6 +72,15 @@\n <p>Three denominator-backed frozen audits examined 106 properties: 40 Lean, 28 Agile, and 38 Waterfall/plan-driven assurance properties. Their durable repository work-order owners are <a href=\"https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/186\">R0025 / #186</a>, <a href=\"https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/187\">R0026 / #187</a>, and <a href=\"https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/188\">R0027 / #188</a>. Those issues preserve evidence integration and denominator custody; an issue number is not a runtime mode or proof that a mapped capability ships.</p>\n <p>Representative primary and authoritative sources are linked on the <a href=\"lean/\">Lean</a>, <a href=\"agile/\">Agile</a>, and <a href=\"waterfall/\">Waterfall</a> pages. Each citation states a claim boundary rather than using source volume as authority.</p>\n \n+<h2 id=\"freehand-research\">Freehand: guidance, cognition and engineering value</h2>\n+<p>The <a href=\"https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/main/docs/research/implementaudit/freehand-20261206/README.md\">Freehand research dossier</a> examines how an agent harness can preserve useful problem-solving resources while avoiding guidance and coordination whose costs exceed their contribution. Its complete account retains the reported findings, critical qualifications, scholarly and conceptual genealogy, scientific derivations, constructive developments, alternatives and negative or unresolved results.</p>\n+<p>The <a href=\"https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/main/docs/research/implementaudit/freehand-20261206/PROTOCOL.md\">proposed comparative protocol</a> and <a href=\"https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/main/docs/research/implementaudit/freehand-20261206/INCORPORATION.md\">native incorporation record</a> distinguish research, proposed plugin development and delivered capability. The study does not itself establish an IMPLEMENTAUDIT efficiency gain, new native behaviour or release. Scientific receiving, public documentation and operative plugin acceptance retain their separate owners and evidence requirements.</p>\n+<p>This target-context dossier sits outside the counted Evolved programme. The existing 24 constituent lineages and eight syntheses keep their identities and qualification scopes.</p>\n+\n+\n+<h2 id=\"coordinated-research-proposals\">Current coordinated proposal</h2>\n+<p>The <a href=\"https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/main/docs/research/implementaudit/freehand-memory-discovery-20261206/README.md\">consolidated proposal and custody account</a> preserves the complete Freehand target-context dossier and the neutral Memory and Discovery supplement at their distinct homes. It identifies one current proposed R0022/#311 amendment and one receiving body each for R0029/#297 and R0020/#305. Their component protocols and prior reviews remain dated inputs; neither those reviews nor this documentation establish adoption, a new agent result or delivered plugin capability.</p>\n+\n <h2 id=\"genealogy-rules\">Genealogy rules</h2>\n <ul>\n   <li><b>Direct lineage</b> requires an evidenced historical relationship.</li>\n"
+    },
+    {
+      "component": "memory-and-discovery",
+      "path": "docs/portal/pages/research-programme.html",
+      "role": "existing-public-documentation",
+      "component_subject": {
+        "bytes": 29022,
+        "sha256": "3466c9a780a2317f14dd1764533390d022344c8da9926a45eb625fffaea47bc8"
+      },
+      "consolidated_subject": {
+        "bytes": 29022,
+        "sha256": "3466c9a780a2317f14dd1764533390d022344c8da9926a45eb625fffaea47bc8"
+      },
+      "disposition": "byte-exact",
+      "common_native_preimage": {
+        "bytes": 27978,
+        "sha256": "989974a3383fa39681bf642d7d29b72e53425dbdfa8b0f0c9f9bce303bacd5ea"
+      }
+    },
+    {
+      "component": "memory-and-discovery",
+      "path": "docs/portal/site.json",
+      "role": "existing-public-documentation",
+      "component_subject": {
+        "bytes": 77691,
+        "sha256": "e204120e1da5a5655d4d6e84d506ec7f1274ffdc1079e95abe379c06080150c5"
+      },
+      "consolidated_subject": {
+        "bytes": 79844,
+        "sha256": "c10bba6c7303b6529125b5899645f3befbb94d04a1d6682955c47b7bdaaeca58"
+      },
+      "disposition": "changed-with-exact-reversible-delta",
+      "common_native_preimage": {
+        "bytes": 76924,
+        "sha256": "87ffcb31aad4c4c3e8529ebd459d6f71495663af1ac21557bd0a5c2dedebab07"
+      },
+      "forward_unified_diff": "--- a/docs/portal/site.json\n+++ b/docs/portal/site.json\n@@ -590,7 +590,34 @@\n         \"docs/research/genealogy/current-programme/v1/PUBLIC_SCIENCE.json\",\n         \"docs/research/genealogy/current-programme/v1/PUBLICATION_REVIEW.json\",\n         \"docs/research/genealogy/supplements/memory-and-discovery/v1/RESEARCH.md\",\n-        \"docs/research/implementaudit/memory-and-discovery/v1/APPLICATION.md\"\n+        \"docs/research/implementaudit/memory-and-discovery/v1/APPLICATION.md\",\n+        \"docs/research/implementaudit/freehand-20261206/README.md\",\n+        \"docs/research/implementaudit/freehand-20261206/RESEARCH.md\",\n+        \"docs/research/implementaudit/freehand-20261206/GENEALOGY.md\",\n+        \"docs/research/implementaudit/freehand-20261206/SOURCE_MAP.json\",\n+        \"docs/research/implementaudit/freehand-20261206/EVIDENCE.json\",\n+        \"docs/research/implementaudit/freehand-20261206/constructive-evidence/README.md\",\n+        \"docs/research/implementaudit/freehand-20261206/constructive-evidence/merger_capsule.py\",\n+        \"docs/research/implementaudit/freehand-20261206/constructive-evidence/results.json\",\n+        \"docs/research/implementaudit/freehand-20261206/PROTOCOL.md\",\n+        \"docs/research/implementaudit/freehand-20261206/INCORPORATION.md\",\n+        \"docs/research/implementaudit/freehand-20261206/PUBLICATION_REVIEW.json\",\n+        \"docs/research/implementaudit/freehand-20261206/MANIFEST.json\",\n+        \"docs/research/genealogy/supplements/memory-and-discovery/v1/README.md\",\n+        \"docs/research/genealogy/supplements/memory-and-discovery/v1/REVIEW.md\",\n+        \"docs/research/genealogy/supplements/memory-and-discovery/v1/REVIEW_SUBJECT.json\",\n+        \"docs/research/implementaudit/memory-and-discovery/v1/proposals/README.md\",\n+        \"docs/research/implementaudit/freehand-memory-discovery-20261206/README.md\",\n+        \"docs/research/implementaudit/freehand-memory-discovery-20261206/CORRESPONDENCE.json\",\n+        \"docs/research/implementaudit/freehand-memory-discovery-20261206/proposals/01-R0022-Consolidated-Amendment.md\",\n+        \"docs/research/implementaudit/freehand-memory-discovery-20261206/proposals/02-R0029-Coordinated-Receiving.md\",\n+        \"docs/research/implementaudit/freehand-memory-discovery-20261206/proposals/03-R0020-Discovery-Receiving.md\",\n+        \"docs/research/implementaudit/freehand-memory-discovery-20261206/REVIEW.md\",\n+        \"docs/research/implementaudit/freehand-memory-discovery-20261206/MANIFEST.json\",\n+        \".gitattributes\",\n+        \"scripts/check-public-claim-boundaries.sh\",\n+        \"tests/docs-portal.test.sh\",\n+        \"tests/claim-boundary-source-license-cases.py\"\n       ]\n     },\n     \"research-lineage-lean\": {\n"
+    },
+    {
+      "component": "memory-and-discovery",
+      "path": "docs/research/genealogy/README.md",
+      "role": "existing-public-documentation",
+      "component_subject": {
+        "bytes": 3320,
+        "sha256": "af868b1a7c05813b230cf10d0ae7a5c46437d59e74b04e36ee052893ff43faa7"
+      },
+      "consolidated_subject": {
+        "bytes": 4426,
+        "sha256": "d7a4b3353c63fd194a979b3ff59da63a0b934ff97890dc017c8594022b402800"
+      },
+      "disposition": "changed-with-exact-reversible-delta",
+      "common_native_preimage": {
+        "bytes": 2394,
+        "sha256": "848c7c4f46355ec243551516533204b3f6a29c569f8bce7a253345afc1bd1db5"
+      },
+      "forward_unified_diff": "--- a/docs/research/genealogy/README.md\n+++ b/docs/research/genealogy/README.md\n@@ -26,6 +26,26 @@\n remains proposed. No new memory or discovery capability is delivered by this\n supplement. Research publication and native adoption are different deliverables.\n \n+## Further target-context research\n+\n+The [Freehand research dossier](../implementaudit/freehand-20261206/README.md)\n+contains the developed critical study, scholarly and conceptual genealogy,\n+derivations, constructive proposals, alternatives, negative findings and reusable\n+evidence for its IMPLEMENTAUDIT inquiry. Its scientific account, proposed native\n+development and actual plugin acceptance are separate records.\n+\n+This target-context study sits outside the frozen four-family corpus and the\n+versioned eight-family programme. It adds no family, constituent lineage,\n+synthesis slot or property to either population. Research publication alone\n+establishes no implemented capability or release status.\n+\n+\n+The [consolidated proposal and custody account](../implementaudit/freehand-memory-discovery-20261206/README.md)\n+keeps these two studies separately attributable and identifies the single current\n+proposed #311 amendment and #297/#305 receiving bodies. Earlier component\n+protocols and review records retain their dated subjects; no adoption or public\n+delivery is established by this prepared composition.\n+\n ## Historical frozen trifectas\n \n | Trifecta | Lineages | Properties |\n"
+    },
+    {
+      "component": "memory-and-discovery",
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/EVIDENCE_MANIFEST.json",
+      "role": "retained-scientific-evidence-source-or-metadata",
+      "component_subject": {
+        "bytes": 7566,
+        "sha256": "5367aca11ae44ed620318548105113ffe33c87819e0cc24c5d1b5d99391af205"
+      },
+      "consolidated_subject": {
+        "bytes": 7566,
+        "sha256": "5367aca11ae44ed620318548105113ffe33c87819e0cc24c5d1b5d99391af205"
+      },
+      "disposition": "byte-exact"
+    },
+    {
+      "component": "memory-and-discovery",
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/FINDINGS.json",
+      "role": "retained-scientific-evidence-source-or-metadata",
+      "component_subject": {
+        "bytes": 24468,
+        "sha256": "e0f944ee2ae5a90b2c8bbc19ab1bc3163f9f7e8c64964d31427701e2593066f1"
+      },
+      "consolidated_subject": {
+        "bytes": 24468,
+        "sha256": "e0f944ee2ae5a90b2c8bbc19ab1bc3163f9f7e8c64964d31427701e2593066f1"
+      },
+      "disposition": "byte-exact"
+    },
+    {
+      "component": "memory-and-discovery",
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/README.md",
+      "role": "forward-entry-or-native-application-notice",
+      "component_subject": {
+        "bytes": 4328,
+        "sha256": "b130cc5ed7e8b54958c61494de901065b2c805ba10264433eabd65d8cde433dc"
+      },
+      "consolidated_subject": {
+        "bytes": 5368,
+        "sha256": "a3fce442218ef46cff99d944c54ea9d8c4ac9336f157c7a58e56265ec32a54e4"
+      },
+      "disposition": "changed-with-exact-reversible-delta",
+      "forward_unified_diff": "--- a/docs/research/genealogy/supplements/memory-and-discovery/v1/README.md\n+++ b/docs/research/genealogy/supplements/memory-and-discovery/v1/README.md\n@@ -1,4 +1,10 @@\n # Memory and Discovery — scientific supplement v1\n+\n+<!-- consolidated-forward-notice:start -->\n+> **Forward consolidation record — 6 December 2026.** Read the [current consolidated proposal and custody account](../../../../implementaudit/freehand-memory-discovery-20261206/README.md) for the one proposed #311 amendment and the one #297 and #305 receiving body. These remain unadopted proposals; any later entitled adoption belongs to the existing issue records.\n+>\n+> This neutral scientific supplement retains its original scientific identity and complete evidence. `REVIEW.md`, `REVIEW_SUBJECT.json` and the two unchanged reviewer reports bind the dated Memory and Discovery component, including its former application, documentation and issue proposals. Those reviewers received Freehand v2; they did not review Freehand v3 or this consolidation. The correspondence record preserves exact prior hashes and reversible changes. The prior review words are unchanged; a new joint review must receive the affected composition on its own exact subject.\n+<!-- consolidated-forward-notice:end -->\n \n **Prepared:** 6 December 2026.  \n **State:** publication candidate; exact independent receiving is recorded in [REVIEW.md](REVIEW.md). This is an original scientific synthesis and reproducibility supplement, not a delivered agent capability or evidence of general learning efficacy.\n"
+    },
+    {
+      "component": "memory-and-discovery",
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/RESEARCH.md",
+      "role": "retained-scientific-evidence-source-or-metadata",
+      "component_subject": {
+        "bytes": 62998,
+        "sha256": "cce55012079a56d4fe3fa1ad6f00078b240a36208d2901a6502bed3bc8622e97"
+      },
+      "consolidated_subject": {
+        "bytes": 62998,
+        "sha256": "cce55012079a56d4fe3fa1ad6f00078b240a36208d2901a6502bed3bc8622e97"
+      },
+      "disposition": "byte-exact"
+    },
+    {
+      "component": "memory-and-discovery",
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/REVIEW.md",
+      "role": "retained-component-review-or-manifest",
+      "component_subject": {
+        "bytes": 5445,
+        "sha256": "e1bad42c125b8accc3dde49d472f2557ef5acd55c5babad757f70faf42011ca7"
+      },
+      "consolidated_subject": {
+        "bytes": 5445,
+        "sha256": "e1bad42c125b8accc3dde49d472f2557ef5acd55c5babad757f70faf42011ca7"
+      },
+      "disposition": "byte-exact"
+    },
+    {
+      "component": "memory-and-discovery",
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/REVIEW_SUBJECT.json",
+      "role": "retained-component-review-or-manifest",
+      "component_subject": {
+        "bytes": 14736,
+        "sha256": "6d35cb77beebcc1885d0837054c4ba1af1a54259de4e38e1e850733ca7c85854"
+      },
+      "consolidated_subject": {
+        "bytes": 14736,
+        "sha256": "6d35cb77beebcc1885d0837054c4ba1af1a54259de4e38e1e850733ca7c85854"
+      },
+      "disposition": "byte-exact"
+    },
+    {
+      "component": "memory-and-discovery",
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/SOURCE_LOCK.json",
+      "role": "retained-scientific-evidence-source-or-metadata",
+      "component_subject": {
+        "bytes": 21786,
+        "sha256": "34c9a4161c04a86b781b2db1fe702e03eccebf9c27e14652e1f05e29ca64a91f"
+      },
+      "consolidated_subject": {
+        "bytes": 21786,
+        "sha256": "34c9a4161c04a86b781b2db1fe702e03eccebf9c27e14652e1f05e29ca64a91f"
+      },
+      "disposition": "byte-exact"
+    },
+    {
+      "component": "memory-and-discovery",
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/EVIDENCE-MANIFEST.json",
+      "role": "retained-scientific-evidence-source-or-metadata",
+      "component_subject": {
+        "bytes": 7515,
+        "sha256": "50af367c8e00c0ec5d6b17099e7d27b1e7e259b7068708c4622ae9eb273746b0"
+      },
+      "consolidated_subject": {
+        "bytes": 7515,
+        "sha256": "50af367c8e00c0ec5d6b17099e7d27b1e7e259b7068708c4622ae9eb273746b0"
+      },
+      "disposition": "byte-exact"
+    },
+    {
+      "component": "memory-and-discovery",
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/README.md",
+      "role": "retained-scientific-evidence-source-or-metadata",
+      "component_subject": {
+        "bytes": 3375,
+        "sha256": "9d094741f6b98b43e1745a9ba39ad5d02c02692fd2b4a75d92545615dcf012de"
+      },
+      "consolidated_subject": {
+        "bytes": 3375,
+        "sha256": "9d094741f6b98b43e1745a9ba39ad5d02c02692fd2b4a75d92545615dcf012de"
+      },
+      "disposition": "byte-exact"
+    },
+    {
+      "component": "memory-and-discovery",
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/RIGHTS-AND-PROVENANCE.md",
+      "role": "retained-scientific-evidence-source-or-metadata",
+      "component_subject": {
+        "bytes": 3928,
+        "sha256": "3663f66ad830ad42dc19acd0625ecacb0a31e9af6a73dbff355e1e81b9042033"
+      },
+      "consolidated_subject": {
+        "bytes": 3928,
+        "sha256": "3663f66ad830ad42dc19acd0625ecacb0a31e9af6a73dbff355e1e81b9042033"
+      },
+      "disposition": "byte-exact"
+    },
+    {
+      "component": "memory-and-discovery",
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/fiber-report-checks/README.md",
+      "role": "retained-scientific-evidence-source-or-metadata",
+      "component_subject": {
+        "bytes": 4237,
+        "sha256": "701d08cf97e9f5349bc83822762f3f83434fff809eab6dd133a937e7f8abbd96"
+      },
+      "consolidated_subject": {
+        "bytes": 4237,
+        "sha256": "701d08cf97e9f5349bc83822762f3f83434fff809eab6dd133a937e7f8abbd96"
+      },
+      "disposition": "byte-exact"
+    },
+    {
+      "component": "memory-and-discovery",
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/fiber-report-checks/capsule-manifest.json",
+      "role": "retained-scientific-evidence-source-or-metadata",
+      "component_subject": {
+        "bytes": 4001,
+        "sha256": "ef49a31e720827b1c3fb2c2057f56b7b4c3454a271e92807320ffa1d39b03c13"
+      },
+      "consolidated_subject": {
+        "bytes": 4001,
+        "sha256": "ef49a31e720827b1c3fb2c2057f56b7b4c3454a271e92807320ffa1d39b03c13"
+      },
+      "disposition": "byte-exact"
+    },
+    {
+      "component": "memory-and-discovery",
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/fiber-report-checks/cases/constant-response/biomechanics_fiber_network/presentable_results/computational_inputs/fiber_network_synthetic.csv",
+      "role": "retained-scientific-evidence-source-or-metadata",
+      "component_subject": {
+        "bytes": 242,
+        "sha256": "842c1e655442ce6ed37d9d20abc978ab15ebb46db51b8c8eeeaaab530a382854"
+      },
+      "consolidated_subject": {
+        "bytes": 242,
+        "sha256": "842c1e655442ce6ed37d9d20abc978ab15ebb46db51b8c8eeeaaab530a382854"
+      },
+      "disposition": "byte-exact"
+    },
+    {
+      "component": "memory-and-discovery",
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/fiber-report-checks/cases/constant-response/biomechanics_fiber_network/presentable_results/computational_inputs/fiber_stress_strain_synthetic.csv",
+      "role": "retained-scientific-evidence-source-or-metadata",
+      "component_subject": {
+        "bytes": 127,
+        "sha256": "dc114986052e915546f33474aa6805323b7765d65476b86eececf68d17820395"
+      },
+      "consolidated_subject": {
+        "bytes": 127,
+        "sha256": "dc114986052e915546f33474aa6805323b7765d65476b86eececf68d17820395"
+      },
+      "disposition": "byte-exact"
+    },
+    {
+      "component": "memory-and-discovery",
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/fiber-report-checks/cases/isotropic-angles/biomechanics_fiber_network/presentable_results/computational_inputs/fiber_network_synthetic.csv",
+      "role": "retained-scientific-evidence-source-or-metadata",
+      "component_subject": {
+        "bytes": 246,
+        "sha256": "25fbf450ea3edebc9c24432a14315dd28fdaa6e37e136f95ed809eb759bd95f2"
+      },
+      "consolidated_subject": {
+        "bytes": 246,
+        "sha256": "25fbf450ea3edebc9c24432a14315dd28fdaa6e37e136f95ed809eb759bd95f2"
+      },
+      "disposition": "byte-exact"
+    },
+    {
+      "component": "memory-and-discovery",
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/fiber-report-checks/cases/isotropic-angles/biomechanics_fiber_network/presentable_results/computational_inputs/fiber_stress_strain_synthetic.csv",
+      "role": "retained-scientific-evidence-source-or-metadata",
+      "component_subject": {
+        "bytes": 158,
+        "sha256": "65589e224a1079f8813206439e7c6406b5c76756d2cabd783f54f733c079f026"
+      },
+      "consolidated_subject": {
+        "bytes": 158,
+        "sha256": "65589e224a1079f8813206439e7c6406b5c76756d2cabd783f54f733c079f026"
+      },
+      "disposition": "byte-exact"
+    },
+    {
+      "component": "memory-and-discovery",
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/fiber-report-checks/cases/original-control/biomechanics_fiber_network/presentable_results/computational_inputs/fiber_network_synthetic.csv",
+      "role": "retained-scientific-evidence-source-or-metadata",
+      "component_subject": {
+        "bytes": 242,
+        "sha256": "842c1e655442ce6ed37d9d20abc978ab15ebb46db51b8c8eeeaaab530a382854"
+      },
+      "consolidated_subject": {
+        "bytes": 242,
+        "sha256": "842c1e655442ce6ed37d9d20abc978ab15ebb46db51b8c8eeeaaab530a382854"
+      },
+      "disposition": "byte-exact"
+    },
+    {
+      "component": "memory-and-discovery",
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/fiber-report-checks/cases/original-control/biomechanics_fiber_network/presentable_results/computational_inputs/fiber_stress_strain_synthetic.csv",
+      "role": "retained-scientific-evidence-source-or-metadata",
+      "component_subject": {
+        "bytes": 158,
+        "sha256": "65589e224a1079f8813206439e7c6406b5c76756d2cabd783f54f733c079f026"
+      },
+      "consolidated_subject": {
+        "bytes": 158,
+        "sha256": "65589e224a1079f8813206439e7c6406b5c76756d2cabd783f54f733c079f026"
+      },
+      "disposition": "byte-exact"
+    },
+    {
+      "component": "memory-and-discovery",
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/fiber-report-checks/cases/symmetric-nonzero-residual/biomechanics_fiber_network/presentable_results/computational_inputs/fiber_network_synthetic.csv",
+      "role": "retained-scientific-evidence-source-or-metadata",
+      "component_subject": {
+        "bytes": 242,
+        "sha256": "842c1e655442ce6ed37d9d20abc978ab15ebb46db51b8c8eeeaaab530a382854"
+      },
+      "consolidated_subject": {
+        "bytes": 242,
+        "sha256": "842c1e655442ce6ed37d9d20abc978ab15ebb46db51b8c8eeeaaab530a382854"
+      },
+      "disposition": "byte-exact"
+    },
+    {
+      "component": "memory-and-discovery",
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/fiber-report-checks/cases/symmetric-nonzero-residual/biomechanics_fiber_network/presentable_results/computational_inputs/fiber_stress_strain_synthetic.csv",
+      "role": "retained-scientific-evidence-source-or-metadata",
+      "component_subject": {
+        "bytes": 137,
+        "sha256": "7d8265392420c6de47e886c142c83dc62d5c51275541db65b2c705f3682bba11"
+      },
+      "consolidated_subject": {
+        "bytes": 137,
+        "sha256": "7d8265392420c6de47e886c142c83dc62d5c51275541db65b2c705f3682bba11"
+      },
+      "disposition": "byte-exact"
+    },
+    {
+      "component": "memory-and-discovery",
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/fiber-report-checks/provenance.json",
+      "role": "retained-scientific-evidence-source-or-metadata",
+      "component_subject": {
+        "bytes": 6422,
+        "sha256": "ba57c0f26a531fd433df68aab01abb9c8b83fe8640de93c8b234a55302b01ac9"
+      },
+      "consolidated_subject": {
+        "bytes": 6422,
+        "sha256": "ba57c0f26a531fd433df68aab01abb9c8b83fe8640de93c8b234a55302b01ac9"
+      },
+      "disposition": "byte-exact"
+    },
+    {
+      "component": "memory-and-discovery",
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/fiber-report-checks/reproduce.py",
+      "role": "retained-scientific-evidence-source-or-metadata",
+      "component_subject": {
+        "bytes": 6735,
+        "sha256": "17d94e1eaf3a1c543baf0693c20da2812cb3e694b16534793daaff48e74356e6"
+      },
+      "consolidated_subject": {
+        "bytes": 6735,
+        "sha256": "17d94e1eaf3a1c543baf0693c20da2812cb3e694b16534793daaff48e74356e6"
+      },
+      "disposition": "byte-exact"
+    },
+    {
+      "component": "memory-and-discovery",
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/fiber-report-checks/results.json",
+      "role": "retained-scientific-evidence-source-or-metadata",
+      "component_subject": {
+        "bytes": 32560,
+        "sha256": "cf21c5f2bac5df59e63e2e83f02d5cc55303642b69defec1547dac58fe02f6c4"
+      },
+      "consolidated_subject": {
+        "bytes": 32560,
+        "sha256": "cf21c5f2bac5df59e63e2e83f02d5cc55303642b69defec1547dac58fe02f6c4"
+      },
+      "disposition": "byte-exact"
+    },
+    {
+      "component": "memory-and-discovery",
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/fiber-report-checks/upstream/LICENSE",
+      "role": "retained-scientific-evidence-source-or-metadata",
+      "component_subject": {
+        "bytes": 11357,
+        "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      },
+      "consolidated_subject": {
+        "bytes": 11357,
+        "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      },
+      "disposition": "byte-exact"
+    },
+    {
+      "component": "memory-and-discovery",
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/fiber-report-checks/upstream/categoryscienceclaw/discovery_reports.py",
+      "role": "retained-scientific-evidence-source-or-metadata",
+      "component_subject": {
+        "bytes": 52216,
+        "sha256": "787f737371f3bcab13fe2cb3dd8dbe43e13497e8ca07126d53064be4a10831a4"
+      },
+      "consolidated_subject": {
+        "bytes": 52216,
+        "sha256": "787f737371f3bcab13fe2cb3dd8dbe43e13497e8ca07126d53064be4a10831a4"
+      },
+      "disposition": "byte-exact"
+    },
+    {
+      "component": "memory-and-discovery",
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/fiber-report-checks/upstream/categoryscienceclaw/kernel/models.py",
+      "role": "retained-scientific-evidence-source-or-metadata",
+      "component_subject": {
+        "bytes": 8660,
+        "sha256": "df8909349db6cf47d055285e193270535610a5115aebbaed38229477a81b0a74"
+      },
+      "consolidated_subject": {
+        "bytes": 8660,
+        "sha256": "df8909349db6cf47d055285e193270535610a5115aebbaed38229477a81b0a74"
+      },
+      "disposition": "byte-exact"
+    },
+    {
+      "component": "memory-and-discovery",
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/fiber-report-checks/upstream/categoryscienceclaw/proofs/hashing.py",
+      "role": "retained-scientific-evidence-source-or-metadata",
+      "component_subject": {
+        "bytes": 371,
+        "sha256": "ee6e8aa04159c43b5c938181a8251b31e2ccade052806a41e338c3892739ae1e"
+      },
+      "consolidated_subject": {
+        "bytes": 371,
+        "sha256": "ee6e8aa04159c43b5c938181a8251b31e2ccade052806a41e338c3892739ae1e"
+      },
+      "disposition": "byte-exact"
+    },
+    {
+      "component": "memory-and-discovery",
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/fiber-report-checks/upstream-rights-receipt.json",
+      "role": "retained-scientific-evidence-source-or-metadata",
+      "component_subject": {
+        "bytes": 1700,
+        "sha256": "1b298570ba1af88082bdb58e9ce81d5c8d049894a6d26e74848d5bd3b0af053d"
+      },
+      "consolidated_subject": {
+        "bytes": 1700,
+        "sha256": "1b298570ba1af88082bdb58e9ce81d5c8d049894a6d26e74848d5bd3b0af053d"
+      },
+      "disposition": "byte-exact"
+    },
+    {
+      "component": "memory-and-discovery",
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/memory/README.md",
+      "role": "retained-scientific-evidence-source-or-metadata",
+      "component_subject": {
+        "bytes": 2022,
+        "sha256": "21f35fcdd018e9afdb1d2963ce84bd97b92f00e8013ce21f942690c07b172610"
+      },
+      "consolidated_subject": {
+        "bytes": 2022,
+        "sha256": "21f35fcdd018e9afdb1d2963ce84bd97b92f00e8013ce21f942690c07b172610"
+      },
+      "disposition": "byte-exact"
+    },
+    {
+      "component": "memory-and-discovery",
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/memory/exposure-provenance.json",
+      "role": "retained-scientific-evidence-source-or-metadata",
+      "component_subject": {
+        "bytes": 3744,
+        "sha256": "50be8cbf392ed97c7e0f7c0c2cae2d91728623eae3d4219703e067367c6d8843"
+      },
+      "consolidated_subject": {
+        "bytes": 3744,
+        "sha256": "50be8cbf392ed97c7e0f7c0c2cae2d91728623eae3d4219703e067367c6d8843"
+      },
+      "disposition": "byte-exact"
+    },
+    {
+      "component": "memory-and-discovery",
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/memory/pointer-public-v1.md",
+      "role": "retained-scientific-evidence-source-or-metadata",
+      "component_subject": {
+        "bytes": 1677,
+        "sha256": "9103c32793b66b53b64afe5934882875a32ee29949f6add0ac2d1d1654cf12b1"
+      },
+      "consolidated_subject": {
+        "bytes": 1677,
+        "sha256": "9103c32793b66b53b64afe5934882875a32ee29949f6add0ac2d1d1654cf12b1"
+      },
+      "disposition": "byte-exact"
+    },
+    {
+      "component": "memory-and-discovery",
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/memory/primary-source-receipt.json",
+      "role": "retained-scientific-evidence-source-or-metadata",
+      "component_subject": {
+        "bytes": 3338,
+        "sha256": "b5c98b570b7d25bc219f0d6a14444401929a6acfebe73d6a51e9484978c0acce"
+      },
+      "consolidated_subject": {
+        "bytes": 3338,
+        "sha256": "b5c98b570b7d25bc219f0d6a14444401929a6acfebe73d6a51e9484978c0acce"
+      },
+      "disposition": "byte-exact"
+    },
+    {
+      "component": "memory-and-discovery",
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/memory/procedure-public-v1.md",
+      "role": "retained-scientific-evidence-source-or-metadata",
+      "component_subject": {
+        "bytes": 3313,
+        "sha256": "d3c2af0311abcc9423b811b524ca31d5c6215511e0630209d5839fc00839ce80"
+      },
+      "consolidated_subject": {
+        "bytes": 3313,
+        "sha256": "d3c2af0311abcc9423b811b524ca31d5c6215511e0630209d5839fc00839ce80"
+      },
+      "disposition": "byte-exact"
+    },
+    {
+      "component": "memory-and-discovery",
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/primary-methods.md",
+      "role": "retained-scientific-evidence-source-or-metadata",
+      "component_subject": {
+        "bytes": 2553,
+        "sha256": "5a4b989a8483a592b925cce06d24db1f829ce33ac33b3a0f46b6d61f3dc28787"
+      },
+      "consolidated_subject": {
+        "bytes": 2553,
+        "sha256": "5a4b989a8483a592b925cce06d24db1f829ce33ac33b3a0f46b6d61f3dc28787"
+      },
+      "disposition": "byte-exact"
+    },
+    {
+      "component": "memory-and-discovery",
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/representation-assay/DERIVATION.md",
+      "role": "retained-scientific-evidence-source-or-metadata",
+      "component_subject": {
+        "bytes": 7041,
+        "sha256": "82cf78c13ea0b0f2dd7b5e1b4528c88bfebeacd4bdf8bcc2df47e0ee505e0453"
+      },
+      "consolidated_subject": {
+        "bytes": 7041,
+        "sha256": "82cf78c13ea0b0f2dd7b5e1b4528c88bfebeacd4bdf8bcc2df47e0ee505e0453"
+      },
+      "disposition": "byte-exact"
+    },
+    {
+      "component": "memory-and-discovery",
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/representation-assay/README.md",
+      "role": "retained-scientific-evidence-source-or-metadata",
+      "component_subject": {
+        "bytes": 2940,
+        "sha256": "6fa78584fe13eababb16b7ead484a3494b2a0264b94584e14ca58eda281e72db"
+      },
+      "consolidated_subject": {
+        "bytes": 2940,
+        "sha256": "6fa78584fe13eababb16b7ead484a3494b2a0264b94584e14ca58eda281e72db"
+      },
+      "disposition": "byte-exact"
+    },
+    {
+      "component": "memory-and-discovery",
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/representation-assay/constructed-inputs.json",
+      "role": "retained-scientific-evidence-source-or-metadata",
+      "component_subject": {
+        "bytes": 1186,
+        "sha256": "4b895611b8921a4ee179091d50667275162d6ed8c33203bf08345d8732d04cc0"
+      },
+      "consolidated_subject": {
+        "bytes": 1186,
+        "sha256": "4b895611b8921a4ee179091d50667275162d6ed8c33203bf08345d8732d04cc0"
+      },
+      "disposition": "byte-exact"
+    },
+    {
+      "component": "memory-and-discovery",
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/representation-assay/constructed-results.json",
+      "role": "retained-scientific-evidence-source-or-metadata",
+      "component_subject": {
+        "bytes": 7704,
+        "sha256": "0739307a0ef416d119054b6ad9a721dbe29158fd742cc0c02075a23b047e0c19"
+      },
+      "consolidated_subject": {
+        "bytes": 7704,
+        "sha256": "0739307a0ef416d119054b6ad9a721dbe29158fd742cc0c02075a23b047e0c19"
+      },
+      "disposition": "byte-exact"
+    },
+    {
+      "component": "memory-and-discovery",
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/representation-assay/provenance.json",
+      "role": "retained-scientific-evidence-source-or-metadata",
+      "component_subject": {
+        "bytes": 2081,
+        "sha256": "67ff9f6856a3f3c384d764c3d9d47a545e9363ef8201899f0fe4468b0255b013"
+      },
+      "consolidated_subject": {
+        "bytes": 2081,
+        "sha256": "67ff9f6856a3f3c384d764c3d9d47a545e9363ef8201899f0fe4468b0255b013"
+      },
+      "disposition": "byte-exact"
+    },
+    {
+      "component": "memory-and-discovery",
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/representation-assay/representation_assay.py",
+      "role": "retained-scientific-evidence-source-or-metadata",
+      "component_subject": {
+        "bytes": 8095,
+        "sha256": "1ef9d33419b4ec4950b551bf48a71ae3e93d193ec1c67a1e4a7a6b624d873167"
+      },
+      "consolidated_subject": {
+        "bytes": 8095,
+        "sha256": "1ef9d33419b4ec4950b551bf48a71ae3e93d193ec1c67a1e4a7a6b624d873167"
+      },
+      "disposition": "byte-exact"
+    },
+    {
+      "component": "memory-and-discovery",
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/supplied-papers.json",
+      "role": "retained-scientific-evidence-source-or-metadata",
+      "component_subject": {
+        "bytes": 1538,
+        "sha256": "95219fda36ba42b2e75f1b4ba439b4f4c788826dd3c771e96ca2e052f8dd4d40"
+      },
+      "consolidated_subject": {
+        "bytes": 1538,
+        "sha256": "95219fda36ba42b2e75f1b4ba439b4f4c788826dd3c771e96ca2e052f8dd4d40"
+      },
+      "disposition": "byte-exact"
+    },
+    {
+      "component": "memory-and-discovery",
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/reviews/ADMISSION.md",
+      "role": "retained-component-review-or-manifest",
+      "component_subject": {
+        "bytes": 26174,
+        "sha256": "afa751cfc5b2717f2f22d3e72527720002f0b961a6f694d68b0107ad7cf80aa6"
+      },
+      "consolidated_subject": {
+        "bytes": 26174,
+        "sha256": "afa751cfc5b2717f2f22d3e72527720002f0b961a6f694d68b0107ad7cf80aa6"
+      },
+      "disposition": "byte-exact"
+    },
+    {
+      "component": "memory-and-discovery",
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/reviews/SCIENCE.md",
+      "role": "retained-component-review-or-manifest",
+      "component_subject": {
+        "bytes": 28154,
+        "sha256": "cdd85aa648dc59136873ee7df38d2064bd5370fc4e102c3cdcdb678afde8d49c"
+      },
+      "consolidated_subject": {
+        "bytes": 28154,
+        "sha256": "cdd85aa648dc59136873ee7df38d2064bd5370fc4e102c3cdcdb678afde8d49c"
+      },
+      "disposition": "byte-exact"
+    },
+    {
+      "component": "memory-and-discovery",
+      "path": "docs/research/implementaudit/memory-and-discovery/v1/APPLICATION.md",
+      "role": "forward-entry-or-native-application-notice",
+      "component_subject": {
+        "bytes": 21649,
+        "sha256": "854adc7bd2f69e3f3ac3ac1c39efb0442ee6719f6a2c6d1b575cf6ae11d6bad8"
+      },
+      "consolidated_subject": {
+        "bytes": 22636,
+        "sha256": "e17d332b51beb39e7e8f8d0e7524d71003133c2e2eb6a6bd9593d434125bb5c4"
+      },
+      "disposition": "changed-with-exact-reversible-delta",
+      "forward_unified_diff": "--- a/docs/research/implementaudit/memory-and-discovery/v1/APPLICATION.md\n+++ b/docs/research/implementaudit/memory-and-discovery/v1/APPLICATION.md\n@@ -1,4 +1,10 @@\n # Memory and Discovery — native application and incorporation proposal\n+\n+<!-- consolidated-forward-notice:start -->\n+> **Forward consolidation record — 6 December 2026.** Read the [current consolidated proposal and custody account](../../freehand-memory-discovery-20261206/README.md) for the one proposed #311 amendment and the one #297 and #305 receiving body. These remain unadopted proposals; any later entitled adoption belongs to the existing issue records.\n+>\n+> The application reasoning below and the three exact files in `proposals/` remain dated Memory and Discovery component inputs. They are not additional current proposals. The supplement's `REVIEW.md`, `REVIEW_SUBJECT.json` and original reviewer reports bind their original subject and do not approve the combined documentation or current issue bodies. The correspondence record preserves exact prior hashes and reversible changes. The prior review words are unchanged; a new joint review must receive the affected composition on its own exact subject.\n+<!-- consolidated-forward-notice:end -->\n \n **Prepared 6 December 2026. Status: independently reviewable proposal; no publication, amendment adoption, product change or new capability is recorded by this document.**\n \n"
+    },
+    {
+      "component": "memory-and-discovery",
+      "path": "docs/research/implementaudit/memory-and-discovery/v1/EVIDENCE_MAP.json",
+      "role": "retained-scientific-evidence-source-or-metadata",
+      "component_subject": {
+        "bytes": 46399,
+        "sha256": "01407ca75bf1f963878b73f9535bbc71873b87aea587934cfe419ab47de4b901"
+      },
+      "consolidated_subject": {
+        "bytes": 46399,
+        "sha256": "01407ca75bf1f963878b73f9535bbc71873b87aea587934cfe419ab47de4b901"
+      },
+      "disposition": "byte-exact"
+    },
+    {
+      "component": "memory-and-discovery",
+      "path": "docs/research/implementaudit/memory-and-discovery/v1/SOURCE_SNAPSHOT.json",
+      "role": "retained-scientific-evidence-source-or-metadata",
+      "component_subject": {
+        "bytes": 4327,
+        "sha256": "676589c2761223f6c739f3fa5004e0669753f62d3be092ad6dc8f3ce4d460a2c"
+      },
+      "consolidated_subject": {
+        "bytes": 4327,
+        "sha256": "676589c2761223f6c739f3fa5004e0669753f62d3be092ad6dc8f3ce4d460a2c"
+      },
+      "disposition": "byte-exact"
+    },
+    {
+      "component": "memory-and-discovery",
+      "path": "docs/research/implementaudit/memory-and-discovery/v1/proposals/01-R0029-Coordinated-Receiving.md",
+      "role": "retained-dated-component-proposal",
+      "component_subject": {
+        "bytes": 10593,
+        "sha256": "f6676ec0979321d98278cab7d1c26b690ac853a34fc17f2a7f82de6397770fd3"
+      },
+      "consolidated_subject": {
+        "bytes": 10593,
+        "sha256": "f6676ec0979321d98278cab7d1c26b690ac853a34fc17f2a7f82de6397770fd3"
+      },
+      "disposition": "byte-exact"
+    },
+    {
+      "component": "memory-and-discovery",
+      "path": "docs/research/implementaudit/memory-and-discovery/v1/proposals/02-R0020-Discovery-Receiving.md",
+      "role": "retained-dated-component-proposal",
+      "component_subject": {
+        "bytes": 10068,
+        "sha256": "3a05266461f7bd67852c2b3478fdf79db6a18d1d73a5dbb7fce101eed036b2e5"
+      },
+      "consolidated_subject": {
+        "bytes": 10068,
+        "sha256": "3a05266461f7bd67852c2b3478fdf79db6a18d1d73a5dbb7fce101eed036b2e5"
+      },
+      "disposition": "byte-exact"
+    },
+    {
+      "component": "memory-and-discovery",
+      "path": "docs/research/implementaudit/memory-and-discovery/v1/proposals/03-R0022-Developmental-Amendment.md",
+      "role": "retained-dated-component-proposal",
+      "component_subject": {
+        "bytes": 19083,
+        "sha256": "f10725d4ace944c4a20b54eb4d6ddf811a7e4b26985efc98caf03f15b108e1fe"
+      },
+      "consolidated_subject": {
+        "bytes": 19083,
+        "sha256": "f10725d4ace944c4a20b54eb4d6ddf811a7e4b26985efc98caf03f15b108e1fe"
+      },
+      "disposition": "byte-exact"
+    }
+  ]
+}

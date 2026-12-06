@@ -1,0 +1,274 @@
+{
+  "schema": "discovery-query-sufficiency-assay-result-v1",
+  "input": {
+    "bytes": 1186,
+    "sha256": "4b895611b8921a4ee179091d50667275162d6ed8c33203bf08345d8732d04cc0"
+  },
+  "runner": {
+    "bytes": 8095,
+    "sha256": "1ef9d33419b4ec4950b551bf48a71ae3e93d193ec1c67a1e4a7a6b624d873167"
+  },
+  "cases": [
+    {
+      "case": {
+        "id": "separable_control",
+        "max_shared_resource_use": null
+      },
+      "methods": {
+        "full_exhaustive": {
+          "delivered_value": 20,
+          "fee": 2,
+          "shared_resource_use": 2,
+          "feasible_under_full_current_contract": true,
+          "matches_exhaustive_objective": true,
+          "assignments": [
+            {
+              "job": "A",
+              "wave": "W1",
+              "service": "shared"
+            },
+            {
+              "job": "B",
+              "wave": "W2",
+              "service": "shared"
+            }
+          ],
+          "deferred": [],
+          "structural_counts": {
+            "global_assignments_examined": 25,
+            "feasible_global_assignments": 17
+          }
+        },
+        "subset_only_unchanged": {
+          "delivered_value": 20,
+          "fee": 2,
+          "shared_resource_use": 2,
+          "feasible_under_full_current_contract": true,
+          "matches_exhaustive_objective": true,
+          "assignments": [
+            {
+              "job": "B",
+              "wave": "W1",
+              "service": "shared"
+            },
+            {
+              "job": "A",
+              "wave": "W2",
+              "service": "shared"
+            }
+          ],
+          "deferred": [],
+          "structural_counts": {
+            "local_reduction": {
+              "W1": {
+                "feasible_realizations": 5,
+                "retained_states": 3
+              },
+              "W2": {
+                "feasible_realizations": 5,
+                "retained_states": 3
+              }
+            },
+            "final_states": 4
+          }
+        },
+        "subset_only_with_final_resource_guard": {
+          "delivered_value": 20,
+          "fee": 2,
+          "shared_resource_use": 2,
+          "feasible_under_full_current_contract": true,
+          "matches_exhaustive_objective": true,
+          "assignments": [
+            {
+              "job": "B",
+              "wave": "W1",
+              "service": "shared"
+            },
+            {
+              "job": "A",
+              "wave": "W2",
+              "service": "shared"
+            }
+          ],
+          "deferred": [],
+          "structural_counts": {
+            "local_reduction": {
+              "W1": {
+                "feasible_realizations": 5,
+                "retained_states": 3
+              },
+              "W2": {
+                "feasible_realizations": 5,
+                "retained_states": 3
+              }
+            },
+            "final_states": 4
+          }
+        },
+        "subset_and_resource_state": {
+          "delivered_value": 20,
+          "fee": 2,
+          "shared_resource_use": 2,
+          "feasible_under_full_current_contract": true,
+          "matches_exhaustive_objective": true,
+          "assignments": [
+            {
+              "job": "B",
+              "wave": "W1",
+              "service": "shared"
+            },
+            {
+              "job": "A",
+              "wave": "W2",
+              "service": "shared"
+            }
+          ],
+          "deferred": [],
+          "structural_counts": {
+            "local_reduction": {
+              "W1": {
+                "feasible_realizations": 5,
+                "retained_states": 5
+              },
+              "W2": {
+                "feasible_realizations": 5,
+                "retained_states": 5
+              }
+            },
+            "final_states": 8
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "id": "changed_cross_wave_resource",
+        "max_shared_resource_use": 1
+      },
+      "methods": {
+        "full_exhaustive": {
+          "delivered_value": 20,
+          "fee": 4,
+          "shared_resource_use": 1,
+          "feasible_under_full_current_contract": true,
+          "matches_exhaustive_objective": true,
+          "assignments": [
+            {
+              "job": "A",
+              "wave": "W1",
+              "service": "shared"
+            },
+            {
+              "job": "B",
+              "wave": "W2",
+              "service": "backup"
+            }
+          ],
+          "deferred": [],
+          "structural_counts": {
+            "global_assignments_examined": 25,
+            "feasible_global_assignments": 15
+          }
+        },
+        "subset_only_unchanged": {
+          "delivered_value": 20,
+          "fee": 2,
+          "shared_resource_use": 2,
+          "feasible_under_full_current_contract": false,
+          "matches_exhaustive_objective": false,
+          "assignments": [
+            {
+              "job": "B",
+              "wave": "W1",
+              "service": "shared"
+            },
+            {
+              "job": "A",
+              "wave": "W2",
+              "service": "shared"
+            }
+          ],
+          "deferred": [],
+          "structural_counts": {
+            "local_reduction": {
+              "W1": {
+                "feasible_realizations": 5,
+                "retained_states": 3
+              },
+              "W2": {
+                "feasible_realizations": 5,
+                "retained_states": 3
+              }
+            },
+            "final_states": 4
+          }
+        },
+        "subset_only_with_final_resource_guard": {
+          "delivered_value": 10,
+          "fee": 1,
+          "shared_resource_use": 1,
+          "feasible_under_full_current_contract": true,
+          "matches_exhaustive_objective": false,
+          "assignments": [
+            {
+              "job": "B",
+              "wave": "W2",
+              "service": "shared"
+            }
+          ],
+          "deferred": [
+            "A"
+          ],
+          "structural_counts": {
+            "local_reduction": {
+              "W1": {
+                "feasible_realizations": 5,
+                "retained_states": 3
+              },
+              "W2": {
+                "feasible_realizations": 5,
+                "retained_states": 3
+              }
+            },
+            "final_states": 3
+          }
+        },
+        "subset_and_resource_state": {
+          "delivered_value": 20,
+          "fee": 4,
+          "shared_resource_use": 1,
+          "feasible_under_full_current_contract": true,
+          "matches_exhaustive_objective": true,
+          "assignments": [
+            {
+              "job": "B",
+              "wave": "W1",
+              "service": "shared"
+            },
+            {
+              "job": "A",
+              "wave": "W2",
+              "service": "backup"
+            }
+          ],
+          "deferred": [],
+          "structural_counts": {
+            "local_reduction": {
+              "W1": {
+                "feasible_realizations": 5,
+                "retained_states": 5
+              },
+              "W2": {
+                "feasible_realizations": 5,
+                "retained_states": 5
+              }
+            },
+            "final_states": 7
+          }
+        }
+      }
+    }
+  ],
+  "evidence_class": "Author-designed deterministic analytic controls; no historical replay, native implementation claim, agent transfer or measured time/token saving.",
+  "claim": "A subset summary preserves the stated separable objective. An added cross-wave resource constraint makes the dropped resource distinction consequential; retaining it restores the exhaustive answer for this finite construction."
+}

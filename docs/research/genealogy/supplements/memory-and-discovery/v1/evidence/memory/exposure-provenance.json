@@ -1,0 +1,51 @@
+{
+  "schema": "public-memory-treatment-derivation-v1",
+  "date": "2026-12-06",
+  "original_source_freeze_utc": "2026-12-06T15:54:42.270070+00:00",
+  "original_exposure": {
+    "concrete_future_target_or_answer_supplied": false,
+    "known_research_questions": [
+      "Cross-task procedure reuse beyond same-contract parameter changes",
+      "Comparison against competent current practice and direct source pointers",
+      "Representation improvement on an already correct incumbent",
+      "Positive transfer and changed-premise negative transfer"
+    ],
+    "known_general_candidate_design": "Discovery challenger announced an author-designed changed-contract probe based on AMA exhaustive solver versus subset DP; it mentioned checking independent additive costs and bundle resource coupling as dominance assumptions. No concrete target, changed-premise instance, target data, reference result or analytic answer has been supplied to this author.",
+    "other_background_exposure": [
+      "ExpeL v2, Voyager v2, AgentCL v3 primary methods/results",
+      "Prior memory report and #13/#297/current native lesson and planning guidance",
+      "SPR D2 stipulated count/first-position and output-abstraction case/results",
+      "Post-AMA summary that authorization aggregation and rename endpoints changed; no proposed future target was supplied from those facts"
+    ],
+    "meaning": "Source-only describes the supporting corpus and lack of future target/answer exposure, not a claim of cognitive isolation from ordinary background knowledge. No blinded efficacy trial has been run."
+  },
+  "original_source_family_limits": [
+    "Same finite source task family; not multi-episode abstraction across materially different task families",
+    "Source controls are deliberate counterfactual controls, not enacted actor failures",
+    "Source-guided model episode, not installed-native qualification",
+    "No demonstrated superiority, causal memory benefit, cross-domain learning or lifecycle cost saving"
+  ],
+  "later_exposure": {
+    "concrete_assay_known_after_freeze": true,
+    "source_author_read_assay_after_freeze": true,
+    "assay_execution_utc": "2026-12-06T15:56:31+00:00",
+    "no_agent_treatment_attempt_observed": true,
+    "no_blinded_or_transfer_efficacy_claim": true
+  },
+  "public_variants": [
+    {
+      "file": "procedure-public-v1.md",
+      "original_frozen_sha256": "63a7f92308f4e0cf204e780dc88c0c14e5fc9621637802217ea7b94507219d81",
+      "public_sha256": "d3c2af0311abcc9423b811b524ca31d5c6215511e0630209d5839fc00839ce80",
+      "changes": "Added public-derivative notice and public evidence links; original procedure body preserved. This wrapper changes the treatment bytes."
+    },
+    {
+      "file": "pointer-public-v1.md",
+      "original_frozen_sha256": "5bbc09c6c20ac42daee23b5dd8f34e3c8ed3ebd6806b0e8acc384da55a7bd49d",
+      "public_sha256": "9103c32793b66b53b64afe5934882875a32ee29949f6add0ac2d1d1654cf12b1",
+      "changes": "Replaced internal archive-member pointers with public receiving routes, a complete mathematical derivation and exact source-code hashes. Source access differs from the original complete source packet."
+    }
+  ],
+  "rights": "These original research texts are supplied for publication review without choosing a new license. No AMA source program, transcript or full paper is republished.",
+  "scientific_boundary": "The original source-only treatment was frozen before its author received the concrete later target or answer; generic design goals were already known. The retained timestamps do not independently prove target-creation chronology. No treatment recipient attempted the target, so this exposure record is not proof of memory learning or comparative usefulness."
+}

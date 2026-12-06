@@ -12,6 +12,40 @@ activate the deferred v0.4.1 reabsorption campaign.
 
 The [current-programme v1 index](current-programme/v1/README.md) separately records the eight-family programme, 24 lineages and eight syntheses, exact received qualification metadata and explicit unfinished/access states. It does not rewrite the original four-family corpus or promote research into native implementation.
 
+## Supplementary Memory and Discovery research
+
+The separately versioned [Memory and Discovery study](supplements/memory-and-discovery/v1/RESEARCH.md)
+retains its complete scientific reasoning, source lineage, derivations,
+constructive proposals, counterarguments, negative results and limitations.
+It cross-references relevant programme findings without adding a family,
+constituent or synthesis to the existing programme denominators.
+The [native application account](../implementaudit/memory-and-discovery/v1/APPLICATION.md)
+separately identifies proposed plugin requirements, existing owners and the
+evidence needed for implementation and acceptance. The study records scientific
+receiving and constructive analytic evidence; its developmental research amendment
+remains proposed. No new memory or discovery capability is delivered by this
+supplement. Research publication and native adoption are different deliverables.
+
+## Further target-context research
+
+The [Freehand research dossier](../implementaudit/freehand-20261206/README.md)
+contains the developed critical study, scholarly and conceptual genealogy,
+derivations, constructive proposals, alternatives, negative findings and reusable
+evidence for its IMPLEMENTAUDIT inquiry. Its scientific account, proposed native
+development and actual plugin acceptance are separate records.
+
+This target-context study sits outside the frozen four-family corpus and the
+versioned eight-family programme. It adds no family, constituent lineage,
+synthesis slot or property to either population. Research publication alone
+establishes no implemented capability or release status.
+
+
+The [consolidated proposal and custody account](../implementaudit/freehand-memory-discovery-20261206/README.md)
+keeps these two studies separately attributable and identifies the single current
+proposed #311 amendment and #297/#305 receiving bodies. Earlier component
+protocols and review records retain their dated subjects; no adoption or public
+delivery is established by this prepared composition.
+
 ## Historical frozen trifectas
 
 | Trifecta | Lineages | Properties |

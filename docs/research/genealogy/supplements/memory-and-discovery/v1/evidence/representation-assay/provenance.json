@@ -1,0 +1,40 @@
+{
+  "schema": "public-representation-assay-provenance-v1",
+  "date": "2026-12-06",
+  "execution_utc": "2026-12-06T15:56:31+00:00",
+  "subject": "Newly authored two-case deterministic analytic control, not historical AMA replay or a model trial.",
+  "files": [
+    {
+      "path": "representation_assay.py",
+      "bytes": 8095,
+      "sha256": "1ef9d33419b4ec4950b551bf48a71ae3e93d193ec1c67a1e4a7a6b624d873167",
+      "byte_identical_to_executed_analytic_subject": true
+    },
+    {
+      "path": "constructed-inputs.json",
+      "bytes": 1186,
+      "sha256": "4b895611b8921a4ee179091d50667275162d6ed8c33203bf08345d8732d04cc0",
+      "byte_identical_to_executed_analytic_subject": true
+    },
+    {
+      "path": "constructed-results.json",
+      "bytes": 7704,
+      "sha256": "0739307a0ef416d119054b6ad9a721dbe29158fd742cc0c02075a23b047e0c19",
+      "byte_identical_to_executed_analytic_subject": true
+    }
+  ],
+  "native_motivation": {
+    "public_account": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/aec858247633e39b843c94713466bb9acf2b2211/docs/research/implementaudit/ama-current-incorporation/candidate/INCORPORATION.md",
+    "solver_sha256": "d6789abeb20156a13e114adb814de5a475ae1d1618feba3631e318353696fe44",
+    "verifier_sha256": "8a17a0c2e2d7156de5bd070e30c77bea53a66dec34410da90d4ffcac3d7debec",
+    "original_source_programs_redistributed": false
+  },
+  "independent_review": "A separate researcher read complete assay inputs, runner and stored results after their source-treatment freeze and checked the arithmetic without execution. That researcher authored the prospective procedure; this is not independent acceptance of its efficacy.",
+  "publication_preparation": "Copy and identity/link/inventory checks only; no assay rerun for packaging.",
+  "limits": [
+    "Constructed finite model, not a naturally occurring native failure.",
+    "No agent receiving either treatment is observed.",
+    "No time, token, learning or end-to-end economic benefit has been measured.",
+    "Exposed development controls are not future untouched holdouts."
+  ]
+}

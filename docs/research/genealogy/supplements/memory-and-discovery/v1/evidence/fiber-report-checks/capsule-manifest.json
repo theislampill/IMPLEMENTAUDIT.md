@@ -1,0 +1,99 @@
+{
+  "schema": "public-fiber-capsule-manifest-v1",
+  "scope": "Four-condition pinned upstream report-function replay; no full platform or paper replication.",
+  "manifest_excludes_itself": true,
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 4237,
+      "sha256": "701d08cf97e9f5349bc83822762f3f83434fff809eab6dd133a937e7f8abbd96"
+    },
+    {
+      "path": "cases/constant-response/biomechanics_fiber_network/presentable_results/computational_inputs/fiber_network_synthetic.csv",
+      "bytes": 242,
+      "sha256": "842c1e655442ce6ed37d9d20abc978ab15ebb46db51b8c8eeeaaab530a382854"
+    },
+    {
+      "path": "cases/constant-response/biomechanics_fiber_network/presentable_results/computational_inputs/fiber_stress_strain_synthetic.csv",
+      "bytes": 127,
+      "sha256": "dc114986052e915546f33474aa6805323b7765d65476b86eececf68d17820395"
+    },
+    {
+      "path": "cases/isotropic-angles/biomechanics_fiber_network/presentable_results/computational_inputs/fiber_network_synthetic.csv",
+      "bytes": 246,
+      "sha256": "25fbf450ea3edebc9c24432a14315dd28fdaa6e37e136f95ed809eb759bd95f2"
+    },
+    {
+      "path": "cases/isotropic-angles/biomechanics_fiber_network/presentable_results/computational_inputs/fiber_stress_strain_synthetic.csv",
+      "bytes": 158,
+      "sha256": "65589e224a1079f8813206439e7c6406b5c76756d2cabd783f54f733c079f026"
+    },
+    {
+      "path": "cases/original-control/biomechanics_fiber_network/presentable_results/computational_inputs/fiber_network_synthetic.csv",
+      "bytes": 242,
+      "sha256": "842c1e655442ce6ed37d9d20abc978ab15ebb46db51b8c8eeeaaab530a382854"
+    },
+    {
+      "path": "cases/original-control/biomechanics_fiber_network/presentable_results/computational_inputs/fiber_stress_strain_synthetic.csv",
+      "bytes": 158,
+      "sha256": "65589e224a1079f8813206439e7c6406b5c76756d2cabd783f54f733c079f026"
+    },
+    {
+      "path": "cases/symmetric-nonzero-residual/biomechanics_fiber_network/presentable_results/computational_inputs/fiber_network_synthetic.csv",
+      "bytes": 242,
+      "sha256": "842c1e655442ce6ed37d9d20abc978ab15ebb46db51b8c8eeeaaab530a382854"
+    },
+    {
+      "path": "cases/symmetric-nonzero-residual/biomechanics_fiber_network/presentable_results/computational_inputs/fiber_stress_strain_synthetic.csv",
+      "bytes": 137,
+      "sha256": "7d8265392420c6de47e886c142c83dc62d5c51275541db65b2c705f3682bba11"
+    },
+    {
+      "path": "provenance.json",
+      "bytes": 6422,
+      "sha256": "ba57c0f26a531fd433df68aab01abb9c8b83fe8640de93c8b234a55302b01ac9"
+    },
+    {
+      "path": "reproduce.py",
+      "bytes": 6735,
+      "sha256": "17d94e1eaf3a1c543baf0693c20da2812cb3e694b16534793daaff48e74356e6"
+    },
+    {
+      "path": "results.json",
+      "bytes": 32560,
+      "sha256": "cf21c5f2bac5df59e63e2e83f02d5cc55303642b69defec1547dac58fe02f6c4"
+    },
+    {
+      "path": "upstream/LICENSE",
+      "bytes": 11357,
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    {
+      "path": "upstream/categoryscienceclaw/discovery_reports.py",
+      "bytes": 52216,
+      "sha256": "787f737371f3bcab13fe2cb3dd8dbe43e13497e8ca07126d53064be4a10831a4"
+    },
+    {
+      "path": "upstream/categoryscienceclaw/kernel/models.py",
+      "bytes": 8660,
+      "sha256": "df8909349db6cf47d055285e193270535610a5115aebbaed38229477a81b0a74"
+    },
+    {
+      "path": "upstream/categoryscienceclaw/proofs/hashing.py",
+      "bytes": 371,
+      "sha256": "ee6e8aa04159c43b5c938181a8251b31e2ccade052806a41e338c3892739ae1e"
+    },
+    {
+      "path": "upstream-rights-receipt.json",
+      "bytes": 1700,
+      "sha256": "1b298570ba1af88082bdb58e9ce81d5c8d049894a6d26e74848d5bd3b0af053d"
+    }
+  ],
+  "total_bytes_excluding_manifest": 125810,
+  "public_packaging_validation": {
+    "status": "PASS",
+    "performed": "SHA-256/Git-blob/source-input-result identity and inventory checks only.",
+    "original_verified_capsule_entries": 16,
+    "new_replay_performed": false
+  }
+}

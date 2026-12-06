@@ -1,0 +1,311 @@
+{
+  "schema": "memory-discovery-final-review-subject-v1",
+  "date": "2026-12-06",
+  "native_base": "aec858247633e39b843c94713466bb9acf2b2211",
+  "scope": "Exact proposed authorial source for independent science/admission review. Repository paths resolve from repository root; separate_owner_handback paths resolve from the private handback root. Subject excludes this manifest, reviewer reports and later derived publication/archive wrappers, preventing circular hashes.",
+  "repository_files": [
+    {
+      "path": "README.md",
+      "bytes": 78384,
+      "sha256": "e46c5405d21d31019e9c04cbcd3070e3ea688503e53ad20895dc6b552ec7bfc0"
+    },
+    {
+      "path": "docs/portal/pages/continuity-and-sidecars.html",
+      "bytes": 8329,
+      "sha256": "f5cad4703afa99971df5153c66d9668f9db2fe901bc9f20bb63a6a6fe6d3e808"
+    },
+    {
+      "path": "docs/portal/pages/planning-and-phases.html",
+      "bytes": 17408,
+      "sha256": "4966f59f3afc516b1b2f8ef59beb79fe11935c81be522338ee7f36459651d40a"
+    },
+    {
+      "path": "docs/portal/pages/research-lineage-overview.html",
+      "bytes": 19226,
+      "sha256": "28561ea5e8dbae6906fb400bafe16e4c1d918dd2e14ba24aec3a446e654b651e"
+    },
+    {
+      "path": "docs/portal/pages/research-programme.html",
+      "bytes": 29022,
+      "sha256": "3466c9a780a2317f14dd1764533390d022344c8da9926a45eb625fffaea47bc8"
+    },
+    {
+      "path": "docs/portal/site.json",
+      "bytes": 77691,
+      "sha256": "e204120e1da5a5655d4d6e84d506ec7f1274ffdc1079e95abe379c06080150c5"
+    },
+    {
+      "path": "docs/research/genealogy/README.md",
+      "bytes": 3320,
+      "sha256": "af868b1a7c05813b230cf10d0ae7a5c46437d59e74b04e36ee052893ff43faa7"
+    },
+    {
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/EVIDENCE_MANIFEST.json",
+      "bytes": 7566,
+      "sha256": "5367aca11ae44ed620318548105113ffe33c87819e0cc24c5d1b5d99391af205"
+    },
+    {
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/FINDINGS.json",
+      "bytes": 24468,
+      "sha256": "e0f944ee2ae5a90b2c8bbc19ab1bc3163f9f7e8c64964d31427701e2593066f1"
+    },
+    {
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/README.md",
+      "bytes": 4328,
+      "sha256": "b130cc5ed7e8b54958c61494de901065b2c805ba10264433eabd65d8cde433dc"
+    },
+    {
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/RESEARCH.md",
+      "bytes": 62998,
+      "sha256": "cce55012079a56d4fe3fa1ad6f00078b240a36208d2901a6502bed3bc8622e97"
+    },
+    {
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/REVIEW.md",
+      "bytes": 5445,
+      "sha256": "e1bad42c125b8accc3dde49d472f2557ef5acd55c5babad757f70faf42011ca7"
+    },
+    {
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/SOURCE_LOCK.json",
+      "bytes": 21786,
+      "sha256": "34c9a4161c04a86b781b2db1fe702e03eccebf9c27e14652e1f05e29ca64a91f"
+    },
+    {
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/EVIDENCE-MANIFEST.json",
+      "bytes": 7515,
+      "sha256": "50af367c8e00c0ec5d6b17099e7d27b1e7e259b7068708c4622ae9eb273746b0"
+    },
+    {
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/README.md",
+      "bytes": 3375,
+      "sha256": "9d094741f6b98b43e1745a9ba39ad5d02c02692fd2b4a75d92545615dcf012de"
+    },
+    {
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/RIGHTS-AND-PROVENANCE.md",
+      "bytes": 3928,
+      "sha256": "3663f66ad830ad42dc19acd0625ecacb0a31e9af6a73dbff355e1e81b9042033"
+    },
+    {
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/fiber-report-checks/README.md",
+      "bytes": 4237,
+      "sha256": "701d08cf97e9f5349bc83822762f3f83434fff809eab6dd133a937e7f8abbd96"
+    },
+    {
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/fiber-report-checks/capsule-manifest.json",
+      "bytes": 4001,
+      "sha256": "ef49a31e720827b1c3fb2c2057f56b7b4c3454a271e92807320ffa1d39b03c13"
+    },
+    {
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/fiber-report-checks/cases/constant-response/biomechanics_fiber_network/presentable_results/computational_inputs/fiber_network_synthetic.csv",
+      "bytes": 242,
+      "sha256": "842c1e655442ce6ed37d9d20abc978ab15ebb46db51b8c8eeeaaab530a382854"
+    },
+    {
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/fiber-report-checks/cases/constant-response/biomechanics_fiber_network/presentable_results/computational_inputs/fiber_stress_strain_synthetic.csv",
+      "bytes": 127,
+      "sha256": "dc114986052e915546f33474aa6805323b7765d65476b86eececf68d17820395"
+    },
+    {
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/fiber-report-checks/cases/isotropic-angles/biomechanics_fiber_network/presentable_results/computational_inputs/fiber_network_synthetic.csv",
+      "bytes": 246,
+      "sha256": "25fbf450ea3edebc9c24432a14315dd28fdaa6e37e136f95ed809eb759bd95f2"
+    },
+    {
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/fiber-report-checks/cases/isotropic-angles/biomechanics_fiber_network/presentable_results/computational_inputs/fiber_stress_strain_synthetic.csv",
+      "bytes": 158,
+      "sha256": "65589e224a1079f8813206439e7c6406b5c76756d2cabd783f54f733c079f026"
+    },
+    {
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/fiber-report-checks/cases/original-control/biomechanics_fiber_network/presentable_results/computational_inputs/fiber_network_synthetic.csv",
+      "bytes": 242,
+      "sha256": "842c1e655442ce6ed37d9d20abc978ab15ebb46db51b8c8eeeaaab530a382854"
+    },
+    {
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/fiber-report-checks/cases/original-control/biomechanics_fiber_network/presentable_results/computational_inputs/fiber_stress_strain_synthetic.csv",
+      "bytes": 158,
+      "sha256": "65589e224a1079f8813206439e7c6406b5c76756d2cabd783f54f733c079f026"
+    },
+    {
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/fiber-report-checks/cases/symmetric-nonzero-residual/biomechanics_fiber_network/presentable_results/computational_inputs/fiber_network_synthetic.csv",
+      "bytes": 242,
+      "sha256": "842c1e655442ce6ed37d9d20abc978ab15ebb46db51b8c8eeeaaab530a382854"
+    },
+    {
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/fiber-report-checks/cases/symmetric-nonzero-residual/biomechanics_fiber_network/presentable_results/computational_inputs/fiber_stress_strain_synthetic.csv",
+      "bytes": 137,
+      "sha256": "7d8265392420c6de47e886c142c83dc62d5c51275541db65b2c705f3682bba11"
+    },
+    {
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/fiber-report-checks/provenance.json",
+      "bytes": 6422,
+      "sha256": "ba57c0f26a531fd433df68aab01abb9c8b83fe8640de93c8b234a55302b01ac9"
+    },
+    {
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/fiber-report-checks/reproduce.py",
+      "bytes": 6735,
+      "sha256": "17d94e1eaf3a1c543baf0693c20da2812cb3e694b16534793daaff48e74356e6"
+    },
+    {
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/fiber-report-checks/results.json",
+      "bytes": 32560,
+      "sha256": "cf21c5f2bac5df59e63e2e83f02d5cc55303642b69defec1547dac58fe02f6c4"
+    },
+    {
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/fiber-report-checks/upstream/LICENSE",
+      "bytes": 11357,
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    {
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/fiber-report-checks/upstream/categoryscienceclaw/discovery_reports.py",
+      "bytes": 52216,
+      "sha256": "787f737371f3bcab13fe2cb3dd8dbe43e13497e8ca07126d53064be4a10831a4"
+    },
+    {
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/fiber-report-checks/upstream/categoryscienceclaw/kernel/models.py",
+      "bytes": 8660,
+      "sha256": "df8909349db6cf47d055285e193270535610a5115aebbaed38229477a81b0a74"
+    },
+    {
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/fiber-report-checks/upstream/categoryscienceclaw/proofs/hashing.py",
+      "bytes": 371,
+      "sha256": "ee6e8aa04159c43b5c938181a8251b31e2ccade052806a41e338c3892739ae1e"
+    },
+    {
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/fiber-report-checks/upstream-rights-receipt.json",
+      "bytes": 1700,
+      "sha256": "1b298570ba1af88082bdb58e9ce81d5c8d049894a6d26e74848d5bd3b0af053d"
+    },
+    {
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/memory/README.md",
+      "bytes": 2022,
+      "sha256": "21f35fcdd018e9afdb1d2963ce84bd97b92f00e8013ce21f942690c07b172610"
+    },
+    {
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/memory/exposure-provenance.json",
+      "bytes": 3744,
+      "sha256": "50be8cbf392ed97c7e0f7c0c2cae2d91728623eae3d4219703e067367c6d8843"
+    },
+    {
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/memory/pointer-public-v1.md",
+      "bytes": 1677,
+      "sha256": "9103c32793b66b53b64afe5934882875a32ee29949f6add0ac2d1d1654cf12b1"
+    },
+    {
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/memory/primary-source-receipt.json",
+      "bytes": 3338,
+      "sha256": "b5c98b570b7d25bc219f0d6a14444401929a6acfebe73d6a51e9484978c0acce"
+    },
+    {
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/memory/procedure-public-v1.md",
+      "bytes": 3313,
+      "sha256": "d3c2af0311abcc9423b811b524ca31d5c6215511e0630209d5839fc00839ce80"
+    },
+    {
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/primary-methods.md",
+      "bytes": 2553,
+      "sha256": "5a4b989a8483a592b925cce06d24db1f829ce33ac33b3a0f46b6d61f3dc28787"
+    },
+    {
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/representation-assay/DERIVATION.md",
+      "bytes": 7041,
+      "sha256": "82cf78c13ea0b0f2dd7b5e1b4528c88bfebeacd4bdf8bcc2df47e0ee505e0453"
+    },
+    {
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/representation-assay/README.md",
+      "bytes": 2940,
+      "sha256": "6fa78584fe13eababb16b7ead484a3494b2a0264b94584e14ca58eda281e72db"
+    },
+    {
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/representation-assay/constructed-inputs.json",
+      "bytes": 1186,
+      "sha256": "4b895611b8921a4ee179091d50667275162d6ed8c33203bf08345d8732d04cc0"
+    },
+    {
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/representation-assay/constructed-results.json",
+      "bytes": 7704,
+      "sha256": "0739307a0ef416d119054b6ad9a721dbe29158fd742cc0c02075a23b047e0c19"
+    },
+    {
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/representation-assay/provenance.json",
+      "bytes": 2081,
+      "sha256": "67ff9f6856a3f3c384d764c3d9d47a545e9363ef8201899f0fe4468b0255b013"
+    },
+    {
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/representation-assay/representation_assay.py",
+      "bytes": 8095,
+      "sha256": "1ef9d33419b4ec4950b551bf48a71ae3e93d193ec1c67a1e4a7a6b624d873167"
+    },
+    {
+      "path": "docs/research/genealogy/supplements/memory-and-discovery/v1/evidence/supplied-papers.json",
+      "bytes": 1538,
+      "sha256": "95219fda36ba42b2e75f1b4ba439b4f4c788826dd3c771e96ca2e052f8dd4d40"
+    },
+    {
+      "path": "docs/research/implementaudit/memory-and-discovery/v1/APPLICATION.md",
+      "bytes": 21649,
+      "sha256": "854adc7bd2f69e3f3ac3ac1c39efb0442ee6719f6a2c6d1b575cf6ae11d6bad8"
+    },
+    {
+      "path": "docs/research/implementaudit/memory-and-discovery/v1/EVIDENCE_MAP.json",
+      "bytes": 46399,
+      "sha256": "01407ca75bf1f963878b73f9535bbc71873b87aea587934cfe419ab47de4b901"
+    },
+    {
+      "path": "docs/research/implementaudit/memory-and-discovery/v1/SOURCE_SNAPSHOT.json",
+      "bytes": 4327,
+      "sha256": "676589c2761223f6c739f3fa5004e0669753f62d3be092ad6dc8f3ce4d460a2c"
+    },
+    {
+      "path": "docs/research/implementaudit/memory-and-discovery/v1/proposals/01-R0029-Coordinated-Receiving.md",
+      "bytes": 10593,
+      "sha256": "f6676ec0979321d98278cab7d1c26b690ac853a34fc17f2a7f82de6397770fd3"
+    },
+    {
+      "path": "docs/research/implementaudit/memory-and-discovery/v1/proposals/02-R0020-Discovery-Receiving.md",
+      "bytes": 10068,
+      "sha256": "3a05266461f7bd67852c2b3478fdf79db6a18d1d73a5dbb7fce101eed036b2e5"
+    },
+    {
+      "path": "docs/research/implementaudit/memory-and-discovery/v1/proposals/03-R0022-Developmental-Amendment.md",
+      "bytes": 19083,
+      "sha256": "f10725d4ace944c4a20b54eb4d6ddf811a7e4b26985efc98caf03f15b108e1fe"
+    }
+  ],
+  "separate_owner_handback": [
+    {
+      "path": "01-R0029-Coordinated-Receiving.md",
+      "bytes": 10593,
+      "sha256": "f6676ec0979321d98278cab7d1c26b690ac853a34fc17f2a7f82de6397770fd3"
+    },
+    {
+      "path": "02-R0020-Discovery-Receiving.md",
+      "bytes": 10068,
+      "sha256": "3a05266461f7bd67852c2b3478fdf79db6a18d1d73a5dbb7fce101eed036b2e5"
+    },
+    {
+      "path": "03-R0022-Developmental-Amendment.md",
+      "bytes": 19083,
+      "sha256": "f10725d4ace944c4a20b54eb4d6ddf811a7e4b26985efc98caf03f15b108e1fe"
+    },
+    {
+      "path": "Final-Memory-Discovery-Recommendations.md",
+      "bytes": 25368,
+      "sha256": "7382992ed5194a62fc6afbc117e64f7fd957d97301776d7be09e49061476078d"
+    },
+    {
+      "path": "Final-IMKE-Freehand-Coordination-Advisory.md",
+      "bytes": 14490,
+      "sha256": "76f076528bd131a105d55dcb0f6c3a9bbc205a44397b5f4bbbe2b66ddf6f0374"
+    },
+    {
+      "path": "Public-Documentation.patch",
+      "bytes": 14650,
+      "sha256": "2df667a295d674fcf8bd5e2fa23649ceba90caa1686e1a6fbe9c3c27373771f4"
+    },
+    {
+      "path": "Public-Documentation-Source-Manifest.json",
+      "bytes": 3345,
+      "sha256": "34c5f75fdf71f0237c48c7346edfa9f8c0c5df751a813324528cac9b3a085756"
+    }
+  ],
+  "interpretation": "Hash binding is byte identity, not a claim every unchanged line underwent semantic review. Final reports state actual semantic scope. No native Stage6.i, Git commit or model/STATE attestation is supplied by this manifest."
+}
