@@ -529,7 +529,8 @@ class CombinedContinuitySourceControls(unittest.TestCase):
                 for name, _, _, _ in adapter.ORIGINAL14_SOURCE_PROFILE_V1:
                     origin = (SOURCE/'source-peers/native-runtime/skills/implementaudit/scripts'
                               if name in {'claim-run.sh', 'validate-run-root.sh', 'claim-run-rotation.py',
-                                          'rotate-canonical-state.py', 'canonical_rotation_inputs.py'}
+                                          'rotate-canonical-state.py', 'canonical_rotation_inputs.py',
+                                          'read-canonical-pair.py'}
                               else SOURCE/'skills/implementaudit/scripts') / name
                     raw = origin.read_bytes()
                     members.append((str(owner_root/name), raw))

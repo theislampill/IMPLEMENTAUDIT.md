@@ -285,6 +285,18 @@
       "state": "SOURCE_PROPOSAL_NOT_NATIVE_ADMISSION",
       "modified": true,
       "additional_delta": "One fixed selected capture grant, same-process terminal interval, and separate C02 publication authority."
+    },
+    {
+      "path": "source-peers/native-runtime/skills/implementaudit/scripts/read-canonical-pair.py",
+      "materialized_path": "skills/implementaudit/scripts/read-canonical-pair.py",
+      "bytes": 27024,
+      "sha256": "733964e51ed4d65ebf8bdfba0e63cae1942e3697cab6a5cb95825d1a62f97b8c",
+      "source_commit": "e2265d6818aea16b66183a08967a05a1e7807381",
+      "source_path": "skills/implementaudit/scripts/read-canonical-pair.py",
+      "modified": false,
+      "mode": "100644",
+      "semantic_owner": "R0033",
+      "additional_delta": "Retained original14 reader only. Current canonical reader remains in core."
     }
   ],
   "composition_domain": "R0039_ORIGINAL14_OWNER_WITH_R0033_VERIFIED_READ_VIEW",
@@ -304,21 +316,21 @@
   ],
   "prospective_or_unselected_caller": {
     "path": "source-peers/native-runtime/prospective-or/owned_stdio_or_start.py",
-    "bytes": 10051,
-    "sha256": "ab74129904c88ce499fcbc83de7949fbaf288ba9387382959b93d4b4c29ff720",
+    "bytes": 16415,
+    "sha256": "71a89c79985022f4ad7b48b3ad7be52b0b0aa5815cfd54b8b9de11f1344632e0",
     "state": "UNSELECTED_SOURCE_ONLY"
   },
   "prospective_or_files": [
     {
       "path": "source-peers/native-runtime/prospective-or/compaction-source-owner-codex-app.py",
-      "bytes": 189440,
-      "sha256": "3d10e2cdedb66427b7dc20ac159aa493ac288f584499000515ef54adb2c3a6cd",
+      "bytes": 197324,
+      "sha256": "8362302bdb084712ea44dd6ae10f47cc74b2eeecba1c9f9b835239c4428daad1",
       "materialized_path": "skills/implementaudit/scripts/compaction-source-owner-codex-app.py"
     },
     {
       "path": "source-peers/native-runtime/prospective-or/owned_stdio_loop.py",
-      "bytes": 18733,
-      "sha256": "6b69bf799489cbb73b575cb1c932e81a8431f3542bc5758bdf33b6a043a72ebf",
+      "bytes": 22407,
+      "sha256": "ff5dcf38c0699d3ec1aa5b628e9ee81e9cb5af1e6e80d5fa6185be3124bd6e72",
       "materialized_path": "skills/implementaudit/scripts/owned_stdio_loop.py"
     }
   ],

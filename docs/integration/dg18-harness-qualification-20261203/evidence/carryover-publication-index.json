@@ -1,0 +1,33 @@
+{
+  "raw_review_index_sha256": "b3aff55b1e293343a8568e67ca93dd25b3d65e63983110bb45293ca5587ebfef",
+  "files": [
+    {
+      "source": "carryover-lab/CARRYOVER-DISPOSITION.md",
+      "target": "CARRYOVER-DISPOSITION.md",
+      "raw_sha256": "9cd2f0d4f7fda03b4af65bdc1cbb4714f4ea8ae355060cb4131b2e609ef1f2e7",
+      "public_sha256": "9cd2f0d4f7fda03b4af65bdc1cbb4714f4ea8ae355060cb4131b2e609ef1f2e7",
+      "transformation": "Task-root normalization only; no source or historical verdict changes."
+    },
+    {
+      "source": "carryover-lab/source-bridge.json",
+      "target": "source-bridge.json",
+      "raw_sha256": "37113ed56d37b7b23198d1965a28e56cb8d040c1e8fbe30c81c6af7da2daf869",
+      "public_sha256": "37113ed56d37b7b23198d1965a28e56cb8d040c1e8fbe30c81c6af7da2daf869",
+      "transformation": "Task-root normalization only; no source or historical verdict changes."
+    },
+    {
+      "source": "carryover-lab/historical-receiving-index.json",
+      "target": "historical-receiving-index.json",
+      "raw_sha256": "a7f3f15014932df021b96b77bd44715422f4fe5ca95d4170e10c0e7e249ed64a",
+      "public_sha256": "a7f3f15014932df021b96b77bd44715422f4fe5ca95d4170e10c0e7e249ed64a",
+      "transformation": "Task-root normalization only; no source or historical verdict changes."
+    },
+    {
+      "source": "carryover-review/REVIEW.md",
+      "target": "CARRYOVER-INDEPENDENT-REVIEW.md",
+      "raw_sha256": "6a38496c0e915d81019c38164570ff31b03e5b7d076cf3c36e97cd4a8f6a02a8",
+      "public_sha256": "6a38496c0e915d81019c38164570ff31b03e5b7d076cf3c36e97cd4a8f6a02a8",
+      "transformation": "Task-root normalization only; no source or historical verdict changes."
+    }
+  ]
+}

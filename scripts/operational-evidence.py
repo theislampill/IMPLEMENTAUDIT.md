@@ -2279,6 +2279,59 @@ _NATIVE_CONTINUITY_SOURCE_PROFILES_V1 += ((
     ('canonical_rotation_inputs.py', 27931, '33c9ae520aa7c9695a03a6849e8eb8a919449f2c6af36ac0bf757eb901ba91e3', 420),
     ('read-canonical-pair.py', 27024, '733964e51ed4d65ebf8bdfba0e63cae1942e3697cab6a5cb95825d1a62f97b8c', 493),
 ),)
+# DG18 current-window clock refusal; previous source profiles retain their identities.
+_NATIVE_CONTINUITY_SOURCE_PROFILES_V1 += ((
+    ('claim-run.sh', 32290, '19e789f945adfabe84eb4799b27dac25610dfaaa931103d4e8479bf8922dc0e0', 420),
+    ('validate-run-root.sh', 126687, '14dd009ba3a28fbb63449a50e48b7b81debb057d0d9af1e4b44e985f1ab82961', 420),
+    ('claim-run-rotation.py', 292295, '71e4655f3cf3dc9485c737f6a4ddc120b3596c10bb49b91e957b064b6d2d451c', 420),
+    ('rotate-canonical-state.py', 127141, '008d63f41e647c85fa0b2d7ce3d8ceb02e5d4a587dd5a6213969446fb62a9a08', 493),
+    ('canonical_hot_projection.py', 94767, '6ff0fe3414f1f5af67f5cdb099062985852adabb81669acff864a625727d6254', 493),
+    ('canonical_custody.py', 36367, 'd52369e56c9e06d0b10b43ddffbae8f353c37b53aac8f7642bbaea356c31a389', 493),
+    ('canonical_rotation_inputs.py', 27931, '33c9ae520aa7c9695a03a6849e8eb8a919449f2c6af36ac0bf757eb901ba91e3', 420),
+    ('read-canonical-pair.py', 27024, '733964e51ed4d65ebf8bdfba0e63cae1942e3697cab6a5cb95825d1a62f97b8c', 493),
+),)
+_NATIVE_CONTINUITY_SOURCE_PROFILES_V1 += ((
+    ('claim-run.sh', 32390, '7163568a8808dee80532375c7e2731df6593a720c75b24d8cf1866357324b451', 420),
+    ('validate-run-root.sh', 126687, '14dd009ba3a28fbb63449a50e48b7b81debb057d0d9af1e4b44e985f1ab82961', 420),
+    ('claim-run-rotation.py', 315316, 'fdc578a8cf4df6e44d84d46c966c1324e7f0a134957b5dd173013b679ec95f31', 420),
+    ('rotate-canonical-state.py', 132567, '335d0411e983cf3b2274015d1f7f1164cb26dc2a90ec4d231eabdc73973a234a', 493),
+    ('canonical_hot_projection.py', 94767, '6ff0fe3414f1f5af67f5cdb099062985852adabb81669acff864a625727d6254', 493),
+    ('canonical_custody.py', 36367, 'd52369e56c9e06d0b10b43ddffbae8f353c37b53aac8f7642bbaea356c31a389', 493),
+    ('canonical_rotation_inputs.py', 66829, '949aa1de721fb6e151aa490692682a903a22385761716c47155729a07ae29be5', 420),
+    ('read-canonical-pair.py', 31646, 'd98accc46e5894b613162ff724752969c368785d02f949dd4a518b4075a38c46', 493),
+),)
+_NATIVE_CONTINUITY_SOURCE_PROFILES_V1 += ((
+    ('claim-run.sh', 32390, '2b5c5d39c0af34ff628c440017c26d9538ec984ae91d739b4f48c8c8a8e1da7c', 420),
+    ('validate-run-root.sh', 126687, '14dd009ba3a28fbb63449a50e48b7b81debb057d0d9af1e4b44e985f1ab82961', 420),
+    ('claim-run-rotation.py', 315316, 'daa173b8ab5337f66975cd06133f9cbe7f5f60091244b1be6bc06889d29bf69b', 420),
+    ('rotate-canonical-state.py', 132567, '335d0411e983cf3b2274015d1f7f1164cb26dc2a90ec4d231eabdc73973a234a', 493),
+    ('canonical_hot_projection.py', 94767, '6ff0fe3414f1f5af67f5cdb099062985852adabb81669acff864a625727d6254', 493),
+    ('canonical_custody.py', 36367, 'd52369e56c9e06d0b10b43ddffbae8f353c37b53aac8f7642bbaea356c31a389', 493),
+    ('canonical_rotation_inputs.py', 66829, '949aa1de721fb6e151aa490692682a903a22385761716c47155729a07ae29be5', 420),
+    ('read-canonical-pair.py', 31646, 'd98accc46e5894b613162ff724752969c368785d02f949dd4a518b4075a38c46', 493),
+),)
+# Exact DG18 observation-readiness source successor; prior profiles remain exact.
+_NATIVE_CONTINUITY_SOURCE_PROFILES_V1 += ((
+    ('claim-run.sh', 32390, 'c75d982ad3b387b46b791eea88250a018a224eb8ef3c41ec5aca8c1aa24d8ed9', 420),
+    ('validate-run-root.sh', 126687, '14dd009ba3a28fbb63449a50e48b7b81debb057d0d9af1e4b44e985f1ab82961', 420),
+    ('claim-run-rotation.py', 315316, '399f58c6790c4783302edee82730df2a4a0f7185187ccebdfbb78e2734a16875', 420),
+    ('rotate-canonical-state.py', 132567, '335d0411e983cf3b2274015d1f7f1164cb26dc2a90ec4d231eabdc73973a234a', 493),
+    ('canonical_hot_projection.py', 94767, '6ff0fe3414f1f5af67f5cdb099062985852adabb81669acff864a625727d6254', 493),
+    ('canonical_custody.py', 36367, 'd52369e56c9e06d0b10b43ddffbae8f353c37b53aac8f7642bbaea356c31a389', 493),
+    ('canonical_rotation_inputs.py', 66829, '949aa1de721fb6e151aa490692682a903a22385761716c47155729a07ae29be5', 420),
+    ('read-canonical-pair.py', 31646, 'd98accc46e5894b613162ff724752969c368785d02f949dd4a518b4075a38c46', 493),
+),)
+# Exact scoped-Git claim successor; prior profiles retain their original identities.
+_NATIVE_CONTINUITY_SOURCE_PROFILES_V1 += ((
+    ('claim-run.sh', 32390, '2dae2799ca232c5149f7f57b317c27e63bb2122ce814a0922601c499ee587da7', 420),
+    ('validate-run-root.sh', 126687, '14dd009ba3a28fbb63449a50e48b7b81debb057d0d9af1e4b44e985f1ab82961', 420),
+    ('claim-run-rotation.py', 315329, 'd51e6b3edbb1b18fc22f01cacc6e4a5036be66f6b65daf5e212e0f1bf8026005', 420),
+    ('rotate-canonical-state.py', 132567, '335d0411e983cf3b2274015d1f7f1164cb26dc2a90ec4d231eabdc73973a234a', 493),
+    ('canonical_hot_projection.py', 94767, '6ff0fe3414f1f5af67f5cdb099062985852adabb81669acff864a625727d6254', 493),
+    ('canonical_custody.py', 36367, 'd52369e56c9e06d0b10b43ddffbae8f353c37b53aac8f7642bbaea356c31a389', 493),
+    ('canonical_rotation_inputs.py', 66829, '949aa1de721fb6e151aa490692682a903a22385761716c47155729a07ae29be5', 420),
+    ('read-canonical-pair.py', 31646, 'd98accc46e5894b613162ff724752969c368785d02f949dd4a518b4075a38c46', 493),
+),)
 _NATIVE_LEGACY_CONTINUITY_PAIRS_V1 = (
     ('07e09843b2831149dc43e5f0dc458e82ae5cf9614b116393ac774ddea19390c7',
      'fe005aea40d8eb2ea860c62f0caf1fb78ba678381ab6444e4f7b8202e82b77e5'),
@@ -2360,6 +2413,13 @@ _NATIVE_CONTINUITY_TRANSPORT_PROFILES_V1['f11095491c6e6d00db65ef85b136cf109b6d90
 _NATIVE_CONTINUITY_TRANSPORT_PROFILES_V1['4b7c944ce24309daffae8675397ed2937d1afd91dd44e351b284ae41e9a6e892'] = 112819
 _NATIVE_CONTINUITY_TRANSPORT_PROFILES_V1['036cca9541faa221b20006db874afc4ae8916c03a7e305e3c7994d6e1f2dd500'] = 114087
 _NATIVE_CONTINUITY_TRANSPORT_PROFILES_V1['45db9d8813e6c75ef3a9c71ac82b7fdbbc5464d26af6842479c5e985e99222c0'] = 115824
+_NATIVE_CONTINUITY_TRANSPORT_PROFILES_V1['05b98f076e91a444602196c93f0683d8ab8e553b1034c45564a33b46571224b0'] = 117099
+_NATIVE_CONTINUITY_TRANSPORT_PROFILES_V1['7091cdd82b1650866debf83d186cd1d8fe3daf05bab0aca8cdf7747954d6c2f8'] = 118271
+_NATIVE_CONTINUITY_TRANSPORT_PROFILES_V1['2e74779dce46099ee2d637c26f033191a4a1133db334aaac4f64d9615dde33e1'] = 119431
+
+_NATIVE_CONTINUITY_TRANSPORT_PROFILES_V1['759812110944953fb6c408ffcf13ab1e8720bea40a4682aa1f96bcc26a064da3'] = 120689
+
+_NATIVE_CONTINUITY_TRANSPORT_PROFILES_V1['042f4799e92362e29e9afbe2128bd776f06d100f9dcfe87817c70c0ebc1661e8'] = 121946
 
 def _native_windows_interpreter_identity_v1():
     """Return the receiving interpreter image identity bound by the transport."""
@@ -2397,6 +2457,11 @@ def _native_check_continuity_closure_v1(value, repository, compiler_path, pair):
         ('c059ad1b409d57cd878c0746820f533c85a22fe41fb218db63aadfff1101c26b', '9ff4ffb1503c4f12642ad5d87be15aefc70b07a09330aff64a93cd27ab1413b8'),
         ('81738e54b7475bb68ac6084e4200d194f5e7118e580c1aeab6a26820d29eb237', 'e5338b948554aef515f2373950594702cd527c5d9360b0d2589409e7bc9e77e3'),
         ('448d05275ed37eda28ca93df0cee8aeed9c0ad466504441fee20aea0e06834d4', '14dd009ba3a28fbb63449a50e48b7b81debb057d0d9af1e4b44e985f1ab82961'),
+        ('19e789f945adfabe84eb4799b27dac25610dfaaa931103d4e8479bf8922dc0e0', '14dd009ba3a28fbb63449a50e48b7b81debb057d0d9af1e4b44e985f1ab82961'),
+        ('7163568a8808dee80532375c7e2731df6593a720c75b24d8cf1866357324b451', '14dd009ba3a28fbb63449a50e48b7b81debb057d0d9af1e4b44e985f1ab82961'),
+        ('2b5c5d39c0af34ff628c440017c26d9538ec984ae91d739b4f48c8c8a8e1da7c', '14dd009ba3a28fbb63449a50e48b7b81debb057d0d9af1e4b44e985f1ab82961'),
+        ('c75d982ad3b387b46b791eea88250a018a224eb8ef3c41ec5aca8c1aa24d8ed9', '14dd009ba3a28fbb63449a50e48b7b81debb057d0d9af1e4b44e985f1ab82961'),
+        ('2dae2799ca232c5149f7f57b317c27e63bb2122ce814a0922601c499ee587da7', '14dd009ba3a28fbb63449a50e48b7b81debb057d0d9af1e4b44e985f1ab82961'),
     ):
         profiles = tuple(tuple((*row[:3], None) for row in profile) for profile in profiles)
         interpreter = _native_windows_interpreter_identity_v1()

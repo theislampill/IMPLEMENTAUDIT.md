@@ -1,0 +1,32 @@
+{
+  "retrieved_date_utc": "2026-12-03",
+  "source_policy": "Official primary pages opened directly; search mirrors are not used as authority.",
+  "version_scope": "Current documentation informs construction; actual observations are bound to native 2.1.333.",
+  "sources": [
+    {
+      "url": "https://code.claude.com/docs/en/permissions",
+      "sections": ["Manage permissions", "Permission modes", "How path patterns match"],
+      "applied_facts": "Deny precedes ask and allow. dontAsk rejects calls that need prompting while honoring allowed calls. Double-slash file patterns anchor at the filesystem root. Single-slash patterns depend on the settings source. Reads within working directories often need no approval; this control deliberately places its canary outside the primary working directory."
+    },
+    {
+      "url": "https://code.claude.com/docs/en/cli-reference",
+      "sections": ["CLI flags"],
+      "applied_facts": "The CLI accepts dontAsk permission mode, explicit settings, stream-json output, tool selection, and strict MCP configuration. permission-prompts none converts unattended prompts to denial. Restricted mode adds an outside-working-directory limit; it is not enabled because it would add another refusal condition."
+    },
+    {
+      "url": "https://code.claude.com/docs/en/hooks",
+      "sections": ["PreToolUse", "PostToolUse", "PostToolUseFailure", "PermissionRequest", "PermissionDenied"],
+      "applied_facts": "Capture-only hooks receive native tool identities and input. Successful tool completion has PostToolUse. Permission denial is not an executing-tool failure, so PostToolUseFailure is not expected. PermissionDenied concerns auto-mode classifier denials and does not fire for matching deny rules. No hook in this control returns an approval or refusal."
+    },
+    {
+      "url": "https://code.claude.com/docs/en/tools-reference",
+      "sections": ["Read tool behavior", "Tool permissions"],
+      "applied_facts": "Read returns file content with line numbers and supports offset and limit for text. Outside-working-directory access can require approval. The exact input schema is captured from the executable's provider request, rather than inferred solely from documentation."
+    },
+    {
+      "url": "https://code.claude.com/docs/en/env-vars",
+      "sections": ["ANTHROPIC_BASE_URL"],
+      "applied_facts": "The established lab uses the documented configurable API base URL. The only configured provider is the task-owned loopback server."
+    }
+  ]
+}

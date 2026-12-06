@@ -1,0 +1,52 @@
+{
+  "schema": "dg18.task-environment-repair.v1",
+  "original_failure": "evidence/registry-r4-task-capacity.json",
+  "product_mutation": false,
+  "test_mutation": false,
+  "capacity_before_bytes": 1192566784,
+  "capacity_after_bytes": 3791368192,
+  "reclaimed_bytes": 2598801408,
+  "reclaimed_population": [
+    {
+      "role": "harness-final/repo",
+      "commit": "288d84d3970f7196dad21ff971ba2be8db98b5f9",
+      "tree": "e56a0bad4a79aef5700285083494f158eacbea76",
+      "clean_including_ignored": true,
+      "reconstructible_from_retained_git": true
+    },
+    {
+      "role": "harness-final/published/repo",
+      "commit": "4bf69bd5a20fd514fd127a44acd023c9cff251e6",
+      "tree": "e56a0bad4a79aef5700285083494f158eacbea76",
+      "clean_including_ignored": true,
+      "reconstructible_from_retained_git": true
+    },
+    {
+      "role": "harness-lab/base-repo",
+      "commit": "28fd0cdd16accef996e3d44dcbb3b07ffa2b206d",
+      "tree": "247c7c898fd017798373f571a1d1510be21334e8",
+      "clean_including_ignored": true,
+      "reconstructible_from_retained_git": true
+    }
+  ],
+  "pre_cleanup_independent_audit_sha256": "abf6fea76bde842f5461d506b6809061fda7629aa2a7e7cbfbb27f17fb659cbc",
+  "pre_cleanup_audit_index_sha256": "3d8bf8c352aad5b53ef1bb7f6654d6038efa3e2c9c1fc7e83d9c546948c2375d",
+  "post_cleanup_sealed_population_check_sha256": "f321d5dfee4d2866b88ff8a973dc4ed19024d1f6d91417d62783f9b7fb1efc61",
+  "original_indexed_members_reverified": 214,
+  "original_indices_reverified": 3,
+  "process_census_limit": "Task-owner confirmations plus limited exec process view, not a host-wide process census.",
+  "source_and_evidence_preservation": "All captures, profiles, executables, generated assets, source changes, logs and original seals retained. Only three clean reproducible clone copies reclaimed.",
+  "affected_qualification": {
+    "command": "bash tests/reproducible-release-asset.test.sh",
+    "scope": "CONSTRUCTED_POSIX_NAMESPACE",
+    "candidate": "288d84d3970f7196dad21ff971ba2be8db98b5f9",
+    "tree": "e56a0bad4a79aef5700285083494f158eacbea76",
+    "exit": 0,
+    "elapsed_seconds": 32.071,
+    "log_bytes": 2243,
+    "log_sha256": "cbddac26922775a92d575d4d6594830f9dde16342102ead424fed9b2ccefd38d",
+    "finished_utc": "2026-12-03T20:05:59.339564+00:00"
+  },
+  "full_registry_pass": false,
+  "next_gate": "Required full registry is a distinct attempt at the actual published product commit; a running attempt is not qualified."
+}

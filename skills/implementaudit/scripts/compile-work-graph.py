@@ -1486,10 +1486,15 @@ def _native_document(data, path, schema):
     if obj.get('schema') != schema:
         raise WorkGraphError(f'{path}: unknown native metadata schema')
     return obj
-_NATIVE_STATIC_OWNER_SHA256 = '91f2eeaeb3adc44847991913a83fec1fcda47a93d58e55a7849eafbfd0b969e2'
-_NATIVE_STATIC_OWNER_BYTES = 444227
+_NATIVE_STATIC_OWNER_SHA256 = 'a15727f6453410f65c5c140ca43421579d6ddf485ae1aa5aa1945f769326712a'
+_NATIVE_STATIC_OWNER_BYTES = 450533
 _NATIVE_STATIC_OWNER_PROFILES_V1 = {
     _NATIVE_STATIC_OWNER_SHA256: _NATIVE_STATIC_OWNER_BYTES,
+    'cc9c176794edf6d3aec64ad25a480a5c580109f2961dae87fd4c5138b3ce003a': 449237,
+    '553680786e48fbdec02678026b33e21bc0bcbc48b1a8d30dca724867d732360e': 447944,
+    '93dd79945f5e2d34ac2171f7bac7f1bca8f756253b35bdf1cd0ef2aa00194b4b': 446734,
+    '8bef91178cd10bf379e6cafa25316090383c1bc5835a0dd835a55cec85d6bf2e': 445524,
+    '91f2eeaeb3adc44847991913a83fec1fcda47a93d58e55a7849eafbfd0b969e2': 444227,
     '28d1b5d0a3dcaa99886ebbe0123481b9c02be5fc5dff9b36527a144fddeb2a62': 441955,
     '41c9ada5cc8251c91a662d86aca040fbe062b97c985570455ca91ded254417a6': 441955,
 }
@@ -2046,8 +2051,8 @@ _NATIVE_COMBINED_CURRENT_PAIR_V1 = (
 _NATIVE_SIX_SOURCE_PAIR_V1 = (
     '50e2417a05007b34f38417fb891c8e6f806c7df25d008659939f2dc08b2a0383',
     'd8b046b5417dce13ed66a5ac5fffaf3d18fae40c97d42aef8b38470500d575a6')
-_NATIVE_CONTINUITY_TRANSPORT_SHA256 = '45db9d8813e6c75ef3a9c71ac82b7fdbbc5464d26af6842479c5e985e99222c0'
-_NATIVE_CONTINUITY_TRANSPORT_BYTES = 115824
+_NATIVE_CONTINUITY_TRANSPORT_SHA256 = '042f4799e92362e29e9afbe2128bd776f06d100f9dcfe87817c70c0ebc1661e8'
+_NATIVE_CONTINUITY_TRANSPORT_BYTES = 121946
 
 
 def _native_six_source_transport_v1(owner, claim_raw, validate_raw):
@@ -2336,44 +2341,52 @@ _NATIVE_ROUTE_PRODUCER_SHA256 = '8ed51e393f4f8a3be631e48255e9aeca59dcf120a803f16
 _NATIVE_ROUTE_PRODUCER_BYTES = 371304
 _NATIVE_ROUTE_PRODUCER_PROFILES_V1 = {
     _NATIVE_ROUTE_PRODUCER_SHA256: _NATIVE_ROUTE_PRODUCER_BYTES,
-    'ad0367c90db2a23580a2f37ecb6b87d2b774e04ce524a95bf159f038062fafa4': 375105,
-    'ba0e378b9f4744b5109317ad10ae98487d12d16060ec737aeb18f55e34fb2451': 375105,
+    # Fixed SHA256 keys use Base85 to preserve the 256-KiB reader bound.
+    **{base64.b85decode(digest).hex(): size for digest, size in {
+        'tpjJt4YHy&fTHt$%WH?yw{+l4<s_+F@mcUV1~0Fq': 375105,
+        'x(+vspGQQs5R(_J5U!X=eG<`NVC-{x>lpQ3H2Wk`': 375105,
     # Row provenance: SOURCE_MANIFEST.json; no native credit.
-    '1bf45fa3104dcde045fcd528d57b601323e9476dcb735afdd88b1c27dde8e9ca': 375946,
-    'd060782e690d163e2b0db014be429c64cf976e7b1e8d554113ee8f4843a3b1bb': 376700,
-    '8ca0ed9e1313ff2e60a89b88e56f7bf1a52bf6f179f70df1b0b18f1dde0346f8': 384034,
-    '87bce990c85c7db9134c788eb14d9d5d5b38c55091fa47b256396ffc99316bbe': 385106,
-    '9d5190969b8667395f170cc18ceecd9576644bbdf5f87e14abd62b926680fc8f': 385331,
-    'aa60038b82ec1333e55fb19603df42262665dd671360a224c252145d062f6921': 384881,
-    '82ac79404b0a4f3feb9ec2263ae2b86bfe274f13353ac6348ac30e91bf00310e': 385651,
-    'f43f27cf176a16ea4b1f24b3639313ade487f9a1cab77ad4cd1b8543987feb9e': 385958,
-    '1af6389ad074954a25b3fd279674bfa51c0b6d1f2ed18befa94292b324709875': 386265,
-    'd420a7b980c7c26408bcc668b6246ac5391988f65395aa842e9e3db57d33deb0': 386588,
-    '6cf278b338a2d3fb59c6adc7f93eb90b11946e138d8b8e6cbebba25f606653f0': 386914,
-    '684d1f09b49c6a85eb59df59e0aca516503df6ffc1158dac4cbc8d653b2380a2': 387234,
-    'aa8628759e157f16ca8c1907a558b34f858aa91d1b2b74a2b6256b123106338a': 387559,
-    '5b6bb99bd4430e8b62883cc65a52d04a87c30a8fa7be188fb9f7bdfc1a928989': 387801,
-    '66140f18674686efbc87dbc92e4c9f3624637ec181280331d21461cc796d3919': 388043,
-    'c0a65ad074c2a157566390cda163d268d6230af707ad36bb13333ffa3cefb6a7': 388285,
-    '93cb1869e6800d1ea44d6e21dff8c814110856093723235b13a52ad9da6797b7': 388527,
-    'b998eb7c4cd96949e9f20a4e1340b4001fe4e0751225565775fdca1569563cab': 388769,
-    '6376a213be2768260461cd9b7c4272d33ed3c9f4ed0d723bd777389815566221': 389096,
-    '5e159352f90644e1157a41f3e83c3472c1adf33280a316fe0c56e9d7fe4fb56d': 389426,
-    '562a5d778440e759a5212936726b62b7335cbf06a5353587085ed502118e458c': 389733,
-    '48cec15ca64568510ebffb206191372d171024f52ca6d033abab25f99b168e8f': 389974,
-    '8dcd571ec659467f14c29ba660e629e7ec1897d0f09d57388f58de990bb9576e': 390283,
-    '5173e0d1a10c55f49d5e682fb5bd218cc0df7a7761373a0b983cc7eb84bcd29b': 390609,
-    'daf6ad9a748e8025a85ee6f6a2f1b6dce7fc38bc6c4946cc9f26e8b81e5e6f84': 390923,
-    '25da03e816af13add916bb7ae504ebb6cce8d456271dce97d10e96b2270d3641': 391252,
-    '19192374cdce143886aac3460a04afc4519815a7b4ada0b709f341714bd0550e': 391570,
-    '042c34370f307be4279d3facef186e03ef388896f2bbd454860834f9363d4d32': 392216,
-    'bba5494790f8a01738fe3a7c9c0c7e6f9194e8c605dfc87ed1d2099051b7ff53': 392530,
-    '6413d41ab4bf279cb81a80336b0234ce8c5bf28a7ae790974f19a57c7c91a905': 392837,
-    'f494eec4e5f7e624dca843005afd4b17f3828841874526c2e035fe28c6bf5c4a': 393151,
-    '7f2305da1d5059ee9b010a8122a4901b7e0a42e92f8f9b1191d23326d7ab80ad': 393456,
-    '59fd223c0a7493d94a3097c0b7d64327ff310b8af703a215a59fab2ac9ce974d': 393766,
-    'e58e0d48e81c195c04baec70ba4ac7ea582e94adc12bcb8052605b9e7a8d38be': 407865,
-    'fb8ccdc8b3304d20ea0c6646b18646866bca056ae3d6e1abaa1017a894357182': 408187,
+        '8}whJ5KYbCMf}w$)q7wQBk4zN%X3=&*ozz|-RSAc': 375946,
+        '&|r8jX$=-WD-Ey|zCxU2&zEj{9*tE&6Yh^lL!+^~': 376700,
+        'jG*nF6BGX~V5pmj<!^iOr7QOFdG`(Ru(6LF-UCMX': 384034,
+        'hrH>K$XtE76HIuHu}z&_TR6o~k@`onRyl9{nK5g=': 385106,
+        'ol%gMn}%mOUl$C)jPA{qc4SMv_4s}itJW)$W`O*U': 385331,
+        's$c_)g6tDB<zKOu1K&a>CS~1c6JVkw!cr7n1}|wL': 384881,
+        'f~<K!OA1dv>z=|UI^wu%{wGfpH9E#Lio*_(zW^}~': 385651,
+        '^gk!h7it#jOCKb&W0MoD<cIm8%C~yd%^QV7n1Ab@': 385958,
+        '8umDv&~%kbCA0k}mUO?R91Cq9F42qcsX~&oBygB@': 386265,
+        ')F7w1fXBjQ2)xE<wj^rBIT?udQ<bWOE}lKLeKX#$': 386588,
+        'Z1Q-sIHJ@0S;no$`98S|5tMEdjf;+KzPqAdU}jVB': 386914,
+        'XiXmpw47>%>sjAf;H;$<P(Akl!4-|HOuUU{J0pOi': 387234,
+        's)i_ao)v!<%8VHYrC761g^H;i8!L38wk2y4F$Ob=': 387559,
+        'TWh(S)I$!7Vu(D(T2jzThr<ewr@k1Ex%a*N8j^{L': 387801,
+        'W)u$?XGVtayocM#E=->`Bx8QTfhYqp(iCCLd2Klv': 388043,
+        'z@}Qzbi$!mR%4LOp<~i$)*}k{2dy@{6Ei>hJny!r': 388285,
+        'lgk)s=70?zq)l!i-}uNB5eQZZHzOlk6QwHI+Gm%y': 388527,
+        'xtQyGOxbBk>GBFr6F{^8ALQV55+znwb^Xc}X;wU|': 388769,
+        'V|Jnwz9(oV1Yymad_r>5KGVtc?G17}*LOIW6;@&)': 389096,
+        'UKNv4`36Mc6?#GQ=sYxX!L9Q$fTI@v3|8sa{!g`S': 389426,
+        'Rw`Y0gh1z6r6DOca%*C@GhDw0r8PB&2wv3!5spQS': 389733,
+        'NY24rrbTE`4!`>#VUag27Z4=%ET+&itE(mXn--3b': 389974,
+        'jm=jc##u&x6vCUPVCE_3>=>8O@SRsUk67NB3%OTr': 390283,
+        'QFGwYp$t{@onB}!wY?#Xz~6dzVK+Jpm^{bpguK$5': 390609,
+        '+V-uQbdG=}s9xswqVcxe=lnRlY)MAUpC;(I9$s&R': 390923,
+        'CE5e%7OxYn*%rHc<pk@t%;?lsCmqh0(GHffCk-}1': 391252,
+        '85tvV&CV1!hN{Cx3IwmjQJ58{w5_1G3G+d5OVCvg': 391570,
+        '1S~W+4={V=C!Ig6?-*_a?>LB-^1IYjh6ptIHa$%;': 392216,
+        'yQN7-koce%IQ}|(oD6<%k(B7h1>eYi(b5T!QMdn7': 392530,
+        'WE0dHw7(~uxEg>nYXUURj9c=GdgqXrPZ_0re37XI': 392837,
+        '^px(z<@e?!+^9nUTK!8G^MZ&$heamB;5Ggz#=l%j': 393151,
+        'e<KCj9Z*^Bn*j=eBBYQTehNbAFOQoMk<v3J*Q<c7': 393456,
+        'S^XkB3Urg%N-&qex7I@^|1k@S_XDC8rJt)R$<CKe': 393766,
+        '<&F(V=o}eb1iI{Sx=P3DST2;U!7IyvQea!2dW|@~': 407865,
+        '`;5)VvoK8{>I`N^v4%#5Ysv*`<JRG;st^~blr?dJ': 408187,
+        'gPoS|nOZ}rU^IiC?S|{1tmU=iAGEqd(MPURE5U^e': 408520,
+        'Fsm9x6DGb&_tb7_tl_NCPiOeDiQ*cY7K_)K`TW^L': 408763,
+        'mN0HpF@(f%-hrr#01Zkz|4S3G;HopVI%r7!M^rUK': 409006,
+        'BM9p}rBz6s>7z-#XnCg=FoxQWpS}jXMY{yKfVpJM': 409328,
+        'n)}D&r9fHvrv_XkvwDQt8{AF(mZ$FzP>Wk0xarB{': 409651,
+    }.items()},
 }
 
 
