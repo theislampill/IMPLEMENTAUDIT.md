@@ -375,8 +375,8 @@ try:
                     match=re.fullmatch(r'- `([^`]+)`',line)
                     if not match:refuse('unsupported deliverable declaration; requires one literal path per bullet')
                     if not safe_read(contained(match[1]))[0].strip():refuse('empty declared deliverable')
-            if re.search(r'environment-quirk|destination:\s*(?:checker|deterministic test)',text,re.I):refuse('unsupported external lesson-lift dependency')
-            run(['bash',str(owner/'check-lesson-lift.sh'),str(closure),'--repo-root',repo])
+            if re.search(r'environment-quirk',state,re.I) or re.search(r'environment-quirk|destination:\s*(?:checker|deterministic test)',text,re.I):refuse('unsupported external lesson-lift dependency')
+            run(['bash',str(owner/'check-lesson-lift.sh'),str(closure),'--repo-root',repo,'--state-file',str(state_path)])
             command=['bash',str(owner/'check-closure-surface.sh'),str(closure),'--steer-dir',str(root)]
             for flag,paths in (('--superseded-plan',plans),('--plan-cycle-record',cycles)):
                 for path in paths:command.extend([flag,str(path)])

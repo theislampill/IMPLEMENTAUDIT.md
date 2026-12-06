@@ -6,7 +6,18 @@ fail() { printf 'check-lesson-lift: %s\n' "$*" >&2; exit 1; }
 file="${1:-}"
 [ -f "$file" ] || fail "record file not found: ${file:-<none>}"
 repo_root="."
-if [ "${2:-}" = "--repo-root" ]; then repo_root="${3:-.}"; fi
+state_file="$file"
+shift
+while [ "$#" -gt 0 ]; do
+  [ "$#" -ge 2 ] && [ -n "$2" ] || fail "missing value for $1"
+  case "$1" in
+    --repo-root) repo_root="$2" ;;
+    --state-file) state_file="$2" ;;
+    *) fail "unknown option: $1" ;;
+  esac
+  shift 2
+done
+[ -f "$state_file" ] || fail "state file not found: $state_file"
 
 quirk_threshold="${IMPLEMENTAUDIT_QUIRK_THRESHOLD:-2}"
 case "$quirk_threshold" in
@@ -155,7 +166,7 @@ if [ "$quirk_threshold" -eq 2 ]; then
     /^## Andon log[[:space:]]*$/ { in_andon = 1; next }
     /^## / && in_andon { exit }
     in_andon && /^\|/ { print }
-  ' "$file")
+  ' "$state_file")
 
   for signature in "${!quirk_counts[@]}"; do
     [ "${quirk_counts[$signature]}" -ge "$quirk_threshold" ] || continue

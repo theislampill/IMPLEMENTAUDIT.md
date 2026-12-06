@@ -457,7 +457,7 @@ helper-route: scripts/check-closure-surface.sh|R|final|P|-|<closure-record> --su
 helper-route: scripts/check-duplication-parity.sh|R|duplication-set|R|-|<manifest>|no-set
 helper-route: scripts/check-evidence-anchor.sh|R|scope|P|-|--artifact ... --tree ...|disjoint
 helper-route: scripts/check-handoff-packet.sh|R|handoff-packet|P|-|<p> --repo-root <r>|same-session
-helper-route: scripts/check-lesson-lift.sh|R|final-record|P|-|<c> --repo-root <r>|closure
+helper-route: scripts/check-lesson-lift.sh|R|final-record|P|-|<c> --repo-root <r> --state-file <selected-STATE>|closure
 helper-route: scripts/check-respec-impact-set.sh|A|impact-set|V|V|impact-set|no-impact
 helper-route: scripts/claim-run.sh|R|run-root|S|-|<task>|initialize
 helper-route: scripts/custody-append.sh|O|authorised-mirror|P|-|<store> <run> <event> <type> <json>|absent

@@ -27,6 +27,8 @@ printf '%s' "$flat" | grep -qi \
 printf '%s' "$flat" | grep -qi \
   'never pair a mechanical destination with.*unverified' \
   || fail "mechanical/unverified prohibition missing"
+grep -Fq 'check-lesson-lift.sh <c> --repo-root <r> --state-file <selected-STATE>' "$proto" \
+  || fail "final route omits authoritative STATE occurrence input"
 
 pass_case() {
   bash "$scorer" "$fx/$1" --repo-root "$repo_root" >/dev/null 2>&1 \
@@ -107,14 +109,24 @@ quirk_pass() {
   local label="$1" fixture="$2"
   bash "$scorer" "$fx/$fixture" --repo-root "$quirk_root" >/dev/null 2>&1 \
     || fail "$label expected PASS"
+  bash "$scorer" "$fx/reasoned-nolift-PASS.md" --repo-root "$quirk_root" \
+    --state-file "$fx/$fixture" >/dev/null 2>&1 \
+    || fail "$label with separate final record and STATE expected PASS"
 }
 quirk_fail() {
-  local label="$1" fixture="$2" expected="$3" out
-  if out="$(bash "$scorer" "$fx/$fixture" --repo-root "$quirk_root" 2>&1)"; then
-    fail "$label expected FAIL"
-  fi
-  printf '%s\n' "$out" | grep -Fq "$expected" \
-    || fail "$label missing diagnostic: $expected"
+  local label="$1" fixture="$2" expected="$3" out mode
+  local -a inputs
+  for mode in combined separate; do
+    inputs=("$fx/$fixture")
+    if [ "$mode" = separate ]; then
+      inputs=("$fx/reasoned-nolift-PASS.md" --state-file "$fx/$fixture")
+    fi
+    if out="$(bash "$scorer" "${inputs[@]}" --repo-root "$quirk_root" 2>&1)"; then
+      fail "$label ($mode) expected FAIL"
+    fi
+    printf '%s\n' "$out" | grep -Fq "$expected" \
+      || fail "$label ($mode) missing diagnostic: $expected"
+  done
 }
 
 quirk_pass "first occurrence" quirk-first-occurrence-PASS.md
@@ -132,6 +144,19 @@ quirk_fail "empty refusal" quirk-empty-refusal-FAIL.md \
   "Not memoized: requires a nonempty reason"
 quirk_fail "empty workaround" quirk-empty-workaround-FAIL.md \
   "Workaround: requires nonempty text"
+
+if bash "$scorer" "$fx/reasoned-nolift-PASS.md" --state-file "$tmp/missing-STATE.md" >/dev/null 2>&1; then
+  fail "explicit missing STATE must not silently omit recurrence"
+fi
+# STATE is an occurrence input, not a second canonical final policy record.
+cat "$fx/quirk-documented-refusal-PASS.md" > "$tmp/separate-STATE.md"
+printf '\n## Prior decision summary\nLesson-lift: retained earlier phase record.\n' >> "$tmp/separate-STATE.md"
+bash "$scorer" "$fx/reasoned-nolift-PASS.md" --state-file "$tmp/separate-STATE.md" \
+  --repo-root "$quirk_root" >/dev/null || fail "STATE was treated as a competing final policy record"
+if bash "$scorer" "$fx/qualifying-no-record-FAIL.md" --state-file "$tmp/separate-STATE.md" \
+  --repo-root "$quirk_root" >/dev/null 2>&1; then
+  fail "STATE must not replace final-record policy receiving"
+fi
 
 printf '%s\n' \
   '# IMPLEMENTAUDIT Host Notes' \
@@ -196,6 +221,9 @@ printf '%s\n' "$sibling_out" | grep -Fq "host_notes_path=$detect_shared_root/.IM
 if ! shared_check_out="$(bash "$scorer" "$fx/quirk-second-occurrence-PASS.md" --repo-root "$detect_sibling" 2>&1)"; then
   fail "checker did not resolve the shared host-note owner from a sibling worktree: $shared_check_out"
 fi
+bash "$scorer" "$fx/reasoned-nolift-PASS.md" --repo-root "$detect_sibling" \
+  --state-file "$fx/quirk-second-occurrence-PASS.md" >/dev/null \
+  || fail "separate STATE route did not resolve the shared sibling host-note owner"
 
 # F5: preserve the one #101 Graphify limitation and admit no new host trivia.
 payload="skills/implementaudit"

@@ -3,6 +3,30 @@
 This registry describes source contracts and unresolved transitions. It does not
 establish current runtime state, grant authority, or certify a native episode.
 
+## R0007-FINAL-RECURRENCE-RECEIVING
+
+- Owner: `check-lesson-lift.sh` receives recurrence rows from the explicitly
+  selected STATE input while the closure record supplies the canonical
+  policy-lift decision. Selection follows the existing canonical read rule;
+  migrated root copies cannot replace its verified snapshot.
+- First occurrence, repeat signature, distinct occurrence identity, local
+  memoization or reasoned refusal, and portable policy lift remain separate
+  decisions. The repository-family host-note store and its existing discovery
+  owner are unchanged. A local workaround does not become portable policy.
+- `validate-run-root.sh` passes its already selected STATE snapshot to the same
+  helper. An external host-note dependency in STATE or closure remains outside
+  that composer's supported profile and produces no disposition. The original
+  final-record route can perform the existing local-note check explicitly.
+- Controls: `tests/lesson-lift-contract.test.sh` and
+  `tests/turn-disposition-cases.py` exercise the original route and admitted
+  legacy composition. The canonical reader's selected snapshot call path is
+  separately received in source; no new native Stop or model result is implied.
+- Exact dependency closure follows DG17-SOURCE-PIN-CLOSURE below. Current-main
+  C5 revision `R5_HOSTED_UBUNTU24_R0007_RECURRENCE_SOURCE_20261206_V41` derives
+  only from V38 with its compiler member changed. V39/V40 belong to the distinct
+  DG18 source. Historical tuples, all source bounds and native
+  admission limits remain unchanged.
+
 ## PR255 package reserve escalation
 
 The [package checker](scripts/package-contract.py) measures each final archive

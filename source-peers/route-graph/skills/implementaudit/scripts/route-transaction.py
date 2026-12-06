@@ -6017,6 +6017,13 @@ _R0039_RETAINED_PREDECESSOR_OWNERS_V1 += ({
 },)
 
 
+# Exact R0007 recurrence-input initializer; historical owners remain frozen.
+_R0039_RETAINED_PREDECESSOR_OWNERS_V1 += ({
+    'claim-run.sh': (32290, '2476aa5f4d1883533fa3a8a93c923e8a3f9397fb6187c51f87565bb36ea19d96'),
+    'claim-run-rotation.py': (292218, '2cf89edde814d58e4d37b6c2c44c7e3e7334f0d4b0fd182095b77789f3e45d19'),
+},)
+
+
 def original14_retained_predecessor_v1(
     repo, token, fields, *, controller, claim, run_identity, generation,
     current_receipt, explicit_run_root,

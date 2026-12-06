@@ -47,7 +47,7 @@ def main():
     results = []
     with tempfile.TemporaryDirectory(prefix='turn-disposition-') as tmp:
         tmp = Path(tmp)
-        def case(name, disposition, expected, change=None, contains='', hook=None, counterfactual=None):
+        def case(name, disposition, expected, change=None, contains='', hook=None, counterfactual=None, expected_exit=None):
             if args.r37_regressions_only and not name.startswith('r37-'): return
             root = tmp / name
             changes = {}
@@ -111,6 +111,7 @@ def main():
             completed = subprocess.run(command, cwd=args.repo_root, text=True, capture_output=True, timeout=30)
             output = completed.stdout + completed.stderr
             passed = (completed.returncode == 0) == expected and (not contains or contains in output)
+            passed &= expected_exit is None or completed.returncode == expected_exit
             if expected and completed.returncode == 0:
                 try:
                     result = json.loads(completed.stdout.splitlines()[-1])
@@ -237,6 +238,50 @@ def main():
             lambda r,p: andon_rows(r,p,[('o17','evidence-mismatch','open (rerun pending)'),('o17','regression','resolved')]), contains='Andon')
         case('r37-closure-andon-legacy-resolved', 'TERMINAL_CLOSURE', True,
             lambda r,p: andon_rows(r,p,[('o17','evidence-mismatch','resolved')],legacy=True))
+        def quirk_rows(root, record, *, count=2, explicit=False, refusal=False, different=False, duplicate=False):
+            rows = []
+            for index in range(1, count + 1):
+                error = 'ParserError: Empty pipe element is not allowed at line ' + str(index)
+                if different and index == 2:
+                    error = 'ValueError: Invalid literal for integer at line 2'
+                if explicit:
+                    error = 'Blocker: environment-quirk (' + error + ')'
+                decision = 'Not memoized: one-off input from a deleted file' if refusal and index == 2 else 'bounded probe'
+                occurrence = 'q1' if duplicate else 'q' + str(index)
+                rows.append(f'| {index} | {occurrence} | 1 | transport-infrastructure | {error} | {decision} | retry-{index} | resolved |\n')
+            state = root / 'STATE.md'
+            header = '|---|---|---|---|---|---|---|---|\n'
+            replace(state, header, header + ''.join(rows))
+            record.write_text(record.read_text() + '\n## Andon / Hansei\n'
+                'STATE.md retains the linked transport-infrastructure rows and resolved command outcomes.\n'
+                'Lesson-lift: lesson observed = host parser shape; decision: no-lift; '
+                'reason = host context is specific to this local environment, so no portable repository rule is warranted; '
+                'destination: no lift; authority: n/a.\n')
+
+        for name, options in (
+            ('first', {'count': 1}),
+            ('different', {'different': True}),
+            ('duplicate', {'duplicate': True}),
+        ):
+            case('r7-closure-state-' + name, 'TERMINAL_CLOSURE', True,
+                lambda r,p,options=options: quirk_rows(r,p,**options))
+        case('r7-closure-state-repeat-missing-discriminator', 'TERMINAL_CLOSURE', False,
+            quirk_rows, contains='second distinct occurrence must use Blocker: environment-quirk', expected_exit=1)
+        for name, options in (
+            ('first', {'count': 1}),
+            ('repeat-missing-decision', {}),
+            ('reasoned-refusal', {'refusal': True}),
+        ):
+            case('r7-closure-state-external-' + name, 'TERMINAL_CLOSURE', False,
+                lambda r,p,options=options: quirk_rows(r,p,explicit=True,**options),
+                contains='OUT_OF_PROFILE: unsupported external lesson-lift dependency; no disposition', expected_exit=3)
+        for name, declaration in (
+            ('environment', 'Blocker: environment-quirk'),
+            ('mechanical', 'destination: deterministic test'),
+        ):
+            case('r7-closure-only-external-' + name, 'TERMINAL_CLOSURE', False,
+                lambda r,p,declaration=declaration: p.write_text(p.read_text() + '\n' + declaration + '\n') and None,
+                contains='OUT_OF_PROFILE: unsupported external lesson-lift dependency; no disposition', expected_exit=3)
         case('r37-yield-open-andon', 'NONTERMINAL_YIELD', True,
             lambda r,p: andon_rows(r,p,[('o17','evidence-mismatch','open (rerun pending)')]))
         def separated_andon(root, record, prefix, outcome='open (rerun pending)'):

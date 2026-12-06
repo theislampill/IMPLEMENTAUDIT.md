@@ -1126,8 +1126,13 @@ keeps the ordinary residual contract; this adds no disposition value.
 
 ### AUDIT_COMPLETE and IMPLEMENTAUDIT_RUN_COMPLETE
 
-For the final record run `check-lesson-lift.sh <c> --repo-root <r>`, then the
-shipped closure checker with all applicable inputs:
+For the final record run
+`check-lesson-lift.sh <c> --repo-root <r> --state-file <selected-STATE>`.
+Use legacy `<run-root>/STATE.md`, or migrated `native-records/STATE.md`
+under the canonical read rule above, including `--verify-current`.
+STATE supplies the authoritative occurrence log; `<c>` retains the separate
+canonical policy-lift record. Then run the shipped final closure checker with all
+applicable inputs:
 
 ```text
 bash <skill-dir>/scripts/check-closure-surface.sh <closure-record> --superseded-plan <each-replaced-plan> --steer-dir <run-root> --plan-cycle-record <each-cycle-accounted-plan>  # installed skill; source repo only uses the same shipped helper

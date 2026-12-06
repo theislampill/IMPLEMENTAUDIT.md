@@ -15,6 +15,9 @@ schema evidence proved four-component plugin manifest versions are accepted.
 
 ### Changed
 
+- Current source passes the selected authoritative STATE occurrence log to the
+  final lesson-lift check separately from the closure's policy-lift record.
+  Composed validation retains its refusal of external host-note dependencies.
 - Current source accounts for both endpoints of a file rename when checking
   scoped evidence reuse. A moved bound source triggers revalidation even when
   Git detects a rename; genuinely disjoint changes retain their evidence.
