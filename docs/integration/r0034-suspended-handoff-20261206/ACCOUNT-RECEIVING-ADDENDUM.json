@@ -1,0 +1,231 @@
+{
+  "account": {
+    "all_file_and_directory_population_bytes_modes_and_physical_identities_unchanged": true,
+    "branch": "master",
+    "clean": true,
+    "disabled_target_paths_absent": true,
+    "excluded_files": 18,
+    "head": "a368f7866a57b306221a39397c207b184cb78db8",
+    "live_remote_matches": true,
+    "registrations_active": 7,
+    "skills": [
+      {
+        "active": true,
+        "directory_count_including_root": 3,
+        "disabled_path_absent": true,
+        "file_count": 3,
+        "file_manifest_sha256": "222b1bda11a1cf6014d91c9c83a340cec8c3fcff6b062b0b42ac1135150c4814",
+        "name": "audit-state",
+        "role": "target",
+        "total_bytes": 4270
+      },
+      {
+        "active": true,
+        "directory_count_including_root": 3,
+        "disabled_path_absent": true,
+        "file_count": 3,
+        "file_manifest_sha256": "e88f506266f1edc74c702cd4fc6e3790b8177846374eff58f8001e86fdd63c83",
+        "name": "audit-assess",
+        "role": "target",
+        "total_bytes": 2860
+      },
+      {
+        "active": true,
+        "directory_count_including_root": 3,
+        "disabled_path_absent": true,
+        "file_count": 3,
+        "file_manifest_sha256": "4d1bc8a0194d66609187c585b2e53783fc2f3e27aca529a0a6e5ee80b88547a4",
+        "name": "audit-implement",
+        "role": "target",
+        "total_bytes": 3450
+      },
+      {
+        "active": true,
+        "directory_count_including_root": 3,
+        "disabled_path_absent": true,
+        "file_count": 3,
+        "file_manifest_sha256": "781f5582699ecd599d8408cb1f54e002acc8f7c21dca04160da4442265320d6d",
+        "name": "audit-andon",
+        "role": "target",
+        "total_bytes": 4061
+      },
+      {
+        "active": true,
+        "directory_count_including_root": 6,
+        "disabled_path_absent": true,
+        "file_count": 54,
+        "file_manifest_sha256": "d87bfb39b1996e101a9fe7d693f57a4c6f3fe911cbb9cf7b59b578ad61852cad",
+        "name": "implementaudit",
+        "role": "target",
+        "total_bytes": 797683
+      },
+      {
+        "active": true,
+        "directory_count_including_root": 4,
+        "disabled_path_absent": true,
+        "file_count": 10,
+        "file_manifest_sha256": "0e0b89a80157e863b6029ed4201d4324f86f69acb65c2f1da70f5470aabcadda",
+        "name": "rlgwo",
+        "role": "excluded",
+        "total_bytes": 178971
+      },
+      {
+        "active": true,
+        "directory_count_including_root": 4,
+        "disabled_path_absent": true,
+        "file_count": 8,
+        "file_manifest_sha256": "237baa6e0ee8f419623cc560dc4fa27233afd65bac090a7f13dcdfb44b8487e7",
+        "name": "encore",
+        "role": "excluded",
+        "total_bytes": 61306
+      }
+    ],
+    "stored_objects_equal": true,
+    "target_files": 66,
+    "total_files": 84,
+    "tree": "db50a2d126470300b9afb76268c4dd18f987ded8"
+  },
+  "actions": {
+    "account_writes": 0,
+    "disables": 0,
+    "initializer_executions": 0,
+    "ordinary_operations": 0,
+    "skill_saves": 0
+  },
+  "canonical_qualification": {
+    "complete_success_received": false,
+    "run_id": 47615557538,
+    "status": "Root reported in progress; complete terminal result not received by this lane"
+  },
+  "claims": {
+    "acceptance": false,
+    "authentic_host_event": false,
+    "installed_candidate": false,
+    "operational_authority": false
+  },
+  "complete_75_member_expectation_sha256": "d45770c8929fa47b46b3399dd6c777ab64c92100913e44344b07cc2ef5996314",
+  "current_processes_in_this_lane": 0,
+  "effect_scope_changed": false,
+  "eligibility": "SUSPENDED by subsequent owner directive; completed receiving and rollback preparation preserved only; existing implementation is a recoverable alternative, not a binding choice",
+  "fingerprints": {
+    "fresh_private_account_delta": "60d0def77b8d7beea3578e87419ea2576fc99a0b03350385ba7d8d96815d4f30",
+    "fresh_private_artifact_binding": "acebdd4e602cbaaedd47e273ee6f407b720bd219c6e2d228de19e402d55d5113",
+    "preserved_private_plan": "a56aa919c6484351ac658c4de106edeccde3df7c13222134d3a93861f01c0106",
+    "private_before_manifest": "93a02462f4e8ea7394dac629c0a151a17cce1f959ffd00fbaf61cf48da41c90f",
+    "rebound_private_plan": "8ab5e5655016f244fc5798efa9806c72a1d9f10ef9d5b2cac9ccf257e17ff972",
+    "suspended_private_plan": "25829706b1ce56dc3b04f93462c21fd456084afb9c0a453a7cc8f02fd0c6afcd"
+  },
+  "further_receiving_after_suspension": false,
+  "h0": {
+    "enforcement_available": false,
+    "host_activation_proven": false
+  },
+  "independent_cost_decision": {
+    "received": false,
+    "required": true,
+    "scope": "Independent durable portability and complete footprint cost judgment required before installation or integration recommendation"
+  },
+  "inventory_only_change": "clean source commit and tree",
+  "noninventory_members_unchanged": 74,
+  "operational_bindings": {
+    "account_installation_grant": null,
+    "actual_collaboration_transport_receipt": null,
+    "actual_receiving_boundary": null,
+    "child_decision_and_packet": null,
+    "child_permitted_effects": null,
+    "child_task_and_inputs": null,
+    "claim": null,
+    "constructor_operational_selection": null,
+    "continuity": null,
+    "controller": null,
+    "correlated_live_child_return": null,
+    "evidence_root": null,
+    "first_operation_argv": null,
+    "first_operation_cli": null,
+    "first_operation_request_bytes": null,
+    "first_operation_request_sha256": null,
+    "fresh_governor_decision": null,
+    "fresh_host_runtime_and_custody_receiving": null,
+    "git_common_directory": null,
+    "h0_owner_session_controller_tuple": null,
+    "h0_returned_generations": null,
+    "initial_refs_objects_files_and_effects": null,
+    "installed_selection": null,
+    "local_attribution_store": null,
+    "one_shot_completion_receipt": null,
+    "ordinary_trust_and_effect_grant": null,
+    "owner_returned_tokens": null,
+    "paired_owner_physical_identities": null,
+    "run": null,
+    "scratch_root": null,
+    "selected_source_domain": null,
+    "selected_source_path": null,
+    "selected_source_physical_receiving": null,
+    "target_root": null,
+    "writable_mounts_and_ancestors": null
+  },
+  "original_public_decision": {
+    "commit": "15c5c92e4cfe036d82a79e2b27e6983119e6ea0a",
+    "path": "docs/integration/r0034-successor-convergence-20261206/ACCOUNT-REPLACEMENT-DECISION.md"
+  },
+  "owner_suspension": {
+    "account_installation": true,
+    "existing_implementation_recoverable_alternative_not_binding": true,
+    "future_resume_requires_owner_direction": true,
+    "implementation_expansion": true,
+    "integration_or_approval_recommendation": true,
+    "new_receiving_or_investigation": true,
+    "tests_and_builds": true
+  },
+  "permission_request": false,
+  "prepared_plan_status": "SUSPENDED",
+  "received_finished_utc": "2026-12-06T06:04:48.180041Z",
+  "received_started_utc": "2026-12-06T06:04:46.904827Z",
+  "rollback": {
+    "bytes": 247176,
+    "directories": 18,
+    "files": 66,
+    "full_existing_archive_readback_passed": true,
+    "new_archive_created": false,
+    "private_only": true,
+    "sha256": "702dc21794d4d1b4f445f6e9bb4a8bc8f965c2e8395b756da3f088c115bc8b64"
+  },
+  "schema": "r0034.account-receiving-artifact-binding-addendum.v1",
+  "source": {
+    "commit": "a2353970ac71959cf1dd3b4f5df89318ce9e0a33",
+    "tree": "735848bd56da61668e4feba5d5a217a0b1a6bac6",
+    "worktree_state": "clean"
+  },
+  "spent_initialization": {
+    "controller": "r0034-pro-init-20261205a",
+    "replayed": false,
+    "transferable": false
+  },
+  "standalone": {
+    "bytes": 652721,
+    "cap_bytes": 655360,
+    "intended_mode_counts": {
+      "0o644": 41,
+      "0o755": 34
+    },
+    "inventory_member_count_excluding_self": 74,
+    "inventory_sha256": "a8e364cf914928afcabc24339dc4bc130e188e563a52bc2e0c1f248f887fbb43",
+    "margin_beyond_required_reserve": 639,
+    "member_count": 75,
+    "name": "IMPLEMENTAUDIT.skill",
+    "required_parent_directories": [
+      "internal-procedures",
+      "references",
+      "scripts",
+      "templates"
+    ],
+    "reserve_bytes": 2000,
+    "sha256": "49c6ac179438aef5b7b3fe04b099335ffb36df0f7d13c27310206c536e64e640",
+    "source": {
+      "commit": "a2353970ac71959cf1dd3b4f5df89318ce9e0a33",
+      "tree": "735848bd56da61668e4feba5d5a217a0b1a6bac6",
+      "worktree_state": "clean"
+    },
+    "uncompressed_bytes": 2396280
+  }
+}

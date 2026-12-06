@@ -1,0 +1,39 @@
+diff --git a/fixtures/canonical-state-rotation/canonical_reader_test.py b/fixtures/canonical-state-rotation/canonical_reader_test.py
+index 38edca90..57d7009f 100644
+--- a/fixtures/canonical-state-rotation/canonical_reader_test.py
++++ b/fixtures/canonical-state-rotation/canonical_reader_test.py
+@@ -955,6 +955,8 @@ class SharedContractTests(unittest.TestCase):
+         self.assertEqual({node.name for node in functions}, names)
+         self.scope = {"ast": ast, "hashlib": hashlib, "io": io, "json": json,
+                       "re": re, "tokenize": tokenize,
++                      "selected_projection": "standalone_compatibility",
++                      "projection_prefixes": {"standalone_compatibility": ""},
+                       "projection_payloads": {"standalone_compatibility": {
+                           "scripts/canonical_hot_projection.py": (SCRIPTS / "canonical_hot_projection.py").read_bytes(),
+                           "scripts/claim-run-rotation.py": (SCRIPTS / "claim-run-rotation.py").read_bytes()}}}
+diff --git a/tests/composite-source-cases.py b/tests/composite-source-cases.py
+index 7558ba61..e16951a8 100644
+--- a/tests/composite-source-cases.py
++++ b/tests/composite-source-cases.py
+@@ -2656,6 +2656,8 @@ else:
+         function = next(node for node in ast.parse(python).body
+                         if isinstance(node, ast.FunctionDef) and node.name == "captured_shell_companion")
+         namespace = dict(ast=ast, io=io, json=json, hashlib=hashlib, re=re, tokenize=tokenize,
++                         selected_projection="standalone_compatibility",
++                         projection_prefixes={"standalone_compatibility": ""},
+                          projection_payloads={"standalone_compatibility": {
+                              "scripts/claim-run-rotation.py": (CORE / "claim-run-rotation.py").read_bytes()}})
+         exec(compile(ast.Module(body=[function], type_ignores=[]), "source_scanner", "exec"), namespace)
+diff --git a/tests/shell_companion_source_custody.py b/tests/shell_companion_source_custody.py
+index 607cbec2..9e2e9efb 100644
+--- a/tests/shell_companion_source_custody.py
++++ b/tests/shell_companion_source_custody.py
+@@ -103,7 +103,7 @@ class CompanionIdentityPredicate(unittest.TestCase):
+         import copy
+         import types
+         text = (SOURCE / 'claim-run.sh').read_text()
+-        marker = '  "$rotation_py" -B -c \'\n'
++        marker = '  run_claim_python "$rotation_py" -B -c \'\n'
+         suffix = '\n\' "$(dirname "$0")/claim-run-rotation.py" "$@"'
+         self.assertEqual(text.count(marker), 1)
+         self.assertEqual(text.count(suffix), 1)

@@ -1,0 +1,22 @@
+{
+  "reviewed_tree": "735848bd56da61668e4feba5d5a217a0b1a6bac6",
+  "published_commit": "a2353970ac71959cf1dd3b4f5df89318ce9e0a33",
+  "parent": "5d522f1d80a090a011922b2b2b7e77fcf02d7176",
+  "source_diff": {"files": 3, "insertions": 5, "deletions": 1},
+  "execution_binding": "Focused tests ran with the reviewed three-file working diff over parent5d522; the committed/public tree is identical. The exact-candidate archive build ran on clean publica2353970.",
+  "checks": [
+    {"command": "python -B tests/shell_companion_source_custody.py CompanionIdentityPredicate", "exit": 0, "methods": 3, "semantic_positive_calls": 7, "semantic_negative_calls": 81, "log": "companion-identity-fixed.log"},
+    {"command": "python -B fixtures/canonical-state-rotation/canonical_reader_test.py SharedContractTests", "exit": 0, "methods": 6, "log": "shared-contract-fixed.log"},
+    {"command": "python -B tests/composite-source-cases.py CompositeSourceCases.test_shell_scanner_retains_logical_statement_boundaries", "exit": 0, "methods": 1, "log": "composite-scanner-fixed.log"},
+    {"command": "bash scripts/check-helper-reachability.sh --census-only", "exit": 0, "helpers": "34/34", "modes": "27/27", "projections": 2, "profile_activation": false, "log": "helper-reachability-census.log"},
+    {"command": "python -B tests/helper-reachability-custody.py /workspace/scratch/b315fb18f2d4/implementaudit /usr/bin/bash", "exit": 0, "controls": "63/63", "scope": "constructed maintained source/projection consumers", "log": "helper-reachability-custody.log"},
+    {"command": "python -B tests/shell_companion_source_custody.py", "exit": 1, "tests": 40, "failures": 21, "errors": 8, "skipped": 3, "metadata_predicate_methods_passed": 7, "qualification": "NOT_QUALIFIED_ON_LOCAL_HOST", "reason": "The existing physical-interpreter prerequisite refuses the local runtime before shell companion controls can reach their intended boundaries; no prerequisite was relaxed.", "log": "shell-companion-fixed-full.log"},
+    {"command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/workspace/scratch/b315fb18f2d4/build-deps bash scripts/build-release-asset.sh", "exit": 0, "source": "clean publica2353970", "both_artifact_verifies": "PASS", "checksums": "PASS", "log": "build-exact-candidate.log"},
+    {"command": "python -B receive-artifacts.py", "exit": 0, "unchanged_noninventory_members": 150, "inventory_delta": "source commit and tree only", "receipt": "ARTIFACTS.json"},
+    {"command": "git diff --check", "exit": 0}
+  ],
+  "independent_review": "PASS for the exact three-file tree; complete original predicates/test bodies preserved. Whole-file AST equivalence after removing only the intended fixture-binding changes.",
+  "adverse_evidence": ["canonical-47610705874.log", "baseline-canonical-reader-context.log", "baseline-composite-scanner-context.log", "shell-companion-fixed-full.log"],
+  "harness_limits": "Initial baseline replay class-registration errors and an exploratory inventory-name probe that also matched a shell filename are diagnostic harness errors, not product verdicts. Corrected exact selection is separately received.",
+  "scope": "Finite constructed regression and built-artifact receiving only. Replacement canonical, installation, authentic host events, ordinary operation, native admission and final acceptance remain separate."
+}

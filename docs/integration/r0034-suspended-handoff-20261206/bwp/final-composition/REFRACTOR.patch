@@ -1,0 +1,222 @@
+diff --git a/scripts/native-join-completion.py b/scripts/native-join-completion.py
+index d3b56a17..ab32f925 100644
+--- a/scripts/native-join-completion.py
++++ b/scripts/native-join-completion.py
+@@ -101,7 +101,7 @@ class NativeJoinReader:
+             'f38775639b47d60451236728ad6fd4620bfb1169ccf993db59bf79b08770102a',
+             '873654f68ee074029df44b6bc04e1d296d40d3ec7ea25282e22c9ed4bd91d334',
+             'bc097f0ad4e27fbca90272f91f0f0d57cda7c24dbb7425344ce0a85e657ef847',
+-            '5c1296fc6ac2c7d11af9e7fd3fa32463b6882e2e5339b736b2671c4988952d3f'),
++            '5059ad9a7e431359aff398e11b200c2d9a211071d08e9be20129c5e5b6ad49d4'),
+                 'unqualified native compiler')
+         compiler = types.ModuleType('_native_join_compiler')
+         compiler.__file__ = str(source)
+diff --git a/skills/implementaudit/scripts/compile-work-graph.py b/skills/implementaudit/scripts/compile-work-graph.py
+index 224d5239..bce54b35 100755
+--- a/skills/implementaudit/scripts/compile-work-graph.py
++++ b/skills/implementaudit/scripts/compile-work-graph.py
+@@ -1413,6 +1413,7 @@ def compile_native_a_g_v1(request_bytes: bytes) -> dict[str, JSONValue]:
+         owner_projection.append({'id': item_id, 'owner': owner, 'authority': 'SOLE_GOVERNOR'})
+     return {'schema': 'implementaudit.native-a-g.projection.v1', 'dependency': dependency_projection, 'conflicts': conflict_projection, 'schedule': schedule_projection, 'invalidation': invalidation_projection, 'execution_owner': owner_projection}
+ # Explicit interfaces do not authenticate earlier caller facts.
++_NATIVE_GRAPH_V1 = 'implementaudit.native-work-graph.v1'
+ NATIVE_FENCE = re.compile('(?m)^```implementaudit-work-graph\\r?\\n(.*?)\\r?\\n```[ \\t]*$', re.S)
+ NATIVE_NODE_FIELDS = {'id', 'parent', 'kind', 'state', 'requires', 'optional', 'reads', 'writes', 'acceptance', 'resources', 'authority', 'effect', 'authorization', 'independence', 'resource_demand', 'rank', 'route_scopes', 'logical_delivery', 'future_consumer', 'invalidators', 'independent_results', 'context', 'done_evidence'}
+ def _graph_hash(value):
+@@ -1424,7 +1425,7 @@ def _seal_graph(value):
+ def _check_graph_seal(value, schema):
+     _require_object(value, schema)
+     validate_identity_json_v1(value)
+-    if schema == 'implementaudit.native-work-graph.v1' and value.get('schema') == 'implementaudit.native-work-graph.v2':
++    if schema == _NATIVE_GRAPH_V1 and value.get('schema') == 'implementaudit.native-work-graph.v2':
+         schema = 'implementaudit.native-work-graph.v2'
+     if value.get('schema') != schema:
+         raise WorkGraphError(f'unknown schema: expected {schema}')
+@@ -1432,7 +1433,7 @@ def _check_graph_seal(value, schema):
+     body = {key: item for key, item in value.items() if key != 'digest'}
+     if not isinstance(digest, str) or digest != _graph_hash(body):
+         raise WorkGraphError(f'{schema}: digest mismatch')
+-    if schema in {'implementaudit.native-work-graph.v1', 'implementaudit.native-work-graph.v2'}:
++    if schema in {_NATIVE_GRAPH_V1, 'implementaudit.native-work-graph.v2'}:
+         documents = _require_object(value.get('source_documents'), 'native graph source documents')
+         snapshot = {}
+         for path, data in documents.items():
+@@ -2664,7 +2665,7 @@ def _native_route_relation_v1(nodes, context, binding, route_scope, source_diges
+ 
+ def export_native_route_relation_v1(graph):
+     """Project the exact owner relation; captured graphs remain captured data."""
+-    _check_graph_seal(graph, 'implementaudit.native-work-graph.v1')
++    _check_graph_seal(graph, _NATIVE_GRAPH_V1)
+     if graph['schema'] != 'implementaudit.native-work-graph.v2':
+         raise WorkGraphError('native graph has no owner-backed route relation')
+     return _seal_graph(dict(copy.deepcopy(graph['route_relation']), graph_digest=graph['digest']))
+@@ -2896,7 +2897,7 @@ def _compile_native_documents_v1(snapshot, binding, *, acquire_only=False, _rout
+         node['state'] = 'ACTIVE' if declared == 'ACTIVE' else 'BLOCKED' if reasons else 'DONE' if completed else 'READY'
+         node['blocked_reasons'] = sorted(set(reasons))
+     before['source_digest'] = source_digest
+-    return _seal_graph(dict(schema='implementaudit.completion-projection.v1' if _completion is not None else 'implementaudit.native-work-graph.v2' if route_scope is not None else 'implementaudit.native-work-graph.v1', **({'route_scope': route_scope, 'route_relation': route_relation} if route_scope is not None else {}), **({'receiver_binding': receiver_binding} if receiver_binding is not None else {}), **({'canonical_work_graph':_canonical_work_graph.decode('utf-8')} if _canonical_work_graph is not None else {}), binding=before, campaign=state['campaign'], root=state['root'], original_scope=state['original_scope'], event=event, context=state['context'], source_inventory=source_inventory, source_documents={path: data.decode('utf-8') for path, data in snapshot.items()}, nodes=[nodes[name] for name in sorted(nodes)], population={s: sum((n['state'] == s for n in nodes.values())) for s in KNOWN_STATES}, authority='NONE'))
++    return _seal_graph(dict(schema='implementaudit.completion-projection.v1' if _completion is not None else 'implementaudit.native-work-graph.v2' if route_scope is not None else _NATIVE_GRAPH_V1, **({'route_scope': route_scope, 'route_relation': route_relation} if route_scope is not None else {}), **({'receiver_binding': receiver_binding} if receiver_binding is not None else {}), **({'canonical_work_graph':_canonical_work_graph.decode('utf-8')} if _canonical_work_graph is not None else {}), binding=before, campaign=state['campaign'], root=state['root'], original_scope=state['original_scope'], event=event, context=state['context'], source_inventory=source_inventory, source_documents={path: data.decode('utf-8') for path, data in snapshot.items()}, nodes=[nodes[name] for name in sorted(nodes)], population={s: sum((n['state'] == s for n in nodes.values())) for s in KNOWN_STATES}, authority='NONE'))
+ 
+ def _native_input_policy_v1(owner, root, relative, git_policy):
+     reason = owner._repository_path_policy(relative)
+@@ -3309,7 +3310,7 @@ def cheap_path_v1(total_cells, ready_cells, capacity):
+     return dict(graph_required=graph_required, mode='GRAPH_CANDIDATE' if graph_required else 'CHEAP_SERIAL', authority='NONE')
+ 
+ def select_native_frontier_v1(graph):
+-    _check_graph_seal(graph, 'implementaudit.native-work-graph.v1')
++    _check_graph_seal(graph, _NATIVE_GRAPH_V1)
+     return _select_native_frontier_v1(graph)
+ 
+ def _select_native_frontier_v1(graph, _active=None):
+@@ -3343,7 +3344,7 @@ def _select_native_frontier_v1(graph, _active=None):
+ 
+ def derive_completion_frontier_v1(graph, outcomes):
+     """Pure contract overlay, never accepted-result custody or dispatch authority."""
+-    _check_graph_seal(graph, 'implementaudit.native-work-graph.v1')
++    _check_graph_seal(graph, _NATIVE_GRAPH_V1)
+     _require_object(outcomes, 'completion outcomes')
+     nodes = {n['id']: n for n in graph['nodes']}
+     for name, value in outcomes.items():
+@@ -3360,7 +3361,7 @@ def derive_completion_frontier_v1(graph, outcomes):
+ 
+ def diff_native_graphs_v1(previous, current):
+     for graph in (previous, current):
+-        _check_graph_seal(graph, 'implementaudit.native-work-graph.v1')
++        _check_graph_seal(graph, _NATIVE_GRAPH_V1)
+     old, new = ({n['id']: n for n in g['nodes']} for g in (previous, current))
+     global_keys = ('acquisition', 'controller', 'claim', 'receipt', 'epoch', 'candidate_head', 'candidate_tree', 'continuity_helper_digest', 'input_root_identity')
+     global_change = any((previous['binding'][key] != current['binding'][key] for key in global_keys))
+@@ -3378,7 +3379,7 @@ def reconcile_native_results_v1(dispatched_graph, current_graph, dispatch, resul
+     by the consumer; a supplied hash is not native currentness authentication.
+     """
+     for graph in (dispatched_graph, current_graph):
+-        _check_graph_seal(graph, 'implementaudit.native-work-graph.v1')
++        _check_graph_seal(graph, _NATIVE_GRAPH_V1)
+     if dispatch != select_native_frontier_v1(dispatched_graph):
+         raise WorkGraphError('dispatch differs from exact derived selection')
+     nodes = {n['id']: n for n in dispatched_graph['nodes']}
+@@ -3473,7 +3474,7 @@ def _recursive_context_v1(graph, plan, subject):
+     return dict(plan, schema='implementaudit.recursive-transition.v1', campaign=graph['campaign'], root=graph['root'], original_scope=graph['original_scope'], ancestors=ancestors, directions=directions, consumers=consumers)
+ 
+ def compile_recursive_transition_v1(graph, history):
+-    _check_graph_seal(graph, 'implementaudit.native-work-graph.v1')
++    _check_graph_seal(graph, _NATIVE_GRAPH_V1)
+     if type(history) is not list:
+         raise WorkGraphError('event history: array required')
+     plan = select_native_frontier_v1(graph)
+diff --git a/source-peers/route-graph/SOURCE_MANIFEST.json b/source-peers/route-graph/SOURCE_MANIFEST.json
+index 61943a66..a297701e 100644
+--- a/source-peers/route-graph/SOURCE_MANIFEST.json
++++ b/source-peers/route-graph/SOURCE_MANIFEST.json
+@@ -93,15 +93,15 @@
+     },
+     {
+       "path": "source-peers/route-graph/skills/implementaudit/scripts/compile-work-graph.py",
+-      "bytes": 262242,
+-      "sha256": "71d6262f4902348108e38ecd406581de481d645fa9039b60f320fcb21081c633",
++      "bytes": 262110,
++      "sha256": "e3607d410b17175e95c1ac35d3790c3beea2b72ad3fb67f599ec4e2933b0cf3b",
+       "semantic_owner": "R0035",
+       "state": "SOURCE_PROPOSAL_NOT_NATIVE_ADMISSION",
+       "materialized_path": "skills/implementaudit/scripts/compile-work-graph.py",
+       "mode": "100644",
+       "modified": true,
+       "source_preimage_sha256": "ef000d06a60cec080c0c2fa1838b67729009b04373946634c73d32f7c08229e9",
+-      "additional_delta": "R0039 original14 owner composition; verified R0033 read view; old native18 domain not reinterpreted; composed R0039 native-v3/C02 source candidate; no native admission; R0039 exact-source projection binding receiving candidate; captured buffer and physical-path cache retained; wave1 composite source reconciliation, see docs/integration/active-rlgwo-composite-20261025.md; no native admission; retained exact current source-map receiving from79316011; historical domains preserved; exact current transport receiving owner pin; old transport profile retained; exact current original14 Windows receiver tuple, no native authority; exact current-core POSIX three-read source contract; no native18/original14 receipt substitution; exact nonblocking delivery-capture fix from899d32f8, historical API excluded; PR255 actual post-lstat FIFO source substitution: nonblocking open and pre-read descriptor identity/type refusal; exact PR246 composed continuity transport and receiving owner pins; retained historical source domains; exact recovered original14 historical receiver and paired core producer, with retained native companion override and separate unchanged native capability limit; DG07 nonblocking source acquisition and exact original14 recovery links, with prior profiles and native18 consecutive law retained; no native admission; DG07 current ordinary-owner Python selection retained with exact source closure; prior source profiles and native18 law unchanged; no native admission; exact current direct continuity-transport bootstrap hash/length bound after actual hosted omission failure; historical profile maps unchanged; exact CAS phase owner/source closure; prior profiles retained; no native admission; exact current preparation-template dependency closure; prior profiles retained; no native admission DG08 source-only correction and exact dependency binding; no native admission or evidence-window expansion. DG08 acquisition-v1/startup compatibility and exact dependency binding; selected-evidence limits retained; no native acceptance.; exact DG17 closure-parser transport binding; no native acceptance Exact terminal-inventory startup classification and dependency bindings; no historical native admission. DG10 Windows owner invocation and current-source bindings; historical native qualification unchanged. Original14 current native-source reader/census/declaration and closing-source integration; current tuple only, no native admission. DG18 prospective Windows native-resume policy/dependency binding; historical profiles retained; no native admission. Exact registered-transport maximum read bound and static owner binding received frombc8; historical profiles/refusals unchanged; no native admission. Exact separately approved Windows fullsnapshot containment and dependency pins; thinread/freshness/test limits unchanged; no native admission. Exact DG18 original14 retained-predecessor owner/profile integration; historical profiles and native18 law retained; no native admission. Exact repaired issuer custody, post-CAS uncertainty and current source receiving closure; historical profiles and native admission boundaries unchanged. Explicit R4 fresh native-canary owner and composed source receiving; original acceptance not inherited. Redundant adjacent profile comments compacted; full executable AST identical; original 256-KiB compiler reader ceiling retained. Additive R4 initialized-controller current-source receiving; prior native evidence retains its own subject. Additive R5 Windows initializer current-source receiving; prior native evidence retains its own subject. Additive R5 Windows capture current-source receiving; prior native evidence retains its own subject. Additive R5 Windows internal load-binding source receiving; historical domains retained; no native admission. Exact H0 mechanical prior/retry preparation; no native result, telemetry or RETURN/JOIN admission. Exact current H0 Windows closure receiver source binding; historical profiles retained; no native admission. Additive DG17 OWNER_TIMEOUT classification dependency closure; exit1 blocking without disposition or record invalidity. Historical profiles and source caps retained; no latency, descendant cleanup or native admission. Additive DG17 composed-yield scheduling and Windows owner-tree bound dependency closure; unchanged ten-second bound, checks and refusal precedence; historical profiles and source caps retained; no native admission. Additive DG17 Windows job-completion dependency closure: an owner is complete only when its whole job is empty inside the unchanged ten-second bound; historical profiles and source caps retained; no native admission. Additive unowned-Windows containment refusal and exact pin closure; retained route map consolidated without dropping rows; no native admission. Additive DG17 owner temporary-directory removal and exact pin closure; historical profiles and source caps retained; no native admission. Exact current native owner source profile and paired transport/receiver pins; all historical profiles and guards retained; no native admission. Add the exact DG18 A5 owner pair for prospective composition. Historical domains retain their existing pins. Bind the assigned A5 operational-evidence and transport owner delta in the prospective compiler. R0034 exact readable ordinary source projection, resolver capture reuse, existing instruction-owner domain and request-free ordinary transaction selection; historical/native domains retained; no native or operational admission. R0034 exact loaded route source/physical closing identity; captured stdin consistency remains subordinate to independent source authority. Prior profiles retained; no native or operational admission. BWP unresolved completion reservations use the existing bounded selector; captured occurrence footprints remain bound; pure unresolved overlays retain capacity; historical profiles and native admission unchanged.",
++      "additional_delta": "R0039 original14 owner composition; verified R0033 read view; old native18 domain not reinterpreted; composed R0039 native-v3/C02 source candidate; no native admission; R0039 exact-source projection binding receiving candidate; captured buffer and physical-path cache retained; wave1 composite source reconciliation, see docs/integration/active-rlgwo-composite-20261025.md; no native admission; retained exact current source-map receiving from79316011; historical domains preserved; exact current transport receiving owner pin; old transport profile retained; exact current original14 Windows receiver tuple, no native authority; exact current-core POSIX three-read source contract; no native18/original14 receipt substitution; exact nonblocking delivery-capture fix from899d32f8, historical API excluded; PR255 actual post-lstat FIFO source substitution: nonblocking open and pre-read descriptor identity/type refusal; exact PR246 composed continuity transport and receiving owner pins; retained historical source domains; exact recovered original14 historical receiver and paired core producer, with retained native companion override and separate unchanged native capability limit; DG07 nonblocking source acquisition and exact original14 recovery links, with prior profiles and native18 consecutive law retained; no native admission; DG07 current ordinary-owner Python selection retained with exact source closure; prior source profiles and native18 law unchanged; no native admission; exact current direct continuity-transport bootstrap hash/length bound after actual hosted omission failure; historical profile maps unchanged; exact CAS phase owner/source closure; prior profiles retained; no native admission; exact current preparation-template dependency closure; prior profiles retained; no native admission DG08 source-only correction and exact dependency binding; no native admission or evidence-window expansion. DG08 acquisition-v1/startup compatibility and exact dependency binding; selected-evidence limits retained; no native acceptance.; exact DG17 closure-parser transport binding; no native acceptance Exact terminal-inventory startup classification and dependency bindings; no historical native admission. DG10 Windows owner invocation and current-source bindings; historical native qualification unchanged. Original14 current native-source reader/census/declaration and closing-source integration; current tuple only, no native admission. DG18 prospective Windows native-resume policy/dependency binding; historical profiles retained; no native admission. Exact registered-transport maximum read bound and static owner binding received frombc8; historical profiles/refusals unchanged; no native admission. Exact separately approved Windows fullsnapshot containment and dependency pins; thinread/freshness/test limits unchanged; no native admission. Exact DG18 original14 retained-predecessor owner/profile integration; historical profiles and native18 law retained; no native admission. Exact repaired issuer custody, post-CAS uncertainty and current source receiving closure; historical profiles and native admission boundaries unchanged. Explicit R4 fresh native-canary owner and composed source receiving; original acceptance not inherited. Redundant adjacent profile comments compacted; full executable AST identical; original 256-KiB compiler reader ceiling retained. Additive R4 initialized-controller current-source receiving; prior native evidence retains its own subject. Additive R5 Windows initializer current-source receiving; prior native evidence retains its own subject. Additive R5 Windows capture current-source receiving; prior native evidence retains its own subject. Additive R5 Windows internal load-binding source receiving; historical domains retained; no native admission. Exact H0 mechanical prior/retry preparation; no native result, telemetry or RETURN/JOIN admission. Exact current H0 Windows closure receiver source binding; historical profiles retained; no native admission. Additive DG17 OWNER_TIMEOUT classification dependency closure; exit1 blocking without disposition or record invalidity. Historical profiles and source caps retained; no latency, descendant cleanup or native admission. Additive DG17 composed-yield scheduling and Windows owner-tree bound dependency closure; unchanged ten-second bound, checks and refusal precedence; historical profiles and source caps retained; no native admission. Additive DG17 Windows job-completion dependency closure: an owner is complete only when its whole job is empty inside the unchanged ten-second bound; historical profiles and source caps retained; no native admission. Additive unowned-Windows containment refusal and exact pin closure; retained route map consolidated without dropping rows; no native admission. Additive DG17 owner temporary-directory removal and exact pin closure; historical profiles and source caps retained; no native admission. Exact current native owner source profile and paired transport/receiver pins; all historical profiles and guards retained; no native admission. Add the exact DG18 A5 owner pair for prospective composition. Historical domains retain their existing pins. Bind the assigned A5 operational-evidence and transport owner delta in the prospective compiler. R0034 exact readable ordinary source projection, resolver capture reuse, existing instruction-owner domain and request-free ordinary transaction selection; historical/native domains retained; no native or operational admission. R0034 exact loaded route source/physical closing identity; captured stdin consistency remains subordinate to independent source authority. Prior profiles retained; no native or operational admission. BWP unresolved completion reservations use the existing bounded selector; captured occurrence footprints remain bound; pure unresolved overlays retain capacity; historical profiles and native admission unchanged. Prospective R0034/BWP composition names the unchanged v1 native graph schema once; all nine original uses, guards, producer domains and historical profiles are retained; unchanged 256-KiB compiler ceiling; no native admission.",
+       "composition_preimage_sha256": "ed1a0361533be2a4e6dd46a2525ab290c6a6bbfc4740dcd353657cb61048e5e1",
+       "integration_preimage_sha256": "764bc5c701b1e67f1bb50bb8253955a772f1de5506d68de6f899788bf05eb6f1",
+       "preparation_binding_preimage_sha256": "23d5fc3c06be0266027d9bb0e9da01190005253f9b70b31bd7386cd29f18b894",
+diff --git a/source-peers/route-graph/skills/implementaudit/scripts/compile-work-graph.py b/source-peers/route-graph/skills/implementaudit/scripts/compile-work-graph.py
+index 9199ce2b..a4858ed6 100644
+--- a/source-peers/route-graph/skills/implementaudit/scripts/compile-work-graph.py
++++ b/source-peers/route-graph/skills/implementaudit/scripts/compile-work-graph.py
+@@ -1413,6 +1413,7 @@ def compile_native_a_g_v1(request_bytes: bytes) -> dict[str, JSONValue]:
+         owner_projection.append({'id': item_id, 'owner': owner, 'authority': 'SOLE_GOVERNOR'})
+     return {'schema': 'implementaudit.native-a-g.projection.v1', 'dependency': dependency_projection, 'conflicts': conflict_projection, 'schedule': schedule_projection, 'invalidation': invalidation_projection, 'execution_owner': owner_projection}
+ # Explicit interfaces do not authenticate earlier caller facts.
++_NATIVE_GRAPH_V1 = 'implementaudit.native-work-graph.v1'
+ NATIVE_FENCE = re.compile('(?m)^```implementaudit-work-graph\\r?\\n(.*?)\\r?\\n```[ \\t]*$', re.S)
+ NATIVE_NODE_FIELDS = {'id', 'parent', 'kind', 'state', 'requires', 'optional', 'reads', 'writes', 'acceptance', 'resources', 'authority', 'effect', 'authorization', 'independence', 'resource_demand', 'rank', 'route_scopes', 'logical_delivery', 'future_consumer', 'invalidators', 'independent_results', 'context', 'done_evidence'}
+ def _graph_hash(value):
+@@ -1424,7 +1425,7 @@ def _seal_graph(value):
+ def _check_graph_seal(value, schema):
+     _require_object(value, schema)
+     validate_identity_json_v1(value)
+-    if schema == 'implementaudit.native-work-graph.v1' and value.get('schema') == 'implementaudit.native-work-graph.v2':
++    if schema == _NATIVE_GRAPH_V1 and value.get('schema') == 'implementaudit.native-work-graph.v2':
+         schema = 'implementaudit.native-work-graph.v2'
+     if value.get('schema') != schema:
+         raise WorkGraphError(f'unknown schema: expected {schema}')
+@@ -1432,7 +1433,7 @@ def _check_graph_seal(value, schema):
+     body = {key: item for key, item in value.items() if key != 'digest'}
+     if not isinstance(digest, str) or digest != _graph_hash(body):
+         raise WorkGraphError(f'{schema}: digest mismatch')
+-    if schema in {'implementaudit.native-work-graph.v1', 'implementaudit.native-work-graph.v2'}:
++    if schema in {_NATIVE_GRAPH_V1, 'implementaudit.native-work-graph.v2'}:
+         documents = _require_object(value.get('source_documents'), 'native graph source documents')
+         snapshot = {}
+         for path, data in documents.items():
+@@ -2664,7 +2665,7 @@ def _native_route_relation_v1(nodes, context, binding, route_scope, source_diges
+ 
+ def export_native_route_relation_v1(graph):
+     """Project the exact owner relation; captured graphs remain captured data."""
+-    _check_graph_seal(graph, 'implementaudit.native-work-graph.v1')
++    _check_graph_seal(graph, _NATIVE_GRAPH_V1)
+     if graph['schema'] != 'implementaudit.native-work-graph.v2':
+         raise WorkGraphError('native graph has no owner-backed route relation')
+     return _seal_graph(dict(copy.deepcopy(graph['route_relation']), graph_digest=graph['digest']))
+@@ -2896,7 +2897,7 @@ def _compile_native_documents_v1(snapshot, binding, *, acquire_only=False, _rout
+         node['state'] = 'ACTIVE' if declared == 'ACTIVE' else 'BLOCKED' if reasons else 'DONE' if completed else 'READY'
+         node['blocked_reasons'] = sorted(set(reasons))
+     before['source_digest'] = source_digest
+-    return _seal_graph(dict(schema='implementaudit.completion-projection.v1' if _completion is not None else 'implementaudit.native-work-graph.v2' if route_scope is not None else 'implementaudit.native-work-graph.v1', **({'route_scope': route_scope, 'route_relation': route_relation} if route_scope is not None else {}), **({'receiver_binding': receiver_binding} if receiver_binding is not None else {}), **({'canonical_work_graph':_canonical_work_graph.decode('utf-8')} if _canonical_work_graph is not None else {}), binding=before, campaign=state['campaign'], root=state['root'], original_scope=state['original_scope'], event=event, context=state['context'], source_inventory=source_inventory, source_documents={path: data.decode('utf-8') for path, data in snapshot.items()}, nodes=[nodes[name] for name in sorted(nodes)], population={s: sum((n['state'] == s for n in nodes.values())) for s in KNOWN_STATES}, authority='NONE'))
++    return _seal_graph(dict(schema='implementaudit.completion-projection.v1' if _completion is not None else 'implementaudit.native-work-graph.v2' if route_scope is not None else _NATIVE_GRAPH_V1, **({'route_scope': route_scope, 'route_relation': route_relation} if route_scope is not None else {}), **({'receiver_binding': receiver_binding} if receiver_binding is not None else {}), **({'canonical_work_graph':_canonical_work_graph.decode('utf-8')} if _canonical_work_graph is not None else {}), binding=before, campaign=state['campaign'], root=state['root'], original_scope=state['original_scope'], event=event, context=state['context'], source_inventory=source_inventory, source_documents={path: data.decode('utf-8') for path, data in snapshot.items()}, nodes=[nodes[name] for name in sorted(nodes)], population={s: sum((n['state'] == s for n in nodes.values())) for s in KNOWN_STATES}, authority='NONE'))
+ 
+ def _native_input_policy_v1(owner, root, relative, git_policy):
+     reason = owner._repository_path_policy(relative)
+@@ -3309,7 +3310,7 @@ def cheap_path_v1(total_cells, ready_cells, capacity):
+     return dict(graph_required=graph_required, mode='GRAPH_CANDIDATE' if graph_required else 'CHEAP_SERIAL', authority='NONE')
+ 
+ def select_native_frontier_v1(graph):
+-    _check_graph_seal(graph, 'implementaudit.native-work-graph.v1')
++    _check_graph_seal(graph, _NATIVE_GRAPH_V1)
+     return _select_native_frontier_v1(graph)
+ 
+ def _select_native_frontier_v1(graph, _active=None):
+@@ -3343,7 +3344,7 @@ def _select_native_frontier_v1(graph, _active=None):
+ 
+ def derive_completion_frontier_v1(graph, outcomes):
+     """Pure contract overlay, never accepted-result custody or dispatch authority."""
+-    _check_graph_seal(graph, 'implementaudit.native-work-graph.v1')
++    _check_graph_seal(graph, _NATIVE_GRAPH_V1)
+     _require_object(outcomes, 'completion outcomes')
+     nodes = {n['id']: n for n in graph['nodes']}
+     for name, value in outcomes.items():
+@@ -3360,7 +3361,7 @@ def derive_completion_frontier_v1(graph, outcomes):
+ 
+ def diff_native_graphs_v1(previous, current):
+     for graph in (previous, current):
+-        _check_graph_seal(graph, 'implementaudit.native-work-graph.v1')
++        _check_graph_seal(graph, _NATIVE_GRAPH_V1)
+     old, new = ({n['id']: n for n in g['nodes']} for g in (previous, current))
+     global_keys = ('acquisition', 'controller', 'claim', 'receipt', 'epoch', 'candidate_head', 'candidate_tree', 'continuity_helper_digest', 'input_root_identity')
+     global_change = any((previous['binding'][key] != current['binding'][key] for key in global_keys))
+@@ -3378,7 +3379,7 @@ def reconcile_native_results_v1(dispatched_graph, current_graph, dispatch, resul
+     by the consumer; a supplied hash is not native currentness authentication.
+     """
+     for graph in (dispatched_graph, current_graph):
+-        _check_graph_seal(graph, 'implementaudit.native-work-graph.v1')
++        _check_graph_seal(graph, _NATIVE_GRAPH_V1)
+     if dispatch != select_native_frontier_v1(dispatched_graph):
+         raise WorkGraphError('dispatch differs from exact derived selection')
+     nodes = {n['id']: n for n in dispatched_graph['nodes']}
+@@ -3473,7 +3474,7 @@ def _recursive_context_v1(graph, plan, subject):
+     return dict(plan, schema='implementaudit.recursive-transition.v1', campaign=graph['campaign'], root=graph['root'], original_scope=graph['original_scope'], ancestors=ancestors, directions=directions, consumers=consumers)
+ 
+ def compile_recursive_transition_v1(graph, history):
+-    _check_graph_seal(graph, 'implementaudit.native-work-graph.v1')
++    _check_graph_seal(graph, _NATIVE_GRAPH_V1)
+     if type(history) is not list:
+         raise WorkGraphError('event history: array required')
+     plan = select_native_frontier_v1(graph)

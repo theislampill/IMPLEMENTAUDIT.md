@@ -1,0 +1,995 @@
+diff --git a/fixtures/census-discipline/cases.json b/fixtures/census-discipline/cases.json
+index 1399f400..7dc7d748 100644
+--- a/fixtures/census-discipline/cases.json
++++ b/fixtures/census-discipline/cases.json
+@@ -356,6 +356,183 @@
+       ],
+       "expected": "FAIL",
+       "diagnostic": "enumerated member count"
++    },
++    {
++      "id": "bwp-residual-original",
++      "evidence": [
++        "- claim: Two examined records establish different recipient requests, with all other mappings unresolved; coverage: full; capture: observations.txt; population_definition: the four fixed input records a,b,c,d; population_size: 4; examined_count: 2; enumeration_source: explicit-list(a,b,c,d)"
++      ],
++      "expected": "PASS"
++    },
++    {
++      "id": "bwp-residual-remaining-paraphrase",
++      "evidence": [
++        "- claim: Two examined records establish different recipient requests, with remaining mappings unresolved; coverage: full; capture: observations.txt; population_definition: the four fixed input records a,b,c,d; population_size: 4; examined_count: 2; enumeration_source: explicit-list(a,b,c,d)"
++      ],
++      "expected": "PASS"
++    },
++    {
++      "id": "bwp-residual-remain-unresolved",
++      "evidence": [
++        "- claim: Two records examined, all other mappings remain unresolved; coverage: full; capture: observations.txt; population_definition: the four fixed input records a,b,c,d; population_size: 4; examined_count: 2; enumeration_source: explicit-list(a,b,c,d)"
++      ],
++      "expected": "PASS"
++    },
++    {
++      "id": "bwp-residual-residual-only",
++      "evidence": [
++        "- claim: All remaining records are unexamined; coverage: full; capture: observations.txt; population_definition: the four fixed input records a,b,c,d; population_size: 4; examined_count: 2; enumeration_source: explicit-list(a,b,c,d)"
++      ],
++      "expected": "PASS"
++    },
++    {
++      "id": "bwp-residual-same-field-inputs",
++      "evidence": [
++        "- claim: Two records examined, all other inputs unknown; coverage: full; capture: observations.txt; population_definition: the four fixed input records a,b,c,d; population_size: 4; examined_count: 2; enumeration_source: explicit-list(a,b,c,d)"
++      ],
++      "expected": "PASS"
++    },
++    {
++      "id": "bwp-residual-incomplete-all",
++      "evidence": [
++        "- claim: All four records were examined; coverage: full; capture: observations.txt; population_definition: the four fixed input records a,b,c,d; population_size: 4; examined_count: 2; enumeration_source: explicit-list(a,b,c,d)"
++      ],
++      "expected": "FAIL",
++      "diagnostic": "examined_count < population_size"
++    },
++    {
++      "id": "bwp-residual-incomplete-every",
++      "evidence": [
++        "- claim: Every record was examined; coverage: full; capture: observations.txt; population_definition: the four fixed input records a,b,c,d; population_size: 4; examined_count: 2; enumeration_source: explicit-list(a,b,c,d)"
++      ],
++      "expected": "FAIL",
++      "diagnostic": "examined_count < population_size"
++    },
++    {
++      "id": "bwp-residual-full-census",
++      "evidence": [
++        "- claim: All four records were examined; coverage: full; capture: observations.txt; population_definition: the four fixed input records a,b,c,d; population_size: 4; examined_count: 4; enumeration_source: explicit-list(a,b,c,d)"
++      ],
++      "expected": "PASS"
++    },
++    {
++      "id": "bwp-residual-preceding-census",
++      "evidence": [
++        "- claim: All four records were examined, with all other mappings unresolved; coverage: full; capture: observations.txt; population_definition: the four fixed input records a,b,c,d; population_size: 4; examined_count: 2; enumeration_source: explicit-list(a,b,c,d)"
++      ],
++      "expected": "FAIL",
++      "diagnostic": "examined_count < population_size"
++    },
++    {
++      "id": "bwp-residual-following-every",
++      "evidence": [
++        "- claim: All other mappings remain unresolved and every record was examined; coverage: full; capture: observations.txt; population_definition: the four fixed input records a,b,c,d; population_size: 4; examined_count: 2; enumeration_source: explicit-list(a,b,c,d)"
++      ],
++      "expected": "FAIL",
++      "diagnostic": "examined_count < population_size"
++    },
++    {
++      "id": "bwp-residual-negative-prefix",
++      "evidence": [
++        "- claim: Not all other mappings remain unresolved; coverage: full; capture: observations.txt; population_definition: the four fixed input records a,b,c,d; population_size: 4; examined_count: 2; enumeration_source: explicit-list(a,b,c,d)"
++      ],
++      "expected": "FAIL",
++      "diagnostic": "examined_count < population_size"
++    },
++    {
++      "id": "bwp-residual-negative-predicate",
++      "evidence": [
++        "- claim: All other mappings are not unresolved; coverage: full; capture: observations.txt; population_definition: the four fixed input records a,b,c,d; population_size: 4; examined_count: 2; enumeration_source: explicit-list(a,b,c,d)"
++      ],
++      "expected": "FAIL",
++      "diagnostic": "examined_count < population_size"
++    },
++    {
++      "id": "bwp-residual-resolved",
++      "evidence": [
++        "- claim: All other mappings resolved; coverage: full; capture: observations.txt; population_definition: the four fixed input records a,b,c,d; population_size: 4; examined_count: 2; enumeration_source: explicit-list(a,b,c,d)"
++      ],
++      "expected": "FAIL",
++      "diagnostic": "examined_count < population_size"
++    },
++    {
++      "id": "bwp-residual-unmatched-suffix",
++      "evidence": [
++        "- claim: All other mappings remain unresolvedly; coverage: full; capture: observations.txt; population_definition: the four fixed input records a,b,c,d; population_size: 4; examined_count: 2; enumeration_source: explicit-list(a,b,c,d)"
++      ],
++      "expected": "FAIL",
++      "diagnostic": "examined_count < population_size"
++    },
++    {
++      "id": "bwp-residual-following-complete",
++      "evidence": [
++        "- claim: All other mappings remain unresolved, complete examination finished; coverage: full; capture: observations.txt; population_definition: the four fixed input records a,b,c,d; population_size: 4; examined_count: 2; enumeration_source: explicit-list(a,b,c,d)"
++      ],
++      "expected": "FAIL",
++      "diagnostic": "examined_count < population_size"
++    },
++    {
++      "id": "bwp-residual-numeric-of",
++      "evidence": [
++        "- claim: 2 of 2 examined, with all other mappings unresolved; coverage: full; capture: observations.txt; population_definition: the four fixed input records a,b,c,d; population_size: 4; examined_count: 2; enumeration_source: explicit-list(a,b,c,d)"
++      ],
++      "expected": "FAIL",
++      "diagnostic": "examined_count < population_size"
++    },
++    {
++      "id": "bwp-residual-list-mismatch",
++      "evidence": [
++        "- claim: Two examined records establish different recipient requests, with all other mappings unresolved; coverage: full; capture: observations.txt; population_definition: the four fixed input records a,b,c,d; population_size: 4; examined_count: 2; enumeration_source: explicit-list(a,b,c)"
++      ],
++      "expected": "FAIL",
++      "diagnostic": "enumerated member count"
++    },
++    {
++      "id": "bwp-residual-partial-capture",
++      "evidence": [
++        "- claim: All four records were examined; coverage: partial; capture: observations.txt; range: lines 1-2; omission: lines 3-4; population_definition: the four fixed input records a,b,c,d; population_size: 4; examined_count: 4; enumeration_source: explicit-list(a,b,c,d)"
++      ],
++      "expected": "FAIL",
++      "diagnostic": "census claim requires `coverage: full`"
++    },
++    {
++      "id": "bwp-residual-shared-subject-but",
++      "evidence": [
++        "- claim: Two records examined, all other records remain unresolved but were examined; coverage: full; capture: observations.txt; population_definition: the four fixed input records a,b,c,d; population_size: 4; examined_count: 2; enumeration_source: explicit-list(a,b,c,d)"
++      ],
++      "expected": "FAIL",
++      "diagnostic": "examined_count < population_size"
++    },
++    {
++      "id": "bwp-residual-shared-subject-and",
++      "evidence": [
++        "- claim: All other records remain unknown and were examined; coverage: full; capture: observations.txt; population_definition: the four fixed input records a,b,c,d; population_size: 4; examined_count: 2; enumeration_source: explicit-list(a,b,c,d)"
++      ],
++      "expected": "FAIL",
++      "diagnostic": "examined_count < population_size"
++    },
++    {
++      "id": "bwp-residual-shared-subject-comma",
++      "evidence": [
++        "- claim: All other records remain unknown, but were examined; coverage: full; capture: observations.txt; population_definition: the four fixed input records a,b,c,d; population_size: 4; examined_count: 2; enumeration_source: explicit-list(a,b,c,d)"
++      ],
++      "expected": "FAIL",
++      "diagnostic": "examined_count < population_size"
++    },
++    {
++      "id": "bwp-residual-terminal-period",
++      "evidence": [
++        "- claim: Two examined records establish different recipient requests, with all other mappings unresolved.; coverage: full; capture: observations.txt; population_definition: the four fixed input records a,b,c,d; population_size: 4; examined_count: 2; enumeration_source: explicit-list(a,b,c,d)"
++      ],
++      "expected": "PASS"
++    },
++    {
++      "id": "bwp-residual-numeric-slash",
++      "evidence": [
++        "- claim: 2/2 examined, with all other mappings unresolved; coverage: full; capture: observations.txt; population_definition: the four fixed input records a,b,c,d; population_size: 4; examined_count: 2; enumeration_source: explicit-list(a,b,c,d)"
++      ],
++      "expected": "FAIL",
++      "diagnostic": "examined_count < population_size"
+     }
+   ]
+ }
+diff --git a/scripts/native-join-completion.py b/scripts/native-join-completion.py
+index a44364bc..ab32f925 100644
+--- a/scripts/native-join-completion.py
++++ b/scripts/native-join-completion.py
+@@ -99,7 +99,9 @@ class NativeJoinReader:
+         require(digest(raw) in (
+             '4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265',
+             'f38775639b47d60451236728ad6fd4620bfb1169ccf993db59bf79b08770102a',
+-            '873654f68ee074029df44b6bc04e1d296d40d3ec7ea25282e22c9ed4bd91d334'),
++            '873654f68ee074029df44b6bc04e1d296d40d3ec7ea25282e22c9ed4bd91d334',
++            'bc097f0ad4e27fbca90272f91f0f0d57cda7c24dbb7425344ce0a85e657ef847',
++            '5059ad9a7e431359aff398e11b200c2d9a211071d08e9be20129c5e5b6ad49d4'),
+                 'unqualified native compiler')
+         compiler = types.ModuleType('_native_join_compiler')
+         compiler.__file__ = str(source)
+diff --git a/scripts/work-graph-completion.py b/scripts/work-graph-completion.py
+index 456c8d98..54416639 100644
+--- a/scripts/work-graph-completion.py
++++ b/scripts/work-graph-completion.py
+@@ -53,18 +53,33 @@ def _raw(value):
+ def _hash(value):
+     return hashlib.sha256(_raw(value)).hexdigest()
+ 
+-def _record_delivery(record):
++def _record_node(record):
+     source = record.get('source_graph')
+     _require(type(source) is dict and type(source.get('nodes')) is list,
+              'completion history has no source node population')
+     selected = [node for node in source['nodes']
+                 if type(node) is dict and node.get('id') == record['node']]
+     _require(len(selected) == 1, 'completion history source node is ambiguous')
+-    delivery = selected[0].get('logical_delivery')
++    return selected[0]
++
++def _record_delivery(record):
++    delivery = _record_node(record).get('logical_delivery')
+     _require(delivery is None or type(delivery) is str and delivery,
+              'completion history logical delivery is malformed')
+     return delivery
+ 
++def _unresolved(record):
++    result = record.get('result')
++    _require(type(result) is dict and type(result.get('terminal')) is bool
++             and result.get('status') in STATUSES and result['status'] == record['status'],
++             'malformed completion history result')
++    return record['status'] == 'UNKNOWN' or not result['terminal']
++
++def _reservation(record, occurrence):
++    # Captured source footprint and accepted occurrence, never a live-worker
++    # attestation. A projection-derived dispatch_id is not a launch nonce.
++    return dict(copy.deepcopy(_record_node(record)), completion_occurrence=list(occurrence))
++
+ def _campaign_scope(graph):
+     return graph['campaign'], graph['root'], graph['original_scope']
+ 
+@@ -253,6 +268,7 @@ class CompletionContract:
+         self.journal = _Journal(journal_root, _hash([str(self.run), str(self.inputs)]),
+                                 self.wg.decode_strict_json_bytes)
+         self._live, self._issued = {}, {}
++        self._live_occurrences, self._recovery_reservations = {}, {}
+         self._recovery = set()
+         self._recovery_deliveries = set()
+         try:
+@@ -262,6 +278,11 @@ class CompletionContract:
+                 for record in body['records']:
+                     _require(type(record) is dict and type(record.get('node')) is str, 'malformed history record')
+                     self._recovery.add(record['node'])
++                    if _unresolved(record):
++                        occurrence = (event['digest'], record['node'])
++                        _require(occurrence not in self._recovery_reservations,
++                                 'duplicate completion history occurrence')
++                        self._recovery_reservations[occurrence] = _reservation(record, occurrence)
+                     delivery = _record_delivery(record)
+                     if delivery is not None:
+                         self._recovery_deliveries.add(delivery)
+@@ -343,7 +364,7 @@ class CompletionContract:
+         # logical effect is unresolved. Never turn that loss of applicability
+         # into permission to dispatch the same work under a new identity.
+         for name, record in self._live.items():
+-            if record['status'] not in {'PENDING', 'UNKNOWN'}:
++            if not _unresolved(record):
+                 continue
+             delivery = _record_delivery(record)
+             for node in graph['nodes']:
+@@ -363,6 +384,19 @@ class CompletionContract:
+                     and node['logical_delivery'] in self._recovery_deliveries):
+                 outcomes[node['id']] = dict(status='RECOVERY_CUSTODY_UNVERIFIED', digest=self.history_digest)
+         frontier = self.wg.derive_completion_frontier_v1(graph, outcomes)
++        projection = self.wg._replay_native_graph_v1(graph, outcomes)
++        # Source verdicts, declared ACTIVE work and retained occupancy are
++        # distinct. A changed ACTIVE declaration is an additional conservative
++        # reservation, not proof that it names the captured producer.
++        active = [node for node in projection['nodes'] if node['state'] == 'ACTIVE']
++        active += [_reservation(record, self._live_occurrences[name])
++                   for name, record in sorted(self._live.items()) if _unresolved(record)]
++        # Historical terminal JSON cannot settle an earlier unresolved event
++        # or restore issuance custody. Restart progress is deliberately unproved.
++        active += [self._recovery_reservations[key] for key in sorted(self._recovery_reservations)]
++        selected = self.wg._select_native_frontier_v1(projection, _active=active)
++        selected.pop('schema')
++        frontier.update(selected)
+         frontier.update(history_digest=self.history_digest, invalidated=sorted(invalid),
+                         evidence_scope='PORTABLE_DECLARED_RESULT_CONTRACT',
+                         recovery_status='PRODUCER_REOBSERVATION_REQUIRED' if self._recovery or holds else 'LIVE_CONTRACT_ONLY')
+@@ -519,6 +553,7 @@ class CompletionContract:
+         for record in records:
+             name = record['node']
+             self._live[name] = record
++            self._live_occurrences[name] = (event['digest'], name)
+             if record['status'] == 'PENDING':
+                 issued.pending[name] = record['digest']
+             else:
+@@ -559,8 +594,9 @@ class CompletionContract:
+                           source_graph=copy.deepcopy(graph), result=result,
+                           predecessors={name: valid.get(name, {}).get('digest') for name in node['requires'] + node['optional']})
+             record['digest'] = _hash(record)
+-        self.journal.append('JOIN', dict(records=[record]), expected_old)
++        event = self.journal.append('JOIN', dict(records=[record]), expected_old)
+         self._live[consumer] = record
++        self._live_occurrences[consumer] = (event['digest'], consumer)
+         return dict(verdict, completion_digest=record['digest'], replay=False)
+ 
+ 
+diff --git a/skills/implementaudit/scripts/compile-work-graph.py b/skills/implementaudit/scripts/compile-work-graph.py
+index 08aab428..bce54b35 100755
+--- a/skills/implementaudit/scripts/compile-work-graph.py
++++ b/skills/implementaudit/scripts/compile-work-graph.py
+@@ -1413,6 +1413,7 @@ def compile_native_a_g_v1(request_bytes: bytes) -> dict[str, JSONValue]:
+         owner_projection.append({'id': item_id, 'owner': owner, 'authority': 'SOLE_GOVERNOR'})
+     return {'schema': 'implementaudit.native-a-g.projection.v1', 'dependency': dependency_projection, 'conflicts': conflict_projection, 'schedule': schedule_projection, 'invalidation': invalidation_projection, 'execution_owner': owner_projection}
+ # Explicit interfaces do not authenticate earlier caller facts.
++_NATIVE_GRAPH_V1 = 'implementaudit.native-work-graph.v1'
+ NATIVE_FENCE = re.compile('(?m)^```implementaudit-work-graph\\r?\\n(.*?)\\r?\\n```[ \\t]*$', re.S)
+ NATIVE_NODE_FIELDS = {'id', 'parent', 'kind', 'state', 'requires', 'optional', 'reads', 'writes', 'acceptance', 'resources', 'authority', 'effect', 'authorization', 'independence', 'resource_demand', 'rank', 'route_scopes', 'logical_delivery', 'future_consumer', 'invalidators', 'independent_results', 'context', 'done_evidence'}
+ def _graph_hash(value):
+@@ -1424,7 +1425,7 @@ def _seal_graph(value):
+ def _check_graph_seal(value, schema):
+     _require_object(value, schema)
+     validate_identity_json_v1(value)
+-    if schema == 'implementaudit.native-work-graph.v1' and value.get('schema') == 'implementaudit.native-work-graph.v2':
++    if schema == _NATIVE_GRAPH_V1 and value.get('schema') == 'implementaudit.native-work-graph.v2':
+         schema = 'implementaudit.native-work-graph.v2'
+     if value.get('schema') != schema:
+         raise WorkGraphError(f'unknown schema: expected {schema}')
+@@ -1432,7 +1433,7 @@ def _check_graph_seal(value, schema):
+     body = {key: item for key, item in value.items() if key != 'digest'}
+     if not isinstance(digest, str) or digest != _graph_hash(body):
+         raise WorkGraphError(f'{schema}: digest mismatch')
+-    if schema in {'implementaudit.native-work-graph.v1', 'implementaudit.native-work-graph.v2'}:
++    if schema in {_NATIVE_GRAPH_V1, 'implementaudit.native-work-graph.v2'}:
+         documents = _require_object(value.get('source_documents'), 'native graph source documents')
+         snapshot = {}
+         for path, data in documents.items():
+@@ -2664,7 +2665,7 @@ def _native_route_relation_v1(nodes, context, binding, route_scope, source_diges
+ 
+ def export_native_route_relation_v1(graph):
+     """Project the exact owner relation; captured graphs remain captured data."""
+-    _check_graph_seal(graph, 'implementaudit.native-work-graph.v1')
++    _check_graph_seal(graph, _NATIVE_GRAPH_V1)
+     if graph['schema'] != 'implementaudit.native-work-graph.v2':
+         raise WorkGraphError('native graph has no owner-backed route relation')
+     return _seal_graph(dict(copy.deepcopy(graph['route_relation']), graph_digest=graph['digest']))
+@@ -2896,7 +2897,7 @@ def _compile_native_documents_v1(snapshot, binding, *, acquire_only=False, _rout
+         node['state'] = 'ACTIVE' if declared == 'ACTIVE' else 'BLOCKED' if reasons else 'DONE' if completed else 'READY'
+         node['blocked_reasons'] = sorted(set(reasons))
+     before['source_digest'] = source_digest
+-    return _seal_graph(dict(schema='implementaudit.completion-projection.v1' if _completion is not None else 'implementaudit.native-work-graph.v2' if route_scope is not None else 'implementaudit.native-work-graph.v1', **({'route_scope': route_scope, 'route_relation': route_relation} if route_scope is not None else {}), **({'receiver_binding': receiver_binding} if receiver_binding is not None else {}), **({'canonical_work_graph':_canonical_work_graph.decode('utf-8')} if _canonical_work_graph is not None else {}), binding=before, campaign=state['campaign'], root=state['root'], original_scope=state['original_scope'], event=event, context=state['context'], source_inventory=source_inventory, source_documents={path: data.decode('utf-8') for path, data in snapshot.items()}, nodes=[nodes[name] for name in sorted(nodes)], population={s: sum((n['state'] == s for n in nodes.values())) for s in KNOWN_STATES}, authority='NONE'))
++    return _seal_graph(dict(schema='implementaudit.completion-projection.v1' if _completion is not None else 'implementaudit.native-work-graph.v2' if route_scope is not None else _NATIVE_GRAPH_V1, **({'route_scope': route_scope, 'route_relation': route_relation} if route_scope is not None else {}), **({'receiver_binding': receiver_binding} if receiver_binding is not None else {}), **({'canonical_work_graph':_canonical_work_graph.decode('utf-8')} if _canonical_work_graph is not None else {}), binding=before, campaign=state['campaign'], root=state['root'], original_scope=state['original_scope'], event=event, context=state['context'], source_inventory=source_inventory, source_documents={path: data.decode('utf-8') for path, data in snapshot.items()}, nodes=[nodes[name] for name in sorted(nodes)], population={s: sum((n['state'] == s for n in nodes.values())) for s in KNOWN_STATES}, authority='NONE'))
+ 
+ def _native_input_policy_v1(owner, root, relative, git_policy):
+     reason = owner._repository_path_policy(relative)
+@@ -3309,16 +3310,16 @@ def cheap_path_v1(total_cells, ready_cells, capacity):
+     return dict(graph_required=graph_required, mode='GRAPH_CANDIDATE' if graph_required else 'CHEAP_SERIAL', authority='NONE')
+ 
+ def select_native_frontier_v1(graph):
+-    _check_graph_seal(graph, 'implementaudit.native-work-graph.v1')
++    _check_graph_seal(graph, _NATIVE_GRAPH_V1)
+     return _select_native_frontier_v1(graph)
+ 
+-def _select_native_frontier_v1(graph):
++def _select_native_frontier_v1(graph, _active=None):
+     context = graph['context']
+     capacity = max(0, context['host_capacity'] - context['reserve'])
+     if context['operator_ceiling'] is not None:
+         capacity = min(capacity, context['operator_ceiling'])
+     nodes = graph['nodes']
+-    active = [n for n in nodes if n['state'] == 'ACTIVE']
++    active = [n for n in nodes if n['state'] == 'ACTIVE'] if _active is None else _active
+     candidates, placements, value_deferred = ([], {}, {})
+     for node in nodes:
+         if node['state'] != 'READY' or node['kind'] not in {'TASK', 'JOIN'}:
+@@ -3337,13 +3338,13 @@ def _select_native_frontier_v1(graph):
+         candidates.append(node)
+     selected, deferred, occupied, free = _bounded_selection_v1(candidates, active, capacity, semantic=True)
+     deferred.update(value_deferred)
+-    identity = _graph_hash([graph['digest'], graph['event'], selected])
++    identity = _graph_hash([graph['digest'], graph['event'], selected] + ([] if _active is None else [_active]))
+     mode = cheap_path_v1(sum((n['kind'] in {'TASK', 'JOIN'} for n in nodes)), len(candidates), free)
+     return dict(schema='implementaudit.native-dispatch.v1', graph_digest=graph['digest'], event=copy.deepcopy(graph['event']), dispatch_id=identity, selected=selected, inputs={n['id']: n['input_digest'] for n in nodes if n['id'] in selected}, capacity=capacity, active_occupancy=occupied, free_capacity=free, deferred=dict(sorted(deferred.items())), blocked={n['id']: n['blocked_reasons'] for n in nodes if n['state'] == 'BLOCKED'}, placements={name: placements[name] for name in selected}, mode=mode['mode'], graph_required=mode['graph_required'], authority='NONE')
+ 
+ def derive_completion_frontier_v1(graph, outcomes):
+     """Pure contract overlay, never accepted-result custody or dispatch authority."""
+-    _check_graph_seal(graph, 'implementaudit.native-work-graph.v1')
++    _check_graph_seal(graph, _NATIVE_GRAPH_V1)
+     _require_object(outcomes, 'completion outcomes')
+     nodes = {n['id']: n for n in graph['nodes']}
+     for name, value in outcomes.items():
+@@ -3354,13 +3355,13 @@ def derive_completion_frontier_v1(graph, outcomes):
+         _native_enum(value['status'], {'PASS', 'FAIL', 'PARTIAL', 'NONVERDICT', 'UNKNOWN', 'PENDING', 'INTERRUPTED', 'TRANSPORT_FAILURE', 'RECOVERY_CUSTODY_UNVERIFIED'}, 'completion status')
+         _require_digest(value['digest'], 'completion digest')
+     projection = _replay_native_graph_v1(graph, outcomes)
+-    dispatch = _select_native_frontier_v1(projection)
++    dispatch = _select_native_frontier_v1(projection, [n for n in projection['nodes'] if n['state'] == 'ACTIVE' or outcomes.get(n['id'], {}).get('status') in {'PENDING', 'UNKNOWN', 'RECOVERY_CUSTODY_UNVERIFIED'}])
+     dispatch.update(schema='implementaudit.completion-frontier.v1', source_graph_digest=graph['digest'], states={n['id']: n['state'] for n in projection['nodes']}, native_dispatch_authorized=False)
+     return dispatch
+ 
+ def diff_native_graphs_v1(previous, current):
+     for graph in (previous, current):
+-        _check_graph_seal(graph, 'implementaudit.native-work-graph.v1')
++        _check_graph_seal(graph, _NATIVE_GRAPH_V1)
+     old, new = ({n['id']: n for n in g['nodes']} for g in (previous, current))
+     global_keys = ('acquisition', 'controller', 'claim', 'receipt', 'epoch', 'candidate_head', 'candidate_tree', 'continuity_helper_digest', 'input_root_identity')
+     global_change = any((previous['binding'][key] != current['binding'][key] for key in global_keys))
+@@ -3378,7 +3379,7 @@ def reconcile_native_results_v1(dispatched_graph, current_graph, dispatch, resul
+     by the consumer; a supplied hash is not native currentness authentication.
+     """
+     for graph in (dispatched_graph, current_graph):
+-        _check_graph_seal(graph, 'implementaudit.native-work-graph.v1')
++        _check_graph_seal(graph, _NATIVE_GRAPH_V1)
+     if dispatch != select_native_frontier_v1(dispatched_graph):
+         raise WorkGraphError('dispatch differs from exact derived selection')
+     nodes = {n['id']: n for n in dispatched_graph['nodes']}
+@@ -3473,7 +3474,7 @@ def _recursive_context_v1(graph, plan, subject):
+     return dict(plan, schema='implementaudit.recursive-transition.v1', campaign=graph['campaign'], root=graph['root'], original_scope=graph['original_scope'], ancestors=ancestors, directions=directions, consumers=consumers)
+ 
+ def compile_recursive_transition_v1(graph, history):
+-    _check_graph_seal(graph, 'implementaudit.native-work-graph.v1')
++    _check_graph_seal(graph, _NATIVE_GRAPH_V1)
+     if type(history) is not list:
+         raise WorkGraphError('event history: array required')
+     plan = select_native_frontier_v1(graph)
+diff --git a/skills/implementaudit/scripts/validate-phase.sh b/skills/implementaudit/scripts/validate-phase.sh
+index 9f454416..b30b0929 100755
+--- a/skills/implementaudit/scripts/validate-phase.sh
++++ b/skills/implementaudit/scripts/validate-phase.sh
+@@ -601,6 +601,13 @@ CENSUS_FIELDS = (
+ )
+ CENSUS_WORD = re.compile(
+     r"\b(?:all|every|complete|no\s+remaining|none\s+remaining)\b", re.I)
++# Only a terminal residual clause is exempt; later assertions remain visible.
++RESIDUAL_CLAUSE = re.compile(
++    r"(?:^|(?<=[,;.!?]))\s*(?:with\s+)?all\s+"
++    r"(?:other|remaining)\s+"
++    r"(?:mappings|members|records|items|cases|rows|files|inputs|results)\s+"
++    r"(?:(?:are|remain)\s+)?(?:unresolved|unexamined|unknown)"
++    r"(?=\s*[.!?]?\s*$)", re.I)
+ N_OF_N = re.compile(r"\b(\d+)\s+of\s+\1\b|\b(\d+)\s*/\s*\2\b", re.I)
+ MECHANICAL = re.compile(
+     r"^(?:git\s+(?:ls-tree|ls-files)\b|"
+@@ -638,7 +645,7 @@ for item in section_items("Evidence required"):
+     require_coverage_shape(item, fields)
+     claim = fields.get("claim", "")
+     census_claim = bool(claim and (
+-        CENSUS_WORD.search(claim) or N_OF_N.search(claim)))
++        CENSUS_WORD.search(RESIDUAL_CLAUSE.sub("", claim)) or N_OF_N.search(claim)))
+     census_present = [name for name in CENSUS_FIELDS if name in fields]
+ 
+     if census_present and len(census_present) != len(CENSUS_FIELDS):
+diff --git a/source-peers/route-graph/SOURCE_MANIFEST.json b/source-peers/route-graph/SOURCE_MANIFEST.json
+index 7358c5ab..a297701e 100644
+--- a/source-peers/route-graph/SOURCE_MANIFEST.json
++++ b/source-peers/route-graph/SOURCE_MANIFEST.json
+@@ -93,15 +93,15 @@
+     },
+     {
+       "path": "source-peers/route-graph/skills/implementaudit/scripts/compile-work-graph.py",
+-      "bytes": 261995,
+-      "sha256": "d1994fdb52dbb1ccff74bf84acdbb7cf394dbf1bcf139e70fe2330466be91c11",
++      "bytes": 262110,
++      "sha256": "e3607d410b17175e95c1ac35d3790c3beea2b72ad3fb67f599ec4e2933b0cf3b",
+       "semantic_owner": "R0035",
+       "state": "SOURCE_PROPOSAL_NOT_NATIVE_ADMISSION",
+       "materialized_path": "skills/implementaudit/scripts/compile-work-graph.py",
+       "mode": "100644",
+       "modified": true,
+       "source_preimage_sha256": "ef000d06a60cec080c0c2fa1838b67729009b04373946634c73d32f7c08229e9",
+-      "additional_delta": "R0039 original14 owner composition; verified R0033 read view; old native18 domain not reinterpreted; composed R0039 native-v3/C02 source candidate; no native admission; R0039 exact-source projection binding receiving candidate; captured buffer and physical-path cache retained; wave1 composite source reconciliation, see docs/integration/active-rlgwo-composite-20261025.md; no native admission; retained exact current source-map receiving from79316011; historical domains preserved; exact current transport receiving owner pin; old transport profile retained; exact current original14 Windows receiver tuple, no native authority; exact current-core POSIX three-read source contract; no native18/original14 receipt substitution; exact nonblocking delivery-capture fix from899d32f8, historical API excluded; PR255 actual post-lstat FIFO source substitution: nonblocking open and pre-read descriptor identity/type refusal; exact PR246 composed continuity transport and receiving owner pins; retained historical source domains; exact recovered original14 historical receiver and paired core producer, with retained native companion override and separate unchanged native capability limit; DG07 nonblocking source acquisition and exact original14 recovery links, with prior profiles and native18 consecutive law retained; no native admission; DG07 current ordinary-owner Python selection retained with exact source closure; prior source profiles and native18 law unchanged; no native admission; exact current direct continuity-transport bootstrap hash/length bound after actual hosted omission failure; historical profile maps unchanged; exact CAS phase owner/source closure; prior profiles retained; no native admission; exact current preparation-template dependency closure; prior profiles retained; no native admission DG08 source-only correction and exact dependency binding; no native admission or evidence-window expansion. DG08 acquisition-v1/startup compatibility and exact dependency binding; selected-evidence limits retained; no native acceptance.; exact DG17 closure-parser transport binding; no native acceptance Exact terminal-inventory startup classification and dependency bindings; no historical native admission. DG10 Windows owner invocation and current-source bindings; historical native qualification unchanged. Original14 current native-source reader/census/declaration and closing-source integration; current tuple only, no native admission. DG18 prospective Windows native-resume policy/dependency binding; historical profiles retained; no native admission. Exact registered-transport maximum read bound and static owner binding received frombc8; historical profiles/refusals unchanged; no native admission. Exact separately approved Windows fullsnapshot containment and dependency pins; thinread/freshness/test limits unchanged; no native admission. Exact DG18 original14 retained-predecessor owner/profile integration; historical profiles and native18 law retained; no native admission. Exact repaired issuer custody, post-CAS uncertainty and current source receiving closure; historical profiles and native admission boundaries unchanged. Explicit R4 fresh native-canary owner and composed source receiving; original acceptance not inherited. Redundant adjacent profile comments compacted; full executable AST identical; original 256-KiB compiler reader ceiling retained. Additive R4 initialized-controller current-source receiving; prior native evidence retains its own subject. Additive R5 Windows initializer current-source receiving; prior native evidence retains its own subject. Additive R5 Windows capture current-source receiving; prior native evidence retains its own subject. Additive R5 Windows internal load-binding source receiving; historical domains retained; no native admission. Exact H0 mechanical prior/retry preparation; no native result, telemetry or RETURN/JOIN admission. Exact current H0 Windows closure receiver source binding; historical profiles retained; no native admission. Additive DG17 OWNER_TIMEOUT classification dependency closure; exit1 blocking without disposition or record invalidity. Historical profiles and source caps retained; no latency, descendant cleanup or native admission. Additive DG17 composed-yield scheduling and Windows owner-tree bound dependency closure; unchanged ten-second bound, checks and refusal precedence; historical profiles and source caps retained; no native admission. Additive DG17 Windows job-completion dependency closure: an owner is complete only when its whole job is empty inside the unchanged ten-second bound; historical profiles and source caps retained; no native admission. Additive unowned-Windows containment refusal and exact pin closure; retained route map consolidated without dropping rows; no native admission. Additive DG17 owner temporary-directory removal and exact pin closure; historical profiles and source caps retained; no native admission. Exact current native owner source profile and paired transport/receiver pins; all historical profiles and guards retained; no native admission. Add the exact DG18 A5 owner pair for prospective composition. Historical domains retain their existing pins. Bind the assigned A5 operational-evidence and transport owner delta in the prospective compiler. R0034 exact readable ordinary source projection, resolver capture reuse, existing instruction-owner domain and request-free ordinary transaction selection; historical/native domains retained; no native or operational admission. R0034 exact loaded route source/physical closing identity; captured stdin consistency remains subordinate to independent source authority. Prior profiles retained; no native or operational admission.",
++      "additional_delta": "R0039 original14 owner composition; verified R0033 read view; old native18 domain not reinterpreted; composed R0039 native-v3/C02 source candidate; no native admission; R0039 exact-source projection binding receiving candidate; captured buffer and physical-path cache retained; wave1 composite source reconciliation, see docs/integration/active-rlgwo-composite-20261025.md; no native admission; retained exact current source-map receiving from79316011; historical domains preserved; exact current transport receiving owner pin; old transport profile retained; exact current original14 Windows receiver tuple, no native authority; exact current-core POSIX three-read source contract; no native18/original14 receipt substitution; exact nonblocking delivery-capture fix from899d32f8, historical API excluded; PR255 actual post-lstat FIFO source substitution: nonblocking open and pre-read descriptor identity/type refusal; exact PR246 composed continuity transport and receiving owner pins; retained historical source domains; exact recovered original14 historical receiver and paired core producer, with retained native companion override and separate unchanged native capability limit; DG07 nonblocking source acquisition and exact original14 recovery links, with prior profiles and native18 consecutive law retained; no native admission; DG07 current ordinary-owner Python selection retained with exact source closure; prior source profiles and native18 law unchanged; no native admission; exact current direct continuity-transport bootstrap hash/length bound after actual hosted omission failure; historical profile maps unchanged; exact CAS phase owner/source closure; prior profiles retained; no native admission; exact current preparation-template dependency closure; prior profiles retained; no native admission DG08 source-only correction and exact dependency binding; no native admission or evidence-window expansion. DG08 acquisition-v1/startup compatibility and exact dependency binding; selected-evidence limits retained; no native acceptance.; exact DG17 closure-parser transport binding; no native acceptance Exact terminal-inventory startup classification and dependency bindings; no historical native admission. DG10 Windows owner invocation and current-source bindings; historical native qualification unchanged. Original14 current native-source reader/census/declaration and closing-source integration; current tuple only, no native admission. DG18 prospective Windows native-resume policy/dependency binding; historical profiles retained; no native admission. Exact registered-transport maximum read bound and static owner binding received frombc8; historical profiles/refusals unchanged; no native admission. Exact separately approved Windows fullsnapshot containment and dependency pins; thinread/freshness/test limits unchanged; no native admission. Exact DG18 original14 retained-predecessor owner/profile integration; historical profiles and native18 law retained; no native admission. Exact repaired issuer custody, post-CAS uncertainty and current source receiving closure; historical profiles and native admission boundaries unchanged. Explicit R4 fresh native-canary owner and composed source receiving; original acceptance not inherited. Redundant adjacent profile comments compacted; full executable AST identical; original 256-KiB compiler reader ceiling retained. Additive R4 initialized-controller current-source receiving; prior native evidence retains its own subject. Additive R5 Windows initializer current-source receiving; prior native evidence retains its own subject. Additive R5 Windows capture current-source receiving; prior native evidence retains its own subject. Additive R5 Windows internal load-binding source receiving; historical domains retained; no native admission. Exact H0 mechanical prior/retry preparation; no native result, telemetry or RETURN/JOIN admission. Exact current H0 Windows closure receiver source binding; historical profiles retained; no native admission. Additive DG17 OWNER_TIMEOUT classification dependency closure; exit1 blocking without disposition or record invalidity. Historical profiles and source caps retained; no latency, descendant cleanup or native admission. Additive DG17 composed-yield scheduling and Windows owner-tree bound dependency closure; unchanged ten-second bound, checks and refusal precedence; historical profiles and source caps retained; no native admission. Additive DG17 Windows job-completion dependency closure: an owner is complete only when its whole job is empty inside the unchanged ten-second bound; historical profiles and source caps retained; no native admission. Additive unowned-Windows containment refusal and exact pin closure; retained route map consolidated without dropping rows; no native admission. Additive DG17 owner temporary-directory removal and exact pin closure; historical profiles and source caps retained; no native admission. Exact current native owner source profile and paired transport/receiver pins; all historical profiles and guards retained; no native admission. Add the exact DG18 A5 owner pair for prospective composition. Historical domains retain their existing pins. Bind the assigned A5 operational-evidence and transport owner delta in the prospective compiler. R0034 exact readable ordinary source projection, resolver capture reuse, existing instruction-owner domain and request-free ordinary transaction selection; historical/native domains retained; no native or operational admission. R0034 exact loaded route source/physical closing identity; captured stdin consistency remains subordinate to independent source authority. Prior profiles retained; no native or operational admission. BWP unresolved completion reservations use the existing bounded selector; captured occurrence footprints remain bound; pure unresolved overlays retain capacity; historical profiles and native admission unchanged. Prospective R0034/BWP composition names the unchanged v1 native graph schema once; all nine original uses, guards, producer domains and historical profiles are retained; unchanged 256-KiB compiler ceiling; no native admission.",
+       "composition_preimage_sha256": "ed1a0361533be2a4e6dd46a2525ab290c6a6bbfc4740dcd353657cb61048e5e1",
+       "integration_preimage_sha256": "764bc5c701b1e67f1bb50bb8253955a772f1de5506d68de6f899788bf05eb6f1",
+       "preparation_binding_preimage_sha256": "23d5fc3c06be0266027d9bb0e9da01190005253f9b70b31bd7386cd29f18b894",
+diff --git a/source-peers/route-graph/skills/implementaudit/scripts/compile-work-graph.py b/source-peers/route-graph/skills/implementaudit/scripts/compile-work-graph.py
+index 0b5282ac..a4858ed6 100644
+--- a/source-peers/route-graph/skills/implementaudit/scripts/compile-work-graph.py
++++ b/source-peers/route-graph/skills/implementaudit/scripts/compile-work-graph.py
+@@ -1413,6 +1413,7 @@ def compile_native_a_g_v1(request_bytes: bytes) -> dict[str, JSONValue]:
+         owner_projection.append({'id': item_id, 'owner': owner, 'authority': 'SOLE_GOVERNOR'})
+     return {'schema': 'implementaudit.native-a-g.projection.v1', 'dependency': dependency_projection, 'conflicts': conflict_projection, 'schedule': schedule_projection, 'invalidation': invalidation_projection, 'execution_owner': owner_projection}
+ # Explicit interfaces do not authenticate earlier caller facts.
++_NATIVE_GRAPH_V1 = 'implementaudit.native-work-graph.v1'
+ NATIVE_FENCE = re.compile('(?m)^```implementaudit-work-graph\\r?\\n(.*?)\\r?\\n```[ \\t]*$', re.S)
+ NATIVE_NODE_FIELDS = {'id', 'parent', 'kind', 'state', 'requires', 'optional', 'reads', 'writes', 'acceptance', 'resources', 'authority', 'effect', 'authorization', 'independence', 'resource_demand', 'rank', 'route_scopes', 'logical_delivery', 'future_consumer', 'invalidators', 'independent_results', 'context', 'done_evidence'}
+ def _graph_hash(value):
+@@ -1424,7 +1425,7 @@ def _seal_graph(value):
+ def _check_graph_seal(value, schema):
+     _require_object(value, schema)
+     validate_identity_json_v1(value)
+-    if schema == 'implementaudit.native-work-graph.v1' and value.get('schema') == 'implementaudit.native-work-graph.v2':
++    if schema == _NATIVE_GRAPH_V1 and value.get('schema') == 'implementaudit.native-work-graph.v2':
+         schema = 'implementaudit.native-work-graph.v2'
+     if value.get('schema') != schema:
+         raise WorkGraphError(f'unknown schema: expected {schema}')
+@@ -1432,7 +1433,7 @@ def _check_graph_seal(value, schema):
+     body = {key: item for key, item in value.items() if key != 'digest'}
+     if not isinstance(digest, str) or digest != _graph_hash(body):
+         raise WorkGraphError(f'{schema}: digest mismatch')
+-    if schema in {'implementaudit.native-work-graph.v1', 'implementaudit.native-work-graph.v2'}:
++    if schema in {_NATIVE_GRAPH_V1, 'implementaudit.native-work-graph.v2'}:
+         documents = _require_object(value.get('source_documents'), 'native graph source documents')
+         snapshot = {}
+         for path, data in documents.items():
+@@ -2664,7 +2665,7 @@ def _native_route_relation_v1(nodes, context, binding, route_scope, source_diges
+ 
+ def export_native_route_relation_v1(graph):
+     """Project the exact owner relation; captured graphs remain captured data."""
+-    _check_graph_seal(graph, 'implementaudit.native-work-graph.v1')
++    _check_graph_seal(graph, _NATIVE_GRAPH_V1)
+     if graph['schema'] != 'implementaudit.native-work-graph.v2':
+         raise WorkGraphError('native graph has no owner-backed route relation')
+     return _seal_graph(dict(copy.deepcopy(graph['route_relation']), graph_digest=graph['digest']))
+@@ -2896,7 +2897,7 @@ def _compile_native_documents_v1(snapshot, binding, *, acquire_only=False, _rout
+         node['state'] = 'ACTIVE' if declared == 'ACTIVE' else 'BLOCKED' if reasons else 'DONE' if completed else 'READY'
+         node['blocked_reasons'] = sorted(set(reasons))
+     before['source_digest'] = source_digest
+-    return _seal_graph(dict(schema='implementaudit.completion-projection.v1' if _completion is not None else 'implementaudit.native-work-graph.v2' if route_scope is not None else 'implementaudit.native-work-graph.v1', **({'route_scope': route_scope, 'route_relation': route_relation} if route_scope is not None else {}), **({'receiver_binding': receiver_binding} if receiver_binding is not None else {}), **({'canonical_work_graph':_canonical_work_graph.decode('utf-8')} if _canonical_work_graph is not None else {}), binding=before, campaign=state['campaign'], root=state['root'], original_scope=state['original_scope'], event=event, context=state['context'], source_inventory=source_inventory, source_documents={path: data.decode('utf-8') for path, data in snapshot.items()}, nodes=[nodes[name] for name in sorted(nodes)], population={s: sum((n['state'] == s for n in nodes.values())) for s in KNOWN_STATES}, authority='NONE'))
++    return _seal_graph(dict(schema='implementaudit.completion-projection.v1' if _completion is not None else 'implementaudit.native-work-graph.v2' if route_scope is not None else _NATIVE_GRAPH_V1, **({'route_scope': route_scope, 'route_relation': route_relation} if route_scope is not None else {}), **({'receiver_binding': receiver_binding} if receiver_binding is not None else {}), **({'canonical_work_graph':_canonical_work_graph.decode('utf-8')} if _canonical_work_graph is not None else {}), binding=before, campaign=state['campaign'], root=state['root'], original_scope=state['original_scope'], event=event, context=state['context'], source_inventory=source_inventory, source_documents={path: data.decode('utf-8') for path, data in snapshot.items()}, nodes=[nodes[name] for name in sorted(nodes)], population={s: sum((n['state'] == s for n in nodes.values())) for s in KNOWN_STATES}, authority='NONE'))
+ 
+ def _native_input_policy_v1(owner, root, relative, git_policy):
+     reason = owner._repository_path_policy(relative)
+@@ -3309,16 +3310,16 @@ def cheap_path_v1(total_cells, ready_cells, capacity):
+     return dict(graph_required=graph_required, mode='GRAPH_CANDIDATE' if graph_required else 'CHEAP_SERIAL', authority='NONE')
+ 
+ def select_native_frontier_v1(graph):
+-    _check_graph_seal(graph, 'implementaudit.native-work-graph.v1')
++    _check_graph_seal(graph, _NATIVE_GRAPH_V1)
+     return _select_native_frontier_v1(graph)
+ 
+-def _select_native_frontier_v1(graph):
++def _select_native_frontier_v1(graph, _active=None):
+     context = graph['context']
+     capacity = max(0, context['host_capacity'] - context['reserve'])
+     if context['operator_ceiling'] is not None:
+         capacity = min(capacity, context['operator_ceiling'])
+     nodes = graph['nodes']
+-    active = [n for n in nodes if n['state'] == 'ACTIVE']
++    active = [n for n in nodes if n['state'] == 'ACTIVE'] if _active is None else _active
+     candidates, placements, value_deferred = ([], {}, {})
+     for node in nodes:
+         if node['state'] != 'READY' or node['kind'] not in {'TASK', 'JOIN'}:
+@@ -3337,13 +3338,13 @@ def _select_native_frontier_v1(graph):
+         candidates.append(node)
+     selected, deferred, occupied, free = _bounded_selection_v1(candidates, active, capacity, semantic=True)
+     deferred.update(value_deferred)
+-    identity = _graph_hash([graph['digest'], graph['event'], selected])
++    identity = _graph_hash([graph['digest'], graph['event'], selected] + ([] if _active is None else [_active]))
+     mode = cheap_path_v1(sum((n['kind'] in {'TASK', 'JOIN'} for n in nodes)), len(candidates), free)
+     return dict(schema='implementaudit.native-dispatch.v1', graph_digest=graph['digest'], event=copy.deepcopy(graph['event']), dispatch_id=identity, selected=selected, inputs={n['id']: n['input_digest'] for n in nodes if n['id'] in selected}, capacity=capacity, active_occupancy=occupied, free_capacity=free, deferred=dict(sorted(deferred.items())), blocked={n['id']: n['blocked_reasons'] for n in nodes if n['state'] == 'BLOCKED'}, placements={name: placements[name] for name in selected}, mode=mode['mode'], graph_required=mode['graph_required'], authority='NONE')
+ 
+ def derive_completion_frontier_v1(graph, outcomes):
+     """Pure contract overlay, never accepted-result custody or dispatch authority."""
+-    _check_graph_seal(graph, 'implementaudit.native-work-graph.v1')
++    _check_graph_seal(graph, _NATIVE_GRAPH_V1)
+     _require_object(outcomes, 'completion outcomes')
+     nodes = {n['id']: n for n in graph['nodes']}
+     for name, value in outcomes.items():
+@@ -3354,13 +3355,13 @@ def derive_completion_frontier_v1(graph, outcomes):
+         _native_enum(value['status'], {'PASS', 'FAIL', 'PARTIAL', 'NONVERDICT', 'UNKNOWN', 'PENDING', 'INTERRUPTED', 'TRANSPORT_FAILURE', 'RECOVERY_CUSTODY_UNVERIFIED'}, 'completion status')
+         _require_digest(value['digest'], 'completion digest')
+     projection = _replay_native_graph_v1(graph, outcomes)
+-    dispatch = _select_native_frontier_v1(projection)
++    dispatch = _select_native_frontier_v1(projection, [n for n in projection['nodes'] if n['state'] == 'ACTIVE' or outcomes.get(n['id'], {}).get('status') in {'PENDING', 'UNKNOWN', 'RECOVERY_CUSTODY_UNVERIFIED'}])
+     dispatch.update(schema='implementaudit.completion-frontier.v1', source_graph_digest=graph['digest'], states={n['id']: n['state'] for n in projection['nodes']}, native_dispatch_authorized=False)
+     return dispatch
+ 
+ def diff_native_graphs_v1(previous, current):
+     for graph in (previous, current):
+-        _check_graph_seal(graph, 'implementaudit.native-work-graph.v1')
++        _check_graph_seal(graph, _NATIVE_GRAPH_V1)
+     old, new = ({n['id']: n for n in g['nodes']} for g in (previous, current))
+     global_keys = ('acquisition', 'controller', 'claim', 'receipt', 'epoch', 'candidate_head', 'candidate_tree', 'continuity_helper_digest', 'input_root_identity')
+     global_change = any((previous['binding'][key] != current['binding'][key] for key in global_keys))
+@@ -3378,7 +3379,7 @@ def reconcile_native_results_v1(dispatched_graph, current_graph, dispatch, resul
+     by the consumer; a supplied hash is not native currentness authentication.
+     """
+     for graph in (dispatched_graph, current_graph):
+-        _check_graph_seal(graph, 'implementaudit.native-work-graph.v1')
++        _check_graph_seal(graph, _NATIVE_GRAPH_V1)
+     if dispatch != select_native_frontier_v1(dispatched_graph):
+         raise WorkGraphError('dispatch differs from exact derived selection')
+     nodes = {n['id']: n for n in dispatched_graph['nodes']}
+@@ -3473,7 +3474,7 @@ def _recursive_context_v1(graph, plan, subject):
+     return dict(plan, schema='implementaudit.recursive-transition.v1', campaign=graph['campaign'], root=graph['root'], original_scope=graph['original_scope'], ancestors=ancestors, directions=directions, consumers=consumers)
+ 
+ def compile_recursive_transition_v1(graph, history):
+-    _check_graph_seal(graph, 'implementaudit.native-work-graph.v1')
++    _check_graph_seal(graph, _NATIVE_GRAPH_V1)
+     if type(history) is not list:
+         raise WorkGraphError('event history: array required')
+     plan = select_native_frontier_v1(graph)
+diff --git a/tests/work-graph-completion-cases.py b/tests/work-graph-completion-cases.py
+index 6c46d19e..e1c0f3d0 100644
+--- a/tests/work-graph-completion-cases.py
++++ b/tests/work-graph-completion-cases.py
+@@ -254,6 +254,8 @@ class CompletionCases(unittest.TestCase):
+             self.consumer.accept(view, [result], "FINAL", expected_old=self.consumer.history_digest)
+ 
+     def test_failures_and_interruption_preserve_independent_preparation(self):
++        self.state["context"]["host_capacity"] = 2
++        self.write_source()
+         for status in ("FAIL", "PARTIAL", "PENDING", "INTERRUPTED", "NONVERDICT", "TRANSPORT_FAILURE"):
+             with self.subTest(status=status):
+                 with self.owner.CompletionContract(self.run, self.root / ("journal-" + status)) as consumer:
+@@ -265,6 +267,9 @@ class CompletionCases(unittest.TestCase):
+                     view = consumer.frontier()
+                     self.assertNotEqual(view["states"]["A"], "DONE")
+                     self.assertEqual(view["selected"], ["B"])
++                    occupied = 1 if status == "PENDING" else 0
++                    self.assertEqual((view["active_occupancy"], view["free_capacity"]),
++                                     (occupied, 2 - occupied))
+ 
+     def test_unbound_source_done_is_held(self):
+         self.nodes[1].update(state="DONE", done_evidence="d" * 64)
+diff --git a/tests/work-graph-pending-settlement-cases.py b/tests/work-graph-pending-settlement-cases.py
+index 16dbe311..ebc2d87e 100644
+--- a/tests/work-graph-pending-settlement-cases.py
++++ b/tests/work-graph-pending-settlement-cases.py
+@@ -205,7 +205,9 @@ class PendingSettlementCases(unittest.TestCase):
+         view = self.consumer.frontier()
+         self.assertEqual(view["states"]["A"], "BLOCKED")
+         self.assertIn("COMPLETION_PENDING", view["blocked"]["A"])
+-        self.assertEqual(view["selected"], ["B"])
++        self.assertEqual(view["selected"], [])
++        self.assertEqual((view["active_occupancy"], view["free_capacity"]), (1, 0))
++        self.snapshots["occupied_pending"] = view
+         output = process.finish()
+         terminal = self.result(frontier, "PASS", output)
+         self.snapshots["actual_terminal_result"] = terminal
+@@ -312,12 +314,15 @@ class PendingSettlementCases(unittest.TestCase):
+         self.snapshots["drift_while_pending"] = current
+         self.assertIsNone(process.process.poll())
+         self.assertEqual(current["states"]["A"], "BLOCKED")
+-        self.assertEqual(current["selected"], ["B"])
++        self.assertEqual(current["selected"], [])
++        self.assertEqual((current["active_occupancy"], current["free_capacity"]), (1, 0))
+         self.assertEqual((self.root / "journal/history.json").read_bytes(), original_history)
+         self.assertNotEqual(self.consumer.join("JOIN", expected_old=self.consumer.history_digest)["status"],
+                             "SATISFIED_AT_DECLARED_RESULT_CONTRACT")
+ 
+     def test_pending_logical_delivery_blocks_new_alias_only(self):
++        self.fixture.state["context"]["host_capacity"] = 2
++        self.fixture.write_source()
+         self.fixture.nodes[1]["logical_delivery"] = "same-delivery"
+         self.fixture.write_source()
+         frontier, process = self.begin_pending()
+@@ -330,8 +335,11 @@ class PendingSettlementCases(unittest.TestCase):
+         self.assertIsNone(process.process.poll())
+         self.assertEqual(current["states"]["RETRY"], "BLOCKED")
+         self.assertEqual(current["selected"], ["B"])
++        self.assertEqual((current["active_occupancy"], current["free_capacity"]), (1, 1))
+ 
+     def test_reopened_pending_journal_keeps_logical_alias_held(self):
++        self.fixture.state["context"]["host_capacity"] = 2
++        self.fixture.write_source()
+         self.fixture.nodes[1]["logical_delivery"] = "same-delivery"
+         self.fixture.write_source()
+         frontier, process = self.begin_pending()
+@@ -347,9 +355,12 @@ class PendingSettlementCases(unittest.TestCase):
+             self.assertIsNone(process.process.poll())
+             self.assertEqual(current["states"]["RETRY"], "BLOCKED")
+             self.assertEqual(current["selected"], ["B"])
++            self.assertEqual((current["active_occupancy"], current["free_capacity"]), (1, 1))
+         self.assertEqual((self.root / "journal/history.json").read_bytes(), before)
+ 
+     def test_unknown_result_is_not_retry_permission_after_input_drift(self):
++        self.fixture.state["context"]["host_capacity"] = 2
++        self.fixture.write_source()
+         frontier = self.consumer.frontier()
+         process = self.start()
+         process.finish()
+@@ -363,9 +374,12 @@ class PendingSettlementCases(unittest.TestCase):
+         self.snapshots["unknown_after_drift"] = current
+         self.assertEqual(current["states"]["A"], "BLOCKED")
+         self.assertEqual(current["selected"], ["B"])
++        self.assertEqual((current["active_occupancy"], current["free_capacity"]), (1, 1))
+         self.assertEqual((self.root / "journal/history.json").read_bytes(), before)
+ 
+     def test_unknown_delivery_cannot_be_relabelled_as_new_ready_work(self):
++        self.fixture.state["context"]["host_capacity"] = 2
++        self.fixture.write_source()
+         self.fixture.nodes[1]["logical_delivery"] = "same-delivery"
+         self.fixture.write_source()
+         frontier = self.consumer.frontier()
+@@ -380,6 +394,7 @@ class PendingSettlementCases(unittest.TestCase):
+         self.snapshots["unknown_delivery_alias"] = current
+         self.assertEqual(current["states"]["RETRY"], "BLOCKED")
+         self.assertEqual(current["selected"], ["B"])
++        self.assertEqual((current["active_occupancy"], current["free_capacity"]), (1, 1))
+ 
+     def test_unrelated_active_occupancy_does_not_redispatch_finished_work(self):
+         frontier, process = self.begin_pending()
+@@ -420,6 +435,8 @@ class PendingSettlementCases(unittest.TestCase):
+         self.assertEqual(self.consumer.frontier()["states"]["A"], "DONE")
+ 
+     def test_stale_expected_old_refuses_without_losing_live_pending_custody(self):
++        self.fixture.state["context"]["host_capacity"] = 2
++        self.fixture.write_source()
+         frontier, process = self.begin_pending()
+         old = self.consumer.history_digest
+         terminal = self.result(frontier, "PASS", process.finish())
+@@ -625,5 +642,238 @@ class PendingSettlementCases(unittest.TestCase):
+         self.assert_joined()
+ 
+ 
++    def fresh_fixture(self):
++        fixture = support.CompletionCases()
++        fixture.setUp()
++        self.addCleanup(fixture.doCleanups)
++        return fixture
++
++    def test_pending_exclusions_reconsider_fitting_work_after_removal(self):
++        # Each case drives the actual consumer and one live harmless producer.
++        # The declared write/authority footprint grants no actual effect.
++        conflicts = (
++            ("resources", ["semantic:device"], "resources", ["semantic:device"]),
++            ("acceptance", ["semantic:scope"], "acceptance", ["semantic:scope"]),
++            ("authority", ["semantic:scope"], "authority", ["semantic:scope"]),
++            ("writes", ["path:inputs"], "reads", ["path:inputs/b"]),
++            ("reads", ["path:inputs/a"], "writes", ["path:inputs"]),
++            ("writes", ["path:output"], "writes", ["path:output/child"]),
++        )
++        for field, footprint, other_field, other in conflicts:
++            with self.subTest(held=field, candidate=other_field):
++                f = self.fresh_fixture()
++                f.state["context"]["host_capacity"] = 2
++                f.nodes[1][field] = footprint
++                f.nodes[2][other_field] = other
++                f.nodes.append(support.node("C", rank=2))
++                f.state["nodes"].append("C")
++                f.write_source()
++                issued = f.consumer.frontier()
++                self.assertEqual(issued["selected"], ["A", "C"])
++                worker = GatedProducer(f.run / "inputs/a", self.observations)
++                self.processes.append(worker)
++                pending = f.result(issued, "A", "PENDING", output=b"")
++                event = f.consumer.accept(issued, [pending], "JOIN",
++                                          expected_old=f.consumer.history_digest)
++                before = f.consumer.frontier()
++                self.assertEqual(before["selected"], ["C"])
++                self.assertEqual(before["deferred"]["B"], "CONFLICT")
++                self.assertEqual((before["active_occupancy"], before["free_capacity"]), (1, 1))
++                # Remove A's declaration and its required edge. Its captured
++                # footprint remains distinct from the current source census.
++                f.nodes[3]["requires"] = ["B"]
++                f.nodes = [n for n in f.nodes if n["id"] != "A"]
++                f.state["nodes"].remove("A")
++                f.state["event"]["subject"] = "ROOT"
++                (f.run / "tasks/A.md").unlink()
++                f.write_source()
++                after = f.consumer.frontier()
++                self.assertIsNone(worker.process.poll())
++                self.assertEqual(after["selected"], ["C"])
++                self.assertEqual(after["deferred"]["B"], "CONFLICT")
++                self.assertEqual((after["active_occupancy"], after["free_capacity"]), (1, 1))
++                self.snapshots[field + "-" + other_field] = dict(
++                    event=event, before=before, after=after)
++
++    def test_nonterminal_nonsuccess_cannot_overwrite_after_input_drift(self):
++        for status in ("FAIL", "PARTIAL", "NONVERDICT", "INTERRUPTED", "TRANSPORT_FAILURE"):
++            with self.subTest(status=status):
++                f = self.fresh_fixture()
++                f.state["context"]["host_capacity"] = 2
++                f.nodes[1]["logical_delivery"] = "same-delivery"
++                f.write_source()
++                issued = f.consumer.frontier()
++                result = dict(f.result(issued, "A", status, output=b""), terminal=False)
++                event = f.consumer.accept(issued, [result], "JOIN",
++                                          expected_old=f.consumer.history_digest)
++                before = (f.root / "journal/history.json").read_bytes()
++                (f.run / "inputs/a").write_text("changed while unresolved\n")
++                f.nodes.append(support.node("RETRY", reads=["path:inputs/a"],
++                                           logical_delivery="same-delivery", rank=9))
++                f.state["nodes"].append("RETRY")
++                f.write_source()
++                current = f.consumer.frontier()
++                self.assertEqual(current["states"]["A"], "BLOCKED")
++                self.assertEqual(current["states"]["RETRY"], "BLOCKED")
++                self.assertEqual(current["selected"], ["B"])
++                self.assertEqual((current["active_occupancy"], current["free_capacity"]), (1, 1))
++                with self.assertRaises(self.owner.CompletionError):
++                    f.consumer.accept(issued, [dict(result, terminal=True)], "JOIN",
++                                      expected_old=f.consumer.history_digest)
++                self.assertEqual((f.root / "journal/history.json").read_bytes(), before)
++                self.snapshots[status] = dict(event=event, current=current)
++
++    def test_terminal_partial_releases_capacity_without_join_success(self):
++        issued, worker = self.begin_pending()
++        partial = self.result(issued, "PARTIAL", worker.finish())
++        self.consumer.accept(issued, [partial], "JOIN", expected_old=self.consumer.history_digest)
++        current = self.consumer.frontier()
++        self.assertEqual((current["active_occupancy"], current["free_capacity"]), (0, 1))
++        self.assertEqual(current["selected"], ["B"])
++        self.complete_b()
++        joined = self.consumer.join("JOIN", expected_old=self.consumer.history_digest)
++        self.assertEqual(joined["status"], "NONVERDICT")
++        self.assertFalse(joined["native_dispatch_authorized"])
++        self.snapshots.update(released=current, partial_join=joined)
++
++    def test_recovery_does_not_discharge_pending_from_terminal_history(self):
++        issued, worker = self.begin_pending()
++        terminal = self.result(issued, "PASS", worker.finish())
++        self.consumer.accept(issued, [terminal], "JOIN", expected_old=self.consumer.history_digest)
++        self.assertEqual(self.consumer.frontier()["active_occupancy"], 0)
++        self.consumer.close()
++        with self.owner.CompletionContract(self.run, self.root / "journal") as recovered:
++            current = recovered.frontier()
++            self.assertEqual((current["active_occupancy"], current["free_capacity"]), (1, 0))
++            self.assertEqual(current["selected"], [])
++            with self.assertRaises(self.owner.CompletionError):
++                recovered.accept(issued, [terminal], "JOIN", expected_old=recovered.history_digest)
++            self.snapshots["conservative_restart"] = current
++
++    def test_distinct_recovered_events_with_equal_dispatch_ids_do_not_collapse(self):
++        self.fixture.state["context"]["host_capacity"] = 3
++        self.fixture.write_source()
++        first, worker = self.begin_pending()
++        self.consumer.accept(first, [self.result(first, "PASS", worker.finish())], "JOIN",
++                             expected_old=self.consumer.history_digest)
++        (self.run / "inputs/a").write_text("intermediate\n")
++        middle = self.consumer.frontier()
++        self.consumer.accept(middle, [self.result(middle, "PASS", b"intermediate\n")], "JOIN",
++                             expected_old=self.consumer.history_digest)
++        (self.run / "inputs/a").write_text("a\n")
++        last, second_worker = self.begin_pending()
++        self.assertEqual(first["dispatch_id"], last["dispatch_id"])
++        pending_events = [e for e in self.history()["events"]
++                          if e["body"]["records"][0]["status"] == "PENDING"]
++        self.assertEqual(len(pending_events), 2)
++        self.assertNotEqual(pending_events[0]["digest"], pending_events[1]["digest"])
++        self.consumer.close()
++        with self.owner.CompletionContract(self.run, self.root / "journal") as recovered:
++            current = recovered.frontier()
++            self.assertIsNone(second_worker.process.poll())
++            self.assertEqual((current["active_occupancy"], current["free_capacity"]), (2, 1))
++            self.assertEqual(current["selected"], ["B"])
++            self.snapshots.update(distinct_pending_events=pending_events, recovered=current)
++
++    def test_changed_active_declaration_is_an_additional_reservation(self):
++        self.fixture.state["context"]["host_capacity"] = 3
++        self.fixture.write_source()
++        issued, worker = self.begin_pending()
++        self.fixture.nodes[1]["state"] = "ACTIVE"
++        self.fixture.write_source()
++        current = self.consumer.frontier()
++        self.assertIsNone(worker.process.poll())
++        self.assertEqual(current["states"]["A"], "ACTIVE")
++        self.assertEqual((current["active_occupancy"], current["free_capacity"]), (2, 1))
++        self.assertEqual(current["selected"], ["B"])
++        self.assert_refused_without_append(issued, [self.result(issued, "PASS", worker.finish())])
++        self.snapshots["ambiguous_active_reservation"] = current
++
++    def test_pure_overlay_holds_known_unresolved_outcomes_once(self):
++        for declared in ("OPEN", "ACTIVE"):
++            self.fixture.nodes[1]["state"] = declared
++            self.fixture.write_source()
++            graph = self.consumer.wg.read_native_run_v1(self.run)
++            for status in ("PENDING", "UNKNOWN", "RECOVERY_CUSTODY_UNVERIFIED"):
++                with self.subTest(declared=declared, status=status):
++                    current = self.consumer.wg.derive_completion_frontier_v1(
++                        graph, {"A": dict(status=status, digest="a" * 64)})
++                    self.assertEqual((current["active_occupancy"], current["free_capacity"]), (1, 0))
++                    self.assertEqual(current["selected"], [])
++                    self.assertEqual(current["authority"], "NONE")
++                    self.assertFalse(current["native_dispatch_authorized"])
++                    self.assertNotEqual(current["states"]["A"], "DONE")
++                    self.snapshots[declared + "-" + status] = current
++
++    def test_pending_minimum_demand_reserve_ceiling_and_read_read_control(self):
++        self.fixture.state["context"].update(host_capacity=4, reserve=1, operator_ceiling=2)
++        self.fixture.nodes[1]["resource_demand"] = 0
++        self.fixture.nodes[2]["reads"] = ["path:inputs/a"]
++        self.fixture.write_source()
++        issued, worker = self.begin_pending()
++        current = self.consumer.frontier()
++        self.assertIsNone(worker.process.poll())
++        self.assertEqual((current["capacity"], current["active_occupancy"], current["free_capacity"]), (2, 1, 1))
++        self.assertEqual(current["selected"], ["B"])
++        self.snapshots["minimum_and_read_read"] = current
++
++    def test_terminal_history_without_unresolved_occurrence_has_no_occupancy(self):
++        issued = self.consumer.frontier()
++        self.consumer.accept(issued, [self.result(issued, "FAIL")], "JOIN",
++                             expected_old=self.consumer.history_digest)
++        self.consumer.close()
++        with self.owner.CompletionContract(self.run, self.root / "journal") as recovered:
++            current = recovered.frontier()
++            self.assertEqual((current["active_occupancy"], current["free_capacity"]), (0, 1))
++            self.assertEqual(current["selected"], ["B"])
++            self.assertEqual(current["states"]["A"], "BLOCKED")
++            self.snapshots["terminal_only_restart"] = current
++
++
++    def test_relabelled_pending_node_keeps_captured_demand(self):
++        self.fixture.state["context"]["host_capacity"] = 3
++        self.fixture.nodes[1].update(resource_demand=2, logical_delivery="same-delivery")
++        self.fixture.write_source()
++        issued, worker = self.begin_pending()
++        self.fixture.nodes[3]["requires"] = ["B"]
++        self.fixture.nodes = [n for n in self.fixture.nodes if n["id"] != "A"]
++        self.fixture.nodes.append(support.node("RETRY", reads=["path:inputs/a"],
++            logical_delivery="same-delivery", resource_demand=0, rank=9))
++        self.fixture.state["nodes"].remove("A")
++        self.fixture.state["nodes"].append("RETRY")
++        self.fixture.state["event"]["subject"] = "ROOT"
++        (self.run / "tasks/A.md").unlink()
++        self.fixture.write_source()
++        current = self.consumer.frontier()
++        self.assertIsNone(worker.process.poll())
++        self.assertEqual(current["states"]["RETRY"], "BLOCKED")
++        self.assertEqual((current["active_occupancy"], current["free_capacity"]), (2, 1))
++        self.assertEqual(current["selected"], ["B"])
++        self.snapshots["relabelled_captured_demand"] = current
++
++    def test_removed_holder_occurrence_changes_dispatch_binding(self):
++        self.fixture.state["context"]["host_capacity"] = 2
++        self.fixture.write_source()
++        with self.owner.CompletionContract(self.run, self.root / "other-journal") as other:
++            first, second = self.consumer.frontier(), other.frontier()
++            self.assertEqual(first, second)
++            one = self.result(first, "PENDING")
++            two = dict(self.result(second, "PENDING"), independence_key="different-declared-producer")
++            self.consumer.accept(first, [one], "JOIN", expected_old=self.consumer.history_digest)
++            other.accept(second, [two], "JOIN", expected_old=other.history_digest)
++            self.fixture.nodes[3]["requires"] = ["B"]
++            self.fixture.nodes = [n for n in self.fixture.nodes if n["id"] != "A"]
++            self.fixture.state["nodes"].remove("A")
++            self.fixture.state["event"]["subject"] = "ROOT"
++            (self.run / "tasks/A.md").unlink()
++            self.fixture.write_source()
++            one, two = self.consumer.frontier(), other.frontier()
++            self.assertEqual(one["graph_digest"], two["graph_digest"])
++            self.assertEqual(one["selected"], two["selected"])
++            self.assertEqual(one["active_occupancy"], two["active_occupancy"])
++            self.assertNotEqual(one["dispatch_id"], two["dispatch_id"])
++            self.snapshots.update(first_occurrence=one, second_occurrence=two)
++
++
+ if __name__ == "__main__":
+     unittest.main()
+diff --git a/tests/work-graph-process-delivery-cases.py b/tests/work-graph-process-delivery-cases.py
+index fef75f11..097a14a0 100644
+--- a/tests/work-graph-process-delivery-cases.py
++++ b/tests/work-graph-process-delivery-cases.py
+@@ -96,13 +96,13 @@ class ProcessDeliveryCases(unittest.TestCase):
+                         evidence_digest=None) for name in producers]
+         self.snapshots["original_pending_event"] = self.c.accept(
+             frontier, results, "JOIN", expected_old=self.c.history_digest)
+-        for name in producers:
+-            self.node(name)["state"] = "ACTIVE"
+-        # These are explicit test-owned source declarations, not a native roster.
+-        self.fixture.write_source()
+-        active, unused = self.fresh("both_active")
++        # Accepted occurrences retain the actual pending workers' reservations.
++        # A later ACTIVE declaration would be an additional unproved occurrence.
++        active, unused = self.fresh("both_pending")
+         self.assertEqual(active["active_occupancy"], 2)
+-        self.assertEqual([active["states"][name] for name in producers], ["ACTIVE", "ACTIVE"])
++        self.assertEqual([active["states"][name] for name in producers], ["BLOCKED", "BLOCKED"])
++        for name in producers:
++            self.assertEqual(active["blocked"][name], ["COMPLETION_PENDING"])
+         return frontier, producers
+ 
+     def return_process(self, frontier, name, producer, *, other_alive=None):
+@@ -112,10 +112,7 @@ class ProcessDeliveryCases(unittest.TestCase):
+         if other_alive:
+             self.observe_alive(name + "_finished_while_other_alive", other_alive)
+         self.assertEqual(producer.process.returncode, 0)
+-        self.node(name)["state"] = "OPEN"
+-        self.fixture.write_source()
+-        # Restore the finished producer's original declaration before using its
+-        # original pending dispatch. ACTIVE source drift is never ignored.
++        # Settle the original accepted occurrence without source-state rewrites.
+         result = self.fixture.result(frontier, name, output=output)
+         event = self.c.accept(frontier, [result], "JOIN", expected_old=self.c.history_digest)
+         self.snapshots[name + "_terminal_event"] = event
+@@ -156,9 +153,10 @@ class ProcessDeliveryCases(unittest.TestCase):
+         self.configure_processes()
+         frontier, producers = self.begin_pair()
+         self.return_process(frontier, "A", producers["A"], other_alive={"B": producers["B"]})
+-        partial, unused = self.fresh("one_finished_one_active")
++        partial, unused = self.fresh("one_finished_one_pending")
+         self.assertEqual(partial["states"]["A"], "DONE")
+-        self.assertEqual(partial["states"]["B"], "ACTIVE")
++        self.assertEqual(partial["states"]["B"], "BLOCKED")
++        self.assertEqual(partial["blocked"]["B"], ["COMPLETION_PENDING"])
+         self.assertEqual(partial["active_occupancy"], 1)
+         self.assertEqual(partial["free_capacity"], 1)
+         self.assertEqual(partial["selected"], ["PREP"])

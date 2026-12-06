@@ -1,0 +1,87 @@
+{
+  "commit": "aaa49c36a764702f6d3b80cfbcbe878e15fe1aab",
+  "tree": "5596ee299e7bfd018a93403aae245df9b294a4c7",
+  "parents": [
+    "3fdac388cc1b1c8d870b6b861c6086f79885cedc",
+    "a2353970ac71959cf1dd3b4f5df89318ce9e0a33"
+  ],
+  "current_r0034": "a2353970ac71959cf1dd3b4f5df89318ce9e0a33",
+  "current_bwp": "e980e08352615922ce60417ac2a9fb1489fc968e",
+  "final_changed_paths_from_r0034": [
+    "fixtures/census-discipline/cases.json",
+    "scripts/native-join-completion.py",
+    "scripts/work-graph-completion.py",
+    "skills/implementaudit/scripts/compile-work-graph.py",
+    "skills/implementaudit/scripts/validate-phase.sh",
+    "source-peers/route-graph/SOURCE_MANIFEST.json",
+    "source-peers/route-graph/skills/implementaudit/scripts/compile-work-graph.py",
+    "tests/work-graph-completion-cases.py",
+    "tests/work-graph-pending-settlement-cases.py",
+    "tests/work-graph-process-delivery-cases.py"
+  ],
+  "actual_delta_from_tested_diagnostic": [
+    "fixtures/canonical-state-rotation/canonical_reader_test.py",
+    "tests/composite-source-cases.py",
+    "tests/shell_companion_source_custody.py"
+  ],
+  "all_three_fixture_bytes_equal_latest_r0034": true,
+  "identical_qualification_owners_and_programs": [
+    {
+      "path": "scripts/native-join-completion.py",
+      "bytes": 25841,
+      "sha256": "606310094594aa426030197141cc339885c9a445c67656f32da5021526854da4"
+    },
+    {
+      "path": "skills/implementaudit/scripts/compile-work-graph.py",
+      "bytes": 262110,
+      "sha256": "5059ad9a7e431359aff398e11b200c2d9a211071d08e9be20129c5e5b6ad49d4"
+    },
+    {
+      "path": "source-peers/route-graph/SOURCE_MANIFEST.json",
+      "bytes": 19823,
+      "sha256": "f0f5e7a80033572f7433c8d1bbc2f50603bb10e17a8d5698d14a4f9458157cf7"
+    },
+    {
+      "path": "source-peers/route-graph/skills/implementaudit/scripts/compile-work-graph.py",
+      "bytes": 262110,
+      "sha256": "e3607d410b17175e95c1ac35d3790c3beea2b72ad3fb67f599ec4e2933b0cf3b"
+    },
+    {
+      "path": "scripts/work-graph-completion.py",
+      "bytes": 33317,
+      "sha256": "8bd3a8db727180a6abb3867023700be67b80b7f43a4b1c43fdf8fe5f33931672"
+    },
+    {
+      "path": "skills/implementaudit/scripts/validate-phase.sh",
+      "bytes": 44605,
+      "sha256": "cf7726b39cadccc30afe5e07deebe889144bb34bcbc5f4337c6b35ac32151975"
+    },
+    {
+      "path": "tests/native-work-graph-cases.py",
+      "bytes": 45112,
+      "sha256": "58fa5f5f5c4b6fc43e7a6d645ebe4f6a4eeda340bf3562165bcecb62a41f3043"
+    },
+    {
+      "path": "tests/work-graph-completion-cases.py",
+      "bytes": 31714,
+      "sha256": "c489d5024306b37f6854d829eb9f240e05d8815810d9dd46ea8ed72e2c68e4ff"
+    },
+    {
+      "path": "tests/work-graph-pending-settlement-cases.py",
+      "bytes": 47584,
+      "sha256": "5a4108331c0b6dec010ba2b471cd12ae385f078329badecab4477849e1642432"
+    },
+    {
+      "path": "tests/work-graph-completion-transition-cases.py",
+      "bytes": 17612,
+      "sha256": "9c717174573e2ee9c9a82704b4bbc69d8f50642d4707a7656672d822827e613f"
+    },
+    {
+      "path": "tests/native-join-completion-cases.py",
+      "bytes": 8922,
+      "sha256": "fe8f2d4d99840c8de6b78b40357f6d12b8912f834ff999d5f2ef6abc2115c72a"
+    }
+  ],
+  "qualification_scope": "Existing focused observations belong to3fdac388; exact source/program identity transfer only, not rerun at final commit.",
+  "clean": true
+}

@@ -1,0 +1,34 @@
+[
+  {
+    "artifact": "IMPLEMENTAUDIT.plugin.zip",
+    "bytes": 652529,
+    "sha256": "cc1fd08686b1c3da438d48640e3442903b3144a2a108c52dc2ef8f02af3a112e",
+    "members": 77,
+    "source": {
+      "commit": "aaa49c36a764702f6d3b80cfbcbe878e15fe1aab",
+      "tree": "5596ee299e7bfd018a93403aae245df9b294a4c7",
+      "worktree_state": "clean"
+    },
+    "cap_bytes": 655360,
+    "reserve_bytes": 2000,
+    "maximum_after_reserve": 653360,
+    "margin_after_reserve": 831,
+    "inventory_sha256": "1e8c23bb88bdf096846a97391973d83724528eb4410c3ac39c2b7e7bbc9e6d28"
+  },
+  {
+    "artifact": "IMPLEMENTAUDIT.skill",
+    "bytes": 652945,
+    "sha256": "4738dfcc7d222f68684b31c346e4b8ed7ff5c24b64bf6adfe65e2b20ecb82297",
+    "members": 75,
+    "source": {
+      "commit": "aaa49c36a764702f6d3b80cfbcbe878e15fe1aab",
+      "tree": "5596ee299e7bfd018a93403aae245df9b294a4c7",
+      "worktree_state": "clean"
+    },
+    "cap_bytes": 655360,
+    "reserve_bytes": 2000,
+    "maximum_after_reserve": 653360,
+    "margin_after_reserve": 415,
+    "inventory_sha256": "10e9a3a9a00dd9a5fa345d87a4d6ed8db640f575a4689a65cc054093a9641c01"
+  }
+]

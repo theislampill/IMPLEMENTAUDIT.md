@@ -1,0 +1,7 @@
+{
+  "screened_text_files": 135,
+  "credential_pattern_hits": [],
+  "scope": "Current receiving text/JSON/log/patch contents only; public Git source bundles and archive artifacts received from reviewed source; no raw private account/rollback bytes included",
+  "bundle_members_read_back": 136,
+  "timestamp_utc": "2026-12-06T06:17:33.749516+00:00"
+}

@@ -1,0 +1,35 @@
+{
+  "source": "a2353970ac71959cf1dd3b4f5df89318ce9e0a33",
+  "tree": "735848bd56da61668e4feba5d5a217a0b1a6bac6",
+  "compared_source": "5d522f1d80a090a011922b2b2b7e77fcf02d7176",
+  "archive_cap": 655360,
+  "reserve": 2000,
+  "maximum_after_reserve": 653360,
+  "artifacts": [
+    {
+      "name": "IMPLEMENTAUDIT.plugin.zip",
+      "bytes": 652311,
+      "sha256": "796c336d62ff46226357a3cfe56d9bcf2f3e1fdd3905db62d7b01d2a84a06f00",
+      "members": 77,
+      "inventory_sha256": "4df95fbfc3317e614eab362c391e03f1e711a6ce48238ab4f9a714320fe622c3",
+      "noninventory_unchanged": 76,
+      "unchanged_comparison": "bytes, modes, ZIP metadata and raw compressed streams",
+      "margin_beyond_required_reserve": 1049,
+      "prior_sha256": "cd30fadafe1882cd633a7b92d7a38b561123af8324c242fde3eddbeb46eb6d49",
+      "inventory_only_change": "clean source commit and tree"
+    },
+    {
+      "name": "IMPLEMENTAUDIT.skill",
+      "bytes": 652721,
+      "sha256": "49c6ac179438aef5b7b3fe04b099335ffb36df0f7d13c27310206c536e64e640",
+      "members": 75,
+      "inventory_sha256": "a8e364cf914928afcabc24339dc4bc130e188e563a52bc2e0c1f248f887fbb43",
+      "noninventory_unchanged": 74,
+      "unchanged_comparison": "bytes, modes, ZIP metadata and raw compressed streams",
+      "margin_beyond_required_reserve": 639,
+      "prior_sha256": "2b4034e6d7450e6cb3f02301c315f8b525d6eda19db14aef2c681977cb030c4e",
+      "inventory_only_change": "clean source commit and tree"
+    }
+  ],
+  "scope": "Built artifacts only; no account installation or operational authority"
+}
