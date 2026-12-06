@@ -76,7 +76,49 @@ expect_fail fixtures/commit-message/andon-not-applicable-linkage-FAIL.md \
 expect_pass fixtures/commit-message/linkage-ledger-row-PASS.md --ledger-linked
 expect_pass fixtures/commit-message/linkage-andon-PASS.md --ledger-linked
 expect_pass fixtures/commit-message/occurrences-anchor-PASS.md
+expect_pass fixtures/commit-message/occurrences-zero-anchor-PASS.md --ledger-linked
+expect_pass fixtures/commit-message/ordinary-command-anchor-PASS.md --ledger-linked
+expect_pass fixtures/commit-message/named-check-anchor-PASS.md --ledger-linked
+expect_pass fixtures/commit-message/command-arguments-anchor-PASS.md --ledger-linked
+expect_pass fixtures/commit-message/command-path-anchor-PASS.md --ledger-linked
+expect_pass fixtures/commit-message/command-url-argument-PASS.md --ledger-linked
+expect_pass fixtures/commit-message/named-check-url-argument-PASS.md --ledger-linked
+expect_pass fixtures/commit-message/command-colon-anchor-PASS.md --ledger-linked
+expect_pass fixtures/commit-message/command-placeholder-argument-PASS.md --ledger-linked
+expect_pass fixtures/commit-message/command-option-anchor-PASS.md --ledger-linked
+expect_pass fixtures/commit-message/command-path-hyphen-PASS.md --ledger-linked
+expect_pass fixtures/commit-message/command-option-value-PASS.md --ledger-linked
+expect_fail fixtures/commit-message/command-name-missing-FAIL.md \
+  'repo-state: commit-message Class B requires an evidence anchor'
+expect_fail fixtures/commit-message/command-name-placeholder-FAIL.md \
+  'repo-state: commit-message Class B requires an evidence anchor'
+expect_fail fixtures/commit-message/command-name-na-FAIL.md \
+  'repo-state: commit-message Class B requires an evidence anchor'
+expect_fail fixtures/commit-message/command-template-placeholder-FAIL.md \
+  'repo-state: commit-message Class B requires an evidence anchor'
+expect_fail fixtures/commit-message/command-phrase-placeholder-FAIL.md \
+  'repo-state: commit-message Class B requires an evidence anchor'
+expect_fail fixtures/commit-message/command-placeholder-option-FAIL.md \
+  'repo-state: commit-message Class B requires an evidence anchor'
+expect_fail fixtures/commit-message/command-bare-option-FAIL.md \
+  'repo-state: commit-message Class B requires an evidence anchor'
+expect_fail fixtures/commit-message/command-bare-option-value-FAIL.md \
+  'repo-state: commit-message Class B requires an evidence anchor'
+expect_fail fixtures/commit-message/command-status-missing-FAIL.md \
+  'repo-state: commit-message Class B requires an evidence anchor'
+expect_fail fixtures/commit-message/command-status-ratio-FAIL.md \
+  'repo-state: commit-message Class B requires an evidence anchor'
+expect_fail fixtures/commit-message/command-url-not-anchor-FAIL.md \
+  'repo-state: commit-message Class B requires an evidence anchor'
+expect_fail fixtures/commit-message/command-url-fragment-not-anchor-FAIL.md \
+  'repo-state: commit-message Class B requires an evidence anchor'
+expect_fail fixtures/commit-message/command-url-fragment-option-FAIL.md \
+  'repo-state: commit-message Class B requires an evidence anchor'
+expect_fail fixtures/commit-message/occurrences-zero-ratio-FAIL.md \
+  'repo-state: commit-message Class B requires an evidence anchor'
+expect_fail fixtures/commit-message/occurrences-zero-decimal-FAIL.md \
+  'repo-state: commit-message Class B requires an evidence anchor'
 expect_pass fixtures/commit-message/named-anchor-PASS.md
 expect_pass fixtures/commit-message/hunk-anchor-PASS.md
 
-printf 'commit-message-contract: ok (28 fixtures)\n'
+printf 'commit-message-contract: ok (55 fixtures)\n'
