@@ -1,0 +1,23 @@
+{
+  "terminal_evidence_commit": "739d23cd828c3b96b9820435ae6ed6bd75c67a8d",
+  "records": [
+    {
+      "path": "/workspace/scratch/49f2d1b0b773/spr-completion/accepting/R-0046-SPR-L1-337-FINAL-ACCEPTING-RECORD.md",
+      "bytes": 16444,
+      "sha256": "a877f01a763ff123ae4200633fa01bd768c692a34cbc6e86d3e3a568eba0ef63",
+      "issue": 337
+    },
+    {
+      "path": "/workspace/scratch/49f2d1b0b773/spr-completion/accepting/R-0047-SPR-L2-338-FINAL-ACCEPTING-RECORD.md",
+      "bytes": 16553,
+      "sha256": "4761cb0e4021f24229e86b7da60c7610c10c3bd2aa8f39380642443e0b63b291",
+      "issue": 338
+    },
+    {
+      "path": "/workspace/scratch/49f2d1b0b773/spr-completion/accepting/R-0048-SPR-L3-339-FINAL-ACCEPTING-RECORD.md",
+      "bytes": 16543,
+      "sha256": "059897657cc0c5b5bb20c43cb5f28cf1a19cb33816c7a8e7edf0223ba37a0a2f",
+      "issue": 339
+    }
+  ]
+}

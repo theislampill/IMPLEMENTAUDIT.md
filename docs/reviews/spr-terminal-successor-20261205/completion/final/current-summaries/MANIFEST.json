@@ -1,0 +1,56 @@
+[
+  {
+    "kind": "issue",
+    "number": 337,
+    "path": "/workspace/scratch/49f2d1b0b773/spr-completion/current-summaries/issue-337-final-body.md",
+    "bytes": 56414,
+    "sha256": "e65008d8b8b0b0284c895e0dd8f35aef6d13192ebf8f57bab35ec01cee760f37",
+    "old_body_sha256": "8992dd2c49f28108cefc1a22896bc7c9823977ec1a3502280f0d4ccc5e328ac8",
+    "added_prefix_bytes": 880
+  },
+  {
+    "kind": "issue",
+    "number": 338,
+    "path": "/workspace/scratch/49f2d1b0b773/spr-completion/current-summaries/issue-338-final-body.md",
+    "bytes": 60819,
+    "sha256": "7f79e5214ceadce04412e5188666a08e8df30e273bf3a4222af7e98ea61b01ff",
+    "old_body_sha256": "92005669b0a3e4a2ff4fc72905e361d7c9fc62d7751d5290197d6fb7bf702707",
+    "added_prefix_bytes": 880
+  },
+  {
+    "kind": "issue",
+    "number": 339,
+    "path": "/workspace/scratch/49f2d1b0b773/spr-completion/current-summaries/issue-339-final-body.md",
+    "bytes": 65163,
+    "sha256": "7ce77e9a1248d0fe075f364e926e277d7d2755c510014ef0e26aaf346caec6d8",
+    "old_body_sha256": "2c45508fa0bb26f30dea448b4627a3c3301867763c0ab1343e7dbad433e027bd",
+    "added_prefix_bytes": 880
+  },
+  {
+    "kind": "pr",
+    "number": 333,
+    "path": "/workspace/scratch/49f2d1b0b773/spr-completion/current-summaries/pr-333-final-body.md",
+    "bytes": 19917,
+    "sha256": "1e0b709ab70ee9b051f226c686f8548a6c0e7f67aec1786112b922229e6e1fc0",
+    "old_body_sha256": "4c90af4c03d176d4a31159f0e210f75d8a6ef928eea4b5106a1ed9a5e9b0135e",
+    "added_prefix_bytes": 1024
+  },
+  {
+    "kind": "pr",
+    "number": 340,
+    "path": "/workspace/scratch/49f2d1b0b773/spr-completion/current-summaries/pr-340-final-body.md",
+    "bytes": 14892,
+    "sha256": "989ad4a907e2e365aa8fc6408ca5de04b96759116779aeb579d6b6ce5197fa7e",
+    "old_body_sha256": "0ed24782524f345608ef0d977e5fcd8ea0e55c6e7ebf7ab341ebc9d8a6a75cc2",
+    "added_prefix_bytes": 2271
+  },
+  {
+    "kind": "comment",
+    "number": 7442275159,
+    "path": "/workspace/scratch/49f2d1b0b773/spr-completion/current-summaries/comment-7442275159-final-body.md",
+    "bytes": 10896,
+    "sha256": "e6a5755ef35b01a5c4a2e5f2018d27bf22f51d1f7fffc3476131e513ee2458c0",
+    "old_body_sha256": "06a840c7f52e446d0e1ddc00dd8cf57ab8c8b52e8a52aacb61280f59a5b99f5e",
+    "added_prefix_bytes": 1068
+  }
+]

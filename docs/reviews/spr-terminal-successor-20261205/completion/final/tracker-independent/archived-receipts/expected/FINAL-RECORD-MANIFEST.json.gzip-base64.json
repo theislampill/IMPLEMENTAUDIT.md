@@ -1,0 +1,8 @@
+{
+  "encoding": "base64(gzip(original UTF-8 file bytes)); gzip mtime=0",
+  "original_name": "expected/FINAL-RECORD-MANIFEST.json",
+  "original_bytes": 864,
+  "original_sha256": "461b4406f8a282b04a12e4c76aaf51a65f6714b5007bd3cf7fb70082ce3ef58a",
+  "gzip_bytes": 407,
+  "payload_gzip_base64": "H4sIAAAAAAACA7XSUWsbMQwA4Pf8iiPPvZ1t2bK9t5J2o1C6kvVtjCLLcnOsSY6728Yo/e9zEthe8tKHghFYwpI+8MuiaZazjNt+R8+P8qvPsmN55P1228/Lj83SQ8wGOAcTGFLEFINRFhwJSsaUvWP0FPLy4tBpFN6PeaoPv9Vr07wcYy0MNG8O7brf+/HHNBBLN/FIM286G4vJOqnkPXTTMLZ1+PAsc7/fdcQsw9zvnrp1q5TF9uv9ur3VLYBvP93cXd62l6vV9f3Dzd3ndn29+rK++rA9rXKcmv7MclhGo7X2X3bakHF42IaC90Vp8gilaAMk1iiFAIWUrjYMjNEQWE6MEjCDADkMkkhJQfg/qZ+mn1Jb1sWOqdeL9/D7k99Uf3ib3zk447ceNSclVhldjDUmVmTymVBxLSmuB1I2RKFAhKDQGmtBVEJIJupz/vCO/nDyQ/XHN/rtOb9yMUSPzjMrdsmlZBRb4ORK/e5Fk46cKkkj1z8uXnJRxkAi8KTIlHP+ePLX+H3xuvgL3nzYqGADAAA="
+}

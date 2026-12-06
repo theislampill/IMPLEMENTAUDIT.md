@@ -1,0 +1,812 @@
+{
+  "scope": "Independent actual accepting-publication, completed closure, current-summary and complete tracker receiving. No new accepting authority or product qualification.",
+  "observed_from": "2026-12-06T04:51:59.961Z",
+  "observed_through": "2026-12-06T04:52:18.263Z",
+  "counts": {
+    "records": 339,
+    "issues": 172,
+    "pull_requests": 167,
+    "pages": [
+      100,
+      100,
+      100,
+      39
+    ],
+    "normalized_R_issues": 70,
+    "normalized_R_closed": 25,
+    "normalized_R_open": 45,
+    "all_issues_closed": 126,
+    "all_issues_open": 46
+  },
+  "acceptance_checks": [
+    {
+      "issue": 337,
+      "identifier": "R-0046",
+      "comment_id": 7451780602,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/337#issuecomment-7451780602",
+      "publisher": "theislampill",
+      "created_at": "2026-12-06T04:48:20Z",
+      "updated_at": "2026-12-06T04:48:20Z",
+      "bytes": 16444,
+      "sha256": "a877f01a763ff123ae4200633fa01bd768c692a34cbc6e86d3e3a568eba0ef63",
+      "exact_expected_body": true,
+      "actual_state": "closed",
+      "actual_state_reason": "completed",
+      "closed_at": "2026-12-06T04:48:40Z",
+      "new_comment_ids": [
+        7451780602
+      ],
+      "comment_count": 8,
+      "duplicate_exact_body_ids": [
+        7451780602
+      ]
+    },
+    {
+      "issue": 338,
+      "identifier": "R-0047",
+      "comment_id": 7451780996,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/338#issuecomment-7451780996",
+      "publisher": "theislampill",
+      "created_at": "2026-12-06T04:48:22Z",
+      "updated_at": "2026-12-06T04:48:22Z",
+      "bytes": 16553,
+      "sha256": "4761cb0e4021f24229e86b7da60c7610c10c3bd2aa8f39380642443e0b63b291",
+      "exact_expected_body": true,
+      "actual_state": "closed",
+      "actual_state_reason": "completed",
+      "closed_at": "2026-12-06T04:48:41Z",
+      "new_comment_ids": [
+        7451780996
+      ],
+      "comment_count": 7,
+      "duplicate_exact_body_ids": [
+        7451780996
+      ]
+    },
+    {
+      "issue": 339,
+      "identifier": "R-0048",
+      "comment_id": 7451781494,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339#issuecomment-7451781494",
+      "publisher": "theislampill",
+      "created_at": "2026-12-06T04:48:24Z",
+      "updated_at": "2026-12-06T04:48:24Z",
+      "bytes": 16543,
+      "sha256": "059897657cc0c5b5bb20c43cb5f28cf1a19cb33816c7a8e7edf0223ba37a0a2f",
+      "exact_expected_body": true,
+      "actual_state": "closed",
+      "actual_state_reason": "completed",
+      "closed_at": "2026-12-06T04:48:43Z",
+      "new_comment_ids": [
+        7451781494
+      ],
+      "comment_count": 12,
+      "duplicate_exact_body_ids": [
+        7451781494
+      ]
+    }
+  ],
+  "summary_checks": [
+    {
+      "kind": "issue",
+      "number": 337,
+      "exact_postimage": true,
+      "original_body_exact_suffix": true,
+      "prior": {
+        "bytes": 55534,
+        "sha256": "8992dd2c49f28108cefc1a22896bc7c9823977ec1a3502280f0d4ccc5e328ac8"
+      },
+      "actual": {
+        "bytes": 56414,
+        "sha256": "e65008d8b8b0b0284c895e0dd8f35aef6d13192ebf8f57bab35ec01cee760f37"
+      },
+      "added_prefix_bytes": 880,
+      "literal_current_header": "## Final SPR disposition — 5 December 2026"
+    },
+    {
+      "kind": "issue",
+      "number": 338,
+      "exact_postimage": true,
+      "original_body_exact_suffix": true,
+      "prior": {
+        "bytes": 59939,
+        "sha256": "92005669b0a3e4a2ff4fc72905e361d7c9fc62d7751d5290197d6fb7bf702707"
+      },
+      "actual": {
+        "bytes": 60819,
+        "sha256": "7f79e5214ceadce04412e5188666a08e8df30e273bf3a4222af7e98ea61b01ff"
+      },
+      "added_prefix_bytes": 880,
+      "literal_current_header": "## Final SPR disposition — 5 December 2026"
+    },
+    {
+      "kind": "issue",
+      "number": 339,
+      "exact_postimage": true,
+      "original_body_exact_suffix": true,
+      "prior": {
+        "bytes": 64283,
+        "sha256": "2c45508fa0bb26f30dea448b4627a3c3301867763c0ab1343e7dbad433e027bd"
+      },
+      "actual": {
+        "bytes": 65163,
+        "sha256": "7ce77e9a1248d0fe075f364e926e277d7d2755c510014ef0e26aaf346caec6d8"
+      },
+      "added_prefix_bytes": 880,
+      "literal_current_header": "## Final SPR disposition — 5 December 2026"
+    },
+    {
+      "kind": "pr",
+      "number": 333,
+      "exact_postimage": true,
+      "original_body_exact_suffix": true,
+      "prior": {
+        "bytes": 18893,
+        "sha256": "4c90af4c03d176d4a31159f0e210f75d8a6ef928eea4b5106a1ed9a5e9b0135e"
+      },
+      "actual": {
+        "bytes": 19917,
+        "sha256": "1e0b709ab70ee9b051f226c686f8548a6c0e7f67aec1786112b922229e6e1fc0"
+      },
+      "added_prefix_bytes": 1024,
+      "literal_current_header": "## Current retirement state — SPR successor integrated and accepted"
+    },
+    {
+      "kind": "pr",
+      "number": 340,
+      "exact_postimage": true,
+      "original_body_exact_suffix": true,
+      "prior": {
+        "bytes": 12621,
+        "sha256": "0ed24782524f345608ef0d977e5fcd8ea0e55c6e7ebf7ab341ebc9d8a6a75cc2"
+      },
+      "actual": {
+        "bytes": 14892,
+        "sha256": "989ad4a907e2e365aa8fc6408ca5de04b96759116779aeb579d6b6ce5197fa7e"
+      },
+      "added_prefix_bytes": 2271,
+      "literal_current_header": "## Current state — SPR qualified, accepted and manually closed"
+    },
+    {
+      "kind": "comment",
+      "number": 7442275159,
+      "exact_postimage": true,
+      "original_body_exact_suffix": true,
+      "prior": {
+        "bytes": 9828,
+        "sha256": "06a840c7f52e446d0e1ddc00dd8cf57ab8c8b52e8a52aacb61280f59a5b99f5e"
+      },
+      "actual": {
+        "bytes": 10896,
+        "sha256": "e6a5755ef35b01a5c4a2e5f2018d27bf22f51d1f7fffc3476131e513ee2458c0"
+      },
+      "added_prefix_bytes": 1068,
+      "literal_current_header": "## Final successor disposition — 5 December 2026"
+    }
+  ],
+  "prior_comment_checks": [
+    {
+      "issue": 337,
+      "id": 7441218583,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/337#issuecomment-7441218583",
+      "rule": "exact_unchanged_body",
+      "preserved": true,
+      "prior": {
+        "bytes": 37058,
+        "sha256": "59b7fae141b9a87b87ef0e39d7a1b6ea6492c685195577414cc9663fb2a0c62f"
+      },
+      "current": {
+        "bytes": 37058,
+        "sha256": "59b7fae141b9a87b87ef0e39d7a1b6ea6492c685195577414cc9663fb2a0c62f"
+      }
+    },
+    {
+      "issue": 337,
+      "id": 7441218863,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/337#issuecomment-7441218863",
+      "rule": "exact_unchanged_body",
+      "preserved": true,
+      "prior": {
+        "bytes": 40350,
+        "sha256": "73dbcb800ffb0caed3685edca4269bf2b871acd5105e46e5a1d7db9555ffdf96"
+      },
+      "current": {
+        "bytes": 40350,
+        "sha256": "73dbcb800ffb0caed3685edca4269bf2b871acd5105e46e5a1d7db9555ffdf96"
+      }
+    },
+    {
+      "issue": 337,
+      "id": 7441219188,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/337#issuecomment-7441219188",
+      "rule": "exact_unchanged_body",
+      "preserved": true,
+      "prior": {
+        "bytes": 53796,
+        "sha256": "bb0f116785b69702cf45da5cf52d8590923aba07c7940c84b1e627fa75cc3da3"
+      },
+      "current": {
+        "bytes": 53796,
+        "sha256": "bb0f116785b69702cf45da5cf52d8590923aba07c7940c84b1e627fa75cc3da3"
+      }
+    },
+    {
+      "issue": 337,
+      "id": 7441219545,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/337#issuecomment-7441219545",
+      "rule": "exact_unchanged_body",
+      "preserved": true,
+      "prior": {
+        "bytes": 53910,
+        "sha256": "0dacffe32c9fd68e052e1cac900e1b2cc05f8ef19fb5fbdc12e91c77bd4deb87"
+      },
+      "current": {
+        "bytes": 53910,
+        "sha256": "0dacffe32c9fd68e052e1cac900e1b2cc05f8ef19fb5fbdc12e91c77bd4deb87"
+      }
+    },
+    {
+      "issue": 337,
+      "id": 7441219987,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/337#issuecomment-7441219987",
+      "rule": "exact_unchanged_body",
+      "preserved": true,
+      "prior": {
+        "bytes": 54559,
+        "sha256": "7cc2cb35f80e5774ca9a745ec70dd651d95209b342ec8ab2739027a013f6d469"
+      },
+      "current": {
+        "bytes": 54559,
+        "sha256": "7cc2cb35f80e5774ca9a745ec70dd651d95209b342ec8ab2739027a013f6d469"
+      }
+    },
+    {
+      "issue": 337,
+      "id": 7441220399,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/337#issuecomment-7441220399",
+      "rule": "exact_unchanged_body",
+      "preserved": true,
+      "prior": {
+        "bytes": 41661,
+        "sha256": "dceb59011d52ac3ac11292b187dc414fac803e3d13ff82e5f0bbe6f3a080b330"
+      },
+      "current": {
+        "bytes": 41661,
+        "sha256": "dceb59011d52ac3ac11292b187dc414fac803e3d13ff82e5f0bbe6f3a080b330"
+      }
+    },
+    {
+      "issue": 337,
+      "id": 7441220697,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/337#issuecomment-7441220697",
+      "rule": "exact_unchanged_body",
+      "preserved": true,
+      "prior": {
+        "bytes": 21052,
+        "sha256": "db0849b042488b40e6e7fd57f1cedc0f99a898f4a6cd815b1e211ab8ce5549ae"
+      },
+      "current": {
+        "bytes": 21052,
+        "sha256": "db0849b042488b40e6e7fd57f1cedc0f99a898f4a6cd815b1e211ab8ce5549ae"
+      }
+    },
+    {
+      "issue": 338,
+      "id": 7441265273,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/338#issuecomment-7441265273",
+      "rule": "exact_unchanged_body",
+      "preserved": true,
+      "prior": {
+        "bytes": 32801,
+        "sha256": "b3f2e76ce53ac5d3e3856066d4b6e39cf1ee67316d0edca627a19784b2ce90ef"
+      },
+      "current": {
+        "bytes": 32801,
+        "sha256": "b3f2e76ce53ac5d3e3856066d4b6e39cf1ee67316d0edca627a19784b2ce90ef"
+      }
+    },
+    {
+      "issue": 338,
+      "id": 7441265907,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/338#issuecomment-7441265907",
+      "rule": "exact_unchanged_body",
+      "preserved": true,
+      "prior": {
+        "bytes": 57925,
+        "sha256": "bbbc64f7a4f46be769d5209c28257ddea2470e713fff0d29db8948c3a002e992"
+      },
+      "current": {
+        "bytes": 57925,
+        "sha256": "bbbc64f7a4f46be769d5209c28257ddea2470e713fff0d29db8948c3a002e992"
+      }
+    },
+    {
+      "issue": 338,
+      "id": 7441266517,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/338#issuecomment-7441266517",
+      "rule": "exact_unchanged_body",
+      "preserved": true,
+      "prior": {
+        "bytes": 42317,
+        "sha256": "c10f070dae8adfe17efb6e400ba3ee6b18dc55cb0168c91ef31270bb5af2970c"
+      },
+      "current": {
+        "bytes": 42317,
+        "sha256": "c10f070dae8adfe17efb6e400ba3ee6b18dc55cb0168c91ef31270bb5af2970c"
+      }
+    },
+    {
+      "issue": 338,
+      "id": 7441267041,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/338#issuecomment-7441267041",
+      "rule": "exact_unchanged_body",
+      "preserved": true,
+      "prior": {
+        "bytes": 26364,
+        "sha256": "ae29cd66a3ac7cc318d5940745e5763773196ffde788893440ef317bcc78b0aa"
+      },
+      "current": {
+        "bytes": 26364,
+        "sha256": "ae29cd66a3ac7cc318d5940745e5763773196ffde788893440ef317bcc78b0aa"
+      }
+    },
+    {
+      "issue": 338,
+      "id": 7441267600,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/338#issuecomment-7441267600",
+      "rule": "exact_unchanged_body",
+      "preserved": true,
+      "prior": {
+        "bytes": 19089,
+        "sha256": "272a5eb9e22a086b1a525670af8b1dece021c9c2026d926771f7aeb69f3a489f"
+      },
+      "current": {
+        "bytes": 19089,
+        "sha256": "272a5eb9e22a086b1a525670af8b1dece021c9c2026d926771f7aeb69f3a489f"
+      }
+    },
+    {
+      "issue": 338,
+      "id": 7441268162,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/338#issuecomment-7441268162",
+      "rule": "exact_unchanged_body",
+      "preserved": true,
+      "prior": {
+        "bytes": 33207,
+        "sha256": "15420eef34b2249243ebcf77e8a23b706e99154436016dbc409e5205e60475d8"
+      },
+      "current": {
+        "bytes": 33207,
+        "sha256": "15420eef34b2249243ebcf77e8a23b706e99154436016dbc409e5205e60475d8"
+      }
+    },
+    {
+      "issue": 339,
+      "id": 7441298209,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339#issuecomment-7441298209",
+      "rule": "exact_unchanged_body",
+      "preserved": true,
+      "prior": {
+        "bytes": 51042,
+        "sha256": "845dceb6af7c5afb1c0418dee7cf98a53abfe8cb4e23a8f9f466d1d65fc7a33b"
+      },
+      "current": {
+        "bytes": 51042,
+        "sha256": "845dceb6af7c5afb1c0418dee7cf98a53abfe8cb4e23a8f9f466d1d65fc7a33b"
+      }
+    },
+    {
+      "issue": 339,
+      "id": 7441299103,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339#issuecomment-7441299103",
+      "rule": "exact_unchanged_body",
+      "preserved": true,
+      "prior": {
+        "bytes": 57779,
+        "sha256": "3d29b27862c92f7392a1106f711126a468379a130631946291b10ea3f382d96f"
+      },
+      "current": {
+        "bytes": 57779,
+        "sha256": "3d29b27862c92f7392a1106f711126a468379a130631946291b10ea3f382d96f"
+      }
+    },
+    {
+      "issue": 339,
+      "id": 7441299778,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339#issuecomment-7441299778",
+      "rule": "exact_unchanged_body",
+      "preserved": true,
+      "prior": {
+        "bytes": 41392,
+        "sha256": "9992ae48a481b2a82c86cc4b30b1bed60d97d30b668c149c64ae3601879766cc"
+      },
+      "current": {
+        "bytes": 41392,
+        "sha256": "9992ae48a481b2a82c86cc4b30b1bed60d97d30b668c149c64ae3601879766cc"
+      }
+    },
+    {
+      "issue": 339,
+      "id": 7441300353,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339#issuecomment-7441300353",
+      "rule": "exact_unchanged_body",
+      "preserved": true,
+      "prior": {
+        "bytes": 47338,
+        "sha256": "edc6d126c24a3f34834c82346c14af9f7a49f39625f2c00a1e6ee04a03152f65"
+      },
+      "current": {
+        "bytes": 47338,
+        "sha256": "edc6d126c24a3f34834c82346c14af9f7a49f39625f2c00a1e6ee04a03152f65"
+      }
+    },
+    {
+      "issue": 339,
+      "id": 7441300967,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339#issuecomment-7441300967",
+      "rule": "exact_unchanged_body",
+      "preserved": true,
+      "prior": {
+        "bytes": 17665,
+        "sha256": "b05e5c6ff2b12862f8cbca30889c1664602519d2a9ac0a407c681ca9a72205d4"
+      },
+      "current": {
+        "bytes": 17665,
+        "sha256": "b05e5c6ff2b12862f8cbca30889c1664602519d2a9ac0a407c681ca9a72205d4"
+      }
+    },
+    {
+      "issue": 339,
+      "id": 7441301591,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339#issuecomment-7441301591",
+      "rule": "exact_unchanged_body",
+      "preserved": true,
+      "prior": {
+        "bytes": 20915,
+        "sha256": "b47cfda63e3fb00ad9d47af4bfb7db038df3f6dced7c2cb9dbb2566f43a617b8"
+      },
+      "current": {
+        "bytes": 20915,
+        "sha256": "b47cfda63e3fb00ad9d47af4bfb7db038df3f6dced7c2cb9dbb2566f43a617b8"
+      }
+    },
+    {
+      "issue": 339,
+      "id": 7441302237,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339#issuecomment-7441302237",
+      "rule": "exact_unchanged_body",
+      "preserved": true,
+      "prior": {
+        "bytes": 31474,
+        "sha256": "7b2b923516d9afe3a2cbb71f6b9efa8051fb2bc8ffa91a47e7467f6ebb5bcfe9"
+      },
+      "current": {
+        "bytes": 31474,
+        "sha256": "7b2b923516d9afe3a2cbb71f6b9efa8051fb2bc8ffa91a47e7467f6ebb5bcfe9"
+      }
+    },
+    {
+      "issue": 339,
+      "id": 7441302825,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339#issuecomment-7441302825",
+      "rule": "exact_unchanged_body",
+      "preserved": true,
+      "prior": {
+        "bytes": 39985,
+        "sha256": "c2daf38a1f54d2b124225cdd2b2a4eecfab5957a473284a44d2232736ec7b564"
+      },
+      "current": {
+        "bytes": 39985,
+        "sha256": "c2daf38a1f54d2b124225cdd2b2a4eecfab5957a473284a44d2232736ec7b564"
+      }
+    },
+    {
+      "issue": 339,
+      "id": 7441327966,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339#issuecomment-7441327966",
+      "rule": "exact_unchanged_body",
+      "preserved": true,
+      "prior": {
+        "bytes": 5655,
+        "sha256": "6fa1f76a0fc47cade5bf15c61db721b8b2a2db38dc2d2f032f77c0a22d3e0aff"
+      },
+      "current": {
+        "bytes": 5655,
+        "sha256": "6fa1f76a0fc47cade5bf15c61db721b8b2a2db38dc2d2f032f77c0a22d3e0aff"
+      }
+    },
+    {
+      "issue": 339,
+      "id": 7441470625,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339#issuecomment-7441470625",
+      "rule": "exact_unchanged_body",
+      "preserved": true,
+      "prior": {
+        "bytes": 2554,
+        "sha256": "c74a7ce8777d8eddb7820979644dd0f5f7ff847ec487ef89a3e7ddcd069b56a2"
+      },
+      "current": {
+        "bytes": 2554,
+        "sha256": "c74a7ce8777d8eddb7820979644dd0f5f7ff847ec487ef89a3e7ddcd069b56a2"
+      }
+    },
+    {
+      "issue": 339,
+      "id": 7442275159,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339#issuecomment-7442275159",
+      "rule": "declared_additive_prefix_exact_prior_suffix",
+      "preserved": true,
+      "prior": {
+        "bytes": 9828,
+        "sha256": "06a840c7f52e446d0e1ddc00dd8cf57ab8c8b52e8a52aacb61280f59a5b99f5e"
+      },
+      "current": {
+        "bytes": 10896,
+        "sha256": "e6a5755ef35b01a5c4a2e5f2018d27bf22f51d1f7fffc3476131e513ee2458c0"
+      }
+    }
+  ],
+  "allocation_tuple_matches": true,
+  "state_deltas": [
+    {
+      "identifier": "R-0046",
+      "issue": 337,
+      "before": "open",
+      "after": "closed",
+      "state_reason": "completed",
+      "closed_at": "2026-12-06T04:48:40Z"
+    },
+    {
+      "identifier": "R-0047",
+      "issue": 338,
+      "before": "open",
+      "after": "closed",
+      "state_reason": "completed",
+      "closed_at": "2026-12-06T04:48:41Z"
+    },
+    {
+      "identifier": "R-0048",
+      "issue": 339,
+      "before": "open",
+      "after": "closed",
+      "state_reason": "completed",
+      "closed_at": "2026-12-06T04:48:43Z"
+    }
+  ],
+  "body_deltas": [
+    {
+      "identifier": "R-0046",
+      "issue": 337,
+      "prior_sha256": "8992dd2c49f28108cefc1a22896bc7c9823977ec1a3502280f0d4ccc5e328ac8",
+      "current_sha256": "e65008d8b8b0b0284c895e0dd8f35aef6d13192ebf8f57bab35ec01cee760f37"
+    },
+    {
+      "identifier": "R-0047",
+      "issue": 338,
+      "prior_sha256": "92005669b0a3e4a2ff4fc72905e361d7c9fc62d7751d5290197d6fb7bf702707",
+      "current_sha256": "7f79e5214ceadce04412e5188666a08e8df30e273bf3a4222af7e98ea61b01ff"
+    },
+    {
+      "identifier": "R-0048",
+      "issue": 339,
+      "prior_sha256": "2c45508fa0bb26f30dea448b4627a3c3301867763c0ab1343e7dbad433e027bd",
+      "current_sha256": "7ce77e9a1248d0fe075f364e926e277d7d2755c510014ef0e26aaf346caec6d8"
+    }
+  ],
+  "all_tracker_deltas": [
+    {
+      "number": 327,
+      "type": "pull_request",
+      "changes": {
+        "comments": {
+          "before": 11,
+          "after": 12
+        },
+        "updated_at": {
+          "before": "2026-12-05T21:59:04Z",
+          "after": "2026-12-06T04:45:08Z"
+        }
+      }
+    },
+    {
+      "number": 329,
+      "type": "pull_request",
+      "changes": {
+        "comments": {
+          "before": 64,
+          "after": 65
+        },
+        "updated_at": {
+          "before": "2026-12-05T21:59:15Z",
+          "after": "2026-12-06T04:45:06Z"
+        }
+      }
+    },
+    {
+      "number": 333,
+      "type": "pull_request",
+      "changes": {
+        "updated_at": {
+          "before": "2026-12-05T19:40:10Z",
+          "after": "2026-12-06T04:51:11Z"
+        },
+        "body": {
+          "before": {
+            "bytes": 18893,
+            "sha256": "4c90af4c03d176d4a31159f0e210f75d8a6ef928eea4b5106a1ed9a5e9b0135e"
+          },
+          "after": {
+            "bytes": 19917,
+            "sha256": "1e0b709ab70ee9b051f226c686f8548a6c0e7f67aec1786112b922229e6e1fc0"
+          }
+        }
+      }
+    },
+    {
+      "number": 335,
+      "type": "pull_request",
+      "changes": {
+        "comments": {
+          "before": 19,
+          "after": 20
+        },
+        "updated_at": {
+          "before": "2026-12-05T23:45:56Z",
+          "after": "2026-12-06T04:45:05Z"
+        }
+      }
+    },
+    {
+      "number": 337,
+      "type": "issue",
+      "changes": {
+        "state": {
+          "before": "open",
+          "after": "closed"
+        },
+        "state_reason": {
+          "before": null,
+          "after": "completed"
+        },
+        "comments": {
+          "before": 7,
+          "after": 8
+        },
+        "updated_at": {
+          "before": "2026-12-05T18:48:25Z",
+          "after": "2026-12-06T04:51:04Z"
+        },
+        "closed_at": {
+          "before": null,
+          "after": "2026-12-06T04:48:40Z"
+        },
+        "body": {
+          "before": {
+            "bytes": 55534,
+            "sha256": "8992dd2c49f28108cefc1a22896bc7c9823977ec1a3502280f0d4ccc5e328ac8"
+          },
+          "after": {
+            "bytes": 56414,
+            "sha256": "e65008d8b8b0b0284c895e0dd8f35aef6d13192ebf8f57bab35ec01cee760f37"
+          }
+        }
+      }
+    },
+    {
+      "number": 338,
+      "type": "issue",
+      "changes": {
+        "state": {
+          "before": "open",
+          "after": "closed"
+        },
+        "state_reason": {
+          "before": null,
+          "after": "completed"
+        },
+        "comments": {
+          "before": 6,
+          "after": 7
+        },
+        "updated_at": {
+          "before": "2026-12-05T18:48:26Z",
+          "after": "2026-12-06T04:51:07Z"
+        },
+        "closed_at": {
+          "before": null,
+          "after": "2026-12-06T04:48:41Z"
+        },
+        "body": {
+          "before": {
+            "bytes": 59939,
+            "sha256": "92005669b0a3e4a2ff4fc72905e361d7c9fc62d7751d5290197d6fb7bf702707"
+          },
+          "after": {
+            "bytes": 60819,
+            "sha256": "7f79e5214ceadce04412e5188666a08e8df30e273bf3a4222af7e98ea61b01ff"
+          }
+        }
+      }
+    },
+    {
+      "number": 339,
+      "type": "issue",
+      "changes": {
+        "state": {
+          "before": "open",
+          "after": "closed"
+        },
+        "state_reason": {
+          "before": null,
+          "after": "completed"
+        },
+        "comments": {
+          "before": 11,
+          "after": 12
+        },
+        "updated_at": {
+          "before": "2026-12-05T19:41:15Z",
+          "after": "2026-12-06T04:51:15Z"
+        },
+        "closed_at": {
+          "before": null,
+          "after": "2026-12-06T04:48:43Z"
+        },
+        "body": {
+          "before": {
+            "bytes": 64283,
+            "sha256": "2c45508fa0bb26f30dea448b4627a3c3301867763c0ab1343e7dbad433e027bd"
+          },
+          "after": {
+            "bytes": 65163,
+            "sha256": "7ce77e9a1248d0fe075f364e926e277d7d2755c510014ef0e26aaf346caec6d8"
+          }
+        }
+      }
+    },
+    {
+      "number": 340,
+      "type": "pull_request",
+      "changes": {
+        "comments": {
+          "before": 14,
+          "after": 15
+        },
+        "updated_at": {
+          "before": "2026-12-05T21:57:24Z",
+          "after": "2026-12-06T04:51:13Z"
+        },
+        "body": {
+          "before": {
+            "bytes": 12621,
+            "sha256": "0ed24782524f345608ef0d977e5fcd8ea0e55c6e7ebf7ab341ebc9d8a6a75cc2"
+          },
+          "after": {
+            "bytes": 14892,
+            "sha256": "989ad4a907e2e365aa8fc6408ca5de04b96759116779aeb579d6b6ce5197fa7e"
+          }
+        }
+      }
+    },
+    {
+      "number": 341,
+      "type": "pull_request",
+      "changes": {
+        "comments": {
+          "before": 1,
+          "after": 2
+        },
+        "updated_at": {
+          "before": "2026-12-05T23:07:08Z",
+          "after": "2026-12-06T04:45:04Z"
+        }
+      }
+    }
+  ],
+  "current_body_308_links": [],
+  "current_spr_comment_308_links": [],
+  "main_source_unchanged": true,
+  "maintained_source_reference_policy": "Reuse full baseline sources because actual main/tree are unchanged; separately receive six mutable current summaries and all issue bodies/comments. Do not repeat original archive/deletion campaign.",
+  "errors": [],
+  "disposition": "PASS"
+}

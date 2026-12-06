@@ -1,0 +1,335 @@
+{
+  "scope": "All 55 files in the original independent receiving manifest, exactly represented either raw or in lossless gzip/Base64 containers; original manifest itself copied separately.",
+  "files": [
+    {
+      "original_path": "BASELINE-ALLOCATIONS.json",
+      "original_bytes": 45774,
+      "original_sha256": "79f5e53f0c60ed7d600a6bc0d99df49b9a85b08e83166a48ccd77eaae2f846a7",
+      "container_path": "tracker-independent/archived-receipts/BASELINE-ALLOCATIONS.json.gzip-base64.json"
+    },
+    {
+      "original_path": "BASELINE-ASSET-MANIFEST.json",
+      "original_bytes": 3049,
+      "original_sha256": "6eef47b2a1ad1a522c92d837a4cf06c99a9a02bdc8d27295a042d21a65f4dd9f",
+      "container_path": "tracker-independent/archived-receipts/BASELINE-ASSET-MANIFEST.json.gzip-base64.json"
+    },
+    {
+      "original_path": "BASELINE-CENSUS-PAGE-1.json",
+      "original_bytes": 1496722,
+      "original_sha256": "e8a7f3014df838bb52fa08040154c0f6935ad95d34069e8eeb713377f6412c18",
+      "container_path": "tracker-independent/archived-receipts/BASELINE-CENSUS-PAGE-1.json.gzip-base64.json"
+    },
+    {
+      "original_path": "BASELINE-CENSUS-PAGE-2.json",
+      "original_bytes": 1291694,
+      "original_sha256": "4993f40ef152be9b40c016eb13b89281d50f6977fcf49be9eb51442bbbcb35ec",
+      "container_path": "tracker-independent/archived-receipts/BASELINE-CENSUS-PAGE-2.json.gzip-base64.json"
+    },
+    {
+      "original_path": "BASELINE-CENSUS-PAGE-3.json",
+      "original_bytes": 3133876,
+      "original_sha256": "75361399727dd4fe658ea664fd7b6111cbfbaefb725058180776fc14860c1e9a",
+      "container_path": "tracker-independent/archived-receipts/BASELINE-CENSUS-PAGE-3.json.gzip-base64.json"
+    },
+    {
+      "original_path": "BASELINE-CENSUS-PAGE-4.json",
+      "original_bytes": 1678309,
+      "original_sha256": "f44d01cf804e2927712d5454ca7c3ff55025fdf0fc162a3546a5cc0193de4b4f",
+      "container_path": "tracker-independent/archived-receipts/BASELINE-CENSUS-PAGE-4.json.gzip-base64.json"
+    },
+    {
+      "original_path": "BASELINE-CENSUS.json",
+      "original_bytes": 190567,
+      "original_sha256": "4e5824aa7bb3bde36eb52a8411ffb85b269ef505fe13b56d7c9e7d5744ab53bf",
+      "container_path": "tracker-independent/archived-receipts/BASELINE-CENSUS.json.gzip-base64.json"
+    },
+    {
+      "original_path": "BASELINE-CHECKS.json",
+      "original_bytes": 41048,
+      "original_sha256": "2053a10c4aba40586e3ad3cb3319a6769d884ebe33ce38e585bba8c3e0a0e662",
+      "container_path": "tracker-independent/archived-receipts/BASELINE-CHECKS.json.gzip-base64.json"
+    },
+    {
+      "original_path": "BASELINE-MAINTAINED-REFERENCES.json",
+      "original_bytes": 83700,
+      "original_sha256": "83c639aeeeddc27428dc553189f0083bb76c615d199370c69420c03516eccc68",
+      "container_path": "tracker-independent/archived-receipts/BASELINE-MAINTAINED-REFERENCES.json.gzip-base64.json"
+    },
+    {
+      "original_path": "BASELINE-NAMESPACE.json",
+      "original_bytes": 1358,
+      "original_sha256": "b278725f9c8525e1bd61b008c666eb1f922f2f6e7ff8255f34f1a65c60f756fb",
+      "container_path": "tracker-independent/archived-receipts/BASELINE-NAMESPACE.json.gzip-base64.json"
+    },
+    {
+      "original_path": "BASELINE-REGISTRY.json",
+      "original_bytes": 36367,
+      "original_sha256": "40615fc46286381b6de2e413a18ebbdc5a50d2ccf1720a4f2df5d126d3acd89a",
+      "container_path": "tracker-independent/archived-receipts/BASELINE-REGISTRY.json.gzip-base64.json"
+    },
+    {
+      "original_path": "BASELINE-SI-PORTAL-REFERENCE.json",
+      "original_bytes": 11739,
+      "original_sha256": "e778b0a81c312fe233b1b75181bb951aa7edb557f5614ba46505cf80acc6c449",
+      "container_path": "tracker-independent/archived-receipts/BASELINE-SI-PORTAL-REFERENCE.json.gzip-base64.json"
+    },
+    {
+      "original_path": "BASELINE-SPR-COMMENTS.json",
+      "original_bytes": 856866,
+      "original_sha256": "1b965ab19525fb20dbcac4cb8cacca96af429ab5b84050f0ff4d901130141fbd",
+      "container_path": "tracker-independent/archived-receipts/BASELINE-SPR-COMMENTS.json.gzip-base64.json"
+    },
+    {
+      "original_path": "BASELINE-SUBJECT-READBACK.json",
+      "original_bytes": 309612,
+      "original_sha256": "d46c37e51509dc8f3776c08915aa99cbb8d6f3ea272226f08cd2503cd4a74a9c",
+      "container_path": "tracker-independent/archived-receipts/BASELINE-SUBJECT-READBACK.json.gzip-base64.json"
+    },
+    {
+      "original_path": "BASELINE-TRACKER-REVIEW.md",
+      "original_bytes": 14473,
+      "original_sha256": "1414c25838812a616b2a7e1c956d223b6b83d91b69f7950724610ccf9631a227",
+      "container_path": "tracker-independent/archived-receipts/BASELINE-TRACKER-REVIEW.md.gzip-base64.json"
+    },
+    {
+      "original_path": "CURRENT-REGISTRY-RECEIPT.json",
+      "original_bytes": 71239,
+      "original_sha256": "74671ad474ac187042b2a1df302be3721f5f5fa14b62c7c7ba68998aaa7ce7a7",
+      "raw_path": "tracker-independent/CURRENT-REGISTRY-RECEIPT.json"
+    },
+    {
+      "original_path": "FINAL-CENSUS-PAGE-1.json",
+      "original_bytes": 1496722,
+      "original_sha256": "e8a7f3014df838bb52fa08040154c0f6935ad95d34069e8eeb713377f6412c18",
+      "container_path": "tracker-independent/archived-receipts/FINAL-CENSUS-PAGE-1.json.gzip-base64.json"
+    },
+    {
+      "original_path": "FINAL-CENSUS-PAGE-2.json",
+      "original_bytes": 1291694,
+      "original_sha256": "4993f40ef152be9b40c016eb13b89281d50f6977fcf49be9eb51442bbbcb35ec",
+      "container_path": "tracker-independent/archived-receipts/FINAL-CENSUS-PAGE-2.json.gzip-base64.json"
+    },
+    {
+      "original_path": "FINAL-CENSUS-PAGE-3.json",
+      "original_bytes": 3133876,
+      "original_sha256": "75361399727dd4fe658ea664fd7b6111cbfbaefb725058180776fc14860c1e9a",
+      "container_path": "tracker-independent/archived-receipts/FINAL-CENSUS-PAGE-3.json.gzip-base64.json"
+    },
+    {
+      "original_path": "FINAL-CENSUS-PAGE-4.json",
+      "original_bytes": 1687301,
+      "original_sha256": "751bdf0982c34fcd0e426744350199ecd56f42285f35798e6cf749eea5a7eb12",
+      "container_path": "tracker-independent/archived-receipts/FINAL-CENSUS-PAGE-4.json.gzip-base64.json"
+    },
+    {
+      "original_path": "FINAL-CENSUS.json",
+      "original_bytes": 225223,
+      "original_sha256": "6da03a7e625657ba877038ac9d58691287f66ab58ddef0d2cd66c366857c8aba",
+      "container_path": "tracker-independent/archived-receipts/FINAL-CENSUS.json.gzip-base64.json"
+    },
+    {
+      "original_path": "FINAL-COMMENTS-337.json",
+      "original_bytes": 356316,
+      "original_sha256": "a93f9fc672f066ca70212059ec60a6208bc54d74df6629290034121fa991d680",
+      "container_path": "tracker-independent/archived-receipts/FINAL-COMMENTS-337.json.gzip-base64.json"
+    },
+    {
+      "original_path": "FINAL-COMMENTS-338.json",
+      "original_bytes": 252858,
+      "original_sha256": "a9fd01cf9f491ed89e714a4cbbd94e0fe10f7d63df26f3740e04e076e97256f7",
+      "container_path": "tracker-independent/archived-receipts/FINAL-COMMENTS-338.json.gzip-base64.json"
+    },
+    {
+      "original_path": "FINAL-COMMENTS-339.json",
+      "original_bytes": 385769,
+      "original_sha256": "15137341f0fcc13ad8af284063dc2c50d5d61d004f8e24202b5f5f1bde3f3cd6",
+      "container_path": "tracker-independent/archived-receipts/FINAL-COMMENTS-339.json.gzip-base64.json"
+    },
+    {
+      "original_path": "FINAL-ISSUE-336.json",
+      "original_bytes": 68559,
+      "original_sha256": "b8ef7cc99295f6d65c629ef9df86469f85094ed1405bcc6cca1d4a364d088f1c",
+      "container_path": "tracker-independent/archived-receipts/FINAL-ISSUE-336.json.gzip-base64.json"
+    },
+    {
+      "original_path": "FINAL-ISSUE-337.json",
+      "original_bytes": 62024,
+      "original_sha256": "730dfdabeb73efb20f721ddec6031f0eb8f0af743444a59bc47389d277070a66",
+      "container_path": "tracker-independent/archived-receipts/FINAL-ISSUE-337.json.gzip-base64.json"
+    },
+    {
+      "original_path": "FINAL-ISSUE-338.json",
+      "original_bytes": 66424,
+      "original_sha256": "59ede9a955de7060c26eda8c57fefb06db1668dac310b2708f363fc46106eb57",
+      "container_path": "tracker-independent/archived-receipts/FINAL-ISSUE-338.json.gzip-base64.json"
+    },
+    {
+      "original_path": "FINAL-ISSUE-339.json",
+      "original_bytes": 70795,
+      "original_sha256": "691929e7e74fc91008a7fd81a48250e36ff038fffab3014b819ac3a6e199dfb8",
+      "container_path": "tracker-independent/archived-receipts/FINAL-ISSUE-339.json.gzip-base64.json"
+    },
+    {
+      "original_path": "FINAL-ISSUE308-ABSENCE.json",
+      "original_bytes": 376,
+      "original_sha256": "353b51dfee873c2a672760f5b6a2b9fc39d5a9d4d8ae70c56ea8260305b94003",
+      "container_path": "tracker-independent/archived-receipts/FINAL-ISSUE308-ABSENCE.json.gzip-base64.json"
+    },
+    {
+      "original_path": "FINAL-MAIN.json",
+      "original_bytes": 6640,
+      "original_sha256": "78c2ec912f6d11ca1cf9c6f650781f3a8cdc6659063a57fd5ba475a273177b80",
+      "container_path": "tracker-independent/archived-receipts/FINAL-MAIN.json.gzip-base64.json"
+    },
+    {
+      "original_path": "FINAL-PR333-REF.json",
+      "original_bytes": 442,
+      "original_sha256": "37ba16e55b2c20fc399584d1e7db644c910a4107d3bc566dac91625ed48927fb",
+      "container_path": "tracker-independent/archived-receipts/FINAL-PR333-REF.json.gzip-base64.json"
+    },
+    {
+      "original_path": "FINAL-PR333.json",
+      "original_bytes": 37906,
+      "original_sha256": "9f651621efd086303001993ed1a3dd7853bf0e7c43962f08679cbfc115d3898c",
+      "container_path": "tracker-independent/archived-receipts/FINAL-PR333.json.gzip-base64.json"
+    },
+    {
+      "original_path": "FINAL-PR340.json",
+      "original_bytes": 33888,
+      "original_sha256": "a054623a5262ac5381f37bc7b3a80a861381ab5dfb12f26b1898e86ba2832e6b",
+      "container_path": "tracker-independent/archived-receipts/FINAL-PR340.json.gzip-base64.json"
+    },
+    {
+      "original_path": "FINAL-READBACK-METADATA.json",
+      "original_bytes": 4756,
+      "original_sha256": "76b91934e25465fcfa00b92a569e27118e6e490858b2ea5336cf6b9cd4db963a",
+      "container_path": "tracker-independent/archived-receipts/FINAL-READBACK-METADATA.json.gzip-base64.json"
+    },
+    {
+      "original_path": "FINAL-TRACKER-CHECKS.json",
+      "original_bytes": 24585,
+      "original_sha256": "4123b470871feba64891b8fec199d1bb542360bc174c3cf1b8232113b1c2bc6d",
+      "raw_path": "tracker-independent/FINAL-TRACKER-CHECKS.json"
+    },
+    {
+      "original_path": "FINAL-TRACKER-REVIEW.md",
+      "original_bytes": 19336,
+      "original_sha256": "3270245ceb53d57c92d25ea6dbf209604b894ecebc4fa3f1a6d1ebace1f9cf26",
+      "raw_path": "tracker-independent/FINAL-TRACKER-REVIEW.md"
+    },
+    {
+      "original_path": "HANDOFF-COMMENT-AT-CUTOFF.json",
+      "original_bytes": 7804,
+      "original_sha256": "7caf9e5989183dd1a3519fecfefdef5507ca50ff733c819056bde7e8582ab3af",
+      "container_path": "tracker-independent/archived-receipts/HANDOFF-COMMENT-AT-CUTOFF.json.gzip-base64.json"
+    },
+    {
+      "original_path": "INTEGRATION-AND-CI-CHECKPOINT.md",
+      "original_bytes": 7973,
+      "original_sha256": "aceab3c9df73837f8aff504660a201dffba94db18829f589fd6574d16ebaae2a",
+      "container_path": "tracker-independent/archived-receipts/INTEGRATION-AND-CI-CHECKPOINT.md.gzip-base64.json"
+    },
+    {
+      "original_path": "ISSUE-READY-WORK-ORDERS-CONTRACT.md",
+      "original_bytes": 18210,
+      "original_sha256": "fc9bf75e9a4274af94b6df4ffc863eeae54dc096ea1422db5740b96030493b04",
+      "container_path": "tracker-independent/archived-receipts/ISSUE-READY-WORK-ORDERS-CONTRACT.md.gzip-base64.json"
+    },
+    {
+      "original_path": "PRIOR-FINAL-CURRENT-FILING-REVIEW.md",
+      "original_bytes": 14705,
+      "original_sha256": "6ad2a836d0e1fd6ebcfe7de95428fab832f9a937e407bf339e774d8d2794dfb0",
+      "container_path": "tracker-independent/archived-receipts/PRIOR-FINAL-CURRENT-FILING-REVIEW.md.gzip-base64.json"
+    },
+    {
+      "original_path": "SOURCE-AGENTS.md",
+      "original_bytes": 15140,
+      "original_sha256": "108076187c7b700dd415ea6b552d78c64ba5243932bed6f2b5fce6f662409d6e",
+      "container_path": "tracker-independent/archived-receipts/SOURCE-AGENTS.md.gzip-base64.json"
+    },
+    {
+      "original_path": "expected/CURRENT-SUMMARIES-MANIFEST.json",
+      "original_bytes": 2268,
+      "original_sha256": "d8e5620368e804ec140e35812a77bc84255563447427c6064e98f4f3d9d05936",
+      "container_path": "tracker-independent/archived-receipts/expected/CURRENT-SUMMARIES-MANIFEST.json.gzip-base64.json"
+    },
+    {
+      "original_path": "expected/FINAL-RECORD-MANIFEST.json",
+      "original_bytes": 864,
+      "original_sha256": "461b4406f8a282b04a12e4c76aaf51a65f6714b5007bd3cf7fb70082ce3ef58a",
+      "container_path": "tracker-independent/archived-receipts/expected/FINAL-RECORD-MANIFEST.json.gzip-base64.json"
+    },
+    {
+      "original_path": "expected/INDEPENDENT-ACCEPTING-RECORD-REVIEW.md",
+      "original_bytes": 6637,
+      "original_sha256": "c6e02152f5b11f9ac240b91ea7e25c8a9e4850420533abb594628af016a03610",
+      "container_path": "tracker-independent/archived-receipts/expected/INDEPENDENT-ACCEPTING-RECORD-REVIEW.md.gzip-base64.json"
+    },
+    {
+      "original_path": "expected/INDEPENDENT-ACCEPTING-URL-BINDING.md",
+      "original_bytes": 5906,
+      "original_sha256": "3c7eaa86b514445d105b6b320caeed41edcacbcd4f95ef90e9689dbdd813552e",
+      "container_path": "tracker-independent/archived-receipts/expected/INDEPENDENT-ACCEPTING-URL-BINDING.md.gzip-base64.json"
+    },
+    {
+      "original_path": "expected/R-0046-SPR-L1-337-FINAL-ACCEPTING-RECORD.md",
+      "original_bytes": 16444,
+      "original_sha256": "a877f01a763ff123ae4200633fa01bd768c692a34cbc6e86d3e3a568eba0ef63",
+      "container_path": "tracker-independent/archived-receipts/expected/R-0046-SPR-L1-337-FINAL-ACCEPTING-RECORD.md.gzip-base64.json"
+    },
+    {
+      "original_path": "expected/R-0047-SPR-L2-338-FINAL-ACCEPTING-RECORD.md",
+      "original_bytes": 16553,
+      "original_sha256": "4761cb0e4021f24229e86b7da60c7610c10c3bd2aa8f39380642443e0b63b291",
+      "container_path": "tracker-independent/archived-receipts/expected/R-0047-SPR-L2-338-FINAL-ACCEPTING-RECORD.md.gzip-base64.json"
+    },
+    {
+      "original_path": "expected/R-0048-SPR-L3-339-FINAL-ACCEPTING-RECORD.md",
+      "original_bytes": 16543,
+      "original_sha256": "059897657cc0c5b5bb20c43cb5f28cf1a19cb33816c7a8e7edf0223ba37a0a2f",
+      "container_path": "tracker-independent/archived-receipts/expected/R-0048-SPR-L3-339-FINAL-ACCEPTING-RECORD.md.gzip-base64.json"
+    },
+    {
+      "original_path": "expected/comment-7442275159-final-body.md",
+      "original_bytes": 10896,
+      "original_sha256": "e6a5755ef35b01a5c4a2e5f2018d27bf22f51d1f7fffc3476131e513ee2458c0",
+      "container_path": "tracker-independent/archived-receipts/expected/comment-7442275159-final-body.md.gzip-base64.json"
+    },
+    {
+      "original_path": "expected/issue-337-final-body.md",
+      "original_bytes": 56414,
+      "original_sha256": "e65008d8b8b0b0284c895e0dd8f35aef6d13192ebf8f57bab35ec01cee760f37",
+      "container_path": "tracker-independent/archived-receipts/expected/issue-337-final-body.md.gzip-base64.json"
+    },
+    {
+      "original_path": "expected/issue-338-final-body.md",
+      "original_bytes": 60819,
+      "original_sha256": "7f79e5214ceadce04412e5188666a08e8df30e273bf3a4222af7e98ea61b01ff",
+      "container_path": "tracker-independent/archived-receipts/expected/issue-338-final-body.md.gzip-base64.json"
+    },
+    {
+      "original_path": "expected/issue-339-final-body.md",
+      "original_bytes": 65163,
+      "original_sha256": "7ce77e9a1248d0fe075f364e926e277d7d2755c510014ef0e26aaf346caec6d8",
+      "container_path": "tracker-independent/archived-receipts/expected/issue-339-final-body.md.gzip-base64.json"
+    },
+    {
+      "original_path": "expected/pr-333-final-body.md",
+      "original_bytes": 19917,
+      "original_sha256": "1e0b709ab70ee9b051f226c686f8548a6c0e7f67aec1786112b922229e6e1fc0",
+      "container_path": "tracker-independent/archived-receipts/expected/pr-333-final-body.md.gzip-base64.json"
+    },
+    {
+      "original_path": "expected/pr-340-final-body.md",
+      "original_bytes": 14892,
+      "original_sha256": "989ad4a907e2e365aa8fc6408ca5de04b96759116779aeb579d6b6ce5197fa7e",
+      "container_path": "tracker-independent/archived-receipts/expected/pr-340-final-body.md.gzip-base64.json"
+    },
+    {
+      "original_path": "receive_final.py",
+      "original_bytes": 17126,
+      "original_sha256": "350b672dbfefe237fd2c75cf571e84059eb73e322eec217b2c63471a625d9ac8",
+      "container_path": "tracker-independent/archived-receipts/receive_final.py.gzip-base64.json"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "original_path": "ACCEPTANCE-PRE-EFFECT.json",
+    "original_bytes": 193962,
+    "original_sha256": "c6f3e94af00afe013b0860a7743f8747d203a744027ca84f25d3a675113c9733",
+    "container_path": "operation-receipts/ACCEPTANCE-PRE-EFFECT.json.gzip-base64.json"
+  },
+  {
+    "original_path": "ACCEPTING-PUBLICATIONS.json",
+    "original_bytes": 61002,
+    "original_sha256": "7f2caa687a853ac46ae7b2556fe96cde19ccdb6c879ad7992ba23fc5e351aace",
+    "container_path": "operation-receipts/ACCEPTING-PUBLICATIONS.json.gzip-base64.json"
+  },
+  {
+    "original_path": "MANUAL-CLOSURE-RECEIPTS.json",
+    "original_bytes": 382240,
+    "original_sha256": "b40c7d035d5516d0acaac40f42e33a83ee058f375d65f9a5661f90c57c869f7e",
+    "container_path": "operation-receipts/MANUAL-CLOSURE-RECEIPTS.json.gzip-base64.json"
+  },
+  {
+    "original_path": "CURRENT-SUMMARY-UPDATE-RECEIPTS.json",
+    "original_bytes": 460036,
+    "original_sha256": "25cc6d545f66eab4179da02127c2325a1dec887c4ef18ba87b3bc4cafb292653",
+    "container_path": "operation-receipts/CURRENT-SUMMARY-UPDATE-RECEIPTS.json.gzip-base64.json"
+  },
+  {
+    "original_path": "COMPLETION-COMMENT-INITIAL-RECEIPT.json",
+    "original_bytes": 6759,
+    "original_sha256": "ce5f915107f361d211bd0ce7cee991a9e6a8caa67b9d4fe97636c53d31a562e7",
+    "container_path": "operation-receipts/COMPLETION-COMMENT-INITIAL-RECEIPT.json.gzip-base64.json"
+  }
+]

@@ -1,0 +1,21 @@
+{
+  "scope": "Root receiving of actual effects and independent final tracker report; no new product test, scientific review or qualification",
+  "recorded_at_utc": "2026-12-06T05:00:10.117656+00:00",
+  "checks": {
+    "terminal_packet_full_readback": true,
+    "three_exact_published_accepting_records": true,
+    "three_manual_completed_closures": true,
+    "independent_final_receiving_pass": true,
+    "all_accepting_records_match_independent": true,
+    "manual_closure_times_match_independent": true,
+    "six_summary_postimages_conserve_originals": true,
+    "all_24_prior_comments_conserved": true,
+    "all_70_allocations_conserved": true,
+    "only_three_R_state_changes": true,
+    "only_three_R_body_changes": true,
+    "main_source_unchanged": true,
+    "no_live_308_refs_in_received_population": true
+  },
+  "independent_final_report_sha256": "3270245ceb53d57c92d25ea6dbf209604b894ecebc4fa3f1a6d1ebace1f9cf26",
+  "disposition": "COMPLETE_AT_DECLARED_SOURCE_ENGINEERING_ACCEPTANCE_SCOPE"
+}
