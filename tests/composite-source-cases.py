@@ -2656,6 +2656,8 @@ else:
         function = next(node for node in ast.parse(python).body
                         if isinstance(node, ast.FunctionDef) and node.name == "captured_shell_companion")
         namespace = dict(ast=ast, io=io, json=json, hashlib=hashlib, re=re, tokenize=tokenize,
+                         selected_projection="standalone_compatibility",
+                         projection_prefixes={"standalone_compatibility": ""},
                          projection_payloads={"standalone_compatibility": {
                              "scripts/claim-run-rotation.py": (CORE / "claim-run-rotation.py").read_bytes()}})
         exec(compile(ast.Module(body=[function], type_ignores=[]), "source_scanner", "exec"), namespace)

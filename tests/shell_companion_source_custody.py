@@ -103,7 +103,7 @@ class CompanionIdentityPredicate(unittest.TestCase):
         import copy
         import types
         text = (SOURCE / 'claim-run.sh').read_text()
-        marker = '  "$rotation_py" -B -c \'\n'
+        marker = '  run_claim_python "$rotation_py" -B -c \'\n'
         suffix = '\n\' "$(dirname "$0")/claim-run-rotation.py" "$@"'
         self.assertEqual(text.count(marker), 1)
         self.assertEqual(text.count(suffix), 1)
