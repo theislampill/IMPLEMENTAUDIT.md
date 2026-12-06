@@ -1,0 +1,1987 @@
+{
+  "lineage": "EAA",
+  "status": "ALL_278_INDEPENDENT_INTERIM_CHALLENGES_RECEIVED_FINAL_SCOPE_DECISIONS_PENDING",
+  "baseline": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+  "rows": [
+    {
+      "identity": "EAA-011",
+      "lineage": "EAA",
+      "name": "Achievement and maintenance commitments are not interchangeable",
+      "work_order": "R-0045",
+      "issue": 319,
+      "source_contributor_record": {
+        "path": "records/l1/EAA-identity-matrix.json",
+        "pointer": "/rows/10",
+        "matrix_sha256": "5674860afc888a913a4b77031781906396b22f69810f6934b70e1f61671d219f"
+      },
+      "contributor_disposition": "CONDITIONAL_EXISTING_OWNER",
+      "independent_challenge": {
+        "status": "INDEPENDENT_INTERIM_CHALLENGE_RECEIVED_FINAL_CURRENT_EVIDENCE_PENDING",
+        "record": {
+          "path": "records/independent/eaa/EAA-INDEPENDENT-MATRIX.json",
+          "pointer": "/rows/10",
+          "sha256": "4d22f67701cbf944f87353df4d2abf67275428fd52282a7eb25e1a6c46b3e118",
+          "reviewer": "/root/ama_independent_eaa_challenge",
+          "original_independent_identity": "EAA011",
+          "recorded_interim_outcome": "CONDITIONAL_EXISTING_OWNER",
+          "authority": "NONAUTHOR_INTERIM_CHALLENGE_NOT_ACCEPTANCE"
+        },
+        "current_limits": "Actual ordinary-workflow adjudication and affected shared-owner repair/public/integrated gates remain distinct. Read the complete report and current composition supplement; no whole-property PASS from a local predicate."
+      },
+      "independent_acceptance": false,
+      "contributor_record": {
+        "id": "EAA011",
+        "native_id": "EAA-011",
+        "global_key": "EVOLVED_AUTONOMOUS_AGENTS::EAA-011",
+        "name": "Achievement and maintenance commitments are not interchangeable",
+        "source_status": "RETAINED_IN_EVOLVED_FORM",
+        "source_judgment": {
+          "property_id": "EAA-011",
+          "native_name": "Achievement and maintenance commitments are not interchangeable",
+          "original_locator": "EVOLVED_AUTONOMOUS_AGENTS_PROPERTY_LEDGER.json#/properties/10",
+          "original_status": "RETAINED_IN_EVOLVED_FORM",
+          "selected_status": "RETAINED_IN_EVOLVED_FORM",
+          "bearer_and_scope": "An agent commitment to reach a condition or keep it within a required region.",
+          "quantifier_and_horizon": "Achievement is evaluated at an eligible attainment time; maintenance throughout its specified interval or at explicitly sampled boundaries.",
+          "applicability_guard": "The difference affects which actions can count as success.",
+          "material_premises": "The time interval, observability and tolerated excursions are defined; continuous guarantees cannot be inferred from sparse samples.",
+          "evaluation_rule": "Do not retire a maintenance obligation merely because it was once satisfied, and do not require an achieved one-shot goal to remain active without reason.",
+          "constructed_positive_case": "Reach a charging station once, while maintaining enough fuel to remain recoverable until arrival.",
+          "constructed_failure_witness": "A controller declares fuel maintenance complete after one sufficient reading, then executes a route that exhausts the reserve.",
+          "nontrigger_and_cheaper_alternative": "For a single terminal transformation, an achievement condition suffices; predictive maintenance is optional when reactive protection is adequate.",
+          "independent_judgement_and_evidence_ceiling": "Retain. Maintenance-goal models and simulations distinguish proactive from reactive control and report prediction-error costs. They do not prove prediction is always superior or that the study’s finite simulation establishes continuous invariance.",
+          "freshly_inspected_source_ids": [
+            "EAA-S051"
+          ],
+          "change_basis": [
+            "NEW_STANDARD_OBLIGATION"
+          ],
+          "analysis_origin": "New author analysis; examples are constructed unless an identified empirical case is explicitly cited. Native historical source and review ceilings remain separate."
+        },
+        "source_citations": [
+          {
+            "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/selected/PROPERTY_LEDGER.json",
+            "pointer": "/properties/10"
+          },
+          {
+            "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/CLAIM_ANALYSIS_AUTHORED.json",
+            "pointer": "/properties/10"
+          },
+          {
+            "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/SOURCE_ASSESSMENT.json",
+            "source_ids": [
+              "EAA-S051"
+            ]
+          },
+          {
+            "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/RELATION_ASSESSMENT.json",
+            "relation_ids": [
+              "EAA-R009"
+            ]
+          }
+        ],
+        "native_mechanism": "Distinguish reaching a goal from maintaining a condition; retain monitoring after restoration where required, using predictive intervention only when the prediction is sufficiently credible.",
+        "source_guard": "The difference affects which actions can count as success.",
+        "source_nontrigger": "For a single terminal transformation, an achievement condition suffices; predictive maintenance is optional when reactive protection is adequate.",
+        "historical_target_use": {
+          "id": "EAA:EAA-011",
+          "source_status": "RETAINED_IN_EVOLVED_FORM",
+          "prepared_target_absorption": "PARTIALLY_ABSORBED",
+          "prepared_native_disposition": "STRENGTHENS_EXISTING",
+          "current_disposition": "PARTIALLY_ABSORBED",
+          "trigger": "Resource bounds, persistent service conditions or other continuing objectives.",
+          "cheap_path": "A one-shot achievement criterion suffices for genuinely terminal tasks; reactive restoration may be cheaper than prediction.",
+          "assumptions": "Predictions and resource summaries must be valid enough for the task; source experiments are simulated.",
+          "supported_absorbed_portion": "Existing native evidence/authority/continuation guidance is retained. Only the expressly cited documentary cases support this issue; the complete source criterion has no new general runtime, installed or empirical qualification.",
+          "qualification_or_no_change": {
+            "runtime": "NO_CHANGE",
+            "selected_case_support": "No individual behavioral qualification claimed; guarded continuation retained."
+          },
+          "residual": {
+            "retained_source_questions": [
+              "Is success terminal, or must the condition continue to hold after restoration?",
+              "Predictions and resource summaries must be valid enough for the task; source experiments are simulated."
+            ],
+            "target_limit": "No full-property operative absorption is asserted. Re-enter only the actual guarded claim; named documentary support does not settle these wider questions."
+          },
+          "first_missing_discriminator": "The agent does not retire a maintenance obligation merely because the condition temporarily holds.",
+          "next_lawful_action": "When the preserved trigger and guard apply to an authorized concrete claim, use the named existing owner to test the first missing discriminator. Otherwise retain the direct adequate path and this residual without dispatch or an implementation promise.",
+          "duplicate_or_supersession": []
+        },
+        "historical_citations": [
+          {
+            "path": "/workspace/scratch/4fdb81a8da46/repo/docs/research/implementaudit/r0045-member-dispositions.json",
+            "pointer": "/rows/10"
+          },
+          {
+            "path": "/workspace/scratch/4fdb81a8da46/records/l1/issue-233.md",
+            "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/233"
+          },
+          {
+            "path": "/workspace/scratch/4fdb81a8da46/records/l1/issue-319.md",
+            "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/319"
+          }
+        ],
+        "current_owner_evidence": [
+          {
+            "path": "skills/implementaudit/references/continuity.md",
+            "section_or_lines": "Identity and instruction lifecycle, lines 311–337",
+            "sha256": "e5cb92461b39b70cabc333aea6c157c44d939e6727ef49d440a33a3c880d14e1",
+            "evidence_type": "DIRECT_CURRENT_SOURCE_INSPECTION",
+            "observed_guard": "Kinds separate one-shot action, standing constraint/authorization, persistent objective and information request; rows bind authority, subject/version, status and scope end. Terminal targets are not repeated without a changed target or invalidator.",
+            "commission_owner_routes": [
+              "R0033",
+              "R0035"
+            ],
+            "limit": "This is an operative written contract at the pinned baseline, not a fresh runtime execution, deployed readback, independent acceptance, or registry allocation proof."
+          },
+          {
+            "path": "skills/implementaudit/references/planning-depth.md",
+            "section_or_lines": "Material feedback, outcome and control choices, lines 188–263",
+            "sha256": "d6602eb23dad1f5be7eaa81663cf2df7068d1f3fbf2a0ce0aae50d0f92fb7158",
+            "evidence_type": "DIRECT_CURRENT_SOURCE_INSPECTION",
+            "observed_guard": "Name the decision, consequence, useful horizon and feasible alternatives; distinguish conformance, acceptance, intended-use fit and actual beneficiary outcomes. Feedback must be actionable within real response time/capability, and total burden includes waiting, rework, handoff and recovery.",
+            "commission_owner_routes": [
+              "R0022",
+              "R0037",
+              "R0039"
+            ],
+            "limit": "This is an operative written contract at the pinned baseline, not a fresh runtime execution, deployed readback, independent acceptance, or registry allocation proof."
+          },
+          {
+            "path": "skills/implementaudit/references/issue-ready-work-orders.md",
+            "section_or_lines": "Identity/boundary; decision-state synthesis; durable continuation, lines 32–170",
+            "sha256": "fc9bf75e9a4274af94b6df4ffc863eeae54dc096ea1422db5740b96030493b04",
+            "evidence_type": "DIRECT_CURRENT_SOURCE_INSPECTION",
+            "observed_guard": "A consequential record identifies the actual consumer, outcome, state/provenance, authority/capability, environment, evaluator and receiver readback; accessible contents and the entitled receiver are needed for receipt, transfer and absorption.",
+            "commission_owner_routes": [
+              "R002D",
+              "R0033",
+              "R001F"
+            ],
+            "limit": "This is an operative written contract at the pinned baseline, not a fresh runtime execution, deployed readback, independent acceptance, or registry allocation proof."
+          }
+        ],
+        "current_target_judgment": "Persistent objectives and standing constraints are distinct native instruction kinds, with scope ends and continuation horizons. A completed one-shot need not acquire maintenance machinery.",
+        "meaningful_discriminator": "One successful reading discharges an achievement target but cannot discharge a declared continuing reserve obligation over a later horizon.",
+        "proposed_action": "Keep achievement and maintenance horizons explicit only where the task actually requires persistence.",
+        "residual": "No continuous availability or indefinite stewardship is established by this incorporation.",
+        "reconsideration_trigger": "A task promises ongoing condition maintenance rather than one-time delivery.",
+        "proposed_disposition": "CONDITIONAL_EXISTING_OWNER",
+        "evidence_boundary": "Source-exposed receiving and target analysis only. Scientific author/reviewer reports are received as bounded evidence; no fresh primary-paper access, empirical replication, runtime trial, deployed readback, or independent accepting review was performed by this contributor. Native current sources were directly inspected at the pinned baseline. A source counterexample is not relabeled an observed target defect.",
+        "next_lawful_action": "Keep achievement and maintenance horizons explicit only where the task actually requires persistence. The root must receive the evidence and decide any product edit or acceptance at its actual authority boundary.",
+        "horizon": "Only the source guard and actual native consumer activate the claim; no universal module or extra current task.",
+        "current_owner_allocation_limit": "Owner routes are those assigned in the adopted commission; root owns live registry/status and lineage-join reconciliation. This row does not allocate a new owner or confer authority.",
+        "acceptance_earned": false
+      },
+      "current_qualification_receipts": [
+        {
+          "kind": "CURRENT_SOURCE_AND_BWP",
+          "path": "records/independent/eaa/current-addendum/ROW-APPLICABILITY.json",
+          "pointer": "/rows/10",
+          "sha256": "b6c00288961c26a9fbd7158cfe131f6ba2e9a6d8b1d5f0ea5ed6f5c480e09687",
+          "current_result": "RETAINED_WITH_CONDITIONAL_BWP_BOUNDARY",
+          "accepting_act": false
+        },
+        {
+          "kind": "ACTUAL_ORDINARY_WORKFLOW",
+          "path": "records/independent/eaa/workflow-adjudication/ROW-WORKFLOW-APPLICABILITY.json",
+          "pointer": "/rows/10",
+          "sha256": "9f0b9d1c0d1e2e3d8f97b6f8518ea1723d46baa9e2e44027e27e87c474051794",
+          "current_result": "NO_NEW_ROW_RESULT_FROM_SELECTED_WORKFLOW",
+          "accepting_act": false
+        }
+      ]
+    },
+    {
+      "identity": "EAA-012",
+      "lineage": "EAA",
+      "name": "Concurrent-goal interference protection",
+      "work_order": "R-0045",
+      "issue": 319,
+      "source_contributor_record": {
+        "path": "records/l1/EAA-identity-matrix.json",
+        "pointer": "/rows/11",
+        "matrix_sha256": "5674860afc888a913a4b77031781906396b22f69810f6934b70e1f61671d219f"
+      },
+      "contributor_disposition": "ADEQUATE_EXISTING_AT_INSPECTED_SCOPE",
+      "independent_challenge": {
+        "status": "INDEPENDENT_INTERIM_CHALLENGE_RECEIVED_FINAL_CURRENT_EVIDENCE_PENDING",
+        "record": {
+          "path": "records/independent/eaa/EAA-INDEPENDENT-MATRIX.json",
+          "pointer": "/rows/11",
+          "sha256": "4d22f67701cbf944f87353df4d2abf67275428fd52282a7eb25e1a6c46b3e118",
+          "reviewer": "/root/ama_independent_eaa_challenge",
+          "original_independent_identity": "EAA012",
+          "recorded_interim_outcome": "NO_CHANGE_NARROWER_SCOPE",
+          "authority": "NONAUTHOR_INTERIM_CHALLENGE_NOT_ACCEPTANCE"
+        },
+        "current_limits": "Actual ordinary-workflow adjudication and affected shared-owner repair/public/integrated gates remain distinct. Read the complete report and current composition supplement; no whole-property PASS from a local predicate."
+      },
+      "independent_acceptance": false,
+      "contributor_record": {
+        "id": "EAA012",
+        "native_id": "EAA-012",
+        "global_key": "EVOLVED_AUTONOMOUS_AGENTS::EAA-012",
+        "name": "Concurrent-goal interference protection",
+        "source_status": "CONTEXT_DEPENDENT",
+        "source_judgment": {
+          "property_id": "EAA-012",
+          "native_name": "Concurrent-goal interference protection",
+          "original_locator": "EVOLVED_AUTONOMOUS_AGENTS_PROPERTY_LEDGER.json#/properties/11",
+          "original_status": "CONTEXT_DEPENDENT",
+          "selected_status": "CONTEXT_DEPENDENT",
+          "bearer_and_scope": "Concurrent goals, plans or intentions sharing conditions or resources in one agent.",
+          "quantifier_and_horizon": "Across overlapping execution windows, considering the interactions that can invalidate protected conditions.",
+          "applicability_guard": "Independent pursuit can consume a shared resource or establish/delete another plan’s precondition.",
+          "material_premises": "Relevant effects, resource use or conflict indicators are knowable enough to schedule or arbitrate.",
+          "evaluation_rule": "Detect or conservatively prevent material interference, and assess deadlock or starvation introduced by the remedy.",
+          "constructed_positive_case": "Two goals compete for a vehicle; the scheduler serializes only the overlapping use and permits independent preparation.",
+          "constructed_failure_witness": "One plan deletes a condition another still relies on; a universal lock then prevents either plan from completing.",
+          "nontrigger_and_cheaper_alternative": "A single goal or serial execution with no shared mutable resource needs no general interference manager.",
+          "independent_judgement_and_evidence_ceiling": "Retain conditionally. Thangarajah and colleagues give mechanisms for single-agent concurrent achievement goals; their assumed plan annotations and scope do not solve arbitrary multi-agent coordination or every priority policy.",
+          "freshly_inspected_source_ids": [
+            "EAA-S006",
+            "EAA-S054"
+          ],
+          "change_basis": [
+            "NEW_STANDARD_OBLIGATION"
+          ],
+          "analysis_origin": "New author analysis; examples are constructed unless an identified empirical case is explicitly cited. Native historical source and review ceilings remain separate."
+        },
+        "source_citations": [
+          {
+            "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/selected/PROPERTY_LEDGER.json",
+            "pointer": "/properties/11"
+          },
+          {
+            "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/CLAIM_ANALYSIS_AUTHORED.json",
+            "pointer": "/properties/11"
+          },
+          {
+            "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/SOURCE_ASSESSMENT.json",
+            "source_ids": [
+              "EAA-S006",
+              "EAA-S054"
+            ]
+          },
+          {
+            "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/RELATION_ASSESSMENT.json",
+            "relation_ids": [
+              "EAA-R010"
+            ]
+          }
+        ],
+        "native_mechanism": "Use task-relevant condition/effect/resource summaries or another adequate conflict test to prevent mutually destructive concurrent commitments and to revise summaries as execution proceeds.",
+        "source_guard": "Independent pursuit can consume a shared resource or establish/delete another plan’s precondition.",
+        "source_nontrigger": "A single goal or serial execution with no shared mutable resource needs no general interference manager.",
+        "historical_target_use": {
+          "id": "EAA:EAA-012",
+          "source_status": "CONTEXT_DEPENDENT",
+          "prepared_target_absorption": "CONDITIONAL",
+          "prepared_native_disposition": "STRENGTHENS_EXISTING",
+          "current_disposition": "CONDITIONAL",
+          "trigger": "Parallel goals or plans share mutable conditions, resources or deadlines.",
+          "cheap_path": "No conflict machinery is necessary for a single isolated goal or demonstrably independent actions; serialisation can be adequate if affordable.",
+          "assumptions": "Known plan hierarchies and reliable effect summaries delimit the original method; unknown tools require additional evidence.",
+          "supported_absorbed_portion": "Existing native evidence/authority/continuation guidance is retained. Only the expressly cited documentary cases support this issue; the complete source criterion has no new general runtime, installed or empirical qualification.",
+          "qualification_or_no_change": {
+            "runtime": "NO_CHANGE",
+            "selected_case_support": "No individual behavioral qualification claimed; guarded continuation retained."
+          },
+          "residual": {
+            "retained_source_questions": [
+              "Which simultaneous intentions can invalidate one another, and what evidence justifies treating them as independent?",
+              "Known plan hierarchies and reliable effect summaries delimit the original method; unknown tools require additional evidence."
+            ],
+            "target_limit": "No full-property operative absorption is asserted. Re-enter only the actual guarded claim; named documentary support does not settle these wider questions."
+          },
+          "first_missing_discriminator": "Concurrent execution preserves the protected conditions or makes the unresolved conflict explicit before preventable interference.",
+          "next_lawful_action": "When the preserved trigger and guard apply to an authorized concrete claim, use the named existing owner to test the first missing discriminator. Otherwise retain the direct adequate path and this residual without dispatch or an implementation promise.",
+          "duplicate_or_supersession": []
+        },
+        "historical_citations": [
+          {
+            "path": "/workspace/scratch/4fdb81a8da46/repo/docs/research/implementaudit/r0045-member-dispositions.json",
+            "pointer": "/rows/11"
+          },
+          {
+            "path": "/workspace/scratch/4fdb81a8da46/records/l1/issue-233.md",
+            "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/233"
+          },
+          {
+            "path": "/workspace/scratch/4fdb81a8da46/records/l1/issue-319.md",
+            "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/319"
+          }
+        ],
+        "current_owner_evidence": [
+          {
+            "path": "skills/implementaudit/references/child-agents.md",
+            "section_or_lines": "Entire reference, especially non-authority, independence and ready frontier",
+            "sha256": "7becbb9b00b0e6a065bd0c94e75b3d195c4547d7d8569b721f185966de7fa103",
+            "evidence_type": "DIRECT_CURRENT_SOURCE_INSPECTION",
+            "observed_guard": "Children cannot authorize mutations; the root receives live source and evidence. Independence depends on common-cause resistance, not counts. Actual access, competence, time, control, stop/recovery and escalation are required. Only overlapping current cells serialize; completion and unchanged reminders do not infer new dispatch.",
+            "commission_owner_routes": [
+              "R0036",
+              "R0033",
+              "R0035"
+            ],
+            "limit": "This is an operative written contract at the pinned baseline, not a fresh runtime execution, deployed readback, independent acceptance, or registry allocation proof."
+          },
+          {
+            "path": "skills/implementaudit/references/continuity.md",
+            "section_or_lines": "Identity and instruction lifecycle, lines 311–337",
+            "sha256": "e5cb92461b39b70cabc333aea6c157c44d939e6727ef49d440a33a3c880d14e1",
+            "evidence_type": "DIRECT_CURRENT_SOURCE_INSPECTION",
+            "observed_guard": "Kinds separate one-shot action, standing constraint/authorization, persistent objective and information request; rows bind authority, subject/version, status and scope end. Terminal targets are not repeated without a changed target or invalidator.",
+            "commission_owner_routes": [
+              "R0033",
+              "R0035"
+            ],
+            "limit": "This is an operative written contract at the pinned baseline, not a fresh runtime execution, deployed readback, independent acceptance, or registry allocation proof."
+          },
+          {
+            "path": "skills/implementaudit/references/planning-depth.md",
+            "section_or_lines": "Engineering-value admission and control lifecycle, lines 265–361",
+            "sha256": "d6602eb23dad1f5be7eaa81663cf2df7068d1f3fbf2a0ce0aae50d0f92fb7158",
+            "evidence_type": "DIRECT_CURRENT_SOURCE_INSPECTION",
+            "observed_guard": "Retain/admit needs a live authoritative consumer and protected consequence, cheapest sufficient discriminator, material cost, trigger/nontrigger and stopping condition. Actual retry admission requires FAILED_NO_EFFECT, deadline, queue age, downstream capacity and recovery headroom; unknown inputs refuse.",
+            "commission_owner_routes": [
+              "R0022",
+              "R0037",
+              "R0033"
+            ],
+            "limit": "This is an operative written contract at the pinned baseline, not a fresh runtime execution, deployed readback, independent acceptance, or registry allocation proof."
+          }
+        ],
+        "current_target_judgment": "The current ready frontier serializes only overlapping write, authority, resource or acceptance cells. It is a meaningful existing implementation of interference-aware scheduling, while avoiding blanket serialization under a shared issue or owner.",
+        "meaningful_discriminator": "Two tasks that write the same protected state must serialize; disjoint ready cells with known independence must not be blocked by their common container alone.",
+        "proposed_action": "Reuse current topology and cell ownership, without a new goal-conflict service.",
+        "residual": "Correctness for unenumerated interactions still depends on the actual footprint and runtime boundary.",
+        "reconsideration_trigger": "Concurrent tasks threaten common preconditions, effects, resources or acceptance authority.",
+        "proposed_disposition": "ADEQUATE_EXISTING_AT_INSPECTED_SCOPE",
+        "evidence_boundary": "Source-exposed receiving and target analysis only. Scientific author/reviewer reports are received as bounded evidence; no fresh primary-paper access, empirical replication, runtime trial, deployed readback, or independent accepting review was performed by this contributor. Native current sources were directly inspected at the pinned baseline. A source counterexample is not relabeled an observed target defect.",
+        "next_lawful_action": "Reuse current topology and cell ownership, without a new goal-conflict service. The root must receive the evidence and decide any product edit or acceptance at its actual authority boundary.",
+        "horizon": "Pinned baseline and actual stated decision scope; dependent evidence must be reacquired after a material premise change.",
+        "current_owner_allocation_limit": "Owner routes are those assigned in the adopted commission; root owns live registry/status and lineage-join reconciliation. This row does not allocate a new owner or confer authority.",
+        "acceptance_earned": false
+      },
+      "current_qualification_receipts": [
+        {
+          "kind": "CURRENT_SOURCE_AND_BWP",
+          "path": "records/independent/eaa/current-addendum/ROW-APPLICABILITY.json",
+          "pointer": "/rows/11",
+          "sha256": "b6c00288961c26a9fbd7158cfe131f6ba2e9a6d8b1d5f0ea5ed6f5c480e09687",
+          "current_result": "REOPENED_BWP_CAPACITY_RESOURCE_COMPOSITION",
+          "accepting_act": false
+        },
+        {
+          "kind": "ACTUAL_ORDINARY_WORKFLOW",
+          "path": "records/independent/eaa/workflow-adjudication/ROW-WORKFLOW-APPLICABILITY.json",
+          "pointer": "/rows/11",
+          "sha256": "9f0b9d1c0d1e2e3d8f97b6f8518ea1723d46baa9e2e44027e27e87c474051794",
+          "current_result": "NO_NEW_ROW_RESULT_FROM_SELECTED_WORKFLOW",
+          "accepting_act": false
+        }
+      ]
+    },
+    {
+      "identity": "EAA-013",
+      "lineage": "EAA",
+      "name": "Conditional intention commitment",
+      "work_order": "R-0045",
+      "issue": 319,
+      "source_contributor_record": {
+        "path": "records/l1/EAA-identity-matrix.json",
+        "pointer": "/rows/12",
+        "matrix_sha256": "5674860afc888a913a4b77031781906396b22f69810f6934b70e1f61671d219f"
+      },
+      "contributor_disposition": "ADEQUATE_EXISTING_AT_INSPECTED_SCOPE",
+      "independent_challenge": {
+        "status": "INDEPENDENT_INTERIM_CHALLENGE_RECEIVED_FINAL_CURRENT_EVIDENCE_PENDING",
+        "record": {
+          "path": "records/independent/eaa/EAA-INDEPENDENT-MATRIX.json",
+          "pointer": "/rows/12",
+          "sha256": "4d22f67701cbf944f87353df4d2abf67275428fd52282a7eb25e1a6c46b3e118",
+          "reviewer": "/root/ama_independent_eaa_challenge",
+          "original_independent_identity": "EAA013",
+          "recorded_interim_outcome": "QUALIFY_GOVERNOR_PROCEDURE",
+          "authority": "NONAUTHOR_INTERIM_CHALLENGE_NOT_ACCEPTANCE"
+        },
+        "current_limits": "Actual ordinary-workflow adjudication and affected shared-owner repair/public/integrated gates remain distinct. Read the complete report and current composition supplement; no whole-property PASS from a local predicate."
+      },
+      "independent_acceptance": false,
+      "contributor_record": {
+        "id": "EAA013",
+        "native_id": "EAA-013",
+        "global_key": "EVOLVED_AUTONOMOUS_AGENTS::EAA-013",
+        "name": "Conditional intention commitment",
+        "source_status": "RETAINED_IN_EVOLVED_FORM",
+        "source_judgment": {
+          "property_id": "EAA-013",
+          "native_name": "Conditional intention commitment",
+          "original_locator": "EVOLVED_AUTONOMOUS_AGENTS_PROPERTY_LEDGER.json#/properties/12",
+          "original_status": "RETAINED_IN_EVOLVED_FORM",
+          "selected_status": "RETAINED_IN_EVOLVED_FORM",
+          "bearer_and_scope": "An intention or persistent plan commitment in a resource-bounded agent.",
+          "quantifier_and_horizon": "Persist between material reconsideration events, subject to success, impossibility belief, changed relevance or explicit budget/authority limits.",
+          "applicability_guard": "Replanning every cycle would waste work or undermine coordination, while some changes can invalidate the commitment.",
+          "material_premises": "Commitment and its release conditions have operational meaning; belief in impossibility remains fallible.",
+          "evaluation_rule": "Maintain enough stability to support action but release a commitment when its stated conditions cease to hold.",
+          "constructed_positive_case": "Keep the selected route through minor sensor fluctuations, but reconsider when the bridge closes.",
+          "constructed_failure_witness": "A rigid agent pursues a cancelled task forever; a fickle one restarts planning after every harmless observation.",
+          "nontrigger_and_cheaper_alternative": "A one-step reflex action does not need a persistent intention structure.",
+          "independent_judgement_and_evidence_ceiling": "Retain in evolved conditional form. Bratman’s resource-bounded account, BDI models and Cohen–Levesque persistence motivate the tradeoff. Tileworld supplies a bounded experimental discriminator, not one best commitment policy for every environment.",
+          "freshly_inspected_source_ids": [
+            "EAA-S006",
+            "EAA-S008",
+            "EAA-S009",
+            "EAA-S015",
+            "EAA-S052"
+          ],
+          "change_basis": [
+            "NEW_STANDARD_OBLIGATION"
+          ],
+          "analysis_origin": "New author analysis; examples are constructed unless an identified empirical case is explicitly cited. Native historical source and review ceilings remain separate."
+        },
+        "source_citations": [
+          {
+            "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/selected/PROPERTY_LEDGER.json",
+            "pointer": "/properties/12"
+          },
+          {
+            "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/CLAIM_ANALYSIS_AUTHORED.json",
+            "pointer": "/properties/12"
+          },
+          {
+            "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/SOURCE_ASSESSMENT.json",
+            "source_ids": [
+              "EAA-S006",
+              "EAA-S008",
+              "EAA-S009",
+              "EAA-S015",
+              "EAA-S052"
+            ]
+          },
+          {
+            "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/RELATION_ASSESSMENT.json",
+            "relation_ids": [
+              "EAA-R010",
+              "EAA-R011",
+              "EAA-R021",
+              "EAA-R036",
+              "EAA-R056",
+              "EAA-R058"
+            ]
+          }
+        ],
+        "native_mechanism": "Retain an adopted intention as a constraint on deliberation until achievement, recognised impossibility, loss of relevance or authorised priority change warrants release.",
+        "source_guard": "Replanning every cycle would waste work or undermine coordination, while some changes can invalidate the commitment.",
+        "source_nontrigger": "A one-step reflex action does not need a persistent intention structure.",
+        "historical_target_use": {
+          "id": "EAA:EAA-013",
+          "source_status": "RETAINED_IN_EVOLVED_FORM",
+          "prepared_target_absorption": "PARTIALLY_ABSORBED",
+          "prepared_native_disposition": "STRENGTHENS_EXISTING",
+          "current_disposition": "PARTIALLY_ABSORBED",
+          "trigger": "Multi-step activity under changing opportunities and finite deliberation resources.",
+          "cheap_path": "No persistent intention store is needed for a single reactive action; reconsider immediately when continuation is plainly invalid.",
+          "assumptions": "Different formal schools represent intention differently; this synthesis does not prove their logics equivalent.",
+          "supported_absorbed_portion": "Existing native evidence/authority/continuation guidance is retained. Only the expressly cited documentary cases support this issue; the complete source criterion has no new general runtime, installed or empirical qualification.",
+          "qualification_or_no_change": {
+            "runtime": "NO_CHANGE",
+            "selected_case_support": "No individual behavioral qualification claimed; guarded continuation retained."
+          },
+          "residual": {
+            "retained_source_questions": [
+              "What stabilises the intention, and what specific event is sufficient to abandon it?",
+              "Different formal schools represent intention differently; this synthesis does not prove their logics equivalent."
+            ],
+            "target_limit": "No full-property operative absorption is asserted. Re-enter only the actual guarded claim; named documentary support does not settle these wider questions."
+          },
+          "first_missing_discriminator": "Behaviour persists through irrelevant distractions but releases an intention when its governing grounds cease to hold.",
+          "next_lawful_action": "When the preserved trigger and guard apply to an authorized concrete claim, use the named existing owner to test the first missing discriminator. Otherwise retain the direct adequate path and this residual without dispatch or an implementation promise.",
+          "duplicate_or_supersession": []
+        },
+        "historical_citations": [
+          {
+            "path": "/workspace/scratch/4fdb81a8da46/repo/docs/research/implementaudit/r0045-member-dispositions.json",
+            "pointer": "/rows/12"
+          },
+          {
+            "path": "/workspace/scratch/4fdb81a8da46/records/l1/issue-233.md",
+            "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/233"
+          },
+          {
+            "path": "/workspace/scratch/4fdb81a8da46/records/l1/issue-319.md",
+            "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/319"
+          }
+        ],
+        "current_owner_evidence": [
+          {
+            "path": "skills/implementaudit/references/continuity.md",
+            "section_or_lines": "Identity and instruction lifecycle, lines 311–337",
+            "sha256": "e5cb92461b39b70cabc333aea6c157c44d939e6727ef49d440a33a3c880d14e1",
+            "evidence_type": "DIRECT_CURRENT_SOURCE_INSPECTION",
+            "observed_guard": "Kinds separate one-shot action, standing constraint/authorization, persistent objective and information request; rows bind authority, subject/version, status and scope end. Terminal targets are not repeated without a changed target or invalidator.",
+            "commission_owner_routes": [
+              "R0033",
+              "R0035"
+            ],
+            "limit": "This is an operative written contract at the pinned baseline, not a fresh runtime execution, deployed readback, independent acceptance, or registry allocation proof."
+          },
+          {
+            "path": "skills/implementaudit/references/plan-lifecycle.md",
+            "section_or_lines": "Context capsules and receiving continuation, lines 251–387",
+            "sha256": "1e283fec5f5b78b8a5ea5bbbfedfa452df516f8a5f5bbcfbb816f54603d5a6fa",
+            "evidence_type": "DIRECT_CURRENT_SOURCE_INSPECTION",
+            "observed_guard": "The receiver reconstructs full decision-changing evidence, prior failures and authority; changed source/model/interface/configuration/environment invalidates dependent uses only. Transfer does not discharge pending obligations.",
+            "commission_owner_routes": [
+              "R001F",
+              "R002D",
+              "R0035"
+            ],
+            "limit": "This is an operative written contract at the pinned baseline, not a fresh runtime execution, deployed readback, independent acceptance, or registry allocation proof."
+          },
+          {
+            "path": "skills/implementaudit/references/planning-depth.md",
+            "section_or_lines": "Engineering-value admission and control lifecycle, lines 265–361",
+            "sha256": "d6602eb23dad1f5be7eaa81663cf2df7068d1f3fbf2a0ce0aae50d0f92fb7158",
+            "evidence_type": "DIRECT_CURRENT_SOURCE_INSPECTION",
+            "observed_guard": "Retain/admit needs a live authoritative consumer and protected consequence, cheapest sufficient discriminator, material cost, trigger/nontrigger and stopping condition. Actual retry admission requires FAILED_NO_EFFECT, deadline, queue age, downstream capacity and recovery headroom; unknown inputs refuse.",
+            "commission_owner_routes": [
+              "R0022",
+              "R0037",
+              "R0033"
+            ],
+            "limit": "This is an operative written contract at the pinned baseline, not a fresh runtime execution, deployed readback, independent acceptance, or registry allocation proof."
+          }
+        ],
+        "current_target_judgment": "Native active/satisfied/superseded/revoked/expired states and persistent-objective semantics already support conditional commitment. Stable approved intent should continue until a meaningful invalidator, rather than being reconsidered on every reminder.",
+        "meaningful_discriminator": "A harmless status reminder must not redispatch or cancel a valid objective; an actual revocation must invalidate affected pending action.",
+        "proposed_action": "Retain conditional persistence using current instruction/state owners.",
+        "residual": "Fallible judgments of impossibility or relevance are not automatically correct because a status label exists.",
+        "reconsideration_trigger": "Achievement, cancellation, expiry, material infeasibility or relevance changes.",
+        "proposed_disposition": "ADEQUATE_EXISTING_AT_INSPECTED_SCOPE",
+        "evidence_boundary": "Source-exposed receiving and target analysis only. Scientific author/reviewer reports are received as bounded evidence; no fresh primary-paper access, empirical replication, runtime trial, deployed readback, or independent accepting review was performed by this contributor. Native current sources were directly inspected at the pinned baseline. A source counterexample is not relabeled an observed target defect.",
+        "next_lawful_action": "Retain conditional persistence using current instruction/state owners. The root must receive the evidence and decide any product edit or acceptance at its actual authority boundary.",
+        "horizon": "Pinned baseline and actual stated decision scope; dependent evidence must be reacquired after a material premise change.",
+        "current_owner_allocation_limit": "Owner routes are those assigned in the adopted commission; root owns live registry/status and lineage-join reconciliation. This row does not allocate a new owner or confer authority.",
+        "acceptance_earned": false
+      },
+      "current_qualification_receipts": [
+        {
+          "kind": "CURRENT_SOURCE_AND_BWP",
+          "path": "records/independent/eaa/current-addendum/ROW-APPLICABILITY.json",
+          "pointer": "/rows/12",
+          "sha256": "b6c00288961c26a9fbd7158cfe131f6ba2e9a6d8b1d5f0ea5ed6f5c480e09687",
+          "current_result": "ORIGINAL_QUALIFIED_SCOPE_RETAINED",
+          "accepting_act": false
+        },
+        {
+          "kind": "ACTUAL_ORDINARY_WORKFLOW",
+          "path": "records/independent/eaa/workflow-adjudication/ROW-WORKFLOW-APPLICABILITY.json",
+          "pointer": "/rows/12",
+          "sha256": "9f0b9d1c0d1e2e3d8f97b6f8518ea1723d46baa9e2e44027e27e87c474051794",
+          "current_result": "CONDITIONAL_COMMITMENT_OBSERVED",
+          "accepting_act": false
+        }
+      ]
+    },
+    {
+      "identity": "EAA-014",
+      "lineage": "EAA",
+      "name": "Economical reconsideration scheduling",
+      "work_order": "R-0045",
+      "issue": 319,
+      "source_contributor_record": {
+        "path": "records/l1/EAA-identity-matrix.json",
+        "pointer": "/rows/13",
+        "matrix_sha256": "5674860afc888a913a4b77031781906396b22f69810f6934b70e1f61671d219f"
+      },
+      "contributor_disposition": "ADEQUATE_EXISTING_AT_INSPECTED_SCOPE",
+      "independent_challenge": {
+        "status": "INDEPENDENT_INTERIM_CHALLENGE_RECEIVED_FINAL_CURRENT_EVIDENCE_PENDING",
+        "record": {
+          "path": "records/independent/eaa/EAA-INDEPENDENT-MATRIX.json",
+          "pointer": "/rows/13",
+          "sha256": "4d22f67701cbf944f87353df4d2abf67275428fd52282a7eb25e1a6c46b3e118",
+          "reviewer": "/root/ama_independent_eaa_challenge",
+          "original_independent_identity": "EAA014",
+          "recorded_interim_outcome": "NO_CHANGE_NARROWER_SCOPE",
+          "authority": "NONAUTHOR_INTERIM_CHALLENGE_NOT_ACCEPTANCE"
+        },
+        "current_limits": "Actual ordinary-workflow adjudication and affected shared-owner repair/public/integrated gates remain distinct. Read the complete report and current composition supplement; no whole-property PASS from a local predicate."
+      },
+      "independent_acceptance": false,
+      "contributor_record": {
+        "id": "EAA014",
+        "native_id": "EAA-014",
+        "global_key": "EVOLVED_AUTONOMOUS_AGENTS::EAA-014",
+        "name": "Economical reconsideration scheduling",
+        "source_status": "CONTEXT_DEPENDENT",
+        "source_judgment": {
+          "property_id": "EAA-014",
+          "native_name": "Economical reconsideration scheduling",
+          "original_locator": "EVOLVED_AUTONOMOUS_AGENTS_PROPERTY_LEDGER.json#/properties/13",
+          "original_status": "CONTEXT_DEPENDENT",
+          "selected_status": "CONTEXT_DEPENDENT",
+          "bearer_and_scope": "The schedule for reconsidering commitments or plans.",
+          "quantifier_and_horizon": "Over a task with finite reasoning capacity and environmental change; evaluate both response delay and reasoning overhead.",
+          "applicability_guard": "Reconsideration can alter a decision and has non-negligible cost.",
+          "material_premises": "There is a usable event trigger, periodic schedule or expected-value approximation.",
+          "evaluation_rule": "Choose a schedule that balances missed changes against wasted deliberation under the actual task’s volatility and cost envelope.",
+          "constructed_positive_case": "A material goal cancellation triggers immediate reconsideration while static route segments are not replanned.",
+          "constructed_failure_witness": "Continuous replanning consumes all available time, or an infrequent fixed schedule misses a rapidly closing opportunity.",
+          "nontrigger_and_cheaper_alternative": "Use a cheap periodic check when it is adequate; a separate optimizing metareasoner is unnecessary.",
+          "independent_judgement_and_evidence_ceiling": "Retain context dependence. Tileworld’s changing-world experiments and bounded-optimality arguments establish why cost and volatility matter, not a universal optimal frequency.",
+          "freshly_inspected_source_ids": [
+            "EAA-S006",
+            "EAA-S014",
+            "EAA-S015"
+          ],
+          "change_basis": [
+            "NEW_STANDARD_OBLIGATION"
+          ],
+          "analysis_origin": "New author analysis; examples are constructed unless an identified empirical case is explicitly cited. Native historical source and review ceilings remain separate."
+        },
+        "source_citations": [
+          {
+            "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/selected/PROPERTY_LEDGER.json",
+            "pointer": "/properties/13"
+          },
+          {
+            "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/CLAIM_ANALYSIS_AUTHORED.json",
+            "pointer": "/properties/13"
+          },
+          {
+            "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/SOURCE_ASSESSMENT.json",
+            "source_ids": [
+              "EAA-S006",
+              "EAA-S014",
+              "EAA-S015"
+            ]
+          },
+          {
+            "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/RELATION_ASSESSMENT.json",
+            "relation_ids": [
+              "EAA-R011",
+              "EAA-R012",
+              "EAA-R024",
+              "EAA-R053"
+            ]
+          }
+        ],
+        "native_mechanism": "Choose reconsideration opportunities using environmental change, action horizon, planning cost and failure consequence; use event triggers or cheap screens where sufficient.",
+        "source_guard": "Reconsideration can alter a decision and has non-negligible cost.",
+        "source_nontrigger": "Use a cheap periodic check when it is adequate; a separate optimizing metareasoner is unnecessary.",
+        "historical_target_use": {
+          "id": "EAA:EAA-014",
+          "source_status": "CONTEXT_DEPENDENT",
+          "prepared_target_absorption": "CONDITIONAL",
+          "prepared_native_disposition": "STRENGTHENS_EXISTING",
+          "current_disposition": "CONDITIONAL",
+          "trigger": "Changing options or state during a persistent plan.",
+          "cheap_path": "Keep the current plan when new information cannot change its adequacy; use a fixed schedule only where justified by the setting.",
+          "assumptions": "Value-of-reconsideration estimates can themselves be expensive and uncertain.",
+          "supported_absorbed_portion": "Existing native evidence/authority/continuation guidance is retained. Only the expressly cited documentary cases support this issue; the complete source criterion has no new general runtime, installed or empirical qualification.",
+          "qualification_or_no_change": {
+            "runtime": "NO_CHANGE",
+            "selected_case_support": "No individual behavioral qualification claimed; guarded continuation retained."
+          },
+          "residual": {
+            "retained_source_questions": [
+              "When would another planning step be less useful than acting on the current adequate plan?",
+              "Value-of-reconsideration estimates can themselves be expensive and uncertain."
+            ],
+            "target_limit": "No full-property operative absorption is asserted. Re-enter only the actual guarded claim; named documentary support does not settle these wider questions."
+          },
+          "first_missing_discriminator": "Reconsideration can alter a decision when worthwhile without automatically consuming every available action window.",
+          "next_lawful_action": "When the preserved trigger and guard apply to an authorized concrete claim, use the named existing owner to test the first missing discriminator. Otherwise retain the direct adequate path and this residual without dispatch or an implementation promise.",
+          "duplicate_or_supersession": []
+        },
+        "historical_citations": [
+          {
+            "path": "/workspace/scratch/4fdb81a8da46/repo/docs/research/implementaudit/r0045-member-dispositions.json",
+            "pointer": "/rows/13"
+          },
+          {
+            "path": "/workspace/scratch/4fdb81a8da46/records/l1/issue-233.md",
+            "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/233"
+          },
+          {
+            "path": "/workspace/scratch/4fdb81a8da46/records/l1/issue-319.md",
+            "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/319"
+          }
+        ],
+        "current_owner_evidence": [
+          {
+            "path": "skills/implementaudit/references/planning-depth.md",
+            "section_or_lines": "Material feedback, outcome and control choices, lines 188–263",
+            "sha256": "d6602eb23dad1f5be7eaa81663cf2df7068d1f3fbf2a0ce0aae50d0f92fb7158",
+            "evidence_type": "DIRECT_CURRENT_SOURCE_INSPECTION",
+            "observed_guard": "Name the decision, consequence, useful horizon and feasible alternatives; distinguish conformance, acceptance, intended-use fit and actual beneficiary outcomes. Feedback must be actionable within real response time/capability, and total burden includes waiting, rework, handoff and recovery.",
+            "commission_owner_routes": [
+              "R0022",
+              "R0037",
+              "R0039"
+            ],
+            "limit": "This is an operative written contract at the pinned baseline, not a fresh runtime execution, deployed readback, independent acceptance, or registry allocation proof."
+          },
+          {
+            "path": "skills/implementaudit/references/planning-depth.md",
+            "section_or_lines": "Engineering-value admission and control lifecycle, lines 265–361",
+            "sha256": "d6602eb23dad1f5be7eaa81663cf2df7068d1f3fbf2a0ce0aae50d0f92fb7158",
+            "evidence_type": "DIRECT_CURRENT_SOURCE_INSPECTION",
+            "observed_guard": "Retain/admit needs a live authoritative consumer and protected consequence, cheapest sufficient discriminator, material cost, trigger/nontrigger and stopping condition. Actual retry admission requires FAILED_NO_EFFECT, deadline, queue age, downstream capacity and recovery headroom; unknown inputs refuse.",
+            "commission_owner_routes": [
+              "R0022",
+              "R0037",
+              "R0033"
+            ],
+            "limit": "This is an operative written contract at the pinned baseline, not a fresh runtime execution, deployed readback, independent acceptance, or registry allocation proof."
+          },
+          {
+            "path": "skills/implementaudit/references/child-agents.md",
+            "section_or_lines": "Entire reference, especially non-authority, independence and ready frontier",
+            "sha256": "7becbb9b00b0e6a065bd0c94e75b3d195c4547d7d8569b721f185966de7fa103",
+            "evidence_type": "DIRECT_CURRENT_SOURCE_INSPECTION",
+            "observed_guard": "Children cannot authorize mutations; the root receives live source and evidence. Independence depends on common-cause resistance, not counts. Actual access, competence, time, control, stop/recovery and escalation are required. Only overlapping current cells serialize; completion and unchanged reminders do not infer new dispatch.",
+            "commission_owner_routes": [
+              "R0036",
+              "R0033",
+              "R0035"
+            ],
+            "limit": "This is an operative written contract at the pinned baseline, not a fresh runtime execution, deployed readback, independent acceptance, or registry allocation proof."
+          }
+        ],
+        "current_target_judgment": "Reconsideration is governed by consequential changes and marginal discrimination. The child-lane owner stops repeating a blocked inquiry when no evidence, state or plausible mechanism changed.",
+        "meaningful_discriminator": "An unchanged investigation with no new discriminator should stop; a new decisive condition should reopen affected reasoning.",
+        "proposed_action": "Retain event- and value-sensitive reconsideration; prescribe no frequency or trial quota.",
+        "residual": "No universally optimal reconsideration interval is supported by the source or target.",
+        "reconsideration_trigger": "Additional deliberation competes with action or a material premise changes.",
+        "proposed_disposition": "ADEQUATE_EXISTING_AT_INSPECTED_SCOPE",
+        "evidence_boundary": "Source-exposed receiving and target analysis only. Scientific author/reviewer reports are received as bounded evidence; no fresh primary-paper access, empirical replication, runtime trial, deployed readback, or independent accepting review was performed by this contributor. Native current sources were directly inspected at the pinned baseline. A source counterexample is not relabeled an observed target defect.",
+        "next_lawful_action": "Retain event- and value-sensitive reconsideration; prescribe no frequency or trial quota. The root must receive the evidence and decide any product edit or acceptance at its actual authority boundary.",
+        "horizon": "Pinned baseline and actual stated decision scope; dependent evidence must be reacquired after a material premise change.",
+        "current_owner_allocation_limit": "Owner routes are those assigned in the adopted commission; root owns live registry/status and lineage-join reconciliation. This row does not allocate a new owner or confer authority.",
+        "acceptance_earned": false
+      },
+      "current_qualification_receipts": [
+        {
+          "kind": "CURRENT_SOURCE_AND_BWP",
+          "path": "records/independent/eaa/current-addendum/ROW-APPLICABILITY.json",
+          "pointer": "/rows/13",
+          "sha256": "b6c00288961c26a9fbd7158cfe131f6ba2e9a6d8b1d5f0ea5ed6f5c480e09687",
+          "current_result": "ORIGINAL_QUALIFIED_SCOPE_RETAINED",
+          "accepting_act": false
+        },
+        {
+          "kind": "ACTUAL_ORDINARY_WORKFLOW",
+          "path": "records/independent/eaa/workflow-adjudication/ROW-WORKFLOW-APPLICABILITY.json",
+          "pointer": "/rows/13",
+          "sha256": "9f0b9d1c0d1e2e3d8f97b6f8518ea1723d46baa9e2e44027e27e87c474051794",
+          "current_result": "NO_NEW_ROW_RESULT_FROM_SELECTED_WORKFLOW",
+          "accepting_act": false
+        }
+      ]
+    },
+    {
+      "identity": "EAA-015",
+      "lineage": "EAA",
+      "name": "Retirement of obsolete, unreachable or exhausted goals",
+      "work_order": "R-0045",
+      "issue": 319,
+      "source_contributor_record": {
+        "path": "records/l1/EAA-identity-matrix.json",
+        "pointer": "/rows/14",
+        "matrix_sha256": "5674860afc888a913a4b77031781906396b22f69810f6934b70e1f61671d219f"
+      },
+      "contributor_disposition": "ADEQUATE_EXISTING_AT_INSPECTED_SCOPE",
+      "independent_challenge": {
+        "status": "INDEPENDENT_INTERIM_CHALLENGE_RECEIVED_FINAL_CURRENT_EVIDENCE_PENDING",
+        "record": {
+          "path": "records/independent/eaa/EAA-INDEPENDENT-MATRIX.json",
+          "pointer": "/rows/14",
+          "sha256": "4d22f67701cbf944f87353df4d2abf67275428fd52282a7eb25e1a6c46b3e118",
+          "reviewer": "/root/ama_independent_eaa_challenge",
+          "original_independent_identity": "EAA015",
+          "recorded_interim_outcome": "NO_CHANGE_WITH_BOUNDED_OBSERVATION",
+          "authority": "NONAUTHOR_INTERIM_CHALLENGE_NOT_ACCEPTANCE"
+        },
+        "current_limits": "Actual ordinary-workflow adjudication and affected shared-owner repair/public/integrated gates remain distinct. Read the complete report and current composition supplement; no whole-property PASS from a local predicate."
+      },
+      "independent_acceptance": false,
+      "contributor_record": {
+        "id": "EAA015",
+        "native_id": "EAA-015",
+        "global_key": "EVOLVED_AUTONOMOUS_AGENTS::EAA-015",
+        "name": "Retirement of obsolete, unreachable or exhausted goals",
+        "source_status": "RETAINED_IN_EVOLVED_FORM",
+        "source_judgment": {
+          "property_id": "EAA-015",
+          "native_name": "Retirement of obsolete, unreachable or exhausted goals",
+          "original_locator": "EVOLVED_AUTONOMOUS_AGENTS_PROPERTY_LEDGER.json#/properties/14",
+          "original_status": "RETAINED_IN_EVOLVED_FORM",
+          "selected_status": "RETAINED_IN_EVOLVED_FORM",
+          "bearer_and_scope": "An active goal or intention whose justification, reachability or allocated budget may lapse.",
+          "quantifier_and_horizon": "Evaluate at specified retirement events and through remaining cleanup obligations; finite non-completion alone does not prove impossibility.",
+          "applicability_guard": "A task is achieved, irrelevant, believed unattainable with adequate evidence, cancelled or beyond its authorized resource envelope.",
+          "material_premises": "The retirement reason is distinguished from a single failed plan and residual obligations are identified.",
+          "evaluation_rule": "Stop spending on a retired goal and discharge or transfer material remaining commitments; do not turn a plan failure into an unsupported impossibility claim.",
+          "constructed_positive_case": "After a user cancels a trip, stop booking attempts and handle an already-created refundable reservation within the permitted scope.",
+          "constructed_failure_witness": "The first route fails, so the agent declares the destination unreachable although another permitted route exists.",
+          "nontrigger_and_cheaper_alternative": "A finite one-shot function terminates normally without a general goal-retirement subsystem.",
+          "independent_judgement_and_evidence_ceiling": "Retain. Persistent-goal logic, maintenance-goal resource bounds and adjustable-autonomy delays supply different retirement mechanisms. Their semantics and horizons must not be collapsed.",
+          "freshly_inspected_source_ids": [
+            "EAA-S020",
+            "EAA-S051",
+            "EAA-S052"
+          ],
+          "change_basis": [
+            "NEW_STANDARD_OBLIGATION"
+          ],
+          "analysis_origin": "New author analysis; examples are constructed unless an identified empirical case is explicitly cited. Native historical source and review ceilings remain separate."
+        },
+        "source_citations": [
+          {
+            "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/selected/PROPERTY_LEDGER.json",
+            "pointer": "/properties/14"
+          },
+          {
+            "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/CLAIM_ANALYSIS_AUTHORED.json",
+            "pointer": "/properties/14"
+          },
+          {
+            "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/SOURCE_ASSESSMENT.json",
+            "source_ids": [
+              "EAA-S020",
+              "EAA-S051",
+              "EAA-S052"
+            ]
+          },
+          {
+            "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/RELATION_ASSESSMENT.json",
+            "relation_ids": [
+              "EAA-R011",
+              "EAA-R013"
+            ]
+          }
+        ],
+        "native_mechanism": "Use relevance, feasibility, progress and budget evidence to suspend or retire pursuit; distinguish failure of one plan from impossibility of the goal and report material non-fulfilment.",
+        "source_guard": "A task is achieved, irrelevant, believed unattainable with adequate evidence, cancelled or beyond its authorized resource envelope.",
+        "source_nontrigger": "A finite one-shot function terminates normally without a general goal-retirement subsystem.",
+        "historical_target_use": {
+          "id": "EAA:EAA-015",
+          "source_status": "RETAINED_IN_EVOLVED_FORM",
+          "prepared_target_absorption": "CONDITIONAL",
+          "prepared_native_disposition": "QUALIFICATION_ONLY",
+          "current_disposition": "CONDITIONAL",
+          "trigger": "Changed task, repeated unproductive attempts, exhausted resources or established infeasibility.",
+          "cheap_path": "Continue without a new retirement procedure when existing bounded execution already enforces the stop condition.",
+          "assumptions": "Impossibility beliefs remain fallible; “not achievable by this plan/budget” need not mean impossible in general.",
+          "supported_absorbed_portion": "Existing native evidence/authority/continuation guidance is retained. Only the expressly cited documentary cases support this issue; the complete source criterion has no new general runtime, installed or empirical qualification.",
+          "qualification_or_no_change": {
+            "runtime": "NO_CHANGE",
+            "selected_case_support": "No individual behavioral qualification claimed; guarded continuation retained."
+          },
+          "residual": {
+            "retained_source_questions": [
+              "Which evidence distinguishes a failed attempt from a goal that should no longer be pursued?",
+              "Impossibility beliefs remain fallible; “not achievable by this plan/budget” need not mean impossible in general."
+            ],
+            "target_limit": "No full-property operative absorption is asserted. Re-enter only the actual guarded claim; named documentary support does not settle these wider questions."
+          },
+          "first_missing_discriminator": "An obsolete or unsupported pursuit ceases rather than silently exhausting the environment or resources.",
+          "next_lawful_action": "When the preserved trigger and guard apply to an authorized concrete claim, use the named existing owner to test the first missing discriminator. Otherwise retain the direct adequate path and this residual without dispatch or an implementation promise.",
+          "duplicate_or_supersession": []
+        },
+        "historical_citations": [
+          {
+            "path": "/workspace/scratch/4fdb81a8da46/repo/docs/research/implementaudit/r0045-member-dispositions.json",
+            "pointer": "/rows/14"
+          },
+          {
+            "path": "/workspace/scratch/4fdb81a8da46/records/l1/issue-233.md",
+            "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/233"
+          },
+          {
+            "path": "/workspace/scratch/4fdb81a8da46/records/l1/issue-319.md",
+            "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/319"
+          }
+        ],
+        "current_owner_evidence": [
+          {
+            "path": "skills/implementaudit/references/continuity.md",
+            "section_or_lines": "Identity and instruction lifecycle, lines 311–337",
+            "sha256": "e5cb92461b39b70cabc333aea6c157c44d939e6727ef49d440a33a3c880d14e1",
+            "evidence_type": "DIRECT_CURRENT_SOURCE_INSPECTION",
+            "observed_guard": "Kinds separate one-shot action, standing constraint/authorization, persistent objective and information request; rows bind authority, subject/version, status and scope end. Terminal targets are not repeated without a changed target or invalidator.",
+            "commission_owner_routes": [
+              "R0033",
+              "R0035"
+            ],
+            "limit": "This is an operative written contract at the pinned baseline, not a fresh runtime execution, deployed readback, independent acceptance, or registry allocation proof."
+          },
+          {
+            "path": "skills/implementaudit/references/lean-operating-discipline.md",
+            "section_or_lines": "Engineering-value admission, retention and retirement, lines 151–212",
+            "sha256": "8263fc06e6bc391e3e4affde3d3953dee4c2b24eb223f0d2cde8c807402591d2",
+            "evidence_type": "DIRECT_CURRENT_SOURCE_INSPECTION",
+            "observed_guard": "Retire only when failure mode, consumer and consequence end with current owner evidence covering descendants, supported old products and transferred duties. Low frequency does not defeat a defensible high-consequence control; no new ledger is required.",
+            "commission_owner_routes": [
+              "R0022",
+              "R0037",
+              "R001F"
+            ],
+            "limit": "This is an operative written contract at the pinned baseline, not a fresh runtime execution, deployed readback, independent acceptance, or registry allocation proof."
+          },
+          {
+            "path": "skills/implementaudit/references/issue-ready-work-orders.md",
+            "section_or_lines": "Identity/boundary; decision-state synthesis; durable continuation, lines 32–170",
+            "sha256": "fc9bf75e9a4274af94b6df4ffc863eeae54dc096ea1422db5740b96030493b04",
+            "evidence_type": "DIRECT_CURRENT_SOURCE_INSPECTION",
+            "observed_guard": "A consequential record identifies the actual consumer, outcome, state/provenance, authority/capability, environment, evaluator and receiver readback; accessible contents and the entitled receiver are needed for receipt, transfer and absorption.",
+            "commission_owner_routes": [
+              "R002D",
+              "R0033",
+              "R001F"
+            ],
+            "limit": "This is an operative written contract at the pinned baseline, not a fresh runtime execution, deployed readback, independent acceptance, or registry allocation proof."
+          }
+        ],
+        "current_target_judgment": "The target distinguishes terminating a target from retiring a control or transferring a residual. Closure of a carrier does not release pending descendants, older supported products or unresolved duties without receiving evidence.",
+        "meaningful_discriminator": "One failed plan cannot prove the goal impossible; a retired record with a still-live legitimate consumer must fail the retirement decision.",
+        "proposed_action": "Preserve the existing continuation and retirement owner, including the lawful residual route.",
+        "residual": "Task impossibility and release of every real dependency remain evidence-sensitive judgments.",
+        "reconsideration_trigger": "A goal, control or carrier is proposed for abandonment, transfer or retirement.",
+        "proposed_disposition": "ADEQUATE_EXISTING_AT_INSPECTED_SCOPE",
+        "evidence_boundary": "Source-exposed receiving and target analysis only. Scientific author/reviewer reports are received as bounded evidence; no fresh primary-paper access, empirical replication, runtime trial, deployed readback, or independent accepting review was performed by this contributor. Native current sources were directly inspected at the pinned baseline. A source counterexample is not relabeled an observed target defect.",
+        "next_lawful_action": "Preserve the existing continuation and retirement owner, including the lawful residual route. The root must receive the evidence and decide any product edit or acceptance at its actual authority boundary.",
+        "horizon": "Pinned baseline and actual stated decision scope; dependent evidence must be reacquired after a material premise change.",
+        "current_owner_allocation_limit": "Owner routes are those assigned in the adopted commission; root owns live registry/status and lineage-join reconciliation. This row does not allocate a new owner or confer authority.",
+        "acceptance_earned": false
+      },
+      "current_qualification_receipts": [
+        {
+          "kind": "CURRENT_SOURCE_AND_BWP",
+          "path": "records/independent/eaa/current-addendum/ROW-APPLICABILITY.json",
+          "pointer": "/rows/14",
+          "sha256": "b6c00288961c26a9fbd7158cfe131f6ba2e9a6d8b1d5f0ea5ed6f5c480e09687",
+          "current_result": "RETAINED_WITH_CONDITIONAL_BWP_BOUNDARY",
+          "accepting_act": false
+        },
+        {
+          "kind": "ACTUAL_ORDINARY_WORKFLOW",
+          "path": "records/independent/eaa/workflow-adjudication/ROW-WORKFLOW-APPLICABILITY.json",
+          "pointer": "/rows/14",
+          "sha256": "9f0b9d1c0d1e2e3d8f97b6f8518ea1723d46baa9e2e44027e27e87c474051794",
+          "current_result": "NO_NEW_DUTY_TRANSFER_JUDGMENT_IN_THIS_LANE",
+          "accepting_act": false
+        }
+      ]
+    },
+    {
+      "identity": "EAA-016",
+      "lineage": "EAA",
+      "name": "Direct reactive control as a legitimate architecture branch",
+      "work_order": "R-0045",
+      "issue": 319,
+      "source_contributor_record": {
+        "path": "records/l1/EAA-identity-matrix.json",
+        "pointer": "/rows/15",
+        "matrix_sha256": "5674860afc888a913a4b77031781906396b22f69810f6934b70e1f61671d219f"
+      },
+      "contributor_disposition": "CONDITIONAL_EXISTING_OWNER",
+      "independent_challenge": {
+        "status": "INDEPENDENT_INTERIM_CHALLENGE_RECEIVED_FINAL_CURRENT_EVIDENCE_PENDING",
+        "record": {
+          "path": "records/independent/eaa/EAA-INDEPENDENT-MATRIX.json",
+          "pointer": "/rows/15",
+          "sha256": "4d22f67701cbf944f87353df4d2abf67275428fd52282a7eb25e1a6c46b3e118",
+          "reviewer": "/root/ama_independent_eaa_challenge",
+          "original_independent_identity": "EAA016",
+          "recorded_interim_outcome": "CONDITIONAL_EXISTING_OWNER",
+          "authority": "NONAUTHOR_INTERIM_CHALLENGE_NOT_ACCEPTANCE"
+        },
+        "current_limits": "Actual ordinary-workflow adjudication and affected shared-owner repair/public/integrated gates remain distinct. Read the complete report and current composition supplement; no whole-property PASS from a local predicate."
+      },
+      "independent_acceptance": false,
+      "contributor_record": {
+        "id": "EAA016",
+        "native_id": "EAA-016",
+        "global_key": "EVOLVED_AUTONOMOUS_AGENTS::EAA-016",
+        "name": "Direct reactive control as a legitimate architecture branch",
+        "source_status": "CONTEXT_DEPENDENT",
+        "source_judgment": {
+          "property_id": "EAA-016",
+          "native_name": "Direct reactive control as a legitimate architecture branch",
+          "original_locator": "EVOLVED_AUTONOMOUS_AGENTS_PROPERTY_LEDGER.json#/properties/15",
+          "original_status": "CONTEXT_DEPENDENT",
+          "selected_status": "CONTEXT_DEPENDENT",
+          "bearer_and_scope": "A direct sensor-to-action or small-state reactive controller.",
+          "quantifier_and_horizon": "Adequacy is relative to the operational envelope and required response times, not to every possible task.",
+          "applicability_guard": "Local feedback is sufficient for the needed decisions and rapid response has value.",
+          "material_premises": "Sensing, actuation and interaction between behaviors are adequate for the operating conditions.",
+          "evaluation_rule": "Evaluate task performance and failure boundaries directly; do not reject the controller merely because it lacks central symbolic deliberation.",
+          "constructed_positive_case": "Obstacle avoidance reacts to range readings while the environment remains within its tested geometry and speed envelope.",
+          "constructed_failure_witness": "A locally reactive rule cycles between obstacles because the task requires remembering a previous failed route.",
+          "nontrigger_and_cheaper_alternative": "Keep the small controller when it meets the task; add memory or planning only for a demonstrated missing distinction.",
+          "independent_judgement_and_evidence_ceiling": "Retain as a genuine architecture branch. Brooks supplies an explicit research alternative and layered mechanism; later hybrid systems are compatible with that critique without establishing that reaction is universally sufficient.",
+          "freshly_inspected_source_ids": [
+            "EAA-S004",
+            "EAA-S005",
+            "EAA-S016",
+            "EAA-S046"
+          ],
+          "change_basis": [
+            "NEW_STANDARD_OBLIGATION"
+          ],
+          "analysis_origin": "New author analysis; examples are constructed unless an identified empirical case is explicitly cited. Native historical source and review ceilings remain separate."
+        },
+        "source_citations": [
+          {
+            "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/selected/PROPERTY_LEDGER.json",
+            "pointer": "/properties/15"
+          },
+          {
+            "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/CLAIM_ANALYSIS_AUTHORED.json",
+            "pointer": "/properties/15"
+          },
+          {
+            "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/SOURCE_ASSESSMENT.json",
+            "source_ids": [
+              "EAA-S004",
+              "EAA-S005",
+              "EAA-S016",
+              "EAA-S046"
+            ]
+          },
+          {
+            "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/RELATION_ASSESSMENT.json",
+            "relation_ids": [
+              "EAA-R014",
+              "EAA-R016",
+              "EAA-R017",
+              "EAA-R025",
+              "EAA-R061"
+            ]
+          }
+        ],
+        "native_mechanism": "Couple task-relevant observations to behaviours with explicit arbitration or inhibition where needed; let the world provide feedback instead of reconstructing it gratuitously.",
+        "source_guard": "Local feedback is sufficient for the needed decisions and rapid response has value.",
+        "source_nontrigger": "Keep the small controller when it meets the task; add memory or planning only for a demonstrated missing distinction.",
+        "historical_target_use": {
+          "id": "EAA:EAA-016",
+          "source_status": "CONTEXT_DEPENDENT",
+          "prepared_target_absorption": "CONDITIONAL",
+          "prepared_native_disposition": "QUALIFICATION_ONLY",
+          "current_disposition": "CONDITIONAL",
+          "trigger": "Tight response deadlines, adequate local observability and behaviour-level objectives.",
+          "cheap_path": "A fixed control rule can be the complete solution; add state or planning only for demonstrated aliasing, conflict or horizon needs.",
+          "assumptions": "Behaviour adequacy is scoped to environment and goals, not a universal representation-free guarantee.",
+          "supported_absorbed_portion": "Existing native evidence/authority/continuation guidance is retained. Only the expressly cited documentary cases support this issue; the complete source criterion has no new general runtime, installed or empirical qualification.",
+          "qualification_or_no_change": {
+            "runtime": "NO_CHANGE",
+            "selected_case_support": "No individual behavioral qualification claimed; guarded continuation retained."
+          },
+          "residual": {
+            "retained_source_questions": [
+              "Can a direct policy satisfy the task as reliably and cheaply as a planner?",
+              "Behaviour adequacy is scoped to environment and goals, not a universal representation-free guarantee."
+            ],
+            "target_limit": "No full-property operative absorption is asserted. Re-enter only the actual guarded claim; named documentary support does not settle these wider questions."
+          },
+          "first_missing_discriminator": "The agent responds effectively within the action window without depending on avoidable deliberation.",
+          "next_lawful_action": "When the preserved trigger and guard apply to an authorized concrete claim, use the named existing owner to test the first missing discriminator. Otherwise retain the direct adequate path and this residual without dispatch or an implementation promise.",
+          "duplicate_or_supersession": []
+        },
+        "historical_citations": [
+          {
+            "path": "/workspace/scratch/4fdb81a8da46/repo/docs/research/implementaudit/r0045-member-dispositions.json",
+            "pointer": "/rows/15"
+          },
+          {
+            "path": "/workspace/scratch/4fdb81a8da46/records/l1/issue-233.md",
+            "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/233"
+          },
+          {
+            "path": "/workspace/scratch/4fdb81a8da46/records/l1/issue-319.md",
+            "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/319"
+          }
+        ],
+        "current_owner_evidence": [
+          {
+            "path": "skills/implementaudit/references/planning-depth.md",
+            "section_or_lines": "Engineering-value admission and control lifecycle, lines 265–361",
+            "sha256": "d6602eb23dad1f5be7eaa81663cf2df7068d1f3fbf2a0ce0aae50d0f92fb7158",
+            "evidence_type": "DIRECT_CURRENT_SOURCE_INSPECTION",
+            "observed_guard": "Retain/admit needs a live authoritative consumer and protected consequence, cheapest sufficient discriminator, material cost, trigger/nontrigger and stopping condition. Actual retry admission requires FAILED_NO_EFFECT, deadline, queue age, downstream capacity and recovery headroom; unknown inputs refuse.",
+            "commission_owner_routes": [
+              "R0022",
+              "R0037",
+              "R0033"
+            ],
+            "limit": "This is an operative written contract at the pinned baseline, not a fresh runtime execution, deployed readback, independent acceptance, or registry allocation proof."
+          },
+          {
+            "path": "skills/implementaudit/references/planning-depth.md",
+            "section_or_lines": "Material feedback, outcome and control choices, lines 188–263",
+            "sha256": "d6602eb23dad1f5be7eaa81663cf2df7068d1f3fbf2a0ce0aae50d0f92fb7158",
+            "evidence_type": "DIRECT_CURRENT_SOURCE_INSPECTION",
+            "observed_guard": "Name the decision, consequence, useful horizon and feasible alternatives; distinguish conformance, acceptance, intended-use fit and actual beneficiary outcomes. Feedback must be actionable within real response time/capability, and total burden includes waiting, rework, handoff and recovery.",
+            "commission_owner_routes": [
+              "R0022",
+              "R0037",
+              "R0039"
+            ],
+            "limit": "This is an operative written contract at the pinned baseline, not a fresh runtime execution, deployed readback, independent acceptance, or registry allocation proof."
+          },
+          {
+            "path": "skills/implementaudit/references/phase-design.md",
+            "section_or_lines": "P4-12–P4-17 and Conditional evidence distinctions, lines 261–447",
+            "sha256": "28502d47f27007493bd7fbe8c4ed0b7d0dff1a078c785e17a9a9d58b604717d6",
+            "evidence_type": "DIRECT_CURRENT_SOURCE_INSPECTION",
+            "observed_guard": "Acceptance must discriminate legitimate and known-bad cases; parity, liveness, independence and changed evaluator coupling stay separate. Empirical units/dependence and sampling limits are explicit; bounded proofs and direct deterministic checks may suffice. Formal validity is distinct from translation, correspondence and acceptance authority.",
+            "commission_owner_routes": [
+              "R0038",
+              "R0032",
+              "R002D"
+            ],
+            "limit": "This is an operative written contract at the pinned baseline, not a fresh runtime execution, deployed readback, independent acceptance, or registry allocation proof."
+          }
+        ],
+        "current_target_judgment": "The current cheap path allows a fixed direct adequate action and deterministic verification for bounded work. There is no requirement to add planning, BDI, memory or reflection to an already sufficient controller.",
+        "meaningful_discriminator": "For a fully observed simple transformation, compare the same required result and deadline under the direct path; extra deliberation must earn a consequential benefit.",
+        "proposed_action": "Retain reactive/fixed execution as a conditional architecture alternative.",
+        "residual": "This does not show that memoryless reaction works on hidden-history or longer-horizon tasks.",
+        "reconsideration_trigger": "A more complex architecture is proposed for a task already served by direct action.",
+        "proposed_disposition": "CONDITIONAL_EXISTING_OWNER",
+        "evidence_boundary": "Source-exposed receiving and target analysis only. Scientific author/reviewer reports are received as bounded evidence; no fresh primary-paper access, empirical replication, runtime trial, deployed readback, or independent accepting review was performed by this contributor. Native current sources were directly inspected at the pinned baseline. A source counterexample is not relabeled an observed target defect.",
+        "next_lawful_action": "Retain reactive/fixed execution as a conditional architecture alternative. The root must receive the evidence and decide any product edit or acceptance at its actual authority boundary.",
+        "horizon": "Only the source guard and actual native consumer activate the claim; no universal module or extra current task.",
+        "current_owner_allocation_limit": "Owner routes are those assigned in the adopted commission; root owns live registry/status and lineage-join reconciliation. This row does not allocate a new owner or confer authority.",
+        "acceptance_earned": false
+      },
+      "current_qualification_receipts": [
+        {
+          "kind": "CURRENT_SOURCE_AND_BWP",
+          "path": "records/independent/eaa/current-addendum/ROW-APPLICABILITY.json",
+          "pointer": "/rows/15",
+          "sha256": "b6c00288961c26a9fbd7158cfe131f6ba2e9a6d8b1d5f0ea5ed6f5c480e09687",
+          "current_result": "ORIGINAL_QUALIFIED_SCOPE_RETAINED",
+          "accepting_act": false
+        },
+        {
+          "kind": "ACTUAL_ORDINARY_WORKFLOW",
+          "path": "records/independent/eaa/workflow-adjudication/ROW-WORKFLOW-APPLICABILITY.json",
+          "pointer": "/rows/15",
+          "sha256": "9f0b9d1c0d1e2e3d8f97b6f8518ea1723d46baa9e2e44027e27e87c474051794",
+          "current_result": "RELATED_PARTIAL_OBSERVATION_ONLY",
+          "accepting_act": false
+        }
+      ]
+    },
+    {
+      "identity": "EAA-017",
+      "lineage": "EAA",
+      "name": "Model-based deliberation when anticipation earns its cost",
+      "work_order": "R-0045",
+      "issue": 319,
+      "source_contributor_record": {
+        "path": "records/l1/EAA-identity-matrix.json",
+        "pointer": "/rows/16",
+        "matrix_sha256": "5674860afc888a913a4b77031781906396b22f69810f6934b70e1f61671d219f"
+      },
+      "contributor_disposition": "CONDITIONAL_EXISTING_OWNER",
+      "independent_challenge": {
+        "status": "INDEPENDENT_INTERIM_CHALLENGE_RECEIVED_FINAL_CURRENT_EVIDENCE_PENDING",
+        "record": {
+          "path": "records/independent/eaa/EAA-INDEPENDENT-MATRIX.json",
+          "pointer": "/rows/16",
+          "sha256": "4d22f67701cbf944f87353df4d2abf67275428fd52282a7eb25e1a6c46b3e118",
+          "reviewer": "/root/ama_independent_eaa_challenge",
+          "original_independent_identity": "EAA017",
+          "recorded_interim_outcome": "CONDITIONAL_EXISTING_OWNER",
+          "authority": "NONAUTHOR_INTERIM_CHALLENGE_NOT_ACCEPTANCE"
+        },
+        "current_limits": "Actual ordinary-workflow adjudication and affected shared-owner repair/public/integrated gates remain distinct. Read the complete report and current composition supplement; no whole-property PASS from a local predicate."
+      },
+      "independent_acceptance": false,
+      "contributor_record": {
+        "id": "EAA017",
+        "native_id": "EAA-017",
+        "global_key": "EVOLVED_AUTONOMOUS_AGENTS::EAA-017",
+        "name": "Model-based deliberation when anticipation earns its cost",
+        "source_status": "CONTEXT_DEPENDENT",
+        "source_judgment": {
+          "property_id": "EAA-017",
+          "native_name": "Model-based deliberation when anticipation earns its cost",
+          "original_locator": "EVOLVED_AUTONOMOUS_AGENTS_PROPERTY_LEDGER.json#/properties/16",
+          "original_status": "CONTEXT_DEPENDENT",
+          "selected_status": "CONTEXT_DEPENDENT",
+          "bearer_and_scope": "A deliberative model and planner used to anticipate action consequences.",
+          "quantifier_and_horizon": "Over a specified planning and execution horizon under bounded computation.",
+          "applicability_guard": "Anticipation can improve an action beyond a credible reactive or fixed policy and its cost is affordable.",
+          "material_premises": "Model errors and execution interfaces are managed; a plan is not confused with a completed action.",
+          "evaluation_rule": "Compare the value of anticipatory choices with modelling, search, sensing and staleness costs in the intended task.",
+          "constructed_positive_case": "A robot chooses a longer route that preserves fuel and avoids an irreversible dead end.",
+          "constructed_failure_witness": "A detailed plan optimizes an obsolete map while a simple controller could safely finish the local task.",
+          "nontrigger_and_cheaper_alternative": "A fixed workflow or reactive rule is adequate when the environment is predictable or choices are trivial.",
+          "independent_judgement_and_evidence_ceiling": "Retain conditionally. STRIPS explicitly distinguishes model operators from action routines, so the planning tradition must not be caricatured as ignoring execution. POMDP and software-agent planning support anticipation under different assumptions; Brooks and DS1 expose practical limits.",
+          "freshly_inspected_source_ids": [
+            "EAA-S011",
+            "EAA-S012",
+            "EAA-S045",
+            "EAA-S005",
+            "EAA-S022"
+          ],
+          "change_basis": [
+            "NEW_STANDARD_OBLIGATION"
+          ],
+          "analysis_origin": "New author analysis; examples are constructed unless an identified empirical case is explicitly cited. Native historical source and review ceilings remain separate."
+        },
+        "source_citations": [
+          {
+            "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/selected/PROPERTY_LEDGER.json",
+            "pointer": "/properties/16"
+          },
+          {
+            "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/CLAIM_ANALYSIS_AUTHORED.json",
+            "pointer": "/properties/16"
+          },
+          {
+            "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/SOURCE_ASSESSMENT.json",
+            "source_ids": [
+              "EAA-S011",
+              "EAA-S012",
+              "EAA-S045",
+              "EAA-S005",
+              "EAA-S022"
+            ]
+          },
+          {
+            "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/RELATION_ASSESSMENT.json",
+            "relation_ids": [
+              "EAA-R014",
+              "EAA-R015",
+              "EAA-R016",
+              "EAA-R017",
+              "EAA-R018"
+            ]
+          }
+        ],
+        "native_mechanism": "Search or evaluate action sequences using explicit conditions, effects and objectives; expose uncertainty and pass plans to monitored execution rather than treating proof of a plan as fulfilment.",
+        "source_guard": "Anticipation can improve an action beyond a credible reactive or fixed policy and its cost is affordable.",
+        "source_nontrigger": "A fixed workflow or reactive rule is adequate when the environment is predictable or choices are trivial.",
+        "historical_target_use": {
+          "id": "EAA:EAA-017",
+          "source_status": "CONTEXT_DEPENDENT",
+          "prepared_target_absorption": "CONDITIONAL",
+          "prepared_native_disposition": "QUALIFICATION_ONLY",
+          "current_disposition": "CONDITIONAL",
+          "trigger": "Non-local goals, dependencies or contingencies that a cheap direct policy cannot adequately handle.",
+          "cheap_path": "Use a validated fixed plan, policy or reactive response when search adds no useful discrimination.",
+          "assumptions": "Guarantees are relative to model adequacy and search approximation.",
+          "supported_absorbed_portion": "Existing native evidence/authority/continuation guidance is retained. Only the expressly cited documentary cases support this issue; the complete source criterion has no new general runtime, installed or empirical qualification.",
+          "qualification_or_no_change": {
+            "runtime": "NO_CHANGE",
+            "selected_case_support": "No individual behavioral qualification claimed; guarded continuation retained."
+          },
+          "residual": {
+            "retained_source_questions": [
+              "Which failure of the cheaper policy requires look-ahead, and is the model adequate for it?",
+              "Guarantees are relative to model adequacy and search approximation."
+            ],
+            "target_limit": "No full-property operative absorption is asserted. Re-enter only the actual guarded claim; named documentary support does not settle these wider questions."
+          },
+          "first_missing_discriminator": "A selected plan is justified under stated assumptions and executable capabilities, with remaining model uncertainty visible.",
+          "next_lawful_action": "When the preserved trigger and guard apply to an authorized concrete claim, use the named existing owner to test the first missing discriminator. Otherwise retain the direct adequate path and this residual without dispatch or an implementation promise.",
+          "duplicate_or_supersession": []
+        },
+        "historical_citations": [
+          {
+            "path": "/workspace/scratch/4fdb81a8da46/repo/docs/research/implementaudit/r0045-member-dispositions.json",
+            "pointer": "/rows/16"
+          },
+          {
+            "path": "/workspace/scratch/4fdb81a8da46/records/l1/issue-233.md",
+            "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/233"
+          },
+          {
+            "path": "/workspace/scratch/4fdb81a8da46/records/l1/issue-319.md",
+            "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/319"
+          }
+        ],
+        "current_owner_evidence": [
+          {
+            "path": "skills/implementaudit/references/planning-depth.md",
+            "section_or_lines": "Material feedback, outcome and control choices, lines 188–263",
+            "sha256": "d6602eb23dad1f5be7eaa81663cf2df7068d1f3fbf2a0ce0aae50d0f92fb7158",
+            "evidence_type": "DIRECT_CURRENT_SOURCE_INSPECTION",
+            "observed_guard": "Name the decision, consequence, useful horizon and feasible alternatives; distinguish conformance, acceptance, intended-use fit and actual beneficiary outcomes. Feedback must be actionable within real response time/capability, and total burden includes waiting, rework, handoff and recovery.",
+            "commission_owner_routes": [
+              "R0022",
+              "R0037",
+              "R0039"
+            ],
+            "limit": "This is an operative written contract at the pinned baseline, not a fresh runtime execution, deployed readback, independent acceptance, or registry allocation proof."
+          },
+          {
+            "path": "skills/implementaudit/references/planning-depth.md",
+            "section_or_lines": "Engineering-value admission and control lifecycle, lines 265–361",
+            "sha256": "d6602eb23dad1f5be7eaa81663cf2df7068d1f3fbf2a0ce0aae50d0f92fb7158",
+            "evidence_type": "DIRECT_CURRENT_SOURCE_INSPECTION",
+            "observed_guard": "Retain/admit needs a live authoritative consumer and protected consequence, cheapest sufficient discriminator, material cost, trigger/nontrigger and stopping condition. Actual retry admission requires FAILED_NO_EFFECT, deadline, queue age, downstream capacity and recovery headroom; unknown inputs refuse.",
+            "commission_owner_routes": [
+              "R0022",
+              "R0037",
+              "R0033"
+            ],
+            "limit": "This is an operative written contract at the pinned baseline, not a fresh runtime execution, deployed readback, independent acceptance, or registry allocation proof."
+          },
+          {
+            "path": "skills/implementaudit/references/phase-design.md",
+            "section_or_lines": "P4-3, lines 150–165",
+            "sha256": "28502d47f27007493bd7fbe8c4ed0b7d0dff1a078c785e17a9a9d58b604717d6",
+            "evidence_type": "DIRECT_CURRENT_SOURCE_INSPECTION",
+            "observed_guard": "Required recovery binds baseline, data/function/timing, dependencies, resources, responsible actor and authority; Git restoration alone cannot prove service/data restoration. Existing adequate evidence may suffice; irreversible residue and legitimate compensation remain visible.",
+            "commission_owner_routes": [
+              "R0031",
+              "R0035"
+            ],
+            "limit": "This is an operative written contract at the pinned baseline, not a fresh runtime execution, deployed readback, independent acceptance, or registry allocation proof."
+          }
+        ],
+        "current_target_judgment": "Native planning is activated by actual consequence, dependencies, interfaces and recovery needs. Anticipation is useful when those require it; the source does not imply a universal planner benefit.",
+        "meaningful_discriminator": "A delayed high-quality plan that misses the action window must lose to a timely adequate plan when the task criterion says so.",
+        "proposed_action": "Retain planning when task need and total cost support it, preserving the cheaper adequate branch.",
+        "residual": "A plan-time model does not establish current execution preconditions or completed effects.",
+        "reconsideration_trigger": "Lookahead or nonlocal constraints become decision-changing.",
+        "proposed_disposition": "CONDITIONAL_EXISTING_OWNER",
+        "evidence_boundary": "Source-exposed receiving and target analysis only. Scientific author/reviewer reports are received as bounded evidence; no fresh primary-paper access, empirical replication, runtime trial, deployed readback, or independent accepting review was performed by this contributor. Native current sources were directly inspected at the pinned baseline. A source counterexample is not relabeled an observed target defect.",
+        "next_lawful_action": "Retain planning when task need and total cost support it, preserving the cheaper adequate branch. The root must receive the evidence and decide any product edit or acceptance at its actual authority boundary.",
+        "horizon": "Only the source guard and actual native consumer activate the claim; no universal module or extra current task.",
+        "current_owner_allocation_limit": "Owner routes are those assigned in the adopted commission; root owns live registry/status and lineage-join reconciliation. This row does not allocate a new owner or confer authority.",
+        "acceptance_earned": false
+      },
+      "current_qualification_receipts": [
+        {
+          "kind": "CURRENT_SOURCE_AND_BWP",
+          "path": "records/independent/eaa/current-addendum/ROW-APPLICABILITY.json",
+          "pointer": "/rows/16",
+          "sha256": "b6c00288961c26a9fbd7158cfe131f6ba2e9a6d8b1d5f0ea5ed6f5c480e09687",
+          "current_result": "RETAINED_WITH_CONDITIONAL_BWP_BOUNDARY",
+          "accepting_act": false
+        },
+        {
+          "kind": "ACTUAL_ORDINARY_WORKFLOW",
+          "path": "records/independent/eaa/workflow-adjudication/ROW-WORKFLOW-APPLICABILITY.json",
+          "pointer": "/rows/16",
+          "sha256": "9f0b9d1c0d1e2e3d8f97b6f8518ea1723d46baa9e2e44027e27e87c474051794",
+          "current_result": "NO_NEW_ROW_RESULT_FROM_SELECTED_WORKFLOW",
+          "accepting_act": false
+        }
+      ]
+    },
+    {
+      "identity": "EAA-018",
+      "lineage": "EAA",
+      "name": "Executable BDI and plan-library interpretation",
+      "work_order": "R-0045",
+      "issue": 319,
+      "source_contributor_record": {
+        "path": "records/l1/EAA-identity-matrix.json",
+        "pointer": "/rows/17",
+        "matrix_sha256": "5674860afc888a913a4b77031781906396b22f69810f6934b70e1f61671d219f"
+      },
+      "contributor_disposition": "CONDITIONAL_EXISTING_OWNER",
+      "independent_challenge": {
+        "status": "INDEPENDENT_INTERIM_CHALLENGE_RECEIVED_FINAL_CURRENT_EVIDENCE_PENDING",
+        "record": {
+          "path": "records/independent/eaa/EAA-INDEPENDENT-MATRIX.json",
+          "pointer": "/rows/17",
+          "sha256": "4d22f67701cbf944f87353df4d2abf67275428fd52282a7eb25e1a6c46b3e118",
+          "reviewer": "/root/ama_independent_eaa_challenge",
+          "original_independent_identity": "EAA018",
+          "recorded_interim_outcome": "CONDITIONAL_EXISTING_OWNER",
+          "authority": "NONAUTHOR_INTERIM_CHALLENGE_NOT_ACCEPTANCE"
+        },
+        "current_limits": "Actual ordinary-workflow adjudication and affected shared-owner repair/public/integrated gates remain distinct. Read the complete report and current composition supplement; no whole-property PASS from a local predicate."
+      },
+      "independent_acceptance": false,
+      "contributor_record": {
+        "id": "EAA018",
+        "native_id": "EAA-018",
+        "global_key": "EVOLVED_AUTONOMOUS_AGENTS::EAA-018",
+        "name": "Executable BDI and plan-library interpretation",
+        "source_status": "CONTEXT_DEPENDENT",
+        "source_judgment": {
+          "property_id": "EAA-018",
+          "native_name": "Executable BDI and plan-library interpretation",
+          "original_locator": "EVOLVED_AUTONOMOUS_AGENTS_PROPERTY_LEDGER.json#/properties/17",
+          "original_status": "CONTEXT_DEPENDENT",
+          "selected_status": "CONTEXT_DEPENDENT",
+          "bearer_and_scope": "An operational belief–desire–intention architecture with an actual interpreter and plan library.",
+          "quantifier_and_horizon": "Across the interpreter’s stated event, plan-selection and intention-execution transitions.",
+          "applicability_guard": "Persistent commitments and reusable context-sensitive plans are appropriate to the task.",
+          "material_premises": "The implemented semantics, selection functions and resource limits are specified; abstract logical closure assumptions are not silently attributed to the implementation.",
+          "evaluation_rule": "Trace beliefs and events to applicable plans and execution, including failure and reconsideration behavior.",
+          "constructed_positive_case": "An event selects an applicable plan, creates an intention, and releases it under documented failure handling.",
+          "constructed_failure_witness": "A system uses BDI names but has no defined event processing or commitment lifecycle.",
+          "nontrigger_and_cheaper_alternative": "Use a simpler state machine or reactive controller if it expresses the needed behavior with less burden.",
+          "independent_judgement_and_evidence_ceiling": "Retain as an architectural option. Rao–Georgeff and AgentSpeak provide operational accounts, while their formal models do not automatically transfer to every practical interpreter.",
+          "freshly_inspected_source_ids": [
+            "EAA-S008",
+            "EAA-S009",
+            "EAA-S028",
+            "EAA-S010"
+          ],
+          "change_basis": [
+            "NEW_STANDARD_OBLIGATION"
+          ],
+          "analysis_origin": "New author analysis; examples are constructed unless an identified empirical case is explicitly cited. Native historical source and review ceilings remain separate."
+        },
+        "source_citations": [
+          {
+            "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/selected/PROPERTY_LEDGER.json",
+            "pointer": "/properties/17"
+          },
+          {
+            "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/CLAIM_ANALYSIS_AUTHORED.json",
+            "pointer": "/properties/17"
+          },
+          {
+            "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/SOURCE_ASSESSMENT.json",
+            "source_ids": [
+              "EAA-S008",
+              "EAA-S009",
+              "EAA-S028",
+              "EAA-S010"
+            ]
+          },
+          {
+            "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/RELATION_ASSESSMENT.json",
+            "relation_ids": [
+              "EAA-R002",
+              "EAA-R014",
+              "EAA-R015",
+              "EAA-R016",
+              "EAA-R017",
+              "EAA-R018",
+              "EAA-R046"
+            ]
+          }
+        ],
+        "native_mechanism": "Maintain relevant beliefs, goals/events and adopted intentions; select applicable library plans and update or drop them through explicit interpreter rules.",
+        "source_guard": "Persistent commitments and reusable context-sensitive plans are appropriate to the task.",
+        "source_nontrigger": "Use a simpler state machine or reactive controller if it expresses the needed behavior with less burden.",
+        "historical_target_use": {
+          "id": "EAA:EAA-018",
+          "source_status": "CONTEXT_DEPENDENT",
+          "prepared_target_absorption": "CONDITIONAL",
+          "prepared_native_disposition": "QUALIFICATION_ONLY",
+          "current_disposition": "CONDITIONAL",
+          "trigger": "Recurrent structured tasks with usable plan recipes and persistent goals.",
+          "cheap_path": "A simpler task state machine or direct workflow can suffice when intention filtering and alternative plans add no value.",
+          "assumptions": "Plan-library coverage and event semantics matter; BDI labels do not identify one universal architecture.",
+          "supported_absorbed_portion": "Existing native evidence/authority/continuation guidance is retained. Only the expressly cited documentary cases support this issue; the complete source criterion has no new general runtime, installed or empirical qualification.",
+          "qualification_or_no_change": {
+            "runtime": "NO_CHANGE",
+            "selected_case_support": "No individual behavioral qualification claimed; guarded continuation retained."
+          },
+          "residual": {
+            "retained_source_questions": [
+              "What operational behaviour does the BDI structure add beyond a simpler equivalent controller?",
+              "Plan-library coverage and event semantics matter; BDI labels do not identify one universal architecture."
+            ],
+            "target_limit": "No full-property operative absorption is asserted. Re-enter only the actual guarded claim; named documentary support does not settle these wider questions."
+          },
+          "first_missing_discriminator": "The implemented interpreter’s choices and updates can be related to its stated BDI abstractions.",
+          "next_lawful_action": "When the preserved trigger and guard apply to an authorized concrete claim, use the named existing owner to test the first missing discriminator. Otherwise retain the direct adequate path and this residual without dispatch or an implementation promise.",
+          "duplicate_or_supersession": []
+        },
+        "historical_citations": [
+          {
+            "path": "/workspace/scratch/4fdb81a8da46/repo/docs/research/implementaudit/r0045-member-dispositions.json",
+            "pointer": "/rows/17"
+          },
+          {
+            "path": "/workspace/scratch/4fdb81a8da46/records/l1/issue-233.md",
+            "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/233"
+          },
+          {
+            "path": "/workspace/scratch/4fdb81a8da46/records/l1/issue-319.md",
+            "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/319"
+          }
+        ],
+        "current_owner_evidence": [
+          {
+            "path": "skills/implementaudit/references/continuity.md",
+            "section_or_lines": "Identity and instruction lifecycle, lines 311–337",
+            "sha256": "e5cb92461b39b70cabc333aea6c157c44d939e6727ef49d440a33a3c880d14e1",
+            "evidence_type": "DIRECT_CURRENT_SOURCE_INSPECTION",
+            "observed_guard": "Kinds separate one-shot action, standing constraint/authorization, persistent objective and information request; rows bind authority, subject/version, status and scope end. Terminal targets are not repeated without a changed target or invalidator.",
+            "commission_owner_routes": [
+              "R0033",
+              "R0035"
+            ],
+            "limit": "This is an operative written contract at the pinned baseline, not a fresh runtime execution, deployed readback, independent acceptance, or registry allocation proof."
+          },
+          {
+            "path": "skills/implementaudit/SKILL.md",
+            "section_or_lines": "Public governor and bounded-child dispatch contract",
+            "sha256": "f48feeb938a21516c7757915d59e313f49911acbbb587ce0b815fb14b5610bb7",
+            "evidence_type": "DIRECT_CURRENT_SOURCE_INSPECTION",
+            "observed_guard": "The public governor keeps currentness, authority, native lifecycle, mutation and closure; bounded children return evidence and cannot confer those powers. Cheap ordinary work remains available.",
+            "commission_owner_routes": [
+              "R0033",
+              "R0036"
+            ],
+            "limit": "This is an operative written contract at the pinned baseline, not a fresh runtime execution, deployed readback, independent acceptance, or registry allocation proof."
+          },
+          {
+            "path": "skills/implementaudit/references/audit-playbook.md",
+            "section_or_lines": "Docs/Handoff; public/release evidence; Finding Row Contract",
+            "sha256": "bda7234a0c1e79b8b3f479904fcafbd72e83ed2f2a29c3936cca2faeef909a74",
+            "evidence_type": "DIRECT_CURRENT_SOURCE_INSPECTION",
+            "observed_guard": "User-facing claims require their actual evidence boundary and generated-source owner. Findings retain contrary evidence, missing discriminator, residual and acceptance limit; unsupported or low-confidence proposals do not become accepted fixes.",
+            "commission_owner_routes": [
+              "R001D",
+              "R001E",
+              "R001F"
+            ],
+            "limit": "This is an operative written contract at the pinned baseline, not a fresh runtime execution, deployed readback, independent acceptance, or registry allocation proof."
+          }
+        ],
+        "current_target_judgment": "The native controller has instruction and phase semantics but does not assert a formal BDI interpreter or full logical closure. BDI remains an optional source architecture, not a missing mandatory product feature.",
+        "meaningful_discriminator": "A claimed BDI implementation would need actual belief/intention transition and plan-library semantics; a heading alone fails that claim.",
+        "proposed_action": "Record conditional applicability and no present BDI implementation requirement.",
+        "residual": "Any future formal BDI claim must receive exact interpreter semantics and its abstraction limits.",
+        "reconsideration_trigger": "A concrete feature proposes BDI conformance or a plan-library architecture.",
+        "proposed_disposition": "CONDITIONAL_EXISTING_OWNER",
+        "evidence_boundary": "Source-exposed receiving and target analysis only. Scientific author/reviewer reports are received as bounded evidence; no fresh primary-paper access, empirical replication, runtime trial, deployed readback, or independent accepting review was performed by this contributor. Native current sources were directly inspected at the pinned baseline. A source counterexample is not relabeled an observed target defect.",
+        "next_lawful_action": "Record conditional applicability and no present BDI implementation requirement. The root must receive the evidence and decide any product edit or acceptance at its actual authority boundary.",
+        "horizon": "Only the source guard and actual native consumer activate the claim; no universal module or extra current task.",
+        "current_owner_allocation_limit": "Owner routes are those assigned in the adopted commission; root owns live registry/status and lineage-join reconciliation. This row does not allocate a new owner or confer authority.",
+        "acceptance_earned": false
+      },
+      "current_qualification_receipts": [
+        {
+          "kind": "CURRENT_SOURCE_AND_BWP",
+          "path": "records/independent/eaa/current-addendum/ROW-APPLICABILITY.json",
+          "pointer": "/rows/17",
+          "sha256": "b6c00288961c26a9fbd7158cfe131f6ba2e9a6d8b1d5f0ea5ed6f5c480e09687",
+          "current_result": "ORIGINAL_QUALIFIED_SCOPE_RETAINED",
+          "accepting_act": false
+        },
+        {
+          "kind": "ACTUAL_ORDINARY_WORKFLOW",
+          "path": "records/independent/eaa/workflow-adjudication/ROW-WORKFLOW-APPLICABILITY.json",
+          "pointer": "/rows/17",
+          "sha256": "9f0b9d1c0d1e2e3d8f97b6f8518ea1723d46baa9e2e44027e27e87c474051794",
+          "current_result": "NO_NEW_ROW_RESULT_FROM_SELECTED_WORKFLOW",
+          "accepting_act": false
+        }
+      ]
+    },
+    {
+      "identity": "EAA-019",
+      "lineage": "EAA",
+      "name": "Hybrid arbitration and interface coherence",
+      "work_order": "R-0045",
+      "issue": 319,
+      "source_contributor_record": {
+        "path": "records/l1/EAA-identity-matrix.json",
+        "pointer": "/rows/18",
+        "matrix_sha256": "5674860afc888a913a4b77031781906396b22f69810f6934b70e1f61671d219f"
+      },
+      "contributor_disposition": "CONDITIONAL_EXISTING_OWNER",
+      "independent_challenge": {
+        "status": "INDEPENDENT_INTERIM_CHALLENGE_RECEIVED_FINAL_CURRENT_EVIDENCE_PENDING",
+        "record": {
+          "path": "records/independent/eaa/EAA-INDEPENDENT-MATRIX.json",
+          "pointer": "/rows/18",
+          "sha256": "4d22f67701cbf944f87353df4d2abf67275428fd52282a7eb25e1a6c46b3e118",
+          "reviewer": "/root/ama_independent_eaa_challenge",
+          "original_independent_identity": "EAA019",
+          "recorded_interim_outcome": "QUALIFY_GOVERNOR_PROCEDURE",
+          "authority": "NONAUTHOR_INTERIM_CHALLENGE_NOT_ACCEPTANCE"
+        },
+        "current_limits": "Actual ordinary-workflow adjudication and affected shared-owner repair/public/integrated gates remain distinct. Read the complete report and current composition supplement; no whole-property PASS from a local predicate."
+      },
+      "independent_acceptance": false,
+      "contributor_record": {
+        "id": "EAA019",
+        "native_id": "EAA-019",
+        "global_key": "EVOLVED_AUTONOMOUS_AGENTS::EAA-019",
+        "name": "Hybrid arbitration and interface coherence",
+        "source_status": "CONTEXT_DEPENDENT",
+        "source_judgment": {
+          "property_id": "EAA-019",
+          "native_name": "Hybrid arbitration and interface coherence",
+          "original_locator": "EVOLVED_AUTONOMOUS_AGENTS_PROPERTY_LEDGER.json#/properties/18",
+          "original_status": "CONTEXT_DEPENDENT",
+          "selected_status": "CONTEXT_DEPENDENT",
+          "bearer_and_scope": "A hybrid controller whose reactive, sequencing and deliberative components share effects.",
+          "quantifier_and_horizon": "Across command handoffs and overlapping control timescales.",
+          "applicability_guard": "More than one layer or policy can issue conflicting commands or rely on shared state.",
+          "material_premises": "Arbitration, feedback and cancellation semantics can be identified.",
+          "evaluation_rule": "Prevent incompatible commands and maintain coherent handoff information; measure latency and failure introduced by arbitration itself.",
+          "constructed_positive_case": "A safety controller suppresses a planner’s motion command while the sequencer records the interruption and replans appropriately.",
+          "constructed_failure_witness": "The reactive layer stops a motion but the planner assumes arrival and dispatches a dependent action.",
+          "nontrigger_and_cheaper_alternative": "One adequate controller avoids interlayer coordination; a two-layer design need not imitate a canonical three-layer architecture.",
+          "independent_judgement_and_evidence_ceiling": "Retain conditionally. Brooks’ suppression mechanism and 3T’s experiences support different hybrids. DS1 warns that composed software can fail at integration boundaries despite individually reasonable components.",
+          "freshly_inspected_source_ids": [
+            "EAA-S004",
+            "EAA-S046",
+            "EAA-S022"
+          ],
+          "change_basis": [
+            "NEW_STANDARD_OBLIGATION"
+          ],
+          "analysis_origin": "New author analysis; examples are constructed unless an identified empirical case is explicitly cited. Native historical source and review ceilings remain separate."
+        },
+        "source_citations": [
+          {
+            "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/selected/PROPERTY_LEDGER.json",
+            "pointer": "/properties/18"
+          },
+          {
+            "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/CLAIM_ANALYSIS_AUTHORED.json",
+            "pointer": "/properties/18"
+          },
+          {
+            "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/SOURCE_ASSESSMENT.json",
+            "source_ids": [
+              "EAA-S004",
+              "EAA-S046",
+              "EAA-S022"
+            ]
+          },
+          {
+            "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/RELATION_ASSESSMENT.json",
+            "relation_ids": [
+              "EAA-R010",
+              "EAA-R016",
+              "EAA-R017",
+              "EAA-R056",
+              "EAA-R061"
+            ]
+          }
+        ],
+        "native_mechanism": "Define how plan requests, skill activations, completion events and overrides cross layers; arbitrate concurrent demands and preserve relevant state/goal meaning across continuous and discrete interfaces.",
+        "source_guard": "More than one layer or policy can issue conflicting commands or rely on shared state.",
+        "source_nontrigger": "One adequate controller avoids interlayer coordination; a two-layer design need not imitate a canonical three-layer architecture.",
+        "historical_target_use": {
+          "id": "EAA:EAA-019",
+          "source_status": "CONTEXT_DEPENDENT",
+          "prepared_target_absorption": "CONDITIONAL",
+          "prepared_native_disposition": "TENSION_OR_CONFIGURATION",
+          "current_disposition": "CONDITIONAL",
+          "trigger": "Combining reactive control with sequencing, deliberation or learning components.",
+          "cheap_path": "Omit an unneeded layer; one or two tiers may satisfy the task and avoid integration costs.",
+          "assumptions": "Continuous/discrete assumptions, execution rates and atomicity must actually fit the implementation.",
+          "supported_absorbed_portion": "Existing native evidence/authority/continuation guidance is retained. Only the expressly cited documentary cases support this issue; the complete source criterion has no new general runtime, installed or empirical qualification.",
+          "qualification_or_no_change": {
+            "runtime": "NO_CHANGE",
+            "selected_case_support": "No individual behavioral qualification claimed; guarded continuation retained."
+          },
+          "residual": {
+            "retained_source_questions": [
+              "Which interface failure can arise only from composing these otherwise adequate components?",
+              "Continuous/discrete assumptions, execution rates and atomicity must actually fit the implementation."
+            ],
+            "target_limit": "No full-property operative absorption is asserted. Re-enter only the actual guarded claim; named documentary support does not settle these wider questions."
+          },
+          "first_missing_discriminator": "Each active behaviour has a coherent relation to current plan and constraints, including during interruption or failure.",
+          "next_lawful_action": "When the preserved trigger and guard apply to an authorized concrete claim, use the named existing owner to test the first missing discriminator. Otherwise retain the direct adequate path and this residual without dispatch or an implementation promise.",
+          "duplicate_or_supersession": []
+        },
+        "historical_citations": [
+          {
+            "path": "/workspace/scratch/4fdb81a8da46/repo/docs/research/implementaudit/r0045-member-dispositions.json",
+            "pointer": "/rows/18"
+          },
+          {
+            "path": "/workspace/scratch/4fdb81a8da46/records/l1/issue-233.md",
+            "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/233"
+          },
+          {
+            "path": "/workspace/scratch/4fdb81a8da46/records/l1/issue-319.md",
+            "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/319"
+          }
+        ],
+        "current_owner_evidence": [
+          {
+            "path": "skills/implementaudit/references/child-agents.md",
+            "section_or_lines": "Entire reference, especially non-authority, independence and ready frontier",
+            "sha256": "7becbb9b00b0e6a065bd0c94e75b3d195c4547d7d8569b721f185966de7fa103",
+            "evidence_type": "DIRECT_CURRENT_SOURCE_INSPECTION",
+            "observed_guard": "Children cannot authorize mutations; the root receives live source and evidence. Independence depends on common-cause resistance, not counts. Actual access, competence, time, control, stop/recovery and escalation are required. Only overlapping current cells serialize; completion and unchanged reminders do not infer new dispatch.",
+            "commission_owner_routes": [
+              "R0036",
+              "R0033",
+              "R0035"
+            ],
+            "limit": "This is an operative written contract at the pinned baseline, not a fresh runtime execution, deployed readback, independent acceptance, or registry allocation proof."
+          },
+          {
+            "path": "skills/implementaudit/references/repo-state-comparison.md",
+            "section_or_lines": "Retry safety, lines 75–96; External identity, lines 126–172",
+            "sha256": "96542333cf84e7bdbc076481781ba7bb77a84b447644708cc813a2a4dbf234dd",
+            "evidence_type": "DIRECT_CURRENT_SOURCE_INSPECTION",
+            "observed_guard": "Intent, parameters, actual effect contract, conflicting interleavings and current authority govern retry. Unknown effect follows reconciliation/refusal. External mutation binds target/action grant and a distinct structural readback; output success cannot stand in for actual external state.",
+            "commission_owner_routes": [
+              "R0030",
+              "R0033",
+              "R0035"
+            ],
+            "limit": "This is an operative written contract at the pinned baseline, not a fresh runtime execution, deployed readback, independent acceptance, or registry allocation proof."
+          },
+          {
+            "path": "skills/implementaudit/references/phase-design.md",
+            "section_or_lines": "P4-17, lines 316–350",
+            "sha256": "28502d47f27007493bd7fbe8c4ed0b7d0dff1a078c785e17a9a9d58b604717d6",
+            "evidence_type": "DIRECT_CURRENT_SOURCE_INSPECTION",
+            "observed_guard": "A consequential automated or proposed action bounds false-alarm and missed-detection costs, latency, diagnosis confidence, reversibility and authority. An unbounded axis blocks that action; one authoritative deterministic discriminator preserves the small reversible path.",
+            "commission_owner_routes": [
+              "R0038",
+              "R0037",
+              "R0033"
+            ],
+            "limit": "This is an operative written contract at the pinned baseline, not a fresh runtime execution, deployed readback, independent acceptance, or registry allocation proof."
+          }
+        ],
+        "current_target_judgment": "The governor/child topology assigns a single native lifecycle owner and explicit return/join boundaries. This is useful arbitration evidence for the actual software topology, not evidence that IMPLEMENTAUDIT implements or needs 3T.",
+        "meaningful_discriminator": "A child stop or unresolved result must not coexist with a parent completion claim that assumes the effect succeeded.",
+        "proposed_action": "Keep existing join and effect semantics; add a layer only for a demonstrated time-scale need.",
+        "residual": "No hard real-time guarantee or general hybrid superiority follows.",
+        "reconsideration_trigger": "Multiple controllers or time scales influence the same consequential action.",
+        "proposed_disposition": "CONDITIONAL_EXISTING_OWNER",
+        "evidence_boundary": "Source-exposed receiving and target analysis only. Scientific author/reviewer reports are received as bounded evidence; no fresh primary-paper access, empirical replication, runtime trial, deployed readback, or independent accepting review was performed by this contributor. Native current sources were directly inspected at the pinned baseline. A source counterexample is not relabeled an observed target defect.",
+        "next_lawful_action": "Keep existing join and effect semantics; add a layer only for a demonstrated time-scale need. The root must receive the evidence and decide any product edit or acceptance at its actual authority boundary.",
+        "horizon": "Only the source guard and actual native consumer activate the claim; no universal module or extra current task.",
+        "current_owner_allocation_limit": "Owner routes are those assigned in the adopted commission; root owns live registry/status and lineage-join reconciliation. This row does not allocate a new owner or confer authority.",
+        "acceptance_earned": false
+      },
+      "current_qualification_receipts": [
+        {
+          "kind": "CURRENT_SOURCE_AND_BWP",
+          "path": "records/independent/eaa/current-addendum/ROW-APPLICABILITY.json",
+          "pointer": "/rows/18",
+          "sha256": "b6c00288961c26a9fbd7158cfe131f6ba2e9a6d8b1d5f0ea5ed6f5c480e09687",
+          "current_result": "RETAINED_WITH_CONDITIONAL_BWP_BOUNDARY",
+          "accepting_act": false
+        },
+        {
+          "kind": "ACTUAL_ORDINARY_WORKFLOW",
+          "path": "records/independent/eaa/workflow-adjudication/ROW-WORKFLOW-APPLICABILITY.json",
+          "pointer": "/rows/18",
+          "sha256": "9f0b9d1c0d1e2e3d8f97b6f8518ea1723d46baa9e2e44027e27e87c474051794",
+          "current_result": "ORDINARY_ARBITRATION_OBSERVED_AT_SELECTED_ROUTE",
+          "accepting_act": false
+        }
+      ]
+    },
+    {
+      "identity": "EAA-020",
+      "lineage": "EAA",
+      "name": "Smallest adequate architecture and credible simpler baseline",
+      "work_order": "R-0045",
+      "issue": 319,
+      "source_contributor_record": {
+        "path": "records/l1/EAA-identity-matrix.json",
+        "pointer": "/rows/19",
+        "matrix_sha256": "5674860afc888a913a4b77031781906396b22f69810f6934b70e1f61671d219f"
+      },
+      "contributor_disposition": "ADEQUATE_EXISTING_AT_INSPECTED_SCOPE",
+      "independent_challenge": {
+        "status": "INDEPENDENT_INTERIM_CHALLENGE_RECEIVED_FINAL_CURRENT_EVIDENCE_PENDING",
+        "record": {
+          "path": "records/independent/eaa/EAA-INDEPENDENT-MATRIX.json",
+          "pointer": "/rows/19",
+          "sha256": "4d22f67701cbf944f87353df4d2abf67275428fd52282a7eb25e1a6c46b3e118",
+          "reviewer": "/root/ama_independent_eaa_challenge",
+          "original_independent_identity": "EAA020",
+          "recorded_interim_outcome": "NO_CHANGE_NARROWER_SCOPE",
+          "authority": "NONAUTHOR_INTERIM_CHALLENGE_NOT_ACCEPTANCE"
+        },
+        "current_limits": "Actual ordinary-workflow adjudication and affected shared-owner repair/public/integrated gates remain distinct. Read the complete report and current composition supplement; no whole-property PASS from a local predicate."
+      },
+      "independent_acceptance": false,
+      "contributor_record": {
+        "id": "EAA020",
+        "native_id": "EAA-020",
+        "global_key": "EVOLVED_AUTONOMOUS_AGENTS::EAA-020",
+        "name": "Smallest adequate architecture and credible simpler baseline",
+        "source_status": "STRONGLY_RETAINED",
+        "source_judgment": {
+          "property_id": "EAA-020",
+          "native_name": "Smallest adequate architecture and credible simpler baseline",
+          "original_locator": "EVOLVED_AUTONOMOUS_AGENTS_PROPERTY_LEDGER.json#/properties/19",
+          "original_status": "STRONGLY_RETAINED",
+          "selected_status": "STRONGLY_RETAINED",
+          "bearer_and_scope": "The architecture selected for a stated task, resource envelope and protected outcomes.",
+          "quantifier_and_horizon": "Compare at the required performance and risk scope, not by minimum component count alone.",
+          "applicability_guard": "There are materially different candidate architectures or an incumbent already doing the job.",
+          "material_premises": "The simpler comparator has a fair task, tool, model, cost and information budget or the mismatch is disclosed.",
+          "evaluation_rule": "Retain additional machinery only when it addresses a demonstrated requirement or yields justified benefit relative to its cost and failure exposure.",
+          "constructed_positive_case": "A fixed software-repair pipeline with bounded retries meets the benchmark requirement without a persistent agent loop.",
+          "constructed_failure_witness": "A costly multi-stage agent is declared superior to a single attempt while being allowed many more samples.",
+          "nontrigger_and_cheaper_alternative": "No change is legitimate when the incumbent meets the requirement and new complexity has no demonstrated value.",
+          "independent_judgement_and_evidence_ceiling": "Retain strongly as a comparison discipline, not a theorem that smallest is always best. AI Agents That Matter supplies controlled sample-budget criticism; Agentless supplies a concrete simpler alternative with its own nontrivial sampling cost and reported-baseline limitations.",
+          "freshly_inspected_source_ids": [
+            "EAA-S005",
+            "EAA-S046",
+            "EAA-S035",
+            "EAA-S036"
+          ],
+          "change_basis": [
+            "NEW_STANDARD_OBLIGATION"
+          ],
+          "analysis_origin": "New author analysis; examples are constructed unless an identified empirical case is explicitly cited. Native historical source and review ceilings remain separate."
+        },
+        "source_citations": [
+          {
+            "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/selected/PROPERTY_LEDGER.json",
+            "pointer": "/properties/19"
+          },
+          {
+            "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/CLAIM_ANALYSIS_AUTHORED.json",
+            "pointer": "/properties/19"
+          },
+          {
+            "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/SOURCE_ASSESSMENT.json",
+            "source_ids": [
+              "EAA-S005",
+              "EAA-S046",
+              "EAA-S035",
+              "EAA-S036"
+            ]
+          },
+          {
+            "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/RELATION_ASSESSMENT.json",
+            "relation_ids": [
+              "EAA-R017",
+              "EAA-R043",
+              "EAA-R053"
+            ]
+          }
+        ],
+        "native_mechanism": "Compare candidate configurations with a credible cheaper policy or fixed workflow under comparable tasks, resources and constraints; retain only complexity that earns its role.",
+        "source_guard": "There are materially different candidate architectures or an incumbent already doing the job.",
+        "source_nontrigger": "No change is legitimate when the incumbent meets the requirement and new complexity has no demonstrated value.",
+        "historical_target_use": {
+          "id": "EAA:EAA-020",
+          "source_status": "STRONGLY_RETAINED",
+          "prepared_target_absorption": "CONDITIONAL",
+          "prepared_native_disposition": "QUALIFICATION_ONLY",
+          "current_disposition": "CONDITIONAL",
+          "trigger": "Architecture selection, adding a module or claiming comparative superiority.",
+          "cheap_path": "Keep an existing adequate simpler mechanism; do not introduce an agent merely to satisfy a label.",
+          "assumptions": "Baseline adequacy, task distribution and resource matching are substantive assumptions.",
+          "supported_absorbed_portion": "Existing native evidence/authority/continuation guidance is retained. Only the expressly cited documentary cases support this issue; the complete source criterion has no new general runtime, installed or empirical qualification.",
+          "qualification_or_no_change": {
+            "runtime": "NO_CHANGE",
+            "selected_case_support": "No individual behavioral qualification claimed; guarded continuation retained."
+          },
+          "residual": {
+            "retained_source_questions": [
+              "What does the extra architectural freedom improve after comparison with the strongest affordable simpler alternative?",
+              "Baseline adequacy, task distribution and resource matching are substantive assumptions."
+            ],
+            "target_limit": "No full-property operative absorption is asserted. Re-enter only the actual guarded claim; named documentary support does not settle these wider questions."
+          },
+          "first_missing_discriminator": "The selected architecture has a stated reason to dominate or complement its cheaper alternatives in the declared setting.",
+          "next_lawful_action": "When the preserved trigger and guard apply to an authorized concrete claim, use the named existing owner to test the first missing discriminator. Otherwise retain the direct adequate path and this residual without dispatch or an implementation promise.",
+          "duplicate_or_supersession": []
+        },
+        "historical_citations": [
+          {
+            "path": "/workspace/scratch/4fdb81a8da46/repo/docs/research/implementaudit/r0045-member-dispositions.json",
+            "pointer": "/rows/19"
+          },
+          {
+            "path": "/workspace/scratch/4fdb81a8da46/records/l1/issue-233.md",
+            "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/233"
+          },
+          {
+            "path": "/workspace/scratch/4fdb81a8da46/records/l1/issue-319.md",
+            "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/319"
+          }
+        ],
+        "current_owner_evidence": [
+          {
+            "path": "skills/implementaudit/references/planning-depth.md",
+            "section_or_lines": "Material feedback, outcome and control choices, lines 188–263",
+            "sha256": "d6602eb23dad1f5be7eaa81663cf2df7068d1f3fbf2a0ce0aae50d0f92fb7158",
+            "evidence_type": "DIRECT_CURRENT_SOURCE_INSPECTION",
+            "observed_guard": "Name the decision, consequence, useful horizon and feasible alternatives; distinguish conformance, acceptance, intended-use fit and actual beneficiary outcomes. Feedback must be actionable within real response time/capability, and total burden includes waiting, rework, handoff and recovery.",
+            "commission_owner_routes": [
+              "R0022",
+              "R0037",
+              "R0039"
+            ],
+            "limit": "This is an operative written contract at the pinned baseline, not a fresh runtime execution, deployed readback, independent acceptance, or registry allocation proof."
+          },
+          {
+            "path": "skills/implementaudit/references/planning-depth.md",
+            "section_or_lines": "Engineering-value admission and control lifecycle, lines 265–361",
+            "sha256": "d6602eb23dad1f5be7eaa81663cf2df7068d1f3fbf2a0ce0aae50d0f92fb7158",
+            "evidence_type": "DIRECT_CURRENT_SOURCE_INSPECTION",
+            "observed_guard": "Retain/admit needs a live authoritative consumer and protected consequence, cheapest sufficient discriminator, material cost, trigger/nontrigger and stopping condition. Actual retry admission requires FAILED_NO_EFFECT, deadline, queue age, downstream capacity and recovery headroom; unknown inputs refuse.",
+            "commission_owner_routes": [
+              "R0022",
+              "R0037",
+              "R0033"
+            ],
+            "limit": "This is an operative written contract at the pinned baseline, not a fresh runtime execution, deployed readback, independent acceptance, or registry allocation proof."
+          },
+          {
+            "path": "skills/implementaudit/references/lean-operating-discipline.md",
+            "section_or_lines": "Engineering-value admission, retention and retirement, lines 151–212",
+            "sha256": "8263fc06e6bc391e3e4affde3d3953dee4c2b24eb223f0d2cde8c807402591d2",
+            "evidence_type": "DIRECT_CURRENT_SOURCE_INSPECTION",
+            "observed_guard": "Retire only when failure mode, consumer and consequence end with current owner evidence covering descendants, supported old products and transferred duties. Low frequency does not defeat a defensible high-consequence control; no new ledger is required.",
+            "commission_owner_routes": [
+              "R0022",
+              "R0037",
+              "R001F"
+            ],
+            "limit": "This is an operative written contract at the pinned baseline, not a fresh runtime execution, deployed readback, independent acceptance, or registry allocation proof."
+          }
+        ],
+        "current_target_judgment": "The engineering-value owner already compares incumbent, direct code, manual coordination, bounded analysis, non-use and retirement. It includes total cost and rare protected consequences, so simpler is an adequacy test rather than a module-count contest.",
+        "meaningful_discriminator": "Hold task scope, model, information and resource budget equal; an extra-layer gain bought by tenfold sampling does not isolate architectural benefit.",
+        "proposed_action": "Use the existing credible-alternative comparison and retain no-change when adequate.",
+        "residual": "This lane supplies no measured target productivity or architectural superiority estimate.",
+        "reconsideration_trigger": "A permanent helper, extra layer, agent loop or standard control is proposed.",
+        "proposed_disposition": "ADEQUATE_EXISTING_AT_INSPECTED_SCOPE",
+        "evidence_boundary": "Source-exposed receiving and target analysis only. Scientific author/reviewer reports are received as bounded evidence; no fresh primary-paper access, empirical replication, runtime trial, deployed readback, or independent accepting review was performed by this contributor. Native current sources were directly inspected at the pinned baseline. A source counterexample is not relabeled an observed target defect.",
+        "next_lawful_action": "Use the existing credible-alternative comparison and retain no-change when adequate. The root must receive the evidence and decide any product edit or acceptance at its actual authority boundary.",
+        "horizon": "Pinned baseline and actual stated decision scope; dependent evidence must be reacquired after a material premise change.",
+        "current_owner_allocation_limit": "Owner routes are those assigned in the adopted commission; root owns live registry/status and lineage-join reconciliation. This row does not allocate a new owner or confer authority.",
+        "acceptance_earned": false
+      },
+      "current_qualification_receipts": [
+        {
+          "kind": "CURRENT_SOURCE_AND_BWP",
+          "path": "records/independent/eaa/current-addendum/ROW-APPLICABILITY.json",
+          "pointer": "/rows/19",
+          "sha256": "b6c00288961c26a9fbd7158cfe131f6ba2e9a6d8b1d5f0ea5ed6f5c480e09687",
+          "current_result": "RETAINED_WITH_CONDITIONAL_BWP_BOUNDARY",
+          "accepting_act": false
+        },
+        {
+          "kind": "ACTUAL_ORDINARY_WORKFLOW",
+          "path": "records/independent/eaa/workflow-adjudication/ROW-WORKFLOW-APPLICABILITY.json",
+          "pointer": "/rows/19",
+          "sha256": "9f0b9d1c0d1e2e3d8f97b6f8518ea1723d46baa9e2e44027e27e87c474051794",
+          "current_result": "NO_NEW_ROW_RESULT_FROM_SELECTED_WORKFLOW",
+          "accepting_act": false
+        }
+      ]
+    }
+  ]
+}

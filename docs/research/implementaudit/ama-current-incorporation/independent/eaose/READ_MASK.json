@@ -1,0 +1,1139 @@
+{
+  "schema": "ama-independent-eaose-read-mask/1",
+  "reviewer": "/root/ama_independent_eaose_challenge",
+  "recorded_at_utc": "2026-12-05T23:10:51.478625+00:00",
+  "route": "Ordinary owner-commissioned independent adversarial review using audit playbook headings. No native audit-assess invocation/envelope/controller/typed child return or accepting act.",
+  "independence": "Not author of source receiving or prior root observations. Exposed to their conclusions and qualified scientific reviews; independent adversarial reasoning, not blind or organizational independence.",
+  "native_subject": {
+    "commit": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+    "tree": "2717e0d0ef854e56d212edd61916b0469b9a36ff"
+  },
+  "logged_events": [
+    {
+      "event": 1,
+      "path": "repo/skills/implementaudit/scripts/validate-audit-implement-return.py",
+      "bytes": 13460,
+      "sha256": "170699fc3571640f67223f2a80fd9ba42ecc79b498f1f14c0292c53e5b599301",
+      "scope": "FULL_TEXT",
+      "projection_characters": 13460,
+      "projection_sha256": "170699fc3571640f67223f2a80fd9ba42ecc79b498f1f14c0292c53e5b599301",
+      "time_utc": "2026-12-05T21:51:06.533578+00:00",
+      "reading_credit": "RECEIVED_AT_EXACT_LOGGED_SCOPE"
+    },
+    {
+      "event": 2,
+      "path": "repo/skills/implementaudit/references/transcript-contract.md",
+      "bytes": 37439,
+      "sha256": "4d45e59ec4296ecf96d9fba1ef9e1f02d9f52c1283bfad24ec416cfd91fb2566",
+      "lines_inclusive": [
+        346,
+        483
+      ],
+      "projection_characters": 10263,
+      "projection_sha256": "431aff2e9712f76746e3ff95e261cdec8b971e5adcf01c626cf841f1f689814b",
+      "time_utc": "2026-12-05T21:51:06.534084+00:00",
+      "reading_credit": "RECEIVED_AT_EXACT_LOGGED_SCOPE"
+    },
+    {
+      "event": 3,
+      "path": "repo/skills/implementaudit/SKILL.md",
+      "bytes": 21248,
+      "sha256": "f48feeb938a21516c7757915d59e313f49911acbbb587ce0b815fb14b5610bb7",
+      "lines_inclusive": [
+        75,
+        168
+      ],
+      "projection_characters": 5090,
+      "projection_sha256": "353ad35aaa957be7b597ec78df5798fca233031d929b3e4265ed58793995316f",
+      "time_utc": "2026-12-05T21:51:13.490516+00:00",
+      "reading_credit": "RECEIVED_AT_EXACT_LOGGED_SCOPE"
+    },
+    {
+      "event": 4,
+      "path": "repo/skills/implementaudit/references/plan-lifecycle.md",
+      "bytes": 32365,
+      "sha256": "1e283fec5f5b78b8a5ea5bbbfedfa452df516f8a5f5bbcfbb816f54603d5a6fa",
+      "lines_inclusive": [
+        250,
+        410
+      ],
+      "projection_characters": 9752,
+      "projection_sha256": "b211150c1a4d930ef808d85c70003308e027eb6040aae8be2aa617beef4c2bdf",
+      "time_utc": "2026-12-05T21:51:13.498117+00:00",
+      "reading_credit": "RECEIVED_AT_EXACT_LOGGED_SCOPE"
+    },
+    {
+      "event": 5,
+      "path": "repo/skills/audit-implement/SKILL.md",
+      "bytes": 6072,
+      "sha256": "434b8383f3b26b1740e396abbf9652e7ae2951270c2531bc90799f3c09d9d0be",
+      "scope": "FULL_TEXT",
+      "projection_characters": 6071,
+      "projection_sha256": "434b8383f3b26b1740e396abbf9652e7ae2951270c2531bc90799f3c09d9d0be",
+      "time_utc": "2026-12-05T21:51:13.499484+00:00",
+      "reading_credit": "RECEIVED_AT_EXACT_LOGGED_SCOPE"
+    },
+    {
+      "event": 6,
+      "path": "records/l3/L3-identity-matrix.json",
+      "bytes": 1474398,
+      "sha256": "dce62c3be9ee4d38c45db2504e0674054d79a48619da47999b9a3de40cee4ae9",
+      "rows_inclusive": [
+        1,
+        11
+      ],
+      "fields": [
+        "source.PROPERTY_NAME",
+        "source.CANONICAL_DISPOSITION",
+        "source.MECHANISM",
+        "source.TRIGGER",
+        "source.NON_TRIGGER",
+        "source.DEPENDENCIES",
+        "source.AUTHORITY",
+        "source.OBSERVABLE_POSTCONDITION",
+        "source.FAILURE_MODE",
+        "source.r1_author_reasoning",
+        "current_native_analysis.proposed_disposition",
+        "current_native_analysis.reason",
+        "current_native_analysis.native_owner",
+        "current_native_analysis.actual_guard",
+        "current_native_analysis.residual",
+        "current_native_analysis.receiving_discriminator",
+        "current_native_analysis.next_lawful_action"
+      ],
+      "projection_characters": 30034,
+      "projection_sha256": "8fb5b4dc50e7fb326c1a8fd5da481f086a91e3b0aa62b0502f8c65cd8033a119",
+      "time_utc": "2026-12-05T21:51:17.509513+00:00",
+      "reading_credit": "RECEIVED_AT_EXACT_LOGGED_SCOPE"
+    },
+    {
+      "event": 7,
+      "path": "records/l3/L3-identity-matrix.json",
+      "bytes": 1474398,
+      "sha256": "dce62c3be9ee4d38c45db2504e0674054d79a48619da47999b9a3de40cee4ae9",
+      "rows_inclusive": [
+        12,
+        22
+      ],
+      "fields": [
+        "source.PROPERTY_NAME",
+        "source.CANONICAL_DISPOSITION",
+        "source.MECHANISM",
+        "source.TRIGGER",
+        "source.NON_TRIGGER",
+        "source.DEPENDENCIES",
+        "source.AUTHORITY",
+        "source.OBSERVABLE_POSTCONDITION",
+        "source.FAILURE_MODE",
+        "source.r1_author_reasoning",
+        "current_native_analysis.proposed_disposition",
+        "current_native_analysis.reason",
+        "current_native_analysis.native_owner",
+        "current_native_analysis.actual_guard",
+        "current_native_analysis.residual",
+        "current_native_analysis.receiving_discriminator",
+        "current_native_analysis.next_lawful_action"
+      ],
+      "projection_characters": 27650,
+      "projection_sha256": "bc696efe7b14ec2f448e6e6ed7f4fb8449ac70a9bce3497634ca360cf8340812",
+      "time_utc": "2026-12-05T21:51:26.002645+00:00",
+      "reading_credit": "RECEIVED_AT_EXACT_LOGGED_SCOPE"
+    },
+    {
+      "event": 8,
+      "path": "records/l3/L3-identity-matrix.json",
+      "bytes": 1474398,
+      "sha256": "dce62c3be9ee4d38c45db2504e0674054d79a48619da47999b9a3de40cee4ae9",
+      "rows_inclusive": [
+        23,
+        33
+      ],
+      "fields": [
+        "source.PROPERTY_NAME",
+        "source.CANONICAL_DISPOSITION",
+        "source.MECHANISM",
+        "source.TRIGGER",
+        "source.NON_TRIGGER",
+        "source.DEPENDENCIES",
+        "source.AUTHORITY",
+        "source.OBSERVABLE_POSTCONDITION",
+        "source.FAILURE_MODE",
+        "source.r1_author_reasoning",
+        "current_native_analysis.proposed_disposition",
+        "current_native_analysis.reason",
+        "current_native_analysis.native_owner",
+        "current_native_analysis.actual_guard",
+        "current_native_analysis.residual",
+        "current_native_analysis.receiving_discriminator",
+        "current_native_analysis.next_lawful_action"
+      ],
+      "projection_characters": 29216,
+      "projection_sha256": "11722da1d6f2633209595384b8ec586d63a24728ba7c416ada77bafbd7ba716b",
+      "time_utc": "2026-12-05T21:51:29.866232+00:00",
+      "reading_credit": "RECEIVED_AT_EXACT_LOGGED_SCOPE"
+    },
+    {
+      "event": 9,
+      "path": "records/l3/L3-identity-matrix.json",
+      "bytes": 1474398,
+      "sha256": "dce62c3be9ee4d38c45db2504e0674054d79a48619da47999b9a3de40cee4ae9",
+      "rows_inclusive": [
+        34,
+        44
+      ],
+      "fields": [
+        "source.PROPERTY_NAME",
+        "source.CANONICAL_DISPOSITION",
+        "source.MECHANISM",
+        "source.TRIGGER",
+        "source.NON_TRIGGER",
+        "source.DEPENDENCIES",
+        "source.AUTHORITY",
+        "source.OBSERVABLE_POSTCONDITION",
+        "source.FAILURE_MODE",
+        "source.r1_author_reasoning",
+        "current_native_analysis.proposed_disposition",
+        "current_native_analysis.reason",
+        "current_native_analysis.native_owner",
+        "current_native_analysis.actual_guard",
+        "current_native_analysis.residual",
+        "current_native_analysis.receiving_discriminator",
+        "current_native_analysis.next_lawful_action"
+      ],
+      "projection_characters": 29087,
+      "projection_sha256": "a14c5f3ce070975f6cad859624fea9fb44ecab7dc0e49a34d43fe4355c52c388",
+      "time_utc": "2026-12-05T21:51:37.182540+00:00",
+      "reading_credit": "RECEIVED_AT_EXACT_LOGGED_SCOPE"
+    },
+    {
+      "event": 10,
+      "path": "records/l3/L3-identity-matrix.json",
+      "bytes": 1474398,
+      "sha256": "dce62c3be9ee4d38c45db2504e0674054d79a48619da47999b9a3de40cee4ae9",
+      "rows_inclusive": [
+        45,
+        55
+      ],
+      "fields": [
+        "source.PROPERTY_NAME",
+        "source.CANONICAL_DISPOSITION",
+        "source.MECHANISM",
+        "source.TRIGGER",
+        "source.NON_TRIGGER",
+        "source.DEPENDENCIES",
+        "source.AUTHORITY",
+        "source.OBSERVABLE_POSTCONDITION",
+        "source.FAILURE_MODE",
+        "source.r1_author_reasoning",
+        "current_native_analysis.proposed_disposition",
+        "current_native_analysis.reason",
+        "current_native_analysis.native_owner",
+        "current_native_analysis.actual_guard",
+        "current_native_analysis.residual",
+        "current_native_analysis.receiving_discriminator",
+        "current_native_analysis.next_lawful_action"
+      ],
+      "projection_characters": 30197,
+      "projection_sha256": "a581ce1f91f3d1308aa53f14d98ee4e3e205cc3a7460522111eacab61709f9c8",
+      "time_utc": "2026-12-05T21:52:00.503307+00:00",
+      "reading_credit": "RECEIVED_AT_EXACT_LOGGED_SCOPE"
+    },
+    {
+      "event": 11,
+      "path": "records/l3/L3-identity-matrix.json",
+      "bytes": 1474398,
+      "sha256": "dce62c3be9ee4d38c45db2504e0674054d79a48619da47999b9a3de40cee4ae9",
+      "rows_inclusive": [
+        56,
+        66
+      ],
+      "fields": [
+        "source.PROPERTY_NAME",
+        "source.CANONICAL_DISPOSITION",
+        "source.MECHANISM",
+        "source.TRIGGER",
+        "source.NON_TRIGGER",
+        "source.DEPENDENCIES",
+        "source.AUTHORITY",
+        "source.OBSERVABLE_POSTCONDITION",
+        "source.FAILURE_MODE",
+        "source.r1_author_reasoning",
+        "current_native_analysis.proposed_disposition",
+        "current_native_analysis.reason",
+        "current_native_analysis.native_owner",
+        "current_native_analysis.actual_guard",
+        "current_native_analysis.residual",
+        "current_native_analysis.receiving_discriminator",
+        "current_native_analysis.next_lawful_action"
+      ],
+      "projection_characters": 28796,
+      "projection_sha256": "1f330942484bdd7c843ad2f2a8d0ea6f9bc9563e693706c2289037e6696e0b0d",
+      "time_utc": "2026-12-05T21:52:04.359630+00:00",
+      "reading_credit": "RECEIVED_AT_EXACT_LOGGED_SCOPE"
+    },
+    {
+      "event": 12,
+      "path": "records/l3/L3-identity-matrix.json",
+      "bytes": 1474398,
+      "sha256": "dce62c3be9ee4d38c45db2504e0674054d79a48619da47999b9a3de40cee4ae9",
+      "rows_inclusive": [
+        67,
+        77
+      ],
+      "fields": [
+        "source.PROPERTY_NAME",
+        "source.CANONICAL_DISPOSITION",
+        "source.MECHANISM",
+        "source.TRIGGER",
+        "source.NON_TRIGGER",
+        "source.DEPENDENCIES",
+        "source.AUTHORITY",
+        "source.OBSERVABLE_POSTCONDITION",
+        "source.FAILURE_MODE",
+        "source.r1_author_reasoning",
+        "current_native_analysis.proposed_disposition",
+        "current_native_analysis.reason",
+        "current_native_analysis.native_owner",
+        "current_native_analysis.actual_guard",
+        "current_native_analysis.residual",
+        "current_native_analysis.receiving_discriminator",
+        "current_native_analysis.next_lawful_action"
+      ],
+      "projection_characters": 29335,
+      "projection_sha256": "32b2afb56098817c9d8b1a81d22368e1b8d3f61bd2b471a3dcb57865d251cf6e",
+      "time_utc": "2026-12-05T21:52:17.849879+00:00",
+      "reading_credit": "RECEIVED_AT_EXACT_LOGGED_SCOPE"
+    },
+    {
+      "event": 13,
+      "path": "records/l3/L3-identity-matrix.json",
+      "bytes": 1474398,
+      "sha256": "dce62c3be9ee4d38c45db2504e0674054d79a48619da47999b9a3de40cee4ae9",
+      "rows_inclusive": [
+        78,
+        88
+      ],
+      "fields": [
+        "source.PROPERTY_NAME",
+        "source.CANONICAL_DISPOSITION",
+        "source.MECHANISM",
+        "source.TRIGGER",
+        "source.NON_TRIGGER",
+        "source.DEPENDENCIES",
+        "source.AUTHORITY",
+        "source.OBSERVABLE_POSTCONDITION",
+        "source.FAILURE_MODE",
+        "source.r1_author_reasoning",
+        "current_native_analysis.proposed_disposition",
+        "current_native_analysis.reason",
+        "current_native_analysis.native_owner",
+        "current_native_analysis.actual_guard",
+        "current_native_analysis.residual",
+        "current_native_analysis.receiving_discriminator",
+        "current_native_analysis.next_lawful_action"
+      ],
+      "projection_characters": 31288,
+      "projection_sha256": "3646cff88fb84a95492ee5b89a89606f328b34c33522c962270270011a6effe5",
+      "time_utc": "2026-12-05T21:52:22.356872+00:00",
+      "reading_credit": "RECEIVED_AT_EXACT_LOGGED_SCOPE"
+    },
+    {
+      "event": 14,
+      "path": "records/l3/L3-identity-matrix.json",
+      "bytes": 1474398,
+      "sha256": "dce62c3be9ee4d38c45db2504e0674054d79a48619da47999b9a3de40cee4ae9",
+      "rows_inclusive": [
+        89,
+        99
+      ],
+      "fields": [
+        "source.PROPERTY_NAME",
+        "source.CANONICAL_DISPOSITION",
+        "source.MECHANISM",
+        "source.TRIGGER",
+        "source.NON_TRIGGER",
+        "source.DEPENDENCIES",
+        "source.AUTHORITY",
+        "source.OBSERVABLE_POSTCONDITION",
+        "source.FAILURE_MODE",
+        "source.r1_author_reasoning",
+        "current_native_analysis.proposed_disposition",
+        "current_native_analysis.reason",
+        "current_native_analysis.native_owner",
+        "current_native_analysis.actual_guard",
+        "current_native_analysis.residual",
+        "current_native_analysis.receiving_discriminator",
+        "current_native_analysis.next_lawful_action"
+      ],
+      "projection_characters": 27053,
+      "projection_sha256": "28990a9d2028dd6cdf33f1e72b420c924123c14d0cb196647db1729ce73573f0",
+      "time_utc": "2026-12-05T21:52:24.940967+00:00",
+      "reading_credit": "RECEIVED_AT_EXACT_LOGGED_SCOPE"
+    },
+    {
+      "event": 15,
+      "path": "records/l3/L3-identity-matrix.json",
+      "bytes": 1474398,
+      "sha256": "dce62c3be9ee4d38c45db2504e0674054d79a48619da47999b9a3de40cee4ae9",
+      "rows_inclusive": [
+        100,
+        110
+      ],
+      "fields": [
+        "source.PROPERTY_NAME",
+        "source.CANONICAL_DISPOSITION",
+        "source.MECHANISM",
+        "source.TRIGGER",
+        "source.NON_TRIGGER",
+        "source.DEPENDENCIES",
+        "source.AUTHORITY",
+        "source.OBSERVABLE_POSTCONDITION",
+        "source.FAILURE_MODE",
+        "source.r1_author_reasoning",
+        "current_native_analysis.proposed_disposition",
+        "current_native_analysis.reason",
+        "current_native_analysis.native_owner",
+        "current_native_analysis.actual_guard",
+        "current_native_analysis.residual",
+        "current_native_analysis.receiving_discriminator",
+        "current_native_analysis.next_lawful_action"
+      ],
+      "projection_characters": 32469,
+      "projection_sha256": "75e7ccc37acfb7c41aea5caab2626b09ce52dc10c670690d089c44d044f8672f",
+      "time_utc": "2026-12-05T21:52:26.556697+00:00",
+      "reading_credit": "RECEIVED_AT_EXACT_LOGGED_SCOPE"
+    },
+    {
+      "event": 16,
+      "path": "records/l3/L3-identity-matrix.json",
+      "bytes": 1474398,
+      "sha256": "dce62c3be9ee4d38c45db2504e0674054d79a48619da47999b9a3de40cee4ae9",
+      "rows_inclusive": [
+        111,
+        121
+      ],
+      "fields": [
+        "source.PROPERTY_NAME",
+        "source.CANONICAL_DISPOSITION",
+        "source.MECHANISM",
+        "source.TRIGGER",
+        "source.NON_TRIGGER",
+        "source.DEPENDENCIES",
+        "source.AUTHORITY",
+        "source.OBSERVABLE_POSTCONDITION",
+        "source.FAILURE_MODE",
+        "source.r1_author_reasoning",
+        "current_native_analysis.proposed_disposition",
+        "current_native_analysis.reason",
+        "current_native_analysis.native_owner",
+        "current_native_analysis.actual_guard",
+        "current_native_analysis.residual",
+        "current_native_analysis.receiving_discriminator",
+        "current_native_analysis.next_lawful_action"
+      ],
+      "projection_characters": 30680,
+      "projection_sha256": "5e7013df906279d9df6002dca2b8b2c5d830afd80f7f2b96a2951eb74e2ce034",
+      "time_utc": "2026-12-05T21:52:28.785336+00:00",
+      "reading_credit": "RECEIVED_AT_EXACT_LOGGED_SCOPE"
+    },
+    {
+      "event": 17,
+      "path": "records/l3/L3-identity-matrix.json",
+      "bytes": 1474398,
+      "sha256": "dce62c3be9ee4d38c45db2504e0674054d79a48619da47999b9a3de40cee4ae9",
+      "rows_inclusive": [
+        122,
+        132
+      ],
+      "fields": [
+        "source.PROPERTY_NAME",
+        "source.CANONICAL_DISPOSITION",
+        "source.MECHANISM",
+        "source.TRIGGER",
+        "source.NON_TRIGGER",
+        "source.DEPENDENCIES",
+        "source.AUTHORITY",
+        "source.OBSERVABLE_POSTCONDITION",
+        "source.FAILURE_MODE",
+        "source.r1_author_reasoning",
+        "current_native_analysis.proposed_disposition",
+        "current_native_analysis.reason",
+        "current_native_analysis.native_owner",
+        "current_native_analysis.actual_guard",
+        "current_native_analysis.residual",
+        "current_native_analysis.receiving_discriminator",
+        "current_native_analysis.next_lawful_action"
+      ],
+      "projection_characters": 32187,
+      "projection_sha256": "6bad8738488a2f6240b55d291d2958ac331103a92bca1008cdec54dd907eac39",
+      "time_utc": "2026-12-05T21:52:31.375096+00:00",
+      "reading_credit": "RECEIVED_AT_EXACT_LOGGED_SCOPE"
+    },
+    {
+      "event": 18,
+      "path": "repo/skills/implementaudit/references/lean-operating-discipline.md",
+      "bytes": 22779,
+      "sha256": "8263fc06e6bc391e3e4affde3d3953dee4c2b24eb223f0d2cde8c807402591d2",
+      "lines_inclusive": [
+        151,
+        270
+      ],
+      "projection_characters": 8420,
+      "projection_sha256": "08246cbf3c1f29769c572b26b21e6f7d688eb0e42ccdfe5685ca76ab1464c69f",
+      "time_utc": "2026-12-05T21:52:37.846996+00:00",
+      "reading_credit": "RECEIVED_AT_EXACT_LOGGED_SCOPE"
+    },
+    {
+      "event": 19,
+      "path": "repo/skills/implementaudit/references/phase-design.md",
+      "bytes": 27636,
+      "sha256": "28502d47f27007493bd7fbe8c4ed0b7d0dff1a078c785e17a9a9d58b604717d6",
+      "lines_inclusive": [
+        310,
+        457
+      ],
+      "projection_characters": 10142,
+      "projection_sha256": "e1e737161cb8e4283194c6fb1b669e4e802efb3c4d27383e665568f8cf8ff09c",
+      "time_utc": "2026-12-05T21:52:37.853004+00:00",
+      "reading_credit": "RECEIVED_AT_EXACT_LOGGED_SCOPE"
+    },
+    {
+      "event": 20,
+      "path": "repo/skills/implementaudit/references/planning-depth.md",
+      "bytes": 28295,
+      "sha256": "d6602eb23dad1f5be7eaa81663cf2df7068d1f3fbf2a0ce0aae50d0f92fb7158",
+      "lines_inclusive": [
+        180,
+        310
+      ],
+      "projection_characters": 9446,
+      "projection_sha256": "b6574ba850e946d5e8ccfcbcba8f7ac54a7f4958ec00af60f9d6c855929dc8f0",
+      "time_utc": "2026-12-05T21:52:37.853414+00:00",
+      "reading_credit": "RECEIVED_AT_EXACT_LOGGED_SCOPE"
+    },
+    {
+      "event": 21,
+      "path": "repo/skills/implementaudit/references/child-agents.md",
+      "bytes": 19535,
+      "sha256": "7becbb9b00b0e6a065bd0c94e75b3d195c4547d7d8569b721f185966de7fa103",
+      "lines_inclusive": [
+        191,
+        358
+      ],
+      "projection_characters": 10141,
+      "projection_sha256": "a07af1e4811599928cf5f84885f4bba5df93ac57c7b3c7efe454aabba536a11e",
+      "time_utc": "2026-12-05T21:54:54.721736+00:00",
+      "reading_credit": "RECEIVED_AT_EXACT_LOGGED_SCOPE"
+    },
+    {
+      "event": 22,
+      "path": "repo/skills/implementaudit/references/child-agents.md",
+      "bytes": 19535,
+      "sha256": "7becbb9b00b0e6a065bd0c94e75b3d195c4547d7d8569b721f185966de7fa103",
+      "lines_inclusive": [
+        1,
+        190
+      ],
+      "projection_characters": 11060,
+      "projection_sha256": "30c9dc0cd231cbcc9e5506e0c9390d94225f36cddd6e3b1beecc45b45f248da9",
+      "time_utc": "2026-12-05T21:54:54.729096+00:00",
+      "reading_credit": "RECEIVED_AT_EXACT_LOGGED_SCOPE"
+    },
+    {
+      "event": 23,
+      "path": "repo/skills/implementaudit/references/repo-state-comparison.md",
+      "bytes": 51601,
+      "sha256": "96542333cf84e7bdbc076481781ba7bb77a84b447644708cc813a2a4dbf234dd",
+      "lines_inclusive": [
+        1,
+        135
+      ],
+      "projection_characters": 6875,
+      "projection_sha256": "5d3021dacbedce6302ee27898ed252c14f63343034c7655a45ee1279ace652f9",
+      "time_utc": "2026-12-05T21:54:54.733887+00:00",
+      "reading_credit": "RECEIVED_AT_EXACT_LOGGED_SCOPE"
+    },
+    {
+      "event": 24,
+      "path": "records/synthesis/memory/READ_MASK.json",
+      "bytes": 7739,
+      "sha256": "b7573fdbd3ddf7bb35708005d135f1dc07b2a825a70d7371ce289ccd60f35f27",
+      "scope": "FULL_TEXT",
+      "projection_characters": 7733,
+      "projection_sha256": "b7573fdbd3ddf7bb35708005d135f1dc07b2a825a70d7371ce289ccd60f35f27",
+      "time_utc": "2026-12-05T21:55:03.638234+00:00",
+      "reading_credit": "RECEIVED_AT_EXACT_LOGGED_SCOPE"
+    },
+    {
+      "event": 25,
+      "path": "records/synthesis/memory/REPORT.md",
+      "bytes": 32328,
+      "sha256": "1bbc55ead64b7d54ad8785963b15e77b95e7666a17d1ba693e2973d9ddaa5a9f",
+      "characters_half_open": [
+        0,
+        16500
+      ],
+      "projection_characters": 16500,
+      "projection_sha256": "7d6514e768cafc6d1906568e1e6d196d4f4fbf3506b111d097dcd36b31ed4c18",
+      "time_utc": "2026-12-05T21:55:03.647834+00:00",
+      "reading_credit": "RECEIVED_AT_EXACT_LOGGED_SCOPE"
+    },
+    {
+      "event": 26,
+      "path": "records/l3/native-consumer-checks.json",
+      "bytes": 4827,
+      "sha256": "a4208168c1e97754695fee1a81ee41833e06ef8c2aff6f23743433ae8d2b548c",
+      "scope": "FULL_TEXT",
+      "projection_characters": 4827,
+      "projection_sha256": "a4208168c1e97754695fee1a81ee41833e06ef8c2aff6f23743433ae8d2b548c",
+      "time_utc": "2026-12-05T21:55:07.763325+00:00",
+      "reading_credit": "RECEIVED_AT_EXACT_LOGGED_SCOPE"
+    },
+    {
+      "event": 27,
+      "path": "records/synthesis/memory/REPORT.md",
+      "bytes": 32328,
+      "sha256": "1bbc55ead64b7d54ad8785963b15e77b95e7666a17d1ba693e2973d9ddaa5a9f",
+      "characters_half_open": [
+        16500,
+        40000
+      ],
+      "projection_characters": 15714,
+      "projection_sha256": "06a7faaeee230c626142f586f2726d9e3ce4adc42e8708d51e092490e246dd70",
+      "time_utc": "2026-12-05T21:55:07.767480+00:00",
+      "reading_credit": "RECEIVED_AT_EXACT_LOGGED_SCOPE"
+    },
+    {
+      "event": 28,
+      "path": "records/synthesis/memory/INTERFACE_ASSESSMENT.json",
+      "bytes": 63604,
+      "sha256": "5fe7ea04b40a430480d4cfe89540a3bd8359cdafbc720e98cb5506f4207e1be3",
+      "characters_half_open": [
+        0,
+        22000
+      ],
+      "projection_characters": 22000,
+      "projection_sha256": "d57b489dac34550b04f4f0de345130720fef958b57cf294976b277091d2e44e3",
+      "time_utc": "2026-12-05T21:55:07.768069+00:00",
+      "reading_credit": "TRUNCATED_NO_COMPLETE_RAW_DISPLAY_CREDIT; semantic fields recovered by events29–30"
+    },
+    {
+      "event": 29,
+      "path": "records/synthesis/memory/INTERFACE_ASSESSMENT.json",
+      "bytes": 63604,
+      "sha256": "5fe7ea04b40a430480d4cfe89540a3bd8359cdafbc720e98cb5506f4207e1be3",
+      "rows_inclusive": [
+        1,
+        6
+      ],
+      "array": "interfaces",
+      "fields": [
+        "title",
+        "scientific_operation",
+        "same_object_guard",
+        "contrary_control",
+        "adequate_alternative",
+        "native_owners",
+        "actual_written_control",
+        "engineering_consequence",
+        "proposed_disposition",
+        "discriminator",
+        "smallest_warranted_action",
+        "residual",
+        "trigger"
+      ],
+      "projection_characters": 17147,
+      "projection_sha256": "8b1c85efc6e6e6480b0ecfc86979226ae71c33695c74e6c7cd7c32f36079bb81",
+      "time_utc": "2026-12-05T21:55:19.099311+00:00",
+      "reading_credit": "RECEIVED_AT_EXACT_LOGGED_SCOPE"
+    },
+    {
+      "event": 30,
+      "path": "records/synthesis/memory/INTERFACE_ASSESSMENT.json",
+      "bytes": 63604,
+      "sha256": "5fe7ea04b40a430480d4cfe89540a3bd8359cdafbc720e98cb5506f4207e1be3",
+      "rows_inclusive": [
+        7,
+        12
+      ],
+      "array": "interfaces",
+      "fields": [
+        "title",
+        "scientific_operation",
+        "same_object_guard",
+        "contrary_control",
+        "adequate_alternative",
+        "native_owners",
+        "actual_written_control",
+        "engineering_consequence",
+        "proposed_disposition",
+        "discriminator",
+        "smallest_warranted_action",
+        "residual",
+        "trigger"
+      ],
+      "projection_characters": 17126,
+      "projection_sha256": "c26d1adf0f67fb787912c43da670bf3b5eb57f223624cc09c927b383442ec08d",
+      "time_utc": "2026-12-05T21:55:38.447166+00:00",
+      "reading_credit": "RECEIVED_AT_EXACT_LOGGED_SCOPE"
+    },
+    {
+      "event": 31,
+      "path": "records/synthesis/memory/NATIVE_OWNER_EVIDENCE.json",
+      "bytes": 7317,
+      "sha256": "5f76c5d7a657d3e9848a903f031daadf083313f4ee845c89d199c07df727f009",
+      "scope": "FULL_TEXT",
+      "projection_characters": 7299,
+      "projection_sha256": "5f76c5d7a657d3e9848a903f031daadf083313f4ee845c89d199c07df727f009",
+      "time_utc": "2026-12-05T21:56:06.552811+00:00",
+      "reading_credit": "RECEIVED_AT_EXACT_LOGGED_SCOPE"
+    },
+    {
+      "event": 32,
+      "path": "repo/skills/implementaudit/templates/PROTOCOL.md",
+      "bytes": 74549,
+      "sha256": "ecb9b576227d334d3abf6a0a72dab9bfaa73647c872cde19000cf0b0ad65b767",
+      "lines_inclusive": [
+        255,
+        275
+      ],
+      "projection_characters": 1505,
+      "projection_sha256": "67c53c6f6140f743ced1dd06d7628d6063ecf7a4c624ad2f1a37043da988f389",
+      "time_utc": "2026-12-05T21:56:15.274399+00:00",
+      "reading_credit": "RECEIVED_AT_EXACT_LOGGED_SCOPE"
+    },
+    {
+      "event": 33,
+      "path": "repo/skills/implementaudit/SKILL.md",
+      "bytes": 21248,
+      "sha256": "f48feeb938a21516c7757915d59e313f49911acbbb587ce0b815fb14b5610bb7",
+      "lines_inclusive": [
+        362,
+        368
+      ],
+      "projection_characters": 364,
+      "projection_sha256": "b50ec54647be6e8e8deffb23f510aa2b30d6ff29e0da1333f1045446e2ccba71",
+      "time_utc": "2026-12-05T21:56:15.281088+00:00",
+      "reading_credit": "RECEIVED_AT_EXACT_LOGGED_SCOPE"
+    },
+    {
+      "event": 34,
+      "path": "repo/skills/implementaudit/templates/PROTOCOL.md",
+      "bytes": 74549,
+      "sha256": "ecb9b576227d334d3abf6a0a72dab9bfaa73647c872cde19000cf0b0ad65b767",
+      "lines_inclusive": [
+        692,
+        766
+      ],
+      "projection_characters": 4821,
+      "projection_sha256": "0a12fb367bc99c0c3e2c353f5e22d88cd19e9396011ee1ca49714c2dca85a837",
+      "time_utc": "2026-12-05T21:56:15.289947+00:00",
+      "reading_credit": "RECEIVED_AT_EXACT_LOGGED_SCOPE"
+    },
+    {
+      "event": 35,
+      "path": "repo/skills/implementaudit/references/sidecars.md",
+      "bytes": 5673,
+      "sha256": "6ee357d04dd0321c13fd56436a0efa30341423742afeb0e3669dab81929d38e7",
+      "scope": "FULL_TEXT",
+      "projection_characters": 5673,
+      "projection_sha256": "6ee357d04dd0321c13fd56436a0efa30341423742afeb0e3669dab81929d38e7",
+      "time_utc": "2026-12-05T21:56:15.305467+00:00",
+      "reading_credit": "RECEIVED_AT_EXACT_LOGGED_SCOPE"
+    },
+    {
+      "event": 36,
+      "path": "repo/tests/evidential-support-cases.py",
+      "bytes": 25816,
+      "sha256": "11bfa240ba4632f1630a6a2cd504871f3bc16da643d4c6a03a551acd2ffc4f14",
+      "lines_inclusive": [
+        1,
+        180
+      ],
+      "projection_characters": 10361,
+      "projection_sha256": "e3ef82d4414c768d737e26d1ee739c999a3491e0ae4fcb2cef1fe8026b3c4437",
+      "time_utc": "2026-12-05T21:56:32.878593+00:00",
+      "reading_credit": "RECEIVED_AT_EXACT_LOGGED_SCOPE"
+    },
+    {
+      "event": 37,
+      "path": "repo/tests/evidential-support-cases.py",
+      "bytes": 25816,
+      "sha256": "11bfa240ba4632f1630a6a2cd504871f3bc16da643d4c6a03a551acd2ffc4f14",
+      "lines_inclusive": [
+        220,
+        370
+      ],
+      "projection_characters": 8477,
+      "projection_sha256": "f6dfdbd91c5cae8e27ccb1bed17b664efe4e3d21691f1b9261a6264fd69456ec",
+      "time_utc": "2026-12-05T21:56:42.089956+00:00",
+      "reading_credit": "RECEIVED_AT_EXACT_LOGGED_SCOPE"
+    },
+    {
+      "event": 38,
+      "path": "ama-sources/L3/payload/cohort_b_work/reviews/AMA-L3/adversarial/r1/REVIEW_REPORT.md",
+      "bytes": 32814,
+      "sha256": "c1c7475a031fc5f78f1702302e62e46f5f03a0876bbd8b9309a38879cf0f17b8",
+      "characters_half_open": [
+        0,
+        16000
+      ],
+      "projection_characters": 16000,
+      "projection_sha256": "69bac373ed13cf9ffafd88efd07d10a9c0772142940fdd4f8b45ef99c51919b6",
+      "time_utc": "2026-12-05T21:57:34.630798+00:00",
+      "reading_credit": "TRUNCATED_OR_LOST_AT_CONTEXT_BOUNDARY_NO_CREDIT; later complete reads recover these bodies"
+    },
+    {
+      "event": 39,
+      "path": "ama-launch/AMA-Independent-Final-Review.md",
+      "bytes": 18806,
+      "sha256": "e3fff12bdbc9ab7118dae7976a3f97e2e27be74f0bc99adbeaf2c6fc7b7237ae",
+      "characters_half_open": [
+        0,
+        20000
+      ],
+      "projection_characters": 18794,
+      "projection_sha256": "e3fff12bdbc9ab7118dae7976a3f97e2e27be74f0bc99adbeaf2c6fc7b7237ae",
+      "time_utc": "2026-12-05T21:57:34.634631+00:00",
+      "reading_credit": "TRUNCATED_OR_LOST_AT_CONTEXT_BOUNDARY_NO_CREDIT; later complete reads recover these bodies"
+    },
+    {
+      "event": 40,
+      "path": "ama-launch/AMA-Independent-Final-Review.md",
+      "bytes": 18806,
+      "sha256": "e3fff12bdbc9ab7118dae7976a3f97e2e27be74f0bc99adbeaf2c6fc7b7237ae",
+      "characters_half_open": [
+        0,
+        20000
+      ],
+      "projection_characters": 18794,
+      "projection_sha256": "e3fff12bdbc9ab7118dae7976a3f97e2e27be74f0bc99adbeaf2c6fc7b7237ae",
+      "time_utc": "2026-12-05T22:00:11.089153+00:00",
+      "reading_credit": "RECEIVED_AT_EXACT_LOGGED_SCOPE"
+    },
+    {
+      "event": 41,
+      "path": "ama-sources/L3/payload/cohort_b_work/reviews/AMA-L3/adversarial/r1/REVIEW_REPORT.md",
+      "bytes": 32814,
+      "sha256": "c1c7475a031fc5f78f1702302e62e46f5f03a0876bbd8b9309a38879cf0f17b8",
+      "characters_half_open": [
+        0,
+        16500
+      ],
+      "projection_characters": 16500,
+      "projection_sha256": "9e504c0cccf2d9351004d01f69911c2f38636bd0670c578d766540858c656a0b",
+      "time_utc": "2026-12-05T22:00:13.321296+00:00",
+      "reading_credit": "RECEIVED_AT_EXACT_LOGGED_SCOPE"
+    },
+    {
+      "event": 42,
+      "path": "ama-sources/L3/payload/cohort_b_work/reviews/AMA-L3/adversarial/r1/REVIEW_REPORT.md",
+      "bytes": 32814,
+      "sha256": "c1c7475a031fc5f78f1702302e62e46f5f03a0876bbd8b9309a38879cf0f17b8",
+      "characters_half_open": [
+        16500,
+        40000
+      ],
+      "projection_characters": 16278,
+      "projection_sha256": "65f48116ceb0a5ff61c0aacbcbe8bcb10910e209e3b7ca5ee9526cb5addb6bfa",
+      "time_utc": "2026-12-05T22:00:15.487854+00:00",
+      "reading_credit": "RECEIVED_AT_EXACT_LOGGED_SCOPE"
+    },
+    {
+      "event": 43,
+      "path": "ama-sources/L3/payload/cohort_b_work/reviews/AMA-L3/fidelity/r1/REVIEW_REPORT.md",
+      "bytes": 37415,
+      "sha256": "7bc06a4951cff2be5e8e6d8e6975e15ae23e7d6ff523b61031a3324c34a99efe",
+      "characters_half_open": [
+        0,
+        19000
+      ],
+      "projection_characters": 19000,
+      "projection_sha256": "ac7db7d7959371629315302bbd539148b72a33543c0f8946ca2be354c0f4d636",
+      "time_utc": "2026-12-05T22:00:17.355370+00:00",
+      "reading_credit": "RECEIVED_AT_EXACT_LOGGED_SCOPE"
+    },
+    {
+      "event": 44,
+      "path": "ama-sources/L3/payload/cohort_b_work/reviews/AMA-L3/fidelity/r1/REVIEW_REPORT.md",
+      "bytes": 37415,
+      "sha256": "7bc06a4951cff2be5e8e6d8e6975e15ae23e7d6ff523b61031a3324c34a99efe",
+      "characters_half_open": [
+        19000,
+        40000
+      ],
+      "projection_characters": 18382,
+      "projection_sha256": "bb913706af8ea6edb3123e61ff72c261260a64e6e3dad94eb05f4ced372b6d34",
+      "time_utc": "2026-12-05T22:00:19.140142+00:00",
+      "reading_credit": "RECEIVED_AT_EXACT_LOGGED_SCOPE"
+    },
+    {
+      "event": 45,
+      "path": "records/synthesis/SYNTHESIS-ANALYSIS.md",
+      "bytes": 29535,
+      "sha256": "4b636bdae2ed364fdb107beeb8472e99bd2c0e421e1d8defa73be837a79d9d4e",
+      "characters_half_open": [
+        0,
+        16000
+      ],
+      "projection_characters": 16000,
+      "projection_sha256": "7196ad2b6eee554f62e6da5b1978fc292467ca4b229c285e922790824e649751",
+      "time_utc": "2026-12-05T22:00:22.841977+00:00",
+      "reading_credit": "RECEIVED_AT_EXACT_LOGGED_SCOPE"
+    },
+    {
+      "event": 46,
+      "path": "records/synthesis/SYNTHESIS-ANALYSIS.md",
+      "bytes": 29535,
+      "sha256": "4b636bdae2ed364fdb107beeb8472e99bd2c0e421e1d8defa73be837a79d9d4e",
+      "characters_half_open": [
+        16000,
+        40000
+      ],
+      "projection_characters": 13495,
+      "projection_sha256": "3eabf6f7b06ee94dfe70b13641e28f96deaa6bdf49ee1f7915b3f9351879a290",
+      "time_utc": "2026-12-05T22:00:24.931737+00:00",
+      "reading_credit": "RECEIVED_AT_EXACT_LOGGED_SCOPE"
+    },
+    {
+      "event": 47,
+      "path": "repo/skills/audit-assess/SKILL.md",
+      "bytes": 2039,
+      "sha256": "6f5d5738b9efd5fa5d4c35868400220458a2f81179d4081fce508ef65c3f72e4",
+      "characters_half_open": [
+        0,
+        14000
+      ],
+      "projection_characters": 2039,
+      "projection_sha256": "6f5d5738b9efd5fa5d4c35868400220458a2f81179d4081fce508ef65c3f72e4",
+      "time_utc": "2026-12-05T22:00:29.516303+00:00",
+      "reading_credit": "RECEIVED_AT_EXACT_LOGGED_SCOPE"
+    },
+    {
+      "event": 48,
+      "path": "repo/skills/audit-andon/SKILL.md",
+      "bytes": 2950,
+      "sha256": "15beaf5a6209000d1f2dbfd23ba0aa29cce425cf01dcd7fd9b4804d4e0e7bd68",
+      "characters_half_open": [
+        0,
+        10000
+      ],
+      "projection_characters": 2950,
+      "projection_sha256": "15beaf5a6209000d1f2dbfd23ba0aa29cce425cf01dcd7fd9b4804d4e0e7bd68",
+      "time_utc": "2026-12-05T22:00:33.711810+00:00",
+      "reading_credit": "RECEIVED_AT_EXACT_LOGGED_SCOPE"
+    },
+    {
+      "event": 49,
+      "path": "repo/skills/audit-state/SKILL.md",
+      "bytes": 3858,
+      "sha256": "14caf13c42a49b335197fb24a632a9fb3ebc51b26947f311cde4a7e5b6b05a8d",
+      "characters_half_open": [
+        0,
+        10000
+      ],
+      "projection_characters": 3858,
+      "projection_sha256": "14caf13c42a49b335197fb24a632a9fb3ebc51b26947f311cde4a7e5b6b05a8d",
+      "time_utc": "2026-12-05T22:00:33.721879+00:00",
+      "reading_credit": "RECEIVED_AT_EXACT_LOGGED_SCOPE"
+    }
+  ],
+  "manual_early_reads": [
+    {
+      "path": "repo/AGENTS.md",
+      "bytes": 15140,
+      "sha256": "108076187c7b700dd415ea6b552d78c64ba5243932bed6f2b5fce6f662409d6e",
+      "scope": "FULL_TEXT",
+      "credit": "DIRECT_READ_BEFORE_AUTOMATIC_READ_LOG",
+      "note": "Direct early read before projection logger.",
+      "hash_binding_caveat": "Current recovery bytes bound here; where an earlier evidence binding exists, recovery equality is separately verified. No earlier unrecorded timestamp is invented."
+    },
+    {
+      "path": "records/ADVERSARIAL-CHALLENGE.md",
+      "bytes": 5742,
+      "sha256": "d2c7312f1ed9c89e6e893d68456195b7f746a20e7062128932f960307294dc7f",
+      "scope": "FULL_TEXT",
+      "credit": "DIRECT_READ_BEFORE_AUTOMATIC_READ_LOG",
+      "note": "Full governing challenge instructions received; no new authority inferred.",
+      "hash_binding_caveat": "Current recovery bytes bound here; where an earlier evidence binding exists, recovery equality is separately verified. No earlier unrecorded timestamp is invented."
+    },
+    {
+      "path": "ama-launch/AMA-Standalone-Executor-Commission.md",
+      "bytes": 50080,
+      "sha256": "3cef7785166f4b0f0ab12f75a1d5c130c9ce8a7c902a828dffd3ea4b975501aa",
+      "scope": "FULL_TEXT",
+      "credit": "DIRECT_READ_BEFORE_AUTOMATIC_READ_LOG",
+      "note": "Initial truncated combined display was recovered in complete contiguous character ranges0:18000,18000:36000,36000:end.",
+      "hash_binding_caveat": "Current recovery bytes bound here; where an earlier evidence binding exists, recovery equality is separately verified. No earlier unrecorded timestamp is invented."
+    },
+    {
+      "path": "records/STATE.md",
+      "bytes": 10812,
+      "sha256": "ba79ab13d133689b577fb61a26f0344ef9ed4ee3355a6614d6066df2afe6b8b8",
+      "scope": "FULL_TEXT",
+      "credit": "DIRECT_READ_BEFORE_AUTOMATIC_READ_LOG",
+      "note": "Initial state and open-gate scope received.",
+      "hash_binding_caveat": "Current recovery bytes bound here; where an earlier evidence binding exists, recovery equality is separately verified. No earlier unrecorded timestamp is invented."
+    },
+    {
+      "path": "repo/skills/implementaudit/references/audit-playbook.md",
+      "bytes": 20942,
+      "sha256": "bda7234a0c1e79b8b3f479904fcafbd72e83ed2f2a29c3936cca2faeef909a74",
+      "scope": "FULL_TEXT",
+      "credit": "DIRECT_READ_BEFORE_AUTOMATIC_READ_LOG",
+      "note": "Initial combined display recovered with complete0:8000 and8000:end; headings and Finding Row Contract applied.",
+      "hash_binding_caveat": "Current recovery bytes bound here; where an earlier evidence binding exists, recovery equality is separately verified. No earlier unrecorded timestamp is invented."
+    },
+    {
+      "path": "records/l3/L3-source-receiving-report.md",
+      "bytes": 29864,
+      "sha256": "699b77e6b05676a40fd020c48bb592ff01b46354abf11ece3da156f70d4e8511",
+      "scope": "FULL_TEXT",
+      "credit": "DIRECT_READ_BEFORE_AUTOMATIC_READ_LOG",
+      "note": "Complete0:15000 and15000:end; receiving-author conclusions remain attributed.",
+      "hash_binding_caveat": "Current recovery bytes bound here; where an earlier evidence binding exists, recovery equality is separately verified. No earlier unrecorded timestamp is invented."
+    },
+    {
+      "path": "records/l3/READ_MASK.json",
+      "bytes": 7859,
+      "sha256": "d8dbf1450a29c641300cd336210b4eb3829433856a09eb1a7475feaff6c4bf2d",
+      "scope": "FULL_TEXT",
+      "credit": "DIRECT_READ_BEFORE_AUTOMATIC_READ_LOG",
+      "note": "Read contributor scope; no adoption as this reviewer's own cognition.",
+      "hash_binding_caveat": "Current recovery bytes bound here; where an earlier evidence binding exists, recovery equality is separately verified. No earlier unrecorded timestamp is invented."
+    }
+  ],
+  "additional_scoped_reads": [
+    {
+      "path": "records/independent/eaose/CORRECTION-VERIFICATION.json",
+      "scope": "Complete correction outputs, structural deltas and selected source meanings inspected before interruption; underlying equality checks mechanical."
+    },
+    {
+      "path": "records/independent/eaose/correction-report.diff",
+      "scope": "Complete report diff read."
+    },
+    {
+      "path": "records/corrections/CURRENT.json",
+      "scope": "Complete original correction-index body read before root verification update; receipt inside CORRECTION-VERIFICATION binds the exact prior index; current bytes may legitimately differ."
+    },
+    {
+      "path": "records/receipts/source-recovery-after-outage.json",
+      "scope": "Complete restored-source receipt read during recovery; archive restoration is attributed to root."
+    }
+  ],
+  "all_132_row_scope": {
+    "population": 132,
+    "events": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "rows": "1–132 inclusive without sampling",
+    "source_fields": [
+      "PROPERTY_NAME",
+      "CANONICAL_DISPOSITION",
+      "MECHANISM",
+      "TRIGGER",
+      "NON_TRIGGER",
+      "DEPENDENCIES",
+      "AUTHORITY",
+      "OBSERVABLE_POSTCONDITION",
+      "FAILURE_MODE",
+      "r1_author_reasoning"
+    ],
+    "current_fields": [
+      "proposed_disposition",
+      "reason",
+      "native_owner",
+      "actual_guard",
+      "residual",
+      "receiving_discriminator",
+      "next_lawful_action"
+    ],
+    "other_row_fields": "Historical/prepared evidence arrays were not independently read in full; machine copying does not confer read credit."
+  },
+  "memory_scope": {
+    "report": "Complete source-exposed report and read mask",
+    "interfaces": "All12, exact semantic field projections events29–30",
+    "argument_population": "831explicit plus1retained prior positive direction=832orientations. Full-body receiving remains attributed, not a fresh all831 cognitive reading."
+  },
+  "scientific_review_scope": "Both full final L3 fidelity and adversarial reports read; their exact access/independence ceilings remain inherited. No repeated primary research or theorem/experiment replay.",
+  "mechanical_only": [
+    "All132 source-core and r1 equality checks in SOURCE-CORRESPONDENCE.json",
+    "Hash identity and fixture preservation comparisons",
+    "Script-generated source bindings and copied row fields",
+    "Original files inventoried but not included in a declared direct-read scope"
+  ],
+  "explicit_exclusions": [
+    "No fresh full canonical/A/B manuscript reading; qualified full receiving is attributed to the sealed contributor and scientific reviewers.",
+    "No fresh cognitive read of all831memory argument bodies.",
+    "No independent whole32group synthesis assessment.",
+    "No whole278matrix semantic review.",
+    "No native installation, controller activation, authenticated host currentness, actual external effect or final acceptance.",
+    "No repeated native consumer/probe executions after environment recovery.",
+    "No actor workflow has executed as part of this packet.",
+    "No newly reported SPR/BWP material is credited as directly read until individually recorded in RECOVERY-ADDENDUM.json."
+  ],
+  "truncation_policy": "No clipped display is credited as complete. Broad rg over huge research/JSON trees and exact-value arrays was truncated and supplies no full-file/all-hit credit. Focused JSON fields and bounded native searches supplied only the declared subsequent scopes. The recovery combined AGENTS/STATE display was also truncated; complete separate reads recovered both.",
+  "skill_reference": "The selected audit-assess skill was consulted for review discipline. Its native route was not asserted or performed. The repo audit-assess SKILL bytes have their own direct full read in event47.",
+  "later_receiving": "RECOVERY-ADDENDUM.json now records the complete independent SPR report/scope/unchanged-owner/linkage and full BWP comment receipt. Original instruction export and whole raw changed-source census are not claimed as directly read here.",
+  "recovery_direct_reads": [
+    {
+      "path": "records/independent/spr-applicability/SPR-APPLICABILITY-REVIEW.md",
+      "bytes": 28201,
+      "sha256": "3d0e336b21f4887b646763be2f37d42d2563ad69f06a2943e463cbf622f4f4ee",
+      "read_scope": "FULL_TEXT"
+    },
+    {
+      "path": "records/independent/spr-applicability/READING-SCOPE.json",
+      "bytes": 5416,
+      "sha256": "65f400b798d6a079967e1c003aa0e252e9b51f1e5f94ba2b0778b26701b3a612",
+      "read_scope": "FULL_TEXT"
+    },
+    {
+      "path": "records/independent/spr-applicability/UNCHANGED-OWNERS.json",
+      "bytes": 5806,
+      "sha256": "b6996d84a08727f5b162bea14784e4d39c87c525fd17d06d4c7c51d78dc00e56",
+      "read_scope": "FULL_TEXT"
+    },
+    {
+      "path": "records/independent/spr-applicability/INSTRUCTION-REVIEW-LINKAGE.json",
+      "bytes": 2680,
+      "sha256": "4e5a991273d5dbb4c032da6b5ef82824bf631bac8cf9068727e22a82d9e5536d",
+      "read_scope": "FULL_TEXT"
+    },
+    {
+      "path": "records/independent/spr-applicability/BWP-ADVERSE-WITNESS-RECEIVING.json",
+      "bytes": 6942,
+      "sha256": "2c8745cdea85c91d80a9b5881ef271db8ce9055c45aada0aefe61fa69002ab9b",
+      "read_scope": "FULL_TEXT"
+    },
+    {
+      "path": "repo/AGENTS.md",
+      "bytes": 15140,
+      "sha256": "108076187c7b700dd415ea6b552d78c64ba5243932bed6f2b5fce6f662409d6e",
+      "read_scope": "FULL_TEXT_IN_SEPARATE_RECOVERY_READ"
+    },
+    {
+      "path": "records/STATE.md",
+      "bytes": 10812,
+      "sha256": "ba79ab13d133689b577fb61a26f0344ef9ed4ee3355a6614d6066df2afe6b8b8",
+      "read_scope": "FULL_TEXT_IN_SEPARATE_RECOVERY_READ"
+    },
+    {
+      "path": "records/receipts/source-recovery-after-outage.json",
+      "bytes": 2668,
+      "sha256": "e398e3d45e7ec0fea1cd2c2ea7edd7dcdb0be3e71f3d24d25f357a59617f8f04",
+      "read_scope": "FULL_TEXT"
+    }
+  ]
+}

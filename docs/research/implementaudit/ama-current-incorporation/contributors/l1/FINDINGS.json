@@ -1,0 +1,852 @@
+{
+  "schema": "ama-l1-contributor-findings/1",
+  "role": "SOURCE_EXPOSED_RECEIVING_AND_TARGET_ANALYSIS_NOT_INDEPENDENT_ACCEPTING_REVIEW",
+  "state": "COMPLETE_CONTRIBUTOR_ANALYSIS_NO_ACCEPTANCE",
+  "finding_row_contract": "skills/implementaudit/references/audit-playbook.md#finding-row-contract",
+  "interpretation": "Adequate-existing observations and a rejected-as-defect/nonblocking clarity lead; no newly demonstrated current runtime bug. These are not accepted target dispositions.",
+  "rows": [
+    {
+      "id": "L1-OBS-01",
+      "finding_title": "Capability, dispatch permission and effect evidence already have distinct native consumers",
+      "category": "Correctness/Bugs",
+      "status": "ADEQUATE_EXISTING_AT_INSPECTED_SCOPE",
+      "identities": [
+        "EAA-004",
+        "EAA-021",
+        "EAA-022",
+        "EAA-023",
+        "EAA-025",
+        "EAA-067",
+        "EAA-069"
+      ],
+      "evidence": [
+        {
+          "path": "skills/implementaudit/references/repo-state-comparison.md",
+          "section_or_lines": "Retry safety, lines 75–96; External identity, lines 126–172",
+          "sha256": "96542333cf84e7bdbc076481781ba7bb77a84b447644708cc813a2a4dbf234dd",
+          "evidence_type": "DIRECT_CURRENT_SOURCE_INSPECTION",
+          "observed_guard": "Intent, parameters, actual effect contract, conflicting interleavings and current authority govern retry. Unknown effect follows reconciliation/refusal. External mutation binds target/action grant and a distinct structural readback; output success cannot stand in for actual external state.",
+          "commission_owner_routes": [
+            "R0030",
+            "R0033",
+            "R0035"
+          ],
+          "limit": "This is an operative written contract at the pinned baseline, not a fresh runtime execution, deployed readback, independent acceptance, or registry allocation proof."
+        },
+        {
+          "path": "skills/implementaudit/references/continuity.md",
+          "section_or_lines": "Identity and instruction lifecycle, lines 311–337",
+          "sha256": "e5cb92461b39b70cabc333aea6c157c44d939e6727ef49d440a33a3c880d14e1",
+          "evidence_type": "DIRECT_CURRENT_SOURCE_INSPECTION",
+          "observed_guard": "Kinds separate one-shot action, standing constraint/authorization, persistent objective and information request; rows bind authority, subject/version, status and scope end. Terminal targets are not repeated without a changed target or invalidator.",
+          "commission_owner_routes": [
+            "R0033",
+            "R0035"
+          ],
+          "limit": "This is an operative written contract at the pinned baseline, not a fresh runtime execution, deployed readback, independent acceptance, or registry allocation proof."
+        },
+        {
+          "path": "skills/implementaudit/references/child-agents.md",
+          "section_or_lines": "Entire reference, especially non-authority, independence and ready frontier",
+          "sha256": "7becbb9b00b0e6a065bd0c94e75b3d195c4547d7d8569b721f185966de7fa103",
+          "evidence_type": "DIRECT_CURRENT_SOURCE_INSPECTION",
+          "observed_guard": "Children cannot authorize mutations; the root receives live source and evidence. Independence depends on common-cause resistance, not counts. Actual access, competence, time, control, stop/recovery and escalation are required. Only overlapping current cells serialize; completion and unchanged reminders do not infer new dispatch.",
+          "commission_owner_routes": [
+            "R0036",
+            "R0033",
+            "R0035"
+          ],
+          "limit": "This is an operative written contract at the pinned baseline, not a fresh runtime execution, deployed readback, independent acceptance, or registry allocation proof."
+        },
+        {
+          "path": "skills/implementaudit/references/phase-design.md",
+          "section_or_lines": "P4-17, lines 316–350",
+          "sha256": "28502d47f27007493bd7fbe8c4ed0b7d0dff1a078c785e17a9a9d58b604717d6",
+          "evidence_type": "DIRECT_CURRENT_SOURCE_INSPECTION",
+          "observed_guard": "A consequential automated or proposed action bounds false-alarm and missed-detection costs, latency, diagnosis confidence, reversibility and authority. An unbounded axis blocks that action; one authoritative deterministic discriminator preserves the small reversible path.",
+          "commission_owner_routes": [
+            "R0038",
+            "R0037",
+            "R0033"
+          ],
+          "limit": "This is an operative written contract at the pinned baseline, not a fresh runtime execution, deployed readback, independent acceptance, or registry allocation proof."
+        }
+      ],
+      "source_evidence": [
+        {
+          "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/selected/PROPERTY_LEDGER.json",
+          "native_ids": [
+            "EAA-004",
+            "EAA-021",
+            "EAA-022",
+            "EAA-023",
+            "EAA-025",
+            "EAA-067",
+            "EAA-069"
+          ]
+        },
+        {
+          "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/CLAIM_ANALYSIS_AUTHORED.json",
+          "native_ids": [
+            "EAA-004",
+            "EAA-021",
+            "EAA-022",
+            "EAA-023",
+            "EAA-025",
+            "EAA-067",
+            "EAA-069"
+          ]
+        }
+      ],
+      "impact": "Conflating executable means, permission and effect permits unauthorized action, false completion or duplicate irreversible effects. The inspected contracts already separate them and require actual interleaving/effect conditions for retry.",
+      "effort": "No product work established. Any triggered clarification is a bounded native-text change and review; no new runtime or registry layer proposed.",
+      "risk": "Over-reading source retention as a mandate can add duplicate controls or unsupported assurance. Under-reading current controls can manufacture a false-positive gap.",
+      "confidence": "High in the cited written/source distinctions; current adequacy is limited to inspected operative sources. No fresh runtime or independent acceptance evidence.",
+      "fix_sketch_or_implementation_route": "Carry the three-way distinction and existing native owner routes into incorporation. Add no second verifier where one sufficient contract already supplies the claimed evidence; preserve the target’s explicit distinct external readback rule.",
+      "repair_class": "product-or-skill defect",
+      "repair_class_scope": "Candidate classification only; this row does not establish that this class of defect is present.",
+      "owner_source": [
+        "R0030",
+        "R0033",
+        "R0035",
+        "R0036",
+        "R0037",
+        "R0038"
+      ],
+      "acceptance_criteria": "A task may progress only on an adequate current capability/grant/effect basis. A lost acknowledgement remains UNKNOWN unless the effect contract and relevant state justify a stronger answer.",
+      "verification": "Actual source comparison and cited strongest rival; no runtime trial performed. Root must adjudicate any change and required bounded validation.",
+      "rollback_or_plan_closure": "No product mutation from this lane. Preserve this analysis and its limits. A later selected change needs its actual native rollback/closure; this row grants none.",
+      "rejected_or_deferred_rationale": "Rejected as a new defect: current repo-state-comparison and lifecycle material directly cover the proposed failure. Source analytical examples are not observed target failures.",
+      "remaining_risk": "Static written guards do not prove every future host/API execution conforms; changes to transport, principal, interleaving or irreversibility reopen the dependent claim.",
+      "route": "reconcile",
+      "meaningful_discriminator": "Contrast harmless atomic action, unknown-effect external mutation and A/B/A interleaving. Preserve cheap pure computation while refusing an unsafe retry.",
+      "acceptance_earned": false
+    },
+    {
+      "id": "L1-CANDIDATE-02",
+      "finding_title": "Optional memory clarification remains nonblocking after the strongest existing controls",
+      "category": "Direction/Design",
+      "status": "NONBLOCKING_CLARITY_CANDIDATE_NOT_ESTABLISHED_DEFECT",
+      "identities": [
+        "EAA-029",
+        "EAA-030",
+        "EAA-031",
+        "EAA-054",
+        "EAA-061"
+      ],
+      "evidence": [
+        {
+          "path": "skills/implementaudit/templates/PROTOCOL.md",
+          "section_or_lines": "Step 14 lines 255–273; Sidecars lines 695–707; Lesson-lift lines 735–766",
+          "sha256": "ecb9b576227d334d3abf6a0a72dab9bfaa73647c872cde19000cf0b0ad65b767",
+          "evidence_type": "DIRECT_CURRENT_SOURCE_INSPECTION",
+          "observed_guard": "Optional run/project memory binds target, reason, evidence, boundary and authorization, rejects unsupported/private/transient material and never overrides live files. One canonical lesson record separates observed encoding/activation from still-unproved later prevention; memory is context, not authority.",
+          "commission_owner_routes": [
+            "R0022",
+            "R001F",
+            "R0038"
+          ],
+          "limit": "This is an operative written contract at the pinned baseline, not a fresh runtime execution, deployed readback, independent acceptance, or registry allocation proof."
+        },
+        {
+          "path": "skills/implementaudit/references/lean-operating-discipline.md",
+          "section_or_lines": "Engineering-value admission, retention and retirement, lines 151–212",
+          "sha256": "8263fc06e6bc391e3e4affde3d3953dee4c2b24eb223f0d2cde8c807402591d2",
+          "evidence_type": "DIRECT_CURRENT_SOURCE_INSPECTION",
+          "observed_guard": "Retire only when failure mode, consumer and consequence end with current owner evidence covering descendants, supported old products and transferred duties. Low frequency does not defeat a defensible high-consequence control; no new ledger is required.",
+          "commission_owner_routes": [
+            "R0022",
+            "R0037",
+            "R001F"
+          ],
+          "limit": "This is an operative written contract at the pinned baseline, not a fresh runtime execution, deployed readback, independent acceptance, or registry allocation proof."
+        },
+        {
+          "path": "skills/implementaudit/references/planning-depth.md",
+          "section_or_lines": "Engineering-value admission and control lifecycle, lines 265–361",
+          "sha256": "d6602eb23dad1f5be7eaa81663cf2df7068d1f3fbf2a0ce0aae50d0f92fb7158",
+          "evidence_type": "DIRECT_CURRENT_SOURCE_INSPECTION",
+          "observed_guard": "Retain/admit needs a live authoritative consumer and protected consequence, cheapest sufficient discriminator, material cost, trigger/nontrigger and stopping condition. Actual retry admission requires FAILED_NO_EFFECT, deadline, queue age, downstream capacity and recovery headroom; unknown inputs refuse.",
+          "commission_owner_routes": [
+            "R0022",
+            "R0037",
+            "R0033"
+          ],
+          "limit": "This is an operative written contract at the pinned baseline, not a fresh runtime execution, deployed readback, independent acceptance, or registry allocation proof."
+        },
+        {
+          "path": "skills/implementaudit/references/phase-design.md",
+          "section_or_lines": "P4-12–P4-17 and Conditional evidence distinctions, lines 261–447",
+          "sha256": "28502d47f27007493bd7fbe8c4ed0b7d0dff1a078c785e17a9a9d58b604717d6",
+          "evidence_type": "DIRECT_CURRENT_SOURCE_INSPECTION",
+          "observed_guard": "Acceptance must discriminate legitimate and known-bad cases; parity, liveness, independence and changed evaluator coupling stay separate. Empirical units/dependence and sampling limits are explicit; bounded proofs and direct deterministic checks may suffice. Formal validity is distinct from translation, correspondence and acceptance authority.",
+          "commission_owner_routes": [
+            "R0038",
+            "R0032",
+            "R002D"
+          ],
+          "limit": "This is an operative written contract at the pinned baseline, not a fresh runtime execution, deployed readback, independent acceptance, or registry allocation proof."
+        }
+      ],
+      "source_evidence": [
+        {
+          "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/selected/PROPERTY_LEDGER.json",
+          "native_ids": [
+            "EAA-029",
+            "EAA-030",
+            "EAA-031",
+            "EAA-054",
+            "EAA-061"
+          ]
+        },
+        {
+          "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/CLAIM_ANALYSIS_AUTHORED.json",
+          "native_ids": [
+            "EAA-029",
+            "EAA-030",
+            "EAA-031",
+            "EAA-054",
+            "EAA-061"
+          ]
+        }
+      ],
+      "impact": "An inferred lesson can be mistaken for an observation, or an old but rare consequential warning discarded as irrelevant. The short optional-memory paragraph does not enumerate all provenance/selection distinctions, but Step14 and lifecycle/retirement controls already supply substantial safeguards.",
+      "effort": "No product work established. Any triggered clarification is a bounded native-text change and review; no new runtime or registry layer proposed.",
+      "risk": "Over-reading source retention as a mandate can add duplicate controls or unsupported assurance. Under-reading current controls can manufacture a false-positive gap.",
+      "confidence": "High in the cited written/source distinctions; current adequacy is limited to inspected operative sources. No fresh runtime or independent acceptance evidence.",
+      "fix_sketch_or_implementation_route": "If a real memory consumer demonstrates unresolved ambiguity, clarify the existing PROTOCOL memory/lesson paragraph with observed versus received versus inferred status, intended use/validity and correction/retirement conditions. Preserve optionality, canonical evidence and the rare consequential exception. Add no new memory registry or blanket approval gate.",
+      "repair_class": "product-or-skill defect",
+      "repair_class_scope": "Candidate classification only; this row does not establish that this class of defect is present.",
+      "owner_source": [
+        "R001F",
+        "R0022",
+        "R002D",
+        "R0032",
+        "R0033",
+        "R0037",
+        "R0038"
+      ],
+      "acceptance_criteria": "A directly observed result, received correction and self-generated interpretation must not gain identical warrant merely by persistence. Declining retrieval must not itself invalidate a record or retire a live high-consequence control.",
+      "verification": "Actual source comparison and cited strongest rival; no runtime trial performed. Root must adjudicate any change and required bounded validation.",
+      "rollback_or_plan_closure": "No product mutation from this lane. Preserve this analysis and its limits. A later selected change needs its actual native rollback/closure; this row grants none.",
+      "rejected_or_deferred_rationale": "Strongest rival: Step14 already requires target/reason/evidence/boundary/authorization and rejects unsupported claims; memory is context not authority; lesson prevention remains UNPROVED; current files control; Lean protects descendants and rare consequential controls. Those facts defeat a confident missing-provenance/retirement defect allegation.",
+      "remaining_risk": "No consumer trace demonstrating false acceptance or wrongful retirement was found or run. Cross-reference clarity and user comprehension remain possible improvements, not proven behavior failures.",
+      "route": "reconcile",
+      "meaningful_discriminator": "Use one existing legitimate lesson, one speculative reflection and one rare warning under a live duty. First show that a cold consumer of current instructions chooses a consequentially wrong action. If the current controls discriminate them, retain existing text.",
+      "acceptance_earned": false
+    },
+    {
+      "id": "L1-OBS-03",
+      "finding_title": "Human or agent handoff requires real receiving capability and response",
+      "category": "Architecture/Tech Debt",
+      "status": "ADEQUATE_EXISTING_WITH_TARGET_DEPENDENT_LIMITS",
+      "identities": [
+        "EAA-036",
+        "EAA-037",
+        "EAA-038",
+        "EAA-039",
+        "EAA-040",
+        "EAA-043",
+        "EAA-044"
+      ],
+      "evidence": [
+        {
+          "path": "skills/implementaudit/references/child-agents.md",
+          "section_or_lines": "Entire reference, especially non-authority, independence and ready frontier",
+          "sha256": "7becbb9b00b0e6a065bd0c94e75b3d195c4547d7d8569b721f185966de7fa103",
+          "evidence_type": "DIRECT_CURRENT_SOURCE_INSPECTION",
+          "observed_guard": "Children cannot authorize mutations; the root receives live source and evidence. Independence depends on common-cause resistance, not counts. Actual access, competence, time, control, stop/recovery and escalation are required. Only overlapping current cells serialize; completion and unchanged reminders do not infer new dispatch.",
+          "commission_owner_routes": [
+            "R0036",
+            "R0033",
+            "R0035"
+          ],
+          "limit": "This is an operative written contract at the pinned baseline, not a fresh runtime execution, deployed readback, independent acceptance, or registry allocation proof."
+        },
+        {
+          "path": "skills/implementaudit/references/plan-lifecycle.md",
+          "section_or_lines": "Context capsules and receiving continuation, lines 251–387",
+          "sha256": "1e283fec5f5b78b8a5ea5bbbfedfa452df516f8a5f5bbcfbb816f54603d5a6fa",
+          "evidence_type": "DIRECT_CURRENT_SOURCE_INSPECTION",
+          "observed_guard": "The receiver reconstructs full decision-changing evidence, prior failures and authority; changed source/model/interface/configuration/environment invalidates dependent uses only. Transfer does not discharge pending obligations.",
+          "commission_owner_routes": [
+            "R001F",
+            "R002D",
+            "R0035"
+          ],
+          "limit": "This is an operative written contract at the pinned baseline, not a fresh runtime execution, deployed readback, independent acceptance, or registry allocation proof."
+        },
+        {
+          "path": "skills/implementaudit/references/issue-ready-work-orders.md",
+          "section_or_lines": "Identity/boundary; decision-state synthesis; durable continuation, lines 32–170",
+          "sha256": "fc9bf75e9a4274af94b6df4ffc863eeae54dc096ea1422db5740b96030493b04",
+          "evidence_type": "DIRECT_CURRENT_SOURCE_INSPECTION",
+          "observed_guard": "A consequential record identifies the actual consumer, outcome, state/provenance, authority/capability, environment, evaluator and receiver readback; accessible contents and the entitled receiver are needed for receipt, transfer and absorption.",
+          "commission_owner_routes": [
+            "R002D",
+            "R0033",
+            "R001F"
+          ],
+          "limit": "This is an operative written contract at the pinned baseline, not a fresh runtime execution, deployed readback, independent acceptance, or registry allocation proof."
+        },
+        {
+          "path": "skills/implementaudit/references/phase-design.md",
+          "section_or_lines": "P4-17, lines 316–350",
+          "sha256": "28502d47f27007493bd7fbe8c4ed0b7d0dff1a078c785e17a9a9d58b604717d6",
+          "evidence_type": "DIRECT_CURRENT_SOURCE_INSPECTION",
+          "observed_guard": "A consequential automated or proposed action bounds false-alarm and missed-detection costs, latency, diagnosis confidence, reversibility and authority. An unbounded axis blocks that action; one authoritative deterministic discriminator preserves the small reversible path.",
+          "commission_owner_routes": [
+            "R0038",
+            "R0037",
+            "R0033"
+          ],
+          "limit": "This is an operative written contract at the pinned baseline, not a fresh runtime execution, deployed readback, independent acceptance, or registry allocation proof."
+        }
+      ],
+      "source_evidence": [
+        {
+          "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/selected/PROPERTY_LEDGER.json",
+          "native_ids": [
+            "EAA-036",
+            "EAA-037",
+            "EAA-038",
+            "EAA-039",
+            "EAA-040",
+            "EAA-043",
+            "EAA-044"
+          ]
+        },
+        {
+          "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/CLAIM_ANALYSIS_AUTHORED.json",
+          "native_ids": [
+            "EAA-036",
+            "EAA-037",
+            "EAA-038",
+            "EAA-039",
+            "EAA-040",
+            "EAA-043",
+            "EAA-044"
+          ]
+        }
+      ],
+      "impact": "Sending a message cannot establish understanding, acceptance or an effective takeover. Nominal human presence cannot overcome missing access, skill, time or stop/recovery capability.",
+      "effort": "No product work established. Any triggered clarification is a bounded native-text change and review; no new runtime or registry layer proposed.",
+      "risk": "Over-reading source retention as a mandate can add duplicate controls or unsupported assurance. Under-reading current controls can manufacture a false-positive gap.",
+      "confidence": "High in the cited written/source distinctions; current adequacy is limited to inspected operative sources. No fresh runtime or independent acceptance evidence.",
+      "fix_sketch_or_implementation_route": "Retain full receiving, non-response, current authority and feasible-response conditions under existing owners. Keep actor attribution independent of transport success or persuasive explanations.",
+      "repair_class": "product-or-skill defect",
+      "repair_class_scope": "Candidate classification only; this row does not establish that this class of defect is present.",
+      "owner_source": [
+        "R001F",
+        "R002D",
+        "R0033",
+        "R0035",
+        "R0036",
+        "R0037",
+        "R0038"
+      ],
+      "acceptance_criteria": "Actual recipient, accepted responsibility, needed information, timely capability and non-response branch must be evidenced at the concrete use. Revocation reaches controlled active/queued execution within actual limits.",
+      "verification": "Actual source comparison and cited strongest rival; no runtime trial performed. Root must adjudicate any change and required bounded validation.",
+      "rollback_or_plan_closure": "No product mutation from this lane. Preserve this analysis and its limits. A later selected change needs its actual native rollback/closure; this row grants none.",
+      "rejected_or_deferred_rationale": "No new handoff mechanism is justified merely by the literature. Current child/plan/issue contracts already state the material discriminators.",
+      "remaining_risk": "General response times, hidden host authentication and arbitrary independent recipient compliance remain unproved. Old #233 evidence is a bounded interface/documentary family.",
+      "route": "reconcile",
+      "meaningful_discriminator": "A receiver lacks access or time despite a sent request; compare with an available competent receiver that explicitly accepts. Do not infer transfer from a request ID.",
+      "acceptance_earned": false
+    },
+    {
+      "id": "L1-OBS-04",
+      "finding_title": "Whole-path cost and cheaper sufficient controls are already operative selection criteria",
+      "category": "Architecture/Tech Debt",
+      "status": "ADEQUATE_EXISTING_AT_INSPECTED_SCOPE",
+      "identities": [
+        "EAA-016",
+        "EAA-017",
+        "EAA-018",
+        "EAA-019",
+        "EAA-020",
+        "EAA-026",
+        "EAA-027",
+        "EAA-028",
+        "EAA-047",
+        "EAA-048",
+        "EAA-057",
+        "EAA-058",
+        "EAA-059"
+      ],
+      "evidence": [
+        {
+          "path": "skills/implementaudit/references/planning-depth.md",
+          "section_or_lines": "Material feedback, outcome and control choices, lines 188–263",
+          "sha256": "d6602eb23dad1f5be7eaa81663cf2df7068d1f3fbf2a0ce0aae50d0f92fb7158",
+          "evidence_type": "DIRECT_CURRENT_SOURCE_INSPECTION",
+          "observed_guard": "Name the decision, consequence, useful horizon and feasible alternatives; distinguish conformance, acceptance, intended-use fit and actual beneficiary outcomes. Feedback must be actionable within real response time/capability, and total burden includes waiting, rework, handoff and recovery.",
+          "commission_owner_routes": [
+            "R0022",
+            "R0037",
+            "R0039"
+          ],
+          "limit": "This is an operative written contract at the pinned baseline, not a fresh runtime execution, deployed readback, independent acceptance, or registry allocation proof."
+        },
+        {
+          "path": "skills/implementaudit/references/planning-depth.md",
+          "section_or_lines": "Engineering-value admission and control lifecycle, lines 265–361",
+          "sha256": "d6602eb23dad1f5be7eaa81663cf2df7068d1f3fbf2a0ce0aae50d0f92fb7158",
+          "evidence_type": "DIRECT_CURRENT_SOURCE_INSPECTION",
+          "observed_guard": "Retain/admit needs a live authoritative consumer and protected consequence, cheapest sufficient discriminator, material cost, trigger/nontrigger and stopping condition. Actual retry admission requires FAILED_NO_EFFECT, deadline, queue age, downstream capacity and recovery headroom; unknown inputs refuse.",
+          "commission_owner_routes": [
+            "R0022",
+            "R0037",
+            "R0033"
+          ],
+          "limit": "This is an operative written contract at the pinned baseline, not a fresh runtime execution, deployed readback, independent acceptance, or registry allocation proof."
+        },
+        {
+          "path": "skills/implementaudit/references/lean-operating-discipline.md",
+          "section_or_lines": "Engineering-value admission, retention and retirement, lines 151–212",
+          "sha256": "8263fc06e6bc391e3e4affde3d3953dee4c2b24eb223f0d2cde8c807402591d2",
+          "evidence_type": "DIRECT_CURRENT_SOURCE_INSPECTION",
+          "observed_guard": "Retire only when failure mode, consumer and consequence end with current owner evidence covering descendants, supported old products and transferred duties. Low frequency does not defeat a defensible high-consequence control; no new ledger is required.",
+          "commission_owner_routes": [
+            "R0022",
+            "R0037",
+            "R001F"
+          ],
+          "limit": "This is an operative written contract at the pinned baseline, not a fresh runtime execution, deployed readback, independent acceptance, or registry allocation proof."
+        },
+        {
+          "path": "skills/implementaudit/references/child-agents.md",
+          "section_or_lines": "Entire reference, especially non-authority, independence and ready frontier",
+          "sha256": "7becbb9b00b0e6a065bd0c94e75b3d195c4547d7d8569b721f185966de7fa103",
+          "evidence_type": "DIRECT_CURRENT_SOURCE_INSPECTION",
+          "observed_guard": "Children cannot authorize mutations; the root receives live source and evidence. Independence depends on common-cause resistance, not counts. Actual access, competence, time, control, stop/recovery and escalation are required. Only overlapping current cells serialize; completion and unchanged reminders do not infer new dispatch.",
+          "commission_owner_routes": [
+            "R0036",
+            "R0033",
+            "R0035"
+          ],
+          "limit": "This is an operative written contract at the pinned baseline, not a fresh runtime execution, deployed readback, independent acceptance, or registry allocation proof."
+        }
+      ],
+      "source_evidence": [
+        {
+          "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/selected/PROPERTY_LEDGER.json",
+          "native_ids": [
+            "EAA-016",
+            "EAA-017",
+            "EAA-018",
+            "EAA-019",
+            "EAA-020",
+            "EAA-026",
+            "EAA-027",
+            "EAA-028",
+            "EAA-047",
+            "EAA-048",
+            "EAA-057",
+            "EAA-058",
+            "EAA-059"
+          ]
+        },
+        {
+          "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/CLAIM_ANALYSIS_AUTHORED.json",
+          "native_ids": [
+            "EAA-016",
+            "EAA-017",
+            "EAA-018",
+            "EAA-019",
+            "EAA-020",
+            "EAA-026",
+            "EAA-027",
+            "EAA-028",
+            "EAA-047",
+            "EAA-048",
+            "EAA-057",
+            "EAA-058",
+            "EAA-059"
+          ]
+        }
+      ],
+      "impact": "Individually inexpensive sensing, planning, checking and handoff can jointly miss the action window; compulsory architecture or agent-count quotas can add cost without removing a material failure.",
+      "effort": "No product work established. Any triggered clarification is a bounded native-text change and review; no new runtime or registry layer proposed.",
+      "risk": "Over-reading source retention as a mandate can add duplicate controls or unsupported assurance. Under-reading current controls can manufacture a false-positive gap.",
+      "confidence": "High in the cited written/source distinctions; current adequacy is limited to inspected operative sources. No fresh runtime or independent acceptance evidence.",
+      "fix_sketch_or_implementation_route": "Use the existing decision/consequence/horizon/whole-burden contract and preserve direct atomic/serial alternatives. Carry source guards into the mapping without one module per property.",
+      "repair_class": "product-or-skill defect",
+      "repair_class_scope": "Candidate classification only; this row does not establish that this class of defect is present.",
+      "owner_source": [
+        "R001F",
+        "R0022",
+        "R0033",
+        "R0035",
+        "R0036",
+        "R0037",
+        "R0039"
+      ],
+      "acceptance_criteria": "The retained configuration meets its real time/resource/consequence boundary, counts shared setup once and beats or justifiably complements the cheapest sufficient alternative. Independent duties remain binding.",
+      "verification": "Actual source comparison and cited strongest rival; no runtime trial performed. Root must adjudicate any change and required bounded validation.",
+      "rollback_or_plan_closure": "No product mutation from this lane. Preserve this analysis and its limits. A later selected change needs its actual native rollback/closure; this row grants none.",
+      "rejected_or_deferred_rationale": "Rejected as a missing-control lead: current planning-depth and Lean already require marginal contribution, real consumer, cumulative burden, stopping and retirement evidence.",
+      "remaining_risk": "No universal value-of-computation threshold, architecture winner or measured current efficiency improvement is established.",
+      "route": "reconcile",
+      "meaningful_discriminator": "Four sequential two-second controls against a five-second window versus an adequate two-second action; change concurrency or action quality to test the premise rather than reuse the toy result as a benchmark.",
+      "acceptance_earned": false
+    },
+    {
+      "id": "L1-OBS-05",
+      "finding_title": "Oracle validity, repeated consistency, independence and transfer remain separate",
+      "category": "Tests/Validation",
+      "status": "ADEQUATE_EXISTING_AND_EVIDENCE_BOUNDARY_PRESERVED",
+      "identities": [
+        "EAA-034",
+        "EAA-035",
+        "EAA-045",
+        "EAA-046",
+        "EAA-049",
+        "EAA-050",
+        "EAA-051",
+        "EAA-055",
+        "EAA-064",
+        "EAA-065",
+        "EAA-066",
+        "EAA-068"
+      ],
+      "evidence": [
+        {
+          "path": "skills/implementaudit/references/phase-design.md",
+          "section_or_lines": "P4-12–P4-17 and Conditional evidence distinctions, lines 261–447",
+          "sha256": "28502d47f27007493bd7fbe8c4ed0b7d0dff1a078c785e17a9a9d58b604717d6",
+          "evidence_type": "DIRECT_CURRENT_SOURCE_INSPECTION",
+          "observed_guard": "Acceptance must discriminate legitimate and known-bad cases; parity, liveness, independence and changed evaluator coupling stay separate. Empirical units/dependence and sampling limits are explicit; bounded proofs and direct deterministic checks may suffice. Formal validity is distinct from translation, correspondence and acceptance authority.",
+          "commission_owner_routes": [
+            "R0038",
+            "R0032",
+            "R002D"
+          ],
+          "limit": "This is an operative written contract at the pinned baseline, not a fresh runtime execution, deployed readback, independent acceptance, or registry allocation proof."
+        },
+        {
+          "path": "skills/implementaudit/references/phase-design.md",
+          "section_or_lines": "P4-17, lines 316–350",
+          "sha256": "28502d47f27007493bd7fbe8c4ed0b7d0dff1a078c785e17a9a9d58b604717d6",
+          "evidence_type": "DIRECT_CURRENT_SOURCE_INSPECTION",
+          "observed_guard": "A consequential automated or proposed action bounds false-alarm and missed-detection costs, latency, diagnosis confidence, reversibility and authority. An unbounded axis blocks that action; one authoritative deterministic discriminator preserves the small reversible path.",
+          "commission_owner_routes": [
+            "R0038",
+            "R0037",
+            "R0033"
+          ],
+          "limit": "This is an operative written contract at the pinned baseline, not a fresh runtime execution, deployed readback, independent acceptance, or registry allocation proof."
+        },
+        {
+          "path": "skills/implementaudit/references/audit-playbook.md",
+          "section_or_lines": "Docs/Handoff; public/release evidence; Finding Row Contract",
+          "sha256": "bda7234a0c1e79b8b3f479904fcafbd72e83ed2f2a29c3936cca2faeef909a74",
+          "evidence_type": "DIRECT_CURRENT_SOURCE_INSPECTION",
+          "observed_guard": "User-facing claims require their actual evidence boundary and generated-source owner. Findings retain contrary evidence, missing discriminator, residual and acceptance limit; unsupported or low-confidence proposals do not become accepted fixes.",
+          "commission_owner_routes": [
+            "R001D",
+            "R001E",
+            "R001F"
+          ],
+          "limit": "This is an operative written contract at the pinned baseline, not a fresh runtime execution, deployed readback, independent acceptance, or registry allocation proof."
+        },
+        {
+          "path": "skills/implementaudit/references/plan-lifecycle.md",
+          "section_or_lines": "Context capsules and receiving continuation, lines 251–387",
+          "sha256": "1e283fec5f5b78b8a5ea5bbbfedfa452df516f8a5f5bbcfbb816f54603d5a6fa",
+          "evidence_type": "DIRECT_CURRENT_SOURCE_INSPECTION",
+          "observed_guard": "The receiver reconstructs full decision-changing evidence, prior failures and authority; changed source/model/interface/configuration/environment invalidates dependent uses only. Transfer does not discharge pending obligations.",
+          "commission_owner_routes": [
+            "R001F",
+            "R002D",
+            "R0035"
+          ],
+          "limit": "This is an operative written contract at the pinned baseline, not a fresh runtime execution, deployed readback, independent acceptance, or registry allocation proof."
+        }
+      ],
+      "source_evidence": [
+        {
+          "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/selected/PROPERTY_LEDGER.json",
+          "native_ids": [
+            "EAA-034",
+            "EAA-035",
+            "EAA-045",
+            "EAA-046",
+            "EAA-049",
+            "EAA-050",
+            "EAA-051",
+            "EAA-055",
+            "EAA-064",
+            "EAA-065",
+            "EAA-066",
+            "EAA-068"
+          ]
+        },
+        {
+          "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/CLAIM_ANALYSIS_AUTHORED.json",
+          "native_ids": [
+            "EAA-034",
+            "EAA-035",
+            "EAA-045",
+            "EAA-046",
+            "EAA-049",
+            "EAA-050",
+            "EAA-051",
+            "EAA-055",
+            "EAA-064",
+            "EAA-065",
+            "EAA-066",
+            "EAA-068"
+          ]
+        }
+      ],
+      "impact": "Terminal outcomes can omit protected process conditions; best-of-k success can conceal repeated failures; shared-source observations can falsely appear independent; model guarantees can be promoted into unproved host behavior.",
+      "effort": "No product work established. Any triggered clarification is a bounded native-text change and review; no new runtime or registry layer proposed.",
+      "risk": "Over-reading source retention as a mandate can add duplicate controls or unsupported assurance. Under-reading current controls can manufacture a false-positive gap.",
+      "confidence": "High in the cited written/source distinctions; current adequacy is limited to inspected operative sources. No fresh runtime or independent acceptance evidence.",
+      "fix_sketch_or_implementation_route": "Retain the existing evaluator/product distinction, known-bad witnesses, dependence/denominator limits and affected revalidation. Canonicalize EAA065 to EAA023 while retaining EAA045’s separate oracle/population role.",
+      "repair_class": "instrument/acceptance defect",
+      "repair_class_scope": "Candidate classification only; this row does not establish that this class of defect is present.",
+      "owner_source": [
+        "R001D",
+        "R001E",
+        "R001F",
+        "R002D",
+        "R0032",
+        "R0033",
+        "R0035",
+        "R0037",
+        "R0038"
+      ],
+      "acceptance_criteria": "A criterion-valid good case passes and a meaningful bad case fails on an independently justified oracle. The reported result retains its unit, version, horizon, dependence and actual evidence boundary.",
+      "verification": "Actual source comparison and cited strongest rival; no runtime trial performed. Root must adjudicate any change and required bounded validation.",
+      "rollback_or_plan_closure": "No product mutation from this lane. Preserve this analysis and its limits. A later selected change needs its actual native rollback/closure; this row grants none.",
+      "rejected_or_deferred_rationale": "Current phase-design already addresses evaluator changes, claimed/measured/inferred states, independent evidence and formal/concrete correspondence. No new trial quota follows from source counts.",
+      "remaining_risk": "No empirical efficacy estimate for the integrated target, renderer accessibility proof or hardware transfer claim is supplied. Author/reviewer finite cases remain their own bounded evidence.",
+      "route": "reconcile",
+      "meaningful_discriminator": "A terminal state passes despite omitted confirmation; one success in five differs from five successes; identical-source reviewers do not create independent replication; a theorem can remain true while its application loses correspondence.",
+      "acceptance_earned": false
+    },
+    {
+      "id": "L1-OBS-06",
+      "finding_title": "Future-only self-revision and deference frontiers retain zero current executable cells",
+      "category": "Direction/Design",
+      "status": "FUTURE_ONLY_RESEARCH_ONLY",
+      "identities": [
+        "EAA-041",
+        "EAA-042",
+        "EAA-062",
+        "EAA-070"
+      ],
+      "evidence": [
+        {
+          "path": "skills/implementaudit/references/phase-design.md",
+          "section_or_lines": "P4-12–P4-17 and Conditional evidence distinctions, lines 261–447",
+          "sha256": "28502d47f27007493bd7fbe8c4ed0b7d0dff1a078c785e17a9a9d58b604717d6",
+          "evidence_type": "DIRECT_CURRENT_SOURCE_INSPECTION",
+          "observed_guard": "Acceptance must discriminate legitimate and known-bad cases; parity, liveness, independence and changed evaluator coupling stay separate. Empirical units/dependence and sampling limits are explicit; bounded proofs and direct deterministic checks may suffice. Formal validity is distinct from translation, correspondence and acceptance authority.",
+          "commission_owner_routes": [
+            "R0038",
+            "R0032",
+            "R002D"
+          ],
+          "limit": "This is an operative written contract at the pinned baseline, not a fresh runtime execution, deployed readback, independent acceptance, or registry allocation proof."
+        },
+        {
+          "path": "skills/implementaudit/references/issue-ready-work-orders.md",
+          "section_or_lines": "Identity/boundary; decision-state synthesis; durable continuation, lines 32–170",
+          "sha256": "fc9bf75e9a4274af94b6df4ffc863eeae54dc096ea1422db5740b96030493b04",
+          "evidence_type": "DIRECT_CURRENT_SOURCE_INSPECTION",
+          "observed_guard": "A consequential record identifies the actual consumer, outcome, state/provenance, authority/capability, environment, evaluator and receiver readback; accessible contents and the entitled receiver are needed for receipt, transfer and absorption.",
+          "commission_owner_routes": [
+            "R002D",
+            "R0033",
+            "R001F"
+          ],
+          "limit": "This is an operative written contract at the pinned baseline, not a fresh runtime execution, deployed readback, independent acceptance, or registry allocation proof."
+        },
+        {
+          "path": "skills/implementaudit/references/continuity.md",
+          "section_or_lines": "Identity and instruction lifecycle, lines 311–337",
+          "sha256": "e5cb92461b39b70cabc333aea6c157c44d939e6727ef49d440a33a3c880d14e1",
+          "evidence_type": "DIRECT_CURRENT_SOURCE_INSPECTION",
+          "observed_guard": "Kinds separate one-shot action, standing constraint/authorization, persistent objective and information request; rows bind authority, subject/version, status and scope end. Terminal targets are not repeated without a changed target or invalidator.",
+          "commission_owner_routes": [
+            "R0033",
+            "R0035"
+          ],
+          "limit": "This is an operative written contract at the pinned baseline, not a fresh runtime execution, deployed readback, independent acceptance, or registry allocation proof."
+        }
+      ],
+      "source_evidence": [
+        {
+          "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/selected/PROPERTY_LEDGER.json",
+          "native_ids": [
+            "EAA-041",
+            "EAA-042",
+            "EAA-062",
+            "EAA-070"
+          ]
+        },
+        {
+          "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/CLAIM_ANALYSIS_AUTHORED.json",
+          "native_ids": [
+            "EAA-041",
+            "EAA-042",
+            "EAA-062",
+            "EAA-070"
+          ]
+        }
+      ],
+      "impact": "Conflating operational stop, interruption-neutral learning and voluntary deference can claim protection at the wrong layer. Utility preservation can faithfully preserve a harmful criterion.",
+      "effort": "No product work established. Any triggered clarification is a bounded native-text change and review; no new runtime or registry layer proposed.",
+      "risk": "Over-reading source retention as a mandate can add duplicate controls or unsupported assurance. Under-reading current controls can manufacture a false-positive gap.",
+      "confidence": "High in the cited written/source distinctions; current adequacy is limited to inspected operative sources. No fresh runtime or independent acceptance evidence.",
+      "fix_sketch_or_implementation_route": "Keep EAA042/EAA062/EAA070 future-only research-only with no appointed lifetime steward or calendar commitment. Keep EAA041 non-triggered unless the relevant learning algorithm is actually introduced.",
+      "repair_class": "product-or-skill defect",
+      "repair_class_scope": "Candidate classification only; this row does not establish that this class of defect is present.",
+      "owner_source": [
+        "R001F",
+        "R002D",
+        "R0032",
+        "R0033",
+        "R0035",
+        "R0038"
+      ],
+      "acceptance_criteria": "A later separately authorized use names the exact model/algorithm, information structure, practical legitimacy, implementation/environment correspondence and bounded discriminator. Formal premises are not silently rewritten.",
+      "verification": "Actual source comparison and cited strongest rival; no runtime trial performed. Root must adjudicate any change and required bounded validation.",
+      "rollback_or_plan_closure": "No product mutation from this lane. Preserve this analysis and its limits. A later selected change needs its actual native rollback/closure; this row grants none.",
+      "rejected_or_deferred_rationale": "The commissioned current incorporation does not establish a present runtime use of these theories. Adding current execution would contradict their explicit source and historical boundary.",
+      "remaining_risk": "General safe self-revision, corrigibility and initial-criterion legitimacy remain unresolved or model-dependent. No impossibility theorem is inferred.",
+      "route": "reconcile",
+      "meaningful_discriminator": "Preserve a bad criterion under Theorem12’s assumptions; distinguish a private-information deference counterexample from refutation of the fully informed common-payoff theorem.",
+      "acceptance_earned": false
+    },
+    {
+      "id": "L1-OBS-07",
+      "finding_title": "Current scientific repairs and historical target evidence must remain separate namespaces",
+      "category": "Docs/Handoff",
+      "status": "RECEIVING_REQUIREMENT_WITH_ADEQUATE_EXISTING_OWNERS",
+      "identities": [
+        "EAA-001",
+        "EAA-004",
+        "EAA-051",
+        "EAA-061",
+        "EAA-065",
+        "EAA-067",
+        "EAA-068",
+        "EAA-069",
+        "EAA-070"
+      ],
+      "evidence": [
+        {
+          "path": "skills/implementaudit/references/audit-playbook.md",
+          "section_or_lines": "Docs/Handoff; public/release evidence; Finding Row Contract",
+          "sha256": "bda7234a0c1e79b8b3f479904fcafbd72e83ed2f2a29c3936cca2faeef909a74",
+          "evidence_type": "DIRECT_CURRENT_SOURCE_INSPECTION",
+          "observed_guard": "User-facing claims require their actual evidence boundary and generated-source owner. Findings retain contrary evidence, missing discriminator, residual and acceptance limit; unsupported or low-confidence proposals do not become accepted fixes.",
+          "commission_owner_routes": [
+            "R001D",
+            "R001E",
+            "R001F"
+          ],
+          "limit": "This is an operative written contract at the pinned baseline, not a fresh runtime execution, deployed readback, independent acceptance, or registry allocation proof."
+        },
+        {
+          "path": "skills/implementaudit/references/plan-lifecycle.md",
+          "section_or_lines": "Context capsules and receiving continuation, lines 251–387",
+          "sha256": "1e283fec5f5b78b8a5ea5bbbfedfa452df516f8a5f5bbcfbb816f54603d5a6fa",
+          "evidence_type": "DIRECT_CURRENT_SOURCE_INSPECTION",
+          "observed_guard": "The receiver reconstructs full decision-changing evidence, prior failures and authority; changed source/model/interface/configuration/environment invalidates dependent uses only. Transfer does not discharge pending obligations.",
+          "commission_owner_routes": [
+            "R001F",
+            "R002D",
+            "R0035"
+          ],
+          "limit": "This is an operative written contract at the pinned baseline, not a fresh runtime execution, deployed readback, independent acceptance, or registry allocation proof."
+        },
+        {
+          "path": "skills/implementaudit/references/issue-ready-work-orders.md",
+          "section_or_lines": "Identity/boundary; decision-state synthesis; durable continuation, lines 32–170",
+          "sha256": "fc9bf75e9a4274af94b6df4ffc863eeae54dc096ea1422db5740b96030493b04",
+          "evidence_type": "DIRECT_CURRENT_SOURCE_INSPECTION",
+          "observed_guard": "A consequential record identifies the actual consumer, outcome, state/provenance, authority/capability, environment, evaluator and receiver readback; accessible contents and the entitled receiver are needed for receipt, transfer and absorption.",
+          "commission_owner_routes": [
+            "R002D",
+            "R0033",
+            "R001F"
+          ],
+          "limit": "This is an operative written contract at the pinned baseline, not a fresh runtime execution, deployed readback, independent acceptance, or registry allocation proof."
+        },
+        {
+          "path": "skills/implementaudit/references/phase-design.md",
+          "section_or_lines": "P4-12–P4-17 and Conditional evidence distinctions, lines 261–447",
+          "sha256": "28502d47f27007493bd7fbe8c4ed0b7d0dff1a078c785e17a9a9d58b604717d6",
+          "evidence_type": "DIRECT_CURRENT_SOURCE_INSPECTION",
+          "observed_guard": "Acceptance must discriminate legitimate and known-bad cases; parity, liveness, independence and changed evaluator coupling stay separate. Empirical units/dependence and sampling limits are explicit; bounded proofs and direct deterministic checks may suffice. Formal validity is distinct from translation, correspondence and acceptance authority.",
+          "commission_owner_routes": [
+            "R0038",
+            "R0032",
+            "R002D"
+          ],
+          "limit": "This is an operative written contract at the pinned baseline, not a fresh runtime execution, deployed readback, independent acceptance, or registry allocation proof."
+        }
+      ],
+      "source_evidence": [
+        {
+          "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/selected/PROPERTY_LEDGER.json",
+          "native_ids": [
+            "EAA-001",
+            "EAA-004",
+            "EAA-051",
+            "EAA-061",
+            "EAA-065",
+            "EAA-067",
+            "EAA-068",
+            "EAA-069",
+            "EAA-070"
+          ]
+        },
+        {
+          "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/CLAIM_ANALYSIS_AUTHORED.json",
+          "native_ids": [
+            "EAA-001",
+            "EAA-004",
+            "EAA-051",
+            "EAA-061",
+            "EAA-065",
+            "EAA-067",
+            "EAA-068",
+            "EAA-069",
+            "EAA-070"
+          ]
+        }
+      ],
+      "impact": "Flattening source versions erases adverse review history, changes duplicate into supersession, or promotes historical documentary acceptance into runtime assurance. A changed public projection can misstate a sound underlying source.",
+      "effort": "No product work established. Any triggered clarification is a bounded native-text change and review; no new runtime or registry layer proposed.",
+      "risk": "Over-reading source retention as a mandate can add duplicate controls or unsupported assurance. Under-reading current controls can manufacture a false-positive gap.",
+      "confidence": "High in the cited written/source distinctions; current adequacy is limited to inspected operative sources. No fresh runtime or independent acceptance evidence.",
+      "fix_sketch_or_implementation_route": "Root should integrate readable current source/review/mask links and preserve original/r1/r2 distinctions, old target evidence and actual current owner limits. Map the same70 identities without another source denominator or acceptance event.",
+      "repair_class": "product-or-skill defect",
+      "repair_class_scope": "Candidate classification only; this row does not establish that this class of defect is present.",
+      "owner_source": [
+        "R001D",
+        "R001E",
+        "R001F",
+        "R002D",
+        "R0032",
+        "R0033",
+        "R0035",
+        "R0038"
+      ],
+      "acceptance_criteria": "A cold receiver can recover each source judgment, actual target use, native owner, reason, residual and trigger. Current r2 corrections are visible without rewriting historical originals. Four accepting scopes and three closures remain distinct.",
+      "verification": "Actual source comparison and cited strongest rival; no runtime trial performed. Root must adjudicate any change and required bounded validation.",
+      "rollback_or_plan_closure": "No product mutation from this lane. Preserve this analysis and its limits. A later selected change needs its actual native rollback/closure; this row grants none.",
+      "rejected_or_deferred_rationale": "No retrospective ORIGINAL_COMMISSION_FAILURE follows from a newly expressed current standard. The source already rejected the stronger false-theorem allegation against EAA070; that rejection must not disappear.",
+      "remaining_risk": "Root still owns complete AMA synthesis, historical lineage correspondence, current allocation/public entry and any independent acceptance. This lane does not resolve those by producing files.",
+      "route": "reconcile",
+      "meaningful_discriminator": "Follow EAA070 from original practical guard through withdrawn stronger allegation to unchanged r2 property; follow EAA065 to EAA023 and EAA061 to EAA054/EAA028; keep #233 runtime NO_CHANGE.",
+      "acceptance_earned": false
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "schema": "ama-independent-public-documentary-read-scope/1",
+  "recorded_at_utc": "2026-12-06T00:22:10.137581+00:00",
+  "reviewer": "/root/ama_public_projection_check",
+  "route": "ordinary owner-commissioned independent documentary review; not native child activation",
+  "source_exposed": true,
+  "blind_or_organizational_independence": false,
+  "reviewed_subjects": [
+    {
+      "tree": "7c1560bd680538c82d0a843fdf70f03934a484d3",
+      "scope": "Complete original frozen documentary preservation, source identity correspondence, source/entry narrative and exact archived-body recovery; one routing gap identified."
+    },
+    {
+      "tree": "5053394f897e9c9d97f917638e2b90003cb3f05f",
+      "scope": "Complete three-file delta and successor inventory; 241 identical blob bindings justify scoped reuse of the full predecessor checks. One route gap resolved."
+    }
+  ],
+  "complete_text_received": [
+    "repo/AGENTS.md",
+    "repo/docs/audits/RETENTION.md",
+    "original publication generator (all343lines at its initial frozen version)",
+    "frozen README.md",
+    "frozen CURRENT-RECEIVING-ADDENDUM.md",
+    "frozen SOURCE-ROUTES.md followed by complete successor paragraph/diff",
+    "frozen CURRENT-STATUS.json",
+    "repo/scripts/check-public-claim-boundaries.sh",
+    "records/qualification/current-public-claims/RECEIPT.json and complete stdout/stderr",
+    "records/receipts/public-projection-whitespace-occurrence.json",
+    "records/receipts/public-projection-relative-route-repair.diff",
+    "complete subordinate original and successor route reports"
+  ],
+  "selected_text_received": [
+    {
+      "path": "records/prepare-public-checkpoint.py",
+      "sha256": "fd14d00daf15f68af4b974bea62f3222c8b49a6f83ec946f3fcc851a6367928a",
+      "scope": "Updated source-aware native routing, relative archive transformation, copy/normalization and correspondence region; no generator execution."
+    }
+  ],
+  "complete_decoded_value_comparisons": {
+    "constituent_rows": 278,
+    "group_rows": 32,
+    "memory_arguments": 831,
+    "separately_retained_memory_positive": "AMA-R01605 complete metadata object",
+    "attribution_orientations": 416,
+    "attribution_endpoint_assessments": 208,
+    "independent_identity_references": 278,
+    "current_qualification_references": 292,
+    "all_top_level_source_metadata": true
+  },
+  "complete_byte_or_identity_comparisons": {
+    "original_frozen_files": 244,
+    "unchanged_successor_files": 241,
+    "changed_successor_files": 3,
+    "checkpoint_payloads": 1835,
+    "explicit_archive_only_records": 37,
+    "decoded_seals": 16,
+    "sealed_body_entries": 1318,
+    "nested_original_mutable_preimages": 5,
+    "prearchive_members": 75,
+    "postarchive_members": 54
+  },
+  "semantic_reading_limit": "All values/bodies were processed for exact comparison. This does not claim fresh cognitive reading or scientific acceptance of every argument, raw command, original paper, source archive or independent source judgment.",
+  "subordinate_receiving": [
+    {
+      "seal": "link-route-check/SEAL.json",
+      "bytes": 1789,
+      "sha256": "2ff69d804a3dc437c4ac746c212fe360ee179e5bfebd6650ee901a85093c05fa",
+      "entries": 6,
+      "mismatches": [],
+      "complete_report_received": true,
+      "check_data_received": true
+    },
+    {
+      "seal": "link-route-check/successor-02/SEAL.json",
+      "bytes": 1066,
+      "sha256": "bb78614700150823d468f16ef296353a1ced6313e8577a046127d9f282b3034e",
+      "entries": 2,
+      "mismatches": [],
+      "complete_report_received": true,
+      "check_data_received": true
+    }
+  ],
+  "review_instrument_history": "REVIEW-INSTRUMENT-CORRECTIONS.json retains failed path/file-key assumption and incomplete alternate-seal collection occurrence; final complete correction is separately bounded.",
+  "external_limit": "Supplied saved-checkpoint bytes were checked locally. No new provider download, arbitrary-user permission test, or remote verification of the three locally unavailable historical SPR links occurred.",
+  "executions": {
+    "publication_generator": 0,
+    "product_tests": 0,
+    "scientific_producers": 0,
+    "workflow_replays": 0,
+    "public_claim_checker": 0,
+    "canonical_qualification": 0,
+    "Git_or_external_mutations": 0
+  },
+  "not_claimed": [
+    "Actual delivered-public-entry cold receiving",
+    "Native activation or whole governor adequacy",
+    "BWP repair delivery",
+    "SPR actual-main terminal qualification",
+    "Scientific/source accepting act",
+    "Git publication or closure",
+    "Delivered-native improvement"
+  ]
+}

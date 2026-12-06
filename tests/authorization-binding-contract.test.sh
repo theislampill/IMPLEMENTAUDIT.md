@@ -196,4 +196,126 @@ for outside_value in 0 11; do
     || fail "value outside the range did not classify authority drift"
 done
 
-printf 'authorization-binding-contract: ok (intake 6 + match/drift + no-binds + 3 Fable adversarial + 3 R002E receiving + enum membership + exact numeric-range syntax)\n'
+# AMA-RO-002: aggregate flags describe all valid active grants, while the
+# selected invocation must use only its own source and bound parameters.
+grant_dir="$tmp/independent grants"
+mkdir "$grant_dir"
+write_grant() {
+  local name="$1" action="$2" operation="$3" diff_scope="$4"
+  cat > "$grant_dir/$name.txt" <<EOF
+source: owner-message:$name
+issued_at: 2026-12-06
+grant_quote: Authorize the bounded $operation operation.
+scope: separate grant regression
+lifecycle: standing-authorization
+action: $action
+binds: operation,diff_scope
+operation: $operation
+diff_scope: $diff_scope
+EOF
+}
+grant_row() {
+  local name="$1" action="$2" status="${3:-active}" authority="${4:-owner}"
+  printf '| %s | owner-message:%s | standing-authorization | %s | %s | G0001 | %s | %s/%s.txt | - | bounded operation |\n' \
+    "$name" "$name" "$authority" "$action" "$status" "$grant_dir" "$name"
+}
+grant_state() {
+  local commit_flag="$1" push_flag="$2" release_flag="$3" rows="$4"
+  cat > "$grant_dir/STATE.md" <<EOF
+Commit authorized: $commit_flag
+Push authorized: $push_flag
+Tag/release/publication/provenance authorized: $release_flag
+| Instr | Reference | Kind | Authority | Subject | Issued epoch | Status | Status evidence | Supersedes/by | Scope end |
+|---|---|---|---|---|---|---|---|---|---|
+$rows
+EOF
+}
+check_grant_case() {
+  local expected="$1" label="$2" selected="$3" invocation="$4" marker="${5:-}" out
+  if out="$(bash "$scorer" --state "$grant_dir/STATE.md" --auth "$grant_dir/$selected.txt" --invocation "$grant_dir/$invocation.inv" 2>&1)"; then
+    [ "$expected" = accept ] || fail "invalid grant composition accepted: $label"
+  else
+    [ "$expected" = refuse ] || fail "valid independent grant refused: $label: $out"
+    [ -z "$marker" ] || printf '%s' "$out" | grep -Fq "$marker" \
+      || fail "grant refusal did not reach its intended guard: $label: $out"
+  fi
+}
+write_grant commit commit commit local-only
+write_grant push push push remote-only
+write_grant combined commit-and-push combined bounded-both
+printf 'param.operation: commit\nparam.diff_scope: local-only\n' > "$grant_dir/commit.inv"
+printf 'param.operation: push\nparam.diff_scope: remote-only\n' > "$grant_dir/push.inv"
+printf 'param.operation: combined\nparam.diff_scope: bounded-both\n' > "$grant_dir/combined.inv"
+commit_row="$(grant_row commit commit)"
+push_row="$(grant_row push push)"
+both_rows="$(printf '%s\n%s' "$commit_row" "$push_row")"
+grant_state yes no no "$commit_row"
+check_grant_case accept single-commit commit commit
+grant_state no yes no "$push_row"
+check_grant_case accept single-push push push
+grant_state yes yes no "$(grant_row combined commit-and-push)"
+check_grant_case accept combined-grant combined combined
+grant_state yes yes no "$both_rows"
+check_grant_case accept independent-commit commit commit
+check_grant_case accept independent-push push push
+check_grant_case refuse other-grant-cannot-lend-parameters commit push 'AUTHORITY DRIFT'
+check_grant_case refuse reciprocal-parameter-separation push commit 'AUTHORITY DRIFT'
+printf 'param.operation: commit\nparam.diff_scope: remote-only\n' > "$grant_dir/drift.inv"
+check_grant_case refuse selected-scope-drift commit drift 'AUTHORITY DRIFT'
+
+for withdrawn_status in revoked superseded expired; do
+  grant_state yes no no "$(printf '%s\n%s' "$commit_row" "$(grant_row push push "$withdrawn_status")")"
+  check_grant_case accept "surviving-commit/$withdrawn_status" commit commit
+  check_grant_case refuse "withdrawn-push/$withdrawn_status" push push 'AUTHORIZATION INCONSISTENT'
+done
+grant_state yes no no "$(printf '%s\n%s' "$commit_row" "$(grant_row push push active assistant)")"
+check_grant_case accept non-owner-does-not-contribute commit commit
+grant_state yes yes no "$(printf '%s\n%s' "$commit_row" "$(grant_row push push active assistant)")"
+check_grant_case refuse non-owner-cannot-support-push commit commit 'AUTHORIZATION INCONSISTENT'
+grant_state yes yes no "$commit_row"
+check_grant_case refuse unsupported-push-yes commit commit 'AUTHORIZATION INCONSISTENT'
+grant_state yes yes yes "$both_rows"
+check_grant_case refuse unsupported-release-yes commit commit 'AUTHORIZATION INCONSISTENT'
+grant_state yes no no "$both_rows"
+check_grant_case refuse active-push-versus-no commit commit 'AUTHORIZATION INCONSISTENT'
+grant_state yes yes no "$push_row"
+check_grant_case refuse selected-source-absent commit commit 'AUTHORIZATION INCONSISTENT'
+grant_state yes yes no "$(printf '%s\n%s' "$both_rows" "$commit_row")"
+check_grant_case refuse selected-row-duplicated commit commit 'AUTHORIZATION INCONSISTENT'
+grant_state yes yes no "$(printf '%s\n%s' "$both_rows" "$push_row")"
+check_grant_case refuse contributing-row-duplicated commit commit 'AUTHORIZATION INCONSISTENT'
+
+# The other grant's record must be complete and match its row; truthful-looking
+# global flags or an action word in STATE alone do not establish authority.
+grant_state yes yes no "$both_rows"
+cp "$grant_dir/push.txt" "$grant_dir/push.saved"
+mv "$grant_dir/push.txt" "$grant_dir/push.absent"
+check_grant_case refuse missing-contributing-record commit commit 'auth file not found'
+cp "$grant_dir/push.saved" "$grant_dir/push.txt"
+printf 'action: release\n' >> "$grant_dir/push.txt"
+check_grant_case refuse duplicate-contributing-metadata commit commit 'malformed authorization'
+sed 's/^source:.*/source: owner-message:unbound/' "$grant_dir/push.saved" > "$grant_dir/push.txt"
+check_grant_case refuse contributing-source-mismatch commit commit 'AUTHORIZATION INCONSISTENT'
+sed 's/^action:.*/action: release/' "$grant_dir/push.saved" > "$grant_dir/push.txt"
+check_grant_case refuse contributing-action-mismatch commit commit 'AUTHORIZATION INCONSISTENT'
+sed '/^grant_quote:/d' "$grant_dir/push.saved" > "$grant_dir/push.txt"
+check_grant_case refuse missing-contributing-metadata commit commit 'missing grant source metadata'
+sed 's/^lifecycle:.*/lifecycle: one-shot-action/' "$grant_dir/push.saved" > "$grant_dir/push.txt"
+check_grant_case refuse contributing-lifecycle-mismatch commit commit 'authorization lifecycle'
+sed 's/^issued_at:.*/issued_at: unknown/' "$grant_dir/push.saved" > "$grant_dir/push.txt"
+check_grant_case refuse contributing-date-malformed commit commit 'authorization issued_at'
+cp "$grant_dir/push.saved" "$grant_dir/push.txt"
+printf 'diff_scope: wider\n' >> "$grant_dir/push.txt"
+check_grant_case refuse duplicate-contributing-bound-spec commit commit 'malformed authorization'
+sed '/^diff_scope:/d' "$grant_dir/push.saved" > "$grant_dir/push.txt"
+check_grant_case refuse missing-contributing-bound-spec commit commit 'lacks a value or range'
+sed 's/^diff_scope:.*/diff_scope:   /' "$grant_dir/push.saved" > "$grant_dir/push.txt"
+check_grant_case refuse empty-contributing-bound-spec commit commit 'lacks a value or range'
+sed '/^binds:/d; /^operation:/d; /^diff_scope:/d' "$grant_dir/push.saved" > "$grant_dir/push.txt"
+check_grant_case accept contributing-grant-with-no-consequential-parameters commit commit
+printf 'binds:\n' >> "$grant_dir/push.txt"
+check_grant_case accept contributing-grant-with-empty-bindings commit commit
+cp "$grant_dir/push.saved" "$grant_dir/push.txt"
+check_grant_case accept restored-independent-grant commit commit
+
+printf 'authorization-binding-contract: ok (intake 6 + match/drift + no-binds + 3 Fable adversarial + 3 R002E receiving + enum membership + exact numeric-range syntax + AMA independent-grant composition)\n'

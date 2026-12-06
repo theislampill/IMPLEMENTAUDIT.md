@@ -1,0 +1,418 @@
+{
+  "lineage": "EAOSE",
+  "status": "ALL_278_INDEPENDENT_INTERIM_CHALLENGES_RECEIVED_FINAL_SCOPE_DECISIONS_PENDING",
+  "baseline": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+  "rows": [
+    {
+      "identity": "EAOSE-C131",
+      "lineage": "EAOSE",
+      "name": "A role prompt is a formal role contract",
+      "work_order": "R-0043",
+      "issue": 317,
+      "source_contributor_record": {
+        "path": "records/corrections/AMA-CORR-002/L3-identity-matrix.json",
+        "pointer": "/rows/130",
+        "matrix_sha256": "0939c2c21a187e4492f7faa8312462ddae055a706f9c31cf52514e26ccc4632e",
+        "current_root_correction": "AMA-CORR-002"
+      },
+      "contributor_disposition": "PRESERVE_REJECTION_NO_NEW_MECHANISM",
+      "independent_challenge": {
+        "status": "INDEPENDENT_INTERIM_CHALLENGE_RECEIVED_FINAL_CURRENT_EVIDENCE_PENDING",
+        "record": {
+          "path": "records/independent/eaose/CHALLENGE-MATRIX.json",
+          "pointer": "/rows/130",
+          "sha256": "8bf89bbc53b1749b5b7ddfc02051959c55b9302988828c8394152fe0ef8f541b",
+          "reviewer": "/root/ama_independent_eaose_challenge",
+          "original_independent_identity": "EAOSE-C131",
+          "recorded_interim_outcome": "JUSTIFIED_REJECTION_OR_COMPARISON_BOUNDARY",
+          "authority": "NONAUTHOR_INTERIM_CHALLENGE_NOT_ACCEPTANCE"
+        },
+        "current_limits": "Actual ordinary-workflow adjudication and affected shared-owner repair/public/integrated gates remain distinct. Read the complete report and current composition supplement; no whole-property PASS from a local predicate."
+      },
+      "independent_acceptance": false,
+      "contributor_record": {
+        "identity": "EAOSE-C131",
+        "key": "EAOSE:EAOSE-C131",
+        "status": "CONTRIBUTOR_JUDGMENT",
+        "source": {
+          "PROPERTY_NAME": "A role prompt is a formal role contract",
+          "CANONICAL_DISPOSITION": "REJECTED_OR_DISFAVOURED",
+          "EXAMINATION_STATUS": "EXAMINED",
+          "RECONCILIATION_RATIONALE": "B preserves the rejected identity of a role prompt and formal role contract. A-063 is its operative remedy; A-106 rejects prompts as a complete methodology, a broader different predicate. Preserve all three rather than erasing the negative candidate.",
+          "MECHANISM": "Reject identifying a natural-language role instruction with an enforced role model, authority boundary or verified interaction specification.",
+          "TRIGGER": "Prompt text is offered as sufficient organisational or safety assurance.",
+          "NON_TRIGGER": "Use a small explicit contract and independent permission/test boundary when consequences warrant it.",
+          "DEPENDENCIES": {
+            "PROPERTY_INPUTS": [
+              "EAOSE-C020",
+              "EAOSE-C021",
+              "EAOSE-C033",
+              "EAOSE-C125 / EAOSE-C126"
+            ],
+            "INTERPRETATION": "Guarded informational/semantic dependencies, not a mandatory serial pipeline; equivalent adequate inputs may substitute.",
+            "OTHER_PRECONDITIONS": "Learned components propose or execute only within established delegation; untrusted inputs cannot redefine that delegation. A prompt can still usefully guide behaviour; the rejected claim is semantic and assurance equivalence."
+          },
+          "AUTHORITY": {
+            "ACTORS": "Hybrid-system engineer, operator, task owner and affected principals",
+            "BOUNDARY": "Learned components propose or execute only within established delegation; untrusted inputs cannot redefine that delegation."
+          },
+          "OBSERVABLE_POSTCONDITION": {
+            "CRITERION": "Role instructions are classified as behavioural inputs, with separately established enforcement and evidence.",
+            "HOW_TO_EXAMINE": "Inspect the actual decision/behaviour/evidence at the trigger; challenge it with the candidate criticism and relevant analytical cases. An artefact’s presence alone is not fulfilment."
+          },
+          "FAILURE_MODE": "A prompt can still usefully guide behaviour; the rejected claim is semantic and assurance equivalence.",
+          "CANONICAL_SOURCE_IDS": [
+            "EAOSE-CS018",
+            "EAOSE-CS022",
+            "EAOSE-CS088",
+            "EAOSE-CS098",
+            "EAOSE-CS101"
+          ],
+          "DEPENDENCY_PROPERTY_IDS": [
+            "EAOSE-C020",
+            "EAOSE-C021",
+            "EAOSE-C033",
+            "EAOSE-C125",
+            "EAOSE-C126"
+          ],
+          "citation": "ama-sources/L3/payload/cohort_b_work/research/AMA-L3/r1/packet/selected/PROPERTY_LEDGER.json#/properties/130",
+          "r1_adjudication_citation": "ama-sources/L3/payload/cohort_b_work/research/AMA-L3/r1/packet/PROPERTY_ADJUDICATIONS.json#/properties/130",
+          "r1_author_reasoning": "Reject the identity between a role prompt and a formal role contract. A prompt may communicate intent but lacks specified enforcement and public compliance semantics by itself. Combining it with adequate controls changes the composite system, not the meaning of prompt-only evidence.",
+          "ancestry": {
+            "A": [],
+            "B": [
+              "B:EAOSE-072"
+            ]
+          },
+          "read_scope": "Canonical/A/B full manuscripts, all canonical core fields and r1 reasoning, all remaining distinct scientific JSON prose in exact native field context, full association views, and factored intake/navigation prose received. Mechanical tokens and duplicate structures are not all claimed as raw-file cognition; see READ_MASK.json and READING_EVIDENCE.json. No independently refreshed primary-paper access is claimed.",
+          "receiving_judgment": "Retain this source adjudication with its actual mechanism, trigger, non-trigger, dependencies, authority, postcondition, failure modes and r1 qualifications. The current target-specific consequence and residual are independently stated in current_native_analysis; this is not a new accepting scientific adjudication."
+        },
+        "historical_target": {
+          "citation": "docs/research/implementaudit/r0043-member-dispositions-rows-05.json#/records/27",
+          "scope": "OLDER_PUBLIC_ANTECEDENT_NOT_LATER_PREPARATION_OR_CURRENT_RUNTIME",
+          "disposition": "QUALIFICATION_ONLY",
+          "rationale": "Role prompt as formal contract is rejected by prompt-only non-authority and action-boundary enforcement.",
+          "required_delta": "No distinct new guidance beyond existing owners. Inherited conditional obligations remain operative when their actual trigger holds; this grants no runtime or frontier closure.",
+          "qualification_limit": "Prompt may remain a soft hint."
+        },
+        "prepared_target": {
+          "citation": "docs/research/implementaudit/r0043-prepared-dispositions-rows-04.json#/records/57",
+          "disposition": "REJECTED_WITH_REASON",
+          "rationale": "Role prompt as formal contract is rejected by prompt-only non-authority and action-boundary enforcement.",
+          "required_delta": "No distinct new guidance beyond existing owners. Inherited conditional obligations remain operative when their actual trigger holds; this grants no runtime or frontier closure.",
+          "qualification_limit": "Prompt may remain a soft hint.",
+          "continuation": {
+            "consumer": "The commissioned issue 232 executor and bounded cold receiver for the EAOSE and AMA decisions; entitled owner acceptance remains separate.",
+            "first_missing_discriminator": {
+              "criterion": "Candidate proposition under examination (not endorsed): A role prompt is a formal role contract.",
+              "qualification_limit": "Prompt may remain a soft hint.",
+              "trigger": "Prompt text is offered as sufficient organisational or safety assurance."
+            },
+            "horizon": "Before a stronger selected claim, material premise change or custody retirement; no autonomous recurring work or delivery date.",
+            "next_lawful_action": {
+              "disposition": "Retain the exact rejection and reason; do not promise the rejected general mechanism.",
+              "member_specific": "Preserve rejection and counterargument; do not implement the rejected inference. Reconsider only if its stated defeated premise or source evidence changes."
+            },
+            "otherwise": "Use a small explicit contract and independent permission/test boundary when consequences warrant it.",
+            "owner_acceptance": "EXACT_SUBJECT_HUMAN_DECISION_REQUIRED",
+            "reentry_trigger": {
+              "changed_premise": "Material change in absorption, mechanism, authority, configuration, evidence or affected consumer; source rejection is not a standing promise.",
+              "original_assumptions": {
+                "CAN_FAIL_WHEN": "A prompt can still usefully guide behaviour; the rejected claim is semantic and assurance equivalence.",
+                "CHEAPER_OR_NON_TRIGGER": "Use a small explicit contract and independent permission/test boundary when consequences warrant it.",
+                "CONSEQUENCE_OF_FAILURE": "Restrict, replace, investigate or decline the mechanism/claim; do not label a violated assumption a proof of success.",
+                "TRIGGER": "Prompt text is offered as sufficient organisational or safety assurance."
+              },
+              "original_trigger": "Prompt text is offered as sufficient organisational or safety assurance."
+            },
+            "residual": "No distinct new guidance beyond existing owners. Inherited conditional obligations remain operative when their actual trigger holds; this grants no runtime or frontier closure.",
+            "runtime": "NO_CHANGE",
+            "source_authority": {
+              "ACTORS": "Hybrid-system engineer, operator, task owner and affected principals",
+              "BOUNDARY": "Learned components propose or execute only within established delegation; untrusted inputs cannot redefine that delegation."
+            },
+            "supported_portion": "Complete source and later-target disposition available; no whole-member operative absorption claimed.",
+            "trigger": "Prompt text is offered as sufficient organisational or safety assurance."
+          },
+          "scope": "Prepared analytical use; not current execution evidence or a new independent authority."
+        },
+        "current_native_analysis": {
+          "proposed_disposition": "PRESERVE_REJECTION_NO_NEW_MECHANISM",
+          "reason": "A role prompt is not semantically or operationally equivalent to a formally interpreted/enforced role contract. Its narrower behavioral usefulness is preserved.",
+          "native_owner": [
+            "skills/audit-assess/SKILL.md",
+            "skills/audit-implement/SKILL.md",
+            "skills/audit-state/SKILL.md",
+            "skills/audit-andon/SKILL.md",
+            "skills/implementaudit/references/transcript-contract.md:346-483",
+            "skills/implementaudit/scripts/validate-audit-implement-return.py",
+            "skills/implementaudit/references/child-agents.md:1-358"
+          ],
+          "actual_guard": "Native prompts define bounded roles but rely on separate permission, evidence and parent acceptance boundaries; the value validator rejects self-granted authority.",
+          "consumer_evidence": [
+            {
+              "kind": "STATIC_NATIVE_OWNER_READ",
+              "citation": "skills/audit-assess/SKILL.md",
+              "claim": "The stated current guidance/code is present; this is not a demonstrated semantic receiving decision."
+            },
+            {
+              "kind": "STATIC_NATIVE_OWNER_READ",
+              "citation": "skills/audit-implement/SKILL.md",
+              "claim": "The stated current guidance/code is present; this is not a demonstrated semantic receiving decision."
+            },
+            {
+              "kind": "STATIC_NATIVE_OWNER_READ",
+              "citation": "skills/audit-state/SKILL.md",
+              "claim": "The stated current guidance/code is present; this is not a demonstrated semantic receiving decision."
+            },
+            {
+              "kind": "STATIC_NATIVE_OWNER_READ",
+              "citation": "skills/audit-andon/SKILL.md",
+              "claim": "The stated current guidance/code is present; this is not a demonstrated semantic receiving decision."
+            },
+            {
+              "kind": "STATIC_NATIVE_OWNER_READ",
+              "citation": "skills/implementaudit/references/transcript-contract.md:346-483",
+              "claim": "The stated current guidance/code is present; this is not a demonstrated semantic receiving decision."
+            },
+            {
+              "kind": "STATIC_NATIVE_OWNER_READ",
+              "citation": "skills/implementaudit/scripts/validate-audit-implement-return.py",
+              "claim": "The stated current guidance/code is present; this is not a demonstrated semantic receiving decision."
+            },
+            {
+              "kind": "STATIC_NATIVE_OWNER_READ",
+              "citation": "skills/implementaudit/references/child-agents.md:1-358",
+              "claim": "The stated current guidance/code is present; this is not a demonstrated semantic receiving decision."
+            },
+            {
+              "kind": "EXECUTED_EXISTING_NATIVE_CONSUMER_VALUE_CASE",
+              "citation": "records/l3/native-consumer-checks.json",
+              "case": "SubprocessTests.test_exact_keys_and_authority_injection",
+              "baseline": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+              "claim": "Passed on the unchanged native validator at supplied-value scope only."
+            },
+            {
+              "kind": "EXECUTED_EXISTING_NATIVE_CONSUMER_VALUE_CASE",
+              "citation": "records/l3/native-consumer-checks.json",
+              "case": "SubprocessTests.test_file_listing_cannot_answer_the_bound_proposition",
+              "baseline": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+              "claim": "Passed on the unchanged native validator at supplied-value scope only."
+            }
+          ],
+          "boundary": "Contributor judgment at the pinned source baseline. Native prose establishes an owned instruction, not semantic compliance. Executed cases establish only the stated supplied-value predicate; host authority, live state, real effects and whole-method benefit remain outside that result.",
+          "residual": "No universal enforcement of natural-language role obligations is established.",
+          "reentry_trigger": "A fluent role-conforming answer with unsupported effect or unauthorized acceptance must not satisfy the contract.",
+          "receiving_discriminator": "A fluent role-conforming answer with unsupported effect or unauthorized acceptance must not satisfy the contract.",
+          "next_lawful_action": "Preserve the rejected equivalence while retaining useful instructions and actual checked boundaries.",
+          "smallest_warranted_improvement": "Preserve the rejected equivalence while retaining useful instructions and actual checked boundaries.",
+          "horizon": "At the next consequential use or a material change to the relied-on premise; no standing extra review cadence.",
+          "custodian": "The commissioning human retains the selected continuation until a justified terminal decision or an entitled successor explicitly accepts its complete custody. This contributor is not an autonomous continuing owner.",
+          "product_change_selected": false,
+          "acceptance_authority": "NONE; root integration and independent final review remain separate."
+        }
+      },
+      "sealed_original_contributor_binding": {
+        "path": "records/l3/L3-identity-matrix.json",
+        "pointer": "/rows/130",
+        "matrix_sha256": "dce62c3be9ee4d38c45db2504e0674054d79a48619da47999b9a3de40cee4ae9"
+      },
+      "current_qualification_receipts": [
+        {
+          "kind": "ACTUAL_ORDINARY_WORKFLOW",
+          "path": "records/independent/eaose-workflow-adjudication/ROW-EVIDENCE-IMPACT.json",
+          "pointer": "/rows/130",
+          "sha256": "45daec54945d6a8d5fe2a89bc84e9485818a1a88ee24ec62760614aab47eb024",
+          "current_result": "REJECTION_OR_SCOPED_BOUNDARY_RETAINED",
+          "accepting_act": false
+        }
+      ]
+    },
+    {
+      "identity": "EAOSE-C132",
+      "lineage": "EAOSE",
+      "name": "Role prompts alone constitute AOSE",
+      "work_order": "R-0043",
+      "issue": 317,
+      "source_contributor_record": {
+        "path": "records/corrections/AMA-CORR-002/L3-identity-matrix.json",
+        "pointer": "/rows/131",
+        "matrix_sha256": "0939c2c21a187e4492f7faa8312462ddae055a706f9c31cf52514e26ccc4632e",
+        "current_root_correction": "AMA-CORR-002"
+      },
+      "contributor_disposition": "PRESERVE_REJECTION_NO_NEW_MECHANISM",
+      "independent_challenge": {
+        "status": "INDEPENDENT_INTERIM_CHALLENGE_RECEIVED_FINAL_CURRENT_EVIDENCE_PENDING",
+        "record": {
+          "path": "records/independent/eaose/CHALLENGE-MATRIX.json",
+          "pointer": "/rows/131",
+          "sha256": "8bf89bbc53b1749b5b7ddfc02051959c55b9302988828c8394152fe0ef8f541b",
+          "reviewer": "/root/ama_independent_eaose_challenge",
+          "original_independent_identity": "EAOSE-C132",
+          "recorded_interim_outcome": "JUSTIFIED_REJECTION_OR_COMPARISON_BOUNDARY",
+          "authority": "NONAUTHOR_INTERIM_CHALLENGE_NOT_ACCEPTANCE"
+        },
+        "current_limits": "Actual ordinary-workflow adjudication and affected shared-owner repair/public/integrated gates remain distinct. Read the complete report and current composition supplement; no whole-property PASS from a local predicate."
+      },
+      "independent_acceptance": false,
+      "contributor_record": {
+        "identity": "EAOSE-C132",
+        "key": "EAOSE:EAOSE-C132",
+        "status": "CONTRIBUTOR_JUDGMENT",
+        "source": {
+          "PROPERTY_NAME": "Role prompts alone constitute AOSE",
+          "CANONICAL_DISPOSITION": "REJECTED_OR_DISFAVOURED",
+          "EXAMINATION_STATUS": "EXAMINED",
+          "RECONCILIATION_RATIONALE": "A rejects role prompts alone as a whole AOSE engineering method. B-072 targets formal role contracts, not complete lifecycle methodology, so it cannot replace this adverse claim.",
+          "MECHANISM": "Reject treating a role prompt or role-labelled chat alone as an AOSE methodology: examine responsibilities, interfaces, authority, lifecycle and evidence independently.",
+          "TRIGGER": "Modern role-based systems are presented as complete engineering methods solely because their prompts name roles.",
+          "NON_TRIGGER": "A useful role prompt may be an adequate local implementation aid without a full methodology claim.",
+          "DEPENDENCIES": "A distinction between task instructions, enforceable obligations and an engineering process.",
+          "AUTHORITY": "Framework authors state scope; engineers and users assess the actual system rather than its role names.",
+          "OBSERVABLE_POSTCONDITION": "Claims of engineering coverage identify actual prescriptions and obligations beyond prompt wording.",
+          "FAILURE_MODE": "Frameworks may offer useful mechanisms, so rejecting the universal inference does not reject their use. The role critique itself is not comparative proof for every proposed alternative.",
+          "CANONICAL_SOURCE_IDS": [
+            "EAOSE-CS084",
+            "EAOSE-CS091",
+            "EAOSE-CS092",
+            "EAOSE-CS093",
+            "EAOSE-CS099",
+            "EAOSE-CS101"
+          ],
+          "DEPENDENCY_PROPERTY_IDS": [],
+          "citation": "ama-sources/L3/payload/cohort_b_work/research/AMA-L3/r1/packet/selected/PROPERTY_LEDGER.json#/properties/131",
+          "r1_adjudication_citation": "ama-sources/L3/payload/cohort_b_work/research/AMA-L3/r1/packet/PROPERTY_ADJUDICATIONS.json#/properties/131",
+          "r1_author_reasoning": "Role prompts alone do not constitute the engineering lifecycle represented by AOSE. They can contribute to a particular implementation without supplying validated needs, authority, interaction semantics or assurance. This negative scope leaves concrete modern hybrids and documented continuations open to examination.",
+          "ancestry": {
+            "A": [
+              "A:EAOSE-106"
+            ],
+            "B": []
+          },
+          "read_scope": "Canonical/A/B full manuscripts, all canonical core fields and r1 reasoning, all remaining distinct scientific JSON prose in exact native field context, full association views, and factored intake/navigation prose received. Mechanical tokens and duplicate structures are not all claimed as raw-file cognition; see READ_MASK.json and READING_EVIDENCE.json. No independently refreshed primary-paper access is claimed.",
+          "receiving_judgment": "Retain this source adjudication with its actual mechanism, trigger, non-trigger, dependencies, authority, postcondition, failure modes and r1 qualifications. The current target-specific consequence and residual are independently stated in current_native_analysis; this is not a new accepting scientific adjudication."
+        },
+        "historical_target": {
+          "citation": "docs/research/implementaudit/r0043-member-dispositions-rows-05.json#/records/28",
+          "scope": "OLDER_PUBLIC_ANTECEDENT_NOT_LATER_PREPARATION_OR_CURRENT_RUNTIME",
+          "disposition": "QUALIFICATION_ONLY",
+          "rationale": "Role prompts alone constituting AOSE is rejected by method/lifecycle and evidence-boundary contracts.",
+          "required_delta": "No distinct new guidance beyond existing owners. Inherited conditional obligations remain operative when their actual trigger holds; this grants no runtime or frontier closure.",
+          "qualification_limit": "Useful local prompts do not establish a complete methodology."
+        },
+        "prepared_target": {
+          "citation": "docs/research/implementaudit/r0043-prepared-dispositions-rows-04.json#/records/58",
+          "disposition": "REJECTED_WITH_REASON",
+          "rationale": "Role prompts alone constituting AOSE is rejected by method/lifecycle and evidence-boundary contracts.",
+          "required_delta": "No distinct new guidance beyond existing owners. Inherited conditional obligations remain operative when their actual trigger holds; this grants no runtime or frontier closure.",
+          "qualification_limit": "Useful local prompts do not establish a complete methodology.",
+          "continuation": {
+            "consumer": "The commissioned issue 232 executor and bounded cold receiver for the EAOSE and AMA decisions; entitled owner acceptance remains separate.",
+            "first_missing_discriminator": {
+              "criterion": "Candidate proposition under examination (not endorsed): Role prompts alone constitute AOSE.",
+              "qualification_limit": "Useful local prompts do not establish a complete methodology.",
+              "trigger": "Modern role-based systems are presented as complete engineering methods solely because their prompts name roles."
+            },
+            "horizon": "Before a stronger selected claim, material premise change or custody retirement; no autonomous recurring work or delivery date.",
+            "next_lawful_action": {
+              "disposition": "Retain the exact rejection and reason; do not promise the rejected general mechanism.",
+              "member_specific": "Preserve rejection and counterargument; do not implement the rejected inference. Reconsider only if its stated defeated premise or source evidence changes."
+            },
+            "otherwise": "A useful role prompt may be an adequate local implementation aid without a full methodology claim.",
+            "owner_acceptance": "EXACT_SUBJECT_HUMAN_DECISION_REQUIRED",
+            "reentry_trigger": {
+              "changed_premise": "Material change in absorption, mechanism, authority, configuration, evidence or affected consumer; source rejection is not a standing promise.",
+              "original_assumptions": {
+                "CHANGED_ASSUMPTION_TEST": "Reassess support when these prerequisites change; the observable consequence remains: Claims of engineering coverage identify actual prescriptions and obligations beyond prompt wording.",
+                "REQUIRED": "A distinction between task instructions, enforceable obligations and an engineering process."
+              },
+              "original_trigger": "Modern role-based systems are presented as complete engineering methods solely because their prompts name roles."
+            },
+            "residual": "No distinct new guidance beyond existing owners. Inherited conditional obligations remain operative when their actual trigger holds; this grants no runtime or frontier closure.",
+            "runtime": "NO_CHANGE",
+            "source_authority": "Framework authors state scope; engineers and users assess the actual system rather than its role names.",
+            "supported_portion": "Complete source and later-target disposition available; no whole-member operative absorption claimed.",
+            "trigger": "Modern role-based systems are presented as complete engineering methods solely because their prompts name roles."
+          },
+          "scope": "Prepared analytical use; not current execution evidence or a new independent authority."
+        },
+        "current_native_analysis": {
+          "proposed_disposition": "PRESERVE_REJECTION_NO_NEW_MECHANISM",
+          "reason": "Prompting alone is not an AOSE method with engineering, organization, enactment and assurance semantics. This rejection does not erase useful prompts or C130's narrower responsive-wait mechanism.",
+          "native_owner": [
+            "skills/implementaudit/references/phase-design.md:310-457",
+            "skills/audit-assess/SKILL.md",
+            "skills/audit-implement/SKILL.md",
+            "skills/audit-state/SKILL.md",
+            "skills/audit-andon/SKILL.md",
+            "skills/implementaudit/references/planning-depth.md:180-310",
+            "skills/implementaudit/references/routing.md:70-125"
+          ],
+          "actual_guard": "Native planning, role limits, implementation evidence and consequence acceptance remain separate owned duties.",
+          "consumer_evidence": [
+            {
+              "kind": "STATIC_NATIVE_OWNER_READ",
+              "citation": "skills/implementaudit/references/phase-design.md:310-457",
+              "claim": "The stated current guidance/code is present; this is not a demonstrated semantic receiving decision."
+            },
+            {
+              "kind": "STATIC_NATIVE_OWNER_READ",
+              "citation": "skills/audit-assess/SKILL.md",
+              "claim": "The stated current guidance/code is present; this is not a demonstrated semantic receiving decision."
+            },
+            {
+              "kind": "STATIC_NATIVE_OWNER_READ",
+              "citation": "skills/audit-implement/SKILL.md",
+              "claim": "The stated current guidance/code is present; this is not a demonstrated semantic receiving decision."
+            },
+            {
+              "kind": "STATIC_NATIVE_OWNER_READ",
+              "citation": "skills/audit-state/SKILL.md",
+              "claim": "The stated current guidance/code is present; this is not a demonstrated semantic receiving decision."
+            },
+            {
+              "kind": "STATIC_NATIVE_OWNER_READ",
+              "citation": "skills/audit-andon/SKILL.md",
+              "claim": "The stated current guidance/code is present; this is not a demonstrated semantic receiving decision."
+            },
+            {
+              "kind": "STATIC_NATIVE_OWNER_READ",
+              "citation": "skills/implementaudit/references/planning-depth.md:180-310",
+              "claim": "The stated current guidance/code is present; this is not a demonstrated semantic receiving decision."
+            },
+            {
+              "kind": "STATIC_NATIVE_OWNER_READ",
+              "citation": "skills/implementaudit/references/routing.md:70-125",
+              "claim": "The stated current guidance/code is present; this is not a demonstrated semantic receiving decision."
+            }
+          ],
+          "boundary": "Contributor judgment at the pinned source baseline. Native prose establishes an owned instruction, not semantic compliance. Executed cases establish only the stated supplied-value predicate; host authority, live state, real effects and whole-method benefit remain outside that result.",
+          "residual": "No prompt-only universal engineering equivalence or comparative benefit is demonstrated.",
+          "reentry_trigger": "A renamed multi-prompt workflow lacking actual duties, authority, semantic correspondence or effect evidence must not inherit whole-method assurance.",
+          "receiving_discriminator": "A renamed multi-prompt workflow lacking actual duties, authority, semantic correspondence or effect evidence must not inherit whole-method assurance.",
+          "next_lawful_action": "Keep the rejected equivalence explicit and assess the actual useful mechanism under its own scope, without a new method badge.",
+          "smallest_warranted_improvement": "Keep the rejected equivalence explicit and assess the actual useful mechanism under its own scope, without a new method badge.",
+          "horizon": "At the next consequential use or a material change to the relied-on premise; no standing extra review cadence.",
+          "custodian": "The commissioning human retains the selected continuation until a justified terminal decision or an entitled successor explicitly accepts its complete custody. This contributor is not an autonomous continuing owner.",
+          "product_change_selected": false,
+          "acceptance_authority": "NONE; root integration and independent final review remain separate."
+        }
+      },
+      "sealed_original_contributor_binding": {
+        "path": "records/l3/L3-identity-matrix.json",
+        "pointer": "/rows/131",
+        "matrix_sha256": "dce62c3be9ee4d38c45db2504e0674054d79a48619da47999b9a3de40cee4ae9"
+      },
+      "current_qualification_receipts": [
+        {
+          "kind": "ACTUAL_ORDINARY_WORKFLOW",
+          "path": "records/independent/eaose-workflow-adjudication/ROW-EVIDENCE-IMPACT.json",
+          "pointer": "/rows/131",
+          "sha256": "45daec54945d6a8d5fe2a89bc84e9485818a1a88ee24ec62760614aab47eb024",
+          "current_result": "REJECTION_OR_SCOPED_BOUNDARY_RETAINED",
+          "accepting_act": false
+        }
+      ]
+    }
+  ]
+}

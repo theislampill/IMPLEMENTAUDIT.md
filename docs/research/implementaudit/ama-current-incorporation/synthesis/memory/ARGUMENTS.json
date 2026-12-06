@@ -1,0 +1,366 @@
+{
+  "format": "EXACT_VALUE_PARTITION_1",
+  "source_record": "records/synthesis/memory/ARGUMENT_RECEIVING_MATRIX.json",
+  "source_identity": {
+    "bytes": 6657367,
+    "sha256": "a3cc735295ffdfde749a93136e3508b6b6087c1ce4b409a2e3088edb40c70525"
+  },
+  "source_metadata": {
+    "status": "ALL_831_SOURCE_ARGUMENTS_RECEIVED_TARGET_DISPOSITIONS_PENDING_INDEPENDENT_EXAMINATION",
+    "role": "SOURCE_EXPOSED_RECEIVING_CONTRIBUTOR_NOT_ACCEPTING_AUDITOR",
+    "native_baseline": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+    "target_evidence_ceiling": "Direct written-owner inspection and qualified unchanged reuse. The earlier eight L3 unit cases prove only VALUE_VALIDATION behavior. No cold consumer or deployed memory runtime was observed in this lane.",
+    "independent_review_status": "REQUIRED_AND_PENDING_FOR_EVERY_CONSEQUENTIAL_ADEQUATE_EXISTING_OR_NO_CHANGE_DISPOSITION",
+    "no_product_defect_established_here": true,
+    "no_operative_adequacy_or_acceptance_claim": true,
+    "next_lawful_action": "Root must commission fresh independent adversarial examination of the consequential proposed disposition and its actual consumer interaction. Resolve a demonstrated gap at its existing native owner; otherwise retain a qualified no-change conclusion with its actual examined scope. This source-exposed author cannot provide that independent judgment.",
+    "horizon": "The next consequential receiving decision for the same object, claim, version and authorized purpose; revisit affected support on a material change. No date-based permanent adequacy.",
+    "population": {
+      "explicit_arguments": 831,
+      "retained_prior_direction": 1,
+      "endpoints": 208,
+      "memory_properties": 2,
+      "orientations": 2,
+      "directional_slots": 832
+    },
+    "not_claimed": "This matrix is not 832 native domain implementations, independent consumer trials, accepted controls or feature requirements. Native EAOSE content was fully received in the sealed L3 lane; the full 76 EMAS native-source population was not independently received by this memory lane.",
+    "retained_prior": {
+      "source_judgment_exact": {
+        "endpoint": "EMAS:EMAS-048",
+        "memory": "EAA:EAA-030",
+        "orientation": "memory_to_endpoint",
+        "judgment": "RETAIN_EXISTING_OPERATIVE_DIRECTION",
+        "existing_relation_id": "AMA-R01605",
+        "reason": "Exact original manual bridge already makes origin/warrant a precondition input for dependence-aware aggregation. Preserve it without adding the same operand as a new independent direction.",
+        "guard": "Same actual reported claim and originating evidence; unknown origin remains unknown.",
+        "control": "A direct primary observation or sufficient external provenance register can replace local history.",
+        "limit": "Provenance does not prove observational truth, complete access or statistical independence."
+      },
+      "current_relation_exact": {
+        "original_index": 1604,
+        "relation": {
+          "relation_id": "AMA-R01605",
+          "source_property": "EAA:EAA-030",
+          "target_property": "EMAS:EMAS-048",
+          "relation_type": "PROVIDES_PRECONDITION_FOR",
+          "semantic_basis": "Origin and warrant on persistent experience allow collective aggregation to detect copied or self-generated claims.",
+          "bearer_comparison": {
+            "source": "Persistent agent experience and its source/effect evidence",
+            "target": "Distributed evidence provenance and dependent aggregation",
+            "interpretation": "The named bearers remain distinct; the relation is not a transfer of agency, permission or assurance."
+          },
+          "authority_and_delegation_comparison": {
+            "source_authority_ref": "@source.authority",
+            "target_authority_ref": "@target.authority",
+            "source_delegation_ref": "@source.delegation",
+            "target_delegation_ref": "@target.delegation",
+            "rule": "No semantic, capability, message, observation or evidence link automatically creates authority."
+          },
+          "communication_comparison": {
+            "source_ref": "@source.communication",
+            "target_ref": "@target.communication",
+            "rule": "Preserve transport, meaning, social effect and material consequence distinctions under the selected interaction assumptions."
+          },
+          "trigger_and_scope_comparison": {
+            "source_trigger_ref": "@source.trigger",
+            "target_trigger_ref": "@target.trigger",
+            "joint_guard": "Several agents reuse a common memory or generated lesson.",
+            "source_non_trigger_ref": "@source.non_trigger_or_cheap_path",
+            "target_non_trigger_ref": "@target.non_trigger_or_cheap_path"
+          },
+          "evidence_comparison": {
+            "source_ceiling_ref": "@source.evidence_ceiling",
+            "target_ceiling_ref": "@target.evidence_ceiling",
+            "source_identity_ids": [
+              "AMA-SRC042",
+              "AMA-SRC044",
+              "AMA-SRC052",
+              "AMA-SRC053"
+            ],
+            "target_identity_ids": [
+              "AMA-SRC014",
+              "AMA-SRC018",
+              "AMA-SRC091",
+              "AMA-SRC097",
+              "AMA-SRC102"
+            ],
+            "shared_identity_ids": [],
+            "source_family_ids": [],
+            "no_independence_or_strength_upgrade": true
+          },
+          "criticism_comparison": {
+            "source_ref": "@source.criticism",
+            "target_ref": "@target.criticism",
+            "source_disposition": "RETAINED_IN_EVOLVED_FORM",
+            "target_disposition": "STRONGLY_RETAINED",
+            "rule": "A rejected/ceremonial/contested/unresolved proposition is not endorsed by convergence; reinforcement refers to its adjudicated rejection or bounded mature form."
+          },
+          "assumptions": {
+            "source_ref": "@source.assumptions",
+            "target_ref": "@target.assumptions",
+            "joint_guard": "Several agents reuse a common memory or generated lesson."
+          },
+          "comparison_field_references": {
+            "bearer": {
+              "source": "@source.bearer",
+              "target": "@target.bearer"
+            },
+            "criterion": {
+              "source": "@source.criterion",
+              "target": "@target.criterion"
+            },
+            "mechanism": {
+              "source": "@source.mechanism",
+              "target": "@target.mechanism"
+            },
+            "trigger": {
+              "source": "@source.trigger",
+              "target": "@target.trigger"
+            },
+            "non_trigger_or_cheap_path": {
+              "source": "@source.non_trigger_or_cheap_path",
+              "target": "@target.non_trigger_or_cheap_path"
+            },
+            "dependencies": {
+              "source": "@source.dependencies",
+              "target": "@target.dependencies"
+            },
+            "assumptions": {
+              "source": "@source.assumptions",
+              "target": "@target.assumptions"
+            },
+            "authority": {
+              "source": "@source.authority",
+              "target": "@target.authority"
+            },
+            "delegation": {
+              "source": "@source.delegation",
+              "target": "@target.delegation"
+            },
+            "communication": {
+              "source": "@source.communication",
+              "target": "@target.communication"
+            },
+            "capability": {
+              "source": "@source.capability",
+              "target": "@target.capability"
+            },
+            "output_or_postcondition": {
+              "source": "@source.output_or_postcondition",
+              "target": "@target.output_or_postcondition"
+            },
+            "costs_and_failure_modes": {
+              "source": "@source.costs_and_failure_modes",
+              "target": "@target.costs_and_failure_modes"
+            },
+            "criticism": {
+              "source": "@source.criticism",
+              "target": "@target.criticism"
+            },
+            "evidence_ceiling": {
+              "source": "@source.evidence_ceiling",
+              "target": "@target.evidence_ceiling"
+            },
+            "omission_or_retirement_condition": {
+              "source": "@source.omission_or_retirement_condition",
+              "target": "@target.omission_or_retirement_condition"
+            },
+            "unresolved_questions": {
+              "source": "@source.unresolved_questions",
+              "target": "@target.unresolved_questions"
+            }
+          },
+          "composition_consequence": "Apply the stated guarded bridge. Failure if it is omitted: The same hallucination is counted repeatedly as independent evidence.",
+          "cluster_ids": [
+            "AMA-K005",
+            "AMA-K021",
+            "AMA-K024",
+            "AMA-K025",
+            "AMA-K026"
+          ],
+          "tension_ids": [],
+          "ama_e_parent_membership": [],
+          "rejected_candidate_ids": [],
+          "semantic_profile_ids": [],
+          "mandatory_question": "Q14",
+          "derivation_origin": "MANUALLY_ADJUDICATED_DIRECTIONAL_BRIDGE",
+          "evidence_boundary": "AMA analytical relation; inherited source access/model/population limits remain unchanged. No new empirical validation or target ownership is claimed.",
+          "reverse_relation_id": null
+        }
+      },
+      "interface_id": "MEM-I03",
+      "proposed_disposition": "PRESERVE_EXISTING_DIRECTION_ONCE_NO_DUPLICATE_COUNT_TARGET_CONSUMER_EXAMINATION_PENDING",
+      "acceptance": false
+    },
+    "independent_requirement": "Every consequential adequate-existing/NO_CHANGE disposition requires fresh independent adversarial challenge and actual consumer examination. The 72 general-guidance L3 rows remain pending; this record supplies no self-review credit."
+  },
+  "collections": {
+    "rows": {
+      "count": 831,
+      "parts": [
+        {
+          "path": "synthesis/memory/parts/rows-001.json",
+          "start_index": 0,
+          "count": 37,
+          "bytes": 290041,
+          "sha256": "2790b814ec503eefe56f54a6294aaaab284fd2082009f140babace255f408f33"
+        },
+        {
+          "path": "synthesis/memory/parts/rows-002.json",
+          "start_index": 37,
+          "count": 38,
+          "bytes": 292732,
+          "sha256": "038e8494f4eedb4c0371c58a07810a70ac97ba6efa1e5cde5e57acc6c732088a"
+        },
+        {
+          "path": "synthesis/memory/parts/rows-003.json",
+          "start_index": 75,
+          "count": 38,
+          "bytes": 295703,
+          "sha256": "fc31b797ef620e5ab647ecffdab0be0bc28418d94154c2b42ef369b3fd45e9ac"
+        },
+        {
+          "path": "synthesis/memory/parts/rows-004.json",
+          "start_index": 113,
+          "count": 36,
+          "bytes": 290092,
+          "sha256": "57e97bcfde67c770dae58c453afa8c486ebdc18a3a4361b5b07e05a3e687c2e9"
+        },
+        {
+          "path": "synthesis/memory/parts/rows-005.json",
+          "start_index": 149,
+          "count": 37,
+          "bytes": 292074,
+          "sha256": "d2db008ec8f88549ffcaba39f47c70b2ddac960ce813cb8e6436899d5fcf3857"
+        },
+        {
+          "path": "synthesis/memory/parts/rows-006.json",
+          "start_index": 186,
+          "count": 37,
+          "bytes": 291149,
+          "sha256": "d9b3c6cebfe356828cf3acd5ae743bd80366d3eba8d4a920f547e72ce41ca417"
+        },
+        {
+          "path": "synthesis/memory/parts/rows-007.json",
+          "start_index": 223,
+          "count": 38,
+          "bytes": 295542,
+          "sha256": "c9ac4df50fe07e3be88bbddfe30472bb6903825267e58f74aa1c9dcb2cb1643c"
+        },
+        {
+          "path": "synthesis/memory/parts/rows-008.json",
+          "start_index": 261,
+          "count": 37,
+          "bytes": 291279,
+          "sha256": "13f31820463ff02c0c896b7cf38415d9ca7d153b0847d56719eb58acbf8f3125"
+        },
+        {
+          "path": "synthesis/memory/parts/rows-009.json",
+          "start_index": 298,
+          "count": 38,
+          "bytes": 295186,
+          "sha256": "07716f971bbe2a669a78910fee273fdf0f9d66ee9af64e65cd216ce7c5a45ec6"
+        },
+        {
+          "path": "synthesis/memory/parts/rows-010.json",
+          "start_index": 336,
+          "count": 37,
+          "bytes": 287988,
+          "sha256": "9196e966c6d171a28f2823c9a31d468d466dd2216bfaddf17fd0b45d5423f2d2"
+        },
+        {
+          "path": "synthesis/memory/parts/rows-011.json",
+          "start_index": 373,
+          "count": 38,
+          "bytes": 294286,
+          "sha256": "e00c7cd6af5c040e0be71652264693c65a440d6e1346f3e74a3a79d563e43d22"
+        },
+        {
+          "path": "synthesis/memory/parts/rows-012.json",
+          "start_index": 411,
+          "count": 38,
+          "bytes": 291357,
+          "sha256": "0b9ea1c42f70d63f9104a2ded739a0b0b41573b66bd5e43d08b7b5b969fe651e"
+        },
+        {
+          "path": "synthesis/memory/parts/rows-013.json",
+          "start_index": 449,
+          "count": 38,
+          "bytes": 293234,
+          "sha256": "b1bd626658092776023f208b384db86a9055ae26ba26d80a2e95189db0acf1e0"
+        },
+        {
+          "path": "synthesis/memory/parts/rows-014.json",
+          "start_index": 487,
+          "count": 38,
+          "bytes": 294715,
+          "sha256": "a3f84391fefd27abe28cf961fc99cfd128a4296132fef77ea5a145501dc21541"
+        },
+        {
+          "path": "synthesis/memory/parts/rows-015.json",
+          "start_index": 525,
+          "count": 38,
+          "bytes": 292135,
+          "sha256": "a0861eb02a17ec89a8396d0ea9cb16fa3a498018cd8e92633379f2a1a5b265f2"
+        },
+        {
+          "path": "synthesis/memory/parts/rows-016.json",
+          "start_index": 563,
+          "count": 38,
+          "bytes": 292121,
+          "sha256": "69ef69829f4ff5287e80a4e792917d7c8aab72ee935c0339a0c07fb4df9be45e"
+        },
+        {
+          "path": "synthesis/memory/parts/rows-017.json",
+          "start_index": 601,
+          "count": 38,
+          "bytes": 294337,
+          "sha256": "e8feebd7214deb22aeae4a1cfc916ec96cca976d4210fa30e33b459a6a6484f1"
+        },
+        {
+          "path": "synthesis/memory/parts/rows-018.json",
+          "start_index": 639,
+          "count": 38,
+          "bytes": 292162,
+          "sha256": "b4207be580a88d1da770c6181ba1833f49841a97d04acdee438e20608134d59a"
+        },
+        {
+          "path": "synthesis/memory/parts/rows-019.json",
+          "start_index": 677,
+          "count": 38,
+          "bytes": 292805,
+          "sha256": "b47b28760ad068f0ec08688d8f45050799623677b0b891a1e77ead1fc6e71893"
+        },
+        {
+          "path": "synthesis/memory/parts/rows-020.json",
+          "start_index": 715,
+          "count": 38,
+          "bytes": 293869,
+          "sha256": "2de54807851e2b6b134ae27f6e58c8ffeeae65c7ec8df1445d83b8288fcb096a"
+        },
+        {
+          "path": "synthesis/memory/parts/rows-021.json",
+          "start_index": 753,
+          "count": 36,
+          "bytes": 293318,
+          "sha256": "c62669740ac6e6a12a81dfcaa1f1953fcd31f30967854eb791f6d76d1d30db3c"
+        },
+        {
+          "path": "synthesis/memory/parts/rows-022.json",
+          "start_index": 789,
+          "count": 26,
+          "bytes": 279235,
+          "sha256": "59324fd019923a37c4f806d8997cda94a18cf457122ce9a3fe9dbda6877acb7c"
+        },
+        {
+          "path": "synthesis/memory/parts/rows-023.json",
+          "start_index": 815,
+          "count": 16,
+          "bytes": 226216,
+          "sha256": "369bdb3b546d96e4085540c99b4c554597220d21dbfd6c832c6000b950724855"
+        }
+      ]
+    }
+  },
+  "reconstruction": "Start with source_metadata; concatenate each collection parts[].values in listed order under its original collection key. Exact object equality was verified. This is full preservation, not a reading or acceptance claim."
+}

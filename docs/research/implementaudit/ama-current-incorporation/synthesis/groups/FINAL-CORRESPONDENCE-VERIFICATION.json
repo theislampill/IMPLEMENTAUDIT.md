@@ -1,0 +1,370 @@
+{
+  "status": "PASS",
+  "method": "Exact mechanical correspondence and coverage checks only; no new scientific experiment, empirical ablation, primary-study replication, source acceptance or target acceptance.",
+  "source_checks": [
+    {
+      "key": "P",
+      "source_sha256_unchanged": true,
+      "source_bytes_unchanged": true,
+      "selected_scope_exact": true
+    },
+    {
+      "key": "G",
+      "source_sha256_unchanged": true,
+      "source_bytes_unchanged": true,
+      "selected_scope_exact": true
+    },
+    {
+      "key": "C",
+      "source_sha256_unchanged": true,
+      "source_bytes_unchanged": true,
+      "selected_scope_exact": true
+    },
+    {
+      "key": "N",
+      "source_sha256_unchanged": true,
+      "source_bytes_unchanged": true,
+      "selected_scope_exact": true
+    },
+    {
+      "key": "Q",
+      "source_sha256_unchanged": true,
+      "source_bytes_unchanged": true,
+      "selected_scope_exact": true
+    }
+  ],
+  "unique_prose_values": 2050,
+  "prose_occurrences": 6613,
+  "structural_leaf_occurrences": 76885,
+  "total_selected_leaves": 83498,
+  "all_leaves_exactly_accounted_for": true,
+  "constituent_field_locators_resolved": 18217,
+  "native_owner_checks": [
+    {
+      "key": "governor",
+      "path": "/workspace/scratch/4fdb81a8da46/repo/skills/implementaudit/SKILL.md",
+      "same_inspected_bytes": true
+    },
+    {
+      "key": "boundary",
+      "path": "/workspace/scratch/4fdb81a8da46/repo/skills/implementaudit/references/issue-ready-work-orders.md",
+      "same_inspected_bytes": true
+    },
+    {
+      "key": "goal",
+      "path": "/workspace/scratch/4fdb81a8da46/repo/skills/implementaudit/references/continuity.md",
+      "same_inspected_bytes": true
+    },
+    {
+      "key": "handoff",
+      "path": "/workspace/scratch/4fdb81a8da46/repo/skills/implementaudit/references/plan-lifecycle.md",
+      "same_inspected_bytes": true
+    },
+    {
+      "key": "decision",
+      "path": "/workspace/scratch/4fdb81a8da46/repo/skills/implementaudit/references/planning-depth.md",
+      "same_inspected_bytes": true
+    },
+    {
+      "key": "lifecycle",
+      "path": "/workspace/scratch/4fdb81a8da46/repo/skills/implementaudit/references/planning-depth.md",
+      "same_inspected_bytes": true
+    },
+    {
+      "key": "retirement",
+      "path": "/workspace/scratch/4fdb81a8da46/repo/skills/implementaudit/references/lean-operating-discipline.md",
+      "same_inspected_bytes": true
+    },
+    {
+      "key": "execution",
+      "path": "/workspace/scratch/4fdb81a8da46/repo/skills/implementaudit/references/repo-state-comparison.md",
+      "same_inspected_bytes": true
+    },
+    {
+      "key": "recovery",
+      "path": "/workspace/scratch/4fdb81a8da46/repo/skills/implementaudit/references/phase-design.md",
+      "same_inspected_bytes": true
+    },
+    {
+      "key": "evaluation",
+      "path": "/workspace/scratch/4fdb81a8da46/repo/skills/implementaudit/references/phase-design.md",
+      "same_inspected_bytes": true
+    },
+    {
+      "key": "response",
+      "path": "/workspace/scratch/4fdb81a8da46/repo/skills/implementaudit/references/phase-design.md",
+      "same_inspected_bytes": true
+    },
+    {
+      "key": "team",
+      "path": "/workspace/scratch/4fdb81a8da46/repo/skills/implementaudit/references/child-agents.md",
+      "same_inspected_bytes": true
+    },
+    {
+      "key": "memory",
+      "path": "/workspace/scratch/4fdb81a8da46/repo/skills/implementaudit/templates/PROTOCOL.md",
+      "same_inspected_bytes": true
+    },
+    {
+      "key": "security",
+      "path": "/workspace/scratch/4fdb81a8da46/repo/skills/implementaudit/references/plan-lifecycle.md",
+      "same_inspected_bytes": true
+    },
+    {
+      "key": "assess",
+      "path": "/workspace/scratch/4fdb81a8da46/repo/skills/audit-assess/SKILL.md",
+      "same_inspected_bytes": true
+    },
+    {
+      "key": "implement",
+      "path": "/workspace/scratch/4fdb81a8da46/repo/skills/audit-implement/SKILL.md",
+      "same_inspected_bytes": true
+    },
+    {
+      "key": "andon",
+      "path": "/workspace/scratch/4fdb81a8da46/repo/skills/audit-andon/SKILL.md",
+      "same_inspected_bytes": true
+    },
+    {
+      "key": "state",
+      "path": "/workspace/scratch/4fdb81a8da46/repo/skills/audit-state/SKILL.md",
+      "same_inspected_bytes": true
+    },
+    {
+      "key": "docs",
+      "path": "/workspace/scratch/4fdb81a8da46/repo/skills/implementaudit/references/audit-playbook.md",
+      "same_inspected_bytes": true
+    }
+  ],
+  "group_row_checks": [
+    {
+      "group": "AMA-K001",
+      "exact_original_members": true,
+      "exact_member_states": true,
+      "all_source_profiles_preserved": true,
+      "native_fields_present": true
+    },
+    {
+      "group": "AMA-K002",
+      "exact_original_members": true,
+      "exact_member_states": true,
+      "all_source_profiles_preserved": true,
+      "native_fields_present": true
+    },
+    {
+      "group": "AMA-K003",
+      "exact_original_members": true,
+      "exact_member_states": true,
+      "all_source_profiles_preserved": true,
+      "native_fields_present": true
+    },
+    {
+      "group": "AMA-K004",
+      "exact_original_members": true,
+      "exact_member_states": true,
+      "all_source_profiles_preserved": true,
+      "native_fields_present": true
+    },
+    {
+      "group": "AMA-K005",
+      "exact_original_members": true,
+      "exact_member_states": true,
+      "all_source_profiles_preserved": true,
+      "native_fields_present": true
+    },
+    {
+      "group": "AMA-K006",
+      "exact_original_members": true,
+      "exact_member_states": true,
+      "all_source_profiles_preserved": true,
+      "native_fields_present": true
+    },
+    {
+      "group": "AMA-K007",
+      "exact_original_members": true,
+      "exact_member_states": true,
+      "all_source_profiles_preserved": true,
+      "native_fields_present": true
+    },
+    {
+      "group": "AMA-K008",
+      "exact_original_members": true,
+      "exact_member_states": true,
+      "all_source_profiles_preserved": true,
+      "native_fields_present": true
+    },
+    {
+      "group": "AMA-K009",
+      "exact_original_members": true,
+      "exact_member_states": true,
+      "all_source_profiles_preserved": true,
+      "native_fields_present": true
+    },
+    {
+      "group": "AMA-K010",
+      "exact_original_members": true,
+      "exact_member_states": true,
+      "all_source_profiles_preserved": true,
+      "native_fields_present": true
+    },
+    {
+      "group": "AMA-K011",
+      "exact_original_members": true,
+      "exact_member_states": true,
+      "all_source_profiles_preserved": true,
+      "native_fields_present": true
+    },
+    {
+      "group": "AMA-K012",
+      "exact_original_members": true,
+      "exact_member_states": true,
+      "all_source_profiles_preserved": true,
+      "native_fields_present": true
+    },
+    {
+      "group": "AMA-K013",
+      "exact_original_members": true,
+      "exact_member_states": true,
+      "all_source_profiles_preserved": true,
+      "native_fields_present": true
+    },
+    {
+      "group": "AMA-K014",
+      "exact_original_members": true,
+      "exact_member_states": true,
+      "all_source_profiles_preserved": true,
+      "native_fields_present": true
+    },
+    {
+      "group": "AMA-K015",
+      "exact_original_members": true,
+      "exact_member_states": true,
+      "all_source_profiles_preserved": true,
+      "native_fields_present": true
+    },
+    {
+      "group": "AMA-K016",
+      "exact_original_members": true,
+      "exact_member_states": true,
+      "all_source_profiles_preserved": true,
+      "native_fields_present": true
+    },
+    {
+      "group": "AMA-K017",
+      "exact_original_members": true,
+      "exact_member_states": true,
+      "all_source_profiles_preserved": true,
+      "native_fields_present": true
+    },
+    {
+      "group": "AMA-K018",
+      "exact_original_members": true,
+      "exact_member_states": true,
+      "all_source_profiles_preserved": true,
+      "native_fields_present": true
+    },
+    {
+      "group": "AMA-K019",
+      "exact_original_members": true,
+      "exact_member_states": true,
+      "all_source_profiles_preserved": true,
+      "native_fields_present": true
+    },
+    {
+      "group": "AMA-K020",
+      "exact_original_members": true,
+      "exact_member_states": true,
+      "all_source_profiles_preserved": true,
+      "native_fields_present": true
+    },
+    {
+      "group": "AMA-K021",
+      "exact_original_members": true,
+      "exact_member_states": true,
+      "all_source_profiles_preserved": true,
+      "native_fields_present": true
+    },
+    {
+      "group": "AMA-K022",
+      "exact_original_members": true,
+      "exact_member_states": true,
+      "all_source_profiles_preserved": true,
+      "native_fields_present": true
+    },
+    {
+      "group": "AMA-K023",
+      "exact_original_members": true,
+      "exact_member_states": true,
+      "all_source_profiles_preserved": true,
+      "native_fields_present": true
+    },
+    {
+      "group": "AMA-K024",
+      "exact_original_members": true,
+      "exact_member_states": true,
+      "all_source_profiles_preserved": true,
+      "native_fields_present": true
+    },
+    {
+      "group": "AMA-K025",
+      "exact_original_members": true,
+      "exact_member_states": true,
+      "all_source_profiles_preserved": true,
+      "native_fields_present": true
+    },
+    {
+      "group": "AMA-K026",
+      "exact_original_members": true,
+      "exact_member_states": true,
+      "all_source_profiles_preserved": true,
+      "native_fields_present": true
+    },
+    {
+      "group": "AMA-K027",
+      "exact_original_members": true,
+      "exact_member_states": true,
+      "all_source_profiles_preserved": true,
+      "native_fields_present": true
+    },
+    {
+      "group": "AMA-K028",
+      "exact_original_members": true,
+      "exact_member_states": true,
+      "all_source_profiles_preserved": true,
+      "native_fields_present": true
+    },
+    {
+      "group": "AMA-K029",
+      "exact_original_members": true,
+      "exact_member_states": true,
+      "all_source_profiles_preserved": true,
+      "native_fields_present": true
+    },
+    {
+      "group": "AMA-K030",
+      "exact_original_members": true,
+      "exact_member_states": true,
+      "all_source_profiles_preserved": true,
+      "native_fields_present": true
+    },
+    {
+      "group": "AMA-K031",
+      "exact_original_members": true,
+      "exact_member_states": true,
+      "all_source_profiles_preserved": true,
+      "native_fields_present": true
+    },
+    {
+      "group": "AMA-K032",
+      "exact_original_members": true,
+      "exact_member_states": true,
+      "all_source_profiles_preserved": true,
+      "native_fields_present": true
+    }
+  ],
+  "novelty_parent_removals": 142,
+  "novelty_lineage_removals": 56,
+  "memory_candidate_removals": 5,
+  "novelty_removal_interpretation": "Displayed-parent subtraction preserves the full inherited scientific denominator. Per-parent remaining_listed_subsumers is the original subsumer list filtered to remaining displayed parents. Per-lineage subtraction preserves all subsumers outside the removed lineage. These are analytical records, not executed implementation ablations.",
+  "errors": []
+}

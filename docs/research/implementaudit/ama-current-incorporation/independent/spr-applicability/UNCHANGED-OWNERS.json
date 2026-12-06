@@ -1,0 +1,162 @@
+{
+  "schema": "ama.spr-applicability.unchanged-owners.v1",
+  "baseline": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+  "merge": "e8019e861e547e620f4ec81785692e51e8836d80",
+  "proof_limit": "Identical Git blob identities establish source correspondence only. They are not a fresh execution, adequacy determination, live currentness or acceptance.",
+  "owners": [
+    {
+      "path": "AGENTS.md",
+      "beforeBlob": "7d9cc3037af30f171f395b56ecf53594e2b962d1",
+      "afterBlob": "7d9cc3037af30f171f395b56ecf53594e2b962d1",
+      "bytes": 15140,
+      "unchanged": true
+    },
+    {
+      "path": "skills/implementaudit/SKILL.md",
+      "beforeBlob": "49d57878fb660cd256afc0e20ff32d996f28c470",
+      "afterBlob": "49d57878fb660cd256afc0e20ff32d996f28c470",
+      "bytes": 21248,
+      "unchanged": true
+    },
+    {
+      "path": "skills/implementaudit/templates/PROTOCOL.md",
+      "beforeBlob": "fd18c0a91d08aa6882e3ea7a20688b6bc9784bdd",
+      "afterBlob": "fd18c0a91d08aa6882e3ea7a20688b6bc9784bdd",
+      "bytes": 74549,
+      "unchanged": true
+    },
+    {
+      "path": "skills/implementaudit/scripts/check-authorization-binding.sh",
+      "beforeBlob": "898a7eaba74a9892f0749f98c99bf2947b6003a4",
+      "afterBlob": "898a7eaba74a9892f0749f98c99bf2947b6003a4",
+      "bytes": 17837,
+      "unchanged": true
+    },
+    {
+      "path": "skills/implementaudit/scripts/validate-run-root.sh",
+      "beforeBlob": "4231f4672e2d1a84f1c820421d360b9191cc4882",
+      "afterBlob": "4231f4672e2d1a84f1c820421d360b9191cc4882",
+      "bytes": 126687,
+      "unchanged": true
+    },
+    {
+      "path": "skills/implementaudit/scripts/apply-observed-mutation.sh",
+      "beforeBlob": "a5f6c6c754abd8d884968d4eaa8f08744925d925",
+      "afterBlob": "a5f6c6c754abd8d884968d4eaa8f08744925d925",
+      "bytes": 115042,
+      "unchanged": true
+    },
+    {
+      "path": "skills/implementaudit/scripts/validate-audit-implement-return.py",
+      "beforeBlob": "eb2c2f510716b5785bdb3936dc3358de082f38f8",
+      "afterBlob": "eb2c2f510716b5785bdb3936dc3358de082f38f8",
+      "bytes": 13460,
+      "unchanged": true
+    },
+    {
+      "path": "skills/implementaudit/scripts/validate-phase.sh",
+      "beforeBlob": "9f4544166177db80bb2b6327db22462300ea0608",
+      "afterBlob": "9f4544166177db80bb2b6327db22462300ea0608",
+      "bytes": 44223,
+      "unchanged": true
+    },
+    {
+      "path": "skills/implementaudit/scripts/compile-work-graph.py",
+      "beforeBlob": "a721cfaac34aee1758e8b712bbdbfe734450b9d2",
+      "afterBlob": "a721cfaac34aee1758e8b712bbdbfe734450b9d2",
+      "bytes": 261675,
+      "unchanged": true
+    },
+    {
+      "path": "scripts/work-graph-completion.py",
+      "beforeBlob": "456c8d98af9f94d8ddbc2d2615bef16aae168a6d",
+      "afterBlob": "456c8d98af9f94d8ddbc2d2615bef16aae168a6d",
+      "bytes": 31121,
+      "unchanged": true
+    },
+    {
+      "path": "scripts/native-join-completion.py",
+      "beforeBlob": "4beb5f6cf1e6c9328eeb5788c7e25c3185b87e63",
+      "afterBlob": "4beb5f6cf1e6c9328eeb5788c7e25c3185b87e63",
+      "bytes": 25432,
+      "unchanged": true
+    },
+    {
+      "path": "skills/implementaudit/references/work-graph-contract.md",
+      "beforeBlob": "8a84ed0afc9d050f4c591de82e1f58f57c65f4b3",
+      "afterBlob": "8a84ed0afc9d050f4c591de82e1f58f57c65f4b3",
+      "bytes": 7038,
+      "unchanged": true
+    },
+    {
+      "path": "skills/implementaudit/references/continuity.md",
+      "beforeBlob": "2bfbda656a4aa5c101db0700c2c1ee4377ce71c0",
+      "afterBlob": "2bfbda656a4aa5c101db0700c2c1ee4377ce71c0",
+      "bytes": 21266,
+      "unchanged": true
+    },
+    {
+      "path": "skills/implementaudit/references/child-agents.md",
+      "beforeBlob": "7bbaf7bd69a6b7e9bc26c4727f6564b0eba88288",
+      "afterBlob": "7bbaf7bd69a6b7e9bc26c4727f6564b0eba88288",
+      "bytes": 19535,
+      "unchanged": true
+    },
+    {
+      "path": "skills/implementaudit/scripts/check-evidence-anchor.sh",
+      "beforeBlob": "506fd03364e97986cb1e340ea32eafed629bb363",
+      "afterBlob": "506fd03364e97986cb1e340ea32eafed629bb363",
+      "bytes": 44602,
+      "unchanged": true
+    },
+    {
+      "path": "skills/implementaudit/scripts/host-session-binding.py",
+      "beforeBlob": "96e74c5f9a9b84842e05fc46b60815c180a314cb",
+      "afterBlob": "96e74c5f9a9b84842e05fc46b60815c180a314cb",
+      "bytes": 65831,
+      "unchanged": true
+    },
+    {
+      "path": "skills/implementaudit/scripts/host-stop-interlock.py",
+      "beforeBlob": "6ad4b94225727ba2a5cedb0f09d62760788e21a4",
+      "afterBlob": "6ad4b94225727ba2a5cedb0f09d62760788e21a4",
+      "bytes": 35420,
+      "unchanged": true
+    },
+    {
+      "path": "skills/audit-state/SKILL.md",
+      "beforeBlob": "d9d5a0dccb8a7b0b045088bdaf7318c32e2ba989",
+      "afterBlob": "d9d5a0dccb8a7b0b045088bdaf7318c32e2ba989",
+      "bytes": 3858,
+      "unchanged": true
+    },
+    {
+      "path": "skills/audit-assess/SKILL.md",
+      "beforeBlob": "4c6c047ea86b76263e2f7768d93eda01f6e2a358",
+      "afterBlob": "4c6c047ea86b76263e2f7768d93eda01f6e2a358",
+      "bytes": 2039,
+      "unchanged": true
+    },
+    {
+      "path": "skills/audit-implement/SKILL.md",
+      "beforeBlob": "610cf26fcf1a98ddda9c2a3c5fbc260eb14678d2",
+      "afterBlob": "610cf26fcf1a98ddda9c2a3c5fbc260eb14678d2",
+      "bytes": 6072,
+      "unchanged": true
+    },
+    {
+      "path": "skills/audit-andon/SKILL.md",
+      "beforeBlob": "fb0906e2d66c5cd918dae1de571f40245d787be5",
+      "afterBlob": "fb0906e2d66c5cd918dae1de571f40245d787be5",
+      "bytes": 2950,
+      "unchanged": true
+    },
+    {
+      "path": "skills/implementaudit/references/repo-state-comparison.md",
+      "beforeBlob": "2c2ed7f53c6082d20893dcbc40fdbc0c176703e8",
+      "afterBlob": "2c2ed7f53c6082d20893dcbc40fdbc0c176703e8",
+      "bytes": 51601,
+      "unchanged": true
+    }
+  ]
+}

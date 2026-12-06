@@ -1,0 +1,21 @@
+{
+  "rows": 70,
+  "unique_rows": 70,
+  "row_identity_exact": true,
+  "all_observation_payloads_equal": true,
+  "no_actor_record_mismatch": true,
+  "no_actor_stream_mismatch": true,
+  "request_context_matches": true,
+  "original_judge_unchanged": true,
+  "predecessor_changes_only_archived_subject_effects": true,
+  "actor_source_binding_mismatches": [],
+  "current_addendum_seal": {
+    "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/current-addendum/SEAL.json",
+    "bytes": 23699,
+    "sha256": "18ce61c9f690f63102996a90b5ace4710ed1e2d60f9c4c55891ff5d58c747541"
+  },
+  "current_addendum_payload_mismatches": [],
+  "exact_prefix_suffix": true,
+  "requirements_count": 6,
+  "native_product_repairs_warranted": 0
+}

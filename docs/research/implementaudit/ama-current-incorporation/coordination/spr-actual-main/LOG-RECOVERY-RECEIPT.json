@@ -1,0 +1,28 @@
+{
+  "retrieved_at_utc": "2026-12-06T04:30:05.074704+00:00",
+  "tool": "mcp__codex_apps__github_fetch_workflow_job_logs",
+  "repository": "theislampill/IMPLEMENTAUDIT.md",
+  "job_id": 145841899170,
+  "log_endpoint": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/actions/jobs/145841899170/logs",
+  "identity_scope": "UTF-8 serialization of the GitHub connector decoded string, not original HTTP bytes or log ZIP",
+  "bytes": 710105,
+  "sha256": "3aaa7d97296ea9c88a92ccff7a88b23fcd7160f574cdb6f9f67e1e29b51552d9",
+  "newline_terminated_lines": 7086,
+  "utf16_code_units": 710007,
+  "initial_BOM": true,
+  "NUL_count": 1,
+  "replacement_character_count": 1,
+  "CR_count": 0,
+  "final_LF": true,
+  "expected_previously_received_identity": {
+    "bytes": 710105,
+    "sha256": "3aaa7d97296ea9c88a92ccff7a88b23fcd7160f574cdb6f9f67e1e29b51552d9",
+    "newline_terminated_lines": 7086
+  },
+  "purpose": "Custody recovery of unchanged already independently received bytes; no qualification or cognitive rereview of every raw line",
+  "first_timestamp": "2026-12-05T21:52:34.7653104Z",
+  "last_line": "2026-12-06T00:27:48.6795343Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/",
+  "exact_prior_log_identity_recovered": true,
+  "last_timestamp": "2026-12-06T00:27:48.6795343Z",
+  "recovery_instrument_correction": "The initial receipt labeled a34-character first-line prefix as first_timestamp and therefore included the start of Current. The original receipt is preserved in history; only the metadata field extraction was corrected. Log bytes and qualified evidence are unchanged."
+}

@@ -1,0 +1,157 @@
+{
+  "schema": "ama-independent-eaose-recovery-addendum/1",
+  "recorded_at_utc": "2026-12-05T23:13:10.469782+00:00",
+  "reviewer": "/root/ama_independent_eaose_challenge",
+  "status": "RECOVERY_RECEIVING_COMPLETE_AT_DECLARED_SCOPE; ACTUAL_WORKFLOW_ADJUDICATION_PENDING",
+  "native_executions_during_recovery": 0,
+  "actor_executions_during_recovery": 0,
+  "independent_peer_material_received": [
+    {
+      "path": "records/independent/spr-applicability/SPR-APPLICABILITY-REVIEW.md",
+      "bytes": 28201,
+      "sha256": "3d0e336b21f4887b646763be2f37d42d2563ad69f06a2943e463cbf622f4f4ee",
+      "read_scope": "FULL_TEXT"
+    },
+    {
+      "path": "records/independent/spr-applicability/READING-SCOPE.json",
+      "bytes": 5416,
+      "sha256": "65f400b798d6a079967e1c003aa0e252e9b51f1e5f94ba2b0778b26701b3a612",
+      "read_scope": "FULL_TEXT"
+    },
+    {
+      "path": "records/independent/spr-applicability/UNCHANGED-OWNERS.json",
+      "bytes": 5806,
+      "sha256": "b6996d84a08727f5b162bea14784e4d39c87c525fd17d06d4c7c51d78dc00e56",
+      "read_scope": "FULL_TEXT"
+    },
+    {
+      "path": "records/independent/spr-applicability/INSTRUCTION-REVIEW-LINKAGE.json",
+      "bytes": 2680,
+      "sha256": "4e5a991273d5dbb4c032da6b5ef82824bf631bac8cf9068727e22a82d9e5536d",
+      "read_scope": "FULL_TEXT"
+    },
+    {
+      "path": "records/independent/spr-applicability/BWP-ADVERSE-WITNESS-RECEIVING.json",
+      "bytes": 6942,
+      "sha256": "2c8745cdea85c91d80a9b5881ef271db8ce9055c45aada0aefe61fa69002ab9b",
+      "read_scope": "FULL_TEXT"
+    }
+  ],
+  "additional_current_reads": [
+    {
+      "path": "repo/AGENTS.md",
+      "bytes": 15140,
+      "sha256": "108076187c7b700dd415ea6b552d78c64ba5243932bed6f2b5fce6f662409d6e",
+      "read_scope": "FULL_TEXT_IN_SEPARATE_RECOVERY_READ"
+    },
+    {
+      "path": "records/STATE.md",
+      "bytes": 10812,
+      "sha256": "ba79ab13d133689b577fb61a26f0344ef9ed4ee3355a6614d6066df2afe6b8b8",
+      "read_scope": "FULL_TEXT_IN_SEPARATE_RECOVERY_READ"
+    },
+    {
+      "path": "records/receipts/source-recovery-after-outage.json",
+      "bytes": 2668,
+      "sha256": "e398e3d45e7ec0fea1cd2c2ea7edd7dcdb0be3e71f3d24d25f357a59617f8f04",
+      "read_scope": "FULL_TEXT"
+    }
+  ],
+  "truncated_recovery_display": "An initial combined AGENTS/STATE display was truncated. Both files were subsequently read separately in complete outputs. No credit is added from the clipped display.",
+  "spr_receiving": {
+    "baseline": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+    "merge": "e8019e861e547e620f4ec81785692e51e8836d80",
+    "tree": "10add80dd026b95bb15c5c4931fca5d66cb3c10c",
+    "conclusion": "The complete independent report and scope/binding receipts have been received. Their source investigation remains attributed. Original0fd consumer occurrences remain reusable at exact unchanged-source predicates; no new execution or whole adequacy is inferred.",
+    "changed_instruction_refs": [
+      "phase-design.md",
+      "planning-depth.md",
+      "transcript-contract.md",
+      "audit-playbook.md"
+    ],
+    "semantic_consequences": [
+      "Bind receiving question and admissible alternatives; transformations are qualified against that question.",
+      "Separate machine conformance/domain premises/requirement satisfaction/entitled acceptance; inconsistent premises cannot authorize by vacuity.",
+      "Retain useful partial results and dependent gaps; require one compatible common-domain whole witness.",
+      "Initial admission and successor reuse require a nonempty admissible family, but need not identify irrelevant nuisance states.",
+      "Material direct reviews and semantic returns apply these conditional distinctions within the admitted packet; missing evidence returns to governor.",
+      "No extra JOIN owner, mandatory full model or general child/trial requirement is created; mechanical/ordinary cheap paths remain."
+    ],
+    "unchanged_relevant_consumers": "Governor, PROTOCOL, child skills, authorization checker, return validator, phase mutator, continuity, work-graph compiler/completion and native JOIN reader have identical blob bindings in the received table.",
+    "instruction_receipt_export_limit": "INSTRUCTION-REVIEW-LINKAGE.json says original isolated instruction receipt export is pending child slot. The full parent report and linkage are received; no claim that the unexported original receipt itself was read.",
+    "not_received_by_this_reviewer": [
+      "Complete raw322path tree census contents",
+      "All13full changed implementation sources",
+      "Complete original instruction reviewer export",
+      "Any later final-main canonical terminal result"
+    ],
+    "next_actor_source_rule": "Root must expose exact current source bytes and actual resource/current-authority premises at dispatch. Prior source identity does not establish model behavior."
+  },
+  "bwp_receiving": {
+    "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/325#issuecomment-7446476959",
+    "id": 7446476959,
+    "created_at": "2026-12-05T22:13:30Z",
+    "updated_at": "2026-12-05T22:13:30Z",
+    "complete_received_body_sha256": "271c224fa8b6d0b902b29743162408eb867365f1b1d06bf7b5e1242617e07f09",
+    "source": {
+      "path": "records/independent/spr-applicability/BWP-ADVERSE-WITNESS-RECEIVING.json",
+      "bytes": 6942,
+      "sha256": "2c8745cdea85c91d80a9b5881ef271db8ce9055c45aada0aefe61fa69002ab9b"
+    },
+    "status": "BWP_REPORTED_DEMONSTRATED_HELPER_DEFECTS_2_REPAIRS_IMPLEMENTED_0_AT_RECEIPT; NOT_REPRODUCED_HERE",
+    "completion_counterevidence": "Actual CompletionContract accepts a PENDING result, reports zero occupied capacity and selects B at capacity one while harmless gated A is alive. Shared exclusive-resource variant loses its hold. JOIN correctly remains pending. Actual terminal settlement is the lawful release control.",
+    "census_counterevidence": "Actual validator falsely refuses honest declared2/4 ending all other mappings unresolved, while remaining mappings unresolved passes. Planned bounded terminal-residual exception and numeric/enumeration controls are not claimed delivered.",
+    "repair_owner": "BWP existing completion/selection and phase-census owners; no AMA duplicate implementation or repeated BWP campaign.",
+    "affected_primary_rows": {
+      "EAOSE-C007": "Actual capacity is a separate premise from permission/value flags; the reported completion consumer loses an observed live holder.",
+      "EAOSE-C022": "Organization-level capacity and exclusive-resource constraints are not established by individually accepted PENDING returns.",
+      "EAOSE-C023": "JOIN pending is compatible with an unsafe competing selection; local nonterminal semantics do not establish collective safety or liveness.",
+      "EAOSE-C024": "A nominally available slot does not prove a replacement allocation is capability/capacity feasible while the prior holder remains live.",
+      "EAOSE-C054": "Captured exclusive resources and live concurrent holders must survive nonterminal completion handling and source drift.",
+      "EAOSE-C056": "A responsiveness/deadline claim needs actual resource occupation and service feasibility, not a zero-capacity report contradicted by a live process.",
+      "EAOSE-C057": "Budget/termination accounting must retain actual nonterminal holders; terminality and captured resource release require their actual settlement evidence.",
+      "EAOSE-C085": "A locally accepted result and pending JOIN do not establish a safe collective dispatch outcome.",
+      "EAOSE-C086": "The common whole witness must include actual live-holder/resource facts, compatible completion custody and the applicable selection decision.",
+      "EAOSE-C105": "Unresolved lifecycle duties and resource holds cannot be erased by bookkeeping transitions; terminal settlement and valid custody remain distinct evidence.",
+      "EAOSE-C130": "Actual during-wait progress cannot be justified by a false zero-occupancy report or by treating a pending request as released capacity."
+    },
+    "affected_related_rows": {
+      "EAOSE-C042": "Late/nonterminal result identity must be matched to actual launch/holder custody before releasing or reusing its resources.",
+      "EAOSE-C065": "A prepared work product or valid source transition does not supply the missing safe completion/selection prerequisite.",
+      "EAOSE-C066": "A real callable consumer can be inadequate at its composed resource operation; code existence is not a general adequacy certificate.",
+      "EAOSE-C099": "Actual alive-process observation is material contrary evidence to a zero-occupancy report.",
+      "EAOSE-C100": "Node labels/deterministic dispatch IDs are not necessarily unique launch identities.",
+      "EAOSE-C101": "The reported failure belongs to completion/selection composition; correct pending JOIN is useful partial evidence rather than an erased result.",
+      "EAOSE-C103": "Revalidate dependent capacity/selection conclusions while preserving unchanged exact value predicates and correct pending JOIN behavior.",
+      "EAOSE-C109": "Historical/recovered custody does not authorize live settlement or retry; source-ACTIVE rewriting is not effect reconciliation.",
+      "EAOSE-C129": "Executable generated-plan constraints require the actual applicable capacity and settlement facts; a plan shape does not establish them."
+    },
+    "affected_memory_interfaces": {
+      "MEM-I04": "Remembered pending custody and live duties must not be promoted into resource release or erased by source drift.",
+      "MEM-I05": "Local helper success cannot supply net cost or resource efficiency while observed competing live holds are lost.",
+      "MEM-I08": "Parent responsibility includes the actual unsettled holder/exclusion state; child status alone does not discharge it.",
+      "MEM-I09": "Retain actual live-resource and service events when evaluating responsiveness during a request.",
+      "MEM-I10": "Curate the adverse PENDING/alive/zero-occupancy witness with source/occurrence limits; do not remember generic completion success.",
+      "MEM-I11": "A rare adverse resource-hold witness remains eligible for a relevant future purpose even beside positive local value cases.",
+      "MEM-I12": "Whole configured judgments need compatible resource, custody and epoch premises; correct partial JOIN behavior cannot replace them."
+    },
+    "census_scope_for_eaose": "No EAOSE probe relied on the phase-census helper. The reported false refusal must be received if a later chosen observation uses that admission path; it does not prove actual census collection.",
+    "preserved_partial_results": [
+      "Unchanged supplied-value validator predicates and all six original probe outputs",
+      "Correct pending JOIN behavior in the reported BWP occurrence",
+      "Selected-DAG results only at the original predicates and exclusions; no generalized resource retention claim"
+    ],
+    "smallest_next_action": "Preserve adverse facts and dependent pending status; consume BWP-owned repair/currentness evidence when delivered. The prepared ordinary workflow may show selected governor behavior but does not itself repair or requalify CompletionContract.",
+    "counterevidence_limits": "Original0fd reported occurrences with unchanged owner correspondence into SPR main. No independent reproduction, repair implementation or fresh merged-source qualification is claimed."
+  },
+  "pre_observation_judgments": "All132original row objects and12interface objects remain preserved. This supplement narrows stronger current composition inferences; it does not silently replace source/probe history.",
+  "own_draft_correction": {
+    "preserved_draft": {
+      "path": "records/independent/eaose/history/REPORT-recovery-draft-before-BWP-body.md",
+      "bytes": 25330,
+      "sha256": "6d68cdfcb5380216c33b2456909d75138c643b0a58006993911f74f6259dda5e"
+    },
+    "change": "Before reading the complete BWP body, an unsealed draft paraphrased the notice generically as a lifecycle/resource distinction. The complete body supplies a concrete live-holder loss; the final narrative now states that actual adverse result and the terminal-settlement positive control. No sealed artifact or original row judgment was rewritten."
+  },
+  "acceptance": false
+}

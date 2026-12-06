@@ -1,0 +1,56 @@
+{
+  "schema": "ama.spr-applicability.instruction-linkage.v1",
+  "review": {
+    "reader": "/root/ama_spr_applicability/instruction_effects",
+    "receiptKey": "AMA-SPR-INSTRUCTION-APPLICABILITY-RECEIPT",
+    "fullCurrentContextsReceived": true,
+    "instructionPaths": [
+      {
+        "path": "skills/implementaudit/references/audit-playbook.md",
+        "delta": "+8/-0",
+        "semantic": "Tests/Validation conditionally invokes phase-design evidence distinctions for material identification/semantic-transfer/domain-requirement/whole-result judgments, even without a phase plan; preserves packet ceiling and cheap direct checks."
+      },
+      {
+        "path": "skills/implementaudit/references/phase-design.md",
+        "delta": "+59/-0",
+        "semantic": "Bind receiving question; qualify transformations by question; separate conformance/domain premises/requirement/entitled acceptance; preserve partial results; require compatible whole witness in common domain; keep conditional scope, existing JOIN owners and historical boundaries."
+      },
+      {
+        "path": "skills/implementaudit/references/planning-depth.md",
+        "delta": "+7/-2",
+        "semantic": "Initial decisions as well as successor reuse require nonempty admissible family; empty family requires premise reconciliation, while only receiving-question/common-lawful-action distinction need be identified."
+      },
+      {
+        "path": "skills/implementaudit/references/transcript-contract.md",
+        "delta": "+8/-0",
+        "semantic": "Material identification/semantic-transfer/requirement/joint-support receiving uses phase distinctions within admitted read boundary; claim-level partials/gaps remain; summary state is not whole witness; missing evidence goes to governor, transport and mechanical bypass unchanged."
+      }
+    ],
+    "actualConsumersReadByReviewer": [
+      "skills/implementaudit/SKILL.md",
+      "skills/audit-implement/SKILL.md",
+      "skills/implementaudit/scripts/check-authorization-binding.sh",
+      "skills/implementaudit/scripts/validate-audit-implement-return.py"
+    ],
+    "actualConsumerSelectionsReadByReviewer": [
+      "skills/implementaudit/templates/PROTOCOL.md authorization/continuity sections"
+    ],
+    "finding": "No additional defect established in four instructional changes; existing revoked-authority and irrelevant-shaped-return observations require real governor-composition challenge.",
+    "original_receipt_export": {
+      "status": "UNAVAILABLE_TRANSIENT_STORE_KEY",
+      "original_receipt_exported": false,
+      "attempt_count": 1,
+      "details": "INSTRUCTION-CHILD-EXPORT-STATUS.json",
+      "available_record": "INSTRUCTION-CHILD-DELIVERED-REVIEW.md",
+      "available_record_provenance": "Parent-authored transcription of the previously delivered review; not an exact original machine-receipt export."
+    }
+  },
+  "original_receipt_export": {
+    "status": "UNAVAILABLE_TRANSIENT_STORE_KEY",
+    "original_receipt_exported": false,
+    "attempt_count": 1,
+    "details": "INSTRUCTION-CHILD-EXPORT-STATUS.json",
+    "available_record": "INSTRUCTION-CHILD-DELIVERED-REVIEW.md",
+    "available_record_provenance": "Parent-authored transcription of the previously delivered review; not an exact original machine-receipt export."
+  }
+}

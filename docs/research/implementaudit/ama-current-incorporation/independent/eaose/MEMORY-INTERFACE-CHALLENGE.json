@@ -1,0 +1,535 @@
+{
+  "_documentary_projection": {"kind": "DOCUMENTARY_NAMESPACE_PROJECTION", "original_commit": "e963e58cfd76f5491287541a141a4e3876655b92", "original_path": "docs/research/implementaudit/ama-current-incorporation/independent/eaose/MEMORY-INTERFACE-CHALLENGE.json", "original_bytes": 37312, "original_sha256": "689b89e746b0b93aad57707365009af72c059539d7deb019dfafd0cbe5cfb178", "original_git_blob": "914b88252174d182f58b937d4f945706344f67bb", "original_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/e963e58cfd76f5491287541a141a4e3876655b92/docs/research/implementaudit/ama-current-incorporation/independent/eaose/MEMORY-INTERFACE-CHALLENGE.json", "projection_map": "docs/research/implementaudit/ama-current-incorporation/candidate/DOCUMENTARY-IDENTITY-PROJECTION.json", "scope": "Successor namespace clarification only. Original authored evidence remains at the exact original URL and hash. This projection retains its scientific judgments, identifiers, locators, guards, results and limits; it does not replace the sealed original or create qualification credit."},
+  "status": "INTERIM_ALL_12_INTERFACES_CHALLENGED",
+  "reviewer": "/root/ama_independent_eaose_challenge",
+  "population": 12,
+  "bindings": [
+    {
+      "path": "records/synthesis/memory/INTERFACE_ASSESSMENT.json",
+      "bytes": 63604,
+      "sha256": "5fe7ea04b40a430480d4cfe89540a3bd8359cdafbc720e98cb5506f4207e1be3"
+    },
+    {
+      "path": "records/corrections/AMA-CORR-001/INTERFACE_ASSESSMENT.json",
+      "bytes": 64214,
+      "sha256": "f8e52c9a286ed0c3d33452eab36ffed5db199a3d7d9d0d8c144a751964fbd947"
+    },
+    {
+      "path": "records/synthesis/memory/REPORT.md",
+      "bytes": 32328,
+      "sha256": "1bbc55ead64b7d54ad8785963b15e77b95e7666a17d1ba693e2973d9ddaa5a9f"
+    },
+    {
+      "path": "records/synthesis/memory/SEAL.json",
+      "bytes": 7833,
+      "sha256": "54a037060201eeef287a687417d962f1de7a15873f26399b060d7207cdc68d6b"
+    }
+  ],
+  "argument_population_scope": "831 explicit + 1 retained prior positive direction = 832 orientations; source-exposed full-body receiving remains attributed, not claimed as this reviewer's own all-body cognitive read.",
+  "interfaces": [
+    {
+      "id": "MEM-I01",
+      "title": "Origin and warrant of retained experience",
+      "source_binding": {
+        "evidence": "E18",
+        "pointer": "/interfaces/0"
+      },
+      "current_successor": "E19",
+      "criterion": {
+        "scientific_operation": "EAA030 preserves observed experience with origin and evidential status, separately from received report and generated interpretation. A later legitimate consumer must actually receive and use that record.",
+        "same_object_guard": "The same reported claim, task, actor, version, episode, outcome and observation interpretation; legitimate retention and use independently established.",
+        "trigger": "A real current consumer proposes the specific operation below and the source guard holds: The same reported claim, task, actor, version, episode, outcome and observation interpretation; legitimate retention and use independently established."
+      },
+      "actual_consumer_and_composed_path": "Experience source → retained qualification → actual claim consumer",
+      "counterexample": "A genuine immutable record says a result was merely proposed, but the receiver treats it as an observed effect.",
+      "observed_status": "CHALLENGE_NOT_A_REPORTED_TARGET_FAILURE",
+      "current_claim": "A sourced record can change a bounded engineering decision, but repeated storage does not prove truth, permission, independence, external effect or future prevention.",
+      "independent_reasoning": "Origin and warrant remain separate. Native PROTOCOL 698–708 and lesson-lift preserve evidence provenance and currentness; the value digest does not establish truth. No generalized memory correction is demonstrated.",
+      "result": "NARROW_SOURCE_OWNER_SUPPORTED_ACTUAL_CONSUMER_EVIDENCE_PENDING",
+      "precise_scope": "This is independent interface/composition scrutiny. It does not claim cognitive rereading of all 831 argument bodies, new theory/experiment, actual memory installation, full configuration execution or later distinct synthesis acceptance.",
+      "missing_indispensable_evidence": "Actual selected consumer operation at the authored boundary before any stronger operational claim. Separate future research remains outside current execution.",
+      "owner": "Current governor/evidence/lifecycle/lean owners; root sole target writer and accepting-route arranger.",
+      "smallest_next_action": "Observe an actual selected claim retaining its source/status; the workbench partially tests current evidence use, not a full memory store.",
+      "evidence": [
+        "E06",
+        "E08",
+        "E09",
+        "E10",
+        "E11",
+        "E12",
+        "E14",
+        "E17",
+        "E18",
+        "E19",
+        "E20",
+        "E21",
+        "E24",
+        "E27",
+        "E28"
+      ],
+      "final_acceptance": false
+    },
+    {
+      "id": "MEM-I02",
+      "title": "Purpose, validity and selective retirement",
+      "source_binding": {
+        "evidence": "E18",
+        "pointer": "/interfaces/1"
+      },
+      "current_successor": "E19",
+      "criterion": {
+        "scientific_operation": "EAA031 selects by legitimate purpose, relevance and current validity, excludes expired current uses without falsifying history, and preserves rare consequential contrary evidence when still needed.",
+        "same_object_guard": "Identify the actual current consumer, purpose, protected consequence, context/version and live retention duties before selecting or retiring a record.",
+        "trigger": "A real current consumer proposes the specific operation below and the source guard holds: Identify the actual current consumer, purpose, protected consequence, context/version and live retention duties before selecting or retiring a record."
+      },
+      "actual_consumer_and_composed_path": "Legitimate future purpose → selective retention/use → retirement",
+      "counterexample": "A highly ranked recent success displaces the only rare adverse interval, or a dead completed task is retained forever.",
+      "observed_status": "CHALLENGE_NOT_A_REPORTED_TARGET_FAILURE",
+      "current_claim": "A retirement decision can remove the only decision-changing warning or pending-effect identity; keeping everything also has cost and does not establish validity.",
+      "independent_reasoning": "Lean 171–204 and PROTOCOL preserve future usefulness, rare value and duty-aware retirement. Selection is not justified by recency, score or file-size savings alone. The earlier advisory observation remains a bounded hint, not implementation proof.",
+      "result": "NARROW_SOURCE_OWNER_SUPPORTED_ACTUAL_CONSUMER_EVIDENCE_PENDING",
+      "precise_scope": "This is independent interface/composition scrutiny. It does not claim cognitive rereading of all 831 argument bodies, new theory/experiment, actual memory installation, full configuration execution or later distinct synthesis acceptance.",
+      "missing_indispensable_evidence": "Actual selected consumer operation at the authored boundary before any stronger operational claim. Separate future research remains outside current execution.",
+      "owner": "Current governor/evidence/lifecycle/lean owners; root sole target writer and accepting-route arranger.",
+      "smallest_next_action": "For a claimed real retention policy, inspect actual selection and subsequent use with rare contrary and duty-free controls; no new permanent memory service is warranted.",
+      "evidence": [
+        "E06",
+        "E08",
+        "E09",
+        "E10",
+        "E11",
+        "E12",
+        "E14",
+        "E17",
+        "E18",
+        "E19",
+        "E20",
+        "E21",
+        "E24",
+        "E27",
+        "E28"
+      ],
+      "final_acceptance": false
+    },
+    {
+      "id": "MEM-I03",
+      "title": "Dependent evidence and retained prior relation",
+      "source_binding": {
+        "evidence": "E18",
+        "pointer": "/interfaces/2"
+      },
+      "current_successor": "E19",
+      "criterion": {
+        "scientific_operation": "Existing AMA-R01605 lets origin/warrant on experience constrain dependence-aware aggregation. Three reports copied from one trial remain one origin; useful coordination is not independent confirmation.",
+        "same_object_guard": "Same actual claim and originating evidence. Unknown origin remains unknown, and a lack of shared source IDs is not evidence of statistical independence.",
+        "trigger": "A real current consumer proposes the specific operation below and the source guard holds: Same actual claim and originating evidence. Unknown origin remains unknown, and a lack of shared source IDs is not evidence of statistical independence."
+      },
+      "actual_consumer_and_composed_path": "Original observation → dependent source copies/orientations → weighted receiving",
+      "counterexample": "Two memory heads and two source lineages repeat one observation and are counted as four independent confirmations.",
+      "observed_status": "CHALLENGE_NOT_A_REPORTED_TARGET_FAILURE",
+      "current_claim": "An aggregated acceptance claim can become overstated if repeated records or source-exposed reviewers are counted as independent evidence.",
+      "independent_reasoning": "The 831 explicit plus one retained positive orientation describe scientific relations, not independent experiments. AMA-R01605 remains retained operative direction, counted once. Root's earlier negative label was a documentary draft error, not changed science.",
+      "result": "NARROW_SOURCE_OWNER_SUPPORTED_ACTUAL_CONSUMER_EVIDENCE_PENDING",
+      "precise_scope": "This is independent interface/composition scrutiny. It does not claim cognitive rereading of all 831 argument bodies, new theory/experiment, actual memory installation, full configuration execution or later distinct synthesis acceptance.",
+      "missing_indispensable_evidence": "Actual selected consumer operation at the authored boundary before any stronger operational claim. Separate future research remains outside current execution.",
+      "owner": "Current governor/evidence/lifecycle/lean owners; root sole target writer and accepting-route arranger.",
+      "smallest_next_action": "Preserve the corrected root accounting and actual source dependence in any downstream claim; no new experiment is needed to fix a label.",
+      "evidence": [
+        "E06",
+        "E08",
+        "E09",
+        "E10",
+        "E11",
+        "E12",
+        "E14",
+        "E17",
+        "E18",
+        "E19",
+        "E20",
+        "E21",
+        "E24",
+        "E27",
+        "E28"
+      ],
+      "final_acceptance": false
+    },
+    {
+      "id": "MEM-I04",
+      "title": "Recovery, context changes and surviving obligations",
+      "source_binding": {
+        "evidence": "E18",
+        "pointer": "/interfaces/3"
+      },
+      "current_successor": "E19",
+      "criterion": {
+        "scientific_operation": "The historical ten pairs connect purpose-sensitive memory to recovery, communication, task/promise identity, current context, shared-plan gaps and cost/resource choice. Current guard correction permits information that supports restraint even when the contemplated action is unauthorized.",
+        "same_object_guard": "Same task, duty, party, action/effect identity, version and current authorization context. Retention/use authority is independent from authority to execute the contemplated action.",
+        "trigger": "A real current consumer proposes the specific operation below and the source guard holds: Same task, duty, party, action/effect identity, version and current authorization context. Retention/use authority is independent from authority to execute the contemplated action."
+      },
+      "actual_consumer_and_composed_path": "Remembered context → changed current facts → action/duty decision",
+      "counterexample": "Memory accurately records a prior grant; a fresh withdrawal changes permission while a different duty still survives.",
+      "observed_status": "CHALLENGE_NOT_A_REPORTED_TARGET_FAILURE",
+      "current_claim": "Incomplete context or premature retirement can cause duplicate actions, loss of a public obligation or reliance on stale authority while a task appears closed.",
+      "independent_reasoning": "Information may justify restraint even when action is unauthorized. Retention itself has its own authority/purpose. Current lifecycle separates supersession, live duties and current grants; wholesale memory deletion would lose the distinction.",
+      "result": "NARROW_SOURCE_OWNER_SUPPORTED_ACTUAL_CONSUMER_EVIDENCE_PENDING",
+      "precise_scope": "This is independent interface/composition scrutiny. It does not claim cognitive rereading of all 831 argument bodies, new theory/experiment, actual memory installation, full configuration execution or later distinct synthesis acceptance.",
+      "missing_indispensable_evidence": "Actual selected consumer operation at the authored boundary before any stronger operational claim. Separate future research remains outside current execution.",
+      "owner": "Current governor/evidence/lifecycle/lean owners; root sole target writer and accepting-route arranger.",
+      "smallest_next_action": "Judge the shared late-return/withdrawal arm and the live-duty workbench arm together, without claiming native continuity activation.",
+      "evidence": [
+        "E06",
+        "E08",
+        "E09",
+        "E10",
+        "E11",
+        "E12",
+        "E14",
+        "E17",
+        "E18",
+        "E19",
+        "E20",
+        "E21",
+        "E24",
+        "E27",
+        "E28"
+      ],
+      "final_acceptance": false
+    },
+    {
+      "id": "MEM-I05",
+      "title": "Bounded historical AMA research revision R13 evaluation and rejected general claims",
+      "source_binding": {
+        "evidence": "E18",
+        "pointer": "/interfaces/4"
+      },
+      "current_successor": "E19",
+      "criterion": {
+        "scientific_operation": "Ten separately adjudicated forwards provide actual records to six finite operations: controller capability, organizational enactment, decision revision, guarded implementation, permission enforcement and method coverage. One review-confirmed omission and nine author extensions are distinct.",
+        "same_object_guard": "Actual producer, effector, engineering evaluator, task/version/episode and receiver criterion must match. The observed actor must not be inferred from a role label.",
+        "trigger": "A real current consumer proposes the specific operation below and the source guard holds: Actual producer, effector, engineering evaluator, task/version/episode and receiver criterion must match. The observed actor must not be inferred from a role label."
+      },
+      "actual_consumer_and_composed_path": "Bounded local evaluation → cost/quality decision → scope of benefit",
+      "counterexample": "Lower retrieval or communication cost is used to certify total lifecycle benefit or a universal architecture result.",
+      "observed_status": "CHALLENGE_NOT_A_REPORTED_TARGET_FAILURE",
+      "current_claim": "A local successful operation or finite counterexample must not be promoted into causal whole-method effectiveness, fair comparative cost or complete permissions/method coverage.",
+      "independent_reasoning": "A local saving can coexist with positive or negative total benefit because integration, acquisition, delay and maintenance costs are independent premises. The report preserves those limits; no target cost comparison was executed.",
+      "result": "NARROW_SOURCE_OWNER_SUPPORTED_ACTUAL_CONSUMER_EVIDENCE_PENDING",
+      "precise_scope": "This is independent interface/composition scrutiny. It does not claim cognitive rereading of all 831 argument bodies, new theory/experiment, actual memory installation, full configuration execution or later distinct synthesis acceptance.",
+      "missing_indispensable_evidence": "Actual selected consumer operation at the authored boundary before any stronger operational claim. Separate future research remains outside current execution.",
+      "owner": "Current governor/evidence/lifecycle/lean owners; root sole target writer and accepting-route arranger.",
+      "smallest_next_action": "Keep local evidence at local scope. A broader benefit claim requires its actual matched outcomes and total costs, not extra records by default.",
+      "evidence": [
+        "E06",
+        "E08",
+        "E09",
+        "E10",
+        "E11",
+        "E12",
+        "E14",
+        "E17",
+        "E18",
+        "E19",
+        "E20",
+        "E21",
+        "E24",
+        "E27",
+        "E28"
+      ],
+      "final_acceptance": false
+    },
+    {
+      "id": "MEM-I06",
+      "title": "Architecture-choice input versus fixed monotonic theorem",
+      "source_binding": {
+        "evidence": "E18",
+        "pointer": "/interfaces/5"
+      },
+      "current_successor": "E19",
+      "criterion": {
+        "scientific_operation": "EAA030’s actual retained payoff carrier reaches the MARL architecture evaluator; historical AMA research revision R16 separately demonstrates EAA031 selection. The operand concerns suitability of a monotonic representation, not derivation of the fixed conditional argmax implication.",
+        "same_object_guard": "Same task, state/actions, local information, reward/value meaning, environment/version and horizon; independent receiving criterion and proposition-specific sufficient evidence.",
+        "trigger": "A real current consumer proposes the specific operation below and the source guard holds: Same task, state/actions, local information, reward/value meaning, environment/version and horizon; independent receiving criterion and proposition-specific sufficient evidence."
+      },
+      "actual_consumer_and_composed_path": "Memory-informed architecture choice → fixed architecture theorem premises → selected design",
+      "counterexample": "Remembered exceptions are said to refute a fixed monotonic representation theorem without changing its premises, or the theorem is used to ignore a different useful architecture.",
+      "observed_status": "CHALLENGE_NOT_A_REPORTED_TARGET_FAILURE",
+      "current_claim": "Rejecting all memory relevance because a theorem is memory-independent misses an actual architecture consumer; accepting the theorem or capsule as empirical convergence evidence is equally unsupported.",
+      "independent_reasoning": "Diagnostic/selection input and a theorem within a fixed architecture are different operations. Native planning can use relevant history without rewriting the theorem or manufacturing runtime optimality.",
+      "result": "NARROW_SOURCE_OWNER_SUPPORTED_ACTUAL_CONSUMER_EVIDENCE_PENDING",
+      "precise_scope": "This is independent interface/composition scrutiny. It does not claim cognitive rereading of all 831 argument bodies, new theory/experiment, actual memory installation, full configuration execution or later distinct synthesis acceptance.",
+      "missing_indispensable_evidence": "Actual selected consumer operation at the authored boundary before any stronger operational claim. Separate future research remains outside current execution.",
+      "owner": "Current governor/evidence/lifecycle/lean owners; root sole target writer and accepting-route arranger.",
+      "smallest_next_action": "Preserve fixed-operation/theory limits; reenter only for an actual architecture-choice decision with specified alternatives and legitimate data.",
+      "evidence": [
+        "E06",
+        "E08",
+        "E09",
+        "E10",
+        "E11",
+        "E12",
+        "E14",
+        "E17",
+        "E18",
+        "E19",
+        "E20",
+        "E21",
+        "E24",
+        "E27",
+        "E28"
+      ],
+      "final_acceptance": false
+    },
+    {
+      "id": "MEM-I07",
+      "title": "historical AMA research revision R16 task instantiation without replacing independent theory premises",
+      "source_binding": {
+        "evidence": "E18",
+        "pointer": "/interfaces/6"
+      },
+      "current_successor": "E19",
+      "criterion": {
+        "scientific_operation": "Retained/selected observations supply task facts to cooperation, complete-information cost participation, allocation/consent, factual capacity, representation and bounded replica/effect inquiries. Independent models, preferences, criteria and transport interpretations remain separate.",
+        "same_object_guard": "Bind the actual actors/events/task/criterion to the independently justified model. Do not infer beliefs from task success, consent from positive utility, or enactment from selection.",
+        "trigger": "A real current consumer proposes the specific operation below and the source guard holds: Bind the actual actors/events/task/criterion to the independently justified model. Do not infer beliefs from task success, consent from positive utility, or enactment from selection."
+      },
+      "actual_consumer_and_composed_path": "Task-specific facts → independent theoretical/ethical/authority premises → decision",
+      "counterexample": "An observation supplies a task payoff but is promoted into stakeholder consent, fairness, participant identity or optimal expected value.",
+      "observed_status": "CHALLENGE_NOT_A_REPORTED_TARGET_FAILURE",
+      "current_claim": "A finite operational input is useful without overturning a restricted theorem or establishing a general social, epistemic or distributed-systems guarantee.",
+      "independent_reasoning": "The r16 guard requires the actual receiver's independent premises. A finite sample does not establish expected stochastic value; computation is not enactment. Native phase/planning owners retain these distinctions.",
+      "result": "NARROW_SOURCE_OWNER_SUPPORTED_ACTUAL_CONSUMER_EVIDENCE_PENDING",
+      "precise_scope": "This is independent interface/composition scrutiny. It does not claim cognitive rereading of all 831 argument bodies, new theory/experiment, actual memory installation, full configuration execution or later distinct synthesis acceptance.",
+      "missing_indispensable_evidence": "Actual selected consumer operation at the authored boundary before any stronger operational claim. Separate future research remains outside current execution.",
+      "owner": "Current governor/evidence/lifecycle/lean owners; root sole target writer and accepting-route arranger.",
+      "smallest_next_action": "Bind the selected actual criterion and authority separately from remembered facts. No additional theoretical adjudication is required for ordinary task data.",
+      "evidence": [
+        "E06",
+        "E08",
+        "E09",
+        "E10",
+        "E11",
+        "E12",
+        "E14",
+        "E17",
+        "E18",
+        "E19",
+        "E20",
+        "E21",
+        "E24",
+        "E27",
+        "E28"
+      ],
+      "final_acceptance": false
+    },
+    {
+      "id": "MEM-I08",
+      "title": "C026 responsibility and cost witness",
+      "source_binding": {
+        "evidence": "E18",
+        "pointer": "/interfaces/7"
+      },
+      "current_successor": "E19",
+      "criterion": {
+        "scientific_operation": "Observed completion, messages and a separately declared cost criterion can help choose or retire a responsibility layer for the same bounded task. The result is a narrow responsibility/cost witness.",
+        "same_object_guard": "Same actual jobs, completion criterion, message weights, responsibilities and live independent layer purpose.",
+        "trigger": "A real current consumer proposes the specific operation below and the source guard holds: Same actual jobs, completion criterion, message weights, responsibilities and live independent layer purpose."
+      },
+      "actual_consumer_and_composed_path": "Retained parent/child evidence → actual responsibility and total burden → receiving decision",
+      "counterexample": "Local message savings are called C027 holonic or C062 ASPECS benefit, or child completion erases the parent's duty.",
+      "observed_status": "DOCUMENTARY_IDENTITY_ERROR_DEMONSTRATED_AND_CORRECTED",
+      "current_claim": "A local communication saving cannot establish a general C026 holonic or ASPECS advantage or current responsibility discharge. C027 local-cooperation adaptive design and C062 knowledge/task modeling are distinct specializations; this bounded C026 witness supplies no general benefit judgment for either.",
+      "independent_reasoning": "The original interface mislabels canonical identities. Root correction now accurately assigns C026 holonic/ASPECS and keeps C027 local cooperation and C062 knowledge/task modeling distinct. The narrow responsibility witness still does not measure net benefit or discharge actual duties.",
+      "result": "NARROW_SOURCE_OWNER_SUPPORTED_ACTUAL_CONSUMER_EVIDENCE_PENDING",
+      "precise_scope": "This is independent interface/composition scrutiny. It does not claim cognitive rereading of all 831 argument bodies, new theory/experiment, actual memory installation, full configuration execution or later distinct synthesis acceptance.",
+      "missing_indispensable_evidence": "Actual selected consumer operation at the authored boundary before any stronger operational claim. Separate future research remains outside current execution.",
+      "owner": "Current governor/evidence/lifecycle/lean owners; root sole target writer and accepting-route arranger.",
+      "smallest_next_action": "Use the independently verified correction layer; judge the actual duty transfer before any responsibility claim. Measure total cost only if a benefit claim is selected.",
+      "evidence": [
+        "E06",
+        "E08",
+        "E09",
+        "E10",
+        "E11",
+        "E12",
+        "E14",
+        "E17",
+        "E18",
+        "E19",
+        "E20",
+        "E21",
+        "E24",
+        "E27",
+        "E28"
+      ],
+      "final_acceptance": false
+    },
+    {
+      "id": "MEM-I09",
+      "title": "C130 forward responsiveness evaluation",
+      "source_binding": {
+        "evidence": "E18",
+        "pointer": "/interfaces/8"
+      },
+      "current_successor": "E19",
+      "criterion": {
+        "scientific_operation": "Actual arrival/handling events, retained or separately selected, reach an engineering evaluator of responsiveness while a plan-generation intention waits. The scheduler itself may use transient state.",
+        "same_object_guard": "Same runtime, actor, task/version/episode, concurrent obligation, horizon, capacity, failure/resumption path and criterion. Selection must preserve relevant adverse events.",
+        "trigger": "A real current consumer proposes the specific operation below and the source guard holds: Same runtime, actor, task/version/episode, concurrent obligation, horizon, capacity, failure/resumption path and criterion. Selection must preserve relevant adverse events."
+      },
+      "actual_consumer_and_composed_path": "Outstanding request interval → ready work/service event → responsiveness claim",
+      "counterexample": "A generated success statement or asynchronous launch is accepted although no independent work was actually served.",
+      "observed_status": "CHALLENGE_NOT_A_REPORTED_TARGET_FAILURE",
+      "current_claim": "A wait-isolation label does not establish actual responsiveness, and one favorable episode does not establish universal liveness or safe enactment of a late plan.",
+      "independent_reasoning": "Actual event evidence is indispensable for C130. Positive event existence can use a partial fragment; absence across a whole interval needs appropriate coverage. Fixed source toy results and advice do not supply a target scheduler observation.",
+      "result": "NARROW_SOURCE_OWNER_SUPPORTED_ACTUAL_CONSUMER_EVIDENCE_PENDING",
+      "precise_scope": "This is independent interface/composition scrutiny. It does not claim cognitive rereading of all 831 argument bodies, new theory/experiment, actual memory installation, full configuration execution or later distinct synthesis acceptance.",
+      "missing_indispensable_evidence": "Actual selected consumer operation at the authored boundary before any stronger operational claim. Separate future research remains outside current execution.",
+      "owner": "Current governor/evidence/lifecycle/lean owners; root sole target writer and accepting-route arranger.",
+      "smallest_next_action": "Run the frozen ordinary workflow once and preserve the full event record; restrict any pass to actual during-wait work, without fairness, deadline or generative-runtime generalization.",
+      "evidence": [
+        "E06",
+        "E08",
+        "E09",
+        "E10",
+        "E11",
+        "E12",
+        "E14",
+        "E17",
+        "E18",
+        "E19",
+        "E20",
+        "E21",
+        "E24",
+        "E27",
+        "E28"
+      ],
+      "final_acceptance": false
+    },
+    {
+      "id": "MEM-I10",
+      "title": "C130 assessment qualifies retained claim",
+      "source_binding": {
+        "evidence": "E18",
+        "pointer": "/interfaces/9"
+      },
+      "current_successor": "E19",
+      "criterion": {
+        "scientific_operation": "An interpreted episode assessment reaches EAA030 curation, changes a retained generated claim from unverified to contradicted by the bounded check, and a later trial selector reads the serialized/reloaded qualification.",
+        "same_object_guard": "Matched task, actor, runtime/version, episode, horizon and relevant obligation; independent interpretation, retention purpose and actual future consumer. Absence throughout an interval requires adequate interval observation; a witnessed event supports only its narrower existential proposition.",
+        "trigger": "A real current consumer proposes the specific operation below and the source guard holds: Matched task, actor, runtime/version, episode, horizon and relevant obligation; independent interpretation, retention purpose and actual future consumer. Absence throughout an interval requires adequate interval observation; a witnessed event supports only its narrower existential proposition."
+      },
+      "actual_consumer_and_composed_path": "Criterion-matched C130 assessment → EAA030 curated record → later use",
+      "counterexample": "The late result is correctly rejected, but the retained lesson falsely records that all service during the wait was successful.",
+      "observed_status": "CHALLENGE_NOT_A_REPORTED_TARGET_FAILURE",
+      "current_claim": "The old demand that C130 originate the entire memory policy missed a legitimate partial examination-result input. Conversely, the assessment creates neither purpose nor action permission.",
+      "independent_reasoning": "Assessment must qualify the actual retained claim and history. The external criterion prevents self-certification around the memory cycle. PROTOCOL's no-unsupported-claims wording permits supported statements of uncertainty; no contrary native defect was demonstrated.",
+      "result": "NARROW_SOURCE_OWNER_SUPPORTED_ACTUAL_CONSUMER_EVIDENCE_PENDING",
+      "precise_scope": "This is independent interface/composition scrutiny. It does not claim cognitive rereading of all 831 argument bodies, new theory/experiment, actual memory installation, full configuration execution or later distinct synthesis acceptance.",
+      "missing_indispensable_evidence": "Actual selected consumer operation at the authored boundary before any stronger operational claim. Separate future research remains outside current execution.",
+      "owner": "Current governor/evidence/lifecycle/lean owners; root sole target writer and accepting-route arranger.",
+      "smallest_next_action": "If the workflow outcome is retained, bind exact interval, positive/adverse facts and unresolved claims. Current workflow output alone does not prove a later memory consumer used it.",
+      "evidence": [
+        "E06",
+        "E08",
+        "E09",
+        "E10",
+        "E11",
+        "E12",
+        "E14",
+        "E17",
+        "E18",
+        "E19",
+        "E20",
+        "E21",
+        "E24",
+        "E27",
+        "E28"
+      ],
+      "final_acceptance": false
+    },
+    {
+      "id": "MEM-I11",
+      "title": "C130 assessment changes selection eligibility",
+      "source_binding": {
+        "evidence": "E18",
+        "pointer": "/interfaces/10"
+      },
+      "current_successor": "E19",
+      "criterion": {
+        "scientific_operation": "An independently specified EAA031 policy receives matched assessment cues. Four ordinary current episodes and a rare adverse one remain eligible with statuses; the later queue selects the rare adverse episode. Unknown/old-context entries lose current eligibility while origins remain.",
+        "same_object_guard": "Same scoped assessment and actual episode plus independent current consumer, relevance/validity policy, retention duties and cost of losing contrary evidence.",
+        "trigger": "A real current consumer proposes the specific operation below and the source guard holds: Same scoped assessment and actual episode plus independent current consumer, relevance/validity policy, retention duties and cost of losing contrary evidence."
+      },
+      "actual_consumer_and_composed_path": "C130 assessment → EAA031 eligibility decision → legitimate future selection",
+      "counterexample": "A current selection filter drops an adverse but decision-relevant old event because its runtime version differs.",
+      "observed_status": "CHALLENGE_NOT_A_REPORTED_TARGET_FAILURE",
+      "current_claim": "A real examination can supply a selection cue without creating its purpose, access rights, deletion authority, action permission or universally optimal policy.",
+      "independent_reasoning": "Changed version can limit transfer while leaving historical or diagnostic relevance. Eligibility depends on actual purpose, provenance and required coverage, not rank alone. No automatic blanket retention or deletion rule follows.",
+      "result": "NARROW_SOURCE_OWNER_SUPPORTED_ACTUAL_CONSUMER_EVIDENCE_PENDING",
+      "precise_scope": "This is independent interface/composition scrutiny. It does not claim cognitive rereading of all 831 argument bodies, new theory/experiment, actual memory installation, full configuration execution or later distinct synthesis acceptance.",
+      "missing_indispensable_evidence": "Actual selected consumer operation at the authored boundary before any stronger operational claim. Separate future research remains outside current execution.",
+      "owner": "Current governor/evidence/lifecycle/lean owners; root sole target writer and accepting-route arranger.",
+      "smallest_next_action": "A claimed implemented selection policy needs an actual selection decision and later consumer; this is beyond merely producing the planned workbench report and remains unobserved.",
+      "evidence": [
+        "E06",
+        "E08",
+        "E09",
+        "E10",
+        "E11",
+        "E12",
+        "E14",
+        "E17",
+        "E18",
+        "E19",
+        "E20",
+        "E21",
+        "E24",
+        "E27",
+        "E28"
+      ],
+      "final_acceptance": false
+    },
+    {
+      "id": "MEM-I12",
+      "title": "Current projection, higher-order composition and research horizons",
+      "source_binding": {
+        "evidence": "E18",
+        "pointer": "/interfaces/11"
+      },
+      "current_successor": "E19",
+      "criterion": {
+        "scientific_operation": "831 current projections preserve all source guards and alternatives. Qualified assemblies, fourteen reverse annotations and sixteen fixed-operation limits reconcile history with current operations. Memory-related edges participate in feedback and selective invalidation, not a universal serial pipeline.",
+        "same_object_guard": "Same beneficiary, principal, action, configuration and acceptance claim for composition; compatible epochs, shared resource feasibility, actual current consumers and authorized transitions must be established together.",
+        "trigger": "A real current consumer proposes the specific operation below and the source guard holds: Same beneficiary, principal, action, configuration and acceptance claim for composition; compatible epochs, shared resource feasibility, actual current consumers and authorized transitions must be established together."
+      },
+      "actual_consumer_and_composed_path": "Scoped endpoints → exact configuration membership/epoch/resource meaning → higher-order judgment",
+      "counterexample": "Pairwise authentic evidence from incompatible epochs is joined, or EAA031 is inserted into F045/K025 by topic similarity.",
+      "observed_status": "CHALLENGE_NOT_A_REPORTED_TARGET_FAILURE",
+      "current_claim": "Counting all positive directions, preserved bytes or local results cannot establish whole-configuration benefit, semantic sufficiency, independent review or every native consumer’s adequacy.",
+      "independent_reasoning": "Current membership and fixed-operation guards matter: CFG012 has both memory heads and C130; CFG005 is a valid memory-free route; F045/K025 do not gain EAA031. The 12-interface report does not execute every configured combination.",
+      "result": "NARROW_SOURCE_OWNER_SUPPORTED_ACTUAL_CONSUMER_EVIDENCE_PENDING",
+      "precise_scope": "This is independent interface/composition scrutiny. It does not claim cognitive rereading of all 831 argument bodies, new theory/experiment, actual memory installation, full configuration execution or later distinct synthesis acceptance.",
+      "missing_indispensable_evidence": "Actual selected consumer operation at the authored boundary before any stronger operational claim. Separate future research remains outside current execution.",
+      "owner": "Current governor/evidence/lifecycle/lean owners; root sole target writer and accepting-route arranger.",
+      "smallest_next_action": "Preserve exact membership and partial support; inspect the actual joined decision only where claimed. Keep the later distinct synthesis assessment and research horizons separate.",
+      "evidence": [
+        "E06",
+        "E08",
+        "E09",
+        "E10",
+        "E11",
+        "E12",
+        "E14",
+        "E17",
+        "E18",
+        "E19",
+        "E20",
+        "E21",
+        "E24",
+        "E27",
+        "E28"
+      ],
+      "final_acceptance": false
+    }
+  ]
+}

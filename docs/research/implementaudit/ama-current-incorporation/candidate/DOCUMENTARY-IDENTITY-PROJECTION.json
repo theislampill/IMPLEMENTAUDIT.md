@@ -1,0 +1,326 @@
+{
+  "schema": "ama-documentary-identity-projection/1",
+  "source_commit": "e963e58cfd76f5491287541a141a4e3876655b92",
+  "failed_canonical_occurrence": "https://github.com/theislampill/IMPLEMENTAUDIT.md/actions/runs/47640942775",
+  "source_tree": "e5c308b1ea541c9d969af00b600a76d3e851957c",
+  "source_diagnostics": 67,
+  "clarified_source_lines": 62,
+  "projected_documents": 22,
+  "publisher": "Commissioned successor executor; original independent/authored judgments remain attributed to their original records.",
+  "scope": "Field-specific documentary namespace context only. Every original document is reachable with exact bytes at its immutable source URL. No runtime owner, checker, test, workflow, allocation registry, scientific finding, evidence identity, source locator, guard, result, adverse observation or qualification limitation is changed.",
+  "hash_interpretation": "Existing original/predecessor payload hashes in these records continue to bind their original source bytes, not the annotated forward views. Use each original_url for exact historical receiving; use projection_sha256 for this forward view. No sealed original is rewritten.",
+  "canonical_status": "The cited occurrence failed. A revised candidate still requires complete unchanged canonical qualification, guarded integration, actual-main qualification and separate final accepting acts.",
+  "files": [
+    {
+      "path": "docs/research/implementaudit/ama-current-incorporation/candidate/CURRENT-OPERANDS.json",
+      "original_bytes": 298350,
+      "original_sha256": "2db091045d53f0f231a0f5279ff0bf20d4ec72e206421861e90a0369d5eda99e",
+      "original_git_blob": "12ee321448922faa394615f333464c7bd095ae1c",
+      "original_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/e963e58cfd76f5491287541a141a4e3876655b92/docs/research/implementaudit/ama-current-incorporation/candidate/CURRENT-OPERANDS.json",
+      "projection_bytes": 299460,
+      "projection_sha256": "82c1b496b899ccf81a05615b4ad86d229d0b6dd75841be14168c10f003bf7e95",
+      "diagnostics": 2,
+      "clarified_lines": 2,
+      "categories": {
+        "historical_ama_research_revision_context": 2
+      }
+    },
+    {
+      "path": "docs/research/implementaudit/ama-current-incorporation/coordination/spr-actual-main/REPORT.md",
+      "original_bytes": 37910,
+      "original_sha256": "f0351255ac29823dd9ba39f9afc4138ef583cf2efc279e5e72ed57a16987bc18",
+      "original_git_blob": "68672cce5ca47a617f53e924b761e6959a29de01",
+      "original_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/e963e58cfd76f5491287541a141a4e3876655b92/docs/research/implementaudit/ama-current-incorporation/coordination/spr-actual-main/REPORT.md",
+      "projection_bytes": 38687,
+      "projection_sha256": "2ab27cc497f725532f48f7a697956e3b6ffa18798795d966e764d0c7514e66b6",
+      "diagnostics": 1,
+      "clarified_lines": 1,
+      "categories": {
+        "canonical_workorder_with_retained_legacy_alias": 1
+      }
+    },
+    {
+      "path": "docs/research/implementaudit/ama-current-incorporation/coordination/spr-terminal-review.md",
+      "original_bytes": 25093,
+      "original_sha256": "1aabc8d4e9fb1fba93ecae83fa64ff860bbde3894089ee3d0446a0a28ca21752",
+      "original_git_blob": "1380647eeaeb301bf1f23fabf37e3c60c166954e",
+      "original_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/e963e58cfd76f5491287541a141a4e3876655b92/docs/research/implementaudit/ama-current-incorporation/coordination/spr-terminal-review.md",
+      "projection_bytes": 25867,
+      "projection_sha256": "a0dc8f2208fff4511f389b8aa6291059406f7e5a4f9dfc5e1221d9f1dffa911d",
+      "diagnostics": 1,
+      "clarified_lines": 1,
+      "categories": {
+        "canonical_workorder_with_retained_legacy_alias": 1
+      }
+    },
+    {
+      "path": "docs/research/implementaudit/ama-current-incorporation/independent/eaose-workflow-adjudication/MEMORY-EVIDENCE-IMPACT.json",
+      "original_bytes": 38142,
+      "original_sha256": "09af2a32f67a0a99f24606f132850ee5cf79e8393cccd1dbfe428702580f16fb",
+      "original_git_blob": "af8c8e1902f5b768867e00631fd75d6989c4bf25",
+      "original_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/e963e58cfd76f5491287541a141a4e3876655b92/docs/research/implementaudit/ama-current-incorporation/independent/eaose-workflow-adjudication/MEMORY-EVIDENCE-IMPACT.json",
+      "projection_bytes": 39488,
+      "projection_sha256": "3e0f399a1533bf9f31eb98a00aae2eaec124f65deb4eb7feefdce8396ac16cf4",
+      "diagnostics": 7,
+      "clarified_lines": 7,
+      "categories": {
+        "historical_ama_research_revision_context": 7
+      }
+    },
+    {
+      "path": "docs/research/implementaudit/ama-current-incorporation/independent/eaose/MEMORY-INTERFACE-CHALLENGE.json",
+      "original_bytes": 37312,
+      "original_sha256": "689b89e746b0b93aad57707365009af72c059539d7deb019dfafd0cbe5cfb178",
+      "original_git_blob": "914b88252174d182f58b937d4f945706344f67bb",
+      "original_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/e963e58cfd76f5491287541a141a4e3876655b92/docs/research/implementaudit/ama-current-incorporation/independent/eaose/MEMORY-INTERFACE-CHALLENGE.json",
+      "projection_bytes": 38490,
+      "projection_sha256": "705fc5407f65e9b06c7c78caff6bb56610ca88cb68c31343cac1e2bb245bfef6",
+      "diagnostics": 3,
+      "clarified_lines": 3,
+      "categories": {
+        "historical_ama_research_revision_context": 3
+      }
+    },
+    {
+      "path": "docs/research/implementaudit/ama-current-incorporation/independent/spr-applicability/APPLICABILITY.json",
+      "original_bytes": 26687,
+      "original_sha256": "a1ac854e00220d79fada34016dda18d9d02f5de884b3cbcf59853127217e47e7",
+      "original_git_blob": "e97cd5c28ca10f512f060eda73aa6c331c0587af",
+      "original_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/e963e58cfd76f5491287541a141a4e3876655b92/docs/research/implementaudit/ama-current-incorporation/independent/spr-applicability/APPLICABILITY.json",
+      "projection_bytes": 27793,
+      "projection_sha256": "51bf5557f538f90fd456eb33200688c17edb32ca93d89667f2b8b378dee0c36b",
+      "diagnostics": 1,
+      "clarified_lines": 1,
+      "categories": {
+        "unallocated_negative_control_context": 1
+      }
+    },
+    {
+      "path": "docs/research/implementaudit/ama-current-incorporation/independent/synthesis/CONSEQUENCE-CHALLENGE-REGISTER.json",
+      "original_bytes": 25077,
+      "original_sha256": "cdc97c4c4fc28677cad26df863c708b533b928a2cca76b8d215b5f7b3e52fe7b",
+      "original_git_blob": "2f04f9bf52213416c0606e8eebbcc3505cb70a14",
+      "original_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/e963e58cfd76f5491287541a141a4e3876655b92/docs/research/implementaudit/ama-current-incorporation/independent/synthesis/CONSEQUENCE-CHALLENGE-REGISTER.json",
+      "projection_bytes": 26205,
+      "projection_sha256": "170706d968be505804c5b281daf800215cdc79e5a8d6ecd7a1f274cbd7a421d4",
+      "diagnostics": 1,
+      "clarified_lines": 1,
+      "categories": {
+        "historical_ama_research_revision_context": 1
+      }
+    },
+    {
+      "path": "docs/research/implementaudit/ama-current-incorporation/independent/synthesis/INTERFACE-CHALLENGE-REGISTER.json",
+      "original_bytes": 52540,
+      "original_sha256": "0f741050825ca3d85006b21788b02d7ee334461565cbb3f432efe14533af3a8a",
+      "original_git_blob": "3fb45e518e6edf36f55e54db11285a738cbc6826",
+      "original_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/e963e58cfd76f5491287541a141a4e3876655b92/docs/research/implementaudit/ama-current-incorporation/independent/synthesis/INTERFACE-CHALLENGE-REGISTER.json",
+      "projection_bytes": 53796,
+      "projection_sha256": "1d71377bec948891a88b23fa10715a822c6e7ded96363e293e7d768b3044572f",
+      "diagnostics": 5,
+      "clarified_lines": 5,
+      "categories": {
+        "historical_ama_research_revision_context": 5
+      }
+    },
+    {
+      "path": "docs/research/implementaudit/ama-current-incorporation/independent/synthesis/workflow-adjudication/SCOPE-IMPACTS.json",
+      "original_bytes": 184468,
+      "original_sha256": "67957efe7ed743a2b666c47495a4050a4d09b685348a5d79dd200e358f2ba03d",
+      "original_git_blob": "354b243144c4d8177c2fe17ba38e94cbe8f05488",
+      "original_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/e963e58cfd76f5491287541a141a4e3876655b92/docs/research/implementaudit/ama-current-incorporation/independent/synthesis/workflow-adjudication/SCOPE-IMPACTS.json",
+      "projection_bytes": 185640,
+      "projection_sha256": "9d9eb83bd325a081db6d918d957efa55fb2229d56e2877c3021697761720814f",
+      "diagnostics": 2,
+      "clarified_lines": 2,
+      "categories": {
+        "historical_ama_research_revision_context": 2
+      }
+    },
+    {
+      "path": "docs/research/implementaudit/ama-current-incorporation/synthesis/attribution/READ_MASK.json",
+      "original_bytes": 643265,
+      "original_sha256": "70ddebd8c617302c73e3c1f19040d6e4bc7f9dbbb21df44895ea1c2505607bc8",
+      "original_git_blob": "92c220c7121e841cc913437ff1c3f81a9461f23f",
+      "original_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/e963e58cfd76f5491287541a141a4e3876655b92/docs/research/implementaudit/ama-current-incorporation/synthesis/attribution/READ_MASK.json",
+      "projection_bytes": 644520,
+      "projection_sha256": "ffe1db3b5e87311a699b851943969a6e776cfe6cf35f615e7cc83568a690da07",
+      "diagnostics": 3,
+      "clarified_lines": 3,
+      "categories": {
+        "exact_historical_locator_with_adjacent_namespace": 1,
+        "historical_ama_research_revision_context": 1,
+        "exact_historical_filename_in_prose": 1
+      }
+    },
+    {
+      "path": "docs/research/implementaudit/ama-current-incorporation/synthesis/attribution/final-consistency.json",
+      "original_bytes": 56277,
+      "original_sha256": "4317085c4b26a80ce1d602b61348bce3b1f0eaacc82a02b3e996b2382694ea97",
+      "original_git_blob": "2ab3fa24b612514706832f3b6558433f90fb79a1",
+      "original_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/e963e58cfd76f5491287541a141a4e3876655b92/docs/research/implementaudit/ama-current-incorporation/synthesis/attribution/final-consistency.json",
+      "projection_bytes": 57478,
+      "projection_sha256": "728abaed772d6f2c6e64cdbf52c79e3b54869b6f8bfdf61f9912d7106cd0b986",
+      "diagnostics": 1,
+      "clarified_lines": 1,
+      "categories": {
+        "exact_historical_locator_with_adjacent_namespace": 1
+      }
+    },
+    {
+      "path": "docs/research/implementaudit/ama-current-incorporation/synthesis/attribution/native-owner-assessments.json",
+      "original_bytes": 137409,
+      "original_sha256": "d574ad61f68198fe554e41f61da970f5dc8f34f380a88a0e37cdb9c57ff486a7",
+      "original_git_blob": "7487a1fe9cf3de4b7d23073dc7e2c7fcb55c9943",
+      "original_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/e963e58cfd76f5491287541a141a4e3876655b92/docs/research/implementaudit/ama-current-incorporation/synthesis/attribution/native-owner-assessments.json",
+      "projection_bytes": 138556,
+      "projection_sha256": "85b1d262dbdc66c0628f8dcc78fd048f9c3f27614991247dfe57664fd2b36d1a",
+      "diagnostics": 3,
+      "clarified_lines": 3,
+      "categories": {
+        "canonical_workorder_with_retained_legacy_alias": 3
+      }
+    },
+    {
+      "path": "docs/research/implementaudit/ama-current-incorporation/synthesis/groups/GROUP-DISPOSITIONS.json",
+      "original_bytes": 1040093,
+      "original_sha256": "6cef11b9dbadb4c17ba14e176252fd3cfa6ca7e760987a8d607665bf4f9baed1",
+      "original_git_blob": "96ab9873bb21e53748e6c9229b30b3658fd0fa18",
+      "original_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/e963e58cfd76f5491287541a141a4e3876655b92/docs/research/implementaudit/ama-current-incorporation/synthesis/groups/GROUP-DISPOSITIONS.json",
+      "projection_bytes": 1041243,
+      "projection_sha256": "2c167123acfc809bc0ed00ab2dc259f58fa3c647a9686a7ed2b244d1223b119a",
+      "diagnostics": 1,
+      "clarified_lines": 1,
+      "categories": {
+        "exact_relation_array_with_adjacent_namespace": 1
+      }
+    },
+    {
+      "path": "docs/research/implementaudit/ama-current-incorporation/synthesis/groups/QUESTION-ANNOTATION-RECEIPT.json",
+      "original_bytes": 262727,
+      "original_sha256": "e0731ad9a7340edeef78f3c9dbf6d2bbb6f3de6d4028b449fbe8703228158ca0",
+      "original_git_blob": "27036eabea11468b3cb5e560706252c4870e4dda",
+      "original_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/e963e58cfd76f5491287541a141a4e3876655b92/docs/research/implementaudit/ama-current-incorporation/synthesis/groups/QUESTION-ANNOTATION-RECEIPT.json",
+      "projection_bytes": 263840,
+      "projection_sha256": "13f94cefea9137a7188d34d79d12ecd5d830fc900af592add4fa1ff38ef18b9a",
+      "diagnostics": 1,
+      "clarified_lines": 1,
+      "categories": {
+        "historical_ama_research_revision_context": 1
+      }
+    },
+    {
+      "path": "docs/research/implementaudit/ama-current-incorporation/synthesis/groups/READ_MASK.json",
+      "original_bytes": 13547,
+      "original_sha256": "d86fd62458e232d68562ce54843f2fd50bbb27a458960e2499ea81d376a5fcce",
+      "original_git_blob": "0b6d5ada8ae3bd25c64f6a1837f759c7e21c7e0a",
+      "original_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/e963e58cfd76f5491287541a141a4e3876655b92/docs/research/implementaudit/ama-current-incorporation/synthesis/groups/READ_MASK.json",
+      "projection_bytes": 14689,
+      "projection_sha256": "af807da4fc8a237d1d6b9d18d1f4c23528477f4c76d62ee647d184ce1085497d",
+      "diagnostics": 3,
+      "clarified_lines": 1,
+      "categories": {
+        "historical_ama_research_revision_context": 1
+      }
+    },
+    {
+      "path": "docs/research/implementaudit/ama-current-incorporation/synthesis/groups/REPORT.md",
+      "original_bytes": 24314,
+      "original_sha256": "0e208ee046453f0bc2f006f94eb352769d03c19783505d5dc737b4de65e4455a",
+      "original_git_blob": "9568467159a481b03dcd66060644882a5745b0d6",
+      "original_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/e963e58cfd76f5491287541a141a4e3876655b92/docs/research/implementaudit/ama-current-incorporation/synthesis/groups/REPORT.md",
+      "projection_bytes": 25124,
+      "projection_sha256": "d564e475ce80e0e5069db27d4dafadbd13dc421b2aab3d88cb2deb905604e750",
+      "diagnostics": 2,
+      "clarified_lines": 1,
+      "categories": {
+        "historical_ama_research_revision_context": 1
+      }
+    },
+    {
+      "path": "docs/research/implementaudit/ama-current-incorporation/synthesis/memory/INTERFACE_ASSESSMENT.json",
+      "original_bytes": 64214,
+      "original_sha256": "f8e52c9a286ed0c3d33452eab36ffed5db199a3d7d9d0d8c144a751964fbd947",
+      "original_git_blob": "1ea726ca7329f14fcb74609a86fb894e4fb0d55c",
+      "original_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/e963e58cfd76f5491287541a141a4e3876655b92/docs/research/implementaudit/ama-current-incorporation/synthesis/memory/INTERFACE_ASSESSMENT.json",
+      "projection_bytes": 65411,
+      "projection_sha256": "a865376d8158fe338f6d5945d42da4241bcaa919ff517121030f658ba050fb57",
+      "diagnostics": 4,
+      "clarified_lines": 4,
+      "categories": {
+        "historical_ama_research_revision_context": 4
+      }
+    },
+    {
+      "path": "docs/research/implementaudit/ama-current-incorporation/synthesis/memory/REPORT.md",
+      "original_bytes": 32328,
+      "original_sha256": "1bbc55ead64b7d54ad8785963b15e77b95e7666a17d1ba693e2973d9ddaa5a9f",
+      "original_git_blob": "edd579ba9ea318987e578ee532d72be90553e147",
+      "original_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/e963e58cfd76f5491287541a141a4e3876655b92/docs/research/implementaudit/ama-current-incorporation/synthesis/memory/REPORT.md",
+      "projection_bytes": 33501,
+      "projection_sha256": "4266f16282d99a52d0285778d0ed69d4abb022f70b7d98e16b050ae2ef3168b3",
+      "diagnostics": 12,
+      "clarified_lines": 10,
+      "categories": {
+        "historical_ama_research_revision_context": 10
+      }
+    },
+    {
+      "path": "docs/research/implementaudit/ama-current-incorporation/synthesis/memory/history/INTERFACE_ASSESSMENT-before-AMA-CORR-001.json",
+      "original_bytes": 63604,
+      "original_sha256": "5fe7ea04b40a430480d4cfe89540a3bd8359cdafbc720e98cb5506f4207e1be3",
+      "original_git_blob": "b60ed3187e8fdd3f328f13683b49369313697a57",
+      "original_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/e963e58cfd76f5491287541a141a4e3876655b92/docs/research/implementaudit/ama-current-incorporation/synthesis/memory/history/INTERFACE_ASSESSMENT-before-AMA-CORR-001.json",
+      "projection_bytes": 64857,
+      "projection_sha256": "2776ef4e31f47c7267a2ff79161c5f86d5dc5f87ab5a6c28fcd06b5e8311d605",
+      "diagnostics": 4,
+      "clarified_lines": 4,
+      "categories": {
+        "historical_ama_research_revision_context": 4
+      }
+    },
+    {
+      "path": "docs/research/implementaudit/ama-current-incorporation/synthesis/memory/parts/rows-006.json",
+      "original_bytes": 291149,
+      "original_sha256": "d9b3c6cebfe356828cf3acd5ae743bd80366d3eba8d4a920f547e72ce41ca417",
+      "original_git_blob": "edbc3bb965c101c4bfef7dc5755b0525771e5816",
+      "original_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/e963e58cfd76f5491287541a141a4e3876655b92/docs/research/implementaudit/ama-current-incorporation/synthesis/memory/parts/rows-006.json",
+      "projection_bytes": 292269,
+      "projection_sha256": "992cce0c0bd0303ffd6f270ac70e9fc39d19b3d59db237c0fb9ce0b947c7f091",
+      "diagnostics": 2,
+      "clarified_lines": 2,
+      "categories": {
+        "historical_ama_research_revision_context": 2
+      }
+    },
+    {
+      "path": "docs/research/implementaudit/ama-current-incorporation/synthesis/memory/parts/rows-022.json",
+      "original_bytes": 279235,
+      "original_sha256": "59324fd019923a37c4f806d8997cda94a18cf457122ce9a3fe9dbda6877acb7c",
+      "original_git_blob": "263d0dd38dd7cb601a530d131c87403212fb1be7",
+      "original_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/e963e58cfd76f5491287541a141a4e3876655b92/docs/research/implementaudit/ama-current-incorporation/synthesis/memory/parts/rows-022.json",
+      "projection_bytes": 280322,
+      "projection_sha256": "b4951712574716521d95b006cf6d55c9af1b0477a7c911928f29e78ae6664207",
+      "diagnostics": 1,
+      "clarified_lines": 1,
+      "categories": {
+        "historical_ama_research_revision_context": 1
+      }
+    },
+    {
+      "path": "docs/research/implementaudit/ama-current-incorporation/synthesis/memory/parts/rows-023.json",
+      "original_bytes": 226216,
+      "original_sha256": "369bdb3b546d96e4085540c99b4c554597220d21dbfd6c832c6000b950724855",
+      "original_git_blob": "4edc9f123d7b78530ed94df9f60ae0349768e00e",
+      "original_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/e963e58cfd76f5491287541a141a4e3876655b92/docs/research/implementaudit/ama-current-incorporation/synthesis/memory/parts/rows-023.json",
+      "projection_bytes": 227957,
+      "projection_sha256": "092ed9ecd4551f961fcfddaab22add80c5121e2cd2eb4135a489bc277cb956c3",
+      "diagnostics": 7,
+      "clarified_lines": 7,
+      "categories": {
+        "historical_ama_research_revision_context": 1,
+        "exact_relation_id_with_adjacent_namespace": 6
+      }
+    }
+  ]
+}

@@ -1,0 +1,211 @@
+{
+  "at_utc": "2026-12-05T23:28:35.735506+00:00",
+  "subject_head": "9e84def02b22dc8c27edfd6040ea1c3deefba35d",
+  "subject_tree": "8dcb6bb96d83883efb9b40769b662906e29b36f7",
+  "baseline": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+  "merged_spr": "e8019e861e547e620f4ec81785692e51e8836d80",
+  "status_porcelain": "?? docs/research/implementaudit/ama-current-incorporation/SOURCE-ROUTES.md\n",
+  "scope": "Exact bytes of selected owners; no execution or whole-repository semantic claim. Some files are included solely for applicability binding and are not claimed read in full.",
+  "rows": [
+    {
+      "path": "AGENTS.md",
+      "current_bytes": 15140,
+      "current_sha256": "108076187c7b700dd415ea6b552d78c64ba5243932bed6f2b5fce6f662409d6e",
+      "line_count": 306,
+      "equal_to_baseline": true,
+      "equal_to_merged_spr": true,
+      "baseline_sha256": "108076187c7b700dd415ea6b552d78c64ba5243932bed6f2b5fce6f662409d6e",
+      "merged_sha256": "108076187c7b700dd415ea6b552d78c64ba5243932bed6f2b5fce6f662409d6e"
+    },
+    {
+      "path": "skills/implementaudit/SKILL.md",
+      "current_bytes": 21248,
+      "current_sha256": "f48feeb938a21516c7757915d59e313f49911acbbb587ce0b815fb14b5610bb7",
+      "line_count": 401,
+      "equal_to_baseline": true,
+      "equal_to_merged_spr": true,
+      "baseline_sha256": "f48feeb938a21516c7757915d59e313f49911acbbb587ce0b815fb14b5610bb7",
+      "merged_sha256": "f48feeb938a21516c7757915d59e313f49911acbbb587ce0b815fb14b5610bb7"
+    },
+    {
+      "path": "skills/implementaudit/templates/PROTOCOL.md",
+      "current_bytes": 74549,
+      "current_sha256": "ecb9b576227d334d3abf6a0a72dab9bfaa73647c872cde19000cf0b0ad65b767",
+      "line_count": 1299,
+      "equal_to_baseline": true,
+      "equal_to_merged_spr": true,
+      "baseline_sha256": "ecb9b576227d334d3abf6a0a72dab9bfaa73647c872cde19000cf0b0ad65b767",
+      "merged_sha256": "ecb9b576227d334d3abf6a0a72dab9bfaa73647c872cde19000cf0b0ad65b767"
+    },
+    {
+      "path": "skills/implementaudit/scripts/check-authorization-binding.sh",
+      "current_bytes": 17837,
+      "current_sha256": "ce41e7306b7b11f5dde4844fd753ec77965ec04f15f0d8dfef4e9684a7c9d2e3",
+      "line_count": 382,
+      "equal_to_baseline": true,
+      "equal_to_merged_spr": true,
+      "baseline_sha256": "ce41e7306b7b11f5dde4844fd753ec77965ec04f15f0d8dfef4e9684a7c9d2e3",
+      "merged_sha256": "ce41e7306b7b11f5dde4844fd753ec77965ec04f15f0d8dfef4e9684a7c9d2e3"
+    },
+    {
+      "path": "skills/implementaudit/scripts/validate-audit-implement-return.py",
+      "current_bytes": 13460,
+      "current_sha256": "170699fc3571640f67223f2a80fd9ba42ecc79b498f1f14c0292c53e5b599301",
+      "line_count": 272,
+      "equal_to_baseline": true,
+      "equal_to_merged_spr": true,
+      "baseline_sha256": "170699fc3571640f67223f2a80fd9ba42ecc79b498f1f14c0292c53e5b599301",
+      "merged_sha256": "170699fc3571640f67223f2a80fd9ba42ecc79b498f1f14c0292c53e5b599301"
+    },
+    {
+      "path": "skills/implementaudit/scripts/apply-observed-mutation.sh",
+      "current_bytes": 115042,
+      "current_sha256": "0e893c6218c8105eb575630fa8fdad10ae3238b31f4fc08845b7ed540d67e590",
+      "line_count": 2709,
+      "equal_to_baseline": true,
+      "equal_to_merged_spr": true,
+      "baseline_sha256": "0e893c6218c8105eb575630fa8fdad10ae3238b31f4fc08845b7ed540d67e590",
+      "merged_sha256": "0e893c6218c8105eb575630fa8fdad10ae3238b31f4fc08845b7ed540d67e590"
+    },
+    {
+      "path": "skills/implementaudit/scripts/compile-work-graph.py",
+      "current_bytes": 261675,
+      "current_sha256": "4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265",
+      "line_count": 3776,
+      "equal_to_baseline": true,
+      "equal_to_merged_spr": true,
+      "baseline_sha256": "4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265",
+      "merged_sha256": "4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265"
+    },
+    {
+      "path": "scripts/work-graph-completion.py",
+      "current_bytes": 31121,
+      "current_sha256": "76ca102835bc6e766556e4241822d80d5aa5b5b2a18195feb6631edefdd80038",
+      "line_count": 587,
+      "equal_to_baseline": true,
+      "equal_to_merged_spr": true,
+      "baseline_sha256": "76ca102835bc6e766556e4241822d80d5aa5b5b2a18195feb6631edefdd80038",
+      "merged_sha256": "76ca102835bc6e766556e4241822d80d5aa5b5b2a18195feb6631edefdd80038"
+    },
+    {
+      "path": "skills/implementaudit/references/work-graph-contract.md",
+      "current_bytes": 7038,
+      "current_sha256": "e7b8ab734743e15e453f40984868650b04ec1f850687785de855d39edce2bb9f",
+      "line_count": 116,
+      "equal_to_baseline": true,
+      "equal_to_merged_spr": true,
+      "baseline_sha256": "e7b8ab734743e15e453f40984868650b04ec1f850687785de855d39edce2bb9f",
+      "merged_sha256": "e7b8ab734743e15e453f40984868650b04ec1f850687785de855d39edce2bb9f"
+    },
+    {
+      "path": "skills/implementaudit/references/phase-design.md",
+      "current_bytes": 31583,
+      "current_sha256": "74ec7ca108c442618f14a6c8496f54b3af90dfec67175eb53d199796a805aa44",
+      "line_count": 550,
+      "equal_to_baseline": false,
+      "equal_to_merged_spr": true,
+      "baseline_sha256": "28502d47f27007493bd7fbe8c4ed0b7d0dff1a078c785e17a9a9d58b604717d6",
+      "merged_sha256": "74ec7ca108c442618f14a6c8496f54b3af90dfec67175eb53d199796a805aa44"
+    },
+    {
+      "path": "skills/implementaudit/references/planning-depth.md",
+      "current_bytes": 28581,
+      "current_sha256": "4dafa19bedfec632b73f101532c05b0e06c2c8bf1db70cb8f918863f00a43062",
+      "line_count": 516,
+      "equal_to_baseline": false,
+      "equal_to_merged_spr": true,
+      "baseline_sha256": "d6602eb23dad1f5be7eaa81663cf2df7068d1f3fbf2a0ce0aae50d0f92fb7158",
+      "merged_sha256": "4dafa19bedfec632b73f101532c05b0e06c2c8bf1db70cb8f918863f00a43062"
+    },
+    {
+      "path": "skills/implementaudit/references/transcript-contract.md",
+      "current_bytes": 37971,
+      "current_sha256": "3a04edbf8033b589e1ffae431e3eea163125331fa7d9d248c95ce7b5f4bd446a",
+      "line_count": 650,
+      "equal_to_baseline": false,
+      "equal_to_merged_spr": true,
+      "baseline_sha256": "4d45e59ec4296ecf96d9fba1ef9e1f02d9f52c1283bfad24ec416cfd91fb2566",
+      "merged_sha256": "3a04edbf8033b589e1ffae431e3eea163125331fa7d9d248c95ce7b5f4bd446a"
+    },
+    {
+      "path": "skills/implementaudit/references/audit-playbook.md",
+      "current_bytes": 21451,
+      "current_sha256": "747afd4eb6b5ecccd3060324e487668a4eab98c54175ec6f16d53b333d1f3c98",
+      "line_count": 386,
+      "equal_to_baseline": false,
+      "equal_to_merged_spr": true,
+      "baseline_sha256": "bda7234a0c1e79b8b3f479904fcafbd72e83ed2f2a29c3936cca2faeef909a74",
+      "merged_sha256": "747afd4eb6b5ecccd3060324e487668a4eab98c54175ec6f16d53b333d1f3c98"
+    },
+    {
+      "path": "skills/implementaudit/references/child-agents.md",
+      "current_bytes": 19535,
+      "current_sha256": "7becbb9b00b0e6a065bd0c94e75b3d195c4547d7d8569b721f185966de7fa103",
+      "line_count": 356,
+      "equal_to_baseline": true,
+      "equal_to_merged_spr": true,
+      "baseline_sha256": "7becbb9b00b0e6a065bd0c94e75b3d195c4547d7d8569b721f185966de7fa103",
+      "merged_sha256": "7becbb9b00b0e6a065bd0c94e75b3d195c4547d7d8569b721f185966de7fa103"
+    },
+    {
+      "path": "skills/implementaudit/references/plan-lifecycle.md",
+      "current_bytes": 32365,
+      "current_sha256": "1e283fec5f5b78b8a5ea5bbbfedfa452df516f8a5f5bbcfbb816f54603d5a6fa",
+      "line_count": 602,
+      "equal_to_baseline": true,
+      "equal_to_merged_spr": true,
+      "baseline_sha256": "1e283fec5f5b78b8a5ea5bbbfedfa452df516f8a5f5bbcfbb816f54603d5a6fa",
+      "merged_sha256": "1e283fec5f5b78b8a5ea5bbbfedfa452df516f8a5f5bbcfbb816f54603d5a6fa"
+    },
+    {
+      "path": "skills/implementaudit/references/issue-ready-work-orders.md",
+      "current_bytes": 18210,
+      "current_sha256": "fc9bf75e9a4274af94b6df4ffc863eeae54dc096ea1422db5740b96030493b04",
+      "line_count": 304,
+      "equal_to_baseline": true,
+      "equal_to_merged_spr": true,
+      "baseline_sha256": "fc9bf75e9a4274af94b6df4ffc863eeae54dc096ea1422db5740b96030493b04",
+      "merged_sha256": "fc9bf75e9a4274af94b6df4ffc863eeae54dc096ea1422db5740b96030493b04"
+    },
+    {
+      "path": "skills/implementaudit/references/lean-operating-discipline.md",
+      "current_bytes": 22779,
+      "current_sha256": "8263fc06e6bc391e3e4affde3d3953dee4c2b24eb223f0d2cde8c807402591d2",
+      "line_count": 291,
+      "equal_to_baseline": true,
+      "equal_to_merged_spr": true,
+      "baseline_sha256": "8263fc06e6bc391e3e4affde3d3953dee4c2b24eb223f0d2cde8c807402591d2",
+      "merged_sha256": "8263fc06e6bc391e3e4affde3d3953dee4c2b24eb223f0d2cde8c807402591d2"
+    },
+    {
+      "path": "skills/implementaudit/references/continuity.md",
+      "current_bytes": 21266,
+      "current_sha256": "e5cb92461b39b70cabc333aea6c157c44d939e6727ef49d440a33a3c880d14e1",
+      "line_count": 351,
+      "equal_to_baseline": true,
+      "equal_to_merged_spr": true,
+      "baseline_sha256": "e5cb92461b39b70cabc333aea6c157c44d939e6727ef49d440a33a3c880d14e1",
+      "merged_sha256": "e5cb92461b39b70cabc333aea6c157c44d939e6727ef49d440a33a3c880d14e1"
+    },
+    {
+      "path": "skills/implementaudit/references/repo-state-comparison.md",
+      "current_bytes": 51601,
+      "current_sha256": "96542333cf84e7bdbc076481781ba7bb77a84b447644708cc813a2a4dbf234dd",
+      "line_count": 792,
+      "equal_to_baseline": true,
+      "equal_to_merged_spr": true,
+      "baseline_sha256": "96542333cf84e7bdbc076481781ba7bb77a84b447644708cc813a2a4dbf234dd",
+      "merged_sha256": "96542333cf84e7bdbc076481781ba7bb77a84b447644708cc813a2a4dbf234dd"
+    },
+    {
+      "path": "tests/native-work-graph-cases.py",
+      "current_bytes": 45112,
+      "current_sha256": "58fa5f5f5c4b6fc43e7a6d645ebe4f6a4eeda340bf3562165bcecb62a41f3043",
+      "line_count": 794,
+      "equal_to_baseline": true,
+      "equal_to_merged_spr": true,
+      "baseline_sha256": "58fa5f5f5c4b6fc43e7a6d645ebe4f6a4eeda340bf3562165bcecb62a41f3043",
+      "merged_sha256": "58fa5f5f5c4b6fc43e7a6d645ebe4f6a4eeda340bf3562165bcecb62a41f3043"
+    }
+  ]
+}

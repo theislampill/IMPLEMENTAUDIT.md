@@ -1,0 +1,66 @@
+{
+  "scope": "AMA current workorder successor receipt only; prior coordination manifest unchanged",
+  "file_count": 12,
+  "files": [
+    {
+      "path": "CURRENT-SPECIFICATION-RECEIVING.json",
+      "bytes": 5002,
+      "sha256": "47ae11559c1799b30897056b884811374990cb1c4df7479f14cb924e5ae5f074"
+    },
+    {
+      "path": "PREDECESSOR-UNCHANGED-FULL-BODY-RECEIVING.json",
+      "bytes": 2388,
+      "sha256": "aad47094ef0d6c4832497878865bcd76fe610d9f7f27e14ceb51cc045877ae16"
+    },
+    {
+      "path": "REPORT.md",
+      "bytes": 2275,
+      "sha256": "f28787d2d22a34d64e5fdabf83aa2ed0a5e5b2029d287fb97fc65451a6c3b1ec"
+    },
+    {
+      "path": "comments-317-since-20261205T221400Z.receipt.json",
+      "bytes": 1122,
+      "sha256": "9ac92e15cf13943e11d2d0682b2d170a31dd652f6394a0c74e8986d48c292ff8"
+    },
+    {
+      "path": "comments-318-since-20261205T221400Z.receipt.json",
+      "bytes": 1122,
+      "sha256": "cca91dc9a20454cde9d653333227192fd3742831d42c79f3194d12b6551247e7"
+    },
+    {
+      "path": "comments-319-since-20261205T221400Z.receipt.json",
+      "bytes": 1122,
+      "sha256": "34ec3a0b18fc1cf1064bfb3bc247fad4b7002a57c2c1da27bfb052215d290a56"
+    },
+    {
+      "path": "issue-317.body.md",
+      "bytes": 45834,
+      "sha256": "34a0a182d39eee3ac07112ae4b3f36eab60e622189803642edcf924c605149e2"
+    },
+    {
+      "path": "issue-317.receipt.json",
+      "bytes": 103221,
+      "sha256": "439aae221e6224d4e5f1bd4bb6911539f8193b2ed7984a9c8bd58476900ed2c2"
+    },
+    {
+      "path": "issue-318.body.md",
+      "bytes": 36134,
+      "sha256": "cdf7c1b8b03bbdd821c35e9aad99dd4a23ce0796d924510df96511a89aac2918"
+    },
+    {
+      "path": "issue-318.receipt.json",
+      "bytes": 83463,
+      "sha256": "0f48f10f77a510835b1540a25d0c15c5e682ee970ef7814b7df86caba6246e04"
+    },
+    {
+      "path": "issue-319.body.md",
+      "bytes": 34997,
+      "sha256": "cda40d9a3d2f21cc3b3296317bfa6a37ae3fbb9ea0607e50b0f39e0996766355"
+    },
+    {
+      "path": "issue-319.receipt.json",
+      "bytes": 81101,
+      "sha256": "f2d5325317f04ba399bc07fd1be726a9a14f5527ab22d977f86cd5a5536e458c"
+    }
+  ]
+}

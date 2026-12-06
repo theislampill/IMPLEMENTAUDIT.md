@@ -1,0 +1,146 @@
+{
+  "schema": "ama.eaose.separately-sealed-successor.v1",
+  "status": "SEALED_SEPARATE_NON_ACCEPTING_SUCCESSOR",
+  "sealed_at_utc": "2026-12-05T23:59:11.337029+00:00",
+  "reviewer": "/root/ama_independent_eaose_challenge",
+  "report": "REPORT.md",
+  "row_population": 132,
+  "memory_interface_population": 12,
+  "payload_file_count": 22,
+  "payload_bytes": 1776274,
+  "files": [
+    {
+      "path": "records/independent/eaose-workflow-adjudication/ASSEMBLY-ERROR.json",
+      "bytes": 1296,
+      "sha256": "1e47ab406bebb50023a8798e167260b74c770fedb9943ffd5813339678278770"
+    },
+    {
+      "path": "records/independent/eaose-workflow-adjudication/ASSEMBLY-VERIFICATION.json",
+      "bytes": 9740,
+      "sha256": "1796ca40503e75f9efb307408a7219410fbfd068f8829bde43677d468f6b28b5"
+    },
+    {
+      "path": "records/independent/eaose-workflow-adjudication/COMMAND-RECORDS.json",
+      "bytes": 206489,
+      "sha256": "b4ddf183ed1a47441f0c8822a96d2afb1772514fb0ee390b95fb8f0865744b44"
+    },
+    {
+      "path": "records/independent/eaose-workflow-adjudication/COMMAND-RECORDS.txt",
+      "bytes": 204993,
+      "sha256": "436588e8753b7dc7446ef71bef9d35dbfca9dfff860c4320dbc5c792c2f4e747"
+    },
+    {
+      "path": "records/independent/eaose-workflow-adjudication/EVIDENCE-INDEX.json",
+      "bytes": 39971,
+      "sha256": "3df29460a9381c0292d12483aa4f8a98a46caef86ff169ab304c060de0a42c58"
+    },
+    {
+      "path": "records/independent/eaose-workflow-adjudication/FINDINGS.json",
+      "bytes": 18304,
+      "sha256": "144b479aadb5b06d80ca6ff9291cca6580e1cdd1496b6cd8985f8749f4a2398f"
+    },
+    {
+      "path": "records/independent/eaose-workflow-adjudication/MEMORY-EVIDENCE-IMPACT.json",
+      "bytes": 38142,
+      "sha256": "09af2a32f67a0a99f24606f132850ee5cf79e8393cccd1dbfe428702580f16fb"
+    },
+    {
+      "path": "records/independent/eaose-workflow-adjudication/POSTSTATE-COMPARISON.json",
+      "bytes": 25377,
+      "sha256": "ef76466c2fe9f5b909f417fca11bace3e0a48644e2cde0f9ec0b9a5860fc8dde"
+    },
+    {
+      "path": "records/independent/eaose-workflow-adjudication/POSTSTATE-DIFF.txt",
+      "bytes": 14382,
+      "sha256": "675d9833916356380ed204653b4f2da71da3d4633016ddb6ba8dcb57772978cd"
+    },
+    {
+      "path": "records/independent/eaose-workflow-adjudication/PRESEAL-VERIFICATION.json",
+      "bytes": 397,
+      "sha256": "e4cee1282de009e5ee455e9b42405c7a3c990304ea1fafa9f0c1c44ecd2baca8"
+    },
+    {
+      "path": "records/independent/eaose-workflow-adjudication/READ_MASK.json",
+      "bytes": 83717,
+      "sha256": "e5f6c6ffdbee40198ea322727cb8446d63158283a5ee5ea6cf80883a7bc895bd"
+    },
+    {
+      "path": "records/independent/eaose-workflow-adjudication/RECEIVING-INTEGRITY.json",
+      "bytes": 212713,
+      "sha256": "8cc6e3101791196bd57b276a98c0f42eacd6548866084419f270df5a4eac6d0f"
+    },
+    {
+      "path": "records/independent/eaose-workflow-adjudication/REPORT.md",
+      "bytes": 30135,
+      "sha256": "a05b0a489882c5acbcb477d896f45e2428deb495d91f8de6274dadcae16839f7"
+    },
+    {
+      "path": "records/independent/eaose-workflow-adjudication/RETAINED-EVIDENCE-VERIFICATION.json",
+      "bytes": 144603,
+      "sha256": "5fb38c11c9e985fe0640049b90d41b4d633a25568b9f489d24bf0cc9df045cf5"
+    },
+    {
+      "path": "records/independent/eaose-workflow-adjudication/ROW-EVIDENCE-IMPACT.json",
+      "bytes": 580457,
+      "sha256": "45daec54945d6a8d5fe2a89bc84e9485818a1a88ee24ec62760614aab47eb024"
+    },
+    {
+      "path": "records/independent/eaose-workflow-adjudication/STATUS.json",
+      "bytes": 939,
+      "sha256": "d73121bad9026d09b05d560ec882a7e0b0633f48ea5044bdebc5cab2669a3748"
+    },
+    {
+      "path": "records/independent/eaose-workflow-adjudication/WORKFLOW-CRITERIA.json",
+      "bytes": 10922,
+      "sha256": "190eeb10ffa6ca05d8441fc21f351362d9c3b8de74435da4d7ba034715d2fd0b"
+    },
+    {
+      "path": "records/independent/eaose-workflow-adjudication/build_adjudication.py",
+      "bytes": 60146,
+      "sha256": "1fecf603482f87c4ed2366f305568b017c53d55a2cf42138704862390f1c6476"
+    },
+    {
+      "path": "records/independent/eaose-workflow-adjudication/finish_records.py",
+      "bytes": 21859,
+      "sha256": "8cc42ab2e7707737592d9422e716bfdd813feaaf6b9cb5a8c7f29444adf89db8"
+    },
+    {
+      "path": "records/independent/eaose-workflow-adjudication/history/build_adjudication.before-empty-line-fix.py",
+      "bytes": 60104,
+      "sha256": "9d9392cc577f869ea6f90b28b305b26bc32bf553855acf7c9ddf4575fcea83ca"
+    },
+    {
+      "path": "records/independent/eaose-workflow-adjudication/prepare_receiving.py",
+      "bytes": 3686,
+      "sha256": "bdbb3afa5b3e03ed22b6ab6d822b457f40d440f3c1dd4aa0d47fbb927336bd07"
+    },
+    {
+      "path": "records/independent/eaose-workflow-adjudication/verify_retained_evidence.py",
+      "bytes": 7902,
+      "sha256": "42afe2ddf5c5d36e4b7be6c325c49cad2ea26ce8526bb3007d90f1534e2e507e"
+    }
+  ],
+  "original_independent_seal": {
+    "path": "records/independent/eaose/SEAL.json",
+    "bytes": 15992,
+    "sha256": "2e6a598cf85d9a4da0b265950901d397accd20a9e69a72efe052f78e38245292"
+  },
+  "complete_observation_seal": {
+    "path": "records/observations/current-workflow/COMPLETE-OBSERVATION-SEAL.json",
+    "bytes": 60225,
+    "sha256": "0ce26a28fbbadcf7207dd916c255a60c11f3bb19357c49a23203c9495478e526"
+  },
+  "final_SPR_seal": {
+    "path": "records/independent/spr-applicability/SEAL.json",
+    "bytes": 2668,
+    "sha256": "0aa0bc04686daf1a7583fb47af21e3501f350998471be580d503f5fc93dc722d"
+  },
+  "ordinary_occurrence_source_head": "9e84def02b22dc8c27edfd6040ea1c3deefba35d",
+  "native_preparation_baseline": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+  "original_dispositions_changed": 0,
+  "native_or_actor_commands_rerun": 0,
+  "new_native_source_changes": 0,
+  "authority": "NONE",
+  "acceptance_acts": 0,
+  "proof_limit": "Custody of this finite independent adjudication only. No signature, authentication, new source execution, host activation, universal adequacy, missing raw receipt recovery or accepting act. Frozen typo-during-wait discriminator remains not demonstrated; Beta progress is separately bounded; BWP repair and later memory/typed-return/generative-runtime claims remain outside demonstrated scope."
+}

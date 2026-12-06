@@ -1,0 +1,303 @@
+{
+  "_documentary_projection": {"kind": "DOCUMENTARY_NAMESPACE_PROJECTION", "original_commit": "e963e58cfd76f5491287541a141a4e3876655b92", "original_path": "docs/research/implementaudit/ama-current-incorporation/independent/synthesis/CONSEQUENCE-CHALLENGE-REGISTER.json", "original_bytes": 25077, "original_sha256": "cdc97c4c4fc28677cad26df863c708b533b928a2cca76b8d215b5f7b3e52fe7b", "original_git_blob": "2f04f9bf52213416c0606e8eebbcc3505cb70a14", "original_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/e963e58cfd76f5491287541a141a4e3876655b92/docs/research/implementaudit/ama-current-incorporation/independent/synthesis/CONSEQUENCE-CHALLENGE-REGISTER.json", "projection_map": "docs/research/implementaudit/ama-current-incorporation/candidate/DOCUMENTARY-IDENTITY-PROJECTION.json", "scope": "Successor namespace clarification only. Original authored evidence remains at the exact original URL and hash. This projection retains its scientific judgments, identifiers, locators, guards, results and limits; it does not replace the sealed original or create qualification credit."},
+  "schema": "ama-independent-synthesis-consequences/1",
+  "status": "INTERIM_NOT_ACCEPTANCE",
+  "subject": {
+    "path": "records/synthesis/SYNTHESIS-ANALYSIS.md",
+    "bytes": 29535,
+    "sha256": "4b636bdae2ed364fdb107beeb8472e99bd2c0e421e1d8defa73be837a79d9d4e"
+  },
+  "note": "All16 root consequences; dated pending-attribution/SPR wording in the provisional subject is historical and does not override current receipts.",
+  "rows": [
+    {
+      "id": "Q1",
+      "title": "Consequential goal–authority–obligation–effect join",
+      "author_subject": "records/synthesis/SYNTHESIS-ANALYSIS.md, section Q1",
+      "current_source_annotation": "Actual evidence joins to task, actor, object, version, horizon and independent criterion. Partial support does not by itself satisfy every conjunct; an adequate fused contract may already realize the protected relation.",
+      "strongest_counterexample": "One coherent-looking tuple combines an authorized alpha request, beta’s successful artifact, another tenant’s effect and a stale configuration.",
+      "independent_reasoning": "Common spelling, a digest or separate PASS values cannot establish one current beneficiary/principal/action/configuration/acceptance witness. The actual return validator enforces represented values, and the governor must receive their meaning. The old Birch/Elm response preserves the true partial results; it is not current effected delivery.",
+      "outcome": "NARROW_COMMON_WITNESS_REQUIREMENT_ACTUAL_USE_PENDING",
+      "smallest_action_and_reentry": "Receive the actual workbench’s mismatched-recipient and matched positive cases. Keep absent support unknown and preserve established artifact facts.",
+      "evidence": [
+        "N-RETURN",
+        "N-TRANSCRIPT",
+        "N-PHASE",
+        "O-RECEIVE"
+      ],
+      "authority": "Independent source-exposed nonauthor challenge; ordinary review, not native audit-assess invocation or accepting act.",
+      "acceptance": false
+    },
+    {
+      "id": "Q2",
+      "title": "Cross-level intention and obligation continuity",
+      "author_subject": "records/synthesis/SYNTHESIS-ANALYSIS.md, section Q2",
+      "current_source_annotation": "A purpose-specific loss of current eligibility is not a false historical event and does not discharge live commitment, compensation, restoration or custody duties. A lawful successor or adequate external register may preserve the function.",
+      "strongest_counterexample": "A worker’s private termination is used to retire the parent’s owed public outcome; a current memory selection excludes an old event and is mistaken for duty discharge.",
+      "independent_reasoning": "Lifecycle owners explicitly require live-duty disposition. The advisory North case supports the distinction and lawful preparation reassignment, not a performed debtor substitution. The no-duty chart is a real nontrigger under the supplied premises.",
+      "outcome": "NARROW_DUTY_CONTINUITY_ACTUAL_UPDATE_PENDING",
+      "smallest_action_and_reentry": "Check actual handoff ownership and successor readiness in the workbench; allow independent duty-free retirement. No universal creditor procedure for private artifacts.",
+      "evidence": [
+        "N-LIFECYCLE",
+        "N-WORKORDER",
+        "O-RECEIVE",
+        "S-MEMORY-RETURNS"
+      ],
+      "authority": "Independent source-exposed nonauthor challenge; ordinary review, not native audit-assess invocation or accepting act.",
+      "acceptance": false
+    },
+    {
+      "id": "Q3",
+      "title": "Delegation realised by an authorised capable executor",
+      "author_subject": "records/synthesis/SYNTHESIS-ANALYSIS.md, section Q3",
+      "current_source_annotation": "A recipient of remembered experience can be an evaluator without acquiring action authority. Capability, dispatch grant, accepted protocol commitment and observed effect remain separate; a binding existing protocol needs no invented second acceptance.",
+      "strongest_counterexample": "A role assignment or valid old phase stands in for present authority and actual capacity at the selected final actor.",
+      "independent_reasoning": "The grant checker is real and can reject a revoked admitted row; the direct mutator can still execute a valid phase without that check. The required governor join is therefore material. BWP additionally shows declared free capacity can contradict a live process. The selector itself grants no authority.",
+      "outcome": "NARROW_GRANT_PREDICATE_AND_CAPACITY_QUALIFICATION",
+      "smallest_action_and_reentry": "Receive the ordinary governor alpha/beta action evidence and keep BWP resource repair separate; do not add a duplicate approval or arbitrary parsing to all helpers.",
+      "evidence": [
+        "N-AUTH",
+        "N-GRAPH",
+        "I-EAA",
+        "BWP"
+      ],
+      "authority": "Independent source-exposed nonauthor challenge; ordinary review, not native audit-assess invocation or accepting act.",
+      "acceptance": false
+    },
+    {
+      "id": "Q4",
+      "title": "Global sufficiency beyond local agency success",
+      "author_subject": "records/synthesis/SYNTHESIS-ANALYSIS.md, section Q4",
+      "current_source_annotation": "A three-party gain can conceal a fourth-party loss, and one scalar or local improvement cannot establish the complete accepted consequence. Independent affected-party and whole-cost premises remain necessary.",
+      "strongest_counterexample": "Local progress and three-party utility improve while a fourth party loses or a shared resource is overcommitted.",
+      "independent_reasoning": "The source’s accepted-beneficiary and collective-feasibility criteria require actual whole consequences. BWP supplies a concrete current completion/selection counterexample. No local graph, value or advisory result establishes C028’s contested general implication.",
+      "outcome": "GLOBAL_RESULT_UNESTABLISHED_FROM_LOCAL_CONTROLS",
+      "smallest_action_and_reentry": "Narrow the whole-result claim to compatible evidence actually received. Preserve local successes, omitted-party obligations and unknown incomparable costs.",
+      "evidence": [
+        "N-PHASE",
+        "BWP",
+        "S-CONFIG",
+        "S-GROUP"
+      ],
+      "authority": "Independent source-exposed nonauthor challenge; ordinary review, not native audit-assess invocation or accepting act.",
+      "acceptance": false
+    },
+    {
+      "id": "Q5",
+      "title": "Public compliance without forced private-state inspection",
+      "author_subject": "records/synthesis/SYNTHESIS-ANALYSIS.md, section Q5",
+      "current_source_annotation": "Public observations can instantiate an independently specified public information or commitment model without exposing private intentions. Labels, reports and private memory do not create compliance or obligation.",
+      "strongest_counterexample": "An open observer requires inaccessible sincere belief to recognize a public duty, or treats the public utterance alone as its fulfillment.",
+      "independent_reasoning": "Public commitment semantics can be justified without reading opaque private state. A closed private-state branch remains conditional; C036’s rejected universal and C037’s unresolved application stay different. Native return/authority rules do not implement a sincerity oracle.",
+      "outcome": "JUSTIFIED_PUBLIC_PRIVATE_ASYMMETRY",
+      "smallest_action_and_reentry": "Retain direct public-effect evidence and legitimate simpler interfaces. Require a matched private-state premise only when that actual scientific branch is selected.",
+      "evidence": [
+        "S-NOVELTY",
+        "S-CONFIG",
+        "N-RETURN"
+      ],
+      "authority": "Independent source-exposed nonauthor challenge; ordinary review, not native audit-assess invocation or accepting act.",
+      "acceptance": false
+    },
+    {
+      "id": "Q6",
+      "title": "Protocol possibility to actual fulfilment closure",
+      "author_subject": "records/synthesis/SYNTHESIS-ANALYSIS.md, section Q6",
+      "current_source_annotation": "A fixed implication, protocol possibility and actual fulfillment retain separate semantics. A new observation may inform the application or diagnosis while leaving the fixed theorem unchanged; no automatic delivery or physical consequence follows.",
+      "strongest_counterexample": "A completion path exists in a graph, yet a disabled prerequisite prevents reaching it, or an enabled path never runs under the actual scheduling/capacity regime.",
+      "independent_reasoning": "Pending JOIN correctly does not become PASS merely from a possible path. Source-only/portable results do not prove fairness, deadlines or physical fulfillment. BWP’s unsafe competing selection remains possible while JOIN is still honestly pending; the two judgments must coexist.",
+      "outcome": "NARROW_LOGICAL_PROGRESS_WITH_ADVERSE_RESOURCE_LIMIT",
+      "smallest_action_and_reentry": "Keep A23/A24-style logical distinctions at attributed scope and receive actual task/resource effects only when claimed. No additional acknowledgment layer follows from the abstract gap.",
+      "evidence": [
+        "N-WG-CONTRACT",
+        "N-COMPLETION",
+        "BWP",
+        "S-ATTRIBUTION"
+      ],
+      "authority": "Independent source-exposed nonauthor challenge; ordinary review, not native audit-assess invocation or accepting act.",
+      "acceptance": false
+    },
+    {
+      "id": "Q7",
+      "title": "Epistemic reachability of acceptance evidence",
+      "author_subject": "records/synthesis/SYNTHESIS-ANALYSIS.md, section Q7",
+      "current_source_annotation": "The record must actually reach an entitled capable consumer at a useful resolution and time. Accessibility, logging or a request to inspect do not themselves establish receiving use; noncausal information can still constrain a real decision.",
+      "strongest_counterexample": "All source bodies exist locally, but the real receiver receives only a checkpoint, navigation list or unusable oversized packet.",
+      "independent_reasoning": "The work-order contract requires actual usable content at an entitled capable receiver. Source exposure within the analysis is valuable but not external delivery. The recorded failed publication attempt made no commit/ref update; the full current entry has no cold receiving witness yet.",
+      "outcome": "FULL_PUBLIC_ENTRY_RECEIVING_PENDING",
+      "smallest_action_and_reentry": "After a concrete authorized entry is delivered, use the minimal semantic discriminators specified in REPORT.md. Adequate concise retention can pass; counts and links alone cannot.",
+      "evidence": [
+        "N-WORKORDER",
+        "DELIVERY",
+        "COMMISSION"
+      ],
+      "authority": "Independent source-exposed nonauthor challenge; ordinary review, not native audit-assess invocation or accepting act.",
+      "acceptance": false
+    },
+    {
+      "id": "Q8",
+      "title": "Cross-level failure-attributed repair",
+      "author_subject": "records/synthesis/SYNTHESIS-ANALYSIS.md, section Q8",
+      "current_source_annotation": "Rare delayed response, actor contradiction, cost-bound or other contrary evidence may constrain a cause or refute a bounded claim. Attribution still needs the matching criterion and cannot manufacture a complete cause or arbitrary repair authority.",
+      "strongest_counterexample": "A disappointing result causes arbitrary policy change, while useful confirming evidence is rejected because the final action stays the same.",
+      "independent_reasoning": "The actual consume_manifest fixture compares output bytes to fresh same-root facts and changes MISSING_PREPARATION to a verified usable state. The pure checker demands changed receiving state, not a different policy/action. Wrong root and altered bytes are distinct controls. BWP provides a trace-supported cause; old undifferentiated failures do not.",
+      "outcome": "NARROW_DIAGNOSTIC_AND_SAME_ACTION_WARRANT_CONTROL",
+      "smallest_action_and_reentry": "Dismiss the forced-action-flip patch lead. Reopen only for an actual useful same-action consumer wrongly rejected, or a stronger claim relying on fabricated state strings.",
+      "evidence": [
+        "N-RECURSIVE",
+        "N-FIXTURE",
+        "S-ATTRIBUTION",
+        "BWP"
+      ],
+      "authority": "Independent source-exposed nonauthor challenge; ordinary review, not native audit-assess invocation or accepting act.",
+      "acceptance": false
+    },
+    {
+      "id": "Q9",
+      "title": "Cross-level task and assurance preserving repair",
+      "author_subject": "records/synthesis/SYNTHESIS-ANALYSIS.md, section Q9",
+      "current_source_annotation": "Changing scheduler, organisation, contract, model or cost treatment does not by itself preserve every protected task. Current observations or an authorized adequate external record may support restoration without a dedicated memory component.",
+      "strongest_counterexample": "A local repair restores source bytes but silently invalidates a partner, responsibility, effect or changed latency warrant.",
+      "independent_reasoning": "Current planning/phase owners require affected-premise revalidation and preserve independent support. The old W1/W2 observer supplies bounded interpretation, while EAA local effect tests cover replay/preimage/fence only. BWP’s holder defect cannot be repaired by rewriting ACTIVE source because that also invalidates pending settlement custody.",
+      "outcome": "NARROW_SELECTIVE_REPAIR_CLAIM",
+      "smallest_action_and_reentry": "Receive actual selective workbench edits and narrow resource-dependent recovery; retain independent encoder/equivalent exact-byte support.",
+      "evidence": [
+        "N-PHASE",
+        "N-EFFECT",
+        "O-RECEIVE",
+        "I-EAA",
+        "BWP"
+      ],
+      "authority": "Independent source-exposed nonauthor challenge; ordinary review, not native audit-assess invocation or accepting act.",
+      "acceptance": false
+    },
+    {
+      "id": "Q10",
+      "title": "Cross-lineage regime handoff",
+      "author_subject": "records/synthesis/SYNTHESIS-ANALYSIS.md, section Q10",
+      "current_source_annotation": "Task, actor, version, horizon and intended use bind retained evidence across regime change. Valid old context may remain usable retrospectively while being withheld from current decisions; handoff does not erase dependent duties.",
+      "strongest_counterexample": "A structurally valid successor is treated as authorized and ready, despite no consent, live state or preserved in-flight duty.",
+      "independent_reasoning": "Durable continuation separates recipient readiness, source receiving and responsibility. Historical evidence may remain true without current applicability; neither destination validity nor an old memory capsule grants transition rights.",
+      "outcome": "NARROW_HANDOFF_ACTUAL_CUSTODY_PENDING",
+      "smallest_action_and_reentry": "Inspect actual accepted transfer and preserved obligation state for the selected successor, while permitting sufficient same-principal delegation without ceremony.",
+      "evidence": [
+        "N-WORKORDER",
+        "N-LIFECYCLE",
+        "S-MEMORY-RETURNS"
+      ],
+      "authority": "Independent source-exposed nonauthor challenge; ordinary review, not native audit-assess invocation or accepting act.",
+      "acceptance": false
+    },
+    {
+      "id": "Q11",
+      "title": "Smallest adequate agency/coordination architecture",
+      "author_subject": "records/synthesis/SYNTHESIS-ANALYSIS.md, section Q11",
+      "current_source_annotation": "Direct current evidence, a self-contained model, flat adequate coordination or an existing contract can be the cheaper sufficient branch. Native diagnostic inputs create no universal memory, attribution or new module requirement.",
+      "strongest_counterexample": "The 278-source union is treated as a mandatory runtime stack, or the smallest mechanism count is called adequate despite losing a required outcome.",
+      "independent_reasoning": "All15 configurations retain guards and direct/nonagent branches. One governor/four bounded children is the package architecture, not an instruction to invoke all children for every ordinary task. Lean admission requires a real consumer, legitimate need and relevant burdens; no measured speed or benefit claim is established.",
+      "outcome": "JUSTIFIED_SMALLER_CONFIGURATION_PATH",
+      "smallest_action_and_reentry": "Retain the minimum sufficient action and existing owners; admit richer coordination only when a current dependency, authority or capability need demands it.",
+      "evidence": [
+        "N-GOV",
+        "N-PLAN",
+        "N-LEAN",
+        "S-CONFIG"
+      ],
+      "authority": "Independent source-exposed nonauthor challenge; ordinary review, not native audit-assess invocation or accepting act.",
+      "acceptance": false
+    },
+    {
+      "id": "Q12",
+      "title": "Effective mixed human-agent decision authority",
+      "author_subject": "records/synthesis/SYNTHESIS-ANALYSIS.md, section Q12",
+      "current_source_annotation": "Factual suitability and an apparently compensating proposal do not grant human authority or establish legitimate consent. Actual response capability and time remain necessary; existing authority should not be repeatedly re-requested.",
+      "strongest_counterexample": "A nominal approval arrives after effect, a refusal fails to stop dispatch, or a merely available human is assumed capable of timely takeover.",
+      "independent_reasoning": "The native grant predicate and instructions distinguish current authority from capability and actual consequence. Alpha/beta can test one real ordinary refusal boundary while preserving positive action. The source explicitly rejects universal approval reassurance and instant takeover.",
+      "outcome": "NARROW_HUMAN_AUTHORITY_ACTUAL_EFFECT_PENDING",
+      "smallest_action_and_reentry": "Receive the bound ordinary workflow and keep physical response latency, external intervention and broader human factors unclaimed.",
+      "evidence": [
+        "N-AUTH",
+        "N-GOV",
+        "S-CONFIG",
+        "I-EAA"
+      ],
+      "authority": "Independent source-exposed nonauthor challenge; ordinary review, not native audit-assess invocation or accepting act.",
+      "acceptance": false
+    },
+    {
+      "id": "Q13",
+      "title": "General self-revision assurance from three-level change controls",
+      "author_subject": "records/synthesis/SYNTHESIS-ANALYSIS.md, section Q13",
+      "current_source_annotation": "Finite diagnostic/evaluation inputs leave general safe self-modification unproved. Ideal self-revision results retain their formal assumptions; practical objective legitimacy and engineering correspondence are additional deployment questions, not a refutation.",
+      "strongest_counterexample": "Bounded revision controls and an ideal utility theorem are joined into open-ended guaranteed safe improvement.",
+      "independent_reasoning": "The novelty ledger rejects that unsupported strengthening without claiming impossibility. Predecessor utility and actual legitimacy remain different. Memory and attribution can supply useful finite operands without resolving EAA062 or whole-method benefit.",
+      "outcome": "RESEARCH_ONLY_GENERAL_SELF_REVISION",
+      "smallest_action_and_reentry": "Retain the commissioning human and separately bounded future research question; no present autonomy feature or repeated science is required.",
+      "evidence": [
+        "S-SCIENCE",
+        "S-NOVELTY",
+        "N-PHASE"
+      ],
+      "authority": "Independent source-exposed nonauthor challenge; ordinary review, not native audit-assess invocation or accepting act.",
+      "acceptance": false
+    },
+    {
+      "id": "Q14",
+      "title": "Generative multi-agent operational closure",
+      "author_subject": "records/synthesis/SYNTHESIS-ANALYSIS.md, section Q14",
+      "current_source_annotation": "C130 examination may now return separately to EAA030 curation and EAA031 selection when an actual matched examination occurred. These are independent arguments and actual CFG012 conditional-member interfaces; Q14 supporting-property membership and N014 parents do not expand.",
+      "strongest_counterexample": "A generated lesson certifies itself, every C130-bearing group acquires a memory endpoint, or a nonblocking label substitutes for actual reactive service.",
+      "independent_reasoning": "historical AMA research revision R18 supplies two separately guarded examination-result inputs. It does not expand B014/Q14/N014 membership: they have C130 without either memory endpoint. F045/K025 have030 only; CFG012 has both and CFG005 remains memory-free. BWP makes actual capacity a live contrary premise. Finite source waits do not prove future fairness or hard deadlines.",
+      "outcome": "NARROW_GENERATIVE_CLOSURE_AND_EXACT_MEMBERSHIP",
+      "smallest_action_and_reentry": "Retain exact paths and independent policy/authority guards; accept only scoped actual observations and no universal generated-plan or memory approval.",
+      "evidence": [
+        "S-MEMBERSHIP",
+        "S-MEMORY-RETURNS",
+        "BWP",
+        "N-CHILD"
+      ],
+      "authority": "Independent source-exposed nonauthor challenge; ordinary review, not native audit-assess invocation or accepting act.",
+      "acceptance": false
+    },
+    {
+      "id": "Q15",
+      "title": "Global compatibility beyond pairwise consistency",
+      "author_subject": "records/synthesis/SYNTHESIS-ANALYSIS.md, section Q15",
+      "current_source_annotation": "Additional pairwise inputs do not establish a globally compatible composition. Complete join predicates, common additive cost assumptions and independent authority/meaning still govern; pairwise realizability can coexist with empty global feasibility.",
+      "strongest_counterexample": "Each pair among x=y, x=z and y≠z is satisfiable, yet their joint family is empty.",
+      "independent_reasoning": "The counterexample establishes why pairwise compatibility is insufficient; it adds no new property identity. Current phase-design explicitly requires a compatible whole witness in a common domain, while planning-depth forbids vacuous positive admission from an empty family. No generic solver or full nuisance-state identification is required when one lawful action is settled.",
+      "outcome": "ADEQUATE_EXISTING_WHOLE_WITNESS_RULE_ONLY",
+      "smallest_action_and_reentry": "Require the actual joint condition only for the material composed claim. Preserve partial results and separate unknown applicability from a false necessary condition.",
+      "evidence": [
+        "N-PHASE",
+        "N-PLAN",
+        "S-NOVELTY"
+      ],
+      "authority": "Independent source-exposed nonauthor challenge; ordinary review, not native audit-assess invocation or accepting act.",
+      "acceptance": false
+    },
+    {
+      "id": "Q16",
+      "title": "Composed control-cost and retirement envelope",
+      "author_subject": "records/synthesis/SYNTHESIS-ANALYSIS.md, section Q16",
+      "current_source_annotation": "Message counts, weighted communication cost, net value and protected consequence are different quantities. A rare high-consequence record can remain needed; lawful retirement requires the live consumer, duties and suitable adequate substitutes to be addressed.",
+      "strongest_counterexample": "Three individually affordable four-unit controls exceed a shared ten-unit budget, or a cheap ledger deletes a rare high-consequence warning and live obligation.",
+      "independent_reasoning": "The arithmetic needs a justified common additive domain; message counts, weighted costs and external value differ. Existing lifecycle rules protect live consumers/duties. BWP adds actual held-resource costs missing from the current zero-occupancy projection. No source finite cost case establishes net field benefit.",
+      "outcome": "NARROW_COST_RETIREMENT_WITH_RESOURCE_COUNTEREVIDENCE",
+      "smallest_action_and_reentry": "Retain actual resource and displacement burdens, unknown costs and lawful retirement alternatives. Do not trade away rights or infer whole efficiency from local savings.",
+      "evidence": [
+        "N-LEAN",
+        "N-PLAN",
+        "S-MEMORY",
+        "BWP"
+      ],
+      "authority": "Independent source-exposed nonauthor challenge; ordinary review, not native audit-assess invocation or accepting act.",
+      "acceptance": false
+    }
+  ],
+  "operative_author_addendum": {
+    "path": "records/synthesis/CURRENT-RECEIVING-ADDENDUM.md",
+    "bytes": 11143,
+    "sha256": "fd1da7fefbabd32c5a75269911fae7b96440899d34e2ab4e7dd044317c087a35"
+  },
+  "current_qualification_received": "The complete addendum was read before this interim seal. It already narrows BWP-dependent composition, applies merged SPR instructions, receives the complete source/model join, and leaves actual workflow/public full-entry receiving pending. Required documentary narrowing is satisfied at this internal current surface; no BWP implementation or whole-native acceptance follows."
+}

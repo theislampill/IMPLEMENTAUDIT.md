@@ -1,0 +1,200 @@
+{
+  "status": "INDEPENDENT_CORRECTION_VERIFICATION",
+  "reviewer": "/root/ama_independent_eaose_challenge",
+  "route": "ordinary owner-commissioned review; not native audit-assess activation",
+  "correction_index": {
+    "path": "records/corrections/CURRENT.json",
+    "sha256": "e915880b8f75af579b0c9ebd11dd51e30162c442b2ccd41acf7d14b5d1960b70"
+  },
+  "checks": [
+    {
+      "kind": "PRESERVED_PREDECESSOR",
+      "path": "records/synthesis/memory/INTERFACE_ASSESSMENT.json",
+      "expected": "5fe7ea04b40a430480d4cfe89540a3bd8359cdafbc720e98cb5506f4207e1be3",
+      "actual": "5fe7ea04b40a430480d4cfe89540a3bd8359cdafbc720e98cb5506f4207e1be3",
+      "passed": true
+    },
+    {
+      "kind": "PRESERVED_PREDECESSOR",
+      "path": "records/synthesis/memory/finalize_receiving.py",
+      "expected": "c4ca30864ef0869be20f93d68991b0fa201eba427db3355f45ac4b7486344c55",
+      "actual": "c4ca30864ef0869be20f93d68991b0fa201eba427db3355f45ac4b7486344c55",
+      "passed": true
+    },
+    {
+      "kind": "PRESERVED_PREDECESSOR",
+      "path": "records/synthesis/memory/SEAL.json",
+      "expected": "54a037060201eeef287a687417d962f1de7a15873f26399b060d7207cdc68d6b",
+      "actual": "54a037060201eeef287a687417d962f1de7a15873f26399b060d7207cdc68d6b",
+      "passed": true
+    },
+    {
+      "kind": "SUCCESSOR_BINDING",
+      "path": "records/corrections/AMA-CORR-001/INTERFACE_ASSESSMENT.json",
+      "expected": "f8e52c9a286ed0c3d33452eab36ffed5db199a3d7d9d0d8c144a751964fbd947",
+      "actual": "f8e52c9a286ed0c3d33452eab36ffed5db199a3d7d9d0d8c144a751964fbd947",
+      "passed": true
+    },
+    {
+      "kind": "SUCCESSOR_BINDING",
+      "path": "records/corrections/AMA-CORR-001/finalize_receiving.py",
+      "expected": "c18108ab0c46df514fbbf123d3bd6d27cfd924e6bfa7c4d44921df6d48a9e492",
+      "actual": "c18108ab0c46df514fbbf123d3bd6d27cfd924e6bfa7c4d44921df6d48a9e492",
+      "passed": true
+    },
+    {
+      "kind": "GENERATOR_EXACT_SINGLE_LITERAL_REPLACEMENT",
+      "passed": true,
+      "executed": false
+    },
+    {
+      "kind": "PRESERVED_PREDECESSOR",
+      "path": "records/l3/L3-identity-matrix.json",
+      "expected": "dce62c3be9ee4d38c45db2504e0674054d79a48619da47999b9a3de40cee4ae9",
+      "actual": "dce62c3be9ee4d38c45db2504e0674054d79a48619da47999b9a3de40cee4ae9",
+      "passed": true
+    },
+    {
+      "kind": "PRESERVED_PREDECESSOR",
+      "path": "records/l3/L3-source-receiving-report.md",
+      "expected": "699b77e6b05676a40fd020c48bb592ff01b46354abf11ece3da156f70d4e8511",
+      "actual": "699b77e6b05676a40fd020c48bb592ff01b46354abf11ece3da156f70d4e8511",
+      "passed": true
+    },
+    {
+      "kind": "PRESERVED_PREDECESSOR",
+      "path": "records/l3/SEAL.json",
+      "expected": "e1703523b71ff9da894980d1e8bff6f5d06b62f14a28151d3f6d0e1c7dc4031b",
+      "actual": "e1703523b71ff9da894980d1e8bff6f5d06b62f14a28151d3f6d0e1c7dc4031b",
+      "passed": true
+    },
+    {
+      "kind": "SUCCESSOR_BINDING",
+      "path": "records/corrections/AMA-CORR-002/L3-identity-matrix.json",
+      "expected": "0939c2c21a187e4492f7faa8312462ddae055a706f9c31cf52514e26ccc4632e",
+      "actual": "0939c2c21a187e4492f7faa8312462ddae055a706f9c31cf52514e26ccc4632e",
+      "passed": true
+    },
+    {
+      "kind": "SUCCESSOR_BINDING",
+      "path": "records/corrections/AMA-CORR-002/L3-source-receiving-report.md",
+      "expected": "9b96f1961848e38d3eeffae289a5aabbdfd04beb80a9d76986698352f52472b6",
+      "actual": "9b96f1961848e38d3eeffae289a5aabbdfd04beb80a9d76986698352f52472b6",
+      "passed": true
+    },
+    {
+      "kind": "NINE_VALUE_CASE_CITATIONS_RETAINED",
+      "actual": [
+        "EAOSE-C002",
+        "EAOSE-C033",
+        "EAOSE-C048",
+        "EAOSE-C066",
+        "EAOSE-C086",
+        "EAOSE-C089",
+        "EAOSE-C098",
+        "EAOSE-C123",
+        "EAOSE-C131"
+      ],
+      "expected": [
+        "EAOSE-C002",
+        "EAOSE-C033",
+        "EAOSE-C048",
+        "EAOSE-C066",
+        "EAOSE-C086",
+        "EAOSE-C089",
+        "EAOSE-C098",
+        "EAOSE-C123",
+        "EAOSE-C131"
+      ],
+      "passed": true
+    }
+  ],
+  "corrections": [
+    {
+      "id": "AMA-CORR-001",
+      "json_structural_delta": [
+        {
+          "pointer": "/interfaces/7/engineering_consequence",
+          "before": "A local communication saving cannot establish full C027 holonic advantage, C062 ASPECS benefit or current responsibility discharge.",
+          "after": "A local communication saving cannot establish a general C026 holonic or ASPECS advantage or current responsibility discharge. C027 local-cooperation adaptive design and C062 knowledge/task modeling are distinct specializations; this bounded C026 witness supplies no general benefit judgment for either."
+        },
+        {
+          "pointer": "/root_correction",
+          "added": {
+            "id": "AMA-CORR-001",
+            "author": "/root",
+            "predecessor_path": "records/synthesis/memory/INTERFACE_ASSESSMENT.json",
+            "predecessor_sha256": "5fe7ea04b40a430480d4cfe89540a3bd8359cdafbc720e98cb5506f4207e1be3",
+            "pointer": "/interfaces/7/engineering_consequence",
+            "independent_finding_author": "/root/ama_independent_eaose_challenge",
+            "status": "CORRECTED_PENDING_INDEPENDENT_VERIFICATION"
+          }
+        }
+      ],
+      "source_meanings": [
+        {
+          "id": "EAOSE-C026",
+          "name": "Holonic decomposition",
+          "mechanism": "Decompose a selected complex organisation into holons with explicit levels, internal organisation and external responsibilities."
+        },
+        {
+          "id": "EAOSE-C027",
+          "name": "Local cooperation as adaptive-system design principle",
+          "mechanism": "For a suitable cooperative adaptive system, design local detection and repair of non-cooperative situations and evaluate the resulting collective behaviour."
+        },
+        {
+          "id": "EAOSE-C062",
+          "name": "Knowledge and task modelling as distinct engineering views",
+          "mechanism": "Distinguish domain knowledge, inference structure, task control and problem-solving methods, then bind them to agent capabilities and interfaces."
+        }
+      ],
+      "judgment": "RESOLVED_AT_DOCUMENTARY_SCOPE: C026 is holonic decomposition/ASPECS; C027 local cooperation/adaptive design and C062 knowledge/task modeling remain separate. No new benefit or live-duty claim is established."
+    },
+    {
+      "id": "AMA-CORR-002",
+      "json_structural_delta": [
+        {
+          "pointer": "/root_correction",
+          "added": {
+            "id": "AMA-CORR-002",
+            "author": "/root",
+            "predecessor_path": "records/l3/L3-identity-matrix.json",
+            "predecessor_sha256": "dce62c3be9ee4d38c45db2504e0674054d79a48619da47999b9a3de40cee4ae9",
+            "changes": [
+              {
+                "identity": "EAOSE-C002",
+                "pointer": "/rows/1/current_native_analysis/reason",
+                "before": "Goal text and a tool success flag cannot settle the stakeholder outcome. Existing owners already assign the translation duty; the actual value consumer refuses a file list in place of the bound proposition.",
+                "after": "Goal text and a tool success flag cannot settle the stakeholder outcome. Existing owners assign the translation duty. The cited native value test rejects a files-only malformed result object; it does not detect a semantically irrelevant listing inside a well-formed result. Semantic relevance remains a governor receiving obligation."
+              },
+              {
+                "identity": "EAOSE-C098",
+                "pointer": "/rows/97/current_native_analysis/actual_guard",
+                "before": "The return contract binds claims to evidence units and rejects a file list, unknown evidence references or unsuitable reported claim states.",
+                "after": "The return contract binds represented claims to supplied evidence units and rejects malformed result shapes, unknown evidence references or unsuitable reported claim states. A well-formed result containing a file-list rationale is not semantically rejected by this VALUE_VALIDATION consumer; observed effect remains independently required by the governor."
+              }
+            ],
+            "independent_finding_author": "/root/ama_independent_eaose_challenge",
+            "status": "CORRECTED_PENDING_INDEPENDENT_VERIFICATION",
+            "native_scope": "VALUE_VALIDATION; no native source change"
+          }
+        },
+        {
+          "pointer": "/rows/1/current_native_analysis/reason",
+          "before": "Goal text and a tool success flag cannot settle the stakeholder outcome. Existing owners already assign the translation duty; the actual value consumer refuses a file list in place of the bound proposition.",
+          "after": "Goal text and a tool success flag cannot settle the stakeholder outcome. Existing owners assign the translation duty. The cited native value test rejects a files-only malformed result object; it does not detect a semantically irrelevant listing inside a well-formed result. Semantic relevance remains a governor receiving obligation."
+        },
+        {
+          "pointer": "/rows/97/current_native_analysis/actual_guard",
+          "before": "The return contract binds claims to evidence units and rejects a file list, unknown evidence references or unsuitable reported claim states.",
+          "after": "The return contract binds represented claims to supplied evidence units and rejects malformed result shapes, unknown evidence references or unsuitable reported claim states. A well-formed result containing a file-list rationale is not semantically rejected by this VALUE_VALIDATION consumer; observed effect remains independently required by the governor."
+        }
+      ],
+      "report_diff": "records/independent/eaose/correction-report.diff",
+      "judgment": "RESOLVED_AT_DOCUMENTARY_SCOPE: malformed files-only schema rejection is separated from semantic relevance. Complete irrelevant shape acceptance remains truthful VALUE_VALIDATION behavior, not a product defect."
+    }
+  ],
+  "native_change_claim": false,
+  "consumer_adequacy_claim": false,
+  "all_mechanical_checks_passed": true
+}

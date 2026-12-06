@@ -1,0 +1,312 @@
+{
+  "recorded_at_utc": "2026-12-05T22:09:53.725626+00:00",
+  "initial_head": "70db016317cd6dd3dcb56bae695e7a2f0d0998a4",
+  "initial_tree": "09b1c39c0d474bea5054b35557572b1ed21986bf",
+  "native_baseline": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+  "native_baseline_tree": "2717e0d0ef854e56d212edd61916b0469b9a36ff",
+  "final_commands": [
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD",
+        "HEAD^{tree}"
+      ],
+      "cwd": "/tmp/ama-4fdb81a8da46/repo",
+      "exit": 0,
+      "stdout": "29899cbb179708855cba264298526306376bc5cc\n33c3c9ac48c6a355127f8c397e5e0871aee34a82\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--name-only",
+        "0fd508bff44abfcbf1056b5bb717192c32768ece",
+        "--",
+        "skills",
+        "scripts",
+        "tests",
+        "fixtures",
+        "package"
+      ],
+      "cwd": "/tmp/ama-4fdb81a8da46/repo",
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "source_correspondence": [
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/AGENTS.md",
+      "bytes": 15140,
+      "sha256": "108076187c7b700dd415ea6b552d78c64ba5243932bed6f2b5fce6f662409d6e",
+      "repository_path": "AGENTS.md",
+      "baseline_object": "0fd508bff44abfcbf1056b5bb717192c32768ece:AGENTS.md",
+      "baseline_read_exit": 0,
+      "byte_equal_to_baseline": true,
+      "baseline_sha256": "108076187c7b700dd415ea6b552d78c64ba5243932bed6f2b5fce6f662409d6e"
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/fixtures/phase-validation/valid-full-spec.md",
+      "bytes": 4585,
+      "sha256": "eb740e29c7f1ad7b132a51ffccba6d5be05a6bb7b22f787669fff5676dc2f254",
+      "repository_path": "fixtures/phase-validation/valid-full-spec.md",
+      "baseline_object": "0fd508bff44abfcbf1056b5bb717192c32768ece:fixtures/phase-validation/valid-full-spec.md",
+      "baseline_read_exit": 0,
+      "byte_equal_to_baseline": true,
+      "baseline_sha256": "eb740e29c7f1ad7b132a51ffccba6d5be05a6bb7b22f787669fff5676dc2f254"
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/audit-andon/SKILL.md",
+      "bytes": 2950,
+      "sha256": "15beaf5a6209000d1f2dbfd23ba0aa29cce425cf01dcd7fd9b4804d4e0e7bd68",
+      "repository_path": "skills/audit-andon/SKILL.md",
+      "baseline_object": "0fd508bff44abfcbf1056b5bb717192c32768ece:skills/audit-andon/SKILL.md",
+      "baseline_read_exit": 0,
+      "byte_equal_to_baseline": true,
+      "baseline_sha256": "15beaf5a6209000d1f2dbfd23ba0aa29cce425cf01dcd7fd9b4804d4e0e7bd68"
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/audit-assess/SKILL.md",
+      "bytes": 2039,
+      "sha256": "6f5d5738b9efd5fa5d4c35868400220458a2f81179d4081fce508ef65c3f72e4",
+      "repository_path": "skills/audit-assess/SKILL.md",
+      "baseline_object": "0fd508bff44abfcbf1056b5bb717192c32768ece:skills/audit-assess/SKILL.md",
+      "baseline_read_exit": 0,
+      "byte_equal_to_baseline": true,
+      "baseline_sha256": "6f5d5738b9efd5fa5d4c35868400220458a2f81179d4081fce508ef65c3f72e4"
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/audit-implement/SKILL.md",
+      "bytes": 6072,
+      "sha256": "434b8383f3b26b1740e396abbf9652e7ae2951270c2531bc90799f3c09d9d0be",
+      "repository_path": "skills/audit-implement/SKILL.md",
+      "baseline_object": "0fd508bff44abfcbf1056b5bb717192c32768ece:skills/audit-implement/SKILL.md",
+      "baseline_read_exit": 0,
+      "byte_equal_to_baseline": true,
+      "baseline_sha256": "434b8383f3b26b1740e396abbf9652e7ae2951270c2531bc90799f3c09d9d0be"
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/audit-state/SKILL.md",
+      "bytes": 3858,
+      "sha256": "14caf13c42a49b335197fb24a632a9fb3ebc51b26947f311cde4a7e5b6b05a8d",
+      "repository_path": "skills/audit-state/SKILL.md",
+      "baseline_object": "0fd508bff44abfcbf1056b5bb717192c32768ece:skills/audit-state/SKILL.md",
+      "baseline_read_exit": 0,
+      "byte_equal_to_baseline": true,
+      "baseline_sha256": "14caf13c42a49b335197fb24a632a9fb3ebc51b26947f311cde4a7e5b6b05a8d"
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/SKILL.md",
+      "bytes": 21248,
+      "sha256": "f48feeb938a21516c7757915d59e313f49911acbbb587ce0b815fb14b5610bb7",
+      "repository_path": "skills/implementaudit/SKILL.md",
+      "baseline_object": "0fd508bff44abfcbf1056b5bb717192c32768ece:skills/implementaudit/SKILL.md",
+      "baseline_read_exit": 0,
+      "byte_equal_to_baseline": true,
+      "baseline_sha256": "f48feeb938a21516c7757915d59e313f49911acbbb587ce0b815fb14b5610bb7"
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/references/audit-playbook.md",
+      "bytes": 20942,
+      "sha256": "bda7234a0c1e79b8b3f479904fcafbd72e83ed2f2a29c3936cca2faeef909a74",
+      "repository_path": "skills/implementaudit/references/audit-playbook.md",
+      "baseline_object": "0fd508bff44abfcbf1056b5bb717192c32768ece:skills/implementaudit/references/audit-playbook.md",
+      "baseline_read_exit": 0,
+      "byte_equal_to_baseline": true,
+      "baseline_sha256": "bda7234a0c1e79b8b3f479904fcafbd72e83ed2f2a29c3936cca2faeef909a74"
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/references/child-agents.md",
+      "bytes": 19535,
+      "sha256": "7becbb9b00b0e6a065bd0c94e75b3d195c4547d7d8569b721f185966de7fa103",
+      "repository_path": "skills/implementaudit/references/child-agents.md",
+      "baseline_object": "0fd508bff44abfcbf1056b5bb717192c32768ece:skills/implementaudit/references/child-agents.md",
+      "baseline_read_exit": 0,
+      "byte_equal_to_baseline": true,
+      "baseline_sha256": "7becbb9b00b0e6a065bd0c94e75b3d195c4547d7d8569b721f185966de7fa103"
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/references/continuity.md",
+      "bytes": 21266,
+      "sha256": "e5cb92461b39b70cabc333aea6c157c44d939e6727ef49d440a33a3c880d14e1",
+      "repository_path": "skills/implementaudit/references/continuity.md",
+      "baseline_object": "0fd508bff44abfcbf1056b5bb717192c32768ece:skills/implementaudit/references/continuity.md",
+      "baseline_read_exit": 0,
+      "byte_equal_to_baseline": true,
+      "baseline_sha256": "e5cb92461b39b70cabc333aea6c157c44d939e6727ef49d440a33a3c880d14e1"
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/references/issue-ready-work-orders.md",
+      "bytes": 18210,
+      "sha256": "fc9bf75e9a4274af94b6df4ffc863eeae54dc096ea1422db5740b96030493b04",
+      "repository_path": "skills/implementaudit/references/issue-ready-work-orders.md",
+      "baseline_object": "0fd508bff44abfcbf1056b5bb717192c32768ece:skills/implementaudit/references/issue-ready-work-orders.md",
+      "baseline_read_exit": 0,
+      "byte_equal_to_baseline": true,
+      "baseline_sha256": "fc9bf75e9a4274af94b6df4ffc863eeae54dc096ea1422db5740b96030493b04"
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/references/lean-operating-discipline.md",
+      "bytes": 22779,
+      "sha256": "8263fc06e6bc391e3e4affde3d3953dee4c2b24eb223f0d2cde8c807402591d2",
+      "repository_path": "skills/implementaudit/references/lean-operating-discipline.md",
+      "baseline_object": "0fd508bff44abfcbf1056b5bb717192c32768ece:skills/implementaudit/references/lean-operating-discipline.md",
+      "baseline_read_exit": 0,
+      "byte_equal_to_baseline": true,
+      "baseline_sha256": "8263fc06e6bc391e3e4affde3d3953dee4c2b24eb223f0d2cde8c807402591d2"
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/references/phase-design.md",
+      "bytes": 27636,
+      "sha256": "28502d47f27007493bd7fbe8c4ed0b7d0dff1a078c785e17a9a9d58b604717d6",
+      "repository_path": "skills/implementaudit/references/phase-design.md",
+      "baseline_object": "0fd508bff44abfcbf1056b5bb717192c32768ece:skills/implementaudit/references/phase-design.md",
+      "baseline_read_exit": 0,
+      "byte_equal_to_baseline": true,
+      "baseline_sha256": "28502d47f27007493bd7fbe8c4ed0b7d0dff1a078c785e17a9a9d58b604717d6"
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/references/plan-lifecycle.md",
+      "bytes": 32365,
+      "sha256": "1e283fec5f5b78b8a5ea5bbbfedfa452df516f8a5f5bbcfbb816f54603d5a6fa",
+      "repository_path": "skills/implementaudit/references/plan-lifecycle.md",
+      "baseline_object": "0fd508bff44abfcbf1056b5bb717192c32768ece:skills/implementaudit/references/plan-lifecycle.md",
+      "baseline_read_exit": 0,
+      "byte_equal_to_baseline": true,
+      "baseline_sha256": "1e283fec5f5b78b8a5ea5bbbfedfa452df516f8a5f5bbcfbb816f54603d5a6fa"
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/references/planning-depth.md",
+      "bytes": 28295,
+      "sha256": "d6602eb23dad1f5be7eaa81663cf2df7068d1f3fbf2a0ce0aae50d0f92fb7158",
+      "repository_path": "skills/implementaudit/references/planning-depth.md",
+      "baseline_object": "0fd508bff44abfcbf1056b5bb717192c32768ece:skills/implementaudit/references/planning-depth.md",
+      "baseline_read_exit": 0,
+      "byte_equal_to_baseline": true,
+      "baseline_sha256": "d6602eb23dad1f5be7eaa81663cf2df7068d1f3fbf2a0ce0aae50d0f92fb7158"
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/references/repo-state-comparison.md",
+      "bytes": 51601,
+      "sha256": "96542333cf84e7bdbc076481781ba7bb77a84b447644708cc813a2a4dbf234dd",
+      "repository_path": "skills/implementaudit/references/repo-state-comparison.md",
+      "baseline_object": "0fd508bff44abfcbf1056b5bb717192c32768ece:skills/implementaudit/references/repo-state-comparison.md",
+      "baseline_read_exit": 0,
+      "byte_equal_to_baseline": true,
+      "baseline_sha256": "96542333cf84e7bdbc076481781ba7bb77a84b447644708cc813a2a4dbf234dd"
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/scripts/apply-observed-mutation.sh",
+      "bytes": 115042,
+      "sha256": "0e893c6218c8105eb575630fa8fdad10ae3238b31f4fc08845b7ed540d67e590",
+      "repository_path": "skills/implementaudit/scripts/apply-observed-mutation.sh",
+      "baseline_object": "0fd508bff44abfcbf1056b5bb717192c32768ece:skills/implementaudit/scripts/apply-observed-mutation.sh",
+      "baseline_read_exit": 0,
+      "byte_equal_to_baseline": true,
+      "baseline_sha256": "0e893c6218c8105eb575630fa8fdad10ae3238b31f4fc08845b7ed540d67e590"
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/scripts/check-authorization-binding.sh",
+      "bytes": 17837,
+      "sha256": "ce41e7306b7b11f5dde4844fd753ec77965ec04f15f0d8dfef4e9684a7c9d2e3",
+      "repository_path": "skills/implementaudit/scripts/check-authorization-binding.sh",
+      "baseline_object": "0fd508bff44abfcbf1056b5bb717192c32768ece:skills/implementaudit/scripts/check-authorization-binding.sh",
+      "baseline_read_exit": 0,
+      "byte_equal_to_baseline": true,
+      "baseline_sha256": "ce41e7306b7b11f5dde4844fd753ec77965ec04f15f0d8dfef4e9684a7c9d2e3"
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/scripts/check-lesson-lift.sh",
+      "bytes": 11417,
+      "sha256": "d73a873b63fe4efc7a5dadcc7b45043b68242c0afedbae6b5eb6cdf6a2630e9a",
+      "repository_path": "skills/implementaudit/scripts/check-lesson-lift.sh",
+      "baseline_object": "0fd508bff44abfcbf1056b5bb717192c32768ece:skills/implementaudit/scripts/check-lesson-lift.sh",
+      "baseline_read_exit": 0,
+      "byte_equal_to_baseline": true,
+      "baseline_sha256": "d73a873b63fe4efc7a5dadcc7b45043b68242c0afedbae6b5eb6cdf6a2630e9a"
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/scripts/compile-work-graph.py",
+      "bytes": 261675,
+      "sha256": "4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265",
+      "repository_path": "skills/implementaudit/scripts/compile-work-graph.py",
+      "baseline_object": "0fd508bff44abfcbf1056b5bb717192c32768ece:skills/implementaudit/scripts/compile-work-graph.py",
+      "baseline_read_exit": 0,
+      "byte_equal_to_baseline": true,
+      "baseline_sha256": "4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265"
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/scripts/validate-phase.sh",
+      "bytes": 44223,
+      "sha256": "ce9a299f6259834a4e77c2e92d59dfdad3317d0b8861f044cd080c7456e3f4b3",
+      "repository_path": "skills/implementaudit/scripts/validate-phase.sh",
+      "baseline_object": "0fd508bff44abfcbf1056b5bb717192c32768ece:skills/implementaudit/scripts/validate-phase.sh",
+      "baseline_read_exit": 0,
+      "byte_equal_to_baseline": true,
+      "baseline_sha256": "ce9a299f6259834a4e77c2e92d59dfdad3317d0b8861f044cd080c7456e3f4b3"
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/scripts/validate-run-root.sh",
+      "bytes": 126687,
+      "sha256": "14dd009ba3a28fbb63449a50e48b7b81debb057d0d9af1e4b44e985f1ab82961",
+      "repository_path": "skills/implementaudit/scripts/validate-run-root.sh",
+      "baseline_object": "0fd508bff44abfcbf1056b5bb717192c32768ece:skills/implementaudit/scripts/validate-run-root.sh",
+      "baseline_read_exit": 0,
+      "byte_equal_to_baseline": true,
+      "baseline_sha256": "14dd009ba3a28fbb63449a50e48b7b81debb057d0d9af1e4b44e985f1ab82961"
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/templates/PROTOCOL.md",
+      "bytes": 74549,
+      "sha256": "ecb9b576227d334d3abf6a0a72dab9bfaa73647c872cde19000cf0b0ad65b767",
+      "repository_path": "skills/implementaudit/templates/PROTOCOL.md",
+      "baseline_object": "0fd508bff44abfcbf1056b5bb717192c32768ece:skills/implementaudit/templates/PROTOCOL.md",
+      "baseline_read_exit": 0,
+      "byte_equal_to_baseline": true,
+      "baseline_sha256": "ecb9b576227d334d3abf6a0a72dab9bfaa73647c872cde19000cf0b0ad65b767"
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/templates/STATE.md",
+      "bytes": 10089,
+      "sha256": "ac756ae16ff6e6c9e4ca9ae467d13746f7ca76f33896c47f6f3f636e59d0543b",
+      "repository_path": "skills/implementaudit/templates/STATE.md",
+      "baseline_object": "0fd508bff44abfcbf1056b5bb717192c32768ece:skills/implementaudit/templates/STATE.md",
+      "baseline_read_exit": 0,
+      "byte_equal_to_baseline": true,
+      "baseline_sha256": "ac756ae16ff6e6c9e4ca9ae467d13746f7ca76f33896c47f6f3f636e59d0543b"
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/tests/continuity.test.sh",
+      "bytes": 10581,
+      "sha256": "26a6500388aadf86978d84dcd7a6a5e4a75c411535f3b6e10c78eb654f83a623",
+      "repository_path": "tests/continuity.test.sh",
+      "baseline_object": "0fd508bff44abfcbf1056b5bb717192c32768ece:tests/continuity.test.sh",
+      "baseline_read_exit": 0,
+      "byte_equal_to_baseline": true,
+      "baseline_sha256": "26a6500388aadf86978d84dcd7a6a5e4a75c411535f3b6e10c78eb654f83a623"
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/tests/observation-bound-mutation-integrity.test.sh",
+      "bytes": 246874,
+      "sha256": "9858618db8f04eef7cf1314ca1db621f3997cc6b65bc737e427497fd15a95a0d",
+      "repository_path": "tests/observation-bound-mutation-integrity.test.sh",
+      "baseline_object": "0fd508bff44abfcbf1056b5bb717192c32768ece:tests/observation-bound-mutation-integrity.test.sh",
+      "baseline_read_exit": 0,
+      "byte_equal_to_baseline": true,
+      "baseline_sha256": "9858618db8f04eef7cf1314ca1db621f3997cc6b65bc737e427497fd15a95a0d"
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/tests/r53-dag-cases.py",
+      "bytes": 33824,
+      "sha256": "3292d959c471dbeb33e9fb811cd1a08e4cb4dff2d66b8164f54cbf62134492aa",
+      "repository_path": "tests/r53-dag-cases.py",
+      "baseline_object": "0fd508bff44abfcbf1056b5bb717192c32768ece:tests/r53-dag-cases.py",
+      "baseline_read_exit": 0,
+      "byte_equal_to_baseline": true,
+      "baseline_sha256": "3292d959c471dbeb33e9fb811cd1a08e4cb4dff2d66b8164f54cbf62134492aa"
+    }
+  ],
+  "scope": "Local documentary head may change. These byte comparisons preserve native-source applicability only; no public publication is inferred."
+}

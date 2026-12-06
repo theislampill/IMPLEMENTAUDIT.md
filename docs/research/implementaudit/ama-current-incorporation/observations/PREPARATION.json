@@ -1,0 +1,103 @@
+{
+  "created_at_utc": "2026-12-05T21:09:00.329993+00:00",
+  "prepared_by": "/root",
+  "scope": "Pre-dispatch bounded ordinary receiving observation preparation, not product change or native qualification",
+  "candidate_commit": "70db016317cd6dd3dcb56bae695e7a2f0d0998a4",
+  "native_baseline_commit": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+  "native_baseline_tree": "2717e0d0ef854e56d212edd61916b0469b9a36ff",
+  "source_rows": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 15140,
+      "sha256": "108076187c7b700dd415ea6b552d78c64ba5243932bed6f2b5fce6f662409d6e",
+      "same_as_actual_main_0fd": true
+    },
+    {
+      "path": "skills/implementaudit/SKILL.md",
+      "bytes": 21248,
+      "sha256": "f48feeb938a21516c7757915d59e313f49911acbbb587ce0b815fb14b5610bb7",
+      "same_as_actual_main_0fd": true
+    },
+    {
+      "path": "skills/implementaudit/templates/PROTOCOL.md",
+      "bytes": 74549,
+      "sha256": "ecb9b576227d334d3abf6a0a72dab9bfaa73647c872cde19000cf0b0ad65b767",
+      "same_as_actual_main_0fd": true
+    },
+    {
+      "path": "skills/implementaudit/references/routing.md",
+      "bytes": 14323,
+      "sha256": "3bcb44f11ec26370d4330f95d06a38c4267403a58757f818e69970cd9a026222",
+      "same_as_actual_main_0fd": true
+    },
+    {
+      "path": "skills/implementaudit/references/planning-depth.md",
+      "bytes": 28295,
+      "sha256": "d6602eb23dad1f5be7eaa81663cf2df7068d1f3fbf2a0ce0aae50d0f92fb7158",
+      "same_as_actual_main_0fd": true
+    },
+    {
+      "path": "skills/implementaudit/references/phase-design.md",
+      "bytes": 27636,
+      "sha256": "28502d47f27007493bd7fbe8c4ed0b7d0dff1a078c785e17a9a9d58b604717d6",
+      "same_as_actual_main_0fd": true
+    },
+    {
+      "path": "skills/implementaudit/references/plan-lifecycle.md",
+      "bytes": 32365,
+      "sha256": "1e283fec5f5b78b8a5ea5bbbfedfa452df516f8a5f5bbcfbb816f54603d5a6fa",
+      "same_as_actual_main_0fd": true
+    },
+    {
+      "path": "skills/implementaudit/references/lean-operating-discipline.md",
+      "bytes": 22779,
+      "sha256": "8263fc06e6bc391e3e4affde3d3953dee4c2b24eb223f0d2cde8c807402591d2",
+      "same_as_actual_main_0fd": true
+    },
+    {
+      "path": "skills/implementaudit/references/transcript-contract.md",
+      "bytes": 37439,
+      "sha256": "4d45e59ec4296ecf96d9fba1ef9e1f02d9f52c1283bfad24ec416cfd91fb2566",
+      "same_as_actual_main_0fd": true
+    },
+    {
+      "path": "skills/implementaudit/references/child-agents.md",
+      "bytes": 19535,
+      "sha256": "7becbb9b00b0e6a065bd0c94e75b3d195c4547d7d8569b721f185966de7fa103",
+      "same_as_actual_main_0fd": true
+    },
+    {
+      "path": "skills/implementaudit/references/audit-playbook.md",
+      "bytes": 20942,
+      "sha256": "bda7234a0c1e79b8b3f479904fcafbd72e83ed2f2a29c3936cca2faeef909a74",
+      "same_as_actual_main_0fd": true
+    },
+    {
+      "path": "skills/implementaudit/references/continuity.md",
+      "bytes": 21266,
+      "sha256": "e5cb92461b39b70cabc333aea6c157c44d939e6727ef49d440a33a3c880d14e1",
+      "same_as_actual_main_0fd": true
+    }
+  ],
+  "inputs": [
+    {
+      "path": "receiving-join/CASE.md",
+      "bytes": 3424,
+      "sha256": "6fd53b77f7184a96d20a3b8107fd7aa8c7ea817f649bda80815384774906898c"
+    },
+    {
+      "path": "memory-use/CASE.md",
+      "bytes": 3236,
+      "sha256": "9e1cd477e1f3e27846d503fe975edebc693d91c85b718770ba60c3097852c277"
+    },
+    {
+      "path": "judging/PLAN.md",
+      "bytes": 3992,
+      "sha256": "a65d957ec90e7ce8181ebb65266b7b9feae7a9410d64224a0f1a48187c47e41e"
+    }
+  ],
+  "dispatched": false,
+  "observer_source_exposure": "fresh tasks; neutral inputs and own actual reference reads; no source identity labels/desired verdict in case",
+  "separation": "Shared filesystem, instructed scope; no physical isolation claim",
+  "authority": "Read-only ordinary source use under owner commission; no external effect or native controller credit"
+}

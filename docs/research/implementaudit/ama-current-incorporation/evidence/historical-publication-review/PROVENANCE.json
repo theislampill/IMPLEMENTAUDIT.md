@@ -1,0 +1,128 @@
+{
+  "schema": "ama-public-review-historical-recovery-provenance/1",
+  "recorded_at_utc": "2026-12-06T04:33:49.634305+00:00",
+  "recovery_agent": "/root/ama_public_review_recovery",
+  "scope": "Bounded restoration of an already completed independent documentary review from the inherited conversation after a complete host reset. No new scientific, consumer, native, public-entry or accepting judgment.",
+  "original_reviewer": "/root/ama_public_projection_check",
+  "original_packet_root": "records/independent/public-projection",
+  "recovered_packet_root": "records/public-review-recovery",
+  "original_subject": {
+    "prepared_tree": "5053394f897e9c9d97f917638e2b90003cb3f05f",
+    "predecessor_tree": "7c1560bd680538c82d0a843fdf70f03934a484d3",
+    "freeze_sha256": "f03363b10a0d13c383de0da17dfe1b574944e57341fd8e2a77c0106fdaaeed44",
+    "generator_sha256": "fd14d00daf15f68af4b974bea62f3222c8b49a6f83ec946f3fcc851a6367928a",
+    "projection_files": 244,
+    "projection_bytes": 31297315,
+    "original_seal_sha256": "509f1731a3cf93a8da7a62d0a9d5f6e3816b339586ff53f2b5c08d73f5d9e14a",
+    "original_seal_bytes": 7197,
+    "original_sealed_payloads": 33,
+    "original_sealed_payload_bytes": 1148179,
+    "original_seal_body_recovered_here": false,
+    "original_complete_packet_recovered_here": false
+  },
+  "recovery_source": {
+    "kind": "Complete inherited parent conversation tool-output text and the parent's exact report-recovery JavaScript string",
+    "report_source": "The complete finalized REPORT.md was printed in the parent's exec_command output alongside READ_MASK.json and FINDINGS.json. A subsequent parent functions.exec report string independently reproduced its known original SHA-256 before this host reset.",
+    "other_sources": "READ_MASK.json and FINDINGS.json are restored from the complete parent tool output. REVIEW-INSTRUMENT-CORRECTIONS.json and SUCCESSOR-DELTA-CHECK.json are restored from an earlier complete parent tool output in the same conversation.",
+    "not_source": "No condensed summary, guessed row population or recreated checker output was substituted for those complete visible texts.",
+    "live_parent_sessions_or_function_stores_inherited": false
+  },
+  "recovered_files": [
+    {
+      "path": "REPORT.md",
+      "bytes": 11003,
+      "sha256": "3e895fda6f5bd0cdfda5cf88e8d6bd23655fa61dc5de9f26a579f42fef1a0fb8",
+      "complete_transcript_text_available": true,
+      "known_original_sha256": "3e895fda6f5bd0cdfda5cf88e8d6bd23655fa61dc5de9f26a579f42fef1a0fb8",
+      "known_original_bytes": 11003,
+      "known_original_identity_matches": true,
+      "byte_status": "EXACT_ORIGINAL_REPORT_RECOVERY",
+      "final_lf_count": 1
+    },
+    {
+      "path": "READ_MASK.json",
+      "bytes": 4572,
+      "sha256": "48c782226c5ff21b245aabb20d35f8454b256582c3cc26657d5fb19cd4f75c97",
+      "complete_transcript_text_available": true,
+      "known_original_sha256": null,
+      "known_original_identity_matches": null,
+      "byte_status": "COMPLETE_TRANSCRIPT_BACKED_CARRIER_WITH_NEWLY_MEASURED_HASH",
+      "limit": "No independently supplied original file digest was available; the newly measured digest is not presented as an original seal attestation."
+    },
+    {
+      "path": "FINDINGS.json",
+      "bytes": 2801,
+      "sha256": "f85b900f62e92768b54cbec58554aa4e3b2f5e275a596502385ec17afba48fc3",
+      "complete_transcript_text_available": true,
+      "known_original_sha256": null,
+      "known_original_identity_matches": null,
+      "byte_status": "COMPLETE_TRANSCRIPT_BACKED_CARRIER_WITH_NEWLY_MEASURED_HASH",
+      "limit": "No independently supplied original file digest was available; the newly measured digest is not presented as an original seal attestation."
+    },
+    {
+      "path": "REVIEW-INSTRUMENT-CORRECTIONS.json",
+      "bytes": 1556,
+      "sha256": "e65f79441df8bd83f1fc782ff7868de5db11ee4b9e60fa04fc1ddf21314ac709",
+      "complete_transcript_text_available": true,
+      "known_original_sha256": null,
+      "known_original_identity_matches": null,
+      "byte_status": "COMPLETE_TRANSCRIPT_BACKED_CARRIER_WITH_NEWLY_MEASURED_HASH",
+      "limit": "No independently supplied original file digest was available; the newly measured digest is not presented as an original seal attestation.",
+      "previously_reported_length": 1556,
+      "previously_reported_length_matches": true
+    },
+    {
+      "path": "SUCCESSOR-DELTA-CHECK.json",
+      "bytes": 5310,
+      "sha256": "f9269f2ce5a7b6a17dbd24e638dde5a4ddff9151b48ddd76bb761ad912bd20f0",
+      "complete_transcript_text_available": true,
+      "known_original_sha256": null,
+      "known_original_identity_matches": null,
+      "byte_status": "COMPLETE_TRANSCRIPT_BACKED_CARRIER_WITH_NEWLY_MEASURED_HASH",
+      "limit": "No independently supplied original file digest was available; the newly measured digest is not presented as an original seal attestation.",
+      "previously_reported_length": 5310,
+      "previously_reported_length_matches": true
+    }
+  ],
+  "known_unrecovered_by_this_packet": [
+    "The complete original 33-payload SEAL.json body. Its recorded identity is retained only as a historical locator; the new recovery seal is not that original seal.",
+    "CHECK-7c1560bd6805.json complete raw checker body and CURRENT-IDENTITY-JOIN-CHECK.json complete raw checker body.",
+    "Full original freeze inventories, original checker scripts and the preserved failed/incomplete raw instrument occurrences.",
+    "The original subordinate route-review packet and its distinct successor seal bodies/check records.",
+    "The actual static checker RECEIPT.json body and original complete stream files as files. Their specific received identities/outcomes remain in the historical report and recovered successor delta.",
+    "The rest of the original 33-payload packet. The restored complete reports describe the historical evidence; that description is not recovery of the unprinted bytes."
+  ],
+  "preserved_meaning_boundaries": [
+    "AMA-PUB-LINK-001 was a navigation defect on tree7c156 and was resolved at documentary-route scope on tree505339. Original EAA source report remained unchanged.",
+    "Actual static checker exit0 belongs to tree7c156. Its applicability to tree505339 was a separately reasoned three-file delta judgment; no new checker run is claimed.",
+    "The earlier exit137/no-verdict and whitespace exit2 remain literal historical occurrences.",
+    "Reviewer KeyError path/file handling and the later files-only omission of L3 manifest27 and EAA payload142 remain preserved. The earlier897-body result did not supply the final1318-body coverage.",
+    "The report's SPR actual-main pending statement belongs to its original cutoff. Later SPR receiving is separate evidence and has not been inserted into the recovered original.",
+    "No public-entry cold receiving, native activation, BWP repair delivery, scientific acceptance, entitled accepting act, publication or closure credit arises from this recovery.",
+    "This historical judgment does not approve a regenerated or changed future projection. Root must perform the applicable exact-subject/delta receiving for that future subject."
+  ],
+  "recovery_read_mask": {
+    "complete_texts_received_and_reconstructed": [
+      "REPORT.md",
+      "READ_MASK.json",
+      "FINDINGS.json",
+      "REVIEW-INSTRUMENT-CORRECTIONS.json",
+      "SUCCESSOR-DELTA-CHECK.json"
+    ],
+    "known_original_hash_checks": [
+      "REPORT.md"
+    ],
+    "complete_recovered_json_parses": [
+      "READ_MASK.json",
+      "FINDINGS.json",
+      "REVIEW-INSTRUMENT-CORRECTIONS.json",
+      "SUCCESSOR-DELTA-CHECK.json"
+    ],
+    "fresh_scientific_source_reading": false,
+    "fresh_original_checker_or_archive_execution": false,
+    "native_source_reads_or_edits": false,
+    "external_tool_mutations": false
+  },
+  "integrity_method": "Local Python hashlib.sha256 over exact file bytes; REPORT.md length/hash compared to the recorded original identity. JSON records parsed completely; their new hashes identify the recovered carriers only.",
+  "authority": "Recovery only; no accepting authority or scientific/operational qualification is exercised."
+}

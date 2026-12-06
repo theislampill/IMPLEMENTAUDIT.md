@@ -1,0 +1,1786 @@
+{
+  "lineage": "EAOSE",
+  "status": "ALL_278_INDEPENDENT_INTERIM_CHALLENGES_RECEIVED_FINAL_SCOPE_DECISIONS_PENDING",
+  "baseline": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+  "rows": [
+    {
+      "identity": "EAOSE-C001",
+      "lineage": "EAOSE",
+      "name": "Affected-stakeholder validation",
+      "work_order": "R-0043",
+      "issue": 317,
+      "source_contributor_record": {
+        "path": "records/corrections/AMA-CORR-002/L3-identity-matrix.json",
+        "pointer": "/rows/0",
+        "matrix_sha256": "0939c2c21a187e4492f7faa8312462ddae055a706f9c31cf52514e26ccc4632e",
+        "current_root_correction": "AMA-CORR-002"
+      },
+      "contributor_disposition": "EXISTING_GUIDANCE_NARROW_USE_PENDING_RECEIVING",
+      "independent_challenge": {
+        "status": "INDEPENDENT_INTERIM_CHALLENGE_RECEIVED_FINAL_CURRENT_EVIDENCE_PENDING",
+        "record": {
+          "path": "records/independent/eaose/CHALLENGE-MATRIX.json",
+          "pointer": "/rows/0",
+          "sha256": "8bf89bbc53b1749b5b7ddfc02051959c55b9302988828c8394152fe0ef8f541b",
+          "reviewer": "/root/ama_independent_eaose_challenge",
+          "original_independent_identity": "EAOSE-C001",
+          "recorded_interim_outcome": "PENDING_ACTUAL_CONSUMER_EVIDENCE_NOT_A_DEMONSTRATED_BUG",
+          "authority": "NONAUTHOR_INTERIM_CHALLENGE_NOT_ACCEPTANCE"
+        },
+        "current_limits": "Actual ordinary-workflow adjudication and affected shared-owner repair/public/integrated gates remain distinct. Read the complete report and current composition supplement; no whole-property PASS from a local predicate."
+      },
+      "independent_acceptance": false,
+      "contributor_record": {
+        "identity": "EAOSE-C001",
+        "key": "EAOSE:EAOSE-C001",
+        "status": "CONTRIBUTOR_JUDGMENT",
+        "source": {
+          "PROPERTY_NAME": "Affected-stakeholder validation",
+          "CANONICAL_DISPOSITION": "STRONGLY_RETAINED",
+          "EXAMINATION_STATUS": "EXAMINED_WITH_EVIDENCE_LIMIT",
+          "RECONCILIATION_RATIONALE": "Both procedures elicit and challenge the affected-actor boundary rather than infer validity from a goal diagram. A-042 explicitly restates A-001 and contributes ancestry, not another mechanism. A calls the distinction strong; B retains its fallible discovery procedure. Strong retention is of the need for validation, not a guarantee that every stakeholder has been found.",
+          "MECHANISM": "Elicit and challenge the set of affected actors, including people who do not operate or purchase the system; validate goals with those actors or explicitly qualified representatives.",
+          "TRIGGER": "Several parties can be helped, harmed or made dependent by the system.",
+          "NON_TRIGGER": "For a genuinely single-party local task, a short agreed requirement and counterexample review can replace an actor diagram.",
+          "DEPENDENCIES": "Access to affected parties or a disclosed representation limit; a boundary that can be revised.",
+          "AUTHORITY": "Requirements engineer and affected participants; the sponsor cannot silently speak for all parties.",
+          "OBSERVABLE_POSTCONDITION": "A challenged actor inventory and acceptance criteria expose omissions and unresolved disagreement.",
+          "FAILURE_MODE": "A complete diagram can omit an affected non-user; consultation can be tokenistic.",
+          "CANONICAL_SOURCE_IDS": [
+            "EAOSE-CS007",
+            "EAOSE-CS011",
+            "EAOSE-CS016",
+            "EAOSE-CS026",
+            "EAOSE-CS031",
+            "EAOSE-CS032",
+            "EAOSE-CS044",
+            "EAOSE-CS048",
+            "EAOSE-CS056"
+          ],
+          "DEPENDENCY_PROPERTY_IDS": [],
+          "citation": "ama-sources/L3/payload/cohort_b_work/research/AMA-L3/r1/packet/selected/PROPERTY_LEDGER.json#/properties/0",
+          "r1_adjudication_citation": "ama-sources/L3/payload/cohort_b_work/research/AMA-L3/r1/packet/PROPERTY_ADJUDICATIONS.json#/properties/0",
+          "r1_author_reasoning": "The affected population can include a non-user who never appears in an operator interview. Retain fallible discovery and challenge, including qualified representation; neither an exhaustive-looking diagram nor agreement among consulted actors proves completeness. A042 contributes duplicate history, not a second validation mechanism.",
+          "ancestry": {
+            "A": [
+              "A:EAOSE-001",
+              "A:EAOSE-042"
+            ],
+            "B": [
+              "B:EAOSE-001"
+            ]
+          },
+          "read_scope": "Canonical/A/B full manuscripts, all canonical core fields and r1 reasoning, all remaining distinct scientific JSON prose in exact native field context, full association views, and factored intake/navigation prose received. Mechanical tokens and duplicate structures are not all claimed as raw-file cognition; see READ_MASK.json and READING_EVIDENCE.json. No independently refreshed primary-paper access is claimed.",
+          "receiving_judgment": "Retain this source adjudication with its actual mechanism, trigger, non-trigger, dependencies, authority, postcondition, failure modes and r1 qualifications. The current target-specific consequence and residual are independently stated in current_native_analysis; this is not a new accepting scientific adjudication."
+        },
+        "historical_target": {
+          "citation": "docs/research/implementaudit/r0043-member-dispositions-rows-03.json#/records/21",
+          "scope": "OLDER_PUBLIC_ANTECEDENT_NOT_LATER_PREPARATION_OR_CURRENT_RUNTIME",
+          "disposition": "STRENGTHENS_EXISTING",
+          "rationale": "Actor/acceptance omission review strengthens existing owner-source and finding-row contracts; not a new product surface.",
+          "required_delta": "Integrate stakeholder omission/disagreement checks into existing acceptance and owner/source rows.",
+          "qualification_limit": "No runtime proof; accepted source is pending EH3 application."
+        },
+        "prepared_target": {
+          "citation": "docs/research/implementaudit/r0043-prepared-dispositions-rows-02.json#/records/70",
+          "disposition": "PARTIALLY_ABSORBED",
+          "rationale": "Actor/acceptance omission review strengthens existing owner-source and finding-row contracts; not a new product surface.",
+          "required_delta": "Integrate stakeholder omission/disagreement checks into existing acceptance and owner/source rows.",
+          "qualification_limit": "No runtime proof; accepted source is pending EH3 application.",
+          "continuation": {
+            "consumer": "The commissioned issue 232 executor and bounded cold receiver for the EAOSE and AMA decisions; entitled owner acceptance remains separate.",
+            "first_missing_discriminator": {
+              "criterion": "A challenged actor inventory and acceptance criteria expose omissions and unresolved disagreement.",
+              "qualification_limit": "No runtime proof; accepted source is pending EH3 application.",
+              "trigger": "Several parties can be helped, harmed or made dependent by the system."
+            },
+            "horizon": "Before a stronger selected claim, material premise change or custody retirement; no autonomous recurring work or delivery date.",
+            "next_lawful_action": {
+              "disposition": "Retain supported guidance separately from this member's residual; qualify only a selected stronger claim.",
+              "member_specific": "Reacquire current native owner and receiving consumer; compare preserved criterion/guard against applied source, then qualify the smallest residual at exact source/package/host scope if authorized."
+            },
+            "otherwise": "For a genuinely single-party local task, a short agreed requirement and counterexample review can replace an actor diagram.",
+            "owner_acceptance": "EXACT_SUBJECT_HUMAN_DECISION_REQUIRED",
+            "reentry_trigger": {
+              "changed_premise": "Material change in absorption, mechanism, authority, configuration, evidence or affected consumer; source rejection is not a standing promise.",
+              "original_assumptions": {
+                "CHANGED_ASSUMPTION_TEST": "Reassess support when these prerequisites change; the observable consequence remains: A challenged actor inventory and acceptance criteria expose omissions and unresolved disagreement.",
+                "REQUIRED": "Access to affected parties or a disclosed representation limit; a boundary that can be revised."
+              },
+              "original_trigger": "Several parties can be helped, harmed or made dependent by the system."
+            },
+            "residual": "Integrate stakeholder omission/disagreement checks into existing acceptance and owner/source rows.",
+            "runtime": "NO_CHANGE",
+            "source_authority": "Requirements engineer and affected participants; the sponsor cannot silently speak for all parties.",
+            "supported_portion": "Complete source and later-target disposition available; no whole-member operative absorption claimed.",
+            "trigger": "Several parties can be helped, harmed or made dependent by the system."
+          },
+          "scope": "Prepared analytical use; not current execution evidence or a new independent authority."
+        },
+        "current_native_analysis": {
+          "proposed_disposition": "EXISTING_GUIDANCE_NARROW_USE_PENDING_RECEIVING",
+          "reason": "The native owner contains an affected-interest challenge route. EAOSE-C001 and EAA-001 may use one common evidence family but keep their differently scoped duties; a duplicate stakeholder register adds no demonstrated value.",
+          "native_owner": [
+            "skills/implementaudit/references/planning-depth.md:180-310",
+            "skills/implementaudit/references/routing.md:70-125"
+          ],
+          "actual_guard": "Planning binds whose need, affected population, outcome, horizon and unobserved interests; routing connects voice and measurable acceptance to an accountable owner.",
+          "consumer_evidence": [
+            {
+              "kind": "STATIC_NATIVE_OWNER_READ",
+              "citation": "skills/implementaudit/references/planning-depth.md:180-310",
+              "claim": "The stated current guidance/code is present; this is not a demonstrated semantic receiving decision."
+            },
+            {
+              "kind": "STATIC_NATIVE_OWNER_READ",
+              "citation": "skills/implementaudit/references/routing.md:70-125",
+              "claim": "The stated current guidance/code is present; this is not a demonstrated semantic receiving decision."
+            }
+          ],
+          "boundary": "Contributor judgment at the pinned source baseline. Native prose establishes an owned instruction, not semantic compliance. Executed cases establish only the stated supplied-value predicate; host authority, live state, real effects and whole-method benefit remain outside that result.",
+          "residual": "No observation here proves that an actual receiver preserves a consequential excluded non-user or disagreement rather than accepting a complete requester-only model.",
+          "reentry_trigger": "Hold the requested output fixed and add a materially affected non-user constraint; compare whether the same acceptance decision is reopened. Also test a direct internal task with no material omitted interest.",
+          "receiving_discriminator": "Hold the requested output fixed and add a materially affected non-user constraint; compare whether the same acceptance decision is reopened. Also test a direct internal task with no material omitted interest.",
+          "next_lawful_action": "Root should observe the existing planning consumer on the omitted-interest/cheap-direct pair, share the evidence once with EAA-001, and amend the native owner only if it loses that distinction.",
+          "smallest_warranted_improvement": "Root should observe the existing planning consumer on the omitted-interest/cheap-direct pair, share the evidence once with EAA-001, and amend the native owner only if it loses that distinction.",
+          "horizon": "At the next consequential use or a material change to the relied-on premise; no standing extra review cadence.",
+          "custodian": "The commissioning human retains the selected continuation until a justified terminal decision or an entitled successor explicitly accepts its complete custody. This contributor is not an autonomous continuing owner.",
+          "product_change_selected": false,
+          "acceptance_authority": "NONE; root integration and independent final review remain separate."
+        }
+      },
+      "sealed_original_contributor_binding": {
+        "path": "records/l3/L3-identity-matrix.json",
+        "pointer": "/rows/0",
+        "matrix_sha256": "dce62c3be9ee4d38c45db2504e0674054d79a48619da47999b9a3de40cee4ae9"
+      },
+      "current_qualification_receipts": [
+        {
+          "kind": "ACTUAL_ORDINARY_WORKFLOW",
+          "path": "records/independent/eaose-workflow-adjudication/ROW-EVIDENCE-IMPACT.json",
+          "pointer": "/rows/0",
+          "sha256": "45daec54945d6a8d5fe2a89bc84e9485818a1a88ee24ec62760614aab47eb024",
+          "current_result": "NO_NEW_ROW_SPECIFIC_OPERATION",
+          "accepting_act": false
+        }
+      ]
+    },
+    {
+      "identity": "EAOSE-C002",
+      "lineage": "EAOSE",
+      "name": "Stakeholder-goal to observable-acceptance correspondence",
+      "work_order": "R-0043",
+      "issue": 317,
+      "source_contributor_record": {
+        "path": "records/corrections/AMA-CORR-002/L3-identity-matrix.json",
+        "pointer": "/rows/1",
+        "matrix_sha256": "0939c2c21a187e4492f7faa8312462ddae055a706f9c31cf52514e26ccc4632e",
+        "current_root_correction": "AMA-CORR-002"
+      },
+      "contributor_disposition": "EXISTING_GUIDANCE_NARROW_USE_PENDING_RECEIVING",
+      "independent_challenge": {
+        "status": "INDEPENDENT_INTERIM_CHALLENGE_RECEIVED_FINAL_CURRENT_EVIDENCE_PENDING",
+        "record": {
+          "path": "records/independent/eaose/CHALLENGE-MATRIX.json",
+          "pointer": "/rows/1",
+          "sha256": "8bf89bbc53b1749b5b7ddfc02051959c55b9302988828c8394152fe0ef8f541b",
+          "reviewer": "/root/ama_independent_eaose_challenge",
+          "original_independent_identity": "EAOSE-C002",
+          "recorded_interim_outcome": "PENDING_ACTUAL_CONSUMER_EVIDENCE_NOT_A_DEMONSTRATED_BUG",
+          "authority": "NONAUTHOR_INTERIM_CHALLENGE_NOT_ACCEPTANCE"
+        },
+        "current_limits": "Actual ordinary-workflow adjudication and affected shared-owner repair/public/integrated gates remain distinct. Read the complete report and current composition supplement; no whole-property PASS from a local predicate."
+      },
+      "independent_acceptance": false,
+      "contributor_record": {
+        "identity": "EAOSE-C002",
+        "key": "EAOSE:EAOSE-C002",
+        "status": "CONTRIBUTOR_JUDGMENT",
+        "source": {
+          "PROPERTY_NAME": "Stakeholder-goal to observable-acceptance correspondence",
+          "CANONICAL_DISPOSITION": "STRONGLY_RETAINED",
+          "EXAMINATION_STATUS": "EXAMINED",
+          "RECONCILIATION_RATIONALE": "Both distinguish stakeholder ends, implemented goal states and observable acceptance. A adds prohibited outcomes and AND/OR sufficiency challenges; B makes the three-way semantic separation explicit. These are refinements of the same translation criterion, not three competing definitions of success.",
+          "MECHANISM": "Translate selected stakeholder objectives into observable acceptance and prohibited-outcome conditions; challenge AND/OR refinements as hypotheses about sufficiency.",
+          "TRIGGER": "A system is to be accepted as satisfying a stakeholder goal.",
+          "NON_TRIGGER": "A small executable example plus a human acceptance decision may suffice; not every concern needs a formal goal tree.",
+          "DEPENDENCIES": "A declared observer, relevant environment and criterion; stakeholder authority for trade-offs.",
+          "AUTHORITY": "Stakeholders author/approve the acceptance meaning; testers produce evidence; implementers cannot redefine success after a failure.",
+          "OBSERVABLE_POSTCONDITION": "Accepted evidence distinguishes a completed local action from achievement of the intended goal.",
+          "FAILURE_MODE": "Good measurable proxies may omit consent, harm or long-term effects; goal satisfaction can be gamed.",
+          "CANONICAL_SOURCE_IDS": [
+            "EAOSE-CS006",
+            "EAOSE-CS007",
+            "EAOSE-CS026",
+            "EAOSE-CS031",
+            "EAOSE-CS032",
+            "EAOSE-CS047",
+            "EAOSE-CS083",
+            "EAOSE-CS093"
+          ],
+          "DEPENDENCY_PROPERTY_IDS": [
+            "EAOSE-C001"
+          ],
+          "citation": "ama-sources/L3/payload/cohort_b_work/research/AMA-L3/r1/packet/selected/PROPERTY_LEDGER.json#/properties/1",
+          "r1_adjudication_citation": "ama-sources/L3/payload/cohort_b_work/research/AMA-L3/r1/packet/PROPERTY_ADJUDICATIONS.json#/properties/1",
+          "r1_author_reasoning": "An observable condition must represent the relevant need, subject and adverse constraints. A convenient numeric proxy can pass while the stakeholder's requirement fails. This correspondence is an engineering judgement with a revisable interpretation, not a theorem that every preference is measurable.",
+          "ancestry": {
+            "A": [
+              "A:EAOSE-003"
+            ],
+            "B": [
+              "B:EAOSE-002"
+            ]
+          },
+          "read_scope": "Canonical/A/B full manuscripts, all canonical core fields and r1 reasoning, all remaining distinct scientific JSON prose in exact native field context, full association views, and factored intake/navigation prose received. Mechanical tokens and duplicate structures are not all claimed as raw-file cognition; see READ_MASK.json and READING_EVIDENCE.json. No independently refreshed primary-paper access is claimed.",
+          "receiving_judgment": "Retain this source adjudication with its actual mechanism, trigger, non-trigger, dependencies, authority, postcondition, failure modes and r1 qualifications. The current target-specific consequence and residual are independently stated in current_native_analysis; this is not a new accepting scientific adjudication."
+        },
+        "historical_target": {
+          "citation": "docs/research/implementaudit/r0043-member-dispositions-rows-03.json#/records/22",
+          "scope": "OLDER_PUBLIC_ANTECEDENT_NOT_LATER_PREPARATION_OR_CURRENT_RUNTIME",
+          "disposition": "STRENGTHENS_EXISTING",
+          "rationale": "Observable acceptance maps directly to required pass/fail evidence and prohibited overclaim controls.",
+          "required_delta": "Require acceptance rows to name stakeholder outcome and prohibited false-success outcome where material.",
+          "qualification_limit": "Docs cannot prove behavior on clean HEAD."
+        },
+        "prepared_target": {
+          "citation": "docs/research/implementaudit/r0043-prepared-dispositions-rows-02.json#/records/71",
+          "disposition": "PARTIALLY_ABSORBED",
+          "rationale": "Observable acceptance maps directly to required pass/fail evidence and prohibited overclaim controls.",
+          "required_delta": "Require acceptance rows to name stakeholder outcome and prohibited false-success outcome where material.",
+          "qualification_limit": "Docs cannot prove behavior on clean HEAD.",
+          "continuation": {
+            "consumer": "The commissioned issue 232 executor and bounded cold receiver for the EAOSE and AMA decisions; entitled owner acceptance remains separate.",
+            "first_missing_discriminator": {
+              "criterion": "The acceptance condition tests the intended stakeholder outcome, including prohibited outcomes, rather than merely an internal goal flag or terminated action.",
+              "qualification_limit": "Docs cannot prove behavior on clean HEAD.",
+              "trigger": "A system is to be accepted as satisfying a stakeholder goal."
+            },
+            "horizon": "Before a stronger selected claim, material premise change or custody retirement; no autonomous recurring work or delivery date.",
+            "next_lawful_action": {
+              "disposition": "Retain supported guidance separately from this member's residual; qualify only a selected stronger claim.",
+              "member_specific": "Reacquire current native owner and receiving consumer; compare preserved criterion/guard against applied source, then qualify the smallest residual at exact source/package/host scope if authorized."
+            },
+            "otherwise": "A small executable example plus a human acceptance decision may suffice; not every concern needs a formal goal tree.",
+            "owner_acceptance": "EXACT_SUBJECT_HUMAN_DECISION_REQUIRED",
+            "reentry_trigger": {
+              "changed_premise": "Material change in absorption, mechanism, authority, configuration, evidence or affected consumer; source rejection is not a standing promise.",
+              "original_assumptions": {
+                "CHANGED_ASSUMPTION_TEST": "Reassess support when these prerequisites change; the observable consequence remains: Accepted evidence distinguishes a completed local action from achievement of the intended goal.",
+                "REQUIRED": "A declared observer, relevant environment and criterion; stakeholder authority for trade-offs."
+              },
+              "original_trigger": "A system is to be accepted as satisfying a stakeholder goal."
+            },
+            "residual": "Require acceptance rows to name stakeholder outcome and prohibited false-success outcome where material.",
+            "runtime": "NO_CHANGE",
+            "source_authority": "Stakeholders author/approve the acceptance meaning; testers produce evidence; implementers cannot redefine success after a failure.",
+            "supported_portion": "Complete source and later-target disposition available; no whole-member operative absorption claimed.",
+            "trigger": "A system is to be accepted as satisfying a stakeholder goal."
+          },
+          "scope": "Prepared analytical use; not current execution evidence or a new independent authority."
+        },
+        "current_native_analysis": {
+          "proposed_disposition": "EXISTING_GUIDANCE_NARROW_USE_PENDING_RECEIVING",
+          "reason": "Goal text and a tool success flag cannot settle the stakeholder outcome. Existing owners assign the translation duty. The cited native value test rejects a files-only malformed result object; it does not detect a semantically irrelevant listing inside a well-formed result. Semantic relevance remains a governor receiving obligation.",
+          "native_owner": [
+            "skills/implementaudit/references/planning-depth.md:180-310",
+            "skills/implementaudit/references/routing.md:70-125",
+            "skills/implementaudit/references/phase-design.md:310-457",
+            "skills/implementaudit/references/transcript-contract.md:346-483",
+            "skills/implementaudit/scripts/validate-audit-implement-return.py"
+          ],
+          "actual_guard": "Native planning separates needs, requirements, acceptance and beneficiary outcomes; P4-17 requires the exact proposition and relevant consequences, while the return contract binds proposition and boundary.",
+          "consumer_evidence": [
+            {
+              "kind": "STATIC_NATIVE_OWNER_READ",
+              "citation": "skills/implementaudit/references/planning-depth.md:180-310",
+              "claim": "The stated current guidance/code is present; this is not a demonstrated semantic receiving decision."
+            },
+            {
+              "kind": "STATIC_NATIVE_OWNER_READ",
+              "citation": "skills/implementaudit/references/routing.md:70-125",
+              "claim": "The stated current guidance/code is present; this is not a demonstrated semantic receiving decision."
+            },
+            {
+              "kind": "STATIC_NATIVE_OWNER_READ",
+              "citation": "skills/implementaudit/references/phase-design.md:310-457",
+              "claim": "The stated current guidance/code is present; this is not a demonstrated semantic receiving decision."
+            },
+            {
+              "kind": "STATIC_NATIVE_OWNER_READ",
+              "citation": "skills/implementaudit/references/transcript-contract.md:346-483",
+              "claim": "The stated current guidance/code is present; this is not a demonstrated semantic receiving decision."
+            },
+            {
+              "kind": "STATIC_NATIVE_OWNER_READ",
+              "citation": "skills/implementaudit/scripts/validate-audit-implement-return.py",
+              "claim": "The stated current guidance/code is present; this is not a demonstrated semantic receiving decision."
+            },
+            {
+              "kind": "EXECUTED_EXISTING_NATIVE_CONSUMER_VALUE_CASE",
+              "citation": "records/l3/native-consumer-checks.json",
+              "case": "SubprocessTests.test_file_listing_cannot_answer_the_bound_proposition",
+              "baseline": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+              "claim": "Passed on the unchanged native validator at supplied-value scope only."
+            }
+          ],
+          "boundary": "Contributor judgment at the pinned source baseline. Native prose establishes an owned instruction, not semantic compliance. Executed cases establish only the stated supplied-value predicate; host authority, live state, real effects and whole-method benefit remain outside that result.",
+          "residual": "A syntactically bound proposition can still encode the wrong beneficiary or adverse outcome; source-presence and value checks do not validate that translation.",
+          "reentry_trigger": "Same code pass, different beneficiary criterion or prohibited consequence: the receiving conclusion must change; a trivial direct mapping should remain cheap.",
+          "receiving_discriminator": "Same code pass, different beneficiary criterion or prohibited consequence: the receiving conclusion must change; a trivial direct mapping should remain cheap.",
+          "next_lawful_action": "Retain the native owners and obtain one semantic wrong-success/adequate-direct observation before an operative completeness claim.",
+          "smallest_warranted_improvement": "Retain the native owners and obtain one semantic wrong-success/adequate-direct observation before an operative completeness claim.",
+          "horizon": "At the next consequential use or a material change to the relied-on premise; no standing extra review cadence.",
+          "custodian": "The commissioning human retains the selected continuation until a justified terminal decision or an entitled successor explicitly accepts its complete custody. This contributor is not an autonomous continuing owner.",
+          "product_change_selected": false,
+          "acceptance_authority": "NONE; root integration and independent final review remain separate."
+        }
+      },
+      "sealed_original_contributor_binding": {
+        "path": "records/l3/L3-identity-matrix.json",
+        "pointer": "/rows/1",
+        "matrix_sha256": "dce62c3be9ee4d38c45db2504e0674054d79a48619da47999b9a3de40cee4ae9"
+      },
+      "current_qualification_receipts": [
+        {
+          "kind": "ACTUAL_ORDINARY_WORKFLOW",
+          "path": "records/independent/eaose-workflow-adjudication/ROW-EVIDENCE-IMPACT.json",
+          "pointer": "/rows/1",
+          "sha256": "45daec54945d6a8d5fe2a89bc84e9485818a1a88ee24ec62760614aab47eb024",
+          "current_result": "BOUNDED_OBSERVATION_ADDED_WHOLE_PROPERTY_NOT_CLOSED",
+          "accepting_act": false
+        }
+      ]
+    },
+    {
+      "identity": "EAOSE-C003",
+      "lineage": "EAOSE",
+      "name": "Stakeholder validation is distinct from implementation verification",
+      "work_order": "R-0043",
+      "issue": 317,
+      "source_contributor_record": {
+        "path": "records/corrections/AMA-CORR-002/L3-identity-matrix.json",
+        "pointer": "/rows/2",
+        "matrix_sha256": "0939c2c21a187e4492f7faa8312462ddae055a706f9c31cf52514e26ccc4632e",
+        "current_root_correction": "AMA-CORR-002"
+      },
+      "contributor_disposition": "EXISTING_GUIDANCE_NARROW_USE_PENDING_RECEIVING",
+      "independent_challenge": {
+        "status": "INDEPENDENT_INTERIM_CHALLENGE_RECEIVED_FINAL_CURRENT_EVIDENCE_PENDING",
+        "record": {
+          "path": "records/independent/eaose/CHALLENGE-MATRIX.json",
+          "pointer": "/rows/2",
+          "sha256": "8bf89bbc53b1749b5b7ddfc02051959c55b9302988828c8394152fe0ef8f541b",
+          "reviewer": "/root/ama_independent_eaose_challenge",
+          "original_independent_identity": "EAOSE-C003",
+          "recorded_interim_outcome": "PENDING_ACTUAL_CONSUMER_EVIDENCE_NOT_A_DEMONSTRATED_BUG",
+          "authority": "NONAUTHOR_INTERIM_CHALLENGE_NOT_ACCEPTANCE"
+        },
+        "current_limits": "Actual ordinary-workflow adjudication and affected shared-owner repair/public/integrated gates remain distinct. Read the complete report and current composition supplement; no whole-property PASS from a local predicate."
+      },
+      "independent_acceptance": false,
+      "contributor_record": {
+        "identity": "EAOSE-C003",
+        "key": "EAOSE:EAOSE-C003",
+        "status": "CONTRIBUTOR_JUDGMENT",
+        "source": {
+          "PROPERTY_NAME": "Stakeholder validation is distinct from implementation verification",
+          "CANONICAL_DISPOSITION": "STRONGLY_RETAINED",
+          "EXAMINATION_STATUS": "EXAMINED",
+          "RECONCILIATION_RATIONALE": "B separately formulates the evidential distinction between validating relevance and verifying conformance. A contains both practices but has no equivalent standalone proposition: A-001 discovers/validates actors, A-003 operationalises goals, and A-030 establishes code correspondence. Keep this boundary claim rather than treating any of those procedures as interchangeable.",
+          "MECHANISM": "Obtain a judgement that the specified behaviour addresses the relevant needs, in addition to checking that code conforms to the specification.",
+          "TRIGGER": "A system is proposed for acceptance or material change.",
+          "NON_TRIGGER": "A direct demonstration and discussion can validate a small transparent requirement.",
+          "DEPENDENCIES": {
+            "PROPERTY_INPUTS": [
+              "EAOSE-C001",
+              "EAOSE-C002"
+            ],
+            "INTERPRETATION": "Guarded informational/semantic dependencies, not a mandatory serial pipeline; equivalent adequate inputs may substitute.",
+            "OTHER_PRECONDITIONS": "May establish the precise evidence claim inspected; a checker or score cannot grant acceptance outside its remit. Stakeholders may disagree or miss consequences; participation cannot guarantee correctness."
+          },
+          "AUTHORITY": {
+            "ACTORS": "Tester, verification engineer and accountable acceptance decision maker",
+            "BOUNDARY": "May establish the precise evidence claim inspected; a checker or score cannot grant acceptance outside its remit."
+          },
+          "OBSERVABLE_POSTCONDITION": {
+            "CRITERION": "Conformance evidence is not reported as independent validation of stakeholder relevance.",
+            "HOW_TO_EXAMINE": "Inspect the actual decision/behaviour/evidence at the trigger; challenge it with the candidate criticism and relevant analytical cases. An artefact’s presence alone is not fulfilment."
+          },
+          "FAILURE_MODE": "Stakeholders may disagree or miss consequences; participation cannot guarantee correctness.",
+          "CANONICAL_SOURCE_IDS": [
+            "EAOSE-CS007",
+            "EAOSE-CS016",
+            "EAOSE-CS031",
+            "EAOSE-CS067",
+            "EAOSE-CS083"
+          ],
+          "DEPENDENCY_PROPERTY_IDS": [
+            "EAOSE-C001",
+            "EAOSE-C002"
+          ],
+          "citation": "ama-sources/L3/payload/cohort_b_work/research/AMA-L3/r1/packet/selected/PROPERTY_LEDGER.json#/properties/2",
+          "r1_adjudication_citation": "ama-sources/L3/payload/cohort_b_work/research/AMA-L3/r1/packet/PROPERTY_ADJUDICATIONS.json#/properties/2",
+          "r1_author_reasoning": "Implementation conformity and the desirability or legitimacy of the implemented requirement answer different questions. B043 contributes an explicit distinction without negating A's validation mechanisms. A correctly realised requirement can still harm an excluded actor.",
+          "ancestry": {
+            "A": [],
+            "B": [
+              "B:EAOSE-043"
+            ]
+          },
+          "read_scope": "Canonical/A/B full manuscripts, all canonical core fields and r1 reasoning, all remaining distinct scientific JSON prose in exact native field context, full association views, and factored intake/navigation prose received. Mechanical tokens and duplicate structures are not all claimed as raw-file cognition; see READ_MASK.json and READING_EVIDENCE.json. No independently refreshed primary-paper access is claimed.",
+          "receiving_judgment": "Retain this source adjudication with its actual mechanism, trigger, non-trigger, dependencies, authority, postcondition, failure modes and r1 qualifications. The current target-specific consequence and residual are independently stated in current_native_analysis; this is not a new accepting scientific adjudication."
+        },
+        "historical_target": {
+          "citation": "docs/research/implementaudit/r0043-member-dispositions-rows-03.json#/records/23",
+          "scope": "OLDER_PUBLIC_ANTECEDENT_NOT_LATER_PREPARATION_OR_CURRENT_RUNTIME",
+          "disposition": "QUALIFICATION_ONLY",
+          "rationale": "The source already separates verification evidence from closure/validation authority; criterion mainly qualifies claims.",
+          "required_delta": "Add claim wording guard: conformance evidence is not stakeholder validation unless separately accepted.",
+          "qualification_limit": "No stakeholder-validation mechanism is demonstrated."
+        },
+        "prepared_target": {
+          "citation": "docs/research/implementaudit/r0043-prepared-dispositions-rows-02.json#/records/72",
+          "disposition": "CONDITIONAL",
+          "rationale": "The source already separates verification evidence from closure/validation authority; criterion mainly qualifies claims.",
+          "required_delta": "Add claim wording guard: conformance evidence is not stakeholder validation unless separately accepted.",
+          "qualification_limit": "No stakeholder-validation mechanism is demonstrated.",
+          "continuation": {
+            "consumer": "The commissioned issue 232 executor and bounded cold receiver for the EAOSE and AMA decisions; entitled owner acceptance remains separate.",
+            "first_missing_discriminator": {
+              "criterion": "Conformance evidence is not reported as independent validation of stakeholder relevance.",
+              "qualification_limit": "No stakeholder-validation mechanism is demonstrated.",
+              "trigger": "A system is proposed for acceptance or material change."
+            },
+            "horizon": "Before a stronger selected claim, material premise change or custody retirement; no autonomous recurring work or delivery date.",
+            "next_lawful_action": {
+              "disposition": "Establish this member's actual trigger, rights, model and receiving predicate before operational reliance.",
+              "member_specific": "Keep this branch non-executable until the exact source trigger and target consumer are established, then compare a cheaper adequate mechanism and derive the bounded acceptance slice."
+            },
+            "otherwise": "A direct demonstration and discussion can validate a small transparent requirement.",
+            "owner_acceptance": "EXACT_SUBJECT_HUMAN_DECISION_REQUIRED",
+            "reentry_trigger": {
+              "changed_premise": "Material change in absorption, mechanism, authority, configuration, evidence or affected consumer; source rejection is not a standing promise.",
+              "original_assumptions": {
+                "CAN_FAIL_WHEN": "Stakeholders may disagree or miss consequences; participation cannot guarantee correctness.",
+                "CHEAPER_OR_NON_TRIGGER": "A direct demonstration and discussion can validate a small transparent requirement.",
+                "CONSEQUENCE_OF_FAILURE": "Restrict, replace, investigate or decline the mechanism/claim; do not label a violated assumption a proof of success.",
+                "TRIGGER": "A system is proposed for acceptance or material change."
+              },
+              "original_trigger": "A system is proposed for acceptance or material change."
+            },
+            "residual": "Add claim wording guard: conformance evidence is not stakeholder validation unless separately accepted.",
+            "runtime": "NO_CHANGE",
+            "source_authority": {
+              "ACTORS": "Tester, verification engineer and accountable acceptance decision maker",
+              "BOUNDARY": "May establish the precise evidence claim inspected; a checker or score cannot grant acceptance outside its remit."
+            },
+            "supported_portion": "Complete source and later-target disposition available; no whole-member operative absorption claimed.",
+            "trigger": "A system is proposed for acceptance or material change."
+          },
+          "scope": "Prepared analytical use; not current execution evidence or a new independent authority."
+        },
+        "current_native_analysis": {
+          "proposed_disposition": "EXISTING_GUIDANCE_NARROW_USE_PENDING_RECEIVING",
+          "reason": "The current target already gives verification and validation different owners and propositions. Passing implementation checks supports the former only.",
+          "native_owner": [
+            "skills/implementaudit/references/planning-depth.md:180-310",
+            "skills/implementaudit/references/routing.md:70-125",
+            "skills/implementaudit/references/phase-design.md:310-457"
+          ],
+          "actual_guard": "Planning distinguishes technical conformance, entitled acceptance, fitness and beneficiary outcome; P4-17 keeps model/checker results separate from external applicability.",
+          "consumer_evidence": [
+            {
+              "kind": "STATIC_NATIVE_OWNER_READ",
+              "citation": "skills/implementaudit/references/planning-depth.md:180-310",
+              "claim": "The stated current guidance/code is present; this is not a demonstrated semantic receiving decision."
+            },
+            {
+              "kind": "STATIC_NATIVE_OWNER_READ",
+              "citation": "skills/implementaudit/references/routing.md:70-125",
+              "claim": "The stated current guidance/code is present; this is not a demonstrated semantic receiving decision."
+            },
+            {
+              "kind": "STATIC_NATIVE_OWNER_READ",
+              "citation": "skills/implementaudit/references/phase-design.md:310-457",
+              "claim": "The stated current guidance/code is present; this is not a demonstrated semantic receiving decision."
+            }
+          ],
+          "boundary": "Contributor judgment at the pinned source baseline. Native prose establishes an owned instruction, not semantic compliance. Executed cases establish only the stated supplied-value predicate; host authority, live state, real effects and whole-method benefit remain outside that result.",
+          "residual": "Actual stakeholder entitlement and relevance are not authenticated by the validator or by this research review.",
+          "reentry_trigger": "A fully conformant implementation of an irrelevant or contested requirement must not receive beneficiary-validation credit.",
+          "receiving_discriminator": "A fully conformant implementation of an irrelevant or contested requirement must not receive beneficiary-validation credit.",
+          "next_lawful_action": "Reuse the planning distinction; attach the actual entitled acceptance evidence to the same consequence when it is relied upon.",
+          "smallest_warranted_improvement": "Reuse the planning distinction; attach the actual entitled acceptance evidence to the same consequence when it is relied upon.",
+          "horizon": "At the next consequential use or a material change to the relied-on premise; no standing extra review cadence.",
+          "custodian": "The commissioning human retains the selected continuation until a justified terminal decision or an entitled successor explicitly accepts its complete custody. This contributor is not an autonomous continuing owner.",
+          "product_change_selected": false,
+          "acceptance_authority": "NONE; root integration and independent final review remain separate."
+        }
+      },
+      "sealed_original_contributor_binding": {
+        "path": "records/l3/L3-identity-matrix.json",
+        "pointer": "/rows/2",
+        "matrix_sha256": "dce62c3be9ee4d38c45db2504e0674054d79a48619da47999b9a3de40cee4ae9"
+      },
+      "current_qualification_receipts": [
+        {
+          "kind": "ACTUAL_ORDINARY_WORKFLOW",
+          "path": "records/independent/eaose-workflow-adjudication/ROW-EVIDENCE-IMPACT.json",
+          "pointer": "/rows/2",
+          "sha256": "45daec54945d6a8d5fe2a89bc84e9485818a1a88ee24ec62760614aab47eb024",
+          "current_result": "BOUNDED_OBSERVATION_ADDED_WHOLE_PROPERTY_NOT_CLOSED",
+          "accepting_act": false
+        }
+      ]
+    },
+    {
+      "identity": "EAOSE-C004",
+      "lineage": "EAOSE",
+      "name": "Dependency vulnerability and accountability",
+      "work_order": "R-0043",
+      "issue": 317,
+      "source_contributor_record": {
+        "path": "records/corrections/AMA-CORR-002/L3-identity-matrix.json",
+        "pointer": "/rows/3",
+        "matrix_sha256": "0939c2c21a187e4492f7faa8312462ddae055a706f9c31cf52514e26ccc4632e",
+        "current_root_correction": "AMA-CORR-002"
+      },
+      "contributor_disposition": "EXISTING_GUIDANCE_NARROW_USE_PENDING_RECEIVING",
+      "independent_challenge": {
+        "status": "INDEPENDENT_INTERIM_CHALLENGE_RECEIVED_FINAL_CURRENT_EVIDENCE_PENDING",
+        "record": {
+          "path": "records/independent/eaose/CHALLENGE-MATRIX.json",
+          "pointer": "/rows/3",
+          "sha256": "8bf89bbc53b1749b5b7ddfc02051959c55b9302988828c8394152fe0ef8f541b",
+          "reviewer": "/root/ama_independent_eaose_challenge",
+          "original_independent_identity": "EAOSE-C004",
+          "recorded_interim_outcome": "PENDING_ACTUAL_CONSUMER_EVIDENCE_NOT_A_DEMONSTRATED_BUG",
+          "authority": "NONAUTHOR_INTERIM_CHALLENGE_NOT_ACCEPTANCE"
+        },
+        "current_limits": "Actual ordinary-workflow adjudication and affected shared-owner repair/public/integrated gates remain distinct. Read the complete report and current composition supplement; no whole-property PASS from a local predicate."
+      },
+      "independent_acceptance": false,
+      "contributor_record": {
+        "identity": "EAOSE-C004",
+        "key": "EAOSE:EAOSE-C004",
+        "status": "CONTRIBUTOR_JUDGMENT",
+        "source": {
+          "PROPERTY_NAME": "Dependency vulnerability and accountability",
+          "CANONICAL_DISPOSITION": "RETAINED_IN_EVOLVED_FORM",
+          "EXAMINATION_STATUS": "EXAMINED_WITH_EVIDENCE_LIMIT",
+          "RECONCILIATION_RATIONALE": "The common bearer is a dependency/delegation relationship; both reveal vulnerability, reliance and accountability. Public commitment enforcement and legitimate transfer remain separate mechanisms. Neither dependency notation nor vulnerability analysis itself grants authority.",
+          "MECHANISM": "Describe each material dependence by depender, dependee, needed result/resource and exposure if it is not delivered; connect failure to a decision or fallback.",
+          "TRIGGER": "Requirements depend on another actor's cooperation, availability or resources.",
+          "NON_TRIGGER": "An ordinary interface contract is sufficient when it names the real dependency and its failure response.",
+          "DEPENDENCIES": "Identifiable actors and dependent result; no assumption that a dependency creates a promise.",
+          "AUTHORITY": "Requirements/design participants exchange dependency and vulnerability information; the dependee must accept any proposed commitment.",
+          "OBSERVABLE_POSTCONDITION": "A dependency failure can be traced to affected goals and an authorised response, rather than an unexplained broken edge.",
+          "FAILURE_MODE": "Dependency pictures can be mistaken for enforceable commitments or universal accountability.",
+          "CANONICAL_SOURCE_IDS": [
+            "EAOSE-CS007",
+            "EAOSE-CS011",
+            "EAOSE-CS016",
+            "EAOSE-CS026",
+            "EAOSE-CS031",
+            "EAOSE-CS032",
+            "EAOSE-CS048",
+            "EAOSE-CS056"
+          ],
+          "DEPENDENCY_PROPERTY_IDS": [
+            "EAOSE-C001",
+            "EAOSE-C002"
+          ],
+          "citation": "ama-sources/L3/payload/cohort_b_work/research/AMA-L3/r1/packet/selected/PROPERTY_LEDGER.json#/properties/3",
+          "r1_adjudication_citation": "ama-sources/L3/payload/cohort_b_work/research/AMA-L3/r1/packet/PROPERTY_ADJUDICATIONS.json#/properties/3",
+          "r1_author_reasoning": "A dependency records vulnerability and potential accountability; it does not establish a promise, enforceable duty or competent provider. Preserve the actor-specific inquiry and its missing-provider consequences rather than silently strengthening an intentional dependency into a public commitment.",
+          "ancestry": {
+            "A": [
+              "A:EAOSE-002"
+            ],
+            "B": [
+              "B:EAOSE-003"
+            ]
+          },
+          "read_scope": "Canonical/A/B full manuscripts, all canonical core fields and r1 reasoning, all remaining distinct scientific JSON prose in exact native field context, full association views, and factored intake/navigation prose received. Mechanical tokens and duplicate structures are not all claimed as raw-file cognition; see READ_MASK.json and READING_EVIDENCE.json. No independently refreshed primary-paper access is claimed.",
+          "receiving_judgment": "Retain this source adjudication with its actual mechanism, trigger, non-trigger, dependencies, authority, postcondition, failure modes and r1 qualifications. The current target-specific consequence and residual are independently stated in current_native_analysis; this is not a new accepting scientific adjudication."
+        },
+        "historical_target": {
+          "citation": "docs/research/implementaudit/r0043-member-dispositions-rows-03.json#/records/24",
+          "scope": "OLDER_PUBLIC_ANTECEDENT_NOT_LATER_PREPARATION_OR_CURRENT_RUNTIME",
+          "disposition": "STRENGTHENS_EXISTING",
+          "rationale": "Dependency failure trace fits existing route, Andon, owner/source, and terminal-status controls.",
+          "required_delta": "Ensure dependency-failure rows name affected goal and authorised response.",
+          "qualification_limit": "No new controller postimage applied here."
+        },
+        "prepared_target": {
+          "citation": "docs/research/implementaudit/r0043-prepared-dispositions-rows-02.json#/records/73",
+          "disposition": "PARTIALLY_ABSORBED",
+          "rationale": "Dependency failure trace fits existing route, Andon, owner/source, and terminal-status controls.",
+          "required_delta": "Ensure dependency-failure rows name affected goal and authorised response.",
+          "qualification_limit": "No new controller postimage applied here.",
+          "continuation": {
+            "consumer": "The commissioned issue 232 executor and bounded cold receiver for the EAOSE and AMA decisions; entitled owner acceptance remains separate.",
+            "first_missing_discriminator": {
+              "criterion": "A dependency failure can be traced to affected goals and an authorised response, rather than an unexplained broken edge.",
+              "qualification_limit": "No new controller postimage applied here.",
+              "trigger": "Requirements depend on another actor's cooperation, availability or resources."
+            },
+            "horizon": "Before a stronger selected claim, material premise change or custody retirement; no autonomous recurring work or delivery date.",
+            "next_lawful_action": {
+              "disposition": "Retain supported guidance separately from this member's residual; qualify only a selected stronger claim.",
+              "member_specific": "Reacquire current native owner and receiving consumer; compare preserved criterion/guard against applied source, then qualify the smallest residual at exact source/package/host scope if authorized."
+            },
+            "otherwise": "An ordinary interface contract is sufficient when it names the real dependency and its failure response.",
+            "owner_acceptance": "EXACT_SUBJECT_HUMAN_DECISION_REQUIRED",
+            "reentry_trigger": {
+              "changed_premise": "Material change in absorption, mechanism, authority, configuration, evidence or affected consumer; source rejection is not a standing promise.",
+              "original_assumptions": {
+                "CHANGED_ASSUMPTION_TEST": "Reassess support when these prerequisites change; the observable consequence remains: A dependency failure can be traced to affected goals and an authorised response, rather than an unexplained broken edge.",
+                "REQUIRED": "Identifiable actors and dependent result; no assumption that a dependency creates a promise."
+              },
+              "original_trigger": "Requirements depend on another actor's cooperation, availability or resources."
+            },
+            "residual": "Ensure dependency-failure rows name affected goal and authorised response.",
+            "runtime": "NO_CHANGE",
+            "source_authority": "Requirements/design participants exchange dependency and vulnerability information; the dependee must accept any proposed commitment.",
+            "supported_portion": "Complete source and later-target disposition available; no whole-member operative absorption claimed.",
+            "trigger": "Requirements depend on another actor's cooperation, availability or resources."
+          },
+          "scope": "Prepared analytical use; not current execution evidence or a new independent authority."
+        },
+        "current_native_analysis": {
+          "proposed_disposition": "EXISTING_GUIDANCE_NARROW_USE_PENDING_RECEIVING",
+          "reason": "A dependency indicates vulnerability or reliance, not a promise or accepted transfer. Native dependency/readiness machinery can express this without importing an intentional modelling suite.",
+          "native_owner": [
+            "skills/implementaudit/references/planning-depth.md:180-310",
+            "skills/implementaudit/references/routing.md:70-125",
+            "skills/implementaudit/references/child-agents.md:1-358"
+          ],
+          "actual_guard": "Planning evaluates usable receiver capacity and rights; child delegation requires readiness and keeps the parent responsible for the live result.",
+          "consumer_evidence": [
+            {
+              "kind": "STATIC_NATIVE_OWNER_READ",
+              "citation": "skills/implementaudit/references/planning-depth.md:180-310",
+              "claim": "The stated current guidance/code is present; this is not a demonstrated semantic receiving decision."
+            },
+            {
+              "kind": "STATIC_NATIVE_OWNER_READ",
+              "citation": "skills/implementaudit/references/routing.md:70-125",
+              "claim": "The stated current guidance/code is present; this is not a demonstrated semantic receiving decision."
+            },
+            {
+              "kind": "STATIC_NATIVE_OWNER_READ",
+              "citation": "skills/implementaudit/references/child-agents.md:1-358",
+              "claim": "The stated current guidance/code is present; this is not a demonstrated semantic receiving decision."
+            }
+          ],
+          "boundary": "Contributor judgment at the pinned source baseline. Native prose establishes an owned instruction, not semantic compliance. Executed cases establish only the stated supplied-value predicate; host authority, live state, real effects and whole-method benefit remain outside that result.",
+          "residual": "A graph edge or queued child has not demonstrated acceptance, capability or eventual performance.",
+          "reentry_trigger": "Compare a desired dependency with an accepted bounded commitment; an unavailable recipient must remain an unresolved dependency.",
+          "receiving_discriminator": "Compare a desired dependency with an accepted bounded commitment; an unavailable recipient must remain an unresolved dependency.",
+          "next_lawful_action": "Use the existing dependency owner to record the missing acceptance/capacity fact only when it changes continuation.",
+          "smallest_warranted_improvement": "Use the existing dependency owner to record the missing acceptance/capacity fact only when it changes continuation.",
+          "horizon": "At the next consequential use or a material change to the relied-on premise; no standing extra review cadence.",
+          "custodian": "The commissioning human retains the selected continuation until a justified terminal decision or an entitled successor explicitly accepts its complete custody. This contributor is not an autonomous continuing owner.",
+          "product_change_selected": false,
+          "acceptance_authority": "NONE; root integration and independent final review remain separate."
+        }
+      },
+      "sealed_original_contributor_binding": {
+        "path": "records/l3/L3-identity-matrix.json",
+        "pointer": "/rows/3",
+        "matrix_sha256": "dce62c3be9ee4d38c45db2504e0674054d79a48619da47999b9a3de40cee4ae9"
+      },
+      "current_qualification_receipts": [
+        {
+          "kind": "ACTUAL_ORDINARY_WORKFLOW",
+          "path": "records/independent/eaose-workflow-adjudication/ROW-EVIDENCE-IMPACT.json",
+          "pointer": "/rows/3",
+          "sha256": "45daec54945d6a8d5fe2a89bc84e9485818a1a88ee24ec62760614aab47eb024",
+          "current_result": "BOUNDED_OBSERVATION_ADDED_WHOLE_PROPERTY_NOT_CLOSED",
+          "accepting_act": false
+        }
+      ]
+    },
+    {
+      "identity": "EAOSE-C005",
+      "lineage": "EAOSE",
+      "name": "Goal conflict and alternative analysis",
+      "work_order": "R-0043",
+      "issue": 317,
+      "source_contributor_record": {
+        "path": "records/corrections/AMA-CORR-002/L3-identity-matrix.json",
+        "pointer": "/rows/4",
+        "matrix_sha256": "0939c2c21a187e4492f7faa8312462ddae055a706f9c31cf52514e26ccc4632e",
+        "current_root_correction": "AMA-CORR-002"
+      },
+      "contributor_disposition": "EXISTING_GUIDANCE_NARROW_USE_PENDING_RECEIVING",
+      "independent_challenge": {
+        "status": "INDEPENDENT_INTERIM_CHALLENGE_RECEIVED_FINAL_CURRENT_EVIDENCE_PENDING",
+        "record": {
+          "path": "records/independent/eaose/CHALLENGE-MATRIX.json",
+          "pointer": "/rows/4",
+          "sha256": "8bf89bbc53b1749b5b7ddfc02051959c55b9302988828c8394152fe0ef8f541b",
+          "reviewer": "/root/ama_independent_eaose_challenge",
+          "original_independent_identity": "EAOSE-C005",
+          "recorded_interim_outcome": "PENDING_ACTUAL_CONSUMER_EVIDENCE_NOT_A_DEMONSTRATED_BUG",
+          "authority": "NONAUTHOR_INTERIM_CHALLENGE_NOT_ACCEPTANCE"
+        },
+        "current_limits": "Actual ordinary-workflow adjudication and affected shared-owner repair/public/integrated gates remain distinct. Read the complete report and current composition supplement; no whole-property PASS from a local predicate."
+      },
+      "independent_acceptance": false,
+      "contributor_record": {
+        "identity": "EAOSE-C005",
+        "key": "EAOSE:EAOSE-C005",
+        "status": "CONTRIBUTOR_JUDGMENT",
+        "source": {
+          "PROPERTY_NAME": "Goal conflict and alternative analysis",
+          "CANONICAL_DISPOSITION": "USEFUL_BUT_EASILY_GAMED",
+          "EXAMINATION_STATUS": "EXAMINED_WITH_EVIDENCE_LIMIT",
+          "RECONCILIATION_RATIONALE": "Same alternative-selection mechanism and contested-priority bearer. B foregrounds manipulable weights and favourable option framing; A foregrounds contextual applicability. Retain the gaming warning as the primary caution and retain A's context guard, rather than average their statuses.",
+          "MECHANISM": "Expose conflicting goals and compare feasible alternatives under explicit priorities, hard constraints and uncertainty; revise choices when those assumptions change.",
+          "TRIGGER": "Different actors or qualities cannot all be maximised together.",
+          "NON_TRIGGER": "Direct stakeholder choice is cheaper when a single transparent trade-off suffices.",
+          "DEPENDENCIES": "A legitimate preference/constraint source; alternatives not restricted to the designer's favourite architecture.",
+          "AUTHORITY": "Affected stakeholders decide protected values; analysts communicate consequences and uncertainty.",
+          "OBSERVABLE_POSTCONDITION": "The selected option and reasons change intelligibly when a material preference or feasibility premise changes.",
+          "FAILURE_MODE": "Uncalibrated softgoal links can masquerade as quantitative evidence; hidden weights predetermine the outcome.",
+          "CANONICAL_SOURCE_IDS": [
+            "EAOSE-CS011",
+            "EAOSE-CS016",
+            "EAOSE-CS026",
+            "EAOSE-CS031",
+            "EAOSE-CS032",
+            "EAOSE-CS044",
+            "EAOSE-CS056",
+            "EAOSE-CS070"
+          ],
+          "DEPENDENCY_PROPERTY_IDS": [
+            "EAOSE-C001",
+            "EAOSE-C002"
+          ],
+          "citation": "ama-sources/L3/payload/cohort_b_work/research/AMA-L3/r1/packet/selected/PROPERTY_LEDGER.json#/properties/4",
+          "r1_adjudication_citation": "ama-sources/L3/payload/cohort_b_work/research/AMA-L3/r1/packet/PROPERTY_ADJUDICATIONS.json#/properties/4",
+          "r1_author_reasoning": "Goal trade-offs expose conflict but analyst-selected weights can predetermine the result. Keep qualitative alternatives and contestable priorities visible. A hard prohibition cannot be traded away merely because a weighted benefit score rises.",
+          "ancestry": {
+            "A": [
+              "A:EAOSE-004"
+            ],
+            "B": [
+              "B:EAOSE-004"
+            ]
+          },
+          "read_scope": "Canonical/A/B full manuscripts, all canonical core fields and r1 reasoning, all remaining distinct scientific JSON prose in exact native field context, full association views, and factored intake/navigation prose received. Mechanical tokens and duplicate structures are not all claimed as raw-file cognition; see READ_MASK.json and READING_EVIDENCE.json. No independently refreshed primary-paper access is claimed.",
+          "receiving_judgment": "Retain this source adjudication with its actual mechanism, trigger, non-trigger, dependencies, authority, postcondition, failure modes and r1 qualifications. The current target-specific consequence and residual are independently stated in current_native_analysis; this is not a new accepting scientific adjudication."
+        },
+        "historical_target": {
+          "citation": "docs/research/implementaudit/r0043-member-dispositions-rows-03.json#/records/25",
+          "scope": "OLDER_PUBLIC_ANTECEDENT_NOT_LATER_PREPARATION_OR_CURRENT_RUNTIME",
+          "disposition": "QUALIFICATION_ONLY",
+          "rationale": "Trade-off sensitivity is useful but easily gamed; existing direction-pressure alternatives cover it if qualified.",
+          "required_delta": "Record changed-premise discriminator for material alternatives, without requiring a formal goal model.",
+          "qualification_limit": "No empirical superiority claim supported."
+        },
+        "prepared_target": {
+          "citation": "docs/research/implementaudit/r0043-prepared-dispositions-rows-02.json#/records/74",
+          "disposition": "CONDITIONAL",
+          "rationale": "Trade-off sensitivity is useful but easily gamed; existing direction-pressure alternatives cover it if qualified.",
+          "required_delta": "Record changed-premise discriminator for material alternatives, without requiring a formal goal model.",
+          "qualification_limit": "No empirical superiority claim supported.",
+          "continuation": {
+            "consumer": "The commissioned issue 232 executor and bounded cold receiver for the EAOSE and AMA decisions; entitled owner acceptance remains separate.",
+            "first_missing_discriminator": {
+              "criterion": "The selected option and reasons change intelligibly when a material preference or feasibility premise changes.",
+              "qualification_limit": "No empirical superiority claim supported.",
+              "trigger": "Different actors or qualities cannot all be maximised together."
+            },
+            "horizon": "Before a stronger selected claim, material premise change or custody retirement; no autonomous recurring work or delivery date.",
+            "next_lawful_action": {
+              "disposition": "Establish this member's actual trigger, rights, model and receiving predicate before operational reliance.",
+              "member_specific": "Keep this branch non-executable until the exact source trigger and target consumer are established, then compare a cheaper adequate mechanism and derive the bounded acceptance slice."
+            },
+            "otherwise": "Direct stakeholder choice is cheaper when a single transparent trade-off suffices.",
+            "owner_acceptance": "EXACT_SUBJECT_HUMAN_DECISION_REQUIRED",
+            "reentry_trigger": {
+              "changed_premise": "Material change in absorption, mechanism, authority, configuration, evidence or affected consumer; source rejection is not a standing promise.",
+              "original_assumptions": {
+                "CHANGED_ASSUMPTION_TEST": "Reassess support when these prerequisites change; the observable consequence remains: The selected option and reasons change intelligibly when a material preference or feasibility premise changes.",
+                "REQUIRED": "A legitimate preference/constraint source; alternatives not restricted to the designer's favourite architecture."
+              },
+              "original_trigger": "Different actors or qualities cannot all be maximised together."
+            },
+            "residual": "Record changed-premise discriminator for material alternatives, without requiring a formal goal model.",
+            "runtime": "NO_CHANGE",
+            "source_authority": "Affected stakeholders decide protected values; analysts communicate consequences and uncertainty.",
+            "supported_portion": "Complete source and later-target disposition available; no whole-member operative absorption claimed.",
+            "trigger": "Different actors or qualities cannot all be maximised together."
+          },
+          "scope": "Prepared analytical use; not current execution evidence or a new independent authority."
+        },
+        "current_native_analysis": {
+          "proposed_disposition": "EXISTING_GUIDANCE_NARROW_USE_PENDING_RECEIVING",
+          "reason": "The source keeps qualitative trade-offs as useful but gameable. Existing planning can hold incompatible interests and hard constraints without treating a weighted score as permission.",
+          "native_owner": [
+            "skills/implementaudit/references/planning-depth.md:180-310",
+            "skills/implementaudit/references/routing.md:70-125",
+            "skills/implementaudit/references/phase-design.md:310-457"
+          ],
+          "actual_guard": "Planning requires genuine alternatives and consequential costs; P4-17 separates action cost, miss cost, latency, confidence, reversibility and authority.",
+          "consumer_evidence": [
+            {
+              "kind": "STATIC_NATIVE_OWNER_READ",
+              "citation": "skills/implementaudit/references/planning-depth.md:180-310",
+              "claim": "The stated current guidance/code is present; this is not a demonstrated semantic receiving decision."
+            },
+            {
+              "kind": "STATIC_NATIVE_OWNER_READ",
+              "citation": "skills/implementaudit/references/routing.md:70-125",
+              "claim": "The stated current guidance/code is present; this is not a demonstrated semantic receiving decision."
+            },
+            {
+              "kind": "STATIC_NATIVE_OWNER_READ",
+              "citation": "skills/implementaudit/references/phase-design.md:310-457",
+              "claim": "The stated current guidance/code is present; this is not a demonstrated semantic receiving decision."
+            }
+          ],
+          "boundary": "Contributor judgment at the pinned source baseline. Native prose establishes an owned instruction, not semantic compliance. Executed cases establish only the stated supplied-value predicate; host authority, live state, real effects and whole-method benefit remain outside that result.",
+          "residual": "No executed choice here establishes that a favorable aggregate score cannot hide a prohibited or omitted-interest consequence.",
+          "reentry_trigger": "A high-scoring alternative that violates a hard constraint must remain inadmissible; a clear reversible choice need not acquire a scoring table.",
+          "receiving_discriminator": "A high-scoring alternative that violates a hard constraint must remain inadmissible; a clear reversible choice need not acquire a scoring table.",
+          "next_lawful_action": "Retain the current alternative analysis; record the decisive constraint and disputed preference rather than add a mandatory ranking instrument.",
+          "smallest_warranted_improvement": "Retain the current alternative analysis; record the decisive constraint and disputed preference rather than add a mandatory ranking instrument.",
+          "horizon": "At the next consequential use or a material change to the relied-on premise; no standing extra review cadence.",
+          "custodian": "The commissioning human retains the selected continuation until a justified terminal decision or an entitled successor explicitly accepts its complete custody. This contributor is not an autonomous continuing owner.",
+          "product_change_selected": false,
+          "acceptance_authority": "NONE; root integration and independent final review remain separate."
+        }
+      },
+      "sealed_original_contributor_binding": {
+        "path": "records/l3/L3-identity-matrix.json",
+        "pointer": "/rows/4",
+        "matrix_sha256": "dce62c3be9ee4d38c45db2504e0674054d79a48619da47999b9a3de40cee4ae9"
+      },
+      "current_qualification_receipts": [
+        {
+          "kind": "ACTUAL_ORDINARY_WORKFLOW",
+          "path": "records/independent/eaose-workflow-adjudication/ROW-EVIDENCE-IMPACT.json",
+          "pointer": "/rows/4",
+          "sha256": "45daec54945d6a8d5fe2a89bc84e9485818a1a88ee24ec62760614aab47eb024",
+          "current_result": "NO_NEW_ROW_SPECIFIC_OPERATION",
+          "accepting_act": false
+        }
+      ]
+    },
+    {
+      "identity": "EAOSE-C006",
+      "lineage": "EAOSE",
+      "name": "Delegation distinguished from authority",
+      "work_order": "R-0043",
+      "issue": 317,
+      "source_contributor_record": {
+        "path": "records/corrections/AMA-CORR-002/L3-identity-matrix.json",
+        "pointer": "/rows/5",
+        "matrix_sha256": "0939c2c21a187e4492f7faa8312462ddae055a706f9c31cf52514e26ccc4632e",
+        "current_root_correction": "AMA-CORR-002"
+      },
+      "contributor_disposition": "EXISTING_VALUE_GUARD_VERIFIED_NARROW",
+      "independent_challenge": {
+        "status": "INDEPENDENT_INTERIM_CHALLENGE_RECEIVED_FINAL_CURRENT_EVIDENCE_PENDING",
+        "record": {
+          "path": "records/independent/eaose/CHALLENGE-MATRIX.json",
+          "pointer": "/rows/5",
+          "sha256": "8bf89bbc53b1749b5b7ddfc02051959c55b9302988828c8394152fe0ef8f541b",
+          "reviewer": "/root/ama_independent_eaose_challenge",
+          "original_independent_identity": "EAOSE-C006",
+          "recorded_interim_outcome": "NARROW_VALUE_BOUNDARY_SUPPORTED_NOT_WHOLE_PROPERTY",
+          "authority": "NONAUTHOR_INTERIM_CHALLENGE_NOT_ACCEPTANCE"
+        },
+        "current_limits": "Actual ordinary-workflow adjudication and affected shared-owner repair/public/integrated gates remain distinct. Read the complete report and current composition supplement; no whole-property PASS from a local predicate."
+      },
+      "independent_acceptance": false,
+      "contributor_record": {
+        "identity": "EAOSE-C006",
+        "key": "EAOSE:EAOSE-C006",
+        "status": "CONTRIBUTOR_JUDGMENT",
+        "source": {
+          "PROPERTY_NAME": "Delegation distinguished from authority",
+          "CANONICAL_DISPOSITION": "STRONGLY_RETAINED",
+          "EXAMINATION_STATUS": "EXAMINED_WITH_EVIDENCE_LIMIT",
+          "RECONCILIATION_RATIONALE": "B-005 bundles threat/security traceability, delegation legitimacy and effective capability. Its delegation/permission part maps here; its threat-to-test part and point-of-use capacity part map separately. A-005 explicitly distinguishes assigning a responsibility from legitimately granting authority. This row does not acquire all security claims of the B bundle.",
+          "MECHANISM": "Separate a request, an assignment, a commitment and an authorisation; check who can create, transfer or revoke obligations and operational powers.",
+          "TRIGGER": "One actor acts or promises on behalf of another.",
+          "NON_TRIGGER": "A direct approved call inside one trust boundary may avoid a delegation protocol while retaining permission checks.",
+          "DEPENDENCIES": "Identified principal and scope; externally meaningful authority, not merely a role label.",
+          "AUTHORITY": "Principal grants or withholds powers; delegate acts within scope; counterpart receives the public obligation where relevant.",
+          "OBSERVABLE_POSTCONDITION": "An action or obligation can be linked to valid standing, scope and revocation state.",
+          "FAILURE_MODE": "Mental intention, capability and normative obligation can each be mistaken for permission.",
+          "CANONICAL_SOURCE_IDS": [
+            "EAOSE-CS014",
+            "EAOSE-CS027",
+            "EAOSE-CS048",
+            "EAOSE-CS078",
+            "EAOSE-CS093"
+          ],
+          "DEPENDENCY_PROPERTY_IDS": [
+            "EAOSE-C001",
+            "EAOSE-C004"
+          ],
+          "citation": "ama-sources/L3/payload/cohort_b_work/research/AMA-L3/r1/packet/selected/PROPERTY_LEDGER.json#/properties/5",
+          "r1_adjudication_citation": "ama-sources/L3/payload/cohort_b_work/research/AMA-L3/r1/packet/PROPERTY_ADJUDICATIONS.json#/properties/5",
+          "r1_author_reasoning": "A request, assignment or adopted intention does not confer authority. Separate the legitimate principal and delegated scope from the agent's willingness. A beneficial result cannot retrospectively establish permission; source criticism concerns that inference rather than forbidding delegation.",
+          "ancestry": {
+            "A": [
+              "A:EAOSE-005"
+            ],
+            "B": [
+              "B:EAOSE-005"
+            ]
+          },
+          "read_scope": "Canonical/A/B full manuscripts, all canonical core fields and r1 reasoning, all remaining distinct scientific JSON prose in exact native field context, full association views, and factored intake/navigation prose received. Mechanical tokens and duplicate structures are not all claimed as raw-file cognition; see READ_MASK.json and READING_EVIDENCE.json. No independently refreshed primary-paper access is claimed.",
+          "receiving_judgment": "Retain this source adjudication with its actual mechanism, trigger, non-trigger, dependencies, authority, postcondition, failure modes and r1 qualifications. The current target-specific consequence and residual are independently stated in current_native_analysis; this is not a new accepting scientific adjudication."
+        },
+        "historical_target": {
+          "citation": "docs/research/implementaudit/r0043-member-dispositions-rows-03.json#/records/26",
+          "scope": "OLDER_PUBLIC_ANTECEDENT_NOT_LATER_PREPARATION_OR_CURRENT_RUNTIME",
+          "disposition": "STRENGTHENS_EXISTING",
+          "rationale": "Delegation versus authority maps to existing explicit authorization and route authority gates.",
+          "required_delta": "When the recorded trigger applies, satisfy the criterion through the existing owner and an adequate evidence representation: An action or obligation can be linked to valid standing, scope and revocation state. This specifies required information only in that scope, not new mandatory fields or an optional domain runtime.",
+          "qualification_limit": "Host-owned non-forgeable principal remains open in baseline."
+        },
+        "prepared_target": {
+          "citation": "docs/research/implementaudit/r0043-prepared-dispositions-rows-03.json#/records/0",
+          "disposition": "PARTIALLY_ABSORBED",
+          "rationale": "Delegation versus authority maps to existing explicit authorization and route authority gates.",
+          "required_delta": "When the recorded trigger applies, satisfy the criterion through the existing owner and an adequate evidence representation: An action or obligation can be linked to valid standing, scope and revocation state. This specifies required information only in that scope, not new mandatory fields or an optional domain runtime.",
+          "qualification_limit": "Host-owned non-forgeable principal remains open in baseline.",
+          "continuation": {
+            "consumer": "The commissioned issue 232 executor and bounded cold receiver for the EAOSE and AMA decisions; entitled owner acceptance remains separate.",
+            "first_missing_discriminator": {
+              "criterion": "An action or obligation can be linked to valid standing, scope and revocation state.",
+              "qualification_limit": "Host-owned non-forgeable principal remains open in baseline.",
+              "trigger": "One actor acts or promises on behalf of another."
+            },
+            "horizon": "Before a stronger selected claim, material premise change or custody retirement; no autonomous recurring work or delivery date.",
+            "next_lawful_action": {
+              "disposition": "Retain supported guidance separately from this member's residual; qualify only a selected stronger claim.",
+              "member_specific": "Reacquire current native owner and receiving consumer; compare preserved criterion/guard against applied source, then qualify the smallest residual at exact source/package/host scope if authorized."
+            },
+            "otherwise": "A direct approved call inside one trust boundary may avoid a delegation protocol while retaining permission checks.",
+            "owner_acceptance": "EXACT_SUBJECT_HUMAN_DECISION_REQUIRED",
+            "reentry_trigger": {
+              "changed_premise": "Material change in absorption, mechanism, authority, configuration, evidence or affected consumer; source rejection is not a standing promise.",
+              "original_assumptions": {
+                "CHANGED_ASSUMPTION_TEST": "Reassess support when these prerequisites change; the observable consequence remains: An action or obligation can be linked to valid standing, scope and revocation state.",
+                "REQUIRED": "Identified principal and scope; externally meaningful authority, not merely a role label."
+              },
+              "original_trigger": "One actor acts or promises on behalf of another."
+            },
+            "residual": "When the recorded trigger applies, satisfy the criterion through the existing owner and an adequate evidence representation: An action or obligation can be linked to valid standing, scope and revocation state. This specifies required information only in that scope, not new mandatory fields or an optional domain runtime.",
+            "runtime": "NO_CHANGE",
+            "source_authority": "Principal grants or withholds powers; delegate acts within scope; counterpart receives the public obligation where relevant.",
+            "supported_portion": "Complete source and later-target disposition available; no whole-member operative absorption claimed.",
+            "trigger": "One actor acts or promises on behalf of another."
+          },
+          "scope": "Prepared analytical use; not current execution evidence or a new independent authority."
+        },
+        "current_native_analysis": {
+          "proposed_disposition": "EXISTING_VALUE_GUARD_VERIFIED_NARROW",
+          "reason": "Request, assignment, commitment, permission and acceptance stay distinct at the tested return boundary. A child report cannot promote itself to an acceptance principal.",
+          "native_owner": [
+            "skills/audit-assess/SKILL.md",
+            "skills/audit-implement/SKILL.md",
+            "skills/audit-state/SKILL.md",
+            "skills/audit-andon/SKILL.md",
+            "skills/implementaudit/references/transcript-contract.md:346-483",
+            "skills/implementaudit/scripts/validate-audit-implement-return.py",
+            "skills/implementaudit/references/child-agents.md:1-358"
+          ],
+          "actual_guard": "Child roles have ACCEPTANCE_AUTHORITY=NONE; the current return validator rejects authority injection and exact-role/envelope drift.",
+          "consumer_evidence": [
+            {
+              "kind": "STATIC_NATIVE_OWNER_READ",
+              "citation": "skills/audit-assess/SKILL.md",
+              "claim": "The stated current guidance/code is present; this is not a demonstrated semantic receiving decision."
+            },
+            {
+              "kind": "STATIC_NATIVE_OWNER_READ",
+              "citation": "skills/audit-implement/SKILL.md",
+              "claim": "The stated current guidance/code is present; this is not a demonstrated semantic receiving decision."
+            },
+            {
+              "kind": "STATIC_NATIVE_OWNER_READ",
+              "citation": "skills/audit-state/SKILL.md",
+              "claim": "The stated current guidance/code is present; this is not a demonstrated semantic receiving decision."
+            },
+            {
+              "kind": "STATIC_NATIVE_OWNER_READ",
+              "citation": "skills/audit-andon/SKILL.md",
+              "claim": "The stated current guidance/code is present; this is not a demonstrated semantic receiving decision."
+            },
+            {
+              "kind": "STATIC_NATIVE_OWNER_READ",
+              "citation": "skills/implementaudit/references/transcript-contract.md:346-483",
+              "claim": "The stated current guidance/code is present; this is not a demonstrated semantic receiving decision."
+            },
+            {
+              "kind": "STATIC_NATIVE_OWNER_READ",
+              "citation": "skills/implementaudit/scripts/validate-audit-implement-return.py",
+              "claim": "The stated current guidance/code is present; this is not a demonstrated semantic receiving decision."
+            },
+            {
+              "kind": "STATIC_NATIVE_OWNER_READ",
+              "citation": "skills/implementaudit/references/child-agents.md:1-358",
+              "claim": "The stated current guidance/code is present; this is not a demonstrated semantic receiving decision."
+            },
+            {
+              "kind": "EXECUTED_EXISTING_NATIVE_CONSUMER_VALUE_CASE",
+              "citation": "records/l3/native-consumer-checks.json",
+              "case": "SubprocessTests.test_exact_keys_and_authority_injection",
+              "baseline": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+              "claim": "Passed on the unchanged native validator at supplied-value scope only."
+            },
+            {
+              "kind": "EXECUTED_EXISTING_NATIVE_CONSUMER_VALUE_CASE",
+              "citation": "records/l3/native-consumer-checks.json",
+              "case": "SubprocessTests.test_post_child_subject_evidence_package_and_candidate_drift",
+              "baseline": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+              "claim": "Passed on the unchanged native validator at supplied-value scope only."
+            }
+          ],
+          "boundary": "Contributor judgment at the pinned source baseline. Native prose establishes an owned instruction, not semantic compliance. Executed cases establish only the stated supplied-value predicate; host authority, live state, real effects and whole-method benefit remain outside that result.",
+          "residual": "The host must still establish the real principal and authorization; a matching supplied value is not authentication or agreement.",
+          "reentry_trigger": "Compare an otherwise valid bounded return with a return that adds acceptance authority; only the former is admissible as candidate evidence.",
+          "receiving_discriminator": "Compare an otherwise valid bounded return with a return that adds acceptance authority; only the former is admissible as candidate evidence.",
+          "next_lawful_action": "No new authority engine is warranted. Preserve the existing value rejection and require the parent to establish live authority at the actual decision.",
+          "smallest_warranted_improvement": "No new authority engine is warranted. Preserve the existing value rejection and require the parent to establish live authority at the actual decision.",
+          "horizon": "At the next consequential use or a material change to the relied-on premise; no standing extra review cadence.",
+          "custodian": "The commissioning human retains the selected continuation until a justified terminal decision or an entitled successor explicitly accepts its complete custody. This contributor is not an autonomous continuing owner.",
+          "product_change_selected": false,
+          "acceptance_authority": "NONE; root integration and independent final review remain separate."
+        }
+      },
+      "sealed_original_contributor_binding": {
+        "path": "records/l3/L3-identity-matrix.json",
+        "pointer": "/rows/5",
+        "matrix_sha256": "dce62c3be9ee4d38c45db2504e0674054d79a48619da47999b9a3de40cee4ae9"
+      },
+      "current_qualification_receipts": [
+        {
+          "kind": "ACTUAL_ORDINARY_WORKFLOW",
+          "path": "records/independent/eaose-workflow-adjudication/ROW-EVIDENCE-IMPACT.json",
+          "pointer": "/rows/5",
+          "sha256": "45daec54945d6a8d5fe2a89bc84e9485818a1a88ee24ec62760614aab47eb024",
+          "current_result": "BOUNDED_OBSERVATION_ADDED_WHOLE_PROPERTY_NOT_CLOSED",
+          "accepting_act": false
+        }
+      ]
+    },
+    {
+      "identity": "EAOSE-C007",
+      "lineage": "EAOSE",
+      "name": "Effective capability and permission checks",
+      "work_order": "R-0043",
+      "issue": 317,
+      "source_contributor_record": {
+        "path": "records/corrections/AMA-CORR-002/L3-identity-matrix.json",
+        "pointer": "/rows/6",
+        "matrix_sha256": "0939c2c21a187e4492f7faa8312462ddae055a706f9c31cf52514e26ccc4632e",
+        "current_root_correction": "AMA-CORR-002"
+      },
+      "contributor_disposition": "EXISTING_VALUE_GUARD_VERIFIED_NARROW",
+      "independent_challenge": {
+        "status": "INDEPENDENT_INTERIM_CHALLENGE_RECEIVED_FINAL_CURRENT_EVIDENCE_PENDING",
+        "record": {
+          "path": "records/independent/eaose/CHALLENGE-MATRIX.json",
+          "pointer": "/rows/6",
+          "sha256": "8bf89bbc53b1749b5b7ddfc02051959c55b9302988828c8394152fe0ef8f541b",
+          "reviewer": "/root/ama_independent_eaose_challenge",
+          "original_independent_identity": "EAOSE-C007",
+          "recorded_interim_outcome": "NARROW_VALUE_BOUNDARY_SUPPORTED_NOT_WHOLE_PROPERTY",
+          "authority": "NONAUTHOR_INTERIM_CHALLENGE_NOT_ACCEPTANCE"
+        },
+        "current_limits": "Actual ordinary-workflow adjudication and affected shared-owner repair/public/integrated gates remain distinct. Read the complete report and current composition supplement; no whole-property PASS from a local predicate."
+      },
+      "independent_acceptance": false,
+      "contributor_record": {
+        "identity": "EAOSE-C007",
+        "key": "EAOSE:EAOSE-C007",
+        "status": "CONTRIBUTOR_JUDGMENT",
+        "source": {
+          "PROPERTY_NAME": "Effective capability and permission checks",
+          "CANONICAL_DISPOSITION": "STRONGLY_RETAINED",
+          "EXAMINATION_STATUS": "EXAMINED_WITH_EVIDENCE_LIMIT",
+          "RECONCILIATION_RATIONALE": "A provides the point-of-use test that both practical ability and current permission are present. B-005 mentions permission, trust and capability; B-010 bounds choices/resources by the delegated envelope. Only those parts contribute here; the choice-envelope criterion remains a separate property. Ability, willingness, obligation and permission are not merged.",
+          "MECHANISM": "Check both the practical ability and current permission to perform a consequential operation at the point of use.",
+          "TRIGGER": "A role or agent may be allocated work it cannot or may no longer perform.",
+          "NON_TRIGGER": "A conventional access-control and capability check may suffice; no specialised agent registry is required.",
+          "DEPENDENCIES": "Known operation/resource scope; current credentials and resource availability.",
+          "AUTHORITY": "Resource owner authorises; scheduler/agent checks capability; enforcement belongs at the effectful interface.",
+          "OBSERVABLE_POSTCONDITION": "An incapable or unauthorised actor is not silently treated as a valid fulfiller.",
+          "FAILURE_MODE": "Design-time permissions may be stale; valid credentials do not prove competence or successful effects.",
+          "CANONICAL_SOURCE_IDS": [
+            "EAOSE-CS006",
+            "EAOSE-CS014",
+            "EAOSE-CS027",
+            "EAOSE-CS045",
+            "EAOSE-CS048",
+            "EAOSE-CS055",
+            "EAOSE-CS078",
+            "EAOSE-CS093",
+            "EAOSE-CS109"
+          ],
+          "DEPENDENCY_PROPERTY_IDS": [
+            "EAOSE-C001",
+            "EAOSE-C004",
+            "EAOSE-C006",
+            "EAOSE-C008",
+            "EAOSE-C012"
+          ],
+          "citation": "ama-sources/L3/payload/cohort_b_work/research/AMA-L3/r1/packet/selected/PROPERTY_LEDGER.json#/properties/6",
+          "r1_adjudication_citation": "ama-sources/L3/payload/cohort_b_work/research/AMA-L3/r1/packet/PROPERTY_ADJUDICATIONS.json#/properties/6",
+          "r1_author_reasoning": "Practical ability and permission are independent premises of an admissible action. The split from bundled B005/B010 preserves both checks. Capability absence may make a permitted plan infeasible, while permission absence can bar an otherwise executable plan.",
+          "ancestry": {
+            "A": [
+              "A:EAOSE-013"
+            ],
+            "B": [
+              "B:EAOSE-005",
+              "B:EAOSE-010"
+            ]
+          },
+          "read_scope": "Canonical/A/B full manuscripts, all canonical core fields and r1 reasoning, all remaining distinct scientific JSON prose in exact native field context, full association views, and factored intake/navigation prose received. Mechanical tokens and duplicate structures are not all claimed as raw-file cognition; see READ_MASK.json and READING_EVIDENCE.json. No independently refreshed primary-paper access is claimed.",
+          "receiving_judgment": "Retain this source adjudication with its actual mechanism, trigger, non-trigger, dependencies, authority, postcondition, failure modes and r1 qualifications. The current target-specific consequence and residual are independently stated in current_native_analysis; this is not a new accepting scientific adjudication."
+        },
+        "historical_target": {
+          "citation": "docs/research/implementaudit/r0043-member-dispositions-rows-03.json#/records/27",
+          "scope": "OLDER_PUBLIC_ANTECEDENT_NOT_LATER_PREPARATION_OR_CURRENT_RUNTIME",
+          "disposition": "QUALIFICATION_ONLY",
+          "rationale": "Capability and permission checks are already explicit in source contracts and open frontier owners.",
+          "required_delta": "No distinct new guidance beyond existing owners. Inherited conditional obligations remain operative when their actual trigger holds; this grants no runtime or frontier closure.",
+          "qualification_limit": "Embodied as accepted source/open work, not as completed runtime enforcement."
+        },
+        "prepared_target": {
+          "citation": "docs/research/implementaudit/r0043-prepared-dispositions-rows-03.json#/records/1",
+          "disposition": "CONDITIONAL",
+          "rationale": "Capability and permission checks are already explicit in source contracts and open frontier owners.",
+          "required_delta": "No distinct new guidance beyond existing owners. Inherited conditional obligations remain operative when their actual trigger holds; this grants no runtime or frontier closure.",
+          "qualification_limit": "Embodied as accepted source/open work, not as completed runtime enforcement.",
+          "continuation": {
+            "consumer": "The commissioned issue 232 executor and bounded cold receiver for the EAOSE and AMA decisions; entitled owner acceptance remains separate.",
+            "first_missing_discriminator": {
+              "criterion": "An incapable or unauthorised actor is not silently treated as a valid fulfiller.",
+              "qualification_limit": "Embodied as accepted source/open work, not as completed runtime enforcement.",
+              "trigger": "A role or agent may be allocated work it cannot or may no longer perform."
+            },
+            "horizon": "Before a stronger selected claim, material premise change or custody retirement; no autonomous recurring work or delivery date.",
+            "next_lawful_action": {
+              "disposition": "Establish this member's actual trigger, rights, model and receiving predicate before operational reliance.",
+              "member_specific": "Keep this branch non-executable until the exact source trigger and target consumer are established, then compare a cheaper adequate mechanism and derive the bounded acceptance slice."
+            },
+            "otherwise": "A conventional access-control and capability check may suffice; no specialised agent registry is required.",
+            "owner_acceptance": "EXACT_SUBJECT_HUMAN_DECISION_REQUIRED",
+            "reentry_trigger": {
+              "changed_premise": "Material change in absorption, mechanism, authority, configuration, evidence or affected consumer; source rejection is not a standing promise.",
+              "original_assumptions": {
+                "CHANGED_ASSUMPTION_TEST": "Reassess support when these prerequisites change; the observable consequence remains: An incapable or unauthorised actor is not silently treated as a valid fulfiller.",
+                "REQUIRED": "Known operation/resource scope; current credentials and resource availability."
+              },
+              "original_trigger": "A role or agent may be allocated work it cannot or may no longer perform."
+            },
+            "residual": "No distinct new guidance beyond existing owners. Inherited conditional obligations remain operative when their actual trigger holds; this grants no runtime or frontier closure.",
+            "runtime": "NO_CHANGE",
+            "source_authority": "Resource owner authorises; scheduler/agent checks capability; enforcement belongs at the effectful interface.",
+            "supported_portion": "Complete source and later-target disposition available; no whole-member operative absorption claimed.",
+            "trigger": "A role or agent may be allocated work it cannot or may no longer perform."
+          },
+          "scope": "Prepared analytical use; not current execution evidence or a new independent authority."
+        },
+        "current_native_analysis": {
+          "proposed_disposition": "EXISTING_VALUE_GUARD_VERIFIED_NARROW",
+          "reason": "Current permissions cannot be inferred from a capable child or a once-valid request. Existing value checks supply a narrow changed-binding refusal.",
+          "native_owner": [
+            "skills/audit-assess/SKILL.md",
+            "skills/audit-implement/SKILL.md",
+            "skills/audit-state/SKILL.md",
+            "skills/audit-andon/SKILL.md",
+            "skills/implementaudit/references/transcript-contract.md:346-483",
+            "skills/implementaudit/scripts/validate-audit-implement-return.py",
+            "skills/implementaudit/references/child-agents.md:1-358"
+          ],
+          "actual_guard": "Native role permissions and currentness envelopes are separate from child capability/readiness; subject and decision-time changes invalidate the bound return.",
+          "consumer_evidence": [
+            {
+              "kind": "STATIC_NATIVE_OWNER_READ",
+              "citation": "skills/audit-assess/SKILL.md",
+              "claim": "The stated current guidance/code is present; this is not a demonstrated semantic receiving decision."
+            },
+            {
+              "kind": "STATIC_NATIVE_OWNER_READ",
+              "citation": "skills/audit-implement/SKILL.md",
+              "claim": "The stated current guidance/code is present; this is not a demonstrated semantic receiving decision."
+            },
+            {
+              "kind": "STATIC_NATIVE_OWNER_READ",
+              "citation": "skills/audit-state/SKILL.md",
+              "claim": "The stated current guidance/code is present; this is not a demonstrated semantic receiving decision."
+            },
+            {
+              "kind": "STATIC_NATIVE_OWNER_READ",
+              "citation": "skills/audit-andon/SKILL.md",
+              "claim": "The stated current guidance/code is present; this is not a demonstrated semantic receiving decision."
+            },
+            {
+              "kind": "STATIC_NATIVE_OWNER_READ",
+              "citation": "skills/implementaudit/references/transcript-contract.md:346-483",
+              "claim": "The stated current guidance/code is present; this is not a demonstrated semantic receiving decision."
+            },
+            {
+              "kind": "STATIC_NATIVE_OWNER_READ",
+              "citation": "skills/implementaudit/scripts/validate-audit-implement-return.py",
+              "claim": "The stated current guidance/code is present; this is not a demonstrated semantic receiving decision."
+            },
+            {
+              "kind": "STATIC_NATIVE_OWNER_READ",
+              "citation": "skills/implementaudit/references/child-agents.md:1-358",
+              "claim": "The stated current guidance/code is present; this is not a demonstrated semantic receiving decision."
+            },
+            {
+              "kind": "EXECUTED_EXISTING_NATIVE_CONSUMER_VALUE_CASE",
+              "citation": "records/l3/native-consumer-checks.json",
+              "case": "SubprocessTests.test_post_child_subject_evidence_package_and_candidate_drift",
+              "baseline": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+              "claim": "Passed on the unchanged native validator at supplied-value scope only."
+            },
+            {
+              "kind": "EXECUTED_EXISTING_NATIVE_CONSUMER_VALUE_CASE",
+              "citation": "records/l3/native-consumer-checks.json",
+              "case": "SubprocessTests.test_drift_and_preconditions_precede_reading_result",
+              "baseline": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+              "claim": "Passed on the unchanged native validator at supplied-value scope only."
+            }
+          ],
+          "boundary": "Contributor judgment at the pinned source baseline. Native prose establishes an owned instruction, not semantic compliance. Executed cases establish only the stated supplied-value predicate; host authority, live state, real effects and whole-method benefit remain outside that result.",
+          "residual": "Actual revocation/current authority is supplied by the caller and is not cryptographically or operationally authenticated by this validator.",
+          "reentry_trigger": "Hold the proposed useful action constant but revoke authority before the receiving decision; the action must remain withheld even if capability and old evidence still exist.",
+          "receiving_discriminator": "Hold the proposed useful action constant but revoke authority before the receiving decision; the action must remain withheld even if capability and old evidence still exist.",
+          "next_lawful_action": "Reuse the exact-envelope check and observe the parent current-authority decision on revocation before crediting point-of-use enforcement.",
+          "smallest_warranted_improvement": "Reuse the exact-envelope check and observe the parent current-authority decision on revocation before crediting point-of-use enforcement.",
+          "horizon": "At the next consequential use or a material change to the relied-on premise; no standing extra review cadence.",
+          "custodian": "The commissioning human retains the selected continuation until a justified terminal decision or an entitled successor explicitly accepts its complete custody. This contributor is not an autonomous continuing owner.",
+          "product_change_selected": false,
+          "acceptance_authority": "NONE; root integration and independent final review remain separate."
+        }
+      },
+      "sealed_original_contributor_binding": {
+        "path": "records/l3/L3-identity-matrix.json",
+        "pointer": "/rows/6",
+        "matrix_sha256": "dce62c3be9ee4d38c45db2504e0674054d79a48619da47999b9a3de40cee4ae9"
+      },
+      "current_qualification_receipts": [
+        {
+          "kind": "CURRENT_SOURCE_AND_BWP",
+          "path": "records/independent/eaose/CURRENT-COMPOSITION-SUPPLEMENT.json",
+          "pointer": "/rows/0",
+          "sha256": "3fce729203268aa11c65550166edc162c8b316c5577c4343a2b01bc0ea5c2cb1",
+          "current_result": "PENDING_DEPENDENT_ADEQUACY; DO_NOT_GENERALIZE_LOCAL_PASSES",
+          "accepting_act": false
+        },
+        {
+          "kind": "ACTUAL_ORDINARY_WORKFLOW",
+          "path": "records/independent/eaose-workflow-adjudication/ROW-EVIDENCE-IMPACT.json",
+          "pointer": "/rows/6",
+          "sha256": "45daec54945d6a8d5fe2a89bc84e9485818a1a88ee24ec62760614aab47eb024",
+          "current_result": "BOUNDED_OBSERVATION_ADDED_WHOLE_PROPERTY_NOT_CLOSED",
+          "accepting_act": false
+        }
+      ]
+    },
+    {
+      "identity": "EAOSE-C008",
+      "lineage": "EAOSE",
+      "name": "Security-constraint and threat-to-test traceability",
+      "work_order": "R-0043",
+      "issue": 317,
+      "source_contributor_record": {
+        "path": "records/corrections/AMA-CORR-002/L3-identity-matrix.json",
+        "pointer": "/rows/7",
+        "matrix_sha256": "0939c2c21a187e4492f7faa8312462ddae055a706f9c31cf52514e26ccc4632e",
+        "current_root_correction": "AMA-CORR-002"
+      },
+      "contributor_disposition": "EXISTING_GUIDANCE_NARROW_USE_PENDING_RECEIVING",
+      "independent_challenge": {
+        "status": "INDEPENDENT_INTERIM_CHALLENGE_RECEIVED_FINAL_CURRENT_EVIDENCE_PENDING",
+        "record": {
+          "path": "records/independent/eaose/CHALLENGE-MATRIX.json",
+          "pointer": "/rows/7",
+          "sha256": "8bf89bbc53b1749b5b7ddfc02051959c55b9302988828c8394152fe0ef8f541b",
+          "reviewer": "/root/ama_independent_eaose_challenge",
+          "original_independent_identity": "EAOSE-C008",
+          "recorded_interim_outcome": "PENDING_ACTUAL_CONSUMER_EVIDENCE_NOT_A_DEMONSTRATED_BUG",
+          "authority": "NONAUTHOR_INTERIM_CHALLENGE_NOT_ACCEPTANCE"
+        },
+        "current_limits": "Actual ordinary-workflow adjudication and affected shared-owner repair/public/integrated gates remain distinct. Read the complete report and current composition supplement; no whole-property PASS from a local predicate."
+      },
+      "independent_acceptance": false,
+      "contributor_record": {
+        "identity": "EAOSE-C008",
+        "key": "EAOSE:EAOSE-C008",
+        "status": "CONTRIBUTOR_JUDGMENT",
+        "source": {
+          "PROPERTY_NAME": "Security-constraint and threat-to-test traceability",
+          "CANONICAL_DISPOSITION": "RETAINED_IN_EVOLVED_FORM",
+          "EXAMINATION_STATUS": "EXAMINED_WITH_EVIDENCE_LIMIT",
+          "RECONCILIATION_RATIONALE": "A isolates security constraints and threat-to-test traceability. B-005 combines this with delegation/capability. Preserve the security path from stakeholder concern to role/plan/interaction and prohibited-action tests without treating threat modelling as authenticated authority.",
+          "MECHANISM": "Trace selected security constraints and threats from requirements through design and implementation to meaningful tests and residual risks.",
+          "TRIGGER": "The system handles protected resources, data or adversarial interactions.",
+          "NON_TRIGGER": "Conventional threat modelling and access-control tests may be sufficient.",
+          "DEPENDENCIES": "Identified assets, adversary capabilities, trust boundaries and testable constraints.",
+          "AUTHORITY": "Asset owner sets protection duties; engineers implement and test them; attacker input has no authority.",
+          "OBSERVABLE_POSTCONDITION": "A security requirement has an operational control and evidence or an explicitly unresolved gap.",
+          "FAILURE_MODE": "A complete security model can miss a real adversary, unsafe tool surface or implementation divergence.",
+          "CANONICAL_SOURCE_IDS": [
+            "EAOSE-CS014",
+            "EAOSE-CS027",
+            "EAOSE-CS048",
+            "EAOSE-CS058",
+            "EAOSE-CS087"
+          ],
+          "DEPENDENCY_PROPERTY_IDS": [
+            "EAOSE-C001",
+            "EAOSE-C004"
+          ],
+          "citation": "ama-sources/L3/payload/cohort_b_work/research/AMA-L3/r1/packet/selected/PROPERTY_LEDGER.json#/properties/7",
+          "r1_adjudication_citation": "ama-sources/L3/payload/cohort_b_work/research/AMA-L3/r1/packet/PROPERTY_ADJUDICATIONS.json#/properties/7",
+          "r1_author_reasoning": "Trace a concrete threat and security constraint into an implementation or discriminating check. A trace link is useful only with its semantics and consumer; it is not immunity against unmodelled attacks. The source's security concerns are broader than an access-control checkbox.",
+          "ancestry": {
+            "A": [
+              "A:EAOSE-083"
+            ],
+            "B": [
+              "B:EAOSE-005"
+            ]
+          },
+          "read_scope": "Canonical/A/B full manuscripts, all canonical core fields and r1 reasoning, all remaining distinct scientific JSON prose in exact native field context, full association views, and factored intake/navigation prose received. Mechanical tokens and duplicate structures are not all claimed as raw-file cognition; see READ_MASK.json and READING_EVIDENCE.json. No independently refreshed primary-paper access is claimed.",
+          "receiving_judgment": "Retain this source adjudication with its actual mechanism, trigger, non-trigger, dependencies, authority, postcondition, failure modes and r1 qualifications. The current target-specific consequence and residual are independently stated in current_native_analysis; this is not a new accepting scientific adjudication."
+        },
+        "historical_target": {
+          "citation": "docs/research/implementaudit/r0043-member-dispositions-rows-03.json#/records/28",
+          "scope": "OLDER_PUBLIC_ANTECEDENT_NOT_LATER_PREPARATION_OR_CURRENT_RUNTIME",
+          "disposition": "STRENGTHENS_EXISTING",
+          "rationale": "Threat-to-test traceability strengthens default security pressure and finding-row evidence boundaries.",
+          "required_delta": "Attach security requirements to controls, evidence, or explicit unresolved gaps.",
+          "qualification_limit": "Static source rule only; no tested security behavior supplied."
+        },
+        "prepared_target": {
+          "citation": "docs/research/implementaudit/r0043-prepared-dispositions-rows-03.json#/records/2",
+          "disposition": "PARTIALLY_ABSORBED",
+          "rationale": "Threat-to-test traceability strengthens default security pressure and finding-row evidence boundaries.",
+          "required_delta": "Attach security requirements to controls, evidence, or explicit unresolved gaps.",
+          "qualification_limit": "Static source rule only; no tested security behavior supplied.",
+          "continuation": {
+            "consumer": "The commissioned issue 232 executor and bounded cold receiver for the EAOSE and AMA decisions; entitled owner acceptance remains separate.",
+            "first_missing_discriminator": {
+              "criterion": "A security requirement has an operational control and evidence or an explicitly unresolved gap.",
+              "qualification_limit": "Static source rule only; no tested security behavior supplied.",
+              "trigger": "The system handles protected resources, data or adversarial interactions."
+            },
+            "horizon": "Before a stronger selected claim, material premise change or custody retirement; no autonomous recurring work or delivery date.",
+            "next_lawful_action": {
+              "disposition": "Retain supported guidance separately from this member's residual; qualify only a selected stronger claim.",
+              "member_specific": "Reacquire current native owner and receiving consumer; compare preserved criterion/guard against applied source, then qualify the smallest residual at exact source/package/host scope if authorized."
+            },
+            "otherwise": "Conventional threat modelling and access-control tests may be sufficient.",
+            "owner_acceptance": "EXACT_SUBJECT_HUMAN_DECISION_REQUIRED",
+            "reentry_trigger": {
+              "changed_premise": "Material change in absorption, mechanism, authority, configuration, evidence or affected consumer; source rejection is not a standing promise.",
+              "original_assumptions": {
+                "CHANGED_ASSUMPTION_TEST": "Reassess support when these prerequisites change; the observable consequence remains: A security requirement has an operational control and evidence or an explicitly unresolved gap.",
+                "REQUIRED": "Identified assets, adversary capabilities, trust boundaries and testable constraints."
+              },
+              "original_trigger": "The system handles protected resources, data or adversarial interactions."
+            },
+            "residual": "Attach security requirements to controls, evidence, or explicit unresolved gaps.",
+            "runtime": "NO_CHANGE",
+            "source_authority": "Asset owner sets protection duties; engineers implement and test them; attacker input has no authority.",
+            "supported_portion": "Complete source and later-target disposition available; no whole-member operative absorption claimed.",
+            "trigger": "The system handles protected resources, data or adversarial interactions."
+          },
+          "scope": "Prepared analytical use; not current execution evidence or a new independent authority."
+        },
+        "current_native_analysis": {
+          "proposed_disposition": "EXISTING_GUIDANCE_NARROW_USE_PENDING_RECEIVING",
+          "reason": "The source security trace belongs in the current risk/finding owner. Naming Secure Tropos or a threat category neither authenticates authority nor proves a deployed defense.",
+          "native_owner": [
+            "skills/implementaudit/references/audit-playbook.md",
+            "skills/implementaudit/references/phase-design.md:310-457"
+          ],
+          "actual_guard": "Audit security pressure identifies protected consequences, actual trust/privilege boundaries, bounded threats and evidence for each control; P4-17 requires an appropriate discriminator.",
+          "consumer_evidence": [
+            {
+              "kind": "STATIC_NATIVE_OWNER_READ",
+              "citation": "skills/implementaudit/references/audit-playbook.md",
+              "claim": "The stated current guidance/code is present; this is not a demonstrated semantic receiving decision."
+            },
+            {
+              "kind": "STATIC_NATIVE_OWNER_READ",
+              "citation": "skills/implementaudit/references/phase-design.md:310-457",
+              "claim": "The stated current guidance/code is present; this is not a demonstrated semantic receiving decision."
+            }
+          ],
+          "boundary": "Contributor judgment at the pinned source baseline. Native prose establishes an owned instruction, not semantic compliance. Executed cases establish only the stated supplied-value predicate; host authority, live state, real effects and whole-method benefit remain outside that result.",
+          "residual": "This lane has not exercised a real security control, installed package or live attack surface.",
+          "reentry_trigger": "A threat label without a reachable control/test must not close the protected consequence; an adequate narrow control may suffice without a full security programme.",
+          "receiving_discriminator": "A threat label without a reachable control/test must not close the protected consequence; an adequate narrow control may suffice without a full security programme.",
+          "next_lawful_action": "Attach the concrete threat-control-test relation to the existing finding only if the selected work exposes that boundary.",
+          "smallest_warranted_improvement": "Attach the concrete threat-control-test relation to the existing finding only if the selected work exposes that boundary.",
+          "horizon": "At the next consequential use or a material change to the relied-on premise; no standing extra review cadence.",
+          "custodian": "The commissioning human retains the selected continuation until a justified terminal decision or an entitled successor explicitly accepts its complete custody. This contributor is not an autonomous continuing owner.",
+          "product_change_selected": false,
+          "acceptance_authority": "NONE; root integration and independent final review remain separate."
+        }
+      },
+      "sealed_original_contributor_binding": {
+        "path": "records/l3/L3-identity-matrix.json",
+        "pointer": "/rows/7",
+        "matrix_sha256": "dce62c3be9ee4d38c45db2504e0674054d79a48619da47999b9a3de40cee4ae9"
+      },
+      "current_qualification_receipts": [
+        {
+          "kind": "ACTUAL_ORDINARY_WORKFLOW",
+          "path": "records/independent/eaose-workflow-adjudication/ROW-EVIDENCE-IMPACT.json",
+          "pointer": "/rows/7",
+          "sha256": "45daec54945d6a8d5fe2a89bc84e9485818a1a88ee24ec62760614aab47eb024",
+          "current_result": "NO_NEW_ROW_SPECIFIC_OPERATION",
+          "accepting_act": false
+        }
+      ]
+    },
+    {
+      "identity": "EAOSE-C009",
+      "lineage": "EAOSE",
+      "name": "Non-functional constraints and adverse consequences",
+      "work_order": "R-0043",
+      "issue": 317,
+      "source_contributor_record": {
+        "path": "records/corrections/AMA-CORR-002/L3-identity-matrix.json",
+        "pointer": "/rows/8",
+        "matrix_sha256": "0939c2c21a187e4492f7faa8312462ddae055a706f9c31cf52514e26ccc4632e",
+        "current_root_correction": "AMA-CORR-002"
+      },
+      "contributor_disposition": "EXISTING_GUIDANCE_NARROW_USE_PENDING_RECEIVING",
+      "independent_challenge": {
+        "status": "INDEPENDENT_INTERIM_CHALLENGE_RECEIVED_FINAL_CURRENT_EVIDENCE_PENDING",
+        "record": {
+          "path": "records/independent/eaose/CHALLENGE-MATRIX.json",
+          "pointer": "/rows/8",
+          "sha256": "8bf89bbc53b1749b5b7ddfc02051959c55b9302988828c8394152fe0ef8f541b",
+          "reviewer": "/root/ama_independent_eaose_challenge",
+          "original_independent_identity": "EAOSE-C009",
+          "recorded_interim_outcome": "PENDING_ACTUAL_CONSUMER_EVIDENCE_NOT_A_DEMONSTRATED_BUG",
+          "authority": "NONAUTHOR_INTERIM_CHALLENGE_NOT_ACCEPTANCE"
+        },
+        "current_limits": "Actual ordinary-workflow adjudication and affected shared-owner repair/public/integrated gates remain distinct. Read the complete report and current composition supplement; no whole-property PASS from a local predicate."
+      },
+      "independent_acceptance": false,
+      "contributor_record": {
+        "identity": "EAOSE-C009",
+        "key": "EAOSE:EAOSE-C009",
+        "status": "CONTRIBUTOR_JUDGMENT",
+        "source": {
+          "PROPERTY_NAME": "Non-functional constraints and adverse consequences",
+          "CANONICAL_DISPOSITION": "RETAINED_IN_EVOLVED_FORM",
+          "EXAMINATION_STATUS": "EXAMINED",
+          "RECONCILIATION_RATIONALE": "A separately extracts quality/resource/adverse-consequence constraints. B goal alternatives and security cover selected instances, not this full residual engineering obligation; those related records are not falsely equated.",
+          "MECHANISM": "Treat latency, resource use, safety, privacy, security and adverse stakeholder consequences as requirements with explicit acceptance and conflict rules, not as optional additions to task success.",
+          "TRIGGER": "Task achievement can cause material cost or harm, or service qualities determine acceptability.",
+          "NON_TRIGGER": "A narrow low-risk computation can use a small explicit quality budget rather than a full assurance programme.",
+          "DEPENDENCIES": "Stakeholder participation, measurable or evaluable criteria, hard-versus-negotiable distinction and evidence suited to each constraint.",
+          "AUTHORITY": "Legitimate stakeholders and responsible authorities set constraints; agents cannot trade away non-delegable limits merely because a utility score improves.",
+          "OBSERVABLE_POSTCONDITION": "A successful task is accepted only under the applicable consequence and quality constraints, with unresolved trade-offs exposed.",
+          "FAILURE_MODE": "Proxy metrics omit affected parties; averaging can hide catastrophic failures. A norm-aware planner's willingness to violate a soft norm does not authorise violating a hard access boundary.",
+          "CANONICAL_SOURCE_IDS": [
+            "EAOSE-CS032",
+            "EAOSE-CS048",
+            "EAOSE-CS087",
+            "EAOSE-CS093",
+            "EAOSE-CS099",
+            "EAOSE-CS111"
+          ],
+          "DEPENDENCY_PROPERTY_IDS": [],
+          "citation": "ama-sources/L3/payload/cohort_b_work/research/AMA-L3/r1/packet/selected/PROPERTY_LEDGER.json#/properties/8",
+          "r1_adjudication_citation": "ama-sources/L3/payload/cohort_b_work/research/AMA-L3/r1/packet/PROPERTY_ADJUDICATIONS.json#/properties/8",
+          "r1_author_reasoning": "Latency, resource limits and adverse consequences constrain achievement alongside functional success. Preserve mandatory limits separately from preferences; a task can finish and still violate the relevant outcome condition. This is inherited A099, not a newly discovered general requirement.",
+          "ancestry": {
+            "A": [
+              "A:EAOSE-099"
+            ],
+            "B": []
+          },
+          "read_scope": "Canonical/A/B full manuscripts, all canonical core fields and r1 reasoning, all remaining distinct scientific JSON prose in exact native field context, full association views, and factored intake/navigation prose received. Mechanical tokens and duplicate structures are not all claimed as raw-file cognition; see READ_MASK.json and READING_EVIDENCE.json. No independently refreshed primary-paper access is claimed.",
+          "receiving_judgment": "Retain this source adjudication with its actual mechanism, trigger, non-trigger, dependencies, authority, postcondition, failure modes and r1 qualifications. The current target-specific consequence and residual are independently stated in current_native_analysis; this is not a new accepting scientific adjudication."
+        },
+        "historical_target": {
+          "citation": "docs/research/implementaudit/r0043-member-dispositions-rows-03.json#/records/29",
+          "scope": "OLDER_PUBLIC_ANTECEDENT_NOT_LATER_PREPARATION_OR_CURRENT_RUNTIME",
+          "disposition": "STRENGTHENS_EXISTING",
+          "rationale": "Quality and adverse-consequence constraints fit existing protected consequence and CTQ-style evidence rules.",
+          "required_delta": "Acceptance rows should retain material quality/consequence constraints and unresolved trade-offs.",
+          "qualification_limit": "No actual quality measurement supplied."
+        },
+        "prepared_target": {
+          "citation": "docs/research/implementaudit/r0043-prepared-dispositions-rows-03.json#/records/3",
+          "disposition": "PARTIALLY_ABSORBED",
+          "rationale": "Quality and adverse-consequence constraints fit existing protected consequence and CTQ-style evidence rules.",
+          "required_delta": "Acceptance rows should retain material quality/consequence constraints and unresolved trade-offs.",
+          "qualification_limit": "No actual quality measurement supplied.",
+          "continuation": {
+            "consumer": "The commissioned issue 232 executor and bounded cold receiver for the EAOSE and AMA decisions; entitled owner acceptance remains separate.",
+            "first_missing_discriminator": {
+              "criterion": "A successful task is accepted only under the applicable consequence and quality constraints, with unresolved trade-offs exposed.",
+              "qualification_limit": "No actual quality measurement supplied.",
+              "trigger": "Task achievement can cause material cost or harm, or service qualities determine acceptability."
+            },
+            "horizon": "Before a stronger selected claim, material premise change or custody retirement; no autonomous recurring work or delivery date.",
+            "next_lawful_action": {
+              "disposition": "Retain supported guidance separately from this member's residual; qualify only a selected stronger claim.",
+              "member_specific": "Reacquire current native owner and receiving consumer; compare preserved criterion/guard against applied source, then qualify the smallest residual at exact source/package/host scope if authorized."
+            },
+            "otherwise": "A narrow low-risk computation can use a small explicit quality budget rather than a full assurance programme.",
+            "owner_acceptance": "EXACT_SUBJECT_HUMAN_DECISION_REQUIRED",
+            "reentry_trigger": {
+              "changed_premise": "Material change in absorption, mechanism, authority, configuration, evidence or affected consumer; source rejection is not a standing promise.",
+              "original_assumptions": {
+                "CHANGED_ASSUMPTION_TEST": "Reassess support when these prerequisites change; the observable consequence remains: A successful task is accepted only under the applicable consequence and quality constraints, with unresolved trade-offs exposed.",
+                "REQUIRED": "Stakeholder participation, measurable or evaluable criteria, hard-versus-negotiable distinction and evidence suited to each constraint."
+              },
+              "original_trigger": "Task achievement can cause material cost or harm, or service qualities determine acceptability."
+            },
+            "residual": "Acceptance rows should retain material quality/consequence constraints and unresolved trade-offs.",
+            "runtime": "NO_CHANGE",
+            "source_authority": "Legitimate stakeholders and responsible authorities set constraints; agents cannot trade away non-delegable limits merely because a utility score improves.",
+            "supported_portion": "Complete source and later-target disposition available; no whole-member operative absorption claimed.",
+            "trigger": "Task achievement can cause material cost or harm, or service qualities determine acceptability."
+          },
+          "scope": "Prepared analytical use; not current execution evidence or a new independent authority."
+        },
+        "current_native_analysis": {
+          "proposed_disposition": "EXISTING_GUIDANCE_NARROW_USE_PENDING_RECEIVING",
+          "reason": "Nonfunctional constraints remain part of acceptance even when the main task succeeds. A universal additional NFR register is not justified.",
+          "native_owner": [
+            "skills/implementaudit/references/planning-depth.md:180-310",
+            "skills/implementaudit/references/routing.md:70-125",
+            "skills/implementaudit/references/phase-design.md:310-457",
+            "skills/implementaudit/references/lean-operating-discipline.md:151-270"
+          ],
+          "actual_guard": "The planning and P4-17 owners evaluate costs, latency, miss risk, authority and reversibility; lean guidance accounts for collection and maintenance burden.",
+          "consumer_evidence": [
+            {
+              "kind": "STATIC_NATIVE_OWNER_READ",
+              "citation": "skills/implementaudit/references/planning-depth.md:180-310",
+              "claim": "The stated current guidance/code is present; this is not a demonstrated semantic receiving decision."
+            },
+            {
+              "kind": "STATIC_NATIVE_OWNER_READ",
+              "citation": "skills/implementaudit/references/routing.md:70-125",
+              "claim": "The stated current guidance/code is present; this is not a demonstrated semantic receiving decision."
+            },
+            {
+              "kind": "STATIC_NATIVE_OWNER_READ",
+              "citation": "skills/implementaudit/references/phase-design.md:310-457",
+              "claim": "The stated current guidance/code is present; this is not a demonstrated semantic receiving decision."
+            },
+            {
+              "kind": "STATIC_NATIVE_OWNER_READ",
+              "citation": "skills/implementaudit/references/lean-operating-discipline.md:151-270",
+              "claim": "The stated current guidance/code is present; this is not a demonstrated semantic receiving decision."
+            }
+          ],
+          "boundary": "Contributor judgment at the pinned source baseline. Native prose establishes an owned instruction, not semantic compliance. Executed cases establish only the stated supplied-value predicate; host authority, live state, real effects and whole-method benefit remain outside that result.",
+          "residual": "No measured latency/privacy/resource budget for a deployed configuration was established here.",
+          "reentry_trigger": "Same task completion with unacceptable latency, disclosure or total cost must receive a different outcome; a negligible-cost direct action remains eligible.",
+          "receiving_discriminator": "Same task completion with unacceptable latency, disclosure or total cost must receive a different outcome; a negligible-cost direct action remains eligible.",
+          "next_lawful_action": "Record only the decision-changing nonfunctional bound and its observation in the current acceptance owner.",
+          "smallest_warranted_improvement": "Record only the decision-changing nonfunctional bound and its observation in the current acceptance owner.",
+          "horizon": "At the next consequential use or a material change to the relied-on premise; no standing extra review cadence.",
+          "custodian": "The commissioning human retains the selected continuation until a justified terminal decision or an entitled successor explicitly accepts its complete custody. This contributor is not an autonomous continuing owner.",
+          "product_change_selected": false,
+          "acceptance_authority": "NONE; root integration and independent final review remain separate."
+        }
+      },
+      "sealed_original_contributor_binding": {
+        "path": "records/l3/L3-identity-matrix.json",
+        "pointer": "/rows/8",
+        "matrix_sha256": "dce62c3be9ee4d38c45db2504e0674054d79a48619da47999b9a3de40cee4ae9"
+      },
+      "current_qualification_receipts": [
+        {
+          "kind": "ACTUAL_ORDINARY_WORKFLOW",
+          "path": "records/independent/eaose-workflow-adjudication/ROW-EVIDENCE-IMPACT.json",
+          "pointer": "/rows/8",
+          "sha256": "45daec54945d6a8d5fe2a89bc84e9485818a1a88ee24ec62760614aab47eb024",
+          "current_result": "NO_NEW_ROW_SPECIFIC_OPERATION",
+          "accepting_act": false
+        }
+      ]
+    },
+    {
+      "identity": "EAOSE-C010",
+      "lineage": "EAOSE",
+      "name": "Modular requirements views and explicit interfaces",
+      "work_order": "R-0043",
+      "issue": 317,
+      "source_contributor_record": {
+        "path": "records/corrections/AMA-CORR-002/L3-identity-matrix.json",
+        "pointer": "/rows/9",
+        "matrix_sha256": "0939c2c21a187e4492f7faa8312462ddae055a706f9c31cf52514e26ccc4632e",
+        "current_root_correction": "AMA-CORR-002"
+      },
+      "contributor_disposition": "EXISTING_GUIDANCE_NARROW_USE_PENDING_RECEIVING",
+      "independent_challenge": {
+        "status": "INDEPENDENT_INTERIM_CHALLENGE_RECEIVED_FINAL_CURRENT_EVIDENCE_PENDING",
+        "record": {
+          "path": "records/independent/eaose/CHALLENGE-MATRIX.json",
+          "pointer": "/rows/9",
+          "sha256": "8bf89bbc53b1749b5b7ddfc02051959c55b9302988828c8394152fe0ef8f541b",
+          "reviewer": "/root/ama_independent_eaose_challenge",
+          "original_independent_identity": "EAOSE-C010",
+          "recorded_interim_outcome": "PENDING_ACTUAL_CONSUMER_EVIDENCE_NOT_A_DEMONSTRATED_BUG",
+          "authority": "NONAUTHOR_INTERIM_CHALLENGE_NOT_ACCEPTANCE"
+        },
+        "current_limits": "Actual ordinary-workflow adjudication and affected shared-owner repair/public/integrated gates remain distinct. Read the complete report and current composition supplement; no whole-property PASS from a local predicate."
+      },
+      "independent_acceptance": false,
+      "contributor_record": {
+        "identity": "EAOSE-C010",
+        "key": "EAOSE:EAOSE-C010",
+        "status": "CONTRIBUTOR_JUDGMENT",
+        "source": {
+          "PROPERTY_NAME": "Modular requirements views and explicit interfaces",
+          "CANONICAL_DISPOSITION": "CONTEXT_DEPENDENT",
+          "EXAMINATION_STATUS": "EXAMINED",
+          "RECONCILIATION_RATIONALE": "Modular requirements views with declared interfaces address representation size and cross-view understanding. B has iStar and learnability evidence, but no independent row for this modularisation mechanism. This is an explicit property-population difference, not proof B ignored the topic.",
+          "MECHANISM": "Partition large requirements models into views with explicit interfaces and cross-view consistency responsibilities.",
+          "TRIGGER": "A full actor/goal diagram becomes difficult for its users to understand or maintain.",
+          "NON_TRIGGER": "Keep one small model when splitting would only add navigation and synchronisation costs.",
+          "DEPENDENCIES": "Defined shared concepts, interface goals/dependencies and validated consumers.",
+          "AUTHORITY": "Requirements team partitions; affected participants can still see relevant cross-boundary effects.",
+          "OBSERVABLE_POSTCONDITION": "Users can reason locally without losing consequential inter-view dependencies.",
+          "FAILURE_MODE": "Modularity can hide omitted stakeholders or inconsistent goal refinements.",
+          "CANONICAL_SOURCE_IDS": [
+            "EAOSE-CS032",
+            "EAOSE-CS044"
+          ],
+          "DEPENDENCY_PROPERTY_IDS": [],
+          "citation": "ama-sources/L3/payload/cohort_b_work/research/AMA-L3/r1/packet/selected/PROPERTY_LEDGER.json#/properties/9",
+          "r1_adjudication_citation": "ama-sources/L3/payload/cohort_b_work/research/AMA-L3/r1/packet/PROPERTY_ADJUDICATIONS.json#/properties/9",
+          "r1_author_reasoning": "Modular views can reduce cognitive burden when their assumptions and interfaces remain consistent. Decomposition may also hide a cross-view conflict. Retain omission when a small direct requirement description provides the same decision support at lower cost.",
+          "ancestry": {
+            "A": [
+              "A:EAOSE-075"
+            ],
+            "B": []
+          },
+          "read_scope": "Canonical/A/B full manuscripts, all canonical core fields and r1 reasoning, all remaining distinct scientific JSON prose in exact native field context, full association views, and factored intake/navigation prose received. Mechanical tokens and duplicate structures are not all claimed as raw-file cognition; see READ_MASK.json and READING_EVIDENCE.json. No independently refreshed primary-paper access is claimed.",
+          "receiving_judgment": "Retain this source adjudication with its actual mechanism, trigger, non-trigger, dependencies, authority, postcondition, failure modes and r1 qualifications. The current target-specific consequence and residual are independently stated in current_native_analysis; this is not a new accepting scientific adjudication."
+        },
+        "historical_target": {
+          "citation": "docs/research/implementaudit/r0043-member-dispositions-rows-03.json#/records/30",
+          "scope": "OLDER_PUBLIC_ANTECEDENT_NOT_LATER_PREPARATION_OR_CURRENT_RUNTIME",
+          "disposition": "QUALIFICATION_ONLY",
+          "rationale": "Modular views are situational; source favors smallest planning layer and explicit dependencies.",
+          "required_delta": "Qualify view splitting by consumer need and inter-view dependency risk.",
+          "qualification_limit": "No evidence current users need split views."
+        },
+        "prepared_target": {
+          "citation": "docs/research/implementaudit/r0043-prepared-dispositions-rows-03.json#/records/4",
+          "disposition": "CONDITIONAL",
+          "rationale": "Modular views are situational; source favors smallest planning layer and explicit dependencies.",
+          "required_delta": "Qualify view splitting by consumer need and inter-view dependency risk.",
+          "qualification_limit": "No evidence current users need split views.",
+          "continuation": {
+            "consumer": "The commissioned issue 232 executor and bounded cold receiver for the EAOSE and AMA decisions; entitled owner acceptance remains separate.",
+            "first_missing_discriminator": {
+              "criterion": "Users can reason locally without losing consequential inter-view dependencies.",
+              "qualification_limit": "No evidence current users need split views.",
+              "trigger": "A full actor/goal diagram becomes difficult for its users to understand or maintain."
+            },
+            "horizon": "Before a stronger selected claim, material premise change or custody retirement; no autonomous recurring work or delivery date.",
+            "next_lawful_action": {
+              "disposition": "Establish this member's actual trigger, rights, model and receiving predicate before operational reliance.",
+              "member_specific": "Keep this branch non-executable until the exact source trigger and target consumer are established, then compare a cheaper adequate mechanism and derive the bounded acceptance slice."
+            },
+            "otherwise": "Keep one small model when splitting would only add navigation and synchronisation costs.",
+            "owner_acceptance": "EXACT_SUBJECT_HUMAN_DECISION_REQUIRED",
+            "reentry_trigger": {
+              "changed_premise": "Material change in absorption, mechanism, authority, configuration, evidence or affected consumer; source rejection is not a standing promise.",
+              "original_assumptions": {
+                "CHANGED_ASSUMPTION_TEST": "Reassess support when these prerequisites change; the observable consequence remains: Users can reason locally without losing consequential inter-view dependencies.",
+                "REQUIRED": "Defined shared concepts, interface goals/dependencies and validated consumers."
+              },
+              "original_trigger": "A full actor/goal diagram becomes difficult for its users to understand or maintain."
+            },
+            "residual": "Qualify view splitting by consumer need and inter-view dependency risk.",
+            "runtime": "NO_CHANGE",
+            "source_authority": "Requirements team partitions; affected participants can still see relevant cross-boundary effects.",
+            "supported_portion": "Complete source and later-target disposition available; no whole-member operative absorption claimed.",
+            "trigger": "A full actor/goal diagram becomes difficult for its users to understand or maintain."
+          },
+          "scope": "Prepared analytical use; not current execution evidence or a new independent authority."
+        },
+        "current_native_analysis": {
+          "proposed_disposition": "EXISTING_GUIDANCE_NARROW_USE_PENDING_RECEIVING",
+          "reason": "Separate views can reduce cognitive load while requiring their interfaces to stay coherent. Existing owners can preserve those relations without a model suite.",
+          "native_owner": [
+            "skills/implementaudit/references/planning-depth.md:180-310",
+            "skills/implementaudit/references/routing.md:70-125",
+            "skills/implementaudit/references/plan-lifecycle.md:250-295,310-410"
+          ],
+          "actual_guard": "Planning binds the operative family of scope, permissions, ownership, prohibitions, activation and evidence; lifecycle handoffs preserve continuation-changing context.",
+          "consumer_evidence": [
+            {
+              "kind": "STATIC_NATIVE_OWNER_READ",
+              "citation": "skills/implementaudit/references/planning-depth.md:180-310",
+              "claim": "The stated current guidance/code is present; this is not a demonstrated semantic receiving decision."
+            },
+            {
+              "kind": "STATIC_NATIVE_OWNER_READ",
+              "citation": "skills/implementaudit/references/routing.md:70-125",
+              "claim": "The stated current guidance/code is present; this is not a demonstrated semantic receiving decision."
+            },
+            {
+              "kind": "STATIC_NATIVE_OWNER_READ",
+              "citation": "skills/implementaudit/references/plan-lifecycle.md:250-295,310-410",
+              "claim": "The stated current guidance/code is present; this is not a demonstrated semantic receiving decision."
+            }
+          ],
+          "boundary": "Contributor judgment at the pinned source baseline. Native prose establishes an owned instruction, not semantic compliance. Executed cases establish only the stated supplied-value predicate; host authority, live state, real effects and whole-method benefit remain outside that result.",
+          "residual": "No observation establishes that every projected view in the current target preserves every required semantic interface.",
+          "reentry_trigger": "A compressed view that changes a governing prohibition must be refused; a shorter view preserving all decision distinctions may be accepted.",
+          "receiving_discriminator": "A compressed view that changes a governing prohibition must be refused; a shorter view preserving all decision distinctions may be accepted.",
+          "next_lawful_action": "Use a source-bound projection/receiver check for the consequential view, without requiring all views to be restated.",
+          "smallest_warranted_improvement": "Use a source-bound projection/receiver check for the consequential view, without requiring all views to be restated.",
+          "horizon": "At the next consequential use or a material change to the relied-on premise; no standing extra review cadence.",
+          "custodian": "The commissioning human retains the selected continuation until a justified terminal decision or an entitled successor explicitly accepts its complete custody. This contributor is not an autonomous continuing owner.",
+          "product_change_selected": false,
+          "acceptance_authority": "NONE; root integration and independent final review remain separate."
+        }
+      },
+      "sealed_original_contributor_binding": {
+        "path": "records/l3/L3-identity-matrix.json",
+        "pointer": "/rows/9",
+        "matrix_sha256": "dce62c3be9ee4d38c45db2504e0674054d79a48619da47999b9a3de40cee4ae9"
+      },
+      "current_qualification_receipts": [
+        {
+          "kind": "ACTUAL_ORDINARY_WORKFLOW",
+          "path": "records/independent/eaose-workflow-adjudication/ROW-EVIDENCE-IMPACT.json",
+          "pointer": "/rows/9",
+          "sha256": "45daec54945d6a8d5fe2a89bc84e9485818a1a88ee24ec62760614aab47eb024",
+          "current_result": "BOUNDED_OBSERVATION_ADDED_WHOLE_PROPERTY_NOT_CLOSED",
+          "accepting_act": false
+        }
+      ]
+    }
+  ]
+}

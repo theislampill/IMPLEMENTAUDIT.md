@@ -1,0 +1,76 @@
+{
+  "schema": "ama.spr-applicability.seal.v1",
+  "sealed_at_utc": "2026-12-05T23:13:26.366877+00:00",
+  "status": "SEALED_SURVIVING_RECORDS_WITH_EXPLICIT_CHILD_RECEIPT_LOSS",
+  "baseline": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+  "reviewed_merge": "e8019e861e547e620f4ec81785692e51e8836d80",
+  "reviewed_tree": "10add80dd026b95bb15c5c4931fca5d66cb3c10c",
+  "payload_file_count": 12,
+  "payload_bytes": 309784,
+  "files": [
+    {
+      "path": "APPLICABILITY.json",
+      "bytes": 26687,
+      "sha256": "a1ac854e00220d79fada34016dda18d9d02f5de884b3cbcf59853127217e47e7"
+    },
+    {
+      "path": "BWP-ADVERSE-WITNESS-RECEIVING.json",
+      "bytes": 6942,
+      "sha256": "2c8745cdea85c91d80a9b5881ef271db8ce9055c45aada0aefe61fa69002ab9b"
+    },
+    {
+      "path": "COMPLETE-CENSUS.json",
+      "bytes": 189536,
+      "sha256": "bbccd6e95ca9dde2389ce2a56ae08078777971596d5aaebfdeaf55b29470456a"
+    },
+    {
+      "path": "INSTRUCTION-CHILD-DELIVERED-REVIEW.md",
+      "bytes": 15167,
+      "sha256": "8b6f4939f639ad12f061d89f2007ba84b93c0b89f0e99f4ce89136101ffe7fa0"
+    },
+    {
+      "path": "INSTRUCTION-CHILD-EXPORT-STATUS.json",
+      "bytes": 1570,
+      "sha256": "d60a1bf5dc2393106b65c3f341943059ff3e19c57f21f8598d431232cc6a8291"
+    },
+    {
+      "path": "INSTRUCTION-REVIEW-LINKAGE.json",
+      "bytes": 3297,
+      "sha256": "b5c0cb958bada4beca29a239823d73650e26f2f9ca83ec2e65b55e6e3f72b2fc"
+    },
+    {
+      "path": "PATCH-RECONSTRUCTION.json",
+      "bytes": 3676,
+      "sha256": "344edfa3e96419551817cb3135f789aa9974671ff659a0051817fc5e7a43aa6a"
+    },
+    {
+      "path": "PATCHES.json",
+      "bytes": 21400,
+      "sha256": "4152940ae9313b6454c6681ec4fe23723473e89ea21b5f66a7e0a2c8796d6e13"
+    },
+    {
+      "path": "READING-SCOPE.json",
+      "bytes": 5850,
+      "sha256": "3be2d671eb02020256f23a03bd5a719a483cce41f51052b0a40cfcef42a16c29"
+    },
+    {
+      "path": "SPR-APPLICABILITY-REVIEW.md",
+      "bytes": 28561,
+      "sha256": "b449448066371261e86c8386370e1e608f3330219952ad4780bd3853d533ab8e"
+    },
+    {
+      "path": "STATUS.json",
+      "bytes": 1292,
+      "sha256": "e21adc206494428f53eb886886ff3a4923968ac75838ee8b11db0acf8166d02c"
+    },
+    {
+      "path": "UNCHANGED-OWNERS.json",
+      "bytes": 5806,
+      "sha256": "b6996d84a08727f5b162bea14784e4d39c87c525fd17d06d4c7c51d78dc00e56"
+    }
+  ],
+  "original_instruction_child_machine_receipt_present": false,
+  "limitation_record": "INSTRUCTION-CHILD-EXPORT-STATUS.json",
+  "authority": "NONE",
+  "proof_limit": "Content custody for the saved surviving records only; no signature, new execution, currentness, whole-repository adequacy, or substantive acceptance."
+}

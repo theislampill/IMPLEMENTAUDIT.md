@@ -1,0 +1,60 @@
+{
+  "schema": "ama-public-documentary-findings/1",
+  "recorded_at_utc": "2026-12-06T00:22:10.137581+00:00",
+  "reviewer": "/root/ama_public_projection_check",
+  "final_tree": "5053394f897e9c9d97f917638e2b90003cb3f05f",
+  "findings": [
+    {
+      "id": "AMA-PUB-LINK-001",
+      "kind": "DOCUMENTARY_NAVIGATION_DEFECT",
+      "original_subject": "7c1560bd680538c82d0a843fdf70f03934a484d3",
+      "original_path": "independent/eaa/REPORT.md",
+      "original_link": "[RESULTS.json](RESULTS.json)",
+      "source_evidence_lost": false,
+      "actual_body": "Checkpoint04 member records/independent/eaa/RESULTS.json; 51340 bytes; SHA d6c54444ce96854ffb6b61a7fff096040da124681481d69d3ae3359394ee12f0",
+      "correction": "Publication-only relative route to ../../ARCHIVAL-EVIDENCE-ROUTES.json plus exact individual source/member mapping; original independently authored report preserved.",
+      "successor_subject": "5053394f897e9c9d97f917638e2b90003cb3f05f",
+      "disposition": "RESOLVED_AT_DOCUMENTARY_ROUTE_SCOPE",
+      "evidence": [
+        "SUCCESSOR-DELTA-CHECK.json",
+        "link-route-check/successor-02/DELTA-CHECK.json"
+      ],
+      "authority": "No accepting act"
+    }
+  ],
+  "preliminary_issue_dispositions": [
+    {
+      "issue": "Omitted attribution full bodies",
+      "disposition": "Named baseline/recovery/correspondence bodies directly included; full remainder exactly available in Checkpoint04."
+    },
+    {
+      "issue": "Omitted SPR sealed supporting records",
+      "disposition": "Complete named records projected; all12sealed SPR bodies exactly recovered."
+    },
+    {
+      "issue": "ALL70 relative link",
+      "disposition": "Complete ALL70.md directly projected. Additional RESULTS relative issue separately found and resolved above."
+    },
+    {
+      "issue": "Current versus original native link subjects",
+      "disposition": "Original0fd citations retained; explicit current e8019 citations received and paths verified at exact subjects."
+    },
+    {
+      "issue": "Incomplete transformation registry",
+      "disposition": "All58sandbox changes retained, plus1explicit relative archive change; exact source/published identities recorded."
+    },
+    {
+      "issue": "Original mutable sealed fixture preimages",
+      "disposition": "All5original seal bytes exactly recovered through nested prearchive; current raw poststate expressly separated."
+    }
+  ],
+  "known_remaining_material_documentary_gaps": [],
+  "limits": [
+    "Three historical SPR remote links unqueried; local commit absence is not a broken-link finding.",
+    "Actual public-entry receiving and final accepting/qualification acts remain pending.",
+    "Exact preservation is not semantic adequacy."
+  ],
+  "new_native_defects": 0,
+  "new_native_repairs": 0,
+  "accepting_acts": 0
+}
