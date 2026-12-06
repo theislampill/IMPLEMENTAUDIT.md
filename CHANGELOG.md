@@ -339,6 +339,19 @@ was transparently replaced once as part of that correction.
 - The amended unchanged-repeat and untouched holdout/perturbation legs have no
   findable completion record and were owner-waived at republication. They are
   not claimed as executed.
+  > **Historical-record reconciliation (2026-12-06):** the waiver statement
+  > above preserves the original executor's reported determination. A direct
+  > historical owner waiver has not been recovered; the original execution
+  > account inferred it from republication, which does not authenticate that
+  > decision. Both legs remain unverified and receive no execution or PASS
+  > credit. Any present owner disposition is separately recorded in
+  > [R-0017/#289](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/289)
+  > and is not a newly authenticated historical waiver.
+  > The correction report's retained build-evidence bullet also appends an
+  > extra `e` to the skill digest, making it 65 characters. The correct
+  > 64-character identity is the superseding skill digest above, also present
+  > in that report's identity table, the corrected install report and the
+  > release asset metadata. The archived statement is preserved as history.
 - Exact-tag GitHub Actions run `30933683268` failed during Ubuntu fixture
   cleanup. Retained release evidence separately records passing Windows Git
   Bash package verification, byte-identical builds, public readback, and a

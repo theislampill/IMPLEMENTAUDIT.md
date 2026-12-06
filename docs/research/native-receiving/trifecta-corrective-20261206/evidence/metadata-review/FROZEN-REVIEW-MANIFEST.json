@@ -1,0 +1,76 @@
+{
+  "status": "FROZEN_BOUNDED_TECHNICAL_PASS_NOT_ACCEPTANCE",
+  "created_at_utc": "2026-12-06T10:23:05.459218+00:00",
+  "source_base": "61cd36886d3857f9897f15b4b80185257396834f",
+  "source": [
+    {
+      "path": "IMPLEMENTAUDIT.md/scripts/package-contract.py",
+      "bytes": 55181,
+      "sha256": "8e25f4bfda586c36b8df7031c38eefdf9c5f79b7a9ff1bb055f75ca4b7b399d0"
+    },
+    {
+      "path": "IMPLEMENTAUDIT.md/fixtures/package-contract/source_boundary_test.py",
+      "bytes": 27738,
+      "sha256": "335051ffa235d20b48a348c2aa0035d336c44f13ac28b4b4e5680c17a243c229"
+    },
+    {
+      "path": "IMPLEMENTAUDIT.md/tests/package-contract.test.sh",
+      "bytes": 15089,
+      "sha256": "5df28eb89dc5fd0640e51a18326d1c534d585cc5d174d5f1b1c5078ce4591398"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "evidence/metadata-review/PARTIAL.md",
+      "bytes": 1266,
+      "sha256": "4f26e39bf3c2c26b936d3022e42494e93a8b8fe5320c1fd516817bcfa7302d38"
+    },
+    {
+      "path": "evidence/metadata-review/REVIEW.md",
+      "bytes": 14658,
+      "sha256": "47769f0807cfeace9f22dcdfad21a40b610c06e98103b1c5e0d42c064fca64ba"
+    },
+    {
+      "path": "evidence/metadata-review/REVIEWED-PATCH.diff",
+      "bytes": 25013,
+      "sha256": "d213323e1441bfb3261374c50dcea579a1166f7537969836765f3ab8c64aea4f"
+    },
+    {
+      "path": "evidence/metadata-review/independent_probe.py",
+      "bytes": 20225,
+      "sha256": "c1f0d8ee468dd24c454ef8cb5133ef64745a96c7bde2e0bc38918738b232cd50"
+    },
+    {
+      "path": "evidence/metadata-review/independent-results.json",
+      "bytes": 129517,
+      "sha256": "4d7d18fabc946ccadc0adb953201bd7cb3e85c400be1d0de5aca6b62e294e4f1"
+    },
+    {
+      "path": "evidence/metadata-review/independent-console.log",
+      "bytes": 1935,
+      "sha256": "ec0aa2d91e172ea2a470660b83db1d1d82159be7a788c8ceaa39e1320febe329"
+    }
+  ],
+  "author_evidence": [
+    {
+      "path": "evidence/metadata-engineering/red-linked-metadata.log",
+      "bytes": 4877,
+      "sha256": "c4d13f09dcc03253ca1215cd607ca803a2f47f1af3b6ae36a55735cdf26f9257"
+    },
+    {
+      "path": "evidence/metadata-engineering/red-strict-metadata.log",
+      "bytes": 1501,
+      "sha256": "16dc49d29818e689b60a0b98ff9d621e97324897c2525030524ce7b4d098a2af"
+    },
+    {
+      "path": "evidence/metadata-engineering/source-boundary-first.log",
+      "bytes": 2050,
+      "sha256": "84e9a85f818ebd8278759f91d805cb3a8cd54f3d628b758aa3ac2eb31a3ac9f8"
+    },
+    {
+      "path": "evidence/metadata-engineering/package-contract.log",
+      "bytes": 9580,
+      "sha256": "9b4ef6c04f6ec8e414a5f202b415314511f890b6d8f59d52456df268e21be76c"
+    }
+  ]
+}

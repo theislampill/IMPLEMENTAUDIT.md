@@ -1,0 +1,38 @@
+{
+  "received_at_utc": "2026-12-06T10:35:43.368Z",
+  "commit": {
+    "sha": "39ce32cf715c2d4efee484d595a1e8fd58399bfb",
+    "node_id": "C_kwDOSh3v8toAKDM5Y2UzMmNmNzE1YzJkNGVmZWU0ODRkNTk1YTFlOGZkNTgzOTliZmI",
+    "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/git/commits/39ce32cf715c2d4efee484d595a1e8fd58399bfb",
+    "html_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/commit/39ce32cf715c2d4efee484d595a1e8fd58399bfb",
+    "author": {
+      "name": "theIslampill",
+      "email": "266501826+theislampill@users.noreply.github.com",
+      "date": "2026-12-06T10:32:21Z"
+    },
+    "committer": {
+      "name": "theIslampill",
+      "email": "266501826+theislampill@users.noreply.github.com",
+      "date": "2026-12-06T10:32:21Z"
+    },
+    "tree": {
+      "sha": "aa237b088433c4a2aaa0feaaa0c7a0789cff558e",
+      "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/git/trees/aa237b088433c4a2aaa0feaaa0c7a0789cff558e"
+    },
+    "message": "Admit required package metadata before shipping reads [skip ci]\n\nRefs #322, #323, #324, #307. Preserve historical accepting acts and all scientific and native limits.\n\nBind tracked regular metadata at shipping CLI, payload and strict verifier boundaries; remove redundant pre-admission wrapper operations. Preserve prior adverse observations, independent core and wrapper reviews, focused controls and the current external dependency receipt.\n\nFinal BWP/AMA receiving and additive exact producer succession remain prerequisites for canonical qualification and integration; no supplemental acceptance or closure is claimed.",
+    "parents": [
+      {
+        "sha": "597bf832e3a3388246d93ffddf0d90ce69616157",
+        "url": "https://api.github.com/repos/theislampill/IMPLEMENTAUDIT.md/git/commits/597bf832e3a3388246d93ffddf0d90ce69616157",
+        "html_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/commit/597bf832e3a3388246d93ffddf0d90ce69616157"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "schema": "trifecta.overlap.prequalification-receipt.v1",
+  "result": "EXACT_EVIDENCE_CARRIER_SEALED_NOT_FINAL_QUALIFICATION",
+  "archive": {
+    "path": "OVERLAP-PREQUALIFICATION-EVIDENCE.zip",
+    "bytes": 10604640,
+    "sha256": "a13c5eb704ea844c4df586f39dfd1df09950d77f9e257031f4854db43e79daf1",
+    "git_blob_sha1": "eb979ce7554884ef7549a794b8b37c0e5ca1ddb9"
+  },
+  "manifest": {
+    "path_in_archive": "MANIFEST.json",
+    "bytes": 173643,
+    "sha256": "0fd3d879754710afa64be4c1d18d870fc4e926b7ca52270e25f23130c1e603bf"
+  },
+  "payload_members": 798,
+  "all_archive_members": 799,
+  "payload_bytes": 56731956,
+  "every_member_read_back": true,
+  "captured_inputs_unchanged_after_write": true,
+  "original_checkpoint_payloads_unchanged": 170,
+  "original_checkpoint_payload_bytes": 6541005,
+  "prepared_public_commit": "d540d8652e72f5ccf6c616963ed34e7954417aa0",
+  "prepared_tree": "24ab5c6acc4750adc0608a2c2ca61e118a53b88f",
+  "local_artifact_commit": "5bbf0a04d02962ed3849b88876819b5d0f1c5deb",
+  "five_prospective_preparations_complete": true,
+  "actual_supplemental_accepting_acts": 0,
+  "corrective_completed_closures": 0,
+  "ama_actual_merge_received": false,
+  "ama_actual_main_final_receiving_complete": false,
+  "corrective_canonical_launched": false,
+  "final_qualification_credit": false,
+  "source_changes_in_this_checkpoint": 0,
+  "readiness": {
+    "path": "OVERLAP-READINESS.md",
+    "bytes": 17796,
+    "sha256": "b19e86dfa901a3add0598a674e844f5b2e0c17bc2f11a2e711c195a23573104f"
+  },
+  "limits": [
+    "No final AMA delivery, corrective canonical credit, integration, accepting act or closure.",
+    "Package inventory subjects remain 5bbf, not d540 or the evidence checkpoint.",
+    "Local host-custody errors, optional-supplement errors, skips and historical ceilings remain explicit.",
+    "The evidence ZIP is a transport carrier, not a governed product artifact or native controller receipt."
+  ]
+}

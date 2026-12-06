@@ -1,0 +1,13 @@
+{"actual_source": {"commit": "02f23866f2f561ffde71d1ef121096d4653cd135", "tree": "150c688dd309e9278d1695f4105223bd9deef2ce", "worktree_state": "clean"}, "path": "package/implementaudit-package.json"}
+{"role": "canonical_plugin", "strict_exit": 0, "stdout": "", "stderr": ""}
+{"role": "standalone_compatibility", "strict_exit": 0, "stdout": "", "stderr": ""}
+{"actual_source": {"commit": "cb8e1a49b33de8fb7dad6f6dcc6ddced97e9832e", "tree": "4875fb4023c205976e41ec037505cbb9d8ee464f", "worktree_state": "clean"}, "path": ".codex-plugin/plugin.json"}
+{"role": "canonical_plugin", "strict_exit": 0, "stdout": "", "stderr": ""}
+{"role": "standalone_compatibility", "strict_exit": 0, "stdout": "", "stderr": ""}
+{"actual_source": {"commit": "b3d95543d7a2edc794caa2231cfbab0ef53a8f03", "tree": "e3496f11ef92637609bc4e4ef46197d15dd5f985", "worktree_state": "clean"}, "path": ".claude-plugin/plugin.json"}
+{"role": "canonical_plugin", "strict_exit": 0, "stdout": "", "stderr": ""}
+{"role": "standalone_compatibility", "strict_exit": 0, "stdout": "", "stderr": ""}
+{"actual_source": {"commit": "50389a62b909676a202c61ab124819a363376012", "tree": "d92deecc91c0a05e49b2b485bea4258f647e9a37", "worktree_state": "clean"}, "path": ".claude-plugin/marketplace.json"}
+{"role": "canonical_plugin", "strict_exit": 0, "stdout": "", "stderr": ""}
+{"role": "standalone_compatibility", "strict_exit": 0, "stdout": "", "stderr": ""}
+Original metadata omission reproduced in all eight matching-identity strict verifier cases.

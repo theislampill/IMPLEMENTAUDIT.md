@@ -1,0 +1,161 @@
+package-contract: ok
+package-contract: ok
+package-contract: ok
+PASS package-contract.py posix positive-control: accepted
+PASS package-contract.py nt positive-control: accepted
+PASS package-contract.py posix posix-nonexecutable: installed plugin member mode mismatch: skills/implementaudit/scripts/probe.py
+PASS package-contract.py posix posix-setuid: installed plugin member mode mismatch: skills/implementaudit/scripts/probe.py
+PASS package-contract.py posix posix-setgid: installed plugin member mode mismatch: skills/implementaudit/scripts/probe.py
+PASS package-contract.py posix posix-sticky: installed plugin member mode mismatch: skills/implementaudit/scripts/probe.py
+PASS package-contract.py nt readonly-attribute: installed plugin member mode mismatch: skills/implementaudit/scripts/probe.py
+PASS package-contract.py nt readonly-mode: installed plugin member mode mismatch: skills/implementaudit/scripts/probe.py
+PASS package-contract.py nt unreadable-mode: installed plugin member mode mismatch: skills/implementaudit/scripts/probe.py
+PASS package-contract.py nt reparse: installed plugin member mode mismatch: skills/implementaudit/scripts/probe.py
+PASS package-contract.py nt reparse-inventory: installed plugin member mode mismatch: IMPLEMENTAUDIT_INVENTORY.json
+PASS package-contract.py nt missing-attributes: installed plugin member mode mismatch: skills/implementaudit/scripts/probe.py
+PASS package-contract.py nt false-attributes: installed plugin member mode mismatch: skills/implementaudit/scripts/probe.py
+PASS package-contract.py nt nonregular: installed plugin member missing or non-regular: skills/implementaudit/scripts/probe.py
+PASS package-contract.py unsupported positive-control: installed member permissions unsupported on platform: unsupported
+PASS install-codex-from-release.sh posix positive-control: accepted
+PASS install-codex-from-release.sh nt positive-control: accepted
+PASS install-codex-from-release.sh posix posix-nonexecutable: installed standalone member mode mismatch: scripts/probe.py
+PASS install-codex-from-release.sh posix posix-setuid: installed standalone member mode mismatch: scripts/probe.py
+PASS install-codex-from-release.sh posix posix-setgid: installed standalone member mode mismatch: scripts/probe.py
+PASS install-codex-from-release.sh posix posix-sticky: installed standalone member mode mismatch: scripts/probe.py
+PASS install-codex-from-release.sh nt readonly-attribute: installed standalone member mode mismatch: scripts/probe.py
+PASS install-codex-from-release.sh nt readonly-mode: installed standalone member mode mismatch: scripts/probe.py
+PASS install-codex-from-release.sh nt unreadable-mode: installed standalone member mode mismatch: scripts/probe.py
+PASS install-codex-from-release.sh nt reparse: installed standalone member mode mismatch: scripts/probe.py
+PASS install-codex-from-release.sh nt reparse-inventory: installed standalone member mode mismatch: IMPLEMENTAUDIT_INVENTORY.json
+PASS install-codex-from-release.sh nt missing-attributes: installed standalone member mode mismatch: scripts/probe.py
+PASS install-codex-from-release.sh nt false-attributes: installed standalone member mode mismatch: scripts/probe.py
+PASS install-codex-from-release.sh nt nonregular: installed standalone member missing or non-regular: scripts/probe.py
+PASS install-codex-from-release.sh unsupported positive-control: installed member permissions unsupported on platform: unsupported
+PASS install-claude-from-release.sh posix positive-control: accepted
+PASS install-claude-from-release.sh nt positive-control: accepted
+PASS install-claude-from-release.sh posix posix-nonexecutable: installed standalone member mode mismatch: scripts/probe.py
+PASS install-claude-from-release.sh posix posix-setuid: installed standalone member mode mismatch: scripts/probe.py
+PASS install-claude-from-release.sh posix posix-setgid: installed standalone member mode mismatch: scripts/probe.py
+PASS install-claude-from-release.sh posix posix-sticky: installed standalone member mode mismatch: scripts/probe.py
+PASS install-claude-from-release.sh nt readonly-attribute: installed standalone member mode mismatch: scripts/probe.py
+PASS install-claude-from-release.sh nt readonly-mode: installed standalone member mode mismatch: scripts/probe.py
+PASS install-claude-from-release.sh nt unreadable-mode: installed standalone member mode mismatch: scripts/probe.py
+PASS install-claude-from-release.sh nt reparse: installed standalone member mode mismatch: scripts/probe.py
+PASS install-claude-from-release.sh nt reparse-inventory: installed standalone member mode mismatch: IMPLEMENTAUDIT_INVENTORY.json
+PASS install-claude-from-release.sh nt missing-attributes: installed standalone member mode mismatch: scripts/probe.py
+PASS install-claude-from-release.sh nt false-attributes: installed standalone member mode mismatch: scripts/probe.py
+PASS install-claude-from-release.sh nt nonregular: installed standalone member missing or non-regular: scripts/probe.py
+PASS install-claude-from-release.sh unsupported positive-control: installed member permissions unsupported on platform: unsupported
+installed-mode-portability: 45/45 (modeled platform metadata; no native Windows qualification)
+test_admitted_metadata_mismatch_still_refuses_before_build (__main__.SourceBoundaryCases.test_admitted_metadata_mismatch_still_refuses_before_build) ... ok
+test_committed_broken_link_cannot_silently_drop_member (__main__.SourceBoundaryCases.test_committed_broken_link_cannot_silently_drop_member) ... ok
+test_committed_directory_link_cannot_silently_drop_descendants (__main__.SourceBoundaryCases.test_committed_directory_link_cannot_silently_drop_descendants) ... ok
+test_committed_file_link_cannot_import_external_bytes (__main__.SourceBoundaryCases.test_committed_file_link_cannot_import_external_bytes) ... ok
+test_coordinated_unbound_metadata_changes_refuse_at_fixed_source (__main__.SourceBoundaryCases.test_coordinated_unbound_metadata_changes_refuse_at_fixed_source) ... ok
+test_each_directly_linked_metadata_input_refuses_shipping (__main__.SourceBoundaryCases.test_each_directly_linked_metadata_input_refuses_shipping) ... ok
+test_each_directory_metadata_input_refuses_before_read (__main__.SourceBoundaryCases.test_each_directory_metadata_input_refuses_before_read) ... ok
+test_each_fifo_metadata_input_refuses_before_read (__main__.SourceBoundaryCases.test_each_fifo_metadata_input_refuses_before_read) ... ok
+test_each_ignored_regular_metadata_input_refuses_shipping (__main__.SourceBoundaryCases.test_each_ignored_regular_metadata_input_refuses_shipping) ... ok
+test_each_untracked_regular_metadata_input_refuses_shipping (__main__.SourceBoundaryCases.test_each_untracked_regular_metadata_input_refuses_shipping) ... ok
+test_governor_root_alias_refuses_at_collection (__main__.SourceBoundaryCases.test_governor_root_alias_refuses_at_collection) ... ok
+test_matching_dirty_artifacts_refuse_before_destination_changes (__main__.SourceBoundaryCases.test_matching_dirty_artifacts_refuse_before_destination_changes) ... ok
+test_nonshipping_readme_link_remains_allowed_and_absent (__main__.SourceBoundaryCases.test_nonshipping_readme_link_remains_allowed_and_absent) ... ok
+test_regular_sources_and_actual_clean_installers (__main__.SourceBoundaryCases.test_regular_sources_and_actual_clean_installers) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 48.145s
+
+OK
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "shared_projection_reuse_and_cross_build_isolation",
+      "status": "PASS",
+      "detail": {
+        "first_native_calls": 3,
+        "second_native_calls": 3,
+        "archives_equal": true,
+        "both_build_caches_cleared": true
+      }
+    },
+    {
+      "name": "exact_source_options_types_and_unknown_kwargs",
+      "status": "PASS",
+      "detail": {
+        "native_calls": 14,
+        "exact_bytes_and_options": true
+      }
+    },
+    {
+      "name": "mutable_input_bypasses_reuse",
+      "status": "PASS",
+      "detail": {
+        "non_bytes_bypassed": true
+      }
+    },
+    {
+      "name": "combined_source_stream_byte_bound_and_eviction",
+      "status": "PASS",
+      "detail": {
+        "forced_eviction": true,
+        "native_calls": 3,
+        "bound_kind": "bytes"
+      }
+    },
+    {
+      "name": "entry_count_bound_and_eviction",
+      "status": "PASS",
+      "detail": {
+        "forced_eviction": true,
+        "native_calls": 3,
+        "bound_kind": "entries"
+      }
+    },
+    {
+      "name": "oversize_cache_entry_bypasses_retention",
+      "status": "PASS",
+      "detail": {
+        "oversize_bypassed": true
+      }
+    },
+    {
+      "name": "native_exception_not_cached_or_swallowed",
+      "status": "PASS",
+      "detail": {
+        "native_fault_propagated": true
+      }
+    },
+    {
+      "name": "cache_hit_preserves_both_member_roundtrips",
+      "status": "PASS",
+      "detail": {
+        "provider_calls": 1,
+        "member_roundtrip_calls": 4
+      }
+    },
+    {
+      "name": "corrupt_cached_stream_fails_roundtrip",
+      "status": "PASS",
+      "detail": {
+        "corrupt_cached_stream_refused": true
+      }
+    },
+    {
+      "name": "invalid_native_stream_build_cleanup",
+      "status": "PASS",
+      "detail": {
+        "invalid_native_refused": true,
+        "cache_and_zip_hook_cleaned": true
+      }
+    },
+    {
+      "name": "second_archive_fault_clears_build_state",
+      "status": "PASS",
+      "detail": {
+        "first_archive_cache_cleared_on_second_failure": true
+      }
+    }
+  ]
+}
+package-contract.test: ok

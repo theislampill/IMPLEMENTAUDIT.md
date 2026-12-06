@@ -1,0 +1,9 @@
+{
+  "response_path": "output/RESPONSE.md",
+  "bytes": 11672,
+  "sha256": "817de79bbeffbdd03ebd88be80cd9d9dbb97e6ed0c94406504167cc1d9a1c621",
+  "first_response_preserved": true,
+  "agent": "/root/css_consumer",
+  "context": "fresh nonauthor fork with only TASK.md and planning-depth.md; no expected outputs/oracle/commission",
+  "scope": "Guided source-fed fictional-case consumer evidence. No installed activation, production operation, independent replication, population efficacy or comparative improvement claim."
+}

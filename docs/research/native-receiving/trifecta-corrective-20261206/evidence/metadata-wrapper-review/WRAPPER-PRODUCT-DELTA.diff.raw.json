@@ -1,0 +1,7 @@
+{
+  "original_path": "metadata-wrapper-review/WRAPPER-PRODUCT-DELTA.diff",
+  "bytes": 553,
+  "sha256": "f2e56225586195840ea2b400e7743bbf0382b50dbd6b80a57fb3493b79f52a8c",
+  "encoding": "utf-8",
+  "content": "diff --git a/scripts/build-release-asset.sh b/scripts/build-release-asset.sh\nindex 1dab40d..23f55b2 100755\n--- a/scripts/build-release-asset.sh\n+++ b/scripts/build-release-asset.sh\n@@ -666,8 +666,6 @@ fi\n \n trap 'if [ -n \"${cleanup_dir:-}\" ]; then rm -rf \"$cleanup_dir\"; fi' EXIT\n \n-mkdir -p \"$out_dir\"\n-bash scripts/check-package-contract.sh\n \"${py_cmd[@]}\" scripts/package-contract.py --build \"$out_dir\"\n bash scripts/write-release-checksums.sh --all \"$out_dir\" \"$out_dir/CHECKSUMS.txt\"\n \"${py_cmd[@]}\" scripts/package-contract.py --verify-artifact \\\n"
+}

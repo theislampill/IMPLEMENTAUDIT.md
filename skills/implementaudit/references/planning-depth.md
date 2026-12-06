@@ -347,9 +347,15 @@ live, create no R0022 artefact.
 Assess consequential/degraded work for coordination/peak-attention burden,
 information/recovery capacity and current intervention capability/authority.
 High consequence needs a current target state, feedback, containment and
-recovery; nominal override or labels are insufficient. Degrade only if stopping
-is hazardous and the degraded envelope is bounded and observable. An
-authorised safe stop and no material trigger make a bounded control `CHEAP_PATH`
+recovery; nominal override or labels are insufficient. An authorised, capable
+restricted/degraded mode is eligible when it meets all binding duties and its
+degraded envelope is bounded and observable, with current state, feedback,
+capacity, containment, scope/expiry, intervention and recovery established.
+Select among adequate permitted alternatives by their consequences and total
+cost, retaining an adequate cheaper safe stop. Hazardous stopping can make
+bounded degradation necessary; it is not a universal prerequisite for an
+already adequate restricted service; this guidance grants no operating authority.
+An authorised safe stop and no material trigger make a bounded control `CHEAP_PATH`
 although the material proposal is `BLOCK`; they differ. Retire the control when
 its consumer/driver ends. Reversible low-consequence work with
 direct readback is the serial cheap path.

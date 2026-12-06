@@ -1,0 +1,52 @@
+[
+  {
+    "command": [
+      "bash",
+      "tests/package-contract.test.sh"
+    ],
+    "exit_code": 0,
+    "seconds": 6.541,
+    "log": "/workspace/scratch/28f6f8f7c32b/evidence/baseline/package-contract.test.sh.log",
+    "source_commit": "61cd36886d3857f9897f15b4b80185257396834f"
+  },
+  {
+    "command": [
+      "bash",
+      "tests/action-selection-contract.test.sh"
+    ],
+    "exit_code": 0,
+    "seconds": 64.688,
+    "log": "/workspace/scratch/28f6f8f7c32b/evidence/baseline/action-selection-contract.test.sh.log",
+    "source_commit": "61cd36886d3857f9897f15b4b80185257396834f"
+  },
+  {
+    "command": [
+      "bash",
+      "fixtures/semantic-preservation/test-cases.sh"
+    ],
+    "exit_code": 0,
+    "seconds": 0.196,
+    "log": "/workspace/scratch/28f6f8f7c32b/evidence/baseline/test-cases.sh.log",
+    "source_commit": "61cd36886d3857f9897f15b4b80185257396834f"
+  },
+  {
+    "command": [
+      "bash",
+      "tests/lean-discipline.test.sh"
+    ],
+    "exit_code": 0,
+    "seconds": 11.319,
+    "log": "/workspace/scratch/28f6f8f7c32b/evidence/baseline/lean-discipline.test.sh.log",
+    "source_commit": "61cd36886d3857f9897f15b4b80185257396834f"
+  },
+  {
+    "command": [
+      "bash",
+      "tests/plan-quality-contract.test.sh"
+    ],
+    "exit_code": 0,
+    "seconds": 0.785,
+    "log": "/workspace/scratch/28f6f8f7c32b/evidence/baseline/plan-quality-contract.test.sh.log",
+    "source_commit": "61cd36886d3857f9897f15b4b80185257396834f"
+  }
+]

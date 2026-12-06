@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "failures": [],
+  "source_counts": {
+    "governor": 66,
+    "metadata": 4,
+    "internal_child_sources": 4,
+    "total": 74
+  },
+  "artifacts": [
+    {
+      "role": "canonical_plugin",
+      "bytes": 600003,
+      "sha256": "c3e0c56075243aa85129a4498f7c2055d4313476e645d21d22e2969da3b7430d",
+      "member_count": 75,
+      "inventory_member_count": 74,
+      "headroom_bytes": 55357,
+      "margin_after_reserve_bytes": 53357
+    },
+    {
+      "role": "standalone_compatibility",
+      "bytes": 595417,
+      "sha256": "1e64a0f69d1e8cc822d003c0d18a85da82c78d1d6e4b6b2cd68030f5cb96b665",
+      "member_count": 72,
+      "inventory_member_count": 71,
+      "headroom_bytes": 59943,
+      "margin_after_reserve_bytes": 57943
+    }
+  ]
+}

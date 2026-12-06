@@ -1,0 +1,37 @@
+{
+  "schema": "trifecta.owner-triggered-continuation-receipt.v1",
+  "status": "SEALED_DOCUMENTARY_HANDOFF_NOT_QUALIFICATION",
+  "archive": {
+    "path": "CONTINUATION-EVIDENCE.zip",
+    "bytes": 437501,
+    "sha256": "aa5b06dc56765df3f48a61f2925542241c6e16837b5bf791583601585a48c68f",
+    "git_blob_sha1": "e40e43c64bc4fc59c924d20f3b578f40627ceb1c"
+  },
+  "manifest": {
+    "path_in_archive": "MANIFEST.json",
+    "bytes": 8292,
+    "sha256": "64a08125f888e061175ca2b2e5f9d2f43aa2c399923e724b542f9a558d0856b9"
+  },
+  "payload_members": 40,
+  "all_members": 41,
+  "payload_bytes": 1328040,
+  "all_members_read_back": true,
+  "captured_inputs_unchanged": true,
+  "ama_nested_payload_members": 28,
+  "ama_nested_payload_bytes": 1287683,
+  "ama_nested_manifest_sha256": "f04ae0ef5d4644cd8a3afdbd2529d2edbdbba53e8578d569f54440f9cfaaa846",
+  "preceding_carrier": {
+    "path": "OVERLAP-PREQUALIFICATION-EVIDENCE.zip",
+    "bytes": 10604640,
+    "sha256": "a13c5eb704ea844c4df586f39dfd1df09950d77f9e257031f4854db43e79daf1"
+  },
+  "parent_checkpoint_commit": "96d5ed1f706d0a56e0b1c9fd48ab6fd90f5fd243",
+  "native_source_changes": 0,
+  "prospective_acceptance_preparations": 5,
+  "actual_accepting_acts": 0,
+  "closures": 0,
+  "active_dependency_watch": "terminated by owner direction",
+  "background_automation": "not created",
+  "resume_trigger": "owner notification of AMA merge, then actual-source verification",
+  "final_gates": "AMA actual-main success/final independent receiving; corrective candidate/main qualification, guarded integration, final artifacts/delivered whole, five acts/four verified closures remain pending"
+}
