@@ -89,19 +89,14 @@ route_ok "$skill" "$ref" || fail "runtime route omits controller discovery, tran
 # receipt. The bootloader must carry the complete ordered entry fence; a deep
 # reference or cooperating mutation helper is not enough for first-turn routing.
 "${py_cmd[@]}" - "$skill" <<'PY' || fail "SKILL.md discovery description missing pre-load continuity fence"
+import json
+import re
 import sys
 from pathlib import Path
 
-text = Path(sys.argv[1]).read_text(encoding="utf-8")
-frontmatter = text.split("---", 2)[1]
-description_lines = [
-    line for line in frontmatter.splitlines() if line.startswith("description:")
-]
-if len(description_lines) != 1:
-    raise SystemExit(1)
-description_value = description_lines[0].split(":", 1)[1].strip()
-if not (description_value.startswith('"') and description_value.endswith('"')):
-    raise SystemExit(1)
+# The supported skill validator excludes angle brackets from descriptions.
+# Bind the exact current square-bracket arguments; do not normalise arbitrary
+# placeholders or let examples elsewhere supply a missing catalog instruction.
 required = (
     "execute audit-governed work to closure or handoff",
     "activate for /implementaudit and audit closure",
@@ -110,28 +105,145 @@ required = (
     "through bash",
     "--current-controller",
     "separate command",
-    "--invalidate-continuity <controller>",
+    "--invalidate-continuity [controller]",
     "--boundary host-reported-compaction",
-    "--event <opaque-event>",
+    "--event [opaque-event]",
     "state.md then roadmap.md",
-    "--resume-controller <controller> --boundary host-reported-compaction --epoch <next-epoch>",
-    "--verify-resume-receipt <receipt>",
-    "--require-current-continuity <controller>",
+    "--resume-controller [controller] --boundary host-reported-compaction --epoch [next-epoch]",
+    "--verify-resume-receipt [receipt]",
+    "--require-current-continuity [controller]",
     "no response until the verified receipt",
     "only then emit the first message",
     "verified receipt",
+    "use only the host-supplied skill path",
+    "do not search or inspect the target first",
 )
-if any(item.lower() not in frontmatter.lower() for item in required):
-    raise SystemExit(1)
-description = description_value[1:-1].lower()
-if not description.startswith("host-reported compaction stop"):
-    raise SystemExit("compaction stop is not the first catalog-visible instruction")
-if "use only the host-supplied skill path" not in description:
-    raise SystemExit("description does not permit bounded skill loading")
-if "do not search or inspect the target first" not in description:
-    raise SystemExit("description does not forbid pre-custody target orientation")
-if description.index("--current-controller") > description.index("execute audit-governed work"):
-    raise SystemExit("ordinary activation precedes the compaction fence")
+commands = (
+    "--current-controller", "--invalidate-continuity", "--boundary", "--event",
+    "--resume-controller", "--boundary", "--epoch", "--verify-resume-receipt",
+    "--require-current-continuity",
+)
+ordered = (
+    "before any response or repo inspection",
+    "use only the host-supplied skill path",
+    "do not search or inspect the target first",
+    "through bash", "--current-controller", "separate command",
+    "--invalidate-continuity [controller] --boundary host-reported-compaction --event [opaque-event]",
+    "read state.md then roadmap.md",
+    "--resume-controller [controller] --boundary host-reported-compaction --epoch [next-epoch]",
+    "--verify-resume-receipt [receipt]", "--require-current-continuity [controller]",
+    "no response until the verified receipt", "only then emit the first message",
+    "execute audit-governed work to closure or handoff",
+    "activate for /implementaudit and audit closure",
+)
+
+
+def require_discovery_fence(source):
+    parts = source.split("---", 2)
+    if len(parts) != 3 or parts[0] != "":
+        raise ValueError("missing leading skill frontmatter")
+    lines = [line for line in parts[1].splitlines() if line.startswith("description:")]
+    if len(lines) != 1:
+        raise ValueError("catalog description must occur exactly once")
+    value = lines[0].split(":", 1)[1].strip()
+    if not (value.startswith('"') and value.endswith('"')):
+        raise ValueError("catalog description must be one quoted string")
+    description = json.loads(value)
+    normalized = description.lower()
+    if "<" in description or ">" in description:
+        raise ValueError("provider-incompatible angle brackets in description")
+    if not normalized.startswith("host-reported compaction stop"):
+        raise ValueError("compaction stop is not the first catalog-visible instruction")
+    for item in required:
+        if item not in normalized:
+            raise ValueError("missing required description clause: " + item)
+    if tuple(re.findall(r"--[a-z][a-z-]*", normalized)) != commands:
+        raise ValueError("unexpected, duplicate or reordered continuity command")
+    positions = []
+    for item in ordered:
+        if item not in normalized:
+            raise ValueError("missing ordered description clause: " + item)
+        positions.append(normalized.index(item))
+    if positions != sorted(positions) or len(set(positions)) != len(positions):
+        raise ValueError("pre-load continuity steps are out of order")
+    return description
+
+
+text = Path(sys.argv[1]).read_text(encoding="utf-8")
+try:
+    description = require_discovery_fence(text)
+except ValueError as exc:
+    raise SystemExit(str(exc))
+print('continuity-discovery: ' + json.dumps({'case': 'actual-description', 'result': 'PASS'}))
+description_line = next(line for line in text.split("---", 2)[1].splitlines()
+                        if line.startswith("description:"))
+
+
+def catalog(value):
+    return text.replace(description_line, "description: " + json.dumps(value), 1)
+
+
+def swapped(value, first, second):
+    assert value.count(first) == value.count(second) == 1
+    return value.replace(first, "\0", 1).replace(second, first, 1).replace("\0", second, 1)
+
+
+controls = []
+for command in ("--current-controller", "--invalidate-continuity", "--resume-controller",
+                "--verify-resume-receipt", "--require-current-continuity"):
+    controls.append(("missing-" + command[2:], catalog(description.replace(command, "--missing-step", 1)),
+                     "missing required description clause: " + command))
+for value, clause in (("controller", "--invalidate-continuity"), ("opaque-event", "--event"),
+                      ("next-epoch", "--resume-controller"), ("receipt", "--verify-resume-receipt")):
+    controls.append(("wrong-" + value + "-binding",
+                     catalog(description.replace("[" + value + "]", "[wrong-bound-value]", 1)),
+                     "missing required description clause: " + clause))
+controls.extend((
+    ("wrong-invalidation-boundary", catalog(description.replace(
+        "--boundary host-reported-compaction", "--boundary manual-resume", 1)),
+     "missing ordered description clause: --invalidate-continuity"),
+    ("roadmap-before-state", catalog(description.replace("STATE.md then ROADMAP.md", "ROADMAP.md then STATE.md", 1)),
+     "missing required description clause: state.md then roadmap.md"),
+    ("resume-before-invalidation", catalog(swapped(description,
+        "--invalidate-continuity [controller] --boundary host-reported-compaction --event [opaque-event]",
+        "--resume-controller [controller] --boundary host-reported-compaction --epoch [next-epoch]")),
+     "unexpected, duplicate or reordered continuity command"),
+    ("currentness-before-verification", catalog(swapped(description,
+        "--verify-resume-receipt [receipt]", "--require-current-continuity [controller]")),
+     "unexpected, duplicate or reordered continuity command"),
+    ("response-before-verification", catalog(description.replace(
+        "only then emit the first message", "", 1).replace("--verify-resume-receipt [receipt]",
+        "only then emit the first message; --verify-resume-receipt [receipt]", 1)),
+     "pre-load continuity steps are out of order"),
+    ("response-without-verified-receipt", catalog(description.replace(
+        "No response until the verified receipt", "Respond without a verified receipt", 1)),
+     "missing required description clause: no response until the verified receipt"),
+    ("ordinary-activation-first", catalog("Execute audit-governed work to closure or handoff. " + description),
+     "compaction stop is not the first catalog-visible instruction"),
+    ("unbounded-skill-path", catalog(description.replace("use only the host-supplied skill path", "use any skill path", 1)),
+     "missing required description clause: use only the host-supplied skill path"),
+    ("target-inspection-first", catalog(description.replace("do not search or inspect the target first", "inspect the target first", 1)),
+     "missing required description clause: do not search or inspect the target first"),
+    ("duplicate-resume", catalog(description + " --resume-controller [controller]"),
+     "unexpected, duplicate or reordered continuity command"),
+    ("provider-incompatible-placeholders", catalog(description.replace("[", "<").replace("]", ">")),
+     "provider-incompatible angle brackets in description"),
+))
+missing_currentness = catalog(description.replace("--require-current-continuity [controller]", "", 1))
+controls.append(("currentness-only-in-other-frontmatter", missing_currentness.replace(
+    "\n---\n", '\ncontinuity_example: "--require-current-continuity [controller]"\n---\n', 1),
+    "missing required description clause: --require-current-continuity"))
+controls.append(("currentness-only-in-body", missing_currentness + "\n--require-current-continuity [controller]\n",
+                 "missing required description clause: --require-current-continuity"))
+for name, candidate, expected in controls:
+    try:
+        require_discovery_fence(candidate)
+    except ValueError as exc:
+        if not str(exc).startswith(expected):
+            raise SystemExit(f"{name}: wrong refusal: {exc}")
+        print('continuity-discovery: ' + json.dumps({'case': name, 'result': 'REFUSED', 'reason': str(exc)}))
+    else:
+        raise SystemExit(name + ": deficient discovery description was accepted")
 PY
 for surface in "$skill" "$ref" "$proto"; do
   for literal in \

@@ -1,0 +1,21 @@
+{
+  "scope": "progressively disclosed claim selection; unchanged executable owners, caps, trust and lifecycle",
+  "original_governor_sha256": "dc24e2dfb9df09fe1ec304cf914706aad7a9082fb2a22010366057d84e962710",
+  "final_governor_sha256": "27c54c9417f9ab1e858fa933761e6face8e7717016704af33f84213f46771733",
+  "original_continuity_sha256": "e5cb92461b39b70cabc333aea6c157c44d939e6727ef49d440a33a3c880d14e1",
+  "final_continuity_sha256": "c6463c2a17bb3420f7aad16d573f9865e1b4a032a4e1b56a1ca7eb27a1043d29",
+  "governor_byte_delta": 2,
+  "continuity_added_bytes": 866,
+  "fixture_hash_rebindings": 14,
+  "new_selection_guidance": "Select claim mode before allocation. Before relying on continuation across a\nlater session, planned handoff or context boundary, use\n`claim-run.sh --controller <id> <task>` and complete the existing preparation,\nauthoring, validation, activation and fresh-currentness sequence below. An\neligibility refusal holds continuation-dependent work; it authorizes neither a\ndifferent interpreter nor remembered custody. A fresh bounded task with no\ncontinuation dependency, pending/active custody or due boundary/child keeps\n`claim-run.sh <task>`. Initialize either path from canonical templates and run\n`validate-run-root.sh <root>`; invalid roots are Andon, not dispatchable.\nNever infer an original controller for an unbound historical root. Unexpected\nloss still requires the actual retained-custody or explicitly new-subject\nrecovery applicable to the observed state.",
+  "spine_selection_pointer": "For continuation-dependent work, first follow `references/continuity.md`.\nOtherwise run `scripts/claim-run.sh <task>`; initialize canonical templates, then\n`scripts/validate-run-root.sh <root>`; invalid roots are Andon, not dispatchable.",
+  "first_attempt": {
+    "placement": "532 additive bytes in spine",
+    "sha256": "44ce5ba8d77d3e407c077c473d64a236aabb677306102131127de683cb4bbc9e",
+    "gate": "semantic reserve219<741 refused before build/publication",
+    "retained": "verification/guidance-final/REFUSED-BOOTSTRAP-PLACEMENT.md"
+  },
+  "preservation": "No budget/reserve change; complete new selection guidance moved to existing progressive continuity owner. Canonical template initialization, validation, pending activation, cheap path and currentness instructions remain substantive.",
+  "independent_review_correction": "Conditional pointer preserves direct cheap claim; complete predicate remains in progressive continuity owner.",
+  "held_out_alignment": "Original hardcoded claim paragraph refused after legitimate edge change; preserved first failure, updated existing assertion to check conditional selection, direct cheap command, canonical initialization and validation/Andon edge."
+}

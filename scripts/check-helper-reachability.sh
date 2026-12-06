@@ -136,10 +136,16 @@ for role, prefix in projection_prefixes.items():
                                 if path.startswith(prefix + "scripts/") and mode & 0o111}
 canonical_relative = {path.removeprefix("skills/implementaudit/")
                       for path in projection_members["canonical_plugin"]}
-if canonical_relative != projection_members["standalone_compatibility"]:
+# Exactly one declared host adapter differs. Missing/extra paths, canonical
+# leakage, executable-mode differences and every undeclared role delta refuse.
+standalone_only = {"scripts/host-runtime-view.py"}
+if (canonical_relative & standalone_only
+        or canonical_relative | standalone_only != projection_members["standalone_compatibility"]):
     raise SystemExit("check-helper-reachability: executable projection parity differs")
-archive_entries = set(projection_payloads["standalone_compatibility"])
-helpers = sorted(path.removeprefix("scripts/") for path in canonical_relative)
+role_helpers = {role: {path.removeprefix(prefix + "scripts/") for path in projection_members[role]}
+                for role, prefix in projection_prefixes.items()}
+helpers = sorted(role_helpers["standalone_compatibility"])
+selected_projection = "standalone_compatibility"
 for helper in helpers:
     if PurePosixPath(helper).suffix not in {".sh", ".py"}:
         raise SystemExit(f"check-helper-reachability: UNKNOWN_EXECUTABLE_TYPE: scripts/{helper}")
@@ -179,9 +185,12 @@ projected_rows = {}
 for role, prefix in projection_prefixes.items():
     text = projection_payloads[role][prefix + "references/repo-state-comparison.md"].decode("utf-8")
     projected_rows[role] = read_rows(text)
-if projected_rows["canonical_plugin"] != projected_rows["standalone_compatibility"]:
+canonical_rows, canonical_modes = projected_rows["canonical_plugin"]
+standalone_rows, standalone_modes = projected_rows["standalone_compatibility"]
+if (canonical_modes != standalone_modes or "host-runtime-view.py" not in standalone_rows
+        or canonical_rows != {name: row for name, row in standalone_rows.items() if name != "host-runtime-view.py"}):
     raise SystemExit("check-helper-reachability: classification projection parity differs")
-rows, mode_rows = projected_rows["canonical_plugin"]
+rows, mode_rows = standalone_rows, standalone_modes
 contract_text = projection_payloads["standalone_compatibility"]["references/repo-state-comparison.md"].decode("utf-8")
 
 missing, extra = sorted(set(helpers) - set(rows)), sorted(set(rows) - set(helpers))
@@ -254,11 +263,21 @@ def selected_owner(raw, helper, role):
     base, _mark, fragment = raw.partition("#")
     base = owner_aliases.get(base, base)
     packaged_path(base, helper, role)
-    canonical = projection_payloads["canonical_plugin"]["skills/implementaudit/" + base]
-    standalone = projection_payloads["standalone_compatibility"][base]
-    if canonical != standalone:
+    canonical = projection_payloads["canonical_plugin"].get("skills/implementaudit/" + base)
+    standalone = projection_payloads["standalone_compatibility"].get(base)
+    compared = standalone
+    if base == "references/repo-state-comparison.md" and compared is not None:
+        compared = b"".join(line for line in compared.splitlines(keepends=True)
+                            if not line.startswith(b"helper-route: scripts/host-runtime-view.py|"))
+    # Only the reviewed role-specific runtime callers can differ. Every shared
+    # instruction owner keeps byte parity apart from that one inapplicable row.
+    if canonical != compared and base not in {
+            "scripts/claim-run.sh", "scripts/claim-run-rotation.py", "scripts/route-ordinary.py"}:
         raise SystemExit(f"check-helper-reachability: route owner projection parity differs: {base}")
-    content = canonical.decode("utf-8")
+    selected = projection_payloads[selected_projection].get(projection_prefixes[selected_projection] + base)
+    if selected is None:
+        raise SystemExit(f"check-helper-reachability: unshipped {role}: {helper}: {base}")
+    content = selected.decode("utf-8")
     if fragment:
         lines = content.splitlines()
         def slug(line):
@@ -318,6 +337,42 @@ def captured_python_library(helper, content):
         return False
     constants = {target.id: node.value.value for node in tree.body if isinstance(node, ast.Assign)
                  and isinstance(node.value, ast.Constant) for target in node.targets if isinstance(target, ast.Name)}
+    if helper == "route_request_policy.py":
+        # This new edge has one independently received capture owner. Token
+        # presence cannot prove its order or guards: dead calls, inverted
+        # conditions and buffer/path substitutions used to pass the census.
+        # Pin the reviewed function and its immediate top-level invocation;
+        # receive the actual per-role policy identity separately.
+        loaders = [(index, node) for index, node in enumerate(tree.body)
+                   if isinstance(node, ast.FunctionDef) and node.name == "_load_route_request_policy"]
+        calls = [node for node in ast.walk(tree) if isinstance(node, ast.Call)
+                 and isinstance(node.func, ast.Name) and node.func.id == "_load_route_request_policy"]
+        if len(loaders) != 1 or len(calls) != 1:
+            return False
+        index, function = loaders[0]
+        invocation = ast.parse("_route_request_policy = _load_route_request_policy()").body[0]
+        raw = projection_payloads[selected_projection][projection_prefixes[selected_projection] + "scripts/" + helper]
+        identities = ast.parse("_ROUTE_REQUEST_POLICY_SHA256 = " + repr(hashlib.sha256(raw).hexdigest())
+                               + "\n_ROUTE_REQUEST_POLICY_BYTES = " + str(len(raw))).body
+        identity_writes = [node for node in ast.walk(tree) if isinstance(node, ast.Name)
+                           and node.id in {"_ROUTE_REQUEST_POLICY_BYTES", "_ROUTE_REQUEST_POLICY_SHA256"}
+                           and isinstance(node.ctx, ast.Store)]
+        if (function.decorator_list or index < 2 or index + 1 >= len(tree.body)
+                or len(identity_writes) != 2
+                or [ast.dump(node) for node in tree.body[index - 2:index]]
+                   != [ast.dump(node) for node in identities]
+                or ast.dump(tree.body[index + 1]) != ast.dump(invocation)):
+            return False
+        code = ast.get_source_segment(content, function) + "\n"
+        ignored = {tokenize.COMMENT, tokenize.NL, tokenize.ENDMARKER}
+        tokens = [(tokenize.tok_name[token.type], "" if token.type in (tokenize.INDENT, tokenize.DEDENT)
+                   else "\n" if token.type == tokenize.NEWLINE else token.string)
+                  for token in tokenize.generate_tokens(io.StringIO(code).readline)
+                  if token.type not in ignored]
+        return (constants.get("_ROUTE_REQUEST_POLICY_BYTES") == len(raw)
+                and constants.get("_ROUTE_REQUEST_POLICY_SHA256") == hashlib.sha256(raw).hexdigest()
+                and hashlib.sha256(json.dumps(tokens, separators=(",", ":")).encode()).hexdigest()
+                == "80ae7e2599fe5aba305a23175c71d2980be91fcf036dcc14608d6bdaa6fe3883")
     for function in (node for node in tree.body if isinstance(node, ast.FunctionDef)):
         nodes = list(ast.walk(function))
         calls = [node for node in nodes if isinstance(node, ast.Call)]
@@ -355,7 +410,7 @@ def captured_python_library(helper, content):
         if not (captured and executed and invoked and sibling):
             continue
         if helper == "canonical_hot_projection.py":
-            raw = projection_payloads["standalone_compatibility"]["scripts/" + helper]
+            raw = projection_payloads[selected_projection][projection_prefixes[selected_projection] + "scripts/" + helper]
             if (constants.get("_HOT_PROJECTION_MODULE_BYTES") != len(raw)
                     or constants.get("_HOT_PROJECTION_MODULE_SHA256") != hashlib.sha256(raw).hexdigest()):
                 return False
@@ -366,7 +421,7 @@ def captured_python_library(helper, content):
                        for guard in guards):
                 return False
         if helper == "canonical_rotation_inputs.py":
-            raw = projection_payloads["standalone_compatibility"]["scripts/" + helper]
+            raw = projection_payloads[selected_projection][projection_prefixes[selected_projection] + "scripts/" + helper]
             if (constants.get("NATIVE_INPUT_MODULE_BYTES") != len(raw)
                     or constants.get("NATIVE_INPUT_MODULE_SHA256") != hashlib.sha256(raw).hexdigest()):
                 return False
@@ -386,12 +441,19 @@ def captured_shell_companion(helper, content):
     # reachability evidence, not runtime custody or native admission.
     if helper != "claim-run-rotation.py":
         return False
-    match = re.search(r'(?ms)^  (?:"\$\{rotation_py\[@\]\}"|"\$rotation_py") -B -c \'\n(.*?)^\' "\$\(dirname "\$0"\)/claim-run-rotation.py" "\$@"$', content)
+    match = re.search(r'(?ms)^  (?:"\$\{rotation_py\[@\]\}"|"\$rotation_py"|run_claim_python "\$rotation_py") -B -c \'\n(.*?)^\' "\$\(dirname "\$0"\)/claim-run-rotation.py" "\$@"$', content)
     legacy_selector = re.search(r'rotation_py=\((?:python3?|py -3)\)', content)
     physical_selector = (re.search(r'(?m)^select_claim_python\(\) \{$', content)
                          and re.search(r'(?m)^  rotation_py="\$\(select_claim_python\)" \|\| \{$', content))
     if match is None or not (legacy_selector or physical_selector):
         return False
+    if match.group(0).startswith('  run_claim_python '):
+        wrapper = re.search(r'(?ms)^run_claim_python\(\) \{\n.*?^\}\n', content)
+        # These exact reviewed adapter bodies retain default selection; a
+        # same-named arbitrary -c relay is not a typed captured-source caller.
+        expected_wrappers = {'canonical_plugin': 'run_claim_python() {\n  local selected="$1"; shift\n  [ "${IMPLEMENTAUDIT_PYTHON_PROFILE+x}" != x ] || return 1\n  "$selected" "$@"\n}\n', 'standalone_compatibility': 'run_claim_python() {\n  local selected="$1"; shift\n  if [ "${IMPLEMENTAUDIT_PYTHON_PROFILE+x}" = x ]; then\n    claim_readonly_usr_profile "$selected" || return 1\n    claim_readonly_usr_python "$@"\n  else\n    "$selected" "$@"\n  fi\n}\n'}
+        if wrapper is None or wrapper.group(0) != expected_wrappers[selected_projection]:
+            return False
     try:
         code = match.group(1)
         tree = ast.parse(code)
@@ -419,15 +481,15 @@ def captured_shell_companion(helper, content):
                else "\n" if token.type == tokenize.NEWLINE else token.string)
               for token in tokenize.generate_tokens(io.StringIO(code).readline)
               if token.type not in ignored]
-    raw = projection_payloads["standalone_compatibility"]["scripts/" + helper]
+    raw = projection_payloads[selected_projection][projection_prefixes[selected_projection] + "scripts/" + helper]
     return (constants == {"expected_bytes": len(raw), "expected_sha256": hashlib.sha256(raw).hexdigest()}
             and hashlib.sha256(json.dumps(tokens, separators=(",", ":")).encode()).hexdigest()
             == "1c84dae644ae6f186ca918da11d98a8230a9051450d505891a97f3b438038464")
 
 
 def caller_invokes(helper, content):
-    if captured_shell_companion(helper, content):
-        return True
+    if helper == "claim-run-rotation.py":
+        return captured_shell_companion(helper, content)
     content = shell_code(content)
     if python_array_invokes(helper, content):
         return True
@@ -454,7 +516,7 @@ def packaged_path(raw, helper, role):
     rel = Path(raw)
     if rel.is_absolute() or ".." in rel.parts:
         raise SystemExit(f"check-helper-reachability: invalid {role}: {helper}: {raw}")
-    if rel.as_posix() not in archive_entries:
+    if projection_prefixes[selected_projection] + rel.as_posix() not in projection_payloads[selected_projection]:
         raise SystemExit(f"check-helper-reachability: unshipped {role}: {helper}: {raw}")
     path = skill_root / rel
     try:
@@ -501,151 +563,211 @@ def replacement_preflight_modes(content):
     return modes
 
 
-implemented_mode_sets = {}
-implemented_mode_sets["claim-run.sh"] = claim_public_modes((skill_root / "scripts/claim-run.sh").read_text(encoding="utf-8"))
-implemented_mode_sets["apply-observed-mutation.sh"] = replacement_preflight_modes(
-    (skill_root / "scripts/apply-observed-mutation.sh").read_text(encoding="utf-8"))
-graph_helper = "validate-run-root.sh"
-graph_text = (skill_root / "scripts" / graph_helper).read_text(encoding="utf-8")
-implemented_mode_sets[graph_helper] = sorted(set(re.findall(r"--graph-[a-z0-9-]+", graph_text)))
-# The additive record mode is dispatched by the ordinary argument parser,
-# outside the graph case. Require that actual parser branch, not a prose token.
-if re.search(r'^elif \[ "\$\{1:-\}" = "--nonterminal-yield" \]; then$', graph_text, re.M):
-    implemented_mode_sets[graph_helper].append("--nonterminal-yield")
-if re.search(r'^if \[ "\$\{1:-\}" = "--turn-disposition" \]; then$', graph_text, re.M):
-    implemented_mode_sets[graph_helper].append("--turn-disposition")
+for selected_projection in projection_prefixes:
+    implemented_mode_sets = {}
+    implemented_mode_sets["claim-run.sh"] = claim_public_modes(projection_payloads[selected_projection][projection_prefixes[selected_projection] + "scripts/claim-run.sh"].decode("utf-8"))
+    implemented_mode_sets["apply-observed-mutation.sh"] = replacement_preflight_modes(
+        projection_payloads[selected_projection][projection_prefixes[selected_projection] + "scripts/apply-observed-mutation.sh"].decode("utf-8"))
+    graph_helper = "validate-run-root.sh"
+    graph_text = projection_payloads[selected_projection][projection_prefixes[selected_projection] + "scripts/" + graph_helper].decode("utf-8")
+    implemented_mode_sets[graph_helper] = sorted(set(re.findall(r"--graph-[a-z0-9-]+", graph_text)))
+    # The additive record mode is dispatched by the ordinary argument parser,
+    # outside the graph case. Require that actual parser branch, not a prose token.
+    if re.search(r'^elif \[ "\$\{1:-\}" = "--nonterminal-yield" \]; then$', graph_text, re.M):
+        implemented_mode_sets[graph_helper].append("--nonterminal-yield")
+    if re.search(r'^if \[ "\$\{1:-\}" = "--turn-disposition" \]; then$', graph_text, re.M):
+        implemented_mode_sets[graph_helper].append("--turn-disposition")
 
-rehearsal_helper, rehearsal_mode = "check-authorization-binding.sh", "--phase --rehearsal --launch"
-# R0020: static census records the declared mode; candidate-bound F10 below is
-# the only execution authority for its parser, mediator, wrapper, and stub.
-implemented_mode_sets[rehearsal_helper] = [rehearsal_mode]
-implemented_mode_sets["check-evidence-anchor.sh"] = ["--window-transition"]
+    rehearsal_helper, rehearsal_mode = "check-authorization-binding.sh", "--phase --rehearsal --launch"
+    # R0020: static census records the declared mode; candidate-bound F10 below is
+    # the only execution authority for its parser, mediator, wrapper, and stub.
+    implemented_mode_sets[rehearsal_helper] = [rehearsal_mode]
+    implemented_mode_sets["check-evidence-anchor.sh"] = ["--window-transition"]
 
-for helper, mode in mode_rows:
-    if helper not in helpers or mode not in implemented_mode_sets.get(helper, []):
-        raise SystemExit(f"check-helper-reachability: mode applicability not implemented: {helper} {mode}")
-for helper, implemented_modes in implemented_mode_sets.items():
-    declared_modes = sorted(mode for row_helper, mode in mode_rows if row_helper == helper)
-    missing_modes = sorted(set(implemented_modes) - set(declared_modes))
-    if missing_modes:
-        raise SystemExit("check-helper-reachability: missing mode applicability rows: " + ", ".join(
-            f"{helper} {mode}" for mode in missing_modes))
+    for helper, mode in mode_rows:
+        if helper not in helpers or mode not in implemented_mode_sets.get(helper, []):
+            raise SystemExit(f"check-helper-reachability: mode applicability not implemented: {helper} {mode}")
+    for helper, implemented_modes in implemented_mode_sets.items():
+        declared_modes = sorted(mode for row_helper, mode in mode_rows if row_helper == helper)
+        missing_modes = sorted(set(implemented_modes) - set(declared_modes))
+        if missing_modes:
+            raise SystemExit("check-helper-reachability: missing mode applicability rows: " + ", ".join(
+                f"{helper} {mode}" for mode in missing_modes))
 
 mode_owner = "\n".join(line for line in contract_text.splitlines()
                        if not line.startswith(("helper-route: ", "helper-mode: ")))
-for helper, mode in mode_rows:
-    row = mode_rows[(helper, mode)]
-    mode_flags, mode_args = mode.split(), row["arguments"].split()
-    mode_command = f"{mode} {row['arguments']}"
-    if len(mode_flags) > 1:
-        if len(mode_flags) != len(mode_args):
-            raise SystemExit(f"check-helper-reachability: mode argument arity mismatch: {helper} {mode}")
-        mode_command = " ".join(f"{flag} {argument}" for flag, argument in zip(mode_flags, mode_args))
-    if not arguments_are_anchored(mode_command, helper, mode_owner):
-        raise SystemExit(f"check-helper-reachability: mode arguments absent: {helper} {mode}")
-    if not field_is_anchored(row["boundary"], mode_owner.lower()):
-        raise SystemExit(f"check-helper-reachability: mode boundary absent: {helper} {mode}")
-    if row["caller"] != "-":
-        caller_content = shell_code(selected_owner(row["caller"], helper, "mode caller")[1])
-        if not caller_invokes(helper, caller_content):
-            raise SystemExit(f"check-helper-reachability: mode caller does not invoke {helper}: {row['caller']}")
-        flags = r"\s+" + r"\s+".join(re.escape(flag) + r"\s+[^\s]+" for flag in mode.split())
-        if not re.search(re.escape(helper) + r"[\"']?" + flags, caller_content):
-            raise SystemExit(f"check-helper-reachability: mode caller does not invoke exact mode: {helper} {mode}")
+for selected_projection in projection_prefixes:
+    for helper, mode in mode_rows:
+        row = mode_rows[(helper, mode)]
+        mode_flags, mode_args = mode.split(), row["arguments"].split()
+        mode_command = f"{mode} {row['arguments']}"
+        if len(mode_flags) > 1:
+            if len(mode_flags) != len(mode_args):
+                raise SystemExit(f"check-helper-reachability: mode argument arity mismatch: {helper} {mode}")
+            mode_command = " ".join(f"{flag} {argument}" for flag, argument in zip(mode_flags, mode_args))
+        if not arguments_are_anchored(mode_command, helper, mode_owner):
+            raise SystemExit(f"check-helper-reachability: mode arguments absent: {helper} {mode}")
+        if not field_is_anchored(row["boundary"], mode_owner.lower()):
+            raise SystemExit(f"check-helper-reachability: mode boundary absent: {helper} {mode}")
+        if row["caller"] != "-":
+            caller_content = shell_code(selected_owner(row["caller"], helper, "mode caller")[1])
+            if not caller_invokes(helper, caller_content):
+                raise SystemExit(f"check-helper-reachability: mode caller does not invoke {helper}: {row['caller']}")
+            flags = r"\s+" + r"\s+".join(re.escape(flag) + r"\s+[^\s]+" for flag in mode.split())
+            if not re.search(re.escape(helper) + r"[\"']?" + flags, caller_content):
+                raise SystemExit(f"check-helper-reachability: mode caller does not invoke exact mode: {helper} {mode}")
+
+def captured_procedure(helper, row, content):
+    # Parse a precisely received external R procedure. This never invokes the
+    # constructor/operation and grants no runtime, installed or native credit.
+    specifications = {
+        "route-ordinary.py": ("ordinary-route", "<command> <binding-arguments>", "current-source", '21bf410f544fb48c0142dccaae1f3b64eac95148cf081d35844dda2370083757'),
+        "host-runtime-view.py": ("granted-pro-profile", "<command> <source-roots> <data-roots> <repo>", "no-runtime-grant", 'd328d53b78285dd5bbcff68189f39d66dd2468c7636a1508b03fa23c37ee84a9'),
+    }
+    trigger, arguments, boundary, expected = specifications[helper]
+    if (row["class"] != "R" or row["trigger"] != trigger or row["arguments"] != arguments
+            or row["boundary"] != boundary or row["caller"] != "-"
+            or row["owner"] != "references/routing.md#captured-ordinary-procedures"):
+        return False
+    matches = []
+    fence = chr(96) * 3
+    procedures = re.findall(fence + "python\n(.*?)" + fence, content, re.S)
+    if len(procedures) != 2:
+        return False
+    for code in procedures:
+        try:
+            ast.parse(code)
+            ignored = {tokenize.COMMENT, tokenize.NL, tokenize.ENDMARKER}
+            tokens = [(tokenize.tok_name[token.type], "" if token.type in (tokenize.INDENT, tokenize.DEDENT)
+                       else "\n" if token.type == tokenize.NEWLINE else token.string)
+                      for token in tokenize.generate_tokens(io.StringIO(code).readline)
+                      if token.type not in ignored]
+        except (SyntaxError, tokenize.TokenError):
+            return False
+        if hashlib.sha256(json.dumps(tokens, separators=(",", ":")).encode()).hexdigest() == expected:
+            matches.append(code)
+    if len(matches) != 1:
+        return False
+    if not all(text in content for text in ("fixed by independent receiving before launch", "original capture",
+                "withhold", "until context exit", "every original source capture closes unchanged",
+                "no-runtime-grant", "Reachability/census checks")):
+        return False
+    raw = projection_payloads[selected_projection][projection_prefixes[selected_projection] + "scripts/" + helper]
+    if helper == "host-runtime-view.py":
+        return (selected_projection == "standalone_compatibility"
+                and (len(raw), hashlib.sha256(raw).hexdigest()) == (6732,
+                    "13e5ab47d5ad2fbb75e0efe4a41848b2502d93b3aad0dd13ac19c922497a650e"))
+    tree = ast.parse(raw)
+    functions = {node.name for node in tree.body if isinstance(node, ast.FunctionDef)}
+    return {"_capture_route_load_identity_v1", "_route_own_source_digest_v1", "parse_args", "main"} <= functions
+
 
 governor_command = None
+alias_command = None
 diagnostic_command = None
-for helper in helpers:
-    row = rows[helper]
-    if row["class"] not in class_names:
-        raise SystemExit(f"check-helper-reachability: invalid applicability class {row['class']} for {helper}")
-    applicability = class_names[row["class"]]
-    for field in ("trigger", "arguments", "boundary"):
-        if not row[field] or row[field] == "-":
-            raise SystemExit(f"check-helper-reachability: empty {field} for {helper}")
-    owner_text, owner_source = selected_owner(row["owner"], helper, "dispatch owner")
-    if Path(owner_text) == Path("scripts") / helper:
-        raise SystemExit(f"check-helper-reachability: dispatch owner cannot be the helper itself: {helper}")
-    owner_lines = owner_source.splitlines()
-    non_route_lines = [line for line in owner_lines if not line.startswith(("helper-route: ", "helper-mode: "))]
-    owner_content = "\n".join(non_route_lines)
-    helper_lines = [index for index, line in enumerate(non_route_lines) if helper in line]
-    if not helper_lines:
-        raise SystemExit(f"check-helper-reachability: dispatch owner does not name helper {helper}: {owner_text}")
-    if helper == "resolve-internal-skill.py" and applicability == "internal-library":
-        expected_owner = "S#governor-routed-internal-cognition"
-        expected_arguments = "--governor SKILL.md --child <child>"
-        command = python_command(helper, row["arguments"], owner_content)
-        if (row["owner"] != expected_owner or row["caller"] != expected_owner
-                or row["arguments"] != expected_arguments or command is None
-                or row["trigger"] != "child-resolution" or row["boundary"] != "no-load-credit"
-                or not all(token in owner_content for token in
-                    ("Before loading one child", "The resolver refuses missing/extra children",
-                     "governor re-derives current state", "source/canonical layouts load"))):
-            raise SystemExit("check-helper-reachability: governor resolver command/trigger/consequence absent")
-        governor_command = command
-        continue
-    if applicability == "required-procedural":
-        action = r"(?:bash|run|supply|dispatch(?:es)?|invoke|enforce|requires?|claim(?: it)? with)"
-        contexts = ["\n".join(non_route_lines[max(0, i - 4):i + 5]) for i in helper_lines]
-        procedural = [context for context in contexts if re.search(
-            rf"(?:{action}.{{0,120}}{re.escape(helper)}|{re.escape(helper)}.{{0,120}}{action})", context, re.I | re.S)]
-        if not procedural:
-            raise SystemExit(f"check-helper-reachability: procedural route absent: {helper}")
-        field_contexts = [context.lower().replace("artefact", "artifact").replace(helper.lower(), "") for context in procedural]
-        for field in ("trigger", "boundary"):
-            if not any(field_is_anchored(row[field], context) for context in field_contexts):
-                raise SystemExit(f"check-helper-reachability: unanchored {field}: {helper}: {row[field]}")
-        if not any(arguments_are_anchored(row["arguments"], helper, context) for context in procedural):
-            raise SystemExit(f"check-helper-reachability: unanchored arguments: {helper}: {row['arguments']}")
-        if not any(field_is_anchored(row["trigger"], context.lower().replace("artefact", "artifact").replace(helper.lower(), ""))
-                   and field_is_anchored(row["boundary"], context.lower().replace("artefact", "artifact").replace(helper.lower(), ""))
-                   and arguments_are_anchored(row["arguments"], helper, context) for context in procedural):
-            raise SystemExit(f"check-helper-reachability: route fields do not co-occur: {helper}")
-        if helper.endswith(".py") and not any(
-                python_command(helper, row["arguments"], context) is not None
-                and all(field_is_anchored(row[field], context.lower().replace(helper.lower(), ""))
-                        for field in ("trigger", "boundary")) for context in procedural):
-            raise SystemExit(f"check-helper-reachability: Python procedural invocation absent: {helper}")
-    if applicability in {"optional-advisory", "standalone-diagnostic"}:
-        advisory = " ".join((row["trigger"], row["arguments"], row["boundary"]))
-        if mandatory_re.search(advisory):
-            raise SystemExit(f"check-helper-reachability: advisory/standalone row implies mandatory enforcement: {helper}")
-        if any(mandatory_re.search(" ".join(non_route_lines[max(0, i - 1):i + 2])) for i in helper_lines):
-            raise SystemExit(f"check-helper-reachability: advisory owner overclaim: {helper}")
-        if helper.endswith(".py"):
+for selected_projection in projection_prefixes:
+    for helper in sorted(role_helpers[selected_projection]):
+        row = projected_rows[selected_projection][0][helper]
+        if row["class"] not in class_names:
+            raise SystemExit(f"check-helper-reachability: invalid applicability class {row['class']} for {helper}")
+        applicability = class_names[row["class"]]
+        for field in ("trigger", "arguments", "boundary"):
+            if not row[field] or row[field] == "-":
+                raise SystemExit(f"check-helper-reachability: empty {field} for {helper}")
+        owner_text, owner_source = selected_owner(row["owner"], helper, "dispatch owner")
+        if Path(owner_text) == Path("scripts") / helper:
+            raise SystemExit(f"check-helper-reachability: dispatch owner cannot be the helper itself: {helper}")
+        owner_lines = owner_source.splitlines()
+        non_route_lines = [line for line in owner_lines if not line.startswith(("helper-route: ", "helper-mode: "))]
+        owner_content = "\n".join(non_route_lines)
+        helper_lines = [index for index, line in enumerate(non_route_lines) if helper in line]
+        if not helper_lines:
+            raise SystemExit(f"check-helper-reachability: dispatch owner does not name helper {helper}: {owner_text}")
+        if helper == "resolve-internal-skill.py" and applicability == "internal-library":
+            expected_owner = "S#governor-routed-internal-cognition"
+            expected_arguments = "--governor SKILL.md --child <child>"
+            guide = "references/routing.md#executing-package-selection-and-physical-host-aliases"
+            _guide_path, guide_content = selected_owner(guide, helper, "governor command owner")
+            command = python_command(helper, row["arguments"], guide_content)
+            alias_arguments = ("--governor <skill-dir>/SKILL.md --child <child> "
+                               "--expected-inventory-sha256 <independently-received-inventory-sha256>")
+            alias_command = python_command(helper, alias_arguments, guide_content)
+            if (row["owner"] != expected_owner or row["caller"] != expected_owner
+                    or row["arguments"] != expected_arguments or command is None
+                    or alias_command is None or not {"-I", "-B"} <= set(alias_command[0])
+                    or row["trigger"] != "child-resolution" or row["boundary"] != "no-load-credit"
+                    or not all(token in owner_content for token in
+                        ("Before loading one child", "The resolver refuses missing/extra children",
+                         "governor re-derives current state", "source/canonical layouts load",
+                         "Resolve via\n`references/routing.md`: canonical CLI, or independently pinned standalone alias:"))):
+                raise SystemExit("check-helper-reachability: governor resolver command/trigger/consequence absent")
+            governor_command = command
+            continue
+        if helper in {"route-ordinary.py", "host-runtime-view.py"}:
+            if not captured_procedure(helper, row, owner_content):
+                raise SystemExit(f"check-helper-reachability: captured procedural edge absent: {helper}")
+            continue
+        if applicability == "required-procedural":
+            action = r"(?:bash|run|supply|dispatch(?:es)?|invoke|enforce|requires?|claim(?: it)? with)"
             contexts = ["\n".join(non_route_lines[max(0, i - 4):i + 5]) for i in helper_lines]
-            commands = [python_command(helper, row["arguments"], context) for context in contexts
-                        if applicability in context and field_is_anchored(row["boundary"], context.lower())]
-            command = next((value for value in commands if value is not None), None)
-            if command is None:
-                raise SystemExit(f"check-helper-reachability: advisory/standalone role or exact invocation absent: {helper}")
-            if helper == "resolve-durable-identity.py":
-                if (row["arguments"] != "--canonical <identity>" or row["boundary"] != "no-allocation"
-                        or "no allocation" not in owner_content.lower()):
-                    raise SystemExit("check-helper-reachability: advisory/standalone durable boundary absent")
-                diagnostic_command = command
-    caller_rel = owner_aliases.get(row["caller"], row["caller"])
-    if applicability in {"automatic", "internal-library"}:
-        if caller_rel == "-":
-            raise SystemExit(f"check-helper-reachability: {applicability} helper lacks caller: {helper}")
-        caller_path = packaged_path(caller_rel, helper, "caller")
-        if not Path(caller_rel).as_posix().startswith("scripts/"):
-            raise SystemExit(f"check-helper-reachability: caller is not a shipped script: {helper}: {caller_rel}")
-        caller_source = selected_owner(row["caller"], helper, "caller")[1]
-        if applicability == "internal-library" and Path(caller_rel).suffix == ".py":
-            if not captured_python_library(helper, caller_source):
-                raise SystemExit(f"check-helper-reachability: caller does not capture/load {helper}: {caller_rel}")
-        elif Path(caller_rel).suffix != ".sh" or not caller_invokes(helper, caller_source):
-            raise SystemExit(f"check-helper-reachability: caller does not invoke {helper}: {caller_rel}")
-    elif caller_rel != "-":
-        raise SystemExit(f"check-helper-reachability: nonautomatic helper declares caller: {helper}")
+            procedural = [context for context in contexts if re.search(
+                rf"(?:{action}.{{0,120}}{re.escape(helper)}|{re.escape(helper)}.{{0,120}}{action})", context, re.I | re.S)]
+            if not procedural:
+                raise SystemExit(f"check-helper-reachability: procedural route absent: {helper}")
+            field_contexts = [context.lower().replace("artefact", "artifact").replace(helper.lower(), "") for context in procedural]
+            for field in ("trigger", "boundary"):
+                if not any(field_is_anchored(row[field], context) for context in field_contexts):
+                    raise SystemExit(f"check-helper-reachability: unanchored {field}: {helper}: {row[field]}")
+            if not any(arguments_are_anchored(row["arguments"], helper, context) for context in procedural):
+                raise SystemExit(f"check-helper-reachability: unanchored arguments: {helper}: {row['arguments']}")
+            if not any(field_is_anchored(row["trigger"], context.lower().replace("artefact", "artifact").replace(helper.lower(), ""))
+                       and field_is_anchored(row["boundary"], context.lower().replace("artefact", "artifact").replace(helper.lower(), ""))
+                       and arguments_are_anchored(row["arguments"], helper, context) for context in procedural):
+                raise SystemExit(f"check-helper-reachability: route fields do not co-occur: {helper}")
+            if helper.endswith(".py") and not any(
+                    python_command(helper, row["arguments"], context) is not None
+                    and all(field_is_anchored(row[field], context.lower().replace(helper.lower(), ""))
+                            for field in ("trigger", "boundary")) for context in procedural):
+                raise SystemExit(f"check-helper-reachability: Python procedural invocation absent: {helper}")
+        if applicability in {"optional-advisory", "standalone-diagnostic"}:
+            advisory = " ".join((row["trigger"], row["arguments"], row["boundary"]))
+            if mandatory_re.search(advisory):
+                raise SystemExit(f"check-helper-reachability: advisory/standalone row implies mandatory enforcement: {helper}")
+            if any(mandatory_re.search(" ".join(non_route_lines[max(0, i - 1):i + 2])) for i in helper_lines):
+                raise SystemExit(f"check-helper-reachability: advisory owner overclaim: {helper}")
+            if helper.endswith(".py"):
+                contexts = ["\n".join(non_route_lines[max(0, i - 4):i + 5]) for i in helper_lines]
+                commands = [python_command(helper, row["arguments"], context) for context in contexts
+                            if applicability in context and field_is_anchored(row["boundary"], context.lower())]
+                command = next((value for value in commands if value is not None), None)
+                if command is None:
+                    raise SystemExit(f"check-helper-reachability: advisory/standalone role or exact invocation absent: {helper}")
+                if helper == "resolve-durable-identity.py":
+                    if (row["arguments"] != "--canonical <identity>" or row["boundary"] != "no-allocation"
+                            or "no allocation" not in owner_content.lower()):
+                        raise SystemExit("check-helper-reachability: advisory/standalone durable boundary absent")
+                    diagnostic_command = command
+        caller_rel = owner_aliases.get(row["caller"], row["caller"])
+        if applicability in {"automatic", "internal-library"}:
+            if caller_rel == "-":
+                raise SystemExit(f"check-helper-reachability: {applicability} helper lacks caller: {helper}")
+            caller_path = packaged_path(caller_rel, helper, "caller")
+            if not Path(caller_rel).as_posix().startswith("scripts/"):
+                raise SystemExit(f"check-helper-reachability: caller is not a shipped script: {helper}: {caller_rel}")
+            caller_source = selected_owner(row["caller"], helper, "caller")[1]
+            if applicability == "internal-library" and Path(caller_rel).suffix == ".py":
+                if not captured_python_library(helper, caller_source):
+                    raise SystemExit(f"check-helper-reachability: caller does not capture/load {helper}: {caller_rel}")
+            elif Path(caller_rel).suffix != ".sh" or not caller_invokes(helper, caller_source):
+                raise SystemExit(f"check-helper-reachability: caller does not invoke {helper}: {caller_rel}")
+        elif caller_rel != "-":
+            raise SystemExit(f"check-helper-reachability: nonautomatic helper declares caller: {helper}")
 
 if not census_only:
     # These bounded source probes execute the documented Python commands from
     # the actual projected owner. They do not claim an installed agent event,
     # child LOAD/USE, native admission, or that Markdown dispatches itself.
-    if governor_command is None or diagnostic_command is None:
+    if governor_command is None or alias_command is None or diagnostic_command is None:
         raise SystemExit("check-helper-reachability: Python route probe lacks supported owner commands")
     def run_python(command, governor_dir, values, expected_success, expected_output=None):
         options, operand, arguments, member = command
@@ -744,6 +866,26 @@ if not census_only:
                 child_path = (projected / "skills" / child / "SKILL.md" if prefix else
                               governor_dir / "internal-procedures" / (child + ".md"))
                 run_python(governor_command, governor_dir, {"<child>": child}, True, str(child_path.resolve()))
+            if role == "standalone_compatibility":
+                # Freeze the generated source inventory before creating this
+                # complete host-depth candidate. This proves the extracted
+                # documented command, never actual host selection or LOAD.
+                inventory = package_owner.inventory_bytes(
+                    role, package, package_owner.source_identity(root), projection_entries[role])
+                expected_pin = hashlib.sha256(inventory).hexdigest()
+                alias_dir = Path(temporary) / "alias-host/skills/remote-skills/skill-selected"
+                for member, data, _mode in projection_entries[role]:
+                    target = alias_dir / member
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    target.write_bytes(data)
+                (alias_dir / "IMPLEMENTAUDIT_INVENTORY.json").write_bytes(inventory)
+                for alias_child in package["required_skills"][1:]:
+                    values = {"<child>": alias_child,
+                              "<independently-received-inventory-sha256>": expected_pin}
+                    expected = alias_dir / "internal-procedures" / (alias_child + ".md")
+                    run_python(alias_command, alias_dir, values, True, str(expected.resolve()))
+                values["<independently-received-inventory-sha256>"] = "0" * 64
+                run_python(alias_command, alias_dir, values, False)
             child_path.unlink()  # fixture-only missing-child boundary
             run_python(governor_command, governor_dir, {"<child>": child}, False)
             run_python(diagnostic_command, governor_dir, {"<identity>": "R30"}, True, "R001E")  # legacy alias control
@@ -824,5 +966,6 @@ print(("HELPER_REACHABILITY_CENSUS=PASS " if census_only else "HELPER_REACHABILI
       f"modes={len(mode_rows)}/{sum(len(modes) for modes in implemented_mode_sets.values())} "
       "enumeration=package-contract.artifact_payload_entries full_path_sets=equal projections=2 " +
       f"owner_commit={authority_commit} owner_blob={owner_blob} " +
-      f"owner_sha256={hashlib.sha256(builder_buffer).hexdigest()}")
+      f"owner_sha256={hashlib.sha256(builder_buffer).hexdigest()} "
+      "role_exception=standalone-host-runtime-view source_procedures=2 no_profile_activation=true")
 PY

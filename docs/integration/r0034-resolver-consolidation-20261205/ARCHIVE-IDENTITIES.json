@@ -1,0 +1,25 @@
+{
+  "scope": "Repository evidence only; ordinary payloads exclude all archives. Transport metadata does not recreate physical custody.",
+  "archives": {
+    "granted-initialization-execution.tar.gz": {
+      "bytes": 995862,
+      "sha256": "3891ba1568611b8bb16573cd8522b650f1a2cc31a51b9c048dfea3ac8f98e70c"
+    },
+    "independent-receiving.tar.gz": {
+      "bytes": 44937,
+      "sha256": "13a456afd530c6d91bae12dc91a195755004a720613f783c355b943558e442cb"
+    },
+    "resolver-discriminators.tar.gz": {
+      "bytes": 5887,
+      "sha256": "739deea580e0b8feb8818ceaa2f81b2134ea734d719a395cf5937b9b203cedd7"
+    },
+    "resolver-source-and-artifacts.tar.gz": {
+      "bytes": 1606717,
+      "sha256": "1c31042cac5f530f5f0990d2a1d3dd4205b0986ae0add095283cc4553022f21e"
+    },
+    "transaction-current-gate.tar.gz": {
+      "bytes": 101188,
+      "sha256": "35591f466be62b6f518889b5fa80628e71e12182c89d0e7732d39cd2f3ac0e2d"
+    }
+  }
+}

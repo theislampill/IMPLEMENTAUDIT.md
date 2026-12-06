@@ -1,0 +1,179 @@
+{
+  "schema": "r0034.final-review-subject.v1",
+  "base_commit": "7d96fd7e592690257c7fb657896d71ed92371985",
+  "base_tree": "dc07fc6698496603bc4dd0120a3cfbd44cf6820b",
+  "scope": "Substantive source/docs additions relative to published checkpoint. Report itself and deterministic evidence transport wrapping excluded to avoid self-reference. Raw evidence has its independent manifest.",
+  "files": [
+    {
+      "path": "docs/integration/r0034-successor-20261205/ARCHITECTURE.md",
+      "bytes": 24436,
+      "sha256": "5284f8a9042fb02bb8203ae998ffa5d92950ab4ffdfbebaacfcc4164ebe307e3",
+      "mode": "0o644"
+    },
+    {
+      "path": "docs/integration/r0034-successor-20261205/BOUNDARY-JUDGMENT.md",
+      "bytes": 26737,
+      "sha256": "b3e8610503b5a2f3b9949d8e81e8162e8cb1d150430d3597a2de397d415b2c0a",
+      "mode": "0o644"
+    },
+    {
+      "path": "docs/integration/r0034-successor-20261205/CLAIM-LEDGER.json",
+      "bytes": 24894,
+      "sha256": "3d7ad9de74e5622f1b33b19a3c996b88078a8dbb853d4216008acf2312d55910",
+      "mode": "0o644"
+    },
+    {
+      "path": "docs/integration/r0034-successor-20261205/FINITE-CRITERIA-RECEIVING.md",
+      "bytes": 11932,
+      "sha256": "dc57ff9dfc30ec82a9c7e24de3a3967b51279a77640587c471f1c4c477ce2ffe",
+      "mode": "0o644"
+    },
+    {
+      "path": "docs/integration/r0034-successor-20261205/INITIALIZATION-GUIDANCE-DELTA.json",
+      "bytes": 2741,
+      "sha256": "6db24ef7a11b5474ad25a7e832d9ff9fda3484c20d5937d0ae19871b9b25b15f",
+      "mode": "0o644"
+    },
+    {
+      "path": "docs/integration/r0034-successor-20261205/LIVE-CHILD-RECEIVING.md",
+      "bytes": 6695,
+      "sha256": "508338ce2afe1ef5d889cca74ff8bd690709a188057d62af2ab1200389e6695e",
+      "mode": "0o644"
+    },
+    {
+      "path": "docs/integration/r0034-successor-20261205/PACKAGE-ACCOUNTING.json",
+      "bytes": 233531,
+      "sha256": "a826db0db4b75dd65c40824d0606f4c04cde6ec99ddbae55a7f2b2e6e223f756",
+      "mode": "0o644"
+    },
+    {
+      "path": "docs/integration/r0034-successor-20261205/PACKAGE-MEMBERS.csv",
+      "bytes": 17635,
+      "sha256": "4d630e4bc34dd2b9573421291b174f8e4b6044cba6f8ead6c11e668978a4fdc8",
+      "mode": "0o644"
+    },
+    {
+      "path": "docs/integration/r0034-successor-20261205/PROPOSED-NARROW-AMENDMENT.md",
+      "bytes": 8608,
+      "sha256": "c1011ac4698865b92173a520bf9ec8687f9dabc26d0c9a3e3f3e14f45a2a7455",
+      "mode": "0o644"
+    },
+    {
+      "path": "docs/integration/r0034-successor-20261205/README.md",
+      "bytes": 15656,
+      "sha256": "6a9f9e92777e7c1a2ceff6da86ebf09fb1753157da94eba1a2558c0440fdeb40",
+      "mode": "0o644"
+    },
+    {
+      "path": "docs/integration/r0034-successor-20261205/RECOVERY-RECEIPT.md",
+      "bytes": 16738,
+      "sha256": "e3a2f8e616dd22785a15dd75018e877f8ad368054d5fe197a5f6d05f7755e93e",
+      "mode": "0o644"
+    },
+    {
+      "path": "docs/integration/r0034-successor-20261205/SOURCE-REVIEW.md",
+      "bytes": 8830,
+      "sha256": "94e0a66d9aee390cc7034ee1d646f62e316484dc4ca0f2e706e1cafae411a7fe",
+      "mode": "0o644"
+    },
+    {
+      "path": "docs/integration/r0034-successor-20261205/UNCERTAIN-EFFECT-REVIEW.md",
+      "bytes": 9858,
+      "sha256": "4359c9a1b3c347019214124b85e5d1a46e6cb134eecbeeba211158aadb7568ae",
+      "mode": "0o644"
+    },
+    {
+      "path": "docs/integration/r0034-successor-20261205/host-mount-observation.json",
+      "bytes": 2035,
+      "sha256": "53aaa219b213fa72c8b7bf3fa9fb4b9cdf3629d137d9f3171dc43c887ebab4a3",
+      "mode": "0o644"
+    },
+    {
+      "path": "docs/integration/r0034-successor-20261205/measure_packages.py",
+      "bytes": 4476,
+      "sha256": "5cdefe432543cacf5f977fc023ebcd430ad7c378c9798daa6cff2aa77b2d9259",
+      "mode": "0o644"
+    },
+    {
+      "path": "docs/integration/r0034-successor-20261205/recovered-source.bundle",
+      "bytes": 332771,
+      "sha256": "14986a8b18c297b5bfc4835d2ff7aeac52516fb27523f19ce3dfbd8f479ddf3a",
+      "mode": "0o644"
+    },
+    {
+      "path": "docs/integration/r0034-successor-20261205/source-partition-measurements.json",
+      "bytes": 33066,
+      "sha256": "680248c6e88f9fe68e9056b04813340a31e981cb5cac294c2be17e1306230841",
+      "mode": "0o644"
+    },
+    {
+      "path": "docs/maintenance/R0034-ORDINARY-PRO-ROUTE.md",
+      "bytes": 11775,
+      "sha256": "858b147b2acf38254bbce18651e47a996eac74edabd8ba18d9280e219c27de7d",
+      "mode": "0o644"
+    },
+    {
+      "path": "fixtures/semantic-preservation/cases.json",
+      "bytes": 29582,
+      "sha256": "325a81d8ea6209864958efa6c0b168d5ea8b16995493ac1c6387aa0cdf36fc57",
+      "mode": "0o644"
+    },
+    {
+      "path": "skills/implementaudit/SKILL.md",
+      "bytes": 21251,
+      "sha256": "27c54c9417f9ab1e858fa933761e6face8e7717016704af33f84213f46771733",
+      "mode": "0o644"
+    },
+    {
+      "path": "skills/implementaudit/references/continuity.md",
+      "bytes": 22132,
+      "sha256": "c6463c2a17bb3420f7aad16d573f9865e1b4a032a4e1b56a1ca7eb27a1043d29",
+      "mode": "0o644"
+    },
+    {
+      "path": "tests/skill-bootstrap-budget.test.sh",
+      "bytes": 5618,
+      "sha256": "d20725deadc0123c81a824e8b4ea9588812841fca28ca88e5c16430de7dd4e04",
+      "mode": "0o644"
+    }
+  ],
+  "excluded_final_wrapping": [
+    "EVIDENCE-COVERAGE.json",
+    "EVIDENCE-INTEGRITY.json",
+    "EVIDENCE-OMISSIONS.json",
+    "EVIDENCE-OVERVIEW.md",
+    "FINAL-SUBJECT.json",
+    "WHOLE-RESULT-REVIEW.md",
+    "evidence.tar.gz"
+  ],
+  "documentary_receiving_closure": "Prior manifest47dc206a253ad07e91732979dc55ab41e1838fcbf44b680581c845a1f2d4b5bc received in WHOLE-RESULT-REVIEW. This revision only records actual A12.2 review and42/2/7 in ledger/README, after the report existed; separate final readback retained.",
+  "publication_text_normalization": [
+    {
+      "path": "docs/integration/r0034-successor-20261205/PACKAGE-MEMBERS.csv",
+      "original_bytes": 17789,
+      "original_sha256": "634222dc0f580256c9332b225baea77aa7a2d3954e9f4ee38866b450513daa2e",
+      "published_bytes": 17635,
+      "published_sha256": "4d630e4bc34dd2b9573421291b174f8e4b6044cba6f8ead6c11e668978a4fdc8",
+      "change": "CRLF to LF; all CSV fields identical",
+      "original_evidence_preserved": "Original raw report and original reviewed subject receipt remain in evidence archive; CSV original reviewed hash preserved in report subject."
+    },
+    {
+      "path": "docs/integration/r0034-successor-20261205/SOURCE-REVIEW.md",
+      "original_bytes": 8831,
+      "original_sha256": "1b5e4905bb7df72636d493f1994fa305978186a612bce56a8108545b04b69998",
+      "published_bytes": 8830,
+      "published_sha256": "94e0a66d9aee390cc7034ee1d646f62e316484dc4ca0f2e706e1cafae411a7fe",
+      "change": "one terminal newline; all prose bytes identical",
+      "original_evidence_preserved": "Original raw report and original reviewed subject receipt remain in evidence archive; CSV original reviewed hash preserved in report subject."
+    },
+    {
+      "path": "docs/integration/r0034-successor-20261205/UNCERTAIN-EFFECT-REVIEW.md",
+      "original_bytes": 9859,
+      "original_sha256": "e16bb872e6e62e234579e45a06e82e03ee28d5fbd35f0ef51c20217f1e006243",
+      "published_bytes": 9858,
+      "published_sha256": "4359c9a1b3c347019214124b85e5d1a46e6cb134eecbeeba211158aadb7568ae",
+      "change": "one terminal newline; all prose bytes identical",
+      "original_evidence_preserved": "Original raw report and original reviewed subject receipt remain in evidence archive; CSV original reviewed hash preserved in report subject."
+    }
+  ]
+}

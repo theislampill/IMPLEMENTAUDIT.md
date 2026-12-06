@@ -433,3 +433,28 @@ foreign, stale or uncertain state grants no release, cognition or currentness.
 It uses existing route/admission/one-use stores, not a new registry or controller.
 See continuity.md for the closed refusal, source-transition and human-input
 boundaries. No old return is retroactively admitted under these new semantics.
+
+## Additive ordinary transaction selection for request-free current admission
+
+The request-free controller-ref mode above remains the default. The same owner
+additionally accepts `--route-transaction-id` on `observe-current` and
+`admit-current` to select one exact existing ordinary child transaction. This is
+a locator, not a caller request, route-record body, source claim or authority.
+The owner derives the request from canonical custody, repeats the full ordinary
+currentness/source/predicate and identical selected-ref closing checks, and
+correlates the validated transaction in its existing result envelope.
+
+A selected transaction must be child-bound REQUIRED; admission requires its exact
+current SATISFIED state. A NOT_REQUIRED/controller record moved into a transaction
+ref is refused. Explicit recovery records, including v3/v4 recovery cognition,
+remain outside ordinary current admission in both controller and transaction
+selection. Their separate native/occurrence/custody and later ordinary reentry
+duties are unchanged.
+
+Completion and current admission remain separate operations. After transaction
+COMPLETE, invoke the selected route helper's request-free admission with that
+exact transaction identity and current H0 binding. This adds no ref promotion,
+controller-wide child maximum, synthesized request authority, admission cleanup
+or normal claim-wrapper option. Disjoint same-controller transactions and their
+typed conflicts remain independent; default controller NOT_REQUIRED consume and
+one-shot semantics are unchanged.

@@ -33,6 +33,140 @@ import time
 from pathlib import Path
 from typing import Any, Iterator, NoReturn
 
+# Bind this owner to its actual module frame before policy startup. The optional
+# received buffer is consistency evidence from an independently authenticated
+# captured-code caller, never permission or package/route/currentness authority.
+def _route_load_identity_v1(info):
+    return (info.st_dev, info.st_ino, info.st_mode, info.st_nlink,
+            info.st_size, info.st_mtime_ns, info.st_ctime_ns)
+
+
+def _route_load_cross_api_identity_v1(info):
+    # Match the claim owner's qualified Windows path/descriptor distinction.
+    # Same-API comparisons below retain ctime and all other mutation checks.
+    if (os.name == 'nt' and sys.platform == 'win32'
+            and sys.implementation.name == 'cpython'
+            and sys.version_info[:3] == (3, 12, 10)):
+        birthtime = getattr(info, 'st_birthtime_ns', None)
+        attributes = getattr(info, 'st_file_attributes', None)
+        if type(birthtime) is not int or type(attributes) is not int:
+            raise ImportError('Windows route load identity metadata is unavailable')
+        return (info.st_dev, info.st_ino, info.st_mode, info.st_nlink,
+                info.st_size, info.st_mtime_ns, birthtime, attributes)
+    return _route_load_identity_v1(info)
+
+
+def _route_source_path_v1():
+    name = __file__
+    if (type(name) is not str or not Path(name).is_absolute()
+            or name != str(Path(name)) or name != os.path.abspath(name)
+            or (os.name != 'nt' and Path(name).anchor != '/')):
+        raise ImportError('route source path spelling is not exact and absolute')
+    return Path(name)
+
+
+def _route_source_state_v1(path):
+    parents = []
+    for parent in path.parents:
+        info = parent.lstat()
+        attributes = getattr(info, 'st_file_attributes', 0)
+        if not stat.S_ISDIR(info.st_mode) or attributes & 0x400:
+            raise ImportError('route source ancestry is aliased or nonphysical')
+        parents.append((str(parent), info.st_dev, info.st_ino, info.st_mode,
+                        info.st_uid, info.st_gid, attributes))
+    info = path.lstat()
+    if (not stat.S_ISREG(info.st_mode) or info.st_nlink != 1
+            or getattr(info, 'st_file_attributes', 0) & 0x400
+            or info.st_size > 512 * 1024):
+        raise ImportError('route source is not an ordinary bounded physical file')
+    return info, tuple(parents)
+
+
+def _route_read_load_source_v1(path):
+    before, parents = _route_source_state_v1(path)
+    flags = (os.O_RDONLY | getattr(os, 'O_BINARY', 0) | getattr(os, 'O_NOFOLLOW', 0)
+             | getattr(os, 'O_NONBLOCK', 0) | getattr(os, 'O_CLOEXEC', 0))
+    with os.fdopen(os.open(path, flags), 'rb') as stream:
+        opened = os.fstat(stream.fileno())
+        if _route_load_cross_api_identity_v1(opened) != _route_load_cross_api_identity_v1(before):
+            raise ImportError('route source changed before capture')
+        raw = stream.read(512 * 1024 + 1)
+        after = os.fstat(stream.fileno())
+    current, current_parents = _route_source_state_v1(path)
+    if (_route_load_identity_v1(before) != _route_load_identity_v1(current)
+            or _route_load_identity_v1(opened) != _route_load_identity_v1(after)
+            or not (_route_load_cross_api_identity_v1(before)
+                    == _route_load_cross_api_identity_v1(opened)
+                    == _route_load_cross_api_identity_v1(after)
+                    == _route_load_cross_api_identity_v1(current))
+            or parents != current_parents or len(raw) != before.st_size
+            or len(raw) > 512 * 1024):
+        raise ImportError('route source changed during capture')
+    return raw, _route_load_identity_v1(current), parents
+
+
+def _capture_route_load_identity_v1():
+    frame = sys._getframe(1)
+    path = _route_source_path_v1()
+    if (frame.f_globals is not globals() or frame.f_locals is not globals()
+            or frame.f_code.co_name != '<module>' or frame.f_code.co_filename != str(path)):
+        raise ImportError('route load binding has no actual physical module frame')
+    raw, identity, parents = _route_read_load_source_v1(path)
+    received = '_R0033_RECEIVED_SOURCE_V1' in globals()
+    if received:
+        selected = globals()['_R0033_RECEIVED_SOURCE_V1']
+        if (type(selected) is not tuple or len(selected) != 3
+                or type(selected[0]) is not str or type(selected[1]) is not bytes
+                or type(selected[2]) is not tuple or len(selected[2]) != 7
+                or any(type(value) is not int for value in selected[2])
+                or selected != (str(path), raw, identity)):
+            raise ImportError('route source differs from its received executing buffer')
+    try:
+        compiled = compile(raw, str(path), 'exec', dont_inherit=True, optimize=sys.flags.optimize)
+    except (SyntaxError, ValueError) as exc:
+        raise ImportError('route physical source cannot be compiled') from exc
+    if compiled != frame.f_code:
+        raise ImportError('executing route code differs from its physical load snapshot')
+    current, current_parents = _route_source_state_v1(path)
+    if _route_load_identity_v1(current) != identity or current_parents != parents:
+        raise ImportError('route source changed during module comparison')
+    # Bare file loading cannot recover earlier comment bytes from code objects.
+    # Both forms retain this exact physical snapshot; only the authenticated
+    # caller's received-buffer form additionally joins its selected raw bytes.
+    return (str(path), len(raw), hashlib.sha256(raw).hexdigest(), identity, parents,
+            'received-buffer' if received else 'compiled-code-and-physical-snapshot')
+
+
+try:
+    _ROUTE_LOAD_IDENTITY_V1 = _capture_route_load_identity_v1()
+except (ImportError, OSError) as exc:
+    if __name__ != '__main__':
+        raise
+    # Avoid traceback rendering, which may reopen a replaced/FIFO source path.
+    print('route-transaction: source ' + str(exc), file=sys.stderr)
+    raise SystemExit(2)
+
+
+def _verify_route_source_location_v1():
+    path = _route_source_path_v1()
+    info, parents = _route_source_state_v1(path)
+    if (str(path), _route_load_identity_v1(info), parents) != (
+            _ROUTE_LOAD_IDENTITY_V1[0], _ROUTE_LOAD_IDENTITY_V1[3], _ROUTE_LOAD_IDENTITY_V1[4]):
+        raise ImportError('route source location differs from its bound load identity')
+    return path
+
+
+def _route_own_source_digest_v1():
+    try:
+        path = _verify_route_source_location_v1()
+        raw, identity, parents = _route_read_load_source_v1(path)
+        if (str(path), len(raw), hashlib.sha256(raw).hexdigest(), identity, parents) != _ROUTE_LOAD_IDENTITY_V1[:5]:
+            raise ImportError('route source differs from its bound load snapshot')
+        return 'sha256:' + _ROUTE_LOAD_IDENTITY_V1[2]
+    except (ImportError, OSError) as exc:
+        fail('executing route source: ' + str(exc))
+
+
 # The controller's existing source identity transitively binds this new owner.
 # Rebind both reviewed files together; missing, aliased or changed bytes fail closed.
 _ROUTE_REQUEST_POLICY_SHA256 = 'ea69123930803e428630b51565b6c7f58d079262f3feda34d95c31f0fdd6375f'
@@ -1803,6 +1937,7 @@ def current_ref(
     allow_immutable_terminal_child: bool = False,
     allow_immutable_active_child: bool = False,
     route_transaction_id: str | None = None,
+    ordinary_only: bool = False,
 ) -> tuple[str | None, dict[str, Any] | None]:
     ref = (
         transaction_route_ref_name(controller, route_transaction_id)
@@ -1823,10 +1958,12 @@ def current_ref(
         record = decoded_artifact(
             object_reader.read(oid, "current route record"), "current route record"
         )
-        if route_transaction_id is None and record.get("schema") == RECOVERY_RECORD_SCHEMA:
+        if (route_transaction_id is None or ordinary_only) and record.get("schema") == RECOVERY_RECORD_SCHEMA:
             fail("recovery record cannot occupy ordinary route custody", decision="REQUIRED")
         if route_transaction_id is not None and record.get("route_transaction_id") != route_transaction_id:
             fail("canonical transaction route ref names a foreign record", decision="REQUIRED")
+        if ordinary_only and route_transaction_id is not None and record.get("decision") != "REQUIRED":
+            fail("ordinary transaction admission requires child-bound REQUIRED custody", decision="REQUIRED")
         validate_route_record_semantics(
             repo,
             controller,
@@ -1836,6 +1973,10 @@ def current_ref(
             allow_immutable_active_child=allow_immutable_active_child,
             object_reader=object_reader,
         )
+        if ordinary_only and route_transaction_id is not None:
+            # A locator selects existing custody; it cannot turn a controller
+            # nontrigger/history record into a governed child transaction.
+            mapped_child_route(record)
     return oid, record
 
 
@@ -3770,6 +3911,14 @@ def _current_controller_from_owner_read_v1(repo, controller, parts, receipt):
 
 
 def file_digest(path: Path) -> str:
+    # Even a caller that already resolved an alias cannot relabel this instance.
+    # Metadata-only for other files; own-source reads also recheck exact bytes.
+    try:
+        own = _verify_route_source_location_v1()
+    except (ImportError, OSError) as exc:
+        fail('executing route source: ' + str(exc))
+    if path.absolute() == own:
+        return _route_own_source_digest_v1()
     digest = hashlib.sha256()
     try:
         with path.open("rb") as handle:
@@ -3780,7 +3929,48 @@ def file_digest(path: Path) -> str:
     return f"sha256:{digest.hexdigest()}"
 
 
+# Exact paired current package source; selection grants no host authority.
+_R0034_PRIVATE_PROFILE_CLAIM_V1 = (39489, 'a4d9cf66122781bc43134d0ab6af027d1fba92fb295d2d4822a28ec3e9ab915c')
+
+
 def trusted_host_executable(repo: Path, name: str) -> Path:
+    # Off by default. The grant binds the exact private-view constructor and
+    # source pair; the flag alone is neither attestation nor native authority.
+    if "IMPLEMENTAUDIT_PYTHON_PROFILE" in os.environ:
+        profile = "chatgpt-pro-private-root-v1"
+        if (os.name != "posix" or os.environ["IMPLEMENTAUDIT_PYTHON_PROFILE"] != profile
+                or os.environ.get("IMPLEMENTAUDIT_PYTHON") != "/usr/bin/python3.13"
+                or name not in {"bash", "git", "sha256sum"}):
+            fail("requested executable is outside the selected host profile")
+        helper = Path(__file__).resolve().with_name("claim-run.sh")
+        captured = child_delivery_snapshot(helper, "host profile claim owner", max_bytes=_R0034_PRIVATE_PROFILE_CLAIM_V1[0])
+        if (len(captured[0]), hashlib.sha256(captured[0]).hexdigest()) != _R0034_PRIVATE_PROFILE_CLAIM_V1:
+            fail("host profile claim owner is not the exact selected source")
+        environment = {"PATH": "/usr/bin:/bin", "LC_ALL": "C", "LANG": "C",
+            "IMPLEMENTAUDIT_PYTHON": "/usr/bin/python3.13", "IMPLEMENTAUDIT_PYTHON_PROFILE": profile}
+        command = ["/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2", "--inhibit-cache",
+            "--library-path", "/usr/lib/x86_64-linux-gnu", "/usr/bin/bash", "-c",
+            captured[0].decode("utf-8", "strict"), str(helper), "--inspect-runtime-profile"]
+        try:
+            observed = subprocess.run(command, cwd=repo, env=environment,
+                stdin=subprocess.DEVNULL, capture_output=True, close_fds=True, timeout=10, check=False)
+        except (OSError, subprocess.TimeoutExpired) as exc:
+            fail("selected host profile inspection is unavailable: " + str(exc))
+        expected = b"implementaudit.host-runtime-inspection.v1\tchatgpt-pro-private-root-v1\t/usr/bin/python3.13\n"
+        if (observed.returncode != 0 or observed.stdout != expected or observed.stderr
+                or child_delivery_snapshot(helper, "host profile claim owner", max_bytes=_R0034_PRIVATE_PROFILE_CLAIM_V1[0]) != captured):
+            fail("selected host profile failed its exact live inspection")
+        resolved = Path("/usr/bin") / name
+        try:
+            info = os.lstat(resolved)
+            if (resolved.resolve(strict=True) != resolved or not stat.S_ISREG(info.st_mode)
+                    or info.st_uid != 65534 or info.st_nlink != 1
+                    or info.st_mode & (stat.S_IWGRP | stat.S_IWOTH)
+                    or not info.st_mode & stat.S_IXUSR or not os.statvfs(resolved).f_flag & os.ST_RDONLY):
+                fail("selected fixed host tool is outside the inspected immutable image")
+        except OSError as exc:
+            fail("selected fixed host tool cannot be observed: " + str(exc))
+        return resolved
     selected: str | None = None
     if os.name == "nt" and name == "bash":
         for key in ("ProgramFiles", "ProgramFiles(x86)"):
@@ -3907,6 +4097,12 @@ def pure_route_environment() -> dict[str, str]:
         fail("pure R0033 reader PATH is unavailable")
     environment["PYTHONNOUSERSITE"] = "1"
     environment["PYTHONSAFEPATH"] = "1"
+    if "IMPLEMENTAUDIT_PYTHON_PROFILE" in os.environ:
+        if (os.environ["IMPLEMENTAUDIT_PYTHON_PROFILE"] != "chatgpt-pro-private-root-v1"
+                or os.environ.get("IMPLEMENTAUDIT_PYTHON") != "/usr/bin/python3.13"):
+            fail("pure route reader received a foreign runtime profile")
+        environment.update({"IMPLEMENTAUDIT_PYTHON_PROFILE": "chatgpt-pro-private-root-v1",
+            "IMPLEMENTAUDIT_PYTHON": "/usr/bin/python3.13"})
     return environment
 
 
@@ -4049,31 +4245,43 @@ def request_observations(
     return sorted(invalidators), observed_inputs
 
 
+# The repository composition retains its complete original reference.
+# The package generator selects the declared ordinary owner set as a literal;
+# callers, environment flags and absent-file fallback cannot choose this domain.
+_R0034_ORDINARY_REFERENCE_NAMES_V1 = (
+    "routing.md", "continuity.md", "transcript-contract.md", "host-session-binding.md")
+_R0033_PACKAGE_REFERENCE_NAMES_V1 = ("route-obligations.md",)
+
+
 def executing_package_evidence(
-    repo: Path, request: dict[str, Any], decision: str | None = None
+    repo: Path, request: dict[str, Any], decision: str | None = None,
+    *, expected_identity_inputs: dict[str, str] | None = None,
+    expected_inventory_sha256: str | None = None,
 ) -> tuple[dict[str, Any], dict[str, str]]:
+    _route_own_source_digest_v1()  # BEFORE paths or source evidence are selected.
     if decision is None:
         decision = (
             "NOT_REQUIRED"
             if mechanical_action_class(request["action"]["argv"]) in CLOSED_ACTION_CLASSES
             else "REQUIRED"
         )
-    skill_root = Path(__file__).resolve().parent.parent
+    skill_root = Path(_ROUTE_LOAD_IDENTITY_V1[0]).parent.parent
     source_paths = [
         skill_root / "SKILL.md",
-        skill_root / "references" / "route-obligations.md",
-        Path(__file__).resolve(),
-        Path(__file__).resolve().with_name("claim-run.sh"),
+        *(skill_root / "references" / name for name in _R0033_PACKAGE_REFERENCE_NAMES_V1),
+        Path(_ROUTE_LOAD_IDENTITY_V1[0]),
+        Path(_ROUTE_LOAD_IDENTITY_V1[0]).with_name("claim-run.sh"),
     ]
     # This composition delegates migrated authority to the original R0039
     # owner. Bind the complete adjacent delegation chain into the existing
     # package/source fingerprint; later drift invalidates the route.
-    source_paths.extend(Path(__file__).resolve().with_name(name) for name in (
+    source_paths.extend(Path(_ROUTE_LOAD_IDENTITY_V1[0]).with_name(name) for name in (
         "claim-run-rotation.py", "rotate-canonical-state.py", "canonical_hot_projection.py",
         "canonical_custody.py", "canonical_rotation_inputs.py", "read-canonical-pair.py", "validate-run-root.sh"))
     reason = mechanical_required_reason(request["action"]["argv"])
+    selected_inventory = child_delivery_inventory_expectation(expected_identity_inputs, expected_inventory_sha256)
     if decision == "REQUIRED" and reason in CHILD_ROUTE_MAP:
-        source_paths.append(Path(__file__).resolve().with_name("resolve-internal-skill.py"))
+        source_paths.append(Path(_ROUTE_LOAD_IDENTITY_V1[0]).with_name("resolve-internal-skill.py"))
     if mechanical_action_class(request["action"]["argv"]) == "EXACT_PACKAGE_OR_TOPOLOGY_VERIFICATION":
         source_paths.append(Path(request["action"]["argv"][2]).resolve())
     package = {
@@ -4088,13 +4296,27 @@ def executing_package_evidence(
         package["worktree_read_set"] = worktree_read_set(repo)
     if decision == "REQUIRED" and reason in CHILD_ROUTE_MAP:
         identity_inputs: dict[str, str] = {}
-        child_raw, child = child_delivery_bytes(CHILD_ROUTE_MAP[reason][0], identity_inputs=identity_inputs)
+        child_raw, child = child_delivery_bytes(
+            CHILD_ROUTE_MAP[reason][0], identity_inputs=identity_inputs,
+            expected_identity_inputs=expected_identity_inputs,
+            expected_inventory_sha256=expected_inventory_sha256,
+        )
         for name, digest in identity_inputs.items():
             if name in package["source_digests"] and package["source_digests"][name] != digest:
                 fail("executing package source changed during child identity binding")
             package["source_digests"][name] = digest
         child_source = {"identity": str(child), "digest": bytes_identity(child_raw)["digest"]}
     else:
+        if selected_inventory is not None:
+            # Independent package selection is mechanical verification, not a
+            # child resolution or lifecycle. The default cheap path has no pin
+            # and does not perform this additional work.
+            selected_inputs = verify_selected_standalone_package(
+                expected_identity_inputs, expected_inventory_sha256)
+            for name, digest in selected_inputs.items():
+                if name in package["source_digests"] and package["source_digests"][name] != digest:
+                    fail("executing package source changed during standalone selection")
+                package["source_digests"][name] = digest
         state = "UNMAPPED_REQUIRED" if decision == "REQUIRED" else decision
         identity = f"R0033:{state}:NO_CHILD"
         child_source = {"identity": identity, "digest": digest_json({"identity": identity})}
@@ -4105,10 +4327,166 @@ def executing_package_evidence(
         final_raw, final_child = child_delivery_bytes(
             CHILD_ROUTE_MAP[reason][0], identity_inputs=final_inputs,
             expected_identity_inputs=identity_inputs,
+            expected_inventory_sha256=expected_inventory_sha256,
         )
         if (final_raw != child_raw or final_child != child or final_inputs != identity_inputs):
             fail("child delivery inputs changed during executing package binding")
     return package, child_source
+
+
+
+# The ordinary product selects this reviewed implementation. Its full-file
+# inventory pin still binds any qualified trailing-comment compatibility form.
+_R0034_RESOLVER_CAPTURE_SOURCE_V1 = (27467, '00c208d1fbc5340465778277dab035497e317a0485d94bc2404429894c7c5304')
+
+
+def _current_resolver_capture_source(raw: bytes) -> bool:
+    length, digest = _R0034_RESOLVER_CAPTURE_SOURCE_V1
+    if len(raw) < length or hashlib.sha256(raw[:length]).hexdigest() != digest:
+        return False
+    tail = raw[length:]
+    # No source transformation: only blank/comment-only extra physical lines.
+    return not tail or re.fullmatch(rb'(?:[ \t]*(?:#[^\r\n]*)?\r?\n)*', tail) is not None
+
+
+def _resolver_capture_call(material, inventory_pin, selected_child):
+    """Use the existing captured-code mechanism for one complete observation."""
+    import functools
+    import io
+    skill_root = Path(__file__).resolve().parent.parent
+    governor, resolver = skill_root/'SKILL.md', skill_root/'scripts/resolve-internal-skill.py'
+    source = material[resolver][0]
+    if not _current_resolver_capture_source(source):
+        fail("selected resolver is outside the current capture source profile")
+    direct = len(source) == _R0034_RESOLVER_CAPTURE_SOURCE_V1[0]
+    scope, capture = None, None
+    if direct:
+        output = io.StringIO()
+        scope = {'__name__':'_qualified_resolver_capture','__file__':str(resolver),
+                 'print':functools.partial(print,file=output)}
+        exec(compile(source,str(resolver),'exec'),scope)
+        try:
+            capture = scope['capture_package_layout'](governor,inventory_pin,selected_child)
+            value = scope['capture_wire'](capture)
+        except (SystemExit,KeyError,OSError,ValueError,TypeError,RecursionError) as exc:
+            fail("selected resolver capture refused: " + str(exc))
+        if output.getvalue():
+            fail("selected resolver capture emitted an unexpected stream")
+    else:
+        # Preserve isolation for qualified nonidentical source. A complete
+        # closed snapshot is returned; the later snapshot must equal this one.
+        bridge = ("import sys,json; from pathlib import Path; "
+            "scope={'__name__':'_qualified_resolver_capture','__file__':sys.argv[1]}; "
+            "exec(compile(sys.stdin.buffer.read(),sys.argv[1],'exec'),scope); "
+            "capture=scope['capture_package_layout'](Path(sys.argv[2]),sys.argv[4] or None,sys.argv[3] or None); "
+            "result=json.dumps(scope['capture_wire'](capture),sort_keys=True,separators=(',',':')); "
+            "scope['close_package_capture'](capture); sys.stdout.write(result)")
+        result = subprocess.run([sys.executable,'-I','-B','-c',bridge,str(resolver),str(governor),
+            selected_child or '',inventory_pin or ''],input=source,cwd=skill_root,
+            env=pure_route_environment(),capture_output=True,check=False)
+        if result.returncode or result.stderr or len(result.stdout) > 96*1024*1024:
+            fail("selected compatibility resolver capture refused")
+        value = decoded_artifact(result.stdout,"selected resolver capture")
+    keys={'schema','governor','pin','child','path','raw','material','identities','namespace','directories','expected_paths','standalone'}
+    if (not isinstance(value,dict) or set(value)!=keys or value['schema']!='implementaudit.resolver-capture.v1'
+            or (value['governor'],value['pin'],value['child'])!=(str(governor),inventory_pin,selected_child)):
+        fail("selected resolver returned a foreign capture")
+    _resolver_capture_authorization(material,value)
+    return scope,capture,value
+
+
+def _resolver_capture_authorization(material, value):
+    """Retain the caller's original physical source authorization."""
+    import base64
+    try:
+        rows = value['material']
+        captured = {row[0]:row for row in rows}
+        if len(captured)!=len(rows):
+            fail("resolver capture repeats a physical source")
+        for path,(raw,identity) in material.items():
+            _,encoded,observed=captured[str(path)]
+            if (base64.b64decode(encoded,validate=True)!=raw
+                    or tuple(observed[i] for i in (0,1,4,5,6))!=identity):
+                fail("resolver capture replaced its pre-authorized source")
+    except (KeyError,IndexError,ValueError,TypeError) as exc:
+        fail("resolver capture source proof is malformed: "+str(exc))
+
+
+def _close_resolver_capture(material, inventory_pin, selected_child, observation):
+    scope,capture,value=observation
+    if scope is None:
+        if _resolver_capture_call(material,inventory_pin,selected_child)[2]!=value:
+            fail("compatibility resolver closing capture differs from its opening subject")
+    else:
+        try:
+            scope['close_package_capture'](capture)
+        except (SystemExit,KeyError,OSError,ValueError,TypeError,RecursionError) as exc:
+            fail("selected resolver closing capture refused: "+str(exc))
+    for path,before in material.items():
+        if child_delivery_snapshot(path,path.name,max_bytes=len(before[0]))!=before:
+            fail("selected resolver source changed during capture")
+
+
+def _capture_identity_inputs(value, expected_identity_inputs):
+    try:
+        observed=dict(value['identities'])
+        expected={'SKILL.md','resolve-internal-skill.py'}
+        if value['standalone']:
+            expected|={'IMPLEMENTAUDIT_PACKAGE.json','IMPLEMENTAUDIT_INVENTORY.json'}
+        if len(observed)!=len(value['identities']) or set(observed)!=expected:
+            fail("resolver capture has a foreign source-map domain")
+        if any(not isinstance(item,str) or not HEX_RE.fullmatch(item) for item in observed.values()):
+            fail("resolver capture has malformed source identities")
+        if expected_identity_inputs is not None and value['standalone'] and any(
+                expected_identity_inputs.get(name)!=observed[name]
+                for name in ('IMPLEMENTAUDIT_PACKAGE.json','IMPLEMENTAUDIT_INVENTORY.json')):
+            fail("standalone delivery identity metadata differs from the bound route package")
+        return observed
+    except (ValueError,TypeError) as exc:
+        fail("resolver capture source identities are malformed: "+str(exc))
+
+
+def verify_selected_standalone_package(expected_identity_inputs, expected_inventory_sha256):
+    material,pin=capture_selected_resolver_inputs(expected_identity_inputs,expected_inventory_sha256)
+    if pin is None:
+        fail("package-only selection requires an independently received inventory")
+    resolver=Path(__file__).resolve().with_name('resolve-internal-skill.py')
+    if not _current_resolver_capture_source(material[resolver][0]):
+        return _legacy_verify_selected_standalone_package(expected_identity_inputs,expected_inventory_sha256)
+    observation=_resolver_capture_call(material,pin,None)
+    if observation[2]['path'] is not None or observation[2]['raw'] is not None or not observation[2]['standalone']:
+        fail("package-only capture selected a child or foreign layout")
+    observed=_capture_identity_inputs(observation[2],expected_identity_inputs)
+    _close_resolver_capture(material,pin,None,observation)
+    return observed
+
+
+def child_delivery_bytes(mapped_child: str, *, identity_inputs=None,
+                         expected_identity_inputs=None, expected_inventory_sha256=None):
+    import base64
+    if mapped_child not in {child for child,_ in CHILD_ROUTE_MAP.values()}:
+        fail("governed child route is outside the closed population")
+    material,pin=capture_selected_resolver_inputs(expected_identity_inputs,expected_inventory_sha256)
+    root=Path(__file__).resolve().parent.parent
+    resolver=root/'scripts/resolve-internal-skill.py'
+    if not _current_resolver_capture_source(material[resolver][0]):
+        return _legacy_child_delivery_bytes(mapped_child,identity_inputs=identity_inputs,
+            expected_identity_inputs=expected_identity_inputs,expected_inventory_sha256=expected_inventory_sha256)
+    observation=_resolver_capture_call(material,pin,mapped_child)
+    value=observation[2]
+    try:
+        child=Path(value['path']);raw=base64.b64decode(value['raw'],validate=True)
+    except (ValueError,TypeError) as exc:
+        fail("resolver returned malformed child bytes: "+str(exc))
+    expected=(root/'internal-procedures'/f'{mapped_child}.md' if value['standalone']
+              else root.parent/mapped_child/'SKILL.md').absolute()
+    if child!=expected or len(raw)>32*1024*1024:
+        fail("resolved child is outside its exact package layout or bound")
+    observed=_capture_identity_inputs(value,expected_identity_inputs)
+    if identity_inputs is not None:
+        identity_inputs.update(observed)
+    _close_resolver_capture(material,pin,mapped_child,observation)
+    return raw,child
 
 
 def route_semantic_basis(
@@ -4116,12 +4494,17 @@ def route_semantic_basis(
     current: dict[str, str],
     request: dict[str, Any],
     host_binding_generation: str,
+    *, expected_identity_inputs: dict[str, str] | None = None,
+    expected_inventory_sha256: str | None = None,
 ) -> dict[str, Any]:
     """Compute the R0033 route predicate without host-event attribution."""
     recovery_capsule = post_compaction_recovery_capsule(repo, request)
     noncurrent, observed_inputs = request_observations(repo, current, request)
     decision, classification, invalidators = classify(request, noncurrent)
-    package, child_source = executing_package_evidence(repo, request, decision)
+    package, child_source = executing_package_evidence(
+        repo, request, decision, expected_identity_inputs=expected_identity_inputs,
+        expected_inventory_sha256=expected_inventory_sha256,
+    )
     identity_seed = {
         "request": request,
         "controller_record_oid": current["controller_record_oid"],
@@ -4309,10 +4692,13 @@ def evaluate(
     args: argparse.Namespace,
     current: dict[str, str],
     request: dict[str, Any],
+    *, expected_identity_inputs: dict[str, str] | None = None,
 ) -> tuple[str, str, list[str], dict[str, Any], str, str, str | None]:
     """Evaluate one effect path with mandatory exact R003A attribution."""
     basis = route_semantic_basis(
-        repo, current, request, args.binding_generation)
+        repo, current, request, args.binding_generation,
+        expected_identity_inputs=expected_identity_inputs,
+        expected_inventory_sha256=getattr(args, "expected_inventory_sha256", None))
     attributed = validate_binding(
         repo,
         common,
@@ -4596,7 +4982,8 @@ def _pure_route_semantics_v1(repo, controller, oid, record, current, expected_cu
         fail("route retained host dependency identity is malformed")
     request = candidate_request_from_record(record, require_current_inputs=True)
     basis = route_semantic_basis(
-        repo, current, request, binding_generation)
+        repo, current, request, binding_generation,
+        expected_identity_inputs=record["package"]["source_digests"])
     (
         decision,
         classification,
@@ -4708,6 +5095,8 @@ def binding_args(parser: argparse.ArgumentParser) -> None:
 def common_args(parser: argparse.ArgumentParser) -> None:
     binding_args(parser)
     parser.add_argument("--request", required=True)
+    parser.add_argument("--expected-inventory-sha256",
+                        help="independently received standalone inventory pin for initial child selection; retained route custody supplies later expectations")
     parser.add_argument("--mirror-claim", choices=("ABSENT", "PENDING", "SATISFIED"), default="ABSENT")
     parser.add_argument("--requester-identity", default="governor")
     parser.add_argument("--writer-key", action="append", default=[])
@@ -4738,7 +5127,8 @@ def validate_route_currentness(
         if record.get(key) != value:
             fail(f"route decision expired because bound {key} changed", decision=record["decision"])
     decision, classification, invalidators, evidence, fingerprint, transaction_id, obligation_id = evaluate(
-        repo, common, args, current, request
+        repo, common, args, current, request,
+        expected_identity_inputs=record["package"]["source_digests"],
     )
     if (
         record.get("expiry_fingerprint") != fingerprint
@@ -4763,8 +5153,14 @@ def post_route_currentness(
     expected_oid: str,
 ) -> None:
     post_current = current_controller(repo, args.controller)
-    post_eval = evaluate(repo, common, args, post_current, request)
     transaction_id = getattr(args, "route_transaction_id", None)
+    opening_oid, opening_record = current_ref(
+        repo, args.controller, route_transaction_id=transaction_id
+    )
+    if opening_oid != expected_oid or opening_record is None:
+        fail("route lifecycle changed before its post-transition read", decision="REQUIRED")
+    post_eval = evaluate(repo, common, args, post_current, request,
+                         expected_identity_inputs=opening_record["package"]["source_digests"])
     post_oid, _ = current_ref(
         repo, args.controller, route_transaction_id=transaction_id
     )
@@ -4899,7 +5295,8 @@ def standalone_child_delivery_identity(
     def read(name: str) -> bytes:
         path = skill_root / name
         if path not in material:
-            material[path] = child_delivery_snapshot(path, name)
+            limit = 1024 * 1024 if name.endswith(".json") else 32 * 1024 * 1024
+            material[path] = child_delivery_snapshot(path, name, max_bytes=limit)
         return material[path][0]
     def metadata(name: str) -> dict[str, Any]:
         def nonfinite(value: str) -> NoReturn:
@@ -4916,7 +5313,8 @@ def standalone_child_delivery_identity(
     package_keys = {"schema_version", "logical_package", "package_name", "description", "publisher",
                     "marketplace", "runtime_version", "release_family", "public_governor", "public_entrypoint",
                     "required_skills", "internal_skills", "shared_resource_roots", "host_manifests",
-                    "generated_projections", "inventory_contract", "budgets", "generic_activegraph_dependency"}
+                    "generated_projections", "inventory_contract", "budgets", "budget_revision",
+                    "budget_history", "generic_activegraph_dependency"}
     inventory_keys = {"schema", "artifact_role", "package_name", "runtime_version", "release_family",
                       "public_governor", "required_skills", "internal_skills", "source", "members"}
     if (set(package) != package_keys or type(package.get("schema_version")) is not int
@@ -4963,7 +5361,7 @@ def standalone_child_delivery_identity(
     if ({name for name in members if name.startswith("internal-procedures/")} != procedure_names
             or any(name == "IMPLEMENTAUDIT_INVENTORY.json" or name.startswith(("skills/", "hooks/", ".codex-plugin/", ".claude-plugin/")) for name in members)):
         fail("standalone inventory exposes an ambiguous projection population")
-    for name in ("SKILL.md", "IMPLEMENTAUDIT_PACKAGE.json", *sorted(procedure_names)):
+    for name in ("SKILL.md", "IMPLEMENTAUDIT_PACKAGE.json", "scripts/resolve-internal-skill.py", *sorted(procedure_names)):
         raw = read(name)
         if members.get(name) != {"path": name, "bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}:
             fail(f"standalone {name} disagrees with its unique inventory identity")
@@ -4975,15 +5373,55 @@ def standalone_child_delivery_identity(
             if raw.startswith(b"---\n") or raw.startswith(b"---\r\n"):
                 fail("standalone procedure retains discoverable YAML frontmatter")
 
-def resolved_child_delivery_path(mapped_child: str, governor: Path, resolver: Path) -> Path:
-    before = child_delivery_snapshot(resolver, "internal-child resolver")
-    if (hashlib.sha256(before[0]).hexdigest() ==
-            '97ce587a295cfa0f13276a8dfccf63ca9f679352fdcf0d769a095eab5284b67d'
-            and mapped_child in {'audit-state', 'audit-assess', 'audit-implement', 'audit-andon'}):
+def child_delivery_inventory_expectation(
+    expected_identity_inputs: dict[str, str] | None, explicit: str | None = None,
+) -> str | None:
+    """Receive a caller pin or an existing canonical pin, never a target sample."""
+    if explicit is not None and (not isinstance(explicit, str) or not re.fullmatch(r"[0-9a-f]{64}", explicit)):
+        fail("standalone inventory expectation is not an exact SHA-256")
+    retained = None
+    if expected_identity_inputs is not None:
+        if not isinstance(expected_identity_inputs, dict):
+            fail("retained package source expectation is malformed")
+        names = {"IMPLEMENTAUDIT_PACKAGE.json", "IMPLEMENTAUDIT_INVENTORY.json"}
+        present = names.intersection(expected_identity_inputs)
+        if present and present != names:
+            fail("retained standalone metadata expectation is incomplete")
+        if present:
+            value = expected_identity_inputs["IMPLEMENTAUDIT_INVENTORY.json"]
+            if not isinstance(value, str) or not HEX_RE.fullmatch(value):
+                fail("retained standalone inventory expectation is malformed")
+            retained = value.removeprefix("sha256:")
+    if retained is not None and explicit is not None and explicit != retained:
+        fail("new inventory expectation cannot rebind an existing route")
+    return retained if retained is not None else explicit
+
+
+def resolved_child_delivery_path(
+    mapped_child: str, governor: Path, resolver: Path,
+    expected_inventory_sha256: str | None = None,
+    expected_resolver_digest: str | None = None,
+) -> Path:
+    before = child_delivery_snapshot(resolver, "internal-child resolver", max_bytes=32 * 1024 * 1024)
+    resolver_digest = hashlib.sha256(before[0]).hexdigest()
+    if expected_resolver_digest is not None and expected_resolver_digest != "sha256:" + resolver_digest:
+        fail("internal-child resolver differs from its captured source expectation")
+    reviewed = {
+        '97ce587a295cfa0f13276a8dfccf63ca9f679352fdcf0d769a095eab5284b67d': False,
+        '565ff82248e78271ea20b9685b55e2124d95e798fdfa9b4a7877fe246402887c': True,
+        '46495553f3871001f8809fab2edc437f764ac42b25aa11299cbcf27b47f761aa': True,
+    }
+    if mapped_child not in {'audit-state', 'audit-assess', 'audit-implement', 'audit-andon'}:
+        fail("governed child route is outside the closed population")
+    if expected_inventory_sha256 is not None and reviewed.get(resolver_digest) is False:
+        fail("historical resolver cannot consume a current standalone expectation")
+    if resolver_digest in reviewed:
         import io
         import functools
-        # source repo: execute the exact known resolver's own layout checks.
-        # No path/population result is cached; unknown code keeps its CLI route.
+        # Execute the reviewed captured buffer, never an unchecked pathname
+        # reread. Its stdlib imports are already loaded by this verified owner;
+        # package-local Python files cannot become resolver startup modules.
+        # Unknown source keeps the isolated CLI compatibility path below.
         namespace = {'__name__': '_qualified_internal_child_resolver', '__file__': str(resolver)}
         output, errors = io.StringIO(), io.StringIO()
         code = 0
@@ -4992,18 +5430,38 @@ def resolved_child_delivery_path(mapped_child: str, governor: Path, resolver: Pa
         namespace['print'] = functools.partial(print, file=output)
         exec(compile(before[0], str(resolver), 'exec'), namespace)
         try:
-            namespace['resolve'](governor, mapped_child)
+            if reviewed[resolver_digest]:
+                namespace['resolve'](governor, mapped_child, expected_inventory_sha256)
+            else:
+                namespace['resolve'](governor, mapped_child)
         except SystemExit as exc:
             code = 1
             errors.write(str(exc.code) + '\n')
-        if child_delivery_snapshot(resolver, "internal-child resolver") != before:
-            fail("internal-child resolver source changed during resolution")
+        except (OSError, ValueError, TypeError, RecursionError) as exc:
+            code = 1
+            errors.write("selected package cannot be safely inspected: " + type(exc).__name__ + '\n')
         completed = subprocess.CompletedProcess([], code, output.getvalue(), errors.getvalue())
     else:
-        completed = subprocess.run(
-            [sys.executable, str(resolver), "--governor", str(governor), "--child", mapped_child],
-            cwd=governor.parent, env=pure_route_environment(), text=True, capture_output=True, check=False,
+        # Preserve the existing CLI for other selected source versions, while
+        # executing exactly the captured bytes rather than reopening the path.
+        # Isolation excludes package-local startup imports and bytecode writes.
+        command = [sys.executable, "-I", "-B", "-c",
+                   "import sys; sys.argv=sys.argv[1:]; "
+                   "scope=vars(sys.modules['__main__']); "
+                   "scope.update(__file__=sys.argv[0], __package__=None, __spec__=None); "
+                   "exec(compile(sys.stdin.buffer.read(), sys.argv[0], 'exec'), "
+                   "scope)",
+                   str(resolver), "--governor", str(governor), "--child", mapped_child]
+        if expected_inventory_sha256 is not None:
+            command.extend(["--expected-inventory-sha256", expected_inventory_sha256])
+        raw_result = subprocess.run(
+            command, input=before[0],
+            cwd=governor.parent, env=pure_route_environment(), capture_output=True, check=False,
         )
+        completed = subprocess.CompletedProcess(command, raw_result.returncode,
+            raw_result.stdout.decode("utf-8", "strict"), raw_result.stderr.decode("utf-8", "strict"))
+    if child_delivery_snapshot(resolver, "internal-child resolver", max_bytes=len(before[0])) != before:
+        fail("internal-child resolver source changed during resolution")
     if completed.returncode:
         detail = completed.stderr.strip() or completed.stdout.strip() or f"exit {completed.returncode}"
         fail(f"internal-child resolver refused {mapped_child}: {detail}")
@@ -5013,25 +5471,129 @@ def resolved_child_delivery_path(mapped_child: str, governor: Path, resolver: Pa
     return Path(rows[0])
 
 
-def child_delivery_bytes(
-    mapped_child: str, *, identity_inputs: dict[str, str] | None = None,
+def capture_selected_resolver_inputs(
     expected_identity_inputs: dict[str, str] | None = None,
-) -> tuple[bytes, Path]:
-    if mapped_child not in {child for child, _ in CHILD_ROUTE_MAP.values()}:
-        fail("governed child route is outside the closed population")
+    expected_inventory_sha256: str | None = None,
+) -> tuple[dict[Path, tuple[bytes, tuple[int, ...]]], str | None]:
+    """Authorize source execution from retained custody or a received inventory."""
     skill_root = Path(__file__).resolve().parent.parent
     governor = skill_root / "SKILL.md"
     resolver = Path(__file__).resolve().with_name("resolve-internal-skill.py")
     material = {
-        governor: child_delivery_snapshot(governor, "governor"),
-        resolver: child_delivery_snapshot(resolver, "internal-child resolver"),
+        governor: child_delivery_snapshot(governor, "governor", max_bytes=32 * 1024 * 1024),
+        resolver: child_delivery_snapshot(resolver, "internal-child resolver", max_bytes=32 * 1024 * 1024),
     }
-    child = resolved_child_delivery_path(mapped_child, governor, resolver)
+    inventory_pin = child_delivery_inventory_expectation(expected_identity_inputs, expected_inventory_sha256)
+    if expected_identity_inputs is not None:
+        for source in (governor, resolver):
+            if expected_identity_inputs.get(source.name) != bytes_identity(material[source][0])["digest"]:
+                fail("child delivery source differs from the retained route package before resolution")
+    if inventory_pin is not None:
+        inventory_path = skill_root / "IMPLEMENTAUDIT_INVENTORY.json"
+        material[inventory_path] = child_delivery_snapshot(inventory_path, inventory_path.name, max_bytes=1024 * 1024)
+        if hashlib.sha256(material[inventory_path][0]).hexdigest() != inventory_pin:
+            fail("standalone inventory differs from the independently received selection")
+        # The independently pinned inventory must authorize the captured
+        # resolver before even its compatibility CLI may execute. Inspect only
+        # this bounded metadata here; the existing resolver owns the complete
+        # bounded member/population verification before child bytes are read.
+        inventory = decoded_artifact(material[inventory_path][0], "selected standalone inventory")
+        rows = inventory.get("members") if isinstance(inventory, dict) else None
+        if not isinstance(rows, list):
+            fail("selected standalone inventory has no exact resolver member")
+        selected = [row for row in rows if isinstance(row, dict)
+                    and row.get("path") == "scripts/resolve-internal-skill.py"]
+        expected_resolver = {"path": "scripts/resolve-internal-skill.py",
+            "bytes": len(material[resolver][0]), "sha256": hashlib.sha256(material[resolver][0]).hexdigest()}
+        if (len(selected) != 1 or type(selected[0].get("bytes")) is not int
+                or selected[0] != expected_resolver):
+            fail("captured resolver differs from the independently selected inventory")
+    return material, inventory_pin
+
+
+def _legacy_verify_selected_standalone_package(
+    expected_identity_inputs: dict[str, str] | None,
+    expected_inventory_sha256: str | None,
+) -> dict[str, str]:
+    """Use the existing complete package verifier without selecting any child."""
+    material, inventory_pin = capture_selected_resolver_inputs(
+        expected_identity_inputs, expected_inventory_sha256)
+    if inventory_pin is None:
+        fail("package-only selection requires an independently received inventory")
+    skill_root = Path(__file__).resolve().parent.parent
+    governor, resolver = skill_root / "SKILL.md", skill_root / "scripts/resolve-internal-skill.py"
+    package = skill_root / "IMPLEMENTAUDIT_PACKAGE.json"
+    material[package] = child_delivery_snapshot(package, package.name, max_bytes=1024 * 1024)
+    source = material[resolver][0]
+    def verify_layout() -> None:
+        if hashlib.sha256(source).hexdigest() == "46495553f3871001f8809fab2edc437f764ac42b25aa11299cbcf27b47f761aa":
+            import io
+            import functools
+            output = io.StringIO()
+            scope = {"__name__": "_qualified_standalone_verifier", "__file__": str(resolver),
+                     "print": functools.partial(print, file=output)}
+            exec(compile(source, str(resolver), "exec"), scope)
+            try:
+                scope["verify_package_layout"](governor, inventory_pin)
+            except (SystemExit, OSError, ValueError, TypeError, RecursionError) as exc:
+                fail("selected standalone package verification refused: " + str(exc))
+            if output.getvalue():
+                fail("package-only verifier emitted an unexpected result stream")
+        else:
+            # Full package-only verification is an explicit source capability.
+            # Unknown versions retain their child CLI elsewhere; absence of this
+            # verifier never silently falls back to choosing an arbitrary child.
+            command = [sys.executable, "-I", "-B", "-c",
+                "import sys; from pathlib import Path; "
+                "scope={'__name__':'_selected_standalone_verifier','__file__':sys.argv[1]}; "
+                "exec(compile(sys.stdin.buffer.read(), sys.argv[1], 'exec'), scope); "
+                "verify=scope.get('verify_package_layout'); "
+                "callable(verify) or sys.exit('selected source lacks full package-only verification'); "
+                "verify(Path(sys.argv[2]), sys.argv[3])",
+                str(resolver), str(governor), inventory_pin]
+            result = subprocess.run(command, input=source, cwd=skill_root,
+                env=pure_route_environment(), capture_output=True, check=False)
+            if result.returncode or result.stdout or result.stderr:
+                fail("selected source full package-only verification refused")
+    verify_layout()
+    governor_name, governor_version = skill_frontmatter_identity(material[governor][0], "governor")
+    if governor_name != "implementaudit":
+        fail("executing governor identity is not implementaudit")
+    standalone_child_delivery_identity(skill_root, governor_version, material)
+    for path, before in material.items():
+        if child_delivery_snapshot(path, path.name, max_bytes=len(before[0])) != before:
+            fail("selected standalone package source changed during verification")
+    observed = {path.name: bytes_identity(material[path][0])["digest"] for path in
+        (governor, resolver, package, skill_root / "IMPLEMENTAUDIT_INVENTORY.json")}
+    if expected_identity_inputs is not None and any(
+            expected_identity_inputs.get(name) != observed[name]
+            for name in ("IMPLEMENTAUDIT_PACKAGE.json", "IMPLEMENTAUDIT_INVENTORY.json")):
+        fail("selected standalone metadata differs from the retained route package")
+    # Match child delivery's finite closing check after the extra identity
+    # captures. A competing package introduced in that interval must refuse;
+    # this is neither an atomic namespace lease nor a child selection.
+    verify_layout()
+    return observed
+
+
+def _legacy_child_delivery_bytes(
+    mapped_child: str, *, identity_inputs: dict[str, str] | None = None,
+    expected_identity_inputs: dict[str, str] | None = None,
+    expected_inventory_sha256: str | None = None,
+) -> tuple[bytes, Path]:
+    if mapped_child not in {child for child, _ in CHILD_ROUTE_MAP.values()}:
+        fail("governed child route is outside the closed population")
+    skill_root = Path(__file__).resolve().parent.parent
+    governor, resolver = skill_root / "SKILL.md", skill_root / "scripts/resolve-internal-skill.py"
+    material, inventory_pin = capture_selected_resolver_inputs(
+        expected_identity_inputs, expected_inventory_sha256)
+    resolver_expectation = bytes_identity(material[resolver][0])["digest"]
+    child = resolved_child_delivery_path(mapped_child, governor, resolver, inventory_pin, resolver_expectation)
     canonical = (skill_root.parent / mapped_child / "SKILL.md").absolute()
     standalone = (skill_root / "internal-procedures" / f"{mapped_child}.md").absolute()
     if child not in {canonical, standalone}:
         fail(f"resolved {mapped_child} child is outside the executing package layout")
-    material[child] = child_delivery_snapshot(child, "governed child")
+    material[child] = child_delivery_snapshot(child, "governed child", max_bytes=32 * 1024 * 1024)
     child_raw, governor_raw = material[child][0], material[governor][0]
     governor_name, governor_version = skill_frontmatter_identity(governor_raw, "governor")
     if governor_name != "implementaudit":
@@ -5044,7 +5606,7 @@ def child_delivery_bytes(
         namespace_before = standalone_child_delivery_namespace(skill_root)
         standalone_child_delivery_identity(skill_root, governor_version, material)
     for path, before in material.items():
-        if child_delivery_snapshot(path, path.name) != before:
+        if child_delivery_snapshot(path, path.name, max_bytes=len(before[0])) != before:
             fail("child delivery identity input changed before delivery")
     # Bind representation inputs through the existing package evidence owner.
     observed_inputs = {path.name: bytes_identity(material[path][0])["digest"] for path in
@@ -5060,7 +5622,7 @@ def child_delivery_bytes(
     # Reobserve the full existing resolver contract and standalone namespace
     # after material rereads and output construction. These are finite checks,
     # not atomicity or detection of every intervening change-and-restore.
-    if resolved_child_delivery_path(mapped_child, governor, resolver) != child:
+    if resolved_child_delivery_path(mapped_child, governor, resolver, inventory_pin, resolver_expectation) != child:
         fail("child delivery namespace selected a different role or path")
     if child == standalone and standalone_child_delivery_namespace(skill_root) != namespace_before:
         fail("standalone delivery namespace changed before delivery")
@@ -5724,7 +6286,9 @@ def validate_current_result(
     expected_record: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     history_query = normalized_history_query(request)
-    oid, record = current_ref(repo, args.controller)
+    oid, record = current_ref(
+        repo, args.controller, route_transaction_id=getattr(args, "route_transaction_id", None),
+        ordinary_only=True)
     if oid is None or record is None:
         fail("canonical route decision is absent")
     validate_canonical_route_record_bytes(repo, oid, record)
@@ -5747,7 +6311,8 @@ def validate_current_result(
         if record.get(key) != value:
             fail(f"route decision expired because bound {key} changed", decision=record["decision"])
     decision, classification, invalidators, evidence, fingerprint, transaction_id, obligation_id = evaluate(
-        repo, common, args, current, request
+        repo, common, args, current, request,
+        expected_identity_inputs=record["package"]["source_digests"],
     )
     if record.get("expiry_fingerprint") != fingerprint:
         fail("route decision expired because its bound scope or evidence changed", decision=record["decision"])
@@ -5782,9 +6347,12 @@ def validate_current_result(
             record["obligation_id"],
             record["route_transaction_id"],
         )
-    final_oid, _ = current_ref(repo, args.controller)
+    final_oid, _ = current_ref(
+        repo, args.controller, route_transaction_id=getattr(args, "route_transaction_id", None),
+        ordinary_only=True)
     final_current = current_controller(repo, args.controller)
-    final_eval = evaluate(repo, common, args, final_current, request)
+    final_eval = evaluate(repo, common, args, final_current, request,
+                          expected_identity_inputs=record["package"]["source_digests"])
     if final_oid != oid or final_current != current or final_eval[4] != fingerprint:
         fail("route decision changed during the currentness check", decision=record["decision"])
     return {
@@ -6015,6 +6583,16 @@ _R0039_RETAINED_PREDECESSOR_OWNERS_V1 += ({
     'claim-run.sh': (32290, '448d05275ed37eda28ca93df0cee8aeed9c0ad466504441fee20aea0e06834d4'),
     'claim-run-rotation.py': (292218, 'd7595f6f6c8f8fdad76c202b188c68ed8ccba60d49fb3ab8085650de629150f7'),
 },)
+
+# Exact prospective ordinary initializer; historical predecessor pairs stay fixed.
+_R0039_RETAINED_PREDECESSOR_OWNERS_V1 += ({
+    'claim-run.sh': (32834, '44ef36feb700bbd84fe0fcd0f14c8f63fd83294141340955cb1c9027d06d393e'),
+    'claim-run-rotation.py': (292218, 'd7595f6f6c8f8fdad76c202b188c68ed8ccba60d49fb3ab8085650de629150f7'),
+},)
+
+
+# Exact off-default current pair; historical executable profiles remain intact.
+_R0039_RETAINED_PREDECESSOR_OWNERS_V1 += ({'claim-run.sh': (39489, 'a4d9cf66122781bc43134d0ab6af027d1fba92fb295d2d4822a28ec3e9ab915c'), 'claim-run-rotation.py': (292923, '65d904bf1f9c41c5e8dd480cf165ebe5ba845f03c8ae865415b422c642007323')},)
 
 
 def original14_retained_predecessor_v1(
@@ -6300,8 +6878,22 @@ def retained_route_source_digests_v1(value: Any, preserved_unopenable: bool) -> 
             "canonical_custody.py", "canonical_rotation_inputs.py", "read-canonical-pair.py",
             "validate-run-root.sh",
         }
-        if isinstance(value, dict) and set(value) == current_source_digest_keys:
-            source_digest_keys = current_source_digest_keys
+        standalone_keys = current_source_digest_keys | {
+            "IMPLEMENTAUDIT_PACKAGE.json", "IMPLEMENTAUDIT_INVENTORY.json"}
+        # Complete physical domains for the distinct ordinary product entry.
+        # Legacy domains remain exact; partial and mixed source maps refuse.
+        ordinary_source_digest_keys = (current_source_digest_keys - {"route-transaction.py"}) | {"route-ordinary.py"}
+        ordinary_standalone_keys = ordinary_source_digest_keys | {
+            "IMPLEMENTAUDIT_PACKAGE.json", "IMPLEMENTAUDIT_INVENTORY.json"}
+        ordinary_owner_keys = (ordinary_source_digest_keys - {"route-obligations.md"}) | set(
+            _R0034_ORDINARY_REFERENCE_NAMES_V1)
+        ordinary_owner_standalone_keys = ordinary_owner_keys | {
+            "IMPLEMENTAUDIT_PACKAGE.json", "IMPLEMENTAUDIT_INVENTORY.json"}
+        if isinstance(value, dict) and set(value) in (
+                current_source_digest_keys, standalone_keys,
+                ordinary_source_digest_keys, ordinary_standalone_keys,
+                ordinary_owner_keys, ordinary_owner_standalone_keys):
+            source_digest_keys = set(value)
     source_digests = exact_keys(value, source_digest_keys, "stale unsatisfied route package source digests")
     if any(not isinstance(item, str) or not HEX_RE.fullmatch(item) for item in source_digests.values()):
         fail("stale unsatisfied route package source digest is malformed", decision="REQUIRED")
@@ -6455,11 +7047,16 @@ def validate_stale_unsatisfied_custody(
     else:
         mapped_child, _ = mapped_child_route(record)
         historical_child = Path(child_source["identity"])
-        current_child_raw, _ = child_delivery_bytes(mapped_child)
+        standalone = "IMPLEMENTAUDIT_INVENTORY.json" in package["source_digests"]
+        current_child_raw, _ = child_delivery_bytes(
+            mapped_child, expected_identity_inputs=package["source_digests"] if standalone else None)
+        correct_path = (
+            historical_child.name == mapped_child + ".md" and historical_child.parent.name == "internal-procedures"
+            if standalone else historical_child.name == "SKILL.md" and historical_child.parent.name == mapped_child
+        )
         if (
             not historical_child.is_absolute()
-            or historical_child.name != "SKILL.md"
-            or historical_child.parent.name != mapped_child
+            or not correct_path
             or child_source["digest"] != bytes_identity(current_child_raw)["digest"]
         ):
             fail("stale unsatisfied route child source has no exact historical custody", decision="REQUIRED")
@@ -6642,7 +7239,16 @@ def require_terminal_route_reentry(
         with_identity=True,
     )
     mapped_child, _ = mapped_child_route(old)
-    current_child, _ = child_delivery_bytes(mapped_child)
+    # Unchanged successor selection retains the old canonical expectation,
+    # including a cheap next action. A fresh mapped REQUIRED decision may
+    # instead supply an independent new package selection.
+    selected_inventory = getattr(args, "expected_inventory_sha256", None)
+    retained_selection = old["package"]["source_digests"]
+    current_child, _ = child_delivery_bytes(
+        mapped_child,
+        expected_identity_inputs=(retained_selection if selected_inventory is None
+            and "IMPLEMENTAUDIT_INVENTORY.json" in retained_selection else None),
+        expected_inventory_sha256=selected_inventory)
     if current_child != historical_child:
         # Historical delivery remains exact evidence, never current child credit.
         # Only a fresh REQUIRED lifecycle for the same canonical child can
@@ -6802,7 +7408,9 @@ def command_check(args: argparse.Namespace) -> None:
 def command_observe_current(args: argparse.Namespace) -> None:
     repo, _, common = repo_context()
     with namespace_gate(common, create=False):
-        oid, record = current_ref(repo, args.controller)
+        oid, record = current_ref(
+            repo, args.controller, route_transaction_id=getattr(args, "route_transaction_id", None),
+            ordinary_only=True)
         if oid is None or record is None:
             fail("canonical route decision is absent")
         validate_canonical_route_record_bytes(repo, oid, record)
@@ -6822,7 +7430,9 @@ def command_admit_current(args: argparse.Namespace) -> None:
     """Request-free effect gate over one exact current route result."""
     repo, _, common = repo_context()
     with namespace_gate(common):
-        oid, record = current_ref(repo, args.controller)
+        oid, record = current_ref(
+            repo, args.controller, route_transaction_id=getattr(args, "route_transaction_id", None),
+            ordinary_only=True)
         if oid is None or record is None:
             fail("canonical route decision is absent")
         validate_canonical_route_record_bytes(repo, oid, record)
@@ -6883,10 +7493,31 @@ def command_decide_transaction(args: argparse.Namespace) -> None:
     request = read_request(args.request)
     history_query = normalized_history_query(request)
     with namespace_gate(common):
+        retained_inputs = None
+        located_transaction = None
+        if args.expected_record != "none":
+            if not OID_RE.fullmatch(args.expected_record):
+                fail("transaction-keyed decide CAS expected record is malformed", decision="REQUIRED")
+            # The supplied immutable blob is only a locator. Its source map is
+            # usable only after the exact live transaction ref receives it.
+            locator = decoded_artifact(git_blob_bytes(repo, args.expected_record, "transaction retry locator"),
+                                       "transaction retry locator")
+            located_transaction = locator.get("route_transaction_id") if isinstance(locator, dict) else None
+            if (not isinstance(locator, dict) or locator.get("controller_id") != args.controller
+                    or not isinstance(located_transaction, str) or not HEX_RE.fullmatch(located_transaction)):
+                fail("transaction retry locator names foreign custody", decision="REQUIRED")
+            selected_oid, selected_record = current_ref(repo, args.controller,
+                allow_immutable_terminal_child=True, allow_immutable_active_child=True,
+                route_transaction_id=located_transaction)
+            if selected_oid != args.expected_record or selected_record != locator:
+                fail("transaction retry locator is not the exact live record", decision="REQUIRED")
+            retained_inputs = selected_record["package"]["source_digests"]
         current = current_controller(repo, args.controller)
         decision, classification, invalidators, evidence, fingerprint, transaction_id, obligation_id = evaluate(
-            repo, common, args, current, request
+            repo, common, args, current, request, expected_identity_inputs=retained_inputs
         )
+        if located_transaction is not None and transaction_id != located_transaction:
+            fail("transaction retry computed a different route identity", decision="REQUIRED")
         if decision != "REQUIRED" or obligation_id is None:
             fail("transaction-keyed decide requires one exact REQUIRED obligation", decision=decision)
         old_oid, old = current_ref(
@@ -6970,7 +7601,8 @@ def command_decide_transaction(args: argparse.Namespace) -> None:
             route_transaction_id=transaction_id,
         )
         post_current = current_controller(repo, args.controller)
-        post_eval = evaluate(repo, common, args, post_current, request)
+        post_eval = evaluate(repo, common, args, post_current, request,
+                             expected_identity_inputs=record["package"]["source_digests"])
         post_oid, _ = current_ref(repo, args.controller, route_transaction_id=transaction_id)
         if post_current != current or post_eval[4] != fingerprint or post_oid != new_oid:
             fail("transaction-keyed decision lost currentness", decision="REQUIRED")
@@ -6999,15 +7631,6 @@ def command_decide(args: argparse.Namespace) -> None:
     request = read_request(args.request)
     history_query = normalized_history_query(request)
     with namespace_gate(common):
-        current = current_controller(repo, args.controller)
-        decision, classification, invalidators, evidence, fingerprint, transaction_id, obligation_id = evaluate(
-            repo, common, args, current, request
-        )
-        if mechanical_required_reason(request["action"]["argv"]) == "NONTRIVIAL_ANDON_DIAGNOSIS":
-            try:
-                require_governor_dispatch_requester(args.requester_identity)
-            except RouteUnavailable as exc:
-                fail(str(exc), decision="REQUIRED")
         old_oid, old = current_ref(
             repo,
             args.controller,
@@ -7023,6 +7646,31 @@ def command_decide(args: argparse.Namespace) -> None:
             fail("route decision CAS expected record is stale", decision=old["decision"] if old else "PENDING")
         else:
             expected_oid = expected
+        current = current_controller(repo, args.controller)
+        exact_retry_context = bool(old and all(old.get(key) == value for key, value in {
+            "claim_id": current["claim_id"], "explicit_run_root": current["explicit_run_root"],
+            "continuity_receipt": current["continuity_receipt"], "host_id": args.host_id,
+            "host_session_id": args.host_session_id, "host_binding_generation": args.binding_generation,
+        }.items()) and candidate_request_from_record(old, require_current_inputs=False) == request)
+        retained_inputs = None
+        if old is not None:
+            prior_inputs = old["package"]["source_digests"]
+            # Historical canonical source is evidence for the guarded fresh
+            # recovery path, not authority to execute it. An unchanged alias
+            # still needs its retained independent selection when no new pin
+            # has been supplied. Exact retries never rebind their source.
+            if ((exact_retry_context and "resolve-internal-skill.py" in prior_inputs)
+                    or ("IMPLEMENTAUDIT_INVENTORY.json" in prior_inputs
+                        and getattr(args, "expected_inventory_sha256", None) is None)):
+                retained_inputs = prior_inputs
+        decision, classification, invalidators, evidence, fingerprint, transaction_id, obligation_id = evaluate(
+            repo, common, args, current, request, expected_identity_inputs=retained_inputs
+        )
+        if mechanical_required_reason(request["action"]["argv"]) == "NONTRIVIAL_ANDON_DIAGNOSIS":
+            try:
+                require_governor_dispatch_requester(args.requester_identity)
+            except RouteUnavailable as exc:
+                fail(str(exc), decision="REQUIRED")
         current_context_matches = bool(
             old
             and old.get("claim_id") == current["claim_id"]
@@ -7144,7 +7792,8 @@ def command_decide(args: argparse.Namespace) -> None:
             fail("route decision CAS lost the current-record race", decision=decision)
         try:
             post_current = current_controller(repo, args.controller)
-            post_eval = evaluate(repo, common, args, post_current, request)
+            post_eval = evaluate(repo, common, args, post_current, request,
+                                 expected_identity_inputs=record["package"]["source_digests"])
             post_oid, _ = current_ref(repo, args.controller)
             if terminal_reentry:
                 validate_terminal_continuity_chain(
@@ -7276,7 +7925,7 @@ def command_consume(args: argparse.Namespace) -> None:
             fail("only a current NOT_REQUIRED action receipt can be consumed", decision=old["decision"])
         current = current_controller(repo, args.controller)
         decision, classification, invalidators, evidence, fingerprint, _, _ = evaluate(
-            repo, common, args, current, request
+            repo, common, args, current, request, expected_identity_inputs=old["package"]["source_digests"]
         )
         if (
             decision != "NOT_REQUIRED"
@@ -7323,14 +7972,16 @@ def command_consume(args: argparse.Namespace) -> None:
         if admitted.returncode:
             fail("action-admission CAS lost the current-record race")
         admitted_current = current_controller(repo, args.controller)
-        admitted_eval = evaluate(repo, common, args, admitted_current, request)
+        admitted_eval = evaluate(repo, common, args, admitted_current, request,
+                                 expected_identity_inputs=old["package"]["source_digests"])
         admitted_oid, _ = current_ref(repo, args.controller)
         if admitted_current != current or admitted_eval[4] != fingerprint or admitted_oid != in_progress_oid:
             fail("action admission lost currentness before execution", decision="PENDING")
 
         action_result = execute_exact_action(repo, request, evidence["package"]["action_executable"])
         post_action_current = current_controller(repo, args.controller)
-        post_action_eval = evaluate(repo, common, args, post_action_current, request)
+        post_action_eval = evaluate(repo, common, args, post_action_current, request,
+                                    expected_identity_inputs=old["package"]["source_digests"])
         post_action_oid, _ = current_ref(repo, args.controller)
         if post_action_current != current or post_action_eval[4] != fingerprint or post_action_oid != in_progress_oid:
             fail("route authority changed while the exact action executed", decision="PENDING")
@@ -7370,7 +8021,8 @@ def command_consume(args: argparse.Namespace) -> None:
             fail("action-consumption CAS lost the current-record race")
         final_oid, _ = current_ref(repo, args.controller)
         final_current = current_controller(repo, args.controller)
-        final_eval = evaluate(repo, common, args, final_current, request)
+        final_eval = evaluate(repo, common, args, final_current, request,
+                              expected_identity_inputs=old["package"]["source_digests"])
         if final_oid != new_oid or final_current != current or final_eval[4] != fingerprint:
             fail("completed action record lost currentness", decision="PENDING")
     emit(
@@ -7426,9 +8078,13 @@ def parse_args() -> argparse.Namespace:
     check.set_defaults(run=command_check)
     observe_current = subparsers.add_parser("observe-current")
     binding_args(observe_current)
+    observe_current.add_argument("--route-transaction-id",
+        help="exact ordinary child transaction locator; no request or authority supplied")
     observe_current.set_defaults(run=command_observe_current)
     admit_current = subparsers.add_parser("admit-current")
     binding_args(admit_current)
+    admit_current.add_argument("--route-transaction-id",
+        help="exact ordinary child transaction locator; no request or authority supplied")
     admit_current.set_defaults(run=command_admit_current)
     consume = subparsers.add_parser("consume")
     common_args(consume)
@@ -7519,7 +8175,7 @@ def read_applicable_ordinary_result_v1(repo, controller):
     the complete live reader. The negative result contains no route facts and
     cannot establish absence of an obligation or permit an effect.
     """
-    source = file_digest(Path(__file__).resolve())
+    source = _route_own_source_digest_v1()
     oid, record = current_ref(repo, controller)
     if oid is None or record is None:
         return read_current_ordinary_result_v1(repo, controller)
@@ -7529,7 +8185,7 @@ def read_applicable_ordinary_result_v1(repo, controller):
         return read_current_ordinary_result_v1(repo, controller)
     validate_canonical_route_record_bytes(repo, oid, record)
     if (current_ref(repo, controller) != (oid, record)
-            or file_digest(Path(__file__).resolve()) != source):
+            or _route_own_source_digest_v1() != source):
         fail('ordinary applicability input changed during observation')
     return {'status': 'CANONICAL_REVIEW_ABSENT', 'canonical_route': None}
 
@@ -7581,7 +8237,7 @@ def _scope_from_read_v1(record, route):
         'owner': {key: record[key] for key in ('controller_id', 'claim_id', 'explicit_run_root', 'continuity_generation', 'continuity_receipt')},
         'host': {key: record[key] for key in ('host_id', 'host_session_id', 'host_binding_generation', 'host_correlation_id')},
         'source': {'predicate_version': record['predicate_version'], 'record_schema': record['schema'],
-                   'producer_sha256': file_digest(Path(__file__).resolve())[7:], 'record_sha256': hashlib.sha256(record_raw).hexdigest()},
+                   'producer_sha256': _route_own_source_digest_v1()[7:], 'record_sha256': hashlib.sha256(record_raw).hexdigest()},
         'expiry_fingerprint': record['expiry_fingerprint'],
         'satisfaction': record['lifecycle']['governor_decision']['digest'] if route['route_state'] == 'SATISFIED' else None}
     value['digest'] = digest_json(value)[7:]
@@ -7709,7 +8365,7 @@ def current_route_observation_v1(repo, controller, expected_current=None):
     including request inputs, package and child source, not merely ref equality.
     """
     expected = copy.deepcopy(expected_current)
-    source = file_digest(Path(__file__).resolve())
+    source = _route_own_source_digest_v1()
     opening = _open_pure_route_read_v1(repo, controller, expected)
     def closing():
         return current_controller(repo, controller, environment=opening[0])
@@ -7742,7 +8398,7 @@ def _route_observation_lifetime_v1(repo, controller, expected, source, opening, 
         if _closing_current() != current:
             fail('current controller changed during combined observation')
         _pure_route_final_ref_fence(repo, controller, route['controller_record_oid'], oid)
-        if file_digest(Path(__file__).resolve()) != source:
+        if _route_own_source_digest_v1() != source:
             fail('route source changed during combined observation')
         view._check_owner_exit(_ROUTE_READ_ISSUER_V1)
     finally:
@@ -7753,7 +8409,7 @@ def _route_observation_lifetime_v1(repo, controller, expected, source, opening, 
 def _observe_current_route_from_owner_v1(repo, controller, owner_read, expected_current, closing_current):
     """Private graph-owner composition, not a public supplied-proof entry."""
     expected = copy.deepcopy(expected_current)
-    source = file_digest(Path(__file__).resolve())
+    source = _route_own_source_digest_v1()
     exact_keys(owner_read, {'controller_result', 'receipt'}, 'actual continuity owner read')
     current = _current_controller_from_owner_read_v1(repo, controller, owner_read['controller_result'], owner_read['receipt'])
     oid, record = current_ref(repo, controller)
@@ -7921,7 +8577,7 @@ def _ordinary_receiver_binding_from_read_v1(repo, record, route):
                 or digest_json(policy).removeprefix('sha256:') != mission['policy_digest']
                 or mission['scope'] != request['scope'] or mission['authority_ceiling'] != 'NONE'
                 or any(policy.get('code_pins', {}).get(key) != value for key, value in pins.items())
-                or policy.get('code_pins', {}).get('implementaudit/scripts/route-transaction.py') != file_digest(Path(__file__).resolve())[7:]
+                or policy.get('code_pins', {}).get('implementaudit/scripts/route-transaction.py') != _route_own_source_digest_v1()[7:]
                 or policy.get('receiver_argv') != [policy.get('provider', {}).get('python_executable', {}).get('path'),
                     '-I', '-S', '-B', str(Path(repo) / 'skills/implementaudit/scripts/compaction-source-owner-codex-app.py'), '--ordinary-receiver']):
             fail('ordinary receiver binding differs from accepted fixed policy')

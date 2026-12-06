@@ -1,0 +1,31 @@
+{
+  "schema": "implementaudit.c5-retained-source.v1",
+  "scope": "EXACT_V37_SOURCE_PREIMAGES_NO_EXECUTION_QUALIFICATION",
+  "source_revision": "R5_HOSTED_UBUNTU24_R0034_ORDINARY_SOURCE_20261205_V37",
+  "members": [
+    {
+      "path": "test-support/r0034-readable-c5-history/v37-source/scripts/load-work-graph-c5-executor.py",
+      "source_commit": "449fdfdf09950321df268ae60fcb03e67824a34e",
+      "source_path": "scripts/load-work-graph-c5-executor.py",
+      "bytes": 97178,
+      "sha256": "a8e12a37db48a8a49acab47a8738ffc846008dfaf2f7ac3588c38ceeffc86fb7",
+      "mode": "0644"
+    },
+    {
+      "path": "test-support/r0034-readable-c5-history/v37-source/scripts/package-contract.py",
+      "source_commit": "449fdfdf09950321df268ae60fcb03e67824a34e",
+      "source_path": "scripts/package-contract.py",
+      "bytes": 53998,
+      "sha256": "b1084a674308790bf106419f43c330203f7e4d2e826458fc889eacbab61c666f",
+      "mode": "0755"
+    },
+    {
+      "path": "test-support/r0034-readable-c5-history/v37-source/skills/implementaudit/scripts/compile-work-graph.py",
+      "source_commit": "449fdfdf09950321df268ae60fcb03e67824a34e",
+      "source_path": "skills/implementaudit/scripts/compile-work-graph.py",
+      "bytes": 261835,
+      "sha256": "f38775639b47d60451236728ad6fd4620bfb1169ccf993db59bf79b08770102a",
+      "mode": "0755"
+    }
+  ]
+}

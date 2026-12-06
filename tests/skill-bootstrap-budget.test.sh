@@ -107,7 +107,9 @@ for label, replacement in (
     governor.write_text(text.replace(route, replacement), encoding="utf-8", newline="")
     check(label, "active planner route")
 run_root_edge = route.split("\n\n")[-1]
-assert run_root_edge.startswith("Run `scripts/claim-run.sh <task>`, initialize from canonical templates, then")
+assert run_root_edge.startswith("For continuation-dependent work, first follow `references/continuity.md`.")
+assert "Otherwise run `scripts/claim-run.sh <task>`; initialize canonical templates, then" in run_root_edge
+assert "`scripts/validate-run-root.sh <root>`; invalid roots are Andon, not dispatchable." in run_root_edge
 governor.write_text(text.replace(run_root_edge, "<!--\n" + run_root_edge + "\n-->"),
                    encoding="utf-8", newline="")
 check("inert-run-root-edge-with-stage-owner-retained", "active planner route")

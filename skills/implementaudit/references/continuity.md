@@ -5,6 +5,19 @@ never authority. Reconcile a boundary; never replay a satisfied one-shot.
 
 ## Fresh controller initialization and interrupted preparation
 
+Select claim mode before allocation. Before relying on continuation across a
+later session, planned handoff or context boundary, use
+`claim-run.sh --controller <id> <task>` and complete the existing preparation,
+authoring, validation, activation and fresh-currentness sequence below. An
+eligibility refusal holds continuation-dependent work; it authorizes neither a
+different interpreter nor remembered custody. A fresh bounded task with no
+continuation dependency, pending/active custody or due boundary/child keeps
+`claim-run.sh <task>`. Initialize either path from canonical templates and run
+`validate-run-root.sh <root>`; invalid roots are Andon, not dispatchable.
+Never infer an original controller for an unbound historical root. Unexpected
+loss still requires the actual retained-custody or explicitly new-subject
+recovery applicable to the observed state.
+
 `claim-run.sh --controller <id> <task>` allocates a claimed root and a distinct
 `refs/implementaudit/controller-initializations/<id>/<claim>` preparation record.
 It returns the run-root path as before. It does not publish a current controller
@@ -349,3 +362,41 @@ with cleared record and terminal evidence.
 One writer establishes an epoch; a loser waits or hands off. Legacy roots may
 create the epoch table after validation. Never copy full conversation text;
 retain ids/hashes within existing custody/privacy.
+
+## Ordinary route custody across interruption and later boundaries
+
+Apply the R0033 carrier sequence in `routing.md` together with this reference's
+existing currentness, canonical-state and instruction-lifecycle requirements.
+A terminal SATISFIED one-shot remains immutable. Fresh ordinary reentry needs
+the existing owner's exact later continuity, distinct boundary and applicable
+active binding: same-session bindings advance; fresh-session generations are
+local to that new session. It inherits no child/packet/return/decision credit.
+Standing instructions retain their original source identities and obligations.
+
+An incomplete UNSATISFIED, OPEN or RETURNED route can be superseded only through
+the supported later-boundary stale-context recovery. Retain its exact immutable
+record and lifecycle, contiguous applicable continuity/H0 chain and predecessor
+semantics; load current audit-state bytes and create a fresh obligation. Same
+context, skipped generations, foreign custody, an unrelated reason, package
+relocation in an ordinary path or old satisfaction credit supplies no shortcut.
+The owner's two exact preserved dead-route descriptors remain unopenable and
+unsatisfied except for their conjunctively validated later-boundary recovery;
+an OID alone or a similar record does not admit a new unknown trigger.
+
+For `replay`, receive the actual immutable source event, including body, kind,
+reactivation and host provenance. A satisfied reconstructed E1 is a zero-effect
+REPLAY_NO_OP; a genuinely distinct E2 stays distinct despite equal text. A
+terminal target is TERMINAL_NO_OP unless explicit reopening, target change or
+invalidation applies. Ambiguous provenance stops without issuance, transition,
+dispatch or effect. An outstanding standing source remains STANDING_APPLIES.
+
+Completed, uncertain and unauthorized effects retain their existing distinct
+handling. Reconcile actual refs/files/external effects after interruption before
+retry, and retain nonauthorizing completed-boundary cognition when ordinary
+currentness remains unresolved. The ordinary projection does not supply the
+authenticated native recovery observer or v3/v4 composed recovery path. Its
+explicit refusal preserves those pending obligations and original occurrences;
+it does not make them optional or relabel a historical/constructed v2 capsule as
+an authentic current Pro compaction event. Required human input and native
+receiving remain with their existing owners. No narrative, source projection or
+local diagnostic substitutes for missing event/JOIN evidence.

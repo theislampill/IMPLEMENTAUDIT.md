@@ -648,3 +648,57 @@ The validator checks marker ordering, the Andon escalation rules (probe-first,
 escalation-progress fields), and rejects handoff/failure transcripts that also
 claim run completion. Installed consumers without the source repo validate
 transcripts against the rules in this document.
+
+## Ordinary R0033 delivery and decision records
+
+Use the selected ordinary carrier described in `routing.md`; preserve this
+reference's existing actual-load, announcement and return-transport rules.
+OPEN records prospective custody. Its diagnostic announcement does not prove a
+host tool loaded a child. Announce the selected child only with the existing
+currentness/capability permission and actual confirmed load. Preserve a loss
+after OPEN as an open obligation; neither copied contract text nor an intended
+dispatch is actual LOAD or a correlated return.
+
+The packet has exactly `schema=implementaudit.route-packet.v1`, `obligation_id`,
+`route_transaction_id`, `source_event` and `target_identity` (the sole mapped
+child). The source event has `schema=implementaudit.source-event.v1`, actual
+`source_identity`, `provenance`, canonical `body`, `kind` and `reactivation`.
+Provenance has `schema=implementaudit.source-event-provenance.v1`, matching
+`event_id` and the actual `host_correlation_id`. Kind is `one-shot-action` or
+`standing-constraint`; reactivation contains exactly boolean `reopen`,
+`target_changed` and `invalidating_evidence`. These fields receive observed
+provenance; filling them with plausible strings does not create it.
+
+Give the host tool the full verified selected child bytes and exact immutable
+packet, not a digest, resolver path, excerpt or governor substitute. Retain the
+actual tool/child identity, source-event correlation and unchanged live return.
+The return has exactly `schema=implementaudit.child-return.v1`, `obligation_id`,
+`route_transaction_id`, exact `packet_digest`, `status=RETURNED` and object
+`payload`. Pass those actual bytes to RETURN with the current expected record;
+RETURN is buffered evidence and never authorizes advancement.
+
+After receiving that return, freshly reconcile currentness, authority, effect
+state and any child findings. Produce one new governor record with exactly
+`schema=implementaudit.governor-route-decision.v1`, `obligation_id`,
+`route_transaction_id`, the digest of the unchanged actual return, as
+`return_digest`, `outcome=SATISFIED`, and a substantive `reason`. Emit it only if
+the obligation is actually satisfied; otherwise preserve the pending evidence
+and its required next action. A prewritten, echoed or child-authored governor
+decision does not perform that reasoning.
+
+COMPLETE receives the original full packet, unchanged return and this decision.
+It rereads the current controller/H0/source/predicate, exact child and packet,
+actual canonical return and all applicable host receipts before atomic terminal
+publication. Exactly one governor decision is permitted. Identical terminal
+readback is idempotent and supplies no second completion credit. Child output
+cannot select another child; a new due route needs a fresh governed transaction.
+
+For a compaction-bound audit-state return, retain the closed minimum-frontier
+schema and every capsule/event/packet/obligation/transaction and typed-edge
+constraint in the audit-state and continuity owners. Raw or encoded canonical
+dumps, a fabricated frontier, aliases, foreign events/capsules and replay cannot
+replace it. LOAD/USE/DISPOSE remain separate evidence states: if supplied, the
+three distinct ordered stage receipts must be independently resolved from the
+actual host-owned store against the same host/session/binding, child, packet,
+obligation and transaction. Generic RETURN or SATISFIED cannot manufacture
+those receipts, native execution, disposal, JOIN or acceptance.

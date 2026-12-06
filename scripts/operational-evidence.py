@@ -2279,6 +2279,17 @@ _NATIVE_CONTINUITY_SOURCE_PROFILES_V1 += ((
     ('canonical_rotation_inputs.py', 27931, '33c9ae520aa7c9695a03a6849e8eb8a919449f2c6af36ac0bf757eb901ba91e3', 420),
     ('read-canonical-pair.py', 27024, '733964e51ed4d65ebf8bdfba0e63cae1942e3697cab6a5cb95825d1a62f97b8c', 493),
 ),)
+# Prospective ordinary initializer source; all historical profiles remain.
+_NATIVE_CONTINUITY_SOURCE_PROFILES_V1 += ((
+    ('claim-run.sh', 32834, '44ef36feb700bbd84fe0fcd0f14c8f63fd83294141340955cb1c9027d06d393e', 420),
+    ('validate-run-root.sh', 126687, '14dd009ba3a28fbb63449a50e48b7b81debb057d0d9af1e4b44e985f1ab82961', 420),
+    ('claim-run-rotation.py', 292218, 'd7595f6f6c8f8fdad76c202b188c68ed8ccba60d49fb3ab8085650de629150f7', 420),
+    ('rotate-canonical-state.py', 127141, '008d63f41e647c85fa0b2d7ce3d8ceb02e5d4a587dd5a6213969446fb62a9a08', 493),
+    ('canonical_hot_projection.py', 94767, '6ff0fe3414f1f5af67f5cdb099062985852adabb81669acff864a625727d6254', 493),
+    ('canonical_custody.py', 36367, 'd52369e56c9e06d0b10b43ddffbae8f353c37b53aac8f7642bbaea356c31a389', 493),
+    ('canonical_rotation_inputs.py', 27931, '33c9ae520aa7c9695a03a6849e8eb8a919449f2c6af36ac0bf757eb901ba91e3', 420),
+    ('read-canonical-pair.py', 27024, '733964e51ed4d65ebf8bdfba0e63cae1942e3697cab6a5cb95825d1a62f97b8c', 493),
+),)
 _NATIVE_LEGACY_CONTINUITY_PAIRS_V1 = (
     ('07e09843b2831149dc43e5f0dc458e82ae5cf9614b116393ac774ddea19390c7',
      'fe005aea40d8eb2ea860c62f0caf1fb78ba678381ab6444e4f7b8202e82b77e5'),
@@ -2361,6 +2372,8 @@ _NATIVE_CONTINUITY_TRANSPORT_PROFILES_V1['4b7c944ce24309daffae8675397ed2937d1afd
 _NATIVE_CONTINUITY_TRANSPORT_PROFILES_V1['036cca9541faa221b20006db874afc4ae8916c03a7e305e3c7994d6e1f2dd500'] = 114087
 _NATIVE_CONTINUITY_TRANSPORT_PROFILES_V1['45db9d8813e6c75ef3a9c71ac82b7fdbbc5464d26af6842479c5e985e99222c0'] = 115824
 
+_NATIVE_CONTINUITY_TRANSPORT_PROFILES_V1['a47cf228869f22a2ac527bbda010b17e15bf0974c4d5407e9beb4914862730e3'] = 117092
+
 def _native_windows_interpreter_identity_v1():
     """Return the receiving interpreter image identity bound by the transport."""
     path = pathlib.Path(sys.executable).resolve(strict=True)
@@ -2397,6 +2410,7 @@ def _native_check_continuity_closure_v1(value, repository, compiler_path, pair):
         ('c059ad1b409d57cd878c0746820f533c85a22fe41fb218db63aadfff1101c26b', '9ff4ffb1503c4f12642ad5d87be15aefc70b07a09330aff64a93cd27ab1413b8'),
         ('81738e54b7475bb68ac6084e4200d194f5e7118e580c1aeab6a26820d29eb237', 'e5338b948554aef515f2373950594702cd527c5d9360b0d2589409e7bc9e77e3'),
         ('448d05275ed37eda28ca93df0cee8aeed9c0ad466504441fee20aea0e06834d4', '14dd009ba3a28fbb63449a50e48b7b81debb057d0d9af1e4b44e985f1ab82961'),
+        ('44ef36feb700bbd84fe0fcd0f14c8f63fd83294141340955cb1c9027d06d393e', '14dd009ba3a28fbb63449a50e48b7b81debb057d0d9af1e4b44e985f1ab82961'),
     ):
         profiles = tuple(tuple((*row[:3], None) for row in profile) for profile in profiles)
         interpreter = _native_windows_interpreter_identity_v1()

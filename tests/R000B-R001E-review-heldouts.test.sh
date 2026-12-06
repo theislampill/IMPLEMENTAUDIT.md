@@ -176,6 +176,13 @@ seed_candidate() {
   mkdir -p "$candidate/scripts" "$candidate/package" "$candidate/tests" "$candidate/fixtures/scarce-resource-rehearsal" "$candidate/fixtures/run-root-example/phases"
   cp -R skills "$candidate/skills"
   cp scripts/package-contract.py "$candidate/scripts/package-contract.py"
+  # The live package collector receives these exact ordinary source owners
+  # before the rehearsal route. Missing owners must not satisfy a heldout.
+  local peer="source-peers/route-graph" source_member
+  for source_member in SOURCE_MANIFEST.json skills/implementaudit/scripts/route-transaction.py skills/implementaudit/scripts/route_request_policy.py; do
+    mkdir -p "$candidate/$peer/$(dirname "$source_member")"
+    cp "$peer/$source_member" "$candidate/$peer/$source_member"
+  done
   cp package/implementaudit-package.json "$candidate/package/implementaudit-package.json"
   cp tests/scarce-resource-rehearsal-contract.test.sh "$candidate/tests/"
   cp fixtures/scarce-resource-rehearsal/cases.json "$candidate/fixtures/scarce-resource-rehearsal/"
@@ -183,6 +190,8 @@ seed_candidate() {
   cp -R .codex-plugin .claude-plugin "$candidate/"
   git -C "$candidate" init --quiet
   git -C "$candidate" add .
+  git -C "$candidate" -c user.name='R001E fixture candidate' \
+    -c user.email='fixture@example.invalid' commit --quiet -m 'Freeze fixture source'
   printf '%s\n' "$candidate"
 }
 seed_probe_authority() {
@@ -201,23 +210,34 @@ seed_probe_authority() {
   printf '%s\n' "$authority"
 }
 expect_rejected() {
-  local label="$1" candidate="$2"
-  if bash "$reachability" --repo-root "$candidate" >/dev/null 2>&1; then failures+=("$label"); fi
+  local label="$1" candidate="$2" expected="$3" output
+  if output="$(bash "$reachability" --repo-root "$candidate" 2>&1)"; then
+    failures+=("$label")
+  elif ! grep -Fq 'candidate-bound R001E rehearsal probe failed' <<<"$output" \
+      || ! grep -Fq 'R001E native phase consumer failed' <<<"$output" \
+      || ! grep -Fq "$expected" <<<"$output"; then
+    failures+=("$label-diagnostic-lost")
+    printf '%s: wrong refusal\n%s\n' "$label" "$output" >&2
+  fi
 }
 expect_rejected_with_diagnostic() {
   local label="$1" expected="$2" candidate="$3" output
   if output="$(bash "$reachability" --repo-root "$candidate" 2>&1)"; then
     failures+=("$label")
-  elif ! grep -Fq "$expected" <<<"$output"; then
+  elif ! grep -Fq 'candidate-bound R001E rehearsal probe failed' <<<"$output" \
+      || ! grep -Fq "$expected" <<<"$output"; then
     failures+=("$label-diagnostic-lost")
+    printf '%s: wrong refusal\n%s\n' "$label" "$output" >&2
   fi
 }
 expect_authority_probe_timeout() {
   local label="$1" expected="$2" candidate="$3" authority="$4" output
   if output="$(bash "$authority/scripts/check-helper-reachability.sh" --repo-root "$candidate" 2>&1)"; then
     failures+=("$label")
-  elif ! grep -Fq "$expected" <<<"$output"; then
+  elif ! grep -Fq 'candidate-bound R001E rehearsal probe timed out after 20s' <<<"$output" \
+      || ! grep -Fq "$expected" <<<"$output"; then
     failures+=("$label-diagnostic-lost")
+    printf '%s: wrong refusal\n%s\n' "$label" "$output" >&2
   fi
 }
 stall_probe_authority() {
@@ -253,14 +273,25 @@ os.kill(pid, 9)
 raise SystemExit(1)
 PY
 }
+# Receive one unmodified candidate through the full live route before using
+# seeded candidates as rejection evidence. A missing prerequisite is a fixture
+# failure, never proof that one of the mutations below reached its guard.
+baseline="$(seed_candidate live-baseline)"
+if ! baseline_output="$(bash "$reachability" --repo-root "$baseline" 2>&1)" \
+    || ! grep -q '^HELPER_REACHABILITY=PASS ' <<<"$baseline_output"; then
+  printf 'r11-r30-review-heldouts: live seeded baseline failed\n%s\n' "$baseline_output" >&2
+  exit 1
+fi
 if [ "$candidate_probe_only" -eq 1 ]; then
   self_authorized="$(seed_candidate candidate-owned-probe)"
   sed -i 's/--rehearsal)/--receipt)/' \
     "$self_authorized/skills/implementaudit/scripts/check-authorization-binding.sh"
   printf 'exit 0\n' > "$self_authorized/tests/scarce-resource-rehearsal-contract.test.sh"
   chmod +x "$self_authorized/tests/scarce-resource-rehearsal-contract.test.sh"
-  if bash "$reachability" --repo-root "$self_authorized" >/dev/null 2>&1; then
-    printf '%s\n' 'r11-r30-review-heldouts: GAP-REVISE reproduced: candidate-owned-probe-self-authorizes' >&2
+  expect_rejected candidate-owned-probe-self-authorizes "$self_authorized" \
+    'unknown rehearsal arg --rehearsal'
+  if [ "${#failures[@]}" -gt 0 ]; then
+    printf 'r11-r30-review-heldouts: GAP-REVISE reproduced: %s\n' "${failures[*]}" >&2
     exit 1
   fi
   printf '%s\n' 'r11-r30-review-heldouts: candidate-probe heldout ok'
@@ -285,45 +316,45 @@ fi
 # the prior AST syntax corpus into execution-state controls.
 missing="$(seed_candidate missing)"
 sed -i 's/--rehearsal)/--receipt)/' "$missing/skills/implementaudit/scripts/check-authorization-binding.sh"
-expect_rejected missing-parser-arm "$missing"
+expect_rejected missing-parser-arm "$missing" 'unknown rehearsal arg --rehearsal'
 
 self_authorized="$(seed_candidate candidate-owned-probe)"
 sed -i 's/--rehearsal)/--receipt)/' "$self_authorized/skills/implementaudit/scripts/check-authorization-binding.sh"
 printf 'exit 0\n' > "$self_authorized/tests/scarce-resource-rehearsal-contract.test.sh"
 chmod +x "$self_authorized/tests/scarce-resource-rehearsal-contract.test.sh"
-expect_rejected candidate-owned-probe-self-authorizes "$self_authorized"
+expect_rejected candidate-owned-probe-self-authorizes "$self_authorized" 'unknown rehearsal arg --rehearsal'
 
 optional="$(seed_candidate optional)"
 sed -i 's/^mediator_thread\.start()$/if os.environ.get("R30_OPTIONAL"): mediator_thread.start()/' "$optional/skills/implementaudit/scripts/check-authorization-binding.sh"
-expect_rejected optional-start-not-traversed "$optional"
+expect_rejected optional-start-not-traversed "$optional" 'cannot join thread before it is started'
 
 dead="$(seed_candidate dead)"
 sed -i 's/^mediator_thread\.start()$/if False: mediator_thread.start()/' "$dead/skills/implementaudit/scripts/check-authorization-binding.sh"
-expect_rejected dead-start-not-traversed "$dead"
+expect_rejected dead-start-not-traversed "$dead" 'cannot join thread before it is started'
 
 reordered="$(seed_candidate reordered)"
 sed -i 's/^mediator_thread\.start()$/mediator_thread.join()/' "$reordered/skills/implementaudit/scripts/check-authorization-binding.sh"
-expect_rejected reordered-start-join "$reordered"
+expect_rejected reordered-start-join "$reordered" 'cannot join thread before it is started'
 
 rebound="$(seed_candidate rebound)"
 sed -i '/^mediator_thread = threading\.Thread/i run_bounded_stub = lambda: None' "$rebound/skills/implementaudit/scripts/check-authorization-binding.sh"
-expect_rejected rebound-stub "$rebound"
+expect_rejected rebound-stub "$rebound" 'wrapper did not traverse mediator'
 
 deleted="$(seed_candidate deleted)"
 sed -i '/^mediator_thread = threading\.Thread/i del run_bounded_stub' "$deleted/skills/implementaudit/scripts/check-authorization-binding.sh"
-expect_rejected deleted-stub "$deleted"
+expect_rejected deleted-stub "$deleted" "name 'run_bounded_stub' is not defined"
 
 deferred="$(seed_candidate deferred)"
 sed -i 's/^mediator_thread\.start()$/def deferred_start(): mediator_thread.start()/' "$deferred/skills/implementaudit/scripts/check-authorization-binding.sh"
-expect_rejected deferred-start "$deferred"
+expect_rejected deferred-start "$deferred" 'cannot join thread before it is started'
 
 handler_only="$(seed_candidate handler-only)"
 sed -i 's/^mediator_thread\.start()$/try: pass\nexcept RuntimeError: mediator_thread.start()/' "$handler_only/skills/implementaudit/scripts/check-authorization-binding.sh"
-expect_rejected handler-only-start "$handler_only"
+expect_rejected handler-only-start "$handler_only" 'cannot join thread before it is started'
 
 decorated="$(seed_candidate decorated-noop)"
 sed -i '/^def run_bounded_stub()/i def nullify(fn): return lambda: None\n@nullify' "$decorated/skills/implementaudit/scripts/check-authorization-binding.sh"
-expect_rejected decorated-noop-stub "$decorated"
+expect_rejected decorated-noop-stub "$decorated" 'wrapper did not traverse mediator'
 
 dead_consumer="$(seed_candidate dead-consumer)"
 python - "$dead_consumer/skills/implementaudit/scripts/validate-phase.sh" <<'PY'
@@ -351,7 +382,11 @@ expect_no_pid stalled-authority-process-tree "$stalled_authority/.outer-timeout-
 
 inert="$(seed_candidate inert-deferred)"
 sed -i '/^mediator_thread\.start()$/i deferred_lambda = lambda: sys.exit(0)\ndeferred_generator = (sys.exit(0) for _ in ())\n[sys.exit(0) for _ in []]' "$inert/skills/implementaudit/scripts/check-authorization-binding.sh"
-if ! bash "$reachability" --repo-root "$inert" >/dev/null 2>&1; then failures+=("inert-lambda-generator-empty-listcomp-rejects-live-route"); fi
+if ! inert_output="$(bash "$reachability" --repo-root "$inert" 2>&1)" \
+    || ! grep -q '^HELPER_REACHABILITY=PASS ' <<<"$inert_output"; then
+  failures+=("inert-lambda-generator-empty-listcomp-rejects-live-route")
+  printf '%s\n' "$inert_output" >&2
+fi
 
 if ! grep -Fqx 'helper-mode: check-authorization-binding.sh|--phase --rehearsal --launch|<phase> <receipt> <launch>|failed-rehearsal-blocks-launch|scripts/validate-phase.sh' skills/implementaudit/references/repo-state-comparison.md; then failures+=("rehearsal-route-is-generic-prose-and-direct-test-only"); fi
 

@@ -1,0 +1,17 @@
+{
+  "archive": "evidence.tar.gz",
+  "archive_members": 1869,
+  "archive_readback_all_bytes_identical": true,
+  "bytes": 4118556,
+  "content_manifest_sha256": "72e9bf7201b4a6af9eed1c56e8ddbb7eb375cca659a60af6d0f1d345002c8331",
+  "manifest_entries_verified": 1868,
+  "reproducible_double_assembly_identical": true,
+  "runtime_effects_replayed": false,
+  "schema": "r0034.raw-evidence-archive-integrity.v1",
+  "selected_input_bytes": 16673613,
+  "selected_input_files": 1864,
+  "sha256": "f73eb4fdda3c78fff9a5b1bec2f3d6c49d0b88b5cad0f086985b9af56acd2fd1",
+  "source_repositories_modified": false,
+  "supporting_artifact_manifest_disagreements": 0,
+  "assembly_archive_name": "r0034-successor-raw-evidence.tar.gz"
+}

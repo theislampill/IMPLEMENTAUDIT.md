@@ -1,0 +1,10 @@
+{
+  "archive": "profile-component-evidence.tar.gz",
+  "bytes": 218254,
+  "sha256": "9180fbf97d8f094ed10f53f457ff25b33a10e08a1e018033439fc7be112d3cce",
+  "members": 62,
+  "manifest_members": 61,
+  "profile_manifest_sha256": "224be71a766ebbd0821b2c60e2575592fb64d3f6f6a28694d9e33a60d3a0bd84",
+  "review_sha256": "44e7d478dce7f19cf10e17e88f91fdc7b235f091949d93375449bd42a2c913f5",
+  "qualification": "Finite proposed profile component only; no operational adoption or installation"
+}

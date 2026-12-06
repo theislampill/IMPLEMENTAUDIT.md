@@ -285,6 +285,15 @@ def git_environment():
     result.update({"PATH": os.pathsep.join(search), "LC_ALL": "C", "LANG": "C",
                    "GIT_CONFIG_NOSYSTEM": "1", "GIT_CONFIG_GLOBAL": os.devnull,
                    "GIT_TERMINAL_PROMPT": "0"})
+    if os.name == "posix" and "IMPLEMENTAUDIT_PYTHON_PROFILE" in os.environ:
+        if (os.environ["IMPLEMENTAUDIT_PYTHON_PROFILE"] != "chatgpt-pro-private-root-v1"
+                or sys.executable != "/usr/bin/python3.13"):
+            raise RotationError("ordinary host runtime profile differs")
+        # Preserve only this fixed startup profile through the existing narrowed
+        # environment. Nested public owner selection rechecks its live predicates.
+        result.update(IMPLEMENTAUDIT_PYTHON_PROFILE="chatgpt-pro-private-root-v1",
+                      IMPLEMENTAUDIT_PYTHON="/usr/bin/python3.13",
+                      PYTHONDONTWRITEBYTECODE="1",PYTHONNOUSERSITE="1",PYTHONSAFEPATH="1")
     if os.name == "nt":
         # Long authority refs need explicit Git support even under a short root.
         # This process-owned setting never changes the user's Git configuration.

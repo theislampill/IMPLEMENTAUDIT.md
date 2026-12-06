@@ -1,0 +1,21 @@
+{
+  "schema": "implementaudit.source-history.v1",
+  "scope": "Exact pre-R0034 compiler and SSS V36 loader; physical history, no new native qualification",
+  "source_commit": "e7425e817906cbfff9d9f17147f6b69b3339e996",
+  "files": [
+    {
+      "path": "test-support/r0034-ordinary-caller-history/pre-r0034-source/skills/implementaudit/scripts/compile-work-graph.py",
+      "logical_path": "skills/implementaudit/scripts/compile-work-graph.py",
+      "bytes": 261675,
+      "sha256": "4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265",
+      "mode": "0755"
+    },
+    {
+      "path": "test-support/r0034-ordinary-caller-history/pre-r0034-source/scripts/load-work-graph-c5-executor.py",
+      "logical_path": "scripts/load-work-graph-c5-executor.py",
+      "bytes": 95966,
+      "sha256": "bb1aebebc0497c1bde742c81d3a64197eb58eb91cd3be1c86ad86d04a8f1c790",
+      "mode": "0644"
+    }
+  ]
+}

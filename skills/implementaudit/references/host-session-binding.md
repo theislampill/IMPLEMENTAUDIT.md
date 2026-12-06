@@ -219,3 +219,48 @@ refuses bare abandonment. Any terminal or handoff claim routes to its original
 audit predicate and cannot escape through yield. A forced host turn ending is
 neither closure nor handoff. Ordinary unbound sessions retain the immediate
 native cheap path and do not invoke this validator.
+
+## Ordinary carrier capability and governed Andon receiving
+
+The ordinary R0033 commands in `routing.md` retain this owner's exact active H0
+and event attribution. A current controller receipt or copied host label is
+insufficient. Keep actual host transport, installed selection, route protocol,
+stage receipt and native/JOIN qualifications distinct. The standard Stop hook
+has no trusted producer for its semantic classification and remains
+UNCLASSIFIED/non-authorizing; do not infer it from model prose. A trusted
+SUBSTANTIVE classification requires the exact reconciled audit-andon lifecycle
+with authority ceiling NONE. Known deterministic mechanical/none cases retain
+their qualified cheap path. A child requester must return to its governor.
+
+Governed Andon requires the existing authenticated destination and Linux broker
+custody; an ordinary interpreter profile or a same-user fixture supplies neither.
+Without that capability, retain the exact obligation and report the unavailable
+receiver. Do not substitute an unauthenticated generic child result.
+
+Where the separately authorized real broker capability exists, the broker owns
+the checkout, mode-0700 Git common directory, policy and route writes. It prepares
+an absolute Unix stream listener in root/broker-owned custody and chooses the
+destination account. `provision-andon-receiver` takes the ordinary binding and
+request arguments plus `--expected-record`, `--route-transaction-id`,
+`--receiver-account` and `--receiver-socket`. The owner resolves the real account
+and creates policy once. OPEN binds the destination, role and transaction and
+issues its fresh challenge; the broker retains exclusive write custody.
+
+For RETURN and COMPLETE, pass only the accepted destination connection as
+`--receiver-peer-fd`, leaving its stream to the product and endpoint. The owner
+checks kernel peer UID/GID and the bound listener, sends a 32-byte challenge,
+and requires exactly 32 response bytes and peer write EOF within five seconds.
+The response is SHA-256 of `b"implementaudit.andon-return-response.v1\0"`, the
+challenge, a zero byte, ASCII transaction ID, a zero byte, ASCII `return` or
+`complete`, a zero byte, and the binary SHA-256 of the exact delivered return,
+concatenated in that order. The authenticated endpoint reads that actual return
+before answering. Kernel identity is the authorization predicate; the challenge
+correlates this connection, phase, transaction and return.
+
+Legacy open/returned Andon custody requires owner reconciliation; a prior
+terminal record is historical observation only. On broker, listener or
+destination loss, preserve the record and reconcile the issued attempt before
+requesting fresh authorization. Non-Linux governed Andon remains unavailable
+until an authenticated transport is implemented and qualified. None of these
+capabilities follows from shipping the command, resolving a child or obtaining
+a successful generic diagnostic transaction.

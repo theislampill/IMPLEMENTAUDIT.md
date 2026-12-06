@@ -377,10 +377,55 @@ def materialize_c02_source(root: Path, target: Path, *, prospective_or: bool = F
             stderr=subprocess.DEVNULL,
         )
 
+    def capture_existing_policy(path: Path, body: bytes) -> tuple[Any, Any, bytes]:
+        """Receive a bounded existing policy without taking write ownership."""
+        def identity(info: os.stat_result) -> tuple[int, ...]:
+            if (not stat.S_ISREG(info.st_mode) or info.st_nlink != 1
+                    or getattr(info, "st_file_attributes", 0) & 0x400):
+                raise ContractError("C02 reused ordinary policy is aliased or not a regular file")
+            return (info.st_dev, info.st_ino, info.st_mode, info.st_nlink, info.st_size,
+                    info.st_mtime_ns, info.st_ctime_ns)
+
+        def cross_api_identity(info: os.stat_result) -> tuple[int, ...]:
+            # Reuse the exact qualified claim-owner distinction. CPython
+            # 3.12.10 on Windows reports path birth time as ctime, while a
+            # descriptor reports ChangeTime. Both same-API ctimes remain bound.
+            if (os.name == "nt" and sys.platform == "win32"
+                    and sys.implementation.name == "cpython"
+                    and sys.version_info[:3] == (3, 12, 10)):
+                birthtime = getattr(info, "st_birthtime_ns", None)
+                attributes = getattr(info, "st_file_attributes", None)
+                if type(birthtime) is not int or type(attributes) is not int:
+                    raise ContractError("C02 Windows policy identity metadata is unavailable")
+                return identity(info)[:-1] + (birthtime, attributes)
+            return identity(info)
+
+        try:
+            before = path.lstat()
+            opening_identity = identity(before)
+            flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0)
+            descriptor = os.open(path, flags | getattr(os, "O_BINARY", 0))
+            with os.fdopen(descriptor, "rb") as stream:
+                opened = os.fstat(stream.fileno())
+                descriptor_identity = identity(opened)
+                if cross_api_identity(opened) != cross_api_identity(before):
+                    raise ContractError("C02 reused ordinary policy changed before capture")
+                raw = stream.read(len(body) + 1)
+                closed = os.fstat(stream.fileno())
+            after = path.lstat()
+        except OSError as exc:
+            raise ContractError("C02 reused ordinary policy is unavailable or changed") from exc
+        if (opening_identity != identity(after) or descriptor_identity != identity(closed)
+                or cross_api_identity(before) != cross_api_identity(closed)
+                or cross_api_identity(before) != cross_api_identity(after) or raw != body):
+            raise ContractError("C02 reused ordinary policy changed during capture")
+        return opening_identity, descriptor_identity, raw
+
     for name in C02_CORE_SCRIPTS:
         if (scripts / name).read_bytes() != committed(f"skills/implementaudit/scripts/{name}"):
             raise ContractError(f"C02 target core bytes differ from the candidate: {name}")
     selected = []
+    reused = []
     for group, names in C02_SOURCE_GROUPS.items():
         prefix = f"source-peers/{group}/"
         manifest = json.loads(committed(prefix + "SOURCE_MANIFEST.json"))
@@ -419,7 +464,12 @@ def materialize_c02_source(root: Path, target: Path, *, prospective_or: bool = F
                     raise ContractError("C02 source template lacks a fixed selection slot")
             path = target / relative
             if os.path.lexists(path):
-                raise ContractError(f"C02 peer member destination already exists: {name}")
+                if name != "route_request_policy.py":
+                    raise ContractError(f"C02 peer member destination already exists: {name}")
+                if committed(relative) != body:
+                    raise ContractError("C02 current ordinary policy differs from its exact source peer")
+                reused.append((path, body, capture_existing_policy(path, body)))
+                continue
             selected.append((path, body, int(row["mode"], 8) & 0o777))
     require_equal("C02 source target before materialization", source_identity(target), expected)
     written = []
@@ -436,6 +486,9 @@ def materialize_c02_source(root: Path, target: Path, *, prospective_or: bool = F
             if (not stat.S_ISREG(info.st_mode) or info.st_nlink != 1
                     or getattr(info, "st_file_attributes", 0) & 0x400 or path.read_bytes() != body):
                 raise ContractError(f"C02 peer readback differs: {path.name}")
+        for path, body, opening in reused:
+            if capture_existing_policy(path, body) != opening:
+                raise ContractError("C02 reused ordinary policy closing capture differs")
         require_equal("C02 source head after materialization", git_output(target, "rev-parse", "HEAD"),
                       source["commit"])
     except BaseException:
@@ -621,6 +674,810 @@ def write_archive(path: Path, entries: list[tuple[str, bytes, int]], zopfli_modu
         zipfile._get_compressor = stdlib_get_compressor
 
 
+# The ordinary package is a readable build-time projection of existing source owners.
+# No projection logic or source decoder is executed by installed skills.
+
+ORDINARY_ROUTE_OWNER = Path("source-peers/route-graph/skills/implementaudit/scripts/route-transaction.py")
+ORDINARY_POLICY_OWNER = ORDINARY_ROUTE_OWNER.with_name("route_request_policy.py")
+ORDINARY_ROUTE_ROOTS = {
+    "command_decide", "command_decide_transaction", "command_check",
+    "command_observe_current", "command_admit_current", "command_consume",
+    "command_open", "command_return", "command_complete", "command_replay",
+    "command_admit_transaction", "command_provision_andon_receiver",
+    "parse_args", "main", "_load_route_request_policy", "_capture_route_load_identity_v1",
+}
+ORDINARY_RECOVERY_BOUNDARIES = {
+    "command_observe_recovery_custody", "command_prepare_recovery_capsule_v3",
+    "command_abandon_recovery_v1", "command_recovery_transaction_v1",
+    "validate_recovery_abandonment_v1", "recovery_record_header_v1",
+    "recovery_attempt_evidence_record_v1", "recovery_attempt_admission_record_v1",
+    "validate_recovery_packet_v3",
+}
+ORDINARY_RESOLVER_BOUNDARIES = {
+    "_legacy_child_delivery_bytes", "_legacy_verify_selected_standalone_package",
+}
+ORDINARY_COMPILER_BOUNDARIES = {
+    "_native_continuity", "_native_source_snapshot", "_native_current_source_reader_v1",
+    "_acquire_native_read_set", "_native_route_scope_module_v1",
+}
+ORDINARY_COMPILER_PRIVATE_APIS = {
+    "_native_validate_node", "_native_validate_context", "_native_validate_binding",
+    "_compile_native_documents_v1",
+}
+
+
+def _projection_targets(node: ast.AST) -> set[str]:
+    targets = node.targets if isinstance(node, ast.Assign) else [node.target]
+    return {item.id for target in targets for item in ast.walk(target) if isinstance(item, ast.Name)}
+
+
+def _projection_start(node: ast.AST) -> int:
+    return min([node.lineno] + [item.lineno for item in getattr(node, "decorator_list", ())])
+
+
+def _manifest_source(root: Path, path: Path) -> bytes:
+    group = path.parts[1]
+    manifest = load_json(root / "source-peers" / group / "SOURCE_MANIFEST.json")
+    require_equal("ordinary source-peer manifest schema", manifest.get("schema"),
+                  "implementaudit.repository-source-peer-manifest.v1")
+    rows = [row for row in manifest["files"] if row["path"] == path.as_posix()]
+    if len(rows) != 1:
+        raise ContractError(f"ordinary source owner is missing or ambiguous: {path}")
+    raw = normalized_bytes(root / path)
+    require_equal(f"ordinary source owner identity: {path}",
+                  (len(raw), hashlib.sha256(raw).hexdigest()), (rows[0]["bytes"], rows[0]["sha256"]))
+    return raw
+
+
+ORDINARY_CLAIM_ACQUISITION_BOUNDARIES = {
+    "_native_preparation_scope_v1",
+    "_resolve_native_input_state_v1",
+    "_c02_acquired_operation_v1",
+}
+# Keep the shipped adapter entry and the unrelated pre-existing helper.
+ORDINARY_CLAIM_RETAINED_PRIVATE_DEFINITIONS = {"_resolve_native_input_state_v1", "_mkdir_safe"}
+ORDINARY_CLAIM_HISTORY_READERS = {
+    "_c02_read_correction_v1", "_c02_retained_decisions_v1",
+    "_c02_admission_material_v1", "_c02_validate_admission_record_v1",
+    "_read_generation_evidence_v1", "resolve_retained_predecessor_v1",
+}
+
+
+def ordinary_claim_projection(raw: bytes) -> bytes:
+    """Keep ordinary claim APIs; refuse three separately admitted acquisitions.
+
+    The full normal source remains the admitted repository-composition owner.
+    This ordinary archive profile keeps every custody/cancellation interface,
+    inert planner, currentness and historical correction reader. It does not
+    acquire a live native input or C02 operation. The final C02 selection keeps
+    its public materializer's exact entry and refusal, not its unreachable
+    native effect body. No runtime loader is added.
+    """
+    tree = ast.parse(raw)
+    nodes = list(tree.body)
+    lines = raw.splitlines(keepends=True)
+    definition_types = (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)
+    indices = {}
+    for index, node in enumerate(nodes):
+        if isinstance(node, definition_types):
+            indices[node.name] = index
+        elif isinstance(node, (ast.Assign, ast.AnnAssign)):
+            indices.update({name: index for name in _projection_targets(node)})
+    public = {node.name for node in nodes if isinstance(node, definition_types)
+              and not node.name.startswith("_")}
+    roots = public | ORDINARY_CLAIM_RETAINED_PRIVATE_DEFINITIONS | ORDINARY_CLAIM_HISTORY_READERS
+    if len(public) != 105 or not roots | ORDINARY_CLAIM_ACQUISITION_BOUNDARIES <= indices.keys():
+        raise ContractError("ordinary claim public/acquisition profile changed; receive the owner contract")
+
+    boundaries = {}
+
+    def exact_until(name, first):
+        node = nodes[indices[name]]
+        return b"".join(lines[_projection_start(node)-1:first-1])
+
+    # Retain the existing fresh-context foreignness and read/custody checks.
+    # The boundary is immediately before prepare_v1, not the public context
+    # manager or a promise that all native source verification is unavailable.
+    name = "_native_preparation_scope_v1"
+    node = nodes[indices[name]]
+    fresh = [item for item in node.body if isinstance(item, ast.If)
+             and ast.dump(item.test) == ast.dump(ast.parse("fresh is not None", mode="eval").body)]
+    if len(fresh) != 1:
+        raise ContractError("ordinary native preparation fresh branch changed")
+    prepare = [item for item in fresh[0].body if isinstance(item, ast.Expr)
+               and isinstance(item.value, ast.Call) and isinstance(item.value.func, ast.Attribute)
+               and item.value.func.attr == "prepare_v1"]
+    if len(prepare) != 1:
+        raise ContractError("ordinary native preparation acquisition changed")
+    boundaries[name] = exact_until(name, prepare[0].lineno) + (
+        "        raise RotationError('NATIVE_INPUT_EXISTING_OWNER_SELECTION_ABSENT')\n"
+        "    if _NATIVE_PREPARATION_CONSUMER_V1 is not None:\n"
+        "        raise RotationError('native preparation consumer cannot be nested or replayed')\n"
+        "    _native_selection_v1(context)\n"
+        "    raise RotationError('NATIVE_INPUT_EXISTING_OWNER_SELECTION_ABSENT')\n"
+        "    yield  # Preserve the existing lazy context-manager protocol.\n\n\n"
+    ).encode()
+
+    # The fixed adapter still receives the existing typed refusal. Preserve
+    # its invalid-controller and foreign fresh-controller checks before it.
+    name = "_resolve_native_input_state_v1"
+    node = nodes[indices[name]]
+    fresh = [item for item in node.body if isinstance(item, ast.If)
+             and ast.dump(item.test) == ast.dump(ast.parse("fresh is not None", mode="eval").body)]
+    if len(fresh) != 1:
+        raise ContractError("ordinary native receiver fresh branch changed")
+    acquire = [item for item in fresh[0].body if isinstance(item, ast.Return)
+               and isinstance(item.value, ast.Call) and isinstance(item.value.func, ast.Attribute)
+               and item.value.func.attr == "resolve_v1"]
+    if len(acquire) != 1:
+        raise ContractError("ordinary native receiver acquisition changed")
+    boundaries[name] = exact_until(name, acquire[0].lineno) + (
+        "    raise native.NativeInputError('NATIVE_INPUT_DURABLE_SOURCE_UNAVAILABLE_OR_CONSUMED')\n\n\n"
+    ).encode()
+
+    # This public source-bound context has already verified its physical
+    # source, existing selection and invalidation. Stop where the actual
+    # live capabilities would be received, before minting a claim operation.
+    name = "_c02_acquired_operation_v1"
+    node = nodes[indices[name]]
+    acquire = [item for item in node.body if isinstance(item, ast.Assign)
+               and isinstance(item.value, ast.Call) and isinstance(item.value.func, ast.Name)
+               and item.value.func.id == "_resolve_c02_materializer_capabilities_v1"]
+    if len(acquire) != 1 or _projection_targets(acquire[0]) != {"source", "issuer"}:
+        raise ContractError("ordinary C02 capability acquisition changed")
+    boundaries[name] = exact_until(name, acquire[0].lineno) + (
+        "    raise RotationError('C02_COMPLETE_ORDERED_INTERVAL_AND_SCOPED_ISSUER_LEASE_UNAVAILABLE')\n"
+        "    yield  # Preserve the existing lazy context-manager protocol.\n\n\n"
+    ).encode()
+    boundary_trees = {name: ast.parse(value) for name, value in boundaries.items()}
+
+    selected = {indices[name] for name in roots}
+    # Preserve every top-level initialization, constant and import. A private
+    # data name is not evidence that its historical/public domain is unused.
+    selected.update(index for index, node in enumerate(nodes)
+                    if not isinstance(node, definition_types))
+
+    def references(node):
+        subject = (boundary_trees[node.name] if isinstance(node, definition_types)
+                   and node.name in boundaries else node)
+        return {item.id for item in ast.walk(subject)
+                if isinstance(item, ast.Name) and isinstance(item.ctx, ast.Load)}
+
+    while True:
+        more = {indices[name] for index in selected for name in references(nodes[index])
+                if name in indices}
+        if more <= selected:
+            break
+        selected |= more
+    chunks = []
+    for index, node in enumerate(nodes):
+        if index not in selected:
+            continue
+        start = _projection_start(node)-1
+        end = _projection_start(nodes[index+1])-1 if index+1 < len(nodes) else len(lines)
+        section = b"".join(lines[0 if index == 0 else start:end])
+        chunks.append(boundaries.get(getattr(node, "name", None), section))
+    result = b"".join(chunks)
+    first_line, remainder = result.split(b"\n", 1)
+    result = first_line + b"\n" + (
+        "# Generated ordinary claim profile; full repository owner remains authoritative.\n"
+        "# Full owner SHA-256: " + hashlib.sha256(raw).hexdigest() + "\n"
+    ).encode() + remainder
+    # These three private declarations and the thread import serve only the
+    # already-closed acquisitions above. Full source/composed owners keep them.
+    closed_data = {
+        "_NATIVE_INPUT_RESOLVED_V1": (33, "6616f52a2964cd69435fefd563c70bd2f133609ec73b99fded001ba90ce652b6"),
+        "_NATIVE_INPUT_BINARY_PIN_V1": (35, "ff4b471d84e42bcb4ee0661ae5cb6040d5d7842cd16c14bd21a98947310a1943"),
+        "_NATIVE_PREPARATION_SOURCE_KEYS_V1": (244, "8023bae6eac3afaa8cb6411f092785bfd197d833795353fae751ddd0ce87ac1b"),
+    }
+    generated = ast.parse(result)
+    generated_lines = result.splitlines(keepends=True)
+    declarations = [node for node in generated.body if isinstance(node, ast.Assign)
+                    and _projection_targets(node) & closed_data.keys()]
+    if len(declarations) != len(closed_data):
+        raise ContractError("ordinary closed-acquisition data declarations changed")
+    targets = {id(item) for node in declarations for item in node.targets}
+    if any(isinstance(item, ast.Name) and item.id in closed_data and id(item) not in targets
+           for item in ast.walk(generated)):
+        raise ContractError("ordinary closed-acquisition data regained a consumer")
+    if any(isinstance(item, ast.Constant) and type(item.value) is str
+           and any(name in item.value for name in (*closed_data, "_c02_threading"))
+           for item in ast.walk(generated)):
+        raise ContractError("ordinary acquisition data has an indirect consumer")
+    for node in sorted(declarations, key=lambda node: node.lineno, reverse=True):
+        names = _projection_targets(node)
+        if len(names) != 1:
+            raise ContractError("ordinary acquisition data shares an assignment")
+        name = next(iter(names))
+        part = b"".join(generated_lines[node.lineno-1:node.end_lineno])
+        require_equal("ordinary closed acquisition declaration", (len(part), hashlib.sha256(part).hexdigest()),
+                      closed_data[name])
+        del generated_lines[node.lineno-1:node.end_lineno]
+    result = b"".join(generated_lines)
+    if (result.count(b"import threading as _c02_threading\n") != 1
+            or any(isinstance(item, ast.Name) and item.id == "_c02_threading" for item in ast.walk(generated))):
+        raise ContractError("ordinary C02 thread dependency regained a consumer")
+    result = result.replace(b"import threading as _c02_threading\n", b"", 1)
+    generated = ast.parse(result)
+    generated_definitions = {node.name: node for node in generated.body if isinstance(node, definition_types)}
+    for name in public | ORDINARY_CLAIM_HISTORY_READERS:
+        if (name not in generated_definitions
+                or ast.dump(generated_definitions[name]) != ast.dump(nodes[indices[name]])):
+            raise ContractError("ordinary claim changed a retained public/history body: " + name)
+    return _ordinary_claim_interval_projection(result)
+
+
+def _ordinary_claim_interval_projection(raw: bytes) -> bytes:
+    """Select C02 interval/census effects behind the already-closed acquisition.
+
+    The public materializer first requires its operation-local live capability.
+    The ordinary acquisition cannot issue that capability. Preserve 104 public
+    bodies; the materializer retains its signature, docstring, decorator, entry
+    and refusal. All full owners, history and existing-effect readers remain.
+    """
+    tree = ast.parse(raw)
+    lines = raw.splitlines(keepends=True)
+    definitions = {node.name: node for node in tree.body if isinstance(node, ast.FunctionDef)}
+    pins = {
+        "_c02_project_owned_interval_v1": (4531, "3a7ffba1c823d3d4bd5a58f098446553cd5c69ddc49e518794029baaf248c7ff"),
+        "_c02_acquired_operation_v1": (684, "aac6482adc96619b93acfc32ccc278482986b883ed202075b66a7166b631e8b6"),
+        "_c02_require_live_operation_v1": (297, "7ee99625eb3542f0d499c911ec8612443bef34a012823758d8bcae05422016f9"),
+        "materialize_c02_owner_revisions_v1": (7063, "a3b967de2c7e39c7e13e3aebcdc5dc99df95c043027adb51aa1599cda643f4e1"),
+        "_c02_source_census_v1": (4634, "f2761f266b30a04292fbd66ff138bab1bef66ea195b8c9ff201658e42a04c92b"),
+        "_resolve_c02_source_owner_v1": (2863, "fd582563db44e3cbbc8c45b94587d43f83487691808d07ecf862e550165744f5"),
+        "prepare_c02_correction_v1": (3035, "63a1b26cdbaf2aa0d86567a8d3e1fea58021585ba5517069aa4245ad1d30447f"),
+        "_c02_fresh_admission_v1": (554, "4579e27d2abb6b891a89b382f2c7d21778052da7f5502c54f477979ceddb155b"),
+    }
+    for name, pin in pins.items():
+        if name not in definitions:
+            raise ContractError("ordinary C02 interval source owner is absent")
+        node = definitions[name]
+        part = b"".join(lines[_projection_start(node)-1:node.end_lineno])
+        require_equal("ordinary C02 interval exact source: " + name,
+                      (len(part), hashlib.sha256(part).hexdigest()), pin)
+    live = "_C02_LIVE_OPERATION_V1"
+    declarations = [node for node in tree.body if isinstance(node, ast.Assign)
+                    and _projection_targets(node) == {live}]
+    expected = ast.parse(live + " = _c02_contextvars.ContextVar('claim_owned_c02_operation', default=None)").body[0]
+    if len(declarations) != 1 or ast.dump(declarations[0]) != ast.dump(expected):
+        raise ContractError("ordinary C02 live-operation initialization changed")
+    parents = {id(child): node for node in ast.walk(tree) for child in ast.iter_child_nodes(node)}
+    reads = []
+    for node in ast.walk(tree):
+        if not isinstance(node, ast.Name) or node.id != live:
+            continue
+        if node is declarations[0].targets[0]:
+            continue
+        parent = parents.get(id(node))
+        call = parents.get(id(parent))
+        if (not isinstance(node.ctx, ast.Load) or not isinstance(parent, ast.Attribute)
+                or parent.attr != "get" or not isinstance(call, ast.Call)
+                or call.func is not parent or call.args or call.keywords):
+            raise ContractError("ordinary C02 live operation regained a setter or alias")
+        reads.append(node)
+    allowed_reads = [node for name in ("_c02_acquired_operation_v1", "_c02_require_live_operation_v1")
+                     for node in ast.walk(definitions[name]) if isinstance(node, ast.Name) and node.id == live]
+    if len(reads) != 2 or {id(node) for node in reads} != {id(node) for node in allowed_reads}:
+        raise ContractError("ordinary C02 live operation gained an unsupported consumer")
+    consumers = {
+        "_c02_project_owned_interval_v1": ("materialize_c02_owner_revisions_v1",),
+        "_c02_source_census_v1": ("prepare_c02_correction_v1", "_c02_fresh_admission_v1"),
+        "_resolve_c02_source_owner_v1": ("_c02_source_census_v1",),
+    }
+    for name, callers in consumers.items():
+        uses = [node for node in ast.walk(tree) if isinstance(node, ast.Name) and node.id == name]
+        caller_uses = [node for caller in callers for node in ast.walk(definitions[caller])
+                       if isinstance(node, ast.Name) and node.id == name]
+        if len(uses) != len(callers) or {id(node) for node in uses} != {id(node) for node in caller_uses}:
+            raise ContractError("ordinary C02 observer gained an unsupported consumer: " + name)
+    if any(isinstance(node, ast.Constant) and type(node.value) is str
+           and any(name in node.value for name in (live, *consumers)) for node in ast.walk(tree)):
+        raise ContractError("ordinary C02 selection has an indirect consumer")
+    node = definitions["_c02_project_owned_interval_v1"]
+    # Preserve the private signature and explanatory docstring. The same live
+    # capability check supplies the original refusal; an unexpected return
+    # remains closed rather than interpreting caller-supplied interval facts.
+    refusal = b"    raise RotationError('C02 accepting effect requires the existing owned-stdio live operation')\n"
+    edits = [(node.body[1].lineno-1, node.end_lineno, [
+        b"    _c02_require_live_operation_v1(context)\n",
+        refusal,
+    ])]
+    # Both exact owners begin with a docstring and the actual live-operation
+    # guard. Keep those bytes, including the materializer's assignment and
+    # Git-scope decorator; neither native tail can run in this source profile.
+    for name in ("_c02_source_census_v1", "materialize_c02_owner_revisions_v1"):
+        node = definitions[name]
+        edits.append((node.body[2].lineno-1, node.end_lineno, [refusal]))
+    # The removed census tail was this private resolver's sole consumer. Its
+    # complete source and constructed repository controls remain authoritative.
+    node = definitions["_resolve_c02_source_owner_v1"]
+    edits.append((_projection_start(node)-1, node.end_lineno, []))
+    for first, end, replacement in sorted(edits, reverse=True):
+        lines[first:end] = replacement
+    result = b"".join(lines)
+    ast.parse(result)
+    return result
+
+
+# Build-time selections for the two existing artifact roles. These functions
+# join the existing package owner; they are never loaded by an installed skill.
+
+def canonical_claim_shell_projection(raw: bytes) -> bytes:
+    """Keep default host selection; explicitly refuse the absent Pro adapter."""
+    text = raw.decode("utf-8")
+    specifications = (
+        ("# Proposed, unapplied R0034 private-view", "run_claim_python()",
+         (5592, "ba040195200bbe91196618157f4c0fd905011f3c170c04544cecd301b7196dcb"), ""),
+        ("run_claim_python()", "select_claim_python()",
+         (232, "ab570c3d09d4c512cb93115f013234d807c7da94543f41a3387a493f3e60139b"),
+         'run_claim_python() {\n  local selected="$1"; shift\n'
+         '  [ "${IMPLEMENTAUDIT_PYTHON_PROFILE+x}" != x ] || return 1\n'
+         '  "$selected" "$@"\n}\n\n'),
+        ('  if [ "${IMPLEMENTAUDIT_PYTHON_PROFILE+x}" = x ]; then',
+         "  # Inspect executable identity",
+         (487, "8ceb2e878b55d677ec2825885034db57f615624d459eba43189cbed333ae666b"),
+         '  [ "${IMPLEMENTAUDIT_PYTHON_PROFILE+x}" != x ] || return 1\n'),
+        ('if [ "${1:-}" = --inspect-runtime-profile ]; then', "controller='' supersede=''",
+         (310, "1784bc482bf3cf0f5eb800dd6675c8b430ddf8d1b72da8d71a3627c70db57646"),
+         'if [ "${1:-}" = --inspect-runtime-profile ]; then\n  exit 1\nfi\n\n'),
+    )
+    for start, end, identity, replacement in specifications:
+        if text.count(start) != 1 or text.count(end) != 1:
+            raise ContractError("canonical claim profile source boundary changed")
+        first, last = text.index(start), text.index(end)
+        part = text[first:last].encode("utf-8")
+        require_equal("canonical claim exact profile source", (len(part), hashlib.sha256(part).hexdigest()), identity)
+        text = text[:first] + replacement + text[last:]
+    # Controllerless/micro dispatch does not call the interpreter selector.
+    # Refuse a selected unavailable profile before that dispatch can allocate.
+    if text.count("set -u\n") != 1:
+        raise ContractError("canonical shell startup boundary changed")
+    text = text.replace("set -u\n", "set -u\n[ \"${IMPLEMENTAUDIT_PYTHON_PROFILE+x}\" != x ] || exit 1\n", 1)
+    return text.encode("utf-8")
+
+
+def canonical_claim_environment_projection(raw: bytes) -> bytes:
+    """Do not propagate an unavailable optional profile; leave default env exact."""
+    tree = ast.parse(raw)
+    definitions = [node for node in tree.body
+                   if isinstance(node, ast.FunctionDef) and node.name == "git_environment"]
+    if len(definitions) != 1:
+        raise ContractError("canonical claim environment owner changed")
+    predicate = ast.parse('os.name == "posix" and "IMPLEMENTAUDIT_PYTHON_PROFILE" in os.environ', mode="eval").body
+    branches = [node for node in definitions[0].body
+                if isinstance(node, ast.If) and ast.dump(node.test) == ast.dump(predicate)]
+    if len(branches) != 1:
+        raise ContractError("canonical claim profile propagation boundary changed")
+    branch = branches[0]
+    lines = raw.splitlines(keepends=True)
+    part = b"".join(lines[branch.lineno-1:branch.end_lineno])
+    require_equal("canonical claim exact profile propagation", (len(part), hashlib.sha256(part).hexdigest()),
+                  (705, "7838f4c595b0e5bace3d6fda0f26e423505234550c1d8bb78547df2f54b832d2"))
+    lines[branch.lineno-1:branch.end_lineno] = [
+        b'    if "IMPLEMENTAUDIT_PYTHON_PROFILE" in os.environ:\n'
+        b'        raise RotationError("runtime profile is unavailable in canonical plugin")\n'
+    ]
+    return b"".join(lines)
+
+
+def canonical_route_host_projection(raw: bytes) -> bytes:
+    """Keep common trust/currentness; refuse the role's absent optional adapter."""
+    tree = ast.parse(raw)
+    definitions = {node.name: node for node in tree.body if isinstance(node, ast.FunctionDef)}
+    predicate = ast.parse('"IMPLEMENTAUDIT_PYTHON_PROFILE" in os.environ', mode="eval").body
+    lines = raw.splitlines(keepends=True)
+    replacements = []
+    for name, identity in (
+        ("trusted_host_executable", (2632, "dab5c0e45f1cb7bebf67590f851a81dcd999e3669761c3ca2a99d2f634f0edb0")),
+        ("pure_route_environment", (455, "54a99784a6dc67761929c9167fb22ba86465ac96923f8ba6c754bb8cbe6f8ed6")),
+    ):
+        if name not in definitions:
+            raise ContractError("canonical route host owner changed")
+        branches = [node for node in definitions[name].body
+                    if isinstance(node, ast.If) and ast.dump(node.test) == ast.dump(predicate)]
+        if len(branches) != 1:
+            raise ContractError("canonical route optional profile boundary changed")
+        branch = branches[0]
+        part = b"".join(lines[branch.lineno-1:branch.end_lineno])
+        require_equal("canonical route exact profile source", (len(part), hashlib.sha256(part).hexdigest()), identity)
+        replacements.append((branch.lineno-1, branch.end_lineno))
+    for first, last in sorted(replacements, reverse=True):
+        lines[first:last] = [b'    if "IMPLEMENTAUDIT_PYTHON_PROFILE" in os.environ:\n'
+                             b'        fail("runtime profile is unavailable in canonical plugin")\n']
+    return b"".join(lines)
+
+
+def ordinary_claim_pair(root: Path, role: str) -> dict[str, bytes]:
+    """Derive each artifact's actual physical shell/companion from current owners."""
+    if role not in {"canonical_plugin", "standalone_compatibility"}:
+        raise ContractError("unknown ordinary helper artifact role")
+    directory = root / "skills/implementaudit/scripts"
+    full_companion = normalized_bytes(directory / "claim-run-rotation.py")
+    companion = ordinary_claim_projection(full_companion)
+    shell = normalized_bytes(directory / "claim-run.sh")
+    if role == "canonical_plugin":
+        companion = canonical_claim_environment_projection(companion)
+        shell = canonical_claim_shell_projection(shell)
+    old = (f"expected_bytes = {len(full_companion)}\nexpected_sha256 = \""
+           + hashlib.sha256(full_companion).hexdigest() + "\"\n").encode()
+    new = (f"expected_bytes = {len(companion)}\nexpected_sha256 = \""
+           + hashlib.sha256(companion).hexdigest() + "\"\n").encode()
+    if shell.count(old) != 1:
+        raise ContractError("ordinary claim shell does not bind its current full companion")
+    shell = shell.replace(old, new, 1)
+    return {"claim-run.sh": shell, "claim-run-rotation.py": companion}
+
+
+def ordinary_route_projection(root: Path, *, artifact_role: str | None = None) -> bytes:
+    """Select the declared ordinary source profile, preserving exact owner bodies.
+
+    This is deterministic build-time source selection. The output is readable
+    Python, with no runtime decoder, generated dispatch owner or source search.
+    Full repository native/history/executable domains remain in the full owner.
+    """
+    raw = _manifest_source(root, ORDINARY_ROUTE_OWNER)
+    tree = ast.parse(raw)
+    lines = raw.splitlines(keepends=True)
+    definitions = {node.name: node for node in tree.body
+                   if isinstance(node, (ast.FunctionDef, ast.ClassDef))}
+    # Retain this exact existing-owner initialization before policy startup.
+    # Other top-level control flow is not part of this declaration projection.
+    load_initializers = [node for node in tree.body if isinstance(node, ast.Try)
+        and any(isinstance(item, ast.Assign)
+                and _projection_targets(item) == {"_ROUTE_LOAD_IDENTITY_V1"}
+                for item in node.body)]
+    if len(load_initializers) != 1:
+        raise ContractError("ordinary route load initialization is absent or ambiguous")
+    load_initializer = load_initializers[0]
+    boundaries = ORDINARY_RECOVERY_BOUNDARIES | ORDINARY_RESOLVER_BOUNDARIES
+    if not ORDINARY_ROUTE_ROOTS | boundaries <= definitions.keys():
+        raise ContractError("ordinary route source profile entries changed")
+    edges = {name: {item.id for item in ast.walk(node) if isinstance(item, ast.Name)} & definitions.keys()
+             for name, node in definitions.items()}
+    selected = set(ORDINARY_ROUTE_ROOTS)
+    pending = list(selected)
+    while pending:
+        for name in edges[pending.pop()] - boundaries - selected:
+            selected.add(name)
+            pending.append(name)
+    used_boundaries = set().union(*(edges[name] & boundaries for name in selected))
+    if not {"_r0039_original14_current_view_v1", "original14_retained_predecessor_v1",
+            "validated_v3_predecessor"} <= selected:
+        raise ContractError("ordinary projection lost its existing historical/current readers")
+    if "read_current_route_scope_v1" in selected:
+        raise ContractError("repository C03 acquisition entered the ordinary source profile")
+    assignments = [node for node in tree.body if isinstance(node, (ast.Assign, ast.AnnAssign, ast.AugAssign))]
+    names = set().union(*({item.id for item in ast.walk(definitions[name]) if isinstance(item, ast.Name)}
+                         for name in selected))
+    retained_assignments = set()
+    while True:
+        added = [index for index, node in enumerate(assignments)
+                 if index not in retained_assignments and _projection_targets(node) & names]
+        if not added:
+            break
+        for index in added:
+            retained_assignments.add(index)
+            names.update(item.id for item in ast.walk(assignments[index]) if isinstance(item, ast.Name))
+    assignment_ids = {id(assignments[index]) for index in retained_assignments}
+    pair = {}
+    for name in ("claim-run.sh", "claim-run-rotation.py"):
+        data = normalized_bytes(root / "skills/implementaudit/scripts" / name)
+        pair[name] = (len(data), hashlib.sha256(data).hexdigest())
+    literal = {}
+    owner_pairs = []
+    for node in assignments:
+        targets = _projection_targets(node)
+        try:
+            value = ast.literal_eval(node.value)
+        except (ValueError, TypeError):
+            continue
+        for name in targets:
+            if not isinstance(node, ast.AugAssign):
+                literal[name] = value
+        if targets & {"_R0039_RETAINED_PREDECESSOR_OWNER_V1", "_R0039_RETAINED_PREDECESSOR_OWNERS_V1"}:
+            owner_pairs.extend([value] if isinstance(value, dict) else value)
+    if pair not in owner_pairs or literal.get("_R0034_PRIVATE_PROFILE_CLAIM_V1") != pair["claim-run.sh"]:
+        raise ContractError("ordinary selected current helper pair lacks its exact full-owner source profile")
+    resolver = normalized_bytes(root / "skills/implementaudit/scripts/resolve-internal-skill.py")
+    require_equal("ordinary captured resolver profile", literal.get("_R0034_RESOLVER_CAPTURE_SOURCE_V1"),
+                  (len(resolver), hashlib.sha256(resolver).hexdigest()))
+    references = ("routing.md", "continuity.md", "transcript-contract.md", "host-session-binding.md")
+    require_equal("ordinary instruction owner domain", literal.get("_R0034_ORDINARY_REFERENCE_NAMES_V1"), references)
+    require_equal("repository instruction owner domain", literal.get("_R0033_PACKAGE_REFERENCE_NAMES_V1"),
+                  ("route-obligations.md",))
+    if artifact_role is not None:
+        artifact_pair = ordinary_claim_pair(root, artifact_role)
+        pair = {name: (len(data), hashlib.sha256(data).hexdigest())
+                for name, data in artifact_pair.items()}
+    replacements = {
+        "_R0039_RETAINED_PREDECESSOR_OWNER_V1": pair,
+        "_R0039_RETAINED_PREDECESSOR_OWNERS_V1": (pair,),
+        "_R0034_PRIVATE_PROFILE_CLAIM_V1": (None if artifact_role == "canonical_plugin" else pair["claim-run.sh"]),
+        "_R0033_PACKAGE_REFERENCE_NAMES_V1": references,
+    }
+    emitted = set()
+    chunks = [("#!/usr/bin/env python3\n# Generated by scripts/package-contract.py; edit the full R0033 owner and regenerate.\n"
+               "# Full owner SHA-256: " + hashlib.sha256(raw).hexdigest() + "\n").encode()]
+
+    def exact(node):
+        return b"".join(lines[_projection_start(node)-1:node.end_lineno])
+
+    for node in tree.body:
+        if isinstance(node, (ast.Import, ast.ImportFrom)) or (
+                isinstance(node, ast.Expr) and isinstance(node.value, ast.Constant)
+                and type(node.value.value) is str):
+            chunk = exact(node)
+        elif node is load_initializer:
+            chunk = exact(node)
+        elif id(node) in assignment_ids:
+            replaced = _projection_targets(node) & replacements.keys()
+            if replaced:
+                if len(replaced) != 1:
+                    raise ContractError("ordinary source profile has a mixed assignment")
+                name = next(iter(replaced))
+                if name in emitted:
+                    continue
+                chunk = (name + " = " + repr(replacements[name]) + "\n").encode()
+                emitted.add(name)
+            else:
+                chunk = exact(node)
+        elif isinstance(node, (ast.FunctionDef, ast.ClassDef)):
+            if node.name in selected:
+                chunk = exact(node)
+            elif node.name in used_boundaries:
+                header = b"".join(lines[node.lineno-1:node.body[0].lineno-1])
+                if not header.rstrip().endswith(b":"):
+                    raise ContractError("ordinary boundary has an unsupported source header")
+                message = ("ordinary package requires its qualified current resolver capture source; "
+                           "preserve older selection for the complete repository owner"
+                           if node.name in ORDINARY_RESOLVER_BOUNDARIES else
+                           "ordinary package does not select repository-native recovery composition: " + node.name
+                           + "; preserve custody for the entitled repository owner")
+                chunk = header + ("    fail(" + repr(message) + ', decision="PENDING")\n').encode()
+            else:
+                continue
+        else:
+            continue
+        chunks.append(chunk + b"\n\n")
+    chunks.append(b'if __name__ == "__main__":\n    sys.exit(main())\n')
+    result = b"".join(chunks)
+    if artifact_role == "canonical_plugin":
+        result = canonical_route_host_projection(result)
+    # Repository-only bodies supplied these imports. They are not ordinary
+    # APIs or namespace lookups; leave every selected function/constant intact.
+    generated = ast.parse(result)
+    unused = {"copy", "datetime", "math"}
+    if any((isinstance(item, ast.Name) and item.id in unused)
+           or (isinstance(item, ast.Constant) and type(item.value) is str and item.value in unused)
+           for item in ast.walk(generated)):
+        raise ContractError("ordinary route import regained a consumer")
+    for declaration in (b"import copy\n", b"from datetime import datetime\n", b"import math\n"):
+        if result.count(declaration) != 1:
+            raise ContractError("ordinary route import declaration changed")
+        result = result.replace(declaration, b"", 1)
+    ast.parse(result)
+    return result
+
+
+# Explicit ordinary specialization of one source-owned observation helper.
+# Native acquisition is already nonreturning in this package profile; retain
+# the exact full-source helper in repository/native composition.
+ORDINARY_COMPILER_OBSERVATION_OWNER_V1 = (10956, '5513d3617cce1a1647e00c26f9b741ebe64e422544f95d226c60d9c9bc94d2c5')
+ORDINARY_COMPILER_OBSERVATION_REPOSITORY_IFS = (
+    "repo_root is not None",
+    "repo_root is not None and any(node['route_scopes'] for node in preliminary['nodes'])",
+    "route_available",
+    "_episode_outputs is not None and receiver_binding is not None and combined_route_read",
+    "episode is not None",
+    "route_observation is not None and _route_observation_value(route_observation) != acquired_route",
+    "route_observation is not None and route_observation.receiver_binding != receiver_binding",
+    "repo_root is not None and not shared_currentness and _native_continuity(repo_root, run_root, **source_output) != before",
+    "producer is not None and not combined_route_read",
+    "producer is not None",
+)
+
+
+def _ordinary_compiler_observation_projection(raw: bytes) -> bytes:
+    """Select the exact constructed path after the already-closed native gate.
+
+    This is one reviewed owner-body selection, not a general control-flow
+    optimizer. Keep every other generated definition and every source byte
+    outside the ten explicitly inapplicable branches. No runtime flag or
+    alternative acquisition path is introduced.
+    """
+    tree = ast.parse(raw)
+    definitions = {node.name: node for node in tree.body if isinstance(node, ast.FunctionDef)}
+    name = "_observe_native_run_current_sources_v1"
+    if name not in definitions or "_native_continuity" not in definitions:
+        raise ContractError("ordinary compiler observation owner is absent")
+    continuity = definitions["_native_continuity"]
+    # The preceding five-boundary projection retains argument guards and ends
+    # in this unconditional unavailability. No native positive may reach the
+    # removed branches under the selected package source profile.
+    if (not isinstance(continuity.body[-1], ast.Raise)
+            or any(isinstance(item, (ast.Return, ast.Yield, ast.YieldFrom))
+                   for item in ast.walk(continuity))):
+        raise ContractError("ordinary native continuity is no longer a closed acquisition")
+    node = definitions[name]
+    lines = raw.splitlines(keepends=True)
+    original = b"".join(lines[_projection_start(node)-1:node.end_lineno])
+    require_equal("ordinary observation exact owner body", (len(original), hashlib.sha256(original).hexdigest()),
+                  ORDINARY_COMPILER_OBSERVATION_OWNER_V1)
+    tests = {ast.dump(ast.parse(value, mode="eval").body) for value in ORDINARY_COMPILER_OBSERVATION_REPOSITORY_IFS}
+    branches = [item for item in ast.walk(node) if isinstance(item, ast.If) and ast.dump(item.test) in tests]
+    if (len(branches) != len(tests) or {ast.dump(item.test) for item in branches} != tests
+            or any(item.orelse for item in branches)):
+        raise ContractError("ordinary observation repository branches changed")
+    spans = sorted((item.lineno-1, item.end_lineno) for item in branches)
+    if any(left[1] > right[0] for left, right in zip(spans, spans[1:])):
+        raise ContractError("ordinary observation repository branches overlap")
+    # Remove only these exact repository branches. All constructed filesystem
+    # reads, compile calls, output writes/yield, exception timing and closing
+    # comparisons retain their original code and order, including source-path
+    # resolution and expected_current refusal after input acquisition.
+    for first, end in reversed(spans):
+        del lines[first:end]
+    result = b"".join(lines)
+    ast.parse(result)
+    return result
+
+
+def ordinary_compiler_projection(raw: bytes) -> bytes:
+    """Keep every public/documented pure or constructed API; hold five repository acquisitions."""
+    tree = ast.parse(raw)
+    nodes = list(tree.body)
+    lines = raw.splitlines(keepends=True)
+    definition_types = (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)
+    indices = {}
+    for index, node in enumerate(nodes):
+        if isinstance(node, definition_types):
+            indices[node.name] = index
+        elif isinstance(node, (ast.Assign, ast.AnnAssign)):
+            indices.update({name:index for name in _projection_targets(node)})
+    public = {node.name for node in nodes if isinstance(node, definition_types) and not node.name.startswith("_")}
+    roots = public | ORDINARY_COMPILER_PRIVATE_APIS
+    if len(public) != 39 or not roots | ORDINARY_COMPILER_BOUNDARIES <= indices.keys():
+        raise ContractError("ordinary compiler public/source profile changed; receive the owner contract")
+    selected = {indices[name] for name in roots}
+    for index, node in enumerate(nodes):
+        if isinstance(node, (ast.Assign, ast.AnnAssign)):
+            if any(not name.startswith("_") for name in _projection_targets(node)):
+                selected.add(index)
+        elif not isinstance(node, definition_types):
+            selected.add(index)
+    boundaries = {}
+    for name in ORDINARY_COMPILER_BOUNDARIES:
+        node = nodes[indices[name]]
+        if name == "_native_continuity":
+            opening = [item for item in node.body if isinstance(item, ast.Assign)
+                       and isinstance(item.value, ast.Call) and isinstance(item.value.func, ast.Name)
+                       and item.value.func.id == "_native_static_owner_module_v1"
+                       and _projection_targets(item) == {"owner", "owner_path", "owner_raw"}]
+            if len(opening) != 1:
+                raise ContractError("ordinary continuity acquisition boundary changed")
+            first = opening[0].lineno
+        else:
+            first = node.body[0].lineno
+        prefix = b"".join(lines[_projection_start(node)-1:first-1])
+        message = ("native route producer is unavailable" if name == "_native_route_scope_module_v1"
+                   else "native static source owner is unavailable or changed")
+        boundaries[name] = prefix + ("    raise WorkGraphError(" + repr(message) + ")\n\n\n").encode()
+    boundary_trees = {name:ast.parse(value) for name,value in boundaries.items()}
+
+    def references(node):
+        subject = boundary_trees[node.name] if isinstance(node, definition_types) and node.name in boundaries else node
+        return {item.id for item in ast.walk(subject) if isinstance(item, ast.Name) and isinstance(item.ctx, ast.Load)}
+
+    while True:
+        more = {indices[name] for index in selected for name in references(nodes[index]) if name in indices}
+        if more <= selected:
+            break
+        selected |= more
+    chunks = []
+    for index,node in enumerate(nodes):
+        if index not in selected:
+            continue
+        start = _projection_start(node)-1
+        end = _projection_start(nodes[index+1])-1 if index+1<len(nodes) else len(lines)
+        section = b"".join(lines[0 if index==0 else start:end])
+        chunks.append(boundaries.get(getattr(node,"name",None),section))
+    result = b"".join(chunks)
+    ast.parse(result)
+    result = _ordinary_compiler_observation_projection(result)
+    result = _ordinary_compiler_envelope_projection(result)
+    # The five unavailable acquisitions were the sole subprocess consumers.
+    # Keep the full compiler import in its repository/source owner.
+    generated = ast.parse(result)
+    if (result.count(b"import subprocess\n") != 1
+            or any((isinstance(item, ast.Name) and item.id == "subprocess")
+                   or (isinstance(item, ast.Constant) and item.value == "subprocess")
+                   for item in ast.walk(generated))):
+        raise ContractError("ordinary compiler subprocess dependency regained a consumer")
+    return result.replace(b"import subprocess\n", b"", 1)
+
+
+def _ordinary_compiler_envelope_projection(raw: bytes) -> bytes:
+    """Retain lazy native envelope entry; its closed acquisition never yields."""
+    tree = ast.parse(raw)
+    lines = raw.splitlines(keepends=True)
+    definitions = {node.name: node for node in tree.body if isinstance(node, ast.FunctionDef)}
+    pins = {
+        "_observe_native_sources_v2": (2426, "3bb1a7946a27c0a267628ba1452955e3304eed493990c30dd799d440ae0033ec"),
+        "observe_native_run_v1": (641, "3b292fa86644d16ceb30163f52ca48622a3e65221146b7e38c223f8ec9828b08"),
+    }
+    for name, pin in pins.items():
+        if name not in definitions:
+            raise ContractError("ordinary compiler envelope owner is absent")
+        node = definitions[name]
+        part = b"".join(lines[_projection_start(node)-1:node.end_lineno])
+        require_equal("ordinary compiler envelope exact source: " + name,
+                      (len(part), hashlib.sha256(part).hexdigest()), pin)
+    continuity = definitions.get("_native_continuity")
+    if (continuity is None or not isinstance(continuity.body[-1], ast.Raise)
+            or any(isinstance(node, (ast.Return, ast.Yield, ast.YieldFrom))
+                   for node in ast.walk(continuity))):
+        raise ContractError("ordinary compiler envelope acquisition is no longer closed")
+    node = definitions["_observe_native_sources_v2"]
+    entries = [item for item in node.body if isinstance(item, ast.With)]
+    if len(entries) != 1:
+        raise ContractError("ordinary compiler envelope entry changed")
+    # Keep the None guard, private list creation, argument evaluation and actual
+    # context entry. Its body and closing envelope checks cannot be reached.
+    first = entries[0].body[0].lineno-1
+    lines[first:node.end_lineno] = [
+        b"        yield raw  # Existing acquisition above never yields in this package profile.\n",
+    ]
+    result = b"".join(lines)
+    generated = ast.parse(result)
+    generated_lines = result.splitlines(keepends=True)
+    closed_profiles = {
+        "_NATIVE_REQUIRE_VERIFICATION_EQUIVALENCE": (189, "d329f9d48c57a99591ac4ee9bfdb9a746f0804c32c93e18413d5e71b94f95c13"),
+        "_NATIVE_COMBINED_CURRENT_PAIR_V1": (181, "aa0f9b15870492e5e3b0c36243e26477069c1b73f22b98fc38fae6fd3906cad1"),
+    }
+    declarations = [node for node in generated.body if isinstance(node, ast.Assign)
+                    and _projection_targets(node) & closed_profiles.keys()]
+    if len(declarations) != len(closed_profiles):
+        raise ContractError("ordinary compiler envelope profile declarations changed")
+    targets = {id(target) for node in declarations for target in node.targets}
+    if any((isinstance(node, ast.Name) and node.id in closed_profiles and id(node) not in targets)
+           or (isinstance(node, ast.Constant) and type(node.value) is str
+               and any(name in node.value for name in closed_profiles)) for node in ast.walk(generated)):
+        raise ContractError("ordinary compiler envelope profile regained a consumer")
+    for node in sorted(declarations, key=lambda item: item.lineno, reverse=True):
+        names = _projection_targets(node)
+        if len(names) != 1:
+            raise ContractError("ordinary compiler envelope profile shares an assignment")
+        name = next(iter(names))
+        part = b"".join(generated_lines[node.lineno-1:node.end_lineno])
+        require_equal("ordinary compiler envelope exact profile: " + name,
+                      (len(part), hashlib.sha256(part).hexdigest()), closed_profiles[name])
+        del generated_lines[node.lineno-1:node.end_lineno]
+    result = b"".join(generated_lines)
+    ast.parse(result)
+    return result
+
+
+def ordinary_source_projections(root: Path, *, write: bool = False) -> None:
+    """Check the actual source/Git discovery population, or explicitly regenerate it."""
+    generated = {
+        "route-ordinary.py": ordinary_route_projection(root),
+        "route_request_policy.py": _manifest_source(root, ORDINARY_POLICY_OWNER),
+    }
+    directory = root / "skills/implementaudit/scripts"
+    if directory.absolute() != directory.resolve(strict=True):
+        raise ContractError("ordinary generated source directory traverses an alias")
+    for name, raw in generated.items():
+        path = directory / name
+        if path.is_symlink() or (path.exists() and (not path.is_file() or path.stat().st_nlink != 1)):
+            raise ContractError(f"ordinary generated source is aliased: {name}")
+        if write:
+            path.write_bytes(raw)
+            if os.name != "nt":
+                path.chmod(0o755)
+        if not path.is_file() or normalized_bytes(path) != raw:
+            raise ContractError(f"ordinary generated source is absent or stale: {name}; run --write-ordinary-projections")
+
+
 def source_skill_entries(root: Path) -> list[tuple[Path, bytes, int]]:
     skill_root = root / "skills/implementaudit"
     if skill_root.is_symlink():
@@ -696,9 +1553,39 @@ def artifact_payload_entries(
     contract: dict[str, Any],
 ) -> list[tuple[str, bytes, int]]:
     """Derive every non-inventory member for one artifact from canonical source."""
-    skill_entries = source_skill_entries(root)
+    ordinary_source_projections(root)
+    # The source/Git discovery population retains the full existing claim
+    # pair. Each archive gets its own explicitly derived ordinary pair and
+    # the exact route source that binds those physical bytes.
+    claim_pair = ordinary_claim_pair(root, role)
+    route = ordinary_route_projection(root, artifact_role=role)
+    skill_entries = []
+    for path, data, mode in source_skill_entries(root):
+        name = path.as_posix()
+        if name == "scripts/host-runtime-view.py" and role == "canonical_plugin":
+            continue
+        if name == "references/repo-state-comparison.md" and role == "canonical_plugin":
+            # This new constructor row applies only to the source/Git and
+            # standalone populations; canonical has neither row nor executable.
+            row = b'helper-route: scripts/host-runtime-view.py|R|granted-pro-profile|references/routing.md#captured-ordinary-procedures|-|<command> <source-roots> <data-roots> <repo>|no-runtime-grant\n'
+            if data.count(row) != 1:
+                raise ContractError("standalone constructor applicability row changed")
+            data = data.replace(row, b"", 1)
+        if name == "scripts/compile-work-graph.py":
+            data = ordinary_compiler_projection(data)
+        elif name == "scripts/route-ordinary.py":
+            data = route
+        elif name in {"scripts/claim-run.sh", "scripts/claim-run-rotation.py"}:
+            data = claim_pair[path.name]
+        skill_entries.append((path, data, mode))
+    if any(path.name == "route-transaction.py" for path, _, _ in skill_entries):
+        raise ContractError("full repository route owner cannot enter an ordinary package")
     child_entries = internal_skill_entries(root)
-    package_data = normalized_bytes(root / CONTRACT_PATH)
+    # Only the packaged registry uses standard compact JSON. The readable
+    # source registry and inventory representation remain unchanged; role
+    # verification derives these same bytes and compares every parsed value.
+    package_data = (json.dumps(load_json(root / CONTRACT_PATH), sort_keys=True,
+                               separators=(",", ":"), ensure_ascii=False) + "\n").encode("utf-8")
     if role == "canonical_plugin":
         entries: list[tuple[str, bytes, int]] = [
             (
@@ -1183,6 +2070,7 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     parser.add_argument("--repo-root", default=".")
     actions = parser.add_mutually_exclusive_group()
     actions.add_argument("--build", metavar="OUTPUT_DIR")
+    actions.add_argument("--write-ordinary-projections", action="store_true")
     actions.add_argument("--materialize-c02-source", metavar="FRESH_CHECKOUT")
     actions.add_argument("--materialize-or-source", metavar="FRESH_CHECKOUT")
     actions.add_argument(
@@ -1210,6 +2098,8 @@ def main(argv: list[str]) -> int:
     root = Path(args.repo_root).resolve()
     try:
         contract = validate_contract(root)
+        if args.write_ordinary_projections:
+            ordinary_source_projections(root, write=True)
         if args.build:
             paths = build_artifacts(root, Path(args.build).resolve(), contract)
             for path in paths:

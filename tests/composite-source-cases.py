@@ -1808,8 +1808,8 @@ class CompositeSourceCases(unittest.TestCase):
             selected = owner.hosted_current_owner(ROOT)
             self.assertTrue(callable(selected.GenuineC5Session))
             for name in (loader.COMPILER, loader.PREFIX, loader.QUALIFIER, loader.R5_SCAN_REGISTRY, loader.R5_SCAN_FINITE_LEAF,
-                         live_loader.R5_SSS_PACKAGE_BASE_SELECTION, loader.R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,
-                         live_loader.R5_SSS_PACKAGE_EXECUTION_SELECTION):
+                         live_loader.R5_R0034_READABLE_BASE_SELECTION, loader.R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,
+                         live_loader.R5_R0034_READABLE_EXECUTION_SELECTION):
                 self.assertEqual(selected.SOURCES[name][0], (ROOT / name).read_bytes())
             retained_host02 = loader._Engine(loader.R5_HOSTED_PROFILE,
                 source_revision=loader.R5_HOST02_RUNTIME_SOURCE_REVISION).load()
@@ -2131,6 +2131,7 @@ class CompositeSourceCases(unittest.TestCase):
             "composite-20261124-dg17-5s-v1-core",
             "composite-20261125-dg18-or-rotation-v1-core",
             "composite-20261130-closure-f-w-full-v1-core",
+            "composite-20261205-r0034-ordinary-caller-v1-core",
         )
         pair = tuple(hashlib.sha256((CORE / name).read_bytes()).hexdigest()
                      for name in ("claim-run.sh", "validate-run-root.sh"))
@@ -2204,8 +2205,17 @@ class CompositeSourceCases(unittest.TestCase):
         s5_core = "composite-20261124-dg17-5s-v1-core"
         or_rotation_core = "composite-20261125-dg18-or-rotation-v1-core"
         closure_f = "composite-20261130-closure-f-w-full-v1-core"
-        self.assertEqual(len(transport.SOURCE_PROFILES_V1), 60)
-        previous = {name: rows for name, rows in transport.SOURCE_PROFILES_V1.items() if name != closure_f}
+        ordinary = "composite-20261205-r0034-ordinary-caller-v1-core"
+        self.assertEqual(len(transport.SOURCE_PROFILES_V1), 61)
+        previous = {name: rows for name, rows in transport.SOURCE_PROFILES_V1.items() if name != ordinary}
+        self.assertEqual(len(previous), 60)
+        self.assertEqual(hashlib.sha256(json.dumps(previous, sort_keys=True,
+                         separators=(",", ":")).encode()).hexdigest(),
+                         "865e09f43002838c675ae7c6cb787bb3de1593996b98d401b9f1cba2a2c13a2f")
+        profile = transport.SOURCE_PROFILES_V1[ordinary]
+        self.assertIn(profile, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(profile))
+        previous = {name: rows for name, rows in previous.items() if name != closure_f}
         self.assertEqual(len(previous), 59)
         self.assertEqual(hashlib.sha256(json.dumps(previous, sort_keys=True,
                          separators=(",", ":")).encode()).hexdigest(),
@@ -2646,6 +2656,8 @@ else:
         function = next(node for node in ast.parse(python).body
                         if isinstance(node, ast.FunctionDef) and node.name == "captured_shell_companion")
         namespace = dict(ast=ast, io=io, json=json, hashlib=hashlib, re=re, tokenize=tokenize,
+                         selected_projection="standalone_compatibility",
+                         projection_prefixes={"standalone_compatibility": ""},
                          projection_payloads={"standalone_compatibility": {
                              "scripts/claim-run-rotation.py": (CORE / "claim-run-rotation.py").read_bytes()}})
         exec(compile(ast.Module(body=[function], type_ignores=[]), "source_scanner", "exec"), namespace)

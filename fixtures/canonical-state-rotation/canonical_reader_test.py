@@ -955,6 +955,8 @@ class SharedContractTests(unittest.TestCase):
         self.assertEqual({node.name for node in functions}, names)
         self.scope = {"ast": ast, "hashlib": hashlib, "io": io, "json": json,
                       "re": re, "tokenize": tokenize,
+                      "selected_projection": "standalone_compatibility",
+                      "projection_prefixes": {"standalone_compatibility": ""},
                       "projection_payloads": {"standalone_compatibility": {
                           "scripts/canonical_hot_projection.py": (SCRIPTS / "canonical_hot_projection.py").read_bytes(),
                           "scripts/claim-run-rotation.py": (SCRIPTS / "claim-run-rotation.py").read_bytes()}}}
