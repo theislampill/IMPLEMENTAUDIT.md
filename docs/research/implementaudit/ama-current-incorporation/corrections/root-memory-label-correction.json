@@ -1,0 +1,15 @@
+{
+  "status": "CORRECTED_BEFORE_REMOTE_PUBLICATION",
+  "recorded_at_utc": "2026-12-05T21:50:57.269404+00:00",
+  "scope": "Root-authored current documentary draft, not the frozen science or contributor records",
+  "incorrect_text": "831 arguments, zero current negatives and one retained-prior negative",
+  "corrected_meaning": "831 explicit arguments plus retained positive direction AMA-R01605;832 orientations;zero current negative judgments",
+  "authority": "MEMORY_FRONTIER_OWNER.json#/retained_prior_judgments/0, judgment RETAIN_EXISTING_OPERATIVE_DIRECTION; exact full field received in af983d",
+  "discovery": "Root received the sealed memory report and checked the exact owner; source/contributor matrices were already correct. Fresh EAOSE reviewer informed.",
+  "old_draft": {
+    "path": "records/synthesis/root-draft-history/SYNTHESIS-before-retained-direction-correction.md",
+    "sha256": "0d99dd8485c36f07fe6db8ce13c6f3ace7ece15bc0e0686cccbc17ac91fc626f"
+  },
+  "corrected_root_draft_sha256": "4b636bdae2ed364fdb107beeb8472e99bd2c0e421e1d8defa73be837a79d9d4e",
+  "acceptance_effect": "No accepting judgment or closure had occurred; independent challenge remains pending."
+}

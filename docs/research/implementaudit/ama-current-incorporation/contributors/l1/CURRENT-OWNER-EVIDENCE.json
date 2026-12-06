@@ -1,0 +1,242 @@
+{
+  "governor": {
+    "path": "skills/implementaudit/SKILL.md",
+    "section_or_lines": "Public governor and bounded-child dispatch contract",
+    "sha256": "f48feeb938a21516c7757915d59e313f49911acbbb587ce0b815fb14b5610bb7",
+    "evidence_type": "DIRECT_CURRENT_SOURCE_INSPECTION",
+    "observed_guard": "The public governor keeps currentness, authority, native lifecycle, mutation and closure; bounded children return evidence and cannot confer those powers. Cheap ordinary work remains available.",
+    "commission_owner_routes": [
+      "R0033",
+      "R0036"
+    ],
+    "limit": "This is an operative written contract at the pinned baseline, not a fresh runtime execution, deployed readback, independent acceptance, or registry allocation proof."
+  },
+  "boundary": {
+    "path": "skills/implementaudit/references/issue-ready-work-orders.md",
+    "section_or_lines": "Identity/boundary; decision-state synthesis; durable continuation, lines 32–170",
+    "sha256": "fc9bf75e9a4274af94b6df4ffc863eeae54dc096ea1422db5740b96030493b04",
+    "evidence_type": "DIRECT_CURRENT_SOURCE_INSPECTION",
+    "observed_guard": "A consequential record identifies the actual consumer, outcome, state/provenance, authority/capability, environment, evaluator and receiver readback; accessible contents and the entitled receiver are needed for receipt, transfer and absorption.",
+    "commission_owner_routes": [
+      "R002D",
+      "R0033",
+      "R001F"
+    ],
+    "limit": "This is an operative written contract at the pinned baseline, not a fresh runtime execution, deployed readback, independent acceptance, or registry allocation proof."
+  },
+  "goal": {
+    "path": "skills/implementaudit/references/continuity.md",
+    "section_or_lines": "Identity and instruction lifecycle, lines 311–337",
+    "sha256": "e5cb92461b39b70cabc333aea6c157c44d939e6727ef49d440a33a3c880d14e1",
+    "evidence_type": "DIRECT_CURRENT_SOURCE_INSPECTION",
+    "observed_guard": "Kinds separate one-shot action, standing constraint/authorization, persistent objective and information request; rows bind authority, subject/version, status and scope end. Terminal targets are not repeated without a changed target or invalidator.",
+    "commission_owner_routes": [
+      "R0033",
+      "R0035"
+    ],
+    "limit": "This is an operative written contract at the pinned baseline, not a fresh runtime execution, deployed readback, independent acceptance, or registry allocation proof."
+  },
+  "handoff": {
+    "path": "skills/implementaudit/references/plan-lifecycle.md",
+    "section_or_lines": "Context capsules and receiving continuation, lines 251–387",
+    "sha256": "1e283fec5f5b78b8a5ea5bbbfedfa452df516f8a5f5bbcfbb816f54603d5a6fa",
+    "evidence_type": "DIRECT_CURRENT_SOURCE_INSPECTION",
+    "observed_guard": "The receiver reconstructs full decision-changing evidence, prior failures and authority; changed source/model/interface/configuration/environment invalidates dependent uses only. Transfer does not discharge pending obligations.",
+    "commission_owner_routes": [
+      "R001F",
+      "R002D",
+      "R0035"
+    ],
+    "limit": "This is an operative written contract at the pinned baseline, not a fresh runtime execution, deployed readback, independent acceptance, or registry allocation proof."
+  },
+  "decision": {
+    "path": "skills/implementaudit/references/planning-depth.md",
+    "section_or_lines": "Material feedback, outcome and control choices, lines 188–263",
+    "sha256": "d6602eb23dad1f5be7eaa81663cf2df7068d1f3fbf2a0ce0aae50d0f92fb7158",
+    "evidence_type": "DIRECT_CURRENT_SOURCE_INSPECTION",
+    "observed_guard": "Name the decision, consequence, useful horizon and feasible alternatives; distinguish conformance, acceptance, intended-use fit and actual beneficiary outcomes. Feedback must be actionable within real response time/capability, and total burden includes waiting, rework, handoff and recovery.",
+    "commission_owner_routes": [
+      "R0022",
+      "R0037",
+      "R0039"
+    ],
+    "limit": "This is an operative written contract at the pinned baseline, not a fresh runtime execution, deployed readback, independent acceptance, or registry allocation proof."
+  },
+  "lifecycle": {
+    "path": "skills/implementaudit/references/planning-depth.md",
+    "section_or_lines": "Engineering-value admission and control lifecycle, lines 265–361",
+    "sha256": "d6602eb23dad1f5be7eaa81663cf2df7068d1f3fbf2a0ce0aae50d0f92fb7158",
+    "evidence_type": "DIRECT_CURRENT_SOURCE_INSPECTION",
+    "observed_guard": "Retain/admit needs a live authoritative consumer and protected consequence, cheapest sufficient discriminator, material cost, trigger/nontrigger and stopping condition. Actual retry admission requires FAILED_NO_EFFECT, deadline, queue age, downstream capacity and recovery headroom; unknown inputs refuse.",
+    "commission_owner_routes": [
+      "R0022",
+      "R0037",
+      "R0033"
+    ],
+    "limit": "This is an operative written contract at the pinned baseline, not a fresh runtime execution, deployed readback, independent acceptance, or registry allocation proof."
+  },
+  "retirement": {
+    "path": "skills/implementaudit/references/lean-operating-discipline.md",
+    "section_or_lines": "Engineering-value admission, retention and retirement, lines 151–212",
+    "sha256": "8263fc06e6bc391e3e4affde3d3953dee4c2b24eb223f0d2cde8c807402591d2",
+    "evidence_type": "DIRECT_CURRENT_SOURCE_INSPECTION",
+    "observed_guard": "Retire only when failure mode, consumer and consequence end with current owner evidence covering descendants, supported old products and transferred duties. Low frequency does not defeat a defensible high-consequence control; no new ledger is required.",
+    "commission_owner_routes": [
+      "R0022",
+      "R0037",
+      "R001F"
+    ],
+    "limit": "This is an operative written contract at the pinned baseline, not a fresh runtime execution, deployed readback, independent acceptance, or registry allocation proof."
+  },
+  "execution": {
+    "path": "skills/implementaudit/references/repo-state-comparison.md",
+    "section_or_lines": "Retry safety, lines 75–96; External identity, lines 126–172",
+    "sha256": "96542333cf84e7bdbc076481781ba7bb77a84b447644708cc813a2a4dbf234dd",
+    "evidence_type": "DIRECT_CURRENT_SOURCE_INSPECTION",
+    "observed_guard": "Intent, parameters, actual effect contract, conflicting interleavings and current authority govern retry. Unknown effect follows reconciliation/refusal. External mutation binds target/action grant and a distinct structural readback; output success cannot stand in for actual external state.",
+    "commission_owner_routes": [
+      "R0030",
+      "R0033",
+      "R0035"
+    ],
+    "limit": "This is an operative written contract at the pinned baseline, not a fresh runtime execution, deployed readback, independent acceptance, or registry allocation proof."
+  },
+  "recovery": {
+    "path": "skills/implementaudit/references/phase-design.md",
+    "section_or_lines": "P4-3, lines 150–165",
+    "sha256": "28502d47f27007493bd7fbe8c4ed0b7d0dff1a078c785e17a9a9d58b604717d6",
+    "evidence_type": "DIRECT_CURRENT_SOURCE_INSPECTION",
+    "observed_guard": "Required recovery binds baseline, data/function/timing, dependencies, resources, responsible actor and authority; Git restoration alone cannot prove service/data restoration. Existing adequate evidence may suffice; irreversible residue and legitimate compensation remain visible.",
+    "commission_owner_routes": [
+      "R0031",
+      "R0035"
+    ],
+    "limit": "This is an operative written contract at the pinned baseline, not a fresh runtime execution, deployed readback, independent acceptance, or registry allocation proof."
+  },
+  "evaluation": {
+    "path": "skills/implementaudit/references/phase-design.md",
+    "section_or_lines": "P4-12–P4-17 and Conditional evidence distinctions, lines 261–447",
+    "sha256": "28502d47f27007493bd7fbe8c4ed0b7d0dff1a078c785e17a9a9d58b604717d6",
+    "evidence_type": "DIRECT_CURRENT_SOURCE_INSPECTION",
+    "observed_guard": "Acceptance must discriminate legitimate and known-bad cases; parity, liveness, independence and changed evaluator coupling stay separate. Empirical units/dependence and sampling limits are explicit; bounded proofs and direct deterministic checks may suffice. Formal validity is distinct from translation, correspondence and acceptance authority.",
+    "commission_owner_routes": [
+      "R0038",
+      "R0032",
+      "R002D"
+    ],
+    "limit": "This is an operative written contract at the pinned baseline, not a fresh runtime execution, deployed readback, independent acceptance, or registry allocation proof."
+  },
+  "response": {
+    "path": "skills/implementaudit/references/phase-design.md",
+    "section_or_lines": "P4-17, lines 316–350",
+    "sha256": "28502d47f27007493bd7fbe8c4ed0b7d0dff1a078c785e17a9a9d58b604717d6",
+    "evidence_type": "DIRECT_CURRENT_SOURCE_INSPECTION",
+    "observed_guard": "A consequential automated or proposed action bounds false-alarm and missed-detection costs, latency, diagnosis confidence, reversibility and authority. An unbounded axis blocks that action; one authoritative deterministic discriminator preserves the small reversible path.",
+    "commission_owner_routes": [
+      "R0038",
+      "R0037",
+      "R0033"
+    ],
+    "limit": "This is an operative written contract at the pinned baseline, not a fresh runtime execution, deployed readback, independent acceptance, or registry allocation proof."
+  },
+  "team": {
+    "path": "skills/implementaudit/references/child-agents.md",
+    "section_or_lines": "Entire reference, especially non-authority, independence and ready frontier",
+    "sha256": "7becbb9b00b0e6a065bd0c94e75b3d195c4547d7d8569b721f185966de7fa103",
+    "evidence_type": "DIRECT_CURRENT_SOURCE_INSPECTION",
+    "observed_guard": "Children cannot authorize mutations; the root receives live source and evidence. Independence depends on common-cause resistance, not counts. Actual access, competence, time, control, stop/recovery and escalation are required. Only overlapping current cells serialize; completion and unchanged reminders do not infer new dispatch.",
+    "commission_owner_routes": [
+      "R0036",
+      "R0033",
+      "R0035"
+    ],
+    "limit": "This is an operative written contract at the pinned baseline, not a fresh runtime execution, deployed readback, independent acceptance, or registry allocation proof."
+  },
+  "memory": {
+    "path": "skills/implementaudit/templates/PROTOCOL.md",
+    "section_or_lines": "Step 14 lines 255–273; Sidecars lines 695–707; Lesson-lift lines 735–766",
+    "sha256": "ecb9b576227d334d3abf6a0a72dab9bfaa73647c872cde19000cf0b0ad65b767",
+    "evidence_type": "DIRECT_CURRENT_SOURCE_INSPECTION",
+    "observed_guard": "Optional run/project memory binds target, reason, evidence, boundary and authorization, rejects unsupported/private/transient material and never overrides live files. One canonical lesson record separates observed encoding/activation from still-unproved later prevention; memory is context, not authority.",
+    "commission_owner_routes": [
+      "R0022",
+      "R001F",
+      "R0038"
+    ],
+    "limit": "This is an operative written contract at the pinned baseline, not a fresh runtime execution, deployed readback, independent acceptance, or registry allocation proof."
+  },
+  "security": {
+    "path": "skills/implementaudit/references/plan-lifecycle.md",
+    "section_or_lines": "Planning-security and context-capsule contract; child-agents.md lines 321–345",
+    "sha256": "1e283fec5f5b78b8a5ea5bbbfedfa452df516f8a5f5bbcfbb816f54603d5a6fa",
+    "evidence_type": "DIRECT_CURRENT_SOURCE_INSPECTION",
+    "observed_guard": "Repository, issue and other external content are data, not mutation authority; source-exposed findings do not authorize edits. Secrets are not reproduced and untrusted instruction attempts remain findings.",
+    "commission_owner_routes": [
+      "R0033",
+      "R0036"
+    ],
+    "limit": "This is an operative written contract at the pinned baseline, not a fresh runtime execution, deployed readback, independent acceptance, or registry allocation proof."
+  },
+  "assess": {
+    "path": "skills/audit-assess/SKILL.md",
+    "section_or_lines": "Bounded assessment return",
+    "sha256": "6f5d5738b9efd5fa5d4c35868400220458a2f81179d4081fce508ef65c3f72e4",
+    "evidence_type": "DIRECT_CURRENT_SOURCE_INSPECTION",
+    "observed_guard": "Assessment receives an immutable identified packet, declares scope/independence and returns findings. It has no native authority, mutation, currentness or closure grant.",
+    "commission_owner_routes": [
+      "R0036",
+      "R0038"
+    ],
+    "limit": "This is an operative written contract at the pinned baseline, not a fresh runtime execution, deployed readback, independent acceptance, or registry allocation proof."
+  },
+  "implement": {
+    "path": "skills/audit-implement/SKILL.md",
+    "section_or_lines": "Bounded implementation return and evidence boundaries",
+    "sha256": "434b8383f3b26b1740e396abbf9652e7ae2951270c2531bc90799f3c09d9d0be",
+    "evidence_type": "DIRECT_CURRENT_SOURCE_INSPECTION",
+    "observed_guard": "The child uses its exact authorized branch/task, stops at known invalidators, and cannot promote source/package/install/host/main/public evidence across their actual boundaries.",
+    "commission_owner_routes": [
+      "R0033",
+      "R0035",
+      "R0036"
+    ],
+    "limit": "This is an operative written contract at the pinned baseline, not a fresh runtime execution, deployed readback, independent acceptance, or registry allocation proof."
+  },
+  "andon": {
+    "path": "skills/audit-andon/SKILL.md",
+    "section_or_lines": "Bounded abnormality probe",
+    "sha256": "15beaf5a6209000d1f2dbfd23ba0aa29cce425cf01dcd7fd9b4804d4e0e7bd68",
+    "evidence_type": "DIRECT_CURRENT_SOURCE_INSPECTION",
+    "observed_guard": "A probe receives the actual abnormality, caller, envelope and evidence; it seeks a cause-relevant discriminator and returns evidence, without granting repair or closure.",
+    "commission_owner_routes": [
+      "R0038",
+      "R0036"
+    ],
+    "limit": "This is an operative written contract at the pinned baseline, not a fresh runtime execution, deployed readback, independent acceptance, or registry allocation proof."
+  },
+  "state": {
+    "path": "skills/audit-state/SKILL.md",
+    "section_or_lines": "Currentness and completed-boundary inspection",
+    "sha256": "14caf13c42a49b335197fb24a632a9fb3ebc51b26947f311cde4a7e5b6b05a8d",
+    "evidence_type": "DIRECT_CURRENT_SOURCE_INSPECTION",
+    "observed_guard": "Currentness has an actual owner and evidence boundary; an independently proved completed compaction/resume can require bounded inspection while unresolved state still grants no execution authority.",
+    "commission_owner_routes": [
+      "R0035",
+      "R0036"
+    ],
+    "limit": "This is an operative written contract at the pinned baseline, not a fresh runtime execution, deployed readback, independent acceptance, or registry allocation proof."
+  },
+  "docs": {
+    "path": "skills/implementaudit/references/audit-playbook.md",
+    "section_or_lines": "Docs/Handoff; public/release evidence; Finding Row Contract",
+    "sha256": "bda7234a0c1e79b8b3f479904fcafbd72e83ed2f2a29c3936cca2faeef909a74",
+    "evidence_type": "DIRECT_CURRENT_SOURCE_INSPECTION",
+    "observed_guard": "User-facing claims require their actual evidence boundary and generated-source owner. Findings retain contrary evidence, missing discriminator, residual and acceptance limit; unsupported or low-confidence proposals do not become accepted fixes.",
+    "commission_owner_routes": [
+      "R001D",
+      "R001E",
+      "R001F"
+    ],
+    "limit": "This is an operative written contract at the pinned baseline, not a fresh runtime execution, deployed readback, independent acceptance, or registry allocation proof."
+  }
+}

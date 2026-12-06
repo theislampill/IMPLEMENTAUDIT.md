@@ -1,0 +1,25 @@
+{
+  "role": "Hashes of independent review outputs; no acceptance or external publication claim",
+  "files": [
+    {
+      "path": "WHOLE-RESULT-REVIEW.md",
+      "bytes": 35402,
+      "sha256": "ef1bbab8f13a8f342a0d7e445c16d89723b4e5bc1ec57bf8c4bdc7ef3d1e8316"
+    },
+    {
+      "path": "CRITERION-EVIDENCE-MATRIX.json",
+      "bytes": 59243,
+      "sha256": "a07f95a020f7d348bbf21e3a1f1ba3a5c06262721314dccdae3b23a23677fdd4"
+    },
+    {
+      "path": "immutable-checks.json",
+      "bytes": 481660,
+      "sha256": "cc1393a300a6f57704536e937b5ccc92cc3cc284007ee744bbcc4df02c056980"
+    },
+    {
+      "path": "verify_received.py",
+      "bytes": 11815,
+      "sha256": "fd5cf05f55fc34d08f204435d1ca123d3df14d4e241200120f98655a8a7760e0"
+    }
+  ]
+}

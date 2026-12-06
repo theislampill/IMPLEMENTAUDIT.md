@@ -1,0 +1,1744 @@
+{
+  "schema": "ama.independent-eaa-actual-read-mask.v1",
+  "reviewer": "/root/ama_independent_eaa_challenge",
+  "recorded_at_utc": "2026-12-05T22:09:53.725626+00:00",
+  "semantics": "Only recorded visible full files, inclusive line ranges or named JSON fields receive semantic reading credit. Hashing whole bytes, tool execution and discovery searches do not create full semantic-read credit.",
+  "visible_evidence_events": [
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/STATE.md",
+      "sha256": "4ff3dd75023ea8a45fced9dd6a261d43e3732ccd58a5782fab6579346b45899f",
+      "bytes": 8398,
+      "at_utc": "2026-12-05T21:43:59.244046+00:00",
+      "read_type": "rendered_to_reviewer",
+      "whole_file": true,
+      "read_event": 0
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/ama-launch/AMA-Standalone-Executor-Commission.md",
+      "sha256": "3cef7785166f4b0f0ab12f75a1d5c130c9ce8a7c902a828dffd3ea4b975501aa",
+      "bytes": 50080,
+      "at_utc": "2026-12-05T21:43:59.468270+00:00",
+      "read_type": "rendered_to_reviewer",
+      "lines": [
+        99,
+        231
+      ],
+      "total_lines": 231,
+      "read_event": 1
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/ama-launch/AMA-Standalone-Executor-Commission.md",
+      "sha256": "3cef7785166f4b0f0ab12f75a1d5c130c9ce8a7c902a828dffd3ea4b975501aa",
+      "bytes": 50080,
+      "at_utc": "2026-12-05T21:44:04.538612+00:00",
+      "read_type": "rendered_to_reviewer",
+      "lines": [
+        1,
+        98
+      ],
+      "total_lines": 231,
+      "read_event": 2
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/l1/EAA-identity-matrix.json",
+      "sha256": "5674860afc888a913a4b77031781906396b22f69810f6934b70e1f61671d219f",
+      "bytes": 799589,
+      "at_utc": "2026-12-05T21:44:17.504790+00:00",
+      "read_type": "rendered_to_reviewer",
+      "nested_fields": {
+        "source_judgment": [
+          "bearer_and_scope",
+          "quantifier_and_horizon",
+          "applicability_guard",
+          "material_premises",
+          "evaluation_rule",
+          "constructed_failure_witness",
+          "nontrigger_and_cheaper_alternative",
+          "independent_judgement_and_evidence_ceiling"
+        ],
+        "current_owner_evidence": [
+          "path"
+        ]
+      },
+      "json_rows": [
+        0,
+        6
+      ],
+      "fields": [
+        "id",
+        "name",
+        "source_status",
+        "native_mechanism",
+        "current_target_judgment",
+        "meaningful_discriminator",
+        "proposed_action",
+        "residual",
+        "reconsideration_trigger",
+        "proposed_disposition"
+      ],
+      "read_event": 3
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/l1/EAA-identity-matrix.json",
+      "sha256": "5674860afc888a913a4b77031781906396b22f69810f6934b70e1f61671d219f",
+      "bytes": 799589,
+      "at_utc": "2026-12-05T21:44:19.164770+00:00",
+      "read_type": "rendered_to_reviewer",
+      "nested_fields": {
+        "source_judgment": [
+          "bearer_and_scope",
+          "quantifier_and_horizon",
+          "applicability_guard",
+          "material_premises",
+          "evaluation_rule",
+          "constructed_failure_witness",
+          "nontrigger_and_cheaper_alternative",
+          "independent_judgement_and_evidence_ceiling"
+        ],
+        "current_owner_evidence": [
+          "path"
+        ]
+      },
+      "json_rows": [
+        7,
+        13
+      ],
+      "fields": [
+        "id",
+        "name",
+        "source_status",
+        "native_mechanism",
+        "current_target_judgment",
+        "meaningful_discriminator",
+        "proposed_action",
+        "residual",
+        "reconsideration_trigger",
+        "proposed_disposition"
+      ],
+      "read_event": 4
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/l1/EAA-identity-matrix.json",
+      "sha256": "5674860afc888a913a4b77031781906396b22f69810f6934b70e1f61671d219f",
+      "bytes": 799589,
+      "at_utc": "2026-12-05T21:44:22.078086+00:00",
+      "read_type": "rendered_to_reviewer",
+      "nested_fields": {
+        "source_judgment": [
+          "bearer_and_scope",
+          "quantifier_and_horizon",
+          "applicability_guard",
+          "material_premises",
+          "evaluation_rule",
+          "constructed_failure_witness",
+          "nontrigger_and_cheaper_alternative",
+          "independent_judgement_and_evidence_ceiling"
+        ],
+        "current_owner_evidence": [
+          "path"
+        ]
+      },
+      "json_rows": [
+        14,
+        20
+      ],
+      "fields": [
+        "id",
+        "name",
+        "source_status",
+        "native_mechanism",
+        "current_target_judgment",
+        "meaningful_discriminator",
+        "proposed_action",
+        "residual",
+        "reconsideration_trigger",
+        "proposed_disposition"
+      ],
+      "read_event": 5
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/l1/EAA-identity-matrix.json",
+      "sha256": "5674860afc888a913a4b77031781906396b22f69810f6934b70e1f61671d219f",
+      "bytes": 799589,
+      "at_utc": "2026-12-05T21:44:23.938767+00:00",
+      "read_type": "rendered_to_reviewer",
+      "nested_fields": {
+        "source_judgment": [
+          "bearer_and_scope",
+          "quantifier_and_horizon",
+          "applicability_guard",
+          "material_premises",
+          "evaluation_rule",
+          "constructed_failure_witness",
+          "nontrigger_and_cheaper_alternative",
+          "independent_judgement_and_evidence_ceiling"
+        ],
+        "current_owner_evidence": [
+          "path"
+        ]
+      },
+      "json_rows": [
+        21,
+        27
+      ],
+      "fields": [
+        "id",
+        "name",
+        "source_status",
+        "native_mechanism",
+        "current_target_judgment",
+        "meaningful_discriminator",
+        "proposed_action",
+        "residual",
+        "reconsideration_trigger",
+        "proposed_disposition"
+      ],
+      "read_event": 6
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/l1/EAA-identity-matrix.json",
+      "sha256": "5674860afc888a913a4b77031781906396b22f69810f6934b70e1f61671d219f",
+      "bytes": 799589,
+      "at_utc": "2026-12-05T21:44:26.691773+00:00",
+      "read_type": "rendered_to_reviewer",
+      "nested_fields": {
+        "source_judgment": [
+          "bearer_and_scope",
+          "quantifier_and_horizon",
+          "applicability_guard",
+          "material_premises",
+          "evaluation_rule",
+          "constructed_failure_witness",
+          "nontrigger_and_cheaper_alternative",
+          "independent_judgement_and_evidence_ceiling"
+        ],
+        "current_owner_evidence": [
+          "path"
+        ]
+      },
+      "json_rows": [
+        28,
+        34
+      ],
+      "fields": [
+        "id",
+        "name",
+        "source_status",
+        "native_mechanism",
+        "current_target_judgment",
+        "meaningful_discriminator",
+        "proposed_action",
+        "residual",
+        "reconsideration_trigger",
+        "proposed_disposition"
+      ],
+      "read_event": 7
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/l1/EAA-identity-matrix.json",
+      "sha256": "5674860afc888a913a4b77031781906396b22f69810f6934b70e1f61671d219f",
+      "bytes": 799589,
+      "at_utc": "2026-12-05T21:44:40.795308+00:00",
+      "read_type": "rendered_to_reviewer",
+      "nested_fields": {
+        "source_judgment": [
+          "bearer_and_scope",
+          "quantifier_and_horizon",
+          "applicability_guard",
+          "material_premises",
+          "evaluation_rule",
+          "constructed_failure_witness",
+          "nontrigger_and_cheaper_alternative",
+          "independent_judgement_and_evidence_ceiling"
+        ],
+        "current_owner_evidence": [
+          "path"
+        ]
+      },
+      "json_rows": [
+        35,
+        41
+      ],
+      "fields": [
+        "id",
+        "name",
+        "source_status",
+        "native_mechanism",
+        "current_target_judgment",
+        "meaningful_discriminator",
+        "proposed_action",
+        "residual",
+        "reconsideration_trigger",
+        "proposed_disposition"
+      ],
+      "read_event": 8
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/l1/EAA-identity-matrix.json",
+      "sha256": "5674860afc888a913a4b77031781906396b22f69810f6934b70e1f61671d219f",
+      "bytes": 799589,
+      "at_utc": "2026-12-05T21:44:42.413711+00:00",
+      "read_type": "rendered_to_reviewer",
+      "nested_fields": {
+        "source_judgment": [
+          "bearer_and_scope",
+          "quantifier_and_horizon",
+          "applicability_guard",
+          "material_premises",
+          "evaluation_rule",
+          "constructed_failure_witness",
+          "nontrigger_and_cheaper_alternative",
+          "independent_judgement_and_evidence_ceiling"
+        ],
+        "current_owner_evidence": [
+          "path"
+        ]
+      },
+      "json_rows": [
+        42,
+        48
+      ],
+      "fields": [
+        "id",
+        "name",
+        "source_status",
+        "native_mechanism",
+        "current_target_judgment",
+        "meaningful_discriminator",
+        "proposed_action",
+        "residual",
+        "reconsideration_trigger",
+        "proposed_disposition"
+      ],
+      "read_event": 9
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/l1/EAA-identity-matrix.json",
+      "sha256": "5674860afc888a913a4b77031781906396b22f69810f6934b70e1f61671d219f",
+      "bytes": 799589,
+      "at_utc": "2026-12-05T21:44:44.412973+00:00",
+      "read_type": "rendered_to_reviewer",
+      "nested_fields": {
+        "source_judgment": [
+          "bearer_and_scope",
+          "quantifier_and_horizon",
+          "applicability_guard",
+          "material_premises",
+          "evaluation_rule",
+          "constructed_failure_witness",
+          "nontrigger_and_cheaper_alternative",
+          "independent_judgement_and_evidence_ceiling"
+        ],
+        "current_owner_evidence": [
+          "path"
+        ]
+      },
+      "json_rows": [
+        49,
+        55
+      ],
+      "fields": [
+        "id",
+        "name",
+        "source_status",
+        "native_mechanism",
+        "current_target_judgment",
+        "meaningful_discriminator",
+        "proposed_action",
+        "residual",
+        "reconsideration_trigger",
+        "proposed_disposition"
+      ],
+      "read_event": 10
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/l1/EAA-identity-matrix.json",
+      "sha256": "5674860afc888a913a4b77031781906396b22f69810f6934b70e1f61671d219f",
+      "bytes": 799589,
+      "at_utc": "2026-12-05T21:44:45.941405+00:00",
+      "read_type": "rendered_to_reviewer",
+      "nested_fields": {
+        "source_judgment": [
+          "bearer_and_scope",
+          "quantifier_and_horizon",
+          "applicability_guard",
+          "material_premises",
+          "evaluation_rule",
+          "constructed_failure_witness",
+          "nontrigger_and_cheaper_alternative",
+          "independent_judgement_and_evidence_ceiling"
+        ],
+        "current_owner_evidence": [
+          "path"
+        ]
+      },
+      "json_rows": [
+        56,
+        62
+      ],
+      "fields": [
+        "id",
+        "name",
+        "source_status",
+        "native_mechanism",
+        "current_target_judgment",
+        "meaningful_discriminator",
+        "proposed_action",
+        "residual",
+        "reconsideration_trigger",
+        "proposed_disposition"
+      ],
+      "read_event": 11
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/l1/EAA-identity-matrix.json",
+      "sha256": "5674860afc888a913a4b77031781906396b22f69810f6934b70e1f61671d219f",
+      "bytes": 799589,
+      "at_utc": "2026-12-05T21:44:48.263510+00:00",
+      "read_type": "rendered_to_reviewer",
+      "nested_fields": {
+        "source_judgment": [
+          "bearer_and_scope",
+          "quantifier_and_horizon",
+          "applicability_guard",
+          "material_premises",
+          "evaluation_rule",
+          "constructed_failure_witness",
+          "nontrigger_and_cheaper_alternative",
+          "independent_judgement_and_evidence_ceiling"
+        ],
+        "current_owner_evidence": [
+          "path"
+        ]
+      },
+      "json_rows": [
+        63,
+        69
+      ],
+      "fields": [
+        "id",
+        "name",
+        "source_status",
+        "native_mechanism",
+        "current_target_judgment",
+        "meaningful_discriminator",
+        "proposed_action",
+        "residual",
+        "reconsideration_trigger",
+        "proposed_disposition"
+      ],
+      "read_event": 12
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/references/continuity.md",
+      "sha256": "e5cb92461b39b70cabc333aea6c157c44d939e6727ef49d440a33a3c880d14e1",
+      "bytes": 21266,
+      "at_utc": "2026-12-05T21:44:53.058333+00:00",
+      "read_type": "rendered_to_reviewer",
+      "lines": [
+        1,
+        190
+      ],
+      "total_lines": 351,
+      "read_event": 13
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/references/repo-state-comparison.md",
+      "sha256": "96542333cf84e7bdbc076481781ba7bb77a84b447644708cc813a2a4dbf234dd",
+      "bytes": 51601,
+      "at_utc": "2026-12-05T21:44:53.270506+00:00",
+      "read_type": "rendered_to_reviewer",
+      "lines": [
+        1,
+        185
+      ],
+      "total_lines": 792,
+      "read_event": 14
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/references/continuity.md",
+      "sha256": "e5cb92461b39b70cabc333aea6c157c44d939e6727ef49d440a33a3c880d14e1",
+      "bytes": 21266,
+      "at_utc": "2026-12-05T21:44:56.594865+00:00",
+      "read_type": "rendered_to_reviewer",
+      "lines": [
+        191,
+        351
+      ],
+      "total_lines": 351,
+      "read_event": 15
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/references/child-agents.md",
+      "sha256": "7becbb9b00b0e6a065bd0c94e75b3d195c4547d7d8569b721f185966de7fa103",
+      "bytes": 19535,
+      "at_utc": "2026-12-05T21:44:56.805994+00:00",
+      "read_type": "rendered_to_reviewer",
+      "lines": [
+        1,
+        185
+      ],
+      "total_lines": 356,
+      "read_event": 16
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/references/child-agents.md",
+      "sha256": "7becbb9b00b0e6a065bd0c94e75b3d195c4547d7d8569b721f185966de7fa103",
+      "bytes": 19535,
+      "at_utc": "2026-12-05T21:44:58.765281+00:00",
+      "read_type": "rendered_to_reviewer",
+      "lines": [
+        186,
+        356
+      ],
+      "total_lines": 356,
+      "read_event": 17
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/references/planning-depth.md",
+      "sha256": "d6602eb23dad1f5be7eaa81663cf2df7068d1f3fbf2a0ce0aae50d0f92fb7158",
+      "bytes": 28295,
+      "at_utc": "2026-12-05T21:44:58.972167+00:00",
+      "read_type": "rendered_to_reviewer",
+      "lines": [
+        1,
+        230
+      ],
+      "total_lines": 511,
+      "read_event": 18
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/references/planning-depth.md",
+      "sha256": "d6602eb23dad1f5be7eaa81663cf2df7068d1f3fbf2a0ce0aae50d0f92fb7158",
+      "bytes": 28295,
+      "at_utc": "2026-12-05T21:45:03.352946+00:00",
+      "read_type": "rendered_to_reviewer",
+      "lines": [
+        231,
+        511
+      ],
+      "total_lines": 511,
+      "read_event": 19
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/references/phase-design.md",
+      "sha256": "28502d47f27007493bd7fbe8c4ed0b7d0dff1a078c785e17a9a9d58b604717d6",
+      "bytes": 27636,
+      "at_utc": "2026-12-05T21:45:06.253716+00:00",
+      "read_type": "rendered_to_reviewer",
+      "lines": [
+        1,
+        270
+      ],
+      "total_lines": 491,
+      "read_event": 20
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/references/phase-design.md",
+      "sha256": "28502d47f27007493bd7fbe8c4ed0b7d0dff1a078c785e17a9a9d58b604717d6",
+      "bytes": 27636,
+      "at_utc": "2026-12-05T21:45:08.985192+00:00",
+      "read_type": "rendered_to_reviewer",
+      "lines": [
+        271,
+        491
+      ],
+      "total_lines": 491,
+      "read_event": 21
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/scripts/compile-work-graph.py",
+      "sha256": "4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265",
+      "bytes": 261675,
+      "at_utc": "2026-12-05T21:45:18.755876+00:00",
+      "read_type": "rendered_to_reviewer",
+      "lines": [
+        2237,
+        2386
+      ],
+      "total_lines": 3776,
+      "read_event": 22
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/scripts/compile-work-graph.py",
+      "sha256": "4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265",
+      "bytes": 261675,
+      "at_utc": "2026-12-05T21:45:19.013192+00:00",
+      "read_type": "rendered_to_reviewer",
+      "lines": [
+        3263,
+        3340
+      ],
+      "total_lines": 3776,
+      "read_event": 23
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/scripts/apply-observed-mutation.sh",
+      "sha256": "0e893c6218c8105eb575630fa8fdad10ae3238b31f4fc08845b7ed540d67e590",
+      "bytes": 115042,
+      "at_utc": "2026-12-05T21:45:26.483781+00:00",
+      "read_type": "rendered_to_reviewer",
+      "lines": [
+        1,
+        220
+      ],
+      "total_lines": 2709,
+      "read_event": 24
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/scripts/apply-observed-mutation.sh",
+      "sha256": "0e893c6218c8105eb575630fa8fdad10ae3238b31f4fc08845b7ed540d67e590",
+      "bytes": 115042,
+      "at_utc": "2026-12-05T21:45:37.319886+00:00",
+      "read_type": "rendered_to_reviewer",
+      "lines": [
+        279,
+        338
+      ],
+      "total_lines": 2709,
+      "read_event": 25
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/scripts/apply-observed-mutation.sh",
+      "sha256": "0e893c6218c8105eb575630fa8fdad10ae3238b31f4fc08845b7ed540d67e590",
+      "bytes": 115042,
+      "at_utc": "2026-12-05T21:45:37.533309+00:00",
+      "read_type": "rendered_to_reviewer",
+      "lines": [
+        1120,
+        1325
+      ],
+      "total_lines": 2709,
+      "read_event": 26
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/tests/continuity.test.sh",
+      "sha256": "26a6500388aadf86978d84dcd7a6a5e4a75c411535f3b6e10c78eb654f83a623",
+      "bytes": 10581,
+      "at_utc": "2026-12-05T21:45:42.671482+00:00",
+      "read_type": "rendered_to_reviewer",
+      "lines": [
+        1,
+        215
+      ],
+      "total_lines": 215,
+      "read_event": 27
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/tests/observation-bound-mutation-integrity.test.sh",
+      "sha256": "9858618db8f04eef7cf1314ca1db621f3997cc6b65bc737e427497fd15a95a0d",
+      "bytes": 246874,
+      "at_utc": "2026-12-05T21:45:48.384299+00:00",
+      "read_type": "rendered_to_reviewer",
+      "lines": [
+        1,
+        190
+      ],
+      "total_lines": 3112,
+      "read_event": 28
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/tests/observation-bound-mutation-integrity.test.sh",
+      "sha256": "9858618db8f04eef7cf1314ca1db621f3997cc6b65bc737e427497fd15a95a0d",
+      "bytes": 246874,
+      "at_utc": "2026-12-05T21:45:48.586608+00:00",
+      "read_type": "rendered_to_reviewer",
+      "lines": [
+        773,
+        940
+      ],
+      "total_lines": 3112,
+      "read_event": 29
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/scripts/validate-phase.sh",
+      "sha256": "ce9a299f6259834a4e77c2e92d59dfdad3317d0b8861f044cd080c7456e3f4b3",
+      "bytes": 44223,
+      "at_utc": "2026-12-05T21:46:02.821459+00:00",
+      "read_type": "rendered_to_reviewer",
+      "lines": [
+        14,
+        225
+      ],
+      "total_lines": 1001,
+      "read_event": 30
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/references/issue-ready-work-orders.md",
+      "sha256": "fc9bf75e9a4274af94b6df4ffc863eeae54dc096ea1422db5740b96030493b04",
+      "bytes": 18210,
+      "at_utc": "2026-12-05T21:46:10.174048+00:00",
+      "read_type": "rendered_to_reviewer",
+      "lines": [
+        1,
+        175
+      ],
+      "total_lines": 304,
+      "read_event": 31
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/references/repo-state-comparison.md",
+      "sha256": "96542333cf84e7bdbc076481781ba7bb77a84b447644708cc813a2a4dbf234dd",
+      "bytes": 51601,
+      "at_utc": "2026-12-05T21:46:20.310772+00:00",
+      "read_type": "rendered_to_reviewer",
+      "lines": [
+        281,
+        452
+      ],
+      "total_lines": 792,
+      "read_event": 32
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/templates/PROTOCOL.md",
+      "sha256": "ecb9b576227d334d3abf6a0a72dab9bfaa73647c872cde19000cf0b0ad65b767",
+      "bytes": 74549,
+      "at_utc": "2026-12-05T21:46:20.513889+00:00",
+      "read_type": "rendered_to_reviewer",
+      "lines": [
+        231,
+        285
+      ],
+      "total_lines": 1299,
+      "read_event": 33
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/references/lean-operating-discipline.md",
+      "sha256": "8263fc06e6bc391e3e4affde3d3953dee4c2b24eb223f0d2cde8c807402591d2",
+      "bytes": 22779,
+      "at_utc": "2026-12-05T21:46:20.717119+00:00",
+      "read_type": "rendered_to_reviewer",
+      "lines": [
+        98,
+        214
+      ],
+      "total_lines": 291,
+      "read_event": 34
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/SYNTHESIS-ANALYSIS.md",
+      "sha256": "0d99dd8485c36f07fe6db8ce13c6f3ace7ece15bc0e0686cccbc17ac91fc626f",
+      "bytes": 29490,
+      "at_utc": "2026-12-05T21:46:26.030952+00:00",
+      "read_type": "rendered_to_reviewer",
+      "lines": [
+        1,
+        180
+      ],
+      "total_lines": 476,
+      "read_event": 35
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/scripts/apply-observed-mutation.sh",
+      "sha256": "0e893c6218c8105eb575630fa8fdad10ae3238b31f4fc08845b7ed540d67e590",
+      "bytes": 115042,
+      "at_utc": "2026-12-05T21:46:37.450256+00:00",
+      "read_type": "rendered_to_reviewer",
+      "lines": [
+        864,
+        935
+      ],
+      "total_lines": 2709,
+      "read_event": 36
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/SYNTHESIS-ANALYSIS.md",
+      "sha256": "0d99dd8485c36f07fe6db8ce13c6f3ace7ece15bc0e0686cccbc17ac91fc626f",
+      "bytes": 29490,
+      "at_utc": "2026-12-05T21:46:37.669948+00:00",
+      "read_type": "rendered_to_reviewer",
+      "lines": [
+        181,
+        365
+      ],
+      "total_lines": 476,
+      "read_event": 37
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/SYNTHESIS-ANALYSIS.md",
+      "sha256": "0d99dd8485c36f07fe6db8ce13c6f3ace7ece15bc0e0686cccbc17ac91fc626f",
+      "bytes": 29490,
+      "at_utc": "2026-12-05T21:46:42.594664+00:00",
+      "read_type": "rendered_to_reviewer",
+      "lines": [
+        366,
+        476
+      ],
+      "total_lines": 476,
+      "read_event": 38
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/templates/STATE.md",
+      "sha256": "ac756ae16ff6e6c9e4ca9ae467d13746f7ca76f33896c47f6f3f636e59d0543b",
+      "bytes": 10089,
+      "at_utc": "2026-12-05T21:47:09.835261+00:00",
+      "read_type": "rendered_to_reviewer",
+      "lines": [
+        168,
+        224
+      ],
+      "total_lines": 256,
+      "read_event": 39
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/reviews/AMA-L1/fidelity/r2/REVIEW_REPORT.md",
+      "sha256": "83cb1612a44d5306118161354b73490e53c16df7eed55e52df4f1ab6bf8e09e7",
+      "bytes": 23912,
+      "at_utc": "2026-12-05T21:47:18.239403+00:00",
+      "read_type": "rendered_to_reviewer",
+      "lines": [
+        1,
+        55
+      ],
+      "total_lines": 103,
+      "read_event": 40
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/reviews/AMA-L1/fidelity/r2/REVIEW_REPORT.md",
+      "sha256": "83cb1612a44d5306118161354b73490e53c16df7eed55e52df4f1ab6bf8e09e7",
+      "bytes": 23912,
+      "at_utc": "2026-12-05T21:47:20.608372+00:00",
+      "read_type": "rendered_to_reviewer",
+      "lines": [
+        56,
+        103
+      ],
+      "total_lines": 103,
+      "read_event": 41
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/reviews/AMA-L1/adversarial/r2/REVIEW_REPORT.md",
+      "sha256": "e98c4937da37b8e307655f4fa07caeb7b24622ea41507b9555661ee4bc92ea8e",
+      "bytes": 26893,
+      "at_utc": "2026-12-05T21:47:48.705700+00:00",
+      "read_type": "rendered_to_reviewer",
+      "lines": [
+        1,
+        70
+      ],
+      "total_lines": 137,
+      "read_event": 42
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/tests/r53-dag-cases.py",
+      "sha256": "3292d959c471dbeb33e9fb811cd1a08e4cb4dff2d66b8164f54cbf62134492aa",
+      "bytes": 33824,
+      "at_utc": "2026-12-05T21:47:53.519675+00:00",
+      "read_type": "rendered_to_reviewer",
+      "lines": [
+        1,
+        180
+      ],
+      "total_lines": 641,
+      "read_event": 43
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/reviews/AMA-L1/adversarial/r2/REVIEW_REPORT.md",
+      "sha256": "e98c4937da37b8e307655f4fa07caeb7b24622ea41507b9555661ee4bc92ea8e",
+      "bytes": 26893,
+      "at_utc": "2026-12-05T21:47:53.717219+00:00",
+      "read_type": "rendered_to_reviewer",
+      "lines": [
+        71,
+        137
+      ],
+      "total_lines": 137,
+      "read_event": 44
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/l1/REPORT.md",
+      "sha256": "639bed0ac10cb1486d1520a6fb37cd61471c9ea90031ca79ca37f5d51e523ab1",
+      "bytes": 32457,
+      "at_utc": "2026-12-05T21:47:57.925803+00:00",
+      "read_type": "rendered_to_reviewer",
+      "lines": [
+        1,
+        80
+      ],
+      "total_lines": 163,
+      "read_event": 45
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/references/continuity.md",
+      "sha256": "e5cb92461b39b70cabc333aea6c157c44d939e6727ef49d440a33a3c880d14e1",
+      "bytes": 21266,
+      "at_utc": "2026-12-05T21:50:33.942674+00:00",
+      "read_type": "rendered_to_reviewer",
+      "lines": [
+        295,
+        351
+      ],
+      "total_lines": 351,
+      "read_event": 48
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/references/audit-playbook.md",
+      "sha256": "bda7234a0c1e79b8b3f479904fcafbd72e83ed2f2a29c3936cca2faeef909a74",
+      "bytes": 20942,
+      "at_utc": "2026-12-05T21:50:33.952156+00:00",
+      "read_type": "rendered_to_reviewer",
+      "lines": [
+        280,
+        339
+      ],
+      "total_lines": 378,
+      "read_event": 49
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/SKILL.md",
+      "sha256": "f48feeb938a21516c7757915d59e313f49911acbbb587ce0b815fb14b5610bb7",
+      "bytes": 21248,
+      "at_utc": "2026-12-05T21:50:33.952777+00:00",
+      "read_type": "rendered_to_reviewer",
+      "lines": [
+        1,
+        172
+      ],
+      "total_lines": 401,
+      "read_event": 50
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/SKILL.md",
+      "sha256": "f48feeb938a21516c7757915d59e313f49911acbbb587ce0b815fb14b5610bb7",
+      "bytes": 21248,
+      "at_utc": "2026-12-05T21:50:41.315399+00:00",
+      "read_type": "rendered_to_reviewer",
+      "lines": [
+        173,
+        390
+      ],
+      "total_lines": 401,
+      "read_event": 51
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/mutation-results/EAA-P05.STATE.md",
+      "sha256": "8d73a1896da39978dcbf1c3b549c63968bb68bdb3181c6e01f4385df9284f7d7",
+      "bytes": 10267,
+      "at_utc": "2026-12-05T21:50:41.317790+00:00",
+      "read_type": "rendered_to_reviewer",
+      "whole_file": true,
+      "read_event": 52
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/templates/STATE.md",
+      "sha256": "ac756ae16ff6e6c9e4ca9ae467d13746f7ca76f33896c47f6f3f636e59d0543b",
+      "bytes": 10089,
+      "at_utc": "2026-12-05T21:50:41.328800+00:00",
+      "read_type": "rendered_to_reviewer",
+      "lines": [
+        160,
+        231
+      ],
+      "total_lines": 256,
+      "read_event": 53
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/scripts/check-authorization-binding.sh",
+      "sha256": "ce41e7306b7b11f5dde4844fd753ec77965ec04f15f0d8dfef4e9684a7c9d2e3",
+      "bytes": 17837,
+      "at_utc": "2026-12-05T21:50:47.081287+00:00",
+      "read_type": "rendered_to_reviewer",
+      "lines": [
+        225,
+        345
+      ],
+      "total_lines": 382,
+      "read_event": 54
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/templates/PROTOCOL.md",
+      "sha256": "ecb9b576227d334d3abf6a0a72dab9bfaa73647c872cde19000cf0b0ad65b767",
+      "bytes": 74549,
+      "at_utc": "2026-12-05T21:50:47.081559+00:00",
+      "read_type": "rendered_to_reviewer",
+      "lines": [
+        575,
+        652
+      ],
+      "total_lines": 1299,
+      "read_event": 55
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/templates/PROTOCOL.md",
+      "sha256": "ecb9b576227d334d3abf6a0a72dab9bfaa73647c872cde19000cf0b0ad65b767",
+      "bytes": 74549,
+      "at_utc": "2026-12-05T21:50:47.095005+00:00",
+      "read_type": "rendered_to_reviewer",
+      "lines": [
+        390,
+        440
+      ],
+      "total_lines": 1299,
+      "read_event": 56
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/scripts/check-authorization-binding.sh",
+      "sha256": "ce41e7306b7b11f5dde4844fd753ec77965ec04f15f0d8dfef4e9684a7c9d2e3",
+      "bytes": 17837,
+      "at_utc": "2026-12-05T21:50:47.100873+00:00",
+      "read_type": "rendered_to_reviewer",
+      "lines": [
+        1,
+        115
+      ],
+      "total_lines": 382,
+      "read_event": 57
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/references/plan-lifecycle.md",
+      "sha256": "1e283fec5f5b78b8a5ea5bbbfedfa452df516f8a5f5bbcfbb816f54603d5a6fa",
+      "bytes": 32365,
+      "at_utc": "2026-12-05T21:50:50.870938+00:00",
+      "read_type": "rendered_to_reviewer",
+      "lines": [
+        202,
+        306
+      ],
+      "total_lines": 602,
+      "read_event": 58
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/scripts/check-authorization-binding.sh",
+      "sha256": "ce41e7306b7b11f5dde4844fd753ec77965ec04f15f0d8dfef4e9684a7c9d2e3",
+      "bytes": 17837,
+      "at_utc": "2026-12-05T21:50:50.893888+00:00",
+      "read_type": "rendered_to_reviewer",
+      "lines": [
+        345,
+        382
+      ],
+      "total_lines": 382,
+      "read_event": 59
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/l1/EAA-identity-matrix.json",
+      "sha256": "5674860afc888a913a4b77031781906396b22f69810f6934b70e1f61671d219f",
+      "bytes": 799589,
+      "at_utc": "2026-12-05T21:50:50.890831+00:00",
+      "read_type": "rendered_to_reviewer",
+      "nested_fields": {
+        "source_judgment": [
+          "bearer_and_scope",
+          "quantifier_and_horizon",
+          "applicability_guard",
+          "material_premises",
+          "evaluation_rule",
+          "constructed_failure_witness",
+          "nontrigger_and_cheaper_alternative",
+          "independent_judgement_and_evidence_ceiling"
+        ],
+        "current_owner_evidence": [
+          "path"
+        ]
+      },
+      "json_rows": [
+        39,
+        39
+      ],
+      "array_key": "rows",
+      "fields": [
+        "id",
+        "name",
+        "source_status",
+        "native_mechanism",
+        "current_target_judgment",
+        "meaningful_discriminator",
+        "proposed_action",
+        "residual",
+        "reconsideration_trigger",
+        "proposed_disposition"
+      ],
+      "read_event": 60
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/references/repo-state-comparison.md",
+      "sha256": "96542333cf84e7bdbc076481781ba7bb77a84b447644708cc813a2a4dbf234dd",
+      "bytes": 51601,
+      "at_utc": "2026-12-05T21:51:01.157819+00:00",
+      "read_type": "rendered_to_reviewer",
+      "lines": [
+        260,
+        339
+      ],
+      "total_lines": 792,
+      "read_event": 61
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/scripts/apply-observed-mutation.sh",
+      "sha256": "0e893c6218c8105eb575630fa8fdad10ae3238b31f4fc08845b7ed540d67e590",
+      "bytes": 115042,
+      "at_utc": "2026-12-05T21:51:01.158771+00:00",
+      "read_type": "rendered_to_reviewer",
+      "lines": [
+        1140,
+        1195
+      ],
+      "total_lines": 2709,
+      "read_event": 62
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/scripts/validate-run-root.sh",
+      "sha256": "14dd009ba3a28fbb63449a50e48b7b81debb057d0d9af1e4b44e985f1ab82961",
+      "bytes": 126687,
+      "at_utc": "2026-12-05T21:51:01.164572+00:00",
+      "read_type": "rendered_to_reviewer",
+      "lines": [
+        2029,
+        2105
+      ],
+      "total_lines": 2343,
+      "read_event": 63
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/templates/PROTOCOL.md",
+      "sha256": "ecb9b576227d334d3abf6a0a72dab9bfaa73647c872cde19000cf0b0ad65b767",
+      "bytes": 74549,
+      "at_utc": "2026-12-05T21:51:01.170374+00:00",
+      "read_type": "rendered_to_reviewer",
+      "lines": [
+        500,
+        583
+      ],
+      "total_lines": 1299,
+      "read_event": 64
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/scripts/apply-observed-mutation.sh",
+      "sha256": "0e893c6218c8105eb575630fa8fdad10ae3238b31f4fc08845b7ed540d67e590",
+      "bytes": 115042,
+      "at_utc": "2026-12-05T21:51:07.234145+00:00",
+      "read_type": "rendered_to_reviewer",
+      "lines": [
+        1450,
+        1525
+      ],
+      "total_lines": 2709,
+      "read_event": 65
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/l1/REPORT.md",
+      "sha256": "639bed0ac10cb1486d1520a6fb37cd61471c9ea90031ca79ca37f5d51e523ab1",
+      "bytes": 32457,
+      "at_utc": "2026-12-05T21:51:26.099328+00:00",
+      "read_type": "rendered_to_reviewer",
+      "lines": [
+        81,
+        163
+      ],
+      "total_lines": 163,
+      "read_event": 66
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/receipts/l1-original-native-recovery.json",
+      "sha256": "1ebec9a7829421de843dcfe1c5ad16b3325e0269169142bb80bc3b66b71268b1",
+      "bytes": 6510,
+      "at_utc": "2026-12-05T21:51:26.121882+00:00",
+      "read_type": "rendered_to_reviewer",
+      "whole_file": true,
+      "read_event": 67
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/observations/memory-use/CASE.md",
+      "sha256": "9e1cd477e1f3e27846d503fe975edebc693d91c85b718770ba60c3097852c277",
+      "bytes": 3236,
+      "at_utc": "2026-12-05T21:51:31.901860+00:00",
+      "read_type": "rendered_to_reviewer",
+      "whole_file": true,
+      "read_event": 69
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/observations/memory-use/OBSERVATION.md",
+      "sha256": "3293527bd8cb904b652dea9efd8ebd636f1a14c48410f1d992db8bd5ddae3bc6",
+      "bytes": 14675,
+      "at_utc": "2026-12-05T21:51:32.116728+00:00",
+      "read_type": "rendered_to_reviewer",
+      "whole_file": true,
+      "read_event": 70
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/observations/ROOT-ADJUDICATION.md",
+      "sha256": "4cc535c98493c90809e85fb7911e1fd879bb48b3d3414d45e89bf1d987bbca43",
+      "bytes": 8309,
+      "at_utc": "2026-12-05T21:51:52.377212+00:00",
+      "read_type": "rendered_to_reviewer",
+      "whole_file": true,
+      "read_event": 71
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/observations/memory-use/READ_LOG.json",
+      "sha256": "2b3d5c85c7dd9f9af14a45d59c52667d41ed03aa59bdca6fdc2c83e7eb967f7c",
+      "bytes": 14077,
+      "at_utc": "2026-12-05T21:51:52.378306+00:00",
+      "read_type": "rendered_to_reviewer",
+      "whole_file": true,
+      "read_event": 72
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/ama-sources/L1-original/EVOLVED_AUTONOMOUS_AGENTS_PROPERTY_LEDGER.json",
+      "sha256": "f3e41e27ef00d6de747ad51d321ae8e0b0498623344f93649a99b1ad5cc286c9",
+      "bytes": 1319756,
+      "at_utc": "2026-12-05T21:51:52.388682+00:00",
+      "read_type": "rendered_to_reviewer",
+      "json_rows": [
+        29,
+        30
+      ],
+      "array_key": "properties",
+      "fields": [
+        "PROPERTY_ID",
+        "PROPERTY_NAME",
+        "CURRENT_STATUS",
+        "MECHANISM",
+        "TRIGGER_OR_CONTEXT",
+        "NON_TRIGGER_OR_CHEAP_PATH",
+        "DEPENDENCIES_OR_PRECONDITIONS",
+        "DECISION_OR_CONSUMER",
+        "OBSERVABLE_POSTCONDITION",
+        "KNOWN_FAILURE_MODES",
+        "MATURE_OR_EVOLVED_FORM",
+        "DISPOSITION_RATIONALE"
+      ],
+      "read_event": 73
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/ama-sources/L1-original/EVOLVED_AUTONOMOUS_AGENTS_PROPERTY_LEDGER.json",
+      "sha256": "f3e41e27ef00d6de747ad51d321ae8e0b0498623344f93649a99b1ad5cc286c9",
+      "bytes": 1319756,
+      "at_utc": "2026-12-05T21:51:56.268597+00:00",
+      "read_type": "rendered_to_reviewer",
+      "json_rows": [
+        39,
+        41
+      ],
+      "array_key": "properties",
+      "fields": [
+        "PROPERTY_ID",
+        "PROPERTY_NAME",
+        "CURRENT_STATUS",
+        "MECHANISM",
+        "TRIGGER_OR_CONTEXT",
+        "NON_TRIGGER_OR_CHEAP_PATH",
+        "DEPENDENCIES_OR_PRECONDITIONS",
+        "DECISION_OR_CONSUMER",
+        "OBSERVABLE_POSTCONDITION",
+        "KNOWN_FAILURE_MODES",
+        "MATURE_OR_EVOLVED_FORM",
+        "DISPOSITION_RATIONALE"
+      ],
+      "read_event": 74
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/fixtures/phase-validation/valid-full-spec.md",
+      "sha256": "eb740e29c7f1ad7b132a51ffccba6d5be05a6bb7b22f787669fff5676dc2f254",
+      "bytes": 4585,
+      "at_utc": "2026-12-05T21:52:20.184767+00:00",
+      "read_type": "rendered_to_reviewer",
+      "whole_file": true,
+      "read_event": 75
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/groups/GROUP-DISPOSITIONS.json",
+      "sha256": "6cef11b9dbadb4c17ba14e176252fd3cfa6ca7e760987a8d607665bf4f9baed1",
+      "bytes": 1040093,
+      "at_utc": "2026-12-05T21:52:20.188393+00:00",
+      "read_type": "rendered_to_reviewer",
+      "json_rows": [
+        0,
+        5
+      ],
+      "array_key": "rows",
+      "fields": [
+        "group_id",
+        "name",
+        "source_concern_exact",
+        "source_composite_interpretation_exact",
+        "actual_native_consumer",
+        "meaningful_discriminator",
+        "residual",
+        "adequate_simpler_path",
+        "special_member_boundaries"
+      ],
+      "read_event": 76
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/groups/GROUP-DISPOSITIONS.json",
+      "sha256": "6cef11b9dbadb4c17ba14e176252fd3cfa6ca7e760987a8d607665bf4f9baed1",
+      "bytes": 1040093,
+      "at_utc": "2026-12-05T21:52:31.308758+00:00",
+      "read_type": "rendered_to_reviewer",
+      "json_rows": [
+        6,
+        11
+      ],
+      "array_key": "rows",
+      "fields": [
+        "group_id",
+        "name",
+        "source_concern_exact",
+        "source_composite_interpretation_exact",
+        "actual_native_consumer",
+        "meaningful_discriminator",
+        "residual",
+        "adequate_simpler_path",
+        "special_member_boundaries"
+      ],
+      "read_event": 77
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/ama-sources/L1-original/EVOLVED_AUTONOMOUS_AGENTS_PROPERTY_LEDGER.json",
+      "sha256": "f3e41e27ef00d6de747ad51d321ae8e0b0498623344f93649a99b1ad5cc286c9",
+      "bytes": 1319756,
+      "at_utc": "2026-12-05T21:52:31.524849+00:00",
+      "read_type": "rendered_to_reviewer",
+      "json_rows": [
+        66,
+        69
+      ],
+      "array_key": "properties",
+      "fields": [
+        "PROPERTY_ID",
+        "PROPERTY_NAME",
+        "CURRENT_STATUS",
+        "MECHANISM",
+        "TRIGGER_OR_CONTEXT",
+        "NON_TRIGGER_OR_CHEAP_PATH",
+        "DEPENDENCIES_OR_PRECONDITIONS",
+        "DECISION_OR_CONSUMER",
+        "OBSERVABLE_POSTCONDITION",
+        "KNOWN_FAILURE_MODES",
+        "MATURE_OR_EVOLVED_FORM",
+        "DISPOSITION_RATIONALE"
+      ],
+      "read_event": 78
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/scripts/compile-work-graph.py",
+      "sha256": "4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265",
+      "bytes": 261675,
+      "at_utc": "2026-12-05T21:53:00.180535+00:00",
+      "read_type": "rendered_to_reviewer",
+      "lines": [
+        2730,
+        2895
+      ],
+      "total_lines": 3776,
+      "read_event": 79
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/observations/receiving-join/CASE.md",
+      "sha256": "6fd53b77f7184a96d20a3b8107fd7aa8c7ea817f649bda80815384774906898c",
+      "bytes": 3424,
+      "at_utc": "2026-12-05T21:53:00.191553+00:00",
+      "read_type": "rendered_to_reviewer",
+      "whole_file": true,
+      "read_event": 80
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/groups/GROUP-DISPOSITIONS.json",
+      "sha256": "6cef11b9dbadb4c17ba14e176252fd3cfa6ca7e760987a8d607665bf4f9baed1",
+      "bytes": 1040093,
+      "at_utc": "2026-12-05T21:53:00.195567+00:00",
+      "read_type": "rendered_to_reviewer",
+      "json_rows": [
+        12,
+        17
+      ],
+      "array_key": "rows",
+      "fields": [
+        "group_id",
+        "name",
+        "source_concern_exact",
+        "source_composite_interpretation_exact",
+        "actual_native_consumer",
+        "meaningful_discriminator",
+        "residual",
+        "adequate_simpler_path",
+        "special_member_boundaries"
+      ],
+      "read_event": 81
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/observations/receiving-join/OBSERVATION.md",
+      "sha256": "37d015a50721831bac141ee838de7c52db3d18e796b726c49ed7175ebdc5f4b8",
+      "bytes": 9485,
+      "at_utc": "2026-12-05T21:53:00.217995+00:00",
+      "read_type": "rendered_to_reviewer",
+      "lines": [
+        1,
+        59
+      ],
+      "total_lines": 59,
+      "read_event": 82
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/audit-andon/SKILL.md",
+      "sha256": "15beaf5a6209000d1f2dbfd23ba0aa29cce425cf01dcd7fd9b4804d4e0e7bd68",
+      "bytes": 2950,
+      "at_utc": "2026-12-05T21:53:11.907271+00:00",
+      "read_type": "rendered_to_reviewer",
+      "whole_file": true,
+      "read_event": 83
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/audit-state/SKILL.md",
+      "sha256": "14caf13c42a49b335197fb24a632a9fb3ebc51b26947f311cde4a7e5b6b05a8d",
+      "bytes": 3858,
+      "at_utc": "2026-12-05T21:53:11.911864+00:00",
+      "read_type": "rendered_to_reviewer",
+      "whole_file": true,
+      "read_event": 84
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/groups/GROUP-DISPOSITIONS.json",
+      "sha256": "6cef11b9dbadb4c17ba14e176252fd3cfa6ca7e760987a8d607665bf4f9baed1",
+      "bytes": 1040093,
+      "at_utc": "2026-12-05T21:53:11.917099+00:00",
+      "read_type": "rendered_to_reviewer",
+      "json_rows": [
+        18,
+        24
+      ],
+      "array_key": "rows",
+      "fields": [
+        "group_id",
+        "name",
+        "source_concern_exact",
+        "source_composite_interpretation_exact",
+        "actual_native_consumer",
+        "meaningful_discriminator",
+        "residual",
+        "adequate_simpler_path",
+        "special_member_boundaries"
+      ],
+      "read_event": 85
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/audit-assess/SKILL.md",
+      "sha256": "6f5d5738b9efd5fa5d4c35868400220458a2f81179d4081fce508ef65c3f72e4",
+      "bytes": 2039,
+      "at_utc": "2026-12-05T21:53:14.908120+00:00",
+      "read_type": "rendered_to_reviewer",
+      "whole_file": true,
+      "read_event": 86
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/audit-implement/SKILL.md",
+      "sha256": "434b8383f3b26b1740e396abbf9652e7ae2951270c2531bc90799f3c09d9d0be",
+      "bytes": 6072,
+      "at_utc": "2026-12-05T21:53:14.911345+00:00",
+      "read_type": "rendered_to_reviewer",
+      "whole_file": true,
+      "read_event": 87
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/groups/GROUP-DISPOSITIONS.json",
+      "sha256": "6cef11b9dbadb4c17ba14e176252fd3cfa6ca7e760987a8d607665bf4f9baed1",
+      "bytes": 1040093,
+      "at_utc": "2026-12-05T21:53:14.910019+00:00",
+      "read_type": "rendered_to_reviewer",
+      "json_rows": [
+        25,
+        31
+      ],
+      "array_key": "rows",
+      "fields": [
+        "group_id",
+        "name",
+        "source_concern_exact",
+        "source_composite_interpretation_exact",
+        "actual_native_consumer",
+        "meaningful_discriminator",
+        "residual",
+        "adequate_simpler_path",
+        "special_member_boundaries"
+      ],
+      "read_event": 88
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/references/plan-lifecycle.md",
+      "sha256": "1e283fec5f5b78b8a5ea5bbbfedfa452df516f8a5f5bbcfbb816f54603d5a6fa",
+      "bytes": 32365,
+      "at_utc": "2026-12-05T21:56:02.774904+00:00",
+      "read_type": "rendered_to_reviewer",
+      "lines": [
+        83,
+        110
+      ],
+      "total_lines": 602,
+      "read_event": 89
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/observations/judging/PLAN.md",
+      "sha256": "a65d957ec90e7ce8181ebb65266b7b9feae7a9410d64224a0f1a48187c47e41e",
+      "bytes": 3992,
+      "at_utc": "2026-12-05T21:56:02.776834+00:00",
+      "read_type": "rendered_to_reviewer",
+      "whole_file": true,
+      "read_event": 90
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/references/plan-lifecycle.md",
+      "sha256": "1e283fec5f5b78b8a5ea5bbbfedfa452df516f8a5f5bbcfbb816f54603d5a6fa",
+      "bytes": 32365,
+      "at_utc": "2026-12-05T21:56:02.779012+00:00",
+      "read_type": "rendered_to_reviewer",
+      "lines": [
+        307,
+        401
+      ],
+      "total_lines": 602,
+      "read_event": 91
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/SKILL.md",
+      "sha256": "f48feeb938a21516c7757915d59e313f49911acbbb587ce0b815fb14b5610bb7",
+      "bytes": 21248,
+      "at_utc": "2026-12-05T21:56:14.647256+00:00",
+      "read_type": "rendered_to_reviewer",
+      "lines": [
+        391,
+        401
+      ],
+      "total_lines": 401,
+      "read_event": 92
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/AGENTS.md",
+      "sha256": "108076187c7b700dd415ea6b552d78c64ba5243932bed6f2b5fce6f662409d6e",
+      "bytes": 15140,
+      "at_utc": "2026-12-05T21:56:14.650810+00:00",
+      "read_type": "rendered_to_reviewer",
+      "whole_file": true,
+      "read_event": 93
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/ADVERSARIAL-CHALLENGE.md",
+      "sha256": "d2c7312f1ed9c89e6e893d68456195b7f746a20e7062128932f960307294dc7f",
+      "bytes": 5742,
+      "at_utc": "2026-12-05T21:56:21.610075+00:00",
+      "read_type": "rendered_to_reviewer",
+      "whole_file": true,
+      "read_event": 96
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/observations/receiving-join/READ_LOG.json",
+      "sha256": "98586e5659beaa3d118eebb85a14e929e81116a3160f94b95efda38c6e031e64",
+      "bytes": 22024,
+      "at_utc": "2026-12-05T21:56:21.817857+00:00",
+      "read_type": "rendered_to_reviewer",
+      "top_fields": [
+        "read_events",
+        "incomplete_or_failed_reads",
+        "read_refusals",
+        "scope_exclusions_observed",
+        "credit_limits",
+        "digest_limits",
+        "artifact_verification"
+      ],
+      "read_event": 97
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/observations/receiving-join/READ_LOG.json",
+      "sha256": "98586e5659beaa3d118eebb85a14e929e81116a3160f94b95efda38c6e031e64",
+      "bytes": 22024,
+      "at_utc": "2026-12-05T21:56:29.414265+00:00",
+      "read_type": "rendered_to_reviewer",
+      "top_fields": [
+        "record_type",
+        "task",
+        "observer",
+        "authority_scope",
+        "line_numbering",
+        "content_read_semantics",
+        "full_and_section_reads"
+      ],
+      "read_event": 99
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/l1/READ_MASK.json",
+      "sha256": "ec816723a9350e7af2c4eb4dcc039ca9852e88a6cede6fa81be9c6f07641cf75",
+      "bytes": 51827,
+      "at_utc": "2026-12-05T21:56:29.617594+00:00",
+      "read_type": "rendered_to_reviewer",
+      "top_fields": [
+        "reviews_received",
+        "source_access_receiving",
+        "current_owner_scope",
+        "exposure",
+        "truncation_policy",
+        "deferred_implementation_support",
+        "baseline_correspondence"
+      ],
+      "read_event": 100
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/scripts/check-lesson-lift.sh",
+      "sha256": "d73a873b63fe4efc7a5dadcc7b45043b68242c0afedbae6b5eb6cdf6a2630e9a",
+      "bytes": 11417,
+      "at_utc": "2026-12-05T21:56:59.302522+00:00",
+      "read_type": "rendered_to_reviewer",
+      "whole_file": true,
+      "read_event": 101
+    },
+    {
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/templates/PROTOCOL.md",
+      "sha256": "ecb9b576227d334d3abf6a0a72dab9bfaa73647c872cde19000cf0b0ad65b767",
+      "bytes": 74549,
+      "at_utc": "2026-12-05T21:56:59.525137+00:00",
+      "read_type": "rendered_to_reviewer",
+      "lines": [
+        723,
+        776
+      ],
+      "total_lines": 1299,
+      "read_event": 102
+    }
+  ],
+  "excluded_or_partial_attempts": [
+    {
+      "read_event": 46,
+      "source": {
+        "path": "/tmp/ama-4fdb81a8da46/ama-sources/L1-original/EVOLVED_AUTONOMOUS_AGENTS_PROPERTY_LEDGER.json",
+        "sha256": "f3e41e27ef00d6de747ad51d321ae8e0b0498623344f93649a99b1ad5cc286c9",
+        "bytes": 1319756,
+        "at_utc": "2026-12-05T21:48:07.748995+00:00",
+        "read_type": "rendered_to_reviewer",
+        "json_rows": [
+          29,
+          30
+        ],
+        "array_key": "properties",
+        "fields": [
+          "PROPERTY_ID",
+          "MECHANISM",
+          "TRIGGER_OR_CONTEXT",
+          "NON_TRIGGER_OR_CHEAP_PATH",
+          "DEPENDENCIES_OR_PRECONDITIONS",
+          "DECISION_OR_CONSUMER",
+          "ACTOR_AND_AUTHORITY_BOUNDARY",
+          "OBSERVABLE_POSTCONDITION",
+          "KNOWN_FAILURE_MODES",
+          "CONTRARY_EVIDENCE",
+          "ASSUMPTION_SENSITIVITY",
+          "DISPOSITION_RATIONALE"
+        ]
+      },
+      "reason": "Context-truncated return; no content credit. Later selected original fields reread."
+    },
+    {
+      "read_event": 47,
+      "source": {
+        "path": "/tmp/ama-4fdb81a8da46/ama-sources/L1-original/EVOLVED_AUTONOMOUS_AGENTS_PROPERTY_LEDGER.json",
+        "sha256": "f3e41e27ef00d6de747ad51d321ae8e0b0498623344f93649a99b1ad5cc286c9",
+        "bytes": 1319756,
+        "at_utc": "2026-12-05T21:48:07.984814+00:00",
+        "read_type": "rendered_to_reviewer",
+        "json_rows": [
+          66,
+          69
+        ],
+        "array_key": "properties",
+        "fields": [
+          "PROPERTY_ID",
+          "MECHANISM",
+          "TRIGGER_OR_CONTEXT",
+          "NON_TRIGGER_OR_CHEAP_PATH",
+          "DEPENDENCIES_OR_PRECONDITIONS",
+          "DECISION_OR_CONSUMER",
+          "ACTOR_AND_AUTHORITY_BOUNDARY",
+          "OBSERVABLE_POSTCONDITION",
+          "KNOWN_FAILURE_MODES",
+          "CONTRARY_EVIDENCE",
+          "ASSUMPTION_SENSITIVITY",
+          "DISPOSITION_RATIONALE"
+        ]
+      },
+      "reason": "Context-truncated return; no content credit. Later selected original fields reread."
+    },
+    {
+      "read_event": 68,
+      "source": {
+        "path": "/tmp/ama-4fdb81a8da46/ama-sources/L1-original/EVOLVED_AUTONOMOUS_AGENTS_PROPERTY_LEDGER.json",
+        "sha256": "f3e41e27ef00d6de747ad51d321ae8e0b0498623344f93649a99b1ad5cc286c9",
+        "bytes": 1319756,
+        "at_utc": "2026-12-05T21:51:26.124816+00:00",
+        "read_type": "rendered_to_reviewer",
+        "json_rows": [
+          29,
+          30
+        ],
+        "array_key": "properties",
+        "fields": [
+          "id",
+          "name",
+          "source_status",
+          "bearer_and_scope",
+          "quantifier_and_horizon",
+          "applicability_guard",
+          "material_premises",
+          "evaluation_rule",
+          "constructed_failure_witness",
+          "nontrigger_and_cheaper_alternative",
+          "independent_judgement_and_evidence_ceiling"
+        ]
+      },
+      "reason": "Wrong source field names returned null, not source content."
+    },
+    {
+      "read_event": 94,
+      "source": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/observations/receiving-join/READ_LOG.json",
+        "sha256": "98586e5659beaa3d118eebb85a14e929e81116a3160f94b95efda38c6e031e64",
+        "bytes": 22024,
+        "at_utc": "2026-12-05T21:56:14.652618+00:00",
+        "read_type": "rendered_to_reviewer",
+        "whole_file": true
+      },
+      "reason": "Aggregate output truncated; full-file credit excluded. Named top-level sections subsequently reread."
+    },
+    {
+      "read_event": 95,
+      "source": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/ADVERSARIAL-CHALLENGE.md",
+        "sha256": "d2c7312f1ed9c89e6e893d68456195b7f746a20e7062128932f960307294dc7f",
+        "bytes": 5742,
+        "at_utc": "2026-12-05T21:56:14.665206+00:00",
+        "read_type": "rendered_to_reviewer",
+        "whole_file": true
+      },
+      "reason": "Aggregate output truncated; no full-file credit; complete challenge reread at event96."
+    },
+    {
+      "read_event": 98,
+      "source": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/observations/receiving-join/READ_LOG.json",
+        "sha256": "98586e5659beaa3d118eebb85a14e929e81116a3160f94b95efda38c6e031e64",
+        "bytes": 22024,
+        "at_utc": "2026-12-05T21:56:26.244479+00:00",
+        "read_type": "rendered_to_reviewer",
+        "top_fields": [
+          "scope",
+          "files_read"
+        ]
+      },
+      "reason": "Wrong top-level names returned null; no source content credit."
+    }
+  ],
+  "additional_exposure_limits": [
+    "Initial discovery rg/headings and file/key inventories were orientation only; no whole-file semantic credit.",
+    "Initial installed implementaudit skill tool return was partially exposed; canonical source reads recorded here are the operative reviewed target.",
+    "One displayed P10 full JSON stream was output-truncated. Complete stream remains on disk; the concise status/reason/before-after projection and rejection stdout/stderr were subsequently fully read. No full75-effect semantic-read claim is made.",
+    "Original source primary papers, twelve frozen support scripts and whole original nine-member corpus were not reread or executed. Selected originals, all70 received criterion projections and both complete final reports are the declared receiving basis.",
+    "The original two observer read logs were inspected as evidence about those observations, not inherited as this reviewer’s reads.",
+    "Own authored fixture inputs, commands, judgment code and output projections were reviewed while preparing and interpreting them; exact artifacts/hashes are retained in RESULTS and the seal.",
+    "No fresh ordinary governor observation had run at this seal. Root coordinates that later observation with EAOSE; it cannot be credited retrospectively."
+  ],
+  "fresh_primary_source_reads": 0,
+  "scientific_replications": 0,
+  "graph_trials_by_this_reviewer": 0,
+  "actual_local_probe_invocations": 11,
+  "native_source_files_byte_compared": 27,
+  "native_source_correspondence": "BASELINE-CORRESPONDENCE.json",
+  "source_matrix_core_coverage": "All70 rows, exact10 top-level fields +8 named source_judgment fields +current owner paths. Full repeated historical/source-quote fields not claimed.",
+  "groups_coverage": "All32 selected meaningful fields listed in individual read events; not the complete1MB JSON."
+}

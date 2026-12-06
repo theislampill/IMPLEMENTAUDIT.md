@@ -1,0 +1,26 @@
+{
+  "schema": "ama.spr-applicability.saved-status.v1",
+  "saved_at_utc": "2026-12-05T23:13:26.366877+00:00",
+  "source_review": "COMPLETE_READ_ONLY_APPLICABILITY",
+  "record_set": "SEALED_SURVIVING_RECORDS_WITH_EXPLICIT_CHILD_RECEIPT_LOSS",
+  "baseline": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+  "reviewed_merge": "e8019e861e547e620f4ec81785692e51e8836d80",
+  "reviewed_tree": "10add80dd026b95bb15c5c4931fca5d66cb3c10c",
+  "complete_census_paths": 322,
+  "changed_implementation_paths": 13,
+  "exact_patch_reconstruction_receipts": 9,
+  "unchanged_owner_bindings": 22,
+  "instruction_child_original_receipt": {
+    "status": "UNAVAILABLE_TRANSIENT_STORE_KEY",
+    "original_receipt_exported": false,
+    "attempt_count": 1,
+    "details": "INSTRUCTION-CHILD-EXPORT-STATUS.json",
+    "available_record": "INSTRUCTION-CHILD-DELIVERED-REVIEW.md",
+    "available_record_provenance": "Parent-authored transcription of the previously delivered review; not an exact original machine-receipt export."
+  },
+  "source_rereads_during_persistence": 0,
+  "test_or_scientific_reruns": 0,
+  "ci_actions": 0,
+  "acceptance_acts": 0,
+  "seal_limit": "Content custody for the saved surviving records only; no signature, new execution, currentness, whole-repository adequacy, or substantive acceptance."
+}

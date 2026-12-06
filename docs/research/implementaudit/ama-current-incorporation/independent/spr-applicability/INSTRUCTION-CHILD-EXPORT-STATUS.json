@@ -1,0 +1,17 @@
+{
+  "schema": "ama.spr-applicability.instruction-export-status.v1",
+  "recorded_at_utc": "2026-12-05 23:12:54 UTC",
+  "reviewer": "/root/ama_spr_applicability/instruction_effects",
+  "advertised_store_key": "AMA-SPR-INSTRUCTION-APPLICABILITY-RECEIPT",
+  "export_attempts_after_slot_available": 1,
+  "result": "UNAVAILABLE_TRANSIENT_STORE_KEY",
+  "observed_result": "load(...) returned undefined in the resumed child turn",
+  "filesystem_export_performed": false,
+  "original_export_path": null,
+  "original_export_sha256": null,
+  "original_export_bytes": null,
+  "child_final_response": "No file was exported. The existing function-store key AMA-SPR-INSTRUCTION-APPLICABILITY-RECEIPT was unavailable: load(...) returned undefined in this resumed turn. The export stopped before any filesystem write, so there is no path, SHA-256, or byte length to report. I did not reconstruct the receipt or report, fetch sources, reread source files, run tests, or perform new analysis. The previously delivered report remains the available review record.",
+  "surviving_record": "INSTRUCTION-CHILD-DELIVERED-REVIEW.md",
+  "surviving_record_provenance": "Parent-authored transcription of all material content of the previously received child final report, expressly not an exact original receipt export.",
+  "proof_limit": "Original isolated machine receipt and any underlying child-only raw store objects are not present in this saved record set. Do not claim their export, independent hash validation, or original byte identity. No source research was repeated to replace them."
+}

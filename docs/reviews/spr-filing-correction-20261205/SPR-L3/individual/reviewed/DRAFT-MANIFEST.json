@@ -1,0 +1,222 @@
+{
+  "version": "SPR-L3-individual-recovery-2026-12-05-r1b",
+  "status": "FROZEN_FOR_NEW_INDEPENDENT_DOCUMENTARY_REVIEW_NOT_FILED_NOT_ACCEPTED",
+  "author": "/root/spr_l3_filing",
+  "title": "R-0048 \u2014 [SPR-L3] Evolved Requirements Engineering \u2014 Preserve domain meaning, realizable responsibility and separate acceptance",
+  "identifier": "R-0048 PROVISIONAL until authoritative registry publication/readback",
+  "frozen_product_head": "99658af477e2e17206f9fa044edaa20f4aa21a3b",
+  "frozen_product_tree": "89b757ad045f5bd5c52c9b388f786b5fd4460ce2",
+  "historical_archive_commit": "9c7fc83b0d8e381610f29b7d6d872a07a1257ba0",
+  "historical_archive_tree": "44827282d81afb1321004c8b3e536caf86dc9616",
+  "prior_lost_publication_packet_manifest_sha256": "01486827ea82b31868cd8ed7f76c1ad91048ebadef7cc4d9e07f9c8013c8c385",
+  "prior_manifest_recovered_exactly": true,
+  "prior_full_packet_recovered_exactly": false,
+  "scope": "Explicit new documentary reconstitution. Prior exact-v4 review does not automatically qualify these new publication bytes. Scientific original table/full synthesis and frozen current row objects unchanged; product and qualification untouched.",
+  "publication_files": [
+    {
+      "file": "PUBLICATION-01-governing-part-1.md",
+      "utf8_bytes": 57358,
+      "characters": 57266,
+      "sha256": "164130a85cc7e68040f5cc7b2c68c6e6dadbefc968e7b9d8f926691c44b68605",
+      "safe_under60000characters": true
+    },
+    {
+      "file": "PUBLICATION-02-governing-part-2.md",
+      "utf8_bytes": 50613,
+      "characters": 50513,
+      "sha256": "f3ce5942e10c4da749105c2680396859630a1956df0bc961f18edef0a5142d9a",
+      "safe_under60000characters": true
+    },
+    {
+      "file": "PUBLICATION-03-L3-full-scientific-annex.md",
+      "utf8_bytes": 57276,
+      "characters": 56978,
+      "sha256": "017eb23385732fb64653b0b83c37be7e6928e374ca6d98571e274a6577e316ef",
+      "safe_under60000characters": true
+    },
+    {
+      "file": "PUBLICATION-04-L3-current-row-dispositions.md",
+      "utf8_bytes": 40952,
+      "characters": 40948,
+      "sha256": "cb8e99cbbafe4e63b317d20d4ee8a9f62b3f96b5e6f74b97c554c964960fb1ea",
+      "safe_under60000characters": true
+    },
+    {
+      "file": "PUBLICATION-05A-shared-S-directions-questions-hypotheses.md",
+      "utf8_bytes": 46761,
+      "characters": 46444,
+      "sha256": "66c82d41744b15e6a4db1f9c306d4ce32bb5514c4f669cc9225ffd1cbcdfbde4",
+      "safe_under60000characters": true
+    },
+    {
+      "file": "PUBLICATION-05B-shared-S-alternatives-transitions-negatives.md",
+      "utf8_bytes": 17085,
+      "characters": 16989,
+      "sha256": "1469495bf1d590de23345260d761daa25317bc71dff1308f57c3ed9f246355d6",
+      "safe_under60000characters": true
+    },
+    {
+      "file": "PUBLICATION-06-shared-responsibility-allocation.md",
+      "utf8_bytes": 20515,
+      "characters": 20376,
+      "sha256": "6f8196a952ca1597d6675589d3bd7178974b21d6292b62a61eafc77bcaf08aa8",
+      "safe_under60000characters": true
+    },
+    {
+      "file": "PUBLICATION-07-L3-depth-comparison-author.md",
+      "utf8_bytes": 31080,
+      "characters": 31025,
+      "sha256": "f13ec1ee0e4a993c08829dc01ec83c235d3f9a9e93bbaebac8d70b8f03f3379e",
+      "safe_under60000characters": true
+    }
+  ],
+  "supporting_files": [
+    {
+      "file": "L3-Current-Incorporation-Projection.json",
+      "utf8_bytes": 200903,
+      "sha256": "ce791d7732fcf2516563e13b336f6a9434909004ed8000ebd5df480264c9c7e7"
+    },
+    {
+      "file": "ANNEX-RECONSTITUTION-CHECKS.json",
+      "utf8_bytes": 814,
+      "sha256": "1165d49d166c70d6167a3738225972273471882fee9a545e2ecee4b015535769"
+    },
+    {
+      "file": "EXACT-RECOVERY-PROGRESS.json",
+      "utf8_bytes": 962,
+      "sha256": "a26f005f959105797970b5903910fd9fa3f0b9db74e50759e48a147707e76b61"
+    },
+    {
+      "file": "preserved/PRESERVED-original-L3-annex.md",
+      "utf8_bytes": 58336,
+      "sha256": "7ccd272e3c13e86d32ee1e07600f85be43ac4f8cf5ab9cd6cc3fddbbb53a23d0"
+    },
+    {
+      "file": "preserved/PRESERVED-original-S-annex.md",
+      "utf8_bytes": 61949,
+      "sha256": "70a2aec379dd1cace6468e2d970206605ae8fba092f73bdd706e64456d31c327"
+    },
+    {
+      "file": "preserved/DRAFT-MANIFEST-v4.json",
+      "utf8_bytes": 3319,
+      "sha256": "01486827ea82b31868cd8ed7f76c1ad91048ebadef7cc4d9e07f9c8013c8c385"
+    },
+    {
+      "file": "reviews/L2-INDEPENDENT.md",
+      "utf8_bytes": 37054,
+      "sha256": "21a8267798830a18d4a9253644a863533222429738ffa36aff353317153010ff"
+    },
+    {
+      "file": "CONSERVATION-RECEIPT.json",
+      "utf8_bytes": 2723,
+      "sha256": "06e5fbbd240bcfe20ef238577ca1eb924eda8bf99856111a9fe2263ede28e969"
+    }
+  ],
+  "populations": {
+    "all_rows": 224,
+    "distinct_all_claims": 222,
+    "L1_rows": 83,
+    "L2_rows": 69,
+    "L3_rows": 72,
+    "distinct_L3_claims": 70,
+    "directions": 63,
+    "questions": 20,
+    "unresolved_hypotheses": 19,
+    "useful_partials": 3,
+    "alternatives": 12,
+    "transitions": 21,
+    "novelty_admitted": 0
+  },
+  "placeholders": [
+    "{{SPR_L3_ACTIONS}}",
+    "{{SPR_L3_DEPTH_COMPARISON}}",
+    "{{SPR_L3_ISSUE}}",
+    "{{SPR_L3_PART2}}",
+    "{{SPR_L3_REVIEW}}",
+    "{{SPR_L3_SCIENTIFIC_ANNEX}}",
+    "{{SPR_SHARED_ALLOCATION}}",
+    "{{SPR_SHARED_PART1}}",
+    "{{SPR_SHARED_PART2}}"
+  ],
+  "source_currentness_receiving": [
+    {
+      "issue": 284,
+      "title": "R-0032 \u2014 [DRF-L3] Evolved Formal Methods and Verification Engineering \u2014 Formal evidence that supports the decision actually being made",
+      "state": "closed",
+      "updated_at": "2026-12-05T14:53:08Z",
+      "body_utf8_bytes": 35547,
+      "body_sha256": "7127c44f5335988cb56c1488e8a2ba921cff92c1a113d041b3e4b8d1353b8f16",
+      "scope": "New full-body retrieval; prior complete reading reused with explicit limits, decision-bearing population/obligation clauses refreshed; no prior lost per-body hash invented."
+    },
+    {
+      "issue": 295,
+      "title": "R-0027 \u2014 [LAW-L3] Evolved Waterfall \u2014 Preserve the Evolved-Waterfall property crosswalk and its bounded native integration",
+      "state": "closed",
+      "updated_at": "2026-12-05T14:52:34Z",
+      "body_utf8_bytes": 52724,
+      "body_sha256": "ea4a638f4ffb662e39c4852dc037d6848146a5862f8e52b4f813968b0f98ff46",
+      "scope": "New full-body retrieval; prior complete reading reused with explicit limits, decision-bearing population/obligation clauses refreshed; no prior lost per-body hash invented."
+    },
+    {
+      "issue": 307,
+      "title": "R-002C \u2014 [CSS-L3] Evolved Systems Safety \u2014 Governing consequential action, containment and recovery",
+      "state": "closed",
+      "updated_at": "2026-12-05T14:52:43Z",
+      "body_utf8_bytes": 28867,
+      "body_sha256": "93e8f3d1467dc43f5f9fc8b9c28fcb81fcaeddfe29aa1270365227dc6ba5ff62",
+      "scope": "New full-body retrieval; prior complete reading reused with explicit limits, decision-bearing population/obligation clauses refreshed; no prior lost per-body hash invented."
+    },
+    {
+      "issue": 310,
+      "title": "R-002F \u2014 [SSD-L3] Evolved Decision and Operations Engineering \u2014 Decide when models, capacity and further information should change an authorized action",
+      "state": "closed",
+      "updated_at": "2026-12-05T14:53:00Z",
+      "body_utf8_bytes": 27379,
+      "body_sha256": "2cf9742034c010c0014c063f7a7416c7e578689c124121ff0f763e2545b8eeea",
+      "scope": "New full-body retrieval; prior complete reading reused with explicit limits, decision-bearing population/obligation clauses refreshed; no prior lost per-body hash invented."
+    },
+    {
+      "issue": 315,
+      "title": "R-0040 \u2014 [BWP-L3] Evolved Process Mining \u2014 Preserve event meaning and qualify the claim supported by process evidence",
+      "state": "open",
+      "updated_at": "2026-12-05T14:53:33Z",
+      "body_utf8_bytes": 25117,
+      "body_sha256": "d92b45ff2b37d0c89cd4624b42ec213324a1af2a543bc38418d73c16037c1085",
+      "scope": "New full-body retrieval; prior complete reading reused with explicit limits, decision-bearing population/obligation clauses refreshed; no prior lost per-body hash invented."
+    },
+    {
+      "issue": 317,
+      "title": "R-0043 \u2014 [AMA-L3] Evolved Agent-Oriented Software Engineering \u2014 Make responsibility and affected-party acceptance explicit, and retain the complete AMA continuation",
+      "state": "open",
+      "updated_at": "2026-12-05T14:53:48Z",
+      "body_utf8_bytes": 45834,
+      "body_sha256": "34a0a182d39eee3ac07112ae4b3f36eab60e622189803642edcf924c605149e2",
+      "scope": "New full-body retrieval; prior complete reading reused with explicit limits, decision-bearing population/obligation clauses refreshed; no prior lost per-body hash invented."
+    },
+    {
+      "issue": 322,
+      "title": "R-003B \u2014 [SSS-L3] Evolved Software Product Line Engineering \u2014 Qualify configuration consumers and preserve product-family obligations",
+      "state": "open",
+      "updated_at": "2026-12-05T14:53:25Z",
+      "body_utf8_bytes": 51880,
+      "body_sha256": "62d85b877a433534841c6dc622b1c4e79cd030255749b0a63a272537a4b8160b",
+      "scope": "New full-body retrieval; prior complete reading reused with explicit limits, decision-bearing population/obligation clauses refreshed; no prior lost per-body hash invented."
+    }
+  ],
+  "pre-review_clarifications": [
+    "Recovered prior manifest distinguished explicitly from unrecovered prior full packet.",
+    "DRF comparator cell now expressly names all C01-C10, including citation reconciliation and final delivery/closure."
+  ],
+  "independent_review_bounded_repairs": [
+    {
+      "finding": "L3-R1-REF-A0",
+      "action": "Correct carryover \u00a73.4 reference to actual native architecture/responsibility \u00a7\u00a75\u20136.",
+      "scope": "One internal reference; no scientific/product/evidence/acceptance change."
+    },
+    {
+      "finding": "L3-R1-REF-A6H",
+      "action": "Replace absent four \u00a72 questions pointer with the explicit four identification/representation/requirement-strategy/whole-witness discriminators.",
+      "scope": "One internal reference made explicit; no new case or qualification campaign."
+    }
+  ]
+}

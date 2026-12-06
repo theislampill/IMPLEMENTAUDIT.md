@@ -4,9 +4,9 @@
 
 This is the separate historical population of 83 native rows. Original and corrected identities are retained. Retention status, applicability and evaluated truth are different fields. The JSON companion includes every scientific property field and its attribute/predicate/profile records.
 
-**Evidence limit:** these available ledger bytes do not recover the original final r4 subject, certificate or review pair, or the currently unavailable complete r4 candidate.
+**Evidence limit, updated 5 December 2026:** these ledger bytes do not recover the original final r4 reviewed-subject join, certificate or review pair. The complete r4 author candidate has separately been recovered; see the [dated source correction](SOURCES.md#spr-l1). The earlier unavailable-candidate observation is historical; scientific property bodies below are unchanged.
 
-Both available 83-row populations also carry the same [earlier ledger-recorded canonical review history](SPR-L1-RECORDED-REVIEW-HISTORY.md). Its complete object is [preserved once](SPR-L1-RECORDED-REVIEW-HISTORY.json) and referenced from every structured property row. That historical packet-level scope and its explanation of inherited author-stage wording do not recover or substitute for the missing original r4 proof or complete r4 candidate.
+Both available 83-row populations also carry the same [earlier ledger-recorded canonical review history](SPR-L1-RECORDED-REVIEW-HISTORY.md). Its complete object is [preserved once](SPR-L1-RECORDED-REVIEW-HISTORY.json) and referenced from every structured property row. That historical packet-level scope and its explanation of inherited author-stage wording do not recover or substitute for the missing original r4 final proof; the author candidate has a separate verified recovery occurrence.
 
 | Scientific identity | Property |
 |---|---|

@@ -1,0 +1,16 @@
+{
+  "name": "06-dogfood-check",
+  "command": [
+    "bash",
+    "scripts/check-dogfood-bootstrap-contract.sh"
+  ],
+  "started_utc": "2026-12-05T17:01:11.717222+00:00",
+  "exit": 0,
+  "seconds": 0.052,
+  "log": "/tmp/spr-successor-20261205/reviews/registry/successor/06-dogfood-check.log",
+  "bytes": 37,
+  "sha256": "0a43a526728949dfcfca575ad03ddcde324d16bc923e7d8feb21303de46553db",
+  "tail": [
+    "check-dogfood-bootstrap-contract: ok"
+  ]
+}

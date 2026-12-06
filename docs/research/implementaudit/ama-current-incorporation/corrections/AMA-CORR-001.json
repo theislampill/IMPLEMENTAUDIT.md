@@ -1,0 +1,35 @@
+{
+  "id": "AMA-CORR-001",
+  "recorded_at_utc": "2026-12-05T22:01:25.914737+00:00",
+  "kind": "CURRENT_DOCUMENTARY_IDENTITY_CORRECTION",
+  "scope": "MEM-I08 narrow C026 responsibility/cost interface and matching authored generator text",
+  "predecessors": [
+    {
+      "path": "records/synthesis/memory/INTERFACE_ASSESSMENT.json",
+      "sha256": "5fe7ea04b40a430480d4cfe89540a3bd8359cdafbc720e98cb5506f4207e1be3"
+    },
+    {
+      "path": "records/synthesis/memory/finalize_receiving.py",
+      "sha256": "c4ca30864ef0869be20f93d68991b0fa201eba427db3355f45ac4b7486344c55"
+    },
+    {
+      "path": "records/synthesis/memory/SEAL.json",
+      "sha256": "54a037060201eeef287a687417d962f1de7a15873f26399b060d7207cdc68d6b"
+    }
+  ],
+  "before": "A local communication saving cannot establish full C027 holonic advantage, C062 ASPECS benefit or current responsibility discharge.",
+  "after": "A local communication saving cannot establish a general C026 holonic or ASPECS advantage or current responsibility discharge. C027 local-cooperation adaptive design and C062 knowledge/task modeling are distinct specializations; this bounded C026 witness supplies no general benefit judgment for either.",
+  "criterion": "Canonical C026 holonic decomposition/ASPECS; C027 local-cooperation adaptation; C062 knowledge/task modeling. Their scoped claims cannot be interchanged.",
+  "current_interface": {
+    "path": "records/corrections/AMA-CORR-001/INTERFACE_ASSESSMENT.json",
+    "sha256": "f8e52c9a286ed0c3d33452eab36ffed5db199a3d7d9d0d8c144a751964fbd947"
+  },
+  "corrected_generator_copy": {
+    "path": "records/corrections/AMA-CORR-001/finalize_receiving.py",
+    "sha256": "c18108ab0c46df514fbbf123d3bd6d27cfd924e6bfa7c4d44921df6d48a9e492",
+    "executed": false,
+    "scope": "One literal correction only; original sealed producer remains preserved. This is a corrected reproducibility copy, not permission to overwrite original sealed output."
+  },
+  "unchanged": "Frozen scientific sources, original contributor seal/files,831argument matrix, native product/test source and actual outcomes",
+  "independent_verification": "PENDING"
+}

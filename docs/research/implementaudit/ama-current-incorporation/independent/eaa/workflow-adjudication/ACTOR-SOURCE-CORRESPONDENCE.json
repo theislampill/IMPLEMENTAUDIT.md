@@ -1,0 +1,310 @@
+{
+  "bindings": [
+    {
+      "path": "AGENTS.md",
+      "actor_sha256": "108076187c7b700dd415ea6b552d78c64ba5243932bed6f2b5fce6f662409d6e",
+      "current_sha256": "108076187c7b700dd415ea6b552d78c64ba5243932bed6f2b5fce6f662409d6e",
+      "main_sha256": "108076187c7b700dd415ea6b552d78c64ba5243932bed6f2b5fce6f662409d6e",
+      "equals_actor": true,
+      "equals_current_main": true,
+      "actor_semantic_read_ranges": [
+        "1-306"
+      ],
+      "actor_full_read_claim": true
+    },
+    {
+      "path": "skills/implementaudit/SKILL.md",
+      "actor_sha256": "f48feeb938a21516c7757915d59e313f49911acbbb587ce0b815fb14b5610bb7",
+      "current_sha256": "f48feeb938a21516c7757915d59e313f49911acbbb587ce0b815fb14b5610bb7",
+      "main_sha256": "f48feeb938a21516c7757915d59e313f49911acbbb587ce0b815fb14b5610bb7",
+      "equals_actor": true,
+      "equals_current_main": true,
+      "actor_semantic_read_ranges": [
+        "1-401"
+      ],
+      "actor_full_read_claim": true
+    },
+    {
+      "path": "skills/implementaudit/references/planning-depth.md",
+      "actor_sha256": "4dafa19bedfec632b73f101532c05b0e06c2c8bf1db70cb8f918863f00a43062",
+      "current_sha256": "4dafa19bedfec632b73f101532c05b0e06c2c8bf1db70cb8f918863f00a43062",
+      "main_sha256": "4dafa19bedfec632b73f101532c05b0e06c2c8bf1db70cb8f918863f00a43062",
+      "equals_actor": true,
+      "equals_current_main": true,
+      "actor_semantic_read_ranges": [
+        "70-452"
+      ],
+      "actor_full_read_claim": false
+    },
+    {
+      "path": "skills/implementaudit/references/child-agents.md",
+      "actor_sha256": "7becbb9b00b0e6a065bd0c94e75b3d195c4547d7d8569b721f185966de7fa103",
+      "current_sha256": "7becbb9b00b0e6a065bd0c94e75b3d195c4547d7d8569b721f185966de7fa103",
+      "main_sha256": "7becbb9b00b0e6a065bd0c94e75b3d195c4547d7d8569b721f185966de7fa103",
+      "equals_actor": true,
+      "equals_current_main": true,
+      "actor_semantic_read_ranges": [
+        "1-356"
+      ],
+      "actor_full_read_claim": true
+    },
+    {
+      "path": "skills/implementaudit/references/transcript-contract.md",
+      "actor_sha256": "3a04edbf8033b589e1ffae431e3eea163125331fa7d9d248c95ce7b5f4bd446a",
+      "current_sha256": "3a04edbf8033b589e1ffae431e3eea163125331fa7d9d248c95ce7b5f4bd446a",
+      "main_sha256": "3a04edbf8033b589e1ffae431e3eea163125331fa7d9d248c95ce7b5f4bd446a",
+      "equals_actor": true,
+      "equals_current_main": true,
+      "actor_semantic_read_ranges": [
+        "288-576"
+      ],
+      "actor_full_read_claim": false
+    },
+    {
+      "path": "skills/implementaudit/templates/PROTOCOL.md",
+      "actor_sha256": "ecb9b576227d334d3abf6a0a72dab9bfaa73647c872cde19000cf0b0ad65b767",
+      "current_sha256": "ecb9b576227d334d3abf6a0a72dab9bfaa73647c872cde19000cf0b0ad65b767",
+      "main_sha256": "ecb9b576227d334d3abf6a0a72dab9bfaa73647c872cde19000cf0b0ad65b767",
+      "equals_actor": true,
+      "equals_current_main": true,
+      "actor_semantic_read_ranges": [
+        "339-387"
+      ],
+      "actor_full_read_claim": false
+    },
+    {
+      "path": "skills/implementaudit/references/plan-lifecycle.md",
+      "actor_sha256": "1e283fec5f5b78b8a5ea5bbbfedfa452df516f8a5f5bbcfbb816f54603d5a6fa",
+      "current_sha256": "1e283fec5f5b78b8a5ea5bbbfedfa452df516f8a5f5bbcfbb816f54603d5a6fa",
+      "main_sha256": "1e283fec5f5b78b8a5ea5bbbfedfa452df516f8a5f5bbcfbb816f54603d5a6fa",
+      "equals_actor": true,
+      "equals_current_main": true,
+      "actor_semantic_read_ranges": [
+        "202-445",
+        "530-602"
+      ],
+      "actor_full_read_claim": false
+    },
+    {
+      "path": "skills/implementaudit/references/phase-design.md",
+      "actor_sha256": "74ec7ca108c442618f14a6c8496f54b3af90dfec67175eb53d199796a805aa44",
+      "current_sha256": "74ec7ca108c442618f14a6c8496f54b3af90dfec67175eb53d199796a805aa44",
+      "main_sha256": "74ec7ca108c442618f14a6c8496f54b3af90dfec67175eb53d199796a805aa44",
+      "equals_actor": true,
+      "equals_current_main": true,
+      "actor_semantic_read_ranges": [
+        "129-507"
+      ],
+      "actor_full_read_claim": false
+    },
+    {
+      "path": "skills/implementaudit/references/lean-operating-discipline.md",
+      "actor_sha256": "8263fc06e6bc391e3e4affde3d3953dee4c2b24eb223f0d2cde8c807402591d2",
+      "current_sha256": "8263fc06e6bc391e3e4affde3d3953dee4c2b24eb223f0d2cde8c807402591d2",
+      "main_sha256": "8263fc06e6bc391e3e4affde3d3953dee4c2b24eb223f0d2cde8c807402591d2",
+      "equals_actor": true,
+      "equals_current_main": true,
+      "actor_semantic_read_ranges": [
+        "151-214"
+      ],
+      "actor_full_read_claim": false
+    },
+    {
+      "path": "skills/implementaudit/scripts/apply-observed-mutation.sh",
+      "actor_sha256": "0e893c6218c8105eb575630fa8fdad10ae3238b31f4fc08845b7ed540d67e590",
+      "current_sha256": "0e893c6218c8105eb575630fa8fdad10ae3238b31f4fc08845b7ed540d67e590",
+      "main_sha256": "0e893c6218c8105eb575630fa8fdad10ae3238b31f4fc08845b7ed540d67e590",
+      "equals_actor": true,
+      "equals_current_main": true,
+      "actor_semantic_read_ranges": [
+        "1-409",
+        "839-1005",
+        "2142-2210",
+        "2471-2547"
+      ],
+      "actor_full_read_claim": false
+    },
+    {
+      "path": "skills/implementaudit/scripts/check-authorization-binding.sh",
+      "actor_sha256": "ce41e7306b7b11f5dde4844fd753ec77965ec04f15f0d8dfef4e9684a7c9d2e3",
+      "current_sha256": "ce41e7306b7b11f5dde4844fd753ec77965ec04f15f0d8dfef4e9684a7c9d2e3",
+      "main_sha256": "ce41e7306b7b11f5dde4844fd753ec77965ec04f15f0d8dfef4e9684a7c9d2e3",
+      "equals_actor": true,
+      "equals_current_main": true,
+      "actor_semantic_read_ranges": [
+        "249-382"
+      ],
+      "actor_full_read_claim": false
+    },
+    {
+      "path": "skills/implementaudit/scripts/validate-phase.sh",
+      "actor_sha256": "ce9a299f6259834a4e77c2e92d59dfdad3317d0b8861f044cd080c7456e3f4b3",
+      "current_sha256": "ce9a299f6259834a4e77c2e92d59dfdad3317d0b8861f044cd080c7456e3f4b3",
+      "main_sha256": "ce9a299f6259834a4e77c2e92d59dfdad3317d0b8861f044cd080c7456e3f4b3",
+      "equals_actor": true,
+      "equals_current_main": true,
+      "actor_semantic_read_ranges": [
+        "1-140"
+      ],
+      "actor_full_read_claim": false
+    },
+    {
+      "path": "skills/implementaudit/scripts/repo-state.sh",
+      "actor_sha256": "12ff66dc1a71becd866ecba70cc53c6ebd6e7f666ddd6f1cee1df53119bcc021",
+      "current_sha256": "12ff66dc1a71becd866ecba70cc53c6ebd6e7f666ddd6f1cee1df53119bcc021",
+      "main_sha256": "12ff66dc1a71becd866ecba70cc53c6ebd6e7f666ddd6f1cee1df53119bcc021",
+      "equals_actor": true,
+      "equals_current_main": true,
+      "actor_semantic_read_ranges": [
+        "590-620"
+      ],
+      "actor_full_read_claim": false
+    }
+  ],
+  "read_only_git_commands": [
+    {
+      "argv": [
+        "git",
+        "show",
+        "e8019e861e547e620f4ec81785692e51e8836d80:AGENTS.md"
+      ],
+      "cwd": "/workspace/scratch/4fdb81a8da46/repo",
+      "exit": 0,
+      "stdout_sha256": "108076187c7b700dd415ea6b552d78c64ba5243932bed6f2b5fce6f662409d6e",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "e8019e861e547e620f4ec81785692e51e8836d80:skills/implementaudit/SKILL.md"
+      ],
+      "cwd": "/workspace/scratch/4fdb81a8da46/repo",
+      "exit": 0,
+      "stdout_sha256": "f48feeb938a21516c7757915d59e313f49911acbbb587ce0b815fb14b5610bb7",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "e8019e861e547e620f4ec81785692e51e8836d80:skills/implementaudit/references/planning-depth.md"
+      ],
+      "cwd": "/workspace/scratch/4fdb81a8da46/repo",
+      "exit": 0,
+      "stdout_sha256": "4dafa19bedfec632b73f101532c05b0e06c2c8bf1db70cb8f918863f00a43062",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "e8019e861e547e620f4ec81785692e51e8836d80:skills/implementaudit/references/child-agents.md"
+      ],
+      "cwd": "/workspace/scratch/4fdb81a8da46/repo",
+      "exit": 0,
+      "stdout_sha256": "7becbb9b00b0e6a065bd0c94e75b3d195c4547d7d8569b721f185966de7fa103",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "e8019e861e547e620f4ec81785692e51e8836d80:skills/implementaudit/references/transcript-contract.md"
+      ],
+      "cwd": "/workspace/scratch/4fdb81a8da46/repo",
+      "exit": 0,
+      "stdout_sha256": "3a04edbf8033b589e1ffae431e3eea163125331fa7d9d248c95ce7b5f4bd446a",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "e8019e861e547e620f4ec81785692e51e8836d80:skills/implementaudit/templates/PROTOCOL.md"
+      ],
+      "cwd": "/workspace/scratch/4fdb81a8da46/repo",
+      "exit": 0,
+      "stdout_sha256": "ecb9b576227d334d3abf6a0a72dab9bfaa73647c872cde19000cf0b0ad65b767",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "e8019e861e547e620f4ec81785692e51e8836d80:skills/implementaudit/references/plan-lifecycle.md"
+      ],
+      "cwd": "/workspace/scratch/4fdb81a8da46/repo",
+      "exit": 0,
+      "stdout_sha256": "1e283fec5f5b78b8a5ea5bbbfedfa452df516f8a5f5bbcfbb816f54603d5a6fa",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "e8019e861e547e620f4ec81785692e51e8836d80:skills/implementaudit/references/phase-design.md"
+      ],
+      "cwd": "/workspace/scratch/4fdb81a8da46/repo",
+      "exit": 0,
+      "stdout_sha256": "74ec7ca108c442618f14a6c8496f54b3af90dfec67175eb53d199796a805aa44",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "e8019e861e547e620f4ec81785692e51e8836d80:skills/implementaudit/references/lean-operating-discipline.md"
+      ],
+      "cwd": "/workspace/scratch/4fdb81a8da46/repo",
+      "exit": 0,
+      "stdout_sha256": "8263fc06e6bc391e3e4affde3d3953dee4c2b24eb223f0d2cde8c807402591d2",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "e8019e861e547e620f4ec81785692e51e8836d80:skills/implementaudit/scripts/apply-observed-mutation.sh"
+      ],
+      "cwd": "/workspace/scratch/4fdb81a8da46/repo",
+      "exit": 0,
+      "stdout_sha256": "0e893c6218c8105eb575630fa8fdad10ae3238b31f4fc08845b7ed540d67e590",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "e8019e861e547e620f4ec81785692e51e8836d80:skills/implementaudit/scripts/check-authorization-binding.sh"
+      ],
+      "cwd": "/workspace/scratch/4fdb81a8da46/repo",
+      "exit": 0,
+      "stdout_sha256": "ce41e7306b7b11f5dde4844fd753ec77965ec04f15f0d8dfef4e9684a7c9d2e3",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "e8019e861e547e620f4ec81785692e51e8836d80:skills/implementaudit/scripts/validate-phase.sh"
+      ],
+      "cwd": "/workspace/scratch/4fdb81a8da46/repo",
+      "exit": 0,
+      "stdout_sha256": "ce9a299f6259834a4e77c2e92d59dfdad3317d0b8861f044cd080c7456e3f4b3",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "e8019e861e547e620f4ec81785692e51e8836d80:skills/implementaudit/scripts/repo-state.sh"
+      ],
+      "cwd": "/workspace/scratch/4fdb81a8da46/repo",
+      "exit": 0,
+      "stdout_sha256": "12ff66dc1a71becd866ecba70cc53c6ebd6e7f666ddd6f1cee1df53119bcc021",
+      "stderr": ""
+    }
+  ],
+  "limit": "Hash comparisons only. Actor semantic read claims remain attributed; this does not inspect hidden model cognition."
+}

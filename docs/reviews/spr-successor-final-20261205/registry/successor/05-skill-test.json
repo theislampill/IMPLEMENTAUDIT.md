@@ -1,0 +1,18 @@
+{
+  "name": "05-skill-test",
+  "command": [
+    "bash",
+    "tests/skill-bootstrap-budget.test.sh"
+  ],
+  "started_utc": "2026-12-05T17:01:11.648271+00:00",
+  "exit": 0,
+  "seconds": 1.282,
+  "log": "/tmp/spr-successor-20261205/reviews/registry/successor/05-skill-test.log",
+  "bytes": 793,
+  "sha256": "c0e4d78d98aacc041a87122dc247452c6bd7eb5a2ea6d788b756cd66fd363715",
+  "tail": [
+    "bootstrap-control: mixed-owner",
+    "bootstrap-control: restored-complete-route",
+    "skill-bootstrap-budget.test: ok"
+  ]
+}

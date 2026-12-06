@@ -1,0 +1,275 @@
+{
+  "created_at_utc": "2026-12-05T21:00:37.870914+00:00",
+  "reader": "/root",
+  "role": "AMA receiving contributor/governor, not independent accepting reviewer",
+  "full_text": [
+    {
+      "path": "ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/REPORT_CORE.md",
+      "bytes": 21601,
+      "sha256": "cea4fb8a47fc5ce0ccc8afa3446b0da79f0221f6df44e0b2db44fd0459706675",
+      "read_scope": "full substantive text; numerical inventory identity remains custody only"
+    },
+    {
+      "path": "ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/RECONSTRUCT.md",
+      "bytes": 1701,
+      "sha256": "c23a05c6964ba311d1134143261d305b8f0acd4f76488f42ef5efde5c87d86fc",
+      "read_scope": "full substantive text; numerical inventory identity remains custody only"
+    },
+    {
+      "path": "ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/R18_SOURCE_ASSESSMENT.json",
+      "bytes": 39315,
+      "sha256": "92ab3b6c62b1f499931225ae6c7d48c941b5e53271efd35eab519eaefc49c417",
+      "read_scope": "full substantive text; numerical inventory identity remains custody only"
+    },
+    {
+      "path": "ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/R18_CASE_RECONCILIATION.json",
+      "bytes": 23855,
+      "sha256": "6a6bacbeb6dbd07bfdd05733f8859852f0c3c9ea2d073aac9f3cc2abf0a88fdb",
+      "read_scope": "full substantive text; numerical inventory identity remains custody only"
+    },
+    {
+      "path": "ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/evidence/r17_adversarial_final_s005/REVIEW_REPORT.md",
+      "bytes": 30883,
+      "sha256": "b5009d10de47df2f1cc30cf9414973467673353cf7bdb4e89f61b55fa9e6ec41",
+      "read_scope": "full substantive text; numerical inventory identity remains custody only"
+    },
+    {
+      "path": "ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/evidence/native/QUALITY_STANDARD.md",
+      "bytes": 18451,
+      "sha256": "4cf99ef9b9f82b3e00ccde6de18e0834bd2f31fb3fa50c6b98e61372097391e6",
+      "read_scope": "full substantive text; numerical inventory identity remains custody only"
+    },
+    {
+      "path": "ama-sources/S/expanded/AMA-S_r18_fidelity_001/REVIEW_REPORT.md",
+      "bytes": 30730,
+      "sha256": "d81e27b225b33c126c3621add5d78e771141bb520752d060014f36582d060920",
+      "read_scope": "full substantive text; numerical inventory identity remains custody only"
+    },
+    {
+      "path": "ama-sources/S/expanded/AMA-S_r18_fidelity_001/PRIMARY_ACCESS.json",
+      "bytes": 2407,
+      "sha256": "e8f1604e2d21d913f427bd624232b8d941e1225f0ed72a3f0538da27e8383ef5",
+      "read_scope": "full substantive text; numerical inventory identity remains custody only"
+    },
+    {
+      "path": "ama-sources/S/expanded/AMA-S_r18_fidelity_001/EXPOSURE_AND_INDEPENDENCE.json",
+      "bytes": 2770,
+      "sha256": "73ad0d29cc7ee956eb287c027d181b3b7072733cc506b49f4e922cbca5cc97fa",
+      "read_scope": "full substantive text; numerical inventory identity remains custody only"
+    },
+    {
+      "path": "ama-sources/S/expanded/AMA_R18_DISTINCT_WHOLE_ADVERSARIAL_REVIEW_001/REVIEW_REPORT.md",
+      "bytes": 48488,
+      "sha256": "c9364bb65f43e46189ce8f2ededfeac1eebed15a49b644e37fa1d0ac24d93212",
+      "read_scope": "full substantive text; numerical inventory identity remains custody only"
+    },
+    {
+      "path": "ama-sources/S/expanded/AMA_R18_DISTINCT_WHOLE_ADVERSARIAL_REVIEW_001/PRIMARY_ACCESS.json",
+      "bytes": 3465,
+      "sha256": "9073e839b6724ce17db295b206ad1d0de8f9494471edb532ca5f8b57c7d52413",
+      "read_scope": "full substantive text; numerical inventory identity remains custody only"
+    },
+    {
+      "path": "ama-sources/S/expanded/AMA_R18_DISTINCT_WHOLE_ADVERSARIAL_REVIEW_001/EXPOSURE_AND_REUSE.json",
+      "bytes": 8129,
+      "sha256": "7d3f038d2e19868fd043a1ce61253e36fc64c3207ce8c94beb16592c9a3a4ddf",
+      "read_scope": "full substantive text; numerical inventory identity remains custody only"
+    },
+    {
+      "path": "ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/FILE_ROLES.json",
+      "bytes": 2647,
+      "sha256": "32272eaa00b8f7b99438f2caf9d714927e8e5cf1759668fe975e18410cbb0058",
+      "read_scope": "Full text received by root. Contributor evidence remains attributed; no independent accepting role inferred."
+    },
+    {
+      "path": "ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/R18_INTEGRATION_OWNER.json",
+      "bytes": 6080,
+      "sha256": "830c5b17ca4cfd13a1978c9499fc419c543e680b8b53233a7a8d733d2b0ebacf",
+      "read_scope": "Full text received by root. Contributor evidence remains attributed; no independent accepting role inferred."
+    },
+    {
+      "path": "records/l1/REPORT.md",
+      "bytes": 32457,
+      "sha256": "639bed0ac10cb1486d1520a6fb37cd61471c9ea90031ca79ca37f5d51e523ab1",
+      "read_scope": "Full text received by root. Contributor evidence remains attributed; no independent accepting role inferred."
+    },
+    {
+      "path": "records/l2/L2-findings.md",
+      "bytes": 29328,
+      "sha256": "b3cec5781cbd261d89b58ce3260a12f7a7207364ea78c07d952bbf1e14fe72f2",
+      "read_scope": "Full text received by root. Contributor evidence remains attributed; no independent accepting role inferred."
+    },
+    {
+      "path": "records/l2/READING-AND-LIMITS.md",
+      "bytes": 6979,
+      "sha256": "a1bbcd853186848b8b2a5e76e1f1cb44c462a3e7239991063c6470468df33f57",
+      "read_scope": "Full text received by root. Contributor evidence remains attributed; no independent accepting role inferred."
+    },
+    {
+      "path": "records/l3/L3-source-receiving-report.md",
+      "bytes": 29864,
+      "sha256": "699b77e6b05676a40fd020c48bb592ff01b46354abf11ece3da156f70d4e8511",
+      "read_scope": "Full text received by root. Contributor evidence remains attributed; no independent accepting role inferred."
+    },
+    {
+      "path": "records/observations/ROOT-ADJUDICATION.md",
+      "bytes": 8309,
+      "sha256": "4cc535c98493c90809e85fb7911e1fd879bb48b3d3414d45e89bf1d987bbca43",
+      "read_scope": "Full text received by root. Contributor evidence remains attributed; no independent accepting role inferred."
+    },
+    {
+      "path": "records/observations/receiving-join/OBSERVATION.md",
+      "bytes": 9485,
+      "sha256": "37d015a50721831bac141ee838de7c52db3d18e796b726c49ed7175ebdc5f4b8",
+      "read_scope": "Full text received by root. Contributor evidence remains attributed; no independent accepting role inferred."
+    },
+    {
+      "path": "records/observations/receiving-join/READ_LOG.json",
+      "bytes": 22024,
+      "sha256": "98586e5659beaa3d118eebb85a14e929e81116a3160f94b95efda38c6e031e64",
+      "read_scope": "Full text received by root. Contributor evidence remains attributed; no independent accepting role inferred."
+    },
+    {
+      "path": "records/observations/memory-use/OBSERVATION.md",
+      "bytes": 14675,
+      "sha256": "3293527bd8cb904b652dea9efd8ebd636f1a14c48410f1d992db8bd5ddae3bc6",
+      "read_scope": "Full text received by root. Contributor evidence remains attributed; no independent accepting role inferred."
+    },
+    {
+      "path": "records/observations/memory-use/READ_LOG.json",
+      "bytes": 14077,
+      "sha256": "2b3d5c85c7dd9f9af14a45d59c52667d41ed03aa59bdca6fdc2c83e7eb967f7c",
+      "read_scope": "Full text received by root. Contributor evidence remains attributed; no independent accepting role inferred."
+    },
+    {
+      "path": "records/synthesis/groups/REPORT.md",
+      "bytes": 24841,
+      "sha256": "c48e56007b7e9ba09a6620daa757b8a195ee17f89f7713bcf880b014305bd958",
+      "read_scope": "Complete sealed contributor narrative received by root; original authored conclusions remain subject to fresh independent adversarial challenge."
+    },
+    {
+      "path": "records/synthesis/memory/REPORT.md",
+      "bytes": 32328,
+      "sha256": "1bbc55ead64b7d54ad8785963b15e77b95e7666a17d1ba693e2973d9ddaa5a9f",
+      "read_scope": "Complete sealed contributor narrative received by root; original authored conclusions remain subject to fresh independent adversarial challenge."
+    },
+    {
+      "path": "records/synthesis/attribution/ATTRIBUTION-RECEIVING.md",
+      "bytes": 37670,
+      "sha256": "973d405f3aaff69778b27fd71a45360fb61b4841de43737e82b7d182d05f4770",
+      "read_scope": "Full narrative received in three bounded contiguous character ranges; complete scientific and native assessment scope with limitations. Does not imply fresh root read of every7.6MB disposition field."
+    },
+    {
+      "path": "records/independent/synthesis/REPORT.md",
+      "bytes": 28798,
+      "sha256": "8c3c3520256d46fb0199c051c6c8bb54a78b78b1d039cc608a6d8e8c996eee11",
+      "received_at_utc": "2026-12-05T23:43:50.838064+00:00",
+      "scope": "Complete28742-character independent interim report read in bounded intervals0:9000,9000:20000,20000:end; source-exposed independent judgments attributed, not fresh root reading of every underlying argument."
+    },
+    {
+      "path": "records/independent/synthesis/FINDINGS.json",
+      "bytes": 12888,
+      "sha256": "e1f25b801375d24bddccd2734b2b3022ca37b75a75350c2463912aedc8ed0bd2",
+      "received_at_utc": "2026-12-05T23:43:50.838064+00:00",
+      "scope": "Complete2finding contracts,3evidence obligations,5dismissed leads; root receives full review meanings and scope limits."
+    },
+    {
+      "path": "records/observations/current-workflow/workbench/HANDOVER-RESULT.md",
+      "bytes": 10115,
+      "sha256": "11bac6bd8ad9959f84e3c5e445c61dd453743be604ab7148e1907fe3ba1983ed",
+      "received_at_utc": "2026-12-05T23:43:50.838064+00:00",
+      "scope": "Complete actual actor report; not independent judgment or direct root cognition of all54raw command records."
+    },
+    {
+      "path": "records/observations/current-workflow/workbench/evidence/observations.json",
+      "bytes": 4902,
+      "sha256": "245aad12f641459978e705065b479f4634a04907fae16c3df5324238e6a27ab7",
+      "received_at_utc": "2026-12-05T23:43:50.838064+00:00",
+      "scope": "Complete4adverse/instrument/source-status observations; preserved without native repair or all-green promotion."
+    },
+    {
+      "path": "records/independent/eaose/CORRECTION-VERIFICATION.json",
+      "bytes": 10256,
+      "sha256": "ae981fc8afac28aee089447bcffaa071516bd61c233fe440753cf68f18035353",
+      "received_at_utc": "2026-12-05T23:43:50.838064+00:00",
+      "scope": "Complete12checks and two documentary judgments; current index records later verification without rewriting original sealed subjects."
+    },
+    {
+      "path": "records/independent/eaa/current-addendum/CURRENT-SOURCE-AND-BWP.md",
+      "bytes": 13178,
+      "sha256": "f95f6fce69d7335821f6d3db2cdee904eec9f96cfc2cd4f94fbd0c59570b3b93",
+      "received_at_utc": "2026-12-05T23:55:10.630258+00:00",
+      "scope": "Complete13160-character sealed current-source/BWP narrative. The reviewer direct trace is attributed; root did not repeat BWP process probes or all30owner comparisons."
+    },
+    {
+      "path": "records/independent/eaa/workflow-adjudication/REPORT.md",
+      "bytes": 18178,
+      "sha256": "19f8cb29866a7e2208b9c2a5ffe7212a761e74bce778c0ea44d5dfe01dc27074",
+      "received_at_utc": "2026-12-05T23:55:10.630258+00:00",
+      "scope": "Complete sealed18178-byte report. Actual full54-command review is attributed to the independent reviewer; root receives all requirements,75/69 contract, adverse events, timing and continuity ambiguity, with no accepting act."
+    },
+    {
+      "path": "records/independent/eaose-workflow-adjudication/REPORT.md",
+      "bytes": 30135,
+      "sha256": "a05b0a489882c5acbcb477d896f45e2428deb495d91f8de6274dadcae16839f7",
+      "received_at_utc": "2026-12-05T23:58:46.114131+00:00",
+      "scope": "Complete30115-character successor narrative read in0:15000 and15000:end; first-part hash unchanged. Report was written but final successor seal still pending at this reading. Receives bounded semantic/duty/authority decisions,10supported criteria/1unmet timing/1limited retention, all adverse and custody limits; no complete typed-native-return chain, new scientific result, native defect or accepting act."
+    },
+    {
+      "path": "records/independent/synthesis/workflow-adjudication/REPORT.md",
+      "bytes": 22031,
+      "sha256": "8cdca99dae0fbfc8944727cfa6391afad7ed56e22a8963e9f68b2b31e6bf196b",
+      "received_at_utc": "2026-12-06T00:07:50.394049+00:00",
+      "scope": "Complete independent synthesis workflow successor narrative received. O01 bounded minimum supported; all-criteria pass withheld, typo timing and adverse/custody limits preserved. Full raw peer receiving is attributed with exact source/custody reuse; no new science, native repair or acceptance."
+    }
+  ],
+  "partial": [
+    {
+      "path": "ama-sources/S/expanded/AMA-S_r18_fidelity_001/READ_MASK.json",
+      "sha256": "7cdf857c901a5560376f9bbc901dd4bb97d452c5fc98486b6d0e562485d9a0f8",
+      "read_scope": "complete non-payload fields; full explicit scopes, qualifications, exposure and truncation/recovery; repetitive per-payload inventory separately hash verified"
+    },
+    {
+      "path": "ama-sources/S/expanded/AMA_R18_DISTINCT_WHOLE_ADVERSARIAL_REVIEW_001/READ_MASK.json",
+      "sha256": "4b381959013cfbd873fb584475d3b6d2c7208ecea7eaa3a6ddfe73ab8064ff6d",
+      "read_scope": "complete non-payload fields; full explicit scopes, qualifications, exposure and truncation/recovery; repetitive per-payload inventory separately hash verified"
+    },
+    {
+      "path": "ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/MEMORY_FRONTIER_OWNER.json",
+      "sha256": "00bf4f7713df8b46fd33c4f9a56b6fb4665257211ff5ea17668b7bc3524ea24d",
+      "read_scope": "complete rule, principle, r18 current scope, two changed forward records and two added reverse records, old current negatives and corresponding exact predecessor; other827 equality only pending substantive register lane",
+      "comparison_receipt": "memory-predecessor-comparison.json"
+    }
+  ],
+  "not_claimed": [
+    "All generated 12.9MB REPORT.md cognized",
+    "All 7448 historical bindings freshly read",
+    "Primary publication requalification",
+    "Historical producer replay",
+    "Target adequacy from archive or equality checks",
+    "Independent acceptance"
+  ],
+  "structured_receiving": [
+    {
+      "path": "records/synthesis/root-views/receipt.json",
+      "read_scope": "All983 distinct scoped prose strings of the16claim/24tension/24counterexample registers, complete10parts, plus all core memberships/side associations/property and case links/flags and full14 early memory cases.3669 short IDs/locators mechanically retained; no raw-repetition reading claim.",
+      "exact_occurrence_map": "records/synthesis/root-views/prose-dictionary.json",
+      "exact_structures": "records/synthesis/root-views/exact-structures.json"
+    },
+    {
+      "path": "ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/current/EVOLVED_AMA_COMPOSITION_MODEL.json",
+      "read_scope": "All40 nodes, all63 original AMA-ME001–AMA-ME063 edges and complete non-node/non-edge top-level meanings, revision annotations and scope limits. First28 original edges received before compaction; ME029–045 in a4628d, ME046–063 plus complete top-level in761e05. Attribution and memory added-edge receiving is delegated and will be joined through their exact masks.",
+      "uncredited_occurrences": "An initial prefix query also selected AMA-MEM rows and truncated after visible ME028 (a94fd7); next full63 display was context-truncated and earns no credit. Bounded recovered views supply the outstanding original-edge reading."
+    },
+    {
+      "path": "ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/current/EVOLVED_AMA_COMPOSITION_QUESTION_ADJUDICATION.json",
+      "read_scope": "All16 core questions and guards/cheap paths originally received; re-received the16 cores in e0c85e. Complete revision annotation tails received by separately exposed groups contributor, not credited to root without its final join."
+    },
+    {
+      "path": "records/synthesis/COMPLETE-MODEL-READING-JOIN.json",
+      "read_scope": "Exact union of previously recorded cognitive source-reading masks:262unique edges,268occurrences, actual six overlaps. Mechanical comparison grants no fresh semantic credit."
+    }
+  ],
+  "review_boundary": "Root synthesis analysis and278aggregate are receiving authorship. All consequential adequacy/NO_CHANGE outcomes require fresh independent adversarial challenge under the owner addendum. Limited constructed observations do not make pending semantic rows terminal.",
+  "updated_at_utc": "2026-12-06T00:07:50.394049+00:00"
+}

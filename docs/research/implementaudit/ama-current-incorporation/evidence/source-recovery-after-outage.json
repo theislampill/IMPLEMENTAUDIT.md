@@ -1,0 +1,78 @@
+{
+  "scope": "Restore exact source bytes after temporary-filesystem loss; no repeated semantic receiving or science",
+  "time": "2026-12-05T23:09:13.162853+00:00",
+  "archives": [
+    {
+      "key": "L1",
+      "source": "/workspace/scratch/4fdb81a8da46/upload/EVOLVED_COHORT_B_MILESTONE0004_AMA-L1_20261111T042703Z.zip",
+      "sha256": "ef1b2a1ac2e63b47786b19785ca785472529565fd4ef86c8365958ffb2c46f4b",
+      "bytes": 8079193,
+      "extracted": {
+        "members": 256,
+        "bytes": 57916080
+      }
+    },
+    {
+      "key": "L2",
+      "source": "/workspace/scratch/4fdb81a8da46/upload/EVOLVED_COHORT_B_MILESTONE0006_AMA-L2_20261111T072137Z.zip",
+      "sha256": "a162c805f6366a1cdbf7fd3955ef2ed45cb61ee7228d3fa4309ff85911628800",
+      "bytes": 5070366,
+      "extracted": {
+        "members": 204,
+        "bytes": 49581947
+      }
+    },
+    {
+      "key": "L3",
+      "source": "/workspace/scratch/4fdb81a8da46/upload/EVOLVED_COHORT_B_MILESTONE0009_AMA-L3_20261111T085501Z.zip",
+      "sha256": "40f4acf59b20cc663c4b48aea2b1a2d5daf88bd1cc451186267faa96b67cfc01",
+      "bytes": 22996216,
+      "extracted": {
+        "members": 391,
+        "bytes": 64462599
+      }
+    },
+    {
+      "key": "S",
+      "source": "/workspace/scratch/4fdb81a8da46/upload/EVOLVED_COHORT_A_MILESTONE_AMA-S_QUALIFIED_r18_A002_20261113(1).zip",
+      "sha256": "d322eea12be5a1ec1f2401cc86549d2a87d9697b1ec9612479ccc080005727a7",
+      "bytes": 17453365,
+      "extracted": {
+        "members": 52,
+        "bytes": 23486411
+      }
+    },
+    {
+      "source": "/tmp/ama-4fdb81a8da46/ama-sources/S/complete_packets/AMA-S_r18_fidelity_001.zip",
+      "sha256": "eafc046883441e2ef06cd3367d07e6ebbbc54a642cc52e5f2545dcf25368c8db",
+      "extracted": {
+        "members": 61,
+        "bytes": 11136475
+      }
+    },
+    {
+      "source": "/tmp/ama-4fdb81a8da46/ama-sources/S/complete_packets/AMA_R18_DISTINCT_WHOLE_ADVERSARIAL_REVIEW_001.zip",
+      "sha256": "4575c29708f27d23fe6ccdafa34def2d1864a1381c0820b4e2888fa7de19dc40",
+      "extracted": {
+        "members": 63,
+        "bytes": 2983136
+      }
+    },
+    {
+      "source": "/tmp/ama-4fdb81a8da46/ama-sources/S/complete_packets/AMA_S_R18_A002_CUSTODY_RECEIPTS.zip",
+      "sha256": "676b1be431ee7794d5fefc03c2633b2c16234652d8ce1484e447b368ebdd7950",
+      "extracted": {
+        "members": 5,
+        "bytes": 11866
+      }
+    },
+    {
+      "source": "/tmp/ama-4fdb81a8da46/ama-sources/S/complete_packets/AMA_S_R18_A002_WHOLE_AUTHOR.zip",
+      "sha256": "5d7954e9ca9ec48b783b381915f6f39746831d88b49cffe054a8803e01b26007",
+      "extracted": {
+        "members": 335,
+        "bytes": 244484732
+      }
+    }
+  ]
+}

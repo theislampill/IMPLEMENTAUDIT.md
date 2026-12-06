@@ -1,0 +1,154 @@
+{
+  "status": "EXACT_DECLARED_REVIEW_SCOPE_NOT_BLANKET_INHERITED_CREDIT",
+  "reviewer": "/root/ama_independent_emas_challenge",
+  "source_exposed": true,
+  "full_read": [
+    {
+      "path": "repo/AGENTS.md",
+      "scope": "Full document text received; research authorship/execution not inherited"
+    },
+    {
+      "path": "ama-launch/AMA-Standalone-Executor-Commission.md",
+      "scope": "Full document text received; research authorship/execution not inherited"
+    },
+    {
+      "path": "ama-launch/AMA-Independent-Final-Review.md",
+      "scope": "Full document text received; research authorship/execution not inherited"
+    },
+    {
+      "path": "records/ADVERSARIAL-CHALLENGE.md",
+      "scope": "Full document text received; research authorship/execution not inherited"
+    },
+    {
+      "path": "records/receipts/OWNER-ADVERSARIAL-DIRECTIVE.md",
+      "scope": "Full document text received; research authorship/execution not inherited"
+    },
+    {
+      "path": "records/l2/L2-findings.md",
+      "scope": "Full document text received; research authorship/execution not inherited"
+    },
+    {
+      "path": "records/l2/existing-consumer-evidence.json",
+      "scope": "Full document text received; research authorship/execution not inherited"
+    },
+    {
+      "path": "records/l2/existing-consumer-cases.log",
+      "scope": "Full document text received; research authorship/execution not inherited"
+    },
+    {
+      "path": "records/coordination/bwp-7446476959.json",
+      "scope": "Full document text received; research authorship/execution not inherited"
+    },
+    {
+      "path": "records/independent/spr-applicability/SPR-APPLICABILITY-REVIEW.md",
+      "scope": "Full document text received; research authorship/execution not inherited"
+    },
+    {
+      "path": "records/synthesis/attribution/ATTRIBUTION-RECEIVING.md",
+      "scope": "Full document text received; research authorship/execution not inherited"
+    },
+    {
+      "path": "records/independent/emas/consumer-crosscheck/CROSSCHECK.json",
+      "scope": "Full document text received; research authorship/execution not inherited"
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/research/AMA-L2/r1/REQUALIFICATION_REPORT.md",
+      "scope": "Full document text received; research authorship/execution not inherited"
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/REVIEW_REPORT.md",
+      "scope": "Full document text received; research authorship/execution not inherited"
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/adversarial/r1/REVIEW_REPORT.md",
+      "scope": "Full document text received; research authorship/execution not inherited"
+    }
+  ],
+  "selected_data_receiving": [
+    {
+      "path": "records/l2/L2-76-identity-matrix.json",
+      "scope": "All76 individual identity/name, original and selected scientific disposition, interpretation, mechanism, guards, actor/authority, postcondition, source IDs, criticism, historical prepared disposition/rationale, current judgment/cases, profile IDs, action/disposition/reason, property limit, residual, trigger and cheap path. No claim to reread every repeated nested citation or full historical9MB carrier. Faithful selected input projection retained."
+    },
+    {
+      "path": "records/l2/current-evidence-profiles.json",
+      "scope": "All11 unique owner, consumer, guard, proof and evidence-kind profiles; source citations inspected where relevant. Hashes rebound to current exact native bytes instead of inherited base assumptions."
+    },
+    {
+      "path": "records/l2/semantic-read-mask.json",
+      "scope": "Scope/exposure, launch/milestone context, native target/historical read scopes, GitHub capture summaries, executed evidence and explicit limits. Contributor203-object catalog not independently semantically reread; its availability/read credit not inherited."
+    },
+    {
+      "path": "records/synthesis/attribution/native-owner-assessments.json",
+      "scope": "All15 unique native profile IDs, titles, dispositions, producer/carrier/consumer, evidence/reason, discriminators, boundaries and residuals. Repeated nested evidence not claimed independently complete."
+    },
+    {
+      "path": "records/synthesis/attribution/attribution-416-dispositions.json",
+      "scope": "Top metadata, full first endpoint and first orientation; for all152 EMAS forward/reverse orientations actual receiving-use and all distinct same-task guard/residual/countercontrol values, with complete bounded-negative interpretations. Repeated exact values semantically deduplicated across the four bounded output batches. Not full416 source records or new research. Other endpoints received only through the full attribution report and15 native profiles."
+    },
+    {
+      "path": "records/synthesis/attribution/independent-challenge-targets.json",
+      "scope": "Top metadata, first endpoint/orientation, all8 important discriminators; relevant all152 orientation meanings received from the actual disposition ledger rather than claiming full target-file reading."
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/fidelity/r1/REVIEW_RECEIPT.json",
+      "scope": "Semantic declaration, scientific scope, disposition, next action and qualification authority fields"
+    },
+    {
+      "path": "ama-sources/L2/payload/cohort_b_work/reviews/AMA-L2/adversarial/r1/REVIEW_RECEIPT.json",
+      "scope": "Semantic declaration, scientific scope, disposition, next action and qualification authority fields"
+    },
+    {
+      "path": "Both L2 final READ_MASK.json files",
+      "scope": "Scope, deduplication, semantic-reading attestation, truncations, exclusions and continuity fields; not all primary source bodies"
+    },
+    {
+      "path": "Both L2 final SOURCE_MASK.json files",
+      "scope": "All top counts and qualification/access summary plus exact source014 record; complete reports supply the source limitations. No claim of all58 per-source records independently reread."
+    }
+  ],
+  "own_native_source_scopes": {
+    "repo/skills/implementaudit/SKILL.md": "full",
+    "repo/skills/audit-state/SKILL.md": "full",
+    "repo/skills/audit-assess/SKILL.md": "full",
+    "repo/skills/audit-implement/SKILL.md": "full",
+    "repo/skills/audit-andon/SKILL.md": "full",
+    "repo/skills/implementaudit/scripts/validate-audit-implement-return.py": "full",
+    "repo/skills/implementaudit/references/work-graph-contract.md": "full",
+    "repo/skills/implementaudit/references/child-agents.md": "full1–356; truncated tail separately recovered330–356",
+    "repo/skills/implementaudit/references/continuity.md": "full1–351; first section separately recovered1–55",
+    "repo/skills/implementaudit/references/planning-depth.md": "70–453; headings survey elsewhere, not full-file semantic credit",
+    "repo/skills/implementaudit/references/phase-design.md": "195–550 including complete applicable conditional/composition section352–507",
+    "repo/skills/implementaudit/references/transcript-contract.md": "288–510",
+    "repo/skills/implementaudit/references/audit-playbook.md": "145–235 and301–347 plus headings survey",
+    "repo/skills/implementaudit/references/plan-lifecycle.md": "1–110,157–402,446–523",
+    "repo/scripts/work-graph-completion.py": "238–566 full applicable CompletionContract class sections",
+    "repo/skills/implementaudit/scripts/compile-work-graph.py": "2825–2905,3200–3388,3380–3485; actual completion overlay, bounded selection, frontier, drift and JOIN source",
+    "repo/tests/r53-dag-cases.py": "Own full inherited evidence record/raw log; actual test-source semantic scopes separately attributed to bounded supporting child in CROSSCHECK.json, not relabeled as own full-file read",
+    "repo/tests/work-graph-completion-cases.py": "Supporting child producer/fixture inspection only; exact bytes verified by this reviewer",
+    "repo/tests/native-work-graph-cases.py": "Supporting child producer/fixture inspection only; exact bytes verified by this reviewer",
+    "repo/scripts/operational-evidence.py": "Exact identity only; no own full semantic reading",
+    "repo/scripts/check-auto-loom-coverage.py": "Exact identity only; no own full semantic reading",
+    "repo/scripts/work-graph-continuity-transport.py": "Exact identity only; no own full semantic reading"
+  },
+  "supporting_child": {
+    "path": "records/independent/emas/consumer-crosscheck/CROSSCHECK.json",
+    "reviewer": "/root/ama_independent_emas_challenge/emas_consumer_crosscheck",
+    "scope": "Bounded source crosscheck,9-case exact applicability and all4 SPR instruction diffs; own explicit read mask. No fresh experiments or accepting act."
+  },
+  "truncation_and_failure_handling": [
+    "Several broad combined outputs were truncated; their repeated tails were not credited. Missing commission/science-review/reference sections were separately recovered at exact bounded ranges.",
+    "Initial verbose matrix output was replaced by complete small batches of selected all76 core fields. No unseen nested history credited.",
+    "The post-compaction first sed used an incorrect .agents path and failed; no reading credited. Correct repo/skills path then used.",
+    "A broad pre-compaction compiler/test read had no surviving visible output and receives no own credit; the actual JOIN region3380–3485 was freshly read. Child exact test scopes are attributed."
+  ],
+  "not_done": [
+    "Fresh external primary-source research",
+    "Scientific source experiment reproduction",
+    "All416 attribution-record semantic rereading",
+    "All203 L2 source object rereading",
+    "BWP adverse probe reproduction or repair",
+    "New native/host product execution or canonical run",
+    "Native audit-assess/governor invocation",
+    "Entitled owner acceptance or commission closure"
+  ]
+}

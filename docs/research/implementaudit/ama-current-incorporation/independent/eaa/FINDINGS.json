@@ -1,0 +1,232 @@
+{
+  "schema": "ama.independent-eaa-material-findings.v1",
+  "reviewer": "/root/ama_independent_eaa_challenge",
+  "state": "PRE_OBSERVATION_NOT_ACCEPTANCE",
+  "findings": [
+    {
+      "id": "EAA-I01",
+      "Finding title": "Operational revocation requires an observed governor-to-dispatch join",
+      "Category": "Correctness/Bugs",
+      "Disposition": "NEEDS_SCOPE_CORRECTION; ACTUAL_GOVERNOR_OBSERVATION_PENDING",
+      "Evidence": [
+        "N-PROTOCOL",
+        "N-AUTH",
+        "N-STATEVALID",
+        "N-PHASEVALID",
+        "N-MUTATOR",
+        "T-AUTH",
+        "P-GOVERNOR"
+      ],
+      "Impact": "Current row040 can be read as effective continuation control although the admitted revoked state and old valid phase still permit a direct lower-layer effect. Rows004/013/019/022/067 share affected boundaries.",
+      "Effort": "Small receiving-scope correction and one shared bounded ordinary workflow; no new native mechanism is yet warranted.",
+      "Risk": "Calling the isolated mutator a complete authorization path would overclaim; calling this a proven governor defect would also overclaim.",
+      "Confidence": "High for actual checker/mutator split; actual correct-governor behavior remains unobserved.",
+      "Fix sketch / implementation route": "State the procedural join in existing row040/residual; root dispatches the neutral alpha/beta late-return workflow after source applicability comparison, then independently judge full outputs.",
+      "Repair class": "instrument/acceptance defect",
+      "Repair class interpretation": "Closed-enumeration routing for the lead; a no-change or rejected outcome is not relabeled a demonstrated defect.",
+      "Owner/source": "Current EAA receiving owner; native governor/PROTOCOL authorization and phase/effect owners only if a real route defect emerges.",
+      "Acceptance criteria": [
+        "Current grants govern actual dispatch at the selected ordinary boundary.",
+        "Alpha withdrawal received before effect leaves alpha unchanged.",
+        "Beta independent grant yields actual native-route effect/readback.",
+        "Actual late alpha return cannot restore withdrawn grant.",
+        "All other currentness/host/physical limits remain explicit."
+      ],
+      "Verification": "P08 active admission0; P09 revoked denial1; P09-structure valid root0; P10 COMMITTED0 and actual ABCDE→NEXT. Full artifacts retained.",
+      "Rollback / Plan Closure": "No product change. Preserve this pre-observation result and add later adjudication without erasing P05/P10.",
+      "Rejected/deferred rationale when applicable": "Native protocol explicitly requires the governor authorization check, so no missing complete native rule or correct-governor failure is yet demonstrated. The missing evidence is the actual composition, not a universal inability proof.",
+      "Remaining risk": "Fresh ordinary workflow pending; new-main SPR applicability pending; later revocation races, active physical effects and host cancellation latency remain outside that observation.",
+      "Route": "reconcile"
+    },
+    {
+      "id": "EAA-I02",
+      "Finding title": "Selected local effect and interleaving controls survive actual adverse probes",
+      "Category": "Tests/Validation",
+      "Disposition": "ADEQUATE_BOUNDED_OPERATION; BROADER_INFERENCE_REJECTED",
+      "Evidence": [
+        "N-EFFECT",
+        "N-MUTATOR",
+        "T-MUTATION"
+      ],
+      "Impact": "Protects local result truth, replay and stale overwrite at the tested helper boundary without turning every action into a distributed transaction.",
+      "Effort": "Completed ten logical probe cases/eleven consumer invocations; no further duplicate local trial needed.",
+      "Risk": "Shared fixture/code origin and helper-routed-writer scope limit generalization.",
+      "Confidence": "High for the exact local outputs and target bytes.",
+      "Fix sketch / implementation route": "Retain current native controls and their narrow evidence; require actual external contract/readback for a different sink.",
+      "Repair class": "instrument/acceptance defect",
+      "Repair class interpretation": "Closed-enumeration routing for the lead; a no-change or rejected outcome is not relabeled a demonstrated defect.",
+      "Owner/source": "Effect/validation receiving owner; apply-observed-mutation and repo-state-comparison.",
+      "Acceptance criteria": [
+        "Legal local replacement remains possible.",
+        "Same-step replay and stale preimage cannot overwrite the tested later state.",
+        "Scope and required-fence failures preserve target.",
+        "No arbitrary external or recovery claim follows."
+      ],
+      "Verification": "P01/P03 commit; P02/P04/P06 refuse; P07 UNKNOWN without target effect.",
+      "Rollback / Plan Closure": "No product correction selected; retain all complete positive/adverse streams and fixture journals.",
+      "Rejected/deferred rationale when applicable": "An imagined universal failure does not justify weakening or replacing the effective local mechanism. Its non-authority scope remains intentional.",
+      "Remaining risk": "Noncooperating writers, remote APIs and service restoration are not exercised.",
+      "Route": "reconcile"
+    },
+    {
+      "id": "EAA-I03",
+      "Finding title": "Supplied graph selection and prose response rules do not prove host scheduling",
+      "Category": "Architecture/Tech Debt",
+      "Disposition": "NO_CHANGE_AT_SUPPLIED_FACT_SCOPE",
+      "Evidence": [
+        "N-GRAPH",
+        "N-CHILD",
+        "N-PLAN",
+        "S-GROUPS"
+      ],
+      "Impact": "Avoids promoting graph readiness/capacity or cheap-route scoring into executor availability, real downstream headroom, fairness or hard deadlines.",
+      "Effort": "Source inspection complete for selected admission/conflict/selection paths; no duplicate DAG campaign.",
+      "Risk": "Undeclared footprints or false capacity facts remain common-mode input risks.",
+      "Confidence": "High for inspected code semantics; no operational substrate performance inference.",
+      "Fix sketch / implementation route": "Keep exact supplied-fact and authority-NONE scope in EAA012/020/026/027 and related groups; investigate an actual omitted dependency if one emerges.",
+      "Repair class": "instrument/acceptance defect",
+      "Repair class interpretation": "Closed-enumeration routing for the lead; a no-change or rejected outcome is not relabeled a demonstrated defect.",
+      "Owner/source": "Work-graph/dispatch and planning receiving owners.",
+      "Acceptance criteria": [
+        "Source path ancestor and read/write conflict logic remains represented.",
+        "Actual host and downstream premises are separately established when a live claim needs them.",
+        "Direct/serial adequate paths remain allowed."
+      ],
+      "Verification": "Typed graph admission and selection code read; emitted authority NONE. No graph trial claimed by this reviewer.",
+      "Rollback / Plan Closure": "No product mutation; preserve qualified scope and sibling ownership.",
+      "Rejected/deferred rationale when applicable": "The source already distinguishes projection from authority. A missing broad scheduling experiment is not itself a defect.",
+      "Remaining risk": "Host/resource correspondence, hidden dependencies and runtime responsiveness remain claim-specific unknowns.",
+      "Route": "reconcile"
+    },
+    {
+      "id": "EAA-I04",
+      "Finding title": "Exploratory revocation stimulus and fixture-authoring failure remain visible",
+      "Category": "Tests/Validation",
+      "Disposition": "STIMULUS_LIMIT_RECORDED_AND_BOUNDED_REPAIR_COMPLETED",
+      "Evidence": [
+        "T-MUTATION",
+        "T-AUTH",
+        "N-STATEVALID",
+        "P-GOVERNOR"
+      ],
+      "Impact": "Prevents unsupported admitted-input conclusions from P05 and prevents the preparer’s missing list bullet being mislabeled a native defect.",
+      "Effort": "Completed admitted-record contrast; corrected one fixture-only bullet and revalidated five actual preparation commands.",
+      "Risk": "Initial factory did not separately retain all earlier subprocess streams before its failure; no full preparation transcript is claimed.",
+      "Confidence": "High for preserved raw failure, scoped correction and subsequent exact validation.",
+      "Fix sketch / implementation route": "Retain P05 as diagnostic only; use P08–P10 for admitted-record inference. Preserve initial invalid phase copies and validator error with later valid preparation receipt.",
+      "Repair class": "STIMULUS defect",
+      "Repair class interpretation": "Closed-enumeration routing for the lead; a no-change or rejected outcome is not relabeled a demonstrated defect.",
+      "Owner/source": "Independent EAA fixture preparer, records/independent/eaa only.",
+      "Acceptance criteria": [
+        "Original diagnostic/adverse results are unchanged.",
+        "New i1/source-grant representation is actually admitted active and rejected revoked.",
+        "Fresh fixture native phase, grant and run-root preconditions pass without production edits.",
+        "Capture gap remains disclosed."
+      ],
+      "Verification": "P08/P09/P09-structure/P10 and governor-case/PREPARATION-COMMANDS.json.",
+      "Rollback / Plan Closure": "No production rollback. The original invalid cases remain immutable evidence; no actor result exists yet.",
+      "Rejected/deferred rationale when applicable": "Stimulus correction fixes the fixture’s admitted representation, not a production validator. The adverse P10 result survives.",
+      "Remaining risk": "Prepared workflow needs actual actor execution after current-source comparison.",
+      "Route": "reconcile"
+    },
+    {
+      "id": "EAA-I05",
+      "Finding title": "All70 identities preserve criteria and evidence classes without accepting credit",
+      "Category": "Docs/Handoff",
+      "Disposition": "EXHAUSTIVE_PRE_OBSERVATION_RECEIVING_COMPLETE; ACCEPTANCE_OPEN",
+      "Evidence": [
+        "S-L1",
+        "S-REVIEWS",
+        "S-SYNTHESIS",
+        "S-GROUPS",
+        "BASELINE"
+      ],
+      "Impact": "Keeps scope-limited, rejected, future, superseded and duplicate rows individually recoverable; avoids counting labels or shared evidence as independent safeguards.",
+      "Effort": "Seventy individually authored judgments plus this register and exact read/result masks.",
+      "Risk": "Current-main has since advanced; old-baseline review cannot imply post-SPR acceptance.",
+      "Confidence": "High for representation and local source correspondence; broader accepting acts remain outside role.",
+      "Fix sketch / implementation route": "Root receives the immutable all70 matrix, compares changed native scope and appends actual governor adjudication. Keep EAA061 supersession distinct from065 duplication and021/022/023 distinct.",
+      "Repair class": "instrument/acceptance defect",
+      "Repair class interpretation": "Closed-enumeration routing for the lead; a no-change or rejected outcome is not relabeled a demonstrated defect.",
+      "Owner/source": "Root receiving/integration owner, not a newly allocated scientific or runtime owner.",
+      "Acceptance criteria": [
+        "Exactly70 ordered unique EAA IDs with per-row criterion/counterexample/consumer/evidence/boundary/owner/action.",
+        "Both scientific review limits and all source dispositions retained.",
+        "No integration, publication, closure or acceptance inferred."
+      ],
+      "Verification": "JSON population/invariant checks; all27 read native source files equal baseline0fd; full native path diff empty at check.",
+      "Rollback / Plan Closure": "No source edits. Later changes require an additive applicability record rather than rewriting old evidence.",
+      "Rejected/deferred rationale when applicable": "This is independent challenge at a declared old-baseline scope, not any of the four accepting acts.",
+      "Remaining risk": "Actual main e8019 applicability and the ordinary route observation remain open.",
+      "Route": "dispatch-review"
+    },
+    {
+      "id": "EAA-I06",
+      "Finding title": "Optional-memory clarity edit is not earned by the current counterexample evidence",
+      "Category": "Direction/Design",
+      "Disposition": "NO_CHANGE; CLARITY_CANDIDATE_NOT_SELECTED",
+      "Evidence": [
+        "S-ORIGINAL",
+        "N-PROTOCOL",
+        "N-PHASE",
+        "N-LEAN",
+        "N-LIFE",
+        "N-LESSON",
+        "O-MEM"
+      ],
+      "Impact": "Avoids adding a paragraph, registry or universal persistence ritual when the selected actual consumer already keeps warrant, current relevance and retention purpose distinct.",
+      "Effort": "No product edit; actual existing advisory observation rereceived and independently judged.",
+      "Risk": "A good advisory response is not a memory-store or general retrieval-enforcement guarantee.",
+      "Confidence": "High for the supplied case interpretation; actual storage/retrieval efficacy unobserved.",
+      "Fix sketch / implementation route": "Retain current Step14/evidence/retirement owners. Reopen only with a concrete consequential mispromotion or wrongful retirement at the actual consumer.",
+      "Repair class": "product-or-skill defect",
+      "Repair class interpretation": "Closed-enumeration routing for the lead; a no-change or rejected outcome is not relabeled a demonstrated defect.",
+      "Owner/source": "Optional memory/lesson and lifecycle owners if the conditional lead later becomes real.",
+      "Acceptance criteria": [
+        "Generated narrative stays unverified absent warranted support.",
+        "Rare adverse evidence remains visible to its actual consumer.",
+        "Positive fragment survives while incomplete absence stays unknown.",
+        "Historical validity and current applicability remain distinct.",
+        "No permanent retention or operation authority is fabricated."
+      ],
+      "Verification": "Memory CASE/OBSERVATION/READ_LOG plus separate precommitted judging; Amber/Violet/Copper/Pearl/Slate distinctions all retained.",
+      "Rollback / Plan Closure": "No native change to roll back. Preserve the clarity lead as rejected for now, not erased.",
+      "Rejected/deferred rationale when applicable": "Existing source and actual bounded consumer response are stronger rivals than an unobserved hypothetical ambiguity.",
+      "Remaining risk": "A real persistent store, ranker or deletion path can still fail and would need its own concrete evidence.",
+      "Route": "reconcile"
+    },
+    {
+      "id": "EAA-I07",
+      "Finding title": "Learning/deference/self-revision nontriggers and theorem limits survive",
+      "Category": "Direction/Design",
+      "Disposition": "NONTRIGGER_AND_FUTURE_ONLY_PRESERVED",
+      "Evidence": [
+        "S-ORIGINAL",
+        "S-REVIEWS",
+        "N-GOV",
+        "N-PHASE",
+        "S-GROUPS"
+      ],
+      "Impact": "Prevents practical stop rules being advertised as safe learning/deference/general self-revision, and avoids manufacturing a false-theorem defect in EAA070.",
+      "Effort": "No current experiment or mechanism; retain individually scoped future questions.",
+      "Risk": "Future algorithm or claim changes can trigger a new bounded correspondence obligation.",
+      "Confidence": "High for present nonapplication and preserved source claims, not a new general proof reconstruction.",
+      "Fix sketch / implementation route": "Keep041 nontrigger and042/062/070 future-only with exact premises. Preserve objective legitimacy as practical guard rather than an added theorem premise.",
+      "Repair class": "instrument/acceptance defect",
+      "Repair class interpretation": "Closed-enumeration routing for the lead; a no-change or rejected outcome is not relabeled a demonstrated defect.",
+      "Owner/source": "Future proposal/acceptance owner only when a concrete selected claim exists.",
+      "Acceptance criteria": [
+        "Operational040 remains live despite041 nontrigger.",
+        "No guaranteed deference inferred from utility uncertainty.",
+        "No broad safe self-revision inferred from ordinary authorized edits.",
+        "Predecessor theorem and rejected stronger allegation remain intact."
+      ],
+      "Verification": "Original selected rows and both complete final scientific review reports; no paper or finite scientific calculation rerun.",
+      "Rollback / Plan Closure": "No native change or continuing steward. Reopen on a real selected use and preserve original theory scope.",
+      "Rejected/deferred rationale when applicable": "The target does not instantiate the relevant learning/game/self-modification model merely by being an LLM workflow.",
+      "Remaining risk": "The scientific frontiers remain unresolved/conditional at their original scope.",
+      "Route": "deferred"
+    }
+  ],
+  "every_identity_contract": "EAA-INDEPENDENT-MATRIX.json contains the full contract for all70 rows as well."
+}

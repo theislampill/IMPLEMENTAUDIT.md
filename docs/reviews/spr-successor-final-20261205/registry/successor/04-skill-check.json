@@ -1,0 +1,17 @@
+{
+  "name": "04-skill-check",
+  "command": [
+    "bash",
+    "scripts/check-skill-bootstrap-budget.sh"
+  ],
+  "started_utc": "2026-12-05T17:01:11.623964+00:00",
+  "exit": 0,
+  "seconds": 0.093,
+  "log": "/tmp/spr-successor-20261205/reviews/registry/successor/04-skill-check.log",
+  "bytes": 162,
+  "sha256": "ac486e78737aac90a7c083939a7d5966bd292bc509e03a31ab756aa8ddf3f758",
+  "tail": [
+    "bootstrap-route: verified source owner; semantic reserve 752 bytes >= 741",
+    "check-skill-bootstrap-budget: ok (401 lines, 21248 bytes; budget 450 lines/22000 bytes)"
+  ]
+}

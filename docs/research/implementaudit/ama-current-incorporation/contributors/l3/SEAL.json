@@ -1,0 +1,141 @@
+{
+  "status": "CONTRIBUTOR_RECORDS_SEALED",
+  "authority": "NONE",
+  "manifest": [
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/l3/FINDINGS.json",
+      "bytes": 31598,
+      "sha256": "e818bfc66a7031f5d10b8398d86d3a3bf5d6e423f9032cc3fe94b9c559ed8a36"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/l3/L3-identity-matrix.json",
+      "bytes": 1474398,
+      "sha256": "dce62c3be9ee4d38c45db2504e0674054d79a48619da47999b9a3de40cee4ae9"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/l3/L3-source-receiving-report.md",
+      "bytes": 29864,
+      "sha256": "699b77e6b05676a40fd020c48bb592ff01b46354abf11ece3da156f70d4e8511"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/l3/READING_EVIDENCE.json",
+      "bytes": 25116,
+      "sha256": "ff4b880bf16b8c6f675567c67f2283a1cc65a4f3bbf9950ce99f3e7417bb6015"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/l3/READ_MASK.json",
+      "bytes": 7859,
+      "sha256": "d8dbf1450a29c641300cd336210b4eb3829433856a09eb1a7475feaff6c4bf2d"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/l3/STATUS.json",
+      "bytes": 1722,
+      "sha256": "50417cdab680edf038a27b0050046e16d240968e98af536bb581adf02ef6ee79"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/l3/assess_native.py",
+      "bytes": 109840,
+      "sha256": "6b24a9978b55d2a216210c2f7b2c04a09f0ed0a0d2dccba3b3d80efe7aece4c7"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/l3/build_matrix.py",
+      "bytes": 5830,
+      "sha256": "4f6110a8fea137df28bf87c3bd2a3e36720dd6f5155b99ccc477063978195473"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/l3/coordination-20261205.json",
+      "bytes": 3642,
+      "sha256": "ba1a6850b7816ab1dcd097124cae219fc6a474a4a68724a09e1f8269b4de94df"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/l3/github-232-comments-0.md",
+      "bytes": 26145,
+      "sha256": "89e72de7bbefc2ef449fd0fbf12a11924a15c36dbb701a43754a5a85d511009d"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/l3/github-232-comments-1.md",
+      "bytes": 5398,
+      "sha256": "aad57927b7b06c74f8bf7b688fbf44bb64665143ecc307154ede40261bea9e72"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/l3/github-232-comments-2.md",
+      "bytes": 4149,
+      "sha256": "0c8b5b65a13f14751f465295c77fb984ffe6d37def62f6cd678887b6d245852e"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/l3/github-232-comments-3.md",
+      "bytes": 10688,
+      "sha256": "837fd3a1f2b5042377c09d621a932f6fb00d89b2cc164a8a7de4dddb11bdf9dc"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/l3/github-232-comments-4.md",
+      "bytes": 11993,
+      "sha256": "4643c5f25aa0091e913cd49a7fb091de16c810482619d8e7d704ad7954131c01"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/l3/github-232-comments-5.md",
+      "bytes": 964,
+      "sha256": "010dacef1b21015d58330ffd25c3288fed023969ee0b1c7a6a9cecb16daeceaf"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/l3/github-232-comments.json",
+      "bytes": 138129,
+      "sha256": "e18b37a990fafc85631d8be88b0030b64ddec7469f6540db0d4e70aabc0cfc7a"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/l3/github-232-issue-0.md",
+      "bytes": 22942,
+      "sha256": "b3289f8a90f5f7a66013b2c53e615424599d3d1e99fbefdf8a36b2140d3af0d2"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/l3/github-232-issue.json",
+      "bytes": 24849,
+      "sha256": "772186978747030fec88b78bf083cc20c642ecced4b4b50e4cf0872a11136769"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/l3/github-317-comments-0.md",
+      "bytes": 52789,
+      "sha256": "a76ac9c069807fce56698ea7b33cee039b8165b34b1767f87dcf9747a02e4dfe"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/l3/github-317-comments.json",
+      "bytes": 119299,
+      "sha256": "b592a16f23abd23874382ae8c86377b9bb1c0ea68f4c5b42fc8f1aad30c4011d"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/l3/github-317-issue-0.md",
+      "bytes": 45834,
+      "sha256": "34a0a182d39eee3ac07112ae4b3f36eab60e622189803642edcf924c605149e2"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/l3/github-317-issue.json",
+      "bytes": 47916,
+      "sha256": "e6325f71f0fba68a587af6b991bbf3a8126407d89219e83cd41d1b0ab6ff8cec"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/l3/native-consumer-checks.json",
+      "bytes": 4827,
+      "sha256": "a4208168c1e97754695fee1a81ee41833e06ef8c2aff6f23743433ae8d2b548c"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/l3/native_assessments.json",
+      "bytes": 458399,
+      "sha256": "d03babc5183539a553d8c9d0abede58b5ca6b0f3b87fb02db46d72cd81108331"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/l3/run_consumer_checks.py",
+      "bytes": 3022,
+      "sha256": "68c0103d58bfafd38a5235058a993d7586da65513bbb26950e927f24436f3b5e"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/l3/seal_records.py",
+      "bytes": 14565,
+      "sha256": "a01af6e7fe7f7638fe345f9e8e1ab35f3cc25d5b45c842bff64ccddd5a2e812d"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/l3/semantic-reading-evidence.tar.gz",
+      "bytes": 625055,
+      "sha256": "b5461eaadc700b0f3be7c6988e0b56af874eea993a506185d2edcbc93085cb24"
+    }
+  ]
+}

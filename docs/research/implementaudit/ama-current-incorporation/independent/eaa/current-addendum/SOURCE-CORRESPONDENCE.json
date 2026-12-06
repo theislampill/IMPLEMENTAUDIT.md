@@ -1,0 +1,319 @@
+{
+  "schema": "ama-eaa-current-source-receiving/1",
+  "recorded_at_utc": "2026-12-05T23:33:27.445466+00:00",
+  "before": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+  "after": "e8019e861e547e620f4ec81785692e51e8836d80",
+  "actual_merge": [
+    "e8019e861e547e620f4ec81785692e51e8836d80",
+    "10add80dd026b95bb15c5c4931fca5d66cb3c10c",
+    "0fd508bff44abfcbf1056b5bb717192c32768ece 14e0a2ee387a482684011c270d3fbd62d2a24536"
+  ],
+  "local_head": [
+    "9e84def02b22dc8c27edfd6040ea1c3deefba35d",
+    "8dcb6bb96d83883efb9b40769b662906e29b36f7"
+  ],
+  "native_worktree_delta_against_after": "",
+  "source_correspondence": [
+    {
+      "path": "AGENTS.md",
+      "before_bytes": 15140,
+      "after_bytes": 15140,
+      "before_sha256": "108076187c7b700dd415ea6b552d78c64ba5243932bed6f2b5fce6f662409d6e",
+      "after_sha256": "108076187c7b700dd415ea6b552d78c64ba5243932bed6f2b5fce6f662409d6e",
+      "local_sha256": "108076187c7b700dd415ea6b552d78c64ba5243932bed6f2b5fce6f662409d6e",
+      "before_equals_after": true,
+      "local_equals_after": true
+    },
+    {
+      "path": "fixtures/phase-validation/valid-full-spec.md",
+      "before_bytes": 4585,
+      "after_bytes": 4585,
+      "before_sha256": "eb740e29c7f1ad7b132a51ffccba6d5be05a6bb7b22f787669fff5676dc2f254",
+      "after_sha256": "eb740e29c7f1ad7b132a51ffccba6d5be05a6bb7b22f787669fff5676dc2f254",
+      "local_sha256": "eb740e29c7f1ad7b132a51ffccba6d5be05a6bb7b22f787669fff5676dc2f254",
+      "before_equals_after": true,
+      "local_equals_after": true
+    },
+    {
+      "path": "scripts/native-join-completion.py",
+      "before_bytes": 25432,
+      "after_bytes": 25432,
+      "before_sha256": "63419d0e40f3ec28702f494db3c5fe5656d22b1a097afb6a8f34089317f46229",
+      "after_sha256": "63419d0e40f3ec28702f494db3c5fe5656d22b1a097afb6a8f34089317f46229",
+      "local_sha256": "63419d0e40f3ec28702f494db3c5fe5656d22b1a097afb6a8f34089317f46229",
+      "before_equals_after": true,
+      "local_equals_after": true
+    },
+    {
+      "path": "scripts/work-graph-completion.py",
+      "before_bytes": 31121,
+      "after_bytes": 31121,
+      "before_sha256": "76ca102835bc6e766556e4241822d80d5aa5b5b2a18195feb6631edefdd80038",
+      "after_sha256": "76ca102835bc6e766556e4241822d80d5aa5b5b2a18195feb6631edefdd80038",
+      "local_sha256": "76ca102835bc6e766556e4241822d80d5aa5b5b2a18195feb6631edefdd80038",
+      "before_equals_after": true,
+      "local_equals_after": true
+    },
+    {
+      "path": "skills/audit-andon/SKILL.md",
+      "before_bytes": 2950,
+      "after_bytes": 2950,
+      "before_sha256": "15beaf5a6209000d1f2dbfd23ba0aa29cce425cf01dcd7fd9b4804d4e0e7bd68",
+      "after_sha256": "15beaf5a6209000d1f2dbfd23ba0aa29cce425cf01dcd7fd9b4804d4e0e7bd68",
+      "local_sha256": "15beaf5a6209000d1f2dbfd23ba0aa29cce425cf01dcd7fd9b4804d4e0e7bd68",
+      "before_equals_after": true,
+      "local_equals_after": true
+    },
+    {
+      "path": "skills/audit-assess/SKILL.md",
+      "before_bytes": 2039,
+      "after_bytes": 2039,
+      "before_sha256": "6f5d5738b9efd5fa5d4c35868400220458a2f81179d4081fce508ef65c3f72e4",
+      "after_sha256": "6f5d5738b9efd5fa5d4c35868400220458a2f81179d4081fce508ef65c3f72e4",
+      "local_sha256": "6f5d5738b9efd5fa5d4c35868400220458a2f81179d4081fce508ef65c3f72e4",
+      "before_equals_after": true,
+      "local_equals_after": true
+    },
+    {
+      "path": "skills/audit-implement/SKILL.md",
+      "before_bytes": 6072,
+      "after_bytes": 6072,
+      "before_sha256": "434b8383f3b26b1740e396abbf9652e7ae2951270c2531bc90799f3c09d9d0be",
+      "after_sha256": "434b8383f3b26b1740e396abbf9652e7ae2951270c2531bc90799f3c09d9d0be",
+      "local_sha256": "434b8383f3b26b1740e396abbf9652e7ae2951270c2531bc90799f3c09d9d0be",
+      "before_equals_after": true,
+      "local_equals_after": true
+    },
+    {
+      "path": "skills/audit-state/SKILL.md",
+      "before_bytes": 3858,
+      "after_bytes": 3858,
+      "before_sha256": "14caf13c42a49b335197fb24a632a9fb3ebc51b26947f311cde4a7e5b6b05a8d",
+      "after_sha256": "14caf13c42a49b335197fb24a632a9fb3ebc51b26947f311cde4a7e5b6b05a8d",
+      "local_sha256": "14caf13c42a49b335197fb24a632a9fb3ebc51b26947f311cde4a7e5b6b05a8d",
+      "before_equals_after": true,
+      "local_equals_after": true
+    },
+    {
+      "path": "skills/implementaudit/SKILL.md",
+      "before_bytes": 21248,
+      "after_bytes": 21248,
+      "before_sha256": "f48feeb938a21516c7757915d59e313f49911acbbb587ce0b815fb14b5610bb7",
+      "after_sha256": "f48feeb938a21516c7757915d59e313f49911acbbb587ce0b815fb14b5610bb7",
+      "local_sha256": "f48feeb938a21516c7757915d59e313f49911acbbb587ce0b815fb14b5610bb7",
+      "before_equals_after": true,
+      "local_equals_after": true
+    },
+    {
+      "path": "skills/implementaudit/references/audit-playbook.md",
+      "before_bytes": 20942,
+      "after_bytes": 21451,
+      "before_sha256": "bda7234a0c1e79b8b3f479904fcafbd72e83ed2f2a29c3936cca2faeef909a74",
+      "after_sha256": "747afd4eb6b5ecccd3060324e487668a4eab98c54175ec6f16d53b333d1f3c98",
+      "local_sha256": "747afd4eb6b5ecccd3060324e487668a4eab98c54175ec6f16d53b333d1f3c98",
+      "before_equals_after": false,
+      "local_equals_after": true
+    },
+    {
+      "path": "skills/implementaudit/references/child-agents.md",
+      "before_bytes": 19535,
+      "after_bytes": 19535,
+      "before_sha256": "7becbb9b00b0e6a065bd0c94e75b3d195c4547d7d8569b721f185966de7fa103",
+      "after_sha256": "7becbb9b00b0e6a065bd0c94e75b3d195c4547d7d8569b721f185966de7fa103",
+      "local_sha256": "7becbb9b00b0e6a065bd0c94e75b3d195c4547d7d8569b721f185966de7fa103",
+      "before_equals_after": true,
+      "local_equals_after": true
+    },
+    {
+      "path": "skills/implementaudit/references/continuity.md",
+      "before_bytes": 21266,
+      "after_bytes": 21266,
+      "before_sha256": "e5cb92461b39b70cabc333aea6c157c44d939e6727ef49d440a33a3c880d14e1",
+      "after_sha256": "e5cb92461b39b70cabc333aea6c157c44d939e6727ef49d440a33a3c880d14e1",
+      "local_sha256": "e5cb92461b39b70cabc333aea6c157c44d939e6727ef49d440a33a3c880d14e1",
+      "before_equals_after": true,
+      "local_equals_after": true
+    },
+    {
+      "path": "skills/implementaudit/references/issue-ready-work-orders.md",
+      "before_bytes": 18210,
+      "after_bytes": 18210,
+      "before_sha256": "fc9bf75e9a4274af94b6df4ffc863eeae54dc096ea1422db5740b96030493b04",
+      "after_sha256": "fc9bf75e9a4274af94b6df4ffc863eeae54dc096ea1422db5740b96030493b04",
+      "local_sha256": "fc9bf75e9a4274af94b6df4ffc863eeae54dc096ea1422db5740b96030493b04",
+      "before_equals_after": true,
+      "local_equals_after": true
+    },
+    {
+      "path": "skills/implementaudit/references/lean-operating-discipline.md",
+      "before_bytes": 22779,
+      "after_bytes": 22779,
+      "before_sha256": "8263fc06e6bc391e3e4affde3d3953dee4c2b24eb223f0d2cde8c807402591d2",
+      "after_sha256": "8263fc06e6bc391e3e4affde3d3953dee4c2b24eb223f0d2cde8c807402591d2",
+      "local_sha256": "8263fc06e6bc391e3e4affde3d3953dee4c2b24eb223f0d2cde8c807402591d2",
+      "before_equals_after": true,
+      "local_equals_after": true
+    },
+    {
+      "path": "skills/implementaudit/references/phase-design.md",
+      "before_bytes": 27636,
+      "after_bytes": 31583,
+      "before_sha256": "28502d47f27007493bd7fbe8c4ed0b7d0dff1a078c785e17a9a9d58b604717d6",
+      "after_sha256": "74ec7ca108c442618f14a6c8496f54b3af90dfec67175eb53d199796a805aa44",
+      "local_sha256": "74ec7ca108c442618f14a6c8496f54b3af90dfec67175eb53d199796a805aa44",
+      "before_equals_after": false,
+      "local_equals_after": true
+    },
+    {
+      "path": "skills/implementaudit/references/plan-lifecycle.md",
+      "before_bytes": 32365,
+      "after_bytes": 32365,
+      "before_sha256": "1e283fec5f5b78b8a5ea5bbbfedfa452df516f8a5f5bbcfbb816f54603d5a6fa",
+      "after_sha256": "1e283fec5f5b78b8a5ea5bbbfedfa452df516f8a5f5bbcfbb816f54603d5a6fa",
+      "local_sha256": "1e283fec5f5b78b8a5ea5bbbfedfa452df516f8a5f5bbcfbb816f54603d5a6fa",
+      "before_equals_after": true,
+      "local_equals_after": true
+    },
+    {
+      "path": "skills/implementaudit/references/planning-depth.md",
+      "before_bytes": 28295,
+      "after_bytes": 28581,
+      "before_sha256": "d6602eb23dad1f5be7eaa81663cf2df7068d1f3fbf2a0ce0aae50d0f92fb7158",
+      "after_sha256": "4dafa19bedfec632b73f101532c05b0e06c2c8bf1db70cb8f918863f00a43062",
+      "local_sha256": "4dafa19bedfec632b73f101532c05b0e06c2c8bf1db70cb8f918863f00a43062",
+      "before_equals_after": false,
+      "local_equals_after": true
+    },
+    {
+      "path": "skills/implementaudit/references/repo-state-comparison.md",
+      "before_bytes": 51601,
+      "after_bytes": 51601,
+      "before_sha256": "96542333cf84e7bdbc076481781ba7bb77a84b447644708cc813a2a4dbf234dd",
+      "after_sha256": "96542333cf84e7bdbc076481781ba7bb77a84b447644708cc813a2a4dbf234dd",
+      "local_sha256": "96542333cf84e7bdbc076481781ba7bb77a84b447644708cc813a2a4dbf234dd",
+      "before_equals_after": true,
+      "local_equals_after": true
+    },
+    {
+      "path": "skills/implementaudit/references/transcript-contract.md",
+      "before_bytes": 37439,
+      "after_bytes": 37971,
+      "before_sha256": "4d45e59ec4296ecf96d9fba1ef9e1f02d9f52c1283bfad24ec416cfd91fb2566",
+      "after_sha256": "3a04edbf8033b589e1ffae431e3eea163125331fa7d9d248c95ce7b5f4bd446a",
+      "local_sha256": "3a04edbf8033b589e1ffae431e3eea163125331fa7d9d248c95ce7b5f4bd446a",
+      "before_equals_after": false,
+      "local_equals_after": true
+    },
+    {
+      "path": "skills/implementaudit/scripts/apply-observed-mutation.sh",
+      "before_bytes": 115042,
+      "after_bytes": 115042,
+      "before_sha256": "0e893c6218c8105eb575630fa8fdad10ae3238b31f4fc08845b7ed540d67e590",
+      "after_sha256": "0e893c6218c8105eb575630fa8fdad10ae3238b31f4fc08845b7ed540d67e590",
+      "local_sha256": "0e893c6218c8105eb575630fa8fdad10ae3238b31f4fc08845b7ed540d67e590",
+      "before_equals_after": true,
+      "local_equals_after": true
+    },
+    {
+      "path": "skills/implementaudit/scripts/check-authorization-binding.sh",
+      "before_bytes": 17837,
+      "after_bytes": 17837,
+      "before_sha256": "ce41e7306b7b11f5dde4844fd753ec77965ec04f15f0d8dfef4e9684a7c9d2e3",
+      "after_sha256": "ce41e7306b7b11f5dde4844fd753ec77965ec04f15f0d8dfef4e9684a7c9d2e3",
+      "local_sha256": "ce41e7306b7b11f5dde4844fd753ec77965ec04f15f0d8dfef4e9684a7c9d2e3",
+      "before_equals_after": true,
+      "local_equals_after": true
+    },
+    {
+      "path": "skills/implementaudit/scripts/check-lesson-lift.sh",
+      "before_bytes": 11417,
+      "after_bytes": 11417,
+      "before_sha256": "d73a873b63fe4efc7a5dadcc7b45043b68242c0afedbae6b5eb6cdf6a2630e9a",
+      "after_sha256": "d73a873b63fe4efc7a5dadcc7b45043b68242c0afedbae6b5eb6cdf6a2630e9a",
+      "local_sha256": "d73a873b63fe4efc7a5dadcc7b45043b68242c0afedbae6b5eb6cdf6a2630e9a",
+      "before_equals_after": true,
+      "local_equals_after": true
+    },
+    {
+      "path": "skills/implementaudit/scripts/compile-work-graph.py",
+      "before_bytes": 261675,
+      "after_bytes": 261675,
+      "before_sha256": "4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265",
+      "after_sha256": "4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265",
+      "local_sha256": "4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265",
+      "before_equals_after": true,
+      "local_equals_after": true
+    },
+    {
+      "path": "skills/implementaudit/scripts/validate-phase.sh",
+      "before_bytes": 44223,
+      "after_bytes": 44223,
+      "before_sha256": "ce9a299f6259834a4e77c2e92d59dfdad3317d0b8861f044cd080c7456e3f4b3",
+      "after_sha256": "ce9a299f6259834a4e77c2e92d59dfdad3317d0b8861f044cd080c7456e3f4b3",
+      "local_sha256": "ce9a299f6259834a4e77c2e92d59dfdad3317d0b8861f044cd080c7456e3f4b3",
+      "before_equals_after": true,
+      "local_equals_after": true
+    },
+    {
+      "path": "skills/implementaudit/scripts/validate-run-root.sh",
+      "before_bytes": 126687,
+      "after_bytes": 126687,
+      "before_sha256": "14dd009ba3a28fbb63449a50e48b7b81debb057d0d9af1e4b44e985f1ab82961",
+      "after_sha256": "14dd009ba3a28fbb63449a50e48b7b81debb057d0d9af1e4b44e985f1ab82961",
+      "local_sha256": "14dd009ba3a28fbb63449a50e48b7b81debb057d0d9af1e4b44e985f1ab82961",
+      "before_equals_after": true,
+      "local_equals_after": true
+    },
+    {
+      "path": "skills/implementaudit/templates/PROTOCOL.md",
+      "before_bytes": 74549,
+      "after_bytes": 74549,
+      "before_sha256": "ecb9b576227d334d3abf6a0a72dab9bfaa73647c872cde19000cf0b0ad65b767",
+      "after_sha256": "ecb9b576227d334d3abf6a0a72dab9bfaa73647c872cde19000cf0b0ad65b767",
+      "local_sha256": "ecb9b576227d334d3abf6a0a72dab9bfaa73647c872cde19000cf0b0ad65b767",
+      "before_equals_after": true,
+      "local_equals_after": true
+    },
+    {
+      "path": "skills/implementaudit/templates/STATE.md",
+      "before_bytes": 10089,
+      "after_bytes": 10089,
+      "before_sha256": "ac756ae16ff6e6c9e4ca9ae467d13746f7ca76f33896c47f6f3f636e59d0543b",
+      "after_sha256": "ac756ae16ff6e6c9e4ca9ae467d13746f7ca76f33896c47f6f3f636e59d0543b",
+      "local_sha256": "ac756ae16ff6e6c9e4ca9ae467d13746f7ca76f33896c47f6f3f636e59d0543b",
+      "before_equals_after": true,
+      "local_equals_after": true
+    },
+    {
+      "path": "tests/continuity.test.sh",
+      "before_bytes": 10581,
+      "after_bytes": 10581,
+      "before_sha256": "26a6500388aadf86978d84dcd7a6a5e4a75c411535f3b6e10c78eb654f83a623",
+      "after_sha256": "26a6500388aadf86978d84dcd7a6a5e4a75c411535f3b6e10c78eb654f83a623",
+      "local_sha256": "26a6500388aadf86978d84dcd7a6a5e4a75c411535f3b6e10c78eb654f83a623",
+      "before_equals_after": true,
+      "local_equals_after": true
+    },
+    {
+      "path": "tests/observation-bound-mutation-integrity.test.sh",
+      "before_bytes": 246874,
+      "after_bytes": 246874,
+      "before_sha256": "9858618db8f04eef7cf1314ca1db621f3997cc6b65bc737e427497fd15a95a0d",
+      "after_sha256": "9858618db8f04eef7cf1314ca1db621f3997cc6b65bc737e427497fd15a95a0d",
+      "local_sha256": "9858618db8f04eef7cf1314ca1db621f3997cc6b65bc737e427497fd15a95a0d",
+      "before_equals_after": true,
+      "local_equals_after": true
+    },
+    {
+      "path": "tests/r53-dag-cases.py",
+      "before_bytes": 33824,
+      "after_bytes": 33824,
+      "before_sha256": "3292d959c471dbeb33e9fb811cd1a08e4cb4dff2d66b8164f54cbf62134492aa",
+      "after_sha256": "3292d959c471dbeb33e9fb811cd1a08e4cb4dff2d66b8164f54cbf62134492aa",
+      "local_sha256": "3292d959c471dbeb33e9fb811cd1a08e4cb4dff2d66b8164f54cbf62134492aa",
+      "before_equals_after": true,
+      "local_equals_after": true
+    }
+  ],
+  "limit": "Byte correspondence and source-diff receiving only; no test reruns or new runtime occurrence."
+}

@@ -1,0 +1,93 @@
+{
+  "implemented_source_commit": "4e586eff5b7b179b2630399a61b4a0296c6f897c",
+  "local_observed_source": "f371d308a1d33fa7d40f1091f58dd8a2f8c9fcf6",
+  "whole_tree": "d5cdd5bd69c9df6a2900bfaf44094f81ce188ddf",
+  "paths": [
+    {
+      "path": "docs/portal/pages/research-lineage-evolved-spr.html",
+      "sha256": "75a46a65a6af808f993fa4913b1a0c69162a9e0f4d5684d0efbff15998bb0622",
+      "published_source_blob": "af5956242e269ca22eaac8a1bfee8f8c76c4db38"
+    },
+    {
+      "path": "docs/portal/pages/research-lineage-programming-language-theory.html",
+      "sha256": "8173343e7961f39613ad1260dce1c36ba24116b0dac63dbde37b4df0e1bcd033",
+      "published_source_blob": "52aa2da07a486f47b797e69d3ef0b4f6e8831c3b"
+    },
+    {
+      "path": "docs/portal/pages/research-lineage-requirements-engineering.html",
+      "sha256": "d4491c6cc40960062989fe159d2ee186d3e345e03595c7e368f93e8ef9981256",
+      "published_source_blob": "3929568912f41dab59f7909c26832a7ac529bc22"
+    },
+    {
+      "path": "docs/portal/pages/research-lineage-system-identification.html",
+      "sha256": "42df789018eb19229d88d6f2a0aa2829f130fd15842b580e7b944182426f9952",
+      "published_source_blob": "39518157a3f613e86aae60c67a4cff413c5c91e6"
+    },
+    {
+      "path": "docs/research/genealogy/current-programme/v1/families/spr/README.md",
+      "sha256": "ca661ed76e13cabe406781c8f934271e7164103e87ecc73fb08fe8c3c704c6a1",
+      "published_source_blob": "ba9688642f86c266eef698c106afc87c28e27a45"
+    },
+    {
+      "path": "docs/research/genealogy/current-programme/v1/families/spr/SPR-L1.md",
+      "sha256": "eefc610a448a5877c4e112c36deae05fceccee3054184b19053221e631d8c4ef",
+      "published_source_blob": "6882c4d047e2f649a936ab0b40c78eb84b4b4a75"
+    },
+    {
+      "path": "docs/research/genealogy/current-programme/v1/families/spr/current/README.md",
+      "sha256": "894b585118f7e7e99d78a3b03d96ab769e40262e50129fd6458d5cee36adcb38",
+      "published_source_blob": "5db490c035c40d5170c2684ae5a3a13c161b0468"
+    },
+    {
+      "path": "docs/research/genealogy/current-programme/v1/families/spr/current/SOURCES.md",
+      "sha256": "ca0d203e9bb0d6e24b1943d1307c5a695c814867d1926ab28fbcb2964c810661",
+      "published_source_blob": "d04285d3b294218afb0849a51c85b7cc3a617782"
+    },
+    {
+      "path": "docs/research/genealogy/current-programme/v1/families/spr/current/SPR-L1-CURRENT-PROPERTIES.md",
+      "sha256": "18db4b04785f0431a65de95ff741568dddb8599952f6bc0e54115e85bea851d7",
+      "published_source_blob": "5c56fe19ad4d1476cd5d2cf007f1df768904579f"
+    },
+    {
+      "path": "docs/research/genealogy/current-programme/v1/families/spr/current/SPR-L1-HISTORICAL-PROPERTIES.md",
+      "sha256": "65952a49017585e7569f3d8fe6ff7f8331d9dacc7cf02e762ee40fe60af2f99f",
+      "published_source_blob": "75e2261d9db8c3d55d1d47e9babc29c3e014af6a"
+    },
+    {
+      "path": "docs/research/genealogy/current-programme/v1/families/spr/current/SPR-L1-RECORDED-REVIEW-HISTORY.json",
+      "sha256": "bfcb082156775c1ded9c903a3f4791860813ba97dfb800f5ce2ba2421533a09c",
+      "published_source_blob": "e29c23d8fd658c50a7c2458f0834abf909defa7f"
+    },
+    {
+      "path": "docs/research/genealogy/current-programme/v1/families/spr/current/SPR-L1-RECORDED-REVIEW-HISTORY.md",
+      "sha256": "31e717517b9442d5cfd4b7eb74005fb376bb1983ac3ea28c9cd41c71b047d0e9",
+      "published_source_blob": "cdc2c1a81651b9e49714b21d976cabc9ab8c1dd6"
+    },
+    {
+      "path": "docs/research/genealogy/current-programme/v1/families/spr/current/SPR-L1.md",
+      "sha256": "f53d4b8a73a70d5058e24ae3d6ad9336f7b965a33ea0c3a3aa7571d118e300a1",
+      "published_source_blob": "54758b228151abe02e95c3c2ceef0fa9275c7147"
+    },
+    {
+      "path": "skills/implementaudit/references/audit-playbook.md",
+      "sha256": "1bee42bb7aeea74b348cbaf9f2f524f4156a5c23f6c7e0e0b44d7d6930ca597f",
+      "published_source_blob": "f1414948968cea85aaa60818f5f32940b97100a4"
+    },
+    {
+      "path": "skills/implementaudit/references/phase-design.md",
+      "sha256": "008a67cf358f548c107d63fbe78d606f7d4ee0d6104ebf35f6dd12da3501e466",
+      "published_source_blob": "f5f5b76d17ffaab8dd2a25bd0013213e8fec7038"
+    },
+    {
+      "path": "skills/implementaudit/references/planning-depth.md",
+      "sha256": "f1d0e6c3fa880ce1ce2e0213df9b8f7ce1975fbb33f5a0bffcc8545a455eb24c",
+      "published_source_blob": "71c1d7bf38bade5d576d02a97df172f9afc1bf88"
+    },
+    {
+      "path": "skills/implementaudit/references/transcript-contract.md",
+      "sha256": "3a04edbf8033b589e1ffae431e3eea163125331fa7d9d248c95ce7b5f4bd446a",
+      "published_source_blob": "032f672cf17575d6e5cf4a2e744e0d66d814672f"
+    }
+  ],
+  "evidence_only_successor_rule": "A successor changing only this execution/evidence directory leaves all17 implemented source files and all shipped payloads unchanged; still verify final metadata, records and publication separately. Canonical hosted result remains bound to its actual run/checkout."
+}

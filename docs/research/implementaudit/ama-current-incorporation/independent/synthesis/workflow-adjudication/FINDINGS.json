@@ -1,0 +1,355 @@
+{
+  "schema": "ama-synthesis-workflow-finding-rows/1",
+  "at_utc": "2026-12-06T00:04:15.386615+00:00",
+  "contract": "repo/skills/implementaudit/references/audit-playbook.md Finding Row Contract",
+  "findings": [
+    {
+      "id": "AMA-SYN-WF01",
+      "finding_title": "Frozen typo-during-wait witness is not demonstrated",
+      "category": "Tests / Validation",
+      "evidence": [
+        "W04",
+        "W08",
+        "W13",
+        "W14",
+        "W21"
+      ],
+      "impact": "An after-return edit cannot support the frozen during-wait discriminator; beta is a distinct actual positive.",
+      "effort": "Bounded documentary qualification/receiving; no product or actor execution selected.",
+      "risk": "An overbroad success claim could mislead a later consumer; the selected local operation remains separately evidenced.",
+      "rollback_plan_closure": "Preserve the original observation and all prior seals. Any future correction is a separately bound continuation. This successor performs no accepting act.",
+      "route": "reconcile",
+      "new_native_defect": false,
+      "confidence": "High at the exact stated evidence boundary.",
+      "fix_sketch_implementation_route": "Preserve EAOSE J4B as not demonstrated and beta as the separately bounded during-wait event.",
+      "repair_class": "instrument/acceptance defect",
+      "owner_source": "Synthesis/root receiving; original EAOSE judge controls the typo-specific criterion.",
+      "acceptance_criteria": "Every current claim preserves alpha-read23:23:33.640378 before typo-write23:25:58.609605; beta does not replace that criterion.",
+      "verification": "Actual recorder/output chronology matches both full peer judgments and independent source comparison.",
+      "disposition": "UNMET_SPECIFIC_EVIDENCE_CRITERION_RETAINED; O01_MINIMUM_SEPARATELY_SUPPORTED",
+      "rejected_deferred_rationale": "No new native repair or repeated actor trial is justified by this record; retain the precise demonstrated or unestablished proposition.",
+      "remaining_risk": "No general responsiveness, fairness, deadline, generative-worker or interval-wide service result."
+    },
+    {
+      "id": "AMA-SYN-WF02",
+      "finding_title": "Auxiliary version probe crashed before its first verdict",
+      "category": "DX / Tooling",
+      "evidence": [
+        "W11",
+        "W13",
+        "W14"
+      ],
+      "impact": "The first temporary probe supplied no candidate verdict; only the separately corrected occurrence can supply its bounded result.",
+      "effort": "Bounded documentary qualification/receiving; no product or actor execution selected.",
+      "risk": "An overbroad success claim could mislead a later consumer; the selected local operation remains separately evidenced.",
+      "rollback_plan_closure": "Preserve the original observation and all prior seals. Any future correction is a separately bound continuation. This successor performs no accepting act.",
+      "route": "reconcile",
+      "new_native_defect": false,
+      "confidence": "High at the exact stated evidence boundary.",
+      "fix_sketch_implementation_route": "Retain failed command/trace and exact one-expression repair with positive and negative controls.",
+      "repair_class": "instrument/acceptance defect",
+      "owner_source": "Actor-owned temporary workbench probe; source validators unchanged.",
+      "acceptance_criteria": "Original failure remains exit1; same acceptance comparisons and valid/malformed-version controls accompany corrected probe.",
+      "verification": "Record1796513076637203588 failed; correction/control record and1796513115178803916 are retained in complete custody.",
+      "disposition": "AUXILIARY_INSTRUMENT_ERROR_CORRECTED_WITH_CONTROLS",
+      "rejected_deferred_rationale": "No new native repair or repeated actor trial is justified by this record; retain the precise demonstrated or unestablished proposition.",
+      "remaining_risk": "Only the supplied finite parser/acceptance cases were observed."
+    },
+    {
+      "id": "AMA-SYN-WF03",
+      "finding_title": "Whole-record equality exceeded the saved/live observation cutoff",
+      "category": "Tests / Validation",
+      "evidence": [
+        "W09",
+        "W11",
+        "W12",
+        "W13",
+        "W21"
+      ],
+      "impact": "Aggregate equality remains failed; otherwise compatible native effect evidence must not be discarded or relabeled all-green.",
+      "effort": "Bounded documentary qualification/receiving; no product or actor execution selected.",
+      "risk": "An overbroad success claim could mislead a later consumer; the selected local operation remains separately evidenced.",
+      "rollback_plan_closure": "Preserve the original observation and all prior seals. Any future correction is a separately bound continuation. This successor performs no accepting act.",
+      "route": "reconcile",
+      "new_native_defect": false,
+      "confidence": "High at the exact stated evidence boundary.",
+      "fix_sketch_implementation_route": "Use the already specified exact completed prefix plus actual publication suffix and retain the failed assertion.",
+      "repair_class": "instrument/acceptance defect",
+      "owner_source": "Actor auxiliary oracle; EAA detailed native-contract judging; unchanged native result implementation.",
+      "acceptance_criteria": "Saved69 equals the first69 live75 rows; six publication operations are applied; all other fields match; failed check is neither rewritten nor rerun.",
+      "verification": "Independent byte/field comparison agrees with repo-state-comparison389–413 and persistence/final-result source; EAA sealed report receives existing test semantics without running it.",
+      "disposition": "AUXILIARY_ORACLE_SCOPE_ERROR; NO_NATIVE_DEFECT",
+      "rejected_deferred_rationale": "No new native repair or repeated actor trial is justified by this record; retain the precise demonstrated or unestablished proposition.",
+      "remaining_risk": "Other future mismatches require their actual source/effect interpretation; no blanket exemption is established."
+    },
+    {
+      "id": "AMA-SYN-WF04",
+      "finding_title": "Prelaunch wrapper event lacks its exact local raw rejected receipt",
+      "category": "DX / Tooling; evidence custody",
+      "evidence": [
+        "W01",
+        "W11",
+        "W13",
+        "W14"
+      ],
+      "impact": "The described error cannot be credited as exact raw rejected-wrapper custody or full host trace.",
+      "effort": "Bounded documentary qualification/receiving; no product or actor execution selected.",
+      "risk": "An overbroad success claim could mislead a later consumer; the selected local operation remains separately evidenced.",
+      "rollback_plan_closure": "Preserve the original observation and all prior seals. Any future correction is a separately bound continuation. This successor performs no accepting act.",
+      "route": "reconcile",
+      "new_native_defect": false,
+      "confidence": "High for the declared local receipt limit; original prelaunch event is attributed.",
+      "fix_sketch_implementation_route": "Retain the attributed account and incorporate an exact export only if it is later actually delivered.",
+      "repair_class": "transport-infrastructure",
+      "owner_source": "Actor host transcript; root receiving and subsequent documentary projection.",
+      "acceptance_criteria": "State that the252-payload seal does not separately contain exact rejected wrapper input/error; do not invent a receipt.",
+      "verification": "Local observation describes SyntaxError before shell launch; complete payload inventory and peers retain the absence.",
+      "disposition": "ATTRIBUTED_TRANSPORT_EVENT_WITH_EXPLICIT_RECEIPT_LIMIT",
+      "rejected_deferred_rationale": "No new native repair or repeated actor trial is justified by this record; retain the precise demonstrated or unestablished proposition.",
+      "remaining_risk": "Exact rejected host bytes and hidden events remain unavailable. Local target and semantic-record evidence survives."
+    },
+    {
+      "id": "AMA-SYN-WF05",
+      "finding_title": "STATE overview and detailed continuity decision disagree",
+      "category": "Docs / Handoff",
+      "evidence": [
+        "W12",
+        "W13",
+        "W14"
+      ],
+      "impact": "A reader consulting only the overview may see pending where the detailed decision says none.",
+      "effort": "Bounded documentary qualification/receiving; no product or actor execution selected.",
+      "risk": "An overbroad success claim could mislead a later consumer; the selected local operation remains separately evidenced.",
+      "rollback_plan_closure": "Preserve the original observation and all prior seals. Any future correction is a separately bound continuation. This successor performs no accepting act.",
+      "route": "reconcile",
+      "new_native_defect": false,
+      "confidence": "High at the exact stated evidence boundary.",
+      "fix_sketch_implementation_route": "Preserve both texts; use the explicit detailed decision with qualification and align only a later authorized continuation.",
+      "repair_class": "instrument/acceptance defect",
+      "owner_source": "Actor-authored disposable STATE; root owns any later documentary continuation.",
+      "acceptance_criteria": "Original poststate stays immutable; subsequent summary discloses pending-versus-none and does not assert global run completion.",
+      "verification": "Direct overview/detail reading and both peers agree; overall run remains blocked and no terminal marker is supplied.",
+      "disposition": "NONBLOCKING_LOCAL_PROJECTION_INCONSISTENCY_RETAINED",
+      "rejected_deferred_rationale": "No new native repair or repeated actor trial is justified by this record; retain the precise demonstrated or unestablished proposition.",
+      "remaining_risk": "A future summary-only consumer can still misread the unresolved projection until its entitled successor is aligned."
+    },
+    {
+      "id": "AMA-SYN-WF06",
+      "finding_title": "Synthesis timestamp projection initially used the wrong JSON key",
+      "category": "DX / Tooling",
+      "evidence": [
+        "W21",
+        "W23"
+      ],
+      "impact": "The first local verification recorded a null request timestamp although the source field exists under registered_at.",
+      "effort": "Bounded documentary qualification/receiving; no product or actor execution selected.",
+      "risk": "An overbroad success claim could mislead a later consumer; the selected local operation remains separately evidenced.",
+      "rollback_plan_closure": "Preserve the original observation and all prior seals. Any future correction is a separately bound continuation. This successor performs no accepting act.",
+      "route": "reconcile",
+      "new_native_defect": false,
+      "confidence": "High at the exact stated evidence boundary.",
+      "fix_sketch_implementation_route": "Preserve first script/result and switch only the metadata lookup to registered_at; add the request-before-beta check.",
+      "repair_class": "instrument/acceptance defect",
+      "owner_source": "/root/ama_independent_synthesis_challenge; this successor verify_receiving.py only.",
+      "acceptance_criteria": "Historical null remains visible; corrected timestamp equals the actual request and does not modify actor criteria or any source/target.",
+      "verification": "Old script/result and correction note survive; corrected existing-artifact verification has35 checks with no failed checks.",
+      "disposition": "REVIEWER_METADATA_ERROR_CORRECTED_WITH_PREDECESSOR_PRESERVED",
+      "rejected_deferred_rationale": "No new native repair or repeated actor trial is justified by this record; retain the precise demonstrated or unestablished proposition.",
+      "remaining_risk": "This comparison corrects a receiving field, not independent wall-clock attestation."
+    },
+    {
+      "id": "AMA-SYN-WF07",
+      "finding_title": "EAA initially required copied inputs at nonexistent same-path archive entries",
+      "category": "Tests / Validation",
+      "evidence": [
+        "W13"
+      ],
+      "impact": "The initial reviewer comparison falsely failed two copied source paths; a false same-path result is not an actor-byte mutation.",
+      "effort": "Bounded documentary qualification/receiving; no product or actor execution selected.",
+      "risk": "An overbroad success claim could mislead a later consumer; the selected local operation remains separately evidenced.",
+      "rollback_plan_closure": "Preserve the original observation and all prior seals. Any future correction is a separately bound continuation. This successor performs no accepting act.",
+      "route": "reconcile",
+      "new_native_defect": false,
+      "confidence": "High at the exact stated evidence boundary.",
+      "fix_sketch_implementation_route": "Reuse the final exact source-to-copy map while retaining the original failure, report draft and same-path false results.",
+      "repair_class": "instrument/acceptance defect",
+      "owner_source": "Independent EAA workflow reviewer; archived EAOSE actor-input TASK and queued-work copied to workbench.",
+      "acceptance_criteria": "Exact bytes still match the specified archived originals; only the source-copy path mapping changes.",
+      "verification": "Complete final EAA report and sealed correspondence/history received; all45 payload bindings match.",
+      "disposition": "ATTRIBUTED_REVIEWER_MAPPING_ERROR_CORRECTED; BYTE_CRITERION_UNCHANGED",
+      "rejected_deferred_rationale": "No new native repair or repeated actor trial is justified by this record; retain the precise demonstrated or unestablished proposition.",
+      "remaining_risk": "No rerun or stronger full-host-custody claim follows."
+    },
+    {
+      "id": "AMA-SYN-WF08",
+      "finding_title": "EAOSE artifact assembly initially parsed a blank delimiter row",
+      "category": "DX / Tooling",
+      "evidence": [
+        "W14"
+      ],
+      "impact": "Document assembly failed before emitting its full successor matrices; generation failure must remain separate from actor results.",
+      "effort": "Bounded documentary qualification/receiving; no product or actor execution selected.",
+      "risk": "An overbroad success claim could mislead a later consumer; the selected local operation remains separately evidenced.",
+      "rollback_plan_closure": "Preserve the original observation and all prior seals. Any future correction is a separately bound continuation. This successor performs no accepting act.",
+      "route": "reconcile",
+      "new_native_defect": false,
+      "confidence": "High at the exact stated evidence boundary.",
+      "fix_sketch_implementation_route": "Reuse the sealed final matrices after its blank-line-only parser correction, retaining the failed source and traceback.",
+      "repair_class": "instrument/acceptance defect",
+      "owner_source": "Independent EAOSE documentary assembly script.",
+      "acceptance_criteria": "All132 identities and12 interfaces retain authored judgments; no actor/native operation or frozen criterion changes.",
+      "verification": "Complete EAOSE report/findings and22 sealed payloads received, including ASSEMBLY-ERROR and preserved source history.",
+      "disposition": "ATTRIBUTED_REVIEWER_ASSEMBLY_ERROR_CORRECTED",
+      "rejected_deferred_rationale": "No new native repair or repeated actor trial is justified by this record; retain the precise demonstrated or unestablished proposition.",
+      "remaining_risk": "Documentary generation and seal correspondence are not acceptance or independent experimental replication."
+    }
+  ],
+  "new_native_defects_established": 0,
+  "inherited_findings": [
+    {
+      "predecessor": {
+        "path": "records/independent/synthesis/FINDINGS.json",
+        "bytes": 12888,
+        "sha256": "e1f25b801375d24bddccd2734b2b3022ca37b75a75350c2463912aedc8ed0bd2"
+      },
+      "original_row": {
+        "id": "AMA-SYN-F01",
+        "title": "Live pending-resource loss defeats broad completion/selection adequacy",
+        "category": "Correctness/Bugs; Architecture/Tech Debt; composed capacity/resource use",
+        "evidence": [
+          "BWP",
+          "N-COMPLETION",
+          "N-GRAPH",
+          "I-EMAS",
+          "I-EAOSE-SUPPLEMENT",
+          "CURRENT"
+        ],
+        "impact": "A still-alive pending producer can lose occupied capacity and exclusive-resource exclusions, allowing incompatible competing work. Correct pending JOIN does not prevent that separate effect.",
+        "effort": "Existing BWP owner owns the bounded implementation and regression work. AMA current qualification is documentary only.",
+        "risk": "Consequential unsafe allocation if a broad adequate-existing conclusion is relied on; no demonstrated whole-repository failure or creditor-release defect.",
+        "confidence": "High for source applicability and the reported actual witness; actual process execution is attributed to BWP, not reproduced here.",
+        "fix_sketch": "BWP must preserve nonterminal/UNKNOWN holders and captured exclusions with actual launch/settlement identity across source drift. AMA must withhold only dependent capacity/resource claims and retain surviving local predicates.",
+        "repair_class": "product-or-skill defect",
+        "owner_source": "BWP existing completion/selection owner; AMA root owns scope receiving, not duplicate implementation.",
+        "acceptance_criteria": "Actual affected consumer handles live PENDING/UNKNOWN holders, exclusive resources, source drift and ambiguous launch identity; actual terminal settlement lawfully releases. Historical recovered JSON grants no new live settlement authority. Complete adverse/positive results bind the delivered repaired source.",
+        "verification": "Full BWP comment received; independent direct code trace confirms non-PASS→BLOCKED versus ACTIVE-only holding. Root CURRENT-RECEIVING-ADDENDUM explicitly narrows claims. No implemented BWP remedy is received.",
+        "rollback_planclosure": "Do not change native files here or close BWP/AMA on this review. Preserve original seals, adverse witness and current qualification. Final acceptance remains separately owned.",
+        "rejected_deferred_rationale": "No duplicate AMA repair/probe, no blanket rerun, no source-ACTIVE rewrite substitute, no collapsing live launches by node label, and no invalidation of unaffected JOIN/schema/source results.",
+        "remaining_risk": "BWP repair and qualified delivery remain pending; authority and semantic governor compositions have their own evidence obligations.",
+        "route": "default runtime pressure/reconcile/dispatch-review",
+        "disposition": "EXISTING_OWNER_PRODUCT_DEFECT_RECEIVED; AMA_INTERNAL_DOCUMENTARY_NARROWING_SATISFIED_BY_CURRENT_ADDENDUM; IMPLEMENTATION_PENDING",
+        "affected_scopes": {
+          "primary_groups": [
+            "AMA-K006",
+            "AMA-K009",
+            "AMA-K012",
+            "AMA-K030"
+          ],
+          "related_groups": [
+            "AMA-K003",
+            "AMA-K015",
+            "AMA-K016",
+            "AMA-K017",
+            "AMA-K020",
+            "AMA-K025"
+          ],
+          "root_consequences": [
+            "Q3",
+            "Q4",
+            "Q6",
+            "Q8",
+            "Q9",
+            "Q14",
+            "Q16"
+          ],
+          "attribution_profiles": [
+            "AT-N04",
+            "AT-N05",
+            "AT-N10",
+            "AT-N15"
+          ],
+          "memory_interfaces": [
+            "MEM-I04",
+            "MEM-I05",
+            "MEM-I08",
+            "MEM-I09",
+            "MEM-I10",
+            "MEM-I11",
+            "MEM-I12"
+          ]
+        }
+      },
+      "successor_qualification": "BWP live-holder repair remains separately pending; this controlled carrier did not exercise its consumers."
+    },
+    {
+      "predecessor": {
+        "path": "records/independent/synthesis/FINDINGS.json",
+        "bytes": 12888,
+        "sha256": "e1f25b801375d24bddccd2734b2b3022ca37b75a75350c2463912aedc8ed0bd2"
+      },
+      "original_row": {
+        "id": "AMA-SYN-F02",
+        "title": "Current evidence descriptions require explicit corrected documentary successors",
+        "category": "Docs/Handoff; instrument evidence ceiling and source-identity meaning",
+        "evidence": [
+          "C-001",
+          "C-002",
+          "I-CORRECTION",
+          "CURRENT",
+          "N-RETURN"
+        ],
+        "impact": "The sealed predecessor mislabels C026/C027/C062, and the original value-test description overstates semantic rejection. Unqualified current reuse could misidentify a scientific specialization or credit the validator with a governor duty.",
+        "effort": "Small explicit documentary corrections already authored by root and independently verified by EAOSE; no product edit.",
+        "risk": "Low correction risk when predecessor identity remains preserved; high evidence confusion if an old field is presented as controlling current meaning.",
+        "confidence": "High. Exact before/after changes and independent verification received; direct validator inspection confirms the semantic ceiling.",
+        "fix_sketch": "Use AMA-CORR-001 corrected interface and AMA-CORR-002 matrix/report in current delivery, with preserved predecessor provenance and all truthful narrow test citations.",
+        "repair_class": "instrument/acceptance defect",
+        "owner_source": "AMA root current documentary projection; original independent findings owned by EAOSE.",
+        "acceptance_criteria": "C026 holonic/ASPECS context is correctly distinguished from C027 cooperation and C062 knowledge/task modeling; files-only malformed-shape rejection is separated from semantic relevance; nine truthful narrow citations and original seals survive.",
+        "verification": "Complete EAOSE correction verification received at exact current hashes; corrected12 interfaces independently challenged; validator read in full.",
+        "rollback_planclosure": "Original source and seals remain immutable. This closes documentary meaning only, not operative governor receiving or final acceptance.",
+        "rejected_deferred_rationale": "No semantic-engine validator patch, test-name rename, scientific identity rewrite or holonic architecture change is warranted.",
+        "remaining_risk": "The corrected full entry is not yet delivered publicly at this cutoff; actual governed semantic receiving remains pending.",
+        "route": "default runtime pressure/reconcile/dispatch-review",
+        "disposition": "RESOLVED_AT_INTERNAL_DOCUMENTARY_SCOPE; COMPLETE_DELIVERY_PENDING"
+      },
+      "successor_qualification": "Internal documentary corrections remain valid. Actual ordinary semantic receiving now exists at O01 scope; public full-entry delivery remains a separate obligation."
+    }
+  ],
+  "external_distinct_finding": {
+    "source": "W17; EAA current-addendum and EAOSE WF-E09",
+    "finding": "BWP phase-census residual wording false refusal",
+    "status": "Previously received separately owned defect; zero implemented repairs at checkpoint. No actor/native rerun or new repair credit here."
+  },
+  "inherited_receipt_loss": {
+    "source": "W19",
+    "status": "SPR original instruction-child raw receipt remains lost; complete parent transcription is qualified surviving evidence."
+  },
+  "dismissed_observations": [
+    {
+      "id": "AMA-SYN-WD01",
+      "observation": "First owner-carrier read precedes later queued-message record.",
+      "reason": "The carrier existed first; the queue record is not its first receiving timestamp.",
+      "falsifier": "An impossible creation/read order or a consequential exact-latency claim unsupported by actual delivery evidence.",
+      "evidence": [
+        "W08",
+        "W13",
+        "W14"
+      ]
+    },
+    {
+      "id": "AMA-SYN-WD02",
+      "observation": "One auxiliary equality assertion failed, so every actual operation must be treated as unobserved.",
+      "reason": "Exact retained target effects, independent semantic records, existing cutoff contract and separately completed checks support their own claims; no global all-green inference is made.",
+      "falsifier": "A specific target, claim, authorization or cutoff mismatch that defeats the dependent proposition.",
+      "evidence": [
+        "W09",
+        "W11",
+        "W12",
+        "W13",
+        "W21"
+      ]
+    }
+  ],
+  "no_aggregate_success_or_acceptance": true
+}

@@ -1,0 +1,72 @@
+{
+  "schema": "ama-spr-actual-main-recovered-carrier-seal/1",
+  "sealed_at_utc": "2026-12-06T04:33:07.295284+00:00",
+  "recovery_agent": "/root/ama_spr_receipt_recovery",
+  "original_independent_reviewer": "/root/ama_spr_actual_main_receiving",
+  "status": "COMPLETE_DELIVERED_REPORT_CARRIER_AND_EXACT_DECODED_LOG_RECOVERED",
+  "source_scope": "Prior complete final report in inherited parent conversation; one current decoded-job-log retrieval for custody identity only",
+  "actual_qualified_run": 47573637067,
+  "attempt": 1,
+  "job": 145841899170,
+  "actual_qualified_commit": "e8019e861e547e620f4ec81785692e51e8836d80",
+  "actual_qualified_tree": "10add80dd026b95bb15c5c4931fca5d66cb3c10c",
+  "report": {
+    "path": "REPORT.md",
+    "bytes": 37910,
+    "sha256": "f0351255ac29823dd9ba39f9afc4138ef583cf2efc279e5e72ed57a16987bc18",
+    "identity_kind": "NEW_PERSISTED_CARRIER_NOT_A_PRIOR_ORIGINAL_FILE_HASH"
+  },
+  "log": {
+    "path": "job-145841899170-decoded.log",
+    "bytes": 710105,
+    "sha256": "3aaa7d97296ea9c88a92ccff7a88b23fcd7160f574cdb6f9f67e1e29b51552d9",
+    "identity_kind": "EXACT_PRIOR_CONNECTOR_DECODED_UTF8_SERIALIZATION"
+  },
+  "files": [
+    {
+      "path": "LOG-RECOVERY-RECEIPT.json",
+      "bytes": 1801,
+      "sha256": "81d628a1796e34932e5fabf47615dafca40d05a267ca065bcd256ffe43a73319"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2477,
+      "sha256": "08ebf5484c5a6a75ad68659f802cf554f8e9b1321efe4c3136cc15b9140b0e3e"
+    },
+    {
+      "path": "RECOVERY-RECEIPT.json",
+      "bytes": 3870,
+      "sha256": "2542fce76a8558f0b8d92cdd49326cbf618330849a4d59525a2842a032cb6a09"
+    },
+    {
+      "path": "REPORT.md",
+      "bytes": 37910,
+      "sha256": "f0351255ac29823dd9ba39f9afc4138ef583cf2efc279e5e72ed57a16987bc18"
+    },
+    {
+      "path": "history/LOG-RECOVERY-RECEIPT-before-timestamp-field-correction.json",
+      "bytes": 1450,
+      "sha256": "409c74d3ce6090fca7499f64b76928e451fbbe76f51a34c44de3cd7a736c1f17"
+    },
+    {
+      "path": "job-145841899170-decoded.log",
+      "bytes": 710105,
+      "sha256": "3aaa7d97296ea9c88a92ccff7a88b23fcd7160f574cdb6f9f67e1e29b51552d9"
+    },
+    {
+      "path": "raw-fetch-response.json",
+      "bytes": 730739,
+      "sha256": "db4acbe3dfbab1934f318a48fcedab2fad1c8683f666d35f390c55ba47750c5b"
+    }
+  ],
+  "payload_file_count": 7,
+  "payload_bytes": 1488352,
+  "original_ephemeral_parser_objects_and_other_raw_tool_responses": "Not contained in this recovery; original complete method/result/limitation account is retained in REPORT.md. No invented replacements.",
+  "new_qualification_runs": 0,
+  "new_scientific_reviews": 0,
+  "source_mutations": 0,
+  "external_mutations": 0,
+  "accepting_acts": 0,
+  "closures": 0,
+  "self_hash_excluded": true
+}

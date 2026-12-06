@@ -1,0 +1,178 @@
+{
+  "status": "SOURCE_RECEIVING_RECORD_SET_SEALED_NOT_ACCEPTED",
+  "at_utc": "2026-12-05T21:48:48.867399+00:00",
+  "role": "SOURCE_EXPOSED_RECEIVING_CONTRIBUTOR_NOT_ACCEPTING_AUDITOR",
+  "files": [
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/memory/ARGUMENT_RECEIVING_MATRIX.json",
+      "bytes": 6657367,
+      "sha256": "a3cc735295ffdfde749a93136e3508b6b6087c1ce4b409a2e3088edb40c70525"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/memory/CURRENT_M01_M14_CASES.json",
+      "bytes": 21199,
+      "sha256": "6298b8a043bfd56106cd2bdeab3d356e5d0e7db2a40e368e861a6d36c8817949"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/memory/CURRENT_M01_M14_READING_PLAN.json",
+      "bytes": 1254,
+      "sha256": "d2a4ccfe1f5020bd9428fce72408783931453bb0bd6a691e8356845bde707818"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/memory/CURRENT_PROJECTION_CORRESPONDENCE.json",
+      "bytes": 235042,
+      "sha256": "086539afb3a7217ca01e6316bf400532e76f42d14b20e1715e890ab88ff1bab0"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/memory/ENCODED_SCOPES.json",
+      "bytes": 4609326,
+      "sha256": "3b9aff61d39bfc937769f7105d38c0cdd099240c03ed41d70b3408b0f5ace80d"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/memory/EXACT_FACTOR_RECIPES.json",
+      "bytes": 646528,
+      "sha256": "341149ece56c421ec2769fb33f791957894c4b48ef1f78d856ac7dc93b127272"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/memory/EXACT_VALUES.json",
+      "bytes": 654986,
+      "sha256": "cbe48a0786172ad5682060dbf6dd1dbf1e7ede45c316d49b07e965d1253fb130"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/memory/FACTORED_READING_PLAN.json",
+      "bytes": 71547,
+      "sha256": "b9c9837d9008eaab46eb1587e38d981bac8abfa0e87f3e55fbeb438ffdcfd63b"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/memory/FINDINGS.json",
+      "bytes": 45100,
+      "sha256": "22b714d2bf71dd52e7db0683095813484578f19de3db6597b33b2565bd48b199"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/memory/FULL_OCCURRENCE_MAP.json",
+      "bytes": 4968075,
+      "sha256": "ce47a6983276e8e55a1341b773163d0a08c9a34302af1f414322adc1a82d5283"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/memory/INTERFACE_ASSESSMENT.json",
+      "bytes": 63604,
+      "sha256": "5fe7ea04b40a430480d4cfe89540a3bd8359cdafbc720e98cb5506f4207e1be3"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/memory/MECHANICAL_TOKENS.json",
+      "bytes": 960237,
+      "sha256": "e5ed6d8ef653bce69060c3d1cdd922c2b95d4bf531d07f47d24edd059b033279"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/memory/MECHANICAL_VERIFICATION.json",
+      "bytes": 6671,
+      "sha256": "f3d2626168749c2727f8ad2da5117be2431ec558fb6261622ccd94f319bcd86f"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/memory/NATIVE_OWNER_EVIDENCE.json",
+      "bytes": 7317,
+      "sha256": "5f76c5d7a657d3e9848a903f031daadf083313f4ee845c89d199c07df727f009"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/memory/OBLIGATION_MEMORY_DIRECTION_STUDY_001.json",
+      "bytes": 34822,
+      "sha256": "e76f3ac7b4c5841bfebfd9b1c03e37e9bc4fba3dcee09735da356f33cb51fdb7"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/memory/PRIOR_STUDY_BASIS_BINDINGS.json",
+      "bytes": 40837,
+      "sha256": "307044e3ca8deea2e0a026f9fd896c6f0f916837df0d075ed37699d7aabb8f62"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/memory/PRIOR_STUDY_READING_PLAN.json",
+      "bytes": 1121,
+      "sha256": "1063d50c43298752978ef06dc35d9f68d7230e39c9ee65c989d08d9c5f0065c0"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/memory/PRIOR_STUDY_RECOVERY.json",
+      "bytes": 3178,
+      "sha256": "c7cd7d875c196b4630b317f0f1d424df0ed2a0e8ea1f3a929c56ed68ce63d2d5"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/memory/PROJECTION_RECONCILIATION.json",
+      "bytes": 818150,
+      "sha256": "fae875e38194d22980ef7e03ee00173c802710c5682647f3fe054b1d3e8b5a52"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/memory/READING_EVIDENCE.json",
+      "bytes": 29852,
+      "sha256": "1570291bafe10135e6e7055af988f5b4c52985025170a2932636de09e858df1a"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/memory/READING_PLAN.json",
+      "bytes": 21412,
+      "sha256": "fc45463f54469a5c28e228972af0ddf1c62ce193d17e023c3d8283787d87d457"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/memory/READ_MASK.json",
+      "bytes": 7739,
+      "sha256": "b7573fdbd3ddf7bb35708005d135f1dc07b2a825a70d7371ce289ccd60f35f27"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/memory/REPORT.md",
+      "bytes": 32328,
+      "sha256": "1bbc55ead64b7d54ad8785963b15e77b95e7666a17d1ba693e2973d9ddaa5a9f"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/memory/SEMANTIC_TOKENS_READING_PLAN.json",
+      "bytes": 1526,
+      "sha256": "9d0fab4766ecffc070d39a5549d528118cb536c17b866bab46709631400b6a62"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/memory/SOURCE_SCOPE.json",
+      "bytes": 2638,
+      "sha256": "a2d2b274c1b42d736f1fa2dce3976beccfc0303bccd96c34f09029f08e361c7a"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/memory/STATUS.json",
+      "bytes": 2239,
+      "sha256": "75039d9d3168e3ef2cac501aee10eaba47bd566686669985d051e3a0ceb90b51"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/memory/SUPPLEMENTAL_READING_PLAN.json",
+      "bytes": 6309,
+      "sha256": "c743a572d01be46876b8e2ad4613892b3e40728b8433a71a04701cc3ebd89730"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/memory/factor_reading.py",
+      "bytes": 3841,
+      "sha256": "d8c6a194d4ea4b84c12c64621056ce96a878694d7538b016e257c0780d37bff2"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/memory/finalize_receiving.py",
+      "bytes": 54185,
+      "sha256": "c4ca30864ef0869be20f93d68991b0fa201eba427db3355f45ac4b7486344c55"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/memory/prepare_receipt.py",
+      "bytes": 7845,
+      "sha256": "0d8b1f12539057d967da7a1b77fa6b2325a67bed1e4e10cc926f569caffbab99"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/memory/reconcile_interfaces.py",
+      "bytes": 9434,
+      "sha256": "a064a6b8d7d3766f987452165cbdf2f7277d2d84a2e0470760f76e2b2c3a80f1"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/memory/semantic-reading-evidence.tar.gz",
+      "bytes": 204626,
+      "sha256": "1a675857cc5365774ab30f98abc3d2907683ef98e944dc67e99a3b5f0beb7d13"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/memory/supplemental_receipt.py",
+      "bytes": 5151,
+      "sha256": "00a342cdb27d269581a5db7c7c4133c3d7babb9310ae1df00fdc4f2de7d61861"
+    }
+  ],
+  "self_excluded": true,
+  "source_acceptance": false,
+  "target_acceptance": false,
+  "independent_review_status": "REQUIRED_AND_PENDING_FOR_EVERY_CONSEQUENTIAL_ADEQUATE_EXISTING_OR_NO_CHANGE_DISPOSITION",
+  "scope": "Only owned records/synthesis/memory files. No product/source/GitHub mutation; raw CP0037 archive remains separately identified in owned temporary recovery directory.",
+  "l3_receipt": "records/l3/SEAL.json remains unchanged and separately scoped."
+}

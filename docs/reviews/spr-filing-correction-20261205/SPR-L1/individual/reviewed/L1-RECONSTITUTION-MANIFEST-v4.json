@@ -1,0 +1,102 @@
+{
+  "version": "SPR-L1-2026-12-05-reconstitution-v4",
+  "status": "COMPLETE_DOCUMENTARY_RECONSTITUTION_PENDING_CURRENT_EXACT_SUBJECT_REVIEW",
+  "identifier": "R-0046",
+  "allocation_status": "Previously unallocated proposed consecutive allocation; governing executor binds actual registry/publication readback.",
+  "title": "R-0046 — [SPR-L1] Evolved System Identification — Identify the needed query and preserve observation and composition limits",
+  "old_v3_core_sha256": "2b44127230748736b4c26cef16a35d1dc1f7b9bd171a660c2bbbd105290d097d",
+  "old_core_recovered": false,
+  "source_head": "99658af477e2e17206f9fa044edaa20f4aa21a3b",
+  "source_tree": "89b757ad045f5bd5c52c9b388f786b5fd4460ce2",
+  "science_rows": 83,
+  "current_rows": 83,
+  "new_science_product_or_qualification_campaign": false,
+  "current_decision_counts": {
+    "PRESERVE_EXISTING_NATIVE_MECHANISM": 40,
+    "IMPLEMENTED_SHARED_OWNER_CLARIFICATION": 9,
+    "CONDITIONAL_APPLICATION_NO_NEW_DOMAIN_MECHANISM": 31,
+    "RESEARCH_ONLY_STRONGER_CLAIM_WITH_USABLE_PARTIAL_INPUTS": 3
+  },
+  "publication_files": [
+    {
+      "path": "PUBLICATION-01-governing-part-1.md",
+      "utf8_bytes": 49396,
+      "characters": 49327,
+      "sha256": "d0edb5d064b96f59c0bc64f073b7483ab58d17a6218d911066d5314bb112af56"
+    },
+    {
+      "path": "PUBLICATION-02-governing-part-2.md",
+      "utf8_bytes": 36625,
+      "characters": 36550,
+      "sha256": "0adf330deba1bccdb37143c7d8823f794e2e40091f1b5da1bc40f6e1fe329831"
+    },
+    {
+      "path": "PUBLICATION-03-complete-scientific-annex.md",
+      "utf8_bytes": 39908,
+      "characters": 39556,
+      "sha256": "dca8b13e029a4258036b8fac93979a3d71ffbe2dfbb9147c0358a91d99e2ec8e"
+    },
+    {
+      "path": "PUBLICATION-04-01-current-dispositions.md",
+      "utf8_bytes": 53356,
+      "characters": 53298,
+      "sha256": "feec7f2ec2a2cd7e73b42c1c876934ea3d484ec3d47107fa82e0e8308f1b2d0b"
+    },
+    {
+      "path": "PUBLICATION-04-02-current-dispositions.md",
+      "utf8_bytes": 53470,
+      "characters": 53406,
+      "sha256": "0faef43a6db5fe48e7663c96fb9f33e2c8ca30dc62ec678a8c483dc2420366eb"
+    },
+    {
+      "path": "PUBLICATION-04-03-current-dispositions.md",
+      "utf8_bytes": 54119,
+      "characters": 54055,
+      "sha256": "569ae80fe2c246039ffbd026f289fa81d9cb54a4fa3476a2f262f8dc8cc025b3"
+    },
+    {
+      "path": "PUBLICATION-04-04-current-dispositions.md",
+      "utf8_bytes": 41221,
+      "characters": 41181,
+      "sha256": "a8a654b2f9f1d5801d59e997299d1e5fcf78d6d4165aa101571a32a43f76a9ac"
+    }
+  ],
+  "supporting_files": [
+    {
+      "path": "SPR-L1-SPECIFICATION-RECOVERY-v4.md",
+      "utf8_bytes": 85758,
+      "characters": 85620,
+      "sha256": "24d776e38bd8ea58ea5c976267660025b387e81dbf61bfddbd52521d9af377fe"
+    },
+    {
+      "path": "SPR-L1-ORIGINAL-ANNEX-L1-v5.md",
+      "utf8_bytes": 38864,
+      "characters": 38518,
+      "sha256": "e7eae17c00d39fff32710573fe603c27f4b21c4b226561ccbf7c0e6b4bbbe8c3"
+    },
+    {
+      "path": "SPR-L1-CURRENT-DISPOSITIONS-RECOVERY-v4.json",
+      "utf8_bytes": 212871,
+      "characters": 212819,
+      "sha256": "76183339b6eb979295cf38636f9c117a21415f4954e1d8970ee7009fb7e4401e"
+    },
+    {
+      "path": "retained-reviewed-excerpts.md",
+      "utf8_bytes": 24437,
+      "characters": 24336,
+      "sha256": "a560d8ef54d2f3f53e844576d2154494cc37edecf10366aa645ca948a83c6975"
+    },
+    {
+      "path": "TERMINAL-INDEPENDENT.md",
+      "utf8_bytes": 17701,
+      "characters": 17687,
+      "sha256": "4c8ad6691be72c897eae49fa1632cc5f69aecb433e10eaeace99d8c46d8788c1"
+    },
+    {
+      "path": "TERMINAL-INDEPENDENT-CHECKS.json",
+      "utf8_bytes": 201504,
+      "characters": 201504,
+      "sha256": "5b63a199e3ef615b4bff0db6ad16356300b0866efb810752434013a54f3134ca"
+    }
+  ]
+}

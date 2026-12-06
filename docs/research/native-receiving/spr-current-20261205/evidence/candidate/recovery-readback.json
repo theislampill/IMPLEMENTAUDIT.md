@@ -1,0 +1,35 @@
+{
+  "scope": "Isolated source-only recovery rehearsal; no live branch rollback or installation",
+  "candidate_before": "4e586eff5b7b179b2630399a61b4a0296c6f897c",
+  "restored_native_parent": "c7fe463c940e97fe543b6f46850faf75ce7afb81",
+  "restored_owners": [
+    {
+      "path": "skills/implementaudit/references/planning-depth.md",
+      "restored_parent_bytes": true,
+      "sha256": "ff6e7ef2a93715cc0aadf46b1806004a9641a799a83965fd2a9e302e79534c08"
+    },
+    {
+      "path": "skills/implementaudit/references/phase-design.md",
+      "restored_parent_bytes": true,
+      "sha256": "357260e9d060fe0e878d0e315ca36b80c7a4d9431a2f9900598a3aa7d9923631"
+    },
+    {
+      "path": "skills/implementaudit/references/audit-playbook.md",
+      "restored_parent_bytes": true,
+      "sha256": "84cbcc6b332431c0b2b760a3d8406579379023c1acf47de212c85aa1f55c984a"
+    },
+    {
+      "path": "skills/implementaudit/references/transcript-contract.md",
+      "restored_parent_bytes": true,
+      "sha256": "4d45e59ec4296ecf96d9fba1ef9e1f02d9f52c1283bfad24ec416cfd91fb2566"
+    }
+  ],
+  "public_disclosure": "All four current portal bridges retain independently verified author recovery and missing final proof; factual correction not rolled back with withdrawn native delta.",
+  "behavior_reuse": "Baseline D1-D9 exact task/guard/source meanings reused only for the restored source behavior. The four restored native owners equal baseline bytes; governor/children/C/continuity/lifecycle were already unchanged. This supports preservation of the observed supplied-source response, not a fresh recovery response or installed/native operation.",
+  "limits": [
+    "Restored source retains known initial-use and A/T progressive-route insufficiencies; no current SPR-complete claim.",
+    "Historical full snapshot with stale availability claim is not a deliverable current disclosure.",
+    "No irreversible runtime effect or live installation to restore.",
+    "Published candidate and earlier evidence remain historical; this local rehearsal does not erase publication."
+  ]
+}

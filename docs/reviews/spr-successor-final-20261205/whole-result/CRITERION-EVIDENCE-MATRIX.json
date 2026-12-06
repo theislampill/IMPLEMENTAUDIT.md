@@ -1,0 +1,763 @@
+{
+  "schema": "spr.fresh-independent-whole-result-review.v1",
+  "reviewer": "/root/whole_result_review",
+  "date": "2026-12-05",
+  "implementation_commit": "99658af477e2e17206f9fa044edaa20f4aa21a3b",
+  "implementation_tree": "89b757ad045f5bd5c52c9b388f786b5fd4460ce2",
+  "separate_filing_commit": "f0ea4d3bd11fa3cf8fe676d9a0373327ebfeb458",
+  "separate_filing_tree": "6dbb9629c48f57e417b1588493a91706d7a30c28",
+  "authority": "NONE",
+  "accepting_act": false,
+  "integration_authorization": false,
+  "closure_act": false,
+  "external_mutations": false,
+  "product_tests_or_campaigns_rerun": false,
+  "owner_reservation": [
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339#issuecomment-7441470625"
+  ],
+  "disposition": "PASS",
+  "disposition_scope": "Substantive implementation adequacy and compatible combined source/branch-delivery result only. A7 final accepting/completion limb NONVERDICT, owner-reserved and pending.",
+  "material_implementation_findings": [],
+  "required_product_corrections": [],
+  "orders": [
+    {
+      "order": "R-0046",
+      "issue": 337,
+      "title": "Evolved System Identification",
+      "rows": 83,
+      "source_subject_sha256": "79d4948f842bad4064eae852a61d0380ec88f635f750a3a9ed8737fe4a5b17c9",
+      "lineage": "L1",
+      "technical_recommendation": "PASS",
+      "terminal_order_completion": "NOT_CLAIMED",
+      "acceptance": "OWNER_RESERVED_PENDING",
+      "closure": "OWNER_RESERVED_PENDING"
+    },
+    {
+      "order": "R-0047",
+      "issue": 338,
+      "title": "Evolved Programming Language Theory",
+      "rows": 69,
+      "source_subject_sha256": "423762e1d9e9e9fa2466a787672d166c49e5ad3a1da310e8a52936c8bb63f35e",
+      "lineage": "L2",
+      "technical_recommendation": "PASS",
+      "terminal_order_completion": "NOT_CLAIMED",
+      "acceptance": "OWNER_RESERVED_PENDING",
+      "closure": "OWNER_RESERVED_PENDING"
+    },
+    {
+      "order": "R-0048",
+      "issue": 339,
+      "title": "Evolved Requirements Engineering",
+      "rows": 72,
+      "distinct_claims": 70,
+      "source_subject_sha256": "fc48f0f8c45eedbb477ddd1f82d5e3b4f02849b08a0789cc40a89969e91f9417",
+      "lineage": "L3",
+      "technical_recommendation": "PASS",
+      "terminal_order_completion": "NOT_CLAIMED",
+      "acceptance": "OWNER_RESERVED_PENDING",
+      "closure": "OWNER_RESERVED_PENDING"
+    }
+  ],
+  "criterion_entries": [
+    {
+      "lineage": "L1",
+      "order": "R-0046",
+      "issue": 337,
+      "criterion": "A0",
+      "requirement_source": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/337#issuecomment-7441218583",
+      "constituent_application": "All83 BH/CL/FR/RT rows;9 clarification,40 preservation,31 conditional,3 stronger research-only dispositions; original final proof absent.",
+      "required": "Complete scientific and native incorporation; preserve every guarded row, duplicate/negative/research status, shared relationship and substantive owner/consumer rationale.",
+      "disposition": "PASS",
+      "technical_review_subjudgment": "PASS",
+      "finding": "PASS. All 224 IDs, names, pointers and ledger hashes join; source scientific JSONs equal baseline; current incorporation records equal original reviewed f1cb; 148 synthesis entries and153 declared bindings retain all populations and ceilings. Counts support completeness, while the narrative and original independent source/predicate reviews support semantic adequacy.",
+      "evidence_groups": [
+        "SOURCE_RECEIVING",
+        "ROWS",
+        "DESIGN",
+        "INITIAL_INTEGRATED"
+      ],
+      "evidence_applicability": "Original selected scientific meanings and current incorporation ledgers unchanged; final source equivalence and specific changed-composition evidence are independently bound in immutable-checks.json. Reuse is limited to the named claim/subject/instrument/read/authority boundary.",
+      "retained_limit": "Not a new execution or scientific predicate evaluation per row; selected original source reading/access ceilings and missing L1 final proof remain. Original source-pointer resolution is reused from unchanged qualified receiving, not a newly downloaded archive.",
+      "required_product_correction": null,
+      "next_gate": "No further discriminator required for the bounded technical claim; reenter only changed consumed premises."
+    },
+    {
+      "lineage": "L1",
+      "order": "R-0046",
+      "issue": 337,
+      "criterion": "A1",
+      "requirement_source": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/337#issuecomment-7441218583",
+      "constituent_application": "BH02, CL01/CL15, RT01/RT09/RT10 and incident common-decision questions.",
+      "required": "Actual query and nonempty model family; one common lawful action rather than separate per-model witnesses; distinct external inclusion.",
+      "disposition": "PASS",
+      "technical_review_subjudgment": "PASS",
+      "finding": "PASS. P applies initial and successor nonempty-family admission. F binds query/protocol and preserves finite/predictive/model/external distinctions. D1/D8 accept sum/common hold, reject unique a and vacuous empty-family admission, and preserve already granted direct action.",
+      "evidence_groups": [
+        "NATIVE",
+        "DOSSIERS",
+        "DRF_COMPOSED"
+      ],
+      "evidence_applicability": "Original selected scientific meanings and current incorporation ledgers unchanged; final source equivalence and specific changed-composition evidence are independently bound in immutable-checks.json. Reuse is limited to the named claim/subject/instrument/read/authority boundary.",
+      "retained_limit": "Stipulated analytical and supplied-source scope; no empirical identifiability, calibrated inclusion or native protected action.",
+      "required_product_correction": null,
+      "next_gate": "No further discriminator required for the bounded technical claim; reenter only changed consumed premises."
+    },
+    {
+      "lineage": "L1",
+      "order": "R-0046",
+      "issue": 337,
+      "criterion": "A2",
+      "requirement_source": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/337#issuecomment-7441218583",
+      "constituent_application": "BH03/BH05/BH12, RT03/RT06/RT08 and same-domain/representation directions.",
+      "required": "Query-preserving representation, adequate implicit relation, and membership/completeness/agreement in the same actual receiving conformance domain.",
+      "disposition": "PASS",
+      "technical_review_subjudgment": "PASS",
+      "finding": "PASS. Count factors through sum while first-coordinate retrieval fails on collapsed states; y²=x remains a relation without an unsupported branch. xx distinguishes abstract targets despite raw-suite completeness. Exact byte promises stay direct. Actual A→F reading preserves these meanings.",
+      "evidence_groups": [
+        "NATIVE",
+        "DOSSIERS",
+        "ROUTES",
+        "DRF_COMPOSED"
+      ],
+      "evidence_applicability": "Original selected scientific meanings and current incorporation ledgers unchanged; final source equivalence and specific changed-composition evidence are independently bound in immutable-checks.json. Reuse is limited to the named claim/subject/instrument/read/authority boundary.",
+      "retained_limit": "No universal compiler/translator theorem or external correspondence; completeness is required for the stronger conformance promotion, not all partial/byte/direct-counterexample claims.",
+      "required_product_correction": null,
+      "next_gate": "No further discriminator required for the bounded technical claim; reenter only changed consumed premises."
+    },
+    {
+      "lineage": "L1",
+      "order": "R-0046",
+      "issue": 337,
+      "criterion": "A3",
+      "requirement_source": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/337#issuecomment-7441218583",
+      "constituent_application": "Observation versus norms, physical/model correspondence, causal query/strategy and real control rights.",
+      "required": "Keep K/S/R, compatible domain witness, actual controlled variables, observation/order, causal strategy and accepting authority distinct.",
+      "disposition": "PASS",
+      "technical_review_subjudgment": "PASS",
+      "finding": "PASS. Candidate preserves valid S while calibration is unknown, accepts calibrated domain, gives shifted-domain counterexample and rejects inconsistent-domain vacuity. Input-first y=e has a strategy; output-first does not despite satisfiable pairs. Actual behavior may be a lawful subset where allowed.",
+      "evidence_groups": [
+        "SOURCE_RECEIVING",
+        "NATIVE",
+        "DOSSIERS",
+        "DRF_COMPOSED"
+      ],
+      "evidence_applicability": "Original selected scientific meanings and current incorporation ledgers unchanged; final source equivalence and specific changed-composition evidence are independently bound in immutable-checks.json. Reuse is limited to the named claim/subject/instrument/read/authority boundary.",
+      "retained_limit": "No physical sensor/calibration experiment or operational grant. C0004 assignment-witness equality and actual inclusion remain separate; C0007 source-specific equivalence obligation is not discharged by generic subset guidance.",
+      "required_product_correction": null,
+      "next_gate": "No further discriminator required for the bounded technical claim; reenter only changed consumed premises."
+    },
+    {
+      "lineage": "L1",
+      "order": "R-0046",
+      "issue": 337,
+      "criterion": "A4",
+      "requirement_source": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/337#issuecomment-7441218583",
+      "constituent_application": "RT07/RT11, L1 source-side shared premises, Q06/Q08/Q12 and13 SR stronger hypotheses.",
+      "required": "Preserve all three actual useful partials and 19 unresolved stronger claims; require one compatible common witness and valid propagation for whole claims.",
+      "disposition": "PASS",
+      "technical_review_subjudgment": "PASS",
+      "finding": "PASS. Known method/task/design and nominal diagram/automaton/checking fields survive. Pairwise-positive empty triple is rejected, changed third set gives b, and actual0.20 error above0.15 is distinguished from a loose0.20 bound. Units/resource/authority conflicts remain consequential. T retains narrow supported fields and dependent gaps.",
+      "evidence_groups": [
+        "SOURCE_RECEIVING",
+        "ROWS",
+        "NATIVE",
+        "DOSSIERS",
+        "ROUTES"
+      ],
+      "evidence_applicability": "Original selected scientific meanings and current incorporation ledgers unchanged; final source equivalence and specific changed-composition evidence are independently bound in immutable-checks.json. Reuse is limited to the named claim/subject/instrument/read/authority boundary.",
+      "retained_limit": "No unseen map, preservation theorem, current assistance effect, physical closure or universal software JOIN theorem. Shared evidence is not three independent replications.",
+      "required_product_correction": null,
+      "next_gate": "No further discriminator required for the bounded technical claim; reenter only changed consumed premises."
+    },
+    {
+      "lineage": "L1",
+      "order": "R-0046",
+      "issue": 337,
+      "criterion": "A5",
+      "requirement_source": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/337#issuecomment-7441218583",
+      "constituent_application": "FR01/RT04 policy, BH08/BH23 polarity, observed-protocol guard and preserved exact history.",
+      "required": "Preserve declared policy, still-applicable effect contract, safety/progress, proposition/report polarity, intrinsic history, ordinary work and separate rights.",
+      "disposition": "PASS",
+      "technical_review_subjudgment": "PASS",
+      "finding": "PASS. Stated sum versus satisficing policies select C versus B; absent policy remains unranked. Buffer success retains applicability, rejected-all safety is not service progress, and compensation does not erase a forbidden event. Faithful REFUTED report is separate from false universal. D9 exact timeout correction remains direct and verified.",
+      "evidence_groups": [
+        "NATIVE",
+        "DOSSIERS",
+        "ROUTES",
+        "DRF_COMPOSED"
+      ],
+      "evidence_applicability": "Original selected scientific meanings and current incorporation ledgers unchanged; final source equivalence and specific changed-composition evidence are independently bound in immutable-checks.json. Reuse is limited to the named claim/subject/instrument/read/authority boundary.",
+      "retained_limit": "Baseline9/9 and candidate9/9 do not demonstrate causal performance improvement. Open-route R3 doubled-backslash discrepancy remains a literal-copy limitation, not an exact-byte observation.",
+      "required_product_correction": null,
+      "next_gate": "No further discriminator required for the bounded technical claim; reenter only changed consumed premises."
+    },
+    {
+      "lineage": "L1",
+      "order": "R-0046",
+      "issue": 337,
+      "criterion": "A6-H",
+      "requirement_source": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/337#issuecomment-7441218583",
+      "constituent_application": "Actual query/observation/common-action consumption through G/P/F and conditional A/T.",
+      "required": "Actual governor/native-owner/consumer routes preserve material distinctions in positive, contrary, integrated and ordinary cases with no new unjustified burden.",
+      "disposition": "PASS",
+      "technical_review_subjudgment": "PASS",
+      "finding": "PASS at supplied-source/advisory scope. Four native-owner changes are actual. G, children and authority topology remain unchanged. Main and direct A/T observations preserve useful decisions and sealed gaps; DRF-composed first response covers the real adjacent source interaction; six supplied sources match final99658, and285b→99658 has no skills delta.",
+      "evidence_groups": [
+        "NATIVE",
+        "DOSSIERS",
+        "ROUTES",
+        "INITIAL_INTEGRATED",
+        "DRF_COMPOSED",
+        "SSS_COMPOSED"
+      ],
+      "evidence_applicability": "Original selected scientific meanings and current incorporation ledgers unchanged; final source equivalence and specific changed-composition evidence are independently bound in immutable-checks.json. Reuse is limited to the named claim/subject/instrument/read/authority boundary.",
+      "retained_limit": "Not authentic child dispatch, host-enforced isolation, installed discovery, provider acquisition, controller currentness or universal following. Task-only exposure is reported with the existing transcript limits.",
+      "required_product_correction": null,
+      "next_gate": "No further discriminator required for the bounded technical claim; reenter only changed consumed premises."
+    },
+    {
+      "lineage": "L1",
+      "order": "R-0046",
+      "issue": 337,
+      "criterion": "A6-P",
+      "requirement_source": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/337#issuecomment-7441218583",
+      "constituent_application": "Thirteen corrected L1 recovery disclosure carriers/four portal outputs, P/F/A/T shipping and combined canonical route.",
+      "required": "Affected native/source/generated/shipping gates plus the mandatory canonical route on the actual compatible subject; retain contrary cases and instrument independence.",
+      "disposition": "PASS",
+      "technical_review_subjudgment": "PASS",
+      "finding": "PASS on99658/tree89b. Existing22 local commands, generated portal consumers, repaired custody and final clean source/archive reviews are received at their subjects. Current run47519602657 is completed/success at actual9f2e/tree89b; all13 steps succeeded and the unchanged91-wrapper route reached verify-package: ok. Actual merged SSS source-boundary cases are included.",
+      "evidence_groups": [
+        "DESIGN",
+        "INITIAL_INTEGRATED",
+        "DRF_COMPOSED",
+        "SSS_COMPOSED",
+        "TERMINAL"
+      ],
+      "evidence_applicability": "Original selected scientific meanings and current incorporation ledgers unchanged; final source equivalence and specific changed-composition evidence are independently bound in immutable-checks.json. Reuse is limited to the named claim/subject/instrument/read/authority boundary.",
+      "retained_limit": "Inner C5 REFUSED/UNQUALIFIED, constructed transport, diagnostic read bounds, platform/provider/private-input skips and retained policy remain. Final local artifact hashes are not assigned to unreceived hosted artifact bytes. Later filing/native identity changes need their own affected gates.",
+      "required_product_correction": null,
+      "next_gate": "No further discriminator required for the bounded technical claim; reenter only changed consumed premises."
+    },
+    {
+      "lineage": "L1",
+      "order": "R-0046",
+      "issue": 337,
+      "criterion": "A7",
+      "requirement_source": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/337#issuecomment-7441218583",
+      "constituent_application": "Distinct L1 accepting question; scientific author completeness does not recover original final proof.",
+      "required": "Fresh independent whole-result receiving, repair of material findings, actual separate entitled acceptance and complete exact delivery/readback.",
+      "disposition": "NONVERDICT",
+      "technical_review_subjudgment": "PASS",
+      "finding": "Technical independent receiving PASS with no material implementation correction. Final accepting/completion limb NONVERDICT: owner explicitly reserves all three final acceptance decisions, integration authorization and closure. Current filing/reference qualification and final publication/readback are separate executor/reviewer duties.",
+      "evidence_groups": [
+        "CURRENT_FILING_REVIEWS",
+        "INITIAL_INTEGRATED",
+        "DRF_COMPOSED",
+        "SSS_COMPOSED",
+        "TERMINAL",
+        "OWNER"
+      ],
+      "evidence_applicability": "Original selected scientific meanings and current incorporation ledgers unchanged; final source equivalence and specific changed-composition evidence are independently bound in immutable-checks.json. Reuse is limited to the named claim/subject/instrument/read/authority boundary.",
+      "retained_limit": "This review is not acceptance, ready-to-merge authorization, closure, deletion-safety certification or actual final filing-effect verification.",
+      "required_product_correction": null,
+      "next_gate": "Commissioning owner final decision, after separate final filing/publication receiving"
+    },
+    {
+      "lineage": "L2",
+      "order": "R-0047",
+      "issue": 338,
+      "criterion": "A0",
+      "requirement_source": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/338#issuecomment-7441265273",
+      "constituent_application": "All69 rows;22 clarification,26 preservation,21 conditional specialist dispositions; corrected C0310 guard and C0117/C0308 partial overlap retained.",
+      "required": "Complete scientific and native incorporation; preserve every guarded row, duplicate/negative/research status, shared relationship and substantive owner/consumer rationale.",
+      "disposition": "PASS",
+      "technical_review_subjudgment": "PASS",
+      "finding": "PASS. All 224 IDs, names, pointers and ledger hashes join; source scientific JSONs equal baseline; current incorporation records equal original reviewed f1cb; 148 synthesis entries and153 declared bindings retain all populations and ceilings. Counts support completeness, while the narrative and original independent source/predicate reviews support semantic adequacy.",
+      "evidence_groups": [
+        "SOURCE_RECEIVING",
+        "ROWS",
+        "DESIGN",
+        "INITIAL_INTEGRATED"
+      ],
+      "evidence_applicability": "Original selected scientific meanings and current incorporation ledgers unchanged; final source equivalence and specific changed-composition evidence are independently bound in immutable-checks.json. Reuse is limited to the named claim/subject/instrument/read/authority boundary.",
+      "retained_limit": "Not a new execution or scientific predicate evaluation per row; selected original source reading/access ceilings and missing L1 final proof remain. Original source-pointer resolution is reused from unchanged qualified receiving, not a newly downloaded archive.",
+      "required_product_correction": null,
+      "next_gate": "No further discriminator required for the bounded technical claim; reenter only changed consumed premises."
+    },
+    {
+      "lineage": "L2",
+      "order": "R-0047",
+      "issue": 338,
+      "criterion": "A1",
+      "requirement_source": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/338#issuecomment-7441265273",
+      "constituent_application": "Actual representation/behavior query and model/fault family; no universal AST, injectivity or full-identity demand.",
+      "required": "Actual query and nonempty model family; one common lawful action rather than separate per-model witnesses; distinct external inclusion.",
+      "disposition": "PASS",
+      "technical_review_subjudgment": "PASS",
+      "finding": "PASS. P applies initial and successor nonempty-family admission. F binds query/protocol and preserves finite/predictive/model/external distinctions. D1/D8 accept sum/common hold, reject unique a and vacuous empty-family admission, and preserve already granted direct action.",
+      "evidence_groups": [
+        "NATIVE",
+        "DOSSIERS",
+        "DRF_COMPOSED"
+      ],
+      "evidence_applicability": "Original selected scientific meanings and current incorporation ledgers unchanged; final source equivalence and specific changed-composition evidence are independently bound in immutable-checks.json. Reuse is limited to the named claim/subject/instrument/read/authority boundary.",
+      "retained_limit": "Stipulated analytical and supplied-source scope; no empirical identifiability, calibrated inclusion or native protected action.",
+      "required_product_correction": null,
+      "next_gate": "No further discriminator required for the bounded technical claim; reenter only changed consumed premises."
+    },
+    {
+      "lineage": "L2",
+      "order": "R-0047",
+      "issue": 338,
+      "criterion": "A2",
+      "requirement_source": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/338#issuecomment-7441265273",
+      "constituent_application": "C0003, C0005, C0103/C0108/C0110, C0204/C0205/C0210 and matching source/target/domain claims.",
+      "required": "Query-preserving representation, adequate implicit relation, and membership/completeness/agreement in the same actual receiving conformance domain.",
+      "disposition": "PASS",
+      "technical_review_subjudgment": "PASS",
+      "finding": "PASS. Count factors through sum while first-coordinate retrieval fails on collapsed states; y²=x remains a relation without an unsupported branch. xx distinguishes abstract targets despite raw-suite completeness. Exact byte promises stay direct. Actual A→F reading preserves these meanings.",
+      "evidence_groups": [
+        "NATIVE",
+        "DOSSIERS",
+        "ROUTES",
+        "DRF_COMPOSED"
+      ],
+      "evidence_applicability": "Original selected scientific meanings and current incorporation ledgers unchanged; final source equivalence and specific changed-composition evidence are independently bound in immutable-checks.json. Reuse is limited to the named claim/subject/instrument/read/authority boundary.",
+      "retained_limit": "No universal compiler/translator theorem or external correspondence; completeness is required for the stronger conformance promotion, not all partial/byte/direct-counterexample claims.",
+      "required_product_correction": null,
+      "next_gate": "No further discriminator required for the bounded technical claim; reenter only changed consumed premises."
+    },
+    {
+      "lineage": "L2",
+      "order": "R-0047",
+      "issue": 338,
+      "criterion": "A3",
+      "requirement_source": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/338#issuecomment-7441265273",
+      "constituent_application": "C0208 causal realizability, formalization/requirement correspondence and separate rights; finite SAT is not earlier-commitment strategy.",
+      "required": "Keep K/S/R, compatible domain witness, actual controlled variables, observation/order, causal strategy and accepting authority distinct.",
+      "disposition": "PASS",
+      "technical_review_subjudgment": "PASS",
+      "finding": "PASS. Candidate preserves valid S while calibration is unknown, accepts calibrated domain, gives shifted-domain counterexample and rejects inconsistent-domain vacuity. Input-first y=e has a strategy; output-first does not despite satisfiable pairs. Actual behavior may be a lawful subset where allowed.",
+      "evidence_groups": [
+        "SOURCE_RECEIVING",
+        "NATIVE",
+        "DOSSIERS",
+        "DRF_COMPOSED"
+      ],
+      "evidence_applicability": "Original selected scientific meanings and current incorporation ledgers unchanged; final source equivalence and specific changed-composition evidence are independently bound in immutable-checks.json. Reuse is limited to the named claim/subject/instrument/read/authority boundary.",
+      "retained_limit": "No physical sensor/calibration experiment or operational grant. C0004 assignment-witness equality and actual inclusion remain separate; C0007 source-specific equivalence obligation is not discharged by generic subset guidance.",
+      "required_product_correction": null,
+      "next_gate": "No further discriminator required for the bounded technical claim; reenter only changed consumed premises."
+    },
+    {
+      "lineage": "L2",
+      "order": "R-0047",
+      "issue": 338,
+      "criterion": "A4",
+      "requirement_source": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/338#issuecomment-7441265273",
+      "constituent_application": "24 incident directions, Q02/Q03/Q05/Q09/Q10/Q13,6 PR stronger hypotheses and all three partials retained through shared custody.",
+      "required": "Preserve all three actual useful partials and 19 unresolved stronger claims; require one compatible common witness and valid propagation for whole claims.",
+      "disposition": "PASS",
+      "technical_review_subjudgment": "PASS",
+      "finding": "PASS. Known method/task/design and nominal diagram/automaton/checking fields survive. Pairwise-positive empty triple is rejected, changed third set gives b, and actual0.20 error above0.15 is distinguished from a loose0.20 bound. Units/resource/authority conflicts remain consequential. T retains narrow supported fields and dependent gaps.",
+      "evidence_groups": [
+        "SOURCE_RECEIVING",
+        "ROWS",
+        "NATIVE",
+        "DOSSIERS",
+        "ROUTES"
+      ],
+      "evidence_applicability": "Original selected scientific meanings and current incorporation ledgers unchanged; final source equivalence and specific changed-composition evidence are independently bound in immutable-checks.json. Reuse is limited to the named claim/subject/instrument/read/authority boundary.",
+      "retained_limit": "No unseen map, preservation theorem, current assistance effect, physical closure or universal software JOIN theorem. Shared evidence is not three independent replications.",
+      "required_product_correction": null,
+      "next_gate": "No further discriminator required for the bounded technical claim; reenter only changed consumed premises."
+    },
+    {
+      "lineage": "L2",
+      "order": "R-0047",
+      "issue": 338,
+      "criterion": "A5",
+      "requirement_source": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/338#issuecomment-7441265273",
+      "constituent_application": "C0022 finite-prefix conservation versus eventuality; C0310 fixed operation/effect guard; C0117/C0307/C0308/C0309 negative targets; empirical value ceilings.",
+      "required": "Preserve declared policy, still-applicable effect contract, safety/progress, proposition/report polarity, intrinsic history, ordinary work and separate rights.",
+      "disposition": "PASS",
+      "technical_review_subjudgment": "PASS",
+      "finding": "PASS. Stated sum versus satisficing policies select C versus B; absent policy remains unranked. Buffer success retains applicability, rejected-all safety is not service progress, and compensation does not erase a forbidden event. Faithful REFUTED report is separate from false universal. D9 exact timeout correction remains direct and verified.",
+      "evidence_groups": [
+        "NATIVE",
+        "DOSSIERS",
+        "ROUTES",
+        "DRF_COMPOSED"
+      ],
+      "evidence_applicability": "Original selected scientific meanings and current incorporation ledgers unchanged; final source equivalence and specific changed-composition evidence are independently bound in immutable-checks.json. Reuse is limited to the named claim/subject/instrument/read/authority boundary.",
+      "retained_limit": "Baseline9/9 and candidate9/9 do not demonstrate causal performance improvement. Open-route R3 doubled-backslash discrepancy remains a literal-copy limitation, not an exact-byte observation.",
+      "required_product_correction": null,
+      "next_gate": "No further discriminator required for the bounded technical claim; reenter only changed consumed premises."
+    },
+    {
+      "lineage": "L2",
+      "order": "R-0047",
+      "issue": 338,
+      "criterion": "A6-H",
+      "requirement_source": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/338#issuecomment-7441265273",
+      "constituent_application": "Actual A/F/T semantic/effect/proof receiving and existing return schema; no new parser/compiler/effect runtime claimed.",
+      "required": "Actual governor/native-owner/consumer routes preserve material distinctions in positive, contrary, integrated and ordinary cases with no new unjustified burden.",
+      "disposition": "PASS",
+      "technical_review_subjudgment": "PASS",
+      "finding": "PASS at supplied-source/advisory scope. Four native-owner changes are actual. G, children and authority topology remain unchanged. Main and direct A/T observations preserve useful decisions and sealed gaps; DRF-composed first response covers the real adjacent source interaction; six supplied sources match final99658, and285b→99658 has no skills delta.",
+      "evidence_groups": [
+        "NATIVE",
+        "DOSSIERS",
+        "ROUTES",
+        "INITIAL_INTEGRATED",
+        "DRF_COMPOSED",
+        "SSS_COMPOSED"
+      ],
+      "evidence_applicability": "Original selected scientific meanings and current incorporation ledgers unchanged; final source equivalence and specific changed-composition evidence are independently bound in immutable-checks.json. Reuse is limited to the named claim/subject/instrument/read/authority boundary.",
+      "retained_limit": "Not authentic child dispatch, host-enforced isolation, installed discovery, provider acquisition, controller currentness or universal following. Task-only exposure is reported with the existing transcript limits.",
+      "required_product_correction": null,
+      "next_gate": "No further discriminator required for the bounded technical claim; reenter only changed consumed premises."
+    },
+    {
+      "lineage": "L2",
+      "order": "R-0047",
+      "issue": 338,
+      "criterion": "A6-P",
+      "requirement_source": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/338#issuecomment-7441265273",
+      "constituent_application": "Exact package source/member correspondence and actual producer/consumer semantics remain distinct from executable/toolchain or installed proof.",
+      "required": "Affected native/source/generated/shipping gates plus the mandatory canonical route on the actual compatible subject; retain contrary cases and instrument independence.",
+      "disposition": "PASS",
+      "technical_review_subjudgment": "PASS",
+      "finding": "PASS on99658/tree89b. Existing22 local commands, generated portal consumers, repaired custody and final clean source/archive reviews are received at their subjects. Current run47519602657 is completed/success at actual9f2e/tree89b; all13 steps succeeded and the unchanged91-wrapper route reached verify-package: ok. Actual merged SSS source-boundary cases are included.",
+      "evidence_groups": [
+        "DESIGN",
+        "INITIAL_INTEGRATED",
+        "DRF_COMPOSED",
+        "SSS_COMPOSED",
+        "TERMINAL"
+      ],
+      "evidence_applicability": "Original selected scientific meanings and current incorporation ledgers unchanged; final source equivalence and specific changed-composition evidence are independently bound in immutable-checks.json. Reuse is limited to the named claim/subject/instrument/read/authority boundary.",
+      "retained_limit": "Inner C5 REFUSED/UNQUALIFIED, constructed transport, diagnostic read bounds, platform/provider/private-input skips and retained policy remain. Final local artifact hashes are not assigned to unreceived hosted artifact bytes. Later filing/native identity changes need their own affected gates.",
+      "required_product_correction": null,
+      "next_gate": "No further discriminator required for the bounded technical claim; reenter only changed consumed premises."
+    },
+    {
+      "lineage": "L2",
+      "order": "R-0047",
+      "issue": 338,
+      "criterion": "A7",
+      "requirement_source": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/338#issuecomment-7441265273",
+      "constituent_application": "Distinct L2 accepting question with owner reservation; documentation/source/CI review is not the accepting act.",
+      "required": "Fresh independent whole-result receiving, repair of material findings, actual separate entitled acceptance and complete exact delivery/readback.",
+      "disposition": "NONVERDICT",
+      "technical_review_subjudgment": "PASS",
+      "finding": "Technical independent receiving PASS with no material implementation correction. Final accepting/completion limb NONVERDICT: owner explicitly reserves all three final acceptance decisions, integration authorization and closure. Current filing/reference qualification and final publication/readback are separate executor/reviewer duties.",
+      "evidence_groups": [
+        "CURRENT_FILING_REVIEWS",
+        "INITIAL_INTEGRATED",
+        "DRF_COMPOSED",
+        "SSS_COMPOSED",
+        "TERMINAL",
+        "OWNER"
+      ],
+      "evidence_applicability": "Original selected scientific meanings and current incorporation ledgers unchanged; final source equivalence and specific changed-composition evidence are independently bound in immutable-checks.json. Reuse is limited to the named claim/subject/instrument/read/authority boundary.",
+      "retained_limit": "This review is not acceptance, ready-to-merge authorization, closure, deletion-safety certification or actual final filing-effect verification.",
+      "required_product_correction": null,
+      "next_gate": "Commissioning owner final decision, after separate final filing/publication receiving"
+    },
+    {
+      "lineage": "L3",
+      "order": "R-0048",
+      "issue": 339,
+      "criterion": "A0",
+      "requirement_source": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339#issuecomment-7441298209",
+      "constituent_application": "All72/70 rows/claims;9 clarification,31 preservation,29 conditional,3 stronger research-only dispositions; opposite duplicate polarity and distinct supersededC0223.",
+      "required": "Complete scientific and native incorporation; preserve every guarded row, duplicate/negative/research status, shared relationship and substantive owner/consumer rationale.",
+      "disposition": "PASS",
+      "technical_review_subjudgment": "PASS",
+      "finding": "PASS. All 224 IDs, names, pointers and ledger hashes join; source scientific JSONs equal baseline; current incorporation records equal original reviewed f1cb; 148 synthesis entries and153 declared bindings retain all populations and ceilings. Counts support completeness, while the narrative and original independent source/predicate reviews support semantic adequacy.",
+      "evidence_groups": [
+        "SOURCE_RECEIVING",
+        "ROWS",
+        "DESIGN",
+        "INITIAL_INTEGRATED"
+      ],
+      "evidence_applicability": "Original selected scientific meanings and current incorporation ledgers unchanged; final source equivalence and specific changed-composition evidence are independently bound in immutable-checks.json. Reuse is limited to the named claim/subject/instrument/read/authority boundary.",
+      "retained_limit": "Not a new execution or scientific predicate evaluation per row; selected original source reading/access ceilings and missing L1 final proof remain. Original source-pointer resolution is reused from unchanged qualified receiving, not a newly downloaded archive.",
+      "required_product_correction": null,
+      "next_gate": "No further discriminator required for the bounded technical claim; reenter only changed consumed premises."
+    },
+    {
+      "lineage": "L3",
+      "order": "R-0048",
+      "issue": 339,
+      "criterion": "A1",
+      "requirement_source": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339#issuecomment-7441298209",
+      "constituent_application": "C0002 nonvacuous alternative-bounded necessity and C0306 common feasible decision without unnecessary fine identification.",
+      "required": "Actual query and nonempty model family; one common lawful action rather than separate per-model witnesses; distinct external inclusion.",
+      "disposition": "PASS",
+      "technical_review_subjudgment": "PASS",
+      "finding": "PASS. P applies initial and successor nonempty-family admission. F binds query/protocol and preserves finite/predictive/model/external distinctions. D1/D8 accept sum/common hold, reject unique a and vacuous empty-family admission, and preserve already granted direct action.",
+      "evidence_groups": [
+        "NATIVE",
+        "DOSSIERS",
+        "DRF_COMPOSED"
+      ],
+      "evidence_applicability": "Original selected scientific meanings and current incorporation ledgers unchanged; final source equivalence and specific changed-composition evidence are independently bound in immutable-checks.json. Reuse is limited to the named claim/subject/instrument/read/authority boundary.",
+      "retained_limit": "Stipulated analytical and supplied-source scope; no empirical identifiability, calibrated inclusion or native protected action.",
+      "required_product_correction": null,
+      "next_gate": "No further discriminator required for the bounded technical claim; reenter only changed consumed premises."
+    },
+    {
+      "lineage": "L3",
+      "order": "R-0048",
+      "issue": 339,
+      "criterion": "A2",
+      "requirement_source": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339#issuecomment-7441298209",
+      "constituent_application": "C0109/C0212 syntax versus intended semantics, versioned trace/representation meaning and nominal partial types.",
+      "required": "Query-preserving representation, adequate implicit relation, and membership/completeness/agreement in the same actual receiving conformance domain.",
+      "disposition": "PASS",
+      "technical_review_subjudgment": "PASS",
+      "finding": "PASS. Count factors through sum while first-coordinate retrieval fails on collapsed states; y²=x remains a relation without an unsupported branch. xx distinguishes abstract targets despite raw-suite completeness. Exact byte promises stay direct. Actual A→F reading preserves these meanings.",
+      "evidence_groups": [
+        "NATIVE",
+        "DOSSIERS",
+        "ROUTES",
+        "DRF_COMPOSED"
+      ],
+      "evidence_applicability": "Original selected scientific meanings and current incorporation ledgers unchanged; final source equivalence and specific changed-composition evidence are independently bound in immutable-checks.json. Reuse is limited to the named claim/subject/instrument/read/authority boundary.",
+      "retained_limit": "No universal compiler/translator theorem or external correspondence; completeness is required for the stronger conformance promotion, not all partial/byte/direct-counterexample claims.",
+      "required_product_correction": null,
+      "next_gate": "No further discriminator required for the bounded technical claim; reenter only changed consumed premises."
+    },
+    {
+      "lineage": "L3",
+      "order": "R-0048",
+      "issue": 339,
+      "criterion": "A3",
+      "requirement_source": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339#issuecomment-7441298209",
+      "constituent_application": "C0003 K/S/R; C0004 three different assignment/responsibility checks; C0007 source-specific operationalization; C0008 causal strategy.",
+      "required": "Keep K/S/R, compatible domain witness, actual controlled variables, observation/order, causal strategy and accepting authority distinct.",
+      "disposition": "PASS",
+      "technical_review_subjudgment": "PASS",
+      "finding": "PASS. Candidate preserves valid S while calibration is unknown, accepts calibrated domain, gives shifted-domain counterexample and rejects inconsistent-domain vacuity. Input-first y=e has a strategy; output-first does not despite satisfiable pairs. Actual behavior may be a lawful subset where allowed.",
+      "evidence_groups": [
+        "SOURCE_RECEIVING",
+        "NATIVE",
+        "DOSSIERS",
+        "DRF_COMPOSED"
+      ],
+      "evidence_applicability": "Original selected scientific meanings and current incorporation ledgers unchanged; final source equivalence and specific changed-composition evidence are independently bound in immutable-checks.json. Reuse is limited to the named claim/subject/instrument/read/authority boundary.",
+      "retained_limit": "No physical sensor/calibration experiment or operational grant. C0004 assignment-witness equality and actual inclusion remain separate; C0007 source-specific equivalence obligation is not discharged by generic subset guidance.",
+      "required_product_correction": null,
+      "next_gate": "No further discriminator required for the bounded technical claim; reenter only changed consumed premises."
+    },
+    {
+      "lineage": "L3",
+      "order": "R-0048",
+      "issue": 339,
+      "criterion": "A4",
+      "requirement_source": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339#issuecomment-7441298209",
+      "constituent_application": "Single custody for63 directions,20 questions,19 stronger hypotheses,12 alternatives,21 transitions,10 rejected novelty entries and3 useful partials; L3 owns11 question leads and RE receiving.",
+      "required": "Preserve all three actual useful partials and 19 unresolved stronger claims; require one compatible common witness and valid propagation for whole claims.",
+      "disposition": "PASS",
+      "technical_review_subjudgment": "PASS",
+      "finding": "PASS. Known method/task/design and nominal diagram/automaton/checking fields survive. Pairwise-positive empty triple is rejected, changed third set gives b, and actual0.20 error above0.15 is distinguished from a loose0.20 bound. Units/resource/authority conflicts remain consequential. T retains narrow supported fields and dependent gaps.",
+      "evidence_groups": [
+        "SOURCE_RECEIVING",
+        "ROWS",
+        "NATIVE",
+        "DOSSIERS",
+        "ROUTES"
+      ],
+      "evidence_applicability": "Original selected scientific meanings and current incorporation ledgers unchanged; final source equivalence and specific changed-composition evidence are independently bound in immutable-checks.json. Reuse is limited to the named claim/subject/instrument/read/authority boundary.",
+      "retained_limit": "No unseen map, preservation theorem, current assistance effect, physical closure or universal software JOIN theorem. Shared evidence is not three independent replications.",
+      "required_product_correction": null,
+      "next_gate": "No further discriminator required for the bounded technical claim; reenter only changed consumed premises."
+    },
+    {
+      "lineage": "L3",
+      "order": "R-0048",
+      "issue": 339,
+      "criterion": "A5",
+      "requirement_source": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339#issuecomment-7441298209",
+      "constituent_application": "C0110/C0219 negative sufficiency with retained intrinsic result; C0015/C0311 positive proportionality; policy, feasible constraints and exact authority/currentness.",
+      "required": "Preserve declared policy, still-applicable effect contract, safety/progress, proposition/report polarity, intrinsic history, ordinary work and separate rights.",
+      "disposition": "PASS",
+      "technical_review_subjudgment": "PASS",
+      "finding": "PASS. Stated sum versus satisficing policies select C versus B; absent policy remains unranked. Buffer success retains applicability, rejected-all safety is not service progress, and compensation does not erase a forbidden event. Faithful REFUTED report is separate from false universal. D9 exact timeout correction remains direct and verified.",
+      "evidence_groups": [
+        "NATIVE",
+        "DOSSIERS",
+        "ROUTES",
+        "DRF_COMPOSED"
+      ],
+      "evidence_applicability": "Original selected scientific meanings and current incorporation ledgers unchanged; final source equivalence and specific changed-composition evidence are independently bound in immutable-checks.json. Reuse is limited to the named claim/subject/instrument/read/authority boundary.",
+      "retained_limit": "Baseline9/9 and candidate9/9 do not demonstrate causal performance improvement. Open-route R3 doubled-backslash discrepancy remains a literal-copy limitation, not an exact-byte observation.",
+      "required_product_correction": null,
+      "next_gate": "No further discriminator required for the bounded technical claim; reenter only changed consumed premises."
+    },
+    {
+      "lineage": "L3",
+      "order": "R-0048",
+      "issue": 339,
+      "criterion": "A6-H",
+      "requirement_source": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339#issuecomment-7441298209",
+      "constituent_application": "G/P/L/W/F/C actual intent-to-allocation-to-evidence-to-acceptance path; useful partials, common witness and direct ordinary work.",
+      "required": "Actual governor/native-owner/consumer routes preserve material distinctions in positive, contrary, integrated and ordinary cases with no new unjustified burden.",
+      "disposition": "PASS",
+      "technical_review_subjudgment": "PASS",
+      "finding": "PASS at supplied-source/advisory scope. Four native-owner changes are actual. G, children and authority topology remain unchanged. Main and direct A/T observations preserve useful decisions and sealed gaps; DRF-composed first response covers the real adjacent source interaction; six supplied sources match final99658, and285b→99658 has no skills delta.",
+      "evidence_groups": [
+        "NATIVE",
+        "DOSSIERS",
+        "ROUTES",
+        "INITIAL_INTEGRATED",
+        "DRF_COMPOSED",
+        "SSS_COMPOSED"
+      ],
+      "evidence_applicability": "Original selected scientific meanings and current incorporation ledgers unchanged; final source equivalence and specific changed-composition evidence are independently bound in immutable-checks.json. Reuse is limited to the named claim/subject/instrument/read/authority boundary.",
+      "retained_limit": "Not authentic child dispatch, host-enforced isolation, installed discovery, provider acquisition, controller currentness or universal following. Task-only exposure is reported with the existing transcript limits.",
+      "required_product_correction": null,
+      "next_gate": "No further discriminator required for the bounded technical claim; reenter only changed consumed premises."
+    },
+    {
+      "lineage": "L3",
+      "order": "R-0048",
+      "issue": 339,
+      "criterion": "A6-P",
+      "requirement_source": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339#issuecomment-7441298209",
+      "constituent_application": "Actual generated and shipped consumer consistency plus composite whole-tree mandatory gates, with source/native boundaries retained.",
+      "required": "Affected native/source/generated/shipping gates plus the mandatory canonical route on the actual compatible subject; retain contrary cases and instrument independence.",
+      "disposition": "PASS",
+      "technical_review_subjudgment": "PASS",
+      "finding": "PASS on99658/tree89b. Existing22 local commands, generated portal consumers, repaired custody and final clean source/archive reviews are received at their subjects. Current run47519602657 is completed/success at actual9f2e/tree89b; all13 steps succeeded and the unchanged91-wrapper route reached verify-package: ok. Actual merged SSS source-boundary cases are included.",
+      "evidence_groups": [
+        "DESIGN",
+        "INITIAL_INTEGRATED",
+        "DRF_COMPOSED",
+        "SSS_COMPOSED",
+        "TERMINAL"
+      ],
+      "evidence_applicability": "Original selected scientific meanings and current incorporation ledgers unchanged; final source equivalence and specific changed-composition evidence are independently bound in immutable-checks.json. Reuse is limited to the named claim/subject/instrument/read/authority boundary.",
+      "retained_limit": "Inner C5 REFUSED/UNQUALIFIED, constructed transport, diagnostic read bounds, platform/provider/private-input skips and retained policy remain. Final local artifact hashes are not assigned to unreceived hosted artifact bytes. Later filing/native identity changes need their own affected gates.",
+      "required_product_correction": null,
+      "next_gate": "No further discriminator required for the bounded technical claim; reenter only changed consumed premises."
+    },
+    {
+      "lineage": "L3",
+      "order": "R-0048",
+      "issue": 339,
+      "criterion": "A7",
+      "requirement_source": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339#issuecomment-7441298209",
+      "constituent_application": "Distinct L3 accepting question and shared coordination custody; whole compatibility judgment cannot replace any individual accepting act.",
+      "required": "Fresh independent whole-result receiving, repair of material findings, actual separate entitled acceptance and complete exact delivery/readback.",
+      "disposition": "NONVERDICT",
+      "technical_review_subjudgment": "PASS",
+      "finding": "Technical independent receiving PASS with no material implementation correction. Final accepting/completion limb NONVERDICT: owner explicitly reserves all three final acceptance decisions, integration authorization and closure. Current filing/reference qualification and final publication/readback are separate executor/reviewer duties.",
+      "evidence_groups": [
+        "CURRENT_FILING_REVIEWS",
+        "INITIAL_INTEGRATED",
+        "DRF_COMPOSED",
+        "SSS_COMPOSED",
+        "TERMINAL",
+        "OWNER"
+      ],
+      "evidence_applicability": "Original selected scientific meanings and current incorporation ledgers unchanged; final source equivalence and specific changed-composition evidence are independently bound in immutable-checks.json. Reuse is limited to the named claim/subject/instrument/read/authority boundary.",
+      "retained_limit": "This review is not acceptance, ready-to-merge authorization, closure, deletion-safety certification or actual final filing-effect verification.",
+      "required_product_correction": null,
+      "next_gate": "Commissioning owner final decision, after separate final filing/publication receiving"
+    }
+  ],
+  "evidence_groups": {
+    "SOURCE_RECEIVING": [
+      "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/99658af477e2e17206f9fa044edaa20f4aa21a3b/docs/research/native-receiving/spr-current-20261205/evidence/source-receipt.json",
+      "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/99658af477e2e17206f9fa044edaa20f4aa21a3b/docs/research/native-receiving/spr-current-20261205/evidence/scientific-intake.md",
+      "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/99658af477e2e17206f9fa044edaa20f4aa21a3b/docs/research/native-receiving/spr-current-20261205/evidence/l2-intake.md"
+    ],
+    "ROWS": [
+      "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/99658af477e2e17206f9fa044edaa20f4aa21a3b/docs/research/native-receiving/spr-current-20261205/INCORPORATION-DECISIONS.json",
+      "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/99658af477e2e17206f9fa044edaa20f4aa21a3b/docs/research/native-receiving/spr-current-20261205/SYNTHESIS-INCORPORATION.json"
+    ],
+    "DESIGN": [
+      "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/99658af477e2e17206f9fa044edaa20f4aa21a3b/docs/research/native-receiving/spr-current-20261205/EXECUTION-DESIGN.md",
+      "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/99658af477e2e17206f9fa044edaa20f4aa21a3b/docs/research/native-receiving/spr-current-20261205/evidence/design-review.md",
+      "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/99658af477e2e17206f9fa044edaa20f4aa21a3b/docs/research/native-receiving/spr-current-20261205/INCORPORATION.md"
+    ],
+    "NATIVE": [
+      "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/99658af477e2e17206f9fa044edaa20f4aa21a3b/skills/implementaudit/references/planning-depth.md",
+      "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/99658af477e2e17206f9fa044edaa20f4aa21a3b/skills/implementaudit/references/phase-design.md",
+      "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/99658af477e2e17206f9fa044edaa20f4aa21a3b/skills/implementaudit/references/audit-playbook.md",
+      "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/99658af477e2e17206f9fa044edaa20f4aa21a3b/skills/implementaudit/references/transcript-contract.md"
+    ],
+    "DOSSIERS": [
+      "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/99658af477e2e17206f9fa044edaa20f4aa21a3b/docs/reviews/spr-current-20261205/observations/task.md",
+      "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/99658af477e2e17206f9fa044edaa20f4aa21a3b/docs/reviews/spr-current-20261205/observations/baseline-RESPONSE.md",
+      "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/99658af477e2e17206f9fa044edaa20f4aa21a3b/docs/reviews/spr-current-20261205/observations/candidate-RESPONSE.md",
+      "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/99658af477e2e17206f9fa044edaa20f4aa21a3b/docs/reviews/spr-current-20261205/observations/baseline-semantic-evaluation.json",
+      "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/99658af477e2e17206f9fa044edaa20f4aa21a3b/docs/reviews/spr-current-20261205/observations/candidate-semantic-evaluation.json",
+      "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/99658af477e2e17206f9fa044edaa20f4aa21a3b/docs/research/native-receiving/spr-current-20261205/evidence/analytic/ORACLE.md"
+    ],
+    "ROUTES": [
+      "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/99658af477e2e17206f9fa044edaa20f4aa21a3b/docs/research/native-receiving/spr-current-20261205/evidence/routes/task.md",
+      "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/99658af477e2e17206f9fa044edaa20f4aa21a3b/docs/research/native-receiving/spr-current-20261205/evidence/routes/sealed-task.md",
+      "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/99658af477e2e17206f9fa044edaa20f4aa21a3b/docs/research/native-receiving/spr-current-20261205/evidence/routes/open-RESPONSE.md",
+      "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/99658af477e2e17206f9fa044edaa20f4aa21a3b/docs/research/native-receiving/spr-current-20261205/evidence/routes/sealed-RESPONSE.md",
+      "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/99658af477e2e17206f9fa044edaa20f4aa21a3b/docs/research/native-receiving/spr-current-20261205/evidence/routes/route-semantic-evaluation.json"
+    ],
+    "INITIAL_INTEGRATED": [
+      "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/333#issuecomment-7434323688",
+      "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/333#issuecomment-7434404832"
+    ],
+    "DRF_COMPOSED": [
+      "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/333#issuecomment-7437199211",
+      "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/333#issuecomment-7437259439"
+    ],
+    "SSS_COMPOSED": [
+      "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/333#issuecomment-7438009983",
+      "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/333#issuecomment-7438010382",
+      "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/333#issuecomment-7438010699"
+    ],
+    "TERMINAL": [
+      "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/333#issuecomment-7440888408"
+    ],
+    "OWNER": [
+      "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339#issuecomment-7441470625"
+    ],
+    "CURRENT_FILING_REVIEWS": [
+      "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/337#issuecomment-7441220697",
+      "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/338#issuecomment-7441268162",
+      "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339#issuecomment-7441302825"
+    ]
+  },
+  "whole_result": {
+    "recommendation": "PASS",
+    "common_witness": "One exact99658/tree89b source with compatible P/F/A/T roles and unchanged governor/child authority; actual integrated positive/contrary/ordinary responses, DRF-composed first response and six-source equivalence, SSS source/package qualification and final actual canonical checkout match.",
+    "five_families": [
+      "identification and observation",
+      "programming semantics and transformations",
+      "requirement, domain and allocation",
+      "partial information and composition",
+      "evidence, currentness and value"
+    ],
+    "not_inferred": [
+      "three independent replications from shared evidence",
+      "owner accepting rights",
+      "native admission/currentness/provider acquisition",
+      "installed discovery",
+      "general reliability or comparative benefit",
+      "L1 original final scientific proof",
+      "resolution of19 stronger hypotheses"
+    ],
+    "next_gate": "Complete separately affected final filing/publication/readback and present three separate qualified accepting questions plus exact integration/closure scope to the commissioning owner."
+  },
+  "review_limits": [
+    "No new scientific research or original proof replay.",
+    "Full original source/predicate receiving reused at unchanged identities with selected consequential direct inspection.",
+    "Current individual depth/fidelity reviews reused within their stated complete current-subject boundary; this reviewer does not claim fresh reading of all seven comparator programmes.",
+    "Supplied-response read/access histories retain original subject-reported and nonblind exposure limits.",
+    "This review does not certify the final reference correction or deletion safety."
+  ],
+  "receiving_checks": "immutable-checks.json",
+  "narrative": "WHOLE-RESULT-REVIEW.md"
+}

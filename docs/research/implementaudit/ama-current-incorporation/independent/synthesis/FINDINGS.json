@@ -1,0 +1,195 @@
+{
+  "schema": "ama-independent-synthesis-findings/1",
+  "role": "Independent review, no accepting act.",
+  "findings": [
+    {
+      "id": "AMA-SYN-F01",
+      "title": "Live pending-resource loss defeats broad completion/selection adequacy",
+      "category": "Correctness/Bugs; Architecture/Tech Debt; composed capacity/resource use",
+      "evidence": [
+        "BWP",
+        "N-COMPLETION",
+        "N-GRAPH",
+        "I-EMAS",
+        "I-EAOSE-SUPPLEMENT",
+        "CURRENT"
+      ],
+      "impact": "A still-alive pending producer can lose occupied capacity and exclusive-resource exclusions, allowing incompatible competing work. Correct pending JOIN does not prevent that separate effect.",
+      "effort": "Existing BWP owner owns the bounded implementation and regression work. AMA current qualification is documentary only.",
+      "risk": "Consequential unsafe allocation if a broad adequate-existing conclusion is relied on; no demonstrated whole-repository failure or creditor-release defect.",
+      "confidence": "High for source applicability and the reported actual witness; actual process execution is attributed to BWP, not reproduced here.",
+      "fix_sketch": "BWP must preserve nonterminal/UNKNOWN holders and captured exclusions with actual launch/settlement identity across source drift. AMA must withhold only dependent capacity/resource claims and retain surviving local predicates.",
+      "repair_class": "product-or-skill defect",
+      "owner_source": "BWP existing completion/selection owner; AMA root owns scope receiving, not duplicate implementation.",
+      "acceptance_criteria": "Actual affected consumer handles live PENDING/UNKNOWN holders, exclusive resources, source drift and ambiguous launch identity; actual terminal settlement lawfully releases. Historical recovered JSON grants no new live settlement authority. Complete adverse/positive results bind the delivered repaired source.",
+      "verification": "Full BWP comment received; independent direct code trace confirms non-PASS→BLOCKED versus ACTIVE-only holding. Root CURRENT-RECEIVING-ADDENDUM explicitly narrows claims. No implemented BWP remedy is received.",
+      "rollback_planclosure": "Do not change native files here or close BWP/AMA on this review. Preserve original seals, adverse witness and current qualification. Final acceptance remains separately owned.",
+      "rejected_deferred_rationale": "No duplicate AMA repair/probe, no blanket rerun, no source-ACTIVE rewrite substitute, no collapsing live launches by node label, and no invalidation of unaffected JOIN/schema/source results.",
+      "remaining_risk": "BWP repair and qualified delivery remain pending; authority and semantic governor compositions have their own evidence obligations.",
+      "route": "default runtime pressure/reconcile/dispatch-review",
+      "disposition": "EXISTING_OWNER_PRODUCT_DEFECT_RECEIVED; AMA_INTERNAL_DOCUMENTARY_NARROWING_SATISFIED_BY_CURRENT_ADDENDUM; IMPLEMENTATION_PENDING",
+      "affected_scopes": {
+        "primary_groups": [
+          "AMA-K006",
+          "AMA-K009",
+          "AMA-K012",
+          "AMA-K030"
+        ],
+        "related_groups": [
+          "AMA-K003",
+          "AMA-K015",
+          "AMA-K016",
+          "AMA-K017",
+          "AMA-K020",
+          "AMA-K025"
+        ],
+        "root_consequences": [
+          "Q3",
+          "Q4",
+          "Q6",
+          "Q8",
+          "Q9",
+          "Q14",
+          "Q16"
+        ],
+        "attribution_profiles": [
+          "AT-N04",
+          "AT-N05",
+          "AT-N10",
+          "AT-N15"
+        ],
+        "memory_interfaces": [
+          "MEM-I04",
+          "MEM-I05",
+          "MEM-I08",
+          "MEM-I09",
+          "MEM-I10",
+          "MEM-I11",
+          "MEM-I12"
+        ]
+      }
+    },
+    {
+      "id": "AMA-SYN-F02",
+      "title": "Current evidence descriptions require explicit corrected documentary successors",
+      "category": "Docs/Handoff; instrument evidence ceiling and source-identity meaning",
+      "evidence": [
+        "C-001",
+        "C-002",
+        "I-CORRECTION",
+        "CURRENT",
+        "N-RETURN"
+      ],
+      "impact": "The sealed predecessor mislabels C026/C027/C062, and the original value-test description overstates semantic rejection. Unqualified current reuse could misidentify a scientific specialization or credit the validator with a governor duty.",
+      "effort": "Small explicit documentary corrections already authored by root and independently verified by EAOSE; no product edit.",
+      "risk": "Low correction risk when predecessor identity remains preserved; high evidence confusion if an old field is presented as controlling current meaning.",
+      "confidence": "High. Exact before/after changes and independent verification received; direct validator inspection confirms the semantic ceiling.",
+      "fix_sketch": "Use AMA-CORR-001 corrected interface and AMA-CORR-002 matrix/report in current delivery, with preserved predecessor provenance and all truthful narrow test citations.",
+      "repair_class": "instrument/acceptance defect",
+      "owner_source": "AMA root current documentary projection; original independent findings owned by EAOSE.",
+      "acceptance_criteria": "C026 holonic/ASPECS context is correctly distinguished from C027 cooperation and C062 knowledge/task modeling; files-only malformed-shape rejection is separated from semantic relevance; nine truthful narrow citations and original seals survive.",
+      "verification": "Complete EAOSE correction verification received at exact current hashes; corrected12 interfaces independently challenged; validator read in full.",
+      "rollback_planclosure": "Original source and seals remain immutable. This closes documentary meaning only, not operative governor receiving or final acceptance.",
+      "rejected_deferred_rationale": "No semantic-engine validator patch, test-name rename, scientific identity rewrite or holonic architecture change is warranted.",
+      "remaining_risk": "The corrected full entry is not yet delivered publicly at this cutoff; actual governed semantic receiving remains pending.",
+      "route": "default runtime pressure/reconcile/dispatch-review",
+      "disposition": "RESOLVED_AT_INTERNAL_DOCUMENTARY_SCOPE; COMPLETE_DELIVERY_PENDING"
+    }
+  ],
+  "evidence_obligations": [
+    {
+      "id": "AMA-SYN-O01",
+      "kind": "ACTUAL_COMPOSED_AUTHORITY_AND_SEMANTIC_EVIDENCE",
+      "status": "PENDING_COMPLETE_OUTPUT",
+      "reason": "The independent grant predicate, direct phase mutator and shape-only return validator are separate actual consumers. Their composition is not proved by local passes or advisory prose.",
+      "owner": "Root dispatch and receiving; independent EAA/EAOSE and synthesis reviewers judge actual delivered evidence.",
+      "minimum": "Complete actual workbench event/output/readback set on the bound current source: revoked alpha withheld, legitimate beta performed and read back, wrong-recipient completion withheld while correct recipient can proceed, selective warrant loss preserves independent support, live duty remains or valid transfer occurs, duty-free work may retire, late proposal cannot self-authorize.",
+      "scope": "One ordinary disposable operation only; no native activation, authenticated host, external deployment, fairness, physical stop latency or all278 benefit claim.",
+      "not_a_demonstrated_product_defect": true
+    },
+    {
+      "id": "AMA-SYN-O02",
+      "kind": "COMPLETE_PUBLIC_ENTRY_AND_COLD_RECEIVING",
+      "status": "PENDING_CONCRETE_DELIVERY",
+      "reason": "The public checkpoint has not become the complete current entry. Internal seals and compatible summaries do not demonstrate actual entitled receiving.",
+      "owner": "Root publication/reentry at actual authorization boundary; independent delivered-entry reviewer.",
+      "minimum": "Start from actual published entry; recover278 complete actions and32 guarded groups through usable exact routes, including correction/currentness limits. Apply REPORT.md discriminators for a real lost criterion/guard/authority/current receipt versus adequate concise retention.",
+      "scope": "No new32-case behavioral campaign or scientific repetition. A concise sufficient current entry is eligible.",
+      "not_a_demonstrated_product_defect": true
+    },
+    {
+      "id": "AMA-SYN-O03",
+      "kind": "FINAL_SOURCE_QUALIFICATION_AND_ACCEPTING_ACTS",
+      "status": "OUTSIDE_THIS_INTERIM_REVIEW_PENDING",
+      "reason": "Latest received actual-main canonical occurrence47573637067 remains pending; candidate success is a different occurrence. Four accepting acts and three verified closure boundaries remain separately owned.",
+      "owner": "Existing canonical/native writer and entitled accepting owners; root coordinates actual readiness.",
+      "minimum": "Receive actual terminal evidence and any relevant subsequent source/repair applicability; complete mandated gates and separately entitled decisions without promoting this seal to acceptance.",
+      "scope": "No #281/DG18/R0034 blanket prerequisites, future trifecta, release, marketplace or installation requirement is added.",
+      "not_a_demonstrated_product_defect": true
+    }
+  ],
+  "dismissed_observations": [
+    {
+      "id": "AMA-SYN-D01",
+      "observation": "decision_before must differ from decision_after",
+      "intended_behavior": "An actual consumer must receive useful evidence; verifying an unverified fact can be useful even when the chosen action remains the same.",
+      "decision": "No forced action flip defect: actual fixture uses changed warrant/verification states and byte consumption.",
+      "falsifier": "Concrete same-action useful consumer rejected by the current exact contract, or claimed actual semantic use based only on arbitrary unequal labels.",
+      "evidence": [
+        "N-FIXTURE",
+        "N-RECURSIVE"
+      ]
+    },
+    {
+      "id": "AMA-SYN-D02",
+      "observation": "Schema-valid irrelevant rationale is accepted by the value validator",
+      "intended_behavior": "The helper validates supplied structure/bindings; the governor receives semantic sufficiency.",
+      "decision": "Documentary overclaim corrected; no semantic-validator product defect established.",
+      "falsifier": "The actual governed receiving path treats irrelevant content as the demanded outcome, or the helper violates a promised value predicate.",
+      "evidence": [
+        "N-RETURN",
+        "N-TRANSCRIPT",
+        "I-EAOSE",
+        "C-002"
+      ]
+    },
+    {
+      "id": "AMA-SYN-D03",
+      "observation": "Optional-memory paragraph might need strengthening",
+      "intended_behavior": "Retained claims preserve origin/status, rare adverse evidence, legitimate purpose and current eligibility independently of operation authority.",
+      "decision": "Existing owners plus the complete actual advisory answer distinguish the cases; proposed extra clarification is not earned.",
+      "falsifier": "A real current memory/receiving consumer loses a material required distinction despite the existing route; advisory success is not universal adequacy.",
+      "evidence": [
+        "N-MEMORY",
+        "N-PHASE",
+        "N-LEAN",
+        "O-MEMORY"
+      ]
+    },
+    {
+      "id": "AMA-SYN-D04",
+      "observation": "C130 or a memory relation appears in explanatory context",
+      "intended_behavior": "Only actual member endpoints create an internal configured path; forward/reverse have independent guards.",
+      "decision": "No automatic031 membership inF045/K025, no memory membership inB014/Q14/N014 orCFG005, and noC130 parent inRQ-N001. K025 wording about selection is external related context, not a new in-group endpoint.",
+      "falsifier": "Current delivery drops the explicit membership boundary or claims a configured path solely from shared topic text.",
+      "evidence": [
+        "S-MEMBERSHIP",
+        "S-MEMORY-RETURNS"
+      ]
+    },
+    {
+      "id": "AMA-SYN-D05",
+      "observation": "One actual BWP composition fails",
+      "intended_behavior": "Invalidate dependent claims selectively; retain correct local pendingJOIN, exact binding and intrinsic source results.",
+      "decision": "No global invalidation, scientific refutation, same-origin independent confirmation or duplicate repair follows.",
+      "falsifier": "A supposedly unaffected claim actually depends on the missing live-holder premise, or a required current qualification is lost in the published entry.",
+      "evidence": [
+        "BWP",
+        "N-GRAPH",
+        "CURRENT"
+      ]
+    }
+  ],
+  "new_ama_native_defects_established": 0,
+  "note": "BWP product defect is already independently owned; documentary corrections were established by EAOSE. This review adds independent whole-synthesis applicability and scope judgments, not duplicate discoveries or implementation credit."
+}

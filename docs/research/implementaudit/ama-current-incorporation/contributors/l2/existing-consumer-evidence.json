@@ -1,0 +1,52 @@
+{
+  "status": "PASS_AT_DECLARED_PORTABLE_SCOPE",
+  "acceptance": false,
+  "cases": [
+    "R53-DAG-P01-CLOSED-JOINED-COMMIT",
+    "R53-DAG-N01-OMITTED-REQUIRED-JOIN",
+    "R53-DAG-N05-SUCCESS-ENVELOPE-NONVERDICT",
+    "R53-DAG-N06-CORRELATED-COUNT-INFLATION",
+    "R53-DAG-B02-ONE-CELL-CHEAP-PATH",
+    "R53-DAG-H03-REMINDER-NO-REDISPATCH",
+    "R53-DAG-H04-FINAL-COMPOSED-PARTIAL",
+    "R53-DAG-M01-REMOVE-REQUIRED-JOIN-MEMBER",
+    "R53-DAG-M05-INFLATE-COMMON-CAUSE"
+  ],
+  "count": 9,
+  "exit_code": 0,
+  "reported_seconds": 2.053,
+  "log": "records/l2/existing-consumer-cases.log",
+  "log_sha256": "75442fe34769e795fe5f70a8801abc699c5333acbe8f6e4638d2657e6f7e97b3",
+  "subject_files": [
+    {
+      "path": "tests/r53-dag-cases.py",
+      "sha256": "3292d959c471dbeb33e9fb811cd1a08e4cb4dff2d66b8164f54cbf62134492aa",
+      "bytes": 33824,
+      "baseline_commit": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+      "byte_equal_to_baseline": true
+    },
+    {
+      "path": "scripts/work-graph-completion.py",
+      "sha256": "76ca102835bc6e766556e4241822d80d5aa5b5b2a18195feb6631edefdd80038",
+      "bytes": 31121,
+      "baseline_commit": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+      "byte_equal_to_baseline": true
+    },
+    {
+      "path": "skills/implementaudit/scripts/compile-work-graph.py",
+      "sha256": "4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265",
+      "bytes": 261675,
+      "baseline_commit": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+      "byte_equal_to_baseline": true
+    }
+  ],
+  "limitations": [
+    "Existing constructed fixture with source graph and real portable CompletionContract consumer.",
+    "No native controller receipt, runtime installation/host dispatch, CI/release, product commit, acceptance or efficacy credit.",
+    "No new tests or broad suite executed. The normalization-to-real-native-producer boundary remains outside this fixture."
+  ],
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/workspace/scratch/4fdb81a8da46/records/l2/test-temp"
+  }
+}

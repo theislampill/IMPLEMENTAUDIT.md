@@ -1,0 +1,140 @@
+{
+  "schema": "ama-synthesis-separate-workflow-successor-seal/1",
+  "sealed_at_utc": "2026-12-06T00:04:24.402545+00:00",
+  "reviewer": "/root/ama_independent_synthesis_challenge",
+  "status": "SEALED_COMPLETE_BOUNDED_ORDINARY_ADJUDICATION_NOT_ACCEPTANCE",
+  "report": "REPORT.md",
+  "scope_map": "SCOPE-IMPACTS.json",
+  "payload_file_count": 18,
+  "payload_bytes": 794685,
+  "files": [
+    {
+      "path": "records/independent/synthesis/workflow-adjudication/ADJUDICATION.json",
+      "bytes": 6888,
+      "sha256": "bdc0a4b74e5b649757a3631102ca0ba11e9a903a27937874d0675a1a02cb5268"
+    },
+    {
+      "path": "records/independent/synthesis/workflow-adjudication/EVIDENCE-INDEX.json",
+      "bytes": 17875,
+      "sha256": "4d975021c81ee1863477db76db33202864d487ec85e998f5077c82ab263410ea"
+    },
+    {
+      "path": "records/independent/synthesis/workflow-adjudication/FINDINGS.json",
+      "bytes": 24562,
+      "sha256": "76a6a4169bf46ee2491dacb6ac2ec46aada9283b7adc1a40a6c38b5307422f39"
+    },
+    {
+      "path": "records/independent/synthesis/workflow-adjudication/PEER-READ-CHECKPOINT.json",
+      "bytes": 2244,
+      "sha256": "86fc2fe85cb07cc31bca6ebd553506edbc44bb200542e5a01197af97a75d743e"
+    },
+    {
+      "path": "records/independent/synthesis/workflow-adjudication/PEER-RECEIVING.json",
+      "bytes": 118118,
+      "sha256": "28fa537e9384044c69c0142f856ddc38203ab491592c69d30ffbf2ef19c22dc8"
+    },
+    {
+      "path": "records/independent/synthesis/workflow-adjudication/READ_MASK.json",
+      "bytes": 16457,
+      "sha256": "9a4d8a6c19b937c07ddaa069902e4650f774c220e6be3a71d05e27a70722e4f7"
+    },
+    {
+      "path": "records/independent/synthesis/workflow-adjudication/RECEIVING-VERIFICATION.json",
+      "bytes": 150132,
+      "sha256": "c5d9cc7104fdf6269eaf49a0699c6cb914c52288fffc9d8d6831e556e918babb"
+    },
+    {
+      "path": "records/independent/synthesis/workflow-adjudication/REPORT.md",
+      "bytes": 22031,
+      "sha256": "8cdca99dae0fbfc8944727cfa6391afad7ed56e22a8963e9f68b2b31e6bf196b"
+    },
+    {
+      "path": "records/independent/synthesis/workflow-adjudication/SCOPE-IMPACTS.json",
+      "bytes": 184468,
+      "sha256": "67957efe7ed743a2b666c47495a4050a4d09b685348a5d79dd200e358f2ba03d"
+    },
+    {
+      "path": "records/independent/synthesis/workflow-adjudication/STATUS.json",
+      "bytes": 869,
+      "sha256": "1aec2ee8d0ed9061f528b969e54e0a81a0fd473d5d9876e79cb592f6c2f5e3f5"
+    },
+    {
+      "path": "records/independent/synthesis/workflow-adjudication/VALIDATION.json",
+      "bytes": 9235,
+      "sha256": "85d11000799adf3efba41864668260840456795e86ea23dbf42d4076f70f01a4"
+    },
+    {
+      "path": "records/independent/synthesis/workflow-adjudication/build_successor.py",
+      "bytes": 38481,
+      "sha256": "cdb9ffd3fe23d8c33996343a455c1386952bbdedcb67d938ef6be4898e5a0c53"
+    },
+    {
+      "path": "records/independent/synthesis/workflow-adjudication/finish_successor.py",
+      "bytes": 29064,
+      "sha256": "cb06fb180df118dc52ed56b3241ff15400845df74ff55b2b6fba3f0d446b3bd2"
+    },
+    {
+      "path": "records/independent/synthesis/workflow-adjudication/history/pre-request-key-correction/CORRECTION.json",
+      "bytes": 582,
+      "sha256": "2683afa645ec5e8b163f09f643134be0f4811ada2826bc379a736b6d10108cb4"
+    },
+    {
+      "path": "records/independent/synthesis/workflow-adjudication/history/pre-request-key-correction/RECEIVING-VERIFICATION.json",
+      "bytes": 149996,
+      "sha256": "194ad66ebf9f20f3a66686d1c2cc04494c02561002689a21ab8dea4385b7e763"
+    },
+    {
+      "path": "records/independent/synthesis/workflow-adjudication/history/pre-request-key-correction/verify_receiving.py",
+      "bytes": 10008,
+      "sha256": "4034fcbfe666863cbc329811d899c4cd334532359706d0adb83cbb01a68bd441"
+    },
+    {
+      "path": "records/independent/synthesis/workflow-adjudication/seal_successor.py",
+      "bytes": 3587,
+      "sha256": "aa0ba66eaea682eca70bcc4f9945ec9d3f62c0cc914fdf4d1943fae1bd4e2135"
+    },
+    {
+      "path": "records/independent/synthesis/workflow-adjudication/verify_receiving.py",
+      "bytes": 10088,
+      "sha256": "52ea974784dd294363646e948d839d3771259c73050be1ddab5474cb86d20019"
+    }
+  ],
+  "original55_payloads_preserved": true,
+  "predecessor_seal": {
+    "path": "records/independent/synthesis/SEAL.json",
+    "bytes": 9732,
+    "sha256": "03e6d176ac6b0996a9b3b5b55318b436b44818f7d7a4d4a6527d3b9ed827ad7a"
+  },
+  "complete_observation_seal": {
+    "path": "records/observations/current-workflow/COMPLETE-OBSERVATION-SEAL.json",
+    "bytes": 60225,
+    "sha256": "0ce26a28fbbadcf7207dd916c255a60c11f3bb19357c49a23203c9495478e526"
+  },
+  "eaa_workflow_seal": {
+    "path": "records/independent/eaa/workflow-adjudication/SEAL.json",
+    "bytes": 8713,
+    "sha256": "5aa904942669264ca598e0f4db474328fb3694b3490ca966789680f7b1c27d46"
+  },
+  "eaose_workflow_seal": {
+    "path": "records/independent/eaose-workflow-adjudication/SEAL.json",
+    "bytes": 6247,
+    "sha256": "f45f364179569eddeb8b8e7440d191348971202b7c560b9e0e7a54a655d0e094"
+  },
+  "scope_population": {
+    "groups": 32,
+    "consequences": 16,
+    "attribution_profiles": 15,
+    "memory_interfaces": 12,
+    "configuration_and_novelty_cores": 36,
+    "same_constituent_union": 278
+  },
+  "O01": "BOUNDED_REQUIRED_COMPOSITION_EVIDENCE_RECEIVED_WITH_RETAINED_WORKFLOW_LIMITS",
+  "frozen_typo_during_wait": "NOT_DEMONSTRATED_EDIT_AFTER_RECEIPT",
+  "O02_public_full_entry": "NOT_DISCHARGED_BY_THIS_REVIEW",
+  "O03_final_gates_and_accepting_acts": "NOT_DISCHARGED_BY_THIS_REVIEW",
+  "BWP": "NO_DELIVERED_REPAIR_CREDIT; SEPARATE_OWNER_AND_RECEIVED_SCOPE_RETAINED",
+  "new_native_defects": 0,
+  "native_or_actor_reruns": 0,
+  "accepting_acts": 0,
+  "proof_limit": "Custody and finite independent synthesis adjudication only. No whole-property pass, scientific replication, native activation, complete host trace, unavailable raw receipt reconstruction, public full-entry receiving or final acceptance."
+}

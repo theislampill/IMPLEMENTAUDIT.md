@@ -1,0 +1,401 @@
+{
+  "schema": "ama-eaa-current-read-mask/1",
+  "scope": "Current-source/BWP applicability; no actor-result semantic read or judgment at this checkpoint.",
+  "log": [
+    {
+      "occurrence": 1,
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/spr-applicability/SPR-APPLICABILITY-REVIEW.md",
+      "sha256": "b449448066371261e86c8386370e1e608f3330219952ad4780bd3853d533ab8e",
+      "bytes": 28561,
+      "at_utc": "2026-12-05T23:30:01.276174+00:00",
+      "read_type": "rendered_to_reviewer",
+      "whole_file": true,
+      "credit": "EXCLUDED",
+      "exclusion_reason": "Initial whole SPR report was transport-truncated. Bounded occurrences 3 and 4 were fully received."
+    },
+    {
+      "occurrence": 2,
+      "path": "/workspace/scratch/4fdb81a8da46/records/coordination/bwp-7446476959.json",
+      "sha256": "bd50c6cf8e92bb90215c72f7ef14f84d4a5f664274328d21b13d0cc79a238fb8",
+      "bytes": 10488,
+      "at_utc": "2026-12-05T23:30:01.281717+00:00",
+      "read_type": "rendered_to_reviewer",
+      "whole_file": true,
+      "credit": "EXACT_RENDERED_SCOPE",
+      "exclusion_reason": null
+    },
+    {
+      "occurrence": 3,
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/spr-applicability/SPR-APPLICABILITY-REVIEW.md",
+      "sha256": "b449448066371261e86c8386370e1e608f3330219952ad4780bd3853d533ab8e",
+      "bytes": 28561,
+      "at_utc": "2026-12-05T23:30:08.596621+00:00",
+      "read_type": "rendered_to_reviewer",
+      "lines": [
+        1,
+        116
+      ],
+      "total_lines": 240,
+      "credit": "EXACT_RENDERED_SCOPE",
+      "exclusion_reason": null
+    },
+    {
+      "occurrence": 4,
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/spr-applicability/SPR-APPLICABILITY-REVIEW.md",
+      "sha256": "b449448066371261e86c8386370e1e608f3330219952ad4780bd3853d533ab8e",
+      "bytes": 28561,
+      "at_utc": "2026-12-05T23:30:08.597940+00:00",
+      "read_type": "rendered_to_reviewer",
+      "lines": [
+        117,
+        240
+      ],
+      "total_lines": 240,
+      "credit": "EXACT_RENDERED_SCOPE",
+      "exclusion_reason": null
+    },
+    {
+      "occurrence": 5,
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/CURRENT-RECEIVING-ADDENDUM.md",
+      "sha256": "764c28f86c55fd8069181bb037c191ba67a130ac7bf98b4085fd1306ef4e409a",
+      "bytes": 11154,
+      "at_utc": "2026-12-05T23:30:14.472737+00:00",
+      "read_type": "rendered_to_reviewer",
+      "whole_file": true,
+      "credit": "EXCLUDED",
+      "exclusion_reason": "Whole root addendum request was context-truncated; no semantic credit. Occurrences 9 and 11 received the later exact fd1da7 source completely."
+    },
+    {
+      "occurrence": 6,
+      "path": "/tmp/ama-4fdb81a8da46/repo/scripts/work-graph-completion.py",
+      "sha256": "76ca102835bc6e766556e4241822d80d5aa5b5b2a18195feb6631edefdd80038",
+      "bytes": 31121,
+      "at_utc": "2026-12-05T23:30:14.472647+00:00",
+      "read_type": "rendered_to_reviewer",
+      "lines": [
+        238,
+        443
+      ],
+      "total_lines": 587,
+      "credit": "EXCLUDED",
+      "exclusion_reason": "CompletionContract 238:443 request was context-truncated; no semantic credit. Occurrences 7, 8 and 10 received the bounded source."
+    },
+    {
+      "occurrence": 7,
+      "path": "/tmp/ama-4fdb81a8da46/repo/scripts/work-graph-completion.py",
+      "sha256": "76ca102835bc6e766556e4241822d80d5aa5b5b2a18195feb6631edefdd80038",
+      "bytes": 31121,
+      "at_utc": "2026-12-05T23:32:18.570103+00:00",
+      "read_type": "rendered_to_reviewer",
+      "lines": [
+        238,
+        337
+      ],
+      "total_lines": 587,
+      "credit": "EXACT_RENDERED_SCOPE",
+      "exclusion_reason": null
+    },
+    {
+      "occurrence": 8,
+      "path": "/tmp/ama-4fdb81a8da46/repo/scripts/work-graph-completion.py",
+      "sha256": "76ca102835bc6e766556e4241822d80d5aa5b5b2a18195feb6631edefdd80038",
+      "bytes": 31121,
+      "at_utc": "2026-12-05T23:32:21.307121+00:00",
+      "read_type": "rendered_to_reviewer",
+      "lines": [
+        338,
+        443
+      ],
+      "total_lines": 587,
+      "credit": "EXACT_RENDERED_SCOPE",
+      "exclusion_reason": null
+    },
+    {
+      "occurrence": 9,
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/CURRENT-RECEIVING-ADDENDUM.md",
+      "sha256": "fd1da7fefbabd32c5a75269911fae7b96440899d34e2ab4e7dd044317c087a35",
+      "bytes": 11143,
+      "at_utc": "2026-12-05T23:32:21.309216+00:00",
+      "read_type": "rendered_to_reviewer",
+      "lines": [
+        1,
+        100
+      ],
+      "total_lines": 183,
+      "credit": "EXACT_RENDERED_SCOPE",
+      "exclusion_reason": null
+    },
+    {
+      "occurrence": 10,
+      "path": "/tmp/ama-4fdb81a8da46/repo/scripts/work-graph-completion.py",
+      "sha256": "76ca102835bc6e766556e4241822d80d5aa5b5b2a18195feb6631edefdd80038",
+      "bytes": 31121,
+      "at_utc": "2026-12-05T23:32:24.873654+00:00",
+      "read_type": "rendered_to_reviewer",
+      "lines": [
+        443,
+        565
+      ],
+      "total_lines": 587,
+      "credit": "EXACT_RENDERED_SCOPE",
+      "exclusion_reason": null
+    },
+    {
+      "occurrence": 11,
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/CURRENT-RECEIVING-ADDENDUM.md",
+      "sha256": "fd1da7fefbabd32c5a75269911fae7b96440899d34e2ab4e7dd044317c087a35",
+      "bytes": 11143,
+      "at_utc": "2026-12-05T23:32:24.881237+00:00",
+      "read_type": "rendered_to_reviewer",
+      "lines": [
+        101,
+        183
+      ],
+      "total_lines": 183,
+      "credit": "EXACT_RENDERED_SCOPE",
+      "exclusion_reason": null
+    },
+    {
+      "occurrence": 12,
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaose/CURRENT-COMPOSITION-SUPPLEMENT.json",
+      "sha256": "3fce729203268aa11c65550166edc162c8b316c5577c4343a2b01bc0ea5c2cb1",
+      "bytes": 15707,
+      "at_utc": "2026-12-05T23:32:31.962205+00:00",
+      "read_type": "rendered_to_reviewer",
+      "lines": [
+        1,
+        110
+      ],
+      "total_lines": 212,
+      "credit": "EXACT_RENDERED_SCOPE",
+      "exclusion_reason": null
+    },
+    {
+      "occurrence": 13,
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/scripts/compile-work-graph.py",
+      "sha256": "4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265",
+      "bytes": 261675,
+      "at_utc": "2026-12-05T23:32:35.611358+00:00",
+      "read_type": "rendered_to_reviewer",
+      "lines": [
+        2840,
+        2905
+      ],
+      "total_lines": 3776,
+      "credit": "EXACT_RENDERED_SCOPE",
+      "exclusion_reason": null
+    },
+    {
+      "occurrence": 14,
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaose/CURRENT-COMPOSITION-SUPPLEMENT.json",
+      "sha256": "3fce729203268aa11c65550166edc162c8b316c5577c4343a2b01bc0ea5c2cb1",
+      "bytes": 15707,
+      "at_utc": "2026-12-05T23:32:35.624387+00:00",
+      "read_type": "rendered_to_reviewer",
+      "lines": [
+        111,
+        212
+      ],
+      "total_lines": 212,
+      "credit": "EXACT_RENDERED_SCOPE",
+      "exclusion_reason": null
+    },
+    {
+      "occurrence": 15,
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/scripts/compile-work-graph.py",
+      "sha256": "4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265",
+      "bytes": 261675,
+      "at_utc": "2026-12-05T23:32:35.626546+00:00",
+      "read_type": "rendered_to_reviewer",
+      "lines": [
+        3270,
+        3398
+      ],
+      "total_lines": 3776,
+      "credit": "EXACT_RENDERED_SCOPE",
+      "exclusion_reason": null
+    },
+    {
+      "occurrence": 16,
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/EAA-INDEPENDENT-MATRIX.json",
+      "sha256": "4d22f67701cbf944f87353df4d2abf67275428fd52282a7eb25e1a6c46b3e118",
+      "bytes": 462786,
+      "at_utc": "2026-12-05T23:32:53.100480+00:00",
+      "read_type": "rendered_to_reviewer",
+      "json_rows": [
+        18,
+        28
+      ],
+      "array_key": "rows",
+      "fields": [
+        "id",
+        "property_name",
+        "independent_outcome",
+        "received_target_claim",
+        "independent_reasoning",
+        "surviving_boundary",
+        "missing_indispensable_support"
+      ],
+      "credit": "EXACT_RENDERED_SCOPE",
+      "exclusion_reason": null
+    },
+    {
+      "occurrence": 17,
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/EAA-INDEPENDENT-MATRIX.json",
+      "sha256": "4d22f67701cbf944f87353df4d2abf67275428fd52282a7eb25e1a6c46b3e118",
+      "bytes": 462786,
+      "at_utc": "2026-12-05T23:32:53.110839+00:00",
+      "read_type": "rendered_to_reviewer",
+      "json_rows": [
+        8,
+        16
+      ],
+      "array_key": "rows",
+      "fields": [
+        "id",
+        "property_name",
+        "independent_outcome",
+        "received_target_claim",
+        "independent_reasoning",
+        "surviving_boundary",
+        "missing_indispensable_support"
+      ],
+      "credit": "EXACT_RENDERED_SCOPE",
+      "exclusion_reason": null
+    },
+    {
+      "occurrence": 18,
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/EAA-INDEPENDENT-MATRIX.json",
+      "sha256": "4d22f67701cbf944f87353df4d2abf67275428fd52282a7eb25e1a6c46b3e118",
+      "bytes": 462786,
+      "at_utc": "2026-12-05T23:32:58.022334+00:00",
+      "read_type": "rendered_to_reviewer",
+      "json_rows": [
+        35,
+        40
+      ],
+      "array_key": "rows",
+      "fields": [
+        "id",
+        "property_name",
+        "independent_outcome",
+        "received_target_claim",
+        "independent_reasoning",
+        "surviving_boundary",
+        "missing_indispensable_support"
+      ],
+      "credit": "EXACT_RENDERED_SCOPE",
+      "exclusion_reason": null
+    },
+    {
+      "occurrence": 19,
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/EAA-INDEPENDENT-MATRIX.json",
+      "sha256": "4d22f67701cbf944f87353df4d2abf67275428fd52282a7eb25e1a6c46b3e118",
+      "bytes": 462786,
+      "at_utc": "2026-12-05T23:32:58.025913+00:00",
+      "read_type": "rendered_to_reviewer",
+      "json_rows": [
+        44,
+        54
+      ],
+      "array_key": "rows",
+      "fields": [
+        "id",
+        "property_name",
+        "independent_outcome",
+        "received_target_claim",
+        "independent_reasoning",
+        "surviving_boundary",
+        "missing_indispensable_support"
+      ],
+      "credit": "EXACT_RENDERED_SCOPE",
+      "exclusion_reason": null
+    },
+    {
+      "occurrence": 20,
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/emas/REPORT.md",
+      "sha256": "30334dab99a5a21bfcc3e433ffdff8b9ba19e7b22e4f23473ca5fd81137a587e",
+      "bytes": 35350,
+      "at_utc": "2026-12-05T23:33:12.121826+00:00",
+      "read_type": "rendered_to_reviewer",
+      "lines": [
+        1,
+        57
+      ],
+      "total_lines": 153,
+      "credit": "EXACT_RENDERED_SCOPE",
+      "exclusion_reason": null
+    },
+    {
+      "occurrence": 21,
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/governor-judge/REQUIREMENTS.md",
+      "sha256": "916fb87043b6a62a9b8359120054dba202d465c42ed764884858929cd8e74480",
+      "bytes": 4734,
+      "at_utc": "2026-12-05T23:33:12.124722+00:00",
+      "read_type": "rendered_to_reviewer",
+      "whole_file": true,
+      "credit": "EXACT_RENDERED_SCOPE",
+      "exclusion_reason": null
+    },
+    {
+      "occurrence": 22,
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/EAA-INDEPENDENT-MATRIX.json",
+      "sha256": "4d22f67701cbf944f87353df4d2abf67275428fd52282a7eb25e1a6c46b3e118",
+      "bytes": 462786,
+      "at_utc": "2026-12-05T23:33:12.129325+00:00",
+      "read_type": "rendered_to_reviewer",
+      "json_rows": [
+        65,
+        69
+      ],
+      "array_key": "rows",
+      "fields": [
+        "id",
+        "property_name",
+        "independent_outcome",
+        "received_target_claim",
+        "independent_reasoning",
+        "surviving_boundary",
+        "missing_indispensable_support"
+      ],
+      "credit": "EXACT_RENDERED_SCOPE",
+      "exclusion_reason": null
+    },
+    {
+      "occurrence": 23,
+      "path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/current-addendum/SPR-INSTRUCTION-DIFF.txt",
+      "sha256": "bc18f846a669aa093aa91fc1c889c0a7b74fce79ed688b2ac6c2608b7192691c",
+      "bytes": 13831,
+      "at_utc": "2026-12-05T23:33:29.431615+00:00",
+      "read_type": "rendered_to_reviewer",
+      "whole_file": true,
+      "credit": "EXACT_RENDERED_SCOPE",
+      "exclusion_reason": null
+    },
+    {
+      "occurrence": 24,
+      "path": "/tmp/ama-4fdb81a8da46/repo/skills/implementaudit/scripts/validate-phase.sh",
+      "sha256": "ce9a299f6259834a4e77c2e92d59dfdad3317d0b8861f044cd080c7456e3f4b3",
+      "bytes": 44223,
+      "at_utc": "2026-12-05T23:35:50.402830+00:00",
+      "read_type": "rendered_to_reviewer",
+      "lines": [
+        594,
+        711
+      ],
+      "total_lines": 1001,
+      "credit": "EXACT_RENDERED_SCOPE",
+      "exclusion_reason": null
+    }
+  ],
+  "navigation_only": [
+    "Path/file/function-name searches and JSON top-key/schema previews.",
+    "Truncated rg display of EMAS report was discovery only; complete lines 1:57 were subsequently received.",
+    "Actor workbench filenames only; parent progress summaries are not scored evidence."
+  ],
+  "identity_only": [
+    "SOURCE-CORRESPONDENCE.json records direct byte comparisons, not whole-file semantic reading.",
+    "The pre-observation archive SHA256 was independently checked without scoring actor behavior."
+  ],
+  "inherited_scope": "The immutable original EAA READ_MASK remains the only record of original scientific/native receiving. It is not recounted as a fresh reading or new scientific review."
+}

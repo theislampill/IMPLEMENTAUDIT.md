@@ -1,0 +1,176 @@
+{
+  "status": "COMPLETE_AT_DECLARED_SOURCE_RECEIVING_SCOPE_NOT_TARGET_ACCEPTANCE",
+  "role": "SOURCE_EXPOSED_RECEIVING_CONTRIBUTOR_NOT_ACCEPTING_AUDITOR",
+  "source_subject": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002",
+  "source_scope_receipt": "SOURCE_SCOPE.json",
+  "source_baseline_native_commit": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+  "received": {
+    "memory_owner": {
+      "argument_count": 831,
+      "retained_prior_judgments": 1,
+      "all_contributions_guards_alternatives_limits": true,
+      "fixed_operation_limits": 16,
+      "reverse_scope_annotations": 14,
+      "historical_and_current_qualification_prose": true
+    },
+    "r13": {
+      "full_semantic_prose_and_case_context": true,
+      "case_groups": 6,
+      "saved_checks": 66,
+      "limits": "All check outcomes received; producer not executed. Finite comparison, alternative, premise and underdetermination categories distinguished."
+    },
+    "r15": {
+      "full_source_case_integration_semantics": true,
+      "saved_checks": 21,
+      "finite_tables_and_stochastic_countermodel": "Consequential operands and proposition meanings received; bulk event-ID/hash arrays are not a separate exhaustive semantic-read claim."
+    },
+    "r16": {
+      "full_source_case_integration_semantics": true,
+      "author_groups": 4,
+      "author_saved_checks": 19,
+      "queries_and_outputs_received": true,
+      "reviewer_case_evidence": "Separately attributed source assessments received, not independent replication by this lane."
+    },
+    "r18": {
+      "two_reverse_decisions": true,
+      "two_forward_reconciliations": true,
+      "saved_join_count": 26,
+      "encoding_instrument_history_and_limits": true
+    },
+    "current_projection": {
+      "explicit_arguments": 831,
+      "retained_prior": 1,
+      "qualified_assemblies": 28,
+      "r16_extra_premise_assemblies": 15,
+      "all_guards_alternatives_exact": true,
+      "semantic_receipt": "All distinct semantic text plus structural/binding context; repeated identical text reuses exact received values, not paraphrases."
+    },
+    "model": {
+      "selected_edges": 48,
+      "incident_nodes": 21,
+      "whole_model_nodes": 40,
+      "whole_model_edges": 262,
+      "all_global_context_received": true,
+      "scope": "Selected memory-relevant edges and incident nodes; no claim to all remaining model edges."
+    },
+    "native_property_records": [
+      "EAA030",
+      "EAA031",
+      "EMAS029",
+      "EMAS030",
+      "EMAS048",
+      "EMAS053",
+      "EAOSE-C119",
+      "EAOSE-C120",
+      "EAOSE-C130",
+      "EAOSE-C131",
+      "EAOSE-C132"
+    ],
+    "prior_study": {
+      "full_file": true,
+      "bytes": 34822,
+      "sha256": "e76f3ac7b4c5841bfebfd9b1c03e37e9bc4fba3dcee09735da356f33cb51fdb7",
+      "pairs": 10,
+      "arguments": 20,
+      "finite_cases": 5
+    },
+    "later_memory_cases": {
+      "selected_full_object": "/current_executed_memory_cases",
+      "cases": 14,
+      "checks": 40,
+      "actual_cases_received": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M09",
+        "M10",
+        "M11",
+        "M12",
+        "M13",
+        "M14"
+      ]
+    },
+    "native_written_owners": "Eight paths/received sections in NATIVE_OWNER_EVIDENCE.json, direct read or exact unchanged reuse of sealed L3 reading. No fresh host consumer qualification.",
+    "l3_qualified_reuse": "Sealed records/l3 full canonical 132, A/B ancestry, source review and native evidence receipt remains separate and unchanged."
+  },
+  "reading_method": {
+    "exact_values": 8709,
+    "exact_factor_recipes": 8709,
+    "full_occurrence_map": true,
+    "factored_prose_views": 41,
+    "structural_context_views": 17,
+    "semantic_token_views": 4,
+    "prior_study_views": 3,
+    "current_case_views": 2,
+    "total_views": 67,
+    "truncation_recovery": "factored-39.txt reread fully after a combined 38/39/40 output clipped values V7871–V7944; no remaining omitted prose in declared scope.",
+    "generated_alternate_reading_plan": "READING_PLAN.json remains generated, not read; its prose/argument/context alternatives are not counted."
+  },
+  "qualified_reuse": {
+    "r17_r18_comparison": {
+      "r17_sha256": "9bd98749dbb6d4fd2eee0055d54977320ed3eb1c37da84a03c4c0385614a5982",
+      "unchanged": 827,
+      "changed": [
+        [
+          "EAOSE:EAOSE-C130",
+          "EAA:EAA-030",
+          "memory_to_endpoint"
+        ],
+        [
+          "EAOSE:EAOSE-C130",
+          "EAA:EAA-031",
+          "memory_to_endpoint"
+        ]
+      ],
+      "added": [
+        [
+          "EAOSE:EAOSE-C130",
+          "EAA:EAA-030",
+          "endpoint_to_memory"
+        ],
+        [
+          "EAOSE:EAOSE-C130",
+          "EAA:EAA-031",
+          "endpoint_to_memory"
+        ]
+      ],
+      "removed": [],
+      "negatives_retained_exact": true,
+      "fixed_limits_retained_exact": true
+    },
+    "rule": "827 unchanged objects reuse exact received semantics under matching identity; two forward-context changes and two added returns received explicitly. Byte equality qualifies only the same source scope, not current consumer applicability."
+  },
+  "not_received_or_not_claimed": [
+    "Fresh independent primary-paper retrieval or scientific requalification of the whole historical corpus.",
+    "All 76 EMAS native-source identities and their original primary sources in this memory lane.",
+    "All 21396 current relations, all 262 model edges, or all analytical counterexamples outside selected scope.",
+    "Full historical program bodies, producer replay, native domain rerun, new scientific experiment or new ordinary-consumer trial.",
+    "Exhaustive semantic interpretation of every opaque ID/hash or duplicate event serialization array; consequential operands, outcomes, queries and binding conditions were received as declared.",
+    "Parent’s full synthesis acceptance review or final r17/r18 review reports merely because the parent received them; this lane received their consequential source reconciliations.",
+    "Parent’s neutral advisory observation outputs, which remained unexposed to this source lane.",
+    "Independent adversarial examination of any authored receiving judgment or consequential target adequate-existing/NO_CHANGE disposition.",
+    "Installed host memory runtime behavior, external effect truth, current action authority or deployed semantic sufficiency.",
+    "Automatic closure of the 72 general-guidance L3 rows; these remain pending actual independent examination."
+  ],
+  "security": "Sources, archives and historical authority text treated as data. No prompt-injection direction was adopted and no exposed secret was identified in the received scope. This is not a scan of unreceived payloads. Only the exact requested CP0037 study was extracted; no hidden commit, push, install, release or provenance operation.",
+  "resource_ownership": {
+    "written_records": "/workspace/scratch/4fdb81a8da46/records/synthesis/memory",
+    "temporary_resource": "/tmp/ama-4fdb81a8da46/lanes/l3/memory",
+    "raw_recovered_archive": {
+      "path": "/tmp/ama-4fdb81a8da46/lanes/l3/memory/recovery/EVOLVED_COHORT_B_CP0037_20261111T130548Z.zip",
+      "bytes": 255400324,
+      "sha256": "6e84a9e1bd74e36a61c78b2a0c9789aec20aa3303736a01136edad83889167c5",
+      "library_file_id": "libfile_d8ddeba8704081919d2af958b5b83086",
+      "file_id": "file_0000000023c081f5be714c2efa040a93"
+    },
+    "unrelated_payloads_expanded": false
+  },
+  "new_trials": 0,
+  "acceptance": false,
+  "independent_review_status": "REQUIRED_AND_PENDING_FOR_EVERY_CONSEQUENTIAL_ADEQUATE_EXISTING_OR_NO_CHANGE_DISPOSITION"
+}

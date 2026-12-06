@@ -1,0 +1,1520 @@
+{
+  "status": "PASS_CONTRIBUTOR_ARTIFACT_CONSISTENCY_ONLY",
+  "checked_at_utc": "2026-12-05T23:11:35.425613+00:00",
+  "scope": "Exact preserved source/artifact identities, internal coverage and status consistency. No scientific producer replay, native behavioral tests, independent observation or acceptance. Baseline0fd only; no current-main qualification.",
+  "source_recovery_receipt": {
+    "path": "/workspace/scratch/4fdb81a8da46/records/receipts/source-recovery-after-outage.json",
+    "sha256": "e398e3d45e7ec0fea1cd2c2ea7edd7dcdb0be3e71f3d24d25f357a59617f8f04"
+  },
+  "checks": [
+    {
+      "name": "416 unique orientation rows",
+      "passed": true
+    },
+    {
+      "name": "208 unique endpoint judgments",
+      "passed": true
+    },
+    {
+      "name": "361 positive and 55 bounded-negative current records",
+      "passed": true
+    },
+    {
+      "name": "15 native profiles",
+      "passed": true
+    },
+    {
+      "name": "Exact current source population",
+      "passed": true
+    },
+    {
+      "name": "Exact per-orientation source/endpoint/profile bindings",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "Inherited context and qualifications retained exactly",
+      "passed": true
+    },
+    {
+      "name": "Exact embedded selected-source status correction",
+      "passed": true
+    },
+    {
+      "name": "Initial historical recovery state preserved",
+      "passed": true
+    },
+    {
+      "name": "No established product defect/change/new execution promoted",
+      "passed": true
+    },
+    {
+      "name": "Fresh independent challenge remains pending",
+      "passed": true
+    },
+    {
+      "name": "19 exact baseline identities reconfirmed",
+      "passed": true
+    },
+    {
+      "name": "Zero retained correspondence errors",
+      "passed": true
+    },
+    {
+      "name": "576 exact selected report correspondences",
+      "passed": true
+    },
+    {
+      "name": "361 core direction bindings",
+      "passed": true
+    },
+    {
+      "name": "27 selected exact reconstruction receipts",
+      "passed": true
+    },
+    {
+      "name": "Selected model/direction scalar coverage",
+      "passed": true
+    },
+    {
+      "name": "Exact 157 attribution model edges",
+      "passed": true
+    },
+    {
+      "name": "Exact 262 global model population, not global read claim",
+      "passed": true
+    },
+    {
+      "name": "Exact edge original indices and endpoints",
+      "passed": true
+    },
+    {
+      "name": "Exact remaining 42 IDs for parent memory join",
+      "passed": true
+    },
+    {
+      "name": "Restored FILE_ROLES identity",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/FILE_ROLES.json",
+        "expected_bytes": 2647,
+        "expected_sha256": "32272eaa00b8f7b99438f2caf9d714927e8e5cf1759668fe975e18410cbb0058"
+      }
+    },
+    {
+      "name": "Restored attribution owner identity",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/ATTRIBUTION_FRONTIER_OWNER.json",
+        "expected_bytes": 3826884,
+        "expected_sha256": "ef704e795f1929b8e0ddc10ea1b84a6a289332f16bf1a274b39acc37f76a1f72"
+      }
+    },
+    {
+      "name": "Restored composition model identity",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/current/EVOLVED_AMA_COMPOSITION_MODEL.json",
+        "expected_bytes": 621984,
+        "expected_sha256": "f3af5441d5bb32bbf7c1a396d30764879187984407c48dbf8cdb9cb5eca2acf5"
+      }
+    },
+    {
+      "name": "Case/assessment identity 0",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/recovered-cases/ATTRIBUTION_CASE_RESULTS.json",
+        "expected_bytes": 17860,
+        "expected_sha256": "6da1242248287356ad98845135438cf32094ed3686a1ffa96fb0ed4fc8e0b2b1"
+      }
+    },
+    {
+      "name": "Case/assessment identity 1",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/recovered-cases/CORRELATION_CASE_RESULTS.json",
+        "expected_bytes": 21172,
+        "expected_sha256": "6aacf59705f40da5e7b3e9e54c99373d750d54eb27204f9892c2cb8c496f81be"
+      }
+    },
+    {
+      "name": "Case/assessment identity 2",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/recovered-cases/CONTROL_SCOPE_CASE_RESULTS.json",
+        "expected_bytes": 39489,
+        "expected_sha256": "0137b7cc4a57ac74795390239b317b1ebae0b221541036340e39a12767d88d06"
+      }
+    },
+    {
+      "name": "Case/assessment identity 3",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/recovered-cases/PROVENANCE_CASE_RESULTS.json",
+        "expected_bytes": 22504,
+        "expected_sha256": "c0bd7febe15f8b7cf8a8f3d8d6073f77d1d90fc4419dbe9ad68ca08e022aa5f5"
+      }
+    },
+    {
+      "name": "Case/assessment identity 4",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/recovered-cases/COMPONENT_CASE_RESULTS.json",
+        "expected_bytes": 40531,
+        "expected_sha256": "956bf9a1fe792232969a630c55f8094493413c3b0ef1b030acd7e38b3c847701"
+      }
+    },
+    {
+      "name": "Case/assessment identity 5",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/recovered-cases/COMPONENT_CASE_RESULTS_EXTENDED.json",
+        "expected_bytes": 18000,
+        "expected_sha256": "bd6426e7f0cabf52ec8463153d0b5adccc713075507fc3a9980d67510fecee81"
+      }
+    },
+    {
+      "name": "Case/assessment identity 6",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/recovered-cases/R7_PREMISE_CASE_RESULTS.json",
+        "expected_bytes": 81875,
+        "expected_sha256": "c3993bed8926c0e25bf9547ef4acf95bfa78e41b962d1b2a15d83f15954c771a"
+      }
+    },
+    {
+      "name": "Case/assessment identity 7",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/recovered-cases/R8_OBSERVATION_CASE_RESULTS.json",
+        "expected_bytes": 29140,
+        "expected_sha256": "0a0549bdb24db64869d714d3d3302b9f5da710195eeba12d15bb676008fe727d"
+      }
+    },
+    {
+      "name": "Case/assessment identity 8",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/recovered-cases/R9_OBSERVATION_CASE_RESULTS.json",
+        "expected_bytes": 24557,
+        "expected_sha256": "694e773c383807289e71156f3bf5e5f76ac29bd08b318c0676b8f0c9f132fa52"
+      }
+    },
+    {
+      "name": "Case/assessment identity 9",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/recovered-cases/R10_CORRECTIVE_CASE_RESULTS.json",
+        "expected_bytes": 25569,
+        "expected_sha256": "0c669c7ae65054326a992052798167f2e90179c84a911eb9a14a325cd27c5bc2"
+      }
+    },
+    {
+      "name": "Case/assessment identity 10",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/recovered-cases/R11_NATIVE_CONSUMER_CASE_RESULTS.json",
+        "expected_bytes": 28975,
+        "expected_sha256": "103662df16f9d630a84d5d4c3891c7d28e74bb04775dcf108659e8f232118e40"
+      }
+    },
+    {
+      "name": "Case/assessment identity 11",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/recovered-cases/R11_ADAPTATION_SUBSTITUTION_CASE_RESULTS.json",
+        "expected_bytes": 11470,
+        "expected_sha256": "5663839399feb48990348f425189f4316b16bc2864b3ab47b91bd83e8607c5bf"
+      }
+    },
+    {
+      "name": "Case/assessment identity 12",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/R12_METHOD_CONSUMER_CASE_RESULTS.json",
+        "expected_bytes": 42018,
+        "expected_sha256": "5668822468e864be02b99205346b8095c99a57969349cf5c4064e2df2175bd50"
+      }
+    },
+    {
+      "name": "Case/assessment identity 13",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/R17_CASE_INPUTS.json",
+        "expected_bytes": 10089,
+        "expected_sha256": "d56ffa9d11e878dd3df4a0659304be5ea0db44656f07ae57ec0f190375564546"
+      }
+    },
+    {
+      "name": "Case/assessment identity 14",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/R17_CASE_CARRIERS.json",
+        "expected_bytes": 2458,
+        "expected_sha256": "65e2d73f4f7b84348fa9744f3ab5104bb224a0781f068a80f0fed0a6ae61e624"
+      }
+    },
+    {
+      "name": "Case/assessment identity 15",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/R17_CASE_RESULTS.json",
+        "expected_bytes": 27621,
+        "expected_sha256": "308f027436aa4f8135d75268833c887f543b3642f36f69f39fc3d3fe8c923fe2"
+      }
+    },
+    {
+      "name": "Case/assessment identity 16",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/R17_CASE_DIRECT_TRACE.json",
+        "expected_bytes": 516,
+        "expected_sha256": "c239a5f9a04cc5b56424b6df19d5b2767be9cc5a58beec0c052893d710a0bcd2"
+      }
+    },
+    {
+      "name": "Case/assessment identity 17",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/R17_CASE_SOURCE_INSPECTION.json",
+        "expected_bytes": 2030,
+        "expected_sha256": "4e7cccd3f8dd64ab45f0ffd16aeedb3ce6551d4f8fde94664f174e91ab7ded77"
+      }
+    },
+    {
+      "name": "Case/assessment identity 18",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/R17_SOURCE_ASSESSMENT.json",
+        "expected_bytes": 57599,
+        "expected_sha256": "c1bcf991688255ae8dd445553f7e1d2ea19f3a0cee4b6fd0f7d651acc176fa89"
+      }
+    },
+    {
+      "name": "Case/assessment identity 19",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/R14_SOURCE_ASSESSMENT.json",
+        "expected_bytes": 229141,
+        "expected_sha256": "a79499b14f0dcf577b1dde81d5baa4677d08bfcbe2827e650515434c2839321a"
+      }
+    },
+    {
+      "name": "Case/assessment identity 20",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/S004_SOURCE_ASSESSMENT.json",
+        "expected_bytes": 97578,
+        "expected_sha256": "f0b20a74d6c9a662343cc515377f2eb88ce498bfafc1fd5b8c0f74aa25a476d1"
+      }
+    },
+    {
+      "name": "Case/assessment identity 21",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/SOURCE_BINDING.json",
+        "expected_bytes": 12853,
+        "expected_sha256": "58b786d935382771f17e3d314685b4e31b9db3056c3e1335216bd0ec48641130"
+      }
+    },
+    {
+      "name": "Other source identity 0",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/R14_CASE_RESULTS.json",
+        "expected_bytes": 35474,
+        "expected_sha256": "3486b74c1b537d76d1bde43594e8222360f7ccb5a0a13d18a58f7b7592ba6216"
+      }
+    },
+    {
+      "name": "Other source identity 1",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/PRIMARY_ACCESS_R17.json",
+        "expected_bytes": 2057,
+        "expected_sha256": "0f389ce40e51340250b1ea6c02812a1723a92d6c30244ee7be01d0a7db46bec8"
+      }
+    },
+    {
+      "name": "Other source identity 2",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/execute_r17_cases.py",
+        "expected_bytes": 21030,
+        "expected_sha256": "7516a93def5fb91578f502b98bd12b852d578102819c1ed5072cd179d1d16304"
+      }
+    },
+    {
+      "name": "Other source identity 3",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/r17_common.py",
+        "expected_bytes": 2222,
+        "expected_sha256": "2c58e308f99fbe7310f4bd639b49181e0ad318d508056611f239902f2f764789"
+      }
+    },
+    {
+      "name": "Selected native source identity 0",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/selected/PROPERTY_LEDGER.json",
+        "expected_bytes": 1572040,
+        "expected_sha256": "2bc92691f2acd3d9aa61fc6b9ced44e420d90b2ac995c928704b6c62a76749c6"
+      }
+    },
+    {
+      "name": "Selected native source identity 1",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L1/payload/cohort_b_work/research/AMA-L1/r2/CLAIM_ANALYSIS_AUTHORED.json",
+        "expected_bytes": 149639,
+        "expected_sha256": "3aabc4da8b2374eaab9521afcd528c91de7257ccfb9b8f723d768f6a0b567a63"
+      }
+    },
+    {
+      "name": "Selected native source identity 2",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L3/payload/cohort_b_work/research/AMA-L3/r1/packet/selected/PROPERTY_LEDGER.json",
+        "expected_bytes": 11620182,
+        "expected_sha256": "44a92b022f65fcd2905679a4d41adc7067f258bf304818cb8897620d0db02343"
+      }
+    },
+    {
+      "name": "Selected native source identity 3",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/ama-sources/L3/payload/cohort_b_work/research/AMA-L3/r1/packet/PROPERTY_ADJUDICATIONS.json",
+        "expected_bytes": 264962,
+        "expected_sha256": "16ac6321e732b5e445b33499c34c423a52f85a11c381f75984da829951887b08"
+      }
+    },
+    {
+      "name": "Restored projection identity renderer_read",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/render_r18_report.py",
+        "expected_bytes": 6564,
+        "expected_sha256": "2dfd4912e095670fa39144510425987e28e80a2977ad03fb0a327534084e7b2b"
+      }
+    },
+    {
+      "name": "Restored projection identity report",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/REPORT.md",
+        "expected_bytes": 12888335,
+        "expected_sha256": "73eaf7010d03ecfaeae4777b948837841e89938b707bbd61a731a45d4cd4e0dc"
+      }
+    },
+    {
+      "name": "Restored projection identity projection",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/REPORT_PROJECTION.json",
+        "expected_bytes": 2839664,
+        "expected_sha256": "6cc2de7b23cebbd020e7eee879c77e1945474eb8bbfb4204f016d584dc576732"
+      }
+    },
+    {
+      "name": "Unchanged qualified prior L2 log",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/l2/existing-consumer-cases.log",
+        "expected_bytes": 1650,
+        "expected_sha256": "75442fe34769e795fe5f70a8801abc699c5333acbe8f6e4638d2657e6f7e97b3"
+      }
+    },
+    {
+      "name": "Unchanged qualified prior L2 evidence",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/l2/existing-consumer-evidence.json",
+        "expected_bytes": 2041,
+        "expected_sha256": "03bd4a78f5fcd0fd8265652af71bc02851be78f04f5daf61032ab4755f5c269f"
+      }
+    },
+    {
+      "name": "Unchanged sealed own prior L2 read mask",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/l2/semantic-read-mask.json",
+        "expected_bytes": 126719,
+        "expected_sha256": "881ee2e538d315257284405b8c49deaca52c2c16ea9e7738445d07723df62563"
+      }
+    },
+    {
+      "name": "104 actual reading projections recorded",
+      "passed": true
+    },
+    {
+      "name": "Reading projection 0",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/owner-long-00.txt",
+        "expected_bytes": 21685,
+        "expected_sha256": "6c867de021be51747f5af6a55564aa40f5b8838430e2c858c97a75ab73bc6909"
+      }
+    },
+    {
+      "name": "Reading projection 1",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/owner-long-01.txt",
+        "expected_bytes": 21878,
+        "expected_sha256": "0d955adefff9f92cc223dc9cb504edcc6cb2ea8f65f14e99fdd9050c612646bc"
+      }
+    },
+    {
+      "name": "Reading projection 2",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/owner-long-02.txt",
+        "expected_bytes": 21911,
+        "expected_sha256": "2f0a1830dda503b263b990ca60e1492bd6c801e3e88a540acfdec8584dbe71e2"
+      }
+    },
+    {
+      "name": "Reading projection 3",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/owner-long-03.txt",
+        "expected_bytes": 21987,
+        "expected_sha256": "b2f9a1c14868d332bfed9049fd32690f0ef7f7251448a1ec9e623c8de7a114e7"
+      }
+    },
+    {
+      "name": "Reading projection 4",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/owner-long-04.txt",
+        "expected_bytes": 21849,
+        "expected_sha256": "808afc5d4ce616037ad61ef0f65d5a9fec0496f70b40b307384bd4c15aa5ec0a"
+      }
+    },
+    {
+      "name": "Reading projection 5",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/owner-long-05.txt",
+        "expected_bytes": 21859,
+        "expected_sha256": "6893d3efef0798c87607131e500da667c1ff53ccc5306e51c4a0c1f9c3c2acfa"
+      }
+    },
+    {
+      "name": "Reading projection 6",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/owner-long-06.txt",
+        "expected_bytes": 21832,
+        "expected_sha256": "c64576cb6f61bed127057a5ffd4af95319f59a531c773da06769aab5ecabfe38"
+      }
+    },
+    {
+      "name": "Reading projection 7",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/owner-long-07.txt",
+        "expected_bytes": 21992,
+        "expected_sha256": "e1114f1250fe7c6ccc064639532f21bfd31f7754c4644febfa1f59c0865edcf6"
+      }
+    },
+    {
+      "name": "Reading projection 8",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/owner-long-08.txt",
+        "expected_bytes": 21921,
+        "expected_sha256": "9c705760fa66f017819a0b92b333fcf390f146ebbbed5e23d54be1045324cbce"
+      }
+    },
+    {
+      "name": "Reading projection 9",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/owner-long-09.txt",
+        "expected_bytes": 21974,
+        "expected_sha256": "adb820a158d0ff51cb86febd9e0f0f185d59ec6bc3f38b10290f4d5bade98698"
+      }
+    },
+    {
+      "name": "Reading projection 10",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/owner-long-10.txt",
+        "expected_bytes": 21672,
+        "expected_sha256": "8b43e11058411513b8254b970b3aad6a5e253592e0c11f92c899b95f028b3d86"
+      }
+    },
+    {
+      "name": "Reading projection 11",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/owner-long-11.txt",
+        "expected_bytes": 21938,
+        "expected_sha256": "fcd5bfa66c618cf959d7aa3337b68e63bc59635c11a091b23cb5aec79832ca5d"
+      }
+    },
+    {
+      "name": "Reading projection 12",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/owner-long-12.txt",
+        "expected_bytes": 21945,
+        "expected_sha256": "b3100b365689ce884b150981edf45d8f5cede002b704aaa5499aa97961e13c08"
+      }
+    },
+    {
+      "name": "Reading projection 13",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/owner-long-13.txt",
+        "expected_bytes": 21762,
+        "expected_sha256": "980ca2f4dd53071d9b0230c33d10bfcc96a1360e9b761abfb0abc2e1f54b35c8"
+      }
+    },
+    {
+      "name": "Reading projection 14",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/owner-long-14.txt",
+        "expected_bytes": 21987,
+        "expected_sha256": "0a6eeba94ac31b19da5ee5c151464cd9b0439ef81fee90961cbb06326473eeb5"
+      }
+    },
+    {
+      "name": "Reading projection 15",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/owner-long-15.txt",
+        "expected_bytes": 21791,
+        "expected_sha256": "7479e99123afad24def87a5f0a1d0bb2e330636650ca4bd387dffb78f629b863"
+      }
+    },
+    {
+      "name": "Reading projection 16",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/owner-long-16.txt",
+        "expected_bytes": 21824,
+        "expected_sha256": "c246f309e0a2a3f5592a9816cbb12f5bb5e19ddb1ed53d26d6f56c454582773e"
+      }
+    },
+    {
+      "name": "Reading projection 17",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/owner-long-17.txt",
+        "expected_bytes": 21708,
+        "expected_sha256": "0404c1dbdf5a1657de419f13337411024a30082682d3da0bc61ac34bd371b36c"
+      }
+    },
+    {
+      "name": "Reading projection 18",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/owner-long-18.txt",
+        "expected_bytes": 21922,
+        "expected_sha256": "5ed951967d8435cd205cca06a4fcfb69b3960f5eb9182dbc7dff817a74dbd7b0"
+      }
+    },
+    {
+      "name": "Reading projection 19",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/owner-long-19.txt",
+        "expected_bytes": 21847,
+        "expected_sha256": "a6368d54a77d9a13597d83f61da70bfdc081e304113f2fcd365bff308cfd689e"
+      }
+    },
+    {
+      "name": "Reading projection 20",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/owner-long-20.txt",
+        "expected_bytes": 21999,
+        "expected_sha256": "02f6b5340a1a3b99e7897918510d0d14832f4700b9e23d32c0b79679cbf3f402"
+      }
+    },
+    {
+      "name": "Reading projection 21",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/owner-long-21.txt",
+        "expected_bytes": 21955,
+        "expected_sha256": "897f03a563c8f27f2704ecec792ff32e0c5ace38c0f2cd98b5a2286f59fcc024"
+      }
+    },
+    {
+      "name": "Reading projection 22",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/owner-long-22.txt",
+        "expected_bytes": 21973,
+        "expected_sha256": "cf09f7a205a05d4c4f4cddad1d55b4db0a6e42434026d3e9aedd4f7ee22eca38"
+      }
+    },
+    {
+      "name": "Reading projection 23",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/owner-long-23.txt",
+        "expected_bytes": 21516,
+        "expected_sha256": "1aba0f6f6d4cb01c18dbdd1ab365915f77643a045693d2f68fb8b3c9adff0aa2"
+      }
+    },
+    {
+      "name": "Reading projection 24",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/owner-long-24.txt",
+        "expected_bytes": 21795,
+        "expected_sha256": "cf30c4ae6c4e9caf0bc106f6f6924af7056e2bd22cb859c22211c50d76d45858"
+      }
+    },
+    {
+      "name": "Reading projection 25",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/owner-long-25.txt",
+        "expected_bytes": 21974,
+        "expected_sha256": "f610ba249a976ce8503b60fd63fbcab037f45f1263d9973100ca8202adce3011"
+      }
+    },
+    {
+      "name": "Reading projection 26",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/owner-long-26.txt",
+        "expected_bytes": 21960,
+        "expected_sha256": "139a1d8d2d9a7130b23a3d552eec79e0296844352bb5fb28a5582722e7ed23fc"
+      }
+    },
+    {
+      "name": "Reading projection 27",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/owner-long-27.txt",
+        "expected_bytes": 21889,
+        "expected_sha256": "319f2b9194bc64eeb9518249db30296eec68f154ec008b55d29b8fd1aed54cb0"
+      }
+    },
+    {
+      "name": "Reading projection 28",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/owner-long-28.txt",
+        "expected_bytes": 21954,
+        "expected_sha256": "fd710e9d78a5cba7849aa01e09dd3a55ed0137d676cd5312755b6cf0df9d881e"
+      }
+    },
+    {
+      "name": "Reading projection 29",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/owner-long-29.txt",
+        "expected_bytes": 12543,
+        "expected_sha256": "9733ccacc7ff16d011e4e8ce054012cde64ed1cb7520b057502f83ace9e6b81a"
+      }
+    },
+    {
+      "name": "Reading projection 30",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/owner-short-00.txt",
+        "expected_bytes": 21943,
+        "expected_sha256": "c23df0e2952f480891a6a0e15ad388b10121f7791e8c8ebcdc66ad800a11bd9c"
+      }
+    },
+    {
+      "name": "Reading projection 31",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/owner-short-01.txt",
+        "expected_bytes": 21957,
+        "expected_sha256": "611976c54508f2d04fa149c6bd51c6df04b999720857e822e8c70488f548f3eb"
+      }
+    },
+    {
+      "name": "Reading projection 32",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/owner-short-02.txt",
+        "expected_bytes": 21993,
+        "expected_sha256": "3fd59f15bcf5eea2beb82bc38fa062f1fb7e50f225236b95b5bd4bdd0567bf37"
+      }
+    },
+    {
+      "name": "Reading projection 33",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/owner-short-03.txt",
+        "expected_bytes": 21916,
+        "expected_sha256": "1c066aa85aaa0223f929110e23646eb1b24bd434d1bec114b65cfc0f387d02f0"
+      }
+    },
+    {
+      "name": "Reading projection 34",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/owner-short-04.txt",
+        "expected_bytes": 21948,
+        "expected_sha256": "7c605ad5f2a04c412e240b1cddd949d423778ccc5e63ada6af900f902748bf9d"
+      }
+    },
+    {
+      "name": "Reading projection 35",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/owner-short-05.txt",
+        "expected_bytes": 21991,
+        "expected_sha256": "252b231ba06d60b5fca065d8e90e7db685f38e3cf1a207c40f6c05676dc23415"
+      }
+    },
+    {
+      "name": "Reading projection 36",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/owner-short-06.txt",
+        "expected_bytes": 21974,
+        "expected_sha256": "bd9780e947b1d5bf51ac33d679d7504b67313d08a3c559e7d3a4a57ee8c22782"
+      }
+    },
+    {
+      "name": "Reading projection 37",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/owner-short-07.txt",
+        "expected_bytes": 9721,
+        "expected_sha256": "3614a5f9f827be35ed1816c7674d1790fe92a28525c01fb3ae974eddadb37ce4"
+      }
+    },
+    {
+      "name": "Reading projection 38",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/owner-structure-00.txt",
+        "expected_bytes": 21952,
+        "expected_sha256": "c3ac7471429776e2f6a1ac8806db8e7a9cb129669b0794fef61af93653aa3a8a"
+      }
+    },
+    {
+      "name": "Reading projection 39",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/owner-structure-01.txt",
+        "expected_bytes": 258,
+        "expected_sha256": "2e5daf88f93a547cc21ec684f5071b943809136585f90e87962efc1f79acdb4a"
+      }
+    },
+    {
+      "name": "Reading projection 40",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/orientation-compact-00.txt",
+        "expected_bytes": 8301,
+        "expected_sha256": "905cb47594138092a0c6d09c5c6fc7db1ee41072d2607daebe91bbcc747a99d8"
+      }
+    },
+    {
+      "name": "Reading projection 41",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/orientation-compact-01.txt",
+        "expected_bytes": 8719,
+        "expected_sha256": "d82bb7d53e82b89aa70af5d91127cb4d9743ce2d5dbfcc4f5cb66216daa3c7b1"
+      }
+    },
+    {
+      "name": "Reading projection 42",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/orientation-compact-02.txt",
+        "expected_bytes": 9757,
+        "expected_sha256": "aaad92914c057c2bb4355011cf0ff58eda076414625c0ea35213737249fa7f69"
+      }
+    },
+    {
+      "name": "Reading projection 43",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/orientation-compact-03.txt",
+        "expected_bytes": 10827,
+        "expected_sha256": "cc3484cd8ad065975db6049973b6fc5ad2939e9ac586a34c3ecb54442d2e4086"
+      }
+    },
+    {
+      "name": "Reading projection 44",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/orientation-compact-04.txt",
+        "expected_bytes": 8709,
+        "expected_sha256": "bbcee0799cc1d191a3b3148d95769ff3041962845aecf4cbbd6b91fc1fceb497"
+      }
+    },
+    {
+      "name": "Reading projection 45",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/orientation-compact-05.txt",
+        "expected_bytes": 1264,
+        "expected_sha256": "5bea65beec5fd63bad6bedd3bb3bc9a2ac0975203ce0a092afdc38fbdf98ab43"
+      }
+    },
+    {
+      "name": "Reading projection 46",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/case-long-00.txt",
+        "expected_bytes": 21737,
+        "expected_sha256": "04bf634e364245c2c0bd2c6ae0b395fa8eb74f07cf108ce7f1c79d7f1ec0d16a"
+      }
+    },
+    {
+      "name": "Reading projection 47",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/case-long-01.txt",
+        "expected_bytes": 21846,
+        "expected_sha256": "2b20f3ff2e75dce3a494505e0f08141d80da4918bad35e9c8c1b4eab3da15626"
+      }
+    },
+    {
+      "name": "Reading projection 48",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/case-long-02.txt",
+        "expected_bytes": 21885,
+        "expected_sha256": "7fcd5d204a0939db75e9245f48421154a6360f17d9d88b153923aeee4d69d785"
+      }
+    },
+    {
+      "name": "Reading projection 49",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/case-long-03.txt",
+        "expected_bytes": 21962,
+        "expected_sha256": "e600e7674cea1e6f12fe36b11e9aec1a3a04fd2f6a586d5c3a2b7d53e573105f"
+      }
+    },
+    {
+      "name": "Reading projection 50",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/case-long-04.txt",
+        "expected_bytes": 18581,
+        "expected_sha256": "d588f3a0b1c1fd708e1def03bfbd53c3410901d0715c911411151b18c224b5e5"
+      }
+    },
+    {
+      "name": "Reading projection 51",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/case-factored-context-00.txt",
+        "expected_bytes": 10358,
+        "expected_sha256": "6eeabd05cd3af53d79e5b0bfb1d2cca4f8c1efdcd1ae58171a7b9ac3a5fd6c78"
+      }
+    },
+    {
+      "name": "Reading projection 52",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/case-factored-context-01.txt",
+        "expected_bytes": 20423,
+        "expected_sha256": "27ac550eb666f119f9cbe5f960df2791df8e7ac4cde976e25b8d1edae206befe"
+      }
+    },
+    {
+      "name": "Reading projection 53",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/case-factored-context-02.txt",
+        "expected_bytes": 14020,
+        "expected_sha256": "00e774fd4a1b43ef5127444f24d76ae28b3bdac10538dc93ddd1a5c81dc87ef6"
+      }
+    },
+    {
+      "name": "Reading projection 54",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/case-factored-context-03.txt",
+        "expected_bytes": 20975,
+        "expected_sha256": "100491bcd9ec0e71c185872cc080d96533b3bf0f676e0a886d5ebe4c652632b8"
+      }
+    },
+    {
+      "name": "Reading projection 55",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/case-factored-context-04.txt",
+        "expected_bytes": 19755,
+        "expected_sha256": "6a38535642f0b73255dfd5919c606bd6758f72eeede06f683fdf34ea49a6a862"
+      }
+    },
+    {
+      "name": "Reading projection 56",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/case-factored-context-05.txt",
+        "expected_bytes": 16608,
+        "expected_sha256": "c074d7113d0b441cf1a4100594066025bef81b578ddbffc66faed8f3624bf788"
+      }
+    },
+    {
+      "name": "Reading projection 57",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/case-factored-context-06.txt",
+        "expected_bytes": 13631,
+        "expected_sha256": "228565d6aeef343b95b11c5e7b3514c85c9083520e7d1cc3f7333270a5daca8d"
+      }
+    },
+    {
+      "name": "Reading projection 58",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/case-factored-context-07.txt",
+        "expected_bytes": 15181,
+        "expected_sha256": "7be85635bbe5fee4141de6e1e3edf431145b191f1fe5052bfd7a6907d783f346"
+      }
+    },
+    {
+      "name": "Reading projection 59",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/case-factored-context-08.txt",
+        "expected_bytes": 21364,
+        "expected_sha256": "1f09c0de734d925707b0077f92d75b1d416319452dd69769a577f5d31cff92db"
+      }
+    },
+    {
+      "name": "Reading projection 60",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/case-factored-context-09.txt",
+        "expected_bytes": 19873,
+        "expected_sha256": "86cb3643c7a7de7ab9315980d423001d9c3e81cf7452af4bd8029696cf3b07a5"
+      }
+    },
+    {
+      "name": "Reading projection 61",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/case-factored-context-10.txt",
+        "expected_bytes": 21217,
+        "expected_sha256": "4f79f87fc6428968d7ed980014da398e69461c5b8ccefd0dd3045e7f40bbe0f0"
+      }
+    },
+    {
+      "name": "Reading projection 62",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/case-factored-context-11.txt",
+        "expected_bytes": 21770,
+        "expected_sha256": "f87f7c2263bad465b0f63aaf130997c475e01c8997203906a97f7723b7837c52"
+      }
+    },
+    {
+      "name": "Reading projection 63",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/case-factored-context-12.txt",
+        "expected_bytes": 1900,
+        "expected_sha256": "64d5f52cedd3975339e6b33305899422ce9186024b5a0b692600b7b4ce0f35ac"
+      }
+    },
+    {
+      "name": "Reading projection 64",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/case-semantic-short-00.txt",
+        "expected_bytes": 20480,
+        "expected_sha256": "f4262866441ceca4b3a83885e980f3db506e4100b147a3f8d8db3e82fe87b32a"
+      }
+    },
+    {
+      "name": "Reading projection 65",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/source-long-00.txt",
+        "expected_bytes": 21870,
+        "expected_sha256": "37eedd37f61a1a6ea6103096410c73c3f3e02c79ba09bc2634b4ff6e6cdeeeec"
+      }
+    },
+    {
+      "name": "Reading projection 66",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/source-long-01.txt",
+        "expected_bytes": 21685,
+        "expected_sha256": "c9ec347e1f51ef99d840774d4cbb9a5d420ea570f90a0ac15329351f8a6a392f"
+      }
+    },
+    {
+      "name": "Reading projection 67",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/source-long-02.txt",
+        "expected_bytes": 21974,
+        "expected_sha256": "29aa128c1339e6a586bc75150338e1150c144ac674e787609cc73652b64d9256"
+      }
+    },
+    {
+      "name": "Reading projection 68",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/source-long-03.txt",
+        "expected_bytes": 21851,
+        "expected_sha256": "9d19a4e2103754c56b80e54cae5fd6a61cbe93e315b35eed0aa58e619e06046e"
+      }
+    },
+    {
+      "name": "Reading projection 69",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/source-long-04.txt",
+        "expected_bytes": 21931,
+        "expected_sha256": "b886939f9dc0e1c129e752131c0adeb45a67a8b1d9f9c29ab9e6d3b21a98af0e"
+      }
+    },
+    {
+      "name": "Reading projection 70",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/source-long-05.txt",
+        "expected_bytes": 21899,
+        "expected_sha256": "78de113ca20ad71a380b6cd55503ca3f5bd48d25614d919e1d7cbf6e74ee649d"
+      }
+    },
+    {
+      "name": "Reading projection 71",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/source-long-06.txt",
+        "expected_bytes": 21758,
+        "expected_sha256": "424ee0aac0945e26ac606fc3ff8183278bc2f5c937e4b7e10f4547bcaf161423"
+      }
+    },
+    {
+      "name": "Reading projection 72",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/source-long-07.txt",
+        "expected_bytes": 21829,
+        "expected_sha256": "cc858e6c0c36f62d66756639b95b29b4eac894bc5528eac1ddaccce8e5dbb309"
+      }
+    },
+    {
+      "name": "Reading projection 73",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/source-long-08.txt",
+        "expected_bytes": 21845,
+        "expected_sha256": "124cbd3db5fdfecf1afa8d6c0ea0e7481872440211faa1da6f44d3b359e1c13d"
+      }
+    },
+    {
+      "name": "Reading projection 74",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/source-long-09.txt",
+        "expected_bytes": 21991,
+        "expected_sha256": "372e5d9b4e596e563658cae802637e783f3e81905498f6cea41ffdf888ddc8e1"
+      }
+    },
+    {
+      "name": "Reading projection 75",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/source-long-10.txt",
+        "expected_bytes": 21902,
+        "expected_sha256": "3245481cb773c10eb65cea4ccb8b9735bb684d2034d2aef991f21f04e64dde0f"
+      }
+    },
+    {
+      "name": "Reading projection 76",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/source-long-11.txt",
+        "expected_bytes": 21885,
+        "expected_sha256": "25f79a3129a2085aff6c62d98d2657ba12d144297bf0d6cf2b356dbfe2a5f893"
+      }
+    },
+    {
+      "name": "Reading projection 77",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/source-long-12.txt",
+        "expected_bytes": 21900,
+        "expected_sha256": "8be2610921582f45387202061855e18874dcd13519bd2c8ac7496ce560f85c59"
+      }
+    },
+    {
+      "name": "Reading projection 78",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/source-long-13.txt",
+        "expected_bytes": 21977,
+        "expected_sha256": "e3e01084f8c7662bba53c60d12130908bd256d9cf27b772b489bbd9ecc874b51"
+      }
+    },
+    {
+      "name": "Reading projection 79",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/source-long-14.txt",
+        "expected_bytes": 21648,
+        "expected_sha256": "b94b8f1a2d3a77bf54b74495a98ae65401a46c372663a163a2409d5f5422d4bc"
+      }
+    },
+    {
+      "name": "Reading projection 80",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/source-long-15.txt",
+        "expected_bytes": 21977,
+        "expected_sha256": "4c7381ff20c936595a80f554cc45f36cb410f564afa39fc57ce64a1bf11ee064"
+      }
+    },
+    {
+      "name": "Reading projection 81",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/source-long-16.txt",
+        "expected_bytes": 21993,
+        "expected_sha256": "c7dd053cd354ceb34bee2e239fa8195d1638affd46ce86657facb61c8f6242ca"
+      }
+    },
+    {
+      "name": "Reading projection 82",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/source-long-17.txt",
+        "expected_bytes": 21884,
+        "expected_sha256": "594544dbec0f0aac5f80b586add96af3c0459019d262b4ae2215a7f74cab900c"
+      }
+    },
+    {
+      "name": "Reading projection 83",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/source-long-18.txt",
+        "expected_bytes": 21915,
+        "expected_sha256": "584b9b22cde751d6dfc849a035e1c58c6582e48001c93732241dd5f436b82eee"
+      }
+    },
+    {
+      "name": "Reading projection 84",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/source-long-19.txt",
+        "expected_bytes": 6017,
+        "expected_sha256": "f65f73b9b7bf4adaff33cf31db64a30ee18db34fada77e17d86c59fd0e63869c"
+      }
+    },
+    {
+      "name": "Reading projection 85",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/source-semantic-short-00.txt",
+        "expected_bytes": 21974,
+        "expected_sha256": "9f932d074968cc2a894214de3ca2831acf2c8b83b2bdbf09936f38894b6358d9"
+      }
+    },
+    {
+      "name": "Reading projection 86",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/source-semantic-short-01.txt",
+        "expected_bytes": 21972,
+        "expected_sha256": "1ee35c5955682f5aad4ab97739b9c12a076ecaec6314dc056a968d244c946d8e"
+      }
+    },
+    {
+      "name": "Reading projection 87",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/source-semantic-short-02.txt",
+        "expected_bytes": 21891,
+        "expected_sha256": "4b608fafe3c5d24f78e9981690016fe144ffd78918dd5cd005869b00238c424c"
+      }
+    },
+    {
+      "name": "Reading projection 88",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/source-semantic-short-03.txt",
+        "expected_bytes": 5108,
+        "expected_sha256": "bacaa5a95a93ca044d08a0b8d6d8b032d61c59d3e111ae3bfacd9faebd29ca79"
+      }
+    },
+    {
+      "name": "Reading projection 89",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/source-structure-00.txt",
+        "expected_bytes": 11671,
+        "expected_sha256": "61895c5695198f3ef5d0e042f789661e631db47b572dc968267b1fcb8fb7db10"
+      }
+    },
+    {
+      "name": "Reading projection 90",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/model-values-00.txt",
+        "expected_bytes": 21947,
+        "expected_sha256": "9d550701fe83e6cf0853615118dc70b2a4dd048dd9ab4a774542ca6a09f6b44f"
+      }
+    },
+    {
+      "name": "Reading projection 91",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/model-values-01.txt",
+        "expected_bytes": 21961,
+        "expected_sha256": "b385b8a6c16ce12b4b3bb9e2613c2e55c35fe55871479e2383ca578e88291ed5"
+      }
+    },
+    {
+      "name": "Reading projection 92",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/model-values-02.txt",
+        "expected_bytes": 21977,
+        "expected_sha256": "f96a1bda9bc1c8c0aaa638c1f299ec3388808f8fdf5f573877e3f759c556b776"
+      }
+    },
+    {
+      "name": "Reading projection 93",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/model-values-03.txt",
+        "expected_bytes": 21926,
+        "expected_sha256": "dfb2bd65010a5d4f8df6720d06e810d0257cd2a72eb4c9340a19d5a4c1e3f0bf"
+      }
+    },
+    {
+      "name": "Reading projection 94",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/model-values-04.txt",
+        "expected_bytes": 21987,
+        "expected_sha256": "29b8b64bd5f54b15c3645bc2371414591d2cdf3fa6af0cb28ffdc89ed4d0fb89"
+      }
+    },
+    {
+      "name": "Reading projection 95",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/model-values-05.txt",
+        "expected_bytes": 21992,
+        "expected_sha256": "d8bfd6ee35018e89d0713099739314527e3b92310bfd7337819cccffd0a68111"
+      }
+    },
+    {
+      "name": "Reading projection 96",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/model-values-06.txt",
+        "expected_bytes": 21919,
+        "expected_sha256": "44e2373c9a72a8568cb4305994816d330895a468ef24f1ba3812ee49cfaf690a"
+      }
+    },
+    {
+      "name": "Reading projection 97",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/model-values-07.txt",
+        "expected_bytes": 15220,
+        "expected_sha256": "a15e3c51ad2d5138ae670c703aabeaccd6fdca82a3bbeb6c58685b0f44f689aa"
+      }
+    },
+    {
+      "name": "Reading projection 98",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/model-bindings-00.txt",
+        "expected_bytes": 20716,
+        "expected_sha256": "7f416fd354a3107720a49d880e6f62cae976ffb3e3525a8d2b413a097b650741"
+      }
+    },
+    {
+      "name": "Reading projection 99",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/model-bindings-01.txt",
+        "expected_bytes": 20593,
+        "expected_sha256": "288dd63909875e70d128866d7f08eaa6a513a771e3e47ea3acd2865b38027e51"
+      }
+    },
+    {
+      "name": "Reading projection 100",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/model-bindings-02.txt",
+        "expected_bytes": 20849,
+        "expected_sha256": "7f3b45cea194bceb6824c020016ec6535701b7de948aa83c455e4d2253af72b2"
+      }
+    },
+    {
+      "name": "Reading projection 101",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/model-bindings-03.txt",
+        "expected_bytes": 20488,
+        "expected_sha256": "6c23244e9e52fccf6bcb0306545af7825ed8081d7115e225a73a28a8cd0f03d3"
+      }
+    },
+    {
+      "name": "Reading projection 102",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/model-bindings-04.txt",
+        "expected_bytes": 20358,
+        "expected_sha256": "ed80b7d0c3097f2fa7b07c8e722faafda93e596aab1cb132d87d306fd1bdafc8"
+      }
+    },
+    {
+      "name": "Reading projection 103",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/model-bindings-05.txt",
+        "expected_bytes": 8709,
+        "expected_sha256": "247aca14a79a3938224f446d333dbd6565b03f292a144721fd8bac4fc7e29c9c"
+      }
+    },
+    {
+      "name": "Twelve recovered source bodies",
+      "passed": true
+    },
+    {
+      "name": "Recovered exact body 0",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/recovered-cases/ATTRIBUTION_CASE_RESULTS.json",
+        "expected_bytes": 17860,
+        "expected_sha256": "6da1242248287356ad98845135438cf32094ed3686a1ffa96fb0ed4fc8e0b2b1"
+      }
+    },
+    {
+      "name": "Recovered exact body 1",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/recovered-cases/COMPONENT_CASE_RESULTS.json",
+        "expected_bytes": 40531,
+        "expected_sha256": "956bf9a1fe792232969a630c55f8094493413c3b0ef1b030acd7e38b3c847701"
+      }
+    },
+    {
+      "name": "Recovered exact body 2",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/recovered-cases/COMPONENT_CASE_RESULTS_EXTENDED.json",
+        "expected_bytes": 18000,
+        "expected_sha256": "bd6426e7f0cabf52ec8463153d0b5adccc713075507fc3a9980d67510fecee81"
+      }
+    },
+    {
+      "name": "Recovered exact body 3",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/recovered-cases/CONTROL_SCOPE_CASE_RESULTS.json",
+        "expected_bytes": 39489,
+        "expected_sha256": "0137b7cc4a57ac74795390239b317b1ebae0b221541036340e39a12767d88d06"
+      }
+    },
+    {
+      "name": "Recovered exact body 4",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/recovered-cases/CORRELATION_CASE_RESULTS.json",
+        "expected_bytes": 21172,
+        "expected_sha256": "6aacf59705f40da5e7b3e9e54c99373d750d54eb27204f9892c2cb8c496f81be"
+      }
+    },
+    {
+      "name": "Recovered exact body 5",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/recovered-cases/PROVENANCE_CASE_RESULTS.json",
+        "expected_bytes": 22504,
+        "expected_sha256": "c0bd7febe15f8b7cf8a8f3d8d6073f77d1d90fc4419dbe9ad68ca08e022aa5f5"
+      }
+    },
+    {
+      "name": "Recovered exact body 6",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/recovered-cases/R10_CORRECTIVE_CASE_RESULTS.json",
+        "expected_bytes": 25569,
+        "expected_sha256": "0c669c7ae65054326a992052798167f2e90179c84a911eb9a14a325cd27c5bc2"
+      }
+    },
+    {
+      "name": "Recovered exact body 7",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/recovered-cases/R7_PREMISE_CASE_RESULTS.json",
+        "expected_bytes": 81875,
+        "expected_sha256": "c3993bed8926c0e25bf9547ef4acf95bfa78e41b962d1b2a15d83f15954c771a"
+      }
+    },
+    {
+      "name": "Recovered exact body 8",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/recovered-cases/R8_OBSERVATION_CASE_RESULTS.json",
+        "expected_bytes": 29140,
+        "expected_sha256": "0a0549bdb24db64869d714d3d3302b9f5da710195eeba12d15bb676008fe727d"
+      }
+    },
+    {
+      "name": "Recovered exact body 9",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/recovered-cases/R9_OBSERVATION_CASE_RESULTS.json",
+        "expected_bytes": 24557,
+        "expected_sha256": "694e773c383807289e71156f3bf5e5f76ac29bd08b318c0676b8f0c9f132fa52"
+      }
+    },
+    {
+      "name": "Recovered exact body 10",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/recovered-cases/R11_NATIVE_CONSUMER_CASE_RESULTS.json",
+        "expected_bytes": 28975,
+        "expected_sha256": "103662df16f9d630a84d5d4c3891c7d28e74bb04775dcf108659e8f232118e40"
+      }
+    },
+    {
+      "name": "Recovered exact body 11",
+      "passed": true,
+      "detail": {
+        "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/recovered-cases/R11_ADAPTATION_SUBSTITUTION_CASE_RESULTS.json",
+        "expected_bytes": 11470,
+        "expected_sha256": "5663839399feb48990348f425189f4316b16bc2864b3ab47b91bd83e8607c5bf"
+      }
+    },
+    {
+      "name": "Twelfth body exact identity and route retained",
+      "passed": true
+    },
+    {
+      "name": "Completed narrative required substantive sections",
+      "passed": true
+    },
+    {
+      "name": "No unresolved case dependency at receiving frontier",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "narrative": {
+    "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/attribution/ATTRIBUTION-RECEIVING.md",
+    "bytes": 37670,
+    "sha256": "973d405f3aaff69778b27fd71a45360fb61b4841de43737e82b7d182d05f4770",
+    "words": 4606
+  },
+  "new_scientific_or_behavioral_executions": [],
+  "acceptance": false
+}

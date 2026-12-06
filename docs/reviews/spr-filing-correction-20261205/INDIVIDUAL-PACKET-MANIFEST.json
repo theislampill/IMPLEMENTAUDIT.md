@@ -1,0 +1,536 @@
+{
+  "schema": "spr.individual-reviewed-packets.v1",
+  "status": "Reviewed draft source archive; actual issue filing/binding/readback and accepting decisions are separately recorded.",
+  "source_product_head": "99658af477e2e17206f9fa044edaa20f4aa21a3b",
+  "source_product_tree": "89b757ad045f5bd5c52c9b388f786b5fd4460ce2",
+  "encoding": "Exact UTF-8 body in JSON envelope when historical/intentional Markdown whitespace conflicts with repository whitespace gate; decode body without normalization. All other files are exact.",
+  "constituents": {
+    "L1": {
+      "title": "R-0046 — [SPR-L1] Evolved System Identification — Identify the needed query and preserve observation and composition limits",
+      "identifier": "R-0046",
+      "allocation_status": "Proposed until actual sequential authoritative allocation/publication/readback",
+      "reviewed_manifest_sha256": "aebb8978d86b76ec87380af16a2f3004946b4e6b9cf5cfed2114235c08b72332",
+      "publication_source_files": [
+        "PUBLICATION-01-governing-part-1.md",
+        "PUBLICATION-02-governing-part-2.md",
+        "PUBLICATION-03-complete-scientific-annex.md",
+        "PUBLICATION-04-01-current-dispositions.md",
+        "PUBLICATION-04-02-current-dispositions.md",
+        "PUBLICATION-04-03-current-dispositions.md",
+        "PUBLICATION-04-04-current-dispositions.md"
+      ],
+      "files": [
+        {
+          "role": "reviewed-source",
+          "source_path": "L1/PUBLICATION-01-governing-part-1.md",
+          "repository_path": "docs/reviews/spr-filing-correction-20261205/SPR-L1/individual/reviewed/PUBLICATION-01-governing-part-1.md.json",
+          "original_utf8_bytes": 49396,
+          "original_sha256": "d0edb5d064b96f59c0bc64f073b7483ab58d17a6218d911066d5314bb112af56",
+          "published_sha256": "823290f8b5f15696cdd8e07e92afb2401765f45e9e52eaaf2f11ec1dfccbbf9e",
+          "json_envelope": true
+        },
+        {
+          "role": "reviewed-source",
+          "source_path": "L1/PUBLICATION-02-governing-part-2.md",
+          "repository_path": "docs/reviews/spr-filing-correction-20261205/SPR-L1/individual/reviewed/PUBLICATION-02-governing-part-2.md.json",
+          "original_utf8_bytes": 36625,
+          "original_sha256": "0adf330deba1bccdb37143c7d8823f794e2e40091f1b5da1bc40f6e1fe329831",
+          "published_sha256": "073aa9d36a4eaf53a12dbcfd19dfaf64b30aad85e29bd74da55162bc095c6fed",
+          "json_envelope": true
+        },
+        {
+          "role": "reviewed-source",
+          "source_path": "L1/PUBLICATION-03-complete-scientific-annex.md",
+          "repository_path": "docs/reviews/spr-filing-correction-20261205/SPR-L1/individual/reviewed/PUBLICATION-03-complete-scientific-annex.md",
+          "original_utf8_bytes": 39908,
+          "original_sha256": "dca8b13e029a4258036b8fac93979a3d71ffbe2dfbb9147c0358a91d99e2ec8e",
+          "published_sha256": "dca8b13e029a4258036b8fac93979a3d71ffbe2dfbb9147c0358a91d99e2ec8e",
+          "json_envelope": false
+        },
+        {
+          "role": "reviewed-source",
+          "source_path": "L1/PUBLICATION-04-01-current-dispositions.md",
+          "repository_path": "docs/reviews/spr-filing-correction-20261205/SPR-L1/individual/reviewed/PUBLICATION-04-01-current-dispositions.md.json",
+          "original_utf8_bytes": 53356,
+          "original_sha256": "feec7f2ec2a2cd7e73b42c1c876934ea3d484ec3d47107fa82e0e8308f1b2d0b",
+          "published_sha256": "2545b825cf77e2482ca64fdf687e367dc5b6eddf7980b3abd469a5f48654cb87",
+          "json_envelope": true
+        },
+        {
+          "role": "reviewed-source",
+          "source_path": "L1/PUBLICATION-04-02-current-dispositions.md",
+          "repository_path": "docs/reviews/spr-filing-correction-20261205/SPR-L1/individual/reviewed/PUBLICATION-04-02-current-dispositions.md.json",
+          "original_utf8_bytes": 53470,
+          "original_sha256": "0faef43a6db5fe48e7663c96fb9f33e2c8ca30dc62ec678a8c483dc2420366eb",
+          "published_sha256": "72e50699349a0b82359f160277f2d35cb765d275bac948c61b899f1a418919dd",
+          "json_envelope": true
+        },
+        {
+          "role": "reviewed-source",
+          "source_path": "L1/PUBLICATION-04-03-current-dispositions.md",
+          "repository_path": "docs/reviews/spr-filing-correction-20261205/SPR-L1/individual/reviewed/PUBLICATION-04-03-current-dispositions.md.json",
+          "original_utf8_bytes": 54119,
+          "original_sha256": "569ae80fe2c246039ffbd026f289fa81d9cb54a4fa3476a2f262f8dc8cc025b3",
+          "published_sha256": "42fb60212d29982e82afff274a60cd350a9b235663d9fc4c6736db6f8cbfdd07",
+          "json_envelope": true
+        },
+        {
+          "role": "reviewed-source",
+          "source_path": "L1/PUBLICATION-04-04-current-dispositions.md",
+          "repository_path": "docs/reviews/spr-filing-correction-20261205/SPR-L1/individual/reviewed/PUBLICATION-04-04-current-dispositions.md.json",
+          "original_utf8_bytes": 41221,
+          "original_sha256": "a8a654b2f9f1d5801d59e997299d1e5fcf78d6d4165aa101571a32a43f76a9ac",
+          "published_sha256": "cac2203f277e48c13b285d743b8c9800f9c5dd32aa2b9a57e0d44accc67d61d8",
+          "json_envelope": true
+        },
+        {
+          "role": "reviewed-source",
+          "source_path": "L1/SPR-L1-SPECIFICATION-RECOVERY-v4.md",
+          "repository_path": "docs/reviews/spr-filing-correction-20261205/SPR-L1/individual/reviewed/SPR-L1-SPECIFICATION-RECOVERY-v4.md.json",
+          "original_utf8_bytes": 85758,
+          "original_sha256": "24d776e38bd8ea58ea5c976267660025b387e81dbf61bfddbd52521d9af377fe",
+          "published_sha256": "23f975f7c29b24db3fdc571ed18ba1fab739908ab90f6f6356e4d9d629c85ecc",
+          "json_envelope": true
+        },
+        {
+          "role": "reviewed-source",
+          "source_path": "L1/SPR-L1-ORIGINAL-ANNEX-L1-v5.md",
+          "repository_path": "docs/reviews/spr-filing-correction-20261205/SPR-L1/individual/reviewed/SPR-L1-ORIGINAL-ANNEX-L1-v5.md",
+          "original_utf8_bytes": 38864,
+          "original_sha256": "e7eae17c00d39fff32710573fe603c27f4b21c4b226561ccbf7c0e6b4bbbe8c3",
+          "published_sha256": "e7eae17c00d39fff32710573fe603c27f4b21c4b226561ccbf7c0e6b4bbbe8c3",
+          "json_envelope": false
+        },
+        {
+          "role": "reviewed-source",
+          "source_path": "L1/SPR-L1-CURRENT-DISPOSITIONS-RECOVERY-v4.json",
+          "repository_path": "docs/reviews/spr-filing-correction-20261205/SPR-L1/individual/reviewed/SPR-L1-CURRENT-DISPOSITIONS-RECOVERY-v4.json",
+          "original_utf8_bytes": 212871,
+          "original_sha256": "76183339b6eb979295cf38636f9c117a21415f4954e1d8970ee7009fb7e4401e",
+          "published_sha256": "76183339b6eb979295cf38636f9c117a21415f4954e1d8970ee7009fb7e4401e",
+          "json_envelope": false
+        },
+        {
+          "role": "reviewed-source",
+          "source_path": "L1/retained-reviewed-excerpts.md",
+          "repository_path": "docs/reviews/spr-filing-correction-20261205/SPR-L1/individual/reviewed/retained-reviewed-excerpts.md",
+          "original_utf8_bytes": 24437,
+          "original_sha256": "a560d8ef54d2f3f53e844576d2154494cc37edecf10366aa645ca948a83c6975",
+          "published_sha256": "a560d8ef54d2f3f53e844576d2154494cc37edecf10366aa645ca948a83c6975",
+          "json_envelope": false
+        },
+        {
+          "role": "reviewed-source",
+          "source_path": "L1/TERMINAL-INDEPENDENT.md",
+          "repository_path": "docs/reviews/spr-filing-correction-20261205/SPR-L1/individual/reviewed/TERMINAL-INDEPENDENT.md.json",
+          "original_utf8_bytes": 17701,
+          "original_sha256": "4c8ad6691be72c897eae49fa1632cc5f69aecb433e10eaeace99d8c46d8788c1",
+          "published_sha256": "b3a85e4b1d2d876e0edc223574a0b12721e2daf506a3ab8b3a510460c21263d6",
+          "json_envelope": true
+        },
+        {
+          "role": "reviewed-source",
+          "source_path": "L1/TERMINAL-INDEPENDENT-CHECKS.json",
+          "repository_path": "docs/reviews/spr-filing-correction-20261205/SPR-L1/individual/reviewed/TERMINAL-INDEPENDENT-CHECKS.json",
+          "original_utf8_bytes": 201504,
+          "original_sha256": "5b63a199e3ef615b4bff0db6ad16356300b0866efb810752434013a54f3134ca",
+          "published_sha256": "5b63a199e3ef615b4bff0db6ad16356300b0866efb810752434013a54f3134ca",
+          "json_envelope": false
+        },
+        {
+          "role": "reviewed-manifest",
+          "source_path": "L1/L1-RECONSTITUTION-MANIFEST-v4.json",
+          "repository_path": "docs/reviews/spr-filing-correction-20261205/SPR-L1/individual/reviewed/L1-RECONSTITUTION-MANIFEST-v4.json",
+          "original_utf8_bytes": 3771,
+          "original_sha256": "aebb8978d86b76ec87380af16a2f3004946b4e6b9cf5cfed2114235c08b72332",
+          "published_sha256": "aebb8978d86b76ec87380af16a2f3004946b4e6b9cf5cfed2114235c08b72332",
+          "json_envelope": false
+        },
+        {
+          "role": "current-independent-review",
+          "source_path": "L2/L1-RECONSTITUTION-INDEPENDENT.md",
+          "repository_path": "docs/reviews/spr-filing-correction-20261205/SPR-L1/individual/independent/INDEPENDENT-REVIEW.md",
+          "original_utf8_bytes": 21052,
+          "original_sha256": "db0849b042488b40e6e7fd57f1cedc0f99a898f4a6cd815b1e211ab8ce5549ae",
+          "published_sha256": "db0849b042488b40e6e7fd57f1cedc0f99a898f4a6cd815b1e211ab8ce5549ae",
+          "json_envelope": false
+        },
+        {
+          "role": "current-independent-review",
+          "source_path": "L2/L1-RECONSTITUTION-INDEPENDENT.json",
+          "repository_path": "docs/reviews/spr-filing-correction-20261205/SPR-L1/individual/independent/INDEPENDENT-REVIEW.json",
+          "original_utf8_bytes": 2536,
+          "original_sha256": "acce24d514c1bb515a1ee80db1ef5cea2ffd631c472b4b1f346cad32fc22bc00",
+          "published_sha256": "acce24d514c1bb515a1ee80db1ef5cea2ffd631c472b4b1f346cad32fc22bc00",
+          "json_envelope": false
+        },
+        {
+          "role": "independent-checks",
+          "source_path": "L2/L1-RECONSTITUTION-REVIEW-CHECKS.json",
+          "repository_path": "docs/reviews/spr-filing-correction-20261205/SPR-L1/individual/independent/INDEPENDENT-CHECKS.json",
+          "original_utf8_bytes": 3398,
+          "original_sha256": "f0423f0c1ca6f7133e13d225b1e1c7e697b8d61bcfca7c63f95ee62fd855f704",
+          "published_sha256": "f0423f0c1ca6f7133e13d225b1e1c7e697b8d61bcfca7c63f95ee62fd855f704",
+          "json_envelope": false
+        }
+      ]
+    },
+    "L2": {
+      "title": "R-0047 — [SPR-L2] Evolved Programming Language Theory — Preserve query-specific semantics and qualified native composition",
+      "identifier": "R-0047",
+      "allocation_status": "Proposed until actual sequential authoritative allocation/publication/readback",
+      "reviewed_manifest_sha256": "d0f0340efc4c30e0f19c1283c9a0ad442b331d5cee11cbadacb9c871dbe5c980",
+      "publication_source_files": [
+        "SPR-L2-Specification-Part1.md",
+        "SPR-L2-Specification-Part2.md",
+        "SPR-L2-Scientific-Annex.md",
+        "SPR-L2-Current-Execution-Part1.md",
+        "SPR-L2-Current-Execution-Part2.md"
+      ],
+      "files": [
+        {
+          "role": "reviewed-source",
+          "source_path": "L2/SPR-L2-Specification.md",
+          "repository_path": "docs/reviews/spr-filing-correction-20261205/SPR-L2/individual/reviewed/SPR-L2-Specification.md",
+          "original_utf8_bytes": 84963,
+          "original_sha256": "ea954656429c05933a9965eac49912e56d58ec8aa19492ce4287578efe20984f",
+          "published_sha256": "ea954656429c05933a9965eac49912e56d58ec8aa19492ce4287578efe20984f",
+          "json_envelope": false
+        },
+        {
+          "role": "reviewed-source",
+          "source_path": "L2/SPR-L2-Specification-Part1.md",
+          "repository_path": "docs/reviews/spr-filing-correction-20261205/SPR-L2/individual/reviewed/SPR-L2-Specification-Part1.md",
+          "original_utf8_bytes": 53705,
+          "original_sha256": "c6f73cb4f8c218597f1757c6b9f11ac0f3be6f1b4bd99f184456bffda94cb60d",
+          "published_sha256": "c6f73cb4f8c218597f1757c6b9f11ac0f3be6f1b4bd99f184456bffda94cb60d",
+          "json_envelope": false
+        },
+        {
+          "role": "reviewed-source",
+          "source_path": "L2/SPR-L2-Specification-Part2.md",
+          "repository_path": "docs/reviews/spr-filing-correction-20261205/SPR-L2/individual/reviewed/SPR-L2-Specification-Part2.md",
+          "original_utf8_bytes": 32511,
+          "original_sha256": "00877b89c2c10e6cf80d195ad1d6eed63e90aefa95ae0db14e228a61c0b40a2b",
+          "published_sha256": "00877b89c2c10e6cf80d195ad1d6eed63e90aefa95ae0db14e228a61c0b40a2b",
+          "json_envelope": false
+        },
+        {
+          "role": "reviewed-source",
+          "source_path": "L2/SPR-L2-Scientific-Annex.md",
+          "repository_path": "docs/reviews/spr-filing-correction-20261205/SPR-L2/individual/reviewed/SPR-L2-Scientific-Annex.md.json",
+          "original_utf8_bytes": 57638,
+          "original_sha256": "880177c3ac2989e33f782851d0f4288c7b9c3b9aec956b1d478310fdd7b6733a",
+          "published_sha256": "65a2c0b894ae6533db5540f5a27bbb3419a1f0fcdd4eddb4acb869767dbd119d",
+          "json_envelope": true
+        },
+        {
+          "role": "reviewed-source",
+          "source_path": "L2/SPR-L2-Current-Execution-Annex.md",
+          "repository_path": "docs/reviews/spr-filing-correction-20261205/SPR-L2/individual/reviewed/SPR-L2-Current-Execution-Annex.md",
+          "original_utf8_bytes": 66657,
+          "original_sha256": "ee12975fad45dd1df16f2756e0553bf505c4039a9d6605f2ce421a71a1977bb5",
+          "published_sha256": "ee12975fad45dd1df16f2756e0553bf505c4039a9d6605f2ce421a71a1977bb5",
+          "json_envelope": false
+        },
+        {
+          "role": "reviewed-source",
+          "source_path": "L2/SPR-L2-Depth-Comparison.md",
+          "repository_path": "docs/reviews/spr-filing-correction-20261205/SPR-L2/individual/reviewed/SPR-L2-Depth-Comparison.md",
+          "original_utf8_bytes": 18802,
+          "original_sha256": "73a7a8f332faae4afb66939de946f69524c3693f1adbb4457479961e30eca9a1",
+          "published_sha256": "73a7a8f332faae4afb66939de946f69524c3693f1adbb4457479961e30eca9a1",
+          "json_envelope": false
+        },
+        {
+          "role": "reviewed-source",
+          "source_path": "L2/L2-Current-Incorporation-Projection.json",
+          "repository_path": "docs/reviews/spr-filing-correction-20261205/SPR-L2/individual/reviewed/L2-Current-Incorporation-Projection.json",
+          "original_utf8_bytes": 257477,
+          "original_sha256": "a309a7747bb405b28c5a67238811884687815af2f7bc5410b03c6f3f6377d04d",
+          "published_sha256": "a309a7747bb405b28c5a67238811884687815af2f7bc5410b03c6f3f6377d04d",
+          "json_envelope": false
+        },
+        {
+          "role": "reviewed-source",
+          "source_path": "L2/R5-RECONSTITUTION-CHECKS.json",
+          "repository_path": "docs/reviews/spr-filing-correction-20261205/SPR-L2/individual/reviewed/R5-RECONSTITUTION-CHECKS.json",
+          "original_utf8_bytes": 651,
+          "original_sha256": "3435699ba5c4b51ad214d9263989caea2cbd6d510d25623f5ea4f878ccefb849",
+          "published_sha256": "3435699ba5c4b51ad214d9263989caea2cbd6d510d25623f5ea4f878ccefb849",
+          "json_envelope": false
+        },
+        {
+          "role": "reviewed-source",
+          "source_path": "L2/sources/L2-EXACT-SCIENTIFIC-SECTIONS.md",
+          "repository_path": "docs/reviews/spr-filing-correction-20261205/SPR-L2/individual/reviewed/sources/L2-EXACT-SCIENTIFIC-SECTIONS.md.json",
+          "original_utf8_bytes": 55578,
+          "original_sha256": "2b849187b62c4b1ea83b6b278c2b4a808522cf16514ca2f4a02d6169348c6497",
+          "published_sha256": "5c1cc69a530d28a14f68865ade144606b27cd010c48c6dca830da42260f045d5",
+          "json_envelope": true
+        },
+        {
+          "role": "reviewed-source",
+          "source_path": "L2/sources/ORIGINAL-L2-ANNEX-v5.md",
+          "repository_path": "docs/reviews/spr-filing-correction-20261205/SPR-L2/individual/reviewed/sources/ORIGINAL-L2-ANNEX-v5.md.json",
+          "original_utf8_bytes": 61292,
+          "original_sha256": "60034621d1d294100409e083728c159638882f5f28f4d2b6719e663271787a0d",
+          "published_sha256": "c761aeec56be0bc7edebd0ad06f47ee757a6b78f62889f2c5ccb6266d11346b2",
+          "json_envelope": true
+        },
+        {
+          "role": "reviewed-source",
+          "source_path": "L2/reviews/L2-INDEPENDENT-v4-EXACT-RECOVERY.md",
+          "repository_path": "docs/reviews/spr-filing-correction-20261205/SPR-L2/individual/reviewed/reviews/L2-INDEPENDENT-v4-EXACT-RECOVERY.md",
+          "original_utf8_bytes": 37054,
+          "original_sha256": "21a8267798830a18d4a9253644a863533222429738ffa36aff353317153010ff",
+          "published_sha256": "21a8267798830a18d4a9253644a863533222429738ffa36aff353317153010ff",
+          "json_envelope": false
+        },
+        {
+          "role": "reviewed-source",
+          "source_path": "L2/SPR-L2-Current-Execution-Part1.md",
+          "repository_path": "docs/reviews/spr-filing-correction-20261205/SPR-L2/individual/reviewed/SPR-L2-Current-Execution-Part1.md",
+          "original_utf8_bytes": 42023,
+          "original_sha256": "cce3a1804e5ce84500b50096ebfb77d9e86828cd1aa9d7b9100749e3093f35c7",
+          "published_sha256": "cce3a1804e5ce84500b50096ebfb77d9e86828cd1aa9d7b9100749e3093f35c7",
+          "json_envelope": false
+        },
+        {
+          "role": "reviewed-source",
+          "source_path": "L2/SPR-L2-Current-Execution-Part2.md",
+          "repository_path": "docs/reviews/spr-filing-correction-20261205/SPR-L2/individual/reviewed/SPR-L2-Current-Execution-Part2.md",
+          "original_utf8_bytes": 26070,
+          "original_sha256": "2b513251841f75e4794e009069856a3fe828b6c4540e241b7d2d890546c7e54d",
+          "published_sha256": "2b513251841f75e4794e009069856a3fe828b6c4540e241b7d2d890546c7e54d",
+          "json_envelope": false
+        },
+        {
+          "role": "reviewed-manifest",
+          "source_path": "L2/L2-DRAFT-MANIFEST.json",
+          "repository_path": "docs/reviews/spr-filing-correction-20261205/SPR-L2/individual/reviewed/L2-DRAFT-MANIFEST.json",
+          "original_utf8_bytes": 6801,
+          "original_sha256": "d0f0340efc4c30e0f19c1283c9a0ad442b331d5cee11cbadacb9c871dbe5c980",
+          "published_sha256": "d0f0340efc4c30e0f19c1283c9a0ad442b331d5cee11cbadacb9c871dbe5c980",
+          "json_envelope": false
+        },
+        {
+          "role": "current-independent-review",
+          "source_path": "L3/reviews/L2-R5-INDEPENDENT.md",
+          "repository_path": "docs/reviews/spr-filing-correction-20261205/SPR-L2/individual/independent/INDEPENDENT-REVIEW.md",
+          "original_utf8_bytes": 33207,
+          "original_sha256": "15420eef34b2249243ebcf77e8a23b706e99154436016dbc409e5205e60475d8",
+          "published_sha256": "15420eef34b2249243ebcf77e8a23b706e99154436016dbc409e5205e60475d8",
+          "json_envelope": false
+        },
+        {
+          "role": "independent-checks",
+          "source_path": "L3/reviews/L2-R5-CHECKS.json",
+          "repository_path": "docs/reviews/spr-filing-correction-20261205/SPR-L2/individual/independent/INDEPENDENT-CHECKS.json",
+          "original_utf8_bytes": 6125,
+          "original_sha256": "b0d57fbf79612984e5e860bfc49debd6016ab789f13deb7c1efe4f098bad6740",
+          "published_sha256": "b0d57fbf79612984e5e860bfc49debd6016ab789f13deb7c1efe4f098bad6740",
+          "json_envelope": false
+        }
+      ]
+    },
+    "L3": {
+      "title": "R-0048 — [SPR-L3] Evolved Requirements Engineering — Preserve domain meaning, realizable responsibility and separate acceptance",
+      "identifier": "R-0048",
+      "allocation_status": "Proposed until actual sequential authoritative allocation/publication/readback",
+      "reviewed_manifest_sha256": "0b8f3d75a31ba110489789cdb5eb3a6d8a497feb0587658ff4d776add42d10df",
+      "publication_source_files": [
+        "PUBLICATION-01-governing-part-1.md",
+        "PUBLICATION-02-governing-part-2.md",
+        "PUBLICATION-03-L3-full-scientific-annex.md",
+        "PUBLICATION-04-L3-current-row-dispositions.md",
+        "PUBLICATION-05A-shared-S-directions-questions-hypotheses.md",
+        "PUBLICATION-05B-shared-S-alternatives-transitions-negatives.md",
+        "PUBLICATION-06-shared-responsibility-allocation.md",
+        "PUBLICATION-07-L3-depth-comparison-author.md"
+      ],
+      "files": [
+        {
+          "role": "reviewed-source",
+          "source_path": "L3/PUBLICATION-01-governing-part-1.md",
+          "repository_path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/individual/reviewed/PUBLICATION-01-governing-part-1.md",
+          "original_utf8_bytes": 57358,
+          "original_sha256": "164130a85cc7e68040f5cc7b2c68c6e6dadbefc968e7b9d8f926691c44b68605",
+          "published_sha256": "164130a85cc7e68040f5cc7b2c68c6e6dadbefc968e7b9d8f926691c44b68605",
+          "json_envelope": false
+        },
+        {
+          "role": "reviewed-source",
+          "source_path": "L3/PUBLICATION-02-governing-part-2.md",
+          "repository_path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/individual/reviewed/PUBLICATION-02-governing-part-2.md",
+          "original_utf8_bytes": 50613,
+          "original_sha256": "f3ce5942e10c4da749105c2680396859630a1956df0bc961f18edef0a5142d9a",
+          "published_sha256": "f3ce5942e10c4da749105c2680396859630a1956df0bc961f18edef0a5142d9a",
+          "json_envelope": false
+        },
+        {
+          "role": "reviewed-source",
+          "source_path": "L3/PUBLICATION-03-L3-full-scientific-annex.md",
+          "repository_path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/individual/reviewed/PUBLICATION-03-L3-full-scientific-annex.md",
+          "original_utf8_bytes": 57276,
+          "original_sha256": "017eb23385732fb64653b0b83c37be7e6928e374ca6d98571e274a6577e316ef",
+          "published_sha256": "017eb23385732fb64653b0b83c37be7e6928e374ca6d98571e274a6577e316ef",
+          "json_envelope": false
+        },
+        {
+          "role": "reviewed-source",
+          "source_path": "L3/PUBLICATION-04-L3-current-row-dispositions.md",
+          "repository_path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/individual/reviewed/PUBLICATION-04-L3-current-row-dispositions.md",
+          "original_utf8_bytes": 40952,
+          "original_sha256": "cb8e99cbbafe4e63b317d20d4ee8a9f62b3f96b5e6f74b97c554c964960fb1ea",
+          "published_sha256": "cb8e99cbbafe4e63b317d20d4ee8a9f62b3f96b5e6f74b97c554c964960fb1ea",
+          "json_envelope": false
+        },
+        {
+          "role": "reviewed-source",
+          "source_path": "L3/PUBLICATION-05A-shared-S-directions-questions-hypotheses.md",
+          "repository_path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/individual/reviewed/PUBLICATION-05A-shared-S-directions-questions-hypotheses.md",
+          "original_utf8_bytes": 46761,
+          "original_sha256": "66c82d41744b15e6a4db1f9c306d4ce32bb5514c4f669cc9225ffd1cbcdfbde4",
+          "published_sha256": "66c82d41744b15e6a4db1f9c306d4ce32bb5514c4f669cc9225ffd1cbcdfbde4",
+          "json_envelope": false
+        },
+        {
+          "role": "reviewed-source",
+          "source_path": "L3/PUBLICATION-05B-shared-S-alternatives-transitions-negatives.md",
+          "repository_path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/individual/reviewed/PUBLICATION-05B-shared-S-alternatives-transitions-negatives.md",
+          "original_utf8_bytes": 17085,
+          "original_sha256": "1469495bf1d590de23345260d761daa25317bc71dff1308f57c3ed9f246355d6",
+          "published_sha256": "1469495bf1d590de23345260d761daa25317bc71dff1308f57c3ed9f246355d6",
+          "json_envelope": false
+        },
+        {
+          "role": "reviewed-source",
+          "source_path": "L3/PUBLICATION-06-shared-responsibility-allocation.md",
+          "repository_path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/individual/reviewed/PUBLICATION-06-shared-responsibility-allocation.md",
+          "original_utf8_bytes": 20515,
+          "original_sha256": "6f8196a952ca1597d6675589d3bd7178974b21d6292b62a61eafc77bcaf08aa8",
+          "published_sha256": "6f8196a952ca1597d6675589d3bd7178974b21d6292b62a61eafc77bcaf08aa8",
+          "json_envelope": false
+        },
+        {
+          "role": "reviewed-source",
+          "source_path": "L3/PUBLICATION-07-L3-depth-comparison-author.md",
+          "repository_path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/individual/reviewed/PUBLICATION-07-L3-depth-comparison-author.md",
+          "original_utf8_bytes": 31080,
+          "original_sha256": "f13ec1ee0e4a993c08829dc01ec83c235d3f9a9e93bbaebac8d70b8f03f3379e",
+          "published_sha256": "f13ec1ee0e4a993c08829dc01ec83c235d3f9a9e93bbaebac8d70b8f03f3379e",
+          "json_envelope": false
+        },
+        {
+          "role": "reviewed-source",
+          "source_path": "L3/L3-Current-Incorporation-Projection.json",
+          "repository_path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/individual/reviewed/L3-Current-Incorporation-Projection.json",
+          "original_utf8_bytes": 200903,
+          "original_sha256": "ce791d7732fcf2516563e13b336f6a9434909004ed8000ebd5df480264c9c7e7",
+          "published_sha256": "ce791d7732fcf2516563e13b336f6a9434909004ed8000ebd5df480264c9c7e7",
+          "json_envelope": false
+        },
+        {
+          "role": "reviewed-source",
+          "source_path": "L3/ANNEX-RECONSTITUTION-CHECKS.json",
+          "repository_path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/individual/reviewed/ANNEX-RECONSTITUTION-CHECKS.json",
+          "original_utf8_bytes": 814,
+          "original_sha256": "1165d49d166c70d6167a3738225972273471882fee9a545e2ecee4b015535769",
+          "published_sha256": "1165d49d166c70d6167a3738225972273471882fee9a545e2ecee4b015535769",
+          "json_envelope": false
+        },
+        {
+          "role": "reviewed-source",
+          "source_path": "L3/EXACT-RECOVERY-PROGRESS.json",
+          "repository_path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/individual/reviewed/EXACT-RECOVERY-PROGRESS.json",
+          "original_utf8_bytes": 962,
+          "original_sha256": "a26f005f959105797970b5903910fd9fa3f0b9db74e50759e48a147707e76b61",
+          "published_sha256": "a26f005f959105797970b5903910fd9fa3f0b9db74e50759e48a147707e76b61",
+          "json_envelope": false
+        },
+        {
+          "role": "reviewed-source",
+          "source_path": "L3/preserved/PRESERVED-original-L3-annex.md",
+          "repository_path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/individual/reviewed/preserved/PRESERVED-original-L3-annex.md",
+          "original_utf8_bytes": 58336,
+          "original_sha256": "7ccd272e3c13e86d32ee1e07600f85be43ac4f8cf5ab9cd6cc3fddbbb53a23d0",
+          "published_sha256": "7ccd272e3c13e86d32ee1e07600f85be43ac4f8cf5ab9cd6cc3fddbbb53a23d0",
+          "json_envelope": false
+        },
+        {
+          "role": "reviewed-source",
+          "source_path": "L3/preserved/PRESERVED-original-S-annex.md",
+          "repository_path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/individual/reviewed/preserved/PRESERVED-original-S-annex.md",
+          "original_utf8_bytes": 61949,
+          "original_sha256": "70a2aec379dd1cace6468e2d970206605ae8fba092f73bdd706e64456d31c327",
+          "published_sha256": "70a2aec379dd1cace6468e2d970206605ae8fba092f73bdd706e64456d31c327",
+          "json_envelope": false
+        },
+        {
+          "role": "reviewed-source",
+          "source_path": "L3/preserved/DRAFT-MANIFEST-v4.json",
+          "repository_path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/individual/reviewed/preserved/DRAFT-MANIFEST-v4.json",
+          "original_utf8_bytes": 3319,
+          "original_sha256": "01486827ea82b31868cd8ed7f76c1ad91048ebadef7cc4d9e07f9c8013c8c385",
+          "published_sha256": "01486827ea82b31868cd8ed7f76c1ad91048ebadef7cc4d9e07f9c8013c8c385",
+          "json_envelope": false
+        },
+        {
+          "role": "reviewed-source",
+          "source_path": "L3/reviews/L2-INDEPENDENT.md",
+          "repository_path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/individual/reviewed/reviews/L2-INDEPENDENT.md",
+          "original_utf8_bytes": 37054,
+          "original_sha256": "21a8267798830a18d4a9253644a863533222429738ffa36aff353317153010ff",
+          "published_sha256": "21a8267798830a18d4a9253644a863533222429738ffa36aff353317153010ff",
+          "json_envelope": false
+        },
+        {
+          "role": "reviewed-source",
+          "source_path": "L3/CONSERVATION-RECEIPT.json",
+          "repository_path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/individual/reviewed/CONSERVATION-RECEIPT.json",
+          "original_utf8_bytes": 2723,
+          "original_sha256": "06e5fbbd240bcfe20ef238577ca1eb924eda8bf99856111a9fe2263ede28e969",
+          "published_sha256": "06e5fbbd240bcfe20ef238577ca1eb924eda8bf99856111a9fe2263ede28e969",
+          "json_envelope": false
+        },
+        {
+          "role": "reviewed-manifest",
+          "source_path": "L3/DRAFT-MANIFEST.json",
+          "repository_path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/individual/reviewed/DRAFT-MANIFEST.json",
+          "original_utf8_bytes": 10195,
+          "original_sha256": "0b8f3d75a31ba110489789cdb5eb3a6d8a497feb0587658ff4d776add42d10df",
+          "published_sha256": "0b8f3d75a31ba110489789cdb5eb3a6d8a497feb0587658ff4d776add42d10df",
+          "json_envelope": false
+        },
+        {
+          "role": "current-independent-review",
+          "source_path": "L1/L3-RECONSTITUTION-INDEPENDENT.md",
+          "repository_path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/individual/independent/INDEPENDENT-REVIEW.md",
+          "original_utf8_bytes": 39985,
+          "original_sha256": "c2daf38a1f54d2b124225cdd2b2a4eecfab5957a473284a44d2232736ec7b564",
+          "published_sha256": "c2daf38a1f54d2b124225cdd2b2a4eecfab5957a473284a44d2232736ec7b564",
+          "json_envelope": false
+        },
+        {
+          "role": "independent-checks",
+          "source_path": "L1/L3-RECONSTITUTION-INDEPENDENT-CHECKS.json",
+          "repository_path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/individual/independent/INDEPENDENT-CHECKS.json",
+          "original_utf8_bytes": 9379,
+          "original_sha256": "9e7bd12873fca58ed1d1e8f3cd8a06b4cb5393cee659081eb6cd998186f0f553",
+          "published_sha256": "9e7bd12873fca58ed1d1e8f3cd8a06b4cb5393cee659081eb6cd998186f0f553",
+          "json_envelope": false
+        },
+        {
+          "role": "independent-checks",
+          "source_path": "L1/L3-IMMUTABLE-LINK-TARGET-CHECKS.json",
+          "repository_path": "docs/reviews/spr-filing-correction-20261205/SPR-L3/individual/independent/INDEPENDENT-LINK-CHECKS.json",
+          "original_utf8_bytes": 1046,
+          "original_sha256": "fb177db8899ef1d75e468e543dc0b9b0fbed16ae407f11c9675119ca8eaa5622",
+          "published_sha256": "fb177db8899ef1d75e468e543dc0b9b0fbed16ae407f11c9675119ca8eaa5622",
+          "json_envelope": false
+        }
+      ]
+    }
+  }
+}

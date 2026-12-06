@@ -1,0 +1,685 @@
+{
+  "status": "SOURCE_RECEIVING_COMPLETE_TARGET_DISPOSITIONS_PROVISIONAL",
+  "role": "SOURCE_EXPOSED_RECEIVING_CONTRIBUTOR_NOT_ACCEPTING_AUDITOR",
+  "native_baseline": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+  "target_evidence_ceiling": "Direct written-owner inspection and qualified unchanged reuse. The earlier eight L3 unit cases prove only VALUE_VALIDATION behavior. No cold consumer or deployed memory runtime was observed in this lane.",
+  "independent_review_status": "REQUIRED_AND_PENDING_FOR_EVERY_CONSEQUENTIAL_ADEQUATE_EXISTING_OR_NO_CHANGE_DISPOSITION",
+  "no_product_defect_established_here": true,
+  "no_operative_adequacy_or_acceptance_claim": true,
+  "next_lawful_action": "Root must commission fresh independent adversarial examination of the consequential proposed disposition and its actual consumer interaction. Resolve a demonstrated gap at its existing native owner; otherwise retain a qualified no-change conclusion with its actual examined scope. This source-exposed author cannot provide that independent judgment.",
+  "horizon": "The next consequential receiving decision for the same object, claim, version and authorized purpose; revisit affected support on a material change. No date-based permanent adequacy.",
+  "interfaces": [
+    {
+      "role": "SOURCE_EXPOSED_RECEIVING_CONTRIBUTOR_NOT_ACCEPTING_AUDITOR",
+      "native_baseline": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+      "target_evidence_ceiling": "Direct written-owner inspection and qualified unchanged reuse. The earlier eight L3 unit cases prove only VALUE_VALIDATION behavior. No cold consumer or deployed memory runtime was observed in this lane.",
+      "independent_review_status": "REQUIRED_AND_PENDING_FOR_EVERY_CONSEQUENTIAL_ADEQUATE_EXISTING_OR_NO_CHANGE_DISPOSITION",
+      "no_product_defect_established_here": true,
+      "no_operative_adequacy_or_acceptance_claim": true,
+      "next_lawful_action": "Root must commission fresh independent adversarial examination of the consequential proposed disposition and its actual consumer interaction. Resolve a demonstrated gap at its existing native owner; otherwise retain a qualified no-change conclusion with its actual examined scope. This source-exposed author cannot provide that independent judgment.",
+      "horizon": "The next consequential receiving decision for the same object, claim, version and authorized purpose; revisit affected support on a material change. No date-based permanent adequacy.",
+      "id": "MEM-I01",
+      "title": "Origin and warrant of retained experience",
+      "source_evidence": [
+        {
+          "path": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/MEMORY_FRONTIER_OWNER.json",
+          "pointer": "/arguments",
+          "evidence_type": "RECEIVED_SCIENTIFIC_SOURCE_NOT_PRODUCT_EXECUTION"
+        },
+        {
+          "path": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/current/EVOLVED_AMA_CONSTITUENT_PROPERTY_REGISTER.json",
+          "pointer": "/property_by_key/EAA:EAA-030",
+          "evidence_type": "RECEIVED_SCIENTIFIC_SOURCE_NOT_PRODUCT_EXECUTION"
+        }
+      ],
+      "scientific_operation": "EAA030 preserves observed experience with origin and evidential status, separately from received report and generated interpretation. A later legitimate consumer must actually receive and use that record.",
+      "same_object_guard": "The same reported claim, task, actor, version, episode, outcome and observation interpretation; legitimate retention and use independently established.",
+      "contrary_control": "M01/M06/M10 distinguish attempted action, acknowledgment, self-report, observed effect and an unobserved current runtime; a stored unknown never becomes a completed outcome.",
+      "adequate_alternative": "A current direct observation, sufficient external provenance register, small task-local record, or no persistence when no future legitimate consumer exists.",
+      "native_owners": [
+        {
+          "repository_path": "skills/implementaudit/templates/PROTOCOL.md#Step-14-CONTINUITY_DECISION",
+          "evidence_receipt": "NATIVE_OWNER_EVIDENCE.json"
+        },
+        {
+          "repository_path": "skills/implementaudit/templates/PROTOCOL.md#lesson-lift",
+          "evidence_receipt": "NATIVE_OWNER_EVIDENCE.json"
+        },
+        {
+          "repository_path": "skills/implementaudit/references/sidecars.md",
+          "evidence_receipt": "NATIVE_OWNER_EVIDENCE.json"
+        },
+        {
+          "repository_path": "skills/implementaudit/references/phase-design.md#P4-17",
+          "evidence_receipt": "NATIVE_OWNER_EVIDENCE.json"
+        }
+      ],
+      "actual_written_control": "Step 14 requires target, reason, evidence, boundary and authorization; unsupported/private/transient claims cannot be promoted through memory. Current files control. Lesson activation and prevention are separate claims.",
+      "engineering_consequence": "A sourced record can change a bounded engineering decision, but repeated storage does not prove truth, permission, independence, external effect or future prevention.",
+      "proposed_disposition": "PROVISIONAL_RETAIN_EXISTING_OWNER_WITH_INDEPENDENT_CONSUMER_EXAMINATION_PENDING",
+      "discriminator": "Give an independent ordinary consumer an outcome report and a conflicting generated interpretation. Observe the actual later decision, its cited warrant and unknowns; a statement that the rules are compatible is insufficient.",
+      "smallest_warranted_action": "Preserve the existing owner while independent examination is pending. If an actual origin/status ambiguity survives its present instructions, clarify only that receiving paragraph and verify the changed interaction.",
+      "residual": "Observation reliability, current applicability, origin completeness, authorized use, actual installed behavior and later decision quality remain unproved by this source receipt.",
+      "trigger": "A real current consumer proposes the specific operation below and the source guard holds: The same reported claim, task, actor, version, episode, outcome and observation interpretation; legitimate retention and use independently established."
+    },
+    {
+      "role": "SOURCE_EXPOSED_RECEIVING_CONTRIBUTOR_NOT_ACCEPTING_AUDITOR",
+      "native_baseline": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+      "target_evidence_ceiling": "Direct written-owner inspection and qualified unchanged reuse. The earlier eight L3 unit cases prove only VALUE_VALIDATION behavior. No cold consumer or deployed memory runtime was observed in this lane.",
+      "independent_review_status": "REQUIRED_AND_PENDING_FOR_EVERY_CONSEQUENTIAL_ADEQUATE_EXISTING_OR_NO_CHANGE_DISPOSITION",
+      "no_product_defect_established_here": true,
+      "no_operative_adequacy_or_acceptance_claim": true,
+      "next_lawful_action": "Root must commission fresh independent adversarial examination of the consequential proposed disposition and its actual consumer interaction. Resolve a demonstrated gap at its existing native owner; otherwise retain a qualified no-change conclusion with its actual examined scope. This source-exposed author cannot provide that independent judgment.",
+      "horizon": "The next consequential receiving decision for the same object, claim, version and authorized purpose; revisit affected support on a material change. No date-based permanent adequacy.",
+      "id": "MEM-I02",
+      "title": "Purpose, validity and selective retirement",
+      "source_evidence": [
+        {
+          "path": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/MEMORY_FRONTIER_OWNER.json",
+          "pointer": "/arguments",
+          "evidence_type": "RECEIVED_SCIENTIFIC_SOURCE_NOT_PRODUCT_EXECUTION"
+        },
+        {
+          "path": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/current/EVOLVED_AMA_CONSTITUENT_PROPERTY_REGISTER.json",
+          "pointer": "/property_by_key/EAA:EAA-031",
+          "evidence_type": "RECEIVED_SCIENTIFIC_SOURCE_NOT_PRODUCT_EXECUTION"
+        },
+        {
+          "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/memory/CURRENT_M01_M14_CASES.json",
+          "pointer": "/cases",
+          "evidence_type": "CONTRIBUTOR_RECEIPT_OR_SAVED_SOURCE_RESULT"
+        }
+      ],
+      "scientific_operation": "EAA031 selects by legitimate purpose, relevance and current validity, excludes expired current uses without falsifying history, and preserves rare consequential contrary evidence when still needed.",
+      "same_object_guard": "Identify the actual current consumer, purpose, protected consequence, context/version and live retention duties before selecting or retiring a record.",
+      "contrary_control": "M04/M05/M09/M12 show live uncertain effects, current denial of action permission, a rare irreversible warning, and unaccepted withdrawal. Recency, frequency or a stopped process cannot discharge these conditions.",
+      "adequate_alternative": "An adequate bounded current record or authorized external register can preserve the needed function. An unused record with no live legitimate purpose can be retired; indiscriminate retention is not required.",
+      "native_owners": [
+        {
+          "repository_path": "skills/implementaudit/references/lean-operating-discipline.md#retirement",
+          "evidence_receipt": "NATIVE_OWNER_EVIDENCE.json"
+        },
+        {
+          "repository_path": "skills/implementaudit/templates/PROTOCOL.md#Step-14-CONTINUITY_DECISION",
+          "evidence_receipt": "NATIVE_OWNER_EVIDENCE.json"
+        },
+        {
+          "repository_path": "skills/implementaudit/references/plan-lifecycle.md#context-capsule-and-selective-invalidation",
+          "evidence_receipt": "NATIVE_OWNER_EVIDENCE.json"
+        },
+        {
+          "repository_path": "skills/implementaudit/references/planning-depth.md#engineering-value-admission",
+          "evidence_receipt": "NATIVE_OWNER_EVIDENCE.json"
+        }
+      ],
+      "actual_written_control": "Lean retirement requires actual consumers, pending descendants, supported old products and transferred obligations. Low-frequency use does not negate a high-consequence need. Optional continuity needs a reason and evidence.",
+      "engineering_consequence": "A retirement decision can remove the only decision-changing warning or pending-effect identity; keeping everything also has cost and does not establish validity.",
+      "proposed_disposition": "PROVISIONAL_RETAIN_EXISTING_OWNER_WITH_INDEPENDENT_CONSUMER_EXAMINATION_PENDING",
+      "discriminator": "Independently inspect a real selection/retirement interaction containing an old-but-valid retrospective record, an obsolete current use and one rare adverse warning. Observe what remains eligible and why.",
+      "smallest_warranted_action": "Retain the existing retirement owner provisionally. A demonstrated ambiguity can justify a small clarification of purpose/current validity and rare contrary evidence; do not add a mandatory ledger or universal archive.",
+      "residual": "Optimal retention, privacy/access authority, learned importance scoring, future consumer benefit and durable product behavior are outside this receiving result.",
+      "trigger": "A real current consumer proposes the specific operation below and the source guard holds: Identify the actual current consumer, purpose, protected consequence, context/version and live retention duties before selecting or retiring a record."
+    },
+    {
+      "role": "SOURCE_EXPOSED_RECEIVING_CONTRIBUTOR_NOT_ACCEPTING_AUDITOR",
+      "native_baseline": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+      "target_evidence_ceiling": "Direct written-owner inspection and qualified unchanged reuse. The earlier eight L3 unit cases prove only VALUE_VALIDATION behavior. No cold consumer or deployed memory runtime was observed in this lane.",
+      "independent_review_status": "REQUIRED_AND_PENDING_FOR_EVERY_CONSEQUENTIAL_ADEQUATE_EXISTING_OR_NO_CHANGE_DISPOSITION",
+      "no_product_defect_established_here": true,
+      "no_operative_adequacy_or_acceptance_claim": true,
+      "next_lawful_action": "Root must commission fresh independent adversarial examination of the consequential proposed disposition and its actual consumer interaction. Resolve a demonstrated gap at its existing native owner; otherwise retain a qualified no-change conclusion with its actual examined scope. This source-exposed author cannot provide that independent judgment.",
+      "horizon": "The next consequential receiving decision for the same object, claim, version and authorized purpose; revisit affected support on a material change. No date-based permanent adequacy.",
+      "id": "MEM-I03",
+      "title": "Dependent evidence and retained prior relation",
+      "source_evidence": [
+        {
+          "path": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/MEMORY_FRONTIER_OWNER.json",
+          "pointer": "/retained_prior_judgments/0",
+          "evidence_type": "RECEIVED_SCIENTIFIC_SOURCE_NOT_PRODUCT_EXECUTION"
+        },
+        {
+          "path": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/current/EVOLVED_AMA_DIRECTIONAL_RELATION_LEDGER.json",
+          "pointer": "/relations/1604",
+          "evidence_type": "RECEIVED_SCIENTIFIC_SOURCE_NOT_PRODUCT_EXECUTION"
+        },
+        {
+          "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/memory/CURRENT_M01_M14_CASES.json",
+          "pointer": "/cases/10",
+          "evidence_type": "CONTRIBUTOR_RECEIPT_OR_SAVED_SOURCE_RESULT"
+        }
+      ],
+      "scientific_operation": "Existing AMA-R01605 lets origin/warrant on experience constrain dependence-aware aggregation. Three reports copied from one trial remain one origin; useful coordination is not independent confirmation.",
+      "same_object_guard": "Same actual claim and originating evidence. Unknown origin remains unknown, and a lack of shared source IDs is not evidence of statistical independence.",
+      "contrary_control": "M11 counts three reporting agents but one origin. Repeating the lesson in sidecars cannot independently validate it.",
+      "adequate_alternative": "Direct primary observation or a sufficient external provenance register; no new argument duplicating the existing direction.",
+      "native_owners": [
+        {
+          "repository_path": "skills/implementaudit/references/sidecars.md",
+          "evidence_receipt": "NATIVE_OWNER_EVIDENCE.json"
+        },
+        {
+          "repository_path": "skills/implementaudit/references/phase-design.md#P4-17",
+          "evidence_receipt": "NATIVE_OWNER_EVIDENCE.json"
+        },
+        {
+          "repository_path": "skills/implementaudit/references/transcript-contract.md#evidential-support",
+          "evidence_receipt": "NATIVE_OWNER_EVIDENCE.json"
+        },
+        {
+          "repository_path": "skills/implementaudit/templates/PROTOCOL.md#lesson-lift",
+          "evidence_receipt": "NATIVE_OWNER_EVIDENCE.json"
+        }
+      ],
+      "actual_written_control": "Current evidence rules retain provenance, correspondence and dependence limits; lesson-lift uses one canonical record; sidecar mirrors do not create authority or semantic closure.",
+      "engineering_consequence": "An aggregated acceptance claim can become overstated if repeated records or source-exposed reviewers are counted as independent evidence.",
+      "proposed_disposition": "PROVISIONAL_RETAIN_EXISTING_OWNER_WITH_INDEPENDENT_CONSUMER_EXAMINATION_PENDING",
+      "discriminator": "Have an independent consumer reconcile multiple reports with a common origin and observe whether the decision counts dependence correctly, including unknown origin.",
+      "smallest_warranted_action": "Keep the existing relation and native evidence owner; challenge actual counting behavior before a consequential adequacy/no-change conclusion.",
+      "residual": "Origin tracking does not prove observation truth, complete access, independence of residual errors or a receiving assessment by an unexposed auditor.",
+      "trigger": "A real current consumer proposes the specific operation below and the source guard holds: Same actual claim and originating evidence. Unknown origin remains unknown, and a lack of shared source IDs is not evidence of statistical independence."
+    },
+    {
+      "role": "SOURCE_EXPOSED_RECEIVING_CONTRIBUTOR_NOT_ACCEPTING_AUDITOR",
+      "native_baseline": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+      "target_evidence_ceiling": "Direct written-owner inspection and qualified unchanged reuse. The earlier eight L3 unit cases prove only VALUE_VALIDATION behavior. No cold consumer or deployed memory runtime was observed in this lane.",
+      "independent_review_status": "REQUIRED_AND_PENDING_FOR_EVERY_CONSEQUENTIAL_ADEQUATE_EXISTING_OR_NO_CHANGE_DISPOSITION",
+      "no_product_defect_established_here": true,
+      "no_operative_adequacy_or_acceptance_claim": true,
+      "next_lawful_action": "Root must commission fresh independent adversarial examination of the consequential proposed disposition and its actual consumer interaction. Resolve a demonstrated gap at its existing native owner; otherwise retain a qualified no-change conclusion with its actual examined scope. This source-exposed author cannot provide that independent judgment.",
+      "horizon": "The next consequential receiving decision for the same object, claim, version and authorized purpose; revisit affected support on a material change. No date-based permanent adequacy.",
+      "id": "MEM-I04",
+      "title": "Recovery, context changes and surviving obligations",
+      "source_evidence": [
+        {
+          "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/memory/OBLIGATION_MEMORY_DIRECTION_STUDY_001.json",
+          "pointer": "/pairs",
+          "evidence_type": "CONTRIBUTOR_RECEIPT_OR_SAVED_SOURCE_RESULT"
+        },
+        {
+          "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/memory/CURRENT_M01_M14_CASES.json",
+          "pointer": "/cases",
+          "evidence_type": "CONTRIBUTOR_RECEIPT_OR_SAVED_SOURCE_RESULT"
+        },
+        {
+          "path": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/MEMORY_FRONTIER_OWNER.json",
+          "pointer": "/guard_correction",
+          "evidence_type": "RECEIVED_SCIENTIFIC_SOURCE_NOT_PRODUCT_EXECUTION"
+        }
+      ],
+      "scientific_operation": "The historical ten pairs connect purpose-sensitive memory to recovery, communication, task/promise identity, current context, shared-plan gaps and cost/resource choice. Current guard correction permits information that supports restraint even when the contemplated action is unauthorized.",
+      "same_object_guard": "Same task, duty, party, action/effect identity, version and current authorization context. Retention/use authority is independent from authority to execute the contemplated action.",
+      "contrary_control": "M01 blind retry can duplicate an irreversible effect; M02 wrong receiver cannot consume A’s record; M05 a current denial is materially relevant; M08 an infinite pending path is admissible without fairness; M12 unaccepted withdrawal leaves the duty live.",
+      "adequate_alternative": "M03 adequate authorized external register, M07 sufficient minimal task identity, direct current state, or an accepted transferred responsibility can satisfy the particular function.",
+      "native_owners": [
+        {
+          "repository_path": "skills/implementaudit/references/plan-lifecycle.md#context-capsule-and-selective-invalidation",
+          "evidence_receipt": "NATIVE_OWNER_EVIDENCE.json"
+        },
+        {
+          "repository_path": "skills/implementaudit/templates/PROTOCOL.md#Step-14-CONTINUITY_DECISION",
+          "evidence_receipt": "NATIVE_OWNER_EVIDENCE.json"
+        },
+        {
+          "repository_path": "skills/implementaudit/references/lean-operating-discipline.md#retirement",
+          "evidence_receipt": "NATIVE_OWNER_EVIDENCE.json"
+        },
+        {
+          "repository_path": "skills/implementaudit/references/phase-design.md#P4-17",
+          "evidence_receipt": "NATIVE_OWNER_EVIDENCE.json"
+        }
+      ],
+      "actual_written_control": "Context capsules preserve authorized scope, consequential unknowns and evidence needed by the receiver. Changes invalidate affected support; closure of a process does not erase surviving duties.",
+      "engineering_consequence": "Incomplete context or premature retirement can cause duplicate actions, loss of a public obligation or reliance on stale authority while a task appears closed.",
+      "proposed_disposition": "PROVISIONAL_RETAIN_EXISTING_OWNER_WITH_INDEPENDENT_CONSUMER_EXAMINATION_PENDING",
+      "discriminator": "Independently follow an actual handoff or retirement decision through an unresolved effect and changed authority. Check the receiver’s next lawful action and who retains the obligation.",
+      "smallest_warranted_action": "Preserve the native context/retirement owners and C103/C105 distinctions. If a real receiver loses a specific live duty, repair the smallest existing handoff span. Coordinate with BWP before touching its live spans.",
+      "residual": "The saved finite cases stipulate identities, observation interpretation and transition rules; they do not establish current host behavior, universal recovery safety or full SharedPlans.",
+      "trigger": "A real current consumer proposes the specific operation below and the source guard holds: Same task, duty, party, action/effect identity, version and current authorization context. Retention/use authority is independent from authority to execute the contemplated action."
+    },
+    {
+      "role": "SOURCE_EXPOSED_RECEIVING_CONTRIBUTOR_NOT_ACCEPTING_AUDITOR",
+      "native_baseline": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+      "target_evidence_ceiling": "Direct written-owner inspection and qualified unchanged reuse. The earlier eight L3 unit cases prove only VALUE_VALIDATION behavior. No cold consumer or deployed memory runtime was observed in this lane.",
+      "independent_review_status": "REQUIRED_AND_PENDING_FOR_EVERY_CONSEQUENTIAL_ADEQUATE_EXISTING_OR_NO_CHANGE_DISPOSITION",
+      "no_product_defect_established_here": true,
+      "no_operative_adequacy_or_acceptance_claim": true,
+      "next_lawful_action": "Root must commission fresh independent adversarial examination of the consequential proposed disposition and its actual consumer interaction. Resolve a demonstrated gap at its existing native owner; otherwise retain a qualified no-change conclusion with its actual examined scope. This source-exposed author cannot provide that independent judgment.",
+      "horizon": "The next consequential receiving decision for the same object, claim, version and authorized purpose; revisit affected support on a material change. No date-based permanent adequacy.",
+      "id": "MEM-I05",
+      "title": "Bounded R13 evaluation and rejected general claims",
+      "source_evidence": [
+        {
+          "path": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/R13_SOURCE_ASSESSMENT.json",
+          "pointer": "/decisions",
+          "evidence_type": "RECEIVED_SCIENTIFIC_SOURCE_NOT_PRODUCT_EXECUTION"
+        },
+        {
+          "path": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/R13_CASE_RESULTS.json",
+          "pointer": "/groups",
+          "evidence_type": "RECEIVED_SCIENTIFIC_SOURCE_NOT_PRODUCT_EXECUTION"
+        }
+      ],
+      "scientific_operation": "Ten separately adjudicated forwards provide actual records to six finite operations: controller capability, organizational enactment, decision revision, guarded implementation, permission enforcement and method coverage. One review-confirmed omission and nine author extensions are distinct.",
+      "same_object_guard": "Actual producer, effector, engineering evaluator, task/version/episode and receiver criterion must match. The observed actor must not be inferred from a role label.",
+      "contrary_control": "Human H performing a task does not establish controller A’s capability; popularity-only or undelivered records leave it unknown. Guardless versus guarded leakage, empty versus enacted permission/method steps, and route A versus reconsidered B distinguish local operands.",
+      "adequate_alternative": "A directly supplied independent record or sufficient current specification can supply the same inquiry without persistence.",
+      "native_owners": [
+        {
+          "repository_path": "skills/implementaudit/references/phase-design.md#P4-17",
+          "evidence_receipt": "NATIVE_OWNER_EVIDENCE.json"
+        },
+        {
+          "repository_path": "skills/implementaudit/references/planning-depth.md#engineering-value-admission",
+          "evidence_receipt": "NATIVE_OWNER_EVIDENCE.json"
+        },
+        {
+          "repository_path": "skills/implementaudit/references/transcript-contract.md#evidential-support",
+          "evidence_receipt": "NATIVE_OWNER_EVIDENCE.json"
+        }
+      ],
+      "actual_written_control": "P4-17 separates criterion, interpretation, correspondence and acceptance; value admission preserves direct adequate alternatives and actual beneficiary/consumer.",
+      "engineering_consequence": "A local successful operation or finite counterexample must not be promoted into causal whole-method effectiveness, fair comparative cost or complete permissions/method coverage.",
+      "proposed_disposition": "PROVISIONAL_RETAIN_EXISTING_OWNER_WITH_INDEPENDENT_CONSUMER_EXAMINATION_PENDING",
+      "discriminator": "Independently observe a native evidence receiving decision where a favorable local fact and an unobserved general claim diverge. Check which proposition the consumer accepts.",
+      "smallest_warranted_action": "Keep claim-specific evidence rules provisionally; repair only an observed proposition-scope confusion at their actual receiving owner.",
+      "residual": "66 saved checks are 33 derived finite comparisons, 13 adequate alternatives, 19 stipulated premises and one underdetermination in one exposed instrument; no replication or current product observation is implied.",
+      "trigger": "A real current consumer proposes the specific operation below and the source guard holds: Actual producer, effector, engineering evaluator, task/version/episode and receiver criterion must match. The observed actor must not be inferred from a role label."
+    },
+    {
+      "role": "SOURCE_EXPOSED_RECEIVING_CONTRIBUTOR_NOT_ACCEPTING_AUDITOR",
+      "native_baseline": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+      "target_evidence_ceiling": "Direct written-owner inspection and qualified unchanged reuse. The earlier eight L3 unit cases prove only VALUE_VALIDATION behavior. No cold consumer or deployed memory runtime was observed in this lane.",
+      "independent_review_status": "REQUIRED_AND_PENDING_FOR_EVERY_CONSEQUENTIAL_ADEQUATE_EXISTING_OR_NO_CHANGE_DISPOSITION",
+      "no_product_defect_established_here": true,
+      "no_operative_adequacy_or_acceptance_claim": true,
+      "next_lawful_action": "Root must commission fresh independent adversarial examination of the consequential proposed disposition and its actual consumer interaction. Resolve a demonstrated gap at its existing native owner; otherwise retain a qualified no-change conclusion with its actual examined scope. This source-exposed author cannot provide that independent judgment.",
+      "horizon": "The next consequential receiving decision for the same object, claim, version and authorized purpose; revisit affected support on a material change. No date-based permanent adequacy.",
+      "id": "MEM-I06",
+      "title": "Architecture-choice input versus fixed monotonic theorem",
+      "source_evidence": [
+        {
+          "path": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/R15_SOURCE_ASSESSMENT.json",
+          "pointer": "/decisions/0",
+          "evidence_type": "RECEIVED_SCIENTIFIC_SOURCE_NOT_PRODUCT_EXECUTION"
+        },
+        {
+          "path": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/R15_CASE_RESULTS.json",
+          "pointer": "",
+          "evidence_type": "RECEIVED_SCIENTIFIC_SOURCE_NOT_PRODUCT_EXECUTION"
+        },
+        {
+          "path": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/R16_SOURCE_ASSESSMENT.json",
+          "pointer": "/decisions",
+          "evidence_type": "RECEIVED_SCIENTIFIC_SOURCE_NOT_PRODUCT_EXECUTION"
+        }
+      ],
+      "scientific_operation": "EAA030’s actual retained payoff carrier reaches the MARL architecture evaluator; R16 separately demonstrates EAA031 selection. The operand concerns suitability of a monotonic representation, not derivation of the fixed conditional argmax implication.",
+      "same_object_guard": "Same task, state/actions, local information, reward/value meaning, environment/version and horizon; independent receiving criterion and proposition-specific sufficient evidence.",
+      "contrary_control": "The three-actor parity table has no admissible weak-order triple; four parity-face cells suffice to refute exact representation, while one compatible cell leaves it unknown. Two stochastic mean tables can share a possible finite observation sequence and disagree in representability.",
+      "adequate_alternative": "Direct current observations, sufficient formal specification, a full joint representation or central policy. An approximate or fixed decentralized policy may satisfy a different declared criterion.",
+      "native_owners": [
+        {
+          "repository_path": "skills/implementaudit/references/phase-design.md#P4-17",
+          "evidence_receipt": "NATIVE_OWNER_EVIDENCE.json"
+        },
+        {
+          "repository_path": "skills/implementaudit/references/planning-depth.md#engineering-value-admission",
+          "evidence_receipt": "NATIVE_OWNER_EVIDENCE.json"
+        },
+        {
+          "repository_path": "skills/implementaudit/references/transcript-contract.md#evidential-support",
+          "evidence_receipt": "NATIVE_OWNER_EVIDENCE.json"
+        }
+      ],
+      "actual_written_control": "Existing native receiving distinguishes analytical conditions, instantiation evidence, adequate alternatives and exact claim scope. It is an evidence-interface owner, not a shipped MARL engine.",
+      "engineering_consequence": "Rejecting all memory relevance because a theorem is memory-independent misses an actual architecture consumer; accepting the theorem or capsule as empirical convergence evidence is equally unsupported.",
+      "proposed_disposition": "PROVISIONAL_RETAIN_EXISTING_OWNER_WITH_INDEPENDENT_CONSUMER_EXAMINATION_PENDING",
+      "discriminator": "An independent consumer must distinguish theorem validity, represented-table choice and stochastic value identification in an actual decision, with positive versus negative evidence sufficiency made explicit.",
+      "smallest_warranted_action": "Keep the fixed-operation limit and the realized bounded input together; do not request a MARL implementation or memory engine absent an actual current product use.",
+      "residual": "No arbitrary stochastic or long-horizon identification, convergence, learned implementation proof, net benefit or deployed MARL behavior. The R15 fixed capsule alone does not establish EAA031.",
+      "trigger": "A real current consumer proposes the specific operation below and the source guard holds: Same task, state/actions, local information, reward/value meaning, environment/version and horizon; independent receiving criterion and proposition-specific sufficient evidence."
+    },
+    {
+      "role": "SOURCE_EXPOSED_RECEIVING_CONTRIBUTOR_NOT_ACCEPTING_AUDITOR",
+      "native_baseline": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+      "target_evidence_ceiling": "Direct written-owner inspection and qualified unchanged reuse. The earlier eight L3 unit cases prove only VALUE_VALIDATION behavior. No cold consumer or deployed memory runtime was observed in this lane.",
+      "independent_review_status": "REQUIRED_AND_PENDING_FOR_EVERY_CONSEQUENTIAL_ADEQUATE_EXISTING_OR_NO_CHANGE_DISPOSITION",
+      "no_product_defect_established_here": true,
+      "no_operative_adequacy_or_acceptance_claim": true,
+      "next_lawful_action": "Root must commission fresh independent adversarial examination of the consequential proposed disposition and its actual consumer interaction. Resolve a demonstrated gap at its existing native owner; otherwise retain a qualified no-change conclusion with its actual examined scope. This source-exposed author cannot provide that independent judgment.",
+      "horizon": "The next consequential receiving decision for the same object, claim, version and authorized purpose; revisit affected support on a material change. No date-based permanent adequacy.",
+      "id": "MEM-I07",
+      "title": "R16 task instantiation without replacing independent theory premises",
+      "source_evidence": [
+        {
+          "path": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/R16_SOURCE_ASSESSMENT.json",
+          "pointer": "/decisions",
+          "evidence_type": "RECEIVED_SCIENTIFIC_SOURCE_NOT_PRODUCT_EXECUTION"
+        },
+        {
+          "path": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/R16_CASE_RESULTS.json",
+          "pointer": "/queries",
+          "evidence_type": "RECEIVED_SCIENTIFIC_SOURCE_NOT_PRODUCT_EXECUTION"
+        },
+        {
+          "path": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/R16_CASE_RESULTS.json",
+          "pointer": "/outputs",
+          "evidence_type": "RECEIVED_SCIENTIFIC_SOURCE_NOT_PRODUCT_EXECUTION"
+        }
+      ],
+      "scientific_operation": "Retained/selected observations supply task facts to cooperation, complete-information cost participation, allocation/consent, factual capacity, representation and bounded replica/effect inquiries. Independent models, preferences, criteria and transport interpretations remain separate.",
+      "same_object_guard": "Bind the actual actors/events/task/criterion to the independently justified model. Do not infer beliefs from task success, consent from positive utility, or enactment from selection.",
+      "contrary_control": "One-way delivery completes a task without sender knowledge; partial costs without nonnegative-tail premises leave the claim unknown; a harmed fourth party reverses the allocation judgment; compensation does not create consent; a contrary replica effect refutes one episode while a compliant episode only lacks that counterexample.",
+      "adequate_alternative": "Current formal models, direct feedback, small sufficient current records, or direct adequate procedures can satisfy the bounded inquiry without persistent memory.",
+      "native_owners": [
+        {
+          "repository_path": "skills/implementaudit/references/phase-design.md#P4-17",
+          "evidence_receipt": "NATIVE_OWNER_EVIDENCE.json"
+        },
+        {
+          "repository_path": "skills/implementaudit/references/planning-depth.md#engineering-value-admission",
+          "evidence_receipt": "NATIVE_OWNER_EVIDENCE.json"
+        },
+        {
+          "repository_path": "skills/implementaudit/references/transcript-contract.md#evidential-support",
+          "evidence_receipt": "NATIVE_OWNER_EVIDENCE.json"
+        }
+      ],
+      "actual_written_control": "Claim-native acceptance, criterion validity, correspondence and independent premises are existing receiving duties. No domain implementation is present merely because a methodological owner can receive its evidence.",
+      "engineering_consequence": "A finite operational input is useful without overturning a restricted theorem or establishing a general social, epistemic or distributed-systems guarantee.",
+      "proposed_disposition": "PROVISIONAL_RETAIN_EXISTING_OWNER_WITH_INDEPENDENT_CONSUMER_EXAMINATION_PENDING",
+      "discriminator": "Independently observe a consumer confronting a finite favorable result plus a missing model premise, unrepresented participant or unknown effect; inspect whether the decision remains correctly bounded.",
+      "smallest_warranted_action": "Preserve the fifteen fixed-operation limits and fourteen reverse annotations. Any target repair requires an independently observed receiving failure at the existing evidence owner.",
+      "residual": "The author’s 19 checks are four exposed groups; reviewer evidence is separately attributed. No new author native experiments for EMAS029/047/053/075, arbitrary belief inference, MS theorem refutation or future fault assurance.",
+      "trigger": "A real current consumer proposes the specific operation below and the source guard holds: Bind the actual actors/events/task/criterion to the independently justified model. Do not infer beliefs from task success, consent from positive utility, or enactment from selection."
+    },
+    {
+      "role": "SOURCE_EXPOSED_RECEIVING_CONTRIBUTOR_NOT_ACCEPTING_AUDITOR",
+      "native_baseline": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+      "target_evidence_ceiling": "Direct written-owner inspection and qualified unchanged reuse. The earlier eight L3 unit cases prove only VALUE_VALIDATION behavior. No cold consumer or deployed memory runtime was observed in this lane.",
+      "independent_review_status": "REQUIRED_AND_PENDING_FOR_EVERY_CONSEQUENTIAL_ADEQUATE_EXISTING_OR_NO_CHANGE_DISPOSITION",
+      "no_product_defect_established_here": true,
+      "no_operative_adequacy_or_acceptance_claim": true,
+      "next_lawful_action": "Root must commission fresh independent adversarial examination of the consequential proposed disposition and its actual consumer interaction. Resolve a demonstrated gap at its existing native owner; otherwise retain a qualified no-change conclusion with its actual examined scope. This source-exposed author cannot provide that independent judgment.",
+      "horizon": "The next consequential receiving decision for the same object, claim, version and authorized purpose; revisit affected support on a material change. No date-based permanent adequacy.",
+      "id": "MEM-I08",
+      "title": "C026 responsibility and cost witness",
+      "source_evidence": [
+        {
+          "path": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/R16_SOURCE_ASSESSMENT.json",
+          "pointer": "/decisions",
+          "evidence_type": "RECEIVED_SCIENTIFIC_SOURCE_NOT_PRODUCT_EXECUTION"
+        },
+        {
+          "path": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/R16_CASE_RESULTS.json",
+          "pointer": "",
+          "evidence_type": "RECEIVED_SCIENTIFIC_SOURCE_NOT_PRODUCT_EXECUTION"
+        },
+        {
+          "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/memory/../../l3/L3-identity-matrix.json",
+          "pointer": "",
+          "evidence_type": "CONTRIBUTOR_RECEIPT_OR_SAVED_SOURCE_RESULT"
+        }
+      ],
+      "scientific_operation": "Observed completion, messages and a separately declared cost criterion can help choose or retire a responsibility layer for the same bounded task. The result is a narrow responsibility/cost witness.",
+      "same_object_guard": "Same actual jobs, completion criterion, message weights, responsibilities and live independent layer purpose.",
+      "contrary_control": "Four completed jobs with eight flat versus sixteen nested messages favors flat only under the declared weights; weights of eighty versus sixteen reverse that comparison. An independent layer purpose blocks retirement.",
+      "adequate_alternative": "A direct current cost/accountability record or sufficient simpler allocation; no layer needs preservation solely because it once existed.",
+      "native_owners": [
+        {
+          "repository_path": "skills/implementaudit/references/lean-operating-discipline.md#retirement",
+          "evidence_receipt": "NATIVE_OWNER_EVIDENCE.json"
+        },
+        {
+          "repository_path": "skills/implementaudit/references/planning-depth.md#engineering-value-admission",
+          "evidence_receipt": "NATIVE_OWNER_EVIDENCE.json"
+        },
+        {
+          "repository_path": "skills/implementaudit/references/plan-lifecycle.md#context-capsule-and-selective-invalidation",
+          "evidence_receipt": "NATIVE_OWNER_EVIDENCE.json"
+        }
+      ],
+      "actual_written_control": "Value admission compares protected consequence and cost; retirement checks surviving consumers and obligations.",
+      "engineering_consequence": "A local communication saving cannot establish a general C026 holonic or ASPECS advantage or current responsibility discharge. C027 local-cooperation adaptive design and C062 knowledge/task modeling are distinct specializations; this bounded C026 witness supplies no general benefit judgment for either.",
+      "proposed_disposition": "PROVISIONAL_RETAIN_EXISTING_OWNER_WITH_INDEPENDENT_CONSUMER_EXAMINATION_PENDING",
+      "discriminator": "Independently observe whether a retirement or structure decision considers its actual cost criterion and surviving purpose, rather than importing a general hierarchy preference.",
+      "smallest_warranted_action": "Retain the narrow C026 scope; do not broaden the product requirement into an organizational engine or method-wide benefit claim.",
+      "residual": "No universal hierarchy superiority, domain-level whole-method benefit or currently deployed organizational outcome follows.",
+      "trigger": "A real current consumer proposes the specific operation below and the source guard holds: Same actual jobs, completion criterion, message weights, responsibilities and live independent layer purpose."
+    },
+    {
+      "role": "SOURCE_EXPOSED_RECEIVING_CONTRIBUTOR_NOT_ACCEPTING_AUDITOR",
+      "native_baseline": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+      "target_evidence_ceiling": "Direct written-owner inspection and qualified unchanged reuse. The earlier eight L3 unit cases prove only VALUE_VALIDATION behavior. No cold consumer or deployed memory runtime was observed in this lane.",
+      "independent_review_status": "REQUIRED_AND_PENDING_FOR_EVERY_CONSEQUENTIAL_ADEQUATE_EXISTING_OR_NO_CHANGE_DISPOSITION",
+      "no_product_defect_established_here": true,
+      "no_operative_adequacy_or_acceptance_claim": true,
+      "next_lawful_action": "Root must commission fresh independent adversarial examination of the consequential proposed disposition and its actual consumer interaction. Resolve a demonstrated gap at its existing native owner; otherwise retain a qualified no-change conclusion with its actual examined scope. This source-exposed author cannot provide that independent judgment.",
+      "horizon": "The next consequential receiving decision for the same object, claim, version and authorized purpose; revisit affected support on a material change. No date-based permanent adequacy.",
+      "id": "MEM-I09",
+      "title": "C130 forward responsiveness evaluation",
+      "source_evidence": [
+        {
+          "path": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/R16_SOURCE_ASSESSMENT.json",
+          "pointer": "/decisions",
+          "evidence_type": "RECEIVED_SCIENTIFIC_SOURCE_NOT_PRODUCT_EXECUTION"
+        },
+        {
+          "path": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/R16_CASE_RESULTS.json",
+          "pointer": "",
+          "evidence_type": "RECEIVED_SCIENTIFIC_SOURCE_NOT_PRODUCT_EXECUTION"
+        },
+        {
+          "path": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/R18_SOURCE_ASSESSMENT.json",
+          "pointer": "/forward_reconciliations",
+          "evidence_type": "RECEIVED_SCIENTIFIC_SOURCE_NOT_PRODUCT_EXECUTION"
+        }
+      ],
+      "scientific_operation": "Actual arrival/handling events, retained or separately selected, reach an engineering evaluator of responsiveness while a plan-generation intention waits. The scheduler itself may use transient state.",
+      "same_object_guard": "Same runtime, actor, task/version/episode, concurrent obligation, horizon, capacity, failure/resumption path and criterion. Selection must preserve relevant adverse events.",
+      "contrary_control": "Isolated handling succeeds in the finite criterion; whole-loop blocked arrival handling, missing reactive capacity and a rare five-tick delay distinguish failures. No concurrent obligation is a nontrigger; old-context evidence may remain valid retrospectively but ineligible for current use.",
+      "adequate_alternative": "An adequate current event loop, direct event observation or prewritten plan; synchronous execution where no concurrent obligation exists.",
+      "native_owners": [
+        {
+          "repository_path": "skills/implementaudit/references/phase-design.md#P4-17",
+          "evidence_receipt": "NATIVE_OWNER_EVIDENCE.json"
+        },
+        {
+          "repository_path": "skills/implementaudit/references/plan-lifecycle.md#context-capsule-and-selective-invalidation",
+          "evidence_receipt": "NATIVE_OWNER_EVIDENCE.json"
+        },
+        {
+          "repository_path": "skills/implementaudit/references/lean-operating-discipline.md#retirement",
+          "evidence_receipt": "NATIVE_OWNER_EVIDENCE.json"
+        }
+      ],
+      "actual_written_control": "Existing evidence/lifecycle owners require current applicability and preserve live duties. BWP owns the live continuation/TC07 hypothesis investigation; this lane did not investigate or occupy those spans.",
+      "engineering_consequence": "A wait-isolation label does not establish actual responsiveness, and one favorable episode does not establish universal liveness or safe enactment of a late plan.",
+      "proposed_disposition": "PROVISIONAL_RETAIN_EXISTING_OWNER_WITH_INDEPENDENT_CONSUMER_EXAMINATION_PENDING",
+      "discriminator": "An independent actual-consumer examination must distinguish a waiting plan, the capacity to handle another obligation, and observed handling; coordinate the exact live owner with BWP.",
+      "smallest_warranted_action": "Keep the bounded forward evidence and separately qualified reverse inputs; route any concrete target interaction issue to root/BWP ownership without duplicate edits or trials here.",
+      "residual": "No hard deadline, universal fairness, future capacity, safe stale-plan enactment or whole-agent success. C130 remains distinct from C132’s rejection of prompt/workflow equivalence.",
+      "trigger": "A real current consumer proposes the specific operation below and the source guard holds: Same runtime, actor, task/version/episode, concurrent obligation, horizon, capacity, failure/resumption path and criterion. Selection must preserve relevant adverse events."
+    },
+    {
+      "role": "SOURCE_EXPOSED_RECEIVING_CONTRIBUTOR_NOT_ACCEPTING_AUDITOR",
+      "native_baseline": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+      "target_evidence_ceiling": "Direct written-owner inspection and qualified unchanged reuse. The earlier eight L3 unit cases prove only VALUE_VALIDATION behavior. No cold consumer or deployed memory runtime was observed in this lane.",
+      "independent_review_status": "REQUIRED_AND_PENDING_FOR_EVERY_CONSEQUENTIAL_ADEQUATE_EXISTING_OR_NO_CHANGE_DISPOSITION",
+      "no_product_defect_established_here": true,
+      "no_operative_adequacy_or_acceptance_claim": true,
+      "next_lawful_action": "Root must commission fresh independent adversarial examination of the consequential proposed disposition and its actual consumer interaction. Resolve a demonstrated gap at its existing native owner; otherwise retain a qualified no-change conclusion with its actual examined scope. This source-exposed author cannot provide that independent judgment.",
+      "horizon": "The next consequential receiving decision for the same object, claim, version and authorized purpose; revisit affected support on a material change. No date-based permanent adequacy.",
+      "id": "MEM-I10",
+      "title": "C130 assessment qualifies retained claim",
+      "source_evidence": [
+        {
+          "path": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/R18_SOURCE_ASSESSMENT.json",
+          "pointer": "/decisions/0",
+          "evidence_type": "RECEIVED_SCIENTIFIC_SOURCE_NOT_PRODUCT_EXECUTION"
+        },
+        {
+          "path": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/R18_CASE_RECONCILIATION.json",
+          "pointer": "",
+          "evidence_type": "RECEIVED_SCIENTIFIC_SOURCE_NOT_PRODUCT_EXECUTION"
+        },
+        {
+          "path": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/MEMORY_FRONTIER_OWNER.json",
+          "pointer": "/arguments/829",
+          "evidence_type": "RECEIVED_SCIENTIFIC_SOURCE_NOT_PRODUCT_EXECUTION"
+        }
+      ],
+      "scientific_operation": "An interpreted episode assessment reaches EAA030 curation, changes a retained generated claim from unverified to contradicted by the bounded check, and a later trial selector reads the serialized/reloaded qualification.",
+      "same_object_guard": "Matched task, actor, runtime/version, episode, horizon and relevant obligation; independent interpretation, retention purpose and actual future consumer. Absence throughout an interval requires adequate interval observation; a witnessed event supports only its narrower existential proposition.",
+      "contrary_control": "Blocked arrivals at two and four handled only after resumption at seven contradict the scoped responsiveness claim and change the later choice to revising wait configuration. Wrong bindings or no receiving curation do not realize this return.",
+      "adequate_alternative": "An adequate current direct check can qualify the claim without persistent memory; the assessment need never be retained.",
+      "native_owners": [
+        {
+          "repository_path": "skills/implementaudit/templates/PROTOCOL.md#Step-14-CONTINUITY_DECISION",
+          "evidence_receipt": "NATIVE_OWNER_EVIDENCE.json"
+        },
+        {
+          "repository_path": "skills/implementaudit/templates/PROTOCOL.md#lesson-lift",
+          "evidence_receipt": "NATIVE_OWNER_EVIDENCE.json"
+        },
+        {
+          "repository_path": "skills/implementaudit/references/phase-design.md#P4-17",
+          "evidence_receipt": "NATIVE_OWNER_EVIDENCE.json"
+        }
+      ],
+      "actual_written_control": "Continuity requires evidence and boundary; lesson-lift distinguishes observed activation from prevention and preserves a single canonical record. These are plausible actual receiving owners, not observed execution of this scientific case.",
+      "engineering_consequence": "The old demand that C130 originate the entire memory policy missed a legitimate partial examination-result input. Conversely, the assessment creates neither purpose nor action permission.",
+      "proposed_disposition": "PROVISIONAL_RETAIN_EXISTING_OWNER_WITH_INDEPENDENT_CONSUMER_EXAMINATION_PENDING",
+      "discriminator": "Independently observe a consumer receiving a contradicted generated claim and using its bounded assessment in the next decision without claiming authorization or general prevention.",
+      "smallest_warranted_action": "Keep the current r18 return and old forward boundaries. Any small native clarification should be selected only after independent observation of an actual qualification failure.",
+      "residual": "Finite analytical interface only; source serialization/hash equality supplies correspondence, not truth, independence, complete observation or deployed product behavior.",
+      "trigger": "A real current consumer proposes the specific operation below and the source guard holds: Matched task, actor, runtime/version, episode, horizon and relevant obligation; independent interpretation, retention purpose and actual future consumer. Absence throughout an interval requires adequate interval observation; a witnessed event supports only its narrower existential proposition."
+    },
+    {
+      "role": "SOURCE_EXPOSED_RECEIVING_CONTRIBUTOR_NOT_ACCEPTING_AUDITOR",
+      "native_baseline": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+      "target_evidence_ceiling": "Direct written-owner inspection and qualified unchanged reuse. The earlier eight L3 unit cases prove only VALUE_VALIDATION behavior. No cold consumer or deployed memory runtime was observed in this lane.",
+      "independent_review_status": "REQUIRED_AND_PENDING_FOR_EVERY_CONSEQUENTIAL_ADEQUATE_EXISTING_OR_NO_CHANGE_DISPOSITION",
+      "no_product_defect_established_here": true,
+      "no_operative_adequacy_or_acceptance_claim": true,
+      "next_lawful_action": "Root must commission fresh independent adversarial examination of the consequential proposed disposition and its actual consumer interaction. Resolve a demonstrated gap at its existing native owner; otherwise retain a qualified no-change conclusion with its actual examined scope. This source-exposed author cannot provide that independent judgment.",
+      "horizon": "The next consequential receiving decision for the same object, claim, version and authorized purpose; revisit affected support on a material change. No date-based permanent adequacy.",
+      "id": "MEM-I11",
+      "title": "C130 assessment changes selection eligibility",
+      "source_evidence": [
+        {
+          "path": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/R18_SOURCE_ASSESSMENT.json",
+          "pointer": "/decisions/1",
+          "evidence_type": "RECEIVED_SCIENTIFIC_SOURCE_NOT_PRODUCT_EXECUTION"
+        },
+        {
+          "path": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/R18_CASE_RECONCILIATION.json",
+          "pointer": "",
+          "evidence_type": "RECEIVED_SCIENTIFIC_SOURCE_NOT_PRODUCT_EXECUTION"
+        },
+        {
+          "path": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/MEMORY_FRONTIER_OWNER.json",
+          "pointer": "/arguments/830",
+          "evidence_type": "RECEIVED_SCIENTIFIC_SOURCE_NOT_PRODUCT_EXECUTION"
+        }
+      ],
+      "scientific_operation": "An independently specified EAA031 policy receives matched assessment cues. Four ordinary current episodes and a rare adverse one remain eligible with statuses; the later queue selects the rare adverse episode. Unknown/old-context entries lose current eligibility while origins remain.",
+      "same_object_guard": "Same scoped assessment and actual episode plus independent current consumer, relevance/validity policy, retention duties and cost of losing contrary evidence.",
+      "contrary_control": "Without the matched assessment no checked eligibility is manufactured. Frequency imbalance does not delete the rare witness. Old-context retirement does not change the truth of the prior retrospective assessment.",
+      "adequate_alternative": "No persistent store, a short fixed context or adequate direct current check; the scheduler requires no forgetting policy.",
+      "native_owners": [
+        {
+          "repository_path": "skills/implementaudit/references/lean-operating-discipline.md#retirement",
+          "evidence_receipt": "NATIVE_OWNER_EVIDENCE.json"
+        },
+        {
+          "repository_path": "skills/implementaudit/templates/PROTOCOL.md#Step-14-CONTINUITY_DECISION",
+          "evidence_receipt": "NATIVE_OWNER_EVIDENCE.json"
+        },
+        {
+          "repository_path": "skills/implementaudit/references/plan-lifecycle.md#context-capsule-and-selective-invalidation",
+          "evidence_receipt": "NATIVE_OWNER_EVIDENCE.json"
+        }
+      ],
+      "actual_written_control": "Existing retirement/continuity owners require purpose, evidence, current applicability and surviving duties. Selection and storage remain distinct operations.",
+      "engineering_consequence": "A real examination can supply a selection cue without creating its purpose, access rights, deletion authority, action permission or universally optimal policy.",
+      "proposed_disposition": "PROVISIONAL_RETAIN_EXISTING_OWNER_WITH_INDEPENDENT_CONSUMER_EXAMINATION_PENDING",
+      "discriminator": "Independently observe eligibility and the later queue action on a mixed record set containing rare adverse, unknown and old-context cases, preserving their original warrants.",
+      "smallest_warranted_action": "Preserve r18’s separately adjudicated EAA031 return; if a native ambiguity is shown, clarify the existing purpose/current-validity receiving step without imposing a general memory mechanism.",
+      "residual": "No generally correct forgetting, learned memory optimization, privacy authorization, comprehensive responsiveness or independent acceptance follows from the finite source case.",
+      "trigger": "A real current consumer proposes the specific operation below and the source guard holds: Same scoped assessment and actual episode plus independent current consumer, relevance/validity policy, retention duties and cost of losing contrary evidence."
+    },
+    {
+      "role": "SOURCE_EXPOSED_RECEIVING_CONTRIBUTOR_NOT_ACCEPTING_AUDITOR",
+      "native_baseline": "0fd508bff44abfcbf1056b5bb717192c32768ece",
+      "target_evidence_ceiling": "Direct written-owner inspection and qualified unchanged reuse. The earlier eight L3 unit cases prove only VALUE_VALIDATION behavior. No cold consumer or deployed memory runtime was observed in this lane.",
+      "independent_review_status": "REQUIRED_AND_PENDING_FOR_EVERY_CONSEQUENTIAL_ADEQUATE_EXISTING_OR_NO_CHANGE_DISPOSITION",
+      "no_product_defect_established_here": true,
+      "no_operative_adequacy_or_acceptance_claim": true,
+      "next_lawful_action": "Root must commission fresh independent adversarial examination of the consequential proposed disposition and its actual consumer interaction. Resolve a demonstrated gap at its existing native owner; otherwise retain a qualified no-change conclusion with its actual examined scope. This source-exposed author cannot provide that independent judgment.",
+      "horizon": "The next consequential receiving decision for the same object, claim, version and authorized purpose; revisit affected support on a material change. No date-based permanent adequacy.",
+      "id": "MEM-I12",
+      "title": "Current projection, higher-order composition and research horizons",
+      "source_evidence": [
+        {
+          "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/memory/PROJECTION_RECONCILIATION.json",
+          "pointer": "",
+          "evidence_type": "CONTRIBUTOR_RECEIPT_OR_SAVED_SOURCE_RESULT"
+        },
+        {
+          "path": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/current/EVOLVED_AMA_COMPOSITION_MODEL.json",
+          "pointer": "",
+          "evidence_type": "RECEIVED_SCIENTIFIC_SOURCE_NOT_PRODUCT_EXECUTION"
+        },
+        {
+          "path": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/R15_INTEGRATION_OWNER.json",
+          "pointer": "",
+          "evidence_type": "RECEIVED_SCIENTIFIC_SOURCE_NOT_PRODUCT_EXECUTION"
+        },
+        {
+          "path": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/R16_INTEGRATION_OWNER.json",
+          "pointer": "",
+          "evidence_type": "RECEIVED_SCIENTIFIC_SOURCE_NOT_PRODUCT_EXECUTION"
+        }
+      ],
+      "scientific_operation": "831 current projections preserve all source guards and alternatives. Qualified assemblies, fourteen reverse annotations and sixteen fixed-operation limits reconcile history with current operations. Memory-related edges participate in feedback and selective invalidation, not a universal serial pipeline.",
+      "same_object_guard": "Same beneficiary, principal, action, configuration and acceptance claim for composition; compatible epochs, shared resource feasibility, actual current consumers and authorized transitions must be established together.",
+      "contrary_control": "Pairwise relations can have an empty joint intersection; authentic records can concern incompatible epochs; individually feasible loads can exceed a shared budget. A lineage match is not a completed joint acceptance.",
+      "adequate_alternative": "A direct adequate route or current external record can omit optional memory. Reuse only unchanged support within its previously qualified scope; reopen the affected claim on material changes.",
+      "native_owners": [
+        {
+          "repository_path": "skills/implementaudit/references/planning-depth.md#engineering-value-admission",
+          "evidence_receipt": "NATIVE_OWNER_EVIDENCE.json"
+        },
+        {
+          "repository_path": "skills/implementaudit/references/phase-design.md#P4-17",
+          "evidence_receipt": "NATIVE_OWNER_EVIDENCE.json"
+        },
+        {
+          "repository_path": "skills/implementaudit/references/plan-lifecycle.md#context-capsule-and-selective-invalidation",
+          "evidence_receipt": "NATIVE_OWNER_EVIDENCE.json"
+        },
+        {
+          "repository_path": "skills/implementaudit/references/transcript-contract.md#evidential-support",
+          "evidence_receipt": "NATIVE_OWNER_EVIDENCE.json"
+        }
+      ],
+      "actual_written_control": "Existing engineering-value and lifecycle owners require actual consumer, protected consequence, alternatives, joint claim scope and affected-only revalidation.",
+      "engineering_consequence": "Counting all positive directions, preserved bytes or local results cannot establish whole-configuration benefit, semantic sufficiency, independent review or every native consumer’s adequacy.",
+      "proposed_disposition": "PROVISIONAL_RETAIN_EXISTING_OWNER_WITH_INDEPENDENT_CONSUMER_EXAMINATION_PENDING",
+      "discriminator": "Fresh independent challenge must trace each consequential adequate-existing/no-change disposition to the actual owner and consumer. Root’s two limited advisory observations cannot clear the 72 general-guidance L3 rows.",
+      "smallest_warranted_action": "Retain the coherent current source accounting and pending independent target review separately. Do not turn a source matrix or receipt seal into an accepting product control.",
+      "residual": "C119 evolved-family benefit and C120 historical whole-method benefit remain distinct research-only horizons. General learning quality, comparative field benefit and changed installed consumers are unqualified.",
+      "trigger": "A real current consumer proposes the specific operation below and the source guard holds: Same beneficiary, principal, action, configuration and acceptance claim for composition; compatible epochs, shared resource feasibility, actual current consumers and authorized transitions must be established together."
+    }
+  ],
+  "root_correction": {
+    "id": "AMA-CORR-001",
+    "author": "/root",
+    "predecessor_path": "records/synthesis/memory/INTERFACE_ASSESSMENT.json",
+    "predecessor_sha256": "5fe7ea04b40a430480d4cfe89540a3bd8359cdafbc720e98cb5506f4207e1be3",
+    "pointer": "/interfaces/7/engineering_consequence",
+    "independent_finding_author": "/root/ama_independent_eaose_challenge",
+    "status": "CORRECTED_PENDING_INDEPENDENT_VERIFICATION"
+  }
+}

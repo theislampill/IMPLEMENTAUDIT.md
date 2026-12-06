@@ -1,0 +1,17 @@
+{
+  "scientific_region_matches_original_digest": true,
+  "all69_original_rows_equal": true,
+  "all69_current_full_rows_equal_git_source": true,
+  "current_disposition_counts": {
+    "CONDITIONAL_SPECIALIST_METHOD_NO_NEW_IMPLEMENTATION": 21,
+    "IMPLEMENTED_SHARED_OWNER_CLARIFICATION": 22,
+    "PRESERVE_EXISTING_NATIVE_MECHANISM": 26
+  },
+  "incident24_display_set_exact": true,
+  "publication_part1_full_core_prefix": true,
+  "publication_part2_full_core_suffix": true,
+  "publication_parts_retained_link_definitions": true,
+  "execution_display69rows": true,
+  "all_publication_under60000chars": true,
+  "execution_splits_all69rows_exact": true
+}

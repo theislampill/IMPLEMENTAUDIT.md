@@ -1,0 +1,383 @@
+{
+  "status": "SEALED_COMPLETE_ASSIGNED_SOURCE_RECEIVING_PROVISIONAL_TARGET_ANALYSIS",
+  "time_utc": "2026-12-05T21:42:31.315894+00:00",
+  "author": "/root/ama_l1_receiving",
+  "independent_acceptance": false,
+  "required_next_review": "Fresh independent adversarial challenge of every consequential adequate-existing/NO_CHANGE disposition before acceptance; this contributor does not provide it.",
+  "scope": {
+    "profiles": 54,
+    "groups": 32,
+    "bundles": 16,
+    "configurations": 15,
+    "novelty_rejections": 21,
+    "question_annotation_tails": 16
+  },
+  "read_scope_limit": "Exact bounded scope in READ_MASK.json; no fresh full directional ledger, root-owned cores/bridges/rules/reviews, empirical replay or neutral observation access.",
+  "remaining_substantive_gap_in_assigned_scope": null,
+  "source_files": [
+    {
+      "key": "P",
+      "path": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/current/EVOLVED_AMA_SEMANTIC_PROFILES_AND_RULES.json",
+      "sha256": "0187d5c2f0dfd5b9c7ddc1b328c948a8dc962e7af0b6d55ee477f123673870fe",
+      "bytes": 2166942
+    },
+    {
+      "key": "G",
+      "path": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/current/EVOLVED_AMA_CONVERGENCE_AND_COMPOSITION_CLUSTERS.json",
+      "sha256": "1fc70a7ab9ced980b4ce0becd5c6b23a65954a658c29dc3e13971ef00928befc",
+      "bytes": 1932723
+    },
+    {
+      "key": "C",
+      "path": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/current/EVOLVED_AMA_ALTERNATIVE_CONFIGURATIONS.json",
+      "sha256": "e0081bcd82c6397013e05a94cf34853b9347b5ce6eac8f70698120a60b93141b",
+      "bytes": 323475
+    },
+    {
+      "key": "N",
+      "path": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/current/EVOLVED_AMA_COMPOSITION_INDUCED_PROPERTY_LEDGER.json",
+      "sha256": "3248b6aadd27e4d1de36eb383059f02c150915d2c9a6c58f2282023a05be41ca",
+      "bytes": 776161
+    },
+    {
+      "key": "Q",
+      "path": "/workspace/scratch/4fdb81a8da46/ama-sources/S/expanded/AMA_S_R18_A002_WHOLE_AUTHOR/AMA-S-r18_a002/current/EVOLVED_AMA_COMPOSITION_QUESTION_ADJUDICATION.json",
+      "sha256": "d51327f2e497d5c8ab3ebe4c487dcc47fce2f4126894de2c8aded1cbee2e22a1",
+      "bytes": 286257
+    }
+  ],
+  "files": [
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/groups/REPORT.md",
+      "bytes": 24841,
+      "sha256": "c48e56007b7e9ba09a6620daa757b8a195ee17f89f7713bcf880b014305bd958"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/groups/GROUP-DISPOSITIONS.json",
+      "bytes": 1040093,
+      "sha256": "6cef11b9dbadb4c17ba14e176252fd3cfa6ca7e760987a8d607665bf4f9baed1"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/groups/GROUP-DISPOSITIONS.md",
+      "bytes": 8466,
+      "sha256": "d625f3aac2168ac755825d7e63088a611bd96dbc17654fd926c67614effbe40a"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/groups/READ_MASK.json",
+      "bytes": 13547,
+      "sha256": "d86fd62458e232d68562ce54843f2fd50bbb27a458960e2499ea81d376a5fcce"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/groups/QUESTION-ANNOTATION-RECEIPT.json",
+      "bytes": 262727,
+      "sha256": "e0731ad9a7340edeef78f3c9dbf6d2bbb6f3de6d4028b449fbe8703228158ca0"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/groups/COMPOSITION-RECEIVING.json",
+      "bytes": 447834,
+      "sha256": "5435c096b0d6749cbd4b5e10fc391ce490b482b44ecf091cc7b626011b5d2862"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/groups/NATIVE-OWNER-EVIDENCE.json",
+      "bytes": 23590,
+      "sha256": "c5bb25500e31310048655d1562bf57c1ba9158b7f6e7e8a688a8049277f9ee2c"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/groups/SCOPED-SOURCE.json",
+      "bytes": 5554865,
+      "sha256": "08343fff7308455ad59a69e9e550ffea49f57d196678a1fd73d32a29592f4d8a"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/groups/UNIQUE-PROSE-OCCURRENCE-MAP.json",
+      "bytes": 1035806,
+      "sha256": "3df42df4d806c7d66bc47b38c47e91b0ec56d8eb751a3fd0b9cab04519834da2"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/groups/UNIQUE-READER-MANIFEST.json",
+      "bytes": 1793,
+      "sha256": "bff86d28897543a7bf0aa514b4d67d206cf2fe7a1e1b6c764a1e152ebe01f411"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/groups/STRUCTURAL-VALUES.json",
+      "bytes": 9526872,
+      "sha256": "3f9a8700a81e382bbbfa10ed93cf6ff31be38ccf5003fa10d697479642fb7868"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/groups/STRUCTURE-VERIFICATION.json",
+      "bytes": 16739,
+      "sha256": "c6f20323a9dae14ce0c8b5366c84b85dbd57f457612e5b6bbd93ceb43baf94f5"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/groups/FINAL-CORRESPONDENCE-VERIFICATION.json",
+      "bytes": 11207,
+      "sha256": "49b514f4d8ecb17c4f1a2fc8eac103f64fecc75e7659ac917e33c10d590acc86"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/groups/TYPED-MEANINGS.json",
+      "bytes": 406454,
+      "sha256": "5e7cf171e71a0ef189fb044edd32706cb878d9eeab638c2bb08349149f075e61"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/groups/SHORT-VALUES-RECEIPT.json",
+      "bytes": 66122,
+      "sha256": "9066ac5254b7b236b122a1be2149079c56b6f80c440df5702611dac5937a511a"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/groups/READ-PROGRESS.json",
+      "bytes": 6595,
+      "sha256": "5fe98560c3d05d02e7d7651fdb8674090ece07d2df7dcce3d71d1cdc0b01cdd7"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/groups/FACTORED-SOURCE.json",
+      "bytes": 1691651,
+      "sha256": "22ce94852d879be7b6fe1ec60c42aef74a2085584dce495d3090a3221ae5ee11"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/groups/EXACT-TEXT-OCCURRENCES.json",
+      "bytes": 973274,
+      "sha256": "a57de5622a1e9900618d00edc81767b50cbec2cbfcfbea4c65bae3a1e68789f0"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/groups/EXACT-OBJECT-OCCURRENCES.json",
+      "bytes": 443574,
+      "sha256": "cff21b7c98ed74f661a7a48270404e5ad8e0598aadedae241c4a962575bbb02c"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/groups/MECHANICAL-REFERENCES.json",
+      "bytes": 2924856,
+      "sha256": "f82f9666c9550755d0938a89f07c0a8b5fb47dc18e31a4dc5297152daf3519ee"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/groups/SOURCE-MANIFEST.json",
+      "bytes": 1626,
+      "sha256": "e8641a0bf501f5b098af4cb559015509e24409d4a5546ea95c1691bd710eab0b"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/groups/prepare_receiving.py",
+      "bytes": 7650,
+      "sha256": "920fa03f1c7488c45752389fccfb0b3f82d60992f16d0535811aafc01c0a52e4"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/groups/prepare_unique_reader.py",
+      "bytes": 4091,
+      "sha256": "e52d5dc3bf32aeacc95ecb4790d0c7a8a7810e61e2cd903f44084815a7f0a501"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/groups/prepare_structure_receipt.py",
+      "bytes": 7210,
+      "sha256": "54a32de52bafddb46ad73325f329aa4246bb31739894d7ea823dbcf81d39ac87"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/groups/build_dispositions.py",
+      "bytes": 57642,
+      "sha256": "2f05a6395c95f83e3b8484c057437f8d688c9fd20a2c3e121fddea94bd5c3ee8"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/groups/finish_receiving.py",
+      "bytes": 20278,
+      "sha256": "06eda11f5ee88b2fba337109a641f489dae4a87ec2f31b5d5ba643ddc9d84a8c"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/groups/view-001.txt",
+      "bytes": 16960,
+      "sha256": "22cc3e457988faa7ee9a847c19350272bc58f4c55cbb17d1fc8e3849fa91029c"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/groups/view-002.txt",
+      "bytes": 17005,
+      "sha256": "d347eacd4638ca5c47b02209fd5d04a82624099a790e509100975d09e7612b98"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/groups/view-003.txt",
+      "bytes": 16735,
+      "sha256": "af70aa757320eb7a3ada4bb2d32ebb9b29e3a7f2f5079670e308b565b1e569d6"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/groups/view-004.txt",
+      "bytes": 16938,
+      "sha256": "c43ff55f27d91fe6bc6a2274751f7cabb2c5305be7a9d0bcd1e51218361f79f3"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/groups/view-005.txt",
+      "bytes": 16963,
+      "sha256": "74dfacaa43a4c56aa3195d6a639f74151e584088b855c977d2813adc2573d0e2"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/groups/view-006.txt",
+      "bytes": 16999,
+      "sha256": "14f7b52cf8b15e66a909d001502b676abddc01aef74daea3dab7acf2dedbbbbd"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/groups/unique-001.txt",
+      "bytes": 17358,
+      "sha256": "95103cdca4a300fbc858fef2e7293273bab16ff98c08fcff04b777c4cfaa67d2"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/groups/unique-002.txt",
+      "bytes": 17173,
+      "sha256": "3fd52cc3f89310f0e337dd7ab4f30c4ead2e208b908ede45bb3628e24ec97f97"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/groups/unique-003.txt",
+      "bytes": 17206,
+      "sha256": "02f27b182395f4b6bfc2dd2c4ba1ee45f36b9812a0ba46326885a9d470943c9c"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/groups/unique-004.txt",
+      "bytes": 17378,
+      "sha256": "6b41a98edf25879b8b5c5f09833c24c92c2a51c195e86ae6df120e40af9bc241"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/groups/unique-005.txt",
+      "bytes": 17383,
+      "sha256": "a48797fcd99415ca58213dee29755041435392330c4119b236d4bdf162e208de"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/groups/unique-006.txt",
+      "bytes": 17325,
+      "sha256": "4aa9d1f142cd5daebd4d328211a8c3bbcd83b1a0d989aba6b3d6188a9bfbc3cd"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/groups/unique-007.txt",
+      "bytes": 17294,
+      "sha256": "16289df401b66b3e3b3e21df7939dc8a22b77dc59003b1e52133a1914db1ad50"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/groups/unique-008.txt",
+      "bytes": 17173,
+      "sha256": "9169162906cfad46698ae9f997259584db4048a968c862e34621e336abb40fdf"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/groups/unique-009.txt",
+      "bytes": 17395,
+      "sha256": "9f33f4c0c424c54b5ff0cda8c1923d551f77ac4a0ce043ab188b3468dc71a0f6"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/groups/unique-010.txt",
+      "bytes": 17397,
+      "sha256": "2e8c92cbfdbbd3c170ad82e6c7e4cd369f63e2d620019cd03809ac3782438a7a"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/groups/unique-011.txt",
+      "bytes": 17376,
+      "sha256": "8d7b3c97f1da6952bdd9f2e5da61c86a1b33cd7ddf9a28277a4fbc74f401f8b3"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/groups/unique-012.txt",
+      "bytes": 17161,
+      "sha256": "932e9d011d2fdf05d15a21b5d5143b23eba5f6c1ad312bee610b7c320f43bb55"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/groups/unique-013.txt",
+      "bytes": 17183,
+      "sha256": "b2d7f239d62c1d6665c4558b544b88947b6469161524781a1c3fd2bff61cb8e0"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/groups/unique-014.txt",
+      "bytes": 17460,
+      "sha256": "87806860734610ee08e193cb175de355be65461ddd9d9aa94fccf0c4a1255b92"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/groups/unique-015.txt",
+      "bytes": 17482,
+      "sha256": "40f1e4dea30f4e85e282779e94f18035a49fb64b9b85e35bed34b716813be1ff"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/groups/unique-016.txt",
+      "bytes": 17420,
+      "sha256": "785181c183f9373e1c97cd4ef441e3fe8f4d7f0c94dc3546dc72c51087c5f85c"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/groups/unique-017.txt",
+      "bytes": 17492,
+      "sha256": "eec37f367792394f3c813cc4a8069c628e45cf92bedc42f2eed926f8145493b4"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/groups/unique-018.txt",
+      "bytes": 17448,
+      "sha256": "51cfce18a3fc6cfd753944a5ccd749f910370c28cdd13e895fb2e921a1b22ddf"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/groups/unique-019.txt",
+      "bytes": 17406,
+      "sha256": "69078b1451de1c30254e0c3150149f0bd44d1d180bd1a26076e4cbc9a4c559b0"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/groups/unique-020.txt",
+      "bytes": 17309,
+      "sha256": "b8d840e0e9f75c62af21c2f9c44f0a7538346942f0a4151c1a357b0136d4f77d"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/groups/unique-021.txt",
+      "bytes": 17290,
+      "sha256": "11a537ac131f7f62b5f30f154059ddf3fb4f16e55ffc93eb33f494a74a278d61"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/groups/unique-022.txt",
+      "bytes": 17267,
+      "sha256": "6409eeb49dd555a03efca7ee41beb4f8a087fc8bcdaf2f5b95ea3e3c306aeb67"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/groups/unique-023.txt",
+      "bytes": 17197,
+      "sha256": "194486026ebd5a551cd8527c14c9a2f7e8219bf1030e1e08ab8a8af1e6bcc732"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/groups/unique-024.txt",
+      "bytes": 17483,
+      "sha256": "98afea5972b43bc83ff5d9adb24cc294e8e8eba129c0d81d86936edc32dc11f5"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/groups/unique-025.txt",
+      "bytes": 17269,
+      "sha256": "24d165d233a11e3955cada993eac659b5c0067ec96ca9260962c645590f6865c"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/groups/unique-026.txt",
+      "bytes": 17431,
+      "sha256": "a24c103755cea0eb0b7a0d53f8666758708d0c293ef6fb0bb0d2a3857acf7010"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/groups/unique-027.txt",
+      "bytes": 17448,
+      "sha256": "aad2abd5e42a28a0a7df03b75d82b9fd08220a8dbe41f9cc29bfeba22f7c972e"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/groups/unique-028.txt",
+      "bytes": 17458,
+      "sha256": "f914f48cd5ccb122bc45e2377b44c7c64a9f1982fab14d1d6282f241874f1e9a"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/groups/unique-029.txt",
+      "bytes": 991,
+      "sha256": "9eb91eab542ae1a78f6794ad104b3996c70f12b722902353fd41457a5657f2a3"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/groups/structure-001.txt",
+      "bytes": 16963,
+      "sha256": "a1bcd0e3b9be96156d7b8a6cb201a807743c6053d8a28eec0afd25b03caf101f"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/groups/structure-002.txt",
+      "bytes": 16941,
+      "sha256": "fe612a5a482eac990fec23ed3b76b6464e538ba51f735fa6ddf895760499a816"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/groups/structure-003.txt",
+      "bytes": 17000,
+      "sha256": "034383a8390d3f82d115b7ef26de3362062d478c5b28532e67ee99cd19cbbaee"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/groups/structure-004.txt",
+      "bytes": 15833,
+      "sha256": "3acb9987082a05722b9702e109e946e90dcf8773ca405c53e989fac508046be8"
+    },
+    {
+      "path": "/workspace/scratch/4fdb81a8da46/records/synthesis/groups/typed-values.txt",
+      "bytes": 16674,
+      "sha256": "d551dd7cf1539e6f2b665bfb845d7e21d1aecf22227a16bb05e0b4f5604e60b9"
+    }
+  ],
+  "read_view_hashes_verified": true,
+  "mutation_scope": "Only own records/synthesis/groups. No source/product/GitHub changes."
+}

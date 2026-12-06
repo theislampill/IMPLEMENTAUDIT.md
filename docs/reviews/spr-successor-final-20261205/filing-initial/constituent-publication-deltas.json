@@ -1,0 +1,293 @@
+[
+  {
+    "issue": 337,
+    "name": "PUBLICATION-01-governing-part-1.md",
+    "source_sha256": "d0edb5d064b96f59c0bc64f073b7483ab58d17a6218d911066d5314bb112af56",
+    "published_sha256": "d0edb5d064b96f59c0bc64f073b7483ab58d17a6218d911066d5314bb112af56",
+    "source_bytes": 49396,
+    "published_bytes": 49396,
+    "delta": []
+  },
+  {
+    "issue": 337,
+    "name": "PUBLICATION-02-governing-part-2.md",
+    "source_sha256": "0adf330deba1bccdb37143c7d8823f794e2e40091f1b5da1bc40f6e1fe329831",
+    "published_sha256": "0adf330deba1bccdb37143c7d8823f794e2e40091f1b5da1bc40f6e1fe329831",
+    "source_bytes": 36625,
+    "published_bytes": 36625,
+    "delta": []
+  },
+  {
+    "issue": 337,
+    "name": "PUBLICATION-03-complete-scientific-annex.md",
+    "source_sha256": "dca8b13e029a4258036b8fac93979a3d71ffbe2dfbb9147c0358a91d99e2ec8e",
+    "published_sha256": "dca8b13e029a4258036b8fac93979a3d71ffbe2dfbb9147c0358a91d99e2ec8e",
+    "source_bytes": 39908,
+    "published_bytes": 39908,
+    "delta": []
+  },
+  {
+    "issue": 337,
+    "name": "PUBLICATION-04-01-current-dispositions.md",
+    "source_sha256": "feec7f2ec2a2cd7e73b42c1c876934ea3d484ec3d47107fa82e0e8308f1b2d0b",
+    "published_sha256": "feec7f2ec2a2cd7e73b42c1c876934ea3d484ec3d47107fa82e0e8308f1b2d0b",
+    "source_bytes": 53356,
+    "published_bytes": 53356,
+    "delta": []
+  },
+  {
+    "issue": 337,
+    "name": "PUBLICATION-04-02-current-dispositions.md",
+    "source_sha256": "0faef43a6db5fe48e7663c96fb9f33e2c8ca30dc62ec678a8c483dc2420366eb",
+    "published_sha256": "0faef43a6db5fe48e7663c96fb9f33e2c8ca30dc62ec678a8c483dc2420366eb",
+    "source_bytes": 53470,
+    "published_bytes": 53470,
+    "delta": []
+  },
+  {
+    "issue": 337,
+    "name": "PUBLICATION-04-03-current-dispositions.md",
+    "source_sha256": "569ae80fe2c246039ffbd026f289fa81d9cb54a4fa3476a2f262f8dc8cc025b3",
+    "published_sha256": "569ae80fe2c246039ffbd026f289fa81d9cb54a4fa3476a2f262f8dc8cc025b3",
+    "source_bytes": 54119,
+    "published_bytes": 54119,
+    "delta": []
+  },
+  {
+    "issue": 337,
+    "name": "PUBLICATION-04-04-current-dispositions.md",
+    "source_sha256": "a8a654b2f9f1d5801d59e997299d1e5fcf78d6d4165aa101571a32a43f76a9ac",
+    "published_sha256": "a8a654b2f9f1d5801d59e997299d1e5fcf78d6d4165aa101571a32a43f76a9ac",
+    "source_bytes": 41221,
+    "published_bytes": 41221,
+    "delta": []
+  },
+  {
+    "issue": 338,
+    "name": "SPR-L2-Specification-Part1.md",
+    "source_sha256": "c6f73cb4f8c218597f1757c6b9f11ac0f3be6f1b4bd99f184456bffda94cb60d",
+    "published_sha256": "17387b6a752b9b36afe2d0ac41cc2d4848b69044b241b9bd34197c35e0e542b5",
+    "source_bytes": 53705,
+    "published_bytes": 53984,
+    "delta": [
+      {
+        "tag": "replace",
+        "original": "**Version: SPR-L2-2026-12-05-r5, documentary reconstitution. Intended initial issue state: OPEN.** R-0047 is the intended SPR-L2 identifier pending the publisher's actual authoritative allocation and readback. This is a complete, independently executable and separately accountable Programming Language Theory engineering order. It preserves the existing commissioned SPR implementation and qualification; it does not start another scientific or implementation campaign.\n",
+        "published": "**Version: SPR-L2-2026-12-05-r5, documentary reconstitution. Intended initial issue state: OPEN.** R-0047 is the SPR-L2 identifier allocated by this authorized OPEN filing; complete filing and registry readback are recorded separately. This is a complete, independently executable and separately accountable Programming Language Theory engineering order. It preserves the existing commissioned SPR implementation and qualification; it does not start another scientific or implementation campaign.\n"
+      },
+      {
+        "tag": "replace",
+        "original": "The complete combined governing subject was SPR-2026-12-04-v5: **321,660 UTF-8 bytes**, SHA-256 `58200fe222ac7a6e7055983a7262bcf8335ce0bf8de520fdf8f1fa341e49eac1`. It consisted of both governing parts and all four binding annexes, with actual independent technical/depth/recipient verdicts and final filing/readback. It was incorrectly carried under SSD's R-002D/#308. This constituent, [SPR-L1]({{SPR_L1_ISSUE_URL}}) and [SPR-L3]({{SPR_L3_ISSUE_URL}}) restore proper SPR accountability. The original records, provenance, amendments, adverse results, reviews, implementation and qualification are retained in [exact historical custody][archive]. The combined undertaking's original scope is preserved; its misplaced filing is superseded within the new SPR records. R-002D remains SSD-L1, never a SPR identifier or a superseded SSD undertaking.\n",
+        "published": "The complete combined governing subject was SPR-2026-12-04-v5: **321,660 UTF-8 bytes**, SHA-256 `58200fe222ac7a6e7055983a7262bcf8335ce0bf8de520fdf8f1fa341e49eac1`. It consisted of both governing parts and all four binding annexes, with actual independent technical/depth/recipient verdicts and final filing/readback. It was incorrectly carried under SSD's R-002D/#308. This constituent, [SPR-L1](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/337) and [SPR-L3](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339) restore proper SPR accountability. The original records, provenance, amendments, adverse results, reviews, implementation and qualification are retained in [exact historical custody][archive]. The combined undertaking's original scope is preserved; its misplaced filing is superseded within the new SPR records. R-002D remains SSD-L1, never a SPR identifier or a superseded SSD undertaking.\n"
+      },
+      {
+        "tag": "replace",
+        "original": "The [complete L2 scientific annex]({{SPR_L2_ANNEX_URL}}) retains **all 69 original rows** and their `/properties/N` identities. It is read with this engineering specification and the exact original guarded records; it is not an abbreviated substitute for them. Its contiguous four scientific sections are exactly **55,578 UTF-8 bytes**, SHA-256 **`2b849187b62c4b1ea83b6b278c2b4a808522cf16514ca2f4a02d6169348c6497`**. That digest begins at `## 1. Admission, representation, meaning and bounded resource contracts` and ends after the C0310 row and following blank line. It includes headings and table headers; it is not a row-only digest.\n",
+        "published": "The [complete L2 scientific annex](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/338#issuecomment-7441265907) retains **all 69 original rows** and their `/properties/N` identities. It is read with this engineering specification and the exact original guarded records; it is not an abbreviated substitute for them. Its contiguous four scientific sections are exactly **55,578 UTF-8 bytes**, SHA-256 **`2b849187b62c4b1ea83b6b278c2b4a808522cf16514ca2f4a02d6169348c6497`**. That digest begins at `## 1. Admission, representation, meaning and bounded resource contracts` and ends after the C0310 row and following blank line. It includes headings and table headers; it is not a row-only digest.\n"
+      },
+      {
+        "tag": "replace",
+        "original": "L3 is the sole documentary custodian of the [full shared annex]({{SPR_L3_SHARED_ANNEX_URL}}), [responsibility allocation]({{SPR_L3_SHARED_ALLOCATION_URL}}), combined historical provenance and whole-result composition record. That custody creates no fourth work order and does not move all science or native writes into L3. L2 owns its PLT technical premise and actual PLT receiving obligation; L1 and L3 retain theirs. A direction has its own source contribution, receiving field, guard and strength. Reverse directions require their own argument and are not inferred by reversing an arrow. One actual native owner writes a shared span; shared evidence is counted once while each constituent has its own accepting act.\n",
+        "published": "L3 is the sole documentary custodian of the [full shared annex](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339#issuecomment-7441327966), [responsibility allocation](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339#issuecomment-7441301591), combined historical provenance and whole-result composition record. That custody creates no fourth work order and does not move all science or native writes into L3. L2 owns its PLT technical premise and actual PLT receiving obligation; L1 and L3 retain theirs. A direction has its own source contribution, receiving field, guard and strength. Reverse directions require their own argument and are not inferred by reversing an arrow. One actual native owner writes a shared span; shared evidence is counted once while each constituent has its own accepting act.\n"
+      }
+    ]
+  },
+  {
+    "issue": 338,
+    "name": "SPR-L2-Specification-Part2.md",
+    "source_sha256": "00877b89c2c10e6cf80d195ad1d6eed63e90aefa95ae0db14e228a61c0b40a2b",
+    "published_sha256": "00877b89c2c10e6cf80d195ad1d6eed63e90aefa95ae0db14e228a61c0b40a2b",
+    "source_bytes": 32511,
+    "published_bytes": 32511,
+    "delta": []
+  },
+  {
+    "issue": 338,
+    "name": "SPR-L2-Scientific-Annex.md",
+    "source_sha256": "880177c3ac2989e33f782851d0f4288c7b9c3b9aec956b1d478310fdd7b6733a",
+    "published_sha256": "880177c3ac2989e33f782851d0f4288c7b9c3b9aec956b1d478310fdd7b6733a",
+    "source_bytes": 57638,
+    "published_bytes": 57638,
+    "delta": []
+  },
+  {
+    "issue": 338,
+    "name": "SPR-L2-Current-Execution-Part1.md",
+    "source_sha256": "cce3a1804e5ce84500b50096ebfb77d9e86828cd1aa9d7b9100749e3093f35c7",
+    "published_sha256": "cce3a1804e5ce84500b50096ebfb77d9e86828cd1aa9d7b9100749e3093f35c7",
+    "source_bytes": 42023,
+    "published_bytes": 42023,
+    "delta": []
+  },
+  {
+    "issue": 338,
+    "name": "SPR-L2-Current-Execution-Part2.md",
+    "source_sha256": "2b513251841f75e4794e009069856a3fe828b6c4540e241b7d2d890546c7e54d",
+    "published_sha256": "2b513251841f75e4794e009069856a3fe828b6c4540e241b7d2d890546c7e54d",
+    "source_bytes": 26070,
+    "published_bytes": 26070,
+    "delta": []
+  },
+  {
+    "issue": 338,
+    "name": "SPR-L2-Depth-Comparison.md",
+    "source_sha256": "73a7a8f332faae4afb66939de946f69524c3693f1adbb4457479961e30eca9a1",
+    "published_sha256": "73a7a8f332faae4afb66939de946f69524c3693f1adbb4457479961e30eca9a1",
+    "source_bytes": 18802,
+    "published_bytes": 18802,
+    "delta": []
+  },
+  {
+    "issue": 339,
+    "name": "PUBLICATION-01-governing-part-1.md",
+    "source_sha256": "164130a85cc7e68040f5cc7b2c68c6e6dadbefc968e7b9d8f926691c44b68605",
+    "published_sha256": "6857cb5e216be5e4f5927fd9a6e87f6834e9a56ef5424cb2d36361c3ea054a24",
+    "source_bytes": 57358,
+    "published_bytes": 57941,
+    "delta": [
+      {
+        "tag": "replace",
+        "original": "**Current individual specification — documentary recovery version r1, 5 December 2026.** This is a complete independently executable engineering order, continued in [Part 2]({{SPR_L3_PART2}}), with the binding full scientific/current-action/shared-synthesis annexes indexed below. It reconstitutes the individual document after a temporary-file loss; its new bytes require actual independent review. It does not claim identity with lost v4 or inherit that version's byte-bound PASS. The exact original scientific content, combined commission, implemented product and qualified evidence remain preserved. R-0048 is the proposed identifier until the publisher binds actual authoritative allocation and GitHub readback. This drafting note must be replaced with actual filing facts before publication, without backdating creation or acceptance.\n",
+        "published": "**Current individual specification — documentary recovery version r1, 5 December 2026.** This is a complete independently executable engineering order, continued in [Part 2](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339#issuecomment-7441298209), with the binding full scientific/current-action/shared-synthesis annexes indexed below. It reconstitutes the individual document after a temporary-file loss; its new bytes require actual independent review. It does not claim identity with lost v4 or inherit that version's byte-bound PASS. The exact original scientific content, combined commission, implemented product and qualified evidence remain preserved. R-0048 is the SPR-L3 identifier allocated by this authorized OPEN filing. Complete publication and registry readback, a separate accepting decision and any completed closure are subsequent actual records; no creation or accepting event is backdated.\n"
+      },
+      {
+        "tag": "replace",
+        "original": "| This Part 1 and [Part 2]({{SPR_L3_PART2}}) | Full problem, scientific scope, actual architecture, alternatives, source/authority, U0–U5, A0–A7, recovery, amendment, distinct acceptance and delivery contract |\n| [Complete L3 scientific annex]({{SPR_L3_SCIENTIFIC_ANNEX}}) | All 72 original scientific rows, original IDs/pointers, claim/guard, limits, alternatives and source-specific evidence routes; historical formulation labels explicitly distinguished from current actions |\n| [Complete L3 current action account]({{SPR_L3_ACTIONS}}) | Every actual warranted design/preservation decision and observation limit, with exact full original JSON rows bound to the frozen engineering ledger |\n| [Shared synthesis Part 1]({{SPR_SHARED_PART1}}) and [Part 2]({{SPR_SHARED_PART2}}) | All 63 directed contracts, 20 bounded answers, 19 stronger unresolved hypotheses, three useful partial pairs, 12 alternatives, 21 conceptual transitions and ten negative/removal records; no admitted novelty |\n| [Shared responsibility allocation]({{SPR_SHARED_ALLOCATION}}) | One explicit source-premise/receiving-premise/custody allocation for every direction, question and hypothesis, with L1/L2/L3 technical ownership and no fourth order |\n| [Constituent depth comparison]({{SPR_L3_DEPTH_COMPARISON}}) and [independent review]({{SPR_L3_REVIEW}}) | Separate complete individual comparison against LAW, CSS, SSD, DRF, SSS, BWP and AMA and actual independent review of these recovered bytes; old combined review alone supplies no individual adequacy |\n",
+        "published": "| This Part 1 and [Part 2](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339#issuecomment-7441298209) | Full problem, scientific scope, actual architecture, alternatives, source/authority, U0–U5, A0–A7, recovery, amendment, distinct acceptance and delivery contract |\n| [Complete L3 scientific annex](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339#issuecomment-7441299103) | All 72 original scientific rows, original IDs/pointers, claim/guard, limits, alternatives and source-specific evidence routes; historical formulation labels explicitly distinguished from current actions |\n| [Complete L3 current action account](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339#issuecomment-7441299778) | Every actual warranted design/preservation decision and observation limit, with exact full original JSON rows bound to the frozen engineering ledger |\n| [Shared synthesis Part 1](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339#issuecomment-7441300353) and [Part 2](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339#issuecomment-7441300967) | All 63 directed contracts, 20 bounded answers, 19 stronger unresolved hypotheses, three useful partial pairs, 12 alternatives, 21 conceptual transitions and ten negative/removal records; no admitted novelty |\n| [Shared responsibility allocation](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339#issuecomment-7441301591) | One explicit source-premise/receiving-premise/custody allocation for every direction, question and hypothesis, with L1/L2/L3 technical ownership and no fourth order |\n| [Constituent depth comparison](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339#issuecomment-7441302237) and [independent review](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339#issuecomment-7441302825) | Separate complete individual comparison against LAW, CSS, SSD, DRF, SSS, BWP and AMA and actual independent review of these recovered bytes; old combined review alone supplies no individual adequacy |\n"
+      }
+    ]
+  },
+  {
+    "issue": 339,
+    "name": "PUBLICATION-02-governing-part-2.md",
+    "source_sha256": "f3ce5942e10c4da749105c2680396859630a1956df0bc961f18edef0a5142d9a",
+    "published_sha256": "66c65d14358eb0f08eb23de14e8c3c4f7057381f79a89614435c5449ae518464",
+    "source_bytes": 50613,
+    "published_bytes": 50658,
+    "delta": [
+      {
+        "tag": "replace",
+        "original": "# R-0048 — [SPR-L3] Evolved Requirements Engineering — Governing specification, Part 2 of 2\n",
+        "published": "## R-0048 — [SPR-L3] Evolved Requirements Engineering — Governing specification, Part 2 of 2\n"
+      },
+      {
+        "tag": "replace",
+        "original": "**Binding continuation of [Part 1]({{SPR_L3_ISSUE}}).** This recovery version preserves the complete A0–A7 engineering criteria, actual qualification limits, separate L3 accepting question, coherent recovery, latest clean-SSD/owner-deletion sequence and final delivery. Read all binding annexes from Part 1. The full scientific/body sources and old review identities remain separately preserved; this new version requires its own exact independent documentary review.\n",
+        "published": "**Binding continuation of [Part 1](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339).** This recovery version preserves the complete A0–A7 engineering criteria, actual qualification limits, separate L3 accepting question, coherent recovery, latest clean-SSD/owner-deletion sequence and final delivery. Read all binding annexes from Part 1. The full scientific/body sources and old review identities remain separately preserved; this new version requires its own exact independent documentary review.\n"
+      }
+    ]
+  },
+  {
+    "issue": 339,
+    "name": "PUBLICATION-03-L3-full-scientific-annex.md",
+    "source_sha256": "017eb23385732fb64653b0b83c37be7e6928e374ca6d98571e274a6577e316ef",
+    "published_sha256": "7d72798c09df6ad055961b7895f13b02375bbf149804084186862426c724174a",
+    "source_bytes": 57276,
+    "published_bytes": 57387,
+    "delta": [
+      {
+        "tag": "replace",
+        "original": "# R-0048 — SPR-L3 — Complete scientific and preserved formulation annex\n",
+        "published": "## R-0048 — SPR-L3 — Complete scientific and preserved formulation annex\n"
+      },
+      {
+        "tag": "replace",
+        "original": "**Binding constituent annex to [SPR-L3]({{SPR_L3_ISSUE}}).** This new recovery version preserves all 72 original scientific rows / 70 distinct claims, exact IDs and zero-based pointers, guards, source judgments, native hypotheses, alternatives and claim-specific evidence routes. It is not an abbreviated replacement for the individual governing parts, current action account or original scientific records.\n",
+        "published": "**Binding constituent annex to [SPR-L3](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339).** This new recovery version preserves all 72 original scientific rows / 70 distinct claims, exact IDs and zero-based pointers, guards, source judgments, native hypotheses, alternatives and claim-specific evidence routes. It is not an abbreviated replacement for the individual governing parts, current action account or original scientific records.\n"
+      },
+      {
+        "tag": "replace",
+        "original": "**Historical status labels are not current engineering results.** The retained formulation partition was 29 adequate, 25 conditional, 15 rejected/no-change and 3 research-only. These were preliminary source-coverage hypotheses. Actual current engineering actions are 9 rows bound to implemented owner-local clarifications, 31 preserved without further source change, 29 conditional specialist inputs and 3 research-only rows. The [complete current action account]({{SPR_L3_ACTIONS}}) and immutable [full 224-row engineering ledger](https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/99658af477e2e17206f9fa044edaa20f4aa21a3b/docs/research/native-receiving/spr-current-20261205/INCORPORATION-DECISIONS.json) supply the executed argument and evidence limits. Neither partition establishes 72 tests, 72 defects, scientific requalification or observed baseline failure. The nine-dossier baseline passed all nine before the source changes.\n",
+        "published": "**Historical status labels are not current engineering results.** The retained formulation partition was 29 adequate, 25 conditional, 15 rejected/no-change and 3 research-only. These were preliminary source-coverage hypotheses. Actual current engineering actions are 9 rows bound to implemented owner-local clarifications, 31 preserved without further source change, 29 conditional specialist inputs and 3 research-only rows. The [complete current action account](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339#issuecomment-7441299778) and immutable [full 224-row engineering ledger](https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/99658af477e2e17206f9fa044edaa20f4aa21a3b/docs/research/native-receiving/spr-current-20261205/INCORPORATION-DECISIONS.json) supply the executed argument and evidence limits. Neither partition establishes 72 tests, 72 defects, scientific requalification or observed baseline failure. The nine-dossier baseline passed all nine before the source changes.\n"
+      }
+    ]
+  },
+  {
+    "issue": 339,
+    "name": "PUBLICATION-04-L3-current-row-dispositions.md",
+    "source_sha256": "cb8e99cbbafe4e63b317d20d4ee8a9f62b3f96b5e6f74b97c554c964960fb1ea",
+    "published_sha256": "27549ce4734bdbe39af8b369e6aec57f04466c23ab90a94a70ee42b064d53a76",
+    "source_bytes": 40952,
+    "published_bytes": 40997,
+    "delta": [
+      {
+        "tag": "replace",
+        "original": "# R-0048 — SPR-L3 — Complete current 72-row incorporation decisions\n",
+        "published": "## R-0048 — SPR-L3 — Complete current 72-row incorporation decisions\n"
+      },
+      {
+        "tag": "replace",
+        "original": "**Binding current action account for [SPR-L3]({{SPR_L3_ISSUE}}).** These are the actual engineering decisions selected from the unchanged [complete frozen ledger](https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/99658af477e2e17206f9fa044edaa20f4aa21a3b/docs/research/native-receiving/spr-current-20261205/INCORPORATION-DECISIONS.json) at `99658af477e2e17206f9fa044edaa20f4aa21a3b`. Each full original JSON row is separately preserved in the exact current projection, including baseline mechanism, row application, guard, cheaper route, native-owner paths and scientific limits. This human-readable table retains every row's actual warranted design/preservation decision and observation limit; the binding scientific annex/full original preserve the complete scientific fields. No new source judgment, behavioral trial or acceptance is asserted by this projection.\n",
+        "published": "**Binding current action account for [SPR-L3](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339).** These are the actual engineering decisions selected from the unchanged [complete frozen ledger](https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/99658af477e2e17206f9fa044edaa20f4aa21a3b/docs/research/native-receiving/spr-current-20261205/INCORPORATION-DECISIONS.json) at `99658af477e2e17206f9fa044edaa20f4aa21a3b`. Each full original JSON row is separately preserved in the exact current projection, including baseline mechanism, row application, guard, cheaper route, native-owner paths and scientific limits. This human-readable table retains every row's actual warranted design/preservation decision and observation limit; the binding scientific annex/full original preserve the complete scientific fields. No new source judgment, behavioral trial or acceptance is asserted by this projection.\n"
+      }
+    ]
+  },
+  {
+    "issue": 339,
+    "name": "PUBLICATION-05A-shared-S-directions-questions-hypotheses.md",
+    "source_sha256": "66c82d41744b15e6a4db1f9c306d4ce32bb5514c4f669cc9225ffd1cbcdfbde4",
+    "published_sha256": "fb04d04c8e7993e3fc50797da84b7d1ee0439cffd4cb0b256dd76d2a70a343dc",
+    "source_bytes": 46761,
+    "published_bytes": 46929,
+    "delta": [
+      {
+        "tag": "replace",
+        "original": "# R-0048 — SPR-L3 — Shared SPR synthesis custody, Part 1 of 2\n",
+        "published": "## R-0048 — SPR-L3 — Shared SPR synthesis custody, Part 1 of 2\n"
+      },
+      {
+        "tag": "replace",
+        "original": "**One embedded shared responsibility, not a fourth work order.** [SPR-L3]({{SPR_L3_ISSUE}}) holds this shared custody and whole-result receiving record. L1/L2/L3 retain their scientific premises, native owners and separate accepting decisions. The companion [explicit allocation]({{SPR_SHARED_ALLOCATION}}) assigns all 63 directed contracts, 20 questions and 19 stronger hypotheses once. Both parts are binding; neither may be omitted because the other is accessible.\n",
+        "published": "**One embedded shared responsibility, not a fourth work order.** [SPR-L3](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339) holds this shared custody and whole-result receiving record. L1/L2/L3 retain their scientific premises, native owners and separate accepting decisions. The companion [explicit allocation](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339#issuecomment-7441301591) assigns all 63 directed contracts, 20 questions and 19 stronger hypotheses once. Both parts are binding; neither may be omitted because the other is accessible.\n"
+      },
+      {
+        "tag": "replace",
+        "original": "**Binding continuation:** [Part 2 — all alternatives, transition guards and negative/removal boundaries]({{SPR_SHARED_PART2}}).\n",
+        "published": "**Binding continuation:** [Part 2 — all alternatives, transition guards and negative/removal boundaries](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339#issuecomment-7441300967).\n"
+      }
+    ]
+  },
+  {
+    "issue": 339,
+    "name": "PUBLICATION-05B-shared-S-alternatives-transitions-negatives.md",
+    "source_sha256": "1469495bf1d590de23345260d761daa25317bc71dff1308f57c3ed9f246355d6",
+    "published_sha256": "297ab1aa4c9e3cd7fab67c5feba7051eefc605143357e844075bb3e8197fd2d7",
+    "source_bytes": 17085,
+    "published_bytes": 17253,
+    "delta": [
+      {
+        "tag": "replace",
+        "original": "# R-0048 — SPR-L3 — Shared SPR synthesis custody, Part 2 of 2\n",
+        "published": "## R-0048 — SPR-L3 — Shared SPR synthesis custody, Part 2 of 2\n"
+      },
+      {
+        "tag": "replace",
+        "original": "**One embedded shared responsibility, not a fourth work order.** [SPR-L3]({{SPR_L3_ISSUE}}) holds this shared custody and whole-result receiving record. L1/L2/L3 retain their scientific premises, native owners and separate accepting decisions. The companion [explicit allocation]({{SPR_SHARED_ALLOCATION}}) assigns all 63 directed contracts, 20 questions and 19 stronger hypotheses once. Both parts are binding; neither may be omitted because the other is accessible.\n",
+        "published": "**One embedded shared responsibility, not a fourth work order.** [SPR-L3](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339) holds this shared custody and whole-result receiving record. L1/L2/L3 retain their scientific premises, native owners and separate accepting decisions. The companion [explicit allocation](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339#issuecomment-7441301591) assigns all 63 directed contracts, 20 questions and 19 stronger hypotheses once. Both parts are binding; neither may be omitted because the other is accessible.\n"
+      },
+      {
+        "tag": "replace",
+        "original": "**Binding previous part:** [Part 1 — all directions, questions, useful partials and unresolved hypotheses]({{SPR_SHARED_PART1}}).\n",
+        "published": "**Binding previous part:** [Part 1 — all directions, questions, useful partials and unresolved hypotheses](https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339#issuecomment-7441300353).\n"
+      }
+    ]
+  },
+  {
+    "issue": 339,
+    "name": "PUBLICATION-06-shared-responsibility-allocation.md",
+    "source_sha256": "6f8196a952ca1597d6675589d3bd7178974b21d6292b62a61eafc77bcaf08aa8",
+    "published_sha256": "6f8196a952ca1597d6675589d3bd7178974b21d6292b62a61eafc77bcaf08aa8",
+    "source_bytes": 20515,
+    "published_bytes": 20515,
+    "delta": []
+  },
+  {
+    "issue": 339,
+    "name": "PUBLICATION-07-L3-depth-comparison-author.md",
+    "source_sha256": "f13ec1ee0e4a993c08829dc01ec83c235d3f9a9e93bbaebac8d70b8f03f3379e",
+    "published_sha256": "f13ec1ee0e4a993c08829dc01ec83c235d3f9a9e93bbaebac8d70b8f03f3379e",
+    "source_bytes": 31080,
+    "published_bytes": 31080,
+    "delta": []
+  }
+]

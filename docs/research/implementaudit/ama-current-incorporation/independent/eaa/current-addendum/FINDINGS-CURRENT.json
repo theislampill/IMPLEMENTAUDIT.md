@@ -1,0 +1,244 @@
+{
+  "schema": "ama-eaa-current-findings/1",
+  "findings": [
+    {
+      "id": "EAA-CURRENT-001",
+      "status": "RECEIVED_DEMONSTRATED_BWP_DEFECT_SOURCE_CORROBORATED",
+      "rows": [
+        "EAA012",
+        "EAA026",
+        "EAA067"
+      ],
+      "criterion": "Actual concurrent selection must respect unresolved occupied capacity and conflicting resources, including across a nonterminal result.",
+      "actual_consumer": "CompletionContract._derive -> derive_completion_frontier_v1 -> native replay -> _select_native_frontier_v1 -> _bounded_selection_v1.",
+      "strongest_counterexample": "BWP reports real gated A alive after PENDING, occupied capacity zero and B selected at capacity one; exclusive-resource variant loses its hold; JOIN remains pending.",
+      "surviving_boundary": "The pure supplied-ACTIVE-fact selector, exact result custody and pending JOIN remain useful; no native host launch or physical stop guarantee is asserted.",
+      "missing_indispensable_support": "Delivered BWP repair with exact current source and actual positive/adverse holder/settlement evidence.",
+      "owner_next_action": "Receive existing BWP-owned repair and meaningful terminal-release, nonterminal/UNKNOWN, drift and launch-identity controls. Do not duplicate or credit pending repair.",
+      "finding_row_contract": {
+        "Finding title": "Pending result custody loses actual live capacity and exclusive-resource retention",
+        "Category": "Correctness/Bugs",
+        "Evidence": [
+          "ROW-APPLICABILITY.json",
+          "SOURCE-CORRESPONDENCE.json",
+          "READ_MASK.json",
+          "records/coordination/bwp-7446476959.json"
+        ],
+        "Impact": "The composed portable frontier can offer an infeasible or conflicting new selection while the first holder is unresolved.",
+        "Effort": "Bounded receiving/qualification; no duplicate implementation or probes.",
+        "Risk": "A source ACTIVE relabel can invalidate settlement custody; dropping old exclusions or coalescing distinct live launches can preserve the defect.",
+        "Confidence": "High for exact source chain and scoped receiving; execution witness remains attributed to BWP.",
+        "Fix sketch / implementation route": "Receive existing BWP-owned repair and meaningful terminal-release, nonterminal/UNKNOWN, drift and launch-identity controls. Do not duplicate or credit pending repair.",
+        "Repair class": "product/control defect",
+        "Owner/source": [
+          "scripts/work-graph-completion.py",
+          "skills/implementaudit/scripts/compile-work-graph.py",
+          "BWP"
+        ],
+        "Acceptance criteria": "Actual concurrent selection must respect unresolved occupied capacity and conflicting resources, including across a nonterminal result. Preserve The pure supplied-ACTIVE-fact selector, exact result custody and pending JOIN remain useful; no native host launch or physical stop guarantee is asserted.",
+        "Verification": "Actual source reads and exact bindings in READ_MASK/SOURCE-CORRESPONDENCE; no test rerun.",
+        "Rollback / Plan Closure": "No product mutation or acceptance. Preserve this successor and original seal; append later actual observations separately.",
+        "Rejected/deferred rationale when applicable": "The pure supplied-ACTIVE-fact selector, exact result custody and pending JOIN remain useful; no native host launch or physical stop guarantee is asserted.",
+        "Remaining risk": "Delivered BWP repair with exact current source and actual positive/adverse holder/settlement evidence.",
+        "Route": "reconcile"
+      }
+    },
+    {
+      "id": "EAA-CURRENT-002",
+      "status": "ADVERSE_APPLICABILITY_QUALIFICATION",
+      "rows": [
+        "EAA006",
+        "EAA007",
+        "EAA009",
+        "EAA011",
+        "EAA015",
+        "EAA017",
+        "EAA019",
+        "EAA020",
+        "EAA022",
+        "EAA023",
+        "EAA024",
+        "EAA025",
+        "EAA027",
+        "EAA036",
+        "EAA038",
+        "EAA039",
+        "EAA040",
+        "EAA047",
+        "EAA048",
+        "EAA050",
+        "EAA068",
+        "EAA069"
+      ],
+      "criterion": "Retiring or invalidating a result must not silently discharge a still-live duty or exclusion; the actual receiving consequence determines the necessary evidence.",
+      "actual_consumer": "Governor/lifecycle/repair decisions that actually rely on the affected completion frontier.",
+      "strongest_counterexample": "Correctly retained pending identity and blocked JOIN coexist with false spare capacity. A changed source may invalidate a result without stopping its producer.",
+      "surviving_boundary": "This is 22 conditional qualifications, not 22 additional defects. Advisory creditor/duty distinctions and bounded local mutation controls remain valid.",
+      "missing_indispensable_support": "Only the actual missing live-holder or response premise for the selected dependent use; unrelated operations keep their established predicates.",
+      "owner_next_action": "Carry the exact per-row boundary into receiving. Obtain the missing relation only where the operational claim depends on it.",
+      "finding_row_contract": {
+        "Finding title": "Individual lifecycle and resource claims need their own composed boundary",
+        "Category": "Architecture/Tech Debt",
+        "Evidence": [
+          "ROW-APPLICABILITY.json",
+          "SOURCE-CORRESPONDENCE.json",
+          "READ_MASK.json",
+          "records/coordination/bwp-7446476959.json"
+        ],
+        "Impact": "A broad adequate-existing inference could grant unsupported retry, fallback, transfer or readiness credit.",
+        "Effort": "Bounded receiving/qualification; no duplicate implementation or probes.",
+        "Risk": "Treating every duty as a physical resource or every BWP overlap as an authority defect would change the source criterion.",
+        "Confidence": "High for exact source chain and scoped receiving; execution witness remains attributed to BWP.",
+        "Fix sketch / implementation route": "Carry the exact per-row boundary into receiving. Obtain the missing relation only where the operational claim depends on it.",
+        "Repair class": "instrument/acceptance defect",
+        "Owner/source": [
+          "Existing governor and lifecycle owners",
+          "AMA receiving"
+        ],
+        "Acceptance criteria": "Retiring or invalidating a result must not silently discharge a still-live duty or exclusion; the actual receiving consequence determines the necessary evidence. Preserve This is 22 conditional qualifications, not 22 additional defects. Advisory creditor/duty distinctions and bounded local mutation controls remain valid.",
+        "Verification": "Actual source reads and exact bindings in READ_MASK/SOURCE-CORRESPONDENCE; no test rerun.",
+        "Rollback / Plan Closure": "No product mutation or acceptance. Preserve this successor and original seal; append later actual observations separately.",
+        "Rejected/deferred rationale when applicable": "This is 22 conditional qualifications, not 22 additional defects. Advisory creditor/duty distinctions and bounded local mutation controls remain valid.",
+        "Remaining risk": "Only the actual missing live-holder or response premise for the selected dependent use; unrelated operations keep their established predicates.",
+        "Route": "reconcile"
+      }
+    },
+    {
+      "id": "EAA-CURRENT-003",
+      "status": "SOURCE_APPLICABILITY_COMPLETED_NO_TEST_REPLAY",
+      "rows": [
+        "EAA045",
+        "EAA046",
+        "EAA049",
+        "EAA051",
+        "EAA055"
+      ],
+      "criterion": "Use evidence only for unchanged actual premises, with observed occurrences and identity checks kept distinct.",
+      "actual_consumer": "AMA current-source evidence receiving and later actual-workflow judging.",
+      "strongest_counterexample": "Calling old P01\u2013P10 or the BWP witness a new current-main execution would invent an event; calling unchanged code adequate would ignore the adverse trace.",
+      "surviving_boundary": "30 direct owner comparisons, 26 unchanged and four changed instruction references; no old product test or scientific campaign rerun.",
+      "missing_indispensable_support": "Complete actual ordinary-workflow receipt and independent judging against the frozen requirements; delivered BWP evidence when repaired.",
+      "owner_next_action": "Keep original occurrences at 0fd; use source correspondence only for the same predicate. Preserve all adverse controls and unknowns.",
+      "finding_row_contract": {
+        "Finding title": "Current source equality preserves occurrence limits and adverse applicability",
+        "Category": "Tests/Validation",
+        "Evidence": [
+          "ROW-APPLICABILITY.json",
+          "SOURCE-CORRESPONDENCE.json",
+          "READ_MASK.json",
+          "records/coordination/bwp-7446476959.json"
+        ],
+        "Impact": "Misstated runtime provenance or apparent replication would overstate the assurance claim.",
+        "Effort": "Bounded receiving/qualification; no duplicate implementation or probes.",
+        "Risk": "Source hashes do not establish semantic truth, activation, receiving entitlement or a new runtime result.",
+        "Confidence": "High for exact source chain and scoped receiving; execution witness remains attributed to BWP.",
+        "Fix sketch / implementation route": "Keep original occurrences at 0fd; use source correspondence only for the same predicate. Preserve all adverse controls and unknowns.",
+        "Repair class": "instrument/acceptance defect",
+        "Owner/source": [
+          "AMA evidence receiving",
+          "Independent EAA judge"
+        ],
+        "Acceptance criteria": "Use evidence only for unchanged actual premises, with observed occurrences and identity checks kept distinct. Preserve 30 direct owner comparisons, 26 unchanged and four changed instruction references; no old product test or scientific campaign rerun.",
+        "Verification": "Actual source reads and exact bindings in READ_MASK/SOURCE-CORRESPONDENCE; no test rerun.",
+        "Rollback / Plan Closure": "No product mutation or acceptance. Preserve this successor and original seal; append later actual observations separately.",
+        "Rejected/deferred rationale when applicable": "30 direct owner comparisons, 26 unchanged and four changed instruction references; no old product test or scientific campaign rerun.",
+        "Remaining risk": "Complete actual ordinary-workflow receipt and independent judging against the frozen requirements; delivered BWP evidence when repaired.",
+        "Route": "reconcile"
+      }
+    },
+    {
+      "id": "EAA-CURRENT-004",
+      "status": "SUCCESSOR_QUALIFICATION_RECORDED",
+      "rows": [
+        "EAA012",
+        "EAA026",
+        "EAA067"
+      ],
+      "criterion": "A handoff preserves the actual supported predicate, material defeater, exact owner and first missing evidence.",
+      "actual_consumer": "Downstream reader of adequate-existing EAA and cross-lineage synthesis dispositions.",
+      "strongest_counterexample": "Pending/UNKNOWN identity custody is described as if it conserves actual capacity and exclusive-resource holds.",
+      "surviving_boundary": "The original all70 seal remains immutable; this addendum narrows only affected uses and preserves the original selected positive evidence.",
+      "missing_indispensable_support": "Actual repaired-source receiving; the original instruction-child raw export remains unavailable and labeled as such.",
+      "owner_next_action": "Use this successor with original rows; retain current defect ownership and do not promote parent transcription into an original lost receipt.",
+      "finding_row_contract": {
+        "Finding title": "The scope statement must explicitly retain the known live-holder gap",
+        "Category": "Docs/Handoff",
+        "Evidence": [
+          "ROW-APPLICABILITY.json",
+          "SOURCE-CORRESPONDENCE.json",
+          "READ_MASK.json",
+          "records/coordination/bwp-7446476959.json"
+        ],
+        "Impact": "A later receiver could inherit a materially false stronger guarantee from correct local results.",
+        "Effort": "Bounded receiving/qualification; no duplicate implementation or probes.",
+        "Risk": "Silent rewriting would erase provenance and obscure what was known at the original judgment.",
+        "Confidence": "High for exact source chain and scoped receiving; execution witness remains attributed to BWP.",
+        "Fix sketch / implementation route": "Use this successor with original rows; retain current defect ownership and do not promote parent transcription into an original lost receipt.",
+        "Repair class": "instrument/acceptance defect",
+        "Owner/source": [
+          "AMA root documentary receiving"
+        ],
+        "Acceptance criteria": "A handoff preserves the actual supported predicate, material defeater, exact owner and first missing evidence. Preserve The original all70 seal remains immutable; this addendum narrows only affected uses and preserves the original selected positive evidence.",
+        "Verification": "Actual source reads and exact bindings in READ_MASK/SOURCE-CORRESPONDENCE; no test rerun.",
+        "Rollback / Plan Closure": "No product mutation or acceptance. Preserve this successor and original seal; append later actual observations separately.",
+        "Rejected/deferred rationale when applicable": "The original all70 seal remains immutable; this addendum narrows only affected uses and preserves the original selected positive evidence.",
+        "Remaining risk": "Actual repaired-source receiving; the original instruction-child raw export remains unavailable and labeled as such.",
+        "Route": "reconcile"
+      }
+    },
+    {
+      "id": "EAA-CURRENT-005",
+      "status": "ORIGINAL_NONTRIGGERS_FUTURES_AND_REJECTIONS_RETAINED",
+      "rows": [
+        "EAA016",
+        "EAA041",
+        "EAA042",
+        "EAA056",
+        "EAA057",
+        "EAA058",
+        "EAA059",
+        "EAA060",
+        "EAA061",
+        "EAA062",
+        "EAA063",
+        "EAA064",
+        "EAA065",
+        "EAA066",
+        "EAA070"
+      ],
+      "criterion": "Apply a scientific mechanism only at its actual bearer, guard and horizon; choose the smallest sufficient discriminator.",
+      "actual_consumer": "AMA architecture and future-only/rejected disposition receiving.",
+      "strongest_counterexample": "A resource projection defect is used to mandate a learner, physical controller, new JOIN, complete model or universal research replay.",
+      "surviving_boundary": "Relevant learning nontrigger, future-only theorem/status and rejected universals retain their individually reasoned original limits.",
+      "missing_indispensable_support": "Only a genuinely introduced model or operational use would activate its new correspondence duty.",
+      "owner_next_action": "Keep direct sufficient paths; receive the actual BWP repair and selected ordinary workflow instead of manufacturing untriggered mechanisms.",
+      "finding_row_contract": {
+        "Finding title": "Current counterevidence does not trigger unrelated mechanisms or blanket experiments",
+        "Category": "Direction/Design",
+        "Evidence": [
+          "ROW-APPLICABILITY.json",
+          "SOURCE-CORRESPONDENCE.json",
+          "READ_MASK.json",
+          "records/coordination/bwp-7446476959.json"
+        ],
+        "Impact": "Unjustified scope expansion would obscure the bounded current defect and consume unrelated work.",
+        "Effort": "Bounded receiving/qualification; no duplicate implementation or probes.",
+        "Risk": "Universal impossibility and universal sufficiency are both unsupported extensions.",
+        "Confidence": "High for exact source chain and scoped receiving; execution witness remains attributed to BWP.",
+        "Fix sketch / implementation route": "Keep direct sufficient paths; receive the actual BWP repair and selected ordinary workflow instead of manufacturing untriggered mechanisms.",
+        "Repair class": "instrument/acceptance defect",
+        "Owner/source": [
+          "Existing research/future custody owner",
+          "AMA root"
+        ],
+        "Acceptance criteria": "Apply a scientific mechanism only at its actual bearer, guard and horizon; choose the smallest sufficient discriminator. Preserve Relevant learning nontrigger, future-only theorem/status and rejected universals retain their individually reasoned original limits.",
+        "Verification": "Actual source reads and exact bindings in READ_MASK/SOURCE-CORRESPONDENCE; no test rerun.",
+        "Rollback / Plan Closure": "No product mutation or acceptance. Preserve this successor and original seal; append later actual observations separately.",
+        "Rejected/deferred rationale when applicable": "Relevant learning nontrigger, future-only theorem/status and rejected universals retain their individually reasoned original limits.",
+        "Remaining risk": "Only a genuinely introduced model or operational use would activate its new correspondence duty.",
+        "Route": "reconcile"
+      }
+    }
+  ],
+  "defect_count_limit": "One BWP capacity/resource composition defect is scoped here; conditional qualifications are not additional defects. The separate reported census false refusal remains BWP-owned."
+}

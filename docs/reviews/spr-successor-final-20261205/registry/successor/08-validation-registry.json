@@ -1,0 +1,16 @@
+{
+  "name": "08-validation-registry",
+  "command": [
+    "bash",
+    "scripts/check-validation-registry.sh"
+  ],
+  "started_utc": "2026-12-05T17:01:11.769221+00:00",
+  "exit": 0,
+  "seconds": 0.073,
+  "log": "/tmp/spr-successor-20261205/reviews/registry/successor/08-validation-registry.log",
+  "bytes": 65,
+  "sha256": "24b5f738dfcc8594600e8154b70fb855e15729848f497dc311413a02af59c88e",
+  "tail": [
+    "check-validation-registry: ok (91 tests; one canonical CI route)"
+  ]
+}

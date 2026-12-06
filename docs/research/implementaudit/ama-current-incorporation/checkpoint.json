@@ -1,144 +1,123 @@
 {
-  "schema": "ama-current-incorporation-checkpoint/1",
-  "checkpoint": 1,
-  "recorded_at_utc": "2026-12-05T20:44:10.331241+00:00",
-  "status": "RECEIVING_IN_PROGRESS",
-  "baseline": {
-    "commit": "0fd508bff44abfcbf1056b5bb717192c32768ece",
-    "tree": "2717e0d0ef854e56d212edd61916b0469b9a36ff",
-    "unchanged_predecessor_canonical": 47515886057,
-    "canonical_reuse_scope": "Same actual main source; not new AMA qualification"
+  "schema": "ama-current-public-status/1",
+  "recorded_at_utc": "2026-12-06T04:38:52.276907+00:00",
+  "status": "FULL_RECEIVING_INTERIM_INDEPENDENT_CHALLENGE_NO_FINAL_ACCEPTANCE",
+  "population": {
+    "EAA": 70,
+    "EMAS": 76,
+    "EAOSE": 132,
+    "distinct_union": 278,
+    "synthesis_groups": 32
   },
-  "authority": "Owner adopted complete reviewed commission and coordination addendum in this execution session. Bounded engineering/publication/integration/acceptance/closure authorized. Mandatory independent gates retained.",
-  "launch_files": {
-    "AMA-Standalone-Executor-Commission.md": {
-      "bytes": 50080,
-      "sha256": "3cef7785166f4b0f0ab12f75a1d5c130c9ce8a7c902a828dffd3ea4b975501aa"
-    },
-    "AMA-Independent-Final-Review.md": {
-      "bytes": 18806,
-      "sha256": "e3fff12bdbc9ab7118dae7976a3f97e2e27be74f0bc99adbeaf2c6fc7b7237ae"
-    },
-    "AMA-Archive-Custody-Receipt.json": {
-      "bytes": 24623,
-      "sha256": "0dd19133f99a97d31300f20dd8710cb0233458a2be320ec574f6afac97d5ca3c"
-    },
-    "AMA-Commission-Source-Authority-Receipt.json": {
-      "bytes": 33872,
-      "sha256": "93515a879d631a25bce47ea0b49f025a97c29cbc8bafbb88e84e43e887d38071"
-    },
-    "AMA-Commission-Final-Authority-Receipt.json": {
-      "bytes": 41681,
-      "sha256": "2d0dececf7096fe9791d1fa851f7045f833923ebe05555fd09527457ead89bf1"
-    },
-    "SSS-Completed-Handback.md": {
-      "bytes": 11544,
-      "sha256": "87f9d1d8d7dcdb1d967b5213168814855373c1b648a65af4e5791c3f8f41c7bf"
-    },
-    "SSS-Substantive-Implementation-Account.md": {
-      "bytes": 33033,
-      "sha256": "79d4ce917a1445eb1683dde590b2d0c0d6adb4a83710054623a5283cf5b9b9a3"
-    },
-    "SSS-Handback-Independent-Review.md": {
-      "bytes": 18974,
-      "sha256": "84deb6ac7505058f6fd78757fb6371b38f25ef64925af8c4c526f262ec6ea55b"
-    },
-    "PACKAGE-INVENTORY.json": {
-      "bytes": 7038,
-      "sha256": "e5844de6a51632d6db8229f549c3b5604601fe4457a662abbb83ce9ed1082aff"
+  "burn_down": {
+    "source_receiving": 278,
+    "independent_interim_constituent_challenges": 278,
+    "final_current_dispositions": 0,
+    "accepting_acts": 0,
+    "required_accepting_acts": 4,
+    "verified_closures": 0,
+    "required_closures": 3
+  },
+  "actual_main": {
+    "commit": "e8019e861e547e620f4ec81785692e51e8836d80",
+    "tree": "10add80dd026b95bb15c5c4931fca5d66cb3c10c",
+    "final_canonical_run": 47573637067,
+    "last_received_status": "completed/success; independent actual-main technical receiving complete with all inner limits retained",
+    "last_refresh": "records/reentry-20261206/coordination/SUMMARY.json",
+    "last_refresh_at_utc": "2026-12-06T04:31:21Z",
+    "actual_main_receiving": {
+      "public_report": "coordination/spr-actual-main/REPORT.md",
+      "source_report": "records/spr-actual-main-recovery/REPORT.md",
+      "report_carrier_sha256": "f0351255ac29823dd9ba39f9afc4138ef583cf2efc279e5e72ed57a16987bc18",
+      "job": 145841899170,
+      "decoded_log_utf8_bytes": 710105,
+      "decoded_log_sha256": "3aaa7d97296ea9c88a92ccff7a88b23fcd7160f574cdb6f9f67e1e29b51552d9",
+      "scope": "Actual-main source/package technical result; no SPR or AMA acceptance, native admission, artifact-byte acquisition or later AMA qualification. Complete prior report now persisted as a new carrier; decoded log exact prior identity restored."
     }
   },
-  "archives": [
-    {
-      "unit": "AMA-L1",
-      "filename": "EVOLVED_COHORT_B_MILESTONE0004_AMA-L1_20261111T042703Z.zip",
-      "bytes": 8079193,
-      "sha256": "ef1b2a1ac2e63b47786b19785ca785472529565fd4ef86c8365958ffb2c46f4b",
-      "original_library_file_id": "libfile_54a4d3805b588191a30df3a1a55c92f0",
-      "outer_payloads_verified": 255,
-      "mismatches": [],
-      "semantic_receiving": "IN_PROGRESS_NOT_INFERRED_FROM_HASHES"
-    },
-    {
-      "unit": "AMA-L2",
-      "filename": "EVOLVED_COHORT_B_MILESTONE0006_AMA-L2_20261111T072137Z.zip",
-      "bytes": 5070366,
-      "sha256": "a162c805f6366a1cdbf7fd3955ef2ed45cb61ee7228d3fa4309ff85911628800",
-      "original_library_file_id": "libfile_6409c2fb6490819182a04152e874617a",
-      "outer_payloads_verified": 203,
-      "mismatches": [],
-      "semantic_receiving": "IN_PROGRESS_NOT_INFERRED_FROM_HASHES"
-    },
-    {
-      "unit": "AMA-L3",
-      "filename": "EVOLVED_COHORT_B_MILESTONE0009_AMA-L3_20261111T085501Z.zip",
-      "bytes": 22996216,
-      "sha256": "40f4acf59b20cc663c4b48aea2b1a2d5daf88bd1cc451186267faa96b67cfc01",
-      "original_library_file_id": "libfile_063d0d6c2f608191ad3f4a1dbb24a44e",
-      "outer_payloads_verified": 390,
-      "mismatches": [],
-      "semantic_receiving": "IN_PROGRESS_NOT_INFERRED_FROM_HASHES"
-    },
-    {
-      "unit": "AMA-S",
-      "filename": "EVOLVED_COHORT_A_MILESTONE_AMA-S_QUALIFIED_r18_A002_20261113.zip",
-      "bytes": 17453365,
-      "sha256": "d322eea12be5a1ec1f2401cc86549d2a87d9697b1ec9612479ccc080005727a7",
-      "original_library_file_id": "libfile_fde3_f-375a192e6ee481919548f03d11a1cb2d_aa02c0ef91608191aad90d28bb8597de",
-      "outer_payloads_verified": 51,
-      "mismatches": [],
-      "semantic_receiving": "IN_PROGRESS_NOT_INFERRED_FROM_HASHES"
-    }
+  "local_composition": {
+    "commit": "9e84def02b22dc8c27edfd6040ea1c3deefba35d",
+    "tree": "8dcb6bb96d83883efb9b40769b662906e29b36f7",
+    "ordered_parents": [
+      "70db016317cd6dd3dcb56bae695e7a2f0d0998a4",
+      "e8019e861e547e620f4ec81785692e51e8836d80"
+    ],
+    "native_delta_against_main": false
+  },
+  "publication_identity": "Supplied by actual Git commit/tree and readback; this preparation record does not preclaim remote publication.",
+  "sealed_successor_review_directories": [
+    "records/independent/eaa/workflow-adjudication",
+    "records/independent/eaose-workflow-adjudication",
+    "records/independent/synthesis/workflow-adjudication"
   ],
-  "sss_evidence": {
-    "filename": "SSS-Completed-Evidence.zip",
-    "bytes": 31365224,
-    "sha256": "c6dfd9918367eb4ee70f9a1076b1a91859d58995d9b7ea6a1fac7a08957f52e9",
-    "library_file_id": "libfile_fde3_f-2fbc20f38ae88191b8ea4ab6d1533e9a_aa02c0ef91608191aad90d28bb8597de",
-    "manifest_sha256": "a7736e9b03ac66e8e9ef22fedefe6f5f2cafbe2cd402fee2b6f741fbac40d3f1",
-    "payloads": 1890,
-    "complete_roundtrip_verification": true
+  "successor_review_destinations_pending": [],
+  "complete_evidence_checkpoint": {
+    "library_file_id": "libfile_fde3_f-2cb3f82870a08191b0fcfb053628b192_aa02c0ef91608191aad90d28bb8597de",
+    "file_id": "file_000000002038821282498ab82cce35ff",
+    "file_name": "AMA_Recovery_Checkpoint_06_20261205.zip",
+    "version": 0,
+    "bytes": 22625593,
+    "sha256": "647f8e231912dc6010dc2c67a2b9b817578563aba5e311880b02e624ae3a005b",
+    "payloads": 1909,
+    "manifest_sha256": "05110f136f37f8b8710b93ddb0fc48dc66ea7317541f6094deedf1e712eae059",
+    "full_roundtrip": true,
+    "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-2cb3f82870a08191b0fcfb053628b192_aa02c0ef91608191aad90d28bb8597de&account_id=personal",
+    "capture_scope": "Complete restored Checkpoint04 records plus subsequent recovered SPR terminal/publication-review reports, decoded SPR log and fresh currentness receipts. Current entry/provider bindings and later generation/review/publication/accepting effects have their own subsequent subjects and are not claimed inside this earlier capture."
   },
-  "coordination": {
-    "spr": {
-      "pr": 340,
-      "observed_head": "14e0a2ee387a482684011c270d3fbd62d2a24536",
-      "state": "OPEN_UNMERGED",
-      "integration_priority": true,
-      "required_before_ama_integration": "Actual SPR integration and final qualification received"
-    },
-    "bwp": "Separate current commission; coordinate actual readiness and overlapping owners",
-    "dg18": 329,
-    "r0034": 335,
-    "protected": 327,
-    "excluded_ordinary_pro_residual": 281
+  "remaining_dependencies": [
+    "Full documentary publication and actual public-entry receiving",
+    "BWP delivered shared-owner repair and qualified evidence",
+    "Final mandatory gates, separately entitled decisions and independently observed publication-before-close effects"
+  ],
+  "scientific_questions": "Retained at their exact row-level unresolved scope and commissioning-human custody; no autonomous lifetime steward.",
+  "predecessor_qualifications": "LAW/CSS/SSD/DRF/SSS preserved; SSS two package-boundary repairs, exact producer succession,235judgments,8incidentactions and bounded Harbor/Quarry; #281 separate.",
+  "source_subject_note": "The current received e8019 source and existing native owners are unchanged by this documentary projection. Four SPR instruction refs are received at their own delivered scope; original probes retain0fd execution identities.",
+  "public_delivery_plan": {
+    "primary": "Dedicated AMA PR341 and its complete documentary entry after normal authorized publication review",
+    "no_extra_canonical": "This interim evidence delivery does not discharge or advance final canonical gates against a pending BWP baseline. No validator or workflow is edited.",
+    "prior_rejection": "Earlier88-file tree creation returned user rejected MCP tool call, with no commit/ref update. Any successor publication retains its own corrected subject and actual approval result.",
+    "interrupted_successor": "Later reviewed244-file tree request was interrupted by runtime replacement. No create-commit/ref call followed. Expected tree505339 remains404 and AMAhead70db at04:31UTC. Subsequent17936-byte checkpoint-comment attempt is absent from complete issue-comment read. Outcomes are not assigned an invented cause; reconcile actual effects before retry."
   },
-  "burndown": {
-    "identities": {
-      "total": 278,
-      "terminally_assessed": 0,
-      "remaining": 278
-    },
-    "accepting_scopes": {
-      "total": 4,
-      "accepted": 0,
-      "remaining": 4
-    },
-    "rlgwos": {
-      "total": 3,
-      "verified_closed": 0,
-      "remaining": 3
-    }
+  "workflow_judgments": {
+    "EAA": "Selected frozen ordinary alpha withdrawal/beta progress/late return requirements supported at their exact scope.",
+    "EAOSE": "Ten supported bounded subcriteria, one unmet typo-during-wait discriminator, one retention criterion with raw-host/capture limits.",
+    "common_limits": "No native activation, actual generative worker, physical stop, fairness, complete native typed-semantic-return chain, all-property closure, or BWP repair. Auxiliary failures and STATE continuity ambiguity retained.",
+    "seals": [
+      {
+        "path": "records/independent/eaa/workflow-adjudication/SEAL.json",
+        "sha256": "5aa904942669264ca598e0f4db474328fb3694b3490ca966789680f7b1c27d46"
+      },
+      {
+        "path": "records/independent/eaose-workflow-adjudication/SEAL.json",
+        "sha256": "f45f364179569eddeb8b8e7440d191348971202b7c560b9e0e7a54a655d0e094"
+      },
+      {
+        "path": "records/independent/synthesis/workflow-adjudication/SEAL.json",
+        "sha256": "50223b5c79d6cb06c7dcb48f7bc7260e35559916f320b7ed5a1d4bb7baf0c31e"
+      }
+    ],
+    "synthesis": "AMA-SYN-O01 original bounded minimum supplied; frozen typo-timing criterion remains unmet. O02 public-entry receiving, O03 final gates/acceptance and BWP remain separate."
   },
-  "source_mutation": "NONE_AT_CHECKPOINT_1",
-  "qualification": "NOT_STARTED_FOR_AMA",
-  "infrastructure_occurrences": [
-    {
-      "id": "AMA-SETUP-01",
-      "class": "transport-infrastructure",
-      "observation": "Initial full checkout ran out of workspace disk; removed only own incomplete copy and restored full same-identity checkout in owned temporary storage.",
-      "status": "CONTAINED",
-      "product_or_science_effect": "NONE"
-    }
-  ]
+  "completed_external_receiving": [
+    "SPR actual integration and actual-main canonical technical receiving at complete declared source/package limits; separate SPR accepting acts/closures are not claimed."
+  ],
+  "latest_workorder_receiving": {
+    "path": "coordination/current/workorders/CURRENT-SPECIFICATION-RECEIVING.json",
+    "observed_at_utc": "2026-12-06T04:33:39Z",
+    "complete_bodies_unchanged": [
+      317,
+      318,
+      319
+    ],
+    "new_comments": 0,
+    "credit": "Reuse prior complete receiving of exact unchanged bodies; no new cognitive credit from byte identity."
+  },
+  "historical_public_projection_review": {
+    "historical_tree": "5053394f897e9c9d97f917638e2b90003cb3f05f",
+    "historical_report_sha256": "3e895fda6f5bd0cdfda5cf88e8d6bd23655fa61dc5de9f26a579f42fef1a0fb8",
+    "recovered_report": "evidence/historical-publication-review/REPORT.md",
+    "recovery_provenance": "evidence/historical-publication-review/PROVENANCE.json",
+    "original_33_payload_seal_body_recovered": false,
+    "limit": "Exact historical report and transcript-visible records survive; original unprinted inventories, checker instruments/raw failures, freeze lists and subordinate seals were not saved and are not reconstructed as originals. A new current projection needs a distinct review."
+  }
 }

@@ -1,0 +1,101 @@
+{
+  "schema": "ama-public-successor-documentary-delta/1",
+  "recorded_at_utc": "2026-12-06T00:19:18.689637+00:00",
+  "old_tree": "7c1560bd680538c82d0a843fdf70f03934a484d3",
+  "new_tree": "5053394f897e9c9d97f917638e2b90003cb3f05f",
+  "old_freeze": {
+    "bytes": 98561,
+    "sha256": "183c79b60842e22adcc5f4f8736d736b967cbbfaa381973f2977f392131b7307"
+  },
+  "new_freeze": {
+    "bytes": 74081,
+    "sha256": "f03363b10a0d13c383de0da17dfe1b574944e57341fd8e2a77c0106fdaaeed44"
+  },
+  "new_file_count": 244,
+  "new_total_bytes": 31297315,
+  "unchanged_full_blob_identities": 241,
+  "changed_files": [
+    {
+      "path": "docs/research/implementaudit/ama-current-incorporation/PUBLIC-CORRESPONDENCE.json",
+      "bytes": 183618,
+      "sha256": "9685e033d98f7660609ac0a13556ad4e6d26ac8882b0ba2707d41d08a5b13985",
+      "git_blob_sha": "2bf7ca6850d24a82da22f1f4e8ac909ea0f4af8d"
+    },
+    {
+      "path": "docs/research/implementaudit/ama-current-incorporation/SOURCE-ROUTES.md",
+      "bytes": 11031,
+      "sha256": "d5687a5b63eba729f4cae51b224455637689155612faed4ea78245adce739a7d",
+      "git_blob_sha": "f37c0c3e5acd8677f87deced51c1ab30bf959e84"
+    },
+    {
+      "path": "docs/research/implementaudit/ama-current-incorporation/independent/eaa/REPORT.md",
+      "bytes": 19648,
+      "sha256": "e8b57366ac92d2f5add50269f5af4ad5e62ef6337f69f6cebb66600f197ba6fb",
+      "git_blob_sha": "bbe3cbb009985cc752b4efe6cc34d69add4bdd37"
+    }
+  ],
+  "full_diff": {
+    "bytes": 5007,
+    "sha256": "5891ee6e0ab728ecd6d97c41e98b535c3158c7515429d176102e319fe279c2df"
+  },
+  "saved_diff_equal": true,
+  "all_old_full_value_custody_checks_carry_forward": "All source/action/qualification/group/argument/metadata/seal/archive manifests are identical Git blobs; initial full-value/custody receipt is reused only for those identical subjects.",
+  "old_transformations_retained": 58,
+  "new_transformations": 59,
+  "relative_route": {
+    "source_document": "records/independent/eaa/REPORT.md",
+    "public_document": "independent/eaa/REPORT.md",
+    "original_relative_link": "RESULTS.json",
+    "original_exact_path": "/workspace/scratch/4fdb81a8da46/records/independent/eaa/RESULTS.json",
+    "archive_member": "records/independent/eaa/RESULTS.json",
+    "route": "../../ARCHIVAL-EVIDENCE-ROUTES.json",
+    "kind": "EXACT_ARCHIVE_MEMBER_FROM_RELATIVE_LINK"
+  },
+  "source_report_unchanged": true,
+  "original_report_identity": {
+    "bytes": 19625,
+    "sha256": "6255ac0611f07396be336dffb820e802fca5507a770cb2d3c87a1b97ad0b9fd7"
+  },
+  "raw_results_archive_route": [
+    {
+      "source_record": "records/independent/eaa/RESULTS.json",
+      "archive_member": "records/independent/eaa/RESULTS.json",
+      "identity": {
+        "bytes": 51340,
+        "sha256": "d6c54444ce96854ffb6b61a7fff096040da124681481d69d3ae3359394ee12f0"
+      },
+      "complete_checkpoint": {
+        "library_file_id": "libfile_fde3_f-ed1b0f7ac2e08191a67e200153dda56a_aa02c0ef91608191aad90d28bb8597de",
+        "file_id": "file_000000003fac8212960c953aefaf4e60",
+        "file_name": "AMA_Receiving_Challenge_Checkpoint_04_20261205.zip",
+        "version": 0,
+        "bytes": 21822012,
+        "sha256": "df93d031e7c57544265c63f7be048c1300eac4e5ce23bc185b9f5b0d55ba1b3d",
+        "payloads": 1835,
+        "manifest_sha256": "21af02b1a8e284baf5de3d60db8b251fa731f9ad438b4b912ff399d5a7feded8",
+        "full_roundtrip": true,
+        "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-ed1b0f7ac2e08191a67e200153dda56a_aa02c0ef91608191aad90d28bb8597de&account_id=personal",
+        "capture_scope": "Full receiving, all interim challenges and complete actual workflow judgments at the recorded checkpoint cutoff. Later publication/readback/gates and accepting effects are separately recorded."
+      },
+      "reason": "Complete raw local evidence retained in the saved checkpoint; current repository retention policy keeps raw transcripts/diagnostics and live run roots out of tracked source."
+    }
+  ],
+  "finding": "AMA-PUB-LINK-001 RESOLVED_AT_DOCUMENTARY_ROUTE_SCOPE",
+  "checker_occurrence": {
+    "receipt_path": "records/qualification/current-public-claims/RECEIPT.json",
+    "bytes": 1056,
+    "sha256": "e919d3f2cdcb984f0222dd5e387550dbf4032a5e59db35f9130ff42f7f974f53",
+    "actual_exit": 0,
+    "actual_subject_tree": "7c1560bd680538c82d0a843fdf70f03934a484d3",
+    "source_sha256": "6c3e4b4f01f7b902d70e1a17a2720aaee6c43933103f5d2b3eac9a3576cf25a5",
+    "source_unchanged_across_documentary_trees": true,
+    "streams_equal": {
+      "stdout": true,
+      "stderr": true
+    },
+    "new_checker_execution": false,
+    "applicability": "Existing static phrase/qualification/required-anchor predicates continue to apply to the unchanged substantive claims. The complete three-file delta changes one relative navigation route, route explanation, hashes/timestamp and its correspondence entry; it adds no new substantive product/installation/provenance/qualification claim. Actual exit0 remains bound to tree7c156, with this separate source/delta applicability inference. It is not relabeled as a run on505339 and is not a canonical or semantic gate."
+  },
+  "errors": [],
+  "scope": "Independent documentary successor delta; no product/science test, generator invocation, static checker rerun, publication or accepting act."
+}
