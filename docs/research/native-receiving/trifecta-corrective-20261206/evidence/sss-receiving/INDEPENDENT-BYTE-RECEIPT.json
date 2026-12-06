@@ -1,0 +1,685 @@
+{
+  "status": "READ_ONLY_EVIDENCE_RECEIVED",
+  "received_at_utc": "2026-12-06T10:06:09.659900+00:00",
+  "scope": "independent byte, JSON correspondence and current captured issue comparison; no build, verification replay, source mutation, issue mutation or acceptance",
+  "artifacts": [
+    {
+      "path": "recovery/retrospective/experiments/metadata-boundary/artifacts/ignored-changed/IMPLEMENTAUDIT.plugin.zip",
+      "case": "ignored-changed",
+      "role": "canonical_plugin",
+      "bytes": 599683,
+      "sha256": "19e43e1607ad665f9459ddb25fa91041fa824cbec4fd2dcadc0474ca4795a5ab",
+      "recorded_bytes_and_hash_match": true,
+      "source": {
+        "commit": "c1157e293c965c63451009b4b57cf92f5f76e38e",
+        "tree": "89e6917b6002462000720afc14f7de0dbe60531b",
+        "worktree_state": "clean"
+      },
+      "recorded_source_match": true,
+      "description": "Synthetic ignored metadata changes the delivered description.",
+      "recorded_description_match": true,
+      "member_count": 75,
+      "inventory_members_match": true,
+      "all_member_types_regular": true,
+      "metadata": {
+        ".claude-plugin/marketplace.json": {
+          "sha256": "6bfe929738c7ffdeb3282007c1fa4c78cbd24757f9f06cd6cf0ebd78388f932c",
+          "bytes": 329,
+          "description": "Synthetic ignored metadata changes the delivered description."
+        },
+        ".claude-plugin/plugin.json": {
+          "sha256": "29d7db37ee1e91c2395d86b4f6f3378f9ac313f361312fe8e83c6af46c4a71b5",
+          "bytes": 206,
+          "description": "Synthetic ignored metadata changes the delivered description."
+        },
+        ".codex-plugin/plugin.json": {
+          "sha256": "4e8b5c9b156ded3c0d43a50c858807337408a6f76474d80cec9523dd94041833",
+          "bytes": 911,
+          "description": "Synthetic ignored metadata changes the delivered description."
+        },
+        "IMPLEMENTAUDIT_PACKAGE.json": {
+          "sha256": "d4e63a6fa8e66a4a5f8b046020351cf58fb9fc2df6fd04ba4b5791ad8ed1c1d0",
+          "bytes": 6195,
+          "description": "Synthetic ignored metadata changes the delivered description."
+        }
+      },
+      "reserve_under_655360": 55677
+    },
+    {
+      "path": "recovery/retrospective/experiments/metadata-boundary/artifacts/ignored-changed/IMPLEMENTAUDIT.skill",
+      "case": "ignored-changed",
+      "role": "standalone_compatibility",
+      "bytes": 595097,
+      "sha256": "2223c3195f225f8eba08484aaa35d23e2b0b42d685576fa624f80fa80b8eec42",
+      "recorded_bytes_and_hash_match": true,
+      "source": {
+        "commit": "c1157e293c965c63451009b4b57cf92f5f76e38e",
+        "tree": "89e6917b6002462000720afc14f7de0dbe60531b",
+        "worktree_state": "clean"
+      },
+      "recorded_source_match": true,
+      "description": "Synthetic ignored metadata changes the delivered description.",
+      "recorded_description_match": true,
+      "member_count": 72,
+      "inventory_members_match": true,
+      "all_member_types_regular": true,
+      "metadata": {
+        "IMPLEMENTAUDIT_PACKAGE.json": {
+          "sha256": "d4e63a6fa8e66a4a5f8b046020351cf58fb9fc2df6fd04ba4b5791ad8ed1c1d0",
+          "bytes": 6195,
+          "description": "Synthetic ignored metadata changes the delivered description."
+        }
+      },
+      "reserve_under_655360": 60263
+    },
+    {
+      "path": "recovery/retrospective/experiments/metadata-boundary/artifacts/ignored-original/IMPLEMENTAUDIT.plugin.zip",
+      "case": "ignored-original",
+      "role": "canonical_plugin",
+      "bytes": 599711,
+      "sha256": "9c20187a9bd8dbb2c51ced8a45a4fc6c20e5d2f6a02bfa0052ce99d5324b887b",
+      "recorded_bytes_and_hash_match": true,
+      "source": {
+        "commit": "c1157e293c965c63451009b4b57cf92f5f76e38e",
+        "tree": "89e6917b6002462000720afc14f7de0dbe60531b",
+        "worktree_state": "clean"
+      },
+      "recorded_source_match": true,
+      "description": "Audit-closure governance skill for bounded, verified repository changes.",
+      "recorded_description_match": true,
+      "member_count": 75,
+      "inventory_members_match": true,
+      "all_member_types_regular": true,
+      "metadata": {
+        ".claude-plugin/marketplace.json": {
+          "sha256": "baa07799a3061c8b99d286472e43ce1263655f4064447c07141d9503ab24b544",
+          "bytes": 351,
+          "description": "Audit-closure governance skill for bounded, verified repository changes."
+        },
+        ".claude-plugin/plugin.json": {
+          "sha256": "858a0c4751581c08964d52bcd47bd04cc805e91abf672a6711a58acda34aaf70",
+          "bytes": 217,
+          "description": "Audit-closure governance skill for bounded, verified repository changes."
+        },
+        ".codex-plugin/plugin.json": {
+          "sha256": "4c527c0d567d74bd6d61294e6ce81db8c7cd8b674141d40ff069d4e3d82d664d",
+          "bytes": 922,
+          "description": "Audit-closure governance skill for bounded, verified repository changes."
+        },
+        "IMPLEMENTAUDIT_PACKAGE.json": {
+          "sha256": "f343f41a9e8212f432ea8bc1d6527d7f8ceddb0d3bb3b83f07274cb16cf35eb7",
+          "bytes": 6206,
+          "description": "Audit-closure governance skill for bounded, verified repository changes."
+        }
+      },
+      "reserve_under_655360": 55649
+    },
+    {
+      "path": "recovery/retrospective/experiments/metadata-boundary/artifacts/ignored-original/IMPLEMENTAUDIT.skill",
+      "case": "ignored-original",
+      "role": "standalone_compatibility",
+      "bytes": 595104,
+      "sha256": "1a0f21fec3c3d5d27a9c4c9d6f0b4eaaac4bd87de6df0b6ca1466f79e9d14654",
+      "recorded_bytes_and_hash_match": true,
+      "source": {
+        "commit": "c1157e293c965c63451009b4b57cf92f5f76e38e",
+        "tree": "89e6917b6002462000720afc14f7de0dbe60531b",
+        "worktree_state": "clean"
+      },
+      "recorded_source_match": true,
+      "description": "Audit-closure governance skill for bounded, verified repository changes.",
+      "recorded_description_match": true,
+      "member_count": 72,
+      "inventory_members_match": true,
+      "all_member_types_regular": true,
+      "metadata": {
+        "IMPLEMENTAUDIT_PACKAGE.json": {
+          "sha256": "f343f41a9e8212f432ea8bc1d6527d7f8ceddb0d3bb3b83f07274cb16cf35eb7",
+          "bytes": 6206,
+          "description": "Audit-closure governance skill for bounded, verified repository changes."
+        }
+      },
+      "reserve_under_655360": 60256
+    },
+    {
+      "path": "recovery/retrospective/experiments/metadata-boundary/artifacts/linked-metadata-changed/IMPLEMENTAUDIT.plugin.zip",
+      "case": "linked-metadata-changed",
+      "role": "canonical_plugin",
+      "bytes": 599698,
+      "sha256": "b57bf02048885d9d2c8fc73a12371564c1b7bc947c74fc2262b8953fb05e863a",
+      "recorded_bytes_and_hash_match": true,
+      "source": {
+        "commit": "b70c44cffca0ab8515ed740601b166b60c5761e5",
+        "tree": "e2405d3b5879ec0e9cb0dee77fc4f3863e3ca578",
+        "worktree_state": "clean"
+      },
+      "recorded_source_match": true,
+      "description": "Synthetic review description changed outside the committed source.",
+      "recorded_description_match": true,
+      "member_count": 75,
+      "inventory_members_match": true,
+      "all_member_types_regular": true,
+      "metadata": {
+        ".claude-plugin/marketplace.json": {
+          "sha256": "0a25ad647809103043ed0d533640a662c9282393e8dd48931a3877e4d85a87d4",
+          "bytes": 339,
+          "description": "Synthetic review description changed outside the committed source."
+        },
+        ".claude-plugin/plugin.json": {
+          "sha256": "bb1eed2e6ab3b2b93bf24fa55038363ed1cf7853b54f1baa6db695aadfc78206",
+          "bytes": 211,
+          "description": "Synthetic review description changed outside the committed source."
+        },
+        ".codex-plugin/plugin.json": {
+          "sha256": "c7b051e7192b2fbff4f9f78101d92723e5c998d5e78086d94bdef76080c68a53",
+          "bytes": 916,
+          "description": "Synthetic review description changed outside the committed source."
+        },
+        "IMPLEMENTAUDIT_PACKAGE.json": {
+          "sha256": "7651ae975dce9d9652366323010827c883c885d246712d9c0d162adfed942199",
+          "bytes": 6200,
+          "description": "Synthetic review description changed outside the committed source."
+        }
+      },
+      "reserve_under_655360": 55662
+    },
+    {
+      "path": "recovery/retrospective/experiments/metadata-boundary/artifacts/linked-metadata-changed/IMPLEMENTAUDIT.skill",
+      "case": "linked-metadata-changed",
+      "role": "standalone_compatibility",
+      "bytes": 595099,
+      "sha256": "8db6361e7e6263d7f227d27bf56155441b321e6b9afdb40e0d577a4ed0fb2371",
+      "recorded_bytes_and_hash_match": true,
+      "source": {
+        "commit": "b70c44cffca0ab8515ed740601b166b60c5761e5",
+        "tree": "e2405d3b5879ec0e9cb0dee77fc4f3863e3ca578",
+        "worktree_state": "clean"
+      },
+      "recorded_source_match": true,
+      "description": "Synthetic review description changed outside the committed source.",
+      "recorded_description_match": true,
+      "member_count": 72,
+      "inventory_members_match": true,
+      "all_member_types_regular": true,
+      "metadata": {
+        "IMPLEMENTAUDIT_PACKAGE.json": {
+          "sha256": "7651ae975dce9d9652366323010827c883c885d246712d9c0d162adfed942199",
+          "bytes": 6200,
+          "description": "Synthetic review description changed outside the committed source."
+        }
+      },
+      "reserve_under_655360": 60261
+    },
+    {
+      "path": "recovery/retrospective/experiments/metadata-boundary/artifacts/linked-metadata-original/IMPLEMENTAUDIT.plugin.zip",
+      "case": "linked-metadata-original",
+      "role": "canonical_plugin",
+      "bytes": 599705,
+      "sha256": "4f2b51a46142f8b9d9edbec08b186d1a0fbfd005de5bfa74d3a0a261f3a81f3c",
+      "recorded_bytes_and_hash_match": true,
+      "source": {
+        "commit": "b70c44cffca0ab8515ed740601b166b60c5761e5",
+        "tree": "e2405d3b5879ec0e9cb0dee77fc4f3863e3ca578",
+        "worktree_state": "clean"
+      },
+      "recorded_source_match": true,
+      "description": "Audit-closure governance skill for bounded, verified repository changes.",
+      "recorded_description_match": true,
+      "member_count": 75,
+      "inventory_members_match": true,
+      "all_member_types_regular": true,
+      "metadata": {
+        ".claude-plugin/marketplace.json": {
+          "sha256": "baa07799a3061c8b99d286472e43ce1263655f4064447c07141d9503ab24b544",
+          "bytes": 351,
+          "description": "Audit-closure governance skill for bounded, verified repository changes."
+        },
+        ".claude-plugin/plugin.json": {
+          "sha256": "858a0c4751581c08964d52bcd47bd04cc805e91abf672a6711a58acda34aaf70",
+          "bytes": 217,
+          "description": "Audit-closure governance skill for bounded, verified repository changes."
+        },
+        ".codex-plugin/plugin.json": {
+          "sha256": "4c527c0d567d74bd6d61294e6ce81db8c7cd8b674141d40ff069d4e3d82d664d",
+          "bytes": 922,
+          "description": "Audit-closure governance skill for bounded, verified repository changes."
+        },
+        "IMPLEMENTAUDIT_PACKAGE.json": {
+          "sha256": "f343f41a9e8212f432ea8bc1d6527d7f8ceddb0d3bb3b83f07274cb16cf35eb7",
+          "bytes": 6206,
+          "description": "Audit-closure governance skill for bounded, verified repository changes."
+        }
+      },
+      "reserve_under_655360": 55655
+    },
+    {
+      "path": "recovery/retrospective/experiments/metadata-boundary/artifacts/linked-metadata-original/IMPLEMENTAUDIT.skill",
+      "case": "linked-metadata-original",
+      "role": "standalone_compatibility",
+      "bytes": 595116,
+      "sha256": "9a52a8a1b65a108544dfd5f0bd3cb6c0ff66f7f27211512474f6ab776c7b3066",
+      "recorded_bytes_and_hash_match": true,
+      "source": {
+        "commit": "b70c44cffca0ab8515ed740601b166b60c5761e5",
+        "tree": "e2405d3b5879ec0e9cb0dee77fc4f3863e3ca578",
+        "worktree_state": "clean"
+      },
+      "recorded_source_match": true,
+      "description": "Audit-closure governance skill for bounded, verified repository changes.",
+      "recorded_description_match": true,
+      "member_count": 72,
+      "inventory_members_match": true,
+      "all_member_types_regular": true,
+      "metadata": {
+        "IMPLEMENTAUDIT_PACKAGE.json": {
+          "sha256": "f343f41a9e8212f432ea8bc1d6527d7f8ceddb0d3bb3b83f07274cb16cf35eb7",
+          "bytes": 6206,
+          "description": "Audit-closure governance skill for bounded, verified repository changes."
+        }
+      },
+      "reserve_under_655360": 60244
+    },
+    {
+      "path": "recovery/retrospective/experiments/metadata-boundary/artifacts/regular-positive/IMPLEMENTAUDIT.plugin.zip",
+      "case": "regular-positive",
+      "role": "canonical_plugin",
+      "bytes": 599710,
+      "sha256": "b7544790fcfdba41f5eefea78ae32f2f7249445c5676992995c66fbafaf80351",
+      "recorded_bytes_and_hash_match": true,
+      "source": {
+        "commit": "04c548ee78bc58218e08ab7fd51a8ca7798f392f",
+        "tree": "1bf92a61bccf1d5016eb76463069a5df454ec868",
+        "worktree_state": "clean"
+      },
+      "recorded_source_match": true,
+      "description": "Audit-closure governance skill for bounded, verified repository changes.",
+      "recorded_description_match": true,
+      "member_count": 75,
+      "inventory_members_match": true,
+      "all_member_types_regular": true,
+      "metadata": {
+        ".claude-plugin/marketplace.json": {
+          "sha256": "baa07799a3061c8b99d286472e43ce1263655f4064447c07141d9503ab24b544",
+          "bytes": 351,
+          "description": "Audit-closure governance skill for bounded, verified repository changes."
+        },
+        ".claude-plugin/plugin.json": {
+          "sha256": "858a0c4751581c08964d52bcd47bd04cc805e91abf672a6711a58acda34aaf70",
+          "bytes": 217,
+          "description": "Audit-closure governance skill for bounded, verified repository changes."
+        },
+        ".codex-plugin/plugin.json": {
+          "sha256": "4c527c0d567d74bd6d61294e6ce81db8c7cd8b674141d40ff069d4e3d82d664d",
+          "bytes": 922,
+          "description": "Audit-closure governance skill for bounded, verified repository changes."
+        },
+        "IMPLEMENTAUDIT_PACKAGE.json": {
+          "sha256": "f343f41a9e8212f432ea8bc1d6527d7f8ceddb0d3bb3b83f07274cb16cf35eb7",
+          "bytes": 6206,
+          "description": "Audit-closure governance skill for bounded, verified repository changes."
+        }
+      },
+      "reserve_under_655360": 55650
+    },
+    {
+      "path": "recovery/retrospective/experiments/metadata-boundary/artifacts/regular-positive/IMPLEMENTAUDIT.skill",
+      "case": "regular-positive",
+      "role": "standalone_compatibility",
+      "bytes": 595117,
+      "sha256": "2b9392733d6ce26e2de2c20090b447eae40361115094c50f89b1fd826b06a1e3",
+      "recorded_bytes_and_hash_match": true,
+      "source": {
+        "commit": "04c548ee78bc58218e08ab7fd51a8ca7798f392f",
+        "tree": "1bf92a61bccf1d5016eb76463069a5df454ec868",
+        "worktree_state": "clean"
+      },
+      "recorded_source_match": true,
+      "description": "Audit-closure governance skill for bounded, verified repository changes.",
+      "recorded_description_match": true,
+      "member_count": 72,
+      "inventory_members_match": true,
+      "all_member_types_regular": true,
+      "metadata": {
+        "IMPLEMENTAUDIT_PACKAGE.json": {
+          "sha256": "f343f41a9e8212f432ea8bc1d6527d7f8ceddb0d3bb3b83f07274cb16cf35eb7",
+          "bytes": 6206,
+          "description": "Audit-closure governance skill for bounded, verified repository changes."
+        }
+      },
+      "reserve_under_655360": 60243
+    }
+  ],
+  "pairs": [
+    {
+      "family": "linked-metadata",
+      "role": "canonical_plugin",
+      "same_member_population": true,
+      "changed_members": [
+        ".claude-plugin/marketplace.json",
+        ".claude-plugin/plugin.json",
+        ".codex-plugin/plugin.json",
+        "IMPLEMENTAUDIT_INVENTORY.json",
+        "IMPLEMENTAUDIT_PACKAGE.json"
+      ],
+      "only_metadata_and_inventory_changed": true,
+      "same_embedded_source": true
+    },
+    {
+      "family": "linked-metadata",
+      "role": "standalone_compatibility",
+      "same_member_population": true,
+      "changed_members": [
+        "IMPLEMENTAUDIT_INVENTORY.json",
+        "IMPLEMENTAUDIT_PACKAGE.json"
+      ],
+      "only_metadata_and_inventory_changed": true,
+      "same_embedded_source": true
+    },
+    {
+      "family": "ignored",
+      "role": "canonical_plugin",
+      "same_member_population": true,
+      "changed_members": [
+        ".claude-plugin/marketplace.json",
+        ".claude-plugin/plugin.json",
+        ".codex-plugin/plugin.json",
+        "IMPLEMENTAUDIT_INVENTORY.json",
+        "IMPLEMENTAUDIT_PACKAGE.json"
+      ],
+      "only_metadata_and_inventory_changed": true,
+      "same_embedded_source": true
+    },
+    {
+      "family": "ignored",
+      "role": "standalone_compatibility",
+      "same_member_population": true,
+      "changed_members": [
+        "IMPLEMENTAUDIT_INVENTORY.json",
+        "IMPLEMENTAUDIT_PACKAGE.json"
+      ],
+      "only_metadata_and_inventory_changed": true,
+      "same_embedded_source": true
+    }
+  ],
+  "source_files": [
+    {
+      "path": "scripts/package-contract.py",
+      "bytes": 53998,
+      "sha256": "b1084a674308790bf106419f43c330203f7e4d2e826458fc889eacbab61c666f",
+      "preserved_snapshot_match": true
+    },
+    {
+      "path": "scripts/load-work-graph-c5-executor.py",
+      "bytes": 96951,
+      "sha256": "a6773573ebb3e42da185651e6fdf3a2a6d542b2b9143a541e92653fbdbc1a389",
+      "preserved_snapshot_match": true
+    },
+    {
+      "path": "tests/package-contract.test.sh",
+      "bytes": 15089,
+      "sha256": "5df28eb89dc5fd0640e51a18326d1c534d585cc5d174d5f1b1c5078ce4591398",
+      "preserved_snapshot_match": true
+    },
+    {
+      "path": "tests/c5-current-source-receiving.py",
+      "bytes": 58527,
+      "sha256": "23a7b1799f29ebcdc0f6795cab8a1390b61305e9650f3d4ba68946e28fcc0693",
+      "preserved_snapshot_match": true
+    },
+    {
+      "path": "fixtures/work-graph-c5-inputs/execution-r5-hosted-ubuntu24-sss-package-python312.json",
+      "bytes": 8283,
+      "sha256": "e697258a9c72ae28f51a71faba8a4d9b719a2add2135c12f0140e2c40a82d243",
+      "preserved_snapshot_match": true
+    },
+    {
+      "path": "fixtures/work-graph-c5-inputs/genuine-r5-hosted-ubuntu24-sss-package-execution-profile.json",
+      "bytes": 9721,
+      "sha256": "c3fa9c91ed38c68f614ff8e27df3aaa8d5482a3d1e10f8ee37e3c85e84ebcb95",
+      "preserved_snapshot_match": true
+    },
+    {
+      "path": "fixtures/semantic-preservation/cases.json",
+      "bytes": 29580,
+      "sha256": "35e2b268f47792d32a4591b8d515828d17db68fc19bc7a2be9ac43a9cd2dc839",
+      "preserved_snapshot_match": true
+    },
+    {
+      "path": "scripts/qualify-work-graph-c5-setup.py",
+      "bytes": 92058,
+      "sha256": "78cb67524c78fbf3dafb00b0ed719e80592ad0f3ae8f7da4b9a1da5e3275b35e",
+      "preserved_snapshot_match": true
+    },
+    {
+      "path": "tests/composite-source.test.sh",
+      "bytes": 398,
+      "sha256": "5cb6693fdd928ee18852b52383ca3973edf2b0d930bb719d13bdf726ce8788c0",
+      "preserved_snapshot_match": true
+    },
+    {
+      "path": "fixtures/public-projection/semantic-preservation.json",
+      "bytes": 5877,
+      "sha256": "e07129f97b8ebe11c4d3736fd162b103046c7daf80d8b1ab7b749564a29fecf4",
+      "preserved_snapshot_match": true
+    },
+    {
+      "path": "package/implementaudit-package.json",
+      "bytes": 6206,
+      "sha256": "f343f41a9e8212f432ea8bc1d6527d7f8ceddb0d3bb3b83f07274cb16cf35eb7",
+      "preserved_snapshot_match": true
+    },
+    {
+      "path": "fixtures/package-contract/source_boundary_test.py",
+      "bytes": 9807,
+      "sha256": "f05f59cfba7c7738e8dabacf6298ed1db10ea0fb0e6bc0b36cebaee9fdf29762",
+      "preserved_snapshot_match": true
+    }
+  ],
+  "research": {
+    "source_file_count": 11,
+    "all_exact_source_hashes_match_current": true,
+    "property_records": [
+      {
+        "id": "ESA-010",
+        "source_path": "docs/research/genealogy/current-programme/v1/families/sss/current/data/SSS-L1-properties.json",
+        "source_pointer": "/body/properties/9",
+        "stored_row_equal": true,
+        "independent_reference_expansion_equal": true,
+        "expanded_value_sha256": "e295f1bfb19fd435b0c02bb8bd6cd758eb341e2fba6da053de71fbb479cc59df"
+      },
+      {
+        "id": "ESA-021",
+        "source_path": "docs/research/genealogy/current-programme/v1/families/sss/current/data/SSS-L1-properties.json",
+        "source_pointer": "/body/properties/20",
+        "stored_row_equal": true,
+        "independent_reference_expansion_equal": true,
+        "expanded_value_sha256": "754bb3b4508e56117b774f5ec8d0e4a54c5cefe49abc019e4f0c8923982a0924"
+      },
+      {
+        "id": "ESA-038",
+        "source_path": "docs/research/genealogy/current-programme/v1/families/sss/current/data/SSS-L1-properties.json",
+        "source_pointer": "/body/properties/37",
+        "stored_row_equal": true,
+        "independent_reference_expansion_equal": true,
+        "expanded_value_sha256": "8297b5830e159d5b19acfc62b0e7dc815201480f444ed2c7a08eb9391a73719d"
+      },
+      {
+        "id": "ESME-C025",
+        "source_path": "docs/research/genealogy/current-programme/v1/families/sss/current/data/SSS-L2-properties.json",
+        "source_pointer": "/body/properties/24",
+        "stored_row_equal": true,
+        "independent_reference_expansion_equal": true,
+        "expanded_value_sha256": "7125e73cb75329d3d21dfefd5af518ecab687a63e9c3e5e8e20991a04fbb97d0"
+      },
+      {
+        "id": "ESPLE-021",
+        "source_path": "docs/research/genealogy/current-programme/v1/families/sss/current/data/SSS-L3-properties.json",
+        "source_pointer": "/body/properties/20",
+        "stored_row_equal": true,
+        "independent_reference_expansion_equal": true,
+        "expanded_value_sha256": "0c7cfc71050b1b1b4983e1b843e8c9ea4788f0e92582699e612c798d28cf7c0d"
+      },
+      {
+        "id": "ESPLE-029",
+        "source_path": "docs/research/genealogy/current-programme/v1/families/sss/current/data/SSS-L3-properties.json",
+        "source_pointer": "/body/properties/28",
+        "stored_row_equal": true,
+        "independent_reference_expansion_equal": true,
+        "expanded_value_sha256": "011df1294f92118c53584baf0e9a8da72835890a78c1918a35ac127f8ce1b2a6"
+      }
+    ],
+    "complete_disposition_records_equal": 12,
+    "complete_material_synthesis_groups_equal": 3,
+    "exact_material_spans_equal": 5,
+    "scientific_work_reexecuted": false
+  },
+  "issues": [
+    {
+      "number": 322,
+      "state": "closed",
+      "state_reason": "completed",
+      "body_sha256": "62d85b877a433534841c6dc622b1c4e79cd030255749b0a63a272537a4b8160b",
+      "complete_body_equal": true,
+      "comment_count": 5,
+      "complete_comment_population_equal": true,
+      "comments": [
+        {
+          "id": 7308695369,
+          "bytes": 51788,
+          "sha256": "b75827b5bcb5d18677f60d9c71030d6aa4e75ccdf0efc942a7205503433fd651",
+          "complete_body_equal": true
+        },
+        {
+          "id": 7308696907,
+          "bytes": 53425,
+          "sha256": "e099ce1f0e911dcfc080ff11dc9e8752408f01980cb97c4e8387bc1b0b85187f",
+          "complete_body_equal": true
+        },
+        {
+          "id": 7434427221,
+          "bytes": 2653,
+          "sha256": "869ace6bc0a5548eaf9835824e4db0d2173def1c8927d0c98dd7301694260e53",
+          "complete_body_equal": true
+        },
+        {
+          "id": 7435481772,
+          "bytes": 1629,
+          "sha256": "61bd314e18476167612a35c514bbcaa3d9177642d81ed4bec884eeb138cb027c",
+          "complete_body_equal": true
+        },
+        {
+          "id": 7441239627,
+          "bytes": 13762,
+          "sha256": "2e47d42ec15d063bbedf5e3ac80469ba296622c6579f7ad73d8e6f6c144c630a",
+          "complete_body_equal": true
+        }
+      ]
+    },
+    {
+      "number": 323,
+      "state": "closed",
+      "state_reason": "completed",
+      "body_sha256": "61ad52ff339ee3d964ddf4cb0c606b6471c21086d9607c191d90e800d55c85fc",
+      "complete_body_equal": true,
+      "comment_count": 7,
+      "complete_comment_population_equal": true,
+      "comments": [
+        {
+          "id": 7308713635,
+          "bytes": 50298,
+          "sha256": "8f9b219b6965ae73dc79bbea61d34e1292d9791114d453150793c1a978fab214",
+          "complete_body_equal": true
+        },
+        {
+          "id": 7308715338,
+          "bytes": 45220,
+          "sha256": "a1e54510900287ced601fad47cb7a98005ab877ed499ba0a29953c8ffcc1d81d",
+          "complete_body_equal": true
+        },
+        {
+          "id": 7433515167,
+          "bytes": 1931,
+          "sha256": "e22ffc29042541d854532c63348075e5167b42e9c7ebc614defe73b0bd1d96a1",
+          "complete_body_equal": true
+        },
+        {
+          "id": 7434426763,
+          "bytes": 2641,
+          "sha256": "e13a4f68688ca14ec5f3a383e6a6a7dd18fcaf655c18aa20f9fa28bc3c6df5b6",
+          "complete_body_equal": true
+        },
+        {
+          "id": 7434516431,
+          "bytes": 758,
+          "sha256": "9692141ee5b592dce616e873088f745280aa3d2f0ab68e6eed88b9ced896c93d",
+          "complete_body_equal": true
+        },
+        {
+          "id": 7435481263,
+          "bytes": 1611,
+          "sha256": "31973772cb708fd5067718f380cac621e865b6f7a85dad19a6f1d2dd7ae97918",
+          "complete_body_equal": true
+        },
+        {
+          "id": 7441238653,
+          "bytes": 12793,
+          "sha256": "95b781fa5eb3df7e3ba50b1ec08546c5843d37386ee19dcb5f100739e4d6c300",
+          "complete_body_equal": true
+        }
+      ]
+    },
+    {
+      "number": 324,
+      "state": "closed",
+      "state_reason": "completed",
+      "body_sha256": "9b51da338887a57fabdaa05ba133e32b6aa8efe3bfd7deab761b7cb78aff3a57",
+      "complete_body_equal": true,
+      "comment_count": 7,
+      "complete_comment_population_equal": true,
+      "comments": [
+        {
+          "id": 7308977498,
+          "bytes": 59814,
+          "sha256": "ee7abe269d7eaa4979e612869e42edc51db9767308e4d0b94e010c189111a3d6",
+          "complete_body_equal": true
+        },
+        {
+          "id": 7308978666,
+          "bytes": 30759,
+          "sha256": "0dbea98616ffcf8b2cd7bb0a0b30890b2786a63e2c4ed69284abaaa84fa4557d",
+          "complete_body_equal": true
+        },
+        {
+          "id": 7434426979,
+          "bytes": 2693,
+          "sha256": "fc9febfa65832e5ba5d2009389dc26444de1599ad63758396944bd4da232f6e1",
+          "complete_body_equal": true
+        },
+        {
+          "id": 7435481529,
+          "bytes": 1731,
+          "sha256": "f89878e53e18c5a19dabb1483a877e43b65059f48f727c87019c3bd66b372e3a",
+          "complete_body_equal": true
+        },
+        {
+          "id": 7441239210,
+          "bytes": 13390,
+          "sha256": "0b9b942b5eaa6649adbd732f2eae42e55bb733a621715bd346561f077d7ee92a",
+          "complete_body_equal": true
+        },
+        {
+          "id": 7441248595,
+          "bytes": 28981,
+          "sha256": "d069029f114335290fbc065ad273d2321d1d8d7a942c5d16ab6365ca7b6595cf",
+          "complete_body_equal": true
+        },
+        {
+          "id": 7441375507,
+          "bytes": 19264,
+          "sha256": "24ab751a23b37f163a971b4e45b18a0630a701034a8d68116483b5ff14044467",
+          "complete_body_equal": true
+        }
+      ]
+    }
+  ]
+}

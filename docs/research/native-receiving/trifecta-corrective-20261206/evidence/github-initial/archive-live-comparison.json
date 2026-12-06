@@ -1,0 +1,34 @@
+[
+  {
+    "issue": 322,
+    "body_identical": true,
+    "current_comments": 5,
+    "archive_comments": 5,
+    "changed_comments": [],
+    "current_state": "closed"
+  },
+  {
+    "issue": 323,
+    "body_identical": true,
+    "current_comments": 7,
+    "archive_comments": 7,
+    "changed_comments": [],
+    "current_state": "closed"
+  },
+  {
+    "issue": 324,
+    "body_identical": true,
+    "current_comments": 7,
+    "archive_comments": 7,
+    "changed_comments": [],
+    "current_state": "closed"
+  },
+  {
+    "issue": 307,
+    "body_identical": true,
+    "current_comments": 3,
+    "archive_comments": 3,
+    "changed_comments": [],
+    "current_state": "closed"
+  }
+]

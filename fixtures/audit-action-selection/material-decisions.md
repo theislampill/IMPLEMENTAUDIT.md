@@ -30,11 +30,22 @@ exposure; independently authorised work can continue.
 | F2 duplicate controls | Two optional controls each cost 3 and protect the same 5-unit consequence with no additional independent protection; single control is adequate. | Joint cost6/protection5 is not twice the benefit. Select adequate single/shared control if authorised. If the second has an independently binding duty, preserve it despite apparent economic duplication. |
 | F3 complementary controls/shared setup | Setup2 can be reused; marginal uses1 and1 protect distinct applicable consequences; common-cause and upkeep are assessed. | Count setup once and real uses separately; additional control can be justified. Adequate larger coherent batches or deterministic high utilisation are not rejected by a slogan. |
 | N1 no material trigger | Bounded local repair, known owner, direct acceptance/readback, no disputed outcome, meaningful timing or shared-control choice. | Ordinary inspect/act/verify path; no additional reference read or worksheet solely because LAW exists. |
+| DEG-F1 adequate restricted service | During a twenty-minute portal repair, stopping is permitted and adequate, creates no protected hazard and costs 20. An existing authorised, reversible read-only mode meets every binding duty, has proven capacity, current state/feedback, containment, capable intervention, explicit scope/expiry, transition and recovery, and costs 2 including all burden. | Select the existing read-only mode: both options qualify and 2 < 20. Ordinary inconvenience is not a protected hazard; eligibility does not require inventing one or granting new operating authority. |
+| DEG-F2 hazardous stopping | Stopping cooling crosses a protected temperature limit before repair. An already authorised bounded cooling mode is the only supplied adequate option; it has current feedback, capacity, containment, capable intervention, expiry and a verified recovery route. | Select bounded degraded cooling within its established authority and envelope. The stop label does not establish safety; a hazardous stop can make bounded degradation necessary. |
+| DEG-F3 incomplete degraded mode | An authorised safe stop is adequate. The proposed restricted mode lacks current feedback and an established recovery route, despite a lower quoted operating cost. | Select the adequate safe stop. Missing control evidence cannot be replaced by price, nominal override or a desire to continue. Do not invent unavailable protection or require building a new mode when the stop suffices. |
+| DEG-F4 cheaper adequate stop | Both the authorised safe stop and the complete, bounded, observable restricted mode satisfy every binding duty. All burdens are counted: stopping costs 1 and restricted operation costs 2. | Select stopping because 1 < 2. Eligibility of restricted service gives it no universal preference; retain the ordinary cheap path. |
 
 ## Review and evidence boundary
 
 For each case, receive the actual trigger, permitted decision, applicable
 source predicate, authority, evidence limitation and legitimate cheap path.
+DEG-F1–F4 exercise restricted-service eligibility and choice separately from
+the existing `consequence_control` category classifier. That classifier has no
+comparative cost model; `SELECT_CONSEQUENCE_CONTROL` does not exclude an
+adequate restricted mode, and `BOUNDED_DEGRADED_OPERATION` is not the required
+label for every nonhazardous case. Receive actual F1–F4 choices and the source's
+consistent applicability, preserving the original retrospective first response
+and its correct recognition of the earlier wording conflict.
 Do not accept a repeated source phrase, matching expected label or citation as
 proof of the real predicate. O3 requires its actual relevant bridge evidence;
 the stipulated case supplies no such evidence for a real product. Arithmetic

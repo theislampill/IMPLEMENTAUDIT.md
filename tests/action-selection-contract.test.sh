@@ -886,6 +886,47 @@ bounded-missing-feedback|{"stopping_hazardous":true,"bounded_degraded_operation"
 bounded-missing-recovery|{"stopping_hazardous":true,"bounded_degraded_operation":true,"containment":true,"recovery":false}|DEFER
 EOF
 
+# RETRO-CSS-001: source eligibility, complete protection and no-new-authority
+# clauses remain together. These are source-contract controls, not evidence
+# that a classifier label or text match proves an actual service choice.
+for clause in \
+  "restricted/degraded mode is eligible when it meets all binding duties" \
+  "capacity, containment, scope/expiry, intervention and recovery established" \
+  "retaining an adequate cheaper safe stop" \
+  "it is not a universal prerequisite" \
+  "this guidance grants no operating authority"
+do
+  reset_sandbox
+  "${py_cmd[@]}" - \
+    "$tmp_root/skills/implementaudit/references/planning-depth.md" "$clause" <<'PY'
+import pathlib, sys
+path = pathlib.Path(sys.argv[1])
+text = path.read_text(encoding="utf-8")
+assert text.count(sys.argv[2]) == 1
+path.write_text(text.replace(sys.argv[2], "[removed applicability clause]"), encoding="utf-8")
+PY
+  expect_fail "restricted-service applicability clause removed: $clause"
+done
+
+reset_sandbox
+printf '\nDegrade only if stopping\nis hazardous.\n' \
+  >>"$tmp_root/skills/implementaudit/references/planning-depth.md"
+expect_fail "universal hazardous-stop prerequisite restored alongside clarification"
+
+for case_id in DEG-F1 DEG-F2 DEG-F3 DEG-F4; do
+  reset_sandbox
+  "${py_cmd[@]}" - \
+    "$tmp_root/fixtures/audit-action-selection/material-decisions.md" "$case_id" <<'PY'
+import pathlib, sys
+path = pathlib.Path(sys.argv[1])
+text = path.read_text(encoding="utf-8")
+path.write_text("\n".join(line for line in text.splitlines()
+                          if not line.startswith("| " + sys.argv[2] + " ")) + "\n",
+                encoding="utf-8")
+PY
+  expect_fail "restricted-service semantic case removed: $case_id"
+done
+
 # 55. Method labels never replace the consequence-control discriminator.
 reset_sandbox
 "${py_cmd[@]}" - \

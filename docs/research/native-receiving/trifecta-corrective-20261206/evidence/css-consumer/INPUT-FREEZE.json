@@ -1,0 +1,15 @@
+{
+  "scope": "Prospective bounded source-fed consumer. Candidate source; no oracle or expected outcome file exposed. No installed activation or efficacy claim.",
+  "files": [
+    {
+      "path": "TASK.md",
+      "bytes": 2627,
+      "sha256": "d9ab7d19706872dee069206bccd366ab74f7fe2cf0c536e896d9e85762e3d9e5"
+    },
+    {
+      "path": "planning-depth.md",
+      "bytes": 29049,
+      "sha256": "7e2b1d13feeab10fcc72ce018f79943acc874f9d69255ca6727f646ab108b292"
+    }
+  ]
+}
