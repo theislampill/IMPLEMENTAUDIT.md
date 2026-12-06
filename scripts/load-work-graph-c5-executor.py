@@ -541,7 +541,20 @@ R5_SSS_PACKAGE_PINS=types.MappingProxyType({
     R5_SSS_PACKAGE_EXECUTION_SELECTION:'c3fa9c91ed38c68f614ff8e27df3aaa8d5482a3d1e10f8ee37e3c85e84ebcb95',
 })
 
+# BWP retains SSS's producer/runtime policy and selects only its two changed
+# source consumers. V36 and every earlier tuple keep their original meaning.
+R5_BWP_UNRESOLVED_SOURCE_REVISION='R5_HOSTED_UBUNTU24_BWP_UNRESOLVED_SOURCE_20261206_V37'
+R5_BWP_UNRESOLVED_PINS=types.MappingProxyType({
+    **R5_SSS_PACKAGE_PINS,
+    COMPILER:'bc097f0ad4e27fbca90272f91f0f0d57cda7c24dbb7425344ce0a85e657ef847',
+    COMPLETION:'8bd3a8db727180a6abb3867023700be67b80b7f43a4b1c43fdf8fe5f33931672',
+})
+
 def _selection(profile,source_revision=None):
+    if source_revision == R5_BWP_UNRESOLVED_SOURCE_REVISION:
+        if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
+            raise ValueError('BWP unresolved source requires the fixed R5 hosted source profile')
+        return R5_BWP_UNRESOLVED_PINS,R5_SSS_PACKAGE_BASE_SELECTION,R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,R5_SSS_PACKAGE_EXECUTION_SELECTION,R5_SSS_PACKAGE_ORIGINS
     if source_revision == R5_SSS_PACKAGE_SOURCE_REVISION:
         if type(source_revision) is not str or type(profile) is not str or profile != R5_HOSTED_PROFILE:
             raise ValueError('SSS package source requires the fixed R5 hosted source profile')
@@ -823,7 +836,7 @@ def _read(name, profile=PROFILE,source_revision=None):
                             R5_IMAGE23_CACHE02_ENTROPY_RUNTIME_SOURCE_REVISION) and name == EXECUTOR
             and pins.get(name) == R5_HOSTED_ENTROPY_EXECUTOR_SHA256):
         physical = R5_HOSTED_ENTROPY_EXECUTOR_MEMBER
-    if (source_revision in (R5_IMAGE23_ACL_NAMESPACE_RUNTIME_SOURCE_REVISION, R5_F_CURRENT_SOURCE_REVISION, R5_BUDGET6_SOURCE_REVISION, R5_ROUTE_REF_SOURCE_REVISION, R5_SSS_PACKAGE_SOURCE_REVISION)
+    if (source_revision in (R5_IMAGE23_ACL_NAMESPACE_RUNTIME_SOURCE_REVISION, R5_F_CURRENT_SOURCE_REVISION, R5_BUDGET6_SOURCE_REVISION, R5_ROUTE_REF_SOURCE_REVISION, R5_SSS_PACKAGE_SOURCE_REVISION, R5_BWP_UNRESOLVED_SOURCE_REVISION)
             and name == EXECUTOR
             and pins.get(name) == R5_HOSTED_ACL_NAMESPACE_EXECUTOR_SHA256):
         physical = R5_HOSTED_ACL_NAMESPACE_EXECUTOR_MEMBER
@@ -899,7 +912,7 @@ class _Engine:
                                     R5_IMAGE23_CACHE02_RUNTIME_SOURCE_REVISION,
                                     R5_IMAGE23_ENTROPY_RUNTIME_SOURCE_REVISION,
                                     R5_IMAGE23_CACHE02_ENTROPY_RUNTIME_SOURCE_REVISION,
-                                    R5_IMAGE23_ACL_NAMESPACE_RUNTIME_SOURCE_REVISION, R5_F_CURRENT_SOURCE_REVISION, R5_BUDGET6_SOURCE_REVISION, R5_ROUTE_REF_SOURCE_REVISION, R5_SSS_PACKAGE_SOURCE_REVISION):
+                                    R5_IMAGE23_ACL_NAMESPACE_RUNTIME_SOURCE_REVISION, R5_F_CURRENT_SOURCE_REVISION, R5_BUDGET6_SOURCE_REVISION, R5_ROUTE_REF_SOURCE_REVISION, R5_SSS_PACKAGE_SOURCE_REVISION, R5_BWP_UNRESOLVED_SOURCE_REVISION):
             validate_git_directory_selection_v1(selection)
         # The unchanged data reader names its historical logical fixture key.
         # This explicit map binds that key to the separately captured execution

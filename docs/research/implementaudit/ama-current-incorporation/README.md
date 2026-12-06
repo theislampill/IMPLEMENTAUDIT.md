@@ -1,3 +1,54 @@
+# Current AMA incorporation — consolidated candidate
+
+## Current forward layer — 6 December 2026
+
+Read the [consolidated candidate incorporation](candidate/INCORPORATION.md),
+[keyed current operands](candidate/CURRENT-OPERANDS.json) and
+[current status](CURRENT-STATUS.json) before the preserved historical entry below.
+They combine the exact published AMA helper fixes at e651 with actual BWP main
+61cd and the independently received final behavioral/developmental account.
+The containing Git occurrence supplies actual candidate identity; this entry
+does not preclaim publication, CI success, integration or final acceptance.
+
+The current owner authorizes candidate preparation and concurrent canonical
+launch **after applicable composition checks and nonauthor prequalification**.
+Successful BWP actual-main qualification and independent terminal receiving
+remain prerequisites for AMA's **final qualification credit, integration and
+acceptance**. At the entry observation after 10:12:00 UTC, run47628734034 was
+still in progress. Its actual later outcome must be received at its own scope.
+
+Both required helper corrections are already independently reviewed and
+published. The final behavioral advisory and additive account have independently
+passed at bounded preparation scope; no third production correction is presently
+warranted. Genuine finite reasoning, replanning, method transfer and worker
+stop/ack observations are retained, together with setup failure, controller-
+selected decomposition, unproved comparative benefit and native-runtime limits.
+Developmental potential remains distinct from demonstrated adequacy; an
+additional refinement needs a concrete research-derived benefit and sufficient
+evidence. No repeated trial or expansive investigation is selected.
+
+All 278 original identities, 32 groups, 43 interfaces, 15 configurations and
+21 current rejected novelty cores remain. The forward operand sets contain
+70 BWP source applications, five helper applications, 20 behavioral additions
+and three earlier currentness corrections:82 distinct overlapping identities.
+The other196 retain their individually reasoned qualified dispositions. These
+are applicability records, not new defects or final accepting acts.
+
+The corrected AT-N10 conditional-use relation, separate C130 memory consumers,
+J4B unmet typo-timing criterion, 75-live/69-saved distinction, raw-loss/custody
+limits and all unresolved research horizons survive. EAA70, EMAS76, EAOSE132
+and the separately accountable synthesis278/32 still require four entitled
+final decisions and three independently verified ordered manual closures.
+
+## Preserved e651 public entry — historical text
+
+The following complete predecessor text is retained verbatim. Its “current”
+and “pending” descriptions refer to its dated earlier subject. The forward
+layer above changes only the expressly identified current facts and sequencing;
+all original evidence, meaningful guards and surviving limitations remain.
+
+---
+
 # Current AMA incorporation
 
 ## Current decision boundary

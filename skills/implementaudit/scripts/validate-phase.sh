@@ -601,6 +601,13 @@ CENSUS_FIELDS = (
 )
 CENSUS_WORD = re.compile(
     r"\b(?:all|every|complete|no\s+remaining|none\s+remaining)\b", re.I)
+# Only a terminal residual clause is exempt; later assertions remain visible.
+RESIDUAL_CLAUSE = re.compile(
+    r"(?:^|(?<=[,;.!?]))\s*(?:with\s+)?all\s+"
+    r"(?:other|remaining)\s+"
+    r"(?:mappings|members|records|items|cases|rows|files|inputs|results)\s+"
+    r"(?:(?:are|remain)\s+)?(?:unresolved|unexamined|unknown)"
+    r"(?=\s*[.!?]?\s*$)", re.I)
 N_OF_N = re.compile(r"\b(\d+)\s+of\s+\1\b|\b(\d+)\s*/\s*\2\b", re.I)
 MECHANICAL = re.compile(
     r"^(?:git\s+(?:ls-tree|ls-files)\b|"
@@ -638,7 +645,7 @@ for item in section_items("Evidence required"):
     require_coverage_shape(item, fields)
     claim = fields.get("claim", "")
     census_claim = bool(claim and (
-        CENSUS_WORD.search(claim) or N_OF_N.search(claim)))
+        CENSUS_WORD.search(RESIDUAL_CLAUSE.sub("", claim)) or N_OF_N.search(claim)))
     census_present = [name for name in CENSUS_FIELDS if name in fields]
 
     if census_present and len(census_present) != len(CENSUS_FIELDS):
