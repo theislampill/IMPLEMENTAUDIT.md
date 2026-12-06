@@ -1,0 +1,16 @@
+{
+  "status": "REMOVED_OWN_DISPOSABLE_DUPLICATE_COPIES_AFTER_COMPLETE_RECEIPT",
+  "removed_root": "/workspace/scratch/28f6f8f7c32b/evidence/package-review/work",
+  "removed_routes": [
+    "codex-plugin",
+    "claude-plugin",
+    "codex-standalone",
+    "claude-standalone"
+  ],
+  "installed_files_previously_received": 294,
+  "receipt_owner": "INSTALLED-CENSUS.json",
+  "raw_commands_owner": "logs/",
+  "product_checkout_touched": false,
+  "root_absent_after": true,
+  "completed_utc": "2026-12-06T10:41:09.092972+00:00"
+}

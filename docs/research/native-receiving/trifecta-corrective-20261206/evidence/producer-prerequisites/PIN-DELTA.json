@@ -1,0 +1,30 @@
+{
+  "status": "PENDING_FINAL_BWP_AMA_JOIN",
+  "baseline_commit": "61cd36886d3857f9897f15b4b80185257396834f",
+  "historical_builder": {
+    "bytes": 53998,
+    "sha256": "b1084a674308790bf106419f43c330203f7e4d2e826458fc889eacbab61c666f",
+    "retained_path": "historical-builder-b1084.py"
+  },
+  "candidate_builder": {
+    "bytes": 55181,
+    "sha256": "8e25f4bfda586c36b8df7031c38eefdf9c5f79b7a9ff1bb055f75ca4b7b399d0"
+  },
+  "semantic_preservation_builder_pin": "b1084a674308790bf106419f43c330203f7e4d2e826458fc889eacbab61c666f",
+  "current_loader_sha256": "a6773573ebb3e42da185651e6fdf3a2a6d542b2b9143a541e92653fbdbc1a389",
+  "current_qualifier_sha256": "78cb67524c78fbf3dafb00b0ed719e80592ad0f3ae8f7da4b9a1da5e3275b35e",
+  "current_source_profile": "R5_HOSTED_UBUNTU24_BWP_UNRESOLVED_SOURCE_20261206_V37",
+  "historical_selection_preserved": true,
+  "new_revision_allocated": false,
+  "required_join": "Receive actual final qualified BWP/AMA source and then append exact producer succession through existing owners, preserve old selections, recover historical builder for old tests, and qualify current plus both-direction mixed producer and held-loader drift controls. The scoped wrapper call-order correction also changes the exact programs-map member scripts/build-release-asset.sh; retain its old ff22936c bytes for historical selection receiving. Include the actual final wrapper in the justified successor; do not alter historical maps.",
+  "earlier_css_semantic_preservation_pass_scope": "Ran while builder still b1084; not transferable as a whole-candidate pin match after builder became8e25. Existing CSS source controls retain their recorded file-bound scope.",
+  "historical_wrapper": {
+    "bytes": 29407,
+    "sha256": "ff22936cb014647e3ea6884e88de65c6cd97a1d9930171fdae205be300adf708",
+    "retained_path": "historical-build-wrapper-61cd.sh"
+  },
+  "candidate_wrapper": {
+    "bytes": 29348,
+    "sha256": "af427508b62e5de8235b98d04f14ecb24bf4e7b38b9104a90ff79d0f890a5909"
+  }
+}

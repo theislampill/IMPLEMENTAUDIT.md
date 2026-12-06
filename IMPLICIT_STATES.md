@@ -519,6 +519,15 @@ limit. It cannot determine why an author edited packaged text.
   Canonical47612042376's original stale-member failure remains evidence. Source
   receiving supplies no provider, original C5, JOIN or native admission credit.
 
+- Trifecta V38 (`R5_TRIFECTA_METADATA_SOURCE_REVISION`) derives V37 and binds
+  the metadata-admission builder and release wrapper through new base/execution
+  selectors and its own held-loader pair. V37's other source, runtime, provider
+  and directory-validation policies are unchanged. V36/V37 and earlier tuples
+  keep their exact selections and producer bytes in test fixtures; independent
+  builder/wrapper substitutions in both directions and captured/held-source
+  drift refuse. This is source preparation only; AMA final delivery, canonical
+  qualification and independent receiving remain separate gates.
+
 ## FINITE-REGISTRY-HISTORICAL-INPUTS
 
 - Sources: `tests/work-graph-historical-fixture.py`,

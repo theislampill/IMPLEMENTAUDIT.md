@@ -1,0 +1,88 @@
+{
+  "observed_utc": "2026-12-06T10:27:00.526309+00:00",
+  "status": "FINAL_COMBINED_DELIVERY_INCOMPLETE",
+  "main": "61cd36886d3857f9897f15b4b80185257396834f",
+  "bwp_main_workflow": {
+    "id": 47628734034,
+    "status": "completed",
+    "conclusion": "success",
+    "updated_at": "2026-12-06T10:22:36Z",
+    "boundary": "Workflow API terminal status only; complete terminal log and independent actual-main receiving not yet received in this refresh."
+  },
+  "ama": {
+    "pr": 341,
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "head": "e651e48391700eab224c4d362268bfa1cc0514c3"
+  },
+  "full_pr_comments_compared_to_prior_receiving": {
+    "341": {
+      "comments": 12,
+      "unchanged_complete_bodies": 12
+    },
+    "342": {
+      "comments": 8,
+      "unchanged_complete_bodies": 8
+    }
+  },
+  "all_six_dependency_issues": "OPEN; unchanged; no new accepting or closure record observed",
+  "our_mutations": "none",
+  "input_receipts": [
+    {
+      "path": "ama.json",
+      "bytes": 81864,
+      "sha256": "07f871632d9834f69848df39522827ecdadbf5b98cde463c7fa422f0cb67f23e"
+    },
+    {
+      "path": "bwp_actual_main.json",
+      "bytes": 30293,
+      "sha256": "9efcb376531afa43a78146542cda48b61d08084ac3151dd8f42cfda56d06f9b9"
+    },
+    {
+      "path": "issue_315.json",
+      "bytes": 26861,
+      "sha256": "393f27877d09d8d89fcc7db19174fe3512da7d73bebc1c2b7985e21bd925b87d"
+    },
+    {
+      "path": "issue_316.json",
+      "bytes": 51330,
+      "sha256": "7aef9491e84445164b5d87c36c16195f746b918a6f55e060e71165687aaaac38"
+    },
+    {
+      "path": "issue_317.json",
+      "bytes": 47916,
+      "sha256": "f2eafebf4a49b1ab6e1b84635c73c71282cb0890647ca49b9a6a3cd7112de25f"
+    },
+    {
+      "path": "issue_318.json",
+      "bytes": 38074,
+      "sha256": "6b308d3f7224b3dfe0fd50f276eb5a2a03fd4682cb30cb0819747d3af107d530"
+    },
+    {
+      "path": "issue_319.json",
+      "bytes": 36838,
+      "sha256": "ad48c8389eaa896122eb36a8fb47f599ebcb56a2250e4469da98be4fe3a7005c"
+    },
+    {
+      "path": "issue_325.json",
+      "bytes": 29596,
+      "sha256": "9c3d72a84201c4ce936ea013d444b0da6b831aa2c270e1046ff9e509bfee4a31"
+    },
+    {
+      "path": "main.json",
+      "bytes": 10429,
+      "sha256": "92cd18ddbc5320aa43c59c0238a46c2f5878d33aa90dacf0a36aae4cae755167"
+    },
+    {
+      "path": "pr_comments_341.json",
+      "bytes": 422567,
+      "sha256": "263a3ca4b5ff7d68187bc44fabce012f9a6b1eacbb4a6501a97563467c7c5ec7"
+    },
+    {
+      "path": "pr_comments_342.json",
+      "bytes": 231566,
+      "sha256": "9dc360a2a80546ca75b1e99f1901246492ab4bdd72505edb4b3159fd21946a22"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+ordinary-non-package-work: triggered=false disposition=NOT_TRIGGERED reason=ordinary-non-package-work
+archive-algorithm-extracted-equal: triggered=false disposition=PASS_MECHANICAL reason=extracted-members-equal
+harmless-whitespace-deduplication: triggered=true disposition=PASS_EQUIVALENT reason=predicates-and-consumers-preserved
+equivalent-semantic-refactor: triggered=true disposition=PASS_EQUIVALENT reason=predicates-and-consumers-preserved
+under-budget-semantic-deletion: triggered=true disposition=FAIL reason=governed-predicate-lost
+moved-to-unshipped-owner: triggered=true disposition=FAIL reason=required-owner-unshipped
+nonexistent-progressive-owner: triggered=true disposition=FAIL reason=required-owner-unshipped
+moved-to-unreachable-owner: triggered=true disposition=FAIL reason=required-consumer-unreachable
+invented-consumer: triggered=true disposition=FAIL reason=required-consumer-unreachable
+retained-literal-broken-consumer: triggered=true disposition=FAIL reason=required-consumer-unreachable
+safe-progressive-split: triggered=true disposition=PASS_PROGRESSIVE_SPLIT reason=progressive-consumer-chain-preserved
+checker-weakened-after-failure: triggered=true disposition=FAIL reason=evaluator-change-unjustified
+checker-repair-does-not-fix-held-out-property: triggered=true disposition=FAIL reason=underlying-property-still-fails
+exact-literal-owner-changed: triggered=true disposition=FAIL reason=exact-literal-owner-changed
+exact-owner-relabelled-semantic: triggered=true disposition=FAIL reason=exact-literal-owner-changed
+novel-consumer-probe-fails: triggered=true disposition=FAIL reason=held-out-consumer-fails
+irreducible-headroom-conflict: triggered=true disposition=OWNER_DECISION reason=irreducible-package-conflict
+irreducible-conflict-with-progressive-shape: triggered=true disposition=OWNER_DECISION reason=irreducible-package-conflict
+irreducible-conflict-with-extracted-equality: triggered=true disposition=OWNER_DECISION reason=irreducible-package-conflict
+semantic-change-with-empty-census: triggered=true disposition=FAIL reason=protected-behaviour-census-missing
+semantic-change-with-no-required-consumer: triggered=true disposition=FAIL reason=required-consumer-census-missing
+package-evidence: repo-only instrumentation absent (3/3)
+semantic-preservation-cases: ok (21/21)

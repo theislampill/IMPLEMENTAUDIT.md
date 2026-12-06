@@ -1656,10 +1656,10 @@ class CompositeSourceCases(unittest.TestCase):
                 self.assertFalse(session.attempted)
             finally:
                 session.close()
-            # The explicit current R5 tuple selects all six current producers.
-            # Its owner executes its own disposable source. The state below
-            # still compares actual ROOT producer/payload data; this is a
-            # source-contract positive only, not a native image qualification.
+            # Each R5 tuple keeps its own producer inputs in disposable source.
+            # V4 receives the actual changed builder beside its retained wrapper,
+            # so the intended builder refusal is independent of wrapper drift.
+            # These are source controls only, not native image qualification.
             # V4 keeps its exact historical base. It still loads, but it must
             # refuse the actual builder instead of silently adopting it.
             builder = "scripts/package-contract.py"
@@ -1671,7 +1671,7 @@ class CompositeSourceCases(unittest.TestCase):
                 base = type(frozen).__init__.__globals__["B"]
                 self.assertEqual(base.SPEC["programs"][builder],
                                  "ed7a1b3cc5d02660b6fef32a40a99d51e41ee3cf302a56548de8a4aca0c03960")
-                state = {"files": {name: {"sha256": hashlib.sha256((ROOT / name).read_bytes()).hexdigest()}
+                state = {"files": {name: {"sha256": hashlib.sha256((frozen_source / name).read_bytes()).hexdigest()}
                                    for name in set(base.SPEC["programs"]) | set(base.SPEC["payload_sources"])}}
                 self.assertNotEqual(state["files"][builder]["sha256"], base.SPEC["programs"][builder])
                 with self.assertRaisesRegex(ValueError,
@@ -1751,6 +1751,11 @@ class CompositeSourceCases(unittest.TestCase):
                     selected = ROOT / "test-support/work-graph-c5-profile-history/pre-r4-fresh-canary-20261104" / name
                 elif name == "scripts/package-contract.py":
                     selected = ROOT / "fixtures/work-graph-c5-inputs/r4-package-contract-before-build-cache.py"
+                elif name == "scripts/build-release-asset.sh":
+                    raw, mode = fixture.read_retained_member(ROOT, name, selection["programs"][name], pre_f)
+                    target.write_bytes(raw)
+                    target.chmod(mode)
+                    continue
                 elif name == owner.QUALIFIER:
                     selected = ROOT / "test-support/work-graph-c5-profile-history/pre-current105-qualifier-20261104" / name
                 elif name == owner.COMPILER:
@@ -1808,8 +1813,8 @@ class CompositeSourceCases(unittest.TestCase):
             selected = owner.hosted_current_owner(ROOT)
             self.assertTrue(callable(selected.GenuineC5Session))
             for name in (loader.COMPILER, loader.COMPLETION, loader.PREFIX, loader.QUALIFIER, loader.R5_SCAN_REGISTRY, loader.R5_SCAN_FINITE_LEAF,
-                         live_loader.R5_SSS_PACKAGE_BASE_SELECTION, loader.R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,
-                         live_loader.R5_SSS_PACKAGE_EXECUTION_SELECTION):
+                         live_loader.R5_TRIFECTA_METADATA_BASE_SELECTION, loader.R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,
+                         live_loader.R5_TRIFECTA_METADATA_EXECUTION_SELECTION):
                 self.assertEqual(selected.SOURCES[name][0], (ROOT / name).read_bytes())
             retained_host02 = loader._Engine(loader.R5_HOSTED_PROFILE,
                 source_revision=loader.R5_HOST02_RUNTIME_SOURCE_REVISION).load()
@@ -1825,6 +1830,8 @@ class CompositeSourceCases(unittest.TestCase):
                 self.assertEqual(retained_canonical02.SOURCES[name][0], (ROOT / name).read_bytes())
             builder = "scripts/package-contract.py"
             self.assertEqual(selected.B.SPEC["programs"][builder], hashlib.sha256((ROOT / builder).read_bytes()).hexdigest())
+            wrapper = "scripts/build-release-asset.sh"
+            self.assertEqual(selected.B.SPEC["programs"][wrapper], hashlib.sha256((ROOT / wrapper).read_bytes()).hexdigest())
             predecessor = loader._Engine(loader.R5_HOSTED_PROFILE,
                 source_revision=loader.R5_NATIVE_OWNER_PROFILE_SOURCE_REVISION).load()
             for name, (path, pin) in loader.R5_SCAN_PHYSICAL_HISTORY.items():

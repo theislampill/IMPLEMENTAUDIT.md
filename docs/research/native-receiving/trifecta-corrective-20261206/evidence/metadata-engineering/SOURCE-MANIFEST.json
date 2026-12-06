@@ -1,0 +1,73 @@
+{
+  "baseline": "61cd36886d3857f9897f15b4b80185257396834f",
+  "baseline_tree": "804317bcbc30b4437eef8a7014f55caf565527a7",
+  "source_files": [
+    {
+      "path": "scripts/package-contract.py",
+      "bytes": 55181,
+      "sha256": "8e25f4bfda586c36b8df7031c38eefdf9c5f79b7a9ff1bb055f75ca4b7b399d0",
+      "baseline_sha256": "b1084a674308790bf106419f43c330203f7e4d2e826458fc889eacbab61c666f",
+      "changed": true
+    },
+    {
+      "path": "fixtures/package-contract/source_boundary_test.py",
+      "bytes": 27738,
+      "sha256": "335051ffa235d20b48a348c2aa0035d336c44f13ac28b4b4e5680c17a243c229",
+      "baseline_sha256": "f05f59cfba7c7738e8dabacf6298ed1db10ea0fb0e6bc0b36cebaee9fdf29762",
+      "changed": true
+    },
+    {
+      "path": "tests/package-contract.test.sh",
+      "bytes": 15089,
+      "sha256": "5df28eb89dc5fd0640e51a18326d1c534d585cc5d174d5f1b1c5078ce4591398",
+      "baseline_sha256": "5df28eb89dc5fd0640e51a18326d1c534d585cc5d174d5f1b1c5078ce4591398",
+      "changed": false
+    }
+  ],
+  "diff_sha256": "d213323e1441bfb3261374c50dcea579a1166f7537969836765f3ab8c64aea4f",
+  "status": "FOCUSED_PASS_PREPARED_REPAIR_FINAL_COMPOSITION_HELD",
+  "coordinator_head_at_handback": "f741a532433962cfbd22ae9d6e1328a822b051e1",
+  "coordinator_tree_at_handback": "7c7bb49e353f113609679368e9c3a99fe3199286",
+  "qualification": {
+    "command": "PATH=\"/workspace/scratch/28f6f8f7c32b/build-env/bin:$PATH\" bash tests/package-contract.test.sh",
+    "exit_code": 0,
+    "source_boundary_tests": 14,
+    "source_boundary_seconds": 48.145,
+    "metadata_path_type_cells": 20,
+    "installed_mode_controls": 45,
+    "compression_unit_controls": 11,
+    "canonical_release_or_composed_qualification": false
+  },
+  "evidence": [
+    {
+      "path": "diff-check.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "package-contract.log",
+      "bytes": 9580,
+      "sha256": "9b4ef6c04f6ec8e414a5f202b415314511f890b6d8f59d52456df268e21be76c"
+    },
+    {
+      "path": "red-linked-metadata.log",
+      "bytes": 4877,
+      "sha256": "c4d13f09dcc03253ca1215cd607ca803a2f47f1af3b6ae36a55735cdf26f9257"
+    },
+    {
+      "path": "red-strict-metadata.log",
+      "bytes": 1501,
+      "sha256": "16dc49d29818e689b60a0b98ff9d621e97324897c2525030524ce7b4d098a2af"
+    },
+    {
+      "path": "source-boundary-first.log",
+      "bytes": 2050,
+      "sha256": "84e9a85f818ebd8278759f91d805cb3a8cd54f3d628b758aa3ac2eb31a3ac9f8"
+    },
+    {
+      "path": "source.diff",
+      "bytes": 25013,
+      "sha256": "d213323e1441bfb3261374c50dcea579a1166f7537969836765f3ab8c64aea4f"
+    }
+  ]
+}

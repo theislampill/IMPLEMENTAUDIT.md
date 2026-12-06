@@ -1,0 +1,25 @@
+{
+  "command": [
+    "bash",
+    "/workspace/scratch/28f6f8f7c32b/IMPLEMENTAUDIT.md/scripts/check-package-contract.sh",
+    "--repo-root",
+    "/workspace/scratch/28f6f8f7c32b/IMPLEMENTAUDIT.md",
+    "--require-clean-source",
+    "--verify-artifact",
+    "canonical_plugin",
+    "/workspace/scratch/28f6f8f7c32b/evidence/focused-package/artifacts/IMPLEMENTAUDIT.plugin.zip"
+  ],
+  "cwd": "/workspace/scratch/28f6f8f7c32b/IMPLEMENTAUDIT.md",
+  "environment_overrides": {
+    "PATH_prefix": "/workspace/scratch/28f6f8f7c32b/build-env/bin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "GIT_OPTIONAL_LOCKS": "0"
+  },
+  "started_utc": "2026-12-06T10:38:34.423737+00:00",
+  "exit_code": 0,
+  "timeout": false,
+  "elapsed_seconds": 0.160959,
+  "completed_utc": "2026-12-06T10:38:34.584723+00:00",
+  "stdout_path": "/workspace/scratch/28f6f8f7c32b/evidence/package-review/logs/strict-plugin.stdout.log",
+  "stderr_path": "/workspace/scratch/28f6f8f7c32b/evidence/package-review/logs/strict-plugin.stderr.log"
+}

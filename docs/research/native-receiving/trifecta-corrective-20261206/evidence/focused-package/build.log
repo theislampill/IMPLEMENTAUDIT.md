@@ -1,0 +1,7 @@
+package-contract: wrote /workspace/scratch/28f6f8f7c32b/evidence/focused-package/artifacts/IMPLEMENTAUDIT.plugin.zip
+package-contract: wrote /workspace/scratch/28f6f8f7c32b/evidence/focused-package/artifacts/IMPLEMENTAUDIT.skill
+package-contract: ok
+write-release-checksums: wrote /workspace/scratch/28f6f8f7c32b/evidence/focused-package/artifacts/CHECKSUMS.txt
+package-contract: ok
+package-contract: ok
+write-release-checksums: check ok IMPLEMENTAUDIT.plugin.zip, IMPLEMENTAUDIT.skill

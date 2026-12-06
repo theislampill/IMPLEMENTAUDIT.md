@@ -1,0 +1,18 @@
+test_admitted_metadata_mismatch_still_refuses_before_build (__main__.SourceBoundaryCases.test_admitted_metadata_mismatch_still_refuses_before_build) ... ok
+test_committed_broken_link_cannot_silently_drop_member (__main__.SourceBoundaryCases.test_committed_broken_link_cannot_silently_drop_member) ... ok
+test_committed_directory_link_cannot_silently_drop_descendants (__main__.SourceBoundaryCases.test_committed_directory_link_cannot_silently_drop_descendants) ... ok
+test_committed_file_link_cannot_import_external_bytes (__main__.SourceBoundaryCases.test_committed_file_link_cannot_import_external_bytes) ... ok
+test_each_directly_linked_metadata_input_refuses_shipping (__main__.SourceBoundaryCases.test_each_directly_linked_metadata_input_refuses_shipping) ... ok
+test_each_directory_metadata_input_refuses_before_read (__main__.SourceBoundaryCases.test_each_directory_metadata_input_refuses_before_read) ... ok
+test_each_fifo_metadata_input_refuses_before_read (__main__.SourceBoundaryCases.test_each_fifo_metadata_input_refuses_before_read) ... ok
+test_each_ignored_regular_metadata_input_refuses_shipping (__main__.SourceBoundaryCases.test_each_ignored_regular_metadata_input_refuses_shipping) ... ok
+test_each_untracked_regular_metadata_input_refuses_shipping (__main__.SourceBoundaryCases.test_each_untracked_regular_metadata_input_refuses_shipping) ... ok
+test_governor_root_alias_refuses_at_collection (__main__.SourceBoundaryCases.test_governor_root_alias_refuses_at_collection) ... ok
+test_matching_dirty_artifacts_refuse_before_destination_changes (__main__.SourceBoundaryCases.test_matching_dirty_artifacts_refuse_before_destination_changes) ... ok
+test_nonshipping_readme_link_remains_allowed_and_absent (__main__.SourceBoundaryCases.test_nonshipping_readme_link_remains_allowed_and_absent) ... ok
+test_regular_sources_and_actual_clean_installers (__main__.SourceBoundaryCases.test_regular_sources_and_actual_clean_installers) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 46.034s
+
+OK

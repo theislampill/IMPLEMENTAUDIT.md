@@ -1,0 +1,101 @@
+[
+  {
+    "path": "scripts/package-contract.py",
+    "main_commit": "61cd36886d3857f9897f15b4b80185257396834f",
+    "git_blob": "39a6e8dfd7cf53a74ecc92233c726a01339cf4f9",
+    "bytes": 53998,
+    "sha256": "b1084a674308790bf106419f43c330203f7e4d2e826458fc889eacbab61c666f",
+    "in_BWP_complete_PR_changed_population": false,
+    "in_AMA_complete_PR_changed_population": false
+  },
+  {
+    "path": "skills/implementaudit/references/planning-depth.md",
+    "main_commit": "61cd36886d3857f9897f15b4b80185257396834f",
+    "git_blob": "a406c42838a57c851ca917220033204f3c047627",
+    "bytes": 28581,
+    "sha256": "4dafa19bedfec632b73f101532c05b0e06c2c8bf1db70cb8f918863f00a43062",
+    "in_BWP_complete_PR_changed_population": false,
+    "in_AMA_complete_PR_changed_population": false
+  },
+  {
+    "path": "fixtures/audit-action-selection/engineering-value-cases.json",
+    "main_commit": "61cd36886d3857f9897f15b4b80185257396834f",
+    "git_blob": "899e06a309e86e0d9decd868201001d507ad18f7",
+    "bytes": 68103,
+    "sha256": "a0d7f86f2cf8eabade0698319ce18305333bdd1d0a201ed6abb0e3fbc55d21d7",
+    "in_BWP_complete_PR_changed_population": false,
+    "in_AMA_complete_PR_changed_population": false
+  },
+  {
+    "path": "scripts/check-action-selection-contract.sh",
+    "main_commit": "61cd36886d3857f9897f15b4b80185257396834f",
+    "git_blob": "28db21d6985f2e0231eff4f0930cd4bf39bf9f7b",
+    "bytes": 57492,
+    "sha256": "14fd01f13173d84574e2d321a7c0a537fe3c9f6c836483ffffc584277c352c1c",
+    "in_BWP_complete_PR_changed_population": false,
+    "in_AMA_complete_PR_changed_population": false
+  },
+  {
+    "path": "tests/action-selection-contract.test.sh",
+    "main_commit": "61cd36886d3857f9897f15b4b80185257396834f",
+    "git_blob": "7defda0c53cdc846d8fca33f468c695960108e94",
+    "bytes": 63750,
+    "sha256": "021878a8d1f31755bf4b11cb32ae0ab21a80638f4298ad6b6f046d8d264a1795",
+    "in_BWP_complete_PR_changed_population": false,
+    "in_AMA_complete_PR_changed_population": false
+  },
+  {
+    "path": "scripts/load-work-graph-c5-executor.py",
+    "main_commit": "61cd36886d3857f9897f15b4b80185257396834f",
+    "git_blob": "ec5e3bab3c52aff94d20285006e86798fcb0f693",
+    "bytes": 96951,
+    "sha256": "a6773573ebb3e42da185651e6fdf3a2a6d542b2b9143a541e92653fbdbc1a389",
+    "in_BWP_complete_PR_changed_population": true,
+    "in_AMA_complete_PR_changed_population": false
+  },
+  {
+    "path": "scripts/qualify-work-graph-c5-setup.py",
+    "main_commit": "61cd36886d3857f9897f15b4b80185257396834f",
+    "git_blob": "a4310cb89531af910eab5344585c4be332ae82f6",
+    "bytes": 92058,
+    "sha256": "78cb67524c78fbf3dafb00b0ed719e80592ad0f3ae8f7da4b9a1da5e3275b35e",
+    "in_BWP_complete_PR_changed_population": true,
+    "in_AMA_complete_PR_changed_population": false
+  },
+  {
+    "path": "tests/c5-current-source-receiving.py",
+    "main_commit": "61cd36886d3857f9897f15b4b80185257396834f",
+    "git_blob": "fffe7c1770e672a156c6369094a4d4b992c61d70",
+    "bytes": 58527,
+    "sha256": "23a7b1799f29ebcdc0f6795cab8a1390b61305e9650f3d4ba68946e28fcc0693",
+    "in_BWP_complete_PR_changed_population": true,
+    "in_AMA_complete_PR_changed_population": false
+  },
+  {
+    "path": "tests/composite-source-cases.py",
+    "main_commit": "61cd36886d3857f9897f15b4b80185257396834f",
+    "git_blob": "264dff9b038b9293a19b5102df8765e62f9d85e5",
+    "bytes": 215904,
+    "sha256": "1e7f53fe79b8810ed5081b0df5070e3a29f68ed7d17e21dc6ca061210520d629",
+    "in_BWP_complete_PR_changed_population": true,
+    "in_AMA_complete_PR_changed_population": false
+  },
+  {
+    "path": "fixtures/work-graph-c5-inputs/execution-r5-hosted-ubuntu24-sss-package-python312.json",
+    "main_commit": "61cd36886d3857f9897f15b4b80185257396834f",
+    "git_blob": "c05d24127377e319e822f967b6333a349d42bebf",
+    "bytes": 8283,
+    "sha256": "e697258a9c72ae28f51a71faba8a4d9b719a2add2135c12f0140e2c40a82d243",
+    "in_BWP_complete_PR_changed_population": false,
+    "in_AMA_complete_PR_changed_population": false
+  },
+  {
+    "path": "fixtures/work-graph-c5-inputs/genuine-r5-hosted-ubuntu24-sss-package-execution-profile.json",
+    "main_commit": "61cd36886d3857f9897f15b4b80185257396834f",
+    "git_blob": "3bd0978a15a6b1678f456d874157e37ab2602624",
+    "bytes": 9721,
+    "sha256": "c3fa9c91ed38c68f614ff8e27df3aaa8d5482a3d1e10f8ee37e3c85e84ebcb95",
+    "in_BWP_complete_PR_changed_population": false,
+    "in_AMA_complete_PR_changed_population": false
+  }
+]

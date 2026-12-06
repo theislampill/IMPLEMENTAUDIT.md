@@ -1,0 +1,19 @@
+{
+  "command": [
+    "/workspace/scratch/28f6f8f7c32b/build-env/bin/python",
+    "/workspace/scratch/28f6f8f7c32b/evidence/package-review/independent_installed_receiving.py"
+  ],
+  "cwd": "/workspace/scratch/28f6f8f7c32b/IMPLEMENTAUDIT.md",
+  "environment_overrides": {
+    "PATH_prefix": "/workspace/scratch/28f6f8f7c32b/build-env/bin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "GIT_OPTIONAL_LOCKS": "0"
+  },
+  "started_utc": "2026-12-06T10:40:18.522143+00:00",
+  "exit_code": 0,
+  "timeout": false,
+  "elapsed_seconds": 0.200553,
+  "completed_utc": "2026-12-06T10:40:18.722722+00:00",
+  "stdout_path": "/workspace/scratch/28f6f8f7c32b/evidence/package-review/logs/installed-census.stdout.log",
+  "stderr_path": "/workspace/scratch/28f6f8f7c32b/evidence/package-review/logs/installed-census.stderr.log"
+}

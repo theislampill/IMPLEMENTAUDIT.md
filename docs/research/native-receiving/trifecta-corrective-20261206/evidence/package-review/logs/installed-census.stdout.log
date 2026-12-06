@@ -1,0 +1,39 @@
+{
+  "status": "PASS",
+  "failures": [],
+  "copies": [
+    {
+      "route": "codex-plugin",
+      "installed_member_count": 75,
+      "all_member_bytes_and_modes_equal_archive": true,
+      "no_unexpected_or_transaction_residue": true
+    },
+    {
+      "route": "claude-plugin",
+      "installed_member_count": 75,
+      "all_member_bytes_and_modes_equal_archive": true,
+      "no_unexpected_or_transaction_residue": true
+    },
+    {
+      "route": "codex-standalone",
+      "installed_member_count": 72,
+      "all_member_bytes_and_modes_equal_archive": true,
+      "no_unexpected_or_transaction_residue": true
+    },
+    {
+      "route": "claude-standalone",
+      "installed_member_count": 72,
+      "all_member_bytes_and_modes_equal_archive": true,
+      "no_unexpected_or_transaction_residue": true
+    }
+  ],
+  "source_after": {
+    "commit": "39ce32cf715c2d4efee484d595a1e8fd58399bfb",
+    "tree": "aa237b088433c4a2aaa0feaaa0c7a0789cff558e",
+    "branch": "refs/heads/fix/trifecta-retrospective-20261206",
+    "status_porcelain_all": "",
+    "index_sha256": "27153628f71ce4844c45fe11877383903a608fd7f32858a68c0d856b70608ef8",
+    "refs_sha256": "364b0f2f86511c84cfa4c6a5fb60c1753efb4b76d76fe53cb8e9d25c1b101706",
+    "ref_count": 3
+  }
+}

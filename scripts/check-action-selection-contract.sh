@@ -172,6 +172,11 @@ for text in \
   "coordination/peak-attention burden" \
   "nominal override or" \
   "degraded envelope is bounded and observable" \
+  "restricted/degraded mode is eligible when it meets all binding duties" \
+  "capacity, containment, scope/expiry, intervention and recovery established" \
+  "retaining an adequate cheaper safe stop" \
+  "it is not a universal prerequisite" \
+  "this guidance grants no operating authority" \
   "authorised safe stop and no material trigger" \
   'bounded control `CHEAP_PATH`' \
   'material proposal is `BLOCK`' \
@@ -182,6 +187,24 @@ for text in \
   'ready-cell frontier in `child-agents.md`'
 do
   require "$depth_ref" "$text"
+done
+
+# RETRO-CSS-001: this guards the written applicability contract only. The
+# independent semantic cases and actual consumer receiving establish choices;
+# a source phrase or consequence_control category alone cannot do that.
+"${py_cmd[@]}" - "$depth_ref" <<'PY'
+import pathlib, re, sys
+text = pathlib.Path(sys.argv[1]).read_text(encoding="utf-8")
+if re.search(r"\bDegrade\s+only\s+if\s+stopping\s+is\s+hazardous\b", text, re.I):
+    raise SystemExit("action-selection-contract: universal hazardous-stop prerequisite returned")
+PY
+for text in \
+  "DEG-F1 adequate restricted service" \
+  "DEG-F2 hazardous stopping" \
+  "DEG-F3 incomplete degraded mode" \
+  "DEG-F4 cheaper adequate stop"
+do
+  require "fixtures/audit-action-selection/material-decisions.md" "$text"
 done
 
 lean_ref="skills/implementaudit/references/lean-operating-discipline.md"

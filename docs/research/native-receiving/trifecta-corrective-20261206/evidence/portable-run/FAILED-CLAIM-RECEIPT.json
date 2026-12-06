@@ -1,0 +1,7 @@
+{
+  "status": "retained_failed_claim",
+  "active_controller_refs": [],
+  "original_root": "/workspace/scratch/28f6f8f7c32b/IMPLEMENTAUDIT.md/.IMPLEMENTAUDIT/runs/trifecta-corrective-raCyWX",
+  "archived_root": "/workspace/scratch/28f6f8f7c32b/IMPLEMENTAUDIT.md/.IMPLEMENTAUDIT/retained-claims/trifecta-corrective-raCyWX",
+  "reason": "No physical Python/root custody admitted; no controller ref or currentness receipt established. Complete failed attempt retained outside active run-root sibling population. Ordinary portable run remains distinct."
+}
