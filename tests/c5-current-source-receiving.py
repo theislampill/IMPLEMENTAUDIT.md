@@ -220,6 +220,8 @@ class SourceReceiving(unittest.TestCase):
   for name in sorted(members):
    target=root/name;target.parent.mkdir(parents=True,exist_ok=True)
    shutil.copyfile(ROOT/name,target);target.chmod((ROOT/name).stat().st_mode&0o777)
+  # This remains the frozen SSS subject, not current BWP under an old name.
+  for name,raw in V36_SOURCE_BYTES.items():(root/name).write_bytes(raw)
   L=load(root/LOADER,'sss_package_source_loader')
   read=load(root/setup,'sss_package_source_receiver').hosted_current_owner
   calls=[];validate=L.validate_git_directory_selection_v1
@@ -256,6 +258,8 @@ class SourceReceiving(unittest.TestCase):
   for name in sorted(members):
    target=root/name;target.parent.mkdir(parents=True,exist_ok=True)
    shutil.copyfile(ROOT/name,target);target.chmod((ROOT/name).stat().st_mode&0o777)
+  # V29/V30/V31 share these exact pre-BWP compiler/completion specimens.
+  for name in (L.COMPILER,L.COMPLETION):(root/name).write_bytes(V36_SOURCE_BYTES[name])
   if budget6 and not route_ref:
    self.assertEqual(sha(V30_LOADER_BYTES),'d557ff47b0bc52027237d813ce97e3f0dc9455280f86cc51bb69206f6bd5dbcb')
    (root/LOADER).write_bytes(V30_LOADER_BYTES)
@@ -285,6 +289,101 @@ class SourceReceiving(unittest.TestCase):
     read(root)
    (root/name).write_bytes(current)
   read(root).CHECK()
+
+ def bwp_source_copy(self):
+  L=load(ROOT/LOADER,'bwp_current_source_declarations')
+  pins,base,_,_,_=L._selection(L.R5_HOSTED_PROFILE,L.R5_BWP_UNRESOLVED_SOURCE_REVISION)
+  selection=json.loads((ROOT/base).read_bytes())
+  setup='scripts/qualify-work-graph-c5-setup.py';root=self.parent/'bwp-current'
+  members={LOADER,setup,L.R5_HOSTED_ACL_NAMESPACE_EXECUTOR_MEMBER,*pins,
+           *selection['programs'],*selection['payload_sources']}
+  for name in sorted(members):
+   target=root/name;target.parent.mkdir(parents=True,exist_ok=True)
+   shutil.copyfile(ROOT/name,target);target.chmod((ROOT/name).stat().st_mode&0o777)
+  L=load(root/LOADER,'bwp_current_source_loader')
+  S=load(root/setup,'bwp_current_source_receiver')
+  return root,L,S
+
+ def test_bwp_successor_preserves_every_frozen_v36_selection(self):
+  L=load(ROOT/LOADER,'bwp_contract_declarations')
+  path=self.parent/'v36-loader.py';path.write_bytes(V36_SOURCE_BYTES[LOADER])
+  frozen=load(path,'immutable_v36_declarations')
+  for name in (n for n in vars(frozen) if n.isupper() and n!='ROOT'):
+   self.assertEqual(literal(getattr(L,name)),literal(getattr(frozen,name)),name)
+  profiles=sorted({v for n,v in vars(frozen).items() if n.endswith('PROFILE') and type(v) is str})
+  revisions=[None]+sorted({v for n,v in vars(frozen).items() if n.endswith('SOURCE_REVISION') and type(v) is str})
+  for profile in profiles:
+   for revision in revisions:
+    with self.subTest(profile=profile,revision=revision):
+     try:expected=literal(frozen._selection(profile,revision))
+     except ValueError as error:
+      with self.assertRaises(ValueError) as refused:L._selection(profile,revision)
+      self.assertEqual(str(refused.exception),str(error))
+     else:self.assertEqual(literal(L._selection(profile,revision)),expected)
+  prior=frozen._selection(frozen.R5_HOSTED_PROFILE,frozen.R5_SSS_PACKAGE_SOURCE_REVISION)
+  current=L._selection(L.R5_HOSTED_PROFILE,L.R5_BWP_UNRESOLVED_SOURCE_REVISION)
+  self.assertEqual(set(current[0]),set(prior[0]))
+  self.assertEqual({n for n in current[0] if current[0][n]!=prior[0][n]}, {L.COMPILER,L.COMPLETION})
+  self.assertEqual(literal(current[1:]),literal(prior[1:]))
+  for profile in profiles:
+   if profile!=L.R5_HOSTED_PROFILE:
+    with self.subTest(profile=profile),self.assertRaisesRegex(ValueError,'fixed R5 hosted source profile'):
+     L._selection(profile,L.R5_BWP_UNRESOLVED_SOURCE_REVISION)
+  with self.assertRaisesRegex(ValueError,'Unknown fixed C5'):
+   L._selection(L.R5_HOSTED_PROFILE,'unreviewed-bwp-successor')
+
+ def test_bwp_current_reader_captures_actual_source_and_refuses_drift(self):
+  root,L,S=self.bwp_source_copy();calls=[];validate=L.validate_git_directory_selection_v1
+  def observe(selection):calls.append(selection);return validate(selection)
+  L.validate_git_directory_selection_v1=observe
+  direct=L._Engine(L.R5_HOSTED_PROFILE,source_revision=L.R5_BWP_UNRESOLVED_SOURCE_REVISION).load()
+  self.assertEqual(len(calls),1)
+  current=S.hosted_current_owner(root)
+  pins=L.R5_BWP_UNRESOLVED_PINS
+  self.assertEqual({n:sha(current.SOURCES[n][0]) for n in pins},dict(pins))
+  self.assertEqual(current.Q.LOADED_COMPILER,(ROOT/L.COMPILER).read_bytes())
+  self.assertEqual(current.SOURCES[L.COMPLETION][0],(ROOT/L.COMPLETION).read_bytes())
+  self.assertEqual(current.SOURCES[L.EXECUTOR][0],(ROOT/L.R5_HOSTED_ACL_NAMESPACE_EXECUTOR_MEMBER).read_bytes())
+  self.assertEqual(current.B.SPEC,direct.B.SPEC)
+  current.B._producer_contract(self.actual_state(current,root));current.CHECK()
+  for name in (L.COMPILER,L.COMPLETION):
+   with self.subTest(member=name):
+    captured=S.hosted_current_owner(root);raw=(root/name).read_bytes()
+    (root/name).write_bytes(raw+b'\n# unreviewed member drift\n')
+    with self.assertRaisesRegex(ValueError,'Captured C5 execution source'):captured.CHECK()
+    with self.assertRaisesRegex(ValueError,'Unsupported fixed C5 execution member: '+name):
+     S.hosted_current_owner(root)
+    (root/name).write_bytes(raw)
+    with self.assertRaisesRegex(ValueError,'Captured C5 execution source'):captured.CHECK()
+    S.hosted_current_owner(root).CHECK()
+  raw=(root/LOADER).read_bytes()
+  self.assertEqual({'bytes':len(raw),'sha256':sha(raw)},S.HOSTED_R5_BWP_UNRESOLVED_LOADER_PIN)
+  (root/LOADER).write_bytes(bytes([raw[0]^1])+raw[1:])
+  with self.assertRaisesRegex(ValueError,'hosted current loader pin differs'):S.hosted_current_owner(root)
+  (root/LOADER).write_bytes(raw);S.hosted_current_owner(root).CHECK()
+
+ def test_bwp_and_frozen_sss_refuse_each_mixed_member_independently(self):
+  root,L,S=self.bwp_source_copy()
+  current={name:(root/name).read_bytes() for name in V36_SOURCE_BYTES}
+  for name in (L.COMPILER,L.COMPLETION):
+   with self.subTest(direction='old-member-in-bwp',member=name):
+    (root/name).write_bytes(V36_SOURCE_BYTES[name])
+    with self.assertRaisesRegex(ValueError,'Unsupported fixed C5 execution member: '+name):
+     S.hosted_current_owner(root)
+    (root/name).write_bytes(current[name]);S.hosted_current_owner(root).CHECK()
+  # Old V36 cannot silently acquire the current BWP source either.
+  (root/LOADER).write_bytes(V36_SOURCE_BYTES[LOADER])
+  with self.assertRaisesRegex(ValueError,'Unsupported fixed C5 execution member'):
+   S.hosted_current_owner(root)
+  for name,raw in V36_SOURCE_BYTES.items():(root/name).write_bytes(raw)
+  frozen=S.hosted_current_owner(root);frozen.CHECK()
+  frozen.B._producer_contract(self.actual_state(frozen,root))
+  for name in (L.COMPILER,L.COMPLETION):
+   with self.subTest(direction='bwp-member-in-v36',member=name):
+    (root/name).write_bytes(current[name])
+    with self.assertRaisesRegex(ValueError,'Unsupported fixed C5 execution member: '+name):
+     S.hosted_current_owner(root)
+    (root/name).write_bytes(V36_SOURCE_BYTES[name]);S.hosted_current_owner(root).CHECK()
 
  def test_actual_current_v11_reader_and_compiler_capture(self):
   # Keep the report ID while checking the active and retained selections.
@@ -701,6 +800,15 @@ class SourceReceiving(unittest.TestCase):
 
 if __name__=='__main__':
  fixture=load(ROOT/'tests/c5-selected-source-fixture.py','pre_f_selected_fixture')
+ # Immutable SSS specimens are fixture inputs, never a shipping fallback.
+ V36_SOURCE_BYTES={}
+ for name,size,digest in (
+   (LOADER,95966,'bb1aebebc0497c1bde742c81d3a64197eb58eb91cd3be1c86ad86d04a8f1c790'),
+   (COMPILER,261675,'4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265'),
+   ('scripts/work-graph-completion.py',31121,'76ca102835bc6e766556e4241822d80d5aa5b5b2a18195feb6631edefdd80038')):
+  raw=_history_reader['_git'](CHECKOUT,'show','e8019e861e547e620f4ec81785692e51e8836d80:'+name)
+  assert (len(raw),sha(raw))==(size,digest),name
+  V36_SOURCE_BYTES[name]=raw
  V29_LOADER_BYTES=_history_reader['_git'](CHECKOUT,'show','b617af82eab872f05b0d49eca62273c7da1ca497:'+LOADER)
  v30='344dc83d3ac62f5501bf151e8ab5d5d5d8c1b04a:'
  V30_LOADER_BYTES=_history_reader['_git'](CHECKOUT,'show',v30+LOADER)
