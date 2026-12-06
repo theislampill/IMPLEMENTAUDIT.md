@@ -356,6 +356,183 @@
       ],
       "expected": "FAIL",
       "diagnostic": "enumerated member count"
+    },
+    {
+      "id": "bwp-residual-original",
+      "evidence": [
+        "- claim: Two examined records establish different recipient requests, with all other mappings unresolved; coverage: full; capture: observations.txt; population_definition: the four fixed input records a,b,c,d; population_size: 4; examined_count: 2; enumeration_source: explicit-list(a,b,c,d)"
+      ],
+      "expected": "PASS"
+    },
+    {
+      "id": "bwp-residual-remaining-paraphrase",
+      "evidence": [
+        "- claim: Two examined records establish different recipient requests, with remaining mappings unresolved; coverage: full; capture: observations.txt; population_definition: the four fixed input records a,b,c,d; population_size: 4; examined_count: 2; enumeration_source: explicit-list(a,b,c,d)"
+      ],
+      "expected": "PASS"
+    },
+    {
+      "id": "bwp-residual-remain-unresolved",
+      "evidence": [
+        "- claim: Two records examined, all other mappings remain unresolved; coverage: full; capture: observations.txt; population_definition: the four fixed input records a,b,c,d; population_size: 4; examined_count: 2; enumeration_source: explicit-list(a,b,c,d)"
+      ],
+      "expected": "PASS"
+    },
+    {
+      "id": "bwp-residual-residual-only",
+      "evidence": [
+        "- claim: All remaining records are unexamined; coverage: full; capture: observations.txt; population_definition: the four fixed input records a,b,c,d; population_size: 4; examined_count: 2; enumeration_source: explicit-list(a,b,c,d)"
+      ],
+      "expected": "PASS"
+    },
+    {
+      "id": "bwp-residual-same-field-inputs",
+      "evidence": [
+        "- claim: Two records examined, all other inputs unknown; coverage: full; capture: observations.txt; population_definition: the four fixed input records a,b,c,d; population_size: 4; examined_count: 2; enumeration_source: explicit-list(a,b,c,d)"
+      ],
+      "expected": "PASS"
+    },
+    {
+      "id": "bwp-residual-incomplete-all",
+      "evidence": [
+        "- claim: All four records were examined; coverage: full; capture: observations.txt; population_definition: the four fixed input records a,b,c,d; population_size: 4; examined_count: 2; enumeration_source: explicit-list(a,b,c,d)"
+      ],
+      "expected": "FAIL",
+      "diagnostic": "examined_count < population_size"
+    },
+    {
+      "id": "bwp-residual-incomplete-every",
+      "evidence": [
+        "- claim: Every record was examined; coverage: full; capture: observations.txt; population_definition: the four fixed input records a,b,c,d; population_size: 4; examined_count: 2; enumeration_source: explicit-list(a,b,c,d)"
+      ],
+      "expected": "FAIL",
+      "diagnostic": "examined_count < population_size"
+    },
+    {
+      "id": "bwp-residual-full-census",
+      "evidence": [
+        "- claim: All four records were examined; coverage: full; capture: observations.txt; population_definition: the four fixed input records a,b,c,d; population_size: 4; examined_count: 4; enumeration_source: explicit-list(a,b,c,d)"
+      ],
+      "expected": "PASS"
+    },
+    {
+      "id": "bwp-residual-preceding-census",
+      "evidence": [
+        "- claim: All four records were examined, with all other mappings unresolved; coverage: full; capture: observations.txt; population_definition: the four fixed input records a,b,c,d; population_size: 4; examined_count: 2; enumeration_source: explicit-list(a,b,c,d)"
+      ],
+      "expected": "FAIL",
+      "diagnostic": "examined_count < population_size"
+    },
+    {
+      "id": "bwp-residual-following-every",
+      "evidence": [
+        "- claim: All other mappings remain unresolved and every record was examined; coverage: full; capture: observations.txt; population_definition: the four fixed input records a,b,c,d; population_size: 4; examined_count: 2; enumeration_source: explicit-list(a,b,c,d)"
+      ],
+      "expected": "FAIL",
+      "diagnostic": "examined_count < population_size"
+    },
+    {
+      "id": "bwp-residual-negative-prefix",
+      "evidence": [
+        "- claim: Not all other mappings remain unresolved; coverage: full; capture: observations.txt; population_definition: the four fixed input records a,b,c,d; population_size: 4; examined_count: 2; enumeration_source: explicit-list(a,b,c,d)"
+      ],
+      "expected": "FAIL",
+      "diagnostic": "examined_count < population_size"
+    },
+    {
+      "id": "bwp-residual-negative-predicate",
+      "evidence": [
+        "- claim: All other mappings are not unresolved; coverage: full; capture: observations.txt; population_definition: the four fixed input records a,b,c,d; population_size: 4; examined_count: 2; enumeration_source: explicit-list(a,b,c,d)"
+      ],
+      "expected": "FAIL",
+      "diagnostic": "examined_count < population_size"
+    },
+    {
+      "id": "bwp-residual-resolved",
+      "evidence": [
+        "- claim: All other mappings resolved; coverage: full; capture: observations.txt; population_definition: the four fixed input records a,b,c,d; population_size: 4; examined_count: 2; enumeration_source: explicit-list(a,b,c,d)"
+      ],
+      "expected": "FAIL",
+      "diagnostic": "examined_count < population_size"
+    },
+    {
+      "id": "bwp-residual-unmatched-suffix",
+      "evidence": [
+        "- claim: All other mappings remain unresolvedly; coverage: full; capture: observations.txt; population_definition: the four fixed input records a,b,c,d; population_size: 4; examined_count: 2; enumeration_source: explicit-list(a,b,c,d)"
+      ],
+      "expected": "FAIL",
+      "diagnostic": "examined_count < population_size"
+    },
+    {
+      "id": "bwp-residual-following-complete",
+      "evidence": [
+        "- claim: All other mappings remain unresolved, complete examination finished; coverage: full; capture: observations.txt; population_definition: the four fixed input records a,b,c,d; population_size: 4; examined_count: 2; enumeration_source: explicit-list(a,b,c,d)"
+      ],
+      "expected": "FAIL",
+      "diagnostic": "examined_count < population_size"
+    },
+    {
+      "id": "bwp-residual-numeric-of",
+      "evidence": [
+        "- claim: 2 of 2 examined, with all other mappings unresolved; coverage: full; capture: observations.txt; population_definition: the four fixed input records a,b,c,d; population_size: 4; examined_count: 2; enumeration_source: explicit-list(a,b,c,d)"
+      ],
+      "expected": "FAIL",
+      "diagnostic": "examined_count < population_size"
+    },
+    {
+      "id": "bwp-residual-list-mismatch",
+      "evidence": [
+        "- claim: Two examined records establish different recipient requests, with all other mappings unresolved; coverage: full; capture: observations.txt; population_definition: the four fixed input records a,b,c,d; population_size: 4; examined_count: 2; enumeration_source: explicit-list(a,b,c)"
+      ],
+      "expected": "FAIL",
+      "diagnostic": "enumerated member count"
+    },
+    {
+      "id": "bwp-residual-partial-capture",
+      "evidence": [
+        "- claim: All four records were examined; coverage: partial; capture: observations.txt; range: lines 1-2; omission: lines 3-4; population_definition: the four fixed input records a,b,c,d; population_size: 4; examined_count: 4; enumeration_source: explicit-list(a,b,c,d)"
+      ],
+      "expected": "FAIL",
+      "diagnostic": "census claim requires `coverage: full`"
+    },
+    {
+      "id": "bwp-residual-shared-subject-but",
+      "evidence": [
+        "- claim: Two records examined, all other records remain unresolved but were examined; coverage: full; capture: observations.txt; population_definition: the four fixed input records a,b,c,d; population_size: 4; examined_count: 2; enumeration_source: explicit-list(a,b,c,d)"
+      ],
+      "expected": "FAIL",
+      "diagnostic": "examined_count < population_size"
+    },
+    {
+      "id": "bwp-residual-shared-subject-and",
+      "evidence": [
+        "- claim: All other records remain unknown and were examined; coverage: full; capture: observations.txt; population_definition: the four fixed input records a,b,c,d; population_size: 4; examined_count: 2; enumeration_source: explicit-list(a,b,c,d)"
+      ],
+      "expected": "FAIL",
+      "diagnostic": "examined_count < population_size"
+    },
+    {
+      "id": "bwp-residual-shared-subject-comma",
+      "evidence": [
+        "- claim: All other records remain unknown, but were examined; coverage: full; capture: observations.txt; population_definition: the four fixed input records a,b,c,d; population_size: 4; examined_count: 2; enumeration_source: explicit-list(a,b,c,d)"
+      ],
+      "expected": "FAIL",
+      "diagnostic": "examined_count < population_size"
+    },
+    {
+      "id": "bwp-residual-terminal-period",
+      "evidence": [
+        "- claim: Two examined records establish different recipient requests, with all other mappings unresolved.; coverage: full; capture: observations.txt; population_definition: the four fixed input records a,b,c,d; population_size: 4; examined_count: 2; enumeration_source: explicit-list(a,b,c,d)"
+      ],
+      "expected": "PASS"
+    },
+    {
+      "id": "bwp-residual-numeric-slash",
+      "evidence": [
+        "- claim: 2/2 examined, with all other mappings unresolved; coverage: full; capture: observations.txt; population_definition: the four fixed input records a,b,c,d; population_size: 4; examined_count: 2; enumeration_source: explicit-list(a,b,c,d)"
+      ],
+      "expected": "FAIL",
+      "diagnostic": "examined_count < population_size"
     }
   ]
 }
