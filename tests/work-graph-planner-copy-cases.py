@@ -2,9 +2,12 @@
 """Original node46 complete copies and conservative resource/runtime admission."""
 import copy
 import importlib.util
+import hashlib
+import json
 import os
 from pathlib import Path
 import shutil
+import subprocess
 import tempfile
 import unittest
 from unittest import mock
@@ -89,7 +92,14 @@ class CopyFixture(shared.ProfileFixture):
     def setUp(self):
         super().setUp()
         for name in ("skills", "fixtures"):
-            shutil.copytree(ROOT / name, self.source / name, dirs_exist_ok=True)
+            if name == "fixtures" and self.SOURCE_ADMISSION_ONLY:
+                # Complete authenticated original117 tree, selected only while
+                # constructing this original46 source-admission fixture.
+                # Current skills and all other inputs keep their own scope.
+                H.copy_original117_admission_fixtures(self.source)
+            else:
+                # A non-admission subject retains its complete actual trees.
+                shutil.copytree(ROOT / name, self.source / name, dirs_exist_ok=True)
         self.restore_historical_inputs()
 
     def session(self, name="evidence", **options):
@@ -181,6 +191,92 @@ class AdmissionCases(CopyFixture, unittest.TestCase):
         alias.symlink_to(self.source / "README.md")
         with self.assertRaises((ValueError, OSError)):
             self.snapshot()
+
+
+class ConstructionCases(unittest.TestCase):
+    def test_admission_selects_every_retained_fixture_byte_and_mode(self):
+        fixture = AdmissionCases()
+        self.addCleanup(fixture.doCleanups)
+        with mock.patch.object(H, "copy_original117_admission_fixtures",
+                               wraps=H.copy_original117_admission_fixtures) as construct:
+            fixture.setUp()
+        construct.assert_called_once_with(fixture.source)
+        manifest, _ = H._terminal_fixture_artifacts()
+        expected = {row["path"]: (row["bytes"], row["sha256"], int(row["mode"], 8) & 0o777)
+                    for row in manifest["files"]}
+        actual = {path.relative_to(fixture.source).as_posix():
+                  (path.stat().st_size, hashlib.sha256(path.read_bytes()).hexdigest(),
+                   path.stat().st_mode & 0o777)
+                  for path in (fixture.source / "fixtures").rglob("*") if path.is_file()}
+        self.assertEqual(len(actual), 588)
+        self.assertEqual(sum(row[0] for row in actual.values()), 3569155)
+        self.assertEqual(actual, expected)
+        directories = {"fixtures"} | {path.relative_to(fixture.source).as_posix()
+            for path in (fixture.source / "fixtures").rglob("*") if path.is_dir()}
+        self.assertEqual(directories, set(manifest["directories"]))
+        current_skills = {path.relative_to(ROOT).as_posix(): path.read_bytes()
+                          for path in (ROOT / "skills").rglob("*") if path.is_file()}
+        copied_skills = {path.relative_to(fixture.source).as_posix(): path.read_bytes()
+                        for path in (fixture.source / "skills").rglob("*") if path.is_file()}
+        self.assertEqual(copied_skills, current_skills)
+
+    def test_nonadmission_construction_keeps_complete_current_fixture_tree(self):
+        current = type("CurrentPlannerConstruction", (CopyFixture, unittest.TestCase),
+                       {"SOURCE_ADMISSION_ONLY": False})()
+        self.addCleanup(current.doCleanups)
+        with mock.patch.object(H, "copy_original117_admission_fixtures",
+                               side_effect=AssertionError("non-admission selected historical fixtures")):
+            current.setUp()
+        for name in ("skills", "fixtures"):
+            expected = {path.relative_to(ROOT).as_posix():
+                        (path.read_bytes(), path.stat().st_mode & 0o777)
+                        for path in (ROOT / name).rglob("*") if path.is_file()}
+            actual = {path.relative_to(current.source).as_posix():
+                      (path.read_bytes(), path.stat().st_mode & 0o777)
+                      for path in (current.source / name).rglob("*") if path.is_file()}
+            self.assertEqual(actual, expected)
+            expected_dirs = {path.relative_to(ROOT).as_posix()
+                             for path in (ROOT / name).rglob("*") if path.is_dir()}
+            actual_dirs = {path.relative_to(current.source).as_posix()
+                           for path in (current.source / name).rglob("*") if path.is_dir()}
+            self.assertEqual(actual_dirs, expected_dirs)
+
+
+@unittest.skipUnless(os.name == "posix", "complete current POSIX source acquisition")
+class CurrentSourceCases(unittest.TestCase):
+    def test_actual_current_planner_population_keeps_the_original_bound(self):
+        helper, _ = shared.load("current_planner_bounds", ROOT / "scripts/qualify-work-graph-finite-leaf.py")
+        contract = helper.contract_for(PROFILE)["recursive"]
+        bounds = contract["bounds"]
+        root_sizes = {name: [path.stat().st_size for path in (ROOT / name).rglob("*") if path.is_file()]
+                      for name in contract["roots"]}
+        size = sum(map(sum, root_sizes.values()))
+        limit = bounds["total_bytes"]
+        self.assertEqual(contract["roots"], ("skills", "fixtures"))
+        self.assertEqual(limit, 8 * 1024**2)
+        self.assertEqual(bounds["file_bytes"], 1024**2)
+        individually_over = any(sum(sizes) > limit or max(sizes, default=0) > bounds["file_bytes"]
+                                for sizes in root_sizes.values())
+        with mock.patch.object(P, "acquire_runtime", side_effect=AssertionError("unexpected current-source runtime")) as runtime, \
+                mock.patch.object(Q.VerifierTaskSession, "_execute", side_effect=AssertionError("unexpected current-source dispatch")) as dispatch, \
+                mock.patch.object(subprocess, "Popen", side_effect=AssertionError("unexpected current-source launch")) as launch:
+            if individually_over:
+                with self.assertRaisesRegex(ValueError, "^source input byte/entry bound exceeded$"):
+                    helper.snapshot_recursive_inputs(P, ROOT, {}, contract)
+                outcome = "REFUSED_OVER_BOUND"
+            elif size > limit:
+                with self.assertRaisesRegex(ValueError, "combined recursive source entry/byte bound"):
+                    helper.snapshot_recursive_inputs(P, ROOT, {}, contract)
+                outcome = "REFUSED_OVER_BOUND"
+            else:
+                helper.snapshot_recursive_inputs(P, ROOT, {}, contract)
+                outcome = "SOURCE_ACQUIRED_ONLY"
+        runtime.assert_not_called()
+        dispatch.assert_not_called()
+        launch.assert_not_called()
+        print(json.dumps(dict(scope="CURRENT_PLANNER_RECURSIVE_SOURCE_ONLY", profile=PROFILE,
+            bytes=size, limit=limit, root_bytes={name: sum(sizes) for name, sizes in root_sizes.items()},
+            result=outcome, runtime=False, native_authority=False), sort_keys=True))
 
 
 class RuntimeCases(unittest.TestCase):
