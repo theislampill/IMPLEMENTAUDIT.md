@@ -1,0 +1,48 @@
+{
+  "created_utc": "2026-12-06T10:39:10.539256+00:00",
+  "targets": [
+    {
+      "route": "codex-plugin",
+      "role": "canonical_plugin",
+      "host": "codex",
+      "root": "/workspace/scratch/28f6f8f7c32b/evidence/package-review/work/codex-plugin",
+      "target": "/workspace/scratch/28f6f8f7c32b/evidence/package-review/work/codex-plugin/plugins/implementaudit",
+      "initial_target_absent": true,
+      "root_regular_nonaliased": true
+    },
+    {
+      "route": "claude-plugin",
+      "role": "canonical_plugin",
+      "host": "claude",
+      "root": "/workspace/scratch/28f6f8f7c32b/evidence/package-review/work/claude-plugin",
+      "target": "/workspace/scratch/28f6f8f7c32b/evidence/package-review/work/claude-plugin/plugins/implementaudit",
+      "initial_target_absent": true,
+      "root_regular_nonaliased": true
+    },
+    {
+      "route": "codex-standalone",
+      "role": "standalone_compatibility",
+      "host": "codex",
+      "root": "/workspace/scratch/28f6f8f7c32b/evidence/package-review/work/codex-standalone",
+      "target": "/workspace/scratch/28f6f8f7c32b/evidence/package-review/work/codex-standalone/skills/implementaudit",
+      "initial_target_absent": true,
+      "root_regular_nonaliased": true
+    },
+    {
+      "route": "claude-standalone",
+      "role": "standalone_compatibility",
+      "host": "claude",
+      "root": "/workspace/scratch/28f6f8f7c32b/evidence/package-review/work/claude-standalone",
+      "target": "/workspace/scratch/28f6f8f7c32b/evidence/package-review/work/claude-standalone/skills/implementaudit",
+      "initial_target_absent": true,
+      "root_regular_nonaliased": true
+    }
+  ],
+  "temporary_root": "/workspace/scratch/28f6f8f7c32b/evidence/package-review/work/temporary",
+  "no_HOME_or_CODEX_HOME_override": true,
+  "fault_values_observed": {
+    "IMPLEMENTAUDIT_INSTALL_FAULT": "",
+    "IMPLEMENTAUDIT_CODEX_INSTALL_FAULT": "",
+    "IMPLEMENTAUDIT_CLAUDE_INSTALL_FAULT": ""
+  }
+}

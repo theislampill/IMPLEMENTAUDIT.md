@@ -1,0 +1,236 @@
+{
+  "status": "FROZEN_PUBLICATION_SCOPE_PASS_NOT_ACCEPTANCE",
+  "created_at_utc": "2026-12-06T10:38:52.180003+00:00",
+  "pr_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/343",
+  "head": "39ce32cf715c2d4efee484d595a1e8fd58399bfb",
+  "tree": "aa237b088433c4a2aaa0feaaa0c7a0789cff558e",
+  "base": "61cd36886d3857f9897f15b4b80185257396834f",
+  "pr_draft": true,
+  "pr_open": true,
+  "pr_unmerged": true,
+  "complete_changed_paths": 98,
+  "native_source_test_files": 7,
+  "evidence_files": 91,
+  "historical_issue_bodies_unchanged": 4,
+  "historical_comment_bodies_unchanged": 22,
+  "current_continuations": 4,
+  "reopened_issue_states": {
+    "307": [
+      "open",
+      "reopened"
+    ],
+    "322": [
+      "open",
+      "reopened"
+    ],
+    "323": [
+      "open",
+      "reopened"
+    ],
+    "324": [
+      "open",
+      "reopened"
+    ]
+  },
+  "excluded_issue_states": {
+    "314": [
+      "closed",
+      "completed"
+    ],
+    "294": [
+      "closed",
+      "completed"
+    ],
+    "295": [
+      "closed",
+      "completed"
+    ],
+    "298": [
+      "closed",
+      "completed"
+    ],
+    "299": [
+      "closed",
+      "completed"
+    ],
+    "336": [
+      "closed",
+      "completed"
+    ],
+    "309": [
+      "closed",
+      "completed"
+    ],
+    "310": [
+      "closed",
+      "completed"
+    ],
+    "282": [
+      "closed",
+      "completed"
+    ],
+    "283": [
+      "closed",
+      "completed"
+    ],
+    "284": [
+      "closed",
+      "completed"
+    ],
+    "337": [
+      "closed",
+      "completed"
+    ],
+    "338": [
+      "closed",
+      "completed"
+    ],
+    "339": [
+      "closed",
+      "completed"
+    ]
+  },
+  "last_pr_readback_utc": "2026-12-06T10:37:12.413Z",
+  "body_unchanged_between_pr_reads": true,
+  "source_files": [
+    {
+      "path": "scripts/package-contract.py",
+      "bytes": 55181,
+      "sha256": "8e25f4bfda586c36b8df7031c38eefdf9c5f79b7a9ff1bb055f75ca4b7b399d0",
+      "remote_git_blob": "4c285815f732c75341e62484f92d43828b3f1a4a",
+      "remote_matches_committed_manifest": true,
+      "remote_matches_local_immutable_blob": true
+    },
+    {
+      "path": "scripts/build-release-asset.sh",
+      "bytes": 29348,
+      "sha256": "af427508b62e5de8235b98d04f14ecb24bf4e7b38b9104a90ff79d0f890a5909",
+      "remote_git_blob": "23f55b275cd105db845f8ec3640210a5c1702607",
+      "remote_matches_committed_manifest": true,
+      "remote_matches_local_immutable_blob": true
+    },
+    {
+      "path": "fixtures/package-contract/source_boundary_test.py",
+      "bytes": 28849,
+      "sha256": "8d3f9e580db650d0e2ea7265644d73e1a10fd7997b90efa0e4b63648215224b3",
+      "remote_git_blob": "e4173ec0bcd03f219a29f0af6aa9d32f53a292ec",
+      "remote_matches_committed_manifest": true,
+      "remote_matches_local_immutable_blob": true
+    },
+    {
+      "path": "skills/implementaudit/references/planning-depth.md",
+      "bytes": 29049,
+      "sha256": "7e2b1d13feeab10fcc72ce018f79943acc874f9d69255ca6727f646ab108b292",
+      "remote_git_blob": "c62b24477403d15289685c0d44e4c07ae06c5d27",
+      "remote_matches_committed_manifest": true,
+      "remote_matches_local_immutable_blob": true
+    },
+    {
+      "path": "scripts/check-action-selection-contract.sh",
+      "bytes": 58556,
+      "sha256": "8a7e2fb43e8dcdb249ad2122e16d2640f0be5ffa985a49b8777995cd161aa648",
+      "remote_git_blob": "b64ec714fc9e55326125124c76119ac29a353692",
+      "remote_matches_committed_manifest": true,
+      "remote_matches_local_immutable_blob": true
+    },
+    {
+      "path": "tests/action-selection-contract.test.sh",
+      "bytes": 65457,
+      "sha256": "4f19eed285a7bdd36a66d0b60bbb6c8df45c12f0f788f2c788bdb0aa2c417bc8",
+      "remote_git_blob": "699f1878c6f1aa330928fb1a36b192fdc6a82afd",
+      "remote_matches_committed_manifest": true,
+      "remote_matches_local_immutable_blob": true
+    },
+    {
+      "path": "fixtures/audit-action-selection/material-decisions.md",
+      "bytes": 7881,
+      "sha256": "6b3931e1e79206f6f8c72a35df4f81b7754fed9d6c5ebedaa6adccdc6afe37b3",
+      "remote_git_blob": "52ccca072cf16cc2b1832bcc23ab367b85198717",
+      "remote_matches_committed_manifest": true,
+      "remote_matches_local_immutable_blob": true
+    }
+  ],
+  "evidence": [
+    {
+      "path": "evidence/publication-review/CONTINUATION-307.md",
+      "bytes": 4574,
+      "sha256": "f6888cdaedc02078536c38954b4d5bcab1c0ace2baa1b88c6cd0eacb5e52c0ab"
+    },
+    {
+      "path": "evidence/publication-review/CONTINUATION-322.md",
+      "bytes": 4794,
+      "sha256": "dd07ded231beb8aa43bda3c1c29679d476763d1c46b42fa21d2625e8288bd948"
+    },
+    {
+      "path": "evidence/publication-review/CONTINUATION-323.md",
+      "bytes": 4828,
+      "sha256": "c8d57d1b1b875677b447ec4fd47c5117ad2f430966d4450f48641f346ff18bb7"
+    },
+    {
+      "path": "evidence/publication-review/CONTINUATION-324.md",
+      "bytes": 5360,
+      "sha256": "03079f2d2619b21d74ce3c26243994123cb1239a5acea54d85e5b64c5ebaef78"
+    },
+    {
+      "path": "evidence/publication-review/EXCLUDED-ISSUE-STATES.json",
+      "bytes": 5598,
+      "sha256": "8593c2d8390074e7525b2ddb375f8da27b7d1619a436c7b39ac2f698f0c4383a"
+    },
+    {
+      "path": "evidence/publication-review/ISSUE-HISTORY-CHECK.json",
+      "bytes": 12496,
+      "sha256": "fd1b9fd920b651c4f571ef1194cc68dd84380ee50fce4abd80b77c28771415ef"
+    },
+    {
+      "path": "evidence/publication-review/PARTIAL.md",
+      "bytes": 877,
+      "sha256": "a9571d4dde91f6efbc9a0d8d4970e30787599222411a92b7bd103a4ab6f48351"
+    },
+    {
+      "path": "evidence/publication-review/PUBLICATION-SCOPE-RECEIPT.md",
+      "bytes": 10975,
+      "sha256": "7f93128bea0215cdf8e6b61ddbde81dc5fe692a4ccea6d36c47e85bfadc62a52"
+    },
+    {
+      "path": "evidence/publication-review/REMOTE-CHANGED-PATHS.json",
+      "bytes": 10932,
+      "sha256": "574e9244be8ff2fa8a23f9f455a1f0ddfdf93becdebff81a61bf8820a11ede94"
+    },
+    {
+      "path": "evidence/publication-review/REMOTE-COMMIT.json",
+      "bytes": 2129,
+      "sha256": "93ec78283e75e5ec611ea1052b0ce70a802ebb84b2bc78adf9804569842a4094"
+    },
+    {
+      "path": "evidence/publication-review/REMOTE-ISSUES.json",
+      "bytes": 1334149,
+      "sha256": "e30ea21a696859dfc57c8196f78b2a07063ac20fac472cfc53b75a2c3fd6759e"
+    },
+    {
+      "path": "evidence/publication-review/REMOTE-PR-343.json",
+      "bytes": 7871,
+      "sha256": "4b4a7903cdd8b0b54b1bb5230352f430fd94ac9ebe889b35f15014ab28aa0481"
+    },
+    {
+      "path": "evidence/publication-review/REMOTE-PR-END-READBACK.json",
+      "bytes": 7871,
+      "sha256": "f2b21e89448bdb810cb6f2efac9d59f99db4e7cf651a284569e1d62f573e7cff"
+    },
+    {
+      "path": "evidence/publication-review/REMOTE-SOURCE-BYTES.json",
+      "bytes": 383797,
+      "sha256": "6b9f5e620bc95c8826afec99e02d36547f401a9a7d562458dee8324956e74e65"
+    },
+    {
+      "path": "evidence/publication-review/SOURCE-SCOPE-CHECK.json",
+      "bytes": 14167,
+      "sha256": "fc04ab4ddab6b95ba8e7c0f9e3b6632450a267b6e82be682afa56cbf5243c0a3"
+    }
+  ],
+  "limitations": [
+    "Technical publication/source/scope receiving only",
+    "No integration, canonical qualification, acceptance or closure action",
+    "Excluded issue observations are state/reason readbacks, not new historical accepting judgments",
+    "Future head needs separate source-equivalence and PR readback continuation"
+  ]
+}

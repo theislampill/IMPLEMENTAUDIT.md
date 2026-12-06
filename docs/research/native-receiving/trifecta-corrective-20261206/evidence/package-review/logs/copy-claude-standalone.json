@@ -1,0 +1,27 @@
+{
+  "command": [
+    "env",
+    "TMPDIR=/workspace/scratch/28f6f8f7c32b/evidence/package-review/work/temporary",
+    "bash",
+    "/workspace/scratch/28f6f8f7c32b/IMPLEMENTAUDIT.md/scripts/install-claude-from-release.sh",
+    "--asset",
+    "/workspace/scratch/28f6f8f7c32b/evidence/focused-package/artifacts/IMPLEMENTAUDIT.skill",
+    "--checksum",
+    "/workspace/scratch/28f6f8f7c32b/evidence/focused-package/artifacts/CHECKSUMS.txt",
+    "--claude-skills-dir",
+    "/workspace/scratch/28f6f8f7c32b/evidence/package-review/work/claude-standalone/skills/implementaudit"
+  ],
+  "cwd": "/workspace/scratch/28f6f8f7c32b/IMPLEMENTAUDIT.md",
+  "environment_overrides": {
+    "PATH_prefix": "/workspace/scratch/28f6f8f7c32b/build-env/bin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "GIT_OPTIONAL_LOCKS": "0"
+  },
+  "started_utc": "2026-12-06T10:39:19.112308+00:00",
+  "exit_code": 0,
+  "timeout": false,
+  "elapsed_seconds": 0.215412,
+  "completed_utc": "2026-12-06T10:39:19.327747+00:00",
+  "stdout_path": "/workspace/scratch/28f6f8f7c32b/evidence/package-review/logs/copy-claude-standalone.stdout.log",
+  "stderr_path": "/workspace/scratch/28f6f8f7c32b/evidence/package-review/logs/copy-claude-standalone.stderr.log"
+}

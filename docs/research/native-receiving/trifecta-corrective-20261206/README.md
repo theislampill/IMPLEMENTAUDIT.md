@@ -2,9 +2,11 @@
 
 ## Current state
 
-Owner-authorized two-correction campaign: RETRO-SSS-001 metadata source admission and RETRO-CSS-001 restricted-service planning applicability. U0 receiving and U1 issue reopening are complete. U2 isolated engineering/focused qualification is active. Final BWP/AMA delivery is not yet received; U3 composition and U4–U6 canonical qualification, integration, actual-main qualification, five separate supplemental accepting decisions and four closures remain pending.
+Owner-authorized two-correction campaign: RETRO-SSS-001 metadata source admission and RETRO-CSS-001 restricted-service planning applicability. U0 receiving and U1 issue reopening are complete. U2 isolated engineering, focused qualification and independent source/package receiving are complete. Final BWP/AMA delivery is not yet received; U3 composition and U4–U6 canonical qualification, integration, actual-main qualification, five separate supplemental accepting decisions and four closures remain pending.
 
-This is PL4 bounded source/fixture evidence and explicitly described source-fed consumer preparation. It is not a release, native admission, installed activation, field-efficacy claim or final acceptance.
+The complete status is in [PRE-JOIN-CHECKPOINT.md](PRE-JOIN-CHECKPOINT.md); the bounded next action is in [RESUME-GATES.md](RESUME-GATES.md). The coordinated [draft PR #343](https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/343) remains pending final qualified BWP/AMA delivery. Progress is U0/U1/U2 complete; U3–U6 pending, with 0/5 supplemental accepting judgments and 0/4 completed closures.
+
+This is PL4 bounded source/fixture evidence, an explicitly described source-fed consumer result, and actual local package/copy receiving at its bound subject. It is not a release, native admission, installed activation, field-efficacy claim or final acceptance.
 
 ## Ownership and immutable historical acts
 
@@ -41,6 +43,14 @@ The final package-contract focused gate passed at builder8e25f4bf, wrapperaf4275
 RETRO-CSS-001 changes only the consequence/degraded-operation paragraph and its existing recurrence/semantic fixture owners. The classifier algorithm and existing case meanings remain unchanged. Independent source review and first-response receiving find all four commissioned choices supported, with the inherited BLOCK-sentence contextual observation retained. The baseline and CSS focused check subjects are in their raw receipts. In particular, the CSS semantic-preservation pass preceded the builder change and is not a whole-candidate pin qualification.
 
 `evidence/producer-prerequisites` retains the exact historical builder and wrapper plus the pending source-selection delta. Both changed producer inputs require additive succession only after final BWP/AMA receiving. Current historical pins are intentionally retained; no final composed result is claimed. `evidence/dependency-refresh` records BWP actual-main workflow terminal success observed after the original dependency report, unchanged complete BWP/AMA discussion bodies, AMA still draft/unmerged, and all six dependency issues still open. Complete final combined delivery remains unreceived.
+
+## Actual package and publication receiving
+
+The actual pinned-compressor build and independent package receiving both passed on clean published source `39ce32cf715c2d4efee484d595a1e8fd58399bfb`, tree `aa237b088433c4a2aaa0feaaa0c7a0789cff558e`. The plugin is 600,003 bytes and standalone is 595,417 bytes. Their margins after the mandatory 2,000-byte reserve are 53,357 and 57,943 bytes. Both strict verifiers and all four explicit isolated copy routes passed; all 294 copied files matched the exact archives and canonical modes. The complete member/source/inventory census, raw commands, observed copy outcomes and limits are in `evidence/package-review`; actual archives, checksum manifest and pinned build receipt are in `evidence/focused-package`.
+
+This single build supplies no reproducibility, native discovery/import or final canonical qualification. Later documentation/artifact commits are different source identities and cannot rebind these archives. The independently received publication at the build subject has exactly seven source/test changes and 91 evidence additions. All four reopened issue histories and all fourteen excluded closed/completed states were independently verified in `evidence/publication-review`. Final post-publication receiving for a later evidence-only head is a separate PR checkpoint comment.
+
+The final dependency check at 05:41 America/New_York on 6 December still found AMA PR341 draft/unmerged at e651e483 and main61cd. BWP actual-main workflow status is success; the required final combined delivery remains unreceived. `evidence/dependency-final-check` retains that exact cutoff. No BWP/AMA issue or repair was taken over.
 
 ## Preserved research and exclusions
 

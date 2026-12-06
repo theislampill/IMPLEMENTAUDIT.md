@@ -1,0 +1,131 @@
+{
+  "received_at_utc": "2026-12-06T10:35:43.368Z",
+  "issues": [
+    {
+      "number": 314,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/314",
+      "title": "R-0025 — [LAW-L1] Evolved Lean — Preserve the Evolved-Lean property crosswalk and its bounded native integration",
+      "state": "closed",
+      "state_reason": "completed",
+      "closed_at": "2026-12-04T16:57:20Z",
+      "updated_at": "2026-12-05T14:52:20Z"
+    },
+    {
+      "number": 294,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/294",
+      "title": "R-0026 — [LAW-L2] Evolved Agile — Preserve the Evolved-Agile property crosswalk and its bounded native integration",
+      "state": "closed",
+      "state_reason": "completed",
+      "closed_at": "2026-12-04T16:57:26Z",
+      "updated_at": "2026-12-05T14:52:31Z"
+    },
+    {
+      "number": 295,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/295",
+      "title": "R-0027 — [LAW-L3] Evolved Waterfall — Preserve the Evolved-Waterfall property crosswalk and its bounded native integration",
+      "state": "closed",
+      "state_reason": "completed",
+      "closed_at": "2026-12-04T16:57:32Z",
+      "updated_at": "2026-12-05T14:52:34Z"
+    },
+    {
+      "number": 298,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/298",
+      "title": "R-002A — [CSS-L1] Evolved Cognitive Systems Engineering — Consequential joint work and the limits of cognitive authority",
+      "state": "closed",
+      "state_reason": "completed",
+      "closed_at": "2026-12-04T19:20:14Z",
+      "updated_at": "2026-12-05T14:52:37Z"
+    },
+    {
+      "number": 299,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/299",
+      "title": "R-002B — [CSS-L2] Evolved Statistical Engineering — When statistical evidence may govern an engineering decision",
+      "state": "closed",
+      "state_reason": "completed",
+      "closed_at": "2026-12-04T19:18:07Z",
+      "updated_at": "2026-12-05T14:52:40Z"
+    },
+    {
+      "number": 336,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/336",
+      "title": "R-002D — [SSD-L1] Evolved Systems Engineering — Current system coherence, canonical package architecture and bounded continuation",
+      "state": "closed",
+      "state_reason": "completed",
+      "closed_at": "2026-12-05T16:33:36Z",
+      "updated_at": "2026-12-05T16:33:37Z"
+    },
+    {
+      "number": 309,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/309",
+      "title": "R-002E — [SSD-L2] Evolved Systems Security Engineering — Security consequences, legitimate authority and trust restoration",
+      "state": "closed",
+      "state_reason": "completed",
+      "closed_at": "2026-12-04T16:27:31Z",
+      "updated_at": "2026-12-05T14:52:57Z"
+    },
+    {
+      "number": 310,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/310",
+      "title": "R-002F — [SSD-L3] Evolved Decision and Operations Engineering — Decide when models, capacity and further information should change an authorized action",
+      "state": "closed",
+      "state_reason": "completed",
+      "closed_at": "2026-12-05T05:26:12Z",
+      "updated_at": "2026-12-05T14:53:00Z"
+    },
+    {
+      "number": 282,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/282",
+      "title": "R-0030 — [DRF-L1] Evolved Distributed Systems Engineering",
+      "state": "closed",
+      "state_reason": "completed",
+      "closed_at": "2026-12-05T13:51:12Z",
+      "updated_at": "2026-12-05T14:53:03Z"
+    },
+    {
+      "number": 283,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/283",
+      "title": "R-0031 — [DRF-L2] Evolved Reliability & Maintainability Engineering",
+      "state": "closed",
+      "state_reason": "completed",
+      "closed_at": "2026-12-05T13:53:24Z",
+      "updated_at": "2026-12-05T14:53:06Z"
+    },
+    {
+      "number": 284,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/284",
+      "title": "R-0032 — [DRF-L3] Evolved Formal Methods and Verification Engineering — Formal evidence that supports the decision actually being made",
+      "state": "closed",
+      "state_reason": "completed",
+      "closed_at": "2026-12-05T13:52:08Z",
+      "updated_at": "2026-12-05T14:53:08Z"
+    },
+    {
+      "number": 337,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/337",
+      "title": "R-0046 — [SPR-L1] Evolved System Identification — Identify the needed query and preserve observation and composition limits",
+      "state": "closed",
+      "state_reason": "completed",
+      "closed_at": "2026-12-06T04:48:40Z",
+      "updated_at": "2026-12-06T04:51:04Z"
+    },
+    {
+      "number": 338,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/338",
+      "title": "R-0047 — [SPR-L2] Evolved Programming Language Theory — Preserve query-specific semantics and qualified native composition",
+      "state": "closed",
+      "state_reason": "completed",
+      "closed_at": "2026-12-06T04:48:41Z",
+      "updated_at": "2026-12-06T04:51:07Z"
+    },
+    {
+      "number": 339,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/issues/339",
+      "title": "R-0048 — [SPR-L3] Evolved Requirements Engineering — Preserve domain meaning, realizable responsibility and separate acceptance",
+      "state": "closed",
+      "state_reason": "completed",
+      "closed_at": "2026-12-06T04:48:43Z",
+      "updated_at": "2026-12-06T04:51:15Z"
+    }
+  ]
+}
